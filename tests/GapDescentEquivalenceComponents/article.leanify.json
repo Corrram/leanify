@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapDescentEquivalenceComponents.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFDesEqCpQInputOf C),\n  have e := CategoryTheory.Pseudofunctor.DescentData.pullFunctorEquivalence S.F S.p ⋯ ⋯;\n  (e.functor.obj S.D).obj S.j = (S.F.map (S.u S.j).op.toLoc).toFunctor.obj (S.D.obj (S.a S.j))",

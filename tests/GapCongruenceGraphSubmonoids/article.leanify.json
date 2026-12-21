@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapCongruenceGraphSubmonoids.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (M : Type) [inst : Monoid M] (c : ChosenMultiplicativeCongruence M), Con.ofSubmonoid ↑⟨↑c, ⋯⟩ ⋯ = c",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapCongruenceGraphSubmonoids.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (M : Type) [inst : AddMonoid M] (c : ChosenAdditiveCongruence M), AddCon.ofAddSubmonoid ↑⟨↑c, ⋯⟩ ⋯ = c",

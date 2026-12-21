@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapAdjunctionFromTriangles.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFAdFrTrCQInputOf C),\n  have a := CategoryTheory.Adjunction.mkOfUnitCounit S.h;\n  CategoryTheory.CategoryStruct.comp (S.F.map (a.unit.app S.X)) (a.counit.app (S.F.obj S.X)) =\n    CategoryTheory.CategoryStruct.id (S.F.obj ((CategoryTheory.Functor.id C).obj S.X))",

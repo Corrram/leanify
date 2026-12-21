@@ -97,7 +97,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1138.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (X : Type) [inst : TopologicalSpace X] (z : JBStoneProbeOf X),\n  (have x := z.hY;\n    have x := ⋯;\n    have x_1 := ⋯;\n    z.w (stoneCechExtend ⋯ (stoneCechUnit z.x))) =\n    have x := z.hY;\n    z.w (z.f z.x)",
@@ -119,7 +119,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1138.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (X : Type) [inst : TopologicalSpace X] (z : JBStoneProbeOf X),\n  have x := z.hY;\n  have x := ⋯;\n  have x_1 := ⋯;\n  preStoneCechExtend ⋯ (preStoneCechUnit z.x) = z.f z.x",
@@ -141,7 +141,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1138.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (X : Type) [inst : TopologicalSpace X] (z : JBStoneProbeOf X), {F | z.s ∈ F} ∈ ultrafilterBasis X",

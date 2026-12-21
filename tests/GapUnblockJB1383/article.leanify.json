@@ -97,7 +97,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1383.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (E : Type) [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E] (z : JBSurjectionBoundOf E),\n  have x := ⋯;\n  z.f ((z.f.nonlinearRightInverseOfSurjective ⋯).toFun z.y) = z.y",
@@ -119,7 +119,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1383.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (E : Type) [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E] (z : JBSurjectionBoundOf E),\n  have x := ⋯;\n  ‖(z.f.nonlinearRightInverseOfSurjective ⋯).toFun z.y‖ ≤ ↑(z.f.nonlinearRightInverseOfSurjective ⋯).nnnorm * ‖z.y‖",
@@ -141,7 +141,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1383.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (E : Type) [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E] (z : JBSurjectionBoundOf E),\n  have x := ⋯;\n  0 < (z.f.nonlinearRightInverseOfSurjective ⋯).nnnorm",

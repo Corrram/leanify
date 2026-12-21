@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapProductWidePullbackFans.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBWideProductFan),\n  Sigma.casesOn x fun C snd =>\n    Sigma.casesOn snd fun c snd =>\n      Sigma.casesOn snd fun I snd =>\n        Sigma.casesOn snd fun F snd =>\n          Sigma.casesOn snd fun B snd =>\n            Sigma.casesOn snd fun a snd =>\n              Prod.casesOn snd fun g snd =>\n                Prod.casesOn snd fun h i =>\n                  (CategoryTheory.Limits.WidePullbackCone.toFan g\n                          (CategoryTheory.Limits.WidePullbackCone.ofFan g a h)).proj\n                      i =\n                    a.proj i",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapProductWidePullbackFans.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBWideProductLimit),\n  Sigma.casesOn x fun C snd =>\n    Sigma.casesOn snd fun c snd =>\n      Sigma.casesOn snd fun I snd =>\n        Sigma.casesOn snd fun F snd =>\n          Sigma.casesOn snd fun B snd =>\n            Sigma.casesOn snd fun a snd =>\n              Prod.casesOn snd fun g snd =>\n                Prod.casesOn snd fun h k =>\n                  (CategoryTheory.Limits.WidePullbackCone.isLimitOfFan g k h).lift\n                      (CategoryTheory.Limits.WidePullbackCone.ofFan g a h) =\n                    CategoryTheory.CategoryStruct.id (CategoryTheory.Limits.WidePullbackCone.ofFan g a h).pt",

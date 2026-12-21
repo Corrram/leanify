@@ -175,7 +175,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB863.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (z : JBInvertibleTriangleOf),\n  (SSet.Edge.CompStruct.idComp z.a).simplex =\n    (CategoryTheory.ConcreteCategory.hom (CategoryTheory.SimplicialObject.σ z.X 0)) z.a.edge",
@@ -197,7 +197,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB863.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (z : JBInvertibleTriangleOf),\n  (SSet.Edge.CompStruct.compId z.a).simplex =\n    (CategoryTheory.ConcreteCategory.hom (CategoryTheory.SimplicialObject.σ z.X 1)) z.a.edge",
@@ -219,7 +219,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB863.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (z : JBInvertibleTriangleOf),\n  (SSet.Edge.CompStruct.idCompId z.x).simplex =\n    (CategoryTheory.ConcreteCategory.hom (CategoryTheory.SimplicialObject.σ z.X 0))\n      ((CategoryTheory.ConcreteCategory.hom (CategoryTheory.SimplicialObject.σ z.X 0)) z.x)",
@@ -241,7 +241,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB863.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (z : JBInvertibleTriangleOf), (SSet.Edge.InvStruct.invStructId z.x).inv = SSet.Edge.id z.x",
@@ -263,7 +263,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB863.Proofs",
    "meaningful": "True",
    "lean": "∀ (z : JBInvertibleTriangleOf), z.i.invStructInv.inv = z.a",
    "justification": "GapUnblockJB863.Proofs.proof4",
@@ -284,7 +284,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB863.Proofs",
    "meaningful": "True",
    "lean": "∀ (z : JBInvertibleTriangleOf), (z.i.ofEq ⋯).inv.edge = z.i.inv.edge",
    "justification": "GapUnblockJB863.Proofs.proof5",

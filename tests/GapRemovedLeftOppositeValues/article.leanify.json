@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapRemovedLeftOppositeValues.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFRemLeOpVaVQInputOf C),\n  (CategoryTheory.NatTrans.removeLeftOp S.α).app S.X = (S.α.app (Opposite.op S.X)).op",

@@ -149,7 +149,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB917.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (z : JBLocalSectionOf),\n  ((z.X.continuousLocal ↑z.Y).and (TopCat.isSection ⇑(CategoryTheory.ConcreteCategory.hom z.p))).toPrelocalPredicate =\n    (z.X.continuousPrelocal ↑z.Y).and (TopCat.isSection ⇑(CategoryTheory.ConcreteCategory.hom z.p)).toPrelocalPredicate",
@@ -171,7 +171,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB917.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (z : JBLocalSectionOf),\n  (CategoryTheory.ConcreteCategory.hom\n        ((TopCat.subpresheafToTypes.subtype\n              ((z.X.continuousLocal ↑z.Y).and\n                  (TopCat.isSection ⇑(CategoryTheory.ConcreteCategory.hom z.p))).toPrelocalPredicate).app\n          (Opposite.op z.U)))\n      z.s =\n    ↑z.s",
@@ -193,7 +193,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB917.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (z : JBLocalSectionOf),\n  (CategoryTheory.ConcreteCategory.hom\n        ((((z.X.continuousLocal ↑z.Y).and (TopCat.isSection ⇑(CategoryTheory.ConcreteCategory.hom z.p))).cocone\n                z.x).ι.app\n          (Opposite.op ⟨z.U, ⋯⟩)))\n      z.s =\n    ↑z.s ⟨z.x, ⋯⟩",
@@ -215,7 +215,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB917.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (z : JBLocalSectionOf),\n  have f :=\n    (CategoryTheory.ConcreteCategory.hom\n        ((TopCat.subpresheafContinuousPrelocalIsoPresheafToTop z.Y).hom.app (Opposite.op z.U)))\n      ⟨↑z.s, ⋯⟩;\n  (TopCat.Hom.hom f) ⟨z.x, ⋯⟩ = ↑z.s ⟨z.x, ⋯⟩",
@@ -237,7 +237,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB917.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (z : JBLocalSectionOf),\n  (TopCat.subsheafToTypes\n        ((z.X.continuousLocal ↑z.Y).and (TopCat.isSection ⇑(CategoryTheory.ConcreteCategory.hom z.p)))).presheaf.IsSheaf",

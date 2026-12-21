@@ -149,7 +149,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB810.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (Y : Type) [inst : TopologicalSpace Y] (z : JBGeneratedSpaceOf Y),\n  (CategoryTheory.ConcreteCategory.hom (ContinuousGeneratedByCat.homMk z.T ⋯)) z.y = z.T z.y",
@@ -171,7 +171,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB810.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (Y : Type) [inst : TopologicalSpace Y] (z : JBGeneratedSpaceOf Y),\n  (ContinuousGeneratedByCat.fullyFaithfulToTopCat fun i => ↑(z.X i)).preimage\n      ((ContinuousGeneratedByCat.toTopCat fun i => ↑(z.X i)).map (ContinuousGeneratedByCat.homMk z.T ⋯)) =\n    ContinuousGeneratedByCat.homMk z.T ⋯",
@@ -193,7 +193,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB810.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (Y : Type) [inst : TopologicalSpace Y] (z : JBGeneratedSpaceOf Y),\n  ContinuousGeneratedByCat.adj.unit.app ((TopCat.toContinuousGeneratedByCat fun i => ↑(z.X i)).obj ↧Y) =\n    ContinuousGeneratedByCat.adjUnitIso.hom.app ((TopCat.toContinuousGeneratedByCat fun i => ↑(z.X i)).obj ↧Y)",
@@ -215,7 +215,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB810.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (Y : Type) [inst : TopologicalSpace Y] (z : JBGeneratedSpaceOf Y),\n  ContinuousGeneratedByCat.adj.counit.app ↧Y = ContinuousGeneratedByCat.adjCounit.app ↧Y",
@@ -237,7 +237,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB810.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (Y : Type) [inst : TopologicalSpace Y] (z : JBGeneratedSpaceOf Y),\n  TopCat.toGeneratedByTopCat.obj ↧Y = ↧(Topology.WithGeneratedByTopology (fun i => ↑(z.X i)) Y)",

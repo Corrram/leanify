@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapPointwiseFactorizationObjectValues.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFPoFaObVlQInputOf C),\n  ((S.u.functorCategory S.D).Z.obj S.f).obj S.X = (S.u.factorizationData (S.f.hom.app S.X)).Z",

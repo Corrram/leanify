@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapMappedGrpFunctorObjectValues.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFMapGrpFnObVQInputOf C),\n  ((CategoryTheory.Functor.mapGrpFunctor.obj S.F).obj S.X).X = S.F.obj.obj S.X.X",

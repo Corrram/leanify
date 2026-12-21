@@ -44,7 +44,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapOrderedRingMapDescriptions.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (D : OrderedRingMapInput), ⟨D, D.e.toOrderRingHom.copy D.f ⋯⟩ = ⟨D, D.e.toOrderRingHom⟩",

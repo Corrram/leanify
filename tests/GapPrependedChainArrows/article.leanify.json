@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapPrependedChainArrows.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFPrChArQInputOf C),\n  CategoryTheory.ComposableArrows.Precomp.map S.fst.snd S.snd.snd 0 1 ⋯ = S.snd.snd",

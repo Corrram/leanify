@@ -70,7 +70,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapRegularAssociateClasses.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (D : RegularAssociateInput),\n  ⟨D, associatesNonZeroDivisorsEquiv ⟨Associates.mkMonoidHom ↑D.a, ⋯⟩⟩ = ⟨D, Associates.mk D.a⟩",
@@ -91,7 +91,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapRegularAssociateClasses.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (D : UniqueUnitAssociateInput), ⟨D, associatesEquivOfUniqueUnits (Associates.mk D.a)⟩ = ⟨D, D.a⟩",

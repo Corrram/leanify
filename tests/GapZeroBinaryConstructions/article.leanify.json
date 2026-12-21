@@ -123,7 +123,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapZeroBinaryConstructions.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBZeroBinaryFanZeroLeft),\n  Sigma.casesOn x fun C snd =>\n    Sigma.casesOn snd fun c snd =>\n      Sigma.casesOn snd fun z snd =>\n        Prod.casesOn snd fun fst X =>\n          PLift.casesOn fst fun h =>\n            (CategoryTheory.Limits.binaryFanZeroLeftIsLimit X).lift (CategoryTheory.Limits.binaryFanZeroLeft X) =\n              CategoryTheory.CategoryStruct.id (CategoryTheory.Limits.binaryFanZeroLeft X).pt",
@@ -145,7 +145,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapZeroBinaryConstructions.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBZeroBinaryFanZeroRight),\n  Sigma.casesOn x fun C snd =>\n    Sigma.casesOn snd fun c snd =>\n      Sigma.casesOn snd fun z snd =>\n        Prod.casesOn snd fun fst X =>\n          PLift.casesOn fst fun h =>\n            (CategoryTheory.Limits.binaryFanZeroRightIsLimit X).lift (CategoryTheory.Limits.binaryFanZeroRight X) =\n              CategoryTheory.CategoryStruct.id (CategoryTheory.Limits.binaryFanZeroRight X).pt",
@@ -167,7 +167,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapZeroBinaryConstructions.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBZeroBinaryCofanZeroLeft),\n  Sigma.casesOn x fun C snd =>\n    Sigma.casesOn snd fun c snd =>\n      Sigma.casesOn snd fun z snd =>\n        Prod.casesOn snd fun fst X =>\n          PLift.casesOn fst fun h =>\n            (CategoryTheory.Limits.binaryCofanZeroLeftIsColimit X).desc (CategoryTheory.Limits.binaryCofanZeroLeft X) =\n              CategoryTheory.CategoryStruct.id (CategoryTheory.Limits.binaryCofanZeroLeft X).pt",
@@ -189,7 +189,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapZeroBinaryConstructions.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBZeroBinaryCofanZeroRight),\n  Sigma.casesOn x fun C snd =>\n    Sigma.casesOn snd fun c snd =>\n      Sigma.casesOn snd fun z snd =>\n        Prod.casesOn snd fun fst X =>\n          PLift.casesOn fst fun h =>\n            (CategoryTheory.Limits.binaryCofanZeroRightIsColimit X).desc\n                (CategoryTheory.Limits.binaryCofanZeroRight X) =\n              CategoryTheory.CategoryStruct.id (CategoryTheory.Limits.binaryCofanZeroRight X).pt",

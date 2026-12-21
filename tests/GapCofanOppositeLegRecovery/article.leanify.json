@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapCofanOppositeLegRecovery.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFCoFOpLgQInputOf C), (S.A.op.proj S.i).unop = S.A.inj S.i",

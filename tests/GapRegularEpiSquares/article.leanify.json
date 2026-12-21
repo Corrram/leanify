@@ -97,7 +97,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapRegularEpiSquares.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBRegularEpiFork),\n  Sigma.casesOn x fun C snd =>\n    Sigma.casesOn snd fun c snd =>\n      Sigma.casesOn snd fun X snd =>\n        Sigma.casesOn snd fun Y snd =>\n          Sigma.casesOn snd fun f snd =>\n            Sigma.casesOn snd fun g snd =>\n              Sigma.casesOn snd fun s h =>\n                have r := CategoryTheory.Cofork.IsColimit.regularEpi h;\n                CategoryTheory.CategoryStruct.comp r.left s.π = CategoryTheory.CategoryStruct.comp r.right s.π",
@@ -119,7 +119,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapRegularEpiSquares.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBRegularEpiBaseChange0),\n  Sigma.casesOn x fun C snd =>\n    Sigma.casesOn snd fun c snd =>\n      Sigma.casesOn snd fun P snd =>\n        Sigma.casesOn snd fun Q snd =>\n          Sigma.casesOn snd fun R snd =>\n            Sigma.casesOn snd fun S snd =>\n              Sigma.casesOn snd fun f snd =>\n                Sigma.casesOn snd fun g snd =>\n                  Sigma.casesOn snd fun h snd =>\n                    Sigma.casesOn snd fun k snd =>\n                      Sigma.casesOn snd fun fst snd =>\n                        PLift.casesOn (motive := fun x =>\n                          CategoryTheory.RegularEpi f ×\n                              CategoryTheory.Limits.IsColimit (CategoryTheory.Limits.PushoutCocone.mk h k ⋯) →\n                            Prop)\n                          fst\n                          (fun e snd =>\n                            Prod.casesOn snd fun r s =>\n                              have w := CategoryTheory.regularOfIsPushoutFstOfRegular r e s;\n                              CategoryTheory.CategoryStruct.comp w.left k =\n                                CategoryTheory.CategoryStruct.comp w.right k)\n                          snd",
@@ -141,7 +141,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapRegularEpiSquares.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBRegularEpiBaseChange1),\n  Sigma.casesOn x fun C snd =>\n    Sigma.casesOn snd fun c snd =>\n      Sigma.casesOn snd fun P snd =>\n        Sigma.casesOn snd fun Q snd =>\n          Sigma.casesOn snd fun R snd =>\n            Sigma.casesOn snd fun S snd =>\n              Sigma.casesOn snd fun f snd =>\n                Sigma.casesOn snd fun g snd =>\n                  Sigma.casesOn snd fun h snd =>\n                    Sigma.casesOn snd fun k snd =>\n                      Sigma.casesOn snd fun fst snd =>\n                        PLift.casesOn (motive := fun x =>\n                          CategoryTheory.RegularEpi g ×\n                              CategoryTheory.Limits.IsColimit (CategoryTheory.Limits.PushoutCocone.mk h k ⋯) →\n                            Prop)\n                          fst\n                          (fun e snd =>\n                            Prod.casesOn snd fun r s =>\n                              have w := CategoryTheory.regularOfIsPushoutSndOfRegular r e s;\n                              CategoryTheory.CategoryStruct.comp w.left h =\n                                CategoryTheory.CategoryStruct.comp w.right h)\n                          snd",

@@ -96,7 +96,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1014.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (z : JBDetPairingOf),\n  z.w\n      (((exteriorPower.pairingDual (↑z.R) (↑z.V) z.n) ((exteriorPower.ιMulti (↑z.R) z.n) z.f))\n        ((exteriorPower.ιMulti (↑z.R) z.n) z.v)) =\n    z.w (Matrix.of fun i j => (z.f j) (z.v i)).det",
@@ -117,7 +117,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1014.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (z : JBDetPairingOf),\n  ((exteriorPower.alternatingMapToDual (↑z.R) (↑z.V) z.n) z.f) ((exteriorPower.ιMulti (↑z.R) z.n) z.v) =\n    (Matrix.of fun i j => (z.f j) (z.v i)).det",
@@ -138,7 +138,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1014.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (z : JBDetPairingOf),\n  (exteriorPower.pairingDual (↑z.R) (↑z.V) z.n) ((exteriorPower.ιMulti (↑z.R) z.n) z.f) =\n    (exteriorPower.alternatingMapToDual (↑z.R) (↑z.V) z.n) z.f",

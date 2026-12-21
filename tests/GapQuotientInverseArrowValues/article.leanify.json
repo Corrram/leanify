@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapQuotientInverseArrowValues.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (S : JFQuInArVaQInputOf),\n  CategoryTheory.Quotient.inv S.r ((CategoryTheory.Quotient.functor S.r).map S.f) =\n    (CategoryTheory.Quotient.functor S.r).map (CategoryTheory.Groupoid.inv S.f)",

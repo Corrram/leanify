@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapLocalizationNegativeFractionValues.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFLocNeFrVQInputOf C),\n  CategoryTheory.Localization.Preadditive.neg' S.W (S.f.map S.L ⋯) = S.f.neg.map S.L ⋯",

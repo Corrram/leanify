@@ -97,7 +97,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1177.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (E : Type) [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E] (z : JBDualMomentOf E),\n  have x := z.m;\n  have x := ⋯;\n  (StrongDual.toLp z.μ 2) z.f = MeasureTheory.MemLp.toLp ⇑z.f ⋯",
@@ -119,7 +119,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1177.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (E : Type) [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E] (z : JBDualMomentOf E),\n  have x := z.m;\n  have x := ⋯;\n  (StrongDual.toLpₗ z.μ 2) z.g = (StrongDual.toLp z.μ 2) z.g",
@@ -141,7 +141,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1177.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (E : Type) [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E] (z : JBDualMomentOf E),\n  have x := z.m;\n  have x := ⋯;\n  (StrongDual.toLp z.μ 2) (z.f + z.g) = (StrongDual.toLp z.μ 2) z.f + (StrongDual.toLp z.μ 2) z.g",

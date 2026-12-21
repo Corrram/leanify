@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapMulticoforkPushoutLegs.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBMulticoforkPushoutLeg),\n  Sigma.casesOn x fun C snd =>\n    Sigma.casesOn snd fun c snd =>\n      Sigma.casesOn snd fun J snd =>\n        Sigma.casesOn snd fun a snd =>\n          Sigma.casesOn snd fun I snd =>\n            Prod.casesOn snd fun fst snd =>\n              PLift.casesOn fst fun h =>\n                Prod.casesOn snd fun fst s =>\n                  PLift.casesOn fst fun k =>\n                    (CategoryTheory.Limits.Multicofork.IsColimit.isPushout.multicofork h k s).π (J.fst default) = s.inl",

@@ -97,7 +97,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapMulCongruenceChains.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (X : Type) [inst : Monoid X] (D : MulCongLayer X),\n  ⟨D.fst, Con.correspondence D.snd⟩ = ⟨D.fst, Con.mapOfSurjective D.fst.mkMulHom ⋯ ⋯⟩",
@@ -119,7 +119,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapMulCongruenceChains.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (X : Type) [inst : Monoid X] (D : MulCongLayer X),\n  ⟨D.fst, Con.mapGen ⇑D.fst.mkMulHom⟩ = ⟨D.fst, Con.mapOfSurjective D.fst.mkMulHom ⋯ ⋯⟩",

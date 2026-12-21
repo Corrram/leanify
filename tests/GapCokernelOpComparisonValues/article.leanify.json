@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapCokernelOpComparisonValues.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFCoOpCoVQInputOf C),\n  (CategoryTheory.cokernelOpUnop S.f).hom = (CategoryTheory.kernelUnopOp S.f.op).unop.hom",

@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapEnrichedIdentityMaps.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] [inst_1 : CategoryTheory.MonoidalCategory C] (S : JFEnIdHmQInputOf C),\n  (CategoryTheory.EnrichedFunctor.id C S.D).map S.X S.Y = CategoryTheory.CategoryStruct.id (S.X ⟶[C] S.Y)",

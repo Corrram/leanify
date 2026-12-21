@@ -136,7 +136,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapGeneratorExtensionMaps.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (R : Type) [inst : CommRing R] (A : Type) [inst_1 : CommRing A] [inst_2 : Algebra R A] (G H : GeneratorFamilyData R A)\n  (f : GeneratorMorphData R A),\n  f.fst = G ∧ f.snd.fst = H →\n    ∀ (x : GeneratorInputPolynomial R A),\n      x.fst = f →\n        ⟨x.fst.snd.fst.snd.toExtension, x.fst.snd.snd.toExtensionHom.toAlgHom x.snd⟩ =\n          ⟨x.fst.snd.fst.snd.toExtension, x.fst.snd.snd.toAlgHom x.snd⟩",
@@ -158,7 +158,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapGeneratorExtensionMaps.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (R : Type) [inst : CommRing R] (A : Type) [inst_1 : CommRing A] [inst_2 : Algebra R A] (G : GeneratorFamilyData R A),\n  ⟨⟨G, ⟨G, Algebra.Generators.Hom.id G.snd⟩⟩.fst.snd.toExtension,\n      ⟨⟨G, ⟨G, Algebra.Generators.Hom.id G.snd⟩⟩.snd.fst.snd.toExtension,\n        ⟨G, ⟨G, Algebra.Generators.Hom.id G.snd⟩⟩.snd.snd.toExtensionHom⟩⟩ =\n    ⟨G.snd.toExtension, ⟨G.snd.toExtension, Algebra.Extension.Hom.id G.snd.toExtension⟩⟩",

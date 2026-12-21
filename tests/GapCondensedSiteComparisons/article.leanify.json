@@ -97,7 +97,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapCondensedSiteComparisons.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBSiteProfiniteCompHaus),\n  have S := x;\n  have e := (Condensed.ProfiniteCompHaus.equivalence (Type 1)).counitIso.app S;\n  CategoryTheory.CategoryStruct.comp e.hom e.inv =\n    CategoryTheory.CategoryStruct.id\n      (((Condensed.ProfiniteCompHaus.equivalence (Type 1)).inverse.comp\n            (Condensed.ProfiniteCompHaus.equivalence (Type 1)).functor).obj\n        S)",
@@ -119,7 +119,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapCondensedSiteComparisons.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBSiteStoneanCompHaus),\n  have S := x;\n  have e := (Condensed.StoneanCompHaus.equivalence (Type 1)).counitIso.app S;\n  CategoryTheory.CategoryStruct.comp e.hom e.inv =\n    CategoryTheory.CategoryStruct.id\n      (((Condensed.StoneanCompHaus.equivalence (Type 1)).inverse.comp\n            (Condensed.StoneanCompHaus.equivalence (Type 1)).functor).obj\n        S)",
@@ -141,7 +141,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapCondensedSiteComparisons.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBSiteStoneanProfinite),\n  have S := x;\n  have e := (Condensed.StoneanProfinite.equivalence (Type 1)).counitIso.app S;\n  CategoryTheory.CategoryStruct.comp e.hom e.inv =\n    CategoryTheory.CategoryStruct.id\n      (((Condensed.StoneanProfinite.equivalence (Type 1)).inverse.comp\n            (Condensed.StoneanProfinite.equivalence (Type 1)).functor).obj\n        S)",

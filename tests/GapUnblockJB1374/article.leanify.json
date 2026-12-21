@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1374.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (E : Type) [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E] (z : JBPointedClosureOf E),\n  ↑z.K.closure = closure ↑z.K",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1374.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (E : Type) [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E] (z : JBPointedClosureOf E), 0 ∈ z.K.closure",

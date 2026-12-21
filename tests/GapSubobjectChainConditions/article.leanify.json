@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapSubobjectChainConditions.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBSubobjectArtinianTest),\n  Sigma.casesOn x fun C snd =>\n    Sigma.casesOn snd fun c snd =>\n      Sigma.casesOn snd fun X snd =>\n        Sigma.casesOn snd fun Y snd =>\n          Sigma.casesOn snd fun f snd =>\n            Prod.casesOn snd fun fst snd =>\n              PLift.casesOn fst fun h => PLift.casesOn snd fun k => CategoryTheory.isArtinianObject X",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapSubobjectChainConditions.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBSubobjectNoetherianTest),\n  Sigma.casesOn x fun C snd =>\n    Sigma.casesOn snd fun c snd =>\n      Sigma.casesOn snd fun X snd =>\n        Sigma.casesOn snd fun Y snd =>\n          Sigma.casesOn snd fun f snd =>\n            Prod.casesOn snd fun fst snd =>\n              PLift.casesOn fst fun h => PLift.casesOn snd fun k => CategoryTheory.isNoetherianObject X",

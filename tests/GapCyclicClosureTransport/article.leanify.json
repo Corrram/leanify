@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapCyclicClosureTransport.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (D : MulCyclicClosureInput),\n  ⟨⟨D.fst, (LinearOrderedCommGroup.closure_equiv_closure D.fst.x D.fst.y ⋯) D.snd⟩.fst,\n      (LinearOrderedCommGroup.closure_equiv_closure\n            ⟨D.fst, (LinearOrderedCommGroup.closure_equiv_closure D.fst.x D.fst.y ⋯) D.snd⟩.fst.x\n            ⟨D.fst, (LinearOrderedCommGroup.closure_equiv_closure D.fst.x D.fst.y ⋯) D.snd⟩.fst.y ⋯).symm\n        ⟨D.fst, (LinearOrderedCommGroup.closure_equiv_closure D.fst.x D.fst.y ⋯) D.snd⟩.snd⟩ =\n    D",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapCyclicClosureTransport.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (D : AddCyclicClosureInput),\n  ⟨⟨D.fst, (LinearOrderedAddCommGroup.closure_equiv_closure D.fst.x D.fst.y ⋯) D.snd⟩.fst,\n      (LinearOrderedAddCommGroup.closure_equiv_closure\n            ⟨D.fst, (LinearOrderedAddCommGroup.closure_equiv_closure D.fst.x D.fst.y ⋯) D.snd⟩.fst.x\n            ⟨D.fst, (LinearOrderedAddCommGroup.closure_equiv_closure D.fst.x D.fst.y ⋯) D.snd⟩.fst.y ⋯).symm\n        ⟨D.fst, (LinearOrderedAddCommGroup.closure_equiv_closure D.fst.x D.fst.y ⋯) D.snd⟩.snd⟩ =\n    D",

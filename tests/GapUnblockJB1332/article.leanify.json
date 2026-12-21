@@ -70,7 +70,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1332.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (z : JBUnitaryChartOf),\n  (have x := z.fi;\n    have x := z.di;\n    ↑(Matrix.UnitaryGroup.embeddingGL z.U) z.x z.i) =\n    have x := z.fi;\n    have x := z.di;\n    ↑(Matrix.UnitaryGroup.toGL z.U) z.x z.i",
@@ -92,7 +92,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1332.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (z : JBUnitaryChartOf),\n  have x := z.fi;\n  have x := z.di;\n  Matrix.UnitaryGroup.toGL (z.U * z.V) = Matrix.UnitaryGroup.toGL z.U * Matrix.UnitaryGroup.toGL z.V",

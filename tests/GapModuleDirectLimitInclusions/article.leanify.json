@@ -123,7 +123,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapModuleDirectLimitInclusions.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (R : Type) [inst : Ring R] (I : Type) [inst_1 : Preorder I] (D : ModuleDiagram R I) (x : ModuleStageVector R I),\n  x.fst = D →\n    (let d := x.fst;\n      ⟨d,\n        let G := ModuleCat.directLimitDiagram d.F d.map;\n        have v := x.snd.snd;\n        (ModuleCat.Hom.hom ((ModuleCat.directLimitCocone d.F d.map).ι.app x.snd.fst)) v⟩) =\n      let d := x.fst;\n      ⟨d, (Module.DirectLimit.of R I d.F d.map x.snd.fst) x.snd.snd⟩",
@@ -145,7 +145,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapModuleDirectLimitInclusions.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (R : Type) [inst : Ring R] (I : Type) [inst_1 : Preorder I] (D : ModuleDiagram R I) (x : ModuleStageVector R I),\n  x.fst = D →\n    (let d := x.fst;\n      ⟨d,\n        let C := ModuleCat.directLimitCocone d.F d.map;\n        (ModuleCat.Hom.hom ((ModuleCat.directLimitIsColimit d.F d.map).desc C))\n          ((ModuleCat.Hom.hom (C.ι.app x.snd.fst)) x.snd.snd)⟩) =\n      let d := x.fst;\n      ⟨d, (Module.DirectLimit.of R I d.F d.map x.snd.fst) x.snd.snd⟩",

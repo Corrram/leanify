@@ -149,7 +149,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB883.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (z : JBSequentialFiniteOf), (LightProfinite.Extend.cone (CategoryTheory.Functor.id LightProfinite) z.S).pt = z.S",
@@ -171,7 +171,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB883.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (z : JBSequentialFiniteOf), z.S.asLimit'.lift z.S.asLimitCone' = CategoryTheory.CategoryStruct.id z.S.asLimitCone'.pt",
@@ -193,7 +193,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB883.Proofs",
    "meaningful": "True",
    "lean": "∀ (z : JBSequentialFiniteOf), z.S.lim'.cone = z.S.asLimitCone'",
    "justification": "GapUnblockJB883.Proofs.proof2",
@@ -214,7 +214,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB883.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (z : JBSequentialFiniteOf),\n  (LightProfinite.Extend.isLimitCone z.S.asLimitCone (CategoryTheory.Functor.id LightProfinite) z.S.asLimit\n          z.S.asLimit).lift\n      z.S.asLimitCone' =\n    z.S.lim'.isLimit.lift z.S.asLimitCone'",
@@ -236,7 +236,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB883.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (z : JBSequentialFiniteOf),\n  (LightProfinite.Extend.isColimitCocone z.S.asLimitCone (CategoryTheory.Functor.id LightProfiniteᵒᵖ) z.S.asLimit\n          z.S.asLimit.op).desc\n      (LightProfinite.Extend.cocone (CategoryTheory.Functor.id LightProfiniteᵒᵖ) z.S) =\n    CategoryTheory.CategoryStruct.id\n      (LightProfinite.Extend.cocone (CategoryTheory.Functor.id LightProfiniteᵒᵖ) z.S.asLimitCone.pt).pt",

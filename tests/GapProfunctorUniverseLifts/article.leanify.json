@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapProfunctorUniverseLifts.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFPrUvLiQInputOf C),\n  (S.P.ulift1.obj S.X).obj (Opposite.op S.Y) =\n      ((CategoryTheory.Profunctor.ulift.{1, 0, 0, 0, 0, 0} S.P).obj S.X).obj (Opposite.op S.Y) ∧\n    (S.P.ulift1.obj S.X).obj (Opposite.op S.Y) = ULift.{1, 0} ((S.P.obj S.X).obj (Opposite.op S.Y))",

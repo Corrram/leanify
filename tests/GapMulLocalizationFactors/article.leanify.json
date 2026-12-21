@@ -136,7 +136,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapMulLocalizationFactors.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (X : Type) [inst : CommMonoid X] (Y : Type) [inst_1 : CommMonoid Y] (D : MulLocalizationFactors X Y),\n  (let a := D.fst;\n    let b := D.snd.fst;\n    have g := D.snd.snd;\n    let t := a * b;\n    Submonoid.LocalizationMap.AwayMap.invSelf t g) =\n    let a := D.fst;\n    let b := D.snd.fst;\n    have g := D.snd.snd;\n    let t := a * b;\n    (Localization.Away.mulEquivOfQuotient t g) (Localization.Away.invSelf t)",
@@ -158,7 +158,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapMulLocalizationFactors.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (X : Type) [inst : CommMonoid X] (Y : Type) [inst_1 : CommMonoid Y] (D : MulLocalizationFactors X Y),\n  (let a := D.fst;\n    let b := D.snd.fst;\n    let g := D.snd.snd;\n    let t := a * b;\n    (Submonoid.LocalizationMap.AwayMap.lift t (Localization.Away.monoidOf t) ⋯) ((Localization.Away.monoidOf t) b)) =\n    have b := D.snd.fst;\n    have g := D.snd.snd;\n    g b",
@@ -180,7 +180,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapMulLocalizationFactors.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (X : Type) [inst : CommMonoid X] (Y : Type) [inst_1 : CommMonoid Y] (D : MulLocalizationFactors X Y),\n  (let a := D.fst;\n    let b := D.snd.fst;\n    have g := D.snd.snd;\n    (Submonoid.LocalizationMap.awayToAwayRight a (Localization.Away.monoidOf a) b g)\n      ((Localization.Away.monoidOf a) b)) =\n    have b := D.snd.fst;\n    have g := D.snd.snd;\n    g b",

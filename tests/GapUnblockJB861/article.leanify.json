@@ -175,7 +175,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB861.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (z : JBHoProductOf),\n  (SSet.Truncated.HomotopyCategory.BinaryProduct.functorCompInverseIso z.X z.Y).hom.app\n      (SSet.Truncated.HomotopyCategory.mk (z.x, z.y)) =\n    CategoryTheory.CategoryStruct.id\n      (((SSet.Truncated.HomotopyCategory.BinaryProduct.functor z.X z.Y).comp\n            (SSet.Truncated.HomotopyCategory.BinaryProduct.inverse z.X z.Y)).obj\n        (SSet.Truncated.HomotopyCategory.mk (z.x, z.y)))",
@@ -197,7 +197,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB861.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (z : JBHoProductOf),\n  (SSet.Truncated.HomotopyCategory.BinaryProduct.inverseCompFunctorIso z.X z.Y).hom.app\n      (SSet.Truncated.HomotopyCategory.mk z.x, SSet.Truncated.HomotopyCategory.mk z.y) =\n    CategoryTheory.CategoryStruct.id\n      (((SSet.Truncated.HomotopyCategory.BinaryProduct.inverse z.X z.Y).comp\n            (SSet.Truncated.HomotopyCategory.BinaryProduct.functor z.X z.Y)).obj\n        (SSet.Truncated.HomotopyCategory.mk z.x, SSet.Truncated.HomotopyCategory.mk z.y))",
@@ -219,7 +219,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB861.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (z : JBHoProductOf),\n  (SSet.Truncated.HomotopyCategory.BinaryProduct.mapHomotopyCategoryProdIdCompInverseIso z.Y z.f).hom.app\n      (SSet.Truncated.HomotopyCategory.mk z.x, SSet.Truncated.HomotopyCategory.mk z.y) =\n    CategoryTheory.CategoryStruct.id\n      ((((SSet.Truncated.mapHomotopyCategory z.f).prod (CategoryTheory.Functor.id z.Y.HomotopyCategory)).comp\n            (SSet.Truncated.HomotopyCategory.BinaryProduct.inverse z.X z.Y)).obj\n        (SSet.Truncated.HomotopyCategory.mk z.x, SSet.Truncated.HomotopyCategory.mk z.y))",
@@ -241,7 +241,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB861.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (z : JBHoProductOf),\n  (SSet.Truncated.HomotopyCategory.BinaryProduct.idProdMapHomotopyCategoryCompInverseIso z.X z.g).hom.app\n      (SSet.Truncated.HomotopyCategory.mk z.x, SSet.Truncated.HomotopyCategory.mk z.y) =\n    CategoryTheory.CategoryStruct.id\n      ((((CategoryTheory.Functor.id z.X.HomotopyCategory).prod (SSet.Truncated.mapHomotopyCategory z.g)).comp\n            (SSet.Truncated.HomotopyCategory.BinaryProduct.inverse z.X z.Y)).obj\n        (SSet.Truncated.HomotopyCategory.mk z.x, SSet.Truncated.HomotopyCategory.mk z.y))",
@@ -263,7 +263,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB861.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (z : JBHoProductOf),\n  (SSet.Truncated.HomotopyCategory.BinaryProduct.inverseCompMapHomotopyCategoryFstIso z.X z.Y).hom.app\n      (SSet.Truncated.HomotopyCategory.mk z.x, SSet.Truncated.HomotopyCategory.mk z.y) =\n    CategoryTheory.CategoryStruct.id\n      (((SSet.Truncated.HomotopyCategory.BinaryProduct.inverse z.X z.Y).comp\n            (SSet.Truncated.mapHomotopyCategory (CategoryTheory.SemiCartesianMonoidalCategory.fst z.X z.Y))).obj\n        (SSet.Truncated.HomotopyCategory.mk z.x, SSet.Truncated.HomotopyCategory.mk z.y))",
@@ -285,7 +285,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB861.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (z : JBHoProductOf),\n  (SSet.Truncated.HomotopyCategory.BinaryProduct.inverseCompMapHomotopyCategorySndIso z.X z.Y).hom.app\n      (SSet.Truncated.HomotopyCategory.mk z.x, SSet.Truncated.HomotopyCategory.mk z.y) =\n    CategoryTheory.CategoryStruct.id\n      (((SSet.Truncated.HomotopyCategory.BinaryProduct.inverse z.X z.Y).comp\n            (SSet.Truncated.mapHomotopyCategory (CategoryTheory.SemiCartesianMonoidalCategory.snd z.X z.Y))).obj\n        (SSet.Truncated.HomotopyCategory.mk z.x, SSet.Truncated.HomotopyCategory.mk z.y))",

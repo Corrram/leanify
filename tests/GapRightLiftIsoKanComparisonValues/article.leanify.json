@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapRightLiftIsoKanComparisonValues.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallBicategory C] (S : JFRiLiIsKaCoVQInputOf C), S.h.ofIsoKan S.e = S.v",

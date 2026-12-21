@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapStructureClosures.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBClosedLanguageSymbol),\n  Sigma.casesOn x fun L snd =>\n    Sigma.casesOn snd fun s snd =>\n      Sigma.casesOn snd fun n snd => Prod.casesOn snd fun f p => FirstOrder.Language.ClosedUnder f ↑p",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapStructureClosures.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBStructureAge), Sigma.casesOn x fun L s => (L.age ℕ).Nonempty ∧ FirstOrder.Language.Hereditary (L.age ℕ)",

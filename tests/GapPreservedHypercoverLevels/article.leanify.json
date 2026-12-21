@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapPreservedHypercoverLevels.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFPrHyLvQInputOf C),\n  S.E.IsPreservedBy S.F S.K → (S.E.map S.F).sieve₀ ∈ S.K (S.F.obj S.X)",

@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapMappedSquareComparisons.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBFunctorialPullbackCone),\n  Sigma.casesOn x fun C snd =>\n    Sigma.casesOn snd fun c snd =>\n      Sigma.casesOn snd fun X snd =>\n        Sigma.casesOn snd fun Y snd =>\n          Sigma.casesOn snd fun Z snd =>\n            Sigma.casesOn snd fun f snd =>\n              Sigma.casesOn snd fun g snd =>\n                Sigma.casesOn snd fun a snd =>\n                  Sigma.casesOn snd fun G x =>\n                    have e := a.isLimitMapConeEquiv G;\n                    e (e.symm x) = x",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapMappedSquareComparisons.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBFunctorialPushoutCocone),\n  Sigma.casesOn x fun C snd =>\n    Sigma.casesOn snd fun c snd =>\n      Sigma.casesOn snd fun X snd =>\n        Sigma.casesOn snd fun Y snd =>\n          Sigma.casesOn snd fun Z snd =>\n            Sigma.casesOn snd fun f snd =>\n              Sigma.casesOn snd fun g snd =>\n                Sigma.casesOn snd fun a snd =>\n                  Sigma.casesOn snd fun G x =>\n                    have e := a.isColimitMapCoconeEquiv G;\n                    e (e.symm x) = x",

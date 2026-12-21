@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapIdentitySliceVertices.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] [inst_1 : CategoryTheory.Limits.HasLimits C] (A : JFFVaCovOf C),\n  (CategoryTheory.Limits.limit.isLimitToOver A.snd).lift (CategoryTheory.Limits.limit.toUnder A.snd) =\n    CategoryTheory.CategoryStruct.id (CategoryTheory.Limits.limit.toUnder A.snd).pt",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapIdentitySliceVertices.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] [inst_1 : CategoryTheory.Limits.HasColimits C] (A : JFFVaCovOf C),\n  (CategoryTheory.Limits.colimit.isColimitToOver A.snd).desc (CategoryTheory.Limits.colimit.toOver A.snd) =\n    CategoryTheory.CategoryStruct.id (CategoryTheory.Limits.colimit.toOver A.snd).pt",

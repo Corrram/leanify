@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapRingLanguageOperations.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBRingSymbolEvaluation),\n  Prod.casesOn x fun t snd =>\n    Prod.casesOn snd fun u v =>\n      FirstOrder.Language.Term.realize v (FirstOrder.Ring.addFunc.apply₂ t u) =\n          FirstOrder.Language.Term.realize v t + FirstOrder.Language.Term.realize v u ∧\n        FirstOrder.Language.Term.realize v (FirstOrder.Ring.mulFunc.apply₂ t u) =\n            FirstOrder.Language.Term.realize v t * FirstOrder.Language.Term.realize v u ∧\n          FirstOrder.Language.Term.realize v (FirstOrder.Ring.negFunc.apply₁ t) =\n              -FirstOrder.Language.Term.realize v t ∧\n            FirstOrder.Language.Term.realize v (FirstOrder.Language.Constants.term FirstOrder.Ring.zeroFunc) = 0 ∧\n              FirstOrder.Language.Term.realize v (FirstOrder.Language.Constants.term FirstOrder.Ring.oneFunc) = 1",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapRingLanguageOperations.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBRingSymbolIsomorphism),\n  have e := x;\n  ∀ (x : ℚ), (FirstOrder.Ring.languageEquivEquivRingEquiv.symm e) x = e x",

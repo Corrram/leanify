@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapIndPresentationComparisons.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBIndCocone),\n  Sigma.casesOn x fun C snd =>\n    Sigma.casesOn snd fun c snd =>\n      Sigma.casesOn snd fun A snd =>\n        PLift.casesOn snd fun h =>\n          h.presentation.coconeIsColimit.desc h.presentation.cocone =\n            CategoryTheory.CategoryStruct.id h.presentation.cocone.pt",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapIndPresentationComparisons.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBIndPresentationYoneda),\n  Sigma.casesOn x fun C snd =>\n    Sigma.casesOn snd fun c X =>\n      have e := X.colimitPresentationCompYoneda;\n      CategoryTheory.CategoryStruct.comp e.hom e.inv =\n        CategoryTheory.CategoryStruct.id\n          (CategoryTheory.Limits.colimit (X.presentation.F.comp CategoryTheory.Ind.yoneda))",

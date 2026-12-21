@@ -123,7 +123,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapGeneratorDifferentials.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (R : Type) [inst : CommRing R] (A : Type) [inst_1 : CommRing A] [inst_2 : Algebra R A] (G : GeneratorFamilyData R A)\n  (i : GeneratorDirection R A),\n  i.fst = G →\n    ⟨i.fst.snd.toExtension, i.fst.snd.cotangentSpaceBasis i.snd⟩ =\n      ⟨i.fst.snd.toExtension,\n        1 ⊗ₜ[i.fst.snd.toExtension.Ring] (KaehlerDifferential.D R i.fst.snd.toExtension.Ring) (MvPolynomial.X i.snd)⟩",
@@ -145,7 +145,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapGeneratorDifferentials.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (R : Type) [inst : CommRing R] (A : Type) [inst_1 : CommRing A] [inst_2 : Algebra R A] (G : GeneratorFamilyData R A)\n  (p : GeneratorRelationDirection R A),\n  p.fst = G →\n    ((p.fst.snd.cotangentRestrict ⋯) (Algebra.Extension.Cotangent.mk p.snd.2)) p.snd.1 =\n      (MvPolynomial.aeval p.fst.snd.val) ((MvPolynomial.pderiv p.snd.1) ↑p.snd.2)",

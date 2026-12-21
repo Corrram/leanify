@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapFiberPullbackProjectionValues.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFFiPuPrVaQInputOf C),\n  S.p.obj ((HasFibers.ι S.X).obj (HasFibers.mkPullback S.f ⋯)) = S.X",

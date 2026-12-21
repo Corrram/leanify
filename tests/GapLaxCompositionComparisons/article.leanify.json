@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapLaxCompositionComparisons.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallBicategory C] (S : JFLaCmCpQInputOf C),\n  S.F.mapComp' S.f S.g (CategoryTheory.CategoryStruct.comp S.f S.g) ⋯ = S.F.mapComp S.f S.g",

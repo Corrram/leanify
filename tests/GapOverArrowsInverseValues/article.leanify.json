@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapOverArrowsInverseValues.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFOvArInVQInputOf C),\n  (CategoryTheory.ConcreteCategory.hom (CategoryTheory.OverPresheafAux.OverArrows.costructuredArrowIso S.s S.t).inv)\n      S.f =\n    CategoryTheory.OverPresheafAux.OverArrows.yonedaArrow S.f.left ⋯",

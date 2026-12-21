@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapWideDiagramUniverseChanges.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBWidePullbackULift),\n  Sigma.casesOn x fun J x =>\n    have e := CategoryTheory.Limits.WidePullbackShape.uliftEquivalence.counitIso.app x;\n    CategoryTheory.CategoryStruct.comp e.hom e.inv =\n      CategoryTheory.CategoryStruct.id\n        ((CategoryTheory.Limits.WidePullbackShape.uliftEquivalence.inverse.comp\n              CategoryTheory.Limits.WidePullbackShape.uliftEquivalence.functor).obj\n          x)",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapWideDiagramUniverseChanges.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBWidePushoutULift),\n  Sigma.casesOn x fun J x =>\n    have e := CategoryTheory.Limits.WidePushoutShape.uliftEquivalence.counitIso.app x;\n    CategoryTheory.CategoryStruct.comp e.hom e.inv =\n      CategoryTheory.CategoryStruct.id\n        ((CategoryTheory.Limits.WidePushoutShape.uliftEquivalence.inverse.comp\n              CategoryTheory.Limits.WidePushoutShape.uliftEquivalence.functor).obj\n          x)",

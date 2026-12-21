@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapIncludedReflectionMaps.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFInRfMpQInputOf C),\n  (CategoryTheory.unitCompPartialBijectiveAux S.A S.B).symm S.f =\n    CategoryTheory.CategoryStruct.comp ((CategoryTheory.reflectorAdjunction S.i).unit.app S.A) S.f",

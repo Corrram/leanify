@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1445.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (z : JBAlgebraMapUnitSampleOf),\n  have x := z.nr;\n  have x := z.na;\n  ↑((Units.mapContinuousMulEquiv z.e) z.u) = z.e ↑z.u",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1445.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (z : JBAlgebraMapUnitSampleOf),\n  let x := z.nr;\n  have x_1 := z.na;\n  ContinuousMulEquiv.Simps.symm_apply z.Aˣ z.Aˣ (Units.mapContinuousMulEquiv z.e)\n      ((Units.mapContinuousMulEquiv z.e) z.u) =\n    z.u",

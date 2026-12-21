@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapCoverMultiequalizerProjectionValues.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFCoMuPrVaQInputOf C),\n  CategoryTheory.CategoryStruct.comp (S.V.toMultiequalizer S.P)\n      (CategoryTheory.Limits.Multiequalizer.ι (S.V.index S.P) S.i) =\n    S.P.map S.i.f.op",

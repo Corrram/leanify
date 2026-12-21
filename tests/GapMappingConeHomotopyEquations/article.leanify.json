@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapMappingConeHomotopyEquations.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBMappingConeContractible),\n  Sigma.casesOn x fun C snd =>\n    Sigma.casesOn snd fun c snd =>\n      Sigma.casesOn snd fun a snd =>\n        Sigma.casesOn snd fun fst K =>\n          PLift.casesOn fst fun h =>\n            have t := CochainComplex.mappingCone.homotopyToZeroOfId K;\n            ∀ (i j : ℤ), ¬(ComplexShape.up ℤ).Rel j i → t.hom i j = 0",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapMappingConeHomotopyEquations.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBMappingConeRotationWitness),\n  Sigma.casesOn x fun C snd =>\n    Sigma.casesOn snd fun c snd =>\n      Sigma.casesOn snd fun a snd =>\n        Sigma.casesOn snd fun fst snd =>\n          PLift.casesOn fst fun h =>\n            Sigma.casesOn snd fun K snd =>\n              Sigma.casesOn snd fun L f =>\n                have t := CochainComplex.mappingCone.rotateHomotopyEquivComm₂Homotopy f;\n                ∀ (i j : ℤ), ¬(ComplexShape.up ℤ).Rel j i → t.hom i j = 0",

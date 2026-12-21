@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapQuasiCompactOpenCovers.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBQuasiCompactRecovery), Sigma.casesOn x fun S U => U.forgetQc.ofQuasiCompactCover = U",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapQuasiCompactOpenCovers.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBQuasiCompactResize),\n  Sigma.casesOn x fun S U => AlgebraicGeometry.QuasiCompactCover U.forgetQc.qculift.toPreZeroHypercover",

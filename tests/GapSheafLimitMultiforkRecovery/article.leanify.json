@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapSheafLimitMultiforkRecovery.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFShLiMuReVQInputOf C),\n  (CategoryTheory.Sheaf.isLimitMultiforkOfIsLimit S.F S.A S.h S.X S.V).lift (S.V.multifork S.A.pt) =\n    CategoryTheory.CategoryStruct.id (S.V.multifork S.A.pt).pt",

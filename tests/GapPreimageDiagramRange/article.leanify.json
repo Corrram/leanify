@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapPreimageDiagramRange.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFPreImDgRaQInputOf C),\n  have a := S.x;\n  (CategoryTheory.ConcreteCategory.hom (S.F.map S.f)) ↑a ∈ S.s",

@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapRightwardsSquareOpposites.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFRiSqOpQInputOf C),\n  (CategoryTheory.CostructuredArrow.left\n        ((CategoryTheory.TwoSquare.structuredArrowRightwardsOpEquivalence.functor S.w S.g).obj\n          (Opposite.op S.f))).right =\n    Opposite.unop (CategoryTheory.StructuredArrow.right S.f).left",

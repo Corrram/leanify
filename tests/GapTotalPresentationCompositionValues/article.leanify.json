@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapTotalPresentationCompositionValues.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFToPrCoVlQInputOf C),\n  have h := S.f.comp S.g;\n  h.base = CategoryTheory.CategoryStruct.comp S.f.base S.g.base ∧\n    h.hom = CategoryTheory.CategoryStruct.comp S.f.hom S.g.hom",

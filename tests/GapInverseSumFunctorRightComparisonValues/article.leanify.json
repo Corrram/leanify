@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapInverseSumFunctorRightComparisonValues.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFInvSuFuRiCvVQInputOf C),\n  (CategoryTheory.Sum.functorEquivInverseCompWhiskeringLeftInrIso.hom.app (S.F, S.G)).app S.X =\n    CategoryTheory.CategoryStruct.id\n      ((((CategoryTheory.Sum.functorEquiv C S.D S.E).inverse.comp\n                ((CategoryTheory.Functor.whiskeringLeft S.D (C ⊕ S.D) S.E).obj (CategoryTheory.Sum.inr_ C S.D))).obj\n            (S.F, S.G)).obj\n        S.X)",

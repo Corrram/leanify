@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapMonadComparisonAdjointObjects.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFMonadCompAdjQInputOf C),\n  (CategoryTheory.Monad.MonadicityInternal.leftAdjointComparison S.u).obj S.X =\n    CategoryTheory.Monad.MonadicityInternal.comparisonLeftAdjointObj S.u S.X",

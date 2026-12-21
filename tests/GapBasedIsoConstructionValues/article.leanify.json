@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapBasedIsoConstructionValues.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFBaIsCnVaQInputOf C),\n  (CategoryTheory.BasedNatIso.mkNatIso S.e ⋯).hom.toNatTrans = S.e.hom",

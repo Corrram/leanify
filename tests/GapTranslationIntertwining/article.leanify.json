@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapTranslationIntertwining.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (G : Type) [inst : AddCommGroup G] (D : MarkedTranslationIntertwiner G),\n  (AddConstMap.conjNeg D.snd.snd.1) D.snd.snd.2 = (AddConstMap.smul (-1) D.snd.snd.1) (-D.snd.snd.2)",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapTranslationIntertwining.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (G : Type) [inst : AddCommGroup G] (D : MarkedTranslationIntertwiner G),\n  (D.snd.snd.1.replaceConsts (- -D.fst) (- -D.snd.fst) ⋯ ⋯) D.snd.snd.2 = D.snd.snd.1 D.snd.snd.2",

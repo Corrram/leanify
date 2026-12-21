@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapCurriedRightActions.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] [inst_1 : CategoryTheory.MonoidalCategory C] (A : JFRiActCuQInputOf C),\n  have e :=\n    CategoryTheory.MonoidalCategory.MonoidalRightAction.curriedActionActionOfMonoidalFunctorToEndofunctorIso A.F;\n  CategoryTheory.CategoryStruct.comp e.hom e.inv =\n    CategoryTheory.CategoryStruct.id (CategoryTheory.MonoidalCategory.MonoidalRightAction.curriedAction C ↑A.D)",

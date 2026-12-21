@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapMonoidSingletonCounitValues.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFMoSiCounVaVQInputOf C),\n  ((CategoryTheory.Mon.EquivLaxMonoidalFunctorPUnit.counitIso C).hom.app S.M).hom =\n    CategoryTheory.CategoryStruct.id S.M.X",

@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapFreeBicategoryCompositeImages.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallBicategory C] (S : JFFrBiCIQInputOf C),\n  CategoryTheory.FreeBicategory.liftHom S.F (S.f.comp S.g) =\n    CategoryTheory.CategoryStruct.comp ((CategoryTheory.FreeBicategory.lift S.F).map S.f)\n      ((CategoryTheory.FreeBicategory.lift S.F).map S.g)",

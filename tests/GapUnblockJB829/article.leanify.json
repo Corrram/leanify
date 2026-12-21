@@ -123,7 +123,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB829.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (A : Type) [inst : CStarAlgebra A] (z : JBStarMatrixTrialOf A),\n  (CStarMatrix.reindexₐ ℂ A z.e) (CStarMatrix.ofMatrix z.M) =\n    (CStarMatrix.reindexₗ ℂ A z.e z.e) (CStarMatrix.ofMatrix z.M)",
@@ -145,7 +145,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB829.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (A : Type) [inst : CStarAlgebra A] (z : JBStarMatrixTrialOf A),\n  (CStarMatrix.mapₙₐ z.f) (CStarMatrix.ofMatrix z.M) = (CStarMatrix.mapₗ ↑z.f) (CStarMatrix.ofMatrix z.M)",
@@ -167,7 +167,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB829.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (A : Type) [inst : CStarAlgebra A] (z : JBStarMatrixTrialOf A),\n  (CStarMatrix.mapₙₐ z.f) (CStarMatrix.ofMatrix z.M) z.i z.j = z.f (z.M z.i z.j)",
@@ -189,7 +189,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB829.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (A : Type) [inst : CStarAlgebra A] (z : JBStarMatrixTrialOf A),\n  MulOpposite.unop (CStarMatrix.toCLMNonUnitalAlgHom (CStarMatrix.ofMatrix z.M)) =\n    CStarMatrix.toCLM (CStarMatrix.ofMatrix z.M)",

@@ -58,7 +58,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapGradedDifferentialComponents.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] [inst_1 : CategoryTheory.Preadditive C] (x : GradedDifferentialIndex C),\n  (let b := x.fst;\n    have D := x.snd.1;\n    have i := x.snd.2;\n    ⟨((HomologicalComplex.dgoToHomologicalComplex b C).obj D).X i,\n      ⟨((HomologicalComplex.dgoToHomologicalComplex b C).obj D).X (i + b),\n        ((HomologicalComplex.dgoToHomologicalComplex b C).obj D).d i (i + b)⟩⟩) =\n    let b := x.fst;\n    let D := x.snd.1;\n    let i := x.snd.2;\n    ⟨D.obj i, ⟨D.obj (i + b), CategoryTheory.CategoryStruct.comp (D.d i) (D.objEqToHom ⋯)⟩⟩",

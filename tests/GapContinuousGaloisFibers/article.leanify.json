@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapContinuousGaloisFibers.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFCtGaFiQInputOf C),\n  ((CategoryTheory.PreGaloisCategory.functorToContAction S.F).obj S.X).obj.V = S.F.obj S.X",

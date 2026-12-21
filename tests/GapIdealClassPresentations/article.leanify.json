@@ -97,7 +97,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapIdealClassPresentations.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBClassPicComparison),\n  Sigma.casesOn x fun R snd =>\n    Sigma.casesOn snd fun r snd =>\n      Sigma.casesOn snd fun fst x =>\n        PLift.casesOn (motive := fun x => ClassGroup R → Prop) fst\n          (fun h x =>\n            have e := ClassGroup.equivPic R;\n            e.symm (e x) = x)\n          x",
@@ -119,7 +119,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapIdealClassPresentations.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBClassUnitComparison),\n  Sigma.casesOn x fun R snd =>\n    Sigma.casesOn snd fun r snd =>\n      Sigma.casesOn snd fun fst x =>\n        PLift.casesOn (motive := fun x => ClassGroup R → Prop) fst\n          (fun h x =>\n            have e := (ClassGroup.mulEquivUnitsSubmoduleQuotRange R).toEquiv;\n            e.symm (e x) = x)\n          x",
@@ -141,7 +141,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapIdealClassPresentations.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBClassIsoComparison),\n  Sigma.casesOn x fun R snd =>\n    Sigma.casesOn snd fun r snd =>\n      Sigma.casesOn snd fun fst snd =>\n        PLift.casesOn (motive := fun x =>\n          (S : Type) × (s : CommRing S) × PLift (IsDomain S) × (R ≃+* S) × ClassGroup R → Prop) fst\n          (fun h snd =>\n            Sigma.casesOn snd fun S snd =>\n              Sigma.casesOn snd fun s snd =>\n                Prod.casesOn snd fun fst snd =>\n                  PLift.casesOn fst fun k =>\n                    Prod.casesOn snd fun f x =>\n                      have e := ClassGroup.mulEquiv f;\n                      e.symm (e x) = x)\n          snd",

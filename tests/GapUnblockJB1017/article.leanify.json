@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1017.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (z : JBExteriorSumOf),\n  (ExteriorAlgebra.prodEquivTensor ↑z.R ↑z.V ↑z.W).symm\n      ((ExteriorAlgebra.ιMulti (↑z.R) z.i) z.m ᵍ⊗ₜ[↑z.R] (ExteriorAlgebra.ιMulti (↑z.R) z.j) z.n) =\n    (ExteriorAlgebra.ιMulti (↑z.R) (z.i + z.j))\n      (Fin.append (⇑(LinearMap.inl ↑z.R ↑z.V ↑z.W) ∘ z.m) (⇑(LinearMap.inr ↑z.R ↑z.V ↑z.W) ∘ z.n))",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1017.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (z : JBExteriorSumOf),\n  (ExteriorAlgebra.GradedAlgebra.liftι ↑z.R ↑z.V) ↑z.a = (DirectSum.of (fun i => ↥(⋀[↑z.R]^i ↑z.V)) z.i) z.a",

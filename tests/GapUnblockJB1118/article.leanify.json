@@ -97,7 +97,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1118.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (X : Type) [inst : TopologicalSpace X] [inst_1 : T2Space X] (z : JBUnitizedPointOf X),\n  ((ZeroAtInftyContinuousMap.unitizationEquiv X ℂ) z.f) none = z.f.toProd.1",
@@ -119,7 +119,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1118.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (X : Type) [inst : TopologicalSpace X] [inst_1 : T2Space X] (z : JBUnitizedPointOf X),\n  ((ZeroAtInftyContinuousMap.unitizationEquiv X ℂ) z.f) ↑z.x = z.f.toProd.1 + z.f.toProd.2 z.x",
@@ -141,7 +141,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1118.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (X : Type) [inst : TopologicalSpace X] [inst_1 : T2Space X] (z : JBUnitizedPointOf X),\n  (ZeroAtInftyContinuousMap.unitizationAddEquiv X ℂ) (z.f + z.g) =\n    (ZeroAtInftyContinuousMap.unitizationEquiv X ℂ) z.f + (ZeroAtInftyContinuousMap.unitizationEquiv X ℂ) z.g",

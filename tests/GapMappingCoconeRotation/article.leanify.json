@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapMappingCoconeRotation.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBMappingCoconeRotation),\n  Sigma.casesOn x fun C snd =>\n    Sigma.casesOn snd fun c snd =>\n      Sigma.casesOn snd fun a snd =>\n        Sigma.casesOn snd fun fst snd =>\n          PLift.casesOn fst fun h =>\n            Sigma.casesOn snd fun K snd =>\n              Sigma.casesOn snd fun L f =>\n                have e := CochainComplex.mappingCocone.rotateTriangleIso f;\n                CategoryTheory.CategoryStruct.comp e.hom e.inv =\n                  CategoryTheory.CategoryStruct.id (CochainComplex.mappingCocone.triangle f).rotate",

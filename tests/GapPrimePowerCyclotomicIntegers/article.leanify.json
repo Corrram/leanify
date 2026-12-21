@@ -97,7 +97,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapPrimePowerCyclotomicIntegers.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBCyclotomicAdjoin1),\n  Sigma.casesOn x fun R snd =>\n    Sigma.casesOn snd fun r snd =>\n      Sigma.casesOn snd fun fst snd =>\n        PLift.casesOn (motive := fun x =>\n          (p : ℕ) ×\n              (_ : PLift (Fact (Nat.Prime p))) ×\n                (k : ℕ) ×\n                  (z : R) ×\n                    PLift (IsCyclotomicExtension {p ^ k} ℚ R) ×\n                      PLift (IsPrimitiveRoot z (p ^ k)) × NumberField.RingOfIntegers R →\n            Prop)\n          fst\n          (fun a snd =>\n            Sigma.casesOn snd fun p snd =>\n              Sigma.casesOn snd fun fst snd =>\n                PLift.casesOn fst fun h =>\n                  Sigma.casesOn snd fun k snd =>\n                    Sigma.casesOn snd fun z snd =>\n                      Prod.casesOn snd fun fst snd =>\n                        PLift.casesOn fst fun c =>\n                          Prod.casesOn snd fun fst x =>\n                            PLift.casesOn fst fun u =>\n                              have e := u.adjoinEquivRingOfIntegersOfPrimePow;\n                              e (e.symm x) = x)\n          snd",
@@ -119,7 +119,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapPrimePowerCyclotomicIntegers.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBCyclotomicGen10),\n  Sigma.casesOn x fun R snd =>\n    Sigma.casesOn snd fun r snd =>\n      Sigma.casesOn snd fun fst snd =>\n        PLift.casesOn (motive := fun x =>\n          (p : ℕ) ×\n              (_ : PLift (Fact (Nat.Prime p))) ×\n                (k : ℕ) × (z : R) × PLift (IsCyclotomicExtension {p ^ k} ℚ R) × PLift (IsPrimitiveRoot z (p ^ k)) →\n            Prop)\n          fst\n          (fun a snd =>\n            Sigma.casesOn snd fun p snd =>\n              Sigma.casesOn snd fun fst snd =>\n                PLift.casesOn fst fun h =>\n                  Sigma.casesOn snd fun k snd =>\n                    Sigma.casesOn snd fun z snd =>\n                      Prod.casesOn snd fun fst snd =>\n                        PLift.casesOn fst fun c => PLift.casesOn snd fun u => ↑u.integralPowerBasisOfPrimePow.gen = z)\n          snd",
@@ -141,7 +141,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapPrimePowerCyclotomicIntegers.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBCyclotomicGen11),\n  Sigma.casesOn x fun R snd =>\n    Sigma.casesOn snd fun r snd =>\n      Sigma.casesOn snd fun fst snd =>\n        PLift.casesOn (motive := fun x =>\n          (p : ℕ) ×\n              (_ : PLift (Fact (Nat.Prime p))) ×\n                (k : ℕ) × (z : R) × PLift (IsCyclotomicExtension {p ^ k} ℚ R) × PLift (IsPrimitiveRoot z (p ^ k)) →\n            Prop)\n          fst\n          (fun a snd =>\n            Sigma.casesOn snd fun p snd =>\n              Sigma.casesOn snd fun fst snd =>\n                PLift.casesOn fst fun h =>\n                  Sigma.casesOn snd fun k snd =>\n                    Sigma.casesOn snd fun z snd =>\n                      Prod.casesOn snd fun fst snd =>\n                        PLift.casesOn fst fun c =>\n                          PLift.casesOn snd fun u => ↑u.subOneIntegralPowerBasisOfPrimePow.gen = z - 1)\n          snd",

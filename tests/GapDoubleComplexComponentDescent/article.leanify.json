@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapDoubleComplexComponentDescent.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBTotalCoproductDesc),\n  Sigma.casesOn x fun C snd =>\n    Sigma.casesOn snd fun c snd =>\n      Sigma.casesOn snd fun a snd =>\n        Sigma.casesOn snd fun K snd =>\n          Sigma.casesOn snd fun fst snd =>\n            PLift.casesOn fst fun t =>\n              Sigma.casesOn snd fun A snd =>\n                Sigma.casesOn snd fun n snd =>\n                  Prod.casesOn snd fun f snd =>\n                    Subtype.casesOn snd fun val h =>\n                      Prod.casesOn (motive := fun x =>\n                        (ComplexShape.up ℤ).π (ComplexShape.up ℤ) (ComplexShape.up ℤ) x = n → Prop) val\n                        (fun j k h =>\n                          CategoryTheory.CategoryStruct.comp (K.ιTotal (ComplexShape.up ℤ) j k n h) (K.totalDesc f) =\n                            f j k h)\n                        h",

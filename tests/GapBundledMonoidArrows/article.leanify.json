@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapBundledMonoidArrows.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] [inst_1 : CategoryTheory.MonoidalCategory C] (S : JFBuMoArQInputOf C),\n  (CategoryTheory.Mon.Hom.mk' S.f ⋯ ⋯).hom = S.f",

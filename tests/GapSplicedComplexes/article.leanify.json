@@ -97,7 +97,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapSplicedComplexes.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] [inst_1 : CategoryTheory.Preadditive C] (x : SplicedChainData C),\n  ⟨x.fst, ⟨x.snd.fst, x.snd.snd.d (Int.negSucc 0) (Int.ofNat 0)⟩⟩ = ⟨x.fst, ⟨x.snd.fst, x.snd.snd.d₀⟩⟩",
@@ -119,7 +119,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapSplicedComplexes.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] [inst_1 : CategoryTheory.Preadditive C] (x : SplicedChainData C),\n  ⟨x.fst, ⟨x.snd.fst, x.snd.snd.cochainComplex.d (Int.negSucc 0) (Int.ofNat 0)⟩⟩ = ⟨x.fst, ⟨x.snd.fst, x.snd.snd.d₀⟩⟩",

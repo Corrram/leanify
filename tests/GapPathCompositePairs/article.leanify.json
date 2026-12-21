@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapPathCompositePairs.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFPtCpPrQInputOf C),\n  CategoryTheory.composePath (S.p.comp S.q) =\n    CategoryTheory.CategoryStruct.comp (CategoryTheory.composePath S.p) (CategoryTheory.composePath S.q)",

@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapInterchangeLegs.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFIxLtCQInputOf C),\n  CategoryTheory.CategoryStruct.comp (CategoryTheory.Limits.colimit.ι (CategoryTheory.Limits.limit S.F) S.a)\n      (CategoryTheory.CategoryStruct.comp (CategoryTheory.Limits.colimitLimitIso S.F).hom\n        (CategoryTheory.Limits.limit.π (CategoryTheory.Limits.colimit S.F.flip) S.b)) =\n    CategoryTheory.CategoryStruct.comp ((CategoryTheory.Limits.limit.π S.F S.b).app S.a)\n      ((CategoryTheory.Limits.colimit.ι S.F.flip S.a).app S.b)",

@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapCartesianLiftProjectionValues.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFCarLiPrVaVQInputOf C),\n  (CategoryTheory.Pseudofunctor.CoGrothendieck.cartesianLift S.a S.f).base = S.f",

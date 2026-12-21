@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1461.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (E : Type) [inst : MetricSpace E] (z : JBCompactSequenceMetricOf E),\n  have x := ⋯;\n  Leanify.Types.dist (kuratowskiEmbedding E z.x) (kuratowskiEmbedding E z.y) = Leanify.Types.dist z.x z.y",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1461.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (E : Type) [inst : MetricSpace E] (z : JBCompactSequenceMetricOf E),\n  have x := ⋯;\n  have x_1 := ⋯;\n  kuratowskiEmbedding E z.x ∈ NonemptyCompacts.kuratowskiEmbedding E",

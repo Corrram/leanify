@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapGradedSingleEvaluationValues.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFGraSiEvVQInputOf C),\n  (CategoryTheory.GradedObject.singleCompEval C S.j).hom.app S.X =\n    (CategoryTheory.GradedObject.singleObjApplyIso S.j S.X).hom",

@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapSubfunctorPreimageArrowValues.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFSuFuPrArVQInputOf C),\n  ↑((CategoryTheory.ConcreteCategory.hom ((S.U.fromPreimage S.α).app S.X)) S.x) =\n    (CategoryTheory.ConcreteCategory.hom (S.α.app S.X)) ↑S.x",

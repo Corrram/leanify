@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapSectionTransformationValues.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFSeTrVaQInputOf C),\n  (CategoryTheory.ConcreteCategory.hom (((S.F.sectionsEquivHom S.T) S.s).app S.X)) S.x = ↑S.s S.X",

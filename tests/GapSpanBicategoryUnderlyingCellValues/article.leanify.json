@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapSpanBicategoryUnderlyingCellValues.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFSpBiUnCeVQInputOf C),\n  (CategoryTheory.Span.SpanBicat.mkHom₂ S.f ⋯ ⋯).hom = S.f",

@@ -123,7 +123,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapExtremalObjectComparisons.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBExtremalInitialIso),\n  Sigma.casesOn x fun C snd =>\n    Sigma.casesOn snd fun c snd =>\n      Sigma.casesOn snd fun X snd =>\n        Sigma.casesOn snd fun Y snd =>\n          Prod.casesOn snd fun x y =>\n            have e := x.uniqueUpToIso y;\n            CategoryTheory.CategoryStruct.comp e.hom e.inv = CategoryTheory.CategoryStruct.id X",
@@ -145,7 +145,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapExtremalObjectComparisons.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBExtremalInitialTransport),\n  Sigma.casesOn x fun C snd =>\n    Sigma.casesOn snd fun c snd =>\n      Sigma.casesOn snd fun X snd =>\n        Sigma.casesOn snd fun Y snd =>\n          Prod.casesOn snd fun f x =>\n            have e := CategoryTheory.Limits.IsInitial.equivOfIso f;\n            e.symm (e x) = x",
@@ -167,7 +167,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapExtremalObjectComparisons.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBExtremalTerminalIso),\n  Sigma.casesOn x fun C snd =>\n    Sigma.casesOn snd fun c snd =>\n      Sigma.casesOn snd fun X snd =>\n        Sigma.casesOn snd fun Y snd =>\n          Prod.casesOn snd fun x y =>\n            have e := x.uniqueUpToIso y;\n            CategoryTheory.CategoryStruct.comp e.hom e.inv = CategoryTheory.CategoryStruct.id X",
@@ -189,7 +189,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapExtremalObjectComparisons.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBExtremalTerminalTransport),\n  Sigma.casesOn x fun C snd =>\n    Sigma.casesOn snd fun c snd =>\n      Sigma.casesOn snd fun X snd =>\n        Sigma.casesOn snd fun Y snd =>\n          Prod.casesOn snd fun f x =>\n            have e := CategoryTheory.Limits.IsTerminal.equivOfIso f;\n            e.symm (e x) = x",

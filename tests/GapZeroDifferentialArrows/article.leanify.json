@@ -97,7 +97,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapZeroDifferentialArrows.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] [inst_1 : CategoryTheory.Preadditive C] (x : ZeroDifferentialMap C),\n  ⟨(CategoryTheory.ShortComplex.LeftHomologyData.ofZeros x.S ⋯ ⋯).H,\n      ⟨(CategoryTheory.ShortComplex.LeftHomologyData.ofZeros x.T ⋯ ⋯).H,\n        (CategoryTheory.ShortComplex.LeftHomologyMapData.ofZeros x.f ⋯ ⋯ ⋯ ⋯).φH⟩⟩ =\n    ⟨x.S.X₂, ⟨x.T.X₂, x.f.τ₂⟩⟩",
@@ -119,7 +119,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapZeroDifferentialArrows.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] [inst_1 : CategoryTheory.Preadditive C] (x : ZeroDifferentialMap C),\n  ⟨(CategoryTheory.ShortComplex.RightHomologyData.ofZeros x.S ⋯ ⋯).H,\n      ⟨(CategoryTheory.ShortComplex.RightHomologyData.ofZeros x.T ⋯ ⋯).H,\n        (CategoryTheory.ShortComplex.RightHomologyMapData.ofZeros x.f ⋯ ⋯ ⋯ ⋯).φH⟩⟩ =\n    ⟨x.S.X₂, ⟨x.T.X₂, x.f.τ₂⟩⟩",

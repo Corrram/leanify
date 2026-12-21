@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapExactAdditiveMorphismValues.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFExAdMoVQInputOf C),\n  ((CategoryTheory.AdditiveFunctor.ofExact C S.D).map S.η).hom = S.η.hom",

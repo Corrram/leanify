@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapModuleLimitSymmetries.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (R : Type) [inst : Ring R] (I : Type) [inst_1 : Preorder I] (D : ModuleDiagram R I) (x : ModuleStageSymmetry R I),\n  x.fst = D →\n    (let d := x.fst;\n      ⟨d, (Module.DirectLimit.congr ↑x.snd.1 ⋯) x.snd.2⟩) =\n      let d := x.fst;\n      ⟨d, (Module.DirectLimit.map (fun i => ↑(↑x.snd.1 i)) ⋯) x.snd.2⟩",

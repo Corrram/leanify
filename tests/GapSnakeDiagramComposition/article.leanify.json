@@ -136,7 +136,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapSnakeDiagramComposition.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] [inst_1 : CategoryTheory.Abelian C] (x : SnakeDiagramChain C),\n  (have f := x.snd.snd.snd.1;\n    have g := x.snd.snd.snd.2;\n    ⟨x.fst.L₀.X₃, ⟨x.snd.snd.fst.L₀.X₃, (CategoryTheory.ShortComplex.SnakeInput.Hom.comp f g).f₀.τ₃⟩⟩) =\n    have f := x.snd.snd.snd.1;\n    have g := x.snd.snd.snd.2;\n    ⟨x.fst.L₀.X₃, ⟨x.snd.snd.fst.L₀.X₃, CategoryTheory.CategoryStruct.comp f.f₀.τ₃ g.f₀.τ₃⟩⟩",
@@ -158,7 +158,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapSnakeDiagramComposition.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] [inst_1 : CategoryTheory.Abelian C] (x : SnakeDiagramChain C),\n  (have f := x.snd.snd.snd.1;\n    have g := x.snd.snd.snd.2;\n    ⟨x.fst.L₃.X₁, ⟨x.snd.snd.fst.L₃.X₁, (CategoryTheory.ShortComplex.SnakeInput.Hom.comp f g).f₃.τ₁⟩⟩) =\n    have f := x.snd.snd.snd.1;\n    have g := x.snd.snd.snd.2;\n    ⟨x.fst.L₃.X₁, ⟨x.snd.snd.fst.L₃.X₁, CategoryTheory.CategoryStruct.comp f.f₃.τ₁ g.f₃.τ₁⟩⟩",
@@ -180,7 +180,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapSnakeDiagramComposition.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] [inst_1 : CategoryTheory.Abelian C] (x : JESnakeInputOf C),\n  ⟨x.L₀.X₃, ⟨x.L₀.X₃, (CategoryTheory.ShortComplex.SnakeInput.Hom.id x).f₀.τ₃⟩⟩ =\n    ⟨x.L₀.X₃, ⟨x.L₀.X₃, CategoryTheory.CategoryStruct.id x.L₀.X₃⟩⟩",

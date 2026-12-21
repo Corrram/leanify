@@ -122,7 +122,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapLocalizationProductEvaluations.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBLocEval),\n  Sigma.casesOn x fun R snd => Sigma.casesOn snd fun r M => Function.Bijective ⇑(Localization.mapPiEvalRingHom M)",
@@ -144,7 +144,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapLocalizationProductEvaluations.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBLocPrimeEval),\n  Sigma.casesOn x fun R snd =>\n    Sigma.casesOn snd fun r P => Function.Bijective ⇑(Localization.AtPrime.mapPiEvalRingHom P.asIdeal)",
@@ -166,7 +166,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapLocalizationProductEvaluations.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBLocIterated),\n  Sigma.casesOn x fun R snd =>\n    Sigma.casesOn snd fun r snd =>\n      Sigma.casesOn snd fun M snd =>\n        Sigma.casesOn snd fun P x =>\n          have e := IsLocalization.localizationLocalizationAtPrimeIsoLocalization M P.asIdeal;\n          e (e.symm x) = x",
@@ -187,7 +187,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapLocalizationProductEvaluations.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBLocFrame),\n  Sigma.casesOn x fun R snd =>\n    Sigma.casesOn snd fun r snd =>\n      Prod.casesOn snd fun M snd =>\n        Prod.casesOn snd fun I J =>\n          have f := IsLocalization.mapFrameHom M (Localization M);\n          f (I ⊓ J) = f I ⊓ f J",

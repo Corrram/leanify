@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapActionCompositionUnderlyingValues.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFAcCoUnVQInputOf C),\n  (Action.Hom.comp S.a S.b).hom = CategoryTheory.CategoryStruct.comp S.a.hom S.b.hom",

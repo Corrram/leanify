@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1378.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (z : JBRotatedClosedSubspaceOf),\n  (let x := z.ng;\n    have x_1 := z.ip;\n    Inner.inner ℝ z.x z.x) =\n    let x := z.ng;\n    have x_1 := z.ip;\n    (Inner.inner ℂ z.x z.x).re",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1378.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (z : JBRotatedClosedSubspaceOf),\n  let x := z.ng;\n  let x_1 := z.ip;\n  z.S.mulI.mulI = z.S",

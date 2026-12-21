@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1441.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (E : Type) [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E] (z : JBWeakEvaluationPairOf E),\n  (WeakSpace.map z.f) ((toWeakSpaceCLM ℝ E) z.x) = (toWeakSpaceCLM ℝ E) (z.f z.x)",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1441.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (E : Type) [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E] (z : JBWeakEvaluationPairOf E),\n  Continuous ⇑(WeakSpace.map z.f)",

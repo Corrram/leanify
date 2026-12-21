@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapSliceIsomorphismArrows.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFSlIsoAQInputOf C),\n  CategoryTheory.Over.Hom.left (CategoryTheory.Iso.asOver S.B S.e).hom = S.e.hom",

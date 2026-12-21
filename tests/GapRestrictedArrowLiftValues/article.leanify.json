@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapRestrictedArrowLiftValues.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFReArLiVaQInputOf C),\n  (CategoryTheory.MorphismProperty.Arrow.forget S.P S.Q S.W).map\n      (CategoryTheory.MorphismProperty.Arrow.Hom.mk S.f ⋯ ⋯) =\n    S.f",

@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapOppositeTensorRightEvaluationValues.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFOpTeRiEvVQInputOf C),\n  S.X.tensorRightIso.hom.app S.Y =\n    CategoryTheory.CategoryStruct.id ((CategoryTheory.MonoidalCategory.tensorRight S.X).obj S.Y)",

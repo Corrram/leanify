@@ -149,7 +149,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapTwoSidedIdealCorrespondences.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBTwoIdealCorrespondence0),\n  Sigma.casesOn x fun R snd =>\n    Sigma.casesOn snd fun r I =>\n      have e := TwoSidedIdeal.orderIsoRingCon;\n      e.symm (e I) = I",
@@ -171,7 +171,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapTwoSidedIdealCorrespondences.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBTwoIdealCorrespondence1),\n  Sigma.casesOn x fun R snd =>\n    Sigma.casesOn snd fun r I =>\n      have e := TwoSidedIdeal.orderIsoIsTwoSided;\n      e.symm (e I) = I",
@@ -193,7 +193,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapTwoSidedIdealCorrespondences.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBTwoIdealCorrespondence2),\n  Sigma.casesOn x fun R snd =>\n    Sigma.casesOn snd fun r I =>\n      have e := TwoSidedIdeal.opOrderIso;\n      e.symm (e I) = I",
@@ -215,7 +215,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapTwoSidedIdealCorrespondences.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBTwoIdealOp), Sigma.casesOn x fun R snd => Sigma.casesOn snd fun r I => I.op.unop = I",
@@ -237,7 +237,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapTwoSidedIdealCorrespondences.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBTwoIdealOrder),\n  Sigma.casesOn x fun R snd =>\n    Sigma.casesOn snd fun r snd =>\n      Prod.casesOn snd fun I J => TwoSidedIdeal.coeOrderEmbedding I ⊆ TwoSidedIdeal.coeOrderEmbedding J ↔ I ≤ J",

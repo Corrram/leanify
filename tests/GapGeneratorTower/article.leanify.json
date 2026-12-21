@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapGeneratorTower.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (R : Type) [inst : CommRing R] (p : AlgebraTowerPolynomial R),\n  (let d :=\n      (let d := p.fst;\n        ⟨d, (d.Q.toComp d.P).toAlgHom p.snd⟩).fst;\n    ⟨d,\n      (d.Q.ofComp d.P).toAlgHom\n        (let d := p.fst;\n          ⟨d, (d.Q.toComp d.P).toAlgHom p.snd⟩).snd⟩) =\n    let d := p.fst;\n    ⟨d, MvPolynomial.C ((algebraMap d.P.Ring d.S) p.snd)⟩",

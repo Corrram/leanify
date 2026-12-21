@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapSheafAdjunctionCounitMaps.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFShAdjCounQInputOf C),\n  ((CategoryTheory.Sheaf.adjunction S.J S.a).counit.app S.Y).hom =\n    CategoryTheory.sheafifyLift S.J ((CategoryTheory.Adjunction.whiskerRight Cᵒᵖ S.a).counit.app S.Y.obj) ⋯",

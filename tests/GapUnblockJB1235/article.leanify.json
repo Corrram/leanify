@@ -97,7 +97,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1235.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (E : Type) [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace ℝ E] (z : JBRevisedBumpOf E),\n  have x := ⋯;\n  Function.support ↑(z.f.updateRIn z.r ⋯) = Function.support ↑z.f",
@@ -119,7 +119,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1235.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (E : Type) [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace ℝ E] (z : JBRevisedBumpOf E),\n  have x := ⋯;\n  IsOpen (Function.support ↑(z.f.updateRIn z.r ⋯))",
@@ -141,7 +141,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1235.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (E : Type) [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace ℝ E] (z : JBRevisedBumpOf E),\n  have x := ⋯;\n  ↑(z.f.updateRIn z.r ⋯) z.c = 1",

@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapSingleShapeClosures.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFSnShClQInputOf C), S.1.limitClosure ↑S.2 = S.1.limitsClosure fun x => ↑S.2",

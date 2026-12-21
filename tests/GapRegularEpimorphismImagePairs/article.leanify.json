@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapRegularEpimorphismImagePairs.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFReEpImPaQInputOf C),\n  let r := CategoryTheory.Functor.regularEpiOfPreserves S.f S.F S.s S.t;\n  r.left = S.F.map S.s.fst ∧ r.right = S.F.map S.s.snd",

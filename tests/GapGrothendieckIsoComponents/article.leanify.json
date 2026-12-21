@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapGrothendieckIsoComponents.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFGroIsCpQInputOf C),\n  let i := CategoryTheory.Grothendieck.isoMk S.e S.t;\n  i.hom.base = S.e.hom ∧ i.hom.fiber = S.t.hom",

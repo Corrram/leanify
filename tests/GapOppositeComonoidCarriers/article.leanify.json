@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapOppositeComonoidCarriers.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFOpCoCrQInputOf C),\n  ((CategoryTheory.Comon.MonOpOpToComon C).obj ((CategoryTheory.Comon.ComonToMonOpOp C).obj S.M)).X = S.M.X",

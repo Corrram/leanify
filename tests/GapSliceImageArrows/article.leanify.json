@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapSliceImageArrows.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFSlImArQInputOf C),\n  (CategoryTheory.MonoOver.image.obj S.A).arrow = (CategoryTheory.MonoOver.imageMonoOver S.A.hom).arrow",

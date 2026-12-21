@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapEnrichedCoyonedaValueRecoveries.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFEnCoVlRyQInputOf C),\n  have i := CategoryTheory.Presheaf.functorEnrichedHomCoyonedaObjEquiv S.M S.F S.G S.X;\n  ∀\n    (x :\n      ((CategoryTheory.Enriched.FunctorCategory.functorEnrichedHom S.D S.F S.G).comp\n            (CategoryTheory.coyoneda.obj (Opposite.op S.M))).obj\n        (Opposite.op S.X)),\n    i.symm (i x) = x",

@@ -70,7 +70,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1812.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (z : JBSectionRestrictionOf),\n  (let x := z.c;\n    z.v\n      ((CategoryTheory.ConcreteCategory.hom\n          ((PresheafOfModulesOfCommRing.mk z.F (fun {X Y} => z.res) ⋯ ⋯).map\n            (CategoryTheory.CategoryStruct.comp z.f z.g)))\n        z.x)) =\n    have x := z.c;\n    z.v ((CategoryTheory.ConcreteCategory.hom (z.res z.g)) ((CategoryTheory.ConcreteCategory.hom (z.res z.f)) z.x))",
@@ -92,7 +92,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1812.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (z : JBSectionRestrictionOf),\n  let x := z.c;\n  (CategoryTheory.ConcreteCategory.hom\n        ((PresheafOfModulesOfCommRing.mk z.F (fun {X Y} => z.res) ⋯ ⋯).map\n          (CategoryTheory.CategoryStruct.comp z.f z.g)))\n      z.x =\n    (CategoryTheory.ConcreteCategory.hom (z.res z.g)) ((CategoryTheory.ConcreteCategory.hom (z.res z.f)) z.x)",

@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapSummedFunctorInterchange.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFSmFnItQInputOf C),\n  (CategoryTheory.Sum.Swap.equivalence S.D S.B).functor.obj ((S.F.sum S.G).obj S.X) =\n    (S.G.sum S.F).obj ((CategoryTheory.Sum.Swap.equivalence C S.E).functor.obj S.X)",

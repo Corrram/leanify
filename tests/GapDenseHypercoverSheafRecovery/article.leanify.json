@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapDenseHypercoverSheafRecovery.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFDeHyShReVQInputOf C),\n  ((CategoryTheory.sheafToPresheaf S.J S.E).map\n          (CategoryTheory.Functor.OneHypercoverDenseData.essSurj.sheafIso S.a S.G).hom).app\n      (Opposite.op S.X) =\n    (CategoryTheory.Functor.OneHypercoverDenseData.essSurj.compPresheafIso S.a S.G).hom.app (Opposite.op S.X)",

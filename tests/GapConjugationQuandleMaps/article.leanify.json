@@ -44,7 +44,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapConjugationQuandleMaps.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (D : QuandleMapInput), ⟨D, ((Quandle.Conj.map D.gmap).comp D.f) D.x⟩ = ⟨D, D.gmap (D.f D.x)⟩",

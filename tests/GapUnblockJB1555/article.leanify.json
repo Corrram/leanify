@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1555.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (E : Type) [inst : TopologicalSpace E] (z : JBOpenArrowsOf E),\n  TopCat.isOpenEmbedding (CategoryTheory.CategoryStruct.comp z.f z.g)",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1555.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (E : Type) [inst : TopologicalSpace E] (z : JBOpenArrowsOf E),\n  IsOpen (Set.range ⇑(CategoryTheory.ConcreteCategory.hom (CategoryTheory.CategoryStruct.comp z.f z.g)))",

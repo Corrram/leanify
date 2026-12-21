@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapSubobjectRepresentativeReassembly.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFSuReReAQInputOf C),\n  CategoryTheory.Over.Hom.left S.A.mkArrowIso.hom.hom = CategoryTheory.CategoryStruct.id S.A.obj.left",

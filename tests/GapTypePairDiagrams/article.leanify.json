@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapTypePairDiagrams.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBTypeUniversal00),\n  Prod.casesOn x fun X Y =>\n    have a := CategoryTheory.Limits.Types.binaryProductLimitCone X Y;\n    a.isLimit.lift a.cone = CategoryTheory.CategoryStruct.id a.cone.pt",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapTypePairDiagrams.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBTypeUniversal01),\n  Prod.casesOn x fun X Y =>\n    have a := CategoryTheory.Limits.Types.binaryCoproductColimitCocone X Y;\n    a.isColimit.desc a.cocone = CategoryTheory.CategoryStruct.id a.cocone.pt",

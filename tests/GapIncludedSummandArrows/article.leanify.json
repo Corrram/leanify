@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapIncludedSummandArrows.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFInSmArQInputOf C),\n  (CategoryTheory.Limits.FormalCoproduct.Hom.asSigma (CategoryTheory.Limits.FormalCoproduct.Hom.fromIncl S.i S.f)).snd =\n    S.f",

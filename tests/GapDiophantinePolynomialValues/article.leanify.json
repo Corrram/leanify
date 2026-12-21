@@ -97,7 +97,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapDiophantinePolynomialValues.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBDiophConstant), Sigma.casesOn x fun A snd => Prod.casesOn snd fun z x => (Poly.const z) x = z",
@@ -118,7 +118,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapDiophantinePolynomialValues.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBDiophSum), Sigma.casesOn x fun A snd => Prod.casesOn snd fun f x => 0 ≤ (Poly.sumsq f) x",
@@ -140,7 +140,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapDiophantinePolynomialValues.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBDiophReindex),\n  Sigma.casesOn x fun A snd =>\n    Sigma.casesOn snd fun B snd =>\n      Prod.casesOn snd fun f snd => Prod.casesOn snd fun p x => (Poly.map f p) x = p (x ∘ f)",

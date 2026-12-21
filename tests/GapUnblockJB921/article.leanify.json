@@ -123,7 +123,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB921.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (z : JBPathsProductOf),\n  have x := z.t;\n  (Path.Homotopic.prodHomotopy (z.H z.i) (z.H z.j)) z.u = ((z.H z.i) z.u, (z.H z.j) z.u)",
@@ -145,7 +145,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB921.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (z : JBPathsProductOf),\n  have x := z.t;\n  Path.Homotopic.projLeft\n      (Path.Homotopic.prod (Path.Homotopic.Quotient.mk (z.p z.i)) (Path.Homotopic.Quotient.mk (z.p z.j))) =\n    Path.Homotopic.Quotient.mk (z.p z.i)",
@@ -167,7 +167,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB921.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (z : JBPathsProductOf),\n  have x := z.t;\n  Path.Homotopic.projRight\n      (Path.Homotopic.prod (Path.Homotopic.Quotient.mk (z.p z.i)) (Path.Homotopic.Quotient.mk (z.p z.j))) =\n    Path.Homotopic.Quotient.mk (z.p z.j)",
@@ -189,7 +189,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB921.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (z : JBPathsProductOf),\n  have x := z.t;\n  Path.Homotopic.prod\n      (Path.Homotopic.projLeft\n        (Path.Homotopic.prod (Path.Homotopic.Quotient.mk (z.p z.i)) (Path.Homotopic.Quotient.mk (z.p z.j))))\n      (Path.Homotopic.projRight\n        (Path.Homotopic.prod (Path.Homotopic.Quotient.mk (z.p z.i)) (Path.Homotopic.Quotient.mk (z.p z.j)))) =\n    Path.Homotopic.prod (Path.Homotopic.Quotient.mk (z.p z.i)) (Path.Homotopic.Quotient.mk (z.p z.j))",

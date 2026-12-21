@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapTransposedConeRecoveryValues.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFTrCnReVQInputOf C),\n  S.a.conesIsoComponentInv (Opposite.op S.X) (S.a.conesIsoComponentHom (Opposite.op S.X) S.t) = S.t",

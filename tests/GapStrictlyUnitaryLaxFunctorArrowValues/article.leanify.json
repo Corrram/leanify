@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapStrictlyUnitaryLaxFunctorArrowValues.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallBicategory C] (S : JFStUnLaArQInputOf C),\n  (CategoryTheory.StrictlyUnitaryLaxFunctor.mk' S.F).map S.f = S.F.map S.f",

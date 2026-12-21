@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapGrothendieckColimitInjections.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFGrCoInjQInputOf C),\n  CategoryTheory.CategoryStruct.comp (CategoryTheory.Limits.colimit.ι S.G S.X)\n      (S.L.colimitIsoColimitGrothendieck S.G).hom =\n    CategoryTheory.Limits.colimit.ι ((CategoryTheory.CostructuredArrow.grothendieckProj S.L).comp S.G)\n      { base := S.L.obj S.X,\n        fiber := CategoryTheory.CostructuredArrow.mk (CategoryTheory.CategoryStruct.id (S.L.obj S.X)) }",

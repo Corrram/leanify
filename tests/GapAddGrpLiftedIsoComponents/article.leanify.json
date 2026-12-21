@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapAddGrpLiftedIsoComponents.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFAddGrpLfIsoCpQInputOf C),\n  ((CategoryTheory.Functor.mapAddGrpNatIso S.e).hom.app S.X).hom.hom = S.e.hom.app S.X.X",

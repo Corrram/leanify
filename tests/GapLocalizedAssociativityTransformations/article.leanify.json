@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapLocalizedAssociativityTransformations.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFLoAsTrVlQInputOf C),\n  have i :=\n    CategoryTheory.Localization.associator S.L S.M S.N S.𝒜 S.ℬ S.𝒟 S.W S.V S.U S.W₁ S.W₂ S.α S.F₁' S.G' S.F' S.G₂';\n  CategoryTheory.CategoryStruct.comp i.hom i.inv =\n    CategoryTheory.CategoryStruct.id (CategoryTheory.bifunctorComp₁₂ S.F₁' S.G')",

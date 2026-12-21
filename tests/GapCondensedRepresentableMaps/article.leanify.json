@@ -97,7 +97,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapCondensedRepresentableMaps.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBCompHausCondMap), Sigma.casesOn x fun X snd => Sigma.casesOn snd fun Y h => ∃ f, compHausToCondensed.map f = h",
@@ -119,7 +119,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapCondensedRepresentableMaps.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBProfiniteCondMap),\n  Sigma.casesOn x fun X snd => Sigma.casesOn snd fun Y h => ∃ f, profiniteToCondensed.map f = h",
@@ -141,7 +141,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapCondensedRepresentableMaps.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBStoneanCondMap), Sigma.casesOn x fun X snd => Sigma.casesOn snd fun Y h => ∃ f, stoneanToCondensed.map f = h",

@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapPulledDescentTransitions.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFPullDescTrQInputOf C),\n  (CategoryTheory.Pseudofunctor.DescentData.pullFunctorObj ⋯ S.D).hom S.t S.l S.r ⋯ ⋯ =\n    CategoryTheory.Pseudofunctor.DescentData.pullFunctorObjHom ⋯ S.D S.t S.l S.r ⋯ ⋯",

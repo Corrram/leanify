@@ -97,7 +97,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapAddOreUnitLaws.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBAddOreUnitProduct),\n  Sigma.casesOn x fun R snd =>\n    Sigma.casesOn snd fun r snd =>\n      Sigma.casesOn snd fun S x =>\n        have u := AddOreLocalization.numeratorAddUnit x;\n        ↑u + u.neg = 0",
@@ -119,7 +119,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapAddOreUnitLaws.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBAddOrePower),\n  Sigma.casesOn x fun R snd =>\n    Sigma.casesOn snd fun r snd => Sigma.casesOn snd fun S x => AddOreLocalization.nsmul 1 x = x",
@@ -141,7 +141,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapAddOreUnitLaws.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBAddOreIdentity),\n  Sigma.casesOn x fun R snd =>\n    Sigma.casesOn snd fun r snd => Sigma.casesOn snd fun S x => AddOreLocalization.zero + x = x",

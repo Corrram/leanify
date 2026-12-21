@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapCommaPointLeftObjectValues.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFCmPoLeObVQInputOf C),\n  (CategoryTheory.Comma.toPUnitIdEquiv S.F S.G).functor.obj S.X = S.X.left",

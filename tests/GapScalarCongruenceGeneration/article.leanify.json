@@ -44,7 +44,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapScalarCongruenceGeneration.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (D : ScalarCongruenceInput), ⟨D, D.c.addConGen⟩ = ⟨D, SMulCon.addConGen' ⇑D.c.toSetoid ⋯⟩",

@@ -97,7 +97,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB942.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (X : Type) [inst : TopologicalSpace X] (z : JBTriplePathOf X),\n  ((Path.Homotopy.transAssoc z.p z.q z.r).eval 0) z.t = ((z.p.trans z.q).trans z.r) z.t",
@@ -119,7 +119,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB942.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (X : Type) [inst : TopologicalSpace X] (z : JBTriplePathOf X),\n  (Path.Homotopy.transAssoc z.p z.q z.r).eval 1 = z.p.trans (z.q.trans z.r)",
@@ -141,7 +141,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB942.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (X : Type) [inst : TopologicalSpace X] (z : JBTriplePathOf X), (Path.Homotopy.transAssoc z.p z.q z.r) (z.t, 1) = z.d",

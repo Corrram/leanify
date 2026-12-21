@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1188.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (X : Type) [inst : MeasurableSpace X] (z : JBConditionalDensitySectionOf X),\n  (have x := z.m;\n    have x := ⋯;\n    have x_1 := ⋯;\n    ∫ (y : z.Y) in z.s, ↑(z.k.condKernelCDF (z.x, y)) z.t ∂z.k.fst z.x) =\n    have x := z.m;\n    (z.k z.x).real (z.s ×ˢ Set.Iic z.t)",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1188.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (X : Type) [inst : MeasurableSpace X] (z : JBConditionalDensitySectionOf X),\n  have x := z.m;\n  have x := ⋯;\n  have x_1 := ⋯;\n  MeasureTheory.Integrable (fun y => ↑(z.k.condKernelCDF (z.x, y)) z.t) (z.k.fst z.x)",

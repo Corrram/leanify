@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapSubobjectTransportComparisons.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBSubobjectMapIsoUnit),\n  Sigma.casesOn x fun C snd =>\n    Sigma.casesOn snd fun c snd =>\n      Sigma.casesOn snd fun X snd =>\n        Sigma.casesOn snd fun Y snd =>\n          Prod.casesOn snd fun f x =>\n            have e := (CategoryTheory.Subobject.mapIso f).unitIso.app x;\n            CategoryTheory.CategoryStruct.comp e.hom e.inv =\n              CategoryTheory.CategoryStruct.id ((CategoryTheory.Functor.id (CategoryTheory.Subobject X)).obj x)",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapSubobjectTransportComparisons.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBSubobjectOrderMapIso),\n  Sigma.casesOn x fun C snd =>\n    Sigma.casesOn snd fun c snd =>\n      Sigma.casesOn snd fun X snd =>\n        Sigma.casesOn snd fun Y snd =>\n          Prod.casesOn snd fun f x =>\n            have e := (CategoryTheory.Subobject.mapIsoToOrderIso f).toEquiv;\n            e.symm (e x) = x",

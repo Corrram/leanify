@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapPadicCauchyRepresentatives.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBAdicCauchyRepresentative),\n  Sigma.casesOn x fun p snd =>\n    Sigma.casesOn snd fun fst snd =>\n      PLift.casesOn (motive := fun x => (x_1 : PadicSeq p) × PLift (Padic.mk x_1 ≠ 0) → Prop) fst\n        (fun h snd => Sigma.casesOn snd fun x snd => PLift.casesOn snd fun k => (Padic.mk x).valuation = x.valuation)\n        snd",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapPadicCauchyRepresentatives.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBAdicCauchySequence),\n  Sigma.casesOn x fun p snd =>\n    Sigma.casesOn snd fun fst f =>\n      PLift.casesOn (motive := fun x => CauSeq ℚ_[p] ⇑padicNormE → Prop) fst\n        (fun h f => IsCauSeq (padicNorm p) (Padic.limSeq f)) f",

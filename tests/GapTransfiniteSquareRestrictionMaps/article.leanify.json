@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapTransfiniteSquareRestrictionMaps.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFTrSqRsMQInputOf C),\n  (S.B.map S.a).f' = CategoryTheory.CategoryStruct.comp (S.F.map S.a) S.B.f'",

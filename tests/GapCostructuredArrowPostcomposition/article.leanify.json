@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapCostructuredArrowPostcomposition.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFCsPoMpQInputOf C),\n  ((CategoryTheory.CostructuredArrow.post S.F S.G S.X).obj S.f).hom = S.G.map S.f.hom",

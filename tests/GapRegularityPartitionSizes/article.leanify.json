@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapRegularityPartitionSizes.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBEquitabiliseParts),\n  Sigma.casesOn x fun V snd =>\n    Sigma.casesOn snd fun d snd =>\n      Sigma.casesOn snd fun s snd =>\n        Prod.casesOn snd fun P snd =>\n          Sigma.casesOn snd fun m snd =>\n            Sigma.casesOn snd fun a snd => Sigma.casesOn snd fun b h => (Finpartition.equitabilise ⋯).IsEquipartition",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapRegularityPartitionSizes.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBNonuniformWitnesses),\n  Sigma.casesOn x fun V snd =>\n    Sigma.casesOn snd fun d snd =>\n      Sigma.casesOn snd fun s snd =>\n        Prod.casesOn snd fun P snd =>\n          Sigma.casesOn snd fun G snd =>\n            Prod.casesOn snd fun a snd => Prod.casesOn snd fun e U => (P.nonuniformWitnesses G e U).card ≤ P.parts.card",

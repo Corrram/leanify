@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapOplaxFunctorLaxAssociatorComponents.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallBicategory C] (S : JFOpxFuLxAsCoVQInputOf C),\n  (S.η.associator S.θ S.ι).hom.as.app S.X =\n    (CategoryTheory.Bicategory.associator (S.η.app S.X) (S.θ.app S.X) (S.ι.app S.X)).hom",

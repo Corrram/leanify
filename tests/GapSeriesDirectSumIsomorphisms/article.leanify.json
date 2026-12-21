@@ -136,7 +136,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapSeriesDirectSumIsomorphisms.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (M : Type) [inst : AddMonoid M] (R : Type) [inst_1 : CommRing R] (D : AddSeriesDirectSum M R),\n  addMonoidAlgebraAddEquivDirectSum.symm D = addMonoidAlgebraEquivDirectSum.symm D",
@@ -158,7 +158,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapSeriesDirectSumIsomorphisms.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (M : Type) [inst : AddMonoid M] (R : Type) [inst_1 : CommRing R] (D : AddSeriesDirectSum M R),\n  addMonoidAlgebraRingEquivDirectSum.symm D = addMonoidAlgebraEquivDirectSum.symm D",
@@ -180,7 +180,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapSeriesDirectSumIsomorphisms.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (M : Type) [inst : AddMonoid M] (R : Type) [inst_1 : CommRing R] (D : AddSeriesDirectSum M R),\n  addMonoidAlgebraAlgEquivDirectSum.symm D = addMonoidAlgebraEquivDirectSum.symm D",

@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapSaturatedCoverDiagonalValues.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFSaCoDiVaQInputOf C),\n  S.E.toPreOneHypercoverHomotopy.a S.i = S.E.fromSaturateToSaturateHomotopy.a S.i",

@@ -97,7 +97,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapCohomologyClassArrows.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] [inst_1 : CategoryTheory.Abelian C] (x : CocycleClassInput C),\n  (have z := x.snd.snd.snd;\n    ⟨x.fst,\n      ⟨x.snd.fst,\n        ⟨x.snd.snd.fst,\n          CochainComplex.HomComplex.CohomologyClass.toHom (CochainComplex.HomComplex.CohomologyClass.mk z)⟩⟩⟩) =\n    have z := x.snd.snd.snd;\n    ⟨x.fst,\n      ⟨x.snd.fst,\n        ⟨x.snd.snd.fst,\n          (HomotopyCategory.quotient C (ComplexShape.up ℤ)).map\n            (CochainComplex.HomComplex.Cocycle.equivHomShift.symm z)⟩⟩⟩",
@@ -119,7 +119,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapCohomologyClassArrows.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] [inst_1 : CategoryTheory.Abelian C] (x : CocycleClassInput C),\n  (have z := x.snd.snd.snd;\n    ⟨x.fst,\n      ⟨x.snd.fst,\n        ⟨x.snd.snd.fst,\n          (CategoryTheory.ConcreteCategory.hom\n              (CochainComplex.HomComplex.leftHomologyData x.fst x.snd.fst x.snd.snd.fst).π)\n            z⟩⟩⟩) =\n    have z := x.snd.snd.snd;\n    ⟨x.fst,\n      ⟨x.snd.fst,\n        ⟨x.snd.snd.fst,\n          (CategoryTheory.ConcreteCategory.hom\n              (CochainComplex.HomComplex.leftHomologyData' x.fst x.snd.fst (x.snd.snd.fst - 1) x.snd.snd.fst\n                  (x.snd.snd.fst + 1) ⋯ ⋯).π)\n            z⟩⟩⟩",

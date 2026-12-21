@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapSheafBasisPresentations.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (X : Type) [inst : SmallCategory X] (D : ModuleLocalBasis X),\n  ⟨⟨D, D.q.quasiCoherentData⟩.fst, ⟨D, D.q.quasiCoherentData⟩.snd.localGeneratorsData⟩ = ⟨D, D.q⟩",

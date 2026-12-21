@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1419.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (E : Type) [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E] (z : JBGaugeNeighborhoodOf E),\n  Continuous ⇑(gaugeSeminormFamily ℝ E z.S)",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1419.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (E : Type) [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E] (z : JBGaugeNeighborhoodOf E),\n  (SeminormFamily.moduleFilterBasis fun x => gaugeSeminormFamily ℝ E z.S).filter =\n    Filter.comap (⇑(gaugeSeminormFamily ℝ E z.S)) (nhds 0)",

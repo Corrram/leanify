@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapModulePresheafColimitLegs.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (X : Type) [inst : SmallCategory X] (D : ModulePresheafCoconeInput X),\n  (have f := (PresheafOfModules.isColimitColimitCocone D.F).desc D.t;\n    ⟨D, CategoryTheory.CategoryStruct.comp ((PresheafOfModules.colimitCocone D.F).ι.app D.j) f⟩) =\n    ⟨D, D.t.ι.app D.j⟩",

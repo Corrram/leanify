@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUntiltingReductions.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBUntiltProduct),\n  Sigma.casesOn x fun R snd =>\n    Sigma.casesOn snd fun r snd =>\n      Sigma.casesOn snd fun p snd =>\n        Sigma.casesOn snd fun fst snd =>\n          PLift.casesOn fst fun h =>\n            Sigma.casesOn snd fun fst snd =>\n              PLift.casesOn fst fun u =>\n                Prod.casesOn snd fun fst snd =>\n                  PLift.casesOn fst fun d =>\n                    Prod.casesOn snd fun x y => PreTilt.untilt (x * y) = PreTilt.untilt x * PreTilt.untilt y",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUntiltingReductions.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBUntiltReduction),\n  Sigma.casesOn x fun R snd =>\n    Sigma.casesOn snd fun r snd =>\n      Sigma.casesOn snd fun p snd =>\n        Sigma.casesOn snd fun fst snd =>\n          PLift.casesOn fst fun h =>\n            Sigma.casesOn snd fun fst snd =>\n              PLift.casesOn fst fun u =>\n                Prod.casesOn snd fun fst x =>\n                  PLift.casesOn fst fun d =>\n                    (Ideal.Quotient.mk (Ideal.span {↑p})) (PreTilt.untilt x) = (PreTilt.coeff 0) x",

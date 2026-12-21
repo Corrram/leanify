@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapRightKanLimEvaluationValues.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFRiKanLimEvVQInputOf C),\n  S.L.ranCompLimIso.hom.app S.F = ((S.L.ran.obj S.F).limitIsoOfIsRightKanExtension (S.L.ranCounit.app S.F)).hom",

@@ -70,7 +70,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1444.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (z : JBAlgebraMapUnitSampleOf),\n  (have x := z.nr;\n    have x_1 := z.na;\n    ‖ContinuousAlgHom.Simps.apply z.f z.x‖) =\n    have x := z.nr;\n    have x_1 := z.na;\n    ‖(ContinuousAlgHom.Simps.coe z.f) z.x‖",
@@ -92,7 +92,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1444.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (z : JBAlgebraMapUnitSampleOf),\n  have x := z.nr;\n  have x_1 := z.na;\n  ContinuousAlgHom.Simps.apply z.f (z.x * ↑z.u) =\n    (ContinuousAlgHom.Simps.coe z.f) z.x * (ContinuousAlgHom.Simps.coe z.f) ↑z.u",

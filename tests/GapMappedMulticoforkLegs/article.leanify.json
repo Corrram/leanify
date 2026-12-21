@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapMappedMulticoforkLegs.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFMaMcLgQInputOf C), (S.c.map S.F).π S.i = S.F.map (S.c.π S.i)",

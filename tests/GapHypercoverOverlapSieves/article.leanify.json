@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapHypercoverOverlapSieves.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (A : JFHyOvSvQInputOf C),\n  (A.E.sieve₁ (A.E.p₁ A.k) (A.E.p₂ A.k)).arrows (CategoryTheory.CategoryStruct.id (A.E.Y A.k))",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapHypercoverOverlapSieves.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (A : JFHyOvSvQInputOf C),\n  CategoryTheory.CategoryStruct.comp (A.E.p₁ A.k) (A.E.f A.i) =\n    CategoryTheory.CategoryStruct.comp (A.E.p₂ A.k) (A.E.f A.j)",

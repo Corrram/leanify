@@ -123,7 +123,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1037.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (z : JBContinuousAlgChainOf),\n  have x := z.hR;\n  have x := z.hA;\n  have x := z.tA;\n  have x := z.a;\n  ↑z.f z.x = z.f z.x",
@@ -145,7 +145,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1037.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (z : JBContinuousAlgChainOf),\n  have x := z.hR;\n  have x := z.hA;\n  have x := z.tA;\n  have x := z.a;\n  ↑z.f z.x = z.f z.x",
@@ -167,7 +167,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1037.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (z : JBContinuousAlgChainOf),\n  have x := z.hR;\n  have x := z.hA;\n  have x := z.tA;\n  have x := z.a;\n  z.f.toHomeomorph z.x = z.f z.x",
@@ -189,7 +189,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1037.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (z : JBContinuousAlgChainOf),\n  let x := z.hR;\n  let x_1 := z.hA;\n  have x_2 := z.tA;\n  have x_3 := z.a;\n  (ContinuousAlgEquiv.cast ⋯) (z.g (z.f z.x)) = (Equiv.cast ⋯) (z.g (z.f z.x))",

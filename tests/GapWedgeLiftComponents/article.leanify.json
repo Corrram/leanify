@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapWedgeLiftComponents.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFWeLiCoMQInputOf C),\n  CategoryTheory.CategoryStruct.comp (CategoryTheory.Limits.Wedge.IsLimit.lift S.h S.f ⋯)\n      (CategoryTheory.Limits.Multifork.ι S.A S.i) =\n    S.f S.i",

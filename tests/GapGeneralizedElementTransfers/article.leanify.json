@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapGeneralizedElementTransfers.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] [inst_1 : CategoryTheory.CartesianMonoidalCategory C] (S : JFGnElTfQMulInputOf C),\n  (let x := S.m;\n    let x_1 := S.n;\n    have x_2 := ⋯;\n    (CategoryTheory.Hom.mulEquivCongrRight S.e S.X) S.f) =\n    CategoryTheory.CategoryStruct.comp S.f S.e.hom",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapGeneralizedElementTransfers.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] [inst_1 : CategoryTheory.CartesianMonoidalCategory C] (S : JFGnElTfQAddInputOf C),\n  (let x := S.m;\n    let x_1 := S.n;\n    have x_2 := ⋯;\n    (CategoryTheory.Hom.addEquivCongrRight S.e S.X) S.f) =\n    CategoryTheory.CategoryStruct.comp S.f S.e.hom",

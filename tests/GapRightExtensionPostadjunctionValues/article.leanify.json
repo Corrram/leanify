@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapRightExtensionPostadjunctionValues.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFRiExPoAdVlQInputOf C),\n  have i := (S.a.rightExtensionPostcompose₂ S.F S.L).homEquiv S.X S.Y;\n  ∀ (x : (S.a.rightExtensionPostCompose₂LeftAdjoint S.F S.L).obj S.X ⟶ S.Y), i.symm (i x) = x",

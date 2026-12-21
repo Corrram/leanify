@@ -123,7 +123,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapModuleStageClasses.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (R : Type) [inst : Ring R] (I : Type) [inst_1 : Preorder I] (D : ModuleDiagram R I) (x : ModuleDiagramLimit R I),\n  x.fst = D →\n    (let d := x.fst;\n      ⟨d, (Module.DirectLimit.lift R I d.F d.map (DirectLimit.Module.of R I d.F d.map) ⋯) x.snd⟩) =\n      let d := x.fst;\n      ⟨d, (Module.DirectLimit.linearEquiv d.F d.map) x.snd⟩",
@@ -145,7 +145,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapModuleStageClasses.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (R : Type) [inst : Ring R] (I : Type) [inst_1 : Preorder I] (D : ModuleDiagram R I) (x : ModuleStageClass R I),\n  x.fst = D →\n    (let d := x.fst;\n      ⟨d, (DirectLimit.Module.lift R I d.F d.map (Module.DirectLimit.of R I d.F d.map) ⋯) x.snd⟩) =\n      let d := x.fst;\n      ⟨d, (Module.DirectLimit.linearEquiv d.F d.map).symm x.snd⟩",

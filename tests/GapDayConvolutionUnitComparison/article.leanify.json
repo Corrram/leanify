@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapDayConvolutionUnitComparison.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFDayCoUnCmQInputOf C),\n  CategoryTheory.CategoryStruct.comp (CategoryTheory.MonoidalCategory.DayConvolution.unit S.F S.G)\n      ((CategoryTheory.MonoidalCategory.tensor C).whiskerLeft (S.h.uniqueUpToIso S.k).hom) =\n    CategoryTheory.MonoidalCategory.DayConvolution.unit S.F S.G",

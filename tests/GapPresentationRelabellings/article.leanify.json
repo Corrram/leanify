@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapPresentationRelabellings.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (D : MarkedPresentationRelabelling),\n  (have r := D.snd.snd.1;\n    have e := D.snd.snd.2.1;\n    have i := D.snd.snd.2.2;\n    ⟨D.snd.fst, ⟨⇑(FreeGroup.freeGroupCongr e) '' r, (PresentedGroup.equivPresentedGroup r e) (PresentedGroup.of i)⟩⟩) =\n    have r := D.snd.snd.1;\n    have e := D.snd.snd.2.1;\n    have i := D.snd.snd.2.2;\n    ⟨D.snd.fst, ⟨⇑(FreeGroup.freeGroupCongr e) '' r, PresentedGroup.of (e i)⟩⟩",
@@ -92,7 +92,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapPresentationRelabellings.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (D : PairPresentationGenerator),\n  (have r := D.snd.snd.1;\n    have t := D.snd.snd.2.1;\n    have i := D.snd.snd.2.2;\n    ⟨D.fst, ⟨D.snd.fst, ⟨r, ⟨t, PresentedGroup.toCoprod r t i⟩⟩⟩⟩) =\n    have r := D.snd.snd.1;\n    have t := D.snd.snd.2.1;\n    have i := D.snd.snd.2.2;\n    ⟨D.fst,\n      ⟨D.snd.fst,\n        ⟨r, ⟨t, Sum.elim (⇑Monoid.Coprod.inl ∘ PresentedGroup.of) (⇑Monoid.Coprod.inr ∘ PresentedGroup.of) i⟩⟩⟩⟩",

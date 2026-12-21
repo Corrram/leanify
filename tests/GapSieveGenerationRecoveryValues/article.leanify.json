@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapSieveGenerationRecoveryValues.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFSiGeReVQInputOf C),\n  CategoryTheory.Sieve.giGenerate.choice S.V.arrows ⋯ = S.V",

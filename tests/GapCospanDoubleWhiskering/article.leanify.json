@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapCospanDoubleWhiskering.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFCsDbWhQInputOf C),\n  (CategoryTheory.Limits.CatCospanTransformMorphism.whiskerRight\n            (CategoryTheory.Limits.CatCospanTransformMorphism.whiskerLeft S.t S.a) S.w).base.app\n      S.X =\n    S.w.base.map (S.a.base.app (S.t.base.obj S.X))",

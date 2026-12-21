@@ -97,7 +97,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapMapsOfSpectra.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBSpectrumMapRecovery),\n  Sigma.casesOn x fun R snd =>\n    Sigma.casesOn snd fun S f => AlgebraicGeometry.Spec.homEquiv.symm (AlgebraicGeometry.Spec.preimage f) = f",
@@ -119,7 +119,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapMapsOfSpectra.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBSpectrumRingHom),\n  Sigma.casesOn x fun R snd =>\n    Sigma.casesOn snd fun S f =>\n      AlgebraicGeometry.Spec.homEquivRingHom (AlgebraicGeometry.Spec.homEquivRingHom.symm f) = f",
@@ -141,7 +141,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapMapsOfSpectra.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBSpectrumAlgHom),\n  Sigma.casesOn x fun R snd =>\n    Sigma.casesOn snd fun A snd =>\n      Sigma.casesOn snd fun B snd =>\n        Sigma.casesOn snd fun a snd =>\n          Sigma.casesOn snd fun b f =>\n            AlgebraicGeometry.Spec.homEquivAlgHom (AlgebraicGeometry.Spec.homEquivAlgHom.symm f) = f",

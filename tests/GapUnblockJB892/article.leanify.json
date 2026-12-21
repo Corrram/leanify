@@ -148,7 +148,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB892.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (z : JBBoxMeasureOf),\n  (have x := ⋯;\n    z.μ.toBoxAdditive z.J) =\n    z.μ.real ↑z.J",
@@ -170,7 +170,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB892.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (z : JBBoxMeasureOf),\n  have x := ⋯;\n  (z.μ.toBoxAdditive.restrict ↑z.I ⋯) z.J = z.μ.real ↑z.J",
@@ -192,7 +192,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB892.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (z : JBBoxMeasureOf),\n  have x := ⋯;\n  (z.μ.toBoxAdditive.toSMul z.J) 1 = z.μ.real ↑z.J",
@@ -214,7 +214,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB892.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (z : JBBoxMeasureOf),\n  have x := ⋯;\n  (z.μ.toBoxAdditive.map (-AddMonoidHom.id ℝ)) z.J = -z.μ.real ↑z.J",
@@ -235,7 +235,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB892.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (z : JBBoxMeasureOf),\n  have x := ⋯;\n  (BoxIntegral.BoxAdditiveMap.ofMapSplitAdd ⇑z.μ.toBoxAdditive ⊤ ⋯) z.J = z.μ.real ↑z.J",

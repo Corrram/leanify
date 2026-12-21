@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapRestrictedUnderIdentityComparisons.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFResUnderIdentityCpQInputOf C),\n  ((CategoryTheory.MorphismProperty.Under.mapId S.Q S.X (CategoryTheory.CategoryStruct.id S.X) ⋯).hom.app S.A).right =\n    CategoryTheory.CategoryStruct.id S.A.right",

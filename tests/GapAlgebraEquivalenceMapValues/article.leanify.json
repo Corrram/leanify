@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapAlgebraEquivalenceMapValues.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFAlgebraEqMapQInputOf C),\n  ((CategoryTheory.Endofunctor.Algebra.equivOfNatIso S.e).functor.map S.f).f = S.f.f",

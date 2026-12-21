@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapInjectiveResolutionComparisonNaturality.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFInResCNQInputOf C),\n  CategoryTheory.CategoryStruct.comp (S.F.rightDerivedToHomotopyCategory.map S.f)\n      (S.Q.isoRightDerivedToHomotopyCategoryObj S.F).hom =\n    CategoryTheory.CategoryStruct.comp (S.P.isoRightDerivedToHomotopyCategoryObj S.F).hom\n      (((S.F.mapHomologicalComplex (ComplexShape.up ℕ)).comp (HomotopyCategory.quotient S.D (ComplexShape.up ℕ))).map\n        S.g)",

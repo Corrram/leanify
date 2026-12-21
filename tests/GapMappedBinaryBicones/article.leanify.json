@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapMappedBinaryBicones.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFMaBnBcQInputOf C),\n  let b := (CategoryTheory.Limits.BinaryBicones.functoriality S.P S.Q S.F).obj S.b;\n  b.fst = S.F.map S.b.fst ∧ b.snd = S.F.map S.b.snd ∧ b.inl = S.F.map S.b.inl ∧ b.inr = S.F.map S.b.inr",

@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapConeCommaArrows.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFConComArQInputOf C),\n  ((CategoryTheory.Limits.Cone.toCostructuredArrow S.F).map S.f).left = S.f.hom",

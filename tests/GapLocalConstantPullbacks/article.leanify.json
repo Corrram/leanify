@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapLocalConstantPullbacks.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBFiberComap),\n  Sigma.casesOn x fun Y snd =>\n    Sigma.casesOn snd fun S snd =>\n      Sigma.casesOn snd fun T snd =>\n        Sigma.casesOn snd fun f snd =>\n          Sigma.casesOn snd fun g a =>\n            CategoryTheory.CategoryStruct.comp g.op\n                (CompHausLike.LocallyConstant.sigmaIncl (LocallyConstant.comap (TopCat.Hom.hom g.hom) f) a).op =\n              CategoryTheory.CategoryStruct.comp\n                (CompHausLike.LocallyConstant.sigmaIncl f\n                    (Function.Fiber.mk (⇑f)\n                      ((CategoryTheory.ConcreteCategory.hom g)\n                        (Function.Fiber.preimage (⇑(LocallyConstant.comap (TopCat.Hom.hom g.hom) f)) a)))).op\n                (CompHausLike.LocallyConstant.componentHom f g a).op",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapLocalConstantPullbacks.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBFiberCounit),\n  Sigma.casesOn x fun Y snd =>\n    Sigma.casesOn snd fun S snd =>\n      Sigma.casesOn snd fun T g =>\n        have c := CompHausLike.LocallyConstant.counitApp Y.obj;\n        CategoryTheory.CategoryStruct.comp\n            ((CompHausLike.LocallyConstant.functorToPresheaves.obj (Y.obj.obj (Opposite.op ↧PUnit.{1}))).map g.op)\n            (c.app (Opposite.op T)) =\n          CategoryTheory.CategoryStruct.comp (c.app (Opposite.op S)) (Y.obj.map g.op)",

@@ -44,7 +44,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapRackGeneratorActions.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (D : RackActionInput),\n  ⟨D, (Rack.envelAction ((Rack.toEnvelGroup D.R) D.x)) D.y⟩ =\n    ⟨D,\n      (have this := (Rack.toConj D.R) ((ShelfHom.id D.R) D.x);\n        this)\n        D.y⟩",

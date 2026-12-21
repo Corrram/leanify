@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapDependentTupleComponents.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBTProdComponent),\n  Sigma.casesOn x fun l snd =>\n    Prod.casesOn snd fun f snd => Subtype.casesOn snd fun i h => (List.TProd.mk l f).elim h = f i",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapDependentTupleComponents.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBTProdComponents),\n  Sigma.casesOn x fun n snd =>\n    Sigma.casesOn snd fun l snd =>\n      Subtype.casesOn snd fun v property =>\n        And.casesOn property fun h c => (List.TProd.piEquivTProd h c) (List.TProd.elim' c v) = v",

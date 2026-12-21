@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapLeftExtensionWhiskerMapValues.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallBicategory C] (S : JFLeExWhMaVQInputOf C),\n  CategoryTheory.StructuredArrow.Hom.right\n      ((CategoryTheory.Bicategory.LeftExtension.whiskering S.t).map\n        (CategoryTheory.Bicategory.LeftExtension.homMk S.a ⋯)) =\n    CategoryTheory.Bicategory.whiskerRight S.a S.t",

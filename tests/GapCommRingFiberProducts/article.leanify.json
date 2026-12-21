@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapCommRingFiberProducts.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (D : CommRingPullbackPair),\n  (CommRingCat.equalizerFork\n        ⟨↧(↑D.fst × ↑D.snd.fst),\n                ⟨D.snd.snd.fst,\n                  (CommRingCat.ofHom ((CommRingCat.Hom.hom D.snd.snd.snd.1).comp (RingHom.fst ↑D.fst ↑D.snd.fst)),\n                    CommRingCat.ofHom\n                      ((CommRingCat.Hom.hom D.snd.snd.snd.2).comp (RingHom.snd ↑D.fst ↑D.snd.fst)))⟩⟩.snd.snd.1\n        ⟨↧(↑D.fst × ↑D.snd.fst),\n                ⟨D.snd.snd.fst,\n                  (CommRingCat.ofHom ((CommRingCat.Hom.hom D.snd.snd.snd.1).comp (RingHom.fst ↑D.fst ↑D.snd.fst)),\n                    CommRingCat.ofHom\n                      ((CommRingCat.Hom.hom D.snd.snd.snd.2).comp (RingHom.snd ↑D.fst ↑D.snd.fst)))⟩⟩.snd.snd.2).pt =\n    (CommRingCat.pullbackCone D.snd.snd.snd.1 D.snd.snd.snd.2).pt",

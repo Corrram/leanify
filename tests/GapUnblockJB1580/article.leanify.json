@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1580.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (E : Type) [inst : TopologicalSpace E] (z : JBCompactSurjectionOf E),\n  (have x := ⋯;\n    have x := ⋯;\n    (CategoryTheory.ConcreteCategory.hom ((CompHausLike.effectiveEpiStruct z.f ⋯).desc z.e ⋯))\n      ((CategoryTheory.ConcreteCategory.hom z.f) z.x)) =\n    have x := ⋯;\n    have x := ⋯;\n    (CategoryTheory.ConcreteCategory.hom z.e) z.x",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1580.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (E : Type) [inst : TopologicalSpace E] (z : JBCompactSurjectionOf E),\n  have x := ⋯;\n  have x := ⋯;\n  CategoryTheory.CategoryStruct.comp z.f ((CompHausLike.effectiveEpiStruct z.f ⋯).desc z.e ⋯) = z.e",

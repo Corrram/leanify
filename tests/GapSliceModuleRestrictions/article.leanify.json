@@ -97,7 +97,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapSliceModuleRestrictions.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (X : Type) [inst : SmallCategory X] (D : SliceModuleInput X),\n  ⟨⟨D,\n          ⟨((SheafOfModules.overFunctor D.R D.V).comp (SheafOfModules.overMap D.R D.f)).obj D.M,\n            ⟨(SheafOfModules.overFunctor D.R D.U).obj D.M, (SheafOfModules.overFunctorMap D.R D.f).app D.M⟩⟩⟩.fst,\n      ⟨D,\n              ⟨((SheafOfModules.overFunctor D.R D.V).comp (SheafOfModules.overMap D.R D.f)).obj D.M,\n                ⟨(SheafOfModules.overFunctor D.R D.U).obj D.M,\n                  (SheafOfModules.overFunctorMap D.R D.f).app D.M⟩⟩⟩.snd.snd.fst⟩ =\n    ⟨D, D.M.over D.U⟩",
@@ -119,7 +119,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapSliceModuleRestrictions.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (X : Type) [inst : SmallCategory X] (D : SliceModuleInput X),\n  ⟨⟨D,\n          ⟨((SheafOfModules.overFunctor D.R D.V).comp (SheafOfModules.overMap D.R D.f)).obj D.M,\n            ⟨(SheafOfModules.overFunctor D.R D.U).obj D.M, (SheafOfModules.overFunctorMap D.R D.f).app D.M⟩⟩⟩.fst,\n      ⟨D,\n            ⟨((SheafOfModules.overFunctor D.R D.V).comp (SheafOfModules.overMap D.R D.f)).obj D.M,\n              ⟨(SheafOfModules.overFunctor D.R D.U).obj D.M,\n                (SheafOfModules.overFunctorMap D.R D.f).app D.M⟩⟩⟩.snd.fst⟩ =\n    ⟨D, (SheafOfModules.overMap D.R D.f).obj ((SheafOfModules.overFunctor D.R D.V).obj D.M)⟩",
@@ -141,7 +141,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapSliceModuleRestrictions.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (X : Type) [inst : SmallCategory X] (D : SliceModuleInput X),\n  ⟨⟨D,\n          ⟨(SheafOfModules.overMap D.R D.f).obj (SheafOfModules.unit (D.R.over D.V)),\n            ⟨SheafOfModules.unit (D.R.over D.U), SheafOfModules.overMapUnitIso D.f⟩⟩⟩.fst,\n      ⟨D,\n              ⟨(SheafOfModules.overMap D.R D.f).obj (SheafOfModules.unit (D.R.over D.V)),\n                ⟨SheafOfModules.unit (D.R.over D.U), SheafOfModules.overMapUnitIso D.f⟩⟩⟩.snd.snd.fst⟩ =\n    ⟨D, SheafOfModules.unit (D.R.over D.U)⟩",

@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1803.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (z : JBLocalCoforkUnitOf),\n  CategoryTheory.CategoryStruct.comp (AlgebraicGeometry.LocallyRingedSpace.coequalizerCofork z.f z.g).π\n      ((AlgebraicGeometry.LocallyRingedSpace.coequalizerCoforkIsColimit z.f z.g).desc\n        (AlgebraicGeometry.LocallyRingedSpace.coequalizerCofork z.f z.g)) =\n    (AlgebraicGeometry.LocallyRingedSpace.coequalizerCofork z.f z.g).π",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1803.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (z : JBLocalCoforkUnitOf)\n  (f g :\n    (AlgebraicGeometry.LocallyRingedSpace.coequalizerCofork z.f z.g).pt ⟶\n      (AlgebraicGeometry.LocallyRingedSpace.coequalizerCofork z.f z.g).pt),\n  (∀ (j : CategoryTheory.Limits.WalkingParallelPair),\n      CategoryTheory.CategoryStruct.comp ((AlgebraicGeometry.LocallyRingedSpace.coequalizerCofork z.f z.g).ι.app j) f =\n        CategoryTheory.CategoryStruct.comp ((AlgebraicGeometry.LocallyRingedSpace.coequalizerCofork z.f z.g).ι.app j)\n          g) →\n    f = g",

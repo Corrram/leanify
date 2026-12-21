@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapSkyscraperSheafComponents.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFSkShCpQInputOf C),\n  (S.p.skyscraperSheafFunctor.map S.f).hom.app (Opposite.op S.X) =\n    (S.p.skyscraperPresheafFunctor.map S.f).app (Opposite.op S.X)",

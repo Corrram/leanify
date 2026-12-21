@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapBooleanMapCorrespondence.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (D : BooleanRingRoundTripInput),\n  ⟨D, (RingEquiv.asBoolRingAsBoolAlg D.S) (D.f.asBoolAlg.asBoolRing ((RingEquiv.asBoolRingAsBoolAlg D.R).symm D.x))⟩ =\n    ⟨D, D.f D.x⟩",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapBooleanMapCorrespondence.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (D : BooleanLatticeRoundTripInput),\n  ⟨D, (OrderIso.asBoolAlgAsBoolRing D.S) (D.f.asBoolRing.asBoolAlg ((OrderIso.asBoolAlgAsBoolRing D.R).symm D.x))⟩ =\n    ⟨D, D.f D.x⟩",

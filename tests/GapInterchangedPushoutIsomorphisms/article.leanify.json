@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapInterchangedPushoutIsomorphisms.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFIcPoIsQInputOf C),\n  (CategoryTheory.Limits.pushoutCoconeOfLeftIso S.f S.g).inl =\n    (CategoryTheory.Limits.pushoutCoconeOfRightIso S.g S.f).flip.inl",

@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapEmptyTypeInitialComparisons.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBPEmptyInitialComparison),\n  Sigma.casesOn x fun X h =>\n    have e := h.uniqueUpToIso CategoryTheory.Limits.Types.isInitialPEmpty;\n    CategoryTheory.CategoryStruct.comp e.hom e.inv = CategoryTheory.CategoryStruct.id X",

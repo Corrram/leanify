@@ -175,7 +175,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapHomologyParallelMaps.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] [inst_1 : CategoryTheory.Preadditive C] (x : LeftHomologyParallelInput C),\n  ⟨x.s.H, ⟨x.t.H, (x.a.add x.b).φH⟩⟩ = ⟨x.s.H, ⟨x.t.H, x.a.φH + x.b.φH⟩⟩",
@@ -197,7 +197,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapHomologyParallelMaps.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] [inst_1 : CategoryTheory.Preadditive C] (x : LeftHomologyParallelInput C),\n  ⟨x.s.H, ⟨x.t.H, (x.a.add x.b.neg).φH⟩⟩ = ⟨x.s.H, ⟨x.t.H, x.a.φH - x.b.φH⟩⟩",
@@ -219,7 +219,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapHomologyParallelMaps.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] [inst_1 : CategoryTheory.Preadditive C] (x : RightHomologyParallelInput C),\n  ⟨x.s.H, ⟨x.t.H, (x.a.add x.b).φH⟩⟩ = ⟨x.s.H, ⟨x.t.H, x.a.φH + x.b.φH⟩⟩",
@@ -241,7 +241,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapHomologyParallelMaps.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] [inst_1 : CategoryTheory.Preadditive C] (x : RightHomologyParallelInput C),\n  ⟨x.s.H, ⟨x.t.H, (x.a.add x.b.neg).φH⟩⟩ = ⟨x.s.H, ⟨x.t.H, x.a.φH - x.b.φH⟩⟩",

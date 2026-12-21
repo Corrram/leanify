@@ -123,7 +123,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapGeneratorScalarComparison.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (R : Type) [inst : CommRing R] (A : Type) [inst_1 : CommRing A] [inst_2 : Algebra R A] (G : GeneratorFamilyData R A)\n  (x : ExtendedGeneratorTensor R A),\n  x.fst = G →\n    ⟨⟨x.fst, ⟨x.snd.fst, (x.fst.snd.baseChangeFromBaseChange ↑x.snd.fst).toRingHom x.snd.snd⟩⟩.fst,\n        ⟨⟨x.fst, ⟨x.snd.fst, (x.fst.snd.baseChangeFromBaseChange ↑x.snd.fst).toRingHom x.snd.snd⟩⟩.snd.fst,\n          (⟨x.fst,\n                        ⟨x.snd.fst,\n                          (x.fst.snd.baseChangeFromBaseChange ↑x.snd.fst).toRingHom\n                            x.snd.snd⟩⟩.fst.snd.baseChangeToBaseChange\n                ↑⟨x.fst,\n                        ⟨x.snd.fst,\n                          (x.fst.snd.baseChangeFromBaseChange ↑x.snd.fst).toRingHom x.snd.snd⟩⟩.snd.fst).toRingHom\n            ⟨x.fst, ⟨x.snd.fst, (x.fst.snd.baseChangeFromBaseChange ↑x.snd.fst).toRingHom x.snd.snd⟩⟩.snd.snd⟩⟩ =\n      x",
@@ -145,7 +145,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapGeneratorScalarComparison.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (R : Type) [inst : CommRing R] (A : Type) [inst_1 : CommRing A] [inst_2 : Algebra R A] (G : GeneratorFamilyData R A)\n  (x : ExtendedGeneratorPolynomial R A),\n  x.fst = G →\n    ⟨⟨x.fst, ⟨x.snd.fst, (x.fst.snd.baseChangeToBaseChange ↑x.snd.fst).toRingHom x.snd.snd⟩⟩.fst,\n        ⟨⟨x.fst, ⟨x.snd.fst, (x.fst.snd.baseChangeToBaseChange ↑x.snd.fst).toRingHom x.snd.snd⟩⟩.snd.fst,\n          (⟨x.fst,\n                        ⟨x.snd.fst,\n                          (x.fst.snd.baseChangeToBaseChange ↑x.snd.fst).toRingHom\n                            x.snd.snd⟩⟩.fst.snd.baseChangeFromBaseChange\n                ↑⟨x.fst,\n                        ⟨x.snd.fst,\n                          (x.fst.snd.baseChangeToBaseChange ↑x.snd.fst).toRingHom x.snd.snd⟩⟩.snd.fst).toRingHom\n            ⟨x.fst, ⟨x.snd.fst, (x.fst.snd.baseChangeToBaseChange ↑x.snd.fst).toRingHom x.snd.snd⟩⟩.snd.snd⟩⟩ =\n      x",

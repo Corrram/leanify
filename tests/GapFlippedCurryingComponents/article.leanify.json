@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapFlippedCurryingComponents.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFFlCuCoVQInputOf C),\n  ((S.F.curryObjCompIso S.G).hom.app S.Y).app S.X = CategoryTheory.CategoryStruct.id (S.G.obj (S.F.obj (S.X, S.Y)))",

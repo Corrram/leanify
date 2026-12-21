@@ -97,7 +97,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1090.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (E : Type) [inst : TopologicalSpace E] (z : JBOpenSiteOf E),\n  z.w (Opens.mayerVietorisSquare z.U z.V).X₁ = z.w (z.U ⊓ z.V)",
@@ -119,7 +119,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1090.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (E : Type) [inst : TopologicalSpace E] (z : JBOpenSiteOf E), (Opens.mayerVietorisSquare z.U z.V).X₄ = z.U ⊔ z.V",
@@ -141,7 +141,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1090.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (E : Type) [inst : TopologicalSpace E] (z : JBOpenSiteOf E),\n  Opens.mayerVietorisSquare' (Opens.mayerVietorisSquare z.U z.V).toSquare ⋯ ⋯ = Opens.mayerVietorisSquare z.U z.V",

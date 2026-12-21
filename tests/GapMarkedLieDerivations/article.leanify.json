@@ -136,7 +136,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapMarkedLieDerivations.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (K : Type) [inst : CommRing K] (L : Type) [inst_1 : LieRing L] [inst_2 : LieAlgebra K L]\n  (x : AdjointDerivationPoint K L), LieDerivation.coeFnAddMonoidHom x.1 x.2 = x.1 x.2",
@@ -158,7 +158,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapMarkedLieDerivations.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (K : Type) [inst : CommRing K] (L : Type) [inst_1 : LieRing L] [inst_2 : LieAlgebra K L]\n  (x : AdjointDerivationPoint K L), ((LieDerivation.toLinearMapLieHom K L) x.1) x.2 = x.1 x.2",
@@ -180,7 +180,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapMarkedLieDerivations.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (K : Type) [inst : CommRing K] (L : Type) [inst_1 : LieRing L] [inst_2 : LieAlgebra K L]\n  (x : AdjointDerivationPoint K L), ((LieDerivation.inner K L L) x.2) (x.1 x.2) = ⁅x.1 x.2, x.2⁆",

@@ -70,7 +70,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1614.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (z : JBNonsingularFacesOf),\n  (have x := ⋯;\n    ↑((SSet.N.toSemiSimplexCategory z.X).obj z.s).len) =\n    ↑z.s.dim",
@@ -92,7 +92,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1614.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (z : JBNonsingularFacesOf),\n  have x := ⋯;\n  (SSet.N.toSemiSimplexCategory z.X).map (CategoryTheory.homOfLE ⋯) = SemiSimplexCategory.homOfMono (SSet.N.monoOfLE ⋯)",

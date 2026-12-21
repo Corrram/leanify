@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapIndexedBiconeBilimitTransfers.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFIxBcBlQInputOf C),\n  have t := S.B.toBiconeIsBilimit.symm S.h;\n  t.isLimit = S.B.toBiconeIsLimit.symm S.h.isLimit ∧ t.isColimit = S.B.toBiconeIsColimit.symm S.h.isColimit",

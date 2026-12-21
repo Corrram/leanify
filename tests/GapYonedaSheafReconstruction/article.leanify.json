@@ -44,7 +44,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapYonedaSheafReconstruction.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (S : JFYoShRcQSheafOf),\n  CategoryTheory.yoneda'.obj (S.obj.obj (Opposite.op PUnit.{1})) =\n    CategoryTheory.typeEquiv.functor.obj (CategoryTheory.typeEquiv.inverse.obj S)",

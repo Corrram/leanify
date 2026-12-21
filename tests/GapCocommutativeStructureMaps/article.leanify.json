@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapCocommutativeStructureMaps.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBBialgebraComultiplication),\n  Sigma.casesOn x fun R snd =>\n    Sigma.casesOn snd fun A snd =>\n      Sigma.casesOn snd fun a snd =>\n        Prod.casesOn snd fun h x => (Bialgebra.comulBialgHom ↑R ↑A) x = (Coalgebra.comulCoalgHom ↑R ↑A) x",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapCocommutativeStructureMaps.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBCoalgebraGroupLike),\n  Sigma.casesOn x fun R snd =>\n    Sigma.casesOn snd fun A snd =>\n      Sigma.casesOn snd fun a x =>\n        have E := GroupLike.valEquiv;\n        E.symm (E x) = x",

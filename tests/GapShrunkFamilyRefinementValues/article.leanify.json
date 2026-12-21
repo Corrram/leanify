@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapShrunkFamilyRefinementValues.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFShFaReVaQInputOf C),\n  have r := S.E.toShrink.comp S.E.fromShrink;\n  CategoryTheory.CategoryStruct.comp (r.h₀ S.i) (S.E.f (r.s₀ S.i)) = S.E.f S.i",

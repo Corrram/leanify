@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapShrunkYonedaPresentations.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBShrunkDiagramFlip),\n  Sigma.casesOn x fun C snd =>\n    Sigma.casesOn snd fun c F =>\n      (CategoryTheory.Functor.Elements.isColimitCoconeπOpCompShrinkYonedaFlip F).desc\n          (CategoryTheory.Functor.Elements.coconeπOpCompShrinkYonedaFlip F) =\n        CategoryTheory.CategoryStruct.id (CategoryTheory.Functor.Elements.coconeπOpCompShrinkYonedaFlip F).pt",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapShrunkYonedaPresentations.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBShrunkDiagramObj),\n  Sigma.casesOn x fun C snd =>\n    Sigma.casesOn snd fun c snd =>\n      Prod.casesOn snd fun F X =>\n        (CategoryTheory.Functor.Elements.isColimitCoconeπOpCompShrinkYonedaObj F X).desc\n            (CategoryTheory.Functor.Elements.coconeπOpCompShrinkYonedaObj F X) =\n          CategoryTheory.CategoryStruct.id (CategoryTheory.Functor.Elements.coconeπOpCompShrinkYonedaObj F X).pt",

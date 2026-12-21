@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1262.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (E : Type) [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E] (z : JBBundleTransitionsOf E),\n  (z.Z.coordChange (z.Z.indexAt z.x) (z.Z.indexAt z.x) z.x) z.v = z.v",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1262.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (E : Type) [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E] (z : JBBundleTransitionsOf E),\n  have x := ⋯;\n  ContMDiffOn (modelWithCornersSelf ℝ E) (modelWithCornersSelf ℝ (E →L[ℝ] E)) 1 (z.Z.coordChange z.i z.j)\n    (z.Z.baseSet z.i ∩ z.Z.baseSet z.j)",

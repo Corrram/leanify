@@ -97,7 +97,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapResidueFieldEvaluations.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBResidueDegreeIdentity),\n  Sigma.casesOn x fun X x => AlgebraicGeometry.Scheme.Hom.residueDegree (CategoryTheory.CategoryStruct.id X) x = 1",
@@ -119,7 +119,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapResidueFieldEvaluations.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBResidueFieldEvaluation),\n  Sigma.casesOn x fun X snd =>\n    Sigma.casesOn snd fun Y snd =>\n      Prod.casesOn snd fun f x =>\n        CategoryTheory.CategoryStruct.comp (Y.Γevaluation (f x)) (AlgebraicGeometry.Scheme.Hom.residueFieldMap f x) =\n          CategoryTheory.CategoryStruct.comp (AlgebraicGeometry.Scheme.Hom.appTop f) (X.Γevaluation x)",
@@ -141,7 +141,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapResidueFieldEvaluations.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBResidueFieldTransport),\n  Sigma.casesOn x fun X snd =>\n    Sigma.casesOn snd fun x snd =>\n      Subtype.casesOn snd fun y h =>\n        have e := AlgebraicGeometry.Scheme.residueFieldCongr h;\n        CategoryTheory.CategoryStruct.comp e.hom e.inv = CategoryTheory.CategoryStruct.id (X.residueField x)",

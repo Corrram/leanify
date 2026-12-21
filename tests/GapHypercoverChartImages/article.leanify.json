@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapHypercoverChartImages.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFHyChImQInputOf C), (S.E.map S.F).p₁ S.k = S.F.map (S.E.p₁ S.k)",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapHypercoverChartImages.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFHyChImQInputOf C), (S.E.map S.F).p₂ S.k = S.F.map (S.E.p₂ S.k)",

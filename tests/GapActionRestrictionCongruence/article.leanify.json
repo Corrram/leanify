@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapActionRestrictionCongruence.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFAcResCgQInputOf C),\n  ((Action.resCongr C ⋯).hom.app S.X).hom = CategoryTheory.CategoryStruct.id S.X.V",

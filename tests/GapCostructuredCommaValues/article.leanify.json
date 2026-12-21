@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapCostructuredCommaValues.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFCosComVlQInputOf C),\n  ((CategoryTheory.CostructuredArrow.ofCommaFstEquivalence S.F S.G S.X).functor.obj S.f).left.hom = S.f.hom",

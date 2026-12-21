@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapLimitBiconeComparisonMaps.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFLimitBiCoCvQInputOf C),\n  (CategoryTheory.Limits.Bicone.ofLimitCone S.h).π S.i = S.t.π.app { as := S.i }",

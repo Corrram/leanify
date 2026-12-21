@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapRegularForkLimitRecoveryValues.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFReFoLiReVQInputOf C),\n  have t := CategoryTheory.regularTopology.isLimit_forkOfι_equiv S.P S.f S.c S.h;\n  t.symm (t S.u) = S.u",

@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapLaxMonoidArrowRecovery.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] [inst_1 : CategoryTheory.MonoidalCategory C] (S : JFLxMoArQMonOf C),\n  (have e := CategoryTheory.Mon.equivLaxMonoidalFunctorPUnit;\n    (e.functor.map (e.inverse.map (CategoryTheory.Arrow.hom S))).hom) =\n    (CategoryTheory.Arrow.hom S).hom",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapLaxMonoidArrowRecovery.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] [inst_1 : CategoryTheory.MonoidalCategory C] (S : JFLxMoArQAddMonOf C),\n  (have e := CategoryTheory.AddMon.equivLaxMonoidalFunctorPUnit;\n    (e.functor.map (e.inverse.map (CategoryTheory.Arrow.hom S))).hom) =\n    (CategoryTheory.Arrow.hom S).hom",

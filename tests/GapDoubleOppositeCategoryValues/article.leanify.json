@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapDoubleOppositeCategoryValues.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFDbOpCaVlQInputOf C),\n  let e := CategoryTheory.Cat.opEquivalence;\n  (e.unitIso.inv.app ↧C).toFunctor.obj (Opposite.op (Opposite.op S.X)) = S.X",

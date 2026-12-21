@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapCoverBaseRelationValues.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFCoBaReVaQInputOf C), S.u.base.g₁ = S.u.g₁ ∧ S.u.base.g₂ = S.u.g₂",

@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapLeftLiftWhiskerKanTransportValues.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallBicategory C] (S : JFLeLiWhKaTrVQInputOf C),\n  CategoryTheory.Bicategory.LeftLift.IsKan.whiskerOfCommute S.s S.t S.u S.h S.m = S.v",

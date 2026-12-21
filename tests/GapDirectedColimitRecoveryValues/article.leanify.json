@@ -44,7 +44,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapDirectedColimitRecoveryValues.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (S : JFDiCoReVQInputOf), S.J.isColimitCocone.desc S.J.cocone = CategoryTheory.CategoryStruct.id S.J.cocone.pt",

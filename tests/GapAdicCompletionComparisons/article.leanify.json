@@ -123,7 +123,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapAdicCompletionComparisons.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBAdicCompletionValue),\n  Sigma.casesOn x fun R snd =>\n    Sigma.casesOn snd fun r snd =>\n      Sigma.casesOn snd fun fst snd =>\n        PLift.casesOn (motive := fun x =>\n          (K : Type) ×\n              (k : Field K) ×\n                (a : Algebra R K) ×\n                  (b : PLift (IsFractionRing R K)) ×\n                    (v : IsDedekindDomain.HeightOneSpectrum R) × IsDedekindDomain.HeightOneSpectrum.adicCompletion K v →\n            Prop)\n          fst\n          (fun d snd =>\n            Sigma.casesOn snd fun K snd =>\n              Sigma.casesOn snd fun k snd =>\n                Sigma.casesOn snd fun a snd =>\n                  Sigma.casesOn snd fun fst snd =>\n                    PLift.casesOn (motive := fun x =>\n                      (v : IsDedekindDomain.HeightOneSpectrum R) ×\n                          IsDedekindDomain.HeightOneSpectrum.adicCompletion K v →\n                        Prop)\n                      fst\n                      (fun b snd =>\n                        Sigma.casesOn snd fun v x =>\n                          (IsDedekindDomain.HeightOneSpectrum.adicCompletion.equivCompletion K v) x =\n                              (IsDedekindDomain.HeightOneSpectrum.adicCompletion.equiv K v) x ∧\n                            (IsDedekindDomain.HeightOneSpectrum.adicCompletion.uniformEquiv K v) x =\n                              (IsDedekindDomain.HeightOneSpectrum.adicCompletion.equiv K v) x)\n                      snd)\n          snd",
@@ -145,7 +145,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapAdicCompletionComparisons.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBAdicCompletionInt),\n  Sigma.casesOn x fun R snd =>\n    Sigma.casesOn snd fun r snd =>\n      Sigma.casesOn snd fun fst snd =>\n        PLift.casesOn fst fun d =>\n          Sigma.casesOn snd fun K snd =>\n            Sigma.casesOn snd fun k snd =>\n              Sigma.casesOn snd fun a snd =>\n                Sigma.casesOn snd fun fst snd =>\n                  PLift.casesOn fst fun b =>\n                    Sigma.casesOn snd fun v x =>\n                      {\n                          toCompletion :=\n                            ↑(WithVal.toVal (IsDedekindDomain.HeightOneSpectrum.valuation K v) ((algebraMap R K) x)) } ∈\n                        IsDedekindDomain.HeightOneSpectrum.adicCompletionIntegers K v",
@@ -167,7 +167,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapAdicCompletionComparisons.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBAdicIntegralValue),\n  Sigma.casesOn x fun R snd =>\n    Sigma.casesOn snd fun r snd =>\n      Sigma.casesOn snd fun fst snd =>\n        PLift.casesOn fst fun d => Prod.casesOn snd fun v x => v.intValuationDef x = v.intValuation x",
@@ -189,7 +189,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapAdicCompletionComparisons.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBAdicSupportFinite),\n  Sigma.casesOn x fun R snd =>\n    Sigma.casesOn snd fun r snd =>\n      Sigma.casesOn snd fun fst snd =>\n        PLift.casesOn fst fun d =>\n          Sigma.casesOn snd fun K snd =>\n            Sigma.casesOn snd fun k snd =>\n              Sigma.casesOn snd fun a snd =>\n                Sigma.casesOn snd fun fst x =>\n                  PLift.casesOn fst fun b => (IsDedekindDomain.HeightOneSpectrum.Support R x).Finite",

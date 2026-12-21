@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1276.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (E : Type) [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E] (z : JBRootDualityOf E),\n  (have x := z.ag;\n    have x := z.mo;\n    let x := z.fi;\n    have x_1 := ⋯;\n    (z.P.toInvariantForm.form z.x) z.y) =\n    have x := z.ag;\n    have x := z.mo;\n    have x := z.fi;\n    have x_1 := ⋯;\n    (z.P.RootForm z.x) z.y",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1276.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (E : Type) [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E] (z : JBRootDualityOf E),\n  have x := z.ag;\n  have x := z.mo;\n  have x := z.fi;\n  have x_1 := ⋯;\n  (z.P.RootForm (z.P.root z.i)) (z.P.root z.i) ≠ 0",

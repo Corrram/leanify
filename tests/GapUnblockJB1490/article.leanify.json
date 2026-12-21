@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1490.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (E : Type) [inst : MetricSpace E] (z : JBUniformBasisSampleOf E),\n  {y | ∀ r ∈ (UniformSpace.Core.mkOfBasis z.B ⋯ ⋯ ⋯).uniformity, (z.x, y) ∈ r} =\n    {y | ∀ r ∈ UniformSpace.uniformity, (z.x, y) ∈ r}",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1490.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (E : Type) [inst : MetricSpace E] (z : JBUniformBasisSampleOf E),\n  UniformSpace.Core.mkOfBasis z.B ⋯ ⋯ ⋯ = inferInstance.toCore",

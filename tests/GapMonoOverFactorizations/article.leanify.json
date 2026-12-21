@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapMonoOverFactorizations.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBMonoOverFactorization),\n  Sigma.casesOn x fun C snd =>\n    Sigma.casesOn snd fun c snd =>\n      Sigma.casesOn snd fun X snd =>\n        Sigma.casesOn snd fun Y snd =>\n          Sigma.casesOn snd fun P snd =>\n            Sigma.casesOn snd fun f snd =>\n              PLift.casesOn snd fun h => CategoryTheory.CategoryStruct.comp (P.factorThru f h) P.arrow = f",

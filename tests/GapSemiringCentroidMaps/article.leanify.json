@@ -227,7 +227,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapSemiringCentroidMaps.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (X : Type) [inst : Semiring X] (f : SemiringCentroidElement X), CentroidHom.comp f f = CentroidHom.comp f f",
@@ -249,7 +249,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapSemiringCentroidMaps.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (X : Type) [inst : Semiring X] (f : SemiringCentroidElement X) (x : X),\n  (CentroidHom.id X) (((CentroidHom.toEndRingHom X) f) x) = ((CentroidHom.toEndRingHom X) f) x",
@@ -271,7 +271,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapSemiringCentroidMaps.Proofs",
    "meaningful": "True",
    "lean": "∀ (X : Type) [inst : Semiring X] (x : X), (CentroidHom.id X) x = x",
    "justification": "GapSemiringCentroidMaps.Proofs.proof2",
@@ -292,7 +292,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapSemiringCentroidMaps.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (X : Type) [inst : Semiring X] (z : SemiringCenterElement X),\n  ↑(CentroidHom.centerToCentroidCenter z) = CentroidHom.centerToCentroid z",
@@ -314,7 +314,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapSemiringCentroidMaps.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (X : Type) [inst : Semiring X] (z : SemiringCenterElement X),\n  CentroidHom.centerIsoCentroid z = CentroidHom.centerToCentroid z",

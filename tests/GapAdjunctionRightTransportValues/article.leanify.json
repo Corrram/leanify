@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapAdjunctionRightTransportValues.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFAdjRightTraQInputOf C),\n  ((S.a.ofNatIsoRight S.e).homEquiv S.X S.Y) S.f =\n    CategoryTheory.CategoryStruct.comp ((S.a.homEquiv S.X S.Y) S.f) (S.e.hom.app S.Y)",

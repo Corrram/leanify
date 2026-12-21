@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1564.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (E : Type) [inst : TopologicalSpace E] (z : JBPrespectralReconstructionOf E),\n  (have x := ⋯;\n    ↑(PrespectralSpace.opensEquiv.symm (PrespectralSpace.opensEquiv z.U))) =\n    ↑z.U",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1564.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (E : Type) [inst : TopologicalSpace E] (z : JBPrespectralReconstructionOf E),\n  have x := ⋯;\n  z.K ∈ PrespectralSpace.opensEquiv z.U ↔ ↑z.K ⊆ ↑z.U",

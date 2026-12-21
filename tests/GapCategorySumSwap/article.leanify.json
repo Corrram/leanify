@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapCategorySumSwap.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFSumSwQInputOf C),\n  ⟨S.fst, (CategoryTheory.Sum.swap (↑S.fst) C).obj ((CategoryTheory.Sum.swap C ↑S.fst).obj S.snd)⟩ = S",

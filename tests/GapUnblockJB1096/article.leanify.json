@@ -97,7 +97,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1096.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (E : Type) [inst : MeasurableSpace E] (z : JBFilteredEventsOf E),\n  z.w (↑(MeasureTheory.Filtration.natural z.u ⋯) z.n) =\n    z.w (MeasurableSpace.comap (fun x j => z.u (↑j) x) inferInstance)",
@@ -119,7 +119,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1096.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (E : Type) [inst : MeasurableSpace E] (z : JBFilteredEventsOf E), MeasurableSet (z.s z.n)",
@@ -141,7 +141,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1096.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (E : Type) [inst : MeasurableSpace E] (z : JBFilteredEventsOf E),\n  MeasureTheory.filtrationOfSet ⋯ = MeasureTheory.Filtration.natural (fun i => (z.s i).indicator fun x => 1) ⋯",

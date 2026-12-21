@@ -44,7 +44,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapTranslationInverseValues.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (D : TranslationInverseInput), ⟨D, AddConstEquiv.Simps.symm_apply D.e (D.v + D.b)⟩ = ⟨D, D.e.symm D.v + D.a⟩",

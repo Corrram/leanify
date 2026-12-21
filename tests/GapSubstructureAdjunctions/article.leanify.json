@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapSubstructureAdjunctions.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBSubstructureInjective),\n  Sigma.casesOn x fun L snd =>\n    Sigma.casesOn snd fun s snd =>\n      Prod.casesOn snd fun fst p =>\n        Subtype.casesOn fst fun f h =>\n          have a := FirstOrder.Language.Substructure.gciMapComap h;\n          a.choice (FirstOrder.Language.Substructure.map f p) ⋯ = p",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapSubstructureAdjunctions.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBSubstructureSurjective),\n  Sigma.casesOn x fun L snd =>\n    Sigma.casesOn snd fun s snd =>\n      Prod.casesOn snd fun fst p =>\n        Subtype.casesOn fst fun f h =>\n          have a := FirstOrder.Language.Substructure.giMapComap h;\n          a.choice (FirstOrder.Language.Substructure.comap f p) ⋯ = p",

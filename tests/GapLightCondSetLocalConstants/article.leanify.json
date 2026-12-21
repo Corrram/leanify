@@ -123,7 +123,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapLightCondSetLocalConstants.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBLightCondSetConstantMap),\n  Sigma.casesOn x fun X snd =>\n    Sigma.casesOn snd fun Y g =>\n      LightCondSet.LocallyConstant.functorFullyFaithful.preimage (LightCondSet.LocallyConstant.functor.map g) = g",
@@ -145,7 +145,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapLightCondSetLocalConstants.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBLightCondSetConstantSquare),\n  Sigma.casesOn x fun X snd =>\n    Sigma.casesOn snd fun Y g =>\n      have e := LightCondSet.LocallyConstant.iso;\n      CategoryTheory.CategoryStruct.comp (LightCondSet.LocallyConstant.functor.map g) (e.hom.app Y) =\n        CategoryTheory.CategoryStruct.comp (e.hom.app X) ((LightCondensed.discrete Type).map g)",
@@ -167,7 +167,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapLightCondSetLocalConstants.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBLightCondSetConstantLinearMap),\n  Sigma.casesOn x fun X snd =>\n    Sigma.casesOn snd fun Y g =>\n      (LightCondMod.LocallyConstant.fullyFaithfulFunctor ℤ).preimage ((LightCondMod.LocallyConstant.functor ℤ).map g) =\n        g",
@@ -189,7 +189,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapLightCondSetLocalConstants.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBLightCondSetConstantModule),\n  let S := x;\n  have e :=\n    (LightCondMod.LocallyConstant.functorIsoDiscrete ℤ).app S ≪≫\n      LightCondMod.LocallyConstant.functorIsoDiscreteAux₂ ℤ S;\n  CategoryTheory.CategoryStruct.comp e.hom e.inv =\n    CategoryTheory.CategoryStruct.id ((LightCondMod.LocallyConstant.functor ℤ).obj S)",

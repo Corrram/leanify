@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapLeftGradedUnitorSelfDescent.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFLgUnDsQInputOf C),\n  (CategoryTheory.GradedObject.mapBifunctorLeftUnitorCofanIsColimit S.F S.X S.e S.p ⋯ S.Y S.j).desc\n      (CategoryTheory.GradedObject.mapBifunctorLeftUnitorCofan S.F S.X S.e S.p ⋯ S.Y S.j) =\n    CategoryTheory.CategoryStruct.id (S.Y S.j)",

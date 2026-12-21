@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapOneObjectMultiplication.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (S : JFOnObMtQInputOf),\n  (CategoryTheory.SingleObj.toEnd ↑S.fst) (S.snd.1 * S.snd.2) =\n    CategoryTheory.CategoryStruct.comp ((CategoryTheory.SingleObj.toEnd ↑S.fst) S.snd.2)\n      ((CategoryTheory.SingleObj.toEnd ↑S.fst) S.snd.1)",

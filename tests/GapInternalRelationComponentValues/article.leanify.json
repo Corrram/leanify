@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapInternalRelationComponentValues.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFInReCmVlQInputOf C),\n  have i := S.a.toSymmetricRelation;\n  have j := S.a.toTransitiveRelation;\n  CategoryTheory.CategoryStruct.comp i.s S.f = S.g ∧\n    CategoryTheory.CategoryStruct.comp j.t S.f = CategoryTheory.CategoryStruct.comp j.c.fst S.f",

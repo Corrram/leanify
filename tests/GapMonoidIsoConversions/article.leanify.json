@@ -123,7 +123,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapMonoidIsoConversions.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBCarrierConversionMonCat),\n  Sigma.casesOn x fun X snd =>\n    Sigma.casesOn snd fun Y snd =>\n      Prod.casesOn snd fun e x =>\n        have e := e.monCatIsoToMulEquiv;\n        e.symm (e x) = x",
@@ -145,7 +145,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapMonoidIsoConversions.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBCarrierConversionAddMonCat),\n  Sigma.casesOn x fun X snd =>\n    Sigma.casesOn snd fun Y snd =>\n      Prod.casesOn snd fun e x =>\n        have e := e.addMonCatIsoToAddEquiv;\n        e.symm (e x) = x",
@@ -167,7 +167,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapMonoidIsoConversions.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBCarrierConversionCommMonCat),\n  Sigma.casesOn x fun X snd =>\n    Sigma.casesOn snd fun Y snd =>\n      Prod.casesOn snd fun e x =>\n        have e := e.commMonCatIsoToMulEquiv;\n        e.symm (e x) = x",
@@ -189,7 +189,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapMonoidIsoConversions.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBCarrierConversionAddCommMonCat),\n  Sigma.casesOn x fun X snd =>\n    Sigma.casesOn snd fun Y snd =>\n      Prod.casesOn snd fun e x =>\n        have e := e.commMonCatIsoToAddEquiv;\n        e.symm (e x) = x",

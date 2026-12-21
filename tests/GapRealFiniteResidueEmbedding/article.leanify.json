@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapRealFiniteResidueEmbedding.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (K : Type) [inst : Field K] [inst_1 : LinearOrder K] [inst_2 : IsStrictOrderedRing K]\n  (x : RealOrderedEmbeddingPoint K),\n  (ArchimedeanClass.FiniteResidueField.ofArchimedean x.1) x.2 =\n    ArchimedeanClass.FiniteResidueField.mk (ArchimedeanClass.FiniteElement.mk (x.1 x.2) ⋯)",

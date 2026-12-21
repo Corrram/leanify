@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapParityDecompositions.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBParityWitness),\n  have n := x;\n  have q := Nat.evenOddStrongRec (fun a x => ⟨a, ⋯⟩) (fun a x => ⟨a, ⋯⟩) n;\n  ↑q = n / 2",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapParityDecompositions.Proofs",
    "meaningful": "True",
    "lean": "∀ (x : JBFinDistrib), Prod.casesOn x fun a s => min a (sSup s) = ⨆ b ∈ s, min a b",
    "justification": "GapParityDecompositions.Proofs.proof1",

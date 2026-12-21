@@ -97,7 +97,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1126.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (X : Type) [inst : TopologicalSpace X] (z : JBTestedMapsOf X),\n  (have x := z.hY;\n    (z.g.comp z.f) z.x) =\n    have x := z.hY;\n    z.g (z.f z.x)",
@@ -119,7 +119,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1126.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (X : Type) [inst : TopologicalSpace X] (z : JBTestedMapsOf X),\n  have x := z.hY;\n  Topology.ContinuousMapGeneratedBy.id z.x = z.x",
@@ -141,7 +141,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1126.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (X : Type) [inst : TopologicalSpace X] (z : JBTestedMapsOf X),\n  have x := z.hY;\n  ((z.f.comp z.g).comp z.f) z.x = (z.f.comp (z.g.comp z.f)) z.x",

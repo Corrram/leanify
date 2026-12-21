@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapLeibnizTranspositionRecovery.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFLeibTrRecQInputOf C),\n  have e := (CategoryTheory.Functor.LeibnizAdjunction.adj S.F S.G S.u S.X).homEquiv S.Y S.Z;\n  e.symm (e S.f) = S.f",

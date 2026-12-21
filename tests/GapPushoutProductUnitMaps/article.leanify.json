@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapPushoutProductUnitMaps.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (A : JFPsPrUnQInputOf C),\n  have e := CategoryTheory.MonoidalCategory.Arrow.PushoutProduct.leftUnitor A.X;\n  CategoryTheory.CategoryStruct.comp e.inv e.hom = CategoryTheory.CategoryStruct.id A.X",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapPushoutProductUnitMaps.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (A : JFPsPrUnQInputOf C),\n  have e := CategoryTheory.MonoidalCategory.Arrow.PushoutProduct.rightUnitor A.X;\n  CategoryTheory.CategoryStruct.comp e.inv e.hom = CategoryTheory.CategoryStruct.id A.X",

@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapRationalClosedPoints.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBClosedRationalPoint),\n  Sigma.casesOn x fun K snd =>\n    Sigma.casesOn snd fun k snd =>\n      Prod.casesOn snd fun h snd =>\n        Sigma.casesOn snd fun X snd =>\n          Sigma.casesOn snd fun f snd =>\n            Prod.casesOn snd fun l snd =>\n              Subtype.casesOn snd fun x c =>\n                CategoryTheory.CategoryStruct.comp (AlgebraicGeometry.pointOfClosedPoint f x c) f =\n                  CategoryTheory.CategoryStruct.id (AlgebraicGeometry.Spec ↧K)",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapRationalClosedPoints.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBClosedPointResidue),\n  Sigma.casesOn x fun K snd =>\n    Sigma.casesOn snd fun k snd =>\n      Prod.casesOn snd fun h snd =>\n        Sigma.casesOn snd fun X snd =>\n          Sigma.casesOn snd fun f snd =>\n            Prod.casesOn snd fun l snd =>\n              Subtype.casesOn snd fun x c =>\n                have e := AlgebraicGeometry.residueFieldIsoBase f x c;\n                CategoryTheory.CategoryStruct.comp e.hom e.inv = CategoryTheory.CategoryStruct.id (X.residueField x)",

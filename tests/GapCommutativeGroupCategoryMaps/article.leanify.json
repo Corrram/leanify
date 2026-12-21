@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapCommutativeGroupCategoryMaps.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (D : CommutativeGroupCategoryPoint),\n  (have e := D.snd.snd.1;\n    have y := D.snd.snd.2;\n    ⟨D, e.toCommGrpIso.commGroupIsoToMulEquiv y⟩) =\n    have e := D.snd.snd.1;\n    have y := D.snd.snd.2;\n    ⟨D, e y⟩",

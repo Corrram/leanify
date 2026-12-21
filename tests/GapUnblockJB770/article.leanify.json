@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB770.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (z : JBChangeRingsOf), ((CategoryTheory.NatTrans.onPresheaf z.α).app z.X).base = CategoryTheory.CategoryStruct.id ↑z.X",
@@ -92,7 +92,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB770.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (z : JBRingedFamilyOf),\n  AlgebraicGeometry.LocallyRingedSpace.coproduct z.F = (AlgebraicGeometry.LocallyRingedSpace.coproductCofan z.F).pt",

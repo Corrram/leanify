@@ -97,7 +97,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapEquipartiteSubgraphSizes.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBEquipartiteSize),\n  Sigma.casesOn x fun V snd =>\n    Sigma.casesOn snd fun G snd =>\n      Sigma.casesOn snd fun r snd =>\n        Sigma.casesOn snd fun t f => (SimpleGraph.CompleteEquipartiteSubgraph.ofCopy f).verts.card = r * t",
@@ -119,7 +119,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapEquipartiteSubgraphSizes.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBEquipartiteInjection),\n  Sigma.casesOn x fun V snd =>\n    Sigma.casesOn snd fun G snd =>\n      Sigma.casesOn snd fun r snd => Sigma.casesOn snd fun t K => Function.Injective ⇑K.toCopy",
@@ -141,7 +141,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapEquipartiteSubgraphSizes.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBTuranPartitionSize),\n  Sigma.casesOn x fun V snd =>\n    Sigma.casesOn snd fun v snd =>\n      Prod.casesOn snd fun d snd =>\n        Sigma.casesOn snd fun G snd =>\n          Sigma.casesOn snd fun a snd => Sigma.casesOn snd fun r h => ⋯.finpartition.parts.card = min (Fintype.card V) r",

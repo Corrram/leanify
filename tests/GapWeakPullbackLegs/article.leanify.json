@@ -97,7 +97,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapWeakPullbackLegs.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBWeakSquareLeg0),\n  Sigma.casesOn x fun C snd =>\n    Sigma.casesOn snd fun c snd =>\n      Sigma.casesOn snd fun X snd =>\n        Sigma.casesOn snd fun Y snd =>\n          Sigma.casesOn snd fun Z snd =>\n            Sigma.casesOn snd fun f snd =>\n              Sigma.casesOn snd fun g snd =>\n                Prod.casesOn snd fun fst d =>\n                  PLift.casesOn fst fun h =>\n                    have w := CategoryTheory.Limits.weakPullback.isWeakLimit f g;\n                    CategoryTheory.CategoryStruct.comp (w.lift d) (CategoryTheory.Limits.weakPullback.cone f g).fst =\n                      d.fst",
@@ -119,7 +119,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapWeakPullbackLegs.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBWeakSquareLeg1),\n  Sigma.casesOn x fun C snd =>\n    Sigma.casesOn snd fun c snd =>\n      Sigma.casesOn snd fun X snd =>\n        Sigma.casesOn snd fun Y snd =>\n          Sigma.casesOn snd fun Z snd =>\n            Sigma.casesOn snd fun f snd =>\n              Sigma.casesOn snd fun g snd =>\n                Prod.casesOn snd fun fst d =>\n                  PLift.casesOn fst fun h =>\n                    have w := CategoryTheory.Limits.weakPullbackIsWeakPullback f g;\n                    CategoryTheory.CategoryStruct.comp (w.lift d) (CategoryTheory.Limits.weakPullback.cone f g).fst =\n                      d.fst",
@@ -141,7 +141,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapWeakPullbackLegs.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBWeakSquareLeg2),\n  Sigma.casesOn x fun C snd =>\n    Sigma.casesOn snd fun c snd =>\n      Sigma.casesOn snd fun X snd =>\n        Sigma.casesOn snd fun Y snd =>\n          Sigma.casesOn snd fun Z snd =>\n            Sigma.casesOn snd fun f snd =>\n              Sigma.casesOn snd fun g snd =>\n                Sigma.casesOn snd fun a snd =>\n                  Prod.casesOn snd fun h d =>\n                    have w := CategoryTheory.Limits.PullbackCone.mkSelfIsWeakLimit h;\n                    CategoryTheory.CategoryStruct.comp (w.lift d) a.fst = d.fst",

@@ -96,7 +96,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1031.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (z : JBTorusHarmonicOf),\n  (let x :=\n      { toMeasurableSpace := QuotientAddGroup.measurableSpace (AddSubgroup.zmultiples 1),\n        volume := AddCircle.haarAddCircle };\n    have x_1 := JBTorusHarmonicBasisOf._proof_1;\n    ↑(UnitAddTorus.mFourierBasis.repr ((ContinuousMap.toLp 2 MeasureTheory.volume ℂ) z.f)) z.a) =\n    UnitAddTorus.mFourierCoeff (⇑z.f) z.a",
@@ -118,7 +118,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1031.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (z : JBTorusHarmonicOf), UnitAddTorus.mFourierBasis z.a = UnitAddTorus.mFourierLp 2 z.a",
@@ -140,7 +140,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1031.Proofs",
    "meaningful": "True",
    "lean": "∀ (z : JBTorusHarmonicOf), Orthonormal ℂ (UnitAddTorus.mFourierLp 2)",
    "justification": "GapUnblockJB1031.Proofs.proof2",

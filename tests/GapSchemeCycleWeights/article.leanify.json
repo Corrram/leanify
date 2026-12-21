@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapSchemeCycleWeights.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBCycleWeightMatch),\n  Sigma.casesOn x fun X snd =>\n    Sigma.casesOn snd fun Y snd =>\n      Sigma.casesOn snd fun f snd =>\n        Sigma.casesOn snd fun u snd =>\n          Sigma.casesOn snd fun v snd =>\n            Subtype.casesOn snd fun x h =>\n              AlgebraicGeometry.AlgebraicCycle.mapCoeff f u v x = AlgebraicGeometry.Scheme.Hom.residueDegree f x",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapSchemeCycleWeights.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBCycleWeightMismatch),\n  Sigma.casesOn x fun X snd =>\n    Sigma.casesOn snd fun Y snd =>\n      Sigma.casesOn snd fun f snd =>\n        Sigma.casesOn snd fun u snd =>\n          Sigma.casesOn snd fun v snd =>\n            Subtype.casesOn snd fun x h => AlgebraicGeometry.AlgebraicCycle.mapCoeff f u v x = 0",

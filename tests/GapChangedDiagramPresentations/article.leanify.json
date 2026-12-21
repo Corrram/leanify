@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapChangedDiagramPresentations.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBChangedDiagramPresentationsLimit),\n  Sigma.casesOn x fun C snd =>\n    Sigma.casesOn snd fun c snd =>\n      Sigma.casesOn snd fun J snd =>\n        Sigma.casesOn snd fun j snd =>\n          Sigma.casesOn snd fun X snd =>\n            Sigma.casesOn snd fun r snd =>\n              Sigma.casesOn snd fun F e =>\n                have p := r.changeDiag e;\n                p.isLimit.lift p.cone = CategoryTheory.CategoryStruct.id p.cone.pt",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapChangedDiagramPresentations.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBChangedDiagramPresentationsColimit),\n  Sigma.casesOn x fun C snd =>\n    Sigma.casesOn snd fun c snd =>\n      Sigma.casesOn snd fun J snd =>\n        Sigma.casesOn snd fun j snd =>\n          Sigma.casesOn snd fun X snd =>\n            Sigma.casesOn snd fun r snd =>\n              Sigma.casesOn snd fun F e =>\n                have p := r.changeDiag e;\n                p.isColimit.desc p.cocone = CategoryTheory.CategoryStruct.id { pt := X, ι := p.ι }.pt",

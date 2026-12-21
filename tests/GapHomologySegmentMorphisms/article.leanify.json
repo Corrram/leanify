@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapHomologySegmentMorphisms.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBHomologySegmentMapTwo),\n  Sigma.casesOn x fun C snd =>\n    Sigma.casesOn snd fun c snd =>\n      Sigma.casesOn snd fun a snd =>\n        Sigma.casesOn snd fun S snd =>\n          Sigma.casesOn snd fun T snd =>\n            Prod.casesOn snd fun f i =>\n              have m := HomologicalComplex.HomologySequence.mapComposableArrows₂ f i;\n              CategoryTheory.CategoryStruct.comp\n                  ((HomologicalComplex.HomologySequence.composableArrows₂ S i).map' 0 1\n                    JBHomologySegmentMapTwoProperty._proof_5 JBHomologySegmentMapTwoProperty._proof_3)\n                  (CategoryTheory.ComposableArrows.app' m 1 JBHomologySegmentMapTwoProperty._proof_3) =\n                CategoryTheory.CategoryStruct.comp\n                  (CategoryTheory.ComposableArrows.app' m 0 JBHomologySegmentMapTwoProperty._proof_6)\n                  ((HomologicalComplex.HomologySequence.composableArrows₂ T i).map' 0 1\n                    JBHomologySegmentMapTwoProperty._proof_5 JBHomologySegmentMapTwoProperty._proof_3)",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapHomologySegmentMorphisms.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBHomologySegmentMapFive),\n  Sigma.casesOn x fun C snd =>\n    Sigma.casesOn snd fun c snd =>\n      Sigma.casesOn snd fun a snd =>\n        Sigma.casesOn snd fun S snd =>\n          Sigma.casesOn snd fun T snd =>\n            Prod.casesOn snd fun f snd =>\n              Prod.casesOn snd fun fst snd =>\n                PLift.casesOn fst fun h =>\n                  Prod.casesOn snd fun fst i =>\n                    PLift.casesOn fst fun k =>\n                      have m := HomologicalComplex.HomologySequence.mapComposableArrows₅ f h k i (i + 1) ⋯;\n                      CategoryTheory.CategoryStruct.comp\n                          ((HomologicalComplex.HomologySequence.composableArrows₅ h i (i + 1) ⋯).map' 0 1\n                            JBHomologySegmentMapTwoProperty._proof_5 JBHomologySegmentMapFiveProperty._proof_3)\n                          (CategoryTheory.ComposableArrows.app' m 1 JBHomologySegmentMapFiveProperty._proof_3) =\n                        CategoryTheory.CategoryStruct.comp\n                          (CategoryTheory.ComposableArrows.app' m 0 JBHomologySegmentMapFiveProperty._proof_5)\n                          ((HomologicalComplex.HomologySequence.composableArrows₅ k i (i + 1) ⋯).map' 0 1\n                            JBHomologySegmentMapTwoProperty._proof_5 JBHomologySegmentMapFiveProperty._proof_3)",

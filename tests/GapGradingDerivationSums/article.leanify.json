@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapGradingDerivationSums.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBLieGradingSum0),\n  Sigma.casesOn x fun R snd =>\n    Sigma.casesOn snd fun r snd =>\n      Sigma.casesOn snd fun L snd =>\n        Sigma.casesOn snd fun l snd =>\n          Sigma.casesOn snd fun a snd =>\n            Sigma.casesOn snd fun I snd =>\n              Sigma.casesOn snd fun m snd =>\n                Sigma.casesOn snd fun d snd =>\n                  Sigma.casesOn snd fun V snd =>\n                    Sigma.casesOn snd fun v snd =>\n                      Prod.casesOn snd fun φ snd =>\n                        Prod.casesOn snd fun x y =>\n                          have f := LieDerivation.ofGrading V φ;\n                          f (x + y) = f x + f y",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapGradingDerivationSums.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBLieGradingSum1),\n  Sigma.casesOn x fun R snd =>\n    Sigma.casesOn snd fun r snd =>\n      Sigma.casesOn snd fun L snd =>\n        Sigma.casesOn snd fun l snd =>\n          Sigma.casesOn snd fun a snd =>\n            Sigma.casesOn snd fun I snd =>\n              Sigma.casesOn snd fun m snd =>\n                Sigma.casesOn snd fun d snd =>\n                  Sigma.casesOn snd fun V snd =>\n                    Sigma.casesOn snd fun v snd =>\n                      Prod.casesOn snd fun φ snd =>\n                        Prod.casesOn snd fun x y =>\n                          have f := LieDerivation.ofGradingSum V φ;\n                          f (x + y) = f x + f y",

@@ -148,7 +148,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB925.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (z : JBDeckLoopOf),\n  have x := z.t;\n  have x := z.u;\n  have x := ⋯;\n  have x := z.g;\n  have x := z.a;\n  Function.Injective ⇑(⋯.monodromyPerm z.x)",
@@ -169,7 +169,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB925.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (z : JBDeckLoopOf),\n  have x := z.t;\n  have x := z.u;\n  have x := ⋯;\n  have x := z.g;\n  have x := z.a;\n  (⋯.fundamentalGroupToMulOpposite z.e) z.q = (⋯.fundamentalGroupToMulOpposite z.e) z.q",
@@ -190,7 +190,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB925.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (z : JBDeckLoopOf),\n  have x := z.t;\n  have x := z.u;\n  have x := ⋯;\n  have x_1 := z.g;\n  have x_2 := z.a;\n  (⋯.fundamentalGroupEquiv z.e) z.q = (⋯.fundamentalGroupToMulOpposite z.e) z.q",
@@ -211,7 +211,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB925.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (z : JBDeckLoopOf),\n  have x := z.t;\n  have x := z.u;\n  have x := ⋯;\n  have x_1 := z.g;\n  have x_2 := z.a;\n  (⋯.fundamentalGroupEquiv z.e).symm ((⋯.fundamentalGroupEquiv z.e) z.q) = z.q",
@@ -233,7 +233,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB925.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (z : JBDeckLoopOf),\n  have x := z.t;\n  have x := z.u;\n  have x := ⋯;\n  have x_1 := z.g;\n  have x_2 := z.a;\n  (⋯.fundamentalGroupEquiv z.e) z.q = (⋯.fundamentalGroupEquiv z.e) z.q",

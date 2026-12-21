@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapCancellationEffectiveDescentIdentities.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFCaEfDeIdVlQInputOf C),\n  (CategoryTheory.effectiveEpiFamilyStructOfComp S.g S.f).desc S.f ⋯ = CategoryTheory.CategoryStruct.id S.B",

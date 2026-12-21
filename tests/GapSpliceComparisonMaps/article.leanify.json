@@ -97,7 +97,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapSpliceComparisonMaps.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] [inst_1 : CategoryTheory.Preadditive C] (x : SpliceComparisonInput C),\n  (let y := x.snd.snd.snd.snd;\n    let f := y.snd.snd.1;\n    have n := y.snd.snd.2;\n    ⟨y.fst.cochainComplex.X (Int.negSucc n),\n      ⟨y.snd.fst.cochainComplex.X (Int.negSucc n), (y.fst.map y.snd.fst (↑f).1 (↑f).2 ⋯).f (Int.negSucc n)⟩⟩) =\n    have y := x.snd.snd.snd.snd;\n    have f := y.snd.snd.1;\n    have n := y.snd.snd.2;\n    ⟨x.fst.X n, ⟨x.snd.fst.X n, (↑f).1.f n⟩⟩",
@@ -119,7 +119,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapSpliceComparisonMaps.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] [inst_1 : CategoryTheory.Preadditive C] (x : SpliceComparisonInput C),\n  (let y := x.snd.snd.snd.snd;\n    let f := y.snd.snd.1;\n    have n := y.snd.snd.2;\n    ⟨y.fst.cochainComplex.X (Int.ofNat n),\n      ⟨y.snd.fst.cochainComplex.X (Int.ofNat n), (y.fst.map y.snd.fst (↑f).1 (↑f).2 ⋯).f (Int.ofNat n)⟩⟩) =\n    have y := x.snd.snd.snd.snd;\n    have f := y.snd.snd.1;\n    have n := y.snd.snd.2;\n    ⟨x.snd.snd.fst.X n, ⟨x.snd.snd.snd.fst.X n, (↑f).2.f n⟩⟩",

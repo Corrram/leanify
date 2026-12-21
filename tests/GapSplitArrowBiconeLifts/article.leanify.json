@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapSplitArrowBiconeLifts.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBSplitArrowBiconeLift0),\n  Sigma.casesOn x fun C snd =>\n    Sigma.casesOn snd fun c snd =>\n      Sigma.casesOn snd fun a snd =>\n        Sigma.casesOn snd fun X snd =>\n          Sigma.casesOn snd fun Y snd =>\n            Sigma.casesOn snd fun f snd =>\n              Sigma.casesOn snd fun fst snd =>\n                PLift.casesOn fst fun s =>\n                  Sigma.casesOn snd fun t h =>\n                    have l := (CategoryTheory.Limits.isBilimitBinaryBiconeOfIsSplitMonoOfCokernel h).isLimit;\n                    l.lift (CategoryTheory.Limits.binaryBiconeOfIsSplitMonoOfCokernel h).toCone =\n                      CategoryTheory.CategoryStruct.id\n                        (CategoryTheory.Limits.binaryBiconeOfIsSplitMonoOfCokernel h).toCone.pt",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapSplitArrowBiconeLifts.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBSplitArrowBiconeLift1),\n  Sigma.casesOn x fun C snd =>\n    Sigma.casesOn snd fun c snd =>\n      Sigma.casesOn snd fun a snd =>\n        Sigma.casesOn snd fun X snd =>\n          Sigma.casesOn snd fun Y snd =>\n            Sigma.casesOn snd fun f snd =>\n              Sigma.casesOn snd fun fst snd =>\n                PLift.casesOn fst fun s =>\n                  Sigma.casesOn snd fun t h =>\n                    have l := (CategoryTheory.Limits.isBilimitBinaryBiconeOfIsSplitEpiOfKernel h).isLimit;\n                    l.lift (CategoryTheory.Limits.binaryBiconeOfIsSplitEpiOfKernel h).toCone =\n                      CategoryTheory.CategoryStruct.id\n                        (CategoryTheory.Limits.binaryBiconeOfIsSplitEpiOfKernel h).toCone.pt",

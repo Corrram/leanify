@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapProjectiveChartPullbacks.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBProjFractionPullback),\n  Sigma.casesOn x fun R snd =>\n    Sigma.casesOn snd fun A snd =>\n      Sigma.casesOn snd fun g snd =>\n        Sigma.casesOn snd fun S snd =>\n          Sigma.casesOn snd fun B snd =>\n            Sigma.casesOn snd fun k snd =>\n              Sigma.casesOn snd fun f snd =>\n                Prod.casesOn snd fun h snd =>\n                  Sigma.casesOn snd fun U s =>\n                    let V :=\n                      { carrier := ⇑(AlgebraicGeometry.ProjectiveSpectrum.comap f ⋯) ⁻¹' U.carrier, is_open' := ⋯ };\n                    (AlgebraicGeometry.ProjectiveSpectrum.StructureSheaf.isLocallyFraction B).pred\n                      (AlgebraicGeometry.Proj.comapStructureSheafFun f ⋯ U V ⋯ ↑s)",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapProjectiveChartPullbacks.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBProjGeneratedCharts),\n  Sigma.casesOn x fun R snd =>\n    Sigma.casesOn snd fun A snd =>\n      Sigma.casesOn snd fun g snd =>\n        Sigma.casesOn snd fun I snd =>\n          Sigma.casesOn snd fun f snd =>\n            Sigma.casesOn snd fun n snd =>\n              Prod.casesOn snd fun d snd =>\n                Prod.casesOn snd fun k snd =>\n                  Prod.casesOn snd fun h x =>\n                    have U := AlgebraicGeometry.Proj.affineOpenCoverOfIrrelevantLESpan A f ⋯ ⋯ ⋯;\n                    x ∈ Set.range ⇑(U.f (U.idx x))",

@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapDescentCoalgebraValues.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFDsCoVaQInputOf C),\n  ((S.F.toDescentDataAsCoalgebra S.f).obj S.M).obj S.i = (S.F.map (S.f S.i).op.toLoc).l.toFunctor.obj S.M",

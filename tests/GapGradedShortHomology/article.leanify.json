@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapGradedShortHomology.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBShortAbelianImage),\n  Sigma.casesOn x fun C snd =>\n    Sigma.casesOn snd fun c snd =>\n      Sigma.casesOn snd fun a S =>\n        have e := (CategoryTheory.ShortComplex.HomologyData.ofAbelian S).iso;\n        CategoryTheory.CategoryStruct.comp e.hom e.inv =\n          CategoryTheory.CategoryStruct.id (CategoryTheory.ShortComplex.HomologyData.ofAbelian S).left.H",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapGradedShortHomology.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBGradedCochainFunctor),\n  Sigma.casesOn x fun C snd =>\n    Sigma.casesOn snd fun c snd =>\n      Sigma.casesOn snd fun a K =>\n        (HomologicalComplex.gradedHomologyFunctor C (ComplexShape.up ℤ)).map (CategoryTheory.CategoryStruct.id K) =\n          CategoryTheory.CategoryStruct.id ((HomologicalComplex.gradedHomologyFunctor C (ComplexShape.up ℤ)).obj K)",

@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapFreeAlgebraWordReversal.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (R : Type) [inst : CommSemiring R] (D : StarFreeWord R),\n  ⟨D.fst, MulOpposite.unop (FreeAlgebra.starHom D.snd)⟩ = ⟨D.fst, Star.star D.snd⟩",

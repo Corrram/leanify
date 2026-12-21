@@ -123,7 +123,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapCompositionBoundarySets.Proofs",
    "meaningful": "True",
    "lean": "∀ (x : JBCompositionFirstBoundary), Sigma.casesOn x fun n c => c.boundary 0 = 0",
    "justification": "GapCompositionBoundarySets.Proofs.proof0",
@@ -144,7 +144,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapCompositionBoundarySets.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBCompositionLastBoundary), Sigma.casesOn x fun n c => c.boundary ⟨c.length, ⋯⟩ = Fin.last n",
@@ -166,7 +166,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapCompositionBoundarySets.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBCompositionSetConversion), Sigma.casesOn x fun n c => c.toCompositionAsSet.blocks = c.blocks",
@@ -188,7 +188,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapCompositionBoundarySets.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBCompositionBlockConversion), Sigma.casesOn x fun n c => c.toComposition.length = c.length",

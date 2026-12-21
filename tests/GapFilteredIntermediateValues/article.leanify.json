@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapFilteredIntermediateValues.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFFiInFaVlQInputOf C),\n  have i := CategoryTheory.IsFiltered.SmallFilteredIntermediate.factoringCompInclusion S.F;\n  CategoryTheory.CategoryStruct.comp i.hom i.inv =\n    CategoryTheory.CategoryStruct.id\n      ((CategoryTheory.IsFiltered.SmallFilteredIntermediate.factoring S.F).comp\n        (CategoryTheory.IsFiltered.SmallFilteredIntermediate.inclusion S.F))",

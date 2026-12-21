@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapZeroHypercoverSmallRestrictionValues.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFZeHySmReVQInputOf C),\n  S.E.restrictIndexOfSmall.toPreZeroHypercover =\n    S.E.restrictIndex (CategoryTheory.Precoverage.ZeroHypercover.Small.restrictFun S.E)",

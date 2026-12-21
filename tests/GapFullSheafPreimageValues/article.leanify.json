@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapFullSheafPreimageValues.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFFuShPrVaQInputOf C),\n  (CategoryTheory.fullyFaithfulSheafToPresheaf S.J S.D).preimage ((CategoryTheory.sheafToPresheaf S.J S.D).map S.f) =\n    S.f",

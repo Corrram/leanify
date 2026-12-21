@@ -70,7 +70,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapBinaryClassRules.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (D : MulBinaryClassRuleInput),\n  ⟨D, MulArchimedeanClass.lift₂ D.f ⋯ (MulArchimedeanClass.mk D.x) (MulArchimedeanClass.mk D.y)⟩ = ⟨D, D.f D.x D.y⟩",
@@ -91,7 +91,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapBinaryClassRules.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (D : AddBinaryClassRuleInput),\n  ⟨D, ArchimedeanClass.lift₂ D.f ⋯ (ArchimedeanClass.mk D.x) (ArchimedeanClass.mk D.y)⟩ = ⟨D, D.f D.x D.y⟩",

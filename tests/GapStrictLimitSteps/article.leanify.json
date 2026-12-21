@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapStrictLimitSteps.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFStrLSQInputOf C),\n  S.P ≤ S.Q → (S.P.strictLimitsClosureStep fun i => ↑(S.J i)) ≤ S.Q.strictLimitsClosureStep fun i => ↑(S.J i)",

@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapSigmaIndexChanges.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFSmIxChQInputOf C),\n  S.H.map ((CategoryTheory.Sigma.mapComp (fun i => ↑(S.D i)) S.f S.g).hom.app ⟨S.k, S.X⟩) =\n    S.H.map ((CategoryTheory.Sigma.mapId S.I fun i => ↑(S.D i)).hom.app ⟨S.g (S.f S.k), S.X⟩)",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapSigmaIndexChanges.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFSmIxChQInputOf C),\n  S.H.map ((CategoryTheory.Sigma.inclCompMap (fun i => ↑(S.D i)) S.g (S.f S.k)).hom.app S.X) =\n    S.H.map ((CategoryTheory.Sigma.mapId S.I fun i => ↑(S.D i)).hom.app ⟨S.g (S.f S.k), S.X⟩)",

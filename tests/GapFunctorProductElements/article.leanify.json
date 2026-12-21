@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapFunctorProductElements.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFFnPrElQInputOf C),\n  (CategoryTheory.ConcreteCategory.hom (CategoryTheory.Limits.prod.fst.app S.X))\n      (CategoryTheory.FunctorToTypes.prodMk S.x S.y) =\n    S.x",

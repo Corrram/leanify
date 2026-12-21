@@ -97,7 +97,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapRealPlaceExtensions.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBArchimedeanReal0),\n  Sigma.casesOn x fun R snd =>\n    Sigma.casesOn snd fun r snd =>\n      Sigma.casesOn snd fun fst snd =>\n        PLift.casesOn fst fun a =>\n          Sigma.casesOn snd fun v snd =>\n            Prod.casesOn snd fun fst x =>\n              PLift.casesOn fst fun hv =>\n                have e := NumberField.InfinitePlace.Completion.ringEquivRealOfIsReal hv;\n                e.symm (e x) = x",
@@ -119,7 +119,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapRealPlaceExtensions.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBArchimedeanReal1),\n  Sigma.casesOn x fun R snd =>\n    Sigma.casesOn snd fun r snd =>\n      Sigma.casesOn snd fun fst snd =>\n        PLift.casesOn fst fun a =>\n          Sigma.casesOn snd fun v snd =>\n            Prod.casesOn snd fun fst x =>\n              PLift.casesOn fst fun hv =>\n                have e := NumberField.InfinitePlace.Completion.isometryEquivRealOfIsReal hv;\n                e.symm (e x) = x",
@@ -141,7 +141,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapRealPlaceExtensions.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBPlaceSumReal),\n  Sigma.casesOn x fun R snd =>\n    Sigma.casesOn snd fun r snd =>\n      Sigma.casesOn snd fun fst snd =>\n        PLift.casesOn fst fun a =>\n          Sigma.casesOn snd fun v snd =>\n            Prod.casesOn snd fun fst snd =>\n              PLift.casesOn fst fun hv =>\n                Prod.casesOn snd fun x y =>\n                  have f := NumberField.InfinitePlace.Completion.extensionEmbeddingOfIsReal hv;\n                  f (x + y) = f x + f y",

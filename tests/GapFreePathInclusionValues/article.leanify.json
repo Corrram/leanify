@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapFreePathInclusionValues.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallQuiver C] (S : JFFrPaIvQInputOf C),\n  (CategoryTheory.FreeBicategory.preinclusion C).map { as := S.p } = CategoryTheory.FreeBicategory.inclusionPathAux S.p",

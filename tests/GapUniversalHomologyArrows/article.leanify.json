@@ -97,7 +97,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUniversalHomologyArrows.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] [inst_1 : CategoryTheory.Abelian C] (x : LeftUniversalHomology C),\n  (let S := x.fst;\n    let h := CategoryTheory.ShortComplex.LeftHomologyData.ofHasCokernel ↑S ⋯;\n    let f := x.snd.snd;\n    ⟨h.K, ⟨x.snd.fst, CategoryTheory.CategoryStruct.comp h.π (h.descH ↑f ⋯)⟩⟩) =\n    ⟨(CategoryTheory.ShortComplex.LeftHomologyData.ofHasCokernel ↑x.fst ⋯).K, ⟨x.snd.fst, ↑x.snd.snd⟩⟩",
@@ -119,7 +119,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUniversalHomologyArrows.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] [inst_1 : CategoryTheory.Abelian C] (x : RightUniversalHomology C),\n  (let S := x.fst;\n    let h := CategoryTheory.ShortComplex.RightHomologyData.ofHasKernel ↑S ⋯;\n    let f := x.snd.snd;\n    ⟨x.snd.fst, ⟨h.Q, CategoryTheory.CategoryStruct.comp (h.liftH ↑f ⋯) h.ι⟩⟩) =\n    ⟨x.snd.fst, ⟨(CategoryTheory.ShortComplex.RightHomologyData.ofHasKernel ↑x.fst ⋯).Q, ↑x.snd.snd⟩⟩",

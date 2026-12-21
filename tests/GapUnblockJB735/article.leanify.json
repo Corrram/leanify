@@ -70,7 +70,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB735.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (z : JBMetricStageOf),\n  (have x := z.m;\n    Metric.Sigma.dist ⟨z.n, z.x⟩ ⟨z.n, z.y⟩) =\n    have x := z.m;\n    Leanify.Types.dist z.x z.y",
@@ -91,7 +91,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB735.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (z : JBMetricStageOf),\n  (have x := z.m;\n    Metric.inductiveLimitDist z.f ⟨z.n, z.x⟩ ⟨z.n, z.y⟩) =\n    have x := z.m;\n    Leanify.Types.dist z.x z.y",

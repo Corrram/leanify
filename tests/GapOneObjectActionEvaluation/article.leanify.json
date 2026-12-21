@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapOneObjectActionEvaluation.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (S : JFOnAcEvQInputOf),\n  (CategoryTheory.ConcreteCategory.hom\n        ((CategoryTheory.actionAsFunctor (↑S.M) S.X).map ((CategoryTheory.SingleObj.toEnd ↑S.M) S.m)))\n      S.x =\n    S.m • S.x",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapOneObjectActionEvaluation.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (S : JFOnAcEvQInputOf),\n  (CategoryTheory.ConcreteCategory.hom\n        ((Action.FunctorCategoryEquivalence.inverse.obj (CategoryTheory.actionAsFunctor (↑S.M) S.X)).ρ S.m))\n      S.x =\n    S.m • S.x",

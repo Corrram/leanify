@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapSheafMultiforkEvaluationVertices.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFShMuEvVeVQInputOf C),\n  (CategoryTheory.Sheaf.multiforkEvaluationCone S.F S.A S.X S.V S.B).pt = S.B.pt",

@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1391.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (E : Type) [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace ℝ E] (z : JBPositiveTracePairOf E),\n  ((LinearMap.toMatrix z.b.toBasis z.b.toBasis) z.f).PosSemidef",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1391.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (E : Type) [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace ℝ E] (z : JBPositiveTracePairOf E),\n  0 ≤ (Matrix.tracePositiveLinearMap (Fin z.n) ℝ ℝ) ((LinearMap.toMatrix z.b.toBasis z.b.toBasis) z.f)",

@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapCurriedYonedaIdentityEvaluations.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFCuYoIdEvVQInputOf C),\n  ((CategoryTheory.ConcreteCategory.hom ((CategoryTheory.largeCurriedYonedaLemma.hom.app (Opposite.op S.X)).app S.F))\n        S.f).down =\n    (CategoryTheory.ConcreteCategory.hom (S.f.app (Opposite.op S.X))) (CategoryTheory.CategoryStruct.id S.X)",

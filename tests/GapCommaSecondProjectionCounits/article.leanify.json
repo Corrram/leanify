@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapCommaSecondProjectionCounits.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFCoSePrCQInputOf C),\n  ((CategoryTheory.Comma.costructuredArrowSndAdjunction S.F S.G S.X).counit.app S.A).left =\n    CategoryTheory.CategoryStruct.id S.A.left",

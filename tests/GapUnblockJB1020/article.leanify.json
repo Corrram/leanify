@@ -96,7 +96,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1020.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (z : JBQuadraticTensorOf),\n  (have x := z.hR;\n    z.w ((z.Q.tmul z.P) (z.x ⊗ₜ[↑z.R] z.y))) =\n    z.w (z.P z.y * z.Q z.x)",
@@ -118,7 +118,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1020.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (z : JBQuadraticTensorOf),\n  have x := z.hR;\n  (QuadraticMap.tmul z.Q z.P) (z.x ⊗ₜ[↑z.R] z.y) = z.Q z.x ⊗ₜ[↑z.R] z.P z.y",
@@ -140,7 +140,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1020.Proofs",
    "meaningful": "True",
    "lean": "∀ (z : JBQuadraticTensorOf), (QuadraticMap.Isometry.ofEq ⋯) z.x = z.x",
    "justification": "GapUnblockJB1020.Proofs.proof2",

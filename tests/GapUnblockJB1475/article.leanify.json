@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1475.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (E : Type) [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E] (z : JBAffineTrackDataOf E),\n  ContinuousMap.HomotopyWith.Simps.apply z.H (z.t, z.x) = ContinuousMap.Homotopy.Simps.apply z.H.toHomotopy (z.t, z.x)",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1475.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (E : Type) [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E] (z : JBAffineTrackDataOf E),\n  ContinuousMap.HomotopyWith.Simps.apply z.H (1, z.x) = z.g z.x",

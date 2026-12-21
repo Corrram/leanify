@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapSumCofanLeftComponents.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFSuCfLeCQInputOf C),\n  CategoryTheory.CategoryStruct.comp (S.B.inj S.i)\n      (CategoryTheory.Limits.MonoCoprod.binaryCofanSum S.A S.B S.D S.h S.k).inl =\n    S.A.inj (Sum.inl S.i)",

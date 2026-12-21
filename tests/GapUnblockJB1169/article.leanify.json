@@ -97,7 +97,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1169.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (X : Type) [inst : MeasurableSpace X] (z : JBJordanDifferenceOf X),\n  have x := ⋯;\n  have x_1 := ⋯;\n  (MeasureTheory.SignedMeasure.toJordanDecompositionEquiv X) (z.μ.toSignedMeasure - z.ν.toSignedMeasure) =\n    z.μ.jordanDecompositionOfToSignedMeasureSub z.ν",
@@ -119,7 +119,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1169.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (X : Type) [inst : MeasurableSpace X] (z : JBJordanDifferenceOf X),\n  (MeasureTheory.SignedMeasure.toJordanDecompositionEquiv X) z.j.toSignedMeasure = z.j",
@@ -141,7 +141,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1169.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (X : Type) [inst : MeasurableSpace X] (z : JBJordanDifferenceOf X),\n  (MeasureTheory.SignedMeasure.toJordanDecompositionEquiv X).symm z.j = z.j.toSignedMeasure",

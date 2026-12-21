@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1605.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (z : JBSubdivisionTransposeOf),\n  (SSet.sdExAdjunction.homEquiv z.X z.Y) ((SSet.sdExAdjunction.homEquiv z.X z.Y).symm z.g) = z.g",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1605.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (z : JBSubdivisionTransposeOf),\n  (SSet.sdExAdjunction.homEquiv z.X z.Y) z.f = z.g ↔ z.f = (SSet.sdExAdjunction.homEquiv z.X z.Y).symm z.g",

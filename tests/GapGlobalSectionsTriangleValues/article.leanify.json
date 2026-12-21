@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapGlobalSectionsTriangleValues.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFGlSeTrVaQInputOf C),\n  have a := CategoryTheory.constantSheafΓAdj S.J S.D;\n  let F := CategoryTheory.constantSheaf S.J S.D;\n  CategoryTheory.CategoryStruct.comp (F.map (a.unit.app S.X)) (a.counit.app (F.obj S.X)) =\n    CategoryTheory.CategoryStruct.id (F.obj ((CategoryTheory.Functor.id S.D).obj S.X))",

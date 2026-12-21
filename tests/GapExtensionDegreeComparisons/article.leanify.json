@@ -58,7 +58,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapExtensionDegreeComparisons.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] [inst_1 : CategoryTheory.Abelian C] (x : ExtensionDegreeInput C),\n  ⟨(x.K.extend x.e).X x.j, ⟨(x.K.extend x.e).X x.k, (x.K.extend x.e).d x.j x.k⟩⟩ =\n    ⟨HomologicalComplex.extend.X x.K (x.e.r x.j),\n      ⟨HomologicalComplex.extend.X x.K (x.e.r x.k), HomologicalComplex.extend.d x.K (x.e.r x.j) (x.e.r x.k)⟩⟩",

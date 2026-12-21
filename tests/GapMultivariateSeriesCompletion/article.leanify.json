@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapMultivariateSeriesCompletion.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBPowerSeriesAdicModel),\n  Sigma.casesOn x fun R snd =>\n    Sigma.casesOn snd fun r snd =>\n      Sigma.casesOn snd fun I snd =>\n        Prod.casesOn snd fun fst x =>\n          PLift.casesOn fst fun h =>\n            have e := MvPowerSeries.toAdicCompletionAlgEquiv I R;\n            e.symm (e x) = x",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapMultivariateSeriesCompletion.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBPowerSeriesAdicInverse),\n  Sigma.casesOn x fun R snd =>\n    Sigma.casesOn snd fun r snd =>\n      Sigma.casesOn snd fun I snd =>\n        Prod.casesOn snd fun fst x =>\n          PLift.casesOn fst fun h => MvPowerSeries.toAdicCompletionInv I R ((MvPowerSeries.toAdicCompletion I R) x) = x",

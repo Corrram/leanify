@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1617.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (z : JBUniqueFaceIndexOf),\n  (CategoryTheory.ConcreteCategory.hom (CategoryTheory.SimplicialObject.δ z.X (⋯.index ⋯))) (z.t.cast ⋯).simplex =\n    (z.s.cast ⋯).simplex",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1617.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (z : JBUniqueFaceIndexOf),\n  (CategoryTheory.ConcreteCategory.hom (CategoryTheory.SimplicialObject.δ z.X z.i)) (z.t.cast ⋯).simplex =\n      (z.s.cast ⋯).simplex ↔\n    z.i = ⋯.index ⋯",

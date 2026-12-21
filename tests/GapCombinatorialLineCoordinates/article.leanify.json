@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapCombinatorialLineCoordinates.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBCombinatorialUnit),\n  Sigma.casesOn x fun A snd =>\n    Sigma.casesOn snd fun I snd => Prod.casesOn snd fun l f => ↑l.toSubspaceUnit f = ↑l (f ())",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapCombinatorialLineCoordinates.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBCombinatorialFlatten),\n  Sigma.casesOn x fun A snd =>\n    Sigma.casesOn snd fun I snd =>\n      Sigma.casesOn snd fun J snd =>\n        Prod.casesOn snd fun l snd =>\n          Prod.casesOn snd fun f snd => Prod.casesOn snd fun i j => ↑l.toSubspace f (i, j) = ↑l f i j",

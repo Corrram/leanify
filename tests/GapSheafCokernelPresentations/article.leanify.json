@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapSheafCokernelPresentations.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (X : Type) [inst : SmallCategory X] (D : FreeCokernelInput X),\n  ⟨D,\n      { generators := SheafOfModules.generatorsOfIsCokernelFree D.f D.g ⋯ D.l,\n        relations := SheafOfModules.relationsOfIsCokernelFree D.f D.g ⋯ D.l }⟩ =\n    ⟨D, SheafOfModules.presentationOfIsCokernelFree D.f D.g ⋯ D.l⟩",

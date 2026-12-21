@@ -97,7 +97,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapMonomialRepresentations.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBDegLexCoordinates),\n  have f := x;\n  ofDegLex (toDegLex f) = f ∧ DegLex.rec id (toDegLex f) = f",
@@ -119,7 +119,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapMonomialRepresentations.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBExtendedMonomialOrder), Prod.casesOn x fun m f => m.toWithBotSyn.symm (m.toWithBotSyn f) = f",
@@ -141,7 +141,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapMonomialRepresentations.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBMultisetOccurrenceMap),\n  Sigma.casesOn x fun s snd => Prod.casesOn snd fun f a => (↑(Quotient.out (s.mapEquivAux f)) a).fst = f a.fst",

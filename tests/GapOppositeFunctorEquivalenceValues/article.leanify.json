@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapOppositeFunctorEquivalenceValues.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFOpFnEqVlQInputOf C),\n  Opposite.unop (((CategoryTheory.Functor.opUnopEquiv C S.D).functor.obj (Opposite.op S.F)).obj (Opposite.op S.X)) =\n    S.F.obj S.X",

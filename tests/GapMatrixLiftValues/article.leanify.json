@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapMatrixLiftValues.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] [inst_1 : CategoryTheory.Preadditive C] (S : JFMtLfVlQInputOf C),\n  (CategoryTheory.Mat_.lift S.F).obj S.M = ⨁ fun i => S.F.obj (S.M.X i)",

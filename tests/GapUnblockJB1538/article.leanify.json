@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1538.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (E : Type) [inst : TopologicalSpace E] (z : JBRaisedTopologicalArrowOf E),\n  (↧E).uliftFunctorObjHomeo.symm ((↧E).uliftFunctorObjHomeo z.x) = z.x",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1538.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (E : Type) [inst : TopologicalSpace E] (z : JBRaisedTopologicalArrowOf E),\n  (CategoryTheory.ConcreteCategory.hom (TopCat.uliftFunctor.map z.f)) ((↧E).uliftFunctorObjHomeo z.x) =\n    z.Y.uliftFunctorObjHomeo ((CategoryTheory.ConcreteCategory.hom z.f) z.x)",

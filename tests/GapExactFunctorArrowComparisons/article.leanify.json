@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapExactFunctorArrowComparisons.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] [inst_1 : CategoryTheory.Abelian C] (S : JFExImInputOf C),\n  let x := S.ab;\n  have x_1 := ⋯;\n  have x_2 := ⋯;\n  have x_3 := ⋯;\n  CategoryTheory.IsIso (CategoryTheory.Abelian.PreservesCoimageImageComparison.iso S.F S.f).hom",

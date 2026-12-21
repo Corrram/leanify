@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1473.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (z : JBLocalUnitsOf) (i : z.I), ((RestrictedProduct.unitsEquiv fun x => ℝ) (RestrictedProduct.mkUnit z.u ⋯)) i = z.u i",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1473.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (z : JBLocalUnitsOf),\n  (RestrictedProduct.unitsEquiv fun x => ℝ).symm\n      ((RestrictedProduct.unitsEquiv fun x => ℝ) (RestrictedProduct.mkUnit z.u ⋯)) =\n    RestrictedProduct.mkUnit z.u ⋯",

@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapDisjointIndexFans.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBCombinedFanLeg),\n  Sigma.casesOn x fun C snd =>\n    Sigma.casesOn snd fun c snd =>\n      Sigma.casesOn snd fun I snd =>\n        Sigma.casesOn snd fun F snd =>\n          Sigma.casesOn snd fun K snd =>\n            Sigma.casesOn snd fun G snd =>\n              Sigma.casesOn snd fun a snd =>\n                Sigma.casesOn snd fun d snd =>\n                  Prod.casesOn snd fun b k =>\n                    a.combPairHoms d b (Sum.inl k) = CategoryTheory.CategoryStruct.comp b.fst (a.proj k)",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapDisjointIndexFans.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBCombinedCofanLeg),\n  Sigma.casesOn x fun C snd =>\n    Sigma.casesOn snd fun c snd =>\n      Sigma.casesOn snd fun I snd =>\n        Sigma.casesOn snd fun F snd =>\n          Sigma.casesOn snd fun K snd =>\n            Sigma.casesOn snd fun G snd =>\n              Sigma.casesOn snd fun a snd =>\n                Sigma.casesOn snd fun d snd =>\n                  Prod.casesOn snd fun b k =>\n                    a.combPairHoms d b (Sum.inl k) = CategoryTheory.CategoryStruct.comp (a.inj k) b.inl",

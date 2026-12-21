@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapChangedShiftComponents.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFChSfCpQInputOf C),\n  (CategoryTheory.PullbackShift.natTrans S.p S.t).app S.X = S.t.app S.X",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapChangedShiftComponents.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFChSfCpQInputOf C),\n  (CategoryTheory.OppositeShift.natTrans S.B S.t).app (Opposite.op S.X) = (S.t.app S.X).op",

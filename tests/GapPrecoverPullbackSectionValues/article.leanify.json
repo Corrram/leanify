@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapPrecoverPullbackSectionValues.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFPrCoPuSeVQInputOf C),\n  ↑((S.E.sectionsEquivOfHasPullbacks S.P) S.x) = S.x.val",

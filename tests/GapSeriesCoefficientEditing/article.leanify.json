@@ -175,7 +175,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapSeriesCoefficientEditing.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (M : Type) [inst : Monoid M] (R : Type) [inst_1 : CommRing R] (D : MulSeriesMarkedTerm M R),\n  MonoidAlgebra.erase D.1 D.2 = MonoidAlgebra.update D.1 0 D.2",
@@ -197,7 +197,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapSeriesCoefficientEditing.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (M : Type) [inst : Monoid M] (R : Type) [inst_1 : CommRing R] (D : MulSeriesMarkedTerm M R),\n  (MonoidAlgebra.singleDistribMulActionHom D.1) (D.2.coeff D.1) = MonoidAlgebra.single D.1 (D.2.coeff D.1)",
@@ -219,7 +219,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapSeriesCoefficientEditing.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (M : Type) [inst : AddMonoid M] (R : Type) [inst_1 : CommRing R] (D : AddSeriesMarkedTerm M R),\n  AddMonoidAlgebra.erase D.1 D.2 = AddMonoidAlgebra.update D.1 0 D.2",
@@ -241,7 +241,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapSeriesCoefficientEditing.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (M : Type) [inst : AddMonoid M] (R : Type) [inst_1 : CommRing R] (D : AddSeriesMarkedTerm M R),\n  (AddMonoidAlgebra.singleDistribMulActionHom D.1) (D.2.coeff D.1) = AddMonoidAlgebra.single D.1 (D.2.coeff D.1)",

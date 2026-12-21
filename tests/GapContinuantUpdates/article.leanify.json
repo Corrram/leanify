@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapContinuantUpdates.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (K : Type) [inst : Field K] (D : ContinuantStepData K),\n  (GenContFract.nextConts D.1.a D.1.b D.2.1 D.2.2).a = GenContFract.nextNum D.1.a D.1.b D.2.1.a D.2.2.a",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapContinuantUpdates.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (K : Type) [inst : Field K] (D : ContinuantStepData K),\n  (GenContFract.nextConts D.1.a D.1.b D.2.1 D.2.2).b = GenContFract.nextDen D.1.a D.1.b D.2.1.b D.2.2.b",

@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapWeakLimitRetracts.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBWeakLimitRetract),\n  Sigma.casesOn x fun C snd =>\n    Sigma.casesOn snd fun c snd =>\n      Sigma.casesOn snd fun J snd =>\n        Sigma.casesOn snd fun j snd =>\n          Sigma.casesOn snd fun F snd =>\n            Sigma.casesOn snd fun a snd =>\n              Sigma.casesOn snd fun d snd =>\n                Prod.casesOn snd fun h k =>\n                  have e := CategoryTheory.Limits.IsWeakLimit.retractOfIsLimit h k;\n                  CategoryTheory.CategoryStruct.comp e.i e.r = CategoryTheory.CategoryStruct.id a.pt",

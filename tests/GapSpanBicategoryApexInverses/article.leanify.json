@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapSpanBicategoryApexInverses.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFSpBiApIQInputOf C),\n  (CategoryTheory.Span.SpanBicat.apexIso S.e).inv = S.e.inv.hom",

@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapSubcanonicalLiftedComparisons.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFSubLiftCmpQInputOf C),\n  (S.J.uliftYonedaOpCompCoyoneda.app S.X).app S.F = (S.J.uliftYonedaEquiv.trans Equiv.ulift.symm).toIso",

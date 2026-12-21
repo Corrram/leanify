@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapFiniteFactorCounts.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBFiniteFactorCount),\n  Sigma.casesOn x fun R snd =>\n    Sigma.casesOn snd fun r snd => Prod.casesOn snd fun p s => Associates.bcount p ↑s = Multiset.count p s",

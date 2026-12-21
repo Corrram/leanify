@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapPseudofunctorSubcategoryActions.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallBicategory C] (S : JFPsScAcQInputOf C), (S.P.fullsubcategory.map S.f).toFunctor = S.P.map S.f",

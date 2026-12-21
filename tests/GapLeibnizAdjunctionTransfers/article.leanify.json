@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapLeibnizAdjunctionTransfers.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBLeibnizAdjunction),\n  Sigma.casesOn x fun C snd =>\n    Sigma.casesOn snd fun c snd =>\n      Sigma.casesOn snd fun fst snd =>\n        PLift.casesOn fst fun h =>\n          Sigma.casesOn snd fun fst snd =>\n            PLift.casesOn (motive := fun x =>\n              (F : CategoryTheory.Functor C (CategoryTheory.Functor C C)) ×\n                  (G : CategoryTheory.Functor Cᵒᵖ (CategoryTheory.Functor C C)) ×\n                    (_ : F ⊣₂ G) ×\n                      (X : CategoryTheory.Arrow C) ×\n                        (Y : CategoryTheory.Arrow C) ×\n                          (Z : CategoryTheory.Arrow C) × ((F.leibnizPushout.obj X).obj Y ⟶ Z) →\n                Prop)\n              fst\n              (fun k snd =>\n                Sigma.casesOn snd fun F snd =>\n                  Sigma.casesOn snd fun G snd =>\n                    Sigma.casesOn snd fun a snd =>\n                      Sigma.casesOn snd fun X snd =>\n                        Sigma.casesOn snd fun Y snd =>\n                          Sigma.casesOn snd fun Z x =>\n                            have e := ((F.leibnizAdjunction G a).adj X).homEquiv Y Z;\n                            e.symm (e x) = x)\n              snd",

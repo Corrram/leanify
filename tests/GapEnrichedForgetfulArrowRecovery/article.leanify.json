@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapEnrichedForgetfulArrowRecovery.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFEnFgArQInputOf C),\n  (CategoryTheory.ForgetEnrichment.equivFunctor S.V C).map\n      ((CategoryTheory.ForgetEnrichment.equivInverse S.V C).map S.f) =\n    S.f",

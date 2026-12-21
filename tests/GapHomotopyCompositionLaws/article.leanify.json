@@ -97,7 +97,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapHomotopyCompositionLaws.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBHomotopyComposition),\n  Sigma.casesOn x fun C snd =>\n    Sigma.casesOn snd fun c snd =>\n      Sigma.casesOn snd fun a snd =>\n        Sigma.casesOn snd fun K snd =>\n          Sigma.casesOn snd fun L snd =>\n            Sigma.casesOn snd fun f snd =>\n              Sigma.casesOn snd fun g snd =>\n                Prod.casesOn snd fun h i => (h.comp (Homotopy.refl (CategoryTheory.CategoryStruct.id L))).hom i i = 0",
@@ -119,7 +119,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapHomotopyCompositionLaws.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBHomotopyOpposite),\n  Sigma.casesOn x fun C snd =>\n    Sigma.casesOn snd fun c snd =>\n      Sigma.casesOn snd fun a snd =>\n        Sigma.casesOn snd fun K snd =>\n          Sigma.casesOn snd fun L snd =>\n            Sigma.casesOn snd fun f snd =>\n              Sigma.casesOn snd fun g snd =>\n                Prod.casesOn snd fun h snd => Prod.casesOn snd fun i j => h.op.hom i j = (h.hom j i).op",
@@ -141,7 +141,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapHomotopyCompositionLaws.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBHomologicalCompose),\n  Sigma.casesOn x fun C snd =>\n    Sigma.casesOn snd fun c snd =>\n      Sigma.casesOn snd fun a snd =>\n        Sigma.casesOn snd fun K snd =>\n          Sigma.casesOn snd fun L snd =>\n            Prod.casesOn snd fun f snd =>\n              Prod.casesOn snd fun g i =>\n                (HomologicalComplex.comp K L K f g).f i = CategoryTheory.CategoryStruct.comp (f.f i) (g.f i)",

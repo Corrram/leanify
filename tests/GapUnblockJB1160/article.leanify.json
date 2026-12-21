@@ -70,7 +70,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1160.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (z : JBComponentWeightOf),\n  z.w\n      ((CategoryTheory.ConcreteCategory.hom (SSet.π₀Functor.map z.f))\n        ((CategoryTheory.ConcreteCategory.hom (SSet.toπ₀NatTrans.app z.X)) z.x)) =\n    z.w (SSet.π₀.mk ((CategoryTheory.ConcreteCategory.hom (z.f.app (Opposite.op { len := 0 }))) z.x))",
@@ -92,7 +92,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1160.Proofs",
    "meaningful": "True",
    "lean": "∀ (z : JBComponentWeightOf), SSet.π₀.mk z.x = SSet.π₀.mk z.y",
    "justification": "GapUnblockJB1160.Proofs.proof1",

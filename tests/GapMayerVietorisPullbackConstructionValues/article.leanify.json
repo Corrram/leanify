@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapMayerVietorisPullbackConstructionValues.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFMaViPuCnVQInputOf C),\n  (CategoryTheory.GrothendieckTopology.MayerVietorisSquare.mk_of_isPullback S.q ⋯ ⋯).toSquare = S.q",

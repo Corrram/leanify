@@ -97,7 +97,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB761.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (z : JBUniformLiftOf),\n  (CategoryTheory.ConcreteCategory.hom (UniformSpaceCat.extensionHom z.f)) z.x =\n    UniformSpace.Completion.extension (⇑(CategoryTheory.ConcreteCategory.hom z.f)) z.x",
@@ -119,7 +119,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB761.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (z : JBUniformLiftOf), entourageProd z.u z.v ∈ uniformity (z.X.carrier × z.X.carrier)",
@@ -140,7 +140,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB761.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (z : JBSeparatedPairOf),\n  (have x := z.t;\n    SeparationQuotient.lift₂ z.f ⋯ (SeparationQuotient.mk z.x) (SeparationQuotient.mk z.y)) =\n    z.f z.x z.y",

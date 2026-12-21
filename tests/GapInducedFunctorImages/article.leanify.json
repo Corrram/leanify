@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapInducedFunctorImages.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFCCzInducedOf C),\n  CategoryTheory.InducedCategory.homMk ((CategoryTheory.inducedFunctor S.snd.fst).map S.snd.snd.snd.snd) =\n    S.snd.snd.snd.snd",

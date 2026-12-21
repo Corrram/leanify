@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapGroupoidCoreSectionComponentValues.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (S : JFGrCoSeCoVQInputOf),\n  CategoryTheory.Core.inclusionCompFunctorToCoreIso.hom.app S.X = CategoryTheory.CategoryStruct.id S.X",

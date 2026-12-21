@@ -5,7 +5,9 @@ A .ok file lists the namespaces in a successfully compiled module. The evidence
 reader reconstructs the source from those fixtures before accepting that list.
 """
 import argparse
+import shutil
 import sys
+import tempfile
 from pathlib import Path
 import re
 import subprocess
@@ -68,12 +70,24 @@ def index(directory):
     return result
 
 
+def run_batch(command, names, env):
+    # Proofs declared in the same Lean process have no imported module.
+    # Keep these reports away from the reports written by ordinary Lake builds.
+    with tempfile.TemporaryDirectory(dir=".") as temp:
+        for name in names:
+            article = Path("tests", name, "article.tex")
+            copy = Path(temp) / article
+            copy.parent.mkdir(parents=True)
+            shutil.copyfile(article, copy)
+        subprocess.run(command, cwd=temp, env=env, check=True)
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("output", type=Path, help="new PackNAME.lean in a scratch directory")
     parser.add_argument("names", nargs="+", help="independent Gap library names")
     args = parser.parse_args()
-    path = args.output
+    path = args.output.absolute()
     if not re.fullmatch(r"Pack[A-Za-z0-9_]+\.lean", path.name):
         parser.error("expected a PackNAME.lean output")
     path.parent.mkdir(parents=True, exist_ok=True)
@@ -88,10 +102,11 @@ def main():
         from check_certificates import lean_env
     lib = "leanify_LeanifyNative"
     dll = lib + ".dll" if sys.platform == "win32" else "lib" + lib + (".dylib" if sys.platform == "darwin" else ".so")
-    command = ["lean", f"--load-dynlib=.lake/build/lib/{dll}"]
-    subprocess.run([*command, "-DwarningAsError=true", "-DautoImplicit=false",
-                    "-DrelaxedAutoImplicit=false", "-R", str(path.parent),
-                    "-o", str(obj), str(path)], env=lean_env(), check=True)
+    library = Path(".lake/build/lib", dll).absolute()
+    command = ["lean", f"--load-dynlib={library}"]
+    run_batch([*command, "-DwarningAsError=true", "-DautoImplicit=false",
+               "-DrelaxedAutoImplicit=false", "-R", str(path.parent),
+               "-o", str(obj), str(path)], args.names, lean_env())
     marker.write_text("\n".join(args.names) + "\n", encoding="utf-8")
 
 

@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapTypeEnrichedYonedaRepresentations.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (S : JFTyEnYoReQInputOf),\n  have i := CategoryTheory.enrichedNatTransYonedaTypeIsoYonedaNatTrans S.F S.G;\n  CategoryTheory.CategoryStruct.comp i.hom i.inv =\n    CategoryTheory.CategoryStruct.id (CategoryTheory.enrichedNatTransYoneda S.F S.G)",

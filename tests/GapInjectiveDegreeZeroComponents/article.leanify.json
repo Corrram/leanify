@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapInjectiveDegreeZeroComponents.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFInDrZrQInputOf C),\n  CategoryTheory.CategoryStruct.comp (S.P.toRightDerivedZero' S.F)\n      (((S.F.mapHomologicalComplex (ComplexShape.up ℕ)).obj S.P.cocomplex).iCycles 0) =\n    S.F.map (S.P.ι.f 0)",

@@ -96,7 +96,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapSemiringOrbitEvaluations.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (D : SemiringOrbitInput),\n  ⟨D, (Multiplicative.toAdd ((RingAut.toAddAut D.R) ((MulSemiringAction.toRingAut D.G D.R) D.t))) D.y⟩ = ⟨D, D.t • D.y⟩",
@@ -117,7 +117,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapSemiringOrbitEvaluations.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (D : SemiringOrbitInput),\n  ⟨D, ((RingAut.toMulAut D.R) ((MulSemiringAction.toRingAut D.G D.R) D.t)) D.y⟩ = ⟨D, D.t • D.y⟩",
@@ -138,7 +138,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapSemiringOrbitEvaluations.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (D : SemiringOrbitInput), ⟨D, ((RingAut.toPerm D.R) ((MulSemiringAction.toRingAut D.G D.R) D.t)) D.y⟩ = ⟨D, D.t • D.y⟩",

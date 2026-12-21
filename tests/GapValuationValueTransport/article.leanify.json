@@ -97,7 +97,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapValuationValueTransport.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBValuationIsoAction),\n  Sigma.casesOn x fun R snd =>\n    Sigma.casesOn snd fun r snd =>\n      Sigma.casesOn snd fun G snd =>\n        Sigma.casesOn snd fun g snd =>\n          Sigma.casesOn snd fun H snd =>\n            Sigma.casesOn snd fun h snd =>\n              Prod.casesOn snd fun e snd => Prod.casesOn snd fun v x => ((Valuation.congr e) v) x = e (v x)",
@@ -119,7 +119,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapValuationValueTransport.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBValueGroupChange),\n  Sigma.casesOn x fun R snd =>\n    Sigma.casesOn snd fun r snd =>\n      Sigma.casesOn snd fun G snd =>\n        Sigma.casesOn snd fun g snd =>\n          Sigma.casesOn snd fun H snd =>\n            Sigma.casesOn snd fun h snd =>\n              Sigma.casesOn snd fun v snd =>\n                Sigma.casesOn snd fun w snd =>\n                  Prod.casesOn snd fun b x =>\n                    ⋯.orderMonoidIso ((MonoidWithZeroHom.ValueGroup₀.restrict₀ (MonoidWithZeroHom.ofClass v)) x) =\n                      (MonoidWithZeroHom.ValueGroup₀.restrict₀ (MonoidWithZeroHom.ofClass w)) x",
@@ -141,7 +141,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapValuationValueTransport.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBValueGroupFunction),\n  Sigma.casesOn x fun R snd =>\n    Sigma.casesOn snd fun r snd =>\n      Sigma.casesOn snd fun G snd =>\n        Sigma.casesOn snd fun g snd =>\n          Sigma.casesOn snd fun H snd =>\n            Sigma.casesOn snd fun h snd =>\n              Sigma.casesOn snd fun v snd =>\n                Sigma.casesOn snd fun w snd =>\n                  Prod.casesOn snd fun b x =>\n                    ⋯.valueGroup₀Fun ((MonoidWithZeroHom.ValueGroup₀.restrict₀ (MonoidWithZeroHom.ofClass v)) x) =\n                      (MonoidWithZeroHom.ValueGroup₀.restrict₀ (MonoidWithZeroHom.ofClass w)) x",

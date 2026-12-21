@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapKaroubiDifferentialComponents.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFKarDfCpQInputOf C),\n  (((CategoryTheory.Idempotents.karoubiHomologicalComplexEquivalence C S.c).functor.obj S.P).d S.i S.j).f =\n    CategoryTheory.CategoryStruct.comp (S.P.p.f S.i) (S.P.X.d S.i S.j)",

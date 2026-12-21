@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapCoverMultiforkMapVertices.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFCoMuMaVeVQInputOf C),\n  (CategoryTheory.GrothendieckTopology.Cover.mapMultifork S.F S.P S.V).hom.hom =\n    CategoryTheory.CategoryStruct.id (S.F.mapCone (S.V.multifork S.P)).pt",

@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapStrictlyUnitaryCompositeValues.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallBicategory C] (S : JFStUnCvQInputOf C), (S.F.comp S.G).map S.f = S.G.map (S.F.map S.f)",

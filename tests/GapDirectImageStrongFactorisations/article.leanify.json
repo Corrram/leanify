@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapDirectImageStrongFactorisations.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFDrImStFQInputOf C),\n  CategoryTheory.MonoOver.existsObjIso S.f S.A S.e S.m ⋯ =\n    CategoryTheory.MonoOver.imageObjIso (CategoryTheory.Over.mk (CategoryTheory.CategoryStruct.comp S.A.arrow S.f)) S.e\n      S.m ⋯",

@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapEndofunctorCoalgebraCarrierIsomorphisms.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFCoIsCaQInputOf C),\n  (CategoryTheory.Endofunctor.Coalgebra.isoMk S.i ⋯).hom.f = S.i.hom",

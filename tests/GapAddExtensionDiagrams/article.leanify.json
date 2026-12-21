@@ -123,7 +123,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapAddExtensionDiagrams.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (G : Type) [inst : AddGroup G] (N : Type) [inst_1 : AddGroup N] (S : AddGroupSequenceData N G)\n  (D : AddSequenceDiagram N G),\n  D.fst = S → ⟨D.fst, ⟨D.snd.fst, AddGroupExtension.Equiv.ofAddMonoidHom ↑D.snd.snd ⋯ ⋯⟩⟩.fst = D.fst",
@@ -145,7 +145,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapAddExtensionDiagrams.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (G : Type) [inst : AddGroup G] (N : Type) [inst_1 : AddGroup N] (S : AddGroupSequenceData N G)\n  (D : AddSequenceDiagram N G),\n  D.fst = S →\n    (let h := ⟨D.fst, ⟨D.snd.fst, AddGroupExtension.Equiv.ofAddMonoidHom ↑D.snd.snd ⋯ ⋯⟩⟩.snd.snd;\n      ⟨⟨D.fst, ⟨D.snd.fst, AddGroupExtension.Equiv.ofAddMonoidHom ↑D.snd.snd ⋯ ⋯⟩⟩.fst,\n        ⟨⟨D.fst, ⟨D.snd.fst, AddGroupExtension.Equiv.ofAddMonoidHom ↑D.snd.snd ⋯ ⋯⟩⟩.snd.fst, ⟨h.toAddMonoidHom, ⋯⟩⟩⟩) =\n      D",

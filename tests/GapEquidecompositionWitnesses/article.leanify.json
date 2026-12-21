@@ -44,7 +44,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapEquidecompositionWitnesses.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (D : MarkedMotionSource),\n  ⟨D.fst.fst, {↑D.fst.snd.toPartialEquiv ↑D.snd}⟩ =\n    have h := ⋯;\n    ⟨D.fst.fst, {Classical.choose h • ↑D.snd}⟩",

@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapGlobalRestrictionComposites.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFGlResCoQInputOf C),\n  CategoryTheory.CategoryStruct.comp (S.F.ΓRes (Opposite.op S.Y)) (S.F.obj.map S.f.op) = S.F.ΓRes (Opposite.op S.X)",

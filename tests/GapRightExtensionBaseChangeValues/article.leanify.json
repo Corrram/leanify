@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapRightExtensionBaseChangeValues.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFRtExBcQInputOf C),\n  (CategoryTheory.CostructuredArrow.left ((CategoryTheory.Functor.RightExtension.postcomp₁ S.G S.α S.F).obj S.E)).obj\n      S.X =\n    (CategoryTheory.CostructuredArrow.left S.E).obj (S.G.obj S.X)",

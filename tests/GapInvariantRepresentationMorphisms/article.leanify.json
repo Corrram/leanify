@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapInvariantRepresentationMorphisms.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBInvariantMapRep0),\n  Sigma.casesOn x fun R snd =>\n    Sigma.casesOn snd fun r snd =>\n      Sigma.casesOn snd fun G snd =>\n        Sigma.casesOn snd fun g snd =>\n          Sigma.casesOn snd fun A snd =>\n            Sigma.casesOn snd fun B x =>\n              have e := Representation.linHom.invariantsEquivRepHom A B;\n              e (e.symm x) = x",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapInvariantRepresentationMorphisms.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBInvariantMapRep1),\n  Sigma.casesOn x fun R snd =>\n    Sigma.casesOn snd fun r snd =>\n      Sigma.casesOn snd fun G snd =>\n        Sigma.casesOn snd fun g snd =>\n          Sigma.casesOn snd fun A snd =>\n            Sigma.casesOn snd fun B x =>\n              have e := Representation.linHom.invariantsEquivFDRepHom A B;\n              e (e.symm x) = x",

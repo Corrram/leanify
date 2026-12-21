@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapMonicImageSetValues.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) (S : JFMonImSetQInputOf C),\n  (Types.monoOverEquivalenceSet C).functor.obj S.m = Set.range ⇑(CategoryTheory.ConcreteCategory.hom S.m.obj.hom)",

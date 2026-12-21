@@ -97,7 +97,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapHomogeneousChartIdeals.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBProjCarrierZero),\n  Sigma.casesOn x fun R snd =>\n    Sigma.casesOn snd fun A snd =>\n      Sigma.casesOn snd fun g snd =>\n        Sigma.casesOn snd fun n snd =>\n          Sigma.casesOn snd fun f snd =>\n            Prod.casesOn snd fun h q => 0 ∈ AlgebraicGeometry.ProjIsoSpecTopComponent.FromSpec.carrier ⋯ q",
@@ -119,7 +119,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapHomogeneousChartIdeals.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBProjCarrierPrime),\n  Sigma.casesOn x fun R snd =>\n    Sigma.casesOn snd fun A snd =>\n      Sigma.casesOn snd fun g snd =>\n        Sigma.casesOn snd fun n snd =>\n          Sigma.casesOn snd fun f snd =>\n            Prod.casesOn snd fun h q =>\n              (AlgebraicGeometry.ProjIsoSpecTopComponent.FromSpec.carrier.asIdeal ⋯ ⋯ q).IsPrime",
@@ -141,7 +141,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapHomogeneousChartIdeals.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBProjCarrierRelevant),\n  Sigma.casesOn x fun R snd =>\n    Sigma.casesOn snd fun A snd =>\n      Sigma.casesOn snd fun g snd =>\n        Sigma.casesOn snd fun n snd =>\n          Sigma.casesOn snd fun f snd =>\n            Prod.casesOn snd fun h q =>\n              ¬HomogeneousIdeal.irrelevant A ≤\n                  AlgebraicGeometry.ProjIsoSpecTopComponent.FromSpec.carrier.asHomogeneousIdeal ⋯ ⋯ q",

@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapDerivedAdjunctionPrescribedArrowValues.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFDeAdPrArVQInputOf C),\n  have A := S.a.derived' S.W S.V S.p S.q S.n S.z ⋯ ⋯;\n  A.unit = S.n ∧ A.counit = S.z",

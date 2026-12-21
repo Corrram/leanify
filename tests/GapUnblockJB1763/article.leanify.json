@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1763.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (z : JBPointedOppositeOf),\n  CategoryTheory.CategoryStruct.comp (SSet.stdSimplex.δ z.i) (SSet.PtSimplex.opEquiv z.g).map = SSet.const z.x",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1763.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (z : JBPointedOppositeOf),\n  CategoryTheory.CategoryStruct.comp (SSet.stdSimplex.δ z.i) (SSet.PtSimplex.opEquiv.symm z.f).map =\n    SSet.const (SSet.opObjEquiv.symm z.x)",

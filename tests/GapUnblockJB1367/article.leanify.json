@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1367.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (E : Type) [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E] (z : JBSmoothDiracDataOf E),\n  ((Distribution.lineDerivCLM z.v) (Distribution.delta z.x)) z.f = -((TestFunction.lineDerivCLM ℝ z.v) z.f) z.x",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1367.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (E : Type) [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E] (z : JBSmoothDiracDataOf E),\n  ((Distribution.mapCLM z.A) ((Distribution.lineDerivCLM z.v) (Distribution.delta z.x))) z.f =\n    z.A (-((TestFunction.lineDerivCLM ℝ z.v) z.f) z.x)",

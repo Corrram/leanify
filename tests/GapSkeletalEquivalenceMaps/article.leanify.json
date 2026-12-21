@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapSkeletalEquivalenceMaps.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] [inst_1 : CategoryTheory.MonoidalCategory C] (S : JFSkEqMpQInputOf C),\n  (CategoryTheory.Skeletal.monoidHom S.E.functor ⋯ ⋯) S.X = (CategoryTheory.Skeletal.mulEquiv S.E ⋯ ⋯) S.X",

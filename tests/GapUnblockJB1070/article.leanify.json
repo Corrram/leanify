@@ -97,7 +97,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1070.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (E : Type) [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E] (z : JBPartialDiffeoOf E),\n  ↑(z.f.trans z.g).toPartialEquiv z.x = ↑z.g.toPartialEquiv (↑z.f.toPartialEquiv z.x)",
@@ -119,7 +119,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1070.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (E : Type) [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E] (z : JBPartialDiffeoOf E),\n  ↑z.f.toOpenPartialHomeomorph z.x = ↑z.f.toPartialEquiv z.x",
@@ -141,7 +141,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1070.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (E : Type) [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E] (z : JBPartialDiffeoOf E),\n  ↑z.f.symm.toPartialEquiv (↑z.f.toPartialEquiv z.x) = z.x",

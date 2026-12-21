@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapArrowIsoMonoFactorisations.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFArIsMfQInputOf C), (S.F.ofArrowIso S.e.hom).I = S.F.I",

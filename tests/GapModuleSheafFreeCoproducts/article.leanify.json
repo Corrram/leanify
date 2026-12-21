@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapModuleSheafFreeCoproducts.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBModuleFreeCoproduct),\n  Sigma.casesOn x fun C snd =>\n    Sigma.casesOn snd fun c snd =>\n      Sigma.casesOn snd fun J snd =>\n        Sigma.casesOn snd fun R snd =>\n          Sigma.casesOn snd fun I i =>\n            let q := SheafOfModules.freeCofan I;\n            CategoryTheory.CategoryStruct.comp (q.ι.app { as := i }) ((SheafOfModules.isColimitFreeCofan I).desc q) =\n              q.ι.app { as := i }",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapModuleSheafFreeCoproducts.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBModulePresheafDifferentials),\n  Sigma.casesOn x fun C snd =>\n    Sigma.casesOn snd fun c snd =>\n      Sigma.casesOn snd fun R snd => Sigma.casesOn snd fun S f => PresheafOfModulesOfCommRing.HasDifferentials f",

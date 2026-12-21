@@ -122,7 +122,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB996.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (z : JBCliffordParityOf), z.w ((CliffordAlgebra.ofEven z.Q) ((CliffordAlgebra.toEven z.Q) z.a)) = z.w z.a",
@@ -144,7 +144,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB996.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (z : JBCliffordParityOf),\n  ↑((CliffordAlgebra.toEven z.Q) ((CliffordAlgebra.ι z.Q) z.x)) =\n    CliffordAlgebra.EquivEven.e0 z.Q * (CliffordAlgebra.EquivEven.v z.Q) z.x",
@@ -166,7 +166,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB996.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (z : JBCliffordParityOf),\n  (CliffordAlgebra.ofEven z.Q)\n      (((CliffordAlgebra.even.ι (CliffordAlgebra.EquivEven.Q' z.Q)).bilin (z.x, z.r)) (z.y, z.s)) =\n    ((CliffordAlgebra.ι z.Q) z.x + (algebraMap (↑z.R) (CliffordAlgebra z.Q)) z.r) *\n      ((CliffordAlgebra.ι z.Q) z.y - (algebraMap (↑z.R) (CliffordAlgebra z.Q)) z.s)",
@@ -188,7 +188,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB996.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (z : JBCliffordParityOf),\n  ↑((CliffordAlgebra.equivEven z.Q) (CliffordAlgebra.reverse (CliffordAlgebra.involute z.a))) =\n    CliffordAlgebra.reverse ↑((CliffordAlgebra.equivEven z.Q) z.a)",

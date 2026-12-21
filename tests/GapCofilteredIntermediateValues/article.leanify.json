@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapCofilteredIntermediateValues.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFCoFiInFaVlQInputOf C),\n  have i := CategoryTheory.IsCofiltered.SmallCofilteredIntermediate.factoringCompInclusion S.F;\n  CategoryTheory.CategoryStruct.comp i.hom i.inv =\n    CategoryTheory.CategoryStruct.id\n      ((CategoryTheory.IsCofiltered.SmallCofilteredIntermediate.factoring S.F).comp\n        (CategoryTheory.IsCofiltered.SmallCofilteredIntermediate.inclusion S.F))",

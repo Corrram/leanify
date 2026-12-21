@@ -70,7 +70,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1722.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (z : JBThickeningArrowsOf), ↑((CategoryTheory.SimplicialThickening.functor z.u).obj z.X).as = ↑(z.u z.X.as)",
@@ -92,7 +92,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1722.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (z : JBThickeningArrowsOf), ((CategoryTheory.SimplicialThickening.functorMap z.u z.X z.Y).obj z.f).I = ⇑z.u '' z.f.I",

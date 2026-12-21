@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapExactFunctorRecoveries.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBExactLeftUnderlying),\n  Sigma.casesOn x fun C snd =>\n    Sigma.casesOn snd fun c snd =>\n      Sigma.casesOn snd fun F snd =>\n        Sigma.casesOn snd fun G a =>\n          (CategoryTheory.LeftExactFunctor.fullyFaithful C C).preimage\n              ((CategoryTheory.LeftExactFunctor.forget C C).map a) =\n            a",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapExactFunctorRecoveries.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBExactRightUnderlying),\n  Sigma.casesOn x fun C snd =>\n    Sigma.casesOn snd fun c snd =>\n      Sigma.casesOn snd fun F snd =>\n        Sigma.casesOn snd fun G a =>\n          (CategoryTheory.RightExactFunctor.fullyFaithful C C).preimage\n              ((CategoryTheory.RightExactFunctor.forget C C).map a) =\n            a",

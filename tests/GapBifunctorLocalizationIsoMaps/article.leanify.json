@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapBifunctorLocalizationIsoMaps.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFBiLoIsMQInputOf C),\n  ((CategoryTheory.Localization.lift₂NatIso S.L S.M S.W S.V S.F S.G S.P S.Q S.e).hom.app S.X).app S.Y =\n    ((CategoryTheory.Localization.lift₂NatTrans S.L S.M S.W S.V S.F S.G S.P S.Q S.e.hom).app S.X).app S.Y",

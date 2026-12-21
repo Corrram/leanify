@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapCurriedCoyonedaComponentRecoveries.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFCoYoCuCmReVlQInputOf C),\n  have i := (CategoryTheory.curriedCoyonedaLemma.app S.X).app S.P;\n  ∀ (x : ((CategoryTheory.coyoneda.rightOp.comp CategoryTheory.coyoneda).obj S.X).obj S.P),\n    (CategoryTheory.ConcreteCategory.hom i.inv) ((CategoryTheory.ConcreteCategory.hom i.hom) x) = x",

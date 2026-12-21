@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapIntegralIdealRepresentatives.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBIntegralRepNonzero),\n  Sigma.casesOn x fun R snd =>\n    Sigma.casesOn snd fun r snd =>\n      Sigma.casesOn snd fun fst snd =>\n        PLift.casesOn fst fun h => Subtype.casesOn snd fun I hI => ClassGroup.integralRep I ∈ nonZeroDivisors (Ideal R)",

@@ -97,7 +97,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapLocalSchemeProperties.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBSchemeSurjectionTest),\n  Sigma.casesOn x fun X snd =>\n    Sigma.casesOn snd fun Y f =>\n      AlgebraicGeometry.Surjective f ↔\n        AlgebraicGeometry.topologically (fun {α β} [TopologicalSpace α] [TopologicalSpace β] => Function.Surjective) f",
@@ -119,7 +119,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapLocalSchemeProperties.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBSchemeSurjectionCover),\n  Sigma.casesOn x fun X snd =>\n    Sigma.casesOn snd fun Y snd =>\n      Sigma.casesOn snd fun f h =>\n        (AlgebraicGeometry.Scheme.Hom.cover f ⋯).presieve₀ = CategoryTheory.Presieve.singleton f",
@@ -141,7 +141,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapLocalSchemeProperties.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBSchemeLocalFamily),\n  Sigma.casesOn x fun X snd =>\n    Sigma.casesOn snd fun Y snd =>\n      Sigma.casesOn snd fun f snd =>\n        Sigma.casesOn snd fun P h =>\n          have U := ⋯.cover;\n          ∀ (i : U.I₀), P (CategoryTheory.CategoryStruct.comp (U.f i) f)",

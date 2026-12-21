@@ -123,7 +123,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapSpectrumRepresentatives.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBPrimeRepresentative),\n  Sigma.casesOn x fun R snd =>\n    Sigma.casesOn snd fun r p =>\n      have e := PrimeSpectrum.equivSubtype R;\n      e.symm (e p) = p",
@@ -145,7 +145,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapSpectrumRepresentatives.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBMaximalRepresentative),\n  Sigma.casesOn x fun R snd =>\n    Sigma.casesOn snd fun r p =>\n      have e := MaximalSpectrum.equivSubtype R;\n      e.symm (e p) = p",
@@ -167,7 +167,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapSpectrumRepresentatives.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBSpectrumOrderHomeo),\n  Sigma.casesOn x fun R snd =>\n    Sigma.casesOn snd fun r snd =>\n      Sigma.casesOn snd fun S snd =>\n        Sigma.casesOn snd fun s snd =>\n          Prod.casesOn snd fun e p => (PrimeSpectrum.comapEquiv e) p = (PrimeSpectrum.homeomorphOfRingEquiv e) p",
@@ -189,7 +189,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapSpectrumRepresentatives.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBSpectrumProdSum),\n  Sigma.casesOn x fun R snd =>\n    Sigma.casesOn snd fun r snd =>\n      Sigma.casesOn snd fun S snd =>\n        Sigma.casesOn snd fun s p =>\n          PrimeSpectrum.primeSpectrumProdHomeo (PrimeSpectrum.primeSpectrumProdOfSum R S p) = p",

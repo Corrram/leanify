@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapDialecticaArrowTensorComponents.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFDiTeCmVlQInputOf C),\n  (CategoryTheory.Dial.tensorHomImpl S.f S.g).f = CategoryTheory.Limits.prod.map S.f.f S.g.f",

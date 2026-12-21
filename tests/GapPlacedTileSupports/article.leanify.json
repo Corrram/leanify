@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapPlacedTileSupports.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBTileNonempty),\n  Sigma.casesOn x fun G snd =>\n    Sigma.casesOn snd fun g snd =>\n      Sigma.casesOn snd fun X snd =>\n        Sigma.casesOn snd fun a snd =>\n          Sigma.casesOn snd fun I snd => Sigma.casesOn snd fun P t => (↑t).Nonempty ↔ (↑(↑P t.index)).Nonempty",

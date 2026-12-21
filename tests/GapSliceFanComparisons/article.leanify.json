@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapSliceFanComparisons.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFSlFaCmQPullOf C),\n  let c := S.snd.snd.snd.snd.snd;\n  let b := CategoryTheory.Limits.pullbackConeEquivBinaryFan.functor.obj c;\n  CategoryTheory.Over.Hom.left b.fst = c.fst ∧ CategoryTheory.Over.Hom.left b.snd = c.snd",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapSliceFanComparisons.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFSlFaCmQPullOf C),\n  have c := S.snd.snd.snd.snd.snd;\n  c.op.inl = c.fst.op",

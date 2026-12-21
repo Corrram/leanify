@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapStructuredProductRecovery.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFStrPrRecQInputOf C),\n  (CategoryTheory.StructuredArrow.prodFunctor S.X S.Y S.F S.G).obj\n      ((CategoryTheory.StructuredArrow.prodInverse S.X S.Y S.F S.G).obj (S.p, S.q)) =\n    (S.p, S.q)",

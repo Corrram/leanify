@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapLeftOppositeYonedaColimits.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBLeftOppositeCoyonedaLimit),\n  Sigma.casesOn x fun C snd =>\n    Sigma.casesOn snd fun c snd =>\n      Sigma.casesOn snd fun J snd =>\n        Sigma.casesOn snd fun j snd =>\n          Prod.casesOn snd fun D F =>\n            have e := CategoryTheory.Limits.colimitCoyonedaHomIsoLimitLeftOp D F;\n            CategoryTheory.CategoryStruct.comp e.hom e.inv =\n              CategoryTheory.CategoryStruct.id (CategoryTheory.Limits.colimit (D.comp CategoryTheory.coyoneda) ⟶ F)",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapLeftOppositeYonedaColimits.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBLeftOppositeYonedaLimit),\n  Sigma.casesOn x fun C snd =>\n    Sigma.casesOn snd fun c snd =>\n      Sigma.casesOn snd fun J snd =>\n        Sigma.casesOn snd fun j snd =>\n          Prod.casesOn snd fun D F =>\n            have e := CategoryTheory.Limits.colimitYonedaHomIsoLimit' D F;\n            CategoryTheory.CategoryStruct.comp e.inv e.hom =\n              CategoryTheory.CategoryStruct.id\n                (CategoryTheory.Limits.limit (D.comp (F.comp CategoryTheory.uliftFunctor.{0, 0})))",

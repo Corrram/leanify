@@ -188,7 +188,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapStarMonoidProducts.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (X : Type) [inst : Monoid X] [inst_1 : StarMul X] (f : StarMonoidSelfMap X),\n  StarMonoidHom.copy f (fun x => Star.star (f (Star.star x))) ⋯ = f",
@@ -210,7 +210,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapStarMonoidProducts.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (X : Type) [inst : Monoid X] [inst_1 : StarMul X] (f : StarMonoidSelfMap X),\n  StarMonoidHom.comp f f = StarMonoidHom.comp f f",
@@ -232,7 +232,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapStarMonoidProducts.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (X : Type) [inst : Monoid X] [inst_1 : StarMul X] (g : StarMonoidAutoMap X),\n  StarMonoidHom.ofClass (StarMulEquiv.symm g) = StarMonoidHom.ofClass (StarMulEquiv.symm g)",
@@ -254,7 +254,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapStarMonoidProducts.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (X : Type) [inst : Monoid X] [inst_1 : StarMul X] (f : StarMonoidSelfMap X) (x : X),\n  (StarMonoidHom.id X) (StarMonoidHom.Simps.coe f x) = StarMonoidHom.Simps.coe f x",

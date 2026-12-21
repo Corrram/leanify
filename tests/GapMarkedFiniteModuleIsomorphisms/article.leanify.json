@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapMarkedFiniteModuleIsomorphisms.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (K : Type) [inst : Ring K] (x : MarkedFiniteModuleIso K),\n  (have f := x.snd.snd.1;\n    have v := x.snd.snd.2;\n    ⟨x.snd.fst,\n      have y := (ModuleCat.Hom.hom ((FGModuleCat.ulift K).map f.hom).hom) { down := v };\n      y.down⟩) =\n    have f := x.snd.snd.1;\n    have v := x.snd.snd.2;\n    ⟨x.snd.fst, (ModuleCat.Hom.hom f.hom.hom) v⟩",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapMarkedFiniteModuleIsomorphisms.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (K : Type) [inst : Ring K] (x : MarkedFiniteModuleIso K),\n  (have f := x.snd.snd.1;\n    have v := x.snd.snd.2;\n    ⟨x.snd.fst, (FGModuleCat.isoToLinearEquiv f) v⟩) =\n    have f := x.snd.snd.1;\n    have v := x.snd.snd.2;\n    ⟨x.snd.fst, (ModuleCat.Hom.hom f.hom.hom) v⟩",

@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapAffinePointFamilies.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBAffineStalkPoint),\n  Sigma.casesOn x fun X snd =>\n    Sigma.casesOn snd fun U x =>\n      (AlgebraicGeometry.IsAffineOpen.fromSpecStalk ⋯ ⋯) (IsLocalRing.closedPoint ↑(X.presheaf.stalk ↑x)) = ↑x",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapAffinePointFamilies.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBProductRingPoints),\n  Sigma.casesOn x fun I snd =>\n    Prod.casesOn snd fun R snd => Sigma.casesOn snd fun X h => Function.Surjective (AlgebraicGeometry.pointsPi R X)",

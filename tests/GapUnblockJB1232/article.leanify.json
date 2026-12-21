@@ -97,7 +97,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1232.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (E : Type) [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace ℝ E] (z : JBUnityDataOf E),\n  (have x := ⋯;\n    (z.f.toBumpCovering z.i) z.x) =\n    have x := ⋯;\n    ↑(z.f.toFun z.i) z.x",
@@ -119,7 +119,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1232.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (E : Type) [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace ℝ E] (z : JBUnityDataOf E),\n  have x := ⋯;\n  Function.support ↑(z.f.toFun z.i) ⊆ z.U (z.f.c z.i)",
@@ -141,7 +141,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1232.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (E : Type) [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace ℝ E] (z : JBUnityDataOf E),\n  have x := ⋯;\n  ↑(z.f.toFun (z.f.ind z.x ⋯)) z.x = 1",

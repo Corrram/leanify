@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapSchemeSiteCharts.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBAffineEtaleChart),\n  Sigma.casesOn x fun S snd =>\n    Sigma.casesOn snd fun R snd =>\n      Subtype.casesOn snd fun f h =>\n        have this := h;\n        ((AlgebraicGeometry.Scheme.AffineEtale.Spec S).obj (AlgebraicGeometry.Scheme.AffineEtale.mk f)).hom = f",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapSchemeSiteCharts.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBSiteRelativeGluing),\n  Sigma.casesOn x fun X snd =>\n    Sigma.casesOn snd fun F snd =>\n      Sigma.casesOn snd fun a snd =>\n        Prod.casesOn snd fun h snd =>\n          Sigma.casesOn snd fun U r =>\n            AlgebraicGeometry.Scheme.Hom.opensRange\n                ((AlgebraicGeometry.Scheme.AffineZariskiSite.relativeGluingData ⋯).functor.map\n                  (CategoryTheory.homOfLE ⋯)) =\n              PrimeSpectrum.basicOpen ((CategoryTheory.ConcreteCategory.hom (a.app (Opposite.op U))) r)",

@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapPresheafInterchangeValues.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFPrInVaQInputOf C),\n  ((CategoryTheory.Limits.PreservesFiniteLimitsOfIsFilteredCostructuredArrowYonedaAux.functorToInterchange S.A S.K).obj\n          S.i).obj\n      S.X =\n    (Opposite.unop (S.K.obj S.i) ⟶ S.X.left)",

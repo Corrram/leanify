@@ -97,7 +97,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapAffineBasisCharts.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBAffineBasisRing),\n  Sigma.casesOn x fun X i => X.affineBasisCover.X i = AlgebraicGeometry.Spec (X.affineBasisCoverRing i)",
@@ -119,7 +119,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapAffineBasisCharts.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBAffineOpenCover),\n  have X := x;\n  (AlgebraicGeometry.Scheme.affineOpenCover X).openCover = AlgebraicGeometry.Scheme.affineCover X",
@@ -141,7 +141,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapAffineBasisCharts.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBAffineLocalizationCover),\n  Sigma.casesOn x fun R x =>\n    let U := AlgebraicGeometry.Scheme.affineBasisCoverOfAffine R;\n    x ∈ Set.range ⇑(U.f (AlgebraicGeometry.Scheme.Cover.idx U x))",

@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapFiberLocalizationQuotients.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBFiberLocalizationQuotient),\n  Sigma.casesOn x fun R snd =>\n    Sigma.casesOn snd fun r snd =>\n      Sigma.casesOn snd fun S snd =>\n        Sigma.casesOn snd fun s snd =>\n          Sigma.casesOn snd fun a snd =>\n            Sigma.casesOn snd fun P snd =>\n              Sigma.casesOn snd fun Q snd =>\n                Sigma.casesOn snd fun b snd =>\n                  Prod.casesOn snd fun fst x =>\n                    PLift.casesOn fst fun t =>\n                      have e := Ideal.Fiber.localizationAlgEquivQuotient P.asIdeal Q.asIdeal;\n                      e.symm (e x) = x",

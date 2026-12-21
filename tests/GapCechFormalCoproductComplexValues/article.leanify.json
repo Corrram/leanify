@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapCechFormalCoproductComplexValues.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFCeFoCoCoVQInputOf C),\n  (CategoryTheory.cechComplexFunctor S.U).obj S.F =\n    (CategoryTheory.Limits.FormalCoproduct.cochainComplexFunctor { I := S.I, obj := S.U }.cech).obj S.F",

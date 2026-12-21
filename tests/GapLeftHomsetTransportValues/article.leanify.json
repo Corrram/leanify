@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapLeftHomsetTransportValues.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFLeHoTrVQInputOf C),\n  (CategoryTheory.Adjunction.equivHomsetLeftOfNatIso S.i) S.u = CategoryTheory.CategoryStruct.comp (S.i.inv.app S.X) S.u",

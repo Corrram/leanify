@@ -97,7 +97,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapMonoOverCoproductImages.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBMonoOverCoproductImage),\n  Sigma.casesOn x fun C snd =>\n    Sigma.casesOn snd fun c snd =>\n      Sigma.casesOn snd fun J snd =>\n        Sigma.casesOn snd fun j snd =>\n          Sigma.casesOn snd fun Y snd =>\n            Sigma.casesOn snd fun F snd =>\n              Prod.casesOn snd fun fst snd =>\n                PLift.casesOn fst fun h =>\n                  PLift.casesOn snd fun k =>\n                    have a := CategoryTheory.MonoOver.strongEpiMonoFactorisationSigmaDesc F;\n                    CategoryTheory.CategoryStruct.comp a.e a.m =\n                      CategoryTheory.Limits.Sigma.desc fun i => (F.obj i).arrow",
@@ -119,7 +119,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapMonoOverCoproductImages.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBMonoOverCoproductLimit),\n  Sigma.casesOn x fun C snd =>\n    Sigma.casesOn snd fun c snd =>\n      Sigma.casesOn snd fun J snd =>\n        Sigma.casesOn snd fun j snd =>\n          Sigma.casesOn snd fun Y snd =>\n            Sigma.casesOn snd fun F snd =>\n              Prod.casesOn snd fun fst snd =>\n                PLift.casesOn fst fun h =>\n                  PLift.casesOn snd fun k =>\n                    (CategoryTheory.MonoOver.isColimitCoconeOfHasStrongEpiMonoFactorisation F).desc\n                        (CategoryTheory.MonoOver.coconeOfHasStrongEpiMonoFactorisation F) =\n                      CategoryTheory.CategoryStruct.id\n                        (CategoryTheory.MonoOver.coconeOfHasStrongEpiMonoFactorisation F).pt",
@@ -141,7 +141,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapMonoOverCoproductImages.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBMonoOverCoproductLift),\n  Sigma.casesOn x fun C snd =>\n    Sigma.casesOn snd fun c snd =>\n      Sigma.casesOn snd fun J snd =>\n        Sigma.casesOn snd fun j snd =>\n          Sigma.casesOn snd fun Y snd =>\n            Sigma.casesOn snd fun F snd =>\n              Prod.casesOn snd fun fst snd =>\n                PLift.casesOn fst fun h =>\n                  Prod.casesOn snd fun fst d =>\n                    PLift.casesOn fst fun k =>\n                      CategoryTheory.CategoryStruct.comp\n                          (CategoryTheory.MonoOver.liftStructOfHasStrongEpiMonoFactorisation F d).l d.pt.arrow =\n                        (CategoryTheory.MonoOver.strongEpiMonoFactorisationSigmaDesc F).m",

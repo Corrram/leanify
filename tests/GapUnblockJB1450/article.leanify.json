@@ -70,7 +70,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1450.Proofs",
    "meaningful": "True",
    "lean": "∀ (z : JBProductUnitsViewOf), ↑(ContinuousMulEquiv.piUnits z.u z.i) = ↑z.u z.i",
    "justification": "GapUnblockJB1450.Proofs.proof0",
@@ -91,7 +91,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1450.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (z : JBProductUnitsViewOf), ContinuousMulEquiv.piUnits.symm (ContinuousMulEquiv.piUnits z.u) = z.u",

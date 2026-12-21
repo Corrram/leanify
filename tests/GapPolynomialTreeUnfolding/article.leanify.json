@@ -123,7 +123,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapPolynomialTreeUnfolding.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBPolyCoalgebra),\n  Sigma.casesOn x fun F snd =>\n    Prod.casesOn snd fun f n => (PFunctor.M.corec f n).dest = F.map (PFunctor.M.corec f) (f n)",
@@ -145,7 +145,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapPolynomialTreeUnfolding.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBPolyBisimulation),\n  Sigma.casesOn x fun F snd =>\n    Sigma.casesOn snd fun r snd =>\n      Subtype.casesOn snd fun val property =>\n        Prod.casesOn (motive := fun x => PFunctor.M.IsBisimulation r ∧ r x.1 x.2 → Prop) val\n          (fun x y property => And.casesOn property fun h e => x = y) property",
@@ -167,7 +167,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapPolynomialTreeUnfolding.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBPolyComposite),\n  Sigma.casesOn x fun P snd => Sigma.casesOn snd fun Q x => PFunctor.comp.mk P Q (PFunctor.comp.get P Q x) = x",
@@ -189,7 +189,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapPolynomialTreeUnfolding.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBMultiPolyComposite),\n  Sigma.casesOn x fun n snd =>\n    Sigma.casesOn snd fun m snd =>\n      Sigma.casesOn snd fun P snd => Sigma.casesOn snd fun Q x => MvPFunctor.comp.mk (MvPFunctor.comp.get x) = x",

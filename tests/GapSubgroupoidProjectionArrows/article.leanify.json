@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapSubgroupoidProjectionArrows.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallGroupoid C] (S : JFSuGrPrAQInputOf C), S.G.hom.map S.f = ↑S.f",

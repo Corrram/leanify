@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapCocontinuousRestrictionComponents.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFCocontReCoVQInputOf C),\n  (S.F.sheafPushforwardCocontinuousCompSheafToPresheafIso S.A S.J S.K).hom.app S.P =\n    CategoryTheory.CategoryStruct.id (S.F.op.ran.obj S.P.obj)",

@@ -97,7 +97,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapVariableOfLocalization.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (R : Type) [inst : CommRing R] (A : Type) [inst_1 : CommRing A] [inst_2 : Algebra R A] (G : GeneratorFamilyData R A)\n  (D : LocalizedGeneratorChoice R A),\n  D.fst = G →\n    ⟨D.fst,\n        ⟨D.snd,\n          (Algebra.Generators.compLocalizationAwayAlgHom (Localization.Away D.snd) D.snd D.fst.snd)\n            (MvPolynomial.X (Sum.inl ()))⟩⟩ =\n      ⟨D.fst, ⟨D.snd, IsLocalization.Away.invSelf ((Ideal.Quotient.mk (D.fst.snd.ker ^ 2)) (D.fst.snd.σ D.snd))⟩⟩",
@@ -119,7 +119,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapVariableOfLocalization.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (R : Type) [inst : CommRing R] (r : R),\n  ⟨r, (Algebra.PreSubmersivePresentation.localizationAway (Localization.Away r) r).jacobian⟩ =\n    ⟨r, (algebraMap R (Localization.Away r)) r⟩",

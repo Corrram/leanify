@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapSheafLongSequenceFunctorValues.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFShLoSeFuVQInputOf C),\n  (CategoryTheory.Sheaf.H.longSequenceFunctor S.n (S.n + 1) ⋯).obj S.A =\n    CategoryTheory.Sheaf.H.longSequence ⋯ S.n (S.n + 1) ⋯",

@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapColimitModuleMorphisms.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (X : Type) [inst : SmallCategory X] (D : ColimitMorphInput X),\n  ⟨D, (PresheafOfModules.ModuleColimit.map D.hR D.hM D.hN D.f) (PresheafOfModules.ModuleColimit.ιM D.m)⟩ =\n    ⟨D, PresheafOfModules.ModuleColimit.ιM ((CategoryTheory.ConcreteCategory.hom (D.f.app D.U)) D.m)⟩",

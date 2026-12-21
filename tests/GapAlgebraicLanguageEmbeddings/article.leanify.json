@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapAlgebraicLanguageEmbeddings.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBAlgebraicLanguageEmbedding),\n  Sigma.casesOn x fun L snd =>\n    Sigma.casesOn snd fun s snd =>\n      Subtype.casesOn snd fun f property =>\n        And.casesOn property fun h j => (FirstOrder.Language.Embedding.ofInjective j).toHom = f",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapAlgebraicLanguageEmbeddings.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBEmptyLanguageHom),\n  Prod.casesOn x fun f g => (Function.emptyHom f).comp (Function.emptyHom g) = Function.emptyHom (f ∘ g)",

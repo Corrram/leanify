@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapFactorSetMembership.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBFactorInclusion),\n  Prod.casesOn x fun s snd =>\n    Subtype.casesOn snd fun p h => Associates.FactorSetMem s p ↔ Associates.BfactorSetMem ⟨p, h⟩ s",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapFactorSetMembership.Proofs",
    "meaningful": "True",
    "lean": "∀ (x : JBFactorTop),\n  have p := x;\n  Associates.FactorSetMem ⊤ p ↔ Irreducible p",
    "justification": "GapFactorSetMembership.Proofs.proof1",

@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1780.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (E : Type) [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E] (z : JBCliffordProductChangeOf E),\n  z.v ((CliffordAlgebra.prodEquiv z.Q z.P).symm ((CliffordAlgebra.prodEquiv z.Q z.P) z.a)) = z.v z.a",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1780.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (E : Type) [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E] (z : JBCliffordProductChangeOf E),\n  (CliffordAlgebra.prodEquiv z.Q z.P) (z.a * z.a) =\n    (CliffordAlgebra.prodEquiv z.Q z.P) z.a * (CliffordAlgebra.prodEquiv z.Q z.P) z.a",

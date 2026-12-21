@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1767.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (z : JBCurriedProductCategoryOf),\n  (SSet.Truncated.HomotopyCategory.BinaryProduct.curriedInverse z.X z.Y).map (CategoryTheory.CategoryStruct.id z.x) =\n    CategoryTheory.CategoryStruct.id ((SSet.Truncated.HomotopyCategory.BinaryProduct.curriedInverse z.X z.Y).obj z.x)",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1767.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (z : JBCurriedProductCategoryOf),\n  ((SSet.Truncated.HomotopyCategory.BinaryProduct.curriedInverse z.X z.Y).obj z.x).map\n      (CategoryTheory.CategoryStruct.id z.y) =\n    CategoryTheory.CategoryStruct.id\n      (((SSet.Truncated.HomotopyCategory.BinaryProduct.curriedInverse z.X z.Y).obj z.x).obj z.y)",

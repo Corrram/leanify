@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1701.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (z : JBSimplexZeroShiftOf),\n  CategoryTheory.CategoryStruct.comp ((SSet.Augmented.StandardSimplex.extraDegeneracy z.X).s z.n)\n      ((SSet.Augmented.stdSimplex.obj z.X).left.δ 0) =\n    CategoryTheory.CategoryStruct.id ((SSet.Augmented.stdSimplex.obj z.X).left.obj (Opposite.op { len := z.n }))",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1701.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (z : JBSimplexZeroShiftOf),\n  (SSet.Augmented.StandardSimplex.extraDegeneracy z.X).homotopy.h z.i =\n    CategoryTheory.SimplicialObject.Augmented.ExtraDegeneracy.homotopy.h\n      (SSet.Augmented.StandardSimplex.extraDegeneracy z.X) z.i",

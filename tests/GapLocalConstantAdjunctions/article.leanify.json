@@ -97,7 +97,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapLocalConstantAdjunctions.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBLocalConstantTriangle),\n  let S := x;\n  CategoryTheory.CategoryStruct.comp\n      (CompHausLike.LocallyConstant.functorToPresheaves.map\n        ((CompHausLike.LocallyConstant.unit (fun x => True) JBLocalModuleSheafProperty._proof_4).app S))\n      ((CompHausLike.LocallyConstant.counit (fun x => True) JBLocalModuleSheafProperty._proof_4).app\n          ((CompHausLike.LocallyConstant.functor (fun x => True) JBLocalModuleSheafProperty._proof_4).obj S)).hom =\n    CategoryTheory.CategoryStruct.id\n      (CompHausLike.LocallyConstant.functorToPresheaves.obj ((CategoryTheory.Functor.id (Type 1)).obj S))",
@@ -119,7 +119,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapLocalConstantAdjunctions.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBLocalConstantPoint),\n  Sigma.casesOn x fun S x =>\n    have e := (CompHausLike.LocallyConstant.unitIso (fun x => True) JBLocalModuleSheafProperty._proof_4).app S;\n    (CategoryTheory.ConcreteCategory.hom e.inv) ((CategoryTheory.ConcreteCategory.hom e.hom) x) = x",
@@ -141,7 +141,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapLocalConstantAdjunctions.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBLocalConstantSheaf),\n  Sigma.casesOn x fun S snd =>\n    Sigma.casesOn snd fun Y f =>\n      have e :=\n        (CompHausLike.LocallyConstant.adjunction (fun x => True) JBLocalModuleSheafProperty._proof_4).homEquiv S Y;\n      e.symm (e f) = f",

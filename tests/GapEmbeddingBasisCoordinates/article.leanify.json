@@ -97,7 +97,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapEmbeddingBasisCoordinates.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBEmbeddingCoordinates0),\n  Sigma.casesOn x fun R snd =>\n    Sigma.casesOn snd fun r snd =>\n      Sigma.casesOn snd fun fst x =>\n        PLift.casesOn fst fun a =>\n          have e := (NumberField.canonicalEmbedding.latticeBasis R).repr;\n          e.symm (e x) = x",
@@ -119,7 +119,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapEmbeddingBasisCoordinates.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBEmbeddingCoordinates1),\n  Sigma.casesOn x fun R snd =>\n    Sigma.casesOn snd fun r snd =>\n      Sigma.casesOn snd fun fst x =>\n        PLift.casesOn fst fun a =>\n          have e := (NumberField.mixedEmbedding.stdBasis R).repr;\n          e.symm (e x) = x",
@@ -141,7 +141,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapEmbeddingBasisCoordinates.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBEmbeddingCoordinates2),\n  Sigma.casesOn x fun R snd =>\n    Sigma.casesOn snd fun r snd =>\n      Sigma.casesOn snd fun fst x =>\n        PLift.casesOn fst fun a =>\n          have e := (NumberField.mixedEmbedding.latticeBasis R).repr;\n          e.symm (e x) = x",

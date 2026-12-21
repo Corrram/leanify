@@ -175,7 +175,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapGeneratedSubstructureJoins.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (G : Type) [inst : Group G] (D : MulSubgroupPair G),\n  (have lifted := (Subgroup.gi G).liftSemilatticeSup;\n    ↑(SemilatticeSup.sup D.1 D.2)) =\n    ↑(Subgroup.closure (↑D.1 ∪ ↑D.2))",
@@ -197,7 +197,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapGeneratedSubstructureJoins.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (G : Type) [inst : AddGroup G] (D : AddSubgroupPair G),\n  (have lifted := (AddSubgroup.gi G).liftSemilatticeSup;\n    ↑(SemilatticeSup.sup D.1 D.2)) =\n    ↑(AddSubgroup.closure (↑D.1 ∪ ↑D.2))",
@@ -219,7 +219,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapGeneratedSubstructureJoins.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (G : Type) [inst : Monoid G] (D : MulSubmonoidPair G),\n  (have lifted := (Submonoid.gi G).liftSemilatticeSup;\n    ↑(SemilatticeSup.sup D.1 D.2)) =\n    ↑(Submonoid.closure (↑D.1 ∪ ↑D.2))",
@@ -241,7 +241,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapGeneratedSubstructureJoins.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (G : Type) [inst : AddMonoid G] (D : AddSubmonoidPair G),\n  (have lifted := (AddSubmonoid.gi G).liftSemilatticeSup;\n    ↑(SemilatticeSup.sup D.1 D.2)) =\n    ↑(AddSubmonoid.closure (↑D.1 ∪ ↑D.2))",
@@ -263,7 +263,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapGeneratedSubstructureJoins.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (G : Type) [inst : Semigroup G] (D : MulSubsemigroupPair G),\n  (have lifted := (Subsemigroup.gi G).liftSemilatticeSup;\n    ↑(SemilatticeSup.sup D.1 D.2)) =\n    ↑(Subsemigroup.closure (↑D.1 ∪ ↑D.2))",
@@ -285,7 +285,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapGeneratedSubstructureJoins.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (G : Type) [inst : AddSemigroup G] (D : AddSubsemigroupPair G),\n  (have lifted := (AddSubsemigroup.gi G).liftSemilatticeSup;\n    ↑(SemilatticeSup.sup D.1 D.2)) =\n    ↑(AddSubsemigroup.closure (↑D.1 ∪ ↑D.2))",

@@ -149,7 +149,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapMonColimitFactorizations.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (X : Type) [inst : SmallCategory X] (D : MonDiagramCoconeTerm X),\n  ⟨D.fst,\n      ⟨D.snd.1,\n        MonCat.Colimits.descFun D.fst D.snd.1\n          (have this := Quot.mk (⇑(MonCat.Colimits.colimitSetoid D.fst)) D.snd.2;\n          this)⟩⟩ =\n    ⟨D.fst, ⟨D.snd.1, MonCat.Colimits.descFunLift D.fst D.snd.1 D.snd.2⟩⟩",
@@ -171,7 +171,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapMonColimitFactorizations.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (X : Type) [inst : SmallCategory X] (D : MonDiagramCoconeTerm X),\n  ⟨D.fst,\n      ⟨D.snd.1,\n        (CategoryTheory.ConcreteCategory.hom (MonCat.Colimits.descMorphism D.fst D.snd.1))\n          (have this := Quot.mk (⇑(MonCat.Colimits.colimitSetoid D.fst)) D.snd.2;\n          this)⟩⟩ =\n    ⟨D.fst, ⟨D.snd.1, MonCat.Colimits.descFunLift D.fst D.snd.1 D.snd.2⟩⟩",
@@ -193,7 +193,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapMonColimitFactorizations.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (X : Type) [inst : SmallCategory X] (D : MonDiagramCoconeTerm X),\n  ⟨D.fst,\n      ⟨D.snd.1,\n        (CategoryTheory.ConcreteCategory.hom ((MonCat.Colimits.colimitIsColimit D.fst).desc D.snd.1))\n          (have this := Quot.mk (⇑(MonCat.Colimits.colimitSetoid D.fst)) D.snd.2;\n          this)⟩⟩ =\n    ⟨D.fst, ⟨D.snd.1, MonCat.Colimits.descFunLift D.fst D.snd.1 D.snd.2⟩⟩",
@@ -215,7 +215,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapMonColimitFactorizations.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (X : Type) [inst : SmallCategory X] (D : MonDiagramSection X),\n  ⟨D.fst, (CategoryTheory.ConcreteCategory.hom (MonCat.Colimits.coconeMorphism D.fst D.snd.fst)) D.snd.snd⟩ =\n    ⟨D.fst, MonCat.Colimits.coconeFun D.fst D.snd.fst D.snd.snd⟩",
@@ -237,7 +237,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapMonColimitFactorizations.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (X : Type) [inst : SmallCategory X] (D : MonDiagramSection X),\n  ⟨D.fst, (CategoryTheory.ConcreteCategory.hom ((MonCat.Colimits.colimitCocone D.fst).ι.app D.snd.fst)) D.snd.snd⟩ =\n    ⟨D.fst, MonCat.Colimits.coconeFun D.fst D.snd.fst D.snd.snd⟩",

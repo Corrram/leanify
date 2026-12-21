@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB726.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (X : Type) [inst : MeasurableSpace X] (z : JBSubgaussianKernelOf X),\n  ∀ᵐ (x : X) ∂z.μ, ∀ (t : ℝ), MeasureTheory.Integrable (fun y => Real.exp (t * z.f y)) (z.κ x)",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB726.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (X : Type) [inst : MeasurableSpace X] (z : JBSubgaussianKernelOf X),\n  ProbabilityTheory.mgf z.f (z.μ.bind ⇑z.κ) 0 = (z.μ.bind ⇑z.κ).real Set.univ",

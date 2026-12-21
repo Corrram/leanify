@@ -97,7 +97,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1081.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (z : JBSheafChangeOf),\n  have i := (TopCat.Sheaf.pullbackIso Type z.e.hom).app z.Y.sheaf;\n  CategoryTheory.CategoryStruct.comp i.hom i.inv =\n    CategoryTheory.CategoryStruct.id ((TopCat.Sheaf.pullback Type z.e.hom).obj z.Y.sheaf)",
@@ -119,7 +119,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1081.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (z : JBSheafChangeOf),\n  have h := ⋯;\n  have i := (Topology.IsOpenEmbedding.sheafPullbackIso Type h).app z.Y.sheaf;\n  CategoryTheory.CategoryStruct.comp i.inv i.hom =\n    CategoryTheory.CategoryStruct.id ((Topology.IsOpenEmbedding.sheafPullback Type h).obj z.Y.sheaf)",
@@ -140,7 +140,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1081.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (z : JBSheafChangeOf),\n  let f := TopCat.Sheaf.pullback Type z.e.hom;\n  have a := TopCat.Sheaf.pullbackPushforwardAdjunction Type z.e.hom;\n  CategoryTheory.CategoryStruct.comp (f.map (a.unit.app z.Y.sheaf)) (a.counit.app (f.obj z.Y.sheaf)) =\n    CategoryTheory.CategoryStruct.id\n      (f.obj ((CategoryTheory.Functor.id (TopCat.Sheaf Type ↑z.Y.toPresheafedSpace)).obj z.Y.sheaf))",

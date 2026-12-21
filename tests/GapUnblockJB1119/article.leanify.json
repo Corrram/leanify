@@ -123,7 +123,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1119.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (X : Type) [inst : TopologicalSpace X] [inst_1 : T2Space X] (z : JBUnitizedPointOf X),\n  (ZeroAtInftyContinuousMap.unitizationLinearEquiv X ℂ ℂ) (z.c • z.f) =\n    z.c • (ZeroAtInftyContinuousMap.unitizationEquiv X ℂ) z.f",
@@ -145,7 +145,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1119.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (X : Type) [inst : TopologicalSpace X] [inst_1 : T2Space X] (z : JBUnitizedPointOf X),\n  (ZeroAtInftyContinuousMap.unitizationRingEquiv X ℂ) (z.f * z.g) =\n    (ZeroAtInftyContinuousMap.unitizationEquiv X ℂ) z.f * (ZeroAtInftyContinuousMap.unitizationEquiv X ℂ) z.g",
@@ -167,7 +167,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1119.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (X : Type) [inst : TopologicalSpace X] [inst_1 : T2Space X] (z : JBUnitizedPointOf X),\n  (ZeroAtInftyContinuousMap.unitizationAlgEquiv X ℂ ℂ)\n      ((algebraMap ℂ (Unitization ℂ (ZeroAtInftyContinuousMap X ℂ))) z.c) =\n    (algebraMap ℂ C(OnePoint X, ℂ)) z.c",
@@ -189,7 +189,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1119.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (X : Type) [inst : TopologicalSpace X] [inst_1 : T2Space X] (z : JBUnitizedPointOf X),\n  (ZeroAtInftyContinuousMap.unitizationStarAlgEquiv X ℂ ℂ) (Leanify.Types.star z.f) =\n    Leanify.Types.star ((ZeroAtInftyContinuousMap.unitizationEquiv X ℂ) z.f)",

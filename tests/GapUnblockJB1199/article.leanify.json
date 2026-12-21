@@ -97,7 +97,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1199.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (X : Type) [inst : MeasurableSpace X] (z : JBBorelCantorCodingOf X),\n  have x := ⋯;\n  Measurable ⇑(PolishSpace.measurableEquivNatBoolOfNotCountable ⋯).symm",
@@ -119,7 +119,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1199.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (X : Type) [inst : MeasurableSpace X] (z : JBBorelCantorCodingOf X),\n  have x := ⋯;\n  Measurable (MeasurableSpace.mapNatBool X)",
@@ -141,7 +141,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1199.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (X : Type) [inst : MeasurableSpace X] (z : JBBorelCantorCodingOf X),\n  have x := ⋯;\n  MeasurableSpace.mapNatBool X z.x = MeasurableSpace.mapNatBool X z.y ↔ z.x = z.y",

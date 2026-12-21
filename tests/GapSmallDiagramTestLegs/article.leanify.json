@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapSmallDiagramTestLegs.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (A : JFSetDgLegQLiftInputOf C),\n  let t := CategoryTheory.Limits.Types.Small.limitCone A.fst;\n  have p := CategoryTheory.Limits.Types.Small.limitConeIsLimit A.fst;\n  CategoryTheory.CategoryStruct.comp (p.lift A.snd.1) (t.π.app A.snd.2) = A.snd.1.π.app A.snd.2",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapSmallDiagramTestLegs.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (A : JFSetDgLegQDescInputOf C),\n  let t := CategoryTheory.Limits.Types.colimitCocone A.fst;\n  have p := CategoryTheory.Limits.Types.colimitCoconeIsColimit A.fst;\n  CategoryTheory.CategoryStruct.comp (t.ι.app A.snd.2) (p.desc A.snd.1) = A.snd.1.ι.app A.snd.2",

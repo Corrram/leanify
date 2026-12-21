@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapExteriorPowerFunctorValues.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (R : Type) [inst : CommRing R] (D : CategoricalWedgeInput R),\n  (have f := D.snd.snd.snd.1;\n    have y := D.snd.snd.snd.2;\n    ⟨D,\n      (CategoryTheory.ConcreteCategory.hom ((ModuleCat.exteriorPower.functor R D.snd.snd.fst).map f))\n        (ModuleCat.exteriorPower.mk y)⟩) =\n    have f := D.snd.snd.snd.1;\n    have y := D.snd.snd.snd.2;\n    ⟨D,\n      (CategoryTheory.ConcreteCategory.hom (ModuleCat.exteriorPower.map f D.snd.snd.fst))\n        (ModuleCat.exteriorPower.mk y)⟩",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapExteriorPowerFunctorValues.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (R : Type) [inst : CommRing R] (D : CategoricalWedgeInput R),\n  (have f := D.snd.snd.snd.1;\n    have y := D.snd.snd.snd.2;\n    ⟨D,\n      (CategoryTheory.ConcreteCategory.hom (ModuleCat.exteriorPower.map f D.snd.snd.fst))\n        (ModuleCat.exteriorPower.mk y)⟩) =\n    have f := D.snd.snd.snd.1;\n    have y := D.snd.snd.snd.2;\n    ⟨D, ModuleCat.exteriorPower.mk (⇑(CategoryTheory.ConcreteCategory.hom f) ∘ y)⟩",

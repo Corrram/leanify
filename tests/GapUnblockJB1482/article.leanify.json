@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1482.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (E : Type) [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E] (z : JBAffineImagePointOf E),\n  (have x := ⋯;\n    ↑((z.e.affineSubspaceMap z.S) z.x)) =\n    have x := ⋯;\n    z.e (z.S.subtypeA z.x)",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1482.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (E : Type) [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E] (z : JBAffineImagePointOf E),\n  have x := ⋯;\n  z.S.subtypeA z.x = ↑z.x",

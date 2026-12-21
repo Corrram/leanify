@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapShrunkYonedaElementCocones.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFShYoElCoQInputOf C),\n  (CategoryTheory.ConcreteCategory.hom\n        ((CategoryTheory.Functor.Elements.coconeπOpCompShrinkYonedaObj S.F S.X).ι.app (Opposite.op S.x)))\n      (CategoryTheory.shrinkYonedaObjObjEquiv.symm S.f) =\n    (CategoryTheory.ConcreteCategory.hom (S.F.map S.f)) S.x.val",

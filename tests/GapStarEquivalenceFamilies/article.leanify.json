@@ -44,7 +44,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapStarEquivalenceFamilies.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (D : StarEquivFamilyInput), ⟨D, (StarRingEquiv.ofClass D.f) D.x⟩ = ⟨D, (StarMulEquiv.ofClass D.f) D.x⟩",

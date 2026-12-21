@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapComonadLimitLiftValues.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFComonadLimitLfQInputOf C),\n  let r := CategoryTheory.Comonad.ForgetCreatesLimits'.liftedCone S.s S.t;\n  r.pt = CategoryTheory.Comonad.ForgetCreatesLimits'.conePoint S.s S.t ∧ (r.π.app S.i).f = S.s.π.app S.i",

@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapNullHomotopicComponents.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBNullCochainComponent),\n  Sigma.casesOn x fun C snd =>\n    Sigma.casesOn snd fun c snd =>\n      Sigma.casesOn snd fun a snd =>\n        Sigma.casesOn snd fun K snd =>\n          Sigma.casesOn snd fun L snd =>\n            Sigma.casesOn snd fun t snd =>\n              Prod.casesOn snd fun fst n =>\n                PLift.casesOn fst fun w =>\n                  have h := Homotopy.nullHomotopy t w;\n                  (Homotopy.nullHomotopicMap t).f n = (dNext n) h.hom + (prevD n) h.hom + HomologicalComplex.Hom.f 0 n",

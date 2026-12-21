@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapPulledCoverBaseValues.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFPlCoBsQInputOf C),\n  S.i.base.f = CategoryTheory.CategoryStruct.comp S.i.f S.f",

@@ -97,7 +97,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapGraphWalkLengths.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBWalkReverseJoin),\n  Sigma.casesOn x fun V snd =>\n    Sigma.casesOn snd fun G snd =>\n      Sigma.casesOn snd fun i snd =>\n        Sigma.casesOn snd fun j snd =>\n          Sigma.casesOn snd fun k snd => Prod.casesOn snd fun p q => (p.reverseAux q).length = p.length + q.length",
@@ -119,7 +119,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapGraphWalkLengths.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBWalkExplicitCons),\n  Sigma.casesOn x fun V snd =>\n    Sigma.casesOn snd fun G snd =>\n      Sigma.casesOn snd fun i snd =>\n        Sigma.casesOn snd fun j snd =>\n          Sigma.casesOn snd fun k snd =>\n            Prod.casesOn snd fun h p => (SimpleGraph.Walk.cons' i j k ⋯ p).length = p.length + 1",
@@ -141,7 +141,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapGraphWalkLengths.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBWalkExplicitNil), Sigma.casesOn x fun V snd => Prod.casesOn snd fun G i => (SimpleGraph.Walk.nil' i).length = 0",

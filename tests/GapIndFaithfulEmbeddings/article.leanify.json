@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapIndFaithfulEmbeddings.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBIndFullinclusion),\n  Sigma.casesOn x fun C snd =>\n    Sigma.casesOn snd fun c snd =>\n      Sigma.casesOn snd fun X snd =>\n        Sigma.casesOn snd fun Y f =>\n          CategoryTheory.Ind.inclusion.fullyFaithful.preimage ((CategoryTheory.Ind.inclusion C).map f) = f",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapIndFaithfulEmbeddings.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBIndFullyoneda),\n  Sigma.casesOn x fun C snd =>\n    Sigma.casesOn snd fun c snd =>\n      Sigma.casesOn snd fun X snd =>\n        Sigma.casesOn snd fun Y f =>\n          CategoryTheory.Ind.yoneda.fullyFaithful.preimage (CategoryTheory.Ind.yoneda.map f) = f",

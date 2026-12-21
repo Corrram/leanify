@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapSubmonoidImageValues.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFSmImVlQInputOf C),\n  (CategoryTheory.SubmonoidFunctor.image S.p S.T).obj S.i = Submonoid.map (MonCat.Hom.hom (S.p.app S.i)) (S.T.obj S.i)",

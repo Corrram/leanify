@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapPresburgerSums.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBPresburgerSum),\n  Prod.casesOn x fun s snd =>\n    Prod.casesOn snd fun f v =>\n      FirstOrder.Language.Term.realize v (FirstOrder.Language.presburger.sum s f) =\n        ∑ i ∈ s, FirstOrder.Language.Term.realize v (f i)",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapPresburgerSums.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBLanguageUnionRange),\n  Sigma.casesOn x fun L snd =>\n    Sigma.casesOn snd fun s S =>\n      (FirstOrder.Language.DirectLimit.lift L ℕ (fun i => ↥(S i))\n              (fun x x_1 h => FirstOrder.Language.Substructure.inclusion ⋯) (fun x => (S x).subtype) ⋯).toHom.range =\n        ⨆ i, S i",

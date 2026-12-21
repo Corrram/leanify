@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapWeightedLiftComponents.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFWtLiCpQInputOf C),\n  CategoryTheory.CategoryStruct.comp (S.H.lift S.p ⋯) (S.t.π S.x) = S.p S.x",

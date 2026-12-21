@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapCongruenceNormalSubgroups.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (G : Type) [inst : Group G] (c : ChosenMultiplicativeCongruence G), QuotientGroup.con ↑⟨Con.subgroup c, ⋯⟩ = c",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapCongruenceNormalSubgroups.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (G : Type) [inst : AddGroup G] (c : ChosenAdditiveCongruence G), QuotientAddGroup.con ↑⟨AddCon.addSubgroup c, ⋯⟩ = c",

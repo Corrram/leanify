@@ -58,7 +58,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapHomotopyCoboundaries.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] [inst_1 : CategoryTheory.Preadditive C] (x : HomotopicCochainPair C),\n  ⟨x.fst,\n      ⟨x.snd.fst,\n        (CategoryTheory.ConcreteCategory.hom ((x.fst.HomComplex x.snd.fst).d (-1) 0))\n          (CochainComplex.HomComplex.Cochain.ofHomotopy x.snd.snd.snd.snd)⟩⟩ =\n    ⟨x.fst,\n      ⟨x.snd.fst,\n        CochainComplex.HomComplex.Cochain.ofHoms x.snd.snd.fst.f -\n          CochainComplex.HomComplex.Cochain.ofHoms x.snd.snd.snd.fst.f⟩⟩",

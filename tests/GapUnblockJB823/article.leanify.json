@@ -201,7 +201,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB823.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (z : JBOpenImageOf),\n  CategoryTheory.CategoryStruct.comp ((TopologicalSpace.Opens.mapId z.X).hom.app (z.U z.i))\n      ((TopologicalSpace.Opens.mapId z.X).inv.app (z.U z.i)) =\n    CategoryTheory.CategoryStruct.id ((TopologicalSpace.Opens.map (CategoryTheory.CategoryStruct.id z.X)).obj (z.U z.i))",
@@ -223,7 +223,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB823.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (z : JBOpenImageOf),\n  CategoryTheory.CategoryStruct.comp ((TopologicalSpace.Opens.mapComp z.f z.g).hom.app z.W)\n      ((TopologicalSpace.Opens.mapComp z.f z.g).inv.app z.W) =\n    CategoryTheory.CategoryStruct.id ((TopologicalSpace.Opens.map (CategoryTheory.CategoryStruct.comp z.f z.g)).obj z.W)",
@@ -245,7 +245,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB823.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (z : JBOpenImageOf),\n  have e :=\n    TopologicalSpace.Opens.mapIso (CategoryTheory.CategoryStruct.comp z.f (CategoryTheory.CategoryStruct.id z.Y)) z.f ⋯;\n  CategoryTheory.CategoryStruct.comp (e.hom.app z.V) (e.inv.app z.V) =\n    CategoryTheory.CategoryStruct.id\n      ((TopologicalSpace.Opens.map (CategoryTheory.CategoryStruct.comp z.f (CategoryTheory.CategoryStruct.id z.Y))).obj\n        z.V)",
@@ -266,7 +266,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB823.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (z : JBOpenImageOf), ⋯.functor.map (TopologicalSpace.Opens.leSupr z.U z.i) = IsOpenMap.functorMap ⋯ ⋯ ⋯",
@@ -287,7 +287,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB823.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (z : JBOpenImageOf), (TopologicalSpace.Opens.map z.f).obj (⋯.functorObj (z.U z.i)) = z.U z.i",
@@ -308,7 +308,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB823.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (z : JBOpenImageOf),\n  (⋯.adjunction.homEquiv (z.U z.i) (⋯.functor.obj (iSup z.U))).symm\n      ((⋯.adjunction.homEquiv (z.U z.i) (⋯.functor.obj (iSup z.U)))\n        (⋯.functor.map (TopologicalSpace.Opens.leSupr z.U z.i))) =\n    ⋯.functor.map (TopologicalSpace.Opens.leSupr z.U z.i)",
@@ -329,7 +329,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB823.Proofs",
    "meaningful": "True",
    "lean": "∀ (z : JBOpenImageOf), ⋯.adjunction.counit.app (z.U z.i) = CategoryTheory.homOfLE ⋯",
    "justification": "GapUnblockJB823.Proofs.proof6",

@@ -44,7 +44,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapTransportedModuleGenerators.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (D : TransportedGeneratorInput), ⟨D, D.P.ofLinearEquiv D.e⟩ = ⟨D, Module.Presentation.ofIsPresentation ⋯⟩",

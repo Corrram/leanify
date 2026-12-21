@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapConcreteModuleKernelLifts.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBConcreteModuleLift0),\n  Sigma.casesOn x fun R snd =>\n    Sigma.casesOn snd fun r snd =>\n      Sigma.casesOn snd fun M snd =>\n        Sigma.casesOn snd fun N snd =>\n          Sigma.casesOn snd fun f s =>\n            CategoryTheory.CategoryStruct.comp ((ModuleCat.kernelIsLimit f).lift s)\n                (CategoryTheory.Limits.Fork.ι (ModuleCat.kernelCone f)) =\n              CategoryTheory.Limits.Fork.ι s",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapConcreteModuleKernelLifts.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBConcreteModuleLift1),\n  Sigma.casesOn x fun R snd =>\n    Sigma.casesOn snd fun r snd =>\n      Sigma.casesOn snd fun M snd =>\n        Sigma.casesOn snd fun N snd =>\n          Sigma.casesOn snd fun f s =>\n            CategoryTheory.CategoryStruct.comp (CategoryTheory.Limits.Cofork.π (ModuleCat.cokernelCocone f))\n                ((ModuleCat.cokernelIsColimit f).desc s) =\n              CategoryTheory.Limits.Cofork.π s",

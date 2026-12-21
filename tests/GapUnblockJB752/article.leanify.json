@@ -97,7 +97,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB752.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (E : Type) [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E] (p : JBSecondVariationOf E),\n  (tensorIteratedFDerivTwo ℝ p.f p.x) (p.a ⊗ₜ[ℝ] p.b) = (iteratedFDeriv ℝ 2 p.f p.x) ![p.a, p.b]",
@@ -119,7 +119,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB752.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (E : Type) [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E] (p : JBSecondVariationOf E),\n  (tensorIteratedFDerivWithinTwo ℝ p.f p.s p.x) (p.a ⊗ₜ[ℝ] p.b) = (iteratedFDerivWithin ℝ 2 p.f p.s p.x) ![p.a, p.b]",
@@ -141,7 +141,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB752.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (E : Type) [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E] (p : JBSecondVariationOf E),\n  ContDiffPointwiseHolderAt 1 1 p.f p.x",

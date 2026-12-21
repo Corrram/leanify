@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapCombinedPullbackProjections.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFCoPbProjQInputOf C),\n  let c := CategoryTheory.Limits.PullbackCone.combine S.f S.g S.t S.h;\n  c.fst.app S.i = (S.t S.i).fst ∧ c.snd.app S.i = (S.t S.i).snd",

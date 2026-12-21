@@ -123,7 +123,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1077.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (z : JBInnerHornEdgesOf),\n  ↑(SSet.horn.primitiveTriangle z.i ⋯ ⋯ ↑z.k ⋯) 0 = ↑(SSet.horn.primitiveEdge ⋯ ⋯ z.k.castSucc) 0",
@@ -145,7 +145,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1077.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (z : JBInnerHornEdgesOf),\n  ↑(SSet.horn.primitiveTriangle z.i ⋯ ⋯ ↑z.k ⋯) 1 = ↑(SSet.horn.primitiveEdge ⋯ ⋯ z.k.castSucc) 1",
@@ -167,7 +167,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1077.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (z : JBInnerHornEdgesOf), ↑(SSet.horn.const (z.n + 1) z.i z.j (Opposite.op { len := 2 })) 2 = z.j",
@@ -189,7 +189,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1077.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (z : JBInnerHornEdgesOf),\n  CategoryTheory.CategoryStruct.comp (SSet.horn.faceι z.i z.j ⋯) (SSet.horn (z.n + 3) z.i).ι =\n    (SSet.stdSimplex.face {z.j}ᶜ).ι",

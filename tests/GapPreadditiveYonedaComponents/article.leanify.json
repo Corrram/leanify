@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapPreadditiveYonedaComponents.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBAdditiveYonedaComponent),\n  Sigma.casesOn x fun C snd =>\n    Sigma.casesOn snd fun c snd =>\n      Sigma.casesOn snd fun a snd =>\n        Sigma.casesOn snd fun F snd =>\n          Sigma.casesOn snd fun X snd =>\n            Sigma.casesOn snd fun Y snd =>\n              Prod.casesOn snd fun fst f =>\n                PLift.casesOn fst fun h =>\n                  (CategoryTheory.ConcreteCategory.hom ((CategoryTheory.preadditiveYonedaMap F Y).app (Opposite.op X)))\n                      f =\n                    F.map f",

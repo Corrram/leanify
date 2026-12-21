@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapGradingCofanComparisons.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFGrCoCompQInputOf C),\n  CategoryTheory.CategoryStruct.comp (CategoryTheory.Limits.Cofan.inj S.c ⟨S.i, ⋯⟩)\n      (CategoryTheory.GradedObject.CofanMapObjFun.iso S.t).hom =\n    S.X.ιMapObj S.p S.i S.j ⋯",

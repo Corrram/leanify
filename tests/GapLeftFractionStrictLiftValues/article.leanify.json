@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapLeftFractionStrictLiftValues.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFLeFrStLiVlQInputOf C),\n  have i := CategoryTheory.MorphismProperty.LeftFraction.Localization.strictUniversalPropertyFixedTarget S.W S.D;\n  (CategoryTheory.MorphismProperty.LeftFraction.Localization.Q S.W).comp (i.lift S.F ⋯) = S.F",

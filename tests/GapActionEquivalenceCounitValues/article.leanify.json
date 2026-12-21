@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapActionEquivalenceCounitValues.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFAcEqCoVlQInputOf C),\n  (Action.FunctorCategoryEquivalence.counitIso.hom.app S.F).app S.X = CategoryTheory.CategoryStruct.id (S.F.obj S.X)",

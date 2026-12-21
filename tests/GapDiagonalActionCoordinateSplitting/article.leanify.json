@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapDiagonalActionCoordinateSplitting.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) (S : JFDiagAcSplQInputOf C),\n  (CategoryTheory.ConcreteCategory.hom (Action.diagonalSuccIsoTensorDiagonal C S.n).hom.hom) S.f =\n    (S.f 0, fun i => S.f i.succ)",

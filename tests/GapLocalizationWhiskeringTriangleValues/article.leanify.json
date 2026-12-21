@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapLocalizationWhiskeringTriangleValues.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFLocWhTrVaVQInputOf C),\n  let E := CategoryTheory.Localization.Construction.whiskeringLeftEquivalence S.W S.D;\n  CategoryTheory.CategoryStruct.comp\n      (E.functor.map ((CategoryTheory.Localization.Construction.WhiskeringLeftEquivalence.unitIso S.W S.D).hom.app S.F))\n      ((CategoryTheory.Localization.Construction.WhiskeringLeftEquivalence.counitIso S.W S.D).hom.app\n        (E.functor.obj S.F)) =\n    CategoryTheory.CategoryStruct.id\n      (E.functor.obj ((CategoryTheory.Functor.id (CategoryTheory.Functor S.W.Localization S.D)).obj S.F))",

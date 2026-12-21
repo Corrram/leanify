@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapKernelPairCoequalizers.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBKernelPairCoequalizer),\n  Sigma.casesOn x fun C snd =>\n    Sigma.casesOn snd fun c snd =>\n      Sigma.casesOn snd fun R snd =>\n        Sigma.casesOn snd fun X snd =>\n          Sigma.casesOn snd fun Y snd =>\n            Sigma.casesOn snd fun f snd =>\n              Sigma.casesOn snd fun a snd =>\n                Sigma.casesOn snd fun d snd =>\n                  Prod.casesOn snd fun fst h =>\n                    PLift.casesOn fst fun k =>\n                      (k.toCoequalizer h).desc (CategoryTheory.Limits.Cofork.ofπ f ⋯) =\n                        CategoryTheory.CategoryStruct.id (CategoryTheory.Limits.Cofork.ofπ f ⋯).pt",

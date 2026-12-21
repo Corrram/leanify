@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapFreeYonedaRelations.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (X : Type) [inst : SmallCategory X] (D : YonedaResolutionInput X),\n  ⟨D, CategoryTheory.CategoryStruct.comp D.M.toFreeYonedaCoproduct D.M.fromFreeYonedaCoproduct⟩ = ⟨D, 0⟩",

@@ -44,7 +44,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapNonunitalStarCarriers.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (D : NonunitalStarCarrierInput), ⟨D, (D.U.copy D.S ⋯).toNonUnitalSubring⟩ = ⟨D, D.U.toNonUnitalSubring⟩",

@@ -253,7 +253,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapSeriesAutomorphismReindexing.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (M : Type) [inst : Monoid M] (R : Type) [inst_1 : CommRing R] (D : MulSeriesByAuto M R),\n  (MonoidAlgebra.mapDomainLinearEquiv R R D.1.toEquiv) D.2 = (MonoidAlgebra.mapDomainAddEquiv R D.1.toEquiv) D.2",
@@ -275,7 +275,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapSeriesAutomorphismReindexing.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (M : Type) [inst : Monoid M] (R : Type) [inst_1 : CommRing R] (D : MulSeriesByAuto M R),\n  (MonoidAlgebra.mapDomainRingEquiv R D.1) D.2 = (MonoidAlgebra.mapDomainAddEquiv R D.1.toEquiv) D.2",
@@ -297,7 +297,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapSeriesAutomorphismReindexing.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (M : Type) [inst : Monoid M] (R : Type) [inst_1 : CommRing R] (D : MulSeriesByAuto M R),\n  (MonoidAlgebra.domCongr R R D.1) D.2 = (MonoidAlgebra.mapDomainAddEquiv R D.1.toEquiv) D.2",
@@ -319,7 +319,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapSeriesAutomorphismReindexing.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (M : Type) [inst : AddMonoid M] (R : Type) [inst_1 : CommRing R] (D : AddSeriesByAuto M R),\n  (AddMonoidAlgebra.mapDomainLinearEquiv R R D.1.toEquiv) D.2 = (AddMonoidAlgebra.mapDomainAddEquiv R D.1.toEquiv) D.2",
@@ -341,7 +341,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapSeriesAutomorphismReindexing.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (M : Type) [inst : AddMonoid M] (R : Type) [inst_1 : CommRing R] (D : AddSeriesByAuto M R),\n  (AddMonoidAlgebra.mapDomainRingEquiv R D.1) D.2 = (AddMonoidAlgebra.mapDomainAddEquiv R D.1.toEquiv) D.2",
@@ -363,7 +363,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapSeriesAutomorphismReindexing.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (M : Type) [inst : AddMonoid M] (R : Type) [inst_1 : CommRing R] (D : AddSeriesByAuto M R),\n  (AddMonoidAlgebra.domCongr R R D.1) D.2 = (AddMonoidAlgebra.mapDomainAddEquiv R D.1.toEquiv) D.2",

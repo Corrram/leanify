@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapFiltrationUnderlyingStageValues.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFFiUnStVaQInputOf C),\n  S.X.filtrationDiagram.obj S.i = (S.X.filtration.toMonoOver.obj S.i).obj.left",

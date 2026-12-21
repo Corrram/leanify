@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapShortChainSquares.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFShChSqQInputOf C),\n  (CategoryTheory.ComposableArrows.homMk₁ S.l S.r ⋯).app 0 = S.l",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapShortChainSquares.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFShChSqQInputOf C),\n  (CategoryTheory.ComposableArrows.homMk₁ S.l S.r ⋯).app 1 = S.r",

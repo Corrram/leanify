@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapPrehypercoverDegreeZeroValues.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFPreHyDeZeVQInputOf C),\n  CategoryTheory.PreOneHypercover.oneToZero.map S.f = S.f.toHom",

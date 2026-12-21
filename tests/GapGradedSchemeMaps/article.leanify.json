@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapGradedSchemeMaps.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBProjBaseComparison),\n  Sigma.casesOn x fun R snd =>\n    Sigma.casesOn snd fun A snd =>\n      Sigma.casesOn snd fun g snd =>\n        Sigma.casesOn snd fun S snd =>\n          Sigma.casesOn snd fun B snd =>\n            Sigma.casesOn snd fun k snd =>\n              Sigma.casesOn snd fun f snd =>\n                Prod.casesOn snd fun h x =>\n                  have m := AlgebraicGeometry.Proj.sheafedSpaceMap f ⋯;\n                  (CategoryTheory.ConcreteCategory.hom m.hom.base) x =\n                    (AlgebraicGeometry.ProjectiveSpectrum.comap f ⋯) x",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapGradedSchemeMaps.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBProjInducedCover),\n  Sigma.casesOn x fun R snd =>\n    Sigma.casesOn snd fun A snd =>\n      Sigma.casesOn snd fun g snd =>\n        Sigma.casesOn snd fun S snd =>\n          Sigma.casesOn snd fun B snd =>\n            Sigma.casesOn snd fun k snd =>\n              Sigma.casesOn snd fun f snd =>\n                Prod.casesOn snd fun h x =>\n                  have U := AlgebraicGeometry.Proj.mapAffineOpenCover f ⋯;\n                  x ∈ Set.range ⇑(U.f (U.idx x))",

@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapRightExtensionConstructedCounits.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallBicategory C] (S : JFRiExCoCuVaQInputOf C),\n  (CategoryTheory.Bicategory.RightExtension.mk S.h S.u).counit = S.u",

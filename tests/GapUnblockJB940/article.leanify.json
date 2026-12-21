@@ -123,7 +123,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB940.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (X : Type) [inst : TopologicalSpace X] (z : JBLoopElementDataOf X),\n  z.w (FundamentalGroupoid.toTop ((FundamentalGroupoid.equiv X).symm z.x)) = z.w z.x",
@@ -145,7 +145,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB940.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (X : Type) [inst : TopologicalSpace X] (z : JBLoopElementDataOf X), FundamentalGroup.fromPath z.a.toPath = z.a",
@@ -167,7 +167,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB940.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (X : Type) [inst : TopologicalSpace X] (z : JBLoopElementDataOf X), FundamentalGroup.fromArrow z.a.toArrow = z.a",
@@ -189,7 +189,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB940.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (X : Type) [inst : TopologicalSpace X] (z : JBLoopElementDataOf X),\n  FundamentalGroupoid.toPath (FundamentalGroupoid.fromPath (Path.Homotopic.Quotient.mk z.p)) =\n    Path.Homotopic.Quotient.mk z.p",

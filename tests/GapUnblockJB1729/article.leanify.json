@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1729.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (z : JBCechFinitePowerOf),\n  CategoryTheory.CategoryStruct.comp (CategoryTheory.CechNerveTerminalFrom.iso z.X).hom\n      (CategoryTheory.CechNerveTerminalFrom.iso z.X).inv =\n    CategoryTheory.CategoryStruct.id (CategoryTheory.Arrow.mk (CategoryTheory.Limits.terminal.from z.X)).cechNerve",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1729.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (z : JBCechFinitePowerOf),\n  CategoryTheory.CategoryStruct.comp (CategoryTheory.CechNerveTerminalFrom.iso z.X).inv\n      (CategoryTheory.CechNerveTerminalFrom.iso z.X).hom =\n    CategoryTheory.CategoryStruct.id (CategoryTheory.cechNerveTerminalFrom z.X)",

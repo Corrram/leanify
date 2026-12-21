@@ -44,7 +44,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapPartialExtensionChains.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (D : PartialExtensionInput),\n  (let e := Module.Baer.ExtensionOf.max ⋯ ⋯;\n    ⟨D, ↑e.toLinearPMap ⟨D.i D.v, ⋯⟩⟩) =\n    let e := Module.Baer.extensionOfMaxAdjoin D.i D.f ⋯ D.y;\n    ⟨D, ↑e.toLinearPMap ⟨D.i D.v, ⋯⟩⟩",

@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapAbelianPointwiseComparison.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFAbPtCmpQInputOf C),\n  (CategoryTheory.Abelian.coimageImageComparison S.f).app S.X =\n    CategoryTheory.CategoryStruct.comp (CategoryTheory.Abelian.FunctorCategory.coimageObjIso S.f S.X).hom\n      (CategoryTheory.CategoryStruct.comp (CategoryTheory.Abelian.coimageImageComparison (S.f.app S.X))\n        (CategoryTheory.Abelian.FunctorCategory.imageObjIso S.f S.X).inv)",

@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapSliceSheafPushforwardValues.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFSlShPuVaVQInputOf C),\n  (S.P.pushforwardOverMapIso S.f).hom.hom.app (Opposite.op S.U) =\n    CategoryTheory.CategoryStruct.id\n      ((((CategoryTheory.Over.map S.f).sheafPushforwardContinuous S.A (S.J.over S.X) (S.J.over S.Y)).obj\n              (S.P.over S.Y)).obj.obj\n        (Opposite.op S.U))",

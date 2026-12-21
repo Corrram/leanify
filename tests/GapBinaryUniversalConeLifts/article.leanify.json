@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapBinaryUniversalConeLifts.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBBinaryUniversalConeLift0),\n  Sigma.casesOn x fun C snd =>\n    Sigma.casesOn snd fun c snd =>\n      Sigma.casesOn snd fun a snd =>\n        Sigma.casesOn snd fun X snd =>\n          Sigma.casesOn snd fun Y snd =>\n            Sigma.casesOn snd fun t h =>\n              have l := (CategoryTheory.Limits.binaryBiconeIsBilimitOfLimitConeOfIsLimit h).isLimit;\n              l.lift (CategoryTheory.Limits.BinaryBicone.ofLimitCone h).toCone =\n                CategoryTheory.CategoryStruct.id (CategoryTheory.Limits.BinaryBicone.ofLimitCone h).toCone.pt",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapBinaryUniversalConeLifts.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBBinaryUniversalConeLift1),\n  Sigma.casesOn x fun C snd =>\n    Sigma.casesOn snd fun c snd =>\n      Sigma.casesOn snd fun a snd =>\n        Sigma.casesOn snd fun X snd =>\n          Sigma.casesOn snd fun Y snd =>\n            Sigma.casesOn snd fun t h =>\n              have l := (CategoryTheory.Limits.binaryBiconeIsBilimitOfColimitCoconeOfIsColimit h).isLimit;\n              l.lift (CategoryTheory.Limits.BinaryBicone.ofColimitCocone h).toCone =\n                CategoryTheory.CategoryStruct.id (CategoryTheory.Limits.BinaryBicone.ofColimitCocone h).toCone.pt",

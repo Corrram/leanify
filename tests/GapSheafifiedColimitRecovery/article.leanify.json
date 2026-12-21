@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapSheafifiedColimitRecovery.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFShFiCoReVQInputOf C),\n  (CategoryTheory.Sheaf.isColimitSheafifyCocone S.A S.h).desc (CategoryTheory.Sheaf.sheafifyCocone S.A) =\n    CategoryTheory.CategoryStruct.id (CategoryTheory.Sheaf.sheafifyCocone S.A).pt",

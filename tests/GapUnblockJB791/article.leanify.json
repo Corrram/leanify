@@ -123,7 +123,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB791.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (z : JBSequenceCoordinateOf),\n  have x := z.d;\n  have x_1 := ⋯;\n  (lp.singleContinuousAddMonoidHom (fun x => ℝ) z.p z.i) z.t = (lp.singleAddMonoidHom z.p z.i) z.t",
@@ -145,7 +145,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB791.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (z : JBSequenceCoordinateOf),\n  have x := z.d;\n  have x_1 := ⋯;\n  (lp.singleContinuousLinearMap ℝ (fun x => ℝ) z.p z.i) z.t = (lp.lsingle z.p z.i) z.t",
@@ -167,7 +167,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB791.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (z : JBSequenceCoordinateOf),\n  have x := z.d;\n  lp.zeroBasis z.i = lp.single 0 z.i 1",
@@ -189,7 +189,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB791.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (z : JBSequenceCoordinateOf),\n  have x := z.d;\n  (lp.tsumCLM ℝ z.ι ℝ) (lp.single 1 z.i z.t) = z.t",

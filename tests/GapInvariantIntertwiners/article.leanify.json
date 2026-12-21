@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapInvariantIntertwiners.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBHomSpaceInvariant),\n  Sigma.casesOn x fun R snd =>\n    Sigma.casesOn snd fun r snd =>\n      Sigma.casesOn snd fun M snd =>\n        Sigma.casesOn snd fun m snd =>\n          Sigma.casesOn snd fun a snd =>\n            Sigma.casesOn snd fun G snd =>\n              Sigma.casesOn snd fun g snd =>\n                Sigma.casesOn snd fun ρ snd =>\n                  Sigma.casesOn snd fun σ x =>\n                    have e := ρ.invariantsEquivIntertwiningMap σ;\n                    e (e.symm x) = x",

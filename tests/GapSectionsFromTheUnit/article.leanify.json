@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapSectionsFromTheUnit.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (X : Type) [inst : SmallCategory X] (D : SheafSectionComposite X),\n  ⟨D.fst,\n      ⟨D.snd.fst,\n        ⟨D.snd.snd.snd.fst,\n          D.snd.snd.snd.fst.unitHomEquiv\n            (CategoryTheory.CategoryStruct.comp D.snd.snd.snd.snd.1 D.snd.snd.snd.snd.2)⟩⟩⟩ =\n    ⟨D.fst,\n      ⟨D.snd.fst,\n        ⟨D.snd.snd.snd.fst,\n          SheafOfModules.sectionsMap D.snd.snd.snd.snd.2 (D.snd.snd.fst.unitHomEquiv D.snd.snd.snd.snd.1)⟩⟩⟩",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapSectionsFromTheUnit.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (X : Type) [inst : SmallCategory X] (D : SheafSectionComposite X),\n  ⟨D.fst,\n      ⟨D.snd.fst,\n        ⟨D.snd.snd.snd.fst,\n          (CategoryTheory.ConcreteCategory.hom ((SheafOfModules.sectionsFunctor D.snd.fst).map D.snd.snd.snd.snd.2))\n            (D.snd.snd.fst.unitHomEquiv D.snd.snd.snd.snd.1)⟩⟩⟩ =\n    ⟨D.fst,\n      ⟨D.snd.fst,\n        ⟨D.snd.snd.snd.fst,\n          SheafOfModules.sectionsMap D.snd.snd.snd.snd.2 (D.snd.snd.fst.unitHomEquiv D.snd.snd.snd.snd.1)⟩⟩⟩",

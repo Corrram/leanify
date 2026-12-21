@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapRightKanHomCorrespondenceComponents.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFRiKaHoCrCpQInputOf C),\n  ((S.G.homEquivOfIsRightKanExtension S.f S.H) S.g).app S.X =\n    CategoryTheory.CategoryStruct.comp (S.g.app (S.L.obj S.X)) (S.f.app S.X)",

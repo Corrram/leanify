@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapBinaryAlgebraEquivalenceMaps.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFBinAlgebraEqMapQInputOf C),\n  ((CategoryTheory.algebraEquivUnder S.X).functor.obj S.A).hom =\n    CategoryTheory.CategoryStruct.comp CategoryTheory.Limits.coprod.inl S.A.a",

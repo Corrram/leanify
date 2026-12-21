@@ -96,7 +96,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1064.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (z : JBSheafBasisOf), z.w (TopCat.Presheaf.presieveOfCovering.homOfIndex z.B z.i).fst = z.w (z.B z.i)",
@@ -117,7 +117,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1064.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (z : JBSheafBasisOf),\n  z.B z.i =\n    z.B (TopCat.Presheaf.presieveOfCovering.indexOfHom z.B (TopCat.Presheaf.presieveOfCovering.homOfIndex z.B z.i))",
@@ -138,7 +138,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1064.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (z : JBSheafBasisOf),\n  CategoryTheory.Sieve.generate (TopCat.Presheaf.presieveOfCovering z.B) ∈ (Opens.grothendieckTopology ↑z.X) (iSup z.B)",

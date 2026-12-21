@@ -70,7 +70,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1604.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (z : JBSubdivisionTransposeOf), ↑(SSet.S.map ((SSet.sdExAdjunction.homEquiv z.X z.Y) z.f) z.s).dim = ↑z.s.dim",
@@ -92,7 +92,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1604.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (z : JBSubdivisionTransposeOf),\n  (SSet.sdExAdjunction.homEquiv z.X z.Y).symm ((SSet.sdExAdjunction.homEquiv z.X z.Y) z.f) = z.f",

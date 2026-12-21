@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapStableMonoidSubmodules.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (D : PlainStableModuleInput), ⟨D, ↑(MonoidAlgebra.submoduleOfSMulMem D.U ⋯)⟩ = ⟨D, ↑D.U⟩",
@@ -92,7 +92,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapStableMonoidSubmodules.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (D : SkewStableModuleInput), ⟨D, ↑(SkewMonoidAlgebra.submoduleOfSmulMem D.U ⋯)⟩ = ⟨D, ↑D.U⟩",

@@ -96,7 +96,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapComplexMultiplicationPlaces.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBCMPlace),\n  Sigma.casesOn x fun R snd =>\n    Sigma.casesOn snd fun r snd =>\n      Sigma.casesOn snd fun fst snd =>\n        PLift.casesOn (motive := fun x => (_ : PLift (NumberField.IsCMField R)) × NumberField.InfinitePlace R → Prop)\n          fst\n          (fun a snd =>\n            Sigma.casesOn snd fun fst x =>\n              PLift.casesOn fst fun h =>\n                have e := NumberField.IsCMField.equivInfinitePlace R;\n                e.symm (e x) = x)\n          snd",
@@ -118,7 +118,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapComplexMultiplicationPlaces.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBCMIntegerConjugation),\n  Sigma.casesOn x fun R snd =>\n    Sigma.casesOn snd fun r snd =>\n      Sigma.casesOn snd fun fst snd =>\n        PLift.casesOn (motive := fun x => (_ : PLift (NumberField.IsCMField R)) × NumberField.RingOfIntegers R → Prop)\n          fst\n          (fun a snd =>\n            Sigma.casesOn snd fun fst x =>\n              PLift.casesOn fst fun h =>\n                have e := NumberField.IsCMField.ringOfIntegersComplexConj R;\n                e.symm (e x) = x)\n          snd",
@@ -140,7 +140,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapComplexMultiplicationPlaces.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBCMUnitRatio),\n  Sigma.casesOn x fun R snd =>\n    Sigma.casesOn snd fun r snd =>\n      Sigma.casesOn snd fun fst snd =>\n        PLift.casesOn (motive := fun x =>\n          (_ : PLift (NumberField.IsCMField R)) × (NumberField.RingOfIntegers R)ˣ × (NumberField.RingOfIntegers R)ˣ →\n            Prop)\n          fst\n          (fun a snd =>\n            Sigma.casesOn snd fun fst snd =>\n              PLift.casesOn fst fun h =>\n                Prod.casesOn snd fun x y =>\n                  have f := NumberField.IsCMField.unitsMulComplexConjInv R;\n                  f (x * y) = f x * f y)\n          snd",

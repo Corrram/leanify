@@ -123,7 +123,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapMonoidCorepresentations.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBCorepresentationMonCat),\n  have X := x;\n  have e := MonCat.coyonedaObjIsoForget.app X;\n  CategoryTheory.CategoryStruct.comp e.hom e.inv =\n    CategoryTheory.CategoryStruct.id\n      ((CategoryTheory.coyoneda.obj (Opposite.op ↧(ULift.{0, 0} (Multiplicative ℕ)))).obj X)",
@@ -145,7 +145,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapMonoidCorepresentations.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBCorepresentationAddMonCat),\n  have X := x;\n  have e := AddMonCat.coyonedaObjIsoForget.app X;\n  CategoryTheory.CategoryStruct.comp e.hom e.inv =\n    CategoryTheory.CategoryStruct.id ((CategoryTheory.coyoneda.obj (Opposite.op ↧(ULift.{0, 0} ℕ))).obj X)",
@@ -167,7 +167,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapMonoidCorepresentations.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBCorepresentationCommMonCat),\n  have X := x;\n  have e := CommMonCat.coyonedaObjIsoForget.app X;\n  CategoryTheory.CategoryStruct.comp e.hom e.inv =\n    CategoryTheory.CategoryStruct.id\n      ((CategoryTheory.coyoneda.obj (Opposite.op ↧(ULift.{0, 0} (Multiplicative ℕ)))).obj X)",
@@ -189,7 +189,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapMonoidCorepresentations.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBCorepresentationAddCommMonCat),\n  have X := x;\n  have e := AddCommMonCat.coyonedaObjIsoForget.app X;\n  CategoryTheory.CategoryStruct.comp e.hom e.inv =\n    CategoryTheory.CategoryStruct.id ((CategoryTheory.coyoneda.obj (Opposite.op ↧(ULift.{0, 0} ℕ))).obj X)",

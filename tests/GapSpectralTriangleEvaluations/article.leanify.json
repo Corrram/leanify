@@ -72,7 +72,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapSpectralTriangleEvaluations.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] [inst_1 : CategoryTheory.Preadditive C]\n  [inst_2 : CategoryTheory.Limits.HasZeroObject C] [inst_3 : PretriangulatedCat C] (S : JFSpTrEvQInputOf C),\n  ((S.t.triangleω₁δ S.a S.b S.c ⋯ ⋯).obj S.X).mor₃ = (S.t.ω₁δ S.a S.b S.c ⋯ ⋯).app S.X",
@@ -94,7 +94,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapSpectralTriangleEvaluations.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] [inst_1 : CategoryTheory.Preadditive C]\n  [inst_2 : CategoryTheory.Limits.HasZeroObject C] [inst_3 : PretriangulatedCat C] (S : JFSpTrEvQInputOf C),\n  have e := S.t.eTruncLTGEIsoGELT S.a S.c;\n  CategoryTheory.CategoryStruct.comp (e.hom.app S.X) (e.inv.app S.X) =\n    CategoryTheory.CategoryStruct.id (((S.t.eTruncGE.obj S.a).comp (S.t.eTruncLT.obj S.c)).obj S.X)",

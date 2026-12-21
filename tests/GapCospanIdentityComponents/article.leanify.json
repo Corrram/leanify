@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapCospanIdentityComponents.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFCsIdCpQInputOf C),\n  have f := (CategoryTheory.Limits.CategoricalPullback.CatCommSqOver.transformObjId (↑S.X) S.F S.G).hom.app S.D;\n  have g := (CategoryTheory.Limits.CategoricalPullback.CatCommSqOver.precomposeObjId S.F S.G ↑S.X).hom.app S.D;\n  f.fst.app S.x =\n      CategoryTheory.CategoryStruct.id\n        ((((CategoryTheory.Limits.CategoricalPullback.CatCommSqOver.transform ↑S.X).obj\n                    (CategoryTheory.Limits.CatCospanTransform.id S.F S.G)).obj\n                S.D).fst.obj\n          S.x) ∧\n    f.snd.app S.x =\n        CategoryTheory.CategoryStruct.id\n          ((((CategoryTheory.Limits.CategoricalPullback.CatCommSqOver.transform ↑S.X).obj\n                      (CategoryTheory.Limits.CatCospanTransform.id S.F S.G)).obj\n                  S.D).snd.obj\n            S.x) ∧\n      g.fst.app S.x =\n          CategoryTheory.CategoryStruct.id\n            ((((CategoryTheory.Limits.CategoricalPullback.CatCommSqOver.precompose S.F S.G).obj\n                        (CategoryTheory.Functor.id ↑S.X)).obj\n                    S.D).fst.obj\n              S.x) ∧\n        g.snd.app S.x =\n          CategoryTheory.CategoryStruct.id\n            ((((CategoryTheory.Limits.CategoricalPullback.CatCommSqOver.precompose S.F S.G).obj\n                        (CategoryTheory.Functor.id ↑S.X)).obj\n                    S.D).snd.obj\n              S.x)",

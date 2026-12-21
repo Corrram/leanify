@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapRepresentableSliceYonedaComparisons.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFReSlYoCpQInputOf C),\n  have u := CategoryTheory.CostructuredArrow.toOverCompOverEquivPresheafCostructuredArrow S.A;\n  CategoryTheory.CategoryStruct.comp\n      (((CategoryTheory.CostructuredArrow.toOver CategoryTheory.yoneda S.A).comp\n            (CategoryTheory.overEquivPresheafCostructuredArrow S.A).functor).map\n        S.f)\n      (u.hom.app S.Y) =\n    CategoryTheory.CategoryStruct.comp (u.hom.app S.X) (CategoryTheory.yoneda.map S.f)",

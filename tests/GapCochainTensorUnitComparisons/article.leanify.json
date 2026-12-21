@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapCochainTensorUnitComparisons.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBCochainUnitGrading),\n  Sigma.casesOn x fun C snd =>\n    Sigma.casesOn snd fun c snd =>\n      Sigma.casesOn snd fun a snd =>\n        Sigma.casesOn snd fun m snd =>\n          Prod.casesOn snd fun fst snd =>\n            PLift.casesOn fst fun z =>\n              Prod.casesOn snd fun fst snd =>\n                PLift.casesOn fst fun u =>\n                  PLift.casesOn snd fun v =>\n                    have e := HomologicalComplex.tensorUnitIso C (ComplexShape.up ℤ);\n                    CategoryTheory.CategoryStruct.comp e.hom e.inv =\n                      CategoryTheory.CategoryStruct.id\n                        ((CategoryTheory.GradedObject.single₀ ℤ).obj\n                          (CategoryTheory.MonoidalCategoryStruct.tensorUnit C))",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapCochainTensorUnitComparisons.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBCochainMonoidalUnit),\n  Sigma.casesOn x fun C snd =>\n    Sigma.casesOn snd fun c snd =>\n      Sigma.casesOn snd fun a snd =>\n        Sigma.casesOn snd fun m snd =>\n          Prod.casesOn snd fun fst snd =>\n            PLift.casesOn fst fun z =>\n              Prod.casesOn snd fun fst snd =>\n                PLift.casesOn fst fun u =>\n                  Prod.casesOn snd fun fst snd =>\n                    PLift.casesOn fst fun v =>\n                      Prod.casesOn snd fun fst snd =>\n                        PLift.casesOn fst fun j =>\n                          Prod.casesOn snd fun fst snd =>\n                            PLift.casesOn fst fun k =>\n                              Prod.casesOn snd fun fst snd =>\n                                PLift.casesOn fst fun l =>\n                                  Prod.casesOn snd fun fst snd =>\n                                    PLift.casesOn fst fun p =>\n                                      Prod.casesOn snd fun fst snd =>\n                                        PLift.casesOn fst fun q =>\n                                          PLift.casesOn snd fun r =>\n                                            have e :=\n                                              (HomologicalComplex.Monoidal.inducingFunctorData C\n                                                  (ComplexShape.up ℤ)).εIso;\n                                            CategoryTheory.CategoryStruct.comp e.hom e.inv =\n                                              CategoryTheory.CategoryStruct.id\n                                                (CategoryTheory.MonoidalCategoryStruct.tensorUnit\n                                                  (CategoryTheory.GradedObject ℤ C))",

@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapSquareFunctorMapValues.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFSqFuMaVQInputOf C),\n  ((CategoryTheory.Square.mapFunctor.map S.α).app S.X).τ₁ = S.α.app S.X.X₁",

@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapIdealSheafReconstruction.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBIdealSheafRebuild), Sigma.casesOn x fun X I => AlgebraicGeometry.Scheme.IdealSheafData.gci.choice I.ideal ⋯ = I",

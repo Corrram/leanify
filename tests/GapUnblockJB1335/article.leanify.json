@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1335.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (R : Type) [inst : CommRing R] (z : JBIdealBasisOf R),\n  have x := ⋯;\n  have x_1 := z.fi;\n  Ideal.smithNormalForm z.b z.N ⋯ = Submodule.smithNormalFormOfRankEq z.b ⋯",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1335.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (R : Type) [inst : CommRing R] (z : JBIdealBasisOf R),\n  have x := ⋯;\n  let x_1 := z.fi;\n  (Ideal.smithNormalForm z.b z.N ⋯).a z.i •\n      (Ideal.smithNormalForm z.b z.N ⋯).bM ((Ideal.smithNormalForm z.b z.N ⋯).f z.i) ∈\n    z.N",

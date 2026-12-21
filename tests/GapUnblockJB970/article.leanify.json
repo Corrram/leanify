@@ -149,7 +149,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB970.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (z : JBWalkingSampleOf C),\n  z.w ((CategoryTheory.WalkingIso.fromIso (CategoryTheory.WalkingIso.toIso z.F)).obj CategoryTheory.WalkingIso.zero) =\n    z.w (z.F.obj CategoryTheory.WalkingIso.zero)",
@@ -171,7 +171,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB970.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (z : JBWalkingSampleOf C),\n  (CategoryTheory.WalkingIso.fromIso (CategoryTheory.WalkingIso.toIso z.F)).obj CategoryTheory.WalkingIso.one =\n    z.F.obj CategoryTheory.WalkingIso.one",
@@ -193,7 +193,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB970.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (z : JBWalkingSampleOf C),\n  (CategoryTheory.WalkingIso.toIso z.F).hom = z.F.map CategoryTheory.WalkingIso.iso.hom",
@@ -215,7 +215,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB970.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (z : JBWalkingSampleOf C),\n  (CategoryTheory.WalkingIso.toIso z.F).inv = z.F.map CategoryTheory.WalkingIso.iso.inv",
@@ -237,7 +237,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB970.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (z : JBWalkingSampleOf C),\n  CategoryTheory.WalkingIso.equiv.symm (CategoryTheory.WalkingIso.equiv z.F) = z.F",

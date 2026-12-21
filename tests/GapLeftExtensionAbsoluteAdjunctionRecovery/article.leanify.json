@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapLeftExtensionAbsoluteAdjunctionRecovery.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallBicategory C] (S : JFLeExAbAdReVQInputOf C),\n  (CategoryTheory.Bicategory.LeftExtension.IsAbsKan.adjunction (CategoryTheory.Bicategory.LeftExtension.mk S.g S.a.unit)\n        fun {x} => S.a.isAbsoluteLeftKan).unit =\n    S.a.unit",

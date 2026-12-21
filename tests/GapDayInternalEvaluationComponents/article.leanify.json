@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapDayInternalEvaluationComponents.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFDaInEvCpQInputOf C),\n  CategoryTheory.CategoryStruct.comp ((CategoryTheory.MonoidalCategory.DayConvolution.unit S.F S.H).app (S.X, S.Y))\n      (S.a.ev_app.app (CategoryTheory.MonoidalCategoryStruct.tensorObj S.X S.Y)) =\n    CategoryTheory.MonoidalClosed.uncurry (S.a.π S.Y S.X)",

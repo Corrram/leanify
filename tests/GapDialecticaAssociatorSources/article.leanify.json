@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapDialecticaAssociatorSources.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFDiAsSoQInputOf C),\n  (S.X.associatorImpl S.Y S.Z).hom.f = (CategoryTheory.Limits.prod.associator S.X.src S.Y.src S.Z.src).hom",

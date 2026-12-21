@@ -175,7 +175,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapAlgebraicGenerators.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (F : Type) [inst : Field F] (E : Type) [inst_1 : Field E] [inst_2 : Algebra F E] (D : SimpleAlgebraicElement F E),\n  ↑(IntermediateField.adjoin.powerBasis ⋯).gen = ↑D",
@@ -197,7 +197,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapAlgebraicGenerators.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (F : Type) [inst : Field F] (E : Type) [inst_1 : Field E] [inst_2 : Algebra F E] (D : SimpleAlgebraicElement F E),\n  ↑(Algebra.adjoin.powerBasis' ⋯).gen = ↑D",
@@ -219,7 +219,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapAlgebraicGenerators.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (F : Type) [inst : Field F] (E : Type) [inst_1 : Field E] [inst_2 : Algebra F E] (D : SimpleAlgebraicElement F E),\n  ↑((IntermediateField.adjoinRootEquivAdjoin F ⋯) (AdjoinRoot.root (minpoly F ↑D))) = ↑D",
@@ -241,7 +241,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapAlgebraicGenerators.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (F : Type) [inst : Field F] (E : Type) [inst_1 : Field E] [inst_2 : Algebra F E] (D : SimpleAlgebraicElement F E),\n  ↑((minpoly.equivAdjoin ⋯) (AdjoinRoot.root (minpoly F ↑D))) = ↑D",

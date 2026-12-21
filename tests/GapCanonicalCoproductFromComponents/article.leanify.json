@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapCanonicalCoproductFromComponents.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFCaCoFrCQInputOf C),\n  CategoryTheory.CategoryStruct.comp (S.P.ιCoproductFrom S.f ⋯) (S.P.coproductFrom S.X) = S.f",

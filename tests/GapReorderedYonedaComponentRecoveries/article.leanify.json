@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapReorderedYonedaComponentRecoveries.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFYoReCmReVlQInputOf C),\n  have i := (CategoryTheory.curriedYonedaLemma'.app S.P).app S.X;\n  ∀\n    (x :\n      ((CategoryTheory.yoneda.comp\n                ((CategoryTheory.Functor.whiskeringLeft Cᵒᵖ (CategoryTheory.Functor Cᵒᵖ Type)ᵒᵖ Type).obj\n                  CategoryTheory.yoneda.op)).obj\n            S.P).obj\n        S.X),\n    (CategoryTheory.ConcreteCategory.hom i.inv) ((CategoryTheory.ConcreteCategory.hom i.hom) x) = x",

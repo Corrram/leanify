@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapLinearCochainShifts.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBLinearCochainShift0),\n  Sigma.casesOn x fun C snd =>\n    Sigma.casesOn snd fun c snd =>\n      Sigma.casesOn snd fun a snd =>\n        Sigma.casesOn snd fun R snd =>\n          Sigma.casesOn snd fun r snd =>\n            Sigma.casesOn snd fun l snd =>\n              Sigma.casesOn snd fun K snd =>\n                Sigma.casesOn snd fun L snd =>\n                  Sigma.casesOn snd fun n snd =>\n                    Prod.casesOn snd fun d x =>\n                      have e := CochainComplex.HomComplex.Cochain.leftShiftLinearEquiv R K L n d (n + d) ⋯;\n                      e.symm (e x) = x",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapLinearCochainShifts.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBLinearCochainShift1),\n  Sigma.casesOn x fun C snd =>\n    Sigma.casesOn snd fun c snd =>\n      Sigma.casesOn snd fun a snd =>\n        Sigma.casesOn snd fun R snd =>\n          Sigma.casesOn snd fun r snd =>\n            Sigma.casesOn snd fun l snd =>\n              Sigma.casesOn snd fun K snd =>\n                Sigma.casesOn snd fun L snd =>\n                  Sigma.casesOn snd fun n snd =>\n                    Prod.casesOn snd fun d x =>\n                      have e := CochainComplex.HomComplex.Cochain.rightShiftLinearEquiv R K L n d (n - d) ⋯;\n                      e.symm (e x) = x",

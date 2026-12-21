@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapGroupoidActionUncurryingValues.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (S : JFGrAcUnCuVQInputOf),\n  have f := CategoryTheory.ActionCategory.homOfPair S.x S.u;\n  (CategoryTheory.ActionCategory.uncurry (CategoryTheory.ActionCategory.curry S.F) ⋯).map f = S.F.map f",

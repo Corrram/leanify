@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapRelativeBimoduleTensors.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] [inst_1 : CategoryTheory.MonoidalCategory C] (S : JFBiTsCoQInputOf C),\n  (S.P.tensorBimod S.Q).X = Bimod.TensorBimod.X S.P S.Q",

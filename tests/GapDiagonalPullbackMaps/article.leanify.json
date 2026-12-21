@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapDiagonalPullbackMaps.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] [inst_1 : CategoryTheory.Limits.HasPullbacks C] (A : JFDgPbMpQInputOf C),\n  CategoryTheory.CategoryStruct.comp (CategoryTheory.Limits.pullbackDiagonalMapIso.hom A.f A.i A.g A.k)\n      (CategoryTheory.Limits.pullbackDiagonalMapIso.inv A.f A.i A.g A.k) =\n    CategoryTheory.CategoryStruct.id\n      (CategoryTheory.Limits.pullback (CategoryTheory.Limits.pullback.diagonal A.f)\n        (CategoryTheory.Limits.pullback.map\n          (CategoryTheory.CategoryStruct.comp A.g (CategoryTheory.Limits.pullback.snd A.f A.i))\n          (CategoryTheory.CategoryStruct.comp A.k (CategoryTheory.Limits.pullback.snd A.f A.i)) A.f A.f\n          (CategoryTheory.CategoryStruct.comp A.g (CategoryTheory.Limits.pullback.fst A.f A.i))\n          (CategoryTheory.CategoryStruct.comp A.k (CategoryTheory.Limits.pullback.fst A.f A.i)) A.i ⋯ ⋯))",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapDiagonalPullbackMaps.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] [inst_1 : CategoryTheory.Limits.HasPullbacks C] (A : JFDgPbMpQInputOf C),\n  CategoryTheory.CategoryStruct.comp (CategoryTheory.Limits.pullbackDiagonalMapIso.inv A.f A.i A.g A.k)\n      (CategoryTheory.Limits.pullbackDiagonalMapIso.hom A.f A.i A.g A.k) =\n    CategoryTheory.CategoryStruct.id (CategoryTheory.Limits.pullback A.g A.k)",

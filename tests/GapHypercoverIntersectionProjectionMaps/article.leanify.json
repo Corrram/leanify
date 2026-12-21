@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapHypercoverIntersectionProjectionMaps.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFHyInPrMQInputOf C),\n  CategoryTheory.CategoryStruct.comp ((S.A.interFst S.B).h₀ (S.i, S.j)) (S.A.f S.i) =\n    CategoryTheory.CategoryStruct.comp ((S.A.interSnd S.B).h₀ (S.i, S.j)) (S.B.f S.j)",

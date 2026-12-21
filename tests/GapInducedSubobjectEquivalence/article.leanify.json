@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapInducedSubobjectEquivalence.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFIndSubEqQInputOf C),\n  have t := CategoryTheory.MonoOver.congr S.X S.e;\n  (CategoryTheory.Subobject.lowerEquivalence t).functor.obj\n      ((CategoryTheory.toThinSkeleton (CategoryTheory.MonoOver S.X)).obj S.P) =\n    (CategoryTheory.toThinSkeleton (CategoryTheory.MonoOver (S.e.functor.obj S.X))).obj (t.functor.obj S.P)",

@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapChosenFiberLiftMaps.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFChFibLfMpQInputOf C), (HasFibers.ι S.X).map (HasFibers.Fib.homMk S.f) = S.f",

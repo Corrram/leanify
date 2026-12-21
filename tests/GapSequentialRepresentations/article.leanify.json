@@ -97,7 +97,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapSequentialRepresentations.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBSequentialCounitPoint),\n  Sigma.casesOn x fun X x =>\n    have e := (LightCondSet.sequentialAdjunctionHomeo X.toTop).toEquiv;\n    e (e.symm x) = x",
@@ -119,7 +119,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapSequentialRepresentations.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBSequentialCondMap),\n  Sigma.casesOn x fun X snd =>\n    Sigma.casesOn snd fun Y g =>\n      LightCondSet.fullyFaithfulSequentialToLightCondSet.preimage (LightCondSet.sequentialToLightCondSet.map g) = g",
@@ -141,7 +141,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapSequentialRepresentations.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBSequentialCounit),\n  have S := x;\n  CategoryTheory.CategoryStruct.comp (LightCondSet.sequentialAdjunctionCounitIso S).inv\n      (LightCondSet.sequentialAdjunctionCounitIso S).hom =\n    CategoryTheory.CategoryStruct.id S",

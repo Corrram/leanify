@@ -97,7 +97,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapImmersionFactorizations.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBCoborderLift),\n  Sigma.casesOn x fun X snd =>\n    Sigma.casesOn snd fun Y snd =>\n      Sigma.casesOn snd fun f h =>\n        CategoryTheory.CategoryStruct.comp (AlgebraicGeometry.Scheme.Hom.liftCoborder f)\n            (AlgebraicGeometry.Scheme.Hom.coborderRange f).ι =\n          f",
@@ -119,7 +119,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapImmersionFactorizations.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBClosedImmersionLift),\n  Sigma.casesOn x fun X snd =>\n    Sigma.casesOn snd fun Y snd =>\n      Sigma.casesOn snd fun Z snd =>\n        Sigma.casesOn snd fun f snd =>\n          Sigma.casesOn snd fun g snd =>\n            Prod.casesOn snd fun h k =>\n              CategoryTheory.CategoryStruct.comp (AlgebraicGeometry.IsClosedImmersion.lift f g ⋯) f = g",
@@ -141,7 +141,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapImmersionFactorizations.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBClosedIdealEquiv),\n  Sigma.casesOn x fun X I =>\n    let inv := fun {C} {D} {c} {d} E y => E.inverse.obj y;\n    (Opposite.unop (inv (AlgebraicGeometry.IsClosedImmersion.overEquivIdealSheafData X) I)).hom = I.subschemeι",

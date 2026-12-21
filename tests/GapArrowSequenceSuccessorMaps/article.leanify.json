@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapArrowSequenceSuccessorMaps.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFArSeSuMaQInputOf C),\n  (CategoryTheory.ComposableArrows.mkOfObjOfMapSucc S.X S.f).map' (↑S.i) (↑S.i + 1) ⋯ ⋯ = S.f S.i",

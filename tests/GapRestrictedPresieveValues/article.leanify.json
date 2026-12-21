@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapRestrictedPresieveValues.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFRsPrVlQInputOf C),\n  CategoryTheory.Presieve.FamilyOfElements.restrict ⋯ S.x S.f ⋯ = S.x S.f ⋯",

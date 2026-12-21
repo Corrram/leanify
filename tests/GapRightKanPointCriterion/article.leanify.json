@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapRightKanPointCriterion.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFRiKaPoCrQInputOf C),\n  S.G.isPointwiseRightKanExtensionAt S.X ↔ Nonempty (S.G.IsPointwiseRightKanExtensionAt S.X)",

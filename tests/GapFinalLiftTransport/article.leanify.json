@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapFinalLiftTransport.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBFinalLiftTransport),\n  Sigma.casesOn x fun C snd =>\n    Sigma.casesOn snd fun c snd =>\n      Sigma.casesOn snd fun F snd =>\n        Sigma.casesOn snd fun A snd =>\n          Sigma.casesOn snd fun P snd =>\n            Sigma.casesOn snd fun d snd =>\n              Sigma.casesOn snd fun X snd =>\n                Prod.casesOn snd fun fst snd =>\n                  PLift.casesOn fst fun h =>\n                    Prod.casesOn snd fun k snd =>\n                      Prod.casesOn snd fun e a =>\n                        P (CategoryTheory.Functor.Final.lift F d)\n                          ↑(CategoryTheory.Functor.Final.induction F (fun X x => { a // P X a })\n                              (fun X Y x x_1 g x_2 => ⇑(e X Y g)) (fun X Y x x_1 g x_2 => ⇑(e X Y g).symm) a)",

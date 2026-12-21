@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1401.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (z : JBQuaternionCoordinatesOf),\n  Quaternion.linearIsometryEquivTuple.toIsometryEquiv.toRealAffineIsometryEquiv z.x =\n    Quaternion.linearIsometryEquivTuple z.x",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1401.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (z : JBQuaternionCoordinatesOf),\n  Leanify.Types.dist (Quaternion.linearIsometryEquivTuple.toIsometryEquiv.toRealAffineIsometryEquiv z.x)\n      (Quaternion.linearIsometryEquivTuple.toIsometryEquiv.toRealAffineIsometryEquiv z.y) =\n    Leanify.Types.dist z.x z.y",

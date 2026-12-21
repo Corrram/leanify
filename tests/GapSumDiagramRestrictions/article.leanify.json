@@ -123,7 +123,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapSumDiagramRestrictions.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (A : JFSmDgRsQInputOf C),\n  (CategoryTheory.Sum.inl_ ↑A.D ↑A.E).comp (A.F.sum' A.G) = A.F",
@@ -145,7 +145,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapSumDiagramRestrictions.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (A : JFSmDgRsQInputOf C),\n  (CategoryTheory.Sum.inr_ ↑A.D ↑A.E).comp (A.F.sum' A.G) = A.G",
@@ -167,7 +167,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapSumDiagramRestrictions.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (A : JFSmDgRsQInputOf C),\n  have e := (CategoryTheory.Sum.functorEquiv (↑A.D) (↑A.E) C).counitIso;\n  CategoryTheory.CategoryStruct.comp (e.hom.app (A.F, A.G)) (e.inv.app (A.F, A.G)) =\n    CategoryTheory.CategoryStruct.id\n      (((CategoryTheory.Sum.functorEquiv (↑A.D) (↑A.E) C).inverse.comp\n            (CategoryTheory.Sum.functorEquiv (↑A.D) (↑A.E) C).functor).obj\n        (A.F, A.G))",
@@ -189,7 +189,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapSumDiagramRestrictions.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (A : JFSmDgRsQInputOf C) (X : ↑A.D),\n  (CategoryTheory.Join.mapPair A.F A.G).obj ((CategoryTheory.Join.inclLeft ↑A.D ↑A.E).obj X) =\n    (CategoryTheory.Join.inclLeft C C).obj (A.F.obj X)",

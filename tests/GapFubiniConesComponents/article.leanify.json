@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapFubiniConesComponents.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFFuLiCoQInputOf C),\n  ((CategoryTheory.Limits.DiagramOfCones.mkOfHasLimits S.F).map S.f).hom = CategoryTheory.Limits.lim.map (S.F.map S.f)",

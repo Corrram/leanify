@@ -175,7 +175,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapConeCochainComponents.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] [inst_1 : CategoryTheory.Abelian C] (x : ConeCochainDesc C),\n  (let f := x.snd.snd.snd.snd.1;\n    have y := x.snd.snd.snd.snd.2.2;\n    let p := x.snd.snd.snd.snd.2.1;\n    ⟨x.snd.fst.X p,\n      ⟨x.snd.snd.fst.X (p + (x.snd.snd.snd.fst + 1)),\n        ((CochainComplex.HomComplex.Cochain.ofHom (CochainComplex.mappingCone.inr f)).comp\n              (CochainComplex.mappingCone.descCochain f y.1 y.2 ⋯) ⋯).v\n          p (p + (x.snd.snd.snd.fst + 1)) ⋯⟩⟩) =\n    have y := x.snd.snd.snd.snd.2.2;\n    let p := x.snd.snd.snd.snd.2.1;\n    ⟨x.snd.fst.X p, ⟨x.snd.snd.fst.X (p + (x.snd.snd.snd.fst + 1)), y.2.v p (p + (x.snd.snd.snd.fst + 1)) ⋯⟩⟩",
@@ -197,7 +197,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapConeCochainComponents.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] [inst_1 : CategoryTheory.Abelian C] (x : ConeCochainDesc C),\n  (let f := x.snd.snd.snd.snd.1;\n    have y := x.snd.snd.snd.snd.2.2;\n    let p := x.snd.snd.snd.snd.2.1;\n    ⟨x.snd.fst.X p,\n      ⟨x.snd.snd.fst.X (p + (x.snd.snd.snd.fst + 1)),\n        ((↑(CochainComplex.mappingCocone.inr f)).comp (CochainComplex.mappingCocone.descCochain f y.1 y.2 ⋯) ⋯).v p\n          (p + (x.snd.snd.snd.fst + 1)) ⋯⟩⟩) =\n    have y := x.snd.snd.snd.snd.2.2;\n    let p := x.snd.snd.snd.snd.2.1;\n    ⟨x.snd.fst.X p, ⟨x.snd.snd.fst.X (p + (x.snd.snd.snd.fst + 1)), y.2.v p (p + (x.snd.snd.snd.fst + 1)) ⋯⟩⟩",
@@ -219,7 +219,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapConeCochainComponents.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] [inst_1 : CategoryTheory.Abelian C] (x : ConeCochainLift C),\n  (let f := x.snd.snd.snd.snd.1;\n    have y := x.snd.snd.snd.snd.2.2;\n    let p := x.snd.snd.snd.snd.2.1;\n    ⟨x.snd.snd.fst.X p,\n      ⟨x.snd.fst.X (p + x.snd.snd.snd.fst),\n        ((CochainComplex.mappingCone.liftCochain f y.1 y.2 ⋯).comp (CochainComplex.mappingCone.snd f) ⋯).v p\n          (p + x.snd.snd.snd.fst) ⋯⟩⟩) =\n    have y := x.snd.snd.snd.snd.2.2;\n    let p := x.snd.snd.snd.snd.2.1;\n    ⟨x.snd.snd.fst.X p, ⟨x.snd.fst.X (p + x.snd.snd.snd.fst), y.2.v p (p + x.snd.snd.snd.fst) ⋯⟩⟩",
@@ -241,7 +241,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapConeCochainComponents.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] [inst_1 : CategoryTheory.Abelian C] (x : ConeCochainLift C),\n  (let f := x.snd.snd.snd.snd.1;\n    have y := x.snd.snd.snd.snd.2.2;\n    let p := x.snd.snd.snd.snd.2.1;\n    ⟨x.snd.snd.fst.X p,\n      ⟨x.snd.fst.X (p + x.snd.snd.snd.fst),\n        ((CochainComplex.mappingCocone.liftCochain f y.1 y.2 ⋯).comp (CochainComplex.mappingCocone.snd f) ⋯).v p\n          (p + x.snd.snd.snd.fst) ⋯⟩⟩) =\n    have y := x.snd.snd.snd.snd.2.2;\n    let p := x.snd.snd.snd.snd.2.1;\n    ⟨x.snd.snd.fst.X p, ⟨x.snd.fst.X (p + x.snd.snd.snd.fst), y.2.v p (p + x.snd.snd.snd.fst) ⋯⟩⟩",

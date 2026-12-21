@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapClosedZeroComparisons.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBClosedCategoryZeroComparison),\n  Sigma.casesOn x fun C snd =>\n    Sigma.casesOn snd fun c snd =>\n      Sigma.casesOn snd fun m snd =>\n        Sigma.casesOn snd fun n snd =>\n          Prod.casesOn snd fun fst X =>\n            PLift.casesOn fst fun z =>\n              have e := CategoryTheory.equivPUnit.unitIso.app X;\n              CategoryTheory.CategoryStruct.comp e.hom e.inv =\n                CategoryTheory.CategoryStruct.id ((CategoryTheory.Functor.id C).obj X)",

@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1775.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (z : JBOpenNeighborhoodChoicesOf), (⋯.adjunctionNhds z.x).unit.app z.U = (⋯.adjunctionNhds z.x).unit.app z.U",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1775.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (z : JBOpenNeighborhoodChoicesOf),\n  CategoryTheory.CategoryStruct.comp ((TopologicalSpace.OpenNhds.map z.f z.x).map ((⋯.adjunctionNhds z.x).unit.app z.V))\n      ((⋯.adjunctionNhds z.x).counit.app ((TopologicalSpace.OpenNhds.map z.f z.x).obj z.V)) =\n    CategoryTheory.CategoryStruct.id\n      ((TopologicalSpace.OpenNhds.map z.f z.x).obj\n        ((CategoryTheory.Functor.id (TopologicalSpace.OpenNhds ((CategoryTheory.ConcreteCategory.hom z.f) z.x))).obj\n          z.V))",

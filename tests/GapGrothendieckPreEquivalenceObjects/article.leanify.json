@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapGrothendieckPreEquivalenceObjects.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFGrPrEqObVaQInputOf C),\n  ((CategoryTheory.Grothendieck.preEquivalence S.F S.G).functor.obj S.X).base = S.G.functor.obj S.X.base",

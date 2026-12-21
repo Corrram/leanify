@@ -70,7 +70,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1712.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (z : JBBifibrantArrowsOf),\n  (have x := z.cat;\n    have x := z.mc;\n    have x := ⋯;\n    have x := ⋯;\n    have x := ⋯;\n    have x := ⋯;\n    z.v (HomotopicalAlgebra.BifibrantObject.HoCat.homEquivLeft (HomotopicalAlgebra.LeftHomotopyClass.mk z.f))) =\n    have x := z.cat;\n    have x := z.mc;\n    have x := ⋯;\n    have x := ⋯;\n    have x := ⋯;\n    have x := ⋯;\n    z.v (HomotopicalAlgebra.BifibrantObject.toHoCat.map (HomotopicalAlgebra.BifibrantObject.homMk z.f))",
@@ -92,7 +92,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1712.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (z : JBBifibrantArrowsOf),\n  let x := z.cat;\n  let x_1 := z.mc;\n  have x_2 := ⋯;\n  have x_3 := ⋯;\n  have x_4 := ⋯;\n  have x_5 := ⋯;\n  HomotopicalAlgebra.BifibrantObject.HoCat.homEquivRight (HomotopicalAlgebra.RightHomotopyClass.mk z.f) =\n    HomotopicalAlgebra.BifibrantObject.toHoCat.map (HomotopicalAlgebra.BifibrantObject.homMk z.f)",

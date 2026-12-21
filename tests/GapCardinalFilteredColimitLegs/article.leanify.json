@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapCardinalFilteredColimitLegs.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFCaFiCoLQInputOf C),\n  (Cardinal.SharplyLT.IsCardinalFilteredAndHasCardinalLT.cocone S.k S.l S.P).ι.app S.A =\n    Cardinal.SharplyLT.IsCardinalFilteredAndHasCardinalLT.colimit.π S.k S.l S.P S.A",

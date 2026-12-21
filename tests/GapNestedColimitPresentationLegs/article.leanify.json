@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapNestedColimitPresentationLegs.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFNeClPrLeQInputOf C),\n  (S.P.bind S.Q).ι.app ⟨S.j, S.i⟩ = CategoryTheory.CategoryStruct.comp ((S.Q S.j).ι.app S.i) (S.P.ι.app S.j)",

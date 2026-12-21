@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapFiniteChainEndpoints.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBFinInitialArrow), Sigma.casesOn x fun n k => ∀ (f : 0 ⟶ k), f = (Fin.isInitialZero (n + 1)).to k",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapFiniteChainEndpoints.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBFinTerminalArrow), Sigma.casesOn x fun n k => ∀ (f : k ⟶ Fin.last n), f = (Fin.isTerminalLast n).from k",

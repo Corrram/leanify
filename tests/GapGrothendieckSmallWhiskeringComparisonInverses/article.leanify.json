@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapGrothendieckSmallWhiskeringComparisonInverses.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFGrSmWhCoInVlQInputOf C),\n  have i := CategoryTheory.Grothendieck.mapWhiskerRightAsSmallFunctor S.α;\n  CategoryTheory.CategoryStruct.comp i.hom i.inv =\n    CategoryTheory.CategoryStruct.id\n      (CategoryTheory.Grothendieck.map (CategoryTheory.Functor.whiskerRight S.α CategoryTheory.Cat.asSmallFunctor))",

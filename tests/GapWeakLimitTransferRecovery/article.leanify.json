@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapWeakLimitTransferRecovery.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFWeLiTrRQInputOf C),\n  (CategoryTheory.Limits.IsWeakLimit.equivIsoWeakLimit S.e).symm (S.h.ofIsoWeakLimit S.e) = S.h",

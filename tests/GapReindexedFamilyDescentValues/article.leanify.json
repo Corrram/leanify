@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapReindexedFamilyDescentValues.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFReFaDeVaQInputOf C),\n  have P :=\n    CategoryTheory.EffectiveEpiFamilyStruct.reindex S.X S.p S.e\n      (CategoryTheory.EffectiveEpiFamily.getStruct (fun a => S.X (S.e a)) fun a => S.p (S.e a));\n  CategoryTheory.CategoryStruct.comp (S.p S.i) (P.desc S.f ⋯) = S.f S.i",

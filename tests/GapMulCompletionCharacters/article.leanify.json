@@ -110,7 +110,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapMulCompletionCharacters.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (X : Type) [inst : CommMonoid X] (Y : Type) [inst_1 : CommGroup Y] (f : MulCompletionMorph X Y),\n  Algebra.GrothendieckGroup.lift.symm (Algebra.GrothendieckGroup.lift f) = f",
@@ -132,7 +132,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapMulCompletionCharacters.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (X : Type) [inst : CommMonoid X] (Y : Type) [inst_1 : CommGroup Y] (f : MulCompletionMorph X Y) (x : X),\n  (Algebra.GrothendieckGroup.lift f) (Algebra.GrothendieckGroup.of x) = f x",

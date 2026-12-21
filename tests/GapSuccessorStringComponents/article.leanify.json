@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapSuccessorStringComponents.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFSuStCpQInputOf C),\n  (CategoryTheory.ComposableArrows.homMkSucc S.f S.g ⋯).app 0 = S.f",

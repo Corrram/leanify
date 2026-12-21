@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapLeftLiftKanUniquenessMaps.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallBicategory C] (S : JFLeLiKaUnMQInputOf C),\n  have i := S.h.uniqueUpToIso S.k;\n  CategoryTheory.CategoryStruct.comp i.hom i.inv = CategoryTheory.CategoryStruct.id S.P",

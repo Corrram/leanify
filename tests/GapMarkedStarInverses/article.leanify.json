@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapMarkedStarInverses.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (D : InvolutiveMulMarkedInverseInput),\n  ⟨D, StarMulEquiv.Simps.symm_apply D.e (StarMulEquiv.Simps.apply D.e D.v)⟩ = ⟨D, D.v⟩",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapMarkedStarInverses.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (D : InvolutiveRingMarkedInverseInput),\n  ⟨D, StarRingEquiv.Simps.symm_apply D.e (StarRingEquiv.Simps.apply D.e D.v)⟩ = ⟨D, D.v⟩",

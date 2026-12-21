@@ -70,7 +70,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnitGroupCoinsertions.Proofs",
    "meaningful": "True",
    "lean": "∀ (D : MulUnitCoinsertionInput), ⟨D, ofUnits_units_gci.choice D.U ⋯⟩ = ⟨D, D.U.units⟩",
    "justification": "GapUnitGroupCoinsertions.Proofs.proof0",
@@ -90,7 +90,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnitGroupCoinsertions.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (D : AddUnitCoinsertionInput), ⟨D, ofAddUnits_addUnits_gci.choice D.U ⋯⟩ = ⟨D, D.U.addUnits⟩",

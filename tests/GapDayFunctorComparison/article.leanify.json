@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapDayFunctorComparison.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBDayEquivalenceArrow),\n  Sigma.casesOn x fun C snd =>\n    Sigma.casesOn snd fun c snd =>\n      Sigma.casesOn snd fun m snd =>\n        Sigma.casesOn snd fun V snd =>\n          Sigma.casesOn snd fun v snd =>\n            Sigma.casesOn snd fun w snd =>\n              Sigma.casesOn snd fun F snd =>\n                Sigma.casesOn snd fun G f =>\n                  (CategoryTheory.MonoidalCategory.DayFunctor.equiv C V).functor.map f = f.natTrans",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapDayFunctorComparison.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBDayExtensionLaw),\n  Sigma.casesOn x fun C snd =>\n    Sigma.casesOn snd fun c snd =>\n      Sigma.casesOn snd fun m snd =>\n        Sigma.casesOn snd fun V snd =>\n          Sigma.casesOn snd fun v snd =>\n            Sigma.casesOn snd fun w snd =>\n              Sigma.casesOn snd fun fst snd =>\n                PLift.casesOn fst fun l =>\n                  Sigma.casesOn snd fun fst snd =>\n                    PLift.casesOn fst fun p =>\n                      Sigma.casesOn snd fun fst snd =>\n                        PLift.casesOn fst fun q =>\n                          Prod.casesOn snd fun F G =>\n                            (CategoryTheory.MonoidalCategoryStruct.tensorObj F G).functor.IsLeftKanExtension (F.η G)",

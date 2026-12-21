@@ -175,7 +175,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB905.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (z : JBOpenOverlapOf C), TopCat.Presheaf.IsSheafPairwiseIntersections z.F.obj",
@@ -197,7 +197,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB905.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (z : JBOpenOverlapOf C),\n  TopCat.Presheaf.IsSheafPreservesLimitPairwiseIntersections z.F.obj",
@@ -219,7 +219,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB905.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (z : JBOpenOverlapOf C),\n  CategoryTheory.CategoryStruct.comp (z.F.interUnionPullbackConeLift (z.U z.a) (z.U z.b) z.t)\n      (z.F.interUnionPullbackCone (z.U z.a) (z.U z.b)).fst =\n    z.t.fst",
@@ -241,7 +241,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB905.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (z : JBOpenOverlapOf C),\n  CategoryTheory.CategoryStruct.comp (z.F.interUnionPullbackConeLift (z.U z.a) (z.U z.b) z.t)\n      (z.F.interUnionPullbackCone (z.U z.a) (z.U z.b)).snd =\n    z.t.snd",
@@ -263,7 +263,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB905.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (z : JBOpenOverlapOf C),\n  (z.F.isLimitPullbackCone (z.U z.a) (z.U z.b)).lift (z.F.interUnionPullbackCone (z.U z.a) (z.U z.b)) =\n    CategoryTheory.CategoryStruct.id (z.F.interUnionPullbackCone (z.U z.a) (z.U z.b)).pt",
@@ -285,7 +285,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB905.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (z : JBOpenOverlapOf C) (h : z.U z.a ⊓ z.U z.b = ⊥),\n  (z.F.isProductOfDisjoint (z.U z.a) (z.U z.b) h).lift\n      (CategoryTheory.Limits.BinaryFan.mk (z.F.obj.map (CategoryTheory.homOfLE ⋯).op)\n        (z.F.obj.map (CategoryTheory.homOfLE ⋯).op)) =\n    CategoryTheory.CategoryStruct.id\n      (CategoryTheory.Limits.BinaryFan.mk (z.F.obj.map (CategoryTheory.homOfLE ⋯).op)\n          (z.F.obj.map (CategoryTheory.homOfLE ⋯).op)).pt",

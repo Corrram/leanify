@@ -148,7 +148,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB990.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (z : JBCliffordTransportOf),\n  z.w ((CliffordAlgebra.map z.e.toIsometry) ((CliffordAlgebra.ι z.Q) z.x)) = z.w ((CliffordAlgebra.ι z.Q) (z.e z.x))",
@@ -170,7 +170,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB990.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (z : JBCliffordTransportOf),\n  CliffordAlgebra.Rel z.Q ((TensorAlgebra.ι ↑z.R) z.y * (TensorAlgebra.ι ↑z.R) z.y)\n    ((algebraMap (↑z.R) (TensorAlgebra ↑z.R ↑z.V)) (z.Q z.y))",
@@ -192,7 +192,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB990.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (z : JBCliffordTransportOf), TensorAlgebra.toClifford ((TensorAlgebra.ι ↑z.R) z.x) = (CliffordAlgebra.ι z.Q) z.x",
@@ -214,7 +214,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB990.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (z : JBCliffordTransportOf),\n  let g := CliffordAlgebra.map z.e.toIsometry;\n  (CliffordAlgebra.lift z.Q) ⟨g.toLinearMap ∘ₗ CliffordAlgebra.ι z.Q, ⋯⟩ = g",
@@ -236,7 +236,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB990.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (z : JBCliffordTransportOf),\n  have g := CliffordAlgebra.equivOfIsometry z.e;\n  g.symm (g z.a) = z.a",

@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapInitialReflectionRecovery.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFInReRcQInputOf C),\n  have e := CategoryTheory.Limits.IsInitial.isInitialIffObj S.F S.X;\n  CategoryTheory.Limits.IsInitial.isInitialOfObj S.F S.X (CategoryTheory.Limits.IsInitial.isInitialObj S.F S.X S.t) =\n      S.t ∧\n    e.symm (e S.t) = S.t",

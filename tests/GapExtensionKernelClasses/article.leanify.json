@@ -188,7 +188,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapExtensionKernelClasses.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (R : Type) [inst : CommRing R] (A : Type) [inst_1 : CommRing A] [inst_2 : Algebra R A] (P : ExtensionData R A)\n  (x : ExtensionKernelPoint R A),\n  x.fst = P → ∀ (y : ExtensionRingData R A), y.fst = P → y = ⟨x.fst, ↑x.snd⟩ → (algebraMap y.fst.Ring A) y.snd = 0",
@@ -210,7 +210,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapExtensionKernelClasses.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (R : Type) [inst : CommRing R] (A : Type) [inst_1 : CommRing A] [inst_2 : Algebra R A] (P : ExtensionData R A)\n  (x : ExtensionKernelPoint R A),\n  x.fst = P →\n    ⟨⟨x.fst, Algebra.Extension.Cotangent.mk x.snd⟩.fst, ⟨x.fst, Algebra.Extension.Cotangent.mk x.snd⟩.snd.val⟩ =\n      ⟨x.fst, (Algebra.Extension.ker x.fst).toCotangent x.snd⟩",
@@ -232,7 +232,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapExtensionKernelClasses.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (R : Type) [inst : CommRing R] (A : Type) [inst_1 : CommRing A] [inst_2 : Algebra R A] (P : ExtensionData R A)\n  (x : KernelCotangentPoint R A),\n  x.fst = P →\n    ⟨⟨x.fst, Algebra.Extension.Cotangent.of x.snd⟩.fst, ⟨x.fst, Algebra.Extension.Cotangent.of x.snd⟩.snd.val⟩ = x",

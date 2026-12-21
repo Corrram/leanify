@@ -123,7 +123,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapCompositionListSplits.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBCompositionSplitSizes),\n  Sigma.casesOn x fun A snd => Sigma.casesOn snd fun l c => List.map List.length (l.splitWrtComposition c) = c.blocks",
@@ -145,7 +145,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapCompositionListSplits.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBCompositionTransport),\n  Sigma.casesOn x fun m snd => Sigma.casesOn snd fun n snd => Prod.casesOn snd fun c h => c.cast ⋯ ≍ c",
@@ -167,7 +167,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapCompositionListSplits.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBCompositionInterval), Sigma.casesOn x fun n snd => Sigma.casesOn snd fun c i => 0 < c.blocksFun i",
@@ -189,7 +189,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapCompositionListSplits.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBCompositionInterior),\n  Sigma.casesOn x fun n c => (compositionAsSetEquiv n).symm ((compositionAsSetEquiv n) c) = c",

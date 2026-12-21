@@ -97,7 +97,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapPolynomialLawEvaluation.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBLawTensorEvaluation),\n  Sigma.casesOn x fun R snd =>\n    Sigma.casesOn snd fun r snd =>\n      Sigma.casesOn snd fun M snd =>\n        Sigma.casesOn snd fun m snd =>\n          Sigma.casesOn snd fun a snd =>\n            Sigma.casesOn snd fun N snd =>\n              Sigma.casesOn snd fun n snd =>\n                Sigma.casesOn snd fun b snd => Prod.casesOn snd fun f x => PolynomialLaw.toFun R f x = f.toFun' R x",
@@ -119,7 +119,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapPolynomialLawEvaluation.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBLawComposition),\n  Sigma.casesOn x fun R snd =>\n    Sigma.casesOn snd fun r snd =>\n      Sigma.casesOn snd fun M snd =>\n        Sigma.casesOn snd fun m snd =>\n          Sigma.casesOn snd fun a snd =>\n            Sigma.casesOn snd fun N snd =>\n              Sigma.casesOn snd fun n snd =>\n                Sigma.casesOn snd fun b snd =>\n                  Prod.casesOn snd fun f snd =>\n                    Prod.casesOn snd fun g x => (g.comp f).toFun' R x = g.toFun' R (f.toFun' R x)",
@@ -141,7 +141,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapPolynomialLawEvaluation.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBLawGroundSum),\n  Sigma.casesOn x fun R snd =>\n    Sigma.casesOn snd fun r snd =>\n      Sigma.casesOn snd fun M snd =>\n        Sigma.casesOn snd fun m snd =>\n          Sigma.casesOn snd fun a snd =>\n            Sigma.casesOn snd fun N snd =>\n              Sigma.casesOn snd fun n snd =>\n                Sigma.casesOn snd fun b snd =>\n                  Prod.casesOn snd fun x y =>\n                    have f := PolynomialLaw.lground;\n                    f (x + y) = f x + f y",

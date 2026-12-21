@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapSigmaTransformationComponents.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFSmTrCmQInputOf C),\n  (CategoryTheory.Sigma.natTrans S.h).app ⟨S.i, S.X⟩ = (S.h S.i).app S.X",

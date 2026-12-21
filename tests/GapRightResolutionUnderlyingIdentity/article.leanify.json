@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapRightResolutionUnderlyingIdentity.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFRiReUnIdQInputOf C),\n  (CategoryTheory.LocalizerMorphism.RightResolution.Hom.id S.R).f = CategoryTheory.CategoryStruct.id S.R.X₁",

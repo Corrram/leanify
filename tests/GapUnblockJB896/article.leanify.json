@@ -149,7 +149,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB896.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (K : Type) [inst : Field K] (z : JBTransvectionFrameOf K),\n  ↑z.t.toSpecialLinearGroup z.t.i z.t.j = z.t.toMatrix z.t.i z.t.j",
@@ -171,7 +171,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB896.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (K : Type) [inst : Field K] (z : JBTransvectionFrameOf K), z.t.inv.toMatrix * z.t.toMatrix = 1",
@@ -193,7 +193,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB896.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (K : Type) [inst : Field K] (z : JBTransvectionFrameOf K), z.t.toMatrix * z.t.inv.toMatrix = 1",
@@ -215,7 +215,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB896.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (K : Type) [inst : Field K] (z : JBTransvectionFrameOf K),\n  (Matrix.TransvectionStruct.sumInl (Fin z.m) z.t).toMatrix = Matrix.fromBlocks z.t.toMatrix 0 0 1",
@@ -237,7 +237,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB896.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (K : Type) [inst : Field K] (z : JBTransvectionFrameOf K),\n  (Matrix.TransvectionStruct.reindexEquiv z.e z.t).toMatrix = (Matrix.reindexAlgEquiv K K z.e) z.t.toMatrix",

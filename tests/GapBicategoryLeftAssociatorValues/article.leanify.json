@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapBicategoryLeftAssociatorValues.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallBicategory C] (S : JFBiLeftAsVQInputOf C),\n  (CategoryTheory.Bicategory.associatorNatIsoLeftCat S.A S.g S.h).hom.toNatTrans.app S.f =\n    (CategoryTheory.Bicategory.associatorNatIsoLeft S.A S.g S.h).hom.app S.f",

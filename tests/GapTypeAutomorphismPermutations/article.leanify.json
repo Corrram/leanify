@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapTypeAutomorphismPermutations.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBTypeAutPermIso),\n  have X := x;\n  have e := CategoryTheory.Aut.isoPerm;\n  CategoryTheory.CategoryStruct.comp e.hom e.inv = CategoryTheory.CategoryStruct.id ↧(CategoryTheory.Aut X)",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapTypeAutomorphismPermutations.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBTypeAutPermEquiv),\n  Sigma.casesOn x fun X x =>\n    have e := CategoryTheory.Aut.mulEquivPerm;\n    e (e.symm x) = x",

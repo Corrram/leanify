@@ -44,7 +44,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapActionStabilizerProjectionValues.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (S : JFAcStPrVQInputOf),\n  (CategoryTheory.ActionCategory.π S.G S.X).map ((CategoryTheory.ActionCategory.stabilizerIsoEnd S.G S.x) S.u) = ↑S.u",

@@ -97,7 +97,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapImageUniversalArrows.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBImageComparison0),\n  Sigma.casesOn x fun C snd =>\n    Sigma.casesOn snd fun c snd =>\n      Sigma.casesOn snd fun X snd =>\n        Sigma.casesOn snd fun Y snd =>\n          Sigma.casesOn snd fun f snd =>\n            Prod.casesOn snd fun F s => CategoryTheory.CategoryStruct.comp F.e (F.toMonoIsImage.lift s) = s.e",
@@ -119,7 +119,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapImageUniversalArrows.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBImageComparison1),\n  Sigma.casesOn x fun C snd =>\n    Sigma.casesOn snd fun c snd =>\n      Sigma.casesOn snd fun X snd =>\n        Sigma.casesOn snd fun Y snd =>\n          Sigma.casesOn snd fun f snd =>\n            Prod.casesOn snd fun fst s =>\n              PLift.casesOn fst fun h =>\n                CategoryTheory.CategoryStruct.comp (CategoryTheory.Limits.Image.monoFactorisation f).e\n                    ((CategoryTheory.Limits.Image.isImage f).lift s) =\n                  s.e",
@@ -141,7 +141,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapImageUniversalArrows.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBImageComparison2),\n  Sigma.casesOn x fun C snd =>\n    Sigma.casesOn snd fun c snd =>\n      Sigma.casesOn snd fun X snd =>\n        Sigma.casesOn snd fun Y snd =>\n          Sigma.casesOn snd fun f snd =>\n            Prod.casesOn snd fun fst s =>\n              PLift.casesOn fst fun h =>\n                CategoryTheory.CategoryStruct.comp (CategoryTheory.Limits.Image.monoFactorisation f).e\n                    ((CategoryTheory.Limits.Image.imageFactorisation f).isImage.lift s) =\n                  s.e",

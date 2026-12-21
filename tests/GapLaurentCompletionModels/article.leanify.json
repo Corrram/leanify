@@ -123,7 +123,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapLaurentCompletionModels.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBLaurentComparison0),\n  Sigma.casesOn x fun K snd =>\n    Sigma.casesOn snd fun k x =>\n      have e := LaurentSeries.LaurentSeriesRingEquiv K;\n      e.symm (e x) = x",
@@ -145,7 +145,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapLaurentCompletionModels.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBLaurentComparison1),\n  Sigma.casesOn x fun K snd =>\n    Sigma.casesOn snd fun k x =>\n      have e := LaurentSeries.LaurentSeriesAlgEquiv K;\n      e.symm (e x) = x",
@@ -167,7 +167,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapLaurentCompletionModels.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBLaurentComparison2),\n  Sigma.casesOn x fun K snd =>\n    Sigma.casesOn snd fun k x =>\n      have e := LaurentSeries.comparePkg K;\n      e (e.symm x) = x",
@@ -189,7 +189,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapLaurentCompletionModels.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBLaurentComparison3),\n  Sigma.casesOn x fun K snd =>\n    Sigma.casesOn snd fun k x =>\n      have e := LaurentSeries.ratfuncAdicComplRingEquiv K;\n      e (e.symm x) = x",

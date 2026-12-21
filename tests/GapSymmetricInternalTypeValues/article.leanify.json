@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapSymmetricInternalTypeValues.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (S : JFSyInTyVlQInputOf),\n  have i := TypeCat.SymmetricRelation.ofSymmetric;\n  CategoryTheory.CategoryStruct.comp i.s (TypeCat.p₁OfRel S.φ) = TypeCat.p₂OfRel S.φ",

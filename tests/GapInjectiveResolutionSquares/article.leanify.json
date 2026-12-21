@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapInjectiveResolutionSquares.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBInjectiveResolutionSquare0),\n  Sigma.casesOn x fun C snd =>\n    Sigma.casesOn snd fun c snd =>\n      Sigma.casesOn snd fun a snd =>\n        Sigma.casesOn snd fun X snd =>\n          Sigma.casesOn snd fun Y snd =>\n            Prod.casesOn snd fun f snd =>\n              Prod.casesOn snd fun P Q =>\n                CategoryTheory.CategoryStruct.comp (Q.cocomplex.d 0 1)\n                    (CategoryTheory.InjectiveResolution.descFOne f P Q) =\n                  CategoryTheory.CategoryStruct.comp (CategoryTheory.InjectiveResolution.descFZero f P Q)\n                    (P.cocomplex.d 0 1)",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapInjectiveResolutionSquares.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBInjectiveResolutionSquare1),\n  Sigma.casesOn x fun C snd =>\n    Sigma.casesOn snd fun c snd =>\n      Sigma.casesOn snd fun a snd =>\n        Sigma.casesOn snd fun X snd =>\n          Sigma.casesOn snd fun Y snd =>\n            Prod.casesOn snd fun f snd =>\n              Prod.casesOn snd fun P Q =>\n                have d :=\n                  P.descFSucc Q 0 (CategoryTheory.InjectiveResolution.descFZero f P Q)\n                    (CategoryTheory.InjectiveResolution.descFOne f P Q) ⋯;\n                CategoryTheory.CategoryStruct.comp (Q.cocomplex.d 1 2) d.fst =\n                  CategoryTheory.CategoryStruct.comp (CategoryTheory.InjectiveResolution.descFOne f P Q)\n                    (P.cocomplex.d 1 2)",

@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapComponentInclusionProjectionValues.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFCmInPrVaQInputOf C), ((CategoryTheory.inclusion S.j).obj S.X).fst = S.j",

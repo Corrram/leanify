@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapPowerBasisRecognition.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBPowerBasisRecognition),\n  Sigma.casesOn x fun R snd =>\n    Sigma.casesOn snd fun r snd =>\n      Sigma.casesOn snd fun S snd =>\n        Sigma.casesOn snd fun s snd =>\n          Sigma.casesOn snd fun a snd =>\n            Sigma.casesOn snd fun n snd =>\n              Sigma.casesOn snd fun B snd =>\n                Sigma.casesOn snd fun x snd =>\n                  Sigma.casesOn snd fun e snd => PLift.casesOn snd fun h => (B.PowerBasis e h).gen = x",

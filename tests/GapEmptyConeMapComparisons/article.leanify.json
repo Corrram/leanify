@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapEmptyConeMapComparisons.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBMappedEmptyCone),\n  Sigma.casesOn x fun C snd =>\n    Sigma.casesOn snd fun c snd =>\n      Sigma.casesOn snd fun G snd =>\n        Sigma.casesOn snd fun X x =>\n          have e := CategoryTheory.Limits.isLimitMapConeEmptyConeEquiv G X;\n          e (e.symm x) = x",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapEmptyConeMapComparisons.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBMappedEmptyCocone),\n  Sigma.casesOn x fun C snd =>\n    Sigma.casesOn snd fun c snd =>\n      Sigma.casesOn snd fun G snd =>\n        Sigma.casesOn snd fun X x =>\n          have e := CategoryTheory.Limits.isColimitMapCoconeEmptyCoconeEquiv G X;\n          e (e.symm x) = x",

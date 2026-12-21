@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapQuadraticGeneratorChanges.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (R : Type) [inst : CommRing R] (D : QuadraticAffineChange R),\n  (let a := D.1;\n    let b := D.2.1;\n    let u := D.2.2.1;\n    let k := D.2.2.2;\n    ⟨a, ⟨b, (QuadraticAlgebra.changeGenerator a b (↑u) k ⋯ ⋯) QuadraticAlgebra.omega⟩⟩) =\n    let a := D.1;\n    let b := D.2.1;\n    have u := D.2.2.1;\n    have k := D.2.2.2;\n    ⟨a, ⟨b, ↑u • QuadraticAlgebra.omega + (algebraMap R (QuadraticAlgebra R D.1 D.2.1)) k⟩⟩",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapQuadraticGeneratorChanges.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (R : Type) [inst : CommRing R] (D : QuadraticAffineChange R),\n  (let a := D.1;\n    let b := D.2.1;\n    let u := D.2.2.1;\n    let k := D.2.2.2;\n    ⟨a, ⟨b, (QuadraticAlgebra.changeGenerator a b (↑u) k ⋯ ⋯) QuadraticAlgebra.omega⟩⟩) =\n    let a := D.1;\n    let b := D.2.1;\n    let u := D.2.2.1;\n    let k := D.2.2.2;\n    ⟨a, ⟨b, (QuadraticAlgebra.changeGeneratorEquiv a b u k ⋯ ⋯) QuadraticAlgebra.omega⟩⟩",

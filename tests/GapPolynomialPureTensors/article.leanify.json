@@ -44,7 +44,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapPolynomialPureTensors.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (D : PolynomialPureInput),\n  ⟨D, (PolynomialModule.polynomialTensorProductLEquivPolynomialModule D.R D.M) (D.p ⊗ₜ[D.R] D.v)⟩ =\n    ⟨D, D.p • (PolynomialModule.lsingle D.R 0) D.v⟩",

@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapSemiRingCatCompatibleFamilies.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBConstantSectionSemiRingCat),\n  Sigma.casesOn x fun J snd => Sigma.casesOn snd fun j F => 1 ∈ SemiRingCat.sectionsSubsemiring F",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapSemiRingCatCompatibleFamilies.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBLimitProjectionSemiRingCat),\n  Sigma.casesOn x fun J snd =>\n    Sigma.casesOn snd fun j snd => Prod.casesOn snd fun F i => (SemiRingCat.limitπRingHom F i) 1 = 1",

@@ -44,7 +44,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapQuotientScalarSums.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (D : QuotientScalarInput),\n  ⟨D, RingQuot.smul D.u D.c (RingQuot.natCast D.u D.n + RingQuot.intCast D.u D.z)⟩ =\n    ⟨D, (RingQuot.mkAlgHom D.R D.u) (D.c • (↑D.n + ↑D.z))⟩",

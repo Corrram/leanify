@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapInducedEndProducts.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFInEndPrQInputOf C),\n  CategoryTheory.InducedCategory.endEquiv (S.a * S.b) =\n    CategoryTheory.InducedCategory.endEquiv S.a * CategoryTheory.InducedCategory.endEquiv S.b",

@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapGaloisQuotientArrowValues.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFGaQuArVlQInputOf C),\n  have i := CategoryTheory.PreGaloisCategory.isTerminalQuotientOfIsGalois S.X;\n  ∀ (f : S.Y ⟶ CategoryTheory.Limits.colimit (CategoryTheory.SingleObj.functor (CategoryTheory.Aut.toEnd S.X))),\n    f = i.from S.Y",

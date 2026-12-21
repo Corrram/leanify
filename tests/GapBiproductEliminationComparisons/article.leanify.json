@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapBiproductEliminationComparisons.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBBiprodIsoElimination),\n  Sigma.casesOn x fun C snd =>\n    Sigma.casesOn snd fun c snd =>\n      Sigma.casesOn snd fun a snd =>\n        Sigma.casesOn snd fun fst snd =>\n          PLift.casesOn (motive := fun x =>\n            (X : C) ×\n                (Y : C) ×\n                  (U : C) ×\n                    (V : C) ×\n                      (f : X ⊞ Y ≅ U ⊞ V) ×\n                        PLift\n                          (CategoryTheory.IsIso\n                            (CategoryTheory.CategoryStruct.comp CategoryTheory.Limits.biprod.inl\n                              (CategoryTheory.CategoryStruct.comp f.hom CategoryTheory.Limits.biprod.fst))) →\n              Prop)\n            fst\n            (fun h snd =>\n              Sigma.casesOn snd fun X snd =>\n                Sigma.casesOn snd fun Y snd =>\n                  Sigma.casesOn snd fun U snd =>\n                    Sigma.casesOn snd fun V snd =>\n                      Sigma.casesOn snd fun f snd =>\n                        PLift.casesOn snd fun t =>\n                          have e := CategoryTheory.Biprod.isoElim f;\n                          CategoryTheory.CategoryStruct.comp e.hom e.inv = CategoryTheory.CategoryStruct.id Y)\n            snd",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapBiproductEliminationComparisons.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBBiprodIsoBlockElimination),\n  Sigma.casesOn x fun C snd =>\n    Sigma.casesOn snd fun c snd =>\n      Sigma.casesOn snd fun a snd =>\n        Sigma.casesOn snd fun fst snd =>\n          PLift.casesOn (motive := fun x =>\n            (X : C) ×\n                (Y : C) ×\n                  (U : C) ×\n                    (V : C) ×\n                      (f : X ⟶ U) ×\n                        (g : X ⟶ V) ×\n                          (j : Y ⟶ U) ×\n                            (k : Y ⟶ V) ×\n                              PLift (CategoryTheory.IsIso f) ×\n                                PLift (CategoryTheory.IsIso (CategoryTheory.Biprod.ofComponents f g j k)) →\n              Prop)\n            fst\n            (fun h snd =>\n              Sigma.casesOn snd fun X snd =>\n                Sigma.casesOn snd fun Y snd =>\n                  Sigma.casesOn snd fun U snd =>\n                    Sigma.casesOn snd fun V snd =>\n                      Sigma.casesOn snd fun f snd =>\n                        Sigma.casesOn snd fun g snd =>\n                          Sigma.casesOn snd fun j snd =>\n                            Sigma.casesOn snd fun k snd =>\n                              Prod.casesOn snd fun fst snd =>\n                                PLift.casesOn fst fun t =>\n                                  PLift.casesOn snd fun r =>\n                                    have e := CategoryTheory.Biprod.isoElim' f g j k;\n                                    CategoryTheory.CategoryStruct.comp e.inv e.hom = CategoryTheory.CategoryStruct.id V)\n            snd",

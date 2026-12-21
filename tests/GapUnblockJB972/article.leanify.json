@@ -96,7 +96,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB972.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (z : JBTruncationTowerOf),\n  z.w ((SSet.Truncated.trunc z.n z.m ⋯).obj ((SSet.truncation z.n).obj z.X)) = z.w ((SSet.truncation z.m).obj z.X)",
@@ -118,7 +118,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB972.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (z : JBTruncationTowerOf),\n  (SSet.truncationCompTrunc ⋯).hom.app z.Y = CategoryTheory.CategoryStruct.id ((SSet.truncation z.m).obj z.Y)",
@@ -140,7 +140,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB972.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (z : JBTruncationTowerOf),\n  (SSet.truncation z.n).map (SSet.uliftFunctor.map z.f) =\n    (SSet.Truncated.uliftFunctor z.n).map ((SSet.truncation z.n).map z.f)",

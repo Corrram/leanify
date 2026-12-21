@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapRelativeAffineDiagrams.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBDirectedChartColimit),\n  let X := x;\n  let U := AlgebraicGeometry.Scheme.directedAffineCover X;\n  U.isColimitCoconeOfLocallyDirected.desc (AlgebraicGeometry.Scheme.Cover.coconeOfLocallyDirected U) =\n    CategoryTheory.CategoryStruct.id X",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapRelativeAffineDiagrams.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBOpenOverArrow),\n  Sigma.casesOn x fun S snd =>\n    Sigma.casesOn snd fun X snd =>\n      Sigma.casesOn snd fun Y snd =>\n        Prod.casesOn snd fun f snd =>\n          Prod.casesOn snd fun h k =>\n            have a := AlgebraicGeometry.Scheme.Hom.asOverProp (CategoryTheory.Over.Hom.left f) S;\n            a.left = CategoryTheory.Over.Hom.left f",

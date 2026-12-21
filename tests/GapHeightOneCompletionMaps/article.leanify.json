@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapHeightOneCompletionMaps.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBPrimeCompletion0),\n  Sigma.casesOn x fun v x =>\n    have e := Rat.HeightOneSpectrum.adicCompletion.padicEquiv v;\n    e.symm (e x) = x",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapHeightOneCompletionMaps.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBPrimeCompletion1),\n  Sigma.casesOn x fun v x =>\n    have localAlg := Ring.toIntAlgebra ↥(IsDedekindDomain.HeightOneSpectrum.adicCompletionIntegers ℚ v);\n    have e := Rat.HeightOneSpectrum.adicCompletionIntegers.padicIntEquiv v;\n    e.symm (e x) = x",

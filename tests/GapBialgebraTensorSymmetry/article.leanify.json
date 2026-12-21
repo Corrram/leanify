@@ -97,7 +97,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapBialgebraTensorSymmetry.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBBialgebraTensorSwap),\n  Sigma.casesOn x fun R snd =>\n    Sigma.casesOn snd fun A snd =>\n      Sigma.casesOn snd fun B snd =>\n        Sigma.casesOn snd fun a snd =>\n          Sigma.casesOn snd fun b snd =>\n            Prod.casesOn snd fun x y => (Bialgebra.TensorProduct.comm ↑R ↑A ↑B) (x ⊗ₜ[↑R] y) = y ⊗ₜ[↑R] x",
@@ -119,7 +119,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapBialgebraTensorSymmetry.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBBialgebraTensorAssoc),\n  Sigma.casesOn x fun R snd =>\n    Sigma.casesOn snd fun A snd =>\n      Sigma.casesOn snd fun B snd =>\n        Sigma.casesOn snd fun a snd =>\n          Sigma.casesOn snd fun b snd =>\n            Prod.casesOn snd fun x snd =>\n              Prod.casesOn snd fun y z =>\n                (Bialgebra.TensorProduct.assoc ↑R ↑R ↑A ↑B ↑B) (x ⊗ₜ[↑R] y ⊗ₜ[↑R] z) = x ⊗ₜ[↑R] (y ⊗ₜ[↑R] z)",
@@ -141,7 +141,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapBialgebraTensorSymmetry.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBBialgebraTensorPair),\n  Sigma.casesOn x fun R snd =>\n    Sigma.casesOn snd fun A snd =>\n      Sigma.casesOn snd fun B snd =>\n        Sigma.casesOn snd fun a snd =>\n          Sigma.casesOn snd fun b snd =>\n            Prod.casesOn snd fun f snd =>\n              Prod.casesOn snd fun g snd =>\n                Prod.casesOn snd fun x y => (Bialgebra.TensorProduct.map f g) (x ⊗ₜ[↑R] y) = f x ⊗ₜ[↑R] g y",

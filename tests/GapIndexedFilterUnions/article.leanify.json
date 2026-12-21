@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapIndexedFilterUnions.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBPrincipalBind),\n  Prod.casesOn x fun s t =>\n    ((Filter.Realizer.principal s).bind fun i => Filter.Realizer.principal (t i)).F.f ⟨(), fun x x_1 => ()⟩ =\n      ⋃ i ∈ s, t i",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapIndexedFilterUnions.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBPrincipalISup),\n  have t := x;\n  ((Filter.Realizer.iSup fun i => Filter.Realizer.principal (t i)).F.f fun x => ()) = ⋃ i, t i",

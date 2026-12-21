@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapSetCategoryRepresentativeValues.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFSetCaRepVlQInputOf C), S.s.functor.obj S.X = S.s.objEquiv S.X",

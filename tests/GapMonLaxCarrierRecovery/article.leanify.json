@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapMonLaxCarrierRecovery.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] [inst_1 : CategoryTheory.MonoidalCategory C] (S : JFMoDuMonOf C),\n  ((CategoryTheory.Mon.EquivLaxMonoidalFunctorPUnit.laxMonoidalToMon C).obj\n        ((CategoryTheory.Mon.EquivLaxMonoidalFunctorPUnit.monToLaxMonoidal C).obj S)).X =\n    S.X",

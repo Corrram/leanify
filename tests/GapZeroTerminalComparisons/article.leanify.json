@@ -123,7 +123,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapZeroTerminalComparisons.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBZeroTerminalArrow),\n  Sigma.casesOn x fun C snd =>\n    Sigma.casesOn snd fun c snd =>\n      Sigma.casesOn snd fun X snd =>\n        Sigma.casesOn snd fun Y snd => Prod.casesOn snd fun fst x => PLift.casesOn fst fun h => x = h.isTerminal.from Y",
@@ -145,7 +145,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapZeroTerminalComparisons.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBZeroTerminalIso),\n  Sigma.casesOn x fun C snd =>\n    Sigma.casesOn snd fun c snd =>\n      Sigma.casesOn snd fun X snd =>\n        Sigma.casesOn snd fun Y snd =>\n          Prod.casesOn snd fun fst x =>\n            PLift.casesOn fst fun h =>\n              have e := h.isoIsTerminal x;\n              CategoryTheory.CategoryStruct.comp e.hom e.inv = CategoryTheory.CategoryStruct.id X",
@@ -167,7 +167,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapZeroTerminalComparisons.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBChosenZeroTerminalIso),\n  Sigma.casesOn x fun C snd =>\n    Sigma.casesOn snd fun c snd =>\n      Sigma.casesOn snd fun fst snd =>\n        PLift.casesOn fst fun a =>\n          Sigma.casesOn snd fun X x =>\n            have e := CategoryTheory.Limits.HasZeroObject.zeroIsoIsTerminal x;\n            CategoryTheory.CategoryStruct.comp e.hom e.inv = CategoryTheory.CategoryStruct.id 0",
@@ -189,7 +189,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapZeroTerminalComparisons.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBChosenZeroTerminalArrow),\n  Sigma.casesOn x fun C snd =>\n    Sigma.casesOn snd fun c snd =>\n      Sigma.casesOn snd fun fst snd =>\n        PLift.casesOn (motive := fun x => (X : C) × (X ⟶ ⋯.choose) → Prop) fst\n          (fun a snd => Sigma.casesOn snd fun X x => x = CategoryTheory.Limits.HasZeroObject.zeroIsTerminal.from X) snd",

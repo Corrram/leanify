@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapFstDoubledPointValues.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (S : JFFstDoPoVQInputOf), (pointedToBipointedCompBipointedToPointedFst.hom.app S.X).toFun S.x = S.x",

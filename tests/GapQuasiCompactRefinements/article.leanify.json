@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapQuasiCompactRefinements.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBQCRefinement),\n  Sigma.casesOn x fun S snd =>\n    Subtype.casesOn snd fun U h =>\n      have this := h;\n      S.quasiCompactCover (AlgebraicGeometry.QuasiCompactCover.ulift U)",
@@ -92,7 +92,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapQuasiCompactRefinements.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBQCChart),\n  Sigma.casesOn x fun S snd =>\n    Sigma.casesOn snd fun U snd =>\n      Sigma.casesOn snd fun h i =>\n        have this := ⋯;\n        have e := AlgebraicGeometry.QuasiCompactCover.uliftHom U;\n        CategoryTheory.CategoryStruct.comp (e.h₀ i) (U.f (e.s₀ i)) = (AlgebraicGeometry.QuasiCompactCover.ulift U).f i",

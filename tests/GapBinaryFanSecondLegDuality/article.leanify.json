@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapBinaryFanSecondLegDuality.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFBnFnLgDuQInputOf C), S.A.op.inr.unop = S.A.snd",

@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapClassColimitCostructuredComponents.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFClCoCtCQInputOf C), (S.A.toCostructuredArrow.obj S.i).hom = S.A.ι.app S.i",

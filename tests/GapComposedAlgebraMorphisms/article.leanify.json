@@ -96,7 +96,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapComposedAlgebraMorphisms.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (D : AlgCatHomCompositeInput),\n  ⟨D, (AlgCat.Hom.Simps.hom D.X D.Z (CategoryTheory.CategoryStruct.comp D.f D.g)) D.v⟩ =\n    ⟨D, (AlgCat.Hom.Simps.hom D.Y D.Z D.g) ((AlgCat.Hom.Simps.hom D.X D.Y D.f) D.v)⟩",
@@ -118,7 +118,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapComposedAlgebraMorphisms.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (D : CommAlgCatHomCompositeInput),\n  ⟨D, (CommAlgCat.Hom.Simps.hom D.X D.Z (CategoryTheory.CategoryStruct.comp D.f D.g)) D.v⟩ =\n    ⟨D, (CommAlgCat.Hom.Simps.hom D.Y D.Z D.g) ((CommAlgCat.Hom.Simps.hom D.X D.Y D.f) D.v)⟩",
@@ -140,7 +140,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapComposedAlgebraMorphisms.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (D : CommBialgCatHomCompositeInput),\n  ⟨D, (CommBialgCat.Hom.Simps.hom D.X D.Z (CategoryTheory.CategoryStruct.comp D.f D.g)) D.v⟩ =\n    ⟨D, (CommBialgCat.Hom.Simps.hom D.Y D.Z D.g) ((CommBialgCat.Hom.Simps.hom D.X D.Y D.f) D.v)⟩",

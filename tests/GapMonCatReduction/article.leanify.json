@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapMonCatReduction.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (X : Type) [inst : SmallCategory X] (D : MonCatSmallNaturalDatum X),\n  ⟨D, (CategoryTheory.ConcreteCategory.hom ((MonCat.shrinkFunctorMap D.τ).app D.U)) (Shrink.mulEquiv.symm D.u)⟩ =\n    ⟨D, Shrink.mulEquiv.symm ((CategoryTheory.ConcreteCategory.hom (D.τ.app D.U)) D.u)⟩",

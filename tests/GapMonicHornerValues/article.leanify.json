@@ -44,7 +44,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapMonicHornerValues.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (D : MonicHornerInput),\n  ⟨D, ↑(certifiedHornerValue D.v ↑(Polynomial.MonicDegreeEq.mk D.p ⋯ ⋯))⟩ = ⟨D, Polynomial.eval D.v D.p⟩",

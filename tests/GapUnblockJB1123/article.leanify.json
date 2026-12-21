@@ -70,7 +70,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1123.Proofs",
    "meaningful": "True",
    "lean": "∀ (z : JBComplexCauchyOf), (Complex.cauSeqNorm z).lim = ‖CauSeq.lim z‖",
    "justification": "GapUnblockJB1123.Proofs.proof0",
@@ -91,7 +91,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1123.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (z : JBComplexCauchyOf), (Complex.cauSeqConj z).lim = Leanify.Types.star (CauSeq.lim z)",

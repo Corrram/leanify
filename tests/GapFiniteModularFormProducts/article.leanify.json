@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapFiniteModularFormProducts.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBModularFormWeightedProduct),\n  Sigma.casesOn x fun k snd =>\n    Prod.casesOn snd fun f snd => Prod.casesOn snd fun u z => (ModularForm.prod (∑ i ∈ u, k i) ⋯ f) z = ∏ i ∈ u, (f i) z",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapFiniteModularFormProducts.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBModularFormFixedProduct),\n  Sigma.casesOn x fun k snd =>\n    Prod.casesOn snd fun f snd => Prod.casesOn snd fun u z => (ModularForm.prodEqualWeights f) z = ∏ i ∈ u, (f i) z",

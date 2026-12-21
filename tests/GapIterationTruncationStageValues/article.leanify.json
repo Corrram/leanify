@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapIterationTruncationStageValues.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFItTrStVQInputOf C), (S.A.trunc ⋯).F.obj ⟨S.k, ⋯⟩ = S.A.F.obj ⟨S.k, ⋯⟩",

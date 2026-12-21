@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapRepresentableSectionLegs.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBRepresentableLeg0),\n  Sigma.casesOn x fun C snd =>\n    Sigma.casesOn snd fun c snd =>\n      Sigma.casesOn snd fun J snd =>\n        Sigma.casesOn snd fun j snd =>\n          Sigma.casesOn snd fun F snd =>\n            Sigma.casesOn snd fun X snd =>\n              Prod.casesOn snd fun a k =>\n                (CategoryTheory.Limits.coneOfSectionCompCoyoneda F (Opposite.op X) a).π.app k = ↑a k",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapRepresentableSectionLegs.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBRepresentableLeg1),\n  Sigma.casesOn x fun C snd =>\n    Sigma.casesOn snd fun c snd =>\n      Sigma.casesOn snd fun J snd =>\n        Sigma.casesOn snd fun j snd =>\n          Sigma.casesOn snd fun F snd =>\n            Sigma.casesOn snd fun X snd =>\n              Prod.casesOn snd fun a k =>\n                (CategoryTheory.Limits.coneOfSectionCompYoneda F X a).π.app k = Quiver.Hom.op (↑a k)",

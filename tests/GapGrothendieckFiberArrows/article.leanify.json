@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapGrothendieckFiberArrows.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (A : JFGroFiAQInputOf C),\n  ((CategoryTheory.Grothendieck.ι A.F A.i).map A.f).base = CategoryTheory.CategoryStruct.id A.i",

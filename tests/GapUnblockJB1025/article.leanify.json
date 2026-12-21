@@ -123,7 +123,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1025.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (z : JBCantorCodingOf), cantorSetEquivNatToBool z.x z.n = (cantorToBinary ↑z.x).get z.n",
@@ -145,7 +145,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1025.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (z : JBCantorCodingOf), cantorSetHomeomorphNatToBool z.x = cantorSetEquivNatToBool z.x",
@@ -167,7 +167,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1025.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (z : JBCantorCodingOf), cantorSetHomeomorphNatToBool.symm (cantorSetEquivNatToBool z.x) = z.x",
@@ -189,7 +189,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1025.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (z : JBCantorCodingOf),\n  cantorSpaceHomeomorphNatToCantorSpace.symm (cantorSpaceHomeomorphNatToCantorSpace (cantorSetEquivNatToBool z.x)) =\n    cantorSetEquivNatToBool z.x",

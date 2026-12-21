@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapRootBaseChangeCoordinates.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBMonicPowerGenerator),\n  Sigma.casesOn x fun R snd =>\n    Sigma.casesOn snd fun r snd =>\n      Sigma.casesOn snd fun S snd =>\n        Sigma.casesOn snd fun s snd =>\n          Sigma.casesOn snd fun a snd => Sigma.casesOn snd fun f h => h.powerBasis.gen = h.root",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapRootBaseChangeCoordinates.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBTensorRootCoordinates),\n  Sigma.casesOn x fun R snd =>\n    Sigma.casesOn snd fun r snd =>\n      Sigma.casesOn snd fun S snd =>\n        Sigma.casesOn snd fun s snd =>\n          Sigma.casesOn snd fun a snd =>\n            Sigma.casesOn snd fun T snd =>\n              Sigma.casesOn snd fun t snd =>\n                Sigma.casesOn snd fun b snd =>\n                  Sigma.casesOn snd fun f snd =>\n                    Sigma.casesOn snd fun g snd =>\n                      Prod.casesOn snd fun fst x =>\n                        PLift.casesOn fst fun h =>\n                          have e := AdjoinRoot.tensorAlgEquiv f g h;\n                          e (e.symm x) = x",

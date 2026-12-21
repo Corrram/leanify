@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapTransfiniteSuccessorTargets.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFTfSuTaVlQInputOf C),\n  CategoryTheory.CategoryStruct.comp\n      (CategoryTheory.Arrow.Hom.right\n        (CategoryTheory.Arrow.Hom.right\n          (CategoryTheory.SmallObject.iterationFunctorMapSuccAppArrowIso S.I S.κ S.f S.j).hom))\n      (CategoryTheory.Arrow.Hom.right\n        (((CategoryTheory.SmallObject.iterationFunctor S.I S.κ).map (CategoryTheory.homOfLE ⋯)).app S.f)) =\n    CategoryTheory.CategoryStruct.id\n      (CategoryTheory.Arrow.mk\n            (((CategoryTheory.SmallObject.iterationFunctor S.I S.κ).map (CategoryTheory.homOfLE ⋯)).app\n              S.f)).right.right",

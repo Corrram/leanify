@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapWhiskeredBicones.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBWhiskerBiconeCone),\n  Sigma.casesOn x fun C snd =>\n    Sigma.casesOn snd fun c snd =>\n      Sigma.casesOn snd fun z snd =>\n        Sigma.casesOn snd fun I snd =>\n          Sigma.casesOn snd fun F snd =>\n            Sigma.casesOn snd fun J snd =>\n              Prod.casesOn snd fun a g =>\n                have e := a.whiskerToCone g;\n                CategoryTheory.CategoryStruct.comp e.hom e.inv = CategoryTheory.CategoryStruct.id (a.whisker g).toCone",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapWhiskeredBicones.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBWhiskerBiconeCocone),\n  Sigma.casesOn x fun C snd =>\n    Sigma.casesOn snd fun c snd =>\n      Sigma.casesOn snd fun z snd =>\n        Sigma.casesOn snd fun I snd =>\n          Sigma.casesOn snd fun F snd =>\n            Sigma.casesOn snd fun J snd =>\n              Prod.casesOn snd fun a g =>\n                have e := a.whiskerToCocone g;\n                CategoryTheory.CategoryStruct.comp e.inv e.hom =\n                  CategoryTheory.CategoryStruct.id\n                    ((CategoryTheory.Limits.Cocone.precompose (CategoryTheory.Discrete.functorComp F ⇑g).hom).obj\n                      (CategoryTheory.Limits.Cocone.whisker\n                        (CategoryTheory.Discrete.functor (CategoryTheory.Discrete.mk ∘ ⇑g)) a.toCocone))",

@@ -96,7 +96,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1166.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (z : JBPathAssemblyOf),\n  (have x := z.hC;\n    z.w (z.R.map z.F).P) =\n    have x := z.hC;\n    z.w (z.F.obj z.R.P)",
@@ -118,7 +118,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1166.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (z : JBPathAssemblyOf),\n  have x := z.hC;\n  (z.R.toFullSubcategory ⋯).P.obj = z.R.P",
@@ -140,7 +140,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1166.Proofs",
    "meaningful": "True",
    "lean": "∀ (z : JBPathAssemblyOf),\n  have x := z.hC;\n  (z.R.map z.F).p₀ = z.F.map z.R.p₀",
    "justification": "GapUnblockJB1166.Proofs.proof2",

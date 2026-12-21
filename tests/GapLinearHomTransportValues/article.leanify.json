@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapLinearHomTransportValues.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFLiHoTrVaVQInputOf C),\n  (CategoryTheory.Linear.homCongr S.R S.i S.j) S.f =\n    CategoryTheory.CategoryStruct.comp (CategoryTheory.CategoryStruct.comp S.i.inv S.f) S.j.hom",

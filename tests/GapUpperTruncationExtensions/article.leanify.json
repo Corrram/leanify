@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUpperTruncationExtensions.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBUpperTruncationExtension),\n  Sigma.casesOn x fun C snd =>\n    Sigma.casesOn snd fun c snd =>\n      Sigma.casesOn snd fun a snd =>\n        Sigma.casesOn snd fun I snd =>\n          Sigma.casesOn snd fun J snd =>\n            Sigma.casesOn snd fun s snd =>\n              Sigma.casesOn snd fun t snd =>\n                Sigma.casesOn snd fun e snd =>\n                  Prod.casesOn snd fun fst K =>\n                    PLift.casesOn fst fun h =>\n                      have e_1 := K.truncLEIso e;\n                      CategoryTheory.CategoryStruct.comp e_1.hom e_1.inv =\n                        CategoryTheory.CategoryStruct.id (K.truncLE e)",

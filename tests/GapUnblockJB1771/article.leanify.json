@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1771.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (E : Type) [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E] (z : JBProjectiveDualSpansOf E),\n  (Subspace.dualAnnihilatorGci ℝ E).choice (OrderDual.toDual z.V.dualAnnihilator) ⋯ = z.V",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1771.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (E : Type) [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E] (z : JBProjectiveDualSpansOf E),\n  z.V.dualAnnihilator.dualCoannihilator = z.V",

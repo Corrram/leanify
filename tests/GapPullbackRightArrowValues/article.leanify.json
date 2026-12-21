@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapPullbackRightArrowValues.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFPlRtArQInputOf C),\n  CategoryTheory.Arrow.Hom.left (S.U.mapArrowRight S.V S.α) =\n    (S.F.obj (Opposite.op S.f.right)).map (CategoryTheory.Arrow.Hom.left S.α)",

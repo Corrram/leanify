@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapBoundedSingleComparisons.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBBoundedSingleMapIso0),\n  Sigma.casesOn x fun C snd =>\n    Sigma.casesOn snd fun c snd =>\n      Sigma.casesOn snd fun a snd =>\n        Sigma.casesOn snd fun fst snd =>\n          PLift.casesOn fst fun h =>\n            Sigma.casesOn snd fun fst snd =>\n              PLift.casesOn fst fun z =>\n                Sigma.casesOn snd fun X snd =>\n                  Sigma.casesOn snd fun Y snd =>\n                    Prod.casesOn snd fun n f =>\n                      have e := (HomotopyCategory.Plus.singleFunctor C n).mapIso f;\n                      CategoryTheory.CategoryStruct.comp e.hom e.inv =\n                        CategoryTheory.CategoryStruct.id ((HomotopyCategory.Plus.singleFunctor C n).obj X)",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapBoundedSingleComparisons.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBBoundedSingleMapIso1),\n  Sigma.casesOn x fun C snd =>\n    Sigma.casesOn snd fun c snd =>\n      Sigma.casesOn snd fun a snd =>\n        Sigma.casesOn snd fun fst snd =>\n          PLift.casesOn fst fun h =>\n            Sigma.casesOn snd fun fst snd =>\n              PLift.casesOn fst fun z =>\n                Sigma.casesOn snd fun X snd =>\n                  Sigma.casesOn snd fun Y snd =>\n                    Prod.casesOn snd fun n f =>\n                      have e :=\n                        (HomotopyCategory.Plus.fullyFaithfulι C).preimageIso\n                          ((HomotopyCategory.Plus.ι C).mapIso\n                            (((HomotopyCategory.Plus.singleFunctors C).functor n).mapIso f));\n                      CategoryTheory.CategoryStruct.comp e.hom e.inv =\n                        CategoryTheory.CategoryStruct.id (((HomotopyCategory.Plus.singleFunctors C).functor n).obj X)",

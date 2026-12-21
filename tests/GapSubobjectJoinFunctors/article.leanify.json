@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapSubobjectJoinFunctors.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (A : JFSbJnFnQInputOf C), A.Y ≤ (CategoryTheory.Subobject.sup.obj A.Y).obj A.Z",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapSubobjectJoinFunctors.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (A : JFSbJnFnQInputOf C), A.Z ≤ (CategoryTheory.Subobject.sup.obj A.Y).obj A.Z",

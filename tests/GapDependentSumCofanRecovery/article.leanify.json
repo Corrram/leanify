@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapDependentSumCofanRecovery.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) (S : JFDpSmCfQInputOf C),\n  (CategoryTheory.Limits.CofanTypes.equivOfIsColimit ⋯).symm\n      (CategoryTheory.Limits.CofanTypes.fromSigma S.F S.A ⟨S.i, S.x⟩) =\n    ⟨S.i, S.x⟩",

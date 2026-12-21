@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapRightOppositeIdentityComponentValues.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFRiOpIdCoVQInputOf C),\n  (CategoryTheory.Functor.rightOpId C).hom.app S.X =\n    CategoryTheory.CategoryStruct.id ((CategoryTheory.Functor.id Cᵒᵖ).rightOp.obj S.X)",

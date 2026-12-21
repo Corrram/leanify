@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapBiproductComplexRetractions.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBBiproductShortRetraction),\n  Sigma.casesOn x fun C snd =>\n    Sigma.casesOn snd fun c snd =>\n      Sigma.casesOn snd fun a snd =>\n        Prod.casesOn snd fun X Y =>\n          CategoryTheory.CategoryStruct.comp CategoryTheory.Limits.biprod.inl\n              (CategoryTheory.ShortComplex.Splitting.ofHasBinaryBiproduct X Y).r =\n            CategoryTheory.CategoryStruct.id X",

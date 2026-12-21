@@ -97,7 +97,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapPreadditiveCompositionMaps.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBPreadditiveComposition0),\n  Sigma.casesOn x fun C snd =>\n    Sigma.casesOn snd fun c snd =>\n      Sigma.casesOn snd fun a snd =>\n        Sigma.casesOn snd fun X snd =>\n          Sigma.casesOn snd fun Y snd =>\n            Sigma.casesOn snd fun Z snd =>\n              Prod.casesOn snd fun u snd =>\n                Prod.casesOn snd fun x y =>\n                  have f := CategoryTheory.Preadditive.leftComp Z u;\n                  f (x + y) = f x + f y",
@@ -119,7 +119,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapPreadditiveCompositionMaps.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBPreadditiveComposition1),\n  Sigma.casesOn x fun C snd =>\n    Sigma.casesOn snd fun c snd =>\n      Sigma.casesOn snd fun a snd =>\n        Sigma.casesOn snd fun X snd =>\n          Sigma.casesOn snd fun Y snd =>\n            Sigma.casesOn snd fun Z snd =>\n              Prod.casesOn snd fun u snd =>\n                Prod.casesOn snd fun x y =>\n                  have f := CategoryTheory.Preadditive.rightComp X u;\n                  f (x + y) = f x + f y",
@@ -141,7 +141,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapPreadditiveCompositionMaps.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBPreadditiveComposition2),\n  Sigma.casesOn x fun C snd =>\n    Sigma.casesOn snd fun c snd =>\n      Sigma.casesOn snd fun a snd =>\n        Sigma.casesOn snd fun X snd =>\n          Sigma.casesOn snd fun Y snd =>\n            Sigma.casesOn snd fun Z snd =>\n              Prod.casesOn snd fun x y =>\n                have f := CategoryTheory.Preadditive.compHom;\n                f (x + y) = f x + f y",

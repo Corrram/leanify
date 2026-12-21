@@ -97,7 +97,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapRelativeNormalizationMaps.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBNormalizationFactor),\n  Sigma.casesOn x fun X snd =>\n    Sigma.casesOn snd fun Y snd =>\n      Sigma.casesOn snd fun f snd =>\n        Prod.casesOn snd fun h k =>\n          CategoryTheory.CategoryStruct.comp (AlgebraicGeometry.Scheme.Hom.toNormalization f)\n              (AlgebraicGeometry.Scheme.Hom.fromNormalization f) =\n            f",
@@ -119,7 +119,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapRelativeNormalizationMaps.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBNormalizationChart),\n  Sigma.casesOn x fun X snd =>\n    Sigma.casesOn snd fun Y snd =>\n      Sigma.casesOn snd fun f snd =>\n        Prod.casesOn snd fun h snd =>\n          Prod.casesOn snd fun k U =>\n            (TopologicalSpace.Opens.map (AlgebraicGeometry.Scheme.Hom.fromNormalization f).base).obj ↑U =\n              AlgebraicGeometry.Scheme.Hom.opensRange ((AlgebraicGeometry.Scheme.Hom.normalizationOpenCover f).f U)",
@@ -141,7 +141,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapRelativeNormalizationMaps.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBNormalizationSections),\n  Sigma.casesOn x fun X snd =>\n    Sigma.casesOn snd fun Y snd =>\n      Sigma.casesOn snd fun f snd =>\n        Prod.casesOn snd fun h snd =>\n          Prod.casesOn snd fun k U =>\n            have e := AlgebraicGeometry.Scheme.Hom.normalizationObjIso f ⋯;\n            CategoryTheory.CategoryStruct.comp e.hom e.inv =\n              CategoryTheory.CategoryStruct.id\n                ((AlgebraicGeometry.Scheme.Hom.normalization f).presheaf.obj\n                  (Opposite.op\n                    ((TopologicalSpace.Opens.map (AlgebraicGeometry.Scheme.Hom.fromNormalization f).base).obj ↑U)))",

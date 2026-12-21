@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapContinuousCompositionPushforwardComponents.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFContCoPuCoVQInputOf C),\n  (S.F.sheafPushforwardContinuousComp S.G S.A S.J S.K S.L).hom.app S.P =\n    CategoryTheory.CategoryStruct.id\n      (((S.G.sheafPushforwardContinuous S.A S.K S.L).comp (S.F.sheafPushforwardContinuous S.A S.J S.K)).obj S.P)",

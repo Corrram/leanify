@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapOplaxModificationVerticalCompositionValues.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallBicategory C] (S : JFOpMoVerVaQInputOf C),\n  (S.f.vcomp S.g).app S.X = CategoryTheory.CategoryStruct.comp (S.f.app S.X) (S.g.app S.X)",

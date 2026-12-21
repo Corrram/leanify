@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapIndexedGroupoidFanValues.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (S : JFInGrFaVlQInputOf),\n  have i := CategoryTheory.Grpd.piLimitFanIsLimit S.F;\n  ∀ (j : CategoryTheory.Limits.IsLimit (CategoryTheory.Grpd.piLimitFan S.F)), i = j",

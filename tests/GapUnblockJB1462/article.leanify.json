@@ -70,7 +70,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1462.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (z : JBSuccessiveGluingOf),\n  (let x := z.ms;\n    have x_1 := ⋯;\n    have x_2 := ⋯;\n    Leanify.Types.dist (GromovHausdorff.optimalGHInjl (z.X z.n) (z.X (z.n + 1)) z.x)\n      (GromovHausdorff.optimalGHInjl (z.X z.n) (z.X (z.n + 1)) z.y)) =\n    have x := z.ms;\n    have x_1 := ⋯;\n    have x_2 := ⋯;\n    Leanify.Types.dist z.x z.y",
@@ -92,7 +92,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1462.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (z : JBSuccessiveGluingOf),\n  let x := z.ms;\n  have x_1 := ⋯;\n  have x_2 := ⋯;\n  Leanify.Types.dist (GromovHausdorff.optimalGHInjr (z.X z.n) (z.X (z.n + 1)) z.p)\n      (GromovHausdorff.optimalGHInjr (z.X z.n) (z.X (z.n + 1)) z.q) =\n    Leanify.Types.dist z.p z.q",

@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapCoverByImageMembership.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFCvImMeQInputOf C),\n  (CategoryTheory.Sieve.coverByImage S.F S.Y).arrows (CategoryTheory.CategoryStruct.comp S.f S.g)",

@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapSigmaIsomorphismComponents.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFSmIsoCQInputOf C),\n  (CategoryTheory.Sigma.natIso fun i => S.h i ≪≫ (CategoryTheory.Sigma.inclDesc S.G i).symm).hom.app ⟨S.i, S.X⟩ =\n    (CategoryTheory.Sigma.descUniq S.G S.F S.h).hom.app ⟨S.i, S.X⟩",

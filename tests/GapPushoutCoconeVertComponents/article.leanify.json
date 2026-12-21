@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapPushoutCoconeVertComponents.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFPushVertCpQInputOf C),\n  (S.t.pasteVert S.u ⋯).inr = CategoryTheory.CategoryStruct.comp S.t.inr S.u.inr",

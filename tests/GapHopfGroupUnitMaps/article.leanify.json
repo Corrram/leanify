@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapHopfGroupUnitMaps.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBGroupLikeUnitProduct),\n  Sigma.casesOn x fun R snd =>\n    Sigma.casesOn snd fun r snd =>\n      Sigma.casesOn snd fun A snd =>\n        Sigma.casesOn snd fun s snd =>\n          Sigma.casesOn snd fun b snd =>\n            Prod.casesOn snd fun x y =>\n              (GroupLike.toUnits R) (x * y) = (GroupLike.toUnits R) x * (GroupLike.toUnits R) y",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapHopfGroupUnitMaps.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBBialgebraCounitSum),\n  Sigma.casesOn x fun R snd =>\n    Sigma.casesOn snd fun r snd =>\n      Sigma.casesOn snd fun A snd =>\n        Sigma.casesOn snd fun s snd =>\n          Sigma.casesOn snd fun b snd =>\n            Prod.casesOn snd fun x y =>\n              have f := Bialgebra.counitBialgHom R A;\n              f (x + y) = f x + f y",

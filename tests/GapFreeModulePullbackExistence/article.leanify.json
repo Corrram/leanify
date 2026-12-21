@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapFreeModulePullbackExistence.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBFreeModulePullback),\n  Sigma.casesOn x fun C snd =>\n    Sigma.casesOn snd fun c snd =>\n      Sigma.casesOn snd fun R snd =>\n        Sigma.casesOn snd fun S snd =>\n          Sigma.casesOn snd fun F snd =>\n            Prod.casesOn snd fun f X =>\n              PresheafOfModules.pullbackObjIsDefined f ((PresheafOfModules.free S).obj (CategoryTheory.yoneda.obj X))",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapFreeModulePullbackExistence.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBFreeModuleCorepresentable),\n  Sigma.casesOn x fun C snd =>\n    Sigma.casesOn snd fun c snd =>\n      Sigma.casesOn snd fun R snd =>\n        Sigma.casesOn snd fun S snd =>\n          Sigma.casesOn snd fun F snd =>\n            Prod.casesOn snd fun f snd =>\n              Sigma.casesOn snd fun X snd =>\n                Sigma.casesOn snd fun M x =>\n                  have e := (PresheafOfModules.pushforwardCompCoyonedaFreeYonedaCorepresentableBy f X).homEquiv;\n                  e.symm (e x) = x",

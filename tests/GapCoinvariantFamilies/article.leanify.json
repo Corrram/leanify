@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapCoinvariantFamilies.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBCoinvariantFamily),\n  Sigma.casesOn x fun R snd =>\n    Sigma.casesOn snd fun r snd =>\n      Sigma.casesOn snd fun M snd =>\n        Sigma.casesOn snd fun m snd =>\n          Sigma.casesOn snd fun a snd =>\n            Sigma.casesOn snd fun G snd =>\n              Sigma.casesOn snd fun g snd =>\n                Sigma.casesOn snd fun ρ snd =>\n                  Sigma.casesOn snd fun I snd =>\n                    Sigma.casesOn snd fun d x =>\n                      have e := ρ.coinvariantsFinsuppLEquiv I;\n                      e (e.symm x) = x",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapCoinvariantFamilies.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBFamilyCoinvariantMaps),\n  Sigma.casesOn x fun R snd =>\n    Sigma.casesOn snd fun r snd =>\n      Sigma.casesOn snd fun M snd =>\n        Sigma.casesOn snd fun m snd =>\n          Sigma.casesOn snd fun a snd =>\n            Sigma.casesOn snd fun G snd =>\n              Sigma.casesOn snd fun g snd =>\n                Sigma.casesOn snd fun ρ snd =>\n                  Sigma.casesOn snd fun I snd =>\n                    Sigma.casesOn snd fun d x => (ρ.finsuppToCoinvariants I) ((ρ.coinvariantsToFinsupp I) x) = x",

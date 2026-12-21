@@ -123,7 +123,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB847.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (E : Type) [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E] (z : JBGTwoMotionOf E),\n  have x := z.h;\n  have x_1 := ⋯;\n  z.P.root z.i ∈ RootPairing.EmbeddedG2.allRoots z.P",
@@ -145,7 +145,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB847.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (E : Type) [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E] (z : JBGTwoMotionOf E),\n  have x := z.h;\n  (RootPairing.EmbeddedG2.allRoots z.P).Nodup",
@@ -167,7 +167,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB847.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (E : Type) [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E] (z : JBGTwoMotionOf E),\n  have x := z.h;\n  have x_1 := ⋯;\n  ↑((RootPairing.EmbeddedG2.indexEquivAllRoots z.P) z.i) = z.P.root z.i",
@@ -189,7 +189,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB847.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (E : Type) [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E] (z : JBGTwoMotionOf E),\n  have x := z.h;\n  have x_1 := ⋯;\n  Submodule.span ℝ (Set.range ⇑(RootPairing.EmbeddedG2.basis z.P)) = ⊤",

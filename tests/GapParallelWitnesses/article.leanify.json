@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapParallelWitnesses.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBParallelWitness),\n  Sigma.casesOn x fun S snd =>\n    Subtype.casesOn snd fun a h =>\n      have w := Computation.parallelRec (fun n => { c // c ∈ S ∧ n ∈ c }) (fun c hc n hn => ⟨c, ⋯⟩) h;\n      ↑w ∈ S ∧ a ∈ ↑w",

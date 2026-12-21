@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapStructuredAdjointTranspositionValues.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFStAdTrVaJeQInputOf C),\n  (CategoryTheory.leftAdjointOfStructuredArrowInitialsAux S.G S.A S.B) S.f =\n    CategoryTheory.CategoryStruct.comp (⊥_ CategoryTheory.StructuredArrow S.A S.G).hom (S.G.map S.f)",

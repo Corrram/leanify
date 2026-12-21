@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapProjectedStructuredDiagrams.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFPjStDiQInputOf C),\n  (S.G.toStructuredArrow S.X S.F S.u ⋯).comp (CategoryTheory.StructuredArrow.proj S.X S.F) = S.G",

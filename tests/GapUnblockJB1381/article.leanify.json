@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1381.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (E : Type) [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace ℝ E] (z : JBProjectionPairDataOf E),\n  have x := ⋯;\n  z.K.orthogonalDecomposition.symm (z.K.orthogonalDecomposition z.x) = z.x",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1381.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (E : Type) [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace ℝ E] (z : JBProjectionPairDataOf E),\n  have x := ⋯;\n  z.K.orthogonalDecomposition (-z.x) = -z.K.orthogonalDecomposition z.x",

@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapModuleSheafSliceUnits.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBSheafOverAdjointMap),\n  Sigma.casesOn x fun C snd =>\n    Sigma.casesOn snd fun c snd =>\n      Sigma.casesOn snd fun J snd =>\n        Sigma.casesOn snd fun R snd =>\n          Sigma.casesOn snd fun X snd =>\n            Sigma.casesOn snd fun fst snd =>\n              PLift.casesOn (motive := fun x =>\n                (M : SheafOfModules R) ×\n                    (N : SheafOfModules (R.over X)) ×\n                      (M ⟶ (SheafOfModules.pushforward (SheafOfModules.pushforwardOver X)).obj N) →\n                  Prop)\n                fst\n                (fun u snd =>\n                  Sigma.casesOn snd fun M snd =>\n                    Sigma.casesOn snd fun N x =>\n                      have e := (SheafOfModules.overPushforwardOverAdj X).homEquiv M N;\n                      e (e.symm x) = x)\n                snd",

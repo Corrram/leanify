@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapGaloisSystemAutomorphismValues.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFGaSyAuVQInputOf C),\n  MulOpposite.unop ((CategoryTheory.PreGaloisCategory.autMulEquivAutGalois S.F) S.f) =\n      (CategoryTheory.PreGaloisCategory.endEquivAutGalois S.F) ((CategoryTheory.Aut.toEnd S.F) S.f) ∧\n    (CategoryTheory.PreGaloisCategory.autMulEquivAutGalois S.F) S.f =\n      (CategoryTheory.PreGaloisCategory.endMulEquivAutGalois S.F) ((CategoryTheory.Aut.toEnd S.F) S.f)",

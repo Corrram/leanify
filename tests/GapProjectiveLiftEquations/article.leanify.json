@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapProjectiveLiftEquations.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] [inst_1 : CategoryTheory.Abelian C] (A : JFPrLfEqQPairInputOf C),\n  have h := CategoryTheory.ProjectiveResolution.liftHomotopy A.f A.g A.k ⋯ ⋯;\n  A.g.f A.n = (dNext A.n) h.hom + (prevD A.n) h.hom + A.k.f A.n",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapProjectiveLiftEquations.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] [inst_1 : CategoryTheory.Abelian C] (A : JFPrLfEqQZeroInputOf C),\n  have h := CategoryTheory.ProjectiveResolution.liftHomotopyZero A.g ⋯;\n  A.g.f A.n = (dNext A.n) h.hom + (prevD A.n) h.hom + HomologicalComplex.Hom.f 0 A.n",

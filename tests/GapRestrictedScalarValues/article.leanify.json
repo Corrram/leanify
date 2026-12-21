@@ -97,7 +97,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapRestrictedScalarValues.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (R : Type) [inst : CommRing R] (A : Type) [inst_1 : Ring A] [inst_2 : Algebra R A] (x : RestrictionScalarInput R A),\n  (let d := x.1.fst;\n    ⟨d,\n      have e := RestrictScalars.addEquiv R A d.M;\n      e.symm ((algebraMap R A) x.2 • e x.1.snd)⟩) =\n    let d := x.1.fst;\n    ⟨d, x.2 • x.1.snd⟩",
@@ -119,7 +119,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapRestrictedScalarValues.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (R : Type) [inst : CommRing R] (A : Type) [inst_1 : Ring A] [inst_2 : Algebra R A] (x : ScalarTowerSubmodule R A),\n  {a | a • x.snd.2 ∈ (Submodule.restrictScalarsLatticeHom R A ↑x.fst) x.snd.1} =\n    {a | a • x.snd.2 ∈ x.snd.1.toSubMulAction}",

@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapEnlargementRestrictedCommaValues.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFEnReCoVlQInputOf C),\n  have i := (CategoryTheory.MorphismProperty.Comma.fullyFaithfulChangeProp S.L S.R ⋯).homEquiv;\n  i.symm (i S.f) = S.f",

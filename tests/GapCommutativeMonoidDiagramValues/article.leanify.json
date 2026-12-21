@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapCommutativeMonoidDiagramValues.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFComMonDiagVlQInputOf C),\n  (((CategoryTheory.Monoidal.commMonFunctorCategoryEquivalence S.D C).functor.obj S.A).obj S.X).X = S.A.X.obj S.X",

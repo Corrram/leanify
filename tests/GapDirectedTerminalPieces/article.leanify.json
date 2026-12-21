@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapDirectedTerminalPieces.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (K : QCCardinalOf ℝ) (S : JFUMdDirectedOf), S.degree = K → ∀ (i : ↑S.poset.obj), S.poset.PropSet {i}",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapDirectedTerminalPieces.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (K : QCCardinalOf ℝ) (S : JFUMdDirectedOf), S.degree = K → Nonempty (CategoryTheory.Limits.IsColimit S.poset.cocone)",

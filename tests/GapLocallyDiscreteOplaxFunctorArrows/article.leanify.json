@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapLocallyDiscreteOplaxFunctorArrows.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallBicategory C] (S : JFLoDiOpFnArQInputOf C),\n  (CategoryTheory.oplaxFunctorOfIsLocallyDiscrete S.F.obj (fun {b b'} => S.F.map) (fun x => CategoryTheory.eqToHom ⋯)\n          (fun {b₀ b₁ b₂} f g => CategoryTheory.eqToHom ⋯) ⋯ ⋯ ⋯).map₂\n      S.a =\n    CategoryTheory.eqToHom ⋯",

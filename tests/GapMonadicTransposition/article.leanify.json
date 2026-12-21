@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapMonadicTransposition.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (A : JFMncdTrQMonadicRightAdjointInputOf C),\n  have e := CategoryTheory.MonadicRightAdjoint.adj.homEquiv A.X A.Y;\n  e.symm (e A.f) = A.f",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapMonadicTransposition.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (A : JFMncdTrQComonadicLeftAdjointInputOf C),\n  have e := CategoryTheory.ComonadicLeftAdjoint.adj.homEquiv A.X A.Y;\n  e (e.symm A.f) = A.f",

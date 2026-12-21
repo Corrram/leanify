@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapTransfiniteTargetInclusions.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFTfTaInVlQInputOf C),\n  CategoryTheory.CategoryStruct.comp (CategoryTheory.SmallObject.iterationFunctorObjObjRightIso S.I S.κ S.f S.j).hom\n      (CategoryTheory.Arrow.Hom.right ((CategoryTheory.SmallObject.ιIteration S.I S.κ).app S.f)) =\n    (CategoryTheory.SmallObject.transfiniteCompositionOfShapeιIterationAppRight S.I S.κ S.f).incl.app S.j",

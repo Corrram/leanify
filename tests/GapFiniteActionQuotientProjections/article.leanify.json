@@ -44,7 +44,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapFiniteActionQuotientProjections.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (S : JFFiAcQuPQInputOf),\n  (CategoryTheory.ConcreteCategory.hom (Action.FintypeCat.quotientToQuotientOfLE S.H S.N ⋯).hom) ⟦S.x⟧ = ⟦S.x⟧",

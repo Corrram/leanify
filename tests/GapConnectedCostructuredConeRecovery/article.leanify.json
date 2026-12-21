@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapConnectedCostructuredConeRecovery.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFCnCoCnRcQInputOf C),\n  (CategoryTheory.CostructuredArrow.proj S.K S.B).mapCone\n      (CategoryTheory.CostructuredArrow.CreatesConnected.raiseCone S.s) =\n    S.s",

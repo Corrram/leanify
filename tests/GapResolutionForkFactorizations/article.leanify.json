@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapResolutionForkFactorizations.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBInjectiveResolutionFork),\n  Sigma.casesOn x fun C snd =>\n    Sigma.casesOn snd fun c snd =>\n      Sigma.casesOn snd fun fst snd =>\n        PLift.casesOn (motive := fun x =>\n          (h : CategoryTheory.Limits.HasZeroMorphisms C) × (Z : C) × CategoryTheory.InjectiveResolution Z → Prop) fst\n          (fun z snd =>\n            Sigma.casesOn snd fun h snd =>\n              Sigma.casesOn snd fun Z P =>\n                let s := P.kernelFork;\n                have e := P.isLimitKernelFork;\n                CategoryTheory.CategoryStruct.comp (e.lift s) (CategoryTheory.Limits.Fork.ι s) =\n                  CategoryTheory.Limits.Fork.ι s)\n          snd",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapResolutionForkFactorizations.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBProjectiveResolutionFork),\n  Sigma.casesOn x fun C snd =>\n    Sigma.casesOn snd fun c snd =>\n      Sigma.casesOn snd fun fst snd =>\n        PLift.casesOn (motive := fun x =>\n          (h : CategoryTheory.Limits.HasZeroMorphisms C) × (Z : C) × CategoryTheory.ProjectiveResolution Z → Prop) fst\n          (fun z snd =>\n            Sigma.casesOn snd fun h snd =>\n              Sigma.casesOn snd fun Z P =>\n                let s := P.cokernelCofork;\n                have e := P.isColimitCokernelCofork;\n                CategoryTheory.CategoryStruct.comp (CategoryTheory.Limits.Cofork.π s) (e.desc s) =\n                  CategoryTheory.Limits.Cofork.π s)\n          snd",

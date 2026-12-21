@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapOppositeCommaComponentValues.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFOpCoCmVlQInputOf C),\n  have f := CategoryTheory.CommaMorphism.mk' S.r S.l ⋯;\n  f.left = S.l ∧ f.right = S.r",

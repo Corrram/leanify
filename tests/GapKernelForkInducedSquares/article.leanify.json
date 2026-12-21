@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapKernelForkInducedSquares.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFKernelForkIndSqQInputOf C),\n  CategoryTheory.CategoryStruct.comp (S.s.mapOfIsLimit S.h S.φ) (CategoryTheory.Limits.Fork.ι S.t) =\n    CategoryTheory.CategoryStruct.comp (CategoryTheory.Limits.Fork.ι S.s) (CategoryTheory.Arrow.Hom.left S.φ)",

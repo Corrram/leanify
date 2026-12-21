@@ -97,7 +97,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapBialgebraEquivalenceLaws.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBBialgebraEquivUnit),\n  Sigma.casesOn x fun R snd =>\n    Sigma.casesOn snd fun A snd =>\n      Sigma.casesOn snd fun B snd =>\n        Sigma.casesOn snd fun a snd =>\n          Sigma.casesOn snd fun b snd => Prod.casesOn snd fun f x => (f.trans (BialgEquiv.refl ↑R ↑B)) x = f x",
@@ -119,7 +119,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapBialgebraEquivalenceLaws.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBBialgebraEquivPair),\n  Sigma.casesOn x fun R snd =>\n    Sigma.casesOn snd fun A snd =>\n      Sigma.casesOn snd fun B snd =>\n        Sigma.casesOn snd fun a snd =>\n          Sigma.casesOn snd fun b snd =>\n            Sigma.casesOn snd fun f snd =>\n              Sigma.casesOn snd fun g snd =>\n                Prod.casesOn snd fun h snd => Prod.casesOn snd fun k x => (BialgEquiv.ofBialgHom f g ⋯ ⋯) x = f x",
@@ -141,7 +141,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapBialgebraEquivalenceLaws.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBBialgebraEquivClass),\n  Sigma.casesOn x fun R snd =>\n    Sigma.casesOn snd fun A snd =>\n      Sigma.casesOn snd fun B snd =>\n        Sigma.casesOn snd fun a snd => Sigma.casesOn snd fun b snd => Prod.casesOn snd fun f x => ↑f x = f x",

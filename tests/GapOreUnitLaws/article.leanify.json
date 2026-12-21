@@ -97,7 +97,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapOreUnitLaws.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBOreUnitProduct),\n  Sigma.casesOn x fun R snd =>\n    Sigma.casesOn snd fun r snd =>\n      Sigma.casesOn snd fun S x =>\n        have u := OreLocalization.numeratorUnit x;\n        ↑u * u.inv = 1",
@@ -118,7 +118,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapOreUnitLaws.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBOrePower),\n  Sigma.casesOn x fun R snd => Sigma.casesOn snd fun r snd => Sigma.casesOn snd fun S x => OreLocalization.npow 1 x = x",
@@ -140,7 +140,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapOreUnitLaws.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBOreIdentity),\n  Sigma.casesOn x fun R snd => Sigma.casesOn snd fun r snd => Sigma.casesOn snd fun S x => OreLocalization.one * x = x",

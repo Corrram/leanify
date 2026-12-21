@@ -97,7 +97,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapArchimedeanRepresentatives.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBArchRealEmbeddings),\n  Sigma.casesOn x fun R snd =>\n    Sigma.casesOn snd fun r snd =>\n      Sigma.casesOn snd fun fst x =>\n        PLift.casesOn fst fun a =>\n          have e := NumberField.InfinitePlace.mkReal;\n          e (e.symm x) = x",
@@ -119,7 +119,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapArchimedeanRepresentatives.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBArchComplexPlaces),\n  Sigma.casesOn x fun R snd =>\n    Sigma.casesOn snd fun r snd =>\n      Sigma.casesOn snd fun fst f =>\n        PLift.casesOn fst fun a => ↑(NumberField.InfinitePlace.mkComplex f) = NumberField.InfinitePlace.mk ↑f",
@@ -141,7 +141,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapArchimedeanRepresentatives.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBArchGaloisOrbits),\n  Sigma.casesOn x fun R snd =>\n    Sigma.casesOn snd fun r snd =>\n      Sigma.casesOn snd fun S snd =>\n        Sigma.casesOn snd fun s snd =>\n          Sigma.casesOn snd fun a snd =>\n            Sigma.casesOn snd fun fst x =>\n              PLift.casesOn fst fun g =>\n                have e := NumberField.InfinitePlace.orbitRelEquiv;\n                e (e.symm x) = x",

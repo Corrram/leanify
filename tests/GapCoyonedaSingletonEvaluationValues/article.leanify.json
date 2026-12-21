@@ -44,7 +44,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapCoyonedaSingletonEvaluationValues.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (S : JFCySiEvVQInputOf),\n  (CategoryTheory.ConcreteCategory.hom (CategoryTheory.Coyoneda.punitIso.hom.app S.X)) S.f =\n    (CategoryTheory.ConcreteCategory.hom S.f) PUnit.unit",

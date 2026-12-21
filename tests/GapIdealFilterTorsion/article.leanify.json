@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapIdealFilterTorsion.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBIdealTorsionQuot),\n  Prod.casesOn x fun F snd => Prod.casesOn snd fun L K => F.IsTorsionQuot (L ⊓ K) K ↔ F.IsTorsionQuot L K",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapIdealFilterTorsion.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBIdealTorsionUnit),\n  have F := x;\n  IdealFilter.IsTorsion F ℤ ↔ IdealFilter.IsTorsionElem F 1",

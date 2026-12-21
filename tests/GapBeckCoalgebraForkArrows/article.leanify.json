@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapBeckCoalgebraForkArrows.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFBeFoSmQInputOf C),\n  (CategoryTheory.Comonad.beckCoalgebraFork S.X).ι.f = (CategoryTheory.Comonad.CofreeEqualizer.ι S.X).f",

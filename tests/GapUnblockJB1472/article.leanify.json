@@ -70,7 +70,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1472.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (z : JBLocalUnitsOf), ↑(RestrictedProduct.coeUnits (RestrictedProduct.mkUnit z.u ⋯) z.i) = ↑(z.u z.i)",
@@ -91,7 +91,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1472.Proofs",
    "meaningful": "True",
    "lean": "∀ (z : JBLocalUnitsOf), ↑(RestrictedProduct.mkUnit z.u ⋯) z.i = ↑(z.u z.i)",
    "justification": "GapUnblockJB1472.Proofs.proof1",

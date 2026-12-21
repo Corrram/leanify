@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapObjectFamilyRefinements.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFObFaRefQInputOf C),\n  S.x.IsCompatible →\n    CategoryTheory.Presheaf.FamilyOfElementsOnObjects.IsCompatible fun i =>\n      (CategoryTheory.ConcreteCategory.hom (S.a.app (Opposite.op (S.Y i)))) (S.x i)",

@@ -97,7 +97,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapBaseChangeEqualizerCones.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBFlatEqualizerIso),\n  Sigma.casesOn x fun R snd =>\n    Sigma.casesOn snd fun S snd =>\n      Sigma.casesOn snd fun u snd =>\n        Sigma.casesOn snd fun A snd =>\n          Sigma.casesOn snd fun B snd =>\n            Prod.casesOn snd fun fst snd =>\n              PLift.casesOn fst fun w =>\n                Prod.casesOn snd fun f g =>\n                  have e := CommRingCat.Under.equalizerForkTensorProdIso f g;\n                  CategoryTheory.CategoryStruct.comp e.hom e.inv =\n                    CategoryTheory.CategoryStruct.id (CommRingCat.Under.tensorProdEqualizer f g)",
@@ -119,7 +119,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapBaseChangeEqualizerCones.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBTensorEqualizerCone),\n  Sigma.casesOn x fun R snd =>\n    Sigma.casesOn snd fun S snd =>\n      Sigma.casesOn snd fun u snd =>\n        Sigma.casesOn snd fun A snd =>\n          Sigma.casesOn snd fun B snd =>\n            Prod.casesOn snd fun f g =>\n              have e := CommRingCat.Under.tensorProdEqualizer f g;\n              CategoryTheory.CategoryStruct.comp e.ι ((R.tensorProd S).map f) =\n                CategoryTheory.CategoryStruct.comp e.ι ((R.tensorProd S).map g)",
@@ -141,7 +141,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapBaseChangeEqualizerCones.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBAlgebraEqualizerFork),\n  Sigma.casesOn x fun R snd =>\n    Sigma.casesOn snd fun r snd =>\n      Sigma.casesOn snd fun A snd =>\n        Sigma.casesOn snd fun B snd =>\n          Prod.casesOn snd fun f g =>\n            let c := CommRingCat.Under.equalizerFork' f g;\n            CategoryTheory.CategoryStruct.comp ((CommRingCat.Under.equalizerFork'IsLimit f g).lift c) c.ι = c.ι",

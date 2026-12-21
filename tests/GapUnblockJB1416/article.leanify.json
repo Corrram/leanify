@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1416.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (E : Type) [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace ℝ E] (z : JBRealSpectralTupleOf E),\n  (have x := ⋯;\n    ‖⋯.diagonalization z.x‖) =\n    ‖z.x‖",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1416.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (E : Type) [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace ℝ E] (z : JBRealSpectralTupleOf E),\n  have x := ⋯;\n  (⋯.diagonalization (z.T z.x)).ofLp z.μ = ↑z.T 1 z.μ • (⋯.diagonalization z.x).ofLp z.μ",

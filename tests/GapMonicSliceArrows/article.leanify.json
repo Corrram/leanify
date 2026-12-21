@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapMonicSliceArrows.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFMnSlArQInputOf C),\n  CategoryTheory.Over.Hom.left (CategoryTheory.MonoOver.homMk S.f ⋯).hom = S.f",

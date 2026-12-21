@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1463.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (z : JBSuccessiveGluingOf),\n  let x := z.ms;\n  have x_1 := ⋯;\n  have x_2 := ⋯;\n  have x_3 := (GromovHausdorff.auxGluing z.X z.n).metric;\n  Leanify.Types.dist ((GromovHausdorff.auxGluing z.X z.n).embed z.x) ((GromovHausdorff.auxGluing z.X z.n).embed z.y) =\n    Leanify.Types.dist z.x z.y",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1463.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (z : JBSuccessiveGluingOf),\n  let x := z.ms;\n  have x_1 := ⋯;\n  have x_2 := ⋯;\n  Function.Injective (GromovHausdorff.auxGluing z.X z.n).embed",

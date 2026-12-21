@@ -97,7 +97,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapAdicFiniteFamilies.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBAdicFinitePi),\n  Sigma.casesOn x fun R snd =>\n    Sigma.casesOn snd fun r snd =>\n      Sigma.casesOn snd fun I snd =>\n        Sigma.casesOn snd fun n x =>\n          (AdicCompletion.piEquivFin I n) x = (AdicCompletion.pi I fun x => R) x ∧\n            (AdicCompletion.piEquivOfFintype I fun x => R) x = (AdicCompletion.pi I fun x => R) x",
@@ -119,7 +119,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapAdicFiniteFamilies.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBAdicFiniteSum),\n  Sigma.casesOn x fun R snd =>\n    Sigma.casesOn snd fun r snd =>\n      Sigma.casesOn snd fun I snd =>\n        Sigma.casesOn snd fun n x =>\n          (AdicCompletion.sumInv I fun x => R) ((AdicCompletion.sum I fun x => R) x) = x ∧\n            (AdicCompletion.sumEquivOfFintype I fun x => R) x = (AdicCompletion.sum I fun x => R) x",
@@ -141,7 +141,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapAdicFiniteFamilies.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBAdicFreeTensor),\n  Sigma.casesOn x fun R snd =>\n    Sigma.casesOn snd fun r snd =>\n      Sigma.casesOn snd fun I snd =>\n        Sigma.casesOn snd fun n x =>\n          (AdicCompletion.ofTensorProductEquivOfPiFintype I (Fin n))\n              ((AdicCompletion.ofTensorProductInvOfPiFintype I (Fin n)) x) =\n            x",

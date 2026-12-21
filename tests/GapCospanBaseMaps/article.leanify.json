@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapCospanBaseMaps.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFCsBpMpQInputOf C),\n  (S.P.comp S.Q).base.obj S.X = S.Q.base.obj (S.P.base.obj S.X)",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapCospanBaseMaps.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFCsBpMpQInputOf C),\n  (CategoryTheory.Limits.CatCospanTransform.id S.L S.R).base.obj (S.Q.base.obj (S.P.base.obj S.X)) =\n    (S.P.comp S.Q).base.obj S.X",

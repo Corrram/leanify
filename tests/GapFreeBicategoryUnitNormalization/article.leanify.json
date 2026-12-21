@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapFreeBicategoryUnitNormalization.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallQuiver C] (S : JFFrBiUnNoQInputOf C),\n  CategoryTheory.FreeBicategory.normalizeIso S.p (CategoryTheory.FreeBicategory.Hom.id S.Y) =\n    CategoryTheory.Bicategory.rightUnitor ((CategoryTheory.FreeBicategory.preinclusion C).map { as := S.p })",

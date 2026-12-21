@@ -175,7 +175,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapRelativeCotangentClasses.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (R : Type) [inst : CommRing R] (A : Type) [inst_1 : CommRing A] [inst_2 : Algebra R A] (P : ExtensionData R A)\n  (x : ExtensionCotangentData R A),\n  x.fst = P →\n    ⟨⟨x.fst, (Algebra.Extension.Cotangent.map (Algebra.Extension.toExtendScalars x.fst)) x.snd⟩.fst,\n        (Algebra.Extension.cotangentExtendScalarsEquiv\n            ⟨x.fst, (Algebra.Extension.Cotangent.map (Algebra.Extension.toExtendScalars x.fst)) x.snd⟩.fst)\n          ⟨x.fst, (Algebra.Extension.Cotangent.map (Algebra.Extension.toExtendScalars x.fst)) x.snd⟩.snd⟩ =\n      x",
@@ -197,7 +197,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapRelativeCotangentClasses.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (R : Type) [inst : CommRing R] (A : Type) [inst_1 : CommRing A] [inst_2 : Algebra R A] (P : ExtensionData R A)\n  (x : RingRelativeCycle R A),\n  x.fst = P →\n    ⟨x.fst, ((Algebra.Extension.extendScalars x.fst).h1CotangentEquivOfSurjective ⋯) x.snd⟩ =\n      ⟨x.fst, Algebra.Extension.h1Cotangentι x.snd⟩",
@@ -219,7 +219,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapRelativeCotangentClasses.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (R : Type) [inst : CommRing R] (A : Type) [inst_1 : CommRing A] [inst_2 : Algebra R A] (P : ExtensionData R A)\n  (x : RingRelativeCycle R A),\n  x.fst = P →\n    ⟨⟨x.fst, (Algebra.Extension.h1CotangentExtendScalarsEquiv x.fst) x.snd⟩.fst,\n        (Algebra.Extension.h1CotangentEquivCotangent\n            ⟨x.fst, (Algebra.Extension.h1CotangentExtendScalarsEquiv x.fst) x.snd⟩.fst)\n          ⟨x.fst, (Algebra.Extension.h1CotangentExtendScalarsEquiv x.fst) x.snd⟩.snd⟩ =\n      ⟨⟨x.fst, Algebra.Extension.h1Cotangentι x.snd⟩.fst,\n        (Algebra.Extension.cotangentExtendScalarsEquiv ⟨x.fst, Algebra.Extension.h1Cotangentι x.snd⟩.fst)\n          ⟨x.fst, Algebra.Extension.h1Cotangentι x.snd⟩.snd⟩",

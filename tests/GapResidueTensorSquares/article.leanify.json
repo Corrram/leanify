@@ -97,7 +97,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapResidueTensorSquares.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBTensorFieldSquare),\n  Sigma.casesOn x fun X snd =>\n    Sigma.casesOn snd fun Y snd =>\n      Sigma.casesOn snd fun Z snd =>\n        Sigma.casesOn snd fun f snd =>\n          Sigma.casesOn snd fun g T =>\n            CategoryTheory.IsPullback (AlgebraicGeometry.Spec.map T.tensorInl) (AlgebraicGeometry.Spec.map T.tensorInr)\n              (AlgebraicGeometry.Spec.map\n                (CategoryTheory.CategoryStruct.comp (AlgebraicGeometry.Scheme.residueFieldCongr ⋯).inv\n                  (AlgebraicGeometry.Scheme.Hom.residueFieldMap f T.x)))\n              (AlgebraicGeometry.Spec.map\n                (CategoryTheory.CategoryStruct.comp (AlgebraicGeometry.Scheme.residueFieldCongr ⋯).inv\n                  (AlgebraicGeometry.Scheme.Hom.residueFieldMap g T.y)))",
@@ -119,7 +119,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapResidueTensorSquares.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBPointFieldTensor),\n  Sigma.casesOn x fun X snd =>\n    Sigma.casesOn snd fun Y snd =>\n      Sigma.casesOn snd fun Z snd =>\n        Sigma.casesOn snd fun f snd =>\n          Sigma.casesOn snd fun g x =>\n            CategoryTheory.CategoryStruct.comp\n                (AlgebraicGeometry.Spec.map (AlgebraicGeometry.Scheme.Pullback.ofPointTensor x))\n                (AlgebraicGeometry.Scheme.Pullback.Triplet.ofPoint x).SpecTensorTo =\n              (CategoryTheory.Limits.pullback f g).fromSpecResidueField x",
@@ -141,7 +141,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapResidueTensorSquares.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBFieldTensorCongr),\n  Sigma.casesOn x fun X snd =>\n    Sigma.casesOn snd fun Y snd =>\n      Sigma.casesOn snd fun Z snd =>\n        Sigma.casesOn snd fun f snd =>\n          Sigma.casesOn snd fun g snd =>\n            Sigma.casesOn snd fun x snd =>\n              Sigma.casesOn snd fun y h =>\n                let T := AlgebraicGeometry.Scheme.Pullback.Triplet.mk' x y ⋯;\n                AlgebraicGeometry.Scheme.Pullback.Triplet.tensorCongr ⋯ = CategoryTheory.Iso.refl T.tensor",

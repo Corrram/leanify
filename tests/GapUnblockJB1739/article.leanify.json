@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1739.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (E : Type) [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E] (z : JBTensorGeneratorsOf E),\n  PiTensorProduct.Eqv ℝ (fun x => E) (FreeAddMonoid.of (z.r, z.x) + FreeAddMonoid.of (z.t, z.x))\n    (FreeAddMonoid.of (z.r + z.t, z.x))",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1739.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (E : Type) [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E] (z : JBTensorGeneratorsOf E),\n  (z.r • (PiTensorProduct.tprod ℝ) z.b).piTensorHomMapFun₂ = z.r • ((PiTensorProduct.tprod ℝ) z.b).piTensorHomMapFun₂",

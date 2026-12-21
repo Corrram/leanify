@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapPresheafDoublePushforward.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (X : Type) [inst : SmallCategory X] (D : PresheafDoubleImage X),\n  ⟨D, (CategoryTheory.ConcreteCategory.hom (((PresheafOfModules.pushforwardComp D.f D.g).hom.app D.M).app D.U)) D.z⟩ =\n    ⟨D, D.z⟩",

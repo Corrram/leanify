@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapForwardModelLocalizationRecoveries.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFFoMoLoReVlQInputOf C),\n  have i := CategoryTheory.Localization.qCompEquivalenceFromModelFunctorIso S.L S.W;\n  CategoryTheory.CategoryStruct.comp i.hom i.inv =\n    CategoryTheory.CategoryStruct.id (S.W.Q.comp (CategoryTheory.Localization.equivalenceFromModel S.L S.W).functor)",

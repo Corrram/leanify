@@ -122,7 +122,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB912.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (z : JBValuationCarrierOf),\n  (let x := z.k;\n    have x_1 := ⋯;\n    let x_2 := z.g;\n    z.u ((WithVal.linearEquiv ℚ z.v) (WithVal.toVal z.v z.x))) =\n    let x := z.k;\n    have x_1 := ⋯;\n    let x_2 := z.g;\n    z.u ((WithVal.algEquiv ℚ z.v) (WithVal.toVal z.v z.x))",
@@ -144,7 +144,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB912.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (z : JBValuationCarrierOf),\n  have x := z.k;\n  have x := ⋯;\n  let x := z.g;\n  (WithVal.valuation z.v) (WithVal.toVal z.v z.x) = z.v z.x",
@@ -166,7 +166,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB912.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (z : JBValuationCarrierOf),\n  have x := z.k;\n  have x := ⋯;\n  let x := z.g;\n  (WithVal.valueGroupOrderIso₀ z.v) ((WithVal.valuation z.v).restrict (WithVal.toVal z.v z.x)) = z.v.restrict z.x",
@@ -188,7 +188,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB912.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (z : JBValuationCarrierOf),\n  have x := z.k;\n  have x := ⋯;\n  let x := z.g;\n  (WithVal.congr z.v z.w z.e) (WithVal.toVal z.v z.x) = WithVal.toVal z.w (z.e z.x)",

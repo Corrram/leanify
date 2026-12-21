@@ -44,7 +44,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapSemilinearKernels.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (D : SemilinearKernelInput),\n  ⟨D, (ModuleCon.ker D.f.toDistribMulActionHom).toSMulCon⟩ = ⟨D, SMulCon.ker D.f.toMulActionHom⟩",

@@ -123,7 +123,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapHahnFamilyCoordinates.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBHahnFamilyCoefficient), Prod.casesOn x fun f snd => Prod.casesOn snd fun a i => (f.coeff a) i = (f i).coeff a",
@@ -145,7 +145,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapHahnFamilyCoordinates.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBHahnFamilySingle), Prod.casesOn x fun i x => (HahnSeries.SummableFamily.single i x).hsum = x",
@@ -167,7 +167,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapHahnFamilyCoordinates.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBHahnFamilySparse), Prod.casesOn x fun f i => (HahnSeries.SummableFamily.ofFinsupp f) i = f i",
@@ -189,7 +189,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapHahnFamilyCoordinates.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBHahnFamilyLinear), Prod.casesOn x fun f g => HahnSeries.SummableFamily.lsum (f + g) = f.hsum + g.hsum",

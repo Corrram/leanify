@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapRefinementIsomorphismValues.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFRfIsVlQInputOf C),\n  (CategoryTheory.PreOneHypercover.isoMk S.s₀ S.h₀ S.s₁ S.h₁ ⋯ ⋯ ⋯).hom.toHom =\n    (CategoryTheory.PreZeroHypercover.isoMk S.s₀ S.h₀ ⋯).hom",

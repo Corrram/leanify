@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapOrthogonalCorepresentationValues.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFOrCoReVlQInputOf C),\n  have i := (CategoryTheory.OrthogonalReflection.corepresentableBy S.Z ⋯).homEquiv;\n  ∀ (x : { obj := CategoryTheory.OrthogonalReflection.reflectionObj S.W S.Z S.κ, property := ⋯ } ⟶ S.A),\n    i.symm (i x) = x",

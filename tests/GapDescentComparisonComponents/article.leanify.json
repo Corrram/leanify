@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapDescentComparisonComponents.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFDesCmpCpQInputOf C),\n  have e := CategoryTheory.Pseudofunctor.DescentData.pullFunctorIso S.F ⋯ ⋯;\n  (e.hom.app S.D).hom S.j = S.D.hom (CategoryTheory.CategoryStruct.comp (S.g S.j) S.p) (S.u S.j) (S.v S.j) ⋯ ⋯",

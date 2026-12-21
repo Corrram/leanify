@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapFiniteChainsAndFlags.Proofs",
    "meaningful": "True",
    "lean": "∀ (x : JBDescendingLex),\n  have l := x;\n  Acc (List.lex_chains fun a b => a < b) l",
    "justification": "GapFiniteChainsAndFlags.Proofs.proof0",
@@ -92,7 +92,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapFiniteChainsAndFlags.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBFiniteFlagRange),\n  Sigma.casesOn x fun n snd =>\n    Subtype.casesOn snd fun f property =>\n      And.casesOn property fun h right => And.casesOn right fun l c => ∀ (i : Fin (n + 1)), f i ∈ Flag.rangeFin f h l c",

@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapOneHypercoverIsoValues.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFOnHyIsoVQInputOf C),\n  (CategoryTheory.GrothendieckTopology.OneHypercover.isoMk S.i).hom = S.i.hom",

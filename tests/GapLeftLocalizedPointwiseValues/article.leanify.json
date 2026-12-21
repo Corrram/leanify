@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapLeftLocalizedPointwiseValues.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFLeLoPtVlQInputOf C),\n  CategoryTheory.Functor.isPointwiseLeftKanExtensionOfIsoOfIsLocalization S.W S.i (S.L.obj S.X) =\n    CategoryTheory.Functor.isPointwiseLeftKanExtensionAtOfIsoOfIsLocalization S.W S.i S.X",

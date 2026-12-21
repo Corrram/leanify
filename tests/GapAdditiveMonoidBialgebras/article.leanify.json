@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapAdditiveMonoidBialgebras.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBAdditiveBialgComparison),\n  Sigma.casesOn x fun R snd =>\n    Sigma.casesOn snd fun r snd =>\n      Sigma.casesOn snd fun G snd =>\n        Sigma.casesOn snd fun g snd =>\n          Sigma.casesOn snd fun H snd =>\n            Sigma.casesOn snd fun k snd =>\n              Prod.casesOn snd fun fst x =>\n                PLift.casesOn fst fun h =>\n                  have e := AddMonoidAlgebra.mapDomainBialgHomEquiv;\n                  e.symm (e x) = x",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapAdditiveMonoidBialgebras.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBAdditiveBialgTransport),\n  Sigma.casesOn x fun R snd =>\n    Sigma.casesOn snd fun r snd =>\n      Sigma.casesOn snd fun G snd =>\n        Sigma.casesOn snd fun g x =>\n          have e := AddMonoidAlgebra.toMultiplicativeBialgEquiv R R G;\n          e.symm (e x) = x",

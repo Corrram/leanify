@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapHoUniverseLiftComparisonValues.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFHoUnLiCoVlQInputOf C),\n  CategoryTheory.ULiftHom.equiv.functor.obj S.X = CategoryTheory.ULiftHom.objEquiv S.X",

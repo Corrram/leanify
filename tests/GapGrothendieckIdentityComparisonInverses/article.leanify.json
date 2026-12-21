@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapGrothendieckIdentityComparisonInverses.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFGrIdCoInVlQInputOf C),\n  have i := CategoryTheory.Grothendieck.mapIdIso;\n  CategoryTheory.CategoryStruct.comp i.hom i.inv =\n    CategoryTheory.CategoryStruct.id (CategoryTheory.Grothendieck.map (CategoryTheory.CategoryStruct.id S.F)).toCatHom",

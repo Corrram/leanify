@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapFiniteRepresentationMaps.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBFDRepLinearIso),\n  Sigma.casesOn x fun R snd =>\n    Sigma.casesOn snd fun r snd =>\n      Sigma.casesOn snd fun G snd =>\n        Sigma.casesOn snd fun g snd =>\n          Sigma.casesOn snd fun A snd =>\n            Sigma.casesOn snd fun B snd =>\n              Prod.casesOn snd fun f x =>\n                have e := FDRep.isoToLinearEquiv f;\n                e.symm (e x) = x",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapFiniteRepresentationMaps.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBFDRepForgetHom),\n  Sigma.casesOn x fun R snd =>\n    Sigma.casesOn snd fun r snd =>\n      Sigma.casesOn snd fun G snd =>\n        Sigma.casesOn snd fun g snd =>\n          Sigma.casesOn snd fun A snd =>\n            Sigma.casesOn snd fun B x =>\n              have e := A.forget₂HomLinearEquiv B;\n              e (e.symm x) = x",

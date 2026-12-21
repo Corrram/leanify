@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapFiberwiseCoconeTransfers.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBTransferFiberwise0),\n  Sigma.casesOn x fun C snd =>\n    Sigma.casesOn snd fun c snd =>\n      Sigma.casesOn snd fun F snd =>\n        Sigma.casesOn snd fun G snd =>\n          Sigma.casesOn snd fun a h =>\n            (CategoryTheory.Limits.isColimitCoconeFiberwiseColimitOfCocone h).desc\n                (CategoryTheory.Limits.coconeFiberwiseColimitOfCocone a) =\n              CategoryTheory.CategoryStruct.id (CategoryTheory.Limits.coconeFiberwiseColimitOfCocone a).pt",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapFiberwiseCoconeTransfers.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBTransferFiberwise1),\n  Sigma.casesOn x fun C snd =>\n    Sigma.casesOn snd fun c snd =>\n      Sigma.casesOn snd fun F snd =>\n        Sigma.casesOn snd fun G snd =>\n          Sigma.casesOn snd fun a h =>\n            (CategoryTheory.Limits.isColimitCoconeOfFiberwiseCocone h).desc\n                (CategoryTheory.Limits.coconeOfCoconeFiberwiseColimit a) =\n              CategoryTheory.CategoryStruct.id (CategoryTheory.Limits.coconeOfCoconeFiberwiseColimit a).pt",

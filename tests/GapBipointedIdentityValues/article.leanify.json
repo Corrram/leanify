@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapBipointedIdentityValues.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) (S : JFBiIdVaFrQInputOf C), (Bipointed.Hom.id (Bipointed.of (S.x, S.y))).toFun S.z = S.z",

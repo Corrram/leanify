@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapIntegralClosurePresentations.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBNumberFieldIntegerCoordinates),\n  Sigma.casesOn x fun R snd =>\n    Sigma.casesOn snd fun r snd =>\n      Sigma.casesOn snd fun fst x =>\n        PLift.casesOn fst fun a =>\n          have e := (NumberField.RingOfIntegers.basis R).repr;\n          e.symm (e x) = x",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapIntegralClosurePresentations.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBIntegerClosureModel),\n  Sigma.casesOn x fun R snd =>\n    Sigma.casesOn snd fun r snd =>\n      Sigma.casesOn snd fun fst snd =>\n        PLift.casesOn fst fun a =>\n          Sigma.casesOn snd fun A snd =>\n            Sigma.casesOn snd fun m snd =>\n              Sigma.casesOn snd fun u snd =>\n                Prod.casesOn snd fun fst x =>\n                  PLift.casesOn fst fun h =>\n                    have e := NumberField.RingOfIntegers.equiv A;\n                    e.symm (e x) = x",

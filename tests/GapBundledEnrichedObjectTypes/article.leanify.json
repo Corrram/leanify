@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapBundledEnrichedObjectTypes.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFBuEnObTyQInputOf C), ↑(CategoryTheory.EnrichedCat.of C S.A) = S.A",

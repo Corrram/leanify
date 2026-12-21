@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapTopologicalPolynomialCoordinates.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (D : TopologicalPolynomialInput),\n  ⟨D, ((CommRingCat.HomTopology.mvPolynomialHomeomorph D.I D.R D.A) D.f).2 D.i⟩ =\n    ⟨D, (CategoryTheory.ConcreteCategory.hom D.f) (MvPolynomial.X D.i)⟩",

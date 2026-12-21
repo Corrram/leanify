@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapSliceConeComparisons.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (A : JFOPLConeOf C),\n  have e := CategoryTheory.Over.conePostIso A.snd.fst A.snd.snd.snd;\n  CategoryTheory.CategoryStruct.comp (e.hom.app A.snd.snd.fst) (e.inv.app A.snd.snd.fst) =\n    CategoryTheory.CategoryStruct.id\n      (((CategoryTheory.Over.conePost A.snd.fst A.snd.snd.snd).comp\n            (CategoryTheory.Limits.Cone.functoriality (CategoryTheory.Over.post A.snd.fst)\n              (CategoryTheory.Over.forget (A.snd.fst.obj A.snd.snd.snd)))).obj\n        A.snd.snd.fst)",

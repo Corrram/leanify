@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapCoverMulticospanComparisonComponents.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFCoMuCpCpQInputOf C),\n  (CategoryTheory.GrothendieckTopology.Cover.multicospanComp S.F S.P S.R).hom.app\n      (CategoryTheory.Limits.WalkingMulticospan.left S.i) =\n    CategoryTheory.CategoryStruct.id\n      ((S.R.index (S.P.comp S.F)).multicospan.obj (CategoryTheory.Limits.WalkingMulticospan.left S.i))",

@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapDiagonalActionCoordinateDifferences.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) (S : JFDiagAcDifQInputOf C),\n  (CategoryTheory.ConcreteCategory.hom (Action.diagonalSuccIsoTensorTrivial C S.n).hom.hom) S.f =\n    (S.f 0, fun i => (S.f i.castSucc)⁻¹ * S.f i.succ)",

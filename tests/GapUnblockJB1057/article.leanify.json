@@ -97,7 +97,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1057.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (z : JBLocalGlueMapsOf),\n  let s := z.D.toSheafedSpaceGlueData;\n  CategoryTheory.CategoryStruct.comp (s.toPresheafedSpaceGlueData.ι z.j) s.isoPresheafedSpace.inv = (s.ι z.j).hom",
@@ -119,7 +119,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1057.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (z : JBLocalGlueMapsOf), Nonempty (CategoryTheory.Limits.IsLimit (z.D.toSheafedSpaceGlueData.vPullbackCone z.i z.j))",
@@ -141,7 +141,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1057.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (z : JBLocalGlueMapsOf),\n  Nonempty (CategoryTheory.Limits.IsLimit (z.D.toSheafedSpaceGlueData.toPresheafedSpaceGlueData.vPullbackCone z.i z.j))",

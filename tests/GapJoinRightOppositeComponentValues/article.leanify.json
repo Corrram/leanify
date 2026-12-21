@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapJoinRightOppositeComponentValues.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFJoRiOpCoVQInputOf C),\n  (CategoryTheory.Join.InclRightCompRightOpOpEquivFunctor C S.D).hom.app S.X =\n    CategoryTheory.CategoryStruct.id\n      (((CategoryTheory.Join.inclRight C S.D).comp (CategoryTheory.Join.opEquiv C S.D).functor.rightOp).obj S.X)",

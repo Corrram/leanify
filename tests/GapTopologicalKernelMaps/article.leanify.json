@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapTopologicalKernelMaps.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (R : Type) [inst : TopologicalSpace R] [inst_1 : Ring R] [IsTopologicalRing R] (D : TopologicalKernelPoint R),\n  ⟨D, (TopModuleCat.Hom.hom (TopModuleCat.kerι D.snd.snd.fst)) D.snd.snd.snd⟩ = ⟨D, ↑D.snd.snd.snd⟩",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapTopologicalKernelMaps.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (R : Type) [inst : TopologicalSpace R] [inst_1 : Ring R] [IsTopologicalRing R] (D : TopologicalCokernelPoint R),\n  ⟨D, (TopModuleCat.Hom.hom (TopModuleCat.cokerπ D.snd.snd.fst)) D.snd.snd.snd⟩ =\n    ⟨D, (↑(TopModuleCat.Hom.hom D.snd.snd.fst)).range.mkQ D.snd.snd.snd⟩",

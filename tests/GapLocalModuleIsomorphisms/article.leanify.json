@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapLocalModuleIsomorphisms.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (X : Type) [inst : SmallCategory X] (D : LocalModuleIsoInput X),\n  ⟨D, (PresheafOfModules.isoMk D.e ⋯).hom⟩ = ⟨D, PresheafOfModulesOfCommRing.homMk (fun U => (D.e U).hom) ⋯⟩",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapLocalModuleIsomorphisms.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (X : Type) [inst : SmallCategory X] (D : LocalModuleIsoInput X),\n  ⟨D, (PresheafOfModulesOfCommRing.isoMk D.e ⋯).hom⟩ = ⟨D, PresheafOfModulesOfCommRing.homMk (fun U => (D.e U).hom) ⋯⟩",

@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapFreeSheafTransportMaps.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (X : Type) [inst : SmallCategory X] (D : FreeSheafTransport X),\n  ⟨D, (SheafOfModules.mapFreeIso D.F D.I D.η).hom⟩ = ⟨D, SheafOfModules.mapFree D.F D.I D.η.hom⟩",

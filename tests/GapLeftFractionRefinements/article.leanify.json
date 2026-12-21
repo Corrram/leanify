@@ -46,7 +46,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapLeftFractionRefinements.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFLfFrRfQInputOf C),\n  CategoryTheory.MorphismProperty.LeftFractionRel S.snd.snd.snd.1 S.snd.snd.snd.2 →\n    CategoryTheory.MorphismProperty.LeftFractionRel S.snd.snd.snd.2 S.snd.snd.snd.1",

@@ -96,7 +96,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1084.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (z : JBSectionMatchOf), z.w (↑⋯.sectionPairwise (Opposite.op (CategoryTheory.Pairwise.single z.i))) = z.w (z.s z.i)",
@@ -118,7 +118,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1084.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (z : JBSectionMatchOf),\n  TopCat.Presheaf.objPairwiseOfFamily z.s (Opposite.op (CategoryTheory.Pairwise.pair z.i z.j)) =\n    (CategoryTheory.ConcreteCategory.hom (z.F.obj.map ((z.U z.i).infLERight (z.U z.j)).op)) (z.s z.j)",
@@ -140,7 +140,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1084.Proofs",
    "meaningful": "True",
    "lean": "∀ (z : JBSectionMatchOf), ∃! t, TopCat.Presheaf.IsGluing z.F.obj z.U z.s t",
    "justification": "GapUnblockJB1084.Proofs.proof2",

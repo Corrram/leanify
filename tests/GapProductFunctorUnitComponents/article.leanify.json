@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapProductFunctorUnitComponents.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFPrFnUnVQInputOf C),\n  ((CategoryTheory.functorProdFunctorEquivUnitIso C S.D S.E).hom.app (S.F, S.G)).1.app S.X =\n    CategoryTheory.CategoryStruct.id (S.F.obj S.X)",

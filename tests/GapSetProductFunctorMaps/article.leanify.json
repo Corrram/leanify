@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapSetProductFunctorMaps.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) (S : JFSetPrFQInputOf C),\n  ((CategoryTheory.ConcreteCategory.hom ((CategoryTheory.Limits.Types.binaryProductFunctor.map S.f).app S.Z)) S.x).1 =\n    (CategoryTheory.ConcreteCategory.hom S.f) S.x.1",

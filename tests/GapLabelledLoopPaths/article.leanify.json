@@ -123,7 +123,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapLabelledLoopPaths.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBQuiverLoopLabel), Sigma.casesOn x fun A x => Quiver.SingleObj.toHom.symm (Quiver.SingleObj.toHom x) = x",
@@ -145,7 +145,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapLabelledLoopPaths.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBQuiverLoopWord), Sigma.casesOn x fun A w => Quiver.SingleObj.pathToList (Quiver.SingleObj.listToPath w) = w",
@@ -167,7 +167,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapLabelledLoopPaths.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBQuiverLoopTrace),\n  Sigma.casesOn x fun A p => Quiver.SingleObj.pathEquivList.symm (Quiver.SingleObj.pathEquivList p) = p",
@@ -189,7 +189,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapLabelledLoopPaths.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBQuiverLoopRelabelling),\n  Sigma.casesOn x fun A snd =>\n    Sigma.casesOn snd fun B f => Quiver.SingleObj.toPrefunctor.symm (Quiver.SingleObj.toPrefunctor f) = f",

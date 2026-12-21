@@ -149,7 +149,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1021.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (z : JBQuadraticTensorOf),\n  have x := z.hR;\n  (z.Q.tensorComm z.P) (z.x ⊗ₜ[↑z.R] z.y) = z.y ⊗ₜ[↑z.R] z.x",
@@ -171,7 +171,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1021.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (z : JBQuadraticTensorOf),\n  have x := z.hR;\n  (z.f.tmul z.g) (z.x ⊗ₜ[↑z.R] z.y) = z.f z.x ⊗ₜ[↑z.R] z.g z.y",
@@ -193,7 +193,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1021.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (z : JBQuadraticTensorOf),\n  have x := z.hR;\n  (z.Q.tensorAssoc z.P z.Q) (z.x ⊗ₜ[↑z.R] z.y ⊗ₜ[↑z.R] z.x) = z.x ⊗ₜ[↑z.R] (z.y ⊗ₜ[↑z.R] z.x)",
@@ -215,7 +215,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1021.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (z : JBQuadraticTensorOf),\n  have x := z.hR;\n  z.Q.tensorRId (z.x ⊗ₜ[↑z.R] 1) = z.x",
@@ -237,7 +237,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1021.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (z : JBQuadraticTensorOf),\n  have x := z.hR;\n  z.P.tensorLId (1 ⊗ₜ[↑z.R] z.y) = z.y",

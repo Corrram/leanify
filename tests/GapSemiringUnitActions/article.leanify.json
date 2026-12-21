@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapSemiringUnitActions.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (R : Type) [inst : Semiring R] (D : MarkedSemiringUnit R),\n  (Multiplicative.toAdd (AddAut.mulLeft D.1)) D.2 = ↑D.1 * D.2",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapSemiringUnitActions.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (R : Type) [inst : Semiring R] (D : MarkedSemiringUnit R), (AddAut.mulRight D.1) D.2 = D.2 * ↑D.1",

@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapReducedResolutionComparisons.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBResolutionRetract),\n  Sigma.casesOn x fun C snd =>\n    Sigma.casesOn snd fun c snd =>\n      Sigma.casesOn snd fun a snd =>\n        Sigma.casesOn snd fun F snd =>\n          Prod.casesOn snd fun fst snd =>\n            PLift.casesOn fst fun u =>\n              Prod.casesOn snd fun L X =>\n                have e := CategoryTheory.Abelian.LeftResolution.karoubi.retractArrow L X;\n                CategoryTheory.CategoryStruct.comp e.i e.r =\n                  CategoryTheory.CategoryStruct.id\n                    (CategoryTheory.Arrow.mk ((CategoryTheory.Abelian.LeftResolution.karoubi.π' L).app X))",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapReducedResolutionComparisons.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBResolutionZero),\n  Sigma.casesOn x fun C snd =>\n    Sigma.casesOn snd fun c snd =>\n      Sigma.casesOn snd fun a snd =>\n        Sigma.casesOn snd fun F snd =>\n          Prod.casesOn snd fun fst snd =>\n            PLift.casesOn fst fun u =>\n              Prod.casesOn snd fun L snd =>\n                Prod.casesOn snd fun fst snd =>\n                  PLift.casesOn fst fun v => Prod.casesOn snd fun X Y => L.reduced.F.map 0 = 0",

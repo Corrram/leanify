@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapTotalPresentationReassemblies.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFCRnTotalOf C),\n  ⟨S.fst, CategoryTheory.Limits.ColimitPresentation.Total.mk S.fst.P S.snd.fst S.snd.snd⟩ = S",

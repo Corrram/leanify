@@ -97,7 +97,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapDiagonalRepresentations.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBDiagonalHom),\n  Sigma.casesOn x fun R snd =>\n    Sigma.casesOn snd fun r snd =>\n      Sigma.casesOn snd fun G snd =>\n        Sigma.casesOn snd fun g snd =>\n          Sigma.casesOn snd fun A snd =>\n            Sigma.casesOn snd fun n x =>\n              have e := Rep.diagonalHomEquiv R G n A;\n              e (e.symm x) = x",
@@ -119,7 +119,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapDiagonalRepresentations.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBRepDiagonal0),\n  Sigma.casesOn x fun R snd =>\n    Sigma.casesOn snd fun r snd =>\n      Sigma.casesOn snd fun G snd =>\n        Sigma.casesOn snd fun g snd =>\n          Sigma.casesOn snd fun n x =>\n            have e := Rep.diagonalSuccIsoTensorTrivial R G n;\n            (CategoryTheory.ConcreteCategory.hom e.inv) ((CategoryTheory.ConcreteCategory.hom e.hom) x) = x",
@@ -141,7 +141,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapDiagonalRepresentations.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBRepDiagonal1),\n  Sigma.casesOn x fun R snd =>\n    Sigma.casesOn snd fun r snd =>\n      Sigma.casesOn snd fun G snd =>\n        Sigma.casesOn snd fun g snd =>\n          Sigma.casesOn snd fun n x =>\n            have e := Rep.diagonalSuccIsoFree R G n;\n            (CategoryTheory.ConcreteCategory.hom e.inv) ((CategoryTheory.ConcreteCategory.hom e.hom) x) = x",

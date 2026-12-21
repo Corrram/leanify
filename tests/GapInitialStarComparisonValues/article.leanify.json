@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapInitialStarComparisonValues.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFInStCoVaVQInputOf C),\n  CategoryTheory.CategoryStruct.comp CategoryTheory.WithInitial.starIsoInitial.inv\n      (CategoryTheory.WithInitial.starInitial.to S.X) =\n    CategoryTheory.Limits.initial.to S.X",

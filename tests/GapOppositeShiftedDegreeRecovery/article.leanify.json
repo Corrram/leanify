@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapOppositeShiftedDegreeRecovery.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFOpShDeRcQInputOf C),\n  have e := CategoryTheory.ShiftedHom.opEquiv S.n;\n  e.symm (e S.f) = S.f",

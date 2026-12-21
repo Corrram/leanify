@@ -136,7 +136,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapSubmoduleSaturationMaps.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (R : Type) [inst : CommRing R] (M : Type) [inst_1 : AddCommGroup M] [inst_2 : Module R M]\n  (x : ModuleSaturationInput R M),\n  (let S := x.1;\n    have U := x.2;\n    let f := LocalizedModule.mkLinearMap S M;\n    {m | f m ∈ (Submodule.localized'FrameHom (Localization S) S f) U}) =\n    have S := x.1;\n    have U := x.2;\n    have f := LocalizedModule.mkLinearMap S M;\n    {m | f m ∈ Submodule.localized S U}",
@@ -158,7 +158,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapSubmoduleSaturationMaps.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (R : Type) [inst : CommRing R] (M : Type) [inst_1 : AddCommGroup M] [inst_2 : Module R M]\n  (x : ModuleSaturationInput R M),\n  (let S := x.1;\n    have U := x.2;\n    let f := LocalizedModule.mkLinearMap S M;\n    {m | f m ∈ (Submodule.localized₀FrameHom S f) U}) =\n    have S := x.1;\n    have U := x.2;\n    have f := LocalizedModule.mkLinearMap S M;\n    {m | f m ∈ Submodule.localized S U}",
@@ -180,7 +180,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapSubmoduleSaturationMaps.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (R : Type) [inst : CommRing R] (M : Type) [inst_1 : AddCommGroup M] [inst_2 : Module R M]\n  (x : ModuleFractionAssignment R M),\n  (let f := x.snd.1;\n    have z := x.snd.2;\n    (LocalizedModule.mk z.1 z.2).liftOn ↑f ⋯) =\n    have f := x.snd.1;\n    have z := x.snd.2;\n    ↑f z",

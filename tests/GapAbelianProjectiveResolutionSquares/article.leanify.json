@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapAbelianProjectiveResolutionSquares.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBProjectiveResolutionSquare0),\n  Sigma.casesOn x fun C snd =>\n    Sigma.casesOn snd fun c snd =>\n      Sigma.casesOn snd fun a snd =>\n        Sigma.casesOn snd fun X snd =>\n          Sigma.casesOn snd fun Y snd =>\n            Prod.casesOn snd fun f snd =>\n              Prod.casesOn snd fun P Q =>\n                CategoryTheory.CategoryStruct.comp (CategoryTheory.ProjectiveResolution.liftFOne f P Q)\n                    (Q.complex.d 1 0) =\n                  CategoryTheory.CategoryStruct.comp (P.complex.d 1 0)\n                    (CategoryTheory.ProjectiveResolution.liftFZero f P Q)",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapAbelianProjectiveResolutionSquares.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBProjectiveResolutionSquare1),\n  Sigma.casesOn x fun C snd =>\n    Sigma.casesOn snd fun c snd =>\n      Sigma.casesOn snd fun a snd =>\n        Sigma.casesOn snd fun X snd =>\n          Sigma.casesOn snd fun Y snd =>\n            Prod.casesOn snd fun f snd =>\n              Prod.casesOn snd fun P Q =>\n                have d :=\n                  P.liftFSucc Q 0 (CategoryTheory.ProjectiveResolution.liftFZero f P Q)\n                    (CategoryTheory.ProjectiveResolution.liftFOne f P Q) ⋯;\n                CategoryTheory.CategoryStruct.comp d.fst (Q.complex.d 2 1) =\n                  CategoryTheory.CategoryStruct.comp (P.complex.d 2 1)\n                    (CategoryTheory.ProjectiveResolution.liftFOne f P Q)",

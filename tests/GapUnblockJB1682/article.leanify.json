@@ -70,7 +70,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1682.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (z : JBQuiverDegeneracyOf),\n  z.v\n      (CategoryTheory.CategoryStruct.comp\n        ((CategoryTheory.Quotient.functor FreeSimplexQuiver.homRel).map\n          ((CategoryTheory.Paths.of FreeSimplexQuiver).map (FreeSimplexQuiver.δ z.i.castSucc)))\n        ((CategoryTheory.Quotient.functor FreeSimplexQuiver.homRel).map\n          ((CategoryTheory.Paths.of FreeSimplexQuiver).map (FreeSimplexQuiver.σ z.i)))) =\n    z.v (CategoryTheory.CategoryStruct.id (SimplexCategoryGenRel.mk z.n))",
@@ -92,7 +92,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1682.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (z : JBQuiverDegeneracyOf),\n  CategoryTheory.CategoryStruct.comp\n      ((CategoryTheory.Quotient.functor FreeSimplexQuiver.homRel).map\n        ((CategoryTheory.Paths.of FreeSimplexQuiver).map (FreeSimplexQuiver.δ z.i.succ)))\n      ((CategoryTheory.Quotient.functor FreeSimplexQuiver.homRel).map\n        ((CategoryTheory.Paths.of FreeSimplexQuiver).map (FreeSimplexQuiver.σ z.i))) =\n    CategoryTheory.CategoryStruct.id\n      ((CategoryTheory.Quotient.functor FreeSimplexQuiver.homRel).obj\n        ((CategoryTheory.Paths.of FreeSimplexQuiver).obj (FreeSimplexQuiver.mk z.n)))",

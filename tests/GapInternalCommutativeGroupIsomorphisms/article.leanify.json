@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapInternalCommutativeGroupIsomorphisms.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFInCmGrIsQInputOf C),\n  (CategoryTheory.CommGrp.mkIso S.e ⋯ ⋯).hom.hom.hom.hom = S.e.hom",

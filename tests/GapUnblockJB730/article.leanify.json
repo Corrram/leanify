@@ -44,7 +44,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB730.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (z : JBHaarDilationOf),\n  ↑((MeasureTheory.distribHaarChar ℝ) z.a) * MeasureTheory.volume z.S = MeasureTheory.volume (z.a • z.S)",

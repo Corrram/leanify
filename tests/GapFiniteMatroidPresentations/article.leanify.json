@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapFiniteMatroidPresentations.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBIndepofFinite),\n  Sigma.casesOn x fun A snd =>\n    Sigma.casesOn snd fun E snd =>\n      Sigma.casesOn snd fun P snd =>\n        Prod.casesOn snd fun r snd =>\n          Prod.casesOn snd fun z snd =>\n            Prod.casesOn snd fun s snd => Prod.casesOn snd fun h t => (IndepMatroid.ofFinite ⋯ P ⋯ ⋯ ⋯ ⋯).E = E",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapFiniteMatroidPresentations.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBIndepofFinset),\n  Sigma.casesOn x fun A snd =>\n    Sigma.casesOn snd fun d snd =>\n      Sigma.casesOn snd fun E snd =>\n        Sigma.casesOn snd fun P snd =>\n          Prod.casesOn snd fun z snd =>\n            Prod.casesOn snd fun s snd => Prod.casesOn snd fun h t => (IndepMatroid.ofFinset E P ⋯ ⋯ ⋯ ⋯).E = E",

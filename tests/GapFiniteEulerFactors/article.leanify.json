@@ -97,7 +97,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapFiniteEulerFactors.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBFiniteEulerFactors),\n  Sigma.casesOn x fun I snd => Sigma.casesOn snd fun t f => ArithmeticFunction.eulerProduct f = ∏ i, f i",
@@ -119,7 +119,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapFiniteEulerFactors.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBArithmeticSequence),\n  Prod.casesOn x fun f snd => Sigma.casesOn snd fun n snd => PLift.casesOn snd fun h => (toArithmeticFunction f) n = f n",
@@ -141,7 +141,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapFiniteEulerFactors.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBCharacterZeta),\n  Sigma.casesOn x fun N snd => Sigma.casesOn snd fun fst χ => PLift.casesOn fst fun h => χ.zetaMul.IsMultiplicative",

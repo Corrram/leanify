@@ -97,7 +97,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapSingleObjectLimitComparisons.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBSingleObjAction0),\n  Sigma.casesOn x fun G snd =>\n    Sigma.casesOn snd fun g snd =>\n      Sigma.casesOn snd fun F x =>\n        have e := CategoryTheory.Limits.SingleObj.Types.limitEquivFixedPoints F;\n        e.symm (e x) = x",
@@ -119,7 +119,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapSingleObjectLimitComparisons.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBSingleObjAction1),\n  Sigma.casesOn x fun G snd =>\n    Sigma.casesOn snd fun g snd =>\n      Sigma.casesOn snd fun F x =>\n        have e := CategoryTheory.Limits.SingleObj.Types.colimitEquivQuotient F;\n        e.symm (e x) = x",
@@ -141,7 +141,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapSingleObjectLimitComparisons.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBSingleObjAction2),\n  Sigma.casesOn x fun G snd =>\n    Sigma.casesOn snd fun g snd =>\n      Sigma.casesOn snd fun F x =>\n        have e := CategoryTheory.Limits.SingleObj.colimitTypeRelEquivOrbitRelQuotient F;\n        e.symm (e x) = x",

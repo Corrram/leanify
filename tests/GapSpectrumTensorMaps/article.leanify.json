@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapSpectrumTensorMaps.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBTensorSpectrumProjection),\n  Sigma.casesOn x fun R snd =>\n    Sigma.casesOn snd fun r snd =>\n      Sigma.casesOn snd fun S snd =>\n        Sigma.casesOn snd fun s snd =>\n          Sigma.casesOn snd fun a snd =>\n            Sigma.casesOn snd fun T snd => Sigma.casesOn snd fun t b => Continuous (PrimeSpectrum.tensorProductTo R S T)",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapSpectrumTensorMaps.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBSpecializationMap),\n  Sigma.casesOn x fun R snd =>\n    Sigma.casesOn snd fun r snd =>\n      Sigma.casesOn snd fun x snd =>\n        Sigma.casesOn snd fun y snd =>\n          Prod.casesOn snd fun h z =>\n            (PrimeSpectrum.localizationMapOfSpecializes ⋯) ((algebraMap R (Localization.AtPrime y.asIdeal)) z) =\n              (algebraMap R (Localization.AtPrime x.asIdeal)) z",

@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapSumRestrictionRecovery.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFSuRsRcQInputOf C),\n  CategoryTheory.CategoryStruct.comp (S.F.isoSum.hom.app S.X) (S.F.isoSum.inv.app S.X) =\n    CategoryTheory.CategoryStruct.id (S.F.obj S.X)",

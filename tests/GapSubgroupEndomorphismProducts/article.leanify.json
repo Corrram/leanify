@@ -44,7 +44,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapSubgroupEndomorphismProducts.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (S : JFSuEnPrVQInputOf),\n  have e := CategoryTheory.ActionCategory.endMulEquivSubgroup S.H;\n  e (S.a * S.b) = e S.a * e S.b",

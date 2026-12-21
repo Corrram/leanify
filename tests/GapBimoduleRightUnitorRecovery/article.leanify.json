@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapBimoduleRightUnitorRecovery.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFBimRightUnitorRecQInputOf C),\n  CategoryTheory.CategoryStruct.comp (Bimod.RightUnitorBimod.hom S.P) (Bimod.RightUnitorBimod.inv S.P) =\n    CategoryTheory.CategoryStruct.id (Bimod.TensorBimod.X S.P (Bimod.regular S.T))",

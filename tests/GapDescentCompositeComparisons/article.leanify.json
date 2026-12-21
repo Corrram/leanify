@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapDescentCompositeComparisons.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFDesComCpQInputOf C),\n  have e :=\n    CategoryTheory.Pseudofunctor.DescentData.pullFunctorCompIso S.F ⋯ ⋯ (CategoryTheory.CategoryStruct.comp S.q S.p) ⋯\n      ⋯;\n  (e.hom.app S.D).hom S.k =\n    (S.F.mapComp (S.u (S.b S.k)).op.toLoc (S.v S.k).op.toLoc).inv.toNatTrans.app (S.D.obj (S.a (S.b S.k)))",

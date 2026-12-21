@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1583.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (E : Type) [inst : TopologicalSpace E] (z : JBSigmaSectionsOf E),\n  have x := ⋯;\n  have x_1 := ⋯;\n  have x_2 := ⋯;\n  let σ := fun x => E;\n  ∀ (y : z.F.obj (Opposite.op ↧((a : z.ι) × σ a))),\n    (CategoryTheory.ConcreteCategory.hom (CompHausLike.sigmaComparison z.F σ)) z.x =\n        (CategoryTheory.ConcreteCategory.hom (CompHausLike.sigmaComparison z.F σ)) y ↔\n      ∀ (i : z.ι),\n        (CategoryTheory.ConcreteCategory.hom (CompHausLike.sigmaComparison z.F σ)) z.x i =\n          (CategoryTheory.ConcreteCategory.hom (CompHausLike.sigmaComparison z.F σ)) y i",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1583.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (E : Type) [inst : TopologicalSpace E] (z : JBSigmaSectionsOf E),\n  have x := ⋯;\n  have x_1 := ⋯;\n  have x_2 := ⋯;\n  let σ := fun x => E;\n  ∀ (y : z.F.obj (Opposite.op ↧((a : z.ι) × σ a))),\n    (CategoryTheory.ConcreteCategory.hom (CompHausLike.sigmaComparison z.F σ)) z.x =\n        (CategoryTheory.ConcreteCategory.hom (CompHausLike.sigmaComparison z.F σ)) y →\n      (CategoryTheory.ConcreteCategory.hom (CompHausLike.sigmaComparison z.F σ)) z.x z.i =\n        (CategoryTheory.ConcreteCategory.hom (CompHausLike.sigmaComparison z.F σ)) y z.i",

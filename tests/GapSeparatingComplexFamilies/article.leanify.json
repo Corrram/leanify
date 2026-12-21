@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapSeparatingComplexFamilies.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFSeCoFaVlQInputOf C),\n  (CategoryTheory.ObjectProperty.ofObj (HomologicalComplex.separatingFamily S.c S.X)).IsSeparating",

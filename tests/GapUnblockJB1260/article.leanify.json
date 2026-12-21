@@ -70,7 +70,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1260.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (z : JBIntervalTangentOf),\n  (have x := ⋯;\n    (mfderiv% Subtype.val z.x) (z.r • oneTangentSpaceIcc z.x)) =\n    z.r",
@@ -92,7 +92,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1260.Proofs",
    "meaningful": "True",
    "lean": "∀ (z : JBIntervalTangentOf),\n  have x := ⋯;\n  1 = oneTangentSpaceIcc z.x",
    "justification": "GapUnblockJB1260.Proofs.proof1",

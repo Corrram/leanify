@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapLeftArrowIdentityHomotopies.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBLeftArrowPreId),\n  Sigma.casesOn x fun C snd =>\n    Sigma.casesOn snd fun c snd =>\n      Sigma.casesOn snd fun a snd =>\n        Sigma.casesOn snd fun U snd =>\n          Sigma.casesOn snd fun V snd =>\n            Sigma.casesOn snd fun f snd =>\n              Prod.casesOn snd fun k l =>\n                (k.compLeftId l).hom = CategoryTheory.CategoryStruct.comp (CategoryTheory.Arrow.Hom.right l) k.hom",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapLeftArrowIdentityHomotopies.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBLeftArrowPostId),\n  Sigma.casesOn x fun C snd =>\n    Sigma.casesOn snd fun c snd =>\n      Sigma.casesOn snd fun a snd =>\n        Sigma.casesOn snd fun U snd =>\n          Sigma.casesOn snd fun V snd =>\n            Sigma.casesOn snd fun f snd =>\n              Prod.casesOn snd fun k l =>\n                (k.compRightId l).hom = CategoryTheory.CategoryStruct.comp k.hom (CategoryTheory.Arrow.Hom.left l)",

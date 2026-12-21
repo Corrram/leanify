@@ -123,7 +123,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapCoxeterRelabelings.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (X : Type) (D : MarkedCoxeterRelabel X),\n  (have m := D.1;\n    have e := D.2.1;\n    (CoxeterMatrix.reindex e m).relation D.2.2.1 D.2.2.2) ∈\n    have m := D.1;\n    have e := D.2.1;\n    (CoxeterMatrix.reindex e m).relationsSet",
@@ -145,7 +145,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapCoxeterRelabelings.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (X : Type) (D : MarkedCoxeterRelabel X),\n  (have m := D.1;\n    have e := D.2.1;\n    ⟨m, (m.toCoxeterSystem.reindex e).simple D.2.2.1⟩) =\n    have m := D.1;\n    have e := D.2.1;\n    ⟨m, (m.reindexGroupEquiv e) ((CoxeterMatrix.reindex e m).simple D.2.2.1)⟩",
@@ -167,7 +167,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapCoxeterRelabelings.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (X : Type) (D : MarkedCoxeterRelabel X),\n  (have m := D.1;\n    have e := D.2.1;\n    ⟨m, ((CoxeterMatrix.reindex e m).toCoxeterSystem.map (m.reindexGroupEquiv e)).simple D.2.2.1⟩) =\n    have m := D.1;\n    have e := D.2.1;\n    ⟨m, (m.reindexGroupEquiv e) ((CoxeterMatrix.reindex e m).simple D.2.2.1)⟩",
@@ -189,7 +189,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapCoxeterRelabelings.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (X : Type) (D : MarkedCoxeterRelabel X),\n  (have m := D.1;\n    have e := D.2.1;\n    ↑(Multiplicative.toAdd (m.toCoxeterSystem.lengthParity (m.simple ((Equiv.symm e) D.2.2.1)))).val) =\n    1",

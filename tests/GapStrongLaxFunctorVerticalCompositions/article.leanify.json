@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapStrongLaxFunctorVerticalCompositions.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallBicategory C] (S : JFStVrtQInputOf C),\n  (S.u.vComp S.v).app S.X = CategoryTheory.CategoryStruct.comp (S.u.app S.X) (S.v.app S.X)",

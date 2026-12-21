@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapLaxBetweenOplaxVerticalComponents.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallBicategory C] (S : JFLxBtOpVQInputOf C),\n  (S.u.vComp S.v).app S.X = S.u.vCompApp S.v S.X ∧ (S.u.vComp S.v).naturality S.f = S.u.vCompNaturality S.v S.f",

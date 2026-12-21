@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapRightFractionConversionValues.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFRiFrCoVaVQInputOf C),\n  CategoryTheory.CategoryStruct.comp S.f.f S.f.leftFraction.s =\n    CategoryTheory.CategoryStruct.comp S.f.s S.f.leftFraction.f",

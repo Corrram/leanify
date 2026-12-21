@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapYonedaElementProjections.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFYoElProVQInputOf C),\n  (CategoryTheory.Functor.Elements.costructuredArrowYonedaEquivalenceFunctorProj S.F).hom.app S.X =\n    CategoryTheory.CategoryStruct.id\n      (((CategoryTheory.Functor.Elements.costructuredArrowYonedaEquivalence S.F).functor.comp\n            (CategoryTheory.CostructuredArrow.proj CategoryTheory.yoneda S.F)).obj\n        S.X)",

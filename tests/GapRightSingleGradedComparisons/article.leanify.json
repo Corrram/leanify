@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapRightSingleGradedComparisons.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBRightGradedSingleIso),\n  Sigma.casesOn x fun C snd =>\n    Sigma.casesOn snd fun c snd =>\n      Sigma.casesOn snd fun fst snd =>\n        PLift.casesOn fst fun h =>\n          Sigma.casesOn snd fun F snd =>\n            Sigma.casesOn snd fun X snd =>\n              Sigma.casesOn snd fun Y snd =>\n                Prod.casesOn snd fun e j =>\n                  have e := CategoryTheory.GradedObject.mapBifunctorObjObjSingle₀Iso F X e Y (j, 0) ⋯;\n                  CategoryTheory.CategoryStruct.comp e.hom e.inv =\n                    CategoryTheory.CategoryStruct.id\n                      (((CategoryTheory.GradedObject.mapBifunctor F ℕ ℕ).obj Y).obj\n                        ((CategoryTheory.GradedObject.single₀ ℕ).obj X) (j, 0))",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapRightSingleGradedComparisons.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBRightGradedSingleInitial),\n  Sigma.casesOn x fun C snd =>\n    Sigma.casesOn snd fun c snd =>\n      Sigma.casesOn snd fun fst snd =>\n        PLift.casesOn fst fun h =>\n          Sigma.casesOn snd fun F snd =>\n            Sigma.casesOn snd fun X snd =>\n              Sigma.casesOn snd fun Y snd =>\n                Prod.casesOn snd fun fst snd =>\n                  PLift.casesOn fst fun w =>\n                    Prod.casesOn snd fun i j =>\n                      have e :=\n                        (CategoryTheory.GradedObject.mapBifunctorObjObjSingle₀IsInitial F X Y (j, i + 1)\n                              ⋯).uniqueUpToIso\n                          CategoryTheory.Limits.initialIsInitial;\n                      CategoryTheory.CategoryStruct.comp e.hom e.inv =\n                        CategoryTheory.CategoryStruct.id\n                          (((CategoryTheory.GradedObject.mapBifunctor F ℕ ℕ).obj Y).obj\n                            ((CategoryTheory.GradedObject.single₀ ℕ).obj X) (j, i + 1))",

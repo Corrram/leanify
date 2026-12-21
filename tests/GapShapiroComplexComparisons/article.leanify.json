@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapShapiroComplexComparisons.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBShapiroComplex0),\n  Sigma.casesOn x fun R snd =>\n    Sigma.casesOn snd fun r snd =>\n      Sigma.casesOn snd fun G snd =>\n        Sigma.casesOn snd fun g snd =>\n          Sigma.casesOn snd fun S snd =>\n            Sigma.casesOn snd fun A snd =>\n              Sigma.casesOn snd fun P snd =>\n                Sigma.casesOn snd fun n x =>\n                  have e :=\n                    (HomologicalComplex.eval (ModuleCat R) (ComplexShape.down ℕ) n).mapIso\n                      (groupHomology.coinvariantsTensorResProjectiveResolutionIso S A P);\n                  (CategoryTheory.ConcreteCategory.hom e.hom) ((CategoryTheory.ConcreteCategory.hom e.inv) x) = x",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapShapiroComplexComparisons.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBShapiroComplex1),\n  Sigma.casesOn x fun R snd =>\n    Sigma.casesOn snd fun r snd =>\n      Sigma.casesOn snd fun G snd =>\n        Sigma.casesOn snd fun g snd =>\n          Sigma.casesOn snd fun S snd =>\n            Sigma.casesOn snd fun A snd =>\n              Sigma.casesOn snd fun P snd =>\n                Sigma.casesOn snd fun n x =>\n                  have e :=\n                    (HomologicalComplex.eval (ModuleCat R) (ComplexShape.up ℕ) n).mapIso\n                      (groupCohomology.linearYonedaObjResProjectiveResolutionIso P A);\n                  (CategoryTheory.ConcreteCategory.hom e.hom) ((CategoryTheory.ConcreteCategory.hom e.inv) x) = x",

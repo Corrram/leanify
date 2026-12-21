@@ -97,7 +97,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapMapsOfNamedLanguages.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBLanguageLabels),\n  Prod.casesOn x fun L f =>\n    (L.lhomWithConstantsMap f).comp (L.lhomWithConstants ℕ) = L.lhomWithConstants ℕ ∧\n      ∀ (n : ℕ), (L.lhomWithConstantsMap f).onFunction (L.con n) = L.con (f n)",
@@ -119,7 +119,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapMapsOfNamedLanguages.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBConstantsOnly),\n  Prod.casesOn x fun f g =>\n    (FirstOrder.Language.LHom.constantsOnMap g).comp (FirstOrder.Language.LHom.constantsOnMap f) =\n      FirstOrder.Language.LHom.constantsOnMap (g ∘ f)",
@@ -141,7 +141,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapMapsOfNamedLanguages.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBEmptyExpansion),\n  have L := x;\n  (FirstOrder.Language.LEquiv.addEmptyConstants L Empty).invLHom.comp (FirstOrder.Language.lhomWithConstants L Empty) =\n    FirstOrder.Language.LHom.id L",

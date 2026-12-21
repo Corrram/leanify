@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapDegreewiseLiftObstructions.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBCochainLiftCochain),\n  Sigma.casesOn x fun C snd =>\n    Sigma.casesOn snd fun c snd =>\n      Sigma.casesOn snd fun a snd =>\n        Sigma.casesOn snd fun A snd =>\n          Sigma.casesOn snd fun B snd =>\n            Sigma.casesOn snd fun X snd =>\n              Sigma.casesOn snd fun Y snd =>\n                Sigma.casesOn snd fun t snd =>\n                  Sigma.casesOn snd fun i snd =>\n                    Sigma.casesOn snd fun p snd =>\n                      Sigma.casesOn snd fun b snd =>\n                        Sigma.casesOn snd fun fst snd =>\n                          PLift.casesOn (motive := fun x => ((n : ℤ) → ⋯.LiftStruct) × ℤ → Prop) fst\n                            (fun sq snd =>\n                              Prod.casesOn snd fun s n =>\n                                CategoryTheory.CategoryStruct.comp ((CategoryTheory.Limits.cokernel.π i).f n)\n                                    (CategoryTheory.CategoryStruct.comp\n                                      ((CochainComplex.Lifting.cochain₁ sq s\n                                            (CategoryTheory.Limits.cokernelIsCokernel i)\n                                            (CategoryTheory.Limits.kernelIsKernel p)).v\n                                        n (n + 1) ⋯)\n                                      ((CategoryTheory.Limits.kernel.ι p).f (n + 1))) =\n                                  (↑(CochainComplex.Lifting.cocycle₁' sq s)).v n (n + 1) ⋯)\n                            snd",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapDegreewiseLiftObstructions.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBCochainLiftCocycle),\n  Sigma.casesOn x fun C snd =>\n    Sigma.casesOn snd fun c snd =>\n      Sigma.casesOn snd fun a snd =>\n        Sigma.casesOn snd fun A snd =>\n          Sigma.casesOn snd fun B snd =>\n            Sigma.casesOn snd fun X snd =>\n              Sigma.casesOn snd fun Y snd =>\n                Sigma.casesOn snd fun t snd =>\n                  Sigma.casesOn snd fun i snd =>\n                    Sigma.casesOn snd fun p snd =>\n                      Sigma.casesOn snd fun b snd =>\n                        Sigma.casesOn snd fun fst snd =>\n                          PLift.casesOn (motive := fun x => ((n : ℤ) → ⋯.LiftStruct) × ℤ → Prop) fst\n                            (fun sq snd =>\n                              Prod.casesOn snd fun s n =>\n                                CategoryTheory.CategoryStruct.comp ((CategoryTheory.Limits.cokernel.π i).f n)\n                                    (CategoryTheory.CategoryStruct.comp\n                                      ((↑(CochainComplex.Lifting.cocycle₁ sq s\n                                              (CategoryTheory.Limits.cokernelIsCokernel i)\n                                              (CategoryTheory.Limits.kernelIsKernel p))).v\n                                        n (n + 1) ⋯)\n                                      ((CategoryTheory.Limits.kernel.ι p).f (n + 1))) =\n                                  (↑(CochainComplex.Lifting.cocycle₁' sq s)).v n (n + 1) ⋯)\n                            snd",

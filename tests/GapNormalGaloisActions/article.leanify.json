@@ -58,7 +58,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapNormalGaloisActions.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (F : Type) [inst : Field F] (E : Type) [inst_1 : Field E] [inst_2 : Algebra F E] [inst_3 : IsGalois F E]\n  (x : NormalGaloisOrbit F E),\n  (have x_1 := ⋯;\n    ↑(((InfiniteGalois.normalAutEquivQuotient ↑x.fst) ↑x.snd.1) x.snd.2)) =\n    x.snd.1 ↑x.snd.2",

@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapReflexiveFreeQuotientValues.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (S : JFReFrQuVlQInputOf),\n  CategoryTheory.Cat.freeReflNatTrans.app S.V = (CategoryTheory.Cat.FreeRefl.quotientFunctor ↑S.V).toCatHom",

@@ -97,7 +97,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapLoopResidueValues.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (K : Type) [inst : Field K] [inst_1 : CharZero K] (L : Type) [inst_2 : LieRing L] [inst_3 : LieAlgebra K L]\n  (x : LoopResidueInput K L),\n  (have e := (LieAlgebra.loopAlgebraEquivLaurent K L).symm;\n    have f := e x.2.1;\n    have g := e x.2.2;\n    let b := ↑x.1;\n    (TrivialLieModule.equiv K (LieAlgebra.loopAlgebra K ℤ L) K)\n      ((↑(LieAlgebra.LoopAlgebra.twoCochainOfBilinear K ℤ L b ⋯) f) g)) =\n    have e := (LieAlgebra.loopAlgebraEquivLaurent K L).symm;\n    have f := e x.2.1;\n    have g := e x.2.2;\n    have b := ↑x.1;\n    ((LieAlgebra.LoopAlgebra.residuePairing K ℤ L b) f) g",
@@ -119,7 +119,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapLoopResidueValues.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (K : Type) [inst : Field K] [inst_1 : CharZero K] (L : Type) [inst_2 : LieRing L] [inst_3 : LieAlgebra K L]\n  (x : LoopResidueInput K L),\n  (have e := (LieAlgebra.loopAlgebraEquivLaurent K L).symm;\n    have f := e x.2.1;\n    have g := e x.2.2;\n    let b := ↑x.1;\n    (TrivialLieModule.equiv K (LieAlgebra.loopAlgebra K ℤ L) K)\n      ((↑↑(LieAlgebra.LoopAlgebra.twoCocycleOfBilinear K ℤ L b ⋯ ⋯) f) g)) =\n    have e := (LieAlgebra.loopAlgebraEquivLaurent K L).symm;\n    have f := e x.2.1;\n    have g := e x.2.2;\n    have b := ↑x.1;\n    ((LieAlgebra.LoopAlgebra.residuePairing K ℤ L b) f) g",

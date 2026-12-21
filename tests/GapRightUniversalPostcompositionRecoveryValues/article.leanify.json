@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapRightUniversalPostcompositionRecoveryValues.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFRightUnPoCoReVQInputOf C),\n  have u := CategoryTheory.Functor.RightExtension.isUniversalPostcomp₁Equiv S.G S.i S.F S.A;\n  u.symm (u S.h) = S.h",

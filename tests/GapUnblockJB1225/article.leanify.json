@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1225.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (E : Type) [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E] (z : JBTangentTripleOf E),\n  let x := z.m;\n  let x_1 := z.a;\n  have x_2 := ⋯;\n  (tangentBundleCore (modelWithCornersSelf ℝ E) z.M).coordChange (achart E z.x) (achart E z.y) z.p =\n    tangentCoordChange (modelWithCornersSelf ℝ E) z.x z.y z.p",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1225.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (E : Type) [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E] (z : JBTangentTripleOf E),\n  let x := z.m;\n  let x_1 := z.a;\n  have x_2 := ⋯;\n  ((tangentBundleCore (modelWithCornersSelf ℝ E) z.M).localTriv (achart E z.x)).baseSet = (chartAt E z.x).source",

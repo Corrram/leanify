@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapCocartesianComparisonArrowValues.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFCoCaCpArVQInputOf C),\n  (CategoryTheory.Functor.IsCocartesian.codomainUniqueUpToIso S.P S.f S.u S.v).hom =\n    CategoryTheory.Functor.IsCocartesian.map S.P S.f S.u S.v",

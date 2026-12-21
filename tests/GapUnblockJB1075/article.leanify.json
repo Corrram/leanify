@@ -149,7 +149,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1075.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (z : JBRootIntegralOf), (z.B.map z.e).support = Finset.image (⇑(↑z.e).indexEquiv) z.B.support",
@@ -171,7 +171,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1075.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (z : JBRootIntegralOf),\n  have e := z.B.supportMapEquiv z.e;\n  e.symm (e z.i) = z.i",
@@ -193,7 +193,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1075.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (z : JBRootIntegralOf),\n  have x := ⋯;\n  (z.P.root'In ℤ ↑z.i) (z.P.corootSpanMem ℤ z.j) = z.P.pairingIn ℤ (↑z.i) z.j",
@@ -215,7 +215,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1075.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (z : JBRootIntegralOf),\n  have x := ⋯;\n  (z.P.coroot'In ℤ ↑z.i) (z.P.rootSpanMem ℤ z.j) = z.P.pairingIn ℤ z.j ↑z.i",
@@ -237,7 +237,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1075.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (z : JBRootIntegralOf),\n  have x := ⋯;\n  z.P.coxeterWeightIn ℤ (↑z.i) z.j = z.P.pairingIn ℤ (↑z.i) z.j * z.P.pairingIn ℤ z.j ↑z.i",

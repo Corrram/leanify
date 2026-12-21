@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapLeftExactGroupReconstructions.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBAbLeftExactForgetUnit),\n  Sigma.casesOn x fun C snd =>\n    Sigma.casesOn snd fun c snd =>\n      Sigma.casesOn snd fun a snd =>\n        Prod.casesOn snd fun fst F =>\n          PLift.casesOn fst fun b =>\n            have e := (AddCommGrpCat.leftExactFunctorForgetEquivalence C).unitIso.app F;\n            CategoryTheory.CategoryStruct.comp e.hom e.inv =\n              CategoryTheory.CategoryStruct.id ((CategoryTheory.Functor.id (C ⥤ₗ AddCommGrpCat)).obj F)",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapLeftExactGroupReconstructions.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBAbLeftExactObjectUnit),\n  Sigma.casesOn x fun C snd =>\n    Sigma.casesOn snd fun c snd =>\n      Sigma.casesOn snd fun a snd =>\n        Prod.casesOn snd fun fst snd =>\n          PLift.casesOn fst fun b =>\n            Sigma.casesOn snd fun F snd =>\n              Prod.casesOn snd fun fst X =>\n                PLift.casesOn fst fun v =>\n                  have e := AddCommGrpCat.leftExactFunctorForgetEquivalence.unitIsoAux F X;\n                  CategoryTheory.CategoryStruct.comp e.hom e.inv =\n                    CategoryTheory.CategoryStruct.id\n                      (commGrpTypeEquivalenceCommGrp.inverse.obj (AddCommGrpCat.toCommGrp.obj (F.obj X)))",

@@ -97,7 +97,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapComplexPlaceExtensions.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBArchimedeanComplex0),\n  Sigma.casesOn x fun R snd =>\n    Sigma.casesOn snd fun r snd =>\n      Sigma.casesOn snd fun fst snd =>\n        PLift.casesOn fst fun a =>\n          Sigma.casesOn snd fun v snd =>\n            Prod.casesOn snd fun fst x =>\n              PLift.casesOn fst fun hv =>\n                have e := NumberField.InfinitePlace.Completion.ringEquivComplexOfIsComplex hv;\n                e.symm (e x) = x",
@@ -119,7 +119,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapComplexPlaceExtensions.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBArchimedeanComplex1),\n  Sigma.casesOn x fun R snd =>\n    Sigma.casesOn snd fun r snd =>\n      Sigma.casesOn snd fun fst snd =>\n        PLift.casesOn fst fun a =>\n          Sigma.casesOn snd fun v snd =>\n            Prod.casesOn snd fun fst x =>\n              PLift.casesOn fst fun hv =>\n                have e := NumberField.InfinitePlace.Completion.isometryEquivComplexOfIsComplex hv;\n                e.symm (e x) = x",
@@ -141,7 +141,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapComplexPlaceExtensions.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBPlaceSumComplex),\n  Sigma.casesOn x fun R snd =>\n    Sigma.casesOn snd fun r snd =>\n      Sigma.casesOn snd fun fst snd =>\n        PLift.casesOn fst fun a =>\n          Sigma.casesOn snd fun v snd =>\n            Prod.casesOn snd fun x y =>\n              have f := NumberField.InfinitePlace.Completion.extensionEmbedding v;\n              f (x + y) = f x + f y",

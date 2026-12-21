@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapGlobalSectionFamilyValues.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFGlSeFaVaVQInputOf C),\n  (CategoryTheory.Sheaf.ΓObjEquivSections S.J S.Q)\n      ((CategoryTheory.ConcreteCategory.hom ((CategoryTheory.Sheaf.Γ S.J Type).map S.f)) S.x) =\n    (CategoryTheory.ConcreteCategory.hom ((CategoryTheory.Functor.sectionsFunctor Cᵒᵖ).map S.f.hom))\n      ((CategoryTheory.Sheaf.ΓObjEquivSections S.J S.P) S.x)",

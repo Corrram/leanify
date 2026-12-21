@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapCompatibleDescentHomRecoveryValues.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFCoDeHoReVQInputOf C),\n  have i := CategoryTheory.Pseudofunctor.DescentData.subtypeCompatibleHomEquiv S.F S.a;\n  i (i.symm S.u) = S.u",

@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapJoinPseudofunctorCompositors.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFJnPsCpQInputOf C),\n  ((CategoryTheory.Join.pseudofunctorLeft C).mapComp S.F S.G).hom.toNatTrans =\n    (CategoryTheory.Join.mapCompLeft C S.F.toFunctor S.G.toFunctor).hom",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapJoinPseudofunctorCompositors.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFJnPsCpQInputOf C),\n  ((CategoryTheory.Join.pseudofunctorRight C).mapComp S.F S.G).hom.toNatTrans =\n    (CategoryTheory.Join.mapCompRight C S.F.toFunctor S.G.toFunctor).hom",

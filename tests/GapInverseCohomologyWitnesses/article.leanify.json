@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapInverseCohomologyWitnesses.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFInCoWiQInputOf C),\n  S.y.IsCohomologous S.x ∧ CategoryTheory.PresheafOfGroups.OneCohomologyRelation S.y.toOneCochain S.x.toOneCochain S.a⁻¹",

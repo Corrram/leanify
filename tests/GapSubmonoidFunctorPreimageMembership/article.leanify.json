@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapSubmonoidFunctorPreimageMembership.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFSubMonFnPiQInputOf C),\n  S.x ∈ (CategoryTheory.SubmonoidFunctor.comap S.p S.T).obj S.X ↔\n    (CategoryTheory.ConcreteCategory.hom (S.p.app S.X)) S.x ∈ S.T.obj S.X",

@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapRingLimitSymmetries.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (I : Type) [inst : Preorder I] (D : RingDiagram I) (x : RingStageSymmetry I),\n  x.fst = D →\n    (let d := x.fst;\n      ⟨d, (Ring.DirectLimit.congr ↑x.snd.1 ⋯) x.snd.2⟩) =\n      let d := x.fst;\n      ⟨d, (Ring.DirectLimit.map (fun i => (↑x.snd.1 i).toRingHom) ⋯) x.snd.2⟩",

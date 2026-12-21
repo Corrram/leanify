@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapIntertwinerProducts.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBIntertwinerProd),\n  Sigma.casesOn x fun R snd =>\n    Sigma.casesOn snd fun r snd =>\n      Sigma.casesOn snd fun M snd =>\n        Sigma.casesOn snd fun m snd =>\n          Sigma.casesOn snd fun a snd =>\n            Sigma.casesOn snd fun G snd =>\n              Sigma.casesOn snd fun g snd =>\n                Sigma.casesOn snd fun ρ snd =>\n                  Sigma.casesOn snd fun σ snd =>\n                    Prod.casesOn snd fun f snd => Prod.casesOn snd fun h x => (f.prod h) x = (f x, h x)",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapIntertwinerProducts.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBIntertwinerComp),\n  Sigma.casesOn x fun R snd =>\n    Sigma.casesOn snd fun r snd =>\n      Sigma.casesOn snd fun M snd =>\n        Sigma.casesOn snd fun m snd =>\n          Sigma.casesOn snd fun a snd =>\n            Sigma.casesOn snd fun G snd =>\n              Sigma.casesOn snd fun g snd =>\n                Sigma.casesOn snd fun ρ snd =>\n                  Sigma.casesOn snd fun σ snd =>\n                    Prod.casesOn snd fun f snd =>\n                      Prod.casesOn snd fun h x => (((Representation.IntertwiningMap.llcomp ρ σ ρ) h) f) x = h (f x)",

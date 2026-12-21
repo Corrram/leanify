@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapRepresentableUniversalLiftValues.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFReUnLiReVQInputOf C),\n  (CategoryTheory.ConcreteCategory.hom (S.F.uliftYonedaReprXIso.hom.app (Opposite.op S.X))) { down := S.f } =\n    (CategoryTheory.ConcreteCategory.hom (S.F.map S.f.op)) S.F.reprx",

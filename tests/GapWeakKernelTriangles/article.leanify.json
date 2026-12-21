@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapWeakKernelTriangles.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] [inst_1 : CategoryTheory.Limits.HasZeroMorphisms C] (S : JFWkKrTrQInputOf C),\n  CategoryTheory.CategoryStruct.comp (CategoryTheory.Limits.weakKernel.lift S.f S.k ⋯)\n      (CategoryTheory.Limits.weakKernel.ι S.f) =\n    S.k",

@@ -97,7 +97,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapMonoOverFunctorLifts.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBMonoOverLiftIdentity),\n  Sigma.casesOn x fun C snd =>\n    Sigma.casesOn snd fun c X =>\n      have e := CategoryTheory.MonoOver.liftId;\n      CategoryTheory.CategoryStruct.comp e.hom e.inv =\n        CategoryTheory.CategoryStruct.id\n          (CategoryTheory.MonoOver.lift (CategoryTheory.Functor.id (CategoryTheory.Over X)) ⋯)",
@@ -119,7 +119,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapMonoOverFunctorLifts.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBMonoOverLiftComposition),\n  Sigma.casesOn x fun C snd =>\n    Sigma.casesOn snd fun c snd =>\n      Sigma.casesOn snd fun X snd =>\n        Sigma.casesOn snd fun F snd =>\n          Sigma.casesOn snd fun G snd =>\n            Prod.casesOn snd fun fst snd =>\n              PLift.casesOn fst fun h =>\n                PLift.casesOn snd fun k =>\n                  have e := CategoryTheory.MonoOver.liftComp F G h k;\n                  CategoryTheory.CategoryStruct.comp e.hom e.inv =\n                    CategoryTheory.CategoryStruct.id\n                      ((CategoryTheory.MonoOver.lift F h).comp (CategoryTheory.MonoOver.lift G k))",
@@ -141,7 +141,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapMonoOverFunctorLifts.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBMonoOverLiftIsomorphism),\n  Sigma.casesOn x fun C snd =>\n    Sigma.casesOn snd fun c snd =>\n      Sigma.casesOn snd fun X snd =>\n        Sigma.casesOn snd fun F snd =>\n          Sigma.casesOn snd fun G snd =>\n            Prod.casesOn snd fun fst snd =>\n              PLift.casesOn fst fun h =>\n                Prod.casesOn snd fun fst e =>\n                  PLift.casesOn fst fun k =>\n                    have e := CategoryTheory.MonoOver.liftIso h k e;\n                    CategoryTheory.CategoryStruct.comp e.hom e.inv =\n                      CategoryTheory.CategoryStruct.id (CategoryTheory.MonoOver.lift F h)",

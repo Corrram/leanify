@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapDividedPowerInjection.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBDPInjection),\n  Sigma.casesOn x fun R snd =>\n    Sigma.casesOn snd fun r snd =>\n      Sigma.casesOn snd fun S snd =>\n        Sigma.casesOn snd fun s snd =>\n          Sigma.casesOn snd fun I snd =>\n            Sigma.casesOn snd fun J snd =>\n              Sigma.casesOn snd fun f snd =>\n                Sigma.casesOn snd fun d snd =>\n                  Prod.casesOn snd fun h snd =>\n                    Prod.casesOn snd fun g snd =>\n                      Prod.casesOn snd fun b snd =>\n                        Prod.casesOn snd fun n x =>\n                          have e := DividedPowers.ofInjective I J f ⋯ d ⋯ ⋯;\n                          f (e.dpow n ↑x) = d.dpow n (f ↑x)",

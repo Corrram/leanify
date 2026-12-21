@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapResolutionLocalizerMaps.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFRsLcMpQInputOf C),\n  (CategoryTheory.LocalizerMorphism.functorialRightResolutions.localizerMorphismInv ⋯ ⋯).functor.map S.f = S.R.map S.f",

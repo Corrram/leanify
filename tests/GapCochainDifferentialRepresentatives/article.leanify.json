@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapCochainDifferentialRepresentatives.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBCochainDifferentialRepresentation0),\n  Sigma.casesOn x fun C snd =>\n    Sigma.casesOn snd fun c snd =>\n      Sigma.casesOn snd fun a snd =>\n        Prod.casesOn snd fun K n => (CochainComplex.HomComplex.Cochain.diff K).v n (n + 1) ⋯ = K.d n (n + 1)",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapCochainDifferentialRepresentatives.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBCochainDifferentialRepresentation1),\n  Sigma.casesOn x fun C snd =>\n    Sigma.casesOn snd fun c snd =>\n      Sigma.casesOn snd fun a snd =>\n        Prod.casesOn snd fun K n => (↑(CochainComplex.HomComplex.Cocycle.diff K)).v n (n + 1) ⋯ = K.d n (n + 1)",

@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUniversalFactorizationComparisons.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBMonicFactorizationLift),\n  Sigma.casesOn x fun R snd =>\n    Sigma.casesOn snd fun r snd =>\n      Sigma.casesOn snd fun S snd =>\n        Sigma.casesOn snd fun s snd =>\n          Sigma.casesOn snd fun a snd =>\n            Sigma.casesOn snd fun m snd =>\n              Sigma.casesOn snd fun k snd =>\n                Sigma.casesOn snd fun p x =>\n                  have e := MvPolynomial.universalFactorizationMapLiftEquiv R S (m + k) m k ⋯ p;\n                  e (e.symm x) = x",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUniversalFactorizationComparisons.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBUniversalResultant),\n  Sigma.casesOn x fun R snd =>\n    Sigma.casesOn snd fun r snd =>\n      Prod.casesOn snd fun m k =>\n        (MvPolynomial.universalFactorizationMapPresentation R (m + k) m k ⋯).jacobian =\n          (-1) ^ (m + k) *\n            (Polynomial.map Algebra.TensorProduct.includeLeftRingHom (Polynomial.freeMonic R m)).resultant\n              (Polynomial.map Algebra.TensorProduct.includeRight.toRingHom (Polynomial.freeMonic R k))",

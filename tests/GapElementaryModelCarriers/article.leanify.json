@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapElementaryModelCarriers.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBElementaryModelCarrier),\n  Sigma.casesOn x fun L snd =>\n    Sigma.casesOn snd fun T snd =>\n      Sigma.casesOn snd fun M snd =>\n        Subtype.casesOn snd fun s h => ↑(FirstOrder.Language.ElementarilyEquivalent.toModel T h) = ℕ",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapElementaryModelCarriers.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBStrongHomConversion),\n  Sigma.casesOn x fun L snd =>\n    Sigma.casesOn snd fun s e =>\n      (FirstOrder.Language.StrongHomClass.toEquiv e).toEmbedding = FirstOrder.Language.StrongHomClass.toEmbedding e",

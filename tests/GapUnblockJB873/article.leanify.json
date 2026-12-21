@@ -149,7 +149,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB873.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (z : JBAlgebraPairOf),\n  have x := z.s;\n  have x := z.a;\n  let x := z.t;\n  have x_1 := z.sa;\n  z.B.valA.comp (z.f.codRestrict z.B ⋯) = z.f",
@@ -171,7 +171,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB873.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (z : JBAlgebraPairOf),\n  have x := z.s;\n  have x := z.a;\n  have x := z.t;\n  have x := z.sa;\n  ↑(z.f.rangeRestrict z.x) = z.f z.x",
@@ -193,7 +193,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB873.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (z : JBAlgebraPairOf),\n  have x := z.s;\n  let x := z.a;\n  have x_1 := z.t;\n  have x_2 := z.sa;\n  let x_3 := z.r;\n  let x_4 := z.rs;\n  let x_5 := z.ra;\n  have x_6 := ⋯;\n  (ContinuousAlgHom.restrictScalars z.R z.f) z.x = z.f z.x",
@@ -215,7 +215,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB873.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (z : JBAlgebraPairOf),\n  have x := z.s;\n  have x := z.a;\n  have x := z.t;\n  have x := z.sa;\n  ContinuousAlgHom.toAlgHomMonoidHom z.f = ↑z.f",
@@ -237,7 +237,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB873.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (z : JBAlgebraPairOf),\n  have x := z.s;\n  have x := z.a;\n  have x := z.t;\n  have x := z.sa;\n  z.f.copy (fun a => z.f a) ⋯ = z.f",

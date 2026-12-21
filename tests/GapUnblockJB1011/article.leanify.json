@@ -123,7 +123,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1011.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (z : JBGradedTensorInputOf),\n  have x := z.hU;\n  have x_1 := z.hV;\n  (GradedTensorProduct.includeLeft z.U z.V) z.a * (GradedTensorProduct.includeRight z.U z.V) z.b = z.a ᵍ⊗ₜ[↑z.R] z.b",
@@ -145,7 +145,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1011.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (z : JBGradedTensorInputOf),\n  let x := z.hU;\n  let x_1 := z.hV;\n  ((GradedTensorProduct.mulHom z.U z.V) ((GradedTensorProduct.includeLeft z.U z.V) z.a))\n      ((GradedTensorProduct.includeRight z.U z.V) z.b) =\n    (GradedTensorProduct.includeLeft z.U z.V) z.a * (GradedTensorProduct.includeRight z.U z.V) z.b",
@@ -167,7 +167,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1011.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (z : JBGradedTensorInputOf),\n  have x := z.hU;\n  have x_1 := z.hV;\n  have e := GradedTensorProduct.liftEquiv z.U z.V;\n  e.symm (e ⟨(z.f, z.g), ⋯⟩) = ⟨(z.f, z.g), ⋯⟩",
@@ -189,7 +189,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1011.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (z : JBGradedTensorInputOf),\n  have x := z.hU;\n  have x_1 := z.hV;\n  have e := GradedTensorProduct.comm z.U z.V;\n  e.symm (e (z.a ᵍ⊗ₜ[↑z.R] z.b)) = z.a ᵍ⊗ₜ[↑z.R] z.b",

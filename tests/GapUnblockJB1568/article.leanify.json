@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1568.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (E : Type) [inst : MetricSpace E] (z : JBUniformBallIntersectionOf E),\n  interUnionBalls z.x z.u z.V = ⋂ n, ⋃ m, ⋃ (_ : m ≤ z.u n), UniformSpace.ball (z.x m) (Prod.swap ⁻¹' z.V n)",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1568.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (E : Type) [inst : MetricSpace E] (z : JBUniformBallIntersectionOf E),\n  interUnionBalls z.x z.u z.V ⊆ ⋃ m, ⋃ (_ : m ≤ z.u z.i), UniformSpace.ball (z.x m) (Prod.swap ⁻¹' z.V z.i)",

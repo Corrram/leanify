@@ -97,7 +97,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapIdealRadicalDiagrams.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBPowerRadicalDiagram),\n  Sigma.casesOn x fun R snd =>\n    Sigma.casesOn snd fun r snd =>\n      Prod.casesOn snd fun J n =>\n        (localCohomology.selfLERadicalDiagram J).obj\n            ((localCohomology.idealPowersToSelfLERadical J).obj (Opposite.op n)) =\n          J ^ n",
@@ -119,7 +119,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapIdealRadicalDiagrams.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBCastRadicalDiagram),\n  Sigma.casesOn x fun R snd =>\n    Sigma.casesOn snd fun r snd =>\n      Sigma.casesOn snd fun J snd =>\n        Sigma.casesOn snd fun K snd =>\n          Prod.casesOn snd fun fst A =>\n            PLift.casesOn fst fun h =>\n              (localCohomology.selfLERadicalDiagram K).obj ((localCohomology.SelfLERadical.cast h).obj A) =\n                (localCohomology.selfLERadicalDiagram J).obj A",
@@ -141,7 +141,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapIdealRadicalDiagrams.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBRadicalDiagramUnit),\n  Sigma.casesOn x fun R snd =>\n    Sigma.casesOn snd fun r snd =>\n      Sigma.casesOn snd fun J snd =>\n        Sigma.casesOn snd fun K snd =>\n          Prod.casesOn snd fun fst A =>\n            PLift.casesOn fst fun h =>\n              have e := (localCohomology.SelfLERadical.castEquivalence h).unitIso.app A;\n              CategoryTheory.CategoryStruct.comp e.hom e.inv =\n                CategoryTheory.CategoryStruct.id ((CategoryTheory.Functor.id (localCohomology.SelfLERadical J)).obj A)",

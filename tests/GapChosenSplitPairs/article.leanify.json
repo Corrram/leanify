@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapChosenSplitPairs.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBChosenSplitEqualizer0),\n  Sigma.casesOn x fun C snd =>\n    Sigma.casesOn snd fun c snd =>\n      Sigma.casesOn snd fun X snd =>\n        Sigma.casesOn snd fun Y snd =>\n          Sigma.casesOn snd fun f snd =>\n            Sigma.casesOn snd fun g snd =>\n              PLift.casesOn snd fun h =>\n                have q := CategoryTheory.HasSplitEqualizer.isSplitEqualizer f g;\n                q.isEqualizer.lift q.asFork = CategoryTheory.CategoryStruct.id q.asFork.pt",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapChosenSplitPairs.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBChosenSplitCoequalizer0),\n  Sigma.casesOn x fun C snd =>\n    Sigma.casesOn snd fun c snd =>\n      Sigma.casesOn snd fun X snd =>\n        Sigma.casesOn snd fun Y snd =>\n          Sigma.casesOn snd fun f snd =>\n            Sigma.casesOn snd fun g snd =>\n              PLift.casesOn snd fun h =>\n                have q := CategoryTheory.HasSplitCoequalizer.isSplitCoequalizer f g;\n                q.isCoequalizer.desc q.asCofork = CategoryTheory.CategoryStruct.id q.asCofork.pt",

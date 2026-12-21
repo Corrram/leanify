@@ -97,7 +97,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapMarkedFreeAssignments.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (R : Type) [inst : Ring R] (M : Type) [inst_1 : AddCommGroup M] [inst_2 : Module R M] (x : MarkedFreeAssignment R M),\n  (let p := Module.presentationFinsupp R x.fst;\n    have y := { var := x.snd.2, linearCombination_var_relation := ⋯ };\n    ((Module.Relations.solutionFinsupp.isPresentationCore p.toRelations).desc y) (p.solutionFinsupp.var x.snd.1)) =\n    x.snd.2 x.snd.1",
@@ -119,7 +119,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapMarkedFreeAssignments.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (R : Type) [inst : Ring R] (M : Type) [inst_1 : AddCommGroup M] [inst_2 : Module R M] (x : MarkedFreeAssignment R M),\n  (let p := Module.presentationFinsupp R x.fst;\n    have y := { var := x.snd.2, linearCombination_var_relation := ⋯ };\n    (⋯.desc y) (p.var x.snd.1)) =\n    x.snd.2 x.snd.1",

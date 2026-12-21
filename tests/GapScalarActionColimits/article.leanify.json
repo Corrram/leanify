@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapScalarActionColimits.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (R : Type) [inst : Ring R] (D : ModuleColimitScalarInput R),\n  ⟨D,\n      (AddCommGrpCat.Hom.hom ((ModuleCat.HasColimit.coconePointSMul D.F) D.r))\n        ((CategoryTheory.ConcreteCategory.hom\n            (CategoryTheory.Limits.colimit.ι (D.F.comp (CategoryTheory.forget₂ (ModuleCat R) AddCommGrpCat)) D.j))\n          D.z)⟩ =\n    ⟨D, (CategoryTheory.ConcreteCategory.hom ((ModuleCat.HasColimit.colimitCocone D.F).ι.app D.j)) (D.r • D.z)⟩",

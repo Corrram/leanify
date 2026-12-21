@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapDisjointDiagramMaps.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (A : JFDjDgMpQInputOf C),\n  (CategoryTheory.Sigma.desc A.F).map A.f = CategoryTheory.Sigma.descMap A.F A.X A.Y A.f",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapDisjointDiagramMaps.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (A : JFDjDgMpQComparisonOf C),\n  have a := CategoryTheory.Sigma.natTrans.sigma A.t;\n  CategoryTheory.CategoryStruct.comp ((CategoryTheory.Sigma.Functor.sigma A.data.F).map A.data.f) (a.app A.data.Y) =\n    CategoryTheory.CategoryStruct.comp (a.app A.data.X) ((CategoryTheory.Sigma.Functor.sigma A.G).map A.data.f)",

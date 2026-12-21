@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUniversalCoproductDescentValues.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFUnCpDeVaQInputOf C),\n  have t := S.E.isLimitSigmaOfIsColimitEquiv S.u ⋯ S.P;\n  t (t.symm S.h) = S.h",

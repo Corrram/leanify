@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapTransportedMonoidalUnits.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] [inst_1 : CategoryTheory.MonoidalCategory C] (S : JFTrMoUnQInputOf C),\n  (CategoryTheory.Monoidal.equivalenceTransported S.e).unit.app S.X = S.e.unit.app S.X",

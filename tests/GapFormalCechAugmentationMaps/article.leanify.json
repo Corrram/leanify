@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapFormalCechAugmentationMaps.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFFcCgAmQInputOf C),\n  (S.X.cechIsoAugmentedCechNerve S.h).hom.right =\n    CategoryTheory.CategoryStruct.id\n      (S.X.cech.augmentOfIsTerminal (CategoryTheory.Limits.FormalCoproduct.isTerminalIncl S.T S.h)).right",

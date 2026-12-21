@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapDoubleSumSwapValues.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFDoSuSwVlQInputOf C),\n  have i := (CategoryTheory.Sum.Swap.symmetry C S.D).app S.X;\n  CategoryTheory.CategoryStruct.comp i.hom i.inv =\n    CategoryTheory.CategoryStruct.id (((CategoryTheory.Sum.swap C S.D).comp (CategoryTheory.Sum.swap S.D C)).obj S.X)",

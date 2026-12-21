@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUniversalLocalizationLifts.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFUnLoLfQInputOf C),\n  S.W.Q.comp (CategoryTheory.Localization.Construction.lift S.G ⋯) = S.G",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUniversalLocalizationLifts.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFUnLoLfQInputOf C) (H : CategoryTheory.Functor S.W.Localization ↑S.D),\n  S.W.Q.comp H = S.G → H = CategoryTheory.Localization.Construction.lift S.G ⋯",

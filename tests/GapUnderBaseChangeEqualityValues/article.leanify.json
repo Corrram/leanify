@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnderBaseChangeEqualityValues.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFCsBaChEqVQInputOf C),\n  have u := ((CategoryTheory.MorphismProperty.Under.pushoutCongr ⋯).hom.app S.U).right;\n  CategoryTheory.CategoryStruct.comp (CategoryTheory.Limits.pushout.inl S.U.hom S.f) u =\n    CategoryTheory.Limits.pushout.inl S.U.hom S.g",

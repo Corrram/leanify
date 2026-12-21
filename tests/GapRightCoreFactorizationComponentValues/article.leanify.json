@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapRightCoreFactorizationComponentValues.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFRightCoFaCoVQInputOf C),\n  (CategoryTheory.Core.functorToCoreCompRightIso S.H S.F).hom.app S.X =\n    CategoryTheory.CategoryStruct.id ((CategoryTheory.Core.functorToCore (S.H.comp S.F)).obj S.X)",

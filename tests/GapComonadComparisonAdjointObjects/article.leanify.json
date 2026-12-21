@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapComonadComparisonAdjointObjects.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFComonadCompAdjQInputOf C),\n  (CategoryTheory.Comonad.ComonadicityInternal.rightAdjointComparison S.u).obj S.X =\n    CategoryTheory.Comonad.ComonadicityInternal.comparisonRightAdjointObj S.u S.X",

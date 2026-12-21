@@ -97,7 +97,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapSchemeFiberPoints.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBFiberInclusionPoint),\n  Sigma.casesOn x fun X snd =>\n    Sigma.casesOn snd fun Y snd =>\n      Prod.casesOn snd fun f x =>\n        (AlgebraicGeometry.Scheme.Hom.fiberι f (f x)) (AlgebraicGeometry.Scheme.Hom.asFiber f x) = x",
@@ -119,7 +119,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapSchemeFiberPoints.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBFiberPointArrow),\n  Sigma.casesOn x fun X snd =>\n    Sigma.casesOn snd fun Y snd =>\n      Prod.casesOn snd fun f x =>\n        CategoryTheory.CategoryStruct.comp (AlgebraicGeometry.Scheme.Hom.asFiberHom f x)\n            (AlgebraicGeometry.Scheme.Hom.fiberι f (f x)) =\n          X.fromSpecResidueField x",
@@ -141,7 +141,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapSchemeFiberPoints.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBFiberPointSpace),\n  Sigma.casesOn x fun X snd =>\n    Sigma.casesOn snd fun Y snd =>\n      Prod.casesOn snd fun f y => Function.Bijective ⇑(AlgebraicGeometry.Scheme.Hom.fiberHomeo f y)",

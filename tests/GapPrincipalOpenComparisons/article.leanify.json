@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapPrincipalOpenComparisons.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBSpecRestrictionArrow),\n  Sigma.casesOn x fun R snd =>\n    Sigma.casesOn snd fun S snd =>\n      Prod.casesOn snd fun f r =>\n        have e := AlgebraicGeometry.SpecMapRestrictBasicOpenIso f r;\n        CategoryTheory.CategoryStruct.comp e.hom e.inv =\n          CategoryTheory.CategoryStruct.id\n            (CategoryTheory.Arrow.mk (AlgebraicGeometry.Spec.map f ∣_ PrimeSpectrum.basicOpen r))",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapPrincipalOpenComparisons.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBSchemeAwayArrow),\n  Sigma.casesOn x fun X snd =>\n    Sigma.casesOn snd fun Y snd =>\n      Sigma.casesOn snd fun f snd =>\n        Sigma.casesOn snd fun U snd =>\n          Prod.casesOn snd fun h snd =>\n            Prod.casesOn snd fun k r =>\n              have e := AlgebraicGeometry.IsAffineOpen.appBasicOpenIsoAwayMap f ⋯ ⋯ r;\n              CategoryTheory.CategoryStruct.comp e.hom e.inv =\n                CategoryTheory.CategoryStruct.id\n                  (CategoryTheory.Arrow.mk (AlgebraicGeometry.Scheme.Hom.app f (Y.basicOpen r)))",

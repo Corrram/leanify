@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1678.Proofs",
    "meaningful": "True",
    "lean": "∀ (z : JBTransportAttachedCellsOf), ↑((z.c.reindex z.e).π z.j) = ↑(z.c.π (z.e z.j))",
    "justification": "GapUnblockJB1678.Proofs.proof0",
@@ -92,7 +92,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1678.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (z : JBTransportAttachedCellsOf), (z.c.reindexCellTypes z.g z.a z.h).π z.j = z.a (z.c.π z.j)",

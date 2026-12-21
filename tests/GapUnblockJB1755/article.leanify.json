@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1755.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (z : JBSegalSpineRecoveryOf), z.X.spine z.n (SSet.StrictSegalCore.spineToSimplex z.h z.p) = z.p",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1755.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (z : JBSegalSpineRecoveryOf),\n  ((SSet.StrictSegal.ofCore z.h).spineEquiv z.n).symm (((SSet.StrictSegal.ofCore z.h).spineEquiv z.n) z.s) = z.s",

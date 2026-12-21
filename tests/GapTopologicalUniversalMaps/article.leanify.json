@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapTopologicalUniversalMaps.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (R : Type) [inst : TopologicalSpace R] [inst_1 : Ring R] [IsTopologicalRing R] (D : TopologicalVanishingPair R),\n  (let f := D.snd.snd.snd.fst;\n    let g := ↑D.snd.snd.snd.snd;\n    have h := ⋯;\n    ⟨(CategoryTheory.Limits.KernelFork.ofι f h).pt,\n      ⟨D.snd.fst,\n        CategoryTheory.CategoryStruct.comp ((TopModuleCat.isLimitKer g).lift (CategoryTheory.Limits.KernelFork.ofι f h))\n          (TopModuleCat.kerι g)⟩⟩) =\n    ⟨D.fst, ⟨D.snd.fst, D.snd.snd.snd.fst⟩⟩",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapTopologicalUniversalMaps.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (R : Type) [inst : TopologicalSpace R] [inst_1 : Ring R] [IsTopologicalRing R] (D : TopologicalVanishingPair R),\n  (let f := D.snd.snd.snd.fst;\n    let g := ↑D.snd.snd.snd.snd;\n    have h := ⋯;\n    ⟨D.snd.fst,\n      ⟨(CategoryTheory.Limits.CokernelCofork.ofπ g h).pt,\n        CategoryTheory.CategoryStruct.comp (TopModuleCat.cokerπ f)\n          ((TopModuleCat.isColimitCoker f).desc (CategoryTheory.Limits.CokernelCofork.ofπ g h))⟩⟩) =\n    ⟨D.snd.fst, ⟨D.snd.snd.fst, ↑D.snd.snd.snd.snd⟩⟩",

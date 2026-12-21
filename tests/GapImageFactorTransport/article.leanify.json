@@ -97,7 +97,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapImageFactorTransport.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBImageComparisonArrow),\n  Sigma.casesOn x fun C snd =>\n    Sigma.casesOn snd fun c snd =>\n      Sigma.casesOn snd fun f snd =>\n        Sigma.casesOn snd fun g snd =>\n          Prod.casesOn snd fun F e => (F.ofArrowIso e.hom).isImage = F.isImage.ofArrowIso e.hom",
@@ -119,7 +119,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapImageFactorTransport.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBImageComparisonApex),\n  Sigma.casesOn x fun C snd =>\n    Sigma.casesOn snd fun c snd =>\n      Sigma.casesOn snd fun X snd =>\n        Sigma.casesOn snd fun Y snd =>\n          Sigma.casesOn snd fun f snd =>\n            Sigma.casesOn snd fun F snd => Sigma.casesOn snd fun T e => (F.ofIsoI e).isImage = F.isImage.ofIsoI e",
@@ -141,7 +141,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapImageFactorTransport.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBImageComparisonCopy),\n  Sigma.casesOn x fun C snd =>\n    Sigma.casesOn snd fun c snd =>\n      Sigma.casesOn snd fun X snd =>\n        Sigma.casesOn snd fun Y snd =>\n          Sigma.casesOn snd fun f snd =>\n            Sigma.casesOn snd fun F snd =>\n              Sigma.casesOn snd fun m snd =>\n                Sigma.casesOn snd fun e snd =>\n                  PLift.casesOn snd fun h => (F.copy m e ⋯ ⋯).isImage = F.isImage.copy m e ⋯ ⋯",

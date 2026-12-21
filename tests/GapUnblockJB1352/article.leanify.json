@@ -70,7 +70,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1352.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (z : JBCirclePeriodOf), ↑((AddCircle.homeomorphCircle ⋯) ↑z.x) = ↑(AddCircle.toCircle_addChar ↑z.x)",
@@ -92,7 +92,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1352.Proofs",
    "meaningful": "True",
    "lean": "∀ (z : JBCirclePeriodOf), AddCircle.homeomorphCircle' ↑z.x = Circle.exp z.x",
    "justification": "GapUnblockJB1352.Proofs.proof1",

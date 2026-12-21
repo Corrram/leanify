@@ -149,7 +149,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB779.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (X : Type) [inst : TopologicalSpace X] (z : JBLineOverlapOf X),\n  (have x := ⋯;\n    have x_1 := ⋯;\n    (Bundle.Trivialization.coordChangeL ℝ z.e z.f z.b) z.y) =\n    z.e.coordChange z.f z.b z.y",
@@ -171,7 +171,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB779.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (X : Type) [inst : TopologicalSpace X] (z : JBLineOverlapOf X),\n  (z.e.coordChangeHomeomorph z.f ⋯ ⋯) z.y = z.e.coordChange z.f z.b z.y",
@@ -193,7 +193,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB779.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (X : Type) [inst : TopologicalSpace X] (z : JBLineOverlapOf X),\n  have x := ⋯;\n  let e := z.e.toPretrivialization;\n  (Bundle.Pretrivialization.symmₗ ℝ e z.b) ((Bundle.Pretrivialization.linearMapAt ℝ e z.b) z.x) = z.x",
@@ -215,7 +215,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB779.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (X : Type) [inst : TopologicalSpace X] (z : JBLineOverlapOf X),\n  have x := ⋯;\n  (Bundle.Trivialization.symmₗ ℝ z.e z.b) ((Bundle.Trivialization.linearMapAt ℝ z.e z.b) z.x) = z.x",
@@ -237,7 +237,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB779.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (X : Type) [inst : TopologicalSpace X] (z : JBLineOverlapOf X),\n  have x := ⋯;\n  (Bundle.Trivialization.symmL ℝ z.e z.b) ((Bundle.Trivialization.continuousLinearMapAt ℝ z.e z.b) z.x) = z.x",

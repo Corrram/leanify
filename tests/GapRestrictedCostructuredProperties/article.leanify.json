@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapRestrictedCostructuredProperties.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFReCoPrQInputOf C),\n  CategoryTheory.MorphismProperty.costructuredArrowObj S.F S.W S.A ↔ S.W S.A.hom",

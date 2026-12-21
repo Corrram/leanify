@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapPointComapSkyscraperValues.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFPoCoSkVaVQInputOf C),\n  (S.Φ.skyscraperSheafFunctorCompSheafPushforwardContinuous S.F ⋯ S.A).hom.app S.X =\n    CategoryTheory.CategoryStruct.id\n      ((S.Φ.skyscraperSheafFunctor.comp (S.F.sheafPushforwardContinuous S.A S.J S.K)).obj S.X)",

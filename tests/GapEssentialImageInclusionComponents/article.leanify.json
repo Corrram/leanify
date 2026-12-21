@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapEssentialImageInclusionComponents.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFEssImInCoVQInputOf C),\n  S.F.toEssImageCompι.hom.app S.X = CategoryTheory.CategoryStruct.id (S.F.obj S.X)",

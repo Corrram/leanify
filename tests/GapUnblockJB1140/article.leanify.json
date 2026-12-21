@@ -97,7 +97,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1140.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (X : Type) [inst : TopologicalSpace X] (z : JBAlexandrovChartOf X),\n  Specialization.ofEquiv ((Specialization.map z.f) (Specialization.toEquiv z.x)) = z.f z.x",
@@ -119,7 +119,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1140.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (X : Type) [inst : TopologicalSpace X] (z : JBAlexandrovChartOf X),\n  Specialization.map (z.g.comp z.f) = (Specialization.map z.g).comp (Specialization.map z.f)",
@@ -141,7 +141,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1140.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (X : Type) [inst : TopologicalSpace X] (z : JBAlexandrovChartOf X),\n  Specialization.rec (⇑z.f) (Specialization.toEquiv z.x) = z.f z.x",

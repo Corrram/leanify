@@ -96,7 +96,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1252.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (z : JBMongeFaceOf),\n  Affine.Simplex.mongePointWeightsWithCircumcenter z.n Affine.Simplex.PointsWithCircumcenterIndex.circumcenterIndex =\n    Affine.Simplex.mongePointVSubFaceCentroidWeightsWithCircumcenter z.i z.j\n      Affine.Simplex.PointsWithCircumcenterIndex.circumcenterIndex",
@@ -117,7 +117,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1252.Proofs",
    "meaningful": "True",
    "lean": "∀ (z : JBMongeFaceOf), ∑ i, Affine.Simplex.mongePointWeightsWithCircumcenter z.n i = 1",
    "justification": "GapUnblockJB1252.Proofs.proof1",
@@ -138,7 +138,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1252.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (z : JBMongeFaceOf),\n  Affine.Simplex.mongePointWeightsWithCircumcenter z.n (Affine.Simplex.PointsWithCircumcenterIndex.pointIndex z.i) =\n    Affine.Simplex.mongePointWeightsWithCircumcenter z.n (Affine.Simplex.PointsWithCircumcenterIndex.pointIndex z.j)",

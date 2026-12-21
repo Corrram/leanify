@@ -97,7 +97,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB995.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (z : JBCliffordDeformOf),\n  ((CliffordAlgebra.contractLeftAux z.Q z.d) z.x)\n      ((CliffordAlgebra.ι z.Q) z.x * z.a, ((CliffordAlgebra.contractLeftAux z.Q z.d) z.x) (z.a, z.b)) =\n    z.Q z.x • z.b",
@@ -119,7 +119,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB995.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (z : JBCliffordDeformOf),\n  ((CliffordAlgebra.changeFormAux z.Q z.B) z.y) (((CliffordAlgebra.changeFormAux z.Q z.B) z.y) z.a) =\n    (z.Q z.y - (z.B z.y) z.y) • z.a",
@@ -141,7 +141,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB995.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (z : JBCliffordDeformOf),\n  have x := z.hR;\n  (CliffordAlgebra.equivExterior z.Q).symm ((CliffordAlgebra.equivExterior z.Q) z.b) = z.b",

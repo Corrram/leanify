@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapClosedTensorAdjunctions.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] [inst_1 : CategoryTheory.MonoidalCategory C] (S : JFClsTsAQInputOf C),\n  CategoryTheory.Closed.adj.unit.app S.X = (CategoryTheory.ihom.coev S.A).app S.X",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapClosedTensorAdjunctions.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] [inst_1 : CategoryTheory.MonoidalCategory C] (S : JFClsTsAQInputOf C),\n  CategoryTheory.Closed.adj.counit.app S.X = (CategoryTheory.ihom.ev S.A).app S.X",

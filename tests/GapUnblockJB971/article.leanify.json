@@ -97,7 +97,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB971.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (z : JBWalkingSampleOf C),\n  (SSet.coherentIso.invStructOfEqMapHom ⋯).inv = SSet.coherentIso.inv.map (CategoryTheory.nerveMap z.F)",
@@ -119,7 +119,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB971.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (z : JBWalkingSampleOf C),\n  (SSet.coherentIso.invStructHom.map (CategoryTheory.nerveMap z.F)).homInvId =\n    SSet.coherentIso.homInvId.map (CategoryTheory.nerveMap z.F)",
@@ -141,7 +141,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB971.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (z : JBWalkingSampleOf C),\n  (SSet.coherentIso.invStructHom.map (CategoryTheory.nerveMap z.F)).invHomId =\n    SSet.coherentIso.invHomId.map (CategoryTheory.nerveMap z.F)",

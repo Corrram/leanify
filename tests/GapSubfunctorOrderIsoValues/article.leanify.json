@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapSubfunctorOrderIsoValues.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFSuFuOrIsoVQInputOf C),\n  (CategoryTheory.Subfunctor.orderIsoSubobject S.F) S.U = CategoryTheory.Subobject.mk S.U.ι",

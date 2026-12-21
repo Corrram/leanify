@@ -97,7 +97,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapSchemeRestrictionIdentities.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBSchemeTopIso),\n  have X := x;\n  have e := AlgebraicGeometry.Scheme.topIso X;\n  CategoryTheory.CategoryStruct.comp e.hom e.inv = CategoryTheory.CategoryStruct.id ↑⊤",
@@ -119,7 +119,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapSchemeRestrictionIdentities.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBSchemeRestrictComm),\n  Sigma.casesOn x fun X snd =>\n    Prod.casesOn snd fun U V =>\n      have e := X.restrictRestrictComm U V;\n      CategoryTheory.CategoryStruct.comp e.hom e.inv =\n        CategoryTheory.CategoryStruct.id ↑((TopologicalSpace.Opens.map U.ι.base).obj V)",
@@ -141,7 +141,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapSchemeRestrictionIdentities.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBSchemeRestrictEq),\n  Sigma.casesOn x fun X snd =>\n    Sigma.casesOn snd fun U snd =>\n      Subtype.casesOn snd fun V h =>\n        have e := X.isoOfEq h;\n        CategoryTheory.CategoryStruct.comp e.hom e.inv = CategoryTheory.CategoryStruct.id ↑U",

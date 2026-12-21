@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapPrecoveragePushforwardFamilyValues.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFPrCvPusFaVQInputOf C),\n  (CategoryTheory.Precoverage.ZeroHypercover.pushforward S.f ⋯ S.E).toPreZeroHypercover =\n    CategoryTheory.PreZeroHypercover.pushforward S.f S.E.toPreZeroHypercover",

@@ -70,7 +70,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1626.Proofs",
    "meaningful": "True",
    "lean": "∀ (z : JBPairingIsoOf), ↑((SSet.Subcomplex.N.orderIsoOfIso z.e ⋯) z.x).dim = ↑z.x.dim",
    "justification": "GapUnblockJB1626.Proofs.proof0",
@@ -90,7 +90,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1626.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (z : JBPairingIsoOf), z.x ∈ (z.P.ofIso z.e ⋯).I ↔ (SSet.Subcomplex.N.orderIsoOfIso z.e ⋯) z.x ∈ z.P.I",

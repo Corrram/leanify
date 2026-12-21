@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapFiberPullbackElementRecovery.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFFiPbElRQInputOf C),\n  (CategoryTheory.ConcreteCategory.hom (S.F.map (CategoryTheory.Limits.pullback.fst S.f S.g)))\n      ((CategoryTheory.PreGaloisCategory.fiberPullbackEquiv S.F S.f S.g).symm ⟨(S.x, S.y), ⋯⟩) =\n    S.x",

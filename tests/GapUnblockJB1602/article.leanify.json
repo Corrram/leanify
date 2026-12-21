@@ -70,7 +70,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1602.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (z : JBOppositeTwiceOf), ↑(SSet.S.map (SSet.opFunctorCompOpFunctorIso.inv.app z.X) z.s).dim = ↑z.s.dim",
@@ -92,7 +92,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1602.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (z : JBOppositeTwiceOf), SSet.opEquivalence.unitIso.hom.app z.X = SSet.opFunctorCompOpFunctorIso.inv.app z.X",

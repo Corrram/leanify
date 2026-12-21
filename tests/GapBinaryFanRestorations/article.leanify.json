@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapBinaryFanRestorations.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBBinaryFanProduct),\n  Sigma.casesOn x fun C snd =>\n    Sigma.casesOn snd fun c snd =>\n      Sigma.casesOn snd fun W snd =>\n        Sigma.casesOn snd fun X snd =>\n          Sigma.casesOn snd fun Y snd =>\n            Sigma.casesOn snd fun Z snd =>\n              Sigma.casesOn snd fun f snd =>\n                Sigma.casesOn snd fun g snd =>\n                  Sigma.casesOn snd fun h snd =>\n                    Sigma.casesOn snd fun k snd =>\n                      Prod.casesOn snd fun t x =>\n                        isProductOfIsTerminalIsPullback f g h k t (isPullbackOfIsTerminalIsProduct f g h k t x) = x",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapBinaryFanRestorations.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBBinaryFanSum),\n  Sigma.casesOn x fun C snd =>\n    Sigma.casesOn snd fun c snd =>\n      Sigma.casesOn snd fun W snd =>\n        Sigma.casesOn snd fun X snd =>\n          Sigma.casesOn snd fun Y snd =>\n            Sigma.casesOn snd fun Z snd =>\n              Sigma.casesOn snd fun f snd =>\n                Sigma.casesOn snd fun g snd =>\n                  Sigma.casesOn snd fun h snd =>\n                    Sigma.casesOn snd fun k snd =>\n                      Prod.casesOn snd fun t x =>\n                        isCoproductOfIsInitialIsPushout f g h k t (isPushoutOfIsInitialIsCoproduct f g h k t x) = x",

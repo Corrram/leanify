@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapFlippedUncurryingComponents.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFFlUnCuCVQInputOf C),\n  (S.F.compFlipUncurryIso S.G).hom.app (S.X, S.Y) = CategoryTheory.CategoryStruct.id ((S.G.obj (S.F.obj S.Y)).obj S.X)",

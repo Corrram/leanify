@@ -122,7 +122,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB878.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (z : JBMarkedOpenEmbeddingOf), z.w ↑((z.U.infLELeft z.V) ⟨z.x, ⋯⟩) = z.w ↑((z.U.infLERight z.V) ⟨z.x, ⋯⟩)",
@@ -144,7 +144,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB878.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (z : JBMarkedOpenEmbeddingOf),\n  (TopologicalSpace.OpenNhds.inclusion z.x).obj ((TopologicalSpace.OpenNhds.map z.f z.x).obj z.W) =\n    (TopologicalSpace.Opens.map z.f).obj ↑z.W",
@@ -166,7 +166,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB878.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (z : JBMarkedOpenEmbeddingOf),\n  (TopologicalSpace.OpenNhds.inclusionMapIso z.f z.x).hom =\n    CategoryTheory.CategoryStruct.id\n      ((TopologicalSpace.OpenNhds.inclusion ((CategoryTheory.ConcreteCategory.hom z.f) z.x)).comp\n        (TopologicalSpace.Opens.map z.f))",
@@ -188,7 +188,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB878.Proofs",
    "meaningful": "True",
    "lean": "∀ (z : JBMarkedOpenEmbeddingOf), ⋯.functorNhds z.x = ⋯.functorNhds z.x",
    "justification": "GapUnblockJB878.Proofs.proof3",

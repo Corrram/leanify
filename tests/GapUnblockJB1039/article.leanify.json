@@ -96,7 +96,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1039.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (z : JBDiskFacesOf),\n  (have x := (CategoryTheory.ConcreteCategory.hom (TopCat.ballInclusion (z.n + 1))) z.x;\n    ‖↑x.down‖) =\n    have x := z.x;\n    ‖↑x.down‖",
@@ -117,7 +117,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1039.Proofs",
    "meaningful": "True",
    "lean": "∀ (z : JBDiskFacesOf), CompactSpace ↑(TopCat.disk (z.n + 1))",
    "justification": "GapUnblockJB1039.Proofs.proof1",
@@ -137,7 +137,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1039.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (z : JBDiskFacesOf), Function.Injective ⇑(CategoryTheory.ConcreteCategory.hom (TopCat.ballInclusion (z.n + 1)))",

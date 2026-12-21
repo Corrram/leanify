@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapSheafCoveringFamilyRestrictions.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFShCvFaRQInputOf C),\n  CategoryTheory.CategoryStruct.comp (⋯.amalgamateOfArrows S.f ⋯ S.x ⋯) (S.P.map (S.f S.i).op) = S.x S.i",

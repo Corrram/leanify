@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB769.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (z : JBRingedFactorOf),\n  have x := ⋯;\n  CategoryTheory.CategoryStruct.comp (AlgebraicGeometry.LocallyRingedSpace.IsOpenImmersion.lift z.f z.g ⋯) z.f = z.g",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB769.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (z : JBPresheafFactorOf),\n  have x := ⋯;\n  CategoryTheory.CategoryStruct.comp (AlgebraicGeometry.PresheafedSpace.IsOpenImmersion.lift z.f z.g ⋯) z.f = z.g",

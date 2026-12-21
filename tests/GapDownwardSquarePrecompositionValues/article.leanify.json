@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapDownwardSquarePrecompositionValues.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFDoSqPrVQInputOf C),\n  (CategoryTheory.CostructuredArrow.left\n        ((S.w.costructuredArrowDownwardsPrecomp S.g (CategoryTheory.CategoryStruct.comp (S.R.map S.f) S.g) S.f ⋯).obj\n          S.P)).hom =\n    CategoryTheory.CategoryStruct.comp S.f (CategoryTheory.CostructuredArrow.left S.P).hom",

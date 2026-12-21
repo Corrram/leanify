@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapSheafPullbackComparisonAdjunctionValues.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFShPuCpAdVQInputOf C),\n  CategoryTheory.Functor.sheafPullbackConstruction.sheafPullbackIso S.F S.E S.J S.K =\n    (S.F.sheafAdjunctionContinuous S.E S.J S.K).leftAdjointUniq\n      (CategoryTheory.Functor.sheafPullbackConstruction.sheafAdjunctionContinuous S.F S.E S.J S.K)",

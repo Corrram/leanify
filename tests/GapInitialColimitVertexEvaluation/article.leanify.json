@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapInitialColimitVertexEvaluation.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFTeLiVtQInputOf C),\n  CategoryTheory.CategoryStruct.comp ((CategoryTheory.Limits.coconeOfDiagramInitial S.h S.F).ι.app S.i)\n      ((CategoryTheory.Limits.colimitOfDiagramInitial S.h S.F).desc S.A) =\n    S.A.ι.app S.i",

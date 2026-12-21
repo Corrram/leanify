@@ -97,7 +97,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapValuativeGroupImages.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBValueGroupImage),\n  Sigma.casesOn x fun R snd =>\n    Sigma.casesOn snd fun r snd =>\n      Sigma.casesOn snd fun v snd =>\n        Sigma.casesOn snd fun Γ snd =>\n          Sigma.casesOn snd fun l snd =>\n            Sigma.casesOn snd fun w snd =>\n              Prod.casesOn snd fun h a =>\n                (ValuativeRel.ValueGroupWithZero.embed w) ((ValuativeRel.valuation R) a) =\n                  (MonoidWithZeroHom.ValueGroup₀.restrict₀ (MonoidWithZeroHom.ofClass w)) a",
@@ -119,7 +119,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapValuativeGroupImages.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBValueIsoImage),\n  Sigma.casesOn x fun R snd =>\n    Sigma.casesOn snd fun r snd =>\n      Sigma.casesOn snd fun v snd =>\n        Sigma.casesOn snd fun Γ snd =>\n          Sigma.casesOn snd fun l snd =>\n            Sigma.casesOn snd fun w snd =>\n              Prod.casesOn snd fun h a =>\n                (ValuativeRel.ValueGroupWithZero.orderMonoidIso w) ((ValuativeRel.valuation R) a) =\n                  (MonoidWithZeroHom.ValueGroup₀.restrict₀ (MonoidWithZeroHom.ofClass w)) a",
@@ -141,7 +141,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapValuativeGroupImages.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBDiscreteRelUniformizer),\n  Sigma.casesOn x fun R snd =>\n    Sigma.casesOn snd fun r snd => Sigma.casesOn snd fun v h => ValuativeRel.uniformizer R < 1",

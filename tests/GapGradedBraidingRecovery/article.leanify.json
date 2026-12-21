@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapGradedBraidingRecovery.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFGrBrRcQInputOf C),\n  have e := CategoryTheory.GradedObject.Monoidal.braiding S.X S.Y;\n  CategoryTheory.CategoryStruct.comp e.hom e.inv =\n    CategoryTheory.CategoryStruct.id (CategoryTheory.GradedObject.Monoidal.tensorObj S.X S.Y)",

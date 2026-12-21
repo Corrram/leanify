@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapLocalizationScalarEquivalences.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBLocalPrimeScalar),\n  Sigma.casesOn x fun R snd =>\n    Sigma.casesOn snd fun r snd =>\n      Sigma.casesOn snd fun S snd =>\n        Sigma.casesOn snd fun s snd =>\n          Sigma.casesOn snd fun a snd =>\n            Sigma.casesOn snd fun Q snd =>\n              Sigma.casesOn snd fun f snd =>\n                Prod.casesOn snd fun h x =>\n                  (Localization.localAlgEquiv Q.asIdeal Q.asIdeal f ⋯) x =\n                    (Localization.localRingEquiv Q.asIdeal Q.asIdeal f.toRingEquiv ⋯) x",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapLocalizationScalarEquivalences.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBLocalPrimeBase),\n  Sigma.casesOn x fun R snd =>\n    Sigma.casesOn snd fun r snd =>\n      Sigma.casesOn snd fun S snd =>\n        Sigma.casesOn snd fun s snd =>\n          Sigma.casesOn snd fun a snd =>\n            Sigma.casesOn snd fun P snd =>\n              Sigma.casesOn snd fun Q snd =>\n                Sigma.casesOn snd fun fst snd =>\n                  PLift.casesOn fst fun h =>\n                    Sigma.casesOn snd fun b snd =>\n                      Prod.casesOn snd fun fst snd =>\n                        PLift.casesOn fst fun t =>\n                          Sigma.casesOn snd fun f snd =>\n                            Prod.casesOn snd fun w x =>\n                              (Localization.localAlgEquiv' P.asIdeal Q.asIdeal Q.asIdeal f ⋯) x =\n                                  (Localization.localAlgHom' P.asIdeal Q.asIdeal Q.asIdeal ↑f ⋯) x ∧\n                                (Localization.localAlgHom' P.asIdeal Q.asIdeal Q.asIdeal ↑f ⋯) x =\n                                  (Localization.localAlgHom Q.asIdeal Q.asIdeal ↑f ⋯) x",

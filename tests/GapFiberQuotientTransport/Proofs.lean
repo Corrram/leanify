@@ -15,6 +15,7 @@ theorem proof1 : obligation1 := ⟨True.intro, by
   let _ : Algebra S (P.asIdeal.Fiber S) := Algebra.TensorProduct.rightAlgebra
   exact (Ideal.Fiber.algEquivAux₁ (S := S) P.asIdeal).symm_apply_apply x⟩
 
+set_option maxRecDepth 4096 in
 theorem proof2 : obligation2 := ⟨True.intro, by
   unfold claim2
   rintro ⟨R,r,S,s,a,P,Q,x⟩

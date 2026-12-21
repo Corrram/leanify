@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1405.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (z : JBCantorDigitSeriesOf), Cardinal.cantorFunction z.c z.f ≤ Cardinal.cantorFunction z.c z.g",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1405.Proofs",
    "meaningful": "True",
    "lean": "∀ (z : JBCantorDigitSeriesOf), Function.Injective (Cardinal.cantorFunction z.c)",
    "justification": "GapUnblockJB1405.Proofs.proof1",

@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapRightAdjointConjugateShifts.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFRiAdCoShVlQInputOf C),\n  have i := CategoryTheory.Adjunction.RightAdjointCommShift.iso' S.q S.i S.j ⋯;\n  CategoryTheory.CategoryStruct.comp i.hom i.inv =\n    CategoryTheory.CategoryStruct.id ((CategoryTheory.shiftFunctor S.D S.i).comp S.G)",

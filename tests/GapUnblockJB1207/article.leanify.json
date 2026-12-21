@@ -97,7 +97,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1207.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (E : Type) [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E] [inst_2 : CompleteSpace E]\n  (z : JBRightVariationOf E), ↑(⋯.stieltjesFunctionRightLim z.a) z.a ≤ ↑(⋯.stieltjesFunctionRightLim z.a) z.b",
@@ -119,7 +119,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1207.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (E : Type) [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E] [inst_2 : CompleteSpace E]\n  (z : JBRightVariationOf E), ContinuousWithinAt (↑(⋯.stieltjesFunctionRightLim z.a)) (Set.Ici z.b) z.b",
@@ -141,7 +141,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1207.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (E : Type) [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E] [inst_2 : CompleteSpace E]\n  (z : JBRightVariationOf E),\n  (⋯.stieltjesFunctionRightLim z.a).measure (Set.Ioc z.a z.b) =\n    ENNReal.ofReal (↑(⋯.stieltjesFunctionRightLim z.a) z.b - ↑(⋯.stieltjesFunctionRightLim z.a) z.a)",

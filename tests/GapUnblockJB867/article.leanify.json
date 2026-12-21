@@ -123,7 +123,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB867.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (z : JBNervePathOf C),\n  (SSet.StrictSegal.ofIsStrictSegal (CategoryTheory.nerve C)).spineToSimplex z.p =\n    (CategoryTheory.Nerve.strictSegal C).spineToSimplex z.p",
@@ -145,7 +145,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB867.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (z : JBNervePathOf C),\n  Function.Injective ⇑(((CategoryTheory.Nerve.strictSegal C).truncation z.n).spineEquiv (z.n + 1) ⋯)",
@@ -167,7 +167,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB867.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (z : JBNervePathOf C),\n  Function.Surjective ⇑(((CategoryTheory.Nerve.strictSegal C).truncation z.n).spineEquiv (z.n + 1) ⋯)",
@@ -189,7 +189,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB867.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (z : JBNervePathOf C),\n  ((SSet.truncation (z.n + 1)).obj (CategoryTheory.nerve C)).spine (z.n + 1) ⋯\n      ((SSet.Truncated.StrictSegal.ofIsStrictSegal\n            ((SSet.truncation (z.n + 1)).obj (CategoryTheory.nerve C))).spineToSimplex\n        (z.n + 1) ⋯ z.p) =\n    z.p",

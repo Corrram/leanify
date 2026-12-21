@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapBasedLeftWhiskerValues.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFBaLeWhVaQInputOf C),\n  (CategoryTheory.BasedCategory.whiskerLeft S.F S.t).toNatTrans = S.F.whiskerLeft S.t.toNatTrans",

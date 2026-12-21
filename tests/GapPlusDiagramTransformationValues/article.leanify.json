@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapPlusDiagramTransformationValues.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFPlDiTrVaQInputOf C),\n  S.J.diagramNatTrans (CategoryTheory.CategoryStruct.comp S.a S.b) S.X =\n    CategoryTheory.CategoryStruct.comp (S.J.diagramNatTrans S.a S.X) (S.J.diagramNatTrans S.b S.X)",

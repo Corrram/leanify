@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapGroupColimitQuotientLifts.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBGroupQuotientLift),\n  Sigma.casesOn x fun J snd =>\n    Sigma.casesOn snd fun j snd =>\n      Sigma.casesOn snd fun e snd =>\n        Sigma.casesOn snd fun F x =>\n          (AddCommGrpCat.Colimits.quotUliftToQuot F) ((AddCommGrpCat.Colimits.quotToQuotUlift F) x) = x",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapGroupColimitQuotientLifts.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBGroupQuotientLiftEquiv),\n  Sigma.casesOn x fun J snd =>\n    Sigma.casesOn snd fun j snd =>\n      Sigma.casesOn snd fun e snd =>\n        Sigma.casesOn snd fun F x =>\n          have e_1 := AddCommGrpCat.Colimits.quotQuotUliftAddEquiv F;\n          e_1.symm (e_1 x) = x",

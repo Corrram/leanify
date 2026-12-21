@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapFubiniConeLegs.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFFubLgQConeInputOf C),\n  CategoryTheory.CategoryStruct.comp ((CategoryTheory.Limits.coneOfConeCurry S.G S.h S.c).π.app S.j)\n      ((S.D.obj S.j).π.app S.k) =\n    S.c.π.app (S.j, S.k)",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapFubiniConeLegs.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFFubLgQCoconeInputOf C),\n  CategoryTheory.CategoryStruct.comp ((S.D.obj S.j).ι.app S.k)\n      ((CategoryTheory.Limits.coconeOfCoconeCurry S.G S.h S.c).ι.app S.j) =\n    S.c.ι.app (S.j, S.k)",

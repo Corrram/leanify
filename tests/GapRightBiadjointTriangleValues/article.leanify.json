@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapRightBiadjointTriangleValues.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallBicategory C] (S : JFRiBiAdTrVaQInputOf C),\n  have adj := CategoryTheory.Bicategory.Adjunction.ofIsLeftAdjoint S.f;\n  CategoryTheory.Bicategory.rightZigzag adj.unit adj.counit =\n    CategoryTheory.CategoryStruct.comp\n      (CategoryTheory.Bicategory.rightUnitor (CategoryTheory.Bicategory.rightAdjoint S.f)).hom\n      (CategoryTheory.Bicategory.leftUnitor (CategoryTheory.Bicategory.rightAdjoint S.f)).inv",

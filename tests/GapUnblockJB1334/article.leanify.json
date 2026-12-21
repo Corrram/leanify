@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1334.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (R : Type) [inst : CommRing R] (z : JBIdealBasisOf R),\n  (have x := ⋯;\n    let x_1 := z.fi;\n    ↑((Ideal.smithNormalForm z.b z.N ⋯).bN z.i)) =\n    have x := ⋯;\n    let x_1 := z.fi;\n    (Ideal.smithNormalForm z.b z.N ⋯).a z.i •\n      (Ideal.smithNormalForm z.b z.N ⋯).bM ((Ideal.smithNormalForm z.b z.N ⋯).f z.i)",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1334.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (R : Type) [inst : CommRing R] (z : JBIdealBasisOf R),\n  have x := ⋯;\n  have x := z.fi;\n  Module.finrank ℤ ↥(Submodule.restrictScalars ℤ z.N) = Module.finrank ℤ R",

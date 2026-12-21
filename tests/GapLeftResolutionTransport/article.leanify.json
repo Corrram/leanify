@@ -97,7 +97,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapLeftResolutionTransport.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] [inst_1 : CategoryTheory.Abelian C] (x : TransportResolutionEquiv C),\n  (let A := x.snd.snd.fst;\n    let B := x.snd.snd.snd.fst;\n    have z := x.snd.snd.snd.snd;\n    (z.2.1.transport A B z.1).F.obj z.2.2) =\n    have A := x.snd.snd.fst;\n    have B := x.snd.snd.snd.fst;\n    have z := x.snd.snd.snd.snd;\n    B.inverse.obj (z.2.1.F.obj (A.functor.obj z.2.2))",
@@ -119,7 +119,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapLeftResolutionTransport.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] [inst_1 : CategoryTheory.Abelian C] (x : TransportResolutionComp C),\n  (have z := x.snd.snd.snd;\n    (z.2.1.ofCompIso z.1).F.obj z.2.2) =\n    have G := x.snd.fst;\n    have z := x.snd.snd.snd;\n    G.obj (z.2.1.F.obj z.2.2)",

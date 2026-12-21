@@ -58,7 +58,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapConsecutiveTripleMaps.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] [inst_1 : CategoryTheory.Preadditive C] (x : ConsecutiveTripleInput C),\n  ⟨(x.S.sc ⋯ x.i ⋯).X₂, ⟨(x.T.sc ⋯ x.i ⋯).X₂, (CategoryTheory.ComposableArrows.scMapIso x.e ⋯ ⋯ x.i ⋯).hom.τ₂⟩⟩ =\n    ⟨(x.S.sc' ⋯ x.i (x.i + 1) (x.i + 2) ⋯ ⋯ ⋯).X₂,\n      ⟨(x.T.sc' ⋯ x.i (x.i + 1) (x.i + 2) ⋯ ⋯ ⋯).X₂,\n        (CategoryTheory.ComposableArrows.sc'MapIso x.e ⋯ ⋯ x.i (x.i + 1) (x.i + 2) ⋯ ⋯ ⋯).hom.τ₂⟩⟩",

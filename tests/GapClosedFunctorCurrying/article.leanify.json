@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapClosedFunctorCurrying.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] [inst_1 : CategoryTheory.MonoidalCategory C] (A : JFFnClCyQInputOf C),\n  have e := CategoryTheory.MonoidalClosed.FunctorCategory.homEquiv;\n  e.symm (e A.f) = A.f",

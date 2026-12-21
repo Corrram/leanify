@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapInternalProjectiveRetracts.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBInternalProjectiveRetract),\n  Sigma.casesOn x fun C snd =>\n    Sigma.casesOn snd fun c snd =>\n      Sigma.casesOn snd fun m snd =>\n        Sigma.casesOn snd fun n snd =>\n          Sigma.casesOn snd fun X snd =>\n            Sigma.casesOn snd fun Y snd =>\n              Prod.casesOn snd fun r snd => PLift.casesOn snd fun h => CategoryTheory.isInternallyProjective X",

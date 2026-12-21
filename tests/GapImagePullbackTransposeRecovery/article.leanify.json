@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapImagePullbackTransposeRecovery.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFImPbTsQInputOf C),\n  have e := (CategoryTheory.MonoOver.existsPullbackAdj S.f).homEquiv S.A S.B;\n  e.symm (e S.g) = S.g",

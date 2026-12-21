@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapSieveOrdinaryCompositionValues.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFSiOrCoVaQInputOf C),\n  ↑((CategoryTheory.ConcreteCategory.hom ((S.V.toFunctor S.f ⋯).app (Opposite.op S.Z))) S.g) =\n    CategoryTheory.CategoryStruct.comp S.g S.f",

@@ -97,7 +97,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapTruncationNaturalitySquares.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBTruncationNaturality0),\n  Sigma.casesOn x fun C snd =>\n    Sigma.casesOn snd fun c snd =>\n      Sigma.casesOn snd fun a snd =>\n        Sigma.casesOn snd fun I snd =>\n          Sigma.casesOn snd fun J snd =>\n            Sigma.casesOn snd fun s snd =>\n              Sigma.casesOn snd fun t snd =>\n                Sigma.casesOn snd fun e snd =>\n                  Sigma.casesOn snd fun K snd =>\n                    Sigma.casesOn snd fun L snd =>\n                      Prod.casesOn snd fun fst f =>\n                        PLift.casesOn fst fun h =>\n                          have u := e.πTruncGENatTrans C;\n                          (fun {F G} v =>\n                              CategoryTheory.CategoryStruct.comp (F.map f) (v.app L) =\n                                CategoryTheory.CategoryStruct.comp (v.app K) (G.map f))\n                            u",
@@ -119,7 +119,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapTruncationNaturalitySquares.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBTruncationNaturality1),\n  Sigma.casesOn x fun C snd =>\n    Sigma.casesOn snd fun c snd =>\n      Sigma.casesOn snd fun a snd =>\n        Sigma.casesOn snd fun I snd =>\n          Sigma.casesOn snd fun J snd =>\n            Sigma.casesOn snd fun s snd =>\n              Sigma.casesOn snd fun t snd =>\n                Sigma.casesOn snd fun e snd =>\n                  Sigma.casesOn snd fun K snd =>\n                    Sigma.casesOn snd fun L snd =>\n                      Prod.casesOn snd fun fst f =>\n                        PLift.casesOn fst fun h =>\n                          have u := e.ιTruncLENatTrans C;\n                          (fun {F G} v =>\n                              CategoryTheory.CategoryStruct.comp (F.map f) (v.app L) =\n                                CategoryTheory.CategoryStruct.comp (v.app K) (G.map f))\n                            u",
@@ -141,7 +141,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapTruncationNaturalitySquares.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBTruncationNaturality2),\n  Sigma.casesOn x fun C snd =>\n    Sigma.casesOn snd fun c snd =>\n      Sigma.casesOn snd fun a snd =>\n        Sigma.casesOn snd fun I snd =>\n          Sigma.casesOn snd fun J snd =>\n            Sigma.casesOn snd fun s snd =>\n              Sigma.casesOn snd fun t snd =>\n                Sigma.casesOn snd fun e snd =>\n                  Sigma.casesOn snd fun K snd =>\n                    Sigma.casesOn snd fun L snd =>\n                      Prod.casesOn snd fun fst f =>\n                        PLift.casesOn fst fun h =>\n                          have u := e.restrictionToTruncGE'NatTrans C;\n                          (fun {F G} v =>\n                              CategoryTheory.CategoryStruct.comp (F.map f) (v.app L) =\n                                CategoryTheory.CategoryStruct.comp (v.app K) (G.map f))\n                            u",

@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUniverseLiftGeneralMaps.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (R : Type) [inst : CommRing R] (D : UniverseLiftGeneralMap R),\n  ⟨D,\n      ((CategoryTheory.ConcreteCategory.hom ((CommAlgCat.uliftFunctor R).map D.snd.snd.1))\n          { down := D.snd.snd.2 }).down⟩ =\n    ⟨D, (CategoryTheory.ConcreteCategory.hom D.snd.snd.1) D.snd.snd.2⟩",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUniverseLiftGeneralMaps.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (R : Type) [inst : CommRing R] (D : UniverseLiftFiniteMap R),\n  ⟨D,\n      ((CategoryTheory.ConcreteCategory.hom ((FGAlgCat.uliftFunctor R).map D.snd.snd.1).hom)\n          { down := D.snd.snd.2 }).down⟩ =\n    ⟨D, (CategoryTheory.ConcreteCategory.hom D.snd.snd.1.hom) D.snd.snd.2⟩",

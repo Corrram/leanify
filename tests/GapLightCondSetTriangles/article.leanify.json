@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapLightCondSetTriangles.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBLightCondSetTriangle),\n  have S := x;\n  CategoryTheory.CategoryStruct.comp (LightCondSet.toTopCatMap (LightCondSet.topCatAdjunctionUnit S))\n      (LightCondSet.topCatAdjunctionCounit (LightCondSet.toTopCat S)) =\n    CategoryTheory.CategoryStruct.id (LightCondSet.toTopCat S)",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapLightCondSetTriangles.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBLightCondSetPoints),\n  have S := x;\n  Function.Bijective ⇑(CategoryTheory.ConcreteCategory.hom (LightCondSet.topCatAdjunctionCounit S))",

@@ -123,7 +123,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB946.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (E : Type) [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E] (z : JBStrongOpSampleOf E),\n  (PointwiseConvergenceCLM.evalCLM (RingHom.id ℝ) E z.x) z.f = z.f z.x",
@@ -145,7 +145,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB946.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (E : Type) [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E] (z : JBStrongOpSampleOf E),\n  ((ContinuousLinearMap.toPointwiseConvergenceCLM ℝ (RingHom.id ℝ) E E) z.g) z.x = z.g z.x",
@@ -167,7 +167,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB946.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (E : Type) [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E] (z : JBStrongOpSampleOf E),\n  ((PointwiseConvergenceCLM.coeLM ℝ E E) z.f) z.x = z.f z.x",
@@ -189,7 +189,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB946.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (E : Type) [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E] (z : JBStrongOpSampleOf E),\n  ((PointwiseConvergenceCLM.coeLMₛₗ (RingHom.id ℝ) E E) z.g) z.x = z.g z.x",

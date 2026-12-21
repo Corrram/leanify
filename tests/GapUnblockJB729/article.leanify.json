@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB729.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (X : Type) [inst : MeasurableSpace X] (z : JBInvariantMulOf X),\n  z.g ∈ MulAction.aestabilizer z.G z.μ z.S ↔ z.g • z.S =ᵐ[z.μ] z.S",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB729.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (X : Type) [inst : MeasurableSpace X] (z : JBInvariantAddOf X),\n  z.g ∈ AddAction.aestabilizer z.G z.μ z.S ↔ z.g +ᵥ z.S =ᵐ[z.μ] z.S",

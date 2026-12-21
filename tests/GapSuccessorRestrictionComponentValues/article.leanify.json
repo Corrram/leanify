@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapSuccessorRestrictionComponentValues.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFSuReCoVaQInputOf C),\n  (CategoryTheory.SmallObject.SuccStruct.extendToSuccRestrictionLEIso ⋯ S.F S.f).app S.i =\n      CategoryTheory.SmallObject.SuccStruct.extendToSuccObjIso ⋯ S.F S.f ↑S.i ⋯ ∧\n    CategoryTheory.SmallObject.SuccStruct.extendToSuccObjSuccIso ⋯ S.F S.f =\n      CategoryTheory.SmallObject.SuccStruct.extendToSucc.objSuccIso ⋯ S.F S.X",

@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapModelSheafificationTriangleValues.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFMoShTrVaQInputOf C),\n  have A := CategoryTheory.smallSheafificationAdjunction S.J S.D;\n  let F := CategoryTheory.smallSheafify S.J S.D;\n  CategoryTheory.CategoryStruct.comp (F.map (A.unit.app S.P)) (A.counit.app (F.obj S.P)) =\n    CategoryTheory.CategoryStruct.id (F.obj ((CategoryTheory.Functor.id (CategoryTheory.Functor Cᵒᵖ S.D)).obj S.P))",

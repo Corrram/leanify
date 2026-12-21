@@ -97,7 +97,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapRootedQuiverDistances.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBRootedQuiverMin),\n  Sigma.casesOn x fun V snd =>\n    Sigma.casesOn snd fun a snd =>\n      Sigma.casesOn snd fun r snd =>\n        Sigma.casesOn snd fun i snd => Prod.casesOn snd fun h p => (Quiver.shortestPath r i).length ≤ p.length",
@@ -119,7 +119,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapRootedQuiverDistances.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBQuiverGeodesicTree),\n  Sigma.casesOn x fun V snd =>\n    Sigma.casesOn snd fun a snd =>\n      Sigma.casesOn snd fun r h => Nonempty (Quiver.Arborescence (WideSubquiver.toType V (Quiver.geodesicSubtree r)))",
@@ -141,7 +141,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapRootedQuiverDistances.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBPathEndChart),\n  Sigma.casesOn x fun V snd =>\n    Sigma.casesOn snd fun a snd =>\n      Sigma.casesOn snd fun i snd =>\n        Sigma.casesOn snd fun j snd => Sigma.casesOn snd fun k snd => Prod.casesOn snd fun p e => (p.cons e).end = k",

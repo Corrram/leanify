@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapFunctorAdjunctionUnits.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFFnAdUnQInputOf C), S.a.toCat.unit.toNatTrans.app S.X = S.a.unit.app S.X",

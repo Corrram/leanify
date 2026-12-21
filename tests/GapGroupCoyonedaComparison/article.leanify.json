@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapGroupCoyonedaComparison.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBGroupAdditiveCoyoneda),\n  Prod.casesOn x fun X Y =>\n    have e := (AddCommGrpCat.preadditiveCoyonedaIso.app (Opposite.op X)).app Y;\n    CategoryTheory.CategoryStruct.comp e.hom e.inv =\n      CategoryTheory.CategoryStruct.id ((CategoryTheory.preadditiveCoyoneda.obj (Opposite.op X)).obj Y)",

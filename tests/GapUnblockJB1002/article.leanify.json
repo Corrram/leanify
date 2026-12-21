@@ -122,7 +122,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1002.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (z : JBExteriorPresentationOf),\n  z.w ((exteriorPower.alternatingMapLinearEquiv z.f) ((exteriorPower.ιMulti (↑z.R) z.n) z.t)) = z.w (z.f z.t)",
@@ -144,7 +144,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1002.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (z : JBExteriorPresentationOf),\n  exteriorPower.alternatingMapLinearEquiv.symm (exteriorPower.alternatingMapLinearEquiv z.f) = z.f",
@@ -166,7 +166,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1002.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (z : JBExteriorPresentationOf), (exteriorPower.zeroEquiv ↑z.R ↑z.V) ((exteriorPower.ιMulti (↑z.R) 0) fun x => z.v) = 1",
@@ -188,7 +188,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1002.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (z : JBExteriorPresentationOf),\n  (exteriorPower.oneEquiv ↑z.R ↑z.V) ((exteriorPower.ιMulti (↑z.R) 1) fun x => z.v) = z.v",

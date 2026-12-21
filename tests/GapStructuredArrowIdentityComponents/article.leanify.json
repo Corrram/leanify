@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapStructuredArrowIdentityComponents.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFStrIdValQInputOf C),\n  CategoryTheory.StructuredArrow.Hom.right\n      ((CategoryTheory.StructuredArrow.map₂IdIso S.X (CategoryTheory.CategoryStruct.id S.X)\n              (CategoryTheory.CategoryStruct.comp S.F.rightUnitor.hom S.F.leftUnitor.inv) ⋯ ⋯).hom.app\n        S.Y) =\n    CategoryTheory.CategoryStruct.id S.Y.right",

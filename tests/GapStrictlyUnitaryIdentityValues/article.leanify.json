@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapStrictlyUnitaryIdentityValues.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallBicategory C] (S : JFStUnIdVaVQInputOf C), (S.F.mapIdIso S.X).hom = S.F.mapId S.X",

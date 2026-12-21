@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapRegularTensorActionValues.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) (S : JFRegTenAcVlQInputOf C),\n  (CategoryTheory.ConcreteCategory.hom (Action.leftRegularTensorIso C S.X).hom.hom) (S.a, S.x) =\n    (S.a, (CategoryTheory.ConcreteCategory.hom (S.X.ρ S.a⁻¹)) S.x)",

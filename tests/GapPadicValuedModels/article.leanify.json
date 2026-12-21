@@ -123,7 +123,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapPadicValuedModels.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBPadicValuedModel0),\n  Sigma.casesOn x fun p snd =>\n    Sigma.casesOn snd fun fst x =>\n      PLift.casesOn (motive := fun x => ℚ_[p] → Prop) fst\n        (fun h x =>\n          have e := Padic.withValRingEquiv;\n          e (e.symm x) = x)\n        x",
@@ -145,7 +145,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapPadicValuedModels.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBPadicValuedModel1),\n  Sigma.casesOn x fun p snd =>\n    Sigma.casesOn snd fun fst x =>\n      PLift.casesOn (motive := fun x => ℚ_[p] → Prop) fst\n        (fun h x =>\n          have e := Padic.withValUniformEquiv;\n          e (e.symm x) = x)\n        x",
@@ -167,7 +167,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapPadicValuedModels.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBPadicValuedModel2),\n  Sigma.casesOn x fun p snd =>\n    Sigma.casesOn snd fun fst x =>\n      PLift.casesOn (motive := fun x => ℤ_[p] → Prop) fst\n        (fun h x =>\n          have e := PadicInt.withValIntegersRingEquiv;\n          e (e.symm x) = x)\n        x",
@@ -189,7 +189,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapPadicValuedModels.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBPadicValuedModel3),\n  Sigma.casesOn x fun p snd =>\n    Sigma.casesOn snd fun fst x =>\n      PLift.casesOn (motive := fun x => ℤ_[p] → Prop) fst\n        (fun h x =>\n          have e := PadicInt.withValIntegersUniformEquiv;\n          e (e.symm x) = x)\n        x",

@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1639.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (E : Type) [inst : TopologicalSpace E] (z : JBOrderCopyEvaluationOf E),\n  Topology.WithLowerSet.rec z.f z.v = z.f (Topology.WithLowerSet.ofLowerSet z.v)",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1639.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (E : Type) [inst : TopologicalSpace E] (z : JBOrderCopyEvaluationOf E),\n  Topology.WithUpperSet.rec z.f (Topology.WithUpperSet.toUpperSet z.x) =\n    Topology.WithLowerSet.rec z.f (Topology.WithLowerSet.toLowerSet z.x)",

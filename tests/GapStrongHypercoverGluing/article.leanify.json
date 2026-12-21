@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapStrongHypercoverGluing.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFStHyGlQInputOf C),\n  S.E.IsStronglySheafFor S.F →\n    ∃ (h : S.E.IsStronglySheafFor S.F),\n      ∀ (i : S.E.I₀), (CategoryTheory.ConcreteCategory.hom (S.F.map (S.E.f i).op)) (h.amalgamate S.x ⋯) = S.x i",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapStrongHypercoverGluing.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFStHyGlQInputOf C),\n  S.E.IsStronglySheafFor S.F → Nonempty (CategoryTheory.Limits.IsLimit (S.E.multifork S.F))",

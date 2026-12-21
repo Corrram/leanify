@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapNormalFiniteMeets.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (G : Type) [inst : Group G] (x : PairedFiniteIndexNormalSubgroup G),\n  FiniteIndexNormalSubgroup.ofSubgroup (x.1.toSubgroup ⊓ x.2.toSubgroup) = x.1 ⊓ x.2",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapNormalFiniteMeets.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (G : Type) [inst : AddGroup G] (x : PairedFiniteIndexNormalAddSubgroup G),\n  FiniteIndexNormalAddSubgroup.ofAddSubgroup (x.1.toAddSubgroup ⊓ x.2.toAddSubgroup) = x.1 ⊓ x.2",

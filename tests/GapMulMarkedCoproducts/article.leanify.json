@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapMulMarkedCoproducts.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (M : Type) [inst : Monoid M] (x : MulMarkedCoproduct M),\n  ⟨⟨x.fst, (x.snd.1, x.snd.2.1, (MulEquiv.coprodComm M ↑x.fst) x.snd.2.2)⟩.fst,\n      (⟨x.fst, (x.snd.1, x.snd.2.1, (MulEquiv.coprodComm M ↑x.fst) x.snd.2.2)⟩.snd.1,\n        ⟨x.fst, (x.snd.1, x.snd.2.1, (MulEquiv.coprodComm M ↑x.fst) x.snd.2.2)⟩.snd.2.1,\n        (MulEquiv.coprodComm M ↑⟨x.fst, (x.snd.1, x.snd.2.1, (MulEquiv.coprodComm M ↑x.fst) x.snd.2.2)⟩.fst).symm\n          ⟨x.fst, (x.snd.1, x.snd.2.1, (MulEquiv.coprodComm M ↑x.fst) x.snd.2.2)⟩.snd.2.2)⟩ =\n    x",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapMulMarkedCoproducts.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (M : Type) [inst : Monoid M] (x : MulMarkedCoproduct M),\n  ⟨⟨x.fst, (x.snd.1, x.snd.2.1, (x.snd.1.coprodCongr x.snd.2.1) x.snd.2.2)⟩.fst,\n      (⟨x.fst, (x.snd.1, x.snd.2.1, (x.snd.1.coprodCongr x.snd.2.1) x.snd.2.2)⟩.snd.1,\n        ⟨x.fst, (x.snd.1, x.snd.2.1, (x.snd.1.coprodCongr x.snd.2.1) x.snd.2.2)⟩.snd.2.1,\n        (⟨x.fst, (x.snd.1, x.snd.2.1, (x.snd.1.coprodCongr x.snd.2.1) x.snd.2.2)⟩.snd.1.coprodCongr\n              ⟨x.fst, (x.snd.1, x.snd.2.1, (x.snd.1.coprodCongr x.snd.2.1) x.snd.2.2)⟩.snd.2.1).symm\n          ⟨x.fst, (x.snd.1, x.snd.2.1, (x.snd.1.coprodCongr x.snd.2.1) x.snd.2.2)⟩.snd.2.2)⟩ =\n    x",

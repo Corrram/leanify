@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapStrictTerminalSliceChoice.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFStrTerminalSlChQInputOf C),\n  ((CategoryTheory.MorphismProperty.underEquivOfIsTerminal.{0, 0, 0} S.P S.Q S.X S.h).inverse.obj\n        { as := PUnit.unit }).hom =\n    CategoryTheory.CategoryStruct.id S.X",

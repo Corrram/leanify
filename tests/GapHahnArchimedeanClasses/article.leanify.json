@@ -97,7 +97,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapHahnArchimedeanClasses.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBHahnFiniteLex),\n  (HahnSeries.finiteArchimedeanClassOrderHomInvLex ℤ ℚ) ((HahnSeries.finiteArchimedeanClassOrderHomLex ℤ ℚ) x) = x",
@@ -119,7 +119,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapHahnArchimedeanClasses.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBHahnFiniteIndex),\n  have e := HahnSeries.finiteArchimedeanClassOrderIso ℤ ℚ;\n  e.symm (e x) = x",
@@ -141,7 +141,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapHahnArchimedeanClasses.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBHahnTopIndex),\n  have e := HahnSeries.archimedeanClassOrderIsoWithTop ℤ ℚ;\n  e.symm (e x) = x",

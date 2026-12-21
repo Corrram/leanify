@@ -148,7 +148,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB952.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (z : JBProductGroupoidOf),\n  z.w ((FundamentalGroupoidFunctor.proj z.X z.i).obj ((FundamentalGroupoidFunctor.piToPiTop z.X).obj z.x)).as =\n    z.w (z.x z.i).as",
@@ -170,7 +170,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB952.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (z : JBProductGroupoidOf), (FundamentalGroupoidFunctor.piIso z.X).hom = FundamentalGroupoidFunctor.piToPiTop z.X",
@@ -192,7 +192,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB952.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (z : JBProductGroupoidOf),\n  (FundamentalGroupoidFunctor.piTopToPiCone z.X).hom = (FundamentalGroupoidFunctor.piIso z.X).inv",
@@ -214,7 +214,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB952.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (z : JBProductGroupoidOf), CategoryTheory.IsIso (FundamentalGroupoidFunctor.piTopToPiCone z.X)",
@@ -236,7 +236,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB952.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (z : JBProductGroupoidOf),\n  (FundamentalGroupoidFunctor.coneDiscreteComp z.X).functor.obj\n      (FundamentalGroupoid.fundamentalGroupoidFunctor.mapCone (TopCat.piFan z.X)) =\n    CategoryTheory.Limits.Fan.mk (↧(FundamentalGroupoid ((i : ℕ) → ↑(z.X i)))) (FundamentalGroupoidFunctor.proj z.X)",

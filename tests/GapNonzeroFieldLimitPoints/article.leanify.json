@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapNonzeroFieldLimitPoints.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (D : NonzeroFieldLimitInput), ⟨D, D.v * Field.DirectLimit.inv D.G (fun i j h => ⇑(D.f i j h)) D.v⟩ = ⟨D, 1⟩",

@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1411.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (E : Type) [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E] (z : JBCharacterCombinationOf E),\n  (BoundedContinuousFunction.charAlgHom ⋯ ⋯) (z.w * z.w) =\n    (BoundedContinuousFunction.charAlgHom ⋯ ⋯) z.w * (BoundedContinuousFunction.charAlgHom ⋯ ⋯) z.w",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1411.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (E : Type) [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E] (z : JBCharacterCombinationOf E),\n  (BoundedContinuousFunction.charAlgHom ⋯ ⋯) (-z.w) = -(BoundedContinuousFunction.charAlgHom ⋯ ⋯) z.w",

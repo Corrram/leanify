@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapInternalMonoidHomLifts.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBMonHomLift),\n  Sigma.casesOn x fun C snd =>\n    Sigma.casesOn snd fun c snd =>\n      Sigma.casesOn snd fun m snd =>\n        Sigma.casesOn snd fun X snd =>\n          Sigma.casesOn snd fun Y snd =>\n            Sigma.casesOn snd fun s snd =>\n              Sigma.casesOn snd fun r snd =>\n                Sigma.casesOn snd fun f snd =>\n                  PLift.casesOn snd fun h =>\n                    CategoryTheory.CategoryStruct.comp (CategoryTheory.CategoryStruct.id { X := X, mon := s })\n                        (CategoryTheory.Mon.ofHom f) =\n                      CategoryTheory.Mon.ofHom f",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapInternalMonoidHomLifts.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBAddMonHomLift),\n  Sigma.casesOn x fun C snd =>\n    Sigma.casesOn snd fun c snd =>\n      Sigma.casesOn snd fun m snd =>\n        Sigma.casesOn snd fun X snd =>\n          Sigma.casesOn snd fun Y snd =>\n            Sigma.casesOn snd fun s snd =>\n              Sigma.casesOn snd fun r snd =>\n                Sigma.casesOn snd fun f snd =>\n                  PLift.casesOn snd fun h =>\n                    CategoryTheory.CategoryStruct.comp (CategoryTheory.CategoryStruct.id { X := X, addMon := s })\n                        (CategoryTheory.AddMon.ofHom f) =\n                      CategoryTheory.AddMon.ofHom f",

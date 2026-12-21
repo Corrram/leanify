@@ -97,7 +97,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapIsomorphicAlgebraPresentations.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (R : Type) [inst : CommRing R] (S : AlgebraByScalarIsomorphism R),\n  ⟨↑S, (Algebra.PreSubmersivePresentation.ofBijectiveAlgebraMap ⋯).toPresentation⟩ =\n    ⟨↑S, Algebra.Presentation.ofBijectiveAlgebraMap ⋯⟩",
@@ -119,7 +119,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapIsomorphicAlgebraPresentations.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (R : Type) [inst : CommRing R] (S : AlgebraByScalarIsomorphism R),\n  ⟨↑S, (Algebra.SubmersivePresentation.ofBijectiveAlgebraMap ⋯).toPresentation⟩ =\n    ⟨↑S, Algebra.Presentation.ofBijectiveAlgebraMap ⋯⟩",
@@ -141,7 +141,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapIsomorphicAlgebraPresentations.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (R : Type) [inst : CommRing R] (S : AlgebraByScalarIsomorphism R),\n  ⟨⟨↑S, Algebra.Presentation.ofBijectiveAlgebraMap ⋯⟩.fst,\n      ⟨↑S, Algebra.Presentation.ofBijectiveAlgebraMap ⋯⟩.snd.toGenerators⟩ =\n    ⟨↑S, Algebra.Generators.ofSurjectiveAlgebraMap ⋯⟩",

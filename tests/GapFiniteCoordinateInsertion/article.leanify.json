@@ -97,7 +97,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapFiniteCoordinateInsertion.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBConsCoordinateSource), JBConsCoordinateEquiv.symm (JBConsCoordinateEquiv x) = x",
@@ -119,7 +119,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapFiniteCoordinateInsertion.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBInsertCoordinateSource), JBInsertCoordinateEquiv.symm (JBInsertCoordinateEquiv x) = x",
@@ -141,7 +141,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapFiniteCoordinateInsertion.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBNewOptionalPointSource), JBNewOptionalPointEquiv.symm (JBNewOptionalPointEquiv x) = x",

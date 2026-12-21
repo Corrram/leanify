@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapDiscreteFunctorLegs.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFDscrFnQProductInputOf C),\n  (CategoryTheory.Limits.Pi.functorπ S.i).app S.X =\n    (CategoryTheory.Limits.lim.π { as := S.i }).app (CategoryTheory.Discrete.functor S.X)",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapDiscreteFunctorLegs.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFDscrFnQCoproductInputOf C),\n  (CategoryTheory.Limits.Sigma.functorι S.i).app S.X =\n    (CategoryTheory.Limits.colim.ι { as := S.i }).app (CategoryTheory.Discrete.functor S.X)",

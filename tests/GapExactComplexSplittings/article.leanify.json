@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapExactComplexSplittings.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBExactSectionRetraction),\n  Sigma.casesOn x fun C snd =>\n    Sigma.casesOn snd fun c snd =>\n      Sigma.casesOn snd fun a snd =>\n        Sigma.casesOn snd fun S snd =>\n          Sigma.casesOn snd fun s snd =>\n            Prod.casesOn snd fun fst snd =>\n              PLift.casesOn fst fun h =>\n                Prod.casesOn snd fun fst snd =>\n                  PLift.casesOn fst fun w =>\n                    PLift.casesOn snd fun u =>\n                      CategoryTheory.CategoryStruct.comp S.f\n                          (CategoryTheory.ShortComplex.Splitting.ofExactOfSection S h s w u).r =\n                        CategoryTheory.CategoryStruct.id S.X₁",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapExactComplexSplittings.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBExactRetractionSection),\n  Sigma.casesOn x fun C snd =>\n    Sigma.casesOn snd fun c snd =>\n      Sigma.casesOn snd fun a snd =>\n        Sigma.casesOn snd fun S snd =>\n          Sigma.casesOn snd fun r snd =>\n            Prod.casesOn snd fun fst snd =>\n              PLift.casesOn fst fun h =>\n                Prod.casesOn snd fun fst snd =>\n                  PLift.casesOn fst fun w =>\n                    PLift.casesOn snd fun u =>\n                      CategoryTheory.CategoryStruct.comp\n                          (CategoryTheory.ShortComplex.Splitting.ofExactOfRetraction S h r w u).s S.g =\n                        CategoryTheory.CategoryStruct.id S.X₃",

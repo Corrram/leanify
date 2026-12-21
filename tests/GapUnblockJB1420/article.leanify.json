@@ -70,7 +70,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1420.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (z : JBRealRegularTemperedOf),\n  (Function.HasTemperateGrowth.toTemperedDistribution MeasureTheory.volume ⋯) z.g = ∫ (x : ℝ), z.g x • z.f x",
@@ -92,7 +92,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1420.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (z : JBRealRegularTemperedOf), (Function.HasTemperateGrowth.toTemperedDistribution MeasureTheory.volume ⋯) 0 = 0",

@@ -97,7 +97,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapPartitionDiagrams.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBPartitionDiagramSize), Sigma.casesOn x fun n p => (YoungDiagram.ofPartition p).card = n",
@@ -119,7 +119,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapPartitionDiagrams.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBDiagramPartitionRecovery),\n  let D := x;\n  YoungDiagram.ofPartition (YoungDiagram.toPartition D ⋯) = D",
@@ -141,7 +141,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapPartitionDiagrams.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBPartitionDiagramEquiv),\n  Sigma.casesOn x fun n p => YoungDiagram.equivPartition (YoungDiagram.equivPartition.symm p) = p",

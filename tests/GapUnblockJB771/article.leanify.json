@@ -123,7 +123,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB771.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (z : JBImmersionPairOf),\n  Manifold.IsLocalSourceTargetProperty\n    (Manifold.ImmersionAtProp ℝ (modelWithCornersSelf ℝ ℝ) (modelWithCornersSelf ℝ (ℝ × ℝ)) ℝ (ℝ × ℝ))",
@@ -145,7 +145,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB771.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (z : JBImmersionPairOf),\n  Manifold.LiftSourceTargetPropertyAt (modelWithCornersSelf ℝ ℝ) (modelWithCornersSelf ℝ (ℝ × ℝ)) 1 z.f z.x\n    (Manifold.ImmersionAtProp ℝ (modelWithCornersSelf ℝ ℝ) (modelWithCornersSelf ℝ (ℝ × ℝ)) ℝ (ℝ × ℝ))",
@@ -167,7 +167,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB771.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (z : JBChartOverlapOf),\n  OpenPartialHomeomorph.MDifferentiable (modelWithCornersSelf ℝ ℝ) (modelWithCornersSelf ℝ ℝ) z.e.symm",
@@ -189,7 +189,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB771.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (z : JBChartOverlapOf), (ModelWithCorners.extendCoordChange z.e z.f).symm = ModelWithCorners.extendCoordChange z.f z.e",

@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapGaloisAutomorphismProducts.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFGaAuPrQInputOf C),\n  have m := CategoryTheory.PreGaloisCategory.autMapHom S.f;\n  m (S.a * S.b) = m S.a * m S.b",

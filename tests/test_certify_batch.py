@@ -3,6 +3,7 @@ from pathlib import Path
 import sys
 import tempfile
 import unittest
+from unittest.mock import patch
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
 import certify_batch as batch
@@ -32,6 +33,21 @@ class BatchTests(unittest.TestCase):
             for stage in ("Compiled", "Article", "Certified"):
                 self.assertIn(f'#in_file "tests/{name}/{stage}.lean" #leanify_', text)
             self.assertIn(f"namespace {name}.Proofs", text)
+
+    def test_batch_writes_only_in_scratch_directory(self):
+        def compile_batch(command, *, cwd, env, check):
+            for name in self.names:
+                article = Path("tests", name, "article.tex")
+                scratch = Path(cwd) / article
+                self.assertFalse(scratch.samefile(article))
+                self.assertEqual(scratch.read_bytes(), article.read_bytes())
+                self.assertFalse(scratch.with_suffix(".leanify.json").exists())
+            raise RuntimeError("interrupted batch")
+
+        with patch.object(batch.subprocess, "run", side_effect=compile_batch) as run:
+            with self.assertRaisesRegex(RuntimeError, "interrupted"):
+                batch.run_batch(["lean"], self.names, {})
+            self.assertFalse(Path(run.call_args.kwargs["cwd"]).exists())
 
     def test_stale_source(self):
         path = self.write("PackFirst", self.names)

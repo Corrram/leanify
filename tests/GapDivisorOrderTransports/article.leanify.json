@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapDivisorOrderTransports.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBDivisorOrderTransport),\n  Sigma.casesOn x fun M snd =>\n    Sigma.casesOn snd fun m snd =>\n      Sigma.casesOn snd fun fst snd =>\n        PLift.casesOn fst fun c =>\n          Prod.casesOn snd fun fst snd =>\n            PLift.casesOn fst fun s =>\n              Sigma.casesOn snd fun u snd =>\n                Sigma.casesOn snd fun v snd =>\n                  Sigma.casesOn snd fun d snd =>\n                    Prod.casesOn snd fun fst x =>\n                      PLift.casesOn fst fun h =>\n                        have e := mkFactorOrderIsoOfFactorDvdEquiv h;\n                        e.symm (e x) = x",

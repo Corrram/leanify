@@ -136,7 +136,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapAlgebraColimitCongruences.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (X : Type) [inst : SmallCategory X] (D : MonDiagramData X) (u : MonDiagramTerm X),\n  u.fst = D →\n    ∃ (h : ⟨u.fst, u.snd.mul MonCat.Colimits.Prequotient.one⟩.fst = u.fst),\n      MonCat.Colimits.Relation u.fst (h ▸ ⟨u.fst, u.snd.mul MonCat.Colimits.Prequotient.one⟩.snd) u.snd",
@@ -158,7 +158,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapAlgebraColimitCongruences.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (X : Type) [inst : SmallCategory X] (D : RingDiagramData X) (u : RingDiagramTerm X),\n  u.fst = D →\n    ∃ (h : ⟨u.fst, u.snd.mul RingCat.Colimits.Prequotient.one⟩.fst = u.fst),\n      RingCat.Colimits.Relation u.fst (h ▸ ⟨u.fst, u.snd.mul RingCat.Colimits.Prequotient.one⟩.snd) u.snd",
@@ -180,7 +180,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapAlgebraColimitCongruences.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (X : Type) [inst : SmallCategory X] (D : CommRingDiagramData X) (u : CommRingDiagramTerm X),\n  u.fst = D →\n    ∃ (h : ⟨u.fst, u.snd.mul CommRingCat.Colimits.Prequotient.one⟩.fst = u.fst),\n      CommRingCat.Colimits.Relation u.fst (h ▸ ⟨u.fst, u.snd.mul CommRingCat.Colimits.Prequotient.one⟩.snd) u.snd",

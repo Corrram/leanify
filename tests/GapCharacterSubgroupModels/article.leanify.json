@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapCharacterSubgroupModels.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBCyclotomicSubgroup0),\n  Sigma.casesOn x fun R snd =>\n    Sigma.casesOn snd fun r snd =>\n      Sigma.casesOn snd fun fst snd =>\n        PLift.casesOn (motive := fun x =>\n          (m : ℕ) × (_ : PLift (NeZero m)) × PLift (IsCyclotomicExtension {m} ℚ R) × Subgroup Gal(R/ℚ) → Prop) fst\n          (fun a snd =>\n            Sigma.casesOn snd fun m snd =>\n              Sigma.casesOn snd fun fst snd =>\n                PLift.casesOn fst fun u =>\n                  Prod.casesOn snd fun fst x =>\n                    PLift.casesOn fst fun h =>\n                      have e := IsCyclotomicExtension.Rat.subgroupGalEquivSubgroupChar m R ℂ;\n                      e.symm (e x) = x)\n          snd",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapCharacterSubgroupModels.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBCyclotomicSubgroup1),\n  Sigma.casesOn x fun R snd =>\n    Sigma.casesOn snd fun r snd =>\n      Sigma.casesOn snd fun fst snd =>\n        PLift.casesOn (motive := fun x =>\n          (m : ℕ) ×\n              (_ : PLift (NeZero m)) ×\n                PLift (IsCyclotomicExtension {m} ℚ R) × PLift (IsAbelianGalois ℚ R) × IntermediateField ℚ R →\n            Prop)\n          fst\n          (fun a snd =>\n            Sigma.casesOn snd fun m snd =>\n              Sigma.casesOn snd fun fst snd =>\n                PLift.casesOn fst fun u =>\n                  Prod.casesOn snd fun fst snd =>\n                    PLift.casesOn fst fun h =>\n                      Prod.casesOn snd fun fst x =>\n                        PLift.casesOn fst fun g =>\n                          have e := IsCyclotomicExtension.Rat.intermediateFieldEquivSubgroupChar m R ℂ;\n                          e.symm (e x) = x)\n          snd",

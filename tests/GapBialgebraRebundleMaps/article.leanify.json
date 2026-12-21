@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapBialgebraRebundleMaps.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (R : Type) [inst : CommRing R] (D : BialgebraRebundleInput R),\n  (have e := D.fst.ofIsoSelf;\n    ⟨D.fst, (CommBialgCat.isoEquivBialgEquiv e) D.snd⟩) =\n    D",

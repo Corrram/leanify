@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapSectionYonedaComponentValues.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFSeYoCoVaQInputOf C),\n  (CategoryTheory.ConcreteCategory.hom\n        (((CategoryTheory.ConcreteCategory.hom ((CategoryTheory.sectionsFunctorNatIsoCoyoneda Unit).hom.app S.F))\n              S.s).app\n          S.X))\n      () =\n    ↑S.s S.X",

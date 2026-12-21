@@ -97,7 +97,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapReflexiveCoforkComparisons.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBReflexiveCoforkIso),\n  Sigma.casesOn x fun C snd =>\n    Sigma.casesOn snd fun c snd =>\n      Sigma.casesOn snd fun F a =>\n        have e := CategoryTheory.Limits.reflexiveCoforkEquivCoforkObjIso F a;\n        CategoryTheory.CategoryStruct.comp e.hom e.inv =\n          CategoryTheory.CategoryStruct.id ((CategoryTheory.Limits.reflexiveCoforkEquivCofork F).functor.obj a)",
@@ -119,7 +119,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapReflexiveCoforkComparisons.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBReflexiveCoforkEquiv),\n  Sigma.casesOn x fun C snd =>\n    Sigma.casesOn snd fun c snd =>\n      Sigma.casesOn snd fun F snd =>\n        Sigma.casesOn snd fun a x =>\n          have e := CategoryTheory.Limits.ReflexiveCofork.isColimitEquiv F a;\n          e (e.symm x) = x",
@@ -141,7 +141,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapReflexiveCoforkComparisons.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBReflexiveCoforkTail),\n  Sigma.casesOn x fun C snd =>\n    Sigma.casesOn snd fun c snd =>\n      Sigma.casesOn snd fun F a => (CategoryTheory.Limits.ReflexiveCofork.mk a.π ⋯).toCofork.π = a.π",

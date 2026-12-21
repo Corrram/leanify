@@ -123,7 +123,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapCategoricalCospanIsomorphisms.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBCategoricalCospanleft),\n  Sigma.casesOn x fun C snd =>\n    Sigma.casesOn snd fun c snd =>\n      Sigma.casesOn snd fun F snd =>\n        Sigma.casesOn snd fun G snd =>\n          Sigma.casesOn snd fun H snd =>\n            Sigma.casesOn snd fun K snd =>\n              Sigma.casesOn snd fun s snd =>\n                Sigma.casesOn snd fun t x =>\n                  have e := CategoryTheory.Limits.CatCospanTransform.leftIso x;\n                  CategoryTheory.CategoryStruct.comp e.hom e.inv = CategoryTheory.CategoryStruct.id s.left",
@@ -145,7 +145,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapCategoricalCospanIsomorphisms.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBCategoricalCospanright),\n  Sigma.casesOn x fun C snd =>\n    Sigma.casesOn snd fun c snd =>\n      Sigma.casesOn snd fun F snd =>\n        Sigma.casesOn snd fun G snd =>\n          Sigma.casesOn snd fun H snd =>\n            Sigma.casesOn snd fun K snd =>\n              Sigma.casesOn snd fun s snd =>\n                Sigma.casesOn snd fun t x =>\n                  have e := CategoryTheory.Limits.CatCospanTransform.rightIso x;\n                  CategoryTheory.CategoryStruct.comp e.hom e.inv = CategoryTheory.CategoryStruct.id s.right",
@@ -167,7 +167,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapCategoricalCospanIsomorphisms.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBCategoricalCospanbase),\n  Sigma.casesOn x fun C snd =>\n    Sigma.casesOn snd fun c snd =>\n      Sigma.casesOn snd fun F snd =>\n        Sigma.casesOn snd fun G snd =>\n          Sigma.casesOn snd fun H snd =>\n            Sigma.casesOn snd fun K snd =>\n              Sigma.casesOn snd fun s snd =>\n                Sigma.casesOn snd fun t x =>\n                  have e := CategoryTheory.Limits.CatCospanTransform.baseIso x;\n                  CategoryTheory.CategoryStruct.comp e.hom e.inv = CategoryTheory.CategoryStruct.id s.base",
@@ -189,7 +189,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapCategoricalCospanIsomorphisms.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBCategoricalCospanSquare),\n  Sigma.casesOn x fun C snd =>\n    Sigma.casesOn snd fun c snd =>\n      Prod.casesOn snd fun F G =>\n        have e := CategoryTheory.Limits.CategoricalPullback.CatCommSqOver.e F G C;\n        CategoryTheory.CategoryStruct.comp e.hom e.inv =\n          CategoryTheory.CategoryStruct.id\n            ((CategoryTheory.Limits.CategoricalPullback.CatCommSqOver.fstFunctor F G C).comp\n              ((CategoryTheory.Functor.whiskeringRight C C C).obj F))",

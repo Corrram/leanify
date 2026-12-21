@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1531.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (E : Type) [inst : TopologicalSpace E] (z : JBShrinkingChainOf E),\n  (ShrinkingLemma.PartialRefinement.chainSup z.c ⋯ ⋯ ⋯ ⋯).carrier = ShrinkingLemma.PartialRefinement.chainSupCarrier z.c",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1531.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (E : Type) [inst : TopologicalSpace E] (z : JBShrinkingChainOf E),\n  z.i ∈ ShrinkingLemma.PartialRefinement.chainSupCarrier z.c →\n    z.p ((ShrinkingLemma.PartialRefinement.chainSup z.c ⋯ ⋯ ⋯ ⋯).toFun z.i)",

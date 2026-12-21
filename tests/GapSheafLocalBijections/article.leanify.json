@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapSheafLocalBijections.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFShLcBjQInputOf C),\n  CategoryTheory.Sheaf.locallyInjective S.J Type S.e.hom ∧ CategoryTheory.Sheaf.locallySurjective S.J Type S.e.hom",

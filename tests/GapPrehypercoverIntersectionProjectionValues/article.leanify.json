@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapPrehypercoverIntersectionProjectionValues.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFPreHyInPrVQInputOf C),\n  (S.E.interFst S.F).toHom = S.E.interFst S.F.toPreZeroHypercover ∧\n    (S.E.interSnd S.F).toHom = S.E.interSnd S.F.toPreZeroHypercover",

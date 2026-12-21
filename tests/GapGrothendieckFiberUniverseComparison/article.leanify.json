@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapGrothendieckFiberUniverseComparison.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFGrBaChQInputOf C),\n  have e := CategoryTheory.Grothendieck.compAsSmallFunctorEquivalence S.F;\n  (CategoryTheory.Grothendieck.forget (S.F.comp CategoryTheory.Cat.asSmallFunctor)).obj (e.inverse.obj S.X) = S.X.base",

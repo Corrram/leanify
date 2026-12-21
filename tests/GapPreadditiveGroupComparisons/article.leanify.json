@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapPreadditiveGroupComparisons.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBAdditiveCommGrpEquivalence),\n  Sigma.casesOn x fun C snd =>\n    Sigma.casesOn snd fun c snd =>\n      Sigma.casesOn snd fun a snd =>\n        Sigma.casesOn snd fun m snd =>\n          PLift.casesOn snd fun h =>\n            have e := CategoryTheory.Preadditive.commGrpEquivalenceAux;\n            CategoryTheory.CategoryStruct.comp e.hom e.inv =\n              CategoryTheory.CategoryStruct.id\n                ((CategoryTheory.CommGrp.forget C).comp (CategoryTheory.Preadditive.toCommGrp C))",

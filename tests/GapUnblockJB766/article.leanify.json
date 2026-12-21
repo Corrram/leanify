@@ -97,7 +97,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB766.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (X : Type) [inst : TopologicalSpace X] (z : JBOpenNestOf X),\n  TopologicalSpace.Opens.baseChangeCompactsInside (CategoryTheory.CategoryStruct.comp z.h z.k) z.K =\n    TopologicalSpace.Opens.baseChangeCompactsInside z.k (TopologicalSpace.Opens.baseChangeCompactsInside z.h z.K)",
@@ -119,7 +119,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB766.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (X : Type) [inst : TopologicalSpace X] (z : JBOpenNestOf X),\n  z.x ∈ z.W.overEquivalence.functor.obj (CategoryTheory.Over.mk (CategoryTheory.CategoryStruct.comp z.h z.k)) ↔\n    ↑z.x ∈ z.U",
@@ -141,7 +141,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB766.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (X : Type) [inst : TopologicalSpace X] (z : JBCompactNestOf X),\n  TopologicalSpace.Compacts.baseChangeOpenNhds (CategoryTheory.CategoryStruct.comp z.h z.k) z.U =\n    TopologicalSpace.Compacts.baseChangeOpenNhds z.h (TopologicalSpace.Compacts.baseChangeOpenNhds z.k z.U)",

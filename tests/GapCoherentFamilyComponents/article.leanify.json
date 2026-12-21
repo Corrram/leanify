@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapCoherentFamilyComponents.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFCoFamCpQInputOf C),\n  (CategoryTheory.ConcreteCategory.hom (CategoryTheory.Limits.limit.π S.F S.i))\n      (CategoryTheory.Limits.Types.Limit.mk S.F S.x ⋯) =\n    S.x S.i",

@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapFormalCoproductIsoComponents.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFFoCoIsoCpQInputOf C),\n  (CategoryTheory.Limits.FormalCoproduct.isoOfComponents S.e S.h).hom.φ S.i = (S.h S.i).hom",

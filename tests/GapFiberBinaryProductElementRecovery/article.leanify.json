@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapFiberBinaryProductElementRecovery.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFFiPrElRQInputOf C),\n  (CategoryTheory.ConcreteCategory.hom (S.F.map CategoryTheory.Limits.prod.fst))\n      ((CategoryTheory.PreGaloisCategory.fiberBinaryProductEquiv S.F S.X S.Y).symm (S.x, S.y)) =\n    S.x",

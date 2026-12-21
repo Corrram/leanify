@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapRightExtensionCounitValues.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallBicategory C] (S : JFRiExCoVQInputOf C),\n  have a := S.u.left;\n  CategoryTheory.CategoryStruct.comp (CategoryTheory.Bicategory.whiskerLeft S.f a) S.Q.counit = S.P.counit",

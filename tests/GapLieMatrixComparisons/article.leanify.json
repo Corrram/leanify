@@ -97,7 +97,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapLieMatrixComparisons.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBLieMatrixConjugation),\n  Sigma.casesOn x fun R snd =>\n    Sigma.casesOn snd fun r snd =>\n      Sigma.casesOn snd fun N snd =>\n        Sigma.casesOn snd fun f snd =>\n          Sigma.casesOn snd fun d snd =>\n            Sigma.casesOn snd fun P snd =>\n              Sigma.casesOn snd fun h x =>\n                have e := P.lieConj h;\n                e.symm (e x) = x",
@@ -119,7 +119,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapLieMatrixComparisons.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBLieSkewBasis),\n  Sigma.casesOn x fun R snd =>\n    Sigma.casesOn snd fun r snd =>\n      Sigma.casesOn snd fun N snd =>\n        Sigma.casesOn snd fun f snd =>\n          Sigma.casesOn snd fun d snd =>\n            Sigma.casesOn snd fun P snd =>\n              Sigma.casesOn snd fun h snd =>\n                Sigma.casesOn snd fun J x =>\n                  have e := skewAdjointMatricesLieSubalgebraEquiv J P h;\n                  e.symm (e x) = x",
@@ -141,7 +141,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapLieMatrixComparisons.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBLieOrthogonalB),\n  Sigma.casesOn x fun R snd =>\n    Sigma.casesOn snd fun r snd =>\n      Sigma.casesOn snd fun N snd =>\n        Sigma.casesOn snd fun f snd =>\n          Sigma.casesOn snd fun d snd =>\n            Sigma.casesOn snd fun i x =>\n              have e := LieAlgebra.Orthogonal.typeBEquivSo' N R;\n              e.symm (e x) = x",

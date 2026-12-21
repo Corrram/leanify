@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapGradedCoproductDescents.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBGradedCofanDescent),\n  Sigma.casesOn x fun C snd =>\n    Sigma.casesOn snd fun c snd =>\n      Sigma.casesOn snd fun X snd =>\n        Sigma.casesOn snd fun f snd =>\n          Sigma.casesOn snd fun fst j =>\n            PLift.casesOn fst fun h =>\n              (X.isColimitCofanMapObj f j).desc (X.cofanMapObj f j) =\n                CategoryTheory.CategoryStruct.id (X.cofanMapObj f j).pt",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapGradedCoproductDescents.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBGradedCofanConstructor),\n  Sigma.casesOn x fun C snd =>\n    Sigma.casesOn snd fun c snd =>\n      Sigma.casesOn snd fun X snd =>\n        Sigma.casesOn snd fun f snd =>\n          Sigma.casesOn snd fun fst j =>\n            PLift.casesOn fst fun h =>\n              (X.isColimitCofanMapObj f j).desc\n                  (CategoryTheory.GradedObject.CofanMapObjFun.mk X f j (X.mapObj f j) fun i hi => X.ιMapObj f i j hi) =\n                CategoryTheory.CategoryStruct.id (X.cofanMapObj f j).pt",

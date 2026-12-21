@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapForgettingEdgeDirections.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBQuiverWideOrientations),\n  Sigma.casesOn x fun V snd =>\n    Sigma.casesOn snd fun a snd =>\n      Prod.casesOn snd fun H snd =>\n        Sigma.casesOn snd fun i snd =>\n          Sigma.casesOn snd fun j e => e ∈ Quiver.wideSubquiverSymmetrify H i j ↔ e.toPos ∈ H i j ∨ e.toNeg ∈ H j i",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapForgettingEdgeDirections.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBQuiverReflexiveUnit),\n  Sigma.casesOn x fun V snd =>\n    Sigma.casesOn snd fun W snd => Sigma.casesOn snd fun a snd => Sigma.casesOn snd fun b F => F ⋙rq 𝟭rq W = F",

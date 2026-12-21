@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapStructuredArrowConeLifts.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBStructuredLiftCone),\n  Sigma.casesOn x fun C snd =>\n    Sigma.casesOn snd fun c snd =>\n      Sigma.casesOn snd fun J snd =>\n        Sigma.casesOn snd fun j snd =>\n          Sigma.casesOn snd fun F snd =>\n            Prod.casesOn snd fun a k =>\n              have t := a.toStructuredArrowCone (CategoryTheory.Functor.id C) (CategoryTheory.CategoryStruct.id a.pt);\n              CategoryTheory.CategoryStruct.comp\n                  (CategoryTheory.CategoryStruct.id (((CategoryTheory.Functor.const J).obj t.pt).obj k)) (t.π.app k) =\n                t.π.app k",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapStructuredArrowConeLifts.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBStructuredLiftCocone),\n  Sigma.casesOn x fun C snd =>\n    Sigma.casesOn snd fun c snd =>\n      Sigma.casesOn snd fun J snd =>\n        Sigma.casesOn snd fun j snd =>\n          Sigma.casesOn snd fun F snd =>\n            Prod.casesOn snd fun a k =>\n              have t :=\n                a.toCostructuredArrowCocone (CategoryTheory.Functor.id C) (CategoryTheory.CategoryStruct.id a.pt);\n              CategoryTheory.CategoryStruct.comp (t.ι.app k)\n                  (CategoryTheory.CategoryStruct.id (((CategoryTheory.Functor.const J).obj t.pt).obj k)) =\n                t.ι.app k",

@@ -123,7 +123,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapFiniteRecursiveEvaluations.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBFinsetRec), Prod.casesOn x fun s h => s.strongInductionOn h = h s fun t x => Finset.strongInduction h t",
@@ -145,7 +145,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapFiniteRecursiveEvaluations.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBFinsetReverseRec),\n  Sigma.casesOn x fun n snd =>\n    Prod.casesOn snd fun s h =>\n      s.strongDownwardInductionOn h = h s fun {t} ht x => Finset.strongDownwardInduction h t ht",
@@ -167,7 +167,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapFiniteRecursiveEvaluations.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBMultisetRec), Prod.casesOn x fun s h => s.strongInductionOn h = h s fun t x => t.strongInductionOn h",
@@ -189,7 +189,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapFiniteRecursiveEvaluations.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBMultisetReverseRec),\n  Sigma.casesOn x fun n snd =>\n    Prod.casesOn snd fun s h =>\n      s.strongDownwardInductionOn h = h s fun {t} ht x => Multiset.strongDownwardInduction h t ht",

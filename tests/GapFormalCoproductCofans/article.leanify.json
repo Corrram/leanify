@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapFormalCoproductCofans.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBFormalCofan),\n  Sigma.casesOn x fun C snd =>\n    Sigma.casesOn snd fun c snd =>\n      Sigma.casesOn snd fun J f =>\n        (CategoryTheory.Limits.FormalCoproduct.isColimitCofan J f).desc\n            (CategoryTheory.Limits.FormalCoproduct.cofan J f) =\n          CategoryTheory.CategoryStruct.id (CategoryTheory.Limits.FormalCoproduct.cofan J f).pt",

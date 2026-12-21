@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnitaryPseudoUnitValues.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallBicategory C] (S : JFUnPsUvQInputOf C),\n  ((CategoryTheory.StrictlyUnitaryPseudofunctor.id C).comp S.F).map S.f = S.F.map S.f",

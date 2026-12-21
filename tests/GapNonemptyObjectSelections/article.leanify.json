@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapNonemptyObjectSelections.Proofs",
    "meaningful": "True",
    "lean": "∀ (C : Type) [inst : SmallCategory C] (S : JFNeObSeVlQInputOf C), S.P S.P.arbitrary",
    "justification": "GapNonemptyObjectSelections.Proofs.proof0",

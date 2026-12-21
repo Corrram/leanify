@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapRightPointwiseExtensionIsoValues.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFRightPtExIsVQInputOf C),\n  (CategoryTheory.Functor.RightExtension.isPointwiseRightKanExtensionEquivOfIso S.i) S.h S.X =\n    (CategoryTheory.Functor.RightExtension.isPointwiseRightKanExtensionAtEquivOfIso S.i S.X) (S.h S.X)",

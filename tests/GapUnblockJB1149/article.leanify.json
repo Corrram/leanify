@@ -97,7 +97,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1149.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (E : Type) [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E] (z : JBPointwiseControlOf E),\n  ((PointwiseConvergenceCLM.mkCLM E E z.A ⋯) z.f) z.x = (z.A z.f) z.x",
@@ -119,7 +119,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1149.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (E : Type) [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E] (z : JBPointwiseControlOf E),\n  Continuous ⇑(PointwiseConvergenceCLM.mkCLM E E z.A ⋯)",
@@ -141,7 +141,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1149.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (E : Type) [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E] (z : JBPointwiseControlOf E),\n  (PointwiseConvergenceCLM.mkCLM E E z.A ⋯) (z.f + z.f) =\n    (PointwiseConvergenceCLM.mkCLM E E z.A ⋯) z.f + (PointwiseConvergenceCLM.mkCLM E E z.A ⋯) z.f",

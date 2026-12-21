@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapPrelaxIdentityTwoCells.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallBicategory C] (S : JFPrelaxIdTwoQInputOf C),\n  (CategoryTheory.PrelaxFunctor.id C).map₂ S.a = S.a",

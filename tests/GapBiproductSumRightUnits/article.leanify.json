@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapBiproductSumRightUnits.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFBiSuRuIQInputOf C),\n  CategoryTheory.SemiadditiveOfBinaryBiproducts.rightAdd S.X S.Y S.f 0 = S.f",

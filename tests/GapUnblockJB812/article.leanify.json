@@ -149,7 +149,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB812.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (X : Type) [inst : TopologicalSpace X] (z : JBSkyComparisonOf X),\n  (CategoryTheory.ConcreteCategory.hom\n        (CategoryTheory.CategoryStruct.comp (skyscraperPresheafStalkOfSpecializes z.p ℝ ⋯).inv\n          (skyscraperPresheafStalkOfSpecializes z.p ℝ ⋯).hom))\n      z.a =\n    z.a",
@@ -171,7 +171,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB812.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (X : Type) [inst : TopologicalSpace X] (z : JBSkyComparisonOf X),\n  CategoryTheory.CategoryStruct.comp (skyscraperPresheafStalkOfNotSpecializes z.p ℝ ⋯).hom\n      (skyscraperPresheafStalkOfNotSpecializes z.p ℝ ⋯).inv =\n    CategoryTheory.CategoryStruct.id ((skyscraperPresheaf z.p ℝ).stalk z.y)",
@@ -193,7 +193,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB812.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (X : Type) [inst : TopologicalSpace X] (z : JBSkyComparisonOf X),\n  have t := skyscraperPresheafStalkOfNotSpecializesIsTerminal z.p ℝ ⋯;\n  t.from ((skyscraperPresheaf z.p ℝ).stalk z.y) =\n    CategoryTheory.CategoryStruct.id ((skyscraperPresheaf z.p ℝ).stalk z.y)",
@@ -215,7 +215,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB812.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (X : Type) [inst : TopologicalSpace X] (z : JBSkyComparisonOf X),\n  have t := isTerminalSkyscraperSheafObjObjOfNotMem ⋯;\n  t.from ((skyscraperSheaf z.p ℝ).obj.obj (Opposite.op z.U)) =\n    CategoryTheory.CategoryStruct.id ((skyscraperSheaf z.p ℝ).obj.obj (Opposite.op z.U))",
@@ -237,7 +237,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB812.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (X : Type) [inst : TopologicalSpace X] (z : JBSkyComparisonOf X),\n  (skyscraperPresheafFunctor z.p).map z.f = SkyscraperPresheafFunctor.map' z.p z.f",

@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapModuleCoverShrinkages.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBShrunkModuleCover0),\n  Sigma.casesOn x fun C snd =>\n    Sigma.casesOn snd fun c snd =>\n      Sigma.casesOn snd fun J snd => Sigma.casesOn snd fun R snd => Sigma.casesOn snd fun M q => J.CoversTop q.shrink.X",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapModuleCoverShrinkages.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBShrunkModuleCover1),\n  Sigma.casesOn x fun C snd =>\n    Sigma.casesOn snd fun c snd =>\n      Sigma.casesOn snd fun J snd => Sigma.casesOn snd fun R snd => Sigma.casesOn snd fun M q => J.CoversTop q.shrink.X",

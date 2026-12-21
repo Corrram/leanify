@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapGraphProductDistributions.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBGraphDistribution0),\n  Sigma.casesOn x fun V snd =>\n    Sigma.casesOn snd fun W snd =>\n      Sigma.casesOn snd fun T snd =>\n        Prod.casesOn snd fun G snd =>\n          Prod.casesOn snd fun H snd =>\n            Prod.casesOn snd fun K x =>\n              have E := SimpleGraph.Iso.boxProdSumDistrib G H K;\n              E.symm (E x) = x",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapGraphProductDistributions.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBGraphDistribution1),\n  Sigma.casesOn x fun V snd =>\n    Sigma.casesOn snd fun W snd =>\n      Sigma.casesOn snd fun T snd =>\n        Prod.casesOn snd fun G snd =>\n          Prod.casesOn snd fun H snd =>\n            Prod.casesOn snd fun K x =>\n              have E := SimpleGraph.Iso.sumBoxProdDistrib G H K;\n              E.symm (E x) = x",

@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapQuotientTensorModels.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBQuotientTensorModel0),\n  Sigma.casesOn x fun R snd =>\n    Sigma.casesOn snd fun r snd =>\n      Sigma.casesOn snd fun M snd =>\n        Sigma.casesOn snd fun m snd =>\n          Sigma.casesOn snd fun a snd =>\n            Sigma.casesOn snd fun c x =>\n              have e := QuotSMulTop.equivQuotTensor c M;\n              e.symm (e x) = x",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapQuotientTensorModels.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBQuotientTensorModel1),\n  Sigma.casesOn x fun R snd =>\n    Sigma.casesOn snd fun r snd =>\n      Sigma.casesOn snd fun M snd =>\n        Sigma.casesOn snd fun m snd =>\n          Sigma.casesOn snd fun a snd =>\n            Sigma.casesOn snd fun c x =>\n              have e := QuotSMulTop.equivTensorQuot c M;\n              e.symm (e x) = x",

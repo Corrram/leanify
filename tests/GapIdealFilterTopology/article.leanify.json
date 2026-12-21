@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapIdealFilterTopology.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBIdealComposition),\n  have F := x;\n  IdealFilter.IsGabriel F ↔ IdealFilter.IsUniform F ∧ IdealFilter.gabrielComposition F F = F",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapIdealFilterTopology.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBIdealNeighborhood), Prod.casesOn x fun F I => I ∈ F → WithIdealFilter.idealSet I ∈ nhds 0",

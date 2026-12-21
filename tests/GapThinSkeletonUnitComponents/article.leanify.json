@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapThinSkeletonUnitComponents.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFThSkUnCmVlQInputOf C),\n  have i := (CategoryTheory.ThinSkeleton.equivalence C).unitIso.app S.X;\n  CategoryTheory.CategoryStruct.comp i.hom i.inv =\n    CategoryTheory.CategoryStruct.id ((CategoryTheory.Functor.id (CategoryTheory.ThinSkeleton C)).obj S.X)",

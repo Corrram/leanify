@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapPrestackHomPresheafValues.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFPrStHoPrVQInputOf C),\n  (S.F.sheafHom S.J S.M S.N).obj = S.F.presheafHom S.M S.N",

@@ -123,7 +123,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapFreeRingRestrictions.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBFreeCommMap0), Sigma.casesOn x fun A x => ↑(FreeRing.of x) = FreeCommRing.of x",
@@ -145,7 +145,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapFreeRingRestrictions.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBFreeCommMap1), Sigma.casesOn x fun A x => FreeRing.toFreeCommRing (FreeRing.of x) = FreeCommRing.of x",
@@ -167,7 +167,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapFreeRingRestrictions.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBFreeCommMap2), Sigma.casesOn x fun A x => (FreeRing.coeRingHom A) (FreeRing.of x) = FreeCommRing.of x",
@@ -189,7 +189,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapFreeRingRestrictions.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBFreeVariableRestriction),\n  Sigma.casesOn x fun A snd =>\n    Sigma.casesOn snd fun s x => (FreeCommRing.restriction s) (FreeCommRing.of ↑x) = FreeCommRing.of x",

@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapSplitBeckCoforkDescent.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFSpBeCoDQInputOf C),\n  (CategoryTheory.Monad.beckCoequalizer S.X).desc (CategoryTheory.Monad.beckSplitCoequalizer S.X).asCofork =\n    CategoryTheory.CategoryStruct.id S.X.A",

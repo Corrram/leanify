@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapAddGrpCatSectionProjections.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBGroupSectionAddGrpCat),\n  Sigma.casesOn x fun J snd => Sigma.casesOn snd fun j F => 0 ∈ AddGrpCat.sectionsAddSubgroup F",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapAddGrpCatSectionProjections.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBGroupSectionProjectionAddGrpCat),\n  Sigma.casesOn x fun J snd =>\n    Sigma.casesOn snd fun j snd => Prod.casesOn snd fun F k => (AddGrpCat.sectionsπAddMonoidHom F k) 0 = 0",

@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1660.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (z : JBSimplicialComponentMapOf),\n  z.f ((CategoryTheory.ConcreteCategory.hom (SSet.π₀.fromChainComplexXZero z.X z.R)) z.x) =\n    z.f ((CategoryTheory.ConcreteCategory.hom (z.X.homologyData₀ z.R).left.π) z.x)",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1660.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (z : JBSimplicialComponentMapOf), (z.X.homologyData₀ z.R).left.π = SSet.π₀.fromChainComplexXZero z.X z.R",

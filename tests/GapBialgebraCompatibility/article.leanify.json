@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapBialgebraCompatibility.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBCompatibleAlgebraHom),\n  Sigma.casesOn x fun R snd =>\n    Sigma.casesOn snd fun A snd =>\n      Sigma.casesOn snd fun B snd =>\n        Sigma.casesOn snd fun a snd =>\n          Sigma.casesOn snd fun b snd =>\n            Sigma.casesOn snd fun f snd =>\n              Prod.casesOn snd fun h snd => Prod.casesOn snd fun k x => (BialgHom.ofAlgHom f ⋯ ⋯) x = f x",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapBialgebraCompatibility.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBCompatibleAlgebraEquiv),\n  Sigma.casesOn x fun R snd =>\n    Sigma.casesOn snd fun A snd =>\n      Sigma.casesOn snd fun B snd =>\n        Sigma.casesOn snd fun a snd =>\n          Sigma.casesOn snd fun b snd =>\n            Sigma.casesOn snd fun f snd =>\n              Prod.casesOn snd fun h snd => Prod.casesOn snd fun k x => (BialgEquiv.ofAlgEquiv f ⋯ ⋯) x = f x",

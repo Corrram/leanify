@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapGlobalRingPresheafMaps.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (X : Type) [inst : SmallCategory X] (D : GlobalRingRestriction X),\n  ⟨D,\n      (CategoryTheory.ConcreteCategory.hom ((PresheafOfModules.forgetToPresheafModuleCatObj D.T D.h D.M).map D.f))\n        D.v⟩ =\n    ⟨D, (CategoryTheory.ConcreteCategory.hom (PresheafOfModules.forgetToPresheafModuleCatObjMap D.T D.h D.M D.f)) D.v⟩",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapGlobalRingPresheafMaps.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (X : Type) [inst : SmallCategory X] (D : GlobalRingRestriction X),\n  ⟨D,\n      (CategoryTheory.ConcreteCategory.hom (((PresheafOfModules.forgetToPresheafModuleCat D.T D.h).obj D.M).map D.f))\n        D.v⟩ =\n    ⟨D, (CategoryTheory.ConcreteCategory.hom (PresheafOfModules.forgetToPresheafModuleCatObjMap D.T D.h D.M D.f)) D.v⟩",

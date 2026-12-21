@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapFormalCechSplittings.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBFormalDegeneracy),\n  Sigma.casesOn x fun C snd =>\n    Sigma.casesOn snd fun c snd =>\n      Sigma.casesOn snd fun U snd =>\n        Sigma.casesOn snd fun T snd =>\n          Sigma.casesOn snd fun i snd =>\n            Prod.casesOn snd fun fst snd =>\n              PLift.casesOn fst fun h =>\n                Prod.casesOn snd fun k snd =>\n                  Prod.casesOn snd fun d n =>\n                    CategoryTheory.CategoryStruct.comp ((U.extraDegeneracyCech k d).s n) (U.cech.δ 0) =\n                      CategoryTheory.CategoryStruct.id\n                        ((U.cech.augmentOfIsTerminal\n                                (CategoryTheory.Limits.FormalCoproduct.isTerminalIncl T k)).left.obj\n                          (Opposite.op { len := n }))",

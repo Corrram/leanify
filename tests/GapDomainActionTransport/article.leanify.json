@@ -44,7 +44,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapDomainActionTransport.Proofs",
    "meaningful": "True",
    "lean": "∀ (D : DomainActionInput), ⟨D, ↑D.g.domMulActCongrRight D.f⟩ = ⟨D, ↑D.g ∘ₗ D.f⟩",
    "justification": "GapDomainActionTransport.Proofs.proof0",

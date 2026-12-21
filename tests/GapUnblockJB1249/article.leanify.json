@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1249.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (E : Type) [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E] (z : JBBlockSeriesOf E),\n  ((Composition.sigmaEquivSigmaPi z.n) ⟨z.a, z.b⟩).fst = z.a.gather z.b",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1249.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (E : Type) [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E] (z : JBBlockSeriesOf E),\n  (Composition.sigmaEquivSigmaPi z.n).symm ⟨z.a.gather z.b, z.a.sigmaCompositionAux z.b⟩ = ⟨z.a, z.b⟩",

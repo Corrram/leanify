@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapTypeParallelDiagrams.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBTypeUniversal10),\n  Sigma.casesOn x fun X snd =>\n    Sigma.casesOn snd fun Y snd =>\n      Prod.casesOn snd fun f g =>\n        have a := CategoryTheory.Limits.Types.equalizerLimit;\n        a.isLimit.lift a.cone = CategoryTheory.CategoryStruct.id a.cone.pt",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapTypeParallelDiagrams.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBTypeUniversal11),\n  Sigma.casesOn x fun X snd =>\n    Sigma.casesOn snd fun Y snd =>\n      Prod.casesOn snd fun f g =>\n        have a := CategoryTheory.Limits.Types.coequalizerColimit f g;\n        a.isColimit.desc a.cocone = CategoryTheory.CategoryStruct.id a.cocone.pt",

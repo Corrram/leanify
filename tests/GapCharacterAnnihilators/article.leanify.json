@@ -97,7 +97,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapCharacterAnnihilators.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBCharAnnihilation),\n  Sigma.casesOn x fun n snd => Prod.casesOn snd fun c H => c ∈ DirichletCharacter.annihilator ℤ H ↔ ∀ x ∈ H, c ↑x = 1",
@@ -119,7 +119,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapCharacterAnnihilators.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBCharCoprime),\n  Sigma.casesOn x fun n snd =>\n    Prod.casesOn snd fun c d =>\n      c ∈ DirichletCharacter.subgroupOfCoprimeConductor d → c⁻¹ ∈ DirichletCharacter.subgroupOfCoprimeConductor d",
@@ -141,7 +141,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapCharacterAnnihilators.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBCharAtTwo),\n  Sigma.casesOn x fun n c => c ∈ DirichletCharacter.subgroupOfPrimitiveMapToOne ℤ (n + 1) 2 ↔ c.primitiveCharacter 2 = 1",

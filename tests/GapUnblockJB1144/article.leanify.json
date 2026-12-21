@@ -97,7 +97,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1144.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (X : Type) [inst : TopologicalSpace X] [inst_1 : T2Space X] (z : JBOpenCompactImageOf X),\n  TopologicalSpace.CompactOpens.Simps.coe (TopologicalSpace.CompactOpens.map ⇑z.f ⋯ ⋯ z.U) = ⇑z.f '' ↑z.U",
@@ -119,7 +119,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1144.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (X : Type) [inst : TopologicalSpace X] [inst_1 : T2Space X] (z : JBOpenCompactImageOf X),\n  ↑(TopologicalSpace.CompactOpens.map ⇑z.f ⋯ ⋯ z.U).toOpens = ⇑z.f '' ↑z.U",
@@ -141,7 +141,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1144.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (X : Type) [inst : TopologicalSpace X] [inst_1 : T2Space X] (z : JBOpenCompactImageOf X),\n  ↑(TopologicalSpace.CompactOpens.map ⇑z.f ⋯ ⋯ z.U).toClopens = ⇑z.f '' ↑z.U",

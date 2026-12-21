@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapSumLatticeInclusions.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBOrdinalSumPair), Prod.casesOn x fun m n => Sum.Lex.inlLatticeHom m < Sum.Lex.inrLatticeHom n",

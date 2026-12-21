@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapQuadraticDiscriminantForms.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (R : Type) [inst : CommRing R] (z : HalvableQuadraticElement R),\n  (let a := (↑z).fst;\n    let b := (↑z).snd.fst;\n    have z_1 := (↑z).snd.snd;\n    have e := QuadraticAlgebra.algEquivDiscrZero a b;\n    ⟨QuadraticAlgebra.discr a b, ⟨0, (QuadraticAlgebra.lift (QuadraticAlgebra.lift.symm ↑e)) z_1⟩⟩) =\n    let a := (↑z).fst;\n    let b := (↑z).snd.fst;\n    have z_1 := (↑z).snd.snd;\n    have e := QuadraticAlgebra.algEquivDiscrZero a b;\n    ⟨QuadraticAlgebra.discr a b, ⟨0, e z_1⟩⟩",

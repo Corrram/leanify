@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapCokernelUniversalChoiceRecovery.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFCoKeChQInputOf C),\n  (CategoryTheory.Limits.CokernelCofork.IsColimit.ofπ S.g ⋯ (fun {Z'} => S.l) ⋯ ⋯).desc\n      (CategoryTheory.Limits.CokernelCofork.ofπ S.k ⋯) =\n    S.l S.k ⋯",

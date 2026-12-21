@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapFormalPowerComponents.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFFmPwCpQInputOf C), (S.U.power S.I).obj S.j = ∏ᶜ S.U.obj ∘ S.j",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapFormalPowerComponents.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFFmPwCpQInputOf C),\n  (S.U.powerπ S.i).φ S.j = CategoryTheory.Limits.Pi.π (S.U.obj ∘ S.j) S.i",

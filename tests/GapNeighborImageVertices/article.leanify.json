@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapNeighborImageVertices.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBEmbeddingNeighbor),\n  Sigma.casesOn x fun V snd =>\n    Sigma.casesOn snd fun W snd =>\n      Sigma.casesOn snd fun G snd =>\n        Sigma.casesOn snd fun H snd =>\n          Prod.casesOn snd fun f snd => Sigma.casesOn snd fun x y => ↑((f.mapNeighborSet x) y) = f ↑y",

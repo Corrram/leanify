@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapDifferentialShiftValues.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFDfShVlQInputOf C),\n  ((CategoryTheory.DifferentialObject.shiftFunctor C S.i).obj S.X).obj = (CategoryTheory.shiftFunctor C S.i).obj S.X.obj",

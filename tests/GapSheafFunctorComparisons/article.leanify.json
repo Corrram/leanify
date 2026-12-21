@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapSheafFunctorComparisons.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBSchemeModuleObject),\n  have X := x;\n  (AlgebraicGeometry.Scheme.Modules.pseudofunctor.obj { as := Opposite.op X }).obj =\n    ↧(AlgebraicGeometry.Scheme.Modules X)",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapSheafFunctorComparisons.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBSheafScalarPush),\n  Sigma.casesOn x fun R snd =>\n    Sigma.casesOn snd fun S f =>\n      have e := AlgebraicGeometry.Scheme.Modules.sheafComposePushforwardComp f;\n      CategoryTheory.CategoryStruct.comp e.hom e.inv =\n        CategoryTheory.CategoryStruct.id\n          ((CategoryTheory.sheafCompose (Opens.grothendieckTopology ↥(AlgebraicGeometry.Spec S))\n                (ModuleCat.restrictScalars\n                  (CommRingCat.Hom.hom (AlgebraicGeometry.Scheme.Hom.appTop (AlgebraicGeometry.Spec.map f))))).comp\n            ((TopCat.Sheaf.pushforward (ModuleCat ↑((AlgebraicGeometry.Spec R).presheaf.obj (Opposite.op ⊤)))\n                  (AlgebraicGeometry.Spec.map f).base).comp\n              (CategoryTheory.sheafCompose (Opens.grothendieckTopology ↥(AlgebraicGeometry.Spec R))\n                (ModuleCat.restrictScalars (CommRingCat.Hom.hom (AlgebraicGeometry.Scheme.ΓSpecIso R).inv)))))",

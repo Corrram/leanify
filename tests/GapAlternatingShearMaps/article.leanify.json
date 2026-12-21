@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapAlternatingShearMaps.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (R : Type) [inst : CommRing R] (D : ModuleAlternatingInput R),\n  (have f := D.snd.snd.snd.snd.1;\n    have g := D.snd.snd.snd.snd.2.1;\n    have y := D.snd.snd.snd.snd.2.2;\n    ⟨D,\n      (CategoryTheory.ConcreteCategory.hom (ModuleCat.exteriorPower.desc (f.postcomp g)))\n        (ModuleCat.exteriorPower.mk y)⟩) =\n    have f := D.snd.snd.snd.snd.1;\n    have g := D.snd.snd.snd.snd.2.1;\n    have y := D.snd.snd.snd.snd.2.2;\n    ⟨D, (f.postcomp g) y⟩",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapAlternatingShearMaps.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (R : Type) [inst : CommRing R] (D : ModuleAlternatingInput R),\n  (have f := D.snd.snd.snd.snd.1;\n    have g := D.snd.snd.snd.snd.2.1;\n    have y := D.snd.snd.snd.snd.2.2;\n    ⟨D, (f.postcomp g) y⟩) =\n    have f := D.snd.snd.snd.snd.1;\n    have g := D.snd.snd.snd.snd.2.1;\n    have y := D.snd.snd.snd.snd.2.2;\n    ⟨D, (CategoryTheory.ConcreteCategory.hom g) (f y)⟩",

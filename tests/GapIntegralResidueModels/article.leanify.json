@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapIntegralResidueModels.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBIntegralPrimeReduction),\n  Sigma.casesOn x fun R snd =>\n    Sigma.casesOn snd fun r snd =>\n      Sigma.casesOn snd fun fst snd =>\n        PLift.casesOn fst fun a =>\n          Sigma.casesOn snd fun p snd =>\n            Sigma.casesOn snd fun fst snd =>\n              PLift.casesOn fst fun h =>\n                Sigma.casesOn snd fun z snd =>\n                  Prod.casesOn snd fun fst x =>\n                    PLift.casesOn fst fun hp =>\n                      have e := RingOfIntegers.ZModXQuotSpanEquivQuotSpan hp;\n                      e (e.symm x) = x",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapIntegralResidueModels.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBPrimeFactorReduction),\n  Sigma.casesOn x fun R snd =>\n    Sigma.casesOn snd fun r snd =>\n      Sigma.casesOn snd fun fst snd =>\n        PLift.casesOn fst fun a =>\n          Sigma.casesOn snd fun p snd =>\n            Sigma.casesOn snd fun fst snd =>\n              PLift.casesOn (motive := fun x =>\n                (z : NumberField.RingOfIntegers R) ×\n                    PLift ¬p ∣ RingOfIntegers.exponent z × ↥(RingOfIntegers.monicFactorsMod z p) →\n                  Prop)\n                fst\n                (fun h snd =>\n                  Sigma.casesOn snd fun z snd =>\n                    Prod.casesOn snd fun fst x =>\n                      PLift.casesOn fst fun hp =>\n                        have e := NumberField.Ideal.primesOverSpanEquivMonicFactorsMod hp;\n                        e (e.symm x) = x)\n                snd",

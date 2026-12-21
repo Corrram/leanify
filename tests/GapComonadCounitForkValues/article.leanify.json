@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapComonadCounitForkValues.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFCoCoFkVlQInputOf C),\n  (CategoryTheory.Comonad.ComonadicityInternal.counitFork S.X).ι =\n    S.F.map (CategoryTheory.Limits.equalizer.ι (S.G.map S.X.a) (S.u.unit.app (S.G.obj S.X.A)))",

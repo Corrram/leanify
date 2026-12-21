@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapObjectFamilyRestrictionEvaluation.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFObFaRsEQInputOf C),\n  S.x.familyOfElements S.X S.f ⋯ = (CategoryTheory.ConcreteCategory.hom (S.F.map S.g.op)) (S.x S.i)",

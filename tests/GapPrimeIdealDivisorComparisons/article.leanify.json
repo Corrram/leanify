@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapPrimeIdealDivisorComparisons.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBPrimeIdealDivisor),\n  Sigma.casesOn x fun R snd =>\n    Sigma.casesOn snd fun r snd =>\n      Sigma.casesOn snd fun S snd =>\n        Sigma.casesOn snd fun s snd =>\n          Sigma.casesOn snd fun a snd =>\n            Sigma.casesOn snd fun fst snd =>\n              PLift.casesOn fst fun d =>\n                Prod.casesOn snd fun fst snd =>\n                  PLift.casesOn fst fun z =>\n                    Prod.casesOn snd fun fst snd =>\n                      PLift.casesOn fst fun t =>\n                        Sigma.casesOn snd fun p snd =>\n                          Prod.casesOn snd fun fst snd =>\n                            PLift.casesOn fst fun h =>\n                              Prod.casesOn snd fun fst x =>\n                                PLift.casesOn fst fun k =>\n                                  have e := IsDedekindDomain.HeightOneSpectrum.equivPrimesOver S k;\n                                  e (e.symm x) = x",

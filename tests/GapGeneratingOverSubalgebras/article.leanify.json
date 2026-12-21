@@ -123,7 +123,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapGeneratingOverSubalgebras.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (R : Type) [inst : CommRing R] (A : Type) [inst_1 : CommRing A] [inst_2 : Algebra R A] (G : GeneratorFamilyData R A)\n  (i : GeneratorSectionOverSubalgebra R A),\n  i.fst = G →\n    ⟨i.fst, ⟨i.snd.1, i.fst.snd.toExtendScalars.toAlgHom (MvPolynomial.X i.snd.2)⟩⟩ =\n      ⟨i.fst, ⟨i.snd.1, MvPolynomial.X i.snd.2⟩⟩",
@@ -145,7 +145,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapGeneratingOverSubalgebras.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (R : Type) [inst : CommRing R] (A : Type) [inst_1 : CommRing A] [inst_2 : Algebra R A] (G : GeneratorFamilyData R A)\n  (x : IntermediateGeneratorSection R A),\n  x.fst = G →\n    ⟨x.fst, ⟨x.snd.1, (Algebra.Generators.extendScalars (↥x.snd.1) x.fst.snd).σ x.snd.2⟩⟩ =\n      ⟨x.fst, ⟨x.snd.1, (MvPolynomial.map (algebraMap R ↥x.snd.1)) (x.fst.snd.σ x.snd.2)⟩⟩",

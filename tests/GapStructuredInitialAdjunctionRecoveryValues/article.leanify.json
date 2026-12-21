@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapStructuredInitialAdjunctionRecoveryValues.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFStInAdReVlQInputOf C),\n  have i :=\n    (CategoryTheory.adjunctionOfStructuredArrowInitials S.G).homEquiv S.X\n      ((CategoryTheory.leftAdjointOfStructuredArrowInitials S.G).obj S.X);\n  i.symm (i (CategoryTheory.CategoryStruct.id ((CategoryTheory.leftAdjointOfStructuredArrowInitials S.G).obj S.X))) =\n    CategoryTheory.CategoryStruct.id ((CategoryTheory.leftAdjointOfStructuredArrowInitials S.G).obj S.X)",

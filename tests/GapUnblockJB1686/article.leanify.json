@@ -70,7 +70,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1686.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (z : JBTruncatedCollapseOf),\n  ↑↑((SimplexCategory.Hom.toOrderHom (SimplexCategory.Truncated.σ z.m z.i ⋯ ⋯).hom) z.j) =\n    ↑↑((SimplexCategory.Hom.toOrderHom (SimplexCategory.σ z.i)) z.j)",
@@ -92,7 +92,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1686.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (z : JBTruncatedCollapseOf),\n  (SimplexCategory.Truncated.inclusion z.m).map (SimplexCategory.Truncated.σ z.m z.i ⋯ ⋯) = SimplexCategory.σ z.i",

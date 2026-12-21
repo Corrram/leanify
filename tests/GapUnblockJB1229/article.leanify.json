@@ -97,7 +97,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1229.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (E : Type) [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace ℝ E] (z : JBMetricFiberOf E),\n  (((riemannianMetricVectorSpace E).inner z.x) z.v) z.w = ((innerSL ℝ) z.v) z.w",
@@ -119,7 +119,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1229.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (E : Type) [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace ℝ E] (z : JBMetricFiberOf E),\n  (((riemannianMetricVectorSpace E).inner z.x) z.v) z.w = (((riemannianMetricVectorSpace E).inner z.x) z.w) z.v",
@@ -141,7 +141,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1229.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (E : Type) [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace ℝ E] (z : JBMetricFiberOf E),\n  (((riemannianMetricVectorSpace E).toContinuousRiemannianMetric.inner z.x) z.v) z.w =\n    (((riemannianMetricVectorSpace E).inner z.x) z.v) z.w",

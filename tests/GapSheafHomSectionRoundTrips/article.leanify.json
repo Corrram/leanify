@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapSheafHomSectionRoundTrips.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFShHoSeRoVQInputOf C),\n  have e := CategoryTheory.sheafHomSectionsEquiv S.F S.G;\n  e (e.symm S.f) = S.f",

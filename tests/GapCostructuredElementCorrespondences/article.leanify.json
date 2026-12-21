@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapCostructuredElementCorrespondences.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFCoElCrQInputOf C),\n  (CategoryTheory.Functor.Elements.fromCostructuredArrow S.F).obj\n      (Opposite.op ((CategoryTheory.Functor.Elements.toCostructuredArrow S.F).obj (Opposite.op S.X))) =\n    S.X",

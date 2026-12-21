@@ -123,7 +123,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapEqualizerSplitMaps.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBEqualizerSplit),\n  Sigma.casesOn x fun C snd =>\n    Sigma.casesOn snd fun c snd =>\n      Sigma.casesOn snd fun X snd =>\n        Sigma.casesOn snd fun Y snd =>\n          Sigma.casesOn snd fun f snd =>\n            Sigma.casesOn snd fun r snd =>\n              Sigma.casesOn snd fun fst s =>\n                PLift.casesOn (motive := fun x =>\n                  CategoryTheory.Limits.IsLimit (CategoryTheory.Limits.Fork.ofι f ⋯) → Prop) fst\n                  (fun h s =>\n                    CategoryTheory.CategoryStruct.comp f (CategoryTheory.Limits.splitMonoOfEqualizer C h s).retraction =\n                      CategoryTheory.CategoryStruct.id X)\n                  s",
@@ -145,7 +145,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapEqualizerSplitMaps.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBCoequalizerSplit),\n  Sigma.casesOn x fun C snd =>\n    Sigma.casesOn snd fun c snd =>\n      Sigma.casesOn snd fun X snd =>\n        Sigma.casesOn snd fun Y snd =>\n          Sigma.casesOn snd fun f snd =>\n            Sigma.casesOn snd fun r snd =>\n              Sigma.casesOn snd fun fst s =>\n                PLift.casesOn (motive := fun x =>\n                  CategoryTheory.Limits.IsColimit (CategoryTheory.Limits.Cofork.ofπ f ⋯) → Prop) fst\n                  (fun h s =>\n                    CategoryTheory.CategoryStruct.comp (CategoryTheory.Limits.splitEpiOfCoequalizer C h s).section_ f =\n                      CategoryTheory.CategoryStruct.id Y)\n                  s",
@@ -167,7 +167,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapEqualizerSplitMaps.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBIdempotentSplit),\n  Sigma.casesOn x fun C snd =>\n    Sigma.casesOn snd fun c snd =>\n      Sigma.casesOn snd fun X snd =>\n        Sigma.casesOn snd fun f snd =>\n          Sigma.casesOn snd fun s snd =>\n            Prod.casesOn snd fun fst t =>\n              PLift.casesOn fst fun h =>\n                CategoryTheory.CategoryStruct.comp s.ι\n                    (CategoryTheory.Limits.splitMonoOfIdempotentOfIsLimitFork C h t).retraction =\n                  CategoryTheory.CategoryStruct.id s.pt",
@@ -189,7 +189,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapEqualizerSplitMaps.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBPrecompFork),\n  Sigma.casesOn x fun C snd =>\n    Sigma.casesOn snd fun c snd =>\n      Sigma.casesOn snd fun X snd =>\n        Sigma.casesOn snd fun Y snd =>\n          Sigma.casesOn snd fun Z snd =>\n            Sigma.casesOn snd fun f snd =>\n              Sigma.casesOn snd fun g snd =>\n                Sigma.casesOn snd fun h snd =>\n                  Sigma.casesOn snd fun s t => (CategoryTheory.Limits.precompFork h s t).ι = t.snd",

@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1681.Proofs",
    "meaningful": "True",
    "lean": "∀ (z : JBCellTowerComparisonOf), (z.c.transfiniteCompositionOfShape' ⋯).F = z.c.F",
    "justification": "GapUnblockJB1681.Proofs.proof0",
@@ -92,7 +92,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1681.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (z : JBCellTowerComparisonOf),\n  (z.c.transfiniteCompositionOfShape' ⋯).F.map (CategoryTheory.homOfLE ⋯) =\n    (HomotopicalAlgebra.RelativeCellComplex.transfiniteCompositionOfShape z.g z.c).F.map (CategoryTheory.homOfLE ⋯)",

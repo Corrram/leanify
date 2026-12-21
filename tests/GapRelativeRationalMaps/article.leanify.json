@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapRelativeRationalMaps.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBRationalBaseExtension),\n  Sigma.casesOn x fun X snd =>\n    Sigma.casesOn snd fun Y snd =>\n      Sigma.casesOn snd fun S snd =>\n        Sigma.casesOn snd fun a snd =>\n          Sigma.casesOn snd fun b snd =>\n            Sigma.casesOn snd fun h snd =>\n              Prod.casesOn snd fun l f =>\n                have E := AlgebraicGeometry.Scheme.RationalMap.equivFunctionFieldOver;\n                E.symm (E f) = f",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapRelativeRationalMaps.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBRationalDomainChart),\n  Sigma.casesOn x fun X snd =>\n    Sigma.casesOn snd fun Y f =>\n      ∀ (x : ↥↑f.domain), x ∈ Set.range ⇑(f.openCoverDomain.f (AlgebraicGeometry.Scheme.Cover.idx f.openCoverDomain x))",

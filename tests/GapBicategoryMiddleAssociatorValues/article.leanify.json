@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapBicategoryMiddleAssociatorValues.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallBicategory C] (S : JFBiMiddleAsVQInputOf C),\n  (CategoryTheory.Bicategory.associatorNatIsoMiddleCat S.f S.h).hom.toNatTrans.app S.g =\n    (CategoryTheory.Bicategory.associatorNatIsoMiddle S.f S.h).hom.app S.g",

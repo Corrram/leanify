@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapCommutativePresheafRestrictions.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (X : Type) [inst : SmallCategory X] (D : CommutativeSectionBase X),\n  ⟨D, (CategoryTheory.ConcreteCategory.hom (((PresheafOfModulesOfCommRing.restrictScalars D.f).obj D.M).map D.g)) D.v⟩ =\n    ⟨D, (CategoryTheory.ConcreteCategory.hom (D.M.map D.g)) D.v⟩",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapCommutativePresheafRestrictions.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (X : Type) [inst : SmallCategory X] (D : CommutativeSectionBase X),\n  ⟨D,\n      (CategoryTheory.ConcreteCategory.hom\n          ((PresheafOfModules.restrictScalarsObj D.M\n                (CategoryTheory.Functor.whiskerRight D.f (CategoryTheory.forget₂ CommRingCat RingCat))).map\n            D.g))\n        D.v⟩ =\n    ⟨D, (CategoryTheory.ConcreteCategory.hom (D.M.map D.g)) D.v⟩",

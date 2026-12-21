@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapBraidedFunctorUnitNaturality.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFCmMoBrUnQInputOf C),\n  have i := CategoryTheory.CommMon.EquivLaxBraidedFunctorPUnit.unitIso C;\n  CategoryTheory.CategoryStruct.comp S.f (i.hom.app S.Y) =\n    CategoryTheory.CategoryStruct.comp (i.hom.app S.X)\n      (((CategoryTheory.CommMon.EquivLaxBraidedFunctorPUnit.laxBraidedToCommMon C).comp\n            (CategoryTheory.CommMon.EquivLaxBraidedFunctorPUnit.commMonToLaxBraided C)).map\n        S.f)",

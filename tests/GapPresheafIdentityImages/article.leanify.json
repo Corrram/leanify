@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapPresheafIdentityImages.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (X : Type) [inst : SmallCategory X] (D : PresheafIdentityInput X),\n  (have e := PresheafOfModules.pullbackId D.R;\n    ⟨D,\n      CategoryTheory.CategoryStruct.comp (e.inv.app D.M)\n        (CategoryTheory.CategoryStruct.comp\n          ((PresheafOfModules.pullback (CategoryTheory.CategoryStruct.id D.R)).map D.h) (e.hom.app D.N))⟩) =\n    ⟨D, D.h⟩",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapPresheafIdentityImages.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (X : Type) [inst : SmallCategory X] (D : PresheafIdentityInput X),\n  (have e := PresheafOfModules.pushforwardId D.R;\n    ⟨D,\n      CategoryTheory.CategoryStruct.comp (e.inv.app D.M)\n        (CategoryTheory.CategoryStruct.comp\n          ((PresheafOfModules.pushforward (CategoryTheory.CategoryStruct.id D.R)).map D.h) (e.hom.app D.N))⟩) =\n    ⟨D, D.h⟩",

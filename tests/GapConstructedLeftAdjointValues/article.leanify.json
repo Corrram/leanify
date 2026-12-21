@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapConstructedLeftAdjointValues.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFCoLeAdVQInputOf C),\n  (CategoryTheory.Adjunction.adjunctionOfEquivLeft S.e ⋯).unit.app S.X =\n    (S.e S.X (S.F S.X)) (CategoryTheory.CategoryStruct.id (S.F S.X))",

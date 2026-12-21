@@ -123,7 +123,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapFilterRealizerChanges.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBFilterBasisReindex),\n  Sigma.casesOn x fun f snd => Sigma.casesOn snd fun b e => ∀ (i : b.σ), (b.ofEquiv e).F.f i = b.F.f (e.symm i)",
@@ -145,7 +145,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapFilterRealizerChanges.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBFilterBasisGenerator), Prod.casesOn x fun b s => s ∈ b.toFilter ↔ ∃ i, b.f i ⊆ s",
@@ -167,7 +167,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapFilterRealizerChanges.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBFilterCanonical), Sigma.casesOn x fun f s => (Filter.Realizer.ofFilter f).F.f s = ↑s",
@@ -189,7 +189,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapFilterRealizerChanges.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBFilterTransport),\n  Sigma.casesOn x fun f snd =>\n    Sigma.casesOn snd fun g snd => Subtype.casesOn snd fun b h => (Filter.Realizer.ofEq h b).σ = b.σ",

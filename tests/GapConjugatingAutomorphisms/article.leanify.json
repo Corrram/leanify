@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapConjugatingAutomorphisms.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFCnAuVlQInputOf C), (S.e.conjAut S.a).hom = S.e.conj S.a.hom",

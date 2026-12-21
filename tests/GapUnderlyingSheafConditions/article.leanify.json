@@ -123,7 +123,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnderlyingSheafConditions.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBForgetStonean),\n  let S := x;\n  Condensed.ofSheafForgetStonean S.obj = Condensed.ofSheafStonean S.obj",
@@ -145,7 +145,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnderlyingSheafConditions.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBForgetProfinite),\n  let S := x;\n  Condensed.ofSheafForgetProfinite S.obj ⋯ = Condensed.ofSheafProfinite S.obj ⋯",
@@ -167,7 +167,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnderlyingSheafConditions.Proofs",
    "meaningful": "True",
    "lean": "∀ (x : JBForgetCompact),\n  let S := x;\n  Condensed.ofSheafForgetCompHaus S.obj ⋯ = S",
    "justification": "GapUnderlyingSheafConditions.Proofs.proof2",
@@ -188,7 +188,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnderlyingSheafConditions.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBForgetLight),\n  let S := x;\n  LightCondensed.ofSheafForgetLightProfinite S.obj ⋯ = S",

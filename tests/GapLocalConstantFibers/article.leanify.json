@@ -97,7 +97,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapLocalConstantFibers.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBLocalFiberDecomposition),\n  Sigma.casesOn x fun S f =>\n    have e := CompHausLike.LocallyConstant.sigmaIso f;\n    CategoryTheory.CategoryStruct.comp e.inv e.hom = CategoryTheory.CategoryStruct.id S",
@@ -119,7 +119,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapLocalConstantFibers.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBLocalFiberRestriction),\n  Sigma.casesOn x fun Y snd =>\n    Sigma.casesOn snd fun S snd =>\n      Sigma.casesOn snd fun f a =>\n        (CategoryTheory.ConcreteCategory.hom (Y.obj.map (CompHausLike.LocallyConstant.sigmaIncl f a).op))\n            ((CategoryTheory.ConcreteCategory.hom (CompHausLike.LocallyConstant.counitAppApp S Y.obj)) f) =\n          CompHausLike.LocallyConstant.counitAppAppImage f a",
@@ -141,7 +141,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapLocalConstantFibers.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBLocalFiberInclusion),\n  Sigma.casesOn x fun S snd =>\n    Sigma.casesOn snd fun f a =>\n      Function.Injective ⇑(CategoryTheory.ConcreteCategory.hom (CompHausLike.LocallyConstant.sigmaIncl f a))",

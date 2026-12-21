@@ -44,7 +44,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapNonunitalStarValues.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (D : NonunitalStarPointInput), ⟨D, NonUnitalStarRingHom.Simps.apply D.f (Star.star D.v)⟩ = ⟨D, Star.star (D.f D.v)⟩",

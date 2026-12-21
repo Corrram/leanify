@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapChosenFiberProducts.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFChFiPrPQInputOf C),\n  CategoryTheory.Limits.PreservesLimit (CategoryTheory.Limits.pair S.X S.Y)\n    (CategoryTheory.GaloisCategory.getFiberFunctor C)",

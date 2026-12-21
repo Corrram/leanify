@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapSeparatedMatchingFamilyValues.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFSeMaFaVaQInputOf C),\n  ↑(CategoryTheory.GrothendieckTopology.Plus.meqOfSep S.P ⋯ S.X S.V S.s S.T S.t ⋯) S.j =\n    ↑(S.t S.j.fromMiddle) S.j.toMiddle",

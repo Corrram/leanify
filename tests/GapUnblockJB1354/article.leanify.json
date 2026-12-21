@@ -70,7 +70,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1354.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (z : JBUnitizedComplexOf), ((Unitization.splitMul ℝ ℂ) z.x.ofLp).1 = z.x.ofLp.toProd.1",
@@ -92,7 +92,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1354.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (z : JBUnitizedComplexOf), Unitization.uniformEquivProd z.x.ofLp = (z.x.ofLp.toProd.1, z.x.ofLp.toProd.2)",

@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapSingleObjectEquivalenceValues.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : Monoid C] (S : JFSiObEqVQInputOf C),\n  S.e.toSingleObjEquiv.functor.map ((CategoryTheory.SingleObj.toEnd C) S.x) =\n    (CategoryTheory.SingleObj.toEnd S.N) (S.e S.x)",

@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapSheafCongruenceCounits.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFShCgCoQInputOf C),\n  ((CategoryTheory.Equivalence.sheafCongr.counitIso S.J S.K S.e C).hom.app S.P).hom =\n    (CategoryTheory.Functor.isoWhiskerRight S.e.op.counitIso S.P.obj).hom",

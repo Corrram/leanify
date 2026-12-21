@@ -123,7 +123,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB955.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (z : JBHomotopySquareOf),\n  z.H.diagonalPath z.p =\n    (FundamentalGroupoid.fundamentalGroupoidFunctor.map (TopCat.ofHom z.H.uliftMap)).map\n      (ContinuousMap.Homotopy.prodToProdTopI unitInterval.uhpath01 z.p)",
@@ -145,7 +145,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB955.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (z : JBHomotopySquareOf),\n  z.H.diagonalPath' z.p =\n    CategoryTheory.CategoryStruct.comp (ContinuousMap.Homotopy.hcast ⋯)\n      (CategoryTheory.CategoryStruct.comp (z.H.diagonalPath z.p) (ContinuousMap.Homotopy.hcast ⋯))",
@@ -167,7 +167,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB955.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (z : JBHomotopySquareOf),\n  CategoryTheory.CategoryStruct.comp ((FundamentalGroupoid.fundamentalGroupoidFunctor.map (TopCat.ofHom z.f)).map z.p)\n      ⟦z.H.evalAt z.y⟧ =\n    z.H.diagonalPath' z.p",
@@ -189,7 +189,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB955.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (z : JBHomotopySquareOf),\n  CategoryTheory.CategoryStruct.comp ⟦z.H.evalAt z.x⟧\n      ((FundamentalGroupoid.fundamentalGroupoidFunctor.map (TopCat.ofHom z.g)).map z.p) =\n    z.H.diagonalPath' z.p",

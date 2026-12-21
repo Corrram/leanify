@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapMonomorphismImageCounits.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFMoImCuQInputOf C),\n  CategoryTheory.MonoOver.forgetImage.hom.app S.A = CategoryTheory.MonoOver.imageForgetAdj.counit.app S.A",

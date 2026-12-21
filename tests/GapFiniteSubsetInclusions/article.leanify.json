@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapFiniteSubsetInclusions.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (G : Type) [inst : Group G] (x : MulUniformSubset G),\n  ⟨x, (SubMulAction.SMulMemClass.subtype (Set.powersetCard.subMulAction G x.X x.n)) x.s⟩ = ⟨x, ↑x.s⟩",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapFiniteSubsetInclusions.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (G : Type) [inst : AddGroup G] (x : AddUniformSubset G),\n  ⟨x, (SubAddAction.SMulMemClass.subtype (Set.powersetCard.subAddAction G x.X x.n)) x.s⟩ = ⟨x, ↑x.s⟩",

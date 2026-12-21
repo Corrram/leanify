@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapLeftKanEvaluationColimitValues.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFLeKaEvCoVlQInputOf C),\n  have i := CategoryTheory.lanEvaluationIsoColim S.E S.F S.X;\n  CategoryTheory.CategoryStruct.comp i.hom i.inv =\n    CategoryTheory.CategoryStruct.id (S.F.lan.comp ((CategoryTheory.evaluation S.D S.E).obj S.X))",

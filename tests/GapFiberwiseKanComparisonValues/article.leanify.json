@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapFiberwiseKanComparisonValues.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFFiKaCoVlQInputOf C),\n  have i := S.L.leftKanExtensionIsoFiberwiseColimit S.F;\n  CategoryTheory.CategoryStruct.comp i.hom i.inv = CategoryTheory.CategoryStruct.id (S.L.leftKanExtension S.F)",

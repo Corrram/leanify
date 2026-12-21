@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapHomotopyInducedHomology.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBHomotopyInducedHomology),\n  Sigma.casesOn x fun C snd =>\n    Sigma.casesOn snd fun c snd =>\n      Sigma.casesOn snd fun a snd =>\n        Sigma.casesOn snd fun K snd =>\n          Sigma.casesOn snd fun L snd =>\n            Sigma.casesOn snd fun n snd =>\n              Prod.casesOn snd fun fst snd =>\n                PLift.casesOn fst fun s =>\n                  Prod.casesOn snd fun fst e =>\n                    PLift.casesOn fst fun t =>\n                      have e := e.toHomologyIso n;\n                      CategoryTheory.CategoryStruct.comp e.hom e.inv =\n                        CategoryTheory.CategoryStruct.id (HomologicalComplex.homology K n)",

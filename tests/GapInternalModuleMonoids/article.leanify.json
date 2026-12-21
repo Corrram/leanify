@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapInternalModuleMonoids.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (R : Type) [inst : CommRing R] (A : JFAlgCatOf R),\n  Nonempty (ModuleCat.MonModuleEquivalenceAlgebra.functor.obj (ModuleCat.MonModuleEquivalenceAlgebra.inverse.obj A) ≅ A)",

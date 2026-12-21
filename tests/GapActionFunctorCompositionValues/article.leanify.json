@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapActionFunctorCompositionValues.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFAcFnCoVQInputOf C),\n  ((CategoryTheory.Functor.mapActionComp S.G S.F S.H).hom.app S.X).hom =\n    CategoryTheory.CategoryStruct.id (S.H.obj (S.F.obj S.X.V))",

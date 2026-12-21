@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapRefinedZeroHypercoverComponents.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFRfZeHyCoQInputOf C),\n  (S.E.bind S.F).f ⟨S.i, S.j⟩ = CategoryTheory.CategoryStruct.comp ((S.F S.i).f S.j) (S.E.f S.i)",

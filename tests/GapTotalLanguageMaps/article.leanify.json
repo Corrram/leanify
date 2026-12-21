@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapTotalLanguageMaps.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBTotalLanguageMap),\n  Sigma.casesOn x fun L snd =>\n    Sigma.casesOn snd fun s snd =>\n      Subtype.casesOn snd fun f property =>\n        And.casesOn property fun h k =>\n          (FirstOrder.Language.PartialEquiv.toEquivOfEqTop h k).toEmbedding =\n            FirstOrder.Language.PartialEquiv.toEmbeddingOfEqTop h",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapTotalLanguageMaps.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBElementaryInclusion), Sigma.casesOn x fun L snd => Sigma.casesOn snd fun s p => Function.Injective ⇑p.subtype",

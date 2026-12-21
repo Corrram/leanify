@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapWhiskeredKanLiftValues.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallBicategory C] (S : JFWhKanLiftVQInputOf C),\n  (CategoryTheory.Bicategory.LanLift.CommuteWith.lanLiftCompIso S.f S.g S.h).hom =\n    CategoryTheory.StructuredArrow.Hom.right\n      (CategoryTheory.Bicategory.LanLift.CommuteWith.lanLiftCompIsoWhisker S.f S.g S.h).hom",

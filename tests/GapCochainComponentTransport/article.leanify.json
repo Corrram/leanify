@@ -97,7 +97,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapCochainComponentTransport.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] [inst_1 : CategoryTheory.Preadditive C] (x : CochainComponentAction C),\n  (let F := ↑x.1;\n    have x_1 := ⋯;\n    let U := F.mapHomologicalComplex (ComplexShape.up ℤ);\n    let K := x.2.fst;\n    let L := x.2.snd.fst;\n    let p := x.2.snd.snd.fst;\n    let m := x.2.snd.snd.snd.fst;\n    have f := x.2.snd.snd.snd.snd;\n    ⟨U.obj K, ⟨U.obj L, ⟨p, ⟨m, ((CochainComplex.HomComplex.Cochain.single f m).map F).v p (p + m) ⋯⟩⟩⟩⟩) =\n    let F := ↑x.1;\n    have x_1 := ⋯;\n    let U := F.mapHomologicalComplex (ComplexShape.up ℤ);\n    let K := x.2.fst;\n    let L := x.2.snd.fst;\n    let p := x.2.snd.snd.fst;\n    let m := x.2.snd.snd.snd.fst;\n    have f := x.2.snd.snd.snd.snd;\n    ⟨U.obj K, ⟨U.obj L, ⟨p, ⟨m, F.map f⟩⟩⟩⟩",
@@ -119,7 +119,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapCochainComponentTransport.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] [inst_1 : CategoryTheory.Preadditive C] (x : CochainComponentAction C),\n  (let F := ↑x.1;\n    have x_1 := ⋯;\n    let U := F.mapHomologicalComplex (ComplexShape.up ℤ);\n    let K := x.2.fst;\n    let L := x.2.snd.fst;\n    let p := x.2.snd.snd.fst;\n    let m := x.2.snd.snd.snd.fst;\n    have f := x.2.snd.snd.snd.snd;\n    ⟨U.obj K,\n      ⟨U.obj L,\n        ⟨p,\n          ⟨m,\n            (CochainComplex.HomComplex.Cochain.mk fun i j e =>\n                  F.map ((CochainComplex.HomComplex.Cochain.single f m).v i j e)).v\n              p (p + m) ⋯⟩⟩⟩⟩) =\n    let F := ↑x.1;\n    have x_1 := ⋯;\n    let U := F.mapHomologicalComplex (ComplexShape.up ℤ);\n    let K := x.2.fst;\n    let L := x.2.snd.fst;\n    let p := x.2.snd.snd.fst;\n    let m := x.2.snd.snd.snd.fst;\n    have f := x.2.snd.snd.snd.snd;\n    ⟨U.obj K, ⟨U.obj L, ⟨p, ⟨m, ((CochainComplex.HomComplex.Cochain.single f m).map F).v p (p + m) ⋯⟩⟩⟩⟩",

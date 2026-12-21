@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapRestrictedCostructuredSlices.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFRsCtSlQInputOf C),\n  ((CategoryTheory.MorphismProperty.CostructuredArrow.toOver S.P S.F S.X).obj S.A).hom = S.A.hom",

@@ -58,7 +58,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapInjectiveExtendedAugmentation.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] [inst_1 : CategoryTheory.Abelian C] (X : C) (S : JFHInjectiveResolutionOf C),\n  S.fst = X → QuasiIso S.snd.ι'",

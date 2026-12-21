@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1399.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (E : Type) [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E] (z : JBScalarDirectionOf E),\n  ContinuousLinearMap.toExposed z.f z.S = {x | x ∈ z.S ∧ ∀ y ∈ z.S, z.f y ≤ z.f x}",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1399.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (E : Type) [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E] (z : JBScalarDirectionOf E),\n  ContinuousLinearMap.toExposed z.f z.S ⊆ z.S",

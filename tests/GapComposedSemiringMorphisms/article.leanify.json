@@ -122,7 +122,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapComposedSemiringMorphisms.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (D : MagmaCatHomCompositeInput),\n  ⟨D, (MagmaCat.Hom.Simps.hom D.X D.Z (CategoryTheory.CategoryStruct.comp D.f D.g)) D.v⟩ =\n    ⟨D, (MagmaCat.Hom.Simps.hom D.Y D.Z D.g) ((MagmaCat.Hom.Simps.hom D.X D.Y D.f) D.v)⟩",
@@ -143,7 +143,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapComposedSemiringMorphisms.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (D : SemigrpHomCompositeInput),\n  ⟨D, (Semigrp.Hom.Simps.hom D.X D.Z (CategoryTheory.CategoryStruct.comp D.f D.g)) D.v⟩ =\n    ⟨D, (Semigrp.Hom.Simps.hom D.Y D.Z D.g) ((Semigrp.Hom.Simps.hom D.X D.Y D.f) D.v)⟩",
@@ -165,7 +165,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapComposedSemiringMorphisms.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (D : SemiRingCatHomCompositeInput),\n  ⟨D, (SemiRingCat.Hom.Simps.hom D.X D.Z (CategoryTheory.CategoryStruct.comp D.f D.g)) D.v⟩ =\n    ⟨D, (SemiRingCat.Hom.Simps.hom D.Y D.Z D.g) ((SemiRingCat.Hom.Simps.hom D.X D.Y D.f) D.v)⟩",
@@ -187,7 +187,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapComposedSemiringMorphisms.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (D : CommSemiRingCatHomCompositeInput),\n  ⟨D, (CommSemiRingCat.Hom.Simps.hom D.X D.Z (CategoryTheory.CategoryStruct.comp D.f D.g)) D.v⟩ =\n    ⟨D, (CommSemiRingCat.Hom.Simps.hom D.Y D.Z D.g) ((CommSemiRingCat.Hom.Simps.hom D.X D.Y D.f) D.v)⟩",

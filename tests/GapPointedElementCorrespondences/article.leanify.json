@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapPointedElementCorrespondences.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFPoElCrQInputOf C),\n  (CategoryTheory.Functor.Elements.fromStructuredArrow S.F).obj\n      ((CategoryTheory.Functor.Elements.toStructuredArrow S.F).obj S.X) =\n    S.X",

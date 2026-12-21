@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapPreimageCochainHomotopies.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBPreimageCochainHomotopy),\n  Sigma.casesOn x fun C snd =>\n    Sigma.casesOn snd fun c snd =>\n      Sigma.casesOn snd fun a snd =>\n        Sigma.casesOn snd fun K snd =>\n          Sigma.casesOn snd fun L snd =>\n            Sigma.casesOn snd fun f snd =>\n              Sigma.casesOn snd fun g snd =>\n                Sigma.casesOn snd fun F snd =>\n                  Sigma.casesOn snd fun fst snd =>\n                    PLift.casesOn (motive := fun x =>\n                      PLift F.Full ×\n                          PLift F.Faithful ×\n                            Homotopy ((F.mapHomologicalComplex (ComplexShape.up ℤ)).map f)\n                                ((F.mapHomologicalComplex (ComplexShape.up ℤ)).map g) ×\n                              ℤ →\n                        Prop)\n                      fst\n                      (fun q snd =>\n                        Prod.casesOn snd fun fst snd =>\n                          PLift.casesOn fst fun u =>\n                            Prod.casesOn snd fun fst snd =>\n                              PLift.casesOn fst fun v =>\n                                Prod.casesOn snd fun h n =>\n                                  have h := F.preimageHomotopy h;\n                                  f.f n = (dNext n) h.hom + (prevD n) h.hom + g.f n)\n                      snd",

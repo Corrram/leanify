@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapYonedaElementArrows.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFYnElArQInputOf C),\n  ((CategoryTheory.Functor.Elements.toCostructuredArrow S.F).map\n        (CategoryTheory.Functor.Elements.homMk S.f ⋯).op).left =\n    S.f.unop",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapYonedaElementArrows.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFYnElArQInputOf C),\n  ((CategoryTheory.Functor.Elements.costructuredArrowULiftYonedaEquivalence S.F).functor.map\n        (CategoryTheory.Functor.Elements.homMk S.f ⋯).op).left =\n    S.f.unop",

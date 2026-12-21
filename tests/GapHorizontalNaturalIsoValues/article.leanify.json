@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapHorizontalNaturalIsoValues.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFHorNaIsoVQInputOf C),\n  (CategoryTheory.NatIso.hcomp S.i S.j).hom = S.i.hom ◫ S.j.hom",

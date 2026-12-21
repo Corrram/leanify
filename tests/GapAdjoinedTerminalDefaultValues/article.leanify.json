@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapAdjoinedTerminalDefaultValues.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFAdTerminalDeVlQInputOf C)\n  (f g : S.X ⟶ CategoryTheory.instInhabitedWithTerminal.default), f = g",

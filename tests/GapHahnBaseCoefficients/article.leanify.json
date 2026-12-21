@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapHahnBaseCoefficients.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (X : Type) [inst : AddCommGroup X] [inst_1 : LinearOrder X] [inst_2 : IsOrderedAddMonoid X]\n  (x : HahnBaseCoordinate X),\n  (let d := x.fst;\n    ⟨d, (ofLex (d.seed.baseEmbedding.toFun x.snd.1)).coeff x.snd.2⟩) =\n    let d := x.fst;\n    ⟨d, (d.seed.hahnCoeff x.snd.1) x.snd.2⟩",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapHahnBaseCoefficients.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (X : Type) [inst : AddCommGroup X] [inst_1 : LinearOrder X] [inst_2 : IsOrderedAddMonoid X]\n  (x : HahnBaseCoordinate X),\n  (let d := x.fst;\n    ⟨d, (d.seed.coeff' x.snd.2) (((DirectSum.decompose d.seed.stratum') x.snd.1) x.snd.2)⟩) =\n    let d := x.fst;\n    ⟨d, (d.seed.hahnCoeff x.snd.1) x.snd.2⟩",

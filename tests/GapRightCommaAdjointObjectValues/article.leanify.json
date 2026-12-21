@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapRightCommaAdjointObjectValues.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFRiCoAdObVQInputOf C),\n  (CategoryTheory.rightAdjointOfCostructuredArrowTerminals S.F).obj S.X =\n    (⊤_ CategoryTheory.CostructuredArrow S.F S.X).left",

@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapRightLocalizedIsoExtensionValues.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFRiLoIsExVlQInputOf C),\n  CategoryTheory.Functor.isPointwiseRightKanExtensionOfIsoOfIsLocalization S.W S.i =\n    CategoryTheory.Functor.RightExtension.isPointwiseRightKanExtensionOfIsIsoOfIsLocalization S.W\n      (CategoryTheory.Functor.RightExtension.mk S.G S.i.inv)",

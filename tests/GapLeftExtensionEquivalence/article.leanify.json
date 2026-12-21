@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapLeftExtensionEquivalence.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFLfEtIsQInputOf C),\n  (CategoryTheory.StructuredArrow.right\n          ((CategoryTheory.Functor.leftExtensionEquivalenceOfIso₁ S.e S.F).functor.obj S.T)).obj\n      S.X =\n    (CategoryTheory.StructuredArrow.right S.T).obj S.X",

@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapSectionCorrespondenceValues.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFSeCoOvVlQInputOf C),\n  have i := (CategoryTheory.Over.coreHomEquivToOverSections S.I).homEquiv S.A S.X;\n  ∀ (x : (CategoryTheory.toOver S.I).obj S.A ⟶ S.X), i.symm (i x) = x",

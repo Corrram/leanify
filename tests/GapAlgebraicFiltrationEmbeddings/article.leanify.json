@@ -58,7 +58,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapAlgebraicFiltrationEmbeddings.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (F : Type) [inst : Field F] (E : Type) [inst_1 : Field E] [inst_2 : Algebra F E] (D : FiltrationEmbeddingChain F E),\n  ⟨D, Field.Emb.Cardinal.embFunctor F E ⋯ D.f⟩ =\n    ⟨D, Field.Emb.Cardinal.embFunctor F E ⋯ (Field.Emb.Cardinal.embFunctor F E ⋯ D.f)⟩",

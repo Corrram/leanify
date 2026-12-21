@@ -44,7 +44,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapCauchyFormulaChanges.Proofs",
    "meaningful": "True",
    "lean": "∀ (D : CauchyFormulaInput), ⟨D, D.f⟩ = ⟨D, D.f.ofEq D.g ⋯⟩",
    "justification": "GapCauchyFormulaChanges.Proofs.proof0",

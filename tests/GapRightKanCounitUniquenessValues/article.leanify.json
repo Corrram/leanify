@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapRightKanCounitUniquenessValues.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFRiKaCuUnVlQInputOf C),\n  have i := S.L.isPointwiseRightKanExtensionRanCounit S.F;\n  ∀\n    (j :\n      (CategoryTheory.Functor.RightExtension.mk (S.L.ran.obj S.F)\n          (S.L.ranCounit.app S.F)).IsPointwiseRightKanExtension),\n    i = j",

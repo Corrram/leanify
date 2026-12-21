@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapLocalizationExtensionComponents.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFLoExCmQInputOf C),\n  (CategoryTheory.Localization.Construction.natTransExtension S.t).app S.X =\n    CategoryTheory.Localization.Construction.NatTransExtension.app S.t S.X",

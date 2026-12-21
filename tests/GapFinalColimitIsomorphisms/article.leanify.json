@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapFinalColimitIsomorphisms.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBFinalColimitCoyoneda),\n  Sigma.casesOn x fun C snd =>\n    Sigma.casesOn snd fun c snd =>\n      Sigma.casesOn snd fun F snd =>\n        Prod.casesOn snd fun fst X =>\n          PLift.casesOn fst fun h =>\n            have e := CategoryTheory.Functor.Final.colimitCompCoyonedaIso F X;\n            CategoryTheory.CategoryStruct.comp e.hom e.inv =\n              CategoryTheory.CategoryStruct.id\n                (CategoryTheory.Limits.colimit (F.comp (CategoryTheory.coyoneda.obj (Opposite.op X))))",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapFinalColimitIsomorphisms.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBFinalFiberwiseColimit),\n  Sigma.casesOn x fun C snd =>\n    Sigma.casesOn snd fun c snd =>\n      Sigma.casesOn snd fun F snd =>\n        Sigma.casesOn snd fun G snd =>\n          Sigma.casesOn snd fun a snd =>\n            Prod.casesOn snd fun fst H =>\n              PLift.casesOn fst fun h =>\n                have e := CategoryTheory.Grothendieck.fiberwiseColimitMapCompEquivalence a H;\n                CategoryTheory.CategoryStruct.comp e.hom e.inv =\n                  CategoryTheory.CategoryStruct.id\n                    (CategoryTheory.Limits.fiberwiseColimit ((CategoryTheory.Grothendieck.map a).comp H))",

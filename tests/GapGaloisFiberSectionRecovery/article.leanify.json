@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapGaloisFiberSectionRecovery.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFGaFiSeRQInputOf C),\n  have e := CategoryTheory.PreGaloisCategory.endEquivSectionsFibers S.F;\n  e.symm (e S.f) = S.f",

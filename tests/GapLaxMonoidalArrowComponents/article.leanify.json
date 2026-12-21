@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapLaxMonoidalArrowComponents.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFLxMonoidalArCpQInputOf C),\n  (CategoryTheory.LaxMonoidalFunctor.homMk S.t).hom.app S.X = S.t.app S.X",

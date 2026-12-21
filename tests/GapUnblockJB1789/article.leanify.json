@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1789.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (z : JBBundleAtlasChoiceOf),\n  have x := z.tb;\n  have x := z.tf;\n  have x := z.total;\n  have x := z.fiber;\n  have x := z.fb;\n  FiberBundle.trivializationAt' z.x ∈ FiberBundle.trivializationAtlas'",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1789.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (z : JBBundleAtlasChoiceOf),\n  let x := z.tb;\n  let x_1 := z.tf;\n  let x_2 := z.total;\n  let x_3 := z.fiber;\n  have x_4 := z.fb;\n  FiberBundle.trivializationAtlas' = trivializationAtlas z.F z.E",

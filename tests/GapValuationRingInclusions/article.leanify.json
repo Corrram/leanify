@@ -97,7 +97,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapValuationRingInclusions.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBValuationCoarsening),\n  Sigma.casesOn x fun K snd =>\n    Sigma.casesOn snd fun k snd =>\n      Sigma.casesOn snd fun R snd =>\n        Sigma.casesOn snd fun S snd => Prod.casesOn snd fun h x => (R.mapOfLE S ⋯) (R.valuation x) = S.valuation x",
@@ -119,7 +119,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapValuationRingInclusions.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBValuationInclusion),\n  Sigma.casesOn x fun K snd =>\n    Sigma.casesOn snd fun k snd =>\n      Sigma.casesOn snd fun R snd =>\n        Sigma.casesOn snd fun S snd => Prod.casesOn snd fun h x => S.subtype ((R.inclusion S ⋯) x) = R.subtype x",
@@ -141,7 +141,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapValuationRingInclusions.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBValuationPrime),\n  Sigma.casesOn x fun K snd =>\n    Sigma.casesOn snd fun k snd =>\n      Sigma.casesOn snd fun R snd => Sigma.casesOn snd fun S h => R.ofPrime (R.idealOfLE S ⋯) = S",

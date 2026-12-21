@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapPresieveFamilyRestrictionValues.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFPrFaRsVQInputOf C), ⋯.familyOfElements (S.f S.i) ⋯ = S.x S.i",

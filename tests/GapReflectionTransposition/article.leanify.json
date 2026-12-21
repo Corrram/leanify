@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapReflectionTransposition.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (A : JFRflTrQReflectiveInputOf C),\n  have e := CategoryTheory.Reflective.adj.homEquiv A.X A.Y;\n  e.symm (e A.f) = A.f",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapReflectionTransposition.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (A : JFRflTrQCoreflectiveInputOf C),\n  have e := CategoryTheory.Coreflective.adj.homEquiv A.X A.Y;\n  e (e.symm A.f) = A.f",

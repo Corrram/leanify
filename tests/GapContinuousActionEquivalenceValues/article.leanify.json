@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapContinuousActionEquivalenceValues.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFCtAcEqVQInputOf C),\n  ((CategoryTheory.Equivalence.mapContAction S.G S.E ⋯ ⋯).functor.obj S.X).obj.ρ S.x = S.E.functor.map (S.X.obj.ρ S.x)",

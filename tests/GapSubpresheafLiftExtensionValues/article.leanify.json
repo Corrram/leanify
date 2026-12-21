@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapSubpresheafLiftExtensionValues.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFSuPrLiExVaQInputOf C),\n  CategoryTheory.CategoryStruct.comp (CategoryTheory.Subfunctor.homOfLe ⋯) (S.G.sheafifyLift S.f ⋯) = S.f",

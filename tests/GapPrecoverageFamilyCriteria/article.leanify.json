@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapPrecoverageFamilyCriteria.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFPrCvFaCrVQInputOf C),\n  S.K.preZeroHypercoverFamily.property S.E ↔ S.E.presieve₀ ∈ S.K.coverings S.X",

@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapDerivedCounitComponents.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFDeCounitCpQInputOf C),\n  CategoryTheory.CategoryStruct.comp (S.P.map (S.b.app S.X)) ((S.t.derivedε S.W S.a S.b).app (S.R.obj S.X)) =\n    CategoryTheory.CategoryStruct.comp (S.a.app (S.F.obj S.X)) (S.R.map (S.t.counit.app S.X))",

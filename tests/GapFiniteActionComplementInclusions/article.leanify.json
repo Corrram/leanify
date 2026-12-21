@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapFiniteActionComplementInclusions.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) (S : JFFiAcCmInQInputOf C),\n  (CategoryTheory.FintypeCat.Action.imageComplementIncl C S.f).hom =\n    CategoryTheory.FintypeCat.imageComplementIncl S.f.hom",

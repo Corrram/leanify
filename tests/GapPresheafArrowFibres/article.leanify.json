@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapPresheafArrowFibres.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFPrArFiQInputOf C),\n  CategoryTheory.OverPresheafAux.MakesOverArrow S.p S.t S.u ↔\n    (CategoryTheory.ConcreteCategory.hom (S.p.app (Opposite.op S.X))) S.u = CategoryTheory.yonedaEquiv S.t",

@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1297.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (E : Type) [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E] (z : JBTensorLimitOf E),\n  let x := z.ag;\n  let x_1 := z.mo;\n  (TensorProduct.directLimitRight z.f E) (z.y ⊗ₜ[ℝ] (Module.DirectLimit.of ℝ ℕ z.G z.f z.i) z.x) =\n    (Module.DirectLimit.of ℝ ℕ (fun x_2 => TensorProduct ℝ E (z.G x_2)) (fun i j h => LinearMap.lTensor E (z.f i j h))\n        z.i)\n      (z.y ⊗ₜ[ℝ] z.x)",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1297.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (E : Type) [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E] (z : JBTensorLimitOf E),\n  let x := z.ag;\n  let x_1 := z.mo;\n  (TensorProduct.directLimitRight z.f E).symm\n      ((TensorProduct.directLimitRight z.f E) (z.y ⊗ₜ[ℝ] (Module.DirectLimit.of ℝ ℕ z.G z.f z.i) z.x)) =\n    z.y ⊗ₜ[ℝ] (Module.DirectLimit.of ℝ ℕ z.G z.f z.i) z.x",

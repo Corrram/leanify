@@ -97,7 +97,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapRepresentedRegularMaps.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBRepRegularHom),\n  Sigma.casesOn x fun R snd =>\n    Sigma.casesOn snd fun r snd =>\n      Sigma.casesOn snd fun G snd =>\n        Sigma.casesOn snd fun g snd =>\n          Sigma.casesOn snd fun A x =>\n            have e := A.leftRegularHomEquiv;\n            e (e.symm x) = x",
@@ -119,7 +119,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapRepresentedRegularMaps.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBRepRegularValue),\n  Sigma.casesOn x fun R snd =>\n    Sigma.casesOn snd fun r snd =>\n      Sigma.casesOn snd fun G snd =>\n        Sigma.casesOn snd fun g snd =>\n          Sigma.casesOn snd fun A snd =>\n            Prod.casesOn snd fun x snd =>\n              Prod.casesOn snd fun z c => (Rep.Hom.hom (A.leftRegularHom x)) (MonoidAlgebra.single z c) = c • (A.ρ z) x",
@@ -141,7 +141,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapRepresentedRegularMaps.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBRepFreeValue),\n  Sigma.casesOn x fun R snd =>\n    Sigma.casesOn snd fun r snd =>\n      Sigma.casesOn snd fun G snd =>\n        Sigma.casesOn snd fun g snd =>\n          Sigma.casesOn snd fun A snd =>\n            Sigma.casesOn snd fun I snd =>\n              Prod.casesOn snd fun f snd =>\n                Prod.casesOn snd fun i snd =>\n                  Prod.casesOn snd fun z c =>\n                    ((Rep.Hom.hom (Rep.freeLift R G A f)) fun₀ | i => MonoidAlgebra.single z c) = c • (A.ρ z) (f i)",

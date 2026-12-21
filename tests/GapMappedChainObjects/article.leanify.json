@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapMappedChainObjects.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFMpChObQInputOf C),\n  ((S.F.mapComposableArrows S.n).obj S.X).obj S.i = S.F.obj (S.X.obj S.i)",

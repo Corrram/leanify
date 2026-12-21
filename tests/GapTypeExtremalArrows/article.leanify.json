@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapTypeExtremalArrows.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBTypeTerminalMaps),\n  Sigma.casesOn x fun X f =>\n    CategoryTheory.Limits.Types.terminalLimitCone.isLimit.lift (CategoryTheory.Limits.asEmptyCone X) = f",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapTypeExtremalArrows.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBTypeInitialMaps),\n  Sigma.casesOn x fun X f =>\n    CategoryTheory.Limits.Types.initialColimitCocone.isColimit.desc (CategoryTheory.Limits.asEmptyCocone X) = f",

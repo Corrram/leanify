@@ -97,7 +97,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapArithmeticSpecialValues.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBArithmeticZeta), Sigma.casesOn x fun n snd => PLift.casesOn snd fun h => ArithmeticFunction.zeta n = 1",
@@ -119,7 +119,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapArithmeticSpecialValues.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBArithmeticLog), Sigma.casesOn x fun n snd => PLift.casesOn snd fun h => ArithmeticFunction.log n = Real.log ↑n",
@@ -141,7 +141,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapArithmeticSpecialValues.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBArithmeticZetaUnit), Sigma.casesOn x fun n snd => PLift.casesOn snd fun h => ↑ArithmeticFunction.zetaUnit n = 1",

@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapIteratedCostructuredEquivalences.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFItCoEqQInputOf C),\n  (CategoryTheory.CostructuredArrow.ofCostructuredArrowProjEquivalence.inverse S.F S.Y S.X).obj\n      ((CategoryTheory.CostructuredArrow.ofCostructuredArrowProjEquivalence.functor S.F S.Y S.X).obj S.A) =\n    S.A",

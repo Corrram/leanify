@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapCongruentSheafPushforwards.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (X : Type) [inst : SmallCategory X] (D : PushforwardEquality X),\n  ⟨D,\n      (CategoryTheory.ConcreteCategory.hom\n          (((SheafOfModules.pushforwardCongr ⋯).hom.app D.M).val.app (Opposite.op D.U)))\n        D.v⟩ =\n    ⟨D, D.v⟩",

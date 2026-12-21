@@ -97,7 +97,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1236.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (E : Type) [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E] (z : JBHolderSeriesOf E),\n  ((lp.dualPairing 2 2 z.B ⋯) z.x) z.y = ∑' (j : z.I), ((z.B j) (↑z.x j)) (↑z.y j)",
@@ -119,7 +119,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1236.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (E : Type) [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E] (z : JBHolderSeriesOf E),\n  ‖lp.dualPairing 2 2 z.B ⋯‖ ≤ ↑z.K",
@@ -141,7 +141,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1236.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (E : Type) [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E] (z : JBHolderSeriesOf E),\n  ‖lp.mapCLM 2 z.T ⋯ ⋯‖ ≤ ↑z.K",

@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapModelCarrierChanges.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBSubtheoryCarrier),\n  Sigma.casesOn x fun L snd =>\n    Sigma.casesOn snd fun T snd =>\n      Prod.casesOn snd fun M snd =>\n        Subtype.casesOn snd fun U h => M.subtheoryModel h = ⋯.bundled ∧ ↑(M.subtheoryModel h) = ↑M",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapModelCarrierChanges.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBSmallModelCarrier), Sigma.casesOn x fun L snd => Sigma.casesOn snd fun T M => Nonempty (↑M.shrink ≃ ↑M.ulift)",

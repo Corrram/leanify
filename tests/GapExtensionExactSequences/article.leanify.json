@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapExtensionExactSequences.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBExtensionExact0),\n  Sigma.casesOn x fun C snd =>\n    Sigma.casesOn snd fun c snd =>\n      Sigma.casesOn snd fun a snd =>\n        Sigma.casesOn snd fun fst snd =>\n          PLift.casesOn fst fun h =>\n            Sigma.casesOn snd fun S snd =>\n              Prod.casesOn snd fun fst snd =>\n                PLift.casesOn fst fun s =>\n                  Prod.casesOn snd fun X n => (CategoryTheory.Abelian.Ext.covariantSequence X s n (n + 1) ⋯).Exact",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapExtensionExactSequences.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBExtensionExact1),\n  Sigma.casesOn x fun C snd =>\n    Sigma.casesOn snd fun c snd =>\n      Sigma.casesOn snd fun a snd =>\n        Sigma.casesOn snd fun fst snd =>\n          PLift.casesOn fst fun h =>\n            Sigma.casesOn snd fun S snd =>\n              Prod.casesOn snd fun fst snd =>\n                PLift.casesOn fst fun s =>\n                  Prod.casesOn snd fun X n => (CategoryTheory.Abelian.Ext.contravariantSequence s X n (1 + n) ⋯).Exact",

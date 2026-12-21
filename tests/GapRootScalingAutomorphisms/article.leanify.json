@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapRootScalingAutomorphisms.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBRootScaling0),\n  Sigma.casesOn x fun K snd =>\n    Sigma.casesOn snd fun k snd =>\n      Sigma.casesOn snd fun n snd =>\n        Prod.casesOn snd fun a snd =>\n          Prod.casesOn snd fun u v =>\n            (autAdjoinRootXPowSubCHom n a) (u * v) = (autAdjoinRootXPowSubCHom n a) u * (autAdjoinRootXPowSubCHom n a) v",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapRootScalingAutomorphisms.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBRootScaling1),\n  Sigma.casesOn x fun K snd =>\n    Sigma.casesOn snd fun k snd =>\n      Sigma.casesOn snd fun n snd =>\n        Prod.casesOn snd fun a snd =>\n          Prod.casesOn snd fun u v =>\n            (autAdjoinRootXPowSubC n a) (u * v) = (autAdjoinRootXPowSubC n a) u * (autAdjoinRootXPowSubC n a) v",

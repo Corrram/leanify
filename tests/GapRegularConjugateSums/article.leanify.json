@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapRegularConjugateSums.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBRegularConjugate0),\n  Sigma.casesOn x fun R snd =>\n    Sigma.casesOn snd fun r snd =>\n      Sigma.casesOn snd fun fst snd =>\n        PLift.casesOn fst fun c =>\n          Sigma.casesOn snd fun G snd =>\n            Sigma.casesOn snd fun g snd =>\n              Sigma.casesOn snd fun t snd =>\n                Prod.casesOn snd fun f x => (LinearMap.sumOfConjugatesEquivariant G f) x = ∑ z, (f.conjugate z) x",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapRegularConjugateSums.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBRegularConjugate1),\n  Sigma.casesOn x fun R snd =>\n    Sigma.casesOn snd fun r snd =>\n      Sigma.casesOn snd fun fst snd =>\n        PLift.casesOn fst fun c =>\n          Sigma.casesOn snd fun G snd =>\n            Sigma.casesOn snd fun g snd =>\n              Sigma.casesOn snd fun t snd =>\n                Prod.casesOn snd fun f x =>\n                  (LinearMap.equivariantProjection G f) x = Ring.inverse ↑(Nat.card G) • ∑ z, (f.conjugate z) x",

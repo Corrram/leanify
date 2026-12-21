@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapFreeSheafGeneratorSections.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (X : Type) [inst : SmallCategory X] (D : MarkedSheafBasis X),\n  ⟨D, (SheafOfModules.free.generatingSections D.I).s D.i⟩ = ⟨D, SheafOfModules.freeSection D.i⟩",

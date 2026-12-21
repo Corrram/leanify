@@ -96,7 +96,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB916.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (z : JBLocalSectionOf),\n  z.w\n      ((CategoryTheory.ConcreteCategory.hom\n          (TopCat.stalkToFiber\n            ((z.X.continuousLocal ↑z.Y).and (TopCat.isSection ⇑(CategoryTheory.ConcreteCategory.hom z.p))) z.x))\n        ((CategoryTheory.ConcreteCategory.hom\n            ((TopCat.subsheafToTypes\n                    ((z.X.continuousLocal ↑z.Y).and\n                      (TopCat.isSection ⇑(CategoryTheory.ConcreteCategory.hom z.p)))).presheaf.germ\n              z.U z.x ⋯))\n          z.s)) =\n    z.w (↑z.s ⟨z.x, ⋯⟩)",
@@ -118,7 +118,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB916.Proofs",
    "meaningful": "True",
    "lean": "∀ (z : JBLocalSectionOf), Continuous ↑z.s",
    "justification": "GapUnblockJB916.Proofs.proof1",
@@ -139,7 +139,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB916.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (z : JBLocalSectionOf), (CategoryTheory.ConcreteCategory.hom z.p) (↑z.s ⟨z.x, ⋯⟩) = z.x",

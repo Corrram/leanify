@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapSchemeCoverTests.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBZariskiSource),\n  Sigma.casesOn x fun X snd =>\n    Sigma.casesOn snd fun Y snd =>\n      Prod.casesOn snd fun P snd =>\n        Prod.casesOn snd fun f U =>\n          AlgebraicGeometry.IsZariskiLocalAtSource P →\n            (P f ↔ ∀ (i : U.I₀), P (CategoryTheory.CategoryStruct.comp (U.f i) f))",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapSchemeCoverTests.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBZariskiTarget),\n  Sigma.casesOn x fun X snd =>\n    Sigma.casesOn snd fun Y snd =>\n      Prod.casesOn snd fun P snd =>\n        Prod.casesOn snd fun f U =>\n          AlgebraicGeometry.IsZariskiLocalAtTarget P →\n            (P f ↔ ∀ (i : U.toPreZeroHypercover.1), P (AlgebraicGeometry.Scheme.Cover.pullbackHom U f i))",

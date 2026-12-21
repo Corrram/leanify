@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnderlyingEquivalenceTransformations.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFUnEqTrQInputOf C),\n  (CategoryTheory.Equivalence.functorFunctor C S.D).map S.g = CategoryTheory.Equivalence.asNatTrans S.g",

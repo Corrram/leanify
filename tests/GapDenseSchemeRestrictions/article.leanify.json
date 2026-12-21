@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapDenseSchemeRestrictions.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBSchemeDenseSource),\n  Sigma.casesOn x fun X snd =>\n    Sigma.casesOn snd fun Y snd =>\n      Sigma.casesOn snd fun S snd =>\n        Sigma.casesOn snd fun f snd =>\n          Prod.casesOn snd fun a snd =>\n            Prod.casesOn snd fun b snd =>\n              Subtype.casesOn snd fun U property =>\n                And.casesOn property fun h k =>\n                  AlgebraicGeometry.Scheme.PartialIso.IsOver a b f →\n                    AlgebraicGeometry.Scheme.PartialIso.IsOver a b (f.restrictSource U h k)",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapDenseSchemeRestrictions.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBSchemeDenseTarget),\n  Sigma.casesOn x fun X snd =>\n    Sigma.casesOn snd fun Y snd =>\n      Sigma.casesOn snd fun S snd =>\n        Sigma.casesOn snd fun f snd =>\n          Prod.casesOn snd fun a snd =>\n            Prod.casesOn snd fun b snd =>\n              Subtype.casesOn snd fun U property =>\n                And.casesOn property fun h k =>\n                  AlgebraicGeometry.Scheme.PartialIso.IsOver a b f →\n                    AlgebraicGeometry.Scheme.PartialIso.IsOver a b (f.restrictTarget U h k)",

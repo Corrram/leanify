@@ -123,7 +123,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapSemigroupIsoConversions.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBCarrierConversionSemigrp),\n  Sigma.casesOn x fun X snd =>\n    Sigma.casesOn snd fun Y snd =>\n      Prod.casesOn snd fun e x =>\n        have e := e.semigrpIsoToMulEquiv;\n        e.symm (e x) = x",
@@ -145,7 +145,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapSemigroupIsoConversions.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBCarrierConversionAddSemigrp),\n  Sigma.casesOn x fun X snd =>\n    Sigma.casesOn snd fun Y snd =>\n      Prod.casesOn snd fun e x =>\n        have e := e.addSemigrpIsoToAddEquiv;\n        e.symm (e x) = x",
@@ -167,7 +167,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapSemigroupIsoConversions.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBCarrierConversionMagmaCat),\n  Sigma.casesOn x fun X snd =>\n    Sigma.casesOn snd fun Y snd =>\n      Prod.casesOn snd fun e x =>\n        have e := e.magmaCatIsoToMulEquiv;\n        e.symm (e x) = x",
@@ -189,7 +189,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapSemigroupIsoConversions.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBCarrierConversionAddMagmaCat),\n  Sigma.casesOn x fun X snd =>\n    Sigma.casesOn snd fun Y snd =>\n      Prod.casesOn snd fun e x =>\n        have e := e.addMagmaCatIsoToAddEquiv;\n        e.symm (e x) = x",

@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1479.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (E : Type) [inst : TopologicalSpace E] (z : JBNeighborhoodGluingOf E),\n  Continuous ⇑(ContinuousMap.liftCover' z.A z.f ⋯ ⋯)",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1479.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (E : Type) [inst : TopologicalSpace E] (z : JBNeighborhoodGluingOf E) (s : Set E) (hs : s ∈ z.A),\n  ContinuousMap.restrict s (ContinuousMap.liftCover' z.A z.f ⋯ ⋯) = z.f s hs",

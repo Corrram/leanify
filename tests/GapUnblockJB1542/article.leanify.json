@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1542.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (E : Type) [inst : TopologicalSpace E] (z : JBCompactPresentationsOf E),\n  (have x := ⋯;\n    have x_1 := ⋯;\n    (CategoryTheory.ConcreteCategory.hom (↧E).projectivePresentation.f) z.u) =\n    have x := ⋯;\n    have x_1 := ⋯;\n    have x_2 := ⋯;\n    (CategoryTheory.ConcreteCategory.hom (↧E).projectivePresentation.f) z.u",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1542.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (E : Type) [inst : TopologicalSpace E] (z : JBCompactPresentationsOf E),\n  have x := ⋯;\n  have x_1 := ⋯;\n  (CategoryTheory.ConcreteCategory.hom (↧E).projectivePresentation.f) (pure z.x) = z.x",

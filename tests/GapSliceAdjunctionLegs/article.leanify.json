@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapSliceAdjunctionLegs.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFSlAdLgQOverInputOf C),\n  CategoryTheory.Over.Hom.left ((CategoryTheory.Over.postAdjunctionRight S.a).counit.app S.X) = S.a.counit.app S.X.left",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapSliceAdjunctionLegs.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFSlAdLgQUnderInputOf C),\n  CategoryTheory.Under.Hom.right ((CategoryTheory.Under.postAdjunctionLeft S.a).unit.app S.X) = S.a.unit.app S.X.right",

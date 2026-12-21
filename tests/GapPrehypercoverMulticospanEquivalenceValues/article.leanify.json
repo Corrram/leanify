@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapPrehypercoverMulticospanEquivalenceValues.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFPreHyMuEqVQInputOf C),\n  (CategoryTheory.PreOneHypercover.equivalenceMulticospanOfIso S.i).functor =\n    CategoryTheory.PreOneHypercover.Hom.mapMulticospan S.i.hom",

@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapFreeTopologicalAdjunction.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (R : Type) [inst : TopologicalSpace R] [inst_1 : Ring R] [IsTopologicalRing R] (D : PointedFreeTopology R),\n  ⟨D, (CategoryTheory.ConcreteCategory.hom ((TopModuleCat.freeAdj R).unit.app D.fst)) D.snd⟩ = ⟨D, fun₀ | D.snd => 1⟩",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapFreeTopologicalAdjunction.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (R : Type) [inst : TopologicalSpace R] [inst_1 : Ring R] [IsTopologicalRing R] (D : TopologicalModuleEnd R),\n  ⟨↧↑D.fst.toModuleCat, ⟨↧↑D.fst.toModuleCat, TopModuleCat.ofHom ((TopModuleCat.endRingEquiv D.fst) D.snd)⟩⟩ =\n    ⟨D.fst, ⟨D.fst, D.snd⟩⟩",

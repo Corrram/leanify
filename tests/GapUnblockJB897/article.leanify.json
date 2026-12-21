@@ -123,7 +123,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB897.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (K : Type) [inst : Field K] (z : JBTransvectionFrameOf K),\n  ↑(Matrix.GeneralLinearGroup.mk' z.A (z.A.invertibleEquivDetInvertible z.h)) = z.A",
@@ -145,7 +145,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB897.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (K : Type) [inst : Field K] (z : JBTransvectionFrameOf K),\n  ↑(Matrix.GeneralLinearGroup.toLin (Matrix.GeneralLinearGroup.mk' z.A (z.A.invertibleEquivDetInvertible z.h))) =\n    Matrix.toLin' z.A",
@@ -167,7 +167,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB897.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (K : Type) [inst : Field K] (z : JBTransvectionFrameOf K), ↑(z.A.toLinearEquiv' z.h) = Matrix.toLin' z.A",
@@ -189,7 +189,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB897.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (K : Type) [inst : Field K] (z : JBTransvectionFrameOf K),\n  (Matrix.GeneralLinearGroup.toLin' z.b).symm\n      ((Matrix.GeneralLinearGroup.toLin' z.b)\n        (Matrix.GeneralLinearGroup.mk' z.A (z.A.invertibleEquivDetInvertible z.h))) =\n    Matrix.GeneralLinearGroup.mk' z.A (z.A.invertibleEquivDetInvertible z.h)",

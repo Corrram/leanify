@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapEnvelopingRelationPairs.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBEnvelopingRelation),\n  Sigma.casesOn x fun R snd =>\n    Sigma.casesOn snd fun r snd =>\n      Sigma.casesOn snd fun L snd =>\n        Sigma.casesOn snd fun l snd =>\n          Sigma.casesOn snd fun a snd =>\n            Prod.casesOn snd fun x y =>\n              have i := TensorAlgebra.ι R;\n              UniversalEnvelopingAlgebra.Rel R L (i ⁅x, y⁆ + i y * i x) (i x * i y)",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapEnvelopingRelationPairs.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBLieAdjointWeight),\n  Sigma.casesOn x fun R snd =>\n    Sigma.casesOn snd fun r snd =>\n      Sigma.casesOn snd fun L snd =>\n        Sigma.casesOn snd fun l snd =>\n          Sigma.casesOn snd fun a snd =>\n            Sigma.casesOn snd fun fst x =>\n              PLift.casesOn (motive := fun x => LieModule.Weight R L L → Prop) fst\n                (fun i x =>\n                  have e := LieModule.Weight.equivSetOfPred R L L;\n                  e.symm (e x) = x)\n                x",

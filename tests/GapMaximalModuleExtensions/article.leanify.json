@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapMaximalModuleExtensions.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (R : Type) [inst : Ring R] (D : MaximalExtensionPoint R),\n  (let y := D.snd.snd.snd;\n    let i := ↑y.1;\n    let e := Module.Baer.extensionOfMax i y.2.1;\n    ⟨D, ↑e.toLinearPMap ⟨i y.2.2, ⋯⟩⟩) =\n    ⟨D, D.snd.snd.snd.2.1 D.snd.snd.snd.2.2⟩",

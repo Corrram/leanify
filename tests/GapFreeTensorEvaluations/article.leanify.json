@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapFreeTensorEvaluations.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBFreeTensorEvaluation),\n  Sigma.casesOn x fun C snd =>\n    Sigma.casesOn snd fun c snd =>\n      Sigma.casesOn snd fun m snd =>\n        Sigma.casesOn snd fun I snd =>\n          Sigma.casesOn snd fun X snd =>\n            Sigma.casesOn snd fun Y snd =>\n              Prod.casesOn snd fun g f =>\n                CategoryTheory.CategoryStruct.comp (CategoryTheory.FreeMonoidalCategory.projectMapAux g f)\n                    (CategoryTheory.FreeMonoidalCategory.projectMapAux g\n                      (CategoryTheory.FreeMonoidalCategory.inverseAux f)) =\n                  CategoryTheory.CategoryStruct.id (CategoryTheory.FreeMonoidalCategory.projectObj g X)",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapFreeTensorEvaluations.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBFreeTensorProjectedMap),\n  Sigma.casesOn x fun C snd =>\n    Sigma.casesOn snd fun c snd =>\n      Sigma.casesOn snd fun m snd =>\n        Sigma.casesOn snd fun I snd =>\n          Sigma.casesOn snd fun X snd =>\n            Sigma.casesOn snd fun Y snd =>\n              Prod.casesOn snd fun g f =>\n                CategoryTheory.CategoryStruct.comp (CategoryTheory.FreeMonoidalCategory.projectMap g X Y f)\n                    (CategoryTheory.FreeMonoidalCategory.projectMap g Y X (CategoryTheory.Groupoid.inv f)) =\n                  CategoryTheory.CategoryStruct.id (CategoryTheory.FreeMonoidalCategory.projectObj g X)",

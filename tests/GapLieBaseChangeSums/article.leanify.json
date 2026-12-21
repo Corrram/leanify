@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapLieBaseChangeSums.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBLieDerivationBaseSum0),\n  Sigma.casesOn x fun R snd =>\n    Sigma.casesOn snd fun r snd =>\n      Sigma.casesOn snd fun L snd =>\n        Sigma.casesOn snd fun l snd =>\n          Sigma.casesOn snd fun a snd =>\n            Sigma.casesOn snd fun A snd =>\n              Sigma.casesOn snd fun b snd =>\n                Sigma.casesOn snd fun c snd =>\n                  Prod.casesOn snd fun x y =>\n                    have f := Lie.Derivation.ofDerivation L;\n                    f (x + y) = f x + f y",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapLieBaseChangeSums.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBLieDerivationBaseSum1),\n  Sigma.casesOn x fun R snd =>\n    Sigma.casesOn snd fun r snd =>\n      Sigma.casesOn snd fun L snd =>\n        Sigma.casesOn snd fun l snd =>\n          Sigma.casesOn snd fun a snd =>\n            Sigma.casesOn snd fun A snd =>\n              Sigma.casesOn snd fun b snd =>\n                Sigma.casesOn snd fun c snd =>\n                  Prod.casesOn snd fun x y =>\n                    have f := Lie.Derivation.ofLieDerivation A;\n                    f (x + y) = f x + f y",

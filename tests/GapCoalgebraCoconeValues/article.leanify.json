@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapCoalgebraCoconeValues.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFCoAlCoLeQInputOf C),\n  (CategoryTheory.Comonad.ForgetCreatesColimits'.newCocone S.D S.E).ι.app S.X =\n    CategoryTheory.CategoryStruct.comp (S.D.obj S.X).a (S.T.map (S.E.ι.app S.X))",

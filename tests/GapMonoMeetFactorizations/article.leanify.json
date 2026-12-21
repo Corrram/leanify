@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapMonoMeetFactorizations.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFMnMtFaQInputOf C),\n  CategoryTheory.CategoryStruct.comp (CategoryTheory.Over.Hom.left (S.f.infLELeft S.g).hom) S.f.arrow =\n    ((CategoryTheory.MonoOver.inf.obj S.f).obj S.g).arrow",

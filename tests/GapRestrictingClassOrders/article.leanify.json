@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapRestrictingClassOrders.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (D : MulFiniteClassTransportInput), ⟨D, ↑((FiniteMulArchimedeanClass.congrOrderIso D.e) D.x)⟩ = ⟨D, D.e ↑D.x⟩",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapRestrictingClassOrders.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (D : AddFiniteClassTransportInput), ⟨D, ↑((FiniteArchimedeanClass.congrOrderIso D.e) D.x)⟩ = ⟨D, D.e ↑D.x⟩",

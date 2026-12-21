@@ -97,7 +97,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapFiniteGroupReconstruction.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBTannakaGroup),\n  Sigma.casesOn x fun R snd =>\n    Sigma.casesOn snd fun r snd =>\n      Sigma.casesOn snd fun G snd =>\n        Sigma.casesOn snd fun g snd =>\n          Sigma.casesOn snd fun t x =>\n            have e := TannakaDuality.FiniteGroup.equiv R G;\n            e.symm (e x) = x",
@@ -119,7 +119,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapFiniteGroupReconstruction.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBTannakaMultiplication),\n  Sigma.casesOn x fun R snd =>\n    Sigma.casesOn snd fun r snd =>\n      Sigma.casesOn snd fun G snd =>\n        Sigma.casesOn snd fun g snd =>\n          Sigma.casesOn snd fun t snd =>\n            Prod.casesOn snd fun x y =>\n              have f := TannakaDuality.FiniteGroup.equivHom R G;\n              f (x * y) = f x * f y",
@@ -141,7 +141,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapFiniteGroupReconstruction.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBTannakaAlgebra),\n  Sigma.casesOn x fun R snd =>\n    Sigma.casesOn snd fun r snd =>\n      Sigma.casesOn snd fun G snd =>\n        Sigma.casesOn snd fun g snd =>\n          Sigma.casesOn snd fun t snd =>\n            Prod.casesOn snd fun f snd =>\n              Prod.casesOn snd fun x y =>\n                have a := TannakaDuality.FiniteGroup.algHomOfRightFDRepComp f;\n                a (x * y) = a x * a y",

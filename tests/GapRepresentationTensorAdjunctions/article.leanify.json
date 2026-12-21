@@ -97,7 +97,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapRepresentationTensorAdjunctions.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBRepTensorAdjunction0),\n  Sigma.casesOn x fun R snd =>\n    Sigma.casesOn snd fun r snd =>\n      Sigma.casesOn snd fun G snd =>\n        Sigma.casesOn snd fun g snd =>\n          Sigma.casesOn snd fun A snd =>\n            Sigma.casesOn snd fun B snd =>\n              Sigma.casesOn snd fun C x =>\n                have e := A.tensorHomEquiv B C;\n                e (e.symm x) = x",
@@ -119,7 +119,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapRepresentationTensorAdjunctions.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBRepTensorAdjunction1),\n  Sigma.casesOn x fun R snd =>\n    Sigma.casesOn snd fun r snd =>\n      Sigma.casesOn snd fun G snd =>\n        Sigma.casesOn snd fun g snd =>\n          Sigma.casesOn snd fun A snd =>\n            Sigma.casesOn snd fun B snd =>\n              Sigma.casesOn snd fun C x =>\n                have e := Rep.MonoidalClosed.linearHomEquiv A B C;\n                e (e.symm x) = x",
@@ -141,7 +141,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapRepresentationTensorAdjunctions.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBRepTensorAdjunction2),\n  Sigma.casesOn x fun R snd =>\n    Sigma.casesOn snd fun r snd =>\n      Sigma.casesOn snd fun G snd =>\n        Sigma.casesOn snd fun g snd =>\n          Sigma.casesOn snd fun A snd =>\n            Sigma.casesOn snd fun B snd =>\n              Sigma.casesOn snd fun C x =>\n                have e := Rep.MonoidalClosed.linearHomEquivComm A B C;\n                e (e.symm x) = x",

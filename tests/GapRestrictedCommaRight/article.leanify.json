@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapRestrictedCommaRight.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFRsCmRtQInputOf C),\n  ((CategoryTheory.MorphismProperty.Comma.mapRight S.L S.e ⋯).obj S.X).hom =\n    CategoryTheory.CategoryStruct.comp S.X.hom (S.e.app S.X.right)",

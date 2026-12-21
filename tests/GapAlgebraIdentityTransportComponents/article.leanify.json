@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapAlgebraIdentityTransportComponents.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFAlgebraIdTrCpQInputOf C),\n  (CategoryTheory.Endofunctor.Algebra.functorOfNatTransId.hom.app S.X).f = CategoryTheory.CategoryStruct.id S.X.a",

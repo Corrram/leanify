@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapLeftDerivedPointwiseUniquenessValues.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFRiDePtUnVlQInputOf C),\n  have i := S.G.isPointwiseRightKanExtensionOfHasPointwiseLeftDerivedFunctor S.α S.W;\n  ∀ (j : (CategoryTheory.Functor.RightExtension.mk S.G S.α).IsPointwiseRightKanExtension), i = j",

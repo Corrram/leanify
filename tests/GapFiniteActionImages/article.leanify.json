@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapFiniteActionImages.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (A : JFFiAcImQInputOf C),\n  ((CategoryTheory.PreGaloisCategory.functorToAction A.F).map A.f).hom = A.F.map A.f",

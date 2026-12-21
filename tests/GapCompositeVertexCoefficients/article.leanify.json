@@ -136,7 +136,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapCompositeVertexCoefficients.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (R : Type) [inst : CommRing R] (M : Type) [inst_1 : AddCommGroup M] [inst_2 : Module R M] (x : DoubleVertexInput R M),\n  (have f := x.snd.snd.snd.1;\n    have g := x.snd.snd.snd.2.1;\n    have i := x.snd.snd.snd.2.2.1;\n    have j := x.snd.snd.snd.2.2.2.1;\n    have m := x.snd.snd.snd.2.2.2.2;\n    ((f.compHahnSeries g m).coeff j).coeff i) =\n    have f := x.snd.snd.snd.1;\n    have g := x.snd.snd.snd.2.1;\n    have i := x.snd.snd.snd.2.2.1;\n    have j := x.snd.snd.snd.2.2.2.1;\n    have m := x.snd.snd.snd.2.2.2.2;\n    (HVertexOperator.coeff (f.comp g) (toLex (j, i))) m",
@@ -158,7 +158,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapCompositeVertexCoefficients.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (R : Type) [inst : CommRing R] (M : Type) [inst_1 : AddCommGroup M] [inst_2 : Module R M] (x : DoubleVertexInput R M),\n  (have f := x.snd.snd.snd.1;\n    have g := x.snd.snd.snd.2.1;\n    have i := x.snd.snd.snd.2.2.1;\n    have j := x.snd.snd.snd.2.2.2.1;\n    have m := x.snd.snd.snd.2.2.2.2;\n    (HVertexOperator.coeff f i) ((HVertexOperator.coeff g j) m)) =\n    have f := x.snd.snd.snd.1;\n    have g := x.snd.snd.snd.2.1;\n    have i := x.snd.snd.snd.2.2.1;\n    have j := x.snd.snd.snd.2.2.2.1;\n    have m := x.snd.snd.snd.2.2.2.2;\n    (HVertexOperator.coeff (f.comp g) (toLex (j, i))) m",
@@ -180,7 +180,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapCompositeVertexCoefficients.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (R : Type) [inst : CommRing R] (M : Type) [inst_1 : AddCommGroup M] [inst_2 : Module R M] (x : DoubleVertexInput R M),\n  (let f := x.snd.snd.snd.1;\n    have g := x.snd.snd.snd.2.1;\n    have i := x.snd.snd.snd.2.2.1;\n    have j := x.snd.snd.snd.2.2.2.1;\n    have m := x.snd.snd.snd.2.2.2.2;\n    (HVertexOperator.coeff (HVertexOperator.of_coeff (HVertexOperator.coeff f) ⋯) i) ((HVertexOperator.coeff g j) m)) =\n    have f := x.snd.snd.snd.1;\n    have g := x.snd.snd.snd.2.1;\n    have i := x.snd.snd.snd.2.2.1;\n    have j := x.snd.snd.snd.2.2.2.1;\n    have m := x.snd.snd.snd.2.2.2.2;\n    (HVertexOperator.coeff (f.comp g) (toLex (j, i))) m",

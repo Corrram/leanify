@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapSpanArrowApexValues.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFSpArApVlQInputOf C),\n  (CategoryTheory.Span.SpanBicat.mkHom S.l S.r ⋯ ⋯).apex = S.Z",

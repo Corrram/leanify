@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapSingleObjectHomomorphismValues.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : Monoid C] (S : JFSiObHoVQInputOf C),\n  S.e.toFunctor.map ((CategoryTheory.SingleObj.toEnd C) S.x) = (CategoryTheory.SingleObj.toEnd S.N) (S.e S.x)",

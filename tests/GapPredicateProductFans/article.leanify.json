@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapPredicateProductFans.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBPredicateFan),\n  Sigma.casesOn x fun C snd =>\n    Sigma.casesOn snd fun c snd =>\n      Sigma.casesOn snd fun I snd =>\n        Sigma.casesOn snd fun F snd =>\n          Prod.casesOn snd fun P snd =>\n            PLift.casesOn snd fun h =>\n              (CategoryTheory.Limits.Pi.binaryFanOfPropIsLimit F P).lift\n                  (CategoryTheory.Limits.Pi.binaryFanOfProp F P) =\n                CategoryTheory.CategoryStruct.id (CategoryTheory.Limits.Pi.binaryFanOfProp F P).pt",

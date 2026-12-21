@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapCokleisliCounitComponentValues.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFCoKlCoCpVQInputOf C),\n  CategoryTheory.CategoryStruct.comp\n      ((CategoryTheory.Cokleisli.Adjunction.toCokleisliCompFromCokleisliIsoSelf S.U).hom.app S.X) (S.U.ε.app S.X) =\n    (CategoryTheory.Cokleisli.Adjunction.adj S.U).counit.app S.X",

@@ -44,7 +44,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapLocalizedNumeratorProducts.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (D : LocalizationProductInput),\n  ⟨D, LocalizedModule.mul (LocalizedModule.numeratorRingHom D.x) (LocalizedModule.numeratorRingHom D.y)⟩ =\n    ⟨D, LocalizedModule.numeratorRingHom (D.x * D.y)⟩",

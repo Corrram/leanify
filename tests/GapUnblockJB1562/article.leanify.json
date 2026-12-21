@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1562.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (E : Type) [inst : TopologicalSpace E] (z : JBGenericPointIsoOf E),\n  (have x := ⋯;\n    have x_1 := ⋯;\n    have x_2 := specializationOrder E;\n    TopologicalSpace.IrreducibleCloseds.Simps.coe (irreducibleSetEquivPoints.symm z.x)) =\n    closure {z.x}",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1562.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (E : Type) [inst : TopologicalSpace E] (z : JBGenericPointIsoOf E),\n  have x := ⋯;\n  have x_1 := ⋯;\n  have x_2 := specializationOrder E;\n  irreducibleSetEquivPoints (irreducibleSetEquivPoints.symm z.x) = z.x",

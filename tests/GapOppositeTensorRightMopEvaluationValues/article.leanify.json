@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapOppositeTensorRightMopEvaluationValues.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFOpTeRiMoEvVQInputOf C),\n  (CategoryTheory.MonoidalOpposite.tensorRightMopIso S.X).hom.app S.Y =\n    CategoryTheory.CategoryStruct.id ((CategoryTheory.MonoidalCategory.tensorRight { unmop := S.X }).obj S.Y)",

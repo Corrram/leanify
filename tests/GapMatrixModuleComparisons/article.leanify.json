@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapMatrixModuleComparisons.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBMatrixModuleCorner),\n  Sigma.casesOn x fun R snd =>\n    Sigma.casesOn snd fun r snd =>\n      Sigma.casesOn snd fun M snd =>\n        Sigma.casesOn snd fun m snd =>\n          Sigma.casesOn snd fun a snd =>\n            Sigma.casesOn snd fun n snd =>\n              Sigma.casesOn snd fun i x =>\n                have e := fromModuleCatToModuleCatLinearEquivtoModuleCatObj R M i;\n                e (e.symm x) = x",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapMatrixModuleComparisons.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBMatrixMorita),\n  Sigma.casesOn x fun R snd =>\n    Sigma.casesOn snd fun r snd =>\n      Sigma.casesOn snd fun M snd =>\n        Sigma.casesOn snd fun m snd =>\n          Sigma.casesOn snd fun a snd =>\n            Sigma.casesOn snd fun n snd =>\n              Prod.casesOn snd fun i x =>\n                have e := (moritaEquivalenceMatrix R R i).eqv.unitIso.app ↧M;\n                (CategoryTheory.ConcreteCategory.hom e.inv) ((CategoryTheory.ConcreteCategory.hom e.hom) x) = x",

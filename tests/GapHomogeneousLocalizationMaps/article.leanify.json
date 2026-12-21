@@ -123,7 +123,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapHomogeneousLocalizationMaps.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBGradedLocMap),\n  Sigma.casesOn x fun R snd =>\n    Sigma.casesOn snd fun r snd =>\n      Sigma.casesOn snd fun S snd =>\n        Sigma.casesOn snd fun s snd =>\n          Sigma.casesOn snd fun a snd =>\n            Sigma.casesOn snd fun G snd =>\n              Sigma.casesOn snd fun g snd =>\n                Sigma.casesOn snd fun U x => (HomogeneousLocalization.map (GradedRingHom.id G) ⋯) x = x",
@@ -145,7 +145,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapHomogeneousLocalizationMaps.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBGradedLocMapId),\n  Sigma.casesOn x fun R snd =>\n    Sigma.casesOn snd fun r snd =>\n      Sigma.casesOn snd fun S snd =>\n        Sigma.casesOn snd fun s snd =>\n          Sigma.casesOn snd fun a snd =>\n            Sigma.casesOn snd fun G snd =>\n              Sigma.casesOn snd fun g snd => Sigma.casesOn snd fun U x => (HomogeneousLocalization.mapId G ⋯) x = x",
@@ -167,7 +167,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapHomogeneousLocalizationMaps.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBGradedLocNumDen),\n  Sigma.casesOn x fun R snd =>\n    Sigma.casesOn snd fun r snd =>\n      Sigma.casesOn snd fun S snd =>\n        Sigma.casesOn snd fun s snd =>\n          Sigma.casesOn snd fun a snd =>\n            Sigma.casesOn snd fun G snd =>\n              Sigma.casesOn snd fun g snd =>\n                Sigma.casesOn snd fun U snd =>\n                  Sigma.casesOn snd fun V snd =>\n                    Sigma.casesOn snd fun f snd =>\n                      Prod.casesOn snd fun h x => (HomogeneousLocalization.NumDenSameDeg.map f ⋯ x).deg = x.deg",
@@ -189,7 +189,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapHomogeneousLocalizationMaps.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBGradedLocPrime),\n  Sigma.casesOn x fun R snd =>\n    Sigma.casesOn snd fun r snd =>\n      Sigma.casesOn snd fun S snd =>\n        Sigma.casesOn snd fun s snd =>\n          Sigma.casesOn snd fun a snd =>\n            Sigma.casesOn snd fun G snd =>\n              Sigma.casesOn snd fun g snd =>\n                Sigma.casesOn snd fun P snd =>\n                  Sigma.casesOn snd fun Q snd =>\n                    Sigma.casesOn snd fun f snd =>\n                      Prod.casesOn snd fun h x =>\n                        HomogeneousLocalization.val ((HomogeneousLocalization.localRingHom f P.asIdeal Q.asIdeal ⋯) x) =\n                          (Localization.localRingHom P.asIdeal Q.asIdeal ↑f ⋯) (HomogeneousLocalization.val x)",

@@ -70,7 +70,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapMonoidNotationEquivalences.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (D : MonoidNotationData),\n  ⟨D,\n      (CategoryTheory.ConcreteCategory.hom (AddMonCat.equivalence.functor.map D.snd.snd.1))\n        (Multiplicative.ofAdd D.snd.snd.2)⟩ =\n    ⟨D, Multiplicative.ofAdd ((CategoryTheory.ConcreteCategory.hom D.snd.snd.1) D.snd.snd.2)⟩",
@@ -91,7 +91,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapMonoidNotationEquivalences.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (D : CommMonoidNotationData),\n  ⟨D,\n      (CategoryTheory.ConcreteCategory.hom (AddCommMonCat.equivalence.functor.map D.snd.snd.1))\n        (Multiplicative.ofAdd D.snd.snd.2)⟩ =\n    ⟨D, Multiplicative.ofAdd ((CategoryTheory.ConcreteCategory.hom D.snd.snd.1) D.snd.snd.2)⟩",

@@ -97,7 +97,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapSplittingFieldRealizations.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBSplittingFieldModel),\n  Sigma.casesOn x fun K snd =>\n    Sigma.casesOn snd fun k snd =>\n      Sigma.casesOn snd fun f x =>\n        have e := Polynomial.SplittingField.algEquivSplittingFieldAux f;\n        e.symm (e x) = x",
@@ -119,7 +119,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapSplittingFieldRealizations.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBSplittingFieldRealization),\n  Sigma.casesOn x fun K snd =>\n    Sigma.casesOn snd fun k snd =>\n      Sigma.casesOn snd fun L snd =>\n        Sigma.casesOn snd fun l snd =>\n          Sigma.casesOn snd fun b snd =>\n            Sigma.casesOn snd fun f snd =>\n              Prod.casesOn snd fun fst x =>\n                PLift.casesOn fst fun h =>\n                  have e := Polynomial.IsSplittingField.algEquiv L f;\n                  e.symm (e x) = x",
@@ -141,7 +141,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapSplittingFieldRealizations.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBSplittingFieldLiftScalar),\n  Sigma.casesOn x fun K snd =>\n    Sigma.casesOn snd fun k snd =>\n      Sigma.casesOn snd fun L snd =>\n        Sigma.casesOn snd fun l snd =>\n          Sigma.casesOn snd fun b snd =>\n            Sigma.casesOn snd fun f snd =>\n              Prod.casesOn snd fun fst x =>\n                PLift.casesOn fst fun h =>\n                  (Polynomial.SplittingField.lift f h) ((algebraMap K f.SplittingField) x) = (algebraMap K L) x",

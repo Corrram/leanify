@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1415.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (E : Type) [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E] (z : JBMultilinearLiftProbeOf E),\n  ((PiTensorProduct.toDualContinuousMultilinearMap ℝ) z.t) (z.B z.x) =\n    (PiTensorProduct.lift (z.B z.x).toMultilinearMap) z.t",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1415.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (E : Type) [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E] (z : JBMultilinearLiftProbeOf E),\n  ‖(PiTensorProduct.toDualContinuousMultilinearMap ℝ) z.t‖ ≤ ‖z.t‖",

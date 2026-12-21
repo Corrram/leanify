@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapRepresentableConeComparisons.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFRpCnCmQInputOf C),\n  ((CategoryTheory.Limits.whiskeringLimYonedaIsoCones (↑S.J) C).hom.app S.F).app (Opposite.op S.X) =\n    (CategoryTheory.Limits.limitCompCoyonedaIsoCone S.F S.X).hom",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapRepresentableConeComparisons.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFRpCnCmQInputOf C),\n  ((CategoryTheory.Limits.opHomCompWhiskeringLimYonedaIsoCocones (↑S.J) C).hom.app (Opposite.op S.F)).app S.X =\n    (CategoryTheory.Limits.limitCompYonedaIsoCocone S.F S.X).hom",

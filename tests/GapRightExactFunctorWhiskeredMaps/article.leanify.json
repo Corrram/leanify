@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapRightExactFunctorWhiskeredMaps.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFRiExWhQInputOf C),\n  (((CategoryTheory.RightExactFunctor.whiskeringLeft S.A S.B C).obj (CategoryTheory.RightExactFunctor.of S.F)).obj\n            (CategoryTheory.RightExactFunctor.of S.G)).obj.map\n      S.f =\n    (((CategoryTheory.RightExactFunctor.whiskeringRight S.A S.B C).obj (CategoryTheory.RightExactFunctor.of S.G)).obj\n            (CategoryTheory.RightExactFunctor.of S.F)).obj.map\n      S.f",

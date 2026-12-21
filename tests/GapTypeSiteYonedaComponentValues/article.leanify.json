@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapTypeSiteYonedaComponentValues.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (S : JFTySiYoCoVQInputOf),\n  (have f :=\n      (CategoryTheory.ConcreteCategory.hom ((CategoryTheory.equivYoneda' S.F).hom.hom.app (Opposite.op S.X))) S.s;\n    (CategoryTheory.ConcreteCategory.hom f) S.x) =\n    (CategoryTheory.ConcreteCategory.hom (S.F.obj.map (TypeCat.ofHom fun x => S.x).op)) S.s",

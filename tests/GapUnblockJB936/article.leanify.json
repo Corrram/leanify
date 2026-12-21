@@ -149,7 +149,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB936.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (X : Type) [inst : UniformSpace X] (z : JBCompletionPairOf X), z.A.extend z.w (z.A.coe z.x) = z.w z.x",
@@ -171,7 +171,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB936.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (X : Type) [inst : UniformSpace X] (z : JBCompletionPairOf X), z.A.compare z.B (z.A.coe z.x) = z.B.coe z.x",
@@ -193,7 +193,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB936.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (X : Type) [inst : UniformSpace X] (z : JBCompletionPairOf X),\n  have x := z.A.uniformStruct;\n  have x := z.B.uniformStruct;\n  (z.A.compareEquiv z.B).symm (z.B.coe z.y) = z.A.coe z.y",
@@ -215,7 +215,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB936.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (X : Type) [inst : UniformSpace X] (z : JBCompletionPairOf X), z.A.map z.B (⇑z.e) (z.A.coe z.x) = z.B.coe (z.e z.x)",
@@ -237,7 +237,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB936.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (X : Type) [inst : UniformSpace X] (z : JBCompletionPairOf X),\n  (z.A.mapEquiv z.B z.e) (z.A.coe z.y) = z.B.coe (z.e z.y)",

@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapSmallCategoryLiftRecovery.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFSmCaLiRecQInputOf C),\n  (have e := CategoryTheory.AsSmall.equiv;\n    e.inverse.map (e.functor.map S.f)) =\n    S.f",

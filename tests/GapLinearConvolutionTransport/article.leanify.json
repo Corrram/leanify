@@ -70,7 +70,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapLinearConvolutionTransport.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (D : ConvLinearInput),\n  ⟨D, (WithConv.linearEquiv D.R D.B) ((WithConv.congrLinearEquiv D.e) D.x)⟩ =\n    ⟨D, (WithConv.equiv D.B) ((WithConv.congr D.e.toEquiv) D.x)⟩",
@@ -91,7 +91,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapLinearConvolutionTransport.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (D : ConvLinearInput),\n  ⟨D, (WithConv.linearEquiv D.R D.B) ((WithConv.congrLinearEquiv D.e) D.x)⟩ = ⟨D, D.e ((WithConv.addEquiv D.A) D.x)⟩",

@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapSquareZeroInvertibility.Proofs",
    "meaningful": "True",
    "lean": "∀ (D : SquareZeroInvertibilityInput), ⟨D, (⅟D.v).fst⟩ = ⟨D, ⅟D.v.fst⟩",
    "justification": "GapSquareZeroInvertibility.Proofs.proof0",

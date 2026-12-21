@@ -162,7 +162,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapQuaternionBasisLifts.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (R : Type) [inst : CommRing R] (A : Type) [inst_1 : Ring A] [inst_2 : Algebra R A] (B : QuaternionBasisData R A),\n  ⟨B.fst, ⟨B.snd.fst, ⟨B.snd.snd.fst, (QuaternionAlgebra.Basis.self R).compHom B.snd.snd.snd.liftHom⟩⟩⟩ = B",
@@ -184,7 +184,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapQuaternionBasisLifts.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (R : Type) [inst : CommRing R] (A : Type) [inst_1 : Ring A] [inst_2 : Algebra R A] (B : QuaternionBasisData R A)\n  (x : QuaternionBasisInput R A),\n  x.fst = B →\n    (have b := x.fst.snd.snd.snd;\n      have z := x.snd;\n      b.liftHom z) =\n      have b := x.fst.snd.snd.snd;\n      have z := x.snd;\n      b.lift z",
@@ -206,7 +206,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapQuaternionBasisLifts.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (R : Type) [inst : CommRing R] (A : Type) [inst_1 : Ring A] [inst_2 : Algebra R A] (B : QuaternionBasisData R A)\n  (x : QuaternionBasisInput R A),\n  x.fst = B →\n    (have b := x.fst.snd.snd.snd;\n      have z := x.snd;\n      (QuaternionAlgebra.lift b) z) =\n      have b := x.fst.snd.snd.snd;\n      have z := x.snd;\n      b.lift z",

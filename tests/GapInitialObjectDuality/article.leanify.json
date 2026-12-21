@@ -123,7 +123,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapInitialObjectDuality.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBInitialDoubleOp),\n  Sigma.casesOn x fun C snd =>\n    Sigma.casesOn snd fun c snd =>\n      Sigma.casesOn snd fun X x => CategoryTheory.Limits.IsTerminal.unop C (CategoryTheory.Limits.IsInitial.op C x) = x",
@@ -145,7 +145,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapInitialObjectDuality.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBInitialOpposite),\n  Sigma.casesOn x fun C snd =>\n    Sigma.casesOn snd fun c snd =>\n      Sigma.casesOn snd fun X x =>\n        CategoryTheory.Limits.initialUnopOfTerminal (CategoryTheory.Limits.terminalOpOfInitial x) = x",
@@ -167,7 +167,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapInitialObjectDuality.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBInitialHom),\n  Sigma.casesOn x fun C snd =>\n    Sigma.casesOn snd fun c snd =>\n      Sigma.casesOn snd fun X snd =>\n        Sigma.casesOn snd fun u Y => (CategoryTheory.Limits.IsInitial.ofUnique X).to Y = default",
@@ -189,7 +189,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapInitialObjectDuality.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBInitialExplicit),\n  Sigma.casesOn x fun C snd =>\n    Sigma.casesOn snd fun c snd =>\n      Sigma.casesOn snd fun X snd =>\n        Sigma.casesOn snd fun f snd =>\n          Prod.casesOn snd fun fst Y =>\n            PLift.casesOn fst fun h => (CategoryTheory.Limits.IsInitial.ofUniqueHom f h).to Y = f Y",

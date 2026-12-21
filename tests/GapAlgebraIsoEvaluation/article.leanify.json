@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapAlgebraIsoEvaluation.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (R : Type) [inst : CommRing R] (D : AlgebraIsoPoint R),\n  ⟨D, D.snd.snd.1.toAlgEquiv D.snd.snd.2⟩ = ⟨D, (CategoryTheory.ConcreteCategory.hom D.snd.snd.1.hom) D.snd.snd.2⟩",

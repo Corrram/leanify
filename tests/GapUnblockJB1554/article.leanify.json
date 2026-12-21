@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1554.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (E : Type) [inst : TopologicalSpace E] (z : JBOpenArrowsOf E),\n  (CategoryTheory.ConcreteCategory.hom (CategoryTheory.CategoryStruct.comp z.f z.g)) z.x =\n    (CategoryTheory.ConcreteCategory.hom z.g) ((CategoryTheory.ConcreteCategory.hom z.f) z.x)",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1554.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (E : Type) [inst : TopologicalSpace E] (z : JBOpenArrowsOf E),\n  Topology.IsOpenEmbedding ⇑(CategoryTheory.ConcreteCategory.hom z.f)",

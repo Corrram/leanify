@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapSheafScalarRestrictionIdentities.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBSheafScalarRestrictionMap),\n  Sigma.casesOn x fun C snd =>\n    Sigma.casesOn snd fun c snd =>\n      Sigma.casesOn snd fun J snd =>\n        Sigma.casesOn snd fun R snd =>\n          Sigma.casesOn snd fun S snd =>\n            Prod.casesOn snd fun f M =>\n              have F := SheafOfModules.restrictScalars f;\n              F.map (CategoryTheory.CategoryStruct.id M) = CategoryTheory.CategoryStruct.id (F.obj M)",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapSheafScalarRestrictionIdentities.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBSheafSubmoduleInclusionTest),\n  Sigma.casesOn x fun C snd =>\n    Sigma.casesOn snd fun c snd =>\n      Sigma.casesOn snd fun J snd => Sigma.casesOn snd fun R snd => Sigma.casesOn snd fun M N => CategoryTheory.Mono N.ι",

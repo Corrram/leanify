@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1550.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (E : Type) [inst : TopologicalSpace E] (z : JBFiniteTopArrowOf E),\n  (have x := z.fin;\n    (CategoryTheory.ConcreteCategory.hom ((CategoryTheory.forget₂ FinTopCat TopCat).map z.f)) z.x) =\n    have x := z.fin;\n    (CategoryTheory.ConcreteCategory.hom ((CategoryTheory.forget₂ FinTopCat FintypeCat).map z.f)) z.x",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1550.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (E : Type) [inst : TopologicalSpace E] (z : JBFiniteTopArrowOf E),\n  have x := z.fin;\n  ↑(↧E).toTop = E",

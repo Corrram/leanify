@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapAdjunctionAdditiveCorrespondence.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFAdjAddCorQInputOf C),\n  have e := S.a.homAddEquiv S.X S.Y;\n  e (S.f + S.g) = e S.f + e S.g",

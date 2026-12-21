@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapPrecompositionElementValues.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFPrElVaQInputOf C),\n  ((CategoryTheory.Functor.Elements.precomp S.F S.G).obj S.x).val = S.x.val",

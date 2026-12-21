@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapLocalizationTransportHomValues.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFLocTrHoVQInputOf C),\n  (CategoryTheory.Localization.Preadditive.homEquiv S.i S.j) S.f =\n    CategoryTheory.CategoryStruct.comp S.i.hom (CategoryTheory.CategoryStruct.comp S.f S.j.inv)",

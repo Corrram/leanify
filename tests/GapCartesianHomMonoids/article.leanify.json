@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapCartesianHomMonoids.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (A : JFCaHmMnQMulInputOf C),\n  have f := A.F.homMonoidHom;\n  f (A.f * A.g) = f A.f * f A.g",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapCartesianHomMonoids.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (A : JFCaHmMnQAddInputOf C),\n  have f := A.F.homAddMonoidHom;\n  f (A.f + A.g) = f A.f + f A.g",

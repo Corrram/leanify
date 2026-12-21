@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapIntegralUnitizationInputs.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (R : Type) [inst : Ring R] (x : IntegralUnitizationInput R),\n  (NonUnitalSubring.unitization x.fst) (Unitization.mk (↑x.snd.toProd.1, x.snd.toProd.2)) =\n    (NonUnitalSubsemiring.unitization x.fst) x.snd",

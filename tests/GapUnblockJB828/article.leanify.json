@@ -149,7 +149,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB828.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (A : Type) [inst : CStarAlgebra A] (z : JBStarMatrixTrialOf A),\n  CStarMatrix.ofMatrixL z.M z.i z.j = CStarMatrix.ofMatrixₗ z.M z.i z.j",
@@ -171,7 +171,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB828.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (A : Type) [inst : CStarAlgebra A] (z : JBStarMatrixTrialOf A),\n  (CStarMatrix.ofMatrix z.M).transpose z.i z.j = z.M z.j z.i",
@@ -193,7 +193,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB828.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (A : Type) [inst : CStarAlgebra A] (z : JBStarMatrixTrialOf A),\n  CStarMatrix.ofMatrixRingEquiv z.M = CStarMatrix.ofMatrix z.M",
@@ -215,7 +215,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB828.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (A : Type) [inst : CStarAlgebra A] (z : JBStarMatrixTrialOf A),\n  CStarMatrix.ofMatrixStarAlgEquiv z.M = CStarMatrix.ofMatrix z.M",
@@ -237,7 +237,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB828.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (A : Type) [inst : CStarAlgebra A] (z : JBStarMatrixTrialOf A),\n  (CStarMatrix.toOneByOne Unit ℂ A) (z.M z.i z.j) () () = z.M z.i z.j",

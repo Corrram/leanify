@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapTerminalSliceInverses.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFTmSlIvQInputOf C),\n  ((CategoryTheory.Over.equivalenceOfIsTerminal (S.h.ofIso S.e)).inverse.obj S.Z).hom = (S.h.ofIso S.e).from S.Z",

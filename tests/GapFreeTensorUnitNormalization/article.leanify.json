@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapFreeTensorUnitNormalization.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) (S : JFFrTenUnNoQInputOf C),\n  CategoryTheory.FreeMonoidalCategory.normalizeIsoApp' C\n      (CategoryTheory.MonoidalCategoryStruct.tensorUnit (CategoryTheory.FreeMonoidalCategory C)) S.X =\n    CategoryTheory.MonoidalCategoryStruct.rightUnitor (CategoryTheory.FreeMonoidalCategory.inclusionObj S.X)",

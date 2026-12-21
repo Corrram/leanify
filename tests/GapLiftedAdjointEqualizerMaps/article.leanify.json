@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapLiftedAdjointEqualizerMaps.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFLiAdEqMQInputOf C),\n  CategoryTheory.CategoryStruct.comp\n      (CategoryTheory.Limits.equalizer.ι (S.V.map (S.F.map (S.e.unit.app S.X)))\n        (CategoryTheory.LiftRightAdjoint.otherMap S.L S.V S.e S.d S.X))\n      (S.V.map (S.F.map (S.e.unit.app S.X))) =\n    CategoryTheory.CategoryStruct.comp\n      (CategoryTheory.Limits.equalizer.ι (S.V.map (S.F.map (S.e.unit.app S.X)))\n        (CategoryTheory.LiftRightAdjoint.otherMap S.L S.V S.e S.d S.X))\n      (CategoryTheory.LiftRightAdjoint.otherMap S.L S.V S.e S.d S.X)",

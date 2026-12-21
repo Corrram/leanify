@@ -97,7 +97,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapFiniteComplexBlocks.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] [inst_1 : CategoryTheory.Preadditive C] (x : FiniteComplexComparisonInput C),\n  (have S := x.snd.fst;\n    have T := x.snd.snd.fst;\n    have f := x.snd.snd.snd.1;\n    let i := x.snd.snd.snd.2;\n    ⟨((↑x.snd.fst).sc ⋯ ↑i ⋯).X₂,\n      ⟨((↑x.snd.snd.fst).sc ⋯ ↑i ⋯).X₂, (CategoryTheory.ComposableArrows.scMap f ⋯ ⋯ ↑i ⋯).τ₂⟩⟩) =\n    have S := x.snd.fst;\n    have T := x.snd.snd.fst;\n    have f := x.snd.snd.snd.1;\n    let i := x.snd.snd.snd.2;\n    ⟨((↑x.snd.fst).sc' ⋯ (↑i) (↑i + 1) (↑i + 2) ⋯ ⋯ ⋯).X₂,\n      ⟨((↑x.snd.snd.fst).sc' ⋯ (↑i) (↑i + 1) (↑i + 2) ⋯ ⋯ ⋯).X₂,\n        (CategoryTheory.ComposableArrows.sc'Map f ⋯ ⋯ (↑i) (↑i + 1) (↑i + 2) ⋯ ⋯ ⋯).τ₂⟩⟩",
@@ -119,7 +119,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapFiniteComplexBlocks.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] [inst_1 : CategoryTheory.Preadditive C] (x : FiniteComplexComparisonInput C),\n  (let S := x.snd.fst;\n    let i := x.snd.snd.snd.2;\n    ⟨((↑S).sc ⋯ ↑i ⋯).X₁, ⟨((↑S).sc ⋯ ↑i ⋯).X₂, ((↑S).sc ⋯ ↑i ⋯).f⟩⟩) =\n    let S := x.snd.fst;\n    let i := x.snd.snd.snd.2;\n    ⟨((↑S).sc' ⋯ (↑i) (↑i + 1) (↑i + 2) ⋯ ⋯ ⋯).X₁,\n      ⟨((↑S).sc' ⋯ (↑i) (↑i + 1) (↑i + 2) ⋯ ⋯ ⋯).X₂, ((↑S).sc' ⋯ (↑i) (↑i + 1) (↑i + 2) ⋯ ⋯ ⋯).f⟩⟩",

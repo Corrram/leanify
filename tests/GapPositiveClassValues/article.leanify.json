@@ -44,7 +44,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapPositiveClassValues.Proofs",
    "meaningful": "True",
    "lean": "∀ (D : PositiveClassInput), ⟨D, (PositiveLinearMap.ofClass D.f) D.x⟩ = ⟨D, D.f D.x⟩",
    "justification": "GapPositiveClassValues.Proofs.proof0",

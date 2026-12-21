@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapCoverDenseInducedSheafEquivalenceValues.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFCoDeInShEqVQInputOf C),\n  S.F.sheafInducedTopologyEquivOfIsCoverDense S.K S.E =\n    CategoryTheory.Functor.IsDenseSubsite.sheafEquiv (S.F.inducedTopology S.K) S.K S.F S.E",

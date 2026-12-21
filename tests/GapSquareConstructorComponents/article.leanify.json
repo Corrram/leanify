@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapSquareConstructorComponents.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFSqCtCpQInputOf C),\n  (CategoryTheory.TwoSquare.mk S.T S.L S.R S.B S.t).natTrans.app S.X = S.t.app S.X",

@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapRingObjectYonedaMaps.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] [inst_1 : CategoryTheory.CartesianMonoidalCategory C] (S : JFRgYoMQInputOf C),\n  (let x := S.t;\n    have x_1 := S.r;\n    (CategoryTheory.ConcreteCategory.hom ((CategoryTheory.yonedaCommRingObj S.R).map S.f.op)) S.x) =\n    CategoryTheory.CategoryStruct.comp S.f S.x",

@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapFiberEqualizerElementRecovery.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFFiEqElRQInputOf C),\n  (CategoryTheory.ConcreteCategory.hom (S.F.map (CategoryTheory.Limits.equalizer.ι S.f S.g)))\n      ((CategoryTheory.PreGaloisCategory.fiberEqualizerEquiv S.F S.f S.g).symm ⟨S.x, ⋯⟩) =\n    S.x",

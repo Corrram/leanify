@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapTreeReconstruction.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBWTreeFold), Sigma.casesOn x fun B t => WType.elim (WType B) WType.ofSigma t = t",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapTreeReconstruction.Proofs",
    "meaningful": "True",
    "lean": "∀ (x : JBFloatSignTest), Prod.casesOn x fun c b => (FP.Float.zero b).sign = b",
    "justification": "GapTreeReconstruction.Proofs.proof1",

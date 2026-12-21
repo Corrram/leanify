@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapConjugationOnNormalSubgroups.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (G : Type) [inst : Group G] (D : NormalConjugationMark G),\n  ↑((MulAut.conjNormal D.snd.2.1) D.snd.2.2) = D.snd.2.1 * ↑D.snd.2.2 * D.snd.2.1⁻¹",

@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapReflexiveLoopRelations.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) (S : JFRfLoRelQInputOf C),\n  CategoryTheory.Cat.FreeReflRel C S.X S.X (CategoryTheory.ReflQuiver.id S.X).toPath Quiver.Path.nil",

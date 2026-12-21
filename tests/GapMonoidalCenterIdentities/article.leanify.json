@@ -97,7 +97,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapMonoidalCenterIdentities.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBMonoidalCenterIdentity0),\n  Sigma.casesOn x fun C snd =>\n    Sigma.casesOn snd fun c snd =>\n      Sigma.casesOn snd fun m snd =>\n        Prod.casesOn snd fun X Y =>\n          CategoryTheory.Center.tensorHom (CategoryTheory.CategoryStruct.id X) (CategoryTheory.CategoryStruct.id Y) =\n            CategoryTheory.CategoryStruct.id (X.tensorObj Y)",
@@ -119,7 +119,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapMonoidalCenterIdentities.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBMonoidalCenterIdentity1),\n  Sigma.casesOn x fun C snd =>\n    Sigma.casesOn snd fun c snd =>\n      Sigma.casesOn snd fun m snd =>\n        Prod.casesOn snd fun X Y =>\n          X.whiskerLeft (CategoryTheory.CategoryStruct.id Y) = CategoryTheory.CategoryStruct.id (X.tensorObj Y)",
@@ -141,7 +141,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapMonoidalCenterIdentities.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBMonoidalCenterIdentity2),\n  Sigma.casesOn x fun C snd =>\n    Sigma.casesOn snd fun c snd =>\n      Sigma.casesOn snd fun m snd =>\n        Prod.casesOn snd fun X Y =>\n          CategoryTheory.Center.whiskerRight (CategoryTheory.CategoryStruct.id X) Y =\n            CategoryTheory.CategoryStruct.id (X.tensorObj Y)",

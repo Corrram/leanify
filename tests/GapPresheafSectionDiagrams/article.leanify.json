@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapPresheafSectionDiagrams.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (X : Type) [inst : SmallCategory X] (D : UnitSectionInput X),\n  (have q := PresheafOfModules.sectionsMap D.g (D.M.unitHomEquiv D.f);\n    ⟨D, q.eval D.V⟩) =\n    ⟨D, (CategoryTheory.ConcreteCategory.hom ((CategoryTheory.CategoryStruct.comp D.f D.g).app D.V)) 1⟩",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapPresheafSectionDiagrams.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (X : Type) [inst : SmallCategory X] (D : UnitSectionInput X),\n  (have q := PresheafOfModules.sectionsMap D.g (D.M.unitHomEquiv D.f);\n    ⟨D, (CategoryTheory.ConcreteCategory.hom ((PresheafOfModules.restriction D.R D.i).app D.N)) (q.eval D.U)⟩) =\n    have q := PresheafOfModules.sectionsMap D.g (D.M.unitHomEquiv D.f);\n    ⟨D, q.eval D.V⟩",

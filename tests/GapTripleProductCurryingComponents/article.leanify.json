@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapTripleProductCurryingComponents.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFTrPrCuCoVQInputOf C),\n  (((S.F.curry₃ObjProdComp S.G S.H S.P).hom.app S.X).app S.Y).app S.Z =\n    CategoryTheory.CategoryStruct.id (S.P.obj (S.F.obj S.X, S.G.obj S.Y, S.H.obj S.Z))",

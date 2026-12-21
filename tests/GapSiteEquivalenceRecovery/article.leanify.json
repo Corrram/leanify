@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapSiteEquivalenceRecovery.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFSiEqRcQInputOf C),\n  have e := CategoryTheory.Equivalence.sheafCongr S.J S.K S.e S.A;\n  Nonempty (S.P ≅ e.inverse.obj (e.functor.obj S.P))",

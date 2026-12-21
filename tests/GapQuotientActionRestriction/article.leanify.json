@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapQuotientActionRestriction.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBRepNormalQuot),\n  Sigma.casesOn x fun R snd =>\n    Sigma.casesOn snd fun r snd =>\n      Sigma.casesOn snd fun G snd =>\n        Sigma.casesOn snd fun g snd =>\n          Sigma.casesOn snd fun A snd =>\n            Sigma.casesOn snd fun H snd =>\n              Prod.casesOn snd fun fst snd =>\n                PLift.casesOn fst fun h =>\n                  Prod.casesOn snd fun fst snd =>\n                    PLift.casesOn fst fun k =>\n                      Prod.casesOn snd fun z x =>\n                        (Rep.Hom.hom (A.resOfQuotientIso H).hom) (((A.ofQuotient H).ρ ↑z) x) = (A.ρ z) x",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapQuotientActionRestriction.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBRepSurjLift),\n  Sigma.casesOn x fun R snd =>\n    Sigma.casesOn snd fun r snd =>\n      Sigma.casesOn snd fun G snd =>\n        Sigma.casesOn snd fun g snd =>\n          Sigma.casesOn snd fun A snd =>\n            Sigma.casesOn snd fun B snd =>\n              Sigma.casesOn snd fun H snd =>\n                Sigma.casesOn snd fun m snd =>\n                  Sigma.casesOn snd fun f snd =>\n                    Prod.casesOn snd fun fst u =>\n                      PLift.casesOn fst fun h =>\n                        (Rep.Hom.hom (Rep.liftHomOfSurj f h u)).toLinearMap = (Rep.Hom.hom u).toLinearMap",

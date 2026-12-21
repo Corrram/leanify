@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapLeftFractionLiftObjectValues.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFLeFrLiObVaQInputOf C),\n  (CategoryTheory.MorphismProperty.LeftFraction.Localization.StrictUniversalPropertyFixedTarget.lift S.F ⋯).obj\n      ((CategoryTheory.MorphismProperty.LeftFraction.Localization.Q S.W).obj S.X) =\n    S.F.obj S.X",

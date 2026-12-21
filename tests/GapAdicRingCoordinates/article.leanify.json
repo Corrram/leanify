@@ -123,7 +123,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapAdicRingCoordinates.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBAdicReduction),\n  Sigma.casesOn x fun R snd =>\n    Sigma.casesOn snd fun r snd =>\n      Sigma.casesOn snd fun I snd =>\n        Prod.casesOn snd fun x n =>\n          (AdicCompletion.evalₐ I n) ((AdicCompletion.of I R) x) = (Ideal.Quotient.mk (I ^ n)) x",
@@ -145,7 +145,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapAdicRingCoordinates.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBAdicFirstReduction),\n  Sigma.casesOn x fun R snd =>\n    Sigma.casesOn snd fun r snd =>\n      Sigma.casesOn snd fun I x => (AdicCompletion.evalOneₐ I) ((AdicCompletion.of I R) x) = (Ideal.Quotient.mk I) x",
@@ -167,7 +167,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapAdicRingCoordinates.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBAdicRecovery),\n  Sigma.casesOn x fun R snd =>\n    Sigma.casesOn snd fun r snd =>\n      Sigma.casesOn snd fun I snd =>\n        Prod.casesOn snd fun fst x =>\n          PLift.casesOn fst fun h => (AdicCompletion.ofLinearEquiv I R).symm ((AdicCompletion.ofAlgEquiv I) x) = x",
@@ -189,7 +189,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapAdicRingCoordinates.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBAdicCongruence),\n  Sigma.casesOn x fun R snd =>\n    Sigma.casesOn snd fun r snd =>\n      Sigma.casesOn snd fun I snd =>\n        Prod.casesOn snd fun f x =>\n          have e := AdicCompletion.congr I f;\n          e.symm (e x) = x",

@@ -44,7 +44,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapStarMagmaCenters.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (D : StarMagmaInput), ⟨D, (SubStarSemigroup.center D.A).carrier⟩ = ⟨D, Set.center D.A⟩",

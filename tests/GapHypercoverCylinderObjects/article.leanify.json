@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapHypercoverCylinderObjects.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFHyCyObQInputOf C),\n  CategoryTheory.PreOneHypercover.cylinderX S.f S.g S.k =\n    CategoryTheory.Limits.pullback (CategoryTheory.Limits.pullback.lift (S.f.h₀ S.i) (S.g.h₀ S.i) ⋯)\n      (S.F.toPullback S.k)",

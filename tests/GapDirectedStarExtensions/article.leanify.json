@@ -44,7 +44,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapDirectedStarExtensions.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (D : DirectedStarInput),\n  ⟨D, (NonUnitalStarSubalgebra.iSupLift D.K ⋯ D.f ⋯ (iSup D.K) ⋯) ((NonUnitalStarSubalgebra.inclusion ⋯) D.x)⟩ =\n    ⟨D, (D.f D.i) D.x⟩",

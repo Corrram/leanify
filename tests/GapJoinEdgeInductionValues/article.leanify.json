@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapJoinEdgeInductionValues.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFJnEdIndQInputOf C),\n  CategoryTheory.Join.homInduction S.l S.r S.e (CategoryTheory.Join.edge S.X S.Y) = S.e S.X S.Y",

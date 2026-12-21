@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapTransportedMonoFactorisations.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFTrMoFcQInputOf C),\n  CategoryTheory.CategoryStruct.comp (S.F.ofIsoI S.e).e S.e.inv = S.F.e ∧\n    CategoryTheory.CategoryStruct.comp S.e.hom (S.F.ofIsoI S.e).m = S.F.m",

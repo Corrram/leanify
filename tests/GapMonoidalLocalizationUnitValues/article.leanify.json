@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapMonoidalLocalizationUnitValues.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFMoLoUnVlQInputOf C),\n  (CategoryTheory.Localization.Monoidal.functorCoreMonoidalOfComp S.L S.W S.F S.G).εIso =\n    CategoryTheory.Functor.Monoidal.εIso S.G ≪≫\n      (CategoryTheory.Localization.Lifting.iso S.L S.W S.G S.F).symm.app\n          (CategoryTheory.MonoidalCategoryStruct.tensorUnit C) ≪≫\n        S.F.mapIso (CategoryTheory.Functor.Monoidal.εIso S.L).symm",

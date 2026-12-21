@@ -97,7 +97,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapNonnegativeConeUnits.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (K : Type) [inst : Field K] [inst_1 : LinearOrder K] [inst_2 : IsStrictOrderedRing K] (x : NonnegativeFieldUnit K),\n  ↑((Nonneg.unitsEquivPos K) x) = Nonneg.coeAddMonoidHom ↑x",
@@ -119,7 +119,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapNonnegativeConeUnits.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (K : Type) [inst : Field K] [inst_1 : LinearOrder K] [inst_2 : IsStrictOrderedRing K] (x : NonnegativeFieldMember K),\n  Nonneg.coeAddMonoidHom x = Nonneg.coeRingHom x",
@@ -141,7 +141,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapNonnegativeConeUnits.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (K : Type) [inst : Field K] [inst_1 : LinearOrder K] [inst_2 : IsStrictOrderedRing K] (x : NonnegativeFieldMember K),\n  Nonneg.toNonneg (Nonneg.coeAddMonoidHom x) = x",

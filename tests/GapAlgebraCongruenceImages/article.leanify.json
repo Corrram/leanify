@@ -97,7 +97,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapAlgebraCongruenceImages.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBAlgConImage),\n  Sigma.casesOn x fun R snd =>\n    Sigma.casesOn snd fun A snd =>\n      Sigma.casesOn snd fun B snd =>\n        Sigma.casesOn snd fun a snd =>\n          Sigma.casesOn snd fun b snd =>\n            Sigma.casesOn snd fun f x =>\n              have E := RingCon.quotientKerEquivRangeₐ f;\n              E.symm (E x) = x",
@@ -119,7 +119,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapAlgebraCongruenceImages.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBAlgConComap),\n  Sigma.casesOn x fun R snd =>\n    Sigma.casesOn snd fun A snd =>\n      Sigma.casesOn snd fun B snd =>\n        Sigma.casesOn snd fun a snd =>\n          Sigma.casesOn snd fun b snd =>\n            Sigma.casesOn snd fun f snd =>\n              Sigma.casesOn snd fun c x =>\n                have E := c.comapQuotientEquivRangeₐ f ⋯;\n                E.symm (E x) = x",
@@ -141,7 +141,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapAlgebraCongruenceImages.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBAlgConTransport),\n  Sigma.casesOn x fun R snd =>\n    Sigma.casesOn snd fun A snd =>\n      Sigma.casesOn snd fun B snd =>\n        Sigma.casesOn snd fun a snd =>\n          Sigma.casesOn snd fun b snd =>\n            Prod.casesOn snd fun f snd =>\n              Sigma.casesOn snd fun c x =>\n                have E := RingCon.congrₐ (↑R) f ⋯;\n                E (E.symm x) = x",

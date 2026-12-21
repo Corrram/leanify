@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapSubmonoidFunctorInclusions.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFSubMoFnInQInputOf C),\n  (CategoryTheory.ConcreteCategory.hom (S.P.ι.app S.X)) S.x = ↑S.x",

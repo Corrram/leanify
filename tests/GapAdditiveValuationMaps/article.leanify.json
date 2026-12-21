@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapAdditiveValuationMaps.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBAdditiveChangeValues),\n  Sigma.casesOn x fun R snd =>\n    Sigma.casesOn snd fun G snd =>\n      Sigma.casesOn snd fun g snd =>\n        Sigma.casesOn snd fun H snd =>\n          Sigma.casesOn snd fun j snd =>\n            Sigma.casesOn snd fun f snd =>\n              Prod.casesOn snd fun h snd =>\n                Prod.casesOn snd fun k snd => Prod.casesOn snd fun v x => (AddValuation.map f ⋯ ⋯ v) x = f (v x)",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapAdditiveValuationMaps.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBAdditiveConstruction),\n  Sigma.casesOn x fun R snd =>\n    Sigma.casesOn snd fun G snd =>\n      Sigma.casesOn snd fun g snd =>\n        Sigma.casesOn snd fun f snd =>\n          Prod.casesOn snd fun h snd =>\n            Prod.casesOn snd fun k snd =>\n              Prod.casesOn snd fun l snd => Prod.casesOn snd fun m x => (AddValuation.of f ⋯ ⋯ ⋯ ⋯) x = f x",

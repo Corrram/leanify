@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapCompositeDirectImageNaturality.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFCoDrImNQInputOf C),\n  have e := (CategoryTheory.MonoOver.existsComp S.f S.g).hom;\n  CategoryTheory.CategoryStruct.comp\n      ((CategoryTheory.MonoOver.exists (CategoryTheory.CategoryStruct.comp S.f S.g)).map S.t) (e.app S.B) =\n    CategoryTheory.CategoryStruct.comp (e.app S.A)\n      (((CategoryTheory.MonoOver.exists S.f).comp (CategoryTheory.MonoOver.exists S.g)).map S.t)",

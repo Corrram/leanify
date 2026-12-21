@@ -58,7 +58,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapBoundedBelowTransport.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] [inst_1 : CategoryTheory.Preadditive C] (x : BoundedBelowHomotopyTransport C),\n  (have x_1 := ⋯;\n    (HomotopyCategory.Plus.ι C).obj ((↑x.1).mapHomotopyCategoryPlus.obj x.2)) =\n    have x_1 := ⋯;\n    ((↑x.1).mapHomotopyCategory (ComplexShape.up ℤ)).obj ((HomotopyCategory.Plus.ι C).obj x.2)",

@@ -97,7 +97,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1148.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (E : Type) [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E] (z : JBPointwiseControlOf E),\n  (PointwiseConvergenceCLM.seminorm z.x) z.f = ‖z.f z.x‖",
@@ -119,7 +119,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1148.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (E : Type) [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E] (z : JBPointwiseControlOf E),\n  (PointwiseConvergenceCLM.seminormFamily (RingHom.id ℝ) E E z.x) z.f = ‖z.f z.x‖",
@@ -141,7 +141,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1148.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (E : Type) [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E] (z : JBPointwiseControlOf E),\n  (PointwiseConvergenceCLM.inducingFn (RingHom.id ℝ) E E) z.f z.x = z.f z.x",

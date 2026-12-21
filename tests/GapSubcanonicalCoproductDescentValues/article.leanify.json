@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapSubcanonicalCoproductDescentValues.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFSuCpDeVaQInputOf C),\n  (S.J.isColimitCofanMkYoneda S.X ⋯ ⋯ ⋯).desc\n      (CategoryTheory.Limits.Cofan.mk (S.J.yoneda.obj S.a.pt) fun i => S.J.yoneda.map (S.a.inj i)) =\n    CategoryTheory.CategoryStruct.id\n      (CategoryTheory.Limits.Cofan.mk (S.J.yoneda.obj S.a.pt) fun i => S.J.yoneda.map (S.a.inj i)).pt",

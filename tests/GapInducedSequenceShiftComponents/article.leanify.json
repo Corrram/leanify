@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapInducedSequenceShiftComponents.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFInSeShCmVlQInputOf C),\n  (CategoryTheory.Functor.ShiftSequence.induced.shiftIso S.L S.G S.M S.P S.β S.n S.i S.j ⋯).hom.app (S.L.obj S.X) =\n    CategoryTheory.CategoryStruct.comp ((S.P S.i).map ((CategoryTheory.Functor.commShiftIso S.L S.n).inv.app S.X))\n      (CategoryTheory.CategoryStruct.comp ((S.β S.i).hom.app ((CategoryTheory.shiftFunctor C S.n).obj S.X))\n        (CategoryTheory.CategoryStruct.comp ((S.G.shiftIso S.n S.i S.j ⋯).hom.app S.X) ((S.β S.j).inv.app S.X)))",

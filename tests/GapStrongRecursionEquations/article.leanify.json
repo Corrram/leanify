@@ -97,7 +97,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapStrongRecursionEquations.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBStrongSubRecursion),\n  Prod.casesOn x fun m snd =>\n    Prod.casesOn snd fun n f => Nat.strongSubRecursion f m n = f m n fun x y x_1 x_2 => Nat.strongSubRecursion f x y",
@@ -119,7 +119,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapStrongRecursionEquations.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBPositiveStrong), Prod.casesOn x fun n f => n.strongInductionOn f = f n fun k x => k.strongInductionOn f",
@@ -141,7 +141,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapStrongRecursionEquations.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBWindowSeed),\n  Sigma.casesOn x fun k snd => Fin.casesOn snd fun i h => Nat.stepInduction k (fun j x => j) (fun n x => n + k) i = i",

@@ -97,7 +97,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapAffineSiteColimits.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBAffineSiteColimit),\n  let S := x;\n  (AlgebraicGeometry.Scheme.AffineZariskiSite.isColimitCocone S).desc\n      (AlgebraicGeometry.Scheme.AffineZariskiSite.cocone S) =\n    CategoryTheory.CategoryStruct.id S",
@@ -119,7 +119,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapAffineSiteColimits.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBAffineSiteChart),\n  Sigma.casesOn x fun X U =>\n    have e := (AlgebraicGeometry.Scheme.AffineZariskiSite.restrictIsoSpec X).app U;\n    CategoryTheory.CategoryStruct.comp e.hom e.inv =\n      CategoryTheory.CategoryStruct.id\n        (((AlgebraicGeometry.Scheme.AffineZariskiSite.toOpensFunctor X).comp\n              (X.restrictFunctor.comp (CategoryTheory.Over.forget X))).obj\n          U)",
@@ -141,7 +141,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapAffineSiteColimits.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBAffineSiteDirected),\n  Sigma.casesOn x fun X x =>\n    let U := AlgebraicGeometry.Scheme.AffineZariskiSite.directedCover X;\n    x ∈ Set.range ⇑(U.f (AlgebraicGeometry.Scheme.Cover.idx U x))",

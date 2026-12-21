@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1174.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (X : Type) [inst : MeasurableSpace X] (z : JBEventualSetsOf X), z.u ∘ z.g ⁻¹' z.a = z.g ⁻¹' z.u ⁻¹' z.a",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1174.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (X : Type) [inst : MeasurableSpace X] (z : JBEventualSetsOf X),\n  have x := ⋯;\n  EventuallyMeasurableSet inst z.l z.t",

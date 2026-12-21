@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapSplitMonoBiconePresentations.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFMonoSpBiQInputOf C),\n  (CategoryTheory.Limits.binaryBiconeOfIsSplitMonoOfCokernel S.h).inl = S.f",

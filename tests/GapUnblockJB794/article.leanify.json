@@ -96,7 +96,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB794.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (z : JBMulLieSectionOf),\n  (let x := z.g;\n    let x_1 := z.t;\n    let x_2 := z.ch;\n    have x_3 := ⋯;\n    have η :=\n      smoothSheafCommGroup.compLeft (modelWithCornersSelf ℝ ℝ) (modelWithCornersSelf ℝ ℝ) (modelWithCornersSelf ℝ ℝ) ℝ\n        z.G z.G z.φ ⋯;\n    { G := z.G, g := z.g, t := z.t, ch := z.ch, l := ⋯, φ := z.φ, h := ⋯, U := z.U,\n      f := (CategoryTheory.ConcreteCategory.hom (η.hom.app (Opposite.op z.U))) z.f }) =\n    let x := z.g;\n    have x_1 := z.t;\n    have x_2 := z.ch;\n    have x_3 := ⋯;\n    { G := z.G, g := z.g, t := z.t, ch := z.ch, l := ⋯, φ := z.φ, h := ⋯, U := z.U,\n      f := (ContMDiffMap.compLeftMonoidHom (modelWithCornersSelf ℝ ℝ) (↥z.U) z.φ ⋯) z.f }",
@@ -118,7 +118,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB794.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (z : JBMulLieSectionOf),\n  let x := z.g;\n  let x_1 := z.t;\n  let x_2 := z.ch;\n  have x_3 := ⋯;\n  (smoothSheafGroup (modelWithCornersSelf ℝ ℝ) (modelWithCornersSelf ℝ ℝ) ℝ z.G).presheaf.obj (Opposite.op z.U) =\n    (smoothPresheafGroup (modelWithCornersSelf ℝ ℝ) (modelWithCornersSelf ℝ ℝ) ℝ z.G).obj (Opposite.op z.U)",
@@ -140,7 +140,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB794.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (z : JBMulLieSectionOf),\n  let x := z.g;\n  let x_1 := z.t;\n  let x_2 := z.ch;\n  have x_3 := ⋯;\n  (smoothSheafCommGroup (modelWithCornersSelf ℝ ℝ) (modelWithCornersSelf ℝ ℝ) ℝ z.G).presheaf.obj (Opposite.op z.U) =\n    (smoothPresheafCommGroup (modelWithCornersSelf ℝ ℝ) (modelWithCornersSelf ℝ ℝ) ℝ z.G).obj (Opposite.op z.U)",

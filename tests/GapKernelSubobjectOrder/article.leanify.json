@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapKernelSubobjectOrder.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBSubobjectkernelOrder),\n  Sigma.casesOn x fun C snd =>\n    Sigma.casesOn snd fun c snd =>\n      Sigma.casesOn snd fun z snd =>\n        Sigma.casesOn snd fun X snd =>\n          Prod.casesOn snd fun fst snd =>\n            PLift.casesOn fst fun h =>\n              Prod.casesOn snd fun P Q =>\n                P ≤ Q → (CategoryTheory.Limits.kernelOrderHom X) P ≤ (CategoryTheory.Limits.kernelOrderHom X) Q",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapKernelSubobjectOrder.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBSubobjectcokernelOrder),\n  Sigma.casesOn x fun C snd =>\n    Sigma.casesOn snd fun c snd =>\n      Sigma.casesOn snd fun z snd =>\n        Sigma.casesOn snd fun X snd =>\n          Prod.casesOn snd fun fst snd =>\n            PLift.casesOn fst fun h =>\n              Prod.casesOn snd fun P Q =>\n                P ≤ Q → (CategoryTheory.Limits.cokernelOrderHom X) P ≤ (CategoryTheory.Limits.cokernelOrderHom X) Q",

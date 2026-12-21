@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapCostructuredSliceComparisonValues.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFCoSlEqVQInputOf C),\n  (CategoryTheory.CostructuredArrow.costructuredArrowToOverEquivalence.functor S.F S.Y).obj\n      ((CategoryTheory.CostructuredArrow.costructuredArrowToOverEquivalence.inverse S.F S.Y).obj S.Z) =\n    S.Z",

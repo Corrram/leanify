@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapLiftedCoyonedaAdjunctionTransposes.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFLiCoAdVQInputOf C),\n  (CategoryTheory.ConcreteCategory.hom ((S.h.compUliftCoyonedaIso.hom.app (Opposite.op S.X)).app S.Y)) { down := S.u } =\n    { down := (S.h.homEquiv S.X S.Y) S.u }",

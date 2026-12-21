@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB762.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (E : Type) [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E] (p : JBCharacterPairingOf E),\n  (BoundedContinuousFunction.char ⋯ ⋯ p.y) p.x = ↑(p.e ((p.L p.x) p.y))",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB762.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (E : Type) [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace ℝ E] (p : JBAdjointRelationTestOf E),\n  p.x ∈ p.g.adjoint ↔ ∀ (a b : E), (a, b) ∈ p.g → Inner.inner ℝ b p.x.1 - Inner.inner ℝ a p.x.2 = 0",

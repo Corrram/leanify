@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1553.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (E : Type) [inst : TopologicalSpace E] (z : JBContinuousRestrictionOf E),\n  (CategoryTheory.ConcreteCategory.hom ((ContinuousMap.yonedaPresheaf (CategoryTheory.Functor.id TopCat) E).map z.f.op))\n      z.g =\n    z.g.comp (TopCat.Hom.hom z.f)",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1553.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (E : Type) [inst : TopologicalSpace E] (z : JBContinuousRestrictionOf E),\n  (CategoryTheory.ConcreteCategory.hom\n        ((ContinuousMap.yonedaPresheaf' E).map (CategoryTheory.CategoryStruct.id z.Y).op))\n      z.g =\n    z.g",

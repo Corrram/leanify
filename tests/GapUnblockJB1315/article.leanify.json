@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1315.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (E : Type) [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E] (z : JBSubspaceAdjunctionOf E),\n  affineSpan ℝ z.A ≤ z.S ↔ z.A ⊆ ↑z.S",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1315.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (E : Type) [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E] (z : JBSubspaceAdjunctionOf E),\n  Submodule.span ℝ z.A ≤ z.S.direction ↔ z.A ⊆ ↑z.S.direction",

@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapSetPushoutInclusionAgreement.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) (S : JFSePuInAQInputOf C),\n  let t := CategoryTheory.Limits.Types.Pushout.cocone S.f S.g;\n  t.inl = CategoryTheory.Limits.Types.Pushout.inl S.f S.g ∧\n    t.inr = CategoryTheory.Limits.Types.Pushout.inr S.f S.g ∧\n      CategoryTheory.CategoryStruct.comp S.f t.inl = CategoryTheory.CategoryStruct.comp S.g t.inr",

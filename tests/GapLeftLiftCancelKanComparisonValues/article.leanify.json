@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapLeftLiftCancelKanComparisonValues.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallBicategory C] (S : JFLeLiCaKaCoVQInputOf C),\n  CategoryTheory.Bicategory.LeftLift.IsKan.ofIdComp S.t S.h = S.v",

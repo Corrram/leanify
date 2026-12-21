@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapSetEquivalenceInternalValues.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (S : JFSeEqInVlQInputOf),\n  CategoryTheory.CategoryStruct.comp (TypeCat.EquivalenceRelation.ofEquivalence ⋯).r (TypeCat.p₁OfRel S.φ) =\n    CategoryTheory.CategoryStruct.id S.X",

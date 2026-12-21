@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapTransportingGenerators.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (D : GeneratorTransportInput), ⟨D, (D.P.map D.f ⋯).reindex ⋯⟩ = ⟨D, (D.P.reindex ⋯).map D.f ⋯⟩",

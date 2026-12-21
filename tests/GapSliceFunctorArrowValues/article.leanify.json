@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapSliceFunctorArrowValues.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFSlFuArVaVQInputOf C),\n  CategoryTheory.Over.hom (((CategoryTheory.Over.mapFunctor C).map S.f).toFunctor.obj S.U) =\n    CategoryTheory.CategoryStruct.comp S.U.hom S.f",

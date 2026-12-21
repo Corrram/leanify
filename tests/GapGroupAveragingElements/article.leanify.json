@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapGroupAveragingElements.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBGroupAverage),\n  Sigma.casesOn x fun R snd =>\n    Sigma.casesOn snd fun r snd =>\n      Sigma.casesOn snd fun G snd =>\n        Sigma.casesOn snd fun g snd =>\n          Sigma.casesOn snd fun d snd =>\n            Prod.casesOn snd fun h z => MonoidAlgebra.single z 1 * GroupAlgebra.average R G = GroupAlgebra.average R G",

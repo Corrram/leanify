@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapRightWhiskerEvaluationComponentValues.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFRiWhEvCoVQInputOf C),\n  (CategoryTheory.whiskeringRightCompEvaluation S.G S.X).hom.app S.F =\n    CategoryTheory.CategoryStruct.id (S.G.obj (S.F.obj S.X))",

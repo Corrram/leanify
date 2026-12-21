@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapMonoFactorisationCopies.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFMoFcCpQInputOf C),\n  let R := S.F.copy S.m S.e ⋯ ⋯;\n  R.m = S.m ∧ R.e = S.e",

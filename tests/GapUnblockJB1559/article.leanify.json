@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1559.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (E : Type) [inst : TopologicalSpace E] (z : JBLocalePointImageOf E),\n  have W := (topToLocale.obj ↧E).counitAppCont z.U;\n  ↑W = (Locale.openOfElementHom (TopologicalSpace.Opens E)) z.U",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1559.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (E : Type) [inst : TopologicalSpace E] (z : JBLocalePointImageOf E),\n  (Locale.localePointOfSpacePoint E z.x) (z.U ⊓ z.V) ↔ z.x ∈ z.U ∧ z.x ∈ z.V",

@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapKernelUnopComparisonValues.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFKeUnCoVQInputOf C),\n  (CategoryTheory.kernelUnopUnop S.f).hom = (CategoryTheory.kernelUnopOp S.f).unop.inv",

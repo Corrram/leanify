@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapSquareZeroDifferentials.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBSplitKerComparison),\n  Sigma.casesOn x fun R snd =>\n    Sigma.casesOn snd fun r snd =>\n      Sigma.casesOn snd fun S snd =>\n        Sigma.casesOn snd fun s snd =>\n          Sigma.casesOn snd fun a snd =>\n            Sigma.casesOn snd fun T snd =>\n              Sigma.casesOn snd fun t snd =>\n                Sigma.casesOn snd fun b snd =>\n                  Sigma.casesOn snd fun c snd =>\n                    Sigma.casesOn snd fun fst snd =>\n                      PLift.casesOn (motive := fun x =>\n                        (g : T →ₐ[R] S) ×\n                            PLift (RingHom.ker (algebraMap S T) ^ 2 = ⊥) ×\n                              PLift ((IsScalarTower.toAlgHom R S T).comp g = AlgHom.id R T) ×\n                                ↥(RingHom.ker (algebraMap S T)) →\n                          Prop)\n                        fst\n                        (fun l snd =>\n                          Sigma.casesOn snd fun g snd =>\n                            Prod.casesOn snd fun fst snd =>\n                              PLift.casesOn fst fun h =>\n                                Prod.casesOn snd fun fst x =>\n                                  PLift.casesOn fst fun k =>\n                                    (retractionOfSectionOfKerSqZero g h k) ((KaehlerDifferential.kerToTensor R S T) x) =\n                                      x)\n                        snd",

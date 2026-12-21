@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapSheafMultiforkStructureValues.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFShMuStVaQInputOf C),\n  CategoryTheory.Presheaf.isLimitOfIsSheaf S.J S.P S.V ⋯ = ⋯.isLimitMultifork S.V",

@@ -175,7 +175,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapCoproductLetters.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (M : Type) [inst : Monoid M] (I : Type) (x : NontrivialCopyLetter I M),\n  ⟨x.1, ⟨x.1, Monoid.CoprodI.NeWord.singleton ↑x.2 ⋯⟩⟩.snd.snd.head = ↑x.2",
@@ -197,7 +197,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapCoproductLetters.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (M : Type) [inst : Monoid M] (I : Type) (x : NontrivialCopyLetter I M),\n  ⟨x.1, ⟨x.1, Monoid.CoprodI.NeWord.singleton ↑x.2 ⋯⟩⟩.snd.snd.last = ↑x.2",
@@ -219,7 +219,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapCoproductLetters.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (M : Type) [inst : Monoid M] (I : Type) (x : NontrivialCopyLetter I M),\n  ⟨x.1, ⟨x.1, Monoid.CoprodI.NeWord.singleton ↑x.2 ⋯⟩⟩.snd.snd.prod = Monoid.CoprodI.of ↑x.2",
@@ -241,7 +241,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapCoproductLetters.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (M : Type) [inst : Monoid M] (I : Type) (D : CopyMapEvaluation I M),\n  (Monoid.CoprodI.lift D.1) (Monoid.CoprodI.of D.2.2) = (D.1 D.2.1) D.2.2",

@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapPartialPointInclusionValues.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) (S : JFPaPoInVaQInputOf C), (typeToPartialFunIsoPartialFunToPointed.hom.app C).toFun (some S.x) = some S.x",

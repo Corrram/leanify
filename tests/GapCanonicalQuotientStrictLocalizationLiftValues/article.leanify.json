@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapCanonicalQuotientStrictLocalizationLiftValues.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFCaQuStLoLiVlQInputOf C),\n  ((CategoryTheory.Quotient.functor S.R).comp S.V.Q).comp ((⋯.strictUniversalPropertyFixedTarget' ⋯ S.E).lift S.F ⋯) =\n    S.F",

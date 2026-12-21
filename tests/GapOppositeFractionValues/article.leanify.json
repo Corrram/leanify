@@ -58,7 +58,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapOppositeFractionValues.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (W : Set (ArrowsOf C)) (P : JFLocLeftFractionOf C),\n  P.fst = W → P.snd.snd.snd.op.unop = P.snd.snd.snd",

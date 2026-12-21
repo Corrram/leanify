@@ -44,7 +44,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapGradeZeroProducts.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (D : GradeZeroFactorInput),\n  ⟨D, (GradedMonoid.mkZeroMonoidHom D.A) (D.v * D.w)⟩ =\n    ⟨D, (GradedMonoid.mkZeroMonoidHom D.A) D.v * (GradedMonoid.mkZeroMonoidHom D.A) D.w⟩",

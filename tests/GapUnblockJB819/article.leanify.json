@@ -149,7 +149,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB819.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (E : Type) [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E] (z : JBAffineMotionOf E),\n  (AffineIsometryEquiv.mk' (⇑z.T) z.T.linearIsometryEquiv z.p ⋯) z.v = z.T z.v",
@@ -171,7 +171,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB819.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (E : Type) [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E] (z : JBAffineMotionOf E),\n  have x := ⋯;\n  (AffineIsometryEquiv.ofTop z.D ⋯) z.x = ↑z.x",
@@ -193,7 +193,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB819.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (E : Type) [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E] (z : JBAffineMotionOf E),\n  have x := ⋯;\n  ↑((AffineIsometryEquiv.ofEq z.D ⊤ ⋯) z.x) = ↑z.x",
@@ -215,7 +215,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB819.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (E : Type) [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E] (z : JBAffineMotionOf E),\n  have x := ⋯;\n  ↑((z.A.equivMapOfInjective z.T.toAffineIsometry.toAffineMap ⋯) z.u) = z.T ↑z.u",
@@ -237,7 +237,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB819.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (E : Type) [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E] (z : JBAffineMotionOf E),\n  have x := ⋯;\n  ↑((AffineSubspace.isometryEquivMap z.T.toAffineIsometry z.A) z.u) = z.T ↑z.u",

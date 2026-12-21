@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapBinaryBiconeFunctorProjections.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFBinBiFunProjQInputOf C),\n  (CategoryTheory.Limits.BinaryBicone.toBiconeFunctor.obj S.s).π CategoryTheory.Limits.WalkingPair.left = S.s.fst",

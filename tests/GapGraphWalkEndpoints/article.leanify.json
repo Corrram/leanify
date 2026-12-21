@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapGraphWalkEndpoints.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBWalkFirstStep),\n  Sigma.casesOn x fun V snd =>\n    Sigma.casesOn snd fun G snd =>\n      Sigma.casesOn snd fun i snd =>\n        Sigma.casesOn snd fun j snd =>\n          Sigma.casesOn snd fun p h => SimpleGraph.Walk.notNilRec (fun {u v w} x q => q.length + 1) p ⋯ = p.length",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapGraphWalkEndpoints.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBSpanningGraphVertex),\n  Sigma.casesOn x fun V snd =>\n    Sigma.casesOn snd fun s snd => Prod.casesOn snd fun G x => (SimpleGraph.Embedding.spanningCoe G) x = ↑x",

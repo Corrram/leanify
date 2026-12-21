@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1527.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (E : Type) [inst : Field E] (z : JBCompletionValuesOf E),\n  let x := z.lo;\n  have x_1 := z.hv;\n  Valued.valueGroup₀_equiv_extensionValuation (Valued.v.restrict z.x) =\n    Valued.valueGroup₀_hom_extensionValuation (Valued.v.restrict z.x)",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1527.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (E : Type) [inst : Field E] (z : JBCompletionValuesOf E),\n  let x := z.lo;\n  have x_1 := z.hv;\n  Valued.valueGroup₀_equiv_extensionValuation.symm (Valued.valueGroup₀_hom_extensionValuation (Valued.v.restrict z.x)) =\n    Valued.v.restrict z.x",

@@ -97,7 +97,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapDiscreteSpectrumLocalization.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBPrimeLocalizationRecovery),\n  Sigma.casesOn x fun R snd =>\n    Sigma.casesOn snd fun r snd =>\n      Prod.casesOn snd fun fst x =>\n        PLift.casesOn fst fun d =>\n          have e := PrimeSpectrum.toPiLocalizationEquiv R;\n          e.symm (e x) = x",
@@ -119,7 +119,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapDiscreteSpectrumLocalization.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBMaximalLocalizationRecovery),\n  Sigma.casesOn x fun R snd =>\n    Sigma.casesOn snd fun r snd =>\n      Prod.casesOn snd fun fst x =>\n        PLift.casesOn fst fun d =>\n          have e := MaximalSpectrum.toPiLocalizationEquiv R;\n          e.symm (e x) = x",
@@ -141,7 +141,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapDiscreteSpectrumLocalization.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBPrimeMaximalComparison),\n  Sigma.casesOn x fun R snd =>\n    Sigma.casesOn snd fun r snd =>\n      Prod.casesOn snd fun h x =>\n        have e := PrimeSpectrum.piLocalizationToMaximalEquiv ⋯;\n        e.symm (e x) = x",

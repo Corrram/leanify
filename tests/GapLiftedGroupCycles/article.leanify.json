@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapLiftedGroupCycles.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBGroupCycleMk),\n  Sigma.casesOn x fun R snd =>\n    Sigma.casesOn snd fun r snd =>\n      Sigma.casesOn snd fun G snd =>\n        Sigma.casesOn snd fun g snd =>\n          Sigma.casesOn snd fun A snd =>\n            Sigma.casesOn snd fun n snd =>\n              Sigma.casesOn snd fun f snd =>\n                PLift.casesOn snd fun h =>\n                  (CategoryTheory.ConcreteCategory.hom (groupHomology.iCycles A (n + 1)))\n                      (groupHomology.cyclesMk (n + 1) n ⋯ f h) =\n                    f",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapLiftedGroupCycles.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBGroupCycleLift),\n  Sigma.casesOn x fun R snd =>\n    Sigma.casesOn snd fun r snd =>\n      Sigma.casesOn snd fun G snd =>\n        Sigma.casesOn snd fun g snd =>\n          Sigma.casesOn snd fun X snd =>\n            Sigma.casesOn snd fun fst snd =>\n              PLift.casesOn fst fun s =>\n                Sigma.casesOn snd fun i snd =>\n                  Sigma.casesOn snd fun y snd =>\n                    Sigma.casesOn snd fun x snd =>\n                      PLift.casesOn snd fun h =>\n                        (CategoryTheory.ConcreteCategory.hom (groupHomology.iCycles X.X₁ i))\n                            (groupHomology.cyclesMkOfCompEqD s h) =\n                          x",

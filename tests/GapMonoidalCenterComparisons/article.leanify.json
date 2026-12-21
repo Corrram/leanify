@@ -97,7 +97,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapMonoidalCenterComparisons.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBMonoidalCenterComparison0),\n  Sigma.casesOn x fun C snd =>\n    Sigma.casesOn snd fun c snd =>\n      Sigma.casesOn snd fun m snd =>\n        Prod.casesOn snd fun X snd =>\n          Prod.casesOn snd fun Y Z =>\n            have e := X.associator Y Z;\n            CategoryTheory.CategoryStruct.comp e.hom e.inv =\n              CategoryTheory.CategoryStruct.id ((X.tensorObj Y).tensorObj Z)",
@@ -119,7 +119,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapMonoidalCenterComparisons.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBMonoidalCenterComparison1),\n  Sigma.casesOn x fun C snd =>\n    Sigma.casesOn snd fun c snd =>\n      Sigma.casesOn snd fun m X =>\n        have e := X.leftUnitor;\n        CategoryTheory.CategoryStruct.comp e.hom e.inv =\n          CategoryTheory.CategoryStruct.id (CategoryTheory.Center.tensorUnit.tensorObj X)",
@@ -141,7 +141,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapMonoidalCenterComparisons.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBMonoidalCenterComparison2),\n  Sigma.casesOn x fun C snd =>\n    Sigma.casesOn snd fun c snd =>\n      Sigma.casesOn snd fun m X =>\n        have e := X.rightUnitor;\n        CategoryTheory.CategoryStruct.comp e.inv e.hom = CategoryTheory.CategoryStruct.id X",

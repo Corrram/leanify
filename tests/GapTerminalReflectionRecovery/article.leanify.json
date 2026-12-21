@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapTerminalReflectionRecovery.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFTmReRcQInputOf C),\n  have e := CategoryTheory.Limits.IsTerminal.isTerminalIffObj S.F S.X;\n  CategoryTheory.Limits.IsTerminal.isTerminalOfObj S.F S.X\n        (CategoryTheory.Limits.IsTerminal.isTerminalObj S.F S.X S.t) =\n      S.t ∧\n    e.symm (e S.t) = S.t",

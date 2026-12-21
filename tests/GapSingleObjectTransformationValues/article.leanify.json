@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapSingleObjectTransformationValues.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFSiObTrVaVQInputOf C),\n  (CategoryTheory.SingleObj.natTrans S.u ⋯).app (CategoryTheory.SingleObj.star S.M) = S.u",

@@ -175,7 +175,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB831.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (E : Type) [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E] (z : JBOrderedBlocksOf E),\n  z.c.emb (z.c.index z.j) (z.c.invEmbedding z.j) = z.j",
@@ -197,7 +197,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB831.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (E : Type) [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E] (z : JBOrderedBlocksOf E),\n  z.c.equivSigma.symm z.j = ⟨z.c.index z.j, z.c.invEmbedding z.j⟩",
@@ -219,7 +219,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB831.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (E : Type) [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E] (z : JBOrderedBlocksOf E),\n  (OrderedFinpartition.atomic z.n).length = z.n",
@@ -241,7 +241,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB831.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (E : Type) [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E] (z : JBOrderedBlocksOf E)\n  (d : OrderedFinpartition z.n), OrderedFinpartition.embSigma z.n d = OrderedFinpartition.embSigma z.n z.c → d = z.c",
@@ -263,7 +263,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB831.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (E : Type) [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E] (z : JBOrderedBlocksOf E),\n  (OrderedFinpartition.extendEquiv z.n).symm z.c.extendLeft = ⟨z.c, none⟩",
@@ -285,7 +285,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB831.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (E : Type) [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E] (z : JBOrderedBlocksOf E),\n  (OrderedFinpartition.extendEquiv z.n).symm (z.c.extendMiddle (z.c.index z.j)) = ⟨z.c, some (z.c.index z.j)⟩",

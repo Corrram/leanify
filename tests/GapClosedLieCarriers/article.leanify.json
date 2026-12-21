@@ -97,7 +97,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapClosedLieCarriers.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (D : ClosedCarrierLieSubalgebraInput),\n  ⟨D, (LieSubalgebra.gi D.R D.L).choice D.U ⋯⟩ = ⟨D, LieSubalgebra.lieSpan D.R D.L D.U⟩",
@@ -119,7 +119,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapClosedLieCarriers.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (D : ClosedCarrierLieSubmoduleInput),\n  ⟨D, (LieSubmodule.gi D.R D.L D.M).choice D.U ⋯⟩ = ⟨D, LieSubmodule.lieSpan D.R D.L D.U⟩",
@@ -141,7 +141,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapClosedLieCarriers.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (D : ClosedCarrierNonUnitalInput), ⟨D, NonUnitalAlgebra.gi.choice D.U ⋯⟩ = ⟨D, NonUnitalAlgebra.adjoin D.R D.U⟩",

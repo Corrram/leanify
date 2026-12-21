@@ -97,7 +97,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapDividedPowerRestrictions.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBDPRestrict),\n  Sigma.casesOn x fun R snd =>\n    Sigma.casesOn snd fun r snd =>\n      Sigma.casesOn snd fun I snd =>\n        Sigma.casesOn snd fun d snd =>\n          Sigma.casesOn snd fun J snd =>\n            Prod.casesOn snd fun h snd =>\n              Prod.casesOn snd fun n x => (DividedPowers.IsSubDPIdeal.dividedPowers d ⋯).dpow n ↑x = d.dpow n ↑x",
@@ -118,7 +118,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapDividedPowerRestrictions.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBDPSpan),\n  Sigma.casesOn x fun R snd =>\n    Sigma.casesOn snd fun r snd =>\n      Sigma.casesOn snd fun I snd =>\n        Sigma.casesOn snd fun d snd =>\n          Sigma.casesOn snd fun U h =>\n            (DividedPowers.SubDPIdeal.span d U).carrier =\n              Ideal.span {y | ∃ n, ∃ (_ : n ≠ 0), ∃ x, ∃ (_ : x ∈ U), y = d.dpow n x}",
@@ -140,7 +140,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapDividedPowerRestrictions.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBDPMkMorphism),\n  Sigma.casesOn x fun R snd =>\n    Sigma.casesOn snd fun r snd =>\n      Sigma.casesOn snd fun I snd =>\n        Sigma.casesOn snd fun d snd =>\n          Sigma.casesOn snd fun f snd => Prod.casesOn snd fun h x => (DividedPowers.DPMorphism.mk' ⋯) x = f x",

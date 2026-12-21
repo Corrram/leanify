@@ -123,7 +123,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapSquareDualityComparisons.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBSquareDual0),\n  Sigma.casesOn x fun C snd =>\n    Sigma.casesOn snd fun c snd =>\n      Sigma.casesOn snd fun W snd =>\n        Sigma.casesOn snd fun X snd =>\n          Sigma.casesOn snd fun Y snd =>\n            Sigma.casesOn snd fun Z snd =>\n              Sigma.casesOn snd fun f snd =>\n                Sigma.casesOn snd fun g snd =>\n                  Sigma.casesOn snd fun h snd =>\n                    Sigma.casesOn snd fun k snd =>\n                      PLift.casesOn snd fun s =>\n                        have e := s.coneOp;\n                        CategoryTheory.CategoryStruct.comp e.hom e.inv = CategoryTheory.CategoryStruct.id s.cone.op",
@@ -145,7 +145,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapSquareDualityComparisons.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBSquareDual1),\n  Sigma.casesOn x fun C snd =>\n    Sigma.casesOn snd fun c snd =>\n      Sigma.casesOn snd fun W snd =>\n        Sigma.casesOn snd fun X snd =>\n          Sigma.casesOn snd fun Y snd =>\n            Sigma.casesOn snd fun Z snd =>\n              Sigma.casesOn snd fun f snd =>\n                Sigma.casesOn snd fun g snd =>\n                  Sigma.casesOn snd fun h snd =>\n                    Sigma.casesOn snd fun k snd =>\n                      PLift.casesOn snd fun s =>\n                        have e := s.coconeOp;\n                        CategoryTheory.CategoryStruct.comp e.hom e.inv = CategoryTheory.CategoryStruct.id s.cocone.op",
@@ -167,7 +167,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapSquareDualityComparisons.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBSquareDual2),\n  Sigma.casesOn x fun C snd =>\n    Sigma.casesOn snd fun c snd =>\n      Sigma.casesOn snd fun W snd =>\n        Sigma.casesOn snd fun X snd =>\n          Sigma.casesOn snd fun Y snd =>\n            Sigma.casesOn snd fun Z snd =>\n              Sigma.casesOn snd fun f snd =>\n                Sigma.casesOn snd fun g snd =>\n                  Sigma.casesOn snd fun h snd =>\n                    Sigma.casesOn snd fun k snd =>\n                      PLift.casesOn snd fun s =>\n                        have e := ⋯.coneUnop;\n                        CategoryTheory.CategoryStruct.comp e.hom e.inv = CategoryTheory.CategoryStruct.id ⋯.cone.unop",
@@ -189,7 +189,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapSquareDualityComparisons.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBSquareDual3),\n  Sigma.casesOn x fun C snd =>\n    Sigma.casesOn snd fun c snd =>\n      Sigma.casesOn snd fun W snd =>\n        Sigma.casesOn snd fun X snd =>\n          Sigma.casesOn snd fun Y snd =>\n            Sigma.casesOn snd fun Z snd =>\n              Sigma.casesOn snd fun f snd =>\n                Sigma.casesOn snd fun g snd =>\n                  Sigma.casesOn snd fun h snd =>\n                    Sigma.casesOn snd fun k snd =>\n                      PLift.casesOn snd fun s =>\n                        have e := ⋯.coconeUnop;\n                        CategoryTheory.CategoryStruct.comp e.hom e.inv = CategoryTheory.CategoryStruct.id ⋯.cocone.unop",

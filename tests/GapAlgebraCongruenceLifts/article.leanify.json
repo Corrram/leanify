@@ -97,7 +97,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapAlgebraCongruenceLifts.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBAlgConLift),\n  Sigma.casesOn x fun R snd =>\n    Sigma.casesOn snd fun A snd =>\n      Sigma.casesOn snd fun B snd =>\n        Sigma.casesOn snd fun a snd =>\n          Sigma.casesOn snd fun b snd =>\n            Sigma.casesOn snd fun f snd =>\n              Sigma.casesOn snd fun c snd => Prod.casesOn snd fun h x => (c.liftₐ f ⋯) ((RingCon.mkₐ (↑R) c) x) = f x",
@@ -119,7 +119,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapAlgebraCongruenceLifts.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBAlgConKerLift),\n  Sigma.casesOn x fun R snd =>\n    Sigma.casesOn snd fun A snd =>\n      Sigma.casesOn snd fun B snd =>\n        Sigma.casesOn snd fun a snd =>\n          Sigma.casesOn snd fun b snd =>\n            Prod.casesOn snd fun f x => (RingCon.kerLiftₐ f) ((RingCon.mkₐ (↑R) (RingCon.ker f.toRingHom)) x) = f x",
@@ -141,7 +141,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapAlgebraCongruenceLifts.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBAlgConUniversal),\n  Sigma.casesOn x fun R snd =>\n    Sigma.casesOn snd fun A snd =>\n      Sigma.casesOn snd fun B snd =>\n        Sigma.casesOn snd fun a snd =>\n          Sigma.casesOn snd fun b snd =>\n            Sigma.casesOn snd fun f snd =>\n              Sigma.casesOn snd fun c snd =>\n                Prod.casesOn snd fun h x =>\n                  have E := c.liftₐEquiv;\n                  ↑(E.symm (E ⟨f, ⋯⟩)) x = f x",

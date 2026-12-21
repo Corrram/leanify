@@ -96,7 +96,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1048.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (z : JBQuasiEdgesOf),\n  (have x := ⋯;\n    z.w\n      (CategoryTheory.CategoryStruct.comp (SSet.Truncated.HomotopyCategory₂.homMk z.f)\n        (SSet.Truncated.HomotopyCategory₂.homMk z.g))) =\n    have x := ⋯;\n    z.w (SSet.Truncated.HomotopyCategory₂.homMk z.h)",
@@ -118,7 +118,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1048.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (z : JBQuasiEdgesOf),\n  have x := ⋯;\n  SSet.Truncated.HomotopyCategory₂.homMk (z.f.comp z.g) =\n    CategoryTheory.CategoryStruct.comp (SSet.Truncated.HomotopyCategory₂.homMk z.f)\n      (SSet.Truncated.HomotopyCategory₂.homMk z.g)",
@@ -140,7 +140,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1048.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (z : JBQuasiEdgesOf),\n  have x := ⋯;\n  Nonempty (z.f.CompStruct z.g z.h) ↔\n    CategoryTheory.CategoryStruct.comp (SSet.Truncated.HomotopyCategory₂.homMk z.f)\n        (SSet.Truncated.HomotopyCategory₂.homMk z.g) =\n      SSet.Truncated.HomotopyCategory₂.homMk z.h",

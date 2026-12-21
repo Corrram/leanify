@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapRootAlgebraCoefficients.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBRootCoefficient),\n  Sigma.casesOn x fun R snd =>\n    Sigma.casesOn snd fun r snd =>\n      Sigma.casesOn snd fun S snd =>\n        Sigma.casesOn snd fun s snd =>\n          Sigma.casesOn snd fun a snd => Prod.casesOn snd fun f x => (AdjoinRoot.ofAlgHom R f) x = (AdjoinRoot.of f) x",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapRootAlgebraCoefficients.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBRootMinpoly),\n  Sigma.casesOn x fun R snd =>\n    Sigma.casesOn snd fun r snd =>\n      Sigma.casesOn snd fun S snd =>\n        Sigma.casesOn snd fun s snd =>\n          Sigma.casesOn snd fun a x => ↑((AdjoinRoot.Minpoly.toAdjoin R x) (AdjoinRoot.root (minpoly R x))) = x",

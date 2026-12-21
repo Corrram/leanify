@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapPairedLeftFractionEquivalence.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFPaLeFrEQInputOf C),\n  have e := ⋯;\n  CategoryTheory.MorphismProperty.LeftFraction₂Rel S.F S.G ↔\n    S.F.fst.map S.L e = S.G.fst.map S.L e ∧ S.F.snd.map S.L e = S.G.snd.map S.L e",

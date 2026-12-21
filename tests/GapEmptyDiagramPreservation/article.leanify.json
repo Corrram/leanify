@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapEmptyDiagramPreservation.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBPreservedEmptyCone),\n  Sigma.casesOn x fun C snd =>\n    Sigma.casesOn snd fun c snd =>\n      Sigma.casesOn snd fun G snd =>\n        Prod.casesOn snd fun fst snd =>\n          PLift.casesOn fst fun h =>\n            PLift.casesOn snd fun k =>\n              have p := CategoryTheory.Limits.isLimitOfHasTerminalOfPreservesLimit G;\n              p.from (G.obj (⊤_ C)) = CategoryTheory.CategoryStruct.id (G.obj (⊤_ C))",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapEmptyDiagramPreservation.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBPreservedEmptyCocone),\n  Sigma.casesOn x fun C snd =>\n    Sigma.casesOn snd fun c snd =>\n      Sigma.casesOn snd fun G snd =>\n        Prod.casesOn snd fun fst snd =>\n          PLift.casesOn fst fun h =>\n            PLift.casesOn snd fun k =>\n              have p := CategoryTheory.Limits.isColimitOfHasInitialOfPreservesColimit G;\n              p.to (G.obj (⊥_ C)) = CategoryTheory.CategoryStruct.id (G.obj (⊥_ C))",

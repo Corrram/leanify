@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapBicategoryMateInversion.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallBicategory C] (S : JFBiMtIvQInputOf C),\n  have e := CategoryTheory.Bicategory.mateEquiv S.a S.b;\n  e.symm (e S.t) = S.t",

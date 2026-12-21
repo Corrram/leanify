@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapBinaryBiconeBilimitTransfers.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFBiBcBlQInputOf C),\n  have t := S.B.toBinaryBiconeIsBilimit.symm S.h;\n  t.isLimit = S.B.toBinaryBiconeIsLimit.symm S.h.isLimit ∧ t.isColimit = S.B.toBinaryBiconeIsColimit.symm S.h.isColimit",

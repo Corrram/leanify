@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapGlobalRingSheafMaps.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (X : Type) [inst : SmallCategory X] (D : SheafGlobalScalarInput X),\n  ⟨D,\n      (CategoryTheory.ConcreteCategory.hom (((SheafOfModules.forgetToSheafModuleCat D.R D.T D.h).map D.f).hom.app D.U))\n        D.v⟩ =\n    ⟨D,\n      (CategoryTheory.ConcreteCategory.hom ((PresheafOfModules.forgetToPresheafModuleCatMap D.T D.h D.f.val).app D.U))\n        D.v⟩",

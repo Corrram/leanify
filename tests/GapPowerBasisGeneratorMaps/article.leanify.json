@@ -97,7 +97,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapPowerBasisGeneratorMaps.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBPowerBasisPolynomial),\n  Sigma.casesOn x fun R snd =>\n    Sigma.casesOn snd fun r snd =>\n      Sigma.casesOn snd fun S snd =>\n        Sigma.casesOn snd fun s snd => Sigma.casesOn snd fun a P => (Polynomial.aeval P.gen) P.minpolyGen = 0",
@@ -119,7 +119,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapPowerBasisGeneratorMaps.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBPowerBasisGenerator),\n  Sigma.casesOn x fun R snd =>\n    Sigma.casesOn snd fun r snd =>\n      Sigma.casesOn snd fun S snd =>\n        Sigma.casesOn snd fun s snd =>\n          Sigma.casesOn snd fun a snd =>\n            Sigma.casesOn snd fun T snd =>\n              Sigma.casesOn snd fun t snd =>\n                Sigma.casesOn snd fun b snd => Prod.casesOn snd fun P e => (P.map e).gen = e P.gen",
@@ -141,7 +141,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapPowerBasisGeneratorMaps.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBPowerBasisLift),\n  Sigma.casesOn x fun R snd =>\n    Sigma.casesOn snd fun r snd =>\n      Sigma.casesOn snd fun S snd =>\n        Sigma.casesOn snd fun s snd =>\n          Sigma.casesOn snd fun a snd =>\n            Sigma.casesOn snd fun T snd =>\n              Sigma.casesOn snd fun t snd =>\n                Sigma.casesOn snd fun b snd =>\n                  Sigma.casesOn snd fun P snd =>\n                    Sigma.casesOn snd fun x snd => PLift.casesOn snd fun h => (P.lift x h) P.gen = x",

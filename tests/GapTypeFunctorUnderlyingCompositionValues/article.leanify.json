@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapTypeFunctorUnderlyingCompositionValues.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) (S : JFTyFuUnCoVaQInputOf C), (S.g.comp S.f).toFun S.x = S.g.toFun (S.f.toFun S.x)",

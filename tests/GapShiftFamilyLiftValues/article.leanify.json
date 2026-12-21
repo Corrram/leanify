@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapShiftFamilyLiftValues.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFShFaLiVaVQInputOf C),\n  (S.F.liftPostcompIso S.G S.P S.h).hom.hom S.i = (S.h S.i).hom",

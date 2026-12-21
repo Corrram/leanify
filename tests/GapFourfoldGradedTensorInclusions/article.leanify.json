@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapFourfoldGradedTensorInclusions.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFFoGrTeInQInputOf C),\n  CategoryTheory.GradedObject.Monoidal.ιTensorObj₄ S.X S.Y S.Z S.W S.i S.j S.k S.l S.n ⋯ =\n    CategoryTheory.CategoryStruct.comp\n      (CategoryTheory.MonoidalCategoryStruct.whiskerLeft (S.X S.i)\n        (CategoryTheory.GradedObject.Monoidal.ιTensorObj₃ S.Y S.Z S.W S.j S.k S.l (S.j + S.k + S.l) ⋯))\n      (CategoryTheory.GradedObject.Monoidal.ιTensorObj S.X\n        (CategoryTheory.GradedObject.Monoidal.tensorObj S.Y (CategoryTheory.GradedObject.Monoidal.tensorObj S.Z S.W))\n        S.i (S.j + S.k + S.l) S.n ⋯)",

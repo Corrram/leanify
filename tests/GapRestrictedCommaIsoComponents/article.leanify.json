@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapRestrictedCommaIsoComponents.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFRsComIsCpQInputOf C),\n  have e := CategoryTheory.MorphismProperty.Comma.isoMk S.l S.r ⋯;\n  e.hom.left = S.l.hom ∧ e.hom.right = S.r.hom",

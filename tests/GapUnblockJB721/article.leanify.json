@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB721.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (X : Type) [inst : MeasurableSpace X] (z : JBVectorDensityOf X),\n  ((z.μ.withDensity z.f z.B).trim ⋯) z.S = (z.μ.withDensity z.f z.B) z.S",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB721.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (X : Type) [inst : MeasurableSpace X] (z : JBVectorPairOf X), z.μ.HasProd z.ν z.B ↔ z.ν.HasProd z.μ z.B.flip",

@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapLocallyDiscretePseudofunctorCompositions.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFLoDiPsFnCpQInputOf C),\n  (CategoryTheory.LocallyDiscrete.mkPseudofunctor S.F.obj (fun {b b'} => S.F.map) (fun x => CategoryTheory.eqToIso ⋯)\n          (fun {b₀ b₁ b₂} f g => CategoryTheory.eqToIso ⋯) ⋯ ⋯ ⋯).mapComp\n      { as := S.f } { as := S.g } =\n    CategoryTheory.eqToIso ⋯",

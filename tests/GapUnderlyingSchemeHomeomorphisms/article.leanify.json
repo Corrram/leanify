@@ -97,7 +97,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnderlyingSchemeHomeomorphisms.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBIsoPointRecovery),\n  Sigma.casesOn x fun X snd =>\n    Sigma.casesOn snd fun Y snd =>\n      Prod.casesOn snd fun e x =>\n        (AlgebraicGeometry.Scheme.homeoOfIso e).symm ((AlgebraicGeometry.Scheme.Hom.homeomorph e.hom) x) = x",
@@ -119,7 +119,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnderlyingSchemeHomeomorphisms.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBInverseHomeo),\n  Sigma.casesOn x fun X snd =>\n    Sigma.casesOn snd fun Y snd => Prod.casesOn snd fun e x => e.symm.schemeIsoToHomeo (e.hom x) = x",
@@ -141,7 +141,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnderlyingSchemeHomeomorphisms.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBEqualStalkIso),\n  Sigma.casesOn x fun X snd =>\n    Sigma.casesOn snd fun Y snd =>\n      Prod.casesOn snd fun f snd =>\n        Sigma.casesOn snd fun x snd =>\n          Subtype.casesOn snd fun y h =>\n            have e := AlgebraicGeometry.Scheme.Hom.arrowStalkMapIsoOfEq f h;\n            CategoryTheory.CategoryStruct.comp e.hom e.inv =\n              CategoryTheory.CategoryStruct.id (CategoryTheory.Arrow.mk (AlgebraicGeometry.Scheme.Hom.stalkMap f x))",

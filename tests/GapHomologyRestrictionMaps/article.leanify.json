@@ -97,7 +97,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapHomologyRestrictionMaps.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] [inst_1 : CategoryTheory.Abelian C] (x : HomologyRestrictionDatum C),\n  (let e := ↑x.fst;\n    have x_1 := ⋯;\n    let K := x.snd.1;\n    let j := ↑x.snd.2;\n    ⟨(HomologicalComplex.restriction K e).cycles j,\n      ⟨HomologicalComplex.homology K (e.f j),\n        CategoryTheory.CategoryStruct.comp ((HomologicalComplex.restriction K e).homologyπ j)\n          (HomologicalComplex.restrictionHomologyIso K e ((ComplexShape.up ℕ).prev j) j ((ComplexShape.up ℕ).next j) ⋯ ⋯\n              ⋯ ⋯ ⋯ ⋯ ⋯).hom⟩⟩) =\n    let e := ↑x.fst;\n    have x_1 := ⋯;\n    let K := x.snd.1;\n    let j := ↑x.snd.2;\n    ⟨(HomologicalComplex.restriction K e).cycles j,\n      ⟨HomologicalComplex.homology K (e.f j),\n        CategoryTheory.CategoryStruct.comp\n          (HomologicalComplex.restrictionCyclesIso K e j ((ComplexShape.up ℕ).next j) ⋯ ⋯ ⋯ ⋯).hom\n          (HomologicalComplex.homologyπ K (e.f j))⟩⟩",
@@ -119,7 +119,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapHomologyRestrictionMaps.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] [inst_1 : CategoryTheory.Abelian C] (x : HomologyRestrictionDatum C),\n  (let e := ↑x.fst;\n    have x_1 := ⋯;\n    let K := x.snd.1;\n    let j := ↑x.snd.2;\n    ⟨(HomologicalComplex.restriction K e).homology j,\n      ⟨HomologicalComplex.opcycles K (e.f j),\n        CategoryTheory.CategoryStruct.comp\n          (HomologicalComplex.restrictionHomologyIso K e ((ComplexShape.up ℕ).prev j) j ((ComplexShape.up ℕ).next j) ⋯ ⋯\n              ⋯ ⋯ ⋯ ⋯ ⋯).hom\n          (HomologicalComplex.homologyι K (e.f j))⟩⟩) =\n    let e := ↑x.fst;\n    have x_1 := ⋯;\n    let K := x.snd.1;\n    let j := ↑x.snd.2;\n    ⟨(HomologicalComplex.restriction K e).homology j,\n      ⟨HomologicalComplex.opcycles K (e.f j),\n        CategoryTheory.CategoryStruct.comp ((HomologicalComplex.restriction K e).homologyι j)\n          (HomologicalComplex.restrictionOpcyclesIso K e ((ComplexShape.up ℕ).prev j) j ⋯ ⋯ ⋯ ⋯).hom⟩⟩",

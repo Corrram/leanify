@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapRightUniversalPrecompositionRecoveryValues.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFRightUnPrCoReVQInputOf C),\n  have u := CategoryTheory.Functor.RightExtension.isUniversalPrecompEquiv S.L S.F S.G S.A;\n  u.symm (u S.h) = S.h",

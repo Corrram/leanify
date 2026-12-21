@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapFullyFaithfulResolutionComponents.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFFuFaReCQInputOf C),\n  S.P.functor.map ((CategoryTheory.LocalizerMorphism.functorialRightResolutions.ι S.u).app S.X) =\n    S.u.app (S.P.functor.obj S.X)",

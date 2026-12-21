@@ -123,7 +123,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapMonCatLiftedMaps.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (D : MonCatLiftedEvaluation),\n  ⟨D.snd.fst, (MonCat.Hom.hom (MonCat.uliftFunctor.map D.snd.snd.1)) { down := D.snd.snd.2 }⟩ =\n    ⟨D.snd.fst, { down := (MonCat.Hom.hom D.snd.snd.1) D.snd.snd.2 }⟩",
@@ -145,7 +145,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapMonCatLiftedMaps.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (D : CommMonCatLiftedEvaluation),\n  ⟨D.snd.fst, (CommMonCat.Hom.hom (CommMonCat.uliftFunctor.map D.snd.snd.1)) { down := D.snd.snd.2 }⟩ =\n    ⟨D.snd.fst, { down := (CommMonCat.Hom.hom D.snd.snd.1) D.snd.snd.2 }⟩",
@@ -167,7 +167,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapMonCatLiftedMaps.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (D : AddMonCatLiftedEvaluation),\n  ⟨D.snd.fst, (AddMonCat.Hom.hom (AddMonCat.uliftFunctor.map D.snd.snd.1)) { down := D.snd.snd.2 }⟩ =\n    ⟨D.snd.fst, { down := (AddMonCat.Hom.hom D.snd.snd.1) D.snd.snd.2 }⟩",
@@ -189,7 +189,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapMonCatLiftedMaps.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (D : AddCommMonCatLiftedEvaluation),\n  ⟨D.snd.fst, (AddCommMonCat.Hom.hom (AddCommMonCat.uliftFunctor.map D.snd.snd.1)) { down := D.snd.snd.2 }⟩ =\n    ⟨D.snd.fst, { down := (AddCommMonCat.Hom.hom D.snd.snd.1) D.snd.snd.2 }⟩",

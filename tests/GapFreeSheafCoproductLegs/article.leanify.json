@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapFreeSheafCoproductLegs.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (X : Type) [inst : SmallCategory X] (D : FreeSheafSummands X),\n  ⟨D, CategoryTheory.CategoryStruct.comp CategoryTheory.Limits.coprod.inl (SheafOfModules.freeSumIso D.I D.L).hom⟩ =\n    ⟨D, SheafOfModules.freeMap Sum.inl⟩",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapFreeSheafCoproductLegs.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (X : Type) [inst : SmallCategory X] (D : FreeSheafSummands X),\n  ⟨D, CategoryTheory.CategoryStruct.comp CategoryTheory.Limits.coprod.inr (SheafOfModules.freeSumIso D.I D.L).hom⟩ =\n    ⟨D, SheafOfModules.freeMap Sum.inr⟩",

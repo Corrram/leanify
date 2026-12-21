@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapCoverageInsertionRecoveryValues.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFCoInReVaQInputOf C),\n  (CategoryTheory.Coverage.gi C).choice S.J.toCoverage ⋯ = S.J",

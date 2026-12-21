@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapLeftExactWhiskerValues.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFLeExWhVlQInputOf C),\n  (((CategoryTheory.LeftExactFunctor.whiskeringRight S.D S.E C).obj S.G).obj S.F).obj.map S.f =\n    S.G.obj.map (S.F.obj.map S.f)",

@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapCompositeConeHomotopies.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBCompositeConeHomotopy),\n  Sigma.casesOn x fun C snd =>\n    Sigma.casesOn snd fun c snd =>\n      Sigma.casesOn snd fun a snd =>\n        Sigma.casesOn snd fun fst snd =>\n          PLift.casesOn fst fun h =>\n            Sigma.casesOn snd fun K snd =>\n              Sigma.casesOn snd fun L snd =>\n                Sigma.casesOn snd fun M snd =>\n                  Prod.casesOn snd fun f g =>\n                    have t := CochainComplex.MappingConeCompHomotopyEquiv.homotopyInvHomId f g;\n                    ∀ (i j : ℤ), ¬(ComplexShape.up ℤ).Rel j i → t.hom i j = 0",

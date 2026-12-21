@@ -97,7 +97,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapPartialSchemeIdentities.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBSchemeIsoOver),\n  Sigma.casesOn x fun X snd =>\n    Sigma.casesOn snd fun Y snd =>\n      Sigma.casesOn snd fun S snd =>\n        Prod.casesOn snd fun e b =>\n          AlgebraicGeometry.Scheme.PartialIso.IsOver (CategoryTheory.CategoryStruct.comp e.hom b) b\n            (AlgebraicGeometry.Scheme.PartialIso.ofIso e)",
@@ -119,7 +119,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapPartialSchemeIdentities.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBSchemeIdentityOver),\n  Sigma.casesOn x fun X snd =>\n    Sigma.casesOn snd fun S a =>\n      AlgebraicGeometry.Scheme.PartialIso.IsOver a a (AlgebraicGeometry.Scheme.PartialIso.refl X)",
@@ -141,7 +141,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapPartialSchemeIdentities.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBSchemeInverseTwice),\n  Sigma.casesOn x fun X snd =>\n    Sigma.casesOn snd fun Y h => ⋯.partialIso.symm.symm.toRationalMap = ⋯.partialIso.toRationalMap",

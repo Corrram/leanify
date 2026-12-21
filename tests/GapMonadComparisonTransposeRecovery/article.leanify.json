@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapMonadComparisonTransposeRecovery.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFMonadCpTrRecQInputOf C),\n  have e := (CategoryTheory.Monad.MonadicityInternal.comparisonAdjunction S.u).homEquiv S.X S.Y;\n  e.symm (e S.f) = S.f",

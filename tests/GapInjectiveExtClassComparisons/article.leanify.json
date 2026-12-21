@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapInjectiveExtClassComparisons.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBInjectiveClassComparison),\n  Sigma.casesOn x fun C snd =>\n    Sigma.casesOn snd fun c snd =>\n      Sigma.casesOn snd fun a snd =>\n        Sigma.casesOn snd fun fst snd =>\n          PLift.casesOn (motive := fun x =>\n            (X : C) ×\n                (Y : C) ×\n                  (n : ℕ) ×\n                    CategoryTheory.InjectiveResolution Y ×\n                      CategoryTheory.Abelian.Ext X Y n × CategoryTheory.Abelian.Ext X Y n →\n              Prop)\n            fst\n            (fun h snd =>\n              Sigma.casesOn snd fun X snd =>\n                Sigma.casesOn snd fun Y snd =>\n                  Sigma.casesOn snd fun n snd =>\n                    Prod.casesOn snd fun P snd =>\n                      Prod.casesOn snd fun u v =>\n                        have e := P.extAddEquivCohomologyClass;\n                        e (u + v) = e u + e v)\n            snd",

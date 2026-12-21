@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapInternalHomCurrying.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBInternalHomAdjunctionRecovery),\n  Sigma.casesOn x fun C snd =>\n    Sigma.casesOn snd fun c snd =>\n      Sigma.casesOn snd fun m snd =>\n        Sigma.casesOn snd fun h snd =>\n          Sigma.casesOn snd fun X snd =>\n            Sigma.casesOn snd fun Y snd =>\n              Sigma.casesOn snd fun Z x =>\n                have e := (CategoryTheory.MonoidalClosed.internalHomAdjunction₂.adj X).homEquiv Y Z;\n                e.symm (e x) = x",

@@ -97,7 +97,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1022.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (E : Type) [inst : TopologicalSpace E] (z : JBHomotopyFactorOf E),\n  (z.f.trans z.g).toFun z.x =\n    ContinuousMap.HomotopyEquiv.Simps.apply z.g (ContinuousMap.HomotopyEquiv.Simps.apply z.f z.x)",
@@ -119,7 +119,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1022.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (E : Type) [inst : TopologicalSpace E] (z : JBHomotopyFactorOf E),\n  ContinuousMap.HomotopyEquiv.Simps.symm_apply (z.f.trans z.g) z.y = z.f.symm.toFun (z.g.symm.toFun z.y)",
@@ -141,7 +141,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1022.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (E : Type) [inst : TopologicalSpace E] (z : JBHomotopyFactorOf E),\n  (ContinuousMap.HomotopyEquiv.refl E).toFun z.x = z.x",

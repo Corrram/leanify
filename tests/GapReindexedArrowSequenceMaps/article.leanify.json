@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapReindexedArrowSequenceMaps.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFReInArSeMaQInputOf C),\n  ((CategoryTheory.ComposableArrows.whiskerLeftFunctor S.p).map S.a).app S.i = S.a.app (S.p.obj S.i)",

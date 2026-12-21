@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapLeftWhiskerCompositeComparisonValues.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFLeWhCoCvQInputOf C),\n  ((S.F.whiskeringLeftObjCompIso S.G).hom.app S.H).app S.X =\n    CategoryTheory.CategoryStruct.id\n      ((((CategoryTheory.Functor.whiskeringLeft C S.B S.E).obj (S.F.comp S.G)).obj S.H).obj S.X)",

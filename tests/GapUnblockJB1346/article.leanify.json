@@ -70,7 +70,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1346.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (z : JBQuiverTransposeOf),\n  (have x := z.A.transpose.toQuiver;\n    ↑((Matrix.transposePath z.q).comp (Matrix.transposePath z.p)).length) =\n    have x := z.A.transpose.toQuiver;\n    ↑((Matrix.transposePath z.q).length + (Matrix.transposePath z.p).length)",
@@ -92,7 +92,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1346.Proofs",
    "meaningful": "True",
    "lean": "∀ (z : JBQuiverTransposeOf), Nonempty (Quiver.Path z.j z.i)",
    "justification": "GapUnblockJB1346.Proofs.proof1",

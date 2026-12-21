@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapThinSkeletonArrowNaturality.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFThSkArNaVlQInputOf C),\n  have i := CategoryTheory.ThinSkeleton.mapNatTrans S.α;\n  CategoryTheory.CategoryStruct.comp ((CategoryTheory.ThinSkeleton.map S.F).map S.f) (i.app S.Y) =\n    CategoryTheory.CategoryStruct.comp (i.app S.X) ((CategoryTheory.ThinSkeleton.map S.G).map S.f)",

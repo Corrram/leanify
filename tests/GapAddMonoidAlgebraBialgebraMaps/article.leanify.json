@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapAddMonoidAlgebraBialgebraMaps.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBAddMonoidBialgMap),\n  Sigma.casesOn x fun R snd =>\n    Sigma.casesOn snd fun M snd =>\n      Sigma.casesOn snd fun N snd =>\n        Sigma.casesOn snd fun m snd =>\n          Sigma.casesOn snd fun n snd =>\n            Prod.casesOn snd fun f snd =>\n              Prod.casesOn snd fun x r =>\n                (AddMonoidAlgebra.mapDomainBialgHom (↑R) f) (AddMonoidAlgebra.single x r) =\n                  AddMonoidAlgebra.single (f x) r",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapAddMonoidAlgebraBialgebraMaps.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBAddMonoidBialgEquiv),\n  Sigma.casesOn x fun R snd =>\n    Sigma.casesOn snd fun M snd =>\n      Sigma.casesOn snd fun N snd =>\n        Sigma.casesOn snd fun m snd =>\n          Sigma.casesOn snd fun n snd =>\n            Prod.casesOn snd fun f x =>\n              have E := AddMonoidAlgebra.domCongrBialgEquiv (↑R) (↑R) f;\n              E.symm (E x) = x",

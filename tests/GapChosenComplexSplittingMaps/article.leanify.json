@@ -136,7 +136,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapChosenComplexSplittingMaps.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] [inst_1 : CategoryTheory.Abelian C] (x : ChosenComplexSplitting C),\n  ⟨x.snd.homologyData.left.H, ⟨x.snd.homologyData.right.H, x.snd.homologyData.iso.hom⟩⟩ =\n    ⟨x.snd.leftHomologyData.H, ⟨x.snd.leftHomologyData.H, CategoryTheory.CategoryStruct.id x.snd.leftHomologyData.H⟩⟩",
@@ -158,7 +158,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapChosenComplexSplittingMaps.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] [inst_1 : CategoryTheory.Abelian C] (x : ChosenComplexSplitting C),\n  ⟨x.fst.X₂, ⟨x.fst.X₁ ⊞ x.fst.X₃, x.snd.isoBinaryBiproduct.hom⟩⟩ =\n    ⟨x.fst.X₂, ⟨x.fst.X₁ ⊞ x.fst.X₃, CategoryTheory.Limits.biprod.lift x.snd.r x.fst.g⟩⟩",
@@ -180,7 +180,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapChosenComplexSplittingMaps.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] [inst_1 : CategoryTheory.Abelian C] (x : ChosenComplexSplitting C),\n  ⟨x.fst.op.unop.X₂, ⟨x.fst.op.unop.X₁, x.snd.op.unop.r⟩⟩ = ⟨x.fst.X₂, ⟨x.fst.X₁, x.snd.r⟩⟩",

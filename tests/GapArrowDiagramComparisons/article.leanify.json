@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapArrowDiagramComparisons.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBStructuredFunctorCone),\n  Sigma.casesOn x fun C snd =>\n    Sigma.casesOn snd fun c snd =>\n      Sigma.casesOn snd fun J snd =>\n        Sigma.casesOn snd fun j snd =>\n          Sigma.casesOn snd fun F snd =>\n            Sigma.casesOn snd fun G a =>\n              have e := G.toStructuredArrowIsoToStructuredArrow a.pt F a.π.app ⋯;\n              CategoryTheory.CategoryStruct.comp e.hom e.inv =\n                CategoryTheory.CategoryStruct.id (G.toStructuredArrow a.pt F a.π.app ⋯)",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapArrowDiagramComparisons.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBStructuredFunctorCocone),\n  Sigma.casesOn x fun C snd =>\n    Sigma.casesOn snd fun c snd =>\n      Sigma.casesOn snd fun J snd =>\n        Sigma.casesOn snd fun j snd =>\n          Sigma.casesOn snd fun F snd =>\n            Sigma.casesOn snd fun G a =>\n              have e := G.toCostructuredArrowIsoToCostructuredArrow F a.pt a.ι.app ⋯;\n              CategoryTheory.CategoryStruct.comp e.inv e.hom =\n                CategoryTheory.CategoryStruct.id\n                  ({ pt := a.pt, ι := { app := a.ι.app, naturality := ⋯ } }.toCostructuredArrow.comp\n                    (CategoryTheory.CostructuredArrow.pre G F\n                      { pt := a.pt, ι := { app := a.ι.app, naturality := ⋯ } }.pt))",

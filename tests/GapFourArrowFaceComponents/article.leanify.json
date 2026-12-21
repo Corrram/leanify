@@ -123,7 +123,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapFourArrowFaceComponents.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFFrArFcQInputOf C),\n  (CategoryTheory.ComposableArrows.fourδ₁Toδ₀ S.f S.g S.h S.k (CategoryTheory.CategoryStruct.comp S.f S.g) ⋯).app 0 =\n    S.f",
@@ -145,7 +145,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapFourArrowFaceComponents.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFFrArFcQInputOf C),\n  (CategoryTheory.ComposableArrows.fourδ₂Toδ₁ S.f S.g S.h S.k (CategoryTheory.CategoryStruct.comp S.f S.g)\n          (CategoryTheory.CategoryStruct.comp S.g S.h) ⋯ ⋯).app\n      1 =\n    S.g",
@@ -167,7 +167,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapFourArrowFaceComponents.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFFrArFcQInputOf C),\n  (CategoryTheory.ComposableArrows.fourδ₃Toδ₂ S.f S.g S.h S.k (CategoryTheory.CategoryStruct.comp S.g S.h)\n          (CategoryTheory.CategoryStruct.comp S.h S.k) ⋯ ⋯).app\n      2 =\n    S.h",
@@ -189,7 +189,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapFourArrowFaceComponents.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFFrArFcQInputOf C),\n  (CategoryTheory.ComposableArrows.fourδ₄Toδ₃ S.f S.g S.h S.k (CategoryTheory.CategoryStruct.comp S.h S.k) ⋯).app 3 =\n    S.k",

@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapPresheafRangeClosures.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFPsRgClQInputOf C),\n  CategoryTheory.CategoryStruct.comp (CategoryTheory.Subfunctor.toRangeSheafify S.J S.f)\n      (CategoryTheory.Subfunctor.sheafify S.J (CategoryTheory.Subfunctor.range S.f)).ι =\n    S.f",

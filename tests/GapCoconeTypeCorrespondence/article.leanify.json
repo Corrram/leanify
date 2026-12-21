@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapCoconeTypeCorrespondence.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFCoTyCrQInputOf C),\n  S.F.coconeTypesEquiv.symm (S.F.coconeTypesEquiv S.T) = S.T",

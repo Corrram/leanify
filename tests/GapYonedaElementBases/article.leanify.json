@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapYonedaElementBases.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFYnElBsQInputOf C),\n  ((CategoryTheory.Functor.Elements.costructuredArrowYonedaEquivalence S.F).functor.obj (Opposite.op S.e)).left =\n    Opposite.unop S.e.obj",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapYonedaElementBases.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFYnElBsQInputOf C),\n  (CategoryTheory.Functor.Elements.π S.F).leftOp.obj (Opposite.op S.e) = Opposite.unop S.e.obj",

@@ -148,7 +148,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1058.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (z : JBSheafImmersionOf),\n  (have x := z.hC;\n    z.w (AlgebraicGeometry.SheafedSpace.Γ.obj (Opposite.op z.X))) =\n    have x := z.hC;\n    z.w (z.X.sheaf.obj.obj (Opposite.op ⊤))",
@@ -170,7 +170,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1058.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (z : JBSheafImmersionOf),\n  have x := z.hC;\n  AlgebraicGeometry.SheafedSpace.forgetToPresheafedSpace.map z.f = z.f.hom",
@@ -192,7 +192,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1058.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (z : JBSheafImmersionOf),\n  let x := z.hC;\n  (AlgebraicGeometry.SheafedSpace.forget z.C).map z.f = z.f.hom.base",
@@ -214,7 +214,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1058.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (z : JBSheafImmersionOf),\n  have x := z.hC;\n  ↑(AlgebraicGeometry.SheafedSpace.unit ↑z.X.toPresheafedSpace).toPresheafedSpace = ↑z.X.toPresheafedSpace",
@@ -236,7 +236,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1058.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (z : JBSheafImmersionOf),\n  have x := z.hC;\n  CategoryTheory.CategoryStruct.comp z.X.restrictTopIso.inv z.X.restrictTopIso.hom =\n    CategoryTheory.CategoryStruct.id z.X",

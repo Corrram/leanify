@@ -175,7 +175,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB895.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (K : Type) [inst : CommRing K] (z : JBBlockPivotOf K) [_h : Invertible z.A],\n  (Nonempty (Invertible (Matrix.fromBlocks z.A z.B z.C z.D)) ↔ Nonempty (Invertible (z.D - z.C * ⅟z.A * z.B))) ∧\n    Function.Bijective ⇑(z.A.invertibleEquivFromBlocks₁₁Invertible z.B z.C z.D)",
@@ -197,7 +197,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB895.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (K : Type) [inst : CommRing K] (z : JBBlockPivotOf K) [_h : Invertible z.D],\n  (Nonempty (Invertible (Matrix.fromBlocks z.A z.B z.C z.D)) ↔ Nonempty (Invertible (z.A - z.B * ⅟z.D * z.C))) ∧\n    Function.Bijective ⇑(z.A.invertibleEquivFromBlocks₂₂Invertible z.B z.C z.D)",
@@ -219,7 +219,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB895.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (K : Type) [inst : CommRing K] (z : JBBlockPivotOf K),\n  (Nonempty (Invertible (Matrix.fromBlocks z.A z.B z.C z.D)) ↔\n      Nonempty (Invertible (Matrix.fromBlocks z.A z.B z.C z.D).det)) ∧\n    Function.Bijective ⇑(Matrix.fromBlocks z.A z.B z.C z.D).invertibleEquivDetInvertible",
@@ -241,7 +241,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB895.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (K : Type) [inst : CommRing K] (z : JBBlockPivotOf K),\n  (Nonempty (Invertible (Matrix.fromBlocks z.A z.B z.C z.D).transpose) ↔\n      Nonempty (Invertible (Matrix.fromBlocks z.A z.B z.C z.D))) ∧\n    Function.Bijective ⇑(Matrix.fromBlocks z.A z.B z.C z.D).transposeInvertibleEquivInvertible",
@@ -263,7 +263,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB895.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (K : Type) [inst : CommRing K] (z : JBBlockPivotOf K),\n  (Nonempty (Invertible (z.A.submatrix ⇑z.r ⇑z.c)) ↔ Nonempty (Invertible z.A)) ∧\n    Function.Bijective ⇑(z.A.submatrixEquivInvertibleEquivInvertible z.r z.c)",
@@ -285,7 +285,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB895.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (K : Type) [inst : CommRing K] (z : JBBlockPivotOf K),\n  (Nonempty (Invertible (Matrix.diagonal z.A.diag)) ↔ Nonempty (Invertible z.A.diag)) ∧\n    Function.Bijective ⇑(Matrix.diagonalInvertibleEquivInvertible z.A.diag)",

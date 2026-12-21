@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapFractionalIdealModules.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBFractionalIdealUnit),\n  Sigma.casesOn x fun R snd =>\n    Sigma.casesOn snd fun r snd =>\n      Sigma.casesOn snd fun S snd =>\n        Sigma.casesOn snd fun s snd =>\n          Sigma.casesOn snd fun a snd =>\n            Sigma.casesOn snd fun U snd =>\n              Prod.casesOn snd fun fst x =>\n                PLift.casesOn fst fun h =>\n                  have e := FractionalIdeal.unitsMulEquivSubmodule;\n                  e.symm (e x) = x",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapFractionalIdealModules.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBFractionalIdealNum),\n  Sigma.casesOn x fun R snd =>\n    Sigma.casesOn snd fun r snd =>\n      Sigma.casesOn snd fun S snd =>\n        Sigma.casesOn snd fun s snd =>\n          Sigma.casesOn snd fun a snd =>\n            Sigma.casesOn snd fun U snd =>\n              Prod.casesOn snd fun fst snd =>\n                PLift.casesOn fst fun h =>\n                  Prod.casesOn snd fun fst snd =>\n                    PLift.casesOn fst fun k =>\n                      Sigma.casesOn snd fun I x =>\n                        have e := I.equivNumOfIsLocalization;\n                        e.symm (e x) = x",

@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapParametrizedAdjointComponents.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFPaAdCoVlQInputOf C),\n  (CategoryTheory.ParametrizedAdjunction.mk' S.a ⋯).adj S.X = S.a S.X",

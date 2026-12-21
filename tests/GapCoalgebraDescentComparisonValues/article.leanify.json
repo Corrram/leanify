@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapCoalgebraDescentComparisonValues.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFCoaDeCoVQInputOf C),\n  (CategoryTheory.Pseudofunctor.toDescentDataAsCoalgebraCompCoalgebraEquivalenceFunctorIso Unit S.f).hom.app S.A =\n    CategoryTheory.CategoryStruct.id\n      (((S.F.toDescentDataAsCoalgebra fun x => S.f).comp\n            (CategoryTheory.Pseudofunctor.DescentDataAsCoalgebra.coalgebraEquivalence S.F Unit S.f).functor).obj\n        S.A)",

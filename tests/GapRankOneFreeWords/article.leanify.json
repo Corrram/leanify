@@ -97,7 +97,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapRankOneFreeWords.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : OneLetterGroupWord), FreeGroup.mulEquivIntOfUnique.symm (Multiplicative.ofAdd (FreeGroup.equivIntOfUnique x)) = x",
@@ -119,7 +119,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapRankOneFreeWords.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : OneLetterAddWord), FreeAddGroup.addEquivIntOfUnique.symm (FreeAddGroup.addEquivIntOfUnique x) = x",
@@ -141,7 +141,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapRankOneFreeWords.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : OneLetterAbelianWord), (FreeAbelianGroup.uniqueEquiv Unit).symm ((FreeAbelianGroup.uniqueEquiv Unit) x) = x",

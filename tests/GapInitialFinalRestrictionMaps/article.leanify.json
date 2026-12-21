@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapInitialFinalRestrictionMaps.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (A : JFInFnRsQInitialInputOf C),\n  have e := CategoryTheory.Functor.Initial.limIso A.F;\n  CategoryTheory.CategoryStruct.comp (e.hom.app A.G) (e.inv.app A.G) =\n    CategoryTheory.CategoryStruct.id\n      ((((CategoryTheory.Functor.whiskeringLeft (↑A.J) (↑A.K) C).obj A.F).comp CategoryTheory.Limits.lim).obj A.G)",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapInitialFinalRestrictionMaps.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (A : JFInFnRsQFinalInputOf C),\n  have e := CategoryTheory.Functor.Final.colimIso A.F;\n  CategoryTheory.CategoryStruct.comp (e.hom.app A.G) (e.inv.app A.G) =\n    CategoryTheory.CategoryStruct.id\n      ((((CategoryTheory.Functor.whiskeringLeft (↑A.J) (↑A.K) C).obj A.F).comp CategoryTheory.Limits.colim).obj A.G)",

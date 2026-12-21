@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapAddMonObjectIsoComponents.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFAddMonObIsoCpQInputOf C),\n  (CategoryTheory.AddMon.mkIso' S.e).hom.hom = S.e.hom",

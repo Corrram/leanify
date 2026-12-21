@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapCommutativePresheafTransfers.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (X : Type) [inst : SmallCategory X] (D : CommutativePresheafTransferInput X),\n  (have e := PresheafOfModulesOfCommRing.pullbackPushforwardAdjunction D.f;\n    ⟨D, (e.homEquiv D.M D.N) D.g⟩) =\n    have e := PresheafOfModulesOfCommRing.pullbackPushforwardAdjunction D.f;\n    ⟨D, CategoryTheory.CategoryStruct.comp (e.unit.app D.M) ((PresheafOfModulesOfCommRing.pushforward D.f).map D.g)⟩",

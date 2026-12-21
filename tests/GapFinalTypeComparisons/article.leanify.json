@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapFinalTypeComparisons.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBInitialSectionsTest),\n  Sigma.casesOn x fun C snd =>\n    Sigma.casesOn snd fun c snd =>\n      Sigma.casesOn snd fun F snd =>\n        Sigma.casesOn snd fun P snd =>\n          Prod.casesOn snd fun fst snd =>\n            PLift.casesOn fst fun h => Prod.casesOn snd fun x y => F.sectionsPrecomp x = F.sectionsPrecomp y → x = y",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapFinalTypeComparisons.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBFinalColimitTest),\n  Sigma.casesOn x fun C snd =>\n    Sigma.casesOn snd fun c snd =>\n      Sigma.casesOn snd fun F snd =>\n        Sigma.casesOn snd fun P snd =>\n          Prod.casesOn snd fun fst snd =>\n            PLift.casesOn fst fun h =>\n              Prod.casesOn snd fun x y => F.colimitTypePrecomp P x = F.colimitTypePrecomp P y → x = y",

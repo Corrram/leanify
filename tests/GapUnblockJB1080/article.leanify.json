@@ -96,7 +96,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1080.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (z : JBSheafChangeOf),\n  (have i := AlgebraicGeometry.PresheafedSpace.isoOfComponents z.e z.a;\n    z.w i.hom.base) =\n    z.w z.e.hom",
@@ -118,7 +118,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1080.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (z : JBSheafChangeOf),\n  let i := AlgebraicGeometry.PresheafedSpace.isoOfComponents z.e z.a;\n  (AlgebraicGeometry.PresheafedSpace.sheafIsoOfIso i).hom = z.a.inv",
@@ -140,7 +140,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1080.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (z : JBSheafChangeOf),\n  (TopCat.Sheaf.pushforwardForgetIso Type z.e.hom).hom.app z.X.sheaf =\n    CategoryTheory.CategoryStruct.id\n      (((TopCat.Sheaf.pushforward Type z.e.hom).comp (TopCat.Sheaf.forget Type ↑z.Y.toPresheafedSpace)).obj z.X.sheaf)",

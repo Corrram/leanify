@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapClassFunctorCompositionValues.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (S : JFClFuCoVlQInputOf),\n  CategoryTheory.isomorphismClasses.map (CategoryTheory.CategoryStruct.comp S.F S.G) =\n    CategoryTheory.CategoryStruct.comp (CategoryTheory.isomorphismClasses.map S.F)\n      (CategoryTheory.isomorphismClasses.map S.G)",

@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapIndParallelPairReconstruction.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFInPaPrRQInputOf C),\n  S.f =\n      (CategoryTheory.NonemptyParallelPairPresentationAux.isColimit₁ S.f S.g S.P S.Q).map\n        { pt := S.B, ι := CategoryTheory.NonemptyParallelPairPresentationAux.ι₂ S.f S.g S.P S.Q }\n        (CategoryTheory.Functor.whiskerRight (CategoryTheory.NonemptyParallelPairPresentationAux.ϕ S.f S.g S.P S.Q)\n          CategoryTheory.yoneda) ∧\n    S.g =\n      (CategoryTheory.NonemptyParallelPairPresentationAux.isColimit₁ S.f S.g S.P S.Q).map\n        { pt := S.B, ι := CategoryTheory.NonemptyParallelPairPresentationAux.ι₂ S.f S.g S.P S.Q }\n        (CategoryTheory.Functor.whiskerRight (CategoryTheory.NonemptyParallelPairPresentationAux.ψ S.f S.g S.P S.Q)\n          CategoryTheory.yoneda)",

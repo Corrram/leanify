@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapCochainHomotopyShifts.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBShiftedCochainHomotopy),\n  Sigma.casesOn x fun C snd =>\n    Sigma.casesOn snd fun c snd =>\n      Sigma.casesOn snd fun a snd =>\n        Sigma.casesOn snd fun K snd =>\n          Sigma.casesOn snd fun L snd =>\n            Sigma.casesOn snd fun f snd =>\n              Sigma.casesOn snd fun g snd =>\n                Prod.casesOn snd fun h snd =>\n                  Prod.casesOn snd fun d n =>\n                    have h := h.shift d;\n                    ((CategoryTheory.shiftFunctor (CochainComplex C ℤ) d).map f).f n =\n                      (dNext n) h.hom + (prevD n) h.hom +\n                        ((CategoryTheory.shiftFunctor (CochainComplex C ℤ) d).map g).f n",

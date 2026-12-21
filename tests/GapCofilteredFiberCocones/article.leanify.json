@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapCofilteredFiberCocones.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFCfFbCcQInputOf C),\n  (CategoryTheory.GrothendieckTopology.Point.presheafFiberOfIsCofilteredCocone S.p ⋯ S.P).ι.app (Opposite.op S.U) =\n    CategoryTheory.GrothendieckTopology.Point.toPresheafFiberOfIsCofiltered S.p ⋯ S.U S.P",

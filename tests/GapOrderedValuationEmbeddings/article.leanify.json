@@ -97,7 +97,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapOrderedValuationEmbeddings.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBRankOneStrict),\n  Sigma.casesOn x fun R snd =>\n    Sigma.casesOn snd fun r snd =>\n      Sigma.casesOn snd fun G snd =>\n        Sigma.casesOn snd fun g snd => Sigma.casesOn snd fun v h => StrictMono ⇑(Valuation.RankOne.hom v)",
@@ -119,7 +119,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapOrderedValuationEmbeddings.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBRankOneRelationStrict),\n  Sigma.casesOn x fun R snd =>\n    Sigma.casesOn snd fun r snd => Sigma.casesOn snd fun v h => StrictMono ⇑h.rankLeOneStruct.emb",
@@ -141,7 +141,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapOrderedValuationEmbeddings.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBDiscreteValueStrict),\n  Sigma.casesOn x fun R snd =>\n    Sigma.casesOn snd fun r snd =>\n      Sigma.casesOn snd fun G snd =>\n        Sigma.casesOn snd fun g snd =>\n          Sigma.casesOn snd fun v snd =>\n            PLift.casesOn snd fun h => StrictMono ⇑(Valuation.IsRankOneDiscrete.valueGroup₀_equiv_withZeroMulInt v)",

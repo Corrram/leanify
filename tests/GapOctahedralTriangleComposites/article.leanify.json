@@ -98,7 +98,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapOctahedralTriangleComposites.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] [inst_1 : CategoryTheory.Preadditive C]\n  [inst_2 : CategoryTheory.Limits.HasZeroObject C] [inst_3 : PretriangulatedCat C] (S : JFHShConeOf C),\n  CategoryTheory.CategoryStruct.comp S.o.triangleMorphism₁.hom₃ S.o.triangleMorphism₂.hom₃ = 0",
@@ -120,7 +120,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapOctahedralTriangleComposites.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] [inst_1 : CategoryTheory.Preadditive C]\n  [inst_2 : CategoryTheory.Limits.HasZeroObject C] [inst_3 : PretriangulatedCat C] (S : JFHShFibreOf C),\n  CategoryTheory.CategoryStruct.comp (CategoryTheory.Triangulated.Octahedron'.triangleMorphism₁ ⋯ ⋯ ⋯ ⋯ S.o).hom₁\n      (CategoryTheory.Triangulated.Octahedron'.triangleMorphism₂ ⋯ ⋯ ⋯ ⋯ S.o).hom₁ =\n    0",

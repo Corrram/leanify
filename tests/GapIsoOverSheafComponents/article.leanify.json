@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapIsoOverSheafComponents.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFIsoOvShVQInputOf C),\n  (CategoryTheory.ConcreteCategory.hom ((CategoryTheory.Functor.IsCoverDense.isoOver S.α S.X).hom.app S.Y)) S.f =\n    CategoryTheory.CategoryStruct.comp S.f (S.α.hom.app S.Y)",

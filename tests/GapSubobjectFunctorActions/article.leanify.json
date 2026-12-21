@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapSubobjectFunctorActions.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBSubobjectBinaryAction),\n  Sigma.casesOn x fun C snd =>\n    Sigma.casesOn snd fun c snd =>\n      Sigma.casesOn snd fun X snd =>\n        Sigma.casesOn snd fun Y snd =>\n          Sigma.casesOn snd fun Z snd =>\n            Prod.casesOn snd fun F a =>\n              (CategoryTheory.Subobject.lower₂ F).map (CategoryTheory.CategoryStruct.id a) =\n                CategoryTheory.CategoryStruct.id ((CategoryTheory.Subobject.lower₂ F).obj a)",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapSubobjectFunctorActions.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBSubobjectLowerAdjunction),\n  Sigma.casesOn x fun C snd =>\n    Sigma.casesOn snd fun c snd =>\n      Sigma.casesOn snd fun X snd =>\n        Sigma.casesOn snd fun Y snd =>\n          Sigma.casesOn snd fun F snd =>\n            Sigma.casesOn snd fun G snd =>\n              Sigma.casesOn snd fun A snd =>\n                Sigma.casesOn snd fun B snd =>\n                  Prod.casesOn snd fun h x =>\n                    have e := (CategoryTheory.Subobject.lowerAdjunction h).homEquiv A B;\n                    e.symm (e x) = x",

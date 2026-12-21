@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapFreeGroupoidIdentityValues.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFFrGoIdVQInputOf C),\n  (CategoryTheory.FreeGroupoid.mapId C).hom.app S.X = CategoryTheory.CategoryStruct.id S.X",

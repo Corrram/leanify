@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapGroupPresentationValues.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (D : GroupPresentationClass),\n  ⟨⟨D.fst, D.fst.P.presentedGroupEquiv D.snd⟩.fst,\n      ⟨D.fst, D.fst.P.presentedGroupEquiv D.snd⟩.fst.P.presentedGroupEquiv.symm\n        ⟨D.fst, D.fst.P.presentedGroupEquiv D.snd⟩.snd⟩ =\n    D",

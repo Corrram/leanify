@@ -97,7 +97,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapResidueFieldUniversalMaps.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBIdealResidueMap),\n  Sigma.casesOn x fun R snd =>\n    Sigma.casesOn snd fun r snd =>\n      Sigma.casesOn snd fun S snd =>\n        Sigma.casesOn snd fun s snd =>\n          Sigma.casesOn snd fun P snd =>\n            Sigma.casesOn snd fun Q snd =>\n              Sigma.casesOn snd fun f snd =>\n                Prod.casesOn snd fun h x =>\n                  (Ideal.ResidueField.map P.asIdeal Q.asIdeal f ⋯) ((algebraMap R P.asIdeal.ResidueField) x) =\n                    (algebraMap S Q.asIdeal.ResidueField) (f x)",
@@ -119,7 +119,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapResidueFieldUniversalMaps.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBIdealResidueLift),\n  Sigma.casesOn x fun R snd =>\n    Sigma.casesOn snd fun r snd =>\n      Sigma.casesOn snd fun S snd =>\n        Sigma.casesOn snd fun s snd =>\n          Sigma.casesOn snd fun P snd =>\n            Sigma.casesOn snd fun f snd =>\n              Prod.casesOn snd fun h snd =>\n                Prod.casesOn snd fun g x =>\n                  (Ideal.ResidueField.lift P.asIdeal f ⋯ ⋯) ((algebraMap R P.asIdeal.ResidueField) x) = f x",
@@ -141,7 +141,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapResidueFieldUniversalMaps.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBIdealResidueField),\n  Sigma.casesOn x fun K snd =>\n    Sigma.casesOn snd fun k snd =>\n      Prod.casesOn snd fun P x => P.asIdeal.algEquivResidueFieldOfField x = (algebraMap K P.asIdeal.ResidueField) x",

@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1370.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (R : Type) [inst : Ring R] (z : JBRingNormProjectionsOf R), z.p.toAddGroupNorm z.x = z.p z.x",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1370.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (R : Type) [inst : Ring R] (z : JBRingNormProjectionsOf R), z.p.toAddGroupNorm (z.x + z.y) ≤ z.p z.x + z.p z.y",

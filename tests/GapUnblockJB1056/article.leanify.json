@@ -96,7 +96,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1056.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (z : JBLocalGlueMapsOf),\n  z.w (CategoryTheory.CategoryStruct.comp (z.D.toSheafedSpaceGlueData.ι z.i) z.D.isoSheafedSpace.inv) =\n    z.w (AlgebraicGeometry.LocallyRingedSpace.Hom.toShHom (z.D.ι z.i))",
@@ -118,7 +118,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1056.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (z : JBLocalGlueMapsOf), Nonempty (CategoryTheory.Limits.IsLimit (z.D.vPullbackCone z.i z.j))",
@@ -140,7 +140,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1056.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (z : JBLocalGlueMapsOf),\n  CategoryTheory.CategoryStruct.comp z.D.isoSheafedSpace.hom z.D.isoSheafedSpace.inv =\n    CategoryTheory.CategoryStruct.id z.D.glued.toSheafedSpace",

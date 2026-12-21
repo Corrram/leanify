@@ -149,7 +149,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB857.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (z : JBRelativeStageOf),\n  CategoryTheory.CategoryStruct.comp (SSet.relativeCellComplexOfMono.t z.i z.d)\n      (SSet.relativeCellComplexOfMono.r z.i z.d) =\n    CategoryTheory.CategoryStruct.comp (SSet.relativeCellComplexOfMono.l z.i z.d)\n      (SSet.relativeCellComplexOfMono.b z.i z.d)",
@@ -171,7 +171,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB857.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (z : JBRelativeStageOf),\n  CategoryTheory.CategoryStruct.comp z.c.ιSigmaBoundary (SSet.relativeCellComplexOfMono.l z.i z.d) =\n    CategoryTheory.CategoryStruct.comp (SSet.boundary z.d).ι z.c.ιSigmaStdSimplex",
@@ -193,7 +193,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB857.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (z : JBRelativeStageOf),\n  CategoryTheory.CategoryStruct.comp z.c.ιSigmaStdSimplex\n      (CategoryTheory.CategoryStruct.comp (SSet.relativeCellComplexOfMono.b z.i z.d)\n        ((SSet.skeletonOfMono z.i) (z.d + 1)).ι) =\n    z.c.map",
@@ -215,7 +215,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB857.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (z : JBRelativeStageOf),\n  have x := ⋯;\n  (SSet.relativeCellComplexOfMono z.i).F.obj z.d = ((SSet.skeletonOfMono z.i) z.d).toSSet",
@@ -237,7 +237,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB857.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (z : JBRelativeStageOf), SSet.relativeCellComplexCellsEquiv.symm (SSet.relativeCellComplexCellsEquiv z.e) = z.e",

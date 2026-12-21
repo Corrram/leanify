@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapHypercoverMultiforkSelfLifts.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFHyMuSeLfVQInputOf C),\n  (S.V.isLimitMultifork S.P).lift (S.V.multifork S.P.obj) = CategoryTheory.CategoryStruct.id (S.V.multifork S.P.obj).pt",

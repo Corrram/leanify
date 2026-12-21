@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapModuleSheafificationComparisons.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBModuleSheafificationsheafificationCompToSheaf),\n  Sigma.casesOn x fun C snd =>\n    Sigma.casesOn snd fun c snd =>\n      Sigma.casesOn snd fun J snd =>\n        Sigma.casesOn snd fun R snd =>\n          Sigma.casesOn snd fun S snd =>\n            Sigma.casesOn snd fun f snd =>\n              Prod.casesOn snd fun fst snd =>\n                PLift.casesOn fst fun h =>\n                  PLift.casesOn snd fun k =>\n                    have e := PresheafOfModules.sheafificationCompToSheaf f;\n                    CategoryTheory.CategoryStruct.comp e.hom e.inv =\n                      CategoryTheory.CategoryStruct.id\n                        ((PresheafOfModules.sheafification f).comp (SheafOfModules.toSheaf R))",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapModuleSheafificationComparisons.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBModuleSheafificationsheafificationCompForgetCompToPresheaf),\n  Sigma.casesOn x fun C snd =>\n    Sigma.casesOn snd fun c snd =>\n      Sigma.casesOn snd fun J snd =>\n        Sigma.casesOn snd fun R snd =>\n          Sigma.casesOn snd fun S snd =>\n            Sigma.casesOn snd fun f snd =>\n              Prod.casesOn snd fun fst snd =>\n                PLift.casesOn fst fun h =>\n                  PLift.casesOn snd fun k =>\n                    have e := PresheafOfModules.sheafificationCompForgetCompToPresheaf f;\n                    CategoryTheory.CategoryStruct.comp e.hom e.inv =\n                      CategoryTheory.CategoryStruct.id\n                        ((PresheafOfModules.sheafification f).comp\n                          ((SheafOfModules.forget R).comp (PresheafOfModules.toPresheaf R.obj)))",

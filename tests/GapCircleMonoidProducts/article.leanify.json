@@ -70,7 +70,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapCircleMonoidProducts.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (D : QuasiProductPiInput), ⟨D, (PreQuasiregular.toPi D.A) D.v⟩ = ⟨D, fun i => { val := D.v.val i }⟩",
@@ -91,7 +91,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapCircleMonoidProducts.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (D : QuasiProductProdInput),\n  ⟨D, (PreQuasiregular.toProd D.A D.B) D.v⟩ = ⟨D, ({ val := D.v.val.1 }, { val := D.v.val.2 })⟩",

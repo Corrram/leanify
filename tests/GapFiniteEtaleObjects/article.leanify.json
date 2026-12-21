@@ -97,7 +97,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapFiniteEtaleObjects.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBEtaleObject),\n  Sigma.casesOn x fun R snd =>\n    Sigma.casesOn snd fun r snd =>\n      Sigma.casesOn snd fun S snd =>\n        Sigma.casesOn snd fun s snd =>\n          Sigma.casesOn snd fun a snd =>\n            Prod.casesOn snd fun fst snd =>\n              PLift.casesOn fst fun h =>\n                Prod.casesOn snd fun fst x =>\n                  PLift.casesOn fst fun g =>\n                    have A := CommAlgCat.FiniteEtale.of R S;\n                    CommAlgCat.finite R A.obj ∧\n                      CommAlgCat.etale R A.obj ∧\n                        (CommAlgCat.Hom.hom (CommAlgCat.FiniteEtale.ofHom (AlgHom.id R S)).hom) x = x",
@@ -118,7 +118,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapFiniteEtaleObjects.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBEtaleIso),\n  Sigma.casesOn x fun R snd =>\n    Sigma.casesOn snd fun r snd =>\n      Sigma.casesOn snd fun S snd =>\n        Sigma.casesOn snd fun s snd =>\n          Sigma.casesOn snd fun a snd =>\n            Prod.casesOn snd fun fst snd =>\n              PLift.casesOn fst fun h =>\n                Prod.casesOn snd fun fst f =>\n                  PLift.casesOn fst fun g =>\n                    let A := CommAlgCat.FiniteEtale.of R S;\n                    have e := CommAlgCat.FiniteEtale.isoMk f;\n                    CategoryTheory.CategoryStruct.comp e.hom e.inv = CategoryTheory.CategoryStruct.id A",
@@ -140,7 +140,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapFiniteEtaleObjects.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBEtaleBaseSelf),\n  Sigma.casesOn x fun R snd =>\n    Sigma.casesOn snd fun r A =>\n      have e := (CommAlgCat.FiniteEtale.baseChangeSelfIso R).app A;\n      CategoryTheory.CategoryStruct.comp e.hom e.inv =\n        CategoryTheory.CategoryStruct.id ((CommAlgCat.FiniteEtale.baseChange R R).obj A)",

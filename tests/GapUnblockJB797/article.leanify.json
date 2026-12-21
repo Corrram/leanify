@@ -175,7 +175,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB797.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (E : Type) [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E] (z : JBMultiTensorOf E),\n  (PiTensorProduct.map fun i => ↑(z.a i)) ((PiTensorProduct.tprod ℝ) z.x) =\n    (PiTensorProduct.tprod ℝ) fun i => (z.a i) (z.x i)",
@@ -197,7 +197,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB797.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (E : Type) [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E] (z : JBMultiTensorOf E),\n  (PiTensorProduct.mapMonoidHom fun i => ↑(z.a i)) = PiTensorProduct.map fun i => ↑(z.a i)",
@@ -219,7 +219,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB797.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (E : Type) [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E] (z : JBMultiTensorOf E),\n  ((PiTensorProduct.mapMultilinear ℝ (fun x => E) fun x => E) fun i => ↑(z.a i)) = PiTensorProduct.map fun i => ↑(z.a i)",
@@ -241,7 +241,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB797.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (E : Type) [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E] (z : JBMultiTensorOf E),\n  (PiTensorProduct.piTensorHomMap ((PiTensorProduct.tprod ℝ) fun i => ↑(z.a i))) ((PiTensorProduct.tprod ℝ) z.x) =\n    (PiTensorProduct.tprod ℝ) fun i => (z.a i) (z.x i)",
@@ -263,7 +263,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB797.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (E : Type) [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E] (z : JBMultiTensorOf E),\n  ((PiTensorProduct.map₂ z.b) ((PiTensorProduct.tprod ℝ) z.x)) ((PiTensorProduct.tprod ℝ) z.y) =\n    (PiTensorProduct.tprod ℝ) fun i => ((z.b i) (z.x i)) (z.y i)",
@@ -285,7 +285,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB797.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (E : Type) [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E] (z : JBMultiTensorOf E),\n  ((PiTensorProduct.piTensorHomMap₂ ((PiTensorProduct.tprod ℝ) z.b)) ((PiTensorProduct.tprod ℝ) z.x))\n      ((PiTensorProduct.tprod ℝ) z.y) =\n    (PiTensorProduct.tprod ℝ) fun i => ((z.b i) (z.x i)) (z.y i)",

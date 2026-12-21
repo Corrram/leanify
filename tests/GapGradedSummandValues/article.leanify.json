@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapGradedSummandValues.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFGrSmVaQInputOf C),\n  S.X.ιMapObjOrZero S.p S.i (S.p S.i) = S.X.ιMapObj S.p S.i (S.p S.i) ⋯",

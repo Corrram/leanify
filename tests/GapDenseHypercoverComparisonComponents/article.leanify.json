@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapDenseHypercoverComparisonComponents.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFDeHyCpCoVQInputOf C),\n  have i := CategoryTheory.Functor.OneHypercoverDenseData.essSurj.presheafObjObjIso S.a S.G S.X;\n  i.hom = CategoryTheory.Functor.OneHypercoverDenseData.essSurj.presheafObjObjIso.hom S.a S.G S.X ∧\n    i.inv = CategoryTheory.Functor.OneHypercoverDenseData.essSurj.presheafObjObjIso.inv S.a S.G S.X",

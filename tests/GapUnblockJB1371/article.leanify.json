@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1371.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (R : Type) [inst : Ring R] (z : JBRingNormProjectionsOf R), z.q.toAddGroupNorm z.x = z.q.toMonoidWithZeroHom z.x",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1371.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (R : Type) [inst : Ring R] (z : JBRingNormProjectionsOf R),\n  z.q.toAddGroupNorm (z.x * z.y) = z.q.toMonoidWithZeroHom z.x * z.q.toMonoidWithZeroHom z.y",

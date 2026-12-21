@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapFiniteExhaustionProducts.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBExhaustionProduct),\n  Sigma.casesOn x fun s snd =>\n    Sigma.casesOn snd fun t snd => Prod.casesOn snd fun F G => ∀ (n : ℕ), (F.prod G) n = (F n).prod (G n)",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapFiniteExhaustionProducts.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBAdjoinedSetPoint),\n  Sigma.casesOn x fun s snd => Subtype.casesOn snd fun x h => (Set.subtypeInsertEquivOption h) ⟨x, ⋯⟩ = none",

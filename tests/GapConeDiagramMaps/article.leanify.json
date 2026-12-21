@@ -58,7 +58,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapConeDiagramMaps.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] [inst_1 : CategoryTheory.Abelian C] (x : ConeDiagramPoint C),\n  ⟨((HomotopyCategory.composableArrowsFunctor C).obj x.1).X x.2,\n      ⟨((HomotopyCategory.composableArrowsFunctor C).obj x.1).X (x.2 + 1),\n        ((HomotopyCategory.composableArrowsFunctor C).obj x.1).d x.2 (x.2 + 1)⟩⟩ =\n    ⟨(CochainComplex.mappingCone (x.1.map' 0 1 JBHomologySegmentMapTwoProperty._proof_5 ConeDiagramExplicit._proof_3)).X\n        x.2,\n      ⟨(CochainComplex.mappingCone\n              (x.1.map' 0 1 JBHomologySegmentMapTwoProperty._proof_5 ConeDiagramExplicit._proof_3)).X\n          (x.2 + 1),\n        (CochainComplex.mappingCone\n              (x.1.map' 0 1 JBHomologySegmentMapTwoProperty._proof_5 ConeDiagramExplicit._proof_3)).d\n          x.2 (x.2 + 1)⟩⟩",

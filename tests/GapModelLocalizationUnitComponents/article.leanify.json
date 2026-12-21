@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapModelLocalizationUnitComponents.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFMoLoUnCQInputOf C),\n  have e := (CategoryTheory.Localization.equivalenceFromModel S.L S.W).unitIso.app S.X;\n  CategoryTheory.CategoryStruct.comp e.hom e.inv =\n    CategoryTheory.CategoryStruct.id ((CategoryTheory.Functor.id S.W.Localization).obj S.X)",

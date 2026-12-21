@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapQuasicoherentSectionImages.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (X : Type) [inst : SmallCategory X] (D : QuasicoherentMarkedIso X),\n  ⟨D, ((SheafOfModules.QuasicoherentData.ofIsIso D.f.hom D.H).localGeneratorsData.generators D.i).s D.j⟩ =\n    ⟨D,\n      (SheafOfModules.Presentation.ofIsIso (SheafOfModules.Hom.over D.f.hom (D.H.X D.i))\n              (D.H.presentation D.i)).generators.s\n        D.j⟩",

@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapSheafPointCompositeMaps.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFShPtCoMaQInputOf C),\n  CategoryTheory.GrothendieckTopology.Point.Hom.sheafFiber (CategoryTheory.CategoryStruct.comp S.f S.g) =\n    CategoryTheory.CategoryStruct.comp (CategoryTheory.GrothendieckTopology.Point.Hom.sheafFiber S.g)\n      (CategoryTheory.GrothendieckTopology.Point.Hom.sheafFiber S.f)",

@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapFilteredTriangleChoices.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFFiTrCQUpperInputOf C),\n  CategoryTheory.IsFiltered.toSup S.O S.H ⋯ =\n    CategoryTheory.CategoryStruct.comp S.f (CategoryTheory.IsFiltered.toSup S.O S.H ⋯)",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapFilteredTriangleChoices.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFFiTrCQLowerInputOf C),\n  CategoryTheory.IsCofiltered.infTo S.O S.H ⋯ =\n    CategoryTheory.CategoryStruct.comp (CategoryTheory.IsCofiltered.infTo S.O S.H ⋯) S.f",

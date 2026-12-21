@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapPastedLeftExtensionUniversality.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFPaLeExUnVlQInputOf C),\n  have i := CategoryTheory.Functor.LeftExtension.isUniversalOfPrecomp₂ S.α S.u S.v;\n  ∀ (j : CategoryTheory.StructuredArrow.IsUniversal S.B), i = j",

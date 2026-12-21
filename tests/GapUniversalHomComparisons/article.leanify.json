@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUniversalHomComparisons.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBChosenHomIsolimit),\n  Sigma.casesOn x fun C snd =>\n    Sigma.casesOn snd fun c snd =>\n      Sigma.casesOn snd fun J snd =>\n        Sigma.casesOn snd fun j snd =>\n          Sigma.casesOn snd fun F snd =>\n            Prod.casesOn snd fun fst X =>\n              PLift.casesOn fst fun h =>\n                have e := CategoryTheory.Limits.limit.homIso F X;\n                CategoryTheory.CategoryStruct.comp e.hom e.inv =\n                  CategoryTheory.CategoryStruct.id (ULift.{0, 0} (X ⟶ CategoryTheory.Limits.limit F))",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUniversalHomComparisons.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBChosenHomIsocolimit),\n  Sigma.casesOn x fun C snd =>\n    Sigma.casesOn snd fun c snd =>\n      Sigma.casesOn snd fun J snd =>\n        Sigma.casesOn snd fun j snd =>\n          Sigma.casesOn snd fun F snd =>\n            Prod.casesOn snd fun fst X =>\n              PLift.casesOn fst fun h =>\n                have e := CategoryTheory.Limits.colimit.homIso F X;\n                CategoryTheory.CategoryStruct.comp e.inv e.hom = CategoryTheory.CategoryStruct.id (F.cocones.obj X)",

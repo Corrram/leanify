@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapRootPowerBasisModels.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBPowerBasisQuotient),\n  Sigma.casesOn x fun R snd =>\n    Sigma.casesOn snd fun r snd =>\n      Sigma.casesOn snd fun S snd =>\n        Sigma.casesOn snd fun s snd =>\n          Sigma.casesOn snd fun a snd =>\n            Sigma.casesOn snd fun P snd =>\n              Sigma.casesOn snd fun I x =>\n                have e := P.quotientEquivQuotientMinpolyMap I;\n                e.symm (e x) = x",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapRootPowerBasisModels.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBPowerBasisRoot),\n  Sigma.casesOn x fun R snd =>\n    Sigma.casesOn snd fun r snd =>\n      Sigma.casesOn snd fun S snd =>\n        Sigma.casesOn snd fun s snd =>\n          Sigma.casesOn snd fun a snd =>\n            Sigma.casesOn snd fun P snd =>\n              Sigma.casesOn snd fun f snd =>\n                Prod.casesOn snd fun fst snd =>\n                  PLift.casesOn fst fun h =>\n                    Prod.casesOn snd fun fst x =>\n                      PLift.casesOn fst fun k =>\n                        have e := AdjoinRoot.equiv' f P h k;\n                        e (e.symm x) = x",

@@ -97,7 +97,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapEtaleCoefficientSheaves.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBAdicVanish),\n  Sigma.casesOn x fun X snd =>\n    Prod.casesOn snd fun h snd => Subtype.casesOn snd fun p hp => CategoryTheory.Limits.IsZero (X.ellAdicSheaf p)",
@@ -119,7 +119,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapEtaleCoefficientSheaves.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBContinuousMapLift),\n  Prod.casesOn x fun T X =>\n    have e := (AlgebraicGeometry.continuousMapPresheafIsoUlift ↑T).app (Opposite.op X);\n    CategoryTheory.CategoryStruct.comp e.hom e.inv =\n      CategoryTheory.CategoryStruct.id ((AlgebraicGeometry.continuousMapPresheaf ↑T).obj (Opposite.op X))",
@@ -141,7 +141,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapEtaleCoefficientSheaves.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBContinuousMapForget),\n  have X := x;\n  have e := (AlgebraicGeometry.continuousMapPresheafAbForgetIso ℤ).app (Opposite.op X);\n  CategoryTheory.CategoryStruct.comp e.inv e.hom =\n    CategoryTheory.CategoryStruct.id ((AlgebraicGeometry.continuousMapPresheaf ℤ).obj (Opposite.op X))",

@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapSubobjectRestrictionChains.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] [inst_1 : CategoryTheory.Limits.HasPullbacks C] (S : JFSbRsChQInputOf C),\n  ⟨S.X,\n      (CategoryTheory.ConcreteCategory.hom\n          ((CategoryTheory.Subobject.functor C).map (CategoryTheory.CategoryStruct.comp S.f S.g).op))\n        S.A⟩ =\n    ⟨S.X, (CategoryTheory.Subobject.pullback S.f).obj ((CategoryTheory.Subobject.pullback S.g).obj S.A)⟩",

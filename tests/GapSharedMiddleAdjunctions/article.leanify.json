@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapSharedMiddleAdjunctions.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFDBdQuadOf C),\n  S.snd.snd.snd.snd.snd.leftTriple.adj₂ = S.snd.snd.snd.snd.snd.rightTriple.adj₁",

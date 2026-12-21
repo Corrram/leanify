@@ -44,7 +44,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapCentralSquareZeroKernels.Proofs",
    "meaningful": "True",
    "lean": "∀ (D : CentralSquareZeroInput), ⟨D, TrivSqZeroExt.kerIdeal D.R D.M ^ 2⟩ = ⟨D, ⊥⟩",
    "justification": "GapCentralSquareZeroKernels.Proofs.proof0",

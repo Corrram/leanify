@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapEquivariantSemiringInverses.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBSemiringInverseSample),\n  Sigma.casesOn x fun M snd =>\n    Sigma.casesOn snd fun m snd =>\n      Sigma.casesOn snd fun R snd =>\n        Sigma.casesOn snd fun r snd =>\n          Sigma.casesOn snd fun a snd =>\n            Sigma.casesOn snd fun f snd =>\n              Sigma.casesOn snd fun g snd =>\n                Sigma.casesOn snd fun h snd =>\n                  Sigma.casesOn snd fun k x =>\n                    have u := f.inverse' g ⋯ ⋯ ⋯;\n                    u (f x) = x",

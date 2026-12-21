@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapCyclicRepresentationCoinvariants.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBRepCyclicCoinvariant),\n  Sigma.casesOn x fun R snd =>\n    Sigma.casesOn snd fun r snd =>\n      Sigma.casesOn snd fun G snd =>\n        Sigma.casesOn snd fun g snd =>\n          Sigma.casesOn snd fun A snd =>\n            Sigma.casesOn snd fun t snd =>\n              Sigma.casesOn snd fun z snd =>\n                Prod.casesOn snd fun fst x =>\n                  PLift.casesOn fst fun h =>\n                    have e := Representation.FiniteCyclicGroup.coinvariantsEquiv A.ρ z h;\n                    e.symm (e x) = x",

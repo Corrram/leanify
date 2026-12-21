@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapRightLiftWhiskerIsoArrowValues.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallBicategory C] (S : JFRiLiWhIsArVQInputOf C),\n  (CategoryTheory.Bicategory.RightLift.whiskerIso S.u S.h).hom =\n    CategoryTheory.Bicategory.RightLift.whiskerHom S.u.hom S.h",

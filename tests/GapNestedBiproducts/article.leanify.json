@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapNestedBiproducts.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] [inst_1 : CategoryTheory.Limits.HasZeroMorphisms C] (S : JFNestBpQInputOf C),\n  CategoryTheory.IsIso (CategoryTheory.Limits.biproductBiproductIso S.I S.X).hom",

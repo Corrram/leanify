@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapNaturalTransformationSumValues.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFNaTrSmQInputOf C),\n  have t := CategoryTheory.NatTrans.sum' S.a S.b;\n  t.app (Sum.inl S.X) = S.a.app S.X ∧ t.app (Sum.inr S.Y) = S.b.app S.Y",

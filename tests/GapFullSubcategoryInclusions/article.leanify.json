@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapFullSubcategoryInclusions.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFFuScInQInputOf C),\n  ((CategoryTheory.ObjectProperty.ιOfLE ⋯).map S.f).hom = S.f.hom",

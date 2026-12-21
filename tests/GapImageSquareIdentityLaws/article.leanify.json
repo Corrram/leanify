@@ -97,7 +97,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapImageSquareIdentityLaws.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBImageSquareId),\n  Sigma.casesOn x fun C snd =>\n    Sigma.casesOn snd fun c snd =>\n      Sigma.casesOn snd fun fst f =>\n        PLift.casesOn fst fun t =>\n          (CategoryTheory.Limits.imageMapId f).map =\n            CategoryTheory.CategoryStruct.id (CategoryTheory.Limits.image f.hom)",
@@ -119,7 +119,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapImageSquareIdentityLaws.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBImageSquareComp),\n  Sigma.casesOn x fun C snd =>\n    Sigma.casesOn snd fun c snd =>\n      Sigma.casesOn snd fun fst snd =>\n        PLift.casesOn fst fun t =>\n          Sigma.casesOn snd fun f snd =>\n            Sigma.casesOn snd fun g snd =>\n              Sigma.casesOn snd fun h snd =>\n                Prod.casesOn snd fun x y =>\n                  (CategoryTheory.Limits.imageMapComp x y).map =\n                    CategoryTheory.CategoryStruct.comp (CategoryTheory.Limits.image.map x)\n                      (CategoryTheory.Limits.image.map y)",
@@ -141,7 +141,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapImageSquareIdentityLaws.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBImageSquareFactor),\n  Sigma.casesOn x fun C snd =>\n    Sigma.casesOn snd fun c snd =>\n      Sigma.casesOn snd fun fst f =>\n        PLift.casesOn fst fun t =>\n          have a := CategoryTheory.Limits.functorialEpiMonoFactorizationData C;\n          CategoryTheory.CategoryStruct.comp (a.i.app f) (a.p.app f) = f.hom",

@@ -214,7 +214,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapHNNReduction.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (G : Type) [inst : Group G] (D : HnnDatum G) (T : HnnTransversal G),\n  T.fst = D →\n    ∀ (x : HnnCancellation G),\n      x.fst = T →\n        ⟨x.fst, HNNExtension.NormalWord.unitsSMul x.fst.fst.iso x.snd.fst ↑x.snd.snd⟩ =\n          ⟨x.fst, HNNExtension.NormalWord.unitsSMulWithCancel x.fst.fst.iso x.snd.fst ↑x.snd.snd ⋯⟩",
@@ -236,7 +236,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapHNNReduction.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (G : Type) [inst : Group G] (D : HnnDatum G) (T : HnnTransversal G),\n  T.fst = D →\n    ∀ (x : HnnAdmissibleLetter G),\n      x.fst = T →\n        ⟨⟨x.fst, HNNExtension.NormalWord.cons x.snd.1 x.snd.2.fst ↑x.snd.2.snd ⋯ ⋯⟩.fst.fst,\n            HNNExtension.NormalWord.ReducedWord.prod\n              ⟨x.fst, HNNExtension.NormalWord.cons x.snd.1 x.snd.2.fst ↑x.snd.2.snd ⋯ ⋯⟩.fst.fst.iso\n              ⟨x.fst, HNNExtension.NormalWord.cons x.snd.1 x.snd.2.fst ↑x.snd.2.snd ⋯ ⋯⟩.snd.toReducedWord⟩ =\n          ⟨x.fst.fst,\n            HNNExtension.of x.snd.1 *\n              (HNNExtension.t ^ ↑x.snd.2.fst *\n                HNNExtension.NormalWord.ReducedWord.prod x.fst.fst.iso (↑x.snd.2.snd).toReducedWord)⟩",
@@ -258,7 +258,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapHNNReduction.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (G : Type) [inst : Group G] (D : HnnDatum G) (T : HnnTransversal G),\n  T.fst = D →\n    ∀ (x : HnnAdmissibleLetter G),\n      x.fst = T →\n        ↑(HNNExtension.NormalWord.unitsSMulGroup x.fst.fst.iso x.fst.snd x.snd.2.fst (↑x.snd.2.snd).head).2 =\n          ↑(⋯.equiv (↑x.snd.2.snd).head).2",

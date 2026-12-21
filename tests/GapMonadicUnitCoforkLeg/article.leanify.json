@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapMonadicUnitCoforkLeg.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFMonUnitCoLegQInputOf C),\n  (CategoryTheory.Monad.MonadicityInternal.unitCofork S.A).π =\n    S.G.map (CategoryTheory.Limits.coequalizer.π (S.F.map S.A.a) (S.a.counit.app (S.F.obj S.A.A)))",

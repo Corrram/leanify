@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapRightPointwiseObjectIsoValues.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFRightPtObIsVQInputOf C),\n  (S.A.isPointwiseRightKanExtensionAtEquivOfIso' S.i) S.h = S.A.isPointwiseRightKanExtensionAtOfIso' S.h S.i",

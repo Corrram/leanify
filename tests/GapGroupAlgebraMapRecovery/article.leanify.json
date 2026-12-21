@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapGroupAlgebraMapRecovery.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBGroupBialgebra),\n  Sigma.casesOn x fun R snd =>\n    Prod.casesOn snd fun d snd =>\n      Sigma.casesOn snd fun G snd =>\n        Sigma.casesOn snd fun H snd =>\n          Sigma.casesOn snd fun g snd =>\n            Sigma.casesOn snd fun h f =>\n              have E := MonoidAlgebra.mapDomainBialgHomEquiv;\n              E.symm (E f) = f",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapGroupAlgebraMapRecovery.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBGroupBialgebraMul),\n  Sigma.casesOn x fun R snd =>\n    Prod.casesOn snd fun d snd =>\n      Sigma.casesOn snd fun G snd =>\n        Sigma.casesOn snd fun H snd =>\n          Sigma.casesOn snd fun g snd =>\n            Sigma.casesOn snd fun h f =>\n              have E := MonoidAlgebra.mapDomainBialgHomMulEquiv;\n              E.symm (E f) = f",

@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1376.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (z : JBComplexRealExtensionOf), (StrongDual.extendRCLikeL z.f) z.w = (StrongDual.extendRCLikeₗᵢ z.f) z.w",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1376.Proofs",
    "meaningful": "True",
    "lean": "∀ (z : JBComplexRealExtensionOf), ‖StrongDual.extendRCLikeₗᵢ z.f‖ = ‖z.f‖",
    "justification": "GapUnblockJB1376.Proofs.proof1",

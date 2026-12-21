@@ -70,7 +70,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1644.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (z : JBUnionIntersectionsOf), ↑(SSet.S.map (SSet.Subcomplex.homOfLE ⋯) z.s).dim = ↑z.s.dim",
@@ -92,7 +92,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1644.Proofs",
    "meaningful": "True",
    "lean": "∀ (z : JBUnionIntersectionsOf), z.V z.i z.j = z.U z.i ⊓ z.U z.j",
    "justification": "GapUnblockJB1644.Proofs.proof1",

@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapMahlerCoordinates.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBMahlerCoordinates),\n  Sigma.casesOn x fun p snd =>\n    Sigma.casesOn snd fun fst x =>\n      PLift.casesOn (motive := fun x => C(ℤ_[p], ℤ_[p]) → Prop) fst\n        (fun h x =>\n          have e := PadicInt.mahlerEquiv ℤ_[p];\n          e.symm (e x) = x)\n        x",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapMahlerCoordinates.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBMahlerConvergence),\n  Sigma.casesOn x fun p snd =>\n    Sigma.casesOn snd fun fst snd =>\n      PLift.casesOn (motive := fun x => { a // Filter.Tendsto a Filter.atTop (nhds 0) } → Prop) fst\n        (fun h snd =>\n          Subtype.casesOn snd fun a ha => HasSum (fun n => PadicInt.mahlerTerm (a n) n) (PadicInt.mahlerSeries a))\n        snd",

@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapSmallObjectMkOfLimitValues.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFSmObmkOfLimitVlQInputOf C),\n  have t := CategoryTheory.SmallObject.SuccStruct.Iteration.mkOfLimit ⋯ S.T;\n  t.F.obj ⟨⊥, ⋯⟩ = S.Φ.X₀",

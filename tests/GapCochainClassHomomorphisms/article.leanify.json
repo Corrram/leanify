@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapCochainClassHomomorphisms.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBCochainClassSum),\n  Sigma.casesOn x fun C snd =>\n    Sigma.casesOn snd fun c snd =>\n      Sigma.casesOn snd fun a snd =>\n        Sigma.casesOn snd fun K snd =>\n          Sigma.casesOn snd fun L snd =>\n            Sigma.casesOn snd fun n snd =>\n              Prod.casesOn snd fun x y =>\n                have f := CochainComplex.HomComplex.CohomologyClass.mkAddMonoidHom K L n;\n                f (x + y) = f x + f y",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapCochainClassHomomorphisms.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBCochainClassDescent),\n  Sigma.casesOn x fun C snd =>\n    Sigma.casesOn snd fun c snd =>\n      Sigma.casesOn snd fun a snd =>\n        Sigma.casesOn snd fun K snd =>\n          Sigma.casesOn snd fun L snd =>\n            Sigma.casesOn snd fun n snd =>\n              Sigma.casesOn snd fun G snd =>\n                Sigma.casesOn snd fun g snd =>\n                  Sigma.casesOn snd fun f snd =>\n                    Prod.casesOn snd fun fst x =>\n                      PLift.casesOn fst fun h =>\n                        (CochainComplex.HomComplex.CohomologyClass.descAddMonoidHom f h)\n                            (CochainComplex.HomComplex.CohomologyClass.mk x) =\n                          f x",

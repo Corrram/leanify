@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapTorsionResidueProducts.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBTorsionResidueProduct0),\n  Sigma.casesOn x fun R snd =>\n    Sigma.casesOn snd fun r snd =>\n      Sigma.casesOn snd fun fst snd =>\n        PLift.casesOn fst fun a =>\n          Prod.casesOn snd fun I snd =>\n            Sigma.casesOn snd fun n snd =>\n              Prod.casesOn snd fun x y =>\n                have f := I.rootsOfUnityMapQuot n;\n                f (x * y) = f x * f y",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapTorsionResidueProducts.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBTorsionResidueProduct1),\n  Sigma.casesOn x fun R snd =>\n    Sigma.casesOn snd fun r snd =>\n      Sigma.casesOn snd fun fst snd =>\n        PLift.casesOn fst fun a =>\n          Prod.casesOn snd fun I snd =>\n            Prod.casesOn snd fun x y =>\n              have f := I.torsionMapQuot;\n              f (x * y) = f x * f y",

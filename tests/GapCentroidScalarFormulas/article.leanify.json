@@ -44,7 +44,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapCentroidScalarFormulas.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (D : CentroidScalarInput), ⟨D, (Module.toCentroidHom D.z).copy D.f ⋯⟩ = ⟨D, Module.toCentroidHom D.z⟩",

@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1326.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (E : Type) [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E] (z : JBLinearTransportCheckOf E),\n  ((LinearMap.GeneralLinearGroup.congrLinearEquiv z.e) z.g).toLinearEquiv z.x = z.e (z.g.toLinearEquiv (z.e.symm z.x))",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1326.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (E : Type) [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E] (z : JBLinearTransportCheckOf E),\n  (LinearMap.GeneralLinearGroup.congrLinearEquiv z.e).symm ((LinearMap.GeneralLinearGroup.congrLinearEquiv z.e) z.g) =\n    z.g",

@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUniverseEmbeddingFaithfulness.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (S : JFUnEmFaVlQInputOf), UnivLE.witness.map S.f = UnivLE.witness.map S.g → S.f = S.g",

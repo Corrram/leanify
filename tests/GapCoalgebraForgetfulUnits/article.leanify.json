@@ -97,7 +97,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapCoalgebraForgetfulUnits.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBInducedUnitBialgCat),\n  Sigma.casesOn x fun R r =>\n    have e := (BialgCat.MonoidalCategory.inducingFunctorData R).εIso;\n    CategoryTheory.CategoryStruct.comp e.hom e.inv =\n      CategoryTheory.CategoryStruct.id (CategoryTheory.MonoidalCategoryStruct.tensorUnit (AlgCat R))",
@@ -119,7 +119,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapCoalgebraForgetfulUnits.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBInducedUnitCoalgCat),\n  Sigma.casesOn x fun R r =>\n    have e := (CoalgCat.MonoidalCategory.inducingFunctorData R).εIso;\n    CategoryTheory.CategoryStruct.comp e.hom e.inv =\n      CategoryTheory.CategoryStruct.id (CategoryTheory.MonoidalCategoryStruct.tensorUnit (ModuleCat R))",
@@ -141,7 +141,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapCoalgebraForgetfulUnits.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBInducedUnitHopfAlgCat),\n  Sigma.casesOn x fun R r =>\n    have e := (HopfAlgCat.MonoidalCategory.inducingFunctorData R).εIso;\n    CategoryTheory.CategoryStruct.comp e.hom e.inv =\n      CategoryTheory.CategoryStruct.id (CategoryTheory.MonoidalCategoryStruct.tensorUnit (BialgCat R))",

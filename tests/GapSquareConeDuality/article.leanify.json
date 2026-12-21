@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapSquareConeDuality.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFSqCnDuQInputOf C), ⋯.cocone.op.unop.inl = S.h ∧ ⋯.cone.op.unop.fst = S.f",

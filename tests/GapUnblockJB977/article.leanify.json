@@ -149,7 +149,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB977.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (z : JBOrderedFaceOf),\n  CategoryTheory.CategoryStruct.comp (SSet.stdSimplex.faceSingletonIso z.i).hom\n      (SSet.stdSimplex.faceSingletonIso z.i).inv =\n    CategoryTheory.CategoryStruct.id (SSet.stdSimplex.obj { len := 0 })",
@@ -171,7 +171,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB977.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (z : JBOrderedFaceOf),\n  CategoryTheory.CategoryStruct.comp (SSet.stdSimplex.facePairIso z.i z.j ⋯).hom\n      (SSet.stdSimplex.facePairIso z.i z.j ⋯).inv =\n    CategoryTheory.CategoryStruct.id (SSet.stdSimplex.obj { len := 1 })",
@@ -193,7 +193,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB977.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (z : JBOrderedFaceOf),\n  CategoryTheory.CategoryStruct.comp (SSet.stdSimplex.faceSingletonComplIso z.i).hom (SSet.stdSimplex.face {z.i}ᶜ).ι =\n    SSet.stdSimplex.δ z.i",
@@ -215,7 +215,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB977.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (z : JBOrderedFaceOf),\n  CategoryTheory.CategoryStruct.comp (SSet.stdSimplex.facePairComplIso z.i z.j ⋯).hom\n      (SSet.stdSimplex.face {z.i, z.j}ᶜ).ι =\n    CategoryTheory.CategoryStruct.comp (SSet.stdSimplex.δ (z.i.castPred ⋯)) (SSet.stdSimplex.δ z.j)",
@@ -237,7 +237,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB977.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (z : JBOrderedFaceOf),\n  CategoryTheory.CategoryStruct.comp (SSet.stdSimplex.facePairComplIso z.i z.j ⋯).hom\n      (SSet.stdSimplex.face {z.i, z.j}ᶜ).ι =\n    CategoryTheory.CategoryStruct.comp (SSet.stdSimplex.δ (z.j.pred ⋯)) (SSet.stdSimplex.δ z.i)",

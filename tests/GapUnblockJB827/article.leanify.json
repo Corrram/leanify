@@ -175,7 +175,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB827.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (E : Type) [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E] (z : JBNormedPowerLpOf E),\n  (PiLp.equivOfUnique z.p ℝ fun x => E) (WithLp.toLp z.p fun x => z.x.ofLp z.i) = z.x.ofLp z.i",
@@ -197,7 +197,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB827.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (E : Type) [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E] (z : JBNormedPowerLpOf E),\n  have x := ⋯;\n  ((LinearIsometryEquiv.piLpCongrLeft z.p ℝ E z.e) z.x).ofLp = (Equiv.piCongrLeft' (fun x => E) z.e) z.x.ofLp",
@@ -219,7 +219,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB827.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (E : Type) [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E] (z : JBNormedPowerLpOf E),\n  have x := ⋯;\n  ((LinearIsometryEquiv.piLpCongrRight z.p z.L) z.x).ofLp z.i = (z.L z.i) (z.x.ofLp z.i)",
@@ -241,7 +241,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB827.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (E : Type) [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E] (z : JBNormedPowerLpOf E),\n  have x := ⋯;\n  (((LinearIsometryEquiv.piLpCurry ℝ z.p fun x x_1 => E) z.a).ofLp z.i).ofLp z.i = z.a.ofLp ⟨z.i, z.i⟩",
@@ -263,7 +263,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB827.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (E : Type) [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E] (z : JBNormedPowerLpOf E),\n  have x := ⋯;\n  ((PiLp.sumPiLpEquivProdLpPiLp z.p fun x => E) z.y).ofLp.1.ofLp z.i = z.y.ofLp (Sum.inl z.i)",
@@ -285,7 +285,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB827.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (E : Type) [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E] (z : JBNormedPowerLpOf E),\n  have x := ⋯;\n  ((PiLp.sumPiLpEquivProdLpPiLp z.p fun x => E) z.y).ofLp.2.ofLp z.i = z.y.ofLp (Sum.inr z.i)",

@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapPathQuotientCounitValues.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFPaQuCoVlQInputOf C),\n  have i := (CategoryTheory.quotientPathsEquiv C).counitIso.app S.X;\n  CategoryTheory.CategoryStruct.comp i.hom i.inv =\n    CategoryTheory.CategoryStruct.id\n      (((CategoryTheory.quotientPathsEquiv C).inverse.comp (CategoryTheory.quotientPathsEquiv C).functor).obj S.X)",

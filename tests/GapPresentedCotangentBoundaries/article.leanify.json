@@ -97,7 +97,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapPresentedCotangentBoundaries.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBCotangentAuxSum),\n  Sigma.casesOn x fun R snd =>\n    Sigma.casesOn snd fun r snd =>\n      Sigma.casesOn snd fun S snd =>\n        Sigma.casesOn snd fun s snd =>\n          Sigma.casesOn snd fun a snd =>\n            Sigma.casesOn snd fun T snd =>\n              Sigma.casesOn snd fun t snd =>\n                Sigma.casesOn snd fun b snd =>\n                  Sigma.casesOn snd fun c snd =>\n                    Sigma.casesOn snd fun fst snd =>\n                      PLift.casesOn fst fun l =>\n                        Sigma.casesOn snd fun I snd =>\n                          Sigma.casesOn snd fun Q snd =>\n                            Prod.casesOn snd fun x y =>\n                              have f := Algebra.Generators.H1Cotangent.δAux R Q;\n                              f (x + y) = f x + f y",
@@ -119,7 +119,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapPresentedCotangentBoundaries.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBCotangentPresentedSum),\n  Sigma.casesOn x fun R snd =>\n    Sigma.casesOn snd fun r snd =>\n      Sigma.casesOn snd fun S snd =>\n        Sigma.casesOn snd fun s snd =>\n          Sigma.casesOn snd fun a snd =>\n            Sigma.casesOn snd fun T snd =>\n              Sigma.casesOn snd fun t snd =>\n                Sigma.casesOn snd fun b snd =>\n                  Sigma.casesOn snd fun c snd =>\n                    Sigma.casesOn snd fun fst snd =>\n                      PLift.casesOn fst fun l =>\n                        Sigma.casesOn snd fun I snd =>\n                          Sigma.casesOn snd fun Q snd =>\n                            Sigma.casesOn snd fun J snd =>\n                              Sigma.casesOn snd fun P snd =>\n                                Prod.casesOn snd fun x y =>\n                                  have f := Algebra.Generators.H1Cotangent.δ Q P;\n                                  f (x + y) = f x + f y",
@@ -141,7 +141,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapPresentedCotangentBoundaries.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBCompositeCotangentSpace),\n  Sigma.casesOn x fun R snd =>\n    Sigma.casesOn snd fun r snd =>\n      Sigma.casesOn snd fun S snd =>\n        Sigma.casesOn snd fun s snd =>\n          Sigma.casesOn snd fun a snd =>\n            Sigma.casesOn snd fun T snd =>\n              Sigma.casesOn snd fun t snd =>\n                Sigma.casesOn snd fun b snd =>\n                  Sigma.casesOn snd fun c snd =>\n                    Sigma.casesOn snd fun fst snd =>\n                      PLift.casesOn (motive := fun x =>\n                        (I : Type) ×\n                            (Q : Algebra.Generators S T I) ×\n                              (J : Type) × (P : Algebra.Generators R S J) × (Q.comp P).toExtension.CotangentSpace →\n                          Prop)\n                        fst\n                        (fun l snd =>\n                          Sigma.casesOn snd fun I snd =>\n                            Sigma.casesOn snd fun Q snd =>\n                              Sigma.casesOn snd fun J snd =>\n                                Sigma.casesOn snd fun P x =>\n                                  have e := Algebra.Generators.CotangentSpace.compEquiv Q P;\n                                  e.symm (e x) = x)\n                        snd",

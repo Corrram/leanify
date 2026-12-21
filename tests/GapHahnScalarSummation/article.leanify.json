@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapHahnScalarSummation.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBHahnFamilyAction), Prod.casesOn x fun f g => (f.smul g).hsum = f.hsum * g.hsum",

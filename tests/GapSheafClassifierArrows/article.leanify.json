@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapSheafClassifierArrows.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFSheafClArQInputOf C),\n  (CategoryTheory.Sheaf.classifier S.J).χ S.m = CategoryTheory.Sheaf.χ S.m",

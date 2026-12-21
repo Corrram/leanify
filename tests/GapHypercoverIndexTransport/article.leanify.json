@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapHypercoverIndexTransport.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFHyIxTpQInputOf C),\n  CategoryTheory.IsIso (CategoryTheory.PreOneHypercover.congrIndexOneOfEqIso ⋯ ⋯ S.k).hom",

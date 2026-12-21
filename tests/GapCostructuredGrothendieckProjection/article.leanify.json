@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapCostructuredGrothendieckProjection.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFCoGrPrQInputOf C),\n  (CategoryTheory.CostructuredArrow.grothendieckProj S.snd.fst).obj S.snd.snd =\n    CategoryTheory.CostructuredArrow.left S.snd.snd.fiber",

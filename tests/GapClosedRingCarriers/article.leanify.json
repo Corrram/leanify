@@ -97,7 +97,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapClosedRingCarriers.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (D : ClosedCarrierSubringInput), ⟨D, (Subring.gi D.R).choice D.U ⋯⟩ = ⟨D, Subring.closure D.U⟩",
@@ -119,7 +119,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapClosedRingCarriers.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (D : ClosedCarrierSubsemiringInput), ⟨D, (Subsemiring.gi D.R).choice D.U ⋯⟩ = ⟨D, Subsemiring.closure D.U⟩",
@@ -141,7 +141,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapClosedRingCarriers.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (D : ClosedCarrierSubfieldInput), ⟨D, (Subfield.gi D.R).choice D.U ⋯⟩ = ⟨D, Subfield.closure D.U⟩",

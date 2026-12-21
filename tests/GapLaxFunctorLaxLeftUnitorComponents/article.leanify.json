@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapLaxFunctorLaxLeftUnitorComponents.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallBicategory C] (S : JFLxFuLxLeUnCoVQInputOf C),\n  S.η.leftUnitor.hom.as.app S.X = (CategoryTheory.Bicategory.leftUnitor (S.η.app S.X)).hom",

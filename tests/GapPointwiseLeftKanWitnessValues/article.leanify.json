@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapPointwiseLeftKanWitnessValues.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFPoLeKaWiVQInputOf C),\n  CategoryTheory.Functor.isPointwiseLeftKanExtensionOfIsLeftKanExtension S.G S.a S.X = S.t",

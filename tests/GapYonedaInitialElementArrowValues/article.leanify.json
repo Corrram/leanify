@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapYonedaInitialElementArrowValues.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFYoInElArVQInputOf C),\n  ((CategoryTheory.Functor.Elements.isInitialYonedaObj S.X).to S.A).hom.unop = S.A.val",

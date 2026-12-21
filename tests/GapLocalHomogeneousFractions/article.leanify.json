@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapLocalHomogeneousFractions.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBProjSheafFractions),\n  Sigma.casesOn x fun R snd =>\n    Sigma.casesOn snd fun A snd =>\n      Sigma.casesOn snd fun g snd =>\n        Sigma.casesOn snd fun U s =>\n          (AlgebraicGeometry.ProjectiveSpectrum.StructureSheaf.isFractionPrelocal A).sheafify.pred ↑s",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapLocalHomogeneousFractions.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBProjFractionGerm),\n  Sigma.casesOn x fun R snd =>\n    Sigma.casesOn snd fun A snd =>\n      Sigma.casesOn snd fun g snd =>\n        Sigma.casesOn snd fun x f =>\n          (AlgebraicGeometry.Proj.stalkIso' A x).symm (HomogeneousLocalization.mk f) =\n            (CategoryTheory.ConcreteCategory.hom\n                ((AlgebraicGeometry.ProjectiveSpectrum.Proj.structureSheaf A).presheaf.germ\n                  (ProjectiveSpectrum.basicOpen A ↑f.den) x ⋯))\n              (AlgebraicGeometry.sectionInBasicOpen A x f)",

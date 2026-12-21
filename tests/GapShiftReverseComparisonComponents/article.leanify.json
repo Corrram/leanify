@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapShiftReverseComparisonComponents.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFShReCpCoVQInputOf C),\n  (CategoryTheory.shiftNegShift S.X S.i).hom = (CategoryTheory.shiftEquiv C S.i).counitIso.hom.app S.X",

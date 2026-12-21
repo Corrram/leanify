@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapEnrichedOppositeForgetRecovery.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFEnOpFoRQInputOf C),\n  (CategoryTheory.forgetEnrichmentOppositeEquivalence.inverse C S.D).map\n      ((CategoryTheory.forgetEnrichmentOppositeEquivalence.functor C S.D).map S.f) =\n    S.f",

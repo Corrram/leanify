@@ -58,7 +58,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapChosenGeneratorRank.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (G : Type) [inst : Group G] [inst_1 : IsFreeGroup G] (D : GeneratorRankComparison G),\n  (Equiv.ofIsFreeGroupEquiv D.1) D.2 =\n    (Equiv.ofFreeGroupEquiv ((IsFreeGroup.toFreeGroup G).symm.trans (D.1.trans (IsFreeGroup.toFreeGroup G)))) D.2",

@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapFreePresheafGenerators.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (X : Type) [inst : SmallCategory X] (D : FreePresheafInput X),\n  ⟨D, (CategoryTheory.ConcreteCategory.hom ((PresheafOfModules.freeHomEquiv D.f).app D.U)) D.z⟩ =\n    ⟨D,\n      (CategoryTheory.ConcreteCategory.hom (D.f.app D.U))\n        ((CategoryTheory.ConcreteCategory.hom ((PresheafOfModules.freeAdjunctionUnit D.R D.F).app D.U)) D.z)⟩",

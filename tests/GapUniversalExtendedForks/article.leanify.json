@@ -97,7 +97,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUniversalExtendedForks.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] [inst_1 : CategoryTheory.Abelian C] (x : ExtendedForkInput C),\n  ⟨(HomologicalComplex.extend.leftHomologyData.kernelFork x.K x.e ⋯ ⋯ ⋯ x.u).pt,\n      ⟨(HomologicalComplex.extend.leftHomologyData.kernelFork x.K x.e ⋯ ⋯ ⋯ x.u).pt,\n        (HomologicalComplex.extend.leftHomologyData.isLimitKernelFork x.K x.e ⋯ ⋯ ⋯ x.u x.a).lift\n          (HomologicalComplex.extend.leftHomologyData.kernelFork x.K x.e ⋯ ⋯ ⋯ x.u)⟩⟩ =\n    ⟨x.u.pt, ⟨x.u.pt, CategoryTheory.CategoryStruct.id x.u.pt⟩⟩",
@@ -119,7 +119,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUniversalExtendedForks.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] [inst_1 : CategoryTheory.Abelian C] (x : ExtendedForkInput C),\n  ⟨(HomologicalComplex.extend.rightHomologyData.cokernelCofork x.K x.e ⋯ ⋯ ⋯ x.v).pt,\n      ⟨(HomologicalComplex.extend.rightHomologyData.cokernelCofork x.K x.e ⋯ ⋯ ⋯ x.v).pt,\n        (HomologicalComplex.extend.rightHomologyData.isColimitCokernelCofork x.K x.e ⋯ ⋯ ⋯ x.v x.b).desc\n          (HomologicalComplex.extend.rightHomologyData.cokernelCofork x.K x.e ⋯ ⋯ ⋯ x.v)⟩⟩ =\n    ⟨x.v.pt, ⟨x.v.pt, CategoryTheory.CategoryStruct.id x.v.pt⟩⟩",

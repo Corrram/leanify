@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapFullFaithfulSieveInsertionValues.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFFullFaithfulSiInVQInputOf C),\n  (CategoryTheory.Sieve.fullyFaithfulFunctorGaloisCoinsertion S.F S.X).choice\n      (CategoryTheory.Sieve.functorPushforward S.F S.V) ⋯ =\n    S.V",

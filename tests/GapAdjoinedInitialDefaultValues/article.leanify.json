@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapAdjoinedInitialDefaultValues.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFAdInitialDeVlQInputOf C)\n  (f g : CategoryTheory.instInhabitedWithInitial.default ⟶ S.X), f = g",

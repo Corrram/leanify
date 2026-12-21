@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapAdjunctionUnitIsoArrowValues.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFAdUnIsArVQInputOf C),\n  (S.a.unitAsIsoOfIso S.e).hom.app S.X = S.a.unit.app S.X",

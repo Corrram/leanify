@@ -175,7 +175,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB960.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (E : Type) [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E] (z : JBOpConvergenceOf E),\n  ((UniformConvergenceCLM.ofFun (RingHom.id ℝ) E z.S) z.f) z.x =\n    ((ContinuousLinearMap.toUniformConvergenceCLM (RingHom.id ℝ) E z.S) z.f) z.x",
@@ -197,7 +197,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB960.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (E : Type) [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E] (z : JBOpConvergenceOf E),\n  ((ContinuousLinearMap.precompUniformConvergenceCLM E z.S z.T z.f ⋯) z.g) z.x = z.g (z.f z.x)",
@@ -219,7 +219,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB960.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (E : Type) [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E] (z : JBOpConvergenceOf E),\n  ((ContinuousLinearMap.postcompUniformConvergenceCLM z.S z.g) z.f) z.x = z.g (z.f z.x)",
@@ -241,7 +241,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB960.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (E : Type) [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E] (z : JBOpConvergenceOf E),\n  ((UniformConvergenceCLM.piEquivL ℝ (fun x => E) z.S) z.A) z.x z.n = (z.A z.n) z.x",
@@ -263,7 +263,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB960.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (E : Type) [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E] (z : JBOpConvergenceOf E),\n  ((z.e.uniformConvergenceCLMCongr z.d z.S z.T ⋯) z.f) z.x = z.d (z.f (z.e.symm z.x))",
@@ -285,7 +285,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB960.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (E : Type) [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E] (z : JBOpConvergenceOf E),\n  ((z.e.uniformConvergenceCLMCongrSL z.d z.S z.T ⋯) z.g) z.x = z.d (z.g (z.e.symm z.x))",

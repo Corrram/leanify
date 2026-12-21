@@ -149,7 +149,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB975.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (z : JBRelativeChainOf), (z.H.postcomp z.r ⋯).h = CategoryTheory.CategoryStruct.comp z.H.h z.r.map",
@@ -171,7 +171,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB975.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (z : JBRelativeChainOf),\n  (z.K.precomp z.p ⋯).h =\n    CategoryTheory.CategoryStruct.comp\n      (CategoryTheory.MonoidalCategoryStruct.whiskerRight z.p.map (SSet.stdSimplex.obj { len := 1 })) z.K.h",
@@ -193,7 +193,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB975.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (z : JBRelativeChainOf), z.p.homotopyClass.postcomp z.r ⋯ = (z.p.comp z.r ⋯).homotopyClass",
@@ -215,7 +215,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB975.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (z : JBRelativeChainOf), z.s.homotopyClass.precomp z.q ⋯ = (z.q.comp z.s ⋯).homotopyClass",
@@ -237,7 +237,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB975.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (z : JBRelativeChainOf), (z.p.comp z.r ⋯).homotopyClass = (z.q.comp z.s ⋯).homotopyClass",

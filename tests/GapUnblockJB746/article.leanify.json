@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB746.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (p : JBIntervalBlendOf), Set.Icc.convexComb p.x p.y (unitInterval.symm p.t) = Set.Icc.convexComb p.y p.x p.t",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB746.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (p : JBIntervalBlendOf), (thickenedIndicator ⋯ (Set.Icc p.a p.b)) ↑(Set.Icc.convexComb p.x p.y p.t) = 1",

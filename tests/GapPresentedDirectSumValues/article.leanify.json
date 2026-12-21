@@ -44,7 +44,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapPresentedDirectSumValues.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (D : PresentedDirectSumInput),\n  ⟨D,\n      ((Module.Relations.Solution.IsPresentation.directSum.isRepresentationCore ⋯).desc D.v)\n        ((Module.Relations.Solution.directSum fun i => (D.P i).toSolution).var D.g)⟩ =\n    ⟨D, D.v.var D.g⟩",

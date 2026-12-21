@@ -58,7 +58,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapCartanIdealUnions.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (K : Type) [inst : Field K] [inst_1 : CharZero K] (L : Type) [inst_2 : LieRing L] [inst_3 : LieAlgebra K L]\n  (x : CartanIdealInput K L),\n  (let H := x.fst;\n    have I := x.snd.2;\n    {z | ∃ α ∈ I.rootSet, z ∈ LieAlgebra.rootSpace H ⇑↑α}) =\n    let H := x.fst;\n    have I := x.snd.2;\n    {z | ∃ α, LieAlgebra.rootSpace H ⇑↑α ≤ LieSubmodule.restr I H ∧ z ∈ LieAlgebra.rootSpace H ⇑↑α}",

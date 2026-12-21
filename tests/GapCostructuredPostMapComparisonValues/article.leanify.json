@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapCostructuredPostMapComparisonValues.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFCoPoMaCoVlQInputOf C),\n  have i := CategoryTheory.CostructuredArrow.postIsoMap₂ S.X S.F S.G;\n  CategoryTheory.CategoryStruct.comp i.hom i.inv =\n    CategoryTheory.CategoryStruct.id (CategoryTheory.CostructuredArrow.post S.F S.G S.X)",

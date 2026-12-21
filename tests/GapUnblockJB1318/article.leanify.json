@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1318.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (E : Type) [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E] (z : JBRegularFigureOf E),\n  Affine.Simplex.setInterior z.I (z.s.reindex z.e) = Affine.Simplex.setInterior z.I z.s",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1318.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (E : Type) [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E] (z : JBRegularFigureOf E),\n  (Finset.affineCombination ℝ Finset.univ z.s.points) z.w ∈ Affine.Simplex.setInterior z.I z.s ↔\n    ∀ (i : Fin (z.n + 1)), z.w i ∈ z.I",

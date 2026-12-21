@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapInjectiveChosenAugmentations.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBInjectiveChosenAugmentation),\n  Sigma.casesOn x fun C snd =>\n    Sigma.casesOn snd fun c snd =>\n      Sigma.casesOn snd fun a snd =>\n        Prod.casesOn snd fun fst X =>\n          PLift.casesOn fst fun h => CategoryTheory.Mono ((CategoryTheory.InjectiveResolution.of X).ι.f 0)",

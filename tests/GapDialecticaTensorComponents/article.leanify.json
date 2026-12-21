@@ -72,7 +72,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapDialecticaTensorComponents.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] [inst_1 : CategoryTheory.Limits.HasFiniteProducts C]\n  [inst_2 : CategoryTheory.Limits.HasPullbacks C] (S : JFDiTsCpQInputOf C),\n  (S.1.tensorObjImpl S.2).src = (S.1.src ⨯ S.2.src)",
@@ -94,7 +94,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapDialecticaTensorComponents.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] [inst_1 : CategoryTheory.Limits.HasFiniteProducts C]\n  [inst_2 : CategoryTheory.Limits.HasPullbacks C] (S : JFDiTsCpQInputOf C),\n  (S.1.tensorObjImpl S.2).tgt = (S.1.tgt ⨯ S.2.tgt)",

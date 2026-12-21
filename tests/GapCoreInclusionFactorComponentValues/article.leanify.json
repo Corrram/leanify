@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapCoreInclusionFactorComponentValues.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFCrInFaCoVQInputOf C),\n  CategoryTheory.Core.functorToCoreInclusionIso.hom.app S.X = CategoryTheory.CategoryStruct.id S.X",

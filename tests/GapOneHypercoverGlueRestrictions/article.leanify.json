@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapOneHypercoverGlueRestrictions.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFOnHyGlRQInputOf C),\n  CategoryTheory.CategoryStruct.comp (S.A.f S.i) (S.A.glueMorphisms S.f ⋯) = S.f S.i",

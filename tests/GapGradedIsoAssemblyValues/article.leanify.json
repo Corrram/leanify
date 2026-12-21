@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapGradedIsoAssemblyValues.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFGraIsoAsVQInputOf C), (S.X.isoMk S.Y S.e).hom S.j = (S.e S.j).hom",

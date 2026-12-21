@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1245.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (K : Type) [inst : Field K] (z : JBTensorDualDistribOf K),\n  have x := z.fi;\n  let x := z.add;\n  let x_1 := z.modu;\n  have x_2 := ⋯;\n  PiTensorProduct.dualDistrib ∘ₗ PiTensorProduct.dualDistribInvOfBasis z.b = LinearMap.id",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1245.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (K : Type) [inst : Field K] (z : JBTensorDualDistribOf K),\n  have x := z.fi;\n  let x := z.add;\n  let x_1 := z.modu;\n  have x_2 := ⋯;\n  PiTensorProduct.dualDistribInvOfBasis z.b ∘ₗ PiTensorProduct.dualDistrib = LinearMap.id",

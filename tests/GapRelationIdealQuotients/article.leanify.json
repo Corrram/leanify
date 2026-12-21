@@ -97,7 +97,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapRelationIdealQuotients.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (R : Type) [inst : CommRing R] (x : RelationIdealClass R),\n  ⟨⟨x.fst, (RingQuot.idealQuotientToRingQuot x.fst) x.snd⟩.fst,\n      (RingQuot.ringQuotToIdealQuotient ⟨x.fst, (RingQuot.idealQuotientToRingQuot x.fst) x.snd⟩.fst)\n        ⟨x.fst, (RingQuot.idealQuotientToRingQuot x.fst) x.snd⟩.snd⟩ =\n    x",
@@ -119,7 +119,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapRelationIdealQuotients.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (R : Type) [inst : CommRing R] (x : RelationIdealClass R),\n  ⟨⟨x.fst, (RingQuot.idealQuotientToRingQuot x.fst) x.snd⟩.fst,\n      (RingQuot.ringQuotEquivIdealQuotient ⟨x.fst, (RingQuot.idealQuotientToRingQuot x.fst) x.snd⟩.fst)\n        ⟨x.fst, (RingQuot.idealQuotientToRingQuot x.fst) x.snd⟩.snd⟩ =\n    x",
@@ -141,7 +141,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapRelationIdealQuotients.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (R : Type) [inst : CommRing R] (x : RelationIdealClass R),\n  RingQuot.ringCon\n      ⟨⟨x.fst, (RingQuot.idealQuotientToRingQuot x.fst) x.snd⟩.fst,\n          (RingQuot.ringQuotToIdealQuotient ⟨x.fst, (RingQuot.idealQuotientToRingQuot x.fst) x.snd⟩.fst)\n            ⟨x.fst, (RingQuot.idealQuotientToRingQuot x.fst) x.snd⟩.snd⟩.fst =\n    RingQuot.ringCon x.fst",

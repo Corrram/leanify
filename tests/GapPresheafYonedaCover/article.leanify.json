@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapPresheafYonedaCover.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (X : Type) [inst : SmallCategory X] (m : PresheafSectionElement X),\n  ⟨⟨m.fst, ⟨m.snd.fst, ⟨m.snd.snd.obj, m.snd.fst.freeYonedaCoproductMk m.snd.snd⟩⟩⟩.fst,\n      ⟨⟨m.fst, ⟨m.snd.fst, ⟨m.snd.snd.obj, m.snd.fst.freeYonedaCoproductMk m.snd.snd⟩⟩⟩.snd.fst,\n        ⟨m.fst, ⟨m.snd.fst, ⟨m.snd.snd.obj, m.snd.fst.freeYonedaCoproductMk m.snd.snd⟩⟩⟩.snd.fst.elementsMk\n          ⟨m.fst, ⟨m.snd.fst, ⟨m.snd.snd.obj, m.snd.fst.freeYonedaCoproductMk m.snd.snd⟩⟩⟩.snd.snd.fst\n          ((CategoryTheory.ConcreteCategory.hom\n              (⟨m.fst,\n                          ⟨m.snd.fst,\n                            ⟨m.snd.snd.obj,\n                              m.snd.fst.freeYonedaCoproductMk m.snd.snd⟩⟩⟩.snd.fst.fromFreeYonedaCoproduct.app\n                ⟨m.fst, ⟨m.snd.fst, ⟨m.snd.snd.obj, m.snd.fst.freeYonedaCoproductMk m.snd.snd⟩⟩⟩.snd.snd.fst))\n            ⟨m.fst, ⟨m.snd.fst, ⟨m.snd.snd.obj, m.snd.fst.freeYonedaCoproductMk m.snd.snd⟩⟩⟩.snd.snd.snd)⟩⟩ =\n    m",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapPresheafYonedaCover.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (X : Type) [inst : SmallCategory X] (m : PresheafSectionElement X),\n  ⟨m.fst,\n      ⟨m.snd.fst,\n        ⟨m.snd.snd,\n          CategoryTheory.CategoryStruct.comp (m.snd.fst.ιFreeYonedaCoproduct m.snd.snd)\n            m.snd.fst.fromFreeYonedaCoproduct⟩⟩⟩ =\n    ⟨m.fst, ⟨m.snd.fst, ⟨m.snd.snd, m.snd.snd.fromFreeYoneda⟩⟩⟩",

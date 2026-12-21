@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapFiniteFormulaFamilies.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBBoundedFormulaFamily),\n  Sigma.casesOn x fun L snd =>\n    Sigma.casesOn snd fun k snd =>\n      Sigma.casesOn snd fun n snd =>\n        Prod.casesOn snd fun s snd =>\n          Prod.casesOn snd fun f snd =>\n            Prod.casesOn snd fun v xs =>\n              ((FirstOrder.Language.BoundedFormula.iInf f).Realize v xs ↔ ∀ (b : Fin k), (f b).Realize v xs) ∧\n                ((FirstOrder.Language.BoundedFormula.iSup f).Realize v xs ↔ ∃ b, (f b).Realize v xs)",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapFiniteFormulaFamilies.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBFormulaFamily),\n  Sigma.casesOn x fun L snd =>\n    Sigma.casesOn snd fun k snd =>\n      Prod.casesOn snd fun s snd =>\n        Prod.casesOn snd fun f v =>\n          ((FirstOrder.Language.Formula.iInf f).Realize v ↔ ∀ (b : Fin k), (f b).Realize v) ∧\n            ((FirstOrder.Language.Formula.iSup f).Realize v ↔ ∃ b, (f b).Realize v)",

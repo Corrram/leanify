@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1223.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (E : Type) [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E] (z : JBLocalChangeOf E),\n  DifferentiableWithinAtProp (modelWithCornersSelf ℝ E) (modelWithCornersSelf ℝ E) (⇑z.f) z.s z.x ↔\n    DifferentiableWithinAt ℝ (⇑z.f) z.s z.x",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1223.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (E : Type) [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E] (z : JBLocalChangeOf E),\n  z.G.IsLocalStructomorphWithinAt (⇑z.f) z.s z.x ↔ ∃ e ∈ z.G, Set.EqOn (⇑z.f) (↑e) (z.s ∩ e.source) ∧ z.x ∈ e.source",

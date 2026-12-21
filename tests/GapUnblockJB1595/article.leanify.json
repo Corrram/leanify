@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1595.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (E : Type) [inst : TopologicalSpace E] (z : JBEmptyNeighborhoodOf E),\n  CategoryTheory.CategoryStruct.comp (TopologicalSpace.Compacts.isInitialBotOpensOpenNhdsBot.to z.U) z.i =\n    TopologicalSpace.Compacts.isInitialBotOpensOpenNhdsBot.to z.V",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1595.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (E : Type) [inst : TopologicalSpace E] (z : JBEmptyNeighborhoodOf E) (f : ⊥ ⟶ z.U),\n  f = TopologicalSpace.Compacts.isInitialBotOpensOpenNhdsBot.to z.U",

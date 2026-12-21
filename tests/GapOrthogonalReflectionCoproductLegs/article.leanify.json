@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapOrthogonalReflectionCoproductLegs.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFOrReCpLgVQInputOf C),\n  CategoryTheory.CategoryStruct.comp (CategoryTheory.OrthogonalReflection.D₁.ιLeft S.f ⋯ S.g)\n        (CategoryTheory.OrthogonalReflection.D₁.l S.W S.Z) =\n      S.g ∧\n    CategoryTheory.CategoryStruct.comp (CategoryTheory.OrthogonalReflection.D₁.ιLeft S.f ⋯ S.g)\n        (CategoryTheory.OrthogonalReflection.D₁.t S.W S.Z) =\n      CategoryTheory.CategoryStruct.comp S.f (CategoryTheory.OrthogonalReflection.D₁.ιRight S.f ⋯ S.g)",

@@ -97,7 +97,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapEmptyVariableLifts.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (R : Type) [inst : CommRing R] (x : R), (Algebra.Presentation.id R).σ x = Algebra.Generators.id.σ x",
@@ -119,7 +119,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapEmptyVariableLifts.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (R : Type) [inst : CommRing R] (x : R), (Algebra.SubmersivePresentation.id R).σ x = (Algebra.Presentation.id R).σ x",
@@ -141,7 +141,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapEmptyVariableLifts.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (R : Type) [inst : CommRing R] (x : R), (MvPolynomial.aeval PEmpty.elim) (Algebra.Generators.id.σ x) = x",

@@ -97,7 +97,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB980.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (E : Type) [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E] (z : JBCoreLinearTransitionOf E),\n  (↑(z.Z.trivChange z.i z.j) (z.b, z.v)).2 = (z.Z.coordChange z.i z.j z.b) z.v",
@@ -119,7 +119,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB980.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (E : Type) [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E] (z : JBCoreLinearTransitionOf E),\n  (Bundle.Trivialization.coordChangeL ℝ (z.Z.localTriv z.i) (z.Z.localTriv z.j) z.b) z.v =\n    (z.Z.coordChange z.i z.j z.b) z.v",
@@ -141,7 +141,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB980.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (E : Type) [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E] (z : JBCoreLinearTransitionOf E),\n  z.Z.localTriv z.i = z.Z.toFiberBundleCore.localTriv z.i",

@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapLeftFractionCompositeImages.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFLeFrCoImQInputOf C),\n  let q := CategoryTheory.MorphismProperty.LeftFraction.Localization.Q S.W;\n  CategoryTheory.MorphismProperty.LeftFraction.Localization.Hom.comp (q.map S.f) (q.map S.g) =\n    q.map (CategoryTheory.CategoryStruct.comp S.f S.g)",

@@ -123,7 +123,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapLocalizedPresentationClasses.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (R : Type) [inst : CommRing R] (A : Type) [inst_1 : CommRing A] [inst_2 : Algebra R A] (G : GeneratorFamilyData R A)\n  (D : LocalizationClassLift R A),\n  D.fst = G →\n    (let g := D.snd.fst;\n      ⟨D.fst,\n        ⟨g,\n          (Algebra.Generators.cotangentCompAwaySec g D.fst.snd ↑D.snd.snd)\n            (Algebra.Generators.cMulXSubOneCotangent (Localization.Away g) g)⟩⟩) =\n      let g := D.snd.fst;\n      ⟨D.fst, ⟨g, ↑D.snd.snd⟩⟩",
@@ -145,7 +145,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapLocalizedPresentationClasses.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (R : Type) [inst : CommRing R] (A : Type) [inst_1 : CommRing A] [inst_2 : Algebra R A] (G : GeneratorFamilyData R A)\n  (D : LocalizationClassLift R A),\n  D.fst = G →\n    (let g := D.snd.fst;\n      ⟨D.fst,\n        ⟨g,\n          (Algebra.Generators.cotangentCompLocalizationAwayEquiv g D.fst.snd ⋯).symm\n            (0, Algebra.Generators.cMulXSubOneCotangent (Localization.Away g) g)⟩⟩) =\n      let g := D.snd.fst;\n      ⟨D.fst, ⟨g, ↑D.snd.snd⟩⟩",

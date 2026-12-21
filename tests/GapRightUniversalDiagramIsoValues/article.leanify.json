@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapRightUniversalDiagramIsoValues.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFRightUnDiIsVQInputOf C),\n  have u := S.A.isUniversalEquivOfIso₂ S.B S.i S.j ⋯;\n  u.symm (u S.h) = S.h",

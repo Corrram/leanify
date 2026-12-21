@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapSpectrumFiberMaps.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBSpectrumFiberArrow),\n  Sigma.casesOn x fun R snd =>\n    Sigma.casesOn snd fun S snd =>\n      Prod.casesOn snd fun h p =>\n        have e := AlgebraicGeometry.Spec.fiberToSpecResidueFieldIso (↑R) (↑S) p;\n        CategoryTheory.CategoryStruct.comp e.hom e.inv =\n          CategoryTheory.CategoryStruct.id\n            (CategoryTheory.Arrow.mk\n              (AlgebraicGeometry.Scheme.Hom.fiberToSpecResidueField\n                (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap ↑R ↑S))) p))",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapSpectrumFiberMaps.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBSpectrumFiberMap),\n  Sigma.casesOn x fun X snd =>\n    Sigma.casesOn snd fun Y snd =>\n      Prod.casesOn snd fun f x =>\n        CategoryTheory.CategoryStruct.comp (AlgebraicGeometry.Scheme.Hom.asFiberHom f x)\n            (AlgebraicGeometry.Scheme.Hom.fiberToSpecResidueField f (f x)) =\n          AlgebraicGeometry.Spec.map (AlgebraicGeometry.Scheme.Hom.residueFieldMap f x)",

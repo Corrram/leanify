@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapCondensedKanRestrictions.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBKanRestriction),\n  have S := x;\n  Nonempty\n    (Condensed.lanSheafProfinite S ≅\n      (Condensed.ProfiniteCompHaus.equivalence (Type 1)).inverse.obj (Condensed.lanCondensedSet S))",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapCondensedKanRestrictions.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBKanEqualizer),\n  have S := x;\n  CategoryTheory.regularTopology.EqualizerCondition (LightCondensed.lanLightCondSet S).obj",

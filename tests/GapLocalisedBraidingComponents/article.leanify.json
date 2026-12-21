@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapLocalisedBraidingComponents.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFLcBrCpQInputOf C),\n  let F := CategoryTheory.Localization.Monoidal.toMonoidalCategory S.L S.W S.e;\n  ((CategoryTheory.Localization.Monoidal.braidingNatIso S.L S.W S.e).hom.app (F.obj S.X)).app (F.obj S.Y) =\n    CategoryTheory.CategoryStruct.comp (CategoryTheory.Functor.LaxMonoidal.μ F S.X S.Y)\n      (CategoryTheory.CategoryStruct.comp (F.map (β_ S.X S.Y).hom) (CategoryTheory.Functor.OplaxMonoidal.δ F S.Y S.X))",

@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapComposableThreeInverseValues.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFCoArthreeInVQInputOf C),\n  (CategoryTheory.ComposableArrows.isoMk₃ S.e0 S.e1 S.e2 S.e3 ⋯ ⋯ ⋯).inv.app 3 = S.e3.inv",

@@ -175,7 +175,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB821.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (E : Type) [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E] (z : JBQuadMotionOf E),\n  (QuadraticMap.Isometry.single (fun x => z.Q) z.i) z.x = Pi.single z.i z.x",
@@ -197,7 +197,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB821.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (E : Type) [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E] (z : JBQuadMotionOf E),\n  ((QuadraticMap.Isometry.proj z.i z.Q) fun x => z.x) = z.x",
@@ -219,7 +219,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB821.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (E : Type) [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E] (z : JBQuadMotionOf E),\n  ((QuadraticMap.IsometryEquiv.pi fun x => z.f) fun x => z.x) = fun x => z.f z.x",
@@ -241,7 +241,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB821.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (E : Type) [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E] (z : JBQuadMotionOf E),\n  (z.Q.isometryEquivWeightedSumSquares z.b ⋯) z.x = (QuadraticMap.isometryEquivBasisRepr z.Q z.b) z.x",
@@ -263,7 +263,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB821.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (E : Type) [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E] (z : JBQuadMotionOf E),\n  (QuadraticForm.isometryEquivWeightedSumSquaresWeightedSumSquares z.u ⋯) (z.b.equivFun z.x) = z.u • z.b.equivFun z.x",
@@ -285,7 +285,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB821.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (E : Type) [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E] (z : JBQuadMotionOf E),\n  (QuadraticForm.weightedSumSquaresCongr ⋯) (z.b.equivFun z.x) = z.b.equivFun z.x",

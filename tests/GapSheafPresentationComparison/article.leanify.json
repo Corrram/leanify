@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapSheafPresentationComparison.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (X : Type) [inst : SmallCategory X] (D : PresentationTransport X),\n  ⟨D, CategoryTheory.CategoryStruct.comp (D.H.mapRelations D.F D.u) (D.H.mapGenerators D.F D.u)⟩ = ⟨D, 0⟩",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapSheafPresentationComparison.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (X : Type) [inst : SmallCategory X] (D : PresentationTransport X),\n  ⟨D, (D.H.map D.F D.u).generators.π⟩ = ⟨D, D.H.mapGenerators D.F D.u⟩",

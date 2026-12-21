@@ -123,7 +123,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapBinaryCofanFrameChanges.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBBinaryCofanRebuild),\n  Sigma.casesOn x fun C snd =>\n    Sigma.casesOn snd fun c snd =>\n      Sigma.casesOn snd fun X snd =>\n        Sigma.casesOn snd fun Y x =>\n          have e := CategoryTheory.Limits.isoBinaryCofanMk x;\n          CategoryTheory.CategoryStruct.comp e.hom e.inv = CategoryTheory.CategoryStruct.id x",
@@ -145,7 +145,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapBinaryCofanFrameChanges.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBBinaryCofanReturn),\n  Sigma.casesOn x fun C snd =>\n    Sigma.casesOn snd fun c snd => Sigma.casesOn snd fun X snd => Sigma.casesOn snd fun Y x => x.op.unop.inl = x.inl",
@@ -167,7 +167,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapBinaryCofanFrameChanges.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBBinaryCofanChangeLeft),\n  Sigma.casesOn x fun C snd =>\n    Sigma.casesOn snd fun c snd =>\n      Sigma.casesOn snd fun X snd =>\n        Sigma.casesOn snd fun Y snd =>\n          Sigma.casesOn snd fun t snd =>\n            Prod.casesOn snd fun h snd =>\n              Prod.casesOn snd fun s e =>\n                CategoryTheory.CategoryStruct.comp t.inr ((t.isColimitCompLeftIso e.hom h).desc s) = s.inr",
@@ -189,7 +189,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapBinaryCofanFrameChanges.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBBinaryCofanChangeRight),\n  Sigma.casesOn x fun C snd =>\n    Sigma.casesOn snd fun c snd =>\n      Sigma.casesOn snd fun X snd =>\n        Sigma.casesOn snd fun Y snd =>\n          Sigma.casesOn snd fun t snd =>\n            Prod.casesOn snd fun h snd =>\n              Prod.casesOn snd fun s e =>\n                CategoryTheory.CategoryStruct.comp t.inl ((t.isColimitCompRightIso e.hom h).desc s) = s.inl",

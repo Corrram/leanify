@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapKaroubiExtensionArrowValues.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFKarExArVQInputOf C),\n  ((CategoryTheory.Idempotents.FunctorExtension₁.map S.α).app S.P).f =\n    CategoryTheory.CategoryStruct.comp (S.F.map S.P.p).f (S.α.app S.P.X).f",

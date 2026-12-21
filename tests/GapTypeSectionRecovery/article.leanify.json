@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapTypeSectionRecovery.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) (S : JFTySeReQInputOf C), (CategoryTheory.evalEquiv S.P ⋯ C).symm (CategoryTheory.eval S.P C S.x) = S.x",

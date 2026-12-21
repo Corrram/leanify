@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapLeftLiftIdentityUnitors.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallBicategory C] (S : JFLeLiIdUnVaQInputOf C),\n  (CategoryTheory.Bicategory.LeftLift.alongId S.f).unit = (CategoryTheory.Bicategory.rightUnitor S.f).inv",

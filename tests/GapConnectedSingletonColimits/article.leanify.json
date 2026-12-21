@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapConnectedSingletonColimits.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBConnectedSingletonColimit),\n  Sigma.casesOn x fun C snd =>\n    Sigma.casesOn snd fun c snd =>\n      PLift.casesOn snd fun h =>\n        have e := CategoryTheory.Limits.Types.colimitConstPUnitIsoPUnit C;\n        CategoryTheory.CategoryStruct.comp e.hom e.inv =\n          CategoryTheory.CategoryStruct.id\n            (CategoryTheory.Limits.colimit (CategoryTheory.Limits.Types.constPUnitFunctor C))",

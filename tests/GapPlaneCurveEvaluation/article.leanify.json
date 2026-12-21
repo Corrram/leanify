@@ -44,7 +44,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapPlaneCurveEvaluation.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (D : PlaneEvaluationInput),\n  ⟨D, (AdjoinRoot.evalEval ⋯) ((AdjoinRoot.mk D.p) D.q)⟩ = ⟨D, Polynomial.evalEval D.x D.y D.q⟩",

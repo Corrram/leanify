@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapStructuredArrowNestedValues.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFStNeVlQInputOf C),\n  CategoryTheory.StructuredArrow.Hom.right\n      ((CategoryTheory.StructuredArrow.preEquivalenceInverse S.F S.f).obj S.g).hom =\n    S.g.hom",

@@ -97,7 +97,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1091.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (E : Type) [inst : TopologicalSpace E] (z : JBOpenSiteOf E),\n  have e := Opens.pointGrothendieckTopologyHomEquiv;\n  z.x ⤳ z.y ↔\n    Nonempty (Opens.pointGrothendieckTopology z.x ⟶ Opens.pointGrothendieckTopology z.y) ∧ Function.Injective ⋯",
@@ -119,7 +119,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1091.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (E : Type) [inst : TopologicalSpace E] (z : JBOpenSiteOf E),\n  Subsingleton (Opens.pointGrothendieckTopology z.x ⟶ Opens.pointGrothendieckTopology z.y)",
@@ -141,7 +141,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1091.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (E : Type) [inst : TopologicalSpace E] (z : JBOpenSiteOf E),\n  (Opens.pointsGrothendieckTopology E).IsConservativeFamilyOfPoints",

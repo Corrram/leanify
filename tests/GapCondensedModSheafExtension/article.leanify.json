@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapCondensedModSheafExtension.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBCondensedModStoneanExtension),\n  let S := x;\n  Nonempty\n    (S ≅\n      (Condensed.StoneanCompHaus.equivalence (ModuleCat (ULift.{1, 0} ℤ))).inverse.obj\n        (CondensedMod.ofSheafStonean (ULift.{1, 0} ℤ) S.obj))",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapCondensedModSheafExtension.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBCondensedModProfiniteExtension),\n  let S := x;\n  Nonempty\n    (S ≅\n      (Condensed.ProfiniteCompHaus.equivalence (ModuleCat (ULift.{1, 0} ℤ))).inverse.obj\n        (CondensedMod.ofSheafProfinite (ULift.{1, 0} ℤ) S.obj ⋯))",

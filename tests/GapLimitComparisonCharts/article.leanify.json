@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapLimitComparisonCharts.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBLimitPairCoarseCover),\n  Sigma.casesOn x fun J snd =>\n    Sigma.casesOn snd fun k snd =>\n      Sigma.casesOn snd fun D snd =>\n        Sigma.casesOn snd fun S snd =>\n          Sigma.casesOn snd fun X snd =>\n            Sigma.casesOn snd fun t snd =>\n              Sigma.casesOn snd fun f snd =>\n                Prod.casesOn snd fun q snd =>\n                  Prod.casesOn snd fun c snd =>\n                    Prod.casesOn snd fun a A =>\n                      ∀ (x : ↥(D.obj A.i')), x ∈ Set.range ⇑(A.𝒰D₀.f (AlgebraicGeometry.Scheme.Cover.idx A.𝒰D₀ x))",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapLimitComparisonCharts.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBLimitPairLocalCone),\n  Sigma.casesOn x fun J snd =>\n    Sigma.casesOn snd fun k snd =>\n      Sigma.casesOn snd fun D snd =>\n        Sigma.casesOn snd fun S snd =>\n          Sigma.casesOn snd fun X snd =>\n            Sigma.casesOn snd fun t snd =>\n              Sigma.casesOn snd fun f snd =>\n                Prod.casesOn snd fun q snd =>\n                  Prod.casesOn snd fun c snd =>\n                    Prod.casesOn snd fun a A =>\n                      ∀ (j : A.𝒰D.I₀), (A.hc' j).lift (A.c' j) = CategoryTheory.CategoryStruct.id (A.c' j).pt",

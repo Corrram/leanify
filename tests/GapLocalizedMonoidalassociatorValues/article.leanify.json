@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapLocalizedMonoidalassociatorValues.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFLoMoassociatorVlQInputOf C),\n  have i := CategoryTheory.Localization.Monoidal.associator S.L S.W S.ε;\n  CategoryTheory.CategoryStruct.comp i.hom i.inv =\n    CategoryTheory.CategoryStruct.id\n      (CategoryTheory.bifunctorComp₁₂ (CategoryTheory.Localization.Monoidal.tensorBifunctor S.L S.W S.ε)\n        (CategoryTheory.Localization.Monoidal.tensorBifunctor S.L S.W S.ε))",

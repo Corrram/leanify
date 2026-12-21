@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapBicategoricalUniversalRightLiftFactorizations.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallBicategory C] (S : JFBiUnRightLiftFcQInputOf C),\n  CategoryTheory.CategoryStruct.comp\n      (CategoryTheory.Bicategory.whiskerRight ((CategoryTheory.Bicategory.RightLift.IsKan.mk S.δ ⋯).desc S.s) S.f)\n      S.t.counit =\n    S.s.counit",

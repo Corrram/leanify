@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapShiftedArrowFunctoriality.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFShArFnQInputOf C),\n  (S.f.comp S.g ⋯).map S.F = (S.f.map S.F).comp (S.g.map S.F) ⋯",

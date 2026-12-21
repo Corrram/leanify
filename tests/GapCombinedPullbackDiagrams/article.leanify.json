@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapCombinedPullbackDiagrams.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBPointwisePullbackDiagram),\n  Sigma.casesOn x fun C snd =>\n    Sigma.casesOn snd fun c snd =>\n      Sigma.casesOn snd fun J snd =>\n        Sigma.casesOn snd fun j snd =>\n          Sigma.casesOn snd fun F snd =>\n            Sigma.casesOn snd fun G snd =>\n              Sigma.casesOn snd fun H snd =>\n                Sigma.casesOn snd fun f snd =>\n                  Sigma.casesOn snd fun g snd =>\n                    Sigma.casesOn snd fun a h =>\n                      (CategoryTheory.Limits.PullbackCone.combineIsLimit f g a h).lift\n                          (CategoryTheory.Limits.PullbackCone.combine f g a h) =\n                        CategoryTheory.CategoryStruct.id (CategoryTheory.Limits.PullbackCone.combine f g a h).pt",

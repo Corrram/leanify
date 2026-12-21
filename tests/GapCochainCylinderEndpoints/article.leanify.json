@@ -97,7 +97,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapCochainCylinderEndpoints.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] [inst_1 : CategoryTheory.Abelian C] (x : CochainCylinderMark C),\n  (let K := x.1;\n    ⟨(HomologicalComplex.precylinder K).I.X x.2, ⟨K.X x.2, (HomologicalComplex.precylinder K).π.f x.2⟩⟩) =\n    let K := x.1;\n    ⟨(HomologicalComplex.cylinder K).X x.2,\n      ⟨K.X x.2, (HomologicalComplex.cylinder.homotopyEquiv K CofiberMarkedNull._proof_2).hom.f x.2⟩⟩",
@@ -119,7 +119,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapCochainCylinderEndpoints.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] [inst_1 : CategoryTheory.Abelian C] (x : CochainCylinderMark C),\n  (let K := x.1;\n    ⟨K.X x.2, ⟨(HomologicalComplex.prepathObject K).P.X x.2, (HomologicalComplex.prepathObject K).ι.f x.2⟩⟩) =\n    let K := x.1;\n    ⟨K.X x.2,\n      ⟨(HomologicalComplex.pathObject K).X x.2,\n        (HomologicalComplex.pathObject.homotopyEquiv K CochainPathInclusionEquivalence._proof_1).hom.f x.2⟩⟩",

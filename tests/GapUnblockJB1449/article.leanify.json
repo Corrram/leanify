@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1449.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (E : Type) [inst : TopologicalSpace E] (z : JBCharacterPullbackOf E),\n  let x := z.cg;\n  have x_1 := ⋯;\n  have x_2 := ⋯;\n  ContinuousAt (⇑(PontryaginDual.mapHom E E)) z.f",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1449.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (E : Type) [inst : TopologicalSpace E] (z : JBCharacterPullbackOf E),\n  let x := z.cg;\n  have x_1 := ⋯;\n  have x_2 := ⋯;\n  (PontryaginDual.mapHom E E) (z.f * z.g) = (PontryaginDual.mapHom E E) z.f * (PontryaginDual.mapHom E E) z.g",

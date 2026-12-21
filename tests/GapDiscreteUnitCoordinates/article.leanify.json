@@ -44,7 +44,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapDiscreteUnitCoordinates.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (D : DiscreteUnitPoint),\n  ⟨D, (LocallyFiniteOrder.orderMonoidWithZeroHom D.G) D.x⟩ = ⟨D, (LocallyFiniteOrder.orderMonoidWithZeroEquiv D.G) D.x⟩",

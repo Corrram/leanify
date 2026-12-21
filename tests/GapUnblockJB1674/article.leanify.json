@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1674.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (z : JBSimplicialHomologyDegreeMapOf),\n  z.v ((CategoryTheory.ConcreteCategory.hom ((SSet.homologyFunctor z.R z.n).map z.f)) z.x) =\n    z.v ((CategoryTheory.ConcreteCategory.hom (SSet.homologyMap z.f z.R z.n)) z.x)",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1674.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (z : JBSimplicialHomologyDegreeMapOf), (SSet.homologyFunctor z.R z.n).map z.f = SSet.homologyMap z.f z.R z.n",

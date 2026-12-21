@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapRightWhiskeredEnrichedTransformations.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFRiWhEnTrQInputOf C),\n  (CategoryTheory.EnrichedCat.whiskerRight S.a S.H).out =\n    CategoryTheory.CategoryStruct.comp (S.F.forgetComp S.H).hom\n      (CategoryTheory.CategoryStruct.comp (CategoryTheory.Functor.whiskerRight S.a.out S.H.forget)\n        (S.G.forgetComp S.H).inv)",

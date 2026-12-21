@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapModuleSheafFreePullbacks.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBModulePullbackFreeFunctor),\n  Sigma.casesOn x fun C snd =>\n    Sigma.casesOn snd fun c snd =>\n      Sigma.casesOn snd fun J snd =>\n        Sigma.casesOn snd fun R snd =>\n          Sigma.casesOn snd fun S snd =>\n            Sigma.casesOn snd fun F snd =>\n              Sigma.casesOn snd fun fst snd =>\n                PLift.casesOn (motive := fun x =>\n                  (f : S ⟶ (F.sheafPushforwardContinuous RingCat J J).obj R) ×\n                      PLift F.Final × PLift (SheafOfModules.pushforward f).IsRightAdjoint →\n                    Prop)\n                  fst\n                  (fun u snd =>\n                    Sigma.casesOn snd fun f snd =>\n                      Prod.casesOn snd fun fst snd =>\n                        PLift.casesOn fst fun h =>\n                          PLift.casesOn snd fun a =>\n                            have e := SheafOfModules.freeFunctorCompPullbackIso f;\n                            CategoryTheory.CategoryStruct.comp e.hom e.inv =\n                              CategoryTheory.CategoryStruct.id\n                                (SheafOfModules.freeFunctor.comp (SheafOfModules.pullback f)))\n                  snd",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapModuleSheafFreePullbacks.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBModulePushforwardSections),\n  Sigma.casesOn x fun C snd =>\n    Sigma.casesOn snd fun c snd =>\n      Sigma.casesOn snd fun J snd =>\n        Sigma.casesOn snd fun R snd =>\n          Sigma.casesOn snd fun S snd =>\n            Sigma.casesOn snd fun F snd =>\n              Sigma.casesOn snd fun fst snd =>\n                PLift.casesOn (motive := fun x =>\n                  (S ⟶ (F.sheafPushforwardContinuous RingCat J J).obj R) × PLift F.Final × SheafOfModules R → Prop) fst\n                  (fun u snd =>\n                    Prod.casesOn snd fun f snd =>\n                      Prod.casesOn snd fun fst M =>\n                        PLift.casesOn fst fun h => Function.Bijective (SheafOfModules.pushforwardSections f))\n                  snd",

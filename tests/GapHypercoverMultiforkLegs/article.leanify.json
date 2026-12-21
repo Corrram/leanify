@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapHypercoverMultiforkLegs.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFHyMfLgQInputOf C), (S.E.multifork S.F).ι S.i = S.F.map (S.E.f S.i).op",

@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUniversalCorepresentingValues.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFUnCorepVQInputOf C),\n  (CategoryTheory.ConcreteCategory.hom (S.F.coreprW.hom.app S.X)) S.f =\n    (CategoryTheory.ConcreteCategory.hom (S.F.map S.f)) S.F.coreprx",

@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapImageFactorizationLegs.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFImFcLgQInputOf C),\n  (CategoryTheory.Limits.Image.monoFactorisation S.f).m = CategoryTheory.Limits.image.ι S.f ∧\n    CategoryTheory.CategoryStruct.comp (CategoryTheory.Limits.Image.monoFactorisation S.f).e\n        (CategoryTheory.Limits.image.ι S.f) =\n      S.f",

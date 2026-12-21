@@ -174,7 +174,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB775.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (z : JBMulTopPairOf),\n  (have x := z.g;\n    have x := z.t;\n    have x := ⋯;\n    have p := (z.f.prodMap z.h) (z.x, z.y);\n    { G := z.G, g := z.g, t := z.t, c := ⋯, f := z.f, h := z.h, x := p.1, y := p.2 }) =\n    have x := z.g;\n    have x := z.t;\n    have x := ⋯;\n    { G := z.G, g := z.g, t := z.t, c := ⋯, f := z.f, h := z.h, x := z.f.toContinuousMap z.x,\n      y := z.h.toContinuousMap z.y }",
@@ -196,7 +196,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB775.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (z : JBMulTopPairOf),\n  have x := z.g;\n  have x_1 := z.t;\n  have x_2 := ⋯;\n  (z.f.prod z.h) z.x = (z.f.prodMap z.h) ((ContinuousMonoidHom.diag z.G) z.x)",
@@ -218,7 +218,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB775.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (z : JBMulTopPairOf),\n  have x := z.g;\n  have x_1 := z.t;\n  have x_2 := ⋯;\n  (ContinuousMonoidHom.swap z.G z.G) (z.x, z.y) =\n    ((ContinuousMonoidHom.snd z.G z.G) (z.x, z.y), (ContinuousMonoidHom.fst z.G z.G) (z.x, z.y))",
@@ -240,7 +240,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB775.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (z : JBMulTopPairOf),\n  have x := z.g;\n  have x_1 := z.t;\n  have x_2 := ⋯;\n  (ContinuousMonoidHom.swap z.G z.G) ((ContinuousMonoidHom.inl z.G z.G) z.x) =\n    (ContinuousMonoidHom.inr z.G z.G) ((ContinuousMonoidHom.id z.G) z.x)",
@@ -262,7 +262,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB775.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (z : JBMulTopPairOf),\n  let x := z.g;\n  let x_1 := z.t;\n  have x_2 := ⋯;\n  (z.f.coprod z.h) (z.x, z.y) = (ContinuousMonoidHom.mul z.G) (z.f z.x, z.h z.y)",
@@ -284,7 +284,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB775.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (z : JBMulTopPairOf),\n  let x := z.g;\n  let x_1 := z.t;\n  have x_2 := ⋯;\n  (ContinuousMonoidHom.inv z.G) z.x = z.x⁻¹",

@@ -148,7 +148,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB816.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (z : JBSpanningRealOf),\n  (have x := ⋯;\n    z.μ ((Real.finiteSpanningSetsInIooRat z.μ).set z.k)) =\n    z.μ (Set.Ioo (-(↑z.k + 1)) (↑z.k + 1))",
@@ -170,7 +170,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB816.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (z : JBSpanningRealOf),\n  have x := ⋯;\n  ⋃ j, z.μ.finiteSpanningSetsInCompact.set j = Set.univ",
@@ -192,7 +192,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB816.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (z : JBSpanningRealOf),\n  have x := ⋯;\n  z.μ (z.μ.finiteSpanningSetsInOpen.set z.k) < ⊤",
@@ -214,7 +214,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB816.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (z : JBSpanningRealOf),\n  have x := ⋯;\n  ⋃ j, z.μ.finiteSpanningSetsInOpen'.set j = Set.univ",
@@ -236,7 +236,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB816.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (z : JBSpanningRealOf),\n  have x := ⋯;\n  (z.μ.finiteSpanningSetsInOpen.mono JBSpanningRealMeasurableOf._proof_1).set z.k = z.μ.finiteSpanningSetsInOpen.set z.k",

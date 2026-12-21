@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapContinuousRestrictionComponents.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFContReCoVQInputOf C),\n  (S.F.sheafPushforwardContinuousCompSheafToPresheafIso S.A S.J S.K).hom.app S.P =\n    CategoryTheory.CategoryStruct.id (S.F.op.comp S.P.obj)",

@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapSpectralTriangleMiddleMaps.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFSpTrMiMQInputOf C),\n  (S.T.mapTriangle S.φ).hom₂ =\n    S.T.ω₁.map\n      ((CategoryTheory.ComposableArrows.functorArrows S.I 0 2 2 JFSpTrMiMQLawOf._proof_1 JFSpTrMiMQLawOf._proof_2).map\n        S.φ)",

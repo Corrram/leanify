@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapSchemeRelativePullbacksProp.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBRelativeCoverPropFirst),\n  Sigma.casesOn x fun S snd =>\n    Sigma.casesOn snd fun X snd =>\n      Sigma.casesOn snd fun W snd =>\n        Sigma.casesOn snd fun a snd =>\n          Sigma.casesOn snd fun b snd =>\n            Sigma.casesOn snd fun U snd =>\n              Sigma.casesOn snd fun f snd =>\n                Prod.casesOn snd fun c snd =>\n                  Prod.casesOn snd fun h x =>\n                    have this := ⋯;\n                    let V := AlgebraicGeometry.Scheme.Cover.pullbackCoverOverProp S U f True.intro True.intro ⋯;\n                    ∃ i, x ∈ Set.range ⇑(V.f i)",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapSchemeRelativePullbacksProp.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBRelativeCoverPropSecond),\n  Sigma.casesOn x fun S snd =>\n    Sigma.casesOn snd fun X snd =>\n      Sigma.casesOn snd fun W snd =>\n        Sigma.casesOn snd fun a snd =>\n          Sigma.casesOn snd fun b snd =>\n            Sigma.casesOn snd fun U snd =>\n              Sigma.casesOn snd fun f snd =>\n                Prod.casesOn snd fun c snd =>\n                  Prod.casesOn snd fun h x =>\n                    have this := ⋯;\n                    let V := AlgebraicGeometry.Scheme.Cover.pullbackCoverOverProp' S U f True.intro True.intro ⋯;\n                    ∃ i, x ∈ Set.range ⇑(V.f i)",

@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapGrothendieckFiberInclusionComponents.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFGroFiInCoVQInputOf C),\n  (CategoryTheory.Pseudofunctor.CoGrothendieck.compIso S.F S.X).hom.app S.a = CategoryTheory.CategoryStruct.id S.X",

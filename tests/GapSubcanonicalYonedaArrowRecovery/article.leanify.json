@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapSubcanonicalYonedaArrowRecovery.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFSuYoArReVQInputOf C),\n  S.J.yonedaFullyFaithful.preimage (S.J.yoneda.map S.f) = S.f ∧\n    S.J.fullyFaithfulUliftYoneda.preimage ((CategoryTheory.GrothendieckTopology.uliftYoneda.{0, 0, 0} S.J).map S.f) =\n      S.f",

@@ -97,7 +97,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapTransportedRootModels.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBRootEquivalenceModel),\n  Sigma.casesOn x fun R snd =>\n    Sigma.casesOn snd fun r snd =>\n      Sigma.casesOn snd fun S snd =>\n        Sigma.casesOn snd fun s snd =>\n          Sigma.casesOn snd fun a snd =>\n            Sigma.casesOn snd fun f e => (IsAdjoinRoot.ofAdjoinRootEquiv e).root = e (AdjoinRoot.root f)",
@@ -119,7 +119,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapTransportedRootModels.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBRootTransportModel),\n  Sigma.casesOn x fun R snd =>\n    Sigma.casesOn snd fun r snd =>\n      Sigma.casesOn snd fun S snd =>\n        Sigma.casesOn snd fun s snd =>\n          Sigma.casesOn snd fun a snd =>\n            Sigma.casesOn snd fun T snd =>\n              Sigma.casesOn snd fun t snd =>\n                Sigma.casesOn snd fun b snd =>\n                  Sigma.casesOn snd fun f snd => Prod.casesOn snd fun h e => (h.ofAlgEquiv e).root = e h.root",
@@ -141,7 +141,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapTransportedRootModels.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBRootLiftModel),\n  Sigma.casesOn x fun R snd =>\n    Sigma.casesOn snd fun r snd =>\n      Sigma.casesOn snd fun S snd =>\n        Sigma.casesOn snd fun s snd =>\n          Sigma.casesOn snd fun a snd =>\n            Sigma.casesOn snd fun T snd =>\n              Sigma.casesOn snd fun t snd =>\n                Sigma.casesOn snd fun b snd =>\n                  Sigma.casesOn snd fun f snd =>\n                    Prod.casesOn snd fun h snd =>\n                      Sigma.casesOn snd fun x snd => PLift.casesOn snd fun k => (h.liftHom x k) h.root = x",

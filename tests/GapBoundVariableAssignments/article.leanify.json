@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapBoundVariableAssignments.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBCombinedFormula),\n  Sigma.casesOn x fun L snd =>\n    Sigma.casesOn snd fun n snd =>\n      Prod.casesOn snd fun s snd =>\n        Prod.casesOn snd fun φ v => φ.toFormula.Realize v ↔ φ.Realize (v ∘ Sum.inl) (v ∘ Sum.inr)",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapBoundVariableAssignments.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBCombinedTerm),\n  Sigma.casesOn x fun L snd =>\n    Sigma.casesOn snd fun n snd =>\n      Prod.casesOn snd fun s snd =>\n        Prod.casesOn snd fun t snd =>\n          Prod.casesOn snd fun u snd =>\n            Prod.casesOn snd fun v xs =>\n              (t.bdEqual u).Realize v xs ↔\n                FirstOrder.Language.Term.realize (Sum.elim v xs) t = FirstOrder.Language.Term.realize (Sum.elim v xs) u",

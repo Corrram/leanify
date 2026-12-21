@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapPartialMapEquivalenceValues.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) (S : JFParMapEqVlQInputOf C), (PartialFun.Iso.mk S.e).hom S.x = Part.some (S.e S.x)",

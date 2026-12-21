@@ -97,7 +97,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapCoalgebraMapActions.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBCoalgebraHomCopy),\n  Sigma.casesOn x fun R snd =>\n    Sigma.casesOn snd fun A snd =>\n      Sigma.casesOn snd fun B snd =>\n        Sigma.casesOn snd fun a snd =>\n          Sigma.casesOn snd fun b snd =>\n            Sigma.casesOn snd fun f snd =>\n              Sigma.casesOn snd fun g snd => Prod.casesOn snd fun h x => (f.copy g ⋯) x = CoalgHom.Simps.apply f x",
@@ -119,7 +119,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapCoalgebraMapActions.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBCoalgebraBijective),\n  Sigma.casesOn x fun R snd =>\n    Sigma.casesOn snd fun A snd =>\n      Sigma.casesOn snd fun B snd =>\n        Sigma.casesOn snd fun a snd =>\n          Sigma.casesOn snd fun b snd =>\n            Sigma.casesOn snd fun f snd => Prod.casesOn snd fun h x => (CoalgEquiv.ofBijective ⋯) x = f x",
@@ -141,7 +141,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapCoalgebraMapActions.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBCoalgebraInduced),\n  Sigma.casesOn x fun R snd =>\n    Sigma.casesOn snd fun A snd =>\n      Sigma.casesOn snd fun B snd =>\n        Sigma.casesOn snd fun a snd =>\n          Sigma.casesOn snd fun b snd =>\n            Prod.casesOn snd fun f x =>\n              have p := Coalgebra.Repr.arbitrary (↑R) x;\n              (p.induced f).index = p.index",

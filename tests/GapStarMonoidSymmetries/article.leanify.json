@@ -123,7 +123,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapStarMonoidSymmetries.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (M : Type) [inst : Monoid M] [inst_1 : StarMul M] (f : StarMonoidSymmetry M), (StarMulEquiv.refl M).trans f = f",
@@ -145,7 +145,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapStarMonoidSymmetries.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (M : Type) [inst : Monoid M] [inst_1 : StarMul M] (f : StarMonoidSymmetry M),\n  StarMulEquiv.ofBijective (StarMulEquiv.toStarMonoidHom f) ⋯ = f",
@@ -167,7 +167,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapStarMonoidSymmetries.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (M : Type) [inst : Monoid M] [inst_1 : StarMul M] (f : StarMonoidSymmetry M),\n  StarMulEquiv.ofStarMonoidHom (StarMulEquiv.toStarMonoidHom f) (StarMulEquiv.symm f).toStarMonoidHom ⋯ ⋯ = f",
@@ -189,7 +189,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapStarMonoidSymmetries.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (M : Type) [inst : Monoid M] [inst_1 : StarMul M] (f : StarMonoidSymmetry M),\n  (fun x => (Unitary.mapEquiv (StarMulEquiv.trans f f)) x) = fun x => (Unitary.mapEquiv f) ((Unitary.mapEquiv f) x)",

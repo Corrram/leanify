@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapFormalCoproductRestrictions.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFFmCpRQPresheafInputOf C),\n  CategoryTheory.IsIso (((CategoryTheory.Limits.FormalCoproduct.evalOpCompInlIsoId (↑S.D) C).hom.app S.F).app S.X)",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapFormalCoproductRestrictions.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFFmCpRQCopresheafInputOf C),\n  CategoryTheory.IsIso (((CategoryTheory.Limits.FormalCoproduct.evalCompInclIsoId (↑S.D) C).hom.app S.F).app S.X)",

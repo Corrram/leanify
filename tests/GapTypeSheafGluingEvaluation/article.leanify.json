@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapTypeSheafGluingEvaluation.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) (S : JFTyShGlEvQInputOf C),\n  (CategoryTheory.ConcreteCategory.hom ((CategoryTheory.equivYoneda S.F ⋯).inv.app (Opposite.op C)))\n      (TypeCat.ofHom S.f) =\n    CategoryTheory.typesGlue S.F ⋯ C S.f",

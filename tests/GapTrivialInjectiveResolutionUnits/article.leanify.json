@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapTrivialInjectiveResolutionUnits.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFTrInReUnQInputOf C),\n  (CategoryTheory.InjectiveResolution.self S.X).ι =\n    CategoryTheory.CategoryStruct.id ((CochainComplex.single₀ C).obj S.X)",

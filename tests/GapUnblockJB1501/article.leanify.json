@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1501.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (E : Type) [inst : TopologicalSpace E] (z : JBUniqueOperationsOf E),\n  have x := z.u;\n  have x_1 := z.mul;\n  have x_2 := z.add;\n  ContinuousAddEquiv.ofUnique z.x = z.x",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1501.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (E : Type) [inst : TopologicalSpace E] (z : JBUniqueOperationsOf E),\n  have x := z.u;\n  have x_1 := z.mul;\n  have x_2 := z.add;\n  Continuous ⇑ContinuousAddEquiv.ofUnique.symm",

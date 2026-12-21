@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1637.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (z : JBSimplicialExtremeObjectsOf) (f : z.Y ⟶ z.X), f = (SSet.isInitialOfNotNonempty ⋯).to z.X",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1637.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (z : JBSimplicialExtremeObjectsOf),\n  SSet.hoFunctor.map (SSet.stdSimplex.isTerminalObj₀.from z.X) =\n    SSet.isTerminalHoFunctorDeltaZero.from (SSet.hoFunctor.obj z.X)",

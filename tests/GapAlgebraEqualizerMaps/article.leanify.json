@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapAlgebraEqualizerMaps.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (R : Type) [inst : CommRing R] (D : AlgebraEqualizerInput R),\n  (let R_1 := ↧R;\n    ⟨D,\n      (CategoryTheory.ConcreteCategory.hom\n          (CategoryTheory.Under.Hom.right (CommRingCat.Under.equalizerFork D.f.toUnder D.g.toUnder).ι))\n        D.z⟩) =\n    let R_1 := ↧R;\n    ⟨D,\n      (CategoryTheory.ConcreteCategory.hom\n          (CategoryTheory.Under.Hom.right (CommRingCat.Under.equalizerFork' D.f D.g).ι))\n        D.z⟩",

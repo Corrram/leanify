@@ -97,7 +97,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapCochainBifunctorSquares.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] [inst_1 : CategoryTheory.Preadditive C] (x : CochainBifunctorDegree C),\n  (let F := ↑x.1;\n    have K := x.2.1;\n    have L := x.2.2.1;\n    have i := x.2.2.2.1;\n    have j := x.2.2.2.2;\n    have D := (F.mapBifunctorHomologicalComplexObj (ComplexShape.up ℤ) K).obj L;\n    ⟨(D.X i).X j, ⟨(D.X (i + 1)).X j, (D.d i (i + 1)).f j⟩⟩) =\n    have F := ↑x.1;\n    have K := x.2.1;\n    have L := x.2.2.1;\n    have i := x.2.2.2.1;\n    have j := x.2.2.2.2;\n    ⟨(F.obj (K.X i)).obj (L.X j), ⟨(F.obj (K.X (i + 1))).obj (L.X j), (F.map (K.d i (i + 1))).app (L.X j)⟩⟩",
@@ -119,7 +119,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapCochainBifunctorSquares.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] [inst_1 : CategoryTheory.Preadditive C] (x : CochainBifunctorDegree C),\n  (let F := ↑x.1;\n    have K := x.2.1;\n    have L := x.2.2.1;\n    have i := x.2.2.2.1;\n    have j := x.2.2.2.2;\n    have D := (F.mapBifunctorHomologicalComplexObj (ComplexShape.up ℤ) K).obj L;\n    ⟨(D.X i).X j, ⟨(D.X i).X (j + 1), (D.X i).d j (j + 1)⟩⟩) =\n    have F := ↑x.1;\n    have K := x.2.1;\n    have L := x.2.2.1;\n    have i := x.2.2.2.1;\n    have j := x.2.2.2.2;\n    ⟨(F.obj (K.X i)).obj (L.X j), ⟨(F.obj (K.X i)).obj (L.X (j + 1)), (F.obj (K.X i)).map (L.d j (j + 1))⟩⟩",

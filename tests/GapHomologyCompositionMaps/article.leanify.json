@@ -97,7 +97,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapHomologyCompositionMaps.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] [inst_1 : CategoryTheory.Preadditive C] (x : LeftHomologyCompositionInput C),\n  ⟨x.s.H, ⟨x.u.H, (x.a.comp x.b).φH⟩⟩ = ⟨x.s.H, ⟨x.u.H, CategoryTheory.CategoryStruct.comp x.a.φH x.b.φH⟩⟩",
@@ -119,7 +119,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapHomologyCompositionMaps.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] [inst_1 : CategoryTheory.Preadditive C] (x : RightHomologyCompositionInput C),\n  ⟨x.s.H, ⟨x.u.H, (x.a.comp x.b).φH⟩⟩ = ⟨x.s.H, ⟨x.u.H, CategoryTheory.CategoryStruct.comp x.a.φH x.b.φH⟩⟩",

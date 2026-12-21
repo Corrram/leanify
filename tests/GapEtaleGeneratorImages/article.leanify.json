@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapEtaleGeneratorImages.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBEtaleRoot), Prod.casesOn x fun P x => P.HasMap x → IsUnit ((Polynomial.aeval x) (Polynomial.derivative P.f))",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapEtaleGeneratorImages.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBEtaleLift), Sigma.casesOn x fun P snd => Subtype.casesOn snd fun x h => (P.lift x h) P.X = x",

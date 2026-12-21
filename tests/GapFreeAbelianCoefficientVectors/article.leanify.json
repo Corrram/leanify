@@ -44,7 +44,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapFreeAbelianCoefficientVectors.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (D : AbelianCoefficientInput),\n  ⟨D.fst, (FreeAbelianGroup.equivFinsupp D.fst) (D.snd.1 + D.snd.2)⟩ =\n    ⟨D.fst, (FreeAbelianGroup.equivFinsupp D.fst) D.snd.1 + (FreeAbelianGroup.equivFinsupp D.fst) D.snd.2⟩",

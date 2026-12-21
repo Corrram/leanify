@@ -175,7 +175,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapTautologicalModuleSolutions.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (R : Type) [inst : CommRing R] (M : Type) [inst_1 : AddCommGroup M] [inst_2 : Module R M]\n  (x : MarkedModuleSolution R M), (Module.Presentation.tautologicalRelationsSolutionEquiv x.1) x.2 = x.1.var x.2",
@@ -197,7 +197,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapTautologicalModuleSolutions.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (R : Type) [inst : CommRing R] (M : Type) [inst_1 : AddCommGroup M] [inst_2 : Module R M]\n  (x : MarkedModuleSolution R M),\n  ((Module.Presentation.tautologicalSolutionIsPresentationCore R M).desc x.1) x.2 = x.1.var x.2",
@@ -219,7 +219,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapTautologicalModuleSolutions.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (R : Type) [inst : CommRing R] (M : Type) [inst_1 : AddCommGroup M] [inst_2 : Module R M]\n  (x : ScalarPresentedGenerator R M),\n  (Module.Presentation.tautological R M).var (x.snd.1 • x.fst.var x.snd.2) = x.snd.1 • x.fst.var x.snd.2",
@@ -241,7 +241,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapTautologicalModuleSolutions.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (R : Type) [inst : CommRing R] (M : Type) [inst_1 : AddCommGroup M] [inst_2 : Module R M]\n  (x : ScalarPresentedGenerator R M),\n  (TensorProduct.lid R M) (((Module.Presentation.tautological R R).tensor x.fst).var (x.snd.1, x.snd.2)) =\n    x.snd.1 • x.fst.var x.snd.2",

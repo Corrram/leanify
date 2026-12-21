@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapWithTerminalOptionRecoveries.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFWiTeOpReVlQInputOf C),\n  have e := CategoryTheory.WithTerminal.optionEquiv C;\n  e (e.symm S.X) = S.X",

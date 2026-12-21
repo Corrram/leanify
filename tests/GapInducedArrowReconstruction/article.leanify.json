@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapInducedArrowReconstruction.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFCCzInducedOf C),\n  ⟨S.fst,\n      ⟨S.snd.fst, ⟨S.snd.snd.fst, ⟨S.snd.snd.snd.fst, CategoryTheory.InducedCategory.homMk S.snd.snd.snd.snd.hom⟩⟩⟩⟩ =\n    S",

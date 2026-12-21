@@ -123,7 +123,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB879.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (z : JBMarkedOpenEmbeddingOf), z.U ≤ (TopologicalSpace.OpenNhds.map z.f z.x).obj ((⋯.functorNhds z.x).obj z.U)",
@@ -145,7 +145,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB879.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (z : JBMarkedOpenEmbeddingOf), (⋯.functorNhds z.x).obj ((TopologicalSpace.OpenNhds.map z.f z.x).obj z.W) ≤ z.W",
@@ -167,7 +167,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB879.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (z : JBMarkedOpenEmbeddingOf), z.W ≤ (⋯.functorNhds z.x).obj ((TopologicalSpace.OpenNhds.map z.f z.x).obj z.W)",
@@ -189,7 +189,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB879.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (z : JBMarkedOpenEmbeddingOf), (TopologicalSpace.OpenNhds.map z.f z.x).obj ((⋯.functorNhds z.x).obj z.U) ≤ z.U",

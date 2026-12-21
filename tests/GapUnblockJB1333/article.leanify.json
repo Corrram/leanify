@@ -97,7 +97,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1333.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (z : JBUnitaryChartOf),\n  have x := z.fi;\n  have x_1 := z.di;\n  MulOpposite.unop ((Matrix.conjTransposeRingEquiv z.I ℂ) ↑z.U) z.i z.j = Leanify.Types.star (↑z.U z.j z.i)",
@@ -119,7 +119,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1333.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (z : JBUnitaryChartOf),\n  have x := z.fi;\n  have x_1 := z.di;\n  ((WithConv.matrixToLin'StarAlgEquiv z.I z.I ℂ) (WithConv.toConv ↑z.U)).ofConv = Matrix.toLin' ↑z.U",
@@ -141,7 +141,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1333.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (z : JBUnitaryChartOf),\n  have x := z.fi;\n  have x_1 := z.di;\n  (WithConv.matrixToLin'StarAlgEquiv z.I z.I ℂ).symm\n      ((WithConv.matrixToLin'StarAlgEquiv z.I z.I ℂ) (WithConv.toConv ↑z.U)) =\n    WithConv.toConv ↑z.U",

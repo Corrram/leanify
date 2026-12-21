@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapAdjointDirectSumComponents.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBLieAdjointComponent),\n  Sigma.casesOn x fun R snd =>\n    Sigma.casesOn snd fun r snd =>\n      Sigma.casesOn snd fun L snd =>\n        Sigma.casesOn snd fun l snd =>\n          Sigma.casesOn snd fun a snd =>\n            Sigma.casesOn snd fun I snd =>\n              Sigma.casesOn snd fun d snd =>\n                Prod.casesOn snd fun i x =>\n                  (DirectSum.lieModuleComponent R I L (fun x => L) i) ((DirectSum.lieModuleOf R I L (fun x => L) i) x) =\n                    x",

@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapExtensiveSheafComparisonTriangleValues.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFExtensiveShCpTrVQInputOf C),\n  have e := CategoryTheory.coherentTopology.equivalence' S.F S.E;\n  CategoryTheory.CategoryStruct.comp (e.counitIso.hom.app S.P) (e.counitIso.inv.app S.P) =\n    CategoryTheory.CategoryStruct.id ((e.inverse.comp e.functor).obj S.P)",

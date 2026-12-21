@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapHypercoverHomotopyLimitValues.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFHyHoLiVaQInputOf C),\n  (CategoryTheory.PreOneHypercover.Homotopy.isLimitMultiforkEquiv S.f S.g S.a S.k) S.h =\n    CategoryTheory.PreOneHypercover.Homotopy.isLimitMultifork S.f S.g S.k S.h",

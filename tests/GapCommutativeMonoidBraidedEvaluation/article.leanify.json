@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapCommutativeMonoidBraidedEvaluation.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFCoMoBrEvalQInputOf C),\n  have e := CategoryTheory.CommMon.equivLaxBraidedFunctorPUnit;\n  (e.functor.obj (e.inverse.obj S.X)).X = S.X.X",

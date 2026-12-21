@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapPseudofunctorGrothendieckProjections.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFPsGrFoBQInputOf C),\n  (CategoryTheory.Pseudofunctor.Grothendieck.forget S.F).map S.f = S.f.base",

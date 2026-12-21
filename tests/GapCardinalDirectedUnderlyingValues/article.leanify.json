@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapCardinalDirectedUnderlyingValues.Proofs",
    "meaningful": "True",
    "lean": "∀ (S : JFCaDiUnVaQInputOf), CategoryTheory.CardinalDirectedPoset.ι.obj ↧S.J = S.J",
    "justification": "GapCardinalDirectedUnderlyingValues.Proofs.proof0",

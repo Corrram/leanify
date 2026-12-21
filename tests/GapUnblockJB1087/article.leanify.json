@@ -97,7 +97,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1087.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (z : JBPrincipalDescentOf),\n  have x := z.p;\n  have x := ⋯;\n  have x := z.hC;\n  have x := ⋯;\n  (Alexandrov.lowerCone z.U z.S).pt = z.S.pt",
@@ -119,7 +119,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1087.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (z : JBPrincipalDescentOf),\n  have x := z.p;\n  have x := ⋯;\n  have x_1 := z.hC;\n  have x_2 := ⋯;\n  Nonempty\n    (CategoryTheory.Limits.IsLimit\n      ((Alexandrov.principalsKanExtension z.F).mapCone (TopCat.Presheaf.SheafCondition.opensLeCoverCocone z.U).op))",
@@ -141,7 +141,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1087.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (z : JBPrincipalDescentOf),\n  have x := z.p;\n  have x := ⋯;\n  have x_1 := z.hC;\n  have x_2 := ⋯;\n  TopCat.Presheaf.IsSheaf (Alexandrov.principalsKanExtension z.F)",

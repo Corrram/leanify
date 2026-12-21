@@ -97,7 +97,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapBaseChangeProductCones.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBTensorPushoutUnder),\n  Sigma.casesOn x fun R snd =>\n    Sigma.casesOn snd fun S u =>\n      have e := R.tensorProdIsoPushout S;\n      CategoryTheory.CategoryStruct.comp e.hom e.inv = CategoryTheory.CategoryStruct.id (R.tensorProd S)",
@@ -119,7 +119,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapBaseChangeProductCones.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBProductConeUnder),\n  Sigma.casesOn x fun R snd =>\n    Sigma.casesOn snd fun I snd =>\n      Prod.casesOn snd fun P i =>\n        let c := CommRingCat.Under.piFan P;\n        CategoryTheory.CategoryStruct.comp ((CommRingCat.Under.piFanIsLimit P).lift c) (c.π.app { as := i }) =\n          c.π.app { as := i }",
@@ -141,7 +141,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapBaseChangeProductCones.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBTensorProductFanUnder),\n  Sigma.casesOn x fun R snd =>\n    Sigma.casesOn snd fun S snd =>\n      Sigma.casesOn snd fun u snd =>\n        Sigma.casesOn snd fun n P =>\n          have e := CommRingCat.Under.tensorProductFanIso P;\n          CategoryTheory.CategoryStruct.comp e.hom e.inv =\n            CategoryTheory.CategoryStruct.id (CommRingCat.Under.tensorProductFan S P)",

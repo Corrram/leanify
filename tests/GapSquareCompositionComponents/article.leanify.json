@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapSquareCompositionComponents.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFSqCpCpQInputOf C),\n  have t := S.f.comp S.g;\n  t.τ₁ = CategoryTheory.CategoryStruct.comp S.f.τ₁ S.g.τ₁ ∧\n    t.τ₂ = CategoryTheory.CategoryStruct.comp S.f.τ₂ S.g.τ₂ ∧\n      t.τ₃ = CategoryTheory.CategoryStruct.comp S.f.τ₃ S.g.τ₃ ∧ t.τ₄ = CategoryTheory.CategoryStruct.comp S.f.τ₄ S.g.τ₄",

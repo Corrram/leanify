@@ -123,7 +123,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapBinaryFanFrameChanges.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBBinaryFanRebuild),\n  Sigma.casesOn x fun C snd =>\n    Sigma.casesOn snd fun c snd =>\n      Sigma.casesOn snd fun X snd =>\n        Sigma.casesOn snd fun Y x =>\n          have e := CategoryTheory.Limits.isoBinaryFanMk x;\n          CategoryTheory.CategoryStruct.comp e.hom e.inv = CategoryTheory.CategoryStruct.id x",
@@ -145,7 +145,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapBinaryFanFrameChanges.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBBinaryFanReturn),\n  Sigma.casesOn x fun C snd =>\n    Sigma.casesOn snd fun c snd => Sigma.casesOn snd fun X snd => Sigma.casesOn snd fun Y x => x.op.unop.fst = x.fst",
@@ -167,7 +167,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapBinaryFanFrameChanges.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBBinaryFanChangeLeft),\n  Sigma.casesOn x fun C snd =>\n    Sigma.casesOn snd fun c snd =>\n      Sigma.casesOn snd fun X snd =>\n        Sigma.casesOn snd fun Y snd =>\n          Sigma.casesOn snd fun t snd =>\n            Prod.casesOn snd fun h snd =>\n              Prod.casesOn snd fun s e =>\n                CategoryTheory.CategoryStruct.comp ((t.isLimitCompLeftIso e.hom h).lift s) t.snd = s.snd",
@@ -189,7 +189,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapBinaryFanFrameChanges.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBBinaryFanChangeRight),\n  Sigma.casesOn x fun C snd =>\n    Sigma.casesOn snd fun c snd =>\n      Sigma.casesOn snd fun X snd =>\n        Sigma.casesOn snd fun Y snd =>\n          Sigma.casesOn snd fun t snd =>\n            Prod.casesOn snd fun h snd =>\n              Prod.casesOn snd fun s e =>\n                CategoryTheory.CategoryStruct.comp ((t.isLimitCompRightIso e.hom h).lift s) t.fst = s.fst",

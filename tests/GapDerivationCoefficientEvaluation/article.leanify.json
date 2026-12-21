@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapDerivationCoefficientEvaluation.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBCoefficientDerivation),\n  Sigma.casesOn x fun R snd =>\n    Sigma.casesOn snd fun r snd =>\n      Sigma.casesOn snd fun S snd =>\n        Sigma.casesOn snd fun s snd =>\n          Sigma.casesOn snd fun a snd =>\n            Prod.casesOn snd fun d snd => Prod.casesOn snd fun f n => (d.mapCoeffs f).coeff n = d (f.coeff n)",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapDerivationCoefficientEvaluation.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBVariableDerivation),\n  Sigma.casesOn x fun R snd =>\n    Sigma.casesOn snd fun r snd =>\n      Sigma.casesOn snd fun S snd =>\n        Sigma.casesOn snd fun s snd => Sigma.casesOn snd fun a d => d.mapCoeffs Polynomial.X = 0",

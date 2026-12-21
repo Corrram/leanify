@@ -58,7 +58,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapExtFunctorComparisons.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] [inst_1 : CategoryTheory.Abelian C] (x : ExtCovariantInput C),\n  (have x_1 := ⋯;\n    let U := x.fst;\n    let n := x.snd.snd.snd.fst;\n    have y := x.snd.snd.snd.snd;\n    ⟨U,\n      ⟨x.snd.snd.fst,\n        ⟨n, (CategoryTheory.ConcreteCategory.hom ((CategoryTheory.Abelian.extFunctorObj U n).map y.2)) y.1⟩⟩⟩) =\n    have x_1 := ⋯;\n    let U := x.fst;\n    let n := x.snd.snd.snd.fst;\n    have y := x.snd.snd.snd.snd;\n    ⟨U,\n      ⟨x.snd.snd.fst,\n        ⟨n,\n          (CategoryTheory.ConcreteCategory.hom (((CategoryTheory.Abelian.extFunctor n).obj (Opposite.op U)).map y.2))\n            y.1⟩⟩⟩",

@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapArtinianSpectrumPoints.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBArtinianPrimePoint),\n  Sigma.casesOn x fun R snd =>\n    Sigma.casesOn snd fun r snd =>\n      Prod.casesOn snd fun fst x =>\n        PLift.casesOn fst fun h =>\n          have e := IsArtinianRing.primeSpectrumEquivMaximalSpectrum;\n          e.symm (e x) = x",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapArtinianSpectrumPoints.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBMaximalPrimePoint),\n  Sigma.casesOn x fun R snd => Sigma.casesOn snd fun r x => x.toPrimeSpectrum.asIdeal = x.asIdeal",

@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapCartesianYonedaTransport.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBCartesianYonedaIso0),\n  Sigma.casesOn x fun C snd =>\n    Sigma.casesOn snd fun c snd =>\n      Sigma.casesOn snd fun m snd =>\n        Sigma.casesOn snd fun h snd =>\n          Sigma.casesOn snd fun X snd =>\n            Sigma.casesOn snd fun Y f =>\n              have e := CategoryTheory.yonedaRing.mapIso f;\n              CategoryTheory.CategoryStruct.comp e.hom e.inv =\n                CategoryTheory.CategoryStruct.id (CategoryTheory.yonedaRing.obj X)",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapCartesianYonedaTransport.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBCartesianYonedaIso1),\n  Sigma.casesOn x fun C snd =>\n    Sigma.casesOn snd fun c snd =>\n      Sigma.casesOn snd fun m snd =>\n        Sigma.casesOn snd fun h snd =>\n          Sigma.casesOn snd fun X snd =>\n            Sigma.casesOn snd fun Y f =>\n              have e := CategoryTheory.yonedaCommGrpGrp.mapIso f;\n              CategoryTheory.CategoryStruct.comp e.hom e.inv =\n                CategoryTheory.CategoryStruct.id (CategoryTheory.yonedaCommGrpGrp.obj X)",

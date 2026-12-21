@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapPseudofunctorCompositeTests.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallBicategory C] (A : JFPsFnCpTsQInputOf C),\n  have e := A.F.mapComp' A.f A.g A.k ⋯;\n  CategoryTheory.CategoryStruct.comp e.hom e.inv = CategoryTheory.CategoryStruct.id (A.F.map A.k)",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapPseudofunctorCompositeTests.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallBicategory C] (A : JFPsFnCpTsQInputOf C),\n  have e := A.F.mapComp' A.f A.g A.k ⋯;\n  CategoryTheory.CategoryStruct.comp e.inv e.hom =\n    CategoryTheory.CategoryStruct.id (CategoryTheory.CategoryStruct.comp (A.F.map A.f) (A.F.map A.g))",

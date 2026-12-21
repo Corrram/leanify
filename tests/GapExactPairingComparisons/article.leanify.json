@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapExactPairingComparisons.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBLeftExactPairingComparison),\n  Sigma.casesOn x fun C snd =>\n    Sigma.casesOn snd fun c snd =>\n      Sigma.casesOn snd fun m snd =>\n        Sigma.casesOn snd fun X snd =>\n          Sigma.casesOn snd fun Y snd =>\n            Sigma.casesOn snd fun Z snd =>\n              Prod.casesOn snd fun h t =>\n                have e := CategoryTheory.leftDualIso h t;\n                CategoryTheory.CategoryStruct.comp e.hom e.inv = CategoryTheory.CategoryStruct.id X",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapExactPairingComparisons.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBRightExactPairingComparison),\n  Sigma.casesOn x fun C snd =>\n    Sigma.casesOn snd fun c snd =>\n      Sigma.casesOn snd fun m snd =>\n        Sigma.casesOn snd fun X snd =>\n          Sigma.casesOn snd fun Y snd =>\n            Sigma.casesOn snd fun Z snd =>\n              Prod.casesOn snd fun h t =>\n                have e := CategoryTheory.rightDualIso h t;\n                CategoryTheory.CategoryStruct.comp e.inv e.hom = CategoryTheory.CategoryStruct.id Z",

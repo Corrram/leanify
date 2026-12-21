@@ -97,7 +97,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapDifferentialGradedComparison.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] [inst_1 : CategoryTheory.Preadditive C] (x : GradedDifferentialPoint C),\n  ⟨((CategoryTheory.Functor.id (CategoryTheory.DifferentialObject ℤ (CategoryTheory.GradedObjectWithShift x.fst C))).obj\n            x.snd.1).obj\n        x.snd.2,\n      ⟨(((HomologicalComplex.dgoToHomologicalComplex x.fst C).comp\n                  (HomologicalComplex.homologicalComplexToDGO x.fst C)).obj\n              x.snd.1).obj\n          x.snd.2,\n        ((HomologicalComplex.dgoEquivHomologicalComplexUnitIso x.fst C).hom.app x.snd.1).f x.snd.2⟩⟩ =\n    ⟨x.snd.1.obj x.snd.2, ⟨x.snd.1.obj x.snd.2, CategoryTheory.CategoryStruct.id (x.snd.1.obj x.snd.2)⟩⟩",
@@ -119,7 +119,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapDifferentialGradedComparison.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] [inst_1 : CategoryTheory.Preadditive C] (x : GradedDifferentialPoint C),\n  ⟨((CategoryTheory.Functor.id (CategoryTheory.DifferentialObject ℤ (CategoryTheory.GradedObjectWithShift x.fst C))).obj\n            x.snd.1).obj\n        x.snd.2,\n      ⟨(((HomologicalComplex.dgoEquivHomologicalComplex x.fst C).functor.comp\n                  (HomologicalComplex.dgoEquivHomologicalComplex x.fst C).inverse).obj\n              x.snd.1).obj\n          x.snd.2,\n        ((HomologicalComplex.dgoEquivHomologicalComplex x.fst C).unitIso.hom.app x.snd.1).f x.snd.2⟩⟩ =\n    ⟨x.snd.1.obj x.snd.2, ⟨x.snd.1.obj x.snd.2, CategoryTheory.CategoryStruct.id (x.snd.1.obj x.snd.2)⟩⟩",

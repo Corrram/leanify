@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapFunctorCategoryCoreObjects.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFFnCaCrObQInputOf C),\n  (((CategoryTheory.coreFunctor C S.A).obj S.F).obj S.X).of = S.F.of.obj S.X.of",

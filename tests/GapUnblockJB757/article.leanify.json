@@ -97,7 +97,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB757.Proofs",
    "meaningful": "True",
    "lean": "∀ (z : JBCalculusNormalOf),\n  let x := z.c;\n  z.a ∈ StarAlgebra.elemental ℂ z.a",
    "justification": "GapUnblockJB757.Proofs.proof0",
@@ -118,7 +118,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB757.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (z : JBCalculusNormalOf),\n  let x := z.c;\n  have x_1 := ⋯;\n  ↑((continuousFunctionalCalculus z.a) (ContinuousMap.restrict (spectrum ℂ z.a) (ContinuousMap.id ℂ))) = z.a",
@@ -140,7 +140,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB757.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (z : JBApproximationOrderOf),\n  let x := z.c;\n  let x_1 := z.o;\n  have x_2 := ⋯;\n  (CStarAlgebra.approximateUnit z.A).IsIncreasingApproximateUnit",

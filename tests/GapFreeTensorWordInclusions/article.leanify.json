@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapFreeTensorWordInclusions.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) (S : JFTStNormalOf C),\n  CategoryTheory.FreeMonoidalCategory.inclusionObj S = CategoryTheory.FreeMonoidalCategory.inclusion.obj { as := S }",

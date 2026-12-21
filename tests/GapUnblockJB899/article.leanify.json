@@ -123,7 +123,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB899.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (z : JBProjectiveLiftOf),\n  Matrix.ProjectiveSpecialLinearGroup.toPGL ↑z.t = Matrix.ProjGenLinGroup.mk (Matrix.SpecialLinearGroup.toGL z.t)",
@@ -145,7 +145,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB899.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (z : JBProjectiveLiftOf),\n  Matrix.ProjectiveSpecialLinearGroup.isoPSLOfAlgClosed.symm\n      (Matrix.ProjectiveSpecialLinearGroup.isoPSLOfAlgClosed\n        ((Matrix.ProjGenLinGroup.map (algebraMap ℝ ℂ)) (Matrix.ProjGenLinGroup.mk z.g))) =\n    (Matrix.ProjGenLinGroup.map (algebraMap ℝ ℂ)) (Matrix.ProjGenLinGroup.mk z.g)",
@@ -167,7 +167,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB899.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (z : JBProjectiveLiftOf),\n  Matrix.ProjectiveSpecialLinearGroup.toPGL\n      (Matrix.ProjectiveSpecialLinearGroup.isoPSLOfAlgClosedOfNonempty\n        ((Matrix.ProjGenLinGroup.map (algebraMap ℝ ℂ)) (Matrix.ProjGenLinGroup.mk z.g))) =\n    (Matrix.ProjGenLinGroup.map (algebraMap ℝ ℂ)) (Matrix.ProjGenLinGroup.mk z.g)",
@@ -189,7 +189,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB899.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (z : JBProjectiveLiftOf),\n  Matrix.ProjectiveSpecialLinearGroup.isoPSLOfAlgClosedOfNonempty\n      ((Matrix.ProjGenLinGroup.map (algebraMap ℝ ℂ)) (Matrix.ProjGenLinGroup.mk z.g))⁻¹ =\n    (Matrix.ProjectiveSpecialLinearGroup.isoPSLOfAlgClosedOfNonempty\n        ((Matrix.ProjGenLinGroup.map (algebraMap ℝ ℂ)) (Matrix.ProjGenLinGroup.mk z.g)))⁻¹",

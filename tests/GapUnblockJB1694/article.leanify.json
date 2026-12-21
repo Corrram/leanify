@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1694.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (z : JBDegenerateChainHomotopyOf), z.v ((AlgebraicTopology.DoldKan.Hσ z.q).f 0) = z.v 0",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1694.Proofs",
    "meaningful": "True",
    "lean": "∀ (z : JBDegenerateChainHomotopyOf), (AlgebraicTopology.DoldKan.Hσ z.q).f 0 = 0",
    "justification": "GapUnblockJB1694.Proofs.proof1",

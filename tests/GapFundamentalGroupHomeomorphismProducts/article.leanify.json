@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapFundamentalGroupHomeomorphismProducts.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFFuGpHoPQInputOf C),\n  have e := CategoryTheory.PreGaloisCategory.toAutMulEquiv S.F S.G;\n  (CategoryTheory.PreGaloisCategory.toAutHomeo S.F S.G) (S.x * S.y) = e S.x * e S.y",

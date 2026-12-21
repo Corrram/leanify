@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapMonoidCoproductRelations.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (D : MonoidCoproductRelation),\n  ⟨D, (conGen (Monoid.CoprodI.Rel D.M)).mk' D.u⟩ = ⟨D, (conGen (Monoid.CoprodI.Rel D.M)).mk' D.v⟩",

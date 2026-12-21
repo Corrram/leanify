@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapPointedGaloisArrows.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFPtGaArQInputOf C),\n  (CategoryTheory.PreGaloisCategory.PointedGaloisObject.incl S.F).map S.f = S.f.val",

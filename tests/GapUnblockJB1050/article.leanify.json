@@ -96,7 +96,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1050.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (z : JBStalkComparisonOf),\n  (have x := z.hC;\n    have x := ⋯;\n    z.w (z.F.Γgerm z.x)) =\n    have x := z.hC;\n    have x := ⋯;\n    z.w (z.F.germ ⊤ z.x True.intro)",
@@ -118,7 +118,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1050.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (z : JBStalkComparisonOf),\n  let x := z.hC;\n  have x_1 := ⋯;\n  CategoryTheory.CategoryStruct.comp (z.F.map (CategoryTheory.homOfLE ⋯).op) (z.F.germ z.U z.x ⋯) = z.F.Γgerm z.x",
@@ -140,7 +140,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1050.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (z : JBStalkComparisonOf),\n  have x := z.hC;\n  have x := ⋯;\n  (z.F.stalkCongr ⋯).hom = z.F.stalkSpecializes ⋯",

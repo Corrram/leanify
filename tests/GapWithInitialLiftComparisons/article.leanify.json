@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapWithInitialLiftComparisons.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFWiInLiCoVlQInputOf C),\n  have i := CategoryTheory.WithInitial.liftUnique S.F S.M ⋯ S.G S.h S.v ⋯;\n  CategoryTheory.CategoryStruct.comp i.hom i.inv = CategoryTheory.CategoryStruct.id S.G",

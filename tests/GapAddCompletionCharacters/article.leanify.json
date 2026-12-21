@@ -110,7 +110,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapAddCompletionCharacters.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (X : Type) [inst : AddCommMonoid X] (Y : Type) [inst_1 : AddCommGroup Y] (f : AddCompletionMorph X Y),\n  Algebra.GrothendieckAddGroup.lift.symm (Algebra.GrothendieckAddGroup.lift f) = f",
@@ -132,7 +132,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapAddCompletionCharacters.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (X : Type) [inst : AddCommMonoid X] (Y : Type) [inst_1 : AddCommGroup Y] (f : AddCompletionMorph X Y) (x : X),\n  (Algebra.GrothendieckAddGroup.lift f) (Algebra.GrothendieckAddGroup.of x) = f x",

@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapSmallLocalizedInversionValues.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFSmLoInVlQInputOf C),\n  (CategoryTheory.Localization.SmallHom.mk S.W S.f).comp (CategoryTheory.Localization.SmallHom.mkInv S.f ⋯) =\n    CategoryTheory.Localization.SmallHom.mk S.W (CategoryTheory.CategoryStruct.id S.Y)",

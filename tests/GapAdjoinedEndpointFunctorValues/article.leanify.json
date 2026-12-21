@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapAdjoinedEndpointFunctorValues.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFAdEnFuQInputOf C),\n  (CategoryTheory.WithInitial.prelaxfunctor.map S.F.toCatHom).toFunctor.obj (CategoryTheory.WithInitial.of S.X) =\n      CategoryTheory.WithInitial.of (S.F.obj S.X) ∧\n    (CategoryTheory.WithTerminal.prelaxfunctor.map S.F.toCatHom).toFunctor.obj (CategoryTheory.WithTerminal.of S.X) =\n      CategoryTheory.WithTerminal.of (S.F.obj S.X)",

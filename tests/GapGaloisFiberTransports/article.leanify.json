@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapGaloisFiberTransports.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFGaFiTrQInputOf C),\n  (CategoryTheory.ConcreteCategory.hom\n        (S.F.map ((CategoryTheory.PreGaloisCategory.evaluationEquivOfIsGalois S.F S.A S.x).symm S.y).hom))\n      S.x =\n    S.y",

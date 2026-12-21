@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapSemimoduleBilinearMaps.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (R : Type) [inst : CommSemiring R] (f : BilinearSemimoduleDatum R),\n  ⟨⟨f.fst, ⟨f.snd.fst, ⟨f.snd.snd.fst, SemimoduleCat.ofHom₂ f.snd.snd.snd⟩⟩⟩.fst,\n      ⟨⟨f.fst, ⟨f.snd.fst, ⟨f.snd.snd.fst, SemimoduleCat.ofHom₂ f.snd.snd.snd⟩⟩⟩.snd.fst,\n        ⟨⟨f.fst, ⟨f.snd.fst, ⟨f.snd.snd.fst, SemimoduleCat.ofHom₂ f.snd.snd.snd⟩⟩⟩.snd.snd.fst,\n          SemimoduleCat.Hom.hom₂\n            ⟨f.fst, ⟨f.snd.fst, ⟨f.snd.snd.fst, SemimoduleCat.ofHom₂ f.snd.snd.snd⟩⟩⟩.snd.snd.snd⟩⟩⟩ =\n    f",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapSemimoduleBilinearMaps.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (R : Type) [inst : CommSemiring R] (f : CurriedSemimoduleDatum R),\n  ⟨⟨f.fst, ⟨f.snd.fst, ⟨f.snd.snd.fst, SemimoduleCat.Hom.hom₂ f.snd.snd.snd⟩⟩⟩.fst,\n      ⟨⟨f.fst, ⟨f.snd.fst, ⟨f.snd.snd.fst, SemimoduleCat.Hom.hom₂ f.snd.snd.snd⟩⟩⟩.snd.fst,\n        ⟨⟨f.fst, ⟨f.snd.fst, ⟨f.snd.snd.fst, SemimoduleCat.Hom.hom₂ f.snd.snd.snd⟩⟩⟩.snd.snd.fst,\n          SemimoduleCat.ofHom₂\n            ⟨f.fst, ⟨f.snd.fst, ⟨f.snd.snd.fst, SemimoduleCat.Hom.hom₂ f.snd.snd.snd⟩⟩⟩.snd.snd.snd⟩⟩⟩ =\n    f",

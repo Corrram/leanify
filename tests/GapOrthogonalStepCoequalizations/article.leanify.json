@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapOrthogonalStepCoequalizations.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFOrStCoVlQInputOf C),\n  CategoryTheory.CategoryStruct.comp S.g (CategoryTheory.OrthogonalReflection.fromStep S.W S.Z) =\n    CategoryTheory.CategoryStruct.comp S.h (CategoryTheory.OrthogonalReflection.fromStep S.W S.Z)",

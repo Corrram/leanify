@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapTensorFunctorInsertions.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] [inst_1 : CategoryTheory.MonoidalCategory C] (S : JFTsFnIQInputOf C),\n  ((CategoryTheory.MonoidalCategory.curriedTensorInsertFunctor₁ S.F).map S.f).app S.A =\n    CategoryTheory.MonoidalCategoryStruct.whiskerRight (S.F.map S.f) S.A",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapTensorFunctorInsertions.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] [inst_1 : CategoryTheory.MonoidalCategory C] (S : JFTsFnIQInputOf C),\n  ((CategoryTheory.MonoidalCategory.curriedTensorInsertFunctor₂ S.F).obj S.A).map S.f =\n    CategoryTheory.MonoidalCategoryStruct.whiskerLeft S.A (S.F.map S.f)",

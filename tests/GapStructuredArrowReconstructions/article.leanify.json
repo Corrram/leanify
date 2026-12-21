@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapStructuredArrowReconstructions.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBAddMonHomReconstruction),\n  Sigma.casesOn x fun C snd =>\n    Sigma.casesOn snd fun c snd =>\n      Sigma.casesOn snd fun m snd =>\n        Sigma.casesOn snd fun X snd => Sigma.casesOn snd fun Y f => CategoryTheory.AddMon.Hom.mk' f.hom ⋯ ⋯ = f",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapStructuredArrowReconstructions.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBComonHomReconstruction),\n  Sigma.casesOn x fun C snd =>\n    Sigma.casesOn snd fun c snd =>\n      Sigma.casesOn snd fun m snd =>\n        Sigma.casesOn snd fun X snd => Sigma.casesOn snd fun Y f => CategoryTheory.Comon.Hom.mk' f.hom ⋯ ⋯ = f",

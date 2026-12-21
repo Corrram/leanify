@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapPointComapEvaluations.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFPtComEvQInputOf C),\n  (S.p.comap S.F ⋯).fiber.obj S.X = S.p.fiber.obj (S.F.obj S.X)",

@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapEffectiveFamilyFactors.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFEffFaFactQInputOf C),\n  CategoryTheory.CategoryStruct.comp (S.f S.i) (CategoryTheory.EffectiveEpiFamily.desc S.X S.f S.g ⋯) = S.g S.i",

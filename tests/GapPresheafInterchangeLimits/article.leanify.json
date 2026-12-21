@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapPresheafInterchangeLimits.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBPresheafInterchangeisoAux),\n  Sigma.casesOn x fun C snd =>\n    Sigma.casesOn snd fun c snd =>\n      Sigma.casesOn snd fun J snd =>\n        Sigma.casesOn snd fun j snd =>\n          Sigma.casesOn snd fun A snd =>\n            Prod.casesOn snd fun K snd =>\n              Prod.casesOn snd fun fst snd =>\n                PLift.casesOn fst fun h =>\n                  PLift.casesOn snd fun l =>\n                    have e :=\n                      CategoryTheory.Limits.PreservesFiniteLimitsOfIsFilteredCostructuredArrowYonedaAux.isoAux A K;\n                    CategoryTheory.CategoryStruct.comp e.hom e.inv =\n                      CategoryTheory.CategoryStruct.id\n                        ((CategoryTheory.CostructuredArrow.proj CategoryTheory.yoneda A).comp\n                          (CategoryTheory.yoneda.comp\n                            ((CategoryTheory.evaluation Cᵒᵖ Type).obj (CategoryTheory.Limits.limit K))))",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapPresheafInterchangeLimits.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBPresheafInterchangeiso),\n  Sigma.casesOn x fun C snd =>\n    Sigma.casesOn snd fun c snd =>\n      Sigma.casesOn snd fun J snd =>\n        Sigma.casesOn snd fun j snd =>\n          Sigma.casesOn snd fun A snd =>\n            Prod.casesOn snd fun K snd =>\n              Prod.casesOn snd fun fst snd =>\n                PLift.casesOn fst fun h =>\n                  Prod.casesOn snd fun fst snd =>\n                    PLift.casesOn fst fun l =>\n                      PLift.casesOn snd fun r =>\n                        have e :=\n                          CategoryTheory.Limits.PreservesFiniteLimitsOfIsFilteredCostructuredArrowYonedaAux.iso A K;\n                        CategoryTheory.CategoryStruct.comp e.inv e.hom =\n                          CategoryTheory.CategoryStruct.id (CategoryTheory.Limits.limit (K.comp A))",

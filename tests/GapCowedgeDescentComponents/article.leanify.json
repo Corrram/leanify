@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapCowedgeDescentComponents.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFCoWeDsCQInputOf C),\n  CategoryTheory.CategoryStruct.comp (CategoryTheory.Limits.Multicofork.π S.A S.i)\n      (CategoryTheory.Limits.Cowedge.IsColimit.desc S.h S.f ⋯) =\n    S.f S.i",

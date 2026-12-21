@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapCompositionBlockPositions.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBCompositionPosition),\n  Sigma.casesOn x fun n snd => Prod.casesOn snd fun c j => (c.embedding (c.index j)) (c.invEmbedding j) = j",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapCompositionBlockPositions.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBCompositionTotalPosition),\n  Sigma.casesOn x fun n snd => Prod.casesOn snd fun c j => c.blocksFinEquiv (c.blocksFinEquiv.symm j) = j",

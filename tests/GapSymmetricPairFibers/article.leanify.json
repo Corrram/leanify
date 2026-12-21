@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapSymmetricPairFibers.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBSymmetricPairClasses),\n  Sigma.casesOn x fun r snd =>\n    Sigma.casesOn snd fun fst snd =>\n      PLift.casesOn (motive := fun x => (s : Setoid ℕ) × (r →r ⇑s) × ↑(Sym2.fromRel ⋯) → Prop) fst\n        (fun h snd =>\n          Sigma.casesOn snd fun s snd =>\n            Prod.casesOn snd fun f p => ((Equiv.sigmaQuotFromRel h f) p).fst = ((Equiv.sigmaQuotientFromRel h f) p).fst)\n        snd",

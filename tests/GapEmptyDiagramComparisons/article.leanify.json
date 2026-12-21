@@ -123,7 +123,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapEmptyDiagramComparisons.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBEmptyTerminalPoint),\n  Sigma.casesOn x fun C snd =>\n    Sigma.casesOn snd fun c snd =>\n      Sigma.casesOn snd fun F snd =>\n        Sigma.casesOn snd fun s x =>\n          have e := CategoryTheory.Limits.isLimitEquivIsTerminalOfIsEmpty C s;\n          e.symm (e x) = x",
@@ -145,7 +145,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapEmptyDiagramComparisons.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBEmptyTerminalArrows),\n  Sigma.casesOn x fun C snd =>\n    Sigma.casesOn snd fun c snd =>\n      Sigma.casesOn snd fun F snd =>\n        Sigma.casesOn snd fun X x =>\n          have e := CategoryTheory.Limits.isTerminalEquivUnique F X;\n          e (e.symm x) = x",
@@ -167,7 +167,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapEmptyDiagramComparisons.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBEmptyInitialPoint),\n  Sigma.casesOn x fun C snd =>\n    Sigma.casesOn snd fun c snd =>\n      Sigma.casesOn snd fun F snd =>\n        Sigma.casesOn snd fun s x =>\n          have e := CategoryTheory.Limits.isColimitEquivIsInitialOfIsEmpty C s;\n          e.symm (e x) = x",
@@ -189,7 +189,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapEmptyDiagramComparisons.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBEmptyInitialArrows),\n  Sigma.casesOn x fun C snd =>\n    Sigma.casesOn snd fun c snd =>\n      Sigma.casesOn snd fun F snd =>\n        Sigma.casesOn snd fun X x =>\n          have e := CategoryTheory.Limits.isInitialEquivUnique F X;\n          e (e.symm x) = x",

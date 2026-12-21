@@ -148,7 +148,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB882.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (z : JBSequentialFiniteOf),\n  z.w ((CategoryTheory.ConcreteCategory.hom (z.S.asLimitCone'.π.app z.t)) z.x) =\n    z.w ((CategoryTheory.ConcreteCategory.hom z.t.hom) z.x)",
@@ -170,7 +170,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB882.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (z : JBSequentialFiniteOf), ((LightProfinite.Extend.functor z.S.asLimitCone).obj z.i).hom = z.S.asLimitCone.π.app z.i",
@@ -192,7 +192,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB882.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (z : JBSequentialFiniteOf),\n  ((LightProfinite.Extend.functorOp z.S.asLimitCone).obj (Opposite.unop z.i)).hom = (z.S.asLimitCone.π.app z.i).op",
@@ -214,7 +214,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB882.Proofs",
    "meaningful": "True",
    "lean": "∀ (z : JBSequentialFiniteOf), z.S.fintypeDiagram'.obj z.t = z.t.right",
    "justification": "GapUnblockJB882.Proofs.proof3",
@@ -235,7 +235,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB882.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (z : JBSequentialFiniteOf), z.S.diagram'.obj z.t = FintypeCat.toLightProfinite.obj z.t.right",

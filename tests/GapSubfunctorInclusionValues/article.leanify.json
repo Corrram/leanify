@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapSubfunctorInclusionValues.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFSuInVaQInputOf C),\n  ((CategoryTheory.Subfunctor.equivalenceMonoOver S.F).functor.obj S.A).arrow = S.A.ι",

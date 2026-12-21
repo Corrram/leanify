@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapArrowsToCones.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBFromStructuredArrow),\n  Sigma.casesOn x fun C snd =>\n    Sigma.casesOn snd fun c snd =>\n      Sigma.casesOn snd fun J snd =>\n        Sigma.casesOn snd fun j snd =>\n          Sigma.casesOn snd fun F snd =>\n            Sigma.casesOn snd fun X snd =>\n              Prod.casesOn snd fun G k =>\n                have t := CategoryTheory.Limits.Cone.fromStructuredArrow F G;\n                CategoryTheory.CategoryStruct.comp\n                    (CategoryTheory.CategoryStruct.id (((CategoryTheory.Functor.const J).obj t.pt).obj k)) (t.π.app k) =\n                  t.π.app k",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapArrowsToCones.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBFromCostructuredArrow),\n  Sigma.casesOn x fun C snd =>\n    Sigma.casesOn snd fun c snd =>\n      Sigma.casesOn snd fun J snd =>\n        Sigma.casesOn snd fun j snd =>\n          Sigma.casesOn snd fun F snd =>\n            Sigma.casesOn snd fun X snd =>\n              Prod.casesOn snd fun G k =>\n                have t := CategoryTheory.Limits.Cocone.fromCostructuredArrow F G;\n                CategoryTheory.CategoryStruct.comp (t.ι.app k)\n                    (CategoryTheory.CategoryStruct.id (((CategoryTheory.Functor.const J).obj t.pt).obj k)) =\n                  t.ι.app k",

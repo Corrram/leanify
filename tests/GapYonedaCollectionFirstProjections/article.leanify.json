@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapYonedaCollectionFirstProjections.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFYoClFiPrQInputOf C),\n  CategoryTheory.OverPresheafAux.YonedaCollection.fst\n      ((CategoryTheory.ConcreteCategory.hom\n          ((CategoryTheory.OverPresheafAux.yonedaCollectionPresheafMap₁ S.f).app (Opposite.op S.X)))\n        S.u) =\n    S.u.fst",

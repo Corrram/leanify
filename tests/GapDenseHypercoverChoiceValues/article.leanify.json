@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapDenseHypercoverChoiceValues.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFDeHyChVaQInputOf C),\n  (S.F.oneHypercoverDenseData S.J S.K S.X).toOneHypercover.sieve₀ ∈ S.K S.X",

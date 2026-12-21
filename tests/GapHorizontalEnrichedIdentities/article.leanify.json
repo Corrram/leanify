@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapHorizontalEnrichedIdentities.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) (S : JFHzEnIdQInputOf C),\n  CategoryTheory.CatEnriched.hComp (CategoryTheory.CategoryStruct.id S.f) (CategoryTheory.CategoryStruct.id S.g) =\n    CategoryTheory.CategoryStruct.id (CategoryTheory.CategoryStruct.comp S.f S.g)",

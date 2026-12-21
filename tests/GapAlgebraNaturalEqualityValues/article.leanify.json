@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapAlgebraNaturalEqualityValues.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFAlgNaEqQInputOf C),\n  ((CategoryTheory.Endofunctor.Algebra.functorOfNatTransEq ⋯).hom.app S.X).f = CategoryTheory.CategoryStruct.id S.X.a",

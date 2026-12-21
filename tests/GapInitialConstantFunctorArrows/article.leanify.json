@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapInitialConstantFunctorArrows.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBInitialConstFunctor),\n  Sigma.casesOn x fun C snd =>\n    Sigma.casesOn snd fun c snd =>\n      Sigma.casesOn snd fun X snd =>\n        Sigma.casesOn snd fun u snd => Sigma.casesOn snd fun F x => x = (CategoryTheory.Functor.isInitialConst C u).to F",

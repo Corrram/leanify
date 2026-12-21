@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapStrictFilteredCompositeValues.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFStFiCoVaQInputOf C),\n  CategoryTheory.FilteredObject.isStrictHom C S.D (CategoryTheory.CategoryStruct.comp S.f S.g)",

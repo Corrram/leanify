@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapSpectrumAdjunctionMaps.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBSchemeAdjunctionUnit),\n  let X := x;\n  AlgebraicGeometry.ΓSpec.adjunction.unit.app X = AlgebraicGeometry.Scheme.toSpecΓ X",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapSpectrumAdjunctionMaps.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBLocallyRingedSpectrumMap),\n  Sigma.casesOn x fun X r =>\n    X.toΓSpecSheafedSpace.hom.c.app (Opposite.op (PrimeSpectrum.basicOpen r)) = X.toΓSpecCBasicOpens.app (Opposite.op r)",

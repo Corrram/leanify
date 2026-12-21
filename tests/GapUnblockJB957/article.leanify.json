@@ -149,7 +149,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB957.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (X : Type) [inst : UniformSpace X] (z : JBCauchyExtensionOf X), AbstractCompletion.ofComplete.coe (z.w z.y) = z.w z.y",
@@ -171,7 +171,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB957.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (X : Type) [inst : UniformSpace X] (z : JBCauchyExtensionOf X),\n  UniformSpace.Completion.UniformCompletion.completeEquivSelf ↑(z.w z.x) = z.w z.x",
@@ -193,7 +193,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB957.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (X : Type) [inst : UniformSpace X] (z : JBCauchyExtensionOf X),\n  (UniformSpace.Completion.mapEquiv z.e) ↑z.x = ↑(z.e z.x)",
@@ -215,7 +215,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB957.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (X : Type) [inst : UniformSpace X] (z : JBCauchyExtensionOf X),\n  UniformSpace.Completion.extension₂ z.g ↑z.x ↑z.y = z.g z.x z.y",
@@ -237,7 +237,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB957.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (X : Type) [inst : UniformSpace X] (z : JBCauchyExtensionOf X),\n  UniformSpace.Completion.map₂ z.f ↑z.x ↑z.y = ↑(z.f z.x z.y)",

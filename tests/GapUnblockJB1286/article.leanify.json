@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1286.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (E : Type) [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E] (z : JBRootAssemblyOf E),\n  (let x := z.ag;\n    have x_1 := z.mo;\n    have x_2 := ⋯;\n    have x_3 := ⋯;\n    (RootPairing.mk' z.p z.r z.c ⋯ ⋯ ⋯).root z.i) =\n    let x := z.ag;\n    have x_1 := z.mo;\n    have x_2 := ⋯;\n    have x_3 := ⋯;\n    (RootPairing.mk'' z.p z.r z.c ⋯ ⋯ ⋯).root z.i",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1286.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (E : Type) [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E] (z : JBRootAssemblyOf E),\n  let x := z.ag;\n  have x_1 := z.mo;\n  have x_2 := ⋯;\n  have x_3 := ⋯;\n  (RootPairing.mk' z.p z.r z.c ⋯ ⋯ ⋯).coroot = (RootPairing.mk'' z.p z.r z.c ⋯ ⋯ ⋯).coroot",

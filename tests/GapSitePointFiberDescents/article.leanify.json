@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapSitePointFiberDescents.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFSPFibDesQInputOf C),\n  CategoryTheory.CategoryStruct.comp (S.p.toPresheafFiber S.X S.x S.P) (S.p.presheafFiberDesc S.g ⋯) = S.g S.X S.x",

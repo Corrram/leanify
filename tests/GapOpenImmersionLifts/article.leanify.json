@@ -97,7 +97,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapOpenImmersionLifts.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBLiftThroughOpen),\n  Sigma.casesOn x fun X snd =>\n    Sigma.casesOn snd fun Y snd =>\n      Sigma.casesOn snd fun Z snd =>\n        Sigma.casesOn snd fun f snd =>\n          Sigma.casesOn snd fun g snd =>\n            Prod.casesOn snd fun h k =>\n              CategoryTheory.CategoryStruct.comp (AlgebraicGeometry.IsOpenImmersion.lift f g ⋯) f = g",
@@ -119,7 +119,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapOpenImmersionLifts.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBMatchingOpenRanges),\n  Sigma.casesOn x fun X snd =>\n    Sigma.casesOn snd fun Y snd =>\n      Sigma.casesOn snd fun Z snd =>\n        Sigma.casesOn snd fun f snd =>\n          Sigma.casesOn snd fun g snd =>\n            Prod.casesOn snd fun h snd =>\n              Prod.casesOn snd fun k e =>\n                have p := AlgebraicGeometry.IsOpenImmersion.isoOfRangeEq f g ⋯;\n                CategoryTheory.CategoryStruct.comp p.hom p.inv = CategoryTheory.CategoryStruct.id X",
@@ -141,7 +141,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapOpenImmersionLifts.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBOpenPullbackStalk),\n  Sigma.casesOn x fun X snd =>\n    Sigma.casesOn snd fun Y snd =>\n      Sigma.casesOn snd fun Z snd =>\n        Sigma.casesOn snd fun f snd =>\n          Sigma.casesOn snd fun g snd =>\n            Prod.casesOn snd fun h x =>\n              have e :=\n                AlgebraicGeometry.Scheme.stalkMapIsoOfIsPullback ⋯ x ((CategoryTheory.Limits.pullback.fst f g) x) ⋯;\n              CategoryTheory.CategoryStruct.comp e.hom e.inv =\n                CategoryTheory.CategoryStruct.id\n                  (CategoryTheory.Arrow.mk\n                    (AlgebraicGeometry.Scheme.Hom.stalkMap f ((CategoryTheory.Limits.pullback.fst f g) x)))",

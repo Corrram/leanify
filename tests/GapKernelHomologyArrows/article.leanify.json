@@ -97,7 +97,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapKernelHomologyArrows.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] [inst_1 : CategoryTheory.Preadditive C] (x : KernelHomologyInput C),\n  ⟨(CategoryTheory.ShortComplex.LeftHomologyData.ofIsLimitKernelFork x.S ⋯ x.c x.i).H,\n      ⟨(CategoryTheory.ShortComplex.LeftHomologyData.ofIsLimitKernelFork x.T ⋯ x.d x.j).H,\n        (CategoryTheory.ShortComplex.LeftHomologyMapData.ofIsLimitKernelFork x.f ⋯ x.c x.i ⋯ x.d x.j x.k ⋯).φH⟩⟩ =\n    ⟨x.c.pt, ⟨x.d.pt, x.k⟩⟩",
@@ -119,7 +119,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapKernelHomologyArrows.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] [inst_1 : CategoryTheory.Preadditive C] (x : KernelHomologyInput C),\n  ⟨(CategoryTheory.ShortComplex.RightHomologyData.ofIsLimitKernelFork x.S ⋯ x.c x.i).H,\n      ⟨(CategoryTheory.ShortComplex.RightHomologyData.ofIsLimitKernelFork x.T ⋯ x.d x.j).H,\n        (CategoryTheory.ShortComplex.RightHomologyMapData.ofIsLimitKernelFork x.f ⋯ x.c x.i ⋯ x.d x.j x.k ⋯).φH⟩⟩ =\n    ⟨x.c.pt, ⟨x.d.pt, x.k⟩⟩",

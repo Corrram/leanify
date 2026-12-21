@@ -70,7 +70,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1180.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (z : JBSupportKernelOf), (z.p.bindOnSupport fun x x_1 => z.g x) z.y = (z.p.bind z.g) z.y",
@@ -92,7 +92,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1180.Proofs",
    "meaningful": "True",
    "lean": "∀ (z : JBSupportKernelOf), (z.p.bindOnSupport fun x x_1 => z.g x) = z.p.bind z.g",
    "justification": "GapUnblockJB1180.Proofs.proof1",

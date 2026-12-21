@@ -70,7 +70,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1734.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (z : JBCompactLimitWitnessOf),\n  z.v ((CompHausLike.isoEquivHomeo z.e).symm ((CompHausLike.isoEquivHomeo z.e) z.x)) = z.v z.x",
@@ -92,7 +92,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1734.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (z : JBCompactLimitWitnessOf), CompHausLike.isoEquivHomeo.symm (CompHausLike.isoEquivHomeo z.e) = z.e",

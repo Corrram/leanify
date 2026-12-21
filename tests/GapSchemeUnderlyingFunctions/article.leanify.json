@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapSchemeUnderlyingFunctions.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBSchemeUnderlyingReplacement),\n  Sigma.casesOn x fun X snd =>\n    Sigma.casesOn snd fun Y snd =>\n      Sigma.casesOn snd fun f snd => Subtype.casesOn snd fun g h => AlgebraicGeometry.Scheme.Hom.copyBase f g h = f",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapSchemeUnderlyingFunctions.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBSchemeEmptyFunctions), Sigma.casesOn x fun X snd => Prod.casesOn snd fun f g => f = g",

@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapComplexDiagramFunctors.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBThreeArrowHomologyFunctor),\n  Sigma.casesOn x fun C snd =>\n    Sigma.casesOn snd fun c snd =>\n      Sigma.casesOn snd fun a snd =>\n        Prod.casesOn snd fun K i =>\n          (HomologicalComplex.HomologySequence.composableArrows₃Functor C i (i + 1)).map\n              (CategoryTheory.CategoryStruct.id K) =\n            CategoryTheory.CategoryStruct.id\n              ((HomologicalComplex.HomologySequence.composableArrows₃Functor C i (i + 1)).obj K)",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapComplexDiagramFunctors.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBLiftedComplexPropertyFunctor),\n  Sigma.casesOn x fun C snd =>\n    Sigma.casesOn snd fun c snd =>\n      Sigma.casesOn snd fun a snd =>\n        Sigma.casesOn snd fun P snd =>\n          Sigma.casesOn snd fun F snd =>\n            Prod.casesOn snd fun fst X =>\n              PLift.casesOn fst fun h =>\n                (HomologicalComplex.liftFunctorObjectProperty P F h).map (CategoryTheory.CategoryStruct.id X) =\n                  CategoryTheory.CategoryStruct.id ((HomologicalComplex.liftFunctorObjectProperty P F h).obj X)",

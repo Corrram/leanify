@@ -97,7 +97,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapMonicPolynomialSentences.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBMonicPolynomialValue),\n  Sigma.casesOn x fun n v =>\n    FirstOrder.Language.Term.realize v (FirstOrder.Ring.termOfFreeCommRing (FirstOrder.Field.genericMonicPoly n)) =\n      (FreeCommRing.lift v) (FirstOrder.Field.genericMonicPoly n)",
@@ -119,7 +119,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapMonicPolynomialSentences.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBMonicRootSentence),\n  have n := x;\n  ℚ ⊨ FirstOrder.Field.genericMonicPolyHasRoot n ↔\n    ∀ (p : { p // p.Monic ∧ p.natDegree = n }), ∃ x, Polynomial.eval x ↑p = 0",
@@ -141,7 +141,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapMonicPolynomialSentences.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBCharacteristicSentence),\n  have n := x;\n  ℚ ⊨ FirstOrder.Field.eqZero n ↔ n = 0",

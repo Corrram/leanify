@@ -97,7 +97,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapLaurentUniformLimits.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBLaurentUniformModels),\n  Sigma.casesOn x fun K snd =>\n    Sigma.casesOn snd fun k x =>\n      have x_1 :=\n        {\n          toTopologicalSpace :=\n            LaurentSeries.instTopologicalSpaceSpaceWithValRatFuncWithZeroMultiplicativeIntPolynomialValuationXLaurentSeriesPkg\n              K,\n          uniformity := JBLaurentUniformModelsProperty._aux_1 K k, symm := ⋯, comp := ⋯,\n          nhds_eq_comap_uniformity := ⋯ };\n      have e := LaurentSeries.ratfuncAdicComplPkg.compareEquiv (LaurentSeries.LaurentSeriesPkg K);\n      e (e.symm x) = x",
@@ -119,7 +119,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapLaurentUniformLimits.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBLaurentUniformSum),\n  Sigma.casesOn x fun K snd =>\n    Sigma.casesOn snd fun k snd =>\n      Prod.casesOn snd fun x y =>\n        have f := LaurentSeries.extensionAsRingHom K ⋯;\n        f (x + y) = f x + f y",
@@ -141,7 +141,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapLaurentUniformLimits.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBLaurentCauchy),\n  Sigma.casesOn x fun K snd =>\n    Sigma.casesOn snd fun k snd =>\n      Sigma.casesOn snd fun F snd => PLift.casesOn snd fun h => F ≤ nhds (LaurentSeries.Cauchy.limit h)",

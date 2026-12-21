@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapIndexedTensorEvaluation.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBIndexedBaseTensor),\n  Sigma.casesOn x fun R snd =>\n    Sigma.casesOn snd fun r snd =>\n      Sigma.casesOn snd fun I snd =>\n        Sigma.casesOn snd fun t x =>\n          (PiTensorProduct.constantBaseRingEquiv I R) ((PiTensorProduct.tprod R) x) = ∏ i, x i",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapIndexedTensorEvaluation.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBIndexedAlgebraLift),\n  Sigma.casesOn x fun R snd =>\n    Sigma.casesOn snd fun r snd =>\n      Sigma.casesOn snd fun S snd =>\n        Sigma.casesOn snd fun s snd =>\n          Sigma.casesOn snd fun a snd =>\n            Sigma.casesOn snd fun I snd =>\n              Sigma.casesOn snd fun f snd =>\n                Prod.casesOn snd fun fst snd =>\n                  PLift.casesOn fst fun h =>\n                    Prod.casesOn snd fun fst x =>\n                      PLift.casesOn fst fun k => (PiTensorProduct.liftAlgHom f h k) ((PiTensorProduct.tprod R) x) = f x",

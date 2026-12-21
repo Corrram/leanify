@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapIdealImageChoices.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBSurjectiveIdealChoice),\n  Sigma.casesOn x fun R snd =>\n    Sigma.casesOn snd fun r snd =>\n      Sigma.casesOn snd fun S snd =>\n        Sigma.casesOn snd fun s snd =>\n          Sigma.casesOn snd fun f snd =>\n            Prod.casesOn snd fun fst x =>\n              PLift.casesOn fst fun h =>\n                have g := Ideal.giMapComap f h;\n                g.choice (Ideal.comap f x) ⋯ = x",

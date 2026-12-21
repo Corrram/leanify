@@ -97,7 +97,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapGraphWalkRestrictions.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBWalkInSupport),\n  Sigma.casesOn x fun V snd =>\n    Sigma.casesOn snd fun G snd =>\n      Sigma.casesOn snd fun i snd =>\n        Sigma.casesOn snd fun j p => SimpleGraph.Walk.map p.toSubgraph.hom p.mapToSubgraph = p",
@@ -119,7 +119,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapGraphWalkRestrictions.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBWalkInduced),\n  Sigma.casesOn x fun V snd =>\n    Sigma.casesOn snd fun G snd =>\n      Sigma.casesOn snd fun i snd =>\n        Sigma.casesOn snd fun j snd =>\n          Sigma.casesOn snd fun p snd =>\n            Sigma.casesOn snd fun s h =>\n              SimpleGraph.Walk.map (SimpleGraph.Embedding.induce s).toHom (SimpleGraph.Walk.induce s p ⋯) = p",
@@ -141,7 +141,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapGraphWalkRestrictions.Proofs",
    "meaningful": "True",
    "lean": "∀ (x : JBCycleGraphClosed),\n  let n := x;\n  (SimpleGraph.cycleGraph.cycle n).IsCycle",
    "justification": "GapGraphWalkRestrictions.Proofs.proof2",

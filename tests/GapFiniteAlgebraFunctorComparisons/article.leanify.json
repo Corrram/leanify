@@ -97,7 +97,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapFiniteAlgebraFunctorComparisons.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBFiniteTypeUnderUnit),\n  Sigma.casesOn x fun R A =>\n    have e := (FGAlgCat.equivUnder R).unitIso.app A;\n    CategoryTheory.CategoryStruct.comp e.hom e.inv =\n      CategoryTheory.CategoryStruct.id ((CategoryTheory.Functor.id (FGAlgCat ↑R)).obj A)",
@@ -119,7 +119,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapFiniteAlgebraFunctorComparisons.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBFiniteTypeLiftArrow),\n  Sigma.casesOn x fun R snd =>\n    Sigma.casesOn snd fun r snd =>\n      Sigma.casesOn snd fun A snd =>\n        Sigma.casesOn snd fun B f =>\n          (FGAlgCat.fullyFaithfulUliftFunctor R).preimage ((FGAlgCat.uliftFunctor R).map f) = f",
@@ -141,7 +141,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapFiniteAlgebraFunctorComparisons.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBInitialSelfAlgebra),\n  Sigma.casesOn x fun R snd =>\n    Sigma.casesOn snd fun r snd => Sigma.casesOn snd fun A f => f = CommAlgCat.isInitialSelf.to A",

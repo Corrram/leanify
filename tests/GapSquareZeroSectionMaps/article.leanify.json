@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapSquareZeroSectionMaps.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBSquareZeroSection0),\n  Sigma.casesOn x fun R snd =>\n    Sigma.casesOn snd fun r snd =>\n      Sigma.casesOn snd fun S snd =>\n        Sigma.casesOn snd fun s snd =>\n          Sigma.casesOn snd fun a snd =>\n            Sigma.casesOn snd fun T snd =>\n              Sigma.casesOn snd fun t snd =>\n                Sigma.casesOn snd fun b snd =>\n                  Sigma.casesOn snd fun c snd =>\n                    Sigma.casesOn snd fun fst snd =>\n                      PLift.casesOn fst fun l =>\n                        Prod.casesOn snd fun fst snd =>\n                          PLift.casesOn fst fun z =>\n                            Prod.casesOn snd fun fst snd =>\n                              PLift.casesOn fst fun d =>\n                                Sigma.casesOn snd fun m snd =>\n                                  PLift.casesOn snd fun e =>\n                                    (IsScalarTower.toAlgHom R S T).comp (sectionOfRetractionKerToTensor m e z d) =\n                                      AlgHom.id R T",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapSquareZeroSectionMaps.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBSquareZeroSection1),\n  Sigma.casesOn x fun R snd =>\n    Sigma.casesOn snd fun r snd =>\n      Sigma.casesOn snd fun S snd =>\n        Sigma.casesOn snd fun s snd =>\n          Sigma.casesOn snd fun a snd =>\n            Sigma.casesOn snd fun T snd =>\n              Sigma.casesOn snd fun t snd =>\n                Sigma.casesOn snd fun b snd =>\n                  Sigma.casesOn snd fun c snd =>\n                    Sigma.casesOn snd fun fst snd =>\n                      PLift.casesOn fst fun l =>\n                        Prod.casesOn snd fun fst snd =>\n                          PLift.casesOn fst fun z =>\n                            Prod.casesOn snd fun fst snd =>\n                              PLift.casesOn fst fun d =>\n                                Sigma.casesOn snd fun m snd =>\n                                  Prod.casesOn snd fun fst snd =>\n                                    PLift.casesOn fst fun e =>\n                                      Sigma.casesOn snd fun u snd =>\n                                        PLift.casesOn snd fun j =>\n                                          (IsScalarTower.toAlgHom R S T).comp\n                                              (sectionOfRetractionKerToTensorAux m e u j z) =\n                                            AlgHom.id R T",

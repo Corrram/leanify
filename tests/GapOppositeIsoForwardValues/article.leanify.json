@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapOppositeIsoForwardValues.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFOpIsFoVaQInputOf C),\n  ((CategoryTheory.isoOpEquiv S.X S.Y) S.f).hom = S.f.hom.unop",

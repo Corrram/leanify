@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1272.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (E : Type) [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E] (z : JBWeylRootActionOf E),\n  (have x := z.ag;\n    have x := z.mo;\n    (z.P.weylGroupRootRep z.g) (z.P.root z.i)) =\n    have x := z.ag;\n    have x := z.mo;\n    z.P.root ((z.P.weylGroupToPerm z.g) z.i)",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1272.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (E : Type) [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E] (z : JBWeylRootActionOf E),\n  have x := z.ag;\n  have x := z.mo;\n  ∀ (x : E), RootPairing.weylGroup.ofIdx z.P z.i • x = RootPairing.Equiv.reflection z.P z.i • x",

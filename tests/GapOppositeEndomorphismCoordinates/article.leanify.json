@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapOppositeEndomorphismCoordinates.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBEndomorphismOppositeCoordinate),\n  Sigma.casesOn x fun C snd =>\n    Sigma.casesOn snd fun c snd =>\n      Sigma.casesOn snd fun a snd =>\n        Sigma.casesOn snd fun G x =>\n          have e := CategoryTheory.Preadditive.homSelfLinearEquivEndMulOpposite G;\n          e.symm (e x) = x",

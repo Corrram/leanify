@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapPresheafClassifierArrows.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFPresheafClArQInputOf C),\n  (CategoryTheory.Presheaf.classifier C).χ S.m = CategoryTheory.Presheaf.χ S.m",

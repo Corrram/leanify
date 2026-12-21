@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapSaturatedHypercoverValues.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFSaHyVaQInputOf C),\n  S.E.fromSaturateOfHasPullbacks.h₀ S.i = CategoryTheory.CategoryStruct.id (S.E.X S.i)",

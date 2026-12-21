@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1238.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (E : Type) [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace ℝ E] (z : JBQuarterBasisOf E),\n  (have x := ⋯;\n    (z.o.areaForm' z.x) z.y) =\n    have x := ⋯;\n    (z.o.areaForm z.x) z.y",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1238.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (E : Type) [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace ℝ E] (z : JBQuarterBasisOf E),\n  have x := ⋯;\n  Inner.inner ℝ (z.o.rightAngleRotationAux₁ z.x) z.y = (z.o.areaForm z.x) z.y",

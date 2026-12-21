@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapJoinPairComparisons.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (S : JFJnPrCmQInputOf),\n  have h := CategoryTheory.Join.mapPairComp S.F S.G S.H S.K;\n  CategoryTheory.CategoryStruct.comp h.hom h.inv =\n    CategoryTheory.CategoryStruct.id (CategoryTheory.Join.mapPair (S.F.comp S.H) (S.G.comp S.K))",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapJoinPairComparisons.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (S : JFJnPrCmQInputOf),\n  have h := CategoryTheory.Join.mapPairComp S.F S.G S.H S.K;\n  CategoryTheory.CategoryStruct.comp h.inv h.hom =\n    CategoryTheory.CategoryStruct.id ((CategoryTheory.Join.mapPair S.F S.G).comp (CategoryTheory.Join.mapPair S.H S.K))",

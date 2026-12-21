@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapCommaProjectionComposites.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFCmPrCmQInputOf C),\n  ((CategoryTheory.Comma.costructuredArrowSndProj S.L S.R S.Y).obj S.X).hom =\n    CategoryTheory.CategoryStruct.comp S.X.left.hom (S.R.map S.X.hom)",

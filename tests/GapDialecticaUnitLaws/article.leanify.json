@@ -72,7 +72,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapDialecticaUnitLaws.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] [inst_1 : CategoryTheory.Limits.HasFiniteProducts C]\n  [inst_2 : CategoryTheory.Limits.HasPullbacks C] (S : JFUMdDialOf C),\n  have i := CategoryTheory.Dial.leftUnitorImpl S;\n  CategoryTheory.CategoryStruct.comp i.inv i.hom = CategoryTheory.CategoryStruct.id S",
@@ -94,7 +94,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapDialecticaUnitLaws.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] [inst_1 : CategoryTheory.Limits.HasFiniteProducts C]\n  [inst_2 : CategoryTheory.Limits.HasPullbacks C] (S : JFUMdDialOf C),\n  have i := CategoryTheory.Dial.rightUnitorImpl S;\n  CategoryTheory.CategoryStruct.comp i.inv i.hom = CategoryTheory.CategoryStruct.id S",

@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapPrecoverSumLiftValues.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFPrCoSuLiVQInputOf C),\n  have t := CategoryTheory.PreZeroHypercover.sumLift S.f S.g;\n  t.s₀ ((S.E.sumInl S.F).s₀ S.i) = S.f.s₀ S.i ∧ t.s₀ ((S.E.sumInr S.F).s₀ S.j) = S.g.s₀ S.j",

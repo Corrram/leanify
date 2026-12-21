@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapFunctorHomIdentityValues.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFFuHoIdVaQInputOf C),\n  (CategoryTheory.Functor.HomObj.id S.A).app S.X S.x = CategoryTheory.CategoryStruct.id (S.F.obj S.X)",

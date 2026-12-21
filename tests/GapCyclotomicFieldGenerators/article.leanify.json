@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapCyclotomicFieldGenerators.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBPrimitiveFieldGen0),\n  Sigma.casesOn x fun R snd =>\n    Sigma.casesOn snd fun r snd =>\n      Sigma.casesOn snd fun S snd =>\n        Sigma.casesOn snd fun s snd =>\n          Sigma.casesOn snd fun a snd =>\n            Sigma.casesOn snd fun m snd =>\n              Sigma.casesOn snd fun fst snd =>\n                PLift.casesOn fst fun u =>\n                  Sigma.casesOn snd fun z snd =>\n                    Prod.casesOn snd fun fst snd =>\n                      PLift.casesOn fst fun c => PLift.casesOn snd fun h => (IsPrimitiveRoot.powerBasis R h).gen = z",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapCyclotomicFieldGenerators.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBPrimitiveFieldGen1),\n  Sigma.casesOn x fun R snd =>\n    Sigma.casesOn snd fun r snd =>\n      Sigma.casesOn snd fun S snd =>\n        Sigma.casesOn snd fun s snd =>\n          Sigma.casesOn snd fun a snd =>\n            Sigma.casesOn snd fun m snd =>\n              Sigma.casesOn snd fun fst snd =>\n                PLift.casesOn fst fun u =>\n                  Sigma.casesOn snd fun z snd =>\n                    Prod.casesOn snd fun fst snd =>\n                      PLift.casesOn fst fun c =>\n                        PLift.casesOn snd fun h => (IsPrimitiveRoot.subOnePowerBasis R h).gen = z - 1",

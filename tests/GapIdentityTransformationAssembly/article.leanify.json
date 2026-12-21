@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapIdentityTransformationAssembly.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFIdTrAsQInputOf C),\n  CategoryTheory.Sum.natTransOfWhiskerLeftInlInr\n      (CategoryTheory.CategoryStruct.id ((CategoryTheory.Sum.inl_ S.A S.B).comp S.F))\n      (CategoryTheory.CategoryStruct.id ((CategoryTheory.Sum.inr_ S.A S.B).comp S.F)) =\n    CategoryTheory.CategoryStruct.id S.F",

@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapDirectedPosetCoverDescents.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (S : JFDiPoCoDeQInputOf),\n  have t := CategoryTheory.CardinalDirectedPoset.isColimitCoconeOfPredicateSet S.P ⋯;\n  t.desc (CategoryTheory.CardinalDirectedPoset.coconeOfPredicateSet S.P) =\n    CategoryTheory.CategoryStruct.id (CategoryTheory.CardinalDirectedPoset.coconeOfPredicateSet S.P).pt",

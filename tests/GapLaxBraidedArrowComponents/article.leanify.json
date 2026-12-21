@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapLaxBraidedArrowComponents.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFLxBraidedArCpQInputOf C),\n  (CategoryTheory.LaxBraidedFunctor.homMk S.t).hom.hom.app S.X = S.t.app S.X",

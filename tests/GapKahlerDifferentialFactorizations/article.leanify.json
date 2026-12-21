@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapKahlerDifferentialFactorizations.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBKahlerUniversalInput),\n  Sigma.casesOn x fun A snd =>\n    Sigma.casesOn snd fun B snd =>\n      Sigma.casesOn snd fun f snd =>\n        Prod.casesOn snd fun x y =>\n          have d := (CommRingCat.KaehlerDifferential.D f).d;\n          d (x + y) = d x + d y",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapKahlerDifferentialFactorizations.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBKahlerDescInput),\n  Sigma.casesOn x fun A snd =>\n    Sigma.casesOn snd fun B snd =>\n      Sigma.casesOn snd fun f snd =>\n        Sigma.casesOn snd fun M snd =>\n          Prod.casesOn snd fun D x =>\n            (CategoryTheory.ConcreteCategory.hom D.desc) (CommRingCat.KaehlerDifferential.d x) = D.d x",

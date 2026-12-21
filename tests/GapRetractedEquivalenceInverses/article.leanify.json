@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapRetractedEquivalenceInverses.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallBicategory C] (S : JFReEqInvQInputOf C),\n  S.r.equivalence.inv = CategoryTheory.CategoryStruct.comp S.r.i₂ (CategoryTheory.CategoryStruct.comp S.e.inv S.r.r₁)",

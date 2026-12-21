@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapAddArchimedeanUpperSets.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (X : Type) [inst : AddCommGroup X] [inst_1 : LinearOrder X] [inst_2 : IsOrderedAddMonoid X]\n  (x : AddNonemptyArchUpper X), ↑(ArchimedeanClass.subsemigroup ↑x) = ↑(ArchimedeanClass.addSubgroup ↑x)",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapAddArchimedeanUpperSets.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (X : Type) [inst : AddCommGroup X] [inst_1 : LinearOrder X] [inst_2 : IsOrderedAddMonoid X]\n  (x : AddFiniteArchUpper X),\n  ↑(FiniteArchimedeanClass.addSubgroup x) =\n    ↑(ArchimedeanClass.subsemigroup (FiniteArchimedeanClass.toUpperSetAddArchimedeanClass x))",

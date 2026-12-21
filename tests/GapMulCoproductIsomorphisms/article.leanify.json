@@ -97,7 +97,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapMulCoproductIsomorphisms.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (M : Type) [inst : Monoid M] (x : MulLeftAssociatedElement M),\n  ⟨⟨x.fst, ⟨x.snd.fst, (MulEquiv.coprodAssoc M ↑x.fst ↑x.snd.fst) x.snd.snd⟩⟩.fst,\n      ⟨⟨x.fst, ⟨x.snd.fst, (MulEquiv.coprodAssoc M ↑x.fst ↑x.snd.fst) x.snd.snd⟩⟩.snd.fst,\n        (MulEquiv.coprodAssoc M ↑⟨x.fst, ⟨x.snd.fst, (MulEquiv.coprodAssoc M ↑x.fst ↑x.snd.fst) x.snd.snd⟩⟩.fst\n              ↑⟨x.fst, ⟨x.snd.fst, (MulEquiv.coprodAssoc M ↑x.fst ↑x.snd.fst) x.snd.snd⟩⟩.snd.fst).symm\n          ⟨x.fst, ⟨x.snd.fst, (MulEquiv.coprodAssoc M ↑x.fst ↑x.snd.fst) x.snd.snd⟩⟩.snd.snd⟩⟩ =\n    x",
@@ -119,7 +119,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapMulCoproductIsomorphisms.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (M : Type) [inst : Monoid M] (x : MulLeftTrivialElement M),\n  (MulEquiv.punitCoprod M).symm ((MulEquiv.punitCoprod M) x) = x",
@@ -141,7 +141,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapMulCoproductIsomorphisms.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (M : Type) [inst : Monoid M] (x : MulRightTrivialElement M),\n  (MulEquiv.coprodPUnit M).symm ((MulEquiv.coprodPUnit M) x) = x",

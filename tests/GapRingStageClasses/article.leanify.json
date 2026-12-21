@@ -123,7 +123,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapRingStageClasses.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (I : Type) [inst : Preorder I] (D : RingDiagram I) (x : RingDiagramLimit I),\n  x.fst = D →\n    (let d := x.fst;\n      ⟨d,\n        (Ring.DirectLimit.lift d.F (fun i j h => ⇑(d.map i j h)) (DirectLimit d.F d.map) (DirectLimit.Ring.of d.F d.map)\n            ⋯)\n          x.snd⟩) =\n      let d := x.fst;\n      ⟨d, (Ring.DirectLimit.ringEquiv d.F d.map) x.snd⟩",
@@ -145,7 +145,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapRingStageClasses.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (I : Type) [inst : Preorder I] (D : RingDiagram I) (x : RingStageClass I),\n  x.fst = D →\n    (let d := x.fst;\n      ⟨d,\n        (DirectLimit.Ring.lift d.F d.map (Ring.DirectLimit d.F fun i j h => ⇑(d.map i j h))\n            (Ring.DirectLimit.of d.F fun i j h => ⇑(d.map i j h)) ⋯)\n          x.snd⟩) =\n      let d := x.fst;\n      ⟨d, (Ring.DirectLimit.ringEquiv d.F d.map).symm x.snd⟩",

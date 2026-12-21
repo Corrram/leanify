@@ -123,7 +123,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB928.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (z : JBNerveQuiverOf C),\n  z.w\n      (SSet.OneTruncation₂.nerveEquiv\n        ((SSet.OneTruncation₂.map ((SSet.truncation 2).map (CategoryTheory.nerveMap z.G))).obj z.x)) =\n    z.w (z.G.obj (SSet.OneTruncation₂.nerveEquiv z.x))",
@@ -145,7 +145,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB928.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (z : JBNerveQuiverOf C),\n  SSet.OneTruncation₂.nerveEquiv.symm (SSet.OneTruncation₂.nerveEquiv z.x) = z.x",
@@ -167,7 +167,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB928.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (z : JBNerveQuiverOf C),\n  SSet.OneTruncation₂.nerveHomEquiv.symm (SSet.OneTruncation₂.nerveHomEquiv z.e) = z.e",
@@ -189,7 +189,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB928.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (z : JBNerveQuiverOf C),\n  SSet.OneTruncation₂.nerveHomEquiv (CategoryTheory.ReflQuiver.id z.x) =\n    CategoryTheory.CategoryStruct.id (SSet.OneTruncation₂.nerveEquiv z.x)",

@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapBinaryCoproductClosureShapes.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFBiCoClShVaQInputOf C),\n  S.P.binaryCoproductsClosure S.X ↔ S.P.colimitClosure (CategoryTheory.Discrete CategoryTheory.Limits.WalkingPair) S.X",

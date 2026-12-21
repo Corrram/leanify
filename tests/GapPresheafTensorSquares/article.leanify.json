@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapPresheafTensorSquares.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (X : Type) [inst : SmallCategory X] (D : PresheafTensorSquareInput X),\n  ⟨D,\n      (CategoryTheory.ConcreteCategory.hom ((PresheafOfModulesOfCommRing.Monoidal.tensorHom D.g D.h).app D.V))\n        ((CategoryTheory.ConcreteCategory.hom (PresheafOfModulesOfCommRing.Monoidal.tensorObjMap D.M D.N D.f)) D.z)⟩ =\n    ⟨D,\n      (CategoryTheory.ConcreteCategory.hom (PresheafOfModulesOfCommRing.Monoidal.tensorObjMap D.P D.Q D.f))\n        ((CategoryTheory.ConcreteCategory.hom ((PresheafOfModulesOfCommRing.Monoidal.tensorHom D.g D.h).app D.U)) D.z)⟩",

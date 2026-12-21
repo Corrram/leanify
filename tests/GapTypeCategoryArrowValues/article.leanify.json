@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapTypeCategoryArrowValues.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (S : JFTyCaArVlQInputOf), (TypeCat.Fun.homEquiv S.X S.Y) (TypeCat.Hom.Simps.hom S.X S.Y S.f) = TypeCat.homEquiv S.f",

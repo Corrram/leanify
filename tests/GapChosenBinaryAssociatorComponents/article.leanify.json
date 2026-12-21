@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapChosenBinaryAssociatorComponents.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFChBiAsQInputOf C),\n  CategoryTheory.CategoryStruct.comp (CategoryTheory.Limits.BinaryFan.associatorOfLimitCone S.L S.X S.Y S.Z).hom\n      (CategoryTheory.Limits.BinaryFan.fst (S.L S.X (S.L S.Y S.Z).cone.pt).cone) =\n    CategoryTheory.CategoryStruct.comp (CategoryTheory.Limits.BinaryFan.fst (S.L (S.L S.X S.Y).cone.pt S.Z).cone)\n      (CategoryTheory.Limits.BinaryFan.fst (S.L S.X S.Y).cone)",

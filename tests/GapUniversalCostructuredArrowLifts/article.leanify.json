@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUniversalCostructuredArrowLifts.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFUnCoArLiQInputOf C),\n  CategoryTheory.CategoryStruct.comp (S.F.map (S.h.lift S.g)) S.f.hom = S.g.hom",

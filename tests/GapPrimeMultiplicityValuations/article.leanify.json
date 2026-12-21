@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapPrimeMultiplicityValuations.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBPrimeMultiplicityValue),\n  Sigma.casesOn x fun R snd =>\n    Sigma.casesOn snd fun r snd =>\n      Sigma.casesOn snd fun fst snd =>\n        PLift.casesOn fst fun d =>\n          Sigma.casesOn snd fun p snd => Prod.casesOn snd fun h x => (multiplicity_addValuation ⋯) x = emultiplicity p x",

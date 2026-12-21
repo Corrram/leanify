@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapNaturalFibreActions.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFNtFiAcQInputOf C),\n  (CategoryTheory.ConcreteCategory.hom (((CategoryTheory.PreGaloisCategory.toAut S.F S.G) S.t).hom.app S.X)) S.x =\n    S.t • S.x",

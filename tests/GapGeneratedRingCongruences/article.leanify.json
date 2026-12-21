@@ -97,7 +97,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapGeneratedRingCongruences.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBRingConImage),\n  Sigma.casesOn x fun R snd =>\n    Sigma.casesOn snd fun S snd =>\n      Sigma.casesOn snd fun f snd =>\n        Sigma.casesOn snd fun c snd => Prod.casesOn snd fun h k => ⇑(RingCon.mapGen ⇑f) = Relation.Map ⇑c ⇑f ⇑f",
@@ -119,7 +119,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapGeneratedRingCongruences.Proofs",
    "meaningful": "True",
    "lean": "∀ (x : JBRingConInsertion), Sigma.casesOn x fun R c => (RingCon.gi ↑R).choice ⇑c ⋯ = c",
    "justification": "GapGeneratedRingCongruences.Proofs.proof1",
@@ -140,7 +140,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapGeneratedRingCongruences.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBRingConScalar),\n  Sigma.casesOn x fun R snd =>\n    Prod.casesOn snd fun c snd => Prod.casesOn snd fun r x => c.smulAux ⋯ r (c.mk' x) = c.mk' (r * x)",

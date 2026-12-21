@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapFunctorialCoimageSquares.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] [inst_1 : CategoryTheory.Abelian C] (S : JFFnCoImQInputOf C),\n  CategoryTheory.CategoryStruct.comp\n      (CategoryTheory.Arrow.Hom.left (CategoryTheory.Abelian.coimageImageComparisonFunctor.map S.snd.snd))\n      (CategoryTheory.Abelian.coimageImageComparison S.snd.fst.hom) =\n    CategoryTheory.CategoryStruct.comp (CategoryTheory.Abelian.coimageImageComparison S.fst.hom)\n      (CategoryTheory.Arrow.Hom.right (CategoryTheory.Abelian.coimageImageComparisonFunctor.map S.snd.snd))",

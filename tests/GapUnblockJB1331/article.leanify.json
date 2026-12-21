@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1331.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (E : Type) [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E] (z : JBCliffordUnitsOf E),\n  (CliffordAlgebra.GradedAlgebra.ι z.Q) z.x * (CliffordAlgebra.GradedAlgebra.ι z.Q) z.x =\n    (algebraMap ℝ (DirectSum (ZMod 2) fun i => ↥(CliffordAlgebra.evenOdd z.Q i))) (z.Q z.x)",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1331.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (E : Type) [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E] (z : JBCliffordUnitsOf E),\n  (CliffordAlgebra.even.lift.aux (CliffordAlgebra.even.ι z.Q)) (((CliffordAlgebra.even.ι z.Q).bilin z.x) z.x) =\n    ((CliffordAlgebra.even.ι z.Q).bilin z.x) z.x",

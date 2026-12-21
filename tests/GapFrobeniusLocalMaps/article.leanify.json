@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapFrobeniusLocalMaps.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBPrimeFrobeniusEvaluation),\n  Sigma.casesOn x fun R snd =>\n    Sigma.casesOn snd fun r snd =>\n      Sigma.casesOn snd fun S snd =>\n        Sigma.casesOn snd fun s snd =>\n          Sigma.casesOn snd fun a snd =>\n            Sigma.casesOn snd fun f snd =>\n              Sigma.casesOn snd fun Q snd =>\n                Sigma.casesOn snd fun fst snd =>\n                  PLift.casesOn fst fun q =>\n                    Prod.casesOn snd fun fst x =>\n                      PLift.casesOn fst fun h =>\n                        h.localize ((algebraMap S (Localization.AtPrime Q)) x) =\n                          (algebraMap S (Localization.AtPrime Q)) (f x)",

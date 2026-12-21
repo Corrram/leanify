@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapDyadicRealComparisons.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBDyadicStepAddition),\n  Prod.casesOn x fun a p =>\n    Dyadic.toRealAddMonoidHom (a + Dyadic.step p) =\n      Dyadic.toRealOrderEmbedding a + Dyadic.toRealOrderEmbedding (Dyadic.step p)",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapDyadicRealComparisons.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBDyadicOrderTest),\n  Prod.casesOn x fun a b => Dyadic.toRealOrderEmbedding a ≤ Dyadic.toRealOrderEmbedding b ↔ a ≤ b",

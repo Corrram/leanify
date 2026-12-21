@@ -175,7 +175,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB915.Proofs",
    "meaningful": "True",
    "lean": "∀ (z : JBCompactAlgebraOf), (Compactum.ofTopologicalSpace z.X.A).str z.u = z.X.str z.u",
    "justification": "GapUnblockJB915.Proofs.proof0",
@@ -196,7 +196,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB915.Proofs",
    "meaningful": "True",
    "lean": "∀ (z : JBCompactAlgebraOf), (Compactum.homOfContinuous ⇑z.f ⋯) z.x = z.f z.x",
    "justification": "GapUnblockJB915.Proofs.proof1",
@@ -217,7 +217,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB915.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (z : JBCompactAlgebraOf), (CategoryTheory.ConcreteCategory.hom (compactumToCompHaus.map z.f)) z.x = z.f z.x",
@@ -239,7 +239,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB915.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (z : JBCompactAlgebraOf), (CategoryTheory.ConcreteCategory.hom (compactumToCompHausCompForget.hom.app z.X)) z.x = z.x",
@@ -261,7 +261,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB915.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (z : JBCompactAlgebraOf), Compactum.forget.obj (Compactum.free.obj (Compactum.forget.obj z.X)) = Ultrafilter z.X.A",
@@ -283,7 +283,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB915.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (z : JBCompactAlgebraOf),\n  (CategoryTheory.ConcreteCategory.hom (Compactum.adj.unit.app (Compactum.forget.obj z.X))) z.x = z.X.incl z.x",

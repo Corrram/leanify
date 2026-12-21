@@ -123,7 +123,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapTwoSidedIdealMaps.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBTwoIdealImage),\n  Sigma.casesOn x fun R snd =>\n    Sigma.casesOn snd fun r snd =>\n      Sigma.casesOn snd fun S snd =>\n        Sigma.casesOn snd fun s snd => Prod.casesOn snd fun f I => TwoSidedIdeal.map f I = TwoSidedIdeal.span (⇑f '' ↑I)",
@@ -145,7 +145,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapTwoSidedIdealMaps.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBTwoIdealInverse),\n  Sigma.casesOn x fun R snd =>\n    Sigma.casesOn snd fun r snd =>\n      Sigma.casesOn snd fun S snd =>\n        Sigma.casesOn snd fun s snd =>\n          Prod.casesOn snd fun f snd => Prod.casesOn snd fun J x => x ∈ (TwoSidedIdeal.comap f) J ↔ f x ∈ J",
@@ -167,7 +167,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapTwoSidedIdealMaps.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBTwoIdealEquiv),\n  Sigma.casesOn x fun R snd =>\n    Sigma.casesOn snd fun r snd =>\n      Sigma.casesOn snd fun S snd =>\n        Sigma.casesOn snd fun s snd => Prod.casesOn snd fun e I => e.mapTwoSidedIdeal I = (TwoSidedIdeal.comap e.symm) I",
@@ -189,7 +189,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapTwoSidedIdealMaps.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBTwoIdealKernel),\n  Sigma.casesOn x fun R snd =>\n    Sigma.casesOn snd fun r snd =>\n      Sigma.casesOn snd fun S snd =>\n        Sigma.casesOn snd fun s snd => Prod.casesOn snd fun f x => x ∈ TwoSidedIdeal.ker f ↔ f x = 0",

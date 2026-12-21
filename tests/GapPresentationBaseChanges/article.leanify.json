@@ -175,7 +175,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapPresentationBaseChanges.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (R : Type) [inst : CommRing R] (A : Type) [inst_1 : CommRing A] [inst_2 : Algebra R A] (P : SubmersiveData R A)\n  (D : PresentationBaseDatum R A),\n  D.fst = P →\n    ⟨⟨D.fst, ⟨D.snd, Algebra.Presentation.baseChange (↑D.snd) D.fst.snd.snd.toPresentation⟩⟩.fst,\n        ⟨⟨D.fst, ⟨D.snd, Algebra.Presentation.baseChange (↑D.snd) D.fst.snd.snd.toPresentation⟩⟩.snd.fst,\n          ⟨D.fst,\n                  ⟨D.snd,\n                    Algebra.Presentation.baseChange (↑D.snd) D.fst.snd.snd.toPresentation⟩⟩.snd.snd.toGenerators⟩⟩ =\n      ⟨D.fst, ⟨D.snd, Algebra.Generators.baseChange (↑D.snd) D.fst.snd.snd.toGenerators⟩⟩",
@@ -197,7 +197,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapPresentationBaseChanges.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (R : Type) [inst : CommRing R] (A : Type) [inst_1 : CommRing A] [inst_2 : Algebra R A] (P : SubmersiveData R A)\n  (D : PresentationBaseDatum R A),\n  D.fst = P →\n    ⟨D.fst,\n        ⟨D.snd,\n          (Algebra.PreSubmersivePresentation.baseChange (↑D.snd)\n              D.fst.snd.snd.toPreSubmersivePresentation).toPresentation⟩⟩ =\n      ⟨D.fst, ⟨D.snd, Algebra.Presentation.baseChange (↑D.snd) D.fst.snd.snd.toPresentation⟩⟩",
@@ -219,7 +219,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapPresentationBaseChanges.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (R : Type) [inst : CommRing R] (A : Type) [inst_1 : CommRing A] [inst_2 : Algebra R A] (P : SubmersiveData R A)\n  (D : PresentationBaseDatum R A),\n  D.fst = P →\n    ⟨D.fst, ⟨D.snd, (Algebra.SubmersivePresentation.baseChange (↑D.snd) D.fst.snd.snd).toPresentation⟩⟩ =\n      ⟨D.fst,\n        ⟨D.snd,\n          (Algebra.PreSubmersivePresentation.baseChange (↑D.snd)\n              D.fst.snd.snd.toPreSubmersivePresentation).toPresentation⟩⟩",

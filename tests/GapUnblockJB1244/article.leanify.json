@@ -97,7 +97,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1244.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (K : Type) [inst : Field K] (z : JBTensorDualDistribOf K),\n  (have x := z.fi;\n    let x := z.add;\n    let x_1 := z.modu;\n    (PiTensorProduct.dualDistrib ((PiTensorProduct.tprod K) z.f)) ((PiTensorProduct.tprod K) z.x)) =\n    have x := z.fi;\n    have x_1 := z.add;\n    have x_2 := z.modu;\n    ∏ i, (z.f i) (z.x i)",
@@ -119,7 +119,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1244.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (K : Type) [inst : Field K] (z : JBTensorDualDistribOf K),\n  have x := z.fi;\n  let x := z.add;\n  let x_1 := z.modu;\n  have x_2 := ⋯;\n  (PiTensorProduct.dualDistribEquivOfBasis z.b) ((PiTensorProduct.tprod K) z.f) =\n    PiTensorProduct.dualDistrib ((PiTensorProduct.tprod K) z.f)",
@@ -141,7 +141,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1244.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (K : Type) [inst : Field K] (z : JBTensorDualDistribOf K),\n  have x := z.fi;\n  let x := z.add;\n  let x_1 := z.modu;\n  have x_2 := ⋯;\n  have x_3 := ⋯;\n  PiTensorProduct.dualDistribEquiv ((PiTensorProduct.tprod K) z.f) =\n    (PiTensorProduct.dualDistribEquivOfBasis z.b) ((PiTensorProduct.tprod K) z.f)",

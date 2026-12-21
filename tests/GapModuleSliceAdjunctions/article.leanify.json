@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapModuleSliceAdjunctions.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBModuleSlicePullback),\n  Sigma.casesOn x fun C snd =>\n    Sigma.casesOn snd fun c snd =>\n      Sigma.casesOn snd fun J snd =>\n        Sigma.casesOn snd fun R snd =>\n          Sigma.casesOn snd fun X snd =>\n            Sigma.casesOn snd fun Y snd =>\n              Sigma.casesOn snd fun f snd =>\n                Sigma.casesOn snd fun fst M =>\n                  PLift.casesOn fst fun u =>\n                    (SheafOfModules.overPullback R f).map (CategoryTheory.CategoryStruct.id M) =\n                      CategoryTheory.CategoryStruct.id ((SheafOfModules.overPullback R f).obj M)",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapModuleSliceAdjunctions.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBModuleSliceAdjunction),\n  Sigma.casesOn x fun C snd =>\n    Sigma.casesOn snd fun c snd =>\n      Sigma.casesOn snd fun J snd =>\n        Sigma.casesOn snd fun R snd =>\n          Sigma.casesOn snd fun X snd =>\n            Sigma.casesOn snd fun Y snd =>\n              Sigma.casesOn snd fun f snd =>\n                Sigma.casesOn snd fun fst snd =>\n                  PLift.casesOn fst fun u =>\n                    Sigma.casesOn snd fun M snd =>\n                      Sigma.casesOn snd fun N x =>\n                        have e := (SheafOfModules.overMapPushforwardAdj R f).homEquiv M N;\n                        e.symm (e x) = x",

@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapStrictPseudofunctorUnderlyingValues.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallBicategory C] (S : JFStrPsUnVQInputOf C), S.F.toFunctor.map S.f = S.F.map S.f",

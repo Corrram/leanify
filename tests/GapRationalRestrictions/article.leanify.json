@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapRationalRestrictions.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBPartialDomain),\n  Sigma.casesOn x fun X snd =>\n    Sigma.casesOn snd fun Y snd =>\n      Sigma.casesOn snd fun f snd =>\n        Subtype.casesOn snd fun U property =>\n          And.casesOn property fun h k => (f.restrict U h k).toRationalMap = f.toRationalMap",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapRationalRestrictions.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBPartialStalk),\n  Sigma.casesOn x fun X snd =>\n    Sigma.casesOn snd fun Y snd =>\n      Sigma.casesOn snd fun f snd =>\n        Sigma.casesOn snd fun U snd =>\n          Prod.casesOn snd fun h snd =>\n            Prod.casesOn snd fun k x => (f.restrict U ⋯ ⋯).fromSpecStalkOfMem ⋯ = f.fromSpecStalkOfMem ⋯",

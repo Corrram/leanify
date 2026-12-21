@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapSheafLocalEquality.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFShLcEqQInputOf C),\n  CategoryTheory.Sheaf.IsLocallyInjective S.f → CategoryTheory.Presheaf.equalizerSieve S.x S.y ∈ S.J (Opposite.unop S.X)",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapSheafLocalEquality.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFShLcEqQInputOf C), CategoryTheory.Sheaf.IsLocallyInjective S.f → S.x = S.y",

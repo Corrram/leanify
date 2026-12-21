@@ -44,7 +44,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapAbelianProductCoordinates.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (D : AbelianProductInput),\n  ⟨D, (CategoryTheory.ConcreteCategory.hom (AddCommGrpCat.HasLimit.lift D.F D.s)) D.z D.i⟩ =\n    ⟨D, (CategoryTheory.ConcreteCategory.hom (D.s.π.app { as := D.i })) D.z⟩",

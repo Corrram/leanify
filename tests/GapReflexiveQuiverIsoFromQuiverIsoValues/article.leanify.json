@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapReflexiveQuiverIsoFromQuiverIsoValues.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (S : JFReQuIsQiVlQInputOf),\n  have i := CategoryTheory.ReflQuiv.isoOfQuivIso S.e ⋯;\n  CategoryTheory.CategoryStruct.comp i.hom i.inv = CategoryTheory.CategoryStruct.id ↧S.V",

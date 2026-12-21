@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapStrictInitialProducts.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBAbsorbingInitial0),\n  Sigma.casesOn x fun C snd =>\n    Sigma.casesOn snd fun c snd =>\n      Sigma.casesOn snd fun X snd =>\n        Sigma.casesOn snd fun Y snd =>\n          Prod.casesOn snd fun fst snd =>\n            PLift.casesOn fst fun h =>\n              Prod.casesOn snd fun fst a =>\n                PLift.casesOn fst fun k =>\n                  have e := CategoryTheory.Limits.mulIsInitial X a;\n                  CategoryTheory.CategoryStruct.comp e.hom e.inv = CategoryTheory.CategoryStruct.id (X ⨯ Y)",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapStrictInitialProducts.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBAbsorbingInitial1),\n  Sigma.casesOn x fun C snd =>\n    Sigma.casesOn snd fun c snd =>\n      Sigma.casesOn snd fun X snd =>\n        Sigma.casesOn snd fun Y snd =>\n          Prod.casesOn snd fun fst snd =>\n            PLift.casesOn fst fun h =>\n              Prod.casesOn snd fun fst a =>\n                PLift.casesOn fst fun k =>\n                  have e := CategoryTheory.Limits.isInitialMul X a;\n                  CategoryTheory.CategoryStruct.comp e.inv e.hom = CategoryTheory.CategoryStruct.id Y",

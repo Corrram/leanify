@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapIdempotentCornerDecompositions.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBCornerDecomposition0),\n  Sigma.casesOn x fun R snd =>\n    Sigma.casesOn snd fun r snd =>\n      Sigma.casesOn snd fun I snd =>\n        Sigma.casesOn snd fun t snd =>\n          Sigma.casesOn snd fun f snd =>\n            Prod.casesOn snd fun fst x =>\n              PLift.casesOn fst fun h =>\n                have e := h.ringEquivOfComm;\n                e.symm (e x) = x",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapIdempotentCornerDecompositions.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBCornerDecomposition1),\n  Sigma.casesOn x fun R snd =>\n    Sigma.casesOn snd fun r snd =>\n      Sigma.casesOn snd fun I snd =>\n        Sigma.casesOn snd fun t snd =>\n          Sigma.casesOn snd fun f snd =>\n            Prod.casesOn snd fun fst snd =>\n              PLift.casesOn fst fun h =>\n                Prod.casesOn snd fun fst x =>\n                  PLift.casesOn fst fun c =>\n                    have e := h.ringEquivOfIsMulCentral c;\n                    e.symm (e x) = x",

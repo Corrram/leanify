@@ -97,7 +97,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB941.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (X : Type) [inst : TopologicalSpace X] (z : JBLoopElementDataOf X),\n  have e := FundamentalGroup.fundamentalGroupMulEquivOfPath z.p;\n  e.symm (e z.a) = z.a",
@@ -119,7 +119,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB941.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (X : Type) [inst : TopologicalSpace X] (z : JBLoopElementDataOf X),\n  ((FundamentalGroup.map z.f z.x) z.a).toPath = z.a.toPath.map z.f",
@@ -141,7 +141,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB941.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (X : Type) [inst : TopologicalSpace X] (z : JBLoopElementDataOf X),\n  (FundamentalGroup.mapOfEq z.f ⋯) z.a = (z.a.toPath.map z.f).cast ⋯ ⋯",

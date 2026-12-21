@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapContravariantCoyonedaColimits.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFCrCoYQInputOf C),\n  CategoryTheory.CategoryStruct.comp (CategoryTheory.Limits.coyonedaOpColimitIsoLimitCoyoneda' S.F).hom\n      (CategoryTheory.Limits.limit.π (S.F.rightOp.comp CategoryTheory.coyoneda) S.i) =\n    CategoryTheory.coyoneda.map (CategoryTheory.Limits.colimit.ι S.F (Opposite.op S.i)).op",

@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapConstructedPullbackAdjunctions.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBConstructedModuleAdjunction),\n  Sigma.casesOn x fun C snd =>\n    Sigma.casesOn snd fun c snd =>\n      Sigma.casesOn snd fun J snd =>\n        Sigma.casesOn snd fun R snd =>\n          Sigma.casesOn snd fun S snd =>\n            Sigma.casesOn snd fun F snd =>\n              Sigma.casesOn snd fun fst snd =>\n                PLift.casesOn (motive := fun x =>\n                  (f : S ⟶ (F.sheafPushforwardContinuous RingCat J J).obj R) ×\n                      PLift (PresheafOfModules.pushforward f.hom).IsRightAdjoint ×\n                        (M : SheafOfModules S) × (N : SheafOfModules R) × (M ⟶ (SheafOfModules.pushforward f).obj N) →\n                    Prop)\n                  fst\n                  (fun u snd =>\n                    Sigma.casesOn snd fun f snd =>\n                      Prod.casesOn snd fun fst snd =>\n                        PLift.casesOn fst fun a =>\n                          Sigma.casesOn snd fun M snd =>\n                            Sigma.casesOn snd fun N x =>\n                              have e := (SheafOfModules.PullbackConstruction.adjunction f).homEquiv M N;\n                              e (e.symm x) = x)\n                  snd",

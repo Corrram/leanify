@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapThreeStepPreorderFaceArrows.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (S : JFThreePrFaArVQInputOf),\n  (CategoryTheory.ComposableArrows.threeδ₁Toδ₀' S.x0 S.x1 S.x2 S.x3 ⋯ ⋯ ⋯).app 0 = CategoryTheory.homOfLE ⋯ ∧\n    (CategoryTheory.ComposableArrows.threeδ₂Toδ₁' S.x0 S.x1 S.x2 S.x3 ⋯ ⋯ ⋯).app 1 = CategoryTheory.homOfLE ⋯ ∧\n      (CategoryTheory.ComposableArrows.threeδ₃Toδ₂' S.x0 S.x1 S.x2 S.x3 ⋯ ⋯ ⋯).app 2 = CategoryTheory.homOfLE ⋯",

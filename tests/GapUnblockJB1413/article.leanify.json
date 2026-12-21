@@ -70,7 +70,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1413.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (z : JBTaylorCenterLimitOf), ↑(Complex.exp' z.w) z.n = ∑ k ∈ Finset.range z.n, z.w ^ k / ↑k.factorial",
@@ -92,7 +92,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1413.Proofs",
    "meaningful": "True",
    "lean": "∀ (z : JBTaylorCenterLimitOf), ↑(Complex.exp' z.w) 0 = 0",
    "justification": "GapUnblockJB1413.Proofs.proof1",

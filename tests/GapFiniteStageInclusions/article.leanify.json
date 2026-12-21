@@ -44,7 +44,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapFiniteStageInclusions.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (D : FiniteStageInput),\n  ⟨D,\n      (Module.fgSystem.equiv D.R D.M)\n        ((Module.DirectLimit.of D.R { N // N.FG } (fun i => ↥↑i) (Module.fgSystem D.R D.M) D.N) D.v)⟩ =\n    ⟨D, ↑D.v⟩",

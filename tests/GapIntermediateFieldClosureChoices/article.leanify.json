@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapIntermediateFieldClosureChoices.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBIntermediateFieldChoice),\n  Sigma.casesOn x fun K snd =>\n    Sigma.casesOn snd fun k snd =>\n      Sigma.casesOn snd fun L snd =>\n        Sigma.casesOn snd fun l snd => Sigma.casesOn snd fun b S => IntermediateField.gi.choice ↑S ⋯ = S",

@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapShiftFamilyAssociatorValues.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFShFaAsVaVQInputOf C),\n  (S.F.postcompPostcompIso S.G S.H).hom.hom S.i = ((S.F.functor S.i).associator S.G S.H).hom",

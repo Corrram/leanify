@@ -149,7 +149,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB830.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (E : Type) [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E] (z : JBOrderedBlocksOf E),\n  (z.c.compAlongOrderedFinpartition z.f z.p) z.v = z.f (z.c.applyOrderedFinpartition z.p z.v)",
@@ -171,7 +171,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB830.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (E : Type) [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E] (z : JBOrderedBlocksOf E),\n  (z.c.compAlongOrderedFinpartitionₗ z.f) z.p = z.c.compAlongOrderedFinpartition z.f z.p",
@@ -193,7 +193,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB830.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (E : Type) [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E] (z : JBOrderedBlocksOf E),\n  ((OrderedFinpartition.compAlongOrderedFinpartitionL ℝ E E E z.c) z.f) z.p = z.c.compAlongOrderedFinpartition z.f z.p",
@@ -215,7 +215,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB830.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (E : Type) [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E] (z : JBOrderedBlocksOf E),\n  ‖z.c.compAlongOrderedFinpartition z.f z.p‖ ≤ ‖z.f‖ * ∏ i, ‖z.p i‖",
@@ -237,7 +237,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB830.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (E : Type) [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E] (z : JBOrderedBlocksOf E),\n  ‖(OrderedFinpartition.compAlongOrderedFinpartitionL ℝ E E E z.c) z.f‖ ≤ ‖z.f‖",

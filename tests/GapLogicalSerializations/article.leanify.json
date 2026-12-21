@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapLogicalSerializations.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBTermSerialization),\n  Sigma.casesOn x fun L l =>\n    FirstOrder.Language.Term.listDecode (List.flatMap FirstOrder.Language.Term.listEncode l) = l ∧\n      Function.Injective FirstOrder.Language.Term.encoding.encode",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapLogicalSerializations.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBFormulaSerialization),\n  Sigma.casesOn x fun L l =>\n    FirstOrder.Language.BoundedFormula.listDecode (List.flatMap (fun φ => φ.snd.listEncode) l) = l ∧\n      Function.Injective FirstOrder.Language.BoundedFormula.encoding.encode",

@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapCoalgebraExpansionIndices.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBExpansionIndices0),\n  Sigma.casesOn x fun R snd =>\n    Sigma.casesOn snd fun A snd =>\n      Sigma.casesOn snd fun a snd =>\n        Sigma.casesOn snd fun x snd =>\n          Sigma.casesOn snd fun y snd =>\n            Sigma.casesOn snd fun I snd =>\n              Sigma.casesOn snd fun J snd => Prod.casesOn snd fun p q => (p.tmul q).index = p.index.product q.index",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapCoalgebraExpansionIndices.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBExpansionIndices1),\n  Sigma.casesOn x fun R snd =>\n    Sigma.casesOn snd fun A snd =>\n      Sigma.casesOn snd fun a snd =>\n        Sigma.casesOn snd fun x snd =>\n          Sigma.casesOn snd fun y snd =>\n            Sigma.casesOn snd fun I snd =>\n              Sigma.casesOn snd fun J snd => Prod.casesOn snd fun p q => (p.mul q).index = p.index.product q.index",

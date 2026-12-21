@@ -46,7 +46,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapSpectralBoundaryComponents.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] [inst_1 : CategoryTheory.Preadditive C]\n  [inst_2 : CategoryTheory.Limits.HasZeroObject C] [inst_3 : PretriangulatedCat C] (S : JFSpBnCpQInputOf C),\n  (S.F.ω₂.obj S.X).mor₃ = S.F.δ'.app S.X",

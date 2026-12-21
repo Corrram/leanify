@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapCellFamilyPushoutProjections.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFCeFaPuPjVlQInputOf C),\n  CategoryTheory.CategoryStruct.comp (CategoryTheory.SmallObject.ρFunctorObj S.f S.p)\n      (CategoryTheory.SmallObject.πFunctorObj S.f S.p) =\n    CategoryTheory.SmallObject.π'FunctorObj S.f S.p",

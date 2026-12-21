@@ -97,7 +97,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapAdicCompatibleLifts.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBAdicCompatibleLinear),\n  Sigma.casesOn x fun R snd =>\n    Sigma.casesOn snd fun r snd =>\n      Sigma.casesOn snd fun I snd =>\n        Sigma.casesOn snd fun f snd =>\n          Prod.casesOn snd fun h snd => Prod.casesOn snd fun n x => ↑((AdicCompletion.lift I f ⋯) x) n = (f n) x",
@@ -119,7 +119,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapAdicCompatibleLifts.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBAdicCompatibleRing),\n  Sigma.casesOn x fun R snd =>\n    Sigma.casesOn snd fun r snd =>\n      Sigma.casesOn snd fun I snd =>\n        Sigma.casesOn snd fun f snd =>\n          Prod.casesOn snd fun h snd =>\n            Prod.casesOn snd fun n x => (AdicCompletion.evalₐ I n) ((AdicCompletion.liftRingHom I f ⋯) x) = (f n) x",
@@ -141,7 +141,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapAdicCompatibleLifts.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBAdicCompatibleAlgebra),\n  Sigma.casesOn x fun R snd =>\n    Sigma.casesOn snd fun r snd =>\n      Sigma.casesOn snd fun I snd =>\n        Sigma.casesOn snd fun f snd =>\n          Prod.casesOn snd fun h snd =>\n            Prod.casesOn snd fun n x => (AdicCompletion.evalₐ I n) ((AdicCompletion.liftAlgHom I f ⋯) x) = (f n) x",

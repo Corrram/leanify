@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1530.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (E : Type) [inst : TopologicalSpace E] (z : JBShrinkingChainOf E),\n  (ShrinkingLemma.PartialRefinement.chainSup z.c ⋯ ⋯ ⋯ ⋯).toFun z.i =\n    (ShrinkingLemma.PartialRefinement.find z.c ⋯ z.i).toFun z.i",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1530.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (E : Type) [inst : TopologicalSpace E] (z : JBShrinkingChainOf E),\n  ShrinkingLemma.PartialRefinement.find z.c ⋯ z.i ∈ z.c",

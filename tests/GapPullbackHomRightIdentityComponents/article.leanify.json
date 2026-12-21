@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapPullbackHomRightIdentityComponents.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFPullbackHomRightIdCpQInputOf C),\n  CategoryTheory.Arrow.Hom.left (CategoryTheory.MonoidalCategory.Arrow.PullbackHom.isTerminalIso S.X S.i).hom =\n    CategoryTheory.CategoryStruct.id (S.X.right ⟹ S.W)",

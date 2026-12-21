@@ -44,7 +44,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapCommutativeStarAutomorphisms.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (D : CommutativeStarPoint),\n  { R := D.R, r := D.r, a := D.a, x := starMulAut D.x } = { R := D.R, r := D.r, a := D.a, x := starRingAut D.x }",

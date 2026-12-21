@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapElementaryMapComparisons.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBElementaryUnit),\n  Sigma.casesOn x fun L snd =>\n    Sigma.casesOn snd fun s e =>\n      (e.comp (FirstOrder.Language.ElementaryEmbedding.refl L ℕ)).toHom = e.toHom ∧\n        ((FirstOrder.Language.ElementaryEmbedding.refl L ℕ).comp e).toHom = e.toHom",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapElementaryMapComparisons.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBElementaryIso),\n  Sigma.casesOn x fun L snd =>\n    Sigma.casesOn snd fun s e =>\n      have t := e.toEmbedding.toElementaryEmbedding ⋯;\n      ∀ (x : ℕ), t x = e.toElementaryEmbedding x",

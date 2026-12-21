@@ -123,7 +123,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapEtalePresentations.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBEtaleRingCoordinate),\n  have P := x;\n  (StandardEtalePresentation.equivRing P) P.x = P.X",
@@ -145,7 +145,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapEtalePresentations.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBEtalePresentationEval),\n  Prod.casesOn x fun P p =>\n    (MvPolynomial.aeval P.toPresentation.val) ((Polynomial.Bivariate.equivMvPolynomial ℤ) (Polynomial.C p)) =\n      (Polynomial.aeval P.x) p",
@@ -167,7 +167,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapEtalePresentations.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBEtaleRationalChange),\n  have P := x;\n  let Q := StandardEtalePresentation.baseChange P;\n  Q.equivRing Q.x = (P.map (algebraMap ℤ ℚ)).X",
@@ -189,7 +189,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapEtalePresentations.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBEtaleMapIso), Prod.casesOn x fun P e => (P.mapEquiv e).equivRing (e P.x) = P.X",

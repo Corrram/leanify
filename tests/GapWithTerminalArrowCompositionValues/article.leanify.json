@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapWithTerminalArrowCompositionValues.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFWiTeArCoVlQInputOf C), CategoryTheory.WithTerminal.comp S.X.id S.f = S.f",

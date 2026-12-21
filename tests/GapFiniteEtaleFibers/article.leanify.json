@@ -123,7 +123,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapFiniteEtaleFibers.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBEtaleFiber0),\n  Sigma.casesOn x fun K snd =>\n    Sigma.casesOn snd fun k snd =>\n      Prod.casesOn snd fun fst A =>\n        PLift.casesOn fst fun h =>\n          have e := (CommAlgCat.FiniteEtale.fiberIsoFiniteSpec K).app A;\n          CategoryTheory.CategoryStruct.comp e.hom e.inv =\n            CategoryTheory.CategoryStruct.id ((CommAlgCat.FiniteEtale.fiber K K).obj A)",
@@ -145,7 +145,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapFiniteEtaleFibers.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBEtaleFiber1),\n  Sigma.casesOn x fun K snd =>\n    Sigma.casesOn snd fun k snd =>\n      Prod.casesOn snd fun fst A =>\n        PLift.casesOn fst fun h =>\n          have e := (CommAlgCat.FiniteEtale.fiberIsoComp K K).app A;\n          CategoryTheory.CategoryStruct.comp e.hom e.inv =\n            CategoryTheory.CategoryStruct.id ((CommAlgCat.FiniteEtale.fiber K K).obj A)",
@@ -167,7 +167,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapFiniteEtaleFibers.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBEtaleFiber2),\n  Sigma.casesOn x fun K snd =>\n    Sigma.casesOn snd fun k snd =>\n      Prod.casesOn snd fun fst A =>\n        PLift.casesOn fst fun h =>\n          have e := (CommAlgCat.FiniteEtale.fiberIsoBaseChangeFiber K K K).app A;\n          CategoryTheory.CategoryStruct.comp e.hom e.inv =\n            CategoryTheory.CategoryStruct.id ((CommAlgCat.FiniteEtale.fiber K K).obj A)",
@@ -189,7 +189,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapFiniteEtaleFibers.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBEtaleSepSpec),\n  Sigma.casesOn x fun K snd =>\n    Sigma.casesOn snd fun k snd =>\n      Prod.casesOn snd fun fst A =>\n        PLift.casesOn fst fun h =>\n          (CommAlgCat.FiniteEtale.equivOfIsSepClosed K).functor.obj A = (CommAlgCat.FiniteEtale.finiteSpec K).obj A",

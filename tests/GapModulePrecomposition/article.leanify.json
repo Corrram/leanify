@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapModulePrecomposition.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (X : Type) [inst : SmallCategory X] (D : PresheafPrecompositionInput X),\n  ⟨D, (CategoryTheory.ConcreteCategory.hom (((PresheafOfModules.pushforward₀ D.F D.R).obj D.M).map D.i)) D.z⟩ =\n    ⟨D, (CategoryTheory.ConcreteCategory.hom (D.M.map (D.F.op.map D.i))) D.z⟩",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapModulePrecomposition.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (X : Type) [inst : SmallCategory X] (D : PresheafPrecompositionInput X),\n  ⟨D, (CategoryTheory.ConcreteCategory.hom ((PresheafOfModules.pushforward₀Obj D.F D.R D.M).map D.i)) D.z⟩ =\n    ⟨D, (CategoryTheory.ConcreteCategory.hom (D.M.map (D.F.op.map D.i))) D.z⟩",

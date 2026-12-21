@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapPrimeCharacteristicPolynomialMaps.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBACFPolynomialMapSentence),\n  Sigma.casesOn x fun n snd =>\n    Sigma.casesOn snd fun m snd =>\n      Prod.casesOn snd fun fst snd =>\n        Subtype.casesOn fst fun p h =>\n          Prod.casesOn snd fun φ s => FirstOrder.Language.Theory.ACF p ⊨ᵇ FirstOrder.genericPolyMapSurjOnOfInjOn φ s",

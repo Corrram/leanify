@@ -110,7 +110,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapGeneratorSubstitutions.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (R : Type) [inst : CommRing R] (A : Type) [inst_1 : CommRing A] [inst_2 : Algebra R A] (G : GeneratorFamilyData R A)\n  (D : ComposableSubstitutions R A),\n  D.fst = G →\n    ⟨⟨D.fst, ⟨D.snd.snd.fst, D.snd.snd.snd.2.comp D.snd.snd.snd.1⟩⟩.fst,\n        ⟨⟨D.fst, ⟨D.snd.snd.fst, D.snd.snd.snd.2.comp D.snd.snd.snd.1⟩⟩.snd.fst,\n          ⟨D.fst, ⟨D.snd.snd.fst, D.snd.snd.snd.2.comp D.snd.snd.snd.1⟩⟩.snd.snd.comp\n            (Algebra.Generators.Hom.id ⟨D.fst, ⟨D.snd.snd.fst, D.snd.snd.snd.2.comp D.snd.snd.snd.1⟩⟩.fst.snd)⟩⟩ =\n      ⟨D.fst, ⟨D.snd.snd.fst, D.snd.snd.snd.2.comp D.snd.snd.snd.1⟩⟩",
@@ -132,7 +132,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapGeneratorSubstitutions.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (R : Type) [inst : CommRing R] (A : Type) [inst_1 : CommRing A] [inst_2 : Algebra R A] (G : GeneratorFamilyData R A),\n  ⟨⟨G, ⟨G, G.snd.defaultHom G.snd⟩⟩.fst,\n      ⟨⟨G, ⟨G, G.snd.defaultHom G.snd⟩⟩.snd.fst,\n        Algebra.Generators.Hom.equivAlgHom.symm ⟨⟨G, ⟨G, G.snd.defaultHom G.snd⟩⟩.snd.snd.toAlgHom, ⋯⟩⟩⟩ =\n    ⟨G, ⟨G, G.snd.defaultHom G.snd⟩⟩",

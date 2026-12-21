@@ -97,7 +97,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapInitialAndTerminalSpectra.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBTerminalSpectrum),\n  have X := x;\n  ∀ (g : X ⟶ AlgebraicGeometry.Spec ↧ℤ), g = AlgebraicGeometry.specZIsTerminal.from X",
@@ -119,7 +119,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapInitialAndTerminalSpectra.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBLiftedIntegerSpectrum), Sigma.casesOn x fun X f => f = AlgebraicGeometry.specULiftZIsTerminal.from X",
@@ -141,7 +141,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapInitialAndTerminalSpectra.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBZeroRingSpectrum),\n  have X := x;\n  ∀ (g : AlgebraicGeometry.Spec ↧PUnit.{1} ⟶ X), g = AlgebraicGeometry.specPUnitIsInitial.to X",

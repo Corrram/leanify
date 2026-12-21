@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapModulePresheafSections.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBModuleSectionAssembly),\n  Sigma.casesOn x fun C snd =>\n    Sigma.casesOn snd fun c snd =>\n      Sigma.casesOn snd fun R snd =>\n        Sigma.casesOn snd fun M snd =>\n          Sigma.casesOn snd fun s snd =>\n            Prod.casesOn snd fun fst i => PLift.casesOn fst fun h => ↑(PresheafOfModules.sectionsMk s h) i = s i",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapModulePresheafSections.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBModuleFreeYonedaEvaluation),\n  Sigma.casesOn x fun C snd =>\n    Sigma.casesOn snd fun c snd =>\n      Sigma.casesOn snd fun R snd =>\n        Sigma.casesOn snd fun M snd =>\n          Sigma.casesOn snd fun X x =>\n            have e := PresheafOfModules.freeYonedaEquiv;\n            e (e.symm x) = x",

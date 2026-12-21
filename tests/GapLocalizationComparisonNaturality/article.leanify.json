@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapLocalizationComparisonNaturality.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFLoCoNaVaQInputOf C),\n  have e := CategoryTheory.Localization.compUniqFunctor S.F S.G S.W;\n  CategoryTheory.CategoryStruct.comp ((S.F.comp (CategoryTheory.Localization.uniq S.F S.G S.W).functor).map S.f)\n      (e.hom.app S.Y) =\n    CategoryTheory.CategoryStruct.comp (e.hom.app S.X) (S.G.map S.f)",

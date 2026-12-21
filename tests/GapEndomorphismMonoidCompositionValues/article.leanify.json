@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapEndomorphismMonoidCompositionValues.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFEnMoCoVaQInputOf C),\n  (CategoryTheory.End.of S.f * CategoryTheory.End.of S.g).asHom = CategoryTheory.CategoryStruct.comp S.g S.f",

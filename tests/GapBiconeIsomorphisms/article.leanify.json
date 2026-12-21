@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapBiconeIsomorphisms.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBBiconeExtIso),\n  Sigma.casesOn x fun C snd =>\n    Sigma.casesOn snd fun c snd =>\n      Sigma.casesOn snd fun z snd =>\n        Sigma.casesOn snd fun I snd =>\n          Sigma.casesOn snd fun F snd =>\n            Sigma.casesOn snd fun a snd =>\n              Sigma.casesOn snd fun d snd =>\n                Subtype.casesOn snd fun e property =>\n                  And.casesOn property fun h k =>\n                    have e := CategoryTheory.Limits.Bicones.ext e h k;\n                    CategoryTheory.CategoryStruct.comp e.hom e.inv = CategoryTheory.CategoryStruct.id a",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapBiconeIsomorphisms.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBBiconeColimIso),\n  Sigma.casesOn x fun C snd =>\n    Sigma.casesOn snd fun c snd =>\n      Sigma.casesOn snd fun z snd =>\n        Sigma.casesOn snd fun I snd =>\n          PLift.casesOn snd fun h =>\n            have e := CategoryTheory.Limits.HasBiproductsOfShape.colimIsoLim;\n            CategoryTheory.CategoryStruct.comp e.hom e.inv =\n              CategoryTheory.CategoryStruct.id CategoryTheory.Limits.colim",

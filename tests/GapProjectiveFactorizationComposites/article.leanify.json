@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapProjectiveFactorizationComposites.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFPrFcCoQInputOf C),\n  CategoryTheory.CategoryStruct.comp (CategoryTheory.Projective.factorThru S.f S.e) S.e = S.f",

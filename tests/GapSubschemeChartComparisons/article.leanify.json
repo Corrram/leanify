@@ -97,7 +97,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapSubschemeChartComparisons.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBIdealGluedScheme),\n  Sigma.casesOn x fun X I =>\n    have e := I.subschemeIso;\n    CategoryTheory.CategoryStruct.comp e.hom e.inv = CategoryTheory.CategoryStruct.id I.subscheme",
@@ -119,7 +119,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapSubschemeChartComparisons.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBIdealChartRing),\n  Sigma.casesOn x fun X snd =>\n    Prod.casesOn snd fun I U =>\n      have e := I.subschemeObjIso U;\n      CategoryTheory.CategoryStruct.comp e.hom e.inv =\n        CategoryTheory.CategoryStruct.id\n          (I.subscheme.presheaf.obj (Opposite.op ((TopologicalSpace.Opens.map I.subschemeι.base).obj ↑U)))",
@@ -141,7 +141,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapSubschemeChartComparisons.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBIdealChartSpace),\n  Sigma.casesOn x fun X snd =>\n    Prod.casesOn snd fun I U =>\n      have e := I.glueDataObjCarrierIso U;\n      CategoryTheory.CategoryStruct.comp e.hom e.inv =\n        CategoryTheory.CategoryStruct.id ↑(I.glueDataObj U).toPresheafedSpace",

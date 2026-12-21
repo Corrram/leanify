@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapInducedLanguageStructures.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBInducedStructure),\n  Sigma.casesOn x fun L snd =>\n    Prod.casesOn snd fun s e =>\n      ∀ (x : ℕ),\n        (Equiv.bundledInducedEquiv L e) x = (Equiv.inducedStructureEquiv e) x ∧ (Equiv.inducedStructureEquiv e) x = e x",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapInducedLanguageStructures.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBGraphFormula),\n  Sigma.casesOn x fun L snd =>\n    Sigma.casesOn snd fun n snd =>\n      Prod.casesOn snd fun s snd =>\n        Prod.casesOn snd fun f snd =>\n          Prod.casesOn snd fun x y =>\n            (FirstOrder.Language.Formula.graph f).Realize (Fin.cons y x) ↔ FirstOrder.Language.Structure.funMap f x = y",

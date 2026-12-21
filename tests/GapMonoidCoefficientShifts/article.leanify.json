@@ -44,7 +44,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapMonoidCoefficientShifts.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (D : CoefficientShiftInput),\n  ⟨D, ((AddMonoidAlgebra.divOfHom (Multiplicative.ofAdd D.i)) D.f).coeff D.j⟩ = ⟨D, D.f.coeff (D.i + D.j)⟩",

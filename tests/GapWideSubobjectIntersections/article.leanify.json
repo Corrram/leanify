@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapWideSubobjectIntersections.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFWdSbInQInputOf C),\n  CategoryTheory.Subobject.widePullbackι S.A =\n    CategoryTheory.Limits.limit.π (CategoryTheory.Subobject.wideCospan S.A) none",

@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1570.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (E : Type) [inst : TopologicalSpace E] (z : JBScottChainSupOf E),\n  (have x := z.po;\n    {u | Scott.IsωSup z.c u}) =\n    have x := z.po;\n    {u | IsLUB (Set.range ⇑z.c) u}",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1570.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (E : Type) [inst : TopologicalSpace E] (z : JBScottChainSupOf E),\n  have x := z.po;\n  z.c z.i ≤ z.x",

@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapThinSkeletonDescentComparisons.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFThSkDeCoVlQInputOf C),\n  have i := CategoryTheory.ThinSkeleton.fromThinSkeletonCompToThinSkeletonIso S.F;\n  CategoryTheory.CategoryStruct.comp i.hom i.inv =\n    CategoryTheory.CategoryStruct.id\n      ((CategoryTheory.ThinSkeleton.fromThinSkeleton C).comp (S.F.comp (CategoryTheory.toThinSkeleton S.D)))",

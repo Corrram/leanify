@@ -44,7 +44,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapModuleCongruenceQuotients.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (D : ModuleFirstIsoInput), ⟨D, (ModuleCon.quotientKerEquivOfSurjective D.f ⋯) ⟦D.x⟧⟩ = ⟨D, D.f D.x⟩",

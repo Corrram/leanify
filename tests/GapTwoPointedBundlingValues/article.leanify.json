@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapTwoPointedBundlingValues.Proofs",
    "meaningful": "True",
    "lean": "∀ (C : Type) (S : JFTwPoBuVaQInputOf C), (TwoP.of S.p).X = C",
    "justification": "GapTwoPointedBundlingValues.Proofs.proof0",

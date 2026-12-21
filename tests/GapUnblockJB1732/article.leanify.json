@@ -70,7 +70,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1732.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (z : JBCoskeletalTerminalOf),\n  (have x := ⋯;\n    z.v\n      (CategoryTheory.Limits.IsTerminal.from\n        (CategoryTheory.SimplicialObject.IsCoskeletal.isUniversalOfIsRightKanExtension z.X z.n)\n        (CategoryTheory.SimplicialObject.Truncated.rightExtensionInclusion z.X z.n))) =\n    z.v z.f",
@@ -92,7 +92,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1732.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (z : JBCoskeletalTerminalOf),\n  z.f = CategoryTheory.CategoryStruct.id (CategoryTheory.SimplicialObject.Truncated.rightExtensionInclusion z.X z.n)",

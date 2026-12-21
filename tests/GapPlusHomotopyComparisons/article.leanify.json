@@ -58,7 +58,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapPlusHomotopyComparisons.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] [inst_1 : CategoryTheory.Preadditive C] (x : PlusHomotopyQuotientDatum C),\n  (let F := ↑x.1;\n    have K := x.2;\n    CategoryTheory.Arrow.mk (F.mapHomotopyCategoryPlusCompι.hom.app ((HomotopyCategory.Plus.quotient C).obj K))) =\n    let F := ↑x.1;\n    have K := x.2;\n    CategoryTheory.Arrow.mk ((HomotopyCategory.Plus.ι C).map (F.quotientCompMapHomotopyCategoryPlusIso.hom.app K))",

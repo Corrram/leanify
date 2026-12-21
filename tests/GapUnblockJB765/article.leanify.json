@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB765.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (E : Type) [inst : NormedAddCommGroup E] [NormedSpace ℝ E] (p : JBSpeedIntervalOf E),\n  eVariationOn p.f (Set.Icc p.a p.b) = ENNReal.ofReal (↑p.v * (p.b - p.a))",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB765.Proofs",
    "meaningful": "True",
    "lean": "∀ (p : JBParabolicActionOf), p.g • p.x = p.x ↔ p.x = p.g.parabolicFixedPoint",
    "justification": "GapUnblockJB765.Proofs.proof1",

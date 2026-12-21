@@ -44,7 +44,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapNonzeroValueRatios.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (D : NonzeroRatioInput),\n  ⟨D, MonoidWithZeroHom.ValueGroup₀.mk D.f D.r D.s⟩ = ⟨D, ↑(MonoidWithZeroHom.valueGroup.mk D.f D.r D.s ⋯ ⋯)⟩",

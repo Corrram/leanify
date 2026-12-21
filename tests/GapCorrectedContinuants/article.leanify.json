@@ -44,7 +44,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapCorrectedContinuants.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (D : CorrectedContinuantInput),\n  ⟨D, GenContFract.compExactValue D.p D.q D.v⟩ =\n    have t := GenContFract.nextConts 1 D.v⁻¹ D.p D.q;\n    ⟨D, t.a / t.b⟩",

@@ -97,7 +97,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapPartialSchemeCompositions.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBSchemePartialInverse),\n  Sigma.casesOn x fun X snd =>\n    Sigma.casesOn snd fun Y snd =>\n      Sigma.casesOn snd fun S snd =>\n        Prod.casesOn snd fun f snd =>\n          Prod.casesOn snd fun a b =>\n            AlgebraicGeometry.Scheme.PartialIso.IsOver a b f → AlgebraicGeometry.Scheme.PartialIso.IsOver b a f.symm",
@@ -119,7 +119,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapPartialSchemeCompositions.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBSchemePartialTrans),\n  Sigma.casesOn x fun X snd =>\n    Sigma.casesOn snd fun Y snd =>\n      Sigma.casesOn snd fun Z snd =>\n        Sigma.casesOn snd fun S snd =>\n          Prod.casesOn snd fun f snd =>\n            Prod.casesOn snd fun g snd =>\n              Prod.casesOn snd fun a snd =>\n                Prod.casesOn snd fun b c =>\n                  AlgebraicGeometry.Scheme.PartialIso.IsOver a b f →\n                    AlgebraicGeometry.Scheme.PartialIso.IsOver b c g →\n                      AlgebraicGeometry.Scheme.PartialIso.IsOver a c (f.trans g)",
@@ -141,7 +141,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapPartialSchemeCompositions.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBSchemePartialAligned),\n  Sigma.casesOn x fun X snd =>\n    Sigma.casesOn snd fun Y snd =>\n      Sigma.casesOn snd fun Z snd =>\n        Sigma.casesOn snd fun S snd =>\n          Sigma.casesOn snd fun f snd =>\n            Sigma.casesOn snd fun g snd =>\n              Prod.casesOn snd fun e snd =>\n                Prod.casesOn snd fun a snd =>\n                  Prod.casesOn snd fun b c =>\n                    AlgebraicGeometry.Scheme.PartialIso.IsOver a b f →\n                      AlgebraicGeometry.Scheme.PartialIso.IsOver b c g →\n                        AlgebraicGeometry.Scheme.PartialIso.IsOver a c (f.trans' g ⋯)",

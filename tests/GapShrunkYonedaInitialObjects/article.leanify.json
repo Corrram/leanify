@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapShrunkYonedaInitialObjects.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBShrunkYonedaIdentity),\n  Sigma.casesOn x fun C snd =>\n    Sigma.casesOn snd fun c X =>\n      (CategoryTheory.Functor.Elements.isInitialElementsMkShrinkYonedaObjObjEquivId X).to\n          ((CategoryTheory.shrinkYoneda.{0, 0, 0}.flip.obj (Opposite.op X)).elementsMk X\n            (CategoryTheory.shrinkYonedaObjObjEquiv.symm (CategoryTheory.CategoryStruct.id X))) =\n        CategoryTheory.CategoryStruct.id\n          ((CategoryTheory.shrinkYoneda.{0, 0, 0}.flip.obj (Opposite.op X)).elementsMk X\n            (CategoryTheory.shrinkYonedaObjObjEquiv.symm (CategoryTheory.CategoryStruct.id X)))",

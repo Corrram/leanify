@@ -97,7 +97,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapExhaustionsAndClosures.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBCountableExhaustion), Subtype.casesOn x fun s h => ⋃ n, h.finiteExhaustion n = s",
@@ -119,7 +119,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapExhaustionsAndClosures.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBPowersetUnionChoice),\n  let s := x;\n  Set.sUnionPowersetGI.choice (𝒫 s) ⋯ = s",
@@ -141,7 +141,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapExhaustionsAndClosures.Proofs",
    "meaningful": "True",
    "lean": "∀ (x : JBSetoidClosure),\n  let r := x;\n  Setoid.gi.choice ⇑r ⋯ = r",
    "justification": "GapExhaustionsAndClosures.Proofs.proof2",

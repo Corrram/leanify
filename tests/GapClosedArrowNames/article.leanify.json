@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapClosedArrowNames.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] [inst_1 : CategoryTheory.MonoidalCategory C] (S : JFClArNmQInputOf C),\n  CategoryTheory.MonoidalClosed.uncurry' (CategoryTheory.MonoidalClosed.curryHomEquiv' S.f) = S.f",

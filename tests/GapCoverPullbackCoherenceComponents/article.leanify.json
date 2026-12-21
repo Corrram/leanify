@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapCoverPullbackCoherenceComponents.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFCoPuCoCpVQInputOf C),\n  (S.J.pullbackId S.X).app S.V = S.V.pullbackId ∧ (S.J.pullbackComp S.f S.g).app S.V = S.V.pullbackComp S.f S.g",

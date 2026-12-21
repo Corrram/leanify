@@ -97,7 +97,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB768.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (z : JBUpperDiagramOf),\n  let x := z.p;\n  have x_1 := ⋯;\n  z.x ∈ Opposite.unop ((Alexandrov.principals ↑z.X).obj z.x)",
@@ -118,7 +118,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB768.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (z : JBUpperDiagramOf),\n  have x := z.p;\n  have x := ⋯;\n  TopCat.Presheaf.IsSheaf (Alexandrov.principalsKanExtension z.F)",
@@ -140,7 +140,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB768.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (z : JBFiniteQuotientLawOf),\n  z.P.toFiniteQuotientFunctor.map (CategoryTheory.CategoryStruct.id z.U) =\n    CategoryTheory.CategoryStruct.id (z.P.toFiniteQuotientFunctor.obj z.U)",

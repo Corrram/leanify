@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapLeftExtendedHomologyLimits.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBExtendedHomologyLeftLimit),\n  Sigma.casesOn x fun C snd =>\n    Sigma.casesOn snd fun c snd =>\n      Sigma.casesOn snd fun a snd =>\n        Sigma.casesOn snd fun I snd =>\n          Sigma.casesOn snd fun J snd =>\n            Sigma.casesOn snd fun s snd =>\n              Sigma.casesOn snd fun t snd =>\n                Sigma.casesOn snd fun e snd =>\n                  Sigma.casesOn snd fun K snd =>\n                    Sigma.casesOn snd fun j h =>\n                      let q :=\n                        HomologicalComplex.extend.leftHomologyData.cokernelCofork K e ⋯ ⋯ ⋯ ⋯ ⋯\n                          (CategoryTheory.Limits.KernelFork.ofι h.i ⋯) h.hi\n                          (CategoryTheory.Limits.CokernelCofork.ofπ h.π ⋯);\n                      CategoryTheory.CategoryStruct.comp (CategoryTheory.Limits.Cofork.π q)\n                          ((HomologicalComplex.extend.leftHomologyData.isColimitCokernelCofork K e ⋯ ⋯ ⋯ ⋯ ⋯\n                                (CategoryTheory.Limits.KernelFork.ofι h.i ⋯) h.hi\n                                (CategoryTheory.Limits.CokernelCofork.ofπ h.π ⋯) h.hπ).desc\n                            q) =\n                        CategoryTheory.Limits.Cofork.π q",

@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapMarkedSubactionEmbeddings.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (G : Type) [inst : Group G] (D : MulSubactionEmbedding G),\n  (let S := D.snd.snd.fst;\n    have e := D.snd.snd.snd.snd.1;\n    have i := D.snd.snd.snd.snd.2;\n    ⟨D, ((Function.Injective.mulActionHom_embedding (Fin D.snd.snd.snd.fst) ⋯) e) i⟩) =\n    let S := D.snd.snd.fst;\n    have e := D.snd.snd.snd.snd.1;\n    have i := D.snd.snd.snd.snd.2;\n    ⟨D, S.inclusion (e i)⟩",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapMarkedSubactionEmbeddings.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (G : Type) [inst : AddGroup G] (D : AddSubactionEmbedding G),\n  (let S := D.snd.snd.fst;\n    have e := D.snd.snd.snd.snd.1;\n    have i := D.snd.snd.snd.snd.2;\n    ⟨D, ((Function.Injective.addActionHom_embedding (Fin D.snd.snd.snd.fst) ⋯) e) i⟩) =\n    let S := D.snd.snd.fst;\n    have e := D.snd.snd.snd.snd.1;\n    have i := D.snd.snd.snd.snd.2;\n    ⟨D, S.inclusion (e i)⟩",

@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapReflexiveFreeAdjunctionValues.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFReFlAdjValQInputOf C),\n  (CategoryTheory.ReflQuiv.adj.homEquiv ↧S.V ↧C)\n      ((CategoryTheory.Cat.Hom.equivFunctor (CategoryTheory.Cat.freeRefl.obj ↧S.V) ↧C).symm S.F) =\n    CategoryTheory.ReflQuiv.adj.homEquiv S.F",

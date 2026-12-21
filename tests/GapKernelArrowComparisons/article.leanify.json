@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapKernelArrowComparisons.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBKernelForkMapComparison),\n  Sigma.casesOn x fun C snd =>\n    Sigma.casesOn snd fun c snd =>\n      Sigma.casesOn snd fun z snd =>\n        Sigma.casesOn snd fun X snd =>\n          Sigma.casesOn snd fun Y snd =>\n            Sigma.casesOn snd fun f snd =>\n              Sigma.casesOn snd fun g snd =>\n                Sigma.casesOn snd fun a snd =>\n                  Sigma.casesOn snd fun d snd =>\n                    Prod.casesOn snd fun h snd =>\n                      Prod.casesOn snd fun k e =>\n                        have e := CategoryTheory.Limits.KernelFork.mapIsoOfIsLimit h k e;\n                        CategoryTheory.CategoryStruct.comp e.hom e.inv = CategoryTheory.CategoryStruct.id a.pt",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapKernelArrowComparisons.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBCokernelCoforkMapComparison),\n  Sigma.casesOn x fun C snd =>\n    Sigma.casesOn snd fun c snd =>\n      Sigma.casesOn snd fun z snd =>\n        Sigma.casesOn snd fun X snd =>\n          Sigma.casesOn snd fun Y snd =>\n            Sigma.casesOn snd fun f snd =>\n              Sigma.casesOn snd fun g snd =>\n                Sigma.casesOn snd fun a snd =>\n                  Sigma.casesOn snd fun d snd =>\n                    Prod.casesOn snd fun h snd =>\n                      Prod.casesOn snd fun k e =>\n                        have e := CategoryTheory.Limits.CokernelCofork.mapIsoOfIsColimit h k e;\n                        CategoryTheory.CategoryStruct.comp e.inv e.hom = CategoryTheory.CategoryStruct.id d.pt",

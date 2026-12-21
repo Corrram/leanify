@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapTerminalDiagramUnions.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFTeDgUnQInputOf C),\n  (CategoryTheory.IsCardinalFiltered.exists_cardinal_directed.D₁ S.D ⋯ S.X).P S.Y ↔\n    (CategoryTheory.IsCardinalFiltered.exists_cardinal_directed.Diagram.iSup (fun i => (S.D i).toDiagram) ⋯).P S.Y ∨\n      S.X = S.Y",

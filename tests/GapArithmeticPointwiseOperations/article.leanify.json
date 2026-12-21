@@ -97,7 +97,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapArithmeticPointwiseOperations.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBArithmeticProduct), Prod.casesOn x fun f snd => Prod.casesOn snd fun g n => (f.pmul g) n = f n * g n",
@@ -119,7 +119,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapArithmeticPointwiseOperations.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBArithmeticPositivePower),\n  Prod.casesOn x fun f snd =>\n    Prod.casesOn snd fun n snd => Sigma.casesOn snd fun k snd => PLift.casesOn snd fun h => (f.ppow k) n = f n ^ k",
@@ -141,7 +141,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapArithmeticPointwiseOperations.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBArithmeticQuotient),\n  Sigma.casesOn x fun f snd =>\n    Sigma.casesOn snd fun g snd => Sigma.casesOn snd fun n snd => PLift.casesOn snd fun h => (f.pdiv g) n = f n / g n",

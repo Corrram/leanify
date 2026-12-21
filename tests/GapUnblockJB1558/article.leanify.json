@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1558.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (E : Type) [inst : TopologicalSpace E] (z : JBLocalePointImageOf E),\n  Locale.localePointOfSpacePoint E ⁻¹' (Locale.openOfElementHom (TopologicalSpace.Opens E)) z.U = ↑z.U",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1558.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (E : Type) [inst : TopologicalSpace E] (z : JBLocalePointImageOf E),\n  (Locale.localePointOfSpacePoint E z.x) z.U ↔ z.x ∈ z.U",

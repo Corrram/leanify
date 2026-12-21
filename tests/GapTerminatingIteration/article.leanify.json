@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapTerminatingIteration.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBTerminatingRun),\n  Sigma.casesOn x fun f snd =>\n    Sigma.casesOn snd fun a snd =>\n      Sigma.casesOn snd fun b h =>\n        let g := fun x => (f x).getD x;\n        have count :=\n          StateTransition.evalInduction ⋯ fun x hx ih =>\n            Option.casesOn (motive := fun t => f x = t → { n // g^[n] x = b }) (f x)\n              (fun h => Eq.ndrec (motive := fun x_1 => f x = x_1 → { n // g^[n] x = b }) (fun e => ⟨0, ⋯⟩) ⋯ ⋯)\n              (fun y h =>\n                Eq.ndrec (motive := fun x_1 => f x = x_1 → { n // g^[n] x = b })\n                  (fun e => Subtype.casesOn (ih y e) fun n hn => ⟨n + 1, ⋯⟩) ⋯ ⋯)\n              ⋯;\n        g^[↑count + 1] a = b",

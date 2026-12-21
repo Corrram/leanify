@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapRestrictedArrowSquareConstructionValues.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFReArCnVaQInputOf C),\n  (CategoryTheory.MorphismProperty.Arrow.forget S.P S.Q S.W).map\n      (CategoryTheory.MorphismProperty.Arrow.homMk S.f S.g ⋯ ⋯ ⋯) =\n    CategoryTheory.Arrow.homMk S.f S.g ⋯",

@@ -123,7 +123,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1041.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (z : JBCircleChartOf),\n  have x := ⋯;\n  (AddCircle.homeoIccQuot z.p z.a) z.x = (AddCircle.equivIccQuot z.p z.a) z.x",
@@ -145,7 +145,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1041.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (z : JBCircleChartOf),\n  have x := ⋯;\n  (AddCircle.homeoIccQuot z.p z.a).symm ((AddCircle.equivIccQuot z.p z.a) z.x) = z.x",
@@ -167,7 +167,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1041.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (z : JBCircleChartOf),\n  have x := ⋯;\n  ↑((AddCircle.setAddOrderOfEquiv z.p ⋯) z.u) < z.n",
@@ -189,7 +189,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1041.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (z : JBCircleChartOf),\n  have x := ⋯;\n  (↑((AddCircle.setAddOrderOfEquiv z.p ⋯) z.u)).gcd z.n = 1",

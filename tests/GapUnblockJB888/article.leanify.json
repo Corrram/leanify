@@ -123,7 +123,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB888.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (K : Type) [inst : Field K] (z : JBSLCoordinateFrameOf K),\n  ((SpecialLinearGroup.toLinearEquiv z.g.dualMap) z.f) z.x = z.f ((SpecialLinearGroup.toLinearEquiv z.g) z.x)",
@@ -145,7 +145,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB888.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (K : Type) [inst : Field K] (z : JBSLCoordinateFrameOf K),\n  ↑(SpecialLinearGroup.toGeneralLinearGroup z.g) z.x = (SpecialLinearGroup.toLinearEquiv z.g) z.x",
@@ -167,7 +167,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB888.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (K : Type) [inst : Field K] (z : JBSLCoordinateFrameOf K),\n  (SpecialLinearGroup.toLinearEquiv z.g).symm z.x = (SpecialLinearGroup.toLinearEquiv z.g⁻¹) z.x",
@@ -189,7 +189,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB888.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (K : Type) [inst : Field K] (z : JBSLCoordinateFrameOf K),\n  ↑(SpecialLinearGroup.toLinearEquiv ((Matrix.SpecialLinearGroup.toLin_equiv z.b) z.A)) = (Matrix.toLin z.b z.b) ↑z.A",

@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapRationalPolynomialDescents.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBRatLaurentTaylor),\n  Sigma.casesOn x fun K snd =>\n    Sigma.casesOn snd fun k snd =>\n      Prod.casesOn snd fun r f =>\n        (RatFunc.laurentAux r) ((algebraMap (Polynomial K) (RatFunc K)) f) =\n          (algebraMap (Polynomial K) (RatFunc K)) ((Polynomial.taylor r) f)",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapRationalPolynomialDescents.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBRatLiftRescaling),\n  Sigma.casesOn x fun K snd =>\n    Sigma.casesOn snd fun k snd =>\n      Sigma.casesOn snd fun f snd =>\n        Prod.casesOn snd fun fst snd =>\n          PLift.casesOn fst fun z =>\n            Prod.casesOn snd fun fst snd =>\n              PLift.casesOn fst fun h =>\n                Prod.casesOn snd fun p snd => Subtype.casesOn snd fun q hq => (RatFunc.mk p q).liftOn' f h = f p q",

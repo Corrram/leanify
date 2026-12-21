@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapStructuredArrowDiagonalValues.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFStructuredArrowDiaVlQInputOf C),\n  let r := (CategoryTheory.StructuredArrow.ofDiagEquivalence.inverse (S.X, S.Y)).obj S.f;\n  r.hom.1 = S.f.right.hom ∧ r.hom.2 = S.f.hom",

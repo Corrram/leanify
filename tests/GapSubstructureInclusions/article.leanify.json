@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapSubstructureInclusions.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBSubstructureInclusion),\n  Sigma.casesOn x fun L snd =>\n    Sigma.casesOn snd fun s snd =>\n      Sigma.casesOn snd fun p snd =>\n        Subtype.casesOn snd fun q h => q.subtype.comp (FirstOrder.Language.Substructure.inclusion h) = p.subtype",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapSubstructureInclusions.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBSubstructureTop),\n  Sigma.casesOn x fun L snd =>\n    Sigma.casesOn snd fun s p =>\n      ∀ (x : ↥p),\n        FirstOrder.Language.Substructure.topEquiv ((FirstOrder.Language.Substructure.inclusion ⋯) x) = p.subtype x",

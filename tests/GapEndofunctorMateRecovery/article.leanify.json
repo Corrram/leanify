@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapEndofunctorMateRecovery.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFEnMtRcQInputOf C),\n  ((CategoryTheory.Endofunctor.Adjunction.Coalgebra.toAlgebraOf S.a).obj\n        ((CategoryTheory.Endofunctor.Adjunction.Algebra.toCoalgebraOf S.a).obj S.A)).str =\n    S.A.str",

@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapYonedaExtensionComparisons.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (A : JFYnExCpQInputOf C),\n  have e := CategoryTheory.Presheaf.isExtensionAlongULiftYoneda A.F;\n  CategoryTheory.CategoryStruct.comp e.hom e.inv =\n    CategoryTheory.CategoryStruct.id\n      (CategoryTheory.uliftYoneda.{0, 0, 0}.comp (CategoryTheory.uliftYoneda.{0, 0, 0}.leftKanExtension A.F))",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapYonedaExtensionComparisons.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (A : JFYnExCpQInputOf C),\n  have e := CategoryTheory.Presheaf.uniqueExtensionAlongULiftYoneda A.L A.e;\n  CategoryTheory.CategoryStruct.comp e.hom e.inv = CategoryTheory.CategoryStruct.id A.L",

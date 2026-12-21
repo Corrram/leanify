@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapModulePairingComponents.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (R : Type) [inst : Ring R] (D : MarkedModuleSpan R),\n  (have f := D.snd.snd.snd.1;\n    have g := D.snd.snd.snd.2.1;\n    have y := D.snd.snd.snd.2.2;\n    ⟨D,\n      (CategoryTheory.ConcreteCategory.hom\n          ((D.snd.fst.binaryProductLimitCone D.snd.snd.fst).isLimit.lift (CategoryTheory.Limits.BinaryFan.mk f g)))\n        y⟩) =\n    have f := D.snd.snd.snd.1;\n    have g := D.snd.snd.snd.2.1;\n    have y := D.snd.snd.snd.2.2;\n    ⟨D, ((CategoryTheory.ConcreteCategory.hom f) y, (CategoryTheory.ConcreteCategory.hom g) y)⟩",

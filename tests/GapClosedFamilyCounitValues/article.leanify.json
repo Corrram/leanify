@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapClosedFamilyCounitValues.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) (S : JFCloFamCoVQInputOf C),\n  (CategoryTheory.Pi.closedCounit S.X).app S.Y S.i = (CategoryTheory.ihom.ev (S.X S.i)).app (S.Y S.i)",

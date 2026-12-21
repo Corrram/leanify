@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapSplitComplexUniversalMaps.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBSplitKernelLift),\n  Sigma.casesOn x fun C snd =>\n    Sigma.casesOn snd fun c snd =>\n      Sigma.casesOn snd fun a snd =>\n        Sigma.casesOn snd fun S t =>\n          t.fIsKernel.lift (CategoryTheory.Limits.KernelFork.ofι S.f ⋯) =\n            CategoryTheory.CategoryStruct.id (CategoryTheory.Limits.KernelFork.ofι S.f ⋯).pt",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapSplitComplexUniversalMaps.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBSplitCokernelDescent),\n  Sigma.casesOn x fun C snd =>\n    Sigma.casesOn snd fun c snd =>\n      Sigma.casesOn snd fun a snd =>\n        Sigma.casesOn snd fun S t =>\n          t.gIsCokernel.desc (CategoryTheory.Limits.CokernelCofork.ofπ S.g ⋯) =\n            CategoryTheory.CategoryStruct.id (CategoryTheory.Limits.CokernelCofork.ofπ S.g ⋯).pt",

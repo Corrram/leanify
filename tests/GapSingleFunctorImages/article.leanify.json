@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapSingleFunctorImages.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFSgFnImQInputOf C),\n  ((S.F.postcomp S.G).functor S.m).obj S.X = S.G.obj ((S.F.functor S.m).obj S.X)",

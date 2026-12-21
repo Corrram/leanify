@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapPrestackMorphismSheaves.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFPrStMSQInputOf C),\n  S.F.IsPrestack S.J → CategoryTheory.Presheaf.IsSheaf (S.J.over S.X) (S.F.presheafHom S.M S.N)",

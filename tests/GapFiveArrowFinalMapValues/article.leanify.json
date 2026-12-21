@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapFiveArrowFinalMapValues.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFFiArFiMaQInputOf C),\n  ((CategoryTheory.ComposableArrows.mk₅ S.f0 S.f1 S.f2 S.f3 S.f4).arrow 4 JFFiArFiMaQLawOf._proof_2).map' 0 1\n      JFFoArFiMaQLawOf._proof_5 JFFoArFiMaQLawOf._proof_6 =\n    S.f4",

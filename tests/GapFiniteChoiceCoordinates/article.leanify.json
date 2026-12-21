@@ -97,7 +97,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapFiniteChoiceCoordinates.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBListDependentChoice),\n  Sigma.casesOn x fun s snd => Prod.casesOn snd fun t f => f ∈ s.pi t ↔ ∀ (i : ℕ) (h : i ∈ s), f i h ∈ t i",
@@ -119,7 +119,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapFiniteChoiceCoordinates.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBFinsetDependentChoice),\n  Sigma.casesOn x fun s snd => Prod.casesOn snd fun t f => f ∈ s.pi t ↔ ∀ (i : ℕ) (h : i ∈ s), f i h ∈ t i",
@@ -141,7 +141,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapFiniteChoiceCoordinates.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBMultisetDependentChoice),\n  Sigma.casesOn x fun s snd => Prod.casesOn snd fun t f => f ∈ s.pi t ↔ ∀ (i : ℕ) (h : i ∈ s), f i h ∈ t i",

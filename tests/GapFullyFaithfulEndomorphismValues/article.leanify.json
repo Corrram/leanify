@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapFullyFaithfulEndomorphismValues.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFFuFaEnVQInputOf C),\n  have e := S.h.mulEquivEnd S.X;\n  e (S.a * S.b) = e S.a * e S.b",

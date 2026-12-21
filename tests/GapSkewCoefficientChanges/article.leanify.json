@@ -84,7 +84,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapSkewCoefficientChanges.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (R : Type) [inst : Ring R] (D : MarkedSkewCoefficient R), D.1.update D.2 0 = SkewPolynomial.erase D.2 D.1",
@@ -106,7 +106,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapSkewCoefficientChanges.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (R : Type) [inst : Ring R] (D : MarkedSkewCoefficient R) (a : R),\n  (D.1.update D.2 a, D.2).1.coeff (D.1.update D.2 a, D.2).2 = a",

@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapDifferenceFunctorArrowValues.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFDifFuArVaVQInputOf C),\n  (CategoryTheory.SingleObj.differenceFunctor S.f).map S.t = S.f S.Y * (S.f S.X)⁻¹",

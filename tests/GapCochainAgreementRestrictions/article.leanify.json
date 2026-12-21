@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapCochainAgreementRestrictions.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBCochainAgreementRestriction),\n  Sigma.casesOn x fun C snd =>\n    Sigma.casesOn snd fun c snd =>\n      Sigma.casesOn snd fun a snd =>\n        Sigma.casesOn snd fun K snd =>\n          Sigma.casesOn snd fun L snd =>\n            Sigma.casesOn snd fun n snd =>\n              Sigma.casesOn snd fun x snd =>\n                Sigma.casesOn snd fun y snd =>\n                  Sigma.casesOn snd fun i snd =>\n                    Sigma.casesOn snd fun j snd =>\n                      Prod.casesOn snd fun fst snd => PLift.casesOn fst fun w => PLift.casesOn snd fun h => x.EqUpTo y i",

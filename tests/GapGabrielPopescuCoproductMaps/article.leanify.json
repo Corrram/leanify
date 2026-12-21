@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapGabrielPopescuCoproductMaps.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFGaPoCoMaQInputOf C),\n  CategoryTheory.CategoryStruct.comp (CategoryTheory.Limits.Sigma.ι (fun x => S.X) S.x)\n      (CategoryTheory.IsGrothendieckAbelian.GabrielPopescuAux.d S.f) =\n    (ModuleCat.Hom.hom S.f) S.x",

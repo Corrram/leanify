@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapInjectiveComplexComparisons.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBInjectiveLocalizerComparison),\n  Sigma.casesOn x fun C snd =>\n    Sigma.casesOn snd fun c snd =>\n      Sigma.casesOn snd fun a snd =>\n        Sigma.casesOn snd fun X snd =>\n          Sigma.casesOn snd fun Y f =>\n            have e := (HomotopyCategory.Plus.localizerMorphism C).functor.mapIso f;\n            CategoryTheory.CategoryStruct.comp e.hom e.inv =\n              CategoryTheory.CategoryStruct.id ((HomotopyCategory.Plus.localizerMorphism C).functor.obj X)",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapInjectiveComplexComparisons.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBInjectiveFibrantComparison),\n  Sigma.casesOn x fun C snd =>\n    Sigma.casesOn snd fun c snd =>\n      Sigma.casesOn snd fun a snd =>\n        Prod.casesOn snd fun fst X =>\n          PLift.casesOn fst fun h =>\n            have e := (CochainComplex.Plus.fibrantObjectEquivalence C).unitIso.app X;\n            CategoryTheory.CategoryStruct.comp e.hom e.inv =\n              CategoryTheory.CategoryStruct.id\n                ((CategoryTheory.Functor.id (CochainComplex.Plus (CategoryTheory.InjectiveObject C))).obj X)",

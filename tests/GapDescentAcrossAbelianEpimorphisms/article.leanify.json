@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapDescentAcrossAbelianEpimorphisms.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFDsAbEpQInputOf C),\n  CategoryTheory.CategoryStruct.comp S.f (CategoryTheory.Abelian.epiDesc S.f S.g ⋯) = S.g",

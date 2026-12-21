@@ -97,7 +97,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1301.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (E : Type) [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E] (z : JBRayTransportOf E),\n  (Module.Ray.map z.e) (rayOfNeZero ℝ z.x ⋯) = rayOfNeZero ℝ (z.e z.x) ⋯",
@@ -119,7 +119,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1301.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (E : Type) [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E] (z : JBRayTransportOf E),\n  (Module.Ray.map z.e).symm = Module.Ray.map z.e.symm",
@@ -141,7 +141,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1301.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (E : Type) [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E] (z : JBRayTransportOf E),\n  ⟦(z.e • rayOfNeZero ℝ z.x ⋯).someRayVector⟧ = (Module.Ray.map z.e) (rayOfNeZero ℝ z.x ⋯)",

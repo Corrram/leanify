@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapPromotedFunctorArrows.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFPrFnArQInputOf C), S.F.toPseudofunctor'.map { as := S.f } = S.F.map S.f",

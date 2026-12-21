@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapCyclotomicCharacterValues.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBCyclotomicCharacterValue),\n  Sigma.casesOn x fun R snd =>\n    Sigma.casesOn snd fun r snd =>\n      Sigma.casesOn snd fun fst snd =>\n        PLift.casesOn fst fun h =>\n          Sigma.casesOn snd fun p snd =>\n            Sigma.casesOn snd fun fst snd =>\n              PLift.casesOn fst fun a =>\n                Prod.casesOn snd fun fst g =>\n                  PLift.casesOn fst fun _b => ↑((cyclotomicCharacter R p) g) = cyclotomicCharacter.toFun p g",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapCyclotomicCharacterValues.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBCyclotomicCharacterProduct),\n  Sigma.casesOn x fun R snd =>\n    Sigma.casesOn snd fun r snd =>\n      Sigma.casesOn snd fun fst snd =>\n        PLift.casesOn fst fun h =>\n          Sigma.casesOn snd fun p snd =>\n            Sigma.casesOn snd fun fst snd =>\n              PLift.casesOn fst fun a =>\n                Prod.casesOn snd fun fst snd =>\n                  PLift.casesOn fst fun _b =>\n                    Prod.casesOn snd fun f g =>\n                      (cyclotomicCharacter R p) (f * g) = (cyclotomicCharacter R p) f * (cyclotomicCharacter R p) g",

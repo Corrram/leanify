@@ -123,7 +123,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapWhiskeredLimitComparisons.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFSwFnLQLimitInputOf C),\n  (CategoryTheory.Limits.limIsoFlipCompWhiskerLim.hom.app S.G).app S.x =\n    (CategoryTheory.Limits.limitIsoFlipCompLim S.G).hom.app S.x",
@@ -145,7 +145,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapWhiskeredLimitComparisons.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFSwFnLQLimitInputOf C),\n  (CategoryTheory.Limits.limCompFlipIsoWhiskerLim.hom.app S.G.flip).app S.x =\n    (CategoryTheory.Limits.limitFlipIsoCompLim S.G.flip).hom.app S.x",
@@ -167,7 +167,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapWhiskeredLimitComparisons.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFSwFnLQColimitInputOf C),\n  (CategoryTheory.Limits.colimIsoFlipCompWhiskerColim.hom.app S.G).app S.x =\n    (CategoryTheory.Limits.colimitIsoFlipCompColim S.G).hom.app S.x",
@@ -189,7 +189,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapWhiskeredLimitComparisons.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFSwFnLQColimitInputOf C),\n  (CategoryTheory.Limits.colimCompFlipIsoWhiskerColim.hom.app S.G.flip).app S.x =\n    (CategoryTheory.Limits.colimitFlipIsoCompColim S.G.flip).hom.app S.x",

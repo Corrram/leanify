@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapCartesianComonoidComparisonValues.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFCaCoCoVQInputOf C),\n  (CategoryTheory.isoCartesianComon S.A).hom.hom = CategoryTheory.CategoryStruct.id S.A.X",

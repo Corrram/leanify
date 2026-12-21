@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapCostructuredPrecompositionLegs.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFCoPrLgQInputOf C),\n  (CategoryTheory.CostructuredArrow.mkPrecomp S.f S.g).left =\n    ((CategoryTheory.CostructuredArrow.mk S.f).homMk' S.g).left",

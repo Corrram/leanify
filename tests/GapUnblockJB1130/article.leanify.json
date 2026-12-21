@@ -97,7 +97,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1130.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (X : Type) [inst : TopologicalSpace X] (z : JBUrysohnStepOf X),\n  z.c.lim z.x = midpoint ℝ (z.c.left.lim z.x) (z.c.right.lim z.x)",
@@ -119,7 +119,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1130.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (X : Type) [inst : TopologicalSpace X] (z : JBUrysohnStepOf X), z.c.left.U ⊆ z.c.right.C",
@@ -141,7 +141,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1130.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (X : Type) [inst : TopologicalSpace X] (z : JBUrysohnStepOf X),\n  Urysohns.CU.approx (z.n + 1) z.c z.x =\n    midpoint ℝ (Urysohns.CU.approx z.n z.c.left z.x) (Urysohns.CU.approx z.n z.c.right z.x)",

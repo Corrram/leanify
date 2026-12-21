@@ -123,7 +123,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapAlgebraCompositeImages.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (R : Type) [inst : CommRing R] (D : AlgCatMarkedComposite R),\n  ⟨D.snd.snd.fst,\n      (AlgCat.Hom.hom (CategoryTheory.CategoryStruct.comp D.snd.snd.snd.1 D.snd.snd.snd.2.1)) D.snd.snd.snd.2.2⟩ =\n    ⟨D.snd.snd.fst, (AlgCat.Hom.hom D.snd.snd.snd.2.1) ((AlgCat.Hom.hom D.snd.snd.snd.1) D.snd.snd.snd.2.2)⟩",
@@ -145,7 +145,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapAlgebraCompositeImages.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (R : Type) [inst : CommRing R] (D : CommAlgCatMarkedComposite R),\n  ⟨D.snd.snd.fst,\n      (CommAlgCat.Hom.hom (CategoryTheory.CategoryStruct.comp D.snd.snd.snd.1 D.snd.snd.snd.2.1)) D.snd.snd.snd.2.2⟩ =\n    ⟨D.snd.snd.fst, (CommAlgCat.Hom.hom D.snd.snd.snd.2.1) ((CommAlgCat.Hom.hom D.snd.snd.snd.1) D.snd.snd.snd.2.2)⟩",
@@ -167,7 +167,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapAlgebraCompositeImages.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (R : Type) [inst : CommRing R] (D : CommBialgCatMarkedComposite R),\n  ⟨D.snd.snd.fst,\n      (CommBialgCat.Hom.hom (CategoryTheory.CategoryStruct.comp D.snd.snd.snd.1 D.snd.snd.snd.2.1)) D.snd.snd.snd.2.2⟩ =\n    ⟨D.snd.snd.fst, (CommBialgCat.Hom.hom D.snd.snd.snd.2.1) ((CommBialgCat.Hom.hom D.snd.snd.snd.1) D.snd.snd.snd.2.2)⟩",
@@ -189,7 +189,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapAlgebraCompositeImages.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (R : Type) [inst : CommRing R] (D : SemimoduleCatMarkedComposite R),\n  ⟨D.snd.snd.fst,\n      (SemimoduleCat.Hom.hom (CategoryTheory.CategoryStruct.comp D.snd.snd.snd.1 D.snd.snd.snd.2.1))\n        D.snd.snd.snd.2.2⟩ =\n    ⟨D.snd.snd.fst,\n      (SemimoduleCat.Hom.hom D.snd.snd.snd.2.1) ((SemimoduleCat.Hom.hom D.snd.snd.snd.1) D.snd.snd.snd.2.2)⟩",

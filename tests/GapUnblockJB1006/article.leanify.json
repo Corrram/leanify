@@ -148,7 +148,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1006.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (z : JBTensorWordsOf), z.w (TensorAlgebra.ιInv ((TensorAlgebra.ι ↑z.R) z.x)) = z.w z.x",
@@ -169,7 +169,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1006.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (z : JBTensorWordsOf),\n  TensorAlgebra.Rel (↑z.R) (↑z.V) (FreeAlgebra.ι (↑z.R) (z.x + z.y))\n    (FreeAlgebra.ι (↑z.R) z.x + FreeAlgebra.ι (↑z.R) z.y)",
@@ -191,7 +191,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1006.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (z : JBTensorWordsOf),\n  TensorAlgebra.Rel (↑z.R) (↑z.V) (FreeAlgebra.ι (↑z.R) (z.r • z.y))\n    ((algebraMap (↑z.R) (FreeAlgebra ↑z.R ↑z.V)) z.r * FreeAlgebra.ι (↑z.R) z.y)",
@@ -213,7 +213,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1006.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (z : JBTensorWordsOf), FreeAlgebra.toTensor (FreeAlgebra.ι (↑z.R) z.x) = (TensorAlgebra.ι ↑z.R) z.x",
@@ -235,7 +235,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1006.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (z : JBTensorWordsOf),\n  (TensorAlgebra.equivFreeAlgebra z.b) ((TensorAlgebra.ι ↑z.R) (z.b z.i)) = FreeAlgebra.ι (↑z.R) z.i",

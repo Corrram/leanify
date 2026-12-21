@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapGenericPolynomialEvaluations.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBGenericVariableAssignment),\n  Sigma.casesOn x fun R snd =>\n    Sigma.casesOn snd fun r snd =>\n      Sigma.casesOn snd fun I snd =>\n        Sigma.casesOn snd fun J snd =>\n          Sigma.casesOn snd fun t snd =>\n            Sigma.casesOn snd fun d snd =>\n              Sigma.casesOn snd fun m snd =>\n                Prod.casesOn snd fun f i =>\n                  (FreeCommRing.lift f) (FirstOrder.Ring.genericPolyMap m i) =\n                    (MvPolynomial.eval (f ∘ Sum.inr))\n                      (↑((FirstOrder.Ring.mvPolynomialSupportLEEquiv m).symm (f ∘ Sum.inl)) i)",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapGenericPolynomialEvaluations.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBAffineSpectrumPoint),\n  Sigma.casesOn x fun K snd =>\n    Sigma.casesOn snd fun k snd =>\n      Sigma.casesOn snd fun I x => (MvPolynomial.pointToPoint x).asIdeal = MvPolynomial.vanishingIdeal K {x}",

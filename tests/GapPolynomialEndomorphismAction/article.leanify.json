@@ -44,7 +44,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapPolynomialEndomorphismAction.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (D : PolynomialActionInput),\n  (have e := Module.AEval'.of D.f;\n    ⟨D, e.symm (Polynomial.X • e D.x)⟩) =\n    ⟨D, D.f D.x⟩",

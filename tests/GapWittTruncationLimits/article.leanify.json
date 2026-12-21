@@ -97,7 +97,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapWittTruncationLimits.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBWittLiftFunction),\n  Prod.casesOn x fun f snd => Prod.casesOn snd fun n z => (WittVector.truncate n) (WittVector.liftFun (↑f) z) = (↑f n) z",
@@ -119,7 +119,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapWittTruncationLimits.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBWittLiftMap), Prod.casesOn x fun f n => (WittVector.truncate n).comp (WittVector.lift ↑f ⋯) = ↑f n",
@@ -141,7 +141,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapWittTruncationLimits.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBWittLiftUniversal),\n  have f := x;\n  WittVector.liftEquiv.symm (WittVector.liftEquiv f) = f",

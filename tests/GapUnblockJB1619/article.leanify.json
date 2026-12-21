@@ -97,7 +97,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1619.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (z : JBBoundaryInclusionsOf),\n  CategoryTheory.CategoryStruct.comp (SSet.stdSimplex.faceSingletonComplIso z.i).inv (SSet.boundary.ι z.i) =\n    SSet.boundary.faceι z.i",
@@ -119,7 +119,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1619.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (z : JBBoundaryInclusionsOf), SSet.modelCategoryQuillen.I (SSet.boundary (z.n + 1)).ι",
@@ -141,7 +141,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1619.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (z : JBBoundaryInclusionsOf), SSet.modelCategoryQuillen.J (SSet.horn (z.n + 1) z.i).ι",

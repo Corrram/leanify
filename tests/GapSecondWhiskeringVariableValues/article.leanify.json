@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapSecondWhiskeringVariableValues.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFLeWhTriVrVQInputOf C),\n  (((((CategoryTheory.Functor.whiskeringLeft₃ObjMap S.H S.T S.E S.F S.α).app S.J).app S.P).app S.X).app S.Y).app S.Z =\n    ((S.P.obj (S.F.obj S.X)).map (S.α.app S.Y)).app (S.J.obj S.Z)",

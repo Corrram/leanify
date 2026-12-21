@@ -97,7 +97,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapEquipartiteCoordinates.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBMultipartiteIso),\n  Sigma.casesOn x fun V snd => Sigma.casesOn snd fun G snd => Prod.casesOn snd fun h x => ⋯.iso.symm (⋯.iso x) = x",
@@ -119,7 +119,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapEquipartiteCoordinates.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBEquipartiteIso0),\n  Sigma.casesOn x fun r snd =>\n    Sigma.casesOn snd fun t x =>\n      have E := SimpleGraph.completeEquipartiteGraph.completeMultipartiteGraph;\n      E.symm (E x) = x",
@@ -141,7 +141,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapEquipartiteCoordinates.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBEquipartiteIso1),\n  Sigma.casesOn x fun r snd =>\n    Sigma.casesOn snd fun t x =>\n      have E := SimpleGraph.completeEquipartiteGraph.turanGraph;\n      E.symm (E x) = x",

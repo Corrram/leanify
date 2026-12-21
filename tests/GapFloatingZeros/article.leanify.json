@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapFloatingZeros.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBSignedFloatZero),\n  Prod.casesOn x fun c s =>\n    have z := FP.Float.zero s;\n    z.isZero = true ∧ ∃ (h : z.isFinite = true), FP.toRat z h = 0",

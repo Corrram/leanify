@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapJoinIsomorphismRestrictions.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFJnIsRsQInputOf C),\n  (CategoryTheory.Join.mkNatIso S.l S.r ⋯).hom.app ((CategoryTheory.Join.inclLeft S.A S.B).obj S.X) = S.l.hom.app S.X",

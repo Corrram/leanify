@@ -58,7 +58,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapBrutalTruncationSquares.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] [inst_1 : CategoryTheory.Abelian C] (x : RetainedTermInput C),\n  ⟨(x.K.stupidTrunc x.e).X (x.e.f x.j),\n      ⟨x.L.X (x.e.f x.j),\n        CategoryTheory.CategoryStruct.comp ((HomologicalComplex.stupidTruncMap x.f x.e).f (x.e.f x.j))\n          (x.L.stupidTruncXIso x.e ⋯).hom⟩⟩ =\n    ⟨(x.K.stupidTrunc x.e).X (x.e.f x.j),\n      ⟨x.L.X (x.e.f x.j), CategoryTheory.CategoryStruct.comp (x.K.stupidTruncXIso x.e ⋯).hom (x.f.f (x.e.f x.j))⟩⟩",

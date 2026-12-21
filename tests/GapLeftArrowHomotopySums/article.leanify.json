@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapLeftArrowHomotopySums.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBLeftArrowTransitive),\n  Sigma.casesOn x fun C snd =>\n    Sigma.casesOn snd fun c snd =>\n      Sigma.casesOn snd fun a snd =>\n        Sigma.casesOn snd fun U snd =>\n          Sigma.casesOn snd fun V snd =>\n            Sigma.casesOn snd fun f snd =>\n              Sigma.casesOn snd fun g snd =>\n                Sigma.casesOn snd fun l snd => Prod.casesOn snd fun k m => (k.trans m).hom = k.hom + m.hom",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapLeftArrowHomotopySums.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBLeftArrowSum),\n  Sigma.casesOn x fun C snd =>\n    Sigma.casesOn snd fun c snd =>\n      Sigma.casesOn snd fun a snd =>\n        Sigma.casesOn snd fun U snd =>\n          Sigma.casesOn snd fun V snd =>\n            Sigma.casesOn snd fun f snd =>\n              Sigma.casesOn snd fun g snd =>\n                Sigma.casesOn snd fun l snd =>\n                  Sigma.casesOn snd fun r snd => Prod.casesOn snd fun k m => (k.add m).hom = k.hom + m.hom",

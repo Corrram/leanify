@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapStructuredPostcompositionLegs.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFStPoLgQInputOf C),\n  CategoryTheory.StructuredArrow.Hom.right (CategoryTheory.StructuredArrow.mkPostcomp S.f S.g) =\n    CategoryTheory.StructuredArrow.Hom.right ((CategoryTheory.StructuredArrow.mk S.f).homMk' S.g)",

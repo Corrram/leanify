@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapTypeFunctorUnderlyingIdentityValues.Proofs",
    "meaningful": "True",
    "lean": "∀ (C : Type) (S : JFTyFuUnIdVaQInputOf C), (TypeCat.Fun.id C).toFun S.x = S.x",
    "justification": "GapTypeFunctorUnderlyingIdentityValues.Proofs.proof0",

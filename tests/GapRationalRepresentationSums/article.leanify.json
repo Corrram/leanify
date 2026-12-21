@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapRationalRepresentationSums.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBRationalRepresentationSum),\n  Sigma.casesOn x fun R snd =>\n    Sigma.casesOn snd fun r snd =>\n      Sigma.casesOn snd fun S snd =>\n        Sigma.casesOn snd fun s snd =>\n          Sigma.casesOn snd fun a snd =>\n            Sigma.casesOn snd fun I snd =>\n              Sigma.casesOn snd fun f snd =>\n                Prod.casesOn snd fun fst snd =>\n                  PLift.casesOn fst fun h =>\n                    Prod.casesOn snd fun x y =>\n                      have f_1 := h.reprField;\n                      f_1 (x + y) = f_1 x + f_1 y",

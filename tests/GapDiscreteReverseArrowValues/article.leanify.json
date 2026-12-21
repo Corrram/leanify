@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapDiscreteReverseArrowValues.Proofs",
    "meaningful": "True",
    "lean": "∀ (S : JFDiReArVlQInputOf), CategoryTheory.Discrete.Hom.mk' ⋯ = { eq := ⋯ }",
    "justification": "GapDiscreteReverseArrowValues.Proofs.proof0",

@@ -97,7 +97,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB949.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (G : Type) [inst : TopologicalSpace G] [inst_1 : Group G] [IsTopologicalGroup G] (z : JBOpenDiagramOf G),\n  z.x ∈ OpenSubgroup.comap z.f ⋯ z.V ↔ z.f z.x ∈ z.V",
@@ -119,7 +119,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB949.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (G : Type) [inst : TopologicalSpace G] [inst_1 : Group G] [IsTopologicalGroup G] (z : JBOpenDiagramOf G),\n  OpenSubgroup.comap z.f ⋯ (OpenSubgroup.comap z.f ⋯ z.U) = OpenSubgroup.comap (z.f.comp z.f) ⋯ z.U",
@@ -141,7 +141,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB949.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (G : Type) [inst : TopologicalSpace G] [inst_1 : Group G] [IsTopologicalGroup G] (z : JBOpenDiagramOf G) (i : Fin 3),\n  OpenSubgroup.iInfOfFinite z.W ≤ z.W i",

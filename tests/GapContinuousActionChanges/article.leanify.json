@@ -97,7 +97,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapContinuousActionChanges.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (G : Type) [inst : TopologicalSpace G] [inst_1 : Monoid G] [ContinuousMul G] (S : JFCtAcChQInputOf G),\n  let A := (ContAction.res S.V S.p).obj S.X;\n  A.obj.ρ S.a = S.X.obj.ρ (S.p S.a)",
@@ -119,7 +119,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapContinuousActionChanges.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (G : Type) [inst : TopologicalSpace G] [inst_1 : Monoid G] [ContinuousMul G] (S : JFCtAcChQInputOf G),\n  let A := (ContAction.res S.V S.p).obj S.X;\n  ((CategoryTheory.Functor.mapContAction G S.L ⋯).obj A).obj.ρ S.a = S.L.map (S.X.obj.ρ (S.p S.a))",

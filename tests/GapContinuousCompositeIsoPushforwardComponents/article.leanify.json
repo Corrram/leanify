@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapContinuousCompositeIsoPushforwardComponents.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFContCoIsoPuVQInputOf C),\n  CategoryTheory.Functor.sheafPushforwardContinuousComp' S.i S.A S.J S.K S.L =\n    S.F.sheafPushforwardContinuousComp S.G S.A S.J S.K S.L ≪≫\n      CategoryTheory.Functor.sheafPushforwardContinuousIso S.i S.A S.J S.L",

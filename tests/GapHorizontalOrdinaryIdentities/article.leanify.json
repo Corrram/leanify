@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapHorizontalOrdinaryIdentities.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFHzOrIdQInputOf C),\n  CategoryTheory.CatEnrichedOrdinary.hComp (CategoryTheory.CategoryStruct.id S.f)\n      (CategoryTheory.CategoryStruct.id S.g) =\n    CategoryTheory.CategoryStruct.id (CategoryTheory.CategoryStruct.comp S.f S.g)",

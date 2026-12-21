@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapSheafPullbackRestrictionValues.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFShPuReVaQInputOf C),\n  (S.F.toPushforwardOverPullback S.f).hom.app (Opposite.op S.U) =\n    S.F.obj.map (CategoryTheory.Limits.pullback.fst S.U.hom S.f).op",

@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapFiberProductDiagonals.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBDiagonalChartRange),\n  Sigma.casesOn x fun X snd =>\n    Sigma.casesOn snd fun Y snd =>\n      Sigma.casesOn snd fun f snd =>\n        Sigma.casesOn snd fun U snd =>\n          Sigma.casesOn snd fun V snd =>\n            Sigma.casesOn snd fun i j =>\n              let D := AlgebraicGeometry.Scheme.Pullback.diagonalCover f U V;\n              AlgebraicGeometry.Scheme.Hom.opensRange (D.f ⟨i, (j, j)⟩) ≤\n                AlgebraicGeometry.Scheme.Pullback.diagonalCoverDiagonalRange f U V",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapFiberProductDiagonals.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBDiagonalChartIso),\n  Sigma.casesOn x fun X snd =>\n    Sigma.casesOn snd fun Y snd =>\n      Sigma.casesOn snd fun f snd =>\n        Sigma.casesOn snd fun U snd =>\n          Sigma.casesOn snd fun V snd =>\n            Sigma.casesOn snd fun i j =>\n              have e := AlgebraicGeometry.Scheme.Pullback.diagonalRestrictIsoDiagonal f U V i j;\n              CategoryTheory.CategoryStruct.comp e.hom e.inv =\n                CategoryTheory.CategoryStruct.id\n                  (CategoryTheory.Arrow.mk\n                    (CategoryTheory.Limits.pullback.diagonal f ∣_\n                      AlgebraicGeometry.Scheme.Hom.opensRange\n                        ((AlgebraicGeometry.Scheme.Pullback.diagonalCover f U V).f ⟨i, (j, j)⟩)))",

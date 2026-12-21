@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapExtendedFunctorComponentIdentity.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFExFnCpIdQInputOf C),\n  ((CategoryTheory.Idempotents.functorExtension C S.D).map (CategoryTheory.CategoryStruct.id S.F)).app S.X =\n    CategoryTheory.CategoryStruct.id (((CategoryTheory.Idempotents.functorExtension C S.D).obj S.F).obj S.X)",

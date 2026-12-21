@@ -175,7 +175,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB805.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (E : Type) [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E] (z : JBPartialExtensionOf E),\n  ↑(LinearPMap.fst z.f.domain z.S) ⟨(↑z.u, ↑z.v), ⋯⟩ = ↑z.u",
@@ -197,7 +197,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB805.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (E : Type) [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E] (z : JBPartialExtensionOf E),\n  ↑(LinearPMap.snd z.f.domain z.S) ⟨(↑z.u, ↑z.v), ⋯⟩ = ↑z.v",
@@ -219,7 +219,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB805.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (E : Type) [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E] (z : JBPartialExtensionOf E),\n  ↑(z.f.coprod (z.T.toPMap z.S)) ⟨(↑z.u, ↑z.v), ⋯⟩ = ↑z.f z.u + z.T ↑z.v",
@@ -241,7 +241,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB805.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (E : Type) [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E] (z : JBPartialExtensionOf E),\n  ↑(z.T.compPMap z.f) z.u = z.T (↑z.f z.u)",
@@ -263,7 +263,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB805.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (E : Type) [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E] (z : JBPartialExtensionOf E),\n  ↑((z.T.toPMap ⊤).comp z.f ⋯) z.u = z.T (↑z.f z.u)",
@@ -285,7 +285,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB805.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (E : Type) [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E] (z : JBPartialExtensionOf E),\n  ↑(↑(z.f.codRestrict z.f.toFun.range ⋯) z.u) = ↑z.f z.u",

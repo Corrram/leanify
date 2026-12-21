@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1392.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (z : JBNormalNormExtensionOf),\n  (let x := z.nf;\n    have x_1 := ⋯;\n    let x_2 := z.lf;\n    let x_3 := z.alg;\n    have x_4 := ⋯;\n    have x_5 := ⋯;\n    have x_6 := ⋯;\n    (IsUltrametricDist.invariantExtension z.K z.L) z.x) =\n    let x := z.nf;\n    have x_1 := ⋯;\n    let x_2 := z.lf;\n    let x_3 := z.alg;\n    have x_4 := ⋯;\n    have x_5 := ⋯;\n    have x_6 := ⋯;\n    (spectralAlgNorm_of_finiteDimensional_normal z.K z.L) z.x",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1392.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (z : JBNormalNormExtensionOf),\n  let x := z.nf;\n  have x_1 := ⋯;\n  have x_2 := z.lf;\n  have x_3 := z.alg;\n  have x_4 := ⋯;\n  have x_5 := ⋯;\n  have x_6 := ⋯;\n  (IsUltrametricDist.algNormOfAlgEquiv z.σ) ((algebraMap z.K z.L) z.k) = ‖z.k‖",

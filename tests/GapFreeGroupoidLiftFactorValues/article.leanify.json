@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapFreeGroupoidLiftFactorValues.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFFrGrLfFaVQInputOf C),\n  have U := CategoryTheory.FreeGroupoid.strictUniversalPropertyFixedTarget;\n  (CategoryTheory.FreeGroupoid.of C).comp (U.lift S.F ⋯) = S.F",

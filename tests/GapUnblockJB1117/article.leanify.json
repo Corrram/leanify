@@ -97,7 +97,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1117.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (R : Type) [inst : CommRing R] (z : JBAbsTransitionOf R),\n  (WithAbs.congr z.v z.w z.g).symm = WithAbs.congr z.w z.v z.g.symm",
@@ -119,7 +119,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1117.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (R : Type) [inst : CommRing R] (z : JBAbsTransitionOf R),\n  (WithAbs.linearEquiv R z.v) (WithAbs.toAbs z.v z.x) = (WithAbs.equiv z.v) (WithAbs.toAbs z.v z.x)",
@@ -141,7 +141,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1117.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (R : Type) [inst : CommRing R] (z : JBAbsTransitionOf R),\n  (WithAbs.algEquiv R z.w) (WithAbs.toAbs z.w z.x) = (WithAbs.linearEquiv R z.w) (WithAbs.toAbs z.w z.x)",

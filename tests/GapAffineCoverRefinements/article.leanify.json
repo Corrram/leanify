@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapAffineCoverRefinements.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBAffineChartRefinement),\n  Sigma.casesOn x fun X snd =>\n    Sigma.casesOn snd fun U i =>\n      CategoryTheory.CategoryStruct.comp (U.fromAffineRefinement.h₀ i) (U.f (U.fromAffineRefinement.s₀ i)) =\n        U.affineRefinement.f i",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapAffineCoverRefinements.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBAffineChartPullback),\n  Sigma.casesOn x fun X snd =>\n    Sigma.casesOn snd fun Y snd =>\n      Sigma.casesOn snd fun U snd =>\n        Prod.casesOn snd fun f i =>\n          have e := AlgebraicGeometry.Scheme.OpenCover.pullbackCoverAffineRefinementObjIso f U i;\n          CategoryTheory.CategoryStruct.comp e.inv\n              ((CategoryTheory.Precoverage.ZeroHypercover.pullback₁ f U.affineRefinement.openCover).f i) =\n            CategoryTheory.CategoryStruct.comp\n              ((CategoryTheory.Precoverage.ZeroHypercover.pullback₁\n                    (AlgebraicGeometry.Scheme.Cover.pullbackHom U f i.fst) (U.X i.fst).affineCover).f\n                i.snd)\n              ((CategoryTheory.Precoverage.ZeroHypercover.pullback₁ f U).f i.fst)",

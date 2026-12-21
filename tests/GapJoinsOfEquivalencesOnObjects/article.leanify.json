@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapJoinsOfEquivalencesOnObjects.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFJnEqObQInputOf C),\n  (CategoryTheory.Join.mapPairEquiv S.i S.j).functor.obj (CategoryTheory.Join.left S.X) =\n    CategoryTheory.Join.left (S.i.functor.obj S.X)",

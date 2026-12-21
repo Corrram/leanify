@@ -136,7 +136,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapLiftingModuleFractions.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (R : Type) [inst : CommRing R] (M : Type) [inst_1 : AddCommGroup M] [inst_2 : Module R M]\n  (x : ModuleLiftFraction R M),\n  (let S := x.fst;\n    have h := ⋯;\n    have g := x.snd.2.snd.1;\n    have m := x.snd.2.snd.2.1;\n    have z := x.snd.2.snd.2.2;\n    LocalizedModule.lift' S g h (LocalizedModule.mk m z)) =\n    let S := x.fst;\n    have h := ⋯;\n    have g := x.snd.2.snd.1;\n    have m := x.snd.2.snd.2.1;\n    have z := x.snd.2.snd.2.2;\n    (LocalizedModule.lift S g h) (LocalizedModule.mk m z)",
@@ -158,7 +158,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapLiftingModuleFractions.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (R : Type) [inst : CommRing R] (M : Type) [inst_1 : AddCommGroup M] [inst_2 : Module R M]\n  (x : ModuleLiftFraction R M),\n  (have h := ⋯;\n    have g := x.snd.2.snd.1;\n    have m := x.snd.2.snd.2.1;\n    have z := x.snd.2.snd.2.2;\n    ↑⋯.unit⁻¹ (g m)) =\n    let S := x.fst;\n    have h := ⋯;\n    have g := x.snd.2.snd.1;\n    have m := x.snd.2.snd.2.1;\n    have z := x.snd.2.snd.2.2;\n    (LocalizedModule.lift S g h) (LocalizedModule.mk m z)",
@@ -180,7 +180,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapLiftingModuleFractions.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (R : Type) [inst : CommRing R] (M : Type) [inst_1 : AddCommGroup M] [inst_2 : Module R M]\n  (x : ModuleLiftFraction R M),\n  (let S := x.fst;\n    have h := ⋯;\n    have g := x.snd.2.snd.1;\n    have m := x.snd.2.snd.2.1;\n    have z := x.snd.2.snd.2.2;\n    (LocalizedModule.lift S g h) ((LocalizedModule.divBy z) (LocalizedModule.mk m 1))) =\n    let S := x.fst;\n    have h := ⋯;\n    have g := x.snd.2.snd.1;\n    have m := x.snd.2.snd.2.1;\n    have z := x.snd.2.snd.2.2;\n    (LocalizedModule.lift S g h) (LocalizedModule.mk m z)",

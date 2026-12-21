@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapGrothendieckColimitRecovery.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFGrClRcQInputOf C),\n  have e := CategoryTheory.Limits.colimitFiberwiseColimitIso S.G;\n  CategoryTheory.CategoryStruct.comp e.hom e.inv =\n    CategoryTheory.CategoryStruct.id (CategoryTheory.Limits.colimit (CategoryTheory.Limits.fiberwiseColimit S.G))",

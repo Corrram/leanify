@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1669.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (z : JBChainAdjunctionsOf),\n  CategoryTheory.CategoryStruct.comp\n      ((JBChainAdjunctionFunctorL (AlgebraicTopology.singularChainComplexFunctorAdjunction AddCommGrpCat z.n)).map\n        ((AlgebraicTopology.singularChainComplexFunctorAdjunction AddCommGrpCat z.n).unit.app z.R))\n      ((AlgebraicTopology.singularChainComplexFunctorAdjunction AddCommGrpCat z.n).counit.app\n        ((JBChainAdjunctionFunctorL (AlgebraicTopology.singularChainComplexFunctorAdjunction AddCommGrpCat z.n)).obj\n          z.R)) =\n    CategoryTheory.CategoryStruct.id\n      ((JBChainAdjunctionFunctorL (AlgebraicTopology.singularChainComplexFunctorAdjunction AddCommGrpCat z.n)).obj\n        ((CategoryTheory.Functor.id AddCommGrpCat).obj z.R))",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1669.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (z : JBChainAdjunctionsOf),\n  CategoryTheory.CategoryStruct.comp\n      ((AlgebraicTopology.singularChainComplexFunctorAdjunction AddCommGrpCat z.n).unit.app\n        ((JBChainAdjunctionFunctorR (AlgebraicTopology.singularChainComplexFunctorAdjunction AddCommGrpCat z.n)).obj\n          ((JBChainAdjunctionFunctorL (AlgebraicTopology.singularChainComplexFunctorAdjunction AddCommGrpCat z.n)).obj\n            z.R)))\n      ((JBChainAdjunctionFunctorR (AlgebraicTopology.singularChainComplexFunctorAdjunction AddCommGrpCat z.n)).map\n        ((AlgebraicTopology.singularChainComplexFunctorAdjunction AddCommGrpCat z.n).counit.app\n          ((JBChainAdjunctionFunctorL (AlgebraicTopology.singularChainComplexFunctorAdjunction AddCommGrpCat z.n)).obj\n            z.R))) =\n    CategoryTheory.CategoryStruct.id\n      ((CategoryTheory.Functor.id AddCommGrpCat).obj\n        ((JBChainAdjunctionFunctorR (AlgebraicTopology.singularChainComplexFunctorAdjunction AddCommGrpCat z.n)).obj\n          ((JBChainAdjunctionFunctorL (AlgebraicTopology.singularChainComplexFunctorAdjunction AddCommGrpCat z.n)).obj\n            z.R)))",

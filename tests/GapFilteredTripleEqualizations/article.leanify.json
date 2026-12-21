@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapFilteredTripleEqualizations.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFFiltTriEqQInputOf C),\n  have k := CategoryTheory.IsFiltered.coeq₃Hom S.f S.g S.h;\n  CategoryTheory.CategoryStruct.comp S.f k = CategoryTheory.CategoryStruct.comp S.g k ∧\n    CategoryTheory.CategoryStruct.comp S.g k = CategoryTheory.CategoryStruct.comp S.h k",

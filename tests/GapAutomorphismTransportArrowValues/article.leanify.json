@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapAutomorphismTransportArrowValues.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFAuTrArVaQInputOf C),\n  ((CategoryTheory.Aut.autMulEquivOfIso S.e) S.f).hom =\n    CategoryTheory.CategoryStruct.comp S.e.inv (CategoryTheory.CategoryStruct.comp S.f.hom S.e.hom)",

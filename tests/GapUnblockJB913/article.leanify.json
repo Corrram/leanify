@@ -149,7 +149,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB913.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (z : JBValuationCarrierOf),\n  let x := z.k;\n  have x_1 := ⋯;\n  let x_2 := z.g;\n  (WithVal.map z.v z.w z.e.toRingHom) (WithVal.toVal z.v z.x) = (WithVal.congr z.v z.w z.e) (WithVal.toVal z.v z.x)",
@@ -171,7 +171,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB913.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (z : JBValuationCarrierOf),\n  have x := z.k;\n  have x := ⋯;\n  let x := z.g;\n  ⋯.orderRingIso (WithVal.toVal z.v z.x) = WithVal.toVal z.w z.x",
@@ -193,7 +193,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB913.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (z : JBValuationCarrierOf),\n  have x := z.k;\n  have x := ⋯;\n  let x := z.g;\n  ⋯.uniformEquiv (WithVal.toVal z.v z.x) = ⋯.orderRingIso (WithVal.toVal z.v z.x)",
@@ -215,7 +215,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB913.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (z : JBValuationCarrierOf),\n  have x := z.k;\n  have x := ⋯;\n  let x := z.g;\n  let x_1 := Valued.mk' z.w;\n  (WithVal.uniformEquiv ⋯ ⋯) (WithVal.toVal z.v z.x) = z.x",
@@ -237,7 +237,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB913.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (z : JBValuationCarrierOf),\n  let x := z.k;\n  have x_1 := ⋯;\n  let x_2 := z.g;\n  (Rat.ringOfIntegersWithValEquiv (Valuation.comap (algebraMap ℚ z.K) z.v)) 1 = 1",

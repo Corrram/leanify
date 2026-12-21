@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapOrderedModuleClassCuts.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (D : OrderedModuleUpperInput),\n  ⟨D, ↑(FiniteArchimedeanClass.submodule D.K D.U)⟩ = ⟨D, ↑(FiniteArchimedeanClass.addSubgroup D.U)⟩",

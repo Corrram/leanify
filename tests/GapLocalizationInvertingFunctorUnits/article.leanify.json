@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapLocalizationInvertingFunctorUnits.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFLoInFuUnVlQInputOf C),\n  have i := (CategoryTheory.Localization.functorEquivalence S.L S.W S.E).unitIso;\n  CategoryTheory.CategoryStruct.comp i.hom i.inv =\n    CategoryTheory.CategoryStruct.id (CategoryTheory.Functor.id (CategoryTheory.Functor S.D S.E))",

@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapGeneratorSubobjectIterations.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBGeneratorMonoDiagram),\n  Sigma.casesOn x fun C snd =>\n    Sigma.casesOn snd fun c snd =>\n      Sigma.casesOn snd fun a snd =>\n        Sigma.casesOn snd fun fst snd =>\n          PLift.casesOn fst fun y =>\n            Sigma.casesOn snd fun G snd =>\n              Sigma.casesOn snd fun X snd =>\n                Sigma.casesOn snd fun J snd =>\n                  Sigma.casesOn snd fun o snd =>\n                    Sigma.casesOn snd fun b snd =>\n                      Sigma.casesOn snd fun s snd =>\n                        Sigma.casesOn snd fun fst snd =>\n                          PLift.casesOn fst fun w =>\n                            Prod.casesOn snd fun fst snd =>\n                              PLift.casesOn fst fun h =>\n                                Prod.casesOn snd fun A j =>\n                                  (CategoryTheory.IsGrothendieckAbelian.generatingMonomorphisms.functorToMonoOver h A\n                                          J).map\n                                      (CategoryTheory.CategoryStruct.id j) =\n                                    CategoryTheory.CategoryStruct.id\n                                      ((CategoryTheory.IsGrothendieckAbelian.generatingMonomorphisms.functorToMonoOver h\n                                            A J).obj\n                                        j)",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapGeneratorSubobjectIterations.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBGeneratorBottomPresentation),\n  Sigma.casesOn x fun C snd =>\n    Sigma.casesOn snd fun c snd =>\n      Sigma.casesOn snd fun a snd =>\n        Sigma.casesOn snd fun fst snd =>\n          PLift.casesOn fst fun y =>\n            Sigma.casesOn snd fun G snd =>\n              Sigma.casesOn snd fun X snd =>\n                Sigma.casesOn snd fun J snd =>\n                  Sigma.casesOn snd fun o snd =>\n                    Sigma.casesOn snd fun b snd =>\n                      Sigma.casesOn snd fun s snd =>\n                        Sigma.casesOn snd fun fst snd =>\n                          PLift.casesOn fst fun w =>\n                            Prod.casesOn snd fun fst snd =>\n                              PLift.casesOn fst fun h =>\n                                Prod.casesOn snd fun A j =>\n                                  have e :=\n                                    (CategoryTheory.IsGrothendieckAbelian.generatingMonomorphisms.transfiniteCompositionOfShapeMapFromBot\n                                        h A j).isoBot;\n                                  CategoryTheory.CategoryStruct.comp e.hom e.inv =\n                                    CategoryTheory.CategoryStruct.id\n                                      ((CategoryTheory.IsGrothendieckAbelian.generatingMonomorphisms.transfiniteCompositionOfShapeMapFromBot\n                                              h A j).F.obj\n                                        ⊥)",

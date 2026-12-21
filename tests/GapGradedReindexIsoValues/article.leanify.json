@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapGradedReindexIsoValues.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFGraReIsoVQInputOf C),\n  (CategoryTheory.GradedObject.mapIso S.e S.p).hom = (CategoryTheory.GradedObject.map C S.p).map S.e.hom",

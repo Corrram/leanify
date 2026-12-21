@@ -97,7 +97,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapPresentationDescent.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (R : Type) [inst : CommRing R] (s : SolvedModulePresentation R),\n  ⟨⟨s.fst, ⋯.desc s.snd⟩.fst, ⟨s.fst, ⋯.desc s.snd⟩.fst.s.postcomp ⟨s.fst, ⋯.desc s.snd⟩.snd⟩ = s",
@@ -119,7 +119,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapPresentationDescent.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (R : Type) [inst : CommRing R] (s : SolvedModulePresentation R),\n  ⟨s.fst, s.snd.fromQuotient ∘ₗ ↑⋯.linearEquiv.symm⟩ = ⟨s.fst, ⋯.desc s.snd⟩",
@@ -141,7 +141,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapPresentationDescent.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (R : Type) [inst : CommRing R] (f : PresentedModuleMap R),\n  ⟨f.fst, ⋯.linearMapEquiv f.snd⟩ = ⟨f.fst, f.fst.s.postcomp f.snd⟩",

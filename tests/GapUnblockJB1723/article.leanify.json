@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1723.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (z : JBThickeningArrowsOf), (z.X.compFunctor z.Y z.Z).obj (z.f, z.g) = CategoryTheory.CategoryStruct.comp z.f z.g",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1723.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (z : JBThickeningArrowsOf),\n  CategoryTheory.SimplicialThickening.functor (z.u.comp z.u) =\n    CategoryTheory.EnrichedFunctor.comp SSet (CategoryTheory.SimplicialThickening.functor z.u)\n      (CategoryTheory.SimplicialThickening.functor z.u)",

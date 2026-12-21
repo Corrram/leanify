@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapAdjunctionBicategoryUnitors.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallBicategory C] (S : JFAdjBiUnQInputOf C),\n  (CategoryTheory.Bicategory.Adj.Bicategory.leftUnitor S.f).hom.τl = (CategoryTheory.Bicategory.leftUnitor S.f.l).hom ∧\n    (CategoryTheory.Bicategory.Adj.Bicategory.rightUnitor S.f).hom.τl =\n      (CategoryTheory.Bicategory.rightUnitor S.f.l).hom",

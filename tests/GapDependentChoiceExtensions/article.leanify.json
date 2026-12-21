@@ -97,7 +97,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapDependentChoiceExtensions.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBListProductChoice),\n  Sigma.casesOn x fun a snd => Sigma.casesOn snd fun l f => List.Pi.cons a l (List.Pi.head f) (List.Pi.tail f) = f",
@@ -119,7 +119,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapDependentChoiceExtensions.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBMultisetProductChoice),\n  Sigma.casesOn x fun a snd => Sigma.casesOn snd fun l f => (Multiset.Pi.cons l a (f a ⋯) fun i hi => f i ⋯) = f",
@@ -141,7 +141,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapDependentChoiceExtensions.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBFinsetProductChoice),\n  Sigma.casesOn x fun a snd => Sigma.casesOn snd fun s snd => Prod.casesOn snd fun b f => Finset.Pi.cons s a b f a ⋯ = b",

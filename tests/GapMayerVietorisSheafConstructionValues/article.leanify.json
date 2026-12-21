@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapMayerVietorisSheafConstructionValues.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFMaViShCnVQInputOf C),\n  (CategoryTheory.GrothendieckTopology.MayerVietorisSquare.mk' S.q ⋯).toSquare = S.q",

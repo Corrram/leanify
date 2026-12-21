@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapPresieveStackConditions.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFPvStCdQInputOf C),\n  CategoryTheory.Pseudofunctor.IsStackFor S.1 S.2.snd → CategoryTheory.Pseudofunctor.IsPrestackFor S.1 S.2.snd",

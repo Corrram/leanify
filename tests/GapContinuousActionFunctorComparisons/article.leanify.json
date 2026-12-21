@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapContinuousActionFunctorComparisons.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFCtAcFnVQInputOf C),\n  ((CategoryTheory.Functor.mapContActionCongr S.G S.e ⋯ ⋯).hom.app S.X).hom.hom = S.e.hom.app S.X.obj.V",

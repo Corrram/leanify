@@ -97,7 +97,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapHahnSupportBounds.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBHahnAddBounds),\n  Sigma.casesOn x fun κ snd =>\n    Prod.casesOn snd fun fst f =>\n      PLift.casesOn fst fun h =>\n        f ∈ HahnSeries.cardSuppLTAddSubmonoid ℤ ℚ κ ↔ f ∈ HahnSeries.cardSuppLTAddSubgroup ℤ ℚ κ",
@@ -119,7 +119,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapHahnSupportBounds.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBHahnRingBounds),\n  Sigma.casesOn x fun κ snd =>\n    Prod.casesOn snd fun fst f => PLift.casesOn fst fun h => f ∈ HahnSeries.cardSuppLTSubring ℤ ℚ κ ↔ f.cardSupp < κ",
@@ -141,7 +141,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapHahnSupportBounds.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBHahnFieldBounds),\n  Sigma.casesOn x fun κ snd =>\n    Prod.casesOn snd fun fst f => PLift.casesOn fst fun h => f ∈ HahnSeries.cardSuppLTSubfield ℤ ℚ κ ↔ f.cardSupp < κ",

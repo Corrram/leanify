@@ -44,7 +44,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapFiniteActionQuotientEndomorphisms.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (S : JFFiAcQuEQInputOf), (Action.FintypeCat.quotientToEndHom S.H S.N) ⟦S.x⟧ = (Action.FintypeCat.toEndHom S.N) ↑S.x",

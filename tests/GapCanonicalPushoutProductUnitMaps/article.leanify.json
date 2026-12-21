@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapCanonicalPushoutProductUnitMaps.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFCanPoProdUnQInputOf C),\n  CategoryTheory.Arrow.Hom.right\n      (CategoryTheory.MonoidalCategory.Arrow.PushoutProduct.isInitialIsTerminalIso S.X S.i S.t).hom =\n    CategoryTheory.Arrow.Hom.right\n      (CategoryTheory.MonoidalCategory.Arrow.PushoutProduct.isInitialIsTerminalIso' S.X S.i S.t).hom",

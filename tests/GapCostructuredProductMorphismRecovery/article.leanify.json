@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapCostructuredProductMorphismRecovery.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFCosPrRecQInputOf C),\n  let e := CategoryTheory.CostructuredArrow.prodEquivalence S.F S.G S.X S.Y;\n  e.functor.map (e.inverse.map (S.u, S.v)) = (S.u, S.v)",

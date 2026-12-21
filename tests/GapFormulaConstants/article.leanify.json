@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapFormulaConstants.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBNamedFormula),\n  Sigma.casesOn x fun L φ =>\n    FirstOrder.Language.Formula.equivSentence.symm (FirstOrder.Language.Formula.equivSentence φ) = φ",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapFormulaConstants.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBLeftVariables),\n  Sigma.casesOn x fun L snd =>\n    Sigma.casesOn snd fun n snd =>\n      Prod.casesOn snd fun f t =>\n        (FirstOrder.Language.func f t).varFinsetLeft = Finset.univ.biUnion fun i => (t i).varFinsetLeft",

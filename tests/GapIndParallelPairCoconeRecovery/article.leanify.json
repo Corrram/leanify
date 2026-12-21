@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapIndParallelPairCoconeRecovery.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFInPaCcRQInputOf C),\n  let T := CategoryTheory.NonemptyParallelPairPresentationAux.presentation S.f S.g S.P S.Q;\n  T.ι₁ = CategoryTheory.NonemptyParallelPairPresentationAux.ι₁ S.f S.g S.P S.Q ∧\n    T.isColimit₂ = CategoryTheory.NonemptyParallelPairPresentationAux.isColimit₂ S.f S.g S.P S.Q",

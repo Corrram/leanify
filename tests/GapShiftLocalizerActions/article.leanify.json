@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapShiftLocalizerActions.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFShLocAcQInputOf C),\n  (S.W.shiftLocalizerMorphism S.a).functor.obj S.X = (CategoryTheory.shiftFunctor C S.a).obj S.X",

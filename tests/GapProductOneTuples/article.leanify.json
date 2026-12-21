@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapProductOneTuples.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (G : Type) [inst : Group G] (D : ProductOneTuple G), ProductOneCompletion (ProductOneTail D) = D",

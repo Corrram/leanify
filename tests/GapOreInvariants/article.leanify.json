@@ -123,7 +123,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapOreInvariants.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (M : Type) [inst : Monoid M] (D : MulUnaryOreInvariant M),\n  (let _inst := D.snd.fst;\n    have _ore := D.snd.snd.snd.fst;\n    let y := D.snd.snd.snd.snd;\n    let f := ↑y.1;\n    OreLocalization.liftExpand f ⋯ (y.2.1 /ₒ y.2.2)) =\n    have _inst := D.snd.fst;\n    have _ore := D.snd.snd.snd.fst;\n    have y := D.snd.snd.snd.snd;\n    have f := ↑y.1;\n    f y.2.1 y.2.2",
@@ -145,7 +145,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapOreInvariants.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (M : Type) [inst : Monoid M] (D : MulBinaryOreInvariant M),\n  (let _inst := D.snd.fst;\n    have _ore := D.snd.snd.snd.fst;\n    let y := D.snd.snd.snd.snd;\n    let f := ↑y.1;\n    OreLocalization.lift₂Expand f ⋯ (y.2.1 /ₒ y.2.2.1) (y.2.2.2.1 /ₒ y.2.2.2.2)) =\n    have _inst := D.snd.fst;\n    have _ore := D.snd.snd.snd.fst;\n    have y := D.snd.snd.snd.snd;\n    have f := ↑y.1;\n    f y.2.1 y.2.2.1 y.2.2.2.1 y.2.2.2.2",
@@ -167,7 +167,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapOreInvariants.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (M : Type) [inst : AddMonoid M] (D : AddUnaryOreInvariant M),\n  (let _inst := D.snd.fst;\n    have _ore := D.snd.snd.snd.fst;\n    let y := D.snd.snd.snd.snd;\n    let f := ↑y.1;\n    AddOreLocalization.liftExpand f ⋯ (y.2.1 -ₒ y.2.2)) =\n    have _inst := D.snd.fst;\n    have _ore := D.snd.snd.snd.fst;\n    have y := D.snd.snd.snd.snd;\n    have f := ↑y.1;\n    f y.2.1 y.2.2",
@@ -189,7 +189,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapOreInvariants.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (M : Type) [inst : AddMonoid M] (D : AddBinaryOreInvariant M),\n  (let _inst := D.snd.fst;\n    have _ore := D.snd.snd.snd.fst;\n    let y := D.snd.snd.snd.snd;\n    let f := ↑y.1;\n    AddOreLocalization.lift₂Expand f ⋯ (y.2.1 -ₒ y.2.2.1) (y.2.2.2.1 -ₒ y.2.2.2.2)) =\n    have _inst := D.snd.fst;\n    have _ore := D.snd.snd.snd.fst;\n    have y := D.snd.snd.snd.snd;\n    have f := ↑y.1;\n    f y.2.1 y.2.2.1 y.2.2.2.1 y.2.2.2.2",

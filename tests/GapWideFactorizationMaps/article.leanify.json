@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapWideFactorizationMaps.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (A : JFWdFacMpQLiftInputOf C),\n  CategoryTheory.CategoryStruct.comp (CategoryTheory.Limits.wideEqualizer.lift A.k ⋯)\n      (CategoryTheory.Limits.wideEqualizer.ι A.f) =\n    A.k",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapWideFactorizationMaps.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (A : JFWdFacMpQDescInputOf C),\n  CategoryTheory.CategoryStruct.comp (CategoryTheory.Limits.wideCoequalizer.π A.f)\n      (CategoryTheory.Limits.wideCoequalizer.desc A.k ⋯) =\n    A.k",

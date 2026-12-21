@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapSheafificationPreservingComparisonValues.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFShPrCpVaQInputOf C),\n  (CategoryTheory.sheafComposeNatIso S.J S.F S.a S.b).hom = CategoryTheory.sheafComposeNatTrans S.J S.F S.a S.b",

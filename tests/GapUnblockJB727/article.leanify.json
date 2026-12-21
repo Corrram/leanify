@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB727.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (X : Type) [inst : MeasurableSpace X] (z : JBPredictableTestOf X),\n  MeasureTheory.IsStronglyPredictable z.F z.f ↔\n    MeasureTheory.StronglyMeasurable (z.f 0) ∧ ∀ (n : ℕ), MeasureTheory.StronglyMeasurable (z.f (n + 1))",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB727.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (X : Type) [inst : MeasurableSpace X] (z : JBFilteredLimitOf X),\n  MeasureTheory.StronglyMeasurable (MeasureTheory.Filtration.limitProcess z.f z.F z.μ)",

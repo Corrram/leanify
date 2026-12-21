@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapCommaMapEquivalenceUnitComponents.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFCmMapEqUnitCpQInputOf C),\n  CategoryTheory.StructuredArrow.Hom.right\n      ((CategoryTheory.StructuredArrow.commaMapEquivalenceUnitIso S.p S.q S.X).hom.app S.Y) =\n    CategoryTheory.CategoryStruct.id\n      ((CategoryTheory.Functor.id (CategoryTheory.StructuredArrow S.X (CategoryTheory.Comma.map S.p S.q))).obj\n          S.Y).right",

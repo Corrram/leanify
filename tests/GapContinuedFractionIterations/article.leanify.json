@@ -97,7 +97,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapContinuedFractionIterations.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (K : Type) [inst : Field K] [inst_1 : LinearOrder K] [inst_2 : IsStrictOrderedRing K] [inst_3 : Archimedean K]\n  (x : K), ↑(GenContFract.IntFractPair.seq1 x).1.b = (↑↑(ContFract.of x)).h",
@@ -119,7 +119,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapContinuedFractionIterations.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (K : Type) [inst : Field K] [inst_1 : LinearOrder K] [inst_2 : IsStrictOrderedRing K] [inst_3 : Archimedean K]\n  (x : K), ↑↑(ContFract.of x) = GenContFract.of x",
@@ -141,7 +141,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapContinuedFractionIterations.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (K : Type) [inst : Field K] [inst_1 : LinearOrder K] [IsStrictOrderedRing K] [Archimedean K] (x : K),\n  GenContFract.ofInteger x = ↑↑(ContFract.ofInteger x)",

@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapTensorBimoduleActions.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFTeBiAcQInputOf C),\n  let T := S.P.tensorBimod S.Q;\n  T.actLeft = Bimod.TensorBimod.actLeft S.P S.Q ∧ T.actRight = Bimod.TensorBimod.actRight S.P S.Q",

@@ -97,7 +97,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapFilterBasisOperations.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBPrincipalFilterBasis),\n  Prod.casesOn x fun s t =>\n    let a := Filter.Realizer.principal s;\n    let b := Filter.Realizer.principal t;\n    (a.sup b).F.f ((), ()) = s ∪ t ∧ (a.inf b).F.f ((), ()) = s ∩ t ∧ (a.prod b).F.f ((), ()) = s.prod t",
@@ -119,7 +119,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapFilterBasisOperations.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBPrincipalFilterBasisImage),\n  Prod.casesOn x fun f s =>\n    let b := Filter.Realizer.principal s;\n    (Filter.Realizer.map f b).F.f () = f '' s ∧ (Filter.Realizer.comap f b).F.f () = f ⁻¹' s",
@@ -141,7 +141,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapFilterBasisOperations.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBCofiniteBasis),\n  have s := x;\n  Filter.Realizer.cofinite.F.f s = {i | i ∉ s} ∧ Filter.Realizer.top.F.f () = Set.univ ∧ Filter.Realizer.bot.F.f () = ∅",

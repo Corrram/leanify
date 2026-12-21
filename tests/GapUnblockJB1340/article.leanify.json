@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1340.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (E : Type) [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E] (z : JBTensorRelationOf E),\n  (z.B (z.r • z.x)) z.y = (z.B z.x) (z.r • z.y)",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1340.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (E : Type) [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E] (z : JBTensorRelationOf E),\n  TensorProduct.Eqv ℝ E E (FreeAddMonoid.of (z.r • z.x, z.y)) (FreeAddMonoid.of (z.x, z.r • z.y))",

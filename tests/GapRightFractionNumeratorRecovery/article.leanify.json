@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapRightFractionNumeratorRecovery.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFRiFracNuRecQInputOf C),\n  (CategoryTheory.MorphismProperty.RightFraction.ofHom S.W S.f).f = S.f",

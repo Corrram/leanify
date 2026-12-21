@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapArChosenFactorizationValues.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFArChFaVlQInputOf C),\n  have x := S.P.factorizationData S.Q S.f;\n  CategoryTheory.CategoryStruct.comp x.i x.p = S.f",

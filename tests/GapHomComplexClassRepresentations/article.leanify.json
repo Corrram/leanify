@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapHomComplexClassRepresentations.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBHomComplexCohomologyClass),\n  Sigma.casesOn x fun C snd =>\n    Sigma.casesOn snd fun c snd =>\n      Sigma.casesOn snd fun a snd =>\n        Sigma.casesOn snd fun K snd =>\n          Sigma.casesOn snd fun L snd =>\n            Sigma.casesOn snd fun n x =>\n              have e := CochainComplex.HomComplex.homologyAddEquiv K L n;\n              e (e.symm x) = x",

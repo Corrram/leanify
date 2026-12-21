@@ -97,7 +97,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapGeneratingSquareFamilies.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFPDnSquareOf C),\n  CategoryTheory.SmallObject.functorObjSrcFamily S.snd.snd.snd.fst S.snd.snd.snd.snd.snd.snd.fst\n      S.snd.snd.snd.snd.snd.snd.snd =\n    S.snd.fst S.snd.snd.snd.snd.snd.snd.snd.i",
@@ -119,7 +119,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapGeneratingSquareFamilies.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFPDnSquareOf C),\n  CategoryTheory.SmallObject.functorObjTgtFamily S.snd.snd.snd.fst S.snd.snd.snd.snd.snd.snd.fst\n      S.snd.snd.snd.snd.snd.snd.snd =\n    S.snd.snd.fst S.snd.snd.snd.snd.snd.snd.snd.i",
@@ -141,7 +141,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapGeneratingSquareFamilies.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFPDnSquareOf C),\n  CategoryTheory.SmallObject.functorObjLeftFamily S.snd.snd.snd.fst S.snd.snd.snd.snd.snd.snd.fst\n      S.snd.snd.snd.snd.snd.snd.snd =\n    S.snd.snd.snd.fst S.snd.snd.snd.snd.snd.snd.snd.i",

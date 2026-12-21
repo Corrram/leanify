@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapLeftKanUniversalAgreements.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFLeKaUnAgQInputOf C),\n  (S.L.isPointwiseLeftKanExtensionLeftKanExtensionUnit S.F).isUniversal =\n    (S.L.leftKanExtension S.F).isUniversalOfIsLeftKanExtension (S.L.leftKanExtensionUnit S.F)",

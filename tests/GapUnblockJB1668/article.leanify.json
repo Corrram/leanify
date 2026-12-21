@@ -70,7 +70,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1668.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (z : JBChainAdjunctionsOf),\n  z.r\n      ((CategoryTheory.ConcreteCategory.hom ((SSet.chainComplexFunctorAdjunction AddCommGrpCat z.n).unit.app z.R))\n        z.x) =\n    z.r\n      ((CategoryTheory.ConcreteCategory.hom\n          (CategoryTheory.Limits.Sigma.ι (fun x => z.R)\n            (SSet.stdSimplex.objEquiv.symm (CategoryTheory.CategoryStruct.id { len := z.n }))))\n        z.x)",
@@ -92,7 +92,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1668.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (z : JBChainAdjunctionsOf),\n  CategoryTheory.CategoryStruct.comp\n      ((JBChainAdjunctionFunctorL (SSet.chainComplexFunctorAdjunction AddCommGrpCat z.n)).map\n        ((SSet.chainComplexFunctorAdjunction AddCommGrpCat z.n).unit.app z.R))\n      ((SSet.chainComplexFunctorAdjunction AddCommGrpCat z.n).counit.app\n        ((JBChainAdjunctionFunctorL (SSet.chainComplexFunctorAdjunction AddCommGrpCat z.n)).obj z.R)) =\n    CategoryTheory.CategoryStruct.id\n      ((JBChainAdjunctionFunctorL (SSet.chainComplexFunctorAdjunction AddCommGrpCat z.n)).obj\n        ((CategoryTheory.Functor.id AddCommGrpCat).obj z.R))",

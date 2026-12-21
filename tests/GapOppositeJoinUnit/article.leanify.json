@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapOppositeJoinUnit.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (A : JFOpJnUnQInputOf C),\n  have i := (CategoryTheory.Join.opEquiv C ↑A.fst).unitIso.app A.snd;\n  CategoryTheory.CategoryStruct.comp i.hom i.inv =\n    CategoryTheory.CategoryStruct.id ((CategoryTheory.Functor.id (CategoryTheory.Join C ↑A.fst)ᵒᵖ).obj A.snd)",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapOppositeJoinUnit.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (A : JFOpJnUnQInputOf C),\n  have i := (CategoryTheory.Join.opEquiv C ↑A.fst).unitIso.app A.snd;\n  CategoryTheory.CategoryStruct.comp i.inv i.hom =\n    CategoryTheory.CategoryStruct.id\n      (((CategoryTheory.Join.opEquiv C ↑A.fst).functor.comp (CategoryTheory.Join.opEquiv C ↑A.fst).inverse).obj A.snd)",

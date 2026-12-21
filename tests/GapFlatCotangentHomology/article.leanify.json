@@ -123,7 +123,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapFlatCotangentHomology.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (R : Type) [inst : CommRing R] (A : Type) [inst_1 : CommRing A] [inst_2 : Algebra R A] (P : ExtensionData R A)\n  (x : FlatHomologyTensor R A), FlatHomologyTensorOf P x → FlatTransferInverse (FlatTransferHomology x) = x",
@@ -145,7 +145,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapFlatCotangentHomology.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (R : Type) [inst : CommRing R] (A : Type) [inst_1 : CommRing A] [inst_2 : Algebra R A] (P : ExtensionData R A)\n  (x : CotangentOfExtensionKernel R A),\n  CotangentOfExtensionKernelOf P x → CotangentToExtensionKernel (CotangentFromExtensionKernel x) = x",

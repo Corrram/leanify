@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapCartesianTensorComposition.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] [inst_1 : CategoryTheory.CartesianMonoidalCategory C] (S : JFCtTsCoQInputOf C),\n  (CategoryTheory.Functor.Monoidal.tensorObjComp S.F S.G S.H).hom.app S.i =\n    (CategoryTheory.CartesianMonoidalCategory.prodComparisonIso S.H (S.F.obj S.i) (S.G.obj S.i)).hom",

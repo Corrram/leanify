@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapSquareOppositeInverseValues.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFSqOpInVlQInputOf C),\n  CategoryTheory.Square.opEquivalence.inverse.obj S.X = CategoryTheory.Square.unopFunctor.rightOp.obj S.X",

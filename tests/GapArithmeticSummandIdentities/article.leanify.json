@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapArithmeticSummandIdentities.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBDirichletSummand),\n  Sigma.casesOn x fun n snd =>\n    Sigma.casesOn snd fun s snd =>\n      Prod.casesOn snd fun fst snd =>\n        PLift.casesOn fst fun h =>\n          Prod.casesOn snd fun χ snd =>\n            Prod.casesOn snd fun x y =>\n              have f := dirichletSummandHom χ h;\n              f (x * y) = f x * f y",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapArithmeticSummandIdentities.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBSelbergPositive),\n  Sigma.casesOn x fun s snd =>\n    Sigma.casesOn snd fun l snd => PLift.casesOn snd fun h => 0 < BoundingSieve.selbergTerms l",

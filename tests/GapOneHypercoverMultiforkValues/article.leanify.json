@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapOneHypercoverMultiforkValues.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFOnHyMuFoVQInputOf C),\n  CategoryTheory.CategoryStruct.comp (CategoryTheory.GrothendieckTopology.OneHypercover.multiforkLift S.c)\n      (S.P.obj.map (S.E.f S.i).op) =\n    S.c.ι S.i",

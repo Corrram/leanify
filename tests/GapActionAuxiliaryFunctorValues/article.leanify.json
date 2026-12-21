@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapActionAuxiliaryFunctorValues.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFAcAuFnVQInputOf C),\n  (Action.abelianAux.functor.obj S.X).map ((CategoryTheory.SingleObj.toEnd S.G) S.x) = S.X.ρ S.x",

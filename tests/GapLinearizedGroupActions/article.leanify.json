@@ -97,7 +97,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapLinearizedGroupActions.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBRepSingleton),\n  Sigma.casesOn x fun R snd =>\n    Sigma.casesOn snd fun r snd =>\n      Sigma.casesOn snd fun G snd =>\n        Sigma.casesOn snd fun g x =>\n          have e := Rep.ofMulActionSubsingletonIsoTrivial R G Unit;\n          (CategoryTheory.ConcreteCategory.hom e.hom) ((CategoryTheory.ConcreteCategory.hom e.inv) x) = x",
@@ -119,7 +119,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapLinearizedGroupActions.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBRepLinearization),\n  Sigma.casesOn x fun R snd =>\n    Sigma.casesOn snd fun r snd =>\n      Sigma.casesOn snd fun G snd =>\n        Sigma.casesOn snd fun g snd =>\n          Sigma.casesOn snd fun H snd =>\n            Sigma.casesOn snd fun a x =>\n              have e := Rep.linearizationOfMulActionIso R G H;\n              (CategoryTheory.ConcreteCategory.hom e.hom) ((CategoryTheory.ConcreteCategory.hom e.inv) x) = x",
@@ -141,7 +141,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapLinearizedGroupActions.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBRepAdditiveAction),\n  Sigma.casesOn x fun G snd =>\n    Sigma.casesOn snd fun g snd =>\n      Sigma.casesOn snd fun M snd =>\n        Sigma.casesOn snd fun m snd =>\n          Sigma.casesOn snd fun a x =>\n            have e := Rep.toAdditive;\n            e (e.symm x) = x",

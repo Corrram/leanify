@@ -97,7 +97,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapConeParameterSets.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBConeParameter),\n  Sigma.casesOn x fun R snd =>\n    Sigma.casesOn snd fun r snd =>\n      PLift.casesOn snd fun a => MeasurableSet (NumberField.mixedEmbedding.fundamentalCone.paramSet R)",
@@ -119,7 +119,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapConeParameterSets.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBConeCompactSet),\n  Sigma.casesOn x fun R snd =>\n    Sigma.casesOn snd fun r snd =>\n      PLift.casesOn snd fun a => IsCompact (NumberField.mixedEmbedding.fundamentalCone.compactSet R)",
@@ -141,7 +141,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapConeParameterSets.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBConeBasisChart),\n  Sigma.casesOn x fun R snd =>\n    Sigma.casesOn snd fun r snd =>\n      Sigma.casesOn snd fun fst snd =>\n        PLift.casesOn (motive := fun x =>\n          { x_1 // x_1 ∈ NumberField.mixedEmbedding.fundamentalCone.expMapBasis.source } → Prop) fst\n          (fun a snd =>\n            Subtype.casesOn snd fun x hx =>\n              have f := NumberField.mixedEmbedding.fundamentalCone.expMapBasis;\n              ↑f.symm (↑f x) = x)\n          snd",

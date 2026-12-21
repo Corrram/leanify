@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapHorizontalTwoSquareWhiskering.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFHorizontalTwSqWhQInputOf C),\n  (S.w.whiskerHorizontal S.f S.g).natTrans =\n    CategoryTheory.CategoryStruct.comp\n      (CategoryTheory.CategoryStruct.comp (CategoryTheory.Functor.whiskerRight S.f S.R) S.w.natTrans)\n      (S.L.whiskerLeft S.g)",

@@ -175,7 +175,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB885.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (z : JBNerveComparisonOf C),\n  SSet.Truncated.HomotopyCategory.homToNerveMk (SSet.Truncated.HomotopyCategory.descOfTruncation z.p) = z.p",
@@ -197,7 +197,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB885.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (z : JBNerveComparisonOf C),\n  SSet.Truncated.HomotopyCategory.descOfTruncation (SSet.Truncated.HomotopyCategory.homToNerveMk z.F) = z.F",
@@ -219,7 +219,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB885.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (z : JBNerveComparisonOf C),\n  (SSet.Truncated.nerve₂Adj.homEquiv z.X ↧C) z.F.toCatHom = SSet.Truncated.HomotopyCategory.homToNerveMk z.F",
@@ -241,7 +241,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB885.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (z : JBNerveComparisonOf C),\n  CategoryTheory.nerve.functorOfNerveMap ((SSet.truncation 2).map (CategoryTheory.nerveMap z.G)) = z.G",
@@ -263,7 +263,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB885.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (z : JBNerveComparisonOf C),\n  CategoryTheory.nerve.fullyFaithfulNerveFunctor₂.preimage (CategoryTheory.Nerve.nerveFunctor₂.map z.G.toCatHom) =\n    z.G.toCatHom",
@@ -285,7 +285,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB885.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (z : JBNerveComparisonOf C),\n  CategoryTheory.CategoryStruct.comp (CategoryTheory.nerveFunctorCompHoFunctorIso.hom.app ↧C) z.G.toCatHom =\n    CategoryTheory.CategoryStruct.comp (CategoryTheory.nerveAdjunction.counit.app ↧C) z.G.toCatHom",

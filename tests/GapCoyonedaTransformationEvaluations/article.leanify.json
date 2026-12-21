@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapCoyonedaTransformationEvaluations.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFCoTrEvVaQInputOf C),\n  ((CategoryTheory.ConcreteCategory.hom\n          ((CategoryTheory.coyonedaEvaluation C).map (CategoryTheory.CategoryStruct.id (S.X, S.F).1, S.f)))\n        { down := S.x }).down =\n    (CategoryTheory.ConcreteCategory.hom (S.f.app S.X)) S.x",

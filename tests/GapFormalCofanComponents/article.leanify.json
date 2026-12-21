@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapFormalCofanComponents.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFFmCfCpQInputOf C),\n  (CategoryTheory.Limits.FormalCoproduct.cofan S.I S.F).pt.obj ⟨S.i, S.j⟩ = (S.F S.i).obj S.j",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapFormalCofanComponents.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFFmCfCpQInputOf C),\n  ((CategoryTheory.Limits.FormalCoproduct.cofan S.I S.F).inj S.i).φ S.j =\n    CategoryTheory.CategoryStruct.id ((S.F S.i).obj S.j)",

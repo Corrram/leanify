@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapTypeArrowRangeFactorizations.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (S : JFTyArRaFcQInputOf),\n  have t := CategoryTheory.functorialSurjectiveInjectiveFactorizationData;\n  CategoryTheory.CategoryStruct.comp (t.i.app S.f) (t.p.app S.f) = S.f.hom",

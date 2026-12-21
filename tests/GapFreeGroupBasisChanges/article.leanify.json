@@ -175,7 +175,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapFreeGroupBasisChanges.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (G : Type) [inst : Group G] [inst_1 : IsFreeGroup G] (D : MulBasisChange G),\n  (((IsFreeGroup.basis G).reindex D.1).map D.2.1) D.2.2 = D.2.1 ((IsFreeGroup.basis G) ((Equiv.symm D.1) D.2.2))",
@@ -197,7 +197,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapFreeGroupBasisChanges.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (G : Type) [inst : Group G] [inst_1 : IsFreeGroup G] (D : MulBasisChange G),\n  (((IsFreeGroup.basis G).map D.2.1).reindex D.1) D.2.2 = D.2.1 ((IsFreeGroup.basis G) ((Equiv.symm D.1) D.2.2))",
@@ -219,7 +219,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapFreeGroupBasisChanges.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (G : Type) [inst : AddGroup G] [inst_1 : IsFreeAddGroup G] (D : AddBasisChange G),\n  (((IsFreeAddGroup.basis G).reindex D.1).map D.2.1) D.2.2 = D.2.1 ((IsFreeAddGroup.basis G) ((Equiv.symm D.1) D.2.2))",
@@ -241,7 +241,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapFreeGroupBasisChanges.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (G : Type) [inst : AddGroup G] [inst_1 : IsFreeAddGroup G] (D : AddBasisChange G),\n  (((IsFreeAddGroup.basis G).map D.2.1).reindex D.1) D.2.2 = D.2.1 ((IsFreeAddGroup.basis G) ((Equiv.symm D.1) D.2.2))",

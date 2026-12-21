@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapLeftBoundaryVanishing.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBLeftCycleBoundary),\n  Sigma.casesOn x fun C snd =>\n    Sigma.casesOn snd fun c snd => Sigma.casesOn snd fun a snd => Sigma.casesOn snd fun S h => h.liftH S.f ⋯ = 0",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapLeftBoundaryVanishing.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBLeftUniversalHomology),\n  Sigma.casesOn x fun C snd =>\n    Sigma.casesOn snd fun c snd =>\n      Sigma.casesOn snd fun a snd =>\n        Sigma.casesOn snd fun S h =>\n          CategoryTheory.CategoryStruct.comp h.π (h.hπ'.desc (CategoryTheory.Limits.CokernelCofork.ofπ h.π ⋯)) = h.π",

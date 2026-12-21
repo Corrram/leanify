@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapFiniteTypeUniverseUnitValues.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (S : JFFiTyUnUnVlQInputOf),\n  have i := FintypeCat.uSwitchEquivalence.unitIso.app S.X;\n  CategoryTheory.CategoryStruct.comp i.hom i.inv =\n    CategoryTheory.CategoryStruct.id ((CategoryTheory.Functor.id FintypeCat).obj S.X)",

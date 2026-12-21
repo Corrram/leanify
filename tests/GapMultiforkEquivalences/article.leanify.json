@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapMultiforkEquivalences.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBParallelMultifork),\n  Sigma.casesOn x fun C snd =>\n    Sigma.casesOn snd fun c snd =>\n      Sigma.casesOn snd fun X snd =>\n        Sigma.casesOn snd fun Y snd =>\n          Sigma.casesOn snd fun J snd =>\n            Sigma.casesOn snd fun a snd =>\n              Sigma.casesOn snd fun b snd =>\n                Sigma.casesOn snd fun f snd =>\n                  Sigma.casesOn snd fun g x =>\n                    have e :=\n                      (CategoryTheory.Limits.MulticospanIndex.multiforkOfParallelHomsEquivFork J f g).counitIso.app x;\n                    CategoryTheory.CategoryStruct.comp e.hom e.inv =\n                      CategoryTheory.CategoryStruct.id\n                        (((CategoryTheory.Limits.MulticospanIndex.multiforkOfParallelHomsEquivFork J f g).inverse.comp\n                              (CategoryTheory.Limits.MulticospanIndex.multiforkOfParallelHomsEquivFork J f\n                                  g).functor).obj\n                          x)",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapMultiforkEquivalences.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBMultiforkVertex),\n  Sigma.casesOn x fun C snd =>\n    Sigma.casesOn snd fun c snd =>\n      Sigma.casesOn snd fun J snd =>\n        Sigma.casesOn snd fun I snd =>\n          Sigma.casesOn snd fun s snd =>\n            Sigma.casesOn snd fun t snd =>\n              Sigma.casesOn snd fun e snd =>\n                Prod.casesOn snd fun fst x =>\n                  PLift.casesOn fst fun h =>\n                    have e :=\n                      s.isLimitEquivOfIsos t e (fun x => CategoryTheory.Iso.refl (I.left x))\n                        (fun x => CategoryTheory.Iso.refl (I.right x)) ⋯ ⋯ ⋯;\n                    e.symm (e x) = x",

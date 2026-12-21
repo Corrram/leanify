@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapCardinalDirectedSingletonValues.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (S : JFCaDiSiVaQInputOf),\n  have A := CategoryTheory.CardinalDirectedPoset.SetCardinalLT.singleton S.k S.x;\n  ↑A = {S.x}",

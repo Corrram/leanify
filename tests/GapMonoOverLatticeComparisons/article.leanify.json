@@ -97,7 +97,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapMonoOverLatticeComparisons.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBMonoOverIntersection),\n  Sigma.casesOn x fun C snd =>\n    Sigma.casesOn snd fun c snd =>\n      Sigma.casesOn snd fun X snd =>\n        Sigma.casesOn snd fun A snd =>\n          Sigma.casesOn snd fun B snd =>\n            Sigma.casesOn snd fun D snd =>\n              Prod.casesOn snd fun f snd =>\n                Prod.casesOn snd fun g snd =>\n                  PLift.casesOn snd fun h => CategoryTheory.CategoryStruct.comp (A.leInf B D f g) (A.infLERight B) = g",
@@ -119,7 +119,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapMonoOverLatticeComparisons.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBMonoOverUnion),\n  Sigma.casesOn x fun C snd =>\n    Sigma.casesOn snd fun c snd =>\n      Sigma.casesOn snd fun X snd =>\n        Sigma.casesOn snd fun A snd =>\n          Sigma.casesOn snd fun B snd =>\n            Sigma.casesOn snd fun D snd =>\n              Prod.casesOn snd fun f snd =>\n                Prod.casesOn snd fun g snd =>\n                  Prod.casesOn snd fun fst snd =>\n                    PLift.casesOn fst fun h =>\n                      PLift.casesOn snd fun k =>\n                        CategoryTheory.CategoryStruct.comp (A.leSupRight B) (A.supLe B D f g) = g",
@@ -141,7 +141,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapMonoOverLatticeComparisons.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBMonoOverBottomComposite),\n  Sigma.casesOn x fun C snd =>\n    Sigma.casesOn snd fun c snd =>\n      Sigma.casesOn snd fun X snd =>\n        Prod.casesOn snd fun A snd =>\n          Prod.casesOn snd fun fst snd =>\n            PLift.casesOn fst fun h =>\n              PLift.casesOn snd fun k => CategoryTheory.CategoryStruct.comp A.botLE A.leTop = ⊥.leTop",

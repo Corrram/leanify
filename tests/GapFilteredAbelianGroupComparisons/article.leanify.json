@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapFilteredAbelianGroupComparisons.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (D : AbelianGroupFilteredComparisonInput),\n  (CategoryTheory.forget₂ CommGrpCat GrpCat).obj (CommGrpCat.FilteredColimits.colimit D.F) =\n    CommGrpCat.FilteredColimits.G D.F",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapFilteredAbelianGroupComparisons.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (D : AbelianAddGroupFilteredComparisonInput),\n  (CategoryTheory.forget₂ AddCommGrpCat AddGrpCat).obj (AddCommGrpCat.FilteredColimits.colimit D.F) =\n    AddCommGrpCat.FilteredColimits.G D.F",

@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapReversedNaturalityComposites.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFReNaCpQInputOf C),\n  ((CategoryTheory.NatTrans.mk' S.p ⋯).vcomp S.q).app S.i = CategoryTheory.CategoryStruct.comp (S.p S.i) (S.q.app S.i)",

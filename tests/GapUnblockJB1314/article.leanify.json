@@ -97,7 +97,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1314.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (E : Type) [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E] (z : JBSubspaceAdjunctionOf E),\n  (have x := ⋯;\n    ↑((z.e.affineSubspaceMap z.S) z.x)) =\n    z.e ↑z.x",
@@ -119,7 +119,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1314.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (E : Type) [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E] (z : JBSubspaceAdjunctionOf E),\n  have x := ⋯;\n  have x_1 := ⋯;\n  ↑((AffineEquiv.ofEq z.S z.T ⋯) z.x) = ↑z.x",
@@ -141,7 +141,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1314.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (E : Type) [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E] (z : JBSubspaceAdjunctionOf E),\n  AffineSubspace.comap (↑z.e) (AffineSubspace.map (↑z.e) z.S) = z.S",

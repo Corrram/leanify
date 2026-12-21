@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapElementsProjectionNaturalityValues.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFElPrNaVaVQInputOf C),\n  (CategoryTheory.NatTrans.mapElementsCompπIso S.α).hom.app S.X = CategoryTheory.CategoryStruct.id S.X.obj",

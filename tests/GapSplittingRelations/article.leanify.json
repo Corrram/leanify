@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapSplittingRelations.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (K : Type) [inst : Field K] (D : SplittingCoefficientIndex K),\n  (AlgebraicClosure.subProdXSubC D.1).coeff D.2 ∈ AlgebraicClosure.spanCoeffs K",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapSplittingRelations.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (K : Type) [inst : Field K] (D : SplittingCoefficientIndex K),\n  (AlgebraicClosure.subProdXSubC D.1).coeff D.2 ∈ AlgebraicClosure.maxIdeal K",

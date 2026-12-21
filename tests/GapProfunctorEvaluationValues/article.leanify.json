@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapProfunctorEvaluationValues.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFPrFuEvVlQInputOf C),\n  (S.F.profunctor.obj S.X).obj S.Y = (S.F.obj S.X).obj S.Y",

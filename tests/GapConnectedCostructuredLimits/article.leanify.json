@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapConnectedCostructuredLimits.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBConnectedArrowComponent),\n  Sigma.casesOn x fun C snd =>\n    Sigma.casesOn snd fun c snd =>\n      Sigma.casesOn snd fun J snd =>\n        Sigma.casesOn snd fun j snd =>\n          Sigma.casesOn snd fun K snd =>\n            Sigma.casesOn snd fun B snd =>\n              Sigma.casesOn snd fun F k =>\n                (CategoryTheory.CostructuredArrow.CreatesConnected.natTransInCostructuredArrow F).app k = (F.obj k).hom",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapConnectedCostructuredLimits.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBConnectedArrowLift),\n  Sigma.casesOn x fun C snd =>\n    Sigma.casesOn snd fun c snd =>\n      Sigma.casesOn snd fun J snd =>\n        Sigma.casesOn snd fun j snd =>\n          Sigma.casesOn snd fun K snd =>\n            Sigma.casesOn snd fun B snd =>\n              Sigma.casesOn snd fun F snd =>\n                Sigma.casesOn snd fun a snd =>\n                  Prod.casesOn snd fun h snd =>\n                    PLift.casesOn snd fun k =>\n                      (CategoryTheory.CostructuredArrow.CreatesConnected.isLimitRaiseCone h).lift\n                          (CategoryTheory.CostructuredArrow.CreatesConnected.raiseCone a) =\n                        CategoryTheory.CategoryStruct.id\n                          (CategoryTheory.CostructuredArrow.CreatesConnected.raiseCone a).pt",

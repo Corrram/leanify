@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapYonedaSheafConditionValues.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFYoShCoVaVQInputOf C),\n  CategoryTheory.Presieve.IsSheafFor S.P S.R.arrows ↔ CategoryTheory.Presieve.YonedaSheafCondition S.P S.R",

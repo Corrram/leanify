@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapCostructuredAdjointTranspositionValues.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFCoAdTrVaJeQInputOf C),\n  (CategoryTheory.rightAdjointOfCostructuredArrowTerminalsAux S.G S.B S.A).symm S.f =\n    CategoryTheory.CategoryStruct.comp (S.G.map S.f) (⊤_ CategoryTheory.CostructuredArrow S.G S.A).hom",

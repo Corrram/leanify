@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUniversalElementLiftedYonedaValues.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFUnElLiYoQInputOf C),\n  ((CategoryTheory.ConcreteCategory.hom (⋯.uliftYonedaIso.hom.app (Opposite.op S.X)))\n        { down := CategoryTheory.CategoryStruct.id S.X }).down =\n    S.x",

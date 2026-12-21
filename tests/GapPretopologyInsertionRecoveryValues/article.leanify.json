@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapPretopologyInsertionRecoveryValues.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFPrToInReVQInputOf C),\n  (CategoryTheory.Pretopology.gi C).choice S.J.toPretopology ⋯ = S.J",

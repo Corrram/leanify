@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapSheafForkProjectionValues.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFShFkPrQInputOf C),\n  have a := CategoryTheory.Presheaf.forkMap S.R S.P;\n  CategoryTheory.CategoryStruct.comp a\n      (CategoryTheory.Limits.Pi.π (fun i => S.P.obj (Opposite.op i.fst)) ⟨S.Y, ⟨S.f, ⋯⟩⟩) =\n    S.P.map S.f.op",

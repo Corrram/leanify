@@ -46,7 +46,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapSpectralTruncationValues.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] [inst_1 : CategoryTheory.Preadditive C]\n  [inst_2 : CategoryTheory.Limits.HasZeroObject C] [inst_3 : PretriangulatedCat C] (S : JFSpTrVlQInputOf C),\n  (S.t.ω₁.obj S.D).obj S.X =\n    ((S.t.eTriangleLTGE.obj (S.D.obj 0)).obj ((S.t.eTriangleLTGE.obj (S.D.obj 1)).obj S.X).obj₁).obj₃",

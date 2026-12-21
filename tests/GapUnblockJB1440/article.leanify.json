@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1440.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (E : Type) [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E] (z : JBWeakEvaluationPairOf E),\n  (have x := ⋯;\n    ((LinearMap.IsWeak.eval z.B) z.y) z.x) =\n    ((WeakBilin.eval z.B) z.y) z.x",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1440.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (E : Type) [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E] (z : JBWeakEvaluationPairOf E),\n  have x := ⋯;\n  Continuous ⇑((LinearMap.IsWeak.eval z.B) z.y)",

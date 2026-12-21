@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapRestrictedCommaFunctorValues.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFReCmFuVaVQInputOf C),\n  ((CategoryTheory.MorphismProperty.Comma.lift S.F ⋯ ⋯ ⋯).obj S.X).toComma = S.F.obj S.X",

@@ -174,7 +174,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB860.Proofs",
    "meaningful": "True",
    "lean": "∀ (z : JBHoProductOf), z.w (z.a.tensor z.b).edge.1 = z.w z.a.edge",
    "justification": "GapUnblockJB860.Proofs.proof0",
@@ -195,7 +195,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB860.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (z : JBHoProductOf),\n  ((SSet.Truncated.Edge.CompStruct.compId z.a).tensor (SSet.Truncated.Edge.CompStruct.compId z.b)).simplex.1 =\n    (SSet.Truncated.Edge.CompStruct.compId z.a).simplex",
@@ -216,7 +216,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB860.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (z : JBHoProductOf),\n  (SSet.Truncated.HomotopyCategory.BinaryProduct.functor z.X z.Y).map\n      (SSet.Truncated.HomotopyCategory.homMk (z.a.tensor z.b)) =\n    (SSet.Truncated.HomotopyCategory.homMk z.a, SSet.Truncated.HomotopyCategory.homMk z.b)",
@@ -237,7 +237,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB860.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (z : JBHoProductOf),\n  (SSet.Truncated.HomotopyCategory.BinaryProduct.inverse z.X z.Y).map\n      (CategoryTheory.Prod.mkHom (SSet.Truncated.HomotopyCategory.homMk z.a)\n        (SSet.Truncated.HomotopyCategory.homMk z.b)) =\n    SSet.Truncated.HomotopyCategory.homMk (z.a.tensor z.b)",
@@ -259,7 +259,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB860.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (z : JBHoProductOf),\n  (SSet.Truncated.HomotopyCategory.BinaryProduct.equivalence z.X z.Y).functor.obj\n      (SSet.Truncated.HomotopyCategory.mk (z.x, z.y)) =\n    (SSet.Truncated.HomotopyCategory.mk z.x, SSet.Truncated.HomotopyCategory.mk z.y)",
@@ -280,7 +280,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB860.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (z : JBHoProductOf),\n  (SSet.Truncated.HomotopyCategory.BinaryProduct.iso z.X z.Y).hom.toFunctor =\n    SSet.Truncated.HomotopyCategory.BinaryProduct.functor z.X z.Y",

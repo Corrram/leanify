@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapStrongPseudofunctorWhiskerLeftValues.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallBicategory C] (S : JFStPsWLVlQInputOf C),\n  (CategoryTheory.Pseudofunctor.StrongTrans.whiskerLeft S.η S.Γ).as.app S.X =\n    CategoryTheory.Bicategory.whiskerLeft (S.η.app S.X) (S.Γ.as.app S.X)",

@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapOppositeFullCarriers.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFOpFuCarQInputOf C),\n  (Opposite.unop (S.P.opEquivalence.functor.obj S.X)).obj = Opposite.unop S.X.obj",

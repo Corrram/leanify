@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapRestrictedSliceConstructors.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFRsSlCtQInputOf C),\n  (CategoryTheory.MorphismProperty.Over.mk S.Q S.f ⋯).hom = S.f",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapRestrictedSliceConstructors.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFRsSlCtQInputOf C),\n  (CategoryTheory.MorphismProperty.Under.mk S.Q S.f ⋯).hom = S.f",

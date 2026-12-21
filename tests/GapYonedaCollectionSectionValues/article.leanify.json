@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapYonedaCollectionSectionValues.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFYoCollSeQInputOf C),\n  (CategoryTheory.OverPresheafAux.YonedaCollection.map₁ S.a S.x).snd =\n    (CategoryTheory.ConcreteCategory.hom (S.G.map (CategoryTheory.eqToHom ⋯)))\n      ((CategoryTheory.ConcreteCategory.hom (S.a.app (Opposite.op (CategoryTheory.CostructuredArrow.mk S.x.fst))))\n        S.x.snd)",

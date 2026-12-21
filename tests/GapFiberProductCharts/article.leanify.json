@@ -97,7 +97,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapFiberProductCharts.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBFiberChartIso),\n  Sigma.casesOn x fun X snd =>\n    Sigma.casesOn snd fun Y snd =>\n      Sigma.casesOn snd fun Z snd =>\n        Sigma.casesOn snd fun U snd =>\n          Sigma.casesOn snd fun f snd =>\n            Sigma.casesOn snd fun g i =>\n              have e := AlgebraicGeometry.Scheme.Pullback.pullbackP1Iso U f g i;\n              CategoryTheory.CategoryStruct.comp e.hom e.inv =\n                CategoryTheory.CategoryStruct.id\n                  (CategoryTheory.Limits.pullback (AlgebraicGeometry.Scheme.Pullback.p1 U f g) (U.f i))",
@@ -119,7 +119,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapFiberProductCharts.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBFiberOverlapSelf),\n  Sigma.casesOn x fun X snd =>\n    Sigma.casesOn snd fun Y snd =>\n      Sigma.casesOn snd fun Z snd =>\n        Sigma.casesOn snd fun U snd =>\n          Sigma.casesOn snd fun f snd =>\n            Sigma.casesOn snd fun g i =>\n              AlgebraicGeometry.Scheme.Pullback.t U f g i i =\n                CategoryTheory.CategoryStruct.id (AlgebraicGeometry.Scheme.Pullback.v U f g i i)",
@@ -141,7 +141,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapFiberProductCharts.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBFiberOverlapTriangle),\n  Sigma.casesOn x fun X snd =>\n    Sigma.casesOn snd fun Y snd =>\n      Sigma.casesOn snd fun Z snd =>\n        Sigma.casesOn snd fun U snd =>\n          Sigma.casesOn snd fun f snd =>\n            Sigma.casesOn snd fun g snd =>\n              Prod.casesOn snd fun i snd =>\n                Prod.casesOn snd fun j k =>\n                  CategoryTheory.CategoryStruct.comp (AlgebraicGeometry.Scheme.Pullback.t' U f g i j k)\n                      (CategoryTheory.CategoryStruct.comp (AlgebraicGeometry.Scheme.Pullback.t' U f g j k i)\n                        (AlgebraicGeometry.Scheme.Pullback.t' U f g k i j)) =\n                    CategoryTheory.CategoryStruct.id\n                      (CategoryTheory.Limits.pullback (AlgebraicGeometry.Scheme.Pullback.fV U f g i j)\n                        (AlgebraicGeometry.Scheme.Pullback.fV U f g i k))",

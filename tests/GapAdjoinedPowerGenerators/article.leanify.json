@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapAdjoinedPowerGenerators.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBIntegralPowerBasis),\n  Sigma.casesOn x fun R snd =>\n    Sigma.casesOn snd fun r snd =>\n      Sigma.casesOn snd fun S snd =>\n        Sigma.casesOn snd fun s snd =>\n          Sigma.casesOn snd fun a snd =>\n            Sigma.casesOn snd fun x snd => PLift.casesOn snd fun h => ↑(Algebra.adjoin.powerBasis h).gen = x",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapAdjoinedPowerGenerators.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBIntegralTopPowerBasis),\n  Sigma.casesOn x fun R snd =>\n    Sigma.casesOn snd fun r snd =>\n      Sigma.casesOn snd fun S snd =>\n        Sigma.casesOn snd fun s snd =>\n          Sigma.casesOn snd fun a snd =>\n            Sigma.casesOn snd fun x snd =>\n              Prod.casesOn snd fun fst snd =>\n                PLift.casesOn fst fun h => PLift.casesOn snd fun k => (PowerBasis.ofAdjoinEqTop h k).gen = x",

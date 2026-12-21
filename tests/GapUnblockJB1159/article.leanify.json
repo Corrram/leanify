@@ -97,7 +97,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1159.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (X : Type) [inst : TopologicalSpace X] (z : JBTestedProductOf X),\n  have x := z.hY;\n  have x := ⋯;\n  have x_1 := ⋯;\n  Topology.ContinuousMapGeneratedBy.ev (z.x, z.f) = z.f z.x",
@@ -119,7 +119,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1159.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (X : Type) [inst : TopologicalSpace X] (z : JBTestedProductOf X),\n  let x := z.hY;\n  (Topology.ContinuousMapGeneratedBy.precomp z.u z.f) z.y = z.f (z.u z.y)",
@@ -141,7 +141,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1159.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (X : Type) [inst : TopologicalSpace X] (z : JBTestedProductOf X),\n  have x := z.hY;\n  have x := ⋯;\n  have x_1 := ⋯;\n  z.f.postcomp z.f = z.f.comp z.f",

@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapRestrictedCosliceIsoRecovery.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFResCoSlIsoRecQInputOf C),\n  (CategoryTheory.MorphismProperty.Under.isoMk S.e ⋯).hom.right = S.e.hom",

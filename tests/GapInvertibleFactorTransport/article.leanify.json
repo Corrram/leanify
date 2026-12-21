@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapInvertibleFactorTransport.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (G : Type) [inst : Monoid G] (x : InvertibleFactorPair G),\n  ⟨x, (x.snd.snd.1.mulLeft x.snd.fst) x.snd.snd.2⟩ = ⟨x, (Invertible.mulRight x.fst x.snd.snd.2) x.snd.snd.1⟩",

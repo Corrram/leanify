@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapFieldLanguageAxioms.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBFieldLanguageAxiom),\n  have a := x;\n  ℚ ⊨ FirstOrder.Field.FieldAxiom.toSentence a ↔ FirstOrder.Field.FieldAxiom.toProp ℚ a",

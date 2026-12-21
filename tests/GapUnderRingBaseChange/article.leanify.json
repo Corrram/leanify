@@ -97,7 +97,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnderRingBaseChange.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (R : Type) [inst : CommRing R] (D : UnderExtension R),\n  ⟨D, D.S.mkUnder (TensorProduct ↑↧R ↑D.S ↑D.A.right)⟩ = ⟨D, ((↧R).tensorProd D.S).obj D.A⟩",
@@ -119,7 +119,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnderRingBaseChange.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (R : Type) [inst : CommRing R] (D : UnderExtension R),\n  ⟨⟨D,\n          ⟨D.S.mkUnder (TensorProduct ↑↧R ↑D.S ↑D.A.right),\n            ⟨(CategoryTheory.Under.pushout (CommRingCat.ofHom (algebraMap ↑↧R ↑D.S))).obj D.A,\n              CommRingCat.tensorProdObjIsoPushoutObj D.S D.A⟩⟩⟩.fst,\n      ⟨D,\n            ⟨D.S.mkUnder (TensorProduct ↑↧R ↑D.S ↑D.A.right),\n              ⟨(CategoryTheory.Under.pushout (CommRingCat.ofHom (algebraMap ↑↧R ↑D.S))).obj D.A,\n                CommRingCat.tensorProdObjIsoPushoutObj D.S D.A⟩⟩⟩.snd.fst⟩ =\n    ⟨D, ((↧R).tensorProd D.S).obj D.A⟩",
@@ -141,7 +141,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnderRingBaseChange.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (R : Type) [inst : CommRing R] (D : UnderExtension R),\n  ⟨⟨D,\n          ⟨D.S.mkUnder (TensorProduct ↑↧R ↑D.S ↑D.A.right),\n            ⟨(CategoryTheory.Under.pushout (CommRingCat.ofHom (algebraMap ↑↧R ↑D.S))).obj D.A,\n              CommRingCat.tensorProdObjIsoPushoutObj D.S D.A⟩⟩⟩.fst,\n      ⟨D,\n              ⟨D.S.mkUnder (TensorProduct ↑↧R ↑D.S ↑D.A.right),\n                ⟨(CategoryTheory.Under.pushout (CommRingCat.ofHom (algebraMap ↑↧R ↑D.S))).obj D.A,\n                  CommRingCat.tensorProdObjIsoPushoutObj D.S D.A⟩⟩⟩.snd.snd.fst⟩ =\n    ⟨D, (CategoryTheory.Under.pushout (CommRingCat.ofHom (algebraMap ↑↧R ↑D.S))).obj D.A⟩",

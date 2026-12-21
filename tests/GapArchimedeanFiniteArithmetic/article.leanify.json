@@ -136,7 +136,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapArchimedeanFiniteArithmetic.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (K : Type) [inst : Field K] [inst_1 : LinearOrder K] [inst_2 : IsStrictOrderedRing K] (x y : ArchFiniteElement K),\n  x + y =\n    have hx := ⋯;\n    have hy := ⋯;\n    ArchimedeanClass.FiniteElement.mk (↑x + ↑y) ⋯",
@@ -158,7 +158,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapArchimedeanFiniteArithmetic.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (K : Type) [inst : Field K] [inst_1 : LinearOrder K] [inst_2 : IsStrictOrderedRing K] (x y : ArchFiniteElement K),\n  x - y =\n    have hx := ⋯;\n    have hy := ⋯;\n    ArchimedeanClass.FiniteElement.mk (↑x - ↑y) ⋯",
@@ -180,7 +180,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapArchimedeanFiniteArithmetic.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (K : Type) [inst : Field K] [inst_1 : LinearOrder K] [inst_2 : IsStrictOrderedRing K] (x y : ArchFiniteElement K),\n  x * y =\n    have hx := ⋯;\n    have hy := ⋯;\n    ArchimedeanClass.FiniteElement.mk (↑x * ↑y) ⋯",

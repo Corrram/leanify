@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapFreeLieEnvelopes.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (K : Type) [inst : CommRing K] (x : FreeLiePointedAlphabet K),\n  ⟨x.fst, (UniversalEnvelopingAlgebra.mkAlgHom K (FreeLieAlgebra K x.fst)) ((TensorAlgebra.ι K) x.snd)⟩ =\n    ⟨x.fst, (UniversalEnvelopingAlgebra.ι K) x.snd⟩",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapFreeLieEnvelopes.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (K : Type) [inst : CommRing K] (x : FreeLieEnvelopePoint K),\n  ⟨⟨x.fst, (FreeLieAlgebra.universalEnvelopingEquivFreeAlgebra K x.fst) x.snd⟩.fst,\n      (FreeLieAlgebra.universalEnvelopingEquivFreeAlgebra K\n            ⟨x.fst, (FreeLieAlgebra.universalEnvelopingEquivFreeAlgebra K x.fst) x.snd⟩.fst).symm\n        ⟨x.fst, (FreeLieAlgebra.universalEnvelopingEquivFreeAlgebra K x.fst) x.snd⟩.snd⟩ =\n    x",

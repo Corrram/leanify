@@ -97,7 +97,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1103.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (E : Type) [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E] (z : JBClosedTransportOf E),\n  z.x ∈ (ClosedSubmodule.mapEquiv z.e) z.S ↔ z.e.symm z.x ∈ z.S",
@@ -119,7 +119,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1103.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (E : Type) [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E] (z : JBClosedTransportOf E),\n  (ClosedSubmodule.mapEquiv z.e) (z.S ⊓ z.T) = (ClosedSubmodule.mapEquiv z.e) z.S ⊓ (ClosedSubmodule.mapEquiv z.e) z.T",
@@ -141,7 +141,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1103.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (E : Type) [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E] (z : JBClosedTransportOf E),\n  (Submodule.map (↑↑z.e) z.U).closure = (ClosedSubmodule.mapEquiv z.e) z.U.closure",

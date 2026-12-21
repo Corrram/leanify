@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapRemovedLinearFactors.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (X : Type) [inst : Field X] (x : NonconstantSplittingInput X), ↑(↑x).removeFactor.natDegree = ↑((↑x).natDegree - 1)",

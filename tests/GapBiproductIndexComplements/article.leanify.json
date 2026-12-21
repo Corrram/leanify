@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapBiproductIndexComplements.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] [inst_1 : CategoryTheory.Limits.HasZeroMorphisms C] (S : JFBpIxCtQInputOf C),\n  CategoryTheory.IsIso (CategoryTheory.Limits.kernelBiproductπIso S.X S.i).hom",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapBiproductIndexComplements.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] [inst_1 : CategoryTheory.Limits.HasZeroMorphisms C] (S : JFBpIxCtQInputOf C),\n  CategoryTheory.IsIso (CategoryTheory.Limits.cokernelBiproductιIso S.X S.i).hom",

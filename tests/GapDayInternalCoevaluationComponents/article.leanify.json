@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapDayInternalCoevaluationComponents.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFDaInCoCpQInputOf C),\n  CategoryTheory.CategoryStruct.comp (S.a.coev_app.app S.X) (S.a.π S.X S.Y) =\n    CategoryTheory.MonoidalClosed.curry ((CategoryTheory.MonoidalCategory.DayConvolution.unit S.F S.G).app (S.Y, S.X))",

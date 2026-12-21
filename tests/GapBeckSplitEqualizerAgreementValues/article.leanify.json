@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapBeckSplitEqualizerAgreementValues.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFBeSpEqAgVlQInputOf C),\n  (CategoryTheory.Comonad.beckSplitEqualizer S.X).isEqualizer = CategoryTheory.Comonad.beckEqualizer S.X",

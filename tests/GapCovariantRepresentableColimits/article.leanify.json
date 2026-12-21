@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapCovariantRepresentableColimits.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFCvRepQInputOf C),\n  S.snd = CategoryTheory.Coyoneda.colimitCocone S.fst → Nonempty (CategoryTheory.Limits.IsColimit S.snd)",

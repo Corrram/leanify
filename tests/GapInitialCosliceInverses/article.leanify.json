@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapInitialCosliceInverses.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFInCsIvQInputOf C),\n  ((CategoryTheory.Under.equivalenceOfIsInitial (S.h.ofIso S.e)).inverse.obj S.Z).hom = (S.h.ofIso S.e).to S.Z",

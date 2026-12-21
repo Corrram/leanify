@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapFilteredIsomorphismInverseValues.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFFiIsInVQInputOf C),\n  CategoryTheory.FilteredObject.forget.map (CategoryTheory.FilteredObject.isoMk S.e S.a ⋯).inv = S.e.inv",

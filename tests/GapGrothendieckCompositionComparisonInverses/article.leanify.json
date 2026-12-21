@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapGrothendieckCompositionComparisonInverses.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFGrCpCoInVlQInputOf C),\n  have i := CategoryTheory.Grothendieck.mapCompIso S.α S.β;\n  CategoryTheory.CategoryStruct.comp i.hom i.inv =\n    CategoryTheory.CategoryStruct.id (CategoryTheory.Grothendieck.map (CategoryTheory.CategoryStruct.comp S.α S.β))",

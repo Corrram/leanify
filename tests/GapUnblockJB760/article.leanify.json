@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB760.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (E : Type) [inst : NormedAddCommGroup E] [NormedSpace ℝ E] (z : JBEqualizedEndOf E),\n  ↑((NormedAddGroupHom.Equalizer.liftEquiv ⟨z.k, ⋯⟩) z.x) = z.k z.x",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB760.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (E : Type) [inst : NormedAddCommGroup E] [NormedSpace ℝ E] (z : JBEqualizedEndOf E), z.k.completion ↑z.x = ↑(z.k z.x)",

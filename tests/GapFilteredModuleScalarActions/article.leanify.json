@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapFilteredModuleScalarActions.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBFilteredModuleScalar),\n  Sigma.casesOn x fun C snd =>\n    Sigma.casesOn snd fun c snd =>\n      Sigma.casesOn snd fun fst snd =>\n        PLift.casesOn (motive := fun x =>\n          (R : CategoryTheory.Functor C RingCat) ×\n              (M : CategoryTheory.Functor C Ab) ×\n                (a : (i : C) → Module ↑(R.obj i) ↑(M.obj i)) ×\n                  PLift\n                      (∀ {i j : C} (f : i ⟶ j) (r : ↑(R.obj i)) (m : ↑(M.obj i)),\n                        (CategoryTheory.ConcreteCategory.hom (M.map f)) (r • m) =\n                          (CategoryTheory.ConcreteCategory.hom (R.map f)) r •\n                            (CategoryTheory.ConcreteCategory.hom (M.map f)) m) ×\n                    ↑(AddCommGrpCat.FilteredColimits.colimit M) →\n            Prop)\n          fst\n          (fun u snd =>\n            Sigma.casesOn snd fun R snd =>\n              Sigma.casesOn snd fun M snd =>\n                Sigma.casesOn snd fun a snd =>\n                  Prod.casesOn snd fun fst x =>\n                    PLift.casesOn fst fun h => CategoryTheory.Limits.colimit.smul R M ⋯ 1 x = x)\n          snd",

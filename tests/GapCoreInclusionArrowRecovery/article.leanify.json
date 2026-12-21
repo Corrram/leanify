@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapCoreInclusionArrowRecovery.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFCoInArRcQInputOf C),\n  (CategoryTheory.Core.forgetFunctorToCore.obj (CategoryTheory.Core.functorToCore S.F)).map S.f = S.F.map S.f",

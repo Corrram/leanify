@@ -72,7 +72,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapSectionGeneratedSieves.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFScGnSvQInputOf C),\n  ((CategoryTheory.Subfunctor.ofSection S.x).sieveOfSection S.y).arrows S.f →\n    ∃ g,\n      (CategoryTheory.ConcreteCategory.hom (S.F.map g)) S.x = (CategoryTheory.ConcreteCategory.hom (S.F.map S.f.op)) S.y",
@@ -95,7 +95,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapSectionGeneratedSieves.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFScGnSvQInputOf C),\n  (∃ g,\n      (CategoryTheory.ConcreteCategory.hom (S.F.map g)) S.x =\n        (CategoryTheory.ConcreteCategory.hom (S.F.map S.f.op)) S.y) →\n    ((CategoryTheory.Subfunctor.ofSection S.x).sieveOfSection S.y).arrows S.f",

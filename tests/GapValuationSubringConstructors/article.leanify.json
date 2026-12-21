@@ -123,7 +123,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapValuationSubringConstructors.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBValuationOfSubring),\n  Sigma.casesOn x fun K snd =>\n    Sigma.casesOn snd fun k snd => Sigma.casesOn snd fun R h => (ValuationSubring.ofSubring R ⋯).toSubring = R",
@@ -145,7 +145,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapValuationSubringConstructors.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBValuationOfLE),\n  Sigma.casesOn x fun K snd =>\n    Sigma.casesOn snd fun k snd =>\n      Sigma.casesOn snd fun R snd => Sigma.casesOn snd fun S h => (R.ofLE S ⋯).toSubring = S",
@@ -167,7 +167,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapValuationSubringConstructors.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBValuationAsLocal), Sigma.casesOn x fun K snd => Sigma.casesOn snd fun k R => IsMax R.toLocalSubring",
@@ -189,7 +189,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapValuationSubringConstructors.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBValuationPreimage),\n  Sigma.casesOn x fun K snd =>\n    Sigma.casesOn snd fun k snd =>\n      Sigma.casesOn snd fun L snd =>\n        Sigma.casesOn snd fun l snd => Prod.casesOn snd fun f snd => Prod.casesOn snd fun R x => x ∈ R.comap f ↔ f x ∈ R",

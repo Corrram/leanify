@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapPresentingStableSets.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (D : MulFiniteGenerationInput),\n  (let P := SubMulAction.closure D.R ↑D.s;\n    ⟨D, ⟨P.copy D.C ⋯, ⋯⟩⟩) =\n    let P := SubMulAction.closure D.R ↑D.s;\n    ⟨D, ⟨P, ⋯⟩⟩",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapPresentingStableSets.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (D : AddFiniteGenerationInput),\n  (let P := SubAddAction.closure D.R ↑D.s;\n    ⟨D, ⟨P.copy D.C ⋯, ⋯⟩⟩) =\n    let P := SubAddAction.closure D.R ↑D.s;\n    ⟨D, ⟨P, ⋯⟩⟩",

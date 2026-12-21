@@ -97,7 +97,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapSimpleExtensionBases.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (F : Type) [inst : Field F] (E : Type) [inst_1 : Field E] [inst_2 : Algebra F E]\n  (D : PrimitiveAlgebraicGenerator F E), PowerBasisTransportedGenerator (PrimitiveFieldBasis D) = ↑D",
@@ -119,7 +119,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapSimpleExtensionBases.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (F : Type) [inst : Field F] (E : Type) [inst_1 : Field E] [inst_2 : Algebra F E]\n  (D : PrimitiveAlgebraicGenerator F E), PowerBasisTransportedGenerator (PrimitiveAlgebraBasis D) = ↑D",

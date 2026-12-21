@@ -123,7 +123,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapMulGroupCocycleConstructions.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBMulCocycleTransfer0),\n  Sigma.casesOn x fun G snd =>\n    Sigma.casesOn snd fun g snd =>\n      Sigma.casesOn snd fun A snd =>\n        Sigma.casesOn snd fun a snd =>\n          Sigma.casesOn snd fun d snd =>\n            Sigma.casesOn snd fun f snd =>\n              PLift.casesOn snd fun h => ↑(groupCohomology.cocyclesOfIsMulCocycle₁ h) = ⇑Additive.ofMul ∘ f",
@@ -145,7 +145,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapMulGroupCocycleConstructions.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBMulCocycleTransfer1),\n  Sigma.casesOn x fun G snd =>\n    Sigma.casesOn snd fun g snd =>\n      Sigma.casesOn snd fun A snd =>\n        Sigma.casesOn snd fun a snd =>\n          Sigma.casesOn snd fun d snd =>\n            Sigma.casesOn snd fun f snd =>\n              PLift.casesOn snd fun h => ↑(groupCohomology.cocyclesOfIsMulCocycle₂ h) = ⇑Additive.ofMul ∘ f",
@@ -167,7 +167,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapMulGroupCocycleConstructions.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBMulCocycleTransfer2),\n  Sigma.casesOn x fun G snd =>\n    Sigma.casesOn snd fun g snd =>\n      Sigma.casesOn snd fun A snd =>\n        Sigma.casesOn snd fun a snd =>\n          Sigma.casesOn snd fun d snd =>\n            Sigma.casesOn snd fun f snd =>\n              PLift.casesOn snd fun h => ↑(groupCohomology.coboundariesOfIsMulCoboundary₁ h) = ⇑Additive.ofMul ∘ f",
@@ -189,7 +189,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapMulGroupCocycleConstructions.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBMulCocycleTransfer3),\n  Sigma.casesOn x fun G snd =>\n    Sigma.casesOn snd fun g snd =>\n      Sigma.casesOn snd fun A snd =>\n        Sigma.casesOn snd fun a snd =>\n          Sigma.casesOn snd fun d snd =>\n            Sigma.casesOn snd fun f snd =>\n              PLift.casesOn snd fun h => ↑(groupCohomology.coboundariesOfIsMulCoboundary₂ h) = ⇑Additive.ofMul ∘ f",

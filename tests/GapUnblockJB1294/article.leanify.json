@@ -70,7 +70,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1294.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (z : JBModularBasisOf),\n  (let x := z.ag;\n    have x_1 := ⋯;\n    ↑(z.f ((ModN.basis z.b) z.i)).val) =\n    have x := z.ag;\n    have x := ⋯;\n    ↑(z.f ((ModN.mkQ z.n) (z.b z.i))).val",
@@ -92,7 +92,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1294.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (z : JBModularBasisOf),\n  let x := z.ag;\n  have x_1 := ⋯;\n  (ModN.basis z.b) z.i = (ModN.mkQ z.n) (z.b z.i)",

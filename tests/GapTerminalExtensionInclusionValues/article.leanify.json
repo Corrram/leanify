@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapTerminalExtensionInclusionValues.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFTeExInVaVQInputOf C),\n  (CategoryTheory.WithTerminal.inclLiftToTerminal S.F S.h).hom.app S.X = CategoryTheory.CategoryStruct.id (S.F.obj S.X)",

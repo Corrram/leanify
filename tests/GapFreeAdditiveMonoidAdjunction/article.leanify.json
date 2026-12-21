@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapFreeAdditiveMonoidAdjunction.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBAddMonFreeAdjunctionElement),\n  Sigma.casesOn x fun X snd =>\n    Sigma.casesOn snd fun Y x =>\n      have e := AddMonCat.adj.homEquiv X Y;\n      e (e.symm x) = x",

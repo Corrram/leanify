@@ -96,7 +96,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB966.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (z : JBOpenQuotientOf), z.w ((ProfiniteAddGrp.Hom.hom z.f) ↑z.a) = z.w ((ProfiniteAddGrp.Hom.hom z.f) ↑z.a)",
@@ -118,7 +118,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB966.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (z : JBOpenQuotientOf), ↑(ProfiniteAddGrp.ofClosedAddSubgroup z.H).toProfinite.toTop = ↥z.H",
@@ -140,7 +140,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB966.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (z : JBOpenQuotientOf),\n  (ProfiniteAddGrp.Hom.hom (CategoryTheory.CategoryStruct.id (ProfiniteAddGrp.ofClosedAddSubgroup z.H))) z.a = z.a",

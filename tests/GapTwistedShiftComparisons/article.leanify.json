@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapTwistedShiftComparisons.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFTwShCpArQInputOf C),\n  (CategoryTheory.shiftFunctor S.t.Category S.i).map S.f =\n    CategoryTheory.CategoryStruct.comp ((S.t.shiftIso S.i).hom.app S.X)\n      (CategoryTheory.CategoryStruct.comp ((CategoryTheory.shiftFunctor C S.i).map S.f)\n        ((S.t.shiftIso S.i).inv.app S.Y))",

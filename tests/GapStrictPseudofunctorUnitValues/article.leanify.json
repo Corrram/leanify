@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapStrictPseudofunctorUnitValues.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallBicategory C] (S : JFStPsUvQInputOf C),\n  ((CategoryTheory.StrictPseudofunctor.id C).comp S.F).map S.f = S.F.map S.f",

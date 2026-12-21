@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapPresheafHomDescentComponentValues.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFPrHoDeCoVQInputOf C),\n  CategoryTheory.CategoryStruct.comp (CategoryTheory.PresheafHom.IsSheafFor.app S.h S.x ⋯ S.g) (S.G.map S.p.op) =\n    CategoryTheory.CategoryStruct.comp (S.F.map S.p.op)\n      ((S.x (CategoryTheory.CategoryStruct.comp S.p S.g) ⋯).app\n        (Opposite.op (CategoryTheory.Over.mk (CategoryTheory.CategoryStruct.id S.Z))))",

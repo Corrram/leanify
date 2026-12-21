@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapSheafRestrictionComparisons.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (A : JFShRsCpQInputOf C),\n  ((A.F.sheafPushforwardContinuous (↑A.A) A.J A.K).obj A.P).obj = A.F.op.comp A.P.obj",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapSheafRestrictionComparisons.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (A : JFShRsCpQSiteOf C),\n  have e := A.J.uliftYonedaIsoYoneda;\n  CategoryTheory.CategoryStruct.comp (e.hom.app A.X) (e.inv.app A.X) =\n    CategoryTheory.CategoryStruct.id ((CategoryTheory.GrothendieckTopology.uliftYoneda.{0, 0, 0} A.J).obj A.X)",

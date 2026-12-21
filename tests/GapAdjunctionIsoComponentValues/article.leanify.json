@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapAdjunctionIsoComponentValues.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallBicategory C] (S : JFAdIsCpQInputOf C),\n  CategoryTheory.Bicategory.Adj.forget₁.map₂ (CategoryTheory.Bicategory.Adj.iso₂Mk S.l S.r ⋯).hom = S.l.hom",

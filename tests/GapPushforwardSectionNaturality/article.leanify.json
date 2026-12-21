@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapPushforwardSectionNaturality.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (X : Type) [inst : SmallCategory X] (D : LocalPushforwardPoint X),\n  ⟨D,\n      (CategoryTheory.ConcreteCategory.hom\n          (((SheafOfModules.pushforwardNatTrans D.φ D.α).app D.M).val.app (Opposite.op D.U)))\n        D.v⟩ =\n    ⟨D, (CategoryTheory.ConcreteCategory.hom (D.M.val.map (D.α.app D.U).op)) D.v⟩",

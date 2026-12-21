@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapSigmaCofanInjections.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) (S : JFSigCoInQInputOf C), (CategoryTheory.Limits.CofanTypes.sigma S.F).ι { as := S.i } S.x = ⟨S.i, S.x⟩",

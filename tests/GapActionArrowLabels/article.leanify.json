@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapActionArrowLabels.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) (S : JFAcArLblQInputOf C), (CategoryTheory.ActionCategory.homOfPair S.X S.y).hom = S.y",

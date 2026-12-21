@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapLeftExtensionPostcompositionValues.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFLeftExPoVlQInputOf C),\n  (CategoryTheory.StructuredArrow.right ((S.u.leftExtensionPostCompose₂RightAdjoint S.P S.L).obj S.E)).obj S.X =\n    S.G.obj ((CategoryTheory.StructuredArrow.right S.E).obj S.X)",

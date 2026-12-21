@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapHomotopyQuotientFactorizations.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBHomotopyUniversalLift),\n  Sigma.casesOn x fun C snd =>\n    Sigma.casesOn snd fun c snd =>\n      Sigma.casesOn snd fun a snd =>\n        Sigma.casesOn snd fun F snd =>\n          PLift.casesOn snd fun h =>\n            have e :=\n              (ComplexShape.up ℤ).strictUniversalPropertyFixedTargetQuotient JBHomotopyUniversalLiftProperty._proof_1 C\n                C;\n            (HomotopyCategory.quotient C (ComplexShape.up ℤ)).comp (e.lift F h) = F",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapHomotopyQuotientFactorizations.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBQuasiIsoLocalizationFactor),\n  Sigma.casesOn x fun C snd =>\n    Sigma.casesOn snd fun c snd =>\n      Sigma.casesOn snd fun a snd =>\n        Sigma.casesOn snd fun F snd =>\n          Sigma.casesOn snd fun fst snd =>\n            PLift.casesOn (motive := fun x =>\n              PLift F.PreservesHomology × (HomologicalComplex.quasiIso C (ComplexShape.up ℤ)).HasLocalization → Prop)\n              fst\n              (fun u snd =>\n                Prod.casesOn snd fun fst w =>\n                  PLift.casesOn fst fun v =>\n                    have e := F.mapHomologicalComplexUpToQuasiIsoFactors (ComplexShape.up ℤ);\n                    CategoryTheory.CategoryStruct.comp e.hom e.inv =\n                      CategoryTheory.CategoryStruct.id\n                        (HomologicalComplexUpToQuasiIso.Q.comp\n                          (F.mapHomologicalComplexUpToQuasiIso (ComplexShape.up ℤ))))\n              snd",

@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapPointedGaloisColimitIdentity.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFPoGaCoIQInputOf C),\n  (CategoryTheory.PreGaloisCategory.PointedGaloisObject.isColimit S.F).desc\n      (CategoryTheory.PreGaloisCategory.PointedGaloisObject.cocone S.F) =\n    CategoryTheory.CategoryStruct.id (CategoryTheory.PreGaloisCategory.PointedGaloisObject.cocone S.F).pt",

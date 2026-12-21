@@ -175,7 +175,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB785.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (X : Type) [inst : TopologicalSpace X] (z : JBHomotopyChainOf X), (z.F.trans z.G).symm = z.G.symm.trans z.F.symm",
@@ -197,7 +197,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB785.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (X : Type) [inst : TopologicalSpace X] (z : JBHomotopyChainOf X),\n  ((z.F.trans z.G).cast ⋯ ⋯) (z.t, z.x) = (z.F.trans z.G) (z.t, z.x)",
@@ -219,7 +219,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB785.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (X : Type) [inst : TopologicalSpace X] (z : JBHomotopyChainOf X),\n  (ContinuousMap.Homotopy.refl z.f) (z.t, z.x) = z.f z.x",
@@ -241,7 +241,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB785.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (X : Type) [inst : TopologicalSpace X] (z : JBHomotopyChainOf X),\n  (z.F.prodMk z.G) (z.t, z.x) = (z.F.prodMap z.G) (z.t, z.x, z.x)",
@@ -263,7 +263,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB785.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (X : Type) [inst : TopologicalSpace X] (z : JBHomotopyChainOf X),\n  (z.G.comp z.F) (z.t, z.x) = z.G (z.t, z.F (z.t, z.x))",
@@ -285,7 +285,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB785.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (X : Type) [inst : TopologicalSpace X] (z : JBHomotopyChainOf X),\n  (z.G.compContinuousMap z.f) (z.t, z.x) = z.G (z.t, z.f z.x)",

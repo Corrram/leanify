@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapRestrictedModuleObjectMaps.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFReMoObMQInputOf C), ((CategoryTheory.Mod.comap S.f).map S.g).hom = S.g.hom",

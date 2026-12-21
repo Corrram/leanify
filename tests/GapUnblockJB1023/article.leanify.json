@@ -123,7 +123,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1023.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (E : Type) [inst : TopologicalSpace E] (z : JBHomotopyFactorOf E), z.h.toHomotopyEquiv.toFun z.x = z.h z.x",
@@ -145,7 +145,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1023.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (E : Type) [inst : TopologicalSpace E] (z : JBHomotopyFactorOf E),\n  (z.f.prodCongr z.g).toFun (z.x, z.y) = (z.f.toFun z.x, z.g.toFun z.y)",
@@ -167,7 +167,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1023.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (E : Type) [inst : TopologicalSpace E] (z : JBHomotopyFactorOf E),\n  (ContinuousMap.HomotopyEquiv.piCongrRight fun x => z.f).toFun z.a z.n = z.f.toFun (z.a z.n)",
@@ -189,7 +189,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1023.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (E : Type) [inst : TopologicalSpace E] (z : JBHomotopyFactorOf E),\n  (z.f.prodCongr z.g).symm.toFun (z.x, z.y) = (z.f.symm.toFun z.x, z.g.symm.toFun z.y)",

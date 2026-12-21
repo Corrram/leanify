@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1454.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (E : Type) [inst : TopologicalSpace E] (z : JBNestedGroupTopologyOf E),\n  (have x := z.gm;\n    ↑↑((Subgroup.subgroupOfContinuousMulEquivOfLe ⋯).symm z.x)) =\n    have x := z.gm;\n    ↑z.x",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1454.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (E : Type) [inst : TopologicalSpace E] (z : JBNestedGroupTopologyOf E),\n  have x := z.gm;\n  (Subgroup.subgroupOfContinuousMulEquivOfLe ⋯) ((Subgroup.subgroupOfContinuousMulEquivOfLe ⋯).symm z.x) = z.x",

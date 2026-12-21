@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapCoyonedaShrinkLiftRecoveries.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFCoYoShLiVlQInputOf C),\n  have i := (CategoryTheory.shrinkCoyonedaUliftFunctorIso.app (Opposite.op (Opposite.op S.X))).app S.Y;\n  CategoryTheory.CategoryStruct.comp i.hom i.inv =\n    CategoryTheory.CategoryStruct.id\n      (((CategoryTheory.shrinkCoyoneda.{0, 0, 0}.comp\n                ((CategoryTheory.Functor.whiskeringRight Cᵒᵖ Type (Type 1)).obj CategoryTheory.uliftFunctor.{1, 0})).obj\n            (Opposite.op (Opposite.op S.X))).obj\n        S.Y)",

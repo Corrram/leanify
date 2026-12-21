@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapDiagonalStructuredValues.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFDiStVaQInputOf C),\n  ((CategoryTheory.StructuredArrow.ofDiagEquivalence.functor S.X).obj S.A).hom = S.A.hom.2",

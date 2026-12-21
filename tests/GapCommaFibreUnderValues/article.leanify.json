@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapCommaFibreUnderValues.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFCmFbUnQInputOf C),\n  ((CategoryTheory.StructuredArrow.ofCommaSndEquivalenceFunctor S.F S.G S.X).obj S.Z).hom = S.Z.right.hom",

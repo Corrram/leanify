@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapRightLiftWhiskeredUniversalArrowValues.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallBicategory C] (S : JFRiLiWhUnArVQInputOf C),\n  CategoryTheory.Bicategory.RightLift.IsAbsKan.desc (fun {x} => S.h) S.s = (S.h S.u).desc S.s",

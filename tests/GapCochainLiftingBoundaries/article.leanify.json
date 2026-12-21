@@ -58,7 +58,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapCochainLiftingBoundaries.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] [inst_1 : CategoryTheory.Abelian C] (x : CochainSquareLifts C),\n  (let v := x.snd.snd.snd.snd.snd.snd.snd;\n    let n := v.snd.2;\n    ⟨x.snd.fst.X n, ⟨x.snd.snd.fst.X (n + 1), (↑(CochainComplex.Lifting.cocycle₁' ⋯ v.snd.1)).v n (n + 1) ⋯⟩⟩) =\n    let v := x.snd.snd.snd.snd.snd.snd.snd;\n    let n := v.snd.2;\n    ⟨x.snd.fst.X n,\n      ⟨x.snd.snd.fst.X (n + 1),\n        (CochainComplex.HomComplex.δ 0 1 (CochainComplex.Lifting.cochain₀ ⋯ v.snd.1)).v n (n + 1) ⋯⟩⟩",

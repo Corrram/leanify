@@ -97,7 +97,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1231.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (E : Type) [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E] (z : JBConnectionShiftOf E),\n  have x := ⋯;\n  (z.D.difference z.C z.x) 0 = 0",
@@ -119,7 +119,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1231.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (E : Type) [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E] (z : JBConnectionShiftOf E),\n  have x := ⋯;\n  (z.D.difference z.C z.x) (z.v + z.v) = (z.D.difference z.C z.x) z.v + (z.D.difference z.C z.x) z.v",
@@ -141,7 +141,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1231.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (E : Type) [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E] (z : JBConnectionShiftOf E),\n  ContMDiffCovariantDerivativeOn E 1 (↑z.D) Set.univ ↔ z.D.ContMDiffCovariantDerivative 1",

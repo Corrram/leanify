@@ -97,7 +97,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapAdicSequenceMaps.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBAdicSequenceValue),\n  Sigma.casesOn x fun R snd =>\n    Sigma.casesOn snd fun r snd =>\n      Sigma.casesOn snd fun I snd =>\n        Prod.casesOn snd fun f n =>\n          (AdicCompletion.eval I R n) ((AdicCompletion.mk I R) f) =\n            (AdicCompletion.incl I R) ((AdicCompletion.mkₐ I) f) n",
@@ -119,7 +119,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapAdicSequenceMaps.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBAdicSequenceAction),\n  Sigma.casesOn x fun R snd =>\n    Sigma.casesOn snd fun r snd =>\n      Sigma.casesOn snd fun I snd =>\n        Prod.casesOn snd fun f x =>\n          ((AdicCompletion.map I) f) ((AdicCompletion.mk I R) x) =\n            (AdicCompletion.mk I R) ((AdicCompletion.AdicCauchySequence.map I f) x)",
@@ -141,7 +141,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapAdicSequenceMaps.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBAdicSequenceConstant),\n  Sigma.casesOn x fun R snd =>\n    Sigma.casesOn snd fun r snd =>\n      Sigma.casesOn snd fun I snd =>\n        Prod.casesOn snd fun x n => ↑(AdicCompletion.AdicCauchySequence.mk I R (fun x_1 => x) ⋯) n = x",

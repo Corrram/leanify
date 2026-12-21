@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapRestrictedCostructuredForgetValues.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFReCoFoVaQInputOf C),\n  ((CategoryTheory.MorphismProperty.CostructuredArrow.forget S.P S.Q S.F S.X).obj S.A).hom = S.A.hom",

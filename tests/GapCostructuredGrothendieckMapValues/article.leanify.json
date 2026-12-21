@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapCostructuredGrothendieckMapValues.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFCoGrMaVQInputOf C),\n  (CategoryTheory.CostructuredArrow.mapCompιCompGrothendieckProj S.F S.f).hom.app S.A =\n    CategoryTheory.CategoryStruct.id S.A.left",

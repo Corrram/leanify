@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapFormalSummandTransport.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFFoSuTrQInputOf C), (S.X.objIsoOfEq ⋯).hom = CategoryTheory.eqToHom ⋯",

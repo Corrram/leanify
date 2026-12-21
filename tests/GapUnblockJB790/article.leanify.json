@@ -174,7 +174,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB790.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (z : JBSequenceCoordinateOf),\n  (have x := ⋯;\n    (lp.evalCLM ℝ (fun x => ℝ) z.p z.i) z.x) =\n    (lp.evalₗ (fun x => ℝ) z.p z.i) z.x",
@@ -195,7 +195,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB790.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (z : JBSequenceCoordinateOf),\n  (have x := ⋯;\n    (lp.evalCLM ℝ (fun x => ℝ) z.p z.i) z.x) =\n    (lp.coeFnAddMonoidHom (fun x => ℝ) z.p) z.x z.i",
@@ -216,7 +216,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB790.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (z : JBSequenceCoordinateOf),\n  (have x := ⋯;\n    (lp.evalCLM ℝ (fun x => ℝ) z.p z.i) z.x) =\n    ↑((lp.linearMapOfLE ℝ (fun x => ℝ) ⋯) z.x) z.i",
@@ -238,7 +238,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB790.Proofs",
    "meaningful": "True",
    "lean": "∀ (z : JBSequenceCoordinateOf), ‖lp.toNorm z.x‖ = ‖z.x‖",
    "justification": "GapUnblockJB790.Proofs.proof3",
@@ -259,7 +259,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB790.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (z : JBSequenceCoordinateOf), (lpSubmodule ℝ (fun x => ℝ) z.p).toAddSubgroup = lp (fun x => ℝ) z.p",
@@ -281,7 +281,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB790.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (z : JBSequenceCoordinateOf), (lpInftySubalgebra ℝ fun x => ℝ).toSubring = lpInftySubring fun x => ℝ",

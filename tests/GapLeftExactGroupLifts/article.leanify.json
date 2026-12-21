@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapLeftExactGroupLifts.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBLeftExactGroupinverse),\n  Sigma.casesOn x fun C snd =>\n    Sigma.casesOn snd fun c snd =>\n      Sigma.casesOn snd fun a snd =>\n        Prod.casesOn snd fun fst F =>\n          PLift.casesOn fst fun b =>\n            AddCommGrpCat.leftExactFunctorForgetEquivalence.inverse.map (CategoryTheory.CategoryStruct.id F) =\n              CategoryTheory.CategoryStruct.id (AddCommGrpCat.leftExactFunctorForgetEquivalence.inverse.obj F)",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapLeftExactGroupLifts.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBLeftExactGroupinverseAux),\n  Sigma.casesOn x fun C snd =>\n    Sigma.casesOn snd fun c snd =>\n      Sigma.casesOn snd fun a snd =>\n        Prod.casesOn snd fun fst F =>\n          PLift.casesOn fst fun b =>\n            AddCommGrpCat.leftExactFunctorForgetEquivalence.inverseAux.map (CategoryTheory.CategoryStruct.id F) =\n              CategoryTheory.CategoryStruct.id (AddCommGrpCat.leftExactFunctorForgetEquivalence.inverseAux.obj F)",

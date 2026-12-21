@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapSectionLimitComparisons.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBLimitTypeSections),\n  Sigma.casesOn x fun C snd =>\n    Sigma.casesOn snd fun c snd =>\n      Sigma.casesOn snd fun F snd =>\n        Sigma.casesOn snd fun a snd =>\n          Prod.casesOn snd fun h x =>\n            have e := CategoryTheory.Limits.Types.isLimitEquivSections h;\n            e (e.symm x) = x",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapSectionLimitComparisons.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBLiftedTypeSections),\n  Sigma.casesOn x fun C snd =>\n    Sigma.casesOn snd fun c snd =>\n      Sigma.casesOn snd fun F x =>\n        have e := CategoryTheory.Limits.Types.sectionsEquiv F;\n        e.symm (e x) = x",

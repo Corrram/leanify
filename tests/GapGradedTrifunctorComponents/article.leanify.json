@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapGradedTrifunctorComponents.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFGrTrCpQInputOf C),\n  (((CategoryTheory.GradedObject.mapTrifunctorMapNatTrans S.f S.I S.J S.K).app S.X).app S.Y).app S.Z (S.i, S.j, S.k) =\n    ((S.f.app (S.X S.i)).app (S.Y S.j)).app (S.Z S.k)",

@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1691.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (z : JBDoldKanDecompositionOf),\n  (z.f.preComp z.g).φ = CategoryTheory.CategoryStruct.comp (z.g.app (Opposite.op { len := z.n + 1 })) z.f.φ",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1691.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (z : JBDoldKanDecompositionOf), (z.f.postComp z.h).φ = CategoryTheory.CategoryStruct.comp z.f.φ z.h",

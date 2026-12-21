@@ -97,7 +97,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapMonicRootCoordinates.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBMonicRootCoordinates),\n  Sigma.casesOn x fun R snd =>\n    Sigma.casesOn snd fun r snd =>\n      Sigma.casesOn snd fun S snd =>\n        Sigma.casesOn snd fun s snd =>\n          Sigma.casesOn snd fun a snd =>\n            Sigma.casesOn snd fun f snd =>\n              Prod.casesOn snd fun h x =>\n                have e := h.basis.repr;\n                e.symm (e x) = x",
@@ -119,7 +119,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapMonicRootCoordinates.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBMonicRootSum0),\n  Sigma.casesOn x fun R snd =>\n    Sigma.casesOn snd fun r snd =>\n      Sigma.casesOn snd fun S snd =>\n        Sigma.casesOn snd fun s snd =>\n          Sigma.casesOn snd fun a snd =>\n            Sigma.casesOn snd fun f snd =>\n              Prod.casesOn snd fun h snd =>\n                Prod.casesOn snd fun x y =>\n                  have f := h.modByMonicHom;\n                  f (x + y) = f x + f y",
@@ -141,7 +141,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapMonicRootCoordinates.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBMonicRootSum1),\n  Sigma.casesOn x fun R snd =>\n    Sigma.casesOn snd fun r snd =>\n      Sigma.casesOn snd fun S snd =>\n        Sigma.casesOn snd fun s snd =>\n          Sigma.casesOn snd fun a snd =>\n            Sigma.casesOn snd fun f snd =>\n              Prod.casesOn snd fun h snd =>\n                Prod.casesOn snd fun x y =>\n                  have f := h.liftPolyₗ LinearMap.id;\n                  f (x + y) = f x + f y",

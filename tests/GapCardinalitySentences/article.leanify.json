@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapCardinalitySentences.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBCardinalitySentence),\n  Sigma.casesOn x fun L snd =>\n    Sigma.casesOn snd fun k snd => Prod.casesOn snd fun s n => Fin k ⊨ FirstOrder.Language.Sentence.cardGe L n ↔ n ≤ k",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapCardinalitySentences.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBOrderSymbol),\n  Sigma.casesOn x fun L snd =>\n    Sigma.casesOn snd fun o snd =>\n      Prod.casesOn snd fun fst x =>\n        Subtype.casesOn fst fun s h => FirstOrder.Language.Structure.RelMap FirstOrder.Language.leSymb x ↔ x 0 ≤ x 1",

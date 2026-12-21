@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapExponentialCategoryFunctorValues.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFExCaFnVQInputOf C),\n  ((CategoryTheory.Cat.exp ↑↧C).map S.G.toCatHom).toFunctor.obj S.F = S.F.comp S.G",

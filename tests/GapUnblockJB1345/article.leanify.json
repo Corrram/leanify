@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1345.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (z : JBSignIsometryOf),\n  (z.B (LinearMap.BilinForm.Isometry.Simps.apply z.f z.x)) (LinearMap.BilinForm.Isometry.Simps.apply z.f z.y) =\n    (z.B z.x) z.y",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1345.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (z : JBSignIsometryOf),\n  have x := z.fi;\n  (QuadraticMap.weightedSumSquares ℝ z.w) (QuadraticMap.Isometry.Simps.apply z.g z.y) =\n    (QuadraticMap.weightedSumSquares ℝ z.w) z.y",

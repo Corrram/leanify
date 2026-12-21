@@ -97,7 +97,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1146.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (E : Type) [inst : NormedAddGroup E] (z : JBUltraRadiusOf E),\n  (have x := ⋯;\n    ↑(IsUltrametricDist.ball_openAddSubgroup E ⋯)) =\n    Metric.ball 0 z.r",
@@ -119,7 +119,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1146.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (E : Type) [inst : NormedAddGroup E] (z : JBUltraRadiusOf E),\n  have x := ⋯;\n  ↑(IsUltrametricDist.closedBall_openAddSubgroup E ⋯) = Metric.closedBall 0 z.r",
@@ -141,7 +141,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1146.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (E : Type) [inst : NormedAddGroup E] (z : JBUltraRadiusOf E), IsOpen (Metric.closedBall 0 z.r)",

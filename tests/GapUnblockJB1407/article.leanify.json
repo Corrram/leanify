@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1407.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (z : JBPositiveFourierModesOf),\n  Polynomial.toAddCircle (z.p * z.p) = Polynomial.toAddCircle z.p * Polynomial.toAddCircle z.p",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1407.Proofs",
    "meaningful": "True",
    "lean": "∀ (z : JBPositiveFourierModesOf), Continuous ⇑(Polynomial.toAddCircle z.p)",
    "justification": "GapUnblockJB1407.Proofs.proof1",

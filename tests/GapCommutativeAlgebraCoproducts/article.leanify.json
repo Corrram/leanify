@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapCommutativeAlgebraCoproducts.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (R : Type) [inst : CommRing R] (D : AlgebraTensorCocone R),\n  (have f := D.snd.snd.snd.1;\n    have g := D.snd.snd.snd.2;\n    have c := CategoryTheory.Limits.BinaryCofan.mk f g;\n    CategoryTheory.Arrow.mk\n      (CategoryTheory.CategoryStruct.comp (D.fst.binaryCofan D.snd.fst).inl\n        ((D.fst.binaryCofanIsColimit D.snd.fst).desc c))) =\n    CategoryTheory.Arrow.mk D.snd.snd.snd.1",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapCommutativeAlgebraCoproducts.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (R : Type) [inst : CommRing R] (D : AlgebraTensorCocone R),\n  (have f := D.snd.snd.snd.1;\n    have g := D.snd.snd.snd.2;\n    have c := CategoryTheory.Limits.BinaryCofan.mk f g;\n    CategoryTheory.Arrow.mk\n      (CategoryTheory.CategoryStruct.comp (D.fst.binaryCofan D.snd.fst).inr\n        ((D.fst.binaryCofanIsColimit D.snd.fst).desc c))) =\n    CategoryTheory.Arrow.mk D.snd.snd.snd.2",

@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapZeroMapMonoFactorisations.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFZeMoFaQInputOf C),\n  (have F := CategoryTheory.Limits.monoFactorisationZero S.X S.Y;\n    CategoryTheory.CategoryStruct.comp F.e F.m) =\n    0",

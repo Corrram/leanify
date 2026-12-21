@@ -97,7 +97,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1242.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (K : Type) [inst : Field K] (z : JBSymTensorTestOf K),\n  (let x := z.add;\n    let x_1 := z.modu;\n    z.φ (z.a • (SymmetricPower.tprod K) z.f)) =\n    have x := z.add;\n    have x := z.modu;\n    z.a * z.φ ((SymmetricPower.tprod K) z.f)",
@@ -119,7 +119,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1242.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (K : Type) [inst : Field K] (z : JBSymTensorTestOf K),\n  let x := z.add;\n  have x_1 := z.modu;\n  SymmetricPower.Rel K z.I z.E ((PiTensorProduct.tprod K) z.f) ((PiTensorProduct.tprod K) fun i => z.f (z.e i))",
@@ -141,7 +141,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1242.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (K : Type) [inst : Field K] (z : JBSymTensorTestOf K),\n  let x := z.add;\n  have x_1 := z.modu;\n  (⨂ₛ[K] (i : z.I), z.f (z.e i)) = (SymmetricPower.tprod K) z.f",

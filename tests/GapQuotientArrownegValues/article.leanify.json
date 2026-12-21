@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapQuotientArrownegValues.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFQuArnegVlQInputOf C),\n  CategoryTheory.Quotient.Preadditive.neg S.r ⋯ ((CategoryTheory.Quotient.functor S.r).map S.f) =\n    (CategoryTheory.Quotient.functor S.r).map (-S.f)",

@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1757.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (z : JBSegalKanComponentsOf),\n  z.h.isPointwiseRightKanExtensionAt z.n = z.h.isPointwiseRightKanExtension (Opposite.op { len := z.n })",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1757.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (z : JBSegalKanComponentsOf),\n  (CategoryTheory.ConcreteCategory.hom ((z.h.isPointwiseRightKanExtensionAt z.n).lift z.s)) z.x =\n    SSet.StrictSegal.isPointwiseRightKanExtensionAt.lift z.h z.s z.x",

@@ -70,7 +70,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapAlgebraCoconeEvaluations.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (D : CoconeEvalAlgebraInput),\n  ⟨D, (DirectLimit.Algebra.lift D.G D.f D.P D.g ⋯) ((DirectLimit.Algebra.of D.G D.f D.i) D.v)⟩ = ⟨D, (D.g D.i) D.v⟩",
@@ -92,7 +92,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapAlgebraCoconeEvaluations.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (D : CoconeEvalNonUnitalAlgebraInput),\n  ⟨D, (DirectLimit.NonUnitalAlgebra.lift D.G D.f D.P D.g ⋯) ((DirectLimit.NonUnitalAlgebra.of D.G D.f D.i) D.v)⟩ =\n    ⟨D, (D.g D.i) D.v⟩",

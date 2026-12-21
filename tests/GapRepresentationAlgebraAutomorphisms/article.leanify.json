@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapRepresentationAlgebraAutomorphisms.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBRepAlgebraAut0),\n  Sigma.casesOn x fun R snd =>\n    Sigma.casesOn snd fun r snd =>\n      Sigma.casesOn snd fun S snd =>\n        Sigma.casesOn snd fun s snd =>\n          Sigma.casesOn snd fun a snd => Prod.casesOn snd fun f x => ((Rep.ofAlgebraAut R S).ρ f) x = f x",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapRepresentationAlgebraAutomorphisms.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBRepAlgebraAut1),\n  Sigma.casesOn x fun R snd =>\n    Sigma.casesOn snd fun r snd =>\n      Sigma.casesOn snd fun S snd =>\n        Sigma.casesOn snd fun s snd =>\n          Sigma.casesOn snd fun a snd =>\n            Prod.casesOn snd fun f x =>\n              ↑(Additive.toMul (((Rep.ofAlgebraAutOnUnits R S).ρ f) (Additive.ofMul x))) = f ↑x",

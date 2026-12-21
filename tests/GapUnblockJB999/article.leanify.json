@@ -96,7 +96,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB999.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (z : JBCliffordSumOf),\n  have x := z.hR;\n  let x_1 := z.hA;\n  (CliffordAlgebra.ofBaseChangeAux (↑z.A) z.Q) ((CliffordAlgebra.ι z.Q) z.x) =\n    (CliffordAlgebra.ι (QuadraticForm.baseChange (↑z.A) z.Q)) (1 ⊗ₜ[↑z.R] z.x)",
@@ -118,7 +118,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB999.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (z : JBCliffordSumOf),\n  have x := z.hR;\n  let x_1 := z.hA;\n  (CliffordAlgebra.equivBaseChange (↑z.A) z.Q)\n      ((CliffordAlgebra.ι (QuadraticForm.baseChange (↑z.A) z.Q)) (z.u ⊗ₜ[↑z.R] z.x)) =\n    z.u ⊗ₜ[↑z.R] (CliffordAlgebra.ι z.Q) z.x",
@@ -140,7 +140,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB999.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (z : JBCliffordSumOf),\n  have x := z.hR;\n  let x_1 := z.hA;\n  (CliffordAlgebra.equivBaseChange (↑z.A) z.Q).symm (z.u ⊗ₜ[↑z.R] (CliffordAlgebra.ι z.Q) z.x) =\n    (CliffordAlgebra.ι (QuadraticForm.baseChange (↑z.A) z.Q)) (z.u ⊗ₜ[↑z.R] z.x)",

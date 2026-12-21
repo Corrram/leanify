@@ -175,7 +175,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapDistributiveActionEvaluations.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (G : Type) [inst : Group G] (M : Type) [inst_1 : Monoid M] (D : MulDistributiveMark G M),\n  ((MulDistribMulAction.toMonoidEnd G M) D.2.1) D.2.2 = ((MulDistribMulAction.toMulAut G M) D.2.1) D.2.2",
@@ -197,7 +197,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapDistributiveActionEvaluations.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (G : Type) [inst : Group G] (M : Type) [inst_1 : Monoid M] (D : MulDistributiveMark G M),\n  ((Monoid.End.equiv M) ((MulDistribMulAction.toMonoidEnd G M) D.2.1)) D.2.2 =\n    ((MulDistribMulAction.toMulAut G M) D.2.1) D.2.2",
@@ -219,7 +219,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapDistributiveActionEvaluations.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (G : Type) [inst : Group G] (M : Type) [inst_1 : AddMonoid M] (D : AddDistributiveMark G M),\n  ((DistribMulAction.toAddMonoidEnd G M) D.2.1) D.2.2 =\n    (Multiplicative.toAdd ((DistribMulAction.toAddAut G M) D.2.1)) D.2.2",
@@ -241,7 +241,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapDistributiveActionEvaluations.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (G : Type) [inst : Group G] (M : Type) [inst_1 : AddMonoid M] (D : AddDistributiveMark G M),\n  ((AddMonoid.End.equiv M) ((DistribMulAction.toAddMonoidEnd G M) D.2.1)) D.2.2 =\n    (Multiplicative.toAdd ((DistribMulAction.toAddAut G M) D.2.1)) D.2.2",

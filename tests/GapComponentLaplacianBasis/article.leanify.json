@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapComponentLaplacianBasis.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBLaplacianIndicator),\n  Sigma.casesOn x fun V snd =>\n    Prod.casesOn snd fun v snd =>\n      Prod.casesOn snd fun d snd =>\n        Sigma.casesOn snd fun G snd =>\n          Prod.casesOn snd fun a snd =>\n            Prod.casesOn snd fun b x => ↑(G.lapMatrix_ker_basis_aux (G.connectedComponentMk x)) x = 1",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapComponentLaplacianBasis.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBLaplacianBasis),\n  Sigma.casesOn x fun V snd =>\n    Prod.casesOn snd fun v snd =>\n      Prod.casesOn snd fun d snd =>\n        Sigma.casesOn snd fun G snd =>\n          Prod.casesOn snd fun a snd =>\n            Prod.casesOn snd fun b c => G.lapMatrix_ker_basis c = G.lapMatrix_ker_basis_aux c",

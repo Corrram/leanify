@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapListQuotientSuccessors.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBListQuotientInner),\n  Sigma.casesOn x fun R snd =>\n    Sigma.casesOn snd fun r snd =>\n      Sigma.casesOn snd fun M snd =>\n        Sigma.casesOn snd fun m snd =>\n          Sigma.casesOn snd fun a snd =>\n            Sigma.casesOn snd fun u snd =>\n              Sigma.casesOn snd fun l x =>\n                have e := Submodule.quotOfListConsSMulTopEquivQuotSMulTopInner M u l;\n                e.symm (e x) = x",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapListQuotientSuccessors.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBListQuotientOuter),\n  Sigma.casesOn x fun R snd =>\n    Sigma.casesOn snd fun r snd =>\n      Sigma.casesOn snd fun M snd =>\n        Sigma.casesOn snd fun m snd =>\n          Sigma.casesOn snd fun a snd =>\n            Sigma.casesOn snd fun u snd =>\n              Sigma.casesOn snd fun l x =>\n                have e := Submodule.quotOfListConsSMulTopEquivQuotSMulTopOuter M u l;\n                e.symm (e x) = x",

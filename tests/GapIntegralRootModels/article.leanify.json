@@ -97,7 +97,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapIntegralRootModels.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBIntegralModel0),\n  Sigma.casesOn x fun R snd =>\n    Sigma.casesOn snd fun r snd =>\n      Sigma.casesOn snd fun S snd =>\n        Sigma.casesOn snd fun s snd =>\n          Sigma.casesOn snd fun a snd =>\n            Prod.casesOn snd fun fst snd =>\n              PLift.casesOn fst fun d =>\n                Prod.casesOn snd fun fst snd =>\n                  PLift.casesOn fst fun e =>\n                    Prod.casesOn snd fun fst snd =>\n                      PLift.casesOn fst fun t =>\n                        Prod.casesOn snd fun fst snd =>\n                          PLift.casesOn fst fun c =>\n                            Sigma.casesOn snd fun x snd =>\n                              Prod.casesOn snd fun fst snd =>\n                                PLift.casesOn fst fun h =>\n                                  PLift.casesOn snd fun k => (IsAdjoinRoot.mkOfAdjoinEqTop h k).root = x",
@@ -119,7 +119,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapIntegralRootModels.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBIntegralModel1),\n  Sigma.casesOn x fun R snd =>\n    Sigma.casesOn snd fun r snd =>\n      Sigma.casesOn snd fun S snd =>\n        Sigma.casesOn snd fun s snd =>\n          Sigma.casesOn snd fun a snd =>\n            Prod.casesOn snd fun fst snd =>\n              PLift.casesOn fst fun d =>\n                Prod.casesOn snd fun fst snd =>\n                  PLift.casesOn fst fun e =>\n                    Prod.casesOn snd fun fst snd =>\n                      PLift.casesOn fst fun t =>\n                        Prod.casesOn snd fun fst snd =>\n                          PLift.casesOn fst fun c =>\n                            Sigma.casesOn snd fun x snd =>\n                              Prod.casesOn snd fun fst snd =>\n                                PLift.casesOn fst fun h =>\n                                  PLift.casesOn snd fun k => (IsAdjoinRootMonic.mkOfAdjoinEqTop h k).root = x",
@@ -141,7 +141,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapIntegralRootModels.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBFreeMonicModel),\n  Sigma.casesOn x fun R snd =>\n    Sigma.casesOn snd fun r snd =>\n      Sigma.casesOn snd fun S snd =>\n        Sigma.casesOn snd fun s snd =>\n          Sigma.casesOn snd fun a snd =>\n            Prod.casesOn snd fun fst snd =>\n              PLift.casesOn fst fun d =>\n                Prod.casesOn snd fun fst snd =>\n                  PLift.casesOn fst fun e =>\n                    Sigma.casesOn snd fun x snd =>\n                      PLift.casesOn snd fun h => (IsAdjoinRootMonic.mkOfAdjoinEqTop' h).root = x",

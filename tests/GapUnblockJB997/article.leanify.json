@@ -97,7 +97,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB997.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (z : JBCliffordParityOf),\n  (CliffordAlgebra.evenToNeg z.Q (-z.Q) ⋯) (((CliffordAlgebra.even.ι z.Q).bilin z.x) z.y) =\n    -((CliffordAlgebra.even.ι (-z.Q)).bilin z.x) z.y",
@@ -119,7 +119,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB997.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (z : JBCliffordParityOf),\n  (CliffordAlgebra.evenEquivEvenNeg z.Q).symm ((CliffordAlgebra.evenEquivEvenNeg z.Q) z.b) = z.b",
@@ -141,7 +141,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB997.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (z : JBCliffordParityOf),\n  have g := CliffordAlgebra.evenToNeg z.Q (-z.Q) ⋯;\n  (CliffordAlgebra.even.lift z.Q) ((CliffordAlgebra.even.ι z.Q).compr₂ g) = g",

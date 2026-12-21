@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapPointYonedaFiberValues.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFPoiYoFiVQInputOf C),\n  (CategoryTheory.ConcreteCategory.hom (S.Φ.shrinkYonedaCompPresheafFiberIso.inv.app S.X)) S.x =\n    (CategoryTheory.ConcreteCategory.hom (S.Φ.toPresheafFiber S.X S.x (CategoryTheory.shrinkYoneda.{0, 0, 0}.obj S.X)))\n      (CategoryTheory.shrinkYonedaObjObjEquiv.symm (CategoryTheory.CategoryStruct.id S.X))",

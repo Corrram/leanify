@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapSumFunctorLeftComparisonValues.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFSuFuLeCvVQInputOf C),\n  (CategoryTheory.Sum.functorEquivFunctorCompFstIso.hom.app S.F).app S.X =\n    CategoryTheory.CategoryStruct.id\n      ((((CategoryTheory.Sum.functorEquiv C S.D S.E).functor.comp\n                (CategoryTheory.Prod.fst (CategoryTheory.Functor C S.E) (CategoryTheory.Functor S.D S.E))).obj\n            S.F).obj\n        S.X)",

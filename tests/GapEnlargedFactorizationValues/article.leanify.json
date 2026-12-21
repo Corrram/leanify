@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapEnlargedFactorizationValues.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFEnFaVaVlQInputOf C), (S.u.ofLE ⋯ ⋯).Z = S.u.Z",

@@ -123,7 +123,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1005.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (z : JBExteriorFamilyOf), ExteriorAlgebra.algebraMapInv ((algebraMap (↑z.R) (ExteriorAlgebra ↑z.R ↑z.V)) z.r) = z.r",
@@ -145,7 +145,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1005.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (z : JBExteriorFamilyOf),\n  have e := ExteriorAlgebra.invertibleAlgebraMapEquiv (↑z.V) z.r;\n  e (e.symm z.hr) = z.hr",
@@ -167,7 +167,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1005.Proofs",
    "meaningful": "True",
    "lean": "∀ (z : JBExteriorFamilyOf), ExteriorAlgebra.ιInv ((ExteriorAlgebra.ι ↑z.R) z.v) = z.v",
    "justification": "GapUnblockJB1005.Proofs.proof2",
@@ -188,7 +188,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1005.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (z : JBExteriorFamilyOf),\n  let x := Module.compHom (↑z.V) ((RingHom.id ↑z.R).fromOpposite ⋯);\n  have x_1 := ⋯;\n  ExteriorAlgebra.toTrivSqZeroExt ((ExteriorAlgebra.ι ↑z.R) z.v) = TrivSqZeroExt.inr z.v",

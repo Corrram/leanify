@@ -70,7 +70,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1692.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (z : JBDoldKanKaroubiOf),\n  z.v\n      (CategoryTheory.CategoryStruct.comp (AlgebraicTopology.DoldKan.Γ₂N₁.app z.X).hom\n        (AlgebraicTopology.DoldKan.Γ₂N₁.app z.X).inv) =\n    z.v\n      (CategoryTheory.CategoryStruct.id\n        ((CategoryTheory.Idempotents.toKaroubi (CategoryTheory.SimplicialObject AddCommGrpCat)).obj z.X))",
@@ -92,7 +92,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1692.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (z : JBDoldKanKaroubiOf),\n  (AlgebraicTopology.DoldKan.Γ₂N₁.app z.X).inv = AlgebraicTopology.DoldKan.Γ₂N₁.natTrans.app z.X",

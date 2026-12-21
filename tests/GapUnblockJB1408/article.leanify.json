@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1408.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (E : Type) [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E] (z : JBAdditiveNormViewOf E),\n  (normGroupNorm (Multiplicative E)) (Multiplicative.ofAdd z.x) = (normAddGroupNorm E) z.x",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1408.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (E : Type) [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E] (z : JBAdditiveNormViewOf E),\n  (normGroupNorm (Multiplicative E)) (Multiplicative.ofAdd z.x * Multiplicative.ofAdd z.y) =\n    (normAddGroupNorm E) (z.x + z.y)",

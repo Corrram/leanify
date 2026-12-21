@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapCostructuredArrowBaseChange.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (A : JFCosBCtQInputOf C),\n  ((CategoryTheory.CostructuredArrow.map₂ A.t A.a).obj A.S).left = A.F.obj A.S.left",

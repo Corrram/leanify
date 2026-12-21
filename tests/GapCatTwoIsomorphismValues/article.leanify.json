@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapCatTwoIsomorphismValues.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFCtTwIsVlQInputOf C),\n  (CategoryTheory.Cat.Hom.toNatIso S.e).hom.app S.X = S.e.hom.toNatTrans.app S.X",

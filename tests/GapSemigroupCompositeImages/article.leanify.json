@@ -123,7 +123,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapSemigroupCompositeImages.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (D : SemigrpMarkedComposite),\n  ⟨D.snd.snd.fst,\n      (Semigrp.Hom.hom (CategoryTheory.CategoryStruct.comp D.snd.snd.snd.1 D.snd.snd.snd.2.1)) D.snd.snd.snd.2.2⟩ =\n    ⟨D.snd.snd.fst, (Semigrp.Hom.hom D.snd.snd.snd.2.1) ((Semigrp.Hom.hom D.snd.snd.snd.1) D.snd.snd.snd.2.2)⟩",
@@ -145,7 +145,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapSemigroupCompositeImages.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (D : AddSemigrpMarkedComposite),\n  ⟨D.snd.snd.fst,\n      (AddSemigrp.Hom.hom (CategoryTheory.CategoryStruct.comp D.snd.snd.snd.1 D.snd.snd.snd.2.1)) D.snd.snd.snd.2.2⟩ =\n    ⟨D.snd.snd.fst, (AddSemigrp.Hom.hom D.snd.snd.snd.2.1) ((AddSemigrp.Hom.hom D.snd.snd.snd.1) D.snd.snd.snd.2.2)⟩",
@@ -167,7 +167,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapSemigroupCompositeImages.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (D : MagmaCatMarkedComposite),\n  ⟨D.snd.snd.fst,\n      (MagmaCat.Hom.hom (CategoryTheory.CategoryStruct.comp D.snd.snd.snd.1 D.snd.snd.snd.2.1)) D.snd.snd.snd.2.2⟩ =\n    ⟨D.snd.snd.fst, (MagmaCat.Hom.hom D.snd.snd.snd.2.1) ((MagmaCat.Hom.hom D.snd.snd.snd.1) D.snd.snd.snd.2.2)⟩",
@@ -189,7 +189,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapSemigroupCompositeImages.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (D : AddMagmaCatMarkedComposite),\n  ⟨D.snd.snd.fst,\n      (AddMagmaCat.Hom.hom (CategoryTheory.CategoryStruct.comp D.snd.snd.snd.1 D.snd.snd.snd.2.1)) D.snd.snd.snd.2.2⟩ =\n    ⟨D.snd.snd.fst, (AddMagmaCat.Hom.hom D.snd.snd.snd.2.1) ((AddMagmaCat.Hom.hom D.snd.snd.snd.1) D.snd.snd.snd.2.2)⟩",

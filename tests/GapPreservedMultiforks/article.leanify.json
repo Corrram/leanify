@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapPreservedMultiforks.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBEndoPreservesMultifork),\n  Sigma.casesOn x fun C snd =>\n    Sigma.casesOn snd fun c snd =>\n      Sigma.casesOn snd fun J snd =>\n        Sigma.casesOn snd fun D snd =>\n          Sigma.casesOn snd fun a snd =>\n            Sigma.casesOn snd fun F snd =>\n              Prod.casesOn snd fun h snd =>\n                PLift.casesOn snd fun k =>\n                  (a.isLimitMapOfPreserves F h).lift (a.map F) = CategoryTheory.CategoryStruct.id (a.map F).pt",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapPreservedMultiforks.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBEndoPreservesMulticofork),\n  Sigma.casesOn x fun C snd =>\n    Sigma.casesOn snd fun c snd =>\n      Sigma.casesOn snd fun J snd =>\n        Sigma.casesOn snd fun D snd =>\n          Sigma.casesOn snd fun a snd =>\n            Sigma.casesOn snd fun F snd =>\n              Prod.casesOn snd fun h snd =>\n                PLift.casesOn snd fun k =>\n                  (a.isColimitMapOfPreserves F h).desc (a.map F) = CategoryTheory.CategoryStruct.id (a.map F).pt",

@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapSolidModuleTests.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBSolidModuleTest),\n  Prod.casesOn x fun A S =>\n    CondensedMod.IsSolid (ULift.{1, 0} ℤ) A →\n      Function.Bijective\n        ⇑(CategoryTheory.ConcreteCategory.hom\n            ((CategoryTheory.yoneda.obj A).map ((Condensed.profiniteSolidification (ULift.{1, 0} ℤ)).app S).op))",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapSolidModuleTests.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBSolidPointwise),\n  have S := x;\n  let e :=\n    CategoryTheory.Functor.RightExtension.mk (Condensed.profiniteSolid (ULift.{1, 0} ℤ))\n      (Condensed.profiniteSolidCounit (ULift.{1, 0} ℤ));\n  let c := e.coneAt S;\n  (Condensed.profiniteSolidIsPointwiseRightKanExtension (ULift.{1, 0} ℤ) S).lift c =\n    CategoryTheory.CategoryStruct.id c.pt",

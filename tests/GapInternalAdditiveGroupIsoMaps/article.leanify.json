@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapInternalAdditiveGroupIsoMaps.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFAdGrInMQInputOf C),\n  (CategoryTheory.AddGrp.mkIso S.e ⋯ ⋯).hom = CategoryTheory.AddGrp.homMk'' S.e.hom ⋯ ⋯",

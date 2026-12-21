@@ -96,7 +96,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1054.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (z : JBOpenSectionGlueOf),\n  (let x := z.hC;\n    have x_1 := ⋯;\n    z.w\n      (CategoryTheory.CategoryStruct.comp (z.D.diagramOverOpenπ z.U z.i)\n        (CategoryTheory.CategoryStruct.comp (z.D.ιInvAppπEqMap z.U) (z.D.ιInvApp z.U)))) =\n    let x := z.hC;\n    have x_1 := ⋯;\n    z.w (CategoryTheory.CategoryStruct.id (CategoryTheory.Limits.limit (z.D.diagramOverOpen z.U)))",
@@ -118,7 +118,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1054.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (z : JBOpenSectionGlueOf),\n  let x := z.hC;\n  have x_1 := ⋯;\n  CategoryTheory.CategoryStruct.comp (z.D.diagramOverOpenπ z.U z.i)\n      (CategoryTheory.CategoryStruct.comp (z.D.ιInvAppπEqMap z.U)\n        (CategoryTheory.CategoryStruct.comp (z.D.ιInvApp z.U) (z.D.diagramOverOpenπ z.U z.j))) =\n    z.D.diagramOverOpenπ z.U z.j",
@@ -140,7 +140,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1054.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (z : JBOpenSectionGlueOf),\n  have x := z.hC;\n  have x := ⋯;\n  z.D.ιInvAppπApp z.U (CategoryTheory.Limits.WalkingMultispan.right z.j) = z.D.opensImagePreimageMap z.i z.j z.U",

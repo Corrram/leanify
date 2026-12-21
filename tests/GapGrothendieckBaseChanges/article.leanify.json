@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapGrothendieckBaseChanges.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFGrBsChQInputOf C),\n  ((CategoryTheory.Grothendieck.grothendieckTypeToCat S.F).functor.obj\n        ((CategoryTheory.Grothendieck.pre (S.F.comp CategoryTheory.typeToCat) S.G).obj S.X)).obj =\n    S.G.obj S.X.base",

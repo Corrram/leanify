@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapActionArrowPairEvaluations.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (S : JFAcArPaEvQInputOf), CategoryTheory.ActionCategory.cases (fun x g => g) S.f = S.f.hom",

@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapCompositeTransfiniteRecoveryValues.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFCoTfReVlQInputOf C),\n  let i := CategoryTheory.MorphismProperty.TransfiniteCompositionOfShape.ofComp S.f S.g ⋯ ⋯;\n  CategoryTheory.CategoryStruct.comp i.isoBot.inv (i.incl.app ⊥) = CategoryTheory.CategoryStruct.comp S.f S.g",

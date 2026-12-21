@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapInternalMonoidLimitConeValues.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFIntMoLiCoVQInputOf C),\n  (CategoryTheory.Mon.forgetMapConeLimitConeIso S.F S.c S.h).hom.hom = CategoryTheory.CategoryStruct.id S.c.pt",

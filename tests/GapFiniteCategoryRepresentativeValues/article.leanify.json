@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapFiniteCategoryRepresentativeValues.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFFiCaReVQInputOf C),\n  (CategoryTheory.FinCategory.equivAsType C).functor.obj S.X =\n    (CategoryTheory.FinCategory.objAsTypeEquiv C).functor.obj\n      ((CategoryTheory.FinCategory.asTypeEquivObjAsType C).functor.obj S.X)",

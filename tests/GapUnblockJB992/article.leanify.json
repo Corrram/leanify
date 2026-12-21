@@ -122,7 +122,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB992.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (z : JBCliffordActionOf),\n  z.w (((CliffordAlgebra.foldr z.Q z.F ⋯) z.n) ((CliffordAlgebra.ι z.Q) z.v)) = z.w ((z.F z.v) z.n)",
@@ -144,7 +144,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB992.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (z : JBCliffordActionOf),\n  ((CliffordAlgebra.foldr z.Q z.F ⋯) z.n) (z.a * z.b) =\n    ((CliffordAlgebra.foldr z.Q z.F ⋯) (((CliffordAlgebra.foldr z.Q z.F ⋯) z.n) z.b)) z.a",
@@ -166,7 +166,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB992.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (z : JBCliffordActionOf),\n  ((CliffordAlgebra.foldl z.Q z.F ⋯) z.n) (z.a * z.b) =\n    ((CliffordAlgebra.foldl z.Q z.F ⋯) (((CliffordAlgebra.foldl z.Q z.F ⋯) z.n) z.a)) z.b",
@@ -188,7 +188,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB992.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (z : JBCliffordActionOf),\n  ((CliffordAlgebra.foldl z.Q z.F ⋯) z.n) (CliffordAlgebra.reverse z.a) = ((CliffordAlgebra.foldr z.Q z.F ⋯) z.n) z.a",

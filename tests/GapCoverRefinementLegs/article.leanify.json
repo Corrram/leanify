@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapCoverRefinementLegs.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFCoRfLgQInputOf C),\n  (S.V.multifork S.P).ι (S.i.map S.r) = (S.U.multifork S.P).ι S.i",

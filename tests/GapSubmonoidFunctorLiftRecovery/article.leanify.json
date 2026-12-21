@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapSubmonoidFunctorLiftRecovery.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFSubMonFnLfRecQInputOf C),\n  CategoryTheory.CategoryStruct.comp (CategoryTheory.SubmonoidFunctor.lift S.p S.T ⋯) S.T.ι = S.p",

@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapInternalCommutativeSetMonoids.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (M : JFCommMonCatOf),\n  Nonempty (CommMonTypeEquivalenceCommMon.functor.obj (CommMonTypeEquivalenceCommMon.inverse.obj M) ≅ M)",

@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapModuleSheafIdentityComparisons.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBModuleSheafpushforwardId),\n  Sigma.casesOn x fun C snd =>\n    Sigma.casesOn snd fun c snd =>\n      Sigma.casesOn snd fun J R =>\n        have e := SheafOfModules.pushforwardId R;\n        CategoryTheory.CategoryStruct.comp e.hom e.inv =\n          CategoryTheory.CategoryStruct.id (SheafOfModules.pushforward (CategoryTheory.CategoryStruct.id R))",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapModuleSheafIdentityComparisons.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBModuleSheafpullbackId),\n  Sigma.casesOn x fun C snd =>\n    Sigma.casesOn snd fun c snd =>\n      Sigma.casesOn snd fun J R =>\n        have e := SheafOfModules.pullbackId R;\n        CategoryTheory.CategoryStruct.comp e.hom e.inv =\n          CategoryTheory.CategoryStruct.id (SheafOfModules.pullback (CategoryTheory.CategoryStruct.id R))",

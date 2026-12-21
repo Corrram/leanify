@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapSchemeImmersionDomains.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBDominantOpenPartial),\n  Sigma.casesOn x fun X snd =>\n    Sigma.casesOn snd fun Y snd =>\n      Subtype.casesOn snd fun f property =>\n        And.casesOn property fun h k =>\n          (AlgebraicGeometry.Scheme.Hom.partialIso f).source = ⊤ ∧\n            (AlgebraicGeometry.Scheme.Hom.partialIso f).target = AlgebraicGeometry.Scheme.Hom.opensRange f",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapSchemeImmersionDomains.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBSchemeDenseOpen),\n  Sigma.casesOn x fun X snd => Subtype.casesOn snd fun U h => (U.partialIsoOfDense h).target = U",

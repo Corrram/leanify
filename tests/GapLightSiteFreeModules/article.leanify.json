@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapLightSiteFreeModules.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBSmallFreeComparison),\n  have S := x;\n  have e := (LightCondensed.equivSmallFreeIso ℤ).app ((LightCondensed.equivSmall Type).functor.obj S);\n  CategoryTheory.CategoryStruct.comp e.hom e.inv =\n    CategoryTheory.CategoryStruct.id\n      (((LightCondensed.equivSmall Type).inverse.comp\n            ((LightCondensed.free ℤ).comp (LightCondensed.equivSmall (ModuleCat ℤ)).functor)).obj\n        ((LightCondensed.equivSmall Type).functor.obj S))",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapLightSiteFreeModules.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBSmallSheafComparison),\n  have S := x;\n  have e := LightCondensed.equivSmallSheafificationIso.app ((LightCondensed.equivSmall Type).functor.obj S).obj;\n  CategoryTheory.CategoryStruct.comp e.inv e.hom =\n    CategoryTheory.CategoryStruct.id\n      ((CategoryTheory.presheafToSheaf\n            ((CategoryTheory.equivSmallModel LightProfinite).inverse.inducedTopology\n              (CategoryTheory.coherentTopology LightProfinite))\n            Type).obj\n        ((LightCondensed.equivSmall Type).functor.obj S).obj)",

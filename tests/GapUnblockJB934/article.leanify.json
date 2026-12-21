@@ -122,7 +122,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB934.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (z : JBAddFiniteCompletionOf),\n  z.w (ProfiniteAddGrp.ProfiniteCompletion.etaFn z.G z.x) =\n    z.w ((CategoryTheory.ConcreteCategory.hom (ProfiniteAddGrp.ProfiniteCompletion.eta z.G)) z.x)",
@@ -144,7 +144,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB934.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (z : JBAddFiniteCompletionOf), DenseRange (ProfiniteAddGrp.ProfiniteCompletion.etaFn z.G)",
@@ -166,7 +166,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB934.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (z : JBAddFiniteCompletionOf),\n  ProfiniteAddGrp.ProfiniteCompletion.completion z.G =\n    ProfiniteAddGrp.limit (ProfiniteAddGrp.ProfiniteCompletion.diagram z.G)",
@@ -188,7 +188,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB934.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (z : JBAddFiniteCompletionOf),\n  ProfiniteAddGrp.ProfiniteCompletion.diagram z.G =\n    (ProfiniteAddGrp.ProfiniteCompletion.finiteAddGrpDiagram z.G).comp\n      (CategoryTheory.forget₂ FiniteAddGrp.{0} ProfiniteAddGrp.{0})",

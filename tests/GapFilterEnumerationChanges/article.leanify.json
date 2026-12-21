@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapFilterEnumerationChanges.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBFilterRenumbering),\n  Prod.casesOn x fun F e => ∀ (s : Set ℕ), s ∈ (CFilter.ofEquiv e F).toFilter ↔ ∃ n, F.toRealizer.F.f n ⊆ s",

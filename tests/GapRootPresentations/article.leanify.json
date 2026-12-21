@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapRootPresentations.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBRootRepresentative),\n  Sigma.casesOn x fun R snd =>\n    Sigma.casesOn snd fun r snd =>\n      Sigma.casesOn snd fun S snd =>\n        Sigma.casesOn snd fun s snd =>\n          Sigma.casesOn snd fun a snd => Sigma.casesOn snd fun f snd => Prod.casesOn snd fun h x => h.map (h.repr x) = x",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapRootPresentations.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBRootPresentation),\n  Sigma.casesOn x fun R snd =>\n    Sigma.casesOn snd fun r snd =>\n      Sigma.casesOn snd fun S snd =>\n        Sigma.casesOn snd fun s snd =>\n          Sigma.casesOn snd fun a snd =>\n            Sigma.casesOn snd fun f snd =>\n              Prod.casesOn snd fun h x =>\n                have e := h.adjoinRootAlgEquiv;\n                e (e.symm x) = x",

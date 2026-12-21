@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapIdentityTransfiniteRecoveryValues.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFIdTfReVlQInputOf C),\n  let i := CategoryTheory.MorphismProperty.TransfiniteCompositionOfShape.id S.W S.X;\n  CategoryTheory.CategoryStruct.comp i.isoBot.inv (i.incl.app ⊥) = CategoryTheory.CategoryStruct.id S.X",

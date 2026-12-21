@@ -97,7 +97,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapGroupIsomorphismConversions.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBGroupIsoConversion),\n  Sigma.casesOn x fun X snd =>\n    Sigma.casesOn snd fun Y snd =>\n      Prod.casesOn snd fun e x =>\n        have e := e.groupIsoToMulEquiv;\n        e.symm (e x) = x",
@@ -119,7 +119,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapGroupIsomorphismConversions.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBGroupIsoEquiv0),\n  Prod.casesOn x fun X Y =>\n    have e := mulEquivIsoCommGroupIso;\n    CategoryTheory.CategoryStruct.comp e.hom e.inv = CategoryTheory.CategoryStruct.id (↑X ≃* ↑Y)",
@@ -141,7 +141,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapGroupIsomorphismConversions.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBGroupIsoEquiv1),\n  Prod.casesOn x fun X Y =>\n    have e := addEquivIsoAddCommGroupIso;\n    CategoryTheory.CategoryStruct.comp e.hom e.inv = CategoryTheory.CategoryStruct.id (↑X ≃+ ↑Y)",

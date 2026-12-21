@@ -122,7 +122,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1016.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (z : JBExteriorSumOf),\n  z.w ((ExteriorAlgebra.prodEquivTensor ↑z.R ↑z.V ↑z.W).symm (↑z.a ᵍ⊗ₜ[↑z.R] ↑z.b)) =\n    z.w\n      ((ExteriorAlgebra.map (LinearMap.inl ↑z.R ↑z.V ↑z.W)) ↑z.a *\n        (ExteriorAlgebra.map (LinearMap.inr ↑z.R ↑z.V ↑z.W)) ↑z.b)",
@@ -144,7 +144,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1016.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (z : JBExteriorSumOf),\n  (ExteriorAlgebra.prodEquivTensor ↑z.R ↑z.V ↑z.W) ((ExteriorAlgebra.ι ↑z.R) (z.x, z.y)) =\n    (ExteriorAlgebra.ι ↑z.R) z.x ᵍ⊗ₜ[↑z.R] 1 + 1 ᵍ⊗ₜ[↑z.R] (ExteriorAlgebra.ι ↑z.R) z.y",
@@ -166,7 +166,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1016.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (z : JBExteriorSumOf),\n  (ExteriorAlgebra.prodEquivTensorInverse ↑z.R ↑z.V ↑z.W) ((ExteriorAlgebra.ι ↑z.R) z.x ᵍ⊗ₜ[↑z.R] 1) =\n    (ExteriorAlgebra.ι ↑z.R) (z.x, 0)",
@@ -188,7 +188,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1016.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (z : JBExteriorSumOf),\n  (ExteriorAlgebra.prodEquivTensorInverse ↑z.R ↑z.V ↑z.W) (1 ᵍ⊗ₜ[↑z.R] (ExteriorAlgebra.ι ↑z.R) z.y) =\n    (ExteriorAlgebra.ι ↑z.R) (0, z.y)",

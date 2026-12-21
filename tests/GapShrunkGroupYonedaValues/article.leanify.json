@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapShrunkGroupYonedaValues.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFShGrYoQInputOf C),\n  CategoryTheory.shrinkYonedaGrpObjObjEquiv.symm (CategoryTheory.CategoryStruct.comp S.g S.f) =\n    (CategoryTheory.ConcreteCategory.hom ((CategoryTheory.shrinkYonedaGrp.{0, 0, 0}.obj S.M).map S.g.op))\n      (CategoryTheory.shrinkYonedaGrpObjObjEquiv.symm S.f)",

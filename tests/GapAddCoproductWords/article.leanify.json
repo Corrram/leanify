@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapAddCoproductWords.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (M : Type) [inst : AddMonoid M] (x : AddCoproductWord M),\n  (have f := x.snd.snd.1;\n    have g := x.snd.snd.2.1;\n    have z := x.snd.snd.2.2;\n    (AddMonoid.Coprod.lift f g) (AddMonoid.Coprod.mk z)) =\n    have f := x.snd.snd.1;\n    have g := x.snd.snd.2.1;\n    have z := x.snd.snd.2.2;\n    (FreeAddMonoid.lift (Sum.elim ⇑f ⇑g)) z",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapAddCoproductWords.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (M : Type) [inst : AddMonoid M] (x : AddCoproductWord M),\n  (let f := x.snd.snd.1;\n    let g := x.snd.snd.2.1;\n    have z := x.snd.snd.2.2;\n    (AddMonoid.Coprod.clift (FreeAddMonoid.lift (Sum.elim ⇑f ⇑g)) ⋯ ⋯ ⋯ ⋯)\n      ((AddMonoid.coprodCon ↑x.fst ↑x.snd.fst).mk' z)) =\n    have f := x.snd.snd.1;\n    have g := x.snd.snd.2.1;\n    have z := x.snd.snd.2.2;\n    (FreeAddMonoid.lift (Sum.elim ⇑f ⇑g)) z",

@@ -123,7 +123,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB832.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (E : Type) [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E] (z : JBWeakOpPairOf E),\n  (ContinuousLinearMapWOT.inducingFn (RingHom.id ℝ) E E) z.S (z.x, z.y) = z.y (z.S z.x)",
@@ -145,7 +145,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB832.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (E : Type) [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E] (z : JBWeakOpPairOf E),\n  (ContinuousLinearMapWOT.equiv z.S) z.x = (ContinuousLinearMapWOT.addEquiv z.S) z.x",
@@ -167,7 +167,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB832.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (E : Type) [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E] (z : JBWeakOpPairOf E),\n  (ContinuousLinearMapWOT.linearEquiv ℝ) z.S = ContinuousLinearMapWOT.addEquiv z.S",
@@ -189,7 +189,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB832.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (E : Type) [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E] (z : JBWeakOpPairOf E),\n  (ContinuousLinearMapWOT.algEquiv ℝ) z.S = ContinuousLinearMapWOT.ringEquiv z.S",

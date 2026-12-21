@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapPullbackBaseMonomorphisms.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFPlBmQInputOf C),\n  CategoryTheory.Limits.pullback.map S.f S.g S.a S.b S.i S.j S.k ⋯ ⋯ =\n    CategoryTheory.CategoryStruct.comp (CategoryTheory.Limits.pullbackFstFstIso S.f S.g S.a S.b S.i S.j S.k ⋯ ⋯).inv\n      (CategoryTheory.CategoryStruct.comp\n        (CategoryTheory.Limits.pullback.snd\n          (CategoryTheory.Limits.pullback.fst (CategoryTheory.Limits.pullback.fst S.a S.b) S.i)\n          (CategoryTheory.Limits.pullback.fst (CategoryTheory.Limits.pullback.snd S.a S.b) S.j))\n        (CategoryTheory.Limits.pullback.fst (CategoryTheory.Limits.pullback.snd S.a S.b) S.j))",

@@ -123,7 +123,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapBialgebraUnitTensors.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBUnitTensorlid),\n  Sigma.casesOn x fun R snd =>\n    Sigma.casesOn snd fun A snd =>\n      Sigma.casesOn snd fun a snd =>\n        Prod.casesOn snd fun r x => (Bialgebra.TensorProduct.lid ↑R ↑A) (r ⊗ₜ[↑R] x) = r • x",
@@ -145,7 +145,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapBialgebraUnitTensors.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBUnitTensorrid),\n  Sigma.casesOn x fun R snd =>\n    Sigma.casesOn snd fun A snd =>\n      Sigma.casesOn snd fun a snd =>\n        Prod.casesOn snd fun r x => (Bialgebra.TensorProduct.rid ↑R ↑R ↑A) (x ⊗ₜ[↑R] r) = r • x",
@@ -167,7 +167,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapBialgebraUnitTensors.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBUnitTensorMultiplication),\n  Sigma.casesOn x fun R snd =>\n    Sigma.casesOn snd fun A snd =>\n      Sigma.casesOn snd fun a snd => Prod.casesOn snd fun x y => (Bialgebra.mulCoalgHom ↑R ↑A) (x ⊗ₜ[↑R] y) = x * y",
@@ -189,7 +189,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapBialgebraUnitTensors.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBUnitBialgHom),\n  Sigma.casesOn x fun R snd =>\n    Sigma.casesOn snd fun A snd => Sigma.casesOn snd fun a r => (Bialgebra.unitBialgHom ↑R ↑A) r = (algebraMap ↑R ↑A) r",

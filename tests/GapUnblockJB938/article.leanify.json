@@ -97,7 +97,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB938.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (X : Type) (z : JBUniformEvaluationOf X),\n  (UniformOnFun.toFun z.S) ((UniformOnFun.congrRight z.u) ((UniformOnFun.ofFun z.S) z.f)) z.x = z.u (z.f z.x)",
@@ -119,7 +119,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB938.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (X : Type) (z : JBUniformEvaluationOf X),\n  (UniformOnFun.toFun z.S) ((UniformOnFun.congrLeft z.e ⋯ ⋯) ((UniformOnFun.ofFun z.S) z.f)) z.x = z.f (z.e.symm z.x)",
@@ -141,7 +141,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB938.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (X : Type) (z : JBUniformEvaluationOf X),\n  (UniformOnFun.uniformEquivUniformFun ℝ z.S ⋯) ((UniformOnFun.ofFun z.S) z.f) = UniformFun.ofFun z.f",

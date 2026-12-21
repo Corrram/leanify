@@ -44,7 +44,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapPresentedTensorValues.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (D : PresentedTensorInput),\n  ⟨D, ((Module.Relations.Solution.isPresentationCoreTensor ⋯ ⋯).desc D.v) ((D.P.tensor D.Q.toSolution).var D.g)⟩ =\n    ⟨D, D.v.var D.g⟩",

@@ -97,7 +97,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapIntegralPrimeCorrespondence.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBIntegerPrimeGenerator),\n  have v := x;\n  Nat.Prime (Rat.HeightOneSpectrum.natGenerator v)",
@@ -119,7 +119,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapIntegralPrimeCorrespondence.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBPrimeSpectrumInteger),\n  have z := x;\n  have e := Rat.HeightOneSpectrum.primesEquiv;\n  e.symm (e z) = z",
@@ -141,7 +141,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapIntegralPrimeCorrespondence.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBIntegerValuedComparison),\n  Sigma.casesOn x fun v x =>\n    have e := Rat.HeightOneSpectrum.withValEquiv v;\n    e.symm (e x) = x",

@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapOverProjectionIdentityValues.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFOvePrIdVlQInputOf C),\n  (S.G.toOverCompForget S.X S.f ⋯).hom.app S.A = CategoryTheory.CategoryStruct.id (S.G.obj S.A)",

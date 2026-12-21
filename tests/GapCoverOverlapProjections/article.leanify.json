@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapCoverOverlapProjections.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFCvOvPrQInputOf C),\n  CategoryTheory.CategoryStruct.comp (S.V.preOneHypercover.toPullback S.k)\n      (CategoryTheory.Limits.pullback.fst (S.V.preOneHypercover.f S.i) (S.V.preOneHypercover.f S.j)) =\n    S.k.g₁",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapCoverOverlapProjections.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFCvOvPrQInputOf C),\n  CategoryTheory.CategoryStruct.comp (S.V.preOneHypercover.toPullback S.k)\n      (CategoryTheory.Limits.pullback.snd (S.V.preOneHypercover.f S.i) (S.V.preOneHypercover.f S.j)) =\n    S.k.g₂",

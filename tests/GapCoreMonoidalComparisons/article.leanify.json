@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapCoreMonoidalComparisons.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBCoreMonoidalComparison0),\n  Sigma.casesOn x fun C snd =>\n    Sigma.casesOn snd fun c snd =>\n      Sigma.casesOn snd fun m snd =>\n        Sigma.casesOn snd fun F snd =>\n          Prod.casesOn snd fun h snd =>\n            Prod.casesOn snd fun X Y =>\n              have e := (CategoryTheory.Functor.CoreMonoidal.ofLaxMonoidal F).μIso X Y;\n              CategoryTheory.CategoryStruct.comp e.hom e.inv =\n                CategoryTheory.CategoryStruct.id (CategoryTheory.MonoidalCategoryStruct.tensorObj (F.obj X) (F.obj Y))",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapCoreMonoidalComparisons.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBCoreMonoidalComparison1),\n  Sigma.casesOn x fun C snd =>\n    Sigma.casesOn snd fun c snd =>\n      Sigma.casesOn snd fun m snd =>\n        Sigma.casesOn snd fun F snd =>\n          Prod.casesOn snd fun h snd =>\n            Prod.casesOn snd fun X Y =>\n              have e := (CategoryTheory.Functor.CoreMonoidal.ofOplaxMonoidal F).μIso X Y;\n              CategoryTheory.CategoryStruct.comp e.inv e.hom =\n                CategoryTheory.CategoryStruct.id (F.obj (CategoryTheory.MonoidalCategoryStruct.tensorObj X Y))",

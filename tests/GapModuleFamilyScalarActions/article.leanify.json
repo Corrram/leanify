@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapModuleFamilyScalarActions.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBModuleFamilyScalar),\n  Sigma.casesOn x fun C snd =>\n    Sigma.casesOn snd fun c snd =>\n      Sigma.casesOn snd fun R snd =>\n        Sigma.casesOn snd fun M snd =>\n          Sigma.casesOn snd fun X snd =>\n            Sigma.casesOn snd fun P snd =>\n              Prod.casesOn snd fun r snd =>\n                Prod.casesOn snd fun s snd =>\n                  Sigma.casesOn snd fun Y snd =>\n                    Sigma.casesOn snd fun f snd => PLift.casesOn snd fun h => r.smul s f h = r f h • s f h",

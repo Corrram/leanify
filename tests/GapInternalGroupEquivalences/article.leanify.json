@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapInternalGroupEquivalences.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBInternalTypeGroupComparison0),\n  have G := x;\n  have e := grpTypeEquivalenceGrp.counitIso.app G;\n  CategoryTheory.CategoryStruct.comp e.hom e.inv =\n    CategoryTheory.CategoryStruct.id ((grpTypeEquivalenceGrp.inverse.comp grpTypeEquivalenceGrp.functor).obj G)",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapInternalGroupEquivalences.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBInternalTypeGroupComparison1),\n  have G := x;\n  have e := commGrpTypeEquivalenceCommGrp.counitIso.app G;\n  CategoryTheory.CategoryStruct.comp e.inv e.hom =\n    CategoryTheory.CategoryStruct.id ((CategoryTheory.Functor.id CommGrpCat).obj G)",

@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapPreorderExtremalObjects.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBExtremeBotArrow),\n  Sigma.casesOn x fun X snd =>\n    Sigma.casesOn snd fun o snd =>\n      Sigma.casesOn snd fun b snd => Sigma.casesOn snd fun y f => (Preorder.isInitialBot X).to y = f",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapPreorderExtremalObjects.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBExtremeTopArrow),\n  Sigma.casesOn x fun X snd =>\n    Sigma.casesOn snd fun o snd =>\n      Sigma.casesOn snd fun b snd => Sigma.casesOn snd fun y f => (Preorder.isTerminalTop X).from y = f",

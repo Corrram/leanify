@@ -97,7 +97,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapAbelianArrowUnopOp.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBAbeliankernelUnopOp),\n  Sigma.casesOn x fun C snd =>\n    Sigma.casesOn snd fun c snd =>\n      Sigma.casesOn snd fun a snd =>\n        Sigma.casesOn snd fun X snd =>\n          Sigma.casesOn snd fun Y f =>\n            have e := CategoryTheory.kernelUnopOp f;\n            CategoryTheory.CategoryStruct.comp e.hom e.inv =\n              CategoryTheory.CategoryStruct.id (Opposite.op (CategoryTheory.Limits.kernel f.unop))",
@@ -119,7 +119,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapAbelianArrowUnopOp.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBAbeliancokernelUnopOp),\n  Sigma.casesOn x fun C snd =>\n    Sigma.casesOn snd fun c snd =>\n      Sigma.casesOn snd fun a snd =>\n        Sigma.casesOn snd fun X snd =>\n          Sigma.casesOn snd fun Y f =>\n            have e := CategoryTheory.cokernelUnopOp f;\n            CategoryTheory.CategoryStruct.comp e.inv e.hom =\n              CategoryTheory.CategoryStruct.id (CategoryTheory.Limits.kernel f)",
@@ -141,7 +141,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapAbelianArrowUnopOp.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBAbelianimageUnopOp),\n  Sigma.casesOn x fun C snd =>\n    Sigma.casesOn snd fun c snd =>\n      Sigma.casesOn snd fun a snd =>\n        Sigma.casesOn snd fun X snd =>\n          Sigma.casesOn snd fun Y f =>\n            have e := CategoryTheory.imageUnopOp f;\n            CategoryTheory.CategoryStruct.comp e.hom e.inv =\n              CategoryTheory.CategoryStruct.id (Opposite.op (CategoryTheory.Limits.image f.unop))",

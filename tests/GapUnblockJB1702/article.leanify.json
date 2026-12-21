@@ -70,7 +70,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1702.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (z : JBAbstractImageFaceOf),\n  z.v (PreAbstractSimplicialComplex.toAbstractSimplicialComplex z.I z.K ⋯).faces = z.v z.K.faces",
@@ -92,7 +92,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1702.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (z : JBAbstractImageFaceOf), {z.i} ∈ (PreAbstractSimplicialComplex.toAbstractSimplicialComplex z.I z.K ⋯).faces",

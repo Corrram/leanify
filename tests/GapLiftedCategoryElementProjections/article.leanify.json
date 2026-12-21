@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapLiftedCategoryElementProjections.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFLfElPrQInputOf C),\n  let c := CategoryTheory.Functor.Elements.CreatesLimitsAux.liftedCone S.F;\n  (CategoryTheory.ConcreteCategory.hom (S.A.map (c.π.app S.j).hom))\n      (CategoryTheory.Functor.Elements.CreatesLimitsAux.liftedConeElement S.F) =\n    (S.F.obj S.j).val",

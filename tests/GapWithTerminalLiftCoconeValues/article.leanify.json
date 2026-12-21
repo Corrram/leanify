@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapWithTerminalLiftCoconeValues.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFAdTeLiVQInputOf C),\n  have a := CategoryTheory.WithTerminal.inclLift S.F S.M ⋯;\n  have b := CategoryTheory.WithTerminal.liftStar S.F S.M ⋯;\n  let T := CategoryTheory.WithTerminal.lift S.F S.M ⋯;\n  CategoryTheory.CategoryStruct.comp (a.inv.app S.X)\n      (CategoryTheory.CategoryStruct.comp (T.map (CategoryTheory.WithTerminal.homFrom S.X)) b.hom) =\n    S.M S.X",

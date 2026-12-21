@@ -44,7 +44,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapBinaryModuleFractionRules.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (D : LocalModuleRuleInput),\n  ⟨D, (LocalizedModule.mk D.p.1 D.p.2).liftOn₂ (LocalizedModule.mk D.q.1 D.q.2) D.f ⋯⟩ = ⟨D, D.f D.p D.q⟩",

@@ -44,7 +44,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapSmallTargetPresentation.Proofs",
    "meaningful": "True",
    "lean": "∀ (D : PresentedSmallInput), ⟨D, (D.H.down.desc D.v) (D.z.var D.g)⟩ = ⟨D, D.v.var D.g⟩",
    "justification": "GapSmallTargetPresentation.Proofs.proof0",

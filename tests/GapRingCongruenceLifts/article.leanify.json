@@ -97,7 +97,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapRingCongruenceLifts.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBRingConLift),\n  Sigma.casesOn x fun R snd =>\n    Sigma.casesOn snd fun S snd =>\n      Sigma.casesOn snd fun c snd =>\n        Sigma.casesOn snd fun f snd => Prod.casesOn snd fun h x => (c.lift f ⋯) (c.mk' x) = f x",
@@ -119,7 +119,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapRingCongruenceLifts.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBRingConKerLift),\n  Sigma.casesOn x fun R snd =>\n    Sigma.casesOn snd fun S snd => Prod.casesOn snd fun f x => (RingCon.kerLift f) ((RingCon.ker f).mk' x) = f x",
@@ -141,7 +141,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapRingCongruenceLifts.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBRingConMap),\n  Sigma.casesOn x fun R snd =>\n    Sigma.casesOn snd fun c snd =>\n      Sigma.casesOn snd fun d snd => Prod.casesOn snd fun h x => (c.map d ⋯) (c.mk' x) = d.mk' x",

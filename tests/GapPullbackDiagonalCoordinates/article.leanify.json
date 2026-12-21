@@ -97,7 +97,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapPullbackDiagonalCoordinates.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBDiagonalPoint), Prod.casesOn x fun f x => toPullbackDiag f x ∈ Function.pullbackDiagonal f",
@@ -119,7 +119,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapPullbackDiagonalCoordinates.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBProjectedDiagonal),\n  Sigma.casesOn x fun f snd =>\n    Sigma.casesOn snd fun g p =>\n      Function.PullbackSelf.map_snd (toPullbackDiag Function.Pullback.fst p) = toPullbackDiag g p.snd",
@@ -141,7 +141,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapPullbackDiagonalCoordinates.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBConstantBundlePoint),\n  have p := x;\n  (Bundle.TotalSpace.toProd ℕ ℤ).symm ((Bundle.TotalSpace.toProd ℕ ℤ) p) = p",

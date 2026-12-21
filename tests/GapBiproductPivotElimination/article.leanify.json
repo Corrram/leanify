@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapBiproductPivotElimination.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] [inst_1 : CategoryTheory.Preadditive C] (A : JFBpPvElQMapInputOf C),\n  have g := CategoryTheory.Biprod.gaussian A.f;\n  CategoryTheory.CategoryStruct.comp g.fst.hom (CategoryTheory.CategoryStruct.comp A.f g.snd.fst.hom) =\n    CategoryTheory.Limits.biprod.map\n      (CategoryTheory.CategoryStruct.comp CategoryTheory.Limits.biprod.inl\n        (CategoryTheory.CategoryStruct.comp A.f CategoryTheory.Limits.biprod.fst))\n      g.snd.snd.fst",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapBiproductPivotElimination.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] [inst_1 : CategoryTheory.Preadditive C] (A : JFBpPvElQBlocksInputOf C),\n  have g := CategoryTheory.Biprod.gaussian' A.a A.b A.c A.d;\n  CategoryTheory.CategoryStruct.comp g.fst.hom\n      (CategoryTheory.CategoryStruct.comp (CategoryTheory.Biprod.ofComponents A.a A.b A.c A.d) g.snd.fst.hom) =\n    CategoryTheory.Limits.biprod.map A.a g.snd.snd.fst",

@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapProductFunctorCounitComponents.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFPrFnCoVQInputOf C),\n  ((CategoryTheory.functorProdFunctorEquivCounitIso C S.D S.E).hom.app S.F).app S.X =\n    (CategoryTheory.prod.etaIso (S.F.obj S.X)).hom",

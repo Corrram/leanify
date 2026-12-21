@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1308.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (K : Type) [inst : Field K] (z : JBFiniteTensorOf K),\n  (have x := z.fi;\n    have x_1 := z.di;\n    have x_2 := z.dk;\n    have x_3 := z.dj;\n    (PiTensorProduct.ofFinsuppEquiv' ((PiTensorProduct.tprod K) z.f)) z.p) =\n    have x := z.fi;\n    have x_1 := z.di;\n    have x_2 := z.dk;\n    have x_3 := z.dj;\n    ∏ i, (z.f i) (z.p i)",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1308.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (K : Type) [inst : Field K] (z : JBFiniteTensorOf K),\n  have x := z.fi;\n  have x_1 := z.di;\n  have x_2 := z.dk;\n  have x_3 := z.dj;\n  (PiTensorProduct.ofFinsuppEquiv ((PiTensorProduct.tprod K) z.f)) z.p =\n    (PiTensorProduct.tprod K) fun i => (z.f i) (z.p i)",

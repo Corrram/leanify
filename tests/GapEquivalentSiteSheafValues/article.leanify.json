@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapEquivalentSiteSheafValues.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFEqStShVlQCoherentOf C),\n  ((CategoryTheory.Equivalence.sheafCongrPrecoherent C S.e).functor.obj S.M).obj.obj (Opposite.op S.X) =\n    S.M.obj.obj (Opposite.op (S.e.inverse.obj S.X))",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapEquivalentSiteSheafValues.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFEqStShVlQRegularOf C),\n  ((CategoryTheory.Equivalence.sheafCongrPreregular C S.e).functor.obj S.M).obj.obj (Opposite.op S.X) =\n    S.M.obj.obj (Opposite.op (S.e.inverse.obj S.X))",

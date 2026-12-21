@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapRigidDualComparisons.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBLeftRigidDualComparison),\n  Sigma.casesOn x fun C snd =>\n    Sigma.casesOn snd fun c snd =>\n      Sigma.casesOn snd fun m snd =>\n        Sigma.casesOn snd fun X snd =>\n          Sigma.casesOn snd fun Y snd =>\n            Prod.casesOn snd fun h f =>\n              have e := (CategoryTheory.leftDualFunctor C).mapIso f;\n              CategoryTheory.CategoryStruct.comp e.hom e.inv =\n                CategoryTheory.CategoryStruct.id ((CategoryTheory.leftDualFunctor C).obj X)",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapRigidDualComparisons.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBRightRigidDualComparison),\n  Sigma.casesOn x fun C snd =>\n    Sigma.casesOn snd fun c snd =>\n      Sigma.casesOn snd fun m snd =>\n        Sigma.casesOn snd fun X snd =>\n          Sigma.casesOn snd fun Y snd =>\n            Prod.casesOn snd fun h f =>\n              have e := (CategoryTheory.rightDualFunctor C).mapIso f;\n              CategoryTheory.CategoryStruct.comp e.inv e.hom =\n                CategoryTheory.CategoryStruct.id ((CategoryTheory.rightDualFunctor C).obj Y)",

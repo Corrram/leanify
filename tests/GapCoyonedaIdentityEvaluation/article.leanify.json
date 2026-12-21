@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapCoyonedaIdentityEvaluation.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFCyIdEvQInputOf C),\n  CategoryTheory.coyonedaEquiv S.α =\n    (CategoryTheory.ConcreteCategory.hom (S.α.app S.X)) (CategoryTheory.CategoryStruct.id S.X)",

@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapWhiskeredRUnitIsoOfIsIsoCounit.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFWhRUnitIsoOfIsIsoCounitQInputOf C),\n  have i := S.h.whiskerLeftRUnitIsoOfIsIsoCounit.app S.Y;\n  CategoryTheory.CategoryStruct.comp i.hom i.inv = CategoryTheory.CategoryStruct.id ((S.G.comp (S.F.comp S.G)).obj S.Y)",

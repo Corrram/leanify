@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapRefinedOverlapSieves.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFRfOvSvQInputOf C),\n  (S.E.refineOneHypercover S.F).sieve₁' S.i S.j = (S.F S.i S.j).sieve₀",

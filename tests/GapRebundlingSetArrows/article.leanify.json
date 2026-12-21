@@ -58,7 +58,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapRebundlingSetArrows.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (X Y : Type) (f : TypeCategoryArrow Y X), TypeCat.homEquiv.symm (TypeCat.homEquiv f) = f",

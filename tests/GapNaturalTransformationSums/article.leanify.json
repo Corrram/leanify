@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapNaturalTransformationSums.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBNatTransAppSum),\n  Sigma.casesOn x fun C snd =>\n    Sigma.casesOn snd fun c snd =>\n      Sigma.casesOn snd fun a snd =>\n        Sigma.casesOn snd fun F snd =>\n          Sigma.casesOn snd fun G snd =>\n            Prod.casesOn snd fun X snd =>\n              Prod.casesOn snd fun x y =>\n                have f := CategoryTheory.NatTrans.appHom X;\n                f (x + y) = f x + f y",

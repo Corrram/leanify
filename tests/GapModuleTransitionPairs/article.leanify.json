@@ -44,7 +44,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapModuleTransitionPairs.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (D : ModuleTransitionInput),\n  ⟨D, (Module.DirectLimit.moduleCon D.f).mk' D.u⟩ = ⟨D, (Module.DirectLimit.moduleCon D.f).mk' D.v⟩",

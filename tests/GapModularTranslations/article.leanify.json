@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapModularTranslations.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBTranslateModularForm),\n  Sigma.casesOn x fun k snd =>\n    Prod.casesOn snd fun f snd =>\n      Prod.casesOn snd fun g z => (ModularForm.translate f g) z = (SlashInvariantForm.translate f g) z",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapModularTranslations.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBTranslateCuspForm),\n  Sigma.casesOn x fun k snd =>\n    Prod.casesOn snd fun f snd =>\n      Prod.casesOn snd fun g z => (CuspForm.translate f g) z = (SlashInvariantForm.translate f g) z",

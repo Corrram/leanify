@@ -175,7 +175,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB875.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (z : JBDoldSquareOf),\n  have x := z.ac;\n  have x := z.ad;\n  have x := z.bc;\n  have x := z.bd;\n  (AlgebraicTopology.DoldKan.Compatibility.equivalence₂ z.b z.u).inverse =\n    z.b.functor.comp (z.t.inverse.comp z.a.inverse)",
@@ -197,7 +197,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB875.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (z : JBDoldSquareOf),\n  have x := z.ac;\n  have x := z.ad;\n  have x := z.bc;\n  have x := z.bd;\n  (AlgebraicTopology.DoldKan.Compatibility.equivalence₂ z.b z.u).unitIso =\n    AlgebraicTopology.DoldKan.Compatibility.equivalence₂UnitIso z.b z.u",
@@ -219,7 +219,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB875.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (z : JBDoldSquareOf),\n  have x := z.ac;\n  have x := z.ad;\n  have x := z.bc;\n  have x := z.bd;\n  (AlgebraicTopology.DoldKan.Compatibility.equivalence₂ z.b z.u).counitIso =\n    AlgebraicTopology.DoldKan.Compatibility.equivalence₂CounitIso z.b z.u",
@@ -241,7 +241,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB875.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (z : JBDoldSquareOf),\n  have x := z.ac;\n  have x := z.ad;\n  have x := z.bc;\n  have x := z.bd;\n  (AlgebraicTopology.DoldKan.Compatibility.equivalence z.u z.v).inverse = z.G",
@@ -263,7 +263,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB875.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (z : JBDoldSquareOf),\n  have x := z.ac;\n  have x := z.ad;\n  have x := z.bc;\n  have x := z.bd;\n  (AlgebraicTopology.DoldKan.Compatibility.equivalence z.u z.v).unitIso =\n    AlgebraicTopology.DoldKan.Compatibility.equivalenceUnitIso z.v (AlgebraicTopology.DoldKan.Compatibility.υ z.u)",
@@ -285,7 +285,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB875.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (z : JBDoldSquareOf),\n  have x := z.ac;\n  have x := z.ad;\n  have x := z.bc;\n  have x := z.bd;\n  AlgebraicTopology.DoldKan.Compatibility.τ₀ = AlgebraicTopology.DoldKan.Compatibility.τ₁ z.u z.v z.η →\n    (AlgebraicTopology.DoldKan.Compatibility.equivalence z.u z.v).counitIso =\n      AlgebraicTopology.DoldKan.Compatibility.equivalenceCounitIso z.η",

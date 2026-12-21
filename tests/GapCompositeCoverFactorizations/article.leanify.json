@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapCompositeCoverFactorizations.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFCoCovFaQInputOf C),\n  (have u := S.f.toMiddleHom;\n    CategoryTheory.CategoryStruct.comp u S.f.fromMiddleHom) =\n    S.f.f",

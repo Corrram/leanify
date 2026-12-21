@@ -175,7 +175,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapSemidirectCoordinates.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (R : Type) [inst : CommRing R] (L : Type) [inst_1 : LieRing L] [inst_2 : LieAlgebra R L] (D : LieActionData R L)\n  (x : LieActionPoint R L),\n  x.fst = D →\n    ⟨x.fst, (LieAlgebra.SemiDirectSum.inl x.fst.act) ((LieAlgebra.SemiDirectSum.projl x.fst.act) x.snd)⟩ =\n      ⟨x.fst, (LieAlgebra.SemiDirectSum.inl x.fst.act) (LieAlgebra.SemiDirectSum.toProd x.snd).1⟩",
@@ -197,7 +197,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapSemidirectCoordinates.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (R : Type) [inst : CommRing R] (L : Type) [inst_1 : LieRing L] [inst_2 : LieAlgebra R L] (D : LieActionData R L)\n  (x : LieActionPoint R L),\n  x.fst = D →\n    ⟨x.fst, (LieAlgebra.SemiDirectSum.inr x.fst.act) ((LieAlgebra.SemiDirectSum.projr x.fst.act) x.snd)⟩ =\n      ⟨x.fst, (LieAlgebra.SemiDirectSum.inr x.fst.act) (LieAlgebra.SemiDirectSum.toProd x.snd).2⟩",
@@ -219,7 +219,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapSemidirectCoordinates.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (R : Type) [inst : CommRing R] (L : Type) [inst_1 : LieRing L] [inst_2 : LieAlgebra R L] (D : LieActionData R L)\n  (x : LieActionPoint R L),\n  x.fst = D →\n    ⟨x.fst, (LieAlgebra.SemiDirectSum.toProdl x.fst.act) x.snd⟩ = ⟨x.fst, LieAlgebra.SemiDirectSum.toProd x.snd⟩",

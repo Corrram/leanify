@@ -123,7 +123,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapFiniteChoiceRepresentatives.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBChooseMinimum),\n  Prod.casesOn x fun l o => List.foldl (List.argAux fun x1 x2 => x1 < x2) o l = none ↔ l = [] ∧ o = none",
@@ -145,7 +145,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapFiniteChoiceRepresentatives.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBPrimeSingleton),\n  have p := x;\n  Multiset.card (PrimeMultiset.ofPrime p) = 1",
@@ -167,7 +167,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapFiniteChoiceRepresentatives.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBOrderedTreeShape),\n  have t := x;\n  (BinaryTree.toOrdNode t).toBinaryTree = t ∧ (BinaryTree.toOrdNode t).size = BinaryTree.numNodes t",
@@ -189,7 +189,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapFiniteChoiceRepresentatives.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBPartitionProjection),\n  Sigma.casesOn x fun s snd => Prod.casesOn snd fun x h => h.equivQuotient (h.index x) = h.proj x",

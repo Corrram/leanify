@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapOppositeOrderMapValues.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (S : JFOpOrMaVlQInputOf), (CategoryTheory.opHomOfLE ⋯).unop = CategoryTheory.homOfLE ⋯",

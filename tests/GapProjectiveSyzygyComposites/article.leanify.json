@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapProjectiveSyzygyComposites.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFPrSyCoQInputOf C),\n  CategoryTheory.CategoryStruct.comp (CategoryTheory.Projective.d S.f) S.f = 0",

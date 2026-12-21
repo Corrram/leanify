@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapChosenLocalizationObjectValues.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFChLoObVaQInputOf C),\n  S.W.Q'.obj S.X = CategoryTheory.MorphismProperty.HasLocalization.L.obj S.X",

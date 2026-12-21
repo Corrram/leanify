@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapQuotientMorphismDescent.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFQuMoDsQInputOf C), S.W.HasQuotient S.R → (S.W S.f ↔ S.W S.g)",

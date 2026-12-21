@@ -123,7 +123,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB969.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (z : JBSimplexBoundsOf), SimplexCategory.skeletalEquivalence.functor.map z.f = SimplexCategory.skeletalFunctor.map z.f",
@@ -145,7 +145,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB969.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (z : JBSimplexBoundsOf),\n  SimplexCategory.toPartOrd.map (CategoryTheory.CategoryStruct.comp z.f z.g) =\n    CategoryTheory.CategoryStruct.comp (SimplexCategory.toPartOrd.map z.f) (SimplexCategory.toPartOrd.map z.g)",
@@ -167,7 +167,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB969.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (z : JBSimplexBoundsOf),\n  SimplexCategory.toCat.map (CategoryTheory.CategoryStruct.comp z.f z.g) =\n    CategoryTheory.CategoryStruct.comp (SimplexCategory.toCat.map z.f) (SimplexCategory.toCat.map z.g)",
@@ -189,7 +189,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB969.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (z : JBSimplexBoundsOf),\n  CategoryTheory.CategoryStruct.comp (CategoryTheory.Limits.terminal.from z.c) SimplexCategory.topIsoZero.hom =\n    SimplexCategory.isTerminalZero.from z.c",

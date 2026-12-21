@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1539.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (E : Type) [inst : TopologicalSpace E] (z : JBRaisedTopologicalArrowOf E),\n  (CategoryTheory.ConcreteCategory.hom (TopCat.uliftFunctorCompForgetIso.hom.app ↧E)) ((↧E).uliftFunctorObjHomeo z.x) =\n    { down := z.x }",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1539.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (E : Type) [inst : TopologicalSpace E] (z : JBRaisedTopologicalArrowOf E),\n  (CategoryTheory.ConcreteCategory.hom (TopCat.uliftFunctorCompForgetIso.inv.app z.Y))\n      { down := (CategoryTheory.ConcreteCategory.hom z.f) z.x } =\n    z.Y.uliftFunctorObjHomeo ((CategoryTheory.ConcreteCategory.hom z.f) z.x)",

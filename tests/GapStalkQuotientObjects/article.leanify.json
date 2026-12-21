@@ -58,7 +58,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapStalkQuotientObjects.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] [inst_1 : CategoryTheory.Abelian C] (x : StalkObjectDegree C),\n  (HomotopyCategory.quotient C (ComplexShape.up ℤ)).obj (((CochainComplex.singleFunctors C).functor x.2).obj x.1) =\n    (HomotopyCategory.singleFunctor C x.2).obj x.1",

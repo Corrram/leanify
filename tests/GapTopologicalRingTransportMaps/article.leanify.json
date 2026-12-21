@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapTopologicalRingTransportMaps.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (D : TopologicalRingTransportInput),\n  ⟨D, (CommRingCat.HomTopology.precompHomeomorph D.e) D.f⟩ = ⟨D, CategoryTheory.CategoryStruct.comp D.e.hom D.f⟩",

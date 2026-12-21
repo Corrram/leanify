@@ -96,7 +96,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1036.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (z : JBContinuousAlgChainOf),\n  (have x := z.hR;\n    have x := z.hA;\n    have x := z.tA;\n    have x := z.a;\n    z.w ((z.f.trans z.g) z.x)) =\n    have x := z.hR;\n    have x := z.hA;\n    have x := z.tA;\n    have x := z.a;\n    z.w (z.g (z.f z.x))",
@@ -118,7 +118,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1036.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (z : JBContinuousAlgChainOf),\n  let x := z.hR;\n  let x_1 := z.hA;\n  have x_2 := z.tA;\n  have x_3 := z.a;\n  (ContinuousAlgEquiv.refl z.R (z.A z.i)) z.x = z.x",
@@ -140,7 +140,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1036.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (z : JBContinuousAlgChainOf),\n  have x := z.hR;\n  have x := z.hA;\n  have x := z.tA;\n  have x := z.a;\n  (z.f.trans z.g).symm (z.g (z.f z.x)) = z.x",

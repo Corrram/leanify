@@ -97,7 +97,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapRationalSchemeRepresentatives.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBRationalRep), Sigma.casesOn x fun X snd => Sigma.casesOn snd fun Y f => f.representative.toRationalMap = f",
@@ -119,7 +119,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapRationalSchemeRepresentatives.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBPartialRep), Sigma.casesOn x fun X snd => Sigma.casesOn snd fun Y f => f.toRationalMap.representative.equiv f",
@@ -141,7 +141,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapRationalSchemeRepresentatives.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBPartialIdentity),\n  Sigma.casesOn x fun X snd =>\n    Sigma.casesOn snd fun Y f =>\n      (AlgebraicGeometry.Scheme.PartialMap.id X).compHom f = AlgebraicGeometry.Scheme.Hom.toPartialMap f",

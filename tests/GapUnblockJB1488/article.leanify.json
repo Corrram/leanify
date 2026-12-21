@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1488.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (E : Type) [inst : TopologicalSpace E] (z : JBCofiniteSwitchOf E),\n  (WithTopology.equiv E TopologicalSpace.cofinite) (CofiniteTopology.of z.x) = z.x",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1488.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (E : Type) [inst : TopologicalSpace E] (z : JBCofiniteSwitchOf E),\n  CofiniteTopology.of.symm (CofiniteTopology.of z.x) = z.x",

@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapMaximalUnitSystems.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBIndependentUnitBasis),\n  Sigma.casesOn x fun R snd =>\n    Sigma.casesOn snd fun r snd =>\n      Sigma.casesOn snd fun fst snd =>\n        PLift.casesOn (motive := fun x =>\n          (f : Fin (NumberField.Units.rank R) → (NumberField.RingOfIntegers R)ˣ) ×\n              PLift (NumberField.Units.IsMaxRank f) × NumberField.Units.dirichletUnitTheorem.logSpace R →\n            Prop)\n          fst\n          (fun a snd =>\n            Sigma.casesOn snd fun f snd =>\n              Prod.casesOn snd fun fst x =>\n                PLift.casesOn fst fun h =>\n                  have e := (NumberField.Units.basisOfIsMaxRank h).repr;\n                  e.symm (e x) = x)\n          snd",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapMaximalUnitSystems.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBUnitRankIndex),\n  Sigma.casesOn x fun R snd =>\n    Sigma.casesOn snd fun r snd =>\n      Sigma.casesOn snd fun fst x =>\n        PLift.casesOn (motive := fun x => Fin (NumberField.Units.rank R) → Prop) fst\n          (fun a x =>\n            have e := NumberField.Units.equivFinRank R;\n            e.symm (e x) = x)\n          x",

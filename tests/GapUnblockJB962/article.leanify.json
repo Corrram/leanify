@@ -149,7 +149,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB962.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (X : Type) [inst : PartialOrder X] (z : JBOrderTransportOf X),\n  z.f\n      (OrderDual.ofDual\n        (Topology.WithUpper.ofUpper (Topology.WithLower.toDualHomeomorph (Topology.WithLower.toLower z.x)))) =\n    z.f z.x",
@@ -171,7 +171,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB962.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (X : Type) [inst : PartialOrder X] (z : JBOrderTransportOf X),\n  Topology.WithLower.rec z.f (Topology.WithLower.toLower z.x) = z.f z.x",
@@ -193,7 +193,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB962.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (X : Type) [inst : PartialOrder X] (z : JBOrderTransportOf X),\n  Topology.IsLower.withLowerHomeomorph (Topology.WithLower.toLower (Topology.WithLower.toLower z.x)) =\n    Topology.WithLower.toLower z.x",
@@ -215,7 +215,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB962.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (X : Type) [inst : PartialOrder X] (z : JBOrderTransportOf X),\n  Topology.WithUpper.rec z.f (Topology.WithUpper.toUpper z.x) = z.f z.x",
@@ -237,7 +237,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB962.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (X : Type) [inst : PartialOrder X] (z : JBOrderTransportOf X),\n  Topology.IsUpper.withUpperHomeomorph (Topology.WithUpper.toUpper (Topology.WithUpper.toUpper z.x)) =\n    Topology.WithUpper.toUpper z.x",

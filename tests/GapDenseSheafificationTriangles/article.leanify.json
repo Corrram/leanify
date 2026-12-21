@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapDenseSheafificationTriangles.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFDnShTrQInputOf C),\n  have e := CategoryTheory.Functor.IsDenseSubsite.sheafifyOfIsEquivalenceCompIso S.J S.K S.G S.A;\n  CategoryTheory.CategoryStruct.comp (e.hom.app S.P) (e.inv.app S.P) =\n    CategoryTheory.CategoryStruct.id\n      ((S.G.sheafPushforwardContinuous S.A S.J S.K).obj\n        ((CategoryTheory.Functor.IsDenseSubsite.sheafifyOfIsEquivalence S.J S.K S.G S.A).obj S.P))",

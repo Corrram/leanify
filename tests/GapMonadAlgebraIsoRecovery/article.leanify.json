@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapMonadAlgebraIsoRecovery.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFMonAlgIsoRecQInputOf C),\n  (CategoryTheory.Monad.Algebra.isoMk S.e ⋯).hom.f = S.e.hom",

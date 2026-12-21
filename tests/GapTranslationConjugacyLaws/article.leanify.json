@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapTranslationConjugacyLaws.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (G : Type) [inst : AddGroup G] (D : PointedTranslationConjugacy G),\n  (D.snd.snd.1.trans D.snd.snd.1.symm) D.snd.snd.2 = (AddConstEquiv.refl D.fst) D.snd.snd.2",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapTranslationConjugacyLaws.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (G : Type) [inst : AddGroup G] (D : PointedTranslationConjugacy G),\n  (D.snd.snd.1.symm.toAddConstMap.comp D.snd.snd.1.toAddConstMap) D.snd.snd.2 = AddConstMap.id D.snd.snd.2",

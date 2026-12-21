@@ -97,7 +97,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapAddCongruencePairings.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (X : Type) [inst : AddMonoid X] (D : AddCongPairAction X),\n  (let r := D.fst;\n    have z := D.snd.1;\n    let f := D.snd.2;\n    AddCon.liftOn (↑z) (fun p => ↑f p.1 p.2) ⋯) =\n    let r := D.fst;\n    have z := D.snd.1;\n    let f := D.snd.2;\n    AddCon.liftOn₂ ↑z.1 ↑z.2 ↑f ⋯",
@@ -119,7 +119,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapAddCongruencePairings.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (X : Type) [inst : AddMonoid X] (D : AddCongPairAction X),\n  (let r := D.fst;\n    have z := D.snd.1;\n    let f := D.snd.2;\n    AddCon.hrecOn₂ ↑z.1 ↑z.2 ↑f ⋯) =\n    let r := D.fst;\n    have z := D.snd.1;\n    let f := D.snd.2;\n    AddCon.liftOn₂ ↑z.1 ↑z.2 ↑f ⋯",

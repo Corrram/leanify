@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapFiberRepresentativeIsomorphismValues.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFFiReIsVaQInputOf C),\n  S.p.IsHomLift (CategoryTheory.CategoryStruct.id S.X) (HasFibers.Fib.mkIsoSelf ⋯).hom",

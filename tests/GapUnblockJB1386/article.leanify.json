@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1386.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (E : Type) [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E] (z : JBFredholmSplitDataOf E),\n  (⋯.fredholmPackage ⋯ ⋯).quasiInverse z.x =\n    ↑((⋯.fredholmPackage ⋯ ⋯).equiv.symm ((⋯.fredholmPackage ⋯ ⋯).decCodom.proj z.x))",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1386.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (E : Type) [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E] (z : JBFredholmSplitDataOf E),\n  (↑(⋯.fredholmPackage ⋯ ⋯).quasiInverse).IsQuasiInverse ↑z.u",

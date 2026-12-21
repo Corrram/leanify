@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapAdjustedEquivalenceUnitValues.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFAdEqUnVQInputOf C),\n  CategoryTheory.CategoryStruct.comp (S.F.map ((CategoryTheory.Equivalence.adjointifyη S.η S.ε).hom.app S.X))\n      (S.ε.hom.app (S.F.obj S.X)) =\n    CategoryTheory.CategoryStruct.id (S.F.obj ((CategoryTheory.Functor.id C).obj S.X))",

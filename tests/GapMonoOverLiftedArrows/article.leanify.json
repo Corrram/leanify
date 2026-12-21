@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapMonoOverLiftedArrows.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFMoOvLaQInputOf C),\n  CategoryTheory.Over.Hom.left (CategoryTheory.MonoOver.isoMk S.e ⋯).hom.hom = S.e.hom",

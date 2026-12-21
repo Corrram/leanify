@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapDiagonalCostructuredValues.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFDiCoVaQInputOf C),\n  ((CategoryTheory.CostructuredArrow.ofDiagEquivalence.functor S.X).obj S.A).hom = S.A.hom.2",

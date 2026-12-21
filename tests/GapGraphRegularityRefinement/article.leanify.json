@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapGraphRegularityRefinement.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBRegularityIncrement),\n  Sigma.casesOn x fun V snd =>\n    Sigma.casesOn snd fun v snd =>\n      Sigma.casesOn snd fun d snd =>\n        Sigma.casesOn snd fun P snd =>\n          Prod.casesOn snd fun h snd =>\n            Sigma.casesOn snd fun G snd =>\n              Prod.casesOn snd fun a e => (SzemerediRegularity.increment ⋯ G e).IsEquipartition",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapGraphRegularityRefinement.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBRegularityChunk),\n  Sigma.casesOn x fun V snd =>\n    Sigma.casesOn snd fun v snd =>\n      Sigma.casesOn snd fun d snd =>\n        Sigma.casesOn snd fun P snd =>\n          Prod.casesOn snd fun h snd =>\n            Sigma.casesOn snd fun G snd =>\n              Prod.casesOn snd fun a snd =>\n                Prod.casesOn snd fun e U =>\n                  have m := Fintype.card V / SzemerediRegularity.stepBound P.parts.card;\n                  ∀ s ∈ (SzemerediRegularity.chunk ⋯ G e ⋯).parts, s.card = m ∨ s.card = m + 1",

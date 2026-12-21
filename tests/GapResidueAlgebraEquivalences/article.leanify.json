@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapResidueAlgebraEquivalences.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBIdealResidueAlgebraLift),\n  Sigma.casesOn x fun R snd =>\n    Sigma.casesOn snd fun r snd =>\n      Sigma.casesOn snd fun S snd =>\n        Sigma.casesOn snd fun s snd =>\n          Sigma.casesOn snd fun a snd =>\n            Sigma.casesOn snd fun P snd =>\n              Sigma.casesOn snd fun f snd =>\n                Prod.casesOn snd fun h snd =>\n                  Prod.casesOn snd fun g x =>\n                    (Ideal.ResidueField.liftₐ P.asIdeal f ⋯ ⋯) ((algebraMap S P.asIdeal.ResidueField) x) = f x",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapResidueAlgebraEquivalences.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBIdealResidueAlgebraEquiv),\n  Sigma.casesOn x fun R snd =>\n    Sigma.casesOn snd fun r snd =>\n      Sigma.casesOn snd fun S snd =>\n        Sigma.casesOn snd fun s snd =>\n          Sigma.casesOn snd fun a snd =>\n            Sigma.casesOn snd fun P snd =>\n              Sigma.casesOn snd fun f snd =>\n                Prod.casesOn snd fun h x =>\n                  (P.asIdeal.residueFieldAlgEquiv P.asIdeal f ⋯) x =\n                    (P.asIdeal.residueFieldRingEquiv P.asIdeal f.toRingEquiv ⋯) x",

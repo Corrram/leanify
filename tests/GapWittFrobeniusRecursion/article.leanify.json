@@ -97,7 +97,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapWittFrobeniusRecursion.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBWittBaseSolution),\n  Sigma.casesOn x fun k snd =>\n    Sigma.casesOn snd fun f snd =>\n      Sigma.casesOn snd fun fst snd =>\n        PLift.casesOn fst fun c =>\n          Sigma.casesOn snd fun fst snd =>\n            PLift.casesOn fst fun d =>\n              Sigma.casesOn snd fun a snd =>\n                Sigma.casesOn snd fun b snd =>\n                  Prod.casesOn snd fun fst snd => WittVector.RecursionBase.solution 2 a b ≠ 0",
@@ -119,7 +119,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapWittFrobeniusRecursion.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBWittFrobeniusSolve),\n  Sigma.casesOn x fun k snd =>\n    Sigma.casesOn snd fun f snd =>\n      Sigma.casesOn snd fun fst snd =>\n        PLift.casesOn fst fun c =>\n          Sigma.casesOn snd fun fst snd =>\n            PLift.casesOn fst fun d =>\n              Sigma.casesOn snd fun a snd =>\n                Sigma.casesOn snd fun b snd =>\n                  Prod.casesOn snd fun h g =>\n                    have x := WittVector.frobeniusRotation 2 ⋯ ⋯;\n                    WittVector.frobenius x * a = x * b",
@@ -141,7 +141,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapWittFrobeniusRecursion.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBWittSuccRoot),\n  Sigma.casesOn x fun k snd =>\n    Sigma.casesOn snd fun f snd =>\n      Sigma.casesOn snd fun fst snd =>\n        PLift.casesOn fst fun c =>\n          Sigma.casesOn snd fun fst snd =>\n            PLift.casesOn fst fun d =>\n              Sigma.casesOn snd fun a snd =>\n                Sigma.casesOn snd fun b snd =>\n                  Prod.casesOn snd fun h snd =>\n                    Prod.casesOn snd fun g snd =>\n                      Sigma.casesOn snd fun n u =>\n                        (WittVector.RecursionMain.succNthDefiningPoly 2 n a b u).IsRoot\n                          (WittVector.RecursionMain.succNthVal 2 n a b u ⋯ ⋯)",

@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapArbitrarySieveLatticeValues.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFArSiLaVaQInputOf C),\n  ((CategoryTheory.Sieve.sup S.T).arrows S.f ↔ ∃ V ∈ S.T, V.arrows S.f) ∧\n    ((CategoryTheory.Sieve.inf S.T).arrows S.f ↔ ∀ V ∈ S.T, V.arrows S.f)",

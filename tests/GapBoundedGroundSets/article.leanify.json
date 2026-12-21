@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapBoundedGroundSets.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBIndepofBdd),\n  Sigma.casesOn x fun A snd =>\n    Sigma.casesOn snd fun E snd =>\n      Sigma.casesOn snd fun P snd =>\n        Prod.casesOn snd fun z snd =>\n          Prod.casesOn snd fun s snd =>\n            Prod.casesOn snd fun h snd => Prod.casesOn snd fun t r => (IndepMatroid.ofBdd E P ⋯ ⋯ ⋯ ⋯ ⋯).E = E",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapBoundedGroundSets.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBIndepofBddAugment),\n  Sigma.casesOn x fun A snd =>\n    Sigma.casesOn snd fun E snd =>\n      Sigma.casesOn snd fun P snd =>\n        Prod.casesOn snd fun z snd =>\n          Prod.casesOn snd fun s snd =>\n            Prod.casesOn snd fun h snd => Prod.casesOn snd fun r t => (IndepMatroid.ofBddAugment E P ⋯ ⋯ ⋯ ⋯ ⋯).E = E",

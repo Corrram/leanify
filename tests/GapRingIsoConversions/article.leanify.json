@@ -123,7 +123,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapRingIsoConversions.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBCarrierConversionRingCat),\n  Sigma.casesOn x fun X snd =>\n    Sigma.casesOn snd fun Y snd =>\n      Prod.casesOn snd fun e x =>\n        have e := e.ringCatIsoToRingEquiv;\n        e.symm (e x) = x",
@@ -145,7 +145,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapRingIsoConversions.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBCarrierConversionSemiRingCat),\n  Sigma.casesOn x fun X snd =>\n    Sigma.casesOn snd fun Y snd =>\n      Prod.casesOn snd fun e x =>\n        have e := e.semiRingCatIsoToRingEquiv;\n        e.symm (e x) = x",
@@ -167,7 +167,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapRingIsoConversions.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBCarrierConversionCommRingCat),\n  Sigma.casesOn x fun X snd =>\n    Sigma.casesOn snd fun Y snd =>\n      Prod.casesOn snd fun e x =>\n        have e := e.commRingCatIsoToRingEquiv;\n        e.symm (e x) = x",
@@ -189,7 +189,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapRingIsoConversions.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBCarrierConversionCommSemiRingCat),\n  Sigma.casesOn x fun X snd =>\n    Sigma.casesOn snd fun Y snd =>\n      Prod.casesOn snd fun e x =>\n        have e := e.commSemiRingCatIsoToRingEquiv;\n        e.symm (e x) = x",

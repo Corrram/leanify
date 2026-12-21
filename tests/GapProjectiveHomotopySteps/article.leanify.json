@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapProjectiveHomotopySteps.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] [inst_1 : CategoryTheory.Abelian C] (S : JFPrjHtSQInitialInputOf C),\n  CategoryTheory.CategoryStruct.comp (CategoryTheory.ProjectiveResolution.liftHomotopyZeroOne S.f ⋯)\n      (S.Q.complex.d 2 1) =\n    S.f.f 1 -\n      CategoryTheory.CategoryStruct.comp (S.P.complex.d 1 0)\n        (CategoryTheory.ProjectiveResolution.liftHomotopyZeroZero S.f ⋯)",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapProjectiveHomotopySteps.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] [inst_1 : CategoryTheory.Abelian C] (S : JFPrjHtSQStepInputOf C),\n  CategoryTheory.CategoryStruct.comp (CategoryTheory.ProjectiveResolution.liftHomotopyZeroSucc S.f S.n S.g S.k ⋯)\n      (S.Q.complex.d (S.n + 3) (S.n + 2)) =\n    S.f.f (S.n + 2) - CategoryTheory.CategoryStruct.comp (S.P.complex.d (S.n + 2) (S.n + 1)) S.k",

@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapConstantSheafCompositionValues.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFCoShCpVQInputOf C),\n  have i := (CategoryTheory.constantCommuteCompose S.J S.U).app S.X;\n  CategoryTheory.CategoryStruct.comp i.hom i.inv =\n    CategoryTheory.CategoryStruct.id\n      (((CategoryTheory.constantSheaf S.J S.D).comp (CategoryTheory.sheafCompose S.J S.U)).obj S.X)",

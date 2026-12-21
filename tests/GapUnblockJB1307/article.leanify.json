@@ -97,7 +97,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1307.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (E : Type) [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E] (z : JBTriangularFormOf E),\n  have x := z.lo;\n  (QuadraticMap.toBilin z.Q z.b).toQuadraticMap = z.Q",
@@ -119,7 +119,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1307.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (E : Type) [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E] (z : JBTriangularFormOf E),\n  have x := z.lo;\n  (QuadraticMap.toBilinHom ℝ z.b) z.Q = QuadraticMap.toBilin z.Q z.b",
@@ -141,7 +141,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1307.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (E : Type) [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E] (z : JBTriangularFormOf E),\n  have x := z.lo;\n  QuadraticMap.toBilin (z.Q + z.Q) z.b = QuadraticMap.toBilin z.Q z.b + QuadraticMap.toBilin z.Q z.b",

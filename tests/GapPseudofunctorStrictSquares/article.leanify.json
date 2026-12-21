@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapPseudofunctorStrictSquares.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallBicategory C] (S : JFPsStSqCQInputOf C),\n  have i := S.F.isoMapOfCommSq ⋯;\n  CategoryTheory.CategoryStruct.comp i.hom i.inv =\n    CategoryTheory.CategoryStruct.id (CategoryTheory.CategoryStruct.comp (S.F.map S.t) (S.F.map S.r))",

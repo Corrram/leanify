@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapBundledStructureMapValues.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (S : JFBuStMaVaQInputOf), (CategoryTheory.Bundled.map (fun {α} => S.f) (CategoryTheory.Bundled.of S.C)).str = S.f S.s",

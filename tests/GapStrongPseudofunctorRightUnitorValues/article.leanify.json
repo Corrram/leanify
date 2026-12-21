@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapStrongPseudofunctorRightUnitorValues.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallBicategory C] (S : JFStPsRiVlQInputOf C),\n  have i := CategoryTheory.Pseudofunctor.StrongTrans.rightUnitor S.η;\n  CategoryTheory.CategoryStruct.comp i.hom i.inv =\n    CategoryTheory.CategoryStruct.id (CategoryTheory.CategoryStruct.comp S.η (CategoryTheory.CategoryStruct.id S.G))",

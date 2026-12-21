@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapTransitiveInternalTypeValues.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (S : JFTrInTyVlQInputOf),\n  have i := TypeCat.TransitiveRelation.ofIsTrans ⋯;\n  CategoryTheory.CategoryStruct.comp i.t (TypeCat.p₁OfRel S.φ) =\n    CategoryTheory.CategoryStruct.comp i.c.fst (TypeCat.p₁OfRel S.φ)",

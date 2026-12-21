@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapDiscreteMonoidalCompositions.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBDiscreteComposition),\n  Sigma.casesOn x fun M snd =>\n    Sigma.casesOn snd fun m snd =>\n      Sigma.casesOn snd fun N snd =>\n        Sigma.casesOn snd fun n snd =>\n          Sigma.casesOn snd fun K snd =>\n            Sigma.casesOn snd fun k snd =>\n              Prod.casesOn snd fun f g =>\n                have e := CategoryTheory.Discrete.monoidalFunctorComp f g;\n                CategoryTheory.CategoryStruct.comp e.hom e.inv =\n                  CategoryTheory.CategoryStruct.id\n                    ((CategoryTheory.Discrete.monoidalFunctor f).comp (CategoryTheory.Discrete.monoidalFunctor g))",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapDiscreteMonoidalCompositions.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBDiscreteAddComposition),\n  Sigma.casesOn x fun M snd =>\n    Sigma.casesOn snd fun m snd =>\n      Sigma.casesOn snd fun N snd =>\n        Sigma.casesOn snd fun n snd =>\n          Sigma.casesOn snd fun K snd =>\n            Sigma.casesOn snd fun k snd =>\n              Prod.casesOn snd fun f g =>\n                have e := CategoryTheory.Discrete.addMonoidalFunctorComp f g;\n                CategoryTheory.CategoryStruct.comp e.hom e.inv =\n                  CategoryTheory.CategoryStruct.id\n                    ((CategoryTheory.Discrete.addMonoidalFunctor f).comp (CategoryTheory.Discrete.addMonoidalFunctor g))",

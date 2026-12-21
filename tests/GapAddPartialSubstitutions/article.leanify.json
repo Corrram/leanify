@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapAddPartialSubstitutions.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (X : Type) (x : AddPartialSubstitution X),\n  Option.map (⇑FreeAddMagma.toFreeAddSemigroup) (FreeAddMagma.traverse x.1 x.2) =\n    FreeAddSemigroup.traverse x.1 (FreeAddMagma.toFreeAddSemigroup x.2)",

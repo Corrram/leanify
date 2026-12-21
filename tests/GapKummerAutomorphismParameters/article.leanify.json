@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapKummerAutomorphismParameters.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBKummerParameter),\n  Sigma.casesOn x fun K snd =>\n    Sigma.casesOn snd fun k snd =>\n      Sigma.casesOn snd fun n snd =>\n        Sigma.casesOn snd fun fst snd =>\n          PLift.casesOn fst fun z =>\n            Sigma.casesOn snd fun h snd =>\n              Sigma.casesOn snd fun a snd =>\n                Sigma.casesOn snd fun u x =>\n                  have e := autAdjoinRootXPowSubCEquiv ⋯ ⋯;\n                  e.symm (e x) = x",

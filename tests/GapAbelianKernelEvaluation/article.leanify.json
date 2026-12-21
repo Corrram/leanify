@@ -44,7 +44,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapAbelianKernelEvaluation.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (D : AbelianKernelPoint),\n  ⟨D, ↑((CategoryTheory.ConcreteCategory.hom (AddCommGrpCat.kernelIsoKer D.snd.snd.fst).hom) D.snd.snd.snd)⟩ =\n    ⟨D, (CategoryTheory.ConcreteCategory.hom (CategoryTheory.Limits.kernel.ι D.snd.snd.fst)) D.snd.snd.snd⟩",

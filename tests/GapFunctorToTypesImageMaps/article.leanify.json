@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapFunctorToTypesImageMaps.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBTypeFunctorImageMap),\n  Sigma.casesOn x fun C snd =>\n    Sigma.casesOn snd fun c snd =>\n      Sigma.casesOn snd fun F snd =>\n        Sigma.casesOn snd fun G snd =>\n          Sigma.casesOn snd fun a d =>\n            CategoryTheory.CategoryStruct.comp ((CategoryTheory.FunctorToTypes.monoFactorisationIsImage a).lift d) d.m =\n              (CategoryTheory.FunctorToTypes.monoFactorisation a).m",

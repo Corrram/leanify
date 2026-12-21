@@ -97,7 +97,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapDirectedAffineCovers.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBDirectedAffineTransition),\n  Sigma.casesOn x fun X snd =>\n    Sigma.casesOn snd fun i snd =>\n      Sigma.casesOn snd fun j h =>\n        CategoryTheory.CategoryStruct.comp (AlgebraicGeometry.Scheme.Cover.trans X.directedAffineCover h)\n            (X.directedAffineCover.f j) =\n          X.directedAffineCover.f i",
@@ -119,7 +119,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapDirectedAffineCovers.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBDirectedAffineCocone),\n  Sigma.casesOn x fun X snd =>\n    Sigma.casesOn snd fun i snd =>\n      Sigma.casesOn snd fun j h =>\n        let U := X.directedAffineCover;\n        CategoryTheory.CategoryStruct.comp ((AlgebraicGeometry.Scheme.Cover.functorOfLocallyDirected U).map h)\n            ((AlgebraicGeometry.Scheme.Cover.coconeOfLocallyDirected U).ι.app j) =\n          (AlgebraicGeometry.Scheme.Cover.functorOfLocallyDirectedHomBase U).app i",
@@ -141,7 +141,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapDirectedAffineCovers.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBDirectedAffineIntersection),\n  Sigma.casesOn x fun X snd =>\n    Sigma.casesOn snd fun i snd =>\n      Sigma.casesOn snd fun j x =>\n        let U := AlgebraicGeometry.Scheme.Cover.intersectionOfLocallyDirected X.directedAffineCover i j;\n        ∃ k, x ∈ Set.range ⇑(U.f k)",

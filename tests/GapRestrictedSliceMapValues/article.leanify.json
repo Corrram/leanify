@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapRestrictedSliceMapValues.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFRsSlMpQInputOf C),\n  (CategoryTheory.MorphismProperty.Over.homMk S.f ⋯ ⋯).left = S.f",

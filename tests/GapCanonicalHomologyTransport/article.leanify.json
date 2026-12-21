@@ -136,7 +136,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapCanonicalHomologyTransport.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] [inst_1 : CategoryTheory.Abelian C] (x : ShortIsoTransport C),\n  (CategoryTheory.ShortComplex.LeftHomologyData.ofIso x.snd\n        (CategoryTheory.ShortComplex.LeftHomologyData.canonical x.fst)).H =\n    x.fst.homology",
@@ -158,7 +158,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapCanonicalHomologyTransport.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] [inst_1 : CategoryTheory.Abelian C] (x : ShortIsoTransport C),\n  (CategoryTheory.ShortComplex.RightHomologyData.ofIso x.snd\n        (CategoryTheory.ShortComplex.RightHomologyData.canonical x.fst)).H =\n    x.fst.homology",
@@ -180,7 +180,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapCanonicalHomologyTransport.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] [inst_1 : CategoryTheory.Abelian C] (x : ShortIsoTransport C),\n  (CategoryTheory.ShortComplex.HomologyData.ofIso x.snd\n          (CategoryTheory.ShortComplex.HomologyData.canonical x.fst)).left.H =\n    x.fst.homology",

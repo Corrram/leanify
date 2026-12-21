@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapTypeFunctorPointwiseComparisons.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBPointwiseBinaryProduct),\n  Sigma.casesOn x fun C snd =>\n    Sigma.casesOn snd fun c snd =>\n      Sigma.casesOn snd fun F snd =>\n        Sigma.casesOn snd fun G snd =>\n          Sigma.casesOn snd fun a x =>\n            have e := CategoryTheory.FunctorToTypes.binaryProductEquiv F G a;\n            e (e.symm x) = x",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapTypeFunctorPointwiseComparisons.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBPointwiseBinaryCoproduct),\n  Sigma.casesOn x fun C snd =>\n    Sigma.casesOn snd fun c snd =>\n      Sigma.casesOn snd fun F snd =>\n        Sigma.casesOn snd fun G snd =>\n          Sigma.casesOn snd fun a x =>\n            have e := CategoryTheory.FunctorToTypes.binaryCoproductEquiv F G a;\n            e (e.symm x) = x",

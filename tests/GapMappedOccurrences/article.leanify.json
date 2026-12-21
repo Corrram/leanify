@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapMappedOccurrences.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBMultisetOccurrenceImage),\n  Sigma.casesOn x fun s snd => Prod.casesOn snd fun f v => ((s.mapEquiv f) v).fst = f v.fst",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapMappedOccurrences.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBSetoidRefinement),\n  Prod.casesOn x fun r s => (Setoid.Partition.orderIso ℕ) r ≤ (Setoid.Partition.orderIso ℕ) s ↔ r ≤ s",

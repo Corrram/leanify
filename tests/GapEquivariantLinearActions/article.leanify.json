@@ -97,7 +97,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapEquivariantLinearActions.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBEquivariantLinearAction),\n  Sigma.casesOn x fun R snd =>\n    Sigma.casesOn snd fun r snd =>\n      Sigma.casesOn snd fun M snd =>\n        Sigma.casesOn snd fun m snd =>\n          Sigma.casesOn snd fun a snd =>\n            Sigma.casesOn snd fun G snd =>\n              Sigma.casesOn snd fun g snd =>\n                Sigma.casesOn snd fun ρ snd =>\n                  Sigma.casesOn snd fun σ snd =>\n                    Sigma.casesOn snd fun f snd =>\n                      Prod.casesOn snd fun fst x =>\n                        PLift.casesOn fst fun h => (LinearMap.intertwiningMap_of_isIntertwiningMap ρ σ f h) x = f x",
@@ -119,7 +119,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapEquivariantLinearActions.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBEquivariantLinearIso),\n  Sigma.casesOn x fun R snd =>\n    Sigma.casesOn snd fun r snd =>\n      Sigma.casesOn snd fun M snd =>\n        Sigma.casesOn snd fun m snd =>\n          Sigma.casesOn snd fun a snd =>\n            Sigma.casesOn snd fun G snd =>\n              Sigma.casesOn snd fun g snd =>\n                Sigma.casesOn snd fun ρ snd =>\n                  Sigma.casesOn snd fun σ snd =>\n                    Sigma.casesOn snd fun e snd =>\n                      Prod.casesOn snd fun fst x => PLift.casesOn fst fun h => (Representation.Equiv.mk e h) x = e x",
@@ -141,7 +141,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapEquivariantLinearActions.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBCentralAlgebraEvaluation),\n  Sigma.casesOn x fun R snd =>\n    Sigma.casesOn snd fun r snd =>\n      Sigma.casesOn snd fun M snd =>\n        Sigma.casesOn snd fun m snd =>\n          Sigma.casesOn snd fun a snd =>\n            Sigma.casesOn snd fun G snd =>\n              Sigma.casesOn snd fun g snd =>\n                Sigma.casesOn snd fun ρ snd =>\n                  Prod.casesOn snd fun z x =>\n                    (Representation.IntertwiningMap.centralAlgebraMul ρ ⋯) x = (ρ.asAlgebraHom ↑z) x",

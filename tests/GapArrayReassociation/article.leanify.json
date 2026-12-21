@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapArrayReassociation.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBHolorIndexAssociation),\n  Sigma.casesOn x fun a snd => Sigma.casesOn snd fun b snd => Sigma.casesOn snd fun c x => x.assocRight.assocLeft = x",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapArrayReassociation.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBHolorAssociation),\n  Sigma.casesOn x fun a snd => Sigma.casesOn snd fun b snd => Sigma.casesOn snd fun c x => x.assocRight.assocLeft = x",

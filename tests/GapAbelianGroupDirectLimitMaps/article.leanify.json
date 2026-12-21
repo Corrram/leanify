@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapAbelianGroupDirectLimitMaps.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (A : Type) [inst : AddCommGroup A] (x : GroupCoconeInput A),\n  (let d := x.snd.fst;\n    let g := x.snd.snd.1;\n    have z := x.snd.snd.2;\n    (AddCommGroup.DirectLimit.lift d.F d.map A ↑g ⋯) ((AddCommGroup.DirectLimit.of d.F d.map z.fst) z.snd)) =\n    have d := x.snd.fst;\n    have g := x.snd.snd.1;\n    have z := x.snd.snd.2;\n    (↑g z.fst) z.snd",

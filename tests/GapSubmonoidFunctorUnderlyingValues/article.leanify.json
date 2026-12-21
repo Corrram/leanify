@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapSubmonoidFunctorUnderlyingValues.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFSmFuUnVaQInputOf C), S.V.toSubfunctor.obj S.X = (S.V.obj S.X).carrier",

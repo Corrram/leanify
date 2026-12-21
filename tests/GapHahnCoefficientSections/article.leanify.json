@@ -123,7 +123,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapHahnCoefficientSections.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBHahnAddSection),\n  Prod.casesOn x fun a r => (HahnSeries.coeff.addMonoidHom a) ((HahnSeries.single.addMonoidHom a) r) = r",
@@ -145,7 +145,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapHahnCoefficientSections.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBHahnLinearSection),\n  Prod.casesOn x fun a r => (HahnSeries.coeff.linearMap a) ((HahnSeries.single.linearMap a) r) = r",
@@ -167,7 +167,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapHahnCoefficientSections.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBHahnSparseSection),\n  Prod.casesOn x fun f a => ((HahnSeries.ofFinsuppLinearMap ℚ) f).coeff a = f a ∧ (HahnSeries.ofFinsupp f).coeff a = f a",
@@ -189,7 +189,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapHahnCoefficientSections.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBHahnTruncate),\n  Prod.casesOn x fun f a =>\n    (HahnSeries.truncLTLinearMap ℚ a) f = (HahnSeries.truncLT a) f ∧ ((HahnSeries.truncLT a) f).coeff a = 0",

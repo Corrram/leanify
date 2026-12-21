@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapSmallObjectIsColimitValues.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFSmObisColimitVlQInputOf C),\n  have t := S.T.isColimit S.i ⋯ ⋯;\n  t.desc (CategoryTheory.SmallObject.coconeOfLE S.T.F ⋯) =\n    CategoryTheory.CategoryStruct.id (CategoryTheory.SmallObject.coconeOfLE S.T.F ⋯).pt",

@@ -97,7 +97,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapPartialSelectionImages.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBStoppingSelection),\n  Sigma.casesOn x fun s snd => Subtype.casesOn snd fun f h => ∀ (n : ℕ), Set.enumerate f s n = none",
@@ -119,7 +119,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapPartialSelectionImages.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBPartialImage),\n  Sigma.casesOn x fun s snd =>\n    Sigma.casesOn snd fun b snd => Subtype.casesOn snd fun f h => b ∈ Finset.filterMap f s h ↔ ∃ a ∈ s, f a = some b",
@@ -141,7 +141,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapPartialSelectionImages.Proofs",
    "meaningful": "True",
    "lean": "∀ (x : JBQuotientOut), Sigma.casesOn x fun r q => Quot.mk r q.out = q",
    "justification": "GapPartialSelectionImages.Proofs.proof2",

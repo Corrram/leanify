@@ -97,7 +97,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapProductsOfCoordinateRings.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBBinaryProductSpectrum),\n  Prod.casesOn x fun R S =>\n    CategoryTheory.CategoryStruct.comp CategoryTheory.Limits.coprod.inl (AlgebraicGeometry.coprodSpec ↑R ↑S) =\n      AlgebraicGeometry.Spec.map (CommRingCat.ofHom (RingHom.fst ↑R ↑S))",
@@ -119,7 +119,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapProductsOfCoordinateRings.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBSigmaProductSpectrum),\n  Sigma.casesOn x fun I snd =>\n    Prod.casesOn snd fun R i =>\n      CategoryTheory.CategoryStruct.comp (CategoryTheory.Limits.Sigma.ι (fun j => AlgebraicGeometry.Spec (R j)) i)\n          (AlgebraicGeometry.sigmaSpec R) =\n        AlgebraicGeometry.Spec.map (CommRingCat.ofHom (Pi.evalRingHom (fun i => ↑(R i)) i))",
@@ -141,7 +141,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapProductsOfCoordinateRings.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBCoprodPresheafComparison),\n  Sigma.casesOn x fun X snd =>\n    Sigma.casesOn snd fun Y U =>\n      have e := AlgebraicGeometry.Scheme.coprodPresheafObjIso U;\n      CategoryTheory.CategoryStruct.comp e.hom e.inv =\n        CategoryTheory.CategoryStruct.id ((X ⨿ Y).presheaf.obj (Opposite.op U))",

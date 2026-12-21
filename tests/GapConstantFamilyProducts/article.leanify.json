@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapConstantFamilyProducts.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFCstFmPQProductInputOf C),\n  (CategoryTheory.Limits.Pi.constCompPiIsoConst S.X).hom.app S.j = CategoryTheory.CategoryStruct.id (∏ᶜ S.X)",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapConstantFamilyProducts.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFCstFmPQCoproductInputOf C),\n  (CategoryTheory.Limits.Sigma.constCompSigmaIsoConst S.X).hom.app S.j = CategoryTheory.CategoryStruct.id (∐ S.X)",

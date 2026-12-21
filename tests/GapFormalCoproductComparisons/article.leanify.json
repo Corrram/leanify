@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapFormalCoproductComparisons.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFFormalSumOf C),\n  CategoryTheory.Limits.FormalCoproduct.coproductIsoSelf S =\n    CategoryTheory.Limits.FormalCoproduct.coproductIsoCofanPt S.I (CategoryTheory.Limits.FormalCoproduct.toFun S) ≪≫\n      CategoryTheory.Limits.FormalCoproduct.cofanPtIsoSelf S",

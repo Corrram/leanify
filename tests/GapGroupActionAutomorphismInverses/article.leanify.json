@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapGroupActionAutomorphismInverses.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFGrAcAuIQInputOf C), (S.X.ρAut S.x).inv = S.X.ρ S.x⁻¹",

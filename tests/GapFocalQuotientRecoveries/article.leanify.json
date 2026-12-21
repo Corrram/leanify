@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapFocalQuotientRecoveries.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBFocalQuotientComparison),\n  Sigma.casesOn x fun G snd =>\n    Sigma.casesOn snd fun g snd =>\n      Sigma.casesOn snd fun p snd =>\n        Sigma.casesOn snd fun fst snd =>\n          PLift.casesOn fst fun h =>\n            Sigma.casesOn snd fun P snd =>\n              Sigma.casesOn snd fun fst x =>\n                PLift.casesOn (motive := fun x => G ⧸ (↑P).transferFocal.ker → Prop) fst\n                  (fun i x =>\n                    have e := Subgroup.transferFocal.quotientKerMulEquivQuotientFocalSubroupOf P;\n                    e.symm (e x) = x)\n                  x",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapFocalQuotientRecoveries.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBQuaternionDihedralRecovery),\n  have e := QuaternionGroup.quaternionGroupZeroEquivDihedralGroupZero;\n  e.symm (e x) = x",

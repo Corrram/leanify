@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapAdjoinedTerminalDiagramSupport.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFAdTeDiQInputOf C),\n  (CategoryTheory.IsCardinalFiltered.exists_cardinal_directed.D₃ S.D S.X).P S.Y ↔ S.D.P S.Y ∨ S.X = S.Y",

@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapOplaxFunctorLaxModificationIsoComponents.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallBicategory C] (S : JFOpxFuLxMiCoVQInputOf C),\n  (CategoryTheory.Oplax.LaxTrans.isoMk S.e ⋯).hom.as.app S.X = (S.e S.X).hom",

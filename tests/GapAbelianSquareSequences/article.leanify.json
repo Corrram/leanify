@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapAbelianSquareSequences.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBAbelianPullbackZero),\n  Sigma.casesOn x fun C snd =>\n    Sigma.casesOn snd fun c snd =>\n      Sigma.casesOn snd fun a snd =>\n        Sigma.casesOn snd fun X snd =>\n          Sigma.casesOn snd fun Y snd =>\n            Sigma.casesOn snd fun Z snd =>\n              Prod.casesOn snd fun f g =>\n                CategoryTheory.CategoryStruct.comp\n                    (CategoryTheory.Abelian.PullbackToBiproductIsKernel.pullbackToBiproduct f g)\n                    (CategoryTheory.Limits.biprod.desc f (-g)) =\n                  0",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapAbelianSquareSequences.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBAbelianPushoutZero),\n  Sigma.casesOn x fun C snd =>\n    Sigma.casesOn snd fun c snd =>\n      Sigma.casesOn snd fun a snd =>\n        Sigma.casesOn snd fun X snd =>\n          Sigma.casesOn snd fun Y snd =>\n            Sigma.casesOn snd fun Z snd =>\n              Prod.casesOn snd fun f g =>\n                CategoryTheory.CategoryStruct.comp (CategoryTheory.Limits.biprod.lift f (-g))\n                    (CategoryTheory.Abelian.BiproductToPushoutIsCokernel.biproductToPushout f g) =\n                  0",

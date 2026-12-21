@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapProfunctorOppositeEvaluation.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFPrOpEvQInputOf C),\n  (S.P.op.obj (Opposite.op S.Y)).obj (Opposite.op (Opposite.op S.X)) = (S.P.obj S.X).obj (Opposite.op S.Y)",

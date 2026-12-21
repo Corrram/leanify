@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapOneSidedHomologyIdentifications.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBVanishingLeftArrow),\n  Sigma.casesOn x fun C snd =>\n    Sigma.casesOn snd fun c snd =>\n      Sigma.casesOn snd fun a snd =>\n        Sigma.casesOn snd fun S snd =>\n          PLift.casesOn snd fun h =>\n            CategoryTheory.IsIso (CategoryTheory.ShortComplex.LeftHomologyData.ofHasKernel S h).π",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapOneSidedHomologyIdentifications.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBVanishingRightArrow),\n  Sigma.casesOn x fun C snd =>\n    Sigma.casesOn snd fun c snd =>\n      Sigma.casesOn snd fun a snd =>\n        Sigma.casesOn snd fun S snd =>\n          PLift.casesOn snd fun h =>\n            CategoryTheory.IsIso (CategoryTheory.ShortComplex.RightHomologyData.ofHasCokernel S h).ι",

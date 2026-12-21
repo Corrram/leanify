@@ -97,7 +97,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapCycleTransportValues.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (G : Type) [inst : Fintype G] [inst_1 : DecidableEq G] (x : MarkedCycleTransport G),\n  ↑(x.snd.1.toCentralizer x.snd.2.1) x.snd.2.2 = x.snd.1.ofPermHomFun x.snd.2.1 x.snd.2.2",
@@ -119,7 +119,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapCycleTransportValues.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (G : Type) [inst : Fintype G] [inst_1 : DecidableEq G] (x : MarkedCycleTransport G),\n  (x.snd.1.ofPermHom x.snd.2.1) x.snd.2.2 = x.snd.1.ofPermHomFun x.snd.2.1 x.snd.2.2",
@@ -141,7 +141,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapCycleTransportValues.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (G : Type) [inst : Fintype G] [inst_1 : DecidableEq G] (x : MarkedPartialPermutation G),\n  (Equiv.Perm.decomposeOption x.1).2 x.2 = (Equiv.removeNone x.1) x.2",

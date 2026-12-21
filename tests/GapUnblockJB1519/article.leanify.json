@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1519.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (E : Type) [inst : Field E] (z : JBProjectiveCoordinateOf E),\n  have x := z.dec;\n  (OnePoint.equivProjectivization E) ((OnePoint.equivProjectivization E).symm z.p) = z.p",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1519.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (E : Type) [inst : Field E] (z : JBProjectiveCoordinateOf E),\n  have x := z.dec;\n  (OnePoint.equivProjectivization E).symm ((OnePoint.equivProjectivization E) ↑z.x) = ↑z.x",

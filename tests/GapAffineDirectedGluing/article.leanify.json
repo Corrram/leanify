@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapAffineDirectedGluing.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBAffineDirectedGlue),\n  Sigma.casesOn x fun X snd =>\n    Sigma.casesOn snd fun Y f =>\n      let U := X.directedAffineCover;\n      U.glueMorphismsOfLocallyDirected (fun i => CategoryTheory.CategoryStruct.comp (U.f i) f) ⋯ = f",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapAffineDirectedGluing.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBAffineDirectedRelative),\n  Sigma.casesOn x fun S snd =>\n    Sigma.casesOn snd fun X snd =>\n      Sigma.casesOn snd fun Y f =>\n        let U := X.left.directedAffineCover;\n        U.glueMorphismsOverOfLocallyDirected\n            (fun i => CategoryTheory.CategoryStruct.comp (U.f i) (CategoryTheory.Over.Hom.left f)) ⋯ ⋯ =\n          f",

@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapGraphEndSections.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBGraphEndSection),\n  Sigma.casesOn x fun V snd =>\n    Sigma.casesOn snd fun G snd =>\n      Sigma.casesOn snd fun s snd =>\n        Sigma.casesOn snd fun K snd =>\n          Sigma.casesOn snd fun L h =>\n            (CategoryTheory.ConcreteCategory.hom (G.componentComplFunctor.map h)) (↑s L) = ↑s K",

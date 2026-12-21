@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapInjectiveResolutionFirstHomotopyComponents.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFInReFiHoCpQInputOf C),\n  CategoryTheory.CategoryStruct.comp (S.I.cocomplex.d 1 2)\n      (CategoryTheory.InjectiveResolution.descHomotopyZeroOne S.f ⋯) =\n    S.f.f 1 -\n      CategoryTheory.CategoryStruct.comp (CategoryTheory.InjectiveResolution.descHomotopyZeroZero S.f ⋯)\n        (S.J.cocomplex.d 0 1)",

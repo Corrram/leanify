@@ -175,7 +175,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB850.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (E : Type) [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace ℝ E] (z : JBTriangleBoundaryOf E),\n  (Affine.Triangle.toPolygon z.T).vertices z.i =\n    Affine.Simplex.pointsWithCircumcenter z.T ((Affine.Simplex.pointIndexEmbedding 2) z.i)",
@@ -197,7 +197,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB850.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (E : Type) [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace ℝ E] (z : JBTriangleBoundaryOf E),\n  (Affine.Triangle.toPolygon z.T).HasNondegenerateEdges",
@@ -219,7 +219,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB850.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (E : Type) [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace ℝ E] (z : JBTriangleBoundaryOf E),\n  Polygon.HasNondegenerateVertices ℝ (Affine.Triangle.toPolygon z.T)",
@@ -241,7 +241,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB850.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (E : Type) [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace ℝ E] (z : JBTriangleBoundaryOf E),\n  Polygon.toTriangle ℝ (Affine.Triangle.toPolygon z.T) ⋯ = z.T",
@@ -263,7 +263,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB850.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (E : Type) [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace ℝ E] (z : JBTriangleBoundaryOf E),\n  Polygon.edgeSet ℝ (Affine.Triangle.toPolygon z.T) z.i =\n    ⇑(Polygon.edgePath ℝ (Affine.Triangle.toPolygon z.T) z.i) '' Set.Icc 0 1",
@@ -285,7 +285,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB850.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (E : Type) [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace ℝ E] (z : JBTriangleBoundaryOf E),\n  Polygon.boundary ℝ (Affine.Triangle.toPolygon z.T) = ⋃ i, Polygon.edgeSet ℝ (Affine.Triangle.toPolygon z.T) i",

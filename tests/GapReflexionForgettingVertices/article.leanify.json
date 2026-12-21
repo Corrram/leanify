@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapReflexionForgettingVertices.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFRefFoVtxQInputOf C),\n  ((CategoryTheory.Limits.reflexiveCoforkEquivCofork S.F).functor.obj S.s).pt = S.s.pt",

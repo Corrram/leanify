@@ -97,7 +97,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapRingUniversalObjects.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBInitialCommRingArrow), Sigma.casesOn x fun R f => f = CommRingCat.isInitial.to R",
@@ -119,7 +119,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapRingUniversalObjects.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBTerminalCommRingArrow), Sigma.casesOn x fun R f => f = CommRingCat.punitIsTerminal.from R",
@@ -141,7 +141,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapRingUniversalObjects.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBRingProductConversion),\n  Sigma.casesOn x fun I snd =>\n    Sigma.casesOn snd fun R snd =>\n      Prod.casesOn snd fun r x =>\n        have e := RingEquiv.piEquivPi R;\n        e (e.symm x) = x",

@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapSumJoinMorphismImages.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFSmJnMpQInputOf C),\n  (CategoryTheory.Join.fromSum C ↑S.D).map ((CategoryTheory.Sum.inl_ C ↑S.D).map S.f) =\n    (CategoryTheory.Join.inclLeft C ↑S.D).map S.f",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapSumJoinMorphismImages.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFSmJnMpQInputOf C),\n  (CategoryTheory.Join.fromSum (↑S.D) C).map ((CategoryTheory.Sum.inr_ (↑S.D) C).map S.f) =\n    (CategoryTheory.Join.inclRight (↑S.D) C).map S.f",

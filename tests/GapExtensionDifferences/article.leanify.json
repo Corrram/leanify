@@ -123,7 +123,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapExtensionDifferences.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (R : Type) [inst : CommRing R] (A : Type) [inst_1 : CommRing A] [inst_2 : Algebra R A] (P : ExtensionData R A)\n  (D : ExtensionDifferencePoint R A),\n  D.fst = P →\n    ⟨D.snd.fst, (D.snd.snd.1.sub D.snd.snd.2.1) (1 ⊗ₜ[D.fst.Ring] (KaehlerDifferential.D R D.fst.Ring) D.snd.snd.2.2)⟩ =\n      ⟨D.snd.fst, Algebra.Extension.Cotangent.mk ((D.snd.snd.1.subToKer D.snd.snd.2.1) D.snd.snd.2.2)⟩",
@@ -145,7 +145,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapExtensionDifferences.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (R : Type) [inst : CommRing R] (A : Type) [inst_1 : CommRing A] [inst_2 : Algebra R A] (P : ExtensionData R A)\n  (D : ExtensionHomologyComparison R A),\n  D.fst = P →\n    ⟨D.fst,\n        (Algebra.Extension.H1Cotangent.map D.snd.snd.2.1)\n          ((Algebra.Extension.H1Cotangent.equiv D.snd.snd.1 D.snd.snd.2.1) D.snd.snd.2.2)⟩ =\n      ⟨D.fst, D.snd.snd.2.2⟩",

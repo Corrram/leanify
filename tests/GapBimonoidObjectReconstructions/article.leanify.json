@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapBimonoidObjectReconstructions.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBBimonComonComparison),\n  Sigma.casesOn x fun C snd =>\n    Sigma.casesOn snd fun c snd =>\n      Sigma.casesOn snd fun m snd =>\n        Sigma.casesOn snd fun h X =>\n          have e := CategoryTheory.Bimon.equivMonComon.unitIso.app X;\n          CategoryTheory.CategoryStruct.comp e.hom e.inv =\n            CategoryTheory.CategoryStruct.id ((CategoryTheory.Functor.id (CategoryTheory.Bimon C)).obj X)",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapBimonoidObjectReconstructions.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBBimonUnderlyingObject),\n  Sigma.casesOn x fun C snd =>\n    Sigma.casesOn snd fun c snd =>\n      Sigma.casesOn snd fun m snd =>\n        Sigma.casesOn snd fun h snd =>\n          Sigma.casesOn snd fun X r => (CategoryTheory.Bimon.mk' X).X = CategoryTheory.Bimon.mk'X X",

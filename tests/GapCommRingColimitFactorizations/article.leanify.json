@@ -149,7 +149,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapCommRingColimitFactorizations.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (X : Type) [inst : SmallCategory X] (D : CommRingDiagramCoconeTerm X),\n  ⟨D.fst,\n      ⟨D.snd.1,\n        CommRingCat.Colimits.descFun D.fst D.snd.1\n          (have this := Quot.mk (⇑(CommRingCat.Colimits.colimitSetoid D.fst)) D.snd.2;\n          this)⟩⟩ =\n    ⟨D.fst, ⟨D.snd.1, CommRingCat.Colimits.descFunLift D.fst D.snd.1 D.snd.2⟩⟩",
@@ -171,7 +171,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapCommRingColimitFactorizations.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (X : Type) [inst : SmallCategory X] (D : CommRingDiagramCoconeTerm X),\n  ⟨D.fst,\n      ⟨D.snd.1,\n        (CategoryTheory.ConcreteCategory.hom (CommRingCat.Colimits.descMorphism D.fst D.snd.1))\n          (have this := Quot.mk (⇑(CommRingCat.Colimits.colimitSetoid D.fst)) D.snd.2;\n          this)⟩⟩ =\n    ⟨D.fst, ⟨D.snd.1, CommRingCat.Colimits.descFunLift D.fst D.snd.1 D.snd.2⟩⟩",
@@ -193,7 +193,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapCommRingColimitFactorizations.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (X : Type) [inst : SmallCategory X] (D : CommRingDiagramCoconeTerm X),\n  ⟨D.fst,\n      ⟨D.snd.1,\n        (CategoryTheory.ConcreteCategory.hom ((CommRingCat.Colimits.colimitIsColimit D.fst).desc D.snd.1))\n          (have this := Quot.mk (⇑(CommRingCat.Colimits.colimitSetoid D.fst)) D.snd.2;\n          this)⟩⟩ =\n    ⟨D.fst, ⟨D.snd.1, CommRingCat.Colimits.descFunLift D.fst D.snd.1 D.snd.2⟩⟩",
@@ -215,7 +215,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapCommRingColimitFactorizations.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (X : Type) [inst : SmallCategory X] (D : CommRingDiagramSection X),\n  ⟨D.fst, (CategoryTheory.ConcreteCategory.hom (CommRingCat.Colimits.coconeMorphism D.fst D.snd.fst)) D.snd.snd⟩ =\n    ⟨D.fst, CommRingCat.Colimits.coconeFun D.fst D.snd.fst D.snd.snd⟩",
@@ -237,7 +237,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapCommRingColimitFactorizations.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (X : Type) [inst : SmallCategory X] (D : CommRingDiagramSection X),\n  ⟨D.fst,\n      (CategoryTheory.ConcreteCategory.hom ((CommRingCat.Colimits.colimitCocone D.fst).ι.app D.snd.fst)) D.snd.snd⟩ =\n    ⟨D.fst, CommRingCat.Colimits.coconeFun D.fst D.snd.fst D.snd.snd⟩",

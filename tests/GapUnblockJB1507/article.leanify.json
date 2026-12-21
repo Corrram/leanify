@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1507.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (E : Type) [inst : CommRing E] (z : JBCombinedBasesOf E),\n  have x := z.R.topology;\n  have B := ModuleFilterBasis.ofBases z.R z.M ⋯ ⋯ ⋯;\n  ∃ V ∈ B, V ⊆ (fun y => z.x • y) ⁻¹' z.U",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1507.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (E : Type) [inst : CommRing E] (z : JBCombinedBasesOf E),\n  have x := z.R.topology;\n  have B := ModuleFilterBasis.ofBases z.R z.M ⋯ ⋯ ⋯;\n  ∃ V ∈ nhds 0, ∃ W ∈ B, V • W ⊆ z.U",

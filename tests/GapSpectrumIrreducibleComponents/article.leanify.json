@@ -123,7 +123,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapSpectrumIrreducibleComponents.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBIrrPrimeTest0),\n  Sigma.casesOn x fun R snd =>\n    Sigma.casesOn snd fun r p =>\n      have e := minimalPrimes.equivIrreducibleComponents R;\n      e.symm (e p) = p",
@@ -145,7 +145,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapSpectrumIrreducibleComponents.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBIrrPrimeTest1),\n  Sigma.casesOn x fun R snd =>\n    Sigma.casesOn snd fun r snd =>\n      Sigma.casesOn snd fun I p =>\n        have e := Ideal.minimalPrimes.equivIrreducibleComponents I;\n        e.symm (e p) = p",
@@ -167,7 +167,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapSpectrumIrreducibleComponents.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBIrrPrimeTest2),\n  Sigma.casesOn x fun R snd =>\n    Sigma.casesOn snd fun r p =>\n      have e := PrimeSpectrum.pointsEquivIrreducibleCloseds R;\n      e.symm (e p) = p",
@@ -189,7 +189,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapSpectrumIrreducibleComponents.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBIrrPrimeTest3),\n  Sigma.casesOn x fun R snd =>\n    Sigma.casesOn snd fun r snd =>\n      Sigma.casesOn snd fun I p =>\n        have e := PrimeSpectrum.zeroLocusEquivIrreducibleCloseds I;\n        e.symm (e p) = p",

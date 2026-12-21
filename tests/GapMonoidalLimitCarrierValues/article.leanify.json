@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapMonoidalLimitCarrierValues.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFMoLiCarQInputOf C), (CategoryTheory.Mon.limit S.F S.t S.l).X = S.t.pt",

@@ -175,7 +175,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapCotangentFunctoriality.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (R : Type) [inst : CommRing R] (A : Type) [inst_1 : CommRing A] [inst_2 : Algebra R A] (P Q : ExtensionData R A)\n  (f : ExtensionMorphData R A),\n  f.fst = P ∧ f.snd.fst = Q →\n    ∀ (x : ExtensionSourceClass R A),\n      x.fst = f →\n        ⟨⟨x.fst, (Algebra.Extension.cotangentComplex x.fst.fst) x.snd⟩.fst.snd.fst,\n            (Algebra.Extension.CotangentSpace.map\n                ⟨x.fst, (Algebra.Extension.cotangentComplex x.fst.fst) x.snd⟩.fst.snd.snd)\n              ⟨x.fst, (Algebra.Extension.cotangentComplex x.fst.fst) x.snd⟩.snd⟩ =\n          ⟨⟨x.fst.snd.fst, (Algebra.Extension.Cotangent.map x.fst.snd.snd) x.snd⟩.fst,\n            (Algebra.Extension.cotangentComplex\n                ⟨x.fst.snd.fst, (Algebra.Extension.Cotangent.map x.fst.snd.snd) x.snd⟩.fst)\n              ⟨x.fst.snd.fst, (Algebra.Extension.Cotangent.map x.fst.snd.snd) x.snd⟩.snd⟩",
@@ -197,7 +197,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapCotangentFunctoriality.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (R : Type) [inst : CommRing R] (A : Type) [inst_1 : CommRing A] [inst_2 : Algebra R A] (P Q : ExtensionData R A)\n  (f : ExtensionMorphData R A),\n  f.fst = P ∧ f.snd.fst = Q →\n    ∀ (x : ExtensionSourceCycle R A),\n      x.fst = f →\n        ⟨⟨x.fst.snd.fst, (Algebra.Extension.H1Cotangent.map x.fst.snd.snd) x.snd⟩.fst,\n            ↑⟨x.fst.snd.fst, (Algebra.Extension.H1Cotangent.map x.fst.snd.snd) x.snd⟩.snd⟩ =\n          ⟨⟨x.fst, ↑x.snd⟩.fst.snd.fst,\n            (Algebra.Extension.Cotangent.map ⟨x.fst, ↑x.snd⟩.fst.snd.snd) ⟨x.fst, ↑x.snd⟩.snd⟩",

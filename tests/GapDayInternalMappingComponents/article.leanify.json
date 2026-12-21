@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapDayInternalMappingComponents.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFDaInMaCpQInputOf C),\n  CategoryTheory.CategoryStruct.comp ((S.a.map S.f S.b).app S.X) (S.b.π S.X S.Y) =\n    CategoryTheory.CategoryStruct.comp (S.a.π S.X S.Y)\n      ((CategoryTheory.ihom (S.F.obj S.Y)).map (S.f.app (CategoryTheory.MonoidalCategoryStruct.tensorObj S.Y S.X)))",

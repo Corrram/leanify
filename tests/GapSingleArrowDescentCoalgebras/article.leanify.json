@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapSingleArrowDescentCoalgebras.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFSiArDcQInputOf C),\n  have A := (CategoryTheory.Pseudofunctor.DescentDataAsCoalgebra.coalgebraEquivalence S.F S.I S.f).functor.obj S.D;\n  A.A = S.D.obj default",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapSingleArrowDescentCoalgebras.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFSiArDcQInputOf C),\n  let A := (CategoryTheory.Pseudofunctor.DescentDataAsCoalgebra.coalgebraEquivalence S.F S.I S.f).functor.obj S.D;\n  A.a = S.D.hom default default",

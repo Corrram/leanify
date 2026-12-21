@@ -70,7 +70,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1336.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (z : JBDualMatrixActionOf),\n  (let x := z.fi;\n    have x_1 := z.di;\n    TrivSqZeroExt.fst (Matrix.dualNumberEquiv z.A) z.i z.j) =\n    have x := z.fi;\n    have x := z.di;\n    TrivSqZeroExt.fst (z.A z.i z.j)",
@@ -92,7 +92,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1336.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (z : JBDualMatrixActionOf),\n  let x := z.fi;\n  have x_1 := z.di;\n  TrivSqZeroExt.snd (Matrix.dualNumberEquiv z.A) z.i z.j = TrivSqZeroExt.snd (z.A z.i z.j)",

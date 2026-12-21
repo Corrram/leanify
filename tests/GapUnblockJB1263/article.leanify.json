@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1263.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (E : Type) [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E] (z : JBBundleTransitionsOf E),\n  have x := ⋯;\n  have h := ⋯;\n  ContMDiffOn (modelWithCornersSelf ℝ E) (modelWithCornersSelf ℝ (E →L[ℝ] E)) 1\n    (VectorPrebundle.contMDiffCoordChange 1 (modelWithCornersSelf ℝ E) z.P h h)\n    ((z.P.pretrivializationAt z.x).baseSet ∩ (z.P.pretrivializationAt z.x).baseSet)",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1263.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (E : Type) [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E] (z : JBBundleTransitionsOf E),\n  have x := ⋯;\n  have h := ⋯;\n  (VectorPrebundle.contMDiffCoordChange 1 (modelWithCornersSelf ℝ E) z.P h h z.x) 0 = 0",

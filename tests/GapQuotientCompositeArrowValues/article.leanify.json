@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapQuotientCompositeArrowValues.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFQuCoArVaQInputOf C),\n  CategoryTheory.Quotient.comp S.r ((CategoryTheory.Quotient.functor S.r).map S.f)\n      ((CategoryTheory.Quotient.functor S.r).map S.g) =\n    (CategoryTheory.Quotient.functor S.r).map (CategoryTheory.CategoryStruct.comp S.f S.g)",

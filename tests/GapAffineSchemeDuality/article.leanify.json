@@ -97,7 +97,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapAffineSchemeDuality.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBAffineDuality),\n  let X := x;\n  have e := AlgebraicGeometry.AffineScheme.equivCommRingCat.unitIso.app X;\n  CategoryTheory.CategoryStruct.comp e.hom e.inv = CategoryTheory.CategoryStruct.id X",
@@ -119,7 +119,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapAffineSchemeDuality.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBAffineRingRecovery),\n  have R := x;\n  Nonempty\n    (AlgebraicGeometry.AffineScheme.Γ.obj (Opposite.op (AlgebraicGeometry.AffineScheme.Spec.obj (Opposite.op R))) ≅ R)",
@@ -141,7 +141,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapAffineSchemeDuality.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBAffineBundledMap),\n  Sigma.casesOn x fun X snd =>\n    Sigma.casesOn snd fun Y snd =>\n      Prod.casesOn snd fun h snd =>\n        Prod.casesOn snd fun k f =>\n          have g := AlgebraicGeometry.AffineScheme.ofHom f;\n          AlgebraicGeometry.AffineScheme.forgetToScheme.map g = f",

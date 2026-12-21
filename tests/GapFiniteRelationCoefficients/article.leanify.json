@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapFiniteRelationCoefficients.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (R : Type) [inst : CommRing R] (x : FiniteAlgebraElement R),\n  (↑(MvPolynomial.coeffs ((Algebra.Presentation.ofFinitePresentation R ↑↑x.fst).σ x.snd))).Finite",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapFiniteRelationCoefficients.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (R : Type) [inst : CommRing R] (B : ChosenZeroAlgebra R),\n  (Algebra.SubmersivePresentation.ofSubsingleton R ↑↑B).coeffs.Finite",

@@ -97,7 +97,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapOpenStalkComparisons.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBAffineSectionSpec),\n  Sigma.casesOn x fun X snd =>\n    Sigma.casesOn snd fun U f => CategoryTheory.IsIso (AlgebraicGeometry.IsAffineOpen.basicOpenSectionsToAffine ⋯ f)",
@@ -119,7 +119,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapOpenStalkComparisons.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBAffineOpenRestrict),\n  Sigma.casesOn x fun X snd =>\n    Sigma.casesOn snd fun U V =>\n      (AlgebraicGeometry.affineOpensRestrict U).symm ((AlgebraicGeometry.affineOpensRestrict U) V) = V",
@@ -141,7 +141,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapOpenStalkComparisons.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBAffineStalkCompare),\n  Sigma.casesOn x fun X snd =>\n    Sigma.casesOn snd fun Y snd =>\n      Sigma.casesOn snd fun f snd =>\n        Sigma.casesOn snd fun U snd =>\n          Sigma.casesOn snd fun V snd =>\n            Prod.casesOn snd fun h x =>\n              have e := AlgebraicGeometry.IsAffineOpen.arrowStalkMapIso f ↑U ⋯ ↑V ⋯ ⋯ ⋯;\n              CategoryTheory.CategoryStruct.comp e.hom e.inv =\n                CategoryTheory.CategoryStruct.id (CategoryTheory.Arrow.mk (AlgebraicGeometry.Scheme.Hom.stalkMap f ↑x))",

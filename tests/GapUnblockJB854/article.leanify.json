@@ -123,7 +123,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB854.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (R : Type) [inst : CommRing R] (z : JBCliffordTrialOf R),\n  CliffordAlgebraComplex.toComplex (CliffordAlgebraComplex.ofComplex z.c) = z.c",
@@ -145,7 +145,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB854.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (R : Type) [inst : CommRing R] (z : JBCliffordTrialOf R),\n  CliffordAlgebraComplex.equiv ((CliffordAlgebra.ι CliffordAlgebraComplex.Q) z.x) = z.x • Complex.I",
@@ -167,7 +167,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB854.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (R : Type) [inst : CommRing R] (z : JBCliffordTrialOf R),\n  CliffordAlgebraRing.equiv (CliffordAlgebraRing.equiv.symm z.r) = z.r",
@@ -189,7 +189,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB854.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (R : Type) [inst : CommRing R] (z : JBCliffordTrialOf R),\n  CliffordAlgebraDualNumber.equiv ((CliffordAlgebra.ι 0) z.r) = z.r • DualNumber.eps",

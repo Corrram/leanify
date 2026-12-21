@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapBinaryFanUniversalArrows.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBBinaryFanUniversal0),\n  Sigma.casesOn x fun C snd =>\n    Sigma.casesOn snd fun c snd =>\n      Sigma.casesOn snd fun X snd =>\n        Sigma.casesOn snd fun Y snd =>\n          Sigma.casesOn snd fun t snd =>\n            Prod.casesOn snd fun h s =>\n              (CategoryTheory.Limits.BinaryFan.IsLimit.mk t (fun {T} => CategoryTheory.Limits.BinaryFan.IsLimit.lift h)\n                      ⋯ ⋯ ⋯).lift\n                  s =\n                h.lift s",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapBinaryFanUniversalArrows.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBBinaryFanUniversal1),\n  Sigma.casesOn x fun C snd =>\n    Sigma.casesOn snd fun c snd =>\n      Sigma.casesOn snd fun X snd =>\n        Sigma.casesOn snd fun Y snd =>\n          Sigma.casesOn snd fun t snd =>\n            Prod.casesOn snd fun h s => (CategoryTheory.Limits.BinaryFan.isLimitMk h.lift ⋯ ⋯ ⋯).lift s = h.lift s",

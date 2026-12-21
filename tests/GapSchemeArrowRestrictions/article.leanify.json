@@ -97,7 +97,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapSchemeArrowRestrictions.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBSchemeRestrictTwice),\n  Sigma.casesOn x fun X snd =>\n    Sigma.casesOn snd fun Y snd =>\n      Sigma.casesOn snd fun f snd =>\n        Sigma.casesOn snd fun U V =>\n          have e := AlgebraicGeometry.morphismRestrictRestrict f U V;\n          CategoryTheory.CategoryStruct.comp e.hom e.inv =\n            CategoryTheory.CategoryStruct.id (CategoryTheory.Arrow.mk (f ∣_ U ∣_ V))",
@@ -119,7 +119,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapSchemeArrowRestrictions.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBSchemeRestrictPrincipal),\n  Sigma.casesOn x fun X snd =>\n    Sigma.casesOn snd fun Y snd =>\n      Sigma.casesOn snd fun f snd =>\n        Sigma.casesOn snd fun U r =>\n          have e := AlgebraicGeometry.morphismRestrictRestrictBasicOpen f U r;\n          CategoryTheory.CategoryStruct.comp e.hom e.inv =\n            CategoryTheory.CategoryStruct.id\n              (CategoryTheory.Arrow.mk\n                (f ∣_ U ∣_\n                  (↑U).basicOpen\n                    ((CategoryTheory.ConcreteCategory.hom (Y.presheaf.map (CategoryTheory.eqToHom ⋯).op)) r)))",
@@ -141,7 +141,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapSchemeArrowRestrictions.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBSchemeRestrictEqual),\n  Sigma.casesOn x fun X snd =>\n    Sigma.casesOn snd fun Y snd =>\n      Sigma.casesOn snd fun f snd =>\n        Sigma.casesOn snd fun U snd =>\n          Subtype.casesOn snd fun V h =>\n            have e := AlgebraicGeometry.morphismRestrictEq f h;\n            CategoryTheory.CategoryStruct.comp e.hom e.inv =\n              CategoryTheory.CategoryStruct.id (CategoryTheory.Arrow.mk (f ∣_ U))",

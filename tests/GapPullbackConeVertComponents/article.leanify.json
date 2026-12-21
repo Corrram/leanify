@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapPullbackConeVertComponents.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFPullVertCpQInputOf C),\n  (S.t.pasteVert S.u ⋯).fst = CategoryTheory.CategoryStruct.comp S.u.fst S.t.fst",

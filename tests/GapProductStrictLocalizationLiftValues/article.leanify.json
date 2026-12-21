@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapProductStrictLocalizationLiftValues.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFPrStLoLiVlQInputOf C),\n  (S.W.Q.prod S.V.Q).comp ((CategoryTheory.Localization.StrictUniversalPropertyFixedTarget.prod S.W S.V).lift S.F ⋯) =\n    S.F",

@@ -97,7 +97,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapAdjacentCochainSquares.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] [inst_1 : CategoryTheory.Preadditive C] (x : AdjacentCochainDegree C),\n  (have f := x.snd.snd.1;\n    have i := x.snd.snd.2;\n    ⟨HomologicalComplex.xNext x.fst i, ⟨HomologicalComplex.xNext x.snd.fst i, HomologicalComplex.Hom.next f i⟩⟩) =\n    have f := x.snd.snd.1;\n    have i := x.snd.snd.2;\n    ⟨(CategoryTheory.Arrow.mk (HomologicalComplex.dFrom x.fst i)).right,\n      ⟨(CategoryTheory.Arrow.mk (HomologicalComplex.dFrom x.snd.fst i)).right,\n        CategoryTheory.Arrow.Hom.right (HomologicalComplex.Hom.sqFrom f i)⟩⟩",
@@ -119,7 +119,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapAdjacentCochainSquares.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] [inst_1 : CategoryTheory.Preadditive C] (x : AdjacentCochainDegree C),\n  (have f := x.snd.snd.1;\n    have i := x.snd.snd.2;\n    ⟨HomologicalComplex.xPrev x.fst i, ⟨HomologicalComplex.xPrev x.snd.fst i, HomologicalComplex.Hom.prev f i⟩⟩) =\n    have f := x.snd.snd.1;\n    have i := x.snd.snd.2;\n    ⟨(CategoryTheory.Arrow.mk (HomologicalComplex.dTo x.fst i)).left,\n      ⟨(CategoryTheory.Arrow.mk (HomologicalComplex.dTo x.snd.fst i)).left,\n        CategoryTheory.Arrow.Hom.left (HomologicalComplex.Hom.sqTo f i)⟩⟩",

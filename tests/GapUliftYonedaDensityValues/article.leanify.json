@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUliftYonedaDensityValues.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFLiYoDeVlQInputOf C),\n  have i := CategoryTheory.denseAtUliftYoneda S.X;\n  ∀ (j : CategoryTheory.uliftYoneda.{1, 0, 0}.DenseAt S.X), i = j",

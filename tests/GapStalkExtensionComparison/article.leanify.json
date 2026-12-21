@@ -58,7 +58,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapStalkExtensionComparison.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] [inst_1 : CategoryTheory.Abelian C] (x : StalkExtensionIndex C),\n  (let e := ComplexShape.embeddingUpIntGE x.2.1;\n    let i := x.2.2;\n    ⟨(((HomologicalComplex.single C (ComplexShape.up ℕ) i).obj x.1).extend e).X (e.f i),\n      ⟨((HomologicalComplex.single C (ComplexShape.up ℤ) (e.f i)).obj x.1).X (e.f i),\n        (HomologicalComplex.extendSingleIso e x.1 i (e.f i) ⋯).hom.f (e.f i)⟩⟩) =\n    let e := ComplexShape.embeddingUpIntGE x.2.1;\n    let i := x.2.2;\n    ⟨(((HomologicalComplex.single C (ComplexShape.up ℕ) i).obj x.1).extend e).X (e.f i),\n      ⟨((HomologicalComplex.single C (ComplexShape.up ℤ) (e.f i)).obj x.1).X (e.f i),\n        CategoryTheory.CategoryStruct.comp\n          (((HomologicalComplex.single C (ComplexShape.up ℕ) i).obj x.1).extendXIso e ⋯).hom\n          (CategoryTheory.CategoryStruct.comp (HomologicalComplex.singleObjXSelf (ComplexShape.up ℕ) i x.1).hom\n            (HomologicalComplex.singleObjXSelf (ComplexShape.up ℤ) (e.f i) x.1).inv)⟩⟩",

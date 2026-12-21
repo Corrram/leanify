@@ -97,7 +97,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapFiniteSlashInvariantFormProducts.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBSlashInvariantFormWeightedProduct),\n  Sigma.casesOn x fun k snd =>\n    Prod.casesOn snd fun f snd =>\n      Prod.casesOn snd fun u z => (SlashInvariantForm.prod (∑ i ∈ u, k i) ⋯ f) z = ∏ i ∈ u, (f i) z",
@@ -119,7 +119,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapFiniteSlashInvariantFormProducts.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBSlashInvariantFormFixedProduct),\n  Sigma.casesOn x fun k snd =>\n    Prod.casesOn snd fun f snd =>\n      Prod.casesOn snd fun u z => (SlashInvariantForm.prodEqualWeights f) z = ∏ i ∈ u, (f i) z",
@@ -141,7 +141,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapFiniteSlashInvariantFormProducts.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBSlashPairProduct),\n  Sigma.casesOn x fun k snd =>\n    Sigma.casesOn snd fun l snd => Prod.casesOn snd fun f snd => Prod.casesOn snd fun g z => (f.mul g) z = f z * g z",

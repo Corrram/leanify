@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapCartesianPairEvaluationValues.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFCaPaEvVaQInputOf C),\n  (CategoryTheory.prodFunctor.obj (S.F, S.G)).obj (S.X, S.Y) = (S.F.obj S.X, S.G.obj S.Y)",

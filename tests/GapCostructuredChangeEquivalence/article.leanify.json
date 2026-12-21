@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapCostructuredChangeEquivalence.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFCoChEqQInputOf C),\n  ((CategoryTheory.CostructuredArrow.map₂Iso S.u S.v ⋯ ⋯ S.f S.g ⋯ ⋯).functor.obj S.Y).left = S.F.functor.obj S.Y.left",

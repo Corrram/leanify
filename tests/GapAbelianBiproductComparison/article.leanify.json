@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapAbelianBiproductComparison.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (D : BinaryAbelianDatum), ⟨D.1 ⊞ D.2, ⟨↧(↑D.1 × ↑D.2), D.1.biprodIsoProd D.2⟩⟩.fst = (D.1 ⊞ D.2)",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapAbelianBiproductComparison.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (D : BinaryAbelianDatum),\n  ⟨D.1 ⊞ D.2, ⟨↧(↑D.1 × ↑D.2), D.1.biprodIsoProd D.2⟩⟩.snd.fst = (D.1.binaryProductLimitCone D.2).cone.pt",

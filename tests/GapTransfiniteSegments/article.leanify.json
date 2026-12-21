@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapTransfiniteSegments.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBTransfiniteiic),\n  Sigma.casesOn x fun C snd =>\n    Sigma.casesOn snd fun c snd =>\n      Sigma.casesOn snd fun X snd =>\n        Sigma.casesOn snd fun Y snd =>\n          Sigma.casesOn snd fun f snd =>\n            Sigma.casesOn snd fun J snd =>\n              Sigma.casesOn snd fun o snd =>\n                Sigma.casesOn snd fun b snd =>\n                  Sigma.casesOn snd fun s snd =>\n                    Sigma.casesOn snd fun fst snd =>\n                      PLift.casesOn (motive := fun x => CategoryTheory.TransfiniteCompositionOfShape J f × J → Prop) fst\n                        (fun w snd =>\n                          Prod.casesOn snd fun d j =>\n                            let a := d.iic j;\n                            CategoryTheory.CategoryStruct.comp a.isoBot.inv (a.incl.app ⊥) =\n                              d.F.map (CategoryTheory.homOfLE ⋯))\n                        snd",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapTransfiniteSegments.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBTransfiniteici),\n  Sigma.casesOn x fun C snd =>\n    Sigma.casesOn snd fun c snd =>\n      Sigma.casesOn snd fun X snd =>\n        Sigma.casesOn snd fun Y snd =>\n          Sigma.casesOn snd fun f snd =>\n            Sigma.casesOn snd fun J snd =>\n              Sigma.casesOn snd fun o snd =>\n                Sigma.casesOn snd fun b snd =>\n                  Sigma.casesOn snd fun s snd =>\n                    Sigma.casesOn snd fun fst snd =>\n                      PLift.casesOn (motive := fun x => CategoryTheory.TransfiniteCompositionOfShape J f × J → Prop) fst\n                        (fun w snd =>\n                          Prod.casesOn snd fun d j =>\n                            let a := d.ici j;\n                            CategoryTheory.CategoryStruct.comp a.isoBot.inv (a.incl.app ⊥) = d.incl.app j)\n                        snd",

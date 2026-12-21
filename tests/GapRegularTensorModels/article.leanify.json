@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapRegularTensorModels.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBRegularTensorFree),\n  Sigma.casesOn x fun R snd =>\n    Sigma.casesOn snd fun r snd =>\n      Sigma.casesOn snd fun G snd =>\n        Sigma.casesOn snd fun g snd =>\n          Sigma.casesOn snd fun I x =>\n            have e := (Representation.leftRegularTensorTrivialIsoFree I).toLinearEquiv;\n            e (e.symm x) = x",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapRegularTensorModels.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBSingletonTrivialAction),\n  Sigma.casesOn x fun R snd =>\n    Sigma.casesOn snd fun r snd =>\n      Sigma.casesOn snd fun G snd =>\n        Sigma.casesOn snd fun g x =>\n          have e := (Representation.ofMulActionSubsingletonEquivTrivial R G Unit).toLinearEquiv;\n          e (e.symm x) = x",

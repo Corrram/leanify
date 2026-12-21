@@ -123,7 +123,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapAdicValueGroups.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBAdicValueGroup0),\n  Sigma.casesOn x fun R snd =>\n    Sigma.casesOn snd fun r snd =>\n      Sigma.casesOn snd fun fst snd =>\n        PLift.casesOn (motive := fun x =>\n          (K : Type) ×\n              (k : Field K) ×\n                (a : Algebra R K) ×\n                  (b : PLift (IsFractionRing R K)) ×\n                    (v : IsDedekindDomain.HeightOneSpectrum R) ×\n                      ↥(MonoidWithZeroHom.ofClass\n                            (IsDedekindDomain.HeightOneSpectrum.adicCompletion.valuation K v)).valueGroup →\n            Prop)\n          fst\n          (fun d snd =>\n            Sigma.casesOn snd fun K snd =>\n              Sigma.casesOn snd fun k snd =>\n                Sigma.casesOn snd fun a snd =>\n                  Sigma.casesOn snd fun fst snd =>\n                    PLift.casesOn (motive := fun x =>\n                      (v : IsDedekindDomain.HeightOneSpectrum R) ×\n                          ↥(MonoidWithZeroHom.ofClass\n                                (IsDedekindDomain.HeightOneSpectrum.adicCompletion.valuation K v)).valueGroup →\n                        Prop)\n                      fst\n                      (fun b snd =>\n                        Sigma.casesOn snd fun v x =>\n                          have e := IsDedekindDomain.HeightOneSpectrum.adicCompletion.valueGroupEquiv K v;\n                          e.symm (e x) = x)\n                      snd)\n          snd",
@@ -145,7 +145,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapAdicValueGroups.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBAdicValueGroup1),\n  Sigma.casesOn x fun R snd =>\n    Sigma.casesOn snd fun r snd =>\n      Sigma.casesOn snd fun fst snd =>\n        PLift.casesOn (motive := fun x =>\n          (K : Type) ×\n              (k : Field K) ×\n                (a : Algebra R K) ×\n                  (b : PLift (IsFractionRing R K)) ×\n                    (v : IsDedekindDomain.HeightOneSpectrum R) ×\n                      (MonoidWithZeroHom.ofClass\n                          (IsDedekindDomain.HeightOneSpectrum.adicCompletion.valuation K v)).ValueGroup₀ →\n            Prop)\n          fst\n          (fun d snd =>\n            Sigma.casesOn snd fun K snd =>\n              Sigma.casesOn snd fun k snd =>\n                Sigma.casesOn snd fun a snd =>\n                  Sigma.casesOn snd fun fst snd =>\n                    PLift.casesOn (motive := fun x =>\n                      (v : IsDedekindDomain.HeightOneSpectrum R) ×\n                          (MonoidWithZeroHom.ofClass\n                              (IsDedekindDomain.HeightOneSpectrum.adicCompletion.valuation K v)).ValueGroup₀ →\n                        Prop)\n                      fst\n                      (fun b snd =>\n                        Sigma.casesOn snd fun v x =>\n                          have e := IsDedekindDomain.HeightOneSpectrum.adicCompletion.valueGroupOrderIso K v;\n                          e.symm (e x) = x)\n                      snd)\n          snd",
@@ -167,7 +167,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapAdicValueGroups.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBAdicUnitValue),\n  Sigma.casesOn x fun R snd =>\n    Sigma.casesOn snd fun r snd =>\n      Sigma.casesOn snd fun fst snd =>\n        PLift.casesOn fst fun d =>\n          Sigma.casesOn snd fun K snd =>\n            Sigma.casesOn snd fun k snd =>\n              Sigma.casesOn snd fun a snd =>\n                Sigma.casesOn snd fun fst snd =>\n                  PLift.casesOn fst fun b =>\n                    Sigma.casesOn snd fun v x => v.valuationOfNeZeroToFun x = v.valuationOfNeZero x",
@@ -189,7 +189,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapAdicValueGroups.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBAdicBaseAbs),\n  Sigma.casesOn x fun R snd =>\n    Sigma.casesOn snd fun r snd =>\n      Sigma.casesOn snd fun fst snd =>\n        PLift.casesOn fst fun d =>\n          Sigma.casesOn snd fun K snd =>\n            Sigma.casesOn snd fun k snd =>\n              Sigma.casesOn snd fun a snd =>\n                Sigma.casesOn snd fun fst snd =>\n                  PLift.casesOn fst fun b =>\n                    Sigma.casesOn snd fun v snd =>\n                      Sigma.casesOn snd fun c snd =>\n                        Prod.casesOn snd fun h x => v.adicAbvDef ⋯ ((algebraMap R K) x) = v.intAdicAbvDef ⋯ x",

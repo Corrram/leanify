@@ -149,7 +149,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB871.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (z : JBCompactDiagramOf),\n  have x := ⋯;\n  CategoryTheory.CategoryStruct.comp (CompHausLike.pullback.fst (z.e z.i) z.g) (z.e z.i) =\n    CategoryTheory.CategoryStruct.comp (CompHausLike.pullback.snd (z.e z.i) z.g) z.g",
@@ -171,7 +171,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB871.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (z : JBCompactDiagramOf),\n  have x := ⋯;\n  CategoryTheory.CategoryStruct.comp (CompHausLike.pullback.lift (z.e z.i) z.g z.a z.b ⋯)\n      (CompHausLike.pullback.fst (z.e z.i) z.g) =\n    z.a",
@@ -193,7 +193,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB871.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (z : JBCompactDiagramOf),\n  have x := ⋯;\n  CategoryTheory.CategoryStruct.comp (CompHausLike.pullback.lift (z.e z.i) z.g z.a z.b ⋯)\n      (CompHausLike.pullback.snd (z.e z.i) z.g) =\n    z.b",
@@ -215,7 +215,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB871.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (z : JBCompactDiagramOf),\n  have x := ⋯;\n  (CompHausLike.pullback.isLimit (z.e z.i) z.g).lift (CategoryTheory.Limits.PullbackCone.mk z.a z.b ⋯) =\n    CompHausLike.pullback.lift (z.e z.i) z.g z.a z.b ⋯",
@@ -237,7 +237,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB871.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (z : JBCompactDiagramOf),\n  have x := ⋯;\n  CompHausLike.HasExplicitPullbacksOfInclusions z.P",

@@ -123,7 +123,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapCanonicalDividedPowers.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBDPRational),\n  Sigma.casesOn x fun R snd =>\n    Sigma.casesOn snd fun r snd =>\n      Sigma.casesOn snd fun a snd =>\n        Sigma.casesOn snd fun I snd =>\n          Prod.casesOn snd fun n x =>\n            (DividedPowers.RatAlgebra.dividedPowers I).dpow n ↑x = Ring.inverse ↑n.factorial • ↑x ^ n",
@@ -145,7 +145,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapCanonicalDividedPowers.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBDPFactorial),\n  Sigma.casesOn x fun R snd =>\n    Sigma.casesOn snd fun r snd =>\n      Sigma.casesOn snd fun I snd =>\n        Sigma.casesOn snd fun n snd =>\n          Prod.casesOn snd fun h snd =>\n            Prod.casesOn snd fun b snd =>\n              Prod.casesOn snd fun m x =>\n                ↑m.factorial * (DividedPowers.OfInvertibleFactorial.dividedPowers ⋯ ⋯).dpow m ↑x = ↑x ^ m",
@@ -167,7 +167,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapCanonicalDividedPowers.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBDPBinaryPadic), Prod.casesOn x fun n x => ↑n.factorial * (PadicInt.dividedPowers 2).dpow n ↑x = ↑x ^ n",
@@ -188,7 +188,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapCanonicalDividedPowers.Proofs",
    "meaningful": "True",
    "lean": "∀ (x : JBDPBottom),\n  have n := x;\n  (dividedPowersBot ℤ).dpow (n + 1) 0 = 0",
    "justification": "GapCanonicalDividedPowers.Proofs.proof3",

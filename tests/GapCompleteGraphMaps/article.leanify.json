@@ -97,7 +97,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapCompleteGraphMaps.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBCompleteCopy),\n  Sigma.casesOn x fun V snd =>\n    Sigma.casesOn snd fun W snd => Sigma.casesOn snd fun H snd => Prod.casesOn snd fun f x => f.topEmbedding x = f x",
@@ -119,7 +119,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapCompleteGraphMaps.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBCompletePart),\n  Sigma.casesOn x fun I snd =>\n    Sigma.casesOn snd fun V snd =>\n      Prod.casesOn snd fun f i => (SimpleGraph.completeMultipartiteGraph.topEmbedding V f) i = ⟨i, f i⟩",
@@ -141,7 +141,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapCompleteGraphMaps.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBCompleteIso),\n  Sigma.casesOn x fun V snd =>\n    Sigma.casesOn snd fun W snd => Prod.casesOn snd fun f x => (SimpleGraph.Iso.completeGraph f).symm (f x) = x",

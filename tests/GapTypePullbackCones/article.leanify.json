@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapTypePullbackCones.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBTypePullbackLegs),\n  Sigma.casesOn x fun X snd =>\n    Sigma.casesOn snd fun Y snd =>\n      Sigma.casesOn snd fun Z snd =>\n        Prod.casesOn snd fun f g =>\n          (CategoryTheory.Limits.Types.pullbackLimitCone f g).isLimit.lift\n              (CategoryTheory.Limits.Types.pullbackCone f g) =\n            CategoryTheory.CategoryStruct.id (CategoryTheory.Limits.Types.pullbackCone f g).pt",

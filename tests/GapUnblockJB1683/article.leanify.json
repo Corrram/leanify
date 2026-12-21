@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1683.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (z : JBQuiverDegeneracyOf),\n  (CategoryTheory.Quotient.functor FreeSimplexQuiver.homRel).map\n      ((CategoryTheory.Paths.of FreeSimplexQuiver).map (FreeSimplexQuiver.δ z.i.castSucc)) =\n    SimplexCategoryGenRel.δ z.i.castSucc",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1683.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (z : JBQuiverDegeneracyOf),\n  (CategoryTheory.Quotient.functor FreeSimplexQuiver.homRel).map\n      ((CategoryTheory.Paths.of FreeSimplexQuiver).map (FreeSimplexQuiver.σ z.i)) =\n    SimplexCategoryGenRel.σ z.i",

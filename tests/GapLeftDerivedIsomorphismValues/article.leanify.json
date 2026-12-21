@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapLeftDerivedIsomorphismValues.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFLeDrIsoVQInputOf C),\n  (S.P.leftDerivedNatIso S.Q S.α S.β S.W S.i).hom = S.P.leftDerivedNatTrans S.Q S.α S.β S.W S.i.hom",

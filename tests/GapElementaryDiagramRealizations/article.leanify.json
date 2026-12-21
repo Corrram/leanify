@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapElementaryDiagramRealizations.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBDiagramEmbedding),\n  Sigma.casesOn x fun L s => ∀ (x : ℕ), (FirstOrder.Language.ElementaryEmbedding.ofModelsElementaryDiagram L ℕ ℕ) x = x",

@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapLeftKanTransportAcrossIsomorphisms.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFLeKaTrAcQInputOf C),\n  CategoryTheory.CategoryStruct.comp (S.f.app S.X)\n      ((S.G.leftKanExtensionUniqueOfIso S.f S.i S.H S.g).hom.app (S.L.obj S.X)) =\n    CategoryTheory.CategoryStruct.comp (S.i.hom.app S.X) (S.g.app S.X)",

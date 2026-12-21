@@ -97,7 +97,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapOpenImmersionImages.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBOpenImageScheme),\n  Sigma.casesOn x fun X snd =>\n    Sigma.casesOn snd fun Y snd =>\n      Sigma.casesOn snd fun f h =>\n        have e := AlgebraicGeometry.IsOpenImmersion.isoRestrict f;\n        CategoryTheory.CategoryStruct.comp e.hom e.inv = CategoryTheory.CategoryStruct.id X",
@@ -119,7 +119,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapOpenImmersionImages.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBOpenSectionIso),\n  Sigma.casesOn x fun X snd =>\n    Sigma.casesOn snd fun Y snd =>\n      Sigma.casesOn snd fun f h =>\n        have e := AlgebraicGeometry.IsOpenImmersion.ΓIsoTop f;\n        CategoryTheory.CategoryStruct.comp e.hom e.inv =\n          CategoryTheory.CategoryStruct.id (X.presheaf.obj (Opposite.op ⊤))",
@@ -141,7 +141,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapOpenImmersionImages.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBOpenSubsetsEquiv),\n  Sigma.casesOn x fun X snd =>\n    Sigma.casesOn snd fun Y snd =>\n      Sigma.casesOn snd fun f snd =>\n        Prod.casesOn snd fun h U =>\n          have e := AlgebraicGeometry.IsOpenImmersion.opensEquiv f;\n          e.symm (e U) = U",

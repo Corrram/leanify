@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapPrenexImplications.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBImplicationPrenex),\n  Sigma.casesOn x fun L snd =>\n    Sigma.casesOn snd fun n snd =>\n      Prod.casesOn snd fun fst snd =>\n        Subtype.casesOn fst fun φ h => Subtype.casesOn snd fun ψ j => (φ.toPrenexImp ψ).IsPrenex",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapPrenexImplications.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBImplicationPrenexRight),\n  Sigma.casesOn x fun L snd =>\n    Sigma.casesOn snd fun n snd =>\n      Prod.casesOn snd fun fst snd =>\n        Subtype.casesOn fst fun φ h => Subtype.casesOn snd fun ψ j => (φ.toPrenexImpRight ψ).IsPrenex",

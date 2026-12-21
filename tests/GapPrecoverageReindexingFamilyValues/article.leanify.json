@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapPrecoverageReindexingFamilyValues.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFPrCvReiFaVQInputOf C),\n  (S.E.reindex S.e).toPreZeroHypercover = S.E.reindex S.e",

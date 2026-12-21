@@ -149,7 +149,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapAddFreeWordCounts.Proofs",
    "meaningful": "True",
    "lean": "∀ (X : Type) (w : AddFreeWord X), (FreeAddMonoid.reverse w).reverse = w",
    "justification": "GapAddFreeWordCounts.Proofs.proof0",
@@ -170,7 +170,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapAddFreeWordCounts.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (X : Type) (w : AddFreeWord X), ↑(FreeAddMonoid.symbols w) = {s | FreeAddMonoid.mem w s}",
@@ -192,7 +192,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapAddFreeWordCounts.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (X : Type) (w : AddFreeWord X) (S : Set X),\n  ↑((FreeAddMonoid.countP fun i => i ∈ S) w) = ↑(FreeAddMonoid.countP' (fun i => i ∈ S) w)",
@@ -214,7 +214,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapAddFreeWordCounts.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (X : Type) (w : AddFreeWord X) (s : X),\n  ↑((FreeAddMonoid.count s) w) = ↑((FreeAddMonoid.count s) (FreeAddMonoid.reverse w).reverse)",

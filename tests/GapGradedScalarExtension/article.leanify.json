@@ -97,7 +97,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapGradedScalarExtension.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBGradedMkAlg),\n  Sigma.casesOn x fun R snd =>\n    Sigma.casesOn snd fun r snd =>\n      Sigma.casesOn snd fun S snd =>\n        Sigma.casesOn snd fun s snd =>\n          Sigma.casesOn snd fun a snd =>\n            Sigma.casesOn snd fun G snd =>\n              Sigma.casesOn snd fun g snd =>\n                Sigma.casesOn snd fun f snd => Prod.casesOn snd fun h x => (GradedAlgHom.mk' f ⋯) x = f x",
@@ -119,7 +119,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapGradedScalarExtension.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBGradedInclusion),\n  Sigma.casesOn x fun R snd =>\n    Sigma.casesOn snd fun r snd =>\n      Sigma.casesOn snd fun S snd =>\n        Sigma.casesOn snd fun s snd =>\n          Sigma.casesOn snd fun a snd =>\n            Sigma.casesOn snd fun G snd => Sigma.casesOn snd fun g x => (GradedAlgHom.includeRight S G) x = 1 ⊗ₜ[R] x",
@@ -141,7 +141,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapGradedScalarExtension.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBGradedExtensionLift),\n  Sigma.casesOn x fun R snd =>\n    Sigma.casesOn snd fun r snd =>\n      Sigma.casesOn snd fun S snd =>\n        Sigma.casesOn snd fun s snd =>\n          Sigma.casesOn snd fun a snd =>\n            Sigma.casesOn snd fun G snd =>\n              Sigma.casesOn snd fun g snd =>\n                Prod.casesOn snd fun f snd =>\n                  Prod.casesOn snd fun c x => ((GradedAlgHom.liftEquiv G G) f) (c ⊗ₜ[R] x) = c • f x",

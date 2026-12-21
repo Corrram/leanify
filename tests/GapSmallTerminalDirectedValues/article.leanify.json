@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapSmallTerminalDirectedValues.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (S : JFSmTeDiVaQInputOf),\n  CategoryTheory.CardinalDirectedPoset.hasCardinalLTWithTerminal S.k S.J ↔ HasCardinalLT (↑S.J.obj) S.k",

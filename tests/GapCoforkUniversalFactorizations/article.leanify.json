@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapCoforkUniversalFactorizations.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFCoFkUfQInputOf C),\n  CategoryTheory.CategoryStruct.comp S.A.π (CategoryTheory.Limits.Cofork.IsColimit.desc S.h S.k ⋯) = S.k",

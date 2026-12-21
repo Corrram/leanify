@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapCoreMonoidalIdentityComparison.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBCoreMonoidalIdentityComparison),\n  Sigma.casesOn x fun C snd =>\n    Sigma.casesOn snd fun c snd =>\n      Sigma.casesOn snd fun m snd =>\n        Prod.casesOn snd fun X Y =>\n          have e :=\n            (CategoryTheory.Functor.CoreMonoidal.mk'\n                  (CategoryTheory.Iso.refl (CategoryTheory.MonoidalCategoryStruct.tensorUnit C))\n                  (fun x x_1 =>\n                    CategoryTheory.Iso.refl\n                      (CategoryTheory.MonoidalCategoryStruct.tensorObj ((CategoryTheory.Functor.id C).obj x)\n                        ((CategoryTheory.Functor.id C).obj x_1)))\n                  ⋯ ⋯ ⋯ ⋯ ⋯).μIso\n              X Y;\n          CategoryTheory.CategoryStruct.comp e.hom e.inv =\n            CategoryTheory.CategoryStruct.id\n              (CategoryTheory.MonoidalCategoryStruct.tensorObj ((CategoryTheory.Functor.id C).obj X)\n                ((CategoryTheory.Functor.id C).obj Y))",

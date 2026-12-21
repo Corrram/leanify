@@ -97,7 +97,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB937.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (X : Type) [inst : UniformSpace X] (z : JBCompletionPairOf X),\n  z.A.extend₂ z.B z.g (z.A.coe z.x) (z.B.coe z.y) = z.g z.x z.y",
@@ -119,7 +119,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB937.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (X : Type) [inst : UniformSpace X] (z : JBCompletionPairOf X),\n  (z.A.prod z.B).coe (z.x, z.y) = (z.A.coe z.x, z.B.coe z.y)",
@@ -141,7 +141,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB937.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (X : Type) [inst : UniformSpace X] (z : JBCompletionPairOf X),\n  z.A.map₂ z.B z.A z.f (z.A.coe z.x) (z.B.coe z.y) = z.A.coe (z.f z.x z.y)",

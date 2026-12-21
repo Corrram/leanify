@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapContinuousRestrictionComparisons.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFCtReCoVQInputOf C),\n  ((ContAction.resCongr C S.a S.b ⋯).hom.app S.X).hom.hom = CategoryTheory.CategoryStruct.id S.X.obj.V",

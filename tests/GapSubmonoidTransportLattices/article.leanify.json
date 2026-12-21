@@ -123,7 +123,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapSubmonoidTransportLattices.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (M : Type) [inst : Monoid M] (D : MulSubmonoidTransport M),\n  (have lifted := (Submonoid.giMapComap ⋯).liftSemilatticeSup;\n    ↑(SemilatticeSup.sup D.2.1 D.2.2)) =\n    ↑(Submonoid.map (MulEquiv.toMonoidHom D.1)\n        (Submonoid.comap (MulEquiv.toMonoidHom D.1) D.2.1 ⊔ Submonoid.comap (MulEquiv.toMonoidHom D.1) D.2.2))",
@@ -145,7 +145,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapSubmonoidTransportLattices.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (M : Type) [inst : Monoid M] (D : MulSubmonoidTransport M),\n  (have lifted := (Submonoid.gciMapComap ⋯).liftSemilatticeInf;\n    ↑(SemilatticeInf.inf D.2.1 D.2.2)) =\n    ↑(Submonoid.comap (MulEquiv.toMonoidHom D.1)\n        (Submonoid.map (MulEquiv.toMonoidHom D.1) D.2.1 ⊓ Submonoid.map (MulEquiv.toMonoidHom D.1) D.2.2))",
@@ -167,7 +167,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapSubmonoidTransportLattices.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (M : Type) [inst : AddMonoid M] (D : AddSubmonoidTransport M),\n  (have lifted := (AddSubmonoid.giMapComap ⋯).liftSemilatticeSup;\n    ↑(SemilatticeSup.sup D.2.1 D.2.2)) =\n    ↑(AddSubmonoid.map (AddEquiv.toAddMonoidHom D.1)\n        (AddSubmonoid.comap (AddEquiv.toAddMonoidHom D.1) D.2.1 ⊔\n          AddSubmonoid.comap (AddEquiv.toAddMonoidHom D.1) D.2.2))",
@@ -189,7 +189,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapSubmonoidTransportLattices.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (M : Type) [inst : AddMonoid M] (D : AddSubmonoidTransport M),\n  (have lifted := (AddSubmonoid.gciMapComap ⋯).liftSemilatticeInf;\n    ↑(SemilatticeInf.inf D.2.1 D.2.2)) =\n    ↑(AddSubmonoid.comap (AddEquiv.toAddMonoidHom D.1)\n        (AddSubmonoid.map (AddEquiv.toAddMonoidHom D.1) D.2.1 ⊓ AddSubmonoid.map (AddEquiv.toAddMonoidHom D.1) D.2.2))",

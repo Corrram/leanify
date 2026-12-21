@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapDialecticaIsoForwardMaps.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFDiaIsoFwdQInputOf C), (CategoryTheory.Dial.isoMk S.e S.d ⋯).hom.f = S.e.hom",

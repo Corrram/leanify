@@ -70,7 +70,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapFilteredMonoidPairs.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (D : MulFilteredPairInput),\n  ⟨D, MonCat.FilteredColimits.colimitMulAux D.F D.p D.q⟩ =\n    have f := MonCat.FilteredColimits.coconeMorphism D.F;\n    ⟨D,\n      (CategoryTheory.ConcreteCategory.hom (f D.p.fst)) D.p.snd *\n        (CategoryTheory.ConcreteCategory.hom (f D.q.fst)) D.q.snd⟩",
@@ -91,7 +91,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapFilteredMonoidPairs.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (D : AddFilteredPairInput),\n  ⟨D, AddMonCat.FilteredColimits.colimitAddAux D.F D.p D.q⟩ =\n    have f := AddMonCat.FilteredColimits.coconeMorphism D.F;\n    ⟨D,\n      (CategoryTheory.ConcreteCategory.hom (f D.p.fst)) D.p.snd +\n        (CategoryTheory.ConcreteCategory.hom (f D.q.fst)) D.q.snd⟩",

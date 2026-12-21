@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapLocalisationFunctorRecovery.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFLoFuRcQInputOf C),\n  ((CategoryTheory.Localization.Construction.WhiskeringLeftEquivalence.functor S.W ↑S.D).obj\n        ((CategoryTheory.Localization.Construction.WhiskeringLeftEquivalence.inverse S.W ↑S.D).obj S.F)).obj =\n    S.F.obj",

@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapFreeCategoryPathValues.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallQuiver C] (S : JFFrCtPaQInputOf C),\n  (CategoryTheory.Cat.free.map S.F).toFunctor.map S.p = (CategoryTheory.Prefunctor.ofQuivHom S.F).mapPath S.p",

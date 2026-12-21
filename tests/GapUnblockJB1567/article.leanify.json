@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1567.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (E : Type) [inst : TopologicalSpace E] (z : JBFunctionIdealOpenOf E),\n  have x := ⋯;\n  have x_1 := ⋯;\n  ∀ (h : ContinuousMap.idealOfSet ℝ ↑(ContinuousMap.opensOfIdeal z.J) ≤ z.J),\n    (ContinuousMap.idealOpensGI E ℝ).choice z.J h = ContinuousMap.opensOfIdeal z.J",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1567.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (E : Type) [inst : TopologicalSpace E] (z : JBFunctionIdealOpenOf E),\n  z.U ≤ ContinuousMap.opensOfIdeal (ContinuousMap.idealOfSet ℝ ↑z.U)",

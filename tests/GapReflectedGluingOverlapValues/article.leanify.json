@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapReflectedGluingOverlapValues.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFReGlOvVlQInputOf C),\n  have t := S.T.vPullbackConeIsLimitOfMap S.F S.i S.j S.hc;\n  t.lift (S.T.vPullbackCone S.i S.j) = CategoryTheory.CategoryStruct.id (S.T.vPullbackCone S.i S.j).pt",

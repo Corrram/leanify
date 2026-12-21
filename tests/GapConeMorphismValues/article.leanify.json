@@ -97,7 +97,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapConeMorphismValues.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] [inst_1 : CategoryTheory.Abelian C] (x : ConeConstructorDesc C),\n  (let f := x.snd.snd.snd.fst;\n    let p := x.snd.snd.snd.snd.fst;\n    let a := x.snd.snd.snd.snd.snd.fst;\n    let b := ↑x.snd.snd.snd.snd.snd.snd;\n    ⟨(CochainComplex.mappingCone f).X p,\n      ⟨x.snd.snd.fst.X p,\n        (CochainComplex.HomComplex.Cochain.ofHom (CochainComplex.mappingCone.desc f a b ⋯)).v p p ⋯⟩⟩) =\n    let f := x.snd.snd.snd.fst;\n    let p := x.snd.snd.snd.snd.fst;\n    have a := x.snd.snd.snd.snd.snd.fst;\n    have b := ↑x.snd.snd.snd.snd.snd.snd;\n    ⟨(CochainComplex.mappingCone f).X p,\n      ⟨x.snd.snd.fst.X p,\n        (CochainComplex.mappingCone.descCochain f a (CochainComplex.HomComplex.Cochain.ofHom b)\n              ConeConstructorDescUnderlying._proof_1).v\n          p p ⋯⟩⟩",
@@ -119,7 +119,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapConeMorphismValues.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] [inst_1 : CategoryTheory.Abelian C] (x : ConeConstructorLift C),\n  (let f := x.snd.snd.snd.fst;\n    let p := x.snd.snd.snd.snd.fst;\n    let a := x.snd.snd.snd.snd.snd.fst;\n    let b := ↑x.snd.snd.snd.snd.snd.snd;\n    ⟨x.snd.snd.fst.X p,\n      ⟨(CochainComplex.mappingCone f).X p,\n        (CochainComplex.HomComplex.Cochain.ofHom (CochainComplex.mappingCone.lift f a b ⋯)).v p p ⋯⟩⟩) =\n    let f := x.snd.snd.snd.fst;\n    let p := x.snd.snd.snd.snd.fst;\n    have a := x.snd.snd.snd.snd.snd.fst;\n    have b := ↑x.snd.snd.snd.snd.snd.snd;\n    ⟨x.snd.snd.fst.X p,\n      ⟨(CochainComplex.mappingCone f).X p,\n        (CochainComplex.mappingCone.liftCochain f (↑a) b ConeConstructorLiftUnderlying._proof_1).v p p ⋯⟩⟩",

@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapOppositeShiftCoreValues.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFOpShCrVlQInputOf C),\n  (CategoryTheory.HasShift.mkShiftCoreOp C S.A).F S.j = (CategoryTheory.shiftFunctor C S.j).op",

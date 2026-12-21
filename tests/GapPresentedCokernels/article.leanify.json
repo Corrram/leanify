@@ -136,7 +136,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapPresentedCokernels.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (R : Type) [inst : Ring R] (M : Type) [inst_1 : AddCommGroup M] [inst_2 : Module R M]\n  (x : PresentedCokernelGenerator R M),\n  (let d := x.fst;\n    ⟨d, (Module.Presentation.cokernelSolution d.pres d.lifts).var x.snd⟩) =\n    let d := x.fst;\n    ⟨d, (Module.Presentation.cokernel d.pres d.lifts ⋯).var x.snd⟩",
@@ -158,7 +158,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapPresentedCokernels.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (R : Type) [inst : Ring R] (M : Type) [inst_1 : AddCommGroup M] [inst_2 : Module R M]\n  (x : PresentedCokernelGenerator R M),\n  (let d := x.fst;\n    ⟨d, d.map.range.mkQ (d.pres.var x.snd)⟩) =\n    let d := x.fst;\n    ⟨d, (Module.Presentation.cokernel d.pres d.lifts ⋯).var x.snd⟩",
@@ -180,7 +180,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapPresentedCokernels.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (R : Type) [inst : Ring R] (M : Type) [inst_1 : AddCommGroup M] [inst_2 : Module R M]\n  (x : ExactCokernelComparison R M),\n  (let d := x.fst;\n    (Module.Presentation.ofExact d.pres d.lifts ⋯ ⋯ ⋯).toRelations) =\n    have d := x.fst;\n    Module.Presentation.cokernelRelations d.pres d.lifts",

@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapPrelaxHomFunctorActions.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallBicategory C] (S : JFPrHoAcQInputOf C),\n  (CategoryTheory.PrelaxFunctor.mkOfHomFunctors S.F S.H).map₂ S.t = (S.H S.X S.Y).map S.t",

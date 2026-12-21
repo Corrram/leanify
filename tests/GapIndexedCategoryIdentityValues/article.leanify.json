@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapIndexedCategoryIdentityValues.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (S : JFIxCaIdVlQInputOf), CategoryTheory.Sigma.SigmaHom.id S.X = CategoryTheory.CategoryStruct.id S.X",

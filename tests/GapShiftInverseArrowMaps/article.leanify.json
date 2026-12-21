@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapShiftInverseArrowMaps.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFShInvArMpQInputOf C),\n  (CategoryTheory.shiftEquiv' C S.i S.j ⋯).inverse.map S.f = (CategoryTheory.shiftFunctor C S.j).map S.f",

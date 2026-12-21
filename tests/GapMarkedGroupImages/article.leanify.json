@@ -136,7 +136,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapMarkedGroupImages.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (G : Type) [inst : Group G] (H : Type) [inst_1 : Group H] (x : MarkedGroupTransferHom G H),\n  (Abelianization.map x.1) (Abelianization.of x.2) = Abelianization.of (x.1 x.2)",
@@ -158,7 +158,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapMarkedGroupImages.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (G : Type) [inst : Group G] (H : Type) [inst_1 : Group H] (x : MarkedGroupTransferIso G H),\n  (CategoryTheory.ConcreteCategory.hom x.1.toGrpIso.hom) x.2 = x.1 x.2",
@@ -180,7 +180,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapMarkedGroupImages.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (G : Type) [inst : Group G] (H : Type) [inst_1 : Group H] (x : MarkedGroupTransferIso G H),\n  (CategoryTheory.ConcreteCategory.hom ((CategoryTheory.ConcreteCategory.hom mulEquivIsoGroupIso.hom) x.1).hom) x.2 =\n    (CategoryTheory.ConcreteCategory.hom x.1.toGrpIso.hom) x.2",

@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapGrothendieckCompositionPseudofunctorValues.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFGrCoPsVlQInputOf C),\n  have i := CategoryTheory.Pseudofunctor.Grothendieck.mapCompIso S.α S.β;\n  CategoryTheory.CategoryStruct.comp i.hom i.inv =\n    CategoryTheory.CategoryStruct.id\n      (CategoryTheory.Pseudofunctor.Grothendieck.map (CategoryTheory.CategoryStruct.comp S.α S.β))",

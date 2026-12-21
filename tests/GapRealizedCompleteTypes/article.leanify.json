@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapRealizedCompleteTypes.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBTypeRealization),\n  Sigma.casesOn x fun L snd =>\n    Sigma.casesOn snd fun T snd => Sigma.casesOn snd fun M v => T.typeOf v ∈ T.realizedTypes ↑M ℕ",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapRealizedCompleteTypes.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBTypeMembership),\n  Sigma.casesOn x fun L snd =>\n    Sigma.casesOn snd fun T snd =>\n      Sigma.casesOn snd fun M snd =>\n        Prod.casesOn snd fun v φ => T.typeOf v ∈ T.typesWith (FirstOrder.Language.Formula.equivSentence φ) ↔ φ.Realize v",

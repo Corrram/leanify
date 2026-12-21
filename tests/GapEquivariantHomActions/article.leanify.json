@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapEquivariantHomActions.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBEquivariantHomAction),\n  Sigma.casesOn x fun C snd =>\n    Sigma.casesOn snd fun c snd =>\n      Sigma.casesOn snd fun t snd =>\n        Sigma.casesOn snd fun M snd =>\n          Sigma.casesOn snd fun r snd =>\n            Sigma.casesOn snd fun X snd =>\n              Sigma.casesOn snd fun Y snd =>\n                Sigma.casesOn snd fun Z snd =>\n                  Sigma.casesOn snd fun s snd =>\n                    Sigma.casesOn snd fun u snd =>\n                      Sigma.casesOn snd fun f snd =>\n                        Prod.casesOn snd fun fst snd =>\n                          PLift.casesOn fst fun h =>\n                            Prod.casesOn snd fun m x =>\n                              have g := CategoryTheory.IsModHom.mulActionHom f Z;\n                              g (m • x) = m • g x",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapEquivariantHomActions.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBAddEquivariantHomAction),\n  Sigma.casesOn x fun C snd =>\n    Sigma.casesOn snd fun c snd =>\n      Sigma.casesOn snd fun t snd =>\n        Sigma.casesOn snd fun M snd =>\n          Sigma.casesOn snd fun r snd =>\n            Sigma.casesOn snd fun X snd =>\n              Sigma.casesOn snd fun Y snd =>\n                Sigma.casesOn snd fun Z snd =>\n                  Sigma.casesOn snd fun s snd =>\n                    Sigma.casesOn snd fun u snd =>\n                      Sigma.casesOn snd fun f snd =>\n                        Prod.casesOn snd fun fst snd =>\n                          PLift.casesOn fst fun h =>\n                            Prod.casesOn snd fun m x =>\n                              have g := CategoryTheory.IsAddModHom.addActionHom f Z;\n                              g (m +ᵥ x) = m +ᵥ g x",

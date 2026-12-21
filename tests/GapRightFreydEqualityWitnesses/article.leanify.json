@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapRightFreydEqualityWitnesses.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBRightFreydEqualityWitness),\n  Sigma.casesOn x fun C snd =>\n    Sigma.casesOn snd fun c snd =>\n      Sigma.casesOn snd fun a snd =>\n        Sigma.casesOn snd fun U snd =>\n          Sigma.casesOn snd fun V snd =>\n            Sigma.casesOn snd fun f snd =>\n              Sigma.casesOn snd fun g snd =>\n                PLift.casesOn snd fun h =>\n                  have t := CategoryTheory.Preadditive.RightFreyd.homotopyOfEq f g h;\n                  CategoryTheory.Arrow.Hom.right f - CategoryTheory.Arrow.Hom.right g =\n                    CategoryTheory.CategoryStruct.comp t.hom V.hom",

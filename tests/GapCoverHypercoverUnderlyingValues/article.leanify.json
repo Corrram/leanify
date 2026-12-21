@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapCoverHypercoverUnderlyingValues.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFCvHyUnVaQInputOf C),\n  S.V.oneHypercover.toPreOneHypercover = S.V.preOneHypercover",

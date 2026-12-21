@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapCartesianTensorComponents.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] [inst_1 : CategoryTheory.CartesianMonoidalCategory C] (S : JFCtnCmpQInputOf C),\n  (have t := CategoryTheory.CartesianMonoidalCategory.homEquivToProd S.f;\n    CategoryTheory.CartesianMonoidalCategory.lift t.1 t.2) =\n    S.f",

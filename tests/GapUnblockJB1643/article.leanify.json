@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1643.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (z : JBSimplicialPatchSquareOf),\n  CategoryTheory.IsPushout (SSet.Subcomplex.homOfLE ⋯) (SSet.Subcomplex.homOfLE ⋯) (SSet.Subcomplex.homOfLE ⋯)\n    (SSet.Subcomplex.homOfLE ⋯)",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1643.Proofs",
    "meaningful": "True",
    "lean": "∀ (z : JBSimplicialPatchSquareOf), z.B ⊓ z.C = z.A",
    "justification": "GapUnblockJB1643.Proofs.proof1",

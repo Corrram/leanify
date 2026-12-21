@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapInitialSegmentTransfiniteRecoveryValues.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFInSeTfReVlQInputOf C),\n  let i := S.t.iic S.j;\n  CategoryTheory.CategoryStruct.comp i.isoBot.inv (i.incl.app ⊥) = S.t.F.map (CategoryTheory.homOfLE ⋯)",

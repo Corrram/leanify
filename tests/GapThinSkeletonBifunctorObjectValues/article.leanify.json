@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapThinSkeletonBifunctorObjectValues.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFThSkBiVlQInputOf C),\n  CategoryTheory.ThinSkeleton.map₂ObjMap S.F (CategoryTheory.ThinSkeleton.mk S.X) (CategoryTheory.ThinSkeleton.mk S.Y) =\n    CategoryTheory.ThinSkeleton.mk ((S.F.obj S.X).obj S.Y)",

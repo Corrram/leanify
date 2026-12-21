@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapOpenChartRepresentability.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBSchemeSheafGluing),\n  Sigma.casesOn x fun F snd =>\n    Sigma.casesOn snd fun I snd =>\n      Sigma.casesOn snd fun X snd =>\n        Sigma.casesOn snd fun f snd =>\n          Prod.casesOn snd fun h i =>\n            CategoryTheory.CategoryStruct.comp\n                (CategoryTheory.yoneda.map (AlgebraicGeometry.Scheme.LocalRepresentability.toGlued ⋯ i))\n                (AlgebraicGeometry.Scheme.LocalRepresentability.yonedaGluedToSheaf ⋯).hom =\n              f i",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapOpenChartRepresentability.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBSchemeSheafGlued),\n  Sigma.casesOn x fun F snd =>\n    Sigma.casesOn snd fun I snd =>\n      Sigma.casesOn snd fun X snd =>\n        Sigma.casesOn snd fun f snd =>\n          Prod.casesOn snd fun h s =>\n            have e := AlgebraicGeometry.Scheme.LocalRepresentability.yonedaIsoSheaf ⋯;\n            CategoryTheory.CategoryStruct.comp e.inv\n                (AlgebraicGeometry.Scheme.LocalRepresentability.yonedaGluedToSheaf ⋯) =\n              CategoryTheory.CategoryStruct.id F",

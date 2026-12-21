@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapIterationArrowComposites.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFItArCpQInputOf C),\n  CategoryTheory.CategoryStruct.comp (S.A.mapObj S.B ⋯ ⋯ ⋯ ⋯) (S.B.mapObj S.D ⋯ ⋯ ⋯ ⋯) = S.A.mapObj S.D ⋯ ⋯ ⋯ ⋯",

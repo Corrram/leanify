@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapRegularFrobeniusFactorisations.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFReFrFaCQInputOf C),\n  have m := CategoryTheory.Regular.frobeniusStrongEpiMonoFactorisation S.f S.A S.B;\n  CategoryTheory.CategoryStruct.comp m.e m.m =\n    CategoryTheory.CategoryStruct.comp (S.A ⊓ (CategoryTheory.Subobject.pullback S.f).obj S.B).arrow S.f",

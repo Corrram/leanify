@@ -266,7 +266,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapStableLetterActions.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (G : Type) [inst : Group G] (D : HnnDatum G) (T : HnnTransversal G),\n  T.fst = D →\n    ∀ (w : HnnNormal G),\n      w.fst = T →\n        ⟨⟨w.fst, HNNExtension.NormalWord.ReducedWord.prod w.fst.fst.iso w.snd.toReducedWord⟩.fst,\n            (HNNExtension.NormalWord.equiv\n                ⟨w.fst, HNNExtension.NormalWord.ReducedWord.prod w.fst.fst.iso w.snd.toReducedWord⟩.fst.fst.iso\n                ⟨w.fst, HNNExtension.NormalWord.ReducedWord.prod w.fst.fst.iso w.snd.toReducedWord⟩.fst.snd)\n              ⟨w.fst, HNNExtension.NormalWord.ReducedWord.prod w.fst.fst.iso w.snd.toReducedWord⟩.snd⟩ =\n          w",
@@ -288,7 +288,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapStableLetterActions.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (G : Type) [inst : Group G] (D : HnnDatum G) (T : HnnTransversal G),\n  T.fst = D →\n    ∀ (w : HnnNormal G),\n      w.fst = T →\n        ⟨⟨w.fst, HNNExtension.NormalWord.unitsSMul w.fst.fst.iso 1 w.snd⟩.fst,\n            (HNNExtension.NormalWord.unitsSMulEquiv\n                  ⟨w.fst, HNNExtension.NormalWord.unitsSMul w.fst.fst.iso 1 w.snd⟩.fst.fst.iso).symm\n              ⟨w.fst, HNNExtension.NormalWord.unitsSMul w.fst.fst.iso 1 w.snd⟩.snd⟩ =\n          w",
@@ -310,7 +310,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapStableLetterActions.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (G : Type) [inst : Group G] (D : HnnDatum G) (T : HnnTransversal G),\n  T.fst = D →\n    ⟨⟨T, HNNExtension.NormalWord.empty⟩.fst.fst, ⟨T, HNNExtension.NormalWord.empty⟩.snd.toReducedWord⟩ =\n      ⟨D, HNNExtension.NormalWord.ReducedWord.empty G D.A D.B⟩",
@@ -332,7 +332,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapStableLetterActions.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (G : Type) [inst : Group G] (D : HnnDatum G) (T : HnnTransversal G),\n  T.fst = D →\n    ∀ (g : G),\n      ⟨⟨T, HNNExtension.NormalWord.ofGroup g⟩.fst.fst,\n              ⟨T, HNNExtension.NormalWord.ofGroup g⟩.snd.toReducedWord⟩.snd.head =\n        g",

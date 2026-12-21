@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapChainTailTransformationValues.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFChTaTrVlQInputOf C),\n  (CategoryTheory.ComposableArrows.δ₀Functor.map S.a).app S.i = S.a.app S.i.succ",

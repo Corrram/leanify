@@ -175,7 +175,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapOppositeCongruences.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (X : Type) [inst : Monoid X] (r : ChosenMultiplicativeCongruence X), (Con.op r).unop = r",
@@ -197,7 +197,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapOppositeCongruences.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (X : Type) [inst : Monoid X] (r : ChosenMultiplicativeCongruence X), Con.orderIsoOp r = Con.op r",
@@ -219,7 +219,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapOppositeCongruences.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (X : Type) [inst : AddMonoid X] (r : ChosenAdditiveCongruence X), (AddCon.op r).unop = r",
@@ -241,7 +241,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapOppositeCongruences.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (X : Type) [inst : AddMonoid X] (r : ChosenAdditiveCongruence X), AddCon.orderIsoOp r = AddCon.op r",

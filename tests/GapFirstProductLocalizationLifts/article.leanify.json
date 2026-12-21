@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapFirstProductLocalizationLifts.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFFiPrLoLQInputOf C),\n  S.W.Q.comp (CategoryTheory.Localization.StrictUniversalPropertyFixedTarget.prodLift₁ S.F ⋯) =\n    CategoryTheory.Functor.curry.obj S.F",

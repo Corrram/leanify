@@ -97,7 +97,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapExtendedHomologyMaps.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] [inst_1 : CategoryTheory.Abelian C] (x : ExtendedHomologyInput C),\n  (have h := HomologicalComplex.extend.homologyData x.K x.e ⋯ ⋯ ⋯ ⋯ ⋯ x.h;\n    ⟨h.left.K, ⟨((x.K.extend x.e).sc' (x.d.prev (x.e.f x.j)) (x.e.f x.j) (x.d.next (x.e.f x.j))).X₂, h.left.i⟩⟩) =\n    ⟨x.h.left.K,\n      ⟨(x.K.extend x.e).X (x.e.f x.j), CategoryTheory.CategoryStruct.comp x.h.left.i (x.K.extendXIso x.e ⋯).inv⟩⟩",
@@ -119,7 +119,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapExtendedHomologyMaps.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] [inst_1 : CategoryTheory.Abelian C] (x : ExtendedHomologyInput C),\n  (have h := HomologicalComplex.extend.homologyData x.K x.e ⋯ ⋯ ⋯ ⋯ ⋯ x.h;\n    ⟨((x.K.extend x.e).sc' (x.d.prev (x.e.f x.j)) (x.e.f x.j) (x.d.next (x.e.f x.j))).X₂, ⟨h.right.Q, h.right.p⟩⟩) =\n    ⟨(x.K.extend x.e).X (x.e.f x.j),\n      ⟨x.h.right.Q, CategoryTheory.CategoryStruct.comp (x.K.extendXIso x.e ⋯).hom x.h.right.p⟩⟩",

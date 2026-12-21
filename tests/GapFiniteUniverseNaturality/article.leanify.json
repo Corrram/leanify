@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapFiniteUniverseNaturality.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) (S : JFFinUvNaQInputOf C),\n  (CategoryTheory.ConcreteCategory.hom S.g) ((↧C).uSwitchEquiv S.x) =\n    S.Y.uSwitchEquiv ((CategoryTheory.ConcreteCategory.hom (FintypeCat.uSwitch.map S.g)) S.x)",

@@ -97,7 +97,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapAffineImageFactorizations.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBAffineImageFactor),\n  Sigma.casesOn x fun X snd =>\n    Sigma.casesOn snd fun A f =>\n      CategoryTheory.CategoryStruct.comp (AlgebraicGeometry.specTargetImageFactorization f)\n          (AlgebraicGeometry.Spec.map (AlgebraicGeometry.specTargetImageRingHom f)) =\n        f",
@@ -119,7 +119,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapAffineImageFactorizations.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBAffineImageQuotient),\n  Sigma.casesOn x fun X snd =>\n    Sigma.casesOn snd fun A f => Function.Surjective ⇑(CommRingCat.Hom.hom (AlgebraicGeometry.specTargetImageRingHom f))",
@@ -141,7 +141,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapAffineImageFactorizations.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBAffineImageKernel),\n  Sigma.casesOn x fun X snd =>\n    Sigma.casesOn snd fun A f =>\n      RingHom.ker (CommRingCat.Hom.hom (AlgebraicGeometry.specTargetImageRingHom f)) =\n        AlgebraicGeometry.specTargetImageIdeal f",

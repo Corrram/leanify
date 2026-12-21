@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapInducedBicategoryArrows.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallBicategory C] (S : JFInBiArQInputOf C),\n  CategoryTheory.Bicategory.InducedBicategory.forget.map S.f = S.f.hom",

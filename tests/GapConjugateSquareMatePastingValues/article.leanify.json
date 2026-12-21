@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapConjugateSquareMatePastingValues.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallBicategory C] (S : JFConjugateSquareMaPaVQInputOf C),\n  (CategoryTheory.Bicategory.mateEquiv S.a S.c) (CategoryTheory.Bicategory.leftAdjointConjugateSquare.vcomp S.u S.v) =\n    CategoryTheory.Bicategory.rightAdjointConjugateSquare.vcomp ((CategoryTheory.Bicategory.conjugateEquiv S.a S.b) S.u)\n      ((CategoryTheory.Bicategory.mateEquiv S.b S.c) S.v)",

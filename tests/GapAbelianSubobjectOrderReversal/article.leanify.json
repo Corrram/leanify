@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapAbelianSubobjectOrderReversal.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFAbSuOrRQInputOf C),\n  have e := CategoryTheory.Abelian.subobjectIsoSubobjectOp S.X;\n  OrderDual.ofDual (e S.V) ≤ OrderDual.ofDual (e S.U) ↔ S.U ≤ S.V",

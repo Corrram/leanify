@@ -97,7 +97,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapSchemeCoverReconstruction.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBSchemeCoverComparison),\n  Sigma.casesOn x fun X snd =>\n    Sigma.casesOn snd fun U i =>\n      CategoryTheory.CategoryStruct.comp ((AlgebraicGeometry.Scheme.Cover.gluedCover U).ι i)\n          (AlgebraicGeometry.Scheme.Cover.fromGlued U) =\n        U.f i",
@@ -119,7 +119,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapSchemeCoverReconstruction.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBSchemeGlueInjection),\n  Sigma.casesOn x fun X U => Function.Injective ⇑(AlgebraicGeometry.Scheme.Cover.fromGlued U)",
@@ -141,7 +141,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapSchemeCoverReconstruction.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBSchemeGluingLift),\n  Sigma.casesOn x fun D snd =>\n    Prod.casesOn snd fun i j =>\n      (D.vPullbackConeIsLimit i j).lift (D.vPullbackCone i j) =\n        CategoryTheory.CategoryStruct.id (D.vPullbackCone i j).pt",

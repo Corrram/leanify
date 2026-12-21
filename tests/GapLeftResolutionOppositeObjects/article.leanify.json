@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapLeftResolutionOppositeObjects.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFLeftResOppObQInputOf C),\n  have e := CategoryTheory.LocalizerMorphism.LeftResolution.opEquivalence S.F S.X;\n  have T := CategoryTheory.LocalizerMorphism.LeftResolution.opFunctor S.F S.X;\n  e.functor.obj (Opposite.op S.R) = T.obj (Opposite.op S.R) ∧ T.obj (Opposite.op S.R) = S.R.op",

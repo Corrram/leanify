@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapTransformedSquareCorners.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFTrSqCorQInputOf C),\n  have f := (CategoryTheory.NatTrans.mapSquare S.a).app S.s;\n  f.τ₁ = S.a.app S.s.X₁ ∧ f.τ₂ = S.a.app S.s.X₂ ∧ f.τ₃ = S.a.app S.s.X₃ ∧ f.τ₄ = S.a.app S.s.X₄",

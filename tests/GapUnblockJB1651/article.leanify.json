@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1651.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (z : JBTruncatedCompositionOf),\n  (CategoryTheory.ConcreteCategory.hom\n        (z.X.map\n          (SimplexCategory.Truncated.δ₂ 1 JBTruncatedCompositionIdentityOf._proof_1\n              JBTruncatedCompositionIdentityOf._proof_2).op))\n      (SSet.Truncated.Edge.CompStruct.idCompId z.x).simplex =\n    (SSet.Truncated.Edge.id z.x).edge",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1651.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (z : JBTruncatedCompositionOf),\n  ((SSet.Truncated.Edge.CompStruct.idComp (SSet.Truncated.Edge.mk' z.s)).map z.f).simplex =\n    (CategoryTheory.ConcreteCategory.hom\n        (z.f.app (Opposite.op { obj := { len := 2 }, property := SSet.Truncated.Edge.CompStruct._proof_1 })))\n      (SSet.Truncated.Edge.CompStruct.idComp (SSet.Truncated.Edge.mk' z.s)).simplex",

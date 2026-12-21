@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapPowerBasisGeneratorEquivalences.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBPowerBasisGenEquiv0),\n  Sigma.casesOn x fun R snd =>\n    Sigma.casesOn snd fun r snd =>\n      Sigma.casesOn snd fun S snd =>\n        Sigma.casesOn snd fun s snd =>\n          Sigma.casesOn snd fun a snd =>\n            Sigma.casesOn snd fun T snd =>\n              Sigma.casesOn snd fun t snd =>\n                Sigma.casesOn snd fun b snd =>\n                  Sigma.casesOn snd fun P snd =>\n                    Sigma.casesOn snd fun Q snd =>\n                      Prod.casesOn snd fun fst snd =>\n                        PLift.casesOn fst fun h => PLift.casesOn snd fun k => (P.equivOfRoot Q h k) P.gen = Q.gen",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapPowerBasisGeneratorEquivalences.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBPowerBasisGenEquiv1),\n  Sigma.casesOn x fun R snd =>\n    Sigma.casesOn snd fun r snd =>\n      Sigma.casesOn snd fun S snd =>\n        Sigma.casesOn snd fun s snd =>\n          Sigma.casesOn snd fun a snd =>\n            Sigma.casesOn snd fun T snd =>\n              Sigma.casesOn snd fun t snd =>\n                Sigma.casesOn snd fun b snd =>\n                  Sigma.casesOn snd fun P snd =>\n                    Sigma.casesOn snd fun Q snd => PLift.casesOn snd fun h => (P.equivOfMinpoly Q h) P.gen = Q.gen",

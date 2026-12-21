@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapTripleWhiskeringFirstComponentValues.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFTrWhFiCoVQInputOf C),\n  ((((((CategoryTheory.Functor.whiskeringLeft₃Map S.E S.I S.H S.J S.Z S.a).app S.P).app S.Q).app S.T).app S.X).app\n          S.Y).app\n      S.W =\n    ((S.T.map (S.a.app S.X)).app (S.P.obj S.Y)).app (S.Q.obj S.W)",

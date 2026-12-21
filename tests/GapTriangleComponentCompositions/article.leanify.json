@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapTriangleComponentCompositions.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFTrCoCmpQInputOf C),\n  have i := S.f.comp S.g;\n  i.hom₁ = CategoryTheory.CategoryStruct.comp S.f.hom₁ S.g.hom₁ ∧\n    i.hom₂ = CategoryTheory.CategoryStruct.comp S.f.hom₂ S.g.hom₂ ∧\n      i.hom₃ = CategoryTheory.CategoryStruct.comp S.f.hom₃ S.g.hom₃",

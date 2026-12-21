@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapActionEvaluationValues.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFAcEvFoVQInputOf C),\n  (Action.functorCategoryEquivalenceCompEvaluation C S.G).hom.app S.X = CategoryTheory.CategoryStruct.id S.X.V",

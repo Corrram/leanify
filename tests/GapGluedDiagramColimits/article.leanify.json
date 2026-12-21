@@ -97,7 +97,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapGluedDiagramColimits.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBColimitGluedChart),\n  Sigma.casesOn x fun S snd =>\n    Sigma.casesOn snd fun J snd =>\n      Sigma.casesOn snd fun c snd =>\n        Sigma.casesOn snd fun D snd =>\n          Prod.casesOn snd fun d snd =>\n            Prod.casesOn snd fun k i =>\n              have e := d.pullbackGluedIso i;\n              CategoryTheory.CategoryStruct.comp e.hom e.inv =\n                CategoryTheory.CategoryStruct.id\n                  ((CategoryTheory.MorphismProperty.Over.pullback AlgebraicGeometry.IsOpenImmersion ⊤\n                        (S.directedAffineCover.f i)).obj\n                    d.glued)",
@@ -119,7 +119,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapGluedDiagramColimits.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBColimitGluedUniversal),\n  Sigma.casesOn x fun S snd =>\n    Sigma.casesOn snd fun J snd =>\n      Sigma.casesOn snd fun c snd =>\n        Sigma.casesOn snd fun D snd =>\n          Prod.casesOn snd fun d k =>\n            d.isColimitGluedCocone.desc d.gluedCocone = CategoryTheory.CategoryStruct.id d.glued",
@@ -141,7 +141,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapGluedDiagramColimits.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBColimitRelativeDiagram),\n  Sigma.casesOn x fun S snd =>\n    Sigma.casesOn snd fun J snd =>\n      Sigma.casesOn snd fun c snd =>\n        Sigma.casesOn snd fun D snd => Prod.casesOn snd fun d k => d.relativeGluingData.functor = d.functor",

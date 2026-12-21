@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapBipointedCompositeValues.Proofs",
    "meaningful": "True",
    "lean": "∀ (S : JFBiCoVaFrQInputOf), (S.f.comp S.g).toFun S.x = S.g.toFun (S.f.toFun S.x)",
    "justification": "GapBipointedCompositeValues.Proofs.proof0",

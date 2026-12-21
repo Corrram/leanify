@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapSumAssociationRiIvValues.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFSuAsRiIvVQInputOf C),\n  (CategoryTheory.sum.inrCompInverseAssociator C S.D S.E).hom.app S.X =\n    CategoryTheory.CategoryStruct.id\n      (((CategoryTheory.Sum.inr_ C (S.D ⊕ S.E)).comp (CategoryTheory.sum.inverseAssociator C S.D S.E)).obj S.X)",

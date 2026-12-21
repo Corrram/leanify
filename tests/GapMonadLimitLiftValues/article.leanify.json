@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapMonadLimitLiftValues.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFMonadLimitLfQInputOf C),\n  let r := CategoryTheory.Monad.ForgetCreatesLimits.liftedCone S.D S.s S.t;\n  r.pt = CategoryTheory.Monad.ForgetCreatesLimits.conePoint S.D S.s S.t ∧ (r.π.app S.i).f = S.s.π.app S.i",

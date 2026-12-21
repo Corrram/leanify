@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapSelfImageFactorisationLifts.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFSeImFaLQInputOf C),\n  (have h := CategoryTheory.Limits.IsImage.self S.f;\n    h.lift S.A) =\n    S.A.e",

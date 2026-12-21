@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapActionFunctorComponents.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFAcFnCpQInputOf C),\n  (Action.FunctorCategoryEquivalence.functor.obj S.snd.1).map ((CategoryTheory.SingleObj.toEnd ↑S.fst) S.snd.2) =\n    S.snd.1.ρ S.snd.2",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapActionFunctorComponents.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFAcFnCpQInputOf C),\n  ((Action.functorCategoryEquivalence C ↑S.fst).functor.obj S.snd.1).map\n      ((CategoryTheory.SingleObj.toEnd ↑S.fst) S.snd.2) =\n    S.snd.1.ρ S.snd.2",

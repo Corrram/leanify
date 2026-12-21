@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapPresentedGeneratorEvaluations.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (D : MulPresentedGeneratorInput), ⟨D, (PresentedMonoid.lift D.f ⋯) (PresentedMonoid.of D.rel D.v)⟩ = ⟨D, D.f D.v⟩",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapPresentedGeneratorEvaluations.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (D : AddPresentedGeneratorInput),\n  ⟨D, (PresentedAddMonoid.lift D.f ⋯) (PresentedAddMonoid.of D.rel D.v)⟩ = ⟨D, D.f D.v⟩",

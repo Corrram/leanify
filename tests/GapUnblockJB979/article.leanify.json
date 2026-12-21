@@ -123,7 +123,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB979.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (z : JBSimplicialIndexFamilyOf C),\n  have x := ⋯;\n  CategoryTheory.CategoryStruct.comp ((z.S.s.cofan z.d).inj z.a) (z.S.X.map z.p) =\n    (z.S.s.cofan z.e).inj (z.a.epiComp z.p)",
@@ -145,7 +145,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB979.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (z : JBSimplicialIndexFamilyOf C),\n  (CategoryTheory.SimplicialObject.Split.natTransCofanInj C z.a).app z.S = (z.S.s.cofan z.d).inj z.a",
@@ -167,7 +167,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB979.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (z : JBSimplicialIndexFamilyOf C),\n  CategoryTheory.CategoryStruct.comp ((z.S.s.cofan z.d).inj z.a) (z.S.s.desc z.d z.f) = z.f z.a",
@@ -189,7 +189,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB979.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (z : JBSimplicialIndexFamilyOf C),\n  z.S.s.desc z.d z.f = CategoryTheory.Limits.Cofan.IsColimit.desc (z.S.s.isColimit z.d) z.f",

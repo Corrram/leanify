@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapSubobjectOrderComparisons.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBSubobjectInterval),\n  Sigma.casesOn x fun C snd =>\n    Sigma.casesOn snd fun c snd =>\n      Sigma.casesOn snd fun X snd =>\n        Sigma.casesOn snd fun A x =>\n          have e := A.subobjectOrderIso.toEquiv;\n          e.symm (e x) = x",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapSubobjectOrderComparisons.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBTypeSubsetComparison),\n  Sigma.casesOn x fun X x =>\n    have e := (Types.subobjectEquivSet X).toEquiv;\n    e (e.symm x) = x",

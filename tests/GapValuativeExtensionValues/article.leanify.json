@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapValuativeExtensionValues.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBValuativeBaseValue),\n  Sigma.casesOn x fun A snd =>\n    Sigma.casesOn snd fun a snd =>\n      Sigma.casesOn snd fun B snd =>\n        Sigma.casesOn snd fun b snd =>\n          Sigma.casesOn snd fun r snd =>\n            Sigma.casesOn snd fun s snd =>\n              Sigma.casesOn snd fun l snd =>\n                Prod.casesOn snd fun fst x =>\n                  PLift.casesOn fst fun e =>\n                    (ValuativeExtension.mapValueGroupWithZero A B) ((ValuativeRel.valuation A) x) =\n                      (ValuativeRel.valuation B) ((algebraMap A B) x)",

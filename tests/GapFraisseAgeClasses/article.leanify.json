@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapFraisseAgeClasses.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBFraisseLimitAge),\n  Sigma.casesOn x fun L snd =>\n    Subtype.casesOn snd fun s property => And.casesOn property fun h j => FirstOrder.Language.IsFraisseLimit (L.age ℕ) ℕ",

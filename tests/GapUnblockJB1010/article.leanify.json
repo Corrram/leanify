@@ -122,7 +122,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1010.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (z : JBGradedTensorInputOf),\n  (have x := z.hU;\n    have x_1 := z.hV;\n    z.w ((GradedTensorProduct.lift z.U z.V z.f z.g ⋯) (z.a ᵍ⊗ₜ[↑z.R] z.b))) =\n    z.w (z.f z.a * z.g z.b)",
@@ -144,7 +144,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1010.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (z : JBGradedTensorInputOf),\n  have x := z.hU;\n  have x_1 := z.hV;\n  (GradedTensorProduct.of (↑z.R) z.U z.V) (z.a ⊗ₜ[↑z.R] z.b) = z.a ᵍ⊗ₜ[↑z.R] z.b",
@@ -166,7 +166,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1010.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (z : JBGradedTensorInputOf),\n  have x := z.hU;\n  have x_1 := z.hV;\n  (GradedTensorProduct.auxEquiv (↑z.R) z.U z.V) (z.a ᵍ⊗ₜ[↑z.R] z.b) =\n    (DirectSum.decompose z.U) z.a ⊗ₜ[↑z.R] (DirectSum.decompose z.V) z.b",
@@ -188,7 +188,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1010.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (z : JBGradedTensorInputOf),\n  have x := z.hU;\n  have x_1 := z.hV;\n  (GradedTensorProduct.includeLeftRingHom z.U z.V) z.a = (GradedTensorProduct.includeLeft z.U z.V) z.a",

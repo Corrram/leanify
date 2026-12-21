@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1259.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (E : Type) [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace ℝ E] (z : JBLeviMetricOf E),\n  have x := ⋯;\n  JBMetricCompatTM z.D",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1259.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (E : Type) [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace ℝ E] (z : JBLeviMetricOf E),\n  have x := ⋯;\n  CovariantDerivative.IsLeviCivitaConnection (modelWithCornersSelf ℝ E) z.D ↔ JBMetricCompatTM z.D ∧ z.D.torsion = 0",

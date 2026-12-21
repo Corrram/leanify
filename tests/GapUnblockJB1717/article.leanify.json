@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1717.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (z : JBFibrantResolutionArrowOf),\n  let x := z.cat;\n  let x_1 := z.mc;\n  CategoryTheory.CategoryStruct.comp ((HomotopicalAlgebra.FibrantObject.toHoCatLocalizerMorphism z.C).functor.map z.f)\n      (HomotopicalAlgebra.FibrantObject.HoCat.ιCompResolutionNatTrans.app z.Y) =\n    CategoryTheory.CategoryStruct.comp (HomotopicalAlgebra.FibrantObject.HoCat.ιCompResolutionNatTrans.app z.X)\n      ((HomotopicalAlgebra.FibrantObject.HoCat.localizerMorphismResolution z.C).functor.map\n        (HomotopicalAlgebra.FibrantObject.ι.map z.f))",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1717.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (z : JBFibrantResolutionArrowOf),\n  have x := z.cat;\n  let x := z.mc;\n  HomotopicalAlgebra.WeakEquivalence (HomotopicalAlgebra.FibrantObject.HoCat.ιCompResolutionNatTrans.app z.X)",

@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapLawfulKleisliCategoryValues.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (S : JFLaKlCaVlQInputOf),\n  ((CategoryTheory.kleisliCatEquivKleisli S.m).functor.obj (CategoryTheory.KleisliCat.mk S.m S.X)).of = S.X",

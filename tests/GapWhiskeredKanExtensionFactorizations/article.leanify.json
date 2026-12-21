@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapWhiskeredKanExtensionFactorizations.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallBicategory C] (S : JFWhKaExFacQInputOf C),\n  have H := CategoryTheory.Bicategory.Lan.CommuteWith.isKan S.f S.g S.h;\n  CategoryTheory.CategoryStruct.comp ((CategoryTheory.Bicategory.lanLeftExtension S.f S.g).whisker S.h).unit\n      (CategoryTheory.Bicategory.whiskerLeft S.f (H.desc S.t)) =\n    S.t.unit",

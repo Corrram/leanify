@@ -97,7 +97,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapSpectrumOrderEmbeddings.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBSpectrumNeighborhood),\n  Sigma.casesOn x fun R snd =>\n    Sigma.casesOn snd fun r snd =>\n      Prod.casesOn snd fun p q => PrimeSpectrum.nhdsOrderEmbedding p ≤ PrimeSpectrum.nhdsOrderEmbedding q ↔ p ≤ q",
@@ -119,7 +119,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapSpectrumOrderEmbeddings.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBSpectrumClosedDual),\n  Sigma.casesOn x fun R snd =>\n    Sigma.casesOn snd fun r snd =>\n      Prod.casesOn snd fun P Q =>\n        (PrimeSpectrum.closedsEmbedding R) (OrderDual.toDual P) ≤\n            (PrimeSpectrum.closedsEmbedding R) (OrderDual.toDual Q) ↔\n          Q ≤ P",
@@ -141,7 +141,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapSpectrumOrderEmbeddings.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBSpectrumFiniteProduct),\n  Sigma.casesOn x fun R snd =>\n    Sigma.casesOn snd fun r p =>\n      have e := PrimeSpectrum.sigmaToPiHomeo fun x => R;\n      e (e.symm p) = p",

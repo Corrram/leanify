@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapPairwiseIdentityCompositionValues.Proofs",
    "meaningful": "True",
    "lean": "∀ (S : JFPaIdCoVlQInputOf), CategoryTheory.Pairwise.comp S.X.id S.f = S.f",
    "justification": "GapPairwiseIdentityCompositionValues.Proofs.proof0",

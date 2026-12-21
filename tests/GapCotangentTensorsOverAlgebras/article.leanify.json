@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapCotangentTensorsOverAlgebras.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (R : Type) [inst : CommRing R] (A : Type) [inst_1 : CommRing A] [inst_2 : Algebra R A] (P : ExtensionData R A)\n  (D : RelativeKernelTensor R A),\n  D.fst = P →\n    (let B := D.snd.fst;\n      ⟨D.fst,\n        ⟨B,\n          (KaehlerDifferential.cotangentComplexBaseChange R A D.fst.Ring ↑B)\n            (D.snd.snd.1 ⊗ₜ[D.fst.Ring] D.snd.snd.2)⟩⟩) =\n      let B := D.snd.fst;\n      ⟨D.fst, ⟨B, D.snd.snd.1 • 1 ⊗ₜ[D.fst.Ring] (KaehlerDifferential.D R D.fst.Ring) ↑D.snd.snd.2⟩⟩",

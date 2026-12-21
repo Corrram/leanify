@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapLaxFunctorIdentityCellValues.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallBicategory C] (S : JFLxFnIdCeVQInputOf C),\n  S.F.mapId' (CategoryTheory.CategoryStruct.id S.X) ⋯ = S.F.mapId S.X",

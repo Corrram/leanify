@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapSheafSectionEvaluationValues.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFShSeEvVaQInputOf C),\n  (CategoryTheory.sheafSectionsNatIsoEvaluation S.J S.D).hom.app S.F =\n    CategoryTheory.CategoryStruct.id (S.F.obj.obj (Opposite.op S.X))",

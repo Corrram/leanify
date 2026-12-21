@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapFreeSheafReindexing.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (X : Type) [inst : SmallCategory X] (D : FreeModuleReindex X),\n  ⟨D, SheafOfModules.sectionsMap (SheafOfModules.freeMap D.f) (SheafOfModules.freeSection D.i)⟩ =\n    ⟨D, SheafOfModules.freeSection (D.f D.i)⟩",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapFreeSheafReindexing.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (X : Type) [inst : SmallCategory X] (D : FreeModuleReindex X),\n  ⟨D, SheafOfModules.freeFunctor.map (TypeCat.ofHom D.f)⟩ = ⟨D, SheafOfModules.freeMap D.f⟩",

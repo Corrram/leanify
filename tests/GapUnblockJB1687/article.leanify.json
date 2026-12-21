@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1687.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (z : JBTruncatedCollapseOf),\n  (SimplexCategory.Truncated.inclusion.fullyFaithful z.m).preimage\n      ((SimplexCategory.Truncated.inclusion z.m).op.map (SimplexCategory.Truncated.σ z.m z.i ⋯ ⋯).op) =\n    (SimplexCategory.Truncated.σ z.m z.i ⋯ ⋯).op",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1687.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (z : JBTruncatedCollapseOf),\n  (SimplexCategory.Truncated.inclusion z.m).op.map\n      ((SimplexCategory.Truncated.inclusion.fullyFaithful z.m).preimage\n        ((SimplexCategory.Truncated.inclusion z.m).op.map (SimplexCategory.Truncated.σ z.m z.i ⋯ ⋯).op)) =\n    (SimplexCategory.Truncated.inclusion z.m).op.map (SimplexCategory.Truncated.σ z.m z.i ⋯ ⋯).op",

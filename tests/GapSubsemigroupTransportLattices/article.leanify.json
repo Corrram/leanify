@@ -123,7 +123,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapSubsemigroupTransportLattices.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (M : Type) [inst : Semigroup M] (D : MulSubsemigroupTransport M),\n  (have lifted := (Subsemigroup.giMapComap ⋯).liftSemilatticeSup;\n    ↑(SemilatticeSup.sup D.2.1 D.2.2)) =\n    ↑(Subsemigroup.map D.1.toMulHom (Subsemigroup.comap D.1.toMulHom D.2.1 ⊔ Subsemigroup.comap D.1.toMulHom D.2.2))",
@@ -145,7 +145,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapSubsemigroupTransportLattices.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (M : Type) [inst : Semigroup M] (D : MulSubsemigroupTransport M),\n  (have lifted := (Subsemigroup.gciMapComap ⋯).liftSemilatticeInf;\n    ↑(SemilatticeInf.inf D.2.1 D.2.2)) =\n    ↑(Subsemigroup.comap D.1.toMulHom (Subsemigroup.map D.1.toMulHom D.2.1 ⊓ Subsemigroup.map D.1.toMulHom D.2.2))",
@@ -167,7 +167,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapSubsemigroupTransportLattices.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (M : Type) [inst : AddSemigroup M] (D : AddSubsemigroupTransport M),\n  (have lifted := (AddSubsemigroup.giMapComap ⋯).liftSemilatticeSup;\n    ↑(SemilatticeSup.sup D.2.1 D.2.2)) =\n    ↑(AddSubsemigroup.map D.1.toAddHom\n        (AddSubsemigroup.comap D.1.toAddHom D.2.1 ⊔ AddSubsemigroup.comap D.1.toAddHom D.2.2))",
@@ -189,7 +189,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapSubsemigroupTransportLattices.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (M : Type) [inst : AddSemigroup M] (D : AddSubsemigroupTransport M),\n  (have lifted := (AddSubsemigroup.gciMapComap ⋯).liftSemilatticeInf;\n    ↑(SemilatticeInf.inf D.2.1 D.2.2)) =\n    ↑(AddSubsemigroup.comap D.1.toAddHom\n        (AddSubsemigroup.map D.1.toAddHom D.2.1 ⊓ AddSubsemigroup.map D.1.toAddHom D.2.2))",

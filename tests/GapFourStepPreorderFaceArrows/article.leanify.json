@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapFourStepPreorderFaceArrows.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (S : JFFourPrFaArVQInputOf),\n  (CategoryTheory.ComposableArrows.fourδ₁Toδ₀' S.x0 S.x1 S.x2 S.x3 S.x4 ⋯ ⋯ ⋯ ⋯).app 0 = CategoryTheory.homOfLE ⋯ ∧\n    (CategoryTheory.ComposableArrows.fourδ₂Toδ₁' S.x0 S.x1 S.x2 S.x3 S.x4 ⋯ ⋯ ⋯ ⋯).app 1 = CategoryTheory.homOfLE ⋯ ∧\n      (CategoryTheory.ComposableArrows.fourδ₃Toδ₂' S.x0 S.x1 S.x2 S.x3 S.x4 ⋯ ⋯ ⋯ ⋯).app 2 = CategoryTheory.homOfLE ⋯ ∧\n        (CategoryTheory.ComposableArrows.fourδ₄Toδ₃' S.x0 S.x1 S.x2 S.x3 S.x4 ⋯ ⋯ ⋯ ⋯).app 3 = CategoryTheory.homOfLE ⋯",

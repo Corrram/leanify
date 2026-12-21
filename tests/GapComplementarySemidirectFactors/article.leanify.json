@@ -149,7 +149,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapComplementarySemidirectFactors.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (G : Type) [inst : Group G] (D : ComplementaryGroupElement G),\n  (have h := ⋯;\n    (SemidirectProduct.monoidHomSubgroup h) ⟨D.snd.snd.1, D.snd.snd.2⟩) =\n    have h := ⋯;\n    (SemidirectProduct.lift (↑D.fst).subtype (↑D.snd.fst).subtype ⋯) ⟨D.snd.snd.1, D.snd.snd.2⟩",
@@ -171,7 +171,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapComplementarySemidirectFactors.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (G : Type) [inst : Group G] (D : ComplementaryGroupElement G),\n  (SemidirectProduct.mulEquivSubgroup ⋯) ⟨D.snd.snd.1, D.snd.snd.2⟩ =\n    have h := ⋯;\n    (SemidirectProduct.monoidHomSubgroup h) ⟨D.snd.snd.1, D.snd.snd.2⟩",
@@ -193,7 +193,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapComplementarySemidirectFactors.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (G : Type) [inst : Group G] (D : ComplementaryGroupElement G) (a b : G),\n  a = ↑D.snd.snd.1 ∧ b = ↑D.snd.snd.2 → (SemidirectProduct.mulEquivSubgroup ⋯) ⟨D.snd.snd.1, D.snd.snd.2⟩ = a * b",

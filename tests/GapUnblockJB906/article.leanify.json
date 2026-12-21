@@ -123,7 +123,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB906.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (z : JBSubordinateSieveOf C),\n  z.w (TopCat.Presheaf.SheafCondition.opensLeCoverCocone z.U).pt = z.w (iSup z.U)",
@@ -145,7 +145,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB906.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (z : JBSubordinateSieveOf C), z.V.obj ≤ z.U z.V.index",
@@ -167,7 +167,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB906.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (z : JBSubordinateSieveOf C),\n  (TopCat.Presheaf.SheafCondition.opensLeCoverCocone z.U).ι.app z.V =\n    CategoryTheory.CategoryStruct.comp z.V.homToIndex (TopologicalSpace.Opens.leSupr z.U z.V.index)",
@@ -189,7 +189,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB906.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (z : JBSubordinateSieveOf C),\n  ((TopCat.Presheaf.generateEquivalenceOpensLe z.U ⋯).functor.obj\n        ((TopCat.Presheaf.generateEquivalenceOpensLe z.U ⋯).inverse.obj z.V)).obj =\n    z.V.obj",

@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1598.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (E : Type) [inst : TopologicalSpace E] (z : JBGeneratedCounitOf E),\n  (have x := z.tx;\n    (CategoryTheory.ConcreteCategory.hom (GeneratedByTopCat.adjCounit.app ↧E))\n      (Topology.WithGeneratedByTopology.equiv.symm z.x)) =\n    z.x",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1598.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (E : Type) [inst : TopologicalSpace E] (z : JBGeneratedCounitOf E),\n  have x := z.tx;\n  Continuous ⇑(CategoryTheory.ConcreteCategory.hom (GeneratedByTopCat.adjCounit.app ↧E))",

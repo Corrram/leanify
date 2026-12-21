@@ -97,7 +97,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1317.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (E : Type) [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E] (z : JBProjectiveUnitsOf E),\n  (Projectivization.equivQuotientOrbitRel ℝ E).symm ((Projectivization.equivQuotientOrbitRel ℝ E) z.p) = z.p",
@@ -119,7 +119,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1317.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (E : Type) [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E] (z : JBProjectiveUnitsOf E),\n  Projectivization.Subspace.span z.A ≤ z.S ↔ z.A ⊆ ↑z.S",
@@ -141,7 +141,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1317.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (E : Type) [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E] (z : JBProjectiveUnitsOf E),\n  z.A ⊆ ↑(Projectivization.Subspace.span z.A)",

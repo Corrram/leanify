@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapPresheafModuleNaturality.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (X : Type) [inst : SmallCategory X] (D : ModuleRestrictionInput X),\n  ⟨D,\n      (CategoryTheory.ConcreteCategory.hom (PresheafOfModules.Hom.app' D.f D.V))\n        ((PresheafOfModules.restrictₛₗ D.M D.g) D.m)⟩ =\n    ⟨D,\n      (PresheafOfModules.restrictₛₗ D.N D.g)\n        ((CategoryTheory.ConcreteCategory.hom (PresheafOfModules.Hom.app' D.f D.U)) D.m)⟩",

@@ -97,7 +97,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapAddCongruenceChains.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (X : Type) [inst : AddMonoid X] (D : AddCongLayer X),\n  ⟨D.fst, AddCon.correspondence D.snd⟩ = ⟨D.fst, AddCon.mapOfSurjective D.fst.mkAddHom ⋯ ⋯⟩",
@@ -119,7 +119,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapAddCongruenceChains.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (X : Type) [inst : AddMonoid X] (D : AddCongLayer X),\n  ⟨D.fst, AddCon.mapGen ⇑D.fst.mkAddHom⟩ = ⟨D.fst, AddCon.mapOfSurjective D.fst.mkAddHom ⋯ ⋯⟩",

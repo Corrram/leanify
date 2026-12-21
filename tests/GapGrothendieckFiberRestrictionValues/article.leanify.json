@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapGrothendieckFiberRestrictionValues.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFGrFiReVlQInputOf C),\n  have i := CategoryTheory.Grothendieck.ιCompFunctorFrom S.fib (fun {c c'} => S.h) ⋯ ⋯ S.X;\n  CategoryTheory.CategoryStruct.comp i.hom i.inv =\n    CategoryTheory.CategoryStruct.id\n      ((CategoryTheory.Grothendieck.ι S.F S.X).comp\n        (CategoryTheory.Grothendieck.functorFrom S.fib (fun {c c'} => S.h) ⋯ ⋯))",

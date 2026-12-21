@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapSemiadditiveLeftSums.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBSemiadditiveLeftSum),\n  Sigma.casesOn x fun C snd =>\n    Sigma.casesOn snd fun c snd =>\n      Sigma.casesOn snd fun z snd =>\n        Sigma.casesOn snd fun X snd =>\n          Sigma.casesOn snd fun Y snd =>\n            Prod.casesOn snd fun fst f =>\n              PLift.casesOn fst fun h => CategoryTheory.SemiadditiveOfBinaryBiproducts.leftAdd X Y 0 f = f",

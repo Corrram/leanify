@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapEmptyTensorWordEvaluation.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBFreeUnitWordNormalization),\n  Sigma.casesOn x fun C snd =>\n    Sigma.casesOn snd fun c snd =>\n      Sigma.casesOn snd fun m snd =>\n        Sigma.casesOn snd fun I g =>\n          have e :=\n            (CategoryTheory.FreeMonoidalCategory.project g).mapIso\n              ((CategoryTheory.FreeMonoidalCategory.fullNormalizeIso I).app\n                (let w := CategoryTheory.instInhabitedFreeMonoidalCategory.default;\n                have this := ⋯;\n                w));\n          CategoryTheory.CategoryStruct.comp e.hom e.inv =\n            CategoryTheory.CategoryStruct.id\n              ((CategoryTheory.FreeMonoidalCategory.project g).obj\n                ((CategoryTheory.Functor.id (CategoryTheory.FreeMonoidalCategory I)).obj\n                  (let w := CategoryTheory.instInhabitedFreeMonoidalCategory.default;\n                  have this := ⋯;\n                  w)))",

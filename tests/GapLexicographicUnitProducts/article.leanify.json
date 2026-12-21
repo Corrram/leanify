@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapLexicographicUnitProducts.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (D : LexUnitFirstValue),\n  ⟨⟨D.fst, (LinearOrderedCommGroupWithZero.inl D.fst.G D.fst.H) D.snd⟩.fst,\n      (LinearOrderedCommGroupWithZero.fst ⟨D.fst, (LinearOrderedCommGroupWithZero.inl D.fst.G D.fst.H) D.snd⟩.fst.G\n          ⟨D.fst, (LinearOrderedCommGroupWithZero.inl D.fst.G D.fst.H) D.snd⟩.fst.H)\n        ⟨D.fst, (LinearOrderedCommGroupWithZero.inl D.fst.G D.fst.H) D.snd⟩.snd⟩ =\n    D",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapLexicographicUnitProducts.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (D : LexUnitFirstValue),\n  ⟨⟨D.fst, OrderIso.withZeroUnits.symm D.snd⟩.fst,\n      OrderIso.withZeroUnits ⟨D.fst, OrderIso.withZeroUnits.symm D.snd⟩.snd⟩ =\n    D",

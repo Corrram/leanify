@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapCondensedSetTriangles.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBCondensedSetTriangle),\n  have S := x;\n  CategoryTheory.CategoryStruct.comp (CondensedSet.toTopCatMap (CondensedSet.topCatAdjunctionUnit S))\n      (CondensedSet.topCatAdjunctionCounit (CondensedSet.toTopCat S)) =\n    CategoryTheory.CategoryStruct.id (CondensedSet.toTopCat S)",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapCondensedSetTriangles.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBCondensedSetPoints),\n  have S := x;\n  Function.Bijective ⇑(CategoryTheory.ConcreteCategory.hom (CondensedSet.topCatAdjunctionCounit S))",

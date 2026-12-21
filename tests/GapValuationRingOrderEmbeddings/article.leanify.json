@@ -97,7 +97,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapValuationRingOrderEmbeddings.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBValuationOrder0),\n  Sigma.casesOn x fun K snd =>\n    Sigma.casesOn snd fun k snd =>\n      Prod.casesOn snd fun R S =>\n        ValuationSubring.unitGroupOrderEmbedding R ≤ ValuationSubring.unitGroupOrderEmbedding S ↔ R ≤ S",
@@ -119,7 +119,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapValuationRingOrderEmbeddings.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBValuationOrder1),\n  Sigma.casesOn x fun K snd =>\n    Sigma.casesOn snd fun k snd =>\n      Prod.casesOn snd fun R S =>\n        ValuationSubring.nonunitsOrderEmbedding R ≤ ValuationSubring.nonunitsOrderEmbedding S ↔ R ≤ S",
@@ -141,7 +141,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapValuationRingOrderEmbeddings.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBValuationOrder2),\n  Sigma.casesOn x fun K snd =>\n    Sigma.casesOn snd fun k snd =>\n      Prod.casesOn snd fun R S =>\n        ValuationSubring.principalUnitGroupOrderEmbedding R ≤ ValuationSubring.principalUnitGroupOrderEmbedding S ↔\n          R ≤ S",

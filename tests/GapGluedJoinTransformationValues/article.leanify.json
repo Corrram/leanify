@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapGluedJoinTransformationValues.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFGlJnTfQInputOf C),\n  have u := CategoryTheory.Join.mkNatTrans S.l S.r ⋯;\n  (∀ (a : ↑S.A), u.app (CategoryTheory.Join.left a) = S.l.app a) ∧\n    ∀ (b : ↑S.B), u.app (CategoryTheory.Join.right b) = S.r.app b",

@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1200.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (X : Type) [inst : MeasurableSpace X] (z : JBMeasureAssemblyOf X),\n  (MeasureTheory.Measure.ofMeasurable z.m ⋯ ⋯) z.s = z.m z.s ⋯",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1200.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (X : Type) [inst : MeasurableSpace X] (z : JBMeasureAssemblyOf X), (MeasureTheory.Measure.ofMeasurable z.m ⋯ ⋯) ∅ = 0",

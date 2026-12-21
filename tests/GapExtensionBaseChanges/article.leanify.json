@@ -110,7 +110,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapExtensionBaseChanges.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (R : Type) [inst : CommRing R] (A : Type) [inst_1 : CommRing A] [inst_2 : Algebra R A] (P : ExtensionData R A)\n  (x : ExtensionScalarChange R A),\n  x.fst = P →\n    ⟨x.fst, ⟨x.snd.1, (Algebra.Extension.toBaseChange ↑x.snd.1).toRingHom x.snd.2⟩⟩ =\n      ⟨x.fst, ⟨x.snd.1, 1 ⊗ₜ[R] x.snd.2⟩⟩",
@@ -132,7 +132,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapExtensionBaseChanges.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (R : Type) [inst : CommRing R] (A : Type) [inst_1 : CommRing A] [inst_2 : Algebra R A] (P : ExtensionData R A),\n  ⟨P, ⟨Algebra.Extension.infinitesimal P, Algebra.Extension.toInfinitesimal P⟩⟩.snd.fst =\n    Algebra.Extension.infinitesimal P",

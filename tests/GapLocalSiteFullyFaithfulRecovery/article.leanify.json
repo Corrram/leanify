@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapLocalSiteFullyFaithfulRecovery.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFLoSiFuFaReVQInputOf C),\n  (CategoryTheory.GrothendieckTopology.IsLocalSite.fullyFaithfulConstantSheaf S.J S.D).preimage\n        ((CategoryTheory.constantSheaf S.J S.D).map S.f) =\n      S.f ∧\n    (CategoryTheory.GrothendieckTopology.IsLocalSite.fullyFaithfulCoconstantSheaf S.J S.D).preimage\n        ((CategoryTheory.GrothendieckTopology.IsLocalSite.coconstantSheaf S.J S.D).map S.f) =\n      S.f",

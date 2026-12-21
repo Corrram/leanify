@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapDenseHypercoverExtensionMultiforks.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFDeHyExMuVQInputOf C),\n  (CategoryTheory.Functor.OneHypercoverDenseData.essSurj.presheafObjIsLimit S.a S.G S.X).lift\n      (CategoryTheory.Functor.OneHypercoverDenseData.essSurj.presheafObjMultifork S.a S.G S.X) =\n    CategoryTheory.CategoryStruct.id\n      (CategoryTheory.Functor.OneHypercoverDenseData.essSurj.presheafObjMultifork S.a S.G S.X).pt",

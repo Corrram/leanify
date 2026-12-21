@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapPushoutProductLeftIdentityComponents.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFPushoutProductLeftIdCpQInputOf C),\n  CategoryTheory.Arrow.Hom.right (CategoryTheory.MonoidalCategory.Arrow.PushoutProduct.isInitialIso' S.X S.i).hom =\n    CategoryTheory.CategoryStruct.id (CategoryTheory.MonoidalCategoryStruct.tensorObj S.W S.X.right)",

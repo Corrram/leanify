@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapOrdinaryYonedaCoconeLegs.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFOrYoCcLQInputOf C),\n  (CategoryTheory.Presheaf.tautologicalCocone S.P).ι.app S.A = S.A.hom",

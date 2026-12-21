@@ -97,7 +97,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapAffineSheafComparisonMaps.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBAffineSheafFull),\n  Sigma.casesOn x fun R snd =>\n    Sigma.casesOn snd fun M snd =>\n      Sigma.casesOn snd fun N f =>\n        AlgebraicGeometry.SpecModulesToSheafFullyFaithful.preimage (AlgebraicGeometry.modulesSpecToSheaf.map f) = f",
@@ -119,7 +119,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapAffineSheafComparisonMaps.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBAffineSheafCounit),\n  Sigma.casesOn x fun R M => AlgebraicGeometry.Scheme.Modules.fromTildeΓNatTrans.app M = M.fromTildeΓ",
@@ -141,7 +141,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapAffineSheafComparisonMaps.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBAffinePushSheaf),\n  Sigma.casesOn x fun R snd =>\n    Sigma.casesOn snd fun S snd =>\n      Prod.casesOn snd fun f M =>\n        have e := (AlgebraicGeometry.pushforwardCompModulesSpecToSheafIso f).app M;\n        CategoryTheory.CategoryStruct.comp e.hom e.inv =\n          CategoryTheory.CategoryStruct.id\n            (((AlgebraicGeometry.Scheme.Modules.pushforward (AlgebraicGeometry.Spec.map f)).comp\n                  AlgebraicGeometry.modulesSpecToSheaf).obj\n              M)",

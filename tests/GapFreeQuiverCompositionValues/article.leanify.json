@@ -44,7 +44,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapFreeQuiverCompositionValues.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (S : JFFrQuCoVQInputOf),\n  (CategoryTheory.Cat.freeMapCompIso S.F S.G).hom.app S.X =\n    CategoryTheory.CategoryStruct.id ((CategoryTheory.Cat.freeMap (S.F ⋙q S.G)).obj S.X)",

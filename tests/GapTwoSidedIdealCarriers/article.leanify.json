@@ -149,7 +149,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapTwoSidedIdealCarriers.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBTwoIdealInclusion),\n  Sigma.casesOn x fun R snd =>\n    Sigma.casesOn snd fun r snd =>\n      Sigma.casesOn snd fun I x => I.subtype x = I.coeAddMonoidHom x ∧ I.subtypeMop x = MulOpposite.op ↑x",
@@ -171,7 +171,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapTwoSidedIdealCarriers.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBTwoIdealOpposite),\n  Sigma.casesOn x fun R snd =>\n    Sigma.casesOn snd fun r snd =>\n      Sigma.casesOn snd fun I x => MulOpposite.op x ∈ TwoSidedIdeal.asIdealOpposite I ↔ x ∈ I",
@@ -193,7 +193,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapTwoSidedIdealCarriers.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBTwoIdealBundle),\n  Sigma.casesOn x fun R snd => Sigma.casesOn snd fun r snd => Prod.casesOn snd fun I x => x ∈ I.toTwoSided ↔ x ∈ I",
@@ -215,7 +215,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapTwoSidedIdealCarriers.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBTwoIdealComm),\n  Sigma.casesOn x fun R snd => Sigma.casesOn snd fun r I => TwoSidedIdeal.orderIsoIdeal (TwoSidedIdeal.fromIdeal I) = I",
@@ -237,7 +237,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapTwoSidedIdealCarriers.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBTwoIdealCarrier),\n  Sigma.casesOn x fun R snd =>\n    Sigma.casesOn snd fun r snd => Prod.casesOn snd fun I x => x ∈ TwoSidedIdeal.mk' ↑I ⋯ ⋯ ⋯ ⋯ ⋯ ↔ x ∈ I",

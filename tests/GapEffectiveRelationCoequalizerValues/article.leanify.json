@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapEffectiveRelationCoequalizerValues.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFEfReCoVlQInputOf C),\n  have i := CategoryTheory.EffectiveEquivalenceRelation.isCoequalizer S.f S.g S.e;\n  ∀ (j : CategoryTheory.Limits.IsColimit (CategoryTheory.Limits.Cofork.ofπ S.e.π ⋯)), i = j",

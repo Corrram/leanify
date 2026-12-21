@@ -58,7 +58,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapSubmersiveModels.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (R : Type) [inst : CommRing R] (A : Type) [inst_1 : CommRing A] [inst_2 : Algebra R A] (P : SubmersiveData R A),\n  (let B := Algebra.adjoin ℤ P.snd.snd.coeffs;\n    ⟨P, ⟨⟨B, ⋯⟩, (P.snd.snd.ofHasCoeffs ↥B).toPreSubmersivePresentation⟩⟩) =\n    let B := Algebra.adjoin ℤ P.snd.snd.coeffs;\n    ⟨P, ⟨⟨B, ⋯⟩, P.snd.snd.ofHasCoeffs ↥B⟩⟩",

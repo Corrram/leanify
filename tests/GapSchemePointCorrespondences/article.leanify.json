@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapSchemePointCorrespondences.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBClosedPointParam),\n  Sigma.casesOn x fun K snd =>\n    Sigma.casesOn snd fun k snd =>\n      Prod.casesOn snd fun h snd =>\n        Sigma.casesOn snd fun X snd =>\n          Sigma.casesOn snd fun f snd =>\n            Prod.casesOn snd fun l x =>\n              have e := AlgebraicGeometry.pointEquivClosedPoint f;\n              e (e.symm x) = x",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapSchemePointCorrespondences.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBComponentParam),\n  Sigma.casesOn x fun X snd =>\n    Sigma.casesOn snd fun S snd =>\n      Sigma.casesOn snd fun f snd =>\n        Prod.casesOn snd fun h snd =>\n          Prod.casesOn snd fun o U =>\n            have e := AlgebraicGeometry.Scheme.Hom.irreducibleComponentsEquiv f ⋯;\n            e.symm (e U) = U",

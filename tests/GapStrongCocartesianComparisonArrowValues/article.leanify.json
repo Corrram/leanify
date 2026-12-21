@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapStrongCocartesianComparisonArrowValues.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFStCoCaCpArVQInputOf C),\n  (CategoryTheory.Functor.IsStronglyCocartesian.codomainIsoOfBaseIso S.P ⋯ S.u S.v).hom =\n    CategoryTheory.Functor.IsStronglyCocartesian.map S.P S.f S.u ⋯ S.v",

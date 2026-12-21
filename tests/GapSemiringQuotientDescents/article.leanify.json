@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapSemiringQuotientDescents.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBSemiringdescAddMonoidHom),\n  Sigma.casesOn x fun J snd =>\n    Sigma.casesOn snd fun j snd =>\n      Sigma.casesOn snd fun F snd =>\n        Prod.casesOn snd fun fst snd =>\n          PLift.casesOn fst fun u =>\n            Prod.casesOn snd fun s snd =>\n              Sigma.casesOn snd fun i x =>\n                (SemiRingCat.FilteredColimits.colimitCoconeIsColimit.descAddMonoidHom s)\n                    (Quot.mk\n                      ((F.comp (CategoryTheory.forget₂ SemiRingCat MonCat)).comp\n                          (CategoryTheory.forget MonCat)).ColimitTypeRel\n                      ⟨i, x⟩) =\n                  (CategoryTheory.ConcreteCategory.hom (s.ι.app i)) x",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapSemiringQuotientDescents.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBSemiringdescMonoidHom),\n  Sigma.casesOn x fun J snd =>\n    Sigma.casesOn snd fun j snd =>\n      Sigma.casesOn snd fun F snd =>\n        Prod.casesOn snd fun fst snd =>\n          PLift.casesOn fst fun u =>\n            Prod.casesOn snd fun s snd =>\n              Sigma.casesOn snd fun i x =>\n                (SemiRingCat.FilteredColimits.colimitCoconeIsColimit.descMonoidHom s)\n                    (Quot.mk\n                      ((F.comp (CategoryTheory.forget₂ SemiRingCat MonCat)).comp\n                          (CategoryTheory.forget MonCat)).ColimitTypeRel\n                      ⟨i, x⟩) =\n                  (CategoryTheory.ConcreteCategory.hom (s.ι.app i)) x",

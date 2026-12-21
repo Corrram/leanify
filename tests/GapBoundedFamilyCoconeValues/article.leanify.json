@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapBoundedFamilyCoconeValues.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFBoFaCoVlQInputOf C),\n  CategoryTheory.IsCardinalFiltered.toMax S.X ⋯ S.i =\n    (CategoryTheory.IsCardinalFiltered.cocone (CategoryTheory.Discrete.functor S.X) ⋯).ι.app { as := S.i }",

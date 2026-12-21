@@ -123,7 +123,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapAdjoinedIdentityRetractions.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (M : Type) [inst : Monoid M] (D : MulPointedRetraction M),\n  WithOne.unoneD D.1 (WithOne.map₂ (fun x1 x2 => x1 * x2) (↑D.1) D.2) = WithOne.recOneCoe D.1 (fun y => D.1 * y) D.2",
@@ -145,7 +145,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapAdjoinedIdentityRetractions.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (M : Type) [inst : Monoid M] (D : MulPointedRetraction M),\n  WithOne.unoneD D.1 (WithOne.map₂ (fun x1 x2 => x1 * x2) (↑D.1) D.2) = D.1 * WithOne.unoneD 1 D.2",
@@ -167,7 +167,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapAdjoinedIdentityRetractions.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (M : Type) [inst : AddMonoid M] (D : AddPointedRetraction M),\n  WithZero.unzeroD D.1 (WithZero.map₂ (fun x1 x2 => x1 + x2) (↑D.1) D.2) =\n    WithZero.recZeroCoe D.1 (fun y => D.1 + y) D.2",
@@ -189,7 +189,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapAdjoinedIdentityRetractions.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (M : Type) [inst : AddMonoid M] (D : AddPointedRetraction M),\n  WithZero.unzeroD D.1 (WithZero.map₂ (fun x1 x2 => x1 + x2) (↑D.1) D.2) = D.1 + WithZero.unzeroD 0 D.2",

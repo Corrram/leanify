@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapNestedSubcategoryLiftValues.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFNeSuLiVlQInputOf C),\n  (S.P.liftCompιOfLEIso S.F ⋯ ⋯).hom.app S.A =\n    CategoryTheory.CategoryStruct.id (((S.P.lift S.F ⋯).comp (CategoryTheory.ObjectProperty.ιOfLE ⋯)).obj S.A)",

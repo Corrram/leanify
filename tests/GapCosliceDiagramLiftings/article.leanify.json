@@ -97,7 +97,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapCosliceDiagramLiftings.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFCsDgLQConeInputOf C),\n  CategoryTheory.Under.Hom.right ((CategoryTheory.Under.liftCone S.c S.p).π.app S.i) = S.c.π.app S.i",
@@ -119,7 +119,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapCosliceDiagramLiftings.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFCsDgLQCoconeInputOf C),\n  CategoryTheory.Under.Hom.right ((CategoryTheory.Under.liftCocone S.F S.s S.c S.p ⋯).ι.app S.i) = S.c.ι.app S.i",
@@ -141,7 +141,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapCosliceDiagramLiftings.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFCsDgLQLimitInputOf C),\n  CategoryTheory.Under.Hom.right ((CategoryTheory.Limits.limit.toUnder S.F).π.app S.i) =\n    CategoryTheory.Limits.limit.π S.F S.i",

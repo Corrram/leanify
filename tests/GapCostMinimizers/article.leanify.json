@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapCostMinimizers.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBCostMinima),\n  Sigma.casesOn x fun G snd =>\n    Sigma.casesOn snd fun n snd =>\n      Prod.casesOn snd fun I snd =>\n        Prod.casesOn snd fun x y => I.IsOptimumSolution x → I.IsOptimumSolution y → I.evalSolution x = I.evalSolution y",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapCostMinimizers.Proofs",
    "meaningful": "True",
    "lean": "∀ (x : JBValidFraction), Sigma.casesOn x fun m w => w.IsValid ↔ ∃ g, g ∈ w",
    "justification": "GapCostMinimizers.Proofs.proof1",

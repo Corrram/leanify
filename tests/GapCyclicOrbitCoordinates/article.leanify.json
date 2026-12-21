@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapCyclicOrbitCoordinates.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBCyclicCosetOrbit),\n  Sigma.casesOn x fun H snd =>\n    Sigma.casesOn snd fun g snd =>\n      Prod.casesOn snd fun q k => (H.quotientEquivSigmaZMod g) (g ^ k • Quotient.out q) = ⟨q, ↑k⟩",

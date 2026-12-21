@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapContinuousPushforwardComponents.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFCtPsCpQInputOf C),\n  ((CategoryTheory.Functor.sheafPushforwardContinuousNatTrans S.t C S.J S.K).app S.M).hom.app (Opposite.op S.X) =\n    S.M.obj.map (S.t.app S.X).op",

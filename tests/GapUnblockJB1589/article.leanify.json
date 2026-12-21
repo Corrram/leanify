@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1589.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (E : Type) [inst : TopologicalSpace E] (z : JBFilledOrderPointsOf E),\n  have x := z.lo;\n  Order.Fill.some z.x ≤ Order.Fill.some z.y ↔ z.x ≤ z.y",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1589.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (E : Type) [inst : TopologicalSpace E] (z : JBFilledOrderPointsOf E),\n  have x := z.lo;\n  Order.Fill.some z.x = Order.Fill.some z.y ↔ z.x = z.y",

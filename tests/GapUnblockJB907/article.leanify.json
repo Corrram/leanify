@@ -175,7 +175,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB907.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (z : JBSubordinateSieveOf C),\n  (TopCat.Presheaf.generateEquivalenceOpensLe z.U ⋯).inverse = TopCat.Presheaf.generateEquivalenceOpensLe_inverse' z.U ⋯",
@@ -197,7 +197,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB907.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (z : JBSubordinateSieveOf C),\n  (TopCat.Presheaf.generateEquivalenceOpensLe z.U ⋯).functor = TopCat.Presheaf.generateEquivalenceOpensLe_functor' z.U",
@@ -219,7 +219,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB907.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (z : JBSubordinateSieveOf C),\n  (z.F.whiskerIsoMapGenerateCocone z.U ⋯).hom.hom =\n    CategoryTheory.CategoryStruct.id\n      (CategoryTheory.Limits.Cone.whisker (TopCat.Presheaf.generateEquivalenceOpensLe z.U ⋯).op.functor\n          (CategoryTheory.Functor.mapCone z.F (TopCat.Presheaf.SheafCondition.opensLeCoverCocone z.U).op)).pt",
@@ -241,7 +241,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB907.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (z : JBSubordinateSieveOf C),\n  Function.Bijective ⇑(z.F.isLimitOpensLeEquivGenerate₁ z.U ⋯)",
@@ -263,7 +263,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB907.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (z : JBSubordinateSieveOf C),\n  Function.Bijective ⇑(z.F.isLimitOpensLeEquivGenerate₂ z.R ⋯)",
@@ -285,7 +285,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB907.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (z : JBSubordinateSieveOf C), z.F.IsSheaf ↔ z.F.IsSheafOpensLeCover",

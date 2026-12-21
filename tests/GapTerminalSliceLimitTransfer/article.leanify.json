@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapTerminalSliceLimitTransfer.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFTeSlLiTrVQInputOf C),\n  have e := CategoryTheory.WithTerminal.isLimitEquiv;\n  e (e.symm S.h) = S.h",

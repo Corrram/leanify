@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapReflexiveInternalTypeValues.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (S : JFReInTyVlQInputOf),\n  have i := TypeCat.ReflexiveRelation.ofRefl ⋯;\n  CategoryTheory.CategoryStruct.comp i.r (TypeCat.p₁OfRel S.φ) = CategoryTheory.CategoryStruct.id S.X",

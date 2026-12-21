@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapStructuredArrowPostcomposition.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFStPoMpQInputOf C),\n  ((CategoryTheory.StructuredArrow.post S.X S.F S.G).obj S.f).hom = S.G.map S.f.hom",

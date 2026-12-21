@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapYonedaColimitComparisons.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (A : JFYonClCpQCorepOf C),\n  let t := CategoryTheory.Coyoneda.colimitCocone (Opposite.op A.fst);\n  have p := CategoryTheory.Coyoneda.colimitCoconeIsColimit (Opposite.op A.fst);\n  CategoryTheory.CategoryStruct.comp (t.ι.app A.snd.2) (p.desc A.snd.1) = A.snd.1.ι.app A.snd.2",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapYonedaColimitComparisons.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (A : JFYonClCpQPresheafOf C),\n  have e := CategoryTheory.yonedaYonedaColimit A.snd.1;\n  CategoryTheory.CategoryStruct.comp (e.hom.app (Opposite.op A.snd.2)) (e.inv.app (Opposite.op A.snd.2)) =\n    CategoryTheory.CategoryStruct.id\n      ((CategoryTheory.yoneda.op.comp (CategoryTheory.yoneda.obj (CategoryTheory.Limits.colimit A.snd.1))).obj\n        (Opposite.op A.snd.2))",

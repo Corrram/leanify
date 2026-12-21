@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapSigmaHypercoverValues.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFSiHyVlQInputOf C),\n  (S.E.sigmaOfIsColimit S.hc S.hd).X PUnit.unit = (S.E.sigmaOfIsColimit S.hc).X PUnit.unit",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapSigmaHypercoverValues.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFSiHyVlQInputOf C), (S.E.sigmaOfIsColimit S.hc).X PUnit.unit = S.c.pt",

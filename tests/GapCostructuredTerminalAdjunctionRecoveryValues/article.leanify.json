@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapCostructuredTerminalAdjunctionRecoveryValues.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFCoTeAdReVlQInputOf C),\n  have i := (CategoryTheory.adjunctionOfCostructuredArrowTerminals S.G).homEquiv S.X (S.G.obj S.X);\n  i.symm (i (CategoryTheory.CategoryStruct.id (S.G.obj S.X))) = CategoryTheory.CategoryStruct.id (S.G.obj S.X)",

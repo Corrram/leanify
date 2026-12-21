@@ -97,7 +97,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapCombinedRelations.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (R : Type) [inst : CommRing R] (D : SummandRelationSystem R),\n  ⟨D,\n      have y := Module.Relations.Solution.directSum D.s;\n      y.var ⟨D.i, D.g⟩⟩ =\n    ⟨D, (DirectSum.lof R D.I (fun i => ↑(D.M i)) D.i) ((D.s D.i).var D.g)⟩",
@@ -119,7 +119,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapCombinedRelations.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (R : Type) [inst : CommRing R] (D : SummandRelationSystem R),\n  ⟨D, (Module.Relations.Solution.directSumEquiv (Module.Relations.Solution.directSum D.s) D.i).var D.g⟩ =\n    ⟨D,\n      have y := Module.Relations.Solution.directSum D.s;\n      y.var ⟨D.i, D.g⟩⟩",
@@ -141,7 +141,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapCombinedRelations.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (R : Type) [inst : CommRing R] (D : TensorRelationSystem R),\n  ⟨D,\n      have y := D.s.tensor D.u;\n      y.var (D.g, D.h)⟩ =\n    ⟨D, D.s.var D.g ⊗ₜ[R] D.u.var D.h⟩",

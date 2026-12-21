@@ -97,7 +97,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1296.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (E : Type) [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E] (z : JBTensorLimitOf E),\n  (let x := z.ag;\n    let x_1 := z.mo;\n    z.φ\n      ((TensorProduct.fromDirectLimit z.f E)\n        ((TensorProduct.toDirectLimit z.f E) ((Module.DirectLimit.of ℝ ℕ z.G z.f z.i) z.x ⊗ₜ[ℝ] z.y)))) =\n    let x := z.ag;\n    let x_1 := z.mo;\n    z.φ ((Module.DirectLimit.of ℝ ℕ z.G z.f z.i) z.x ⊗ₜ[ℝ] z.y)",
@@ -119,7 +119,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1296.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (E : Type) [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E] (z : JBTensorLimitOf E),\n  let x := z.ag;\n  let x_1 := z.mo;\n  ↑(TensorProduct.directLimitLeft z.f E) = TensorProduct.toDirectLimit z.f E",
@@ -141,7 +141,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1296.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (E : Type) [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E] (z : JBTensorLimitOf E),\n  let x := z.ag;\n  let x_1 := z.mo;\n  ↑(TensorProduct.directLimitLeft z.f E).symm = TensorProduct.fromDirectLimit z.f E",

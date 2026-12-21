@@ -97,7 +97,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1108.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (A : Type) [inst : CStarAlgebra A] (z : JBStarPairCoordsOf A),\n  ((WithCStarModule.addEquiv A (A × A)) z.x).1 = ((WithCStarModule.equiv A (A × A)) z.x).1",
@@ -119,7 +119,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1108.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (A : Type) [inst : CStarAlgebra A] (z : JBStarPairCoordsOf A),\n  have e := WithCStarModule.addEquiv A (A × A);\n  e (z.x + z.y) = e z.x + e z.y",
@@ -141,7 +141,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1108.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (A : Type) [inst : CStarAlgebra A] (z : JBStarPairCoordsOf A),\n  have e := WithCStarModule.linearEquiv ℂ A (A × A);\n  e (z.c • z.y) = z.c • e z.y",

@@ -97,7 +97,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapShapeHomotopyExtension.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] [inst_1 : CategoryTheory.Abelian C] (x : ShapeHomotopyInput C),\n  ⟨(x.M.extend x.e).X (x.e.f x.i), ⟨(x.N.extend x.e).X (x.e.f x.j), (x.h.extend x.e).hom (x.e.f x.i) (x.e.f x.j)⟩⟩ =\n    ⟨(x.M.extend x.e).X (x.e.f x.i),\n      ⟨(x.N.extend x.e).X (x.e.f x.j), Homotopy.extend.hom x.e x.h.hom (x.e.f x.i) (x.e.f x.j)⟩⟩",
@@ -119,7 +119,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapShapeHomotopyExtension.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] [inst_1 : CategoryTheory.Abelian C] (x : ShapeHomotopyInput C),\n  ⟨x.M.X x.i, ⟨x.N.X x.j, (x.h.extend x.e).ofExtend.hom x.i x.j⟩⟩ = ⟨x.M.X x.i, ⟨x.N.X x.j, x.h.hom x.i x.j⟩⟩",

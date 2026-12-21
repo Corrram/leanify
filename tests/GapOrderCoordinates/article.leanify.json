@@ -70,7 +70,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapOrderCoordinates.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (D : AdditiveOrderCoordinate),\n  ↑((LocallyFiniteOrder.orderAddMonoidHom D.X) D.y) = ↑((LocallyFiniteOrder.orderAddMonoidEquiv D.X) D.y)",
@@ -92,7 +92,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapOrderCoordinates.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (D : MultiplicativeOrderCoordinate),\n  ↑(Multiplicative.toAdd ((LocallyFiniteOrder.orderMonoidHom D.X) D.y)) =\n    ↑(Multiplicative.toAdd ((LocallyFiniteOrder.orderMonoidEquiv D.X) D.y))",

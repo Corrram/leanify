@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapImageComparisonProjection.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFImCmPrQInputOf C),\n  CategoryTheory.CategoryStruct.comp (S.h.isoExt S.k).hom S.B.m = S.A.m",

@@ -70,7 +70,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1762.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (z : JBPointedOppositeOf), z.v (SSet.PtSimplex.opEquiv (SSet.PtSimplex.opEquiv.symm z.f)) = z.v z.f",
@@ -92,7 +92,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1762.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (z : JBPointedOppositeOf), SSet.PtSimplex.opEquiv.symm (SSet.PtSimplex.opEquiv z.g) = z.g",

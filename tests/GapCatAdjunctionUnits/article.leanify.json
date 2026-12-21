@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapCatAdjunctionUnits.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFCtAdUnQInputOf C),\n  (CategoryTheory.Adjunction.ofCat S.a).unit.app S.X = S.a.unit.toNatTrans.app S.X",

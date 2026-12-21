@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapDiscreteUniqueTerminalValues.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFDiUnTeVaQInputOf C),\n  CategoryTheory.Cat.terminalIsoOfUniqueOfIsDiscrete.hom =\n    CategoryTheory.Cat.isTerminalOfUniqueOfIsDiscrete.from (⊤_ CategoryTheory.Cat)",

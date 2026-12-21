@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapComposableFiveInverseValues.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFCoArfiveInVQInputOf C),\n  (CategoryTheory.ComposableArrows.isoMk₅ S.e0 S.e1 S.e2 S.e3 S.e4 S.e5 ⋯ ⋯ ⋯ ⋯ ⋯).inv.app 5 = S.e5.inv",

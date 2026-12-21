@@ -97,7 +97,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapBicategorySectionProjections.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallBicategory C] (S : JFBiSePrQInputOf C),\n  (CategoryTheory.Bicategory.Prod.fst C S.D).obj ((CategoryTheory.Bicategory.Prod.sectL C S.Y).obj S.X) = S.X",
@@ -119,7 +119,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapBicategorySectionProjections.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallBicategory C] (S : JFBiSePrQInputOf C),\n  (CategoryTheory.Bicategory.Prod.snd S.D C).obj ((CategoryTheory.Bicategory.Prod.sectR S.Y C).obj S.X) = S.X",
@@ -141,7 +141,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapBicategorySectionProjections.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallBicategory C] (S : JFBiSePrQInputOf C),\n  (CategoryTheory.Bicategory.Prod.snd S.D C).obj\n      ((CategoryTheory.Bicategory.Prod.swap C S.D).obj ((CategoryTheory.Bicategory.Prod.sectL C S.Y).obj S.X)) =\n    S.X",

@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapWeierstrassBaseChanges.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBWeierstrassReduction),\n  Sigma.casesOn x fun R snd =>\n    Sigma.casesOn snd fun d snd =>\n      Sigma.casesOn snd fun v snd =>\n        Sigma.casesOn snd fun K snd =>\n          Sigma.casesOn snd fun k snd =>\n            Sigma.casesOn snd fun a snd =>\n              Sigma.casesOn snd fun l snd =>\n                Sigma.casesOn snd fun W h =>\n                  WeierstrassCurve.HasGoodReduction (↑R) W ↔ (WeierstrassCurve.reduction (↑R) W).IsElliptic",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapWeierstrassBaseChanges.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBAffineIdentityPoint),\n  Sigma.casesOn x fun K snd =>\n    Sigma.casesOn snd fun k snd =>\n      Prod.casesOn snd fun d snd =>\n        Sigma.casesOn snd fun W P => (WeierstrassCurve.Affine.Point.map (Algebra.ofId K K)) P = P",

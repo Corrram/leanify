@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapDescentObjectComponents.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (A : JFDsObCpQInputOf C),\n  ((A.F.toDescentData A.f).obj A.M).obj A.j = (A.F.map (A.f A.j).op.toLoc).toFunctor.obj A.M",

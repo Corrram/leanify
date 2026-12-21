@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapSheafHomSliceValues.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFShHoSlVaQInputOf C),\n  (CategoryTheory.sheafHom S.F S.G).obj.obj (Opposite.op S.X) =\n    ((S.J.overPullback S.D S.X).obj S.F ⟶ (S.J.overPullback S.D S.X).obj S.G)",

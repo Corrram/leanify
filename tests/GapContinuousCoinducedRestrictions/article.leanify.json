@@ -97,7 +97,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapContinuousCoinducedRestrictions.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBContRepPre),\n  Sigma.casesOn x fun G snd =>\n    Sigma.casesOn snd fun g snd =>\n      Sigma.casesOn snd fun t snd =>\n        Sigma.casesOn snd fun fst snd =>\n          PLift.casesOn fst fun a =>\n            Sigma.casesOn snd fun V snd =>\n              Sigma.casesOn snd fun v snd =>\n                Sigma.casesOn snd fun m snd =>\n                  Sigma.casesOn snd fun ρ snd =>\n                    Prod.casesOn snd fun f snd =>\n                      Prod.casesOn snd fun u z => ((ContRepresentation.coind₁Res f ρ) u) z = u (f z)",
@@ -119,7 +119,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapContinuousCoinducedRestrictions.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBContRepComposite),\n  Sigma.casesOn x fun G snd =>\n    Sigma.casesOn snd fun g snd =>\n      Sigma.casesOn snd fun t snd =>\n        Sigma.casesOn snd fun fst snd =>\n          PLift.casesOn fst fun a =>\n            Sigma.casesOn snd fun V snd =>\n              Sigma.casesOn snd fun v snd =>\n                Sigma.casesOn snd fun m snd =>\n                  Sigma.casesOn snd fun ρ snd =>\n                    Sigma.casesOn snd fun f snd =>\n                      Prod.casesOn snd fun h snd =>\n                        Prod.casesOn snd fun u z => ((ContRepresentation.coind₁ResMap f h) u) z = h (u (f z))",
@@ -141,7 +141,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapContinuousCoinducedRestrictions.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBContRepInvRes),\n  Sigma.casesOn x fun G snd =>\n    Sigma.casesOn snd fun g snd =>\n      Sigma.casesOn snd fun V snd =>\n        Sigma.casesOn snd fun v snd =>\n          Sigma.casesOn snd fun m snd =>\n            Sigma.casesOn snd fun ρ snd =>\n              Sigma.casesOn snd fun f snd =>\n                Prod.casesOn snd fun h x => ↑((ContIntertwiningMap.mapInvariantsOfRes f h) x) = h ↑x",

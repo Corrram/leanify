@@ -97,7 +97,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapAbelianGroupKernelCones.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBGroupKernelCone),\n  Sigma.casesOn x fun G snd =>\n    Sigma.casesOn snd fun H f =>\n      CategoryTheory.CategoryStruct.comp (CategoryTheory.Limits.Fork.ι (AddCommGrpCat.kernelCone f)) f = 0",
@@ -119,7 +119,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapAbelianGroupKernelCones.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBGroupCokernelCocone),\n  Sigma.casesOn x fun G snd =>\n    Sigma.casesOn snd fun H f =>\n      CategoryTheory.CategoryStruct.comp f (CategoryTheory.Limits.Cofork.π (AddCommGrpCat.cokernelCocone f)) = 0",
@@ -141,7 +141,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapAbelianGroupKernelCones.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBGroupRangeRestriction),\n  Sigma.casesOn x fun G snd =>\n    Sigma.casesOn snd fun H f =>\n      CategoryTheory.CategoryStruct.comp (AddCommGrpCat.factorThruImage f) (AddCommGrpCat.image.ι f) = f",

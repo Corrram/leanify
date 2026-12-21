@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapRestrictedSlicePullbackComposites.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFReSlPuCoQInputOf C),\n  CategoryTheory.CategoryStruct.comp\n      ((CategoryTheory.MorphismProperty.Over.pullbackComp S.f S.g (CategoryTheory.CategoryStruct.comp S.f S.g)\n                ⋯).hom.app\n          S.A).left\n      (CategoryTheory.CategoryStruct.comp\n        (CategoryTheory.Limits.pullback.fst (CategoryTheory.Limits.pullback.snd S.A.hom S.g) S.f)\n        (CategoryTheory.Limits.pullback.fst S.A.hom S.g)) =\n    CategoryTheory.Limits.pullback.fst S.A.hom (CategoryTheory.CategoryStruct.comp S.f S.g)",

@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapAbelianGroupKernelOver.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBAbelianKernelOver),\n  Sigma.casesOn x fun G snd =>\n    Sigma.casesOn snd fun H f =>\n      have e := AddCommGrpCat.kernelIsoKerOver f;\n      CategoryTheory.CategoryStruct.comp e.hom e.inv =\n        CategoryTheory.CategoryStruct.id (CategoryTheory.Over.mk (CategoryTheory.Limits.kernel.ι f))",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapAbelianGroupKernelOver.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBFiniteAbGroupCarrier),\n  have G := x;\n  AddCommGrpCat.isFinite G ↔ Finite ↑G",

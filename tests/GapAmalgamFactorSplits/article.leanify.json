@@ -214,7 +214,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapAmalgamFactorSplits.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (G : Type) [inst : Group G] (D : AmalgamData G) (w : MarkedAmalgamWord G),\n  w.fst = D →\n    ⟨⟨w.fst, ⟨w.snd.1, (Monoid.PushoutI.NormalWord.equivPair w.snd.1) w.snd.2⟩⟩.fst,\n        (⟨w.fst, ⟨w.snd.1, (Monoid.PushoutI.NormalWord.equivPair w.snd.1) w.snd.2⟩⟩.snd.fst,\n          Monoid.PushoutI.NormalWord.rcons\n            ⟨w.fst, ⟨w.snd.1, (Monoid.PushoutI.NormalWord.equivPair w.snd.1) w.snd.2⟩⟩.snd.fst\n            ⟨w.fst, ⟨w.snd.1, (Monoid.PushoutI.NormalWord.equivPair w.snd.1) w.snd.2⟩⟩.snd.snd)⟩ =\n      w",
@@ -237,7 +237,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapAmalgamFactorSplits.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (G : Type) [inst : Group G] (D : AmalgamData G) (p : AmalgamPrepending G),\n  p.fst = D →\n    ∀ (w : AmalgamWord G),\n      w.fst = D →\n        w = ⟨p.fst, Monoid.PushoutI.NormalWord.cons (↑p.snd.snd).1 (↑p.snd.snd).2 ⋯ ⋯⟩ →\n          ⟨w.fst, w.snd.prod⟩ = ⟨p.fst, (Monoid.PushoutI.of p.snd.fst) (↑p.snd.snd).1 * (↑p.snd.snd).2.prod⟩",
@@ -259,7 +259,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapAmalgamFactorSplits.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (G : Type) [inst : Group G] (D : AmalgamData G),\n  ⟨D, Monoid.PushoutI.NormalWord.empty.toWord⟩ = ⟨D, Monoid.CoprodI.Word.empty⟩",
@@ -281,7 +281,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapAmalgamFactorSplits.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (G : Type) [inst : Group G] (D : AmalgamData G),\n  Monoid.PushoutI.Reduced ⟨D, Monoid.CoprodI.Word.empty⟩.fst.maps ⟨D, Monoid.CoprodI.Word.empty⟩.snd",

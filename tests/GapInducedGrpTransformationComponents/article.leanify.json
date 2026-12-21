@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapInducedGrpTransformationComponents.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFGrTrCaQInputOf C),\n  ((CategoryTheory.Functor.mapGrpNatTrans S.a).app S.X).hom.hom = S.a.app S.X.X",

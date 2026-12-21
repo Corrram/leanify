@@ -97,7 +97,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapOpenSubschemeFamilies.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBNestedOpenChart),\n  Sigma.casesOn x fun X snd =>\n    Sigma.casesOn snd fun U snd =>\n      Sigma.casesOn snd fun V h =>\n        have e := AlgebraicGeometry.Scheme.Opens.isoOfLE ⋯;\n        CategoryTheory.CategoryStruct.comp e.hom e.inv =\n          CategoryTheory.CategoryStruct.id ↑((TopologicalSpace.Opens.map V.ι.base).obj U)",
@@ -119,7 +119,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapOpenSubschemeFamilies.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBOpenSubsetRecovery),\n  Sigma.casesOn x fun X snd =>\n    Sigma.casesOn snd fun U V => (AlgebraicGeometry.opensRestrict U).symm ((AlgebraicGeometry.opensRestrict U) V) = V",
@@ -141,7 +141,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapOpenSubschemeFamilies.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBOpenUnionCover),\n  Sigma.casesOn x fun X snd =>\n    Sigma.casesOn snd fun I snd =>\n      Sigma.casesOn snd fun U x =>\n        let V := AlgebraicGeometry.Scheme.Opens.iSupOpenCover U;\n        x ∈ Set.range ⇑(V.f (AlgebraicGeometry.Scheme.Cover.idx V x))",

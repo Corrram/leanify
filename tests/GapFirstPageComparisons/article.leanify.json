@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapFirstPageComparisons.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBFirstPageHomologyIso),\n  Sigma.casesOn x fun C snd =>\n    Sigma.casesOn snd fun c snd =>\n      Sigma.casesOn snd fun a snd =>\n        Sigma.casesOn snd fun d snd =>\n          Sigma.casesOn snd fun r snd =>\n            Prod.casesOn snd fun E i =>\n              have e := (CategoryTheory.SpectralSequence.pageHomologyNatIso C d r r (r + 1) i ⋯ ⋯).app E;\n              CategoryTheory.CategoryStruct.comp e.hom e.inv =\n                CategoryTheory.CategoryStruct.id\n                  (((CategoryTheory.SpectralSequence.pageFunctor C d r r ⋯).comp\n                        (HomologicalComplex.homologyFunctor C (d r) i)).obj\n                    E)",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapFirstPageComparisons.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBFirstPageIndexIso),\n  Sigma.casesOn x fun C snd =>\n    Sigma.casesOn snd fun c snd =>\n      Sigma.casesOn snd fun a snd =>\n        Sigma.casesOn snd fun d snd =>\n          Sigma.casesOn snd fun r snd =>\n            Prod.casesOn snd fun E snd =>\n              Prod.casesOn snd fun i snd =>\n                Subtype.casesOn snd fun s h =>\n                  have e := E.pageXIsoOfEq i r s h ⋯;\n                  CategoryTheory.CategoryStruct.comp e.hom e.inv = CategoryTheory.CategoryStruct.id ((E.page r ⋯).X i)",

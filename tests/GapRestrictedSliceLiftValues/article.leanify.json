@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapRestrictedSliceLiftValues.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFReSlLiVaQInputOf C),\n  (CategoryTheory.MorphismProperty.Over.forget S.P S.Q S.X).map (CategoryTheory.MorphismProperty.Over.Hom.mk S.f ⋯) =\n    S.f",

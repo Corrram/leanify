@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapComposableArrowSubstrings.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFCpArSuQInputOf C),\n  ((CategoryTheory.ComposableArrows.natAddLEFunctor ⋯).obj S.R).obj' S.i ⋯ = S.R.obj' (S.k + S.i) ⋯",

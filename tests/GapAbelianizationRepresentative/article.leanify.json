@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapAbelianizationRepresentative.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (G : Type) [inst : CommGroup G] (x : G), Abelianization.equivOfComm.symm (Abelianization.of x) = x",

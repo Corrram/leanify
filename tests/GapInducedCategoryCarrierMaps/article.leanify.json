@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapInducedCategoryCarrierMaps.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFInCaCaMaQInputOf C),\n  (CategoryTheory.InducedCategory.isoMk S.i).hom.hom = S.i.hom",

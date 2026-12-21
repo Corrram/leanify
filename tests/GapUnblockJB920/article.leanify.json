@@ -122,7 +122,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB920.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (z : JBPathsProductOf),\n  (let x := z.t;\n    z.w ((Path.Homotopic.piHomotopy z.p z.q z.H) z.u z.i)) =\n    have x := z.t;\n    z.w ((z.H z.i) z.u)",
@@ -144,7 +144,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB920.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (z : JBPathsProductOf),\n  let x := z.t;\n  (Path.Homotopic.pi fun i => Path.Homotopic.Quotient.mk (z.p i)) = Path.Homotopic.Quotient.mk (Path.pi z.p)",
@@ -166,7 +166,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB920.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (z : JBPathsProductOf),\n  let x := z.t;\n  Path.Homotopic.proj z.i (Path.Homotopic.pi fun i => Path.Homotopic.Quotient.mk (z.p i)) =\n    Path.Homotopic.Quotient.mk (z.p z.i)",
@@ -188,7 +188,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB920.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (z : JBPathsProductOf),\n  let x := z.t;\n  (Path.Homotopic.pi fun i => Path.Homotopic.proj i (Path.Homotopic.pi fun i => Path.Homotopic.Quotient.mk (z.p i))) =\n    Path.Homotopic.pi fun i => Path.Homotopic.Quotient.mk (z.p i)",

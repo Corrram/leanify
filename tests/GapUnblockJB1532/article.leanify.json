@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1532.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (E : Type) [inst : TopologicalSpace E] (z : JBChartPairDataOf E),\n  (have x := z.tb;\n    have x := z.tf;\n    Bundle.Trivialization.Simps.symm_apply z.p z.e ↑z.y) =\n    have x := z.tb;\n    have x := z.tf;\n    z.e.toPretrivialization.setSymm z.y",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1532.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (E : Type) [inst : TopologicalSpace E] (z : JBChartPairDataOf E),\n  have x := z.tb;\n  have x := z.tf;\n  z.p (Bundle.Trivialization.Simps.symm_apply z.p z.e ↑z.y) = (↑z.y).1",

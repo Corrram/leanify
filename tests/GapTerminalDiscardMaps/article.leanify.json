@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapTerminalDiscardMaps.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] [inst_1 : CategoryTheory.SemiCartesianMonoidalCategory C] (X : C),\n  CategoryTheory.SemiCartesianMonoidalCategory.isTerminalTensorUnit.from X =\n    CategoryTheory.SemiCartesianMonoidalCategory.toUnit X",

@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapPathFunctorEdgeValues.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallQuiver C] (S : JFPaFnEdQInputOf C),\n  (CategoryTheory.Paths.lift S.F).map S.f.toPath = S.F.map S.f",

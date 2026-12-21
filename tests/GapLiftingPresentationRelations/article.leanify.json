@@ -97,7 +97,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapLiftingPresentationRelations.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (R : Type) [inst : CommRing R] (A : Type) [inst_1 : CommRing A] [inst_2 : Algebra R A] (D : MarkedUpperRelation R A),\n  (have p := D.snd.1.snd.snd;\n    have q := D.snd.2.fst.snd.snd;\n    have r := D.snd.2.snd;\n    ⟨⟨D.snd.2.fst.fst ⊕ D.snd.1.fst, (q.comp p).toGenerators⟩, (q.comp p).relation (Sum.inl r)⟩) =\n    have p := D.snd.1.snd.snd;\n    have q := D.snd.2.fst.snd.snd;\n    have r := D.snd.2.snd;\n    ⟨⟨D.snd.2.fst.fst ⊕ D.snd.1.fst, (q.comp p).toGenerators⟩, q.compRelationAux p r⟩",
@@ -119,7 +119,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapLiftingPresentationRelations.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (R : Type) [inst : CommRing R] (A : Type) [inst_1 : CommRing A] [inst_2 : Algebra R A] (D : MarkedUpperRelation R A),\n  (have p := D.snd.1.snd.snd;\n    let q := D.snd.2.fst.snd.snd;\n    let r := D.snd.2.snd;\n    ⟨⟨D.snd.2.fst.fst ⊕ D.snd.1.fst, (q.comp p).toGenerators⟩, ↑(q.kerCompPreimage p.toGenerators ⟨q.relation r, ⋯⟩)⟩) =\n    have p := D.snd.1.snd.snd;\n    have q := D.snd.2.fst.snd.snd;\n    have r := D.snd.2.snd;\n    ⟨⟨D.snd.2.fst.fst ⊕ D.snd.1.fst, (q.comp p).toGenerators⟩, q.compRelationAux p r⟩",

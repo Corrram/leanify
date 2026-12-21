@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapAbelianOppositeImageFactors.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFAbOppImgFaQInputOf C),\n  CategoryTheory.CategoryStruct.comp (CategoryTheory.Limits.image.ι S.f.unop).op (CategoryTheory.imageUnopOp S.f).hom =\n    CategoryTheory.Limits.factorThruImage S.f",

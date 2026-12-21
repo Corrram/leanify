@@ -227,7 +227,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapExtensionMorphismKernels.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (R : Type) [inst : CommRing R] (A : Type) [inst_1 : CommRing A] [inst_2 : Algebra R A] (P Q : ExtensionData R A)\n  (f : ExtensionMorphData R A),\n  f.fst = P ∧ f.snd.fst = Q →\n    ∀ (x : SourceKernelArgument R A),\n      x.fst = f → ⟨x.fst.snd.fst, ↑((x.fst.snd.snd.mapKer ⋯) x.snd)⟩ = ⟨x.fst.snd.fst, x.fst.snd.snd.toAlgHom ↑x.snd⟩",
@@ -249,7 +249,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapExtensionMorphismKernels.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (R : Type) [inst : CommRing R] (A : Type) [inst_1 : CommRing A] [inst_2 : Algebra R A] (P Q : ExtensionData R A)\n  (f : ExtensionMorphData R A),\n  f.fst = P ∧ f.snd.fst = Q → ⟨f.fst, ⟨f.snd.fst, f.snd.snd.comp (Algebra.Extension.Hom.id f.fst)⟩⟩ = f",
@@ -271,7 +271,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapExtensionMorphismKernels.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (R : Type) [inst : CommRing R] (A : Type) [inst_1 : CommRing A] [inst_2 : Algebra R A] (P Q : ExtensionData R A)\n  (f : ExtensionMorphData R A),\n  f.fst = P ∧ f.snd.fst = Q → ⟨f.fst, ⟨f.snd.fst, Algebra.Extension.Hom.ofAlgHom f.snd.snd.toAlgHom ⋯⟩⟩ = f",

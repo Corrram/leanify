@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapChosenSylowIsomorphisms.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (G : Type) [inst : Group G] [inst_1 : Finite G] (x : MarkedSylowTransport G),\n  ⟨⟨x.fst, ⟨x.snd.fst, (x.snd.fst.1.equiv x.snd.fst.2) x.snd.snd⟩⟩.fst,\n      ⟨⟨x.fst, ⟨x.snd.fst, (x.snd.fst.1.equiv x.snd.fst.2) x.snd.snd⟩⟩.snd.fst,\n        (⟨x.fst, ⟨x.snd.fst, (x.snd.fst.1.equiv x.snd.fst.2) x.snd.snd⟩⟩.snd.fst.1.equiv\n              ⟨x.fst, ⟨x.snd.fst, (x.snd.fst.1.equiv x.snd.fst.2) x.snd.snd⟩⟩.snd.fst.2).symm\n          ⟨x.fst, ⟨x.snd.fst, (x.snd.fst.1.equiv x.snd.fst.2) x.snd.snd⟩⟩.snd.snd⟩⟩ =\n    x",

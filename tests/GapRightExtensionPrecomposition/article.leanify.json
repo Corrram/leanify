@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapRightExtensionPrecomposition.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFRtKnPcQInputOf C),\n  (CategoryTheory.CostructuredArrow.hom ((CategoryTheory.Functor.RightExtension.precomp S.L S.F S.G).obj S.E)).app S.X =\n    (CategoryTheory.CostructuredArrow.hom S.E).app (S.G.obj S.X)",

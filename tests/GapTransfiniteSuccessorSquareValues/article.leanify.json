@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapTransfiniteSuccessorSquareValues.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFTrSuSqVlQInputOf C),\n  have d := CategoryTheory.HasLiftingProperty.transfiniteComposition.wellOrderInductionData S.c S.f S.g ⋯;\n  (CategoryTheory.ConcreteCategory.hom\n        ((CategoryTheory.HasLiftingProperty.transfiniteComposition.sqFunctor S.c S.p S.f S.g).map\n          (CategoryTheory.homOfLE ⋯).op))\n      (d.succ S.j ⋯ S.x) =\n    S.x",

@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1524.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (E : Type) [inst : CommRing E] (z : JBLocalizationContinuityOf E),\n  (Localization.monoidOf z.M).toFun ⁻¹' z.U = {x | (Localization.monoidOf z.M).toFun x ∈ z.U}",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1524.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (E : Type) [inst : CommRing E] (z : JBLocalizationContinuityOf E),\n  have x := z.t;\n  Localization.ringTopology = RingTopology.coinduced (Localization.monoidOf z.M).toFun",

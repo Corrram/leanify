@@ -175,7 +175,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapTrivialMonoidSeries.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (M : Type) [inst : Monoid M] (R : Type) [inst_1 : CommRing R] (D : MulTrivialSeries M R),\n  (MonoidAlgebra.uniqueLinearEquiv R M) ↑D = (MonoidAlgebra.uniqueRingEquiv M) ↑D",
@@ -197,7 +197,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapTrivialMonoidSeries.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (M : Type) [inst : Monoid M] (R : Type) [inst_1 : CommRing R] (D : MulTrivialSeries M R),\n  (MonoidAlgebra.uniqueAlgEquiv R M) ↑D = (MonoidAlgebra.uniqueRingEquiv M) ↑D",
@@ -219,7 +219,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapTrivialMonoidSeries.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (M : Type) [inst : AddMonoid M] (R : Type) [inst_1 : CommRing R] (D : AddTrivialSeries M R),\n  (AddMonoidAlgebra.uniqueLinearEquiv R M) ↑D = (AddMonoidAlgebra.uniqueRingEquiv M) ↑D",
@@ -241,7 +241,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapTrivialMonoidSeries.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (M : Type) [inst : AddMonoid M] (R : Type) [inst_1 : CommRing R] (D : AddTrivialSeries M R),\n  (AddMonoidAlgebra.uniqueAlgEquiv R M) ↑D = (AddMonoidAlgebra.uniqueRingEquiv M) ↑D",

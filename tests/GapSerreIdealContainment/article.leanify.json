@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapSerreIdealContainment.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBSerreIdealGenerator),\n  Sigma.casesOn x fun R snd =>\n    Sigma.casesOn snd fun r snd =>\n      Sigma.casesOn snd fun B snd =>\n        Sigma.casesOn snd fun d snd => Sigma.casesOn snd fun A x => ↑x ∈ CartanMatrix.Relations.toIdeal R A",

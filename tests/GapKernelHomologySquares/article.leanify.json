@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapKernelHomologySquares.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBLimitKernelForkHomologyMap0),\n  Sigma.casesOn x fun C snd =>\n    Sigma.casesOn snd fun c snd =>\n      Sigma.casesOn snd fun a snd =>\n        Sigma.casesOn snd fun S snd =>\n          PLift.casesOn snd fun h =>\n            have a_1 :=\n              CategoryTheory.ShortComplex.HomologyMapData.ofIsLimitKernelFork (CategoryTheory.CategoryStruct.id S) h\n                (CategoryTheory.Limits.Fork.ofι (CategoryTheory.Limits.kernel.ι S.g) ⋯)\n                (CategoryTheory.Limits.kernelIsKernel S.g) h\n                (CategoryTheory.Limits.Fork.ofι (CategoryTheory.Limits.kernel.ι S.g) ⋯)\n                (CategoryTheory.Limits.kernelIsKernel S.g)\n                (CategoryTheory.CategoryStruct.id\n                  (CategoryTheory.Limits.Fork.ofι (CategoryTheory.Limits.kernel.ι S.g) ⋯).pt)\n                ⋯;\n            CategoryTheory.CategoryStruct.comp a_1.left.φH\n                (CategoryTheory.ShortComplex.HomologyData.ofIsLimitKernelFork S h\n                      (CategoryTheory.Limits.Fork.ofι (CategoryTheory.Limits.kernel.ι S.g) ⋯)\n                      (CategoryTheory.Limits.kernelIsKernel S.g)).iso.hom =\n              CategoryTheory.CategoryStruct.comp\n                (CategoryTheory.ShortComplex.HomologyData.ofIsLimitKernelFork S h\n                      (CategoryTheory.Limits.Fork.ofι (CategoryTheory.Limits.kernel.ι S.g) ⋯)\n                      (CategoryTheory.Limits.kernelIsKernel S.g)).iso.hom\n                a_1.right.φH",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapKernelHomologySquares.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBLimitKernelForkHomologyMap1),\n  Sigma.casesOn x fun C snd =>\n    Sigma.casesOn snd fun c snd =>\n      Sigma.casesOn snd fun a snd =>\n        Sigma.casesOn snd fun S snd =>\n          Prod.casesOn snd fun fst snd =>\n            PLift.casesOn fst fun h =>\n              PLift.casesOn snd fun g =>\n                have a_1 :=\n                  CategoryTheory.ShortComplex.HomologyMapData.compatibilityOfZerosOfIsLimitKernelFork h g\n                    (CategoryTheory.Limits.Fork.ofι (CategoryTheory.Limits.kernel.ι S.g) ⋯)\n                    (CategoryTheory.Limits.kernelIsKernel S.g);\n                CategoryTheory.CategoryStruct.comp a_1.left.φH\n                    (CategoryTheory.ShortComplex.HomologyData.ofZeros S h g).iso.hom =\n                  CategoryTheory.CategoryStruct.comp\n                    (CategoryTheory.ShortComplex.HomologyData.ofIsLimitKernelFork S h\n                          (CategoryTheory.Limits.Fork.ofι (CategoryTheory.Limits.kernel.ι S.g) ⋯)\n                          (CategoryTheory.Limits.kernelIsKernel S.g)).iso.hom\n                    a_1.right.φH",

@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapDedekindQuotientComparisons.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBFractionalQuotient),\n  Sigma.casesOn x fun R snd =>\n    Sigma.casesOn snd fun r snd =>\n      Sigma.casesOn snd fun fst snd =>\n        PLift.casesOn fst fun d =>\n          Sigma.casesOn snd fun K snd =>\n            Sigma.casesOn snd fun k snd =>\n              Sigma.casesOn snd fun a snd =>\n                Sigma.casesOn snd fun fst snd =>\n                  PLift.casesOn fst fun b =>\n                    Sigma.casesOn snd fun I snd =>\n                      Sigma.casesOn snd fun J snd =>\n                        Sigma.casesOn snd fun L snd =>\n                          Sigma.casesOn snd fun M snd =>\n                            Prod.casesOn snd fun h snd =>\n                              Prod.casesOn snd fun u snd =>\n                                Prod.casesOn snd fun v snd =>\n                                  Prod.casesOn snd fun c snd =>\n                                    Prod.casesOn snd fun e x =>\n                                      have f := I.quotientEquiv J L M ⋯ ⋯ ⋯ ⋯ ⋯;\n                                      f.symm (f x) = x",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapDedekindQuotientComparisons.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBPrimePowerSplitting),\n  Sigma.casesOn x fun R snd =>\n    Sigma.casesOn snd fun r snd =>\n      Sigma.casesOn snd fun fst snd =>\n        PLift.casesOn fst fun d =>\n          Sigma.casesOn snd fun n snd =>\n            Sigma.casesOn snd fun P snd =>\n              Sigma.casesOn snd fun e snd =>\n                Prod.casesOn snd fun h x =>\n                  have f :=\n                    IsDedekindDomain.HeightOneSpectrum.quotientEquivPiOfProdEq (∏ i, (P i).asIdeal ^ e i) P e ⋯ ⋯;\n                  f.symm (f x) = x",

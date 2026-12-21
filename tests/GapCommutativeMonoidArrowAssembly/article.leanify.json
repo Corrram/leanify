@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapCommutativeMonoidArrowAssembly.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFComMoArAsQInputOf C), (CategoryTheory.CommMon.homMk S.f).hom = S.f",

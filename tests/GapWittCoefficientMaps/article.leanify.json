@@ -96,7 +96,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapWittCoefficientMaps.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBWittTail), Prod.casesOn x fun f n => WittVector.init n f + WittVector.tail n f = f",
@@ -118,7 +118,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapWittCoefficientMaps.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBWittShift), Prod.casesOn x fun f snd => Prod.casesOn snd fun n k => (f.shift n).coeff k = f.coeff (n + k)",
@@ -140,7 +140,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapWittCoefficientMaps.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBWittTeich),\n  have f := x;\n  WittVector.constantCoeff (WittVector.teichmullerFun 2 f) = f",

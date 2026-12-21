@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapFreeBicategoryGeneratorValues.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallQuiver C] (S : JFFrBiGeVaQInputOf C),\n  CategoryTheory.FreeBicategory.of.map S.f = CategoryTheory.FreeBicategory.Hom.of S.f",

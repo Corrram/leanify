@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapSumSwapFunctorComparisons.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFSumSwFnCpQInputOf C),\n  have t := CategoryTheory.Sum.Swap.equivalenceFunctorEquivFunctorIso.hom.app S.F;\n  t.1.app S.Y =\n      CategoryTheory.CategoryStruct.id\n        ((((CategoryTheory.Sum.Swap.equivalence C S.D).congrLeft.trans\n                      (CategoryTheory.Sum.functorEquiv S.D C S.E)).functor.obj\n                S.F).1.obj\n          S.Y) ∧\n    t.2.app S.X =\n      CategoryTheory.CategoryStruct.id\n        ((((CategoryTheory.Sum.Swap.equivalence C S.D).congrLeft.trans\n                      (CategoryTheory.Sum.functorEquiv S.D C S.E)).functor.obj\n                S.F).2.obj\n          S.X)",

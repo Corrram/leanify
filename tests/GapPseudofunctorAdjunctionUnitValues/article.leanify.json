@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapPseudofunctorAdjunctionUnitValues.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallBicategory C] (S : JFPsAdjUnVQInputOf C),\n  (S.F.mapAdjunction S.a).unit =\n    CategoryTheory.CategoryStruct.comp (S.F.mapId S.X).inv\n      (CategoryTheory.CategoryStruct.comp (S.F.map₂ S.a.unit) (S.F.mapComp S.f S.g).hom)",

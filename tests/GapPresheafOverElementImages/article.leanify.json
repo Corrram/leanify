@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapPresheafOverElementImages.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFPrOvElImQInputOf C),\n  (S.x.map₁ S.f ⋯).val = (CategoryTheory.ConcreteCategory.hom (S.f.app (Opposite.op S.X))) S.x.val",

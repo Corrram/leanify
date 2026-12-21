@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapRepresentingElementRestrictions.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFReElReQInputOf C),\n  (CategoryTheory.ConcreteCategory.hom (S.F.reprW.hom.app (Opposite.op S.X))) S.f =\n    (CategoryTheory.ConcreteCategory.hom (S.F.map S.f.op)) S.F.reprx",

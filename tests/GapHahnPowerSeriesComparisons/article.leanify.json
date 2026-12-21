@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapHahnPowerSeriesComparisons.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBHahnNaturalPower),\n  have f := x;\n  HahnSeries.toPowerSeries f = (HahnSeries.toPowerSeriesAlg ℚ) f",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapHahnPowerSeriesComparisons.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBHahnManyPower),\n  have f := x;\n  HahnSeries.toMvPowerSeries (HahnSeries.toMvPowerSeries.symm f) = f",

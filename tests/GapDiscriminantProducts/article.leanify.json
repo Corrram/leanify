@@ -97,7 +97,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapDiscriminantProducts.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBEisensteinDiscriminant),\n  have z := x;\n  ModularForm.discriminant z = (ModularForm.E₄ z ^ 3 - ModularForm.E₆ z ^ 2) / 1728",
@@ -119,7 +119,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapDiscriminantProducts.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBDiscriminantProduct),\n  Sigma.casesOn x fun k snd =>\n    Prod.casesOn snd fun f z => (CuspForm.ofMulDiscriminant f) z = CuspForm.discriminant z * f z",
@@ -141,7 +141,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapDiscriminantProducts.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBCuspProduct),\n  Sigma.casesOn x fun k snd =>\n    Sigma.casesOn snd fun l snd =>\n      Prod.casesOn snd fun f snd => Prod.casesOn snd fun g z => (f.mulModularForm g) z = f z * g z",

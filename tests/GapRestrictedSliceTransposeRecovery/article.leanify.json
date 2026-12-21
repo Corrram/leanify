@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapRestrictedSliceTransposeRecovery.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFReSlTsRQInputOf C),\n  have e := (CategoryTheory.MorphismProperty.Over.mapPullbackAdj S.P S.Q S.f ⋯ ⋯).homEquiv S.A S.B;\n  e.symm (e S.g) = S.g",

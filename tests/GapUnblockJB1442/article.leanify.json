@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1442.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (E : Type) [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E] (z : JBOperatorTransportDataOf E),\n  (z.e.conjContinuousAlgEquiv z.f) z.x =\n    z.e (z.f (ContinuousAddEquiv.Simps.symm_apply E E z.e.toContinuousAddEquiv z.x))",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1442.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (E : Type) [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E] (z : JBOperatorTransportDataOf E),\n  z.e.toContinuousAddEquiv.symm (z.e.toContinuousAddEquiv z.x) = z.x",

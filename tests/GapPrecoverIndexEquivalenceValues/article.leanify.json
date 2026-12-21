@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapPrecoverIndexEquivalenceValues.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFPrCoInEqVQInputOf C),\n  (CategoryTheory.PreZeroHypercover.equivOfIso S.e) S.i = S.e.hom.s₀ S.i",

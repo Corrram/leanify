@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapComponentwiseFormalPullbacks.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFCpFmPbQInputOf C),\n  have c := CategoryTheory.Limits.FormalCoproduct.pullbackCone S.f S.g S.pb;\n  CategoryTheory.CategoryStruct.comp c.fst S.f = CategoryTheory.CategoryStruct.comp c.snd S.g",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapComponentwiseFormalPullbacks.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFCpFmPbQInputOf C),\n  Nonempty (CategoryTheory.Limits.IsLimit (CategoryTheory.Limits.FormalCoproduct.pullbackCone S.f S.g S.pb))",

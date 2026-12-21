@@ -97,7 +97,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapConductorReductions.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBConductorRecovery),\n  Sigma.casesOn x fun n snd =>\n    Sigma.casesOn snd fun d snd => Subtype.casesOn snd fun c h => c = (DirichletCharacter.changeLevel ⋯) h.χ₀",
@@ -119,7 +119,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapConductorReductions.Proofs",
    "meaningful": "True",
    "lean": "∀ (x : JBConductorLevel), Sigma.casesOn x fun n c => c.conductor ∈ c.conductorSet",
    "justification": "GapConductorReductions.Proofs.proof1",
@@ -140,7 +140,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapConductorReductions.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBConductorProduct),\n  Sigma.casesOn x fun n snd =>\n    Sigma.casesOn snd fun m snd =>\n      Prod.casesOn snd fun c d => (c.primitive_mul d).IsPrimitive ∧ (c.mul d).conductor ∣ n.lcm m",

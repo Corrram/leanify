@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapMixedNormProducts.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBLogMixedProduct),\n  Sigma.casesOn x fun R snd =>\n    Sigma.casesOn snd fun r snd =>\n      Sigma.casesOn snd fun fst snd =>\n        PLift.casesOn (motive := fun x =>\n          { x_1 // NumberField.mixedEmbedding.norm x_1 ≠ 0 } × { y // NumberField.mixedEmbedding.norm y ≠ 0 } → Prop)\n          fst\n          (fun a snd =>\n            Prod.casesOn snd fun fst snd =>\n              Subtype.casesOn fst fun x hx =>\n                Subtype.casesOn snd fun y hy =>\n                  NumberField.mixedEmbedding.logMap (x * y) =\n                    NumberField.mixedEmbedding.logMap x + NumberField.mixedEmbedding.logMap y)\n          snd",

@@ -97,7 +97,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1019.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (z : JBAlgebraFamilyOf),\n  (LinearAlgebra.FreeProduct.lof (↑z.R) (fun j => ↑(z.A j)) z.i) z.a =\n    (LinearAlgebra.FreeProduct.ι' ↑z.R fun j => ↑(z.A j))\n      ((DirectSum.lof (↑z.R) (Fin (z.n + 1)) (fun j => ↑(z.A j)) z.i) z.a)",
@@ -119,7 +119,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1019.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (z : JBAlgebraFamilyOf), (LinearAlgebra.FreeProduct.lof (↑z.R) (fun j => ↑(z.A j)) z.i) 1 = 1",
@@ -141,7 +141,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1019.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (z : JBAlgebraFamilyOf), (LinearAlgebra.FreeProduct.powerAlgebraEquivFreeTensorAlgebra ↑z.R fun j => ↑(z.A j)) 1 = 1",

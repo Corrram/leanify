@@ -136,7 +136,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapMulOrderedTags.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (X : Type) [inst : CommMonoid X] [inst_1 : PartialOrder X] [IsOrderedMonoid X] (Y : Type) [inst_3 : CommMonoid Y]\n  [inst_4 : PartialOrder Y] [IsOrderedMonoid Y] (f : ChosenOrderMonoidIso X Y),\n  OrderMonoidIso.toAdditiveRight (OrderMonoidIso.toMultiplicative_toAdditive.trans f) = OrderMonoidIso.toAdditive f",
@@ -158,7 +158,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapMulOrderedTags.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (X : Type) [inst : CommMonoid X] [inst_1 : PartialOrder X] [IsOrderedMonoid X] (Y : Type) [inst_3 : CommMonoid Y]\n  [inst_4 : PartialOrder Y] [IsOrderedMonoid Y] (f : ChosenOrderMonoidIso X Y),\n  OrderMonoidIso.toAdditiveLeft (OrderMonoidIso.trans f OrderMonoidIso.toMultiplicative_toAdditive.symm) =\n    OrderMonoidIso.toAdditive f",
@@ -180,7 +180,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapMulOrderedTags.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (X : Type) [inst : CommMonoid X] [inst_1 : PartialOrder X] [IsOrderedMonoid X] (Y : Type) [inst_3 : CommMonoid Y]\n  [inst_4 : PartialOrder Y] [IsOrderedMonoid Y] (f : ChosenOrderMonoidIso X Y),\n  ⇑((OrderMonoidIso.refl X).trans f) = ⇑(OrderMonoidIso.toOrderIso f)",

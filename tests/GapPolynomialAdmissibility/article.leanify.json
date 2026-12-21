@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapPolynomialAdmissibility.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBPolynomialAdmissibility),\n  Sigma.casesOn x fun F snd =>\n    Sigma.casesOn snd fun f snd =>\n      Prod.casesOn snd fun c ε =>\n        Polynomial.cardPowDegreeIsAdmissible.card ↑ε = Fintype.card F ^ ⌈-Real.log ↑ε / Real.log ↑(Fintype.card F)⌉₊",

@@ -97,7 +97,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapNamingTermVariables.Proofs",
    "meaningful": "True",
    "lean": "∀ (x : JBNamedTerm), Sigma.casesOn x fun L t => t.varsToConstants.constantsToVars = t",
    "justification": "GapNamingTermVariables.Proofs.proof0",
@@ -118,7 +118,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapNamingTermVariables.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBLeftNamedTerm),\n  Sigma.casesOn x fun L t =>\n    FirstOrder.Language.Term.constantsVarsEquivLeft (FirstOrder.Language.Term.constantsVarsEquivLeft.symm t) = t",
@@ -140,7 +140,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapNamingTermVariables.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBNamedBoundedFormula),\n  Sigma.casesOn x fun L snd =>\n    Sigma.casesOn snd fun n φ =>\n      FirstOrder.Language.BoundedFormula.constantsVarsEquiv\n          (FirstOrder.Language.BoundedFormula.constantsVarsEquiv.symm φ) =\n        φ",

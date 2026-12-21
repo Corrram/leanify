@@ -97,7 +97,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapSubobjectVertexComparisons.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (A : JFSbVxCpQInitialInputOf C),\n  have e := CategoryTheory.Subobject.botCoeIsoInitial;\n  CategoryTheory.CategoryStruct.comp e.hom e.inv =\n    CategoryTheory.CategoryStruct.id (CategoryTheory.Subobject.underlying.obj ⊥)",
@@ -119,7 +119,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapSubobjectVertexComparisons.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (A : JFSbVxCpQZeroInputOf C),\n  have e := CategoryTheory.Subobject.botCoeIsoZero;\n  CategoryTheory.CategoryStruct.comp e.hom e.inv =\n    CategoryTheory.CategoryStruct.id (CategoryTheory.Subobject.underlying.obj ⊥)",
@@ -141,7 +141,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapSubobjectVertexComparisons.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (A : JFSbVxCpQImageInputOf C),\n  have e := CategoryTheory.Subobject.existsIsoImage A.f A.S;\n  CategoryTheory.CategoryStruct.comp e.hom e.inv =\n    CategoryTheory.CategoryStruct.id\n      (CategoryTheory.Subobject.underlying.obj ((CategoryTheory.Subobject.exists A.f).obj A.S))",

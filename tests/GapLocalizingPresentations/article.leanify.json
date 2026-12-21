@@ -97,7 +97,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapLocalizingPresentations.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (R : Type) [inst : CommRing R] (r : R),\n  ⟨⟨r, Algebra.Presentation.localizationAway (Localization.Away r) r⟩.fst,\n      ⟨r, Algebra.Presentation.localizationAway (Localization.Away r) r⟩.snd.toGenerators⟩ =\n    ⟨r, Algebra.Generators.localizationAway (Localization.Away r) r⟩",
@@ -119,7 +119,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapLocalizingPresentations.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (R : Type) [inst : CommRing R] (r : R),\n  ⟨⟨r, Algebra.SubmersivePresentation.localizationAway (Localization.Away r) r⟩.fst,\n      ⟨r, Algebra.SubmersivePresentation.localizationAway (Localization.Away r) r⟩.snd.toPresentation⟩ =\n    ⟨r, Algebra.Presentation.localizationAway (Localization.Away r) r⟩",
@@ -141,7 +141,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapLocalizingPresentations.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (R : Type) [inst : CommRing R] (r : R),\n  IsUnit\n    ⟨⟨r, Algebra.SubmersivePresentation.localizationAway (Localization.Away r) r⟩.fst,\n        ⟨r, Algebra.SubmersivePresentation.localizationAway (Localization.Away r) r⟩.snd.jacobian⟩.snd",

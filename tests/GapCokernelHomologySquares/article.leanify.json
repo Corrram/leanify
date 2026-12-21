@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapCokernelHomologySquares.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBColimitCokernelCoforkHomologyMap0),\n  Sigma.casesOn x fun C snd =>\n    Sigma.casesOn snd fun c snd =>\n      Sigma.casesOn snd fun a snd =>\n        Sigma.casesOn snd fun S snd =>\n          PLift.casesOn snd fun h =>\n            have a_1 :=\n              CategoryTheory.ShortComplex.HomologyMapData.ofIsColimitCokernelCofork (CategoryTheory.CategoryStruct.id S)\n                h (CategoryTheory.Limits.Cofork.ofπ (CategoryTheory.Limits.cokernel.π S.f) ⋯)\n                (CategoryTheory.Limits.cokernelIsCokernel S.f) h\n                (CategoryTheory.Limits.Cofork.ofπ (CategoryTheory.Limits.cokernel.π S.f) ⋯)\n                (CategoryTheory.Limits.cokernelIsCokernel S.f)\n                (CategoryTheory.CategoryStruct.id\n                  (CategoryTheory.Limits.Cofork.ofπ (CategoryTheory.Limits.cokernel.π S.f) ⋯).pt)\n                ⋯;\n            CategoryTheory.CategoryStruct.comp a_1.left.φH\n                (CategoryTheory.ShortComplex.HomologyData.ofIsColimitCokernelCofork S h\n                      (CategoryTheory.Limits.Cofork.ofπ (CategoryTheory.Limits.cokernel.π S.f) ⋯)\n                      (CategoryTheory.Limits.cokernelIsCokernel S.f)).iso.hom =\n              CategoryTheory.CategoryStruct.comp\n                (CategoryTheory.ShortComplex.HomologyData.ofIsColimitCokernelCofork S h\n                      (CategoryTheory.Limits.Cofork.ofπ (CategoryTheory.Limits.cokernel.π S.f) ⋯)\n                      (CategoryTheory.Limits.cokernelIsCokernel S.f)).iso.hom\n                a_1.right.φH",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapCokernelHomologySquares.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBColimitCokernelCoforkHomologyMap1),\n  Sigma.casesOn x fun C snd =>\n    Sigma.casesOn snd fun c snd =>\n      Sigma.casesOn snd fun a snd =>\n        Sigma.casesOn snd fun S snd =>\n          Prod.casesOn snd fun fst snd =>\n            PLift.casesOn fst fun h =>\n              PLift.casesOn snd fun g =>\n                have a_1 :=\n                  CategoryTheory.ShortComplex.HomologyMapData.compatibilityOfZerosOfIsColimitCokernelCofork g h\n                    (CategoryTheory.Limits.Cofork.ofπ (CategoryTheory.Limits.cokernel.π S.f) ⋯)\n                    (CategoryTheory.Limits.cokernelIsCokernel S.f);\n                CategoryTheory.CategoryStruct.comp a_1.left.φH\n                    (CategoryTheory.ShortComplex.HomologyData.ofIsColimitCokernelCofork S h\n                          (CategoryTheory.Limits.Cofork.ofπ (CategoryTheory.Limits.cokernel.π S.f) ⋯)\n                          (CategoryTheory.Limits.cokernelIsCokernel S.f)).iso.hom =\n                  CategoryTheory.CategoryStruct.comp (CategoryTheory.ShortComplex.HomologyData.ofZeros S g h).iso.hom\n                    a_1.right.φH",

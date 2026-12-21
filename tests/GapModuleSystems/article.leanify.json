@@ -310,7 +310,7 @@
    "status": "companion",
    "sentence": 3,
    "satisfiable":
-   "∃ R inst y z, z.fst = y ∧ ∃ s, s.fst = y ∧ s = ⟨z.fst, (Module.Relations.toQuotient z.fst) (Finsupp.single z.snd 1)⟩",
+   "∃ R inst y z, z.fst = y ∧ ∃ s, s.fst = y ∧ s = ⟨z.fst, (Module.Relations.toQuotient z.fst) fun₀ | z.snd => 1⟩",
    "role": "statement",
    "rests": [],
    "refuted": false,
@@ -322,7 +322,7 @@
    "module": "GapModuleSystems.Proofs",
    "meaningful": "True",
    "lean":
-   "∀ (R : Type) [inst : Ring R] (D : ModuleRelationsData R) (i : RelationGenerator R),\n  i.fst = D →\n    ∀ (x : RelationPoint R),\n      x.fst = D →\n        x = ⟨i.fst, (Module.Relations.toQuotient i.fst) (Finsupp.single i.snd 1)⟩ →\n          ⟨⟨x.fst, -x.snd⟩.fst, -⟨x.fst, -x.snd⟩.snd⟩ = x",
+   "∀ (R : Type) [inst : Ring R] (D : ModuleRelationsData R) (i : RelationGenerator R),\n  i.fst = D →\n    ∀ (x : RelationPoint R),\n      x.fst = D →\n        x = ⟨i.fst, (Module.Relations.toQuotient i.fst) fun₀ | i.snd => 1⟩ →\n          ⟨⟨x.fst, -x.snd⟩.fst, -⟨x.fst, -x.snd⟩.snd⟩ = x",
    "justification": "GapModuleSystems.Proofs.proof0",
    "index": 0,
    "hypothesesOf": 0,

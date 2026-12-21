@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapJoinsBySaturation.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (M : Type) [inst : Monoid M] (D : MulSaturatedPair M),\n  (have lifted := (Submonoid.giSaturation M).liftSemilatticeSup;\n    ↑(SemilatticeSup.sup D.1 D.2)) =\n    ↑(D.1.toSubmonoid ⊔ D.2.toSubmonoid).saturation",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapJoinsBySaturation.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (M : Type) [inst : AddMonoid M] (D : AddSaturatedPair M),\n  (have lifted := (AddSubmonoid.giSaturation M).liftSemilatticeSup;\n    ↑(SemilatticeSup.sup D.1 D.2)) =\n    ↑(D.1.toAddSubmonoid ⊔ D.2.toAddSubmonoid).saturation",

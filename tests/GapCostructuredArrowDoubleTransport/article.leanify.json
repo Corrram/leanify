@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapCostructuredArrowDoubleTransport.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFCsArIsQInputOf C),\n  ((CategoryTheory.CostructuredArrow.mapNatIso S.t).functor.obj\n        ((CategoryTheory.CostructuredArrow.mapIso S.i).functor.obj S.A)).hom =\n    CategoryTheory.CategoryStruct.comp (S.t.inv.app S.A.left) (CategoryTheory.CategoryStruct.comp S.A.hom S.i.hom)",

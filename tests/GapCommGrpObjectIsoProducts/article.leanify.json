@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapCommGrpObjectIsoProducts.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFCmGrObIsVQInputOf C),\n  have i := CategoryTheory.CommGrp.mkIso' S.e;\n  CategoryTheory.CategoryStruct.comp i.hom i.inv = CategoryTheory.CategoryStruct.id { X := S.X, grp := S.u, comm := ⋯ }",

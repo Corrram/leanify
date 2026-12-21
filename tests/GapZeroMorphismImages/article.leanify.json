@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapZeroMorphismImages.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBZeroImageComparison),\n  Sigma.casesOn x fun C snd =>\n    Sigma.casesOn snd fun c snd =>\n      Sigma.casesOn snd fun z snd =>\n        Prod.casesOn snd fun fst snd =>\n          PLift.casesOn fst fun h =>\n            Prod.casesOn snd fun X Y =>\n              have a := CategoryTheory.Limits.imageFactorisationZero X Y;\n              a.isImage.lift a.F = CategoryTheory.CategoryStruct.id a.F.I",

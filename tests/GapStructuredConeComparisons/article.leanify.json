@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapStructuredConeComparisons.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBDiagramStructuredArrowIso),\n  Sigma.casesOn x fun C snd =>\n    Sigma.casesOn snd fun c snd =>\n      Sigma.casesOn snd fun J snd =>\n        Sigma.casesOn snd fun j snd =>\n          Sigma.casesOn snd fun F a =>\n            have e := a.toStructuredArrowIsoToStructuredArrow;\n            CategoryTheory.CategoryStruct.comp e.hom e.inv = CategoryTheory.CategoryStruct.id a.toStructuredArrow",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapStructuredConeComparisons.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBDiagramCostructuredArrowIso),\n  Sigma.casesOn x fun C snd =>\n    Sigma.casesOn snd fun c snd =>\n      Sigma.casesOn snd fun J snd =>\n        Sigma.casesOn snd fun j snd =>\n          Sigma.casesOn snd fun F a =>\n            have e := a.toCostructuredArrowIsoToCostructuredArrow;\n            CategoryTheory.CategoryStruct.comp e.inv e.hom =\n              CategoryTheory.CategoryStruct.id ((CategoryTheory.Functor.id J).toCostructuredArrow F a.pt a.ι.app ⋯)",

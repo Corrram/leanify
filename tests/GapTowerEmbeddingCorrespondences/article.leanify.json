@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapTowerEmbeddingCorrespondences.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBTowerFieldEmbeddings),\n  Sigma.casesOn x fun K snd =>\n    Sigma.casesOn snd fun k snd =>\n      Sigma.casesOn snd fun L snd =>\n        Sigma.casesOn snd fun l snd =>\n          Sigma.casesOn snd fun b snd =>\n            Sigma.casesOn snd fun E snd =>\n              Sigma.casesOn snd fun m snd =>\n                Sigma.casesOn snd fun c snd =>\n                  Sigma.casesOn snd fun a snd =>\n                    Prod.casesOn snd fun fst snd =>\n                      PLift.casesOn fst fun h =>\n                        Prod.casesOn snd fun fst x =>\n                          PLift.casesOn fst fun j =>\n                            have e := Field.embProdEmbOfIsAlgebraic K L E;\n                            e.symm (e x) = x",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapTowerEmbeddingCorrespondences.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBGeneratorFieldEmbeddings),\n  Sigma.casesOn x fun K snd =>\n    Sigma.casesOn snd fun k snd =>\n      Sigma.casesOn snd fun L snd =>\n        Sigma.casesOn snd fun l snd =>\n          Sigma.casesOn snd fun b snd =>\n            Sigma.casesOn snd fun E snd =>\n              Sigma.casesOn snd fun m snd =>\n                Sigma.casesOn snd fun c snd =>\n                  Sigma.casesOn snd fun S snd =>\n                    Prod.casesOn snd fun fst snd =>\n                      PLift.casesOn fst fun h =>\n                        Prod.casesOn snd fun fst x =>\n                          PLift.casesOn fst fun j =>\n                            have e := Field.embEquivOfAdjoinSplits K L E h j;\n                            e.symm (e x) = x",

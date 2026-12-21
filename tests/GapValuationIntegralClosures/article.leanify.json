@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapValuationIntegralClosures.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBIntegralValuationChange),\n  Sigma.casesOn x fun K snd =>\n    Sigma.casesOn snd fun k snd =>\n      Sigma.casesOn snd fun v snd =>\n        Sigma.casesOn snd fun L snd =>\n          Sigma.casesOn snd fun l snd =>\n            Sigma.casesOn snd fun a snd =>\n              Sigma.casesOn snd fun R snd =>\n                Sigma.casesOn snd fun r snd =>\n                  Sigma.casesOn snd fun b snd =>\n                    Sigma.casesOn snd fun c snd =>\n                      Prod.casesOn snd fun fst snd =>\n                        PLift.casesOn fst fun s =>\n                          Prod.casesOn snd fun fst x =>\n                            PLift.casesOn fst fun h =>\n                              have e := ValuationSubring.equiv v L R;\n                              e (e.symm x) = x",

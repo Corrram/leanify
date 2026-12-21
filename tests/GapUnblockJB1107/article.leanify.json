@@ -97,7 +97,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1107.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (A : Type) [inst : CStarAlgebra A] (z : JBGNSActionOf A),\n  have x := z.h;\n  have x := ⋯;\n  z.f.gnsStarAlgHom z.a = z.f.gnsNonUnitalStarAlgHom z.a",
@@ -119,7 +119,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1107.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (A : Type) [inst : CStarAlgebra A] (z : JBGNSActionOf A),\n  have x := z.h;\n  have x := ⋯;\n  z.f.gnsNonUnitalStarAlgHom z.a = (z.f.leftMulMapPreGNS z.a).completion",
@@ -141,7 +141,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1107.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (A : Type) [inst : CStarAlgebra A] (z : JBGNSActionOf A),\n  have x := z.h;\n  have x := ⋯;\n  z.f.gnsStarAlgHom 1 = 1",

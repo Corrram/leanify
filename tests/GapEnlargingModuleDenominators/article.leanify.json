@@ -44,7 +44,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapEnlargingModuleDenominators.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (D : NestedDenominatorInput),\n  ⟨D, (LocalizedModule.liftOfLE D.S D.T ⋯) ((LocalizedModule.mkLinearMap D.S D.M) D.x)⟩ =\n    ⟨D, (LocalizedModule.mkLinearMap D.T D.M) D.x⟩",

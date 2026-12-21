@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapCosliceInitialFactorValues.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFCoSlInFaVQInputOf C),\n  (CategoryTheory.Under.forgetMapInitial S.X S.h).hom.app S.Y = CategoryTheory.CategoryStruct.id S.Y.right",

@@ -205,7 +205,7 @@
    "meaningful":
    "∀ (x : ℝ),\n  isNat x →\n    ∀ (y : ℝ),\n      isNat y →\n        ∀ (R : Type) [inst : CommRing R] (s : JAFormalGroupOf R),\n          FormalGroup.IsComm s →\n            (isNat y ∧ isNat x) ∧ isNat x ∧ isNat y",
    "lean":
-   "∀ (m : ℝ),\n  isNat m →\n    ∀ (n : ℝ),\n      isNat n →\n        ∀ (R : Type) [inst : CommRing R] (F : JAFormalGroupOf R),\n          FormalGroup.IsComm F →\n            (MvPowerSeries.coeff (Finsupp.single 0 ⌊m⌋₊ + Finsupp.single 1 ⌊n⌋₊)) F.toPowerSeries =\n              (MvPowerSeries.coeff (Finsupp.single 0 ⌊n⌋₊ + Finsupp.single 1 ⌊m⌋₊)) F.toPowerSeries",
+   "∀ (m : ℝ),\n  isNat m →\n    ∀ (n : ℝ),\n      isNat n →\n        ∀ (R : Type) [inst : CommRing R] (F : JAFormalGroupOf R),\n          FormalGroup.IsComm F →\n            (MvPowerSeries.coeff ((fun₀ | 0 => ⌊m⌋₊) + fun₀ | 1 => ⌊n⌋₊)) F.toPowerSeries =\n              (MvPowerSeries.coeff ((fun₀ | 0 => ⌊n⌋₊) + fun₀ | 1 => ⌊m⌋₊)) F.toPowerSeries",
    "justification": "GapUnblockJA75.Proofs.proof0",
    "index": 0,
    "hypothesesOf": 0,
@@ -228,7 +228,7 @@
    "meaningful":
    "∀ (x : ℝ),\n  isInt x ∧ 2 ≤ x →\n    ∀ (R : Type) [inst : CommRing R] (z : JAFormalGroupOf R), isNat 0 ∧ isNat x",
    "lean":
-   "∀ (n : ℝ),\n  isInt n ∧ 2 ≤ n →\n    ∀ (R : Type) [inst : CommRing R] (F : JAFormalGroupOf R),\n      (MvPowerSeries.coeff (Finsupp.single 0 ⌊n⌋₊ + Finsupp.single 1 ⌊0⌋₊)) F.toPowerSeries = 0",
+   "∀ (n : ℝ),\n  isInt n ∧ 2 ≤ n →\n    ∀ (R : Type) [inst : CommRing R] (F : JAFormalGroupOf R),\n      (MvPowerSeries.coeff ((fun₀ | 0 => ⌊n⌋₊) + fun₀ | 1 => ⌊0⌋₊)) F.toPowerSeries = 0",
    "justification": "GapUnblockJA75.Proofs.proof1",
    "index": 1,
    "hypothesesOf": 1,
@@ -251,7 +251,7 @@
    "meaningful":
    "∀ (x : ℝ),\n  isInt x ∧ 2 ≤ x →\n    ∀ (R : Type) [inst : CommRing R] (z : JAFormalGroupOf R), isNat x ∧ isNat 0",
    "lean":
-   "∀ (n : ℝ),\n  isInt n ∧ 2 ≤ n →\n    ∀ (R : Type) [inst : CommRing R] (F : JAFormalGroupOf R),\n      (MvPowerSeries.coeff (Finsupp.single 0 ⌊0⌋₊ + Finsupp.single 1 ⌊n⌋₊)) F.toPowerSeries = 0",
+   "∀ (n : ℝ),\n  isInt n ∧ 2 ≤ n →\n    ∀ (R : Type) [inst : CommRing R] (F : JAFormalGroupOf R),\n      (MvPowerSeries.coeff ((fun₀ | 0 => ⌊0⌋₊) + fun₀ | 1 => ⌊n⌋₊)) F.toPowerSeries = 0",
    "justification": "GapUnblockJA75.Proofs.proof2",
    "index": 2,
    "hypothesesOf": 1,
@@ -316,7 +316,7 @@
    "meaningful":
    "∀ (R : Type) [inst : CommRing R] (y : JAFormalGroupOf R),\n  y = JAFormalGroupMulOf → isNat 1 ∧ isNat 1",
    "lean":
-   "∀ (R : Type) [inst : CommRing R] (F : JAFormalGroupOf R),\n  F = JAFormalGroupMulOf → (MvPowerSeries.coeff (Finsupp.single 0 ⌊1⌋₊ + Finsupp.single 1 ⌊1⌋₊)) F.toPowerSeries = 1",
+   "∀ (R : Type) [inst : CommRing R] (F : JAFormalGroupOf R),\n  F = JAFormalGroupMulOf → (MvPowerSeries.coeff ((fun₀ | 0 => ⌊1⌋₊) + fun₀ | 1 => ⌊1⌋₊)) F.toPowerSeries = 1",
    "justification": "GapUnblockJA75.Proofs.proof5",
    "index": 5,
    "hypothesesOf": 5,

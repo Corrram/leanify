@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapLocalizationUniversalTests.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBLocalizationNumerator),\n  Sigma.casesOn x fun M snd =>\n    Sigma.casesOn snd fun m snd =>\n      Sigma.casesOn snd fun S snd =>\n        Sigma.casesOn snd fun N snd =>\n          Sigma.casesOn snd fun n snd =>\n            Sigma.casesOn snd fun f snd =>\n              Prod.casesOn snd fun fst snd =>\n                PLift.casesOn fst fun a =>\n                  Prod.casesOn snd fun fst snd =>\n                    PLift.casesOn fst fun b =>\n                      Prod.casesOn snd fun fst d => PLift.casesOn fst fun c => IsUnit ((f.toLocalizationMap a b c) ↑d)",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapLocalizationUniversalTests.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBLocalizationPair),\n  Sigma.casesOn x fun M snd =>\n    Sigma.casesOn snd fun m snd =>\n      Sigma.casesOn snd fun S snd =>\n        Prod.casesOn snd fun x y =>\n          ∀ (P : Localization S → Localization S → Prop),\n            (∀ (a c : M) (b d : ↥S), P (Localization.mk a b) (Localization.mk c d)) → P x y",

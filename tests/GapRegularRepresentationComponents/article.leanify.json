@@ -97,7 +97,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapRegularRepresentationComponents.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBTannakaSum),\n  Sigma.casesOn x fun R snd =>\n    Sigma.casesOn snd fun r snd =>\n      Sigma.casesOn snd fun G snd =>\n        Sigma.casesOn snd fun g snd =>\n          Sigma.casesOn snd fun t snd =>\n            Sigma.casesOn snd fun X snd =>\n              Prod.casesOn snd fun x f =>\n                (CategoryTheory.ConcreteCategory.hom (TannakaDuality.FiniteGroup.ofRightFDRep X x).hom) f =\n                  (TannakaDuality.FiniteGroup.sumSMulInv x) f",
@@ -119,7 +119,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapRegularRepresentationComponents.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBTannakaProduct),\n  Sigma.casesOn x fun R snd =>\n    Sigma.casesOn snd fun r snd =>\n      Sigma.casesOn snd fun G snd =>\n        Sigma.casesOn snd fun g snd =>\n          Sigma.casesOn snd fun t snd =>\n            Prod.casesOn snd fun x y =>\n              (CategoryTheory.ConcreteCategory.hom TannakaDuality.FiniteGroup.mulRepHom.hom) (x ⊗ₜ[R] y) = x * y",
@@ -141,7 +141,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapRegularRepresentationComponents.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBTannakaLeft),\n  Sigma.casesOn x fun R snd =>\n    Sigma.casesOn snd fun r snd =>\n      Sigma.casesOn snd fun G snd =>\n        Sigma.casesOn snd fun g snd =>\n          Sigma.casesOn snd fun t snd =>\n            Prod.casesOn snd fun z x =>\n              (CategoryTheory.ConcreteCategory.hom (TannakaDuality.FiniteGroup.leftRegularFDRepHom z).hom) x =\n                (TannakaDuality.FiniteGroup.leftRegular z) x",

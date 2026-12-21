@@ -136,7 +136,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapProductActionFactors.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (M : Type) [inst : Monoid M] (X : Type) (D : MulProductActionMark M X), D.2.1 • D.2.2 = (D.2.1, 1) • D.2.2",
@@ -158,7 +158,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapProductActionFactors.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (M : Type) [inst : AddMonoid M] (X : Type) (D : AddProductActionMark M X), D.2.1 +ᵥ D.2.2 = (D.2.1, 0) +ᵥ D.2.2",
@@ -180,7 +180,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapProductActionFactors.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (M : Type) [inst : Monoid M] (X : Type) [inst_1 : AddMonoid X] (D : DistProductActionMark M X),\n  D.2.1 • D.2.2 = (D.2.1, 1) • D.2.2",

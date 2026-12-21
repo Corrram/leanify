@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapInducedShiftAdditionComponents.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFInShAdQInputOf C),\n  (CategoryTheory.HasShift.Induced.add S.F S.s S.e S.x S.y).hom.app (S.F.obj S.X) =\n    CategoryTheory.CategoryStruct.comp ((S.e (S.x + S.y)).hom.app S.X)\n      (CategoryTheory.CategoryStruct.comp (S.F.map ((CategoryTheory.shiftFunctorAdd S.A S.x S.y).hom.app S.X))\n        (CategoryTheory.CategoryStruct.comp ((S.e S.y).inv.app ((CategoryTheory.shiftFunctor S.A S.x).obj S.X))\n          ((S.s S.y).map ((S.e S.x).inv.app S.X))))",

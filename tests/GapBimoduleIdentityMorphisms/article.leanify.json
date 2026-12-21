@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapBimoduleIdentityMorphisms.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBBimodIdentityComposite),\n  Sigma.casesOn x fun C snd =>\n    Sigma.casesOn snd fun c snd =>\n      Sigma.casesOn snd fun m snd =>\n        Sigma.casesOn snd fun A snd =>\n          Sigma.casesOn snd fun B snd =>\n            Sigma.casesOn snd fun X snd => Sigma.casesOn snd fun Y f => Bimod.comp X.id' f = f",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapBimoduleIdentityMorphisms.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBBimodUnderlyingComparison),\n  Sigma.casesOn x fun C snd =>\n    Sigma.casesOn snd fun c snd =>\n      Sigma.casesOn snd fun m snd =>\n        Sigma.casesOn snd fun A snd =>\n          Sigma.casesOn snd fun B snd =>\n            Sigma.casesOn snd fun X snd =>\n              Sigma.casesOn snd fun Y f =>\n                have e := (Bimod.forget A).mapIso f;\n                CategoryTheory.CategoryStruct.comp e.hom e.inv =\n                  CategoryTheory.CategoryStruct.id ((Bimod.forget A).obj X)",

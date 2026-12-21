@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapValuativeSchemeTests.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBValuativeComparison),\n  Sigma.casesOn x fun X snd =>\n    Sigma.casesOn snd fun Y f =>\n      AlgebraicGeometry.ValuativeCriterion f ↔\n        AlgebraicGeometry.ValuativeCriterion.Existence f ∧ AlgebraicGeometry.ValuativeCriterion.Uniqueness f",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapValuativeSchemeTests.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBGeometricComparison),\n  have P := x;\n  AlgebraicGeometry.geometrically P =\n    CategoryTheory.MorphismProperty.universally fun X Y x => AlgebraicGeometry.IsIntegral Y → Subsingleton ↥Y → P X",

@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapHomologicalKernelShiftTests.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFHomKerShTestQInputOf C),\n  S.F.homologicalKernel S.X ↔ ∀ (n : ℤ), CategoryTheory.Limits.IsZero ((S.F.shift n).obj S.X)",

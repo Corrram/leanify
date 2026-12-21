@@ -175,7 +175,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB807.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (E : Type) [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E] (z : JBFiniteQuadraticOf E),\n  QuadraticForm.discr z.b z.Q = (QuadraticForm.toMatrix z.b z.Q).det",
@@ -197,7 +197,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB807.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (E : Type) [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E] (z : JBFiniteQuadraticOf E),\n  have w := z.b.equivFun ↑z.v;\n  (QuadraticForm.toMatrix z.b z.Q).toQuadraticForm' w =\n    (((Matrix.toLinearMap₂' ℝ) (QuadraticForm.toMatrix z.b z.Q)) w) w",
@@ -219,7 +219,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB807.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (E : Type) [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E] (z : JBFiniteQuadraticOf E),\n  (QuadraticMap.basisRepr z.Q z.b) (z.b.equivFun ↑z.v) = z.Q ↑z.v",
@@ -241,7 +241,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB807.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (E : Type) [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E] (z : JBFiniteQuadraticOf E),\n  have w := z.b.equivFun ↑z.v;\n  (QuadraticMap.proj z.i z.j) w = w z.i * w z.j",
@@ -263,7 +263,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB807.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (E : Type) [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E] (z : JBFiniteQuadraticOf E),\n  z.e.congrQuadraticMap z.Q = (↑z.e).compQuadraticMap z.Q",
@@ -285,7 +285,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB807.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (E : Type) [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E] (z : JBFiniteQuadraticOf E),\n  (↑ℤ ↑z.e).compQuadraticMap' z.Q = ((↑z.e).compQuadraticMap z.Q).restrictScalars",

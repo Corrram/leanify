@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapPresheafInterchangeDiagrams.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBPresheafInterchangefunctorToInterchangeIso),\n  Sigma.casesOn x fun C snd =>\n    Sigma.casesOn snd fun c snd =>\n      Sigma.casesOn snd fun J snd =>\n        Sigma.casesOn snd fun j snd =>\n          Sigma.casesOn snd fun A snd =>\n            Prod.casesOn snd fun K snd =>\n              PLift.casesOn snd fun h =>\n                have e :=\n                  CategoryTheory.Limits.PreservesFiniteLimitsOfIsFilteredCostructuredArrowYonedaAux.functorToInterchangeIso\n                    A K;\n                CategoryTheory.CategoryStruct.comp e.hom e.inv =\n                  CategoryTheory.CategoryStruct.id\n                    (CategoryTheory.Limits.PreservesFiniteLimitsOfIsFilteredCostructuredArrowYonedaAux.functorToInterchange\n                      A K)",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapPresheafInterchangeDiagrams.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBPresheafInterchangeflipFunctorToInterchange),\n  Sigma.casesOn x fun C snd =>\n    Sigma.casesOn snd fun c snd =>\n      Sigma.casesOn snd fun J snd =>\n        Sigma.casesOn snd fun j snd =>\n          Sigma.casesOn snd fun A snd =>\n            Prod.casesOn snd fun K snd =>\n              PLift.casesOn snd fun h =>\n                have e :=\n                  CategoryTheory.Limits.PreservesFiniteLimitsOfIsFilteredCostructuredArrowYonedaAux.flipFunctorToInterchange\n                    A K;\n                CategoryTheory.CategoryStruct.comp e.inv e.hom =\n                  CategoryTheory.CategoryStruct.id\n                    (((CategoryTheory.CostructuredArrow.proj CategoryTheory.yoneda A).comp CategoryTheory.yoneda).comp\n                      ((CategoryTheory.Functor.whiskeringLeft J Cᵒᵖ Type).obj K))",

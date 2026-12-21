@@ -97,7 +97,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1189.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (X : Type) [inst : MeasurableSpace X] (z : JBConditionalDensitySectionOf X),\n  have x := z.m;\n  have x_1 := ⋯;\n  have x_2 := ⋯;\n  Measurable fun q => ↑(z.k.condKernelCDF q) z.t",
@@ -119,7 +119,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1189.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (X : Type) [inst : MeasurableSpace X] (z : JBConditionalDensitySectionOf X),\n  have x := z.m;\n  have x := ⋯;\n  have x_1 := ⋯;\n  0 ≤ ↑(z.k.condKernelCDF (z.x, z.y)) z.t",
@@ -141,7 +141,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1189.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (X : Type) [inst : MeasurableSpace X] (z : JBConditionalDensitySectionOf X),\n  have x := z.m;\n  have x := ⋯;\n  have x_1 := ⋯;\n  ↑(z.k.condKernelCDF (z.x, z.y)) z.t ≤ 1",

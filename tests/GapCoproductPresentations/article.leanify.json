@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapCoproductPresentations.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (D : FreePresentationUnion),\n  ⟨⟨D.fst, (PresentedGroup.coprodPresentations D.fst.S D.fst.T) D.snd⟩.fst,\n      (PresentedGroup.coprodPresentations ⟨D.fst, (PresentedGroup.coprodPresentations D.fst.S D.fst.T) D.snd⟩.fst.S\n            ⟨D.fst, (PresentedGroup.coprodPresentations D.fst.S D.fst.T) D.snd⟩.fst.T).symm\n        ⟨D.fst, (PresentedGroup.coprodPresentations D.fst.S D.fst.T) D.snd⟩.snd⟩ =\n    D",

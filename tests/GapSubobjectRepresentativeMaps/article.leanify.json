@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapSubobjectRepresentativeMaps.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFSbRpMpQInputOf C),\n  CategoryTheory.CategoryStruct.comp\n      (CategoryTheory.Over.Hom.left (CategoryTheory.Subobject.representative.map S.f).hom)\n      (CategoryTheory.Subobject.representative.obj S.B).arrow =\n    (CategoryTheory.Subobject.representative.obj S.A).arrow",

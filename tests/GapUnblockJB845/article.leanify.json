@@ -175,7 +175,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB845.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (E : Type) [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E] (z : JBRootMotionOf E),\n  ↑(RootPairing.Equiv.id z.P) = RootPairing.Hom.id z.P",
@@ -197,7 +197,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB845.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (E : Type) [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E] (z : JBRootMotionOf E),\n  ↑(RootPairing.Equiv.comp z.g z.f) = (↑z.g).comp ↑z.f",
@@ -219,7 +219,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB845.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (E : Type) [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E] (z : JBRootMotionOf E),\n  (RootPairing.Equiv.comp z.g z.f).coweightEquiv z.y =\n    (RootPairing.Equiv.coweightEquiv z.f) ((RootPairing.Equiv.coweightEquiv z.g) z.y)",
@@ -241,7 +241,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB845.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (E : Type) [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E] (z : JBRootMotionOf E),\n  ↑((RootPairing.Equiv.toEndUnit z.P) z.f)⁻¹ = ↑(RootPairing.Equiv.symm z.P z.P z.f)",
@@ -263,7 +263,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB845.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (E : Type) [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E] (z : JBRootMotionOf E),\n  (↑(RootPairing.Equiv.reflection z.P z.i)).weightMap z.x = (z.P.reflection z.i) z.x",
@@ -285,7 +285,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB845.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (E : Type) [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E] (z : JBRootMotionOf E),\n  have x := ⋯;\n  (↑(RootPairing.Equiv.mk' z.P z.P (RootPairing.Equiv.weightEquiv z.f) (↑z.f).indexEquiv ⋯)).weightMap z.x =\n    (↑z.f).weightMap z.x",

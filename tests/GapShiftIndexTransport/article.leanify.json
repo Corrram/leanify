@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapShiftIndexTransport.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFShIxTrQInputOf C),\n  CategoryTheory.pullbackShiftIso C S.f S.a S.b ⋯ = CategoryTheory.eqToIso ⋯",

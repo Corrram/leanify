@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapRightInducedHomologySquares.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBRightHomologySquare),\n  Sigma.casesOn x fun C snd =>\n    Sigma.casesOn snd fun c snd =>\n      Sigma.casesOn snd fun a snd =>\n        Sigma.casesOn snd fun S snd =>\n          Sigma.casesOn snd fun T snd =>\n            Prod.casesOn snd fun h snd =>\n              Prod.casesOn snd fun k f =>\n                have m := CategoryTheory.ShortComplex.rightHomologyMapData f h k;\n                CategoryTheory.CategoryStruct.comp m.φH k.ι = CategoryTheory.CategoryStruct.comp h.ι m.φQ",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapRightInducedHomologySquares.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBRightHomologyNull),\n  Sigma.casesOn x fun C snd =>\n    Sigma.casesOn snd fun c snd =>\n      Sigma.casesOn snd fun a snd =>\n        Sigma.casesOn snd fun S snd =>\n          Sigma.casesOn snd fun T snd =>\n            Prod.casesOn snd fun h snd =>\n              Prod.casesOn snd fun k snd =>\n                Prod.casesOn snd fun u v =>\n                  (CategoryTheory.ShortComplex.RightHomologyMapData.ofNullHomotopic h k 0 ⋯ u v 0 ⋯).φH = 0",

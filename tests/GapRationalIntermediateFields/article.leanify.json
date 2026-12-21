@@ -97,7 +97,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapRationalIntermediateFields.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (K : Type) [inst : Field K] (f : RatFunc K), (Polynomial.aeval RatFunc.X) ⟨f, f.minpolyX ↥K⟮f⟯⟩.snd = 0",
@@ -119,7 +119,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapRationalIntermediateFields.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (K : Type) [inst : Field K] (x : RationalIntermediatePoint K),\n  (⟨x.1, (RatFunc.IntermediateField.adjoinXEquiv x.1).symm x.2⟩.fst,\n      (RatFunc.IntermediateField.adjoinXEquiv ⟨x.1, (RatFunc.IntermediateField.adjoinXEquiv x.1).symm x.2⟩.fst)\n        ⟨x.1, (RatFunc.IntermediateField.adjoinXEquiv x.1).symm x.2⟩.snd) =\n    x",

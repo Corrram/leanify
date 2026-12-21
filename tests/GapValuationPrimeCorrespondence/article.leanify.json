@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapValuationPrimeCorrespondence.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBValuationPrimeSpectrum),\n  Sigma.casesOn x fun K snd =>\n    Sigma.casesOn snd fun k snd => Sigma.casesOn snd fun R p => R.primeSpectrumEquiv.symm (R.primeSpectrumEquiv p) = p",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapValuationPrimeCorrespondence.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBValuationPrimeOrder),\n  Sigma.casesOn x fun K snd =>\n    Sigma.casesOn snd fun k snd =>\n      Sigma.casesOn snd fun R S => R.primeSpectrumOrderEquiv (R.primeSpectrumOrderEquiv.symm S) = S",

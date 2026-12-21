@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapModuleSheafValues.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (X : Type) [inst : SmallCategory X] (M : MarkedModuleSheaf X),\n  ⟨⟨M.snd.fst.obj, ((SheafOfModules.forget M.snd.fst).obj M.snd.snd.1, M.snd.snd.2)⟩.fst,\n      ⟨⟨M.snd.fst.obj, ((SheafOfModules.forget M.snd.fst).obj M.snd.snd.1, M.snd.snd.2)⟩.snd.2,\n        (PresheafOfModules.evaluation\n              ⟨M.snd.fst.obj, ((SheafOfModules.forget M.snd.fst).obj M.snd.snd.1, M.snd.snd.2)⟩.fst\n              ⟨M.snd.fst.obj, ((SheafOfModules.forget M.snd.fst).obj M.snd.snd.1, M.snd.snd.2)⟩.snd.2).obj\n          ⟨M.snd.fst.obj, ((SheafOfModules.forget M.snd.fst).obj M.snd.snd.1, M.snd.snd.2)⟩.snd.1⟩⟩ =\n    ⟨M.snd.fst.obj, ⟨M.snd.snd.2, (SheafOfModules.evaluation M.snd.fst M.snd.snd.2).obj M.snd.snd.1⟩⟩",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapModuleSheafValues.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (X : Type) [inst : SmallCategory X] (M : MarkedModulePresheaf X),\n  (⟨M.fst, ⟨M.snd.2, (PresheafOfModules.evaluation M.fst M.snd.2).obj M.snd.1⟩⟩.snd.fst,\n      ↧↑⟨M.fst, ⟨M.snd.2, (PresheafOfModules.evaluation M.fst M.snd.2).obj M.snd.1⟩⟩.snd.snd) =\n    (M.snd.2, ((PresheafOfModules.toPresheaf M.fst).obj M.snd.1).obj M.snd.2)",

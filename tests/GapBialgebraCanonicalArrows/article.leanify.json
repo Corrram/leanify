@@ -97,7 +97,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapBialgebraCanonicalArrows.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBBialgebraIdeal),\n  Sigma.casesOn x fun R snd =>\n    Sigma.casesOn snd fun A snd =>\n      Sigma.casesOn snd fun a snd =>\n        Sigma.casesOn snd fun I snd =>\n          Prod.casesOn snd fun h x => (Bialgebra.Quotient.mkBialgHom I) x = (Ideal.Quotient.mk I) x",
@@ -119,7 +119,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapBialgebraCanonicalArrows.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBBialgebraGroupLike),\n  Sigma.casesOn x fun R snd =>\n    Sigma.casesOn snd fun A snd => Sigma.casesOn snd fun a x => (GroupLike.valMonoidHom ↑R ↑A) x = ↑x",
@@ -141,7 +141,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapBialgebraCanonicalArrows.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBBialgebraGroupLikeUnit),\n  Sigma.casesOn x fun R snd =>\n    Sigma.casesOn snd fun A snd =>\n      Sigma.casesOn snd fun a x => MonoidAlgebra.liftGroupLikeBialgHom (MonoidAlgebra.single x 1) = ↑x",

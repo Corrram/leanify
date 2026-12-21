@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapPresheafDifferentialRestrictions.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (X : Type) [inst : SmallCategory X] (D : DifferentialArrowInput X),\n  ⟨D,\n      (CategoryTheory.ConcreteCategory.hom\n          ((PresheafOfModulesOfCommRing.DifferentialsConstruction.relativeDifferentials' D.φ).map D.g))\n        ((PresheafOfModulesOfCommRing.DifferentialsConstruction.derivation' D.φ).d D.v)⟩ =\n    ⟨D,\n      (PresheafOfModulesOfCommRing.DifferentialsConstruction.derivation' D.φ).d\n        ((CategoryTheory.ConcreteCategory.hom (D.R.map D.g)) D.v)⟩",

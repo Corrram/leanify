@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapCoconeArrowMorphisms.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFCocArMrQInputOf C),\n  ((CategoryTheory.Limits.Cocone.fromStructuredArrow S.F).map S.f).hom = CategoryTheory.StructuredArrow.Hom.right S.f",

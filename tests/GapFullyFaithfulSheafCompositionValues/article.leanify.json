@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapFullyFaithfulSheafCompositionValues.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFFuFaShCoVQInputOf C),\n  (CategoryTheory.fullyFaithfulSheafCompose S.J S.a).preimage ((CategoryTheory.sheafCompose S.J S.F).map S.f) = S.f ∧\n    (CategoryTheory.fullyFaithfulSheafComposeCompSheafToPresheaf S.J S.a).preimage\n        (((CategoryTheory.sheafCompose S.J S.F).comp (CategoryTheory.sheafToPresheaf S.J S.E)).map S.f) =\n      S.f",

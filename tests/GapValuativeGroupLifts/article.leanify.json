@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapValuativeGroupLifts.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBValueUnaryLift),\n  Sigma.casesOn x fun R snd =>\n    Sigma.casesOn snd fun r snd =>\n      Sigma.casesOn snd fun v snd =>\n        Sigma.casesOn snd fun A snd =>\n          Prod.casesOn snd fun f snd =>\n            Prod.casesOn snd fun x s =>\n              ValuativeRel.ValueGroupWithZero.lift (fun a b => f (ValuativeRel.ValueGroupWithZero.mk a b)) ⋯\n                  (ValuativeRel.ValueGroupWithZero.mk x s) =\n                f (ValuativeRel.ValueGroupWithZero.mk x s)",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapValuativeGroupLifts.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBValueBinaryLift),\n  Sigma.casesOn x fun R snd =>\n    Sigma.casesOn snd fun r snd =>\n      Sigma.casesOn snd fun v snd =>\n        Sigma.casesOn snd fun A snd =>\n          Prod.casesOn snd fun f snd =>\n            Prod.casesOn snd fun fst snd =>\n              Prod.casesOn fst fun x s =>\n                Prod.casesOn snd fun y t =>\n                  ValuativeRel.ValueGroupWithZero.lift₂\n                      (fun a b c d =>\n                        f (ValuativeRel.ValueGroupWithZero.mk a b) (ValuativeRel.ValueGroupWithZero.mk c d))\n                      ⋯ (ValuativeRel.ValueGroupWithZero.mk x s) (ValuativeRel.ValueGroupWithZero.mk y t) =\n                    f (ValuativeRel.ValueGroupWithZero.mk x s) (ValuativeRel.ValueGroupWithZero.mk y t)",

@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapPseudoelementRepresentatives.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] [inst_1 : CategoryTheory.Abelian C] (S : JFPsElRpQInputOf C),\n  (CategoryTheory.Abelian.app S.f S.a).hom = CategoryTheory.CategoryStruct.comp S.a.hom S.f",

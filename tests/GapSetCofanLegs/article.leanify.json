@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapSetCofanLegs.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) (S : JFSetCoLegQInputOf C),\n  S.t.cofanTypes.ι { as := S.i } S.x = (CategoryTheory.ConcreteCategory.hom (S.t.inj S.i)) S.x",

@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1563.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (E : Type) [inst : TopologicalSpace E] (z : JBGenericPointIsoOf E),\n  have x := ⋯;\n  have x_1 := ⋯;\n  have x_2 := specializationOrder E;\n  irreducibleSetEquivPoints.symm (irreducibleSetEquivPoints z.U) = z.U",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1563.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (E : Type) [inst : TopologicalSpace E] (z : JBGenericPointIsoOf E),\n  have x := ⋯;\n  have x_1 := ⋯;\n  have x_2 := specializationOrder E;\n  closure {irreducibleSetEquivPoints z.U} = ↑z.U",

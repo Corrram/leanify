@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapFunctorialImageSquares.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFFnImSqQInputOf C),\n  CategoryTheory.Limits.im.map S.f = CategoryTheory.Limits.image.map S.f",

@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapEventualSchemeComparisons.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBLimitPairDiagonal),\n  Sigma.casesOn x fun J snd =>\n    Sigma.casesOn snd fun k snd =>\n      Sigma.casesOn snd fun D snd =>\n        Sigma.casesOn snd fun S snd =>\n          Sigma.casesOn snd fun X snd =>\n            Sigma.casesOn snd fun t snd =>\n              Sigma.casesOn snd fun f snd =>\n                Prod.casesOn snd fun q snd =>\n                  Prod.casesOn snd fun c snd =>\n                    Prod.casesOn snd fun a A =>\n                      Set.range ⇑A.g ⊆ ↑(AlgebraicGeometry.Scheme.Pullback.diagonalCoverDiagonalRange f A.𝒰S A.𝒰X)",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapEventualSchemeComparisons.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBLimitPairProjection),\n  Sigma.casesOn x fun J snd =>\n    Sigma.casesOn snd fun k snd =>\n      Sigma.casesOn snd fun D snd =>\n        Sigma.casesOn snd fun S snd =>\n          Sigma.casesOn snd fun X snd =>\n            Sigma.casesOn snd fun t snd =>\n              Sigma.casesOn snd fun f snd =>\n                Prod.casesOn snd fun q snd =>\n                  Prod.casesOn snd fun c snd =>\n                    Prod.casesOn snd fun a A =>\n                      CategoryTheory.CategoryStruct.comp A.g (CategoryTheory.Limits.pullback.fst f f) =\n                        CategoryTheory.CategoryStruct.comp (D.map A.hii') A.a",

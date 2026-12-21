@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapArrowHomotopyDifferences.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBFreydLeftDifference),\n  Sigma.casesOn x fun C snd =>\n    Sigma.casesOn snd fun c snd =>\n      Sigma.casesOn snd fun a snd =>\n        Sigma.casesOn snd fun U snd =>\n          Sigma.casesOn snd fun V snd =>\n            Sigma.casesOn snd fun f snd =>\n              Sigma.casesOn snd fun g x =>\n                have e := CategoryTheory.Arrow.LeftHomotopy.equivSubZero;\n                e.symm (e x) = x",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapArrowHomotopyDifferences.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBFreydRightDifference),\n  Sigma.casesOn x fun C snd =>\n    Sigma.casesOn snd fun c snd =>\n      Sigma.casesOn snd fun a snd =>\n        Sigma.casesOn snd fun U snd =>\n          Sigma.casesOn snd fun V snd =>\n            Sigma.casesOn snd fun f snd =>\n              Sigma.casesOn snd fun g x =>\n                have e := CategoryTheory.Arrow.RightHomotopy.equivSubZero;\n                e.symm (e x) = x",

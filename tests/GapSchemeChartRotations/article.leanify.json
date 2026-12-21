@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapSchemeChartRotations.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBCoverRotation),\n  Sigma.casesOn x fun X snd =>\n    Sigma.casesOn snd fun U snd =>\n      Prod.casesOn snd fun i snd =>\n        Prod.casesOn snd fun j k =>\n          CategoryTheory.CategoryStruct.comp (AlgebraicGeometry.Scheme.Cover.gluedCoverT' U i j k)\n              (CategoryTheory.CategoryStruct.comp (AlgebraicGeometry.Scheme.Cover.gluedCoverT' U j k i)\n                (AlgebraicGeometry.Scheme.Cover.gluedCoverT' U k i j)) =\n            CategoryTheory.CategoryStruct.id\n              (CategoryTheory.Limits.pullback (CategoryTheory.Limits.pullback.fst (U.f i) (U.f j))\n                (CategoryTheory.Limits.pullback.fst (U.f i) (U.f k)))",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapSchemeChartRotations.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBQuasiAffineChart),\n  Sigma.casesOn x fun X snd =>\n    Prod.casesOn snd fun h x =>\n      let U := X.openCoverBasicOpenTop;\n      x ∈ Set.range ⇑(U.f (AlgebraicGeometry.Scheme.Cover.idx U x))",

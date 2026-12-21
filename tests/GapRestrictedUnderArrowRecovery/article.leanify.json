@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapRestrictedUnderArrowRecovery.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFResUnderArRecQInputOf C),\n  (CategoryTheory.MorphismProperty.Under.homMk S.f ⋯ ⋯).right = S.f",

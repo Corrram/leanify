@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapAdditiveSheafificationMaps.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (X : Type) [inst : SmallCategory X] (D : CanonicalSheafificationInput X),\n  ⟨D, (SheafOfModules.toSheaf D.R).obj ((PresheafOfModules.sheafification D.α).obj D.M)⟩ =\n    ⟨D, (CategoryTheory.presheafToSheaf D.J AddCommGrpCat).obj D.M.presheaf⟩",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapAdditiveSheafificationMaps.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (X : Type) [inst : SmallCategory X] (D : CanonicalSheafificationInput X),\n  ⟨D, (PresheafOfModules.toPresheaf D.R₀).map ((PresheafOfModules.sheafificationAdjunction D.α).unit.app D.M)⟩ =\n    ⟨D, CategoryTheory.toSheafify D.J D.M.presheaf⟩",

@@ -123,7 +123,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapTaggedAutomorphismActions.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (G : Type) [inst : Group G] (D : MulGroupAutoMark G),\n  (Additive.toMul ((AddAutAdditive G) (MulEquiv.toAdditive D.1))) D.2 = ((MulAut.toPerm G) D.1) D.2",
@@ -145,7 +145,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapTaggedAutomorphismActions.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (G : Type) [inst : Group G] (D : MulGroupAutoMark G),\n  Additive.toMul (((MulEquiv.monoidEnd G) (MulEquiv.toMonoidHom D.1)) (Additive.ofMul D.2)) =\n    ((MulAut.toPerm G) D.1) D.2",
@@ -167,7 +167,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapTaggedAutomorphismActions.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (G : Type) [inst : AddGroup G] (D : AddGroupAutoMark G),\n  (Multiplicative.toAdd ((MulAutMultiplicative G) (AddEquiv.toMultiplicative D.1))) D.2 =\n    (Additive.toMul ((AddAut.toPerm G) D.1)) D.2",
@@ -189,7 +189,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapTaggedAutomorphismActions.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (G : Type) [inst : AddGroup G] (D : AddGroupAutoMark G),\n  Multiplicative.toAdd (((MulEquiv.addMonoidEnd G) (AddEquiv.toAddMonoidHom D.1)) (Multiplicative.ofAdd D.2)) =\n    (Additive.toMul ((AddAut.toPerm G) D.1)) D.2",

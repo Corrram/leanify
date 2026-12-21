@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapDependentMatrixEntries.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBDMatrixColumn), Prod.casesOn x fun f i => DMatrix.col f i () = f i ∧ DMatrix.row f () i = f i",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapDependentMatrixEntries.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBDMatrixMap), Prod.casesOn x fun m snd => Prod.casesOn snd fun i j => m.map (fun {x x_1} a => ↑a) i j = ↑(m i j)",

@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapProjectiveStalkComparisons.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBProjStalkGerm),\n  Sigma.casesOn x fun R snd =>\n    Sigma.casesOn snd fun A snd =>\n      Sigma.casesOn snd fun g snd =>\n        Sigma.casesOn snd fun U snd =>\n          Prod.casesOn snd fun x s =>\n            (AlgebraicGeometry.Proj.stalkIso' A ↑x)\n                ((CategoryTheory.ConcreteCategory.hom\n                    ((AlgebraicGeometry.ProjectiveSpectrum.Proj.structureSheaf A).presheaf.germ U ↑x ⋯))\n                  s) =\n              ↑s x",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapProjectiveStalkComparisons.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBProjStalkInverse),\n  Sigma.casesOn x fun R snd =>\n    Sigma.casesOn snd fun A snd =>\n      Sigma.casesOn snd fun g snd =>\n        Sigma.casesOn snd fun x s =>\n          AlgebraicGeometry.homogeneousLocalizationToStalk A x ((AlgebraicGeometry.Proj.stalkIso' A x) s) = s",

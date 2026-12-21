@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapContinuousRestrictionEquivalences.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFCtReEqVQInputOf C),\n  ((ContAction.resEquiv C S.e).functor.obj S.X).obj.ρ S.x = S.X.obj.ρ (S.e S.x)",

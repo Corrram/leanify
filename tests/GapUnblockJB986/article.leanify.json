@@ -97,7 +97,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB986.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (E : Type) [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E] (z : JBLinearChartSampleOf E),\n  ((Bundle.Pretrivialization.continuousLinearMapCoordChange (RingHom.id ℝ) (z.Z.localTriv z.i) (z.Z.localTriv z.j)\n          (z.Z.localTriv z.i) (z.Z.localTriv z.j) z.b)\n        z.L)\n      z.v =\n    (↑(Bundle.Pretrivialization.continuousLinearMap (RingHom.id ℝ) (z.Z.localTriv z.j) (z.Z.localTriv z.j))\n          ⟨z.b,\n            (Bundle.Pretrivialization.continuousLinearMap (RingHom.id ℝ) (z.Z.localTriv z.i) (z.Z.localTriv z.i)).symm\n              z.b z.L⟩).2\n      z.v",
@@ -119,7 +119,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB986.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (E : Type) [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E] (z : JBLinearChartSampleOf E),\n  z.b ∈ (Bundle.Pretrivialization.continuousLinearMap (RingHom.id ℝ) (z.Z.localTriv z.i) (z.Z.localTriv z.j)).baseSet",
@@ -141,7 +141,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB986.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (E : Type) [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E] (z : JBLinearChartSampleOf E),\n  z.b ∈\n    (Bundle.Pretrivialization.continuousLinearMap (RingHom.id ℝ) (z.Z.localTriv z.i) (z.Z.localTriv z.i)).baseSet ∩\n      (Bundle.Pretrivialization.continuousLinearMap (RingHom.id ℝ) (z.Z.localTriv z.j) (z.Z.localTriv z.j)).baseSet",

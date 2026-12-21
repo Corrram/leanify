@@ -44,7 +44,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapCompleteFieldCuts.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (D : CompleteFieldInput),\n  ⟨D, (ConditionallyCompleteLinearOrderedField.inducedOrderRingHom D.K D.L) D.x⟩ =\n    ⟨D, ConditionallyCompleteLinearOrderedField.inducedMap D.K D.L D.x⟩",

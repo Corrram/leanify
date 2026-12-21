@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapLocalizedRelationPairs.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFLcRlPaQInputOf C),\n  S.R.FactorsThroughLocalization S.W → CategoryTheory.AreEqualizedByLocalization S.W S.f S.g",

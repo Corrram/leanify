@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapCoproductIsoEffectiveDescentIdentities.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFCoIsEfDeIdVlQInputOf C),\n  (CategoryTheory.effectiveEpiFamilyStructOfIsIsoDesc S.X S.f).desc S.f ⋯ = CategoryTheory.CategoryStruct.id S.B",

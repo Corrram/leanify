@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapGradedRightUnitorNaturality.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFGradRUnNaQInputOf C),\n  CategoryTheory.CategoryStruct.comp\n      (CategoryTheory.GradedObject.Monoidal.tensorHom S.f\n        (CategoryTheory.CategoryStruct.id CategoryTheory.GradedObject.Monoidal.tensorUnit))\n      (CategoryTheory.GradedObject.Monoidal.rightUnitor S.Y).hom =\n    CategoryTheory.CategoryStruct.comp (CategoryTheory.GradedObject.Monoidal.rightUnitor S.X).hom S.f",

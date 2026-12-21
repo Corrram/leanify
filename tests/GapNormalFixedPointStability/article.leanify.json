@@ -97,7 +97,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapNormalFixedPointStability.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBFixedPointStability),\n  Sigma.casesOn x fun G snd =>\n    Sigma.casesOn snd fun g snd =>\n      Sigma.casesOn snd fun A snd =>\n        Sigma.casesOn snd fun m snd =>\n          Sigma.casesOn snd fun H snd =>\n            Sigma.casesOn snd fun fst snd =>\n              PLift.casesOn fst fun h =>\n                Prod.casesOn snd fun s x => x ∈ fixedPointsSubMulOfNormal → s • x ∈ fixedPointsSubMulOfNormal",
@@ -119,7 +119,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapNormalFixedPointStability.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBAddFixedPointStability),\n  Sigma.casesOn x fun G snd =>\n    Sigma.casesOn snd fun g snd =>\n      Sigma.casesOn snd fun A snd =>\n        Sigma.casesOn snd fun m snd =>\n          Sigma.casesOn snd fun H snd =>\n            Sigma.casesOn snd fun fst snd =>\n              PLift.casesOn fst fun h =>\n                Prod.casesOn snd fun s x => x ∈ fixedPointsSubAddOfNormal → s +ᵥ x ∈ fixedPointsSubAddOfNormal",
@@ -141,7 +141,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapNormalFixedPointStability.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBUnitNonzeroStability),\n  Sigma.casesOn x fun R snd =>\n    Sigma.casesOn snd fun r snd =>\n      Sigma.casesOn snd fun M snd =>\n        Sigma.casesOn snd fun m snd =>\n          Sigma.casesOn snd fun a snd =>\n            Prod.casesOn snd fun s x => x ∈ Units.nonZeroSubMul R M → s • x ∈ Units.nonZeroSubMul R M",

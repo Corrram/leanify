@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapPresentationTowers.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (R : Type) [inst : CommRing R] (D : FiniteSubmersiveTower R),\n  ↑(D.Q.comp D.P.toPreSubmersivePresentation).dimension = ↑(D.Q.dimension + D.P.dimension)",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapPresentationTowers.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (R : Type) [inst : CommRing R] (D : FiniteSubmersiveTower R),\n  ⟨D, (D.Q.comp D.P).toPresentation⟩ = ⟨D, D.Q.comp D.P.toPresentation⟩",

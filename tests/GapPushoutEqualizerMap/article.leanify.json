@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapPushoutEqualizerMap.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBPushoutEqualizerSum),\n  Sigma.casesOn x fun R snd =>\n    Sigma.casesOn snd fun r snd =>\n      Sigma.casesOn snd fun S snd =>\n        Sigma.casesOn snd fun s snd =>\n          Sigma.casesOn snd fun a snd =>\n            Prod.casesOn snd fun x y =>\n              have f := Algebra.codRestrictEqLocusPushoutCocone R S;\n              f (x + y) = f x + f y",

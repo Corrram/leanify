@@ -149,7 +149,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1007.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (z : JBTensorWordsOf),\n  TensorPower.toTensorAlgebra ((PiTensorProduct.tprod ↑z.R) z.t) = (TensorAlgebra.tprod (↑z.R) (↑z.V) z.n) z.t",
@@ -171,7 +171,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1007.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (z : JBTensorWordsOf), TensorAlgebra.equivDirectSum.symm (TensorAlgebra.equivDirectSum z.a) = z.a",
@@ -193,7 +193,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1007.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (z : JBTensorWordsOf), TensorAlgebra.algebraMapInv ((algebraMap (↑z.R) (TensorAlgebra ↑z.R ↑z.V)) z.r) = z.r",
@@ -215,7 +215,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1007.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (z : JBTensorWordsOf), TensorAlgebra.toExterior ((TensorAlgebra.ι ↑z.R) z.y) = (ExteriorAlgebra.ι ↑z.R) z.y",
@@ -237,7 +237,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1007.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (z : JBTensorWordsOf),\n  let x := Module.compHom (↑z.V) ((RingHom.id ↑z.R).fromOpposite ⋯);\n  have x_1 := ⋯;\n  TensorAlgebra.toTrivSqZeroExt ((TensorAlgebra.ι ↑z.R) z.x) = TrivSqZeroExt.inr z.x",

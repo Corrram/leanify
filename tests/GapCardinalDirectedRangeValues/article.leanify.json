@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapCardinalDirectedRangeValues.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (S : JFCaDiRaVaQInputOf),\n  ↑(CategoryTheory.CardinalDirectedPoset.SetCardinalLT.fromSigma S.k S.X ⟨S.j, S.f⟩) = Set.range S.f",

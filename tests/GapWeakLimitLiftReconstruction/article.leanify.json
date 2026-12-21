@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapWeakLimitLiftReconstruction.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFWeLiLiRQInputOf C),\n  (CategoryTheory.Limits.IsWeakLimit.mkOfConeMorphism S.h.liftConeMorphism).lift S.B = S.h.lift S.B",

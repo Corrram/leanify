@@ -97,7 +97,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapIntegralRestrictions.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBIntegralRestriction0),\n  Sigma.casesOn x fun R snd =>\n    Sigma.casesOn snd fun r snd =>\n      Sigma.casesOn snd fun f snd =>\n        Prod.casesOn snd fun fst x => PLift.casesOn fst fun h => ↑(NumberField.RingOfIntegers.restrict f h x) = f x",
@@ -119,7 +119,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapIntegralRestrictions.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBIntegralRestriction1),\n  Sigma.casesOn x fun R snd =>\n    Sigma.casesOn snd fun r snd =>\n      Sigma.casesOn snd fun f snd =>\n        Prod.casesOn snd fun fst x =>\n          PLift.casesOn fst fun h => ↑((NumberField.RingOfIntegers.restrict_addMonoidHom f h) x) = f x",
@@ -141,7 +141,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapIntegralRestrictions.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBIntegralRestriction2),\n  Sigma.casesOn x fun R snd =>\n    Sigma.casesOn snd fun r snd =>\n      Sigma.casesOn snd fun f snd =>\n        Prod.casesOn snd fun fst x =>\n          PLift.casesOn fst fun h => ↑((NumberField.RingOfIntegers.restrict_monoidHom f h) x) = f x",

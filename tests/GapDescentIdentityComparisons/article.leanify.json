@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapDescentIdentityComparisons.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFDesIdCmpQInputOf C),\n  ((CategoryTheory.Pseudofunctor.DescentData.pullFunctorIdIso S.F S.A).hom.app S.D).hom S.i =\n    (S.F.mapId { as := Opposite.op (S.X S.i) }).hom.toNatTrans.app (S.D.obj S.i)",

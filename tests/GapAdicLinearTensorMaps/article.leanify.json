@@ -123,7 +123,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapAdicLinearTensorMaps.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBAdicPureTensor),\n  Sigma.casesOn x fun R snd =>\n    Sigma.casesOn snd fun r snd =>\n      Sigma.casesOn snd fun I snd =>\n        Prod.casesOn snd fun c x => (AdicCompletion.ofTensorProduct I R) (c ⊗ₜ[R] x) = c • (AdicCompletion.of I R) x",
@@ -145,7 +145,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapAdicLinearTensorMaps.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBAdicNoetherian),\n  Sigma.casesOn x fun R snd =>\n    Sigma.casesOn snd fun r snd =>\n      Sigma.casesOn snd fun I snd =>\n        Prod.casesOn snd fun fst x =>\n          PLift.casesOn fst fun h =>\n            have e := AdicCompletion.ofTensorProductEquivOfFiniteNoetherian I R;\n            e (e.symm x) = x",
@@ -167,7 +167,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapAdicLinearTensorMaps.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBAdicPowerInclusion),\n  Sigma.casesOn x fun R snd =>\n    Sigma.casesOn snd fun r snd => Sigma.casesOn snd fun I n => Function.Injective ⇑(AdicCompletion.ofPowSMul I R n)",
@@ -189,7 +189,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapAdicLinearTensorMaps.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBAdicKernel),\n  Sigma.casesOn x fun R snd =>\n    Sigma.casesOn snd fun r snd =>\n      Sigma.casesOn snd fun S snd =>\n        Sigma.casesOn snd fun s snd =>\n          Sigma.casesOn snd fun a snd =>\n            Sigma.casesOn snd fun f snd =>\n              Prod.casesOn snd fun h x => (AdicCompletion.kerProj ⋯) ((AdicCompletion.of (RingHom.ker f) S) x) = f x",

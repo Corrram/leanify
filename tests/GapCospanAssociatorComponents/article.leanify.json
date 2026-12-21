@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapCospanAssociatorComponents.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFCsAsCpQInputOf C),\n  (S.t.associator S.u S.w).hom.base.app S.X =\n    CategoryTheory.CategoryStruct.id (S.w.base.obj (S.u.base.obj (S.t.base.obj S.X)))",

@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapIteratedSliceComparisons.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFItSlCmQInputOf C),\n  CategoryTheory.Over.Hom.left ((CategoryTheory.Over.iteratedSliceForwardIsoPost S.B S.X).hom.app S.A) =\n    CategoryTheory.Over.Hom.left ((CategoryTheory.Over.iteratedSliceForwardNaturalityIso S.f).hom.app S.A)",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapIteratedSliceComparisons.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFItSlCmQInputOf C),\n  CategoryTheory.Over.Hom.left\n      (CategoryTheory.Over.Hom.left ((CategoryTheory.Over.iteratedSliceEquivOverMapIso S.f).hom.app S.A)) =\n    CategoryTheory.Over.Hom.left ((CategoryTheory.Over.iteratedSliceForwardNaturalityIso S.f).hom.app S.A)",

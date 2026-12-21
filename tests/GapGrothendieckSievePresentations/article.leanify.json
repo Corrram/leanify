@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapGrothendieckSievePresentations.Proofs",
    "meaningful": "True",
    "lean": "∀ (C : Type) [inst : SmallCategory C] (S : JFGrSiPrQInputOf C), S.J.copy S.R ⋯ = S.J",
    "justification": "GapGrothendieckSievePresentations.Proofs.proof0",

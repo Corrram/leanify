@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapContinuousIdentityIsoPushforwardComponents.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFContIdIsoPuVQInputOf C),\n  CategoryTheory.Functor.sheafPushforwardContinuousId' S.i S.A S.J =\n    CategoryTheory.Functor.sheafPushforwardContinuousIso S.i S.A S.J S.J ≪≫\n      CategoryTheory.Functor.sheafPushforwardContinuousId S.A S.J",

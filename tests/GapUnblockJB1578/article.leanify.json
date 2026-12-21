@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1578.Proofs",
    "meaningful": "True",
    "lean": "∀ (z : JBRealUniformComparisonOf), rationalCauSeqPkg.coe z.q = ↑z.q",
    "justification": "GapUnblockJB1578.Proofs.proof0",
@@ -92,7 +92,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1578.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (z : JBRealUniformComparisonOf),\n  (CompareReals.bourbakiPkg.compareEquiv rationalCauSeqPkg) z.y = CompareReals.compareEquiv z.y",

@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapAdicReductionSums.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBAdicReductionSum),\n  Sigma.casesOn x fun p snd =>\n    Sigma.casesOn snd fun fst snd =>\n      PLift.casesOn (motive := fun x => ℕ × ℤ_[p] × ℤ_[p] → Prop) fst\n        (fun h snd =>\n          Prod.casesOn snd fun n snd =>\n            Prod.casesOn snd fun x y =>\n              have f := PadicInt.toZModHom (p ^ n) (fun x => x.appr n) ⋯ ⋯;\n              f (x + y) = f x + f y)\n        snd",

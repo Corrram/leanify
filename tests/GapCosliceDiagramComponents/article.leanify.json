@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapCosliceDiagramComponents.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFCsDiCpQInputOf C),\n  (CategoryTheory.WithInitial.commaFromUnder.obj S.K).hom.app S.i = (S.K.obj S.i).hom",

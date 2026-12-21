@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapSheafTransportSections.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFShTrScQInputOf C),\n  CategoryTheory.IsIso\n    (((CategoryTheory.sheafSections S.J C).obj (Opposite.op S.X)).map\n      ((CategoryTheory.Equivalence.sheafCongr.unitIso S.J S.K S.e C).hom.app S.F))",

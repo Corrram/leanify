@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1303.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (E : Type) [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E] (z : JBPowerPairOf E),\n  (TensorPower.cast ℝ E ⋯) (TensorPower.mulEquiv (TensorPower.algebraMap₀ z.r ⊗ₜ[ℝ] (PiTensorProduct.tprod ℝ) z.x)) =\n    z.r • (PiTensorProduct.tprod ℝ) z.x",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1303.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (E : Type) [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E] (z : JBPowerPairOf E),\n  TensorPower.algebraMap₀.symm (TensorPower.algebraMap₀ z.r) = z.r",

@@ -96,7 +96,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1040.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (z : JBCircleChartOf),\n  z.w ((AddCircle.homeomorphAddCircle z.p z.q ⋯ ⋯) z.x) = z.w ((AddCircle.equivAddCircle z.p z.q ⋯ ⋯) z.x)",
@@ -118,7 +118,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1040.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (z : JBCircleChartOf),\n  have x := ⋯;\n  ↑(AddCircle.openPartialHomeomorphCoe z.p z.a) ↑z.t = ↑↑z.t",
@@ -140,7 +140,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1040.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (z : JBCircleChartOf),\n  have x := ⋯;\n  have e := AddCircle.openPartialHomeomorphCoe z.p z.a;\n  ↑e.symm (↑e ↑z.t) = ↑z.t",

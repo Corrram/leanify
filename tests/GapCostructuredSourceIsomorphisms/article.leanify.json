@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapCostructuredSourceIsomorphisms.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFCoStScQInputOf C),\n  (CategoryTheory.CostructuredArrow.isoMk S.g ⋯).hom.left = S.g.hom",

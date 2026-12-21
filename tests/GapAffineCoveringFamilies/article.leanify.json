@@ -97,7 +97,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapAffineCoveringFamilies.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBAffineOverRecord),\n  Sigma.casesOn x fun S snd =>\n    Sigma.casesOn snd fun R snd => Subtype.casesOn snd fun f h => (AlgebraicGeometry.Scheme.affineOverMk f h).hom = f",
@@ -119,7 +119,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapAffineCoveringFamilies.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBAffineHypercover),\n  have X := x;\n  (AlgebraicGeometry.Scheme.affineOneHypercover X).sieve₀ ∈ AlgebraicGeometry.Scheme.zariskiTopology X",
@@ -141,7 +141,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapAffineCoveringFamilies.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBQuasiCompactFamily),\n  Sigma.casesOn x fun X E =>\n    AlgebraicGeometry.Scheme.qcCoverFamily.property E ↔ AlgebraicGeometry.Scheme.qcCoverFamily.property E.shrink",

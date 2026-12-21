@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapMonoidTensorProducts.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBProductTensor),\n  Sigma.casesOn x fun R snd =>\n    Sigma.casesOn snd fun r snd =>\n      Sigma.casesOn snd fun M snd =>\n        Sigma.casesOn snd fun m snd =>\n          Sigma.casesOn snd fun N snd =>\n            Sigma.casesOn snd fun n x =>\n              have e := MonoidAlgebra.tensorEquiv R;\n              e (e.symm x) = x",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapMonoidTensorProducts.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBInvTensorSum),\n  Sigma.casesOn x fun R snd =>\n    Sigma.casesOn snd fun r snd =>\n      Sigma.casesOn snd fun S snd =>\n        Sigma.casesOn snd fun s snd =>\n          Sigma.casesOn snd fun a snd =>\n            Sigma.casesOn snd fun T snd =>\n              Sigma.casesOn snd fun t snd =>\n                Sigma.casesOn snd fun b snd =>\n                  Sigma.casesOn snd fun M snd =>\n                    Sigma.casesOn snd fun m snd =>\n                      Prod.casesOn snd fun x y =>\n                        have f := MonoidAlgebra.rTensorEquivAlgEquiv.invFun;\n                        f (x + y) = f x + f y",

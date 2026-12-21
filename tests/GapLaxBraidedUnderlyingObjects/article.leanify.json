@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapLaxBraidedUnderlyingObjects.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFLxBrUnObQInputOf C),\n  (CategoryTheory.LaxBraidedFunctor.forget.obj S.F).obj S.X = S.F.obj S.X",

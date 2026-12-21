@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapFreeBicategoryVerticalComposites.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallQuiver C] (S : JFFrBiVeCpQInputOf C),\n  (S.a.vcomp S.b).mk = CategoryTheory.CategoryStruct.comp S.a.mk S.b.mk",

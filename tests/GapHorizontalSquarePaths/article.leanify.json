@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapHorizontalSquarePaths.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFHzSqPaQInputOf C),\n  (S.a.hComp S.b).natTrans.app S.X =\n    CategoryTheory.CategoryStruct.comp (S.b.natTrans.app (S.T.obj S.X)) (S.V.map (S.a.natTrans.app S.X))",

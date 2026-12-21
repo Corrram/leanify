@@ -96,7 +96,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1033.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (z : JBAlgebraGaugeOf),\n  (let x := z.hK;\n    let x_1 := z.hL;\n    have x_2 := z.a;\n    (NormedAlgebra.toMulAlgebraNorm z.K z.L) ↑z.x) =\n    have x := z.hK;\n    have x := z.hL;\n    have x_1 := z.a;\n    ‖↑z.x‖",
@@ -118,7 +118,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1033.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (z : JBAlgebraGaugeOf),\n  have x := z.hK;\n  have x := z.hL;\n  have x := z.a;\n  z.q.toAlgebraNorm ↑z.x = z.q ↑z.x",
@@ -140,7 +140,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1033.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (z : JBAlgebraGaugeOf),\n  have x := z.hK;\n  have x := z.hL;\n  have x := z.a;\n  z.q.toSeminorm ↑z.x = z.q ↑z.x",

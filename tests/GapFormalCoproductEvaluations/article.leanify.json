@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapFormalCoproductEvaluations.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBFormalEvalMap),\n  Sigma.casesOn x fun C snd =>\n    Sigma.casesOn snd fun c snd =>\n      Sigma.casesOn snd fun J snd =>\n        Sigma.casesOn snd fun f snd =>\n          Prod.casesOn snd fun F snd =>\n            PLift.casesOn snd fun h =>\n              (CategoryTheory.Limits.FormalCoproduct.isColimitEvalMapCoconeCofan J f F).desc\n                  (((CategoryTheory.Limits.FormalCoproduct.eval C C).obj F).mapCocone\n                    (CategoryTheory.Limits.FormalCoproduct.cofan J f)) =\n                CategoryTheory.CategoryStruct.id\n                  (((CategoryTheory.Limits.FormalCoproduct.eval C C).obj F).mapCocone\n                      (CategoryTheory.Limits.FormalCoproduct.cofan J f)).pt",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapFormalCoproductEvaluations.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBFormalEvalOp),\n  Sigma.casesOn x fun C snd =>\n    Sigma.casesOn snd fun c snd =>\n      Sigma.casesOn snd fun J snd =>\n        Sigma.casesOn snd fun f snd =>\n          Prod.casesOn snd fun F snd =>\n            PLift.casesOn snd fun h =>\n              (CategoryTheory.Limits.FormalCoproduct.isLimitEvalMapConeCofanOp J f F).lift\n                  (((CategoryTheory.Limits.FormalCoproduct.evalOp C C).obj F).mapCone\n                    (CategoryTheory.Limits.FormalCoproduct.cofan J f).op) =\n                CategoryTheory.CategoryStruct.id\n                  (((CategoryTheory.Limits.FormalCoproduct.evalOp C C).obj F).mapCone\n                      (CategoryTheory.Limits.FormalCoproduct.cofan J f).op).pt",

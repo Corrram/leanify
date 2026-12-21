@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapRingDiagramAdditiveLimits.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBRingDiagramSection), Sigma.casesOn x fun J snd => Sigma.casesOn snd fun j F => 1 ∈ RingCat.sectionsSubring F",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapRingDiagramAdditiveLimits.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBRingAdditiveLimit),\n  Sigma.casesOn x fun J snd =>\n    Sigma.casesOn snd fun j snd =>\n      Sigma.casesOn snd fun F snd =>\n        Prod.casesOn snd fun s i =>\n          CategoryTheory.CategoryStruct.comp ((RingCat.forget₂AddCommGroupPreservesLimitsAux F).lift s)\n              (((CategoryTheory.forget₂ RingCat AddCommGrpCat).mapCone (RingCat.limitCone F)).π.app i) =\n            s.π.app i",

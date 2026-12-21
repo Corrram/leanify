@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapTwoSquareFactorizationExchange.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFTwoSqFacExQInputOf C),\n  let t := (CategoryTheory.TwoSquare.EquivalenceJ.functor S.w S.g).obj S.f;\n  let u := (CategoryTheory.TwoSquare.EquivalenceJ.inverse S.w S.g).obj t;\n  (CategoryTheory.StructuredArrow.right u).hom = (CategoryTheory.StructuredArrow.right S.f).hom ∧\n    (CategoryTheory.StructuredArrow.hom u).left = (CategoryTheory.StructuredArrow.hom S.f).left",

@@ -97,7 +97,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1061.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (z : JBLocalComparisonOf),\n  AlgebraicGeometry.LocallyRingedSpace.Hom.toShHom (AlgebraicGeometry.LocallyRingedSpace.isoOfSheafedSpaceIso z.e).hom =\n    z.e.hom",
@@ -119,7 +119,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1061.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (z : JBLocalComparisonOf),\n  (AlgebraicGeometry.LocallyRingedSpace.isoOfSheafedSpaceIso z.e).inv =\n    AlgebraicGeometry.LocallyRingedSpace.homOfSheafedSpaceHomOfIsIso z.e.inv",
@@ -141,7 +141,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1061.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (z : JBLocalComparisonOf),\n  CategoryTheory.CategoryStruct.comp (AlgebraicGeometry.LocallyRingedSpace.homOfSheafedSpaceHomOfIsIso z.e.hom)\n      (AlgebraicGeometry.LocallyRingedSpace.homOfSheafedSpaceHomOfIsIso z.e.inv) =\n    CategoryTheory.CategoryStruct.id z.X",

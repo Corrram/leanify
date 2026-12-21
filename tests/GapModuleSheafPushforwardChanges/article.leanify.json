@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapModuleSheafPushforwardChanges.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBContinuousSheafpushforwardNatIso),\n  Sigma.casesOn x fun C snd =>\n    Sigma.casesOn snd fun c snd =>\n      Sigma.casesOn snd fun J snd =>\n        Sigma.casesOn snd fun R snd =>\n          Sigma.casesOn snd fun S snd =>\n            Sigma.casesOn snd fun F snd =>\n              Sigma.casesOn snd fun fst snd =>\n                PLift.casesOn (motive := fun x =>\n                  (G : CategoryTheory.Functor C C) ×\n                      (_ : PLift (G.IsContinuous J J)) ×\n                        (S ⟶ (F.sheafPushforwardContinuous RingCat J J).obj R) × (G ≅ F) →\n                    Prop)\n                  fst\n                  (fun u snd =>\n                    Sigma.casesOn snd fun G snd =>\n                      Sigma.casesOn snd fun fst snd =>\n                        PLift.casesOn fst fun v =>\n                          Prod.casesOn snd fun f e =>\n                            have e_1 := SheafOfModules.pushforwardNatIso f e;\n                            CategoryTheory.CategoryStruct.comp e_1.hom e_1.inv =\n                              CategoryTheory.CategoryStruct.id (SheafOfModules.pushforward f))\n                  snd",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapModuleSheafPushforwardChanges.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBContinuousSheafpushforwardCongr₂),\n  Sigma.casesOn x fun C snd =>\n    Sigma.casesOn snd fun c snd =>\n      Sigma.casesOn snd fun J snd =>\n        Sigma.casesOn snd fun R snd =>\n          Sigma.casesOn snd fun S snd =>\n            Sigma.casesOn snd fun F snd =>\n              Sigma.casesOn snd fun fst snd =>\n                PLift.casesOn (motive := fun x =>\n                  (G : CategoryTheory.Functor C C) ×\n                      (_ : PLift (G.IsContinuous J J)) ×\n                        (S ⟶ (F.sheafPushforwardContinuous RingCat J J).obj R) × (G ≅ F) →\n                    Prop)\n                  fst\n                  (fun u snd =>\n                    Sigma.casesOn snd fun G snd =>\n                      Sigma.casesOn snd fun fst snd =>\n                        PLift.casesOn fst fun v =>\n                          Prod.casesOn snd fun f e =>\n                            have e_1 := SheafOfModules.pushforwardCongr₂ f e ⋯;\n                            CategoryTheory.CategoryStruct.comp e_1.hom e_1.inv =\n                              CategoryTheory.CategoryStruct.id (SheafOfModules.pushforward f))\n                  snd",

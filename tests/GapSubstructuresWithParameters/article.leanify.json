@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapSubstructuresWithParameters.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBSubstructureNames),\n  Sigma.casesOn x fun L snd =>\n    Sigma.casesOn snd fun s snd =>\n      Sigma.casesOn snd fun p snd =>\n        Subtype.casesOn snd fun A h => (L.lhomWithConstants ↑A).substructureReduct (p.withConstants h) = p",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapSubstructuresWithParameters.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBSubstructureClosureChoice),\n  Sigma.casesOn x fun L snd =>\n    Sigma.casesOn snd fun s p =>\n      have a := FirstOrder.Language.Substructure.gi L ℕ;\n      a.choice ↑p ⋯ = p",

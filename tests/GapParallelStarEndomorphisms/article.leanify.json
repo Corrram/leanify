@@ -97,7 +97,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapParallelStarEndomorphisms.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (R : Type) [inst : CommRing R] [inst_1 : StarRing R] (A : Type) [inst_2 : Ring A] [inst_3 : StarRing A]\n  [inst_4 : Algebra R A] [inst_5 : JAStarAlgebra R A] (x : ParallelStarInputs R A),\n  NonUnitalStarSubalgebra.comap (x.1.1.prod x.2.1) (x.1.2.prod x.2.2) =\n    NonUnitalStarSubalgebra.comap x.1.1 x.1.2 ⊓ NonUnitalStarSubalgebra.comap x.2.1 x.2.2",
@@ -119,7 +119,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapParallelStarEndomorphisms.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (R : Type) [inst : CommRing R] [inst_1 : StarRing R] (A : Type) [inst_2 : Ring A] [inst_3 : StarRing A]\n  [inst_4 : Algebra R A] [inst_5 : JAStarAlgebra R A] (x : RestrictedStarPair R A),\n  ((↑x.snd.1).codRestrict x.fst ⋯).equalizer ((↑x.snd.2).codRestrict x.fst ⋯) = (↑x.snd.1).equalizer ↑x.snd.2",

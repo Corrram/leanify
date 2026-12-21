@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapNaturalityPropertyComposites.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFNaPrCoQInputOf C),\n  CategoryTheory.MorphismProperty.naturalityProperty S.p (CategoryTheory.CategoryStruct.comp S.f S.g)",

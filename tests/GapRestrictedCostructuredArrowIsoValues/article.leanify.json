@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapRestrictedCostructuredArrowIsoValues.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFReCoArIsoVaVQInputOf C),\n  (CategoryTheory.MorphismProperty.CostructuredArrow.isoMk S.i ⋯ ⋯ ⋯).hom.left = S.i.hom",

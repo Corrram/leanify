@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapMorphismPropertyQuotientValues.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFMoPrQuVaVQInputOf C),\n  S.W.quotient S.R ((CategoryTheory.Quotient.functor S.R).map S.f) ↔ S.W S.f",

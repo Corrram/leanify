@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapRestrictedPushoutAdjunctionValues.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFRePuAdVlQInputOf C),\n  have i := (CategoryTheory.MorphismProperty.Under.mapPushoutAdj S.P S.Q S.f ⋯ ⋯).homEquiv S.A S.B;\n  ∀ (x : (CategoryTheory.MorphismProperty.Under.pushout S.P S.Q S.f).obj S.A ⟶ S.B), i.symm (i x) = x",

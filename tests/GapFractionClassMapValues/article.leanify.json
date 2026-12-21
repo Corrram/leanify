@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapFractionClassMapValues.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFFrClMaVQInputOf C),\n  (CategoryTheory.MorphismProperty.LeftFraction.Localization.Hom.mk S.f).map S.F ⋯ = S.f.map S.F ⋯",

@@ -123,7 +123,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapHeightOnePrimeCorrespondences.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBHeightOnePrime),\n  Sigma.casesOn x fun R snd =>\n    Sigma.casesOn snd fun r snd =>\n      Sigma.casesOn snd fun fst v => PLift.casesOn fst fun d => IsDedekindDomain.HeightOneSpectrum.ofPrime ⋯ = v",
@@ -145,7 +145,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapHeightOnePrimeCorrespondences.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBHeightMaximal),\n  Sigma.casesOn x fun R snd =>\n    Sigma.casesOn snd fun r snd =>\n      Sigma.casesOn snd fun fst snd =>\n        PLift.casesOn fst fun d =>\n          Prod.casesOn snd fun a v =>\n            have e := IsDedekindDomain.HeightOneSpectrum.equivMaximalSpectrum ⋯;\n            e.symm (e v) = v",
@@ -167,7 +167,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapHeightOnePrimeCorrespondences.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBHeightPullback),\n  Sigma.casesOn x fun R snd =>\n    Sigma.casesOn snd fun r snd =>\n      Sigma.casesOn snd fun fst snd =>\n        PLift.casesOn fst fun d =>\n          Sigma.casesOn snd fun S snd =>\n            Sigma.casesOn snd fun s snd =>\n              Sigma.casesOn snd fun fst snd =>\n                PLift.casesOn fst fun l =>\n                  Prod.casesOn snd fun e v =>\n                    (IsDedekindDomain.HeightOneSpectrum.equivOfRingEquiv e).symm v =\n                      IsDedekindDomain.HeightOneSpectrum.comap e.toRingHom ⋯ v",
@@ -189,7 +189,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapHeightOnePrimeCorrespondences.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBHeightUnder),\n  Sigma.casesOn x fun R snd =>\n    Sigma.casesOn snd fun r snd =>\n      Sigma.casesOn snd fun fst snd =>\n        PLift.casesOn fst fun d =>\n          Sigma.casesOn snd fun S snd =>\n            Sigma.casesOn snd fun s snd =>\n              Sigma.casesOn snd fun fst snd =>\n                PLift.casesOn fst fun l =>\n                  Sigma.casesOn snd fun a snd =>\n                    Prod.casesOn snd fun fst v =>\n                      PLift.casesOn fst fun u =>\n                        (IsDedekindDomain.HeightOneSpectrum.under R v).asIdeal = Ideal.under R v.asIdeal",

@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapStructuredFunctorComposition.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFStrFunComQInputOf C),\n  CategoryTheory.StructuredArrow.Hom.right\n      ((CategoryTheory.StructuredArrow.map₂CompMap₂Iso S.a S.u S.t S.v).hom.app S.A) =\n    CategoryTheory.CategoryStruct.id (S.F.obj (S.H.obj S.A.right))",

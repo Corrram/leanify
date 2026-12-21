@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapAdjoinedTerminalShapeValues.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) (S : JFAdTeShVaQInputOf C),\n  CategoryTheory.WithTerminal.widePullbackShapeEquiv.functor.obj (some S.i) =\n    CategoryTheory.WithTerminal.of { as := S.i }",

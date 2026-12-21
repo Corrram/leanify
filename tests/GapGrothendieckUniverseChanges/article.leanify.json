@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapGrothendieckUniverseChanges.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFGrUnChQInputOf C),\n  (CategoryTheory.Grothendieck.compAsSmallFunctorEquivalenceFunctor S.F).obj\n      ((CategoryTheory.Grothendieck.compAsSmallFunctorEquivalenceInverse S.F).obj S.X) =\n    S.X",

@@ -136,7 +136,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapFiniteGaloisRestrictions.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (F : Type) [inst : Field F] (E : Type) [inst_1 : Field E] [inst_2 : Algebra F E] [inst_3 : IsGalois F E]\n  (s : ChosenAlgebraAuto F E), InfiniteGalois.limitToAlgEquiv ((InfiniteGalois.algEquivToLimit F E) s) = s",
@@ -158,7 +158,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapFiniteGaloisRestrictions.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (F : Type) [inst : Field F] (E : Type) [inst_1 : Field E] [inst_2 : Algebra F E] [inst_3 : IsGalois F E]\n  (s : GaloisLimitPoint F E), (InfiniteGalois.algEquivToLimit F E) (InfiniteGalois.limitToAlgEquiv s) = s",
@@ -180,7 +180,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapFiniteGaloisRestrictions.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (F : Type) [inst : Field F] (E : Type) [inst_1 : Field E] [inst_2 : Algebra F E] [inst_3 : IsGalois F E]\n  (s : ChosenAlgebraAuto F E), (InfiniteGalois.continuousMulEquivToLimit F E) s = (InfiniteGalois.mulEquivToLimit F E) s",

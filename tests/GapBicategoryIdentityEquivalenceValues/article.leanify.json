@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapBicategoryIdentityEquivalenceValues.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallBicategory C] (S : JFBiIdEqVaQInputOf C),\n  (CategoryTheory.Bicategory.Equivalence.id S.X).hom = CategoryTheory.CategoryStruct.id S.X",

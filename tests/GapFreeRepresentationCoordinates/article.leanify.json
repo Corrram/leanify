@@ -97,7 +97,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapFreeRepresentationCoordinates.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBRegularActionModule),\n  Sigma.casesOn x fun R snd =>\n    Sigma.casesOn snd fun r snd =>\n      Sigma.casesOn snd fun G snd =>\n        Sigma.casesOn snd fun g x =>\n          have e := Representation.ofMulActionSelfAsModuleEquiv;\n          e (e.symm x) = x",
@@ -119,7 +119,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapFreeRepresentationCoordinates.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBFreeActionModule),\n  Sigma.casesOn x fun R snd =>\n    Sigma.casesOn snd fun r snd =>\n      Sigma.casesOn snd fun G snd =>\n        Sigma.casesOn snd fun g snd =>\n          Sigma.casesOn snd fun I x =>\n            have e := Representation.finsuppLEquivFreeAsModule R G I;\n            e.symm (e x) = x",
@@ -141,7 +141,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapFreeRepresentationCoordinates.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBFreeActionBasis),\n  Sigma.casesOn x fun R snd =>\n    Sigma.casesOn snd fun r snd =>\n      Sigma.casesOn snd fun G snd =>\n        Sigma.casesOn snd fun g snd =>\n          Sigma.casesOn snd fun I x =>\n            have e := (Representation.freeAsModuleBasis R G I).repr;\n            e.symm (e x) = x",

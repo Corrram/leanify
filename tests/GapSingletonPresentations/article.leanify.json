@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapSingletonPresentations.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBSingletonPresentationsLimit),\n  Sigma.casesOn x fun C snd =>\n    Sigma.casesOn snd fun c X =>\n      have p := CategoryTheory.Limits.LimitPresentation.self X;\n      p.isLimit.lift p.cone = CategoryTheory.CategoryStruct.id p.cone.pt",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapSingletonPresentations.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBSingletonPresentationsColimit),\n  Sigma.casesOn x fun C snd =>\n    Sigma.casesOn snd fun c X =>\n      have p := CategoryTheory.Limits.ColimitPresentation.self X;\n      p.isColimit.desc p.cocone = CategoryTheory.CategoryStruct.id { pt := X, ι := p.ι }.pt",

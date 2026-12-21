@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapIdentityPseudofunctorComparisons.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallBicategory C] (S : JFIdPsCpIQInputOf C),\n  ((CategoryTheory.Pseudofunctor.id C).mapComp S.f S.g).hom =\n    CategoryTheory.CategoryStruct.id (CategoryTheory.CategoryStruct.comp S.f S.g)",

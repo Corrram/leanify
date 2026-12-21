@@ -44,7 +44,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapDivisibleHullRules.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (D : HullFractionInput), ⟨D, (DivisibleHull.mk D.m D.s).liftOn D.f ⋯⟩ = ⟨D, D.f D.m D.s⟩",

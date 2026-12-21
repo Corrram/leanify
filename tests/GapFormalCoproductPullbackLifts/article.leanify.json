@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapFormalCoproductPullbackLifts.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBFormalCoproductPullbackLift),\n  Sigma.casesOn x fun C snd =>\n    Sigma.casesOn snd fun c snd =>\n      Sigma.casesOn snd fun X snd =>\n        Sigma.casesOn snd fun Y snd =>\n          Sigma.casesOn snd fun Z snd =>\n            Sigma.casesOn snd fun f snd =>\n              Sigma.casesOn snd fun g snd =>\n                Sigma.casesOn snd fun pb h =>\n                  (CategoryTheory.Limits.FormalCoproduct.isLimitPullbackCone f g pb h).lift\n                      (CategoryTheory.Limits.FormalCoproduct.pullbackCone f g pb) =\n                    CategoryTheory.CategoryStruct.id (CategoryTheory.Limits.FormalCoproduct.pullbackCone f g pb).pt",

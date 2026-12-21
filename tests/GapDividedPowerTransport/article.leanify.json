@@ -122,7 +122,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapDividedPowerTransport.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBDPExp),\n  Sigma.casesOn x fun R snd =>\n    Sigma.casesOn snd fun r snd =>\n      Sigma.casesOn snd fun I snd =>\n        Sigma.casesOn snd fun d snd => Prod.casesOn snd fun x y => d.exp (↑x + ↑y) = d.exp ↑x * d.exp ↑y",
@@ -144,7 +144,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapDividedPowerTransport.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBDPTransport),\n  Sigma.casesOn x fun R snd =>\n    Sigma.casesOn snd fun r snd =>\n      Sigma.casesOn snd fun I snd =>\n        Sigma.casesOn snd fun d e => (DividedPowers.equiv ⋯).symm (DividedPowers.ofRingEquiv ⋯ d) = d",
@@ -166,7 +166,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapDividedPowerTransport.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBDPComposition),\n  Sigma.casesOn x fun R snd =>\n    Sigma.casesOn snd fun r snd =>\n      Sigma.casesOn snd fun I snd =>\n        Sigma.casesOn snd fun d snd => Prod.casesOn snd fun f snd => Prod.casesOn snd fun h x => (f.comp h) x = f (h x)",
@@ -187,7 +187,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapDividedPowerTransport.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBDPId),\n  Sigma.casesOn x fun R snd =>\n    Sigma.casesOn snd fun r snd =>\n      Sigma.casesOn snd fun I snd => Sigma.casesOn snd fun d x => (DividedPowers.DPMorphism.id d) x = x",

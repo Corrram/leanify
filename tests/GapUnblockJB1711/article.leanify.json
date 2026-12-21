@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1711.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (z : JBModelClassMapOf),\n  have x := z.cat;\n  let x := z.mc;\n  have x_1 := z.dst;\n  have x_2 := ⋯;\n  HomotopicalAlgebra.leftHomotopyClassToHom z.L (HomotopicalAlgebra.LeftHomotopyClass.mk z.f) = z.L.map z.f",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1711.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (z : JBModelClassMapOf),\n  have x := z.cat;\n  let x := z.mc;\n  have x_1 := z.dst;\n  have x_2 := ⋯;\n  HomotopicalAlgebra.rightHomotopyClassToHom z.L (HomotopicalAlgebra.RightHomotopyClass.mk z.f) = z.L.map z.f",

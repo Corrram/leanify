@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapZeroPseudoelementMaps.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBZeroPseudoelementComparison),\n  Sigma.casesOn x fun C snd =>\n    Sigma.casesOn snd fun c snd =>\n      Sigma.casesOn snd fun a snd =>\n        Sigma.casesOn snd fun X snd =>\n          Sigma.casesOn snd fun Y f =>\n            CategoryTheory.Abelian.Pseudoelement.pseudoApply f CategoryTheory.Abelian.Pseudoelement.pseudoZero =\n              CategoryTheory.Abelian.Pseudoelement.pseudoZero",

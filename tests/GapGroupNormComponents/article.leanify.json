@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapGroupNormComponents.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBRepGroupNorm),\n  Sigma.casesOn x fun R snd =>\n    Sigma.casesOn snd fun r snd =>\n      Sigma.casesOn snd fun G snd =>\n        Sigma.casesOn snd fun g snd =>\n          Sigma.casesOn snd fun A snd =>\n            Prod.casesOn snd fun d x => (Rep.Hom.hom (Rep.normNatTrans.app A)) x = A.ρ.norm x",

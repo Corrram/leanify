@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapGrpCatConeFactoring.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBGrpCatConeFactor),\n  Sigma.casesOn x fun J snd =>\n    Sigma.casesOn snd fun j snd =>\n      Sigma.casesOn snd fun F snd =>\n        Prod.casesOn snd fun t i =>\n          CategoryTheory.CategoryStruct.comp ((GrpCat.limitConeIsLimit F).lift t) ((GrpCat.limitCone F).π.app i) =\n            t.π.app i",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapGrpCatConeFactoring.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBAddGrpCatConeFactor),\n  Sigma.casesOn x fun J snd =>\n    Sigma.casesOn snd fun j snd =>\n      Sigma.casesOn snd fun F snd =>\n        Prod.casesOn snd fun t i =>\n          CategoryTheory.CategoryStruct.comp ((AddGrpCat.limitConeIsLimit F).lift t) ((AddGrpCat.limitCone F).π.app i) =\n            t.π.app i",

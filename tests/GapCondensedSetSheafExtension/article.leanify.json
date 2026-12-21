@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapCondensedSetSheafExtension.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBCondensedSetStoneanExtension),\n  have S := x;\n  Nonempty (S ≅ (Condensed.StoneanCompHaus.equivalence (Type 1)).inverse.obj (CondensedSet.ofSheafStonean S.obj))",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapCondensedSetSheafExtension.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBCondensedSetProfiniteExtension),\n  have S := x;\n  Nonempty (S ≅ (Condensed.ProfiniteCompHaus.equivalence (Type 1)).inverse.obj (CondensedSet.ofSheafProfinite S.obj ⋯))",

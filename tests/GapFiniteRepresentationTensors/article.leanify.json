@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapFiniteRepresentationTensors.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBFiniteRepTensor),\n  Sigma.casesOn x fun R snd =>\n    Sigma.casesOn snd fun r snd =>\n      Sigma.casesOn snd fun G snd =>\n        Sigma.casesOn snd fun g snd =>\n          Sigma.casesOn snd fun A snd =>\n            Sigma.casesOn snd fun B x =>\n              have e := FDRep.dualTensorIsoLinHom A.ρ B;\n              (CategoryTheory.ConcreteCategory.hom e.hom.hom) ((CategoryTheory.ConcreteCategory.hom e.inv.hom) x) = x",

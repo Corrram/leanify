@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapYonedaExtensionLegs.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFYExtLQInputOf C),\n  CategoryTheory.CategoryStruct.comp ((CategoryTheory.Presheaf.coconeOfRepresentable S.P).ι.app (Opposite.op S.x))\n      (CategoryTheory.Presheaf.compULiftYonedaIsoULiftYonedaCompLan.presheafHom S.p S.P) =\n    CategoryTheory.Presheaf.compULiftYonedaIsoULiftYonedaCompLan.coconeApp S.p S.x",

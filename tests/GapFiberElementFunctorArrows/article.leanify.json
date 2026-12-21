@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapFiberElementFunctorArrows.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFFibEltArrQInputOf C),\n  ((CategoryTheory.GrothendieckTopology.Point.ofIsCofiltered.functor S.p).map S.f).hom = S.p.map S.f",

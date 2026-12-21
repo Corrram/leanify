@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapSpectrumFractionRestrictions.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBAffineFraction),\n  Sigma.casesOn x fun R snd =>\n    Sigma.casesOn snd fun U snd =>\n      Sigma.casesOn snd fun V snd =>\n        Prod.casesOn snd fun i f =>\n          AlgebraicGeometry.StructureSheaf.IsFraction f → AlgebraicGeometry.StructureSheaf.IsFraction fun x => f (i x)",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapSpectrumFractionRestrictions.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBProjectiveFraction),\n  Sigma.casesOn x fun R snd =>\n    Sigma.casesOn snd fun A snd =>\n      Sigma.casesOn snd fun g snd =>\n        Sigma.casesOn snd fun U snd =>\n          Sigma.casesOn snd fun V snd =>\n            Prod.casesOn snd fun i f =>\n              AlgebraicGeometry.ProjectiveSpectrum.StructureSheaf.IsFraction f →\n                AlgebraicGeometry.ProjectiveSpectrum.StructureSheaf.IsFraction fun x => f (i x)",

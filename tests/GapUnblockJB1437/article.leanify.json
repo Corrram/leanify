@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1437.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (E : Type) [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E] (z : JBLinearCompletionSampleOf E),\n  ((↑z.f).toAddMonoidHom.completion ⋯) (UniformSpace.Completion.toCompl z.x) = UniformSpace.Completion.toCompl (z.f z.x)",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1437.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (E : Type) [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E] (z : JBLinearCompletionSampleOf E),\n  Continuous ⇑((↑z.f).toAddMonoidHom.completion ⋯)",

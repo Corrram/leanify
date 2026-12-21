@@ -46,7 +46,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapExtendedTruncationBoundaries.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] [inst_1 : CategoryTheory.Preadditive C]\n  [inst_2 : CategoryTheory.Limits.HasZeroObject C] [inst_3 : PretriangulatedCat C] (S : JFExTrBdQInputOf C),\n  ((S.t.eTriangleLTGE.obj S.i).obj S.X).mor₃ = (S.t.eTruncGEδLT.app S.i).app S.X",

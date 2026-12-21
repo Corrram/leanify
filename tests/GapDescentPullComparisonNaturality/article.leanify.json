@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapDescentPullComparisonNaturality.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFDePuCpNaVQInputOf C),\n  have i := CategoryTheory.Pseudofunctor.DescentData.toDescentDataCompPullFunctorIso S.F ⋯;\n  CategoryTheory.CategoryStruct.comp\n      (((S.F.toDescentData S.a).comp (CategoryTheory.Pseudofunctor.DescentData.pullFunctor S.F ⋯)).map S.u)\n      (i.hom.app S.N) =\n    CategoryTheory.CategoryStruct.comp (i.hom.app S.M)\n      (((S.F.map S.p.op.toLoc).toFunctor.comp (S.F.toDescentData S.g)).map S.u)",

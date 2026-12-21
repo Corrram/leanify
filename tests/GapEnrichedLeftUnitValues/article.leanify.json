@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapEnrichedLeftUnitValues.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFEnLeftUnVQInputOf C),\n  (CategoryTheory.EnrichedCat.leftUnitor S.F).hom.out.app S.X = CategoryTheory.CategoryStruct.id (S.F.forget.obj S.X)",

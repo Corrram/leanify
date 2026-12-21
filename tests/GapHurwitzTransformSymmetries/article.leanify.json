@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapHurwitzTransformSymmetries.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBHurwitzEven),\n  Prod.casesOn x fun a s =>\n    have P := HurwitzZeta.hurwitzEvenFEPair a;\n    P.Λ₀ (↑P.k - s) = P.ε • P.symm.Λ₀ s",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapHurwitzTransformSymmetries.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBHurwitzOdd),\n  Prod.casesOn x fun a s =>\n    have P := HurwitzZeta.hurwitzOddFEPair a;\n    P.Λ₀ (↑P.k - s) = P.ε • P.symm.Λ₀ s",

@@ -123,7 +123,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapPlusSheafificationLifts.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (A : JFPlShLfQInputOf C),\n  CategoryTheory.CategoryStruct.comp A.f ((A.J.toPlusNatTrans Type).app A.Q) =\n    CategoryTheory.CategoryStruct.comp ((A.J.toPlusNatTrans Type).app A.P) ((A.J.plusFunctor Type).map A.f)",
@@ -145,7 +145,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapPlusSheafificationLifts.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (A : JFPlShLfQInputOf C),\n  A.J.plusMap (A.J.toPlus A.P) = A.J.toPlus (A.J.plusObj A.P)",
@@ -167,7 +167,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapPlusSheafificationLifts.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (A : JFPlShLfQSheafMapOf C),\n  CategoryTheory.CategoryStruct.comp ((↑A).J.toPlus (↑A).P) ((↑A).J.plusLift (↑A).f ⋯) = (↑A).f",
@@ -189,7 +189,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapPlusSheafificationLifts.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (A : JFPlShLfQSheafMapOf C),\n  CategoryTheory.CategoryStruct.comp ((↑A).J.toSheafify (↑A).P) ((↑A).J.sheafifyLift (↑A).f ⋯) = (↑A).f",

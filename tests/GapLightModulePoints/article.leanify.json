@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapLightModulePoints.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBLightTensorMap),\n  Sigma.casesOn x fun A snd =>\n    Sigma.casesOn snd fun B snd =>\n      Sigma.casesOn snd fun S f => (LightCondensed.ihomPoints ℤ A B S) ((LightCondensed.ihomPoints ℤ A B S).symm f) = f",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapLightModulePoints.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBLightSmallMap),\n  Sigma.casesOn x fun A snd =>\n    Sigma.casesOn snd fun B f =>\n      have e := (LightCondensed.equivSmall (ModuleCat ℤ)).fullyFaithfulFunctor.homEquiv;\n      e.symm (e f) = f",

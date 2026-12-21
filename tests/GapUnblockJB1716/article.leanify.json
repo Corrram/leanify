@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1716.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (z : JBFibrantResolutionArrowOf),\n  (let x := z.cat;\n    let x_1 := z.mc;\n    z.v\n      ((HomotopicalAlgebra.FibrantObject.HoCat.localizerMorphismResolution z.C).functor.obj\n        (HomotopicalAlgebra.FibrantObject.ι.obj z.X))) =\n    have x := z.cat;\n    have x := z.mc;\n    z.v (HomotopicalAlgebra.FibrantObject.HoCat.resolution.obj (HomotopicalAlgebra.FibrantObject.ι.obj z.X))",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1716.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (z : JBFibrantResolutionArrowOf),\n  let x := z.cat;\n  let x_1 := z.mc;\n  (HomotopicalAlgebra.FibrantObject.toHoCatLocalizerMorphism z.C).functor.map z.f =\n    HomotopicalAlgebra.FibrantObject.toHoCat.map z.f",

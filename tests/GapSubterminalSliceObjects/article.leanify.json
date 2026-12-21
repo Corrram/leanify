@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapSubterminalSliceObjects.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFSuTeSlQInputOf C),\n  ((CategoryTheory.subterminalsEquivMonoOverTerminal C).functor.obj S.X).obj.left = S.X.obj",

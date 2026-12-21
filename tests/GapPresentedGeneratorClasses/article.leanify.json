@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapPresentedGeneratorClasses.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (X : Type) (D : MarkedMonoidRelations X),\n  ⟨D.1, PresentedMonoid.of D.1 D.2⟩ = ⟨D.1, (PresentedMonoid.mk D.1) (FreeMonoid.of D.2)⟩",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapPresentedGeneratorClasses.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (X : Type) (D : MarkedAddMonoidRelations X),\n  ⟨D.1, PresentedAddMonoid.of D.1 D.2⟩ = ⟨D.1, (PresentedAddMonoid.mk D.1) (FreeAddMonoid.of D.2)⟩",

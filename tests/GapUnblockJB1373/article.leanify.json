@@ -97,7 +97,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1373.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (E : Type) [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace ℝ E] (z : JBRieszEvaluationOf E),\n  ((NormedSpace.inclusionInDoubleDualWeak ℝ E) ((toWeakSpace ℝ E) z.y)) ((InnerProductSpace.toDualMap ℝ E) z.x) =\n    ((NormedSpace.inclusionInDoubleDual ℝ E) z.y) ((InnerProductSpace.toDualMap ℝ E) z.x)",
@@ -119,7 +119,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1373.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (E : Type) [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace ℝ E] (z : JBRieszEvaluationOf E),\n  ContinuousAt (⇑(NormedSpace.inclusionInDoubleDualWeak ℝ E)) ((toWeakSpace ℝ E) z.y)",
@@ -141,7 +141,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1373.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (E : Type) [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace ℝ E] (z : JBRieszEvaluationOf E),\n  ‖(InnerProductSpace.toDualMap ℝ E) z.x‖ = ‖z.x‖",

@@ -97,7 +97,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapAffineSchemeStructureMaps.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBSchemeAlgebraMap),\n  Sigma.casesOn x fun R snd =>\n    Sigma.casesOn snd fun S a =>\n      AlgebraicGeometry.Spec.algebraMap ↑R ↑S = AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap ↑R ↑S))",
@@ -119,7 +119,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapAffineSchemeStructureMaps.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBSchemeGlobalSpectrum),\n  let R := x;\n  AlgebraicGeometry.Scheme.SpecΓIdentity.app R = AlgebraicGeometry.Scheme.ΓSpecIso R",
@@ -141,7 +141,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapAffineSchemeStructureMaps.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBStructureSchemeSheaf),\n  let R := x;\n  (AlgebraicGeometry.Spec R).sheaf = AlgebraicGeometry.Spec.structureSheaf ↑R",

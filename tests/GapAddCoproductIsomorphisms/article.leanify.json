@@ -97,7 +97,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapAddCoproductIsomorphisms.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (M : Type) [inst : AddMonoid M] (x : AddLeftAssociatedElement M),\n  ⟨⟨x.fst, ⟨x.snd.fst, (AddEquiv.coprodAssoc M ↑x.fst ↑x.snd.fst) x.snd.snd⟩⟩.fst,\n      ⟨⟨x.fst, ⟨x.snd.fst, (AddEquiv.coprodAssoc M ↑x.fst ↑x.snd.fst) x.snd.snd⟩⟩.snd.fst,\n        (AddEquiv.coprodAssoc M ↑⟨x.fst, ⟨x.snd.fst, (AddEquiv.coprodAssoc M ↑x.fst ↑x.snd.fst) x.snd.snd⟩⟩.fst\n              ↑⟨x.fst, ⟨x.snd.fst, (AddEquiv.coprodAssoc M ↑x.fst ↑x.snd.fst) x.snd.snd⟩⟩.snd.fst).symm\n          ⟨x.fst, ⟨x.snd.fst, (AddEquiv.coprodAssoc M ↑x.fst ↑x.snd.fst) x.snd.snd⟩⟩.snd.snd⟩⟩ =\n    x",
@@ -119,7 +119,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapAddCoproductIsomorphisms.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (M : Type) [inst : AddMonoid M] (x : AddLeftTrivialElement M),\n  (AddEquiv.punitCoprod M).symm ((AddEquiv.punitCoprod M) x) = x",
@@ -141,7 +141,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapAddCoproductIsomorphisms.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (M : Type) [inst : AddMonoid M] (x : AddRightTrivialElement M),\n  (AddEquiv.coprodPUnit M).symm ((AddEquiv.coprodPUnit M) x) = x",

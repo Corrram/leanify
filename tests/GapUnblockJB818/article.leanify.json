@@ -149,7 +149,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB818.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (E : Type) [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E] (z : JBAffineMotionOf E),\n  z.T.toIsometryEquiv z.p = z.T.toHomeomorph z.p",
@@ -171,7 +171,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB818.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (E : Type) [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E] (z : JBAffineMotionOf E),\n  z.T.toContinuousAffineEquiv z.p = z.T z.p",
@@ -193,7 +193,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB818.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (E : Type) [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E] (z : JBAffineMotionOf E),\n  (z.T.trans z.L.toAffineIsometryEquiv) z.p = z.L (z.T z.p)",
@@ -215,7 +215,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB818.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (E : Type) [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E] (z : JBAffineMotionOf E),\n  z.T ((AffineIsometryEquiv.constVAdd ℝ E z.v) z.p) =\n    (AffineIsometryEquiv.vaddConst ℝ (z.T z.p)) (z.T.linearIsometryEquiv z.v)",
@@ -237,7 +237,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB818.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (E : Type) [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E] (z : JBAffineMotionOf E),\n  z.T.linearIsometryEquiv ((AffineIsometryEquiv.constVSub ℝ z.p) z.v) =\n    (AffineIsometryEquiv.constVSub ℝ (z.T z.p)) (z.T z.v)",

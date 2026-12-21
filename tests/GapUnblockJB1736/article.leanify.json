@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1736.Proofs",
    "meaningful": "True",
    "lean": "∀ (z : JBProductHornSuccessorIndexOf), ↑⋯.δ.dim = ↑z.s.d",
    "justification": "GapUnblockJB1736.Proofs.proof0",
@@ -92,7 +92,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1736.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (z : JBProductHornSuccessorIndexOf), SSet.prodStdSimplex.pairingCore.IsIndex z.s.x ⋯ z.s.index.succ",

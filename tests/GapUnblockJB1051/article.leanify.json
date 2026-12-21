@@ -123,7 +123,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1051.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (z : JBStalkComparisonOf),\n  let x := z.hC;\n  have x_1 := ⋯;\n  CategoryTheory.CategoryStruct.comp\n      (((TopCat.Presheaf.pushforward z.C z.f).obj z.F).germ z.V ((CategoryTheory.ConcreteCategory.hom z.f) z.x) ⋯)\n      (TopCat.Presheaf.stalkPushforward z.C z.f z.F z.x) =\n    z.F.germ ((TopologicalSpace.Opens.map z.f).obj z.V) z.x ⋯",
@@ -145,7 +145,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1051.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (z : JBStalkComparisonOf),\n  have x := z.hC;\n  have x := ⋯;\n  (TopCat.Presheaf.stalkPullbackIso z.C z.f z.G z.x).hom = TopCat.Presheaf.stalkPullbackHom z.C z.f z.G z.x",
@@ -167,7 +167,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1051.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (z : JBStalkComparisonOf),\n  let x := z.hC;\n  have x_1 := ⋯;\n  CategoryTheory.CategoryStruct.comp (((TopCat.Presheaf.pullback z.C z.f).obj z.G).germ z.U z.x ⋯)\n      (TopCat.Presheaf.stalkPullbackInv z.C z.f z.G z.x) =\n    TopCat.Presheaf.germToPullbackStalk z.C z.f z.G z.U z.x ⋯",
@@ -189,7 +189,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1051.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (z : JBStalkComparisonOf),\n  let x := z.hC;\n  have x_1 := ⋯;\n  CategoryTheory.CategoryStruct.comp (TopCat.Presheaf.stalkPullbackHom z.C z.f z.G z.x)\n      (TopCat.Presheaf.stalkPullbackInv z.C z.f z.G z.x) =\n    CategoryTheory.CategoryStruct.id (z.G.stalk ((CategoryTheory.ConcreteCategory.hom z.f) z.x))",

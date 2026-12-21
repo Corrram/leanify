@@ -70,7 +70,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1700.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (z : JBSimplexZeroShiftOf),\n  ↑↑((SimplexCategory.Hom.toOrderHom (SSet.Augmented.StandardSimplex.shift z.f)) z.i.succ) =\n    ↑↑((SimplexCategory.Hom.toOrderHom z.f) z.i)",
@@ -92,7 +92,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1700.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (z : JBSimplexZeroShiftOf), (SimplexCategory.Hom.toOrderHom (SSet.Augmented.StandardSimplex.shift z.f)) 0 = 0",

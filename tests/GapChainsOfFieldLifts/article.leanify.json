@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapChainsOfFieldLifts.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBExtendibleLiftChain),\n  Sigma.casesOn x fun K snd =>\n    Sigma.casesOn snd fun k snd =>\n      Sigma.casesOn snd fun L snd =>\n        Sigma.casesOn snd fun l snd =>\n          Sigma.casesOn snd fun b snd =>\n            Sigma.casesOn snd fun E snd =>\n              Sigma.casesOn snd fun m snd =>\n                Sigma.casesOn snd fun c snd =>\n                  Sigma.casesOn snd fun S snd =>\n                    Prod.casesOn snd fun fst snd =>\n                      PLift.casesOn fst fun a =>\n                        Prod.casesOn snd fun fst snd =>\n                          PLift.casesOn fst fun b₁ =>\n                            Prod.casesOn snd fun fst snd =>\n                              PLift.casesOn fst fun h =>\n                                PLift.casesOn snd fun w => (IntermediateField.Lifts.union S h).IsExtendible",

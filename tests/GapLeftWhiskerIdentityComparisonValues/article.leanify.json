@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapLeftWhiskerIdentityComparisonValues.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFLeWhIdCvQInputOf C),\n  (CategoryTheory.Functor.whiskeringLeftObjIdIso.hom.app S.F).app S.X = CategoryTheory.CategoryStruct.id (S.F.obj S.X)",

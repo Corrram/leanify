@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapBranchingTreeCoordinates.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBFiniteArityTree),\n  have t := x;\n  have e := WType.equivSigma fun n => Fin n;\n  e.symm (e t) = t ∧ 0 < WType.depth t",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapBranchingTreeCoordinates.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBNaturalConstructor),\n  have a := x;\n  have e := WType.NatαEquivPUnitSumPUnit;\n  e.symm (e a) = a",

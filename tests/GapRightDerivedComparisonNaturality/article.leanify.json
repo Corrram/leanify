@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapRightDerivedComparisonNaturality.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFRiDeCoNaVQInputOf C),\n  have e := S.G.rightDerivedUnique S.H S.u S.v S.W;\n  CategoryTheory.CategoryStruct.comp (S.G.map S.f) (e.hom.app S.Y) =\n    CategoryTheory.CategoryStruct.comp (e.hom.app S.X) (S.H.map S.f)",

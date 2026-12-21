@@ -97,7 +97,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapAddFreeWordRelabeling.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (X : Type) (x : AddMonoidRelabel X),\n  (FreeAddMonoid.recOn x.2 0 fun a x_1 r => FreeAddMonoid.of (x.1 a) + r) = (FreeAddMonoid.freeAddMonoidCongr x.1) x.2",
@@ -119,7 +119,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapAddFreeWordRelabeling.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (X : Type) (x : AddMonoidLetterWord X),\n  FreeAddMonoid.equivWithZeroFreeAddSemigroup.symm (FreeAddMonoid.equivWithZeroFreeAddSemigroup x) = x",
@@ -141,7 +141,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapAddFreeWordRelabeling.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (X : Type) (x : AddMonoidLetterWord X),\n  (FreeAddMonoid.casesOn x 0 fun x t => t) = FreeAddMonoid.ofList (List.drop 1 (FreeAddMonoid.toList x))",

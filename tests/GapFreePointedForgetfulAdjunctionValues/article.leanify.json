@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapFreePointedForgetfulAdjunctionValues.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (S : JFFrPoFoAdVlQInputOf),\n  have i := typeToPointedForgetAdjunction.homEquiv S.X S.Y;\n  ∀ (x : typeToPointed.obj S.X ⟶ S.Y), i.symm (i x) = x",

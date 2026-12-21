@@ -123,7 +123,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapSymmetricPartitionLaws.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBPartitionPolynomial0),\n  Sigma.casesOn x fun R snd =>\n    Sigma.casesOn snd fun r snd =>\n      Sigma.casesOn snd fun I snd =>\n        Sigma.casesOn snd fun t snd =>\n          Sigma.casesOn snd fun d snd =>\n            Sigma.casesOn snd fun n snd =>\n              PLift.casesOn snd fun h =>\n                MvPolynomial.esymmPart I R (Nat.Partition.indiscrete n) = MvPolynomial.esymm I R n",
@@ -145,7 +145,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapSymmetricPartitionLaws.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBPartitionPolynomial1),\n  Sigma.casesOn x fun R snd =>\n    Sigma.casesOn snd fun r snd =>\n      Sigma.casesOn snd fun I snd =>\n        Sigma.casesOn snd fun t snd =>\n          Sigma.casesOn snd fun d snd =>\n            Sigma.casesOn snd fun n snd =>\n              PLift.casesOn snd fun h =>\n                MvPolynomial.hsymmPart I R (Nat.Partition.indiscrete n) = MvPolynomial.hsymm I R n",
@@ -167,7 +167,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapSymmetricPartitionLaws.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBPartitionPolynomial2),\n  Sigma.casesOn x fun R snd =>\n    Sigma.casesOn snd fun r snd =>\n      Sigma.casesOn snd fun I snd =>\n        Sigma.casesOn snd fun t snd =>\n          Sigma.casesOn snd fun d snd =>\n            Sigma.casesOn snd fun n snd =>\n              PLift.casesOn snd fun h =>\n                MvPolynomial.psumPart I R (Nat.Partition.indiscrete n) = MvPolynomial.psum I R n",
@@ -189,7 +189,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapSymmetricPartitionLaws.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBMonomialSymmetry),\n  Sigma.casesOn x fun R snd =>\n    Sigma.casesOn snd fun r snd =>\n      Sigma.casesOn snd fun I snd =>\n        Sigma.casesOn snd fun t snd =>\n          Sigma.casesOn snd fun d snd => Sigma.casesOn snd fun n μ => (MvPolynomial.msymm I R μ).IsSymmetric",

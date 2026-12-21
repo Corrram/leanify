@@ -97,7 +97,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapFreeIntertwiningMaps.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBRegularIntertwiner),\n  Sigma.casesOn x fun R snd =>\n    Sigma.casesOn snd fun r snd =>\n      Sigma.casesOn snd fun M snd =>\n        Sigma.casesOn snd fun m snd =>\n          Sigma.casesOn snd fun a snd =>\n            Sigma.casesOn snd fun G snd =>\n              Sigma.casesOn snd fun g snd =>\n                Sigma.casesOn snd fun ρ x =>\n                  have e := ρ.leftRegularMapEquiv;\n                  e (e.symm x) = x",
@@ -119,7 +119,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapFreeIntertwiningMaps.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBFreeIntertwiner),\n  Sigma.casesOn x fun R snd =>\n    Sigma.casesOn snd fun r snd =>\n      Sigma.casesOn snd fun M snd =>\n        Sigma.casesOn snd fun m snd =>\n          Sigma.casesOn snd fun a snd =>\n            Sigma.casesOn snd fun G snd =>\n              Sigma.casesOn snd fun g snd =>\n                Sigma.casesOn snd fun ρ snd =>\n                  Sigma.casesOn snd fun I x =>\n                    have e := ρ.freeLiftLEquiv I;\n                    e (e.symm x) = x",
@@ -141,7 +141,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapFreeIntertwiningMaps.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBFreeLiftGenerator),\n  Sigma.casesOn x fun R snd =>\n    Sigma.casesOn snd fun r snd =>\n      Sigma.casesOn snd fun M snd =>\n        Sigma.casesOn snd fun m snd =>\n          Sigma.casesOn snd fun a snd =>\n            Sigma.casesOn snd fun G snd =>\n              Sigma.casesOn snd fun g snd =>\n                Sigma.casesOn snd fun ρ snd =>\n                  Sigma.casesOn snd fun I snd =>\n                    Prod.casesOn snd fun f snd =>\n                      Prod.casesOn snd fun i snd =>\n                        Prod.casesOn snd fun z c =>\n                          ((ρ.freeLift f) fun₀ | i => MonoidAlgebra.single z c) = c • (ρ z) (f i)",

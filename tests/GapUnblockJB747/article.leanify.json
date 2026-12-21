@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB747.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (p : JBUnitVariationOf),\n  let x := p.r;\n  have x_1 := ⋯;\n  ↑(Units.oneSub p.t ⋯) = 1 - p.t",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB747.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (p : JBUnitVariationOf),\n  let x := p.r;\n  have x_1 := ⋯;\n  p.x.add p.t ⋯ = p.x.ofNearby (↑p.x + p.t) ⋯",

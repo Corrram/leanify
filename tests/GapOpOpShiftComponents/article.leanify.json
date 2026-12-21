@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapOpOpShiftComponents.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFOpOpShCpQInputOf C),\n  (CategoryTheory.Pretriangulated.Opposite.OpOpCommShift.iso C S.n).hom.app S.X =\n    CategoryTheory.CategoryStruct.comp\n      ((CategoryTheory.Pretriangulated.shiftFunctorOpIso C (-S.n) S.n ⋯).hom.app (Opposite.op S.X)).op\n      ((CategoryTheory.Pretriangulated.shiftFunctorOpIso Cᵒᵖ S.n (-S.n) ⋯).inv.app (Opposite.op (Opposite.op S.X)))",

@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapEnrichedIdentityFunctorValues.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFEnIdFnVQInputOf C),\n  (CategoryTheory.EnrichedFunctor.forgetId C S.D).hom.app S.X = CategoryTheory.CategoryStruct.id S.X",

@@ -70,7 +70,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB736.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (z : JBSumMappingOf),\n  let x := z.t;\n  have x_1 := ⋯;\n  let x_2 := z.s;\n  have e := ContinuousMap.sigmaCodHomeomorph z.X z.Y;\n  e.symm (e z.f) = z.f",
@@ -92,7 +92,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB736.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (z : JBSumMappingOf),\n  have x := z.t;\n  have x_1 := z.s;\n  have e := Homeomorph.sigmaProdDistrib;\n  ∀ (x_2 : z.X), (e (z.f x_2, x_2)).snd.2 = x_2",

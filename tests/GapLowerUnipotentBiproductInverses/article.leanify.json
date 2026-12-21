@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapLowerUnipotentBiproductInverses.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFLowerUnBiIQInputOf C),\n  (CategoryTheory.Biprod.unipotentLower S.f).inv = (CategoryTheory.Biprod.unipotentLower (-S.f)).hom",

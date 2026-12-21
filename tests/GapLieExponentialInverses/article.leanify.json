@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapLieExponentialInverses.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBLieNilExponent),\n  Sigma.casesOn x fun R snd =>\n    Sigma.casesOn snd fun r snd =>\n      Sigma.casesOn snd fun L snd =>\n        Sigma.casesOn snd fun l snd =>\n          Sigma.casesOn snd fun a snd =>\n            Sigma.casesOn snd fun i snd =>\n              Sigma.casesOn snd fun D snd =>\n                Sigma.casesOn snd fun h x =>\n                  have e := D.exp ⋯;\n                  e.symm (e x) = x",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapLieExponentialInverses.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBLieDerivationMap),\n  Sigma.casesOn x fun R snd =>\n    Sigma.casesOn snd fun r snd =>\n      Sigma.casesOn snd fun L snd =>\n        Sigma.casesOn snd fun l snd =>\n          Sigma.casesOn snd fun a snd =>\n            Prod.casesOn snd fun D snd =>\n              Prod.casesOn snd fun x y =>\n                have f := LieDerivation.Simps.apply D;\n                f (x + y) = f x + f y",

@@ -97,7 +97,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapReesFiltrationIntersections.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBFiltrationReesMembership),\n  Sigma.casesOn x fun R snd =>\n    Sigma.casesOn snd fun r snd =>\n      Sigma.casesOn snd fun M snd =>\n        Sigma.casesOn snd fun m snd =>\n          Sigma.casesOn snd fun a snd =>\n            Sigma.casesOn snd fun I snd => Prod.casesOn snd fun F f => f ∈ F.submodule ↔ ∀ (i : ℕ), f.coeff i ∈ F.N i",
@@ -119,7 +119,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapReesFiltrationIntersections.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBReesIntersection),\n  Sigma.casesOn x fun R snd =>\n    Sigma.casesOn snd fun r snd =>\n      Sigma.casesOn snd fun M snd =>\n        Sigma.casesOn snd fun m snd =>\n          Sigma.casesOn snd fun a snd =>\n            Sigma.casesOn snd fun I snd =>\n              Prod.casesOn snd fun F G => (Ideal.Filtration.submoduleInfHom M I) (F ⊓ G) = F.submodule ⊓ G.submodule",
@@ -141,7 +141,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapReesFiltrationIntersections.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBReesTrivial),\n  Sigma.casesOn x fun R snd =>\n    Sigma.casesOn snd fun r snd =>\n      Sigma.casesOn snd fun M snd =>\n        Sigma.casesOn snd fun m snd =>\n          Sigma.casesOn snd fun a snd =>\n            Sigma.casesOn snd fun I snd => Prod.casesOn snd fun N n => (I.trivialFiltration N).N n = N",

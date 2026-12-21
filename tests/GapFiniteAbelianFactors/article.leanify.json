@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapFiniteAbelianFactors.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (I : Type) [inst : Finite I] (D : AbelianProductAtIndex I),\n  ⟨D.1,\n      ⟨D.2,\n        CategoryTheory.CategoryStruct.comp (AddCommGrpCat.biproductIsoPi D.1).inv\n          (CategoryTheory.Limits.biproduct.π D.1 D.2)⟩⟩ =\n    ⟨D.1, ⟨D.2, AddCommGrpCat.ofHom (Pi.evalAddMonoidHom (fun i => ↑(D.1 i)) D.2)⟩⟩",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapFiniteAbelianFactors.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (I : Type) [inst : Finite I] (D : AbelianProductAtIndex I),\n  ⟨D.1, ⟨D.2, (AddCommGrpCat.HasLimit.productLimitCone D.1).cone.π.app { as := D.2 }⟩⟩ =\n    ⟨D.1, ⟨D.2, AddCommGrpCat.ofHom (Pi.evalAddMonoidHom (fun i => ↑(D.1 i)) D.2)⟩⟩",

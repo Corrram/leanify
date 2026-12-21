@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapRightLiftIdentityUnitors.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallBicategory C] (S : JFRiLiIdUnVaQInputOf C),\n  (CategoryTheory.Bicategory.RightLift.alongId S.f).counit = (CategoryTheory.Bicategory.rightUnitor S.f).hom",

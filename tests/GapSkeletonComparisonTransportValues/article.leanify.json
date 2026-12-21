@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapSkeletonComparisonTransportValues.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFSkeCoTrVQInputOf C),\n  have i := CategoryTheory.fromSkeletonToSkeletonIso S.X;\n  have j := CategoryTheory.fromSkeletonToSkeletonIso S.Y;\n  CategoryTheory.CategoryStruct.comp i.inv\n      (CategoryTheory.CategoryStruct.comp\n        (CategoryTheory.CategoryStruct.comp i.hom (CategoryTheory.CategoryStruct.comp S.f j.inv)) j.hom) =\n    S.f",

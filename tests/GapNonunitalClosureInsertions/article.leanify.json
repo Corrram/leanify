@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapNonunitalClosureInsertions.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBNonunitalClosure0), Sigma.casesOn x fun R snd => Sigma.casesOn snd fun r x => NonUnitalSubring.closure ↑x = x",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapNonunitalClosureInsertions.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBNonunitalClosure1),\n  Sigma.casesOn x fun R snd => Sigma.casesOn snd fun r x => NonUnitalSubsemiring.closure ↑x = x",

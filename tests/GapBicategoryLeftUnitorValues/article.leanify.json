@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapBicategoryLeftUnitorValues.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallBicategory C] (S : JFBileftUnVQInputOf C),\n  (CategoryTheory.Bicategory.leftUnitorNatIsoCat S.A S.B).hom.toNatTrans.app S.f =\n    (CategoryTheory.Bicategory.leftUnitorNatIso S.A S.B).hom.app S.f",

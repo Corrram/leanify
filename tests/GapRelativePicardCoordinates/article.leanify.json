@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapRelativePicardCoordinates.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBRelativePicardClass),\n  Sigma.casesOn x fun R snd =>\n    Sigma.casesOn snd fun r snd =>\n      Sigma.casesOn snd fun A snd =>\n        Sigma.casesOn snd fun s snd =>\n          Sigma.casesOn snd fun u snd =>\n            Prod.casesOn snd fun fst x =>\n              PLift.casesOn fst fun h =>\n                have e := Submodule.unitsQuotEquivRelPic R A;\n                e (e.symm x) = x",

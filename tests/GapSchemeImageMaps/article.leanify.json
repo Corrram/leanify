@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapSchemeImageMaps.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBSchemeImageFactorization),\n  Sigma.casesOn x fun X snd =>\n    Sigma.casesOn snd fun Y f =>\n      CategoryTheory.CategoryStruct.comp (AlgebraicGeometry.Scheme.Hom.toImage f)\n          (AlgebraicGeometry.Scheme.Hom.imageι f) =\n        f",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapSchemeImageMaps.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBSchemeImageGluing),\n  Sigma.casesOn x fun X snd =>\n    Sigma.casesOn snd fun Y f => AlgebraicGeometry.Scheme.Hom.toImageAux f = AlgebraicGeometry.Scheme.Hom.toImage f",

@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapInjectiveDescentHomotopies.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBInjectiveDescentZero),\n  Sigma.casesOn x fun C snd =>\n    Sigma.casesOn snd fun c snd =>\n      Sigma.casesOn snd fun a snd =>\n        Sigma.casesOn snd fun X snd =>\n          Sigma.casesOn snd fun Y snd =>\n            Sigma.casesOn snd fun P snd =>\n              Sigma.casesOn snd fun Q snd =>\n                Subtype.casesOn snd fun g h => (CategoryTheory.InjectiveResolution.descHomotopyZero g h).hom 0 0 = 0",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapInjectiveDescentHomotopies.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBInjectiveDescents),\n  Sigma.casesOn x fun C snd =>\n    Sigma.casesOn snd fun c snd =>\n      Sigma.casesOn snd fun a snd =>\n        Sigma.casesOn snd fun X snd =>\n          Sigma.casesOn snd fun Y snd =>\n            Sigma.casesOn snd fun P snd =>\n              Sigma.casesOn snd fun Q snd =>\n                Sigma.casesOn snd fun f snd =>\n                  Sigma.casesOn snd fun g snd =>\n                    Sigma.casesOn snd fun k snd =>\n                      PLift.casesOn snd fun down =>\n                        And.casesOn down fun h l =>\n                          (CategoryTheory.InjectiveResolution.descHomotopy f g k h l).hom 0 0 = 0",

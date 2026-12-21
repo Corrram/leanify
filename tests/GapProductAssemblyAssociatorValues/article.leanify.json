@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapProductAssemblyAssociatorValues.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFPrAsAsVQInputOf C),\n  ((CategoryTheory.prod.prodFunctorToFunctorProdAssociator S.D S.E S.J C).hom.app ((S.F, S.G), S.H)).app S.X =\n    CategoryTheory.CategoryStruct.id\n      ((((CategoryTheory.prod.associativity (CategoryTheory.Functor C S.D) (CategoryTheory.Functor C S.E)\n                      (CategoryTheory.Functor C S.J)).functor.comp\n                (((CategoryTheory.Functor.id (CategoryTheory.Functor C S.D)).prod\n                      (CategoryTheory.prodFunctorToFunctorProd C S.E S.J)).comp\n                  (CategoryTheory.prodFunctorToFunctorProd C S.D (S.E × S.J)))).obj\n            ((S.F, S.G), S.H)).obj\n        S.X)",

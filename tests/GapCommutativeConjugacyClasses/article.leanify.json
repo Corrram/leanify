@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapCommutativeConjugacyClasses.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (D : MulCommutativeConjugacyInput), ⟨D, ConjClasses.mkEquiv D.v⟩ = ⟨D, ConjClasses.mk D.v⟩",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapCommutativeConjugacyClasses.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (D : AddCommutativeConjugacyInput), ⟨D, AddConjClasses.mkEquiv D.v⟩ = ⟨D, AddConjClasses.mk D.v⟩",

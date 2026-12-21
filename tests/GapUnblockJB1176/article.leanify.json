@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1176.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (E : Type) [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E] (z : JBDualMomentOf E),\n  (have x := z.m;\n    have x := ⋯;\n    ((ProbabilityTheory.uncenteredCovarianceBilinDual z.μ) z.f) z.g) =\n    have x := z.m;\n    ∫ (x : E), z.f x * z.g x ∂z.μ",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1176.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (E : Type) [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E] (z : JBDualMomentOf E),\n  have x := z.m;\n  have x := ⋯;\n  ‖((ProbabilityTheory.uncenteredCovarianceBilinDual z.μ) z.f) z.g‖ ≤ ‖z.f‖ * ‖z.g‖ * ∫ (x : E), ‖x‖ ^ 2 ∂z.μ",

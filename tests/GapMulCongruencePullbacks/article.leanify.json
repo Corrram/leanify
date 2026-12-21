@@ -136,7 +136,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapMulCongruencePullbacks.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (X : Type) [inst : Monoid X] (Y : Type) [inst_1 : Monoid Y] (D : MulMarkedPullback X Y),\n  (have r := D.1;\n    let e := D.2.1;\n    have z := D.2.2;\n    ⟨r, (r.comapQuotientEquivOfSurj e.toMonoidHom ⋯) ↑z⟩) =\n    let r := D.1;\n    let e := D.2.1;\n    have z := D.2.2;\n    ⟨r, (Con.congr e ⋯) ↑z⟩",
@@ -158,7 +158,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapMulCongruencePullbacks.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (X : Type) [inst : Monoid X] (Y : Type) [inst_1 : Monoid Y] (D : MulMarkedPullback X Y),\n  (let r := D.1;\n    let e := D.2.1;\n    have z := D.2.2;\n    ⟨r, ↑((r.comapQuotientEquiv e.toMonoidHom) ↑z)⟩) =\n    let r := D.1;\n    let e := D.2.1;\n    have z := D.2.2;\n    ⟨r, (Con.congr e ⋯) ↑z⟩",
@@ -180,7 +180,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapMulCongruencePullbacks.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (X : Type) [inst : Monoid X] (Y : Type) [inst_1 : Monoid Y] (D : MulMarkedPullback X Y),\n  (let r := D.1;\n    have e := D.2.1;\n    have z := D.2.2;\n    ⟨r, ↑((Con.quotientKerEquivRange (r.mk'.comp e.toMonoidHom)) ↑z)⟩) =\n    let r := D.1;\n    let e := D.2.1;\n    have z := D.2.2;\n    ⟨r, (Con.congr e ⋯) ↑z⟩",

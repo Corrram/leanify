@@ -97,7 +97,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapFormalGroupAxes.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBFormalAxis0), Sigma.casesOn x fun R snd => Sigma.casesOn snd fun r F => F.Xzero = PowerSeries.X",
@@ -119,7 +119,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapFormalGroupAxes.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBFormalAxis1), Sigma.casesOn x fun R snd => Sigma.casesOn snd fun r F => F.zeroX = PowerSeries.X",
@@ -141,7 +141,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapFormalGroupAxes.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBFormalGroupCoefficients),\n  Sigma.casesOn x fun R snd =>\n    Sigma.casesOn snd fun r snd =>\n      Sigma.casesOn snd fun S snd =>\n        Sigma.casesOn snd fun s snd =>\n          Prod.casesOn snd fun F f => (F.map f).toPowerSeries = (MvPowerSeries.map f) F.toPowerSeries",

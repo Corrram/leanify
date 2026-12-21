@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapPullbackShiftAdjunctionUnitFormulas.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFPbShAdUQInputOf C),\n  (CategoryTheory.PullbackShift.adjunction S.p S.e).unit =\n    CategoryTheory.CategoryStruct.comp (CategoryTheory.NatTrans.PullbackShift.natIsoId C S.p).hom\n      (CategoryTheory.CategoryStruct.comp (CategoryTheory.PullbackShift.natTrans S.p S.e.unit)\n        (CategoryTheory.NatTrans.PullbackShift.natIsoComp S.p S.F S.G).hom)",

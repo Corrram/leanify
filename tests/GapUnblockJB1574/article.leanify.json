@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1574.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (E : Type) [inst : TopologicalSpace E] (z : JBVAddSheetChartOf E),\n  (have x := z.tb;\n    let x := z.gp;\n    let x_1 := z.act;\n    have x_2 := ⋯;\n    let x_3 := z.tg;\n    have x_4 := ⋯;\n    have e := ⋯.trivializationOfVAddDisjoint ⋯ z.U ⋯ ⋯;\n    e.source) =\n    z.f ⁻¹' z.f '' z.U",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1574.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (E : Type) [inst : TopologicalSpace E] (z : JBVAddSheetChartOf E),\n  have x := z.tb;\n  let x := z.gp;\n  let x_1 := z.act;\n  have x_2 := ⋯;\n  let x_3 := z.tg;\n  have x_4 := ⋯;\n  have e := ⋯.trivializationOfVAddDisjoint ⋯ z.U ⋯ ⋯;\n  IsOpen e.source",

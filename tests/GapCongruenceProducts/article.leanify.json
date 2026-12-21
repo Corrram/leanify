@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapCongruenceProducts.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBCongruenceGen), Sigma.casesOn x fun M snd => Sigma.casesOn snd fun a r => (Con.gi M).choice ⇑r ⋯ = r",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapCongruenceProducts.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBCongruencePi),\n  Sigma.casesOn x fun M snd =>\n    Sigma.casesOn snd fun a snd =>\n      Sigma.casesOn snd fun I snd =>\n        Prod.casesOn snd fun r snd => Prod.casesOn snd fun x y => (Con.pi r) x y ↔ ∀ (i : I), (r i) (x i) (y i)",

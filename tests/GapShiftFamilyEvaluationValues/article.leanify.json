@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapShiftFamilyEvaluationValues.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFShFaEvVaVQInputOf C),\n  (CategoryTheory.SingleFunctors.evaluation C S.D S.i).map S.f = S.f.hom S.i",

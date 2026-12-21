@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapStarSubsemiringCarriers.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (D : NonUnitalStarFamilyCarrierInput),\n  ⟨D, (NonUnitalStarSubsemiring.ofClass D.U).copy D.S ⋯⟩ = ⟨D, NonUnitalStarSubsemiring.ofClass D.U⟩",
@@ -92,7 +92,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapStarSubsemiringCarriers.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (D : StarFamilyCarrierInput), ⟨D, (StarSubsemiring.ofClass D.U).copy D.S ⋯⟩ = ⟨D, StarSubsemiring.ofClass D.U⟩",

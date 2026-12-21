@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapRestrictedSliceIsoRecovery.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFResSlIsoRecQInputOf C),\n  (CategoryTheory.MorphismProperty.Over.isoMk S.e ⋯).hom.left = S.e.hom",

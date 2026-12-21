@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapModularExpansionData.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBModularExpansionSum),\n  Sigma.casesOn x fun k snd =>\n    Prod.casesOn snd fun f g =>\n      have q := ModularForm.qExpansionAddHom JBModularExpansionSumProperty._proof_1 one_mem_strictPeriods_SL k;\n      q (f + g) = q f + q g",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapModularExpansionData.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBCuspByConstant),\n  Sigma.casesOn x fun k snd => Prod.casesOn snd fun fst z => Subtype.casesOn fst fun f h => (f.toCuspForm h) z = f z",

@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapPreservationComponents.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFPrCmpTQLimitInputOf C),\n  (CategoryTheory.preservesLimitNatIso S.G).hom.app S.F = (CategoryTheory.preservesLimitIso S.G S.F).hom",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapPreservationComponents.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFPrCmpTQColimitInputOf C),\n  (CategoryTheory.preservesColimitNatIso S.G).hom.app S.F = (CategoryTheory.preservesColimitIso S.G S.F).hom",

@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapActionCategoryPointRecovery.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) (S : JFAcCatPtRecQInputOf C),\n  CategoryTheory.ActionCategory.back ((CategoryTheory.actionAsFunctor S.M C).elementsMk () S.x) = S.x",

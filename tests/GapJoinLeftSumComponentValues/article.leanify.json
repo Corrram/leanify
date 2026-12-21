@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapJoinLeftSumComponentValues.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFJoLeSuCoVQInputOf C),\n  (CategoryTheory.Join.inlCompFromSum C S.D).hom.app S.X =\n    CategoryTheory.CategoryStruct.id\n      (((CategoryTheory.Sum.inl_ C S.D).comp (CategoryTheory.Join.fromSum C S.D)).obj S.X)",

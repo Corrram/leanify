@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapCoverArrowPrecomposition.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFCvArPcQInputOf C),\n  (S.I.precomp S.g).f = CategoryTheory.CategoryStruct.comp S.g S.I.f",

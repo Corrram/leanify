@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapLaxModificationIdentityValues.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallBicategory C] (S : JFLaMoIdeVaQInputOf C),\n  (CategoryTheory.Lax.LaxTrans.Modification.id S.u).app S.X = CategoryTheory.CategoryStruct.id (S.u.app S.X)",

@@ -97,7 +97,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1305.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (E : Type) [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E] (z : JBDualProductsOf E),\n  (QuadraticForm.dualProd ℝ E) (z.Q.toDualProd (z.x, z.y)) = (QuadraticMap.prod z.Q (-z.Q)) (z.x, z.y)",
@@ -119,7 +119,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1305.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (E : Type) [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E] (z : JBDualProductsOf E),\n  (z.Q.toDualProd (z.x, z.y)).2 = z.x - z.y",
@@ -141,7 +141,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1305.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (E : Type) [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E] (z : JBDualProductsOf E),\n  (QuadraticMap.prod (QuadraticForm.dualProd ℝ E) (QuadraticForm.dualProd ℝ E))\n      (QuadraticForm.dualProdProdIsometry (z.g, z.x, z.y)) =\n    z.g (z.x, z.y)",

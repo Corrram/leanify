@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapSingleObjectDirectedDiagrams.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFSnObDiDaQInputOf C),\n  (CategoryTheory.IsCardinalFiltered.exists_cardinal_directed.Diagram.single S.X).P S.Y ↔ S.X = S.Y",

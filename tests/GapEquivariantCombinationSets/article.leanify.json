@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapEquivariantCombinationSets.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (G : Type) [inst : Group G] [inst_1 : Finite G] (x : FiniteGroupArrangement G),\n  ↑↑((Set.powersetCard.mulActionHom_of_embedding G G x.fst) x.snd) = ↑(Finset.map x.snd Finset.univ)",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapEquivariantCombinationSets.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (G : Type) [inst : Group G] [inst_1 : Finite G] (x : FiniteGroupArrangement G),\n  (let x_1 := Fintype.ofFinite G;\n    have z := (Set.powersetCard.mulActionHom_of_embedding G G x.fst) x.snd;\n    ↑↑((Set.powersetCard.mulActionHom_compl G G ⋯) z)) =\n    have x_1 := Fintype.ofFinite G;\n    have z := (Set.powersetCard.mulActionHom_of_embedding G G x.fst) x.snd;\n    ↑(↑z)ᶜ",

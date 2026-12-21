@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapRightOppositeAdjunctionUnits.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFOppRightAdjUnQInputOf C),\n  have b := S.a.rightOp;\n  b.unit = CategoryTheory.NatTrans.unop S.a.counit ∧ b.counit = CategoryTheory.NatTrans.op S.a.unit",

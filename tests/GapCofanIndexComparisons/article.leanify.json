@@ -97,7 +97,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapCofanIndexComparisons.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBCofanReindex),\n  Sigma.casesOn x fun C snd =>\n    Sigma.casesOn snd fun c snd =>\n      Sigma.casesOn snd fun I snd =>\n        Sigma.casesOn snd fun F snd =>\n          Sigma.casesOn snd fun t snd =>\n            Prod.casesOn snd fun e x =>\n              have e_1 := CategoryTheory.Limits.Cofan.isColimitEquivOfEquiv e t;\n              e_1.symm (e_1 x) = x",
@@ -119,7 +119,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapCofanIndexComparisons.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBCofanMapCone),\n  Sigma.casesOn x fun C snd =>\n    Sigma.casesOn snd fun c snd =>\n      Sigma.casesOn snd fun I snd =>\n        Sigma.casesOn snd fun F snd =>\n          Sigma.casesOn snd fun t snd =>\n            Sigma.casesOn snd fun G x =>\n              have e := CategoryTheory.Limits.Cofan.isColimitMapCoconeEquiv G F t;\n              e.symm (e x) = x",
@@ -141,7 +141,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapCofanIndexComparisons.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBCofanBuild),\n  Sigma.casesOn x fun C snd =>\n    Sigma.casesOn snd fun c snd =>\n      Sigma.casesOn snd fun I snd =>\n        Sigma.casesOn snd fun F snd =>\n          Sigma.casesOn snd fun t snd =>\n            Prod.casesOn snd fun h s => (CategoryTheory.Limits.Cofan.IsColimit.mk t h.desc ⋯ ⋯).desc s = h.desc s",

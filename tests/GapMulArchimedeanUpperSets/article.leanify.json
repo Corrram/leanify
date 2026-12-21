@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapMulArchimedeanUpperSets.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (X : Type) [inst : CommGroup X] [inst_1 : LinearOrder X] [inst_2 : IsOrderedCommGroupOf X]\n  (x : MulNonemptyArchUpper X), ↑(MulArchimedeanClass.subsemigroup ↑x) = ↑(MulArchimedeanClass.subgroup ↑x)",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapMulArchimedeanUpperSets.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (X : Type) [inst : CommGroup X] [inst_1 : LinearOrder X] [inst_2 : IsOrderedCommGroupOf X] (x : MulFiniteArchUpper X),\n  ↑(FiniteMulArchimedeanClass.subgroup x) =\n    ↑(MulArchimedeanClass.subsemigroup (FiniteMulArchimedeanClass.toUpperSetMulArchimedeanClass x))",

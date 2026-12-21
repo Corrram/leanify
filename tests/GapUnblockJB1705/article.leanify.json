@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1705.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (z : JBPrismFiltrationOf),\n  SSet.prodStdSimplex₁.intersectionNondeg z.i z.j = SSet.prodStdSimplex₁.intersectionNondeg z.j z.i",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1705.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (z : JBPrismFiltrationOf), SSet.prodStdSimplex₁.intersectionNondeg z.i z.j ≤ SSet.prodStdSimplex₁.filtration z.i",

@@ -44,7 +44,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapFreeQuiverIdentityValues.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (S : JFFrQuIdVQInputOf),\n  (CategoryTheory.Cat.freeMapIdIso S.A).hom.app S.X =\n    CategoryTheory.CategoryStruct.id ((CategoryTheory.Cat.freeMap (𝟭q S.A)).obj S.X)",

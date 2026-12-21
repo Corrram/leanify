@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapCyclicCharacterValues.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (G : Type) [inst : AddCommGroup G] (x : G),\n  (CharacterModule.ofSpanSingleton x) ⟨x, ⋯⟩ =\n    (CharacterModule.int.divByNat (if addOrderOf x = 0 then 2 else addOrderOf x)) 1",

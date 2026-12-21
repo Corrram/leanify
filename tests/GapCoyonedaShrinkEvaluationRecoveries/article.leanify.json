@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapCoyonedaShrinkEvaluationRecoveries.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFCoYoShEvVlQInputOf C),\n  have i := (CategoryTheory.shrinkCoyonedaCompEvaluationCompUliftFunctorIsoUliftFunctor S.Y).app S.X;\n  CategoryTheory.CategoryStruct.comp i.hom i.inv =\n    CategoryTheory.CategoryStruct.id\n      ((CategoryTheory.shrinkCoyoneda.{0, 0, 0}.comp\n            (((CategoryTheory.evaluation C Type).obj S.Y).comp CategoryTheory.uliftFunctor.{0, 0})).obj\n        S.X)",

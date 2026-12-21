@@ -97,7 +97,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapCoinductionAdjunctions.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBRepCoindAdjunction),\n  Sigma.casesOn x fun R snd =>\n    Sigma.casesOn snd fun r snd =>\n      Sigma.casesOn snd fun G snd =>\n        Sigma.casesOn snd fun g snd =>\n          Sigma.casesOn snd fun H snd =>\n            Sigma.casesOn snd fun h snd =>\n              Sigma.casesOn snd fun φ snd =>\n                Sigma.casesOn snd fun A snd =>\n                  Sigma.casesOn snd fun B x =>\n                    have e := Rep.resCoindHomEquiv.{0, 0, 0, 0} φ B A;\n                    e.symm (e x) = x",
@@ -119,7 +119,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapCoinductionAdjunctions.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBRepCoindTranspose),\n  Sigma.casesOn x fun R snd =>\n    Sigma.casesOn snd fun r snd =>\n      Sigma.casesOn snd fun G snd =>\n        Sigma.casesOn snd fun g snd =>\n          Sigma.casesOn snd fun H snd =>\n            Sigma.casesOn snd fun h snd =>\n              Sigma.casesOn snd fun φ snd =>\n                Sigma.casesOn snd fun A snd =>\n                  Sigma.casesOn snd fun B snd =>\n                    Prod.casesOn snd fun f snd =>\n                      Prod.casesOn snd fun x y =>\n                        have f := Rep.Hom.hom (Rep.resCoindToHom φ B A f);\n                        f (x + y) = f x + f y",
@@ -141,7 +141,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapCoinductionAdjunctions.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBRepCoindRegularAction),\n  Sigma.casesOn x fun R snd =>\n    Sigma.casesOn snd fun r snd =>\n      Sigma.casesOn snd fun G snd =>\n        Sigma.casesOn snd fun g snd =>\n          Sigma.casesOn snd fun H snd =>\n            Sigma.casesOn snd fun h snd =>\n              Sigma.casesOn snd fun φ snd =>\n                Sigma.casesOn snd fun A snd =>\n                  Prod.casesOn snd fun z snd =>\n                    Prod.casesOn snd fun x y =>\n                      have f := (Representation.coind' φ A) z;\n                      f (x + y) = f x + f y",

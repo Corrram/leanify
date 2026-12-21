@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapSpreadingRationalMaps.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBSpreadingGeneric),\n  Sigma.casesOn x fun X snd =>\n    Sigma.casesOn snd fun Y snd =>\n      Sigma.casesOn snd fun S snd =>\n        Sigma.casesOn snd fun a snd =>\n          Sigma.casesOn snd fun b snd =>\n            Sigma.casesOn snd fun h snd =>\n              Prod.casesOn snd fun l f =>\n                (AlgebraicGeometry.Scheme.RationalMap.ofFunctionField a b ↑f ⋯).fromFunctionField = ↑f",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapSpreadingRationalMaps.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBRationalExtension),\n  Sigma.casesOn x fun X snd =>\n    Sigma.casesOn snd fun Y snd =>\n      Sigma.casesOn snd fun S snd =>\n        Sigma.casesOn snd fun a snd =>\n          Sigma.casesOn snd fun b snd =>\n            Sigma.casesOn snd fun h snd =>\n              Prod.casesOn snd fun l f =>\n                have E := AlgebraicGeometry.Scheme.RationalMap.equivFunctionField a b;\n                E.symm (E f) = f",

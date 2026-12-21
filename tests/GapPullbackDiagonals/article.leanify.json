@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapPullbackDiagonals.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBPullbackSquare),\n  Prod.casesOn x fun f g =>\n    Function.PullbackSelf.map_fst ⁻¹' Function.pullbackDiagonal f = Function.pullbackDiagonal Function.Pullback.snd",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapPullbackDiagonals.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBPullbackInclusion),\n  Prod.casesOn x fun f g =>\n    Function.mapPullback (⇑g) id ⇑g ⋯ ⋯ ⁻¹' Function.pullbackDiagonal f = Function.pullbackDiagonal (f ∘ ⇑g)",

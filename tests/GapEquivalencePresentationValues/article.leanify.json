@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapEquivalencePresentationValues.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFEqPrEfVlQInputOf C),\n  (CategoryTheory.Functor.equivalenceEffectivePresentation S.e S.X).f = S.e.counit.app S.X",

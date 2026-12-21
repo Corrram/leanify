@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapAddGroupExtensionSections.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBAddGroupExtensionSection),\n  Sigma.casesOn x fun N snd =>\n    Sigma.casesOn snd fun n snd =>\n      Sigma.casesOn snd fun E snd =>\n        Sigma.casesOn snd fun e snd =>\n          Sigma.casesOn snd fun G snd =>\n            Sigma.casesOn snd fun g snd => Prod.casesOn snd fun S x => S.rightHom (S.surjInvRightHom x) = x",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapAddGroupExtensionSections.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBAddGroupExtensionReverse),\n  Sigma.casesOn x fun N snd =>\n    Sigma.casesOn snd fun n snd =>\n      Sigma.casesOn snd fun E snd =>\n        Sigma.casesOn snd fun e snd =>\n          Sigma.casesOn snd fun G snd =>\n            Sigma.casesOn snd fun g snd =>\n              Sigma.casesOn snd fun D snd =>\n                Sigma.casesOn snd fun d snd =>\n                  Sigma.casesOn snd fun S snd =>\n                    Sigma.casesOn snd fun T snd =>\n                      Prod.casesOn snd fun f x => AddGroupExtension.Equiv.Simps.symm_apply f (f x) = x",

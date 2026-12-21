@@ -97,7 +97,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapConjugacyClassImages.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (D : MulConjClassTransportInput), ⟨D, ConjClasses.map D.f (ConjClasses.mk D.x)⟩ = ⟨D, ConjClasses.mk (D.f D.x)⟩",
@@ -119,7 +119,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapConjugacyClassImages.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (D : MulConjClassTransportInput), ⟨D, ConjClasses.noncenter D.N⟩ = ⟨D, {c | c.carrier.Nontrivial}⟩",
@@ -141,7 +141,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapConjugacyClassImages.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (D : AddConjClassTransportInput),\n  ⟨D, AddConjClasses.map D.f (AddConjClasses.mk D.x)⟩ = ⟨D, AddConjClasses.mk (D.f D.x)⟩",

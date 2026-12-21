@@ -97,7 +97,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapRootQuotientGenerators.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBRootalgHomOfDvd),\n  Sigma.casesOn x fun R snd =>\n    Sigma.casesOn snd fun r snd =>\n      Sigma.casesOn snd fun S snd =>\n        Sigma.casesOn snd fun s snd =>\n          Sigma.casesOn snd fun a snd =>\n            Sigma.casesOn snd fun f snd =>\n              Sigma.casesOn snd fun g snd =>\n                PLift.casesOn snd fun h => (AdjoinRoot.algHomOfDvd R f g h) (AdjoinRoot.root f) = AdjoinRoot.root g",
@@ -119,7 +119,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapRootQuotientGenerators.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBRootalgEquivOfAssociated),\n  Sigma.casesOn x fun R snd =>\n    Sigma.casesOn snd fun r snd =>\n      Sigma.casesOn snd fun S snd =>\n        Sigma.casesOn snd fun s snd =>\n          Sigma.casesOn snd fun a snd =>\n            Sigma.casesOn snd fun f snd =>\n              Sigma.casesOn snd fun g snd =>\n                PLift.casesOn snd fun h =>\n                  (AdjoinRoot.algEquivOfAssociated R f g h) (AdjoinRoot.root f) = AdjoinRoot.root g",
@@ -141,7 +141,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapRootQuotientGenerators.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBRootalgEquivOfEq),\n  Sigma.casesOn x fun R snd =>\n    Sigma.casesOn snd fun r snd =>\n      Sigma.casesOn snd fun S snd =>\n        Sigma.casesOn snd fun s snd =>\n          Sigma.casesOn snd fun a snd =>\n            Sigma.casesOn snd fun f snd =>\n              Sigma.casesOn snd fun g snd =>\n                PLift.casesOn snd fun h => (AdjoinRoot.algEquivOfEq R f g h) (AdjoinRoot.root f) = AdjoinRoot.root g",

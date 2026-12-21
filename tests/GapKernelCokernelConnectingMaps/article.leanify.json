@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapKernelCokernelConnectingMaps.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBKernelCokernelConnecting),\n  Sigma.casesOn x fun C snd =>\n    Sigma.casesOn snd fun c snd =>\n      Sigma.casesOn snd fun a snd =>\n        Sigma.casesOn snd fun X snd =>\n          Sigma.casesOn snd fun Y snd =>\n            Sigma.casesOn snd fun Z snd =>\n              Prod.casesOn snd fun f g =>\n                CategoryTheory.kernelCokernelCompSequence.δ f g =\n                  -CategoryTheory.CategoryStruct.comp (CategoryTheory.Limits.kernel.ι g)\n                      (CategoryTheory.Limits.cokernel.π f)",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapKernelCokernelConnectingMaps.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBKernelCokernelSequence),\n  Sigma.casesOn x fun C snd =>\n    Sigma.casesOn snd fun c snd =>\n      Sigma.casesOn snd fun a snd =>\n        Sigma.casesOn snd fun X snd =>\n          Sigma.casesOn snd fun Y snd =>\n            Sigma.casesOn snd fun Z snd =>\n              Prod.casesOn snd fun f g =>\n                CategoryTheory.Mono\n                  ((CategoryTheory.kernelCokernelCompSequence f g).map' 0 1 JBKernelCokernelSequenceProperty._proof_4\n                    JBKernelCokernelSequenceProperty._proof_5)",

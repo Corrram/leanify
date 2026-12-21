@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapConcreteArrowHomRecovery.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFCoArHoRQInputOf C),\n  have e := CategoryTheory.ConcreteCategory.homEquiv;\n  e.symm (e S.f) = S.f",

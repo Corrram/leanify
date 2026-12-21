@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapDirectedTerminalExtensions.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFDirTeExQInputOf C),\n  (CategoryTheory.IsCardinalFiltered.exists_cardinal_directed.D₂ S.D ⋯ S.u).P S.X",

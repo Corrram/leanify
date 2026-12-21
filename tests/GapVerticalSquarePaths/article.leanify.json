@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapVerticalSquarePaths.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFVtSqPaQInputOf C),\n  (S.a.vComp S.b).natTrans.app S.X =\n    CategoryTheory.CategoryStruct.comp (S.V.map (S.a.natTrans.app S.X)) (S.b.natTrans.app (S.L.obj S.X))",

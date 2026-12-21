@@ -149,7 +149,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB973.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (z : JBTruncationTowerOf), (SSet.sk z.n).map z.f = (SSet.Truncated.sk z.n).map ((SSet.truncation z.n).map z.f)",
@@ -171,7 +171,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB973.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (z : JBTruncationTowerOf), (SSet.cosk z.n).map z.f = (SSet.Truncated.cosk z.n).map ((SSet.truncation z.n).map z.f)",
@@ -193,7 +193,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB973.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (z : JBTruncationTowerOf),\n  have e := (SSet.skAdj z.n).homEquiv ((SSet.truncation z.n).obj z.X) z.Y;\n  e (e.symm ((SSet.truncation z.n).map z.f)) = (SSet.truncation z.n).map z.f",
@@ -215,7 +215,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB973.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (z : JBTruncationTowerOf),\n  (SSet.Truncated.sk.fullyFaithful z.n).preimage ((SSet.Truncated.sk z.n).map ((SSet.truncation z.n).map z.f)) =\n    (SSet.truncation z.n).map z.f",
@@ -237,7 +237,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB973.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (z : JBTruncationTowerOf),\n  (SSet.Truncated.cosk.fullyFaithful z.n).preimage ((SSet.Truncated.cosk z.n).map ((SSet.truncation z.n).map z.f)) =\n    (SSet.truncation z.n).map z.f",

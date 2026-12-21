@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapConjugateEndomorphisms.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFCnEnMoQInputOf C),\n  S.i.conj (CategoryTheory.CategoryStruct.comp S.f S.g) =\n    CategoryTheory.CategoryStruct.comp (S.i.conj S.f) (S.i.conj S.g)",

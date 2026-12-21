@@ -70,7 +70,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapAbelianGeneratorEvaluation.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (D : AbelianGeneratorPoint), ⟨D, (CategoryTheory.ConcreteCategory.hom (AddCommGrpCat.asHom D.snd)) 1⟩ = ⟨D, D.snd⟩",
@@ -91,7 +91,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapAbelianGeneratorEvaluation.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (D : AbelianGeneratorPoint),\n  ⟨D, D.fst.uliftZMultiplesAddEquiv (AddCommGrpCat.ofHom ((uliftZMultiplesHom ↑D.fst) D.snd))⟩ = ⟨D, D.snd⟩",

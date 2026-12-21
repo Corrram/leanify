@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapCostructuredPreProjectionComparisonValues.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFCoPrPjCoVlQInputOf C),\n  have i := CategoryTheory.CostructuredArrow.map₂IsoPreEquivalenceInverseCompProj S.F S.G S.X S.Y S.u;\n  CategoryTheory.CategoryStruct.comp i.hom i.inv =\n    CategoryTheory.CategoryStruct.id\n      (CategoryTheory.CostructuredArrow.map₂ (CategoryTheory.CategoryStruct.id (S.F.comp S.G)) S.u)",

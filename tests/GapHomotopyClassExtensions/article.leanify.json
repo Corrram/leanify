@@ -58,7 +58,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapHomotopyClassExtensions.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] [inst_1 : CategoryTheory.Abelian C] (x : HomotopyImageInput C),\n  ⟨x, (x.e.extendHomotopyFunctor C).map ((HomotopyCategory.quotient C x.c).map x.f)⟩ =\n    ⟨x, (HomotopyCategory.quotient C x.d).map (HomologicalComplex.extendMap x.f x.e)⟩",

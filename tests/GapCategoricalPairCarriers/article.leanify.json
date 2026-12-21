@@ -70,7 +70,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapCategoricalPairCarriers.Proofs",
    "meaningful": "True",
    "lean": "∀ (X Y : JFSetCatOf), (CategoryTheory.Limits.Types.binaryProductCone X Y).pt = (X × Y)",
    "justification": "GapCategoricalPairCarriers.Proofs.proof0",
@@ -90,7 +90,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapCategoricalPairCarriers.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (X Y : JFSetCatOf), (CategoryTheory.Limits.Types.binaryCoproductCocone X Y).pt = (X ⊕ Y)",

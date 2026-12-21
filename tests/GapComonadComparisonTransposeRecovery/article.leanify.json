@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapComonadComparisonTransposeRecovery.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFComonadCpTrRecQInputOf C),\n  have e := (CategoryTheory.Comonad.ComonadicityInternal.comparisonAdjunction S.u).homEquiv S.Y S.X;\n  e.symm (e S.f) = S.f",

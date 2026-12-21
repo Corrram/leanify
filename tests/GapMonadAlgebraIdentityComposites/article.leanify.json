@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapMonadAlgebraIdentityComposites.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFMoAlIdCQInputOf C),\n  ((CategoryTheory.Monad.Algebra.Hom.id S.X).comp S.f).f = S.f.f",

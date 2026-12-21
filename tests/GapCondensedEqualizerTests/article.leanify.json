@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapCondensedEqualizerTests.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBExplicitCompHaus),\n  Sigma.casesOn x fun F snd => Prod.casesOn snd fun h e => (Condensed.ofSheafCompHaus F ⋯).obj = F",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapCondensedEqualizerTests.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBExplicitLightProfinite),\n  Sigma.casesOn x fun F snd => Prod.casesOn snd fun h e => (LightCondensed.ofSheafLightProfinite F ⋯).obj = F",

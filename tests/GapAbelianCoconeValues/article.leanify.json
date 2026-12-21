@@ -97,7 +97,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapAbelianCoconeValues.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (X : Type) [inst : SmallCategory X] (D : AbelianMarkedCocone X),\n  ⟨D,\n      (AddCommGrpCat.Colimits.Quot.desc D.fst D.snd.1)\n        ((AddCommGrpCat.Colimits.Quot.ι D.fst D.snd.2.fst) D.snd.2.snd)⟩ =\n    ⟨D, (CategoryTheory.ConcreteCategory.hom (D.snd.1.ι.app D.snd.2.fst)) D.snd.2.snd⟩",
@@ -119,7 +119,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapAbelianCoconeValues.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (X : Type) [inst : SmallCategory X] (D : AbelianMarkedCocone X),\n  ⟨D,\n      (CategoryTheory.ConcreteCategory.hom\n          ((AddCommGrpCat.Colimits.toCocone D.fst (AddCommGrpCat.Colimits.Quot.desc D.fst D.snd.1)).ι.app D.snd.2.fst))\n        D.snd.2.snd⟩ =\n    ⟨D, (CategoryTheory.ConcreteCategory.hom (D.snd.1.ι.app D.snd.2.fst)) D.snd.2.snd⟩",
@@ -141,7 +141,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapAbelianCoconeValues.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (X : Type) [inst : SmallCategory X] (D : AbelianMarkedCocone X),\n  ⟨D,\n      (CategoryTheory.ConcreteCategory.hom ((AddCommGrpCat.Colimits.colimitCoconeIsColimit D.fst).desc D.snd.1))\n        ((CategoryTheory.ConcreteCategory.hom ((AddCommGrpCat.Colimits.colimitCocone D.fst).ι.app D.snd.2.fst))\n          D.snd.2.snd)⟩ =\n    ⟨D, (CategoryTheory.ConcreteCategory.hom (D.snd.1.ι.app D.snd.2.fst)) D.snd.2.snd⟩",

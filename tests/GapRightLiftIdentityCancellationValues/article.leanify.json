@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapRightLiftIdentityCancellationValues.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallBicategory C] (S : JFRiLiIdCaVaQInputOf C),\n  (S.y.whiskerIdCancel S.u).left =\n    CategoryTheory.CategoryStruct.comp (CategoryTheory.Bicategory.leftUnitor S.x.lift).inv S.u.left",

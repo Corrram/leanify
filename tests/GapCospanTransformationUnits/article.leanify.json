@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapCospanTransformationUnits.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFCsTrUnQInputOf C),\n  S.t.leftUnitor.hom.base.app S.X = CategoryTheory.CategoryStruct.id (S.t.base.obj S.X)",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapCospanTransformationUnits.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFCsTrUnQInputOf C),\n  S.t.rightUnitor.hom.base.app S.X = CategoryTheory.CategoryStruct.id (S.t.base.obj S.X)",

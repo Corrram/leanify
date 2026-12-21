@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1477.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (E : Type) [inst : TopologicalSpace E] (z : JBRelativeLiftTrackOf E),\n  have x := z.ts;\n  have x := z.tb;\n  have x := ⋯;\n  ∀ (y : E), (⋯.liftHomotopyRel z.F ⋯ ⋯ ⋯) (1, y) = z.v y",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1477.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (E : Type) [inst : TopologicalSpace E] (z : JBRelativeLiftTrackOf E),\n  have x := z.ts;\n  have x := z.tb;\n  have x := ⋯;\n  (⋯.liftHomotopyRel z.F ⋯ ⋯ ⋯) (z.t, z.x) = z.u z.x",

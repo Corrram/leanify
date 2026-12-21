@@ -97,7 +97,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapSpectrumZeroLocusComparisons.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBIdealQuotientZero),\n  Sigma.casesOn x fun R snd =>\n    Sigma.casesOn snd fun r snd =>\n      Sigma.casesOn snd fun I p =>\n        have e := I.primeSpectrumQuotientOrderIsoZeroLocus;\n        e.symm (e p) = p",
@@ -119,7 +119,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapSpectrumZeroLocusComparisons.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBSurjPrimeZero),\n  Sigma.casesOn x fun R snd =>\n    Sigma.casesOn snd fun r snd =>\n      Sigma.casesOn snd fun S snd =>\n        Sigma.casesOn snd fun s snd =>\n          Sigma.casesOn snd fun f snd =>\n            Prod.casesOn snd fun h p =>\n              have e := Ideal.primeSpectrumOrderIsoZeroLocusOfSurj f ⋯ ⋯;\n              e.symm (e p) = p",
@@ -141,7 +141,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapSpectrumZeroLocusComparisons.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBClopenPairPrime),\n  Sigma.casesOn x fun R snd =>\n    Sigma.casesOn snd fun r U =>\n      have e := PrimeSpectrum.mulZeroAddOneEquivClopens;\n      e (e.symm U) = U",

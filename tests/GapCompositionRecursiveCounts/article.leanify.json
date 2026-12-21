@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapCompositionRecursiveCounts.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBCompositionCountSingleAppend),\n  Sigma.casesOn x fun n c =>\n    ↑(Composition.recOnSingleAppend c ⟨0, JBCompositionCountSingleAppendProperty._proof_1⟩ fun x x_1 x_2 a =>\n          ⟨↑a + 1, ⋯⟩) =\n      c.length",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapCompositionRecursiveCounts.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBCompositionCountAppendSingle),\n  Sigma.casesOn x fun n c =>\n    ↑(Composition.recOnAppendSingle c ⟨0, JBCompositionCountSingleAppendProperty._proof_1⟩ fun x x_1 x_2 a =>\n          ⟨↑a + 1, ⋯⟩) =\n      c.length",

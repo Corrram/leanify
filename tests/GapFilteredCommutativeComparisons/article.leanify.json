@@ -97,7 +97,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapFilteredCommutativeComparisons.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (D : AbelianMonoidFilteredComparisonInput),\n  (CategoryTheory.forget₂ CommMonCat MonCat).obj (CommMonCat.FilteredColimits.colimit D.F) =\n    CommMonCat.FilteredColimits.M D.F",
@@ -119,7 +119,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapFilteredCommutativeComparisons.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (D : AbelianAddMonoidFilteredComparisonInput),\n  (CategoryTheory.forget₂ AddCommMonCat AddMonCat).obj (AddCommMonCat.FilteredColimits.colimit D.F) =\n    AddCommMonCat.FilteredColimits.M D.F",
@@ -141,7 +141,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapFilteredCommutativeComparisons.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (D : CommutativeRingFilteredComparisonInput),\n  (CategoryTheory.forget₂ CommRingCat RingCat).obj (CommRingCat.FilteredColimits.colimit D.F) =\n    CommRingCat.FilteredColimits.R D.F",

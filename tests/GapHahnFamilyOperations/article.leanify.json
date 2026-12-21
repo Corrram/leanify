@@ -149,7 +149,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapHahnFamilyOperations.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBHahnFamilyProduct), Prod.casesOn x fun f g => (f.mul g).hsum = f.hsum * g.hsum",
@@ -171,7 +171,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapHahnFamilyOperations.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBHahnFamilyPerm), Prod.casesOn x fun f e => (HahnSeries.SummableFamily.Equiv e f).hsum = f.hsum",
@@ -193,7 +193,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapHahnFamilyOperations.Proofs",
    "meaningful": "True",
    "lean": "∀ (x : JBHahnFamilyExtension), Prod.casesOn x fun f e => (f.embDomain e).hsum = f.hsum",
    "justification": "GapHahnFamilyOperations.Proofs.proof2",
@@ -214,7 +214,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapHahnFamilyOperations.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBHahnFamilyScalar),\n  Prod.casesOn x fun f snd => Prod.casesOn snd fun w i => (HahnSeries.SummableFamily.smulFamily w f) i = w i • f i",
@@ -236,7 +236,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapHahnFamilyOperations.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBHahnFamilyConstant), Prod.casesOn x fun f i => (HahnSeries.SummableFamily.const (Fin 4) f) i = f",

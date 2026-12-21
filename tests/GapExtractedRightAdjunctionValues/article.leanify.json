@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapExtractedRightAdjunctionValues.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallBicategory C] (S : JFExRiAdVaQInputOf C),\n  (CategoryTheory.Bicategory.Adjunction.ofIsLeftAdjoint S.f).unit =\n    (CategoryTheory.Bicategory.getRightAdjoint S.f).adj.unit",

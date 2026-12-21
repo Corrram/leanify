@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapBicategoricalConjugateRecovery.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallBicategory C] (S : JFBiCoRecQInputOf C),\n  have x := CategoryTheory.Bicategory.conjugateIsoEquiv S.a S.b;\n  x.symm (x S.e) = S.e",

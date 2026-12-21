@@ -227,7 +227,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapAdjointModuleComposites.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (R : Type) [inst : CommRing R] (L : Type) [inst_1 : LieRing L] [inst_2 : LieAlgebra R L]\n  (g : ChosenAdjointModuleMap R L), LieModuleHom.comp g g = LieModuleHom.comp g g",
@@ -249,7 +249,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapAdjointModuleComposites.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (R : Type) [inst : CommRing R] (L : Type) [inst_1 : LieRing L] [inst_2 : LieAlgebra R L]\n  (g : ChosenAdjointModuleMap R L), LieModuleHom.id.comp g = g",
@@ -271,7 +271,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapAdjointModuleComposites.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (R : Type) [inst : CommRing R] (L : Type) [inst_1 : LieRing L] [inst_2 : LieAlgebra R L]\n  (g : AdjointModuleAutomorphism R L), LieModuleEquiv.trans g g = LieModuleEquiv.trans g g",
@@ -293,7 +293,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapAdjointModuleComposites.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (R : Type) [inst : CommRing R] (L : Type) [inst_1 : LieRing L] [inst_2 : LieAlgebra R L]\n  (g : AdjointModuleAutomorphism R L), LieModuleEquiv.trans g LieModuleEquiv.refl = g",
@@ -315,7 +315,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapAdjointModuleComposites.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (R : Type) [inst : CommRing R] (L : Type) [inst_1 : LieRing L] [inst_2 : LieAlgebra R L]\n  (g : AdjointModuleAutomorphism R L) (x : L),\n  (LieModuleEquiv.toEquiv g).symm x = (LieModuleEquiv.toLinearEquiv g).symm x",

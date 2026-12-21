@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapPithCellRecovery.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallBicategory C] (S : JFPtClRcQInputOf C),\n  ((CategoryTheory.Bicategory.Pith.pseudofunctorToPith S.F).comp (CategoryTheory.Bicategory.Pith.inclusion S.D)).map\n      S.f =\n    S.F.map S.f",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapPithCellRecovery.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallBicategory C] (S : JFPtClRcQInputOf C),\n  ((CategoryTheory.Bicategory.Pith.pseudofunctorToPith S.F).comp (CategoryTheory.Bicategory.Pith.inclusion S.D)).map₂\n      S.t =\n    S.F.map₂ S.t",

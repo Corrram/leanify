@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapStructureMapPaths.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFStrMpPtQInputOf C),\n  CategoryTheory.CategoryStruct.comp S.f (CategoryTheory.over S.Y S.B S.b) = CategoryTheory.over S.X S.B S.a",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapStructureMapPaths.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFStrMpPtQInputOf C),\n  CategoryTheory.Over.Hom.left (CategoryTheory.OverClass.asOverHom S.B S.f) = S.f",

@@ -97,7 +97,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapSpectrumFunctorMaps.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBSpectrumUnderlying),\n  Sigma.casesOn x fun R snd =>\n    Sigma.casesOn snd fun S f => (AlgebraicGeometry.Spec.sheafedSpaceMap f).hom.base = AlgebraicGeometry.Spec.topMap f",
@@ -119,7 +119,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapSpectrumFunctorMaps.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBSheafedSpectrumFunctor),\n  Sigma.casesOn x fun R snd =>\n    Sigma.casesOn snd fun S f =>\n      AlgebraicGeometry.Spec.toSheafedSpace.map f.op = AlgebraicGeometry.Spec.sheafedSpaceMap f",
@@ -141,7 +141,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapSpectrumFunctorMaps.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBTopSpectrumComposition),\n  Sigma.casesOn x fun R snd =>\n    Sigma.casesOn snd fun S snd =>\n      Sigma.casesOn snd fun T snd =>\n        Prod.casesOn snd fun f g =>\n          AlgebraicGeometry.Spec.toTop.map (CategoryTheory.CategoryStruct.comp g.op f.op) =\n            CategoryTheory.CategoryStruct.comp (AlgebraicGeometry.Spec.topMap g) (AlgebraicGeometry.Spec.topMap f)",

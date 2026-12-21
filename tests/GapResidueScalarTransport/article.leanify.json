@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapResidueScalarTransport.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBResidueScalarAut),\n  Sigma.casesOn x fun R snd =>\n    Sigma.casesOn snd fun r snd =>\n      Sigma.casesOn snd fun S snd =>\n        Sigma.casesOn snd fun s snd =>\n          Sigma.casesOn snd fun a snd =>\n            Sigma.casesOn snd fun P snd =>\n              Sigma.casesOn snd fun Q snd =>\n                Sigma.casesOn snd fun fst snd =>\n                  PLift.casesOn fst fun h =>\n                    Sigma.casesOn snd fun b snd =>\n                      Prod.casesOn snd fun fst snd =>\n                        PLift.casesOn fst fun t =>\n                          Sigma.casesOn snd fun f snd =>\n                            Prod.casesOn snd fun w x =>\n                              have e := P.asIdeal.residueFieldAlgEquiv' Q.asIdeal Q.asIdeal f ⋯;\n                              e.symm (e x) = x",

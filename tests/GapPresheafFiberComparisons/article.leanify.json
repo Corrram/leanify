@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapPresheafFiberComparisons.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (A : JFPrFbCpQInputOf C),\n  (CategoryTheory.GrothendieckTopology.Point.isColimitPresheafFiberOfIsCofilteredCocone A.p ⋯ A.P).desc\n      (CategoryTheory.GrothendieckTopology.Point.presheafFiberOfIsCofilteredCocone A.p ⋯ A.P) =\n    CategoryTheory.CategoryStruct.id\n      (CategoryTheory.GrothendieckTopology.Point.presheafFiberOfIsCofilteredCocone A.p ⋯ A.P).pt",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapPresheafFiberComparisons.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (A : JFPrFbCpQInputOf C),\n  have e := CategoryTheory.Presheaf.sheafificationIsoImagePresheaf A.J A.P;\n  CategoryTheory.CategoryStruct.comp e.hom e.inv = CategoryTheory.CategoryStruct.id (A.J.sheafify A.P)",

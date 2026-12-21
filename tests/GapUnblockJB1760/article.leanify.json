@@ -70,7 +70,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1760.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (z : JBTruncatedPathWindowOf),\n  z.v (((z.p.map z.f).interval z.j z.l ⋯).vertex z.i) = z.v (((z.p.interval z.j z.l ⋯).map z.f).vertex z.i)",
@@ -92,7 +92,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1760.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (z : JBTruncatedPathWindowOf), (z.p.map z.f).interval z.j z.l ⋯ = (z.p.interval z.j z.l ⋯).map z.f",

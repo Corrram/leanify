@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapLeftKanLegs.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFLfKnEvQInputOf C),\n  (S.E.coconeAt S.Y).ι.app S.f =\n    CategoryTheory.CategoryStruct.comp ((CategoryTheory.StructuredArrow.hom S.E).app S.f.left)\n      ((CategoryTheory.StructuredArrow.right S.E).map S.f.hom)",

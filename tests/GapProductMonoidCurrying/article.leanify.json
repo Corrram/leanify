@@ -253,7 +253,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapProductMonoidCurrying.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (M : Type) [inst : Monoid M] (R : Type) [inst_1 : CommRing R] (D : MulProductSeries M R),\n  MonoidAlgebra.curryAddEquiv D = MonoidAlgebra.curryRingEquiv D",
@@ -275,7 +275,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapProductMonoidCurrying.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (M : Type) [inst : Monoid M] (R : Type) [inst_1 : CommRing R] (D : MulProductSeries M R),\n  (MonoidAlgebra.curryAlgEquiv R) D = MonoidAlgebra.curryRingEquiv D",
@@ -297,7 +297,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapProductMonoidCurrying.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (M : Type) [inst : Monoid M] (R : Type) [inst_1 : CommRing R] (D : MulNestedSeries M R),\n  MonoidAlgebra.commRingEquiv D = (MonoidAlgebra.commAlgEquiv R) D",
@@ -319,7 +319,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapProductMonoidCurrying.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (M : Type) [inst : AddMonoid M] (R : Type) [inst_1 : CommRing R] (D : AddProductSeries M R),\n  AddMonoidAlgebra.curryAddEquiv D = AddMonoidAlgebra.curryRingEquiv D",
@@ -341,7 +341,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapProductMonoidCurrying.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (M : Type) [inst : AddMonoid M] (R : Type) [inst_1 : CommRing R] (D : AddProductSeries M R),\n  (AddMonoidAlgebra.curryAlgEquiv R) D = AddMonoidAlgebra.curryRingEquiv D",
@@ -363,7 +363,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapProductMonoidCurrying.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (M : Type) [inst : AddMonoid M] (R : Type) [inst_1 : CommRing R] (D : AddNestedSeries M R),\n  AddMonoidAlgebra.commRingEquiv D = (AddMonoidAlgebra.commAlgEquiv R) D",

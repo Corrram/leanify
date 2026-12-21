@@ -149,7 +149,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB903.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (z : JBProductHornOf), StrictMono (SSet.prodStdSimplex.pairingCore.IsType₂.φ z.s.δ ⋯)",
@@ -171,7 +171,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB903.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (z : JBProductHornOf),\n  (SSet.prodStdSimplex.pairingCore.IsType₂.φ z.s.δ ⋯ (SSet.prodStdSimplex.pairingCore.min z.s.δ ⋯).succ).2 =\n    (SSet.prodStdSimplex.pairingCore.IsType₂.φ z.s.δ ⋯ (SSet.prodStdSimplex.pairingCore.min z.s.δ ⋯).castSucc).2",
@@ -193,7 +193,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB903.Proofs",
    "meaningful": "True",
    "lean": "∀ (z : JBProductHornOf), (SSet.prodStdSimplex.pairingCore z.k z.n).type₁ z.s = z.s.x",
    "justification": "GapUnblockJB903.Proofs.proof2",
@@ -214,7 +214,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB903.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (z : JBProductHornOf),\n  (SSet.prodStdSimplex.weakRankFunction z.k z.n).rank z.s = (SSet.prodStdSimplex.pairingCore.finset z.s.x ⋯).card",
@@ -236,7 +236,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB903.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (z : JBProductHornOf),\n  SSet.prodStdSimplex.pairing z.k.castSucc z.n = (SSet.prodStdSimplex.pairingCore z.k z.n).pairing",

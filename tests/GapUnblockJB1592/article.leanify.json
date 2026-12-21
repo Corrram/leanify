@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1592.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (E : Type) [inst : TopologicalSpace E] (z : JBHullInsertionOf E),\n  (have x := z.c;\n    PrimitiveSpectrum.kernel (PrimitiveSpectrum.hull z.T z.u)) =\n    z.u",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1592.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (E : Type) [inst : TopologicalSpace E] (z : JBHullInsertionOf E),\n  have x := z.c;\n  OrderDual.toDual (PrimitiveSpectrum.kernel (PrimitiveSpectrum.hull z.T z.u)) = OrderDual.toDual z.u",

@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapOrthogonalReflectionPushoutValues.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFOrRePuVaQInputOf C),\n  CategoryTheory.CategoryStruct.comp (CategoryTheory.OrthogonalReflection.D₁.t S.W S.Z)\n      (CategoryTheory.Limits.pushout.inl (CategoryTheory.OrthogonalReflection.D₁.t S.W S.Z)\n        (CategoryTheory.OrthogonalReflection.D₁.l S.W S.Z)) =\n    CategoryTheory.CategoryStruct.comp (CategoryTheory.OrthogonalReflection.D₁.l S.W S.Z)\n      (CategoryTheory.OrthogonalReflection.toStep S.W S.Z)",

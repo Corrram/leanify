@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapInvariantGroupAlgebraSubmodules.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBInvariantGroupRing),\n  Sigma.casesOn x fun R snd =>\n    Sigma.casesOn snd fun r snd =>\n      Sigma.casesOn snd fun M snd =>\n        Sigma.casesOn snd fun m snd =>\n          Sigma.casesOn snd fun a snd =>\n            Sigma.casesOn snd fun G snd =>\n              Sigma.casesOn snd fun g snd =>\n                Sigma.casesOn snd fun ρ x =>\n                  have e := ρ.mapSubmodule;\n                  e.symm (e x) = x",

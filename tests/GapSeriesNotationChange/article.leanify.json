@@ -175,7 +175,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapSeriesNotationChange.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (M : Type) [inst : Monoid M] (R : Type) [inst_1 : CommRing R] (D : MulSeriesRelabel M R),\n  (MonoidAlgebra.toAdditive R M).symm D = (MonoidAlgebra.toAdditiveAlgEquiv R R M).symm D",
@@ -197,7 +197,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapSeriesNotationChange.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (M : Type) [inst : Monoid M] (R : Type) [inst_1 : CommRing R] (D : MulSeriesRelabel M R),\n  MonoidAlgebra.singleOneAlgHom (D.coeff 0) = MonoidAlgebra.single 1 (D.coeff 0)",
@@ -219,7 +219,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapSeriesNotationChange.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (M : Type) [inst : AddMonoid M] (R : Type) [inst_1 : CommRing R] (D : AddSeriesRelabel M R),\n  (AddMonoidAlgebra.toMultiplicative R M).symm D = (AddMonoidAlgebra.toMultiplicativeAlgEquiv R R M).symm D",
@@ -241,7 +241,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapSeriesNotationChange.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (M : Type) [inst : AddMonoid M] (R : Type) [inst_1 : CommRing R] (D : AddSeriesRelabel M R),\n  AddMonoidAlgebra.singleZeroAlgHom (D.coeff 1) = AddMonoidAlgebra.single 0 (D.coeff 1)",

@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1379.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (z : JBRotatedClosedSubspaceOf),\n  let x := z.ng;\n  let x_1 := z.ip;\n  z.Sᗮ.mulI = z.S.mulIᗮ",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1379.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (z : JBRotatedClosedSubspaceOf),\n  let x := z.ng;\n  let x_1 := z.ip;\n  z.Sᗮ.mulI = z.S.symplComp",

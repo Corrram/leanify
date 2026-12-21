@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapStructuredArrowSubobjectFactorizations.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFStructuredArrowSubobjectFacQInputOf C),\n  ∃ q,\n    CategoryTheory.CategoryStruct.comp q (S.F.map (CategoryTheory.StructuredArrow.projectSubobject S.P).arrow) = S.A.hom",

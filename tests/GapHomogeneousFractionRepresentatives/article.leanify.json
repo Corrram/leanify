@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapHomogeneousFractionRepresentatives.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBGradedNumDen),\n  Sigma.casesOn x fun R snd =>\n    Sigma.casesOn snd fun r snd =>\n      Sigma.casesOn snd fun S snd =>\n        Sigma.casesOn snd fun s snd =>\n          Sigma.casesOn snd fun a snd =>\n            Sigma.casesOn snd fun G snd =>\n              Sigma.casesOn snd fun g snd => Sigma.casesOn snd fun U f => f.num ∈ G f.deg ∧ f.den ∈ G f.deg",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapHomogeneousFractionRepresentatives.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBGradedFractionValue),\n  Sigma.casesOn x fun R snd =>\n    Sigma.casesOn snd fun r snd =>\n      Sigma.casesOn snd fun S snd =>\n        Sigma.casesOn snd fun s snd =>\n          Sigma.casesOn snd fun a snd =>\n            Sigma.casesOn snd fun G snd =>\n              Sigma.casesOn snd fun g snd => Sigma.casesOn snd fun U f => f.val = Localization.mk f.num ⟨f.den, ⋯⟩",

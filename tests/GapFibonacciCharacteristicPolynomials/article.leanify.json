@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapFibonacciCharacteristicPolynomials.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBFibonacciPolynomial), Sigma.casesOn x fun R r => Real.fibRec.charPoly = Polynomial.X ^ 2 - (Polynomial.X + 1)",

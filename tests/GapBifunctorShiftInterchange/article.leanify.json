@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapBifunctorShiftInterchange.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (A : JFShBiItQInputOf C),\n  have i := CategoryTheory.Functor.commShiftIso (A.fst.G.flip.obj A.fst.Y) A.fst.m;\n  CategoryTheory.CategoryStruct.comp i.hom i.inv =\n    CategoryTheory.CategoryStruct.id ((CategoryTheory.shiftFunctor (↑A.fst.D) A.fst.m).comp (A.fst.G.flip.obj A.fst.Y))",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapBifunctorShiftInterchange.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (A : JFShBiItQInputOf C),\n  have i := CategoryTheory.Functor.commShiftIso (A.fst.G.obj A.fst.X) A.fst.n;\n  CategoryTheory.CategoryStruct.comp i.hom i.inv =\n    CategoryTheory.CategoryStruct.id ((CategoryTheory.shiftFunctor (↑A.fst.E) A.fst.n).comp (A.fst.G.obj A.fst.X))",

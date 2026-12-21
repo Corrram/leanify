@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapMonFunctorArrowEvaluation.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFMonFnArEvQInputOf C),\n  (((CategoryTheory.Functor.mapMonFunctor C S.D).map S.f).app S.X).hom = S.f.hom.app S.X.X",

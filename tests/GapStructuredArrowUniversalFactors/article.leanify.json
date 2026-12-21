@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapStructuredArrowUniversalFactors.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFStArUnFQInputOf C),\n  CategoryTheory.CategoryStruct.comp S.A.hom (S.F.map (S.h.desc S.B)) = S.B.hom",

@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapArrowSequenceSuccessorIsomorphisms.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFArSeSuIsQInputOf C),\n  CategoryTheory.ComposableArrows.app' (CategoryTheory.ComposableArrows.isoMkSucc S.a S.b ⋯).hom 0 ⋯ = S.a.hom",

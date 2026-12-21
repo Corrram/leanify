@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapDiagramRepresentingIsomorphisms.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] [inst_1 : CategoryTheory.Limits.HasLimits C] (A : JFFVaCovOf C),\n  have e := CategoryTheory.Limits.limYoneda;\n  CategoryTheory.CategoryStruct.comp (e.hom.app A.snd) (e.inv.app A.snd) =\n    CategoryTheory.CategoryStruct.id\n      ((CategoryTheory.Limits.lim.comp\n            (CategoryTheory.yoneda.comp\n              ((CategoryTheory.Functor.whiskeringRight Cᵒᵖ Type Type).obj CategoryTheory.uliftFunctor.{0, 0}))).obj\n        A.snd)",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapDiagramRepresentingIsomorphisms.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] [inst_1 : CategoryTheory.Limits.HasColimits C] (A : JFFVaCovOf C),\n  have e := CategoryTheory.Limits.colimCoyoneda;\n  CategoryTheory.CategoryStruct.comp (e.hom.app (Opposite.op A.snd)) (e.inv.app (Opposite.op A.snd)) =\n    CategoryTheory.CategoryStruct.id\n      ((CategoryTheory.Limits.colim.op.comp\n            (CategoryTheory.coyoneda.comp\n              ((CategoryTheory.Functor.whiskeringRight C Type Type).obj CategoryTheory.uliftFunctor.{0, 0}))).obj\n        (Opposite.op A.snd))",

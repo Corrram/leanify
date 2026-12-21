@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapGlobalSectionCoyonedaValues.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFGlSeCoyonedaVaQInputOf C),\n  (CategoryTheory.ConcreteCategory.hom ((CategoryTheory.Sheaf.ΓNatIsoCoyoneda S.J PUnit.{1}).hom.app S.P)) S.x =\n    (CategoryTheory.Sheaf.ΓObjEquivHom S.J S.P PUnit.{1}) S.x",

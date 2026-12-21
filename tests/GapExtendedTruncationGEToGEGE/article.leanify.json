@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapExtendedTruncationGEToGEGE.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFExTrGEToGEGEQInputOf C), CategoryTheory.IsIso (S.T.eTruncGEToGEGE S.a S.b)",

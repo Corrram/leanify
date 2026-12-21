@@ -122,7 +122,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB998.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (z : JBCliffordSumOf), z.w ((CliffordAlgebra.toProd z.Q z.P) ((CliffordAlgebra.ofProd z.Q z.P) z.a)) = z.w z.a",
@@ -143,7 +143,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB998.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (z : JBCliffordSumOf),\n  (CliffordAlgebra.ofProd z.Q z.P) ((CliffordAlgebra.ι (QuadraticMap.prod z.Q z.P)) (z.x, z.y)) =\n    (CliffordAlgebra.ι z.Q) z.x ᵍ⊗ₜ[↑z.R] 1 + 1 ᵍ⊗ₜ[↑z.R] (CliffordAlgebra.ι z.P) z.y",
@@ -165,7 +165,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB998.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (z : JBCliffordSumOf),\n  (CliffordAlgebra.toProd z.Q z.P) ((CliffordAlgebra.ι z.Q) z.x ᵍ⊗ₜ[↑z.R] 1) =\n    (CliffordAlgebra.ι (QuadraticMap.prod z.Q z.P)) (z.x, 0)",
@@ -187,7 +187,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB998.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (z : JBCliffordSumOf),\n  (CliffordAlgebra.toProd z.Q z.P) (1 ᵍ⊗ₜ[↑z.R] (CliffordAlgebra.ι z.P) z.y) =\n    (CliffordAlgebra.ι (QuadraticMap.prod z.Q z.P)) (0, z.y)",

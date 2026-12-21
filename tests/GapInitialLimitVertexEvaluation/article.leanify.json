@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapInitialLimitVertexEvaluation.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFInLiVtQInputOf C),\n  CategoryTheory.CategoryStruct.comp ((CategoryTheory.Limits.limitOfDiagramInitial S.h S.F).lift S.A)\n      ((CategoryTheory.Limits.coneOfDiagramInitial S.h S.F).π.app S.i) =\n    S.A.π.app S.i",

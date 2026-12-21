@@ -452,7 +452,7 @@
  [{"step": "",
    "status": "companion",
    "sentence": 2,
-   "satisfiable": "∃ R inst X z s t, t = MvPowerSeries.X z ∧ s = Finsupp.single z 1",
+   "satisfiable": "∃ R inst X z s t, t = MvPowerSeries.X z ∧ s = fun₀ | z => 1",
    "role": "statement",
    "rests": [],
    "refuted": false,
@@ -464,7 +464,7 @@
    "module": "GapSortKS1.Proofs",
    "meaningful": "True",
    "lean":
-   "∀ (R : Type) [inst : CommRing R] (X : Type) (i : X) (m : KNMultiIndex X) (f : MvPowerSeries X R),\n  f = MvPowerSeries.X i → m = Finsupp.single i 1 → (MvPowerSeries.coeff m) f = 1",
+   "∀ (R : Type) [inst : CommRing R] (X : Type) (i : X) (m : KNMultiIndex X) (f : MvPowerSeries X R),\n  f = MvPowerSeries.X i → (m = fun₀ | i => 1) → (MvPowerSeries.coeff m) f = 1",
    "justification": "GapSortKS1.Proofs.proof0",
    "index": 0,
    "hypothesesOf": 0,

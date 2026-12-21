@@ -253,7 +253,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapSemimoduleTensorActions.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (R : Type) [inst : CommRing R] (M : Type) [inst_1 : AddCommGroup M] [inst_2 : Module R M]\n  (x : SemimoduleTensorInput R M),\n  (have f := x.1;\n    have r := x.2.1;\n    have m := x.2.2;\n    r • (SemimoduleCat.homEquiv f) m) =\n    have f := x.1;\n    have r := x.2.1;\n    have m := x.2.2;\n    r • (SemimoduleCat.Hom.hom f) m",
@@ -275,7 +275,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapSemimoduleTensorActions.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (R : Type) [inst : CommRing R] (M : Type) [inst_1 : AddCommGroup M] [inst_2 : Module R M]\n  (x : SemimoduleTensorInput R M),\n  (have f := x.1;\n    have r := x.2.1;\n    have m := x.2.2;\n    r • (SemimoduleCat.homAddEquiv f) m) =\n    have f := x.1;\n    have r := x.2.1;\n    have m := x.2.2;\n    r • (SemimoduleCat.Hom.hom f) m",
@@ -297,7 +297,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapSemimoduleTensorActions.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (R : Type) [inst : CommRing R] (M : Type) [inst_1 : AddCommGroup M] [inst_2 : Module R M]\n  (x : SemimoduleTensorInput R M),\n  (have f := x.1;\n    have r := x.2.1;\n    have m := x.2.2;\n    r • (SemimoduleCat.homLinearEquiv f) m) =\n    have f := x.1;\n    have r := x.2.1;\n    have m := x.2.2;\n    r • (SemimoduleCat.Hom.hom f) m",
@@ -319,7 +319,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapSemimoduleTensorActions.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (R : Type) [inst : CommRing R] (M : Type) [inst_1 : AddCommGroup M] [inst_2 : Module R M]\n  (x : SemimoduleTensorInput R M),\n  (let N := ↧M;\n    let S := ↧R;\n    have f := x.1;\n    have r := x.2.1;\n    have m := x.2.2;\n    (SemimoduleCat.Hom.hom (SemimoduleCat.MonoidalCategory.leftUnitor N).hom)\n      ((SemimoduleCat.Hom.hom (SemimoduleCat.MonoidalCategory.whiskerLeft S f)) (r ⊗ₜ[R] m))) =\n    have f := x.1;\n    have r := x.2.1;\n    have m := x.2.2;\n    r • (SemimoduleCat.Hom.hom f) m",
@@ -341,7 +341,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapSemimoduleTensorActions.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (R : Type) [inst : CommRing R] (M : Type) [inst_1 : AddCommGroup M] [inst_2 : Module R M]\n  (x : SemimoduleTensorInput R M),\n  (let N := ↧M;\n    let S := ↧R;\n    have f := x.1;\n    have r := x.2.1;\n    have m := x.2.2;\n    (SemimoduleCat.Hom.hom (SemimoduleCat.MonoidalCategory.rightUnitor N).hom)\n      ((SemimoduleCat.Hom.hom (SemimoduleCat.MonoidalCategory.whiskerRight f S)) (m ⊗ₜ[R] r))) =\n    have f := x.1;\n    have r := x.2.1;\n    have m := x.2.2;\n    r • (SemimoduleCat.Hom.hom f) m",
@@ -363,7 +363,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapSemimoduleTensorActions.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (R : Type) [inst : CommRing R] (M : Type) [inst_1 : AddCommGroup M] [inst_2 : Module R M]\n  (x : SemimoduleTensorInput R M),\n  (let N := ↧M;\n    let S := ↧R;\n    have f := x.1;\n    have r := x.2.1;\n    have m := x.2.2;\n    (SemimoduleCat.Hom.hom (SemimoduleCat.MonoidalCategory.leftUnitor N).hom)\n      ((SemimoduleCat.Hom.hom (N.braiding S).hom)\n        ((SemimoduleCat.Hom.hom (SemimoduleCat.MonoidalCategory.tensorHom f (CategoryTheory.CategoryStruct.id S)))\n          (m ⊗ₜ[R] r)))) =\n    have f := x.1;\n    have r := x.2.1;\n    have m := x.2.2;\n    r • (SemimoduleCat.Hom.hom f) m",

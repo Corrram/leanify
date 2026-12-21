@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapCoinvariantTensorCoordinates.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBRepTensorQuot),\n  Sigma.casesOn x fun R snd =>\n    Sigma.casesOn snd fun r snd =>\n      Sigma.casesOn snd fun G snd =>\n        Sigma.casesOn snd fun g snd =>\n          Sigma.casesOn snd fun A snd =>\n            Sigma.casesOn snd fun B snd =>\n              Prod.casesOn snd fun z snd =>\n                Prod.casesOn snd fun x y =>\n                  have f := (A.coinvariantsTensorMk B) z;\n                  f (x + y) = f x + f y",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapCoinvariantTensorCoordinates.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBRepTensorFree),\n  Sigma.casesOn x fun R snd =>\n    Sigma.casesOn snd fun r snd =>\n      Sigma.casesOn snd fun G snd =>\n        Sigma.casesOn snd fun g snd =>\n          Sigma.casesOn snd fun A snd =>\n            Sigma.casesOn snd fun I snd =>\n              Sigma.casesOn snd fun d x =>\n                (A.coinvariantsTensorFreeToFinsupp I) ((A.finsuppToCoinvariantsTensorFree I) x) = x",

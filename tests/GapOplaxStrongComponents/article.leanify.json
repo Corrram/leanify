@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapOplaxStrongComponents.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallBicategory C] (S : JFOplStCmQInputOf C),\n  (S.a.vcomp S.b).app S.X = CategoryTheory.CategoryStruct.comp (S.a.app S.X) (S.b.app S.X) ∧\n    (CategoryTheory.Oplax.StrongTrans.id S.F).app S.X = CategoryTheory.CategoryStruct.id (S.F.obj S.X)",

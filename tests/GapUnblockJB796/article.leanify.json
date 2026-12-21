@@ -175,7 +175,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB796.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (E : Type) [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E] (z : JBMultiTensorOf E),\n  (PiTensorProduct.lift z.f) ((PiTensorProduct.tprod ℝ) z.x) = z.f z.x",
@@ -197,7 +197,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB796.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (E : Type) [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E] (z : JBMultiTensorOf E),\n  PiTensorProduct.tprodCoeff ℝ z.r z.x = z.r • (PiTensorProduct.tprod ℝ) z.x",
@@ -219,7 +219,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB796.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (E : Type) [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E] (z : JBMultiTensorOf E),\n  (PiTensorProduct.tprodCoeff ℝ z.r z.x).lifts.Nonempty",
@@ -241,7 +241,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB796.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (E : Type) [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E] (z : JBMultiTensorOf E),\n  (PiTensorProduct.liftAux z.f) (PiTensorProduct.tprodCoeff ℝ z.r z.x) = z.r • z.f z.x",
@@ -263,7 +263,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB796.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (E : Type) [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E] (z : JBMultiTensorOf E),\n  (PiTensorProduct.reindex ℝ (fun x => E) z.e) ((PiTensorProduct.tprod ℝ) z.x) =\n    (PiTensorProduct.tprod ℝ) fun j => z.x (z.e.symm j)",
@@ -285,7 +285,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB796.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (E : Type) [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E] (z : JBMultiTensorOf E),\n  (PiTensorProduct.congr z.a) ((PiTensorProduct.tprod ℝ) z.x) = (PiTensorProduct.tprod ℝ) fun i => (z.a i) (z.x i)",

@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapPresheafDoublePullback.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (X : Type) [inst : SmallCategory X] (D : PresheafDoublePullback X),\n  (have e := PresheafOfModules.pullbackComp D.f D.g;\n    ⟨D,\n      CategoryTheory.CategoryStruct.comp\n        (((PresheafOfModules.pullback D.f).comp (PresheafOfModules.pullback D.g)).map D.h) (e.hom.app D.N)⟩) =\n    have e := PresheafOfModules.pullbackComp D.f D.g;\n    ⟨D,\n      CategoryTheory.CategoryStruct.comp (e.hom.app D.M)\n        ((PresheafOfModules.pullback (CategoryTheory.CategoryStruct.comp D.f (D.F.op.whiskerLeft D.g))).map D.h)⟩",

@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapCodiscreteComparisons.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (S : JFCdscCmpQPairOf),\n  CategoryTheory.Codiscrete.equivFunctorToCodiscrete.symm (CategoryTheory.Codiscrete.functorOfFun S.snd.snd.1) =\n    S.snd.snd.1 ∘ CategoryTheory.Codiscrete.as",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapCodiscreteComparisons.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (S : JFCdscCmpQPairOf),\n  have F := CategoryTheory.Codiscrete.functorOfFun S.snd.snd.1;\n  have G := CategoryTheory.Codiscrete.functorOfFun S.snd.snd.2;\n  CategoryTheory.Codiscrete.natIso.hom = CategoryTheory.Codiscrete.natTrans",

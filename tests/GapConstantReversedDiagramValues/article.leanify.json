@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapConstantReversedDiagramValues.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFCnopObjUnopVQInputOf C),\n  (CategoryTheory.Functor.const.opObjUnop S.X).hom.app (Opposite.op S.Y) =\n    CategoryTheory.CategoryStruct.id\n      (((CategoryTheory.Functor.const Cᵒᵖ).obj (Opposite.unop S.X)).obj (Opposite.op S.Y))",

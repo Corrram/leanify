@@ -123,7 +123,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapIdealFunctorLaws.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBIdealRadicalIntersection),\n  Sigma.casesOn x fun R snd =>\n    Sigma.casesOn snd fun r snd => Prod.casesOn snd fun I J => Ideal.radicalInfTopHom (I ⊓ J) = I.radical ⊓ J.radical",
@@ -145,7 +145,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapIdealFunctorLaws.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBIdealCongruenceTest),\n  Sigma.casesOn x fun R snd => Sigma.casesOn snd fun r snd => Prod.casesOn snd fun I x => (Ideal.Quotient.ringCon I) x x",
@@ -167,7 +167,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapIdealFunctorLaws.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBIdealInsertion),\n  Sigma.casesOn x fun R snd =>\n    Sigma.casesOn snd fun r snd =>\n      Sigma.casesOn snd fun S snd =>\n        Sigma.casesOn snd fun s snd =>\n          Sigma.casesOn snd fun f snd =>\n            Prod.casesOn snd fun fst I => PLift.casesOn fst fun h => Ideal.map f (Ideal.comap f I) = I",
@@ -189,7 +189,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapIdealFunctorLaws.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBIdealCotangentLift),\n  Sigma.casesOn x fun R snd =>\n    Sigma.casesOn snd fun r snd =>\n      Sigma.casesOn snd fun I snd =>\n        Sigma.casesOn snd fun f snd =>\n          Prod.casesOn snd fun fst x => PLift.casesOn fst fun h => (Ideal.Cotangent.lift f h) (I.toCotangent x) = f x",

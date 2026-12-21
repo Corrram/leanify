@@ -58,7 +58,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapFiniteGaloisRecovery.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (F : Type) [inst : Field F] (E : Type) [inst_1 : Field E] [inst_2 : Algebra F E] [inst_3 : Module.Finite F E]\n  [inst_4 : IsGalois F E] (x : ChoiceOfIntermediateField F E),\n  (let H := IsGalois.galoisInsertionIntermediateFieldSubgroup.choice x ⋯;\n    IsGalois.galoisCoinsertionIntermediateFieldSubgroup.choice H ⋯) =\n    x",

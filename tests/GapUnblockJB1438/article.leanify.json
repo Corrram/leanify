@@ -70,7 +70,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1438.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (z : JBRingCompletionDataOf),\n  (let x := z.nf;\n    (UniformSpace.Completion.extensionHom z.f ⋯) ↑z.x) =\n    have x := z.nf;\n    z.f z.x",
@@ -92,7 +92,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1438.Proofs",
    "meaningful": "True",
    "lean": "∀ (z : JBRingCompletionDataOf),\n  have x := z.nf;\n  (↑z.x).hatInv = ↑z.x⁻¹",
    "justification": "GapUnblockJB1438.Proofs.proof1",

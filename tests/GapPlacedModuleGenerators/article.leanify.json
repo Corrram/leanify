@@ -97,7 +97,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapPlacedModuleGenerators.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (R : Type) [inst : Ring R] (M : Type) [inst_1 : AddCommGroup M] [inst_2 : Module R M] (x : PlacedModuleGenerator R M),\n  (let p := x.fst;\n    let I := x.snd.fst;\n    have i := x.snd.snd.1;\n    have g := x.snd.snd.2;\n    ((Module.Presentation.finsupp p I).var ⟨i, g⟩) i) =\n    let p := x.fst;\n    have I := x.snd.fst;\n    have i := x.snd.snd.1;\n    have g := x.snd.snd.2;\n    (fun₀ | i => p.var g) i",
@@ -119,7 +119,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapPlacedModuleGenerators.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (R : Type) [inst : Ring R] (M : Type) [inst_1 : AddCommGroup M] [inst_2 : Module R M] (x : PlacedModuleGenerator R M),\n  (let p := x.fst;\n    let I := x.snd.fst;\n    have i := x.snd.snd.1;\n    have g := x.snd.snd.2;\n    ((Module.Presentation.directSum fun x => p).var ⟨i, g⟩) i) =\n    let p := x.fst;\n    have I := x.snd.fst;\n    have i := x.snd.snd.1;\n    have g := x.snd.snd.2;\n    (fun₀ | i => p.var g) i",

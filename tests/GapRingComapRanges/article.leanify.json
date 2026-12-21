@@ -97,7 +97,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapRingComapRanges.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBRingComapRange),\n  Sigma.casesOn x fun R snd =>\n    Sigma.casesOn snd fun S snd =>\n      Sigma.casesOn snd fun f snd =>\n        Sigma.casesOn snd fun c x =>\n          have E := c.comapQuotientEquivRange f ⋯;\n          E.symm (E x) = x",
@@ -119,7 +119,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapRingComapRanges.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBRingComapRangeS),\n  Sigma.casesOn x fun R snd =>\n    Sigma.casesOn snd fun S snd =>\n      Sigma.casesOn snd fun f snd =>\n        Sigma.casesOn snd fun c x =>\n          have E := c.comapQuotientEquivRangeS f ⋯;\n          E.symm (E x) = x",
@@ -141,7 +141,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapRingComapRanges.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBRingComapSurjective),\n  Sigma.casesOn x fun R snd =>\n    Sigma.casesOn snd fun S snd =>\n      Sigma.casesOn snd fun f snd =>\n        Sigma.casesOn snd fun c snd =>\n          Prod.casesOn snd fun h y =>\n            have E := c.comapQuotientEquivOfSurj f ⋯ ⋯;\n            E (E.symm y) = y",

@@ -97,7 +97,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapMellinPairCorrections.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBMellinPairInversion),\n  Prod.casesOn x fun P snd =>\n    Sigma.casesOn snd fun x snd => PLift.casesOn snd fun h => P.f_modif (1 / x) = (P.ε * ↑(x ^ P.k)) • P.g_modif x",
@@ -119,7 +119,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapMellinPairCorrections.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBMellinCorrection),\n  Sigma.casesOn x fun P snd =>\n    Sigma.casesOn snd fun s snd =>\n      Prod.casesOn snd fun fst snd =>\n        PLift.casesOn fst fun h =>\n          PLift.casesOn snd fun k => P.Λ₀ s = P.Λ s + (1 / s) • P.f₀ + (P.ε / (↑P.k - s)) • P.g₀",
@@ -141,7 +141,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapMellinPairCorrections.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBMellinStrong), Prod.casesOn x fun P s => P.toStrongFEPair.Λ₀ (↑P.k - s) = P.ε • P.toStrongFEPair.symm.Λ₀ s",

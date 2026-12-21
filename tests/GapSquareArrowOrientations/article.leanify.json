@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapSquareArrowOrientations.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFSqArOrQInputOf C),\n  let a := CategoryTheory.Square.arrowArrowEquivalence.functor.obj S.T;\n  let b := CategoryTheory.Square.arrowArrowEquivalence'.functor.obj S.T;\n  CategoryTheory.Arrow.Hom.left a.hom = S.T.f₁₂ ∧\n    CategoryTheory.Arrow.Hom.right a.hom = S.T.f₃₄ ∧\n      CategoryTheory.Arrow.Hom.left b.hom = S.T.f₁₃ ∧ CategoryTheory.Arrow.Hom.right b.hom = S.T.f₂₄",

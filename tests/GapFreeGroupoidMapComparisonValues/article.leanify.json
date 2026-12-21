@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapFreeGroupoidMapComparisonValues.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFFrGrMaCpVQInputOf C),\n  (CategoryTheory.FreeGroupoid.ofCompMapIso S.F).hom.app S.X =\n    CategoryTheory.CategoryStruct.id\n      (((CategoryTheory.FreeGroupoid.of C).comp (CategoryTheory.FreeGroupoid.map S.F)).obj S.X)",

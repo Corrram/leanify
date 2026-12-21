@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapIndParallelPairPresentations.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBIndParallelPair0),\n  Sigma.casesOn x fun C snd =>\n    Sigma.casesOn snd fun c snd =>\n      Sigma.casesOn snd fun A snd =>\n        Sigma.casesOn snd fun B snd =>\n          Sigma.casesOn snd fun f snd =>\n            Sigma.casesOn snd fun g P =>\n              have e := P.parallelPairIsoParallelPairCompYoneda;\n              CategoryTheory.CategoryStruct.comp e.hom e.inv =\n                CategoryTheory.CategoryStruct.id (CategoryTheory.Limits.parallelPair f g)",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapIndParallelPairPresentations.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBIndParallelPair1),\n  Sigma.casesOn x fun C snd =>\n    Sigma.casesOn snd fun c snd =>\n      Sigma.casesOn snd fun A snd =>\n        Sigma.casesOn snd fun B snd =>\n          Sigma.casesOn snd fun f snd =>\n            Sigma.casesOn snd fun g P =>\n              have e := P.parallelPairIsoParallelPairCompIndYoneda;\n              CategoryTheory.CategoryStruct.comp e.inv e.hom =\n                CategoryTheory.CategoryStruct.id\n                  ((CategoryTheory.Limits.parallelPair P.φ P.ψ).comp (CategoryTheory.Ind.lim P.I))",

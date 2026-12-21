@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapTransfinitePresentations.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBTransfiniteReindex),\n  Sigma.casesOn x fun C snd =>\n    Sigma.casesOn snd fun c snd =>\n      Sigma.casesOn snd fun X snd =>\n        Sigma.casesOn snd fun Y snd =>\n          Sigma.casesOn snd fun f snd =>\n            Sigma.casesOn snd fun J snd =>\n              Sigma.casesOn snd fun o snd =>\n                Sigma.casesOn snd fun b snd =>\n                  Sigma.casesOn snd fun s snd =>\n                    Sigma.casesOn snd fun fst snd =>\n                      PLift.casesOn (motive := fun x =>\n                        CategoryTheory.TransfiniteCompositionOfShape J f × (J ≃o J) → Prop) fst\n                        (fun w snd =>\n                          Prod.casesOn snd fun d e =>\n                            have a := d.ofOrderIso e;\n                            CategoryTheory.CategoryStruct.comp a.isoBot.inv (a.incl.app ⊥) = f)\n                        snd",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapTransfinitePresentations.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBTransfiniteFinite),\n  Sigma.casesOn x fun C snd =>\n    Sigma.casesOn snd fun c snd =>\n      Sigma.casesOn snd fun n g =>\n        let a := CategoryTheory.TransfiniteCompositionOfShape.ofComposableArrows g;\n        CategoryTheory.CategoryStruct.comp a.isoBot.inv (a.incl.app ⊥) = g.hom",

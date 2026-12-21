@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapQuiverFreeAdjunctionValues.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (S : JFQuFrAdjVQInputOf), (CategoryTheory.Quiv.adj.unit.app S.V).map S.f = S.f.toPath",

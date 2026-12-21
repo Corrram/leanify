@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapReindexedEqualityTransportNaturality.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) (S : JFReEqTrNQInputOf C),\n  have e := (CategoryTheory.Pi.eqToEquivalenceFunctorIso S.D S.f ⋯).hom;\n  CategoryTheory.CategoryStruct.comp ((CategoryTheory.Pi.eqToEquivalence S.D ⋯).functor.map S.g) (e.app S.Y) =\n    CategoryTheory.CategoryStruct.comp (e.app S.X)\n      ((CategoryTheory.Pi.eqToEquivalence (fun j => S.D (S.f j)) ⋯).functor.map S.g)",

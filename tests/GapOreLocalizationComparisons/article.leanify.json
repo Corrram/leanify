@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapOreLocalizationComparisons.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBOreCommutativeEquivalence),\n  Sigma.casesOn x fun R snd =>\n    Sigma.casesOn snd fun r snd =>\n      Sigma.casesOn snd fun S x =>\n        have e := OreLocalization.equivMonoidLocalization R S;\n        e.symm (e x) = x",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapOreLocalizationComparisons.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBOreCommutativeNatural),\n  Sigma.casesOn x fun R snd =>\n    Sigma.casesOn snd fun r snd =>\n      Sigma.casesOn snd fun S snd =>\n        Prod.casesOn snd fun x y =>\n          (OreLocalization.localizationMap R S) (x * y) =\n            (OreLocalization.localizationMap R S) x * (OreLocalization.localizationMap R S) y",

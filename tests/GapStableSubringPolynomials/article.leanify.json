@@ -44,7 +44,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapStableSubringPolynomials.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (D : StablePolynomialInput),\n  ⟨D, (IsInvariantSubring.subtypeHom D.M D.U).polynomial D.p⟩ = ⟨D, Polynomial.map D.U.subtype D.p⟩",

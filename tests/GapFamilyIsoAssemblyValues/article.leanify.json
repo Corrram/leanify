@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapFamilyIsoAssemblyValues.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) (S : JFFamIsoAsVQInputOf C), (CategoryTheory.Pi.isoMk S.e).hom S.i = (S.e S.i).hom",

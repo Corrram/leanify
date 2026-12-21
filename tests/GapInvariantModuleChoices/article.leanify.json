@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapInvariantModuleChoices.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBInvariantCarrier),\n  Sigma.casesOn x fun R snd =>\n    Sigma.casesOn snd fun r snd =>\n      Sigma.casesOn snd fun M snd =>\n        Sigma.casesOn snd fun m snd => Sigma.casesOn snd fun a N => N ∈ fullyInvariantSubmodule R M ↔ N.IsFullyInvariant",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapInvariantModuleChoices.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBIsotypicSet),\n  Sigma.casesOn x fun R snd =>\n    Sigma.casesOn snd fun r snd =>\n      Sigma.casesOn snd fun M snd =>\n        Sigma.casesOn snd fun m snd =>\n          Sigma.casesOn snd fun a snd =>\n            Prod.casesOn snd fun fst x =>\n              PLift.casesOn fst fun h => OrderIso.setIsotypicComponents.symm (OrderIso.setIsotypicComponents x) = x",

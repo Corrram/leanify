@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapPointwiseSheafExtensionLifts.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFPtShExLiQInputOf C),\n  CategoryTheory.CategoryStruct.comp (CategoryTheory.RanIsSheafOfIsCocontinuous.lift ⋯ S.r S.s)\n      (CategoryTheory.CategoryStruct.comp (S.R.map S.j.hom) (S.a.app S.j.right)) =\n    CategoryTheory.RanIsSheafOfIsCocontinuous.liftAux ⋯ S.a S.s S.j.hom.unop",

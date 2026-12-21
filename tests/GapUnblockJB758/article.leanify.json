@@ -96,7 +96,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB758.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (z : JBPositiveUnitOf),\n  (let x := z.c;\n    let x_1 := z.o;\n    have x_2 := ⋯;\n    ‖CFC.nnrpow (↑z.x) 1‖) =\n    have x := z.c;\n    ‖↑z.x‖",
@@ -118,7 +118,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB758.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (z : JBPositiveUnitOf),\n  let x := z.c;\n  let x_1 := z.o;\n  have x_2 := ⋯;\n  (CFC.conjSqrt ↑z.x) z.y = CFC.sqrt ↑z.x * z.y * CFC.sqrt ↑z.x",
@@ -140,7 +140,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB758.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (z : JBPositiveUnitOf),\n  let x := z.c;\n  let x_1 := z.o;\n  have x_2 := ⋯;\n  ↑(z.x.cfcRpow z.r ⋯) = CFC.rpow (↑z.x) z.r",

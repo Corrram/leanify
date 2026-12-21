@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapAdjointBicategoryWhiskerRight.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallBicategory C] (S : JFAdBiWhRiQInputOf C),\n  (CategoryTheory.Bicategory.Adj.Bicategory.whiskerRight S.u S.h).τl =\n    CategoryTheory.Bicategory.whiskerRight S.u.τl S.h.l",

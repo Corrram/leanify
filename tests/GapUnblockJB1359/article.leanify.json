@@ -97,7 +97,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1359.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (z : JBGrowthLatticeOf), (LinearGrowth.linearGrowthInfTopHom z.a).exp = (LinearGrowth.linearGrowthInf z.a).exp",
@@ -119,7 +119,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1359.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (z : JBGrowthLatticeOf),\n  LinearGrowth.linearGrowthInfTopHom (z.a ⊓ z.b) =\n    min (LinearGrowth.linearGrowthInfTopHom z.a) (LinearGrowth.linearGrowthInfTopHom z.b)",
@@ -141,7 +141,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1359.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (z : JBGrowthLatticeOf),\n  LinearGrowth.linearGrowthSupBotHom (z.a ⊔ z.b) =\n    max (LinearGrowth.linearGrowthSupBotHom z.a) (LinearGrowth.linearGrowthSupBotHom z.b)",

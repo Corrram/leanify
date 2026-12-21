@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnitSequenceBounds.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBDirichletBound),\n  Sigma.casesOn x fun R snd =>\n    Sigma.casesOn snd fun r snd =>\n      Sigma.casesOn snd fun fst snd =>\n        PLift.casesOn (motive := fun x =>\n          NumberField.InfinitePlace R ×\n              (B : ℕ) ×\n                PLift\n                    (NumberField.mixedEmbedding.minkowskiBound R 1 <\n                      ↑(NumberField.mixedEmbedding.convexBodyLTFactor R) * ↑B) ×\n                  ℕ →\n            Prop)\n          fst\n          (fun a snd =>\n            Prod.casesOn snd fun w snd =>\n              Sigma.casesOn snd fun B snd =>\n                Prod.casesOn snd fun fst n =>\n                  PLift.casesOn fst fun h =>\n                    ((Algebra.norm ℤ) ↑(NumberField.Units.dirichletUnitTheorem.seq R w h n)).natAbs ≤ B)\n          snd",

@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapColimitScalarMultiples.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (X : Type) [inst : SmallCategory X] (D : ColimitScalarPair X),\n  ⟨D, (PresheafOfModules.ModuleColimit.ιR D.cR) D.r • PresheafOfModules.ModuleColimit.ιM D.m⟩ =\n    ⟨D, PresheafOfModules.ModuleColimit.ιM (D.r • D.m)⟩",

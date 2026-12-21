@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapForgetfulConeComparisons.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFSlDLQMarkedConeOf C),\n  CategoryTheory.CategoryStruct.comp S.snd.snd.1.mapConeToUnder.hom.hom (S.snd.snd.1.π.app S.snd.snd.2) =\n    CategoryTheory.Under.Hom.right (S.snd.snd.1.toUnder.π.app S.snd.snd.2)",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapForgetfulConeComparisons.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFSlDLQMarkedCoconeOf C),\n  CategoryTheory.CategoryStruct.comp (S.snd.snd.1.ι.app S.snd.snd.2) S.snd.snd.1.mapCoconeToOver.inv.hom =\n    CategoryTheory.Over.Hom.left (S.snd.snd.1.toOver.ι.app S.snd.snd.2)",

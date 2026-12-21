@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapExtendedTruncationPaths.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] [inst_1 : CategoryTheory.Preadditive C] (S : JFExTrPtQInputOf C),\n  CategoryTheory.CategoryStruct.comp ((S.t.eTruncLT.obj S.i).map S.f) ((S.t.eTruncLTι S.i).app S.Y) =\n    CategoryTheory.CategoryStruct.comp ((S.t.eTruncLTι S.i).app S.X) S.f",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapExtendedTruncationPaths.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] [inst_1 : CategoryTheory.Preadditive C] (S : JFExTrPtQInputOf C),\n  CategoryTheory.CategoryStruct.comp S.f ((S.t.eTruncGEπ S.i).app S.Y) =\n    CategoryTheory.CategoryStruct.comp ((S.t.eTruncGEπ S.i).app S.X) ((S.t.eTruncGE.obj S.i).map S.f)",

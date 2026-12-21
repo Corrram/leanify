@@ -97,7 +97,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1066.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (E : Type) [inst : MetricSpace E] (z : JBSnowMetricOf E),\n  Leanify.Types.dist (Metric.Snowflaking.toSnowflaking z.x) (Metric.Snowflaking.toSnowflaking z.y) =\n    Leanify.Types.dist z.x z.y ^ z.a",
@@ -119,7 +119,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1066.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (E : Type) [inst : MetricSpace E] (z : JBSnowMetricOf E),\n  Leanify.Types.dist (Metric.Snowflaking.ofSnowflaking z.p) z.y =\n    Leanify.Types.dist z.p (Metric.Snowflaking.toSnowflaking z.y) ^ z.a⁻¹",
@@ -141,7 +141,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1066.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (E : Type) [inst : MetricSpace E] (z : JBSnowMetricOf E),\n  Metric.Snowflaking.ofSnowflaking (Metric.Snowflaking.toSnowflaking z.x) = z.x",

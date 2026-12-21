@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapSmallRepresentativeArrowValues.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFSmReArVaQInputOf C),\n  (S.h.arrowEquiv (CategoryTheory.Arrow.mk S.f)).hom = S.h.equivalence.functor.map S.f ∧\n    S.h.fullyFaithfulFunctor.preimage (S.h.arrowEquiv (CategoryTheory.Arrow.mk S.f)).hom = S.f",

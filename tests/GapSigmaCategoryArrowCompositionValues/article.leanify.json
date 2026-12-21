@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapSigmaCategoryArrowCompositionValues.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) (S : JFSiCaArCoQInputOf C),\n  (CategoryTheory.Sigma.SigmaHom.mk S.f).comp (CategoryTheory.Sigma.SigmaHom.mk S.g) =\n    CategoryTheory.Sigma.SigmaHom.mk (CategoryTheory.CategoryStruct.comp S.f S.g)",

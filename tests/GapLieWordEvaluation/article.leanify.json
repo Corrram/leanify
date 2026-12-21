@@ -97,7 +97,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapLieWordEvaluation.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (K : Type) [inst : CommRing K] (L : Type) [inst_1 : LieRing L] [inst_2 : LieAlgebra K L] (x : LieWordAssignment K L),\n  ((FreeLieAlgebra.lift K) x.snd.1) ((FreeLieAlgebra.mk K) x.snd.2) = (FreeLieAlgebra.liftAux K x.snd.1) x.snd.2",
@@ -119,7 +119,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapLieWordEvaluation.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (K : Type) [inst : CommRing K] (L : Type) [inst_1 : LieRing L] [inst_2 : LieAlgebra K L] (x : LieWordAssignment K L),\n  ((FreeLieAlgebra.lift K) x.snd.1).toNonUnitalAlgHom ((FreeLieAlgebra.mk K) x.snd.2) =\n    (FreeLieAlgebra.liftAux K x.snd.1) x.snd.2",

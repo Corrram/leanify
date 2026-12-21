@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapEnrichedAssociatorValues.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFEnAsCoVQInputOf C),\n  (CategoryTheory.EnrichedCat.associator S.F S.G S.H).hom.out =\n    ((CategoryTheory.EnrichedFunctor.comp C S.F S.G).forgetComp S.H ≪≫\n        CategoryTheory.Functor.isoWhiskerRight (S.F.forgetComp S.G) S.H.forget ≪≫\n          S.F.forget.associator S.G.forget S.H.forget ≪≫\n            S.F.forget.isoWhiskerLeft (S.G.forgetComp S.H).symm ≪≫\n              (S.F.forgetComp (CategoryTheory.EnrichedFunctor.comp C S.G S.H)).symm).hom",

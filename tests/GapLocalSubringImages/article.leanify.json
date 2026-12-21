@@ -123,7 +123,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapLocalSubringImages.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBLocalSubMap),\n  Sigma.casesOn x fun R snd =>\n    Sigma.casesOn snd fun r snd =>\n      Sigma.casesOn snd fun S snd =>\n        Sigma.casesOn snd fun s snd =>\n          Prod.casesOn snd fun fst snd =>\n            PLift.casesOn fst fun n =>\n              Prod.casesOn snd fun f snd =>\n                Prod.casesOn snd fun A x => x ∈ (LocalSubring.map f A).toSubring ↔ ∃ y ∈ A.toSubring, f y = x",
@@ -145,7 +145,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapLocalSubringImages.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBLocalSubRange),\n  Sigma.casesOn x fun R snd =>\n    Sigma.casesOn snd fun r snd =>\n      Sigma.casesOn snd fun S snd =>\n        Sigma.casesOn snd fun s snd =>\n          Prod.casesOn snd fun fst snd =>\n            PLift.casesOn fst fun n =>\n              Prod.casesOn snd fun fst snd =>\n                PLift.casesOn fst fun l =>\n                  Prod.casesOn snd fun f x => x ∈ (LocalSubring.range f).toSubring ↔ ∃ y, f y = x",
@@ -167,7 +167,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapLocalSubringImages.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBLocalSubCopy),\n  Sigma.casesOn x fun R snd =>\n    Sigma.casesOn snd fun r snd =>\n      Sigma.casesOn snd fun A snd =>\n        Sigma.casesOn snd fun U snd => Prod.casesOn snd fun h x => x ∈ (A.copy U ⋯).toSubring ↔ x ∈ A.toSubring",
@@ -189,7 +189,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapLocalSubringImages.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBLocalSubPrime),\n  Sigma.casesOn x fun K snd =>\n    Sigma.casesOn snd fun k snd =>\n      Sigma.casesOn snd fun A snd =>\n        Sigma.casesOn snd fun P snd =>\n          Sigma.casesOn snd fun fst x =>\n            PLift.casesOn (motive := fun x => ↥(LocalSubring.ofPrime A P).toSubring → Prop) fst\n              (fun h x =>\n                have e := LocalSubring.ofPrimeEquiv A P;\n                e (e.symm x) = x)\n              x",

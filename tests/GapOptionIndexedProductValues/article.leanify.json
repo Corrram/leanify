@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapOptionIndexedProductValues.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) (S : JFOptIdxPrVlQInputOf C),\n  have y := (CategoryTheory.Pi.optionEquivalence S.D).functor.obj S.X;\n  y.1 = S.X none ∧ y.2 S.j = S.X (some S.j)",

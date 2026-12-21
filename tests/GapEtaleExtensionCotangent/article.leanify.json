@@ -97,7 +97,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapEtaleExtensionCotangent.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBEtaleCotangentSpace),\n  Sigma.casesOn x fun R snd =>\n    Sigma.casesOn snd fun r snd =>\n      Sigma.casesOn snd fun S snd =>\n        Sigma.casesOn snd fun s snd =>\n          Sigma.casesOn snd fun a snd =>\n            Sigma.casesOn snd fun T snd =>\n              Sigma.casesOn snd fun t snd =>\n                Sigma.casesOn snd fun b snd =>\n                  Sigma.casesOn snd fun c snd =>\n                    Sigma.casesOn snd fun fst snd =>\n                      PLift.casesOn fst fun l =>\n                        Sigma.casesOn snd fun P snd =>\n                          Sigma.casesOn snd fun Q snd =>\n                            Sigma.casesOn snd fun f snd =>\n                              Prod.casesOn snd fun h x =>\n                                have e := Algebra.Extension.tensorCotangentSpaceOfFormallyEtale f ⋯;\n                                e (e.symm x) = x",
@@ -119,7 +119,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapEtaleExtensionCotangent.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBEtaleCotangent),\n  Sigma.casesOn x fun R snd =>\n    Sigma.casesOn snd fun r snd =>\n      Sigma.casesOn snd fun S snd =>\n        Sigma.casesOn snd fun s snd =>\n          Sigma.casesOn snd fun a snd =>\n            Sigma.casesOn snd fun T snd =>\n              Sigma.casesOn snd fun t snd =>\n                Sigma.casesOn snd fun b snd =>\n                  Sigma.casesOn snd fun c snd =>\n                    Sigma.casesOn snd fun fst snd =>\n                      PLift.casesOn fst fun l =>\n                        Sigma.casesOn snd fun P snd =>\n                          Sigma.casesOn snd fun Q snd =>\n                            Sigma.casesOn snd fun f snd =>\n                              Sigma.casesOn snd fun j snd =>\n                                Sigma.casesOn snd fun h snd =>\n                                  Prod.casesOn snd fun k x =>\n                                    (Algebra.Extension.tensorCotangent f ⋯ ⋯)\n                                        ((Algebra.Extension.tensorCotangentInvFun f ⋯ ⋯) x) =\n                                      x",
@@ -141,7 +141,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapEtaleExtensionCotangent.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBEtaleHOneExtension),\n  Sigma.casesOn x fun R snd =>\n    Sigma.casesOn snd fun r snd =>\n      Sigma.casesOn snd fun S snd =>\n        Sigma.casesOn snd fun s snd =>\n          Sigma.casesOn snd fun a snd =>\n            Sigma.casesOn snd fun T snd =>\n              Sigma.casesOn snd fun t snd =>\n                Sigma.casesOn snd fun b snd =>\n                  Sigma.casesOn snd fun c snd =>\n                    Sigma.casesOn snd fun fst snd =>\n                      PLift.casesOn fst fun l =>\n                        Sigma.casesOn snd fun P snd =>\n                          Sigma.casesOn snd fun Q snd =>\n                            Sigma.casesOn snd fun f snd =>\n                              Sigma.casesOn snd fun j snd =>\n                                Sigma.casesOn snd fun h snd =>\n                                  Prod.casesOn snd fun k snd =>\n                                    Prod.casesOn snd fun fst snd =>\n                                      PLift.casesOn fst fun u =>\n                                        Prod.casesOn snd fun v x =>\n                                          have e := Algebra.Extension.tensorH1CotangentOfFormallyEtale f ⋯ ⋯ ⋯;\n                                          e (e.symm x) = x",

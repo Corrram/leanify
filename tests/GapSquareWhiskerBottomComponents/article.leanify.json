@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapSquareWhiskerBottomComponents.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFSqWhBottomCQInputOf C),\n  (S.w.whiskerBottom S.f).natTrans.app S.X =\n    CategoryTheory.CategoryStruct.comp (S.w.natTrans.app S.X) (S.f.app (S.L.obj S.X))",

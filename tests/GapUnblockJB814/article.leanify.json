@@ -148,7 +148,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB814.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (z : JBOpenForkOf),\n  z.w\n      ((CategoryTheory.ConcreteCategory.hom\n          (CategoryTheory.CategoryStruct.comp (z.e.hom.app (Opposite.op (iSup z.U)))\n            (z.e.inv.app (Opposite.op (iSup z.U)))))\n        z.s) =\n    z.w z.s",
@@ -169,7 +169,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB814.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (z : JBOpenForkOf),\n  CategoryTheory.CategoryStruct.comp (TopCat.Presheaf.SheafConditionEqualizerProducts.res z.F.obj z.U)\n      (TopCat.Presheaf.SheafConditionEqualizerProducts.leftRes z.F.obj z.U) =\n    CategoryTheory.CategoryStruct.comp (TopCat.Presheaf.SheafConditionEqualizerProducts.res z.F.obj z.U)\n      (TopCat.Presheaf.SheafConditionEqualizerProducts.rightRes z.F.obj z.U)",
@@ -191,7 +191,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB814.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (z : JBOpenForkOf),\n  (TopCat.Presheaf.SheafConditionEqualizerProducts.fork z.F.obj z.U).ι =\n    TopCat.Presheaf.SheafConditionEqualizerProducts.res z.F.obj z.U",
@@ -212,7 +212,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB814.Proofs",
    "meaningful": "True",
    "lean": "∀ (z : JBOpenForkOf), TopCat.Presheaf.IsSheafEqualizerProducts z.F.obj",
    "justification": "GapUnblockJB814.Proofs.proof3",
@@ -233,7 +233,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB814.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (z : JBOpenForkOf),\n  TopCat.Presheaf.SheafConditionPairwiseIntersections.isLimitSheafConditionForkOfIsLimitMapCone z.F.obj z.U\n      (TopCat.Presheaf.SheafConditionPairwiseIntersections.isLimitMapConeOfIsLimitSheafConditionFork z.F.obj z.U z.l) =\n    z.l",

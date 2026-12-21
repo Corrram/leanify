@@ -253,7 +253,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapMonoidCoefficientIsomorphisms.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (M : Type) [inst : Monoid M] (R : Type) [inst_1 : CommRing R] (D : MulSeriesOnSubset M R),\n  (MonoidAlgebra.coeffLinearEquiv R) ↑D.snd = MonoidAlgebra.coeffEquiv ↑D.snd",
@@ -275,7 +275,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapMonoidCoefficientIsomorphisms.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (M : Type) [inst : Monoid M] (R : Type) [inst_1 : CommRing R] (D : MulSeriesOnSubset M R),\n  MonoidAlgebra.coeffAddEquiv ↑D.snd = MonoidAlgebra.coeffEquiv ↑D.snd",
@@ -297,7 +297,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapMonoidCoefficientIsomorphisms.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (M : Type) [inst : Monoid M] (R : Type) [inst_1 : CommRing R] (D : MulSeriesOnSubset M R),\n  MulSeriesSupportedInverse (MulSeriesSupportedForward D) = D",
@@ -319,7 +319,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapMonoidCoefficientIsomorphisms.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (M : Type) [inst : AddMonoid M] (R : Type) [inst_1 : CommRing R] (D : AddSeriesOnSubset M R),\n  (AddMonoidAlgebra.coeffLinearEquiv R) ↑D.snd = AddMonoidAlgebra.coeffEquiv ↑D.snd",
@@ -341,7 +341,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapMonoidCoefficientIsomorphisms.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (M : Type) [inst : AddMonoid M] (R : Type) [inst_1 : CommRing R] (D : AddSeriesOnSubset M R),\n  AddMonoidAlgebra.coeffAddEquiv ↑D.snd = AddMonoidAlgebra.coeffEquiv ↑D.snd",
@@ -363,7 +363,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapMonoidCoefficientIsomorphisms.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (M : Type) [inst : AddMonoid M] (R : Type) [inst_1 : CommRing R] (D : AddSeriesOnSubset M R),\n  AddSeriesSupportedInverse (AddSeriesSupportedForward D) = D",

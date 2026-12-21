@@ -97,7 +97,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapSplitComplexIsoMaps.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] [inst_1 : CategoryTheory.Preadditive C] (x : SplitComplexIsoDiagram C),\n  (have h := x.snd.snd.1;\n    have e := x.snd.snd.2;\n    ⟨x.snd.fst.X₃, ⟨x.snd.fst.X₂, (h.ofIso e).s⟩⟩) =\n    have h := x.snd.snd.1;\n    have e := x.snd.snd.2;\n    ⟨x.snd.fst.X₃,\n      ⟨x.snd.fst.X₂, CategoryTheory.CategoryStruct.comp e.inv.τ₃ (CategoryTheory.CategoryStruct.comp h.s e.hom.τ₂)⟩⟩",
@@ -119,7 +119,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapSplitComplexIsoMaps.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] [inst_1 : CategoryTheory.Preadditive C] (x : SplitComplexFunctorDiagram C),\n  ⟨(x.fst.map ↑x.snd.2).X₃, ⟨(x.fst.map ↑x.snd.2).X₂, (x.snd.1.map ↑x.snd.2).s⟩⟩ =\n    ⟨(↑x.snd.2).obj x.fst.X₃, ⟨(↑x.snd.2).obj x.fst.X₂, (↑x.snd.2).map x.snd.1.s⟩⟩",

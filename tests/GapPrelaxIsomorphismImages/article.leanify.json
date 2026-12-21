@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapPrelaxIsomorphismImages.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallBicategory C] (S : JFPrLxIsImQInputOf C), (S.F.map₂Iso S.a).hom = S.F.map₂ S.a.hom",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapPrelaxIsomorphismImages.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallBicategory C] (S : JFPrLxIsImQInputOf C), (S.F.map₂Iso S.a).inv = S.F.map₂ S.a.inv",

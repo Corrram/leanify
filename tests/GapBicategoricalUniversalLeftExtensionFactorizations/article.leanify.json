@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapBicategoricalUniversalLeftExtensionFactorizations.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallBicategory C] (S : JFBiUnLeftExtensionFcQInputOf C),\n  CategoryTheory.CategoryStruct.comp S.t.unit\n      (CategoryTheory.Bicategory.whiskerLeft S.f ((CategoryTheory.Bicategory.LeftExtension.IsKan.mk S.δ ⋯).desc S.s)) =\n    S.s.unit",

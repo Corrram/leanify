@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapInducedFunctorArrowRecoveries.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFInFuArReVlQInputOf C),\n  have e := (CategoryTheory.fullyFaithfulInducedFunctor S.F).homEquiv;\n  e.symm (e S.f) = S.f",

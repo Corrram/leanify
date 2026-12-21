@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapSumReassociationValues.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFSuRaVlQInputOf C),\n  (CategoryTheory.sum.associativity (↑S.A) (↑S.B) C).inverse.obj\n      ((CategoryTheory.sum.associator (↑S.A) (↑S.B) C).obj S.X) =\n    S.X",

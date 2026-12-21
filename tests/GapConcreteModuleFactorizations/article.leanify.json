@@ -97,7 +97,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapConcreteModuleFactorizations.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBConcreteModuleMono),\n  Sigma.casesOn x fun R snd =>\n    Sigma.casesOn snd fun r snd =>\n      Sigma.casesOn snd fun M snd =>\n        Sigma.casesOn snd fun N f =>\n          have a := ModuleCat.monoFactorisation f;\n          CategoryTheory.CategoryStruct.comp a.e a.m = f",
@@ -119,7 +119,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapConcreteModuleFactorizations.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBConcreteModuleImage),\n  Sigma.casesOn x fun R snd =>\n    Sigma.casesOn snd fun r snd =>\n      Sigma.casesOn snd fun M snd =>\n        Sigma.casesOn snd fun N snd =>\n          Sigma.casesOn snd fun f s =>\n            CategoryTheory.CategoryStruct.comp ((ModuleCat.isImage f).lift s) s.m = (ModuleCat.monoFactorisation f).m",
@@ -141,7 +141,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapConcreteModuleFactorizations.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBConcreteModuleKernel),\n  Sigma.casesOn x fun R snd =>\n    Sigma.casesOn snd fun r snd =>\n      Sigma.casesOn snd fun M snd => Sigma.casesOn snd fun N f => ModuleCat.toKernelSubobject 0 = 0",

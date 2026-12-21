@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1635.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (z : JBSimplicialUnitArrowsOf),\n  (SSet.hoFunctor.unitHomEquiv z.X) z.f =\n    (CategoryTheory.Functor.LaxMonoidal.ε SSet.hoFunctor).toFunctor.comp (SSet.hoFunctor.map z.f).toFunctor",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1635.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (z : JBSimplicialUnitArrowsOf),\n  CategoryTheory.CategoryStruct.comp SSet.hoFunctor.terminalIso.hom SSet.hoFunctor.terminalIso.inv =\n    CategoryTheory.CategoryStruct.id (SSet.hoFunctor.obj (⊤_ SSet))",

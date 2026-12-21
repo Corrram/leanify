@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapRightKanComponentCones.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFRKaCpCnQInputOf C),\n  (S.L.structuredArrowMapCone S.F S.G S.f S.Y).π.app S.i =\n    CategoryTheory.CategoryStruct.comp (S.G.map S.i.hom) (S.f.app S.i.right)",

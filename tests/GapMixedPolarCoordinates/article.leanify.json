@@ -97,7 +97,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapMixedPolarCoordinates.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBMixedPolar0),\n  Sigma.casesOn x fun R snd =>\n    Sigma.casesOn snd fun r snd =>\n      Sigma.casesOn snd fun fst snd =>\n        PLift.casesOn (motive := fun x => { x_1 // x_1 ∈ (NumberField.mixedEmbedding.polarCoord R).source } → Prop) fst\n          (fun a snd =>\n            Subtype.casesOn snd fun x hx =>\n              have f := NumberField.mixedEmbedding.polarCoord R;\n              ↑f.symm (↑f x) = x)\n          snd",
@@ -119,7 +119,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapMixedPolarCoordinates.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBMixedPolar1),\n  Sigma.casesOn x fun R snd =>\n    Sigma.casesOn snd fun r snd =>\n      Sigma.casesOn snd fun fst snd =>\n        PLift.casesOn (motive := fun x => { x_1 // x_1 ∈ (NumberField.mixedEmbedding.polarCoordReal R).source } → Prop)\n          fst\n          (fun a snd =>\n            Subtype.casesOn snd fun x hx =>\n              have f := NumberField.mixedEmbedding.polarCoordReal R;\n              ↑f.symm (↑f x) = x)\n          snd",
@@ -141,7 +141,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapMixedPolarCoordinates.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBMixedPolar2),\n  Sigma.casesOn x fun R snd =>\n    Sigma.casesOn snd fun r snd =>\n      Sigma.casesOn snd fun fst snd =>\n        PLift.casesOn (motive := fun x => { x_1 // x_1 ∈ (NumberField.mixedEmbedding.polarSpaceCoord R).source } → Prop)\n          fst\n          (fun a snd =>\n            Subtype.casesOn snd fun x hx =>\n              have f := NumberField.mixedEmbedding.polarSpaceCoord R;\n              ↑f.symm (↑f x) = x)\n          snd",

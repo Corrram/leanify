@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapContinuousSegmentColimits.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBContinuousSegmentColimit),\n  Sigma.casesOn x fun C snd =>\n    Sigma.casesOn snd fun c snd =>\n      Sigma.casesOn snd fun J snd =>\n        Sigma.casesOn snd fun j snd =>\n          Sigma.casesOn snd fun F snd =>\n            Sigma.casesOn snd fun fst snd =>\n              PLift.casesOn fst fun w =>\n                Sigma.casesOn snd fun A snd =>\n                  Sigma.casesOn snd fun a snd =>\n                    Subtype.casesOn snd fun f h =>\n                      (F.isColimitOfIsWellOrderContinuous' f h).desc (f.cocone F) =\n                        CategoryTheory.CategoryStruct.id (f.cocone F).pt",

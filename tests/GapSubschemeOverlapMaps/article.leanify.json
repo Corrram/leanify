@@ -97,7 +97,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapSubschemeOverlapMaps.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBIdealGluedSupport), Sigma.casesOn x fun X I => Function.Bijective ⇑I.gluedHomeo",
@@ -119,7 +119,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapSubschemeOverlapMaps.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBIdealGlueSelf),\n  Sigma.casesOn x fun X snd =>\n    Prod.casesOn snd fun I U => I.glueDataT U U = CategoryTheory.CategoryStruct.id (I.glueDataObjPullback U U)",
@@ -141,7 +141,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapSubschemeOverlapMaps.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBIdealGlueTriple),\n  Sigma.casesOn x fun X snd =>\n    Prod.casesOn snd fun I snd =>\n      Prod.casesOn snd fun U snd =>\n        Prod.casesOn snd fun V W =>\n          CategoryTheory.CategoryStruct.comp (I.glueDataT'Aux U V W U ⋯)\n              (CategoryTheory.Limits.pullback.fst (I.glueDataObjι V) (X.homOfLE ⋯)) =\n            CategoryTheory.CategoryStruct.comp\n              (CategoryTheory.Limits.pullback.fst (CategoryTheory.Limits.pullback.fst (I.glueDataObjι U) (X.homOfLE ⋯))\n                (CategoryTheory.Limits.pullback.fst (I.glueDataObjι U) (X.homOfLE ⋯)))\n              (CategoryTheory.CategoryStruct.comp (I.glueDataT U V)\n                (CategoryTheory.Limits.pullback.fst (I.glueDataObjι V) (X.homOfLE ⋯)))",

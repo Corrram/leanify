@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapTypeImageFactorizations.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBTypeImageComparison),\n  Sigma.casesOn x fun X snd =>\n    Sigma.casesOn snd fun Y snd =>\n      Sigma.casesOn snd fun f a =>\n        CategoryTheory.CategoryStruct.comp (CategoryTheory.Limits.Types.Image.lift a) a.m =\n          (CategoryTheory.Limits.Types.monoFactorisation f).m",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapTypeImageFactorizations.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBTypeImageId),\n  Sigma.casesOn x fun X snd =>\n    Sigma.casesOn snd fun Y f =>\n      (CategoryTheory.Limits.Types.isImage f).lift (CategoryTheory.Limits.Types.monoFactorisation f) =\n        CategoryTheory.CategoryStruct.id (CategoryTheory.Limits.Types.monoFactorisation f).I",

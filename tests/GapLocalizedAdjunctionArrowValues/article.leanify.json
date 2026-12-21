@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapLocalizedAdjunctionArrowValues.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFLoAdArVaQInputOf C),\n  have A := S.a.localization S.L S.W S.M S.V S.U S.T;\n  A.unit = CategoryTheory.Adjunction.Localization.ε S.a S.L S.W S.M S.U S.T ∧\n    A.counit = CategoryTheory.Adjunction.Localization.η S.a S.L S.M S.V S.U S.T",

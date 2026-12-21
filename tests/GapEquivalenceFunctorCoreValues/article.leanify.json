@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapEquivalenceFunctorCoreValues.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (S : JFEqFuCoVlQInputOf), ((CategoryTheory.ofEquivFunctor S.M).obj { of := S.X }).of = S.M S.X",

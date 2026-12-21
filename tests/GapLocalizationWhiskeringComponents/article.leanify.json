@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapLocalizationWhiskeringComponents.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFLocWhCpQInputOf C),\n  ((CategoryTheory.Localization.whiskeringLeftFunctor' S.L S.W S.E).map S.t).app S.X = S.t.app (S.L.obj S.X)",

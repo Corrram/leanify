@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapBeckCoforkStructureMaps.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFBeCofStQInputOf C), (CategoryTheory.Monad.beckCofork S.X).π = S.X.a",

@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapGeometricEtalePoints.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBSmallEtalePoint),\n  Sigma.casesOn x fun K snd =>\n    Sigma.casesOn snd fun k snd =>\n      Prod.casesOn snd fun h snd =>\n        Sigma.casesOn snd fun S snd =>\n          Prod.casesOn snd fun s X =>\n            Function.Surjective (AlgebraicGeometry.Scheme.pointSmallEtaleFiberObjToPreimage s ⋯)",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapGeometricEtalePoints.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBBigEtalePoint),\n  Sigma.casesOn x fun K snd =>\n    Sigma.casesOn snd fun k snd =>\n      Prod.casesOn snd fun h snd =>\n        Sigma.casesOn snd fun S snd =>\n          Sigma.casesOn snd fun T snd =>\n            Prod.casesOn snd fun f s =>\n              (CategoryTheory.ConcreteCategory.hom ((AlgebraicGeometry.Scheme.geometricFiber K).fiber.map f)) s =\n                CategoryTheory.CategoryStruct.comp s f",

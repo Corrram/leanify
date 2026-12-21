@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapOrderedLanguageInterpretations.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBOrderLanguageModel),\n  Sigma.casesOn x fun L snd =>\n    Sigma.casesOn snd fun o snd =>\n      Subtype.casesOn snd fun s h =>\n        ℕ ⊨ L.noTopOrderSentence ∧ ¬ℕ ⊨ L.noBotOrderSentence ∧ ¬ℕ ⊨ L.denselyOrderedSentence",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapOrderedLanguageInterpretations.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBOrderTermModel),\n  Sigma.casesOn x fun L snd =>\n    Sigma.casesOn snd fun o snd =>\n      Prod.casesOn snd fun fst snd =>\n        Subtype.casesOn fst fun s h =>\n          Prod.casesOn snd fun t snd =>\n            Prod.casesOn snd fun u snd =>\n              Prod.casesOn snd fun v xs =>\n                ((t.le u).Realize v xs ↔\n                    FirstOrder.Language.Term.realize (Sum.elim v xs) t ≤\n                      FirstOrder.Language.Term.realize (Sum.elim v xs) u) ∧\n                  ((t.lt u).Realize v xs ↔\n                    FirstOrder.Language.Term.realize (Sum.elim v xs) t <\n                      FirstOrder.Language.Term.realize (Sum.elim v xs) u)",

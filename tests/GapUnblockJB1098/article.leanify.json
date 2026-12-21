@@ -96,7 +96,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1098.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (z : JBStieltjesIntervalOf), z.w (z.f.length (Set.Ioc z.a z.b)) = z.w (ENNReal.ofReal (↑z.f z.b - ↑z.f z.a))",
@@ -118,7 +118,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1098.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (z : JBStieltjesIntervalOf), z.f.measure (Set.Ioc z.a z.b) = z.f.length (Set.Ioc z.a z.b)",
@@ -140,7 +140,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1098.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (z : JBStieltjesIntervalOf), StieltjesFunction.id.length (Set.Ioc z.a z.b) = ENNReal.ofReal (z.b - z.a)",

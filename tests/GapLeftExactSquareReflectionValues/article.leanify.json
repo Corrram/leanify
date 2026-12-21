@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapLeftExactSquareReflectionValues.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFLeftExSqReVQInputOf C),\n  (S.A.isPointwiseLeftKanExtensionEquivOfGuitartExact S.w) S.v = S.A.isPointwiseLeftKanExtensionOfCompTwoSquare S.w S.v",

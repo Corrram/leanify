@@ -97,7 +97,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapMulLocalizationTransports.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (X : Type) [inst : CommMonoid X] (Y : Type) [inst_1 : CommMonoid Y] (D : MulLocalizationTransport X Y),\n  (let h := D.snd.fst;\n    have k := D.snd.snd.1;\n    have z := D.snd.snd.2;\n    ((Localization.monoidOf D.fst).mulEquivOfMulEquiv k ⋯) z) =\n    let h := D.snd.fst;\n    have k := D.snd.snd.1;\n    have z := D.snd.snd.2;\n    (Localization.mulEquivOfQuotient (k.ofMulEquivOfDom ⋯)) z",
@@ -119,7 +119,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapMulLocalizationTransports.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (X : Type) [inst : CommMonoid X] (Y : Type) [inst_1 : CommMonoid Y] (D : MulLocalizationTransport X Y),\n  (let h := D.snd.fst;\n    have k := D.snd.snd.1;\n    have z := D.snd.snd.2;\n    ((Localization.monoidOf D.fst).mulEquivOfMulEquiv k ⋯) z) =\n    let h := D.snd.fst;\n    have k := D.snd.snd.1;\n    have z := D.snd.snd.2;\n    ((Localization.monoidOf D.fst).mulEquivOfLocalizations (k.ofMulEquivOfDom ⋯)) z",

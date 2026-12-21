@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapSumIsomorphismAssembly.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFSuIsAsQInputOf C),\n  have e := CategoryTheory.Functor.sumIsoExt S.x S.y;\n  e.hom.app (Sum.inl S.X) = S.x.hom.app S.X ∧ e.hom.app (Sum.inr S.Y) = S.y.hom.app S.Y",

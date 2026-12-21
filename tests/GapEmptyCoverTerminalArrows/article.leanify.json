@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapEmptyCoverTerminalArrows.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFEmCoTeArVQInputOf C), S.f = (S.P.isTerminalOfBotCover S.X ⋯).from S.Y",

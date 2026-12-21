@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapWellOrderedLimitRestrictionValues.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (S : JFWeOrLmReVQInputOf),\n  (CategoryTheory.Functor.WellOrderInductionData.Extension.limit S.j ⋯ S.e).ofLE ⋯ = S.e S.i ⋯",

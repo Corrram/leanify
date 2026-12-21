@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapImageSievePreimageValues.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFImSiPreVaVQInputOf C),\n  (CategoryTheory.ConcreteCategory.hom (S.α.app (Opposite.op S.Y)))\n      (CategoryTheory.Presheaf.localPreimage S.α S.x S.f ⋯) =\n    (CategoryTheory.ConcreteCategory.hom (S.Q.map S.f.op)) S.x",

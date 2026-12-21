@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapGluedPointComparisons.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBGluePoints),\n  Sigma.casesOn x fun D snd =>\n    Sigma.casesOn snd fun i snd =>\n      Sigma.casesOn snd fun j snd => Prod.casesOn snd fun x y => (D.ι i) x = (D.ι j) y ↔ D.Rel ⟨i, x⟩ ⟨j, y⟩",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapGluedPointComparisons.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBGlueSymmetry),\n  Sigma.casesOn x fun D snd =>\n    Prod.casesOn snd fun fst snd =>\n      Sigma.casesOn fst fun i x => Sigma.casesOn snd fun j y => D.Rel ⟨i, x⟩ ⟨j, y⟩ → D.Rel ⟨j, y⟩ ⟨i, x⟩",

@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapGeneratedSubsheafRestrictions.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFGeSuRsQInputOf C),\n  (CategoryTheory.ConcreteCategory.hom (S.F.map S.f.op)) S.y ∈ (S.K.subsheafify S.A).obj (Opposite.op S.X)",

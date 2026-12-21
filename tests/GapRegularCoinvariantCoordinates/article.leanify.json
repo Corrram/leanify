@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapRegularCoinvariantCoordinates.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBRegularCoinvariant),\n  Sigma.casesOn x fun R snd =>\n    Sigma.casesOn snd fun r snd =>\n      Sigma.casesOn snd fun M snd =>\n        Sigma.casesOn snd fun m snd =>\n          Sigma.casesOn snd fun a snd =>\n            Sigma.casesOn snd fun G snd =>\n              Sigma.casesOn snd fun g snd =>\n                Sigma.casesOn snd fun ρ x =>\n                  have e := ρ.coinvariantsTprodLeftRegularLEquiv;\n                  e (e.symm x) = x",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapRegularCoinvariantCoordinates.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBRegularCoinvariantTensor),\n  Sigma.casesOn x fun R snd =>\n    Sigma.casesOn snd fun r snd =>\n      Sigma.casesOn snd fun M snd =>\n        Sigma.casesOn snd fun m snd =>\n          Sigma.casesOn snd fun a snd =>\n            Sigma.casesOn snd fun G snd =>\n              Sigma.casesOn snd fun g snd =>\n                Sigma.casesOn snd fun ρ snd =>\n                  Prod.casesOn snd fun x snd =>\n                    Prod.casesOn snd fun z c =>\n                      ρ.ofCoinvariantsTprodLeftRegular\n                          ((Representation.Coinvariants.mk (ρ.tprod (Representation.leftRegular R G)))\n                            (x ⊗ₜ[R] MonoidAlgebra.single z c)) =\n                        c • (ρ z⁻¹) x",

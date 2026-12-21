@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapFreeTensorNormalForms.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBFreeTensorWordNormalForm),\n  Sigma.casesOn x fun I X =>\n    have e := (CategoryTheory.FreeMonoidalCategory.fullNormalizeIso I).app X;\n    CategoryTheory.CategoryStruct.comp e.hom e.inv =\n      CategoryTheory.CategoryStruct.id ((CategoryTheory.Functor.id (CategoryTheory.FreeMonoidalCategory I)).obj X)",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapFreeTensorNormalForms.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBFreeTensorWordInverse),\n  Sigma.casesOn x fun I snd =>\n    Sigma.casesOn snd fun X snd =>\n      Sigma.casesOn snd fun Y f =>\n        CategoryTheory.CategoryStruct.comp (CategoryTheory.FreeMonoidalCategory.homMk f)\n            (CategoryTheory.FreeMonoidalCategory.homMk (CategoryTheory.FreeMonoidalCategory.inverseAux f)) =\n          CategoryTheory.CategoryStruct.id X",

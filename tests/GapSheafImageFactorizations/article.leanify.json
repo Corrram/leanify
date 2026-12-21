@@ -97,7 +97,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapSheafImageFactorizations.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFShImFaQInputOf C),\n  CategoryTheory.CategoryStruct.comp (CategoryTheory.Sheaf.toImage S.f) (CategoryTheory.Sheaf.imageι S.f) = S.f",
@@ -119,7 +119,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapSheafImageFactorizations.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFShImFaQInputOf C), CategoryTheory.Epi (CategoryTheory.Sheaf.toImage S.f)",
@@ -141,7 +141,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapSheafImageFactorizations.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFShImFaQInputOf C), CategoryTheory.Mono (CategoryTheory.Sheaf.imageι S.f)",

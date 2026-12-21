@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapEvaluationInvariantSubmodules.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (D : EvaluationTowerInvariant),\n  ⟨⟨D.fst, (Module.AEval.mapSubmodule D.fst.R D.fst.M D.fst.x) D.snd⟩.fst,\n      (Module.AEval.mapSubmodule ⟨D.fst, (Module.AEval.mapSubmodule D.fst.R D.fst.M D.fst.x) D.snd⟩.fst.R\n            ⟨D.fst, (Module.AEval.mapSubmodule D.fst.R D.fst.M D.fst.x) D.snd⟩.fst.M\n            ⟨D.fst, (Module.AEval.mapSubmodule D.fst.R D.fst.M D.fst.x) D.snd⟩.fst.x).symm\n        ⟨D.fst, (Module.AEval.mapSubmodule D.fst.R D.fst.M D.fst.x) D.snd⟩.snd⟩ =\n    D",

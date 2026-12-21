@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapFunctorTensorUnits.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFFnTsUnQInputOf C),\n  (CategoryTheory.FunctorToTypes.adj S.1).unit.app S.2 =\n    (CategoryTheory.FunctorToTypes.functorHomEquiv S.1 S.2\n          (CategoryTheory.MonoidalCategoryStruct.tensorObj S.1 S.2)).symm\n      (CategoryTheory.CategoryStruct.id (CategoryTheory.MonoidalCategoryStruct.tensorObj S.1 S.2))",

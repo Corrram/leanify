@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapAbelianCoimageFactorizations.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBAbelianCoimageUniversal),\n  Sigma.casesOn x fun C snd =>\n    Sigma.casesOn snd fun c snd =>\n      Sigma.casesOn snd fun a snd =>\n        Sigma.casesOn snd fun X snd =>\n          Sigma.casesOn snd fun Y snd =>\n            Sigma.casesOn snd fun f d =>\n              have v := CategoryTheory.Abelian.OfCoimageImageComparisonIsIso.imageFactorisation f;\n              CategoryTheory.CategoryStruct.comp (v.isImage.lift d) d.m = v.F.m",

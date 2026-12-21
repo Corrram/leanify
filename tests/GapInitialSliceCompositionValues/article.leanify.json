@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapInitialSliceCompositionValues.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFInSlCoVaVQInputOf C),\n  CategoryTheory.WithInitial.liftFromUnderComp.hom.app CategoryTheory.WithInitial.star =\n    CategoryTheory.CategoryStruct.id (S.F.obj S.X)",

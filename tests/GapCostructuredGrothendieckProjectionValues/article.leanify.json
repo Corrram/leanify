@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapCostructuredGrothendieckProjectionValues.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFCoGrPrVQInputOf C),\n  (CategoryTheory.CostructuredArrow.ιCompGrothendieckPrecompFunctorToCommaCompFst S.F S.G S.X).hom.app S.A =\n    CategoryTheory.CategoryStruct.id S.A.left",

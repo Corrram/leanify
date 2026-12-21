@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapLeftExtensionIdentityWhiskerValues.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallBicategory C] (S : JFLeExIdWhVQInputOf C),\n  CategoryTheory.StructuredArrow.Hom.right S.P.whiskerOfCompIdIsoSelf.hom =\n    (CategoryTheory.Bicategory.rightUnitor S.P.extension).hom",

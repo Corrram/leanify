@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapFormalCechDegrees.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] [inst_1 : CategoryTheory.Limits.HasFiniteProducts C] (S : JFFmChDgQInputOf C),\n  (CategoryTheory.Limits.FormalCoproduct.cech S.1).obj (Opposite.op S.2) =\n    CategoryTheory.Limits.FormalCoproduct.power S.1 (CategoryTheory.ToType S.2)",

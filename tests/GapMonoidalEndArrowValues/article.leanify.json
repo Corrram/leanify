@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapMonoidalEndArrowValues.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFMoEndArVlQInputOf C),\n  (let e := CategoryTheory.MonoidalSingleObj.endMonoidalStarFunctorEquivalence C;\n    e.functor.map (e.inverse.map S.f)) =\n    S.f",

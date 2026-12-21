@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapDayExtensionCocones.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBDayConvolutionCocone),\n  Sigma.casesOn x fun C snd =>\n    Sigma.casesOn snd fun c snd =>\n      Sigma.casesOn snd fun m snd =>\n        Sigma.casesOn snd fun V snd =>\n          Sigma.casesOn snd fun v snd =>\n            Sigma.casesOn snd fun w snd =>\n              Sigma.casesOn snd fun F snd =>\n                Sigma.casesOn snd fun G snd =>\n                  Prod.casesOn snd fun h X =>\n                    (fun {J} [CategoryTheory.Category.{0, 0} J] {K} {a} l =>\n                        l.desc a = CategoryTheory.CategoryStruct.id a.pt)\n                      (CategoryTheory.MonoidalCategory.DayConvolution.isPointwiseLeftKanExtensionUnit F G X)",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapDayExtensionCocones.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBDayUnitCocone),\n  Sigma.casesOn x fun C snd =>\n    Sigma.casesOn snd fun c snd =>\n      Sigma.casesOn snd fun m snd =>\n        Sigma.casesOn snd fun V snd =>\n          Sigma.casesOn snd fun v snd =>\n            Sigma.casesOn snd fun w snd =>\n              Sigma.casesOn snd fun U snd =>\n                Prod.casesOn snd fun h X =>\n                  (fun {J} [CategoryTheory.Category.{0, 0} J] {K} {a} l =>\n                      l.desc a = CategoryTheory.CategoryStruct.id a.pt)\n                    (CategoryTheory.MonoidalCategory.DayConvolutionUnit.isPointwiseLeftKanExtensionCan X)",

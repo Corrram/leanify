@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapStructuredCommaTransport.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFStCmTrQInputOf C),\n  ((CategoryTheory.StructuredArrow.commaMapEquivalenceFunctor S.a S.b.hom S.X).obj S.Y).left.hom = S.Y.hom.left",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapStructuredCommaTransport.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFStCmTrQInputOf C),\n  ((CategoryTheory.StructuredArrow.commaMapEquivalenceInverse S.a S.b.hom S.X).obj\n          ((CategoryTheory.StructuredArrow.commaMapEquivalenceFunctor S.a S.b.hom S.X).obj S.Y)).hom.left =\n    S.Y.hom.left",

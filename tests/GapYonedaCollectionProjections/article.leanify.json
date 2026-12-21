@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapYonedaCollectionProjections.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFYnCoPrQInputOf C),\n  (CategoryTheory.OverPresheafAux.YonedaCollection.mk S.s S.x).fst = S.s",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapYonedaCollectionProjections.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFYnCoPrQInputOf C),\n  CategoryTheory.yonedaEquiv (CategoryTheory.OverPresheafAux.YonedaCollection.mk S.s S.x).fst =\n    CategoryTheory.yonedaEquiv S.s",

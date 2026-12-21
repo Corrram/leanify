@@ -123,7 +123,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapRingCatFilteredCocones.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (X : Type) [inst : SmallCategory X] [inst_1 : CategoryTheory.IsFiltered X] (D : RingCatFilteredCoconeDatum X),\n  ⟨D,\n      (CategoryTheory.ConcreteCategory.hom ((RingCat.FilteredColimits.colimitCoconeIsColimit D.fst).desc D.snd.1))\n        ((CategoryTheory.ConcreteCategory.hom ((RingCat.FilteredColimits.colimitCocone D.fst).ι.app D.snd.2.fst))\n          D.snd.2.snd)⟩ =\n    ⟨D, (CategoryTheory.ConcreteCategory.hom (D.snd.1.ι.app D.snd.2.fst)) D.snd.2.snd⟩",
@@ -145,7 +145,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapRingCatFilteredCocones.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (X : Type) [inst : SmallCategory X] [inst_1 : CategoryTheory.IsFiltered X] (D : RingCatFilteredCoconeDatum X),\n  ⟨D,\n      (CategoryTheory.ConcreteCategory.hom ((RingCat.FilteredColimits.colimitCoconeIsColimit D.fst).desc D.snd.1))\n        ((CategoryTheory.ConcreteCategory.hom\n            ((SemiRingCat.FilteredColimits.colimitCocone\n                    (D.fst.comp (CategoryTheory.forget₂ RingCat SemiRingCat))).ι.app\n              D.snd.2.fst))\n          D.snd.2.snd)⟩ =\n    ⟨D, (CategoryTheory.ConcreteCategory.hom (D.snd.1.ι.app D.snd.2.fst)) D.snd.2.snd⟩",
@@ -167,7 +167,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapRingCatFilteredCocones.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (X : Type) [inst : SmallCategory X] [inst_1 : CategoryTheory.IsFiltered X] (D : CommRingCatFilteredCoconeDatum X),\n  ⟨D,\n      (CategoryTheory.ConcreteCategory.hom ((CommRingCat.FilteredColimits.colimitCoconeIsColimit D.fst).desc D.snd.1))\n        ((CategoryTheory.ConcreteCategory.hom ((CommRingCat.FilteredColimits.colimitCocone D.fst).ι.app D.snd.2.fst))\n          D.snd.2.snd)⟩ =\n    ⟨D, (CategoryTheory.ConcreteCategory.hom (D.snd.1.ι.app D.snd.2.fst)) D.snd.2.snd⟩",
@@ -189,7 +189,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapRingCatFilteredCocones.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (X : Type) [inst : SmallCategory X] [inst_1 : CategoryTheory.IsFiltered X] (D : CommRingCatFilteredCoconeDatum X),\n  ⟨D,\n      (CategoryTheory.ConcreteCategory.hom ((CommRingCat.FilteredColimits.colimitCoconeIsColimit D.fst).desc D.snd.1))\n        ((CategoryTheory.ConcreteCategory.hom\n            ((RingCat.FilteredColimits.colimitCocone (D.fst.comp (CategoryTheory.forget₂ CommRingCat RingCat))).ι.app\n              D.snd.2.fst))\n          D.snd.2.snd)⟩ =\n    ⟨D, (CategoryTheory.ConcreteCategory.hom (D.snd.1.ι.app D.snd.2.fst)) D.snd.2.snd⟩",

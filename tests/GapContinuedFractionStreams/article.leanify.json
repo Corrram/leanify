@@ -149,7 +149,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapContinuedFractionStreams.Proofs",
    "meaningful": "True",
    "lean": "∀ (K : Type) [inst : Field K] (g : GenContFract K), g.contsAux.tail = g.conts",
    "justification": "GapContinuedFractionStreams.Proofs.proof0",
@@ -170,7 +170,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapContinuedFractionStreams.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (K : Type) [inst : Field K] (g : GenContFract K), Stream'.map GenContFract.Pair.a g.conts = g.nums",
@@ -192,7 +192,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapContinuedFractionStreams.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (K : Type) [Field K] (g : GenContFract K), Stream'.Seq.map GenContFract.Pair.a g.s = g.partNums",
@@ -214,7 +214,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapContinuedFractionStreams.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (K : Type) [inst : Field K] (g : GenContFract K), Stream'.map GenContFract.Pair.b g.conts = g.dens",
@@ -236,7 +236,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapContinuedFractionStreams.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (K : Type) [Field K] (g : GenContFract K), Stream'.Seq.map GenContFract.Pair.b g.s = g.partDens",

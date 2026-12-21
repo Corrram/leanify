@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapRightKanFunctorProjections.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFRiKanFnPrQInputOf C),\n  CategoryTheory.CategoryStruct.comp (S.L.ranObjObjIsoLimit S.F S.X).hom\n      (CategoryTheory.Limits.limit.π ((CategoryTheory.StructuredArrow.proj S.X S.L).comp S.F) S.g) =\n    CategoryTheory.CategoryStruct.comp ((S.L.ran.obj S.F).map S.g.hom) ((S.L.ranCounit.app S.F).app S.g.right)",

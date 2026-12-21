@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapWittPadicComparisons.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBWittPadicRoundTrip),\n  have f := x;\n  (WittVector.fromPadicInt 2) ((WittVector.toPadicInt 2) f) = f",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapWittPadicComparisons.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBWittResidue),\n  Prod.casesOn x fun n f =>\n    (TruncatedWittVector.zmodEquivTrunc 2 n) ((WittVector.toZModPow 2 n) f) = (WittVector.truncate n) f",

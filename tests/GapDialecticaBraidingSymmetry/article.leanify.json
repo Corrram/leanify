@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapDialecticaBraidingSymmetry.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFDiBrSmQInputOf C),\n  CategoryTheory.CategoryStruct.comp (S.X.braiding S.Y).hom (S.Y.braiding S.X).hom =\n    CategoryTheory.CategoryStruct.id (CategoryTheory.MonoidalCategoryStruct.tensorObj S.X S.Y)",

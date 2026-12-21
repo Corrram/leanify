@@ -97,7 +97,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapMixedCoordinateMaps.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBMixedRealModel),\n  Sigma.casesOn x fun R snd =>\n    Sigma.casesOn snd fun r snd =>\n      Sigma.casesOn snd fun fst x =>\n        PLift.casesOn fst fun a =>\n          have e := NumberField.mixedEmbedding.mixedSpaceToRealMixedSpace R;\n          e.symm (e x) = x",
@@ -119,7 +119,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapMixedCoordinateMaps.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBMixedEuclideanModel),\n  Sigma.casesOn x fun R snd =>\n    Sigma.casesOn snd fun r snd =>\n      Sigma.casesOn snd fun fst x =>\n        PLift.casesOn fst fun a =>\n          have e := NumberField.mixedEmbedding.euclidean.toMixed R;\n          e (e.symm x) = x",
@@ -141,7 +141,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapMixedCoordinateMaps.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBMixedIndex),\n  Sigma.casesOn x fun R snd =>\n    Sigma.casesOn snd fun r snd =>\n      Sigma.casesOn snd fun fst x =>\n        PLift.casesOn fst fun a =>\n          have e := NumberField.mixedEmbedding.indexEquiv R;\n          e (e.symm x) = x",

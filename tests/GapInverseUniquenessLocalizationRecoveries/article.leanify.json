@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapInverseUniquenessLocalizationRecoveries.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFInUnLoReVlQInputOf C),\n  have i := CategoryTheory.Localization.compUniqInverse S.L S.M S.W;\n  CategoryTheory.CategoryStruct.comp i.hom i.inv =\n    CategoryTheory.CategoryStruct.id (S.M.comp (CategoryTheory.Localization.uniq S.L S.M S.W).inverse)",

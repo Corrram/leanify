@@ -97,7 +97,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapModulePresheafPushforwards.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBModulePushforwardUnderlying),\n  Sigma.casesOn x fun C snd =>\n    Sigma.casesOn snd fun c snd =>\n      Sigma.casesOn snd fun R snd =>\n        Sigma.casesOn snd fun S snd =>\n          Sigma.casesOn snd fun F f =>\n            have e := PresheafOfModules.pushforwardCompToPresheaf f;\n            CategoryTheory.CategoryStruct.comp e.hom e.inv =\n              CategoryTheory.CategoryStruct.id ((PresheafOfModules.pushforward f).comp (PresheafOfModules.toPresheaf S))",
@@ -119,7 +119,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapModulePresheafPushforwards.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBModulePushforwardUnderlyingZero),\n  Sigma.casesOn x fun C snd =>\n    Sigma.casesOn snd fun c snd =>\n      Sigma.casesOn snd fun R F =>\n        have e := PresheafOfModules.pushforward₀CompToPresheaf F R;\n        CategoryTheory.CategoryStruct.comp e.hom e.inv =\n          CategoryTheory.CategoryStruct.id\n            ((PresheafOfModules.pushforward₀ F R).comp (PresheafOfModules.toPresheaf (F.op.comp R)))",
@@ -141,7 +141,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapModulePresheafPushforwards.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBModuleRestrictUnderlying),\n  Sigma.casesOn x fun C snd =>\n    Sigma.casesOn snd fun c snd =>\n      Sigma.casesOn snd fun R snd =>\n        Sigma.casesOn snd fun S f =>\n          have e := PresheafOfModules.restrictScalarsCompToPresheaf f;\n          CategoryTheory.CategoryStruct.comp e.hom e.inv =\n            CategoryTheory.CategoryStruct.id\n              ((PresheafOfModules.restrictScalars f).comp (PresheafOfModules.toPresheaf S))",

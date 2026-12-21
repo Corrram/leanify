@@ -97,7 +97,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapGradedTranslations.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (D : GradedTranslationInput),\n  (have e := ComplexShape.embeddingUp'Add D.1 D.2.1;\n    e.r (D.2.2 + D.2.1)) =\n    some D.2.2",
@@ -119,7 +119,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapGradedTranslations.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (D : GradedTranslationInput),\n  (have e := ComplexShape.embeddingDown'Add D.1 D.2.1;\n    e.r (D.2.2 + D.2.1)) =\n    some D.2.2",
@@ -140,7 +140,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapGradedTranslations.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (D : GradedTranslationInput), ComplexShape.embeddingUpIntDownInt.r (-D.2.2) = some D.2.2",

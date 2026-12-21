@@ -123,7 +123,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB780.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (X : Type) [inst : TopologicalSpace X] (z : JBLineOverlapOf X),\n  z.e.symm z.b z.y = z.e.toPretrivialization.symm z.b z.y",
@@ -145,7 +145,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB780.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (X : Type) [inst : TopologicalSpace X] (z : JBLineOverlapOf X),\n  have x := ⋯;\n  Bundle.Pretrivialization.IsLinear ℝ z.e.toPretrivialization",
@@ -167,7 +167,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB780.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (X : Type) [inst : TopologicalSpace X] (z : JBLineOverlapOf X),\n  have x := ⋯;\n  (Bundle.Trivialization.linearEquivAt ℝ z.e z.b ⋯) z.x =\n    (Bundle.Pretrivialization.linearEquivAt ℝ z.e.toPretrivialization z.b ⋯) z.x",
@@ -189,7 +189,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB780.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (X : Type) [inst : TopologicalSpace X] (z : JBLineOverlapOf X),\n  have x := ⋯;\n  (Bundle.Trivialization.continuousLinearEquivAt ℝ z.e z.b ⋯) z.x =\n    (Bundle.Trivialization.linearEquivAt ℝ z.e z.b ⋯) z.x",

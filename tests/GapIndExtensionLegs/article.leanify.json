@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapIndExtensionLegs.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFIndExtLgQInputOf C),\n  (S.P.extend S.e.hom).ι.app S.i = CategoryTheory.CategoryStruct.comp (S.P.ι.app S.i) S.e.hom",

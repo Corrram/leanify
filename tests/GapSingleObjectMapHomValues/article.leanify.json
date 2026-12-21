@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapSingleObjectMapHomValues.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (S : JFSiObMaHoVQInputOf), ((CategoryTheory.SingleObj.mapHom S.M S.N) S.f).map S.x = S.f S.x",

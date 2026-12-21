@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapTransportedCounits.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (R : Type) [inst : CommRing R] (x : BialgCatCounitTransport R),\n  CoalgebraStruct.counit ((BialgCat.Hom.toBialgHom x.snd.snd.1.hom) x.snd.snd.2) =\n    CoalgebraStruct.counit (x.snd.snd.1.toBialgEquiv x.snd.snd.2)",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapTransportedCounits.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (R : Type) [inst : CommRing R] (x : HopfAlgCatCounitTransport R),\n  CoalgebraStruct.counit ((HopfAlgCat.Hom.toBialgHom x.snd.snd.1.hom) x.snd.snd.2) =\n    CoalgebraStruct.counit (x.snd.snd.1.toHopfAlgEquiv x.snd.snd.2)",

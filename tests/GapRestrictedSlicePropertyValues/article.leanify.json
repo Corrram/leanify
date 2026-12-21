@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapRestrictedSlicePropertyValues.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFReSlPrVaVQInputOf C),\n  ((CategoryTheory.MorphismProperty.Over.changeProp S.X ⋯ ⋯).obj S.Y).hom = S.Y.hom",

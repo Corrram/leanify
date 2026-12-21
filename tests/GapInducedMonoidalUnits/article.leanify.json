@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapInducedMonoidalUnits.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBInducedMonoidalUnit),\n  Sigma.casesOn x fun C snd =>\n    Sigma.casesOn snd fun c snd =>\n      Sigma.casesOn snd fun m snd =>\n        Sigma.casesOn snd fun D snd =>\n          Sigma.casesOn snd fun v snd =>\n            Sigma.casesOn snd fun s snd =>\n              Sigma.casesOn snd fun F snd =>\n                Prod.casesOn snd fun fst t =>\n                  PLift.casesOn fst fun h =>\n                    have e := (CategoryTheory.Monoidal.fromInducedCoreMonoidal F t).εIso;\n                    CategoryTheory.CategoryStruct.comp e.hom e.inv =\n                      CategoryTheory.CategoryStruct.id (CategoryTheory.MonoidalCategoryStruct.tensorUnit C)",

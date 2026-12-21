@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapSchemeCoproductCovers.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBCoproductCoverMap),\n  Sigma.casesOn x fun S snd =>\n    Sigma.casesOn snd fun P snd =>\n      Sigma.casesOn snd fun h snd =>\n        Sigma.casesOn snd fun k snd =>\n          Sigma.casesOn snd fun U i =>\n            have this := ⋯;\n            have this_1 := ⋯;\n            CategoryTheory.CategoryStruct.comp (U.toSigma.h₀ i) (U.sigma.f (U.toSigma.s₀ i)) = U.f i",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapSchemeCoproductCovers.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBCoproductCoverComposition),\n  Sigma.casesOn x fun S snd =>\n    Sigma.casesOn snd fun P snd =>\n      Sigma.casesOn snd fun h snd =>\n        Sigma.casesOn snd fun k snd =>\n          Sigma.casesOn snd fun U snd =>\n            Sigma.casesOn snd fun V snd =>\n              Sigma.casesOn snd fun W snd =>\n                Prod.casesOn snd fun f g =>\n                  have this := ⋯;\n                  have this_1 := ⋯;\n                  AlgebraicGeometry.Scheme.Cover.sigmaFunctor.map (CategoryTheory.CategoryStruct.comp f g) =\n                    CategoryTheory.CategoryStruct.comp (AlgebraicGeometry.Scheme.Cover.Hom.sigma f)\n                      (AlgebraicGeometry.Scheme.Cover.Hom.sigma g)",

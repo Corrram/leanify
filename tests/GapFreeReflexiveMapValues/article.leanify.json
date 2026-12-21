@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapFreeReflexiveMapValues.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFFrRfMpQInputOf C),\n  (CategoryTheory.Cat.freeReflMap S.F).map ((CategoryTheory.Cat.toFreeRefl C).map S.f) =\n    (CategoryTheory.Cat.toFreeRefl S.V).map (S.F.map S.f)",

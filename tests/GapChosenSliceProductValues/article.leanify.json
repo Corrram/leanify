@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapChosenSliceProductValues.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFChSlPrVlQInputOf C),\n  Nonempty (CategoryTheory.Limits.IsLimit (CategoryTheory.ChosenPullbacksAlong.binaryFan S.Y S.Z))",

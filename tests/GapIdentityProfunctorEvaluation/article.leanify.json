@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapIdentityProfunctorEvaluation.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFIdPrEvQInputOf C),\n  (CategoryTheory.ConcreteCategory.hom ((CategoryTheory.Profunctor.id.map S.g).app (Opposite.op S.X))) S.f =\n    CategoryTheory.CategoryStruct.comp S.f S.g",

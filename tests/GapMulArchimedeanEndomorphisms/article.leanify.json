@@ -97,7 +97,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapMulArchimedeanEndomorphisms.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (X : Type) [inst : CommGroup X] [inst_1 : LinearOrder X] [inst_2 : IsOrderedCommGroupOf X]\n  (x : MulMarkedArchEndomorphism X),\n  {y | MulArchimedeanClass.mk y = (MulArchimedeanClass.orderHom x.1) (MulArchimedeanClass.mk x.2)} =\n    {y | MulArchimedeanClass.mk y = MulArchimedeanClass.mk (x.1 x.2)}",
@@ -119,7 +119,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapMulArchimedeanEndomorphisms.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (X : Type) [inst : CommGroup X] [inst_1 : LinearOrder X] [inst_2 : IsOrderedCommGroupOf X]\n  (x : MulMarkedArchEndomorphism X),\n  {y |\n      MulArchimedeanClass.mk y =\n        MulArchimedeanClass.mk\n          (MulArchimedeanOrder.val ((MulArchimedeanOrder.orderHom x.1) (MulArchimedeanOrder.of x.2)))} =\n    {y | MulArchimedeanClass.mk y = MulArchimedeanClass.mk (x.1 x.2)}",
@@ -141,7 +141,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapMulArchimedeanEndomorphisms.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (X : Type) [inst : CommGroup X] [inst_1 : LinearOrder X] [inst_2 : IsOrderedCommGroupOf X]\n  (x : MulMarkedArchEndomorphism X),\n  {y |\n      (FiniteMulArchimedeanClass.withTopOrderIso X).symm (MulArchimedeanClass.mk y) =\n        (FiniteMulArchimedeanClass.withTopOrderIso X).symm (MulArchimedeanClass.mk (x.1 x.2))} =\n    {y | MulArchimedeanClass.mk y = MulArchimedeanClass.mk (x.1 x.2)}",

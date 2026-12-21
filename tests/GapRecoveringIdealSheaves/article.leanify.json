@@ -97,7 +97,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapRecoveringIdealSheaves.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBIdealAffineRecovery),\n  Sigma.casesOn x fun X snd =>\n    Prod.casesOn snd fun h I =>\n      have e := AlgebraicGeometry.Scheme.IdealSheafData.equivOfIsAffine;\n      e.symm (e I) = I",
@@ -119,7 +119,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapRecoveringIdealSheaves.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBIdealFamilyRecovery), Sigma.casesOn x fun X I => AlgebraicGeometry.Scheme.IdealSheafData.ofIdeals I.ideal = I",
@@ -141,7 +141,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapRecoveringIdealSheaves.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBIdealKernelAdjunction), Sigma.casesOn x fun X I => CategoryTheory.IsIso (X.kerAdjunction.unit.app I)",

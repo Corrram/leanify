@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapRestrictedUnderBaseChange.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFCsRsPoQInputOf C),\n  ((CategoryTheory.MorphismProperty.Under.pushout S.P S.Q S.f).obj S.Z).hom =\n    CategoryTheory.Limits.pushout.inr S.Z.hom S.f",

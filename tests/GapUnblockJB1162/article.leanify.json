@@ -70,7 +70,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1162.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (z : JBSubcomplexFactorOf),\n  z.w ↑((CategoryTheory.ConcreteCategory.hom ((SSet.Subcomplex.lift z.f ⋯).app (Opposite.op { len := 0 }))) z.x) =\n    z.w ((CategoryTheory.ConcreteCategory.hom (z.f.app (Opposite.op { len := 0 }))) z.x)",
@@ -92,7 +92,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1162.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (z : JBSubcomplexFactorOf), CategoryTheory.CategoryStruct.comp (SSet.Subcomplex.lift z.f ⋯) z.A.ι = z.f",

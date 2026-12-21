@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapInitialSchemeArrows.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBInitialMap),\n  have X := x;\n  AlgebraicGeometry.emptyIsInitial.to X = AlgebraicGeometry.Scheme.emptyTo X",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapInitialSchemeArrows.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBInitialSchemeArrows),\n  Sigma.casesOn x fun X snd =>\n    Sigma.casesOn snd fun Y snd => Prod.casesOn snd fun h f => f = AlgebraicGeometry.isInitialOfIsEmpty.to Y",

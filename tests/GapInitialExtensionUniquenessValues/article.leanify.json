@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapInitialExtensionUniquenessValues.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFInExUnVaVQInputOf C),\n  (CategoryTheory.WithInitial.liftToInitialUnique S.F S.h S.G S.i S.e).hom.app CategoryTheory.WithInitial.star = S.e.hom",

@@ -97,7 +97,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapAbelianImageComparisons.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBCanonicalAbelianImage0),\n  Sigma.casesOn x fun C snd =>\n    Sigma.casesOn snd fun c snd =>\n      Sigma.casesOn snd fun a snd =>\n        Sigma.casesOn snd fun X snd =>\n          Sigma.casesOn snd fun Y f =>\n            have e := CategoryTheory.Abelian.coimageIsoImage' f;\n            CategoryTheory.CategoryStruct.comp e.hom e.inv =\n              CategoryTheory.CategoryStruct.id (CategoryTheory.Abelian.coimage f)",
@@ -119,7 +119,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapAbelianImageComparisons.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBCanonicalAbelianImage1),\n  Sigma.casesOn x fun C snd =>\n    Sigma.casesOn snd fun c snd =>\n      Sigma.casesOn snd fun a snd =>\n        Sigma.casesOn snd fun X snd =>\n          Sigma.casesOn snd fun Y f =>\n            have e := CategoryTheory.Abelian.imageIsoImage f;\n            CategoryTheory.CategoryStruct.comp e.inv e.hom =\n              CategoryTheory.CategoryStruct.id (CategoryTheory.Limits.image f)",
@@ -141,7 +141,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapAbelianImageComparisons.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBAbelianCoimageAgreement),\n  Sigma.casesOn x fun C snd =>\n    Sigma.casesOn snd fun c snd =>\n      Sigma.casesOn snd fun a snd =>\n        Sigma.casesOn snd fun X snd =>\n          Sigma.casesOn snd fun Y f =>\n            CategoryTheory.Abelian.coimageImageComparison f = CategoryTheory.Abelian.coimageImageComparison' f",

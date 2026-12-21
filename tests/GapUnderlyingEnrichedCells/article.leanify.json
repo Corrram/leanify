@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnderlyingEnrichedCells.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFUnEnCeQInputOf C),\n  CategoryTheory.CatEnrichedOrdinary.Hom.mk (CategoryTheory.CatEnrichedOrdinary.Hom.base S.h) = S.h",

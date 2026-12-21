@@ -149,7 +149,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB939.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (X : Type) (z : JBUniformEvaluationOf X),\n  UniformOnFun.uniformEquivProdArrow ((UniformOnFun.ofFun z.S) fun x => (z.f x, z.g x)) =\n    ((UniformOnFun.ofFun z.S) z.f, (UniformOnFun.ofFun z.S) z.g)",
@@ -171,7 +171,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB939.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (X : Type) (z : JBUniformEvaluationOf X),\n  (UniformOnFun.uniformEquivPiComm z.S fun x => ℝ) ((UniformOnFun.ofFun z.S) fun x x_1 => z.g x) 0 =\n    (UniformOnFun.ofFun z.S) z.g",
@@ -193,7 +193,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB939.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (X : Type) (z : JBUniformEvaluationOf X),\n  ∀ t ∈ z.S,\n    ((UniformOnFun.ofFun z.S) z.f, (UniformOnFun.ofFun z.S) z.g) ∈ UniformOnFun.gen z.S t z.V ↔\n      ∀ x ∈ t, (z.f x, z.g x) ∈ z.V",
@@ -215,7 +215,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB939.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (X : Type) (z : JBUniformEvaluationOf X), UniformFun.gen X ℝ z.V ∈ (UniformFun.basis X ℝ (uniformity ℝ)).sets",
@@ -237,7 +237,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB939.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (X : Type) (z : JBUniformEvaluationOf X),\n  (UniformFun.uniformCore X ℝ).uniformity = (UniformFun.basis X ℝ (uniformity ℝ)).filter",

@@ -97,7 +97,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapContinuousRepresentationEquivalences.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBContRepInverse),\n  Sigma.casesOn x fun G snd =>\n    Sigma.casesOn snd fun g snd =>\n      Sigma.casesOn snd fun V snd =>\n        Sigma.casesOn snd fun v snd =>\n          Sigma.casesOn snd fun m snd =>\n            Sigma.casesOn snd fun ρ snd => Prod.casesOn snd fun f x => ↑(f.trans f.symm) x = x",
@@ -119,7 +119,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapContinuousRepresentationEquivalences.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBContRepRefl),\n  Sigma.casesOn x fun G snd =>\n    Sigma.casesOn snd fun g snd =>\n      Sigma.casesOn snd fun V snd =>\n        Sigma.casesOn snd fun v snd =>\n          Sigma.casesOn snd fun m snd =>\n            Sigma.casesOn snd fun ρ x => (ContRepresentation.Equiv.refl ρ).toContinuousLinearEquiv x = x",
@@ -141,7 +141,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapContinuousRepresentationEquivalences.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBContRepMk),\n  Sigma.casesOn x fun G snd =>\n    Sigma.casesOn snd fun g snd =>\n      Sigma.casesOn snd fun V snd =>\n        Sigma.casesOn snd fun v snd =>\n          Sigma.casesOn snd fun m snd =>\n            Sigma.casesOn snd fun ρ snd =>\n              Prod.casesOn snd fun f x =>\n                (ContRepresentation.Equiv.mk f.toContinuousLinearEquiv ⋯).toContinuousLinearEquiv x =\n                  f.toContinuousLinearEquiv x",

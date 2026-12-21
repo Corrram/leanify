@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapSkeletonRepresentativeIsoValues.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFSkReIsVaQInputOf C),\n  CategoryTheory.CategoryStruct.comp S.f\n      (CategoryTheory.CategoryStruct.comp (CategoryTheory.fromSkeletonToSkeletonIso S.Y).inv\n        (CategoryTheory.fromSkeletonToSkeletonIso S.Y).hom) =\n    S.f",

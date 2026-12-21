@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapSimultaneousCochainShifts.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBCochainDoubleShift),\n  Sigma.casesOn x fun C snd =>\n    Sigma.casesOn snd fun c snd =>\n      Sigma.casesOn snd fun a snd =>\n        Sigma.casesOn snd fun R snd =>\n          Sigma.casesOn snd fun r snd =>\n            Sigma.casesOn snd fun l snd =>\n              Sigma.casesOn snd fun K snd =>\n                Sigma.casesOn snd fun L snd =>\n                  Sigma.casesOn snd fun n snd =>\n                    Prod.casesOn snd fun d snd =>\n                      Prod.casesOn snd fun x y =>\n                        have f := CochainComplex.HomComplex.Cochain.shiftLinearMap R K L n d;\n                        f (x + y) = f x + f y",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapSimultaneousCochainShifts.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBCocycleDoubleShift),\n  Sigma.casesOn x fun C snd =>\n    Sigma.casesOn snd fun c snd =>\n      Sigma.casesOn snd fun a snd =>\n        Sigma.casesOn snd fun K snd =>\n          Sigma.casesOn snd fun L snd =>\n            Sigma.casesOn snd fun n snd =>\n              Prod.casesOn snd fun d snd => Prod.casesOn snd fun x y => (x + y).shift d = x.shift d + y.shift d",

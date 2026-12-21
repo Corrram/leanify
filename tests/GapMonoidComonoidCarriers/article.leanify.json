@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapMonoidComonoidCarriers.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFMoCoCrQInputOf C), (CategoryTheory.Bimon.ofMonComonObjX S.M).X = S.M.X.X",

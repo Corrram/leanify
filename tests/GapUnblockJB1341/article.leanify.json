@@ -97,7 +97,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1341.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (E : Type) [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E] (z : JBTensorRelationOf E),\n  TensorProduct.Eqv ℝ E E (FreeAddMonoid.of (z.x, z.y) + FreeAddMonoid.of (z.u, z.y))\n    (FreeAddMonoid.of (z.x + z.u, z.y))",
@@ -119,7 +119,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1341.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (E : Type) [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E] (z : JBTensorRelationOf E),\n  TensorProduct.Eqv ℝ E E (FreeAddMonoid.of (z.x, z.y) + FreeAddMonoid.of (z.x, z.u))\n    (FreeAddMonoid.of (z.x, z.y + z.u))",
@@ -141,7 +141,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1341.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (E : Type) [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E] (z : JBTensorRelationOf E),\n  TensorProduct.Eqv ℝ E E (FreeAddMonoid.of (0, z.y)) 0",

@@ -97,7 +97,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB967.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (z : JBOpenQuotientOf),\n  z.G.diagram = z.G.toFiniteQuotientFunctor.comp (CategoryTheory.forget₂ FiniteAddGrp.{0} ProfiniteAddGrp.{0})",
@@ -119,7 +119,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB967.Proofs",
    "meaningful": "True",
    "lean": "∀ (z : JBOpenQuotientOf), z.G.cone.π.app z.N = ProfiniteAddGrp.proj z.N",
    "justification": "GapUnblockJB967.Proofs.proof1",
@@ -140,7 +140,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB967.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (z : JBOpenQuotientOf), (ProfiniteAddGrp.Hom.hom (ProfiniteAddGrp.proj z.N)) ↑z.a = ↑↑z.a",

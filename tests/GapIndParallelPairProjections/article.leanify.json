@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapIndParallelPairProjections.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFInPaPrQInputOf C),\n  (CategoryTheory.NonemptyParallelPairPresentationAux.F₁ S.f S.g S.P S.Q).obj S.i = S.P.F.obj S.i.left ∧\n    (CategoryTheory.NonemptyParallelPairPresentationAux.F₂ S.f S.g S.P S.Q).obj S.i = S.Q.F.obj S.i.right",

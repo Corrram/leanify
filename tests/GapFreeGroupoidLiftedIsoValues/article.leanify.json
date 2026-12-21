@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapFreeGroupoidLiftedIsoValues.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFFrGoLiVQInputOf C),\n  (CategoryTheory.FreeGroupoid.liftNatIso S.F S.G S.i).hom.app (CategoryTheory.FreeGroupoid.mk S.X) = S.i.hom.app S.X",

@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapRightKanLimitLegs.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFRightKanLiLgQInputOf C),\n  CategoryTheory.CategoryStruct.comp S.h.isoLimit.hom\n      (CategoryTheory.Limits.limit.π ((CategoryTheory.StructuredArrow.proj S.Y S.L).comp S.F) S.g) =\n    CategoryTheory.CategoryStruct.comp ((CategoryTheory.CostructuredArrow.left S.E).map S.g.hom)\n      ((CategoryTheory.CostructuredArrow.hom S.E).app S.g.right)",

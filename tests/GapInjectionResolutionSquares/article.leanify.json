@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapInjectionResolutionSquares.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFInReSqQInputOf C),\n  CategoryTheory.CategoryStruct.comp (S.J.ι.f 0) ((CategoryTheory.InjectiveResolution.desc S.f S.I S.J).f 0) =\n    CategoryTheory.CategoryStruct.comp S.f (S.I.ι.f 0)",

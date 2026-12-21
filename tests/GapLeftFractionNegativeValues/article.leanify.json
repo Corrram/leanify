@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapLeftFractionNegativeValues.Proofs",
    "meaningful": "True",
    "lean": "∀ (C : Type) [inst : SmallCategory C] (S : JFLeFrNeVaQInputOf C), S.f.neg.f = -S.f.f",
    "justification": "GapLeftFractionNegativeValues.Proofs.proof0",

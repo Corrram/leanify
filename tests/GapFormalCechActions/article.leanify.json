@@ -97,7 +97,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapFormalCechActions.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBFormalCechAction),\n  Sigma.casesOn x fun C snd =>\n    Sigma.casesOn snd fun c snd =>\n      Prod.casesOn snd fun U snd =>\n        PLift.casesOn snd fun h =>\n          CategoryTheory.Limits.FormalCoproduct.cechFunctor.map (CategoryTheory.CategoryStruct.id U) =\n            CategoryTheory.CategoryStruct.id (CategoryTheory.Limits.FormalCoproduct.cechFunctor.obj U)",
@@ -119,7 +119,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapFormalCechActions.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBFormalPowerAction),\n  Sigma.casesOn x fun C snd =>\n    Sigma.casesOn snd fun c snd =>\n      Prod.casesOn snd fun I snd =>\n        Prod.casesOn snd fun U snd =>\n          PLift.casesOn snd fun h =>\n            (CategoryTheory.Limits.FormalCoproduct.powerBifunctor.obj (Opposite.op I)).map\n                (CategoryTheory.CategoryStruct.id U) =\n              CategoryTheory.CategoryStruct.id\n                ((CategoryTheory.Limits.FormalCoproduct.powerBifunctor.obj (Opposite.op I)).obj U)",
@@ -141,7 +141,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapFormalCechActions.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBFormalPowerFan),\n  Sigma.casesOn x fun C snd =>\n    Sigma.casesOn snd fun c snd =>\n      Sigma.casesOn snd fun U snd =>\n        Sigma.casesOn snd fun I snd =>\n          PLift.casesOn snd fun h =>\n            (U.isLimitPowerFan I).lift (U.powerFan I) = CategoryTheory.CategoryStruct.id (U.powerFan I).pt",

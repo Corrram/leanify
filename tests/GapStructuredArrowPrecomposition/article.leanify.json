@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapStructuredArrowPrecomposition.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFStArPrQRightInputOf C),\n  CategoryTheory.StructuredArrow.Hom.right\n      ((CategoryTheory.StructuredArrow.pre S.B S.F S.G).map (CategoryTheory.StructuredArrow.homMk S.f ⋯)) =\n    S.F.map (CategoryTheory.StructuredArrow.Hom.right (CategoryTheory.StructuredArrow.homMk S.f ⋯))",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapStructuredArrowPrecomposition.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFStArPrQLeftInputOf C),\n  ((CategoryTheory.CostructuredArrow.pre S.F S.G S.B).map (CategoryTheory.CostructuredArrow.homMk S.f ⋯)).left =\n    S.F.map (CategoryTheory.CostructuredArrow.homMk S.f ⋯).left",

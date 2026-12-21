@@ -44,7 +44,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapEquivalentRackWords.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (D : RackWordInput), ⟨D, Rack.toEnvelGroup.mapAux D.f D.u⟩ = ⟨D, (Rack.toEnvelGroup.map D.f) ⟦D.v⟧⟩",

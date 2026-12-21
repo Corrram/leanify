@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapGroupAutomorphismsWithZero.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (G : Type) [inst : Group G] (D : MarkedPointedGroupAuto G),\n  WithZero.unitsWithZeroEquiv ((Units.map D.1.toMonoidHom) (WithZero.unitsWithZeroEquiv.symm D.2)) = D.1.unzero D.2",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapGroupAutomorphismsWithZero.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (G : Type) [inst : Group G] (D : MarkedPointedGroupAuto G), (MulEquiv.withZero D.1.unzero).unzero D.2 = D.1.unzero D.2",

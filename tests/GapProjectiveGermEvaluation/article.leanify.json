@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapProjectiveGermEvaluation.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBProjStalkMap),\n  Sigma.casesOn x fun R snd =>\n    Sigma.casesOn snd fun A snd =>\n      Sigma.casesOn snd fun g snd =>\n        Sigma.casesOn snd fun U x =>\n          CategoryTheory.CategoryStruct.comp\n              ((AlgebraicGeometry.ProjectiveSpectrum.Proj.structureSheaf A).presheaf.germ U ↑x ⋯)\n              (AlgebraicGeometry.stalkToFiberRingHom A ↑x) =\n            AlgebraicGeometry.openToLocalization A U ↑x ⋯",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapProjectiveGermEvaluation.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBProjFractionFamily),\n  Sigma.casesOn x fun R snd =>\n    Sigma.casesOn snd fun A snd =>\n      Sigma.casesOn snd fun g snd =>\n        Sigma.casesOn snd fun U s => (AlgebraicGeometry.ProjectiveSpectrum.StructureSheaf.isLocallyFraction A).pred ↑s",

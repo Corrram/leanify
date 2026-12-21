@@ -58,7 +58,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapHomologyImageFactorization.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] [inst_1 : CategoryTheory.Abelian C] (x : CycleImageFactorInput C),\n  ⟨x.U,\n      ⟨x.S.opcycles,\n        CategoryTheory.CategoryStruct.comp x.z\n          (CategoryTheory.CategoryStruct.comp\n            (CategoryTheory.ShortComplex.HomologyData.ofEpiMonoFactorisation.isoImage x.S x.a x.b ⋯).hom\n            (CategoryTheory.Limits.image.ι (CategoryTheory.CategoryStruct.comp x.S.iCycles x.S.pOpcycles)))⟩⟩ =\n    ⟨x.U,\n      ⟨x.S.opcycles,\n        CategoryTheory.CategoryStruct.comp x.z\n          (CategoryTheory.CategoryStruct.comp\n            (CategoryTheory.ShortComplex.HomologyData.ofEpiMonoFactorisation x.S x.a x.b ⋯).right.ι\n            (x.S.isoOpcyclesOfIsColimit x.b).hom)⟩⟩",

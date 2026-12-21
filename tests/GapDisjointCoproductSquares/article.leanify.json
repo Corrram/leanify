@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapDisjointCoproductSquares.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBDisjointIndexedBoth),\n  Sigma.casesOn x fun C snd =>\n    Sigma.casesOn snd fun c snd =>\n      Sigma.casesOn snd fun I snd =>\n        Sigma.casesOn snd fun F snd =>\n          Sigma.casesOn snd fun fst snd =>\n            PLift.casesOn fst fun d =>\n              Sigma.casesOn snd fun i snd =>\n                Sigma.casesOn snd fun j snd =>\n                  Sigma.casesOn snd fun fst snd =>\n                    PLift.casesOn fst fun a =>\n                      Sigma.casesOn snd fun t snd =>\n                        Sigma.casesOn snd fun s snd =>\n                          Prod.casesOn snd fun h k =>\n                            have h := CategoryTheory.Limits.IsInitial.ofCoproductDisjointOfIsColimitOfIsLimit a h k;\n                            h.to s.pt = CategoryTheory.CategoryStruct.id s.pt",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapDisjointCoproductSquares.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBDisjointIndexedSquare),\n  Sigma.casesOn x fun C snd =>\n    Sigma.casesOn snd fun c snd =>\n      Sigma.casesOn snd fun I snd =>\n        Sigma.casesOn snd fun F snd =>\n          Sigma.casesOn snd fun fst snd =>\n            PLift.casesOn fst fun d =>\n              Sigma.casesOn snd fun i snd =>\n                Sigma.casesOn snd fun j snd =>\n                  Sigma.casesOn snd fun fst snd =>\n                    PLift.casesOn fst fun a =>\n                      Sigma.casesOn snd fun t snd =>\n                        Sigma.casesOn snd fun Z snd =>\n                          Sigma.casesOn snd fun x snd =>\n                            Sigma.casesOn snd fun y snd =>\n                              Prod.casesOn snd fun fst snd =>\n                                PLift.casesOn fst fun l =>\n                                  Prod.casesOn snd fun fst snd =>\n                                    PLift.casesOn fst fun r =>\n                                      Prod.casesOn snd fun h snd =>\n                                        PLift.casesOn snd fun k =>\n                                          have h :=\n                                            CategoryTheory.Limits.IsInitial.ofCoproductDisjointOfCommSq a h x y k;\n                                          h.to Z = CategoryTheory.CategoryStruct.id Z",

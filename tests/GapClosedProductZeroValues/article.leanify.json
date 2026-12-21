@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapClosedProductZeroValues.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFClPrZeQInputOf C),\n  (CategoryTheory.zeroMul S.t).hom = CategoryTheory.SemiCartesianMonoidalCategory.snd S.A S.I",

@@ -123,7 +123,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapContinuousCohomologyFunctoriality.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBContCohomMap0),\n  Sigma.casesOn x fun G snd =>\n    Sigma.casesOn snd fun g snd =>\n      Sigma.casesOn snd fun t snd =>\n        Sigma.casesOn snd fun fst snd =>\n          PLift.casesOn (motive := fun x =>\n            (A : TopRep ℝ G) ×\n                (φ : G →ₜ* G) ×\n                  (_ : TopRep.res φ.toMonoidHom A ⟶ A) × (n : ℕ) × ↑(A.resolutionX n) × ↑(A.resolutionX n) →\n              Prop)\n            fst\n            (fun a snd =>\n              Sigma.casesOn snd fun A snd =>\n                Sigma.casesOn snd fun φ snd =>\n                  Sigma.casesOn snd fun f snd =>\n                    Sigma.casesOn snd fun n snd =>\n                      Prod.casesOn snd fun x y =>\n                        have f := TopRep.Hom.hom (ContinuousCohomology.resolutionMap φ f n);\n                        f (x + y) = f x + f y)\n            snd",
@@ -145,7 +145,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapContinuousCohomologyFunctoriality.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBContCohomMap1),\n  Sigma.casesOn x fun G snd =>\n    Sigma.casesOn snd fun g snd =>\n      Sigma.casesOn snd fun t snd =>\n        Sigma.casesOn snd fun fst snd =>\n          PLift.casesOn (motive := fun x =>\n            (A : TopRep ℝ G) ×\n                (φ : G →ₜ* G) ×\n                  (_ : TopRep.res φ.toMonoidHom A ⟶ A) ×\n                    (n : ℕ) × ↑(A.homogeneousCochains.X n).toModuleCat × ↑(A.homogeneousCochains.X n).toModuleCat →\n              Prop)\n            fst\n            (fun a snd =>\n              Sigma.casesOn snd fun A snd =>\n                Sigma.casesOn snd fun φ snd =>\n                  Sigma.casesOn snd fun f snd =>\n                    Sigma.casesOn snd fun n snd =>\n                      Prod.casesOn snd fun x y =>\n                        have f := TopModuleCat.Hom.hom ((ContinuousCohomology.cochainsMap φ f).f n);\n                        f (x + y) = f x + f y)\n            snd",
@@ -167,7 +167,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapContinuousCohomologyFunctoriality.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBContCohomMap2),\n  Sigma.casesOn x fun G snd =>\n    Sigma.casesOn snd fun g snd =>\n      Sigma.casesOn snd fun t snd =>\n        Sigma.casesOn snd fun fst snd =>\n          PLift.casesOn (motive := fun x =>\n            (A : TopRep ℝ G) ×\n                (φ : G →ₜ* G) ×\n                  (_ : TopRep.res φ.toMonoidHom A ⟶ A) ×\n                    (n : ℕ) ×\n                      ↑(ContinuousCohomology.cocycles A n).toModuleCat ×\n                        ↑(ContinuousCohomology.cocycles A n).toModuleCat →\n              Prop)\n            fst\n            (fun a snd =>\n              Sigma.casesOn snd fun A snd =>\n                Sigma.casesOn snd fun φ snd =>\n                  Sigma.casesOn snd fun f snd =>\n                    Sigma.casesOn snd fun n snd =>\n                      Prod.casesOn snd fun x y =>\n                        have f := TopModuleCat.Hom.hom (ContinuousCohomology.cocyclesMap φ f n);\n                        f (x + y) = f x + f y)\n            snd",
@@ -189,7 +189,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapContinuousCohomologyFunctoriality.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBContCohomMap3),\n  Sigma.casesOn x fun G snd =>\n    Sigma.casesOn snd fun g snd =>\n      Sigma.casesOn snd fun t snd =>\n        Sigma.casesOn snd fun fst snd =>\n          PLift.casesOn (motive := fun x =>\n            (A : TopRep ℝ G) ×\n                (φ : G →ₜ* G) ×\n                  (_ : TopRep.res φ.toMonoidHom A ⟶ A) ×\n                    (n : ℕ) × ↑(continuousCohomology n A).toModuleCat × ↑(continuousCohomology n A).toModuleCat →\n              Prop)\n            fst\n            (fun a snd =>\n              Sigma.casesOn snd fun A snd =>\n                Sigma.casesOn snd fun φ snd =>\n                  Sigma.casesOn snd fun f snd =>\n                    Sigma.casesOn snd fun n snd =>\n                      Prod.casesOn snd fun x y =>\n                        have f := TopModuleCat.Hom.hom (ContinuousCohomology.map φ f n);\n                        f (x + y) = f x + f y)\n            snd",

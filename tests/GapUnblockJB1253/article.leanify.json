@@ -70,7 +70,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1253.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (z : JBMongeFaceOf),\n  Affine.Simplex.mongePointVSubFaceCentroidWeightsWithCircumcenter z.i z.j =\n    Affine.Simplex.mongePointWeightsWithCircumcenter z.n - Affine.Simplex.centroidWeightsWithCircumcenter {z.i, z.j}ᶜ",
@@ -91,7 +91,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1253.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (z : JBMongeFaceOf), ∑ i, Affine.Simplex.mongePointVSubFaceCentroidWeightsWithCircumcenter z.i z.j i = 0",

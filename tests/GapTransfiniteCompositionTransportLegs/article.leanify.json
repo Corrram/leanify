@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapTransfiniteCompositionTransportLegs.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFTrfCpTrLegQInputOf C),\n  (S.c.ofArrowIso S.e).incl.app S.j =\n    CategoryTheory.CategoryStruct.comp (S.c.incl.app S.j) (CategoryTheory.Arrow.Hom.right S.e.hom)",

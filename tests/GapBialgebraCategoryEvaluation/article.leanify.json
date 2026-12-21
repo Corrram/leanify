@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapBialgebraCategoryEvaluation.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (R : Type) [inst : CommRing R] (D : BialgebraCategoryPoint R),\n  ⟨D, (CommBialgCat.bialgEquivOfIso (CommBialgCat.isoMk D.snd.snd.1)) D.snd.snd.2⟩ = ⟨D, D.snd.snd.1 D.snd.snd.2⟩",

@@ -97,7 +97,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1227.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (E : Type) [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E] (z : JBFrameAtPointOf E),\n  z.x ∈ (trivializationAt E (TangentSpace (modelWithCornersSelf ℝ E)) z.x).baseSet",
@@ -119,7 +119,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1227.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (E : Type) [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E] (z : JBFrameAtPointOf E),\n  (Bundle.Trivialization.localFrameCoeff (modelWithCornersSelf ℝ E)\n        (trivializationAt E (TangentSpace (modelWithCornersSelf ℝ E)) z.x) z.b z.i z.x)\n      (z.s z.x + z.s z.x) =\n    (Bundle.Trivialization.localFrameCoeff (modelWithCornersSelf ℝ E)\n          (trivializationAt E (TangentSpace (modelWithCornersSelf ℝ E)) z.x) z.b z.i z.x)\n        (z.s z.x) +\n      (Bundle.Trivialization.localFrameCoeff (modelWithCornersSelf ℝ E)\n          (trivializationAt E (TangentSpace (modelWithCornersSelf ℝ E)) z.x) z.b z.i z.x)\n        (z.s z.x)",
@@ -141,7 +141,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1227.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (E : Type) [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E] (z : JBFrameAtPointOf E),\n  (Bundle.Trivialization.localFrameCoeff (modelWithCornersSelf ℝ E)\n        (trivializationAt E (TangentSpace (modelWithCornersSelf ℝ E)) z.x) z.b z.i z.x)\n      0 =\n    0",

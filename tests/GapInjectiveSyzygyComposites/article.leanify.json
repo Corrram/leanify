@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapInjectiveSyzygyComposites.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFInSyCoQInputOf C),\n  CategoryTheory.CategoryStruct.comp S.f (CategoryTheory.Injective.d S.f) = 0",

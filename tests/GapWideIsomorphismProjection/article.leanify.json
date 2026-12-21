@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapWideIsomorphismProjection.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFWiIsPrQInputOf C),\n  (CategoryTheory.WideSubcategory.isoMk S.e ⋯ ⋯).hom.hom = S.e.hom",

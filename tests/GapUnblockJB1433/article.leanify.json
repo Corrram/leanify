@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1433.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (z : JBUnitizedFunctionalCalculusOf),\n  let x := z.ca;\n  spectrum ℂ ((cfcₙAux ⋯ z.x ⋯) z.f) = Set.range ⇑z.f",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1433.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (z : JBUnitizedFunctionalCalculusOf),\n  let x := z.ca;\n  (cfcₙAux ⋯ z.x ⋯) z.f ∈ (Unitization.inrNonUnitalStarAlgHom ℂ z.A).range",

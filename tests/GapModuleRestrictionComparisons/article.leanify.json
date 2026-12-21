@@ -97,7 +97,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapModuleRestrictionComparisons.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBRestrictPush),\n  Sigma.casesOn x fun X snd =>\n    Sigma.casesOn snd fun Y snd =>\n      Sigma.casesOn snd fun f snd =>\n        Prod.casesOn snd fun h M =>\n          have e := (AlgebraicGeometry.Scheme.Modules.restrictFunctorAdjCounitIso f).app M;\n          CategoryTheory.CategoryStruct.comp e.hom e.inv =\n            CategoryTheory.CategoryStruct.id\n              (((AlgebraicGeometry.Scheme.Modules.pushforward f).comp\n                    (AlgebraicGeometry.Scheme.Modules.restrictFunctor f)).obj\n                M)",
@@ -119,7 +119,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapModuleRestrictionComparisons.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBRestrictPull),\n  Sigma.casesOn x fun X snd =>\n    Sigma.casesOn snd fun Y snd =>\n      Sigma.casesOn snd fun f snd =>\n        Prod.casesOn snd fun h M =>\n          have e := (AlgebraicGeometry.Scheme.Modules.restrictFunctorIsoPullback f).app M;\n          CategoryTheory.CategoryStruct.comp e.hom e.inv =\n            CategoryTheory.CategoryStruct.id ((AlgebraicGeometry.Scheme.Modules.restrictFunctor f).obj M)",
@@ -141,7 +141,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapModuleRestrictionComparisons.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBRestrictStalk),\n  Sigma.casesOn x fun X snd =>\n    Sigma.casesOn snd fun Y snd =>\n      Sigma.casesOn snd fun f snd =>\n        Prod.casesOn snd fun h snd =>\n          Prod.casesOn snd fun x M =>\n            have e := (AlgebraicGeometry.Scheme.Modules.restrictStalkNatIso f x).app M;\n            CategoryTheory.CategoryStruct.comp e.hom e.inv =\n              CategoryTheory.CategoryStruct.id\n                (((AlgebraicGeometry.Scheme.Modules.restrictFunctor f).comp\n                      ((AlgebraicGeometry.Scheme.Modules.toPresheaf X).comp (TopCat.Presheaf.stalkFunctor Ab x))).obj\n                  M)",

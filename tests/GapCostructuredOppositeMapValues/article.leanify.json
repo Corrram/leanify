@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapCostructuredOppositeMapValues.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFCoOpMaVQInputOf C),\n  ((CategoryTheory.CostructuredArrow.toStructuredArrow S.F S.X).obj (Opposite.op S.A)).hom = S.A.hom.op",

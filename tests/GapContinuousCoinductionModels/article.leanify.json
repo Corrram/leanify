@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapContinuousCoinductionModels.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBContRepCoindEquiv),\n  Sigma.casesOn x fun G snd =>\n    Sigma.casesOn snd fun g snd =>\n      Sigma.casesOn snd fun t snd =>\n        Sigma.casesOn snd fun fst snd =>\n          PLift.casesOn fst fun a =>\n            Sigma.casesOn snd fun V snd =>\n              Sigma.casesOn snd fun v snd =>\n                Sigma.casesOn snd fun m x =>\n                  have e := ContRepresentation.coind₁Equivcoind.toContinuousLinearEquiv;\n                  e.symm (e x) = x",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapContinuousCoinductionModels.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBContRepCoindValue),\n  Sigma.casesOn x fun G snd =>\n    Sigma.casesOn snd fun g snd =>\n      Sigma.casesOn snd fun t snd =>\n        Sigma.casesOn snd fun fst snd =>\n          PLift.casesOn fst fun a =>\n            Sigma.casesOn snd fun V snd =>\n              Sigma.casesOn snd fun v snd =>\n                Sigma.casesOn snd fun m snd =>\n                  Sigma.casesOn snd fun ρ snd =>\n                    Sigma.casesOn snd fun f snd =>\n                      Prod.casesOn snd fun u snd => Prod.casesOn snd fun x y => ↑u (f x * y) = (ρ x) (↑u y)",

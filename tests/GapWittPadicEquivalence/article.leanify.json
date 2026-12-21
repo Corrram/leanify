@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapWittPadicEquivalence.Proofs",
    "meaningful": "True",
    "lean": "∀ (x : JBWittPadicEquivalence), (WittVector.equiv 2) x = (WittVector.toPadicInt 2) x",
    "justification": "GapWittPadicEquivalence.Proofs.proof0",

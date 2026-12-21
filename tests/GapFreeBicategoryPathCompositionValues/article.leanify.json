@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapFreeBicategoryPathCompositionValues.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallQuiver C] (S : JFFrBiPaCoVQInputOf C),\n  (CategoryTheory.FreeBicategory.inclusion C).mapComp { as := S.f } { as := S.g } =\n    CategoryTheory.FreeBicategory.inclusionMapCompAux S.f S.g",

@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapComposedDegreeCoproducts.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBGradedCompositeCofan),\n  Sigma.casesOn x fun C snd =>\n    Sigma.casesOn snd fun c snd =>\n      Sigma.casesOn snd fun X snd =>\n        Sigma.casesOn snd fun f snd =>\n          Sigma.casesOn snd fun fst snd =>\n            PLift.casesOn (motive := fun x => (g : ℕ → ℕ) × PLift ((X.mapObj f).HasMap g) × ℕ → Prop) fst\n              (fun h snd =>\n                Sigma.casesOn snd fun g snd =>\n                  Prod.casesOn snd fun fst k =>\n                    PLift.casesOn fst fun w =>\n                      let t := fun j x => X.cofanMapObj f j;\n                      let u := (X.mapObj f).cofanMapObj g k;\n                      have l :=\n                        X.isColimitCofanMapObjComp f g (g ∘ f) ⋯ k t (fun j x => X.isColimitCofanMapObj f j) u\n                          ((X.mapObj f).isColimitCofanMapObj g k);\n                      l.desc (X.cofanMapObjComp f g (g ∘ f) ⋯ k t u) =\n                        CategoryTheory.CategoryStruct.id (X.cofanMapObjComp f g (g ∘ f) ⋯ k t u).pt)\n              snd",

@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapCanonicalLeftFractions.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFCnLfFrQInputOf C),\n  (CategoryTheory.MorphismProperty.LeftFraction.Localization.Q S.W).map S.f =\n    CategoryTheory.MorphismProperty.LeftFraction.Localization.homMk\n      (CategoryTheory.MorphismProperty.LeftFraction.ofHom S.W S.f)",

@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapResidueAlgebraMaps.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBLocalAlgebraHom),\n  Sigma.casesOn x fun R snd =>\n    Sigma.casesOn snd fun r snd =>\n      Sigma.casesOn snd fun S snd =>\n        Sigma.casesOn snd fun s snd =>\n          Sigma.casesOn snd fun a snd =>\n            Prod.casesOn snd fun fst snd =>\n              PLift.casesOn fst fun u =>\n                Prod.casesOn snd fun fst snd =>\n                  PLift.casesOn fst fun v =>\n                    Prod.casesOn snd fun fst snd =>\n                      PLift.casesOn fst fun l =>\n                        Sigma.casesOn snd fun f snd =>\n                          Prod.casesOn snd fun fst x =>\n                            PLift.casesOn fst fun h =>\n                              (IsLocalRing.ResidueField.mapAlgHom f) ((IsLocalRing.residue S) x) =\n                                (IsLocalRing.ResidueField.mapAlgHom' f) ((IsLocalRing.residue S) x)",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapResidueAlgebraMaps.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBLocalAlgebraAut),\n  Sigma.casesOn x fun R snd =>\n    Sigma.casesOn snd fun r snd =>\n      Sigma.casesOn snd fun S snd =>\n        Sigma.casesOn snd fun s snd =>\n          Sigma.casesOn snd fun a snd =>\n            Prod.casesOn snd fun fst snd =>\n              PLift.casesOn fst fun u =>\n                Prod.casesOn snd fun fst snd =>\n                  PLift.casesOn fst fun v =>\n                    Prod.casesOn snd fun fst snd =>\n                      PLift.casesOn fst fun l =>\n                        Prod.casesOn snd fun f x =>\n                          (IsLocalRing.ResidueField.mapAlgEquiv f) ((IsLocalRing.residue S) x) =\n                            (IsLocalRing.ResidueField.mapAlgEquiv' f) ((IsLocalRing.residue S) x)",

@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapFractionalPartExtensions.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (G : Type) [inst : AddGroup G] (D : FractionalExtensionPoint G),\n  ((AddConstMap.mkFract D.1) D.2.1) D.2.2 = D.2.1 ⟨Int.fract D.2.2, ⋯⟩ + ⌊D.2.2⌋ • D.1",

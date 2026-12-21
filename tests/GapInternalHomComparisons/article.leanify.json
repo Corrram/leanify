@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapInternalHomComparisons.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (A : JFIHmCpQIdealInputOf C),\n  have e := CategoryTheory.exponentialIdealReflective A.i A.X;\n  CategoryTheory.CategoryStruct.comp e.hom e.inv =\n    CategoryTheory.CategoryStruct.id\n      (A.i.comp ((CategoryTheory.ihom A.X).comp ((CategoryTheory.reflector A.i).comp A.i)))",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapInternalHomComparisons.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] [inst_1 : CategoryTheory.MonoidalCategory C] (A : JFIHmCpQTensorInputOf C),\n  have e := (CategoryTheory.MonoidalClosed.FunctorCategory.adj A.F).homEquiv A.G A.H;\n  e.symm (e A.f) = A.f",

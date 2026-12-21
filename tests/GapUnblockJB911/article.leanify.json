@@ -175,7 +175,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB911.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (z : JBCoreTransitionOf),\n  have x := z.hb;\n  have x := z.hf;\n  (z.p.proj, z.p.snd) ∈ (z.Z.trivChange z.i z.j).source ↔ z.p.proj ∈ z.Z.baseSet z.i ∩ z.Z.baseSet z.j",
@@ -197,7 +197,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB911.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (z : JBCoreTransitionOf),\n  have x := z.hb;\n  have x := z.hf;\n  (z.Z.localTrivAsPartialEquiv z.i).symm.trans (z.Z.localTrivAsPartialEquiv z.j) ≈\n    (z.Z.trivChange z.i z.j).toPartialEquiv",
@@ -219,7 +219,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB911.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (z : JBCoreTransitionOf),\n  let x := z.hb;\n  let x_1 := z.hf;\n  trivializationAt z.F z.Z.Fiber z.p.proj = z.Z.localTrivAt z.p.proj",
@@ -241,7 +241,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB911.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (z : JBCoreTransitionOf),\n  let x := z.hb;\n  let x_1 := z.hf;\n  z.p.proj ∈ (trivializationAt z.F z.Z.Fiber z.p.proj).baseSet",
@@ -263,7 +263,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB911.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (z : JBCoreTransitionOf),\n  let x := z.hb;\n  let x_1 := z.hf;\n  trivializationAt z.F z.Z.Fiber z.p.proj ∈ trivializationAtlas z.F z.Z.Fiber",
@@ -285,7 +285,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB911.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (z : JBCoreTransitionOf),\n  let x := z.hb;\n  let x_1 := z.hf;\n  MemTrivializationAtlas (trivializationAt z.F z.Z.Fiber z.p.proj)",

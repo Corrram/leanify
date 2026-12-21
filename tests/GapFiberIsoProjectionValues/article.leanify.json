@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapFiberIsoProjectionValues.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFFiIsPrVaQInputOf C),\n  (HasFibers.ι S.X).map (HasFibers.Fib.isoMk S.e ⋯).hom = S.e.hom",

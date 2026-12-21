@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapLeftExtensionPrecomposition.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFLfKnPcQInputOf C),\n  (CategoryTheory.StructuredArrow.hom ((CategoryTheory.Functor.LeftExtension.precomp S.L S.F S.G).obj S.E)).app S.X =\n    (CategoryTheory.StructuredArrow.hom S.E).app (S.G.obj S.X)",

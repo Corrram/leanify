@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapComparisonStrengths.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBIneqStrength),\n  have s := x;\n  Mathlib.Ineq.max s (Mathlib.Ineq.ofNat 0) = s ∧ Mathlib.instInhabitedIneq.default.max s = s",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapComparisonStrengths.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBRoundingAgreement),\n  have s := x;\n  s = FP.instInhabitedRMode.default ∧ s = FP.RMode.NE",

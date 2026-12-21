@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapPresheafModuleInverseImages.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (X : Type) [inst : SmallCategory X] (D : PresheafModuleInverse X),\n  (let z := ⟨D, (PresheafOfModules.pullback D.φ).obj D.M⟩;\n    let x := z.fst;\n    ⟨x, (PresheafOfModules.pushforward x.φ).obj z.snd⟩) =\n    ⟨D, (CategoryTheory.Arrow.mk ((PresheafOfModules.pullbackPushforwardAdjunction D.φ).unit.app D.M)).right⟩",

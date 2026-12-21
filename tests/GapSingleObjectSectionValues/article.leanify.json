@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapSingleObjectSectionValues.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) (S : JFSiObSeVQInputOf C),\n  ↑((CategoryTheory.Limits.SingleObj.Types.sections.equivFixedPoints S.F) S.s) = ↑S.s (CategoryTheory.SingleObj.star C)",

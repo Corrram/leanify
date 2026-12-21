@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapRightExactSquarePointwiseValues.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFRightExSqPoVQInputOf C),\n  S.u.compTwoSquare S.w S.X = (S.A.isPointwiseRightKanExtensionAtCompTwoSquareEquiv S.w S.X).symm (S.u (S.R.obj S.X))",

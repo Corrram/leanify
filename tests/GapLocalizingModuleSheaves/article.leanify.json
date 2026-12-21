@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapLocalizingModuleSheaves.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBLocalizingIso),\n  Sigma.casesOn x fun R snd =>\n    Sigma.casesOn snd fun M snd =>\n      Sigma.casesOn snd fun N e => AlgebraicGeometry.IsLocalizing M ↔ AlgebraicGeometry.IsLocalizing N",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapLocalizingModuleSheaves.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBLocalizingTilde),\n  Sigma.casesOn x fun R M =>\n    AlgebraicGeometry.IsLocalizing (AlgebraicGeometry.modulesSpecToSheaf.obj (AlgebraicGeometry.tilde M))",

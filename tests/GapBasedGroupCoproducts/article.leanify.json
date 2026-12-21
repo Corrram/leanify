@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapBasedGroupCoproducts.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (D : BasedGroupCoprodInput),\n  (have B :=\n      Monoid.CoprodI.FreeGroupBasis.coprodI\n        (have B := Monoid.CoprodI.FreeGroupBasis.coprodI D.fst.B;\n            ⟨D.fst, B.repr D.snd⟩).fst.B;\n    ⟨(have B := Monoid.CoprodI.FreeGroupBasis.coprodI D.fst.B;\n        ⟨D.fst, B.repr D.snd⟩).fst,\n      B.repr.symm\n        (have B := Monoid.CoprodI.FreeGroupBasis.coprodI D.fst.B;\n          ⟨D.fst, B.repr D.snd⟩).snd⟩) =\n    D",

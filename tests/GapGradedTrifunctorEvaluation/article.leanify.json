@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapGradedTrifunctorEvaluation.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFGrTrEvQInputOf C),\n  ((CategoryTheory.GradedObject.mapTrifunctorObj S.F S.X S.J S.K).obj S.Y).obj S.Z (S.i, S.j, S.k) =\n    ((S.F.obj (S.X S.i)).obj (S.Y S.j)).obj (S.Z S.k)",

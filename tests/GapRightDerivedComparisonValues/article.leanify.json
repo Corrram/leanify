@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapRightDerivedComparisonValues.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFRiDeCpVaQInputOf C),\n  CategoryTheory.CategoryStruct.comp (S.u.app S.X)\n      ((S.R.rightDerivedNatIso S.T S.u S.v S.W S.i).hom.app (S.L.obj S.X)) =\n    CategoryTheory.CategoryStruct.comp (S.i.hom.app S.X) (S.v.app S.X)",

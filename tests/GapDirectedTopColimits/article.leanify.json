@@ -97,7 +97,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapDirectedTopColimits.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (S : JFDiTpClQInputOf) (X : Subtype (S.J.PropSetWithTop S.l)),\n  ((CategoryTheory.CardinalDirectedPoset.functorOfPredicateSet (S.J.PropSetWithTop S.l)).obj X).obj =\n    (PartOrdEmb.functorOfPredicateSet (S.J.PropSetWithTop S.l)).obj X",
@@ -118,7 +118,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapDirectedTopColimits.Proofs",
    "meaningful": "True",
    "lean": "∀ (S : JFDiTpClQInputOf), (S.J.coconeWithTop S.l).pt = S.J.withTop",
    "justification": "GapDirectedTopColimits.Proofs.proof1",
@@ -139,7 +139,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapDirectedTopColimits.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (S : JFDiTpClQInputOf), Nonempty (CategoryTheory.Limits.IsColimit (S.J.coconeWithTop S.l))",

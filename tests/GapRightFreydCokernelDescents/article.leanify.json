@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapRightFreydCokernelDescents.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBRightFreydCandidateDescent),\n  Sigma.casesOn x fun C snd =>\n    Sigma.casesOn snd fun c snd =>\n      Sigma.casesOn snd fun a snd =>\n        Sigma.casesOn snd fun fst snd =>\n          PLift.casesOn fst fun h =>\n            Sigma.casesOn snd fun U snd =>\n              Sigma.casesOn snd fun V f =>\n                CategoryTheory.CategoryStruct.comp (CategoryTheory.Preadditive.RightFreyd.Candidate.π f)\n                    (CategoryTheory.Preadditive.RightFreyd.Candidate.desc f\n                      (CategoryTheory.Preadditive.RightFreyd.Candidate.π f)\n                      (CategoryTheory.Preadditive.RightFreyd.Candidate.condition f)) =\n                  CategoryTheory.Preadditive.RightFreyd.Candidate.π f",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapRightFreydCokernelDescents.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBRightFreydCandidateCofork),\n  Sigma.casesOn x fun C snd =>\n    Sigma.casesOn snd fun c snd =>\n      Sigma.casesOn snd fun a snd =>\n        Sigma.casesOn snd fun fst snd =>\n          PLift.casesOn fst fun h =>\n            Sigma.casesOn snd fun U snd =>\n              Sigma.casesOn snd fun V f =>\n                let s := CategoryTheory.Preadditive.RightFreyd.Candidate.cokernelCofork f;\n                CategoryTheory.CategoryStruct.comp (CategoryTheory.Limits.Cofork.π s)\n                    ((CategoryTheory.Preadditive.RightFreyd.Candidate.isColimitCokernelCofork f).desc s) =\n                  CategoryTheory.Limits.Cofork.π s",

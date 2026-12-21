@@ -110,7 +110,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapRationalFractionLifts.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (K : Type) [inst : Field K] (f : RatFunc K) (D : RationalSubstitutionChoice K),\n  D.1 = f → (RatFunc.liftAlgHom ↑D.2 ⋯) D.1 = (RatFunc.liftRingHom (↑D.2).toRingHom ⋯) D.1",
@@ -132,7 +132,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapRationalFractionLifts.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (K : Type) [inst : Field K] (f : RatFunc K),\n  (algebraMap (Polynomial K) (RatFunc K)) (↑⟨f.numDenom, ⋯⟩).1 /\n      (algebraMap (Polynomial K) (RatFunc K)) (↑⟨f.numDenom, ⋯⟩).2 =\n    f",

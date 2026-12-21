@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapComposableDiagramInverseValues.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFCoArGeInVQInputOf C),\n  (CategoryTheory.ComposableArrows.isoMk S.e ⋯).inv.app S.j = (S.e S.j).inv",

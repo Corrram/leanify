@@ -44,7 +44,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapSquareZeroLinearParts.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (D : SquareZeroHomInput),\n  ⟨D, (↑(TrivSqZeroExt.liftEquiv.symm D.f)).2⟩ = ⟨D, ↑(TrivSqZeroExt.liftEquivOfComm.symm D.f)⟩",

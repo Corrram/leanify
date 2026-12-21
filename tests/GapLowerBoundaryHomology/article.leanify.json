@@ -97,7 +97,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapLowerBoundaryHomology.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] [inst_1 : CategoryTheory.Abelian C] (x : LowerBoundaryInput C),\n  ⟨(HomologicalComplex.truncGE'.homologyData x.K x.e (x.c.prev x.j) x.j (x.c.next x.j) ⋯ ⋯ ⋯).right.Q,\n      ⟨((x.K.truncGE' x.e).sc' (x.c.prev x.j) x.j (x.c.next x.j)).X₃,\n        (HomologicalComplex.truncGE'.homologyData x.K x.e (x.c.prev x.j) x.j (x.c.next x.j) ⋯ ⋯ ⋯).right.g'⟩⟩ =\n    ⟨HomologicalComplex.truncGE'.X x.K x.e x.j,\n      ⟨HomologicalComplex.truncGE'.X x.K x.e (x.c.next x.j), HomologicalComplex.truncGE'.d x.K x.e x.j (x.c.next x.j)⟩⟩",
@@ -119,7 +119,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapLowerBoundaryHomology.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] [inst_1 : CategoryTheory.Abelian C] (x : LowerBoundaryInput C),\n  ⟨(x.K.restriction x.e).X x.j, ⟨(x.K.truncGE' x.e).X x.j, HomologicalComplex.restrictionToTruncGE'.f x.K x.e x.j⟩⟩ =\n    ⟨(x.K.restriction x.e).X x.j,\n      ⟨(x.K.truncGE' x.e).X x.j,\n        CategoryTheory.CategoryStruct.comp (x.K.restrictionXIso x.e ⋯).hom\n          (CategoryTheory.CategoryStruct.comp (x.K.pOpcycles (x.e.f x.j)) (x.K.truncGE'XIsoOpcycles x.e ⋯ ⋯).inv)⟩⟩",

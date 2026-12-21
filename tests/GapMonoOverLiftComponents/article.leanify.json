@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapMonoOverLiftComponents.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFMoOvLfQInputOf C),\n  ((CategoryTheory.MonoOver.forget S.X).obj ((CategoryTheory.MonoOver.lift S.F ⋯).obj S.M)).hom =\n    (S.F.obj ((CategoryTheory.MonoOver.forget S.Y).obj S.M)).hom",

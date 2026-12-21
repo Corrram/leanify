@@ -97,7 +97,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1221.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (E : Type) [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E] (z : JBInvariantJetOf E),\n  let x := z.m;\n  let x_1 := z.a;\n  have x_2 := z.p;\n  have x_3 := ⋯;\n  (ContMDiffFunction.evalAt (modelWithCornersSelf ℝ E) z.x) z.f = z.f z.x",
@@ -119,7 +119,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1221.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (E : Type) [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E] (z : JBInvariantJetOf E),\n  let x := z.m;\n  have x_1 := z.a;\n  have x_2 := z.p;\n  have x_3 := ⋯;\n  (PointedContMDiffMap.eval z.x) z.f = z.f z.x",
@@ -141,7 +141,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1221.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (E : Type) [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E] (z : JBInvariantJetOf E),\n  let x := z.m;\n  let x_1 := z.a;\n  let x_2 := z.p;\n  have x_3 := ⋯;\n  (smoothLeftMul (modelWithCornersSelf ℝ E) z.x) z.y = (smoothRightMul (modelWithCornersSelf ℝ E) z.y) z.x",

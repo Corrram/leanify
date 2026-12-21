@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapTerminatingComputations.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBStoppingTrace),\n  Sigma.casesOn x fun f snd =>\n    Subtype.casesOn snd fun val h =>\n      Prod.casesOn (motive := fun x => x.2 ∈ f.fix x.1 → Prop) val\n        (fun a b h =>\n          have v := PFun.fixInduction h fun x hx x_1 => ⟨x, hx⟩;\n          have w := PFun.fixInduction' h (fun x hx => ⟨x, hx⟩) fun x x_1 x_2 x_3 t => t;\n          ↑v = a ∧ Sum.inl b ∈ f ↑w)\n        h",

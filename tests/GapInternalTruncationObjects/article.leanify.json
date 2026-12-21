@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapInternalTruncationObjects.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBInternalTruncationObject0),\n  Sigma.casesOn x fun C snd =>\n    Sigma.casesOn snd fun c snd =>\n      Sigma.casesOn snd fun a snd =>\n        Sigma.casesOn snd fun I snd =>\n          Sigma.casesOn snd fun J snd =>\n            Sigma.casesOn snd fun s snd =>\n              Sigma.casesOn snd fun t snd =>\n                Sigma.casesOn snd fun e snd =>\n                  Sigma.casesOn snd fun j snd =>\n                    Prod.casesOn snd fun K snd =>\n                      Prod.casesOn snd fun fst snd =>\n                        PLift.casesOn fst fun u =>\n                          PLift.casesOn snd fun h =>\n                            have e_1 := HomologicalComplex.truncGE'.XIso K e h;\n                            CategoryTheory.CategoryStruct.comp e_1.hom e_1.inv =\n                              CategoryTheory.CategoryStruct.id (HomologicalComplex.truncGE'.X K e j)",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapInternalTruncationObjects.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBInternalTruncationObject1),\n  Sigma.casesOn x fun C snd =>\n    Sigma.casesOn snd fun c snd =>\n      Sigma.casesOn snd fun a snd =>\n        Sigma.casesOn snd fun I snd =>\n          Sigma.casesOn snd fun J snd =>\n            Sigma.casesOn snd fun s snd =>\n              Sigma.casesOn snd fun t snd =>\n                Sigma.casesOn snd fun e snd =>\n                  Sigma.casesOn snd fun j snd =>\n                    Prod.casesOn snd fun K snd =>\n                      Prod.casesOn snd fun fst snd =>\n                        PLift.casesOn fst fun u =>\n                          PLift.casesOn snd fun h =>\n                            have e_1 := HomologicalComplex.truncGE'.XIsoOpcycles K e h;\n                            CategoryTheory.CategoryStruct.comp e_1.hom e_1.inv =\n                              CategoryTheory.CategoryStruct.id (HomologicalComplex.truncGE'.X K e j)",

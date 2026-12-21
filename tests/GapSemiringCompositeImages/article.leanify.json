@@ -97,7 +97,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapSemiringCompositeImages.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (D : SemiRingCatMarkedComposite),\n  ⟨D.snd.snd.fst,\n      (SemiRingCat.Hom.hom (CategoryTheory.CategoryStruct.comp D.snd.snd.snd.1 D.snd.snd.snd.2.1)) D.snd.snd.snd.2.2⟩ =\n    ⟨D.snd.snd.fst, (SemiRingCat.Hom.hom D.snd.snd.snd.2.1) ((SemiRingCat.Hom.hom D.snd.snd.snd.1) D.snd.snd.snd.2.2)⟩",
@@ -119,7 +119,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapSemiringCompositeImages.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (D : CommSemiRingCatMarkedComposite),\n  ⟨D.snd.snd.fst,\n      (CommSemiRingCat.Hom.hom (CategoryTheory.CategoryStruct.comp D.snd.snd.snd.1 D.snd.snd.snd.2.1))\n        D.snd.snd.snd.2.2⟩ =\n    ⟨D.snd.snd.fst,\n      (CommSemiRingCat.Hom.hom D.snd.snd.snd.2.1) ((CommSemiRingCat.Hom.hom D.snd.snd.snd.1) D.snd.snd.snd.2.2)⟩",
@@ -141,7 +141,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapSemiringCompositeImages.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (D : BoolRingMarkedComposite),\n  ⟨D.snd.snd.fst,\n      (BoolRing.Hom.hom (CategoryTheory.CategoryStruct.comp D.snd.snd.snd.1 D.snd.snd.snd.2.1)) D.snd.snd.snd.2.2⟩ =\n    ⟨D.snd.snd.fst, (BoolRing.Hom.hom D.snd.snd.snd.2.1) ((BoolRing.Hom.hom D.snd.snd.snd.1) D.snd.snd.snd.2.2)⟩",

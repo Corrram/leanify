@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1471.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (E : Type) [inst : TopologicalSpace E] (z : JBExtremeProductFiltersOf E),\n  (RestrictedProduct.homeoBot z.y) z.i = z.y z.i",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1471.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (E : Type) [inst : TopologicalSpace E] (z : JBExtremeProductFiltersOf E),\n  RestrictedProduct.homeoBot.symm (RestrictedProduct.homeoBot z.y) = z.y",

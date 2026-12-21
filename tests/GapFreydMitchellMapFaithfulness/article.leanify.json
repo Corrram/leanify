@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapFreydMitchellMapFaithfulness.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFFrMiMapQInputOf C),\n  S.f = S.g ↔\n    (CategoryTheory.Abelian.FreydMitchell.functor C).map S.f = (CategoryTheory.Abelian.FreydMitchell.functor C).map S.g",

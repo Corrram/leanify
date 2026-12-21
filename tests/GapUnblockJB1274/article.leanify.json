@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1274.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (E : Type) [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E] (z : JBWeylTransportOf E),\n  (let x := z.ag;\n    have x_1 := z.mo;\n    (RootPairing.map z.e z.f z.g).root z.i) =\n    have x := z.ag;\n    have x := z.mo;\n    z.f (z.P.root ((Equiv.symm z.e) z.i))",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1274.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (E : Type) [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E] (z : JBWeylTransportOf E),\n  let x := z.ag;\n  have x_1 := z.mo;\n  (RootPairing.map z.e z.f z.g).coroot z.i = z.g (z.P.coroot ((Equiv.symm z.e) z.i))",

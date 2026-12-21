@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapPostcompositionVertices.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFSlDLQMarkedConeOf C),\n  (S.snd.snd.1.overPost S.snd.snd.2).pt.hom = S.snd.snd.1.π.app S.snd.snd.2",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapPostcompositionVertices.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFSlDLQMarkedCoconeOf C),\n  (S.snd.snd.1.underPost S.snd.snd.2).pt.hom = S.snd.snd.1.ι.app S.snd.snd.2",

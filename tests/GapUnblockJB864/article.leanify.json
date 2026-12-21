@@ -122,7 +122,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB864.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (z : JBSpinalPathOf),\n  z.w ((z.p.map z.f).arrow z.i) =\n    z.w ((CategoryTheory.ConcreteCategory.hom (z.f.app (Opposite.op { len := 1 }))) (z.p.arrow z.i))",
@@ -144,7 +144,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB864.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (z : JBSpinalPathOf),\n  (CategoryTheory.ConcreteCategory.hom (CategoryTheory.SimplicialObject.δ z.X 1)) (z.p.arrow z.i) =\n    z.p.vertex z.i.castSucc",
@@ -166,7 +166,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB864.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (z : JBSpinalPathOf),\n  (CategoryTheory.ConcreteCategory.hom (CategoryTheory.SimplicialObject.δ z.X 0)) (z.p.arrow z.i) = z.p.vertex z.i.succ",
@@ -187,7 +187,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB864.Proofs",
    "meaningful": "True",
    "lean": "∀ (z : JBSpinalPathOf), (z.A.liftPath z.p ⋯ ⋯).map z.A.ι = z.p",
    "justification": "GapUnblockJB864.Proofs.proof3",

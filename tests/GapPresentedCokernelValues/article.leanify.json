@@ -44,7 +44,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapPresentedCokernelValues.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (D : PresentedCokernelInput),\n  ⟨D,\n      ((Module.Presentation.cokernelSolution.isPresentationCore D.P\n              (Module.Presentation.CokernelData.ofSection D.P D.f D.z D.s ⋯) ⋯).desc\n          D.v)\n        ((D.P.cokernelSolution (Module.Presentation.CokernelData.ofSection D.P D.f D.z D.s ⋯)).var D.g)⟩ =\n    ⟨D, D.v.var D.g⟩",

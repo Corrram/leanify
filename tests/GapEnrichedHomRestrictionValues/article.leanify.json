@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapEnrichedHomRestrictionValues.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFEnHoReVQInputOf C),\n  CategoryTheory.Enriched.FunctorCategory.precompEnrichedHom C S.F S.G S.H =\n    CategoryTheory.Enriched.FunctorCategory.precompEnrichedHom' C S.H (CategoryTheory.Iso.refl (S.H.comp S.F))\n      (CategoryTheory.Iso.refl (S.H.comp S.G))",

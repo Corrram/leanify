@@ -136,7 +136,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapOrderedSemiringReductions.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (X : Type) [inst : Semiring X] [inst_1 : PartialOrder X] [IsOrderedRing X] (Y : Type) [inst_3 : Semiring Y]\n  [inst_4 : PartialOrder Y] [IsOrderedRing Y] (g : OrderedSemiringEquivalence X Y), ⇑(↑g).toOrderHom = ⇑(↑g).toOrderHom",
@@ -158,7 +158,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapOrderedSemiringReductions.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (X : Type) [inst : Semiring X] [inst_1 : PartialOrder X] [IsOrderedRing X] (Y : Type) [inst_3 : Semiring Y]\n  [inst_4 : PartialOrder Y] [IsOrderedRing Y] (g : OrderedSemiringEquivalence X Y), ⇑↑g = ⇑↑g",
@@ -180,7 +180,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapOrderedSemiringReductions.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (X : Type) [inst : Semiring X] [inst_1 : PartialOrder X] [IsOrderedRing X] (Y : Type) [inst_3 : Semiring Y]\n  [inst_4 : PartialOrder Y] [IsOrderedRing Y] (g : OrderedSemiringEquivalence X Y),\n  ⇑((↑g).comp (OrderMonoidWithZeroHom.id X)) = ⇑(↑g).toOrderMonoidHom",

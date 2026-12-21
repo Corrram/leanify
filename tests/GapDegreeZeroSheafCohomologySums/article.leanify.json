@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapDegreeZeroSheafCohomologySums.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFDeZeShCQInputOf C),\n  have e := CategoryTheory.Sheaf.H.equiv₀ S.F S.t;\n  e (S.x + S.y) = e S.x + e S.y",

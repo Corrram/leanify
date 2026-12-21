@@ -97,7 +97,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapIwasawaGeneratingFamilies.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBIwasawaGenerators2),\n  Sigma.casesOn x fun A snd =>\n    Sigma.casesOn snd fun f snd => Sigma.casesOn snd fun d x => x ∈ iSup Equiv.Perm.iwasawaStructure_two.T",
@@ -119,7 +119,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapIwasawaGeneratingFamilies.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBIwasawaGenerators3),\n  Sigma.casesOn x fun A snd =>\n    Sigma.casesOn snd fun f snd => Sigma.casesOn snd fun d x => x ∈ iSup alternatingGroup.iwasawaStructure_three.T",
@@ -141,7 +141,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapIwasawaGeneratingFamilies.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBIwasawaGenerators4),\n  Sigma.casesOn x fun A snd =>\n    Sigma.casesOn snd fun f snd =>\n      Sigma.casesOn snd fun d snd => Sigma.casesOn snd fun h x => x ∈ iSup (alternatingGroup.iwasawaStructure_four ⋯).T",

@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapFreeReflexiveArrowImages.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (S : JFFrRfArQInputOf),\n  CategoryTheory.Cat.FreeRefl.homMk S.f = (CategoryTheory.Cat.FreeRefl.quotientFunctor S.V).map S.f.toPath",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapFreeReflexiveArrowImages.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (S : JFFrRfArQInputOf),\n  CategoryTheory.Cat.FreeRefl.homMk (CategoryTheory.ReflQuiver.id S.X) =\n    CategoryTheory.CategoryStruct.id (CategoryTheory.Cat.FreeRefl.mk S.X)",

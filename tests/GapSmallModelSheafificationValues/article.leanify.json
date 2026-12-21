@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapSmallModelSheafificationValues.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFSmMoShVaQInputOf C),\n  (CategoryTheory.smallSheafify S.J S.D).obj S.P =\n    (CategoryTheory.Equivalence.transportAndSheafify S.J\n          ((CategoryTheory.equivSmallModel C).inverse.inducedTopology S.J) (CategoryTheory.equivSmallModel C) S.D).obj\n      S.P",

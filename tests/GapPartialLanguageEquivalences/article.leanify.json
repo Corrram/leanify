@@ -97,7 +97,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapPartialLanguageEquivalences.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBTotalPartialEquivalence),\n  Sigma.casesOn x fun L snd => Sigma.casesOn snd fun s f => FirstOrder.Language.PartialEquiv.toEmbeddingOfEqTop ⋯ = f",
@@ -119,7 +119,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapPartialLanguageEquivalences.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBPartialLanguageEmbedding),\n  Sigma.casesOn x fun L snd => Sigma.casesOn snd fun s f => ∀ (x : ↥f.dom), f.toEmbedding x = ↑(f.toEquiv x)",
@@ -141,7 +141,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapPartialLanguageEquivalences.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBPartialLanguageRestriction),\n  Sigma.casesOn x fun L snd =>\n    Sigma.casesOn snd fun s snd =>\n      Sigma.casesOn snd fun f snd =>\n        Prod.casesOn snd fun fst snd =>\n          Subtype.casesOn fst fun p h =>\n            Subtype.casesOn snd fun q j => (f.domRestrict h).dom = p ∧ (f.codRestrict j).cod = q",

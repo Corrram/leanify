@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapCoyonedaExtensionalityArrowValues.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFCyExArVQInputOf C),\n  (CategoryTheory.Coyoneda.ext S.X S.Y (fun {Z} => S.p) (fun {Z} => S.q) ⋯ ⋯ ⋯).hom =\n    S.q (CategoryTheory.CategoryStruct.id S.Y)",

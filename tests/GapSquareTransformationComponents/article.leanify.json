@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapSquareTransformationComponents.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFSqTfCpQInputOf C),\n  have f := (CategoryTheory.Limits.CategoricalPullback.CatCommSqOver.transformObjComp (↑S.X) S.U S.V).hom.app S.D;\n  f.fst.app S.i =\n      CategoryTheory.CategoryStruct.id\n        ((((CategoryTheory.Limits.CategoricalPullback.CatCommSqOver.transform ↑S.X).obj (S.U.comp S.V)).obj S.D).fst.obj\n          S.i) ∧\n    f.snd.app S.i =\n      CategoryTheory.CategoryStruct.id\n        ((((CategoryTheory.Limits.CategoricalPullback.CatCommSqOver.transform ↑S.X).obj (S.U.comp S.V)).obj S.D).snd.obj\n          S.i)",

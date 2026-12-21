@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapYonedaUnitRecovery.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFYoUnRcQInputOf C),\n  CategoryTheory.OverPresheafAux.unitForward S.η S.X (CategoryTheory.OverPresheafAux.unitBackward S.η S.X S.x) = S.x",

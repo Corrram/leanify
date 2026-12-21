@@ -97,7 +97,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapAbelianArrowOpOp.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBAbeliankernelOpOp),\n  Sigma.casesOn x fun C snd =>\n    Sigma.casesOn snd fun c snd =>\n      Sigma.casesOn snd fun a snd =>\n        Sigma.casesOn snd fun X snd =>\n          Sigma.casesOn snd fun Y f =>\n            have e := CategoryTheory.kernelOpOp f;\n            CategoryTheory.CategoryStruct.comp e.hom e.inv =\n              CategoryTheory.CategoryStruct.id (CategoryTheory.Limits.kernel f.op)",
@@ -119,7 +119,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapAbelianArrowOpOp.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBAbeliancokernelOpOp),\n  Sigma.casesOn x fun C snd =>\n    Sigma.casesOn snd fun c snd =>\n      Sigma.casesOn snd fun a snd =>\n        Sigma.casesOn snd fun X snd =>\n          Sigma.casesOn snd fun Y f =>\n            have e := CategoryTheory.cokernelOpOp f;\n            CategoryTheory.CategoryStruct.comp e.inv e.hom =\n              CategoryTheory.CategoryStruct.id (Opposite.op (CategoryTheory.Limits.kernel f))",
@@ -141,7 +141,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapAbelianArrowOpOp.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBAbelianimageOpOp),\n  Sigma.casesOn x fun C snd =>\n    Sigma.casesOn snd fun c snd =>\n      Sigma.casesOn snd fun a snd =>\n        Sigma.casesOn snd fun X snd =>\n          Sigma.casesOn snd fun Y f =>\n            have e := CategoryTheory.imageOpOp f;\n            CategoryTheory.CategoryStruct.comp e.hom e.inv =\n              CategoryTheory.CategoryStruct.id (Opposite.op (CategoryTheory.Limits.image f))",

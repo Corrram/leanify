@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapReversedComplexDegrees.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBReversedComplexDegree),\n  have n := x;\n  ComplexShape.embeddingDownIntUpInt.f (ComplexShape.embeddingUpIntDownInt.f n) = n",

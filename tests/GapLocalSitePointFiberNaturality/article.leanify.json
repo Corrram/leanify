@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapLocalSitePointFiberNaturality.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFLoSiPoFiNaVQInputOf C),\n  have i := CategoryTheory.GrothendieckTopology.IsLocalSite.pointSheafFiberIso S.J S.D;\n  CategoryTheory.CategoryStruct.comp ((CategoryTheory.GrothendieckTopology.IsLocalSite.point S.J).sheafFiber.map S.f)\n      (i.hom.app S.Q) =\n    CategoryTheory.CategoryStruct.comp (i.hom.app S.P) ((CategoryTheory.Sheaf.Γ S.J S.D).map S.f)",

@@ -214,7 +214,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapCochainShiftTransport.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] [inst_1 : CategoryTheory.Preadditive C] (x : ShiftedComplexCochain C),\n  (let K := x.1.fst;\n    let L := x.1.snd.fst;\n    let m := x.1.snd.snd.fst;\n    have y := x.1.snd.snd.snd;\n    let a := x.2;\n    ⟨(CategoryTheory.shiftFunctor (CochainComplex C ℤ) a).obj K, ⟨L, ⟨m + a, y.leftShift a (m + a) ⋯⟩⟩⟩) =\n    let K := x.1.fst;\n    let L := x.1.snd.fst;\n    let m := x.1.snd.snd.fst;\n    have y := x.1.snd.snd.snd;\n    let a := x.2;\n    ⟨(CategoryTheory.shiftFunctor (CochainComplex C ℤ) a).obj K,\n      ⟨L, ⟨m + a, (CochainComplex.HomComplex.Cochain.leftShiftAddEquiv K L m a (m + a) ⋯) y⟩⟩⟩",
@@ -236,7 +236,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapCochainShiftTransport.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] [inst_1 : CategoryTheory.Preadditive C] (x : ShiftedComplexCochain C),\n  (let K := x.1.fst;\n    let L := x.1.snd.fst;\n    let m := x.1.snd.snd.fst;\n    have y := x.1.snd.snd.snd;\n    let a := x.2;\n    ⟨K, ⟨L, ⟨m, (y.leftShift a (m + a) ⋯).leftUnshift m ⋯⟩⟩⟩) =\n    x.1",
@@ -258,7 +258,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapCochainShiftTransport.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] [inst_1 : CategoryTheory.Preadditive C] (x : ShiftedComplexCochain C),\n  (let K := x.1.fst;\n    let L := x.1.snd.fst;\n    let m := x.1.snd.snd.fst;\n    have y := x.1.snd.snd.snd;\n    have a := x.2;\n    ⟨K, ⟨(CategoryTheory.shiftFunctor (CochainComplex C ℤ) a).obj L, ⟨m - a, y.rightShift a (m - a) ⋯⟩⟩⟩) =\n    let K := x.1.fst;\n    let L := x.1.snd.fst;\n    let m := x.1.snd.snd.fst;\n    have y := x.1.snd.snd.snd;\n    have a := x.2;\n    ⟨K,\n      ⟨(CategoryTheory.shiftFunctor (CochainComplex C ℤ) a).obj L,\n        ⟨m - a, (CochainComplex.HomComplex.Cochain.rightShiftAddEquiv K L m a (m - a) ⋯) y⟩⟩⟩",
@@ -280,7 +280,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapCochainShiftTransport.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] [inst_1 : CategoryTheory.Preadditive C] (x : ShiftedComplexCochain C),\n  (let K := x.1.fst;\n    let L := x.1.snd.fst;\n    let m := x.1.snd.snd.fst;\n    have y := x.1.snd.snd.snd;\n    have a := x.2;\n    ⟨K, ⟨L, ⟨m, (y.rightShift a (m - a) ⋯).rightUnshift m ⋯⟩⟩⟩) =\n    x.1",
@@ -302,7 +302,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapCochainShiftTransport.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] [inst_1 : CategoryTheory.Preadditive C] (x : ShiftedComplexCochain C),\n  (let K := x.1.fst;\n    let L := x.1.snd.fst;\n    let m := x.1.snd.snd.fst;\n    have y := x.1.snd.snd.snd;\n    have a := x.2;\n    ⟨(CategoryTheory.shiftFunctor (CochainComplex C ℤ) a).obj K,\n      ⟨(CategoryTheory.shiftFunctor (CochainComplex C ℤ) a).obj L, ⟨m, y.shift a⟩⟩⟩) =\n    let K := x.1.fst;\n    let L := x.1.snd.fst;\n    let m := x.1.snd.snd.fst;\n    have y := x.1.snd.snd.snd;\n    have a := x.2;\n    ⟨(CategoryTheory.shiftFunctor (CochainComplex C ℤ) a).obj K,\n      ⟨(CategoryTheory.shiftFunctor (CochainComplex C ℤ) a).obj L,\n        ⟨m, (CochainComplex.HomComplex.Cochain.shiftAddHom K L m a) y⟩⟩⟩",

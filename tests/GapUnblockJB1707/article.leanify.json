@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1707.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (z : JBGridNerveComparisonOf),\n  CategoryTheory.CategoryStruct.comp (SSet.prodStdSimplex.isoNerve z.m z.n).hom\n      (SSet.prodStdSimplex.isoNerve z.m z.n).inv =\n    CategoryTheory.CategoryStruct.id\n      (CategoryTheory.MonoidalCategoryStruct.tensorObj (SSet.stdSimplex.obj { len := z.m })\n        (SSet.stdSimplex.obj { len := z.n }))",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1707.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (z : JBGridNerveComparisonOf),\n  CategoryTheory.CategoryStruct.comp (SSet.prodStdSimplex.isoNerve z.m z.n).inv\n      (SSet.prodStdSimplex.isoNerve z.m z.n).hom =\n    CategoryTheory.CategoryStruct.id (CategoryTheory.nerve (ULift.{0, 0} (Fin (z.m + 1) × Fin (z.n + 1))))",

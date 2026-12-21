@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapIntegerPolynomialCoordinates.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBIntegralPolynomialCoordinates),\n  Sigma.casesOn x fun I snd =>\n    Sigma.casesOn snd fun X v =>\n      have e := AlgebraicGeometry.AffineSpace.toSpecMvPolyIntEquiv I;\n      e (e.symm v) = v",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapIntegerPolynomialCoordinates.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBIntegralPolynomialMap),\n  Sigma.casesOn x fun I snd =>\n    Sigma.casesOn snd fun X f =>\n      have e := AlgebraicGeometry.AffineSpace.toSpecMvPolyIntEquiv I;\n      e.symm (e f) = f",

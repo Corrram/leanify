@@ -70,7 +70,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1696.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (z : JBGammaSplitTermOf),\n  z.v (AlgebraicTopology.DoldKan.Γ₀.Obj.summand z.K z.D z.a) = z.v (z.K.X (Opposite.unop z.a.fst).len)",
@@ -92,7 +92,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1696.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (z : JBGammaSplitTermOf), AlgebraicTopology.DoldKan.Γ₀.Obj.summand z.K z.D z.a = z.K.X (Opposite.unop z.a.fst).len",

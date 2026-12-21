@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapBinaryFanLeftUnitMaps.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFBiFaLeftUnQInputOf C),\n  (CategoryTheory.Limits.BinaryFan.leftUnitor S.P S.Q).hom = S.t.snd",

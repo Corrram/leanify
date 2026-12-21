@@ -96,7 +96,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1079.Proofs",
    "meaningful": "True",
    "lean": "∀ (z : JBSegalLiftOf), CategoryTheory.SimplicialObject.IsCoskeletal z.X 2",
    "justification": "GapUnblockJB1079.Proofs.proof0",
@@ -116,7 +116,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1079.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (z : JBSegalLiftOf),\n  have e := CategoryTheory.Nerve.cosk₂Iso.app z.C;\n  CategoryTheory.CategoryStruct.comp e.hom e.inv =\n    CategoryTheory.CategoryStruct.id (CategoryTheory.nerveFunctor.obj z.C)",
@@ -137,7 +137,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1079.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (z : JBSegalLiftOf),\n  have e := CategoryTheory.Nerve.cosk₂Iso.app z.C;\n  CategoryTheory.CategoryStruct.comp e.inv e.hom =\n    CategoryTheory.CategoryStruct.id ((CategoryTheory.Nerve.nerveFunctor₂.comp (SSet.Truncated.cosk 2)).obj z.C)",

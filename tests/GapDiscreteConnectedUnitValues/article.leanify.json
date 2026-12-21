@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapDiscreteConnectedUnitValues.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (S : JFDiCnUnVlQInputOf),\n  have i := CategoryTheory.discreteIsConnectedEquivPUnit;\n  i.symm (i S.x) = S.x",

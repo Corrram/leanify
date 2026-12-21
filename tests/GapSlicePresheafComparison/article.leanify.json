@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapSlicePresheafComparison.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFSlPrCpQInputOf C),\n  (CategoryTheory.overEquivPresheafCostructuredArrow S.A).functor.obj S.P =\n    (CategoryTheory.OverPresheafAux.restrictedYoneda S.A).obj S.P",

@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapRationalIdentityComposition.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBPartialMapCompositionIdentity),\n  Sigma.casesOn x fun X snd =>\n    Sigma.casesOn snd fun Y snd => Prod.casesOn snd fun h f => (AlgebraicGeometry.Scheme.PartialMap.id X).comp f = f",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapRationalIdentityComposition.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBRationalMapCompositionIdentity),\n  Sigma.casesOn x fun X snd =>\n    Sigma.casesOn snd fun Y snd => Prod.casesOn snd fun h f => (AlgebraicGeometry.Scheme.RationalMap.id X).comp f = f",

@@ -97,7 +97,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapVanishingDifferentials.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] [inst_1 : CategoryTheory.Abelian C] (x : KernelHomologyComplex C),\n  ⟨(CategoryTheory.ShortComplex.HomologyData.ofHasKernel ↑x ⋯).left.K,\n      ⟨(↑x).X₂, (CategoryTheory.ShortComplex.HomologyData.ofHasKernel ↑x ⋯).left.i⟩⟩ =\n    ⟨CategoryTheory.Limits.kernel (↑x).g, ⟨(↑x).X₂, CategoryTheory.Limits.kernel.ι (↑x).g⟩⟩",
@@ -119,7 +119,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapVanishingDifferentials.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] [inst_1 : CategoryTheory.Abelian C] (x : CokernelHomologyComplex C),\n  ⟨(↑x).X₂,\n      ⟨(CategoryTheory.ShortComplex.HomologyData.ofHasCokernel ↑x ⋯).right.Q,\n        (CategoryTheory.ShortComplex.HomologyData.ofHasCokernel ↑x ⋯).right.p⟩⟩ =\n    ⟨(↑x).X₂, ⟨CategoryTheory.Limits.cokernel (↑x).f, CategoryTheory.Limits.cokernel.π (↑x).f⟩⟩",

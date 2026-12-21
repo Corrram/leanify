@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapLocalizedMonoidaltensorBifunctorIsoValues.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFLoMotensorBifunctorIsoVlQInputOf C),\n  have i := CategoryTheory.Localization.Monoidal.tensorBifunctorIso S.L S.W S.ε;\n  CategoryTheory.CategoryStruct.comp i.hom i.inv =\n    CategoryTheory.CategoryStruct.id\n      ((((CategoryTheory.Functor.whiskeringLeft₂ S.D).obj\n                (CategoryTheory.Localization.Monoidal.toMonoidalCategory S.L S.W S.ε)).obj\n            (CategoryTheory.Localization.Monoidal.toMonoidalCategory S.L S.W S.ε)).obj\n        (CategoryTheory.Localization.Monoidal.tensorBifunctor S.L S.W S.ε))",

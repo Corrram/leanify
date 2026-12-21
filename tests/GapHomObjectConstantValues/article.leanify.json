@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapHomObjectConstantValues.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFHoObCtVlQInputOf C),\n  (CategoryTheory.Functor.HomObj.ofNatTrans S.f).app S.X S.a = S.f.app S.X",

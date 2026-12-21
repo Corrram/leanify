@@ -97,7 +97,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapModuleSliceEquivalences.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBModuleSliceCounit),\n  Sigma.casesOn x fun X snd =>\n    Sigma.casesOn snd fun U M =>\n      have e := (AlgebraicGeometry.Scheme.Modules.overEquiv U).counitIso.app M;\n      CategoryTheory.CategoryStruct.comp e.hom e.inv =\n        CategoryTheory.CategoryStruct.id\n          (((AlgebraicGeometry.Scheme.Modules.overEquiv U).inverse.comp\n                (AlgebraicGeometry.Scheme.Modules.overEquiv U).functor).obj\n            M)",
@@ -119,7 +119,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapModuleSliceEquivalences.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBModuleSliceRestrict),\n  Sigma.casesOn x fun X snd =>\n    Prod.casesOn snd fun U M =>\n      have e := (AlgebraicGeometry.Scheme.Modules.overFunctorEquiv U).app M;\n      CategoryTheory.CategoryStruct.comp e.hom e.inv =\n        CategoryTheory.CategoryStruct.id\n          (((SheafOfModules.overFunctor X.ringCatSheaf U).comp\n                (AlgebraicGeometry.Scheme.Modules.overEquiv U).functor).obj\n            M)",
@@ -141,7 +141,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapModuleSliceEquivalences.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBModuleSliceCompare),\n  Sigma.casesOn x fun X snd =>\n    Sigma.casesOn snd fun U snd =>\n      Sigma.casesOn snd fun V snd =>\n        Prod.casesOn snd fun f M =>\n          have e := (AlgebraicGeometry.Scheme.Modules.overMapCompOverEquiv f).app M;\n          CategoryTheory.CategoryStruct.comp e.hom e.inv =\n            CategoryTheory.CategoryStruct.id\n              (((SheafOfModules.overMap X.ringCatSheaf f).comp\n                    (AlgebraicGeometry.Scheme.Modules.overEquiv V).functor).obj\n                M)",

@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapComplexShapeReconstructions.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBShapeEmbeddingRecovery),\n  Sigma.casesOn x fun I snd =>\n    Sigma.casesOn snd fun J snd =>\n      Sigma.casesOn snd fun s snd =>\n        Sigma.casesOn snd fun t snd =>\n          Sigma.casesOn snd fun f snd =>\n            Prod.casesOn snd fun h w => Function.Injective (ComplexShape.Embedding.mk' s t f ⋯ ⋯).f",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapComplexShapeReconstructions.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBComplementaryShapeMap),\n  Sigma.casesOn x fun I snd =>\n    Sigma.casesOn snd fun J snd =>\n      Sigma.casesOn snd fun K snd =>\n        Sigma.casesOn snd fun s snd =>\n          Sigma.casesOn snd fun t snd =>\n            Sigma.casesOn snd fun u snd =>\n              Sigma.casesOn snd fun e snd =>\n                Sigma.casesOn snd fun f snd =>\n                  PLift.casesOn snd fun h => Function.Bijective (ComplexShape.Embedding.AreComplementary.fromSum e f)",

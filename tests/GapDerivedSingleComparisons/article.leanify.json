@@ -97,7 +97,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapDerivedSingleComparisons.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBDerivedSingleComparison0),\n  Sigma.casesOn x fun C snd =>\n    Sigma.casesOn snd fun c snd =>\n      Sigma.casesOn snd fun a d =>\n        have e := DerivedCategory.singleFunctorsPostcompQIso C;\n        CategoryTheory.CategoryStruct.comp e.hom e.inv =\n          CategoryTheory.CategoryStruct.id (DerivedCategory.singleFunctors C)",
@@ -119,7 +119,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapDerivedSingleComparisons.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBDerivedSingleComparison1),\n  Sigma.casesOn x fun C snd =>\n    Sigma.casesOn snd fun c snd =>\n      Sigma.casesOn snd fun a d =>\n        have e := DerivedCategory.singleFunctorsPostcompQhIso C;\n        CategoryTheory.CategoryStruct.comp e.inv e.hom =\n          CategoryTheory.CategoryStruct.id ((HomotopyCategory.singleFunctors C).postcomp DerivedCategory.Qh)",
@@ -141,7 +141,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapDerivedSingleComparisons.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBDerivedSingleComparison2),\n  Sigma.casesOn x fun C snd =>\n    Sigma.casesOn snd fun c snd =>\n      Sigma.casesOn snd fun a snd =>\n        Sigma.casesOn snd fun d n =>\n          have e := DerivedCategory.singleFunctorIsoCompQh C n;\n          CategoryTheory.CategoryStruct.comp e.hom e.inv =\n            CategoryTheory.CategoryStruct.id (DerivedCategory.singleFunctor C n)",

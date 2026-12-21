@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapFiniteRegularTranslations.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBTannakaTranslation0),\n  Sigma.casesOn x fun R snd =>\n    Sigma.casesOn snd fun r snd =>\n      Sigma.casesOn snd fun G snd =>\n        Sigma.casesOn snd fun g snd =>\n          Sigma.casesOn snd fun t snd =>\n            Prod.casesOn snd fun x snd =>\n              Prod.casesOn snd fun y f => (TannakaDuality.FiniteGroup.rightRegular x) f y = f (y * x)",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapFiniteRegularTranslations.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBTannakaTranslation1),\n  Sigma.casesOn x fun R snd =>\n    Sigma.casesOn snd fun r snd =>\n      Sigma.casesOn snd fun G snd =>\n        Sigma.casesOn snd fun g snd =>\n          Sigma.casesOn snd fun t snd =>\n            Prod.casesOn snd fun x snd =>\n              Prod.casesOn snd fun y f => (TannakaDuality.FiniteGroup.leftRegular x) f y = f (x⁻¹ * y)",

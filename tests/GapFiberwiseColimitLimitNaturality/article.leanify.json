@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapFiberwiseColimitLimitNaturality.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFFiCoLiNQInputOf C),\n  have e := (CategoryTheory.Limits.fiberwiseColimitLimitIso S.K).hom;\n  CategoryTheory.CategoryStruct.comp\n      ((CategoryTheory.Limits.fiberwiseColimit (CategoryTheory.Limits.limit S.K)).map S.f) (e.app S.Y) =\n    CategoryTheory.CategoryStruct.comp (e.app S.X)\n      ((CategoryTheory.Limits.limit (S.K.comp (CategoryTheory.Limits.fiberwiseColim S.F C))).map S.f)",

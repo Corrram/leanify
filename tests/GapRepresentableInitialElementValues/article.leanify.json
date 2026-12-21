@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapRepresentableInitialElementValues.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFReInElVaQInputOf C),\n  (CategoryTheory.Functor.Elements.initialOfRepresentableBy S.h).val =\n    S.h.homEquiv (CategoryTheory.CategoryStruct.id S.X)",

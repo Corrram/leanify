@@ -97,7 +97,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapShortHomotopyScalarMaps.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] [inst_1 : CategoryTheory.Preadditive C] (x : ShortHomotopyScalarInput C),\n  ⟨x.S.X₂, ⟨x.T.X₁, (x.h.smul x.r).h₁⟩⟩ = ⟨x.S.X₂, ⟨x.T.X₁, x.r • x.h.h₁⟩⟩",
@@ -119,7 +119,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapShortHomotopyScalarMaps.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] [inst_1 : CategoryTheory.Preadditive C] (x : ShortHomotopyScalarInput C),\n  ⟨x.S.X₃, ⟨x.T.X₂, (x.h.smul x.r).h₂⟩⟩ = ⟨x.S.X₃, ⟨x.T.X₂, x.r • x.h.h₂⟩⟩",

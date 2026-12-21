@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapProjectiveSectionRings.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBProjSubring),\n  Sigma.casesOn x fun R snd =>\n    Sigma.casesOn snd fun A snd =>\n      Sigma.casesOn snd fun g U =>\n        0 ∈ AlgebraicGeometry.ProjectiveSpectrum.StructureSheaf.sectionsSubring (Opposite.op U) ∧\n          1 ∈ AlgebraicGeometry.ProjectiveSpectrum.StructureSheaf.sectionsSubring (Opposite.op U)",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapProjectiveSectionRings.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBProjForget),\n  Sigma.casesOn x fun R snd =>\n    Sigma.casesOn snd fun A snd =>\n      Sigma.casesOn snd fun g U =>\n        have e :=\n          (AlgebraicGeometry.ProjectiveSpectrum.StructureSheaf.structurePresheafCompForget A).app (Opposite.op U);\n        CategoryTheory.CategoryStruct.comp e.hom e.inv =\n          CategoryTheory.CategoryStruct.id\n            ((CategoryTheory.Functor.comp\n                  (AlgebraicGeometry.ProjectiveSpectrum.StructureSheaf.structurePresheafInCommRing A)\n                  (CategoryTheory.forget CommRingCat)).obj\n              (Opposite.op U))",

@@ -70,7 +70,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1814.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (z : JBScalarGluingOf),\n  (have x := z.c;\n    have x := ⋯;\n    have x_1 := ⋯;\n    have x_2 := ⋯;\n    have x_3 := ⋯;\n    z.v (PresheafOfModules.Sheafify.SMulCandidate.mk' z.α z.φ z.r z.m z.S ⋯ z.u z.w ⋯ ⋯ z.a ⋯).x) =\n    have x := z.c;\n    have x := ⋯;\n    have x_1 := ⋯;\n    have x_2 := ⋯;\n    have x_3 := ⋯;\n    z.v (PresheafOfModules.Sheafify.smulCandidate z.α z.φ z.r z.m).x",
@@ -92,7 +92,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1814.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (z : JBScalarGluingOf),\n  have x := z.c;\n  have x := ⋯;\n  have x_1 := ⋯;\n  have x_2 := ⋯;\n  have x_3 := ⋯;\n  (PresheafOfModules.Sheafify.SMulCandidate.mk' z.α z.φ z.r z.m z.S ⋯ z.u z.w ⋯ ⋯ z.a ⋯).x = z.a",

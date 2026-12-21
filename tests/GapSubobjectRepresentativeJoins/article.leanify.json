@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapSubobjectRepresentativeJoins.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFSuReJoQInputOf C),\n  let U := (CategoryTheory.MonoOver.sup.obj S.A).obj S.B;\n  CategoryTheory.CategoryStruct.comp (CategoryTheory.Over.Hom.left (S.A.leSupLeft S.B).hom) U.arrow = S.A.arrow ∧\n    CategoryTheory.CategoryStruct.comp (CategoryTheory.Over.Hom.left (S.A.leSupRight S.B).hom) U.arrow = S.B.arrow",

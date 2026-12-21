@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapFiniteFamilyExtension.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBFiniteFamilyExtension),\n  Sigma.casesOn x fun s snd =>\n    Prod.casesOn snd fun fst snd =>\n      Subtype.casesOn fst fun a h =>\n        Prod.casesOn snd fun b f =>\n          Finset.consPiProd (fun x => ℕ) h (Finset.prodPiCons (fun x => ℕ) h (b, f)) = (b, f) ∧\n            Finset.insertPiProd (fun x => ℕ) (Finset.prodPiInsert (fun x => ℕ) (b, f)) = (b, f)",

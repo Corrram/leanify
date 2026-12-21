@@ -175,7 +175,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapLeftHomologyTransferComparisons.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] [inst_1 : CategoryTheory.Preadditive C] (x : LeftHomologyTransferDiagram C),\n  ⟨x.s.H,\n      ⟨(CategoryTheory.ShortComplex.LeftHomologyData.ofEpiOfIsIsoOfMono x.f x.s).H,\n        (CategoryTheory.ShortComplex.LeftHomologyMapData.ofEpiOfIsIsoOfMono x.f x.s).φH⟩⟩ =\n    ⟨x.s.H, ⟨x.s.H, CategoryTheory.CategoryStruct.id x.s.H⟩⟩",
@@ -197,7 +197,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapLeftHomologyTransferComparisons.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] [inst_1 : CategoryTheory.Preadditive C] (x : LeftHomologyTransferDiagram C),\n  ⟨(CategoryTheory.ShortComplex.LeftHomologyData.ofEpiOfIsIsoOfMono' x.f x.t).H,\n      ⟨x.t.H, (CategoryTheory.ShortComplex.LeftHomologyMapData.ofEpiOfIsIsoOfMono' x.f x.t).φH⟩⟩ =\n    ⟨x.t.H, ⟨x.t.H, CategoryTheory.CategoryStruct.id x.t.H⟩⟩",
@@ -219,7 +219,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapLeftHomologyTransferComparisons.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] [inst_1 : CategoryTheory.Preadditive C] (x : RightHomologyTransferDiagram C),\n  ⟨x.s.H,\n      ⟨(CategoryTheory.ShortComplex.RightHomologyData.ofEpiOfIsIsoOfMono x.f x.s).H,\n        (CategoryTheory.ShortComplex.RightHomologyMapData.ofEpiOfIsIsoOfMono x.f x.s).φH⟩⟩ =\n    ⟨x.s.H, ⟨x.s.H, CategoryTheory.CategoryStruct.id x.s.H⟩⟩",
@@ -241,7 +241,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapLeftHomologyTransferComparisons.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] [inst_1 : CategoryTheory.Preadditive C] (x : RightHomologyTransferDiagram C),\n  ⟨(CategoryTheory.ShortComplex.RightHomologyData.ofEpiOfIsIsoOfMono' x.f x.t).H,\n      ⟨x.t.H, (CategoryTheory.ShortComplex.RightHomologyMapData.ofEpiOfIsIsoOfMono' x.f x.t).φH⟩⟩ =\n    ⟨x.t.H, ⟨x.t.H, CategoryTheory.CategoryStruct.id x.t.H⟩⟩",

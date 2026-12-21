@@ -97,7 +97,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapAffineIdealAdjunctions.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBSchemeRestrictionSection),\n  Sigma.casesOn x fun X snd =>\n    Sigma.casesOn snd fun Y snd =>\n      Sigma.casesOn snd fun f snd =>\n        Prod.casesOn snd fun h U =>\n          AlgebraicGeometry.Scheme.Hom.app (Y.ofRestrict ⋯) U = Y.presheaf.map (⋯.adjunction.counit.app U).op",
@@ -119,7 +119,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapAffineIdealAdjunctions.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBGraphCycleIdentity),\n  Sigma.casesOn x fun X snd =>\n    Prod.casesOn snd fun w c => AlgebraicGeometry.AlgebraicCycle.map (CategoryTheory.CategoryStruct.id X) w w c = c",
@@ -141,7 +141,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapAffineIdealAdjunctions.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBSchemeIdealOrder),\n  Sigma.casesOn x fun X snd =>\n    Prod.casesOn snd fun I J => I.ideal ≤ J.ideal ↔ I ≤ AlgebraicGeometry.Scheme.IdealSheafData.ofIdeals J.ideal",

@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1689.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (z : JBTensorOrdinalPairOf),\n  CategoryTheory.CategoryStruct.comp (AugmentedSimplexCategory.tensorHomOf z.f z.g)\n      (AugmentedSimplexCategory.tensorHomOf z.f z.g) =\n    AugmentedSimplexCategory.tensorHomOf (CategoryTheory.CategoryStruct.comp z.f z.f)\n      (CategoryTheory.CategoryStruct.comp z.g z.g)",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1689.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (z : JBTensorOrdinalPairOf), (AugmentedSimplexCategory.tensorObjOf z.X z.Y).len = z.X.len + z.Y.len + 1",

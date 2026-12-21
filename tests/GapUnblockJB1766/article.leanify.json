@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1766.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (z : JBCurriedProductCategoryOf),\n  z.v (((SSet.Truncated.HomotopyCategory.BinaryProduct.curriedInverse z.X z.Y).obj z.x).obj z.y) =\n    z.v ((SSet.Truncated.HomotopyCategory.BinaryProduct.inverse z.X z.Y).obj (z.x, z.y))",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1766.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (z : JBCurriedProductCategoryOf),\n  CategoryTheory.Functor.uncurry.obj (SSet.Truncated.HomotopyCategory.BinaryProduct.curriedInverse z.X z.Y) =\n    SSet.Truncated.HomotopyCategory.BinaryProduct.inverse z.X z.Y",

@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapPowerSeriesResidueTests.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBPowerSeriesResidue),\n  Sigma.casesOn x fun K snd =>\n    Sigma.casesOn snd fun k x =>\n      have e := PowerSeries.residueFieldOfPowerSeries;\n      e (e.symm x) = x",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapPowerSeriesResidueTests.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBSeriesBasisMember),\n  Sigma.casesOn x fun R snd =>\n    Sigma.casesOn snd fun r snd =>\n      Sigma.casesOn snd fun I snd =>\n        Prod.casesOn snd fun J snd =>\n          Prod.casesOn snd fun d x =>\n            x ∈ MvPowerSeries.LinearTopology.basis I R (J, d) ↔ ∀ e ≤ d, (MvPowerSeries.coeff e) x ∈ J",

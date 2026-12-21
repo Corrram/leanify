@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapLaxMonoidalIsomorphismComponents.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFLxMonIsoCpQInputOf C),\n  (CategoryTheory.LaxMonoidalFunctor.isoOfComponents S.e ⋯ ⋯ ⋯).hom.hom.app S.X = (S.e S.X).hom",

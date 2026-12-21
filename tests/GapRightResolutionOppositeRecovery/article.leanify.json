@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapRightResolutionOppositeRecovery.Proofs",
    "meaningful": "True",
    "lean": "∀ (C : Type) [inst : SmallCategory C] (S : JFRiResOpReVQInputOf C), S.L.op.unop = S.L",
    "justification": "GapRightResolutionOppositeRecovery.Proofs.proof0",

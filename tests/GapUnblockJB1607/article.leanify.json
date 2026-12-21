@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1607.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (z : JBSubdivisionChartOf),\n  CategoryTheory.CategoryStruct.comp (SSet.stdSimplex.sdIso.app z.n).inv (SSet.stdSimplex.sdIso.app z.n).hom =\n    CategoryTheory.CategoryStruct.id (SimplexCategory.sd.obj z.n)",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1607.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (z : JBSubdivisionChartOf),\n  CategoryTheory.CategoryStruct.comp (SSet.sd.map (SSet.stdSimplex.map z.f)) (SSet.stdSimplex.sdIso.hom.app z.m) =\n    CategoryTheory.CategoryStruct.comp (SSet.stdSimplex.sdIso.hom.app z.n) (SimplexCategory.sd.map z.f)",

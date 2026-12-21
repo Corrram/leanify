@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1793.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (z : JBSectionsOverEmptyOf),\n  CategoryTheory.CategoryStruct.comp ((z.F.isTerminalOfEqEmpty ⋯).from (z.F.obj.obj (Opposite.op ⊥)))\n      (z.F.isTerminalOfEmpty.from (z.F.obj.obj (Opposite.op z.U))) =\n    CategoryTheory.CategoryStruct.id (z.F.obj.obj (Opposite.op ⊥))",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1793.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (z : JBSectionsOverEmptyOf),\n  CategoryTheory.CategoryStruct.comp (z.F.isTerminalOfEmpty.from (z.F.obj.obj (Opposite.op z.U)))\n      ((z.F.isTerminalOfEqEmpty ⋯).from (z.F.obj.obj (Opposite.op ⊥))) =\n    CategoryTheory.CategoryStruct.id (z.F.obj.obj (Opposite.op z.U))",

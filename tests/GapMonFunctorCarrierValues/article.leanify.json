@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapMonFunctorCarrierValues.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFMonFnCaValQInputOf C),\n  (CategoryTheory.Monoidal.MonFunctorCategoryEquivalence.functorObjObj S.F S.X).X = S.F.obj S.X",

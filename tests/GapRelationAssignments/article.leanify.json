@@ -84,7 +84,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapRelationAssignments.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (R : Type) [inst : CommRing R] (f : RelationAnnihilator R),\n  ⟨f.fst, ⟨f.snd.fst, Module.Relations.Solution.ofπ ↑f.snd.snd ⋯⟩⟩ =\n    ⟨f.fst, ⟨f.snd.fst, Module.Relations.Solution.ofπ' ↑f.snd.snd ⋯⟩⟩",
@@ -106,7 +106,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapRelationAssignments.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (R : Type) [inst : Ring R] (D : ModuleRelationsData R) (i : RelationGenerator R),\n  i.fst = D →\n    ⟨i.fst, (Module.Relations.Solution.ofQuotient i.fst).var i.snd⟩ =\n      ⟨i.fst, (Module.Relations.toQuotient i.fst) fun₀ | i.snd => 1⟩",

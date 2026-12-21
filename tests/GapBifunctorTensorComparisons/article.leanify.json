@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapBifunctorTensorComparisons.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBBifunctorTensorRecovery),\n  Sigma.casesOn x fun C snd =>\n    Sigma.casesOn snd fun c snd =>\n      Sigma.casesOn snd fun m snd =>\n        Sigma.casesOn snd fun F snd =>\n          Sigma.casesOn snd fun e snd =>\n            Sigma.casesOn snd fun t snd =>\n              Prod.casesOn snd fun fst snd =>\n                PLift.casesOn fst fun a =>\n                  Prod.casesOn snd fun fst snd =>\n                    PLift.casesOn fst fun l =>\n                      Prod.casesOn snd fun fst snd =>\n                        PLift.casesOn fst fun r =>\n                          Prod.casesOn snd fun X Y =>\n                            have e := (CategoryTheory.Functor.CoreMonoidal.ofBifunctor e t a l r).μIso X Y;\n                            CategoryTheory.CategoryStruct.comp e.hom e.inv =\n                              CategoryTheory.CategoryStruct.id\n                                (CategoryTheory.MonoidalCategoryStruct.tensorObj (F.obj X) (F.obj Y))",

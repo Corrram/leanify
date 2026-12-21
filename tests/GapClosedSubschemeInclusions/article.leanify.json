@@ -97,7 +97,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapClosedSubschemeInclusions.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBIdealOrderInclusion),\n  Sigma.casesOn x fun X snd =>\n    Sigma.casesOn snd fun I snd =>\n      Subtype.casesOn snd fun J h =>\n        CategoryTheory.CategoryStruct.comp (AlgebraicGeometry.Scheme.IdealSheafData.inclusion h) I.subschemeι =\n          J.subschemeι",
@@ -119,7 +119,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapClosedSubschemeInclusions.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBSchemeIdealChartMap),\n  Sigma.casesOn x fun X snd =>\n    Prod.casesOn snd fun I snd =>\n      Sigma.casesOn snd fun U snd =>\n        Subtype.casesOn snd fun V h =>\n          CategoryTheory.CategoryStruct.comp (I.glueDataObjMap h) (I.glueDataObjι V) =\n            CategoryTheory.CategoryStruct.comp (I.glueDataObjι U) (X.homOfLE h)",
@@ -141,7 +141,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapClosedSubschemeInclusions.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBSubschemeGluedInclusion),\n  Sigma.casesOn x fun X I => CategoryTheory.CategoryStruct.comp I.subschemeIso.hom I.gluedTo = I.subschemeι",

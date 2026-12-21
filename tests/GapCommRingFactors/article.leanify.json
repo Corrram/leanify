@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapCommRingFactors.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (I : Type) (D : CommRingProductIndex I),\n  ⟨D.1, ⟨D.2, (CommRingCat.piFan D.1).π.app { as := D.2 }⟩⟩ =\n    ⟨D.1, ⟨D.2, CommRingCat.ofHom (Pi.evalRingHom (fun i => ↑(D.1 i)) D.2)⟩⟩",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapCommRingFactors.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (I : Type) (D : CommRingProductIndex I),\n  ⟨D.1, ⟨D.2, CategoryTheory.CategoryStruct.comp (CommRingCat.piIsoPi D.1).inv (CategoryTheory.Limits.Pi.π D.1 D.2)⟩⟩ =\n    ⟨D.1, ⟨D.2, CommRingCat.ofHom (Pi.evalRingHom (fun i => ↑(D.1 i)) D.2)⟩⟩",

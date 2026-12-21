@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapRightAdjointSquareInterchange.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallBicategory C] (S : JFRightAdjSqIntQInputOf C),\n  CategoryTheory.Bicategory.rightAdjointSquare.comp S.a S.b S.c S.d =\n    CategoryTheory.Bicategory.rightAdjointSquare.hcomp (CategoryTheory.Bicategory.rightAdjointSquare.vcomp S.a S.c)\n      (CategoryTheory.Bicategory.rightAdjointSquare.vcomp S.b S.d)",

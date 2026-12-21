@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapFormalTerminalComponents.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFFrTrCpQInputOf C),\n  ((CategoryTheory.Limits.FormalCoproduct.isTerminalIncl S.T S.h).from (S.X.toFun S.i)).φ PUnit.unit =\n    S.h.from (S.X.obj S.i)",

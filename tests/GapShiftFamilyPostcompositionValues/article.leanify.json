@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapShiftFamilyPostcompositionValues.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFShFaPoVaVQInputOf C),\n  ((CategoryTheory.SingleFunctors.postcompFunctor C S.A S.G).map S.f).hom S.i =\n    CategoryTheory.Functor.whiskerRight (S.f.hom S.i) S.G",

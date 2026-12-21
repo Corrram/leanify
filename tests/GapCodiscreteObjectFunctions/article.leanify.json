@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapCodiscreteObjectFunctions.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFCdFnQLabelsOf C),\n  ⟨⟨S.fst, CategoryTheory.Codiscrete.functor S.snd⟩.fst,\n      CategoryTheory.Codiscrete.invFunctor ⟨S.fst, CategoryTheory.Codiscrete.functor S.snd⟩.snd⟩ =\n    S",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapCodiscreteObjectFunctions.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFCdFnQTargetOf C),\n  ⟨⟨S.fst, CategoryTheory.Codiscrete.invFunctor S.snd⟩.fst,\n      CategoryTheory.Codiscrete.functor ⟨S.fst, CategoryTheory.Codiscrete.invFunctor S.snd⟩.snd⟩ =\n    S",

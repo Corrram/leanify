@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapProjectiveResolutionComparisonNaturality.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFPrResCNQInputOf C),\n  CategoryTheory.CategoryStruct.comp (S.F.leftDerivedToHomotopyCategory.map S.f)\n      (S.Q.isoLeftDerivedToHomotopyCategoryObj S.F).hom =\n    CategoryTheory.CategoryStruct.comp (S.P.isoLeftDerivedToHomotopyCategoryObj S.F).hom\n      (((S.F.mapHomologicalComplex (ComplexShape.down ℕ)).comp\n            (HomotopyCategory.quotient S.D (ComplexShape.down ℕ))).map\n        S.g)",

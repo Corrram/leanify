@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapSuccessorCellPushoutSquares.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFSuCePuSqVlQInputOf C),\n  let d := CategoryTheory.SmallObject.attachCellsOfSuccStructProp S.I S.κ ⋯ S.f;\n  CategoryTheory.CategoryStruct.comp d.g₁ (CategoryTheory.Arrow.Hom.left (S.φ.app S.f)) =\n    CategoryTheory.CategoryStruct.comp d.m d.g₂",

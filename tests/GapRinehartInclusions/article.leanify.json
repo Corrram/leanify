@@ -123,7 +123,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapRinehartInclusions.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (R : Type) [inst : CommRing R] (x : RinehartPoint R),\n  ((LieRinehartAlgebra.anchor ℤ R ↥x.fst).toLieHom x.snd.1) x.snd.2 = ↑x.snd.1 x.snd.2",
@@ -145,7 +145,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapRinehartInclusions.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (R : Type) [inst : CommRing R] (x : RinehartPoint R), ((x.fst.incl ℤ).toLinearMap' x.snd.1) x.snd.2 = ↑x.snd.1 x.snd.2",
@@ -167,7 +167,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapRinehartInclusions.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (R : Type) [inst : CommRing R] (x : RinehartPoint R),\n  (((x.fst.incl ℤ).comp LieRinehartAlgebra.Hom.id).toLieHom x.snd.1) x.snd.2 = ↑x.snd.1 x.snd.2",
@@ -189,7 +189,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapRinehartInclusions.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (R : Type) [inst : CommRing R] (x : RinehartPoint R),\n  ((x.fst.toLieSubalgebra ℤ).incl ⟨↑x.snd.1, ⋯⟩) x.snd.2 = ↑x.snd.1 x.snd.2",

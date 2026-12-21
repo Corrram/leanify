@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapEnrichmentTransportCounitValues.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFEnTrCoVlQInputOf C),\n  have i := (CategoryTheory.TransportEnrichment.ofOrdinaryEnrichedCategoryEquiv C S.F).counitIso.app S.X;\n  CategoryTheory.CategoryStruct.comp i.hom i.inv =\n    CategoryTheory.CategoryStruct.id\n      (((CategoryTheory.TransportEnrichment.ofOrdinaryEnrichedCategoryEquiv C S.F).inverse.comp\n            (CategoryTheory.TransportEnrichment.ofOrdinaryEnrichedCategoryEquiv C S.F).functor).obj\n        S.X)",

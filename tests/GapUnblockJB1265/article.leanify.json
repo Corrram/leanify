@@ -97,7 +97,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1265.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (E : Type) [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E] (z : JBLocalPushOf E),\n  (⋯.mfderiv ⋯).symm ((⋯.mfderiv ⋯) (z.X z.x)) = z.X z.x",
@@ -119,7 +119,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1265.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (E : Type) [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E] (z : JBLocalPushOf E),\n  (⋯.mfderiv ⋯) (z.X z.x + z.Y z.x) = (⋯.mfderiv ⋯) (z.X z.x) + (⋯.mfderiv ⋯) (z.Y z.x)",
@@ -141,7 +141,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1265.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (E : Type) [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E] (z : JBLocalPushOf E),\n  (⋯.mfderiv ⋯) (z.X z.x) = (mfderiv% ↑z.e z.x) (z.X z.x)",

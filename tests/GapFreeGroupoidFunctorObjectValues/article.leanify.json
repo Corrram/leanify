@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapFreeGroupoidFunctorObjectValues.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallQuiver C] (S : JFFrGrFuObVQInputOf C),\n  (Quiver.freeGroupoidFunctor S.F).obj ((Quiver.FreeGroupoid.of C).obj S.x) =\n    (Quiver.FreeGroupoid.of S.D).obj (S.F.obj S.x)",

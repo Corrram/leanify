@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapPretiltValuationLaws.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBResidualValuation),\n  Sigma.casesOn x fun R snd =>\n    Sigma.casesOn snd fun r snd =>\n      Sigma.casesOn snd fun K snd =>\n        Sigma.casesOn snd fun k snd =>\n          Sigma.casesOn snd fun a snd =>\n            Sigma.casesOn snd fun v snd =>\n              Sigma.casesOn snd fun p snd =>\n                Prod.casesOn snd fun fst snd =>\n                  PLift.casesOn fst fun h =>\n                    Prod.casesOn snd fun x y =>\n                      ModP.preVal K v R p (x + y) ≤ max (ModP.preVal K v R p x) (ModP.preVal K v R p y)",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapPretiltValuationLaws.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBPretiltValuation),\n  Sigma.casesOn x fun R snd =>\n    Sigma.casesOn snd fun r snd =>\n      Sigma.casesOn snd fun K snd =>\n        Sigma.casesOn snd fun k snd =>\n          Sigma.casesOn snd fun a snd =>\n            Sigma.casesOn snd fun v snd =>\n              Sigma.casesOn snd fun p snd =>\n                Prod.casesOn snd fun fst snd =>\n                  PLift.casesOn fst fun h =>\n                    Sigma.casesOn snd fun fst snd =>\n                      PLift.casesOn fst fun d =>\n                        Sigma.casesOn snd fun fst snd =>\n                          PLift.casesOn fst fun u =>\n                            Prod.casesOn snd fun x y =>\n                              (PreTilt.val K v R h p) (x * y) = PreTilt.valAux K v R p x * PreTilt.valAux K v R p y",

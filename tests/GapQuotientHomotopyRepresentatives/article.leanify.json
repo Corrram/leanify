@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapQuotientHomotopyRepresentatives.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBQuotientMapOutHomotopy),\n  Sigma.casesOn x fun C snd =>\n    Sigma.casesOn snd fun c snd =>\n      Sigma.casesOn snd fun a snd =>\n        Sigma.casesOn snd fun K snd =>\n          Sigma.casesOn snd fun L snd =>\n            Prod.casesOn snd fun f n =>\n              have h := HomotopyCategory.homotopyOutMap f;\n              (Quot.out ((HomotopyCategory.quotient C (ComplexShape.up ℤ)).map f)).f n =\n                (dNext n) h.hom + (prevD n) h.hom + f.f n",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapQuotientHomotopyRepresentatives.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBQuotientMapEqHomotopy),\n  Sigma.casesOn x fun C snd =>\n    Sigma.casesOn snd fun c snd =>\n      Sigma.casesOn snd fun a snd =>\n        Sigma.casesOn snd fun K snd =>\n          Sigma.casesOn snd fun L snd =>\n            Sigma.casesOn snd fun f snd =>\n              Sigma.casesOn snd fun g snd =>\n                Prod.casesOn snd fun fst n =>\n                  PLift.casesOn fst fun w =>\n                    have h := (HomotopyCategory.homotopyOfEq f g w).symm;\n                    g.f n = (dNext n) h.hom + (prevD n) h.hom + f.f n",

@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnitDistanceTransport.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBUnitDistanceIso),\n  Sigma.casesOn x fun V snd =>\n    Sigma.casesOn snd fun W snd =>\n      Sigma.casesOn snd fun G snd =>\n        Sigma.casesOn snd fun H snd =>\n          Sigma.casesOn snd fun E snd =>\n            Sigma.casesOn snd fun a snd =>\n              Prod.casesOn snd fun U snd => Prod.casesOn snd fun f x => (U.iso f).p x = U.p (f.symm x)",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnitDistanceTransport.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBUnitDistancePoint),\n  Sigma.casesOn x fun V snd =>\n    Prod.casesOn snd fun h snd =>\n      Prod.casesOn snd fun G snd =>\n        Sigma.casesOn snd fun E snd =>\n          Prod.casesOn snd fun a snd =>\n            Prod.casesOn snd fun x v => (SimpleGraph.UnitDistEmbedding.subsingleton G x).p v = x",

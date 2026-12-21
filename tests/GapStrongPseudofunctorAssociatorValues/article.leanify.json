@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapStrongPseudofunctorAssociatorValues.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallBicategory C] (S : JFStPsAsVlQInputOf C),\n  have i := CategoryTheory.Pseudofunctor.StrongTrans.associator S.η S.θ S.ι;\n  CategoryTheory.CategoryStruct.comp i.hom i.inv =\n    CategoryTheory.CategoryStruct.id\n      (CategoryTheory.CategoryStruct.comp (CategoryTheory.CategoryStruct.comp S.η S.θ) S.ι)",

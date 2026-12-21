@@ -123,7 +123,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapGradedAlgebraEndomorphisms.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBGradedEndComp),\n  Sigma.casesOn x fun R snd =>\n    Sigma.casesOn snd fun r snd =>\n      Sigma.casesOn snd fun S snd =>\n        Sigma.casesOn snd fun s snd =>\n          Sigma.casesOn snd fun a snd =>\n            Sigma.casesOn snd fun G snd =>\n              Sigma.casesOn snd fun g snd =>\n                Prod.casesOn snd fun f snd => Prod.casesOn snd fun h x => (f.comp h).toGradedRingHom x = f (h x)",
@@ -145,7 +145,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapGradedAlgebraEndomorphisms.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBGradedEndUnderlying),\n  Sigma.casesOn x fun R snd =>\n    Sigma.casesOn snd fun r snd =>\n      Sigma.casesOn snd fun S snd =>\n        Sigma.casesOn snd fun s snd =>\n          Sigma.casesOn snd fun a snd =>\n            Sigma.casesOn snd fun G snd =>\n              Sigma.casesOn snd fun g snd => Prod.casesOn snd fun f x => (GradedAlgHom.toEnd f) x = f x",
@@ -167,7 +167,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapGradedAlgebraEndomorphisms.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBGradedEndRestrict),\n  Sigma.casesOn x fun R snd =>\n    Sigma.casesOn snd fun r snd =>\n      Sigma.casesOn snd fun S snd =>\n        Sigma.casesOn snd fun s snd =>\n          Sigma.casesOn snd fun a snd =>\n            Sigma.casesOn snd fun G snd => Sigma.casesOn snd fun g snd => Prod.casesOn snd fun f x => (↑ℤ f) x = f x",
@@ -189,7 +189,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapGradedAlgebraEndomorphisms.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBGradedEndBundle),\n  Sigma.casesOn x fun R snd =>\n    Sigma.casesOn snd fun r snd =>\n      Sigma.casesOn snd fun S snd =>\n        Sigma.casesOn snd fun s snd =>\n          Sigma.casesOn snd fun a snd =>\n            Sigma.casesOn snd fun G snd =>\n              Sigma.casesOn snd fun g snd =>\n                Prod.casesOn snd fun f x => (GradedAlgHom.ofClass f) x = ↑f.toGradedRingHom x",

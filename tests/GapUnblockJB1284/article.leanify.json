@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1284.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (E : Type) [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E] (z : JBRootRationalOf E),\n  (have x := z.ag;\n    have x := z.mo;\n    have x := ⋯;\n    have x_1 := ⋯;\n    ↑(z.P.restrictScalarsRat.root z.i)) =\n    have x := z.ag;\n    have x := z.mo;\n    have x := ⋯;\n    have x := ⋯;\n    z.P.root z.i",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1284.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (E : Type) [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E] (z : JBRootRationalOf E),\n  have x := z.ag;\n  have x := z.mo;\n  have x := ⋯;\n  have x_1 := ⋯;\n  ↑(z.P.restrictScalarsRat.coroot z.i) = z.P.coroot z.i",

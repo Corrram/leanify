@@ -97,7 +97,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB987.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (E : Type) [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E] (z : JBLinearChartSampleOf E),\n  have x := ⋯;\n  have x_1 := ⋯;\n  (Bundle.ContinuousLinearMap.vectorPrebundle (RingHom.id ℝ) E z.Z.Fiber E z.Z.Fiber).pretrivializationAt z.b =\n    Bundle.Pretrivialization.continuousLinearMap (RingHom.id ℝ) (trivializationAt E z.Z.Fiber z.b)\n      (trivializationAt E z.Z.Fiber z.b)",
@@ -119,7 +119,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB987.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (E : Type) [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E] (z : JBLinearChartSampleOf E),\n  have x := ⋯;\n  have x_1 := ⋯;\n  trivializationAt (E →L[ℝ] E) (fun x => z.Z.Fiber x →L[ℝ] z.Z.Fiber x) z.b =\n    Bundle.Trivialization.continuousLinearMap (RingHom.id ℝ) (trivializationAt E z.Z.Fiber z.b)\n      (trivializationAt E z.Z.Fiber z.b)",
@@ -141,7 +141,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB987.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (E : Type) [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E] (z : JBLinearChartSampleOf E),\n  have x := ⋯;\n  have x_1 := ⋯;\n  (Bundle.Trivialization.continuousLinearMap (RingHom.id ℝ) (trivializationAt E z.Z.Fiber z.b)\n        (trivializationAt E z.Z.Fiber z.b)).baseSet =\n    (trivializationAt E z.Z.Fiber z.b).baseSet ∩ (trivializationAt E z.Z.Fiber z.b).baseSet",

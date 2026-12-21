@@ -97,7 +97,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB982.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (E : Type) [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E] (z : JBPrebundleAtlasOf E),\n  (z.A.coordChange ⋯ ⋯ z.b) z.v = (↑z.d ⟨z.b, z.e.symm z.b z.v⟩).2",
@@ -119,7 +119,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB982.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (E : Type) [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E] (z : JBPrebundleAtlasOf E),\n  ContinuousOn (z.A.coordChange ⋯ ⋯) (z.e.baseSet ∩ z.d.baseSet)",
@@ -141,7 +141,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB982.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (E : Type) [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E] (z : JBPrebundleAtlasOf E),\n  z.A.toFiberPrebundle.pretrivializationAtlas = z.A.pretrivializationAtlas",

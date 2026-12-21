@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapSplitEffectiveDescentIdentities.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFSpEfDeIdVlQInputOf C),\n  (CategoryTheory.effectiveEpiFamilyStructCompOfEffectiveEpiSplitEpi S.f S.g).desc\n      (fun i => CategoryTheory.CategoryStruct.comp (S.g i) (S.f i)) ⋯ =\n    CategoryTheory.CategoryStruct.id S.B",

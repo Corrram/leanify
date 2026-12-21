@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapCartesianInitialComparisons.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBCartesianInitialComparison0),\n  Sigma.casesOn x fun C snd =>\n    Sigma.casesOn snd fun c snd =>\n      Sigma.casesOn snd fun m snd =>\n        Sigma.casesOn snd fun h snd =>\n          Sigma.casesOn snd fun r snd =>\n            Sigma.casesOn snd fun I snd =>\n              Prod.casesOn snd fun t X =>\n                have e := CategoryTheory.mulZero t;\n                CategoryTheory.CategoryStruct.comp e.hom e.inv =\n                  CategoryTheory.CategoryStruct.id (CategoryTheory.MonoidalCategoryStruct.tensorObj I X)",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapCartesianInitialComparisons.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBCartesianInitialComparison1),\n  Sigma.casesOn x fun C snd =>\n    Sigma.casesOn snd fun c snd =>\n      Sigma.casesOn snd fun m snd =>\n        Sigma.casesOn snd fun h snd =>\n          Sigma.casesOn snd fun r snd =>\n            Sigma.casesOn snd fun I snd =>\n              Prod.casesOn snd fun t X =>\n                have e := CategoryTheory.powZero t;\n                CategoryTheory.CategoryStruct.comp e.hom e.inv = CategoryTheory.CategoryStruct.id (I ⟹ X)",

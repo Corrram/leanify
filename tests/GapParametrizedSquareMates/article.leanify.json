@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapParametrizedSquareMates.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFPaSqMtQInputOf C),\n  CategoryTheory.Arrow.Hom.left ((S.h.arrowHomEquiv S.p S.q) S.t) =\n    S.h.homEquiv (CategoryTheory.CategoryStruct.comp S.p.inl (CategoryTheory.Arrow.Hom.left S.t))",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapParametrizedSquareMates.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFPaSqMtQInputOf C),\n  have e := S.h.arrowHomEquiv S.p S.q;\n  e.symm (e S.t) = S.t",

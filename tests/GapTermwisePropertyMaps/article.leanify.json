@@ -58,7 +58,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapTermwisePropertyMaps.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] [inst_1 : CategoryTheory.Preadditive C] (x : TermwisePropertyInput C),\n  ⟨((HomologicalComplex.liftObjectProperty x.P x.K ⋯).X x.i).obj,\n      ⟨((HomologicalComplex.liftObjectProperty x.P x.K ⋯).X x.j).obj,\n        ((HomologicalComplex.liftObjectProperty x.P x.K ⋯).d x.i x.j).hom⟩⟩ =\n    ⟨x.K.X x.i, ⟨x.K.X x.j, x.K.d x.i x.j⟩⟩",

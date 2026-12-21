@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapNonemptyUniversalLifts.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (A : JFNEmUnLfQLimitInputOf C),\n  (CategoryTheory.Over.isLimitLiftCone A.F A.s A.t A.p ⋯ A.h).lift (CategoryTheory.Over.liftCone A.F A.s A.t A.p ⋯) =\n    CategoryTheory.CategoryStruct.id (CategoryTheory.Over.liftCone A.F A.s A.t A.p ⋯).pt",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapNonemptyUniversalLifts.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (A : JFNEmUnLfQColimitInputOf C),\n  (CategoryTheory.Under.isColimitLiftCocone A.F A.s A.t A.p ⋯ A.h).desc\n      (CategoryTheory.Under.liftCocone A.F A.s A.t A.p ⋯) =\n    CategoryTheory.CategoryStruct.id (CategoryTheory.Under.liftCocone A.F A.s A.t A.p ⋯).pt",

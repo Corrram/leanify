@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapWittIsocrystalAutomorphisms.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBWittIsoFrob),\n  Sigma.casesOn x fun V snd =>\n    Sigma.casesOn snd fun a snd =>\n      Sigma.casesOn snd fun i x =>\n        have e := WittVector.Isocrystal.frobenius 2 (ZMod 2);\n        e.toEquiv.symm (e.toEquiv x) = x",

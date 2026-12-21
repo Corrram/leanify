@@ -70,7 +70,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1412.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (z : JBTaylorCenterLimitOf), (PolynomialModule.eval z.x) (taylorWithin z.f z.n Set.univ z.x) = (Complex.exp' z.w).lim",
@@ -92,7 +92,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1412.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (z : JBTaylorCenterLimitOf) (t : ℝ), (PolynomialModule.eval t) (taylorWithin z.f 0 Set.univ z.x) = z.f z.x",

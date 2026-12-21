@@ -123,7 +123,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapGroupCocycleConstructions.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBCocycleTransfer0),\n  Sigma.casesOn x fun G snd =>\n    Sigma.casesOn snd fun g snd =>\n      Sigma.casesOn snd fun A snd =>\n        Sigma.casesOn snd fun a snd =>\n          Sigma.casesOn snd fun d snd =>\n            Sigma.casesOn snd fun f snd => PLift.casesOn snd fun h => ↑(groupCohomology.cocyclesOfIsCocycle₁ h) = f",
@@ -145,7 +145,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapGroupCocycleConstructions.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBCocycleTransfer1),\n  Sigma.casesOn x fun G snd =>\n    Sigma.casesOn snd fun g snd =>\n      Sigma.casesOn snd fun A snd =>\n        Sigma.casesOn snd fun a snd =>\n          Sigma.casesOn snd fun d snd =>\n            Sigma.casesOn snd fun f snd => PLift.casesOn snd fun h => ↑(groupCohomology.cocyclesOfIsCocycle₂ h) = f",
@@ -167,7 +167,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapGroupCocycleConstructions.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBCocycleTransfer2),\n  Sigma.casesOn x fun G snd =>\n    Sigma.casesOn snd fun g snd =>\n      Sigma.casesOn snd fun A snd =>\n        Sigma.casesOn snd fun a snd =>\n          Sigma.casesOn snd fun d snd =>\n            Sigma.casesOn snd fun f snd =>\n              PLift.casesOn snd fun h => ↑(groupCohomology.coboundariesOfIsCoboundary₁ h) = f",
@@ -189,7 +189,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapGroupCocycleConstructions.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBCocycleTransfer3),\n  Sigma.casesOn x fun G snd =>\n    Sigma.casesOn snd fun g snd =>\n      Sigma.casesOn snd fun A snd =>\n        Sigma.casesOn snd fun a snd =>\n          Sigma.casesOn snd fun d snd =>\n            Sigma.casesOn snd fun f snd =>\n              PLift.casesOn snd fun h => ↑(groupCohomology.coboundariesOfIsCoboundary₂ h) = f",

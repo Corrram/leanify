@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1310.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (K : Type) [inst : Field K] (z : JBIndexedBasisOf K),\n  (let x := z.ag;\n    let x_1 := z.mo;\n    have x_2 := z.di;\n    have x_3 := z.fi;\n    ((Basis.piTensorProduct z.b).repr ((PiTensorProduct.tprod K) z.x)) z.p) =\n    have x := z.ag;\n    have x := z.mo;\n    have x := z.di;\n    have x := z.fi;\n    ∏ i, ((z.b i).repr (z.x i)) (z.p i)",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1310.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (K : Type) [inst : Field K] (z : JBIndexedBasisOf K),\n  let x := z.ag;\n  let x_1 := z.mo;\n  have x_2 := z.di;\n  have x_3 := z.fi;\n  (Basis.piTensorProduct z.b) z.p = ⨂ₜ[K] (i : z.I), (z.b i) (z.p i)",

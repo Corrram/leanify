@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapAdjointIntegerPowers.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBPositiveLogBase),\n  Prod.casesOn x fun fst z =>\n    Subtype.casesOn fst fun b h =>\n      have a := Int.zpowLogGi ℝ h;\n      have c := Int.clogZPowGi ℝ h;\n      let p := fun i => ⟨↑b ^ i, ⋯⟩;\n      a.choice (p z) ⋯ = z ∧ c.choice (p z) ⋯ = z",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapAdjointIntegerPowers.Proofs",
    "meaningful": "True",
    "lean": "∀ (x : JBNonnegRationalChoice),\n  let q := x;\n  NNRat.gi.choice ↑q ⋯ = q",
    "justification": "GapAdjointIntegerPowers.Proofs.proof1",

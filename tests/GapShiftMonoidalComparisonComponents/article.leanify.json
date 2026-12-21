@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapShiftMonoidalComparisonComponents.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFShMoCpCoVQInputOf C),\n  ((CategoryTheory.shiftMonoidalFunctor C S.A).obj { as := S.i }).obj S.X = (CategoryTheory.shiftFunctor C S.i).obj S.X",

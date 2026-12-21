@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapPreradicalUniversalForks.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBPreradicalFork00),\n  Sigma.casesOn x fun C snd =>\n    Sigma.casesOn snd fun c snd =>\n      Sigma.casesOn snd fun a P =>\n        P.isLimitKernelFork.lift (CategoryTheory.Limits.KernelFork.ofι P.ι ⋯) =\n          CategoryTheory.CategoryStruct.id (CategoryTheory.Limits.KernelFork.ofι P.ι ⋯).pt",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapPreradicalUniversalForks.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBPreradicalFork01),\n  Sigma.casesOn x fun C snd =>\n    Sigma.casesOn snd fun c snd =>\n      Sigma.casesOn snd fun a P =>\n        P.isColimitCokernelCofork.desc (CategoryTheory.Limits.CokernelCofork.ofπ P.π ⋯) =\n          CategoryTheory.CategoryStruct.id (CategoryTheory.Limits.CokernelCofork.ofπ P.π ⋯).pt",

@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapFiniteSheafData.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (X : Type) [inst : SmallCategory X] (D : FiniteLocalPresentation X),\n  SheafOfModules.isFinitePresentation { J := D.J, R := D.R, a := ⋯, b := ⋯, M := D.M }.R\n    { J := D.J, R := D.R, a := ⋯, b := ⋯, M := D.M }.M",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapFiniteSheafData.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (X : Type) [inst : SmallCategory X] (D : FiniteLocalPresentation X),\n  SheafOfModules.isQuasicoherent { J := D.J, R := D.R, a := ⋯, b := ⋯, M := D.M }.R\n    { J := D.J, R := D.R, a := ⋯, b := ⋯, M := D.M }.M",

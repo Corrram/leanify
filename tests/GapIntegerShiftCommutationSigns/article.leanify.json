@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapIntegerShiftCommutationSigns.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFInShCoSiQInputOf C),\n  CategoryTheory.CommShift₂Setup.int.ε S.i S.j = (-1) ^ (S.i * S.j)",

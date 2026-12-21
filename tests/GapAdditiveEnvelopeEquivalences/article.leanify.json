@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapAdditiveEnvelopeEquivalences.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBMatLiftExt),\n  Sigma.casesOn x fun C snd =>\n    Sigma.casesOn snd fun c a =>\n      have e := CategoryTheory.Mat_.ext CategoryTheory.Mat_.equivalenceSelfOfHasFiniteBiproductsAux;\n      CategoryTheory.CategoryStruct.comp e.hom e.inv =\n        CategoryTheory.CategoryStruct.id (CategoryTheory.Functor.id (CategoryTheory.Mat_ (CategoryTheory.Mat_ C)))",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapAdditiveEnvelopeEquivalences.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBMatIteratedEnvelope),\n  Sigma.casesOn x fun C snd =>\n    Sigma.casesOn snd fun c snd =>\n      Sigma.casesOn snd fun a X =>\n        have e :=\n          (CategoryTheory.Mat_.equivalenceSelfOfHasFiniteBiproducts (CategoryTheory.Mat_ C)).counitIso.app\n            ((CategoryTheory.Mat_.embedding C).obj X);\n        CategoryTheory.CategoryStruct.comp e.hom e.inv =\n          CategoryTheory.CategoryStruct.id\n            (((CategoryTheory.Mat_.equivalenceSelfOfHasFiniteBiproducts (CategoryTheory.Mat_ C)).inverse.comp\n                  (CategoryTheory.Mat_.equivalenceSelfOfHasFiniteBiproducts (CategoryTheory.Mat_ C)).functor).obj\n              ((CategoryTheory.Mat_.embedding C).obj X))",

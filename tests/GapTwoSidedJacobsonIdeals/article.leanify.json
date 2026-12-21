@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapTwoSidedJacobsonIdeals.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBTwoSidedJacobson),\n  Sigma.casesOn x fun R snd =>\n    Sigma.casesOn snd fun r I => TwoSidedIdeal.asIdeal I.jacobson = (TwoSidedIdeal.asIdeal I).jacobson",

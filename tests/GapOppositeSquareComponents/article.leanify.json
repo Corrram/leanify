@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapOppositeSquareComponents.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFOpSqCpQInputOf C),\n  (S.t.op.natTrans.app (Opposite.op S.X)).unop = S.t.natTrans.app S.X",

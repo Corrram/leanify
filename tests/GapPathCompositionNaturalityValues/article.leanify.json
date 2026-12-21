@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapPathCompositionNaturalityValues.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFPaCoNaVlQInputOf C),\n  have i := CategoryTheory.Quiv.pathCompositionNaturality S.F;\n  CategoryTheory.CategoryStruct.comp i.hom i.inv =\n    CategoryTheory.CategoryStruct.id\n      ((CategoryTheory.Cat.freeMap S.F.toPrefunctor).comp (CategoryTheory.pathComposition S.D))",

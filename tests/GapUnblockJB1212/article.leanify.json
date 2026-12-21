@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1212.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (G : Type) [inst : Group G] (z : JBSignedWordOf G), z.P.wordProd (z.l ++ z.r) = z.P.wordProd z.l * z.P.wordProd z.r",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1212.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (G : Type) [inst : Group G] (z : JBSignedWordOf G), z.P.wordProd (FreeGroup.invRev z.l) = (z.P.wordProd z.l)⁻¹",

@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapYonedaLiftShrinkRecoveries.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFYoLiShVlQInputOf C),\n  have i := (CategoryTheory.uliftYonedaIsoShrinkYoneda.app S.X).app S.Y;\n  CategoryTheory.CategoryStruct.comp i.hom i.inv =\n    CategoryTheory.CategoryStruct.id ((CategoryTheory.uliftYoneda.{1, 0, 0}.obj S.X).obj S.Y)",

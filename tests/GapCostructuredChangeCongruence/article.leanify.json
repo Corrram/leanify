@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapCostructuredChangeCongruence.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFCoChCongQInputOf C),\n  ((CategoryTheory.CostructuredArrow.map₂Congr S.u S.v S.e S.t S.f S.g ⋯ ⋯).hom.app S.Y).left = S.e.hom.app S.Y.left",

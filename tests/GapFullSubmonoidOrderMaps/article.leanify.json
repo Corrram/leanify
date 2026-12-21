@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapFullSubmonoidOrderMaps.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (D : TopSubmonoidPoint),\n  ⟨⟨D.fst, Submonoid.topOrderMonoidIso D.snd⟩.fst,\n      Submonoid.topOrderMonoidIso.symm ⟨D.fst, Submonoid.topOrderMonoidIso D.snd⟩.snd⟩ =\n    D",

@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapQuiverIsoFromEquivalenceValues.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (S : JFQuIsEqVlQInputOf),\n  have i := CategoryTheory.Quiv.isoOfEquiv S.e S.h;\n  CategoryTheory.CategoryStruct.comp i.hom i.inv = CategoryTheory.CategoryStruct.id ↧S.V",

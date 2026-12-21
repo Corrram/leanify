@@ -97,7 +97,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapOppositeRingCongruences.Proofs",
    "meaningful": "True",
    "lean": "∀ (x : JBRingConOpposite), Sigma.casesOn x fun R c => c.op.unop = c",
    "justification": "GapOppositeRingCongruences.Proofs.proof0",
@@ -118,7 +118,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapOppositeRingCongruences.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBRingConOppositeOrder),\n  Sigma.casesOn x fun R snd => Prod.casesOn snd fun c d => RingCon.opOrderIso c ≤ RingCon.opOrderIso d ↔ c ≤ d",
@@ -140,7 +140,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapOppositeRingCongruences.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBRingConOrder),\n  Sigma.casesOn x fun R snd =>\n    Sigma.casesOn snd fun c d =>\n      have E := RingCon.correspondence;\n      E.symm (E d) = d",

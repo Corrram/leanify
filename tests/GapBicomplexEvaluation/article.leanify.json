@@ -136,7 +136,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapBicomplexEvaluation.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] [inst_1 : CategoryTheory.Preadditive C] (x : BicomplexEvaluationInput C),\n  (let F := ↑x.1;\n    have K := x.2.1;\n    have L := x.2.2.1;\n    have p := x.2.2.2.1;\n    have q := x.2.2.2.2;\n    have x_1 := ⋯;\n    have x := ⋯;\n    have D := ((F.mapBifunctorHomologicalComplex (ComplexShape.up ℤ) (ComplexShape.up ℤ)).obj K).obj L;\n    (D.X p).X q) =\n    have F := ↑x.1;\n    have K := x.2.1;\n    have L := x.2.2.1;\n    have p := x.2.2.2.1;\n    have q := x.2.2.2.2;\n    (F.obj (K.X p)).obj (L.X q)",
@@ -158,7 +158,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapBicomplexEvaluation.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] [inst_1 : CategoryTheory.Preadditive C] (x : BicomplexEvaluationInput C),\n  (let F := ↑x.1;\n    have K := x.2.1;\n    have L := x.2.2.1;\n    have p := x.2.2.2.1;\n    have q := x.2.2.2.2;\n    have x_1 := ⋯;\n    have x := ⋯;\n    have D := ((F.mapBifunctorHomologicalComplex (ComplexShape.up ℤ) (ComplexShape.up ℤ)).obj K).obj L;\n    ⟨(D.X p).X q, ⟨(D.X (p + 1)).X q, (D.d p (p + 1)).f q⟩⟩) =\n    have F := ↑x.1;\n    have K := x.2.1;\n    have L := x.2.2.1;\n    have p := x.2.2.2.1;\n    have q := x.2.2.2.2;\n    ⟨(F.obj (K.X p)).obj (L.X q), ⟨(F.obj (K.X (p + 1))).obj (L.X q), (F.map (K.d p (p + 1))).app (L.X q)⟩⟩",
@@ -180,7 +180,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapBicomplexEvaluation.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] [inst_1 : CategoryTheory.Preadditive C] (x : BicomplexEvaluationInput C),\n  (let F := ↑x.1;\n    have K := x.2.1;\n    have L := x.2.2.1;\n    have p := x.2.2.2.1;\n    have q := x.2.2.2.2;\n    have x_1 := ⋯;\n    have x := ⋯;\n    have D := ((F.mapBifunctorHomologicalComplex (ComplexShape.up ℤ) (ComplexShape.up ℤ)).obj K).obj L;\n    ⟨(D.X p).X q, ⟨(D.X p).X (q + 1), (D.X p).d q (q + 1)⟩⟩) =\n    have F := ↑x.1;\n    have K := x.2.1;\n    have L := x.2.2.1;\n    have p := x.2.2.2.1;\n    have q := x.2.2.2.2;\n    ⟨(F.obj (K.X p)).obj (L.X q), ⟨(F.obj (K.X p)).obj (L.X (q + 1)), (F.obj (K.X p)).map (L.d q (q + 1))⟩⟩",

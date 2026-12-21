@@ -70,7 +70,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapDyckWordCuts.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBDyckCut), Sigma.casesOn x fun p snd => Sigma.casesOn snd fun i h => p.take i ⋯ + p.drop i ⋯ = p",
@@ -92,7 +92,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapDyckWordCuts.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBDyckInitialStep),\n  have i := ↑x;\n  DyckStep.ofNat i = DyckStep.U ∧ instInhabitedDyckStep.default = DyckStep.U",

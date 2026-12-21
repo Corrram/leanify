@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapMulCoproductWords.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (M : Type) [inst : Monoid M] (x : MulCoproductWord M),\n  (have f := x.snd.snd.1;\n    have g := x.snd.snd.2.1;\n    have z := x.snd.snd.2.2;\n    (Monoid.Coprod.lift f g) (Monoid.Coprod.mk z)) =\n    have f := x.snd.snd.1;\n    have g := x.snd.snd.2.1;\n    have z := x.snd.snd.2.2;\n    (FreeMonoid.lift (Sum.elim ⇑f ⇑g)) z",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapMulCoproductWords.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (M : Type) [inst : Monoid M] (x : MulCoproductWord M),\n  (let f := x.snd.snd.1;\n    let g := x.snd.snd.2.1;\n    have z := x.snd.snd.2.2;\n    (Monoid.Coprod.clift (FreeMonoid.lift (Sum.elim ⇑f ⇑g)) ⋯ ⋯ ⋯ ⋯) ((Monoid.coprodCon ↑x.fst ↑x.snd.fst).mk' z)) =\n    have f := x.snd.snd.1;\n    have g := x.snd.snd.2.1;\n    have z := x.snd.snd.2.2;\n    (FreeMonoid.lift (Sum.elim ⇑f ⇑g)) z",

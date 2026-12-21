@@ -70,7 +70,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1586.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (z : JBLocalGermComparisonOf),\n  z.r\n      ((CategoryTheory.ConcreteCategory.hom ((TopCat.Presheaf.stalkFunctor Type z.x).map z.f))\n        ((CategoryTheory.ConcreteCategory.hom (z.F.germ z.U z.x ⋯)) z.s)) =\n    z.r\n      ((CategoryTheory.ConcreteCategory.hom (z.G.germ z.U z.x ⋯))\n        ((CategoryTheory.ConcreteCategory.hom (z.f.app (Opposite.op z.U))) z.s))",
@@ -92,7 +92,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1586.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (z : JBLocalGermComparisonOf),\n  (CategoryTheory.ConcreteCategory.hom ((TopCat.Presheaf.stalkFunctor Type z.x).map z.f))\n      ((CategoryTheory.ConcreteCategory.hom (z.F.germ z.U z.x ⋯)) z.s) =\n    (CategoryTheory.ConcreteCategory.hom (z.G.germ z.U z.x ⋯))\n      ((CategoryTheory.ConcreteCategory.hom (z.f.app (Opposite.op z.U))) z.s)",

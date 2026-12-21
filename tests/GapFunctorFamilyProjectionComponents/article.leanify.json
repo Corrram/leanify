@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapFunctorFamilyProjectionComponents.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFFnFaPrCpQInputOf C),\n  (CategoryTheory.Functor.pi'CompEval S.F S.i).hom.app S.X = CategoryTheory.CategoryStruct.id ((S.F S.i).obj S.X)",

@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapPseudoelementImages.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] [inst_1 : CategoryTheory.Abelian C] (A : JFPsElImQInputOf C),\n  CategoryTheory.Abelian.Pseudoelement.pseudoApply (CategoryTheory.CategoryStruct.comp A.f A.g) A.x =\n    CategoryTheory.Abelian.Pseudoelement.pseudoApply A.g (CategoryTheory.Abelian.Pseudoelement.pseudoApply A.f A.x)",

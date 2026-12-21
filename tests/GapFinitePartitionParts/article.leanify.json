@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapFinitePartitionParts.Proofs",
    "meaningful": "True",
    "lean": "∀ (x : JBPartitionParts),\n  have p := x;\n  ⋯.finpartition = p",
    "justification": "GapFinitePartitionParts.Proofs.proof0",
@@ -92,7 +92,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapFinitePartitionParts.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBMultisetOccurrence), Sigma.casesOn x fun m snd => Sigma.casesOn snd fun a i => (m.mkToType a i).fst = a",

@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapPresheafPureTensors.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (X : Type) [inst : SmallCategory X] (D : PresheafPureTensorInput X),\n  ⟨D,\n      (CategoryTheory.ConcreteCategory.hom ((PresheafOfModulesOfCommRing.Monoidal.tensorObj D.M D.N).map D.f))\n        (D.m ⊗ₜ[↑(D.R.obj D.U)] D.n)⟩ =\n    ⟨D,\n      (CategoryTheory.ConcreteCategory.hom (D.M.map D.f)) D.m ⊗ₜ[↑(D.R.obj D.V)]\n        (CategoryTheory.ConcreteCategory.hom (D.N.map D.f)) D.n⟩",

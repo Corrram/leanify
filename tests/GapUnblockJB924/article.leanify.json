@@ -122,7 +122,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB924.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (z : JBDeckLoopOf),\n  (have x := z.t;\n    have x := z.u;\n    have x := ⋯;\n    have x := z.g;\n    have x := z.a;\n    z.w ↑(⋯.monodromy z.q z.e)) =\n    have x := z.t;\n    have x := z.u;\n    have x := ⋯;\n    have x := z.g;\n    have x := z.a;\n    z.w ↑(((⋯.monodromyPerm z.x) z.q) z.e)",
@@ -143,7 +143,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB924.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (z : JBDeckLoopOf),\n  have x := z.t;\n  have x := z.u;\n  have x := ⋯;\n  have x := z.g;\n  have x := z.a;\n  Function.Bijective (⋯.monodromy z.q)",
@@ -164,7 +164,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB924.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (z : JBDeckLoopOf),\n  have x := z.t;\n  have x := z.u;\n  have x := ⋯;\n  have x := z.g;\n  have x := z.a;\n  (CategoryTheory.ConcreteCategory.hom (⋯.monodromyFunctor.map z.q)) z.e = ⋯.monodromy z.q z.e",
@@ -185,7 +185,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB924.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (z : JBDeckLoopOf),\n  have x := z.t;\n  have x := z.u;\n  have x := ⋯;\n  have x := z.g;\n  have x := z.a;\n  (⋯.liftPathQuotient z.q z.e).map { toFun := z.p, continuous_toFun := ⋯ } = Path.Homotopic.Quotient.cast z.q ⋯ ⋯",

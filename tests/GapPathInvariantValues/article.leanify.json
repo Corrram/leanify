@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapPathInvariantValues.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBPathInvariant),\n  Sigma.casesOn x fun V snd =>\n    Sigma.casesOn snd fun G snd =>\n      Sigma.casesOn snd fun f snd =>\n        Prod.casesOn snd fun fst x =>\n          PLift.casesOn fst fun h => SimpleGraph.ConnectedComponent.recOn (G.connectedComponentMk x) f ⋯ = f x",

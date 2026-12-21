@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapBimoduleUnitorComparisons.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFBiMoUnVQInputOf C),\n  have e := S.P.leftUnitorBimod ≪≫ S.P.rightUnitorBimod.symm;\n  CategoryTheory.CategoryStruct.comp e.hom e.inv =\n    CategoryTheory.CategoryStruct.id ((Bimod.regular S.A).tensorBimod S.P)",

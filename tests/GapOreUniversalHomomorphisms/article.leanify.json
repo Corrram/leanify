@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapOreUniversalHomomorphisms.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBOreNumeratorSum),\n  Sigma.casesOn x fun R snd =>\n    Sigma.casesOn snd fun r snd =>\n      Sigma.casesOn snd fun U snd =>\n        Prod.casesOn snd fun x y =>\n          have f := OreLocalization.numeratorRingHom;\n          f (x + y) = f x + f y",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapOreUniversalHomomorphisms.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBOreUniversal),\n  Sigma.casesOn x fun R snd =>\n    Sigma.casesOn snd fun r snd =>\n      Sigma.casesOn snd fun U snd =>\n        Sigma.casesOn snd fun S snd =>\n          Sigma.casesOn snd fun s snd =>\n            Sigma.casesOn snd fun f snd =>\n              Sigma.casesOn snd fun g snd =>\n                Prod.casesOn snd fun fst x =>\n                  PLift.casesOn fst fun h =>\n                    (OreLocalization.universalHom f g h) (OreLocalization.numeratorRingHom x) = f x",

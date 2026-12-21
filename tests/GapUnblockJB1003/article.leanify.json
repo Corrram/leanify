@@ -97,7 +97,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1003.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (z : JBExteriorPresentationOf), (exteriorPower.presentation.relations (↑z.R) (Fin z.n) ↑z.V).G = (Fin z.n → ↑z.V)",
@@ -119,7 +119,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1003.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (z : JBExteriorPresentationOf),\n  exteriorPower.presentation.relationsSolutionEquiv (exteriorPower.presentation.relationsSolutionEquiv.symm z.f) = z.f",
@@ -141,7 +141,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1003.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (z : JBExteriorPresentationOf),\n  have s := exteriorPower.presentation.relationsSolutionEquiv.symm z.f;\n  have u := exteriorPower.presentation.relationsSolutionEquiv.symm (exteriorPower.ιMulti (↑z.R) z.n);\n  u.postcomp ((exteriorPower.presentation.isPresentationCore (↑z.R) z.n ↑z.V).desc s) = s",

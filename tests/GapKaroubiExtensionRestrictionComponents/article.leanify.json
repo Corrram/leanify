@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapKaroubiExtensionRestrictionComponents.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFKaReCpQInputOf C),\n  (((CategoryTheory.Idempotents.functorExtension₁CompWhiskeringLeftToKaroubiIso S.D C).hom.app S.F).app S.X).f =\n    (S.F.obj S.X).p",

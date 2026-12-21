@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapFreeGroupoidEdgeValues.Proofs",
    "meaningful": "True",
    "lean": "∀ (S : JFFrGrEdVlQInputOf), Quiver.Path.reverse S.f.toPosPath = S.f.toNegPath",
    "justification": "GapFreeGroupoidEdgeValues.Proofs.proof0",

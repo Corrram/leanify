@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapKaroubiExtensionCompositionValues.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFKaExCoVlQInputOf C),\n  have i := CategoryTheory.Idempotents.functorExtension₁Comp C S.D S.E S.F S.G;\n  CategoryTheory.CategoryStruct.comp i.hom i.inv =\n    CategoryTheory.CategoryStruct.id\n      ((CategoryTheory.Idempotents.functorExtension₁ C S.E).obj\n        (S.F.comp ((CategoryTheory.Idempotents.functorExtension₁ S.D S.E).obj S.G)))",

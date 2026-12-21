@@ -136,7 +136,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapFreeProductHeadOperations.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (M : Type) [inst : Monoid M] (I : Type) (x : NoncancellingMultiplier I M),\n  ⟨x.fst.fst, ⟨x.fst.snd.fst, x.fst.snd.snd.mulHead ↑x.snd ⋯⟩⟩ =\n    ⟨x.fst.fst, ⟨x.fst.snd.fst, Monoid.CoprodI.NeWord.replaceHead (↑x.snd * x.fst.snd.snd.head) ⋯ x.fst.snd.snd⟩⟩",
@@ -158,7 +158,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapFreeProductHeadOperations.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (M : Type) [inst : Monoid M] (I : Type) (w : MonoidTreeData I M),\n  ↑w.snd.snd.toList.length = ↑w.snd.snd.toWord.toList.length",
@@ -180,7 +180,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapFreeProductHeadOperations.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (M : Type) [inst : Group M] (I : Type) (w : MonoidTreeData I M),\n  ⟨⟨w.snd.fst, ⟨w.fst, w.snd.snd.inv⟩⟩.snd.fst,\n              ⟨⟨w.snd.fst, ⟨w.fst, w.snd.snd.inv⟩⟩.fst,\n                ⟨w.snd.fst, ⟨w.fst, w.snd.snd.inv⟩⟩.snd.snd.inv⟩⟩.snd.snd.prod⁻¹ =\n    w.snd.snd.prod⁻¹",

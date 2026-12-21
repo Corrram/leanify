@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapVertexSubgroupMembershipValues.Proofs",
    "meaningful": "True",
    "lean": "∀ (S : JFVeSuMeVaQInputOf), S.f ∈ S.V.vertexSubgroup ⋯ ↔ S.f ∈ S.V.arrows S.X S.X",
    "justification": "GapVertexSubgroupMembershipValues.Proofs.proof0",

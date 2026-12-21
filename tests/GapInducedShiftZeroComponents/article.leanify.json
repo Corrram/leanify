@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapInducedShiftZeroComponents.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFInShZoQInputOf C),\n  (CategoryTheory.HasShift.Induced.zero S.F S.s S.e).hom.app (S.F.obj S.X) =\n    CategoryTheory.CategoryStruct.comp ((S.e 0).hom.app S.X)\n      (S.F.map ((CategoryTheory.shiftFunctorZero S.A S.G).hom.app S.X))",

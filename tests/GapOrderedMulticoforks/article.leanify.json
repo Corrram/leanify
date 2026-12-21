@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapOrderedMulticoforks.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBOrderedMulticofork),\n  Sigma.casesOn x fun C snd =>\n    Sigma.casesOn snd fun c snd =>\n      Sigma.casesOn snd fun T snd =>\n        Sigma.casesOn snd fun t snd =>\n          Sigma.casesOn snd fun I snd =>\n            Prod.casesOn snd fun h snd => Prod.casesOn snd fun s i => (s.ofLinearOrder h).π i = s.π i",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapOrderedMulticoforks.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBOrderedMulticoforkLimit),\n  Sigma.casesOn x fun C snd =>\n    Sigma.casesOn snd fun c snd =>\n      Sigma.casesOn snd fun T snd =>\n        Sigma.casesOn snd fun t snd =>\n          Sigma.casesOn snd fun I snd =>\n            Prod.casesOn snd fun h snd =>\n              Prod.casesOn snd fun fst snd =>\n                Sigma.casesOn fst fun s u =>\n                  Prod.casesOn snd fun v i =>\n                    CategoryTheory.CategoryStruct.comp (s.toLinearOrder.π i) ((s.isColimitToLinearOrder u h).desc v) =\n                      v.π i",

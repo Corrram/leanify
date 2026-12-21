@@ -97,7 +97,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB945.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (X : Type) [inst : TopologicalSpace X] (z : JBPointGermOf X), (↑z.f).sliceLeft = ↑fun x => z.f (x, z.y)",
@@ -119,7 +119,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB945.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (X : Type) [inst : TopologicalSpace X] (z : JBPointGermOf X), (↑z.f).sliceRight = ↑fun y => z.f (z.x, y)",
@@ -141,7 +141,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB945.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (X : Type) [inst : TopologicalSpace X] (z : JBPointGermOf X),\n  have f := fun x => z.f (x, z.y);\n  have P := fun x g => 0 < g.value;\n  (∀ (x : X), RestrictGermPredicate P z.A x ↑f) ↔ ∀ᶠ (x : X) in nhdsSet z.A, P x ↑f",

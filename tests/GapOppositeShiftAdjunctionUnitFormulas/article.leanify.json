@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapOppositeShiftAdjunctionUnitFormulas.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFOpShAdUQInputOf C),\n  (CategoryTheory.OppositeShift.adjunction S.B S.e).unit =\n    CategoryTheory.CategoryStruct.comp (CategoryTheory.NatTrans.OppositeShift.natIsoId S.D S.B).hom\n      (CategoryTheory.CategoryStruct.comp (CategoryTheory.OppositeShift.natTrans S.B S.e.counit)\n        (CategoryTheory.NatTrans.OppositeShift.natIsoComp S.B S.G S.F).hom)",

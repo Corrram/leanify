@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapOppositeFractionRelations.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFOpFrRlQInputOf C),\n  CategoryTheory.MorphismProperty.RightFractionRel S.f S.g →\n    CategoryTheory.MorphismProperty.LeftFractionRel S.f.op S.g.op",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapOppositeFractionRelations.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFOpFrRlQInputOf C),\n  CategoryTheory.MorphismProperty.LeftFractionRel S.f.op S.g.op →\n    CategoryTheory.MorphismProperty.RightFractionRel S.f S.g",

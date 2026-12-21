@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapSubobjectFunctorDescent.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFSuFuDsQInputOf C),\n  CategoryTheory.Subobject.lower S.F = CategoryTheory.Subobject.lower S.G",

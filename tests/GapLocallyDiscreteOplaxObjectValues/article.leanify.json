@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapLocallyDiscreteOplaxObjectValues.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFLoDiOpObVaQInputOf C),\n  S.F.toOplaxFunctor.obj { as := S.X } = { as := S.F.obj S.X }",

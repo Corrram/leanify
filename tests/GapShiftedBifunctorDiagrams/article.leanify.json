@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapShiftedBifunctorDiagrams.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBBifunctorShiftLeft),\n  Sigma.casesOn x fun C snd =>\n    Sigma.casesOn snd fun c snd =>\n      Sigma.casesOn snd fun a snd =>\n        Sigma.casesOn snd fun F snd =>\n          Sigma.casesOn snd fun fst snd =>\n            PLift.casesOn fst fun u =>\n              Sigma.casesOn snd fun fst snd =>\n                PLift.casesOn fst fun v =>\n                  Prod.casesOn snd fun K snd =>\n                    Prod.casesOn snd fun L n =>\n                      have e := K.mapBifunctorHomologicalComplexShift₁Iso L F n;\n                      CategoryTheory.CategoryStruct.comp e.hom e.inv =\n                        CategoryTheory.CategoryStruct.id\n                          (((F.mapBifunctorHomologicalComplex (ComplexShape.up ℤ) (ComplexShape.up ℤ)).obj\n                                ((CategoryTheory.shiftFunctor (HomologicalComplex C (ComplexShape.up ℤ)) n).obj K)).obj\n                            L)",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapShiftedBifunctorDiagrams.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBBifunctorShiftRight),\n  Sigma.casesOn x fun C snd =>\n    Sigma.casesOn snd fun c snd =>\n      Sigma.casesOn snd fun a snd =>\n        Sigma.casesOn snd fun F snd =>\n          Sigma.casesOn snd fun fst snd =>\n            PLift.casesOn fst fun u =>\n              Sigma.casesOn snd fun fst snd =>\n                PLift.casesOn fst fun v =>\n                  Prod.casesOn snd fun K snd =>\n                    Prod.casesOn snd fun L n =>\n                      have e := K.mapBifunctorHomologicalComplexShift₂Iso L F n;\n                      CategoryTheory.CategoryStruct.comp e.hom e.inv =\n                        CategoryTheory.CategoryStruct.id\n                          (((F.mapBifunctorHomologicalComplex (ComplexShape.up ℤ) (ComplexShape.up ℤ)).obj K).obj\n                            ((CategoryTheory.shiftFunctor (HomologicalComplex C (ComplexShape.up ℤ)) n).obj L))",

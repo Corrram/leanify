@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapDividedPowerUniversalRelations.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBDividedUniversalGenerator),\n  Sigma.casesOn x fun R snd =>\n    Sigma.casesOn snd fun r snd =>\n      Sigma.casesOn snd fun M snd =>\n        Sigma.casesOn snd fun m snd =>\n          Sigma.casesOn snd fun a snd =>\n            Prod.casesOn snd fun n x =>\n              (DividedPowerAlgebra.lift' ⋯ ⋯ ⋯ ⋯) (DividedPowerAlgebra.dp R n x) = DividedPowerAlgebra.dp R n x",

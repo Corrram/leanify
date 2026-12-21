@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUniversalPastingOfLeftExtensions.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFUnPaLeExVQInputOf C),\n  (CategoryTheory.Functor.LeftExtension.isUniversalPrecomp₂Equiv S.a S.u S.B) S.v =\n    CategoryTheory.Functor.LeftExtension.isUniversalPrecomp₂ S.a S.u S.v",

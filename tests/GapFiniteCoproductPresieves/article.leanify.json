@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapFiniteCoproductPresieves.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFFnCpPrQInputOf C),\n  (CategoryTheory.Presieve.ofArrows S.Z fun i => CategoryTheory.Limits.Sigma.ι S.Z i).Extensive",

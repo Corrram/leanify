@@ -123,7 +123,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapModularTransferValues.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBTransferModularForm0),\n  Sigma.casesOn x fun N snd =>\n    Sigma.casesOn snd fun fst snd =>\n      PLift.casesOn fst fun h =>\n        Sigma.casesOn snd fun k snd =>\n          Prod.casesOn snd fun f z =>\n            (ModularForm.trace (Matrix.SpecialLinearGroup.mapGL ℝ).range f) z =\n              (SlashInvariantForm.trace (Matrix.SpecialLinearGroup.mapGL ℝ).range f) z",
@@ -145,7 +145,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapModularTransferValues.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBTransferCuspForm1),\n  Sigma.casesOn x fun N snd =>\n    Sigma.casesOn snd fun fst snd =>\n      PLift.casesOn fst fun h =>\n        Sigma.casesOn snd fun k snd =>\n          Prod.casesOn snd fun f z =>\n            (CuspForm.trace (Matrix.SpecialLinearGroup.mapGL ℝ).range f) z =\n              (SlashInvariantForm.trace (Matrix.SpecialLinearGroup.mapGL ℝ).range f) z",
@@ -167,7 +167,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapModularTransferValues.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBTransferModularForm2),\n  Sigma.casesOn x fun N snd =>\n    Sigma.casesOn snd fun fst snd =>\n      PLift.casesOn fst fun h =>\n        Sigma.casesOn snd fun k snd =>\n          Prod.casesOn snd fun f z =>\n            (ModularForm.norm (Matrix.SpecialLinearGroup.mapGL ℝ).range f) z =\n              (SlashInvariantForm.norm (Matrix.SpecialLinearGroup.mapGL ℝ).range f) z",
@@ -189,7 +189,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapModularTransferValues.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBZeroModularNorm),\n  Sigma.casesOn x fun N snd =>\n    Sigma.casesOn snd fun fst snd =>\n      PLift.casesOn fst fun h =>\n        Sigma.casesOn snd fun k f => ModularForm.norm (Matrix.SpecialLinearGroup.mapGL ℝ).range f = 0 ↔ ⇑f = 0",

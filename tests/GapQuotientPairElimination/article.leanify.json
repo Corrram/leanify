@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapQuotientPairElimination.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBHeterogeneousQuotient),\n  Prod.casesOn x fun a b =>\n    (Quot.mk Eq a).hrecOn₂ (Quot.mk Eq b) Nat.add @JBHeterogeneousQuotientProperty._proof_1\n        @JBHeterogeneousQuotientProperty._proof_2 =\n      a + b",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapQuotientPairElimination.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBSubsingletonQuotient),\n  Sigma.casesOn x fun r snd =>\n    Prod.casesOn snd fun x snd => Prod.casesOn snd fun y f => x.recOnSubsingleton₂ y f = PUnit.unit",

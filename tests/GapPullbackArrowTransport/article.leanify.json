@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapPullbackArrowTransport.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBPullbackArrowTransport0),\n  Sigma.casesOn x fun C snd =>\n    Sigma.casesOn snd fun c snd =>\n      Sigma.casesOn snd fun F snd =>\n        Sigma.casesOn snd fun a snd =>\n          Sigma.casesOn snd fun b snd =>\n            Sigma.casesOn snd fun d snd =>\n              Prod.casesOn snd fun e snd =>\n                Prod.casesOn snd fun x y =>\n                  have e := x.π_iso_of_iso_left y e;\n                  CategoryTheory.CategoryStruct.comp e.hom e.inv =\n                    CategoryTheory.CategoryStruct.id (CategoryTheory.Arrow.mk x.π)",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapPullbackArrowTransport.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBPullbackArrowTransport1),\n  Sigma.casesOn x fun C snd =>\n    Sigma.casesOn snd fun c snd =>\n      Sigma.casesOn snd fun F snd =>\n        Sigma.casesOn snd fun a snd =>\n          Sigma.casesOn snd fun b snd =>\n            Sigma.casesOn snd fun d snd =>\n              Prod.casesOn snd fun e snd =>\n                Prod.casesOn snd fun x y =>\n                  have e := x.π_iso_of_iso_right y e;\n                  CategoryTheory.CategoryStruct.comp e.hom e.inv =\n                    CategoryTheory.CategoryStruct.id (CategoryTheory.Arrow.mk x.π)",

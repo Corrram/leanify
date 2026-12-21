@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapObjectCoverSectionValues.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFObCvSeVaQInputOf C), ↑(⋯.section_ ⋯ ⋯) (Opposite.op (S.Y S.i)) = S.x S.i",

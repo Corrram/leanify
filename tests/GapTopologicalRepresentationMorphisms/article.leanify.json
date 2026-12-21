@@ -96,7 +96,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapTopologicalRepresentationMorphisms.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBTopRepOf),\n  Sigma.casesOn x fun G snd =>\n    Sigma.casesOn snd fun g snd =>\n      Sigma.casesOn snd fun V snd =>\n        Sigma.casesOn snd fun v snd =>\n          Sigma.casesOn snd fun m snd =>\n            Sigma.casesOn snd fun ρ snd => Prod.casesOn snd fun z x => ((TopRep.of ρ).ρ z) x = (ρ z) x",
@@ -118,7 +118,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapTopologicalRepresentationMorphisms.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBTopRepHom),\n  Sigma.casesOn x fun G snd =>\n    Sigma.casesOn snd fun g snd =>\n      Sigma.casesOn snd fun A snd =>\n        Prod.casesOn snd fun f snd =>\n          Prod.casesOn snd fun z x => (TopRep.Hom.hom f) ((A.ρ z) x) = (A.ρ z) ((TopRep.Hom.hom f) x)",
@@ -140,7 +140,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapTopologicalRepresentationMorphisms.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBTopRepForget),\n  Sigma.casesOn x fun G snd =>\n    Sigma.casesOn snd fun g snd =>\n      Sigma.casesOn snd fun A snd =>\n        Prod.casesOn snd fun f x =>\n          (CategoryTheory.ConcreteCategory.hom (TopRep.Hom.toTopModuleCatHom f)) x = (TopRep.Hom.hom f) x",

@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1485.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (E : Type) [inst : TopologicalSpace E] (z : JBSingletonWeightDataOf E),\n  have x := z.dec;\n  have x_1 := ⋯;\n  Function.locallyFinsupp.map id (fun x => 1) ⋯ (Function.locallyFinsuppWithin.single z.x z.c) =\n    Function.locallyFinsuppWithin.single z.x z.c",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1485.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (E : Type) [inst : TopologicalSpace E] (z : JBSingletonWeightDataOf E),\n  have x := z.dec;\n  have x_1 := ⋯;\n  (Function.locallyFinsupp.map id (fun x => 1) ⋯ (Function.locallyFinsuppWithin.single z.x z.c)) z.x = z.c",

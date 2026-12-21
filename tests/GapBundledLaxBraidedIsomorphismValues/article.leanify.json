@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapBundledLaxBraidedIsomorphismValues.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFBuLxBrIsoVQInputOf C),\n  (CategoryTheory.LaxBraidedFunctor.isoMk S.i).hom.hom.hom = S.i.hom",

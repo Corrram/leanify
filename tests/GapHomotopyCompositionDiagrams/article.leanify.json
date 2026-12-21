@@ -97,7 +97,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapHomotopyCompositionDiagrams.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] [inst_1 : CategoryTheory.Preadditive C] (x : HomotopyCompositionInput C),\n  ⟨x.M.X x.i, ⟨x.N.X x.j, (x.l.compLeftId x.g).hom x.i x.j⟩⟩ = ⟨x.M.X x.i, ⟨x.N.X x.j, (x.l.compLeft x.g).hom x.i x.j⟩⟩",
@@ -119,7 +119,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapHomotopyCompositionDiagrams.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] [inst_1 : CategoryTheory.Preadditive C] (x : HomotopyCompositionInput C),\n  ⟨x.M.X x.i, ⟨x.N.X x.j, (x.h.compRightId x.g).hom x.i x.j⟩⟩ =\n    ⟨x.M.X x.i, ⟨x.N.X x.j, (x.h.compRight x.g).hom x.i x.j⟩⟩",

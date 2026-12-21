@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1679.Proofs",
    "meaningful": "True",
    "lean": "∀ (z : JBTransportAttachedCellsOf), (z.c.ofArrowIso z.b).π z.j = z.c.π z.j",
    "justification": "GapUnblockJB1679.Proofs.proof0",
@@ -92,7 +92,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1679.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (z : JBTransportAttachedCellsOf),\n  (z.c.ofArrowIso z.b).g₂ = CategoryTheory.CategoryStruct.comp z.c.g₂ (CategoryTheory.Arrow.rightFunc.map z.b.hom)",

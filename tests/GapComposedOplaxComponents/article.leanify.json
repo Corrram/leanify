@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapComposedOplaxComponents.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallBicategory C] (S : JFCoOpCpQInputOf C),\n  (S.a.vcomp S.b).app S.X = CategoryTheory.CategoryStruct.comp (S.a.app S.X) (S.b.app S.X)",

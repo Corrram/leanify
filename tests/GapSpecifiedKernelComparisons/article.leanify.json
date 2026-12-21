@@ -97,7 +97,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapSpecifiedKernelComparisons.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] [inst_1 : CategoryTheory.Abelian C] (x : FourTermComparisonInput C),\n  (have h := ⋯;\n    let p := x.snd.fst;\n    let q := x.snd.snd.fst;\n    ⟨p.pt, ⟨q.pt, h.cokerToKer' 0 FourTermComparisonComplex._proof_10 p q x.snd.snd.snd.1 x.snd.snd.snd.2⟩⟩) =\n    have h := ⋯;\n    let p := x.snd.fst;\n    let q := x.snd.snd.fst;\n    ⟨p.pt, ⟨q.pt, ⋯.cokerToKer' 0 FourTermComparisonComplex._proof_10 p q x.snd.snd.snd.1 x.snd.snd.snd.2⟩⟩",
@@ -119,7 +119,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapSpecifiedKernelComparisons.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] [inst_1 : CategoryTheory.Abelian C] (x : FourTermComparisonInput C),\n  (have h := ⋯;\n    let p := x.snd.fst;\n    let q := x.snd.snd.fst;\n    ⟨p.pt, ⟨q.pt, (h.cokerIsoKer' 0 FourTermComparisonComplex._proof_10 p q x.snd.snd.snd.1 x.snd.snd.snd.2).hom⟩⟩) =\n    have h := ⋯;\n    let p := x.snd.fst;\n    let q := x.snd.snd.fst;\n    ⟨p.pt, ⟨q.pt, ⋯.cokerToKer' 0 FourTermComparisonComplex._proof_10 p q x.snd.snd.snd.1 x.snd.snd.snd.2⟩⟩",

@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapFiniteActionStabilizerValues.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (S : JFFiAcStVlQInputOf),\n  have i := CategoryTheory.FintypeCat.isoQuotientStabilizerOfIsConnected S.X S.x;\n  CategoryTheory.CategoryStruct.comp i.hom i.inv = CategoryTheory.CategoryStruct.id S.X",

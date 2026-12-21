@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapRightResolutionDownwardArrows.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFRiReDoAQInputOf C),\n  let z :=\n    (CategoryTheory.LocalizerMorphism.IsRightDerivabilityStructure.Constructor.fromRightResolution S.P S.L S.g).obj S.R;\n  CategoryTheory.CategoryStruct.comp (S.L.map S.R.w)\n      (CategoryTheory.StructuredArrow.Hom.right (CategoryTheory.CostructuredArrow.hom z)) =\n    S.g",

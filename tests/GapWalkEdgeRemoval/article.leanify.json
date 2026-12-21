@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapWalkEdgeRemoval.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBWalkDeleteMany),\n  Sigma.casesOn x fun V snd =>\n    Sigma.casesOn snd fun G snd =>\n      Sigma.casesOn snd fun i snd =>\n        Sigma.casesOn snd fun j snd =>\n          Sigma.casesOn snd fun p snd =>\n            Sigma.casesOn snd fun s h => SimpleGraph.Walk.mapLe ⋯ (SimpleGraph.Walk.toDeleteEdges s p ⋯) = p",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapWalkEdgeRemoval.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBWalkDeleteOne),\n  Sigma.casesOn x fun V snd =>\n    Sigma.casesOn snd fun G snd =>\n      Sigma.casesOn snd fun i snd =>\n        Sigma.casesOn snd fun j snd =>\n          Sigma.casesOn snd fun p snd =>\n            Sigma.casesOn snd fun e h => SimpleGraph.Walk.mapLe ⋯ (SimpleGraph.Walk.toDeleteEdge e p ⋯) = p",

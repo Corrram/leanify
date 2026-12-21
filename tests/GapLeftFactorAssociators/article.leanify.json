@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapLeftFactorAssociators.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] [inst_1 : CategoryTheory.Limits.HasBinaryProducts C] (A : JFLtFacAsQInputOf C),\n  have e := CategoryTheory.Limits.prod.functorLeftComp A.1 A.2.1;\n  CategoryTheory.CategoryStruct.comp (e.hom.app A.2.2) (e.inv.app A.2.2) =\n    CategoryTheory.CategoryStruct.id ((CategoryTheory.Limits.prod.functor.obj (A.1 ⨯ A.2.1)).obj A.2.2)",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapLeftFactorAssociators.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] [inst_1 : CategoryTheory.Limits.HasBinaryCoproducts C] (A : JFLtFacAsQInputOf C),\n  have e := CategoryTheory.Limits.coprod.functorLeftComp A.1 A.2.1;\n  CategoryTheory.CategoryStruct.comp (e.hom.app A.2.2) (e.inv.app A.2.2) =\n    CategoryTheory.CategoryStruct.id ((CategoryTheory.Limits.coprod.functor.obj (A.1 ⨿ A.2.1)).obj A.2.2)",

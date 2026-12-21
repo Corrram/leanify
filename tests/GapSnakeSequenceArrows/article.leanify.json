@@ -58,7 +58,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapSnakeSequenceArrows.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] [inst_1 : CategoryTheory.Abelian C] (x : JESnakeInputOf C),\n  ⟨(CategoryTheory.ShortComplex.SnakeInput.composableArrows x).obj ⟨2, SnakeSequenceMiddleArrow._proof_3⟩,\n      ⟨(CategoryTheory.ShortComplex.SnakeInput.composableArrows x).obj ⟨3, SnakeSequenceMiddleArrow._proof_4⟩,\n        (CategoryTheory.ShortComplex.SnakeInput.composableArrows x).map' 2 3 SnakeSequenceMiddleArrow._proof_5\n          SnakeSequenceMiddleArrow._proof_6⟩⟩ =\n    ⟨(CategoryTheory.ShortComplex.SnakeInput.composableArrowsFunctor.obj x).obj ⟨2, SnakeSequenceMiddleArrow._proof_3⟩,\n      ⟨(CategoryTheory.ShortComplex.SnakeInput.composableArrowsFunctor.obj x).obj\n          ⟨3, SnakeSequenceMiddleArrow._proof_4⟩,\n        (CategoryTheory.ShortComplex.SnakeInput.composableArrowsFunctor.obj x).map' 2 3\n          SnakeSequenceMiddleArrow._proof_5 SnakeSequenceMiddleArrow._proof_6⟩⟩",

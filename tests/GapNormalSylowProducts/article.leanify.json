@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapNormalSylowProducts.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (G : Type) [inst : Group G] [inst_1 : Finite G] (x : NormalSylowElement G),\n  ⟨(Sylow.directProductOfNormal ⋯) ↑⟨(Sylow.directProductOfNormal ⋯).symm ↑x, ⋯⟩, ⋯⟩ = x",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapNormalSylowProducts.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (G : Type) [inst : Group G] [inst_1 : Finite G] (x : NormalSylowElementCoordinates G),\n  ⟨(Sylow.directProductOfNormal ⋯).symm ↑⟨(Sylow.directProductOfNormal ⋯) ↑x, ⋯⟩, ⋯⟩ = x",

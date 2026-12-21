@@ -97,7 +97,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapAffineOpenIdentifications.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBSchemeSpecIdentity),\n  Sigma.casesOn x fun X h =>\n    CategoryTheory.CategoryStruct.comp X.isoSpec.inv X.toSpecΓ =\n      CategoryTheory.CategoryStruct.id (AlgebraicGeometry.Spec (X.presheaf.obj (Opposite.op ⊤)))",
@@ -119,7 +119,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapAffineOpenIdentifications.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBSchemeOpenEvaluation), Sigma.casesOn x fun X U => (AlgebraicGeometry.IsAffineOpen.isoSpec ⋯).hom = (↑U).toSpecΓ",
@@ -141,7 +141,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapAffineOpenIdentifications.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBOpenImmersionAffines),\n  Sigma.casesOn x fun X snd =>\n    Sigma.casesOn snd fun Y snd =>\n      Sigma.casesOn snd fun f snd =>\n        Prod.casesOn snd fun h U =>\n          have e := AlgebraicGeometry.IsOpenImmersion.affineOpensEquiv f;\n          e.symm (e U) = U",

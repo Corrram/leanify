@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapStructuredArrowCostructuredValues.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFStArCoVaVQInputOf C),\n  ((CategoryTheory.StructuredArrow.toCostructuredArrow' S.F S.X).obj S.A).hom = (Opposite.unop S.A).hom.unop",

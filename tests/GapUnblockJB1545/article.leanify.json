@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1545.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (E : Type) [inst : TopologicalSpace E] (z : JBCompactEffectiveCoversOf E),\n  have x := ⋯;\n  have x_1 := ⋯;\n  CategoryTheory.EffectiveEpi (Profinite.profiniteToCompHausEffectivePresentation ↧E).f",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1545.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (E : Type) [inst : TopologicalSpace E] (z : JBCompactEffectiveCoversOf E),\n  have x := ⋯;\n  have x_1 := ⋯;\n  Function.Surjective ⇑(CategoryTheory.ConcreteCategory.hom (Profinite.profiniteToCompHausEffectivePresentation ↧E).f)",

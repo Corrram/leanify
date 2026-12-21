@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapComonadicComparisonEqualizerMaps.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFCmCpEqMaQInputOf C),\n  CategoryTheory.CategoryStruct.comp\n      ((CategoryTheory.Comonad.ComonadicityInternal.comparisonRightAdjointHomEquiv S.a S.A S.X) S.f)\n      (CategoryTheory.Limits.equalizer.ι (S.G.map S.A.a) (S.a.unit.app (S.G.obj S.A.A))) =\n    (S.a.homEquiv S.X S.A.A) S.f.f",

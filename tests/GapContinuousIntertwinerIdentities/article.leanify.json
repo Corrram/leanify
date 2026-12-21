@@ -97,7 +97,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapContinuousIntertwinerIdentities.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBContRepIdentity),\n  Sigma.casesOn x fun G snd =>\n    Sigma.casesOn snd fun g snd =>\n      Sigma.casesOn snd fun V snd =>\n        Sigma.casesOn snd fun v snd =>\n          Sigma.casesOn snd fun m snd => Sigma.casesOn snd fun ρ x => ContIntertwiningMap.id.toIntertwiningMap x = x",
@@ -119,7 +119,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapContinuousIntertwinerIdentities.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBContRepInvariant),\n  Sigma.casesOn x fun G snd =>\n    Sigma.casesOn snd fun g snd =>\n      Sigma.casesOn snd fun V snd =>\n        Sigma.casesOn snd fun v snd =>\n          Sigma.casesOn snd fun m snd =>\n            Sigma.casesOn snd fun ρ snd => Prod.casesOn snd fun f x => ↑(f.mapInvariants x) = f ↑x",
@@ -141,7 +141,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapContinuousIntertwinerIdentities.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBContRepRestricted),\n  Sigma.casesOn x fun G snd =>\n    Sigma.casesOn snd fun g snd =>\n      Sigma.casesOn snd fun V snd =>\n        Sigma.casesOn snd fun v snd =>\n          Sigma.casesOn snd fun m snd =>\n            Sigma.casesOn snd fun ρ snd =>\n              Sigma.casesOn snd fun H snd =>\n                Prod.casesOn snd fun f x => (ContIntertwiningMap.restrict H.subtype f) x = f x",

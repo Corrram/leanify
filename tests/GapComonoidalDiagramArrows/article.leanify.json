@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapComonoidalDiagramArrows.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFComonObjArrQInputOf C),\n  ((CategoryTheory.Monoidal.ComonFunctorCategoryEquivalence.functorObj S.A).map S.f).hom = S.A.map S.f",

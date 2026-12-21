@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapMonoidUnitCategoryValues.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) (S : JFMoUnCaVaQInputOf C), ((Units.toAut C) S.u).hom = (CategoryTheory.SingleObj.toEnd C) ↑S.u",

@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapTerminalFactorisationEndomorphisms.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFTeFaEnVlQInputOf C),\n  CategoryTheory.Factorisation.IsTerminal_terminal.from CategoryTheory.Factorisation.terminal =\n    CategoryTheory.CategoryStruct.id CategoryTheory.Factorisation.terminal",

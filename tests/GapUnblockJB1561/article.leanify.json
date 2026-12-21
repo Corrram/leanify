@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1561.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (E : Type) [inst : TopologicalSpace E] (z : JBContravariantOpensOf E),\n  (CategoryTheory.ConcreteCategory.hom (topCatOpToFrm.map z.f.op)) ⊤ = ⊤",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1561.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (E : Type) [inst : TopologicalSpace E] (z : JBContravariantOpensOf E),\n  (CategoryTheory.ConcreteCategory.hom (topCatOpToFrm.map z.f.op)) (z.U ⊓ z.V) =\n    (CategoryTheory.ConcreteCategory.hom (topCatOpToFrm.map z.f.op)) z.U ⊓\n      (CategoryTheory.ConcreteCategory.hom (topCatOpToFrm.map z.f.op)) z.V",

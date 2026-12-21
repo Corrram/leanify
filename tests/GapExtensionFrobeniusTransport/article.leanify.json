@@ -58,7 +58,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapExtensionFrobeniusTransport.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (F : Type) [inst : Field F] [inst_1 : Finite F] (E : Type) [inst_2 : Field E] [inst_3 : Algebra F E]\n  [inst_4 : Module.Finite F E] (x : MarkedFiniteExtensionAut F E),\n  (have x_1 := ⋯;\n    have x_2 := ⋯;\n    have e := FiniteField.algEquivExtension F (ringChar F) (Module.finrank F E) E ⋯;\n    e.symm ((FiniteField.Extension.frob F (ringChar F) (Module.finrank F E)) (e (x.1 x.2)))) =\n    x.1 (x.2 ^ Nat.card F)",

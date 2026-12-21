@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapLeftLiftWhiskerUnderlyingMaps.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallBicategory C] (S : JFLeLiWhUnMaQInputOf C),\n  CategoryTheory.StructuredArrow.Hom.right (CategoryTheory.Bicategory.LeftLift.whiskerHom S.u S.h) =\n    CategoryTheory.Bicategory.whiskerLeft S.h (CategoryTheory.StructuredArrow.Hom.right S.u)",

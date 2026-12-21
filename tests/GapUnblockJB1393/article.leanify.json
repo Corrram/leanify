@@ -97,7 +97,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1393.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (z : JBNormalNormExtensionOf),\n  (let x := z.nf;\n    have x_1 := ⋯;\n    let x_2 := z.lf;\n    let x_3 := z.alg;\n    have x_4 := ⋯;\n    have x_5 := ⋯;\n    have x_6 := ⋯;\n    (spectralAlgNorm z.K z.L) z.x) =\n    let x := z.nf;\n    have x_1 := ⋯;\n    let x_2 := z.lf;\n    let x_3 := z.alg;\n    have x_4 := ⋯;\n    have x_5 := ⋯;\n    have x_6 := ⋯;\n    (spectralAlgNorm_of_finiteDimensional_normal z.K z.L) z.x",
@@ -119,7 +119,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1393.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (z : JBNormalNormExtensionOf),\n  let x := z.nf;\n  have x_1 := ⋯;\n  let x_2 := z.lf;\n  let x_3 := z.alg;\n  have x_4 := ⋯;\n  have x_5 := ⋯;\n  have x_6 := ⋯;\n  (spectralMulAlgNorm z.K z.L) (z.x * z.y) = (spectralAlgNorm z.K z.L) z.x * (spectralAlgNorm z.K z.L) z.y",
@@ -141,7 +141,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1393.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (z : JBNormalNormExtensionOf),\n  let x := z.nf;\n  have x_1 := ⋯;\n  let x_2 := z.lf;\n  let x_3 := z.alg;\n  have x_4 := ⋯;\n  have x_5 := ⋯;\n  have x_6 := ⋯;\n  ∀ (h : (spectralAlgNorm z.K z.L) z.x ≠ 0), (algNormFromConst h ⋯) z.x = (spectralAlgNorm z.K z.L) z.x",

@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapQuiverIsoEdgeValues.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (S : JFQuIsoEdVaVQInputOf),\n  (CategoryTheory.Quiv.equivOfIso S.i) S.X = S.i.hom.obj S.X ∧\n    (CategoryTheory.Quiv.homEquivOfIso S.i) S.f = S.i.hom.map S.f",

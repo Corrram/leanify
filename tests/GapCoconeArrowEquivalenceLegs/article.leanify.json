@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapCoconeArrowEquivalenceLegs.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFCoconeArEqLegQInputOf C),\n  ((CategoryTheory.Limits.Cocone.equivStructuredArrow S.F).functor.obj S.t).hom.app S.k = S.t.ι.app S.k",

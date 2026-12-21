@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapProjectiveResolutionExtensionSquares.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFProjectiveResExSqQInputOf C),\n  CategoryTheory.CategoryStruct.comp S.φ.hom' S.T.π' =\n    CategoryTheory.CategoryStruct.comp S.R.π' ((CochainComplex.singleFunctor C 0).map S.f)",

@@ -44,7 +44,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapInitialFractionPairs.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (D : InitialPairInput), ⟨D, GenContFract.instInhabitedPair.default⟩ = ⟨D, { a := D.c, b := D.c }⟩",

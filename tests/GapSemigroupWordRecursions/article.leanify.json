@@ -70,7 +70,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapSemigroupWordRecursions.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (D : MulRecursiveSemigroupInput),\n  ⟨D, D.v.recOnMul D.f fun x x_1 a b => a * b⟩ = ⟨D, D.v.recOnPure D.f fun x x_1 a b => a * b⟩",
@@ -91,7 +91,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapSemigroupWordRecursions.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (D : AddRecursiveSemigroupInput),\n  ⟨D, D.v.recOnAdd D.f fun x x_1 a b => a + b⟩ = ⟨D, D.v.recOnPure D.f fun x x_1 a b => a + b⟩",

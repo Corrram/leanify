@@ -96,7 +96,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapFormalMonoidalComposition.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (S : JFMnFrCQInputOf),\n  CategoryTheory.FreeMonoidalCategory.HomEquiv ((S.f.comp S.g).comp S.h) (S.f.comp (S.g.comp S.h))",
@@ -117,7 +117,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapFormalMonoidalComposition.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (S : JFMnFrCQInputOf),\n  CategoryTheory.FreeMonoidalCategory.HomEquiv\n    ((CategoryTheory.FreeMonoidalCategory.Hom.id S.X).comp (S.f.comp (S.g.comp S.h))) (S.f.comp (S.g.comp S.h))",
@@ -138,7 +138,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapFormalMonoidalComposition.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (S : JFMnFrCQInputOf),\n  CategoryTheory.FreeMonoidalCategory.HomEquiv\n    ((S.f.comp (S.g.comp S.h)).comp (CategoryTheory.FreeMonoidalCategory.Hom.id S.W)) (S.f.comp (S.g.comp S.h))",

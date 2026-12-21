@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapCharacterParity.Proofs",
    "meaningful": "True",
    "lean": "∀ (x : JBDirichletParity), Sigma.casesOn x fun m c => c.Odd ↔ ¬c.Even",
    "justification": "GapCharacterParity.Proofs.proof0",
@@ -92,7 +92,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapCharacterParity.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBDirichletReflection), Sigma.casesOn x fun m snd => Prod.casesOn snd fun c x => c.Odd → c (-x) = -c x",

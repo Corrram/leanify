@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapLiftedFunctorCategoryValues.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFLiFuCaVlQInputOf C),\n  have e := CategoryTheory.ULiftHomULiftCategory.equivCongrLeft;\n  e.symm (e S.F) = S.F",

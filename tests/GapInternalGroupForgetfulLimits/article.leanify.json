@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapInternalGroupForgetfulLimits.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBGroupLimitMonoid),\n  Sigma.casesOn x fun C snd =>\n    Sigma.casesOn snd fun c snd =>\n      Sigma.casesOn snd fun m snd =>\n        Sigma.casesOn snd fun J snd =>\n          Sigma.casesOn snd fun v snd =>\n            Prod.casesOn snd fun fst F =>\n              PLift.casesOn fst fun h =>\n                (CategoryTheory.Grp.limitAux F).toMon =\n                  CategoryTheory.Limits.limit (F.comp (CategoryTheory.Grp.forget₂Mon C))",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapInternalGroupForgetfulLimits.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBCommGroupMonoidComparison),\n  Sigma.casesOn x fun C snd =>\n    Sigma.casesOn snd fun c snd => Sigma.casesOn snd fun m snd => Sigma.casesOn snd fun h G => G.toMon = G.toGrp.toMon",

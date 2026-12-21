@@ -96,7 +96,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1062.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (z : JBLocalParallelOf),\n  z.w (CategoryTheory.CategoryStruct.comp z.f (AlgebraicGeometry.LocallyRingedSpace.coequalizerCofork z.f z.g).π) =\n    z.w (CategoryTheory.CategoryStruct.comp z.g (AlgebraicGeometry.LocallyRingedSpace.coequalizerCofork z.f z.g).π)",
@@ -118,7 +118,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1062.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (z : JBLocalParallelOf),\n  Nonempty (CategoryTheory.Limits.IsColimit (AlgebraicGeometry.LocallyRingedSpace.coequalizerCofork z.f z.g))",
@@ -140,7 +140,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1062.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (z : JBLocalParallelOf),\n  let d := CategoryTheory.Limits.parallelPair z.f.toPshHom z.g.toPshHom;\n  (AlgebraicGeometry.PresheafedSpace.colimit d).presheaf =\n    CategoryTheory.Limits.limit (AlgebraicGeometry.PresheafedSpace.pushforwardDiagramToColimit d).leftOp",

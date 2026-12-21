@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapFstTwoPForgetfulAdjunctionValues.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (S : JFFTwFoAdVlQInputOf),\n  have i := pointedToTwoPFstForgetCompBipointedToPointedFstAdjunction.homEquiv S.X S.Y;\n  ∀ (x : pointedToTwoPFst.obj S.X ⟶ S.Y), i.symm (i x) = x",

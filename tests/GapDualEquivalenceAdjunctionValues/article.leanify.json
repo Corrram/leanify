@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapDualEquivalenceAdjunctionValues.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFDuEqAdVQInputOf C),\n  S.E.toAdjunction'.unit.app S.X = S.E.counitIso.inv.app S.X",

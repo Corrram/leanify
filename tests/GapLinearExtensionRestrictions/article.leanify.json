@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapLinearExtensionRestrictions.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBLinearFunctorExtComparison),\n  Sigma.casesOn x fun R snd =>\n    Sigma.casesOn snd fun r snd =>\n      Sigma.casesOn snd fun C snd =>\n        Sigma.casesOn snd fun c snd =>\n          Sigma.casesOn snd fun a snd =>\n            Sigma.casesOn snd fun v snd =>\n              Sigma.casesOn snd fun F snd =>\n                Sigma.casesOn snd fun G snd =>\n                  Prod.casesOn snd fun fst snd =>\n                    PLift.casesOn fst fun u =>\n                      Prod.casesOn snd fun fst snd =>\n                        PLift.casesOn fst fun b =>\n                          Prod.casesOn snd fun fst snd =>\n                            PLift.casesOn fst fun h =>\n                              Prod.casesOn snd fun fst e =>\n                                PLift.casesOn fst fun k =>\n                                  have e := CategoryTheory.Free.ext R e;\n                                  CategoryTheory.CategoryStruct.comp e.hom e.inv = CategoryTheory.CategoryStruct.id F",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapLinearExtensionRestrictions.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBFiniteModuleModelEmbedding),\n  Sigma.casesOn x fun R snd =>\n    Sigma.casesOn snd fun r M =>\n      (FGModuleRepr.embed R).map (CategoryTheory.CategoryStruct.id M) =\n        CategoryTheory.CategoryStruct.id ((FGModuleRepr.embed R).obj M)",

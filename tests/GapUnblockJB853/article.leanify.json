@@ -149,7 +149,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB853.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (E : Type) [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E] (z : JBProjectiveTrialOf E),\n  ↑(PiTensorProduct.mapL z.T) = PiTensorProduct.map fun i => ↑(z.T i)",
@@ -171,7 +171,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB853.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (E : Type) [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E] (z : JBProjectiveTrialOf E),\n  (PiTensorProduct.mapLMultilinear ℝ (fun x => E) fun x => E) z.T = PiTensorProduct.mapL z.T",
@@ -193,7 +193,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB853.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (E : Type) [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E] (z : JBProjectiveTrialOf E),\n  PiTensorProduct.mapLMonoidHom z.T = PiTensorProduct.mapL z.T",
@@ -215,7 +215,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB853.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (E : Type) [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E] (z : JBProjectiveTrialOf E),\n  PiTensorProduct.mapLIncl z.S = PiTensorProduct.mapL fun i => (z.S i).subtypeL",
@@ -237,7 +237,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB853.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (E : Type) [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E] (z : JBProjectiveTrialOf E),\n  ‖PiTensorProduct.mapL z.T‖ ≤ ∏ i, ‖z.T i‖",

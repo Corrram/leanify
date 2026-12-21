@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapFiniteModuleModelConversions.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBFGModulePresentationPoint),\n  Sigma.casesOn x fun R snd =>\n    Sigma.casesOn snd fun r snd =>\n      Sigma.casesOn snd fun M snd =>\n        Sigma.casesOn snd fun a snd =>\n          Sigma.casesOn snd fun b snd =>\n            Sigma.casesOn snd fun fst x =>\n              PLift.casesOn (motive := fun x => (FGModuleRepr.ofFinite R M).repr → Prop) fst\n                (fun f x =>\n                  have e := FGModuleRepr.ofFiniteEquiv R M;\n                  e.symm (e x) = x)\n                x",

@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapRestrictedArrowForgetfulComponents.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFReArFgQInputOf C),\n  have g := (CategoryTheory.MorphismProperty.Arrow.forget S.P S.Q S.W).map S.f;\n  CategoryTheory.Arrow.Hom.left g = S.f.left ∧ CategoryTheory.Arrow.Hom.right g = S.f.right",

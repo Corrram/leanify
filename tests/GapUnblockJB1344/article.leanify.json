@@ -70,7 +70,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1344.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (z : JBSignIsometryOf),\n  (have x := z.fi;\n    (QuadraticMap.weightedSumSquares ℝ fun i => ↑(SignType.sign (z.w i)))\n      ((QuadraticForm.isometryEquivSignWeightedSumSquares z.w) z.x)) =\n    have x := z.fi;\n    (QuadraticMap.weightedSumSquares ℝ z.w) z.x",
@@ -92,7 +92,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1344.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (z : JBSignIsometryOf),\n  have x := z.fi;\n  (QuadraticForm.isometryEquivSignWeightedSumSquares z.w).symm\n      ((QuadraticForm.isometryEquivSignWeightedSumSquares z.w) z.x) =\n    z.x",

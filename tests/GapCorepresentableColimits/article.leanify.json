@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapCorepresentableColimits.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBCoyonedaColimitComparison),\n  Sigma.casesOn x fun C snd =>\n    Sigma.casesOn snd fun c X =>\n      have e := CategoryTheory.Coyoneda.colimitCoyonedaIso X;\n      CategoryTheory.CategoryStruct.comp e.hom e.inv =\n        CategoryTheory.CategoryStruct.id (CategoryTheory.Limits.colimit (CategoryTheory.coyoneda.obj X))",

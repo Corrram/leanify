@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapLightProfiniteRepresentations.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBLightProfiniteMap),\n  Sigma.casesOn x fun X snd =>\n    Sigma.casesOn snd fun Y f =>\n      lightProfiniteToLightCondSetFullyFaithful.preimage (lightProfiniteToLightCondSet.map f) = f",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapLightProfiniteRepresentations.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBLightProfiniteComparison),\n  have S := x;\n  CategoryTheory.CategoryStruct.comp (lightProfiniteToLightCondSetIsoTopCatToLightCondSet.app S).hom\n      (lightProfiniteToLightCondSetIsoTopCatToLightCondSet.app S).inv =\n    CategoryTheory.CategoryStruct.id (LightProfinite.toCondensed S)",

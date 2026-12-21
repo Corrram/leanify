@@ -149,7 +149,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB848.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (E : Type) [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E] (z : JBSmoothRingTrialOf E),\n  (ContMDiffMap.evalRingHom (Set.inclusion ⋯ z.x)) z.f = ContMDiffMap.coeFnAlgHom z.f (Set.inclusion ⋯ z.x)",
@@ -171,7 +171,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB848.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (E : Type) [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E] (z : JBSmoothRingTrialOf E),\n  ContMDiffMap.coeFnLinearMap z.f = ContMDiffMap.coeFnAddMonoidHom z.f",
@@ -193,7 +193,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB848.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (E : Type) [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E] (z : JBSmoothRingTrialOf E),\n  ContMDiffMap.coeFnRingHom z.f = ContMDiffMap.coeFnMonoidHom z.f",
@@ -215,7 +215,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB848.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (E : Type) [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E] (z : JBSmoothRingTrialOf E),\n  ((ContMDiffMap.restrictRingHom (modelWithCornersSelf ℝ E) (modelWithCornersSelf ℝ ℝ) ℝ ⋯) z.f) z.x =\n    z.f (Set.inclusion ⋯ z.x)",
@@ -237,7 +237,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB848.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (E : Type) [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E] (z : JBSmoothRingTrialOf E),\n  (ContMDiffMap.restrictAddMonoidHom (modelWithCornersSelf ℝ E) (modelWithCornersSelf ℝ ℝ) ℝ ⋯) z.f =\n    (ContMDiffMap.restrictMonoidHom (modelWithCornersSelf ℝ E) (modelWithCornersSelf ℝ ℝ) ℝ ⋯) z.f",

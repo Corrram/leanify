@@ -44,7 +44,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapEuclideanDescentSets.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (D : EuclideanDescentInput), ⟨D, {y | WellFoundedRelation.rel y D.v}⟩ = ⟨D, {y | EuclideanDomain.r y D.v}⟩",

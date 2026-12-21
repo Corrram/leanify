@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapCatIsoForwardFunctorValues.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFCaIsFoFuVQInputOf C),\n  (CategoryTheory.Cat.equivOfIso S.e).functor.obj S.X = S.e.hom.toFunctor.obj S.X",

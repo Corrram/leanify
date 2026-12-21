@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapOppositeTensorLeftUnmopEvaluationValues.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFOpTeLeUnEvVQInputOf C),\n  S.X.tensorLeftUnmopIso.hom.app S.Y =\n    CategoryTheory.CategoryStruct.id ((CategoryTheory.MonoidalCategory.tensorLeft S.X.unmop).obj S.Y)",

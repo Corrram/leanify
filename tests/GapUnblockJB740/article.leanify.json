@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB740.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (R : Type) [inst : CommRing R] (z : JBAdicModuleOf R),\n  have x := { i := z.I };\n  IsAdic (z.I ^ 2)",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB740.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (R : Type) [inst : CommRing R] (z : JBAdicModuleOf R),\n  (have x := { i := z.I };\n    ↑(topologicalNilradical R)) =\n    have x := { i := z.I };\n    {a | IsTopologicallyNilpotent a}",

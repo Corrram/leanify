@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapYonedaFunctorArrowImages.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFYoFnArImQInputOf C),\n  (CategoryTheory.ConcreteCategory.hom ((CategoryTheory.yonedaMap S.F S.Y).app (Opposite.op S.X))) S.f = S.F.map S.f",

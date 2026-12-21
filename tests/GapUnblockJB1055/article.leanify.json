@@ -97,7 +97,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1055.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (z : JBOpenSectionGlueOf),\n  let x := z.hC;\n  have x_1 := ⋯;\n  CategoryTheory.CategoryStruct.comp (z.D.ιInvApp z.U) (z.D.diagramOverOpenπ z.U z.i) =\n    (z.D.U z.i).presheaf.map (CategoryTheory.eqToHom ⋯)",
@@ -119,7 +119,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1055.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (z : JBOpenSectionGlueOf),\n  have x := z.hC;\n  have x := ⋯;\n  Nonempty (CategoryTheory.Limits.IsLimit (z.D.vPullbackCone z.i z.j))",
@@ -141,7 +141,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1055.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (z : JBOpenSectionGlueOf),\n  have x := z.hC;\n  have x := ⋯;\n  Topology.IsOpenEmbedding ⇑(CategoryTheory.ConcreteCategory.hom (z.D.ι z.i).base)",

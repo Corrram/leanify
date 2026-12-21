@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapQuotientTransformationComponents.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFQuTrCpQInputOf C),\n  (CategoryTheory.Quotient.natTransLift S.R S.t).app ((CategoryTheory.Quotient.functor S.R).obj S.X) = S.t.app S.X",

@@ -97,7 +97,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapMulFreeWordRelabeling.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (X : Type) (x : MulMonoidRelabel X),\n  (FreeMonoid.recOn x.2 1 fun a x_1 r => FreeMonoid.of (x.1 a) * r) = (FreeMonoid.freeMonoidCongr x.1) x.2",
@@ -119,7 +119,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapMulFreeWordRelabeling.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (X : Type) (x : MulMonoidLetterWord X),\n  FreeMonoid.equivWithOneFreeSemigroup.symm (FreeMonoid.equivWithOneFreeSemigroup x) = x",
@@ -141,7 +141,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapMulFreeWordRelabeling.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (X : Type) (x : MulMonoidLetterWord X),\n  (FreeMonoid.casesOn x 1 fun x t => t) = FreeMonoid.ofList (List.drop 1 (FreeMonoid.toList x))",

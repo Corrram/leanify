@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapQuiverPathTransformationValues.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallQuiver C] (S : JFQuPaTrVaQInputOf C),\n  (CategoryTheory.Paths.liftNatTrans S.a ⋯).app S.x = S.a S.x",

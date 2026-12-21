@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapElementStructuredArrowValues.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFElStrArVlQInputOf C),\n  (CategoryTheory.ConcreteCategory.hom\n        ((CategoryTheory.Functor.Elements.structuredArrowEquivalence S.F).functor.obj S.X).hom)\n      PUnit.unit =\n    S.X.val",

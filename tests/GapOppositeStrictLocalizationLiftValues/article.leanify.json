@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapOppositeStrictLocalizationLiftValues.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFOpStLoLiVlQInputOf C), S.L.op.comp (S.a.op.lift S.F ⋯) = S.F",

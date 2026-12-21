@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapPolynomialEquationPresentations.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (R : Type) [inst : CommRing R] (D : PolynomialEquationChoice R),\n  ⟨⟨D, Algebra.Presentation.naive (Function.surjInv ⋯) ⋯⟩.fst,\n      ⟨D, Algebra.Presentation.naive (Function.surjInv ⋯) ⋯⟩.snd.toGenerators⟩ =\n    ⟨D, Algebra.Generators.naive (Function.surjInv ⋯) ⋯⟩",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapPolynomialEquationPresentations.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (R : Type) [inst : CommRing R] (D : PolynomialEquationChoice R),\n  ⟨⟨D, Algebra.PreSubmersivePresentation.naive ⇑D.assign ⋯ (Function.surjInv ⋯) ⋯⟩.fst,\n      ⟨D, Algebra.PreSubmersivePresentation.naive ⇑D.assign ⋯ (Function.surjInv ⋯) ⋯⟩.snd.toPresentation⟩ =\n    ⟨D, Algebra.Presentation.naive (Function.surjInv ⋯) ⋯⟩",

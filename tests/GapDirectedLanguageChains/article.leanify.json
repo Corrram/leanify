@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapDirectedLanguageChains.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBStructureChain),\n  Sigma.casesOn x fun L snd =>\n    Sigma.casesOn snd fun s snd =>\n      Prod.casesOn snd fun e snd =>\n        Prod.casesOn snd fun i x =>\n          have f := FirstOrder.Language.DirectedSystem.natLERec e;\n          FirstOrder.Language.DirectLimit.unify f (fun a => FirstOrder.Language.Structure.Sigma.mk f i (x a)) i ⋯ = x",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapDirectedLanguageChains.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBStructureLimitMap),\n  Sigma.casesOn x fun L snd =>\n    Sigma.casesOn snd fun s snd =>\n      Prod.casesOn snd fun e snd =>\n        Prod.casesOn snd fun i x =>\n          let f := FirstOrder.Language.DirectedSystem.natLERec e;\n          have a := (FirstOrder.Language.DirectLimit.of L ℕ (fun x => ℕ) f i) x;\n          (FirstOrder.Language.DirectLimit.equiv_lift L ℕ (fun x => ℕ) f (fun x => ℕ) f\n                (fun x => FirstOrder.Language.Equiv.refl L ℕ) ⋯)\n              a =\n            a",

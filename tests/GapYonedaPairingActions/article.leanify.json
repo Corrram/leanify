@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapYonedaPairingActions.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFYoPairAcQInputOf C),\n  (CategoryTheory.ConcreteCategory.hom ((CategoryTheory.yonedaPairing C).map (S.f.op, S.t))) S.r =\n    CategoryTheory.CategoryStruct.comp (CategoryTheory.yoneda.map S.f) (CategoryTheory.CategoryStruct.comp S.r S.t)",

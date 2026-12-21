@@ -97,7 +97,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapWidePullbackPresentations.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBWidePullbackIso),\n  Sigma.casesOn x fun C snd =>\n    Sigma.casesOn snd fun c snd =>\n      Sigma.casesOn snd fun I snd =>\n        Sigma.casesOn snd fun X snd =>\n          Sigma.casesOn snd fun Y snd =>\n            Sigma.casesOn snd fun f snd =>\n              Sigma.casesOn snd fun s snd =>\n                Sigma.casesOn snd fun t snd =>\n                  Sigma.casesOn snd fun e snd =>\n                    PLift.casesOn snd fun h =>\n                      have e := CategoryTheory.Limits.WidePullbackCone.ext e ⋯ ⋯;\n                      CategoryTheory.CategoryStruct.comp e.hom e.inv = CategoryTheory.CategoryStruct.id s",
@@ -119,7 +119,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapWidePullbackPresentations.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBWidePullbackIndex),\n  Sigma.casesOn x fun C snd =>\n    Sigma.casesOn snd fun c snd =>\n      Sigma.casesOn snd fun I snd =>\n        Sigma.casesOn snd fun X snd =>\n          Sigma.casesOn snd fun Y snd =>\n            Sigma.casesOn snd fun f snd =>\n              Sigma.casesOn snd fun s snd =>\n                Prod.casesOn snd fun e x =>\n                  have e_1 := s.reindexIsLimitEquiv e;\n                  e_1 (e_1.symm x) = x",
@@ -141,7 +141,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapWidePullbackPresentations.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBWidePullbackMk),\n  Sigma.casesOn x fun C snd =>\n    Sigma.casesOn snd fun c snd =>\n      Sigma.casesOn snd fun I snd =>\n        Sigma.casesOn snd fun X snd =>\n          Sigma.casesOn snd fun Y snd =>\n            Sigma.casesOn snd fun f snd =>\n              Sigma.casesOn snd fun s snd =>\n                Prod.casesOn snd fun h t =>\n                  (CategoryTheory.Limits.WidePullbackCone.IsLimit.mk s h.lift ⋯ ⋯ ⋯).lift t = h.lift t",

@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapQuiverMorphismRebundlingValues.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (S : JFQuMoReVaVQInputOf), CategoryTheory.Prefunctor.ofQuivHom (CategoryTheory.Prefunctor.toQuivHom S.F) = S.F",

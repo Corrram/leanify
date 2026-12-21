@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapDenseSubsiteRestrictions.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFDnStRsQInputOf C),\n  CategoryTheory.Functor.IsDenseSubsite.mapPreimage S.K S.G S.F (S.G.map S.f) = S.F.obj.map S.f.op",

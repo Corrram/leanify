@@ -97,7 +97,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1106.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (A : Type) [inst : CStarAlgebra A] (z : JBGNSActionOf A),\n  (have x := z.h;\n    have x := ⋯;\n    z.f.ofPreGNS ((z.f.leftMulMapPreGNS z.a) (z.f.toPreGNS z.b))) =\n    z.a * z.b",
@@ -119,7 +119,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1106.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (A : Type) [inst : CStarAlgebra A] (z : JBGNSActionOf A),\n  have x := z.h;\n  have x := ⋯;\n  z.f.ofPreGNS (z.f.toPreGNS z.b) = z.b",
@@ -141,7 +141,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1106.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (A : Type) [inst : CStarAlgebra A] (z : JBGNSActionOf A),\n  have x := z.h;\n  have x := ⋯;\n  z.f.leftMulMapPreGNS (z.a * z.b) = z.f.leftMulMapPreGNS z.a ∘SL z.f.leftMulMapPreGNS z.b",

@@ -123,7 +123,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapConeBasisCoordinates.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBCompleteConeBasis),\n  Sigma.casesOn x fun R snd =>\n    Sigma.casesOn snd fun r snd =>\n      Sigma.casesOn snd fun fst x =>\n        PLift.casesOn fst fun a =>\n          have e := (NumberField.mixedEmbedding.fundamentalCone.completeBasis R).repr;\n          e.symm (e x) = x",
@@ -145,7 +145,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapConeBasisCoordinates.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBConeFinRank),\n  Sigma.casesOn x fun R snd =>\n    Sigma.casesOn snd fun r snd =>\n      Sigma.casesOn snd fun fst x =>\n        PLift.casesOn (motive := fun x => Fin (NumberField.Units.rank R) → Prop) fst\n          (fun a x =>\n            have e := NumberField.mixedEmbedding.fundamentalCone.equivFinRank;\n            e.symm (e x) = x)\n          x",
@@ -167,7 +167,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapConeBasisCoordinates.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBCompleteConeFamily),\n  Sigma.casesOn x fun R snd =>\n    Sigma.casesOn snd fun r snd =>\n      Sigma.casesOn snd fun fst w =>\n        PLift.casesOn fst fun a =>\n          (NumberField.mixedEmbedding.fundamentalCone.completeBasis R) w =\n            NumberField.mixedEmbedding.fundamentalCone.completeFamily R w",
@@ -189,7 +189,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapConeBasisCoordinates.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBConeLogSum),\n  Sigma.casesOn x fun R snd =>\n    Sigma.casesOn snd fun r snd =>\n      Sigma.casesOn snd fun fst snd =>\n        PLift.casesOn fst fun a =>\n          Prod.casesOn snd fun x y =>\n            have f := NumberField.mixedEmbedding.fundamentalCone.realSpaceToLogSpace;\n            f (x + y) = f x + f y",

@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapCoconstantSectionValues.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFCoCsSeQInputOf C),\n  Nonempty\n    ((CategoryTheory.Sheaf.Γ S.J S.A).obj\n        ((CategoryTheory.GrothendieckTopology.IsLocalSite.coconstantSheaf S.J S.A).obj S.X) ≅\n      S.X)",

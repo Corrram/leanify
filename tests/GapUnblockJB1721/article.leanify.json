@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1721.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (z : JBFullHomotopyLiftOf),\n  have x := z.cat;\n  (HomotopicalAlgebra.PrepathObject.RightHomotopy.fullSubcategoryEquiv z.k).h = z.k.h.hom",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1721.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (z : JBFullHomotopyLiftOf),\n  have x := z.cat;\n  HomotopicalAlgebra.PrepathObject.RightHomotopy.fullSubcategoryEquiv.symm\n      (HomotopicalAlgebra.PrepathObject.RightHomotopy.fullSubcategoryEquiv z.k) =\n    z.k",

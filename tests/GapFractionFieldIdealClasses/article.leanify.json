@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapFractionFieldIdealClasses.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBClassGroupFractionField),\n  Sigma.casesOn x fun R snd =>\n    Sigma.casesOn snd fun r snd =>\n      Sigma.casesOn snd fun K snd =>\n        Sigma.casesOn snd fun k snd =>\n          Sigma.casesOn snd fun a snd =>\n            Sigma.casesOn snd fun fst snd =>\n              PLift.casesOn (motive := fun x => PLift (IsFractionRing R K) × ClassGroup R → Prop) fst\n                (fun d snd =>\n                  Prod.casesOn snd fun fst x =>\n                    PLift.casesOn fst fun h =>\n                      have e := ClassGroup.equiv K;\n                      e.symm (e x) = x)\n                snd",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapFractionFieldIdealClasses.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBFiniteFractionalSpan),\n  Sigma.casesOn x fun R snd =>\n    Sigma.casesOn snd fun r snd =>\n      Sigma.casesOn snd fun K snd =>\n        Sigma.casesOn snd fun k snd =>\n          Sigma.casesOn snd fun a snd =>\n            Sigma.casesOn snd fun fst snd =>\n              PLift.casesOn fst fun d =>\n                Prod.casesOn snd fun fst snd =>\n                  PLift.casesOn fst fun h =>\n                    Sigma.casesOn snd fun I snd =>\n                      Prod.casesOn snd fun u f => ↑(FractionalIdeal.spanFinset R u f) = Submodule.span R (f '' ↑u)",

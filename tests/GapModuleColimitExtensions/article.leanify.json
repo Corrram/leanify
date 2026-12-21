@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapModuleColimitExtensions.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (X : Type) [inst : SmallCategory X] (f : ModuleColimitLinearMap X),\n  (let d :=\n      (let d := f.fst;\n        ⟨d, (PresheafOfModules.ModuleColimit.homEquiv d.hR d.hM) f.snd⟩).fst;\n    ⟨d,\n      (PresheafOfModules.ModuleColimit.homEquiv d.hR d.hM).symm\n        (let d := f.fst;\n          ⟨d, (PresheafOfModules.ModuleColimit.homEquiv d.hR d.hM) f.snd⟩).snd⟩) =\n    f",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapModuleColimitExtensions.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (X : Type) [inst : SmallCategory X] (f : ModuleColimitConeMap X),\n  (let d :=\n      (let d := f.fst;\n        ⟨d, (PresheafOfModules.ModuleColimit.homEquiv d.hR d.hM).symm f.snd⟩).fst;\n    ⟨d,\n      (PresheafOfModules.ModuleColimit.homEquiv d.hR d.hM)\n        (let d := f.fst;\n          ⟨d, (PresheafOfModules.ModuleColimit.homEquiv d.hR d.hM).symm f.snd⟩).snd⟩) =\n    f",

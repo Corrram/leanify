@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapOrdinalDiagramRestrictions.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFOrdDiResQInputOf C),\n  ((Fin.castSuccFunctor S.n).comp S.F).obj S.i = S.F.obj S.i.castSucc ∧\n    ((Fin.succFunctor S.n).comp S.F).obj S.i = S.F.obj S.i.succ",

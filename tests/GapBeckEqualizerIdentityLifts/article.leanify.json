@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapBeckEqualizerIdentityLifts.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFBeEqIdLQInputOf C),\n  (CategoryTheory.Comonad.beckEqualizer S.X).lift (CategoryTheory.Comonad.beckFork S.X) =\n    CategoryTheory.CategoryStruct.id (CategoryTheory.Comonad.beckFork S.X).pt",

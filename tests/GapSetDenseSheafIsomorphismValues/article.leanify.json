@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapSetDenseSheafIsomorphismValues.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFSeDeShIsoVQInputOf C),\n  (CategoryTheory.Functor.IsCoverDense.Types.sheafIso S.i).hom.hom =\n    (CategoryTheory.Functor.IsCoverDense.Types.presheafIso S.i).hom",

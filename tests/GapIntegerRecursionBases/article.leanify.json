@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapIntegerRecursionBases.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBIntDirected),\n  Prod.casesOn x fun b a =>\n    Int.leInduction a (fun x x_1 x_2 => x_2 + 1) b ⋯ = a ∧ Int.leInductionDown a (fun x x_1 x_2 => x_2 - 1) b ⋯ = a",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapIntegerRecursionBases.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBIntTwoWay),\n  Prod.casesOn x fun b a => (Int.inductionOn' b b a (fun x x_1 x_2 => x_2 + 1) fun x x_1 x_2 => x_2 - 1) = a",

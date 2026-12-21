@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapOplaxModificationIdentityValues.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallBicategory C] (S : JFOpMoIdeVaQInputOf C),\n  (CategoryTheory.Lax.OplaxTrans.Modification.id S.u).app S.X = CategoryTheory.CategoryStruct.id (S.u.app S.X)",

@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapLocalizerArrowComparisons.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (A : JFLcArCpQInputOf C),\n  have e := A.F.functor.asEquivalence.unitIso;\n  CategoryTheory.CategoryStruct.comp (e.hom.app A.f.left) (e.inv.app A.f.left) =\n    CategoryTheory.CategoryStruct.id ((CategoryTheory.Functor.id C).obj A.f.left)",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapLocalizerArrowComparisons.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (A : JFLcArCpQInputOf C),\n  have e := CategoryTheory.Arrow.isoOfNatIso A.F.functor.asEquivalence.unitIso A.f;\n  CategoryTheory.CategoryStruct.comp e.hom e.inv =\n    CategoryTheory.CategoryStruct.id ((CategoryTheory.Functor.id C).mapArrow.obj A.f)",

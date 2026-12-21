@@ -123,7 +123,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapPresentationDifferentials.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (R : Type) [inst : CommRing R] (A : Type) [inst_1 : CommRing A] [inst_2 : Algebra R A] (P : SubmersiveData R A)\n  (x : RelationCoordinateTuple R A),\n  x.fst = P →\n    ⟨⟨x.fst, x.fst.snd.snd.aevalDifferential x.snd⟩.fst,\n        ⟨x.fst, x.fst.snd.snd.aevalDifferential x.snd⟩.fst.snd.snd.aevalDifferentialEquiv.symm\n          ⟨x.fst, x.fst.snd.snd.aevalDifferential x.snd⟩.snd⟩ =\n      x",
@@ -145,7 +145,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapPresentationDifferentials.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (R : Type) [inst : CommRing R] (A : Type) [inst_1 : CommRing A] [inst_2 : Algebra R A] (P : SubmersiveData R A)\n  (p : RelationIndexPair R A),\n  p.fst = P →\n    p.fst.snd.snd.basisDeriv p.snd.1 p.snd.2 =\n      (MvPolynomial.aeval p.fst.snd.snd.val)\n        ((MvPolynomial.pderiv (p.fst.snd.snd.map p.snd.2)) (p.fst.snd.snd.relation p.snd.1))",

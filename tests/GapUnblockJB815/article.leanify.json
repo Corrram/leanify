@@ -226,7 +226,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB815.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (z : JBOpenForkOf),\n  CategoryTheory.CategoryStruct.comp (TopCat.Presheaf.SheafConditionEqualizerProducts.piOpens.isoOfIso z.U z.e).hom\n      (TopCat.Presheaf.SheafConditionEqualizerProducts.piOpens.isoOfIso z.U z.e).inv =\n    CategoryTheory.CategoryStruct.id (TopCat.Presheaf.SheafConditionEqualizerProducts.piOpens z.F.obj z.U)",
@@ -248,7 +248,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB815.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (z : JBOpenForkOf),\n  CategoryTheory.CategoryStruct.comp (TopCat.Presheaf.SheafConditionEqualizerProducts.piInters.isoOfIso z.U z.e).hom\n      (TopCat.Presheaf.SheafConditionEqualizerProducts.piInters.isoOfIso z.U z.e).inv =\n    CategoryTheory.CategoryStruct.id (TopCat.Presheaf.SheafConditionEqualizerProducts.piInters z.F.obj z.U)",
@@ -269,7 +269,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB815.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (z : JBOpenForkOf),\n  CategoryTheory.CategoryStruct.comp (TopCat.Presheaf.SheafConditionEqualizerProducts.diagram.isoOfIso z.U z.e).hom\n      (TopCat.Presheaf.SheafConditionEqualizerProducts.diagram.isoOfIso z.U z.e).inv =\n    CategoryTheory.CategoryStruct.id (TopCat.Presheaf.SheafConditionEqualizerProducts.diagram z.F.obj z.U)",
@@ -290,7 +290,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB815.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (z : JBOpenForkOf),\n  CategoryTheory.CategoryStruct.comp (TopCat.Presheaf.SheafConditionEqualizerProducts.fork.isoOfIso z.U z.e).hom\n      (TopCat.Presheaf.SheafConditionEqualizerProducts.fork.isoOfIso z.U z.e).inv =\n    CategoryTheory.CategoryStruct.id (TopCat.Presheaf.SheafConditionEqualizerProducts.fork z.F.obj z.U)",
@@ -311,7 +311,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB815.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (z : JBOpenForkOf),\n  (TopCat.Presheaf.SheafConditionPairwiseIntersections.coneEquiv z.F.obj z.U).unit.app\n      (z.F.obj.mapCone (CategoryTheory.Pairwise.cocone z.U).op) =\n    (TopCat.Presheaf.SheafConditionPairwiseIntersections.coneEquivUnitIsoApp z.F.obj z.U\n        (z.F.obj.mapCone (CategoryTheory.Pairwise.cocone z.U).op)).hom",
@@ -332,7 +332,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB815.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (z : JBOpenForkOf),\n  (TopCat.Presheaf.SheafConditionPairwiseIntersections.coneEquiv z.F.obj z.U).counit.app\n      (TopCat.Presheaf.SheafConditionEqualizerProducts.fork z.F.obj z.U) =\n    (TopCat.Presheaf.SheafConditionPairwiseIntersections.coneEquivCounitIso z.F.obj z.U).hom.app\n      (TopCat.Presheaf.SheafConditionEqualizerProducts.fork z.F.obj z.U)",
@@ -353,7 +353,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB815.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (z : JBOpenForkOf),\n  (TopCat.Presheaf.SheafConditionPairwiseIntersections.coneEquiv z.F.obj z.U).functor.obj\n      (z.F.obj.mapCone (CategoryTheory.Pairwise.cocone z.U).op) =\n    TopCat.Presheaf.SheafConditionPairwiseIntersections.coneEquivFunctorObj z.F.obj z.U\n      (z.F.obj.mapCone (CategoryTheory.Pairwise.cocone z.U).op)",
@@ -374,7 +374,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB815.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (z : JBOpenForkOf),\n  (TopCat.Presheaf.SheafConditionPairwiseIntersections.coneEquiv z.F.obj z.U).inverse.obj\n      (TopCat.Presheaf.SheafConditionEqualizerProducts.fork z.F.obj z.U) =\n    TopCat.Presheaf.SheafConditionPairwiseIntersections.coneEquivInverseObj z.F.obj z.U\n      (TopCat.Presheaf.SheafConditionEqualizerProducts.fork z.F.obj z.U)",

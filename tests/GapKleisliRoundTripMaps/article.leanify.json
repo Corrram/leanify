@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapKleisliRoundTripMaps.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFKleisliRtMaQInputOf C),\n  (CategoryTheory.Kleisli.Adjunction.fromKleisli S.T).map ((CategoryTheory.Kleisli.Adjunction.toKleisli S.T).map S.f) =\n    S.T.map S.f",

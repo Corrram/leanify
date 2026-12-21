@@ -97,7 +97,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1073.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (E : Type) [inst : MetricSpace E] (z : JBBallSelectionOf E),\n  have x := ⋯;\n  z.p.c (z.p.index z.i) ∉ z.p.iUnionUpTo z.i ∧ z.p.R z.i ≤ z.p.τ * z.p.r (z.p.index z.i)",
@@ -119,7 +119,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1073.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (E : Type) [inst : MetricSpace E] (z : JBBallSelectionOf E),\n  have x := ⋯;\n  0 < z.p.r (z.p.index z.i)",
@@ -141,7 +141,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1073.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (E : Type) [inst : MetricSpace E] (z : JBBallSelectionOf E),\n  have x := ⋯;\n  z.p.color z.i < z.N",

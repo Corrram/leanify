@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapGrpCatFilteredRepresentatives.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBGroupDescGrpCat),\n  Sigma.casesOn x fun J snd =>\n    Sigma.casesOn snd fun j snd =>\n      Sigma.casesOn snd fun F snd =>\n        Prod.casesOn snd fun fst snd =>\n          PLift.casesOn fst fun h =>\n            Prod.casesOn snd fun s k =>\n              CategoryTheory.CategoryStruct.comp ((GrpCat.FilteredColimits.colimitCocone F).ι.app k)\n                  ((GrpCat.FilteredColimits.colimitCoconeIsColimit F).desc s) =\n                s.ι.app k",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapGrpCatFilteredRepresentatives.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBGroupInvGrpCat),\n  Sigma.casesOn x fun J snd =>\n    Sigma.casesOn snd fun j snd =>\n      Sigma.casesOn snd fun F snd =>\n        Prod.casesOn snd fun fst snd =>\n          PLift.casesOn fst fun h =>\n            Sigma.casesOn snd fun u snd =>\n              Sigma.casesOn snd fun v snd =>\n                PLift.casesOn snd fun p =>\n                  GrpCat.FilteredColimits.colimitInvAux F u = GrpCat.FilteredColimits.colimitInvAux F v",

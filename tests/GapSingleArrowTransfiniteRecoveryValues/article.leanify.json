@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapSingleArrowTransfiniteRecoveryValues.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFSinTfReVlQInputOf C),\n  let i := CategoryTheory.MorphismProperty.TransfiniteCompositionOfShape.ofMem S.f ⋯;\n  CategoryTheory.CategoryStruct.comp i.isoBot.inv (i.incl.app ⊥) = S.f",

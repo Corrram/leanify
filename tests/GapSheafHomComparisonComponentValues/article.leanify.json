@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapSheafHomComparisonComponentValues.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFShHoCoCoVQInputOf C),\n  (CategoryTheory.ConcreteCategory.hom ((CategoryTheory.sheafHom'Iso S.F S.G).hom.app (Opposite.op S.X))) S.x = S.x.hom",

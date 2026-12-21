@@ -97,7 +97,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapCartesianSliceComparisons.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (A : JFCartSlCmpQInputOf C),\n  have e := CategoryTheory.toOverIsoToOverUnit;\n  CategoryTheory.CategoryStruct.comp e.hom e.inv =\n    CategoryTheory.CategoryStruct.id (CategoryTheory.toOver (CategoryTheory.MonoidalCategoryStruct.tensorUnit C))",
@@ -119,7 +119,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapCartesianSliceComparisons.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (A : JFCartSlCmpQInputOf C),\n  have e := CategoryTheory.toOverPullbackIsoToOver A.f;\n  CategoryTheory.CategoryStruct.comp e.hom e.inv =\n    CategoryTheory.CategoryStruct.id\n      ((CategoryTheory.toOver A.X).comp (CategoryTheory.ChosenPullbacksAlong.pullback A.f))",
@@ -141,7 +141,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapCartesianSliceComparisons.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (A : JFCartSlCmpQInputOf C),\n  have e := CategoryTheory.toOverIteratedSliceForwardIsoPullback A.f;\n  CategoryTheory.CategoryStruct.comp e.hom e.inv =\n    CategoryTheory.CategoryStruct.id\n      ((CategoryTheory.toOver (CategoryTheory.Over.mk A.f)).comp (CategoryTheory.Over.mk A.f).iteratedSliceForward)",

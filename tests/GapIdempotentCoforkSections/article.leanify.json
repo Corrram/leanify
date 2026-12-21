@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapIdempotentCoforkSections.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFIdCoSkQInputOf C),\n  CategoryTheory.CategoryStruct.comp (CategoryTheory.Limits.splitEpiOfIdempotentOfIsColimitCofork C ⋯ S.p).section_\n      S.A.π =\n    CategoryTheory.CategoryStruct.id S.A.pt",

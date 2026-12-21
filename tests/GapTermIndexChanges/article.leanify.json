@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapTermIndexChanges.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBTermShift),\n  Sigma.casesOn x fun L snd =>\n    Sigma.casesOn snd fun n snd =>\n      Sigma.casesOn snd fun k snd =>\n        Prod.casesOn snd fun s snd =>\n          Prod.casesOn snd fun t snd =>\n            Prod.casesOn snd fun m v =>\n              FirstOrder.Language.Term.realize v (FirstOrder.Language.Term.liftAt k m t) =\n                FirstOrder.Language.Term.realize\n                  (v ∘ Sum.map id fun i => if ↑i < m then Fin.castAdd k i else i.addNat k) t",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapTermIndexChanges.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBTermConstantsComparison),\n  Sigma.casesOn x fun L t =>\n    FirstOrder.Language.Term.constantsVarsEquiv (FirstOrder.Language.Term.constantsVarsEquiv.symm t) = t",

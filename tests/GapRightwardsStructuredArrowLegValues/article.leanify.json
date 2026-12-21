@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapRightwardsStructuredArrowLegValues.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFRiStArLgVQInputOf C),\n  let t := CategoryTheory.TwoSquare.StructuredArrowRightwards.mk S.w S.g S.X S.a S.b ⋯;\n  (CategoryTheory.StructuredArrow.hom t).left = S.a ∧ (CategoryTheory.StructuredArrow.right t).hom = S.b",

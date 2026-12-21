@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapCoyonedaWeightProjections.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFCoYoWtPQInputOf C),\n  (CategoryTheory.Limits.WeightedCone.coyoneda S.F S.X).π S.f = S.F.map S.f",

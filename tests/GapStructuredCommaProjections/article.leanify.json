@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapStructuredCommaProjections.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFStrComProjQInputOf C),\n  let a := (CategoryTheory.StructuredArrow.ofCommaSndEquivalence S.F S.G S.X).functor.obj S.A;\n  a.left.hom = S.A.hom ∧ a.hom = S.A.right.hom",

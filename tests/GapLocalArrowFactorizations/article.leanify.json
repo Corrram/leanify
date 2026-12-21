@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapLocalArrowFactorizations.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFLcArFcQLocalInputOf C),\n  CategoryTheory.CategoryStruct.comp S.f ((⋯.homEquiv S.Z ⋯).symm S.g) = S.g",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapLocalArrowFactorizations.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFLcArFcQColocalInputOf C),\n  CategoryTheory.CategoryStruct.comp ((⋯.homEquiv S.Z ⋯).symm S.g) S.f = S.g",

@@ -122,7 +122,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB868.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (z : JBCompactBijectionOf),\n  z.w ((CompHausLike.homeoOfIso (CompHausLike.isoOfBijective z.f ⋯)) z.x) =\n    z.w ((CategoryTheory.ConcreteCategory.hom z.f) z.x)",
@@ -144,7 +144,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB868.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (z : JBCompactBijectionOf),\n  CompHausLike.isoOfHomeo (CompHausLike.homeoOfIso (CompHausLike.isoOfBijective z.f ⋯)) =\n    CompHausLike.isoOfBijective z.f ⋯",
@@ -166,7 +166,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB868.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (z : JBCompactBijectionOf),\n  (CompHausLike.homeoOfIso (CompHausLike.isoOfBijective z.f ⋯)).symm ((CategoryTheory.ConcreteCategory.hom z.f) z.x) =\n    z.x",
@@ -188,7 +188,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB868.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (z : JBCompactBijectionOf),\n  CategoryTheory.CategoryStruct.comp (z.X.const z.x) z.f = z.X.const ((CategoryTheory.ConcreteCategory.hom z.f) z.x)",

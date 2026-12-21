@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapConeExponentialDerivatives.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBSinglePlaceDerivative),\n  Sigma.casesOn x fun R snd =>\n    Sigma.casesOn snd fun r snd =>\n      Sigma.casesOn snd fun fst snd =>\n        PLift.casesOn fst fun a =>\n          Prod.casesOn snd fun w x =>\n            HasDerivAt (↑(NumberField.mixedEmbedding.fundamentalCone.expMap_single w))\n              (NumberField.mixedEmbedding.fundamentalCone.deriv_expMap_single w x) x",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapConeExponentialDerivatives.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBAllPlacesDerivative),\n  Sigma.casesOn x fun R snd =>\n    Sigma.casesOn snd fun r snd =>\n      Sigma.casesOn snd fun fst x =>\n        PLift.casesOn fst fun a =>\n          HasFDerivAt (↑NumberField.mixedEmbedding.fundamentalCone.expMap)\n            (NumberField.mixedEmbedding.fundamentalCone.fderiv_expMap x) x",

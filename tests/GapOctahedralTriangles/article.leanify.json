@@ -72,7 +72,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapOctahedralTriangles.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] [inst_1 : CategoryTheory.Preadditive C]\n  [inst_2 : CategoryTheory.Limits.HasZeroObject C] [inst_3 : PretriangulatedCat C] (S : JFHShConeOf C),\n  S.o.triangle ∈ CategoryTheory.Pretriangulated.distinguishedTriangles",
@@ -94,7 +94,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapOctahedralTriangles.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] [inst_1 : CategoryTheory.Preadditive C]\n  [inst_2 : CategoryTheory.Limits.HasZeroObject C] [inst_3 : PretriangulatedCat C] (S : JFHShFibreOf C),\n  CategoryTheory.Triangulated.Octahedron'.triangle ⋯ ⋯ ⋯ ⋯ S.o ∈ CategoryTheory.Pretriangulated.distinguishedTriangles",

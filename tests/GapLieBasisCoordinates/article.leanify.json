@@ -110,7 +110,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapLieBasisCoordinates.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (R : Type) [inst : CommRing R] (L : Type) [inst_1 : LieRing L] [inst_2 : LieAlgebra R L] (B : LieBasisData R L)\n  (P : LieBasisPosition R L),\n  P.fst = B →\n    (have b := P.fst.snd.snd;\n      (b.baseSupp P.snd.1) (b.h' P.snd.2)) =\n      have b := P.fst.snd.snd;\n      ↑(b.A P.snd.1 P.snd.2)",
@@ -132,7 +132,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapLieBasisCoordinates.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (R : Type) [inst : CommRing R] (L : Type) [inst_1 : LieRing L] [inst_2 : LieAlgebra R L] (B : LieBasisData R L),\n  ↑⟨B.fst, ⟨B.snd.fst, B.snd.snd.symm⟩⟩.snd.snd.borelUpper = ↑B.snd.snd.borelLower",

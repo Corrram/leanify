@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapSheafMayerVietorisSequenceValues.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFShMaViSeVQInputOf C),\n  have e := S.V.sequenceIso S.F S.n (S.n + 1) ⋯;\n  CategoryTheory.CategoryStruct.comp e.hom e.inv = CategoryTheory.CategoryStruct.id (S.V.sequence S.F S.n (S.n + 1) ⋯)",

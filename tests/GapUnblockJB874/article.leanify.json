@@ -148,7 +148,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB874.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (z : JBDoldSquareOf),\n  (have x := z.ac;\n    have x := z.ad;\n    have x := z.bc;\n    have x := z.bd;\n    z.w ((AlgebraicTopology.DoldKan.Compatibility.equivalence z.u z.v).functor.obj z.x)) =\n    have x := z.ac;\n    have x := z.ad;\n    have x := z.bc;\n    have x := z.bd;\n    z.w (z.b.inverse.obj (z.F.obj z.x))",
@@ -170,7 +170,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB874.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (z : JBDoldSquareOf),\n  have x := z.ac;\n  have x := z.ad;\n  have x := z.bc;\n  have x := z.bd;\n  (AlgebraicTopology.DoldKan.Compatibility.equivalence₀ z.a z.t).functor = z.a.functor.comp z.t.functor",
@@ -191,7 +191,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB874.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (z : JBDoldSquareOf),\n  have x := z.ac;\n  have x := z.ad;\n  have x := z.bc;\n  have x := z.bd;\n  (AlgebraicTopology.DoldKan.Compatibility.equivalence₁ z.u).functor = z.F",
@@ -212,7 +212,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB874.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (z : JBDoldSquareOf),\n  have x := z.ac;\n  have x := z.ad;\n  have x := z.bc;\n  have x := z.bd;\n  (AlgebraicTopology.DoldKan.Compatibility.equivalence₁ z.u).unitIso =\n    AlgebraicTopology.DoldKan.Compatibility.equivalence₁UnitIso z.u",
@@ -234,7 +234,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB874.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (z : JBDoldSquareOf),\n  have x := z.ac;\n  have x := z.ad;\n  have x := z.bc;\n  have x := z.bd;\n  (AlgebraicTopology.DoldKan.Compatibility.equivalence₁ z.u).counitIso =\n    AlgebraicTopology.DoldKan.Compatibility.equivalence₁CounitIso z.u",

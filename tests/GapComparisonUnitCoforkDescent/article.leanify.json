@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapComparisonUnitCoforkDescent.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFCpUnCoDQInputOf C),\n  (CategoryTheory.Monad.MonadicityInternal.unitColimitOfPreservesCoequalizer S.A).desc\n      (CategoryTheory.Monad.MonadicityInternal.unitCofork S.A) =\n    CategoryTheory.CategoryStruct.id (CategoryTheory.Monad.MonadicityInternal.unitCofork S.A).pt",

@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1552.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (E : Type) [inst : TopologicalSpace E] (z : JBContinuousRestrictionOf E),\n  (have r :=\n      (CategoryTheory.ConcreteCategory.hom\n          ((ContinuousMap.yonedaPresheaf (CategoryTheory.Functor.id TopCat) E).map z.f.op))\n        z.g;\n    r z.x) =\n    have r := (CategoryTheory.ConcreteCategory.hom ((ContinuousMap.yonedaPresheaf' E).map z.f.op)) z.g;\n    r z.x",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1552.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (E : Type) [inst : TopologicalSpace E] (z : JBContinuousRestrictionOf E),\n  have r := (CategoryTheory.ConcreteCategory.hom ((ContinuousMap.yonedaPresheaf' E).map z.f.op)) z.g;\n  r z.x = z.g ((CategoryTheory.ConcreteCategory.hom z.f) z.x)",

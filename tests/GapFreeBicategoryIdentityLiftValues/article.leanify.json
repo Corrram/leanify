@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapFreeBicategoryIdentityLiftValues.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallQuiver C] (S : JFFrBiIdLiVQInputOf C),\n  CategoryTheory.FreeBicategory.liftHom₂ S.F (CategoryTheory.FreeBicategory.Hom₂.id S.f) =\n    CategoryTheory.CategoryStruct.id (CategoryTheory.FreeBicategory.liftHom S.F S.f)",

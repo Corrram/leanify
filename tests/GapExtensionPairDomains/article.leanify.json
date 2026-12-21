@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapExtensionPairDomains.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBExtensionPairTest),\n  Sigma.casesOn x fun L snd =>\n    Sigma.casesOn snd fun s snd =>\n      Subtype.casesOn snd fun val h =>\n        Prod.casesOn val fun x y =>\n          ∀ (f : L.FGEquiv ℕ ℕ), (f ∈ h.definedAtLeft x ↔ x ∈ (↑f).dom) ∧ (f ∈ h.definedAtRight y ↔ y ∈ (↑f).cod)",

@@ -123,7 +123,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB947.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (E : Type) [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E] (z : JBStrongOpSampleOf E),\n  ((PointwiseConvergenceCLM.precomp E z.f) z.g) z.x = z.g (z.f z.x)",
@@ -145,7 +145,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB947.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (E : Type) [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E] (z : JBStrongOpSampleOf E),\n  ((PointwiseConvergenceCLM.postcomp E z.g) z.f) z.x = z.g (z.f z.x)",
@@ -167,7 +167,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB947.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (E : Type) [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E] (z : JBStrongOpSampleOf E),\n  ((PointwiseConvergenceCLM.equivWeakDual ℝ E) z.φ) z.x = z.φ z.x",
@@ -189,7 +189,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB947.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (E : Type) [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E] (z : JBStrongOpSampleOf E),\n  ((PointwiseConvergenceCLM.piEquivL ℝ E fun x => E) z.T) z.x z.n = (z.T z.n) z.x",

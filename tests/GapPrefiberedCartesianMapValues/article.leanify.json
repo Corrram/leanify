@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapPrefiberedCartesianMapValues.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFPrFiCaMaVQInputOf C),\n  S.p.IsCartesian S.f (CategoryTheory.Functor.IsPreFibered.pullbackMap ⋯ S.f)",

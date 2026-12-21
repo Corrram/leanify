@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapFubiniComparisons.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFFubCmpQLimitInputOf C),\n  CategoryTheory.IsIso (CategoryTheory.Limits.limitCurrySwapCompLimIsoLimitCurryCompLim S.G).hom",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapFubiniComparisons.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFFubCmpQColimitInputOf C),\n  CategoryTheory.IsIso (CategoryTheory.Limits.colimitCurrySwapCompColimIsoColimitCurryCompColim S.G).hom",

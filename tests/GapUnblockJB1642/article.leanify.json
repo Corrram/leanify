@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1642.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (z : JBSimplicialPatchSquareOf),\n  ↑(SSet.S.map (CategoryTheory.CategoryStruct.comp (SSet.Subcomplex.homOfLE ⋯) (SSet.Subcomplex.homOfLE ⋯)) z.s).dim =\n    ↑(SSet.S.map (CategoryTheory.CategoryStruct.comp (SSet.Subcomplex.homOfLE ⋯) (SSet.Subcomplex.homOfLE ⋯)) z.s).dim",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1642.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (z : JBSimplicialPatchSquareOf),\n  CategoryTheory.CategoryStruct.comp (SSet.Subcomplex.homOfLE ⋯) (SSet.Subcomplex.homOfLE ⋯) =\n    CategoryTheory.CategoryStruct.comp (SSet.Subcomplex.homOfLE ⋯) (SSet.Subcomplex.homOfLE ⋯)",

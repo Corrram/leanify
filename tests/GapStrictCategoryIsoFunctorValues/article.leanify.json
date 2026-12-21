@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapStrictCategoryIsoFunctorValues.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFStCaIsVQInputOf C),\n  (CategoryTheory.Cat.isoOfEquiv S.e ⋯ ⋯ ⋯ ⋯).hom.toFunctor = S.e.functor",

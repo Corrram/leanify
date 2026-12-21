@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapWellOrderedSuccessorRestrictionValues.Proofs",
    "meaningful": "True",
    "lean": "∀ (S : JFWeOrSuReVQInputOf), (S.e.succ ⋯).ofLE ⋯ = S.e",
    "justification": "GapWellOrderedSuccessorRestrictionValues.Proofs.proof0",

@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapFiniteCategoricalDuality.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (K : Type) [inst : Field K] (x : FiniteVectorCovector K),\n  (CategoryTheory.ConcreteCategory.hom (FGModuleCat.FGModuleCatEvaluation K x.fst).hom) (x.snd.1 ⊗ₜ[K] x.snd.2) =\n    x.snd.1.toFun x.snd.2",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapFiniteCategoricalDuality.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (K : Type) [inst : Field K] (x : JFFGModuleCatOf K),\n  ⟨x, (CategoryTheory.ConcreteCategory.hom (FGModuleCat.FGModuleCatCoevaluation K x).hom) 1⟩ =\n    ⟨x, (coevaluation K ↑x) 1⟩",

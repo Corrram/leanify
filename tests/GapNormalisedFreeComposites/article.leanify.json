@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapNormalisedFreeComposites.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallQuiver C] (S : JFNoFrCpQInputOf C),\n  CategoryTheory.FreeBicategory.normalizeAux S.p (S.f.comp S.g) =\n    CategoryTheory.FreeBicategory.normalizeAux (CategoryTheory.FreeBicategory.normalizeAux S.p S.f) S.g",

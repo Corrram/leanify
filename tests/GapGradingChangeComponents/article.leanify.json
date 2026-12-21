@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapGradingChangeComponents.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFGrChCpQInputOf C),\n  (CategoryTheory.GradedObject.comapEq C ⋯).hom.app S.X S.i = CategoryTheory.eqToHom ⋯",

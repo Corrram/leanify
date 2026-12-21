@@ -123,7 +123,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapCharacteristicAutomorphismValues.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (G : Type) [inst : Group G] (D : MulCharacteristicMark G),\n  ↑(((MulAut.characteristic D.S) ((MulAut.congr D.e) D.f)) D.u) = D.e (D.f ((MulEquiv.symm D.e) ↑D.u))",
@@ -145,7 +145,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapCharacteristicAutomorphismValues.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (G : Type) [inst : Group G] (D : MulCharacteristicMark G),\n  (have r := MulAut.characteristic D.S;\n    ↑(((MulAut.congr (r D.e)) (r D.f)) D.u)) =\n    D.e (D.f ((MulEquiv.symm D.e) ↑D.u))",
@@ -167,7 +167,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapCharacteristicAutomorphismValues.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (G : Type) [inst : AddGroup G] (D : AddCharacteristicMark G),\n  ↑(((AddAut.characteristic D.S) ((AddAut.congr D.e) D.f)) D.u) = D.e (D.f ((AddEquiv.symm D.e) ↑D.u))",
@@ -189,7 +189,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapCharacteristicAutomorphismValues.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (G : Type) [inst : AddGroup G] (D : AddCharacteristicMark G),\n  (have r := AddAut.characteristic D.S;\n    ↑(((AddAut.congr (r D.e)) (r D.f)) D.u)) =\n    D.e (D.f ((AddEquiv.symm D.e) ↑D.u))",

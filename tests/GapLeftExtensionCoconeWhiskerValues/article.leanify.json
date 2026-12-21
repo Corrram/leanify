@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapLeftExtensionCoconeWhiskerValues.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFLeKanCoWhVQInputOf C),\n  (CategoryTheory.Functor.LeftExtension.coconeAtWhiskerRightIso S.G S.F S.L S.E S.X).hom.hom =\n    CategoryTheory.CategoryStruct.id\n      (((CategoryTheory.Functor.LeftExtension.postcompose₂ S.L S.F S.G).obj S.E).coconeAt S.X).pt",

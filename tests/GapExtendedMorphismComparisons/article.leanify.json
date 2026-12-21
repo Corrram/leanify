@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapExtendedMorphismComparisons.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBExtendedMapLiftEquivalence),\n  Sigma.casesOn x fun C snd =>\n    Sigma.casesOn snd fun c snd =>\n      Sigma.casesOn snd fun a snd =>\n        Sigma.casesOn snd fun I snd =>\n          Sigma.casesOn snd fun J snd =>\n            Sigma.casesOn snd fun s snd =>\n              Sigma.casesOn snd fun t snd =>\n                Sigma.casesOn snd fun e snd =>\n                  Sigma.casesOn snd fun fst snd =>\n                    PLift.casesOn fst fun q =>\n                      Sigma.casesOn snd fun K snd =>\n                        Sigma.casesOn snd fun L x =>\n                          have e_1 := e.homEquiv K L;\n                          e_1.symm (e_1 x) = x",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapExtendedMorphismComparisons.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBExtendedMapArrowComparison),\n  Sigma.casesOn x fun C snd =>\n    Sigma.casesOn snd fun c snd =>\n      Sigma.casesOn snd fun a snd =>\n        Sigma.casesOn snd fun I snd =>\n          Sigma.casesOn snd fun J snd =>\n            Sigma.casesOn snd fun s snd =>\n              Sigma.casesOn snd fun t snd =>\n                Sigma.casesOn snd fun e snd =>\n                  Sigma.casesOn snd fun fst snd =>\n                    PLift.casesOn (motive := fun x =>\n                      (K : HomologicalComplex C t) ×\n                          (L : HomologicalComplex C s) × (f : K.restriction e ⟶ L) × PLift (e.HasLift f) × I →\n                        Prop)\n                      fst\n                      (fun q snd =>\n                        Sigma.casesOn snd fun K snd =>\n                          Sigma.casesOn snd fun L snd =>\n                            Sigma.casesOn snd fun f snd =>\n                              Prod.casesOn snd fun fst i =>\n                                PLift.casesOn fst fun h =>\n                                  have e_1 := e.liftExtendfArrowIso f h ⋯;\n                                  CategoryTheory.CategoryStruct.comp e_1.hom e_1.inv =\n                                    CategoryTheory.CategoryStruct.id\n                                      (CategoryTheory.Arrow.mk ((e.liftExtend f h).f (e.f i))))\n                      snd",

@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapRestrictedUnderCompositionComparisons.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFResUnderCompositionCpQInputOf C),\n  ((CategoryTheory.MorphismProperty.Under.mapComp S.Q ⋯ ⋯ (CategoryTheory.CategoryStruct.comp S.f S.g) ⋯).hom.app\n        S.A).right =\n    CategoryTheory.CategoryStruct.id S.A.right",

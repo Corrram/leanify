@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapGroupoidPathTransportValues.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (S : JFGrPaTrVlQInputOf),\n  have e := CategoryTheory.Groupoid.vertexGroupIsomOfPath S.p;\n  e.symm (e S.f) = S.f",

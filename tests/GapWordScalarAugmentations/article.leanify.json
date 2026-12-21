@@ -44,7 +44,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapWordScalarAugmentations.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (D : WordScalarInput),\n  ⟨D,\n      FreeAlgebra.algebraMapInv\n        (FreeAlgebra.equivMonoidAlgebraFreeMonoid.symm ((algebraMap D.R (MonoidAlgebra D.R (FreeMonoid D.X))) D.c))⟩ =\n    ⟨D, D.c⟩",

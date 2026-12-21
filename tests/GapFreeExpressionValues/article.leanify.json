@@ -44,7 +44,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapFreeExpressionValues.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (D : FreeExpressionInput),\n  ⟨D, FreeAlgebra.liftFun D.R D.X D.f (D.t.mul D.u)⟩ =\n    ⟨D, FreeAlgebra.liftFun D.R D.X D.f D.t * FreeAlgebra.liftFun D.R D.X D.f D.u⟩",

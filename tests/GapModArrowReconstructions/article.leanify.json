@@ -97,7 +97,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapModArrowReconstructions.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBModIdentityComposition),\n  Sigma.casesOn x fun C snd =>\n    Sigma.casesOn snd fun c snd =>\n      Sigma.casesOn snd fun m snd =>\n        Sigma.casesOn snd fun A snd =>\n          Sigma.casesOn snd fun s snd =>\n            Sigma.casesOn snd fun X snd => Sigma.casesOn snd fun Y f => CategoryTheory.Mod.comp X.id f = f",
@@ -119,7 +119,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapModArrowReconstructions.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBModHomRecon0),\n  Sigma.casesOn x fun C snd =>\n    Sigma.casesOn snd fun c snd =>\n      Sigma.casesOn snd fun m snd =>\n        Sigma.casesOn snd fun A snd =>\n          Sigma.casesOn snd fun s snd =>\n            Sigma.casesOn snd fun X snd => Sigma.casesOn snd fun Y f => CategoryTheory.Mod.Hom.mk' f.hom ⋯ = f",
@@ -141,7 +141,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapModArrowReconstructions.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBModHomRecon1),\n  Sigma.casesOn x fun C snd =>\n    Sigma.casesOn snd fun c snd =>\n      Sigma.casesOn snd fun m snd =>\n        Sigma.casesOn snd fun A snd =>\n          Sigma.casesOn snd fun s snd =>\n            Sigma.casesOn snd fun X snd => Sigma.casesOn snd fun Y f => CategoryTheory.Mod.Hom.mk'' f.hom ⋯ = f",

@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapReversedChainVertices.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFRvChVeQInputOf C),\n  Opposite.unop (((CategoryTheory.ComposableArrows.opEquivalence C S.n).functor.obj (Opposite.op S.X)).obj S.i) =\n    S.X.obj S.i.rev",

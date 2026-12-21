@@ -123,7 +123,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB978.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (z : JBSimplicialIndexFamilyOf C),\n  (have x := ⋯;\n    z.w ((z.S.s.map z.F).N (Opposite.unop z.a.fst).len)) =\n    z.w (z.F.obj (z.S.s.N (Opposite.unop z.a.fst).len))",
@@ -145,7 +145,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB978.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (z : JBSimplicialIndexFamilyOf C),\n  CategoryTheory.SimplicialObject.Splitting.IndexSet.mk z.a.e = z.a",
@@ -167,7 +167,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB978.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (z : JBSimplicialIndexFamilyOf C),\n  z.a.EqId ↔ (Opposite.unop z.a.fst).len = (Opposite.unop z.d).len",
@@ -189,7 +189,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB978.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (z : JBSimplicialIndexFamilyOf C),\n  CategoryTheory.CategoryStruct.comp (z.a.pull z.t).e\n      (CategoryTheory.Limits.image.ι (CategoryTheory.CategoryStruct.comp z.t.unop z.a.e)) =\n    CategoryTheory.CategoryStruct.comp z.t.unop z.a.e",

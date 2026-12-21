@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapModularWeightTransport.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBWeightTransferModularForm),\n  Sigma.casesOn x fun k snd =>\n    Sigma.casesOn snd fun l snd =>\n      Prod.casesOn snd fun fst snd =>\n        PLift.casesOn fst fun h =>\n          Prod.casesOn snd fun f z => (ModularForm.mcast h f JBRepresentativeModular0Property._proof_1) z = f z",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapModularWeightTransport.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBWeightTransferCuspForm),\n  Sigma.casesOn x fun k snd =>\n    Sigma.casesOn snd fun l snd =>\n      Prod.casesOn snd fun fst snd =>\n        PLift.casesOn fst fun h =>\n          Prod.casesOn snd fun f z => (CuspForm.mcast h f JBRepresentativeModular0Property._proof_1) z = f z",

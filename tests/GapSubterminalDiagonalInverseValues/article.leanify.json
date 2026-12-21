@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapSubterminalDiagonalInverseValues.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFSubtDiInVQInputOf C), ⋯.isoDiag.inv = CategoryTheory.Limits.diag S.X",

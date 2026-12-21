@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapTransportedGradingValues.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFTrGrVQInputOf C),\n  (CategoryTheory.GradedObject.comapEquiv C S.e).functor.obj S.X S.j = S.X (S.e.symm S.j)",

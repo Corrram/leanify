@@ -97,7 +97,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1171.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (X : Type) [inst : MeasurableSpace X] (z : JBComplexSplitOf X),\n  MeasureTheory.ComplexMeasure.re (z.c.singularPart z.μ) = (MeasureTheory.ComplexMeasure.re z.c).singularPart z.μ",
@@ -119,7 +119,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1171.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (X : Type) [inst : MeasurableSpace X] (z : JBComplexSplitOf X), MeasureTheory.Integrable (z.c.rnDeriv z.μ) z.μ",
@@ -141,7 +141,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1171.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (X : Type) [inst : MeasurableSpace X] (z : JBComplexSplitOf X),\n  z.c.singularPart z.μ + z.μ.withDensityᵥ (z.c.rnDeriv z.μ) = z.c",

@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapReindexedExternalProducts.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] [inst_1 : CategoryTheory.MonoidalCategory C] (S : JFReExtPQInputOf C),\n  (CategoryTheory.MonoidalCategory.prodCompExternalProduct S.F S.X S.G S.Y).hom.app (S.i, S.j) =\n    CategoryTheory.CategoryStruct.id\n      (CategoryTheory.MonoidalCategoryStruct.tensorObj (S.X.obj (S.F.obj S.i)) (S.Y.obj (S.G.obj S.j)))",

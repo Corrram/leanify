@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapLeftExtensionUnitRemoval.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallBicategory C] (S : JFLfExUmQInputOf C),\n  S.L.ofCompId.unit = CategoryTheory.CategoryStruct.comp (CategoryTheory.Bicategory.rightUnitor S.g).inv S.L.unit",

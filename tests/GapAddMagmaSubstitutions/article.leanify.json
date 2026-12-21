@@ -97,7 +97,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapAddMagmaSubstitutions.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (M : Type) [inst : AddSemigroup M] (x : AddMagmaSubstitution M),\n  FreeAddMagma.toFreeAddSemigroup ((FreeAddMagma.map x.1) x.2) =\n    (FreeAddSemigroup.map x.1) (FreeAddMagma.toFreeAddSemigroup x.2)",
@@ -119,7 +119,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapAddMagmaSubstitutions.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (M : Type) [inst : AddSemigroup M] (x : AddMagmaSubstitution M),\n  FreeAddMagma.toFreeAddSemigroup ((FreeAddMagma.map x.1) x.2) =\n    (FreeAddMagmaAssocQuotientEquiv M)\n      ((AddMagma.FreeAddSemigroup.map (FreeAddMagma.map x.1)) (AddMagma.FreeAddSemigroup.of x.2))",
@@ -141,7 +141,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapAddMagmaSubstitutions.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (M : Type) [inst : AddSemigroup M] (x : AddMagmaSubstitution M),\n  (AddMagma.FreeAddSemigroup.lift (FreeAddMagma.lift x.1)) (AddMagma.FreeAddSemigroup.of x.2) =\n    (FreeAddMagma.lift x.1) x.2",

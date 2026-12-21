@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapDirectedHahnSystems.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (X : Type) [inst : AddCommGroup X] [inst_1 : LinearOrder X] [inst_2 : IsOrderedAddMonoid X]\n  (x : HahnDirectedSystem X),\n  (have d := x.fst;\n    let c := x.snd.2;\n    ↑(↑(HahnEmbedding.Partial.sSup ⋯ ⋯)).domain) =\n    have d := x.fst;\n    let c := x.snd.2;\n    ↑(HahnEmbedding.Partial.sSupFun ⋯).domain",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapDirectedHahnSystems.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (X : Type) [inst : AddCommGroup X] [inst_1 : LinearOrder X] [inst_2 : IsOrderedAddMonoid X] (x : HahnKnownPoint X),\n  (have d := x.fst;\n    {z |\n      ∃ (h : z ∈ (↑x.snd.fst).domain),\n        x.snd.fst.toOrderAddMonoidHom ⟨z, h⟩ = x.snd.fst.toOrderAddMonoidHom x.snd.snd}) =\n    have d := x.fst;\n    {z | ∃ (h : z ∈ (↑x.snd.fst).domain), (↑x.snd.fst).toFun ⟨z, h⟩ = (↑x.snd.fst).toFun x.snd.snd}",

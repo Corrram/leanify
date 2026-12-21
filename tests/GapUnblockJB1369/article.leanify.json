@@ -97,7 +97,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1369.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (E : Type) [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E] (z : JBGeometricFaceInputOf E),\n  have x := z.dec;\n  (Geometry.SimplicialComplex.ofErase z.F ⋯ ⋯ ⋯).faces = z.F \\ {∅}",
@@ -119,7 +119,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1369.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (E : Type) [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E] (z : JBGeometricFaceInputOf E),\n  have x := z.dec;\n  ∅ ∉ (Geometry.SimplicialComplex.ofErase z.F ⋯ ⋯ ⋯).faces",
@@ -141,7 +141,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1369.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (E : Type) [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E] (z : JBGeometricFaceInputOf E),\n  have x := z.dec;\n  ((Geometry.SimplicialComplex.ofErase z.F ⋯ ⋯ ⋯).ofSubcomplex ∅ ⋯ ⋯).faces = ∅",

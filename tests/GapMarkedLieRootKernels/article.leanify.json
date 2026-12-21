@@ -97,7 +97,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapMarkedLieRootKernels.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (K : Type) [inst : Field K] [inst_1 : CharZero K] (L : Type) [inst_2 : LieRing L] [inst_3 : LieAlgebra K L]\n  (x : MarkedLieBasis K L),\n  (let H := x.fst;\n    have b := x.snd.2.snd.snd.1;\n    have i := x.snd.2.snd.snd.2;\n    {z | ∃ (hz : z ∈ H), (LieModule.Weight.toLinear K (↥x.fst) L ↑(b.baseSupp' i)) ⟨z, hz⟩ = 0}) =\n    let H := x.fst;\n    have b := x.snd.2.snd.snd.1;\n    have i := x.snd.2.snd.snd.2;\n    {z | ∃ (hz : z ∈ H), (b.baseSupp i) ⟨z, hz⟩ = 0}",
@@ -119,7 +119,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapMarkedLieRootKernels.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (K : Type) [inst : Field K] [inst_1 : CharZero K] (L : Type) [inst_2 : LieRing L] [inst_3 : LieAlgebra K L]\n  (x : MarkedLieBasis K L),\n  (let H := x.fst;\n    have b := x.snd.2.snd.snd.1;\n    have i := x.snd.2.snd.snd.2;\n    {z | ∃ (hz : z ∈ H), (LieModule.Weight.toLinear K (↥x.fst) L ↑↑(b.baseSupportEquiv i)) ⟨z, hz⟩ = 0}) =\n    let H := x.fst;\n    have b := x.snd.2.snd.snd.1;\n    have i := x.snd.2.snd.snd.2;\n    {z | ∃ (hz : z ∈ H), (b.baseSupp i) ⟨z, hz⟩ = 0}",

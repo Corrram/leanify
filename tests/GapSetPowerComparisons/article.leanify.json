@@ -97,7 +97,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapSetPowerComparisons.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] [inst_1 : CategoryTheory.MonoidalCategory C] (A : JFStPwCpQInputOf C),\n  have e := CategoryTheory.MonoidalFunctor.mapPi A.F A.n A.X;\n  CategoryTheory.CategoryStruct.comp e.hom e.inv = CategoryTheory.CategoryStruct.id (A.F.obj (Fin (A.n + 1) → A.X))",
@@ -119,7 +119,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapSetPowerComparisons.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (A : JFStPwCpQDiagramOf C),\n  have e := CategoryTheory.Limits.Types.limNatIsoSectionsFunctor;\n  CategoryTheory.CategoryStruct.comp (e.hom.app A.F) (e.inv.app A.F) =\n    CategoryTheory.CategoryStruct.id (CategoryTheory.Limits.lim.obj A.F)",
@@ -141,7 +141,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapSetPowerComparisons.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (A : JFStPwCpQDiagramOf C),\n  (CategoryTheory.Limits.Types.isColimitPUnitCocone C).desc (CategoryTheory.Limits.Types.pUnitCocone C) =\n    CategoryTheory.CategoryStruct.id (CategoryTheory.Limits.Types.pUnitCocone C).pt",

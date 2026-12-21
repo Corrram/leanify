@@ -58,7 +58,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapPullingBackModuleCharacters.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (R : Type) [inst : CommRing R] (M : Type) [inst_1 : AddCommGroup M] [inst_2 : Module R M]\n  (x : ModuleCharacterInput R M),\n  (CharacterModule.dual x.snd.1) x.snd.2 = AddMonoidHom.comp x.snd.2 x.snd.1.toAddMonoidHom",

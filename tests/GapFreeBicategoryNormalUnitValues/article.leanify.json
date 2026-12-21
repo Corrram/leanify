@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapFreeBicategoryNormalUnitValues.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallQuiver C] (S : JFFrBiNoUnVQInputOf C),\n  (CategoryTheory.FreeBicategory.normalizeUnitIso S.X S.Y).hom.app S.f =\n    (CategoryTheory.FreeBicategory.normalizeEquiv S.X S.Y).unitIso.hom.app S.f",

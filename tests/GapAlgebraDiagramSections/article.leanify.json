@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapAlgebraDiagramSections.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBAlgDiagramSections),\n  Sigma.casesOn x fun R snd =>\n    Sigma.casesOn snd fun r snd =>\n      Sigma.casesOn snd fun J snd =>\n        Sigma.casesOn snd fun j snd =>\n          Sigma.casesOn snd fun F x => (algebraMap R ((i : J) → ↑(F.obj i))) x ∈ AlgCat.sectionsSubalgebra F",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapAlgebraDiagramSections.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBAlgDiagramProjection),\n  Sigma.casesOn x fun R snd =>\n    Sigma.casesOn snd fun r snd =>\n      Sigma.casesOn snd fun J snd =>\n        Sigma.casesOn snd fun j snd =>\n          Sigma.casesOn snd fun F snd =>\n            Prod.casesOn snd fun i x =>\n              (AlgCat.limitπAlgHom F i)\n                  ((algebraMap R\n                      (CategoryTheory.Limits.Types.Small.limitCone (F.comp (CategoryTheory.forget (AlgCat R)))).pt)\n                    x) =\n                (algebraMap R ((F.comp (CategoryTheory.forget (AlgCat R))).obj i)) x",

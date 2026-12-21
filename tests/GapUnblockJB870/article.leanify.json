@@ -148,7 +148,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB870.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (z : JBCompactDiagramOf),\n  (have x := ⋯;\n    z.w\n      ((CategoryTheory.ConcreteCategory.hom (CompHausLike.finiteCoproduct.desc z.X z.e))\n        ((CategoryTheory.ConcreteCategory.hom (CompHausLike.finiteCoproduct.ι z.X z.i))\n          ((CategoryTheory.ConcreteCategory.hom z.a) z.x)))) =\n    z.w ((CategoryTheory.ConcreteCategory.hom (z.e z.i)) ((CategoryTheory.ConcreteCategory.hom z.a) z.x))",
@@ -170,7 +170,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB870.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (z : JBCompactDiagramOf),\n  have x := ⋯;\n  Function.Injective ⇑(CategoryTheory.ConcreteCategory.hom (CompHausLike.finiteCoproduct.ι z.X z.i))",
@@ -192,7 +192,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB870.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (z : JBCompactDiagramOf),\n  have x := ⋯;\n  CategoryTheory.CategoryStruct.comp (CompHausLike.finiteCoproduct.ι z.X z.i)\n      (CompHausLike.finiteCoproduct.desc z.X z.e) =\n    z.e z.i",
@@ -214,7 +214,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB870.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (z : JBCompactDiagramOf),\n  have x := ⋯;\n  (CompHausLike.finiteCoproduct.isColimit z.X).desc (CategoryTheory.Limits.Cofan.mk z.B z.e) =\n    CompHausLike.finiteCoproduct.desc z.X z.e",
@@ -236,7 +236,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB870.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (z : JBCompactDiagramOf),\n  have x := ⋯;\n  CategoryTheory.CategoryStruct.comp z.a (CompHausLike.isTerminalPUnit.from (z.X z.i)) =\n    CompHausLike.isTerminalPUnit.from z.Z",

@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapAffineSheafMorphisms.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBAffineSheafRecovery),\n  Sigma.casesOn x fun R snd =>\n    Sigma.casesOn snd fun M snd =>\n      Sigma.casesOn snd fun N f =>\n        AlgebraicGeometry.SpecModulesToSheafFullyFaithful.preimage (AlgebraicGeometry.modulesSpecToSheaf.map f) = f",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapAffineSheafMorphisms.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBAffineSheafTriangle),\n  Sigma.casesOn x fun R snd =>\n    Sigma.casesOn snd fun M snd =>\n      Sigma.casesOn snd fun N f =>\n        have c := AlgebraicGeometry.Scheme.Modules.fromTildeΓNatTrans;\n        CategoryTheory.CategoryStruct.comp\n            ((AlgebraicGeometry.moduleSpecΓFunctor.comp (AlgebraicGeometry.tilde.functor R)).map f) (c.app N) =\n          CategoryTheory.CategoryStruct.comp (c.app M) f",

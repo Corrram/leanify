@@ -97,7 +97,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1111.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (A : Type) [inst : NonUnitalCStarAlgebra A] (z : JBMultiplierTrialOf A),\n  DoubleCentralizer.toProdHom z.p = (z.p.toProd.1, z.p.toProd.2)",
@@ -119,7 +119,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1111.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (A : Type) [inst : NonUnitalCStarAlgebra A] (z : JBMultiplierTrialOf A),\n  DoubleCentralizer.toProdMulOppositeHom z.p = z.p.toProdMulOpposite",
@@ -141,7 +141,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1111.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (A : Type) [inst : NonUnitalCStarAlgebra A] (z : JBMultiplierTrialOf A),\n  (z.p * z.q).toProd.2 z.a = z.q.toProd.2 (z.p.toProd.2 z.a)",

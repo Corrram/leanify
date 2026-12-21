@@ -70,7 +70,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapTropicalDualCoordinates.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (D : TropicalDualityInput),\n  (have t := MinTropical.tropOrderIso D.x;\n    have y := MinTropical.equivMaxTropical t;\n    ⟨D, MaxTropical.tropRec (fun v => v) y⟩) =\n    ⟨D, OrderDual.toDual D.x⟩",
@@ -91,7 +91,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapTropicalDualCoordinates.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (D : TropicalDualityInput),\n  (have t := MaxTropical.tropOrderIso D.x;\n    have y := MaxTropical.equivMinTropical t;\n    ⟨D, MinTropical.tropRec (fun v => v) y⟩) =\n    ⟨D, OrderDual.toDual D.x⟩",

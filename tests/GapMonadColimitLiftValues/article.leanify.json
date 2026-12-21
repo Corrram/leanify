@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapMonadColimitLiftValues.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFMonadColimitLfQInputOf C),\n  let r := CategoryTheory.Monad.ForgetCreatesColimits.liftedCocone S.s S.t;\n  r.pt = CategoryTheory.Monad.ForgetCreatesColimits.coconePoint S.s S.t ∧ (r.ι.app S.i).f = S.s.ι.app S.i",

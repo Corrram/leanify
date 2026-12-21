@@ -123,7 +123,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapHahnExpansionFamilies.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBHahnFamilyPowers),\n  Sigma.casesOn x fun f snd => Prod.casesOn snd fun h n => (HahnSeries.SummableFamily.powers f) n = f ^ n",
@@ -145,7 +145,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapHahnExpansionFamilies.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBHahnFamilySubstitution),\n  Sigma.casesOn x fun f snd =>\n    Prod.casesOn snd fun h snd =>\n      Prod.casesOn snd fun p n => (HahnSeries.SummableFamily.powerSeriesFamily f p) n = (PowerSeries.coeff n) p • f ^ n",
@@ -167,7 +167,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapHahnExpansionFamilies.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBHahnFamilyBinomial),\n  Sigma.casesOn x fun f snd =>\n    Prod.casesOn snd fun h snd =>\n      Prod.casesOn snd fun r n => (HahnSeries.SummableFamily.binomialFamily f r) n = Ring.choose r n • (f - 1) ^ n",
@@ -189,7 +189,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapHahnExpansionFamilies.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBHahnNearUnit), Sigma.casesOn x fun f h => ↑↑(HahnSeries.toOrderTopSubOnePos ⋯) = f",

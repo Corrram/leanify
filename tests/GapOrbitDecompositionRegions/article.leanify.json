@@ -97,7 +97,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapOrbitDecompositionRegions.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (G : Type) [inst : Group G] (X : Type) (D : MarkedGroupOrbit G X),\n  ((MulAction.selfEquivSigmaOrbits' G X) D.2).fst.orbit =\n    MulAction.orbit G (Quotient.out ((MulAction.selfEquivSigmaOrbits G X) D.2).fst)",
@@ -119,7 +119,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapOrbitDecompositionRegions.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (G : Type) [inst : AddGroup G] (X : Type) (D : AddMarkedGroupOrbit G X),\n  ((AddAction.selfEquivSigmaOrbits' G X) D.2).fst.orbit =\n    AddAction.orbit G (Quotient.out ((AddAction.selfEquivSigmaOrbits G X) D.2).fst)",

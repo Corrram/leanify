@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapWidePullbackReindexedLegs.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFWidPbReLegQInputOf C), (S.s.reindex S.e).π S.j = S.s.π (S.e S.j)",

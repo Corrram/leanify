@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapDivisorialOrderTests.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBDivisorialOrderProduct),\n  Sigma.casesOn x fun X snd =>\n    Sigma.casesOn snd fun h snd =>\n      Prod.casesOn snd fun k snd =>\n        Prod.casesOn snd fun fst snd =>\n          Subtype.casesOn fst fun z p =>\n            Prod.casesOn snd fun f g =>\n              have v := AlgebraicGeometry.Scheme.ordHom z p;\n              v (f * g) = v f * v g",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapDivisorialOrderTests.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBOpenImageAdjunction),\n  Sigma.casesOn x fun X snd =>\n    Sigma.casesOn snd fun Y snd =>\n      Sigma.casesOn snd fun f snd =>\n        Prod.casesOn snd fun h snd =>\n          Prod.casesOn snd fun U V =>\n            have e := (AlgebraicGeometry.Scheme.Hom.opensFunctorAdjunction f).homEquiv U V;\n            Function.Bijective ⇑e",

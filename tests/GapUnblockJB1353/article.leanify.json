@@ -97,7 +97,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1353.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (z : JBCirclePeriodOf),\n  AddCircle.toCircle_addChar (↑z.x + ↑z.y) = AddCircle.toCircle_addChar ↑z.x * AddCircle.toCircle_addChar ↑z.y",
@@ -119,7 +119,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1353.Proofs",
    "meaningful": "True",
    "lean": "∀ (z : JBCirclePeriodOf), ‖↑(AddCircle.toCircle_addChar ↑z.x)‖ = 1",
    "justification": "GapUnblockJB1353.Proofs.proof1",
@@ -140,7 +140,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1353.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (z : JBCirclePeriodOf), (AddCircle.homeomorphCircle ⋯).symm (AddCircle.toCircle_addChar ↑z.x) = ↑z.x",

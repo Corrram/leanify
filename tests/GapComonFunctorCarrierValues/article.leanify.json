@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapComonFunctorCarrierValues.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFComonFnCaValQInputOf C),\n  (CategoryTheory.Monoidal.ComonFunctorCategoryEquivalence.functorObjObj S.F S.X).X = S.F.obj S.X",

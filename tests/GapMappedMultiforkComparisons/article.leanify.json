@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapMappedMultiforkComparisons.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBEndoMultifork),\n  Sigma.casesOn x fun C snd =>\n    Sigma.casesOn snd fun c snd =>\n      Sigma.casesOn snd fun J snd =>\n        Sigma.casesOn snd fun D snd =>\n          Sigma.casesOn snd fun a snd =>\n            Sigma.casesOn snd fun F x =>\n              have e := a.isLimitMapEquiv F;\n              e (e.symm x) = x",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapMappedMultiforkComparisons.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBEndoMulticofork),\n  Sigma.casesOn x fun C snd =>\n    Sigma.casesOn snd fun c snd =>\n      Sigma.casesOn snd fun J snd =>\n        Sigma.casesOn snd fun D snd =>\n          Sigma.casesOn snd fun a snd =>\n            Sigma.casesOn snd fun F x =>\n              have e := a.isColimitMapEquiv F;\n              e (e.symm x) = x",

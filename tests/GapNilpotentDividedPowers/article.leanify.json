@@ -97,7 +97,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapNilpotentDividedPowers.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBDPSquareZero),\n  Sigma.casesOn x fun R snd =>\n    Sigma.casesOn snd fun r snd =>\n      Sigma.casesOn snd fun I snd =>\n        Prod.casesOn snd fun h snd =>\n          Sigma.casesOn snd fun n snd =>\n            Prod.casesOn snd fun b x => (DividedPowers.OfSquareZero.dividedPowers ⋯).dpow n x = 0",
@@ -118,7 +118,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapNilpotentDividedPowers.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBDPChar0),\n  Sigma.casesOn x fun R snd =>\n    Sigma.casesOn snd fun r snd =>\n      Sigma.casesOn snd fun I snd =>\n        Sigma.casesOn snd fun p snd =>\n          Sigma.casesOn snd fun fst snd =>\n            PLift.casesOn fst fun l =>\n              Prod.casesOn snd fun fst snd =>\n                PLift.casesOn fst fun c =>\n                  Prod.casesOn snd fun h x => (DividedPowers.CharP.dividedPowers R p ⋯).dpow p x = 0",
@@ -139,7 +139,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapNilpotentDividedPowers.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBDPChar1),\n  Sigma.casesOn x fun R snd =>\n    Sigma.casesOn snd fun r snd =>\n      Sigma.casesOn snd fun I snd =>\n        Sigma.casesOn snd fun p snd =>\n          Sigma.casesOn snd fun fst snd =>\n            PLift.casesOn fst fun l =>\n              Prod.casesOn snd fun fst snd =>\n                PLift.casesOn fst fun c =>\n                  Prod.casesOn snd fun h x => (DividedPowers.IsNilpotent.dividedPowers c ⋯).dpow p x = 0",

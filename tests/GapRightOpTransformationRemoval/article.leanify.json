@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapRightOpTransformationRemoval.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFRmRightOpTrQInputOf C),\n  (CategoryTheory.NatTrans.removeRightOp S.a).app S.X = (S.a.app (Opposite.unop S.X)).unop",

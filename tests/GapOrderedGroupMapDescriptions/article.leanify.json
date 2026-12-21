@@ -122,7 +122,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapOrderedGroupMapDescriptions.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (D : MulOrderedGroupRuleInput), ⟨D, OrderMonoidHom.mk' ⇑D.e ⋯ ⋯⟩ = ⟨D, ↑(OrderMonoidIso.mk' D.e ⋯ ⋯)⟩",
@@ -143,7 +143,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapOrderedGroupMapDescriptions.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (D : MulOrderedGroupRuleInput), ⟨D, (OrderMonoidHom.mk' ⇑D.e ⋯ ⋯).copy D.f ⋯⟩ = ⟨D, OrderMonoidHom.mk' ⇑D.e ⋯ ⋯⟩",
@@ -164,7 +164,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapOrderedGroupMapDescriptions.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (D : AddOrderedGroupRuleInput), ⟨D, OrderAddMonoidHom.mk' ⇑D.e ⋯ ⋯⟩ = ⟨D, ↑(OrderAddMonoidIso.mk' D.e ⋯ ⋯)⟩",
@@ -185,7 +185,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapOrderedGroupMapDescriptions.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (D : AddOrderedGroupRuleInput), ⟨D, (OrderAddMonoidHom.mk' ⇑D.e ⋯ ⋯).copy D.f ⋯⟩ = ⟨D, OrderAddMonoidHom.mk' ⇑D.e ⋯ ⋯⟩",

@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapFreeGroupoidFunctorRecovery.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFFrGoFnRQInputOf C),\n  have e := CategoryTheory.FreeGroupoid.functorEquiv;\n  e (e.symm S.F) = S.F",

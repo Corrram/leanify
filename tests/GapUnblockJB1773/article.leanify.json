@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1773.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (z : JBStructureGenerationOf), (DiffeologicalSpace.giGenerateFrom z.X).choice z.d.toPlots ⋯ = z.d",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1773.Proofs",
    "meaningful": "True",
    "lean": "∀ (z : JBStructureGenerationOf), DiffeologicalSpace.generateFrom z.d.toPlots = z.d",
    "justification": "GapUnblockJB1773.Proofs.proof1",

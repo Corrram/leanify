@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapGraphAdjacencyLabels.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBAdjacencyLabelling),\n  Sigma.casesOn x fun V snd =>\n    Sigma.casesOn snd fun G h => SimpleGraph.EdgeLabeling.labelGraph G.toTopEdgeLabeling 1 = G",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapGraphAdjacencyLabels.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBEdgeLabelRestriction),\n  Sigma.casesOn x fun V snd =>\n    Sigma.casesOn snd fun W snd =>\n      Sigma.casesOn snd fun A snd =>\n        Prod.casesOn snd fun C snd =>\n          Prod.casesOn snd fun f snd =>\n            Sigma.casesOn snd fun x snd =>\n              Sigma.casesOn snd fun y h =>\n                SimpleGraph.EdgeLabeling.get (C.pullback f) x y ⋯ = SimpleGraph.EdgeLabeling.get C (f x) (f y) ⋯",

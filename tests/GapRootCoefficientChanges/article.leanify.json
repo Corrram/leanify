@@ -122,7 +122,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapRootCoefficientChanges.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBRootmap),\n  Sigma.casesOn x fun R snd =>\n    Sigma.casesOn snd fun r snd =>\n      Sigma.casesOn snd fun S snd =>\n        Sigma.casesOn snd fun s snd =>\n          Sigma.casesOn snd fun j snd =>\n            Sigma.casesOn snd fun f snd =>\n              Sigma.casesOn snd fun g snd =>\n                PLift.casesOn snd fun h => (AdjoinRoot.map j f g h) (AdjoinRoot.root f) = AdjoinRoot.root g",
@@ -144,7 +144,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapRootCoefficientChanges.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBRootmapAlgHom),\n  Sigma.casesOn x fun R snd =>\n    Sigma.casesOn snd fun r snd =>\n      Sigma.casesOn snd fun S snd =>\n        Sigma.casesOn snd fun s snd =>\n          Sigma.casesOn snd fun a snd =>\n            Sigma.casesOn snd fun T snd =>\n              Sigma.casesOn snd fun t snd =>\n                Sigma.casesOn snd fun b snd =>\n                  Sigma.casesOn snd fun j snd =>\n                    Sigma.casesOn snd fun f snd =>\n                      Sigma.casesOn snd fun g snd =>\n                        PLift.casesOn snd fun h =>\n                          (AdjoinRoot.mapAlgHom j f g h) (AdjoinRoot.root f) = AdjoinRoot.root g",
@@ -166,7 +166,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapRootCoefficientChanges.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBRootmapRingEquiv),\n  Sigma.casesOn x fun R snd =>\n    Sigma.casesOn snd fun r snd =>\n      Sigma.casesOn snd fun S snd =>\n        Sigma.casesOn snd fun s snd =>\n          Sigma.casesOn snd fun j snd =>\n            Sigma.casesOn snd fun f snd =>\n              Sigma.casesOn snd fun g snd =>\n                PLift.casesOn snd fun h => (AdjoinRoot.mapRingEquiv j f g h) (AdjoinRoot.root f) = AdjoinRoot.root g",
@@ -188,7 +188,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapRootCoefficientChanges.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBRootmapAlgEquiv),\n  Sigma.casesOn x fun R snd =>\n    Sigma.casesOn snd fun r snd =>\n      Sigma.casesOn snd fun S snd =>\n        Sigma.casesOn snd fun s snd =>\n          Sigma.casesOn snd fun a snd =>\n            Sigma.casesOn snd fun T snd =>\n              Sigma.casesOn snd fun t snd =>\n                Sigma.casesOn snd fun b snd =>\n                  Sigma.casesOn snd fun j snd =>\n                    Sigma.casesOn snd fun f snd =>\n                      Sigma.casesOn snd fun g snd =>\n                        PLift.casesOn snd fun h =>\n                          (AdjoinRoot.mapAlgEquiv j f g h) (AdjoinRoot.root f) = AdjoinRoot.root g",

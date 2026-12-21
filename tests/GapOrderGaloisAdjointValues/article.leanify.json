@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapOrderGaloisAdjointValues.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (S : JFOrGaAdVlQInputOf),\n  have e := ⋯.adjunction.homEquiv S.i S.j;\n  ∀ (x : ⋯.functor.obj S.i ⟶ S.j), e.symm (e x) = x",

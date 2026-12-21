@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapElementFunctorMapValues.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFElFuMaVQInputOf C),\n  ((CategoryTheory.Functor.elementsFunctor.map S.α).toFunctor.obj S.X).val =\n    (CategoryTheory.ConcreteCategory.hom (S.α.app S.X.obj)) S.X.val",

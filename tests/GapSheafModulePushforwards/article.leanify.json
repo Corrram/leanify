@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapSheafModulePushforwards.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (X : Type) [inst : SmallCategory X] (D : SheafTransport X),\n  ⟨⟨D.J, ⟨D.S, (SheafOfModules.pushforward D.φ).obj D.M⟩⟩.snd.fst.obj,\n      (SheafOfModules.forget ⟨D.J, ⟨D.S, (SheafOfModules.pushforward D.φ).obj D.M⟩⟩.snd.fst).obj\n        ⟨D.J, ⟨D.S, (SheafOfModules.pushforward D.φ).obj D.M⟩⟩.snd.snd⟩ =\n    ⟨D.S.obj, (PresheafOfModules.pushforward D.φ.hom).obj D.M.val⟩",

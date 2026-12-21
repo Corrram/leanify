@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapIsomorphicSheafPresentations.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (X : Type) [inst : SmallCategory X] (D : IsomorphicGeneratorData X),\n  ⟨D, (SheafOfModules.Presentation.ofIsIso D.e.hom D.H).generators.s D.i⟩ =\n    ⟨D, ((SheafOfModules.GeneratingSections.equivOfIso D.e) D.H.generators).s D.i⟩",

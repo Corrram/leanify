@@ -97,7 +97,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapArtinianResidueProducts.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBArtinianResidues0),\n  Sigma.casesOn x fun R snd =>\n    Sigma.casesOn snd fun r snd =>\n      Sigma.casesOn snd fun fst snd =>\n        PLift.casesOn fst fun h =>\n          Prod.casesOn snd fun fst x =>\n            PLift.casesOn fst fun k =>\n              have e := IsArtinianRing.equivPi R;\n              e.symm (e x) = x",
@@ -119,7 +119,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapArtinianResidueProducts.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBArtinianResidues1),\n  Sigma.casesOn x fun R snd =>\n    Sigma.casesOn snd fun r snd =>\n      Sigma.casesOn snd fun fst x =>\n        PLift.casesOn fst fun h =>\n          have e := IsArtinianRing.quotNilradicalEquivPi R;\n          e.symm (e x) = x",
@@ -141,7 +141,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapArtinianResidueProducts.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBArtinianResidues2),\n  Sigma.casesOn x fun R snd =>\n    Sigma.casesOn snd fun r snd =>\n      Sigma.casesOn snd fun fst snd =>\n        PLift.casesOn fst fun h =>\n          Sigma.casesOn snd fun m x =>\n            have e := IsArtinianRing.quotNilradicalPowEquivPi R m;\n            e.symm (e x) = x",

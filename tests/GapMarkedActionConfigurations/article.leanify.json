@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapMarkedActionConfigurations.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (G : Type) [inst : Group G] (x : MulMarkedConfiguration G),\n  ⟨x, MulActionHom.oneEmbeddingMap ((MulActionHom.embMap G x.X { toFun := fun x_1 => x.i, inj' := ⋯ }) x.f)⟩ =\n    ⟨x, (Pi.evalMulActionHom x.i) ⇑x.f⟩",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapMarkedActionConfigurations.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (G : Type) [inst : AddGroup G] (x : AddMarkedConfiguration G),\n  ⟨x, AddActionHom.zeroEmbeddingMap ((AddActionHom.embMap G x.X { toFun := fun x_1 => x.i, inj' := ⋯ }) x.f)⟩ =\n    ⟨x, (Pi.evalAddActionHom x.i) ⇑x.f⟩",

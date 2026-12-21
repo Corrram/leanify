@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1601.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (z : JBSimplicialDegreeMapOf), SSet.S.equivElements.symm (SSet.S.equivElements z.s) = z.s",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1601.Proofs",
    "meaningful": "True",
    "lean": "∀ (z : JBSimplicialDegreeMapOf), SSet.S.opEquiv (SSet.S.opEquiv.symm z.s) = z.s",
    "justification": "GapUnblockJB1601.Proofs.proof1",

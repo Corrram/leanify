@@ -97,7 +97,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapModuleSheafForgetfulComparisons.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBModuleSheafForgetfulLift),\n  Sigma.casesOn x fun C snd =>\n    Sigma.casesOn snd fun c snd =>\n      Sigma.casesOn snd fun J snd =>\n        Sigma.casesOn snd fun R snd =>\n          Sigma.casesOn snd fun M snd =>\n            Sigma.casesOn snd fun N f =>\n              (SheafOfModules.fullyFaithfulForget R).preimage ((SheafOfModules.forget R).map f) = f",
@@ -119,7 +119,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapModuleSheafForgetfulComparisons.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBModuleInitialSiteChange),\n  Sigma.casesOn x fun C snd =>\n    Sigma.casesOn snd fun c snd =>\n      Sigma.casesOn snd fun J snd =>\n        Sigma.casesOn snd fun R snd =>\n          Sigma.casesOn snd fun X snd =>\n            Sigma.casesOn snd fun Y snd =>\n              Prod.casesOn snd fun h snd =>\n                Prod.casesOn snd fun k e =>\n                  have e_1 := SheafOfModules.forgetToSheafModuleCatOfIso R X Y h k e;\n                  CategoryTheory.CategoryStruct.comp e_1.hom e_1.inv =\n                    CategoryTheory.CategoryStruct.id (SheafOfModules.forgetToSheafModuleCat R X h)",
@@ -141,7 +141,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapModuleSheafForgetfulComparisons.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBModuleUnderlyingSheaf),\n  Sigma.casesOn x fun C snd =>\n    Sigma.casesOn snd fun c snd =>\n      Sigma.casesOn snd fun J R =>\n        have e := SheafOfModules.toSheafCompSheafToPresheafIso R;\n        CategoryTheory.CategoryStruct.comp e.hom e.inv =\n          CategoryTheory.CategoryStruct.id\n            ((SheafOfModules.toSheaf R).comp (CategoryTheory.sheafToPresheaf J AddCommGrpCat))",

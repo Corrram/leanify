@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapBimoduleWhiskeringSquares.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFBmWhSqQInputOf C),\n  CategoryTheory.CategoryStruct.comp (S.M.whiskerLeft S.g) (Bimod.whiskerRight S.f S.Q) =\n    CategoryTheory.CategoryStruct.comp (Bimod.whiskerRight S.f S.P) (S.N.whiskerLeft S.g)",

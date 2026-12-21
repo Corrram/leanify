@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapSchemeStalkExtensions.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBStalkExtension),\n  Sigma.casesOn x fun X snd =>\n    Sigma.casesOn snd fun Y snd =>\n      Sigma.casesOn snd fun S snd =>\n        Sigma.casesOn snd fun a snd =>\n          Sigma.casesOn snd fun b snd =>\n            Sigma.casesOn snd fun x snd =>\n              Prod.casesOn snd fun h snd =>\n                Prod.casesOn snd fun k snd =>\n                  Prod.casesOn snd fun t snd =>\n                    Subtype.casesOn snd fun f e =>\n                      have g := AlgebraicGeometry.Scheme.PartialMap.ofFromSpecStalk a b f e;\n                      x ∈ g.domain ∧\n                        CategoryTheory.CategoryStruct.comp g.hom b = CategoryTheory.CategoryStruct.comp g.domain.ι a",

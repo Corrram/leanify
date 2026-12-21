@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapPresheafOverlapComparisons.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFPrOvCpQInputOf C),\n  CategoryTheory.CategoryStruct.comp (CategoryTheory.Presheaf.forkMap S.R S.P)\n      (CategoryTheory.Presheaf.firstMap S.R S.P) =\n    CategoryTheory.CategoryStruct.comp (CategoryTheory.Presheaf.forkMap S.R S.P)\n      (CategoryTheory.Presheaf.secondMap S.R S.P)",

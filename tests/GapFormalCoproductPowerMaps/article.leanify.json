@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapFormalCoproductPowerMaps.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFFoCoPwMpQInputOf C),\n  (CategoryTheory.Limits.FormalCoproduct.powerFunctor S.I).map S.f =\n    CategoryTheory.Limits.FormalCoproduct.powerMap S.f S.I",

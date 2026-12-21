@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapPerfectionMonoidMaps.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBPerfectionMonoidLift),\n  Sigma.casesOn x fun M snd =>\n    Sigma.casesOn snd fun m snd =>\n      Sigma.casesOn snd fun N snd =>\n        Sigma.casesOn snd fun n snd =>\n          Sigma.casesOn snd fun p snd =>\n            Prod.casesOn snd fun fst x =>\n              PLift.casesOn fst fun h =>\n                have e := Perfection.liftMonoidHom p M N;\n                e.symm (e x) = x",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapPerfectionMonoidMaps.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBPerfectionMonoidProduct),\n  Sigma.casesOn x fun M snd =>\n    Sigma.casesOn snd fun m snd =>\n      Sigma.casesOn snd fun N snd =>\n        Sigma.casesOn snd fun n snd =>\n          Sigma.casesOn snd fun p snd =>\n            Prod.casesOn snd fun f snd =>\n              Prod.casesOn snd fun x y =>\n                have g := Perfection.mapMonoidHom p f;\n                g (x * y) = g x * g y",

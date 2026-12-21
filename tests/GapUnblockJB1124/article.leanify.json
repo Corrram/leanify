@@ -97,7 +97,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1124.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (R : Type) [inst : Ring R] (z : JBRingTransferOf R),\n  (let x := z.t.toTopologicalSpace;\n    have x_1 := ⋯;\n    (ContinuousAddEquiv.mulLeft z.u) z.x) =\n    ↑z.u * z.x",
@@ -119,7 +119,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1124.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (R : Type) [inst : Ring R] (z : JBRingTransferOf R),\n  let x := z.t.toTopologicalSpace;\n  have x_1 := ⋯;\n  (ContinuousAddEquiv.mulRight z.u) z.x = z.x * ↑z.u",
@@ -141,7 +141,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1124.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (R : Type) [inst : Ring R] (z : JBRingTransferOf R),\n  let x := z.t.toTopologicalSpace;\n  have x_1 := ⋯;\n  (ContinuousAddEquiv.mulLeft z.u) ((ContinuousAddEquiv.mulRight z.u) z.x) =\n    (ContinuousAddEquiv.mulRight z.u) ((ContinuousAddEquiv.mulLeft z.u) z.x)",

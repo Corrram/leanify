@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapZeroHypercoverFunctorValues.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFZeHyFuVaVQInputOf C),\n  (CategoryTheory.Precoverage.ZeroHypercover.map S.F S.E ⋯).f S.i = S.F.map (S.E.f S.i)",

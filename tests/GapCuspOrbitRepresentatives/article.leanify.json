@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapCuspOrbitRepresentatives.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBCuspOrbitRepresentative),\n  Sigma.casesOn x fun G snd => Prod.casesOn snd fun fst x => PLift.casesOn fst fun h => ∃ c, cosetToCuspOrbit G c = x",

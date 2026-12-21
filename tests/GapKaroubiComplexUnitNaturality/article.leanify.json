@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapKaroubiComplexUnitNaturality.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFKaCxUnNQInputOf C),\n  have e := CategoryTheory.Idempotents.KaroubiHomologicalComplexEquivalence.unitIso;\n  CategoryTheory.CategoryStruct.comp S.f (e.hom.app S.Y) =\n    CategoryTheory.CategoryStruct.comp (e.hom.app S.X)\n      (CategoryTheory.Idempotents.KaroubiHomologicalComplexEquivalence.Inverse.map\n        (CategoryTheory.Idempotents.KaroubiHomologicalComplexEquivalence.Functor.map S.f))",

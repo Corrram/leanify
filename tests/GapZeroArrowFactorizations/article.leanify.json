@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapZeroArrowFactorizations.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBKernelForkZeroArrow),\n  Sigma.casesOn x fun C snd =>\n    Sigma.casesOn snd fun c snd =>\n      Sigma.casesOn snd fun z snd =>\n        Prod.casesOn snd fun X Y =>\n          have h :=\n            CategoryTheory.Limits.KernelFork.IsLimit.ofι' (CategoryTheory.CategoryStruct.id X) ⋯ fun {A} k x => ⟨k, ⋯⟩;\n          h.lift (CategoryTheory.Limits.KernelFork.ofι (CategoryTheory.CategoryStruct.id X) ⋯) =\n            CategoryTheory.CategoryStruct.id\n              (CategoryTheory.Limits.KernelFork.ofι (CategoryTheory.CategoryStruct.id X) ⋯).pt",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapZeroArrowFactorizations.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBCokernelCoforkZeroArrow),\n  Sigma.casesOn x fun C snd =>\n    Sigma.casesOn snd fun c snd =>\n      Sigma.casesOn snd fun z snd =>\n        Prod.casesOn snd fun X Y =>\n          have h :=\n            CategoryTheory.Limits.CokernelCofork.IsColimit.ofπ' (CategoryTheory.CategoryStruct.id Y) ⋯ fun {A} k x =>\n              ⟨k, ⋯⟩;\n          h.desc (CategoryTheory.Limits.CokernelCofork.ofπ (CategoryTheory.CategoryStruct.id Y) ⋯) =\n            CategoryTheory.CategoryStruct.id\n              (CategoryTheory.Limits.CokernelCofork.ofπ (CategoryTheory.CategoryStruct.id Y) ⋯).pt",

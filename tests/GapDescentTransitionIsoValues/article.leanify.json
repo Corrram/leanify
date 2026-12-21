@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapDescentTransitionIsoValues.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFDesTrIsoVQInputOf C),\n  (S.D.iso S.q S.g S.h ⋯ ⋯).hom = S.D.hom S.q S.g S.h ⋯ ⋯",

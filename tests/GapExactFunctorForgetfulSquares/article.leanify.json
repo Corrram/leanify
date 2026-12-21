@@ -97,7 +97,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapExactFunctorForgetfulSquares.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (D : Type) [inst_1 : SmallCategory D] (F : JFFnExactFunctorOf C D),\n  (CategoryTheory.LeftExactFunctor.forget C D).obj ((CategoryTheory.LeftExactFunctor.ofExact C D).obj F) =\n    (CategoryTheory.ExactFunctor.forget C D).obj F",
@@ -119,7 +119,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapExactFunctorForgetfulSquares.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (D : Type) [inst_1 : SmallCategory D] (F : JFFnExactFunctorOf C D),\n  (CategoryTheory.RightExactFunctor.forget C D).obj ((CategoryTheory.RightExactFunctor.ofExact C D).obj F) =\n    (CategoryTheory.ExactFunctor.forget C D).obj F",

@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapConnectedComplexRestrictions.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBConnectedRestrictionGE),\n  Sigma.casesOn x fun C snd =>\n    Sigma.casesOn snd fun c snd =>\n      Sigma.casesOn snd fun h snd =>\n        Sigma.casesOn snd fun K snd =>\n          Sigma.casesOn snd fun L t =>\n            have e := t.restrictionGEIso;\n            CategoryTheory.CategoryStruct.comp e.hom e.inv =\n              CategoryTheory.CategoryStruct.id\n                (HomologicalComplex.restriction t.cochainComplex (ComplexShape.embeddingUpIntGE 0))",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapConnectedComplexRestrictions.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBConnectedRestrictionLE),\n  Sigma.casesOn x fun C snd =>\n    Sigma.casesOn snd fun c snd =>\n      Sigma.casesOn snd fun h snd =>\n        Sigma.casesOn snd fun K snd =>\n          Sigma.casesOn snd fun L t =>\n            have e := t.restrictionLEIso;\n            CategoryTheory.CategoryStruct.comp e.inv e.hom = CategoryTheory.CategoryStruct.id K",

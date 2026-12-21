@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapQuaternionGeneratorExchange.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (R : Type) [inst : CommRing R] (q : AnticommutingQuaternion R),\n  ⟨q.snd.fst, ⟨q.fst, (QuaternionAlgebra.swapEquiv q.fst q.snd.fst) q.snd.snd⟩⟩ =\n    have q_1 := q.snd.snd;\n    ⟨q.snd.fst, ⟨q.fst, { re := q_1.re, imI := q_1.imJ, imJ := q_1.imI, imK := -q_1.imK }⟩⟩",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapQuaternionGeneratorExchange.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (R : Type) [inst : CommRing R] (q : AnticommutingQuaternion R),\n  ⟨⟨q.snd.fst, ⟨q.fst, (QuaternionAlgebra.swapEquiv q.fst q.snd.fst) q.snd.snd⟩⟩.snd.fst,\n      ⟨⟨q.snd.fst, ⟨q.fst, (QuaternionAlgebra.swapEquiv q.fst q.snd.fst) q.snd.snd⟩⟩.fst,\n        (QuaternionAlgebra.swapEquiv ⟨q.snd.fst, ⟨q.fst, (QuaternionAlgebra.swapEquiv q.fst q.snd.fst) q.snd.snd⟩⟩.fst\n            ⟨q.snd.fst, ⟨q.fst, (QuaternionAlgebra.swapEquiv q.fst q.snd.fst) q.snd.snd⟩⟩.snd.fst)\n          ⟨q.snd.fst, ⟨q.fst, (QuaternionAlgebra.swapEquiv q.fst q.snd.fst) q.snd.snd⟩⟩.snd.snd⟩⟩ =\n    q",

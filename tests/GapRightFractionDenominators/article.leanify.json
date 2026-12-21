@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapRightFractionDenominators.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFRtFrDnQInputOf C),\n  CategoryTheory.CategoryStruct.comp (S.L.map S.p.s) (S.p.map S.L ⋯) = S.L.map S.p.f",

@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapLaxPseudoUnitComparisons.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallBicategory C] (S : JFLaxPsUnQInputOf C),\n  ((CategoryTheory.Pseudofunctor.mkOfLax' S.F).mapId S.X).inv = S.F.mapId S.X",

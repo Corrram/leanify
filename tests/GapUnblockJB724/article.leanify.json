@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB724.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (X : Type) [inst : MeasurableSpace X] (z : JBThresholdMeasureOf X), (z.ρ.IicSnd z.r) z.S = z.ρ (z.S ×ˢ Set.Iic z.r)",

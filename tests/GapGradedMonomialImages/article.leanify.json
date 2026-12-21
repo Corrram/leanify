@@ -44,7 +44,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapGradedMonomialImages.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (D : GradedMonomialInput),\n  ⟨D, (AddMonoidAlgebra.decomposeAux D.f) (AddMonoidAlgebra.single D.v D.c)⟩ =\n    ⟨D,\n      (DirectSum.of (fun i => ↥(AddMonoidAlgebra.gradeBy D.R (⇑D.f) i)) (D.f D.v)) ⟨AddMonoidAlgebra.single D.v D.c, ⋯⟩⟩",

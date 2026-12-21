@@ -44,7 +44,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapPointedBundlingValues.Proofs",
    "meaningful": "True",
    "lean": "∀ (S : JFPtBuVlQInputOf), (Prod.Pointed S.p).point = S.p",
    "justification": "GapPointedBundlingValues.Proofs.proof0",

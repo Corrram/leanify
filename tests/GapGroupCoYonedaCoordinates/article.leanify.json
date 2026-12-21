@@ -70,7 +70,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapGroupCoYonedaCoordinates.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (D : GroupCoYonedaInput),\n  (have f :=\n      (CategoryTheory.ConcreteCategory.hom ((CommGrpCat.coyonedaForget.hom.app (Opposite.op D.fst)).app D.snd.fst))\n        D.snd.snd.1;\n    ⟨D, (CommGrpCat.Hom.hom f) D.snd.snd.2⟩) =\n    ⟨D, D.snd.snd.1 D.snd.snd.2⟩",
@@ -91,7 +91,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapGroupCoYonedaCoordinates.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (D : AddGroupCoYonedaInput),\n  (have f :=\n      (CategoryTheory.ConcreteCategory.hom ((AddCommGrpCat.coyonedaForget.hom.app (Opposite.op D.fst)).app D.snd.fst))\n        D.snd.snd.1;\n    ⟨D, (AddCommGrpCat.Hom.hom f) D.snd.snd.2⟩) =\n    ⟨D, D.snd.snd.1 D.snd.snd.2⟩",

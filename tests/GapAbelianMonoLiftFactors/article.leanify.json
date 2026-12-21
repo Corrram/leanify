@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapAbelianMonoLiftFactors.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFAbMonoLfFaQInputOf C),\n  CategoryTheory.CategoryStruct.comp (CategoryTheory.Abelian.monoLift S.f S.g ⋯) S.f = S.g",

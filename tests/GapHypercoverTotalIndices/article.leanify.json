@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapHypercoverTotalIndices.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFHyToIxQInputOf C), S.snd.fst.Y' S.snd.snd = S.snd.fst.Y S.snd.snd.snd",

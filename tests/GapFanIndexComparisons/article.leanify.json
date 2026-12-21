@@ -97,7 +97,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapFanIndexComparisons.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBFanReindex),\n  Sigma.casesOn x fun C snd =>\n    Sigma.casesOn snd fun c snd =>\n      Sigma.casesOn snd fun I snd =>\n        Sigma.casesOn snd fun F snd =>\n          Sigma.casesOn snd fun t snd =>\n            Prod.casesOn snd fun e x =>\n              have e_1 := CategoryTheory.Limits.Fan.isLimitEquivOfEquiv e t;\n              e_1.symm (e_1 x) = x",
@@ -119,7 +119,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapFanIndexComparisons.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBFanMapCone),\n  Sigma.casesOn x fun C snd =>\n    Sigma.casesOn snd fun c snd =>\n      Sigma.casesOn snd fun I snd =>\n        Sigma.casesOn snd fun F snd =>\n          Sigma.casesOn snd fun t snd =>\n            Sigma.casesOn snd fun G x =>\n              have e := CategoryTheory.Limits.Fan.isLimitMapConeEquiv G F t;\n              e.symm (e x) = x",
@@ -140,7 +140,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapFanIndexComparisons.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBFanBuild),\n  Sigma.casesOn x fun C snd =>\n    Sigma.casesOn snd fun c snd =>\n      Sigma.casesOn snd fun I snd =>\n        Sigma.casesOn snd fun F snd =>\n          Sigma.casesOn snd fun t snd =>\n            Prod.casesOn snd fun h s => (CategoryTheory.Limits.Fan.IsLimit.mk t h.lift ⋯ ⋯).lift s = h.lift s",

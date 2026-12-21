@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapPrehypercoverRefinementIndexValues.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFPreHyReInVQInputOf C),\n  S.f.s₁' S.k = ⟨(S.f.s₀ S.k.fst.1, S.f.s₀ S.k.fst.2), S.f.s₁ S.k.snd⟩",

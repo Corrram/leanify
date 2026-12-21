@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapBinaryCofanUniversalArrows.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBBinaryCofanUniversal0),\n  Sigma.casesOn x fun C snd =>\n    Sigma.casesOn snd fun c snd =>\n      Sigma.casesOn snd fun X snd =>\n        Sigma.casesOn snd fun Y snd =>\n          Sigma.casesOn snd fun t snd =>\n            Prod.casesOn snd fun h s =>\n              (CategoryTheory.Limits.BinaryCofan.IsColimit.mk t\n                      (fun {T} => CategoryTheory.Limits.BinaryCofan.IsColimit.desc h) ⋯ ⋯ ⋯).desc\n                  s =\n                h.desc s",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapBinaryCofanUniversalArrows.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBBinaryCofanUniversal1),\n  Sigma.casesOn x fun C snd =>\n    Sigma.casesOn snd fun c snd =>\n      Sigma.casesOn snd fun X snd =>\n        Sigma.casesOn snd fun Y snd =>\n          Sigma.casesOn snd fun t snd =>\n            Prod.casesOn snd fun h s => (CategoryTheory.Limits.BinaryCofan.isColimitMk h.desc ⋯ ⋯ ⋯).desc s = h.desc s",

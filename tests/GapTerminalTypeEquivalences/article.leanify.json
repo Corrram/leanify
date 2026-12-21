@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapTerminalTypeEquivalences.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBTerminalTypeUnique),\n  Sigma.casesOn x fun X x =>\n    have e := CategoryTheory.Limits.Types.isTerminalEquivUnique X;\n    e.symm (e x) = x",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapTerminalTypeEquivalences.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBTerminalTypeIsoPUnit),\n  Sigma.casesOn x fun X x =>\n    have e := CategoryTheory.Limits.Types.isTerminalEquivIsoPUnit X;\n    e.symm (e x) = x",

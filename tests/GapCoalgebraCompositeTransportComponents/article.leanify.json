@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapCoalgebraCompositeTransportComponents.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFCoalgebraCoTrCpQInputOf C),\n  ((CategoryTheory.Endofunctor.Coalgebra.functorOfNatTransComp S.a S.b).hom.app S.X).f =\n    CategoryTheory.CategoryStruct.id S.X.V",

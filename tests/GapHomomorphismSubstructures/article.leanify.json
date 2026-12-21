@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapHomomorphismSubstructures.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBLanguageRange),\n  Sigma.casesOn x fun L snd =>\n    Sigma.casesOn snd fun s f => f.range.subtype.toHom.comp (FirstOrder.Language.Hom.codRestrict f.range f ⋯) = f",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapHomomorphismSubstructures.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBLanguageEqualizer),\n  Sigma.casesOn x fun L snd =>\n    Sigma.casesOn snd fun s snd => Prod.casesOn snd fun f g => f.domRestrict (f.eqLocus g) = g.domRestrict (f.eqLocus g)",

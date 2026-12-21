@@ -97,7 +97,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1247.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (R : Type) [inst : CommRing R] (z : JBLinearBasesOf R),\n  have x := ⋯;\n  have x_1 := z.ag;\n  have x_2 := z.mo;\n  have x_3 := ⋯.toRingFilterBasis.topology;\n  have H := ⋯;\n  ⋯.toRingFilterBasis.moduleFilterBasis ⋯ = H.toModuleFilterBasis",
@@ -119,7 +119,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1247.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (R : Type) [inst : CommRing R] (z : JBLinearBasesOf R),\n  have x := ⋯;\n  have x_1 := z.ag;\n  have x_2 := z.mo;\n  have x_3 := ⋯.toRingFilterBasis.topology;\n  have H := ⋯;\n  have x_4 := H.topology;\n  ↑(H.openAddSubgroup z.i) = ↑(z.F z.i)",
@@ -141,7 +141,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1247.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (R : Type) [inst : CommRing R] (z : JBLinearBasesOf R),\n  have x := ⋯;\n  have x_1 := z.ag;\n  have x_2 := z.mo;\n  have x_3 := ⋯.toRingFilterBasis.topology;\n  ↑(z.F z.i) ∈ (⋯.toRingFilterBasis.moduleFilterBasis ⋯).toAddGroupFilterBasis",

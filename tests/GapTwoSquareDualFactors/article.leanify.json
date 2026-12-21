@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapTwoSquareDualFactors.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFTwoSqDuFacQInputOf C),\n  let t := (S.w.structuredArrowRightwardsOpEquivalence S.g).functor.obj (Opposite.op S.f);\n  (CategoryTheory.CostructuredArrow.left t).hom = (CategoryTheory.StructuredArrow.right S.f).hom.unop ∧\n    CategoryTheory.StructuredArrow.Hom.right (CategoryTheory.CostructuredArrow.hom t) =\n      (CategoryTheory.StructuredArrow.hom S.f).left.unop",

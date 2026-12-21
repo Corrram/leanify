@@ -97,7 +97,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1217.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (E : Type) [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E] (z : JBConformalAtlasOf E),\n  have x := z.m;\n  have x := z.a;\n  z.f.symm.toHomeomorph (z.f.toHomeomorph z.x) = z.x",
@@ -119,7 +119,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1217.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (E : Type) [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E] (z : JBConformalAtlasOf E),\n  conformalPregroupoid.property (↑z.e) z.e.source ↔ ∀ x ∈ z.e.source, ConformalAt (↑z.e) x",
@@ -141,7 +141,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1217.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (E : Type) [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E] (z : JBConformalAtlasOf E),\n  z.e ∈ conformalGroupoid ↔ (∀ x ∈ z.e.source, ConformalAt (↑z.e) x) ∧ ∀ y ∈ z.e.target, ConformalAt (↑z.e.symm) y",

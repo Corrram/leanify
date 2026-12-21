@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapEqualizerSieveValues.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFEqSvVlQInputOf C),\n  (CategoryTheory.Sieve.equalizer S.f S.g).arrows S.h ↔\n    CategoryTheory.CategoryStruct.comp S.h S.f = CategoryTheory.CategoryStruct.comp S.h S.g",

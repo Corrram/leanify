@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapLiftedUniversalVertices.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (A : JFLfUnVxQLimitInputOf C),\n  (CategoryTheory.Under.isLimitToUnder A.h).lift A.t.toUnder = CategoryTheory.CategoryStruct.id A.t.toUnder.pt ∧\n    (CategoryTheory.Under.isLimitLiftCone A.t A.f A.h).lift (CategoryTheory.Under.liftCone A.t A.f) =\n      CategoryTheory.CategoryStruct.id (CategoryTheory.Under.liftCone A.t A.f).pt",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapLiftedUniversalVertices.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (A : JFLfUnVxQColimitInputOf C),\n  (CategoryTheory.Over.isColimitToOver A.h).desc A.t.toOver = CategoryTheory.CategoryStruct.id A.t.toOver.pt ∧\n    (CategoryTheory.Over.isColimitLiftCocone A.t A.f A.h).desc (CategoryTheory.Over.liftCocone A.t A.f) =\n      CategoryTheory.CategoryStruct.id (CategoryTheory.Over.liftCocone A.t A.f).pt",

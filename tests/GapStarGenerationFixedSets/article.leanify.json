@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapStarGenerationFixedSets.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (D : NonUnitalStarAdjoinFixedInput),\n  ⟨D, NonUnitalStarAlgebra.gi.choice D.S ⋯⟩ = ⟨D, NonUnitalStarAlgebra.adjoin D.R D.S⟩",
@@ -92,7 +92,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapStarGenerationFixedSets.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (D : StarAdjoinFixedInput), ⟨D, StarAlgebra.gi.choice D.S ⋯⟩ = ⟨D, StarAlgebra.adjoin D.R D.S⟩",

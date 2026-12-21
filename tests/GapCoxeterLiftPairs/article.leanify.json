@@ -97,7 +97,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapCoxeterLiftPairs.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (G : Type) [inst : Monoid G] (X : Type) (D : MarkedCoxeterAssignment G X),\n  (D.fst.toCoxeterSystem.lift D.snd.1) (D.fst.toCoxeterSystem.simple D.snd.2.1) = ↑D.snd.1 D.snd.2.1",
@@ -119,7 +119,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapCoxeterLiftPairs.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (G : Type) [inst : Monoid G] (X : Type) (D : MarkedCoxeterAssignment G X),\n  (have s := D.fst.toCoxeterSystem;\n    (s.lift D.snd.1) (s.wordProd (CoxeterSystem.braidWord D.fst D.snd.2.1 D.snd.2.2))) =\n    have s := D.fst.toCoxeterSystem;\n    (s.lift D.snd.1) (s.wordProd (CoxeterSystem.braidWord D.fst D.snd.2.2 D.snd.2.1))",

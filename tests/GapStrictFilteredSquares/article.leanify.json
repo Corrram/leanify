@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapStrictFilteredSquares.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFStFltSqQInputOf C),\n  CategoryTheory.IsPullback (S.f.natTrans.app S.i) (S.F.filtration.ι.app S.i) (S.G.filtration.ι.app S.i) S.f.hom ∧\n    CategoryTheory.FilteredObject.IsStrictHom S.f",

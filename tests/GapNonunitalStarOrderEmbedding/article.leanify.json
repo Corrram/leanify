@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapNonunitalStarOrderEmbedding.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (D : StarSubalgebraForgetInput),\n  ⟨D, NonUnitalStarSubalgebra.toNonUnitalSubalgebra' D.U⟩ = ⟨D, D.U.toNonUnitalSubalgebra⟩",

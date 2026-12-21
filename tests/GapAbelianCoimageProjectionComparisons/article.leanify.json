@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapAbelianCoimageProjectionComparisons.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFAbCoPrVQInputOf C),\n  CategoryTheory.CategoryStruct.comp (CategoryTheory.Limits.factorThruImage S.f)\n      (CategoryTheory.Abelian.coimageIsoImage' S.f).inv =\n    CategoryTheory.Limits.cokernel.π (CategoryTheory.Limits.kernel.ι S.f)",

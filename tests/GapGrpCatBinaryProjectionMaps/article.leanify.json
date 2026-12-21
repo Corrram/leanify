@@ -97,7 +97,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapGrpCatBinaryProjectionMaps.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (D : GrpCatBinaryProjectionInput),\n  ⟨D,\n      (CategoryTheory.ConcreteCategory.hom\n          ((D.fst.binaryProductLimitCone D.snd.fst).cone.π.app { as := CategoryTheory.Limits.WalkingPair.left }))\n        D.snd.snd⟩ =\n    ⟨D, D.snd.snd.1⟩",
@@ -119,7 +119,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapGrpCatBinaryProjectionMaps.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (D : AddGrpCatBinaryProjectionInput),\n  ⟨D,\n      (CategoryTheory.ConcreteCategory.hom\n          ((D.fst.binaryProductLimitCone D.snd.fst).cone.π.app { as := CategoryTheory.Limits.WalkingPair.left }))\n        D.snd.snd⟩ =\n    ⟨D, D.snd.snd.1⟩",
@@ -141,7 +141,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapGrpCatBinaryProjectionMaps.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (D : CommGrpCatBinaryProjectionInput),\n  ⟨D,\n      (CategoryTheory.ConcreteCategory.hom\n          ((D.fst.binaryProductLimitCone D.snd.fst).cone.π.app { as := CategoryTheory.Limits.WalkingPair.left }))\n        D.snd.snd⟩ =\n    ⟨D, D.snd.snd.1⟩",

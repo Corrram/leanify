@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapSumAssociationRestrictions.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFSuAsRsQInputOf C),\n  have e := CategoryTheory.Sum.associativityFunctorEquivNaturalityFunctorIso S.D;\n  CategoryTheory.CategoryStruct.comp (e.hom.app S.F) (e.inv.app S.F) =\n    CategoryTheory.CategoryStruct.id\n      (((CategoryTheory.sum.associativity S.A S.B S.D).congrLeft.trans\n              ((CategoryTheory.Sum.functorEquiv S.A (S.B ⊕ S.D) C).trans\n                (CategoryTheory.Equivalence.refl.prod (CategoryTheory.Sum.functorEquiv S.B S.D C)))).functor.obj\n        S.F)",

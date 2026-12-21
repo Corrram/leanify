@@ -331,7 +331,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapSeriesCoefficientAutomorphisms.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (M : Type) [inst : Monoid M] (R : Type) [inst_1 : CommRing R] (D : MulSeriesCoeffAuto M R),\n  (MonoidAlgebra.mapAddEquiv M D.1.toRingEquiv.toAddEquiv) D.2 = (MonoidAlgebra.mapAlgEquiv ℤ M D.1) D.2",
@@ -353,7 +353,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapSeriesCoefficientAutomorphisms.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (M : Type) [inst : Monoid M] (R : Type) [inst_1 : CommRing R] (D : MulSeriesCoeffAuto M R),\n  (MonoidAlgebra.mapRingEquiv M D.1.toRingEquiv) D.2 = (MonoidAlgebra.mapAlgEquiv ℤ M D.1) D.2",
@@ -375,7 +375,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapSeriesCoefficientAutomorphisms.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (M : Type) [inst : Monoid M] (R : Type) [inst_1 : CommRing R] (D : MulSeriesCoeffAuto M R),\n  ((MonoidAlgebra.mapRangeAlgAut ℤ M) D.1) D.2 = (MonoidAlgebra.mapAlgEquiv ℤ M D.1) D.2",
@@ -397,7 +397,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapSeriesCoefficientAutomorphisms.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (M : Type) [inst : Monoid M] (R : Type) [inst_1 : CommRing R] (D : MulSeriesCoeffAuto M R),\n  (MonoidAlgebra.mapAlgHom M ↑D.1) D.2 = (MonoidAlgebra.mapAlgEquiv ℤ M D.1) D.2",
@@ -419,7 +419,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapSeriesCoefficientAutomorphisms.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (M : Type) [inst : AddMonoid M] (R : Type) [inst_1 : CommRing R] (D : AddSeriesCoeffAuto M R),\n  (AddMonoidAlgebra.mapAddEquiv M D.1.toRingEquiv.toAddEquiv) D.2 = (AddMonoidAlgebra.mapAlgEquiv ℤ M D.1) D.2",
@@ -441,7 +441,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapSeriesCoefficientAutomorphisms.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (M : Type) [inst : AddMonoid M] (R : Type) [inst_1 : CommRing R] (D : AddSeriesCoeffAuto M R),\n  (AddMonoidAlgebra.mapRingEquiv M D.1.toRingEquiv) D.2 = (AddMonoidAlgebra.mapAlgEquiv ℤ M D.1) D.2",
@@ -463,7 +463,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapSeriesCoefficientAutomorphisms.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (M : Type) [inst : AddMonoid M] (R : Type) [inst_1 : CommRing R] (D : AddSeriesCoeffAuto M R),\n  ((AddMonoidAlgebra.mapAlgAut ℤ M) D.1) D.2 = (AddMonoidAlgebra.mapAlgEquiv ℤ M D.1) D.2",
@@ -485,7 +485,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapSeriesCoefficientAutomorphisms.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (M : Type) [inst : AddMonoid M] (R : Type) [inst_1 : CommRing R] (D : AddSeriesCoeffAuto M R),\n  (AddMonoidAlgebra.mapAlgHom M ↑D.1) D.2 = (AddMonoidAlgebra.mapAlgEquiv ℤ M D.1) D.2",

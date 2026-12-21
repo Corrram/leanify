@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapExternalProductBraiding.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] [inst_1 : CategoryTheory.MonoidalCategory C] (S : JFExtPrBQInputOf C),\n  ((CategoryTheory.MonoidalCategory.externalProductSwap (↑S.I) (↑S.J) C).hom.app (S.F, S.G)).app (S.j, S.i) =\n    ((((CategoryTheory.MonoidalCategory.externalProductFlip (↑S.I) (↑S.J) C).hom.app S.F).app S.G).app S.j).app S.i",

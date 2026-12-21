@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapImagePullbackAdjunctions.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBAdjointmapPullback),\n  Sigma.casesOn x fun C snd =>\n    Sigma.casesOn snd fun c snd =>\n      Sigma.casesOn snd fun X snd =>\n        Sigma.casesOn snd fun Y snd =>\n          Sigma.casesOn snd fun f snd =>\n            Sigma.casesOn snd fun fst snd =>\n              PLift.casesOn (motive := fun x =>\n                (A : CategoryTheory.Subobject X) ×\n                    (B : CategoryTheory.Subobject Y) ×\n                      PLift (CategoryTheory.Limits.HasPullbacks C) × ((CategoryTheory.Subobject.map f).obj A ⟶ B) →\n                  Prop)\n                fst\n                (fun h snd =>\n                  Sigma.casesOn snd fun A snd =>\n                    Sigma.casesOn snd fun B snd =>\n                      Prod.casesOn snd fun fst x =>\n                        PLift.casesOn fst fun k =>\n                          have e := (CategoryTheory.Subobject.mapPullbackAdj f).homEquiv A B;\n                          e.symm (e x) = x)\n                snd",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapImagePullbackAdjunctions.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBAdjointexistsPullback),\n  Sigma.casesOn x fun C snd =>\n    Sigma.casesOn snd fun c snd =>\n      Sigma.casesOn snd fun X snd =>\n        Sigma.casesOn snd fun Y snd =>\n          Sigma.casesOn snd fun f snd =>\n            Sigma.casesOn snd fun fst snd =>\n              PLift.casesOn (motive := fun x =>\n                (A : CategoryTheory.Subobject X) ×\n                    (B : CategoryTheory.Subobject Y) ×\n                      PLift (CategoryTheory.Limits.HasPullbacks C) × ((CategoryTheory.Subobject.exists f).obj A ⟶ B) →\n                  Prop)\n                fst\n                (fun h snd =>\n                  Sigma.casesOn snd fun A snd =>\n                    Sigma.casesOn snd fun B snd =>\n                      Prod.casesOn snd fun fst x =>\n                        PLift.casesOn fst fun k =>\n                          have e := (CategoryTheory.Subobject.existsPullbackAdj f).homEquiv A B;\n                          e.symm (e x) = x)\n                snd",

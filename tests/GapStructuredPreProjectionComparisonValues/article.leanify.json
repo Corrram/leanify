@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapStructuredPreProjectionComparisonValues.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFStPrPjCoVlQInputOf C),\n  have i := CategoryTheory.StructuredArrow.map₂IsoPreEquivalenceInverseCompProj S.X S.Y S.u S.α;\n  CategoryTheory.CategoryStruct.comp i.hom i.inv =\n    CategoryTheory.CategoryStruct.id (CategoryTheory.StructuredArrow.map₂ S.u S.α)",

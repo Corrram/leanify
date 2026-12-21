@@ -149,7 +149,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB919.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (z : JBRingOverlapOf),\n  z.F.presheaf.totalQuotientPresheaf =\n    (z.F.presheaf.submonoidPresheafOfStalk fun x => nonZeroDivisors ↑(z.F.presheaf.stalk x)).localizationPresheaf",
@@ -171,7 +171,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB919.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (z : JBRingOverlapOf),\n  (z.X.presheafToTopCommRing z.R).obj (Opposite.op z.U) =\n    TopCat.continuousFunctions (Opposite.op ((TopologicalSpace.Opens.toTopCat z.X).obj z.U)) z.R",
@@ -193,7 +193,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB919.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (z : JBRingOverlapOf), (TopCat.commRingYoneda.obj z.R).map z.f.op = TopCat.continuousFunctions.pullback z.f.op z.R",
@@ -215,7 +215,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB919.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (z : JBRingOverlapOf),\n  (TopCat.commRingYoneda.map z.φ).app (Opposite.op z.X) = TopCat.continuousFunctions.map (Opposite.op z.X) z.φ",
@@ -237,7 +237,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB919.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (z : JBRingOverlapOf),\n  CategoryTheory.CategoryStruct.comp (TopCat.continuousFunctions.pullback z.f.op z.R)\n      (TopCat.continuousFunctions.map (Opposite.op z.X) z.φ) =\n    CategoryTheory.CategoryStruct.comp (TopCat.continuousFunctions.map (Opposite.op z.X) z.φ)\n      (TopCat.continuousFunctions.pullback z.f.op z.R)",

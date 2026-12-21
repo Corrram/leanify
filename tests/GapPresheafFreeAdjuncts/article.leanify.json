@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapPresheafFreeAdjuncts.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (X : Type) [inst : SmallCategory X] (f : FreePresheafAssignment X),\n  ⟨⟨f.fst, ⟨f.snd.fst, ⟨f.snd.snd.fst, PresheafOfModules.freeObjDesc f.snd.snd.snd⟩⟩⟩.fst,\n      ⟨⟨f.fst, ⟨f.snd.fst, ⟨f.snd.snd.fst, PresheafOfModules.freeObjDesc f.snd.snd.snd⟩⟩⟩.snd.fst,\n        ⟨⟨f.fst, ⟨f.snd.fst, ⟨f.snd.snd.fst, PresheafOfModules.freeObjDesc f.snd.snd.snd⟩⟩⟩.snd.snd.fst,\n          PresheafOfModules.freeHomEquiv\n            ⟨f.fst, ⟨f.snd.fst, ⟨f.snd.snd.fst, PresheafOfModules.freeObjDesc f.snd.snd.snd⟩⟩⟩.snd.snd.snd⟩⟩⟩ =\n    f",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapPresheafFreeAdjuncts.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (X : Type) [inst : SmallCategory X] (f : FreePresheafLinear X),\n  ⟨f.fst,\n      ⟨f.snd.fst,\n        ⟨f.snd.snd.fst, ((PresheafOfModules.freeAdjunction f.fst).homEquiv f.snd.fst f.snd.snd.fst) f.snd.snd.snd⟩⟩⟩ =\n    ⟨f.fst, ⟨f.snd.fst, ⟨f.snd.snd.fst, PresheafOfModules.freeHomEquiv f.snd.snd.snd⟩⟩⟩",

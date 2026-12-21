@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapCocycleShiftCoordinates.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBShiftCocycleCoordinate),\n  Sigma.casesOn x fun C snd =>\n    Sigma.casesOn snd fun c snd =>\n      Sigma.casesOn snd fun a snd =>\n        Sigma.casesOn snd fun K snd =>\n          Sigma.casesOn snd fun L snd =>\n            Sigma.casesOn snd fun n x =>\n              have e := CochainComplex.HomComplex.Cocycle.equivHomShift' n (-n) ⋯;\n              e.symm (e x) = x",

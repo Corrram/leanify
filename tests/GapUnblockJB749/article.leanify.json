@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB749.Proofs",
    "meaningful": "True",
    "lean": "∀ (K : Type) [inst : NormedField K] (p : JBCauchyRootOf K), ‖p.z‖₊ < p.p.cauchyBound",
    "justification": "GapUnblockJB749.Proofs.proof0",

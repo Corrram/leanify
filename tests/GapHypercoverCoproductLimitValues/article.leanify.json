@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapHypercoverCoproductLimitValues.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFHyCpLiVaQInputOf C),\n  have a := S.E.isLimitMultiforkEquivIsLimitFork S.u S.v S.P;\n  have b := S.E.isLimitSigmaOfIsColimitEquiv S.u S.v S.P;\n  a.symm (a S.h) = S.h ∧ b (b.symm S.h) = S.h",

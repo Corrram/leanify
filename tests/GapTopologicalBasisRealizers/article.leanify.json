@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapTopologicalBasisRealizers.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBTopologyReindex),\n  Prod.casesOn x fun b snd =>\n    Prod.casesOn snd fun e i =>\n      (b.toRealizer.ofEquiv e).F.f i = b.f (e.symm i) ∧ (Ctop.ofEquiv e b).f i = b.f (e.symm i)",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapTopologicalBasisRealizers.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBTopologyNeighborhood),\n  Sigma.casesOn x fun t snd =>\n    Sigma.casesOn snd fun x snd =>\n      Subtype.casesOn snd fun s property =>\n        And.casesOn property fun ho hx => (Ctop.Realizer.id.nhds x).F.f ⟨⟨s, ho⟩, hx⟩ = s",

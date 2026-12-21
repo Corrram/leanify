@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapTransfiniteLimitStageFillers.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFTrLiStFQInputOf C),\n  (CategoryTheory.HasLiftingProperty.transfiniteComposition.wellOrderInductionData.lift ⋯ S.B).f' =\n    CategoryTheory.HasLiftingProperty.transfiniteComposition.wellOrderInductionData.liftHom ⋯ S.B",

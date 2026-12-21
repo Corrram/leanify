@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapOpenSchemeLimitCones.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBSchemeOpenCone),\n  Sigma.casesOn x fun J snd =>\n    Sigma.casesOn snd fun k snd =>\n      Sigma.casesOn snd fun D snd =>\n        Sigma.casesOn snd fun c snd =>\n          Sigma.casesOn snd fun i U =>\n            (AlgebraicGeometry.opensCone D c i U).pt = ↑((TopologicalSpace.Opens.map (c.π.app i).base).obj U)",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapOpenSchemeLimitCones.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBSchemeOpenLimit),\n  Sigma.casesOn x fun J snd =>\n    Sigma.casesOn snd fun k snd =>\n      Sigma.casesOn snd fun D snd =>\n        Sigma.casesOn snd fun c snd =>\n          Prod.casesOn snd fun h snd =>\n            Prod.casesOn snd fun q snd =>\n              Sigma.casesOn snd fun i U =>\n                (AlgebraicGeometry.isLimitOpensCone D c h i U).lift (AlgebraicGeometry.opensCone D c i U) =\n                  CategoryTheory.CategoryStruct.id (AlgebraicGeometry.opensCone D c i U).pt",

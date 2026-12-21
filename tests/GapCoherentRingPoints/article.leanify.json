@@ -70,7 +70,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapCoherentRingPoints.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (D : CoherentRingInput), ⟨D, (DirectLimit.map₀MonoidHom D.f) D.v⟩ = ⟨D, (DirectLimit.map₀RingHom D.f) D.v⟩",
@@ -91,7 +91,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapCoherentRingPoints.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (D : CoherentRingInput), ⟨D, (DirectLimit.map₀AddMonoidHom D.f) D.v⟩ = ⟨D, (DirectLimit.map₀RingHom D.f) D.v⟩",

@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapObjectPropertyLimitWeakeningValues.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFObPrLiWeVQInputOf C),\n  (S.L.ofLE ⋯).toLimitPresentation = S.L.toLimitPresentation",

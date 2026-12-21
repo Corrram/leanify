@@ -96,7 +96,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1086.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (z : JBPrincipalDescentOf),\n  (let x := z.p;\n    have x_1 := ⋯;\n    z.w ((Alexandrov.generator (iSup z.U)).obj z.f)) =\n    have x := z.p;\n    have x := ⋯;\n    z.w z.f.right",
@@ -118,7 +118,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1086.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (z : JBPrincipalDescentOf),\n  let x := z.p;\n  have x_1 := ⋯;\n  (Opposite.unop ((Alexandrov.projSup z.U).obj z.f)).obj = Alexandrov.principalOpen z.f.right",
@@ -140,7 +140,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1086.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (z : JBPrincipalDescentOf),\n  let x := z.p;\n  have x_1 := ⋯;\n  ∃ i, Alexandrov.principalOpen z.f.right ≤ z.U i",

@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapTerminalFunctorArrowValues.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFTerFnArQInputOf C),\n  S.f = (CategoryTheory.Limits.IsTerminal.isTerminalObj S.F S.X S.h).from S.Y",

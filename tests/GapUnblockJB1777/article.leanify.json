@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1777.Proofs",
    "meaningful": "True",
    "lean": "∀ (z : JBTransferSpanningClassOf),\n  have x := z.m;\n  (z.w.mono' ⋯).set z.n ∈ z.D",
    "justification": "GapUnblockJB1777.Proofs.proof0",
@@ -92,7 +92,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1777.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (z : JBTransferSpanningClassOf),\n  have x := z.m;\n  z.μ ((z.w.mono' ⋯).set z.n) < ⊤",

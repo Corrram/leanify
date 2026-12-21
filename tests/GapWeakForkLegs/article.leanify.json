@@ -97,7 +97,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapWeakForkLegs.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBWeakForkLeg0),\n  Sigma.casesOn x fun C snd =>\n    Sigma.casesOn snd fun c snd =>\n      Sigma.casesOn snd fun X snd =>\n        Sigma.casesOn snd fun Y snd =>\n          Sigma.casesOn snd fun f snd =>\n            Sigma.casesOn snd fun g snd =>\n              Sigma.casesOn snd fun a snd =>\n                Prod.casesOn snd fun h d =>\n                  have w := CategoryTheory.Limits.Fork.IsWeakLimit.mk a h.lift ⋯;\n                  CategoryTheory.CategoryStruct.comp (w.lift d) a.ι = d.ι",
@@ -119,7 +119,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapWeakForkLegs.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBWeakForkLeg1),\n  Sigma.casesOn x fun C snd =>\n    Sigma.casesOn snd fun c snd =>\n      Sigma.casesOn snd fun X snd =>\n        Sigma.casesOn snd fun Y snd =>\n          Sigma.casesOn snd fun f snd =>\n            Sigma.casesOn snd fun g snd =>\n              Sigma.casesOn snd fun a snd =>\n                Prod.casesOn snd fun h d =>\n                  have w := CategoryTheory.Limits.Fork.IsWeakLimit.mk' a fun u => ⟨h.lift u, ⋯⟩;\n                  CategoryTheory.CategoryStruct.comp (w.lift d) a.ι = d.ι",
@@ -141,7 +141,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapWeakForkLegs.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBWeakForkLeg2),\n  Sigma.casesOn x fun C snd =>\n    Sigma.casesOn snd fun c snd =>\n      Sigma.casesOn snd fun X snd =>\n        Sigma.casesOn snd fun Y snd =>\n          Sigma.casesOn snd fun f snd =>\n            Sigma.casesOn snd fun g snd =>\n              Prod.casesOn snd fun fst d =>\n                PLift.casesOn fst fun h =>\n                  have w := CategoryTheory.Limits.weakEqualizerIsWeakEqualizer f g;\n                  CategoryTheory.CategoryStruct.comp (w.lift d) (CategoryTheory.Limits.weakEqualizer.ι f g) = d.ι",

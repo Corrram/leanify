@@ -97,7 +97,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapElementaryWitnessConditions.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBDefinableTest),\n  Sigma.casesOn x fun L snd =>\n    Sigma.casesOn snd fun s snd => Subtype.casesOn snd fun A h => ↑h.toElementarySubstructure = A",
@@ -119,7 +119,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapElementaryWitnessConditions.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBFullElementary),\n  Sigma.casesOn x fun L s =>\n    have p := ⊤.toElementarySubstructure ⋯;\n    ∀ (x : ℕ), x ∈ p",
@@ -141,7 +141,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapElementaryWitnessConditions.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBSkolemElementary), Sigma.casesOn x fun L snd => Sigma.casesOn snd fun s p => ↑p.elementarySkolem₁Reduct = ↑p",

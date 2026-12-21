@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapLocalSurjectivitySieves.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFLcSrSvQInputOf C),\n  CategoryTheory.Sheaf.IsLocallySurjective S.f → CategoryTheory.Presheaf.imageSieve S.f.hom S.s ∈ S.J S.X",

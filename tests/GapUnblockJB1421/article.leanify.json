@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1421.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (z : JBRealRegularTemperedOf),\n  (Function.HasTemperateGrowth.toTemperedDistribution MeasureTheory.volume ⋯) (z.g + z.k) =\n    (Function.HasTemperateGrowth.toTemperedDistribution MeasureTheory.volume ⋯) z.g +\n      (Function.HasTemperateGrowth.toTemperedDistribution MeasureTheory.volume ⋯) z.k",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1421.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (z : JBRealRegularTemperedOf),\n  (Function.HasTemperateGrowth.toTemperedDistribution MeasureTheory.volume ⋯) (z.c • z.g) =\n    z.c • (Function.HasTemperateGrowth.toTemperedDistribution MeasureTheory.volume ⋯) z.g",

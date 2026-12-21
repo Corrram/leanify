@@ -149,7 +149,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapCoproductWordHeads.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (M : Type) [inst : Monoid M] (I : Type) (w : MonoidWordData I M) (i : I),\n  Monoid.CoprodI.Word.rcons ⟨i, (Monoid.CoprodI.Word.equivPair i) w⟩.snd = w",
@@ -171,7 +171,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapCoproductWordHeads.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (M : Type) [inst : Monoid M] (I : Type) (x : StrictCopySplit I M),\n  Monoid.CoprodI.Word.rcons (↑x).snd = Monoid.CoprodI.Word.cons (↑x).snd.head (↑x).snd.tail ⋯ ⋯",
@@ -193,7 +193,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapCoproductWordHeads.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (M : Type) [inst : Monoid M] (I : Type) (w : MonoidWordData I M),\n  (Monoid.CoprodI.Word.consRecOn w 1 fun i m x x_1 x_2 a => Monoid.CoprodI.of m * a) = Monoid.CoprodI.Word.prod w",

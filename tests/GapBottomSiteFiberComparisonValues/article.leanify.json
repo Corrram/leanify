@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapBottomSiteFiberComparisonValues.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFBoSiFiCoVQInputOf C),\n  have e := CategoryTheory.GrothendieckTopology.pointBotPresheafFiberIso S.X S.D;\n  CategoryTheory.CategoryStruct.comp (S.f.app (Opposite.op S.X)) (e.inv.app S.G) =\n    CategoryTheory.CategoryStruct.comp (e.inv.app S.F)\n      ((CategoryTheory.GrothendieckTopology.pointBot S.X).presheafFiber.map S.f)",

@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapCoveringDescentArrowRecoveryValues.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFCoDeArReVQInputOf C),\n  (S.F.fullyFaithfulToDescentData S.a ⋯).preimage ((S.F.toDescentData S.a).map S.u) = S.u",

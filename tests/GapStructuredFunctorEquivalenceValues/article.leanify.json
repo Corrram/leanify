@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapStructuredFunctorEquivalenceValues.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFStrFunEqVlQInputOf C),\n  have e := CategoryTheory.StructuredArrow.map₂Iso S.a S.t S.u S.v ⋯ ⋯ ⋯ ⋯;\n  (e.functor.obj S.A).right = S.F.functor.obj S.A.right",

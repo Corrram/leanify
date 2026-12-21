@@ -123,7 +123,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapDisjointBinarySummands.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBDisjointBinary),\n  Sigma.casesOn x fun C snd =>\n    Sigma.casesOn snd fun c snd =>\n      Sigma.casesOn snd fun X snd =>\n        Sigma.casesOn snd fun Y snd =>\n          Sigma.casesOn snd fun fst snd =>\n            PLift.casesOn fst fun d =>\n              Sigma.casesOn snd fun fst snd =>\n                PLift.casesOn (motive := fun x =>\n                  PLift\n                      (CategoryTheory.Limits.HasPullback CategoryTheory.Limits.coprod.inl\n                        CategoryTheory.Limits.coprod.inr) →\n                    Prop)\n                  fst\n                  (fun k snd =>\n                    PLift.casesOn snd fun l =>\n                      have h := CategoryTheory.Limits.IsInitial.ofBinaryCoproductDisjoint;\n                      h.to\n                          (CategoryTheory.Limits.pullback CategoryTheory.Limits.coprod.inl\n                            CategoryTheory.Limits.coprod.inr) =\n                        CategoryTheory.CategoryStruct.id\n                          (CategoryTheory.Limits.pullback CategoryTheory.Limits.coprod.inl\n                            CategoryTheory.Limits.coprod.inr))\n                  snd",
@@ -145,7 +145,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapDisjointBinarySummands.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBDisjointBinaryColimit),\n  Sigma.casesOn x fun C snd =>\n    Sigma.casesOn snd fun c snd =>\n      Sigma.casesOn snd fun X snd =>\n        Sigma.casesOn snd fun Y snd =>\n          Sigma.casesOn snd fun fst snd =>\n            PLift.casesOn fst fun d =>\n              Sigma.casesOn snd fun Z snd =>\n                Sigma.casesOn snd fun f snd =>\n                  Sigma.casesOn snd fun g snd =>\n                    Prod.casesOn snd fun fst h =>\n                      PLift.casesOn fst fun l =>\n                        have h := CategoryTheory.Limits.IsInitial.ofBinaryCoproductDisjointOfIsColimit h;\n                        h.to (CategoryTheory.Limits.pullback f g) =\n                          CategoryTheory.CategoryStruct.id (CategoryTheory.Limits.pullback f g)",
@@ -167,7 +167,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapDisjointBinarySummands.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBDisjointBinaryLimit),\n  Sigma.casesOn x fun C snd =>\n    Sigma.casesOn snd fun c snd =>\n      Sigma.casesOn snd fun X snd =>\n        Sigma.casesOn snd fun Y snd =>\n          Sigma.casesOn snd fun fst snd =>\n            PLift.casesOn fst fun d =>\n              Sigma.casesOn snd fun fst snd =>\n                PLift.casesOn (motive := fun x =>\n                  (s :\n                      CategoryTheory.Limits.PullbackCone CategoryTheory.Limits.coprod.inl\n                        CategoryTheory.Limits.coprod.inr) ×\n                      CategoryTheory.Limits.IsLimit s →\n                    Prop)\n                  fst\n                  (fun k snd =>\n                    Sigma.casesOn snd fun s h =>\n                      have h := CategoryTheory.Limits.IsInitial.ofBinaryCoproductDisjointOfIsLimit s h;\n                      h.to s.pt = CategoryTheory.CategoryStruct.id s.pt)\n                  snd",
@@ -189,7 +189,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapDisjointBinarySummands.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBDisjointBinaryBoth),\n  Sigma.casesOn x fun C snd =>\n    Sigma.casesOn snd fun c snd =>\n      Sigma.casesOn snd fun X snd =>\n        Sigma.casesOn snd fun Y snd =>\n          Sigma.casesOn snd fun fst snd =>\n            PLift.casesOn fst fun d =>\n              Sigma.casesOn snd fun t snd =>\n                Sigma.casesOn snd fun s snd =>\n                  Prod.casesOn snd fun h k =>\n                    have h := CategoryTheory.Limits.IsInitial.ofBinaryCoproductDisjointOfIsColimitOfIsLimit h k;\n                    h.to s.pt = CategoryTheory.CategoryStruct.id s.pt",

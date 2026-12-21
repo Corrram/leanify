@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapChosenExtremalObjects.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBChosenExtremalInitial),\n  Sigma.casesOn x fun C snd =>\n    Sigma.casesOn snd fun c snd =>\n      Sigma.casesOn snd fun X snd =>\n        Prod.casesOn snd fun fst k =>\n          PLift.casesOn fst fun h =>\n            have e := CategoryTheory.Limits.initialIsoIsInitial k;\n            CategoryTheory.CategoryStruct.comp e.hom e.inv = CategoryTheory.CategoryStruct.id (⊥_ C)",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapChosenExtremalObjects.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBChosenExtremalTerminal),\n  Sigma.casesOn x fun C snd =>\n    Sigma.casesOn snd fun c snd =>\n      Sigma.casesOn snd fun X snd =>\n        Prod.casesOn snd fun fst k =>\n          PLift.casesOn fst fun h =>\n            have e := CategoryTheory.Limits.terminalIsoIsTerminal k;\n            CategoryTheory.CategoryStruct.comp e.inv e.hom = CategoryTheory.CategoryStruct.id X",

@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapRepresentableSliceYonedaValues.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFReSlYoVQInputOf C),\n  (CategoryTheory.CostructuredArrow.toOverCompYoneda S.A S.X).hom.app (Opposite.op S.Y) =\n    ((CategoryTheory.CostructuredArrow.toOverCompCoyoneda S.A).hom.app (Opposite.op S.Y)).app S.X",

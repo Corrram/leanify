@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapAlgebraCoalgebraArrows.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFAlCoMpQInputOf C),\n  ((CategoryTheory.Endofunctor.Adjunction.algebraCoalgebraEquiv S.a).functor.map S.f).f = S.f.f",

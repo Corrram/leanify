@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapQuiverPushMaps.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBQuiverPushFactor),\n  Sigma.casesOn x fun V snd =>\n    Sigma.casesOn snd fun W snd =>\n      Sigma.casesOn snd fun T snd =>\n        Sigma.casesOn snd fun a snd =>\n          Sigma.casesOn snd fun b snd =>\n            Sigma.casesOn snd fun s snd =>\n              Sigma.casesOn snd fun F snd =>\n                Sigma.casesOn snd fun t h => Quiver.Push.of s ⋙q Quiver.Push.lift s F t ⋯ = F",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapQuiverPushMaps.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBQuiverTotalEdges),\n  Sigma.casesOn x fun V snd =>\n    Sigma.casesOn snd fun a H => Quiver.wideSubquiverEquivSetTotal.symm (Quiver.wideSubquiverEquivSetTotal H) = H",

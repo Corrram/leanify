@@ -97,7 +97,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapCompactlyGeneratedRepresentations.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBCompactlyGeneratedCounitPoint),\n  Sigma.casesOn x fun X x =>\n    have e := (CondensedSet.compactlyGeneratedAdjunctionCounitHomeo X.toTop).toEquiv;\n    e (e.symm x) = x",
@@ -119,7 +119,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapCompactlyGeneratedRepresentations.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBCompactlyGeneratedCondMap),\n  Sigma.casesOn x fun X snd =>\n    Sigma.casesOn snd fun Y g =>\n      CondensedSet.fullyFaithfulCompactlyGeneratedToCondensedSet.preimage\n          (CondensedSet.compactlyGeneratedToCondensedSet.map g) =\n        g",
@@ -141,7 +141,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapCompactlyGeneratedRepresentations.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBCompactlyGeneratedCounit),\n  have S := x;\n  CategoryTheory.CategoryStruct.comp (CondensedSet.compactlyGeneratedAdjunctionCounitIso S).inv\n      (CondensedSet.compactlyGeneratedAdjunctionCounitIso S).hom =\n    CategoryTheory.CategoryStruct.id S",

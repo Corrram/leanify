@@ -123,7 +123,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapSymmetricPowerMembership.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBSymMembership), Sigma.casesOn x fun n snd => Prod.casesOn snd fun s m => m ∈ s.sym n ↔ ∀ a ∈ m, a ∈ s",
@@ -145,7 +145,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapSymmetricPowerMembership.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBSymOption), Sigma.casesOn x fun n s => SymOptionSuccEquiv.decode (SymOptionSuccEquiv.encode s) = s",
@@ -167,7 +167,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapSymmetricPowerMembership.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBSymTransportation),\n  Sigma.casesOn x fun n snd =>\n    Sigma.casesOn snd fun m snd =>\n      Subtype.casesOn snd fun k property => And.casesOn property fun h e => ↑((Sym.cast e) (Sym.mk m h)) = m",
@@ -189,7 +189,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapSymmetricPowerMembership.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBListSymmetricPairs),\n  have l := x;\n  List.map (⇑(Sym2.equivSym ℕ)) (List.sym2 l) = List.sym 2 l",

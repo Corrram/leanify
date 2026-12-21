@@ -123,7 +123,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapSemidirectTransport.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (N : Type) [inst : Group N] (G : Type) [inst_1 : Group G] (x : SemidirectElementData G N)\n  (D : SemidirectTransportData G N),\n  D.1 = x →\n    (have f := D.2.1;\n      have g := D.2.2;\n      let ψ := (↑(MulAut.congr f)).comp (D.1.fst.comp ↑g.symm);\n      ⟨ψ, (SemidirectProduct.congr' f g) D.1.snd⟩) =\n      let f := D.2.1;\n      let g := D.2.2;\n      let ψ := (↑(MulAut.congr f)).comp (D.1.fst.comp ↑g.symm);\n      ⟨ψ, (SemidirectProduct.congr f g ⋯) D.1.snd⟩",
@@ -145,7 +145,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapSemidirectTransport.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (N : Type) [inst : Group N] (G : Type) [inst_1 : Group G] (x : SemidirectElementData G N)\n  (D : SemidirectTransportData G N),\n  D.1 = x →\n    (let f := D.2.1;\n      let g := D.2.2;\n      let ψ := (↑(MulAut.congr f)).comp (D.1.fst.comp ↑g.symm);\n      ⟨ψ, (SemidirectProduct.map f.toMonoidHom g.toMonoidHom ⋯) D.1.snd⟩) =\n      let f := D.2.1;\n      let g := D.2.2;\n      let ψ := (↑(MulAut.congr f)).comp (D.1.fst.comp ↑g.symm);\n      ⟨ψ, (SemidirectProduct.congr f g ⋯) D.1.snd⟩",

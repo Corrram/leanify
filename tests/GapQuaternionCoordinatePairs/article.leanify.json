@@ -149,7 +149,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapQuaternionCoordinatePairs.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (R : Type) [inst : CommRing R] (q : Quaternion R),\n  (have v := (Quaternion.equivTuple R) q;\n    ((v 0, v 1), v 2, v 3)) =\n    have v := (Quaternion.equivProd R) q;\n    ((v.1, v.2.1), v.2.2.1, v.2.2.2)",
@@ -171,7 +171,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapQuaternionCoordinatePairs.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (R : Type) [inst : CommRing R] (q : Quaternion R),\n  (have z := MulOpposite.unop (Quaternion.starAe q);\n    ((z.re, z.imI), z.imJ, z.imK)) =\n    have z := Star.star q;\n    ((z.re, z.imI), z.imJ, z.imK)",
@@ -193,7 +193,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapQuaternionCoordinatePairs.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (R : Type) [inst : CommRing R] (q : GeneralQuaternionData R),\n  (have v := (QuaternionAlgebra.addEquivTuple q.fst q.snd.fst q.snd.snd.fst) q.snd.snd.snd;\n    ((v 0, v 1), v 2, v 3)) =\n    have v := (QuaternionAlgebra.equivProd q.fst q.snd.fst q.snd.snd.fst) q.snd.snd.snd;\n    ((v.1, v.2.1), v.2.2.1, v.2.2.2)",
@@ -215,7 +215,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapQuaternionCoordinatePairs.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (R : Type) [inst : CommRing R] (q : GeneralQuaternionData R),\n  (have v := (QuaternionAlgebra.addEquivProd q.fst q.snd.fst q.snd.snd.fst) q.snd.snd.snd;\n    ((v.1, v.2.1), v.2.2.1, v.2.2.2)) =\n    have v := (QuaternionAlgebra.equivProd q.fst q.snd.fst q.snd.snd.fst) q.snd.snd.snd;\n    ((v.1, v.2.1), v.2.2.1, v.2.2.2)",
@@ -237,7 +237,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapQuaternionCoordinatePairs.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (R : Type) [inst : CommRing R] (q : GeneralQuaternionData R),\n  (have z := MulOpposite.unop (QuaternionAlgebra.starAe q.snd.snd.snd);\n    ((z.re, z.imI), z.imJ, z.imK)) =\n    have z := Star.star q.snd.snd.snd;\n    ((z.re, z.imI), z.imJ, z.imK)",

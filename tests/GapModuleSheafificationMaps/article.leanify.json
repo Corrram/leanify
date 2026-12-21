@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapModuleSheafificationMaps.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (X : Type) [inst : SmallCategory X] (f : ModuleExtensionBefore X),\n  (let d :=\n      (let d := f.fst;\n        ⟨d, (PresheafOfModules.sheafifyHomEquiv d.α d.φ).symm f.snd⟩).fst;\n    ⟨d,\n      (PresheafOfModules.sheafifyHomEquiv d.α d.φ)\n        (let d := f.fst;\n          ⟨d, (PresheafOfModules.sheafifyHomEquiv d.α d.φ).symm f.snd⟩).snd⟩) =\n    f",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapModuleSheafificationMaps.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (X : Type) [inst : SmallCategory X] (f : ModuleExtensionAfter X),\n  (let d := f.fst;\n    ⟨d, (PresheafOfModules.sheafifyHomEquiv' d.α d.φ ⋯) f.snd.val⟩) =\n    let d := f.fst;\n    ⟨d, (PresheafOfModules.sheafifyHomEquiv d.α d.φ) f.snd⟩",

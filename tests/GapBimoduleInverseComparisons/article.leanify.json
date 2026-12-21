@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapBimoduleInverseComparisons.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFBiMoInVQInputOf C), (Bimod.isoOfIso S.e ⋯ ⋯).inv.hom = S.e.inv",

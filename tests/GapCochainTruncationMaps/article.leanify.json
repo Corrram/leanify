@@ -175,7 +175,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapCochainTruncationMaps.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] [inst_1 : CategoryTheory.Abelian C] (x : CochainTruncationInput C),\n  (have f := x.snd.snd.1;\n    let e := ComplexShape.embeddingUpIntGE x.snd.snd.2.1;\n    have i := x.snd.snd.2.2;\n    ⟨(HomologicalComplex.truncGE x.fst e).X (e.f i),\n      ⟨(HomologicalComplex.truncGE x.snd.fst e).X (e.f i), (HomologicalComplex.truncGEMap f e).f (e.f i)⟩⟩) =\n    have f := x.snd.snd.1;\n    let e := ComplexShape.embeddingUpIntGE x.snd.snd.2.1;\n    have i := x.snd.snd.2.2;\n    ⟨((e.truncGEFunctor C).obj x.fst).X (e.f i),\n      ⟨((e.truncGEFunctor C).obj x.snd.fst).X (e.f i), ((e.truncGEFunctor C).map f).f (e.f i)⟩⟩",
@@ -197,7 +197,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapCochainTruncationMaps.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] [inst_1 : CategoryTheory.Abelian C] (x : CochainTruncationInput C),\n  (have f := x.snd.snd.1;\n    let e := ComplexShape.embeddingUpIntGE x.snd.snd.2.1;\n    have i := x.snd.snd.2.2;\n    ⟨(HomologicalComplex.truncGE' x.fst e).X i,\n      ⟨(HomologicalComplex.truncGE' x.snd.fst e).X i, (HomologicalComplex.truncGE'Map f e).f i⟩⟩) =\n    have f := x.snd.snd.1;\n    let e := ComplexShape.embeddingUpIntGE x.snd.snd.2.1;\n    have i := x.snd.snd.2.2;\n    ⟨((e.truncGE'Functor C).obj x.fst).X i,\n      ⟨((e.truncGE'Functor C).obj x.snd.fst).X i, ((e.truncGE'Functor C).map f).f i⟩⟩",
@@ -219,7 +219,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapCochainTruncationMaps.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] [inst_1 : CategoryTheory.Abelian C] (x : CochainTruncationInput C),\n  (have f := x.snd.snd.1;\n    let e := ComplexShape.embeddingUpIntLE x.snd.snd.2.1;\n    have i := x.snd.snd.2.2;\n    ⟨(HomologicalComplex.truncLE x.fst e).X (e.f i),\n      ⟨(HomologicalComplex.truncLE x.snd.fst e).X (e.f i), (HomologicalComplex.truncLEMap f e).f (e.f i)⟩⟩) =\n    have f := x.snd.snd.1;\n    let e := ComplexShape.embeddingUpIntLE x.snd.snd.2.1;\n    have i := x.snd.snd.2.2;\n    ⟨((e.truncLEFunctor C).obj x.fst).X (e.f i),\n      ⟨((e.truncLEFunctor C).obj x.snd.fst).X (e.f i), ((e.truncLEFunctor C).map f).f (e.f i)⟩⟩",
@@ -241,7 +241,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapCochainTruncationMaps.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] [inst_1 : CategoryTheory.Abelian C] (x : CochainTruncationInput C),\n  (have f := x.snd.snd.1;\n    let e := ComplexShape.embeddingUpIntLE x.snd.snd.2.1;\n    have i := x.snd.snd.2.2;\n    ⟨(HomologicalComplex.truncLE' x.fst e).X i,\n      ⟨(HomologicalComplex.truncLE' x.snd.fst e).X i, (HomologicalComplex.truncLE'Map f e).f i⟩⟩) =\n    have f := x.snd.snd.1;\n    let e := ComplexShape.embeddingUpIntLE x.snd.snd.2.1;\n    have i := x.snd.snd.2.2;\n    ⟨((e.truncLE'Functor C).obj x.fst).X i,\n      ⟨((e.truncLE'Functor C).obj x.snd.fst).X i, ((e.truncLE'Functor C).map f).f i⟩⟩",

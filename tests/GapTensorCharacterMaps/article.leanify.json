@@ -70,7 +70,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapTensorCharacterMaps.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (D : TensorCharacterMap), ⟨D.fst, CharacterModule.uncurry D.snd⟩ = ⟨D.fst, CharacterModule.homEquiv D.snd⟩",
@@ -92,7 +92,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapTensorCharacterMaps.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (D : TensorCharacterMap),\n  ⟨⟨D.fst, CharacterModule.homEquiv D.snd⟩.fst, CharacterModule.curry ⟨D.fst, CharacterModule.homEquiv D.snd⟩.snd⟩ = D",

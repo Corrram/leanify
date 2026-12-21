@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapRelativeYonedaColimitValues.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFReYoCoVlQInputOf C),\n  have i := CategoryTheory.CostructuredArrow.toOverCompYonedaColimit S.F;\n  CategoryTheory.CategoryStruct.comp i.hom i.inv =\n    CategoryTheory.CategoryStruct.id\n      ((CategoryTheory.CostructuredArrow.toOver CategoryTheory.yoneda S.A).op.comp\n        (CategoryTheory.yoneda.obj (CategoryTheory.Limits.colimit S.F)))",

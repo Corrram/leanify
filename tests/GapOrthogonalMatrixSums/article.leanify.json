@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapOrthogonalMatrixSums.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFOrMaSuQInputOf C),\n  have e := ⋯.matrixDecompositionAddEquiv;\n  e (S.u + S.v) = e S.u + e S.v",

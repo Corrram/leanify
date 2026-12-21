@@ -97,7 +97,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapLocalSupportTests.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBIdealSupportChart),\n  Sigma.casesOn x fun X snd =>\n    Prod.casesOn snd fun I U =>\n      AlgebraicGeometry.Scheme.IdealSheafData.Simps.coe_support I ∩ ↑↑U = X.zeroLocus ↑(I.ideal U) ∩ ↑↑U",
@@ -119,7 +119,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapLocalSupportTests.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBIdealSupportRebuild),\n  Sigma.casesOn x fun X I => AlgebraicGeometry.Scheme.IdealSheafData.mkOfMemSupportIff I.ideal ⋯ I.supportSet ⋯ = I",
@@ -141,7 +141,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapLocalSupportTests.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBKernelFunctorObj),\n  Sigma.casesOn x fun X Y => X.kerFunctor.obj (Opposite.op Y) = AlgebraicGeometry.Scheme.Hom.ker Y.hom",

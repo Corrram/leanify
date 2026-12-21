@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapSmallHomShiftComparisonValues.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFSmHoShCoVlQInputOf C),\n  (CategoryTheory.Localization.SmallHom.equiv S.W S.L) (S.f.shift S.a) =\n    CategoryTheory.CategoryStruct.comp ((CategoryTheory.Functor.commShiftIso S.L S.a).hom.app S.X)\n      (CategoryTheory.CategoryStruct.comp\n        ((CategoryTheory.shiftFunctor S.D S.a).map ((CategoryTheory.Localization.SmallHom.equiv S.W S.L) S.f))\n        ((CategoryTheory.Functor.commShiftIso S.L S.a).inv.app S.Y))",

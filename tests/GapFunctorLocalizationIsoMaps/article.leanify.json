@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapFunctorLocalizationIsoMaps.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFFuLoIsMQInputOf C),\n  (CategoryTheory.Localization.liftNatIso S.L S.W S.F S.G S.P S.Q S.e).hom.app S.X =\n    (CategoryTheory.Localization.liftNatTrans S.L S.W S.F S.G S.P S.Q S.e.hom).app S.X",

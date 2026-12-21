@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapMultiplicativeOrbitRefinement.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (D : MultiplicativeRefinementNested),\n  ⟨⟨D.fst, (MulAction.equivSubgroupOrbits D.fst.X D.fst.H).symm D.snd⟩.fst,\n      (MulAction.equivSubgroupOrbits ⟨D.fst, (MulAction.equivSubgroupOrbits D.fst.X D.fst.H).symm D.snd⟩.fst.X\n          ⟨D.fst, (MulAction.equivSubgroupOrbits D.fst.X D.fst.H).symm D.snd⟩.fst.H)\n        ⟨D.fst, (MulAction.equivSubgroupOrbits D.fst.X D.fst.H).symm D.snd⟩.snd⟩ =\n    D",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapMultiplicativeOrbitRefinement.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (D : MultiplicativeRefinementNested),\n  ⟨⟨D.fst, ⟨D.snd.fst, (MulAction.equivSubgroupOrbitsSetoidComap D.fst.H D.snd.fst) D.snd.snd⟩⟩.fst,\n      ⟨⟨D.fst, ⟨D.snd.fst, (MulAction.equivSubgroupOrbitsSetoidComap D.fst.H D.snd.fst) D.snd.snd⟩⟩.snd.fst,\n        (MulAction.equivSubgroupOrbitsSetoidComap\n              ⟨D.fst, ⟨D.snd.fst, (MulAction.equivSubgroupOrbitsSetoidComap D.fst.H D.snd.fst) D.snd.snd⟩⟩.fst.H\n              ⟨D.fst, ⟨D.snd.fst, (MulAction.equivSubgroupOrbitsSetoidComap D.fst.H D.snd.fst) D.snd.snd⟩⟩.snd.fst).symm\n          ⟨D.fst, ⟨D.snd.fst, (MulAction.equivSubgroupOrbitsSetoidComap D.fst.H D.snd.fst) D.snd.snd⟩⟩.snd.snd⟩⟩ =\n    D",

@@ -70,7 +70,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1680.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (z : JBCellTowerComparisonOf),\n  z.v ((HomotopicalAlgebra.RelativeCellComplex.transfiniteCompositionOfShape z.g z.c).F.obj z.n) = z.v (z.c.F.obj z.n)",
@@ -92,7 +92,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1680.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (z : JBCellTowerComparisonOf),\n  (HomotopicalAlgebra.RelativeCellComplex.transfiniteCompositionOfShape z.g z.c).F = z.c.F",

@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapQuotientNaturalIsoLiftValues.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFQuNaIsoLiVQInputOf C),\n  (CategoryTheory.Quotient.natIsoLift S.R S.i).hom = CategoryTheory.Quotient.natTransLift S.R S.i.hom",

@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapStrongTransformationIdentityCells.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallBicategory C] (S : JFStrTrIdCeQInputOf C),\n  (CategoryTheory.Lax.StrongTrans.id S.F).naturality S.f =\n    CategoryTheory.Bicategory.leftUnitor (S.F.map S.f) ≪≫ (CategoryTheory.Bicategory.rightUnitor (S.F.map S.f)).symm",

@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1514.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (E : Type) [inst : TopologicalSpace E] (z : JBChosenGeneratingTopologyOf E),\n  (WithTopology.equiv E ((TopologicalSpace.gciGenerateFrom E).choice (OrderDual.toDual z.U) ⋯))\n      ((WithTopology.equiv E ((TopologicalSpace.gciGenerateFrom E).choice (OrderDual.toDual z.U) ⋯)).symm z.x) =\n    z.x",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1514.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (E : Type) [inst : TopologicalSpace E] (z : JBChosenGeneratingTopologyOf E),\n  (TopologicalSpace.gciGenerateFrom E).choice (OrderDual.toDual z.U) ⋯ = TopologicalSpace.generateFrom z.U",

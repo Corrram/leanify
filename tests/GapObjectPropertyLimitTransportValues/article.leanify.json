@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapObjectPropertyLimitTransportValues.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFObPrLiTrVQInputOf C), (S.L.ofIso S.e).toLimitPresentation = S.L.ofIso S.e",

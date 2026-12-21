@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapRightPointwisePostcompositionValues.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFRightPtPoCoVQInputOf C),\n  CategoryTheory.Functor.RightExtension.IsPointwiseRightKanExtension.postcompose S.G S.h S.X =\n    CategoryTheory.Functor.RightExtension.IsPointwiseRightKanExtensionAt.postcompose S.G (S.h S.X)",

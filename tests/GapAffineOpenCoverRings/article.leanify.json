@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapAffineOpenCoverRings.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBAffineCoverCharts),\n  Sigma.casesOn x fun X snd =>\n    Sigma.casesOn snd fun I snd =>\n      Sigma.casesOn snd fun U snd =>\n        Prod.casesOn snd fun h snd =>\n          Prod.casesOn snd fun k i =>\n            (AlgebraicGeometry.Scheme.AffineOpenCover.ofIsOpenCover U ⋯ ⋯).X i = X.presheaf.obj (Opposite.op (U i))",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapAffineOpenCoverRings.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBSchemeQuotientLift),\n  Sigma.casesOn x fun X snd =>\n    Sigma.casesOn snd fun A snd =>\n      Sigma.casesOn snd fun f snd =>\n        Subtype.casesOn snd fun I h =>\n          CategoryTheory.CategoryStruct.comp (AlgebraicGeometry.Scheme.Hom.liftQuotient f I h)\n              (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk I))) =\n            f",

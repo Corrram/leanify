@@ -97,7 +97,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapModulePresheafMaps.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBModuleUnderlyingArrow),\n  Sigma.casesOn x fun X snd =>\n    Sigma.casesOn snd fun M snd =>\n      Sigma.casesOn snd fun N f =>\n        AlgebraicGeometry.Scheme.Modules.Hom.mapPresheaf f = (AlgebraicGeometry.Scheme.Modules.toPresheaf X).map f",
@@ -119,7 +119,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapModulePresheafMaps.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBModuleArrowRecovery),\n  Sigma.casesOn x fun X snd =>\n    Sigma.casesOn snd fun M snd =>\n      Sigma.casesOn snd fun N f =>\n        AlgebraicGeometry.Scheme.Modules.fullyFaithfulToPresheafOfModules.preimage\n            ((AlgebraicGeometry.Scheme.Modules.toPresheafOfModules X).map f) =\n          f",
@@ -141,7 +141,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapModulePresheafMaps.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBModuleIdentityImage),\n  Sigma.casesOn x fun X snd =>\n    Prod.casesOn snd fun M U =>\n      AlgebraicGeometry.Scheme.Modules.Hom.app ((AlgebraicGeometry.Scheme.Modules.pushforwardId X).hom.app M) U =\n        CategoryTheory.CategoryStruct.id\n          (((AlgebraicGeometry.Scheme.Modules.pushforward (CategoryTheory.CategoryStruct.id X)).obj M).presheaf.obj\n            (Opposite.op U))",

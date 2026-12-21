@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapAdjunctionBicategoryAssociativity.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallBicategory C] (S : JFAdjBiAsQInputOf C),\n  (CategoryTheory.Bicategory.Adj.Bicategory.associator S.f S.g S.h).hom.τl =\n    (CategoryTheory.Bicategory.associator S.f.l S.g.l S.h.l).hom",

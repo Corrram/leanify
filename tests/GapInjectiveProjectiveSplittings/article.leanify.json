@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapInjectiveProjectiveSplittings.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBInjectiveExactSplitting),\n  Sigma.casesOn x fun C snd =>\n    Sigma.casesOn snd fun c snd =>\n      Sigma.casesOn snd fun a snd =>\n        Sigma.casesOn snd fun S snd =>\n          Prod.casesOn snd fun fst snd =>\n            PLift.casesOn fst fun h =>\n              PLift.casesOn snd fun w =>\n                CategoryTheory.CategoryStruct.comp S.f h.splittingOfInjective.r = CategoryTheory.CategoryStruct.id S.X₁",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapInjectiveProjectiveSplittings.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBProjectiveExactSplitting),\n  Sigma.casesOn x fun C snd =>\n    Sigma.casesOn snd fun c snd =>\n      Sigma.casesOn snd fun a snd =>\n        Sigma.casesOn snd fun S snd =>\n          Prod.casesOn snd fun fst snd =>\n            PLift.casesOn fst fun h =>\n              PLift.casesOn snd fun w =>\n                CategoryTheory.CategoryStruct.comp h.splittingOfProjective.s S.g = CategoryTheory.CategoryStruct.id S.X₃",

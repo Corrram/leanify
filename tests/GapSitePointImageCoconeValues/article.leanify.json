@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapSitePointImageCoconeValues.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFSiPoImCoVQInputOf C),\n  (S.t.isColimitPresheafFiberMapCocone S.F S.K S.P).desc (S.t.presheafFiberMapCocone S.F S.K S.P) =\n    CategoryTheory.CategoryStruct.id (S.t.presheafFiberMapCocone S.F S.K S.P).pt",

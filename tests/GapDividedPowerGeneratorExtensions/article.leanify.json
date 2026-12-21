@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapDividedPowerGeneratorExtensions.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBDividedGeneratorLift),\n  Sigma.casesOn x fun R snd =>\n    Sigma.casesOn snd fun r snd =>\n      Sigma.casesOn snd fun M snd =>\n        Sigma.casesOn snd fun m snd =>\n          Sigma.casesOn snd fun a snd =>\n            Sigma.casesOn snd fun S snd =>\n              Sigma.casesOn snd fun s snd =>\n                Sigma.casesOn snd fun b snd =>\n                  Sigma.casesOn snd fun I snd =>\n                    Sigma.casesOn snd fun h snd =>\n                      Sigma.casesOn snd fun g snd =>\n                        Prod.casesOn snd fun fst snd =>\n                          PLift.casesOn fst fun j =>\n                            Prod.casesOn snd fun n x =>\n                              (DividedPowerAlgebra.lift h g j) (DividedPowerAlgebra.dp R n x) = h.dpow n (g x)",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapDividedPowerGeneratorExtensions.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBDividedLinearLift),\n  Sigma.casesOn x fun R snd =>\n    Sigma.casesOn snd fun r snd =>\n      Sigma.casesOn snd fun M snd =>\n        Sigma.casesOn snd fun m snd =>\n          Sigma.casesOn snd fun a snd =>\n            Sigma.casesOn snd fun S snd =>\n              Sigma.casesOn snd fun s snd =>\n                Sigma.casesOn snd fun b snd =>\n                  Sigma.casesOn snd fun I snd =>\n                    Sigma.casesOn snd fun h snd =>\n                      Sigma.casesOn snd fun g snd =>\n                        Prod.casesOn snd fun fst x =>\n                          PLift.casesOn fst fun j =>\n                            (DividedPowerAlgebra.lift h g j) ((DividedPowerAlgebra.embed R M) x) = g x",

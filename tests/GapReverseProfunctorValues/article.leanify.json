@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapReverseProfunctorValues.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFRePrVaQInputOf C),\n  (CategoryTheory.ConcreteCategory.hom ((S.F.toProfunctorRev.obj S.Z).map S.f.op)) S.g =\n    CategoryTheory.CategoryStruct.comp (S.F.map S.f) S.g",

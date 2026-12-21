@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapTateConnectingDifferentials.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBRepTateConnect),\n  Sigma.casesOn x fun R snd =>\n    Sigma.casesOn snd fun r snd =>\n      Sigma.casesOn snd fun G snd =>\n        Sigma.casesOn snd fun g snd =>\n          Sigma.casesOn snd fun A snd =>\n            Sigma.casesOn snd fun t snd =>\n              Prod.casesOn snd fun x y =>\n                have f := ModuleCat.Hom.hom (tateComplexConnectData A).d₀;\n                f (x + y) = f x + f y",

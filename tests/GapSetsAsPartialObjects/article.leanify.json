@@ -44,7 +44,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapSetsAsPartialObjects.Proofs",
    "meaningful": "True",
    "lean": "∀ (X : JFSetCatOf), ↧X = typeToPartialFun.obj X",
    "justification": "GapSetsAsPartialObjects.Proofs.proof0",

@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapEndofunctorAlgebraComparisonValues.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFEnFnAlgebraVQInputOf C),\n  ((CategoryTheory.Endofunctor.Adjunction.AlgCoalgEquiv.unitIso S.h).hom.app S.X).f =\n    CategoryTheory.CategoryStruct.id S.X.a",

@@ -123,7 +123,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB889.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (K : Type) [inst : Field K] (z : JBSLCoordinateFrameOf K),\n  (Matrix.SpecialLinearGroup.toLin_equiv z.b) z.A =\n    (SpecialLinearGroup.congr_linearEquiv z.b.equivFun.symm) (Matrix.SpecialLinearGroup.toLin'_equiv z.A)",
@@ -145,7 +145,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB889.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (K : Type) [inst : Field K] (z : JBSLCoordinateFrameOf K),\n  Matrix.SpecialLinearGroup.toLin'_equiv.symm (Matrix.SpecialLinearGroup.toLin'_equiv z.A) = z.A",
@@ -167,7 +167,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB889.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (K : Type) [inst : Field K] (z : JBSLCoordinateFrameOf K),\n  SpecialLinearGroup.baseChange z.g⁻¹ = (SpecialLinearGroup.baseChange z.g)⁻¹",
@@ -189,7 +189,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB889.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (K : Type) [inst : Field K] (z : JBSLCoordinateFrameOf K),\n  SpecialLinearGroup.centerEquivRootsOfUnity_invFun (SpecialLinearGroup.centerEquivRootsOfUnity z.u) = z.u",

@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapAffinePointIdeals.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBAffineCoordinateQuotient),\n  Sigma.casesOn x fun R snd =>\n    Sigma.casesOn snd fun W snd =>\n      Sigma.casesOn snd fun x snd =>\n        Sigma.casesOn snd fun y snd =>\n          Prod.casesOn snd fun h c =>\n            have E := WeierstrassCurve.Affine.CoordinateRing.quotientXYIdealEquiv ⋯;\n            E (E.symm c) = c",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapAffinePointIdeals.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBAffinePointIdeal),\n  Sigma.casesOn x fun K snd =>\n    Sigma.casesOn snd fun k snd =>\n      Sigma.casesOn snd fun W snd =>\n        Sigma.casesOn snd fun x snd =>\n          Sigma.casesOn snd fun y h =>\n            have I := WeierstrassCurve.Affine.CoordinateRing.XYIdeal' ⋯;\n            I * I⁻¹ = 1",

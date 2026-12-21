@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapCylinderHypercoverUnderlyingValues.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFCyHyUnVaQInputOf C),\n  (CategoryTheory.GrothendieckTopology.OneHypercover.cylinder S.f S.g).toPreOneHypercover =\n    CategoryTheory.PreOneHypercover.cylinder S.f S.g",

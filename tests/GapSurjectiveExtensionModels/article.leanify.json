@@ -136,7 +136,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapSurjectiveExtensionModels.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (R : Type) [inst : CommRing R] (A : Type) [inst_1 : CommRing A] [inst_2 : Algebra R A]\n  (D : MarkedAlgebraSurjection R A) (a : A),\n  ⟨Algebra.Extension.ofSurjective ↑D.snd.1 ⋯,\n      (Algebra.Extension.defaultHom R A (Algebra.Extension.ofSurjective ↑D.snd.1 ⋯)).toRingHom (MvPolynomial.X a)⟩ =\n    ⟨Algebra.Extension.ofSurjective ↑D.snd.1 ⋯, (Algebra.Extension.ofSurjective ↑D.snd.1 ⋯).σ a⟩",
@@ -159,7 +159,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapSurjectiveExtensionModels.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (R : Type) [inst : CommRing R] (A : Type) [inst_1 : CommRing A] [inst_2 : Algebra R A]\n  (D : MarkedAlgebraSurjection R A) (P : ExtensionData R A) (u : ExtensionRingData R A),\n  u.fst = P → u = ⟨Algebra.Extension.self R A, D.snd.2⟩ → (algebraMap u.fst.Ring A) u.snd = D.snd.2",

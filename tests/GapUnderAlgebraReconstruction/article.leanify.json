@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnderAlgebraReconstruction.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFUnderRcQInputOf C),\n  ((CategoryTheory.algebraToUnder S.X).obj ((CategoryTheory.underToAlgebra S.X).obj S.A)).hom = S.A.hom",

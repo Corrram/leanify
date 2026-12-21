@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapTerminalCatDiscretePointValues.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFTeCaDiPoVQInputOf C),\n  (CategoryTheory.Cat.isoDiscretePUnitOfIsTerminal S.h).hom.toFunctor.obj S.X = { as := PUnit.unit }",

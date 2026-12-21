@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapTransportedEnrichmentObjectRecovery.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFTrEnObReQInputOf C),\n  (CategoryTheory.TransportEnrichment.forgetEnrichmentEquivInverse S.F S.D S.e ⋯).obj\n      ((CategoryTheory.TransportEnrichment.forgetEnrichmentEquivFunctor S.F S.D S.e ⋯).obj S.X) =\n    S.X",

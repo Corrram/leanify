@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapNormalInvariantActions.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBNormalInvariantAction0),\n  Sigma.casesOn x fun R snd =>\n    Sigma.casesOn snd fun r snd =>\n      Sigma.casesOn snd fun M snd =>\n        Sigma.casesOn snd fun m snd =>\n          Sigma.casesOn snd fun a snd =>\n            Sigma.casesOn snd fun G snd =>\n              Sigma.casesOn snd fun g snd =>\n                Sigma.casesOn snd fun ρ snd =>\n                  Sigma.casesOn snd fun H snd =>\n                    Prod.casesOn snd fun fst snd =>\n                      PLift.casesOn fst fun h => Prod.casesOn snd fun z x => ↑(((ρ.toInvariants H) z) x) = (ρ z) ↑x",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapNormalInvariantActions.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBNormalInvariantAction1),\n  Sigma.casesOn x fun R snd =>\n    Sigma.casesOn snd fun r snd =>\n      Sigma.casesOn snd fun M snd =>\n        Sigma.casesOn snd fun m snd =>\n          Sigma.casesOn snd fun a snd =>\n            Sigma.casesOn snd fun G snd =>\n              Sigma.casesOn snd fun g snd =>\n                Sigma.casesOn snd fun ρ snd =>\n                  Sigma.casesOn snd fun H snd =>\n                    Prod.casesOn snd fun fst snd =>\n                      PLift.casesOn fst fun h =>\n                        Prod.casesOn snd fun z x =>\n                          (ρ.quotientToInvariants_lift H) (((ρ.quotientToInvariants H) ↑z) x) = (ρ z) ↑x",

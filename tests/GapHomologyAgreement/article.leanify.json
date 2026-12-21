@@ -58,7 +58,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapHomologyAgreement.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] [inst_1 : CategoryTheory.Preadditive C] (x : HomologyAgreementInput C),\n  ⟨(CategoryTheory.ShortComplex.HomologyData.ofIsIsoLeftRightHomologyComparison' x.l x.r).left.H,\n      ⟨(CategoryTheory.ShortComplex.HomologyData.ofIsIsoLeftRightHomologyComparison' x.l x.r).right.H,\n        (CategoryTheory.ShortComplex.HomologyData.ofIsIsoLeftRightHomologyComparison' x.l x.r).iso.hom⟩⟩ =\n    ⟨x.l.H, ⟨x.r.H, CategoryTheory.ShortComplex.leftRightHomologyComparison' x.l x.r⟩⟩",

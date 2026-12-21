@@ -149,7 +149,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapCondensedEqualizerConstructions.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBCondensedSetRebuild),\n  have S := x;\n  CondensedSet.ofSheafCompHaus S.obj ⋯ = S",
@@ -171,7 +171,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapCondensedEqualizerConstructions.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBCondensedModRebuild),\n  let S := x;\n  CondensedMod.ofSheafCompHaus (ULift.{1, 0} ℤ) S.obj ⋯ = S",
@@ -193,7 +193,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapCondensedEqualizerConstructions.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBLightCondSetRebuild),\n  have S := x;\n  LightCondSet.ofSheafLightProfinite S.obj ⋯ = S",
@@ -215,7 +215,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapCondensedEqualizerConstructions.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBLightCondModRebuild),\n  let S := x;\n  LightCondMod.ofSheafLightProfinite ℤ S.obj ⋯ = S",
@@ -237,7 +237,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapCondensedEqualizerConstructions.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBLightCondAbRebuild),\n  let S := x;\n  LightCondAb.ofSheafLightProfinite S.obj ⋯ = S",

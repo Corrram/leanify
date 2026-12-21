@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapSheafConnectingAdditivity.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFShCnAdQInputOf C),\n  have δ := CategoryTheory.Sheaf.H.δ ⋯ S.n (S.n + 1) ⋯;\n  δ (S.x + S.y) = δ S.x + δ S.y",

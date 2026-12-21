@@ -175,7 +175,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB806.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (E : Type) [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E] (z : JBFiniteQuadraticOf E),\n  (QuadraticMap.restrict z.Q z.V) z.v = (QuadraticMap.evalAddMonoidHom ↑z.v) z.Q",
@@ -197,7 +197,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB806.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (E : Type) [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E] (z : JBFiniteQuadraticOf E),\n  (QuadraticMap.linMulLin z.f z.g) ↑z.v = z.f ↑z.v * z.g ↑z.v",
@@ -219,7 +219,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB806.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (E : Type) [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E] (z : JBFiniteQuadraticOf E),\n  (LinearMap.BilinMap.toQuadraticMapLinearMap ℝ ℝ E) z.B = (LinearMap.BilinMap.toQuadraticMapAddMonoidHom ℝ E) z.B",
@@ -241,7 +241,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB806.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (E : Type) [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E] (z : JBFiniteQuadraticOf E),\n  QuadraticMap.copy z.Q ⇑z.Q ⋯ = z.Q",
@@ -263,7 +263,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB806.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (E : Type) [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E] (z : JBFiniteQuadraticOf E),\n  QuadraticMap.ofPolar ⇑z.Q ⋯ ⋯ ⋯ = z.Q",
@@ -285,7 +285,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB806.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (E : Type) [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E] (z : JBFiniteQuadraticOf E),\n  ((QuadraticMap.associated' z.Q) ↑z.v) ↑z.v = z.Q ↑z.v",

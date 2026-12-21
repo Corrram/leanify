@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapBinaryUniversalConstructions.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBConstructedBinaryProduct),\n  Sigma.casesOn x fun C snd =>\n    Sigma.casesOn snd fun c snd =>\n      Prod.casesOn snd fun F snd =>\n        Prod.casesOn snd fun fst snd =>\n          PLift.casesOn fst fun h =>\n            PLift.casesOn snd fun k =>\n              have p := limitConeOfTerminalAndPullbacks F;\n              p.isLimit.lift p.cone = CategoryTheory.CategoryStruct.id p.cone.pt",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapBinaryUniversalConstructions.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBConstructedBinarySum),\n  Sigma.casesOn x fun C snd =>\n    Sigma.casesOn snd fun c snd =>\n      Prod.casesOn snd fun F snd =>\n        Prod.casesOn snd fun fst snd =>\n          PLift.casesOn fst fun h =>\n            PLift.casesOn snd fun k =>\n              have p := colimitCoconeOfInitialAndPushouts F;\n              p.isColimit.desc p.cocone = CategoryTheory.CategoryStruct.id p.cocone.pt",

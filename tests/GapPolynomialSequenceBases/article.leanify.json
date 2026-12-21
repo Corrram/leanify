@@ -44,7 +44,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapPolynomialSequenceBases.Proofs",
    "meaningful": "True",
    "lean": "∀ (D : UnitLeadingInput), ⟨D, (D.S.basis ⋯) D.n⟩ = ⟨D, ↑D.S D.n⟩",
    "justification": "GapPolynomialSequenceBases.Proofs.proof0",

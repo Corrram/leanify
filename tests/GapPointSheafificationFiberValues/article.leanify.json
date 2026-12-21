@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapPointSheafificationFiberValues.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFPoShFiVaQInputOf C),\n  (S.p.presheafToSheafCompSheafFiberIso S.D).inv.app S.F = S.p.presheafFiber.map (CategoryTheory.toSheafify S.J S.F)",

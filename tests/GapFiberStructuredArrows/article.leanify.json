@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapFiberStructuredArrows.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBStructuredArrowBase),\n  Sigma.casesOn x fun C snd =>\n    Sigma.casesOn snd fun c snd =>\n      Sigma.casesOn snd fun F snd =>\n        Sigma.casesOn snd fun G snd =>\n          Sigma.casesOn snd fun d snd =>\n            Prod.casesOn snd fun x a =>\n              ((CategoryTheory.Grothendieck.structuredArrowToStructuredArrowPre F G d x).obj a).right.base = a.right",

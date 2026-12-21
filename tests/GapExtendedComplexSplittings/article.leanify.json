@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapExtendedComplexSplittings.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBExtendedSplitting),\n  Sigma.casesOn x fun C snd =>\n    Sigma.casesOn snd fun c snd =>\n      Sigma.casesOn snd fun a snd =>\n        Sigma.casesOn snd fun I snd =>\n          Sigma.casesOn snd fun J snd =>\n            Sigma.casesOn snd fun s snd =>\n              Sigma.casesOn snd fun t snd =>\n                Sigma.casesOn snd fun e snd =>\n                  Sigma.casesOn snd fun S snd =>\n                    Prod.casesOn snd fun q j =>\n                      have v := e.splittingExtend q j;\n                      let T := (S.map (e.extendFunctor C)).map (HomologicalComplex.eval C t j);\n                      CategoryTheory.CategoryStruct.comp T.f v.r = CategoryTheory.CategoryStruct.id T.X₁",

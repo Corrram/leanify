@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapGroupCoboundaryInclusions.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBGroupCoboundaryInclusion0),\n  Sigma.casesOn x fun R snd =>\n    Sigma.casesOn snd fun r snd =>\n      Sigma.casesOn snd fun G snd =>\n        Sigma.casesOn snd fun g snd =>\n          Sigma.casesOn snd fun A x => ↑((groupCohomology.coboundariesToCocycles₁ A) x) = ↑x",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapGroupCoboundaryInclusions.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBGroupCoboundaryInclusion1),\n  Sigma.casesOn x fun R snd =>\n    Sigma.casesOn snd fun r snd =>\n      Sigma.casesOn snd fun G snd =>\n        Sigma.casesOn snd fun g snd =>\n          Sigma.casesOn snd fun A x => ↑((groupCohomology.coboundariesToCocycles₂ A) x) = ↑x",

@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapSheafTransportUnitValues.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFShTrUnVaQInputOf C),\n  have A := CategoryTheory.Equivalence.transportSheafificationAdjunction S.J S.K S.a S.E;\n  let F := CategoryTheory.Equivalence.transportAndSheafify S.J S.K S.a S.E;\n  CategoryTheory.CategoryStruct.comp (F.map (A.unit.app S.P)) (A.counit.app (F.obj S.P)) =\n    CategoryTheory.CategoryStruct.id (F.obj ((CategoryTheory.Functor.id (CategoryTheory.Functor Cᵒᵖ S.E)).obj S.P))",

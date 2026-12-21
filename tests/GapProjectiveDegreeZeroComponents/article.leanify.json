@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapProjectiveDegreeZeroComponents.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFPrDrZrQInputOf C),\n  CategoryTheory.CategoryStruct.comp (((S.F.mapHomologicalComplex (ComplexShape.down ℕ)).obj S.P.complex).pOpcycles 0)\n      (S.P.fromLeftDerivedZero' S.F) =\n    S.F.map (S.P.π.f 0)",

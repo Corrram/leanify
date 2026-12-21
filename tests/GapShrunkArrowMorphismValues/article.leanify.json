@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapShrunkArrowMorphismValues.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFShArMoVaQInputOf C),\n  ((CategoryTheory.Arrow.shrinkHomsEquiv C) S.A).hom = (CategoryTheory.ShrinkHoms.equivalence C).inverse.map S.A.hom",

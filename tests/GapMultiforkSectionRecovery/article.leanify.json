@@ -44,7 +44,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapMultiforkSectionRecovery.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (S : JFMuFoSeRQInputOf), (CategoryTheory.Limits.Multifork.IsLimit.sectionsEquiv S.h) (S.A.toSections S.x) = S.x",

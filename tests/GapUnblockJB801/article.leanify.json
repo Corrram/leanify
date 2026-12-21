@@ -175,7 +175,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB801.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (R : Type) [inst : Ring R] (z : JBRestrictedRingOf R),\n  have x := z.dec;\n  (RestrictedProduct.singleAddMonoidHom z.A z.i) z.r = RestrictedProduct.single z.A z.i z.r",
@@ -197,7 +197,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB801.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (R : Type) [inst : Ring R] (z : JBRestrictedRingOf R),\n  have x := z.dec;\n  (RestrictedProduct.mulSingleMonoidHom z.A z.i) z.r = RestrictedProduct.mulSingle z.A z.i z.r",
@@ -219,7 +219,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB801.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (R : Type) [inst : Ring R] (z : JBRestrictedRingOf R),\n  (RestrictedProduct.map (fun j => ⇑(z.T j)) ⋯ z.x) z.i = (z.T z.i) (z.x z.i)",
@@ -241,7 +241,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB801.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (R : Type) [inst : Ring R] (z : JBRestrictedRingOf R),\n  RestrictedProduct.mapAlong (fun x => R) (fun x => R) z.f ⋯ (fun j => ⇑(z.T j)) ⋯ z.x =\n    (RestrictedProduct.mapAlongRingHom (fun x => R) (fun x => R) z.f ⋯ z.T ⋯) z.x",
@@ -263,7 +263,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB801.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (R : Type) [inst : Ring R] (z : JBRestrictedRingOf R),\n  ((RestrictedProduct.mapAlongAddMonoidHom (fun x => R) (fun x => R) z.f ⋯ (fun j => (z.T j).toAddMonoidHom) ⋯) z.x)\n      z.i =\n    (z.T z.i) (z.x (z.f z.i))",
@@ -285,7 +285,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB801.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (R : Type) [inst : Ring R] (z : JBRestrictedRingOf R),\n  ((RestrictedProduct.mapAlongMonoidHom (fun x => R) (fun x => R) z.f ⋯ (fun j => ↑(z.T j)) ⋯) z.x) z.i =\n    (z.T z.i) (z.x (z.f z.i))",

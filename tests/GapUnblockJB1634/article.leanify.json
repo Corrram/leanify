@@ -70,7 +70,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1634.Proofs",
    "meaningful": "True",
    "lean": "∀ (z : JBSimplicialUnitArrowsOf), ↑(SSet.S.map z.f z.s).dim = ↑z.s.dim",
    "justification": "GapUnblockJB1634.Proofs.proof0",
@@ -91,7 +91,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1634.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (z : JBSimplicialUnitArrowsOf), (SSet.hoFunctor.unitHomEquiv z.X).symm ((SSet.hoFunctor.unitHomEquiv z.X) z.f) = z.f",

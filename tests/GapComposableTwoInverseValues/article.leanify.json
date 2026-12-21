@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapComposableTwoInverseValues.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFCoArtwoInVQInputOf C),\n  (CategoryTheory.ComposableArrows.isoMk₂ S.e0 S.e1 S.e2 ⋯ ⋯).inv.app 2 = S.e2.inv",

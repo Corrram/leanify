@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapContinuousCocycleClasses.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBTopCocycleClass),\n  Sigma.casesOn x fun G snd =>\n    Sigma.casesOn snd fun g snd =>\n      Sigma.casesOn snd fun t snd =>\n        Sigma.casesOn snd fun fst snd =>\n          PLift.casesOn (motive := fun x =>\n            (A : TopRep ℝ G) ×\n                (n : ℕ) ×\n                  ↑(ContinuousCohomology.cocycles A n).toModuleCat × ↑(ContinuousCohomology.cocycles A n).toModuleCat →\n              Prop)\n            fst\n            (fun a snd =>\n              Sigma.casesOn snd fun A snd =>\n                Sigma.casesOn snd fun n snd =>\n                  Prod.casesOn snd fun x y =>\n                    have f := ContinuousCohomology.π A n;\n                    (CategoryTheory.ConcreteCategory.hom f) (x + y) =\n                      (CategoryTheory.ConcreteCategory.hom f) x + (CategoryTheory.ConcreteCategory.hom f) y)\n            snd",

@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapStrongModificationComponents.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallBicategory C] (S : JFStMoCoIQInputOf C),\n  (CategoryTheory.Pseudofunctor.StrongTrans.isoMk S.e ⋯).inv.as.app S.X = (S.e S.X).inv",

@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapSingleChainMapValues.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFSgChMapVlQInputOf C),\n  CategoryTheory.ComposableArrows.Mk₁.map S.f 0 1 JFSgChMapVlQMappedOf._proof_2 = S.f",

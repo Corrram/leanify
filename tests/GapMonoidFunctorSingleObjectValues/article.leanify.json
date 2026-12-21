@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapMonoidFunctorSingleObjectValues.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (S : JFMoFuSiObVQInputOf),\n  (MonCat.toCat.map S.f).toFunctor.map ((CategoryTheory.SingleObj.toEnd ↑S.M) S.x) =\n    (CategoryTheory.SingleObj.toEnd ↑S.N) ((CategoryTheory.ConcreteCategory.hom S.f) S.x)",

@@ -97,7 +97,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapTransportedHomologyPresentations.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] [inst_1 : CategoryTheory.Abelian C] (x : LeftHomologyTransportInput C),\n  (let h := x.snd.fst;\n    have i := x.snd.snd.snd.snd.1;\n    have e := x.snd.snd.snd.snd.2;\n    ⟨(h.copy i e).K, ⟨(h.copy i e).H, (h.copy i e).π⟩⟩) =\n    let h := x.snd.fst;\n    have i := x.snd.snd.snd.snd.1;\n    have e := x.snd.snd.snd.snd.2;\n    ⟨x.snd.snd.fst,\n      ⟨x.snd.snd.snd.fst, CategoryTheory.CategoryStruct.comp i.hom (CategoryTheory.CategoryStruct.comp h.π e.inv)⟩⟩",
@@ -119,7 +119,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapTransportedHomologyPresentations.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] [inst_1 : CategoryTheory.Abelian C] (x : RightHomologyTransportInput C),\n  (let h := x.snd.fst;\n    have i := x.snd.snd.snd.snd.1;\n    have e := x.snd.snd.snd.snd.2;\n    ⟨(h.copy i e).H, ⟨(h.copy i e).Q, (h.copy i e).ι⟩⟩) =\n    let h := x.snd.fst;\n    have i := x.snd.snd.snd.snd.1;\n    have e := x.snd.snd.snd.snd.2;\n    ⟨x.snd.snd.snd.fst,\n      ⟨x.snd.snd.fst, CategoryTheory.CategoryStruct.comp e.hom (CategoryTheory.CategoryStruct.comp h.ι i.inv)⟩⟩",

@@ -97,7 +97,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapSubquotientFractionMaps.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (R : Type) [inst : CommRing R] (M : Type) [inst_1 : AddCommGroup M] [inst_2 : Module R M]\n  (x : SubmoduleLocalizationInput R M),\n  (let S := x.fst;\n    let U := x.snd.fst;\n    have z := x.snd.snd;\n    ⟨S, ⟨U, (Submodule.localizedEquiv S U) ((Submodule.toLocalized S U) z)⟩⟩) =\n    have S := x.fst;\n    let U := x.snd.fst;\n    have z := x.snd.snd;\n    ⟨S, ⟨U, (LocalizedModule.mkLinearMap S ↥U) z⟩⟩",
@@ -119,7 +119,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapSubquotientFractionMaps.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (R : Type) [inst : CommRing R] (M : Type) [inst_1 : AddCommGroup M] [inst_2 : Module R M]\n  (x : QuotientLocalizationInput R M),\n  (let S := x.fst;\n    let U := x.snd.fst;\n    have z := x.snd.snd;\n    ⟨S, ⟨U, (localizedQuotientEquiv S U) ((Submodule.toLocalizedQuotient S U) z)⟩⟩) =\n    have S := x.fst;\n    let U := x.snd.fst;\n    have z := x.snd.snd;\n    ⟨S, ⟨U, (LocalizedModule.mkLinearMap S (M ⧸ U)) z⟩⟩",

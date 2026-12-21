@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapPairedFunctorProjectionComponents.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFPaFnPrCpQInputOf C),\n  (S.F.prod'CompFst S.G).hom.app S.X = CategoryTheory.CategoryStruct.id (S.F.obj S.X) ∧\n    (S.F.prod'CompSnd S.G).hom.app S.X = CategoryTheory.CategoryStruct.id (S.G.obj S.X)",

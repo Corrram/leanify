@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapConstantSheafInverseComparisonValues.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFCoShInCpVQInputOf C),\n  let e := CategoryTheory.Functor.IsDenseSubsite.sheafEquiv S.J S.K S.G S.E;\n  CategoryTheory.equivCommuteConstant' S.J S.E S.K S.G S.u S.v =\n    (CategoryTheory.constantSheaf S.J S.E).isoWhiskerLeft e.unitIso ≪≫\n      CategoryTheory.Functor.isoWhiskerRight (CategoryTheory.equivCommuteConstant S.J S.E S.K S.G S.u S.v) e.inverse",

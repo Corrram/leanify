@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapSylowNormalizerCosets.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (G : Type) [inst : Group G] [inst_1 : Finite G] (x : SylowNormalizerPair G),\n  ⟨⟨x.fst, ⟨x.snd.1, x.snd.1.equivQuotientNormalizer x.snd.2⟩⟩.fst,\n      (⟨x.fst, ⟨x.snd.1, x.snd.1.equivQuotientNormalizer x.snd.2⟩⟩.snd.fst,\n        ⟨x.fst, ⟨x.snd.1, x.snd.1.equivQuotientNormalizer x.snd.2⟩⟩.snd.fst.equivQuotientNormalizer.symm\n          ⟨x.fst, ⟨x.snd.1, x.snd.1.equivQuotientNormalizer x.snd.2⟩⟩.snd.snd)⟩ =\n    x",

@@ -97,7 +97,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapBialgebraForgetfulMaps.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBBialgebraEquivFunction),\n  Sigma.casesOn x fun R snd =>\n    Sigma.casesOn snd fun A snd =>\n      Sigma.casesOn snd fun B snd =>\n        Sigma.casesOn snd fun a snd =>\n          Sigma.casesOn snd fun b snd => Prod.casesOn snd fun f x => f.toEquiv x = f.toBialgHom x",
@@ -119,7 +119,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapBialgebraForgetfulMaps.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBBialgebraEquivProduct),\n  Sigma.casesOn x fun R snd =>\n    Sigma.casesOn snd fun A snd =>\n      Sigma.casesOn snd fun B snd =>\n        Sigma.casesOn snd fun a snd => Sigma.casesOn snd fun b snd => Prod.casesOn snd fun f x => f.toMulEquiv x = f x",
@@ -141,7 +141,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapBialgebraForgetfulMaps.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBBialgebraEquivInverse),\n  Sigma.casesOn x fun R snd =>\n    Sigma.casesOn snd fun A snd =>\n      Sigma.casesOn snd fun B snd =>\n        Sigma.casesOn snd fun a snd =>\n          Sigma.casesOn snd fun b snd =>\n            Prod.casesOn snd fun f x => BialgEquiv.Simps.symm_apply f (BialgEquiv.Simps.apply f x) = x",

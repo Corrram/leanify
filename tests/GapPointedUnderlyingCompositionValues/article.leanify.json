@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapPointedUnderlyingCompositionValues.Proofs",
    "meaningful": "True",
    "lean": "∀ (S : JFPoUnCoVaQInputOf), (S.f.comp S.g).toFun S.x = S.g.toFun (S.f.toFun S.x)",
    "justification": "GapPointedUnderlyingCompositionValues.Proofs.proof0",

@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapTwoSquareRightWhiskerValues.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFTwoSqRiWhVQInputOf C),\n  (S.w.whiskerRight S.α).natTrans = CategoryTheory.CategoryStruct.comp (S.T.whiskerLeft S.α) S.w.natTrans",

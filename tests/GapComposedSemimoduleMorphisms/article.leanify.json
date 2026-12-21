@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapComposedSemimoduleMorphisms.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (D : SemimoduleCatHomCompositeInput),\n  ⟨D, (SemimoduleCat.Hom.Simps.hom D.X D.Z (CategoryTheory.CategoryStruct.comp D.f D.g)) D.v⟩ =\n    ⟨D, (SemimoduleCat.Hom.Simps.hom D.Y D.Z D.g) ((SemimoduleCat.Hom.Simps.hom D.X D.Y D.f) D.v)⟩",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapComposedSemimoduleMorphisms.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (D : TopModuleCatHomCompositeInput),\n  ⟨D, (TopModuleCat.Hom.Simps.hom D.R D.X D.Z (CategoryTheory.CategoryStruct.comp D.f D.g)) D.v⟩ =\n    ⟨D, (TopModuleCat.Hom.Simps.hom D.R D.Y D.Z D.g) ((TopModuleCat.Hom.Simps.hom D.R D.X D.Y D.f) D.v)⟩",

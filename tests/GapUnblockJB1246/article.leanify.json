@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1246.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (R : Type) [inst : CommRing R] (z : JBLinearBasesOf R),\n  (have x := ⋯;\n    have x_1 := ⋯.topology;\n    ↑(⋯.openAddSubgroup z.i)) =\n    ↑(z.B z.i)",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1246.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (R : Type) [inst : CommRing R] (z : JBLinearBasesOf R),\n  have x := ⋯;\n  ↑(z.B z.i) ∈ ⋯.toRingFilterBasis.toAddGroupFilterBasis",

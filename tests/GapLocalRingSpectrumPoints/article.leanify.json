@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapLocalRingSpectrumPoints.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBLocalRingPointRecovery),\n  Sigma.casesOn x fun R snd =>\n    Prod.casesOn snd fun h snd =>\n      Sigma.casesOn snd fun X f =>\n        have e := AlgebraicGeometry.SpecToEquivOfLocalRing X R;\n        e.symm (e f) = f",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapLocalRingSpectrumPoints.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBClosedStalkComposite),\n  Sigma.casesOn x fun R snd =>\n    Prod.casesOn snd fun h snd =>\n      Sigma.casesOn snd fun X f =>\n        AlgebraicGeometry.Scheme.stalkClosedPointTo f =\n          CategoryTheory.CategoryStruct.comp (AlgebraicGeometry.Scheme.Hom.stalkMap f (IsLocalRing.closedPoint ↑R))\n            (AlgebraicGeometry.stalkClosedPointIso R).hom",

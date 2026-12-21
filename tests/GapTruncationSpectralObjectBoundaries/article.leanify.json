@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapTruncationSpectralObjectBoundaries.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFTrSpObBoQInputOf C),\n  (S.u.spectralObject S.X).δ S.f S.g' = (S.u.ω₁δ S.i S.j S.k ⋯ ⋯).app S.X",

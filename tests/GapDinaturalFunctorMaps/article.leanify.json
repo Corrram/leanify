@@ -123,7 +123,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapDinaturalFunctorMaps.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFDinFnMQEndInputOf C),\n  (CategoryTheory.Limits.endFunctor (↑S.J) C).map S.f = CategoryTheory.Limits.end_.map S.f",
@@ -145,7 +145,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapDinaturalFunctorMaps.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFDinFnMQCoendInputOf C),\n  (CategoryTheory.Limits.coendFunctor (↑S.J) C).map S.f = CategoryTheory.Limits.coend.map S.f",
@@ -167,7 +167,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapDinaturalFunctorMaps.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFDinFnMQChosenEndInputOf C),\n  CategoryTheory.Limits.chosenEndFunctor.map S.f = CategoryTheory.Limits.chosenEnd.map S.f",
@@ -189,7 +189,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapDinaturalFunctorMaps.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFDinFnMQChosenCoendInputOf C),\n  CategoryTheory.Limits.chosenCoendFunctor.map S.f = CategoryTheory.Limits.chosenCoend.map S.f",

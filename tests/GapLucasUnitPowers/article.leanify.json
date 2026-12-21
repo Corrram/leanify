@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapLucasUnitPowers.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBLucasUnitPower), Prod.casesOn x fun p n => ↑(LucasLehmer.ωUnit p ^ n) = LucasLehmer.X.ω ^ n",

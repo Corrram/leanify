@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapSubstructureImages.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBLanguageEmbeddingRange),\n  Sigma.casesOn x fun L snd =>\n    Sigma.casesOn snd fun s f =>\n      f.toHom.range.subtype.comp (FirstOrder.Language.Embedding.codRestrict f.toHom.range f ⋯) = f ∧\n        ∀ (x : ℕ), ↑(f.equivRange x) = f x",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapSubstructureImages.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBLanguageEmbeddingImage),\n  Sigma.casesOn x fun L snd =>\n    Sigma.casesOn snd fun s snd =>\n      Prod.casesOn snd fun f p => ∀ (x : ↥p), ↑((f.substructureEquivMap p) x) = (f.domRestrict p) x",

@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapCosliceCofanComparisons.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFFNzPushOf C),\n  let c := S.snd.snd.snd.snd.snd;\n  let b := CategoryTheory.Limits.pushoutCoconeEquivBinaryCofan.functor.obj c;\n  CategoryTheory.Under.Hom.right b.inl = c.inl ∧ CategoryTheory.Under.Hom.right b.inr = c.inr",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapCosliceCofanComparisons.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFFNzPushOf C),\n  have c := S.snd.snd.snd.snd.snd;\n  c.op.fst = c.inl.op",

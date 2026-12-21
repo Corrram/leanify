@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapModulePullbackSheafifications.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBContinuousSheafpullbackIso),\n  Sigma.casesOn x fun C snd =>\n    Sigma.casesOn snd fun c snd =>\n      Sigma.casesOn snd fun J snd =>\n        Sigma.casesOn snd fun R snd =>\n          Sigma.casesOn snd fun S snd =>\n            Sigma.casesOn snd fun F snd =>\n              Sigma.casesOn snd fun fst snd =>\n                PLift.casesOn (motive := fun x =>\n                  (f : S ⟶ (F.sheafPushforwardContinuous RingCat J J).obj R) ×\n                      PLift (PresheafOfModules.pushforward f.hom).IsRightAdjoint →\n                    Prop)\n                  fst\n                  (fun u snd =>\n                    Sigma.casesOn snd fun f snd =>\n                      PLift.casesOn snd fun a =>\n                        have e := SheafOfModules.pullbackIso f;\n                        CategoryTheory.CategoryStruct.comp e.hom e.inv =\n                          CategoryTheory.CategoryStruct.id (SheafOfModules.pullback f))\n                  snd",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapModulePullbackSheafifications.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBContinuousSheafsheafificationCompPullback),\n  Sigma.casesOn x fun C snd =>\n    Sigma.casesOn snd fun c snd =>\n      Sigma.casesOn snd fun J snd =>\n        Sigma.casesOn snd fun R snd =>\n          Sigma.casesOn snd fun S snd =>\n            Sigma.casesOn snd fun F snd =>\n              Sigma.casesOn snd fun fst snd =>\n                PLift.casesOn (motive := fun x =>\n                  (f : S ⟶ (F.sheafPushforwardContinuous RingCat J J).obj R) ×\n                      PLift (PresheafOfModules.pushforward f.hom).IsRightAdjoint →\n                    Prop)\n                  fst\n                  (fun u snd =>\n                    Sigma.casesOn snd fun f snd =>\n                      PLift.casesOn snd fun a =>\n                        have e := SheafOfModules.sheafificationCompPullback f;\n                        CategoryTheory.CategoryStruct.comp e.hom e.inv =\n                          CategoryTheory.CategoryStruct.id\n                            ((PresheafOfModules.sheafification (CategoryTheory.CategoryStruct.id S.obj)).comp\n                              (SheafOfModules.pullback f)))\n                  snd",

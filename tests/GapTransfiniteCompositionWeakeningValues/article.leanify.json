@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapTransfiniteCompositionWeakeningValues.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFTrCoWeVaQInputOf C),\n  (S.t.ofLE ⋯).toTransfiniteCompositionOfShape = S.t.toTransfiniteCompositionOfShape",

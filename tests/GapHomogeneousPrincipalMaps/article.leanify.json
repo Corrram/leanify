@@ -123,7 +123,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapHomogeneousPrincipalMaps.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBGradedPrincipalMap),\n  Sigma.casesOn x fun R snd =>\n    Sigma.casesOn snd fun r snd =>\n      Sigma.casesOn snd fun S snd =>\n        Sigma.casesOn snd fun s snd =>\n          Sigma.casesOn snd fun a snd =>\n            Sigma.casesOn snd fun G snd =>\n              Sigma.casesOn snd fun g snd =>\n                Sigma.casesOn snd fun f snd =>\n                  Sigma.casesOn snd fun d snd =>\n                    Prod.casesOn snd fun y x =>\n                      (HomogeneousLocalization.awayMapₐ G ⋯ ⋯) x = (HomogeneousLocalization.awayMap G ⋯ ⋯) x",
@@ -145,7 +145,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapHomogeneousPrincipalMaps.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBGradedPrincipalId),\n  Sigma.casesOn x fun R snd =>\n    Sigma.casesOn snd fun r snd =>\n      Sigma.casesOn snd fun S snd =>\n        Sigma.casesOn snd fun s snd =>\n          Sigma.casesOn snd fun a snd =>\n            Sigma.casesOn snd fun G snd =>\n              Sigma.casesOn snd fun g snd =>\n                Sigma.casesOn snd fun f x => (HomogeneousLocalization.Away.map (GradedRingHom.id G) f) x = x",
@@ -167,7 +167,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapHomogeneousPrincipalMaps.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBGradedPrincipalElem),\n  Sigma.casesOn x fun R snd =>\n    Sigma.casesOn snd fun r snd =>\n      Sigma.casesOn snd fun S snd =>\n        Sigma.casesOn snd fun s snd =>\n          Sigma.casesOn snd fun a snd =>\n            Sigma.casesOn snd fun G snd =>\n              Sigma.casesOn snd fun g snd =>\n                Sigma.casesOn snd fun d snd =>\n                  Sigma.casesOn snd fun e snd =>\n                    Prod.casesOn snd fun f y =>\n                      HomogeneousLocalization.val (HomogeneousLocalization.Away.isLocalizationElem ⋯ ⋯) =\n                        Localization.mk (↑y ^ d) ⟨↑f ^ e, ⋯⟩",
@@ -189,7 +189,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapHomogeneousPrincipalMaps.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBGradedPrincipalMk),\n  Sigma.casesOn x fun R snd =>\n    Sigma.casesOn snd fun r snd =>\n      Sigma.casesOn snd fun S snd =>\n        Sigma.casesOn snd fun s snd =>\n          Sigma.casesOn snd fun a snd =>\n            Sigma.casesOn snd fun G snd =>\n              Sigma.casesOn snd fun g snd =>\n                Sigma.casesOn snd fun d snd =>\n                  Sigma.casesOn snd fun n snd =>\n                    Prod.casesOn snd fun f x =>\n                      HomogeneousLocalization.val (HomogeneousLocalization.Away.mk G ⋯ n ↑x ⋯) =\n                        Localization.mk ↑x ⟨↑f ^ n, ⋯⟩",

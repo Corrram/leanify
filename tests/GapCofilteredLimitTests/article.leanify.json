@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapCofilteredLimitTests.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (A : JFCfLmTsQInputOf C),\n  (CategoryTheory.Over.isLimitConePost A.j A.h).lift ((CategoryTheory.Over.conePost A.F A.j).obj A.t) =\n    CategoryTheory.CategoryStruct.id ((CategoryTheory.Over.conePost A.F A.j).obj A.t).pt",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapCofilteredLimitTests.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (A : JFCfLmTsQInputOf C),\n  have e := A.t.isLimitCoyonedaEquiv;\n  e.symm (e A.h) = A.h",

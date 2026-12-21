@@ -175,7 +175,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB789.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (E : Type) [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E] (z : JBProductMetricOf E),\n  have x := ⋯;\n  (LinearIsometryEquiv.withLpProdComm z.p ℝ E E) z.x = (IsometryEquiv.withLpProdComm z.p E E) z.x",
@@ -197,7 +197,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB789.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (E : Type) [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E] (z : JBProductMetricOf E),\n  have x := ⋯;\n  (LinearIsometryEquiv.withLpProdAssoc z.p ℝ E E E) (WithLp.toLp z.p (z.x, z.y)) =\n    (IsometryEquiv.withLpProdAssoc z.p E E E) (WithLp.toLp z.p (z.x, z.y))",
@@ -219,7 +219,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB789.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (E : Type) [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E] (z : JBProductMetricOf E),\n  have x := ⋯;\n  (LinearIsometryEquiv.withLpProdCongr z.p z.f z.g) z.x =\n    (IsometryEquiv.withLpProdCongr z.p z.f.toIsometryEquiv z.g.toIsometryEquiv) z.x",
@@ -241,7 +241,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB789.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (E : Type) [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E] (z : JBProductMetricOf E),\n  have x := ⋯;\n  (LinearIsometry.withLpProdMap z.p z.f.toLinearIsometry z.g.toLinearIsometry) z.x =\n    (LinearIsometryEquiv.withLpProdCongr z.p z.f z.g) z.x",
@@ -263,7 +263,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB789.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (E : Type) [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E] (z : JBProductMetricOf E),\n  have x := ⋯;\n  have x_1 := WithLp.toLp z.p (z.y, 0);\n  (LinearIsometryEquiv.withLpProdUnique z.p ℝ E (Fin 0 → ℝ)) x_1 =\n    (IsometryEquiv.withLpProdUnique z.p E (Fin 0 → ℝ)) x_1",
@@ -285,7 +285,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB789.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (E : Type) [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E] (z : JBProductMetricOf E),\n  have x := ⋯;\n  have x_1 := WithLp.toLp z.p (0, z.y);\n  (LinearIsometryEquiv.withLpUniqueProd z.p ℝ (Fin 0 → ℝ) E) x_1 =\n    (IsometryEquiv.withLpUniqueProd z.p (Fin 0 → ℝ) E) x_1",

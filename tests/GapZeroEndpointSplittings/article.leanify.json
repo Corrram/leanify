@@ -97,7 +97,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapZeroEndpointSplittings.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBZeroLeftSplit),\n  Sigma.casesOn x fun C snd =>\n    Sigma.casesOn snd fun c snd =>\n      Sigma.casesOn snd fun a snd =>\n        Sigma.casesOn snd fun S snd =>\n          Prod.casesOn snd fun fst snd =>\n            PLift.casesOn fst fun x =>\n              PLift.casesOn snd fun y =>\n                CategoryTheory.CategoryStruct.comp (CategoryTheory.ShortComplex.Splitting.ofIsZeroOfIsIso S x y).s S.g =\n                  CategoryTheory.CategoryStruct.id S.X₃",
@@ -119,7 +119,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapZeroEndpointSplittings.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBZeroRightSplit),\n  Sigma.casesOn x fun C snd =>\n    Sigma.casesOn snd fun c snd =>\n      Sigma.casesOn snd fun a snd =>\n        Sigma.casesOn snd fun S snd =>\n          Prod.casesOn snd fun fst snd =>\n            PLift.casesOn fst fun x =>\n              PLift.casesOn snd fun y =>\n                CategoryTheory.CategoryStruct.comp S.f (CategoryTheory.ShortComplex.Splitting.ofIsIsoOfIsZero S x y).r =\n                  CategoryTheory.CategoryStruct.id S.X₁",
@@ -141,7 +141,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapZeroEndpointSplittings.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBAllZeroSplit),\n  Sigma.casesOn x fun C snd =>\n    Sigma.casesOn snd fun c snd =>\n      Sigma.casesOn snd fun a snd =>\n        Sigma.casesOn snd fun S snd =>\n          Prod.casesOn snd fun fst snd =>\n            PLift.casesOn fst fun x =>\n              Prod.casesOn snd fun fst snd =>\n                PLift.casesOn fst fun y =>\n                  PLift.casesOn snd fun z =>\n                    CategoryTheory.CategoryStruct.comp S.f (CategoryTheory.ShortComplex.Splitting.ofIsZero S x y z).r =\n                      CategoryTheory.CategoryStruct.id S.X₁",

@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1264.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (E : Type) [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E] (z : JBLocalPushOf E),\n  (ContMDiffSection.coeAddHom (modelWithCornersSelf ℝ E) E 1 (TangentSpace (modelWithCornersSelf ℝ E))) z.X z.x =\n    z.X z.x",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1264.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (E : Type) [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E] (z : JBLocalPushOf E),\n  (ContMDiffSection.coeAddHom (modelWithCornersSelf ℝ E) E 1 (TangentSpace (modelWithCornersSelf ℝ E))) (z.X + z.Y)\n      z.x =\n    z.X z.x + z.Y z.x",

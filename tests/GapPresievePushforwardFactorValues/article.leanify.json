@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapPresievePushforwardFactorValues.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFPrSiPuFaVQInputOf C),\n  have t := CategoryTheory.Presieve.getFunctorPushforwardStructure ⋯;\n  S.f = CategoryTheory.CategoryStruct.comp t.lift (S.F.map t.premap)",

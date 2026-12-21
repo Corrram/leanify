@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapCokleisliRoundTripMaps.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFCokleisliRtMaQInputOf C),\n  (CategoryTheory.Cokleisli.Adjunction.fromCokleisli S.T).map\n      ((CategoryTheory.Cokleisli.Adjunction.toCokleisli S.T).map S.f) =\n    S.T.map S.f",

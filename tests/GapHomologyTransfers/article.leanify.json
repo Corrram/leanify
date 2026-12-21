@@ -97,7 +97,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapHomologyTransfers.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] [inst_1 : CategoryTheory.Preadditive C] (x : HomologyTransferSourceInput C),\n  ⟨(CategoryTheory.ShortComplex.HomologyData.ofEpiOfIsIsoOfMono x.f x.h).left.H,\n      ⟨(CategoryTheory.ShortComplex.HomologyData.ofEpiOfIsIsoOfMono x.f x.h).right.H,\n        (CategoryTheory.ShortComplex.HomologyData.ofEpiOfIsIsoOfMono x.f x.h).iso.hom⟩⟩ =\n    ⟨x.h.left.H, ⟨x.h.right.H, x.h.iso.hom⟩⟩",
@@ -119,7 +119,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapHomologyTransfers.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] [inst_1 : CategoryTheory.Preadditive C] (x : HomologyTransferTargetInput C),\n  ⟨(CategoryTheory.ShortComplex.HomologyData.ofEpiOfIsIsoOfMono' x.f x.h).left.H,\n      ⟨(CategoryTheory.ShortComplex.HomologyData.ofEpiOfIsIsoOfMono' x.f x.h).right.H,\n        (CategoryTheory.ShortComplex.HomologyData.ofEpiOfIsIsoOfMono' x.f x.h).iso.hom⟩⟩ =\n    ⟨x.h.left.H, ⟨x.h.right.H, x.h.iso.hom⟩⟩",

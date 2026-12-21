@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapBicategoricalCommutingLeftLiftFactorizations.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallBicategory C] (S : JFBiCoLeftLiftFcQInputOf C),\n  CategoryTheory.CategoryStruct.comp (S.t.whisker S.h).unit\n      (CategoryTheory.Bicategory.whiskerRight\n        ((CategoryTheory.Bicategory.LanLift.CommuteWith.isKanWhisker S.f S.g S.t S.H S.h).desc S.s) S.f) =\n    S.s.unit",

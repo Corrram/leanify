@@ -174,7 +174,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapSerreRelationFamilies.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBSerreHH),\n  Sigma.casesOn x fun R snd =>\n    Sigma.casesOn snd fun r snd =>\n      Sigma.casesOn snd fun B snd =>\n        Sigma.casesOn snd fun d snd =>\n          Sigma.casesOn snd fun A b => CartanMatrix.Relations.HH R b ∈ CartanMatrix.Relations.toSet R A",
@@ -195,7 +195,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapSerreRelationFamilies.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBSerreEF),\n  Sigma.casesOn x fun R snd =>\n    Sigma.casesOn snd fun r snd =>\n      Sigma.casesOn snd fun B snd =>\n        Sigma.casesOn snd fun d snd =>\n          Sigma.casesOn snd fun A b => CartanMatrix.Relations.EF R b ∈ CartanMatrix.Relations.toSet R A",
@@ -216,7 +216,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapSerreRelationFamilies.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBSerreHE),\n  Sigma.casesOn x fun R snd =>\n    Sigma.casesOn snd fun r snd =>\n      Sigma.casesOn snd fun B snd =>\n        Sigma.casesOn snd fun d snd =>\n          Sigma.casesOn snd fun A b => CartanMatrix.Relations.HE R A b ∈ CartanMatrix.Relations.toSet R A",
@@ -237,7 +237,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapSerreRelationFamilies.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBSerreHF),\n  Sigma.casesOn x fun R snd =>\n    Sigma.casesOn snd fun r snd =>\n      Sigma.casesOn snd fun B snd =>\n        Sigma.casesOn snd fun d snd =>\n          Sigma.casesOn snd fun A b => CartanMatrix.Relations.HF R A b ∈ CartanMatrix.Relations.toSet R A",
@@ -258,7 +258,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapSerreRelationFamilies.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBSerreadE),\n  Sigma.casesOn x fun R snd =>\n    Sigma.casesOn snd fun r snd =>\n      Sigma.casesOn snd fun B snd =>\n        Sigma.casesOn snd fun d snd =>\n          Sigma.casesOn snd fun A b => CartanMatrix.Relations.adE R A b ∈ CartanMatrix.Relations.toSet R A",
@@ -279,7 +279,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapSerreRelationFamilies.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBSerreadF),\n  Sigma.casesOn x fun R snd =>\n    Sigma.casesOn snd fun r snd =>\n      Sigma.casesOn snd fun B snd =>\n        Sigma.casesOn snd fun d snd =>\n          Sigma.casesOn snd fun A b => CartanMatrix.Relations.adF R A b ∈ CartanMatrix.Relations.toSet R A",

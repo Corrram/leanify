@@ -97,7 +97,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapPowerSeriesIntegralModels.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBLaurentIntegralComparison0),\n  Sigma.casesOn x fun K snd =>\n    Sigma.casesOn snd fun k x =>\n      have e := LaurentSeries.powerSeriesRingEquiv K;\n      e.symm (e x) = x",
@@ -119,7 +119,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapPowerSeriesIntegralModels.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBLaurentIntegralComparison1),\n  Sigma.casesOn x fun K snd =>\n    Sigma.casesOn snd fun k x =>\n      have e := LaurentSeries.powerSeriesAlgEquiv K;\n      e.symm (e x) = x",
@@ -141,7 +141,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapPowerSeriesIntegralModels.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBLaurentIntegralComparison2),\n  Sigma.casesOn x fun K snd =>\n    Sigma.casesOn snd fun k x =>\n      have e := LaurentSeries.powerSeriesEquivSubring K;\n      e.symm (e x) = x",

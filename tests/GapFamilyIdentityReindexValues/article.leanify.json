@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapFamilyIdentityReindexValues.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) (S : JFFamIdReVQInputOf C),\n  (CategoryTheory.Pi.comapId C S.D).hom.app S.X = CategoryTheory.CategoryStruct.id S.X",

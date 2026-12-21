@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapStructuredArrowEtaComponents.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFStArEtCQInputOf C),\n  CategoryTheory.StructuredArrow.Hom.right S.A.eta.hom = CategoryTheory.CategoryStruct.id S.A.right",

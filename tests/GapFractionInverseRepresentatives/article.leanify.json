@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapFractionInverseRepresentatives.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFFrInRpQInputOf C),\n  CategoryTheory.MorphismProperty.LeftFraction.Localization.Qinv S.s ⋯ =\n    CategoryTheory.MorphismProperty.LeftFraction.Localization.homMk\n      (CategoryTheory.MorphismProperty.LeftFraction.ofInv S.s ⋯)",

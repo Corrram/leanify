@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapPolarDifferentials.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBPolarMeasurable),\n  Sigma.casesOn x fun R snd =>\n    Sigma.casesOn snd fun r snd =>\n      Sigma.casesOn snd fun fst x =>\n        PLift.casesOn fst fun a =>\n          have e := NumberField.mixedEmbedding.measurableEquivRealMixedSpacePolarSpace R;\n          e.symm (e x) = x",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapPolarDifferentials.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBPolarDifferential),\n  Sigma.casesOn x fun R snd =>\n    Sigma.casesOn snd fun r snd =>\n      Sigma.casesOn snd fun fst x =>\n        PLift.casesOn fst fun a =>\n          HasFDerivAt (↑(NumberField.mixedEmbedding.polarCoordReal R).symm)\n            (NumberField.mixedEmbedding.FDerivPolarCoordRealSymm R x) x",

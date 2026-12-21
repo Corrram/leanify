@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapDoubleOppositeYonedaValues.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFDoOpYoVQInputOf C),\n  (CategoryTheory.ConcreteCategory.hom ((CategoryTheory.Coyoneda.objOpOp S.X).hom.app (Opposite.op S.Y))) S.f = S.f.unop",

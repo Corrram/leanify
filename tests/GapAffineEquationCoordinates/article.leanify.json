@@ -97,7 +97,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapAffineEquationCoordinates.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBEllipticCoordinates),\n  Sigma.casesOn x fun R snd =>\n    Sigma.casesOn snd fun W snd =>\n      Prod.casesOn snd fun a snd =>\n        Prod.casesOn snd fun b P =>\n          have E := W.pointEquiv;\n          E.symm (E P) = P",
@@ -119,7 +119,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapAffineEquationCoordinates.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBSelectedEllipticCoordinates),\n  Sigma.casesOn x fun R snd =>\n    Sigma.casesOn snd fun W snd =>\n      Prod.casesOn snd fun a snd =>\n        Prod.casesOn snd fun b snd =>\n          Sigma.casesOn snd fun p snd =>\n            Prod.casesOn snd fun h P =>\n              have E := WeierstrassCurve.Affine.pointEquivSubtype ⋯;\n              E.symm (E P) = P",
@@ -141,7 +141,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapAffineEquationCoordinates.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBEllipticCoordinatePair),\n  Sigma.casesOn x fun R snd =>\n    Sigma.casesOn snd fun W snd =>\n      Prod.casesOn snd fun a snd =>\n        Prod.casesOn snd fun b snd =>\n          Sigma.casesOn snd fun x snd =>\n            Sigma.casesOn snd fun y h => W.pointEquiv.symm (some ⟨(x, y), ⋯⟩) = WeierstrassCurve.Affine.Point.mk ⋯",

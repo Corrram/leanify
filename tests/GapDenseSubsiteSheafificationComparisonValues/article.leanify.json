@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapDenseSubsiteSheafificationComparisonValues.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFDeSuShCpVQInputOf C),\n  CategoryTheory.Functor.IsDenseSubsite.sheafEquivSheafificationCompatibility S.J S.K S.F S.E =\n    (CategoryTheory.Functor.IsDenseSubsite.sheafifyOfIsEquivalenceCompIso S.J S.K S.F S.E).symm ≪≫\n      CategoryTheory.Functor.isoWhiskerRight\n        ((CategoryTheory.Functor.IsDenseSubsite.sheafifyAdjunctionOfIsEquivalence S.J S.K S.F S.E).leftAdjointUniq\n          (CategoryTheory.sheafificationAdjunction S.K S.E))\n        (CategoryTheory.Functor.IsDenseSubsite.sheafEquiv S.J S.K S.F S.E).inverse",

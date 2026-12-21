@@ -149,7 +149,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB826.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (E : Type) [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E] (z : JBNormedPowerLpOf E),\n  (PiLp.proj z.p (fun x => E) z.i) z.x = (PiLp.projₗ z.p (fun x => E) z.i) z.x",
@@ -171,7 +171,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB826.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (E : Type) [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E] (z : JBNormedPowerLpOf E),\n  (PiLp.uniformEquiv z.p fun x => E) z.x = (PiLp.homeomorph z.p fun x => E) z.x",
@@ -193,7 +193,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB826.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (E : Type) [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E] (z : JBNormedPowerLpOf E),\n  (PiLp.continuousLinearEquiv z.p ℝ fun x => E) z.x = (PiLp.homeomorph z.p fun x => E) z.x",
@@ -215,7 +215,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB826.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (E : Type) [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E] (z : JBNormedPowerLpOf E),\n  (PiLp.equivₗᵢ fun x => E) (WithLp.toLp ⊤ z.x.ofLp) = z.x.ofLp",
@@ -237,7 +237,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB826.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (E : Type) [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E] (z : JBNormedPowerLpOf E),\n  (PiLp.basisFun z.p ℝ (Fin z.n)) z.i = PiLp.single z.p z.i 1",

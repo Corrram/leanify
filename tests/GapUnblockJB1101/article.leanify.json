@@ -123,7 +123,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1101.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (E : Type) [inst : TopologicalSpace E] (z : JBCocompactOrderOf E),\n  (have x := z.pre;\n    (z.b.comp z.a) z.x) =\n    have x := z.pre;\n    z.b.toContinuousMap (z.a.toContinuousMap z.x)",
@@ -145,7 +145,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1101.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (E : Type) [inst : TopologicalSpace E] (z : JBCocompactOrderOf E),\n  have x := z.pre;\n  (ContinuousOrderHom.id E) z.x = z.x",
@@ -167,7 +167,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1101.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (E : Type) [inst : TopologicalSpace E] (z : JBCocompactOrderOf E),\n  have x := z.pre;\n  (z.b.comp z.a).copy (⇑z.b ∘ ⇑z.a) ⋯ = z.b.comp z.a",
@@ -189,7 +189,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1101.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (E : Type) [inst : TopologicalSpace E] (z : JBCocompactOrderOf E),\n  have x := z.pre;\n  ↑z.a = z.a",

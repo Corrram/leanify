@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1400.Proofs",
    "meaningful": "True",
    "lean": "∀ (z : JBQuaternionCoordinatesOf), ‖Quaternion.linearIsometryEquivTuple z.x‖ = ‖z.x‖",
    "justification": "GapUnblockJB1400.Proofs.proof0",
@@ -92,7 +92,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1400.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (z : JBQuaternionCoordinatesOf), (Quaternion.linearIsometryEquivTuple z.x).ofLp 0 = z.x.re",

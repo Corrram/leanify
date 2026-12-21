@@ -97,7 +97,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1239.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (E : Type) [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace ℝ E] (z : JBQuarterBasisOf E),\n  have x := ⋯;\n  ‖z.o.rightAngleRotationAux₂ z.x‖ = ‖z.x‖",
@@ -119,7 +119,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1239.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (E : Type) [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace ℝ E] (z : JBQuarterBasisOf E),\n  have x := ⋯;\n  (z.o.basisRightAngleRotation z.x ⋯) 0 = z.x",
@@ -141,7 +141,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1239.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (E : Type) [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace ℝ E] (z : JBQuarterBasisOf E),\n  have x := ⋯;\n  (z.o.basisRightAngleRotation z.x ⋯) 1 = z.o.rightAngleRotation z.x",

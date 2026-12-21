@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapTerminalDiagramLegInverses.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFTerDiaLegInvQInputOf C),\n  (CategoryTheory.Limits.coneOfDiagramTerminal S.h S.F).π.app S.k =\n    CategoryTheory.inv ((CategoryTheory.Limits.coconeOfDiagramTerminal S.h S.F).ι.app S.k)",

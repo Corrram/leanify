@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapRankOnePrecomposition.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (X : Type) [inst : SmallCategory X] (D : CommutativeRankOneInput X),\n  (let L := PresheafOfModulesOfCommRing.unit D.R;\n    ⟨D,\n      (CategoryTheory.ConcreteCategory.hom (((PresheafOfModules.pushforward₀OfCommRingCat D.F D.R).obj L).map D.i))\n        D.z⟩) =\n    ⟨D, (CategoryTheory.ConcreteCategory.hom (D.R.map (D.F.op.map D.i))) D.z⟩",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapRankOnePrecomposition.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (X : Type) [inst : SmallCategory X] (D : CommutativeRankOneInput X),\n  (let L := PresheafOfModulesOfCommRing.unit D.R;\n    ⟨D,\n      (CategoryTheory.ConcreteCategory.hom (((PresheafOfModulesOfCommRing.pushforward₀ D.F D.R).obj L).map D.i)) D.z⟩) =\n    ⟨D, (CategoryTheory.ConcreteCategory.hom (D.R.map (D.F.op.map D.i))) D.z⟩",

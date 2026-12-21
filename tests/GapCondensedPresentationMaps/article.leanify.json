@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapCondensedPresentationMaps.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBStoneanPresentation),\n  have S := x;\n  Function.Surjective\n    ⇑(CategoryTheory.ConcreteCategory.hom (Condensed.StoneanProfinite.stoneanToProfiniteEffectivePresentation S).f)",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapCondensedPresentationMaps.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBYonedaLift),\n  Sigma.casesOn x fun X snd =>\n    Sigma.casesOn snd fun Y f =>\n      Condensed.ulift.preimage (Condensed.ulift.map (compHausToCondensed'.map f)) = compHausToCondensed'.map f",

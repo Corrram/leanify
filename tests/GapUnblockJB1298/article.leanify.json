@@ -97,7 +97,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1298.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (E : Type) [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E] (z : JBBasisSignsOf E),\n  (have x := ⋯;\n    have x := z.fi;\n    have x_1 := z.di;\n    have x_2 := ⋯;\n    |(z.b.adjustToOrientation z.o).det z.v|) =\n    have x := ⋯;\n    have x := z.fi;\n    have x_1 := z.di;\n    have x_2 := ⋯;\n    |z.b.det z.v|",
@@ -119,7 +119,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1298.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (E : Type) [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E] (z : JBBasisSignsOf E),\n  have x := ⋯;\n  have x := z.fi;\n  have x_1 := z.di;\n  have x_2 := ⋯;\n  (z.b.adjustToOrientation z.o).orientation = z.o",
@@ -141,7 +141,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1298.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (E : Type) [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E] (z : JBBasisSignsOf E),\n  have x := ⋯;\n  have x_1 := z.fi;\n  have x_2 := z.di;\n  have x_3 := ⋯;\n  (z.o.someBasis ⋯).orientation = z.o",

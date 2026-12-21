@@ -123,7 +123,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapDifferentialsOfRelations.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (R : Type) [inst : CommRing R] (A : Type) [inst_1 : CommRing A] [inst_2 : Algebra R A] (P : SubmersiveData R A)\n  (D : SubmersiveCoordinatePair R A),\n  D.fst = P →\n    (have q := D.fst.snd.snd.toPreSubmersivePresentation;\n      (MvPolynomial.aeval q.val) (q.differential (q.basis D.snd.2) D.snd.1)) =\n      have q := D.fst.snd.snd.toPreSubmersivePresentation;\n      (MvPolynomial.aeval q.val) ((MvPolynomial.pderiv (q.map D.snd.1)) (q.relation D.snd.2))",
@@ -145,7 +145,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapDifferentialsOfRelations.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (R : Type) [inst : CommRing R] (A : Type) [inst_1 : CommRing A] [inst_2 : Algebra R A]\n  (P : AlgebraPresentationData R A) (a : A),\n  ⟨P, P.snd.snd.quotientEquiv.symm a⟩.fst.snd.snd.quotientEquiv ⟨P, P.snd.snd.quotientEquiv.symm a⟩.snd = a",

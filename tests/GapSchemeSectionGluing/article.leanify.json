@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapSchemeSectionGluing.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBSchemeGluedSection),\n  Sigma.casesOn x fun D snd =>\n    Sigma.casesOn snd fun F snd =>\n      Sigma.casesOn snd fun s snd =>\n        Prod.casesOn snd fun h j =>\n          (CategoryTheory.ConcreteCategory.hom (F.obj.map (D.ι j).op)) (D.sheafValGluedMk s ⋯) = s j",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapSchemeSectionGluing.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBBaseGluingArrow),\n  Sigma.casesOn x fun S snd =>\n    Sigma.casesOn snd fun d i =>\n      CategoryTheory.CategoryStruct.comp (CategoryTheory.Limits.colimit.ι d.functor i) d.toBase =\n        CategoryTheory.CategoryStruct.comp (d.natTrans.app i) (S.directedAffineCover.f i)",

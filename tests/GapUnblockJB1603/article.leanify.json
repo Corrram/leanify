@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1603.Proofs",
    "meaningful": "True",
    "lean": "∀ (z : JBOppositeTwiceOf), SSet.opEquivalence.functor.map z.f = SSet.opFunctor.map z.f",
    "justification": "GapUnblockJB1603.Proofs.proof0",
@@ -92,7 +92,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1603.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (z : JBOppositeTwiceOf),\n  CategoryTheory.CategoryStruct.comp (SSet.opFunctorCompOpFunctorIso.inv.app z.X)\n      (SSet.opFunctorCompOpFunctorIso.hom.app z.X) =\n    CategoryTheory.CategoryStruct.id z.X",

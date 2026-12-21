@@ -70,7 +70,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1706.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (z : JBGridNerveComparisonOf),\n  z.v\n      (((SSet.prodStdSimplex.isoNerve z.m z.n).app z.k).toEquiv.symm\n        (((SSet.prodStdSimplex.isoNerve z.m z.n).app z.k).toEquiv z.x)) =\n    z.v z.x",
@@ -92,7 +92,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1706.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (z : JBGridNerveComparisonOf),\n  CategoryTheory.CategoryStruct.comp ((SSet.prodStdSimplex.isoNerve z.m z.n).app z.k).inv\n      ((SSet.prodStdSimplex.isoNerve z.m z.n).app z.k).hom =\n    CategoryTheory.CategoryStruct.id ((CategoryTheory.nerve (ULift.{0, 0} (Fin (z.m + 1) × Fin (z.n + 1)))).obj z.k)",

@@ -442,7 +442,7 @@
    "status": "companion",
    "sentence": 13,
    "satisfiable":
-   "∃ R inst L inst_1 inst_2 z s, z = (LieAlgebra.LoopAlgebra.toFinsupp R ℤ L).symm (Finsupp.single 0 s)",
+   "∃ R inst L inst_1 inst_2 z s, z = (LieAlgebra.LoopAlgebra.toFinsupp R ℤ L).symm fun₀ | 0 => s",
    "role": "statement",
    "rests": [],
    "refuted": false,
@@ -454,7 +454,7 @@
    "module": "GapLieSystems.Proofs",
    "meaningful": "True",
    "lean":
-   "∀ (R : Type) [inst : CommRing R] (L : Type) [inst_1 : LieRing L] [inst_2 : LieAlgebra R L] (u : LieLoopPoint R L)\n  (x : L),\n  u = (LieAlgebra.LoopAlgebra.toFinsupp R ℤ L).symm (Finsupp.single 0 x) →\n    ((LieAlgebra.LoopAlgebra.toFinsupp R ℤ L) u) 0 = x",
+   "∀ (R : Type) [inst : CommRing R] (L : Type) [inst_1 : LieRing L] [inst_2 : LieAlgebra R L] (u : LieLoopPoint R L)\n  (x : L),\n  (u = (LieAlgebra.LoopAlgebra.toFinsupp R ℤ L).symm fun₀ | 0 => x) → ((LieAlgebra.LoopAlgebra.toFinsupp R ℤ L) u) 0 = x",
    "justification": "GapLieSystems.Proofs.proof3",
    "index": 3,
    "hypothesesOf": 3,

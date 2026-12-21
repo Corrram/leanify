@@ -97,7 +97,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapConeComparisonSquares.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] [inst_1 : CategoryTheory.Abelian C] (x : ConeCommutingSquare C),\n  (let u := x.snd.snd.snd.snd;\n    CategoryTheory.Arrow.mk\n      (CategoryTheory.CategoryStruct.comp (CochainComplex.mappingCone.inr u.fst)\n        (CochainComplex.mappingCone.mapOfHomotopy u.snd.snd.snd.snd))) =\n    let u := x.snd.snd.snd.snd;\n    CategoryTheory.Arrow.mk\n      (CategoryTheory.CategoryStruct.comp u.snd.snd.snd.fst (CochainComplex.mappingCone.inr u.snd.fst))",
@@ -119,7 +119,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapConeComparisonSquares.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] [inst_1 : CategoryTheory.Abelian C] (x : ConeComposableMaps C),\n  (have e := CochainComplex.mappingConeCompHomotopyEquiv x.snd.snd.snd.1 x.snd.snd.snd.2;\n    CategoryTheory.Arrow.mk (CategoryTheory.CategoryStruct.comp e.hom e.inv)) =\n    CategoryTheory.Arrow.mk (CategoryTheory.CategoryStruct.id (CochainComplex.mappingCone x.snd.snd.snd.2))",

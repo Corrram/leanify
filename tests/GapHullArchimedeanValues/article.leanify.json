@@ -97,7 +97,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapHullArchimedeanValues.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (G : Type) [inst : AddCommGroup G] [inst_1 : LinearOrder G] [inst_2 : IsOrderedAddMonoid G] (x : ArchimedeanValue G),\n  ArchimedeanClass.mk (ArchimedeanClass.out x) = x",
@@ -119,7 +119,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapHullArchimedeanValues.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (G : Type) [inst : AddCommGroup G] [inst_1 : LinearOrder G] [inst_2 : IsOrderedAddMonoid G] (x : ArchimedeanValue G),\n  (DivisibleHull.archimedeanClassOrderIso G).symm ((DivisibleHull.archimedeanClassOrderIso G) x) = x",
@@ -141,7 +141,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapHullArchimedeanValues.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (G : Type) [inst : CommGroup G] [inst_1 : LinearOrder G] [inst_2 : IsOrderedCommGroupOf G]\n  (x : MulArchimedeanValue G), MulArchimedeanClass.mk (MulArchimedeanClass.out x) = x",

@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapOplaxPseudoCompositionRecovery.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallBicategory C] (S : JFOlPsCoHQInputOf C),\n  ((CategoryTheory.Pseudofunctor.mkOfOplax S.F S.h).mapComp S.f S.g).hom = S.F.mapComp S.f S.g",

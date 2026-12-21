@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapTriangulatedLocalizerInclusions.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFTrLoInQInputOf C), (S.A.triangulatedLocalizerMorphism S.B).functor = S.A.ι",

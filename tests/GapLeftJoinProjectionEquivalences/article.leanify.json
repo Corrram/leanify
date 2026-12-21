@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapLeftJoinProjectionEquivalences.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFLeJoPrEqVlQInputOf C),\n  have i := (CategoryTheory.Join.structuredArrowEquiv C S.D S.X).unitIso;\n  CategoryTheory.CategoryStruct.comp i.hom i.inv =\n    CategoryTheory.CategoryStruct.id\n      (CategoryTheory.Functor.id\n        (CategoryTheory.StructuredArrow (CategoryTheory.Join.left S.X) (CategoryTheory.Join.inclRight C S.D)))",

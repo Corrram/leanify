@@ -70,7 +70,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapGroupCompletionPairs.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (D : MulCompletionFilter),\n  (have _inst := D.snd.fst;\n    let _g := D.snd.snd.snd.fst;\n    have f := D.snd.snd.snd.snd.1;\n    have S := D.snd.snd.snd.snd.2;\n    ⟨D.fst, ↑(Submonoid.divPairs f S)⟩) =\n    have _inst := D.snd.fst;\n    have _g := D.snd.snd.snd.fst;\n    have f := D.snd.snd.snd.snd.1;\n    have S := D.snd.snd.snd.snd.2;\n    ⟨D.fst, {q | f q.1 / f q.2 ∈ S}⟩",
@@ -91,7 +91,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapGroupCompletionPairs.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (D : AddCompletionFilter),\n  (have _inst := D.snd.fst;\n    let _g := D.snd.snd.snd.fst;\n    have f := D.snd.snd.snd.snd.1;\n    have S := D.snd.snd.snd.snd.2;\n    ⟨D.fst, ↑(AddSubmonoid.subPairs f S)⟩) =\n    have _inst := D.snd.fst;\n    have _g := D.snd.snd.snd.fst;\n    have f := D.snd.snd.snd.snd.1;\n    have S := D.snd.snd.snd.snd.2;\n    ⟨D.fst, {q | f q.1 - f q.2 ∈ S}⟩",

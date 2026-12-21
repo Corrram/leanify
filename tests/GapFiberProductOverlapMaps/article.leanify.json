@@ -97,7 +97,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapFiberProductOverlapMaps.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBFiberOverlapProjection),\n  Sigma.casesOn x fun X snd =>\n    Sigma.casesOn snd fun Y snd =>\n      Sigma.casesOn snd fun Z snd =>\n        Sigma.casesOn snd fun U snd =>\n          Sigma.casesOn snd fun f snd =>\n            Sigma.casesOn snd fun g snd =>\n              Prod.casesOn snd fun i j =>\n                CategoryTheory.CategoryStruct.comp (AlgebraicGeometry.Scheme.Pullback.pullbackFstιToV U f g i j)\n                    (CategoryTheory.Limits.pullback.fst\n                      (CategoryTheory.CategoryStruct.comp\n                        (CategoryTheory.Limits.pullback.fst (CategoryTheory.CategoryStruct.comp (U.f j) f) g) (U.f j))\n                      (U.f i)) =\n                  CategoryTheory.Limits.pullback.snd\n                    (CategoryTheory.Limits.pullback.fst (AlgebraicGeometry.Scheme.Pullback.p1 U f g) (U.f i))\n                    ((AlgebraicGeometry.Scheme.Pullback.gluing U f g).ι j)",
@@ -119,7 +119,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapFiberProductOverlapMaps.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBFiberLiftOverlap),\n  Sigma.casesOn x fun X snd =>\n    Sigma.casesOn snd fun Y snd =>\n      Sigma.casesOn snd fun Z snd =>\n        Sigma.casesOn snd fun U snd =>\n          Sigma.casesOn snd fun f snd =>\n            Sigma.casesOn snd fun g snd =>\n              Prod.casesOn snd fun s snd =>\n                Prod.casesOn snd fun i j =>\n                  CategoryTheory.CategoryStruct.comp\n                      (AlgebraicGeometry.Scheme.Pullback.gluedLiftPullbackMap U f g s i j)\n                      (CategoryTheory.Limits.pullback.snd\n                        (CategoryTheory.CategoryStruct.comp\n                          (CategoryTheory.Limits.pullback.fst (CategoryTheory.CategoryStruct.comp (U.f i) f) g) (U.f i))\n                        (U.f j)) =\n                    CategoryTheory.CategoryStruct.comp\n                      (CategoryTheory.Limits.pullback.snd\n                        ((CategoryTheory.Precoverage.ZeroHypercover.pullback₁ s.fst U).f i)\n                        ((CategoryTheory.Precoverage.ZeroHypercover.pullback₁ s.fst U).f j))\n                      (CategoryTheory.Limits.pullback.snd s.fst (U.f j))",
@@ -141,7 +141,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapFiberProductOverlapMaps.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBFiberLiftUniversal),\n  Sigma.casesOn x fun X snd =>\n    Sigma.casesOn snd fun Y snd =>\n      Sigma.casesOn snd fun Z snd =>\n        Sigma.casesOn snd fun U snd =>\n          Sigma.casesOn snd fun f snd =>\n            Sigma.casesOn snd fun g s =>\n              (AlgebraicGeometry.Scheme.Pullback.gluedIsLimit U f g).lift s =\n                AlgebraicGeometry.Scheme.Pullback.gluedLift U f g s",

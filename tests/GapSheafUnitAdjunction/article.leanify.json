@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapSheafUnitAdjunction.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (X : Type) [inst : SmallCategory X] (D : UnitAdjunctionInput X),\n  ⟨D, SheafOfModules.pullbackObjUnitToUnit D.φ⟩ =\n    ⟨D,\n      ((SheafOfModules.pullbackPushforwardAdjunction D.φ).homEquiv (SheafOfModules.unit D.S)\n            (SheafOfModules.unit D.R)).symm\n        (SheafOfModules.unitToPushforwardObjUnit D.φ)⟩",

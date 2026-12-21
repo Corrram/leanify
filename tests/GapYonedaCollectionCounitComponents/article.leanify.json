@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapYonedaCollectionCounitComponents.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFYoCoCoCQInputOf C),\n  (CategoryTheory.OverPresheafAux.counit S.A).hom.app S.F = (CategoryTheory.OverPresheafAux.counitAux S.F).inv",

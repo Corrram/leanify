@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapIteratedStructuredEquivalences.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFItStEqQInputOf C),\n  (CategoryTheory.StructuredArrow.ofStructuredArrowProjEquivalence.inverse S.F S.Y S.X).obj\n      ((CategoryTheory.StructuredArrow.ofStructuredArrowProjEquivalence.functor S.F S.Y S.X).obj S.A) =\n    S.A",

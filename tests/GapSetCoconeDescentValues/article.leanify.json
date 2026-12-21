@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapSetCoconeDescentValues.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFSetCcDeQInputOf C), ⋯.desc S.t (S.s.ι S.i S.x) = S.t.ι S.i S.x",

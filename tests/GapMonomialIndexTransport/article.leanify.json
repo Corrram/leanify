@@ -70,7 +70,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapMonomialIndexTransport.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (D : MulMonomialTransportInput),\n  ⟨D, (MonoidAlgebra.domCongrAut D.e) (MonoidAlgebra.single D.v D.c)⟩ = ⟨D, MonoidAlgebra.single (D.e D.v) D.c⟩",
@@ -91,7 +91,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapMonomialIndexTransport.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (D : AddMonomialTransportInput),\n  ⟨D, (Additive.toMul ((AddMonoidAlgebra.domCongrAut D.R D.R) D.e)) (AddMonoidAlgebra.single D.v D.c)⟩ =\n    ⟨D, AddMonoidAlgebra.single (D.e D.v) D.c⟩",

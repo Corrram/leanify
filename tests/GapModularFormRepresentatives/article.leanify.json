@@ -97,7 +97,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapModularFormRepresentatives.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBRepresentativeModular0),\n  Sigma.casesOn x fun k snd =>\n    Sigma.casesOn snd fun f snd =>\n      Subtype.casesOn snd fun g hg => f.copy g hg JBRepresentativeModular0Property._proof_1 = f",
@@ -119,7 +119,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapModularFormRepresentatives.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBRepresentativeModular1),\n  Sigma.casesOn x fun k snd =>\n    Sigma.casesOn snd fun f snd =>\n      Subtype.casesOn snd fun g hg => f.copy g hg JBRepresentativeModular0Property._proof_1 = f",
@@ -141,7 +141,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapModularFormRepresentatives.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBRepresentativeModular2),\n  Sigma.casesOn x fun k snd => Sigma.casesOn snd fun f snd => Subtype.casesOn snd fun g hg => f.copy g hg = f",

@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapKernelPairRelationValues.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFKePaReVlQInputOf C),\n  CategoryTheory.CategoryStruct.comp (CategoryTheory.IsKernelPair.equivalenceRelation S.q S.f S.g S.u ⋯).r S.f =\n    CategoryTheory.CategoryStruct.id S.X",

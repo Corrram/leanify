@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapPointedGaloisSystemValues.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFPtGaSyQInputOf C),\n  (CategoryTheory.PreGaloisCategory.autGaloisSystem S.F).obj S.A = ↧(CategoryTheory.Aut S.A.obj)",

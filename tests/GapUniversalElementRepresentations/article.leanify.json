@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUniversalElementRepresentations.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBUniversalElementcorepresentable),\n  Sigma.casesOn x fun C snd =>\n    Sigma.casesOn snd fun c snd =>\n      Sigma.casesOn snd fun F snd =>\n        Sigma.casesOn snd fun E snd =>\n          Sigma.casesOn snd fun X snd =>\n            Prod.casesOn snd fun h x =>\n              have e := (CategoryTheory.Functor.Elements.corepresentableByOfIsInitial h).homEquiv;\n              e (e.symm x) = x",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUniversalElementRepresentations.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBUniversalElementrepresentable),\n  Sigma.casesOn x fun C snd =>\n    Sigma.casesOn snd fun c snd =>\n      Sigma.casesOn snd fun F snd =>\n        Sigma.casesOn snd fun E snd =>\n          Sigma.casesOn snd fun X snd =>\n            Prod.casesOn snd fun h x =>\n              have e := (CategoryTheory.Functor.Elements.representableByOfIsInitial h).homEquiv;\n              e (e.symm x) = x",

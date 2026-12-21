@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapTerminalAdjointArrowValues.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFTeAdArVlQInputOf C),\n  (CategoryTheory.mkTerminalOfRightAdjoint S.G S.h S.X).from\n      (CategoryTheory.CostructuredArrow.mk (S.h.counit.app S.X)) =\n    CategoryTheory.CategoryStruct.id (CategoryTheory.CostructuredArrow.mk (S.h.counit.app S.X))",

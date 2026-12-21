@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapComponentIdealSheaves.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBComponentIdealData),\n  Sigma.casesOn x fun X snd =>\n    Prod.casesOn snd fun h snd =>\n      Subtype.casesOn snd fun Z k =>\n        X.irreducibleComponentIdeal Z k = AlgebraicGeometry.Scheme.Hom.ker (X.irreducibleComponentOpen Z).ι",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapComponentIdealSheaves.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBComponentClosedData),\n  Sigma.casesOn x fun X snd =>\n    Prod.casesOn snd fun h snd =>\n      Subtype.casesOn snd fun Z k => AlgebraicGeometry.IsClosedImmersion (X.irreducibleComponentι Z k)",

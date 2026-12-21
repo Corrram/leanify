@@ -97,7 +97,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapSplittingFieldAction.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (F : Type) [inst : Field F] (E : Type) [inst_1 : Field E] [inst_2 : Algebra F E] (D : MarkedGaloisRoot F E),\n  ↑(((Polynomial.Gal.galActionHom D.p E) ((Polynomial.Gal.restrict D.p E) D.aut)) D.root) = D.aut ↑D.root",
@@ -119,7 +119,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapSplittingFieldAction.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (F : Type) [inst : Field F] (E : Type) [inst_1 : Field E] [inst_2 : Algebra F E] (D : MarkedGaloisRoot F E),\n  ↑(((Polynomial.Gal.galActionHom D.p E) ((Polynomial.Gal.restrict D.p E) D.aut)) D.root) =\n    have e := Polynomial.Gal.rootsEquivRootsAux D.p E;\n    ↑(Polynomial.Gal.mapRoots D.p E ((Polynomial.Gal.restrict D.p E) D.aut • e.symm D.root))",

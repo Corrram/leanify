@@ -97,7 +97,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1142.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (X : Type) [inst : TopologicalSpace X] (z : JBSubpathSeriesOf X),\n  (Path.Homotopy.subpathTransSubpath z.f z.r z.s z.t) (1, z.u) = (z.f.subpath z.r z.t) z.u",
@@ -119,7 +119,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1142.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (X : Type) [inst : TopologicalSpace X] (z : JBSubpathSeriesOf X),\n  (Path.Homotopy.subpathTransSubpath z.f z.r z.s z.t) (0, z.u) = ((z.f.subpath z.r z.s).trans (z.f.subpath z.s z.t)) z.u",
@@ -141,7 +141,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1142.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (X : Type) [inst : TopologicalSpace X] (z : JBSubpathSeriesOf X),\n  (Path.Homotopy.subpathTransSubpathRefl z.f z.r z.s z.t) (1, z.u) =\n    ((z.f.subpath z.r z.t).trans (Path.refl (z.f z.t))) z.u",

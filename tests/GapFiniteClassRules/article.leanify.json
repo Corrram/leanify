@@ -122,7 +122,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapFiniteClassRules.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (D : MulFiniteClassRuleInput),\n  ⟨D, (FiniteMulArchimedeanClass.liftOrderHom D.f ⋯) (FiniteMulArchimedeanClass.mk ↑D.x ⋯)⟩ =\n    ⟨D, FiniteMulArchimedeanClass.lift D.f ⋯ (FiniteMulArchimedeanClass.mk ↑D.x ⋯)⟩",
@@ -143,7 +143,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapFiniteClassRules.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (D : MulFiniteClassRuleInput),\n  ⟨D, (FiniteMulArchimedeanClass.liftOrderHom D.f ⋯) (FiniteMulArchimedeanClass.mk ↑D.x ⋯)⟩ = ⟨D, D.f D.x⟩",
@@ -164,7 +164,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapFiniteClassRules.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (D : AddFiniteClassRuleInput),\n  ⟨D, (FiniteArchimedeanClass.liftOrderHom D.f ⋯) (FiniteArchimedeanClass.mk ↑D.x ⋯)⟩ =\n    ⟨D, FiniteArchimedeanClass.lift D.f ⋯ (FiniteArchimedeanClass.mk ↑D.x ⋯)⟩",
@@ -185,7 +185,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapFiniteClassRules.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (D : AddFiniteClassRuleInput),\n  ⟨D, (FiniteArchimedeanClass.liftOrderHom D.f ⋯) (FiniteArchimedeanClass.mk ↑D.x ⋯)⟩ = ⟨D, D.f D.x⟩",

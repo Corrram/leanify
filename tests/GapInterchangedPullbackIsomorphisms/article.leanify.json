@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapInterchangedPullbackIsomorphisms.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFIcPbIsQInputOf C),\n  (CategoryTheory.Limits.pullbackConeOfLeftIso S.f S.g).fst =\n    (CategoryTheory.Limits.pullbackConeOfRightIso S.g S.f).flip.fst",

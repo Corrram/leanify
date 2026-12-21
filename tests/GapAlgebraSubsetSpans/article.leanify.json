@@ -44,7 +44,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapAlgebraSubsetSpans.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (D : AlgebraSubsetInput),\n  ⟨D, Submodule.span.ringHom (D.U * D.V)⟩ = ⟨D, Submodule.span.ringHom D.U * Submodule.span.ringHom D.V⟩",

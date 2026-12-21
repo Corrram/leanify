@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapEnrichedCompositeArrows.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] [inst_1 : CategoryTheory.MonoidalCategory C] (S : JFEnCpArQInputOf C),\n  (CategoryTheory.EnrichedFunctor.comp C S.F S.G).map S.X S.Y =\n    CategoryTheory.CategoryStruct.comp (S.F.map S.X S.Y) (S.G.map (S.F.obj S.X) (S.F.obj S.Y))",

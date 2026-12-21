@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapLocalizedUnitComparisons.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFLcUnCpQInputOf C),\n  CategoryTheory.IsIso (CategoryTheory.Localization.Monoidal.ε' S.L S.W S.e).hom",

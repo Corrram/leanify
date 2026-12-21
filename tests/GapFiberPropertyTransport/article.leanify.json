@@ -58,7 +58,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapFiberPropertyTransport.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallBicategory C] (F : JFIDFibersOf C) (P : JFIDFamilyOf C),\n  P.fst = F → P.snd.IsClosedUnderMapObj → ∀ (X Y : C) (x : X ⟶ Y), (∃ M, P.snd.prop X M) → ∃ N, P.snd.prop Y N",

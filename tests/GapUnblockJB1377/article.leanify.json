@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1377.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (z : JBComplexRealExtensionOf), StrongDual.extendRCLikeL.symm (StrongDual.extendRCLikeL z.f) = z.f",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1377.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (z : JBComplexRealExtensionOf),\n  (Complex.conjCAE ((StrongDual.extendRCLikeL z.f) z.w)).im = -((StrongDual.extendRCLikeL z.f) z.w).im",

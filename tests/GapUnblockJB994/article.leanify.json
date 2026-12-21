@@ -96,7 +96,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB994.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (z : JBCliffordDeformOf),\n  z.w ((CliffordAlgebra.changeForm ⋯) ((CliffordAlgebra.ι z.Q) z.x)) = z.w ((CliffordAlgebra.ι z.P) z.x)",
@@ -118,7 +118,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB994.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (z : JBCliffordDeformOf),\n  (CliffordAlgebra.changeForm ⋯) ((CliffordAlgebra.ι z.Q) z.x * (CliffordAlgebra.ι z.Q) z.y) =\n    (CliffordAlgebra.ι z.P) z.x * (CliffordAlgebra.ι z.P) z.y -\n      (algebraMap (↑z.R) (CliffordAlgebra z.P)) ((z.B z.x) z.y)",
@@ -140,7 +140,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB994.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (z : JBCliffordDeformOf), (CliffordAlgebra.changeFormEquiv ⋯).symm ((CliffordAlgebra.changeForm ⋯) z.a) = z.a",

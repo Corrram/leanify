@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapTypeFunctorRangeFactorizations.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFTypeFnRaFaQInputOf C),\n  have t := CategoryTheory.FunctorToTypes.monoFactorisation S.f;\n  CategoryTheory.CategoryStruct.comp t.e t.m = S.f",

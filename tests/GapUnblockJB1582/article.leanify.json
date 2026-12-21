@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1582.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (E : Type) [inst : TopologicalSpace E] (z : JBSigmaSectionsOf E),\n  (have x := ⋯;\n    have x_1 := ⋯;\n    have x_2 := ⋯;\n    let σ := fun x => E;\n    {u | z.T u = (CategoryTheory.ConcreteCategory.hom (CompHausLike.sigmaComparison z.F σ)) z.x z.i}) =\n    have x := ⋯;\n    have x_1 := ⋯;\n    have x_2 := ⋯;\n    let σ := fun x => E;\n    {u |\n      z.T u =\n        (CategoryTheory.ConcreteCategory.hom\n            (z.F.map (CompHausLike.ofHom (fun x => True) { toFun := Sigma.mk z.i, continuous_toFun := ⋯ }).op))\n          z.x}",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1582.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (E : Type) [inst : TopologicalSpace E] (z : JBSigmaSectionsOf E),\n  have x := ⋯;\n  have x_1 := ⋯;\n  have x_2 := ⋯;\n  let σ := fun x => E;\n  (CategoryTheory.ConcreteCategory.hom (CompHausLike.sigmaComparison z.F σ)) z.x z.i =\n    (CategoryTheory.ConcreteCategory.hom\n        (z.F.map (CompHausLike.ofHom (fun x => True) { toFun := Sigma.mk z.i, continuous_toFun := ⋯ }).op))\n      z.x",

@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapPrecoverageWeakenFamilyValues.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFPrCvWeaFaVQInputOf C),\n  (S.E.weaken ⋯).toPreZeroHypercover = S.E.toPreZeroHypercover",

@@ -123,7 +123,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapLanguageTransports.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBTransportTerm),\n  Sigma.casesOn x fun L snd =>\n    Sigma.casesOn snd fun M snd =>\n      Prod.casesOn snd fun e x =>\n        (e.trans (FirstOrder.Language.LEquiv.refl M)).onTerm.symm\n            ((e.trans (FirstOrder.Language.LEquiv.refl M)).onTerm x) =\n          x",
@@ -145,7 +145,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapLanguageTransports.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBTransportBoundedFormula),\n  Sigma.casesOn x fun L snd =>\n    Sigma.casesOn snd fun M snd =>\n      Sigma.casesOn snd fun n snd =>\n        Prod.casesOn snd fun e x =>\n          (e.trans (FirstOrder.Language.LEquiv.refl M)).onBoundedFormula.symm\n              ((e.trans (FirstOrder.Language.LEquiv.refl M)).onBoundedFormula x) =\n            x",
@@ -167,7 +167,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapLanguageTransports.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBTransportFormula),\n  Sigma.casesOn x fun L snd =>\n    Sigma.casesOn snd fun M snd =>\n      Prod.casesOn snd fun e x =>\n        (e.trans (FirstOrder.Language.LEquiv.refl M)).onFormula.symm\n            ((e.trans (FirstOrder.Language.LEquiv.refl M)).onFormula x) =\n          x",
@@ -189,7 +189,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapLanguageTransports.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBTransportSentence),\n  Sigma.casesOn x fun L snd =>\n    Sigma.casesOn snd fun M snd =>\n      Prod.casesOn snd fun e x =>\n        (e.trans (FirstOrder.Language.LEquiv.refl M)).onSentence.symm\n            ((e.trans (FirstOrder.Language.LEquiv.refl M)).onSentence x) =\n          x",

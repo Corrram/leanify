@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapSwappedFunctorLimits.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFSwFnLQLimitInputOf C),\n  CategoryTheory.IsIso ((CategoryTheory.Limits.limitIsoSwapCompLim S.G).hom.app S.x)",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapSwappedFunctorLimits.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFSwFnLQColimitInputOf C),\n  CategoryTheory.IsIso ((CategoryTheory.Limits.colimitIsoSwapCompColim S.G).hom.app S.x)",

@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapPrehypercoverIndexFunctors.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFPrHyIxFnQInputOf C),\n  S.f.mapMulticospan.obj (CategoryTheory.Limits.WalkingMulticospan.left S.i) =\n    CategoryTheory.Limits.WalkingMulticospan.left (S.f.s₀ S.i)",

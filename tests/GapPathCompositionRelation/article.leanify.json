@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapPathCompositionRelation.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFPaCoReQInputOf C),\n  CategoryTheory.pathsHomRel C S.p S.q ↔\n    (CategoryTheory.pathComposition C).map S.p = (CategoryTheory.pathComposition C).map S.q",

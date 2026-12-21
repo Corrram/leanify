@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapCurriedSecondArrowValues.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFCurSeArVlQInputOf C),\n  (S.F.curryObj.obj S.X).map S.f = S.F.map (CategoryTheory.Prod.mkHom (CategoryTheory.CategoryStruct.id S.X) S.f)",

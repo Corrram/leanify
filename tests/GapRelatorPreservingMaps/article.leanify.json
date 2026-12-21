@@ -44,7 +44,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapRelatorPreservingMaps.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (D : RelatorPreservingWord),\n  ⟨D, (PresentedGroup.map D.f ⋯) ((PresentedGroup.mk D.S) D.w)⟩ = ⟨D, (PresentedGroup.mk D.T) (D.f D.w)⟩",

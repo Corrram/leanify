@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapLocalSheafFactorizationMaps.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFLoShFaMaQInputOf C),\n  CategoryTheory.Sheaf.IsLocallySurjective\n    ((CategoryTheory.Sheaf.functorialLocallySurjectiveInjectiveFactorization S.J S.m).i.app S.f)",

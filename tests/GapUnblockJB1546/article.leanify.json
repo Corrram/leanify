@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1546.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (E : Type) [inst : TopologicalSpace E] (z : JBProfiniteSubgroupArrowOf E),\n  (have x := z.gp;\n    have x := ⋯;\n    have x := ⋯;\n    have x := ⋯;\n    (ProfiniteGrp.Hom.hom z.f) z.x) =\n    have x := z.gp;\n    have x := ⋯;\n    have x := ⋯;\n    have x := ⋯;\n    (ProfiniteGrp.Hom.hom z.f) z.x",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1546.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (E : Type) [inst : TopologicalSpace E] (z : JBProfiniteSubgroupArrowOf E),\n  have x := z.gp;\n  have x := ⋯;\n  have x := ⋯;\n  have x := ⋯;\n  Continuous ⇑(ProfiniteGrp.Hom.hom z.f)",

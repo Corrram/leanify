@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapMonoidOppositeForgetful.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBOppositeMonoidForgetComparison),\n  Sigma.casesOn x fun C snd =>\n    Sigma.casesOn snd fun c snd =>\n      Sigma.casesOn snd fun m X =>\n        have e := MonObj.mopEquivCompForgetIso.app X;\n        CategoryTheory.CategoryStruct.comp e.hom e.inv =\n          CategoryTheory.CategoryStruct.id (((MonObj.mopEquiv C).functor.comp (CategoryTheory.Mon.forget Cᴹᵒᵖ)).obj X)",

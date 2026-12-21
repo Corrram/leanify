@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1587.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (z : JBLocalGermComparisonOf),\n  Function.Surjective ⇑(CategoryTheory.ConcreteCategory.hom ((TopCat.Presheaf.stalkFunctor Type z.x).map z.f))",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1587.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (z : JBLocalGermComparisonOf) (y : ↑z.X),\n  Function.Surjective ⇑(CategoryTheory.ConcreteCategory.hom ((TopCat.Presheaf.stalkFunctor Type y).map z.f))",

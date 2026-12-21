@@ -175,7 +175,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB809.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (z : JBHoTriangleOf),\n  CategoryTheory.CategoryStruct.comp (SSet.Truncated.HomotopyCategory.homMk (SSet.Truncated.ev01₂ z.t))\n      (SSet.Truncated.HomotopyCategory.homMk (SSet.Truncated.ev12₂ z.t)) =\n    SSet.Truncated.HomotopyCategory.homMk (SSet.Truncated.ev02₂ z.t)",
@@ -196,7 +196,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB809.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (z : JBHoTriangleOf),\n  SSet.Truncated.HomotopyCategory.morphismPropertyHomMk ((SSet.truncation 2).obj z.X)\n    (SSet.Truncated.HomotopyCategory.homMk z.e.toTruncated)",
@@ -218,7 +218,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB809.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (z : JBHoTriangleOf),\n  (SSet.oneTruncation₂.map ((SSet.truncation 2).map z.f)).obj z.x =\n    (CategoryTheory.ConcreteCategory.hom (z.f.app (Opposite.op { len := 0 }))) z.x",
@@ -240,7 +240,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB809.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (z : JBHoTriangleOf),\n  (SSet.Truncated.hoFunctor₂.map ((SSet.truncation 2).map z.f)).toFunctor.map\n      (SSet.Truncated.HomotopyCategory.homMk z.e.toTruncated) =\n    SSet.Truncated.HomotopyCategory.homMk (z.e.toTruncated.map ((SSet.truncation 2).map z.f))",
@@ -262,7 +262,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB809.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (z : JBHoTriangleOf),\n  SSet.HomotopyCategory.homMk (SSet.Edge.id z.x) = CategoryTheory.CategoryStruct.id (SSet.HomotopyCategory.mk z.x)",
@@ -283,7 +283,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB809.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (z : JBHoTriangleOf), SSet.HomotopyCategory.rec z.w (SSet.HomotopyCategory.mk z.y) = z.w z.y",

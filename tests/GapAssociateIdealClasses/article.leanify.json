@@ -123,7 +123,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapAssociateIdealClasses.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBPrincipalAssociate0),\n  Sigma.casesOn x fun R snd =>\n    Sigma.casesOn snd fun r snd =>\n      Sigma.casesOn snd fun fst x =>\n        PLift.casesOn fst fun h =>\n          have e := Ideal.associatesEquivIsPrincipal R;\n          e.symm (e x) = x",
@@ -145,7 +145,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapAssociateIdealClasses.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBPrincipalAssociate1),\n  Sigma.casesOn x fun R snd =>\n    Sigma.casesOn snd fun r snd =>\n      Sigma.casesOn snd fun fst x =>\n        PLift.casesOn fst fun h =>\n          have e := Ideal.associatesMulEquivIsPrincipal R;\n          e.symm (e x) = x",
@@ -167,7 +167,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapAssociateIdealClasses.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBPrincipalAssociate2),\n  Sigma.casesOn x fun R snd =>\n    Sigma.casesOn snd fun r snd =>\n      Sigma.casesOn snd fun fst x =>\n        PLift.casesOn fst fun h =>\n          have e := Ideal.associatesNonZeroDivisorsEquivIsPrincipal R;\n          e.symm (e x) = x",
@@ -189,7 +189,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapAssociateIdealClasses.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBPrincipalAssociate3),\n  Sigma.casesOn x fun R snd =>\n    Sigma.casesOn snd fun r snd =>\n      Sigma.casesOn snd fun fst x =>\n        PLift.casesOn fst fun h =>\n          have e := Ideal.associatesNonZeroDivisorsMulEquivIsPrincipal R;\n          e.symm (e x) = x",

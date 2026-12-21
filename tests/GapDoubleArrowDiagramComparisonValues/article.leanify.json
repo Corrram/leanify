@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapDoubleArrowDiagramComparisonValues.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFDoArDiCvQInputOf C),\n  (S.F.mapComposableArrowsObjMk₂Iso S.f S.g).hom.app 0 = CategoryTheory.CategoryStruct.id (S.F.obj S.X)",

@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1302.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (E : Type) [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E] (z : JBPowerPairOf E),\n  ((TensorPower.pairingDual ℝ E z.n) ((PiTensorProduct.tprod ℝ) z.f)) ((PiTensorProduct.tprod ℝ) z.x) =\n    ∏ i, (z.f i) (z.x i)",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1302.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (E : Type) [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E] (z : JBPowerPairOf E),\n  ((TensorPower.multilinearMapToDual ℝ E z.n) z.f) ((PiTensorProduct.tprod ℝ) z.x) = ∏ i, (z.f i) (z.x i)",

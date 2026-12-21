@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapQuotientArrowaddValues.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFQuAraddVlQInputOf C),\n  CategoryTheory.Quotient.Preadditive.add S.r ⋯ ((CategoryTheory.Quotient.functor S.r).map S.f)\n      ((CategoryTheory.Quotient.functor S.r).map S.g) =\n    (CategoryTheory.Quotient.functor S.r).map (S.f + S.g)",

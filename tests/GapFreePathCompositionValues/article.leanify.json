@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapFreePathCompositionValues.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (S : JFFrPaCoVlQInputOf),\n  have i := CategoryTheory.Quiv.freeMapPathsOfCompPathCompositionIso S.V;\n  CategoryTheory.CategoryStruct.comp i.hom i.inv =\n    CategoryTheory.CategoryStruct.id\n      ((CategoryTheory.Cat.freeMap (CategoryTheory.Paths.of S.V)).comp\n        (CategoryTheory.pathComposition (CategoryTheory.Paths S.V)))",

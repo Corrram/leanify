@@ -70,7 +70,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1184.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (z : JBTopSumOf), z.f (ENNReal.ennrealEquivSum z.x) = z.f (WithTop.measurableEquivSum z.x)",
@@ -91,7 +91,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1184.Proofs",
    "meaningful": "True",
    "lean": "∀ (z : JBTopSumOf), ENNReal.ennrealEquivSum ↑z.a = Sum.inl z.a",
    "justification": "GapUnblockJB1184.Proofs.proof1",

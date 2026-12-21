@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapMonPointwiseUnitNaturality.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFMoPtUnNQInputOf C),\n  have e := CategoryTheory.Monoidal.MonFunctorCategoryEquivalence.unitIso.hom;\n  CategoryTheory.CategoryStruct.comp S.f (e.app S.Y) =\n    CategoryTheory.CategoryStruct.comp (e.app S.X)\n      (CategoryTheory.Monoidal.MonFunctorCategoryEquivalence.inverse.map\n        (CategoryTheory.Monoidal.MonFunctorCategoryEquivalence.functor.map S.f))",

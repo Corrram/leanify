@@ -123,7 +123,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapHomogeneousIdealReconstructions.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBHomogeneousReconstructedCore),\n  Sigma.casesOn x fun R snd =>\n    Sigma.casesOn snd fun r snd =>\n      Sigma.casesOn snd fun S snd =>\n        Sigma.casesOn snd fun s snd =>\n          Sigma.casesOn snd fun a snd =>\n            Sigma.casesOn snd fun G snd =>\n              Sigma.casesOn snd fun g I => (Ideal.homogeneousCore.gi G).choice I.toIdeal ⋯ = I",
@@ -145,7 +145,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapHomogeneousIdealReconstructions.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBGradedIdealHull),\n  Sigma.casesOn x fun R snd =>\n    Sigma.casesOn snd fun r snd =>\n      Sigma.casesOn snd fun S snd =>\n        Sigma.casesOn snd fun s snd =>\n          Sigma.casesOn snd fun a snd =>\n            Sigma.casesOn snd fun G snd =>\n              Sigma.casesOn snd fun g I => (Ideal.homogeneousHull.gi G).choice I.toIdeal ⋯ = I",
@@ -167,7 +167,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapHomogeneousIdealReconstructions.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBGradedRadical),\n  Sigma.casesOn x fun R snd =>\n    Sigma.casesOn snd fun r snd =>\n      Sigma.casesOn snd fun S snd =>\n        Sigma.casesOn snd fun s snd =>\n          Sigma.casesOn snd fun a snd =>\n            Sigma.casesOn snd fun G snd => Sigma.casesOn snd fun g I => I.radical.toIdeal = I.toIdeal.radical",
@@ -189,7 +189,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapHomogeneousIdealReconstructions.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBGradedSubsemiringCore),\n  Sigma.casesOn x fun R snd =>\n    Sigma.casesOn snd fun r snd =>\n      Sigma.casesOn snd fun S snd =>\n        Sigma.casesOn snd fun s snd =>\n          Sigma.casesOn snd fun a snd =>\n            Sigma.casesOn snd fun G snd =>\n              Sigma.casesOn snd fun g I => (Subsemiring.homogeneousCore G I).toSubsemiring ≤ I",

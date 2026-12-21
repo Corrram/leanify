@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapRepresentedClassifierComparisons.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBTruthDomainIso),\n  Sigma.casesOn x fun C snd =>\n    Sigma.casesOn snd fun c snd =>\n      Sigma.casesOn snd fun fst snd =>\n        PLift.casesOn (motive := fun x =>\n          (X : C) × CategoryTheory.SubobjectRepresentableBy X × PLift (CategoryTheory.Limits.HasTerminal C) → Prop) fst\n          (fun y snd =>\n            Sigma.casesOn snd fun X snd =>\n              Prod.casesOn snd fun h snd =>\n                PLift.casesOn snd fun k =>\n                  have e := h.isoΩ₀;\n                  CategoryTheory.CategoryStruct.comp e.hom e.inv =\n                    CategoryTheory.CategoryStruct.id (CategoryTheory.Subobject.underlying.obj h.Ω₀))\n          snd",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapRepresentedClassifierComparisons.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBRepresentedClassifierMono),\n  Sigma.casesOn x fun C snd =>\n    Sigma.casesOn snd fun c snd =>\n      Sigma.casesOn snd fun fst snd =>\n        PLift.casesOn (motive := fun x =>\n          (X : C) × CategoryTheory.SubobjectRepresentableBy X × PLift (CategoryTheory.Limits.HasTerminal C) → Prop) fst\n          (fun y snd =>\n            Sigma.casesOn snd fun X snd =>\n              Prod.casesOn snd fun h snd => PLift.casesOn snd fun k => CategoryTheory.Mono h.classifier.truth)\n          snd",

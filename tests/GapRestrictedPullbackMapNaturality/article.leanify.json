@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapRestrictedPullbackMapNaturality.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFRePlMaNaVlQInputOf C),\n  have i :=\n    CategoryTheory.MorphismProperty.Over.pullbackMapHomPullback S.f ⋯ ⋯ S.g (CategoryTheory.CategoryStruct.comp S.f S.g)\n      ⋯;\n  let F :=\n    (CategoryTheory.MorphismProperty.Over.pullback S.P S.Q (CategoryTheory.CategoryStruct.comp S.f S.g)).comp\n      (CategoryTheory.MorphismProperty.Over.map S.Q ⋯);\n  CategoryTheory.CategoryStruct.comp (F.map S.h) (i.app S.B) =\n    CategoryTheory.CategoryStruct.comp (i.app S.A) ((CategoryTheory.MorphismProperty.Over.pullback S.P S.Q S.g).map S.h)",

@@ -97,7 +97,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapArithmeticPrimeProducts.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBPrimeFactorProduct),\n  Prod.casesOn x fun f snd =>\n    Sigma.casesOn snd fun n snd =>\n      PLift.casesOn snd fun h => (ArithmeticFunction.prodPrimeFactors f) n = ∏ p ∈ n.primeFactors, f p",
@@ -119,7 +119,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapArithmeticPrimeProducts.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBArithmeticNatPower),\n  Prod.casesOn x fun k snd =>\n    Sigma.casesOn snd fun n snd => PLift.casesOn snd fun h => (ArithmeticFunction.pow k) n = n ^ k",
@@ -141,7 +141,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapArithmeticPrimeProducts.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBArithmeticPowerSeries),\n  Prod.casesOn x fun f snd =>\n    Prod.casesOn snd fun k snd =>\n      Sigma.casesOn snd fun q snd =>\n        PLift.casesOn snd fun h => ((ArithmeticFunction.ofPowerSeries q) f) (q ^ k) = (PowerSeries.coeff k) f",

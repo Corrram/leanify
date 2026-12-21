@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapInternalSetMonoids.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (M : JFMonCatOf), Nonempty (MonTypeEquivalenceMon.functor.obj (MonTypeEquivalenceMon.inverse.obj M) ≅ M)",

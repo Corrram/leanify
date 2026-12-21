@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapPrestackRestrictionRecoveryValues.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFPrStReReVQInputOf C),\n  have i := S.F.overMapCompPresheafHomIso S.M S.N S.g;\n  CategoryTheory.CategoryStruct.comp (i.hom.app S.Z) (i.inv.app S.Z) =\n    CategoryTheory.CategoryStruct.id (((CategoryTheory.Over.map S.g).op.comp (S.F.presheafHom S.M S.N)).obj S.Z)",

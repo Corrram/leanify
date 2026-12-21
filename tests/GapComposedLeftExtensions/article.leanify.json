@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapComposedLeftExtensions.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFCpLfExQInputOf C),\n  CategoryTheory.StructuredArrow.right ((CategoryTheory.Functor.LeftExtension.precomp₂ S.V S.α).obj S.E) =\n    CategoryTheory.StructuredArrow.right S.E",

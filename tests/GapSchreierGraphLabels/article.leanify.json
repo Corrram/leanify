@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapSchreierGraphLabels.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBSchreierStar),\n  Sigma.casesOn x fun G snd =>\n    Sigma.casesOn snd fun g snd =>\n      Sigma.casesOn snd fun V snd =>\n        Sigma.casesOn snd fun a snd =>\n          Sigma.casesOn snd fun S snd =>\n            Sigma.casesOn snd fun u snd =>\n              Sigma.casesOn snd fun x e =>\n                (Quiver.SchreierGraph.labellingStarEquiv u x).symm ((Quiver.SchreierGraph.labelling V u).star x e) = e",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapSchreierGraphLabels.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBSchreierCostar),\n  Sigma.casesOn x fun G snd =>\n    Sigma.casesOn snd fun g snd =>\n      Sigma.casesOn snd fun V snd =>\n        Sigma.casesOn snd fun a snd =>\n          Sigma.casesOn snd fun S snd =>\n            Sigma.casesOn snd fun u snd =>\n              Sigma.casesOn snd fun x e =>\n                (Quiver.SchreierGraph.labellingCostarEquiv u x).symm ((Quiver.SchreierGraph.labelling V u).costar x e) =\n                  e",

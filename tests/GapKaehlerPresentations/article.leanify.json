@@ -97,7 +97,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapKaehlerPresentations.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBKaehlerQuotTest),\n  Sigma.casesOn x fun R snd =>\n    Sigma.casesOn snd fun r snd =>\n      Sigma.casesOn snd fun S snd =>\n        Sigma.casesOn snd fun s snd =>\n          Sigma.casesOn snd fun a x =>\n            have e := KaehlerDifferential.quotKerTotalEquiv R S;\n            e (e.symm x) = x",
@@ -119,7 +119,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapKaehlerPresentations.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBKaehlerDLinearMap),\n  Sigma.casesOn x fun R snd =>\n    Sigma.casesOn snd fun r snd =>\n      Sigma.casesOn snd fun S snd =>\n        Sigma.casesOn snd fun s snd =>\n          Sigma.casesOn snd fun a snd =>\n            Prod.casesOn snd fun x y =>\n              have f := KaehlerDifferential.DLinearMap R S;\n              f (x + y) = f x + f y",
@@ -141,7 +141,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapKaehlerPresentations.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBKaehlerfromIdeal),\n  Sigma.casesOn x fun R snd =>\n    Sigma.casesOn snd fun r snd =>\n      Sigma.casesOn snd fun S snd =>\n        Sigma.casesOn snd fun s snd =>\n          Sigma.casesOn snd fun a snd =>\n            Prod.casesOn snd fun x y =>\n              have f := KaehlerDifferential.fromIdeal R S;\n              f (x + y) = f x + f y",

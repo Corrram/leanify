@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1357.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (E : Type) [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E] (z : JBNormCompletionProbeOf E),\n  let x := z.ng;\n  have x_1 := z.ns;\n  have x_2 := ⋯;\n  z.f.fromCompletion (UniformSpace.Completion.toComplₗᵢ z.x) = z.f z.x",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1357.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (E : Type) [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E] (z : JBNormCompletionProbeOf E),\n  let x := z.ng;\n  let x_1 := z.ns;\n  have x_2 := ⋯;\n  z.f.completion (UniformSpace.Completion.toComplₗᵢ z.x) = UniformSpace.Completion.toComplₗᵢ (z.f z.x)",

@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1015.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (z : JBDetPairingOf),\n  (exteriorPower.toTensorPower (↑z.R) (↑z.V) z.n) ((exteriorPower.ιMulti (↑z.R) z.n) z.v) =\n    ∑ σ, Equiv.Perm.sign σ • (PiTensorProduct.tprod ↑z.R) fun i => z.v (σ i)",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1015.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (z : JBDetPairingOf),\n  (exteriorPower.toTensorPower (↑z.R) (Module.Dual ↑z.R ↑z.V) z.n) ((exteriorPower.ιMulti (↑z.R) z.n) z.f) =\n    ∑ σ, Equiv.Perm.sign σ • (PiTensorProduct.tprod ↑z.R) fun i => z.f (σ i)",

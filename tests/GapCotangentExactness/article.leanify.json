@@ -123,7 +123,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapCotangentExactness.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (R : Type) [inst : CommRing R] (A : Type) [inst_1 : CommRing A] [inst_2 : Algebra R A] (P : ExtensionData R A)\n  (x : ExtensionCotangentTensor R A),\n  x.fst = P →\n    ⟨⟨x.fst, (Algebra.Extension.cotangentEquiv x.fst) x.snd⟩.fst,\n        (Algebra.Extension.cotangentEquiv ⟨x.fst, (Algebra.Extension.cotangentEquiv x.fst) x.snd⟩.fst).symm\n          ⟨x.fst, (Algebra.Extension.cotangentEquiv x.fst) x.snd⟩.snd⟩ =\n      x",
@@ -145,7 +145,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapCotangentExactness.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (R : Type) [inst : CommRing R] (A : Type) [inst_1 : CommRing A] [inst_2 : Algebra R A] (P : ExtensionData R A)\n  (x : ExtensionCotangentData R A),\n  x.fst = P →\n    (Algebra.Extension.toKaehler ⟨x.fst, (Algebra.Extension.cotangentComplex x.fst) x.snd⟩.fst)\n        ⟨x.fst, (Algebra.Extension.cotangentComplex x.fst) x.snd⟩.snd =\n      0",

@@ -97,7 +97,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1292.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (E : Type) [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E] (z : JBTensorFormsOf E),\n  ((z.B.tmul z.C) (z.x ⊗ₜ[ℝ] z.y)) (z.u ⊗ₜ[ℝ] z.v) = (z.C z.y) z.v * (z.B z.x) z.u",
@@ -119,7 +119,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1292.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (E : Type) [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E] (z : JBTensorFormsOf E),\n  ((LinearMap.BilinMap.tmul z.B z.C) (z.x ⊗ₜ[ℝ] z.y)) (z.u ⊗ₜ[ℝ] z.v) = (z.B z.x) z.u ⊗ₜ[ℝ] (z.C z.y) z.v",
@@ -141,7 +141,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1292.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (E : Type) [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E] (z : JBTensorFormsOf E),\n  (LinearMap.BilinMap.tensorDistrib ℝ ℝ) (z.B ⊗ₜ[ℝ] z.C) = LinearMap.BilinMap.tmul z.B z.C",

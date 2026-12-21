@@ -136,7 +136,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapHomologyExtensionMaps.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] [inst_1 : CategoryTheory.Abelian C] (x : HomologyExtensionDatum C),\n  (let e := x.1;\n    let K := x.2.1;\n    let j := x.2.2;\n    ⟨(HomologicalComplex.extend K e).cycles (e.f j),\n      ⟨HomologicalComplex.homology K j,\n        CategoryTheory.CategoryStruct.comp ((HomologicalComplex.extend K e).homologyπ (e.f j))\n          (HomologicalComplex.extendHomologyIso K e ⋯).hom⟩⟩) =\n    let e := x.1;\n    let K := x.2.1;\n    let j := x.2.2;\n    ⟨(HomologicalComplex.extend K e).cycles (e.f j),\n      ⟨HomologicalComplex.homology K j,\n        CategoryTheory.CategoryStruct.comp (HomologicalComplex.extendCyclesIso K e ⋯).hom\n          (HomologicalComplex.homologyπ K j)⟩⟩",
@@ -158,7 +158,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapHomologyExtensionMaps.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] [inst_1 : CategoryTheory.Abelian C] (x : HomologyExtensionDatum C),\n  (let e := x.1;\n    let K := x.2.1;\n    let j := x.2.2;\n    ⟨(HomologicalComplex.extend K e).homology (e.f j),\n      ⟨HomologicalComplex.opcycles K j,\n        CategoryTheory.CategoryStruct.comp (HomologicalComplex.extendHomologyIso K e ⋯).hom\n          (HomologicalComplex.homologyι K j)⟩⟩) =\n    let e := x.1;\n    let K := x.2.1;\n    let j := x.2.2;\n    ⟨(HomologicalComplex.extend K e).homology (e.f j),\n      ⟨HomologicalComplex.opcycles K j,\n        CategoryTheory.CategoryStruct.comp ((HomologicalComplex.extend K e).homologyι (e.f j))\n          (HomologicalComplex.extendOpcyclesIso K e ⋯).hom⟩⟩",
@@ -180,7 +180,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapHomologyExtensionMaps.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] [inst_1 : CategoryTheory.Abelian C] (x : HomologyExtensionDatum C),\n  (let e := x.1;\n    let K := x.2.1;\n    let j := x.2.2;\n    (HomologicalComplex.extend.rightHomologyData K e ⋯ ⋯ ⋯ ⋯ ⋯ (HomologicalComplex.sc K j).homologyData.right).H) =\n    let e := x.1;\n    let K := x.2.1;\n    let j := x.2.2;\n    (HomologicalComplex.extend.homologyData' K e ⋯ ⋯ ⋯ (HomologicalComplex.sc K j).homologyData).right.H",

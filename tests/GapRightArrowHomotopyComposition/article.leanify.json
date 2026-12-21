@@ -97,7 +97,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapRightArrowHomotopyComposition.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBRightArrowPre),\n  Sigma.casesOn x fun C snd =>\n    Sigma.casesOn snd fun c snd =>\n      Sigma.casesOn snd fun a snd =>\n        Sigma.casesOn snd fun U snd =>\n          Sigma.casesOn snd fun V snd =>\n            Sigma.casesOn snd fun W snd =>\n              Sigma.casesOn snd fun f snd =>\n                Sigma.casesOn snd fun g snd =>\n                  Prod.casesOn snd fun k l =>\n                    (k.compLeft l).hom = CategoryTheory.CategoryStruct.comp (CategoryTheory.Arrow.Hom.right l) k.hom",
@@ -119,7 +119,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapRightArrowHomotopyComposition.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBRightArrowPost),\n  Sigma.casesOn x fun C snd =>\n    Sigma.casesOn snd fun c snd =>\n      Sigma.casesOn snd fun a snd =>\n        Sigma.casesOn snd fun U snd =>\n          Sigma.casesOn snd fun V snd =>\n            Sigma.casesOn snd fun W snd =>\n              Sigma.casesOn snd fun f snd =>\n                Sigma.casesOn snd fun g snd =>\n                  Prod.casesOn snd fun k l =>\n                    (k.compRight l).hom = CategoryTheory.CategoryStruct.comp k.hom (CategoryTheory.Arrow.Hom.left l)",
@@ -141,7 +141,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapRightArrowHomotopyComposition.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBRightArrowComposition),\n  Sigma.casesOn x fun C snd =>\n    Sigma.casesOn snd fun c snd =>\n      Sigma.casesOn snd fun a snd =>\n        Sigma.casesOn snd fun U snd =>\n          Sigma.casesOn snd fun V snd =>\n            Sigma.casesOn snd fun W snd =>\n              Sigma.casesOn snd fun f snd =>\n                Sigma.casesOn snd fun g snd =>\n                  Sigma.casesOn snd fun l snd =>\n                    Sigma.casesOn snd fun m snd =>\n                      Prod.casesOn snd fun k r =>\n                        (k.comp r).hom =\n                          CategoryTheory.CategoryStruct.comp k.hom (CategoryTheory.Arrow.Hom.left l) +\n                            CategoryTheory.CategoryStruct.comp (CategoryTheory.Arrow.Hom.right g) r.hom",

@@ -136,7 +136,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapStarSubalgebraUnits.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (R : Type) [inst : CommRing R] [inst_1 : StarRing R] (A : Type) [inst_2 : Ring A] [inst_3 : StarRing A]\n  [inst_4 : Algebra R A] [inst_5 : JAStarAlgebra R A] (x : StarSubalgebraAtOne R A),\n  ((↑x.snd).toStarSubalgebra ⋯).toNonUnitalStarSubalgebra = ↑x.snd",
@@ -158,7 +158,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapStarSubalgebraUnits.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (R : Type) [inst : CommRing R] [inst_1 : StarRing R] (A : Type) [inst_2 : Ring A] [inst_3 : StarRing A]\n  [inst_4 : Algebra R A] [inst_5 : JAStarAlgebra R A] (x : StarSubalgebraAtOne R A),\n  (↑x.snd).toNonUnitalStarSubalgebra ⋯ = ↑x.snd",
@@ -180,7 +180,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapStarSubalgebraUnits.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (R : Type) [inst : CommRing R] [inst_1 : StarRing R] (A : Type) [inst_2 : Ring A] [inst_3 : StarRing A]\n  [inst_4 : Algebra R A] [inst_5 : JAStarAlgebra R A] (x : StarSubalgebraAtOne R A),\n  NonUnitalStarSubalgebra.ofClass x.fst = x.fst.toNonUnitalStarSubalgebra",

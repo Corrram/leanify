@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapMatchingFamilyRefinementComponents.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFMaFaRfCQInputOf C),\n  ↑(S.x.refine S.e) S.I = ↑S.x { Y := S.I.Y, f := S.I.f, hf := ⋯ }",

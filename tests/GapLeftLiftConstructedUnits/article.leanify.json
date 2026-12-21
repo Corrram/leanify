@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapLeftLiftConstructedUnits.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallBicategory C] (S : JFLeLiCoUnVaQInputOf C),\n  (CategoryTheory.Bicategory.LeftLift.mk S.h S.u).unit = S.u",

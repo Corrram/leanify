@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapTransportedMonoidalUnitMaps.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFTrMoUnMaQInputOf C),\n  (CategoryTheory.Functor.Monoidal.coreMonoidalTransport S.i).εIso.hom =\n    CategoryTheory.CategoryStruct.comp (CategoryTheory.Functor.Monoidal.εIso S.F).hom\n      (S.i.hom.app (CategoryTheory.MonoidalCategoryStruct.tensorUnit S.D))",

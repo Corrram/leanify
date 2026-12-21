@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapMixedBasisMatrix.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBMixedMatrixCoordinates),\n  Sigma.casesOn x fun R snd =>\n    Sigma.casesOn snd fun r snd =>\n      Sigma.casesOn snd fun fst snd =>\n        PLift.casesOn fst fun a =>\n          Sigma.casesOn snd fun f snd =>\n            Prod.casesOn snd fun fst i =>\n              PLift.casesOn fst fun h =>\n                ↑(((NumberField.mixedEmbedding.stdBasis R).repr ((NumberField.mixedEmbedding.commMap R) f)) i) =\n                  (NumberField.mixedEmbedding.matrixToStdBasis R).mulVec\n                    (f ∘ ⇑(NumberField.mixedEmbedding.indexEquiv R)) i",

@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapShiftFamilyCompositionEvaluationValues.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFShFaCoEvVQInputOf C),\n  (CategoryTheory.SingleFunctors.Hom.comp S.f S.g).hom S.i =\n    CategoryTheory.CategoryStruct.comp (S.f.hom S.i) (S.g.hom S.i)",

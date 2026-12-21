@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapDiscreteArrayEncodings.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBDigraphBoolean), Sigma.casesOn x fun V snd => Prod.casesOn snd fun f g => Digraph.mk' f = Digraph.mk' g → f = g",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapDiscreteArrayEncodings.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBTableauCopy),\n  Sigma.casesOn x fun D snd => Sigma.casesOn snd fun T snd => Sigma.casesOn snd fun f h => T.copy f ⋯ = T",

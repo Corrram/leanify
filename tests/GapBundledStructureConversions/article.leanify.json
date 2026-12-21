@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapBundledStructureConversions.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBBundledModelTest),\n  Sigma.casesOn x fun L snd => Sigma.casesOn snd fun T M => FirstOrder.Language.Theory.ModelType.of T ↑M = M",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapBundledStructureConversions.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBHomBundling),\n  Sigma.casesOn x fun L snd => Sigma.casesOn snd fun s e => FirstOrder.Language.HomClass.toHom e = e.toHom",

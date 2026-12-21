@@ -122,7 +122,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1060.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (z : JBLocalComparisonOf),\n  z.w (AlgebraicGeometry.LocallyRingedSpace.comp z.f z.g).toShHom =\n    z.w\n      (CategoryTheory.CategoryStruct.comp (AlgebraicGeometry.LocallyRingedSpace.Hom.toShHom z.f)\n        (AlgebraicGeometry.LocallyRingedSpace.Hom.toShHom z.g))",
@@ -144,7 +144,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1060.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (z : JBLocalComparisonOf),\n  AlgebraicGeometry.LocallyRingedSpace.forgetToSheafedSpace.map z.f =\n    AlgebraicGeometry.LocallyRingedSpace.Hom.toShHom z.f",
@@ -166,7 +166,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1060.Proofs",
    "meaningful": "True",
    "lean": "∀ (z : JBLocalComparisonOf), z.X.id.toHom = z.X.id",
    "justification": "GapUnblockJB1060.Proofs.proof2",
@@ -187,7 +187,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1060.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (z : JBLocalComparisonOf),\n  (AlgebraicGeometry.PresheafedSpace.comp z.f.toHom z.g.toHom).toPshHom =\n    (CategoryTheory.CategoryStruct.comp z.f z.g).toHom",

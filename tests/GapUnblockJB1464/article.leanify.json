@@ -70,7 +70,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1464.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (z : JBBinaryHilbertDataOf),\n  ↑(cantorToHilbert z.x z.n) = ↑(Real.fromBinary (cantorSpaceHomeomorphNatToCantorSpace z.x z.n))",
@@ -92,7 +92,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1464.Proofs",
    "meaningful": "True",
    "lean": "∀ (z : JBBinaryHilbertDataOf), ↑(cantorToHilbert z.x z.n) ∈ Set.Icc 0 1",
    "justification": "GapUnblockJB1464.Proofs.proof1",

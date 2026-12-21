@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapInternalGroupFunctorTransport.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBGrpInternalTypesForward),\n  Sigma.casesOn x fun X snd =>\n    Sigma.casesOn snd fun Y f =>\n      have e := GrpTypeEquivalenceGrp.functor.mapIso f;\n      CategoryTheory.CategoryStruct.comp e.hom e.inv =\n        CategoryTheory.CategoryStruct.id (GrpTypeEquivalenceGrp.functor.obj X)",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapInternalGroupFunctorTransport.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBGrpInternalTypesInverse),\n  Sigma.casesOn x fun X snd =>\n    Sigma.casesOn snd fun Y f =>\n      have e := GrpTypeEquivalenceGrp.inverse.mapIso f;\n      CategoryTheory.CategoryStruct.comp e.hom e.inv =\n        CategoryTheory.CategoryStruct.id (GrpTypeEquivalenceGrp.inverse.obj X)",

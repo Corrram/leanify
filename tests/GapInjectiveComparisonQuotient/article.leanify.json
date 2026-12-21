@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapInjectiveComparisonQuotient.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFInjCpQuQInputOf C),\n  S.I.iso.hom =\n    (HomotopyCategory.quotient C (ComplexShape.up ℕ)).map\n      ((CategoryTheory.injectiveResolution S.X).homotopyEquiv S.I).hom",

@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapWedgeVertexComparisons.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBWedgeVertexTransport),\n  Sigma.casesOn x fun C snd =>\n    Sigma.casesOn snd fun c snd =>\n      Sigma.casesOn snd fun J snd =>\n        Sigma.casesOn snd fun j snd =>\n          Sigma.casesOn snd fun F snd =>\n            Sigma.casesOn snd fun a snd =>\n              Sigma.casesOn snd fun d snd =>\n                Subtype.casesOn snd fun e h =>\n                  have e := CategoryTheory.Limits.Wedge.ext e h;\n                  CategoryTheory.CategoryStruct.comp e.hom e.inv = CategoryTheory.CategoryStruct.id a",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapWedgeVertexComparisons.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBCowedgeVertexTransport),\n  Sigma.casesOn x fun C snd =>\n    Sigma.casesOn snd fun c snd =>\n      Sigma.casesOn snd fun J snd =>\n        Sigma.casesOn snd fun j snd =>\n          Sigma.casesOn snd fun F snd =>\n            Sigma.casesOn snd fun a snd =>\n              Sigma.casesOn snd fun d snd =>\n                Subtype.casesOn snd fun e h =>\n                  have e := CategoryTheory.Limits.Cowedge.ext e h;\n                  CategoryTheory.CategoryStruct.comp e.inv e.hom = CategoryTheory.CategoryStruct.id d",

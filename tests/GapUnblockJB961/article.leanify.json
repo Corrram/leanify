@@ -149,7 +149,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB961.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (E : Type) [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E] (z : JBOpConvergenceOf E),\n  ((ContinuousLinearMap.precompCompactConvergenceCLM E z.f) z.g) z.x = z.g (z.f z.x)",
@@ -171,7 +171,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB961.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (E : Type) [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E] (z : JBOpConvergenceOf E),\n  ((ContinuousLinearMap.postcompCompactConvergenceCLM E z.g) z.f) z.x = z.g (z.f z.x)",
@@ -193,7 +193,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB961.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (E : Type) [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E] (z : JBOpConvergenceOf E),\n  ((CompactConvergenceCLM.piEquivL ℝ E fun x => E) z.A) z.x z.n = (z.A z.n) z.x",
@@ -215,7 +215,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB961.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (E : Type) [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E] (z : JBOpConvergenceOf E),\n  ((z.e.compactConvergenceCLMCongr z.d) z.f) z.x = z.d (z.f (z.e.symm z.x))",
@@ -237,7 +237,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB961.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (E : Type) [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E] (z : JBOpConvergenceOf E),\n  ((z.e.compactConvergenceCLMCongrSL z.d) z.g) z.x = z.d (z.g (z.e.symm z.x))",

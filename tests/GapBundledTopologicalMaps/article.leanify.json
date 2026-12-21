@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapBundledTopologicalMaps.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (R : Type) [inst : TopologicalSpace R] [inst_1 : Ring R] [IsTopologicalRing R] (D : TopologicalMapDatum R),\n  ↧↑D.fst.toModuleCat = D.fst",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapBundledTopologicalMaps.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (R : Type) [inst : TopologicalSpace R] [inst_1 : Ring R] [IsTopologicalRing R] (D : TopologicalMapDatum R),\n  ⟨D.fst, ⟨D.snd.fst, (TopModuleCat.ofIso D.snd.snd).hom⟩⟩ =\n    ⟨↧↑D.fst.toModuleCat, ⟨↧↑D.snd.fst.toModuleCat, TopModuleCat.ofHom ↑D.snd.snd⟩⟩",

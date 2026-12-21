@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapAdditiveEnvelopeLifts.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBMatEmbeddingLift),\n  Sigma.casesOn x fun C snd =>\n    Sigma.casesOn snd fun c snd =>\n      Sigma.casesOn snd fun a snd =>\n        Sigma.casesOn snd fun fst snd =>\n          PLift.casesOn fst fun h =>\n            Sigma.casesOn snd fun F snd =>\n              PLift.casesOn snd fun z =>\n                have e := CategoryTheory.Mat_.embeddingLiftIso F;\n                CategoryTheory.CategoryStruct.comp e.hom e.inv =\n                  CategoryTheory.CategoryStruct.id ((CategoryTheory.Mat_.embedding C).comp (CategoryTheory.Mat_.lift F))",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapAdditiveEnvelopeLifts.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBMatLiftUnique),\n  Sigma.casesOn x fun C snd =>\n    Sigma.casesOn snd fun c snd =>\n      Sigma.casesOn snd fun a snd =>\n        Sigma.casesOn snd fun fst snd =>\n          PLift.casesOn fst fun h =>\n            Sigma.casesOn snd fun F snd =>\n              Sigma.casesOn snd fun fst snd =>\n                PLift.casesOn fst fun t =>\n                  Sigma.casesOn snd fun L snd =>\n                    Prod.casesOn snd fun fst α =>\n                      PLift.casesOn fst fun z =>\n                        have e := CategoryTheory.Mat_.liftUnique F L α;\n                        CategoryTheory.CategoryStruct.comp e.inv e.hom =\n                          CategoryTheory.CategoryStruct.id (CategoryTheory.Mat_.lift F)",

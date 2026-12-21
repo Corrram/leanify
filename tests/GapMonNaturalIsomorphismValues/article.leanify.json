@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapMonNaturalIsomorphismValues.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFMonNaIsQInputOf C),\n  ((CategoryTheory.Functor.mapMonNatIso S.e).hom.app S.X).hom = S.e.hom.app S.X.X",

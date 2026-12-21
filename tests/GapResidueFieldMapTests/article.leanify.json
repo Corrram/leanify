@@ -123,7 +123,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapResidueFieldMapTests.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBLocalResidueMap),\n  Sigma.casesOn x fun R snd =>\n    Sigma.casesOn snd fun r snd =>\n      Sigma.casesOn snd fun S snd =>\n        Sigma.casesOn snd fun s snd =>\n          Prod.casesOn snd fun fst snd =>\n            PLift.casesOn fst fun u =>\n              Prod.casesOn snd fun fst snd =>\n                PLift.casesOn fst fun v =>\n                  Sigma.casesOn snd fun f snd =>\n                    Prod.casesOn snd fun fst x =>\n                      PLift.casesOn fst fun h =>\n                        (IsLocalRing.ResidueField.map f) ((IsLocalRing.residue R) x) = (IsLocalRing.residue S) (f x)",
@@ -145,7 +145,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapResidueFieldMapTests.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBLocalResidueLift),\n  Sigma.casesOn x fun R snd =>\n    Sigma.casesOn snd fun r snd =>\n      Sigma.casesOn snd fun S snd =>\n        Sigma.casesOn snd fun s snd =>\n          Prod.casesOn snd fun fst snd =>\n            PLift.casesOn fst fun u =>\n              Sigma.casesOn snd fun f snd =>\n                Prod.casesOn snd fun fst x =>\n                  PLift.casesOn fst fun h => (IsLocalRing.ResidueField.lift f) ((IsLocalRing.residue R) x) = f x",
@@ -167,7 +167,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapResidueFieldMapTests.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBLocalResidueEquiv),\n  Sigma.casesOn x fun R snd =>\n    Sigma.casesOn snd fun r snd =>\n      Sigma.casesOn snd fun S snd =>\n        Sigma.casesOn snd fun s snd =>\n          Sigma.casesOn snd fun fst snd =>\n            PLift.casesOn (motive := fun x => PLift (IsLocalRing S) × (R ≃+* S) × IsLocalRing.ResidueField R → Prop) fst\n              (fun u snd =>\n                Prod.casesOn snd fun fst snd =>\n                  PLift.casesOn fst fun v =>\n                    Prod.casesOn snd fun f x =>\n                      have e := IsLocalRing.ResidueField.mapEquiv f;\n                      e.symm (e x) = x)\n              snd",
@@ -189,7 +189,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapResidueFieldMapTests.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBLocalResidueAut),\n  Sigma.casesOn x fun R snd =>\n    Sigma.casesOn snd fun r snd =>\n      Prod.casesOn snd fun fst snd =>\n        PLift.casesOn fst fun u =>\n          Prod.casesOn snd fun f g =>\n            IsLocalRing.ResidueField.mapAut (f * g) =\n              IsLocalRing.ResidueField.mapAut f * IsLocalRing.ResidueField.mapAut g",

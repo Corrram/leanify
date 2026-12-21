@@ -97,7 +97,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapOppositeMonoidAlgebras.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (M : Type) [inst : Monoid M] (R : Type) [inst_1 : Ring R] (D : MulOppositeSeriesRing M R),\n  MulOppositeSeriesInverse (MulOppositeSeriesForward D) = D",
@@ -119,7 +119,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapOppositeMonoidAlgebras.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (M : Type) [inst : AddMonoid M] (R : Type) [inst_1 : Ring R] (D : AddOppositeSeriesRing M R),\n  AddOppositeSeriesInverse (AddOppositeSeriesForward D) = D",

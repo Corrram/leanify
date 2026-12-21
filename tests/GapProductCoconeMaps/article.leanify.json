@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapProductCoconeMaps.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (A : JFPrCcMpQProductInputOf C),\n  have e := CategoryTheory.Limits.coconePointwiseProductIso A.F A.e;\n  CategoryTheory.CategoryStruct.comp e.hom e.inv =\n    CategoryTheory.CategoryStruct.id (CategoryTheory.Limits.coconePointwiseProduct A.t)",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapProductCoconeMaps.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (A : JFPrCcMpQEvaluationInputOf C),\n  have e := CategoryTheory.Limits.evaluationCoconePointwiseProductIso A.F A.X A.t;\n  CategoryTheory.CategoryStruct.comp e.hom e.inv =\n    CategoryTheory.CategoryStruct.id\n      (((CategoryTheory.evaluation (↑A.D) C).obj A.X).mapCocone (CategoryTheory.Limits.coconePointwiseProduct A.t))",

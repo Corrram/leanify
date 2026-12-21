@@ -97,7 +97,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapAffineFreeSheaves.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBAffineRankOne),\n  let R := x;\n  have e := AlgebraicGeometry.tildeSelf;\n  CategoryTheory.CategoryStruct.comp e.hom e.inv = CategoryTheory.CategoryStruct.id (AlgebraicGeometry.tilde ↧↑R)",
@@ -119,7 +119,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapAffineFreeSheaves.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBAffineFreeModule),\n  Prod.casesOn x fun R I =>\n    have e := AlgebraicGeometry.tildeFinsupp I;\n    CategoryTheory.CategoryStruct.comp e.inv e.hom = CategoryTheory.CategoryStruct.id (SheafOfModules.free I)",
@@ -141,7 +141,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapAffineFreeSheaves.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBAffineUnit),\n  Sigma.casesOn x fun R M =>\n    have e := AlgebraicGeometry.tildeEquiv.unitIso.app M;\n    CategoryTheory.CategoryStruct.comp e.hom e.inv = CategoryTheory.CategoryStruct.id M",

@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapConormalRetractionEquivalences.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBConormalSection0),\n  Sigma.casesOn x fun R snd =>\n    Sigma.casesOn snd fun r snd =>\n      Sigma.casesOn snd fun S snd =>\n        Sigma.casesOn snd fun s snd =>\n          Sigma.casesOn snd fun a snd =>\n            Sigma.casesOn snd fun T snd =>\n              Sigma.casesOn snd fun t snd =>\n                Sigma.casesOn snd fun b snd =>\n                  Sigma.casesOn snd fun c snd =>\n                    Sigma.casesOn snd fun fst snd =>\n                      PLift.casesOn (motive := fun x =>\n                        PLift (RingHom.ker (algebraMap S T) ^ 2 = ⊥) ×\n                            PLift (Function.Surjective ⇑(algebraMap S T)) ×\n                              { g // (IsScalarTower.toAlgHom R S T).comp g = AlgHom.id R T } →\n                          Prop)\n                        fst\n                        (fun l snd =>\n                          Prod.casesOn snd fun fst snd =>\n                            PLift.casesOn fst fun z =>\n                              Prod.casesOn snd fun fst x =>\n                                PLift.casesOn fst fun d =>\n                                  have e := retractionKerToTensorEquivSection z d;\n                                  e (e.symm x) = x)\n                        snd",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapConormalRetractionEquivalences.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBConormalSection1),\n  Sigma.casesOn x fun R snd =>\n    Sigma.casesOn snd fun r snd =>\n      Sigma.casesOn snd fun S snd =>\n        Sigma.casesOn snd fun s snd =>\n          Sigma.casesOn snd fun a snd =>\n            Sigma.casesOn snd fun T snd =>\n              Sigma.casesOn snd fun t snd =>\n                Sigma.casesOn snd fun b snd =>\n                  Sigma.casesOn snd fun c snd =>\n                    Sigma.casesOn snd fun fst snd =>\n                      PLift.casesOn (motive := fun x =>\n                        PLift (Function.Surjective ⇑(algebraMap S T)) ×\n                            { g // (IsScalarTower.toAlgHom R S T).kerSquareLift.comp g = AlgHom.id R T } →\n                          Prop)\n                        fst\n                        (fun l snd =>\n                          Prod.casesOn snd fun fst x =>\n                            PLift.casesOn fst fun d =>\n                              have e := retractionKerCotangentToTensorEquivSection d;\n                              e (e.symm x) = x)\n                        snd",

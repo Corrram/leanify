@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapInducedLinearHomIdentificationValues.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFIndLiHoIdVQInputOf C),\n  CategoryTheory.InducedCategory.homLinearEquiv S.f = S.f.hom",

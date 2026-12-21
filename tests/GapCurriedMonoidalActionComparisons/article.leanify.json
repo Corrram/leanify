@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapCurriedMonoidalActionComparisons.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBMonoidalLeftActionCurry),\n  Sigma.casesOn x fun C snd =>\n    Sigma.casesOn snd fun c snd =>\n      Sigma.casesOn snd fun m snd =>\n        Sigma.casesOn snd fun F h =>\n          have e :=\n            CategoryTheory.MonoidalCategory.MonoidalLeftAction.curriedActionActionOfMonoidalFunctorToEndofunctorMopIso\n              F;\n          CategoryTheory.CategoryStruct.comp e.hom e.inv =\n            CategoryTheory.CategoryStruct.id (CategoryTheory.MonoidalCategory.MonoidalLeftAction.curriedActionMop C C)",

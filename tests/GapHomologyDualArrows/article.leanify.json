@@ -97,7 +97,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapHomologyDualArrows.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] [inst_1 : CategoryTheory.Preadditive C] (x : LeftHomologyDualityInput C),\n  ⟨x.s.op.unop.H, ⟨x.t.op.unop.H, x.a.op.unop.φH⟩⟩ = ⟨x.s.H, ⟨x.t.H, x.a.φH⟩⟩",
@@ -119,7 +119,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapHomologyDualArrows.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] [inst_1 : CategoryTheory.Preadditive C] (x : RightHomologyDualityInput C),\n  ⟨x.s.op.unop.H, ⟨x.t.op.unop.H, x.a.op.unop.φH⟩⟩ = ⟨x.s.H, ⟨x.t.H, x.a.φH⟩⟩",

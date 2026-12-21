@@ -214,7 +214,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapAddOrderedSquares.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (X : Type) [inst : AddCommMonoid X] [inst_1 : PartialOrder X] [IsOrderedAddMonoid X] (x : X),\n  (OrderAddMonoidHom.fst X X) ((OrderAddMonoidHom.inl X X) x) = (OrderAddMonoidHom.id X) x",
@@ -236,7 +236,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapAddOrderedSquares.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (X : Type) [inst : AddCommMonoid X] [inst_1 : PartialOrder X] [IsOrderedAddMonoid X] (x : X),\n  Prod.Lex.toLexOrderHom ((OrderAddMonoidHom.inl X X) x) = (OrderAddMonoidHom.inlₗ X X) x",
@@ -258,7 +258,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapAddOrderedSquares.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (X : Type) [inst : AddCommMonoid X] [inst_1 : PartialOrder X] [IsOrderedAddMonoid X] (x : X),\n  (OrderAddMonoidHom.snd X X) ((OrderAddMonoidHom.inr X X) x) = (OrderAddMonoidHom.id X) x",
@@ -280,7 +280,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapAddOrderedSquares.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (X : Type) [inst : AddCommMonoid X] [inst_1 : PartialOrder X] [IsOrderedAddMonoid X] (x : X),\n  Prod.Lex.toLexOrderHom ((OrderAddMonoidHom.inr X X) x) = (OrderAddMonoidHom.inrₗ X X) x",
@@ -302,7 +302,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapAddOrderedSquares.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (X : Type) [inst : AddCommMonoid X] [inst_1 : PartialOrder X] [IsOrderedAddMonoid X] (x : X),\n  (OrderAddMonoidHom.fstₗ X X) ((OrderAddMonoidHom.inlₗ X X) x) = x",

@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapGroupColimitRelations.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBGroupColimitRelation),\n  Sigma.casesOn x fun J snd =>\n    Sigma.casesOn snd fun j snd =>\n      Sigma.casesOn snd fun e snd =>\n        Sigma.casesOn snd fun F snd =>\n          Sigma.casesOn snd fun i snd =>\n            Sigma.casesOn snd fun k snd =>\n              Prod.casesOn snd fun f x =>\n                DFinsupp.single k ((CategoryTheory.ConcreteCategory.hom (F.map f)) x) - DFinsupp.single i x ∈\n                  AddCommGrpCat.Colimits.Relations F",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapGroupColimitRelations.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBGroupColimitDescent),\n  Sigma.casesOn x fun J snd =>\n    Sigma.casesOn snd fun j snd =>\n      Sigma.casesOn snd fun e snd =>\n        Sigma.casesOn snd fun F snd =>\n          Sigma.casesOn snd fun s snd =>\n            Prod.casesOn snd fun fst snd =>\n              PLift.casesOn fst fun h =>\n                Prod.casesOn snd fun q i =>\n                  CategoryTheory.CategoryStruct.comp (s.ι.app i)\n                      ((AddCommGrpCat.Colimits.isColimit_of_bijective_desc F s h).desc q) =\n                    q.ι.app i",

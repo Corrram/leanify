@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapStrongPseudofunctorVcompValues.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallBicategory C] (S : JFStPsVCVlQInputOf C),\n  (CategoryTheory.Pseudofunctor.StrongTrans.vcomp S.η S.θ).app S.X =\n    CategoryTheory.CategoryStruct.comp (S.η.app S.X) (S.θ.app S.X)",

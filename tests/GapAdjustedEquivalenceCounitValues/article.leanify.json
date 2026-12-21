@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapAdjustedEquivalenceCounitValues.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFAdEqCoVQInputOf C),\n  (CategoryTheory.Equivalence.mk S.F S.G S.u S.v).counitIso = S.v",

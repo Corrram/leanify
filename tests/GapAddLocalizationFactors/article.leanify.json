@@ -136,7 +136,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapAddLocalizationFactors.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (X : Type) [inst : AddCommMonoid X] (Y : Type) [inst_1 : AddCommMonoid Y] (D : AddLocalizationFactors X Y),\n  (let a := D.fst;\n    let b := D.snd.fst;\n    have g := D.snd.snd;\n    let t := a + b;\n    AddSubmonoid.LocalizationMap.AwayMap.negSelf t g) =\n    let a := D.fst;\n    let b := D.snd.fst;\n    have g := D.snd.snd;\n    let t := a + b;\n    (AddLocalization.Away.addEquivOfQuotient t g) (AddLocalization.Away.negSelf t)",
@@ -158,7 +158,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapAddLocalizationFactors.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (X : Type) [inst : AddCommMonoid X] (Y : Type) [inst_1 : AddCommMonoid Y] (D : AddLocalizationFactors X Y),\n  (let a := D.fst;\n    let b := D.snd.fst;\n    let g := D.snd.snd;\n    let t := a + b;\n    (AddSubmonoid.LocalizationMap.AwayMap.lift t (AddLocalization.Away.addMonoidOf t) ⋯)\n      ((AddLocalization.Away.addMonoidOf t) b)) =\n    have b := D.snd.fst;\n    have g := D.snd.snd;\n    g b",
@@ -180,7 +180,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapAddLocalizationFactors.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (X : Type) [inst : AddCommMonoid X] (Y : Type) [inst_1 : AddCommMonoid Y] (D : AddLocalizationFactors X Y),\n  (let a := D.fst;\n    let b := D.snd.fst;\n    have g := D.snd.snd;\n    (AddSubmonoid.LocalizationMap.awayToAwayRight a (AddLocalization.Away.addMonoidOf a) b g)\n      ((AddLocalization.Away.addMonoidOf a) b)) =\n    have b := D.snd.fst;\n    have g := D.snd.snd;\n    g b",

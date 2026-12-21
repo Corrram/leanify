@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapAbelianLieCharacterCoordinates.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBAbelianLieCharacter),\n  Sigma.casesOn x fun R snd =>\n    Sigma.casesOn snd fun r snd =>\n      Sigma.casesOn snd fun L snd =>\n        Sigma.casesOn snd fun l snd =>\n          Sigma.casesOn snd fun a snd =>\n            Sigma.casesOn snd fun fst x =>\n              PLift.casesOn fst fun i =>\n                have e := LieAlgebra.lieCharacterEquivLinearDual;\n                e.symm (e x) = x",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapAbelianLieCharacterCoordinates.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBTrivialLieSemidirect),\n  Sigma.casesOn x fun R snd =>\n    Sigma.casesOn snd fun r snd =>\n      Sigma.casesOn snd fun L snd =>\n        Sigma.casesOn snd fun l snd =>\n          Sigma.casesOn snd fun a snd =>\n            Sigma.casesOn snd fun K snd =>\n              Sigma.casesOn snd fun k snd =>\n                Sigma.casesOn snd fun b x =>\n                  have e := LieAlgebra.SemiDirectSum.prod_iso R K L;\n                  e (e.symm x) = x",

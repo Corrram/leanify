@@ -123,7 +123,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapCondensedSetLocalConstants.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBCondensedSetConstantMap),\n  Sigma.casesOn x fun X snd =>\n    Sigma.casesOn snd fun Y g =>\n      CondensedSet.LocallyConstant.functorFullyFaithful.preimage (CondensedSet.LocallyConstant.functor.map g) = g",
@@ -145,7 +145,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapCondensedSetLocalConstants.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBCondensedSetConstantSquare),\n  Sigma.casesOn x fun X snd =>\n    Sigma.casesOn snd fun Y g =>\n      have e := CondensedSet.LocallyConstant.iso;\n      CategoryTheory.CategoryStruct.comp (CondensedSet.LocallyConstant.functor.map g) (e.hom.app Y) =\n        CategoryTheory.CategoryStruct.comp (e.hom.app X) ((Condensed.discrete (Type 1)).map g)",
@@ -167,7 +167,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapCondensedSetLocalConstants.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBCondensedSetConstantLinearMap),\n  Sigma.casesOn x fun X snd =>\n    Sigma.casesOn snd fun Y g =>\n      (CondensedMod.LocallyConstant.fullyFaithfulFunctor (ULift.{1, 0} ℤ)).preimage\n          ((CondensedMod.LocallyConstant.functor (ULift.{1, 0} ℤ)).map g) =\n        g",
@@ -189,7 +189,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapCondensedSetLocalConstants.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBCondensedSetConstantModule),\n  let S := x;\n  have e :=\n    (CondensedMod.LocallyConstant.functorIsoDiscrete (ULift.{1, 0} ℤ)).app S ≪≫\n      CondensedMod.LocallyConstant.functorIsoDiscreteAux₂ (ULift.{1, 0} ℤ) S;\n  CategoryTheory.CategoryStruct.comp e.hom e.inv =\n    CategoryTheory.CategoryStruct.id ((CondensedMod.LocallyConstant.functor (ULift.{1, 0} ℤ)).obj S)",

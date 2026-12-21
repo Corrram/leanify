@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapHorizontalSquareExactnessCancellation.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFHSqExCanQInputOf C),\n  (S.w.hComp' S.t S.u S.v).GuitartExact ↔ S.t.GuitartExact",

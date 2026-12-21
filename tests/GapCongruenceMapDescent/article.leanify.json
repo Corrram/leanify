@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapCongruenceMapDescent.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (D : ConDescentDatum),\n  ⟨⟨D.fst, ⟨D.snd.fst, ⟨D.snd.snd.fst, D.snd.snd.fst.lift ↑D.snd.snd.snd ⋯⟩⟩⟩.fst,\n      ⟨⟨D.fst, ⟨D.snd.fst, ⟨D.snd.snd.fst, D.snd.snd.fst.lift ↑D.snd.snd.snd ⋯⟩⟩⟩.snd.fst,\n        (⟨D.fst, ⟨D.snd.fst, ⟨D.snd.snd.fst, D.snd.snd.fst.lift ↑D.snd.snd.snd ⋯⟩⟩⟩.snd.snd.fst,\n          ⟨D.fst, ⟨D.snd.fst, ⟨D.snd.snd.fst, D.snd.snd.fst.lift ↑D.snd.snd.snd ⋯⟩⟩⟩.snd.snd.snd.comp\n            ⟨D.fst, ⟨D.snd.fst, ⟨D.snd.snd.fst, D.snd.snd.fst.lift ↑D.snd.snd.snd ⋯⟩⟩⟩.snd.snd.fst.mk')⟩⟩ =\n    ⟨D.fst, ⟨D.snd.fst, (D.snd.snd.fst, ↑D.snd.snd.snd)⟩⟩",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapCongruenceMapDescent.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (D : AddConDescentDatum),\n  ⟨⟨D.fst, ⟨D.snd.fst, ⟨D.snd.snd.fst, D.snd.snd.fst.lift ↑D.snd.snd.snd ⋯⟩⟩⟩.fst,\n      ⟨⟨D.fst, ⟨D.snd.fst, ⟨D.snd.snd.fst, D.snd.snd.fst.lift ↑D.snd.snd.snd ⋯⟩⟩⟩.snd.fst,\n        (⟨D.fst, ⟨D.snd.fst, ⟨D.snd.snd.fst, D.snd.snd.fst.lift ↑D.snd.snd.snd ⋯⟩⟩⟩.snd.snd.fst,\n          ⟨D.fst, ⟨D.snd.fst, ⟨D.snd.snd.fst, D.snd.snd.fst.lift ↑D.snd.snd.snd ⋯⟩⟩⟩.snd.snd.snd.comp\n            ⟨D.fst, ⟨D.snd.fst, ⟨D.snd.snd.fst, D.snd.snd.fst.lift ↑D.snd.snd.snd ⋯⟩⟩⟩.snd.snd.fst.mk')⟩⟩ =\n    ⟨D.fst, ⟨D.snd.fst, (D.snd.snd.fst, ↑D.snd.snd.snd)⟩⟩",

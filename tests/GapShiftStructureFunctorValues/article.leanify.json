@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapShiftStructureFunctorValues.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFShStFuVaQInputOf C),\n  (CategoryTheory.HasShift.shift.obj { as := S.i }).obj S.X = (CategoryTheory.shiftFunctor C S.i).obj S.X",

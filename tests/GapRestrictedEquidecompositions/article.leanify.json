@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapRestrictedEquidecompositions.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (D : MotionAndRegion),\n  ⟨⟨D.fst.fst, D.fst.snd.restr D.snd⟩.fst, ⟨D.fst.fst, D.fst.snd.restr D.snd⟩.snd.source⟩ =\n    ⟨D.fst.fst, D.fst.snd.source ∩ D.snd⟩",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapRestrictedEquidecompositions.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (D : MotionAndRegion),\n  ⟨⟨D.fst.fst, ((Equidecomp.refl D.fst.fst.X D.fst.fst.G).restr D.snd).trans D.fst.snd⟩.fst,\n      ⟨D.fst.fst, ((Equidecomp.refl D.fst.fst.X D.fst.fst.G).restr D.snd).trans D.fst.snd⟩.snd.source⟩ =\n    ⟨D.fst.fst, D.fst.snd.source ∩ D.snd⟩",

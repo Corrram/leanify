@@ -97,7 +97,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapScalarQuotientTensors.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBScalarQuotientTensor0),\n  Sigma.casesOn x fun R snd =>\n    Sigma.casesOn snd fun r snd =>\n      Sigma.casesOn snd fun M snd =>\n        Sigma.casesOn snd fun m snd =>\n          Sigma.casesOn snd fun a snd =>\n            Sigma.casesOn snd fun N snd =>\n              Sigma.casesOn snd fun n snd =>\n                Sigma.casesOn snd fun b snd =>\n                  Sigma.casesOn snd fun u x =>\n                    have e := QuotSMulTop.tensorQuotSMulTopEquivQuotSMulTop u M N;\n                    e (e.symm x) = x",
@@ -119,7 +119,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapScalarQuotientTensors.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBScalarQuotientTensor1),\n  Sigma.casesOn x fun R snd =>\n    Sigma.casesOn snd fun r snd =>\n      Sigma.casesOn snd fun M snd =>\n        Sigma.casesOn snd fun m snd =>\n          Sigma.casesOn snd fun a snd =>\n            Sigma.casesOn snd fun N snd =>\n              Sigma.casesOn snd fun n snd =>\n                Sigma.casesOn snd fun b snd =>\n                  Sigma.casesOn snd fun u x =>\n                    have e := QuotSMulTop.quotSMulTopTensorEquivQuotSMulTop u N M;\n                    e (e.symm x) = x",
@@ -141,7 +141,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapScalarQuotientTensors.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBScalarQuotientChange),\n  Sigma.casesOn x fun R snd =>\n    Sigma.casesOn snd fun r snd =>\n      Sigma.casesOn snd fun M snd =>\n        Sigma.casesOn snd fun m snd =>\n          Sigma.casesOn snd fun a snd =>\n            Sigma.casesOn snd fun S snd =>\n              Sigma.casesOn snd fun s snd =>\n                Sigma.casesOn snd fun b snd =>\n                  Sigma.casesOn snd fun u x =>\n                    have e := QuotSMulTop.algebraMapTensorEquivTensorQuotSMulTop u M S;\n                    e (e.symm x) = x",

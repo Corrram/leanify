@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapYonedaDensityValues.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFBaYoDeVlQInputOf C),\n  have i := CategoryTheory.denseAtYoneda S.X;\n  ∀ (j : CategoryTheory.yoneda.DenseAt S.X), i = j",

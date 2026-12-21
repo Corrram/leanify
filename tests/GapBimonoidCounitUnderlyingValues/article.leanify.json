@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapBimonoidCounitUnderlyingValues.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFBiMoCounitVQInputOf C),\n  (CategoryTheory.Bimon.equivMonComonCounitIsoApp S.X).hom.hom.hom = CategoryTheory.CategoryStruct.id S.X.X.X",

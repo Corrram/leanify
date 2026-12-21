@@ -96,7 +96,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapPrimeFieldIdentifications.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : PrimeFieldPoint),\n  (have x_1 := ⋯;\n    ⟨x.fst, (GaloisField.equivZmodP ↑x.fst).symm x.snd⟩) =\n    have x_1 := ⋯;\n    ⟨x.fst, (algebraMap (ZMod ↑x.fst) (GaloisField (↑x.fst) 1)) x.snd⟩",
@@ -117,7 +117,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapPrimeFieldIdentifications.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : PrimeFieldPoint),\n  (have x_1 := ⋯;\n    ⟨x.fst, (GaloisField.algEquivGaloisField (↑x.fst) 1 ⋯) x.snd⟩) =\n    have x_1 := ⋯;\n    ⟨x.fst, (algebraMap (ZMod ↑x.fst) (GaloisField (↑x.fst) 1)) x.snd⟩",
@@ -138,7 +138,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapPrimeFieldIdentifications.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : PrimeFieldPoint),\n  (have x_1 := ⋯;\n    ⟨x.fst, (GaloisField.algEquivGaloisFieldOfFintype (↑x.fst) 1 ⋯) x.snd⟩) =\n    have x_1 := ⋯;\n    ⟨x.fst, (algebraMap (ZMod ↑x.fst) (GaloisField (↑x.fst) 1)) x.snd⟩",

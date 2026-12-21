@@ -58,7 +58,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapTranscendentalEvaluation.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (K : Type) [inst : Field K] (L : Type) [inst_1 : Field L] [inst_2 : Algebra K L] (D : TranscendentalEvaluation K L),\n  ↑((RatFunc.algEquivOfTranscendental ↑D.1 ⋯) D.2) =\n    have d := ⟨(Polynomial.aeval ↑D.1) D.2.denom, ⋯⟩;\n    (Polynomial.aeval ↑D.1) D.2.num / ↑d",

@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapLocalizationInvertedMapValues.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFLocInMaVaVQInputOf C),\n  (CategoryTheory.Localization.Construction.wIso S.f ⋯).hom = S.W.Q.map S.f",

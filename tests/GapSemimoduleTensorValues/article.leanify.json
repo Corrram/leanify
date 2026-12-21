@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapSemimoduleTensorValues.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (R : Type) [inst : CommSemiring R] (D : SemimoduleTripleInput R),\n  (have u := D.snd.snd.snd.1;\n    have v := D.snd.snd.snd.2.1;\n    have w := D.snd.snd.snd.2.2;\n    ⟨D,\n      (CategoryTheory.ConcreteCategory.hom\n          (SemimoduleCat.MonoidalCategory.associator D.fst D.snd.fst D.snd.snd.fst).hom)\n        (u ⊗ₜ[R] v ⊗ₜ[R] w)⟩) =\n    have u := D.snd.snd.snd.1;\n    have v := D.snd.snd.snd.2.1;\n    have w := D.snd.snd.snd.2.2;\n    ⟨D, u ⊗ₜ[R] (v ⊗ₜ[R] w)⟩",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapSemimoduleTensorValues.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (R : Type) [inst : CommSemiring R] (D : SemimoduleBilinearInput R),\n  (let f := D.snd.snd.snd.1;\n    have u := D.snd.snd.snd.2.1;\n    have v := D.snd.snd.snd.2.2;\n    ⟨D,\n      (CategoryTheory.ConcreteCategory.hom (SemimoduleCat.MonoidalCategory.tensorLift (fun a b => (f a) b) ⋯ ⋯ ⋯ ⋯))\n        (u ⊗ₜ[R] v)⟩) =\n    have f := D.snd.snd.snd.1;\n    have u := D.snd.snd.snd.2.1;\n    have v := D.snd.snd.snd.2.2;\n    ⟨D, (f u) v⟩",

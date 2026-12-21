@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1785.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (E : Type) [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E] (z : JBCartanWeightTransportOf E),\n  have x := ⋯;\n  have x_1 := ⋯;\n  have x_2 := ⋯;\n  have x_3 := ⋯;\n  have x_4 := ⋯;\n  have x_5 := ⋯;\n  (z.b.equivOfCartanMatrixEq z.c z.e ⋯).coweightEquiv.symm ((z.b.equivOfCartanMatrixEq z.c z.e ⋯).coweightEquiv z.y) =\n    z.y",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1785.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (E : Type) [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E] (z : JBCartanWeightTransportOf E),\n  have x := ⋯;\n  have x_1 := ⋯;\n  have x_2 := ⋯;\n  have x_3 := ⋯;\n  have x_4 := ⋯;\n  have x_5 := ⋯;\n  Function.Bijective ⇑(↑(z.b.equivOfCartanMatrixEq z.c z.e ⋯)).coweightMap",

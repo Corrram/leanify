@@ -123,7 +123,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapWeakLimitLegs.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBWeakLimitLeg0),\n  Sigma.casesOn x fun C snd =>\n    Sigma.casesOn snd fun c snd =>\n      Sigma.casesOn snd fun J snd =>\n        Sigma.casesOn snd fun j snd =>\n          Sigma.casesOn snd fun F snd =>\n            Sigma.casesOn snd fun a snd =>\n              Prod.casesOn snd fun h snd =>\n                Prod.casesOn snd fun d k =>\n                  have w := h.isWeakLimit;\n                  CategoryTheory.CategoryStruct.comp (w.lift d) (a.π.app k) = d.π.app k",
@@ -145,7 +145,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapWeakLimitLegs.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBWeakLimitLeg1),\n  Sigma.casesOn x fun C snd =>\n    Sigma.casesOn snd fun c snd =>\n      Sigma.casesOn snd fun J snd =>\n        Sigma.casesOn snd fun j snd =>\n          Sigma.casesOn snd fun F snd =>\n            Prod.casesOn snd fun a snd =>\n              Prod.casesOn snd fun d k =>\n                have w := (CategoryTheory.Limits.WeakLimitCone.ofLimitCone a).isWeakLimit;\n                CategoryTheory.CategoryStruct.comp (w.lift d) (a.cone.π.app k) = d.π.app k",
@@ -167,7 +167,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapWeakLimitLegs.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBWeakLimitLeg2),\n  Sigma.casesOn x fun C snd =>\n    Sigma.casesOn snd fun c snd =>\n      Sigma.casesOn snd fun J snd =>\n        Sigma.casesOn snd fun j snd =>\n          Sigma.casesOn snd fun F snd =>\n            Prod.casesOn snd fun fst snd =>\n              PLift.casesOn fst fun h =>\n                Prod.casesOn snd fun d k =>\n                  have w := CategoryTheory.Limits.weakLimit.isWeakLimit F;\n                  CategoryTheory.CategoryStruct.comp (w.lift d) ((CategoryTheory.Limits.weakLimit.cone F).π.app k) =\n                    d.π.app k",
@@ -189,7 +189,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapWeakLimitLegs.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBWeakLimitLeg3),\n  Sigma.casesOn x fun C snd =>\n    Sigma.casesOn snd fun c snd =>\n      Sigma.casesOn snd fun J snd =>\n        Sigma.casesOn snd fun j snd =>\n          Sigma.casesOn snd fun F snd =>\n            Sigma.casesOn snd fun a snd =>\n              Sigma.casesOn snd fun L snd =>\n                Sigma.casesOn snd fun R snd =>\n                  Prod.casesOn snd fun e snd =>\n                    Prod.casesOn snd fun h snd =>\n                      Prod.casesOn snd fun d k =>\n                        have w := CategoryTheory.Limits.IsWeakLimit.ofRightAdjoint e h;\n                        CategoryTheory.CategoryStruct.comp (w.lift d) ((R.obj a).π.app k) = d.π.app k",

@@ -149,7 +149,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1059.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (z : JBSheafImmersionOf),\n  have x := z.hC;\n  have x := ⋯;\n  CategoryTheory.CategoryStruct.comp (AlgebraicGeometry.SheafedSpace.IsOpenImmersion.isoRestrict z.f).hom\n      (z.Y.ofRestrict ⋯) =\n    z.f",
@@ -171,7 +171,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1059.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (z : JBSheafImmersionOf),\n  have x := z.hC;\n  have x := ⋯;\n  AlgebraicGeometry.PresheafedSpace.IsOpenImmersion.toSheafedSpace z.Y z.f.hom = z.X",
@@ -193,7 +193,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1059.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (z : JBSheafImmersionOf),\n  have x := z.hC;\n  have x := ⋯;\n  (AlgebraicGeometry.PresheafedSpace.IsOpenImmersion.toSheafedSpaceHom z.Y z.f.hom).hom.base = z.f.hom.base",
@@ -215,7 +215,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1059.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (z : JBSheafImmersionOf),\n  have x := z.hC;\n  have x := ⋯;\n  AlgebraicGeometry.SheafedSpace.IsOpenImmersion.invApp z.f z.U =\n    AlgebraicGeometry.PresheafedSpace.IsOpenImmersion.invApp z.f.hom z.U",
@@ -237,7 +237,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1059.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (z : JBSheafImmersionOf),\n  have x := z.hC;\n  have x := ⋯;\n  ↑((AlgebraicGeometry.SheafedSpace.IsOpenImmersion.opensFunctor z.f).obj z.U) =\n    ⇑(CategoryTheory.ConcreteCategory.hom z.f.hom.base) '' ↑z.U",

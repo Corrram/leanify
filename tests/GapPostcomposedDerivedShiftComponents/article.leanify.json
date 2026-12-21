@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapPostcomposedDerivedShiftComponents.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFPoDeShCmVlQInputOf C),\n  (CategoryTheory.Functor.IsRightDerivedFunctor.postcomposeShiftNatTrans S.G S.α S.i).app S.X =\n    (CategoryTheory.shiftFunctor S.E S.i).map (S.α.app S.X)",

@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1797.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (z : JBAlexandrovComparisonOf),\n  have x := z.r;\n  have x := ⋯;\n  CategoryTheory.CategoryStruct.comp\n      ((Alexandrov.isLimit z.F z.I z.U).lift\n        ((Alexandrov.principalsKanExtension z.F).mapCone (TopCat.Presheaf.SheafCondition.opensLeCoverCocone z.U).op))\n      (((Alexandrov.principalsKanExtension z.F).mapCone\n              (TopCat.Presheaf.SheafCondition.opensLeCoverCocone z.U).op).π.app\n        z.j) =\n    ((Alexandrov.principalsKanExtension z.F).mapCone (TopCat.Presheaf.SheafCondition.opensLeCoverCocone z.U).op).π.app\n      z.j",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1797.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (z : JBAlexandrovComparisonOf),\n  have x := z.r;\n  have x := ⋯;\n  ∀\n    (f g :\n      ((Alexandrov.principalsKanExtension z.F).mapCone (TopCat.Presheaf.SheafCondition.opensLeCoverCocone z.U).op).pt ⟶\n        ((Alexandrov.principalsKanExtension z.F).mapCone\n            (TopCat.Presheaf.SheafCondition.opensLeCoverCocone z.U).op).pt),\n    (∀ (j : (CategoryTheory.ObjectProperty.FullSubcategory fun V => ∃ i, V ≤ z.U i)ᵒᵖ),\n        CategoryTheory.CategoryStruct.comp f\n            (((Alexandrov.principalsKanExtension z.F).mapCone\n                    (TopCat.Presheaf.SheafCondition.opensLeCoverCocone z.U).op).π.app\n              j) =\n          CategoryTheory.CategoryStruct.comp g\n            (((Alexandrov.principalsKanExtension z.F).mapCone\n                    (TopCat.Presheaf.SheafCondition.opensLeCoverCocone z.U).op).π.app\n              j)) →\n      f = g",

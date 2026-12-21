@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapOplaxPseudoUnitComparisons.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallBicategory C] (S : JFOplaxPsUnQInputOf C),\n  ((CategoryTheory.Pseudofunctor.mkOfOplax' S.F).mapId S.X).hom = S.F.mapId S.X",

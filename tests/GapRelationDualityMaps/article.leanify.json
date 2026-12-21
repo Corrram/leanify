@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapRelationDualityMaps.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) (S : JFRelDuMapQInputOf C), (CategoryTheory.RelCat.opEquivalence.functor.map S.f).unop.rel = S.f.rel.inv",

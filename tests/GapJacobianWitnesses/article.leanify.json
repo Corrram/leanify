@@ -149,7 +149,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapJacobianWitnesses.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (R : Type) [inst : CommRing R] (A : Type) [inst_1 : CommRing A] [inst_2 : Algebra R A] (P : SubmersiveData R A),\n  ⟨P.fst, ⟨↑P.snd.fst, P.snd.snd.toPresentation⟩⟩.snd.snd.coeffs.Finite",
@@ -171,7 +171,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapJacobianWitnesses.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (R : Type) [inst : CommRing R] (A : Type) [inst_1 : CommRing A] [inst_2 : Algebra R A] (P : SubmersiveData R A),\n  P.snd.snd.coeffs.Finite",
@@ -193,7 +193,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapJacobianWitnesses.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (R : Type) [inst : CommRing R] (A : Type) [inst_1 : CommRing A] [inst_2 : Algebra R A] (P : SubmersiveData R A)\n  (D : MarkedSubmersiveDescent R A),\n  D.fst = P →\n    ⟨D.fst,\n        (MvPolynomial.map (algebraMap (↥↑D.snd.1) R))\n          (D.fst.snd.snd.jacobianRelationsOfHasCoeffs (↥↑D.snd.1) D.snd.2)⟩ =\n      ⟨D.fst, D.fst.snd.snd.jacobianRelations D.snd.2⟩",

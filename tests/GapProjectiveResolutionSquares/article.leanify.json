@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapProjectiveResolutionSquares.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFPrReSqQInputOf C),\n  CategoryTheory.CategoryStruct.comp ((CategoryTheory.ProjectiveResolution.lift S.f S.P S.Q).f 0) (S.Q.π.f 0) =\n    CategoryTheory.CategoryStruct.comp (S.P.π.f 0) S.f",

@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapMayerVietorisConnectingComposites.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFMVConnCoQInputOf C),\n  have d := S.M.δ S.F S.n (S.n + 1) ⋯;\n  CategoryTheory.CategoryStruct.comp (S.M.fromBiprod S.F S.n) d = 0 ∧\n    CategoryTheory.CategoryStruct.comp d (S.M.toBiprod S.F (S.n + 1)) = 0",

@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapColimitChartTransitions.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBColimitTransitionLeg),\n  Sigma.casesOn x fun S snd =>\n    Sigma.casesOn snd fun J snd =>\n      Sigma.casesOn snd fun c snd =>\n        Sigma.casesOn snd fun D snd =>\n          Prod.casesOn snd fun d snd =>\n            Sigma.casesOn snd fun i snd =>\n              Sigma.casesOn snd fun j snd =>\n                Prod.casesOn snd fun h a =>\n                  (d.transitionCocone h).ι.app a =\n                    CategoryTheory.CategoryStruct.comp ((d.trans h).app a) ((d.cocone j).ι.app a)",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapColimitChartTransitions.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBColimitTransitionTriangle),\n  Sigma.casesOn x fun S snd =>\n    Sigma.casesOn snd fun J snd =>\n      Sigma.casesOn snd fun c snd =>\n        Sigma.casesOn snd fun D snd =>\n          Prod.casesOn snd fun d snd =>\n            Sigma.casesOn snd fun i snd =>\n              Sigma.casesOn snd fun j snd =>\n                Prod.casesOn snd fun h a =>\n                  CategoryTheory.CategoryStruct.comp\n                      ((CategoryTheory.MorphismProperty.Over.map ⊤ ⋯).map ((d.cocone i).ι.app a)) (d.transitionMap h) =\n                    CategoryTheory.CategoryStruct.comp ((d.trans h).app a) ((d.cocone j).ι.app a)",

@@ -227,7 +227,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB811.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (Y : Type) [inst : TopologicalSpace Y] (z : JBGeneratedSpaceOf Y),\n  GeneratedByTopCat.adj.unit.app (TopCat.toGeneratedByTopCat.obj ↧Y) =\n    GeneratedByTopCat.adjUnitIso.hom.app (TopCat.toGeneratedByTopCat.obj ↧Y)",
@@ -249,7 +249,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB811.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (Y : Type) [inst : TopologicalSpace Y] (z : JBGeneratedSpaceOf Y),\n  GeneratedByTopCat.adj.counit.app ↧Y = GeneratedByTopCat.adjCounit.app ↧Y",
@@ -271,7 +271,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB811.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (Y : Type) [inst : TopologicalSpace Y] (z : JBGeneratedSpaceOf Y),\n  (GeneratedByTopCat.fullyFaithfulToTopCat fun i => ↑(z.X i)).preimage\n      (GeneratedByTopCat.toTopCat.map (CategoryTheory.CategoryStruct.id (TopCat.toGeneratedByTopCat.obj ↧Y))) =\n    CategoryTheory.CategoryStruct.id (TopCat.toGeneratedByTopCat.obj ↧Y)",
@@ -293,7 +293,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB811.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (Y : Type) [inst : TopologicalSpace Y] (z : JBGeneratedSpaceOf Y),\n  ContinuousGeneratedByCat.equivalence.functor.obj (TopCat.toGeneratedByTopCat.obj ↧Y) =\n    ContinuousGeneratedByCat.fromGeneratedByTopCat.obj (TopCat.toGeneratedByTopCat.obj ↧Y)",
@@ -315,7 +315,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB811.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (Y : Type) [inst : TopologicalSpace Y] (z : JBGeneratedSpaceOf Y),\n  ContinuousGeneratedByCat.equivalence.inverse.obj ((TopCat.toContinuousGeneratedByCat fun i => ↑(z.X i)).obj ↧Y) =\n    TopCat.toGeneratedByTopCat.obj ↧Y",
@@ -337,7 +337,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB811.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (Y : Type) [inst : TopologicalSpace Y] (z : JBGeneratedSpaceOf Y),\n  CategoryTheory.CategoryStruct.comp\n      (ContinuousGeneratedByCat.equivalenceFunctorIso.hom.app (TopCat.toGeneratedByTopCat.obj ↧Y))\n      (ContinuousGeneratedByCat.equivalenceFunctorIso.inv.app (TopCat.toGeneratedByTopCat.obj ↧Y)) =\n    CategoryTheory.CategoryStruct.id\n      ((ContinuousGeneratedByCat.fromGeneratedByTopCat.comp (ContinuousGeneratedByCat.toTopCat fun i => ↑(z.X i))).obj\n        (TopCat.toGeneratedByTopCat.obj ↧Y))",
@@ -359,7 +359,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB811.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (Y : Type) [inst : TopologicalSpace Y] (z : JBGeneratedSpaceOf Y),\n  ContinuousGeneratedByCat.equivalence.unit.app (TopCat.toGeneratedByTopCat.obj ↧Y) =\n    ContinuousGeneratedByCat.equivalenceUnitIso.hom.app (TopCat.toGeneratedByTopCat.obj ↧Y)",
@@ -381,7 +381,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB811.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (Y : Type) [inst : TopologicalSpace Y] (z : JBGeneratedSpaceOf Y),\n  ContinuousGeneratedByCat.equivalence.counit.app ((TopCat.toContinuousGeneratedByCat fun i => ↑(z.X i)).obj ↧Y) =\n    ContinuousGeneratedByCat.equivalenceCounitIso.hom.app ((TopCat.toContinuousGeneratedByCat fun i => ↑(z.X i)).obj ↧Y)",

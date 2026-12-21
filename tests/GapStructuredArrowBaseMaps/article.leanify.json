@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapStructuredArrowBaseMaps.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFStArBcQInputOf C),\n  ((CategoryTheory.StructuredArrow.map S.f).obj S.A).hom = CategoryTheory.CategoryStruct.comp S.f S.A.hom",

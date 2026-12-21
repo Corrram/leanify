@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapCostructuredProductRecovery.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFCoPrRcQInputOf C),\n  (CategoryTheory.CostructuredArrow.prodFunctor S.F S.G S.X S.Y).obj\n      ((CategoryTheory.CostructuredArrow.prodInverse S.F S.G S.X S.Y).obj (S.L, S.R)) =\n    (S.L, S.R)",

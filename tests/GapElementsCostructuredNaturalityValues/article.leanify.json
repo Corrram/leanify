@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapElementsCostructuredNaturalityValues.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFElCoNaVaVQInputOf C),\n  ((CategoryTheory.NatTrans.mapElementsOpCompToCostructuredArrowIso S.α).hom.app S.X).left =\n    CategoryTheory.CategoryStruct.id\n      (((CategoryTheory.NatTrans.mapElements S.α).op.comp (CategoryTheory.Functor.Elements.toCostructuredArrow S.G)).obj\n          S.X).left",

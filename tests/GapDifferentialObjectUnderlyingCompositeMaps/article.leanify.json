@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapDifferentialObjectUnderlyingCompositeMaps.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFDiObUnCoMaQInputOf C),\n  (CategoryTheory.DifferentialObject.Hom.comp S.f S.g).f = CategoryTheory.CategoryStruct.comp S.f.f S.g.f",

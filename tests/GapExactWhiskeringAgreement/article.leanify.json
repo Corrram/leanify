@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapExactWhiskeringAgreement.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFExWhAgQInputOf C),\n  ((CategoryTheory.ExactFunctor.whiskeringLeft S.B C S.D).obj S.F).obj S.G =\n    ((CategoryTheory.ExactFunctor.whiskeringRight S.B C S.D).obj S.G).obj S.F",

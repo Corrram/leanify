@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapPrehypercoverForkLegs.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFPrHyFoLQInputOf C),\n  (S.E.forkOfIsColimit S.h S.g S.P).ι = S.P.map (CategoryTheory.Limits.Cofan.IsColimit.desc S.h S.E.f).op",

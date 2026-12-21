@@ -97,7 +97,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapSnakeOppositeComparisons.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBSnakeOppositeComparison0),\n  Sigma.casesOn x fun C snd =>\n    Sigma.casesOn snd fun c snd =>\n      Sigma.casesOn snd fun a S =>\n        have e := S.PIsoUnopOpP';\n        CategoryTheory.CategoryStruct.comp e.hom e.inv = CategoryTheory.CategoryStruct.id S.P",
@@ -119,7 +119,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapSnakeOppositeComparisons.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBSnakeOppositeComparison1),\n  Sigma.casesOn x fun C snd =>\n    Sigma.casesOn snd fun c snd =>\n      Sigma.casesOn snd fun a S =>\n        have e := S.P'IsoUnopOpP;\n        CategoryTheory.CategoryStruct.comp e.inv e.hom = CategoryTheory.CategoryStruct.id (Opposite.unop S.op.P)",
@@ -141,7 +141,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapSnakeOppositeComparisons.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBSnakeOppositeComparison2),\n  Sigma.casesOn x fun C snd =>\n    Sigma.casesOn snd fun c snd =>\n      Sigma.casesOn snd fun a S =>\n        have e := S.L₂'OpIso;\n        CategoryTheory.CategoryStruct.comp e.hom e.inv = CategoryTheory.CategoryStruct.id S.L₂'.op",

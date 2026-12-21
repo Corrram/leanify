@@ -97,7 +97,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapAdjacentFaceComponents.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFAdFaCpQInputOf C),\n  (CategoryTheory.ComposableArrows.threeδ₁Toδ₀ S.f S.g S.h S.p ⋯).app 0 = S.f",
@@ -119,7 +119,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapAdjacentFaceComponents.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFAdFaCpQInputOf C),\n  (CategoryTheory.ComposableArrows.threeδ₂Toδ₁ S.f S.g S.h S.p S.q ⋯ ⋯).app 1 = S.g",
@@ -141,7 +141,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapAdjacentFaceComponents.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFAdFaCpQInputOf C),\n  (CategoryTheory.ComposableArrows.threeδ₃Toδ₂ S.f S.g S.h S.q ⋯).app 2 = S.h",

@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1787.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (z : JBValuedIntegerRecoveryOf),\n  let x := z.k;\n  have x_1 := ⋯;\n  let x_2 := z.g;\n  (NumberField.RingOfIntegers.withValEquiv z.v (NumberField.RingOfIntegers z.K)) (z.x + z.y) =\n    (NumberField.RingOfIntegers.withValEquiv z.v (NumberField.RingOfIntegers z.K)) z.x +\n      (NumberField.RingOfIntegers.withValEquiv z.v (NumberField.RingOfIntegers z.K)) z.y",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1787.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (z : JBValuedIntegerRecoveryOf),\n  let x := z.k;\n  have x_1 := ⋯;\n  let x_2 := z.g;\n  (NumberField.RingOfIntegers.withValEquiv z.v (NumberField.RingOfIntegers z.K)) (z.x * z.y) =\n    (NumberField.RingOfIntegers.withValEquiv z.v (NumberField.RingOfIntegers z.K)) z.x *\n      (NumberField.RingOfIntegers.withValEquiv z.v (NumberField.RingOfIntegers z.K)) z.y",

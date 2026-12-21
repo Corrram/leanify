@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapCategorySumMorphismInductionValues.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFCaSmMoInVQInputOf C),\n  CategoryTheory.Sum.homInduction S.a S.b ((CategoryTheory.Sum.inl_ C S.D).map S.f) = S.a S.X S.Y S.f ∧\n    CategoryTheory.Sum.homInduction S.a S.b ((CategoryTheory.Sum.inr_ C S.D).map S.g) = S.b S.A S.B S.g",

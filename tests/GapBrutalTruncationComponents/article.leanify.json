@@ -97,7 +97,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapBrutalTruncationComponents.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] [inst_1 : CategoryTheory.Abelian C] (x : BrutalTruncationInput C),\n  (have f := x.snd.snd.1;\n    let e := ComplexShape.embeddingUpIntGE x.snd.snd.2.1;\n    have i := x.snd.snd.2.2;\n    ⟨(HomologicalComplex.stupidTrunc x.fst e).X i,\n      ⟨(HomologicalComplex.stupidTrunc x.snd.fst e).X i, (HomologicalComplex.stupidTruncMap f e).f i⟩⟩) =\n    have f := x.snd.snd.1;\n    let e := ComplexShape.embeddingUpIntGE x.snd.snd.2.1;\n    have i := x.snd.snd.2.2;\n    ⟨(HomologicalComplex.forget C (ComplexShape.up ℤ)).obj ((e.stupidTruncFunctor C).obj x.fst) i,\n      ⟨(HomologicalComplex.forget C (ComplexShape.up ℤ)).obj ((e.stupidTruncFunctor C).obj x.snd.fst) i,\n        (HomologicalComplex.forget C (ComplexShape.up ℤ)).map ((e.stupidTruncFunctor C).map f) i⟩⟩",
@@ -119,7 +119,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapBrutalTruncationComponents.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] [inst_1 : CategoryTheory.Abelian C] (x : BrutalTruncationInput C),\n  (have f := x.snd.snd.1;\n    let e := ComplexShape.embeddingUpIntLE x.snd.snd.2.1;\n    have i := x.snd.snd.2.2;\n    ⟨(HomologicalComplex.stupidTrunc x.fst e).X i,\n      ⟨(HomologicalComplex.stupidTrunc x.snd.fst e).X i, (HomologicalComplex.stupidTruncMap f e).f i⟩⟩) =\n    have f := x.snd.snd.1;\n    let e := ComplexShape.embeddingUpIntLE x.snd.snd.2.1;\n    have i := x.snd.snd.2.2;\n    ⟨(HomologicalComplex.forget C (ComplexShape.up ℤ)).obj ((e.stupidTruncFunctor C).obj x.fst) i,\n      ⟨(HomologicalComplex.forget C (ComplexShape.up ℤ)).obj ((e.stupidTruncFunctor C).obj x.snd.fst) i,\n        (HomologicalComplex.forget C (ComplexShape.up ℤ)).map ((e.stupidTruncFunctor C).map f) i⟩⟩",

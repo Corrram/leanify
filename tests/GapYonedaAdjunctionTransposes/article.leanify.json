@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapYonedaAdjunctionTransposes.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFYoAdTrVQInputOf C),\n  (CategoryTheory.ConcreteCategory.hom ((S.h.compYonedaIso.hom.app S.Y).app (Opposite.op S.X))) S.u =\n    (S.h.homEquiv S.X S.Y).symm S.u",

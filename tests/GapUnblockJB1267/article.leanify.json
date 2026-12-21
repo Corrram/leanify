@@ -97,7 +97,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1267.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (E : Type) [inst : TopologicalSpace E] (z : JBAtlasTransportOf E),\n  have x := z.c.toTopologicalSpace;\n  IsOpen (z.c.openPartialHomeomorph z.e ⋯).target",
@@ -119,7 +119,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1267.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (E : Type) [inst : TopologicalSpace E] (z : JBAtlasTransportOf E),\n  have x := z.c.toTopologicalSpace;\n  ↑(z.c.openPartialHomeomorph z.e ⋯).symm (↑z.e z.x) = z.x",
@@ -141,7 +141,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1267.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (E : Type) [inst : TopologicalSpace E] (z : JBAtlasTransportOf E),\n  have x := z.c.toTopologicalSpace;\n  ContinuousOn (↑z.e) z.e.source",

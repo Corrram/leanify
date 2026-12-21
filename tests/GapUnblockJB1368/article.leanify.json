@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1368.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (E : Type) [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E] (z : JBGeometricFaceInputOf E),\n  (have x := z.dec;\n    (Geometry.SimplicialComplex.ofAffineIndependent z.K ⋯).vertices) =\n    ⋃ s ∈ z.K.faces, ↑s",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1368.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (E : Type) [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E] (z : JBGeometricFaceInputOf E),\n  have x := z.dec;\n  (Geometry.SimplicialComplex.ofAffineIndependent z.K ⋯).faces = z.K.faces",

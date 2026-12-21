@@ -97,7 +97,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapLocalConstantContinuity.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBLocalConstantTop),\n  Sigma.casesOn x fun S f =>\n    have e := CompHausLike.LocallyConstant.locallyConstantIsoContinuousMap ↑S.toTop ℕ;\n    (CategoryTheory.ConcreteCategory.hom e.inv) ((CategoryTheory.ConcreteCategory.hom e.hom) f) = f",
@@ -119,7 +119,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapLocalConstantContinuity.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBLocalConstantPresheaf),\n  have S := x;\n  have e := CompHausLike.LocallyConstant.functorToPresheavesIso (fun x => True) JBLocalModuleSheafProperty._proof_4 S;\n  CategoryTheory.CategoryStruct.comp e.hom e.inv =\n    CategoryTheory.CategoryStruct.id (CompHausLike.LocallyConstant.functorToPresheaves.obj S)",
@@ -141,7 +141,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapLocalConstantContinuity.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBLocalConstantDiscrete),\n  have S := x;\n  have e := (CompHausLike.LocallyConstant.functorIso (fun x => True) JBLocalModuleSheafProperty._proof_4).app S;\n  CategoryTheory.CategoryStruct.comp e.inv e.hom =\n    CategoryTheory.CategoryStruct.id\n      ((topCatToSheafCompHausLike (fun x => True) JBLocalModuleSheafProperty._proof_4).obj (TopCat.discrete.obj S))",

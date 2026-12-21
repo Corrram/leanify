@@ -70,7 +70,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1211.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (z : JBGiryIntegralOf),\n  (CategoryTheory.ConcreteCategory.hom MeasCat.Integral.a) z.ν.join =\n    ∫⁻ (μ : MeasureTheory.Measure ENNReal), (CategoryTheory.ConcreteCategory.hom MeasCat.Integral.a) μ ∂z.ν",
@@ -92,7 +92,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1211.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (z : JBGiryIntegralOf),\n  ∫⁻ (μ : MeasureTheory.Measure ENNReal),\n      (CategoryTheory.ConcreteCategory.hom MeasCat.Integral.a) μ ∂MeasureTheory.Measure.dirac z.μ =\n    (CategoryTheory.ConcreteCategory.hom MeasCat.Integral.a) z.μ",

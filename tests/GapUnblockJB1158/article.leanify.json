@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1158.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (X : Type) [inst : TopologicalSpace X] (z : JBTestedProductOf X),\n  (have x := z.hY;\n    have x := ⋯;\n    have x_1 := ⋯;\n    ((Topology.ContinuousMapGeneratedBy.curryEquiv z.g) z.x) (z.u z.y)) =\n    have x := z.hY;\n    z.g (z.u z.y, z.x)",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1158.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (X : Type) [inst : TopologicalSpace X] (z : JBTestedProductOf X),\n  have x := z.hY;\n  have x := ⋯;\n  have x_1 := ⋯;\n  Topology.ContinuousMapGeneratedBy.curryEquiv.symm (Topology.ContinuousMapGeneratedBy.curryEquiv z.g) = z.g",

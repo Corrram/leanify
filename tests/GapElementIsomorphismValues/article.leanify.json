@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapElementIsomorphismValues.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFElIsVaQInputOf C),\n  (CategoryTheory.Functor.Elements.isoMk S.e ⋯).hom.hom = S.e.hom",

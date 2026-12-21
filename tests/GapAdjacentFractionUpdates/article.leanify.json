@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapAdjacentFractionUpdates.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (K : Type) [inst : Field K] (D : AdjacentFractionPairs K),\n  (D.fst.squashGCF (↑D.snd + 1)).s = GenContFract.squashSeq D.fst.s ↑D.snd",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapAdjacentFractionUpdates.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (K : Type) [inst : Field K] (D : AdjacentFractionPairs K), (D.fst.squashGCF (↑D.snd + 1)).h = D.fst.h",

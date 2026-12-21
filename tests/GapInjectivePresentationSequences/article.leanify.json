@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapInjectivePresentationSequences.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBInjectivePresentationExact),\n  Sigma.casesOn x fun C snd =>\n    Sigma.casesOn snd fun c snd => Sigma.casesOn snd fun a snd => Sigma.casesOn snd fun X P => P.shortComplex.ShortExact",

@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapIncreasingSubstructureLimits.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBSubstructureLimit),\n  Sigma.casesOn x fun L snd =>\n    Sigma.casesOn snd fun s S =>\n      ∀\n        (x :\n          FirstOrder.Language.DirectLimit (fun i => ↥(S i)) fun x x_1 h =>\n            FirstOrder.Language.Substructure.inclusion ⋯),\n        ↑((FirstOrder.Language.DirectLimit.Equiv_iSup S) x) = (FirstOrder.Language.DirectLimit.liftInclusion S) x",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapIncreasingSubstructureLimits.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBPartialStructureLimit),\n  Sigma.casesOn x fun L snd =>\n    Sigma.casesOn snd fun s S =>\n      (FirstOrder.Language.DirectLimit.partialEquivLimit S).dom = ⨆ i, (S i).dom ∧\n        (FirstOrder.Language.DirectLimit.partialEquivLimit S).cod = ⨆ i, (S i).cod",

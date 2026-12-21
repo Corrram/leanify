@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapDenseSubsiteSheafificationMaps.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFDeSuShMaQInputOf C),\n  (CategoryTheory.Functor.IsDenseSubsite.sheafifyHomEquivOfIsEquivalence S.J S.K S.G)\n      (CategoryTheory.CategoryStruct.comp S.f S.g) =\n    CategoryTheory.CategoryStruct.comp\n      ((CategoryTheory.Functor.IsDenseSubsite.sheafifyHomEquivOfIsEquivalence S.J S.K S.G) S.f) S.g.hom",

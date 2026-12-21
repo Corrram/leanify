@@ -97,7 +97,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapSchreierGraphWords.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBSchreierVertex),\n  Sigma.casesOn x fun G snd =>\n    Sigma.casesOn snd fun g snd =>\n      Sigma.casesOn snd fun V snd =>\n        Sigma.casesOn snd fun a snd =>\n          Sigma.casesOn snd fun S snd =>\n            Sigma.casesOn snd fun u x => (Quiver.SchreierGraph.equiv V u).symm ((Quiver.SchreierGraph.equiv V u) x) = x",
@@ -119,7 +119,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapSchreierGraphWords.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBSchreierWord),\n  Sigma.casesOn x fun G snd =>\n    Sigma.casesOn snd fun g snd =>\n      Sigma.casesOn snd fun S snd =>\n        Prod.casesOn snd fun u snd =>\n          Prod.casesOn snd fun p q =>\n            Quiver.SchreierGraph.evalWord u (p ++ q) =\n              Quiver.SchreierGraph.evalWord u p * Quiver.SchreierGraph.evalWord u q",
@@ -141,7 +141,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapSchreierGraphWords.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBSchreierEndpoint),\n  Sigma.casesOn x fun G snd =>\n    Sigma.casesOn snd fun g snd =>\n      Sigma.casesOn snd fun V snd =>\n        Sigma.casesOn snd fun a snd =>\n          Sigma.casesOn snd fun S snd =>\n            Sigma.casesOn snd fun u snd =>\n              Prod.casesOn snd fun x w =>\n                (Quiver.SchreierGraph.pathFromWord u x w).end =\n                  Quiver.Symmetrify.of.obj (Quiver.SchreierGraph.evalWord u w • x)",

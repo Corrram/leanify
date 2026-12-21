@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapMorphismPropertyCompositionCriteria.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFMoPrCoCrQInputOf C),\n  S.P.comp S.Q S.f ↔ Nonempty (S.P.MapFactorizationData S.Q S.f)",

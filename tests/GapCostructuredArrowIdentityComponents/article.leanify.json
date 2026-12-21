@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapCostructuredArrowIdentityComponents.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFCoStrIdValQInputOf C),\n  ((CategoryTheory.CostructuredArrow.map₂IdIso\n              (CategoryTheory.CategoryStruct.comp S.F.leftUnitor.hom S.F.rightUnitor.inv) S.X\n              (CategoryTheory.CategoryStruct.id S.X) ⋯ ⋯).hom.app\n        S.Y).left =\n    CategoryTheory.CategoryStruct.id S.Y.left",

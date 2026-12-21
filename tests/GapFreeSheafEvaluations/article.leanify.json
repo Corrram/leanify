@@ -97,7 +97,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapFreeSheafEvaluations.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (X : Type) [inst : SmallCategory X] (D : FreeModuleEvaluation X),\n  ⟨D, SheafOfModules.sectionsMap D.f (SheafOfModules.freeSection D.i)⟩ = ⟨D, D.M.freeHomEquiv D.f D.i⟩",
@@ -119,7 +119,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapFreeSheafEvaluations.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (X : Type) [inst : SmallCategory X] (D : FreeModuleEvaluation X),\n  ⟨D, D.M.unitHomEquiv (CategoryTheory.CategoryStruct.comp (SheafOfModules.ιFree D.i) D.f)⟩ =\n    ⟨D, D.M.freeHomEquiv D.f D.i⟩",
@@ -141,7 +141,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapFreeSheafEvaluations.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (X : Type) [inst : SmallCategory X] (D : FreeModuleEvaluation X),\n  ⟨D, D.M.unitHomEquiv (CategoryTheory.CategoryStruct.comp ((SheafOfModules.freeCofan D.I).inj D.i) D.f)⟩ =\n    ⟨D, D.M.freeHomEquiv D.f D.i⟩",

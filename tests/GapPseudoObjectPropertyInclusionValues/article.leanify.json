@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapPseudoObjectPropertyInclusionValues.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallBicategory C] (S : JFPseObPrInVQInputOf C), (S.P.ι.app S.X).toFunctor = (S.P.prop S.X).ι",

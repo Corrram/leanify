@@ -97,7 +97,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapGraphVertexRelabellings.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBGraphMapRelabel),\n  Sigma.casesOn x fun V snd =>\n    Sigma.casesOn snd fun W snd =>\n      Prod.casesOn snd fun f snd => Prod.casesOn snd fun G x => (SimpleGraph.Iso.map f G) x = f x",
@@ -119,7 +119,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapGraphVertexRelabellings.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBGraphComapRelabel),\n  Sigma.casesOn x fun V snd =>\n    Sigma.casesOn snd fun W snd =>\n      Prod.casesOn snd fun f snd => Prod.casesOn snd fun G x => (SimpleGraph.Iso.comap f G) x = f x",
@@ -141,7 +141,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapGraphVertexRelabellings.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBCompleteGraphLabel),\n  Sigma.casesOn x fun V snd =>\n    Sigma.casesOn snd fun W snd => Prod.casesOn snd fun f x => (SimpleGraph.Embedding.completeGraph f) x = f x",

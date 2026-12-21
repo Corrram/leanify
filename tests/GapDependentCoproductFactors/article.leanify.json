@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapDependentCoproductFactors.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBDependentCofan),\n  Sigma.casesOn x fun C snd =>\n    Sigma.casesOn snd fun c snd =>\n      Sigma.casesOn snd fun I snd =>\n        Sigma.casesOn snd fun F snd =>\n          Sigma.casesOn snd fun t snd =>\n            Sigma.casesOn snd fun J snd =>\n              Sigma.casesOn snd fun Y snd =>\n                Sigma.casesOn snd fun q snd =>\n                  Prod.casesOn snd fun h snd =>\n                    Prod.casesOn snd fun k snd =>\n                      Prod.casesOn snd fun u snd =>\n                        Sigma.casesOn snd fun i j =>\n                          CategoryTheory.CategoryStruct.comp (CategoryTheory.CategoryStruct.comp (q i j) (t.inj i))\n                              ((t.isColimitTrans h q k).desc u) =\n                            u.inj ⟨i, j⟩",

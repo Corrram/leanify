@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapModuleSubsheafRestrictions.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBModuleSubsheafUnderlying),\n  Sigma.casesOn x fun C snd =>\n    Sigma.casesOn snd fun c snd =>\n      Sigma.casesOn snd fun J snd =>\n        Sigma.casesOn snd fun R snd =>\n          Sigma.casesOn snd fun M N => CategoryTheory.Presheaf.IsSheaf J N.toSheafOfModules.val.presheaf",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapModuleSubsheafRestrictions.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBModuleRestrictionLocal),\n  Sigma.casesOn x fun C snd =>\n    Sigma.casesOn snd fun c snd =>\n      Sigma.casesOn snd fun J snd =>\n        Sigma.casesOn snd fun R snd =>\n          Sigma.casesOn snd fun S snd =>\n            Sigma.casesOn snd fun f snd =>\n              Sigma.casesOn snd fun M snd =>\n                Sigma.casesOn snd fun N snd =>\n                  Prod.casesOn snd fun fst snd =>\n                    PLift.casesOn fst fun h =>\n                      Prod.casesOn snd fun fst x =>\n                        PLift.casesOn fst fun k =>\n                          have e := PresheafOfModules.restrictHomEquivOfIsLocallySurjective f k;\n                          e.symm (e x) = x",

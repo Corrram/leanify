@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapSuccessorExtensionOldMaps.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFSuExOlMaQInputOf C),\n  CategoryTheory.SmallObject.SuccStruct.extendToSucc.map ⋯ S.F S.t S.u S.v ⋯ ⋯ =\n    CategoryTheory.CategoryStruct.comp (CategoryTheory.SmallObject.SuccStruct.extendToSucc.objIso S.F S.X ⟨S.u, ⋯⟩).hom\n      (CategoryTheory.CategoryStruct.comp (S.F.map (CategoryTheory.homOfLE ⋯))\n        (CategoryTheory.SmallObject.SuccStruct.extendToSucc.objIso S.F S.X ⟨S.v, ⋯⟩).inv)",

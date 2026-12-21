@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapOrderFunctorObjectValues.Proofs",
    "meaningful": "True",
    "lean": "∀ (C : Type) (S : JFOrFuObVaQInputOf C), (OrderHom.equivFunctor S.f).obj S.x = S.f S.x",
    "justification": "GapOrderFunctorObjectValues.Proofs.proof0",

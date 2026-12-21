@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapSlicedSitePointValues.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFSliSiPoiVQInputOf C),\n  (S.Φ.over S.x).fiber.obj S.Y = { y // (CategoryTheory.ConcreteCategory.hom (S.Φ.fiber.map S.Y.hom)) y = S.x }",

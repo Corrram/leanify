@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapRightExtensionCounitSquares.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallBicategory C] (S : JFRiExCoSqQInputOf C),\n  CategoryTheory.CategoryStruct.comp (CategoryTheory.Bicategory.whiskerLeft S.f S.a.left) S.u.counit = S.t.counit",

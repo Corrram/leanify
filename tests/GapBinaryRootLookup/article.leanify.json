@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapBinaryRootLookup.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBBinaryRoot),\n  Prod.casesOn x fun a snd =>\n    Prod.casesOn snd fun l snd =>\n      Prod.casesOn snd fun r d =>\n        BinaryTree.indexOf (fun x1 x2 => x1 < x2) a (BinaryTree.node a l r) = some PosNum.one ∧\n          BinaryTree.getOrElse PosNum.one (BinaryTree.node a l r) d = a",

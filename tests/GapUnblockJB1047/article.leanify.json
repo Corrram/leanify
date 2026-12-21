@@ -123,7 +123,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1047.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (z : JBLightComparisonOf), LightProfinite.equivDiagram.functor.obj z.S = z.S.toLightDiagram",
@@ -145,7 +145,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1047.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (z : JBLightComparisonOf), LightProfinite.equivDiagram.inverse.obj z.D = lightDiagramToLightProfinite.obj z.D",
@@ -167,7 +167,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1047.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (z : JBLightComparisonOf), LightDiagram.equivSmall.inverse.obj z.U = LightDiagram'.toLightFunctor.obj z.U",
@@ -189,7 +189,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1047.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (z : JBLightComparisonOf), lightDiagramToProfinite.obj (LightDiagram'.toLightFunctor.obj z.U) = z.U.toProfinite",

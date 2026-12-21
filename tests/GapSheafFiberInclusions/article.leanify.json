@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapSheafFiberInclusions.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFShFbInQInputOf C),\n  ((CategoryTheory.Pseudofunctor.CoGrothendieck.ι (S.J.pseudofunctorOver ↑S.A) S.X).map S.f.hom).base =\n    CategoryTheory.CategoryStruct.id S.X",

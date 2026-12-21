@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapTransportedLocalizedMapValues.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFTrLoMapVlQInputOf C),\n  S.Φ.smallHomMap' S.v S.w (CategoryTheory.Localization.SmallHom.mk S.W S.f) =\n    CategoryTheory.Localization.SmallHom.mk S.V\n      (CategoryTheory.CategoryStruct.comp S.v.inv (CategoryTheory.CategoryStruct.comp (S.Φ.functor.map S.f) S.w.hom))",

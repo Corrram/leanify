@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapFiniteCurrying.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBHeterogeneousCurry),\n  Sigma.casesOn x fun n snd => Sigma.casesOn snd fun p f => (Function.FromTypes.curry f).uncurry = f",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapFiniteCurrying.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBHomogeneousCurry), Sigma.casesOn x fun n f => (Function.OfArity.curry f).uncurry = f",

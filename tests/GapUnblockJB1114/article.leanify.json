@@ -96,7 +96,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1114.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (z : JBSimplexAffineOf),\n  (have x := z.hX;\n    z.w ((Convexity.StdSimplex.affineMapMk z.f) (Convexity.StdSimplex.single z.i))) =\n    z.w (z.f z.i)",
@@ -118,7 +118,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1114.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (z : JBSimplexAffineOf),\n  have x := z.hX;\n  (Convexity.ConvexSpace.AffineMap.id z.X) (z.f z.i) = z.f z.i",
@@ -140,7 +140,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1114.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (z : JBSimplexAffineOf),\n  have x := z.hX;\n  (Convexity.StdSimplex.affineMapMk fun x => z.f z.i) = Convexity.ConvexSpace.AffineMap.const (z.f z.i)",

@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapBoundedCochainEndpoints.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBCochainEndpoint0),\n  Sigma.casesOn x fun C snd =>\n    Sigma.casesOn snd fun c snd =>\n      Sigma.casesOn snd fun a snd =>\n        Sigma.casesOn snd fun fst K =>\n          PLift.casesOn fst fun h =>\n            have p := K.precylinder;\n            CategoryTheory.CategoryStruct.comp p.i₀ p.π = CategoryTheory.CategoryStruct.id K",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapBoundedCochainEndpoints.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBCochainEndpoint1),\n  Sigma.casesOn x fun C snd =>\n    Sigma.casesOn snd fun c snd =>\n      Sigma.casesOn snd fun a snd =>\n        Sigma.casesOn snd fun fst K =>\n          PLift.casesOn fst fun h =>\n            have p := K.prepathObject;\n            CategoryTheory.CategoryStruct.comp p.ι p.p₀ = CategoryTheory.CategoryStruct.id K",

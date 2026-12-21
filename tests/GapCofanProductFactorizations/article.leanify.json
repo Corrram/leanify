@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapCofanProductFactorizations.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBCofanRecognition),\n  Sigma.casesOn x fun C snd =>\n    Sigma.casesOn snd fun c snd =>\n      Sigma.casesOn snd fun I snd =>\n        Sigma.casesOn snd fun F snd =>\n          Sigma.casesOn snd fun fst snd =>\n            PLift.casesOn (motive := fun x =>\n              (s : CategoryTheory.Limits.Cofan F) ×\n                  PLift (CategoryTheory.IsIso (CategoryTheory.Limits.Sigma.desc s.inj)) ×\n                    CategoryTheory.Limits.Cofan F × I →\n                Prop)\n              fst\n              (fun p snd =>\n                Sigma.casesOn snd fun s snd =>\n                  Prod.casesOn snd fun fst snd =>\n                    PLift.casesOn fst fun a =>\n                      Prod.casesOn snd fun t i =>\n                        CategoryTheory.CategoryStruct.comp (s.inj i) (s.isColimitOfIsIsoSigmaDesc.desc t) = t.inj i)\n              snd",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapCofanProductFactorizations.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBCofanFubini),\n  Sigma.casesOn x fun C snd =>\n    Sigma.casesOn snd fun c snd =>\n      Sigma.casesOn snd fun I snd =>\n        Sigma.casesOn snd fun J snd =>\n          Sigma.casesOn snd fun X snd =>\n            Sigma.casesOn snd fun s snd =>\n              Sigma.casesOn snd fun t snd =>\n                Prod.casesOn snd fun h snd =>\n                  Prod.casesOn snd fun k snd =>\n                    Prod.casesOn snd fun u snd =>\n                      Prod.casesOn snd fun i j =>\n                        CategoryTheory.CategoryStruct.comp (CategoryTheory.CategoryStruct.comp ((s i).inj j) (t.inj i))\n                            ((CategoryTheory.Limits.Cofan.IsColimit.prod s h t k).desc u) =\n                          u.inj (i, j)",

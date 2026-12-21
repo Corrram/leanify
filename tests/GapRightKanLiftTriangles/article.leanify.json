@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapRightKanLiftTriangles.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallBicategory C] (S : JFRiKlTrQInputOf C),\n  CategoryTheory.CategoryStruct.comp (CategoryTheory.Bicategory.whiskerRight (S.h.desc S.T) S.f) S.E.counit = S.T.counit",

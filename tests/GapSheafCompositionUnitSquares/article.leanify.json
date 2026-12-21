@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapSheafCompositionUnitSquares.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFShCpUnSqQInputOf C),\n  CategoryTheory.CategoryStruct.comp (S.v.unit.app (S.P.comp S.F))\n      ((CategoryTheory.sheafToPresheaf S.J S.B).map ((CategoryTheory.sheafComposeNatTrans S.J S.F S.u S.v).app S.P)) =\n    CategoryTheory.Functor.whiskerRight (S.u.unit.app S.P) S.F",

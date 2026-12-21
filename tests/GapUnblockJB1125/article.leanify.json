@@ -97,7 +97,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1125.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (R : Type) [inst : Ring R] (z : JBRingTransferOf R),\n  have x := z.t.toTopologicalSpace;\n  Continuous z.f",
@@ -119,7 +119,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1125.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (R : Type) [inst : Ring R] (z : JBRingTransferOf R),\n  z.t.toAddGroupTopology.toTopologicalSpace = z.t.toTopologicalSpace",
@@ -141,7 +141,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1125.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (R : Type) [inst : Ring R] (z : JBRingTransferOf R),\n  RingTopology.toAddGroupTopology.orderEmbedding z.t ≤ RingTopology.toAddGroupTopology.orderEmbedding z.s ↔ z.t ≤ z.s",

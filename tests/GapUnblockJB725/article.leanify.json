@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB725.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (z : JBTightFamilyOf),\n  MeasureTheory.IsTightMeasureSet z.S ↔ ∀ (ε : ENNReal), 0 < ε → ∃ K, IsCompact K ∧ ∀ μ ∈ z.S, μ Kᶜ ≤ ε",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB725.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (X : Type) [inst : MeasurableSpace X] (z : JBDistributionMappingOf X),\n  MeasureTheory.TendstoInDistribution (fun n => ⇑z.f ∘ z.Y n) Filter.atTop (⇑z.f ∘ z.Z) (fun x => z.μ) z.μ",

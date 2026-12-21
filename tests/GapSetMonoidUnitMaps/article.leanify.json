@@ -96,7 +96,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapSetMonoidUnitMaps.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (A : JFIntMoSQInternalOf),\n  CategoryTheory.CategoryStruct.comp (monTypeEquivalenceMon.unitIso.hom.app A)\n      (monTypeEquivalenceMon.unitIso.inv.app A) =\n    CategoryTheory.CategoryStruct.id ((CategoryTheory.Functor.id (CategoryTheory.Mon Type)).obj A)",
@@ -118,7 +118,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapSetMonoidUnitMaps.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (A : JFIntCmSQInternalOf),\n  CategoryTheory.CategoryStruct.comp (commMonTypeEquivalenceCommMon.unitIso.hom.app A)\n      (commMonTypeEquivalenceCommMon.unitIso.inv.app A) =\n    CategoryTheory.CategoryStruct.id ((CategoryTheory.Functor.id (CategoryTheory.CommMon Type)).obj A)",
@@ -139,7 +139,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapSetMonoidUnitMaps.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (A : JFStMnUnQGroupOf),\n  CategoryTheory.CategoryStruct.comp (commGrpTypeEquivalenceCommGrpForgetCommMon.hom.app A)\n      (commGrpTypeEquivalenceCommGrpForgetCommMon.inv.app A) =\n    CategoryTheory.CategoryStruct.id\n      ((CommGrpTypeEquivalenceCommGrp.functor.comp (CategoryTheory.forget₂ CommGrpCat CommMonCat)).obj A)",

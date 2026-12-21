@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapInternalMonoidCounitCarriers.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFInMoCuCrQInputOf C),\n  (CategoryTheory.Mon.EquivLaxMonoidalFunctorPUnit.counitIsoAux C S.X).hom = CategoryTheory.CategoryStruct.id S.X.X",

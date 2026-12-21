@@ -175,7 +175,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapCanonicalCyclePresentations.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] [inst_1 : CategoryTheory.Abelian C] (x : JEShortComplexOf C),\n  ⟨(CategoryTheory.ShortComplex.LeftHomologyData.ofHasKernelOfHasCokernel x).K,\n      ⟨x.X₂, (CategoryTheory.ShortComplex.LeftHomologyData.ofHasKernelOfHasCokernel x).i⟩⟩ =\n    ⟨(CategoryTheory.ShortComplex.LeftHomologyData.ofAbelian x).K,\n      ⟨x.X₂, (CategoryTheory.ShortComplex.LeftHomologyData.ofAbelian x).i⟩⟩",
@@ -197,7 +197,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapCanonicalCyclePresentations.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] [inst_1 : CategoryTheory.Abelian C] (x : ShortComplexComparison C),\n  ⟨(⋯.leftHomologyDataOfIsLimitKernelFork (CategoryTheory.Limits.Fork.ofι (CategoryTheory.Limits.kernel.ι (↑x).g) ⋯)\n          (CategoryTheory.Limits.kernelIsKernel (↑x).g)).K,\n      ⟨(↑x).X₂,\n        (⋯.leftHomologyDataOfIsLimitKernelFork\n            (CategoryTheory.Limits.Fork.ofι (CategoryTheory.Limits.kernel.ι (↑x).g) ⋯)\n            (CategoryTheory.Limits.kernelIsKernel (↑x).g)).i⟩⟩ =\n    ⟨CategoryTheory.Limits.kernel (↑x).g, ⟨(↑x).X₂, CategoryTheory.Limits.kernel.ι (↑x).g⟩⟩",
@@ -219,7 +219,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapCanonicalCyclePresentations.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] [inst_1 : CategoryTheory.Abelian C] (x : JEShortComplexOf C),\n  ⟨x.X₂,\n      ⟨(CategoryTheory.ShortComplex.RightHomologyData.ofHasCokernelOfHasKernel x).Q,\n        (CategoryTheory.ShortComplex.RightHomologyData.ofHasCokernelOfHasKernel x).p⟩⟩ =\n    ⟨x.X₂,\n      ⟨(CategoryTheory.ShortComplex.RightHomologyData.ofAbelian x).Q,\n        (CategoryTheory.ShortComplex.RightHomologyData.ofAbelian x).p⟩⟩",
@@ -241,7 +241,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapCanonicalCyclePresentations.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] [inst_1 : CategoryTheory.Abelian C] (x : ShortComplexComparison C),\n  ⟨(↑x).X₂,\n      ⟨(⋯.rightHomologyDataOfIsColimitCokernelCofork\n            (CategoryTheory.Limits.Cofork.ofπ (CategoryTheory.Limits.cokernel.π (↑x).f) ⋯)\n            (CategoryTheory.Limits.cokernelIsCokernel (↑x).f)).Q,\n        (⋯.rightHomologyDataOfIsColimitCokernelCofork\n            (CategoryTheory.Limits.Cofork.ofπ (CategoryTheory.Limits.cokernel.π (↑x).f) ⋯)\n            (CategoryTheory.Limits.cokernelIsCokernel (↑x).f)).p⟩⟩ =\n    ⟨(↑x).X₂, ⟨CategoryTheory.Limits.cokernel (↑x).f, CategoryTheory.Limits.cokernel.π (↑x).f⟩⟩",

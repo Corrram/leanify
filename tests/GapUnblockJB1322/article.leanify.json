@@ -97,7 +97,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1322.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (E : Type) [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E] (z : JBQuotientSwapOf E),\n  (have x := ⋯;\n    ↑((FiniteDimensional.LinearEquiv.quotEquivOfQuotEquiv z.h)\n        ((FiniteDimensional.LinearEquiv.quotEquivOfQuotEquiv z.h).symm z.x))) =\n    ↑z.x",
@@ -119,7 +119,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1322.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (E : Type) [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E] (z : JBQuotientSwapOf E),\n  have x := ⋯;\n  (FiniteDimensional.LinearEquiv.quotEquivOfEquiv z.f z.e).symm\n      ((FiniteDimensional.LinearEquiv.quotEquivOfEquiv z.f z.e) z.v) =\n    z.v",
@@ -141,7 +141,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1322.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (E : Type) [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E] (z : JBQuotientSwapOf E),\n  have x := ⋯;\n  (FiniteDimensional.LinearEquiv.quotEquivOfQuotEquiv z.h) 0 = 0",

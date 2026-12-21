@@ -96,7 +96,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1092.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (z : JBTopHomotopyOf),\n  z.w (((TopCat.Hom.equivContinuousMap z.X z.Y) z.f) z.x) = z.w ((TopCat.Hom.Simps.hom z.X z.Y z.f) z.x)",
@@ -118,7 +118,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1092.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (z : JBTopHomotopyOf),\n  (CategoryTheory.ConcreteCategory.hom (TopCat.const ((CategoryTheory.ConcreteCategory.hom z.f) z.x))) z.x =\n    (CategoryTheory.ConcreteCategory.hom z.f) z.x",
@@ -140,7 +140,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1092.Proofs",
    "meaningful": "True",
    "lean": "∀ (z : JBTopHomotopyOf), TopCat.homeoOfIso (TopCat.isoOfHomeo z.e) = z.e",
    "justification": "GapUnblockJB1092.Proofs.proof2",

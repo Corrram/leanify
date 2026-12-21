@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapContinuousSheafAdjunctionUnits.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFCoShAdUQInputOf C),\n  ((S.h.sheafPushforwardContinuous S.J S.K).unit.app S.X).hom =\n    (CategoryTheory.Adjunction.whiskerLeft S.E S.h.op).unit.app S.X.obj",

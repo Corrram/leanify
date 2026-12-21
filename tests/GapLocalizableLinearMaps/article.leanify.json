@@ -70,7 +70,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapLocalizableLinearMaps.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (D : LocalizableHomInput),\n  ⟨D, (Module.FinitePresentation.linearEquivMap D.S) ((LocalizedModule.mkLinearMap D.S (D.M →ₗ[D.R] D.N)) D.f)⟩ =\n    ⟨D, (IsLocalizedModule.map D.S (LocalizedModule.mkLinearMap D.S D.M) (LocalizedModule.mkLinearMap D.S D.N)) D.f⟩",
@@ -92,7 +92,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapLocalizableLinearMaps.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (D : LocalizableHomInput),\n  ⟨D,\n      (Module.FinitePresentation.linearEquivMapExtendScalars D.S)\n        ((LocalizedModule.mkLinearMap D.S (D.M →ₗ[D.R] D.N)) D.f)⟩ =\n    ⟨D,\n      (IsLocalizedModule.mapExtendScalars D.S (LocalizedModule.mkLinearMap D.S D.M)\n          (LocalizedModule.mkLinearMap D.S D.N) (Localization D.S))\n        D.f⟩",

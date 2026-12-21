@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapRationalFunctionInverses.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (X : Type) [inst : Field X] (x : InvertibleRationalFunction X), RatFunc.one / ↑x = (↑x).inv",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapRationalFunctionInverses.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (X : Type) [inst : Field X] (x : InvertibleRationalFunction X), RatFunc.zero.sub ↑x = (↑x).neg",

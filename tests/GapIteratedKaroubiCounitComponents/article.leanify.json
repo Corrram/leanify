@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapIteratedKaroubiCounitComponents.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFItKaCoCpQInputOf C),\n  ((CategoryTheory.Idempotents.KaroubiKaroubi.counitIso C).hom.app S.X).f.f = S.X.p.f",

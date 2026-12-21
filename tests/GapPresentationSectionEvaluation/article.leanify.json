@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapPresentationSectionEvaluation.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBPresentationSection),\n  Sigma.casesOn x fun R snd =>\n    Sigma.casesOn snd fun r snd =>\n      Sigma.casesOn snd fun S snd =>\n        Sigma.casesOn snd fun s snd =>\n          Sigma.casesOn snd fun a snd =>\n            Sigma.casesOn snd fun I snd =>\n              Prod.casesOn snd fun P x => (MvPolynomial.aeval P.val) (Algebra.Generators.Simps.σ P x) = x",

@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapHypercoverCylinderCharts.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] [inst_1 : CategoryTheory.Limits.HasPullbacks C] (S : JFHyCyChQInputOf C),\n  (CategoryTheory.PreOneHypercover.cylinder S.f S.g).f S.i =\n    CategoryTheory.CategoryStruct.comp ((CategoryTheory.PreOneHypercover.cylinderHom S.f S.g).h₀ S.i) (S.E.f S.i.fst)",

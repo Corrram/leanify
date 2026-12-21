@@ -97,7 +97,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1105.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (E : Type) [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E] (z : JBPositiveMapsOf E),\n  let x := z.h;\n  have x_1 := ⋯;\n  PositiveContinuousLinearMap.mk₀ z.f.toContinuousLinearMap ⋯ = z.f",
@@ -119,7 +119,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1105.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (E : Type) [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E] (z : JBPositiveMapsOf E),\n  let x := z.h;\n  PositiveContinuousLinearMap.ofClass z.g = z.g",
@@ -141,7 +141,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1105.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (E : Type) [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E] (z : JBPositiveMapsOf E),\n  have x := z.h;\n  have x := ⋯;\n  (z.f + z.g).toContinuousLinearMap = z.f.toContinuousLinearMap + z.g.toContinuousLinearMap",

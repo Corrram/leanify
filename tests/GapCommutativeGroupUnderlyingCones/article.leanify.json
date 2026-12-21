@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapCommutativeGroupUnderlyingCones.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBCommMonLimitComparison),\n  Sigma.casesOn x fun J snd =>\n    Sigma.casesOn snd fun j snd =>\n      Sigma.casesOn snd fun F snd =>\n        Prod.casesOn snd fun s k =>\n          CategoryTheory.CategoryStruct.comp ((CommGrpCat.forget₂CommMon_preservesLimitsAux F).lift s)\n              (((CategoryTheory.forget₂ CommGrpCat CommMonCat).mapCone (CommGrpCat.limitCone F)).π.app k) =\n            s.π.app k",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapCommutativeGroupUnderlyingCones.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBAddCommMonLimitComparison),\n  Sigma.casesOn x fun J snd =>\n    Sigma.casesOn snd fun j snd =>\n      Sigma.casesOn snd fun F snd =>\n        Prod.casesOn snd fun s k =>\n          CategoryTheory.CategoryStruct.comp ((AddCommGrpCat.forget₂AddCommMon_preservesLimitsAux F).lift s)\n              (((CategoryTheory.forget₂ AddCommGrpCat AddCommMonCat).mapCone (AddCommGrpCat.limitCone F)).π.app k) =\n            s.π.app k",

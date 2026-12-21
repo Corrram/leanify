@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapAddMonSingletonUnitValues.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFAdMoSiUnVaVQInputOf C),\n  ((CategoryTheory.AddMon.EquivLaxMonoidalFunctorPUnit.addUnitIso C).hom.app S.F).hom.app { as := PUnit.unit } =\n    S.F.map (CategoryTheory.CategoryStruct.id { as := PUnit.unit })",

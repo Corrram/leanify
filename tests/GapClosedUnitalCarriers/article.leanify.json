@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapClosedUnitalCarriers.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (D : ClosedCarrierUnitalAlgebraInput), ⟨D, Algebra.gi.choice D.U ⋯⟩ = ⟨D, Algebra.adjoin D.R D.U⟩",

@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapTensorRepresentationCoordinates.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBTensorFinsupp0),\n  Sigma.casesOn x fun R snd =>\n    Sigma.casesOn snd fun r snd =>\n      Sigma.casesOn snd fun M snd =>\n        Sigma.casesOn snd fun m snd =>\n          Sigma.casesOn snd fun a snd =>\n            Sigma.casesOn snd fun G snd =>\n              Sigma.casesOn snd fun g snd =>\n                Sigma.casesOn snd fun ρ snd =>\n                  Prod.casesOn snd fun σ snd =>\n                    Sigma.casesOn snd fun I snd =>\n                      Sigma.casesOn snd fun d x =>\n                        have e := (ρ.finsuppTensorLeft σ I).toLinearEquiv;\n                        e (e.symm x) = x",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapTensorRepresentationCoordinates.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBTensorFinsupp1),\n  Sigma.casesOn x fun R snd =>\n    Sigma.casesOn snd fun r snd =>\n      Sigma.casesOn snd fun M snd =>\n        Sigma.casesOn snd fun m snd =>\n          Sigma.casesOn snd fun a snd =>\n            Sigma.casesOn snd fun G snd =>\n              Sigma.casesOn snd fun g snd =>\n                Sigma.casesOn snd fun ρ snd =>\n                  Prod.casesOn snd fun σ snd =>\n                    Sigma.casesOn snd fun I snd =>\n                      Sigma.casesOn snd fun d x =>\n                        have e := (ρ.finsuppTensorRight σ I).toLinearEquiv;\n                        e (e.symm x) = x",

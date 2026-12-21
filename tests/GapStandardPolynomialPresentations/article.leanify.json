@@ -97,7 +97,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapStandardPolynomialPresentations.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (R : Type) [inst : CommRing R] (I : Set R),\n  ⟨I, (Algebra.PreSubmersivePresentation.mvPolynomial R ↑I).toPresentation⟩ =\n    ⟨I, Algebra.Presentation.mvPolynomial R ↑I⟩",
@@ -119,7 +119,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapStandardPolynomialPresentations.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (R : Type) [inst : CommRing R] (I : Set R),\n  ⟨I, (Algebra.SubmersivePresentation.mvPolynomial R ↑I).toPresentation⟩ = ⟨I, Algebra.Presentation.mvPolynomial R ↑I⟩",
@@ -141,7 +141,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapStandardPolynomialPresentations.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (R : Type) [inst : CommRing R] (I : Set R),\n  ⟨⟨I, Algebra.Presentation.mvPolynomial R ↑I⟩.fst, ⟨I, Algebra.Presentation.mvPolynomial R ↑I⟩.snd.toGenerators⟩ =\n    ⟨I, Algebra.Generators.mvPolynomial R ↑I⟩",

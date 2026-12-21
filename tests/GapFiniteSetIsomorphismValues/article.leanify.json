@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapFiniteSetIsomorphismValues.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) (S : JFFinSetIsoVlQInputOf C),\n  (CategoryTheory.ConcreteCategory.hom (FintypeCat.equivEquivIso S.e).hom) S.x = S.e S.x",

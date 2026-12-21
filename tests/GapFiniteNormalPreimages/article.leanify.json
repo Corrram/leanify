@@ -97,7 +97,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapFiniteNormalPreimages.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (G : Type) [inst : Group G] (H : Type) [inst_1 : Group H] (x : MulFiniteNormalPullback G H),\n  ↑(FiniteIndexNormalSubgroup.comap x.1 x.2) = {y | x.1 y ∈ x.2}",
@@ -119,7 +119,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapFiniteNormalPreimages.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (G : Type) [inst : AddGroup G] (H : Type) [inst_1 : AddGroup H] (x : AddFiniteNormalPullback G H),\n  ↑(FiniteIndexNormalAddSubgroup.comap x.1 x.2) = {y | x.1 y ∈ x.2}",

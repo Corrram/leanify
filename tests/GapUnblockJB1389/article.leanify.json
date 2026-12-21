@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1389.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (E : Type) [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E] (z : JBWeakPairingDataOf E),\n  ((z.B.leftDualEquiv ⋯) z.x) z.y = ((z.B.rightDualEquiv ⋯) z.y) z.x",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1389.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (E : Type) [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E] (z : JBWeakPairingDataOf E),\n  (z.B.leftDualEquiv ⋯).symm ((z.B.leftDualEquiv ⋯) z.x) = z.x",

@@ -123,7 +123,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1013.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (z : JBIndexedTensorOf),\n  (PiTensorProduct.mapIncl z.U) ((PiTensorProduct.tprod ↑z.R) z.a) = (PiTensorProduct.tprod ↑z.R) fun i => ↑(z.a i)",
@@ -145,7 +145,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1013.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (z : JBIndexedTensorOf),\n  (PiTensorProduct.tmulEquiv ↑z.R ↑z.V)\n      (((PiTensorProduct.tprod ↑z.R) fun i => ↑(z.a i)) ⊗ₜ[↑z.R] (PiTensorProduct.tprod ↑z.R) z.b) =\n    (PiTensorProduct.tprod ↑z.R) (Sum.elim (fun i => ↑(z.a i)) z.b)",
@@ -167,7 +167,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1013.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (z : JBIndexedTensorOf),\n  (PiTensorProduct.tmulEquivDep ↑z.R fun k => ↑(z.W k)).symm ((PiTensorProduct.tprod ↑z.R) z.c) =\n    ((PiTensorProduct.tprod ↑z.R) fun i => z.c (Sum.inl i)) ⊗ₜ[↑z.R]\n      (PiTensorProduct.tprod ↑z.R) fun j => z.c (Sum.inr j)",
@@ -189,7 +189,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1013.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (z : JBIndexedTensorOf),\n  have e := PiTensorProduct.tmulEquivDep ↑z.R fun k => ↑(z.W k);\n  e (e.symm ((PiTensorProduct.tprod ↑z.R) z.c)) = (PiTensorProduct.tprod ↑z.R) z.c",

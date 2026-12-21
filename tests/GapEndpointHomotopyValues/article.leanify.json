@@ -97,7 +97,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapEndpointHomotopyValues.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] [inst_1 : CategoryTheory.Abelian C] (x : CochainEndpoints C),\n  (let f := x.snd.snd.fst;\n    let g := x.snd.snd.snd.fst;\n    have h := x.snd.snd.snd.snd.1;\n    have i := x.snd.snd.snd.snd.2;\n    ⟨x.fst.X i,\n      ⟨x.snd.fst.X i,\n        (CategoryTheory.CategoryStruct.comp (HomologicalComplex.cylinder.ι₀ x.fst)\n              (HomologicalComplex.cylinder.desc f g h)).f\n          i⟩⟩) =\n    let f := x.snd.snd.fst;\n    let g := x.snd.snd.snd.fst;\n    have h := x.snd.snd.snd.snd.1;\n    have i := x.snd.snd.snd.snd.2;\n    ⟨x.fst.X i,\n      ⟨x.snd.fst.X i,\n        (CategoryTheory.CategoryStruct.comp (HomologicalComplex.pathObject.lift f g h)\n              (HomologicalComplex.pathObject.π₀ x.snd.fst)).f\n          i⟩⟩",
@@ -119,7 +119,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapEndpointHomotopyValues.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] [inst_1 : CategoryTheory.Abelian C] (x : CochainEndpoints C),\n  (let f := x.snd.snd.fst;\n    let g := x.snd.snd.snd.fst;\n    have h := x.snd.snd.snd.snd.1;\n    have i := x.snd.snd.snd.snd.2;\n    ⟨x.fst.X i,\n      ⟨x.snd.fst.X i,\n        (CategoryTheory.CategoryStruct.comp (HomologicalComplex.cylinder.ι₁ x.fst)\n              (HomologicalComplex.cylinder.desc f g h)).f\n          i⟩⟩) =\n    let f := x.snd.snd.fst;\n    let g := x.snd.snd.snd.fst;\n    have h := x.snd.snd.snd.snd.1;\n    have i := x.snd.snd.snd.snd.2;\n    ⟨x.fst.X i,\n      ⟨x.snd.fst.X i,\n        (CategoryTheory.CategoryStruct.comp (HomologicalComplex.pathObject.lift f g h)\n              (HomologicalComplex.pathObject.π₁ x.snd.fst)).f\n          i⟩⟩",

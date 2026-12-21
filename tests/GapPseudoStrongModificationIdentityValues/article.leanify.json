@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapPseudoStrongModificationIdentityValues.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallBicategory C] (S : JFPsStMoIdVaQInputOf C),\n  (CategoryTheory.Pseudofunctor.StrongTrans.Modification.id S.u).app S.X =\n    CategoryTheory.CategoryStruct.id (S.u.app S.X)",

@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapLinearExtensionComparisons.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBProjectiveLinearExt),\n  Sigma.casesOn x fun C snd =>\n    Sigma.casesOn snd fun c snd =>\n      Sigma.casesOn snd fun a snd =>\n        Sigma.casesOn snd fun R snd =>\n          Sigma.casesOn snd fun r snd =>\n            Sigma.casesOn snd fun X snd =>\n              Prod.casesOn snd fun fst snd =>\n                PLift.casesOn fst fun l =>\n                  Prod.casesOn snd fun fst snd =>\n                    PLift.casesOn fst fun h =>\n                      Prod.casesOn snd fun P snd =>\n                        Prod.casesOn snd fun n Y =>\n                          have e := P.isoExt n Y;\n                          CategoryTheory.CategoryStruct.comp e.hom e.inv =\n                            CategoryTheory.CategoryStruct.id (((Ext R C n).obj (Opposite.op X)).obj Y)",

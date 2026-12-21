@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapEffectiveEpiSieveRecovery.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFEfEpSiReVQInputOf C),\n  CategoryTheory.isColimitOfEffectiveEpiStruct S.f (CategoryTheory.effectiveEpiStructOfIsColimit S.f S.h) = S.h",

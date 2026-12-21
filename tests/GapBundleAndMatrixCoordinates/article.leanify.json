@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapBundleAndMatrixCoordinates.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBTrivialBundlePoint),\n  Sigma.casesOn x fun f x =>\n    have p := Bundle.pullbackTotalSpaceEmbedding f x;\n    p.1 = x.proj ∧ p.2.proj = f x.proj ∧ Bundle.TotalSpace.trivialSnd ℤ ℚ p.2 = x.snd",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapBundleAndMatrixCoordinates.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBDMatrixAddition),\n  Prod.casesOn x fun f snd =>\n    Prod.casesOn snd fun a b =>\n      have m := AddMonoidHom.mapDMatrix fun {x x_1} => f;\n      m (a + b) = m a + m b",

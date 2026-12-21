@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapCurriedTensorators.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] [inst_1 : CategoryTheory.MonoidalCategory C] (S : JFCurTsRQInputOf C),\n  ((CategoryTheory.MonoidalCategory.Functor.curriedTensorPreIsoPost S.F).hom.app S.X).app S.Y =\n    (CategoryTheory.Functor.Monoidal.μNatIso S.F).hom.app (S.X, S.Y)",

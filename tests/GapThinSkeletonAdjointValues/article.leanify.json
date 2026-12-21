@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapThinSkeletonAdjointValues.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFThSkAdVlQInputOf C),\n  have i := (CategoryTheory.ThinSkeleton.lowerAdjunction S.R S.L S.q).homEquiv S.X S.Y;\n  ∀ (x : (CategoryTheory.ThinSkeleton.map S.L).obj S.X ⟶ S.Y), i.symm (i x) = x",

@@ -97,7 +97,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapDerivedPlusStalks.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] [inst_1 : CategoryTheory.Abelian C] (x : DerivedStalkDatum C),\n  CategoryTheory.Arrow.mk ((DerivedCategory.Plus.singleFunctorιIso C x.2).hom.app x.1) =\n    CategoryTheory.Arrow.mk\n      (CategoryTheory.CategoryStruct.id (((DerivedCategory.singleFunctors C).functor x.2).obj x.1))",
@@ -119,7 +119,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapDerivedPlusStalks.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] [inst_1 : CategoryTheory.Abelian C] (x : BoundedBelowHomotopyObject C),\n  CategoryTheory.Arrow.mk ((DerivedCategory.Plus.QhCompιIsoιCompQh C).hom.app x) =\n    CategoryTheory.Arrow.mk\n      (CategoryTheory.CategoryStruct.id (DerivedCategory.Qh.obj ((HomotopyCategory.Plus.ι C).obj x)))",

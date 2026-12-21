@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapSubpresheafGeneratorImages.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFSbGnImQInputOf C),\n  S.P.IsGeneratedBy S.x →\n    (S.P.image S.f).IsGeneratedBy fun i => (CategoryTheory.ConcreteCategory.hom (S.f.app (S.X i))) (S.x i)",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapSubpresheafGeneratorImages.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFSbGnImQInputOf C), S.P.IsGeneratedBy S.x → S.x S.i ∈ S.P.obj (S.X S.i)",

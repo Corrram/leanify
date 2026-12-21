@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapPrecoveragePullbackFamilyValues.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFPrCvPulFaVQInputOf C),\n  (S.E.pullbackCoverOfRight S.f S.g).toPreZeroHypercover = S.E.pullbackCoverOfRight S.f S.g",

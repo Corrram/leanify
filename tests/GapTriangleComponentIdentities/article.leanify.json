@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapTriangleComponentIdentities.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFTrCoIdQInputOf C),\n  have i := CategoryTheory.Pretriangulated.triangleMorphismId S.T;\n  i.hom₁ = CategoryTheory.CategoryStruct.id S.T.obj₁ ∧\n    i.hom₂ = CategoryTheory.CategoryStruct.id S.T.obj₂ ∧ i.hom₃ = CategoryTheory.CategoryStruct.id S.T.obj₃",

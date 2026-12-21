@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapForestComponentColours.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBGraphForestColour),\n  Sigma.casesOn x fun V snd =>\n    Sigma.casesOn snd fun G snd =>\n      Prod.casesOn snd fun h snd =>\n        Sigma.casesOn snd fun f snd =>\n          Prod.casesOn snd fun k v => ↑((⋯.coloringTwoOfVerts f ⋯) v) = G.dist (f (G.connectedComponentMk v)) v % 2",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapForestComponentColours.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBGraphInducedTriple),\n  Sigma.casesOn x fun V snd =>\n    Sigma.casesOn snd fun G snd =>\n      Sigma.casesOn snd fun i snd =>\n        Sigma.casesOn snd fun j snd => Sigma.casesOn snd fun k h => Function.Injective ⇑⋯.pathGraph3ComplEmbedding",

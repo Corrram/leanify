@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapLiftedSieveComparisonValues.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFLiSiCpVaQInputOf C),\n  CategoryTheory.CategoryStruct.comp S.V.shrinkFunctorUliftFunctorIso.inv\n      (CategoryTheory.Functor.whiskerRight (CategoryTheory.Sieve.shrinkFunctor.{0, 0, 0} S.V).ι\n        CategoryTheory.uliftFunctor.{0, 0}) =\n    CategoryTheory.CategoryStruct.comp (CategoryTheory.Sieve.shrinkFunctor.{0, 0, 0} S.V).ι\n      (CategoryTheory.shrinkYonedaUliftFunctorIso.inv.app S.X)",

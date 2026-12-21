@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapMayerVietorisBiproducts.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFMaViBpQInputOf C),\n  CategoryTheory.CategoryStruct.comp (S.T.toBiprod S.F S.n) (S.T.fromBiprod S.F S.n) = 0",

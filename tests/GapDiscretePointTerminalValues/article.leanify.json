@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapDiscretePointTerminalValues.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFDiPoTeVaQInputOf C),\n  S.F.toCatHom = CategoryTheory.Cat.isTerminalDiscretePUnit.from ↧C",

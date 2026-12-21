@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1216.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (E : Type) [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E] (z : JBConformalAtlasOf E),\n  (have x := z.m;\n    have x := z.a;\n    z.w ((z.f.trans z.g).toHomeomorph z.x)) =\n    have x := z.m;\n    have x := z.a;\n    z.w (z.g.toHomeomorph (z.f.toHomeomorph z.x))",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1216.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (E : Type) [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E] (z : JBConformalAtlasOf E),\n  let x := z.m;\n  let x_1 := z.a;\n  have x_2 := ⋯;\n  (Structomorph.refl z.M).toHomeomorph z.x = z.x",

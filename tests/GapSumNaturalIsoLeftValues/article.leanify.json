@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapSumNaturalIsoLeftValues.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFSuNaIsLQInputOf C),\n  (CategoryTheory.Sum.natIsoOfWhiskerLeftInlInr S.a S.b).hom.app (Sum.inl S.X) = S.a.hom.app S.X",

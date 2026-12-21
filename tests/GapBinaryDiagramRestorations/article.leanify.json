@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapBinaryDiagramRestorations.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBBinaryDiagramProduct),\n  Sigma.casesOn x fun C snd =>\n    Sigma.casesOn snd fun c snd =>\n      Sigma.casesOn snd fun W snd =>\n        Sigma.casesOn snd fun X snd =>\n          Sigma.casesOn snd fun Y snd =>\n            Sigma.casesOn snd fun Z snd =>\n              Sigma.casesOn snd fun f snd =>\n                Sigma.casesOn snd fun g snd =>\n                  Sigma.casesOn snd fun h snd =>\n                    Sigma.casesOn snd fun k snd =>\n                      Prod.casesOn snd fun t x =>\n                        isBinaryProductOfIsTerminalIsPullback (CategoryTheory.Limits.pair X Y)\n                            (CategoryTheory.Limits.BinaryFan.mk h k) t f g\n                            (isPullbackOfIsTerminalIsProduct f g h k t x) =\n                          x",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapBinaryDiagramRestorations.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBBinaryDiagramSum),\n  Sigma.casesOn x fun C snd =>\n    Sigma.casesOn snd fun c snd =>\n      Sigma.casesOn snd fun W snd =>\n        Sigma.casesOn snd fun X snd =>\n          Sigma.casesOn snd fun Y snd =>\n            Sigma.casesOn snd fun Z snd =>\n              Sigma.casesOn snd fun f snd =>\n                Sigma.casesOn snd fun g snd =>\n                  Sigma.casesOn snd fun h snd =>\n                    Sigma.casesOn snd fun k snd =>\n                      Prod.casesOn snd fun t x =>\n                        isBinaryCoproductOfIsInitialIsPushout (CategoryTheory.Limits.pair X Y)\n                            (CategoryTheory.Limits.BinaryCofan.mk f g) t h k\n                            (isPushoutOfIsInitialIsCoproduct f g h k t x) =\n                          x",

@@ -122,7 +122,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB954.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (z : JBHomotopySquareOf), z.w (z.H.uliftMap ({ down := z.t }, z.x)) = z.w (z.H (z.t, z.x))",
@@ -144,7 +144,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB954.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (z : JBHomotopySquareOf),\n  (FundamentalGroupoidFunctor.homotopicMapsNatIso z.H).app (FundamentalGroupoid.fromTop z.x) = ⟦z.H.evalAt z.x⟧",
@@ -166,7 +166,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB954.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (z : JBHomotopySquareOf),\n  (FundamentalGroupoidFunctor.equivOfHomotopyEquiv z.e).functor.obj (FundamentalGroupoid.fromTop z.x) =\n    FundamentalGroupoid.fromTop (z.e.toFun z.x)",
@@ -188,7 +188,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB954.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (z : JBHomotopySquareOf),\n  (FundamentalGroupoidFunctor.equivOfHomotopyEquiv z.e).inverse.obj (FundamentalGroupoid.fromTop (z.g z.y)) =\n    FundamentalGroupoid.fromTop (z.e.invFun (z.g z.y))",

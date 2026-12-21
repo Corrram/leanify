@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapCostructuredProjectionLegValues.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFCsPrLgVaQInputOf C),\n  ((CategoryTheory.CostructuredArrow.ofCostructuredArrowProjEquivalence S.F S.Y S.X).functor.obj S.Z).hom = S.Z.left.hom",

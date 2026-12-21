@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapOverCoalgebraReconstruction.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFOverRcQInputOf C),\n  ((CategoryTheory.coalgebraToOver S.X).obj ((CategoryTheory.overToCoalgebra S.X).obj S.A)).hom = S.A.hom",

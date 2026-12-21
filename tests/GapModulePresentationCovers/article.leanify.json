@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapModulePresentationCovers.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBGlobalModulePresentation),\n  Sigma.casesOn x fun C snd =>\n    Sigma.casesOn snd fun c snd =>\n      Sigma.casesOn snd fun J snd =>\n        Sigma.casesOn snd fun R snd =>\n          Sigma.casesOn snd fun M snd =>\n            Prod.casesOn snd fun fst P => PLift.casesOn fst fun b => J.CoversTop P.quasicoherentData.X",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapModulePresentationCovers.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBLocalModulePresentation),\n  Sigma.casesOn x fun C snd =>\n    Sigma.casesOn snd fun c snd =>\n      Sigma.casesOn snd fun J snd =>\n        Sigma.casesOn snd fun R snd =>\n          Sigma.casesOn snd fun M snd =>\n            Sigma.casesOn snd fun I snd =>\n              Sigma.casesOn snd fun X snd =>\n                Prod.casesOn snd fun fst q =>\n                  PLift.casesOn fst fun h => J.CoversTop (SheafOfModules.QuasicoherentData.bind M X h q).X",

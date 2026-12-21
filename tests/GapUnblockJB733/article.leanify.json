@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB733.Proofs",
    "meaningful": "True",
    "lean": "∀ (z : JBClosedApproximationOf), (⋯.apprSeq z.n) z.x = 1",
    "justification": "GapUnblockJB733.Proofs.proof0",
@@ -92,7 +92,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB733.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (z : JBLocalDoublingOf),\n  ∀ᶠ (ε : ℝ) in nhdsWithin 0 (Set.Ioi 0),\n    ∀ (x : ℝ),\n      z.μ (Metric.closedBall x (2 * ε)) ≤ ↑(IsUnifLocDoublingMeasure.doublingConstant z.μ) * z.μ (Metric.closedBall x ε)",

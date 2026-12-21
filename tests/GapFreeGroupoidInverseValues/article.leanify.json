@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapFreeGroupoidInverseValues.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (S : JFFrGrInVlQInputOf),\n  CategoryTheory.CategoryStruct.comp S.f (Quiver.FreeGroupoid.quotInv S.f) = CategoryTheory.CategoryStruct.id S.X",

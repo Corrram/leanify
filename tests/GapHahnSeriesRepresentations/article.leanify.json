@@ -97,7 +97,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapHahnSeriesRepresentations.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBHahnIterator),\n  have f := x;\n  (HahnSeries.ofIterate f).toIterate = f ∧ HahnSeries.iterateEquiv f = HahnSeries.ofIterate f",
@@ -119,7 +119,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapHahnSeriesRepresentations.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBHahnOpposite),\n  have f := x;\n  HahnSeries.addOppositeEquiv.symm (HahnSeries.addOppositeEquiv f) = f",
@@ -141,7 +141,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapHahnSeriesRepresentations.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBHahnBoundedSupport), Sigma.casesOn x fun f h => (HahnSeries.ofSuppBddBelow f ⋯).coeff = f",

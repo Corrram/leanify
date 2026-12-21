@@ -97,7 +97,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapSingleCoordinateActions.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBSingleActionPoint),\n  Prod.casesOn x fun i snd =>\n    Prod.casesOn snd fun r x =>\n      (Finsupp.DistribMulActionHom.single i) (r • x) = r • (Finsupp.DistribMulActionHom.single i) x",
@@ -119,7 +119,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapSingleCoordinateActions.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBSearchSuccessor), Sigma.casesOn x fun p snd => Subtype.casesOn snd fun i h => Nat.Upto.GT p (i.succ h) i",
@@ -141,7 +141,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapSingleCoordinateActions.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBQuotFactor),\n  Sigma.casesOn x fun r snd =>\n    Sigma.casesOn snd fun s snd => Subtype.casesOn snd fun a h => Quot.factor r s h (Quot.mk r a) = Quot.mk s a",

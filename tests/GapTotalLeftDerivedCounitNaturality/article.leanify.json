@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapTotalLeftDerivedCounitNaturality.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFToLeDeCoNaQInputOf C),\n  have a := S.F.totalLeftDerivedCounit S.L S.W;\n  CategoryTheory.CategoryStruct.comp ((S.F.totalLeftDerived S.L S.W).map (S.L.map S.g)) (a.app S.Y) =\n    CategoryTheory.CategoryStruct.comp (a.app S.X) (S.F.map S.g)",

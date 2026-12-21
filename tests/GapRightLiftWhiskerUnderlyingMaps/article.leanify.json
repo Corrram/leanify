@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapRightLiftWhiskerUnderlyingMaps.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallBicategory C] (S : JFRiLiWhUnMaQInputOf C),\n  (CategoryTheory.Bicategory.RightLift.whiskerHom S.u S.h).left = CategoryTheory.Bicategory.whiskerLeft S.h S.u.left",

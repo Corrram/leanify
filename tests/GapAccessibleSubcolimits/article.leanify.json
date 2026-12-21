@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapAccessibleSubcolimits.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFAcSbClQInputOf C),\n  Cardinal.SharplyLT.IsCardinalFilteredAndHasCardinalLT.colimit S.k S.l S.p S.A =\n    (Cardinal.SharplyLT.IsCardinalFilteredAndHasCardinalLT.functor S.k S.l S.p).obj S.A",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapAccessibleSubcolimits.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFAcSbClQInputOf C),\n  CategoryTheory.CategoryStruct.comp\n      (Cardinal.SharplyLT.IsCardinalFilteredAndHasCardinalLT.colimit.ι S.k S.l S.p S.A S.i ⋯)\n      (Cardinal.SharplyLT.IsCardinalFilteredAndHasCardinalLT.colimit.π S.k S.l S.p S.A) =\n    S.p.ι.app S.i",

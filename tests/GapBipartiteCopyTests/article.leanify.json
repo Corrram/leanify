@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapBipartiteCopyTests.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBBipartiteCopy),\n  Sigma.casesOn x fun V snd =>\n    Sigma.casesOn snd fun G snd =>\n      Sigma.casesOn snd fun s snd =>\n        Sigma.casesOn snd fun t h => Function.Injective ⇑(SimpleGraph.Copy.completeBipartiteGraph s t ⋯ ⋯ ⋯)",

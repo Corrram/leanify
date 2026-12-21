@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnopUnopShiftComponents.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFUnUnShCpQInputOf C),\n  (CategoryTheory.Pretriangulated.Opposite.UnopUnopCommShift.iso C S.n).hom.app S.X =\n    CategoryTheory.CategoryStruct.comp\n      ((CategoryTheory.Pretriangulated.shiftFunctorOpIso Cᵒᵖ S.n (-S.n) ⋯).hom.app S.X).unop.unop\n      ((CategoryTheory.Pretriangulated.shiftFunctorOpIso C (-S.n) S.n ⋯).inv.app (Opposite.unop S.X)).unop",

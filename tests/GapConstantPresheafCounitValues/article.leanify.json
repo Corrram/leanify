@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapConstantPresheafCounitValues.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFCoPrCtVQInputOf C),\n  ((CategoryTheory.constantPresheafAdj S.D S.t).counit.app S.F).app (Opposite.op S.X) = S.F.map (S.t.from S.X).op",

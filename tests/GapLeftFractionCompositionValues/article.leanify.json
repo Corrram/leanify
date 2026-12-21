@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapLeftFractionCompositionValues.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFLeFrCoVaVQInputOf C),\n  S.f.comp S.g = CategoryTheory.MorphismProperty.LeftFraction.Localization.Hom.mk (S.f.comp₀ S.g S.t)",

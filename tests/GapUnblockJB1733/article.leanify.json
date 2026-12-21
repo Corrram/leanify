@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1733.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (z : JBCoskeletalTerminalOf),\n  CategoryTheory.CostructuredArrow.left (CategoryTheory.SimplicialObject.Truncated.rightExtensionInclusion z.X z.n) =\n    z.X",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1733.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (z : JBCoskeletalTerminalOf),\n  CategoryTheory.CostructuredArrow.hom (CategoryTheory.SimplicialObject.Truncated.rightExtensionInclusion z.X z.n) =\n    CategoryTheory.CategoryStruct.id\n      (((CategoryTheory.Functor.whiskeringLeft (SimplexCategory.Truncated z.n)ᵒᵖ SimplexCategoryᵒᵖ Type).obj\n            (SimplexCategory.Truncated.inclusion z.n).op).obj\n        (CategoryTheory.CostructuredArrow.left\n          (CategoryTheory.SimplicialObject.Truncated.rightExtensionInclusion z.X z.n)))",

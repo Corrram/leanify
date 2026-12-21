@@ -97,7 +97,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapInternalAlgebraIsoLifts.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBMonLiftForgetComparison),\n  Sigma.casesOn x fun C snd =>\n    Sigma.casesOn snd fun c snd =>\n      Sigma.casesOn snd fun m snd =>\n        Sigma.casesOn snd fun X snd =>\n          Sigma.casesOn snd fun Y f =>\n            have e := CategoryTheory.Mon.mkIso ((CategoryTheory.Mon.forget C).mapIso f) ⋯ ⋯;\n            CategoryTheory.CategoryStruct.comp e.hom e.inv = CategoryTheory.CategoryStruct.id X",
@@ -119,7 +119,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapInternalAlgebraIsoLifts.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBAddMonLiftForgetComparison),\n  Sigma.casesOn x fun C snd =>\n    Sigma.casesOn snd fun c snd =>\n      Sigma.casesOn snd fun m snd =>\n        Sigma.casesOn snd fun X snd =>\n          Sigma.casesOn snd fun Y f =>\n            have e := CategoryTheory.AddMon.mkIso ((CategoryTheory.AddMon.forget C).mapIso f) ⋯ ⋯;\n            CategoryTheory.CategoryStruct.comp e.hom e.inv = CategoryTheory.CategoryStruct.id X",
@@ -141,7 +141,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapInternalAlgebraIsoLifts.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBCommMonLiftForgetComparison),\n  Sigma.casesOn x fun C snd =>\n    Sigma.casesOn snd fun c snd =>\n      Sigma.casesOn snd fun m snd =>\n        Sigma.casesOn snd fun h snd =>\n          Sigma.casesOn snd fun X snd =>\n            Sigma.casesOn snd fun Y f =>\n              have e :=\n                CategoryTheory.CommMon.mkIso\n                  (((CategoryTheory.CommMon.forget₂Mon C).comp (CategoryTheory.Mon.forget C)).mapIso f) ⋯ ⋯;\n              CategoryTheory.CategoryStruct.comp e.hom e.inv = CategoryTheory.CategoryStruct.id X",

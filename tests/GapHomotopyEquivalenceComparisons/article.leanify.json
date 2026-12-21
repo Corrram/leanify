@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapHomotopyEquivalenceComparisons.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBHomotopyEquivIso),\n  Sigma.casesOn x fun C snd =>\n    Sigma.casesOn snd fun c snd =>\n      Sigma.casesOn snd fun a snd =>\n        Sigma.casesOn snd fun K snd =>\n          Sigma.casesOn snd fun L h =>\n            have e := HomotopyCategory.isoOfHomotopyEquiv h;\n            CategoryTheory.CategoryStruct.comp e.hom e.inv =\n              CategoryTheory.CategoryStruct.id ((HomotopyCategory.quotient C (ComplexShape.up ℤ)).obj K)",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapHomotopyEquivalenceComparisons.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBHomotopyIsoEquiv),\n  Sigma.casesOn x fun C snd =>\n    Sigma.casesOn snd fun c snd =>\n      Sigma.casesOn snd fun a snd =>\n        Sigma.casesOn snd fun K snd =>\n          Sigma.casesOn snd fun L h =>\n            have e := HomotopyCategory.isoOfHomotopyEquiv (HomotopyCategory.homotopyEquivOfIso h);\n            CategoryTheory.CategoryStruct.comp e.inv e.hom =\n              CategoryTheory.CategoryStruct.id ((HomotopyCategory.quotient C (ComplexShape.up ℤ)).obj L)",

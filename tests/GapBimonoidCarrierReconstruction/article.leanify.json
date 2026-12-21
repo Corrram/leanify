@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapBimonoidCarrierReconstruction.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFBiMoCrRcQInputOf C),\n  (CategoryTheory.Bimon.ofMonComonObj S.M.toMonComonObj).X.X = S.M.X.X",

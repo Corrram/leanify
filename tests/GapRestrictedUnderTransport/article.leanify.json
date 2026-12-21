@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapRestrictedUnderTransport.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFCsRsOfQInputOf C),\n  ((CategoryTheory.MorphismProperty.Under.forget S.P S.Q S.X).obj\n        ((CategoryTheory.MorphismProperty.Under.map S.Q ⋯).obj S.Z)).hom =\n    CategoryTheory.CategoryStruct.comp S.f S.Z.hom",

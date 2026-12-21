@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapSpectrumStructureSections.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBPushStalkHom),\n  Sigma.casesOn x fun R snd =>\n    Sigma.casesOn snd fun S snd =>\n      Prod.casesOn snd fun h p =>\n        (AlgebraicGeometry.StructureSheaf.toPushforwardStalkAlgHom R S p).toRingHom =\n          CommRingCat.Hom.hom\n            (AlgebraicGeometry.StructureSheaf.toPushforwardStalk (CommRingCat.ofHom (algebraMap ↑R ↑S)) p)",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapSpectrumStructureSections.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBSpectrumCounitMap),\n  let R := x;\n  AlgebraicGeometry.LocallyRingedSpace.SpecΓIdentity.inv.app R = AlgebraicGeometry.toSpecΓ R",

@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapRepresentableCoconeFamilyValues.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFReCoFaVaVQInputOf C),\n  S.R.yonedaFamilyOfElements_fromCocone S.s S.f ⋯ = S.s.ι.app (S.R.categoryMk S.f ⋯)",

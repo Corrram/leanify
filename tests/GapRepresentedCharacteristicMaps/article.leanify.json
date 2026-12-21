@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapRepresentedCharacteristicMaps.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFRpChMpQInputOf C),\n  S.h.homEquiv (S.h.χ S.m) = CategoryTheory.Subobject.mk S.m",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapRepresentedCharacteristicMaps.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFRpChMpQInputOf C),\n  (CategoryTheory.Subobject.pullback (S.h.χ S.m)).obj S.h.Ω₀ = CategoryTheory.Subobject.mk S.m",

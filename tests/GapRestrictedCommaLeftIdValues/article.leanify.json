@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapRestrictedCommaLeftIdValues.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFRsCmLeftIdQInputOf C),\n  ((CategoryTheory.MorphismProperty.Comma.mapLeftId S.L S.R).hom.app S.X).left =\n    CategoryTheory.CategoryStruct.id S.X.left",

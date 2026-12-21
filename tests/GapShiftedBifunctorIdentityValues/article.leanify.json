@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapShiftedBifunctorIdentityValues.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFShBiIdQInputOf C),\n  CategoryTheory.NatTrans.CommShift₂ (CategoryTheory.CategoryStruct.id S.F) S.H",

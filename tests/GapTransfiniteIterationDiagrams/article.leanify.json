@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapTransfiniteIterationDiagrams.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFTfItDiVlQInputOf C),\n  (CategoryTheory.SmallObject.transfiniteCompositionOfShapeSuccStructPropιIteration S.I S.κ).F =\n    CategoryTheory.SmallObject.iterationFunctor S.I S.κ",

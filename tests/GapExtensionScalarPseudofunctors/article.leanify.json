@@ -44,7 +44,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapExtensionScalarPseudofunctors.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (D : ExtensionScalarSource),\n  ⟨D, (CommRingCat.moduleCatExtendScalarsPseudofunctor.map D.snd.snd.1.toLoc).toFunctor.obj D.snd.snd.2⟩ =\n    ⟨D, (ModuleCat.extendScalars (CommRingCat.Hom.hom D.snd.snd.1)).obj D.snd.snd.2⟩",

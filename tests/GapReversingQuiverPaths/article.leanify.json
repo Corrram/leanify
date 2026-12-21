@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapReversingQuiverPaths.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBQuiverReversedStar),\n  Sigma.casesOn x fun V snd =>\n    Sigma.casesOn snd fun a snd =>\n      Sigma.casesOn snd fun h snd =>\n        Sigma.casesOn snd fun i x =>\n          have E := Quiver.starEquivCostar i;\n          E.symm (E x) = x",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapReversingQuiverPaths.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBQuiverReversedPath),\n  Sigma.casesOn x fun V snd =>\n    Sigma.casesOn snd fun a snd =>\n      Sigma.casesOn snd fun h snd => Sigma.casesOn snd fun i snd => Sigma.casesOn snd fun j e => e.reverse.reverse = e",

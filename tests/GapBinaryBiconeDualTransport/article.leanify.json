@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapBinaryBiconeDualTransport.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFBiBcDtQInputOf C),\n  let t := (S.D.ofIso S.e S.f).op;\n  t.fst = CategoryTheory.CategoryStruct.comp S.D.inl.op S.e.inv.op ∧\n    t.snd = CategoryTheory.CategoryStruct.comp S.D.inr.op S.f.inv.op",

@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapPreservedCounitForkValues.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFPrCoFoVlQInputOf C),\n  have t := CategoryTheory.Comonad.ComonadicityInternal.counitLimitOfPreservesEqualizer S.X;\n  t.lift (CategoryTheory.Comonad.ComonadicityInternal.counitFork S.X) =\n    CategoryTheory.CategoryStruct.id (CategoryTheory.Comonad.ComonadicityInternal.counitFork S.X).pt",

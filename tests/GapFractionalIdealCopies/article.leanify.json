@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapFractionalIdealCopies.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBIdealCarrierReplacement),\n  Sigma.casesOn x fun R snd =>\n    Sigma.casesOn snd fun r snd =>\n      Sigma.casesOn snd fun fst snd =>\n        PLift.casesOn fst fun h => Sigma.casesOn snd fun I snd => Subtype.casesOn snd fun s hs => I.copy s hs = I",

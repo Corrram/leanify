@@ -97,7 +97,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapPerfectionRingMaps.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBPerfectionRingLift),\n  Sigma.casesOn x fun R snd =>\n    Sigma.casesOn snd fun r snd =>\n      Sigma.casesOn snd fun S snd =>\n        Sigma.casesOn snd fun s snd =>\n          Sigma.casesOn snd fun p snd =>\n            Sigma.casesOn snd fun fst snd =>\n              PLift.casesOn fst fun h =>\n                Sigma.casesOn snd fun fst snd =>\n                  PLift.casesOn fst fun i =>\n                    Sigma.casesOn snd fun fst snd =>\n                      PLift.casesOn fst fun j =>\n                        Prod.casesOn snd fun fst x =>\n                          PLift.casesOn fst fun d =>\n                            have e := Perfection.lift p R S;\n                            e.symm (e x) = x",
@@ -119,7 +119,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapPerfectionRingMaps.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBPerfectionRingMap),\n  Sigma.casesOn x fun R snd =>\n    Sigma.casesOn snd fun r snd =>\n      Sigma.casesOn snd fun S snd =>\n        Sigma.casesOn snd fun s snd =>\n          Sigma.casesOn snd fun p snd =>\n            Sigma.casesOn snd fun fst snd =>\n              PLift.casesOn fst fun h =>\n                Sigma.casesOn snd fun fst snd =>\n                  PLift.casesOn fst fun i =>\n                    Sigma.casesOn snd fun fst snd =>\n                      PLift.casesOn fst fun j =>\n                        Prod.casesOn snd fun f snd =>\n                          Prod.casesOn snd fun x n =>\n                            (Perfection.coeff S p n) ((Perfection.map p f) x) = f ((Perfection.coeff R p n) x)",
@@ -141,7 +141,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapPerfectionRingMaps.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBPerfectionRingModel),\n  Sigma.casesOn x fun R snd =>\n    Sigma.casesOn snd fun r snd =>\n      Sigma.casesOn snd fun S snd =>\n        Sigma.casesOn snd fun s snd =>\n          Sigma.casesOn snd fun p snd =>\n            Sigma.casesOn snd fun fst snd =>\n              PLift.casesOn (motive := fun x =>\n                (i : PLift (CharP R p)) ×\n                    (j : PLift (CharP S p)) ×\n                      (d : PLift (PerfectRing R p)) × (f : R →+* S) × PLift (PerfectionMap p f) × R →\n                  Prop)\n                fst\n                (fun h snd =>\n                  Sigma.casesOn snd fun fst snd =>\n                    PLift.casesOn (motive := fun x =>\n                      (j : PLift (CharP S p)) ×\n                          (d : PLift (PerfectRing R p)) × (f : R →+* S) × PLift (PerfectionMap p f) × R →\n                        Prop)\n                      fst\n                      (fun i snd =>\n                        Sigma.casesOn snd fun fst snd =>\n                          PLift.casesOn (motive := fun x =>\n                            (d : PLift (PerfectRing R p)) × (f : R →+* S) × PLift (PerfectionMap p f) × R → Prop) fst\n                            (fun j snd =>\n                              Sigma.casesOn snd fun fst snd =>\n                                PLift.casesOn (motive := fun x => (f : R →+* S) × PLift (PerfectionMap p f) × R → Prop)\n                                  fst\n                                  (fun d snd =>\n                                    Sigma.casesOn snd fun f snd =>\n                                      Prod.casesOn snd fun fst x =>\n                                        PLift.casesOn fst fun m =>\n                                          have e := m.equiv;\n                                          e.symm (e x) = x)\n                                  snd)\n                            snd)\n                      snd)\n                snd",

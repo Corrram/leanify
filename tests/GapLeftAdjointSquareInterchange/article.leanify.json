@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapLeftAdjointSquareInterchange.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallBicategory C] (S : JFLeftAdjSqIntQInputOf C),\n  CategoryTheory.Bicategory.leftAdjointSquare.comp S.a S.b S.c S.d =\n    CategoryTheory.Bicategory.leftAdjointSquare.hcomp (CategoryTheory.Bicategory.leftAdjointSquare.vcomp S.a S.c)\n      (CategoryTheory.Bicategory.leftAdjointSquare.vcomp S.b S.d)",

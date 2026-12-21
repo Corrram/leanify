@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapVerticalArrowPastingValues.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFVerticalArPaVlQInputOf C),\n  have i := S.w.structuredArrowDownwardsComp S.v S.X;\n  CategoryTheory.CategoryStruct.comp i.hom i.inv =\n    CategoryTheory.CategoryStruct.id\n      ((S.w.structuredArrowDownwards S.X).comp (S.v.structuredArrowDownwards (S.U.obj S.X)))",

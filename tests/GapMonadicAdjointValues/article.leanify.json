@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapMonadicAdjointValues.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFMAdjTQMonadicInputOf C),\n  (CategoryTheory.MonadicRightAdjoint.L S.snd.fst).obj S.snd.snd.2 =\n    (CategoryTheory.monadicLeftAdjoint S.snd.fst).obj S.snd.snd.2",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapMonadicAdjointValues.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFMAdjTQComonadicInputOf C),\n  (CategoryTheory.ComonadicLeftAdjoint.R S.snd.fst).obj S.snd.snd.2 =\n    (CategoryTheory.comonadicRightAdjoint S.snd.fst).obj S.snd.snd.2",

@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapNestedFamilyProducts.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFNestFPQProductInputOf C),\n  CategoryTheory.IsIso (CategoryTheory.Limits.piPiIso S.I S.X).hom",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapNestedFamilyProducts.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFNestFPQCoproductInputOf C),\n  CategoryTheory.IsIso (CategoryTheory.Limits.sigmaSigmaIso S.I S.X).hom",

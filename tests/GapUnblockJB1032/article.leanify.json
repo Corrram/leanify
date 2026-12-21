@@ -122,7 +122,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1032.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (z : JBAlgebraGaugeOf),\n  (let x := z.hK;\n    let x_1 := z.hL;\n    have x_2 := z.a;\n    (AlgebraNorm.restriction z.A z.g) z.x) =\n    have x := z.hK;\n    have x := z.hL;\n    have x := z.a;\n    z.g ↑z.x",
@@ -144,7 +144,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1032.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (z : JBAlgebraGaugeOf),\n  let x := z.hK;\n  let x_1 := z.hL;\n  let x_2 := z.a;\n  (AlgebraNorm.isScalarTower_restriction ⋯ z.g) z.r = z.g ((algebraMap z.K z.L) z.r)",
@@ -166,7 +166,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1032.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (z : JBAlgebraGaugeOf),\n  have x := z.hK;\n  let x := z.hL;\n  have x_1 := z.a;\n  z.g.toRingSeminorm' ↑z.x = z.g ↑z.x",
@@ -188,7 +188,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1032.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (z : JBAlgebraGaugeOf),\n  have x := z.hK;\n  have x := z.hL;\n  have x := z.a;\n  z.g.toSeminorm ↑z.x = z.g ↑z.x",

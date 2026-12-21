@@ -97,7 +97,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapClosedGaloisCorrespondence.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (F : Type) [inst : Field F] (E : Type) [inst_1 : Field E] [inst_2 : Algebra F E] [inst_3 : IsGalois F E]\n  (x : ClosedGaloisSubgroup F E),\n  InfiniteGalois.IntermediateFieldEquivClosedSubgroup.symm (OrderDual.toDual x) =\n    InfiniteGalois.GaloisCoinsertionIntermediateFieldSubgroup.choice (OrderDual.toDual ↑x) ⋯",
@@ -119,7 +119,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapClosedGaloisCorrespondence.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (F : Type) [inst : Field F] (E : Type) [inst_1 : Field E] [inst_2 : Algebra F E] [inst_3 : IsGalois F E]\n  (x : ChoiceOfIntermediateField F E),\n  OrderDual.ofDual (InfiniteGalois.IntermediateFieldEquivClosedSubgroup x) =\n    OrderDual.ofDual (InfiniteGalois.GaloisInsertionIntermediateFieldClosedSubgroup.choice x ⋯)",

@@ -97,7 +97,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapFreeRelationAtoms.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBFormulaRelationMany),\n  Sigma.casesOn x fun L snd =>\n    Sigma.casesOn snd fun k snd =>\n      Prod.casesOn snd fun s snd =>\n        Prod.casesOn snd fun r snd =>\n          Prod.casesOn snd fun t v =>\n            (r.formula t).Realize v ↔\n              FirstOrder.Language.Structure.RelMap r fun j => FirstOrder.Language.Term.realize v (t j)",
@@ -119,7 +119,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapFreeRelationAtoms.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBFormulaRelationOne),\n  Sigma.casesOn x fun L snd =>\n    Prod.casesOn snd fun s snd =>\n      Prod.casesOn snd fun r snd =>\n        Prod.casesOn snd fun t v =>\n          (r.formula₁ t).Realize v ↔ FirstOrder.Language.Structure.RelMap r ![FirstOrder.Language.Term.realize v t]",
@@ -141,7 +141,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapFreeRelationAtoms.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBFormulaRelationTwo),\n  Sigma.casesOn x fun L snd =>\n    Prod.casesOn snd fun s snd =>\n      Prod.casesOn snd fun r snd =>\n        Prod.casesOn snd fun t snd =>\n          Prod.casesOn snd fun u v =>\n            (r.formula₂ t u).Realize v ↔\n              FirstOrder.Language.Structure.RelMap r\n                ![FirstOrder.Language.Term.realize v t, FirstOrder.Language.Term.realize v u]",

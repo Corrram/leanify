@@ -123,7 +123,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapPadicValuationOperations.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBIntegerPadicValuation),\n  Sigma.casesOn x fun p snd =>\n    Sigma.casesOn snd fun fst snd =>\n      PLift.casesOn fst fun h =>\n        Prod.casesOn snd fun x y => (Int.padicValuation p) (x * y) = (Int.padicValuation p) x * (Int.padicValuation p) y",
@@ -145,7 +145,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapPadicValuationOperations.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBFieldPadicValuation),\n  Sigma.casesOn x fun p snd =>\n    Sigma.casesOn snd fun fst snd =>\n      PLift.casesOn (motive := fun x => ℚ_[p] × ℚ_[p] → Prop) fst\n        (fun h snd =>\n          Prod.casesOn snd fun x y => Padic.mulValuation (x * y) = Padic.mulValuation x * Padic.mulValuation y)\n        snd",
@@ -167,7 +167,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapPadicValuationOperations.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBAdditivePadicValuation),\n  Sigma.casesOn x fun p snd =>\n    Sigma.casesOn snd fun fst x =>\n      PLift.casesOn (motive := fun x => ℚ_[p] → Prop) fst (fun h x => Padic.addValuation x = x.addValuationDef) x",
@@ -189,7 +189,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapPadicValuationOperations.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBAdicRationalNorm),\n  Sigma.casesOn x fun p snd =>\n    Sigma.casesOn snd fun fst x => PLift.casesOn (motive := fun x => ℚ_[p] → Prop) fst (fun h x => ‖x‖ = ↑x.ratNorm) x",

@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapProductCategoryTransportNaturality.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) (S : JFPiCatTrNaQInputOf C),\n  have t := (CategoryTheory.Pi.evalCompEqToEquivalenceFunctor S.D ⋯).hom;\n  CategoryTheory.CategoryStruct.comp ((CategoryTheory.Pi.eqToEquivalence S.D ⋯).functor.map (S.f S.i)) (t.app S.Y) =\n    CategoryTheory.CategoryStruct.comp (t.app S.X) (S.f S.j)",

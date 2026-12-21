@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapFractionalIdealProducts.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBFracIdealProduct0),\n  Sigma.casesOn x fun R snd =>\n    Sigma.casesOn snd fun r snd =>\n      Sigma.casesOn snd fun S snd =>\n        Sigma.casesOn snd fun s snd =>\n          Sigma.casesOn snd fun a snd =>\n            Sigma.casesOn snd fun U snd =>\n              Prod.casesOn snd fun I J =>\n                have f := FractionalIdeal.coeIdealHom U S;\n                f (I * J) = f I * f J",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapFractionalIdealProducts.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBFracIdealProduct1),\n  Sigma.casesOn x fun R snd =>\n    Sigma.casesOn snd fun r snd =>\n      Sigma.casesOn snd fun S snd =>\n        Sigma.casesOn snd fun s snd =>\n          Sigma.casesOn snd fun a snd =>\n            Sigma.casesOn snd fun U snd =>\n              Prod.casesOn snd fun I J =>\n                have f := FractionalIdeal.coeSubmoduleHom U S;\n                f (I * J) = f I * f J",

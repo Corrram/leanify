@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapFiniteCompositionPresentations.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFFiCoPreQInputOf C),\n  (CategoryTheory.MorphismProperty.TransfiniteCompositionOfShape.ofComposableArrows S.W S.F ⋯).F = S.F",

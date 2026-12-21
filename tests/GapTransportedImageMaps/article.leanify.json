@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapTransportedImageMaps.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBImageSquareChosen),\n  Sigma.casesOn x fun C snd =>\n    Sigma.casesOn snd fun c snd =>\n      Sigma.casesOn snd fun fst snd =>\n        PLift.casesOn fst fun t =>\n          Sigma.casesOn snd fun f snd =>\n            Sigma.casesOn snd fun g x =>\n              CategoryTheory.CategoryStruct.comp (CategoryTheory.Limits.HasImageMap.imageMap x).map\n                  (CategoryTheory.Limits.image.ι g.hom) =\n                CategoryTheory.CategoryStruct.comp (CategoryTheory.Limits.image.ι f.hom)\n                  (CategoryTheory.Arrow.Hom.right x)",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapTransportedImageMaps.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBImageSquareTransport),\n  Sigma.casesOn x fun C snd =>\n    Sigma.casesOn snd fun c snd =>\n      Sigma.casesOn snd fun fst snd =>\n        PLift.casesOn fst fun t =>\n          Sigma.casesOn snd fun f snd =>\n            Sigma.casesOn snd fun g snd =>\n              Sigma.casesOn snd fun x snd =>\n                Sigma.casesOn snd fun F snd =>\n                  Sigma.casesOn snd fun H snd =>\n                    Sigma.casesOn snd fun a snd =>\n                      PLift.casesOn snd fun h =>\n                        CategoryTheory.CategoryStruct.comp\n                            (CategoryTheory.Limits.ImageMap.transport x F H.isImage h).map\n                            (CategoryTheory.Limits.image.ι g.hom) =\n                          CategoryTheory.CategoryStruct.comp (CategoryTheory.Limits.image.ι f.hom)\n                            (CategoryTheory.Arrow.Hom.right x)",

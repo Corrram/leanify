@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapChosenDescentIsoComponents.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFChDesIsoCpQInputOf C),\n  have e := CategoryTheory.Pseudofunctor.DescentData'.isoMk S.e ⋯;\n  e.hom.hom S.i = (S.e S.i).hom ∧ e.inv.hom S.i = (S.e S.i).inv",

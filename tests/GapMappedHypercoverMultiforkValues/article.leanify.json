@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapMappedHypercoverMultiforkValues.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFMaHyMuVQInputOf C),\n  have t := S.V.isLimitMapMultiforkEquiv S.F S.P;\n  t.symm (t S.h) = S.h",

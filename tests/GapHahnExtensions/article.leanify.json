@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapHahnExtensions.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (X : Type) [inst : AddCommGroup X] [inst_1 : LinearOrder X] [inst_2 : IsOrderedAddMonoid X]\n  (x : HahnExtensionInput X),\n  (have d := x.fst;\n    let f := x.snd.2.fst;\n    let y := x.snd.2.snd;\n    ↑(↑(f.extend ⋯)).domain) =\n    have d := x.fst;\n    let f := x.snd.2.fst;\n    let y := x.snd.2.snd;\n    ↑(f.extendFun ⋯).domain",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapHahnExtensions.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (X : Type) [inst : AddCommGroup X] [inst_1 : LinearOrder X] [inst_2 : IsOrderedAddMonoid X]\n  (x : HahnExtensionInput X),\n  (let d := x.fst;\n    have f := x.snd.2.fst;\n    have y := x.snd.2.snd;\n    ⟨d, f.eval ↑y⟩) =\n    let d := x.fst;\n    let f := x.snd.2.fst;\n    let y := x.snd.2.snd;\n    ⟨d, toLex { coeff := f.evalCoeff ↑y, isPWO_support' := ⋯ }⟩",

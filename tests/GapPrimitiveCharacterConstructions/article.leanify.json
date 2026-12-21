@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapPrimitiveCharacterConstructions.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBPrimitiveCharacter0),\n  Sigma.casesOn x fun K snd =>\n    Sigma.casesOn snd fun k snd =>\n      Sigma.casesOn snd fun n snd => PLift.casesOn snd fun h => (AddChar.primitiveZModChar n K h).char.IsPrimitive",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapPrimitiveCharacterConstructions.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBPrimitiveCharacter1),\n  Sigma.casesOn x fun K snd =>\n    Sigma.casesOn snd fun k snd =>\n      Sigma.casesOn snd fun F snd =>\n        Sigma.casesOn snd fun f snd =>\n          Sigma.casesOn snd fun t snd =>\n            PLift.casesOn snd fun h => (AddChar.FiniteField.primitiveChar F K h).char.IsPrimitive",

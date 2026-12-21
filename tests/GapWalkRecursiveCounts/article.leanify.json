@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapWalkRecursiveCounts.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBWalkRecursiveconcatRec),\n  Sigma.casesOn x fun V snd =>\n    Sigma.casesOn snd fun G snd =>\n      Sigma.casesOn snd fun i snd =>\n        Sigma.casesOn snd fun j p =>\n          ↑(SimpleGraph.Walk.concatRec (fun {u} => ⟨0, JBCompositionCountSingleAppendProperty._proof_1⟩)\n                (fun {u v w} x x_1 a => ⟨↑a + 1, ⋯⟩) p) =\n            p.length",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapWalkRecursiveCounts.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBWalkRecursiveconcatRecAux),\n  Sigma.casesOn x fun V snd =>\n    Sigma.casesOn snd fun G snd =>\n      Sigma.casesOn snd fun i snd =>\n        Sigma.casesOn snd fun j p =>\n          ↑(SimpleGraph.Walk.concatRecAux (fun {u} => ⟨0, JBCompositionCountSingleAppendProperty._proof_1⟩)\n                (fun {u v w} x x_1 a => ⟨↑a + 1, ⋯⟩) p) =\n            p.reverse.length",

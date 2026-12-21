@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapRegularModuleUnderlyingValues.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFRegMoUnVQInputOf C),\n  (CategoryTheory.Mod.forget S.A).obj (CategoryTheory.Mod.regular S.A) = S.A",

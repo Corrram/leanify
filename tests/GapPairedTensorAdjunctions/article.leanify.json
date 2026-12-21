@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapPairedTensorAdjunctions.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] [inst_1 : CategoryTheory.MonoidalCategory C] (A : JFPrTnsAdQLeftInputOf C),\n  have e := (CategoryTheory.tensorLeftAdjunction A.Y A.Z).homEquiv A.X A.W;\n  e.symm (e A.f) = A.f",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapPairedTensorAdjunctions.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] [inst_1 : CategoryTheory.MonoidalCategory C] (A : JFPrTnsAdQRightInputOf C),\n  have e := (CategoryTheory.tensorRightAdjunction A.Y A.Z).homEquiv A.X A.W;\n  e.symm (e A.f) = A.f",

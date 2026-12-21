@@ -97,7 +97,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapAffineSpaceBaseMaps.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBAffineSpaceTriangle),\n  Prod.casesOn x fun I snd =>\n    Sigma.casesOn snd fun S snd =>\n      Sigma.casesOn snd fun T f =>\n        CategoryTheory.CategoryStruct.comp (AlgebraicGeometry.AffineSpace.map I f)\n            (AlgebraicGeometry.AffineSpace.toSpecMvPoly I T) =\n          AlgebraicGeometry.AffineSpace.toSpecMvPoly I S",
@@ -119,7 +119,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapAffineSpaceBaseMaps.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBAffineSpaceSquare),\n  Prod.casesOn x fun I snd =>\n    Sigma.casesOn snd fun S snd =>\n      Sigma.casesOn snd fun T f =>\n        CategoryTheory.IsPullback ((AlgebraicGeometry.AffineSpace.functor.obj (Opposite.op I)).map f)\n          CategoryTheory.OverClass.hom CategoryTheory.OverClass.hom f",
@@ -141,7 +141,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapAffineSpaceBaseMaps.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBAffineSpaceCoordinateRecovery),\n  Sigma.casesOn x fun I snd =>\n    Sigma.casesOn snd fun S snd =>\n      Sigma.casesOn snd fun X v =>\n        have e := AlgebraicGeometry.AffineSpace.homOverEquiv S;\n        e (e.symm v) = v",

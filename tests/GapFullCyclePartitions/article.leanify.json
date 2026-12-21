@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapFullCyclePartitions.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (D : OrdinalCyclePermutation),\n  Multiset.filter (fun n => 2 ≤ n) ⟨Fintype.card (Fin D.fst), D.snd.partition⟩.snd.parts = D.snd.cycleType",

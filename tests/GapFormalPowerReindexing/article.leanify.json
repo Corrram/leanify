@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapFormalPowerReindexing.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFFoPwRiQInputOf C),\n  CategoryTheory.CategoryStruct.comp (S.U.mapPower S.g) (CategoryTheory.Limits.FormalCoproduct.powerMap S.f S.A) =\n    CategoryTheory.CategoryStruct.comp (CategoryTheory.Limits.FormalCoproduct.powerMap S.f S.B) (S.V.mapPower S.g)",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapFormalPowerReindexing.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFFoPwRiQInputOf C),\n  CategoryTheory.CategoryStruct.comp (S.U.mapPower S.g) (S.U.powerπ S.i) = S.U.powerπ (S.g S.i)",

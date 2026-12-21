@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapDayFunctorCocones.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBDayFunctorTensorCocone),\n  Sigma.casesOn x fun C snd =>\n    Sigma.casesOn snd fun c snd =>\n      Sigma.casesOn snd fun m snd =>\n        Sigma.casesOn snd fun V snd =>\n          Sigma.casesOn snd fun v snd =>\n            Sigma.casesOn snd fun w snd =>\n              Sigma.casesOn snd fun fst snd =>\n                PLift.casesOn fst fun l =>\n                  Sigma.casesOn snd fun fst snd =>\n                    PLift.casesOn fst fun p =>\n                      Sigma.casesOn snd fun fst snd =>\n                        PLift.casesOn fst fun q =>\n                          Prod.casesOn snd fun F snd =>\n                            Prod.casesOn snd fun G X =>\n                              (fun {J} [CategoryTheory.Category.{0, 0} J] {K} {a} l =>\n                                  l.desc a = CategoryTheory.CategoryStruct.id a.pt)\n                                (CategoryTheory.MonoidalCategory.LawfulDayConvolutionMonoidalCategoryStruct.isPointwiseLeftKanExtensionConvolutionExtensionUnit\n                                  F G X)",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapDayFunctorCocones.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBDayFunctorUnitCocone),\n  Sigma.casesOn x fun C snd =>\n    Sigma.casesOn snd fun c snd =>\n      Sigma.casesOn snd fun m snd =>\n        Sigma.casesOn snd fun V snd =>\n          Sigma.casesOn snd fun v snd =>\n            Sigma.casesOn snd fun w snd =>\n              Sigma.casesOn snd fun fst snd =>\n                PLift.casesOn fst fun l =>\n                  Sigma.casesOn snd fun fst snd =>\n                    PLift.casesOn fst fun p =>\n                      Sigma.casesOn snd fun fst X =>\n                        PLift.casesOn fst fun q =>\n                          (fun {J} [CategoryTheory.Category.{0, 0} J] {K} {a} l =>\n                              l.desc a = CategoryTheory.CategoryStruct.id a.pt)\n                            (CategoryTheory.MonoidalCategory.LawfulDayConvolutionMonoidalCategoryStruct.isPointwiseLeftKanExtensionUnitUnit\n                              C V (CategoryTheory.MonoidalCategory.DayFunctor C V) X)",

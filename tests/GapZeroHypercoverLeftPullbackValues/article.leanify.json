@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapZeroHypercoverLeftPullbackValues.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFZeHyLePuVQInputOf C),\n  (S.E.pullbackCoverOfLeft S.f S.g).X S.i =\n    CategoryTheory.Limits.pullback (CategoryTheory.CategoryStruct.comp (S.E.f S.i) S.f) S.g",

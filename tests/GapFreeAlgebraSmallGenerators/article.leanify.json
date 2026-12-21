@@ -123,7 +123,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapFreeAlgebraSmallGenerators.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBFreeSmallRing0),\n  have z := x;\n  have e := freeCommRingPEmptyEquivInt;\n  e.symm (e z) = z",
@@ -145,7 +145,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapFreeAlgebraSmallGenerators.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBFreeSmallRing1),\n  have z := x;\n  have e := freeCommRingPUnitEquivPolynomialInt;\n  e.symm (e z) = z",
@@ -167,7 +167,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapFreeAlgebraSmallGenerators.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBFreeSmallRing2),\n  have z := x;\n  have e := freeRingPEmptyEquivInt;\n  e.symm (e z) = z",
@@ -189,7 +189,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapFreeAlgebraSmallGenerators.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBFreeSmallRing3),\n  have z := x;\n  have e := freeRingPUnitEquivPolynomialInt;\n  e.symm (e z) = z",

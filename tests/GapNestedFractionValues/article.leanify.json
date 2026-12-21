@@ -58,7 +58,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapNestedFractionValues.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (K : Type) [inst : Field K] (D : NestedFractionData K) (a b : K),\n  a = D.fst.h ∧ b = GenContFract.convs'Aux D.fst.s ↑D.snd → D.fst.convs' ↑D.snd = a + b",

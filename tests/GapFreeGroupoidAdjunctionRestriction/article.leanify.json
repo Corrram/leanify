@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapFreeGroupoidAdjunctionRestriction.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFFreeGpAdResQInputOf C),\n  ((CategoryTheory.Grpd.freeForgetAdjunction.homEquiv (↧C) S.D) S.F).toFunctor =\n    (CategoryTheory.FreeGroupoid.of C).comp S.F",

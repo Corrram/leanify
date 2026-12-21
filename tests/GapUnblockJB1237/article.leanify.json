@@ -97,7 +97,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1237.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (E : Type) [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E] (z : JBHolderSeriesOf E),\n  ↑(lp.holder 1 z.B ⋯ z.x z.y) z.i = ((z.B z.i) (↑z.x z.i)) (↑z.y z.i)",
@@ -119,7 +119,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1237.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (E : Type) [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E] (z : JBHolderSeriesOf E),\n  ((lp.holderL 1 z.B ⋯) z.x) z.y = ((lp.holderₗ 1 z.B ⋯) z.x) z.y",
@@ -141,7 +141,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1237.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (E : Type) [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E] (z : JBHolderSeriesOf E),\n  ‖lp.holderL 1 z.B ⋯‖ ≤ ↑z.K",

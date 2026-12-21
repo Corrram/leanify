@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapOplaxFunctorOplaxRightUnitorComponents.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallBicategory C] (S : JFOpxFuOpxRiUnCoVQInputOf C),\n  S.η.rightUnitor.hom.as.app S.X = (CategoryTheory.Bicategory.rightUnitor (S.η.app S.X)).hom",

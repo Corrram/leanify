@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapPairedIsoComponents.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFPaIsoCpQInputOf C),\n  have f := (CategoryTheory.NatIso.prod S.a S.b).hom.app (S.X, S.Y);\n  f.1 = S.a.hom.app S.X ∧ f.2 = S.b.hom.app S.Y",

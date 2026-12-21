@@ -123,7 +123,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapComparingCotangentHomology.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (R : Type) [inst : CommRing R] (A : Type) [inst_1 : CommRing A] [inst_2 : Algebra R A] (G : GeneratorFamilyData R A)\n  (x : GeneratorHomologyClass R A),\n  x.fst = G →\n    x.fst.snd.equivH1Cotangent x.snd =\n      (Algebra.Generators.H1Cotangent.equiv x.fst.snd (Algebra.Generators.self R A)) x.snd",
@@ -145,7 +145,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapComparingCotangentHomology.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (R : Type) [inst : CommRing R] (A : Type) [inst_1 : CommRing A] [inst_2 : Algebra R A] (x : AlgebraFirstHomology R A)\n  (D : FirstHomologyTransport R A),\n  D.fst = x →\n    (Algebra.H1Cotangent.mapEquiv R A A D.snd) D.fst =\n      have f := fun {B} [CommRing B] [Algebra R B] e => (Algebra.H1Cotangent.map R R A B) D.fst;\n      f D.snd",

@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapSemilinearSectionMaps.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (X : Type) [inst : SmallCategory X] (D : SemilinearSystemInput X),\n  (let L := PresheafOfModules.ofPresheaf D.M ⋯;\n    ⟨D, (CategoryTheory.ConcreteCategory.hom ((PresheafOfModules.homMk D.g ⋯).app D.U)) D.z⟩) =\n    ⟨D, (CategoryTheory.ConcreteCategory.hom (D.g.app D.U)) D.z⟩",

@@ -123,7 +123,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapSubobjectRepresentativeComparisons.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBSubobjectRepresentativeIso),\n  Sigma.casesOn x fun C snd =>\n    Sigma.casesOn snd fun c snd =>\n      Sigma.casesOn snd fun X a =>\n        have e := CategoryTheory.Subobject.representativeIso a;\n        CategoryTheory.CategoryStruct.comp e.hom e.inv =\n          CategoryTheory.CategoryStruct.id\n            (CategoryTheory.Subobject.representative.obj\n              ((CategoryTheory.toThinSkeleton (CategoryTheory.MonoOver X)).obj a))",
@@ -145,7 +145,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapSubobjectRepresentativeComparisons.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBMonoOverEquivalence),\n  Sigma.casesOn x fun C snd =>\n    Sigma.casesOn snd fun c snd =>\n      Sigma.casesOn snd fun X a =>\n        have e := (CategoryTheory.Subobject.equivMonoOver X).unitIso.app a;\n        CategoryTheory.CategoryStruct.comp e.hom e.inv =\n          CategoryTheory.CategoryStruct.id ((CategoryTheory.Functor.id (CategoryTheory.Subobject X)).obj a)",
@@ -167,7 +167,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapSubobjectRepresentativeComparisons.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBLowerRepresentativeComparison),\n  Sigma.casesOn x fun C snd =>\n    Sigma.casesOn snd fun c snd =>\n      Sigma.casesOn snd fun X snd =>\n        Sigma.casesOn snd fun Y F =>\n          have e := CategoryTheory.Subobject.lowerCompRepresentativeIso F;\n          CategoryTheory.CategoryStruct.comp e.hom e.inv =\n            CategoryTheory.CategoryStruct.id\n              ((CategoryTheory.Subobject.lower F).comp CategoryTheory.Subobject.representative)",
@@ -189,7 +189,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapSubobjectRepresentativeComparisons.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBExistsRepresentativeComparison),\n  Sigma.casesOn x fun C snd =>\n    Sigma.casesOn snd fun c snd =>\n      Sigma.casesOn snd fun X snd =>\n        Sigma.casesOn snd fun Y snd =>\n          Prod.casesOn snd fun f snd =>\n            PLift.casesOn snd fun h =>\n              have e := CategoryTheory.Subobject.existsCompRepresentativeIso f;\n              CategoryTheory.CategoryStruct.comp e.hom e.inv =\n                CategoryTheory.CategoryStruct.id\n                  ((CategoryTheory.Subobject.exists f).comp CategoryTheory.Subobject.representative)",

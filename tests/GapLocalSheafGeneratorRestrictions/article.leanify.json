@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapLocalSheafGeneratorRestrictions.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (X : Type) [inst : SmallCategory X] (D : MarkedLocalGenerator X),\n  ⟨D, (D.G.localGeneratorsData.generators D.U).s D.i⟩ =\n    ⟨D,\n      (D.G.map (SheafOfModules.pushforward (CategoryTheory.CategoryStruct.id (D.R.over D.U)))\n            (CategoryTheory.Iso.refl (SheafOfModules.unit (D.R.over D.U)))).s\n        D.i⟩",

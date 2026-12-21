@@ -149,7 +149,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapOrderedSemiringEndomorphisms.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (X : Type) [inst : Semiring X] [inst_1 : PartialOrder X] [IsOrderedRing X] (x : X), (OrderRingHom.id X) x = x",
@@ -171,7 +171,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapOrderedSemiringEndomorphisms.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (X : Type) [inst : Semiring X] [inst_1 : PartialOrder X] [IsOrderedRing X] (f : MonotoneSemiringEnd X),\n  OrderRingHom.comp f f = OrderRingHom.comp f f",
@@ -193,7 +193,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapOrderedSemiringEndomorphisms.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (X : Type) [inst : Semiring X] [inst_1 : PartialOrder X] [IsOrderedRing X] (f : MonotoneSemiringEnd X) (x : X),\n  (OrderRingHom.toOrderAddMonoidHom f) x = (OrderRingHom.toOrderMonoidWithZeroHom f) x",

@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapFunctorArrowRelations.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFFuArRlQInputOf C), S.F.homRel S.f S.g ↔ S.F.map S.f = S.F.map S.g",

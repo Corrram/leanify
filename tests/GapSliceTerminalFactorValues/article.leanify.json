@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapSliceTerminalFactorValues.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFSlTeFaVaVQInputOf C),\n  (CategoryTheory.Over.forgetMapTerminal S.X S.h).hom.app S.Y = CategoryTheory.CategoryStruct.id S.Y.left",

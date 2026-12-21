@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapCommutingTranslations.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (G : Type) [inst : AddGroup G] (D : MarkedTranslationPair G),\n  AddConstMap.toEnd (AddConstMap.addLeftHom (Multiplicative.ofAdd D.1)) (D.2.2 + D.2.1) = D.1 + D.2.2 + D.2.1",

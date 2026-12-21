@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapGeneratorProductComponents.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFGePrCpQInputOf C),\n  CategoryTheory.CategoryStruct.comp (S.P.productTo S.X) (CategoryTheory.Limits.Pi.π (S.P.productToFamily S.X) S.i) =\n    S.i.hom",

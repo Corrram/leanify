@@ -97,7 +97,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapPerfectClosureUniversalMaps.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBPerfectClosureInclusion),\n  Sigma.casesOn x fun K snd =>\n    Sigma.casesOn snd fun k snd =>\n      Sigma.casesOn snd fun p snd =>\n        Sigma.casesOn snd fun fst snd =>\n          PLift.casesOn fst fun u =>\n            Sigma.casesOn snd fun fst snd =>\n              PLift.casesOn fst fun c =>\n                Prod.casesOn snd fun x y =>\n                  (PerfectClosure.of K p) (x + y) = (PerfectClosure.of K p) x + (PerfectClosure.of K p) y",
@@ -119,7 +119,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapPerfectClosureUniversalMaps.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBPerfectClosureLift),\n  Sigma.casesOn x fun K snd =>\n    Sigma.casesOn snd fun k snd =>\n      Sigma.casesOn snd fun p snd =>\n        Sigma.casesOn snd fun fst snd =>\n          PLift.casesOn (motive := fun x =>\n            (c : PLift (CharP K p)) ×\n                (f : ℕ × K → K) × PLift (∀ (x_1 y : ℕ × K), PerfectClosure.R K p x_1 y → f x_1 = f y) × ℕ × K →\n              Prop)\n            fst\n            (fun u snd =>\n              Sigma.casesOn snd fun fst snd =>\n                PLift.casesOn (motive := fun x =>\n                  (f : ℕ × K → K) × PLift (∀ (x_1 y : ℕ × K), PerfectClosure.R K p x_1 y → f x_1 = f y) × ℕ × K → Prop)\n                  fst\n                  (fun c snd =>\n                    Sigma.casesOn snd fun f snd =>\n                      Prod.casesOn snd fun fst x =>\n                        PLift.casesOn fst fun h => (PerfectClosure.mk K p x).liftOn f h = f x)\n                  snd)\n            snd",
@@ -141,7 +141,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapPerfectClosureUniversalMaps.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBPerfectClosureHomLift),\n  Sigma.casesOn x fun K snd =>\n    Sigma.casesOn snd fun k snd =>\n      Sigma.casesOn snd fun p snd =>\n        Sigma.casesOn snd fun fst snd =>\n          PLift.casesOn fst fun u =>\n            Sigma.casesOn snd fun fst snd =>\n              PLift.casesOn fst fun c =>\n                Sigma.casesOn snd fun L snd =>\n                  Sigma.casesOn snd fun l snd =>\n                    Sigma.casesOn snd fun fst snd =>\n                      PLift.casesOn fst fun w =>\n                        Prod.casesOn snd fun fst x =>\n                          PLift.casesOn fst fun a =>\n                            have e := PerfectClosure.lift K p L;\n                            e.symm (e x) = x",

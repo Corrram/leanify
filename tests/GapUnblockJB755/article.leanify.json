@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB755.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (E : Type) [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E] (z : JBControlledOperatorOf E), Continuous ⇑z.f",
@@ -92,7 +92,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB755.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (p : JBUnitBasisSampleOf),\n  (let x := p.k;\n    let x_1 := p.l;\n    have x_2 := p.a;\n    p.b.norm ((algebraMap p.K p.L) p.x)) =\n    have x := p.k;\n    ‖p.x‖",

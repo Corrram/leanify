@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapRegularNaturalDenominators.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (D : PositiveDenominator), PNat.equivNonZeroDivisorsNat.symm (PNat.equivNonZeroDivisorsNat D) = D",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapRegularNaturalDenominators.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (D : RegularDenominator), PNat.equivNonZeroDivisorsNat (PNat.equivNonZeroDivisorsNat.symm D) = D",

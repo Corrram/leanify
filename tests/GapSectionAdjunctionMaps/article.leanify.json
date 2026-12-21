@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapSectionAdjunctionMaps.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (A : JFSecAdjMpQInputOf C),\n  have e := (CategoryTheory.Over.toOverSectionsAdj A.I).homEquiv A.X A.Y;\n  e.symm (e A.f) = A.f",

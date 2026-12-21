@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapSheafAmalgamationComponents.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFShAmCoQInputOf C),\n  CategoryTheory.CategoryStruct.comp (⋯.amalgamate S.B S.x ⋯) (S.P.map S.i.f.op) = S.x S.i",

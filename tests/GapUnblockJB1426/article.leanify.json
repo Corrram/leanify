@@ -70,7 +70,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1426.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (z : JBMontelCharacterOf),\n  (let x := z.nr;\n    let x_1 := z.na;\n    have x_2 := ⋯;\n    have x_3 := ⋯;\n    z.φ.toContinuousLinearMap z.x) =\n    have x := z.nr;\n    have x := z.na;\n    z.φ z.x",
@@ -92,7 +92,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1426.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (z : JBMontelCharacterOf),\n  let x := z.nr;\n  let x_1 := z.na;\n  have x_2 := ⋯;\n  have x_3 := ⋯;\n  z.φ.toContinuousLinearMap (z.x * z.x) = z.φ.toContinuousLinearMap z.x * z.φ.toContinuousLinearMap z.x",

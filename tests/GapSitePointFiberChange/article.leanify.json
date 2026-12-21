@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapSitePointFiberChange.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFSPFibChQInputOf C),\n  CategoryTheory.CategoryStruct.comp (S.p.toPresheafFiber S.X S.x (S.P.comp S.F))\n      ((S.p.presheafFiberCompIso S.F).hom.app S.P) =\n    S.F.map (S.p.toPresheafFiber S.X S.x S.P)",

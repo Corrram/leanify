@@ -96,7 +96,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1362.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (z : JBGraphSimplexPairOf),\n  (have x := z.dec;\n    ↑z.e.toFinset.card) =\n    ↑z.e.toMultiset.card",
@@ -118,7 +118,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1362.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (z : JBGraphSimplexPairOf),\n  have x := z.dec;\n  {z.v} ∈ (Geometry.AbstractSimplicialComplex.ofSimpleGraph z.G).faces",
@@ -140,7 +140,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1362.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (z : JBGraphSimplexPairOf),\n  have x := z.dec;\n  z.e.toFinset ∈ (Geometry.AbstractSimplicialComplex.ofSimpleGraph z.G).faces",

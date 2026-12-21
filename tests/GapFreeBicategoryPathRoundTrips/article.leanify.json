@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapFreeBicategoryPathRoundTrips.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallQuiver C] (S : JFFrBiPaRoQInputOf C),\n  ((CategoryTheory.FreeBicategory.normalize C).map\n        ((CategoryTheory.FreeBicategory.inclusionPath S.X S.Y).obj { as := S.p })).as =\n    S.p",

@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapInitialExtensionTransformationValues.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFInExTrVaVQInputOf C),\n  (CategoryTheory.WithInitial.map₂ S.α).app (CategoryTheory.WithInitial.of S.X) = S.α.app S.X",

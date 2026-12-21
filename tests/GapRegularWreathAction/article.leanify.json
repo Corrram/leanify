@@ -97,7 +97,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapRegularWreathAction.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (D : Type) [inst : Group D] (G : Type) [inst_1 : Group G] (x : RegularWreathActionPoint G D),\n  (((RegularWreathProduct.toPerm D G D) x.1) x.2).2 = RegularWreathProduct.rightHom x.1 * x.2.2",
@@ -119,7 +119,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapRegularWreathAction.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (D : Type) [inst : Group D] (G : Type) [inst_1 : Group G] (x : RegularWreathActionPoint G D),\n  RegularWreathProduct.rightHom (RegularWreathProduct.inl x.2.2) = x.2.2",

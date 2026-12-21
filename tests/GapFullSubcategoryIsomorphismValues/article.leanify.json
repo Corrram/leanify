@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapFullSubcategoryIsomorphismValues.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFFuScIsQInputOf C),\n  have i := S.P.isoMk S.e;\n  i.hom.hom = S.e.hom ∧ i.inv.hom = S.e.inv",

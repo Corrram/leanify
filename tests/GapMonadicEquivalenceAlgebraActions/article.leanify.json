@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapMonadicEquivalenceAlgebraActions.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFMonEqAlgActQInputOf C),\n  ((CategoryTheory.Monad.algebraEquivOfIsoMonads S.e).functor.obj S.X).a =\n    CategoryTheory.CategoryStruct.comp (S.e.inv.app S.X.A) S.X.a",

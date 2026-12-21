@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapMappedPresieveFamilies.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFMpPsFmQInputOf C), S.x.Compatible → (S.x.map S.f).Compatible",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapMappedPresieveFamilies.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFMpPsFmQInputOf C),\n  S.x.IsAmalgamation S.t →\n    (S.x.map S.f).IsAmalgamation ((CategoryTheory.ConcreteCategory.hom (S.f.app (Opposite.op S.X))) S.t)",

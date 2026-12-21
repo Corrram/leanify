@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapBundledCoinvariantActions.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBRepCoinvariantProjection),\n  Sigma.casesOn x fun R snd =>\n    Sigma.casesOn snd fun r snd =>\n      Sigma.casesOn snd fun G snd =>\n        Sigma.casesOn snd fun g snd =>\n          Sigma.casesOn snd fun A snd =>\n            Sigma.casesOn snd fun H snd =>\n              Prod.casesOn snd fun fst snd =>\n                PLift.casesOn fst fun h =>\n                  Prod.casesOn snd fun z x =>\n                    ((A.quotientToCoinvariants H).ρ ↑z) ((A.ρ.toCoinvariantsMkQ H) x) =\n                      (A.ρ.toCoinvariantsMkQ H) ((A.ρ z) x)",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapBundledCoinvariantActions.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBRepCoinvariantKernel),\n  Sigma.casesOn x fun R snd =>\n    Sigma.casesOn snd fun r snd =>\n      Sigma.casesOn snd fun G snd =>\n        Sigma.casesOn snd fun g snd =>\n          Sigma.casesOn snd fun A snd =>\n            Sigma.casesOn snd fun H snd =>\n              Sigma.casesOn snd fun fst snd =>\n                PLift.casesOn (motive := fun x => G × ↑(A.toCoinvariantsKer H) → Prop) fst\n                  (fun h snd =>\n                    Prod.casesOn snd fun z x => ↑(((A.toCoinvariantsKer H).ρ z) x) = ↑(((A.ρ.toCoinvariantsKer H) z) x))\n                  snd",

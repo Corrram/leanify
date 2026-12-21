@@ -200,7 +200,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB842.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (z : JBTruncatedPairOf),\n  z.w ((CategoryTheory.ConcreteCategory.hom z.X.diagonal) z.x) =\n    z.w ((CategoryTheory.ConcreteCategory.hom (z.X.map (SimplexCategory.diag z.n).op)) z.x)",
@@ -222,7 +222,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB842.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (z : JBTruncatedPairOf),\n  (CategoryTheory.SimplicialObject.Truncated.trunc Type z.n z.m ⋯).obj\n      ((CategoryTheory.SimplicialObject.truncation z.n).obj z.X) =\n    (CategoryTheory.SimplicialObject.truncation z.m).obj z.X",
@@ -244,7 +244,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB842.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (z : JBTruncatedPairOf),\n  have i := CategoryTheory.SimplicialObject.truncationCompTrunc ⋯;\n  CategoryTheory.CategoryStruct.comp (i.hom.app z.X) (i.inv.app z.X) =\n    CategoryTheory.CategoryStruct.id\n      (((CategoryTheory.SimplicialObject.truncation z.n).comp\n            (CategoryTheory.SimplicialObject.Truncated.trunc Type z.n z.m ⋯)).obj\n        z.X)",
@@ -266,7 +266,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB842.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (z : JBTruncatedPairOf),\n  ((CategoryTheory.SimplicialObject.Truncated.whiskering Type Type).obj z.F).obj\n      ((CategoryTheory.SimplicialObject.truncation z.n).obj z.X) =\n    (CategoryTheory.SimplicialObject.truncation z.n).obj (CategoryTheory.Functor.comp z.X z.F)",
@@ -288,7 +288,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB842.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (z : JBTruncatedPairOf),\n  (CategoryTheory.CosimplicialObject.Truncated.trunc Type z.n z.m ⋯).obj\n      ((CategoryTheory.CosimplicialObject.truncation z.n).obj z.Y) =\n    (CategoryTheory.CosimplicialObject.truncation z.m).obj z.Y",
@@ -310,7 +310,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB842.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (z : JBTruncatedPairOf),\n  have i := CategoryTheory.CosimplicialObject.truncationCompTrunc ⋯;\n  CategoryTheory.CategoryStruct.comp (i.hom.app z.Y) (i.inv.app z.Y) =\n    CategoryTheory.CategoryStruct.id\n      (((CategoryTheory.CosimplicialObject.truncation z.n).comp\n            (CategoryTheory.CosimplicialObject.Truncated.trunc Type z.n z.m ⋯)).obj\n        z.Y)",
@@ -332,7 +332,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB842.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (z : JBTruncatedPairOf),\n  ((CategoryTheory.CosimplicialObject.Truncated.whiskering Type Type).obj z.F).obj\n      ((CategoryTheory.CosimplicialObject.truncation z.n).obj z.Y) =\n    (CategoryTheory.CosimplicialObject.truncation z.n).obj (CategoryTheory.Functor.comp z.Y z.F)",

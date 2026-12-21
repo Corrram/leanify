@@ -97,7 +97,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapLocalSectionMaps.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBLocalSectionMap),\n  Sigma.casesOn x fun R snd =>\n    Sigma.casesOn snd fun M snd =>\n      Sigma.casesOn snd fun N snd =>\n        Prod.casesOn snd fun f snd =>\n          Sigma.casesOn snd fun U snd =>\n            Prod.casesOn snd fun x y =>\n              AlgebraicGeometry.StructureSheaf.comapFun f U U ⋯ (↑x) y =\n                (AlgebraicGeometry.StructureSheaf.Localizations.comapFun f ↑y) (↑x ⟨↑y, ⋯⟩)",
@@ -119,7 +119,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapLocalSectionMaps.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBLocalSectionZero),\n  Sigma.casesOn x fun R snd =>\n    Sigma.casesOn snd fun M snd =>\n      Sigma.casesOn snd fun N snd =>\n        Prod.casesOn snd fun f snd =>\n          Sigma.casesOn snd fun U x => ↑((AlgebraicGeometry.StructureSheaf.comapₗ f U U ⋯) 0) x = 0",
@@ -141,7 +141,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapLocalSectionMaps.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBSectionForget),\n  Sigma.casesOn x fun R U =>\n    have e := (AlgebraicGeometry.structurePresheafCompForget ↑R).app (Opposite.op U);\n    CategoryTheory.CategoryStruct.comp e.hom e.inv =\n      CategoryTheory.CategoryStruct.id\n        ((CategoryTheory.Functor.comp (AlgebraicGeometry.structurePresheafInCommRingCat ↑R)\n              (CategoryTheory.forget CommRingCat)).obj\n          (Opposite.op U))",

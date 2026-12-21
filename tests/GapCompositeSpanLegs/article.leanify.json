@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapCompositeSpanLegs.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFCoSpanLegQInputOf C),\n  let t := S.L.comp S.R;\n  t.l = CategoryTheory.CategoryStruct.comp (CategoryTheory.Limits.pullback.fst S.L.r S.R.l) S.L.l ∧\n    t.r = CategoryTheory.CategoryStruct.comp (CategoryTheory.Limits.pullback.snd S.L.r S.R.l) S.R.r",

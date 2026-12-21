@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapPointwiseDescentLimitValues.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFPtDeLiVlQInputOf C),\n  have i := CategoryTheory.RanIsSheafOfIsCocontinuous.isLimitMultifork ⋯ S.hR S.V;\n  ∀ (j : CategoryTheory.Limits.IsLimit (S.V.multifork S.R)), i = j",

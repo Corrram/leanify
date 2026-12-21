@@ -97,7 +97,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapModuleBaseChangeComparisons.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBModulePushCongr),\n  Sigma.casesOn x fun X snd =>\n    Sigma.casesOn snd fun Y snd =>\n      Sigma.casesOn snd fun f snd =>\n        Sigma.casesOn snd fun g snd =>\n          Prod.casesOn snd fun h M =>\n            have e := (AlgebraicGeometry.Scheme.Modules.pushforwardCongr ⋯).app M;\n            CategoryTheory.CategoryStruct.comp e.hom e.inv =\n              CategoryTheory.CategoryStruct.id ((AlgebraicGeometry.Scheme.Modules.pushforward f).obj M)",
@@ -119,7 +119,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapModuleBaseChangeComparisons.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBModulePullCongr),\n  Sigma.casesOn x fun X snd =>\n    Sigma.casesOn snd fun Y snd =>\n      Sigma.casesOn snd fun f snd =>\n        Sigma.casesOn snd fun g snd =>\n          Prod.casesOn snd fun h M =>\n            have e := (AlgebraicGeometry.Scheme.Modules.pullbackCongr ⋯).app M;\n            CategoryTheory.CategoryStruct.comp e.hom e.inv =\n              CategoryTheory.CategoryStruct.id ((AlgebraicGeometry.Scheme.Modules.pullback f).obj M)",
@@ -141,7 +141,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapModuleBaseChangeComparisons.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBModuleRestrictCongr),\n  Sigma.casesOn x fun X snd =>\n    Sigma.casesOn snd fun Y snd =>\n      Sigma.casesOn snd fun f snd =>\n        Sigma.casesOn snd fun g snd =>\n          Prod.casesOn snd fun h snd =>\n            Prod.casesOn snd fun i M =>\n              have e := (AlgebraicGeometry.Scheme.Modules.restrictFunctorCongr ⋯).app M;\n              CategoryTheory.CategoryStruct.comp e.hom e.inv =\n                CategoryTheory.CategoryStruct.id ((AlgebraicGeometry.Scheme.Modules.restrictFunctor f).obj M)",

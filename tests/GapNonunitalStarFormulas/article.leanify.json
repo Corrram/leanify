@@ -44,7 +44,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapNonunitalStarFormulas.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (D : NonunitalStarFormulaInput),\n  ⟨D, (NonUnitalStarRingHom.ofClass D.f).copy D.u ⋯⟩ = ⟨D, NonUnitalStarRingHom.ofClass D.f⟩",

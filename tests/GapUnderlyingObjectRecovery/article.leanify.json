@@ -58,7 +58,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnderlyingObjectRecovery.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] [inst_1 : CategoryTheory.MonoidalCategory C] (A : JFEnCatOf C)\n  (X : JFEnObjectOf C),\n  X.fst = A → ⟨X.fst, CategoryTheory.ForgetEnrichment.of C (CategoryTheory.ForgetEnrichment.to C X.snd)⟩ = X",

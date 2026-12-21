@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapFractionalTables.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBFractionTable),\n  Sigma.casesOn x fun n snd => Sigma.casesOn snd fun m snd => Prod.casesOn snd fun w x => (w.tt x).card = w.size",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapFractionalTables.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBSingleTerm),\n  Sigma.casesOn x fun G snd =>\n    Sigma.casesOn snd fun n snd => Prod.casesOn snd fun t x => {t}.evalSolution x = t.evalSolution x",

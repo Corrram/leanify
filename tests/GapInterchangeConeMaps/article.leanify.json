@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapInterchangeConeMaps.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (A : JFIntrChCoQInputOf C),\n  CategoryTheory.CategoryStruct.comp (CategoryTheory.Limits.colimitLimitToLimitColimitCone A.G).hom\n      (CategoryTheory.Limits.limit.π (A.G.comp CategoryTheory.Limits.colim) A.j) =\n    CategoryTheory.Limits.colim.map (CategoryTheory.Limits.limit.π A.G A.j)",

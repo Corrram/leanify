@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapPositiveRecursion.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBPositiveBaseValue),\n  have a := x;\n  (PNat.caseStrongInductionOn 1 a fun n x => ↑n + 1) = a",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapPositiveRecursion.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBDescendingBound), Prod.casesOn x fun n a => Nat.decreasingInduction' (fun x x_1 x_2 x_3 => x_3 + 1) ⋯ a = a",

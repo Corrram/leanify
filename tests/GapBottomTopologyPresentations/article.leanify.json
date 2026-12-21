@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapBottomTopologyPresentations.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFBotToPrQInputOf C),\n  have e := CategoryTheory.sheafBotEquivalence S.A;\n  e.functor.obj (e.inverse.obj S.P) = S.P",

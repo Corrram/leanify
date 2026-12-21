@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapFormalCoproductCosimplicialValues.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFFoCoCosVlQInputOf C),\n  ((CategoryTheory.Limits.FormalCoproduct.cosimplicialObjectFunctor S.E).obj S.P).obj S.i =\n    ((CategoryTheory.Limits.FormalCoproduct.evalOp C S.A).obj S.P).obj ((CategoryTheory.Functor.rightOp S.E).obj S.i)",

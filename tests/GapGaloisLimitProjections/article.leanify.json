@@ -58,7 +58,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapGaloisLimitProjections.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (F : Type) [inst : Field F] (E : Type) [inst_1 : Field E] [inst_2 : Algebra F E] (D : GaloisMarkedProjection F E),\n  ⟨D.1, (InfiniteGalois.proj D.1) D.2⟩ =\n    ⟨D.1,\n      have this := ↑D.2 (Opposite.op D.1);\n      this⟩",

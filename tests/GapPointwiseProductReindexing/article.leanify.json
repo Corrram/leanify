@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapPointwiseProductReindexing.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (A : JFPtPrRxQInputOf C),\n  have e := CategoryTheory.Limits.Pi.equivalenceOfEquivCompPointwiseProduct A.F A.e;\n  CategoryTheory.CategoryStruct.comp e.hom e.inv =\n    CategoryTheory.CategoryStruct.id\n      ((CategoryTheory.Pi.equivalenceOfEquiv (fun i => ↑(A.I i)) A.e).inverse.comp\n        (CategoryTheory.Limits.pointwiseProduct fun i => A.F (A.e i)))",

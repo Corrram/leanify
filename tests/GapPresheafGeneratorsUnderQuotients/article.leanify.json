@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapPresheafGeneratorsUnderQuotients.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFPrGeQuQInputOf C),\n  CategoryTheory.PresheafIsGeneratedBy S.G fun i => (CategoryTheory.ConcreteCategory.hom (S.p.app (S.X i))) (S.x i)",

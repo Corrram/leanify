@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapRightLiftIsoAbsoluteComparisonValues.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallBicategory C] (S : JFRiLiIsAbCoVQInputOf C),\n  (CategoryTheory.Bicategory.RightLift.IsAbsKan.isKan fun {x} =>\n      CategoryTheory.Bicategory.RightLift.IsAbsKan.ofIsoAbsKan (fun {x} => S.h) S.e) =\n    S.v",

@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapCategoryProductConeLifts.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBSmallCatProductLift),\n  Prod.casesOn x fun X Y =>\n    (X.isLimitProdCone Y).lift (X.prodCone Y) = CategoryTheory.CategoryStruct.id (X.prodCone Y).pt",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapCategoryProductConeLifts.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBSmallCatTerminalComparison),\n  Sigma.casesOn x fun X h =>\n    have e := h.uniqueUpToIso CategoryTheory.Cat.chosenTerminalIsTerminal;\n    CategoryTheory.CategoryStruct.comp e.hom e.inv = CategoryTheory.CategoryStruct.id X",

@@ -175,7 +175,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapHNNUniversalMaps.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (G : Type) [inst : Group G] (D : HnnDatum G) (x : HnnAssociatedElement G),\n  x.fst = D →\n    ⟨x.fst, HNNExtension.t * HNNExtension.of ↑x.snd * HNNExtension.t⁻¹⟩ = ⟨x.fst, HNNExtension.of ↑(x.fst.iso x.snd)⟩",
@@ -197,7 +197,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapHNNUniversalMaps.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (G : Type) [inst : Group G] (D : HnnDatum G) (f : HnnCompatibleMap G),\n  f.fst = D → (HNNExtension.lift f.snd.fst ↑f.snd.snd ⋯) HNNExtension.t = ↑f.snd.snd",
@@ -219,7 +219,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapHNNUniversalMaps.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (G : Type) [inst : Group G] (D : HnnDatum G) (f : HnnCompatibleMap G),\n  f.fst = D → (fun g => (HNNExtension.lift f.snd.fst ↑f.snd.snd ⋯) (HNNExtension.of g)) = ⇑f.snd.fst",

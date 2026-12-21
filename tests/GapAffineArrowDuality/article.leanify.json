@@ -97,7 +97,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapAffineArrowDuality.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBRingArrowSpec),\n  Sigma.casesOn x fun R snd =>\n    Sigma.casesOn snd fun S f =>\n      have e := AlgebraicGeometry.arrowIsoΓSpecOfIsAffine f;\n      CategoryTheory.CategoryStruct.comp e.hom e.inv = CategoryTheory.CategoryStruct.id (CategoryTheory.Arrow.mk f)",
@@ -119,7 +119,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapAffineArrowDuality.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBSchemeArrowSpec),\n  Sigma.casesOn x fun X snd =>\n    Sigma.casesOn snd fun Y snd =>\n      Prod.casesOn snd fun h snd =>\n        Prod.casesOn snd fun k f =>\n          have e := AlgebraicGeometry.arrowIsoSpecΓOfIsAffine f;\n          CategoryTheory.CategoryStruct.comp e.hom e.inv = CategoryTheory.CategoryStruct.id (CategoryTheory.Arrow.mk f)",
@@ -141,7 +141,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapAffineArrowDuality.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBSchemeStalkArrow),\n  Sigma.casesOn x fun R snd =>\n    Sigma.casesOn snd fun S snd =>\n      Prod.casesOn snd fun f p =>\n        have e := AlgebraicGeometry.Scheme.arrowStalkMapSpecIso f p;\n        CategoryTheory.CategoryStruct.comp e.hom e.inv =\n          CategoryTheory.CategoryStruct.id\n            (CategoryTheory.Arrow.mk (AlgebraicGeometry.Scheme.Hom.stalkMap (AlgebraicGeometry.Spec.map f) p))",

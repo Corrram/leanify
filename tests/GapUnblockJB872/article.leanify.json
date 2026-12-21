@@ -148,7 +148,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB872.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (z : JBAlgebraPairOf),\n  (have x := z.s;\n    have x := z.a;\n    have x := z.t;\n    have x := z.sa;\n    z.w ((z.f.prod z.g) z.x).1) =\n    have x := z.s;\n    have x := z.a;\n    have x := z.t;\n    have x := z.sa;\n    z.w (z.f z.x)",
@@ -170,7 +170,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB872.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (z : JBAlgebraPairOf),\n  let x := z.s;\n  let x_1 := z.a;\n  let x_2 := z.t;\n  let x_3 := z.sa;\n  (ContinuousAlgHom.fst z.S z.A z.A).comp (z.f.prod z.g) = z.f",
@@ -192,7 +192,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB872.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (z : JBAlgebraPairOf),\n  let x := z.s;\n  let x_1 := z.a;\n  let x_2 := z.t;\n  let x_3 := z.sa;\n  (ContinuousAlgHom.snd z.S z.A z.A).comp (z.f.prod z.g) = z.g",
@@ -214,7 +214,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB872.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (z : JBAlgebraPairOf),\n  have x := z.s;\n  have x := z.a;\n  have x := z.t;\n  have x := z.sa;\n  (z.f.prodMap z.g) (z.x, z.y) = (z.f z.x, z.g z.y)",
@@ -236,7 +236,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB872.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (z : JBAlgebraPairOf),\n  have x := z.s;\n  have x := z.a;\n  have x := z.t;\n  have x := z.sa;\n  ContinuousAlgHom.prodEquiv.symm (z.f.prod z.g) = (z.f, z.g)",

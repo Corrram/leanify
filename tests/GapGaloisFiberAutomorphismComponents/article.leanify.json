@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapGaloisFiberAutomorphismComponents.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFGaFiAuCQInputOf C),\n  have i := (CategoryTheory.PreGaloisCategory.autIsoFibers S.F).app S.A;\n  CategoryTheory.CategoryStruct.comp i.inv i.hom =\n    CategoryTheory.CategoryStruct.id\n      (((CategoryTheory.PreGaloisCategory.PointedGaloisObject.incl S.F).comp (S.F.comp FintypeCat.incl)).obj S.A)",

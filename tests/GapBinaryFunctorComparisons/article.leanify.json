@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapBinaryFunctorComparisons.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFBinFnCQProductInputOf C),\n  (CategoryTheory.Limits.prodComparisonNatIso S.F S.X).hom.app S.Y =\n    (CategoryTheory.Limits.prodComparisonNatTrans S.F S.X).app S.Y",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapBinaryFunctorComparisons.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFBinFnCQCoproductInputOf C),\n  (CategoryTheory.Limits.coprodComparisonNatIso S.F S.X).hom.app S.Y =\n    (CategoryTheory.Limits.coprodComparisonNatTrans S.F S.X).app S.Y",

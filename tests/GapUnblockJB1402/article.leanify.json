@@ -70,7 +70,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1402.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (z : JBSeminormedDescentOf),\n  ‖(SemiNormedGrp.Hom.Simps.hom z.X z.Y z.f) z.x‖ = ‖(CategoryTheory.ConcreteCategory.hom z.f) z.x‖",
@@ -92,7 +92,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1402.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (z : JBSeminormedDescentOf),\n  CategoryTheory.CategoryStruct.comp (SemiNormedGrp.explicitCokernelπ z.f)\n      ((SemiNormedGrp.isColimitCokernelCocone z.f).desc (CategoryTheory.Limits.Cofork.ofπ z.g ⋯)) =\n    z.g",

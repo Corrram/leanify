@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapShiftedQuotientLiftComparisons.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFShQuLiCQInputOf C),\n  (CategoryTheory.Quotient.LiftCommShift.iso S.F S.r ⋯ S.t).hom.app ((CategoryTheory.Quotient.functor S.r).obj S.X) =\n    CategoryTheory.CategoryStruct.comp\n      ((CategoryTheory.Quotient.lift S.r S.F ⋯).map\n        ((CategoryTheory.Functor.commShiftIso (CategoryTheory.Quotient.functor S.r) S.t).inv.app S.X))\n      ((CategoryTheory.Functor.commShiftIso S.F S.t).hom.app S.X)",

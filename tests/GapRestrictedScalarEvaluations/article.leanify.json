@@ -44,7 +44,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapRestrictedScalarEvaluations.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (D : RestrictedEvaluationInput),\n  ⟨D,\n      (RestrictScalars.ringEquiv D.R D.S D.A)\n        (((RestrictScalars.lsmul D.R D.S D.A) D.z) ((RestrictScalars.ringEquiv D.R D.S D.A).symm D.v))⟩ =\n    ⟨D, D.z • D.v⟩",

@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapSquareRightExtensionValues.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFSqRtExQInputOf C),\n  (CategoryTheory.CostructuredArrow.left (S.E.compTwoSquare S.w)).obj S.X =\n    (CategoryTheory.CostructuredArrow.left S.E).obj (S.R.obj S.X)",

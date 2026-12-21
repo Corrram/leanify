@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapGroupLimitSymmetries.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (I : Type) [inst : Preorder I] (D : GroupDiagram I) (x : GroupStageSymmetry I),\n  x.fst = D →\n    (let d := x.fst;\n      ⟨d, (AddCommGroup.DirectLimit.congr ↑x.snd.1 ⋯) x.snd.2⟩) =\n      let d := x.fst;\n      ⟨d, (AddCommGroup.DirectLimit.map (fun i => (↑x.snd.1 i).toAddMonoidHom) ⋯) x.snd.2⟩",

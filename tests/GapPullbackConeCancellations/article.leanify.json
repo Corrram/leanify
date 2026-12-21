@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapPullbackConeCancellations.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBPullbackConeCancellation0),\n  Sigma.casesOn x fun C snd =>\n    Sigma.casesOn snd fun c snd =>\n      Sigma.casesOn snd fun X snd =>\n        Sigma.casesOn snd fun Y snd =>\n          Sigma.casesOn snd fun Z snd =>\n            Sigma.casesOn snd fun f snd =>\n              Sigma.casesOn snd fun g snd =>\n                Sigma.casesOn snd fun W snd =>\n                  Sigma.casesOn snd fun i snd =>\n                    Prod.casesOn snd fun fst snd =>\n                      PLift.casesOn fst fun a =>\n                        Prod.casesOn snd fun fst t =>\n                          Sigma.casesOn fst fun s h =>\n                            CategoryTheory.CategoryStruct.comp\n                                ((CategoryTheory.Limits.PullbackCone.isLimitOfCompMono f g i s h).lift t) s.fst =\n                              t.fst",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapPullbackConeCancellations.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBPullbackConeCancellation1),\n  Sigma.casesOn x fun C snd =>\n    Sigma.casesOn snd fun c snd =>\n      Sigma.casesOn snd fun X snd =>\n        Sigma.casesOn snd fun Y snd =>\n          Sigma.casesOn snd fun Z snd =>\n            Sigma.casesOn snd fun f snd =>\n              Sigma.casesOn snd fun g snd =>\n                Sigma.casesOn snd fun W snd =>\n                  Sigma.casesOn snd fun i snd =>\n                    Prod.casesOn snd fun fst snd =>\n                      PLift.casesOn fst fun a =>\n                        Prod.casesOn snd fun fst t =>\n                          Sigma.casesOn fst fun s h =>\n                            CategoryTheory.CategoryStruct.comp\n                                ((CategoryTheory.Limits.PullbackCone.isLimitOfFactors\n                                      (CategoryTheory.CategoryStruct.comp f i) (CategoryTheory.CategoryStruct.comp g i)\n                                      i f g ⋯ ⋯ s h).lift\n                                  t)\n                                s.fst =\n                              t.fst",

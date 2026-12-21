@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapSetTensorMaps.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (A : JFStTnMpQInputOf),\n  have e := CategoryTheory.Limits.Types.binaryProductIsoProd.app A.X;\n  CategoryTheory.CategoryStruct.comp (e.hom.app A.Y) (e.inv.app A.Y) =\n    CategoryTheory.CategoryStruct.id ((CategoryTheory.Limits.Types.binaryProductFunctor.obj A.X).obj A.Y)",
@@ -92,7 +92,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapSetTensorMaps.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (A : JFStTnMpQInputOf),\n  have e := (CategoryTheory.Types.tensorProductAdjunction A.X).homEquiv A.Y A.Z;\n  e.symm (e A.f) = A.f",

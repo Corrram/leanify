@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapLimitPresentationTransports.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFLiPrTsQInputOf C),\n  (S.A.ofIso S.e).π.app S.i = CategoryTheory.CategoryStruct.comp S.e.inv (S.A.π.app S.i)",

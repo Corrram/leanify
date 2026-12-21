@@ -58,7 +58,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapHomotopyTransformationComponents.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] [inst_1 : CategoryTheory.Preadditive C] (x : HomotopyTransformationInput C),\n  ⟨x, (CategoryTheory.NatTrans.mapHomotopyCategory x.t x.c).app ((HomotopyCategory.quotient C x.c).obj x.K)⟩ =\n    ⟨x, (HomotopyCategory.quotient C x.c).map ((CategoryTheory.NatTrans.mapHomologicalComplex x.t x.c).app x.K)⟩",

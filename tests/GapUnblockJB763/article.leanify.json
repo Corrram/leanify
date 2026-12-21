@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB763.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (E : Type) [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace ℝ E] [inst_2 : CompleteSpace E]\n  (p : JBOrthogonalCoordinatesOf E), ⋯.linearIsometryEquiv.symm (⋯.linearIsometryEquiv p.x) = p.x",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB763.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (E : Type) [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace ℝ E] [inst_2 : CompleteSpace E]\n  (p : JBOrthogonalCoordinatesOf E),\n  p.f ∈ (compactOperator (RingHom.id ℝ) E E).topologicalClosure ↔ p.f ∈ compactOperator (RingHom.id ℝ) E E",

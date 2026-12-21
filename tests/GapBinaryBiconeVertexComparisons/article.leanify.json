@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapBinaryBiconeVertexComparisons.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBBinaryBiconeIsoTransport),\n  Sigma.casesOn x fun C snd =>\n    Sigma.casesOn snd fun c snd =>\n      Sigma.casesOn snd fun z snd =>\n        Sigma.casesOn snd fun X snd =>\n          Sigma.casesOn snd fun Y snd =>\n            Sigma.casesOn snd fun a snd =>\n              Sigma.casesOn snd fun d snd =>\n                Subtype.casesOn snd fun e property =>\n                  And.casesOn property fun h right =>\n                    And.casesOn right fun k right =>\n                      And.casesOn right fun l m =>\n                        have e := CategoryTheory.Limits.BinaryBicones.ext e h k l m;\n                        CategoryTheory.CategoryStruct.comp e.hom e.inv = CategoryTheory.CategoryStruct.id a",

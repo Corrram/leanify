@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1254.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (E : Type) [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace ℝ E] (z : JBAffineNormalOf E),\n  (have x := ⋯;\n    have x_1 := ⋯;\n    (z.s.signedInfDist z.p) z.p) =\n    have x := ⋯;\n    have x_1 := ⋯;\n    ‖z.p -ᵥ ↑((EuclideanGeometry.orthogonalProjection z.s) z.p)‖",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1254.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (E : Type) [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace ℝ E] (z : JBAffineNormalOf E),\n  have x := ⋯;\n  have x_1 := ⋯;\n  0 ≤ (z.s.signedInfDist z.p) z.p",

@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapBoundedAcyclicMembership.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBBoundedAcyclicRestriction),\n  Sigma.casesOn x fun C snd =>\n    Sigma.casesOn snd fun c snd =>\n      Sigma.casesOn snd fun a snd =>\n        Sigma.casesOn snd fun X snd =>\n          Sigma.casesOn snd fun Y f =>\n            (HomotopyCategory.Plus.subcategoryAcyclic C).trW f ↔ HomotopyCategory.Plus.quasiIso C f",

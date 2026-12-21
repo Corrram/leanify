@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapDoublePlusSheafificationValues.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFDoPlShVaQInputOf C),\n  have i := CategoryTheory.plusPlusSheafIsoPresheafToSheaf S.J S.D;\n  ((CategoryTheory.plusPlusSheaf S.J S.D).obj S.P).obj = S.J.sheafify S.P ∧\n    i = (CategoryTheory.plusPlusAdjunction S.J S.D).leftAdjointUniq (CategoryTheory.sheafificationAdjunction S.J S.D)",

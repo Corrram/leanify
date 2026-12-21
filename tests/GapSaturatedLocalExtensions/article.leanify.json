@@ -44,7 +44,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapSaturatedLocalExtensions.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (D : SaturatedLocalInput),\n  ⟨D, (Submodule.localized'gi D.S D.p D.f).choice D.U ⋯⟩ = ⟨D, Submodule.localized' D.S D.p D.f D.U⟩",

@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapLeftPointwiseUniversalArrowValues.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFLeftPtUnArVQInputOf C),\n  CategoryTheory.Limits.IsInitial.to S.h.isUniversal S.B = S.h.homFrom S.B",

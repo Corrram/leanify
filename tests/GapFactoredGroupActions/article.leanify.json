@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapFactoredGroupActions.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBTrivialNormalAction),\n  Sigma.casesOn x fun R snd =>\n    Sigma.casesOn snd fun r snd =>\n      Sigma.casesOn snd fun M snd =>\n        Sigma.casesOn snd fun m snd =>\n          Sigma.casesOn snd fun a snd =>\n            Sigma.casesOn snd fun G snd =>\n              Sigma.casesOn snd fun g snd =>\n                Sigma.casesOn snd fun ρ snd =>\n                  Sigma.casesOn snd fun H snd =>\n                    Prod.casesOn snd fun fst snd =>\n                      PLift.casesOn fst fun h =>\n                        Prod.casesOn snd fun fst snd =>\n                          PLift.casesOn fst fun k => Prod.casesOn snd fun z x => ((ρ.ofQuotient H) ↑z) x = (ρ z) x",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapFactoredGroupActions.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBGroupModuleAction),\n  Sigma.casesOn x fun R snd =>\n    Sigma.casesOn snd fun r snd =>\n      Sigma.casesOn snd fun M snd =>\n        Sigma.casesOn snd fun m snd =>\n          Sigma.casesOn snd fun a snd =>\n            Sigma.casesOn snd fun G snd =>\n              Sigma.casesOn snd fun g snd =>\n                Sigma.casesOn snd fun u snd =>\n                  Prod.casesOn snd fun fst x => PLift.casesOn fst fun h => ((Representation.ofModule' M) 1) x = x",

@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapClassifierProjectionValues.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFClPrVaQInputOf C),\n  S.h.π S.m =\n    CategoryTheory.CategoryStruct.comp (CategoryTheory.Over.Hom.left (S.h.iso S.m).hom.hom)\n      (CategoryTheory.Subobject.pullbackπ (S.h.χ S.m) S.h.Ω₀)",

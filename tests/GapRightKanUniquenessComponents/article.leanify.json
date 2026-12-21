@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapRightKanUniquenessComponents.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFRKaUnCpQInputOf C),\n  CategoryTheory.CategoryStruct.comp ((S.G.rightKanExtensionUnique S.f S.H S.g).hom.app (S.L.obj S.X)) (S.g.app S.X) =\n    S.f.app S.X",

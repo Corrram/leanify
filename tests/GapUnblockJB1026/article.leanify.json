@@ -149,7 +149,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1026.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (E : Type) [inst : TopologicalSpace E] (z : JBCompactPullOf E), (z.f.comp z.h) z.x = z.f (z.h z.x)",
@@ -171,7 +171,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1026.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (E : Type) [inst : TopologicalSpace E] (z : JBCompactPullOf E),\n  (CompactlySupportedContinuousMap.compAddMonoidHom z.h) (z.f + z.g) = z.f.comp z.h + z.g.comp z.h",
@@ -193,7 +193,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1026.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (E : Type) [inst : TopologicalSpace E] (z : JBCompactPullOf E),\n  (CompactlySupportedContinuousMap.compMulHom z.h) (z.f * z.g) = z.f.comp z.h * z.g.comp z.h",
@@ -215,7 +215,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1026.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (E : Type) [inst : TopologicalSpace E] (z : JBCompactPullOf E),\n  (CompactlySupportedContinuousMap.compLinearMap z.h) z.f = z.f.comp z.h",
@@ -237,7 +237,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1026.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (E : Type) [inst : TopologicalSpace E] (z : JBCompactPullOf E),\n  (CompactlySupportedContinuousMap.compNonUnitalAlgHom z.h) z.f = z.f.comp z.h",

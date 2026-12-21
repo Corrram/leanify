@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapJoinWhiskeringTransformations.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFJoWhTfQInputOf C),\n  (CategoryTheory.Join.mapIsoWhiskerLeft S.H S.α).hom = CategoryTheory.Join.mapWhiskerLeft S.H S.α.hom ∧\n    (CategoryTheory.Join.mapIsoWhiskerRight S.α S.H).hom = CategoryTheory.Join.mapWhiskerRight S.α.hom S.H",

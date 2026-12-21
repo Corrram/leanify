@@ -70,7 +70,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapMagmaExtensionRestrictions.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (D : MulMagmaExtensionInput), ⟨D, (MonoidAlgebra.liftMagma D.R).symm ((MonoidAlgebra.liftMagma D.R) D.f)⟩ = ⟨D, D.f⟩",
@@ -91,7 +91,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapMagmaExtensionRestrictions.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (D : AddMagmaExtensionInput),\n  ⟨D, (AddMonoidAlgebra.liftMagma D.R).symm ((AddMonoidAlgebra.liftMagma D.R) D.f)⟩ = ⟨D, D.f⟩",

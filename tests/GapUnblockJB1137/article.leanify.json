@@ -97,7 +97,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1137.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (A : Type) [inst : TopologicalSpace A] [inst_1 : AddCommGroup A] [inst_2 : IsTopologicalAddGroup A]\n  (z : JBOpenCompositionOf A),\n  Multiplicative.toAdd (((ContinuousMonoidHom.compLeft (Multiplicative A) z.u) z.v) (Multiplicative.ofAdd z.x)) =\n    Multiplicative.toAdd (((ContinuousMonoidHom.compRight (Multiplicative A) z.v) z.u) (Multiplicative.ofAdd z.x))",
@@ -119,7 +119,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1137.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (A : Type) [inst : TopologicalSpace A] [inst_1 : AddCommGroup A] [inst_2 : IsTopologicalAddGroup A]\n  (z : JBOpenCompositionOf A),\n  (ContinuousMonoidHom.compLeft (Multiplicative A) z.u) (z.u * z.v) = z.u.comp z.u * z.v.comp z.u",
@@ -141,7 +141,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1137.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (A : Type) [inst : TopologicalSpace A] [inst_1 : AddCommGroup A] [inst_2 : IsTopologicalAddGroup A]\n  (z : JBOpenCompositionOf A),\n  (ContinuousMonoidHom.compRight (Multiplicative A) z.v) (z.u * z.v) = z.v.comp z.u * z.v.comp z.v",

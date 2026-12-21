@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapShortHomologySequenceSegments.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBExactSequenceSegmentTwo),\n  Sigma.casesOn x fun C snd =>\n    Sigma.casesOn snd fun c snd =>\n      Sigma.casesOn snd fun a snd =>\n        Sigma.casesOn snd fun S snd =>\n          Prod.casesOn snd fun fst i =>\n            PLift.casesOn fst fun h => (HomologicalComplex.HomologySequence.composableArrows₂ S i).Exact",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapShortHomologySequenceSegments.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBExactSequenceSegmentFive),\n  Sigma.casesOn x fun C snd =>\n    Sigma.casesOn snd fun c snd =>\n      Sigma.casesOn snd fun a snd =>\n        Sigma.casesOn snd fun S snd =>\n          Prod.casesOn snd fun fst i =>\n            PLift.casesOn fst fun h => (HomologicalComplex.HomologySequence.composableArrows₅ h i (i + 1) ⋯).Exact",

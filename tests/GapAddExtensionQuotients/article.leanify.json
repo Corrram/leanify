@@ -123,7 +123,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapAddExtensionQuotients.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (G : Type) [inst : AddGroup G] (N : Type) [inst_1 : AddGroup N] (S : AddGroupSequenceData N G)\n  (u : AddGroupMiddleData N G),\n  u.fst = S → u.fst.snd.quotientKerRightHomEquivRight ↑u.snd = u.fst.snd.quotientRangeInlEquivRight ↑u.snd",
@@ -145,7 +145,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapAddExtensionQuotients.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (G : Type) [inst : AddGroup G] (N : Type) [inst_1 : AddGroup N] (S : AddGroupSequenceData N G)\n  (s : AddGroupSplittingData N G), s.fst = S → s ∈ {y | ∃ z, y = ⟨s.fst, z⟩ ∧ s.fst.snd.IsAddConj z s.snd}",

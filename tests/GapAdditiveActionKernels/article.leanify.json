@@ -44,7 +44,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapAdditiveActionKernels.Proofs",
    "meaningful": "True",
    "lean": "∀ (D : AddActionKernelInput), ⟨D, (VAddCon.ker D.f).toSetoid⟩ = ⟨D, Setoid.ker ⇑D.f⟩",
    "justification": "GapAdditiveActionKernels.Proofs.proof0",

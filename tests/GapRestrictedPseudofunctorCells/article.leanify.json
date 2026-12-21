@@ -97,7 +97,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapRestrictedPseudofunctorCells.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallBicategory C] (S : JFRsPsClQInputOf C),\n  ((S.P.map S.f).obj S.M).obj = (S.F.map S.f).toFunctor.obj S.M.obj",
@@ -119,7 +119,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapRestrictedPseudofunctorCells.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallBicategory C] (S : JFRsPsClQInputOf C),\n  ((S.P.map₂ S.a).app S.M).hom = (S.F.map₂ S.a).toNatTrans.app S.M.obj",
@@ -141,7 +141,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapRestrictedPseudofunctorCells.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallBicategory C] (S : JFRsPsClQInputOf C),\n  ((S.P.mapId S.X).hom.app S.M).hom = (S.F.mapId S.X).hom.toNatTrans.app S.M.obj",

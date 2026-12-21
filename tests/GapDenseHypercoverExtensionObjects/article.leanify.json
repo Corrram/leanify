@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapDenseHypercoverExtensionObjects.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFDeHyExObVQInputOf C),\n  (CategoryTheory.Functor.OneHypercoverDenseData.essSurj.sheaf S.a S.G).obj =\n      CategoryTheory.Functor.OneHypercoverDenseData.essSurj.presheaf S.a S.G ∧\n    (CategoryTheory.Functor.OneHypercoverDenseData.essSurj.presheaf S.a S.G).obj (Opposite.op S.X) =\n      CategoryTheory.Functor.OneHypercoverDenseData.essSurj.presheafObj S.a S.G S.X",

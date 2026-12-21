@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapTransportedHomSetMaps.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFTrHoSeMaQInputOf C),\n  S.f.homFromEquiv (S.g.homToEquiv S.i) = S.g.homToEquiv (S.f.homFromEquiv S.i)",

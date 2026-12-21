@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapRestrictedArrowIsoValues.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFReArIsoVaVQInputOf C),\n  (CategoryTheory.MorphismProperty.Arrow.isoMk S.i S.j ⋯).hom.left = S.i.hom",

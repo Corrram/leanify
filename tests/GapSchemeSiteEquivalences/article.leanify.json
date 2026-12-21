@@ -97,7 +97,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapSchemeSiteEquivalences.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBZariskiSheafComparison),\n  Sigma.casesOn x fun S F =>\n    have e := AlgebraicGeometry.Scheme.AffineZariskiSite.sheafEquiv.counitIso.app F;\n    CategoryTheory.CategoryStruct.comp e.inv e.hom = CategoryTheory.CategoryStruct.id F",
@@ -119,7 +119,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapSchemeSiteEquivalences.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBEtaleSheafComparison),\n  Sigma.casesOn x fun S F =>\n    have e := (AlgebraicGeometry.Scheme.AffineEtale.sheafEquiv S Type).counitIso.app F;\n    CategoryTheory.CategoryStruct.comp e.inv e.hom = CategoryTheory.CategoryStruct.id F",
@@ -141,7 +141,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapSchemeSiteEquivalences.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBEtaleSheafUnit),\n  Sigma.casesOn x fun S F =>\n    have e := (AlgebraicGeometry.Scheme.AffineEtale.sheafEquiv S Type).unitIso.app F;\n    CategoryTheory.CategoryStruct.comp e.hom e.inv = CategoryTheory.CategoryStruct.id F",

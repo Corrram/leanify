@@ -96,7 +96,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1164.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (z : JBCylinderAssemblyOf),\n  (have x := z.hC;\n    z.w (z.R.map z.F).I) =\n    have x := z.hC;\n    z.w (z.F.obj z.R.I)",
@@ -118,7 +118,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1164.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (z : JBCylinderAssemblyOf),\n  have x := z.hC;\n  (z.R.toFullSubcategory ⋯).I.obj = z.R.I",
@@ -140,7 +140,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1164.Proofs",
    "meaningful": "True",
    "lean": "∀ (z : JBCylinderAssemblyOf),\n  have x := z.hC;\n  (z.R.map z.F).i₀ = z.F.map z.R.i₀",
    "justification": "GapUnblockJB1164.Proofs.proof2",

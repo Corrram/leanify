@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapFreeYonedaModulePresentations.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBModuleFreeYonedaObject),\n  Sigma.casesOn x fun C snd =>\n    Sigma.casesOn snd fun c snd =>\n      Sigma.casesOn snd fun R X =>\n        PresheafOfModules.freeYoneda R ((PresheafOfModules.free R).obj (CategoryTheory.yoneda.obj X))",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapFreeYonedaModulePresentations.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBFreeYonedaCokernel),\n  Sigma.casesOn x fun C snd =>\n    Sigma.casesOn snd fun c snd =>\n      Sigma.casesOn snd fun R M =>\n        let s := M.freeYonedaCoproductsCokernelCofork;\n        CategoryTheory.CategoryStruct.comp (CategoryTheory.Limits.Cofork.π s)\n            (M.isColimitFreeYonedaCoproductsCokernelCofork.desc s) =\n          CategoryTheory.Limits.Cofork.π s",

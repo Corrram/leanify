@@ -123,7 +123,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapGrpCatLiftedMaps.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (D : GrpCatLiftedEvaluation),\n  ⟨D.snd.fst, (GrpCat.Hom.hom (GrpCat.uliftFunctor.map D.snd.snd.1)) { down := D.snd.snd.2 }⟩ =\n    ⟨D.snd.fst, { down := (GrpCat.Hom.hom D.snd.snd.1) D.snd.snd.2 }⟩",
@@ -145,7 +145,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapGrpCatLiftedMaps.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (D : CommGrpCatLiftedEvaluation),\n  ⟨D.snd.fst, (CommGrpCat.Hom.hom (CommGrpCat.uliftFunctor.map D.snd.snd.1)) { down := D.snd.snd.2 }⟩ =\n    ⟨D.snd.fst, { down := (CommGrpCat.Hom.hom D.snd.snd.1) D.snd.snd.2 }⟩",
@@ -167,7 +167,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapGrpCatLiftedMaps.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (D : AddGrpCatLiftedEvaluation),\n  ⟨D.snd.fst, (AddGrpCat.Hom.hom (AddGrpCat.uliftFunctor.map D.snd.snd.1)) { down := D.snd.snd.2 }⟩ =\n    ⟨D.snd.fst, { down := (AddGrpCat.Hom.hom D.snd.snd.1) D.snd.snd.2 }⟩",
@@ -189,7 +189,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapGrpCatLiftedMaps.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (D : AddCommGrpCatLiftedEvaluation),\n  ⟨D.snd.fst, (AddCommGrpCat.Hom.hom (AddCommGrpCat.uliftFunctor.map D.snd.snd.1)) { down := D.snd.snd.2 }⟩ =\n    ⟨D.snd.fst, { down := (AddCommGrpCat.Hom.hom D.snd.snd.1) D.snd.snd.2 }⟩",

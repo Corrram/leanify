@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapConstantTerminalSheaves.Proofs",
    "meaningful": "True",
    "lean": "∀ (C : Type) [inst : SmallCategory C] (S : JFCtTmShQInputOf C), S.f = S.g",
    "justification": "GapConstantTerminalSheaves.Proofs.proof0",

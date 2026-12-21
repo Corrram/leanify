@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapCostructuredDoubleComposition.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFCoDbCompQInputOf C),\n  ((CategoryTheory.CostructuredArrow.map₂CompMap₂Iso S.u S.v S.f S.g).hom.app S.Y).left =\n    CategoryTheory.CategoryStruct.id (S.F.obj (S.P.obj S.Y.left))",

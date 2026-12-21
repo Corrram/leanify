@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapCatLimitLiftEvaluationValues.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFCaLmLfEvVQInputOf C),\n  CategoryTheory.CategoryStruct.comp (CategoryTheory.Cat.HasLimits.limitConeLift S.F S.s)\n        ((CategoryTheory.Cat.HasLimits.limitCone S.F).π.app S.i) =\n      S.s.π.app S.i ∧\n    (CategoryTheory.Cat.HasLimits.limitConeIsLimit S.F).lift S.s = CategoryTheory.Cat.HasLimits.limitConeLift S.F S.s",

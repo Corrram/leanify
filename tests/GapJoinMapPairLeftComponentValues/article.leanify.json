@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapJoinMapPairLeftComponentValues.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFJoPaLeCoVQInputOf C),\n  (CategoryTheory.Join.mapPairLeft S.F S.G).hom.app S.X =\n    CategoryTheory.CategoryStruct.id\n      (((CategoryTheory.Join.inclLeft C S.D).comp (CategoryTheory.Join.mapPair S.F S.G)).obj S.X)",

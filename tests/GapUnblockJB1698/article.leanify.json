@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1698.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (z : JBAlternatingAugmentationOf),\n  z.v ((CategoryTheory.ConcreteCategory.hom ((AlgebraicTopology.AlternatingFaceMapComplex.ε.app z.X).f 0)) z.x) =\n    z.v ((CategoryTheory.ConcreteCategory.hom (z.X.hom.app (Opposite.op { len := 0 }))) z.x)",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1698.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (z : JBAlternatingAugmentationOf),\n  (AlgebraicTopology.AlternatingFaceMapComplex.ε.app z.X).f 0 = z.X.hom.app (Opposite.op { len := 0 })",

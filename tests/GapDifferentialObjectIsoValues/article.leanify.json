@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapDifferentialObjectIsoValues.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFDfObIsQInputOf C),\n  (CategoryTheory.DifferentialObject.isoApp S.e).hom = S.e.hom.f",

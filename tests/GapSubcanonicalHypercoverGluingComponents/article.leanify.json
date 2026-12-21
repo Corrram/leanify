@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapSubcanonicalHypercoverGluingComponents.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFSuHyGlCpQInputOf C),\n  CategoryTheory.CategoryStruct.comp (S.E.f S.i) (S.E.glueMorphisms S.f ⋯) = S.f S.i",

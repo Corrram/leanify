@@ -123,7 +123,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapJacobianDescent.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (R : Type) [inst : CommRing R] (A : Type) [inst_1 : CommRing A] [inst_2 : Algebra R A] (P : SubmersiveData R A)\n  (B : SubmersiveRingOfDefinition R A),\n  B.fst = P → (MvPolynomial.aeval B.fst.snd.snd.val) (B.fst.snd.snd.jacobianOfHasCoeffs ↥↑B.snd) = P.snd.snd.jacobian",
@@ -145,7 +145,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapJacobianDescent.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (R : Type) [inst : CommRing R] (A : Type) [inst_1 : CommRing A] [inst_2 : Algebra R A] (P : SubmersiveData R A)\n  (B : SubmersiveRingOfDefinition R A),\n  B.fst = P → (MvPolynomial.aeval B.fst.snd.snd.val) (B.fst.snd.snd.invJacobianOfHasCoeffs ↥↑B.snd) = ↑⋯.unit⁻¹",

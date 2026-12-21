@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapIndInclusionComparisons.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (A : JFIndIncCpQInputOf C),\n  have e := CategoryTheory.Ind.yonedaCompInclusion;\n  CategoryTheory.CategoryStruct.comp (e.hom.app (A.F.obj A.j)) (e.inv.app (A.F.obj A.j)) =\n    CategoryTheory.CategoryStruct.id\n      ((CategoryTheory.Ind.yoneda.comp (CategoryTheory.Ind.inclusion C)).obj (A.F.obj A.j))",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapIndInclusionComparisons.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (A : JFIndIncCpQInputOf C),\n  have e := CategoryTheory.Ind.limCompInclusion;\n  CategoryTheory.CategoryStruct.comp (e.hom.app A.F) (e.inv.app A.F) =\n    CategoryTheory.CategoryStruct.id (((CategoryTheory.Ind.lim ↑A.I).comp (CategoryTheory.Ind.inclusion C)).obj A.F)",

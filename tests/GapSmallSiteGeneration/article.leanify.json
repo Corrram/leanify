@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapSmallSiteGeneration.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBSmallEtaleSite),\n  have X := x;\n  AlgebraicGeometry.Scheme.smallEtaleTopology X = (AlgebraicGeometry.Scheme.smallEtalePretopology X).toGrothendieck",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapSmallSiteGeneration.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBSmallOpenSite),\n  let X := x;\n  AlgebraicGeometry.Scheme.smallGrothendieckTopology AlgebraicGeometry.IsOpenImmersion X =\n    (AlgebraicGeometry.Scheme.smallPretopology AlgebraicGeometry.IsOpenImmersion\n        AlgebraicGeometry.IsOpenImmersion).toGrothendieck",

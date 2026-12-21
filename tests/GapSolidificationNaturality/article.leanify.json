@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapSolidificationNaturality.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBSolidificationSquare),\n  Sigma.casesOn x fun X snd =>\n    Sigma.casesOn snd fun Y f =>\n      CategoryTheory.CategoryStruct.comp ((Condensed.profiniteFree (ULift.{1, 0} ℤ)).map f)\n          ((Condensed.profiniteSolidification (ULift.{1, 0} ℤ)).app Y) =\n        CategoryTheory.CategoryStruct.comp ((Condensed.profiniteSolidification (ULift.{1, 0} ℤ)).app X)\n          ((Condensed.profiniteSolid (ULift.{1, 0} ℤ)).map f)",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapSolidificationNaturality.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBSolidCounitSquare),\n  Sigma.casesOn x fun X snd =>\n    Sigma.casesOn snd fun Y f =>\n      CategoryTheory.CategoryStruct.comp\n          ((Condensed.profiniteSolid (ULift.{1, 0} ℤ)).map (FintypeCat.toProfinite.map f))\n          ((Condensed.profiniteSolidCounit (ULift.{1, 0} ℤ)).app Y) =\n        CategoryTheory.CategoryStruct.comp ((Condensed.profiniteSolidCounit (ULift.{1, 0} ℤ)).app X)\n          ((Condensed.finFree (ULift.{1, 0} ℤ)).map f)",

@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapProductGaloisActions.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (K : Type) [inst : Field K] (D : PolynomialProductAction K),\n  ⟨↑D.fst, (Polynomial.Gal.restrictProd (↑D.fst).1 (↑D.fst).2) D.snd⟩ =\n    ⟨↑D.fst, ((Polynomial.Gal.restrictDvd ⋯) D.snd, (Polynomial.Gal.restrictDvd ⋯) D.snd)⟩",

@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapSheafTruthPullbacks.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFShTrPbQInputOf C),\n  CategoryTheory.IsPullback S.m\n    ((CategoryTheory.Sheaf.isTerminalTerminal S.J CategoryTheory.Limits.Types.isTerminalPUnit).from S.X)\n    (CategoryTheory.Sheaf.χ S.m) (CategoryTheory.Sheaf.truth S.J)",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapSheafTruthPullbacks.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFShTrPbQInputOf C) (t : S.Y ⟶ CategoryTheory.Sheaf.Ω S.J),\n  CategoryTheory.IsPullback S.m\n      ((CategoryTheory.Sheaf.isTerminalTerminal S.J CategoryTheory.Limits.Types.isTerminalPUnit).from S.X) t\n      (CategoryTheory.Sheaf.truth S.J) →\n    t = CategoryTheory.Sheaf.χ S.m",

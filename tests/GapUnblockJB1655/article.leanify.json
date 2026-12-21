@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1655.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (z : JBTruncatedAssociatorOf),\n  CategoryTheory.CategoryStruct.comp (SSet.Truncated.HomotopyCategory.BinaryProduct.associativityIso z.X z.Y z.Z).inv\n      (SSet.Truncated.HomotopyCategory.BinaryProduct.associativityIso z.X z.Y z.Z).hom =\n    CategoryTheory.CategoryStruct.id\n      ((CategoryTheory.prod.associativity z.X.HomotopyCategory z.Y.HomotopyCategory z.Z.HomotopyCategory).functor.comp\n        (((CategoryTheory.Functor.id z.X.HomotopyCategory).prod\n              (SSet.Truncated.HomotopyCategory.BinaryProduct.inverse z.Y z.Z)).comp\n          (SSet.Truncated.HomotopyCategory.BinaryProduct.inverse z.X\n            (CategoryTheory.MonoidalCategoryStruct.tensorObj z.Y z.Z))))",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1655.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (z : JBTruncatedAssociatorOf),\n  CategoryTheory.CategoryStruct.comp (SSet.Truncated.HomotopyCategory.BinaryProduct.associativity'Iso z.X z.Y z.Z).hom\n      (SSet.Truncated.HomotopyCategory.BinaryProduct.associativity'Iso z.X z.Y z.Z).inv =\n    CategoryTheory.CategoryStruct.id\n      ((CategoryTheory.prod.associativity z.X.HomotopyCategory z.Y.HomotopyCategory z.Z.HomotopyCategory).inverse.comp\n        (((SSet.Truncated.HomotopyCategory.BinaryProduct.inverse z.X z.Y).prod\n              (CategoryTheory.Functor.id z.Z.HomotopyCategory)).comp\n          ((SSet.Truncated.HomotopyCategory.BinaryProduct.inverse\n                (CategoryTheory.MonoidalCategoryStruct.tensorObj z.X z.Y) z.Z).comp\n            (SSet.Truncated.mapHomotopyCategory (CategoryTheory.MonoidalCategoryStruct.associator z.X z.Y z.Z).hom))))",

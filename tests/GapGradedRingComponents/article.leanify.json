@@ -97,7 +97,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapGradedRingComponents.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBGradedAddComponent),\n  Sigma.casesOn x fun R snd =>\n    Sigma.casesOn snd fun r snd =>\n      Sigma.casesOn snd fun S snd =>\n        Sigma.casesOn snd fun s snd =>\n          Sigma.casesOn snd fun a snd =>\n            Sigma.casesOn snd fun G snd =>\n              Sigma.casesOn snd fun g snd =>\n                Prod.casesOn snd fun f snd => Sigma.casesOn snd fun n x => ↑((f.gradedAddHom n) x) = f ↑x",
@@ -119,7 +119,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapGradedRingComponents.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBGradedZeroComponent),\n  Sigma.casesOn x fun R snd =>\n    Sigma.casesOn snd fun r snd =>\n      Sigma.casesOn snd fun S snd =>\n        Sigma.casesOn snd fun s snd =>\n          Sigma.casesOn snd fun a snd =>\n            Sigma.casesOn snd fun G snd =>\n              Sigma.casesOn snd fun g snd => Prod.casesOn snd fun f x => ↑(f.gradedZeroRingHom x) = f ↑x",
@@ -141,7 +141,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapGradedRingComponents.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBGradedRingCopy),\n  Sigma.casesOn x fun R snd =>\n    Sigma.casesOn snd fun r snd =>\n      Sigma.casesOn snd fun S snd =>\n        Sigma.casesOn snd fun s snd =>\n          Sigma.casesOn snd fun a snd =>\n            Sigma.casesOn snd fun G snd =>\n              Sigma.casesOn snd fun g snd =>\n                Sigma.casesOn snd fun f snd =>\n                  Sigma.casesOn snd fun u snd => Prod.casesOn snd fun h x => (f.copy u ⋯) x = f x",

@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1351.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (z : JBQuadraticTensorCategoryOf),\n  QuadraticModuleCat.Hom.toIsometry (QuadraticModuleCat.instMonoidalCategory.tensorHom z.f z.g) =\n    (QuadraticModuleCat.Hom.toIsometry z.f).tmul (QuadraticModuleCat.Hom.toIsometry z.g)",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1351.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (z : JBQuadraticTensorCategoryOf),\n  CategoryTheory.MonoidalCategoryStruct.tensorHom z.f z.g = QuadraticModuleCat.instMonoidalCategory.tensorHom z.f z.g",

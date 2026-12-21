@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapYonedaExtensionTransposes.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFYoXtTpQInputOf C),\n  ((CategoryTheory.Presheaf.uliftYonedaAdjunction S.L S.a).homEquiv S.P S.X) S.f =\n    (CategoryTheory.Presheaf.restrictedULiftYonedaHomEquiv S.L S.a S.P S.X) S.f",

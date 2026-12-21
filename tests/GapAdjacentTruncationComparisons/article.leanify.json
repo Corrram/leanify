@@ -97,7 +97,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapAdjacentTruncationComparisons.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBAdjacentTriangleComparison0),\n  Sigma.casesOn x fun C snd =>\n    Sigma.casesOn snd fun c snd =>\n      Sigma.casesOn snd fun a snd =>\n        Sigma.casesOn snd fun u snd =>\n          Sigma.casesOn snd fun fst snd =>\n            PLift.casesOn (motive := fun x =>\n              (z : PLift (CategoryTheory.Limits.HasZeroObject C)) ×\n                  (p : CategoryTheory.Pretriangulated C) × CategoryTheory.Triangulated.TStructure C × ℤ →\n                Prop)\n              fst\n              (fun d snd =>\n                Sigma.casesOn snd fun fst snd =>\n                  PLift.casesOn (motive := fun x =>\n                    (p : CategoryTheory.Pretriangulated C) × CategoryTheory.Triangulated.TStructure C × ℤ → Prop) fst\n                    (fun z snd =>\n                      Sigma.casesOn snd fun p snd =>\n                        Prod.casesOn snd fun t n =>\n                          have e := t.triangleLEGEIsoTriangleLTGE n (n + 1) ⋯;\n                          CategoryTheory.CategoryStruct.comp e.hom e.inv =\n                            CategoryTheory.CategoryStruct.id (t.triangleLEGE n (n + 1) ⋯))\n                    snd)\n              snd",
@@ -119,7 +119,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapAdjacentTruncationComparisons.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBAdjacentTriangleComparison1),\n  Sigma.casesOn x fun C snd =>\n    Sigma.casesOn snd fun c snd =>\n      Sigma.casesOn snd fun a snd =>\n        Sigma.casesOn snd fun u snd =>\n          Sigma.casesOn snd fun fst snd =>\n            PLift.casesOn (motive := fun x =>\n              (z : PLift (CategoryTheory.Limits.HasZeroObject C)) ×\n                  (p : CategoryTheory.Pretriangulated C) × CategoryTheory.Triangulated.TStructure C × ℤ →\n                Prop)\n              fst\n              (fun d snd =>\n                Sigma.casesOn snd fun fst snd =>\n                  PLift.casesOn (motive := fun x =>\n                    (p : CategoryTheory.Pretriangulated C) × CategoryTheory.Triangulated.TStructure C × ℤ → Prop) fst\n                    (fun z snd =>\n                      Sigma.casesOn snd fun p snd =>\n                        Prod.casesOn snd fun t n =>\n                          have e := t.triangleLEGTIsoTriangleLEGE n (n + 1) ⋯;\n                          CategoryTheory.CategoryStruct.comp e.inv e.hom =\n                            CategoryTheory.CategoryStruct.id (t.triangleLEGE n (n + 1) ⋯))\n                    snd)\n              snd",
@@ -141,7 +141,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapAdjacentTruncationComparisons.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBAdjacentTriangleComparison2),\n  Sigma.casesOn x fun C snd =>\n    Sigma.casesOn snd fun c snd =>\n      Sigma.casesOn snd fun a snd =>\n        Sigma.casesOn snd fun u snd =>\n          Sigma.casesOn snd fun fst snd =>\n            PLift.casesOn (motive := fun x =>\n              (z : PLift (CategoryTheory.Limits.HasZeroObject C)) ×\n                  (p : CategoryTheory.Pretriangulated C) × CategoryTheory.Triangulated.TStructure C × ℤ × ℤ →\n                Prop)\n              fst\n              (fun d snd =>\n                Sigma.casesOn snd fun fst snd =>\n                  PLift.casesOn (motive := fun x =>\n                    (p : CategoryTheory.Pretriangulated C) × CategoryTheory.Triangulated.TStructure C × ℤ × ℤ → Prop)\n                    fst\n                    (fun z snd =>\n                      Sigma.casesOn snd fun p snd =>\n                        Prod.casesOn snd fun t snd =>\n                          Prod.casesOn snd fun l n =>\n                            have e := t.truncGELEIsoTruncGELT l n (n + 1) ⋯;\n                            CategoryTheory.CategoryStruct.comp e.hom e.inv =\n                              CategoryTheory.CategoryStruct.id (t.truncGELE l n))\n                    snd)\n              snd",

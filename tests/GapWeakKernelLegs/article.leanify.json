@@ -97,7 +97,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapWeakKernelLegs.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBWeakKernelLeg),\n  Sigma.casesOn x fun C snd =>\n    Sigma.casesOn snd fun c snd =>\n      Sigma.casesOn snd fun z snd =>\n        Sigma.casesOn snd fun X snd =>\n          Sigma.casesOn snd fun Y snd =>\n            Sigma.casesOn snd fun f snd =>\n              Prod.casesOn snd fun fst d =>\n                PLift.casesOn fst fun h =>\n                  CategoryTheory.CategoryStruct.comp ((CategoryTheory.Limits.weakKernelIsWeakKernel f).lift d)\n                      (CategoryTheory.Limits.weakKernel.ι f) =\n                    CategoryTheory.Limits.Fork.ι d",
@@ -119,7 +119,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapWeakKernelLegs.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBWeakKernelTransport0),\n  Sigma.casesOn x fun C snd =>\n    Sigma.casesOn snd fun c snd =>\n      Sigma.casesOn snd fun z snd =>\n        Sigma.casesOn snd fun X snd =>\n          Sigma.casesOn snd fun Y snd =>\n            Sigma.casesOn snd fun f snd =>\n              Sigma.casesOn snd fun g snd =>\n                Sigma.casesOn snd fun a snd =>\n                  Prod.casesOn snd fun h d =>\n                    CategoryTheory.CategoryStruct.comp\n                        ((CategoryTheory.Preadditive.isWeakLimitForkOfKernelFork h).lift d)\n                        (CategoryTheory.Limits.Fork.ι a) =\n                      d.ι",
@@ -141,7 +141,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapWeakKernelLegs.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBWeakKernelTransport1),\n  Sigma.casesOn x fun C snd =>\n    Sigma.casesOn snd fun c snd =>\n      Sigma.casesOn snd fun z snd =>\n        Sigma.casesOn snd fun X snd =>\n          Sigma.casesOn snd fun Y snd =>\n            Sigma.casesOn snd fun f snd =>\n              Sigma.casesOn snd fun g snd =>\n                Sigma.casesOn snd fun a snd =>\n                  Prod.casesOn snd fun h d =>\n                    CategoryTheory.CategoryStruct.comp\n                        ((CategoryTheory.Preadditive.isWeakLimitKernelForkOfFork h).lift d) a.ι =\n                      CategoryTheory.Limits.Fork.ι d",

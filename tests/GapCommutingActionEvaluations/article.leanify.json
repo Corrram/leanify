@@ -97,7 +97,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapCommutingActionEvaluations.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (D : MulCommutingActionInput), ⟨D, (SMulCommClass.toMulActionHom D.M D.X D.n) D.x⟩ = ⟨D, D.n • D.x⟩",
@@ -119,7 +119,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapCommutingActionEvaluations.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (D : MulCommutingActionInput),\n  ⟨D, (SMulCommClass.toDistribMulActionHom D.M D.X D.n) D.x⟩ = ⟨D, (SMulCommClass.toMulActionHom D.M D.X D.n) D.x⟩",
@@ -141,7 +141,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapCommutingActionEvaluations.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (D : AddCommutingActionInput), ⟨D, (VAddCommClass.toAddActionHom D.M D.X D.n) D.x⟩ = ⟨D, D.n +ᵥ D.x⟩",

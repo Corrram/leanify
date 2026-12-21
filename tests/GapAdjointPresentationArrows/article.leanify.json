@@ -97,7 +97,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapAdjointPresentationArrows.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBAdjointInjectivePresentation),\n  Sigma.casesOn x fun C snd =>\n    Sigma.casesOn snd fun c snd =>\n      Sigma.casesOn snd fun F snd =>\n        Sigma.casesOn snd fun G snd =>\n          Sigma.casesOn snd fun X snd =>\n            Prod.casesOn snd fun u snd =>\n              Prod.casesOn snd fun fst P =>\n                PLift.casesOn fst fun h => CategoryTheory.Mono (u.mapInjectivePresentation X P).f",
@@ -119,7 +119,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapAdjointPresentationArrows.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBAdjointProjectivePresentation),\n  Sigma.casesOn x fun C snd =>\n    Sigma.casesOn snd fun c snd =>\n      Sigma.casesOn snd fun F snd =>\n        Sigma.casesOn snd fun G snd =>\n          Sigma.casesOn snd fun X snd =>\n            Prod.casesOn snd fun u snd =>\n              Prod.casesOn snd fun fst P =>\n                PLift.casesOn fst fun h => CategoryTheory.Epi (u.mapProjectivePresentation X P).f",
@@ -141,7 +141,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapAdjointPresentationArrows.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBReflectedInjectivePresentation),\n  Sigma.casesOn x fun C snd =>\n    Sigma.casesOn snd fun c snd =>\n      Sigma.casesOn snd fun F snd =>\n        Sigma.casesOn snd fun G snd =>\n          Sigma.casesOn snd fun X snd =>\n            Prod.casesOn snd fun u snd =>\n              Prod.casesOn snd fun fst snd =>\n                PLift.casesOn fst fun h =>\n                  Prod.casesOn snd fun fst P =>\n                    PLift.casesOn fst fun r => CategoryTheory.Mono (u.injectivePresentationOfMap X P).f",

@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapJoinEdgeTransformations.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (A : JFJnEgTrQInputOf C),\n  (CategoryTheory.Join.edgeTransform C ↑A.fst).app A.snd = CategoryTheory.Join.edge A.snd.1 A.snd.2",

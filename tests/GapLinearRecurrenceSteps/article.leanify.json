@@ -44,7 +44,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapLinearRecurrenceSteps.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (D : RecurrenceSolutionInput), ⟨D, D.E.tupleSucc ⇑(D.E.basis.repr D.u)⟩ = ⟨D, D.E.tupleSucc (D.E.toInit D.u)⟩",

@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapCompositeSpanLifting.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFCoSpanLiftQInputOf C),\n  let c := CategoryTheory.Span.SpanBicat.compPullbackCone S.L S.R;\n  have k := CategoryTheory.Span.SpanBicat.compLift S.f S.g ⋯ ⋯ ⋯;\n  CategoryTheory.CategoryStruct.comp k.hom c.fst = S.f ∧ CategoryTheory.CategoryStruct.comp k.hom c.snd = S.g",

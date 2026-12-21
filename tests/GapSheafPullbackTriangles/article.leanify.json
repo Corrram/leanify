@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapSheafPullbackTriangles.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFShPbTrQInputOf C),\n  let F := S.G.sheafPullback S.A S.J S.K;\n  have e := S.G.sheafAdjunctionContinuous S.A S.J S.K;\n  CategoryTheory.CategoryStruct.comp (F.map (e.unit.app S.X)) (e.counit.app (F.obj S.X)) =\n    CategoryTheory.CategoryStruct.id (F.obj ((CategoryTheory.Functor.id (CategoryTheory.Sheaf S.J S.A)).obj S.X))",

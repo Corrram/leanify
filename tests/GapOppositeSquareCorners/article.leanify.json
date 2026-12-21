@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapOppositeSquareCorners.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFOpSqCorQInputOf C),\n  (CategoryTheory.Square.opFunctor.map S.f.op).τ₁ = S.f.τ₄.op",

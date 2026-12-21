@@ -97,7 +97,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapCocycleCompositionTransport.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] [inst_1 : CategoryTheory.Preadditive C] (x : CocyclePrePair C),\n  (let m := x.snd.snd.snd.fst;\n    have y := x.snd.snd.snd.snd;\n    ⟨x.fst, ⟨x.snd.snd.fst, ⟨m, CochainComplex.HomComplex.Cocycle.equivHomShift.symm (y.2.precomp y.1)⟩⟩⟩) =\n    let m := x.snd.snd.snd.fst;\n    have y := x.snd.snd.snd.snd;\n    ⟨x.fst,\n      ⟨x.snd.snd.fst,\n        ⟨m, CategoryTheory.CategoryStruct.comp y.1 (CochainComplex.HomComplex.Cocycle.equivHomShift.symm y.2)⟩⟩⟩",
@@ -119,7 +119,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapCocycleCompositionTransport.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] [inst_1 : CategoryTheory.Preadditive C] (x : CocyclePostPair C),\n  (let m := x.snd.snd.snd.fst;\n    have y := x.snd.snd.snd.snd;\n    ⟨x.fst, ⟨x.snd.snd.fst, ⟨m, CochainComplex.HomComplex.Cocycle.equivHomShift.symm (y.1.postcomp y.2)⟩⟩⟩) =\n    let m := x.snd.snd.snd.fst;\n    have y := x.snd.snd.snd.snd;\n    ⟨x.fst,\n      ⟨x.snd.snd.fst,\n        ⟨m,\n          CategoryTheory.CategoryStruct.comp (CochainComplex.HomComplex.Cocycle.equivHomShift.symm y.1)\n            ((CategoryTheory.shiftFunctor (CochainComplex C ℤ) m).map y.2)⟩⟩⟩",

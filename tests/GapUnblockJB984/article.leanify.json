@@ -97,7 +97,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB984.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (E : Type) [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E] (z : JBProductChartPairOf E),\n  (↑((z.Z.localTriv z.i).prod (z.Z.localTriv z.j)) ⟨z.b, (z.v, z.w)⟩).2.1 = (↑(z.Z.localTriv z.i) ⟨z.b, z.v⟩).2",
@@ -119,7 +119,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB984.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (E : Type) [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E] (z : JBProductChartPairOf E),\n  (Bundle.Trivialization.Prod.toFun' (z.Z.localTriv z.i) (z.Z.localTriv z.j) ⟨z.b, (z.v, z.w)⟩).2.2 =\n    (↑(z.Z.localTriv z.j) ⟨z.b, z.w⟩).2",
@@ -141,7 +141,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB984.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (E : Type) [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E] (z : JBProductChartPairOf E),\n  have e := z.Z.localTriv z.i;\n  have d := z.Z.localTriv z.j;\n  Bundle.Trivialization.Prod.invFun' e d (Bundle.Trivialization.Prod.toFun' e d ⟨z.b, (z.v, z.w)⟩) = ⟨z.b, (z.v, z.w)⟩",

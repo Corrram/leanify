@@ -96,7 +96,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1088.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (z : JBOpenOverOf),\n  z.w (z.U.sheafEquivOver.functor.obj (CategoryTheory.Sheaf.over z.R z.U)) = z.w (z.U.sheafRestrict.obj z.R)",
@@ -117,7 +117,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1088.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (z : JBOpenOverOf),\n  z.U.overPullbackSheafEquivOver.hom.app z.R =\n    CategoryTheory.CategoryStruct.id\n      ((((Opens.grothendieckTopology ↑z.X).overPullback RingCat z.U).comp z.U.sheafEquivOver.functor).obj z.R)",
@@ -138,7 +138,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1088.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (z : JBOpenOverOf),\n  have i := z.U.sheafRestrictSheafEquivOver.app z.R;\n  CategoryTheory.CategoryStruct.comp i.hom i.inv =\n    CategoryTheory.CategoryStruct.id ((z.U.sheafRestrict.comp z.U.sheafEquivOver.inverse).obj z.R)",

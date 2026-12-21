@@ -148,7 +148,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB877.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (z : JBTopFamilyOf),\n  CategoryTheory.CategoryStruct.comp ((z.X z.i).prodIsoProd (z.X z.j)).hom TopCat.prodFst =\n    CategoryTheory.Limits.prod.fst",
@@ -169,7 +169,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB877.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (z : JBTopFamilyOf),\n  CategoryTheory.CategoryStruct.comp ((z.X z.i).prodIsoProd (z.X z.j)).hom TopCat.prodSnd =\n    CategoryTheory.Limits.prod.snd",
@@ -191,7 +191,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB877.Proofs",
    "meaningful": "True",
    "lean": "∀ (z : JBTopFamilyOf), ((z.X z.i).prodBinaryFan (z.X z.j)).fst = TopCat.prodFst",
    "justification": "GapUnblockJB877.Proofs.proof2",
@@ -211,7 +211,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB877.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (z : JBTopFamilyOf),\n  (CategoryTheory.ConcreteCategory.hom ((z.X z.i).binaryCofan (z.X z.j)).inl) (z.p z.i) = Sum.inl (z.p z.i)",
@@ -232,7 +232,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB877.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (z : JBTopFamilyOf),\n  (CategoryTheory.ConcreteCategory.hom ((z.X z.i).binaryCofan (z.X z.j)).inr) (z.p z.j) = Sum.inr (z.p z.j)",

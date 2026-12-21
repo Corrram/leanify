@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1805.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (E : Type) [inst : TopologicalSpace E] (z : JBHullFixedChoiceOf E),\n  have x := z.c;\n  PrimitiveSpectrum.hull z.T (OrderDual.ofDual ((PrimitiveSpectrum.gi ⋯).choice z.S ⋯)) = z.S",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1805.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (E : Type) [inst : TopologicalSpace E] (z : JBHullFixedChoiceOf E),\n  have x := z.c;\n  PrimitiveSpectrum.kernel (PrimitiveSpectrum.hull z.T (OrderDual.ofDual ((PrimitiveSpectrum.gi ⋯).choice z.S ⋯))) =\n    OrderDual.ofDual ((PrimitiveSpectrum.gi ⋯).choice z.S ⋯)",

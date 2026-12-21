@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapFiniteIntegralCoefficients.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (X : Type) (f : FiniteIntegralFamily X), FreeAbelianGroup.toFinsupp (Finsupp.toFreeAbelianGroup f) = f",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapFiniteIntegralCoefficients.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (X : Type) (f : FreeAbelianGroup X), Finsupp.toFreeAbelianGroup (FreeAbelianGroup.toFinsupp f) = f",

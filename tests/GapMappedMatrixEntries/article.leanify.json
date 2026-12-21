@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapMappedMatrixEntries.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] [inst_1 : CategoryTheory.Preadditive C] (S : JFMpMtEnQInputOf C),\n  S.F.mapMat_.map S.f S.i S.j = S.F.map (S.f S.i S.j)",

@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapMapsFromGlobalSections.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBProjGlobalCover),\n  Sigma.casesOn x fun R snd =>\n    Sigma.casesOn snd fun A snd =>\n      Sigma.casesOn snd fun g snd =>\n        Sigma.casesOn snd fun X snd =>\n          Sigma.casesOn snd fun f snd =>\n            Prod.casesOn snd fun h x =>\n              let U := AlgebraicGeometry.Proj.openCoverOfMapIrrelevantEqTop A f ⋯;\n              x ∈ Set.range ⇑(U.f (AlgebraicGeometry.Scheme.Cover.idx U x))",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapMapsFromGlobalSections.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBProjGlobalChart),\n  Sigma.casesOn x fun R snd =>\n    Sigma.casesOn snd fun A snd =>\n      Sigma.casesOn snd fun g snd =>\n        Sigma.casesOn snd fun X snd =>\n          Sigma.casesOn snd fun f snd =>\n            Prod.casesOn snd fun h snd =>\n              Sigma.casesOn snd fun n snd =>\n                Subtype.casesOn snd fun r k =>\n                  AlgebraicGeometry.Scheme.Hom.resLE (AlgebraicGeometry.Proj.fromOfGlobalSections A f ⋯)\n                      (AlgebraicGeometry.Proj.basicOpen A r) (X.basicOpen (f r)) ⋯ =\n                    AlgebraicGeometry.Proj.toBasicOpenOfGlobalSections A f ⋯ ⋯ k",

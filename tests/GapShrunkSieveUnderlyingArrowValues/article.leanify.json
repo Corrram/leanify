@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapShrunkSieveUnderlyingArrowValues.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFShSiUnArVQInputOf C),\n  ↑((CategoryTheory.ConcreteCategory.hom (S.V.shrinkFunctorIsoFunctor.hom.app S.Y)) S.f) =\n    CategoryTheory.shrinkYonedaObjObjEquiv ↑S.f",

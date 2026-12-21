@@ -149,7 +149,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB881.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (z : JBDiscreteFiniteOf), (Profinite.Extend.cone (CategoryTheory.Functor.id Profinite) z.S).pt = z.S",
@@ -171,7 +171,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB881.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (z : JBDiscreteFiniteOf), z.S.asLimit'.lift z.S.asLimitCone' = CategoryTheory.CategoryStruct.id z.S.asLimitCone'.pt",
@@ -193,7 +193,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB881.Proofs",
    "meaningful": "True",
    "lean": "∀ (z : JBDiscreteFiniteOf), z.S.lim'.cone = z.S.asLimitCone'",
    "justification": "GapUnblockJB881.Proofs.proof2",
@@ -214,7 +214,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB881.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (z : JBDiscreteFiniteOf),\n  (Profinite.Extend.isLimitCone z.S.asLimitCone (CategoryTheory.Functor.id Profinite) z.S.asLimit z.S.asLimit).lift\n      z.S.asLimitCone' =\n    z.S.lim'.isLimit.lift z.S.asLimitCone'",
@@ -236,7 +236,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB881.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (z : JBDiscreteFiniteOf),\n  (Profinite.Extend.isColimitCocone z.S.asLimitCone (CategoryTheory.Functor.id Profiniteᵒᵖ) z.S.asLimit\n          z.S.asLimit.op).desc\n      (Profinite.Extend.cocone (CategoryTheory.Functor.id Profiniteᵒᵖ) z.S) =\n    CategoryTheory.CategoryStruct.id\n      (Profinite.Extend.cocone (CategoryTheory.Functor.id Profiniteᵒᵖ) z.S.asLimitCone.pt).pt",

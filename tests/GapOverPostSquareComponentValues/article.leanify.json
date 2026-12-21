@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapOverPostSquareComponentValues.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFOvPoSqCoVQInputOf C),\n  (CategoryTheory.TwoSquare.overPost S.F S.X).app S.Y = CategoryTheory.CategoryStruct.id (S.F.obj S.Y.left)",

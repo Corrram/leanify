@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapCompatibleYonedaCoconeValues.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFCoYoCoVaQInputOf C),\n  (S.R.compatibleYonedaFamily_toCocone S.W S.x ⋯).ι.app { obj := CategoryTheory.Over.mk S.f, property := ⋯ } = S.x S.f ⋯",

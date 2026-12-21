@@ -240,7 +240,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapGeneratingSubsetPresentations.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (R : Type) [inst : CommRing R] (A : Type) [inst_1 : CommRing A] [inst_2 : Algebra R A]\n  (S : AlgebraGeneratingSubset R A), Set.range ⟨↑↑S, Algebra.Generators.ofSet ⋯⟩.snd.val = ↑S",
@@ -262,7 +262,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapGeneratingSubsetPresentations.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (R : Type) [inst : CommRing R] (A : Type) [inst_1 : CommRing A] [inst_2 : Algebra R A] (G : GeneratorFamilyData R A),\n  Set.range ⟨G.fst, Algebra.Generators.ofSurjective G.snd.val ⋯⟩.snd.val = Set.range G.snd.val",
@@ -284,7 +284,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapGeneratingSubsetPresentations.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (R : Type) [inst : CommRing R] (A : Type) [inst_1 : CommRing A] [inst_2 : Algebra R A] (G : GeneratorFamilyData R A),\n  Set.range ⟨G.fst, Algebra.Generators.ofAlgHom (MvPolynomial.aeval G.snd.val) ⋯⟩.snd.val = Set.range G.snd.val",
@@ -306,7 +306,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapGeneratingSubsetPresentations.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (R : Type) [inst : CommRing R] (A : Type) [inst_1 : CommRing A] [inst_2 : Algebra R A] (G : GeneratorFamilyData R A)\n  (e : GeneratorReordering R A),\n  e.fst = G → Set.range ⟨e.fst.fst, e.fst.snd.reindex e.snd⟩.snd.val = Set.range G.snd.val",
@@ -328,7 +328,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapGeneratingSubsetPresentations.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (R : Type) [inst : CommRing R] (A : Type) [inst_1 : CommRing A] [inst_2 : Algebra R A] (G : GeneratorFamilyData R A)\n  (D : GeneratorEnlargement R A),\n  D.fst = G →\n    Set.range ⟨D.fst.fst ⊕ D.snd.fst, D.fst.snd.extend D.snd.snd⟩.snd.val =\n      Set.range D.fst.snd.val ∪ Set.range D.snd.snd",

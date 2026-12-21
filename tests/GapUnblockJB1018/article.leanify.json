@@ -122,7 +122,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1018.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (z : JBAlgebraFamilyOf),\n  z.w\n      (((LinearAlgebra.FreeProduct.lift ↑z.R fun j => ↑(z.A j)) fun {i} => z.F)\n        ((LinearAlgebra.FreeProduct.ι (↑z.R) (fun j => ↑(z.A j)) z.i) z.a)) =\n    z.w (z.F z.a)",
@@ -144,7 +144,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1018.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (z : JBAlgebraFamilyOf),\n  ((LinearAlgebra.FreeProduct.lift ↑z.R fun j => ↑(z.A j)) fun {i} => z.F).comp\n      (LinearAlgebra.FreeProduct.ι (↑z.R) (fun j => ↑(z.A j)) z.i) =\n    z.F",
@@ -166,7 +166,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1018.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (z : JBAlgebraFamilyOf),\n  ((LinearAlgebra.FreeProduct.lift ↑z.R fun j => ↑(z.A j)) fun {i} => z.F)\n      ((algebraMap (↑z.R) (LinearAlgebra.FreeProduct ↑z.R fun j => ↑(z.A j))) z.r) =\n    (algebraMap ↑z.R ↑z.B) z.r",
@@ -188,7 +188,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1018.Proofs",
    "meaningful": "True",
    "lean": "∀ (z : JBAlgebraFamilyOf), (LinearAlgebra.FreeProduct.of ↑z.R fun j => ↑(z.A j)) 1 = 1",
    "justification": "GapUnblockJB1018.Proofs.proof3",

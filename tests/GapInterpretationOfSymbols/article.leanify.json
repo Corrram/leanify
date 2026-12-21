@@ -97,7 +97,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapInterpretationOfSymbols.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBConstantInterpretation),\n  Sigma.casesOn x fun L snd =>\n    Prod.casesOn snd fun s snd => Prod.casesOn snd fun c v => FirstOrder.Language.Term.realize v c.term = ↑c",
@@ -119,7 +119,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapInterpretationOfSymbols.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBFunctionInterpretationOne),\n  Sigma.casesOn x fun L snd =>\n    Prod.casesOn snd fun s snd =>\n      Prod.casesOn snd fun f snd =>\n        Prod.casesOn snd fun t v =>\n          FirstOrder.Language.Term.realize v (f.apply₁ t) =\n            FirstOrder.Language.Structure.funMap f ![FirstOrder.Language.Term.realize v t]",
@@ -141,7 +141,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapInterpretationOfSymbols.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBFunctionInterpretationTwo),\n  Sigma.casesOn x fun L snd =>\n    Prod.casesOn snd fun s snd =>\n      Prod.casesOn snd fun f snd =>\n        Prod.casesOn snd fun t snd =>\n          Prod.casesOn snd fun u v =>\n            FirstOrder.Language.Term.realize v (f.apply₂ t u) =\n              FirstOrder.Language.Structure.funMap f\n                ![FirstOrder.Language.Term.realize v t, FirstOrder.Language.Term.realize v u]",

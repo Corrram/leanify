@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapCostructuredSliceLegValues.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFCsSlLgVaQInputOf C),\n  ((CategoryTheory.CostructuredArrow.costructuredArrowToOverEquivalence S.F S.Y).functor.obj S.Z).hom =\n    CategoryTheory.Over.Hom.left S.Z.hom",

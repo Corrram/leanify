@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapConeIdealCoordinates.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBConeIntegerPoint),\n  Sigma.casesOn x fun R snd =>\n    Sigma.casesOn snd fun r snd =>\n      Sigma.casesOn snd fun fst snd =>\n        PLift.casesOn (motive := fun x =>\n          (J : ↥(nonZeroDivisors (Ideal (NumberField.RingOfIntegers R)))) ×\n              ↑(NumberField.mixedEmbedding.fundamentalCone.idealSet R J) →\n            Prop)\n          fst\n          (fun a snd =>\n            Sigma.casesOn snd fun J x => ↑(NumberField.mixedEmbedding.fundamentalCone.idealSetMap R J x) = ↑x)\n          snd",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapConeIdealCoordinates.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBIdealPointNorm),\n  Sigma.casesOn x fun R snd =>\n    Sigma.casesOn snd fun r snd =>\n      Sigma.casesOn snd fun fst snd =>\n        PLift.casesOn (motive := fun x =>\n          (J : ↥(nonZeroDivisors (Ideal (NumberField.RingOfIntegers R)))) ×\n              (n : ℕ) × { x_1 // NumberField.mixedEmbedding.norm ↑x_1 = ↑n } →\n            Prop)\n          fst\n          (fun a snd =>\n            Sigma.casesOn snd fun J snd =>\n              Sigma.casesOn snd fun n x =>\n                have e := NumberField.mixedEmbedding.fundamentalCone.idealSetEquivNorm R J n;\n                e.symm (e x) = x)\n          snd",

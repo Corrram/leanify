@@ -97,7 +97,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapWittInverseCoefficients.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBWittUnitValue), Sigma.casesOn x fun f snd => Sigma.casesOn snd fun a h => ↑(WittVector.mkUnit ⋯) = f",
@@ -119,7 +119,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapWittInverseCoefficients.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBWittUnitRecursion),\n  Sigma.casesOn x fun f snd =>\n    Sigma.casesOn snd fun a snd =>\n      Prod.casesOn snd fun h n =>\n        (↑(WittVector.mkUnit ⋯)⁻¹).coeff (n + 1) =\n          WittVector.succNthValUnits n a f fun i => WittVector.inverseCoeff a f ↑i",
@@ -141,7 +141,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapWittInverseCoefficients.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBWittPrimeQuotient),\n  have f := x;\n  WittVector.quotientPEquiv (Quot.mk (⇑(Submodule.quotientRel (Ideal.span {↑2}))) f) = WittVector.constantCoeff f",

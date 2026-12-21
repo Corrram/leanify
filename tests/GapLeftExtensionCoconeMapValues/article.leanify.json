@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapLeftExtensionCoconeMapValues.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFLeKanCoMaVQInputOf C),\n  ((CategoryTheory.Functor.LeftExtension.coconeAtFunctor S.L S.F S.X).map S.α).hom =\n    (CategoryTheory.StructuredArrow.Hom.right S.α).app S.X",

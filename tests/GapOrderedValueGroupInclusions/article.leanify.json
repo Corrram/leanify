@@ -44,7 +44,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapOrderedValueGroupInclusions.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (D : OrderedValueGroupPoint),\n  ⟨D, (MonoidWithZeroHom.ValueGroup₀.orderMonoidWithZeroHom D.f) D.x⟩ = ⟨D, (WithZero.map' D.f.valueGroup.subtype) D.x⟩",

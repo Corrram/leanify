@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapSquareLeftExtensionValues.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFSqLfExQInputOf C),\n  (CategoryTheory.StructuredArrow.right (S.E.compTwoSquare S.w)).obj S.X =\n    (CategoryTheory.StructuredArrow.right S.E).obj (S.B.obj S.X)",

@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapPlusLimitTestLegs.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (A : JFPlLmTstQCoverOf C),\n  CategoryTheory.CategoryStruct.comp (CategoryTheory.GrothendieckTopology.liftToDiagramLimitObj A.F A.E)\n      (CategoryTheory.Limits.Multiequalizer.ι (A.W.index (CategoryTheory.Limits.limit A.F)) A.i) =\n    CategoryTheory.GrothendieckTopology.liftToDiagramLimitObjAux A.F A.E A.i",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapPlusLimitTestLegs.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (A : JFPlLmTstQFiniteOf C),\n  CategoryTheory.CategoryStruct.comp (CategoryTheory.GrothendieckTopology.liftToPlusObjLimitObj A.F A.X A.S)\n      ((A.J.plusMap (CategoryTheory.Limits.limit.π A.F A.k)).app (Opposite.op A.X)) =\n    A.S.π.app A.k",

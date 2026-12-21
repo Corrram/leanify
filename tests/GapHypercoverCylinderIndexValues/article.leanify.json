@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapHypercoverCylinderIndexValues.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFHyCyInVaQInputOf C),\n  (CategoryTheory.PreOneHypercover.cylinderHomotopy S.f S.g).H S.i = S.i.snd",

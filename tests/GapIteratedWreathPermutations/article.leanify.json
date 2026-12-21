@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapIteratedWreathPermutations.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBWreathPermutationProduct),\n  Sigma.casesOn x fun G snd =>\n    Sigma.casesOn snd fun g snd =>\n      Sigma.casesOn snd fun n snd =>\n        Prod.casesOn snd fun x y =>\n          have f := iteratedWreathToPermHom G n;\n          f (x * y) = f x * f y",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapIteratedWreathPermutations.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBSylowWreathComparison),\n  Sigma.casesOn x fun p snd =>\n    Sigma.casesOn snd fun fst snd =>\n      PLift.casesOn fst fun h =>\n        Sigma.casesOn snd fun n snd =>\n          Sigma.casesOn snd fun A snd =>\n            Sigma.casesOn snd fun i snd =>\n              Sigma.casesOn snd fun u snd =>\n                Sigma.casesOn snd fun G snd =>\n                  Sigma.casesOn snd fun g snd =>\n                    Sigma.casesOn snd fun j snd =>\n                      Sigma.casesOn snd fun v snd =>\n                        Sigma.casesOn snd fun P x =>\n                          have e := Sylow.mulEquivIteratedWreathProduct p n A ⋯ G ⋯ P;\n                          e.symm (e x) = x",

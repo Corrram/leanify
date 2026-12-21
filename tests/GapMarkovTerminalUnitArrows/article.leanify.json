@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapMarkovTerminalUnitArrows.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFMaTeUnVlQInputOf C),\n  have i := CategoryTheory.MarkovCategory.isTerminalUnit;\n  ∀ (f : S.X ⟶ CategoryTheory.MonoidalCategoryStruct.tensorUnit C), i.from S.X = f",

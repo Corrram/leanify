@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1727.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (z : JBQuasicategoryCounitOf),\n  SSet.QCat.forgetEnrichment.equiv.inverse.map (CategoryTheory.CategoryStruct.id z.X) =\n    CategoryTheory.CategoryStruct.id (SSet.QCat.forgetEnrichment.equiv.inverse.obj z.X)",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1727.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (z : JBQuasicategoryCounitOf),\n  SSet.QCat.forgetEnrichment.equiv.functor.map\n      (CategoryTheory.CategoryStruct.id (SSet.QCat.forgetEnrichment.equiv.inverse.obj z.X)) =\n    CategoryTheory.CategoryStruct.id\n      (SSet.QCat.forgetEnrichment.equiv.functor.obj (SSet.QCat.forgetEnrichment.equiv.inverse.obj z.X))",

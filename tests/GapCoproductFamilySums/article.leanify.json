@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapCoproductFamilySums.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBSumCofanComparison),\n  Sigma.casesOn x fun C snd =>\n    Sigma.casesOn snd fun c snd =>\n      Sigma.casesOn snd fun I snd =>\n        Sigma.casesOn snd fun J snd =>\n          Sigma.casesOn snd fun X snd =>\n            Sigma.casesOn snd fun a snd =>\n              Sigma.casesOn snd fun d snd =>\n                Sigma.casesOn snd fun e snd =>\n                  Prod.casesOn snd fun h snd =>\n                    Prod.casesOn snd fun k l =>\n                      (CategoryTheory.Limits.MonoCoprod.isColimitBinaryCofanSum a d e h k l).desc\n                          (CategoryTheory.Limits.MonoCoprod.binaryCofanSum a d e k l) =\n                        CategoryTheory.CategoryStruct.id (CategoryTheory.Limits.MonoCoprod.binaryCofanSum a d e k l).pt",

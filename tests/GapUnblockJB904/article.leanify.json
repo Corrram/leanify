@@ -149,7 +149,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB904.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (z : JBOpenOverlapOf C),\n  z.w ((TopCat.Presheaf.SheafCondition.pairwiseToOpensLeCover z.U).obj (CategoryTheory.Pairwise.pair z.a z.b)).obj =\n    z.w (z.U z.a ⊓ z.U z.b)",
@@ -171,7 +171,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB904.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (z : JBOpenOverlapOf C),\n  (TopCat.Presheaf.SheafCondition.pairwiseToOpensLeCoverMap z.U (CategoryTheory.Pairwise.Hom.left z.a z.b)).hom =\n    CategoryTheory.homOfLE ⋯",
@@ -193,7 +193,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB904.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (z : JBOpenOverlapOf C),\n  (TopCat.Presheaf.SheafCondition.pairwiseDiagramIso z.U).hom.app (CategoryTheory.Pairwise.pair z.a z.b) =\n    CategoryTheory.CategoryStruct.id ((CategoryTheory.Pairwise.diagram z.U).obj (CategoryTheory.Pairwise.pair z.a z.b))",
@@ -215,7 +215,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB904.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (z : JBOpenOverlapOf C),\n  (TopCat.Presheaf.SheafCondition.pairwiseCoconeIso z.U).hom.hom =\n    CategoryTheory.CategoryStruct.id (CategoryTheory.Pairwise.cocone z.U).op.pt",
@@ -237,7 +237,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB904.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (z : JBOpenOverlapOf C),\n  Function.Bijective ⇑(TopCat.Presheaf.isLimitOpensLeCoverEquivPairwise z.F.obj z.U)",

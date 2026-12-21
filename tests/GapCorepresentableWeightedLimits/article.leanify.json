@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapCorepresentableWeightedLimits.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (A : JFCoWtLmQInputOf C),\n  have e := CategoryTheory.Limits.weightedLimObjCoyonedaObjIso A.snd.1;\n  CategoryTheory.CategoryStruct.comp (e.hom.app A.snd.2) (e.inv.app A.snd.2) =\n    CategoryTheory.CategoryStruct.id ((CategoryTheory.coyoneda.obj (Opposite.op A.snd.1)).weightedLimObj.obj A.snd.2)",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapCorepresentableWeightedLimits.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (A : JFCoWtLmQInputOf C),\n  have e := CategoryTheory.Limits.weightedLimObjCoyonedaObjIso A.snd.1;\n  CategoryTheory.CategoryStruct.comp (e.inv.app A.snd.2) (e.hom.app A.snd.2) =\n    CategoryTheory.CategoryStruct.id (((CategoryTheory.evaluation (↑A.fst) C).obj A.snd.1).obj A.snd.2)",

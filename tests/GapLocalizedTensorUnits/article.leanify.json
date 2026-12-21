@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapLocalizedTensorUnits.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFLcTsUnQInputOf C),\n  CategoryTheory.IsIso ((CategoryTheory.Localization.Monoidal.leftUnitor S.L S.W S.e).hom.app S.X)",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapLocalizedTensorUnits.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFLcTsUnQInputOf C),\n  CategoryTheory.IsIso ((CategoryTheory.Localization.Monoidal.rightUnitor S.L S.W S.e).hom.app S.X)",

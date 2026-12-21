@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapAdjointBicategoryIsoComponents.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallBicategory C] (S : JFAdBiIsCQInputOf C),\n  (CategoryTheory.Bicategory.Adj.lIso S.e).hom = S.e.hom.τl ∧ (CategoryTheory.Bicategory.Adj.rIso S.e).hom = S.e.inv.τr",

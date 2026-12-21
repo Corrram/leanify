@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUncurriedUniversalCones.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (A : JFUnCuUnQConeInputOf C),\n  (CategoryTheory.Limits.coneOfConeUncurryIsLimit A.h A.p).lift (CategoryTheory.Limits.coneOfConeUncurry A.h A.t) =\n    CategoryTheory.CategoryStruct.id (CategoryTheory.Limits.coneOfConeUncurry A.h A.t).pt",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUncurriedUniversalCones.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (A : JFUnCuUnQCoconeInputOf C),\n  (CategoryTheory.Limits.coconeOfCoconeUncurryIsColimit A.h A.p).desc\n      (CategoryTheory.Limits.coconeOfCoconeUncurry A.h A.t) =\n    CategoryTheory.CategoryStruct.id (CategoryTheory.Limits.coconeOfCoconeUncurry A.h A.t).pt",

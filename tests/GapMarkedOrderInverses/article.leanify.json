@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapMarkedOrderInverses.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (D : OrderedMulMarkedInverseInput),\n  ⟨D, OrderMonoidIso.Simps.symm_apply D.e (OrderMonoidIso.Simps.apply D.e D.v)⟩ = ⟨D, D.v⟩",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapMarkedOrderInverses.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (D : OrderedAddMarkedInverseInput),\n  ⟨D, OrderAddMonoidIso.Simps.symm_apply D.e (OrderAddMonoidIso.Simps.apply D.e D.v)⟩ = ⟨D, D.v⟩",

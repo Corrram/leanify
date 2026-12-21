@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapRegularAdjunctionUnitLifts.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFReAdUnLQInputOf C),\n  (CategoryTheory.LiftRightAdjoint.unitEqualises S.e S.h S.X).lift\n      (CategoryTheory.Limits.Fork.ofι (S.e.unit.app S.X) ⋯) =\n    CategoryTheory.CategoryStruct.id S.X",

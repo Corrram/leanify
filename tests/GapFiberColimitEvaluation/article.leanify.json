@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapFiberColimitEvaluation.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFFbClEvQInputOf C),\n  ((CategoryTheory.Limits.fiberwiseColim S.F C).obj S.G).obj S.X =\n    CategoryTheory.Limits.colimit ((CategoryTheory.Grothendieck.ι S.F S.X).comp S.G)",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapFiberColimitEvaluation.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFFbClEvQInputOf C),\n  (CategoryTheory.Limits.fiberwiseColimit S.G).obj S.X =\n    CategoryTheory.Limits.colimit ((CategoryTheory.Grothendieck.ι S.F S.X).comp S.G)",

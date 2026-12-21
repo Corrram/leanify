@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapDenseRestrictionEquivalences.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFDnRsEqQInputOf C),\n  (CategoryTheory.Functor.IsDenseSubsite.sheafEquiv S.J S.K S.G S.A).inverse.obj S.P =\n    (S.G.sheafPushforwardContinuous S.A S.J S.K).obj S.P",

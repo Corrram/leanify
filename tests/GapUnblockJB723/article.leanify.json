@@ -97,7 +97,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB723.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (X : Type) [inst : MeasurableSpace X] (z : JBJoinedHistoryOf X),\n  Finset.restrict₂ ⋯ (IicProdIoc z.a z.b (z.x, z.y)) = z.x",
@@ -119,7 +119,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB723.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (X : Type) [inst : MeasurableSpace X] (z : JBJoinedHistoryOf X),\n  Finset.restrict₂ ⋯ (IicProdIoc z.a z.b (z.x, z.y)) = z.y",
@@ -141,7 +141,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB723.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (X : Type) [inst : MeasurableSpace X] (z : JBCurriedArrayOf X) (i : Fin z.n) (j : Fin (z.k i)),\n  (MeasurableEquiv.piCurry fun i x => X) z.x i j = z.x ⟨i, j⟩",

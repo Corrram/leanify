@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapFlatRankTransport.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBCategoricalFlatness),\n  Sigma.casesOn x fun R snd =>\n    Sigma.casesOn snd fun r snd =>\n      Sigma.casesOn snd fun S snd => Sigma.casesOn snd fun s f => CommRingCat.flat (CommRingCat.ofHom f) ↔ f.Flat",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapFlatRankTransport.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBFiniteFlatRank),\n  Sigma.casesOn x fun R snd =>\n    Sigma.casesOn snd fun r snd =>\n      Sigma.casesOn snd fun S snd =>\n        Sigma.casesOn snd fun s snd =>\n          Sigma.casesOn snd fun a snd =>\n            Prod.casesOn snd fun fst snd =>\n              PLift.casesOn fst fun h =>\n                Prod.casesOn snd fun fst x =>\n                  PLift.casesOn fst fun k => (algebraMap R S).finrank x = Module.rankAtStalk S x",

@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnderlyingMonadTransformations.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFFCpMonadOf C),\n  (CategoryTheory.monadToFunctor C).map S.snd.snd = S.snd.snd.toNatTrans",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnderlyingMonadTransformations.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFFCpComonadOf C),\n  (CategoryTheory.comonadToFunctor C).map S.snd.snd = S.snd.snd.toNatTrans",

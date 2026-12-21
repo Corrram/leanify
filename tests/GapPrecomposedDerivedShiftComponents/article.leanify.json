@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapPrecomposedDerivedShiftComponents.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFPrDeShCmVlQInputOf C),\n  (CategoryTheory.Functor.IsRightDerivedFunctor.precomposeShiftNatTrans S.G S.α S.i).app S.X =\n    CategoryTheory.CategoryStruct.comp (S.α.app ((CategoryTheory.shiftFunctor C S.i).obj S.X))\n      (S.G.map ((CategoryTheory.Functor.commShiftIso S.L S.i).hom.app S.X))",

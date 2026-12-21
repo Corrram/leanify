@@ -44,7 +44,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapDistinctPointBundlingValues.Proofs",
    "meaningful": "True",
    "lean": "∀ (S : JFTwBuVlQInputOf), S.p.TwoP.toTwoPointing = S.p",
    "justification": "GapDistinctPointBundlingValues.Proofs.proof0",

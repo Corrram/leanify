@@ -97,7 +97,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapPullbackConeInversions.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBPullbackConeFlip),\n  Sigma.casesOn x fun C snd =>\n    Sigma.casesOn snd fun c snd =>\n      Sigma.casesOn snd fun X snd =>\n        Sigma.casesOn snd fun Y snd =>\n          Sigma.casesOn snd fun Z snd =>\n            Sigma.casesOn snd fun f snd =>\n              Sigma.casesOn snd fun g x =>\n                have e := x.flipFlipIso;\n                CategoryTheory.CategoryStruct.comp e.hom e.inv = CategoryTheory.CategoryStruct.id x.flip.flip",
@@ -119,7 +119,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapPullbackConeInversions.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBPullbackConeExt),\n  Sigma.casesOn x fun C snd =>\n    Sigma.casesOn snd fun c snd =>\n      Sigma.casesOn snd fun X snd =>\n        Sigma.casesOn snd fun Y snd =>\n          Sigma.casesOn snd fun Z snd =>\n            Sigma.casesOn snd fun f snd =>\n              Sigma.casesOn snd fun g snd =>\n                Sigma.casesOn snd fun s snd =>\n                  Sigma.casesOn snd fun t snd =>\n                    Sigma.casesOn snd fun e snd =>\n                      PLift.casesOn snd fun h =>\n                        have e := CategoryTheory.Limits.PullbackCone.ext e ⋯ ⋯;\n                        CategoryTheory.CategoryStruct.comp e.hom e.inv = CategoryTheory.CategoryStruct.id s",
@@ -141,7 +141,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapPullbackConeInversions.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBPullbackConeReturn),\n  Sigma.casesOn x fun C snd =>\n    Sigma.casesOn snd fun c snd =>\n      Sigma.casesOn snd fun F x =>\n        (CategoryTheory.Limits.Cone.ofPullbackCone (CategoryTheory.Limits.PullbackCone.ofCone x)).pt = x.pt",

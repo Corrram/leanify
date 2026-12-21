@@ -175,7 +175,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB781.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (z : JBRestrictedPatchOf),\n  (z.e.restrictPreimage ⋯).toPretrivialization.baseSet = (z.e.toPretrivialization.restrictPreimage ⋯).baseSet",
@@ -197,7 +197,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB781.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (z : JBRestrictedPatchOf),\n  have x := ⋯;\n  (z.e.restrictPreimage' z.U).toPretrivialization.baseSet = (z.e.toPretrivialization.restrictPreimage' z.U).baseSet",
@@ -219,7 +219,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB781.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (z : JBRestrictedPatchOf),\n  have d := z.e.restrictPreimage ⋯;\n  have hU := ⋯;\n  (Bundle.Trivialization.codExtend ⋯ hU d).toPretrivialization.baseSet =\n    (Bundle.Pretrivialization.codExtend ⋯ hU d.toPretrivialization).baseSet",
@@ -241,7 +241,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB781.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (z : JBRestrictedPatchOf),\n  have x := ⋯;\n  have d := z.e.restrictPreimage ⋯;\n  (Bundle.Trivialization.codExtend' ⋯ d).toPretrivialization.baseSet =\n    (Bundle.Pretrivialization.codExtend' ⋯ d.toPretrivialization).baseSet",
@@ -263,7 +263,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB781.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (z : JBRestrictedPatchOf),\n  have hU := ⋯;\n  have d := Bundle.Trivialization.codExtend ⋯ hU (z.e.restrictPreimage ⋯);\n  (Bundle.Trivialization.domExtend ⋯ d).toPretrivialization.baseSet = d.toPretrivialization.domExtend.baseSet",
@@ -285,7 +285,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB781.Proofs",
    "meaningful": "True",
    "lean": "∀ (z : JBRestrictedPatchOf), (z.e.restrOpen z.U ⋯).baseSet = z.e.baseSet ∩ z.U",
    "justification": "GapUnblockJB781.Proofs.proof5",

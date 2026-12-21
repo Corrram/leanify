@@ -123,7 +123,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1121.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (X : Type) [inst : TopologicalSpace X] (z : JBCocompactTransportOf X),\n  (ZeroAtInftyContinuousMap.compAddMonoidHom z.u) (z.f + z.g) = z.f.comp z.u + z.g.comp z.u",
@@ -145,7 +145,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1121.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (X : Type) [inst : TopologicalSpace X] (z : JBCocompactTransportOf X),\n  (ZeroAtInftyContinuousMap.compLinearMap z.u) (z.c • z.f) = z.c • z.f.comp z.u",
@@ -167,7 +167,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1121.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (X : Type) [inst : TopologicalSpace X] (z : JBCocompactTransportOf X),\n  (ZeroAtInftyContinuousMap.compMulHom z.u) (z.f * z.g) = z.f.comp z.u * z.g.comp z.u",
@@ -189,7 +189,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1121.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (X : Type) [inst : TopologicalSpace X] (z : JBCocompactTransportOf X),\n  (ZeroAtInftyContinuousMap.compNonUnitalAlgHom z.u) z.f = z.f.comp z.u",

@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapFiberwiseColimitComparisons.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBGrothendieckColimitIso),\n  Sigma.casesOn x fun C snd =>\n    Sigma.casesOn snd fun c F =>\n      have e := CategoryTheory.Limits.fiberwiseColimCompColimIso;\n      CategoryTheory.CategoryStruct.comp e.hom e.inv =\n        CategoryTheory.CategoryStruct.id\n          ((CategoryTheory.Limits.fiberwiseColim F Type).comp CategoryTheory.Limits.colim)",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapFiberwiseColimitComparisons.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBFiberwiseComparison),\n  Sigma.casesOn x fun C snd =>\n    Sigma.casesOn snd fun c snd =>\n      Sigma.casesOn snd fun F snd =>\n        Sigma.casesOn snd fun G snd =>\n          Sigma.casesOn snd fun X snd =>\n            Sigma.casesOn snd fun Y f =>\n              have a := CategoryTheory.Limits.natTransIntoForgetCompFiberwiseColimit G;\n              CategoryTheory.CategoryStruct.comp (G.map f) (a.app Y) =\n                CategoryTheory.CategoryStruct.comp (a.app X)\n                  (((CategoryTheory.Grothendieck.forget F).comp (CategoryTheory.Limits.fiberwiseColimit G)).map f)",

@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapLocalizationsEquivalenceUnitValues.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFLocsEqUnVlQInputOf C),\n  have i := (CategoryTheory.Localization.equivalence S.L S.W S.M S.V S.G S.P S.F S.Q S.α S.β).unitIso;\n  CategoryTheory.CategoryStruct.comp i.hom i.inv = CategoryTheory.CategoryStruct.id (CategoryTheory.Functor.id S.D)",

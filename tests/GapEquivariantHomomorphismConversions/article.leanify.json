@@ -97,7 +97,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapEquivariantHomomorphismConversions.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBMulDistribMulActionBundling),\n  Sigma.casesOn x fun M snd =>\n    Sigma.casesOn snd fun m snd =>\n      Sigma.casesOn snd fun R snd =>\n        Sigma.casesOn snd fun r snd =>\n          Sigma.casesOn snd fun a snd =>\n            Prod.casesOn snd fun f snd =>\n              Prod.casesOn snd fun x y =>\n                have g := ↑f;\n                g (x * y) = g x * g y",
@@ -119,7 +119,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapEquivariantHomomorphismConversions.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBDistribMulActionBundling),\n  Sigma.casesOn x fun M snd =>\n    Sigma.casesOn snd fun m snd =>\n      Sigma.casesOn snd fun R snd =>\n        Sigma.casesOn snd fun r snd =>\n          Sigma.casesOn snd fun a snd =>\n            Prod.casesOn snd fun f snd =>\n              Prod.casesOn snd fun x y =>\n                have g := ↑f;\n                g (x + y) = g x + g y",
@@ -141,7 +141,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapEquivariantHomomorphismConversions.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBMulSemiringActionBundling),\n  Sigma.casesOn x fun M snd =>\n    Sigma.casesOn snd fun m snd =>\n      Sigma.casesOn snd fun R snd =>\n        Sigma.casesOn snd fun r snd =>\n          Sigma.casesOn snd fun a snd =>\n            Prod.casesOn snd fun f snd =>\n              Prod.casesOn snd fun x y =>\n                have g := ↑f;\n                g (x * y) = g x * g y",

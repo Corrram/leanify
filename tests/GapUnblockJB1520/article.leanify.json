@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1520.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (E : Type) [inst : TopologicalSpace E] (z : JBAdditivePathGroupOf E),\n  (let x := z.ga;\n    have x_1 := ⋯;\n    have x_2 := ⋯;\n    ↑(OpenNormalAddSubgroup.pathComponentZero E)) =\n    have x := z.ga;\n    pathComponent 0",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1520.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (E : Type) [inst : TopologicalSpace E] (z : JBAdditivePathGroupOf E),\n  let x := z.ga;\n  have x_1 := ⋯;\n  have x_2 := ⋯;\n  IsOpen ↑(OpenNormalAddSubgroup.pathComponentZero E)",

@@ -97,7 +97,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapSpectrumStalkComparisons.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBRingStalkEquiv),\n  Sigma.casesOn x fun R x => Function.Bijective ⇑(AlgebraicGeometry.StructureSheaf.stalkIso (↑R) x)",
@@ -119,7 +119,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapSpectrumStalkComparisons.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBModuleStalkEquiv),\n  Sigma.casesOn x fun R x =>\n    Function.Bijective ⇑(AlgebraicGeometry.StructureSheaf.commRingCatStalkEquivModuleStalk (↑R) x)",
@@ -141,7 +141,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapSpectrumStalkComparisons.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBStructureSections),\n  let R := x;\n  have e := AlgebraicGeometry.StructureSheaf.globalSectionsIso ↑R;\n  CategoryTheory.CategoryStruct.comp e.hom e.inv = CategoryTheory.CategoryStruct.id ↧↑R",

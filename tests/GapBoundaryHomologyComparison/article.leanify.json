@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapBoundaryHomologyComparison.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBTruncationBoundaryHomology),\n  Sigma.casesOn x fun C snd =>\n    Sigma.casesOn snd fun c snd =>\n      Sigma.casesOn snd fun a snd =>\n        Sigma.casesOn snd fun I snd =>\n          Sigma.casesOn snd fun J snd =>\n            Sigma.casesOn snd fun s snd =>\n              Sigma.casesOn snd fun t snd =>\n                Sigma.casesOn snd fun e snd =>\n                  Sigma.casesOn snd fun K snd =>\n                    Sigma.casesOn snd fun j snd =>\n                      Prod.casesOn snd fun fst snd =>\n                        PLift.casesOn fst fun h =>\n                          PLift.casesOn snd fun w =>\n                            CategoryTheory.IsIso (HomologicalComplex.truncGE.rightHomologyMapData K e ⋯ ⋯ ⋯ w).φH",

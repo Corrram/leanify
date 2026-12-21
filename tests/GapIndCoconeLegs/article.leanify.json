@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapIndCoconeLegs.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFIndCocLgQInputOf C),\n  (CategoryTheory.Limits.IndObjectPresentation.ofCocone S.d S.hd).ι.app S.i = S.d.ι.app S.i",

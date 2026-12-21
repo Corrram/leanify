@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1509.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (E : Type) [inst : TopologicalSpace E] (z : JBOpensCoinsertionOf E),\n  TopologicalSpace.Opens.gi.choice z.S ⋯ = TopologicalSpace.Opens.interior z.S",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1509.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (E : Type) [inst : TopologicalSpace E] (z : JBOpensCoinsertionOf E), ↑(TopologicalSpace.Opens.gi.choice z.S ⋯) = z.S",

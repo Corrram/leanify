@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapDifferentialAddShiftArrowValues.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFDiAdShArVQInputOf C),\n  ((CategoryTheory.DifferentialObject.shiftFunctorAdd C S.m S.n).hom.app S.X).f =\n    (CategoryTheory.shiftAdd S.X.obj S.m S.n).hom",

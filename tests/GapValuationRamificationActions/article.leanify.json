@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapValuationRamificationActions.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBDecompositionElement),\n  Sigma.casesOn x fun K snd =>\n    Sigma.casesOn snd fun k snd =>\n      Sigma.casesOn snd fun L snd =>\n        Sigma.casesOn snd fun l snd =>\n          Sigma.casesOn snd fun a snd =>\n            Sigma.casesOn snd fun A snd => Prod.casesOn snd fun g x => g • ↑x ∈ ValuationSubring.subMulAction K A",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapValuationRamificationActions.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBInertiaElement),\n  Sigma.casesOn x fun K snd =>\n    Sigma.casesOn snd fun k snd =>\n      Sigma.casesOn snd fun L snd =>\n        Sigma.casesOn snd fun l snd =>\n          Sigma.casesOn snd fun a snd => Sigma.casesOn snd fun A snd => Prod.casesOn snd fun g x => ↑g • x = x",

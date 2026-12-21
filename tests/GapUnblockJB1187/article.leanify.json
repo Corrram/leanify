@@ -97,7 +97,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1187.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (X : Type) [inst : MeasurableSpace X] (z : JBListedProductOf X),\n  have x := z.dec;\n  (MeasurableEquiv.piMeasurableEquivTProd ⋯ ⋯).symm\n      ((MeasurableEquiv.piMeasurableEquivTProd ⋯ ⋯) fun i => z.f (some i)) =\n    fun i => z.f (some i)",
@@ -119,7 +119,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1187.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (X : Type) [inst : MeasurableSpace X] (z : JBListedProductOf X),\n  have x := z.dec;\n  Measurable ⇑(MeasurableEquiv.piMeasurableEquivTProd ⋯ ⋯)",
@@ -141,7 +141,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1187.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (X : Type) [inst : MeasurableSpace X] (z : JBListedProductOf X),\n  have x := z.dec;\n  Measurable ⇑(MeasurableEquiv.piMeasurableEquivTProd ⋯ ⋯).symm",

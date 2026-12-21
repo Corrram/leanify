@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapGroupoidProductProjectionValues.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) (S : JFGrPrPrVaQInputOf C),\n  CategoryTheory.CategoryStruct.comp (CategoryTheory.Grpd.piIsoPi C S.F).hom (CategoryTheory.Limits.Pi.π S.F S.i) =\n    CategoryTheory.Pi.eval (fun i => ↑(S.F i)) S.i",

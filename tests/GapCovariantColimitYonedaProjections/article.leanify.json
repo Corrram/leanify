@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapCovariantColimitYonedaProjections.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFCovClYoPrQInputOf C),\n  CategoryTheory.CategoryStruct.comp (CategoryTheory.Limits.colimitHomIsoLimitYoneda S.F S.A).hom\n      (CategoryTheory.Limits.limit.π (S.F.op.comp (CategoryTheory.yoneda.obj S.A)) (Opposite.op S.i)) =\n    (CategoryTheory.yoneda.obj S.A).map (CategoryTheory.Limits.colimit.ι S.F S.i).op",

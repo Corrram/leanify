@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapCofilteredConeLegValues.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFCoFiCoLeVlQInputOf C),\n  have u := CategoryTheory.IsCofiltered.minToLeft S.X S.Y;\n  have v := CategoryTheory.IsCofiltered.minToRight S.X S.Y;\n  (CategoryTheory.Limits.BinaryFan.mk u v).fst = u ∧ (CategoryTheory.Limits.BinaryFan.mk u v).snd = v",

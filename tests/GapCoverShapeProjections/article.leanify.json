@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapCoverShapeProjections.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFSiSCoverRelOf C),\n  CategoryTheory.CategoryStruct.comp S.snd.snd.snd.r.g₁ (S.snd.snd.fst.shape.fst S.snd.snd.snd).f =\n    CategoryTheory.CategoryStruct.comp S.snd.snd.snd.r.g₂ (S.snd.snd.fst.shape.snd S.snd.snd.snd).f",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapCoverShapeProjections.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFCvShPrQInputOf C),\n  CategoryTheory.CategoryStruct.comp (S.snd.fst.p₁ S.snd.snd.snd)\n      (S.snd.fst.f (S.snd.fst.multicospanShape.fst S.snd.snd)) =\n    CategoryTheory.CategoryStruct.comp (S.snd.fst.p₂ S.snd.snd.snd)\n      (S.snd.fst.f (S.snd.fst.multicospanShape.snd S.snd.snd))",

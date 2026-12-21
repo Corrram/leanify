@@ -97,7 +97,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapEtaleQuotientCoordinates.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBEtaleHomRecover), Sigma.casesOn x fun P f => P.homEquiv.symm (P.homEquiv f) = f",
@@ -119,7 +119,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapEtaleQuotientCoordinates.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBEtaleMulti),\n  let P := x;\n  (StandardEtalePair.equivMvPolynomialQuotient P).symm\n      ((Ideal.Quotient.mk\n          (Ideal.span\n            {(Polynomial.Bivariate.equivMvPolynomial ℤ) (Polynomial.C P.f),\n              (Polynomial.Bivariate.equivMvPolynomial ℤ) (Polynomial.X * Polynomial.C P.g - 1)}))\n        (MvPolynomial.X 0)) =\n    StandardEtalePair.X P",
@@ -141,7 +141,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapEtaleQuotientCoordinates.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBEtaleQuotients),\n  Sigma.casesOn x fun P x =>\n    P.equivAwayAdjoinRoot.symm (P.equivAwayAdjoinRoot x) = P.equivAwayQuotient.symm (P.equivAwayQuotient x) ∧\n      P.equivPolynomialQuotient.symm (P.equivPolynomialQuotient x) = x",

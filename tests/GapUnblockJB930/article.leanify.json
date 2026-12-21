@@ -97,7 +97,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB930.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (z : JBEdgeDescentOf C),\n  z.w\n      ((SSet.Truncated.HomotopyCategory.lift z.obj (fun {x y} => z.arr) ⋯ ⋯).obj\n        (SSet.Truncated.HomotopyCategory.mk z.x)) =\n    z.w (z.obj z.x)",
@@ -119,7 +119,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB930.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (z : JBEdgeDescentOf C),\n  (SSet.Truncated.HomotopyCategory.lift z.obj (fun {x y} => z.arr) ⋯ ⋯).map\n      (SSet.Truncated.HomotopyCategory.homMk z.e) =\n    z.arr z.e",
@@ -141,7 +141,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB930.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (z : JBEdgeDescentOf C),\n  SSet.Truncated.HomotopyCategory.functorEquiv.symm\n      (SSet.Truncated.HomotopyCategory.functorEquiv\n        (SSet.Truncated.HomotopyCategory.lift z.obj (fun {x y} => z.arr) ⋯ ⋯)) =\n    SSet.Truncated.HomotopyCategory.lift z.obj (fun {x y} => z.arr) ⋯ ⋯",

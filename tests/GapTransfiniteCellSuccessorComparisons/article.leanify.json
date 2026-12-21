@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapTransfiniteCellSuccessorComparisons.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFTfCeSuCoVlQInputOf C),\n  have i := CategoryTheory.SmallObject.relativeCellComplexιObjFObjSuccIso S.I S.κ S.f.hom S.j;\n  CategoryTheory.CategoryStruct.comp i.hom i.inv =\n    CategoryTheory.CategoryStruct.id\n      ((CategoryTheory.SmallObject.relativeCellComplexιObj S.I S.κ S.f.hom).F.obj (Order.succ S.j))",

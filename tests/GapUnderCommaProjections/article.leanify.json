@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnderCommaProjections.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFSdCmInQInputOf C),\n  ((CategoryTheory.StructuredArrow.ofCommaSndEquivalenceInverse S.F S.G S.X).obj S.Y).hom = S.Y.left.hom",

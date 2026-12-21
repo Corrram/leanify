@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapCostructuredDiscreteUnitValues.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFCsDiUnVlQInputOf C),\n  have i := (CategoryTheory.Discrete.costructuredArrowEquivalenceOfUnique S.F S.t).unitIso;\n  CategoryTheory.CategoryStruct.comp i.hom i.inv =\n    CategoryTheory.CategoryStruct.id (CategoryTheory.Functor.id (CategoryTheory.CostructuredArrow S.F { as := S.t }))",

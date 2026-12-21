@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapNumberingPrefixes.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBPrefixSize),\n  Sigma.casesOn x fun n snd =>\n    Prod.casesOn snd fun f snd => Prod.casesOn snd fun s t => f.IsPrefix s → f.IsPrefix t → (s ⊆ t ↔ s.card ≤ t.card)",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapNumberingPrefixes.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBPrefixFamily), Sigma.casesOn x fun n snd => Prod.casesOn snd fun f s => f ∈ Numbering.prefixed s ↔ f.IsPrefix s",

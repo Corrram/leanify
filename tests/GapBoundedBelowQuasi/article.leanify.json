@@ -58,7 +58,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapBoundedBelowQuasi.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] [inst_1 : CategoryTheory.Abelian C] (x : BoundedBelowHomotopyArrow C),\n  HomotopyCategory.Plus.quasiIso C x.snd.snd ↔\n    HomotopyCategory.quasiIso C (ComplexShape.up ℤ)\n      ⟨(HomotopyCategory.Plus.ι C).obj x.fst,\n            ⟨(HomotopyCategory.Plus.ι C).obj x.snd.fst, (HomotopyCategory.Plus.ι C).map x.snd.snd⟩⟩.snd.snd",

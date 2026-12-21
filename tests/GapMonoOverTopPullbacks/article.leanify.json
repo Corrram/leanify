@@ -97,7 +97,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapMonoOverTopPullbacks.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBMonoOverPullbackTop),\n  Sigma.casesOn x fun C snd =>\n    Sigma.casesOn snd fun c snd =>\n      Sigma.casesOn snd fun X snd =>\n        Sigma.casesOn snd fun Y snd =>\n          Prod.casesOn snd fun f snd =>\n            PLift.casesOn snd fun k =>\n              have e := CategoryTheory.MonoOver.pullbackTop f;\n              CategoryTheory.CategoryStruct.comp e.hom e.inv =\n                CategoryTheory.CategoryStruct.id ((CategoryTheory.MonoOver.pullback f).obj ⊤)",
@@ -119,7 +119,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapMonoOverTopPullbacks.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBMonoOverSelfTop),\n  Sigma.casesOn x fun C snd =>\n    Sigma.casesOn snd fun c snd =>\n      Sigma.casesOn snd fun X snd =>\n        Sigma.casesOn snd fun Y snd =>\n          Sigma.casesOn snd fun f snd =>\n            Prod.casesOn snd fun fst snd =>\n              PLift.casesOn fst fun h =>\n                PLift.casesOn snd fun k =>\n                  have e := CategoryTheory.MonoOver.pullbackSelf f;\n                  CategoryTheory.CategoryStruct.comp e.hom e.inv =\n                    CategoryTheory.CategoryStruct.id\n                      ((CategoryTheory.MonoOver.pullback f).obj (CategoryTheory.MonoOver.mk f))",
@@ -141,7 +141,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapMonoOverTopPullbacks.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBMonoOverTopLE),\n  Sigma.casesOn x fun C snd =>\n    Sigma.casesOn snd fun c snd =>\n      Sigma.casesOn snd fun X snd =>\n        Sigma.casesOn snd fun Y snd =>\n          Sigma.casesOn snd fun f snd =>\n            Prod.casesOn snd fun fst snd =>\n              PLift.casesOn fst fun h =>\n                PLift.casesOn snd fun k =>\n                  CategoryTheory.CategoryStruct.comp (CategoryTheory.MonoOver.topLEPullbackSelf f)\n                      ((CategoryTheory.MonoOver.pullback f).obj (CategoryTheory.MonoOver.mk f)).leTop =\n                    CategoryTheory.CategoryStruct.id ⊤",

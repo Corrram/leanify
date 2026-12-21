@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapRestrictedCommaRightCompValues.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFRsCmRightCompQInputOf C),\n  ((CategoryTheory.MorphismProperty.Comma.mapRightComp S.L S.x S.y ⋯ ⋯ ⋯).hom.app S.X).right =\n    CategoryTheory.CategoryStruct.id S.X.right",

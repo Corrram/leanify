@@ -97,7 +97,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1295.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (z : JBModularBasisOf),\n  have x := z.ag;\n  have x := ⋯;\n  ↑(ModN.liftEquiv z.g) z.x = z.g ((ModN.mkQ z.n) z.x)",
@@ -119,7 +119,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1295.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (z : JBModularBasisOf),\n  have x := z.ag;\n  have x := ⋯;\n  ↑(ModN.liftEquiv' z.f) z.x = z.f ((ModN.mkQ z.n) z.x)",
@@ -141,7 +141,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1295.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (z : JBModularBasisOf),\n  have x := z.ag;\n  have x := ⋯;\n  ∀ (x : z.G), z.n • ↑(ModN.liftEquiv z.g) x = 0",

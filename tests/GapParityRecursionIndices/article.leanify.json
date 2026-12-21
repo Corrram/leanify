@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapParityRecursionIndices.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBParityRecIndex0),\n  Prod.casesOn x fun fst snd =>\n    Prod.casesOn fst fun a b =>\n      Prod.casesOn snd fun u snd =>\n        Prod.casesOn snd fun v n =>\n          have x := complEDSRec' a b u v n;\n          ↑x + ↑x.rev = n",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapParityRecursionIndices.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBParityRecIndex1),\n  Prod.casesOn x fun fst snd =>\n    Prod.casesOn fst fun a snd_1 =>\n      Prod.casesOn snd_1 fun b snd_2 =>\n        Prod.casesOn snd_2 fun c snd_3 =>\n          Prod.casesOn snd_3 fun d e =>\n            Prod.casesOn snd fun u snd =>\n              Prod.casesOn snd fun v n =>\n                have x := normEDSRec' a b c d e u v n;\n                ↑x + ↑x.rev = n",

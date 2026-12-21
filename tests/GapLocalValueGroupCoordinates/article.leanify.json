@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapLocalValueGroupCoordinates.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBNonarchLocalValue),\n  Sigma.casesOn x fun K snd =>\n    Sigma.casesOn snd fun k snd =>\n      Sigma.casesOn snd fun v snd =>\n        Sigma.casesOn snd fun t snd =>\n          Sigma.casesOn snd fun fst x =>\n            PLift.casesOn fst fun l =>\n              have e := IsNonarchimedeanLocalField.valueGroupWithZeroIsoInt K;\n              e.symm (e x) = x",

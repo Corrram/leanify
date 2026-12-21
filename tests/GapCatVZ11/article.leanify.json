@@ -381,7 +381,7 @@
    "module": "GapCatVZ11.Proofs",
    "meaningful": "True",
    "lean":
-   "∀ (C : Type) [inst : SmallCategory C] (D : Type) [inst_1 : SmallCategory D] (X Y : C × D) (f : X ⟶ Y),\n  VZProdCatOf.ofProd.map ((VZProdCatOf.toProd.map f).1, (VZProdCatOf.toProd.map f).2) = f",
+   "∀ (C : Type) [inst : SmallCategory C] (D : Type) [inst_1 : SmallCategory D] (X Y : C × D) (f : X ⟶ Y),\n  VZProdCatOf.ofProd.map (CategoryTheory.Prod.mkHom (VZProdCatOf.toProd.map f).1 (VZProdCatOf.toProd.map f).2) = f",
    "justification": "GapCatVZ11.Proofs.proof2",
    "index": 2,
    "hypothesesOf": 2,

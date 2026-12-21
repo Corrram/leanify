@@ -123,7 +123,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB931.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (z : JBEdgeDescentOf C),\n  (SSet.Truncated.HomotopyCategory.mkNatTrans (fun x => (z.α x).hom) ⋯).app (SSet.Truncated.HomotopyCategory.mk z.x) =\n    (z.α z.x).hom",
@@ -145,7 +145,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB931.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (z : JBEdgeDescentOf C),\n  (SSet.Truncated.HomotopyCategory.mkNatIso z.α ⋯).hom =\n    SSet.Truncated.HomotopyCategory.mkNatTrans (fun x => (z.α x).hom) ⋯",
@@ -167,7 +167,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB931.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (z : JBEdgeDescentOf C),\n  (SSet.Truncated.HomotopyCategory.mkNatIso z.α ⋯).inv.app (SSet.Truncated.HomotopyCategory.mk z.y) = (z.α z.y).inv",
@@ -189,7 +189,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB931.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (z : JBEdgeDescentOf C),\n  CategoryTheory.CategoryStruct.comp (z.F.map (SSet.Truncated.HomotopyCategory.homMk z.e))\n      ((SSet.Truncated.HomotopyCategory.mkNatIso z.α ⋯).hom.app (SSet.Truncated.HomotopyCategory.mk z.y)) =\n    CategoryTheory.CategoryStruct.comp\n      ((SSet.Truncated.HomotopyCategory.mkNatIso z.α ⋯).hom.app (SSet.Truncated.HomotopyCategory.mk z.x))\n      (z.G.map (SSet.Truncated.HomotopyCategory.homMk z.e))",

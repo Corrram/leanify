@@ -97,7 +97,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapGraphPatternEmbeddings.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBGraphPathStart),\n  Sigma.casesOn x fun n snd => Prod.casesOn snd fun h x => ↑((SimpleGraph.pathGraph_two_embedding n ⋯) x) = ↑x",
@@ -119,7 +119,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapGraphPatternEmbeddings.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBGraphCliqueWitness),\n  Sigma.casesOn x fun V snd =>\n    Sigma.casesOn snd fun G snd =>\n      Sigma.casesOn snd fun n h => Function.Injective ⇑(SimpleGraph.topEmbeddingOfNotCliqueFree ⋯)",
@@ -141,7 +141,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapGraphPatternEmbeddings.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBGraphMultipartiteObstruction),\n  Sigma.casesOn x fun V snd =>\n    Sigma.casesOn snd fun G h => Function.Injective ⇑(SimpleGraph.pathGraph3ComplEmbeddingOf ⋯)",

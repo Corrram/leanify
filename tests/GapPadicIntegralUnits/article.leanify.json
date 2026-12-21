@@ -97,7 +97,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapPadicIntegralUnits.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBPadicUnitCoefficient),\n  Sigma.casesOn x fun p snd =>\n    Sigma.casesOn snd fun fst snd =>\n      PLift.casesOn (motive := fun x => (x_1 : ℤ_[p]) × PLift (x_1 ≠ 0) → Prop) fst\n        (fun h snd =>\n          Sigma.casesOn snd fun x snd => PLift.casesOn snd fun k => x = ↑(PadicInt.unitCoeff k) * ↑p ^ x.valuation)\n        snd",
@@ -119,7 +119,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapPadicIntegralUnits.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBPadicNormUnit),\n  Sigma.casesOn x fun p snd =>\n    Sigma.casesOn snd fun fst snd =>\n      PLift.casesOn (motive := fun x => (x_1 : ℚ_[p]) × PLift (‖x_1‖ = 1) → Prop) fst\n        (fun h snd => Sigma.casesOn snd fun x snd => PLift.casesOn snd fun k => ↑↑(PadicInt.mkUnits k) = x) snd",
@@ -141,7 +141,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapPadicIntegralUnits.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBPadicUnitInverse),\n  Sigma.casesOn x fun p snd =>\n    Sigma.casesOn snd fun fst snd =>\n      PLift.casesOn (motive := fun x => (x_1 : ℤ_[p]) × PLift (‖x_1‖ = 1) → Prop) fst\n        (fun h snd => Sigma.casesOn snd fun x snd => PLift.casesOn snd fun k => x * x.inv = 1) snd",

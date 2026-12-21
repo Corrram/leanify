@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapMonadIdentityAlgebraComparisons.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFMonIdentityAlgCpQInputOf C),\n  (CategoryTheory.Monad.algebraFunctorOfMonadHomId.hom.app S.X).f = CategoryTheory.CategoryStruct.id S.X.A",

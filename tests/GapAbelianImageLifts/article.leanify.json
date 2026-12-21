@@ -70,7 +70,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapAbelianImageLifts.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (D : AbelianMonoFactor),\n  ⟨D, CategoryTheory.CategoryStruct.comp (AddCommGrpCat.image.lift D.snd.snd.snd) D.snd.snd.snd.m⟩ =\n    ⟨D, AddCommGrpCat.image.ι D.snd.snd.fst⟩",
@@ -91,7 +91,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapAbelianImageLifts.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (D : AbelianMonoFactor),\n  ⟨D, CategoryTheory.CategoryStruct.comp ((AddCommGrpCat.isImage D.snd.snd.fst).lift D.snd.snd.snd) D.snd.snd.snd.m⟩ =\n    ⟨D, AddCommGrpCat.image.ι D.snd.snd.fst⟩",

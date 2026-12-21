@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapLocalSiteAdjointTripleValues.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFLoSiAdTrVQInputOf C),\n  have t := CategoryTheory.GrothendieckTopology.IsLocalSite.constantΓCoconstantTriple S.J S.D;\n  t.adj₁ = CategoryTheory.constantSheafΓAdj S.J S.D ∧\n    t.adj₂ = CategoryTheory.GrothendieckTopology.IsLocalSite.ΓCoconstantSheafAdj S.J S.D",

@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapEndFunctorMorphismValues.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFFuEndMoVaQInputOf C),\n  (CategoryTheory.Functor.mapEnd S.X S.F) S.f = S.F.map S.f",

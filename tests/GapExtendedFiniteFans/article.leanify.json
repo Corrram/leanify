@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapExtendedFiniteFans.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBFiniteFanExtension),\n  Sigma.casesOn x fun C snd =>\n    Sigma.casesOn snd fun c snd =>\n      Sigma.casesOn snd fun n snd =>\n        Sigma.casesOn snd fun F snd => Sigma.casesOn snd fun a d => (CategoryTheory.extendFan a d).proj 0 = d.fst",

@@ -44,7 +44,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapOrderedSubringPoints.Proofs",
    "meaningful": "True",
    "lean": "∀ (D : OrderedSubringPointInput), ⟨D, D.U.orderedSubtype D.v⟩ = ⟨D, D.U.subtype D.v⟩",
    "justification": "GapOrderedSubringPoints.Proofs.proof0",

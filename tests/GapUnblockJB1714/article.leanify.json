@@ -70,7 +70,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1714.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (z : JBBifibrantFactorOf),\n  (let x := z.cat;\n    let x_1 := z.mc;\n    let x_2 := z.dst;\n    z.v\n      ((HomotopicalAlgebra.BifibrantObject.toHoCat.comp\n            (HomotopicalAlgebra.BifibrantObject.strictUniversalPropertyFixedTargetToHoCat.lift z.F ⋯)).obj\n        z.X)) =\n    have x := z.cat;\n    have x := z.mc;\n    have x := z.dst;\n    z.v (z.F.obj z.X)",
@@ -92,7 +92,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1714.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (z : JBBifibrantFactorOf),\n  let x := z.cat;\n  let x_1 := z.mc;\n  let x_2 := z.dst;\n  HomotopicalAlgebra.BifibrantObject.toHoCat.comp\n      (HomotopicalAlgebra.BifibrantObject.strictUniversalPropertyFixedTargetToHoCat.lift z.F ⋯) =\n    z.F",

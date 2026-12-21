@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapShiftFamilyPostcompositionIsoValues.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFShFaPoIsoVQInputOf C),\n  (S.F.postcompIsoOfIso S.e').hom.hom S.i = (S.F.functor S.i).whiskerLeft S.e'.hom",

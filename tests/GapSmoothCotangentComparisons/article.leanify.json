@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapSmoothCotangentComparisons.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBSmoothExtensionHomology),\n  Sigma.casesOn x fun R snd =>\n    Sigma.casesOn snd fun r snd =>\n      Sigma.casesOn snd fun S snd =>\n        Sigma.casesOn snd fun s snd =>\n          Sigma.casesOn snd fun a snd =>\n            Sigma.casesOn snd fun P snd =>\n              Prod.casesOn snd fun fst x =>\n                PLift.casesOn fst fun h =>\n                  have e := P.equivH1CotangentOfFormallySmooth;\n                  e.symm (e x) = x",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapSmoothCotangentComparisons.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBInfinitesimalLiftSum),\n  Sigma.casesOn x fun R snd =>\n    Sigma.casesOn snd fun r snd =>\n      Sigma.casesOn snd fun S snd =>\n        Sigma.casesOn snd fun s snd =>\n          Sigma.casesOn snd fun a snd =>\n            Sigma.casesOn snd fun P snd =>\n              Prod.casesOn snd fun fst snd =>\n                PLift.casesOn fst fun h =>\n                  Prod.casesOn snd fun Q snd =>\n                    Prod.casesOn snd fun x y =>\n                      have f := (P.homInfinitesimal Q).toRingHom;\n                      f (x + y) = f x + f y",

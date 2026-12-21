@@ -122,7 +122,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapMagmaWordRecursions.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (D : MulRecursiveMagmaInput),\n  ⟨D, D.v.recOnMul D.f fun x x_1 a b => a * b⟩ = ⟨D, D.v.recOnPure D.f fun x x_1 a b => a * b⟩",
@@ -143,7 +143,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapMagmaWordRecursions.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (D : MulRecursiveMagmaInput), ⟨D, FreeMagma.liftAux D.f D.v⟩ = ⟨D, (FreeMagma.lift D.f) D.v⟩",
@@ -164,7 +164,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapMagmaWordRecursions.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (D : AddRecursiveMagmaInput),\n  ⟨D, D.v.recOnAdd D.f fun x x_1 a b => a + b⟩ = ⟨D, D.v.recOnPure D.f fun x x_1 a b => a + b⟩",
@@ -185,7 +185,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapMagmaWordRecursions.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (D : AddRecursiveMagmaInput), ⟨D, FreeAddMagma.liftAux D.f D.v⟩ = ⟨D, (FreeAddMagma.lift D.f) D.v⟩",

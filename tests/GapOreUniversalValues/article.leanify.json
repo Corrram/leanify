@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapOreUniversalValues.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (M : Type) [inst : Monoid M] (D : MulMarkedOreMap M),\n  (let _inst := D.snd.fst;\n    have _ore := D.snd.snd.snd.fst;\n    let f := D.snd.snd.snd.snd.fst;\n    let y := D.snd.snd.snd.snd.snd;\n    let g := ↑y.1;\n    have r := y.2.1;\n    have s := y.2.2;\n    (OreLocalization.universalMulHom f g ⋯) (r /ₒ s)) =\n    have _inst := D.snd.fst;\n    have _ore := D.snd.snd.snd.fst;\n    have f := D.snd.snd.snd.snd.fst;\n    have y := D.snd.snd.snd.snd.snd;\n    have g := ↑y.1;\n    have r := y.2.1;\n    have s := y.2.2;\n    ↑(g s)⁻¹ * f r",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapOreUniversalValues.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (M : Type) [inst : AddMonoid M] (D : AddMarkedOreMap M),\n  (let _inst := D.snd.fst;\n    have _ore := D.snd.snd.snd.fst;\n    let f := D.snd.snd.snd.snd.fst;\n    let y := D.snd.snd.snd.snd.snd;\n    let g := ↑y.1;\n    have r := y.2.1;\n    have s := y.2.2;\n    (AddOreLocalization.universalAddHom f g ⋯) (r -ₒ s)) =\n    have _inst := D.snd.fst;\n    have _ore := D.snd.snd.snd.fst;\n    have f := D.snd.snd.snd.snd.fst;\n    have y := D.snd.snd.snd.snd.snd;\n    have g := ↑y.1;\n    have r := y.2.1;\n    have s := y.2.2;\n    ↑(-g s) + f r",

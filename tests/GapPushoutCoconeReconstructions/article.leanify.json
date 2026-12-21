@@ -97,7 +97,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapPushoutCoconeReconstructions.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBPushoutCoconeBuild0),\n  Sigma.casesOn x fun C snd =>\n    Sigma.casesOn snd fun c snd =>\n      Sigma.casesOn snd fun X snd =>\n        Sigma.casesOn snd fun Y snd =>\n          Sigma.casesOn snd fun Z snd =>\n            Sigma.casesOn snd fun f snd =>\n              Sigma.casesOn snd fun g snd =>\n                Sigma.casesOn snd fun t snd =>\n                  Prod.casesOn snd fun h s => (t.isColimitAux h.desc ⋯ ⋯ ⋯).desc s = h.desc s",
@@ -119,7 +119,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapPushoutCoconeReconstructions.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBPushoutCoconeBuild1),\n  Sigma.casesOn x fun C snd =>\n    Sigma.casesOn snd fun c snd =>\n      Sigma.casesOn snd fun X snd =>\n        Sigma.casesOn snd fun Y snd =>\n          Sigma.casesOn snd fun Z snd =>\n            Sigma.casesOn snd fun f snd =>\n              Sigma.casesOn snd fun g snd =>\n                Sigma.casesOn snd fun t snd =>\n                  Prod.casesOn snd fun h s => (t.isColimitAux' fun u => ⟨h.desc u, ⋯⟩).desc s = h.desc s",
@@ -141,7 +141,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapPushoutCoconeReconstructions.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBPushoutCoconeBuild2),\n  Sigma.casesOn x fun C snd =>\n    Sigma.casesOn snd fun c snd =>\n      Sigma.casesOn snd fun X snd =>\n        Sigma.casesOn snd fun Y snd =>\n          Sigma.casesOn snd fun Z snd =>\n            Sigma.casesOn snd fun f snd =>\n              Sigma.casesOn snd fun g snd =>\n                Sigma.casesOn snd fun t snd =>\n                  Prod.casesOn snd fun h s =>\n                    (CategoryTheory.Limits.PushoutCocone.IsColimit.mk ⋯ h.desc ⋯ ⋯ ⋯).desc s = h.desc s",

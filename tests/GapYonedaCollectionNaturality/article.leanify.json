@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapYonedaCollectionNaturality.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFYoCoFnNQInputOf C),\n  have T := CategoryTheory.OverPresheafAux.yonedaCollectionFunctor S.A;\n  CategoryTheory.CategoryStruct.comp ((T.obj S.F).map S.f.op) ((T.map S.η).app (Opposite.op S.X)) =\n    CategoryTheory.CategoryStruct.comp ((T.map S.η).app (Opposite.op S.Y)) ((T.obj S.G).map S.f.op)",

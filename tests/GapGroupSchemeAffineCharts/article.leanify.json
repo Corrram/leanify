@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapGroupSchemeAffineCharts.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBAffineGroupSpec),\n  Sigma.casesOn x fun R snd =>\n    Sigma.casesOn snd fun S snd =>\n      Sigma.casesOn snd fun T snd =>\n        Sigma.casesOn snd fun h snd =>\n          Sigma.casesOn snd fun k f =>\n            have e := AlgebraicGeometry.Spec.mapMulEquiv;\n            e.symm (e f) = f",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapGroupSchemeAffineCharts.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBAffineTensorPullback),\n  Sigma.casesOn x fun R snd =>\n    Sigma.casesOn snd fun S snd =>\n      Sigma.casesOn snd fun T snd =>\n        Prod.casesOn snd fun h k =>\n          have e := AlgebraicGeometry.pullbackSpecIso' ↑R ↑S ↑T;\n          CategoryTheory.CategoryStruct.comp e.hom e.inv =\n            CategoryTheory.CategoryStruct.id\n              (CategoryTheory.Limits.pullback (AlgebraicGeometry.Spec ↧↑S ↘ AlgebraicGeometry.Spec ↧↑R)\n                (AlgebraicGeometry.Spec ↧↑T ↘ AlgebraicGeometry.Spec ↧↑R))",

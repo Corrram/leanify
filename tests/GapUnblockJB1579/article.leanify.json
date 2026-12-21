@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1579.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (z : JBRealUniformComparisonOf), CompareReals.compareEquiv (CompareReals.compareEquiv.symm z.x) = z.x",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1579.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (z : JBRealUniformComparisonOf), CompareReals.compareEquiv.symm (CompareReals.compareEquiv z.y) = z.y",

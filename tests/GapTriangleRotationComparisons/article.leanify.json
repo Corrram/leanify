@@ -97,7 +97,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapTriangleRotationComparisons.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBTriRotationComparison0),\n  Sigma.casesOn x fun C snd =>\n    Sigma.casesOn snd fun c snd =>\n      Sigma.casesOn snd fun a snd =>\n        Sigma.casesOn snd fun u snd =>\n          Sigma.casesOn snd fun fst T =>\n            PLift.casesOn fst fun d =>\n              have e := (CategoryTheory.Pretriangulated.rotateRotateRotateIso C).app T;\n              CategoryTheory.CategoryStruct.comp e.hom e.inv =\n                CategoryTheory.CategoryStruct.id\n                  (((CategoryTheory.Pretriangulated.rotate C).comp\n                        ((CategoryTheory.Pretriangulated.rotate C).comp (CategoryTheory.Pretriangulated.rotate C))).obj\n                    T)",
@@ -119,7 +119,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapTriangleRotationComparisons.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBTriRotationComparison1),\n  Sigma.casesOn x fun C snd =>\n    Sigma.casesOn snd fun c snd =>\n      Sigma.casesOn snd fun a snd =>\n        Sigma.casesOn snd fun u snd =>\n          Sigma.casesOn snd fun fst T =>\n            PLift.casesOn fst fun d =>\n              have e := (CategoryTheory.Pretriangulated.invRotateInvRotateInvRotateIso C).app T;\n              CategoryTheory.CategoryStruct.comp e.inv e.hom =\n                CategoryTheory.CategoryStruct.id ((CategoryTheory.Pretriangulated.Triangle.shiftFunctor C (-1)).obj T)",
@@ -141,7 +141,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapTriangleRotationComparisons.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBTriRotationComparison2),\n  Sigma.casesOn x fun C snd =>\n    Sigma.casesOn snd fun c snd =>\n      Sigma.casesOn snd fun a snd =>\n        Sigma.casesOn snd fun u snd =>\n          Sigma.casesOn snd fun fst T =>\n            PLift.casesOn fst fun d =>\n              have e := (CategoryTheory.Pretriangulated.invRotateIsoRotateRotateShiftFunctorNegOne C).app T;\n              CategoryTheory.CategoryStruct.comp e.hom e.inv =\n                CategoryTheory.CategoryStruct.id ((CategoryTheory.Pretriangulated.invRotate C).obj T)",

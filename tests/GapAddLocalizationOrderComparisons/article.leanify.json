@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapAddLocalizationOrderComparisons.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBAddLocalizationOrder),\n  Sigma.casesOn x fun M snd =>\n    Sigma.casesOn snd fun a snd =>\n      Sigma.casesOn snd fun b snd =>\n        Prod.casesOn snd fun fst snd =>\n          PLift.casesOn fst fun u =>\n            Sigma.casesOn snd fun S snd =>\n              Prod.casesOn snd fun d snd =>\n                Prod.casesOn snd fun x y =>\n                  (AddLocalization.mkOrderEmbedding d) x ≤ (AddLocalization.mkOrderEmbedding d) y ↔ x ≤ y",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapAddLocalizationOrderComparisons.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBAddLocalizationRelation),\n  Sigma.casesOn x fun M snd => Sigma.casesOn snd fun a snd => Sigma.casesOn snd fun S x => (AddLocalization.r' S) x x",

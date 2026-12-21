@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapLeibnizPushoutSymmetries.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFEnPushoutOf C),\n  let d := S.snd.snd.snd.snd.snd.snd.snd.snd.snd;\n  d.flip.ι = d.ι",

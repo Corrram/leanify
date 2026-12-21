@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapLaxLocallyGroupoidValues.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallBicategory C] (S : JFLxLoGrVQInputOf C),\n  ((CategoryTheory.Bicategory.Pseudofunctor.ofLaxFunctorToLocallyGroupoid S.F).mapIdIso S.X).inv = S.F.mapId S.X",

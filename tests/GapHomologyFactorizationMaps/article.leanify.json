@@ -175,7 +175,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapHomologyFactorizationMaps.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] [inst_1 : CategoryTheory.Abelian C] (x : HomologyFactorInput C),\n  (have h := x.snd.snd.snd.snd.snd.snd;\n    have x_1 := ⋯;\n    have x_2 := ⋯;\n    (CategoryTheory.ShortComplex.HomologyData.ofEpiMonoFactorisation.leftHomologyData x.fst h.1 h.2.1 ⋯).H) =\n    x.snd.snd.snd.fst",
@@ -197,7 +197,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapHomologyFactorizationMaps.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] [inst_1 : CategoryTheory.Abelian C] (x : HomologyFactorInput C),\n  (have h := x.snd.snd.snd.snd.snd.snd;\n    have x_1 := ⋯;\n    have x_2 := ⋯;\n    (CategoryTheory.ShortComplex.HomologyData.ofEpiMonoFactorisation.rightHomologyData x.fst h.1 h.2.1 ⋯).H) =\n    x.snd.snd.snd.fst",
@@ -219,7 +219,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapHomologyFactorizationMaps.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] [inst_1 : CategoryTheory.Abelian C] (x : HomologyFactorInput C),\n  (have h := x.snd.snd.snd.snd.snd.snd;\n    have x_1 := ⋯;\n    have x_2 := ⋯;\n    ⟨x.snd.fst.pt,\n      ⟨x.fst.homology,\n        CategoryTheory.CategoryStruct.comp x.snd.snd.snd.snd.fst\n          (CategoryTheory.ShortComplex.HomologyData.ofEpiMonoFactorisation.isoHomology x.fst h.1 h.2.1 ⋯).hom⟩⟩) =\n    ⟨x.snd.fst.pt,\n      ⟨x.fst.homology,\n        CategoryTheory.CategoryStruct.comp (x.fst.isoCyclesOfIsLimit x.snd.snd.snd.snd.snd.snd.1).hom x.fst.homologyπ⟩⟩",
@@ -241,7 +241,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapHomologyFactorizationMaps.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] [inst_1 : CategoryTheory.Abelian C] (x : HomologyFactorInput C),\n  (have h := x.snd.snd.snd.snd.snd.snd;\n    have x_1 := ⋯;\n    have x_2 := ⋯;\n    ⟨x.fst.homology,\n      ⟨x.snd.snd.fst.pt,\n        CategoryTheory.CategoryStruct.comp\n          (CategoryTheory.ShortComplex.HomologyData.ofEpiMonoFactorisation.isoHomology x.fst h.1 h.2.1 ⋯).inv\n          x.snd.snd.snd.snd.snd.fst⟩⟩) =\n    ⟨x.fst.homology,\n      ⟨x.snd.snd.fst.pt,\n        CategoryTheory.CategoryStruct.comp x.fst.homologyι\n          (x.fst.isoOpcyclesOfIsColimit x.snd.snd.snd.snd.snd.snd.2.1).inv⟩⟩",

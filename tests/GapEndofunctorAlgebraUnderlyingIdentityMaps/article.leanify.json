@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapEndofunctorAlgebraUnderlyingIdentityMaps.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFEnAlUnIdMaQInputOf C),\n  (CategoryTheory.Endofunctor.Algebra.Hom.id S.X).f = CategoryTheory.CategoryStruct.id S.X.a",

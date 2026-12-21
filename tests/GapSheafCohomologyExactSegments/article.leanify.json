@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapSheafCohomologyExactSegments.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFShCoEsQInputOf C),\n  (CategoryTheory.Sheaf.H.longSequence ⋯ S.n (S.n + 1) ⋯).Exact",

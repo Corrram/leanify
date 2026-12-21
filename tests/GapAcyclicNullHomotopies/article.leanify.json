@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapAcyclicNullHomotopies.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBChosenKProjectiveHomotopy),\n  Sigma.casesOn x fun C snd =>\n    Sigma.casesOn snd fun c snd =>\n      Sigma.casesOn snd fun a snd =>\n        Sigma.casesOn snd fun K snd =>\n          Sigma.casesOn snd fun L snd =>\n            Prod.casesOn snd fun fst snd =>\n              PLift.casesOn fst fun w =>\n                Prod.casesOn snd fun fst snd =>\n                  PLift.casesOn fst fun h =>\n                    Prod.casesOn snd fun f n =>\n                      have t := CochainComplex.IsKProjective.homotopyZero f h;\n                      f.f n = (dNext n) t.hom + (prevD n) t.hom + HomologicalComplex.Hom.f 0 n",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapAcyclicNullHomotopies.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBChosenKInjectiveHomotopy),\n  Sigma.casesOn x fun C snd =>\n    Sigma.casesOn snd fun c snd =>\n      Sigma.casesOn snd fun a snd =>\n        Sigma.casesOn snd fun K snd =>\n          Sigma.casesOn snd fun L snd =>\n            Prod.casesOn snd fun fst snd =>\n              PLift.casesOn fst fun w =>\n                Prod.casesOn snd fun fst snd =>\n                  PLift.casesOn fst fun h =>\n                    Prod.casesOn snd fun f n =>\n                      have t := CochainComplex.IsKInjective.homotopyZero f h;\n                      f.f n = (dNext n) t.hom + (prevD n) t.hom + HomologicalComplex.Hom.f 0 n",

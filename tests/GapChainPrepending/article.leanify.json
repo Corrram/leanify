@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapChainPrepending.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFChnPrepQInputOf C),\n  CategoryTheory.ComposableArrows.Precomp.obj S.1.snd S.2 0 = S.2",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapChainPrepending.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFChnPrepQInputOf C),\n  CategoryTheory.ComposableArrows.Precomp.obj S.1.snd S.2 1 = S.1.snd.left",

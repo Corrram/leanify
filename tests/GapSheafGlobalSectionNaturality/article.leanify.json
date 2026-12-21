@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapSheafGlobalSectionNaturality.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFShGlSecNaQInputOf C),\n  CategoryTheory.Sheaf.ΓHomEquiv (CategoryTheory.CategoryStruct.comp ((CategoryTheory.Functor.const Cᵒᵖ).map S.f) S.g) =\n    CategoryTheory.CategoryStruct.comp S.f (CategoryTheory.Sheaf.ΓHomEquiv S.g)",

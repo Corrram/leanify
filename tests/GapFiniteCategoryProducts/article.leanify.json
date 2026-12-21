@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapFiniteCategoryProducts.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBFintypeCatProductComparison),\n  Sigma.casesOn x fun I snd =>\n    Sigma.casesOn snd fun F snd =>\n      Prod.casesOn snd fun fst x =>\n        PLift.casesOn fst fun h =>\n          have e := CategoryTheory.Limits.FintypeCat.productEquiv F;\n          e (e.symm x) = x",

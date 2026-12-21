@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapProfunctorDoubleWhiskeringValues.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFPrDoWhVQInputOf C),\n  ((S.P.whiskerLeft₂ S.F S.G).obj S.X).obj (Opposite.op S.Y) = (S.P.obj (S.F.obj S.X)).obj (Opposite.op (S.G.obj S.Y))",

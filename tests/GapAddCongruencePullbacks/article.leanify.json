@@ -136,7 +136,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapAddCongruencePullbacks.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (X : Type) [inst : AddMonoid X] (Y : Type) [inst_1 : AddMonoid Y] (D : AddMarkedPullback X Y),\n  (have r := D.1;\n    let e := D.2.1;\n    have z := D.2.2;\n    ⟨r, (r.comapQuotientEquivOfSurj e.toAddMonoidHom ⋯) ↑z⟩) =\n    let r := D.1;\n    let e := D.2.1;\n    have z := D.2.2;\n    ⟨r, (AddCon.congr e ⋯) ↑z⟩",
@@ -158,7 +158,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapAddCongruencePullbacks.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (X : Type) [inst : AddMonoid X] (Y : Type) [inst_1 : AddMonoid Y] (D : AddMarkedPullback X Y),\n  (let r := D.1;\n    let e := D.2.1;\n    have z := D.2.2;\n    ⟨r, ↑((r.comapQuotientEquiv e.toAddMonoidHom) ↑z)⟩) =\n    let r := D.1;\n    let e := D.2.1;\n    have z := D.2.2;\n    ⟨r, (AddCon.congr e ⋯) ↑z⟩",
@@ -180,7 +180,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapAddCongruencePullbacks.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (X : Type) [inst : AddMonoid X] (Y : Type) [inst_1 : AddMonoid Y] (D : AddMarkedPullback X Y),\n  (let r := D.1;\n    have e := D.2.1;\n    have z := D.2.2;\n    ⟨r, ↑((AddCon.quotientKerEquivRange (r.mk'.comp e.toAddMonoidHom)) ↑z)⟩) =\n    let r := D.1;\n    let e := D.2.1;\n    have z := D.2.2;\n    ⟨r, (AddCon.congr e ⋯) ↑z⟩",

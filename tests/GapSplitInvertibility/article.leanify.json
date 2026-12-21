@@ -44,7 +44,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapSplitInvertibility.Proofs",
    "meaningful": "True",
    "lean": "∀ (D : SplitInvertibleInput), ⟨D, ⅟D.x⟩ = ⟨D, D.g ⅟(D.f D.x)⟩",
    "justification": "GapSplitInvertibility.Proofs.proof0",

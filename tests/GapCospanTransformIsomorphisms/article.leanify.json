@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapCospanTransformIsomorphisms.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFCsTfIsQInputOf C),\n  have e := CategoryTheory.Limits.CatCospanTransform.mkIso S.l S.r S.b ⋯ ⋯;\n  e.hom.left = S.l.hom ∧ e.hom.right = S.r.hom ∧ e.hom.base = S.b.hom",

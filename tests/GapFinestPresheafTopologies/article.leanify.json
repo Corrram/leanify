@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapFinestPresheafTopologies.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFFnPsTQInputOf C),\n  (∀ P ∈ S.P, CategoryTheory.Presieve.IsSheaf S.J P) → S.J ≤ CategoryTheory.Sheaf.finestTopology S.P",

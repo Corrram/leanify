@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapGradedTriangleDegrees.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBGradedTriangleDegrees),\n  Sigma.casesOn x fun I snd =>\n    Sigma.casesOn snd fun a snd =>\n      Prod.casesOn snd fun i snd =>\n        Prod.casesOn snd fun j k =>\n          have t := CategoryTheory.GradedObject.Monoidal.triangleIndexData I;\n          i + t.p₂₃ (j, k) = t.p₁₂ (i, j) + k",

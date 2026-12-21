@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1497.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (E : Type) [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E] (z : JBMultilinearUniformViewOf E),\n  z.f.toUniformOnFun = z.g.toUniformOnFun → z.f = z.g",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1497.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (E : Type) [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E] (z : JBMultilinearUniformViewOf E),\n  (UniformOnFun.toFun {s | Bornology.IsVonNBounded ℝ s}) z.g.toUniformOnFun z.x = z.g z.x",

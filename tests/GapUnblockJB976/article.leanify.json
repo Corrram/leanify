@@ -96,7 +96,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB976.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (z : JBOrderedFaceOf),\n  z.w\n      (((CategoryTheory.ConcreteCategory.hom\n                ((SSet.stdSimplex.isoNerve.{0} (z.n + 2)).hom.app (Opposite.op { len := z.d })))\n              z.t).obj\n          z.k).down =\n    z.w (z.t z.k)",
@@ -118,7 +118,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB976.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (z : JBOrderedFaceOf),\n  (CategoryTheory.ConcreteCategory.hom ((SSet.stdSimplex.isoNerve.{0} (z.n + 2)).inv.app (Opposite.op { len := z.d })))\n      ((CategoryTheory.ConcreteCategory.hom\n          ((SSet.stdSimplex.isoNerve.{0} (z.n + 2)).hom.app (Opposite.op { len := z.d })))\n        z.t) =\n    z.t",
@@ -140,7 +140,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB976.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (z : JBOrderedFaceOf),\n  (SSet.Augmented.stdSimplex.obj { len := z.n + 2 }).left = SSet.stdSimplex.obj { len := z.n + 2 }",

@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapEquivalenceIsoEvaluationValues.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) (S : JFEqIsEvVaQInputOf C),\n  (CategoryTheory.ConcreteCategory.hom ((CategoryTheory.ConcreteCategory.hom equivIsoIso.hom) S.e).hom) S.x = S.e S.x",

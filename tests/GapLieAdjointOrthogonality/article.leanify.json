@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapLieAdjointOrthogonality.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBLieOrthogonalAdd),\n  Sigma.casesOn x fun R snd =>\n    Sigma.casesOn snd fun r snd =>\n      Sigma.casesOn snd fun L snd =>\n        Sigma.casesOn snd fun l snd =>\n          Sigma.casesOn snd fun a snd =>\n            Prod.casesOn snd fun x y => ↑x + ↑y ∈ LieDerivation.IsKilling.rangeAdOrthogonal R L",

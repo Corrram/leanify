@@ -97,7 +97,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapContinuousRepresentationActions.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBContRepUnderlying),\n  Sigma.casesOn x fun G snd =>\n    Sigma.casesOn snd fun g snd =>\n      Sigma.casesOn snd fun V snd =>\n        Sigma.casesOn snd fun v snd =>\n          Sigma.casesOn snd fun m snd =>\n            Sigma.casesOn snd fun ρ snd =>\n              Prod.casesOn snd fun z x => ((ContRepresentation.toRepresentation ℝ G V ρ) z) x = (ρ z) x",
@@ -119,7 +119,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapContinuousRepresentationActions.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBContRepTrivial),\n  Sigma.casesOn x fun G snd =>\n    Sigma.casesOn snd fun g snd =>\n      Sigma.casesOn snd fun V snd =>\n        Sigma.casesOn snd fun v snd =>\n          Sigma.casesOn snd fun m snd => Prod.casesOn snd fun z x => ((ContRepresentation.trivial ℝ G V) z) x = x",
@@ -141,7 +141,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapContinuousRepresentationActions.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBContRepRestriction),\n  Sigma.casesOn x fun G snd =>\n    Sigma.casesOn snd fun g snd =>\n      Sigma.casesOn snd fun V snd =>\n        Sigma.casesOn snd fun v snd =>\n          Sigma.casesOn snd fun m snd =>\n            Sigma.casesOn snd fun ρ snd =>\n              Sigma.casesOn snd fun H snd => Prod.casesOn snd fun z x => ((ρ.restrict H.subtype) z) x = (ρ ↑z) x",

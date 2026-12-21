@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapFuChosenFactorizationValues.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFFuChFaVlQInputOf C),\n  have x := S.P.functorialFactorizationData S.Q;\n  CategoryTheory.CategoryStruct.comp (x.i.app (CategoryTheory.Arrow.mk S.f)) (x.p.app (CategoryTheory.Arrow.mk S.f)) =\n    S.f",

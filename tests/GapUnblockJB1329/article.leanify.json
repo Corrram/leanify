@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1329.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (E : Type) [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E] (z : JBSymGeneratorsOf E),\n  (SymmetricAlgebra.equivMvPolynomial z.b) ((SymmetricAlgebra.ι ℝ E) (z.b z.i)) = MvPolynomial.X z.i",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1329.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (E : Type) [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E] (z : JBSymGeneratorsOf E),\n  (SymmetricAlgebra.equivMvPolynomial z.b).symm (MvPolynomial.X z.i) = (SymmetricAlgebra.ι ℝ E) (z.b z.i)",

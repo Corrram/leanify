@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapOplaxFunctorOplaxModificationRightWhiskeringValues.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallBicategory C] (S : JFOpFuOpMoRigVaQInputOf C),\n  (CategoryTheory.Oplax.OplaxTrans.whiskerRight S.f S.w).as.app S.X =\n    CategoryTheory.Bicategory.whiskerRight (S.f.as.app S.X) (S.w.app S.X)",

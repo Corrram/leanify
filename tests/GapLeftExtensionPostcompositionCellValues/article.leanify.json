@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapLeftExtensionPostcompositionCellValues.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFLeKanPostVQInputOf C),\n  CategoryTheory.StructuredArrow.Hom.right (CategoryTheory.Functor.LeftExtension.postcompose₂ObjMkIso S.G S.α).hom =\n    CategoryTheory.CategoryStruct.id (S.P.comp S.G)",

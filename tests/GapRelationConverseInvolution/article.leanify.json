@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapRelationConverseInvolution.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) (S : JFRelConvInvQInputOf C),\n  CategoryTheory.RelCat.unopFunctor.map (CategoryTheory.RelCat.opFunctor.map S.r) = S.r",

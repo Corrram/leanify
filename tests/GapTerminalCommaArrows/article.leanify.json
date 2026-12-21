@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapTerminalCommaArrows.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFTrCmPrQInputOf C),\n  ((CategoryTheory.Comma.equivProd S.L S.R).functor.map S.f.hom).1 = S.f.hom.left",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapTerminalCommaArrows.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFTrCmPrQInputOf C),\n  ((CategoryTheory.Comma.fromProd S.L S.R).map ((CategoryTheory.Comma.equivProd S.L S.R).functor.map S.f.hom)).left =\n    S.f.hom.left",

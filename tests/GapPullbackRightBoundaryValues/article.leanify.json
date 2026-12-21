@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapPullbackRightBoundaryValues.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFPullbackRightBdQInputOf C),\n  (CategoryTheory.Functor.PullbackObjObj.ofIsTerminal S.F S.f S.g S.h).fst =\n    CategoryTheory.CategoryStruct.id (CategoryTheory.Functor.PullbackObjObj.ofIsTerminal S.F S.f S.g S.h).pt",

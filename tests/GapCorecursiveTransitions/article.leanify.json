@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapCorecursiveTransitions.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBComputationTransition),\n  Prod.casesOn x fun f x => (Computation.Corec.f f (Sum.inr x)).1 = none ↔ ∃ y, f x = Sum.inr y",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapCorecursiveTransitions.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBSequenceTransition), Prod.casesOn x fun f x => (Stream'.Seq.Corec.f f (some x)).1 = none ↔ f x = none",

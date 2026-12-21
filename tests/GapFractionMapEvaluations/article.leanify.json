@@ -123,7 +123,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapFractionMapEvaluations.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBLocalizedLinearEvaluation),\n  Sigma.casesOn x fun R snd =>\n    Sigma.casesOn snd fun r snd =>\n      Sigma.casesOn snd fun S snd =>\n        Sigma.casesOn snd fun s snd =>\n          Sigma.casesOn snd fun a snd =>\n            Sigma.casesOn snd fun M snd =>\n              Prod.casesOn snd fun f snd =>\n                Prod.casesOn snd fun x b =>\n                  ((LocalizedModule.map M) f) (LocalizedModule.mk x b) = LocalizedModule.mk (f x) b",
@@ -145,7 +145,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapFractionMapEvaluations.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBLocAdditive),\n  Sigma.casesOn x fun R snd =>\n    Sigma.casesOn snd fun r snd =>\n      Sigma.casesOn snd fun M snd =>\n        Prod.casesOn snd fun b snd =>\n          Prod.casesOn snd fun x y =>\n            (Localization.mkAddMonoidHom b) (x + y) = Localization.mk x b + Localization.mk y b",
@@ -167,7 +167,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapFractionMapEvaluations.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBLocAwayLift),\n  Sigma.casesOn x fun R snd =>\n    Sigma.casesOn snd fun r snd =>\n      Sigma.casesOn snd fun S snd =>\n        Sigma.casesOn snd fun s snd =>\n          Sigma.casesOn snd fun f snd =>\n            Sigma.casesOn snd fun x snd =>\n              Sigma.casesOn snd fun v snd =>\n                Prod.casesOn snd fun h snd =>\n                  Prod.casesOn snd fun y n => (Localization.awayLift f x ⋯) (Localization.mk y ⟨x ^ n, ⋯⟩) = f y * v ^ n",
@@ -189,7 +189,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapFractionMapEvaluations.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBLocAwayMap),\n  Sigma.casesOn x fun R snd =>\n    Sigma.casesOn snd fun r snd =>\n      Sigma.casesOn snd fun S snd =>\n        Sigma.casesOn snd fun s snd =>\n          Sigma.casesOn snd fun a snd =>\n            Prod.casesOn snd fun f snd =>\n              Prod.casesOn snd fun x c =>\n                (Localization.awayMapₐ f x) ((algebraMap R (Localization.Away x)) c) =\n                  (algebraMap R (Localization.Away (f x))) c",

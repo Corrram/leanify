@@ -97,7 +97,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapScaledHomologyArrows.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] [inst_1 : CategoryTheory.Preadditive C] (x : LeftHomologyScalarInput C),\n  ⟨x.s.H, ⟨x.t.H, (x.a.smul x.r).φH⟩⟩ = ⟨x.s.H, ⟨x.t.H, x.r • x.a.φH⟩⟩",
@@ -119,7 +119,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapScaledHomologyArrows.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] [inst_1 : CategoryTheory.Preadditive C] (x : RightHomologyScalarInput C),\n  ⟨x.s.H, ⟨x.t.H, (x.a.smul x.r).φH⟩⟩ = ⟨x.s.H, ⟨x.t.H, x.r • x.a.φH⟩⟩",

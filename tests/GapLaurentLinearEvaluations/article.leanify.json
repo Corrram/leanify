@@ -44,7 +44,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapLaurentLinearEvaluations.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (D : LaurentLinearInput),\n  ⟨D, (LaurentPolynomial.leval D.R D.v) (D.p + D.q)⟩ =\n    ⟨D, (LaurentPolynomial.leval D.R D.v) D.p + (LaurentPolynomial.leval D.R D.v) D.q⟩",

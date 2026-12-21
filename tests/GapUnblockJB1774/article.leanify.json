@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1774.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (z : JBOpenNeighborhoodChoicesOf), z.v (⋯.opensGI.choice (⋯.functorObj ↑z.U) ⋯) = z.v ↑z.U",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1774.Proofs",
    "meaningful": "True",
    "lean": "∀ (z : JBOpenNeighborhoodChoicesOf), ⋯.opensGI.choice (⋯.functorObj ↑z.U) ⋯ = ↑z.U",
    "justification": "GapUnblockJB1774.Proofs.proof1",

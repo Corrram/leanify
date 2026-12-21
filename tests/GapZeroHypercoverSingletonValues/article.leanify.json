@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapZeroHypercoverSingletonValues.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFZeHySiVaVQInputOf C),\n  (CategoryTheory.Precoverage.ZeroHypercover.singleton S.f ⋯).f PUnit.unit = S.f",

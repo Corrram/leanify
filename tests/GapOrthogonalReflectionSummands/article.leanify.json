@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapOrthogonalReflectionSummands.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFOrReSuQInputOf C),\n  CategoryTheory.CategoryStruct.comp (CategoryTheory.Limits.Sigma.ι CategoryTheory.OrthogonalReflection.D₁.obj₁ S.d)\n      (CategoryTheory.OrthogonalReflection.D₁.t S.W S.X) =\n    CategoryTheory.CategoryStruct.comp (↑S.d.fst).hom\n      (CategoryTheory.Limits.Sigma.ι CategoryTheory.OrthogonalReflection.D₁.obj₂ S.d)",

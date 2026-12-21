@@ -97,7 +97,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapProjectiveSpectrumLocalData.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBProjAffineCharts),\n  Sigma.casesOn x fun R snd =>\n    Sigma.casesOn snd fun A snd =>\n      Sigma.casesOn snd fun g x =>\n        let U := (AlgebraicGeometry.Proj.affineOpenCover A).openCover;\n        x ∈ Set.range ⇑(U.f (AlgebraicGeometry.Scheme.Cover.idx U x))",
@@ -119,7 +119,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapProjectiveSpectrumLocalData.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBProjStalkComparison),\n  Sigma.casesOn x fun R snd =>\n    Sigma.casesOn snd fun A snd =>\n      Sigma.casesOn snd fun g x =>\n        have e := AlgebraicGeometry.Proj.stalkIso A x;\n        CategoryTheory.CategoryStruct.comp e.hom e.inv =\n          CategoryTheory.CategoryStruct.id ((AlgebraicGeometry.Proj A).presheaf.stalk x)",
@@ -141,7 +141,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapProjectiveSpectrumLocalData.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBProjCarrierFractions),\n  Sigma.casesOn x fun R snd =>\n    Sigma.casesOn snd fun A snd =>\n      Sigma.casesOn snd fun g snd =>\n        Sigma.casesOn snd fun f snd =>\n          Prod.casesOn snd fun x z =>\n            HomogeneousLocalization.mk z ∈ AlgebraicGeometry.ProjIsoSpecTopComponent.ToSpec.carrier x ↔\n              ↑z.num ∈ (↑x).asHomogeneousIdeal",

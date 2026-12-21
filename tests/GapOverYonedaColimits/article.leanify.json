@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapOverYonedaColimits.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBYonedaOverColimit),\n  Sigma.casesOn x fun C snd =>\n    Sigma.casesOn snd fun c snd =>\n      Sigma.casesOn snd fun J snd =>\n        Sigma.casesOn snd fun j snd =>\n          Sigma.casesOn snd fun F snd =>\n            Prod.casesOn snd fun G H =>\n              have e :=\n                CategoryTheory.Limits.IndizationClosedUnderFilteredColimitsAux.compYonedaColimitIsoColimitCompYoneda F G\n                  H;\n              CategoryTheory.CategoryStruct.comp e.hom e.inv =\n                CategoryTheory.CategoryStruct.id\n                  ((G.op.comp\n                        (CategoryTheory.CostructuredArrow.toOver CategoryTheory.yoneda\n                            (CategoryTheory.Limits.colimit F)).op).comp\n                    (CategoryTheory.yoneda.obj (CategoryTheory.Limits.colimit H)))",

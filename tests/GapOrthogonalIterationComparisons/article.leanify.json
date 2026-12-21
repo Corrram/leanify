@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapOrthogonalIterationComparisons.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFOrItCoVlQInputOf C),\n  (CategoryTheory.OrthogonalReflection.transfiniteCompositionOfShapeReflection S.W S.Z S.κ).F.map\n      (CategoryTheory.homOfLE ⋯) =\n    CategoryTheory.CategoryStruct.comp\n      (CategoryTheory.OrthogonalReflection.toSucc S.W\n        ((CategoryTheory.OrthogonalReflection.iteration S.W S.Z S.κ).obj S.j))\n      (CategoryTheory.OrthogonalReflection.iterationObjSuccIso S.W S.Z S.κ S.j).inv",

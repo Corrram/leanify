@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapLaxPseudoCompositionRecovery.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallBicategory C] (S : JFLxPsCoIQInputOf C),\n  ((CategoryTheory.Pseudofunctor.mkOfLax S.F S.h).mapComp S.f S.g).inv = S.F.mapComp S.f S.g",

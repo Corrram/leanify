@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapCommutativeMonoidFilteredDescents.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBFilteredDescCommMonCat),\n  Sigma.casesOn x fun J snd =>\n    Sigma.casesOn snd fun j snd =>\n      Sigma.casesOn snd fun F snd =>\n        Prod.casesOn snd fun fst snd =>\n          PLift.casesOn fst fun h =>\n            Prod.casesOn snd fun t i =>\n              CategoryTheory.CategoryStruct.comp ((CommMonCat.FilteredColimits.colimitCocone F).ι.app i)\n                  ((CommMonCat.FilteredColimits.colimitCoconeIsColimit F).desc t) =\n                t.ι.app i",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapCommutativeMonoidFilteredDescents.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBFilteredDescAddCommMonCat),\n  Sigma.casesOn x fun J snd =>\n    Sigma.casesOn snd fun j snd =>\n      Sigma.casesOn snd fun F snd =>\n        Prod.casesOn snd fun fst snd =>\n          PLift.casesOn fst fun h =>\n            Prod.casesOn snd fun t i =>\n              CategoryTheory.CategoryStruct.comp ((AddCommMonCat.FilteredColimits.colimitCocone F).ι.app i)\n                  ((AddCommMonCat.FilteredColimits.colimitCoconeIsColimit F).desc t) =\n                t.ι.app i",

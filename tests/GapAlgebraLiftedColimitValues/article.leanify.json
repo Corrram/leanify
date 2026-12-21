@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapAlgebraLiftedColimitValues.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFAlLgLiCoVlQInputOf C),\n  have i := CategoryTheory.Monad.ForgetCreatesColimits.liftedCoconeIsColimit S.V S.t;\n  ∀ (j : CategoryTheory.Limits.IsColimit (CategoryTheory.Monad.ForgetCreatesColimits.liftedCocone S.V S.t)), i = j",

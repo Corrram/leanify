@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapDenseSectionRestriction.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFDnSeRsQInputOf C),\n  CategoryTheory.CategoryStruct.comp (CategoryTheory.Functor.IsCoverDense.Types.appHom S.η S.X) (S.F.obj.map S.f.op) =\n    CategoryTheory.CategoryStruct.comp (S.P.map S.f.op) (S.η.app (Opposite.op S.Y))",

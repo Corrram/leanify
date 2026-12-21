@@ -123,7 +123,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapMonoidCompositeImages.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (D : CommGrpCatMarkedComposite),\n  ⟨D.snd.snd.fst,\n      (CommGrpCat.Hom.hom (CategoryTheory.CategoryStruct.comp D.snd.snd.snd.1 D.snd.snd.snd.2.1)) D.snd.snd.snd.2.2⟩ =\n    ⟨D.snd.snd.fst, (CommGrpCat.Hom.hom D.snd.snd.snd.2.1) ((CommGrpCat.Hom.hom D.snd.snd.snd.1) D.snd.snd.snd.2.2)⟩",
@@ -145,7 +145,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapMonoidCompositeImages.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (D : CommMonCatMarkedComposite),\n  ⟨D.snd.snd.fst,\n      (CommMonCat.Hom.hom (CategoryTheory.CategoryStruct.comp D.snd.snd.snd.1 D.snd.snd.snd.2.1)) D.snd.snd.snd.2.2⟩ =\n    ⟨D.snd.snd.fst, (CommMonCat.Hom.hom D.snd.snd.snd.2.1) ((CommMonCat.Hom.hom D.snd.snd.snd.1) D.snd.snd.snd.2.2)⟩",
@@ -167,7 +167,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapMonoidCompositeImages.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (D : AddMonCatMarkedComposite),\n  ⟨D.snd.snd.fst,\n      (AddMonCat.Hom.hom (CategoryTheory.CategoryStruct.comp D.snd.snd.snd.1 D.snd.snd.snd.2.1)) D.snd.snd.snd.2.2⟩ =\n    ⟨D.snd.snd.fst, (AddMonCat.Hom.hom D.snd.snd.snd.2.1) ((AddMonCat.Hom.hom D.snd.snd.snd.1) D.snd.snd.snd.2.2)⟩",
@@ -189,7 +189,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapMonoidCompositeImages.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (D : AddCommMonCatMarkedComposite),\n  ⟨D.snd.snd.fst,\n      (AddCommMonCat.Hom.hom (CategoryTheory.CategoryStruct.comp D.snd.snd.snd.1 D.snd.snd.snd.2.1))\n        D.snd.snd.snd.2.2⟩ =\n    ⟨D.snd.snd.fst,\n      (AddCommMonCat.Hom.hom D.snd.snd.snd.2.1) ((AddCommMonCat.Hom.hom D.snd.snd.snd.1) D.snd.snd.snd.2.2)⟩",

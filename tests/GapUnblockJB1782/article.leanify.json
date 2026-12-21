@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1782.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (E : Type) [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E] (z : JBDistributeQuadraticOf E),\n  (have x := z.two;\n    ((QuadraticForm.tensorDistrib ℝ ℝ) (z.Q ⊗ₜ[ℝ] z.P)) (z.x ⊗ₜ[ℝ] z.y)) =\n    z.P z.y * z.Q z.x",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1782.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (E : Type) [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E] (z : JBDistributeQuadraticOf E),\n  have x := z.two;\n  (QuadraticForm.tensorDistrib ℝ ℝ) (z.Q ⊗ₜ[ℝ] z.P) = z.Q.tmul z.P",

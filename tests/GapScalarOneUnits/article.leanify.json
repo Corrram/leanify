@@ -97,7 +97,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapScalarOneUnits.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (R : Type) [inst : CommRing R] (A : Type) [inst_1 : NonUnitalRing A] [inst_2 : Module R A]\n  [inst_3 : JANonUnitalAlgebra R A] (x : ScalarOneUnit R A),\n  PreQuasiregular.equiv.symm ↑((Unitization.unitsFstOne_mulEquiv_quasiregular R) x) = (↑↑x).toProd.2",
@@ -119,7 +119,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapScalarOneUnits.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (R : Type) [inst : CommRing R] (A : Type) [inst_1 : NonUnitalRing A] [inst_2 : Module R A]\n  [inst_3 : JANonUnitalAlgebra R A] (x : ScalarOneUnit R A),\n  PreQuasiregular.equiv.symm ((Unitization.unitsFstOne_mulEquiv_quasiregular R) x).inv = (↑x).inv.toProd.2",

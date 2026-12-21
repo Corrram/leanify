@@ -97,7 +97,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapFormalYonedaActions.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBFormalyonedaIdentity),\n  Sigma.casesOn x fun C snd =>\n    Sigma.casesOn snd fun c U =>\n      CategoryTheory.Limits.FormalCoproduct.yoneda.map (CategoryTheory.CategoryStruct.id U) =\n        CategoryTheory.CategoryStruct.id (CategoryTheory.Limits.FormalCoproduct.yoneda.obj U)",
@@ -119,7 +119,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapFormalYonedaActions.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBFormaluliftYonedaIdentity),\n  Sigma.casesOn x fun C snd =>\n    Sigma.casesOn snd fun c U =>\n      CategoryTheory.Limits.FormalCoproduct.uliftYoneda.map (CategoryTheory.CategoryStruct.id U) =\n        CategoryTheory.CategoryStruct.id (CategoryTheory.Limits.FormalCoproduct.uliftYoneda.obj U)",
@@ -141,7 +141,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapFormalYonedaActions.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBFormalshrinkYonedaIdentity),\n  Sigma.casesOn x fun C snd =>\n    Sigma.casesOn snd fun c U =>\n      CategoryTheory.Limits.FormalCoproduct.shrinkYoneda.map (CategoryTheory.CategoryStruct.id U) =\n        CategoryTheory.CategoryStruct.id (CategoryTheory.Limits.FormalCoproduct.shrinkYoneda.obj U)",

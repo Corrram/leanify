@@ -175,7 +175,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapModuleCategoryScalars.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (R : Type) [inst : Ring R] (M : Type) [inst_1 : AddCommGroup M] [inst_2 : Module R M]\n  (x : ModuleCategoryEndInput R M), ((↧M).endRingEquiv x.1) x.2 = (ModuleCat.Hom.hom x.1) x.2",
@@ -197,7 +197,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapModuleCategoryScalars.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (R : Type) [inst : Ring R] (M : Type) [inst_1 : AddCommGroup M] [inst_2 : Module R M] (x : ScalarActionInput R M),\n  (AddCommGrpCat.Hom.hom ((↧M).smul x.1)) x.2 = x.1 • x.2",
@@ -219,7 +219,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapModuleCategoryScalars.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (R : Type) [inst : Ring R] (M : Type) [inst_1 : AddCommGroup M] [inst_2 : Module R M] (x : ScalarActionInput R M),\n  (AddCommGrpCat.Hom.hom (((ModuleCat.smulNatTrans R) x.1).app ↧M)) x.2 = x.1 • x.2",
@@ -241,7 +241,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapModuleCategoryScalars.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (R : Type) [inst : Ring R] (M : Type) [inst_1 : AddCommGroup M] [inst_2 : Module R M] (x : ScalarActionInput R M),\n  (have φ := (↧M).smul;\n    have y := x.2;\n    (AddCommGrpCat.Hom.hom ((ModuleCat.mkOfSMul φ).smul x.1)) y) =\n    x.1 • x.2",

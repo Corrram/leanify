@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapDiagonalLeftProjectionUnitValues.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFStDiPrUnVlQInputOf C),\n  have i := (CategoryTheory.StructuredArrow.ofDiagEquivalence (S.X, S.Y)).unitIso;\n  CategoryTheory.CategoryStruct.comp i.hom i.inv =\n    CategoryTheory.CategoryStruct.id\n      (CategoryTheory.Functor.id (CategoryTheory.StructuredArrow (S.X, S.Y) (CategoryTheory.Functor.diag C)))",

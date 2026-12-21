@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapMonoOverSquareComparisons.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBMonoOverChosenPullback),\n  Sigma.casesOn x fun C snd =>\n    Sigma.casesOn snd fun c snd =>\n      Sigma.casesOn snd fun X snd =>\n        Sigma.casesOn snd fun Y snd =>\n          Sigma.casesOn snd fun f snd =>\n            Sigma.casesOn snd fun A snd =>\n              Sigma.casesOn snd fun B snd =>\n                Sigma.casesOn snd fun g snd =>\n                  Prod.casesOn snd fun fst snd =>\n                    PLift.casesOn fst fun k =>\n                      PLift.casesOn snd fun h =>\n                        have e := CategoryTheory.MonoOver.pullbackObjIsoOfIsPullback f A B g h;\n                        CategoryTheory.CategoryStruct.comp e.hom e.inv =\n                          CategoryTheory.CategoryStruct.id ((CategoryTheory.MonoOver.pullback f).obj A)",

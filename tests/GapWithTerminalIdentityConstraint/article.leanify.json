@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapWithTerminalIdentityConstraint.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFAdTeIdCQInputOf C),\n  (CategoryTheory.WithTerminal.pseudofunctor.mapId ↧C).hom.toNatTrans.app (CategoryTheory.WithTerminal.of S.X) =\n    (CategoryTheory.WithTerminal.mapId C).hom.app (CategoryTheory.WithTerminal.of S.X)",

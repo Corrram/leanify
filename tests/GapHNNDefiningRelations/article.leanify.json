@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapHNNDefiningRelations.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBHNNRelationPoint),\n  Sigma.casesOn x fun G snd =>\n    Sigma.casesOn snd fun g snd =>\n      Sigma.casesOn snd fun A snd =>\n        Sigma.casesOn snd fun B snd =>\n          Sigma.casesOn snd fun f x =>\n            (HNNExtension.con G A B f) (Monoid.Coprod.inr (Multiplicative.ofAdd 1) * Monoid.Coprod.inl ↑x)\n              (Monoid.Coprod.inl ↑(f x) * Monoid.Coprod.inr (Multiplicative.ofAdd 1))",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapHNNDefiningRelations.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBConjRecPoint),\n  Sigma.casesOn x fun G snd => Sigma.casesOn snd fun g x => ConjAct.toConjAct (ConjAct.rec (fun y => y) x) = x",

@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapGrothendieckOverCategoryValues.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFGrOvCaVlQInputOf C),\n  (CategoryTheory.Grothendieck.functor.obj S.F).hom = (CategoryTheory.Grothendieck.forget S.F).toCatHom",

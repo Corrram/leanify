@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapMappedDifferentialArrows.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFMaDiArQInputOf C),\n  ((CategoryTheory.Functor.mapDifferentialObject C S.F S.u ⋯).obj S.X).d =\n    CategoryTheory.CategoryStruct.comp (S.F.map S.X.d) (S.u.app S.X.obj)",

@@ -97,7 +97,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapAdeleCoordinates.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBInfiniteAdeleCoordinates),\n  Sigma.casesOn x fun R snd =>\n    Sigma.casesOn snd fun r snd =>\n      Sigma.casesOn snd fun fst x =>\n        PLift.casesOn fst fun a =>\n          have e := NumberField.InfiniteAdeleRing.ringEquiv_mixedSpace R;\n          e.symm (e x) = x",
@@ -119,7 +119,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapAdeleCoordinates.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBFinitePrimeCorrespondence),\n  Sigma.casesOn x fun R snd =>\n    Sigma.casesOn snd fun r snd =>\n      Sigma.casesOn snd fun fst x =>\n        PLift.casesOn (motive := fun x => NumberField.FinitePlace R → Prop) fst\n          (fun a x =>\n            have e := NumberField.FinitePlace.equivHeightOneSpectrum;\n            e.symm (e x) = x)\n          x",
@@ -141,7 +141,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapAdeleCoordinates.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBPrincipalIdele),\n  Sigma.casesOn x fun R snd =>\n    Sigma.casesOn snd fun r snd =>\n      Sigma.casesOn snd fun fst x =>\n        PLift.casesOn fst fun a =>\n          (NumberField.IdeleGroup.unitEmbedding (NumberField.RingOfIntegers R) R) x ∈\n            NumberField.IdeleGroup.principalSubgroup (NumberField.RingOfIntegers R) R",

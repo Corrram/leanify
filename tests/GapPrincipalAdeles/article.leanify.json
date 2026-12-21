@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapPrincipalAdeles.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBDiagonalAdele),\n  Sigma.casesOn x fun R snd =>\n    Sigma.casesOn snd fun r snd =>\n      Sigma.casesOn snd fun fst x =>\n        PLift.casesOn fst fun a =>\n          (algebraMap R (NumberField.AdeleRing (NumberField.RingOfIntegers R) R)) x ∈\n            NumberField.AdeleRing.principalSubgroup (NumberField.RingOfIntegers R) R",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapPrincipalAdeles.Proofs",
    "meaningful": "True",
    "lean": "∀ (x : JBRationalInfinitePlace),\n  have y := x;\n  Rat.infinitePlace y = ↑|y|",
    "justification": "GapPrincipalAdeles.Proofs.proof1",

@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapMarkedSupportCoordinates.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBSeparatedSupport),\n  Prod.casesOn x fun a f =>\n    let B := fun i => Fin (i.getD 0 + 1) → ℤ;\n    DFinsupp.equivProdDFinsupp (DFinsupp.extendWith a f) = (a, f)",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapMarkedSupportCoordinates.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBMultisetEmbedding),\n  Sigma.casesOn x fun s snd =>\n    Sigma.casesOn snd fun t snd =>\n      Subtype.casesOn snd fun x h => t.coeEmbedding ((Multiset.cast h) x) = s.coeEmbedding x",

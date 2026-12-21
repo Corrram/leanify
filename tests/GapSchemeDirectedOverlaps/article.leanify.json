@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapSchemeDirectedOverlaps.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBDirectedOverlapScheme),\n  Sigma.casesOn x fun J snd =>\n    Sigma.casesOn snd fun k snd =>\n      Sigma.casesOn snd fun F snd =>\n        Prod.casesOn snd fun h snd =>\n          Prod.casesOn snd fun d snd =>\n            Prod.casesOn snd fun t snd =>\n              Sigma.casesOn snd fun i snd =>\n                Sigma.casesOn snd fun j snd =>\n                  Sigma.casesOn snd fun l snd =>\n                    Prod.casesOn snd fun u v =>\n                      CategoryTheory.CategoryStruct.comp ((F.obj i).homOfLE ⋯)\n                          (AlgebraicGeometry.Scheme.IsLocallyDirected.tAux F i j) =\n                        CategoryTheory.CategoryStruct.comp (AlgebraicGeometry.Scheme.Hom.isoOpensRange (F.map u)).inv\n                          (F.map v)",

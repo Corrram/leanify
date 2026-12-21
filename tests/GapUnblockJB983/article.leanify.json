@@ -97,7 +97,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB983.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (E : Type) [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E] (z : JBPrebundleAtlasOf E),\n  z.A.trivializationOfMemPretrivializationAtlas ⋯ = z.A.toFiberPrebundle.trivializationOfMemPretrivializationAtlas ⋯",
@@ -119,7 +119,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB983.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (E : Type) [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E] (z : JBPrebundleAtlasOf E),\n  have x := z.A.totalSpaceTopology;\n  Bundle.Trivialization.IsLinear ℝ (z.A.trivializationOfMemPretrivializationAtlas ⋯)",
@@ -141,7 +141,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB983.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (E : Type) [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E] (z : JBPrebundleAtlasOf E),\n  ↑(Bundle.Trivial.trivialization (↑z.B) E) ⟨z.b, z.v⟩ = (Bundle.Trivial.homeomorphProd (↑z.B) E) ⟨z.b, z.v⟩",

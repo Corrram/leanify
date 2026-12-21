@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapBinarySieveLatticeValues.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFBiSiLaVaQInputOf C),\n  ((S.V.union S.W).arrows S.f ↔ S.V.arrows S.f ∨ S.W.arrows S.f) ∧\n    ((S.V.inter S.W).arrows S.f ↔ S.V.arrows S.f ∧ S.W.arrows S.f)",

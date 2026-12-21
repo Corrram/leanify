@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapMulticoforkDescentComponents.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFMuCfDsCQInputOf C),\n  CategoryTheory.CategoryStruct.comp (S.A.π S.i) (CategoryTheory.Limits.Multicofork.IsColimit.desc S.h S.k ⋯) = S.k S.i",

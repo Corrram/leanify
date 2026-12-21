@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapBraidedFanProjections.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFBrFaPrQInputOf C),\n  CategoryTheory.CategoryStruct.comp (CategoryTheory.Limits.BinaryFan.braiding S.h S.k).hom S.d.fst = S.c.snd",

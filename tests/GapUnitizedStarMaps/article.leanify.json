@@ -97,7 +97,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnitizedStarMaps.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (R : Type) [inst : CommRing R] [inst_1 : StarRing R] (A : Type) [inst_2 : Ring A] [inst_3 : StarRing A]\n  [inst_4 : Algebra R A] [inst_5 : JAStarAlgebra R A] (x : MarkedNonunitalStarEnd R A),\n  ((Unitization.starMap x.1) ↑x.2).toProd.2 = x.1 x.2",
@@ -119,7 +119,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnitizedStarMaps.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (R : Type) [inst : CommRing R] [inst_1 : StarRing R] (A : Type) [inst_2 : Ring A] [inst_3 : StarRing A]\n  [inst_4 : Algebra R A] [inst_5 : JAStarAlgebra R A] (x : MarkedNonunitalStarEnd R A),\n  (↑((Unitization.inrRangeEquiv R A) (x.1 x.2))).toProd.2 = x.1 x.2",

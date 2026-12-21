@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapLeftOppositeCompositionValues.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFLeftOpCoVlQInputOf C),\n  (S.F.leftOpComp S.G).hom.app (Opposite.op S.X) =\n    CategoryTheory.CategoryStruct.id ((S.F.comp S.G).leftOp.obj (Opposite.op S.X))",

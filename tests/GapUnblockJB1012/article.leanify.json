@@ -96,7 +96,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1012.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (z : JBIndexedTensorOf),\n  z.w ((PiTensorProduct.subsingletonEquiv ()) ((PiTensorProduct.tprod ↑z.R) fun x => z.x)) = z.w z.x",
@@ -118,7 +118,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1012.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (z : JBIndexedTensorOf), (PiTensorProduct.isEmptyEquiv Empty) ((PiTensorProduct.tprod ↑z.R) fun x => z.x) = 1",
@@ -140,7 +140,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1012.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (z : JBIndexedTensorOf), (PiTensorProduct.subsingletonEquiv ()).symm z.x = (PiTensorProduct.tprod ↑z.R) fun x => z.x",

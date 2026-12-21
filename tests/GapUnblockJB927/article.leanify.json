@@ -149,7 +149,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB927.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (z : JBSegalExtensionOf),\n  (CategoryTheory.ConcreteCategory.hom\n        (SSet.Truncated.liftOfStrictSegal.app z.u z.v ⋯ ⋯ z.h\n          (Opposite.op { obj := { len := 2 }, property := JBSegalExtensionValueOf._proof_2 })))\n      z.x =\n    SSet.Truncated.liftOfStrictSegal.f₂ z.u z.v ⋯ ⋯ z.h z.x",
@@ -171,7 +171,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB927.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (z : JBSegalExtensionOf),\n  ((z.h.spineEquiv 2 JBSegalExtensionFirstOf._proof_1) (SSet.Truncated.liftOfStrictSegal.f₂ z.u z.v ⋯ ⋯ z.h z.x)).arrow\n      0 =\n    z.v\n      ((CategoryTheory.ConcreteCategory.hom\n          (z.X.map\n            (SimplexCategory.Truncated.δ₂ 2 JBSegalExtensionEdgeOf._proof_2 JBSegalExtensionFirstOf._proof_3).op))\n        z.x)",
@@ -193,7 +193,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB927.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (z : JBSegalExtensionOf),\n  ((z.h.spineEquiv 2 JBSegalExtensionFirstOf._proof_1) (SSet.Truncated.liftOfStrictSegal.f₂ z.u z.v ⋯ ⋯ z.h z.x)).arrow\n      1 =\n    z.v\n      ((CategoryTheory.ConcreteCategory.hom\n          (z.X.map\n            (SimplexCategory.Truncated.δ₂ 0 JBSegalExtensionEdgeOf._proof_2 JBSegalExtensionFirstOf._proof_3).op))\n        z.x)",
@@ -215,7 +215,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB927.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (z : JBSegalExtensionOf),\n  z.v\n      ((CategoryTheory.ConcreteCategory.hom\n          (z.X.map\n            (SimplexCategory.Truncated.δ₂ 1 JBSegalExtensionEdgeOf._proof_2 JBSegalExtensionFirstOf._proof_3).op))\n        z.x) =\n    (CategoryTheory.ConcreteCategory.hom\n        (z.Y.map (SimplexCategory.Truncated.δ₂ 1 JBSegalExtensionEdgeOf._proof_2 JBSegalExtensionFirstOf._proof_3).op))\n      (SSet.Truncated.liftOfStrictSegal.f₂ z.u z.v ⋯ ⋯ z.h z.x)",
@@ -237,7 +237,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB927.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (z : JBSegalExtensionOf), SSet.Truncated.liftOfStrictSegal.naturalityProperty z.u z.v ⋯ ⋯ z.h = ⊤",

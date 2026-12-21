@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1526.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (E : Type) [inst : Field E] (z : JBCompletionValuesOf E),\n  (let x := z.lo;\n    let x_1 := z.hv;\n    {u | Valued.extension ↑u = Valued.v.restrict z.x}) =\n    let x := z.lo;\n    have x_1 := z.hv;\n    {u | Valued.v.restrict u = Valued.v.restrict z.x}",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1526.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (E : Type) [inst : Field E] (z : JBCompletionValuesOf E),\n  have x := z.lo;\n  let x := z.hv;\n  Valued.extension z.y = 0 ↔ z.y = 0",

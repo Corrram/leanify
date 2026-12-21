@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapMonCatConeFactoring.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBMonCatConeFactor),\n  Sigma.casesOn x fun J snd =>\n    Sigma.casesOn snd fun j snd =>\n      Sigma.casesOn snd fun F snd =>\n        Prod.casesOn snd fun t i =>\n          CategoryTheory.CategoryStruct.comp ((MonCat.HasLimits.limitConeIsLimit F).lift t)\n              ((MonCat.HasLimits.limitCone F).π.app i) =\n            t.π.app i",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapMonCatConeFactoring.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBAddMonCatConeFactor),\n  Sigma.casesOn x fun J snd =>\n    Sigma.casesOn snd fun j snd =>\n      Sigma.casesOn snd fun F snd =>\n        Prod.casesOn snd fun t i =>\n          CategoryTheory.CategoryStruct.comp ((AddMonCat.HasLimits.limitConeIsLimit F).lift t)\n              ((AddMonCat.HasLimits.limitCone F).π.app i) =\n            t.π.app i",

@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapSchemeCoverReindexing.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBCoverLift),\n  Sigma.casesOn x fun X snd => Prod.casesOn snd fun U x => x ∈ Set.range ⇑((AlgebraicGeometry.Scheme.Cover.ulift U).f x)",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapSchemeCoverReindexing.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBCoverPermute),\n  Sigma.casesOn x fun X snd =>\n    Sigma.casesOn snd fun U snd =>\n      Prod.casesOn snd fun e x =>\n        let V :=\n          AlgebraicGeometry.Scheme.Cover.copy U U.I₀ (fun i => U.X (e i)) (fun i => U.f (e i)) e\n            (fun x => CategoryTheory.Iso.refl (U.X (e x))) ⋯;\n        ∃ i, x ∈ Set.range ⇑(V.f i)",

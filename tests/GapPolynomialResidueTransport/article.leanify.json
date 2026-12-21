@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapPolynomialResidueTransport.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBResiduePolynomialPrime),\n  Sigma.casesOn x fun R snd =>\n    Sigma.casesOn snd fun r snd =>\n      Sigma.casesOn snd fun P snd =>\n        Sigma.casesOn snd fun Q snd =>\n          Sigma.casesOn snd fun fst snd =>\n            PLift.casesOn fst fun h =>\n              Sigma.casesOn snd fun b snd =>\n                Prod.casesOn snd fun fst snd =>\n                  PLift.casesOn fst fun t =>\n                    Prod.casesOn snd fun w x =>\n                      have e := Polynomial.residueFieldMapCAlgEquiv P.asIdeal Q.asIdeal ⋯;\n                      e.symm (e x) = x",

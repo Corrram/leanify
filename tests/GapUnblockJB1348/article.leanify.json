@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1348.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (E : Type) [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E] (z : JBShuffleCancelOf E),\n  (have x := z.fa;\n    have x_1 := z.fb;\n    have x_2 := z.da;\n    have x_3 := z.db;\n    z.f\n      ((AlternatingMap.domCoprod.summand z.a z.b z.σ) z.v +\n        (AlternatingMap.domCoprod.summand z.a z.b (Equiv.swap z.i z.j • z.σ)) z.v)) =\n    z.f 0",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1348.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (E : Type) [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E] (z : JBShuffleCancelOf E),\n  have x := z.fa;\n  have x_1 := z.fb;\n  have x_2 := z.da;\n  have x_3 := z.db;\n  (AlternatingMap.domCoprod.summand z.a z.b z.σ) z.v +\n      (AlternatingMap.domCoprod.summand z.a z.b (Equiv.swap z.i z.j • z.σ)) z.v =\n    0",

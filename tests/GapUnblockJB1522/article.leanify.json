@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1522.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (E : Type) [inst : TopologicalSpace E] (z : JBHomotopyUnitsOf E),\n  (have x := z.h;\n    HSpace.eHmul (1, z.x)) =\n    z.x",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1522.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (E : Type) [inst : TopologicalSpace E] (z : JBHomotopyUnitsOf E),\n  have x := z.h;\n  HSpace.eHmul (0, z.x) = HSpace.hmul (HSpace.e, z.x)",

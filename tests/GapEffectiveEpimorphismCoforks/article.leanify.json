@@ -97,7 +97,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapEffectiveEpimorphismCoforks.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBKernelPairRegular),\n  Sigma.casesOn x fun C snd =>\n    Sigma.casesOn snd fun c snd =>\n      Sigma.casesOn snd fun X snd =>\n        Sigma.casesOn snd fun Y snd =>\n          Sigma.casesOn snd fun f snd =>\n            Sigma.casesOn snd fun fst s =>\n              PLift.casesOn (motive := fun x =>\n                CategoryTheory.Limits.IsColimit (CategoryTheory.Limits.Cofork.ofπ f ⋯) → Prop) fst\n                (fun h s =>\n                  have r := CategoryTheory.regularEpiOfKernelPair f s;\n                  CategoryTheory.CategoryStruct.comp r.left f = CategoryTheory.CategoryStruct.comp r.right f)\n                s",
@@ -119,7 +119,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapEffectiveEpimorphismCoforks.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBEffectiveKernel),\n  Sigma.casesOn x fun C snd =>\n    Sigma.casesOn snd fun c snd =>\n      Sigma.casesOn snd fun X snd =>\n        Sigma.casesOn snd fun Y snd =>\n          Sigma.casesOn snd fun f snd =>\n            Sigma.casesOn snd fun t snd =>\n              Prod.casesOn snd fun fst snd =>\n                PLift.casesOn fst fun a =>\n                  Prod.casesOn snd fun h s =>\n                    CategoryTheory.CategoryStruct.comp f ((CategoryTheory.isColimitCoforkOfEffectiveEpi f t h).desc s) =\n                      s.π",
@@ -141,7 +141,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapEffectiveEpimorphismCoforks.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBEffectiveKernelSquare),\n  Sigma.casesOn x fun C snd =>\n    Sigma.casesOn snd fun c snd =>\n      Sigma.casesOn snd fun X snd =>\n        Sigma.casesOn snd fun Y snd =>\n          Sigma.casesOn snd fun f snd =>\n            Sigma.casesOn snd fun Z snd =>\n              Sigma.casesOn snd fun u snd =>\n                Sigma.casesOn snd fun v snd =>\n                  Prod.casesOn snd fun a snd =>\n                    Prod.casesOn snd fun fst s =>\n                      PLift.casesOn fst fun h =>\n                        CategoryTheory.CategoryStruct.comp f ((a.isColimitCoforkOfIsPullback h).desc s) = s.π",

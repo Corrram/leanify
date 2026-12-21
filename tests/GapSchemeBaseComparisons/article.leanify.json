@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapSchemeBaseComparisons.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBSchemeBaseComparison), Sigma.casesOn x fun X snd => Sigma.casesOn snd fun S h => (X.asOver S).hom = X ↘ S",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapSchemeBaseComparisons.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBSchemeBaseArrow),\n  Sigma.casesOn x fun X snd =>\n    Sigma.casesOn snd fun Y snd =>\n      Sigma.casesOn snd fun S snd =>\n        Sigma.casesOn snd fun h snd =>\n          Sigma.casesOn snd fun k snd =>\n            Sigma.casesOn snd fun f p => CategoryTheory.Over.Hom.left (AlgebraicGeometry.Scheme.Hom.asOver f S) = f",

@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapEnrichedRightWhiskerValues.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFEnRiWhVQInputOf C),\n  (CategoryTheory.EnrichedCat.whiskerRight S.a S.G).out =\n    CategoryTheory.CategoryStruct.comp (S.F.forgetComp S.G).hom\n      (CategoryTheory.CategoryStruct.comp (CategoryTheory.Functor.whiskerRight S.a.out S.G.forget)\n        (S.H.forgetComp S.G).inv)",

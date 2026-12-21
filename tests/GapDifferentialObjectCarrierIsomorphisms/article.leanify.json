@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapDifferentialObjectCarrierIsomorphisms.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFDiObCaIsQInputOf C),\n  (CategoryTheory.DifferentialObject.mkIso S.i ⋯).hom.f = S.i.hom",

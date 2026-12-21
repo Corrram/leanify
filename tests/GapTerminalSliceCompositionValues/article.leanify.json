@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapTerminalSliceCompositionValues.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFTeSlCoVaVQInputOf C),\n  CategoryTheory.WithTerminal.liftFromOverComp.hom.app CategoryTheory.WithTerminal.star =\n    CategoryTheory.CategoryStruct.id (S.F.obj S.X)",

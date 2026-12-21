@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapGrothendieckBaseInverseValues.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFGrBaInVlQInputOf C),\n  (CategoryTheory.Grothendieck.preEquivalence S.F S.G).inverse = CategoryTheory.Grothendieck.preInv S.F S.G",

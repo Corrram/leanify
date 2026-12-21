@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapComplexAdicIntegers.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBIntegralAdicProduct),\n  Sigma.casesOn x fun p snd =>\n    Sigma.casesOn snd fun fst snd =>\n      PLift.casesOn (motive := fun x => ↥𝓞_ℂ_[p] × ↥𝓞_ℂ_[p] → Prop) fst\n        (fun h snd => Prod.casesOn snd fun x y => ↑x * ↑y ∈ 𝓞_ℂ_[p]) snd",

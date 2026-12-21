@@ -97,7 +97,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapActionMapScalarIdentity.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (M : Type) [inst : Monoid M] (X : Type) (D : MulActionRetagMark M X), (MulActionHom.ofEq ⋯ D.f) D.u = ↑D.f D.u",
@@ -119,7 +119,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapActionMapScalarIdentity.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (M : Type) [inst : AddMonoid M] (X : Type) (D : AddActionRetagMark M X), (AddActionHom.ofEq ⋯ D.f) D.u = ↑D.f D.u",

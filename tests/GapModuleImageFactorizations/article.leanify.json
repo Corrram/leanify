@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapModuleImageFactorizations.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBModuleImageFactor),\n  Sigma.casesOn x fun R snd =>\n    Sigma.casesOn snd fun r snd =>\n      Sigma.casesOn snd fun M snd =>\n        Sigma.casesOn snd fun N snd =>\n          Sigma.casesOn snd fun f t =>\n            CategoryTheory.CategoryStruct.comp (ModuleCat.image.lift t) t.m = ModuleCat.image.ι f",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapModuleImageFactorizations.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBLeftExactUnitExplicit),\n  Sigma.casesOn x fun C snd =>\n    Sigma.casesOn snd fun c snd =>\n      Sigma.casesOn snd fun a snd =>\n        Prod.casesOn snd fun fst F =>\n          PLift.casesOn fst fun b =>\n            have e := AddCommGrpCat.leftExactFunctorForgetEquivalence.unitIso.app F;\n            CategoryTheory.CategoryStruct.comp e.hom e.inv =\n              CategoryTheory.CategoryStruct.id ((CategoryTheory.Functor.id (C ⥤ₗ AddCommGrpCat)).obj F)",

@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1544.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (E : Type) [inst : TopologicalSpace E] (z : JBCompactEffectiveCoversOf E),\n  (have x := ⋯;\n    have x_1 := ⋯;\n    (CategoryTheory.ConcreteCategory.hom (Stonean.stoneanToCompHausEffectivePresentation ↧E).f) z.x) =\n    have x := ⋯;\n    have x_1 := ⋯;\n    (CategoryTheory.ConcreteCategory.hom (Profinite.profiniteToCompHausEffectivePresentation ↧E).f) z.x",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1544.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (E : Type) [inst : TopologicalSpace E] (z : JBCompactEffectiveCoversOf E),\n  have x := ⋯;\n  have x_1 := ⋯;\n  CategoryTheory.EffectiveEpi (Stonean.stoneanToCompHausEffectivePresentation ↧E).f",

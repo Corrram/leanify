@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapOplaxStrongModificationRecovery.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallBicategory C] (S : JFOpxStMiReVQInputOf C),\n  CategoryTheory.Oplax.StrongTrans.Modification.mkOfOplax S.Γ.toOplax = S.Γ ∧\n    CategoryTheory.Oplax.StrongTrans.Modification.equivOplax.symm S.Γ = S.Γ.toOplax",

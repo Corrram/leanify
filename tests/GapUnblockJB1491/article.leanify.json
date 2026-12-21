@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1491.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (E : Type) [inst : MetricSpace E] (z : JBUniformBasisSampleOf E),\n  UniformSpace.Core.mkOfBasis z.B ⋯ ⋯ ⋯ = UniformSpace.Core.mk' z.B.filter ⋯ ⋯ ⋯",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1491.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (E : Type) [inst : MetricSpace E] (z : JBUniformBasisSampleOf E),\n  (UniformSpace.Core.mk' z.B.filter ⋯ ⋯ ⋯).uniformity = UniformSpace.uniformity",

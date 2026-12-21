@@ -149,7 +149,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1100.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (E : Type) [inst : TopologicalSpace E] (z : JBCocompactOrderOf E), (z.g.comp z.f) z.x = z.g (z.f z.x)",
@@ -171,7 +171,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1100.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (E : Type) [inst : TopologicalSpace E] (z : JBCocompactOrderOf E), z.h.toCocompactMap z.x = z.h z.x",
@@ -193,7 +193,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1100.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (E : Type) [inst : TopologicalSpace E] (z : JBCocompactOrderOf E), (CocompactMap.id E).comp z.f = z.f",
@@ -215,7 +215,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1100.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (E : Type) [inst : TopologicalSpace E] (z : JBCocompactOrderOf E), (z.g.comp z.f).copy (⇑z.g ∘ ⇑z.f) ⋯ = z.g.comp z.f",
@@ -237,7 +237,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1100.Proofs",
    "meaningful": "True",
    "lean": "∀ (E : Type) [inst : TopologicalSpace E] (z : JBCocompactOrderOf E), ↑z.f = z.f",
    "justification": "GapUnblockJB1100.Proofs.proof4",

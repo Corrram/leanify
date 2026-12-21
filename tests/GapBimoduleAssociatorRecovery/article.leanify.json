@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapBimoduleAssociatorRecovery.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFBimAssociatorRecQInputOf C),\n  CategoryTheory.CategoryStruct.comp (Bimod.AssociatorBimod.hom S.P S.Q S.L) (Bimod.AssociatorBimod.inv S.P S.Q S.L) =\n    CategoryTheory.CategoryStruct.id ((S.P.tensorBimod S.Q).tensorBimod S.L).X",

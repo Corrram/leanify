@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapTrivialActionCounitValues.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFTrAcCoVQInputOf C),\n  Action.actionPUnitEquivalence.counitIso.hom.app S.X = CategoryTheory.CategoryStruct.id S.X",

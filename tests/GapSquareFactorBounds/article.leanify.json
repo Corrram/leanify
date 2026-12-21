@@ -97,7 +97,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapSquareFactorBounds.Proofs",
    "meaningful": "True",
    "lean": "∀ (x : JBSquareSearch),\n  have n := x;\n  Nat.MinSqFacProp n (Nat.minSqFac n)",
    "justification": "GapSquareFactorBounds.Proofs.proof0",
@@ -118,7 +118,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapSquareFactorBounds.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBSquareCutoff), Sigma.casesOn x fun n snd => Subtype.casesOn snd fun k h => n.minSqFacAux k = none",
@@ -140,7 +140,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapSquareFactorBounds.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBInfiniteEnumeration),\n  Sigma.casesOn x fun p snd =>\n    Sigma.casesOn snd fun d snd => Subtype.casesOn snd fun i h => (Nat.giCountNth h).choice (Nat.nth p i) ⋯ = i",

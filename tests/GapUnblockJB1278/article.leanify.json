@@ -70,7 +70,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1278.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (z : JBGeckIndexOf),\n  (have x := z.fi;\n    have x := z.di;\n    have x_1 := z.am;\n    have x_2 := z.mm;\n    have x_3 := z.an;\n    have x_4 := z.mn;\n    have x_5 := ⋯;\n    RootPairing.GeckConstruction.v z.b z.j (Sum.inr z.j)) =\n    have x := z.fi;\n    have x := z.di;\n    have x_1 := z.am;\n    have x_2 := z.mm;\n    have x_3 := z.an;\n    have x_4 := z.mn;\n    have x_5 := ⋯;\n    1 (Sum.inr z.j) (Sum.inr z.j)",
@@ -91,7 +91,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1278.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (z : JBGeckIndexOf),\n  have x := z.fi;\n  have x_1 := z.di;\n  have x_2 := z.am;\n  have x_3 := z.mm;\n  have x_4 := z.an;\n  have x_5 := z.mn;\n  have x_6 := ⋯;\n  RootPairing.GeckConstruction.h z.i ∈ RootPairing.GeckConstruction.cartanSubalgebra z.b",

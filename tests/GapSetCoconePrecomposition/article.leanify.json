@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapSetCoconePrecomposition.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFSeCoPcQInputOf C),\n  (S.T.precompose S.a ⋯).ι S.i S.x = S.T.ι S.i (S.a S.i S.x)",

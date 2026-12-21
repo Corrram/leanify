@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapFaithfulDivisionMapValues.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFFaDivMaVQInputOf C),\n  (CategoryTheory.Functor.Faithful.div S.F S.G S.obj ⋯ (@JFFaDivMaVQData.lift C inst S) ⋯).map S.f = S.lift S.f",

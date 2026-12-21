@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapMonLiftedTransComponents.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFMonLfTransCpQInputOf C),\n  ((CategoryTheory.Functor.mapMonNatTrans S.e).app S.X).hom = S.e.app S.X.X",

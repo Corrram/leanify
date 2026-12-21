@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1406.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (z : JBPositiveFourierModesOf),\n  (have x := JBPositiveFourierModesCoefficientOf._proof_1;\n    fourierCoeff ⇑(Polynomial.toAddCircle z.p) ↑z.n) =\n    z.p.coeff z.n",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1406.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (z : JBPositiveFourierModesOf),\n  have x := JBPositiveFourierModesCoefficientOf._proof_1;\n  fourierCoeff (⇑(Polynomial.toAddCircle z.p)) z.k = 0",

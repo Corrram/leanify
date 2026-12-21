@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapSingletonRefinementValues.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFSiRefValQInputOf C),\n  (CategoryTheory.PreZeroHypercover.pushforwardIsoBind S.f S.F).hom.h₀ S.i =\n    CategoryTheory.CategoryStruct.id (S.F.X S.i)",

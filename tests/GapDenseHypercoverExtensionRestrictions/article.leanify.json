@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapDenseHypercoverExtensionRestrictions.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFDeHyExReVQInputOf C),\n  CategoryTheory.CategoryStruct.comp (CategoryTheory.Functor.OneHypercoverDenseData.essSurj.presheafMap S.a S.G S.f)\n      (CategoryTheory.Functor.OneHypercoverDenseData.essSurj.presheafObjπ S.a S.G S.X S.i) =\n    CategoryTheory.Functor.OneHypercoverDenseData.essSurj.restriction S.a S.G\n      (CategoryTheory.CategoryStruct.comp ((S.a S.X).f S.i) S.f)",

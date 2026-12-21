@@ -149,7 +149,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB855.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (R : Type) [inst : CommRing R] (z : JBCliffordTrialOf R),\n  CliffordAlgebraQuaternion.toQuaternion (CliffordAlgebraQuaternion.ofQuaternion z.q) = z.q",
@@ -171,7 +171,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB855.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (R : Type) [inst : CommRing R] (z : JBCliffordTrialOf R),\n  CliffordAlgebraQuaternion.equiv ((CliffordAlgebra.ι (CliffordAlgebraQuaternion.Q z.a z.b)) (z.r, z.s)) =\n    { re := 0, imI := z.r, imJ := z.s, imK := 0 }",
@@ -193,7 +193,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB855.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (R : Type) [inst : CommRing R] (z : JBCliffordTrialOf R),\n  (CliffordAlgebraQuaternion.quaternionBasis z.a z.b).i =\n    (CliffordAlgebra.ι (CliffordAlgebraQuaternion.Q z.a z.b)) (1, 0)",
@@ -215,7 +215,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB855.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (R : Type) [inst : CommRing R] (z : JBCliffordTrialOf R),\n  (CliffordAlgebraQuaternion.quaternionBasis z.a z.b).j =\n    (CliffordAlgebra.ι (CliffordAlgebraQuaternion.Q z.a z.b)) (0, 1)",
@@ -237,7 +237,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB855.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (R : Type) [inst : CommRing R] (z : JBCliffordTrialOf R),\n  have B := CliffordAlgebraQuaternion.quaternionBasis z.a z.b;\n  B.k = B.i * B.j",

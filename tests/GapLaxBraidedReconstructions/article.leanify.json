@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapLaxBraidedReconstructions.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBBraidedComponentRebuild),\n  Sigma.casesOn x fun C snd =>\n    Sigma.casesOn snd fun c snd =>\n      Sigma.casesOn snd fun m snd =>\n        Sigma.casesOn snd fun h F =>\n          have e := CategoryTheory.LaxBraidedFunctor.isoOfComponents (fun X => CategoryTheory.Iso.refl (F.obj X)) ⋯ ⋯ ⋯;\n          CategoryTheory.CategoryStruct.comp e.hom e.inv = CategoryTheory.CategoryStruct.id F",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapLaxBraidedReconstructions.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBBraidedForgetRebuild),\n  Sigma.casesOn x fun C snd =>\n    Sigma.casesOn snd fun c snd =>\n      Sigma.casesOn snd fun m snd =>\n        Sigma.casesOn snd fun h snd =>\n          Sigma.casesOn snd fun F snd =>\n            Sigma.casesOn snd fun G f =>\n              have e :=\n                CategoryTheory.LaxBraidedFunctor.fullyFaithfulForget.preimageIso\n                  (CategoryTheory.LaxBraidedFunctor.forget.mapIso f);\n              CategoryTheory.CategoryStruct.comp e.hom e.inv = CategoryTheory.CategoryStruct.id F",

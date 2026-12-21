@@ -149,7 +149,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB837.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (E : Type) [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E] (z : JBDiscretePowerOf E),\n  ((lpBCFₗᵢ E ℝ) z.g) z.j = (AddEquiv.lpBCF z.g) z.j",
@@ -171,7 +171,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB837.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (E : Type) [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E] (z : JBDiscretePowerOf E),\n  (AlgEquiv.lpBCF ℕ ℝ) z.h = RingEquiv.lpBCF z.h",
@@ -193,7 +193,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB837.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (E : Type) [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E] (z : JBDiscretePowerOf E),\n  (WithLp.linearEquiv z.p ℝ (Fin z.n → E)) (Equiv.lpPiLp z.f) = (WithLp.addEquiv z.p (Fin z.n → E)) (Equiv.lpPiLp z.f)",
@@ -215,7 +215,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB837.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (E : Type) [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E] (z : JBDiscretePowerOf E),\n  (LinearMap.withLpMap z.p ↑z.T) (Equiv.lpPiLp z.f) = WithLp.map z.p (⇑z.T) (Equiv.lpPiLp z.f)",
@@ -237,7 +237,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB837.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (E : Type) [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E] (z : JBDiscretePowerOf E),\n  (LinearEquiv.withLpCongr z.p z.T) (Equiv.lpPiLp z.f) = (WithLp.congr z.p z.T.toEquiv) (Equiv.lpPiLp z.f)",

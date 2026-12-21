@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapModulePresentationCoequalizers.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBModulePresentationCoequalizer),\n  Sigma.casesOn x fun C snd =>\n    Sigma.casesOn snd fun c snd =>\n      Sigma.casesOn snd fun J snd =>\n        Sigma.casesOn snd fun R snd =>\n          Sigma.casesOn snd fun M P =>\n            CategoryTheory.CategoryStruct.comp P.generators.π\n                (P.isColimit.desc (CategoryTheory.Limits.CokernelCofork.ofπ P.generators.π ⋯)) =\n              P.generators.π",

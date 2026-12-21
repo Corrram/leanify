@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapBiconeFunctorValues.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFBcFnVlQInputOf C),\n  let b := S.F.mapBicone S.b;\n  b.π S.i = S.F.map (S.b.π S.i) ∧ b.ι S.i = S.F.map (S.b.ι S.i)",

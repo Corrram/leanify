@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapChebyshevDegrees.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBChebyshevDegree),\n  Sigma.casesOn x fun R snd =>\n    Sigma.casesOn snd fun r snd =>\n      Prod.casesOn snd fun fst snd =>\n        PLift.casesOn fst fun h =>\n          Prod.casesOn snd fun fst n =>\n            PLift.casesOn fst fun k => (↑(Polynomial.Chebyshev.chebyshevTsequence R) n).degree = ↑n",

@@ -97,7 +97,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1167.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (z : JBPathAssemblyOf),\n  let x := z.hC;\n  have x_1 := ⋯;\n  CategoryTheory.CategoryStruct.comp z.R.p CategoryTheory.Limits.prod.fst = z.R.p₀",
@@ -119,7 +119,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1167.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (z : JBPathAssemblyOf),\n  let x := z.hC;\n  have x_1 := ⋯;\n  CategoryTheory.CategoryStruct.comp z.R.p CategoryTheory.Limits.prod.snd = z.R.p₁",
@@ -141,7 +141,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1167.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (z : JBPathAssemblyOf),\n  let x := z.hC;\n  have x_1 := ⋯;\n  (z.R.trans z.S).p₀ = CategoryTheory.CategoryStruct.comp (CategoryTheory.Limits.pullback.fst z.R.p₁ z.S.p₀) z.R.p₀",

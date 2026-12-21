@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapSmallHomUniverseComparisonValues.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFSmHoUnCoVlQInputOf C),\n  (CategoryTheory.Localization.SmallHom.equiv S.W S.L) (CategoryTheory.Localization.SmallHom.chgUniv S.f) =\n    (CategoryTheory.Localization.SmallHom.equiv S.W S.L) S.f",

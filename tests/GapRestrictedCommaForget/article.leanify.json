@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapRestrictedCommaForget.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFRsCmFgQInputOf C),\n  CategoryTheory.CategoryStruct.comp (S.L.map S.f.hom.left) S.Y.hom =\n    CategoryTheory.CategoryStruct.comp S.X.hom\n      (S.R.map ((CategoryTheory.MorphismProperty.Comma.forget S.L S.R S.P S.Q S.W).map S.f).right)",

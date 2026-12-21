@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapConstantDiagramTransposes.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] [inst_1 : CategoryTheory.Limits.HasLimits C] (A : JFDGCConeOf C),\n  have e := CategoryTheory.Limits.constLimAdj.homEquiv A.snd.snd.pt A.snd.fst;\n  e.symm (e A.snd.snd.π) = A.snd.snd.π",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapConstantDiagramTransposes.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] [inst_1 : CategoryTheory.Limits.HasColimits C] (A : JFDGCCoconeOf C),\n  have e := CategoryTheory.Limits.colimConstAdj.homEquiv A.snd.fst A.snd.snd.pt;\n  e (e.symm A.snd.snd.ι) = A.snd.snd.ι",

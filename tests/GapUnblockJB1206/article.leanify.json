@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1206.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (E : Type) [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E] [inst_2 : CompleteSpace E]\n  (z : JBRightVariationOf E),\n  ↑(⋯.stieltjesFunctionRightLim z.a) z.b = variationOnFromTo (Function.rightLim z.f) Set.univ z.a z.b",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1206.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (E : Type) [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E] [inst_2 : CompleteSpace E]\n  (z : JBRightVariationOf E), ↑(⋯.stieltjesFunctionRightLim z.a) z.a = 0",

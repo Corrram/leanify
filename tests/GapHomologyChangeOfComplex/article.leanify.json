@@ -214,7 +214,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapHomologyChangeOfComplex.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] [inst_1 : CategoryTheory.Preadditive C] (x : HomologyChangeOfComplex C),\n  (have e := x.snd.snd.1;\n    have a := x.snd.snd.2.1;\n    have b := x.snd.snd.2.2;\n    ⟨a.left.K, ⟨b.left.K, (CategoryTheory.ShortComplex.cyclesMapIso' e a.left b.left).hom⟩⟩) =\n    have e := x.snd.snd.1;\n    have a := x.snd.snd.2.1;\n    have b := x.snd.snd.2.2;\n    ⟨a.left.K, ⟨b.left.K, CategoryTheory.ShortComplex.cyclesMap' e.hom a.left b.left⟩⟩",
@@ -236,7 +236,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapHomologyChangeOfComplex.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] [inst_1 : CategoryTheory.Preadditive C] (x : HomologyChangeOfComplex C),\n  (have e := x.snd.snd.1;\n    have a := x.snd.snd.2.1;\n    have b := x.snd.snd.2.2;\n    ⟨a.right.Q, ⟨b.right.Q, (CategoryTheory.ShortComplex.opcyclesMapIso' e a.right b.right).hom⟩⟩) =\n    have e := x.snd.snd.1;\n    have a := x.snd.snd.2.1;\n    have b := x.snd.snd.2.2;\n    ⟨a.right.Q, ⟨b.right.Q, CategoryTheory.ShortComplex.opcyclesMap' e.hom a.right b.right⟩⟩",
@@ -258,7 +258,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapHomologyChangeOfComplex.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] [inst_1 : CategoryTheory.Preadditive C] (x : HomologyChangeOfComplex C),\n  (have e := x.snd.snd.1;\n    have a := x.snd.snd.2.1;\n    have b := x.snd.snd.2.2;\n    ⟨a.left.H, ⟨b.left.H, (CategoryTheory.ShortComplex.leftHomologyMapIso' e a.left b.left).hom⟩⟩) =\n    have e := x.snd.snd.1;\n    have a := x.snd.snd.2.1;\n    have b := x.snd.snd.2.2;\n    ⟨a.left.H, ⟨b.left.H, CategoryTheory.ShortComplex.leftHomologyMap' e.hom a.left b.left⟩⟩",
@@ -280,7 +280,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapHomologyChangeOfComplex.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] [inst_1 : CategoryTheory.Preadditive C] (x : HomologyChangeOfComplex C),\n  (have e := x.snd.snd.1;\n    have a := x.snd.snd.2.1;\n    have b := x.snd.snd.2.2;\n    ⟨a.right.H, ⟨b.right.H, (CategoryTheory.ShortComplex.rightHomologyMapIso' e a.right b.right).hom⟩⟩) =\n    have e := x.snd.snd.1;\n    have a := x.snd.snd.2.1;\n    have b := x.snd.snd.2.2;\n    ⟨a.right.H, ⟨b.right.H, CategoryTheory.ShortComplex.rightHomologyMap' e.hom a.right b.right⟩⟩",
@@ -302,7 +302,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapHomologyChangeOfComplex.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] [inst_1 : CategoryTheory.Preadditive C] (x : HomologyChangeOfComplex C),\n  (have e := x.snd.snd.1;\n    have a := x.snd.snd.2.1;\n    have b := x.snd.snd.2.2;\n    ⟨a.left.H, ⟨b.left.H, (CategoryTheory.ShortComplex.homologyMapIso' e a b).hom⟩⟩) =\n    have e := x.snd.snd.1;\n    have a := x.snd.snd.2.1;\n    have b := x.snd.snd.2.2;\n    ⟨a.left.H, ⟨b.left.H, CategoryTheory.ShortComplex.homologyMap' e.hom a b⟩⟩",

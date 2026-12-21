@@ -97,7 +97,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapZeroCokernelComparisons.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] [inst_1 : CategoryTheory.Preadditive C] (x : ZeroCokernelChoice C),\n  ⟨(CategoryTheory.ShortComplex.LeftHomologyData.ofZeros x.S ⋯ ⋯).H,\n      ⟨(CategoryTheory.ShortComplex.LeftHomologyData.ofIsColimitCokernelCofork x.S ⋯ x.c x.i).H,\n        (CategoryTheory.ShortComplex.LeftHomologyMapData.compatibilityOfZerosOfIsColimitCokernelCofork x.S ⋯ ⋯ x.c\n            x.i).φH⟩⟩ =\n    ⟨x.S.X₂, ⟨x.c.pt, CategoryTheory.Limits.Cofork.π x.c⟩⟩",
@@ -119,7 +119,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapZeroCokernelComparisons.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] [inst_1 : CategoryTheory.Preadditive C] (x : ZeroCokernelChoice C),\n  ⟨(CategoryTheory.ShortComplex.RightHomologyData.ofZeros x.S ⋯ ⋯).H,\n      ⟨(CategoryTheory.ShortComplex.RightHomologyData.ofIsColimitCokernelCofork x.S ⋯ x.c x.i).H,\n        (CategoryTheory.ShortComplex.RightHomologyMapData.compatibilityOfZerosOfIsColimitCokernelCofork x.S ⋯ ⋯ x.c\n            x.i).φH⟩⟩ =\n    ⟨x.S.X₂, ⟨x.c.pt, CategoryTheory.Limits.Cofork.π x.c⟩⟩",

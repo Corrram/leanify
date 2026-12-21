@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1452.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (E : Type) [inst : TopologicalSpace E] (z : JBStrictGroupRangesOf E),\n  (let x := z.gm;\n    ↑((ContinuousMulEquiv.quotientKerEquivRange ⋯) ↑z.x)) =\n    have x := z.gm;\n    z.f z.x",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1452.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (E : Type) [inst : TopologicalSpace E] (z : JBStrictGroupRangesOf E),\n  let x := z.gm;\n  (ContinuousMulEquiv.quotientKerEquivRange ⋯).symm ((ContinuousMulEquiv.quotientKerEquivRange ⋯) ↑z.x) = ↑z.x",

@@ -97,7 +97,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapReductsAndExpansions.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBLanguageExpansion),\n  Sigma.casesOn x fun L snd =>\n    Sigma.casesOn snd fun T M =>\n      have e := FirstOrder.Language.Theory.ModelType.defaultExpansion ⋯ M;\n      ↑(FirstOrder.Language.Theory.ModelType.reduct (L.lhomWithConstants ℕ) e) = ↑M",
@@ -119,7 +119,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapReductsAndExpansions.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBLanguageExpansionMap),\n  Sigma.casesOn x fun L snd =>\n    Sigma.casesOn snd fun M f =>\n      (FirstOrder.Language.LHom.addConstants ℕ f).comp (L.lhomWithConstants ℕ) = (M.lhomWithConstants ℕ).comp f",
@@ -141,7 +141,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapReductsAndExpansions.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBEmptyLanguageInclusion),\n  Sigma.casesOn x fun L snd =>\n    Sigma.casesOn snd fun M f =>\n      f.comp (FirstOrder.Language.LHom.ofIsEmpty FirstOrder.Language.empty L) =\n        FirstOrder.Language.LHom.ofIsEmpty FirstOrder.Language.empty M",

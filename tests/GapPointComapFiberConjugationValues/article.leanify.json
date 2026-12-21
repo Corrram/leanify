@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapPointComapFiberConjugationValues.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFPoCoFiCvVQInputOf C),\n  S.Φ.sheafFiberComapIso S.F ⋯ S.A =\n    (CategoryTheory.conjugateIsoEquiv ((S.F.sheafAdjunctionContinuous S.A S.J S.K).comp S.Φ.skyscraperSheafAdjunction)\n          (S.Φ.comap S.F ⋯).skyscraperSheafAdjunction).symm\n      (S.Φ.skyscraperSheafFunctorCompSheafPushforwardContinuous S.F ⋯ S.A)",

@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapDirectLocalizedMapValues.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFDiLoMapVlQInputOf C),\n  S.Φ.smallHomMap (CategoryTheory.Localization.SmallHom.mk S.W S.f) =\n    CategoryTheory.Localization.SmallHom.mk S.V (S.Φ.functor.map S.f)",

@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1719.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (z : JBResolutionLocalizationOf),\n  have x := z.cat;\n  let x := z.mc;\n  let x_1 := z.dst;\n  have x_2 := ⋯;\n  CategoryTheory.CategoryStruct.comp\n      ((HomotopicalAlgebra.FibrantObject.HoCat.toHoCatCompToLocalizationIso z.L).app z.Y).hom\n      ((HomotopicalAlgebra.FibrantObject.HoCat.toHoCatCompToLocalizationIso z.L).app z.Y).inv =\n    CategoryTheory.CategoryStruct.id\n      ((HomotopicalAlgebra.FibrantObject.toHoCat.comp (HomotopicalAlgebra.FibrantObject.HoCat.toLocalization z.L)).obj\n        z.Y)",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1719.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (z : JBResolutionLocalizationOf),\n  have x := z.cat;\n  let x := z.mc;\n  let x_1 := z.dst;\n  have x_2 := ⋯;\n  CategoryTheory.CategoryStruct.comp\n      ((HomotopicalAlgebra.FibrantObject.HoCat.toHoCatCompToLocalizationIso z.L).app z.Y).inv\n      ((HomotopicalAlgebra.FibrantObject.HoCat.toHoCatCompToLocalizationIso z.L).app z.Y).hom =\n    CategoryTheory.CategoryStruct.id ((HomotopicalAlgebra.FibrantObject.ι.comp z.L).obj z.Y)",

@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapProjectiveChosenAugmentations.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBProjectiveChosenAugmentation),\n  Sigma.casesOn x fun C snd =>\n    Sigma.casesOn snd fun c snd =>\n      Sigma.casesOn snd fun a snd =>\n        Prod.casesOn snd fun fst X =>\n          PLift.casesOn fst fun h => CategoryTheory.Epi ((CategoryTheory.ProjectiveResolution.of X).π.f 0)",

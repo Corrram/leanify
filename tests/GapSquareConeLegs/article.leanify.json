@@ -123,7 +123,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapSquareConeLegs.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBSquareLeg0), Sigma.casesOn x fun C snd => Sigma.casesOn snd fun c x => x.pullbackCone.fst = x.f₁₂",
@@ -145,7 +145,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapSquareConeLegs.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBChosenLeg0),\n  Sigma.casesOn x fun C snd =>\n    Sigma.casesOn snd fun c snd =>\n      Sigma.casesOn snd fun X snd =>\n        Sigma.casesOn snd fun Y snd =>\n          Sigma.casesOn snd fun Z snd =>\n            Sigma.casesOn snd fun f snd =>\n              Sigma.casesOn snd fun g snd =>\n                PLift.casesOn snd fun h =>\n                  (CategoryTheory.Limits.pullback.cone f g).fst = CategoryTheory.Limits.pullback.fst f g",
@@ -167,7 +167,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapSquareConeLegs.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBSquareLeg1), Sigma.casesOn x fun C snd => Sigma.casesOn snd fun c x => x.pushoutCocone.inl = x.f₂₄",
@@ -189,7 +189,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapSquareConeLegs.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBChosenLeg1),\n  Sigma.casesOn x fun C snd =>\n    Sigma.casesOn snd fun c snd =>\n      Sigma.casesOn snd fun X snd =>\n        Sigma.casesOn snd fun Y snd =>\n          Sigma.casesOn snd fun Z snd =>\n            Sigma.casesOn snd fun f snd =>\n              Sigma.casesOn snd fun g snd =>\n                PLift.casesOn snd fun h =>\n                  (CategoryTheory.Limits.pushout.cocone f g).inl = CategoryTheory.Limits.pushout.inl f g",

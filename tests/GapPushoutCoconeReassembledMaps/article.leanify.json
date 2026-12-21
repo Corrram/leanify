@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapPushoutCoconeReassembledMaps.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFPuCoReMQInputOf C),\n  (let T := S.A.map S.F;\n    CategoryTheory.CategoryStruct.comp T.inl T.eta.hom.hom) =\n    S.F.map S.A.inl",

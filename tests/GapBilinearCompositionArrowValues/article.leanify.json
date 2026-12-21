@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapBilinearCompositionArrowValues.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFBiCoArVaQInputOf C),\n  ((CategoryTheory.Linear.comp S.X S.Y S.Z) S.f) S.g = CategoryTheory.CategoryStruct.comp S.f S.g",

@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapJoinInterchangeSquares.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (S : JFJnWhIxQInputOf),\n  CategoryTheory.CategoryStruct.comp (CategoryTheory.Join.mapWhiskerLeft S.F S.b)\n      (CategoryTheory.Join.mapWhiskerRight S.a S.K) =\n    CategoryTheory.CategoryStruct.comp (CategoryTheory.Join.mapWhiskerRight S.a S.H)\n      (CategoryTheory.Join.mapWhiskerLeft S.G S.b)",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapJoinInterchangeSquares.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (S : JFJnWhIxQInputOf) (X : CategoryTheory.Join ↑S.A ↑S.B),\n  (CategoryTheory.CategoryStruct.comp (CategoryTheory.Join.mapWhiskerLeft S.F S.b)\n          (CategoryTheory.Join.mapWhiskerRight S.a S.K)).app\n      X =\n    (CategoryTheory.CategoryStruct.comp (CategoryTheory.Join.mapWhiskerRight S.a S.H)\n          (CategoryTheory.Join.mapWhiskerLeft S.G S.b)).app\n      X",

@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapFreeTopologicalModuleValues.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (R : Type) [inst : TopologicalSpace R] [inst_1 : Ring R] [IsTopologicalRing R] (D : FreeTopologicalInput R),\n  ⟨D, (TopModuleCat.Hom.hom ((TopModuleCat.free R).map D.snd.snd.1)) D.snd.snd.2⟩ =\n    ⟨D, (TopModuleCat.Hom.hom (TopModuleCat.freeMap R D.snd.snd.1)) D.snd.snd.2⟩",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapFreeTopologicalModuleValues.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (R : Type) [inst : TopologicalSpace R] [inst_1 : Ring R] [IsTopologicalRing R] (D : FreeTopologicalInput R),\n  ⟨D, Finsupp.mapDomain (⇑(TopCat.Hom.hom D.snd.snd.1)) D.snd.snd.2⟩ =\n    ⟨D, (TopModuleCat.Hom.hom (TopModuleCat.freeMap R D.snd.snd.1)) D.snd.snd.2⟩",

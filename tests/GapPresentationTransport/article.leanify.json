@@ -175,7 +175,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapPresentationTransport.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (R : Type) [inst : CommRing R] (A : Type) [inst_1 : CommRing A] [inst_2 : Algebra R A] (P : SubmersiveData R A)\n  (f : PresentationTransportChoice R A),\n  f.1 = P →\n    ⟨⟨f.1.fst, ⟨f.1.snd.fst, f.1.snd.snd.ofAlgEquiv f.2⟩⟩.fst,\n        ⟨↑⟨f.1.fst, ⟨f.1.snd.fst, f.1.snd.snd.ofAlgEquiv f.2⟩⟩.snd.fst,\n          ⟨f.1.fst, ⟨f.1.snd.fst, f.1.snd.snd.ofAlgEquiv f.2⟩⟩.snd.snd.toPresentation⟩⟩ =\n      ⟨f.1.fst, ⟨↑f.1.snd.fst, f.1.snd.snd.ofAlgEquiv f.2⟩⟩",
@@ -197,7 +197,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapPresentationTransport.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (R : Type) [inst : CommRing R] (A : Type) [inst_1 : CommRing A] [inst_2 : Algebra R A] (P : SubmersiveData R A)\n  (f : PresentationTransportChoice R A),\n  f.1 = P →\n    ⟨⟨f.1.fst, ⟨↑f.1.snd.fst, f.1.snd.snd.ofAlgEquiv f.2⟩⟩.fst,\n        ⟨⟨f.1.fst, ⟨↑f.1.snd.fst, f.1.snd.snd.ofAlgEquiv f.2⟩⟩.snd.fst,\n          ⟨f.1.fst, ⟨↑f.1.snd.fst, f.1.snd.snd.ofAlgEquiv f.2⟩⟩.snd.snd.toPresentation⟩⟩ =\n      ⟨f.1.fst, ⟨↑f.1.snd.fst, f.1.snd.snd.ofAlgEquiv f.2⟩⟩",
@@ -219,7 +219,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapPresentationTransport.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (R : Type) [inst : CommRing R] (A : Type) [inst_1 : CommRing A] [inst_2 : Algebra R A] (P : SubmersiveData R A)\n  (f : PresentationTransportChoice R A),\n  f.1 = P →\n    ⟨⟨f.1.fst, ⟨↑f.1.snd.fst, f.1.snd.snd.ofAlgEquiv f.2⟩⟩.fst,\n        ⟨f.1.fst, ⟨↑f.1.snd.fst, f.1.snd.snd.ofAlgEquiv f.2⟩⟩.snd.snd.toGenerators⟩ =\n      ⟨f.1.fst, f.1.snd.snd.ofAlgEquiv f.2⟩",

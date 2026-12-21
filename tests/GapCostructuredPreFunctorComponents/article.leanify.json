@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapCostructuredPreFunctorComponents.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFCoPrFuCoVQInputOf C),\n  CategoryTheory.CostructuredArrow.left\n      (((CategoryTheory.CostructuredArrow.preFunctor S.F S.G).app S.X).toFunctor.obj S.f) =\n    S.F.obj S.f.left",

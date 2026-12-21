@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapWithInitialIdentityConstraint.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFAdInIdCQInputOf C),\n  (CategoryTheory.WithInitial.pseudofunctor.mapId ↧C).hom.toNatTrans.app (CategoryTheory.WithInitial.of S.X) =\n    (CategoryTheory.WithInitial.mapId C).hom.app (CategoryTheory.WithInitial.of S.X)",

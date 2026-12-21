@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1439.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (z : JBRingCompletionDataOf),\n  let x := z.nf;\n  (UniformSpace.Completion.mapRingEquiv z.e ⋯ ⋯) z.y = (UniformSpace.Completion.mapRingHom z.e.toRingHom ⋯) z.y",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1439.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (z : JBRingCompletionDataOf),\n  let x := z.nf;\n  (UniformSpace.Completion.mapRingEquiv z.e ⋯ ⋯).symm ((UniformSpace.Completion.mapRingEquiv z.e ⋯ ⋯) z.y) = z.y",

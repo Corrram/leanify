@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapModularAnalyticValues.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBSerreDerivative),\n  Sigma.casesOn x fun k snd =>\n    Prod.casesOn snd fun f z =>\n      (Derivative.serreDerivativeMF k f JBSerreDerivativeProperty._proof_1) z = Derivative.serreDerivative (↑k) (⇑f) z",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapModularAnalyticValues.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBFunctionalPair),\n  Sigma.casesOn x fun k snd =>\n    Prod.casesOn snd fun fst snd =>\n      PLift.casesOn fst fun hk =>\n        Prod.casesOn snd fun f t => (ModularForm.weakFEPair hk f).f ↑t = f (↑UpperHalfPlane.ofComplex (Complex.I * ↑↑t))",

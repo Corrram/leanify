@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapFormalCoproductArrows.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBFormalInclArrow),\n  Sigma.casesOn x fun C snd =>\n    Sigma.casesOn snd fun c snd =>\n      Sigma.casesOn snd fun X snd =>\n        Sigma.casesOn snd fun Y f =>\n          CategoryTheory.Limits.FormalCoproduct.fullyFaithfulIncl.preimage\n              ((CategoryTheory.Limits.FormalCoproduct.incl C).map f) =\n            f",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapFormalCoproductArrows.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBFormalFamilyArrow),\n  Sigma.casesOn x fun C snd =>\n    Sigma.casesOn snd fun c snd =>\n      Sigma.casesOn snd fun I snd =>\n        Sigma.casesOn snd fun F snd =>\n          Sigma.casesOn snd fun X snd =>\n            Prod.casesOn snd fun g i => (CategoryTheory.Limits.FormalCoproduct.homOfPiHom X F g).φ i = g i",

@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapGraphLanguageAdjacency.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBAdjacencyInterpretation),\n  Prod.casesOn x fun G snd =>\n    Prod.casesOn snd fun x y => FirstOrder.Language.Structure.RelMap FirstOrder.Language.adj ![x, y] ↔ G.Adj x y",

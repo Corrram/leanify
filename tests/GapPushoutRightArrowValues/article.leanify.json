@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapPushoutRightArrowValues.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFPsRtArQInputOf C),\n  CategoryTheory.Arrow.Hom.right (S.U.mapArrowRight S.V S.α) =\n    (S.F.obj S.f.right).map (CategoryTheory.Arrow.Hom.right S.α)",

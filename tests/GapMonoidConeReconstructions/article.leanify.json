@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapMonoidConeReconstructions.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBMonLimitSelfLift),\n  Sigma.casesOn x fun C snd =>\n    Sigma.casesOn snd fun c snd =>\n      Sigma.casesOn snd fun m snd =>\n        Sigma.casesOn snd fun J snd =>\n          Sigma.casesOn snd fun v snd =>\n            Sigma.casesOn snd fun F snd =>\n              Sigma.casesOn snd fun t h =>\n                (CategoryTheory.Mon.limitConeIsLimit F t h).lift (CategoryTheory.Mon.limitCone F t h) =\n                  CategoryTheory.CategoryStruct.id (CategoryTheory.Mon.limitCone F t h).pt",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapMonoidConeReconstructions.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBMonLimitForgetIso),\n  Sigma.casesOn x fun C snd =>\n    Sigma.casesOn snd fun c snd =>\n      Sigma.casesOn snd fun m snd =>\n        Sigma.casesOn snd fun J snd =>\n          Sigma.casesOn snd fun v snd =>\n            Sigma.casesOn snd fun F snd =>\n              Sigma.casesOn snd fun t h =>\n                have e := (CategoryTheory.Mon.limitConeLiftsToLimit F t h).validLift;\n                CategoryTheory.CategoryStruct.comp e.hom e.inv =\n                  CategoryTheory.CategoryStruct.id\n                    ((CategoryTheory.Mon.forget C).mapCone (CategoryTheory.Mon.limitConeLiftsToLimit F t h).liftedCone)",

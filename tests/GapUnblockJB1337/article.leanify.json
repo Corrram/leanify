@@ -97,7 +97,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1337.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (z : JBDualMatrixActionOf),\n  let x := z.fi;\n  have x_1 := z.di;\n  (((Matrix.toLpLin 2 2) (TrivSqZeroExt.fst (Matrix.dualNumberEquiv z.A))) (WithLp.toLp 2 z.x)).ofLp =\n    (Matrix.toLin' (TrivSqZeroExt.fst (Matrix.dualNumberEquiv z.A))) z.x",
@@ -119,7 +119,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1337.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (z : JBDualMatrixActionOf),\n  let x := z.fi;\n  have x_1 := z.di;\n  (Matrix.toLpLinAlgEquiv 2) (TrivSqZeroExt.fst (Matrix.dualNumberEquiv z.A)) =\n    (Matrix.toLpLin 2 2) (TrivSqZeroExt.fst (Matrix.dualNumberEquiv z.A))",
@@ -141,7 +141,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1337.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (z : JBDualMatrixActionOf),\n  let x := z.fi;\n  have x_1 := z.di;\n  (Matrix.toLpLinAlgEquiv 2)\n      (TrivSqZeroExt.fst (Matrix.dualNumberEquiv z.A) * TrivSqZeroExt.snd (Matrix.dualNumberEquiv z.A)) =\n    (Matrix.toLpLinAlgEquiv 2) (TrivSqZeroExt.fst (Matrix.dualNumberEquiv z.A)) *\n      (Matrix.toLpLinAlgEquiv 2) (TrivSqZeroExt.snd (Matrix.dualNumberEquiv z.A))",

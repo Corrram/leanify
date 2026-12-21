@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapOppositeSquareDiagonalRecovery.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFOpSqLiRQInputOf C),\n  (CategoryTheory.CommSq.LiftStruct.unopEquiv ⋯) ((CategoryTheory.CommSq.LiftStruct.opEquiv ⋯) S.l) = S.l",

@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapComparisonCoalgebraCarriers.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFCmCoCaQInputOf C),\n  ((CategoryTheory.Comonad.comparison S.h).obj S.X).A = S.L.obj S.X",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapComparisonCoalgebraCarriers.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFCmCoCaQInputOf C),\n  ((CategoryTheory.Comonad.comparison S.h).obj S.X).a = S.L.map (S.h.unit.app S.X)",

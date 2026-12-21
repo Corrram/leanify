@@ -97,7 +97,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapLaurentCoefficientTests.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBLaurentCoefficient),\n  Sigma.casesOn x fun K snd =>\n    Sigma.casesOn snd fun k snd =>\n      Prod.casesOn snd fun x n => (PowerSeries.coeff n) x.powerSeriesPart = x.coeff (HahnSeries.order x + ↑n)",
@@ -119,7 +119,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapLaurentCoefficientTests.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBIntegralLaurentElement),\n  Sigma.casesOn x fun K snd =>\n    Sigma.casesOn snd fun k x =>\n      have e := LaurentSeries.powerSeriesEquivSubring K;\n      e (e.symm x) = x",
@@ -141,7 +141,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapLaurentCoefficientTests.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBXValuationIdeal),\n  Sigma.casesOn x fun K snd =>\n    Sigma.casesOn snd fun k x => x ∈ (PowerSeries.idealX K).asIdeal ↔ x ∈ Ideal.span {PowerSeries.X}",

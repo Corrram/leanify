@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapWithInitialOptionRecoveries.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFWiInOpReVlQInputOf C),\n  have e := CategoryTheory.WithInitial.optionEquiv C;\n  e (e.symm S.X) = S.X",

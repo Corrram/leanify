@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapSquareCornerEvaluationValues.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFSqCrEvVQInputOf C),\n  CategoryTheory.Square.evaluation₁.map S.f = S.f.τ₁ ∧\n    CategoryTheory.Square.evaluation₂.map S.f = S.f.τ₂ ∧\n      CategoryTheory.Square.evaluation₃.map S.f = S.f.τ₃ ∧ CategoryTheory.Square.evaluation₄.map S.f = S.f.τ₄",

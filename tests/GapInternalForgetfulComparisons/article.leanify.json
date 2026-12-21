@@ -123,7 +123,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapInternalForgetfulComparisons.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBInternalForgetIso0),\n  have G := x;\n  have e := monTypeEquivalenceMonForget.app G;\n  CategoryTheory.CategoryStruct.comp e.hom e.inv =\n    CategoryTheory.CategoryStruct.id ((MonTypeEquivalenceMon.functor.comp (CategoryTheory.forget MonCat)).obj G)",
@@ -145,7 +145,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapInternalForgetfulComparisons.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBInternalForgetIso1),\n  have G := x;\n  have e := commMonTypeEquivalenceCommMonForget.app G;\n  CategoryTheory.CategoryStruct.comp e.inv e.hom =\n    CategoryTheory.CategoryStruct.id\n      (((CategoryTheory.CommMon.forget₂Mon Type).comp MonTypeEquivalenceMon.functor).obj G)",
@@ -167,7 +167,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapInternalForgetfulComparisons.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBInternalForgetIso2),\n  have G := x;\n  have e := grpTypeEquivalenceGrpForget.app G;\n  CategoryTheory.CategoryStruct.comp e.hom e.inv =\n    CategoryTheory.CategoryStruct.id ((GrpTypeEquivalenceGrp.functor.comp (CategoryTheory.forget₂ GrpCat MonCat)).obj G)",
@@ -189,7 +189,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapInternalForgetfulComparisons.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBInternalForgetIso3),\n  have G := x;\n  have e := commGrpTypeEquivalenceCommGrpForgetGrp.app G;\n  CategoryTheory.CategoryStruct.comp e.inv e.hom =\n    CategoryTheory.CategoryStruct.id\n      (((CategoryTheory.CommGrp.forget₂Grp Type).comp GrpTypeEquivalenceGrp.functor).obj G)",

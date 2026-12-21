@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapShrunkElementProjections.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFCoElCrQInputOf C),\n  ((CategoryTheory.Functor.Elements.costructuredArrowShrinkYonedaEquivalence S.F).functor.obj (Opposite.op S.X)).left =\n    Opposite.unop S.X.obj",

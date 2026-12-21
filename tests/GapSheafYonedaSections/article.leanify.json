@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapSheafYonedaSections.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFShYnScLtQInputOf C),\n  have E := S.J.yonedaEquiv;\n  E (E.symm S.x) = S.x",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapSheafYonedaSections.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFShYnScLtQInputOf C),\n  have E := S.J.uliftYonedaEquiv;\n  E (E.symm S.x) = S.x",

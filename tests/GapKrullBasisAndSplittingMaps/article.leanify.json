@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapKrullBasisAndSplittingMaps.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBKrullBasisIdentity),\n  Sigma.casesOn x fun K snd =>\n    Sigma.casesOn snd fun k snd =>\n      Sigma.casesOn snd fun L snd =>\n        Sigma.casesOn snd fun l snd => Sigma.casesOn snd fun b snd => Subtype.casesOn snd fun U h => 1 ∈ U",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapKrullBasisAndSplittingMaps.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBSplittingScalarImage),\n  Sigma.casesOn x fun K snd =>\n    Sigma.casesOn snd fun k snd =>\n      Prod.casesOn snd fun S x =>\n        (AlgebraicClosure.toSplittingField S) ((algebraMap K (MvPolynomial (AlgebraicClosure.Vars K) K)) x) =\n          (algebraMap K (∏ f ∈ S, ↑f).SplittingField) x",

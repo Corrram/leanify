@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1779.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (E : Type) [inst : CommRing E] (z : JBTriangularInverseOf E),\n  have x := z.lo;\n  ⅟z.A * z.A = 1",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1779.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (E : Type) [inst : CommRing E] (z : JBTriangularInverseOf E),\n  have x := z.up;\n  z.D * ⅟z.D = 1",

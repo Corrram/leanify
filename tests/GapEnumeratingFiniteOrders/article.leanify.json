@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapEnumeratingFiniteOrders.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBColexNatural),\n  have n := x;\n  Finset.orderIsoColex.symm (Finset.orderIsoColex n) = n",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapEnumeratingFiniteOrders.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBPrefixNumbering),\n  Sigma.casesOn x fun V snd =>\n    Sigma.casesOn snd fun v snd =>\n      Sigma.casesOn snd fun d snd =>\n        Sigma.casesOn snd fun s f =>\n          have E := Numbering.prefixedEquiv s;\n          E.symm (E f) = f",

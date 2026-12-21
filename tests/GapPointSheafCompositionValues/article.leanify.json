@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapPointSheafCompositionValues.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFPoShCoVQInputOf C),\n  (S.Φ.sheafFiberCompIso S.F).hom.app S.P = (S.Φ.presheafFiberCompIso S.F).hom.app S.P.obj",

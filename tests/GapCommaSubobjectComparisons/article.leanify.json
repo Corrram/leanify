@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapCommaSubobjectComparisons.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBCommaStructuredArrowSub),\n  Sigma.casesOn x fun C snd =>\n    Sigma.casesOn snd fun c snd =>\n      Sigma.casesOn snd fun F snd =>\n        Sigma.casesOn snd fun X snd =>\n          Sigma.casesOn snd fun A snd =>\n            Prod.casesOn snd fun fst snd =>\n              PLift.casesOn fst fun h =>\n                Prod.casesOn snd fun fst x =>\n                  PLift.casesOn fst fun k =>\n                    have e := A.subobjectEquiv.toEquiv;\n                    e.symm (e x) = x",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapCommaSubobjectComparisons.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBCommaCostructuredArrowSub),\n  Sigma.casesOn x fun C snd =>\n    Sigma.casesOn snd fun c snd =>\n      Sigma.casesOn snd fun F snd =>\n        Sigma.casesOn snd fun X snd =>\n          Sigma.casesOn snd fun A snd =>\n            Prod.casesOn snd fun fst snd =>\n              PLift.casesOn fst fun h =>\n                Prod.casesOn snd fun fst x =>\n                  PLift.casesOn fst fun k =>\n                    have e := A.quotientEquiv.toEquiv;\n                    e.symm (e x) = x",

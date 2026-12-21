@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapSubobjectImageComposites.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFSuImCoFQInputOf C),\n  have m := (CategoryTheory.Subobject.imageFactorisation S.f S.A).F;\n  CategoryTheory.CategoryStruct.comp m.e m.m = CategoryTheory.CategoryStruct.comp S.A.arrow S.f",

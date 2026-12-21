@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapCoGrothendieckTransformationBases.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFCoGtMpQInputOf C),\n  ((CategoryTheory.Pseudofunctor.CoGrothendieck.map S.t).obj S.X).base = S.X.base",

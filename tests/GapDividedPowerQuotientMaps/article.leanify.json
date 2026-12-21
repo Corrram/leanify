@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapDividedPowerQuotientMaps.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBDPSurjectionValue),\n  Sigma.casesOn x fun R snd =>\n    Sigma.casesOn snd fun r snd =>\n      Sigma.casesOn snd fun I snd =>\n        Sigma.casesOn snd fun d snd =>\n          Sigma.casesOn snd fun S snd =>\n            Sigma.casesOn snd fun t snd =>\n              Sigma.casesOn snd fun f snd =>\n                Prod.casesOn snd fun h snd =>\n                  Prod.casesOn snd fun g snd =>\n                    Prod.casesOn snd fun n x =>\n                      (DividedPowers.Quotient.OfSurjective.dividedPowers d ⋯ ⋯ ⋯).dpow n (f ↑x) = f (d.dpow n ↑x) ∧\n                        DividedPowers.Quotient.OfSurjective.dpow d f n (f ↑x) = f (d.dpow n ↑x)",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapDividedPowerQuotientMaps.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBDPQuotientValue),\n  Sigma.casesOn x fun R snd =>\n    Sigma.casesOn snd fun r snd =>\n      Sigma.casesOn snd fun I snd =>\n        Sigma.casesOn snd fun d snd =>\n          Sigma.casesOn snd fun J snd =>\n            Prod.casesOn snd fun h snd =>\n              Prod.casesOn snd fun n x =>\n                (DividedPowers.Quotient.dividedPowers d ⋯).dpow n ((Ideal.Quotient.mk J) ↑x) =\n                    (Ideal.Quotient.mk J) (d.dpow n ↑x) ∧\n                  DividedPowers.Quotient.dpow d J n ((Ideal.Quotient.mk J) ↑x) = (Ideal.Quotient.mk J) (d.dpow n ↑x)",

@@ -44,7 +44,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapEvaluatedDerivations.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (D : EvaluatedDerivationInput),\n  ⟨D, (D.d.compAEval D.x) D.p⟩ = ⟨D, Polynomial.derivative D.p • (Module.AEval.of D.R D.M D.x) (D.d D.x)⟩",

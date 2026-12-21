@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapForgetfulSliceLegs.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFFgSlLgQOverInputOf C),\n  (CategoryTheory.Over.forgetCocone S.fst).ι.app S.snd = S.snd.hom",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapForgetfulSliceLegs.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFFgSlLgQUnderInputOf C),\n  (CategoryTheory.Under.forgetCone S.fst).π.app S.snd = S.snd.hom",

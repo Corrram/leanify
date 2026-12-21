@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapFiniteLocalGeneratorSystems.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (X : Type) [inst : SmallCategory X] (D : FiniteLocalGenerators X),\n  (have x := ⋯;\n    have x := ⋯;\n    have x := ⋯;\n    ↑(Nat.card (D.H.generators D.i).I)) =\n    have x := ⋯;\n    have x := ⋯;\n    have x := ⋯;\n    have x := Fintype.ofFinite (D.H.generators D.i).I;\n    ↑(Fintype.card (D.H.generators D.i).I)",

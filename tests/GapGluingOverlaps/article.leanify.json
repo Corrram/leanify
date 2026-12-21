@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapGluingOverlaps.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBChartHypercover),\n  Sigma.casesOn x fun D snd =>\n    Prod.casesOn snd fun i j =>\n      CategoryTheory.CategoryStruct.comp (D.oneHypercover.p₁ PUnit.unit) (D.ι i) =\n        CategoryTheory.CategoryStruct.comp (D.oneHypercover.p₂ PUnit.unit) (D.ι j)",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapGluingOverlaps.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBChartRestrictions),\n  Sigma.casesOn x fun X snd =>\n    Sigma.casesOn snd fun Y snd =>\n      Sigma.casesOn snd fun U snd =>\n        Sigma.casesOn snd fun f h =>\n          ∀ (i : U.I₀),\n            CategoryTheory.CategoryStruct.comp (U.f i) (AlgebraicGeometry.Scheme.Cover.glueMorphisms U f ⋯) = f i",

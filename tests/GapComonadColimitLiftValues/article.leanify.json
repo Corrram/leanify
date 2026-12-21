@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapComonadColimitLiftValues.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFComonadColimitLfQInputOf C),\n  let r := CategoryTheory.Comonad.ForgetCreatesColimits'.liftedCocone S.D S.s S.t;\n  r.pt = CategoryTheory.Comonad.ForgetCreatesColimits'.coconePoint S.D S.s S.t ∧ (r.ι.app S.i).f = S.s.ι.app S.i",

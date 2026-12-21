@@ -123,7 +123,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB959.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (X : Type) [inst : TopologicalSpace X] (z : JBIrredOpenOf X),\n  TopologicalSpace.IrreducibleCloseds.equivSubtype.symm (TopologicalSpace.IrreducibleCloseds.equivSubtype z.S) = z.S",
@@ -145,7 +145,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB959.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (X : Type) [inst : TopologicalSpace X] (z : JBIrredOpenOf X),\n  TopologicalSpace.IrreducibleCloseds.equivSubtype'.symm (TopologicalSpace.IrreducibleCloseds.equivSubtype' z.T) = z.T",
@@ -167,7 +167,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB959.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (X : Type) [inst : TopologicalSpace X] (z : JBIrredOpenOf X),\n  (TopologicalSpace.IrreducibleCloseds.orderIsoSubtype X) z.S ≤\n      (TopologicalSpace.IrreducibleCloseds.orderIsoSubtype X) z.T ↔\n    z.S ≤ z.T",
@@ -189,7 +189,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB959.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (X : Type) [inst : TopologicalSpace X] (z : JBIrredOpenOf X),\n  (TopologicalSpace.IrreducibleCloseds.orderIsoSubtype' X) z.S ≤\n      (TopologicalSpace.IrreducibleCloseds.orderIsoSubtype' X) z.T ↔\n    z.S ≤ z.T",

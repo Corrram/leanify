@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapReflexiveFunctorValues.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (S : JFReFuPrVlQInputOf), (CategoryTheory.ReflPrefunctor.toFunctor S.F ⋯).obj S.X = S.F.obj S.X",

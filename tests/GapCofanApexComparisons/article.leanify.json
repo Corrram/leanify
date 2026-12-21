@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapCofanApexComparisons.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBCofanApex0),\n  Sigma.casesOn x fun C snd =>\n    Sigma.casesOn snd fun c snd =>\n      Sigma.casesOn snd fun I snd =>\n        Sigma.casesOn snd fun F snd =>\n          Sigma.casesOn snd fun s snd =>\n            Sigma.casesOn snd fun t snd =>\n              Sigma.casesOn snd fun e snd =>\n                PLift.casesOn snd fun h =>\n                  have e := CategoryTheory.Limits.Cofan.ext e h;\n                  CategoryTheory.CategoryStruct.comp e.hom e.inv = CategoryTheory.CategoryStruct.id s",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapCofanApexComparisons.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBCofanApex1),\n  Sigma.casesOn x fun C snd =>\n    Sigma.casesOn snd fun c snd =>\n      Sigma.casesOn snd fun I snd =>\n        Sigma.casesOn snd fun F snd =>\n          Sigma.casesOn snd fun s snd =>\n            Sigma.casesOn snd fun t snd =>\n              Sigma.casesOn snd fun e snd =>\n                PLift.casesOn snd fun h =>\n                  have e := CategoryTheory.Limits.Cofan.extInv e h;\n                  CategoryTheory.CategoryStruct.comp e.hom e.inv = CategoryTheory.CategoryStruct.id s",

@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapBicategoryRetractInclusions.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallBicategory C] (S : JFBiReInQInputOf C),\n  (S.r.map S.F).i₁ = S.F.map S.r.i₁ ∧ (S.r.map S.F).i₂ = S.F.map S.r.i₂",

@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapModuleSheafTransposes.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (X : Type) [inst : SmallCategory X] (D : AssociatedModuleArrow X),\n  ⟨D, (PresheafOfModules.toPresheaf D.S).map ((PresheafOfModules.sheafificationHomEquiv D.f) D.g)⟩ =\n    ⟨D,\n      (PresheafOfModules.toPresheaf D.S).map\n        (CategoryTheory.CategoryStruct.comp\n          (PresheafOfModules.toSheafify D.f (CategoryTheory.toSheafify D.J D.M.presheaf))\n          ((PresheafOfModules.restrictScalars D.f).map D.g.val))⟩",

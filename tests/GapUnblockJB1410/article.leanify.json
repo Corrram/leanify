@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1410.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (E : Type) [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E] (z : JBCharacterCombinationOf E),\n  ((BoundedContinuousFunction.charAlgHom ⋯ ⋯) z.w) z.x = z.w.coeff.sum fun a c => c • ↑(z.e ((z.L z.x) a))",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1410.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (E : Type) [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E] (z : JBCharacterCombinationOf E),\n  Continuous ⇑((BoundedContinuousFunction.charAlgHom ⋯ ⋯) z.w)",

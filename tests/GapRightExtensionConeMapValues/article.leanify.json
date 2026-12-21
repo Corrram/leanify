@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapRightExtensionConeMapValues.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFRiKanCoMaVQInputOf C),\n  ((CategoryTheory.Functor.RightExtension.coneAtFunctor S.L S.F S.X).map S.α).hom = S.α.left.app S.X",

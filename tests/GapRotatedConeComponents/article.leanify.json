@@ -97,7 +97,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapRotatedConeComponents.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] [inst_1 : CategoryTheory.Abelian C] (x : RotatedConeDegree C),\n  (have f := x.snd.snd.1;\n    let i := x.snd.snd.2;\n    ⟨(CochainComplex.mappingCone.triangleRotateShortComplex f).X₃.X i,\n      ⟨(CochainComplex.mappingCone.triangleRotateShortComplex f).X₁.X (i + 1),\n        (↑(CochainComplex.cocycleOfDegreewiseSplit (CochainComplex.mappingCone.triangleRotateShortComplex f)\n                (CochainComplex.mappingCone.triangleRotateShortComplexSplitting f))).v\n          i (i + 1) ⋯⟩⟩) =\n    have f := x.snd.snd.1;\n    have i := x.snd.snd.2;\n    ⟨x.fst.X (i + 1), ⟨x.snd.fst.X (i + 1), -f.f (i + 1)⟩⟩",
@@ -119,7 +119,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapRotatedConeComponents.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] [inst_1 : CategoryTheory.Abelian C] (x : RotatedConeDegree C),\n  (let f := x.snd.snd.1;\n    have i := x.snd.snd.2;\n    ⟨((CategoryTheory.shiftFunctor (HomologicalComplex C (ComplexShape.up ℤ)) 1).obj x.fst).X i,\n      ⟨((CategoryTheory.shiftFunctor (CochainComplex C ℤ) 1).obj\n              (CochainComplex.mappingCone.triangle (CochainComplex.mappingCone.inr f)).obj₁).X\n          i,\n        (CategoryTheory.CategoryStruct.comp (CochainComplex.mappingCone.rotateHomotopyEquiv f).hom\n              (CochainComplex.mappingCone.triangle (CochainComplex.mappingCone.inr f)).mor₃).f\n          i⟩⟩) =\n    have f := x.snd.snd.1;\n    have i := x.snd.snd.2;\n    ⟨((CategoryTheory.shiftFunctor (CochainComplex C ℤ) 1).obj x.fst).X i,\n      ⟨((CategoryTheory.shiftFunctor (CochainComplex C ℤ) 1).obj x.snd.fst).X i,\n        (-(CategoryTheory.shiftFunctor (CochainComplex C ℤ) 1).map f).f i⟩⟩",

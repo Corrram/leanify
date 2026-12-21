@@ -97,7 +97,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapSpectrumLocalizationNaturality.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBPrimeLocalizationNaturality),\n  Sigma.casesOn x fun R snd =>\n    Sigma.casesOn snd fun r snd =>\n      Sigma.casesOn snd fun S snd =>\n        Sigma.casesOn snd fun s f =>\n          (PrimeSpectrum.mapPiLocalization f).comp ↑(PrimeSpectrum.toPiLocalization R) =\n            (PrimeSpectrum.toPiLocalization S).comp f",
@@ -119,7 +119,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapSpectrumLocalizationNaturality.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBMaximalLocalizationNaturality),\n  Sigma.casesOn x fun R snd =>\n    Sigma.casesOn snd fun r snd =>\n      Sigma.casesOn snd fun S snd =>\n        Sigma.casesOn snd fun s snd =>\n          Sigma.casesOn snd fun f h =>\n            (MaximalSpectrum.mapPiLocalization f ⋯).comp ↑(MaximalSpectrum.toPiLocalization R) =\n              (MaximalSpectrum.toPiLocalization S).comp f",
@@ -141,7 +141,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapSpectrumLocalizationNaturality.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBPrimeMaximalProjection),\n  Sigma.casesOn x fun R snd =>\n    Sigma.casesOn snd fun r x =>\n      (PrimeSpectrum.piLocalizationToMaximal R) ((PrimeSpectrum.toPiLocalization R) x) =\n        (MaximalSpectrum.toPiLocalization R) x",

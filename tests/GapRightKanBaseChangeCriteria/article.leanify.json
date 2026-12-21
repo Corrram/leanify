@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapRightKanBaseChangeCriteria.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFKanRightBaseCrQInputOf C),\n  CategoryTheory.IsIso (S.w.ranBaseChange.app S.F) ↔\n    (S.R.comp (S.B.ran.obj S.F)).IsRightKanExtension\n      (CategoryTheory.CostructuredArrow.hom\n        ((CategoryTheory.Functor.RightExtension.mk (S.B.ran.obj S.F) (S.B.ranCounit.app S.F)).compTwoSquare S.w))",

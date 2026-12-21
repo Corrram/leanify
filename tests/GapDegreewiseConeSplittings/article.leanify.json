@@ -97,7 +97,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapDegreewiseConeSplittings.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] [inst_1 : CategoryTheory.Abelian C] (x : DegreewiseSplitInput C),\n  (let S := x.fst;\n    let σ := x.snd.1;\n    have p := x.snd.2;\n    ⟨(CochainComplex.mappingCone (CochainComplex.homOfDegreewiseSplit S σ)).X p,\n      ⟨((CategoryTheory.shiftFunctor (CochainComplex C ℤ) 1).obj S.X₂).X p,\n        (CochainComplex.mappingConeHomOfDegreewiseSplitIso S σ).hom.f p⟩⟩) =\n    let S := x.fst;\n    let σ := x.snd.1;\n    let p := x.snd.2;\n    ⟨(CochainComplex.mappingCone (CochainComplex.homOfDegreewiseSplit S σ)).X p,\n      ⟨S.X₂.X (p + 1), (CochainComplex.mappingConeHomOfDegreewiseSplitXIso S σ p (p + 1) ⋯).hom⟩⟩",
@@ -119,7 +119,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapDegreewiseConeSplittings.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] [inst_1 : CategoryTheory.Abelian C] (x : DegreewiseSplitInput C),\n  (let S := x.fst;\n    have σ := x.snd.1;\n    have p := x.snd.2;\n    ⟨S.X₃.X p,\n      ⟨((CategoryTheory.shiftFunctor (CochainComplex C ℤ) 1).obj S.X₁).X p,\n        (CochainComplex.homOfDegreewiseSplit S σ).f p⟩⟩) =\n    let S := x.fst;\n    have σ := x.snd.1;\n    let p := x.snd.2;\n    ⟨S.X₃.X p, ⟨S.X₁.X (p + 1), (↑(CochainComplex.cocycleOfDegreewiseSplit S σ)).v p (p + 1) ⋯⟩⟩",

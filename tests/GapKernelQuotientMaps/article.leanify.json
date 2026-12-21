@@ -122,7 +122,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapKernelQuotientMaps.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (f : ConSplitDatum),\n  ⟨f.fst,\n      ⟨f.snd.fst, ⟨f.snd.snd.fst, (Con.quotientKerEquivOfRightInverse f.snd.snd.fst ↑f.snd.snd.snd ⋯).toMonoidHom⟩⟩⟩ =\n    ⟨f.fst, ⟨f.snd.fst, ⟨f.snd.snd.fst, Con.kerLift f.snd.snd.fst⟩⟩⟩",
@@ -143,7 +143,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapKernelQuotientMaps.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (f : ConSplitDatum),\n  ⟨f.fst, ⟨f.snd.fst, ⟨f.snd.snd.fst, (Con.quotientKerEquivOfSurjective f.snd.snd.fst ⋯).toMonoidHom⟩⟩⟩ =\n    ⟨f.fst, ⟨f.snd.fst, ⟨f.snd.snd.fst, Con.kerLift f.snd.snd.fst⟩⟩⟩",
@@ -164,7 +164,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapKernelQuotientMaps.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (f : AddConSplitDatum),\n  ⟨f.fst,\n      ⟨f.snd.fst,\n        ⟨f.snd.snd.fst, (AddCon.quotientKerEquivOfRightInverse f.snd.snd.fst ↑f.snd.snd.snd ⋯).toAddMonoidHom⟩⟩⟩ =\n    ⟨f.fst, ⟨f.snd.fst, ⟨f.snd.snd.fst, AddCon.kerLift f.snd.snd.fst⟩⟩⟩",
@@ -185,7 +185,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapKernelQuotientMaps.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (f : AddConSplitDatum),\n  ⟨f.fst, ⟨f.snd.fst, ⟨f.snd.snd.fst, (AddCon.quotientKerEquivOfSurjective f.snd.snd.fst ⋯).toAddMonoidHom⟩⟩⟩ =\n    ⟨f.fst, ⟨f.snd.fst, ⟨f.snd.snd.fst, AddCon.kerLift f.snd.snd.fst⟩⟩⟩",

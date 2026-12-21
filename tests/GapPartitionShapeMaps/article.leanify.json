@@ -97,7 +97,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapPartitionShapeMaps.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBPartitionShapeMap),\n  Sigma.casesOn x fun n snd =>\n    Sigma.casesOn snd fun A snd =>\n      Sigma.casesOn snd fun B snd =>\n        Sigma.casesOn snd fun a snd =>\n          Sigma.casesOn snd fun b snd =>\n            Prod.casesOn snd fun e s => Nat.Partition.ofSym (Sym.map (⇑e) s) = Nat.Partition.ofSym s",
@@ -119,7 +119,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapPartitionShapeMaps.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBPartitionShapeRecovery),\n  Sigma.casesOn x fun n snd =>\n    Sigma.casesOn snd fun A snd =>\n      Sigma.casesOn snd fun B snd =>\n        Sigma.casesOn snd fun a snd =>\n          Sigma.casesOn snd fun b snd =>\n            Prod.casesOn snd fun e snd =>\n              Sigma.casesOn snd fun p s =>\n                have E := p.ofSymShapeEquiv e;\n                E.symm (E s) = s",
@@ -141,7 +141,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapPartitionShapeMaps.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBPartitionDeletion),\n  Sigma.casesOn x fun n snd =>\n    Sigma.casesOn snd fun i snd =>\n      Prod.casesOn snd fun h snd =>\n        Prod.casesOn snd fun k p =>\n          have E := Nat.Partition.partitionWithPartEquiv ⋯ ⋯;\n          E.symm (E p) = p",

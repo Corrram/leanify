@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapDescentChangeComponents.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (A : JFDsChCpQInputOf C),\n  ((CategoryTheory.Pseudofunctor.DescentData.pullFunctor A.F ⋯).obj A.D).obj A.j =\n    (A.F.map (A.u A.j).op.toLoc).toFunctor.obj (A.D.obj (A.a A.j))",

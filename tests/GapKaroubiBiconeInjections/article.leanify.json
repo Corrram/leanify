@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapKaroubiBiconeInjections.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFKarBicInjQInputOf C),\n  ((CategoryTheory.Idempotents.Karoubi.Biproducts.bicone S.F).ι S.i).f =\n    CategoryTheory.CategoryStruct.comp (CategoryTheory.Limits.biproduct.ι (fun j => (S.F j).X) S.i)\n      (CategoryTheory.Limits.biproduct.map fun j => (S.F j).p)",

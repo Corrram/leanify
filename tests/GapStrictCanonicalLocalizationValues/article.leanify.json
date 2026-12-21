@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapStrictCanonicalLocalizationValues.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFStCaLoVaQInputOf C),\n  S.W.Q.comp ((CategoryTheory.Localization.strictUniversalPropertyFixedTargetQ S.W S.D).lift S.F ⋯) = S.F",

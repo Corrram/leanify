@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapSymmetricQuiverMaps.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBSymmetricForwardMap),\n  Sigma.casesOn x fun V snd =>\n    Sigma.casesOn snd fun W snd =>\n      Sigma.casesOn snd fun a snd =>\n        Sigma.casesOn snd fun b snd =>\n          Prod.casesOn snd fun F snd =>\n            Sigma.casesOn snd fun i snd =>\n              Sigma.casesOn snd fun j e =>\n                F.symmetrify.map (Quiver.Symmetrify.of.map e) = Quiver.Symmetrify.of.map (F.map e)",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapSymmetricQuiverMaps.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBSymmetricBackwardMap),\n  Sigma.casesOn x fun V snd =>\n    Sigma.casesOn snd fun W snd =>\n      Sigma.casesOn snd fun a snd =>\n        Sigma.casesOn snd fun b snd =>\n          Prod.casesOn snd fun h snd =>\n            Prod.casesOn snd fun F snd =>\n              Sigma.casesOn snd fun i snd =>\n                Sigma.casesOn snd fun j e => (Quiver.Symmetrify.lift F).map (Sum.inr e) = Quiver.reverse (F.map e)",

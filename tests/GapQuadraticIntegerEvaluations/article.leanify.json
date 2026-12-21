@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapQuadraticIntegerEvaluations.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBZsqrtdLift),\n  Sigma.casesOn x fun R snd =>\n    Sigma.casesOn snd fun r snd =>\n      Sigma.casesOn snd fun d x =>\n        have e := Zsqrtd.lift;\n        e.symm (e x) = x",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapQuadraticIntegerEvaluations.Proofs",
    "meaningful": "True",
    "lean": "∀ (x : JBZsqrtdInt), Prod.casesOn x fun d x => Zsqrtd.ofInt x = ↑x",
    "justification": "GapQuadraticIntegerEvaluations.Proofs.proof1",

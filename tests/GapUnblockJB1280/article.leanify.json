@@ -96,7 +96,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1280.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (z : JBGeckCartanOf),\n  (have x := z.fi;\n    have x := z.di;\n    have x := z.am;\n    have x := z.mm;\n    have x := z.an;\n    have x := z.mn;\n    have x := ⋯;\n    have x := ⋯;\n    have x := ⋯;\n    have x := ⋯;\n    RootPairing.Base.cartanMatrixIn ℂ z.b z.i z.i) =\n    have x := z.fi;\n    have x := z.di;\n    have x := z.am;\n    have x := z.mm;\n    have x := z.an;\n    have x := z.mn;\n    have x := ⋯;\n    have x := ⋯;\n    have x := ⋯;\n    have x := ⋯;\n    z.P.pairing ↑z.i ↑z.i",
@@ -118,7 +118,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1280.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (z : JBGeckCartanOf),\n  have x := z.fi;\n  have x_1 := z.di;\n  have x_2 := z.am;\n  have x_3 := z.mm;\n  have x_4 := z.an;\n  have x_5 := z.mn;\n  have x_6 := ⋯;\n  have x_7 := ⋯;\n  have x_8 := ⋯;\n  have x_9 := ⋯;\n  (RootPairing.GeckConstruction.basis z.b).A = z.b.cartanMatrix",
@@ -140,7 +140,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1280.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (z : JBGeckCartanOf),\n  have x := z.fi;\n  have x_1 := z.di;\n  have x_2 := z.am;\n  have x_3 := z.mm;\n  have x_4 := z.an;\n  have x_5 := z.mn;\n  have x_6 := ⋯;\n  have x_7 := ⋯;\n  have x_8 := ⋯;\n  have x_9 := ⋯;\n  ↑((RootPairing.GeckConstruction.basis z.b).h z.i) = RootPairing.GeckConstruction.h z.i",

@@ -97,7 +97,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapLeftHomologyNaturalityComparisons.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] [inst_1 : CategoryTheory.Preadditive C] (x : LeftHomologyNaturalityInput C),\n  ⟨(x.s.map x.F).H, ⟨(x.s.map x.G).H, (CategoryTheory.ShortComplex.LeftHomologyMapData.natTransApp x.s x.a).φH⟩⟩ =\n    ⟨x.F.obj x.s.H, ⟨x.G.obj x.s.H, x.a.app x.s.H⟩⟩",
@@ -119,7 +119,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapLeftHomologyNaturalityComparisons.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] [inst_1 : CategoryTheory.Preadditive C] (x : RightHomologyNaturalityInput C),\n  ⟨(x.s.map x.F).H, ⟨(x.s.map x.G).H, (CategoryTheory.ShortComplex.RightHomologyMapData.natTransApp x.s x.a).φH⟩⟩ =\n    ⟨x.F.obj x.s.H, ⟨x.G.obj x.s.H, x.a.app x.s.H⟩⟩",

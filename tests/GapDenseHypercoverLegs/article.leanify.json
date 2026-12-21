@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapDenseHypercoverLegs.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFDnHyLgQInputOf C),\n  CategoryTheory.CategoryStruct.comp (S.F.map (S.d.p₁ S.j.snd)) (S.d.f (S.d.multicospanShape.fst S.j)) =\n    CategoryTheory.CategoryStruct.comp (S.F.map (S.d.p₂ S.j.snd)) (S.d.f (S.d.multicospanShape.snd S.j))",

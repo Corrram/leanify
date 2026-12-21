@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapFiniteIndexAdjunctions.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBRepCosetRestriction),\n  Sigma.casesOn x fun R snd =>\n    Sigma.casesOn snd fun r snd =>\n      Sigma.casesOn snd fun G snd =>\n        Sigma.casesOn snd fun g snd =>\n          Sigma.casesOn snd fun S snd =>\n            Sigma.casesOn snd fun d snd =>\n              Sigma.casesOn snd fun A snd =>\n                Sigma.casesOn snd fun fst snd =>\n                  PLift.casesOn fst fun j =>\n                    Sigma.casesOn snd fun B x =>\n                      have e := (Rep.resIndAdjunction R S).homEquiv B A;\n                      e.symm (e x) = x",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapFiniteIndexAdjunctions.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBRepCosetCoind),\n  Sigma.casesOn x fun R snd =>\n    Sigma.casesOn snd fun r snd =>\n      Sigma.casesOn snd fun G snd =>\n        Sigma.casesOn snd fun g snd =>\n          Sigma.casesOn snd fun S snd =>\n            Sigma.casesOn snd fun d snd =>\n              Sigma.casesOn snd fun A snd =>\n                Sigma.casesOn snd fun fst snd =>\n                  PLift.casesOn fst fun j =>\n                    Sigma.casesOn snd fun B x =>\n                      have e := (Rep.coindResAdjunction R S).homEquiv A B;\n                      e.symm (e x) = x",

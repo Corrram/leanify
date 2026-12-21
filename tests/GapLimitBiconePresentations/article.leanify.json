@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapLimitBiconePresentations.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFLimBiPrQInputOf C),\n  (CategoryTheory.Limits.BinaryBicone.ofLimitCone S.h).fst = S.t.π.app { as := CategoryTheory.Limits.WalkingPair.left }",

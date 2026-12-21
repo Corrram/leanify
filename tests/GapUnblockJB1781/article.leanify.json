@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1781.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (E : Type) [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E] (z : JBCliffordProductChangeOf E),\n  (QuadraticMap.isometryEquivOfCompLinearEquiv z.Q z.f) z.x = z.f.symm z.x",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1781.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (E : Type) [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E] (z : JBCliffordProductChangeOf E),\n  z.Q (z.f ((QuadraticMap.isometryEquivOfCompLinearEquiv z.Q z.f) z.x)) = z.Q z.x",

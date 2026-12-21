@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1432.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (z : JBUnitizedFunctionalCalculusOf),\n  (let x := z.ca;\n    ‖(cfcₙAux ⋯ z.x ⋯) (ContinuousMapZero.id (quasispectrum ℂ z.x))‖) =\n    let x := z.ca;\n    ‖↑z.x‖",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1432.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (z : JBUnitizedFunctionalCalculusOf),\n  let x := z.ca;\n  Function.Injective ⇑(cfcₙAux ⋯ z.x ⋯)",

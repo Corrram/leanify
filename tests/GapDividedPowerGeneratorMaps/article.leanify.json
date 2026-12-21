@@ -97,7 +97,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapDividedPowerGeneratorMaps.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBDPGenerators),\n  Sigma.casesOn x fun R snd =>\n    Sigma.casesOn snd fun r snd =>\n      Sigma.casesOn snd fun I snd =>\n        Sigma.casesOn snd fun d snd =>\n          Sigma.casesOn snd fun f snd =>\n            Sigma.casesOn snd fun U snd =>\n              Prod.casesOn snd fun h snd =>\n                Prod.casesOn snd fun g b => (DividedPowers.DPMorphism.fromGens d d ⋯ ⋯ ⋯).toRingHom = f",
@@ -119,7 +119,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapDividedPowerGeneratorMaps.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBDPIdealFromRing),\n  Sigma.casesOn x fun R snd =>\n    Sigma.casesOn snd fun r snd =>\n      Sigma.casesOn snd fun I snd =>\n        Sigma.casesOn snd fun d snd =>\n          Sigma.casesOn snd fun f snd =>\n            Prod.casesOn snd fun h x =>\n              x ∈ d.ideal_from_ringHom d ⋯ ↔ x ∈ I ∧ ∀ (n : ℕ), f (d.dpow n x) = d.dpow n (f x)",
@@ -141,7 +141,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapDividedPowerGeneratorMaps.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBDPQuotientIdeal),\n  Sigma.casesOn x fun R snd =>\n    Sigma.casesOn snd fun r snd =>\n      Sigma.casesOn snd fun I snd =>\n        Sigma.casesOn snd fun d snd =>\n          Sigma.casesOn snd fun J snd =>\n            Sigma.casesOn snd fun e snd =>\n              Sigma.casesOn snd fun f h => (DividedPowers.subDPIdeal_inf_of_quot ⋯).carrier = J ⊓ I",

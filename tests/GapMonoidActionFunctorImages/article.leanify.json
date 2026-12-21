@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapMonoidActionFunctorImages.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFMoAcFiQInputOf C),\n  (CategoryTheory.SingleObj.functor S.ρ).map ((CategoryTheory.SingleObj.toEnd S.M) S.m) = S.ρ S.m",

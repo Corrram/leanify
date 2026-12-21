@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapLeftKanColimEvaluationValues.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFLeKanColimEvVQInputOf C),\n  S.L.lanCompColimIso.hom.app S.F = ((S.L.lan.obj S.F).colimitIsoOfIsLeftKanExtension (S.L.lanUnit.app S.F)).hom",

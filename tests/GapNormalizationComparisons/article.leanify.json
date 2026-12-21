@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapNormalizationComparisons.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBNormalizationBaseChange),\n  Sigma.casesOn x fun X snd =>\n    Sigma.casesOn snd fun Y snd =>\n      Sigma.casesOn snd fun f snd =>\n        Prod.casesOn snd fun h snd =>\n          Prod.casesOn snd fun k snd =>\n            Sigma.casesOn snd fun S g =>\n              CategoryTheory.CategoryStruct.comp (AlgebraicGeometry.Scheme.Hom.normalizationPullback f g)\n                  (CategoryTheory.Limits.pullback.snd (AlgebraicGeometry.Scheme.Hom.fromNormalization f) g) =\n                AlgebraicGeometry.Scheme.Hom.fromNormalization (CategoryTheory.Limits.pullback.snd f g)",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapNormalizationComparisons.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBNormalizationDesc),\n  Sigma.casesOn x fun X snd =>\n    Sigma.casesOn snd fun Y snd =>\n      Sigma.casesOn snd fun f snd =>\n        Prod.casesOn snd fun h snd =>\n          Prod.casesOn snd fun k snd =>\n            Sigma.casesOn snd fun S snd =>\n              Sigma.casesOn snd fun a snd =>\n                Sigma.casesOn snd fun b snd =>\n                  Prod.casesOn snd fun i e =>\n                    CategoryTheory.CategoryStruct.comp (AlgebraicGeometry.Scheme.Hom.normalizationDesc f a b ⋯) b =\n                      AlgebraicGeometry.Scheme.Hom.fromNormalization f",

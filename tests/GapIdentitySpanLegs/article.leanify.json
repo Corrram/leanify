@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapIdentitySpanLegs.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFIdSpanLegQInputOf C),\n  let a := CategoryTheory.Span.id S.X;\n  a.l = CategoryTheory.CategoryStruct.id S.X ∧ a.r = CategoryTheory.CategoryStruct.id S.X",

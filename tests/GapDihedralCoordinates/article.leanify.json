@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapDihedralCoordinates.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (D : IndexedDihedralElement),\n  ⟨⟨D.fst, DihedralGroup.equivSum D.snd⟩.fst, DihedralGroup.equivSum.symm ⟨D.fst, DihedralGroup.equivSum D.snd⟩.snd⟩ = D",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapDihedralCoordinates.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (D : OddCommutingDihedralPair),\n  ⟨⟨D.fst, (DihedralGroup.oddCommuteEquiv ⋯) D.snd⟩.fst,\n      (DihedralGroup.oddCommuteEquiv ⋯).symm ⟨D.fst, (DihedralGroup.oddCommuteEquiv ⋯) D.snd⟩.snd⟩ =\n    D",

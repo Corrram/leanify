@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1457.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (E : Type) [inst : MetricSpace E] (z : JBRadiusSelectionOf E),\n  have x := z.dec;\n  (PairReduction.logSizeBallSeq z.J ⋯ z.a z.c 1).finset =\n    z.J \\ (PairReduction.logSizeBallSeq z.J ⋯ z.a z.c 0).smallBall z.c",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1457.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (E : Type) [inst : MetricSpace E] (z : JBRadiusSelectionOf E),\n  have x := z.dec;\n  (PairReduction.logSizeBallSeq z.J ⋯ z.a z.c 1).finset ⊆ z.J",

@@ -97,7 +97,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB767.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (X : Type) [inst : TopologicalSpace X] (z : JBEmbeddedPatchOf X),\n  (have x := ⋯;\n    ↑(z.e.lift_openEmbedding ⋯) (z.i z.x)) =\n    ↑z.e z.x",
@@ -118,7 +118,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB767.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (z : JBFiberOrbitOf),\n  have x := z.tx;\n  have x := z.ty;\n  have x := z.g;\n  have x := z.a;\n  Function.Injective ⇑(⋯.toPermFiber z.y)",
@@ -139,7 +139,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB767.Proofs",
    "meaningful": "True",
    "lean": "∀ (z : JBFiberOrbitOf),\n  have x := z.tx;\n  z.f ∘ ⇑↑z.d = z.f",
    "justification": "GapUnblockJB767.Proofs.proof2",

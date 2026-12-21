@@ -97,7 +97,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapCommutativeAlgebraIsoValues.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (R : Type) [inst : CommRing R] (D : CommAlgebraEquivalenceAt R),\n  (have e := CommAlgCat.isoMk D.snd.snd.1;\n    have y := D.snd.snd.2;\n    ⟨D, (CommAlgCat.algEquivOfIso e) y⟩) =\n    have e := CommAlgCat.isoMk D.snd.snd.1;\n    have y := D.snd.snd.2;\n    ⟨D, (CategoryTheory.ConcreteCategory.hom e.hom) y⟩",
@@ -119,7 +119,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapCommutativeAlgebraIsoValues.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (R : Type) [inst : CommRing R] (D : CommAlgebraEquivalenceAt R),\n  (have e := CommAlgCat.isoMk D.snd.snd.1;\n    have y := D.snd.snd.2;\n    ⟨D, (CommAlgCat.isoEquivAlgEquiv e) y⟩) =\n    have e := CommAlgCat.isoMk D.snd.snd.1;\n    have y := D.snd.snd.2;\n    ⟨D, (CategoryTheory.ConcreteCategory.hom e.hom) y⟩",
@@ -141,7 +141,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapCommutativeAlgebraIsoValues.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (R : Type) [inst : CommRing R] (D : CommAlgebraEquivalenceAt R),\n  (have e := CommAlgCat.isoMk D.snd.snd.1;\n    have y := D.snd.snd.2;\n    ⟨D, (CategoryTheory.ConcreteCategory.hom ↑((D.fst.homEquivCommRingCat D.snd.fst) e.hom)) y⟩) =\n    have e := CommAlgCat.isoMk D.snd.snd.1;\n    have y := D.snd.snd.2;\n    ⟨D, (CategoryTheory.ConcreteCategory.hom e.hom) y⟩",

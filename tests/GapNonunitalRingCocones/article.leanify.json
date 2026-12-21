@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapNonunitalRingCocones.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (D : CoconeEvalNonUnitalRingInput),\n  ⟨D, (DirectLimit.NonUnitalRing.lift D.G D.f D.P D.g ⋯) ((DirectLimit.NonUnitalRing.of D.G D.f D.i) D.v)⟩ =\n    ⟨D, (D.g D.i) D.v⟩",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapNonunitalRingCocones.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (D : CoconeEvalNonUnitalStarRingInput),\n  ⟨D, (DirectLimit.NonUnitalStarRing.lift D.G D.f D.P D.g ⋯) ((DirectLimit.NonUnitalStarRing.of D.G D.f D.i) D.v)⟩ =\n    ⟨D, (D.g D.i) D.v⟩",

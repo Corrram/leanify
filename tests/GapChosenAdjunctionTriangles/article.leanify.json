@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapChosenAdjunctionTriangles.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFChAdTrCQInputOf C),\n  have a := CategoryTheory.Adjunction.ofIsRightAdjoint S.G;\n  CategoryTheory.CategoryStruct.comp (a.unit.app (S.G.obj S.Y)) (S.G.map (a.counit.app S.Y)) =\n    CategoryTheory.CategoryStruct.id ((CategoryTheory.Functor.id C).obj (S.G.obj S.Y))",

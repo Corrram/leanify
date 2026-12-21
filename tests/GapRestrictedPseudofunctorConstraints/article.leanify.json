@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapRestrictedPseudofunctorConstraints.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallBicategory C] (S : JFRePsCpIQInputOf C),\n  have i := S.P.mapComp S.f S.g;\n  CategoryTheory.CategoryStruct.comp i.hom i.inv =\n    CategoryTheory.CategoryStruct.id (S.P.map (CategoryTheory.CategoryStruct.comp S.f S.g))",

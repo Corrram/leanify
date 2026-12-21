@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1448.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (E : Type) [inst : TopologicalSpace E] (z : JBCharacterPullbackOf E),\n  (have x := z.cg;\n    have x := ⋯;\n    have x := ⋯;\n    ↑(((PontryaginDual.map z.f) z.χ) z.x)) =\n    have x := z.cg;\n    have x := ⋯;\n    have x := ⋯;\n    ↑(z.χ (z.f z.x))",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1448.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (E : Type) [inst : TopologicalSpace E] (z : JBCharacterPullbackOf E),\n  have x := z.cg;\n  have x := ⋯;\n  have x := ⋯;\n  PontryaginDual.map (z.g.comp z.f) = (PontryaginDual.map z.f).comp (PontryaginDual.map z.g)",

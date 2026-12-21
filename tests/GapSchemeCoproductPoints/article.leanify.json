@@ -97,7 +97,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapSchemeCoproductPoints.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBSchemeCoprodPoint),\n  Sigma.casesOn x fun X snd =>\n    Sigma.casesOn snd fun Y x => (AlgebraicGeometry.coprodMk X Y).symm ((AlgebraicGeometry.coprodMk X Y) x) = x",
@@ -119,7 +119,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapSchemeCoproductPoints.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBSchemeSigmaPoint),\n  Sigma.casesOn x fun I snd =>\n    Sigma.casesOn snd fun X snd =>\n      Sigma.casesOn snd fun i x => (AlgebraicGeometry.sigmaMk X) ⟨i, x⟩ = (CategoryTheory.Limits.Sigma.ι X i) x",
@@ -141,7 +141,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapSchemeCoproductPoints.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBSchemeSigmaIso),\n  Prod.casesOn x fun X Y =>\n    have e := AlgebraicGeometry.coprodIsoSigma X Y;\n    CategoryTheory.CategoryStruct.comp e.hom e.inv = CategoryTheory.CategoryStruct.id (X ⨿ Y)",

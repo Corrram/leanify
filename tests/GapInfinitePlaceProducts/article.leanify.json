@@ -123,7 +123,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapInfinitePlaceProducts.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBLocalAdeleRing0),\n  Sigma.casesOn x fun R snd =>\n    Sigma.casesOn snd fun r snd =>\n      Sigma.casesOn snd fun fst snd =>\n        PLift.casesOn fst fun a =>\n          Sigma.casesOn snd fun v snd =>\n            Prod.casesOn snd fun x y =>\n              have f := NumberField.AdeleRing.ofCompletion (NumberField.RingOfIntegers R) R v;\n              f (x * y) = f x * f y",
@@ -145,7 +145,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapInfinitePlaceProducts.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBLocalIdeleGroup0),\n  Sigma.casesOn x fun R snd =>\n    Sigma.casesOn snd fun r snd =>\n      Sigma.casesOn snd fun fst snd =>\n        PLift.casesOn fst fun a =>\n          Sigma.casesOn snd fun v snd =>\n            Prod.casesOn snd fun x y =>\n              have f := NumberField.IdeleGroup.ofCompletion (NumberField.RingOfIntegers R) R v;\n              f (x * y) = f x * f y",
@@ -167,7 +167,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapInfinitePlaceProducts.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBLocalIdeleClassGroup0),\n  Sigma.casesOn x fun R snd =>\n    Sigma.casesOn snd fun r snd =>\n      Sigma.casesOn snd fun fst snd =>\n        PLift.casesOn fst fun a =>\n          Sigma.casesOn snd fun v snd =>\n            Prod.casesOn snd fun x y =>\n              have f := NumberField.IdeleClassGroup.ofCompletion (NumberField.RingOfIntegers R) R v;\n              f (x * y) = f x * f y",
@@ -189,7 +189,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapInfinitePlaceProducts.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBLocalInfiniteAdeleRing0),\n  Sigma.casesOn x fun R snd =>\n    Sigma.casesOn snd fun r snd =>\n      Sigma.casesOn snd fun fst snd =>\n        PLift.casesOn fst fun a =>\n          Sigma.casesOn snd fun v snd =>\n            Prod.casesOn snd fun x y =>\n              have f := NumberField.InfiniteAdeleRing.ofCompletion v;\n              f (x * y) = f x * f y",

@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapHomogeneousChartCorrespondence.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBProjRecoverPrime),\n  Sigma.casesOn x fun R snd =>\n    Sigma.casesOn snd fun A snd =>\n      Sigma.casesOn snd fun g snd =>\n        Sigma.casesOn snd fun n snd =>\n          Sigma.casesOn snd fun f snd =>\n            Prod.casesOn snd fun h q =>\n              AlgebraicGeometry.ProjIsoSpecTopComponent.ToSpec.toFun f\n                  (AlgebraicGeometry.ProjIsoSpecTopComponent.FromSpec.toFun ⋯ ⋯ q) =\n                q",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapHomogeneousChartCorrespondence.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBProjRecoverPoint),\n  Sigma.casesOn x fun R snd =>\n    Sigma.casesOn snd fun A snd =>\n      Sigma.casesOn snd fun g snd =>\n        Sigma.casesOn snd fun n snd =>\n          Sigma.casesOn snd fun f snd =>\n            Prod.casesOn snd fun h q =>\n              (CategoryTheory.ConcreteCategory.hom (AlgebraicGeometry.ProjIsoSpecTopComponent.fromSpec ⋯ ⋯))\n                  ((CategoryTheory.ConcreteCategory.hom (AlgebraicGeometry.ProjIsoSpecTopComponent.toSpec A f)) q) =\n                q",

@@ -97,7 +97,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapDisjointIndexedSummands.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBDisjointIndexed),\n  Sigma.casesOn x fun C snd =>\n    Sigma.casesOn snd fun c snd =>\n      Sigma.casesOn snd fun I snd =>\n        Sigma.casesOn snd fun F snd =>\n          Sigma.casesOn snd fun fst snd =>\n            PLift.casesOn fst fun d =>\n              Sigma.casesOn snd fun i snd =>\n                Sigma.casesOn snd fun j snd =>\n                  Sigma.casesOn snd fun fst snd =>\n                    PLift.casesOn fst fun a =>\n                      Sigma.casesOn snd fun fst snd =>\n                        PLift.casesOn (motive := fun x =>\n                          PLift\n                              (CategoryTheory.Limits.HasPullback (CategoryTheory.Limits.Sigma.ι F i)\n                                (CategoryTheory.Limits.Sigma.ι F j)) →\n                            Prop)\n                          fst\n                          (fun k snd =>\n                            PLift.casesOn snd fun l =>\n                              have h := CategoryTheory.Limits.IsInitial.ofCoproductDisjoint a;\n                              h.to\n                                  (CategoryTheory.Limits.pullback (CategoryTheory.Limits.Sigma.ι F i)\n                                    (CategoryTheory.Limits.Sigma.ι F j)) =\n                                CategoryTheory.CategoryStruct.id\n                                  (CategoryTheory.Limits.pullback (CategoryTheory.Limits.Sigma.ι F i)\n                                    (CategoryTheory.Limits.Sigma.ι F j)))\n                          snd",
@@ -119,7 +119,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapDisjointIndexedSummands.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBDisjointIndexedLimit),\n  Sigma.casesOn x fun C snd =>\n    Sigma.casesOn snd fun c snd =>\n      Sigma.casesOn snd fun I snd =>\n        Sigma.casesOn snd fun F snd =>\n          Sigma.casesOn snd fun fst snd =>\n            PLift.casesOn fst fun d =>\n              Sigma.casesOn snd fun i snd =>\n                Sigma.casesOn snd fun j snd =>\n                  Sigma.casesOn snd fun fst snd =>\n                    PLift.casesOn fst fun a =>\n                      Sigma.casesOn snd fun fst snd =>\n                        PLift.casesOn (motive := fun x =>\n                          (s :\n                              CategoryTheory.Limits.PullbackCone (CategoryTheory.Limits.Sigma.ι F i)\n                                (CategoryTheory.Limits.Sigma.ι F j)) ×\n                              CategoryTheory.Limits.IsLimit s →\n                            Prop)\n                          fst\n                          (fun k snd =>\n                            Sigma.casesOn snd fun s h =>\n                              have h := CategoryTheory.Limits.IsInitial.ofCoproductDisjointOfIsLimit a h;\n                              h.to s.pt = CategoryTheory.CategoryStruct.id s.pt)\n                          snd",
@@ -141,7 +141,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapDisjointIndexedSummands.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBDisjointIndexedColimit),\n  Sigma.casesOn x fun C snd =>\n    Sigma.casesOn snd fun c snd =>\n      Sigma.casesOn snd fun I snd =>\n        Sigma.casesOn snd fun F snd =>\n          Sigma.casesOn snd fun fst snd =>\n            PLift.casesOn fst fun d =>\n              Sigma.casesOn snd fun i snd =>\n                Sigma.casesOn snd fun j snd =>\n                  Sigma.casesOn snd fun fst snd =>\n                    PLift.casesOn fst fun a =>\n                      Sigma.casesOn snd fun Z snd =>\n                        Sigma.casesOn snd fun q snd =>\n                          Prod.casesOn snd fun fst h =>\n                            PLift.casesOn fst fun l =>\n                              have h := CategoryTheory.Limits.IsInitial.ofCoproductDisjointOfIsColimit a h;\n                              h.to (CategoryTheory.Limits.pullback (q i) (q j)) =\n                                CategoryTheory.CategoryStruct.id (CategoryTheory.Limits.pullback (q i) (q j))",

@@ -123,7 +123,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB991.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (z : JBCliffordTransportOf),\n  CliffordAlgebra.involuteEquiv ((CliffordAlgebra.ι z.Q) z.x) = -(CliffordAlgebra.ι z.Q) z.x",
@@ -145,7 +145,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB991.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (z : JBCliffordTransportOf),\n  CliffordAlgebra.reverseOp ((CliffordAlgebra.ι z.Q) z.y) = MulOpposite.op ((CliffordAlgebra.ι z.Q) z.y)",
@@ -167,7 +167,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB991.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (z : JBCliffordTransportOf), CliffordAlgebra.reverseEquiv ((CliffordAlgebra.ι z.Q) z.x) = (CliffordAlgebra.ι z.Q) z.x",
@@ -189,7 +189,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB991.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (z : JBCliffordTransportOf), CliffordAlgebra.reverseOpEquiv.symm (CliffordAlgebra.reverseOpEquiv z.a) = z.a",

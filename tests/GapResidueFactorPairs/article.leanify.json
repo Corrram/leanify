@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapResidueFactorPairs.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBPairedPrimeReduction),\n  Sigma.casesOn x fun R snd =>\n    Sigma.casesOn snd fun r snd =>\n      Sigma.casesOn snd fun fst snd =>\n        PLift.casesOn fst fun a =>\n          Sigma.casesOn snd fun p snd =>\n            Sigma.casesOn snd fun fst snd =>\n              PLift.casesOn (motive := fun x =>\n                (z : NumberField.RingOfIntegers R) ×\n                    PLift ¬p ∣ RingOfIntegers.exponent z ×\n                      (Q : Polynomial ℤ) ×\n                        PLift (Polynomial.map (Int.castRingHom (ZMod p)) Q ∈ RingOfIntegers.monicFactorsMod z p) ×\n                          Polynomial (ZMod p) ⧸ Ideal.span {Polynomial.map (Int.castRingHom (ZMod p)) Q} →\n                  Prop)\n                fst\n                (fun h snd =>\n                  Sigma.casesOn snd fun z snd =>\n                    Prod.casesOn snd fun fst snd =>\n                      PLift.casesOn fst fun hp =>\n                        Sigma.casesOn snd fun Q snd =>\n                          Prod.casesOn snd fun fst x =>\n                            PLift.casesOn fst fun hq =>\n                              have e := RingOfIntegers.ZModXQuotSpanEquivQuotSpanPair hp hq;\n                              e.symm (e x) = x)\n                snd",

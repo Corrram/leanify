@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapIndCategoryComparisons.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBIndComparisonEquiv0),\n  Sigma.casesOn x fun C snd =>\n    Sigma.casesOn snd fun c X =>\n      have e := (CategoryTheory.Ind.equivalence C).unitIso.app X;\n      CategoryTheory.CategoryStruct.comp e.hom e.inv =\n        CategoryTheory.CategoryStruct.id ((CategoryTheory.Functor.id (CategoryTheory.Ind C)).obj X)",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapIndCategoryComparisons.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBIndComparisonEquiv1),\n  Sigma.casesOn x fun C snd =>\n    Sigma.casesOn snd fun c snd =>\n      Prod.casesOn snd fun X snd =>\n        PLift.casesOn snd fun h =>\n          have e := (CategoryTheory.Ind.leftExactFunctorEquivalence C).unitIso.app X;\n          CategoryTheory.CategoryStruct.comp e.hom e.inv =\n            CategoryTheory.CategoryStruct.id ((CategoryTheory.Functor.id (CategoryTheory.Ind C)).obj X)",

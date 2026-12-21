@@ -44,7 +44,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapSimpleFractionHeads.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (D : SimpleFractionInput), ⟨D, (↑(SimpContFract.of D.v)).h⟩ = ⟨D, (↑(SimpContFract.ofInteger ↑⌊D.v⌋)).h⟩",

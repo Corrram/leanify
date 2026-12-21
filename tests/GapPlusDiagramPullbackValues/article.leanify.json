@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapPlusDiagramPullbackValues.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFPlDiPuVaQInputOf C),\n  CategoryTheory.CategoryStruct.comp ((S.J.diagramPullback S.P S.f).app (Opposite.op S.V))\n      (CategoryTheory.Limits.Multiequalizer.ι ((S.V.pullback S.f).index S.P) S.i) =\n    CategoryTheory.Limits.Multiequalizer.ι (S.V.index S.P) S.i.base",

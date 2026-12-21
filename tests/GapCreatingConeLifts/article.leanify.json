@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapCreatingConeLifts.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBCreatesConeLift),\n  Sigma.casesOn x fun C snd =>\n    Sigma.casesOn snd fun c snd =>\n      Sigma.casesOn snd fun J snd =>\n        Sigma.casesOn snd fun j snd =>\n          Sigma.casesOn snd fun F snd =>\n            Sigma.casesOn snd fun G snd =>\n              Sigma.casesOn snd fun a snd =>\n                Prod.casesOn snd fun h k =>\n                  have e := (CategoryTheory.CreatesLimit.lifts a h).validLift;\n                  CategoryTheory.CategoryStruct.comp e.hom e.inv =\n                    CategoryTheory.CategoryStruct.id (G.mapCone (CategoryTheory.CreatesLimit.lifts a h).liftedCone)",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapCreatingConeLifts.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBCreatesCoconeLift),\n  Sigma.casesOn x fun C snd =>\n    Sigma.casesOn snd fun c snd =>\n      Sigma.casesOn snd fun J snd =>\n        Sigma.casesOn snd fun j snd =>\n          Sigma.casesOn snd fun F snd =>\n            Sigma.casesOn snd fun G snd =>\n              Sigma.casesOn snd fun a snd =>\n                Prod.casesOn snd fun h k =>\n                  have e := (CategoryTheory.CreatesColimit.lifts a h).validLift;\n                  CategoryTheory.CategoryStruct.comp e.inv e.hom = CategoryTheory.CategoryStruct.id a",

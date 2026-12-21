@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapRightResolutionUnderlyingComposition.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFRiReUnCoQInputOf C),\n  (CategoryTheory.LocalizerMorphism.RightResolution.Hom.comp S.f S.g).f = CategoryTheory.CategoryStruct.comp S.f.f S.g.f",

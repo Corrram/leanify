@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapCoconeTypeActions.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBTypeCoconePost),\n  Sigma.casesOn x fun J snd =>\n    Sigma.casesOn snd fun j snd =>\n      Sigma.casesOn snd fun F snd =>\n        Sigma.casesOn snd fun a snd => Prod.casesOn snd fun f k => (a.postcomp f).ι k = f ∘ a.ι k",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapCoconeTypeActions.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBTypeCoconePre),\n  Sigma.casesOn x fun J snd =>\n    Sigma.casesOn snd fun j snd =>\n      Sigma.casesOn snd fun F snd =>\n        Sigma.casesOn snd fun a snd => Prod.casesOn snd fun G k => (a.precomp G).ι k = a.ι (G.obj k)",

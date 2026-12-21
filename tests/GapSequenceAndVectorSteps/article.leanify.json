@@ -97,7 +97,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapSequenceAndVectorSteps.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBVectorRecursion),\n  Sigma.casesOn x fun n v => v.length = v.toList.length ∧ (v.inductionOn 0 fun {n x} {w} k => k + 1) = v.length",
@@ -119,7 +119,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapSequenceAndVectorSteps.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBSequenceContinuation),\n  Prod.casesOn x fun s snd =>\n    Prod.casesOn snd fun f g => Stream'.Seq.omap g (Stream'.Seq.omap f s) = Stream'.Seq.omap (g ∘ f) s",
@@ -141,7 +141,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapSequenceAndVectorSteps.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBLeftTreeAddress),\n  Prod.casesOn x fun l snd =>\n    Prod.casesOn snd fun r snd =>\n      Prod.casesOn snd fun a i => BinaryTree.get i.bit0 (BinaryTree.node a l r) = BinaryTree.get i l",

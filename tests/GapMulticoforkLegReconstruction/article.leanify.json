@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapMulticoforkLegReconstruction.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFMuCoLeRcQInputOf C),\n  (CategoryTheory.Limits.Multicofork.ofSigmaCofork (CategoryTheory.Limits.Multicofork.toSigmaCofork S.hc S.hd S.K)).π\n      S.i =\n    S.K.π S.i",

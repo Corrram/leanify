@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapRefinementMultiforkProjections.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFRfMfPrQInputOf C),\n  CategoryTheory.CategoryStruct.comp (S.f.mapMultiforkOfIsLimit S.P S.h S.B) (S.A.ι S.i) =\n    CategoryTheory.CategoryStruct.comp (S.B.ι (S.f.s₀ S.i)) (S.P.map (S.f.h₀ S.i).op)",

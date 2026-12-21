@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapCofanVertexIsoRecovery.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFCoFVtIsQInputOf C),\n  (CategoryTheory.Limits.BinaryCofan.ext S.e ⋯ ⋯).hom.hom = S.e.hom",

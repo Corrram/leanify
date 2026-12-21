@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapRegularWreathCoordinates.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBWreathProductPoint),\n  Sigma.casesOn x fun D snd =>\n    Sigma.casesOn snd fun d snd =>\n      Sigma.casesOn snd fun Q snd =>\n        Sigma.casesOn snd fun q x =>\n          have e := RegularWreathProduct.equivProd D Q;\n          e.symm (e x) = x",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapRegularWreathCoordinates.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBWreathProductChange),\n  Sigma.casesOn x fun D snd =>\n    Sigma.casesOn snd fun d snd =>\n      Sigma.casesOn snd fun Q snd =>\n        Sigma.casesOn snd fun q snd =>\n          Sigma.casesOn snd fun f snd =>\n            Sigma.casesOn snd fun h x =>\n              have e := RegularWreathProduct.congr f h;\n              e.symm (e x) = x",

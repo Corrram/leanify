@@ -123,7 +123,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB933.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (z : JBFiniteCompletionOf),\n  z.x ∈ ProfiniteGrp.ProfiniteCompletion.preimage z.f z.H ↔ (CategoryTheory.ConcreteCategory.hom z.f) z.x ∈ z.H",
@@ -145,7 +145,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB933.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (z : JBFiniteCompletionOf), z.H.toFiniteIndexNormalSubgroup.toSubgroup = ↑z.H.toOpenSubgroup",
@@ -167,7 +167,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB933.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (z : JBFiniteCompletionOf), Function.Injective OpenNormalSubgroup.toFiniteIndexNormalSubgroup",
@@ -189,7 +189,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB933.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (z : JBFiniteCompletionOf),\n  (CategoryTheory.ConcreteCategory.hom (ProfiniteGrp.ProfiniteCompletion.quotientMap z.f z.H)) ↑z.x =\n    ↑((CategoryTheory.ConcreteCategory.hom z.f) z.x)",

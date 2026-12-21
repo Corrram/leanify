@@ -58,7 +58,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapAbelianSumRelabeling.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (X Y : Type) (D : AbelianRelabeling X Y),\n  (FreeAbelianGroup.equivOfEquiv D.1) D.2 = (FreeAbelianGroup.of ⇑D.1).seqAddGroupHom D.2",

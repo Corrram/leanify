@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapHomotopySubtraction.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBHomotopySubtraction),\n  Sigma.casesOn x fun C snd =>\n    Sigma.casesOn snd fun c snd =>\n      Sigma.casesOn snd fun a snd =>\n        Sigma.casesOn snd fun K snd =>\n          Sigma.casesOn snd fun L snd =>\n            Sigma.casesOn snd fun f snd =>\n              Sigma.casesOn snd fun g x =>\n                have e := Homotopy.equivSubZero;\n                e.symm (e x) = x",

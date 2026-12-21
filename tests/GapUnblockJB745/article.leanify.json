@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB745.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (E : Type) [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace ℝ E] (p : JBDirectionalPathOf E),\n  ((signedDist p.v) p.x) p.y + ((signedDist p.v) p.y) p.z = ((signedDist p.v) p.x) p.z",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB745.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (E : Type) [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace ℝ E] (p : JBDirectionalPathOf E),\n  AffineSpace.asymptoticNhds ℝ E (p.c • p.v) = AffineSpace.asymptoticNhds ℝ E p.v",

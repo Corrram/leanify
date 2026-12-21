@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapInverseYonedaElementProjections.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFInvYoElVQInputOf C),\n  (CategoryTheory.Functor.Elements.costructuredArrowYonedaEquivalenceInverseπ S.F).hom.app S.X =\n    CategoryTheory.CategoryStruct.id\n      (((CategoryTheory.Functor.Elements.costructuredArrowYonedaEquivalence S.F).inverse.comp\n            (CategoryTheory.Functor.Elements.π S.F).leftOp).obj\n        S.X)",

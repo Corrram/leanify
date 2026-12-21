@@ -70,7 +70,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1404.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (z : JBCantorDigitSeriesOf),\n  Cardinal.cantorFunction z.c z.f = (bif z.f 0 then 1 else 0) + z.c * Cardinal.cantorFunction z.c fun n => z.f (n + 1)",
@@ -92,7 +92,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1404.Proofs",
    "meaningful": "True",
    "lean": "∀ (z : JBCantorDigitSeriesOf), Summable (Cardinal.cantorFunctionAux z.c z.f)",
    "justification": "GapUnblockJB1404.Proofs.proof1",

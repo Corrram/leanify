@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapCentralIntertwiners.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBCentralGroupAction),\n  Sigma.casesOn x fun R snd =>\n    Sigma.casesOn snd fun r snd =>\n      Sigma.casesOn snd fun M snd =>\n        Sigma.casesOn snd fun m snd =>\n          Sigma.casesOn snd fun a snd =>\n            Sigma.casesOn snd fun G snd =>\n              Sigma.casesOn snd fun g snd =>\n                Sigma.casesOn snd fun ρ snd =>\n                  Prod.casesOn snd fun z x => (Representation.IntertwiningMap.centralMul ρ ↑z ⋯) x = (ρ ↑z) x",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapCentralIntertwiners.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBCentralAlgebraAction),\n  Sigma.casesOn x fun R snd =>\n    Sigma.casesOn snd fun r snd =>\n      Sigma.casesOn snd fun M snd =>\n        Sigma.casesOn snd fun m snd =>\n          Sigma.casesOn snd fun a snd =>\n            Sigma.casesOn snd fun G snd =>\n              Sigma.casesOn snd fun g snd =>\n                Sigma.casesOn snd fun ρ snd =>\n                  Prod.casesOn snd fun x y =>\n                    have f := Representation.IntertwiningMap.centralAlgebraMulHom ρ;\n                    f (x * y) = f x * f y",

@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapRelativeSliceIdentities.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBRelativeIdUnder),\n  Sigma.casesOn x fun C snd =>\n    Sigma.casesOn snd fun c snd =>\n      Sigma.casesOn snd fun P snd =>\n        Prod.casesOn snd fun fst X =>\n          PLift.casesOn fst fun h =>\n            (CategoryTheory.MorphismProperty.Under.mkIdInitial P X).to\n                (CategoryTheory.MorphismProperty.Under.mk ⊤ (CategoryTheory.CategoryStruct.id X) ⋯) =\n              CategoryTheory.CategoryStruct.id\n                (CategoryTheory.MorphismProperty.Under.mk ⊤ (CategoryTheory.CategoryStruct.id X) ⋯)",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapRelativeSliceIdentities.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBRelativeIdOver),\n  Sigma.casesOn x fun C snd =>\n    Sigma.casesOn snd fun c snd =>\n      Sigma.casesOn snd fun P snd =>\n        Prod.casesOn snd fun fst X =>\n          PLift.casesOn fst fun h =>\n            (CategoryTheory.MorphismProperty.Over.mkIdTerminal P X).from\n                (CategoryTheory.MorphismProperty.Over.mk ⊤ (CategoryTheory.CategoryStruct.id X) ⋯) =\n              CategoryTheory.CategoryStruct.id\n                (CategoryTheory.MorphismProperty.Over.mk ⊤ (CategoryTheory.CategoryStruct.id X) ⋯)",

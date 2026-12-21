@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapLeftPointwiseUniversalWitnesses.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFLePtUnWiQInputOf C),\n  (S.L.pointwiseLeftKanExtensionIsPointwiseLeftKanExtension S.F).isUniversal =\n    S.L.pointwiseLeftKanExtensionIsUniversal S.F",

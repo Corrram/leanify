@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapClassColimitReindexingLegs.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFClCoRiLQInputOf C),\n  ((S.A.ofLE ⋯).reindex S.G).ι.app S.i = S.A.ι.app (S.G.obj S.i)",

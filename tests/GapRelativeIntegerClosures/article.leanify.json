@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapRelativeIntegerClosures.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBRelativeIntegerClosure),\n  Sigma.casesOn x fun R snd =>\n    Sigma.casesOn snd fun r snd =>\n      Sigma.casesOn snd fun S snd =>\n        Sigma.casesOn snd fun s snd =>\n          Sigma.casesOn snd fun a snd =>\n            Sigma.casesOn snd fun A snd =>\n              Sigma.casesOn snd fun m snd =>\n                Sigma.casesOn snd fun u snd =>\n                  Sigma.casesOn snd fun v snd =>\n                    Prod.casesOn snd fun fst snd =>\n                      PLift.casesOn fst fun h =>\n                        Prod.casesOn snd fun fst x =>\n                          PLift.casesOn fst fun k =>\n                            have e := NumberField.RingOfIntegers.algEquiv R S A;\n                            e.symm (e x) = x",

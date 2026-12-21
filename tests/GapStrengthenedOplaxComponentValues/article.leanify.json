@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapStrengthenedOplaxComponentValues.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallBicategory C] (S : JFStrOplaxCVlQInputOf C),\n  (CategoryTheory.Oplax.StrongTrans.mkOfOplax' S.η).app S.X = S.η.app S.X",

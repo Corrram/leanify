@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapNaturalAdjunctionCorrespondenceRecovery.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFNaturalAdjCorRecQInputOf C),\n  (CategoryTheory.Adjunction.mkOfHomEquiv S.t).homEquiv = S.t.homEquiv",

@@ -97,7 +97,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapFractionalBasisCoordinates.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBFractionalIdealCoordinates0),\n  Sigma.casesOn x fun R snd =>\n    Sigma.casesOn snd fun r snd =>\n      Sigma.casesOn snd fun fst snd =>\n        PLift.casesOn fst fun a =>\n          Sigma.casesOn snd fun I x =>\n            have e := (NumberField.fractionalIdealBasis R I).repr;\n            e.symm (e x) = x",
@@ -119,7 +119,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapFractionalBasisCoordinates.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBFractionalIdealCoordinates1),\n  Sigma.casesOn x fun R snd =>\n    Sigma.casesOn snd fun r snd =>\n      Sigma.casesOn snd fun fst snd =>\n        PLift.casesOn fst fun a =>\n          Prod.casesOn snd fun I x =>\n            have e := (NumberField.basisOfFractionalIdeal R I).repr;\n            e.symm (e x) = x",
@@ -141,7 +141,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapFractionalBasisCoordinates.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBFractionalIdealCoordinates2),\n  Sigma.casesOn x fun R snd =>\n    Sigma.casesOn snd fun r snd =>\n      Sigma.casesOn snd fun fst snd =>\n        PLift.casesOn fst fun a =>\n          Prod.casesOn snd fun I x =>\n            have e := (NumberField.mixedEmbedding.fractionalIdealLatticeBasis R I).repr;\n            e.symm (e x) = x",

@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapBinaryFanMappedFirstLegs.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFBiFaFmLQInputOf C),\n  (CategoryTheory.Limits.BinaryFan.map S.F S.A).fst = S.F.map S.A.fst",

@@ -123,7 +123,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapRightArrowHomotopyDiagonals.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBRightArrowReflexive),\n  Sigma.casesOn x fun C snd =>\n    Sigma.casesOn snd fun c snd =>\n      Sigma.casesOn snd fun a snd =>\n        Sigma.casesOn snd fun U snd => Sigma.casesOn snd fun V f => (CategoryTheory.Arrow.RightHomotopy.refl f).hom = 0",
@@ -145,7 +145,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapRightArrowHomotopyDiagonals.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBRightArrowEquality),\n  Sigma.casesOn x fun C snd =>\n    Sigma.casesOn snd fun c snd =>\n      Sigma.casesOn snd fun a snd =>\n        Sigma.casesOn snd fun U snd =>\n          Sigma.casesOn snd fun V snd =>\n            Sigma.casesOn snd fun f snd =>\n              Sigma.casesOn snd fun g snd =>\n                PLift.casesOn snd fun e => (CategoryTheory.Arrow.RightHomotopy.ofEq e).hom = 0",
@@ -167,7 +167,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapRightArrowHomotopyDiagonals.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBRightArrowReverse),\n  Sigma.casesOn x fun C snd =>\n    Sigma.casesOn snd fun c snd =>\n      Sigma.casesOn snd fun a snd =>\n        Sigma.casesOn snd fun U snd =>\n          Sigma.casesOn snd fun V snd => Sigma.casesOn snd fun f snd => Sigma.casesOn snd fun g k => k.symm.hom = -k.hom",
@@ -189,7 +189,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapRightArrowHomotopyDiagonals.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBRightArrowRelation),\n  Sigma.casesOn x fun C snd =>\n    Sigma.casesOn snd fun c snd =>\n      Sigma.casesOn snd fun a snd =>\n        Sigma.casesOn snd fun U snd =>\n          Sigma.casesOn snd fun V snd =>\n            Sigma.casesOn snd fun f snd => Sigma.casesOn snd fun g k => CategoryTheory.Arrow.rightHomotopic C g f",

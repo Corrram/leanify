@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapBimoduleAssociatorDescents.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBBimodAssocDescent0),\n  Sigma.casesOn x fun C snd =>\n    Sigma.casesOn snd fun c snd =>\n      Sigma.casesOn snd fun m snd =>\n        Sigma.casesOn snd fun fst snd =>\n          PLift.casesOn fst fun h =>\n            Sigma.casesOn snd fun fst snd =>\n              PLift.casesOn fst fun l =>\n                Sigma.casesOn snd fun fst snd =>\n                  PLift.casesOn fst fun r =>\n                    Sigma.casesOn snd fun R snd =>\n                      Sigma.casesOn snd fun S snd =>\n                        Sigma.casesOn snd fun T snd =>\n                          Sigma.casesOn snd fun U snd =>\n                            Prod.casesOn snd fun P snd =>\n                              Prod.casesOn snd fun Q L =>\n                                CategoryTheory.CategoryStruct.comp\n                                    (CategoryTheory.Limits.coequalizer.π\n                                      (CategoryTheory.MonoidalCategoryStruct.whiskerRight (P.tensorBimod Q).actRight\n                                        L.X)\n                                      (CategoryTheory.CategoryStruct.comp\n                                        (CategoryTheory.MonoidalCategoryStruct.associator (P.tensorBimod Q).X T.X\n                                            L.X).hom\n                                        (CategoryTheory.MonoidalCategoryStruct.whiskerLeft (P.tensorBimod Q).X\n                                          L.actLeft)))\n                                    (Bimod.AssociatorBimod.hom P Q L) =\n                                  Bimod.AssociatorBimod.homAux P Q L",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapBimoduleAssociatorDescents.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBBimodAssocDescent1),\n  Sigma.casesOn x fun C snd =>\n    Sigma.casesOn snd fun c snd =>\n      Sigma.casesOn snd fun m snd =>\n        Sigma.casesOn snd fun fst snd =>\n          PLift.casesOn fst fun h =>\n            Sigma.casesOn snd fun fst snd =>\n              PLift.casesOn fst fun l =>\n                Sigma.casesOn snd fun fst snd =>\n                  PLift.casesOn fst fun r =>\n                    Sigma.casesOn snd fun R snd =>\n                      Sigma.casesOn snd fun S snd =>\n                        Sigma.casesOn snd fun T snd =>\n                          Sigma.casesOn snd fun U snd =>\n                            Prod.casesOn snd fun P snd =>\n                              Prod.casesOn snd fun Q L =>\n                                CategoryTheory.CategoryStruct.comp\n                                    (CategoryTheory.Limits.coequalizer.π\n                                      (CategoryTheory.MonoidalCategoryStruct.whiskerRight P.actRight\n                                        (Q.tensorBimod L).X)\n                                      (CategoryTheory.CategoryStruct.comp\n                                        (CategoryTheory.MonoidalCategoryStruct.associator P.X S.X\n                                            (Q.tensorBimod L).X).hom\n                                        (CategoryTheory.MonoidalCategoryStruct.whiskerLeft P.X\n                                          (Q.tensorBimod L).actLeft)))\n                                    (Bimod.AssociatorBimod.inv P Q L) =\n                                  Bimod.AssociatorBimod.invAux P Q L",

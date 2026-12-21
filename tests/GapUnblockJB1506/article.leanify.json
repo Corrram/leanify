@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1506.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (E : Type) [inst : CommRing E] (z : JBCombinedBasesOf E),\n  (have x := z.R.topology;\n    have B := ModuleFilterBasis.ofBases z.R z.M ⋯ ⋯ ⋯;\n    {y | ∀ V ∈ B, y ∈ V}) =\n    {y | ∀ V ∈ z.M, y ∈ V}",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1506.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (E : Type) [inst : CommRing E] (z : JBCombinedBasesOf E),\n  have x := z.R.topology;\n  have B := ModuleFilterBasis.ofBases z.R z.M ⋯ ⋯ ⋯;\n  B.topology = z.M.topology",

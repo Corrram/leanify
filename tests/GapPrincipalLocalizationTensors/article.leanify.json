@@ -123,7 +123,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapPrincipalLocalizationTensors.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBLocPrincipalTensor0),\n  Sigma.casesOn x fun R snd =>\n    Sigma.casesOn snd fun r snd =>\n      Sigma.casesOn snd fun S snd =>\n        Sigma.casesOn snd fun s snd =>\n          Sigma.casesOn snd fun a snd =>\n            Sigma.casesOn snd fun x z =>\n              have e := IsLocalization.Away.tensorEquiv S x (Localization.Away x);\n              e (e.symm z) = z",
@@ -145,7 +145,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapPrincipalLocalizationTensors.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBLocPrincipalTensor1),\n  Sigma.casesOn x fun R snd =>\n    Sigma.casesOn snd fun r snd =>\n      Sigma.casesOn snd fun S snd =>\n        Sigma.casesOn snd fun s snd =>\n          Sigma.casesOn snd fun a snd =>\n            Sigma.casesOn snd fun x z =>\n              have e := IsLocalization.Away.tensorRightEquiv S x (Localization.Away x);\n              e (e.symm z) = z",
@@ -167,7 +167,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapPrincipalLocalizationTensors.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBLocPrincipalTensorElement),\n  Sigma.casesOn x fun R snd =>\n    Sigma.casesOn snd fun r snd =>\n      Sigma.casesOn snd fun S snd =>\n        Sigma.casesOn snd fun s snd =>\n          Sigma.casesOn snd fun a snd =>\n            Sigma.casesOn snd fun x z =>\n              have e := IsLocalization.Away.tensorProductEquivTMulRight R S x (Localization.Away x);\n              e.symm (e z) = z",
@@ -189,7 +189,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapPrincipalLocalizationTensors.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBLocPrincipalRoot),\n  Sigma.casesOn x fun R snd =>\n    Sigma.casesOn snd fun r snd =>\n      Sigma.casesOn snd fun x z =>\n        have e := Localization.awayEquivAdjoin x;\n        e.symm (e z) = z",

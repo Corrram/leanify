@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapTransportedFunctorArrowValues.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFTraFnArVlQInputOf C),\n  (S.F.copyObj S.A S.e).map S.f =\n    CategoryTheory.CategoryStruct.comp (S.e S.X).inv (CategoryTheory.CategoryStruct.comp (S.F.map S.f) (S.e S.Y).hom)",

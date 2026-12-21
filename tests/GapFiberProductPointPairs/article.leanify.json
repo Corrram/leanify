@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapFiberProductPointPairs.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBFiberPointPrime),\n  Sigma.casesOn x fun X snd =>\n    Sigma.casesOn snd fun Y snd =>\n      Sigma.casesOn snd fun Z snd =>\n        Sigma.casesOn snd fun f snd =>\n          Sigma.casesOn snd fun g x =>\n            (AlgebraicGeometry.Scheme.Pullback.Triplet.ofPoint x).SpecTensorTo\n                (AlgebraicGeometry.Scheme.Pullback.SpecOfPoint x) =\n              x",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapFiberProductPointPairs.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBFiberPointTensor),\n  Sigma.casesOn x fun X snd =>\n    Sigma.casesOn snd fun Y snd =>\n      Sigma.casesOn snd fun Z snd =>\n        Sigma.casesOn snd fun f snd =>\n          Sigma.casesOn snd fun g snd =>\n            Sigma.casesOn snd fun T q =>\n              have e := AlgebraicGeometry.Scheme.Pullback.carrierEquiv;\n              e (e.symm ⟨T, q⟩) = ⟨T, q⟩",

@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapChosenProductTensors.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFChPrTeQInputOf C),\n  CategoryTheory.CartesianMonoidalCategory.ofChosenFiniteProducts.tensorHom S.P (CategoryTheory.CategoryStruct.id S.X)\n      (CategoryTheory.CategoryStruct.id S.Y) =\n    CategoryTheory.CategoryStruct.id\n      (CategoryTheory.CartesianMonoidalCategory.ofChosenFiniteProducts.tensorObj S.P S.X S.Y)",

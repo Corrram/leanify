@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapLieCocycleTranslations.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBLieCocycleChange),\n  Sigma.casesOn x fun R snd =>\n    Sigma.casesOn snd fun r snd =>\n      Sigma.casesOn snd fun L snd =>\n        Sigma.casesOn snd fun l snd =>\n          Sigma.casesOn snd fun a snd =>\n            Sigma.casesOn snd fun M snd =>\n              Sigma.casesOn snd fun m snd =>\n                Sigma.casesOn snd fun b snd =>\n                  Sigma.casesOn snd fun n snd =>\n                    Sigma.casesOn snd fun fst snd =>\n                      PLift.casesOn (motive := fun x =>\n                        (c : ↥(LieModule.Cohomology.twoCocycle R L M)) ×\n                            (g : ↥(LieModule.Cohomology.twoCocycle R L M)) ×\n                              (f : LieModule.Cohomology.oneCochain R L M) ×\n                                PLift (↑g = ↑c + (LieModule.Cohomology.d₁₂ R L M) f) × LieAlgebra.ofTwoCocycle c →\n                          Prop)\n                        fst\n                        (fun v snd =>\n                          Sigma.casesOn snd fun c snd =>\n                            Sigma.casesOn snd fun g snd =>\n                              Sigma.casesOn snd fun f snd =>\n                                Prod.casesOn snd fun h x =>\n                                  have e := LieAlgebra.LieEquiv.ofCoboundary c g f ⋯;\n                                  e.symm (e x) = x)\n                        snd",

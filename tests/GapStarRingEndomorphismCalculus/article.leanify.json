@@ -175,7 +175,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapStarRingEndomorphismCalculus.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (R : Type) [inst : Ring R] [inst_1 : StarRing R] (f : ChosenStarRingAuto R),\n  (StarRingEquiv.toNonUnitalStarRingHom f).comp (StarRingEquiv.toNonUnitalStarRingHom f) =\n    (StarRingEquiv.trans f f).toNonUnitalStarRingHom",
@@ -197,7 +197,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapStarRingEndomorphismCalculus.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (R : Type) [inst : Ring R] [inst_1 : StarRing R] (f : ChosenStarRingAuto R), (StarRingEquiv.symm f).symm = f",
@@ -219,7 +219,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapStarRingEndomorphismCalculus.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (R : Type) [inst : Ring R] [inst_1 : StarRing R] (f : ChosenStarRingAuto R),\n  StarRingEquiv.ofStarRingHom (StarRingEquiv.toNonUnitalStarRingHom f) (StarRingEquiv.symm f).toNonUnitalStarRingHom ⋯\n      ⋯ =\n    f",
@@ -241,7 +241,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapStarRingEndomorphismCalculus.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (R : Type) [inst : Ring R] [inst_1 : StarRing R] (f : ChosenStarRingAuto R),\n  StarRingEquiv.ofBijective (StarRingEquiv.toNonUnitalStarRingHom f) ⋯ = f",
@@ -263,7 +263,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapStarRingEndomorphismCalculus.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (R : Type) [inst : Ring R] [inst_1 : StarRing R] (f : ChosenStarRingAuto R), StarRingEquiv.refl.trans f = f",
@@ -285,7 +285,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapStarRingEndomorphismCalculus.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (R : Type) [inst : Ring R] [inst_1 : StarRing R] (f : StarEndWithoutUnit R),\n  NonUnitalStarRingHom.comp f (NonUnitalStarRingHom.id R) = f",

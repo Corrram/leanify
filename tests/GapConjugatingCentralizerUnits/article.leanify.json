@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapConjugatingCentralizerUnits.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (M : Type) [inst : Monoid M] (D : CentralizerUnitPair M),\n  ⟨⟨D.fst, (unitsCentralizerEquiv M D.fst) D.snd⟩.fst,\n      (unitsCentralizerEquiv M ⟨D.fst, (unitsCentralizerEquiv M D.fst) D.snd⟩.fst).symm\n        ⟨D.fst, (unitsCentralizerEquiv M D.fst) D.snd⟩.snd⟩ =\n    D",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapConjugatingCentralizerUnits.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (M : Type) [inst : Monoid M] (D : ConjugationUnitPair M),\n  ⟨⟨D.fst, (unitsCentralizerEquiv M D.fst).symm D.snd⟩.fst,\n      (unitsCentralizerEquiv M ⟨D.fst, (unitsCentralizerEquiv M D.fst).symm D.snd⟩.fst)\n        ⟨D.fst, (unitsCentralizerEquiv M D.fst).symm D.snd⟩.snd⟩ =\n    D",

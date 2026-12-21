@@ -70,7 +70,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB737.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (z : JBHullSampleOf),\n  have x := z.l;\n  z.a ≤ PrimitiveSpectrum.kernel z.S ↔ z.S ⊆ PrimitiveSpectrum.hull z.T z.a",
@@ -91,7 +91,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB737.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (z : JBHullSampleOf),\n  have x := z.l;\n  z.S ⊆ PrimitiveSpectrum.hull z.T (PrimitiveSpectrum.kernel z.S)",

@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapGeneratedSieveSectionExtension.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFGeSvSeQInputOf C),\n  CategoryTheory.Presieve.FamilyOfElements.restrict ⋯ S.x.sieveExtend = S.x",

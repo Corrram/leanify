@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapMayerVietorisConnectingValues.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFMavConVaVQInputOf C),\n  (S.Q.sequence S.P S.n (S.n + 1) ⋯).map' 2 3 JFMavConVaVQLawOf._proof_6 JFMavConVaVQLawOf._proof_7 =\n    S.Q.δ S.P S.n (S.n + 1) ⋯",

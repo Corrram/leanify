@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapWithInitialLiftCoconeValues.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFAdInLiVQInputOf C),\n  have a := CategoryTheory.WithInitial.inclLift S.F S.M ⋯;\n  have b := CategoryTheory.WithInitial.liftStar S.F S.M ⋯;\n  let T := CategoryTheory.WithInitial.lift S.F S.M ⋯;\n  CategoryTheory.CategoryStruct.comp b.inv\n      (CategoryTheory.CategoryStruct.comp (T.map (CategoryTheory.WithInitial.homTo S.X)) (a.hom.app S.X)) =\n    S.M S.X",

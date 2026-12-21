@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapComparisonForgetUnderlyingValues.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFComFoUnVQInputOf C),\n  (CategoryTheory.Monad.comparisonForget S.h).hom.app S.X = CategoryTheory.CategoryStruct.id (S.R.obj S.X)",

@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapSumSwapInclusionComponents.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFSumSwInclCpQInputOf C),\n  (CategoryTheory.Sum.swapCompInl C S.D).hom.app S.X =\n      CategoryTheory.CategoryStruct.id\n        (((CategoryTheory.Sum.inl_ C S.D).comp (CategoryTheory.Sum.swap C S.D)).obj S.X) ∧\n    (CategoryTheory.Sum.swapCompInr C S.D).hom.app S.Y =\n      CategoryTheory.CategoryStruct.id (((CategoryTheory.Sum.inr_ C S.D).comp (CategoryTheory.Sum.swap C S.D)).obj S.Y)",

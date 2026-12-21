@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapShiftSumComparisonComponents.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFShSuCpCoVQInputOf C),\n  (CategoryTheory.shiftAdd S.X S.i S.j).hom = (CategoryTheory.shiftFunctorAdd C S.i S.j).hom.app S.X",

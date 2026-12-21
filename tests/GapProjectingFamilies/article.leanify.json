@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapProjectingFamilies.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBProjectionComposition),\n  Sigma.casesOn x fun n snd =>\n    Prod.casesOn snd fun i snd =>\n      Prod.casesOn snd fun f snd =>\n        Prod.casesOn snd fun g x =>\n          let v := fun x => ℕ;\n          MvQPF.Prj.map i g (MvQPF.Prj.map i f x) = g i (f i x)",

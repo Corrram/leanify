@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapExactSerreRestrictionValues.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFExSeReVlQInputOf C),\n  ((CategoryTheory.ObjectProperty.SerreClassLocalization.whiskeringLeft S.L S.P S.E).obj S.G).obj = S.L.comp S.G.obj",

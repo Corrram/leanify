@@ -97,7 +97,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapIntegralFieldMaps.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBIntegralFieldIsomorphism),\n  Sigma.casesOn x fun R snd =>\n    Sigma.casesOn snd fun r snd =>\n      Sigma.casesOn snd fun S snd =>\n        Sigma.casesOn snd fun s snd =>\n          Prod.casesOn snd fun f x =>\n            have e := NumberField.RingOfIntegers.mapRingEquiv f;\n            e.symm (e x) = x",
@@ -119,7 +119,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapIntegralFieldMaps.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBIntegralFieldMap),\n  Sigma.casesOn x fun R snd =>\n    Sigma.casesOn snd fun r snd =>\n      Sigma.casesOn snd fun S snd =>\n        Sigma.casesOn snd fun s snd => Prod.casesOn snd fun f x => ↑((NumberField.RingOfIntegers.mapRingHom f) x) = f ↑x",
@@ -141,7 +141,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapIntegralFieldMaps.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBIntegralRationalComparison),\n  have x0 := x;\n  have e := Rat.ringOfIntegersEquiv;\n  e.symm (e x0) = x0",

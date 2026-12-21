@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1447.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (E : Type) [inst : TopologicalSpace E] (z : JBQuotientTransportViewOf E),\n  (Homeomorph.Quot.congrRight ⋯) (Quot.mk z.r z.x) = Quot.mk z.t z.x",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1447.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (E : Type) [inst : TopologicalSpace E] (z : JBQuotientTransportViewOf E),\n  (Homeomorph.Quot.congrLeft z.e) (Quot.mk z.r z.x) = Quot.mk (fun v w => z.r (z.e.symm v) (z.e.symm w)) (z.e z.x)",

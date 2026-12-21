@@ -123,7 +123,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1131.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (X : Type) [inst : TopologicalSpace X] (z : JBUrysohnStepOf X),\n  Urysohns.CU.approx z.n z.c z.x ≤ Urysohns.CU.approx (z.n + 1) z.c z.x",
@@ -145,7 +145,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1131.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (X : Type) [inst : TopologicalSpace X] (z : JBUrysohnStepOf X), Urysohns.CU.approx z.n z.c z.x ≤ z.c.lim z.x",
@@ -167,7 +167,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1131.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (X : Type) [inst : TopologicalSpace X] (z : JBUrysohnStepOf X), z.c.lim z.x ∈ Set.Icc 0 1",
@@ -189,7 +189,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1131.Proofs",
    "meaningful": "True",
    "lean": "∀ (X : Type) [inst : TopologicalSpace X] (z : JBUrysohnStepOf X), Continuous z.c.lim",
    "justification": "GapUnblockJB1131.Proofs.proof3",

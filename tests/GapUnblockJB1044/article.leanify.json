@@ -97,7 +97,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1044.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (E : Type) [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E] (z : JBModelTransportOf E),\n  (NormedSpace.fromTangentSpace z.x) z.v = (tangentSpaceCastModel (modelWithCornersSelf ℝ E) z.x) z.v",
@@ -119,7 +119,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1044.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (E : Type) [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E] (z : JBModelTransportOf E),\n  (NormedSpace.fromTangentSpace z.y) ((tangentSpaceCast (modelWithCornersSelf ℝ E) z.x z.y) z.v) =\n    (NormedSpace.fromTangentSpace z.x) z.v",
@@ -141,7 +141,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1044.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (E : Type) [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E] (z : JBModelTransportOf E),\n  have e := NormedSpace.fromTangentSpace z.x;\n  e.symm (e z.v) = z.v",

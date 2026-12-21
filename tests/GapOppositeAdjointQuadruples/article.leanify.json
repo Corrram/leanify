@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapOppositeAdjointQuadruples.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFDBdQuadOf C),\n  have q := S.snd.snd.snd.snd.snd;\n  q.op.adj₁ = q.adj₃.op ∧ q.op.adj₃ = q.adj₁.op",

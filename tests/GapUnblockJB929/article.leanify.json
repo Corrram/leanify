@@ -123,7 +123,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB929.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (z : JBNerveQuiverOf C),\n  SSet.OneTruncation₂.ofNerve₂.natIso.hom.app ↧C = (SSet.OneTruncation₂.ofNerve₂ C).hom ∧\n    (SSet.OneTruncation₂.ofNerve₂ C).hom.obj z.x = SSet.OneTruncation₂.nerveEquiv z.x",
@@ -145,7 +145,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB929.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (z : JBNerveQuiverOf C),\n  (SSet.OneTruncation₂.ofNerve₂ C).hom.obj z.y = SSet.OneTruncation₂.nerveEquiv z.y",
@@ -167,7 +167,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB929.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (z : JBNerveQuiverOf C),\n  (SSet.Truncated.HomotopyCategory.quotientFunctor ((SSet.truncation 2).obj (CategoryTheory.nerve C))).obj\n      (CategoryTheory.Cat.FreeRefl.mk z.x) =\n    SSet.Truncated.HomotopyCategory.mk z.x",
@@ -189,7 +189,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB929.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (z : JBNerveQuiverOf C),\n  (SSet.Truncated.HomotopyCategory.quotientFunctor ((SSet.truncation 2).obj (CategoryTheory.nerve C))).map\n      (CategoryTheory.Cat.FreeRefl.homMk z.e) =\n    SSet.Truncated.HomotopyCategory.homMk z.e",

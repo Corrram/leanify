@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapCubicTupleCorrespondence.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (R : Type) [inst : Semiring R] (D : PolynomialAtMostThree R), Cubic.equiv (Cubic.equiv.symm D) = D",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapCubicTupleCorrespondence.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (R : Type) [inst : Semiring R] (D : CubicCoefficients R), Cubic.equiv.symm (Cubic.equiv D) = D",

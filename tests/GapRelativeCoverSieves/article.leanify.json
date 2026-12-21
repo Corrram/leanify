@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapRelativeCoverSieves.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBRelativeSchemeSieve),\n  Sigma.casesOn x fun S snd =>\n    Sigma.casesOn snd fun X snd =>\n      Sigma.casesOn snd fun U h =>\n        (CategoryTheory.Sieve.overEquiv X)\n            (CategoryTheory.Sieve.generate (AlgebraicGeometry.Scheme.Cover.toPresieveOver U)) =\n          CategoryTheory.Sieve.ofArrows U.X U.f",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapRelativeCoverSieves.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBRelativeOpenSieve),\n  Sigma.casesOn x fun S snd =>\n    Sigma.casesOn snd fun X R =>\n      R ∈ (AlgebraicGeometry.Scheme.smallGrothendieckTopology AlgebraicGeometry.IsOpenImmersion S) X ↔\n        ∃ U v, ∃ (h : ∀ (j : U.I₀), AlgebraicGeometry.IsOpenImmersion (U.X j ↘ S)), U.toPresieveOverProp h ≤ R.arrows",

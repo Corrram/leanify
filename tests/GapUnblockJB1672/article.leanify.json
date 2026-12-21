@@ -70,7 +70,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1672.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (z : JBPointGroupoidOf),\n  z.f\n      (FundamentalGroupoid.punitEquivDiscretePUnit.inverse.obj\n        (FundamentalGroupoid.punitEquivDiscretePUnit.functor.obj z.x)) =\n    z.f z.x",
@@ -92,7 +92,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1672.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (z : JBPointGroupoidOf),\n  FundamentalGroupoid.punitEquivDiscretePUnit.inverse.obj\n      (FundamentalGroupoid.punitEquivDiscretePUnit.functor.obj z.x) =\n    z.x",

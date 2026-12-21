@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapInitialAdjointArrowValues.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFInAdArVlQInputOf C),\n  (CategoryTheory.mkInitialOfLeftAdjoint S.G S.h S.X).to (CategoryTheory.StructuredArrow.mk (S.h.unit.app S.X)) =\n    CategoryTheory.CategoryStruct.id (CategoryTheory.StructuredArrow.mk (S.h.unit.app S.X))",

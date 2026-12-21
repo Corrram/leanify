@@ -123,7 +123,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapComposedMonoidMorphisms.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (D : AddMonCatHomCompositeInput),\n  ⟨D, (AddMonCat.Hom.Simps.hom D.X D.Z (CategoryTheory.CategoryStruct.comp D.f D.g)) D.v⟩ =\n    ⟨D, (AddMonCat.Hom.Simps.hom D.Y D.Z D.g) ((AddMonCat.Hom.Simps.hom D.X D.Y D.f) D.v)⟩",
@@ -145,7 +145,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapComposedMonoidMorphisms.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (D : AddCommMonCatHomCompositeInput),\n  ⟨D, (AddCommMonCat.Hom.Simps.hom D.X D.Z (CategoryTheory.CategoryStruct.comp D.f D.g)) D.v⟩ =\n    ⟨D, (AddCommMonCat.Hom.Simps.hom D.Y D.Z D.g) ((AddCommMonCat.Hom.Simps.hom D.X D.Y D.f) D.v)⟩",
@@ -167,7 +167,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapComposedMonoidMorphisms.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (D : CommMonCatHomCompositeInput),\n  ⟨D, (CommMonCat.Hom.Simps.hom D.X D.Z (CategoryTheory.CategoryStruct.comp D.f D.g)) D.v⟩ =\n    ⟨D, (CommMonCat.Hom.Simps.hom D.Y D.Z D.g) ((CommMonCat.Hom.Simps.hom D.X D.Y D.f) D.v)⟩",
@@ -189,7 +189,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapComposedMonoidMorphisms.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (D : CommGrpCatHomCompositeInput),\n  ⟨D, (CommGrpCat.Hom.Simps.hom D.X D.Z (CategoryTheory.CategoryStruct.comp D.f D.g)) D.v⟩ =\n    ⟨D, (CommGrpCat.Hom.Simps.hom D.Y D.Z D.g) ((CommGrpCat.Hom.Simps.hom D.X D.Y D.f) D.v)⟩",

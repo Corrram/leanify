@@ -70,7 +70,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB753.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (p : JBInverseAtPointOf), HasStrictFDerivAt.localInverse p.f p.d p.x ⋯ (p.f p.x) = p.x",
@@ -92,7 +92,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB753.Proofs",
    "meaningful": "True",
    "lean": "∀ (p : JBRealFilteredSlopeOf), HasGradientAtFilter p.f p.y p.x p.L",
    "justification": "GapUnblockJB753.Proofs.proof1",

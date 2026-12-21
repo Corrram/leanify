@@ -175,7 +175,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapAdjoiningIdentities.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (M : Type) [inst : Monoid M] (D : MulPointedEnlargement M),\n  (WithOne.mapMulHom D.1.toMulHom) D.2 = (MulEquiv.withOneCongr D.1) D.2",
@@ -197,7 +197,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapAdjoiningIdentities.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (M : Type) [inst : Monoid M] (D : MulPointedEnlargement M),\n  (WithOne.lift (WithOne.coeMulHom.comp D.1.toMulHom)) D.2 = (MulEquiv.withOneCongr D.1) D.2",
@@ -219,7 +219,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapAdjoiningIdentities.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (M : Type) [inst : Monoid M] (D : MulPointedEnlargement M), WithOne.map (⇑D.1) D.2 = (MulEquiv.withOneCongr D.1) D.2",
@@ -241,7 +241,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapAdjoiningIdentities.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (M : Type) [inst : AddMonoid M] (D : AddPointedEnlargement M),\n  (WithZero.mapAddHom D.1.toAddHom) D.2 = (AddEquiv.withZeroCongr D.1) D.2",
@@ -263,7 +263,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapAdjoiningIdentities.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (M : Type) [inst : AddMonoid M] (D : AddPointedEnlargement M),\n  (WithZero.lift (WithZero.coeAddHom.comp D.1.toAddHom)) D.2 = (AddEquiv.withZeroCongr D.1) D.2",
@@ -285,7 +285,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapAdjoiningIdentities.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (M : Type) [inst : AddMonoid M] (D : AddPointedEnlargement M),\n  WithZero.map (⇑D.1) D.2 = (AddEquiv.withZeroCongr D.1) D.2",

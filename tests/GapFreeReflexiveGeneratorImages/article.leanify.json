@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapFreeReflexiveGeneratorImages.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) (S : JFFrRfGeImQInputOf C),\n  CategoryTheory.Cat.FreeRefl.morphismPropertyHomMk C (CategoryTheory.Cat.FreeRefl.homMk S.f)",

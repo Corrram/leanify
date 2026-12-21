@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapPseudofunctorFiberInvariance.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallBicategory C] (S : JFPsFiInvQInputOf C),\n  S.P.IsClosedUnderIsomorphisms ∧ (S.P.prop S.X S.M ↔ S.P.prop S.X S.N)",

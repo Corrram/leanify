@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB728.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (X : Type) [inst : MeasurableSpace X] (z : JBPathCrossingOf X),\n  MeasureTheory.upcrossings z.a z.b z.f z.x = ⨆ n, ↑(MeasureTheory.upcrossingsBefore z.a z.b z.f n z.x)",

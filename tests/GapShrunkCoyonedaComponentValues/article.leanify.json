@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapShrunkCoyonedaComponentValues.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFShCoCoVaQInputOf C),\n  (CategoryTheory.ConcreteCategory.hom ((CategoryTheory.shrinkCoyonedaIsoCoyoneda.hom.app (Opposite.op S.X)).app S.Y))\n      (CategoryTheory.shrinkCoyonedaObjObjEquiv.symm S.f) =\n    S.f",

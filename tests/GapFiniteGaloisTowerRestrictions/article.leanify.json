@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapFiniteGaloisTowerRestrictions.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBFiniteGaloisRestriction),\n  Sigma.casesOn x fun K snd =>\n    Sigma.casesOn snd fun k snd =>\n      Sigma.casesOn snd fun L snd =>\n        Sigma.casesOn snd fun l snd =>\n          Sigma.casesOn snd fun b X =>\n            finGaloisGroupMap (CategoryTheory.CategoryStruct.id X) =\n              CategoryTheory.CategoryStruct.id (Opposite.unop X).finGaloisGroup",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapFiniteGaloisTowerRestrictions.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBPolynomialGalComposition),\n  Sigma.casesOn x fun K snd =>\n    Sigma.casesOn snd fun k snd =>\n      Sigma.casesOn snd fun f snd =>\n        Sigma.casesOn snd fun g snd =>\n          Prod.casesOn snd fun fst snd =>\n            PLift.casesOn fst fun h =>\n              Prod.casesOn snd fun x y =>\n                (Polynomial.Gal.restrictComp f g h) (x * y) =\n                  (Polynomial.Gal.restrictComp f g h) x * (Polynomial.Gal.restrictComp f g h) y",

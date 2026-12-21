@@ -72,7 +72,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapShrunkenSieveMembership.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFShSvMbQInputOf C),\n  CategoryTheory.shrinkYonedaObjObjEquiv.symm S.f ∈\n      (CategoryTheory.Sieve.shrinkFunctor.{0, 0, 0} S.R).obj (Opposite.op S.Y) →\n    S.R.arrows S.f",
@@ -94,7 +94,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapShrunkenSieveMembership.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFShSvMbQInputOf C),\n  S.R.arrows S.f →\n    CategoryTheory.shrinkYonedaObjObjEquiv.symm S.f ∈\n      (CategoryTheory.Sieve.shrinkFunctor.{0, 0, 0} S.R).obj (Opposite.op S.Y)",

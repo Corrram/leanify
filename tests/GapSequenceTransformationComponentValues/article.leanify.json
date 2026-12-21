@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapSequenceTransformationComponentValues.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFSeTrCoVaQInputOf C),\n  (CategoryTheory.NatTrans.ofSequence S.f ⋯).app S.i = S.f S.i",

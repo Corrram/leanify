@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapMulPartialSubstitutions.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (X : Type) (x : MulPartialSubstitution X),\n  Option.map (⇑FreeMagma.toFreeSemigroup) (FreeMagma.traverse x.1 x.2) =\n    FreeSemigroup.traverse x.1 (FreeMagma.toFreeSemigroup x.2)",

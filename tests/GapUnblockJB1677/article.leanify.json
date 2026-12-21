@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1677.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (z : JBSimplicialCoefficientIdentityOf),\n  CategoryTheory.CategoryStruct.comp\n      ((AlgebraicTopology.alternatingFaceMapComplexCompMapHomologicalComplexIso\n              (CategoryTheory.Functor.id AddCommGrpCat)).app\n          z.Y).hom\n      ((AlgebraicTopology.alternatingFaceMapComplexCompMapHomologicalComplexIso\n              (CategoryTheory.Functor.id AddCommGrpCat)).app\n          z.Y).inv =\n    CategoryTheory.CategoryStruct.id\n      (((AlgebraicTopology.alternatingFaceMapComplex AddCommGrpCat).comp\n            ((CategoryTheory.Functor.id AddCommGrpCat).mapHomologicalComplex (ComplexShape.down ℕ))).obj\n        z.Y)",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1677.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (z : JBSimplicialCoefficientIdentityOf),\n  CategoryTheory.CategoryStruct.comp\n      ((AlgebraicTopology.alternatingFaceMapComplexCompMapHomologicalComplexIso\n              (CategoryTheory.Functor.id AddCommGrpCat)).app\n          z.Y).inv\n      ((AlgebraicTopology.alternatingFaceMapComplexCompMapHomologicalComplexIso\n              (CategoryTheory.Functor.id AddCommGrpCat)).app\n          z.Y).hom =\n    CategoryTheory.CategoryStruct.id\n      ((((CategoryTheory.SimplicialObject.whiskering AddCommGrpCat AddCommGrpCat).obj\n                (CategoryTheory.Functor.id AddCommGrpCat)).comp\n            (AlgebraicTopology.alternatingFaceMapComplex AddCommGrpCat)).obj\n        z.Y)",

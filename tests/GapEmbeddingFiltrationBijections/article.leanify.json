@@ -97,7 +97,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapEmbeddingFiltrationBijections.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBEmbeddingFiltration0),\n  Sigma.casesOn x fun K snd =>\n    Sigma.casesOn snd fun k snd =>\n      Sigma.casesOn snd fun L snd =>\n        Sigma.casesOn snd fun l snd =>\n          Sigma.casesOn snd fun b snd =>\n            Prod.casesOn snd fun fst snd =>\n              PLift.casesOn fst fun a =>\n                Prod.casesOn snd fun fst snd =>\n                  PLift.casesOn fst fun r =>\n                    Prod.casesOn snd fun fst j =>\n                      PLift.casesOn fst fun s =>\n                        have e := Field.Emb.Cardinal.succEquiv j;\n                        Function.LeftInverse ⇑e.symm ⇑e",
@@ -119,7 +119,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapEmbeddingFiltrationBijections.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBEmbeddingFiltration1),\n  Sigma.casesOn x fun K snd =>\n    Sigma.casesOn snd fun k snd =>\n      Sigma.casesOn snd fun L snd =>\n        Sigma.casesOn snd fun l snd =>\n          Sigma.casesOn snd fun b snd =>\n            Prod.casesOn snd fun fst snd =>\n              PLift.casesOn fst fun a =>\n                Prod.casesOn snd fun fst snd =>\n                  PLift.casesOn fst fun r =>\n                    Prod.casesOn snd fun fst j =>\n                      PLift.casesOn fst fun s =>\n                        have e := Field.Emb.Cardinal.equivSucc j;\n                        Function.LeftInverse ⇑e.symm ⇑e",
@@ -141,7 +141,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapEmbeddingFiltrationBijections.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBEmbeddingFiltration2),\n  Sigma.casesOn x fun K snd =>\n    Sigma.casesOn snd fun k snd =>\n      Sigma.casesOn snd fun L snd =>\n        Sigma.casesOn snd fun l snd =>\n          Sigma.casesOn snd fun b snd =>\n            Prod.casesOn snd fun fst snd =>\n              PLift.casesOn fst fun a =>\n                Prod.casesOn snd fun fst snd =>\n                  PLift.casesOn fst fun r =>\n                    Prod.casesOn snd fun fst snd =>\n                      PLift.casesOn fst fun s =>\n                        Sigma.casesOn snd fun j snd =>\n                          PLift.casesOn snd fun h =>\n                            have e := Field.Emb.Cardinal.equivLim h;\n                            Function.LeftInverse ⇑e.symm ⇑e",

@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1394.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (E : Type) [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace ℝ E] (z : JBOrthogonalSynthesisOf E),\n  ‖(⋯.isometryL2OfOrthogonalFamily ⋯) z.x‖ = ‖z.x‖",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1394.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (E : Type) [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace ℝ E] (z : JBOrthogonalSynthesisOf E),\n  (⋯.isometryL2OfOrthogonalFamily ⋯).symm ((⋯.isometryL2OfOrthogonalFamily ⋯) z.x) = z.x",

@@ -123,7 +123,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1069.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (E : Type) [inst : TopologicalSpace E] (z : JBSingularCycleOf E),\n  have x := ⋯;\n  IsEmpty (SingularManifold.empty E z.t.M (modelWithCornersSelf ℝ (EuclideanSpace ℝ (Fin z.d)))).M",
@@ -145,7 +145,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1069.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (E : Type) [inst : TopologicalSpace E] (z : JBSingularCycleOf E), (z.s.sum z.t).f (Sum.inl z.a) = z.s.f z.a",
@@ -167,7 +167,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1069.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (E : Type) [inst : TopologicalSpace E] (z : JBSingularCycleOf E),\n  (SingularManifold.toPUnit z.s.M (modelWithCornersSelf ℝ (EuclideanSpace ℝ (Fin z.d)))).f z.a = PUnit.unit",
@@ -189,7 +189,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1069.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (E : Type) [inst : TopologicalSpace E] (z : JBSingularCycleOf E),\n  have p := SingularManifold.toPUnit z.s.M (modelWithCornersSelf ℝ (EuclideanSpace ℝ (Fin z.d)));\n  (p.prod p).M = (z.s.M × z.s.M)",

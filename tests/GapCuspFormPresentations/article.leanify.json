@@ -97,7 +97,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapCuspFormPresentations.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBDiscriminantQuotient),\n  Sigma.casesOn x fun k x =>\n    have e := CuspForm.discriminantEquiv;\n    e.symm (e x) = x",
@@ -119,7 +119,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapCuspFormPresentations.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBCuspFormPresentation),\n  Sigma.casesOn x fun k x =>\n    have e := ModularForm.CuspForm.equivCuspFormSubmodule (Matrix.SpecialLinearGroup.mapGL ℝ).range k;\n    e (e.symm x) = x",
@@ -141,7 +141,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapCuspFormPresentations.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBCuspFormSum),\n  Sigma.casesOn x fun k snd =>\n    Prod.casesOn snd fun x y => CuspForm.toModularFormₗ (x + y) = CuspForm.toModularFormₗ x + CuspForm.toModularFormₗ y",

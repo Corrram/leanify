@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapTopologicalRepresentationCoinduction.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBTopRepConstant),\n  Sigma.casesOn x fun G snd =>\n    Sigma.casesOn snd fun g snd =>\n      Sigma.casesOn snd fun t snd =>\n        Sigma.casesOn snd fun fst snd =>\n          PLift.casesOn fst fun a =>\n            Sigma.casesOn snd fun A snd => Prod.casesOn snd fun x z => ((TopRep.Hom.hom (TopRep.coind₁ι.app A)) x) z = x",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapTopologicalRepresentationCoinduction.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBTopRepCoind),\n  Sigma.casesOn x fun G snd =>\n    Sigma.casesOn snd fun g snd =>\n      Sigma.casesOn snd fun t snd =>\n        Sigma.casesOn snd fun fst snd =>\n          PLift.casesOn (motive := fun x => (A : TopRep ℝ G) × (A ⟶ A) × ↑A.coind₁ × G → Prop) fst\n            (fun a snd =>\n              Sigma.casesOn snd fun A snd =>\n                Prod.casesOn snd fun f snd =>\n                  Prod.casesOn snd fun u z =>\n                    ((TopRep.Hom.hom ((TopRep.coind₁Functor ℝ G).map f)) u) z = (TopRep.Hom.hom f) (u z))\n            snd",

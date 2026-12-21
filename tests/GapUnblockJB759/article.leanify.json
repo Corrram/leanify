@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB759.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (z : JBSpectralTransferOf),\n  let x := z.c;\n  have φ := cfcHomTransfer z.e ⋯ z.a ⋯;\n  (SpectrumRestricts.starAlgHom φ ⋯) (ContinuousMap.restrict (spectrum ℝ z.a) (ContinuousMap.id ℝ)) = z.a",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB759.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (z : JBSpectralTransferOf),\n  let x := z.c;\n  have φ := cfcₙHomTransfer z.e ⋯ z.a ⋯;\n  (QuasispectrumRestricts.nonUnitalStarAlgHom φ ⋯) (ContinuousMapZero.id (quasispectrum ℝ z.a)) = z.a",

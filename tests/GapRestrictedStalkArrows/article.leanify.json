@@ -97,7 +97,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapRestrictedStalkArrows.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBRestrictedStalkMap),\n  Sigma.casesOn x fun X snd =>\n    Sigma.casesOn snd fun Y snd =>\n      Sigma.casesOn snd fun f snd =>\n        Sigma.casesOn snd fun U x =>\n          have e := AlgebraicGeometry.morphismRestrictStalkMap f U x;\n          CategoryTheory.CategoryStruct.comp e.hom e.inv =\n            CategoryTheory.CategoryStruct.id\n              (CategoryTheory.Arrow.mk (AlgebraicGeometry.Scheme.Hom.stalkMap (f ∣_ U) x))",
@@ -119,7 +119,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapRestrictedStalkArrows.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBResLeStalkMap),\n  Sigma.casesOn x fun X snd =>\n    Sigma.casesOn snd fun Y snd =>\n      Sigma.casesOn snd fun f snd =>\n        Sigma.casesOn snd fun U snd =>\n          Sigma.casesOn snd fun V snd =>\n            Prod.casesOn snd fun h x =>\n              have e := AlgebraicGeometry.Scheme.Hom.resLEStalkMap f ⋯ x;\n              CategoryTheory.CategoryStruct.comp e.hom e.inv =\n                CategoryTheory.CategoryStruct.id\n                  (CategoryTheory.Arrow.mk\n                    (AlgebraicGeometry.Scheme.Hom.stalkMap (AlgebraicGeometry.Scheme.Hom.resLE f U V ⋯) x))",
@@ -141,7 +141,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapRestrictedStalkArrows.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBResLeAppMap),\n  Sigma.casesOn x fun X snd =>\n    Sigma.casesOn snd fun Y snd =>\n      Sigma.casesOn snd fun f snd =>\n        Sigma.casesOn snd fun U snd =>\n          Sigma.casesOn snd fun V h =>\n            have e := AlgebraicGeometry.arrowResLEAppIso f U V ⋯;\n            CategoryTheory.CategoryStruct.comp e.hom e.inv =\n              CategoryTheory.CategoryStruct.id\n                (CategoryTheory.Arrow.mk\n                  (AlgebraicGeometry.Scheme.Hom.appTop (AlgebraicGeometry.Scheme.Hom.resLE f U V ⋯)))",

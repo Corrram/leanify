@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapPointwiseUniversalObjects.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBPointwiseExtremeInitial),\n  Sigma.casesOn x fun C snd =>\n    Sigma.casesOn snd fun c snd =>\n      Sigma.casesOn snd fun J snd =>\n        Sigma.casesOn snd fun j snd =>\n          Sigma.casesOn snd fun F h => (CategoryTheory.Functor.isInitial h).to F = CategoryTheory.CategoryStruct.id F",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapPointwiseUniversalObjects.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBPointwiseExtremeTerminal),\n  Sigma.casesOn x fun C snd =>\n    Sigma.casesOn snd fun c snd =>\n      Sigma.casesOn snd fun J snd =>\n        Sigma.casesOn snd fun j snd =>\n          Sigma.casesOn snd fun F h => (CategoryTheory.Functor.isTerminal h).from F = CategoryTheory.CategoryStruct.id F",

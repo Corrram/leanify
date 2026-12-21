@@ -70,7 +70,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1618.Proofs",
    "meaningful": "True",
    "lean": "∀ (z : JBBoundaryInclusionsOf), ↑(SSet.S.map (SSet.boundary.ι z.i) z.s).dim = ↑z.s.dim",
    "justification": "GapUnblockJB1618.Proofs.proof0",
@@ -91,7 +91,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1618.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (z : JBBoundaryInclusionsOf),\n  CategoryTheory.CategoryStruct.comp (SSet.boundary.ι z.i) (SSet.boundary (z.n + 1)).ι = SSet.stdSimplex.δ z.i",

@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapLeftExtensionAbsoluteAdjunctionUnitValues.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallBicategory C] (S : JFLeExAbAdUnVQInputOf C),\n  (CategoryTheory.Bicategory.LeftExtension.IsAbsKan.adjunction S.t fun {x} => S.m).unit = S.t.unit",

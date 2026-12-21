@@ -123,7 +123,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapGroupRepresentingElements.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (G : Type) [inst : Group G] (x : G), GrpCatCyclicArrowElement (GrpCatCyclicArrowOf x) = x",
@@ -145,7 +145,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapGroupRepresentingElements.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (G : Type) [inst : CommGroup G] (x : G), CommGrpCatCyclicArrowElement (CommGrpCatCyclicArrowOf x) = x",
@@ -167,7 +167,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapGroupRepresentingElements.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (G : Type) [inst : AddGroup G] (x : G), AddGrpCatCyclicArrowElement (AddGrpCatCyclicArrowOf x) = x",
@@ -189,7 +189,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapGroupRepresentingElements.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (G : Type) [inst : AddCommGroup G] (x : G), AddCommGrpCatCyclicArrowElement (AddCommGrpCatCyclicArrowOf x) = x",

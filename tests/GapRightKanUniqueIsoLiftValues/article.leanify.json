@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapRightKanUniqueIsoLiftValues.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFRiKanUnLiVQInputOf C),\n  (S.P.rightKanExtensionUniqueOfIso S.α S.i S.Q S.β).hom =\n    S.Q.liftOfIsRightKanExtension S.β S.P (CategoryTheory.CategoryStruct.comp S.α S.i.hom)",

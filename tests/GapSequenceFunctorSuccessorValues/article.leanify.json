@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapSequenceFunctorSuccessorValues.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFSeqFuScVQInputOf C),\n  (CategoryTheory.Functor.ofSequence S.f).map (CategoryTheory.homOfLE ⋯) = S.f S.n",

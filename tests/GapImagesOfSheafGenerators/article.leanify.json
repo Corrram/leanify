@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapImagesOfSheafGenerators.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (X : Type) [inst : SmallCategory X] (D : GeneratorEpimorphism X),\n  ⟨D, (D.G.ofEpi D.p).s D.i⟩ = ⟨D, SheafOfModules.sectionsMap D.p (D.G.s D.i)⟩",

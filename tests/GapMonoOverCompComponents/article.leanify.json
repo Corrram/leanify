@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapMonoOverCompComponents.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFMnOvCpCQInputOf C),\n  CategoryTheory.Over.Hom.left ((CategoryTheory.MonoOver.mapComp S.f S.g).hom.app S.A).hom =\n    CategoryTheory.CategoryStruct.id S.A.obj.left",

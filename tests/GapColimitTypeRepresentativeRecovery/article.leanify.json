@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapColimitTypeRepresentativeRecovery.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFClTyReRcQInputOf C),\n  ⋯.equiv.symm (S.c.ι S.X S.x) = S.F.coconeTypes.ι S.X S.x",

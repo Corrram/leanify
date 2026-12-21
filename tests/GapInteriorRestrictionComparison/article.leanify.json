@@ -58,7 +58,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapInteriorRestrictionComparison.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] [inst_1 : CategoryTheory.Abelian C] (x : RestrictionDegreeTriple C),\n  (let e := ComplexShape.embeddingUpIntGE x.2.1;\n    let i := x.2.2;\n    ⟨((HomologicalComplex.restriction x.1 e).sc' i (i + 1) (i + 2)).X₂,\n      ⟨(HomologicalComplex.sc' x.1 (e.f i) (e.f (i + 1)) (e.f (i + 2))).X₂,\n        (HomologicalComplex.restriction.sc'Iso x.1 e i (i + 1) (i + 2) ⋯ ⋯ ⋯ ⋯ ⋯).hom.τ₂⟩⟩) =\n    let e := ComplexShape.embeddingUpIntGE x.2.1;\n    let i := x.2.2;\n    ⟨(HomologicalComplex.restriction x.1 e).X (i + 1),\n      ⟨x.1.X (e.f (i + 1)), (HomologicalComplex.restrictionXIso x.1 e ⋯).hom⟩⟩",

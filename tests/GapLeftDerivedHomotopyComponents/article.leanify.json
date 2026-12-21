@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapLeftDerivedHomotopyComponents.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFLeftDerHomCpQInputOf C),\n  (CategoryTheory.NatTrans.leftDerivedToHomotopyCategory S.t).app S.X =\n    CategoryTheory.CategoryStruct.comp (S.P.isoLeftDerivedToHomotopyCategoryObj S.F).hom\n      (CategoryTheory.CategoryStruct.comp\n        ((HomotopyCategory.quotient S.D (ComplexShape.down ℕ)).map\n          ((CategoryTheory.NatTrans.mapHomologicalComplex S.t (ComplexShape.down ℕ)).app S.P.complex))\n        (S.P.isoLeftDerivedToHomotopyCategoryObj S.G).inv)",

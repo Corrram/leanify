@@ -97,7 +97,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapAlgebraicBasisFiltration.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (F : Type) [inst : Field F] (E : Type) [inst_1 : Field E] [inst_2 : Algebra F E] (D : AlgebraicFiltrationStage F E),\n  Field.Emb.Cardinal.filtration ↑D.i =\n    IntermediateField.adjoin F\n      (⇑(Field.Emb.Cardinal.wellOrderedBasis F E) '' Set.Iio (Field.Emb.Cardinal.leastExt F E D.i))",
@@ -119,7 +119,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapAlgebraicBasisFiltration.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (F : Type) [inst : Field F] (E : Type) [inst_1 : Field E] [inst_2 : Algebra F E] (D : AlgebraicFiltrationStage F E),\n  Field.Emb.Cardinal.filtration ↑(Order.succ D.i) =\n    IntermediateField.restrictScalars F (↥(AlgebraicFiltrationBefore D))⟮AlgebraicFiltrationGenerator D⟯",

@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapHahnLexicographicComparison.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBHahnLexicographicCoordinate),\n  (HahnSeries.finiteArchimedeanClassOrderIsoLex ℤ ℚ) x = (HahnSeries.finiteArchimedeanClassOrderHomLex ℤ ℚ) x",

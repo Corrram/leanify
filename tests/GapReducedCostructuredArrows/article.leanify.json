@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapReducedCostructuredArrows.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFRdCoArQInputOf C),\n  ((CategoryTheory.CostructuredArrow.preEquivalence.functor S.F S.f).obj S.g).hom = S.g.hom.left",

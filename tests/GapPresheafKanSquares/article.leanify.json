@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapPresheafKanSquares.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (A : JFPrKnSqQInputOf C),\n  have t := CategoryTheory.Presheaf.compULiftYonedaIsoULiftYonedaCompLan.natTrans A.t;\n  CategoryTheory.CategoryStruct.comp (A.F.op.lan.map A.f) (t.app A.Q) =\n    CategoryTheory.CategoryStruct.comp (t.app A.P) (A.G.map A.f)",

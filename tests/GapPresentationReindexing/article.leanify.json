@@ -136,7 +136,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapPresentationReindexing.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (R : Type) [inst : CommRing R] (A : Type) [inst_1 : CommRing A] [inst_2 : Algebra R A]\n  (D : FiniteSubmersiveRelabeling R A),\n  ↑(D.snd.snd.1.reindex D.snd.snd.2.1 D.snd.snd.2.2).dimension = ↑D.snd.snd.1.dimension",
@@ -158,7 +158,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapPresentationReindexing.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (R : Type) [inst : CommRing R] (A : Type) [inst_1 : CommRing A] [inst_2 : Algebra R A]\n  (D : FiniteSubmersiveRelabeling R A),\n  (D.snd.snd.1.reindex D.snd.snd.2.1 D.snd.snd.2.2).jacobian = D.snd.snd.1.jacobian",
@@ -180,7 +180,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapPresentationReindexing.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (R : Type) [inst : CommRing R] (A : Type) [inst_1 : CommRing A] [inst_2 : Algebra R A]\n  (D : FiniteSubmersiveRelabeling R A),\n  (D.snd.snd.1.reindex D.snd.snd.2.1 D.snd.snd.2.2).jacobian =\n    (D.snd.snd.1.reindex D.snd.snd.2.1 D.snd.snd.2.2).jacobian",

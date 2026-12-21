@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapClassifyingSpaceNerveComparisons.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBRepClassifyingIso),\n  Sigma.casesOn x fun G snd =>\n    Sigma.casesOn snd fun g snd =>\n      Sigma.casesOn snd fun n x =>\n        have e := (classifyingSpaceUniversalCover.cechNerveTerminalFromIso G).app n;\n        (CategoryTheory.ConcreteCategory.hom e.hom.hom) ((CategoryTheory.ConcreteCategory.hom e.inv.hom) x) = x",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapClassifyingSpaceNerveComparisons.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBRepClassifyingForget),\n  Sigma.casesOn x fun G snd =>\n    Sigma.casesOn snd fun g snd =>\n      Sigma.casesOn snd fun n x =>\n        have e := (classifyingSpaceUniversalCover.cechNerveTerminalFromIsoCompForget G).app n;\n        (CategoryTheory.ConcreteCategory.hom e.hom) ((CategoryTheory.ConcreteCategory.hom e.inv) x) = x",

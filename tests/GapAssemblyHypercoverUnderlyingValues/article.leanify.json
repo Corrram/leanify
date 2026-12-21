@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapAssemblyHypercoverUnderlyingValues.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFAsHyUnVaQInputOf C),\n  (CategoryTheory.GrothendieckTopology.OneHypercover.mk' S.E ⋯ ⋯).toPreOneHypercover = S.E",

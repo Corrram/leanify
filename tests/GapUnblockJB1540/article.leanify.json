@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1540.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (E : Type) [inst : TopologicalSpace E] (z : JBCompactPairChartsOf E),\n  (have x := ⋯;\n    have x_1 := ⋯;\n    let X := ↧E;\n    (CategoryTheory.ConcreteCategory.hom (CompHausLike.productCone X z.Y).fst) (z.x, z.y)) =\n    z.x",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1540.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (E : Type) [inst : TopologicalSpace E] (z : JBCompactPairChartsOf E),\n  have x := ⋯;\n  have x_1 := ⋯;\n  let X := ↧E;\n  (CategoryTheory.ConcreteCategory.hom ((CompHausLike.productIsLimit X z.Y).lift (CompHausLike.productCone X z.Y)))\n      (z.x, z.y) =\n    (z.x, z.y)",

@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapFieldGeneratorsAndCoordinates.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBIntermediateAdjoinOrder),\n  Sigma.casesOn x fun K snd =>\n    Sigma.casesOn snd fun k snd =>\n      Sigma.casesOn snd fun L snd =>\n        Sigma.casesOn snd fun l snd => Sigma.casesOn snd fun b S => IntermediateField.adjoin K ↑S ≤ S",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapFieldGeneratorsAndCoordinates.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBSeparablePowerCoordinates),\n  Sigma.casesOn x fun K snd =>\n    Sigma.casesOn snd fun k snd =>\n      Sigma.casesOn snd fun L snd =>\n        Sigma.casesOn snd fun l snd =>\n          Sigma.casesOn snd fun b snd =>\n            Prod.casesOn snd fun fst snd =>\n              PLift.casesOn fst fun a =>\n                Prod.casesOn snd fun fst x =>\n                  PLift.casesOn fst fun b₁ =>\n                    have e := (Field.powerBasisOfFiniteOfSeparable K L).basis.repr;\n                    e.symm (e x) = x",

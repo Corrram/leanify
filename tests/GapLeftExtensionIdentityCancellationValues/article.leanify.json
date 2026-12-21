@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapLeftExtensionIdentityCancellationValues.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallBicategory C] (S : JFLeExIdCaVaQInputOf C),\n  CategoryTheory.StructuredArrow.Hom.right (S.y.whiskerIdCancel S.u) =\n    CategoryTheory.CategoryStruct.comp (CategoryTheory.StructuredArrow.Hom.right S.u)\n      (CategoryTheory.Bicategory.rightUnitor S.x.extension).hom",

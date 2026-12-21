@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1759.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (z : JBHornCoforkPairOf),\n  (SSet.horn₃₁.desc.multicofork z.f₀ z.f₂ z.f₃ ⋯ ⋯ ⋯).π ⟨2, JBHornCoforkPairPreOf._proof_1⟩ =\n    CategoryTheory.CategoryStruct.comp (SSet.stdSimplex.faceSingletonComplIso 2).inv z.f₂",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1759.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (z : JBHornCoforkPairOf),\n  (SSet.horn₃₂.desc.multicofork z.f₀ z.f₁ z.f₃ ⋯ ⋯ ⋯).π ⟨1, JBHornCoforkPairPostOf._proof_1⟩ =\n    CategoryTheory.CategoryStruct.comp (SSet.stdSimplex.faceSingletonComplIso 1).inv z.f₁",

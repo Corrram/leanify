@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1504.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (E : Type) [inst : CommRing E] (z : JBAdicOpenPowerOf E),\n  (have x := z.I.adicTopology;\n    ↑(z.I.openAddSubgroup z.n)) =\n    ↑(z.I ^ z.n)",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1504.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (E : Type) [inst : CommRing E] (z : JBAdicOpenPowerOf E),\n  have x := z.I.adicTopology;\n  IsOpen ↑(z.I ^ z.n)",

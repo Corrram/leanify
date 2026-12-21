@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapAmalgamatedPresieveSections.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFAmPrSeQInputOf C), S.x.IsAmalgamation (⋯.amalgamate S.x ⋯)",

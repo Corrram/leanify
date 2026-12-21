@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapEndomorphismProductValues.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFEnPrCoVQInputOf C),\n  (S.f * S.g).asHom = CategoryTheory.CategoryStruct.comp S.g.asHom S.f.asHom",

@@ -97,7 +97,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapRingKernelEquivalences.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBRingKernelRange),\n  Sigma.casesOn x fun R snd =>\n    Sigma.casesOn snd fun S snd =>\n      Sigma.casesOn snd fun f x =>\n        have E := RingCon.quotientKerEquivRange f;\n        E.symm (E x) = x",
@@ -119,7 +119,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapRingKernelEquivalences.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBRingKernelRangeS),\n  Sigma.casesOn x fun R snd =>\n    Sigma.casesOn snd fun S snd =>\n      Sigma.casesOn snd fun f x =>\n        have E := RingCon.quotientKerEquivRangeS f;\n        E.symm (E x) = x",
@@ -141,7 +141,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapRingKernelEquivalences.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBRingKernelSurjective),\n  Sigma.casesOn x fun R snd =>\n    Sigma.casesOn snd fun S snd =>\n      Sigma.casesOn snd fun f snd =>\n        Prod.casesOn snd fun h y =>\n          have E := RingCon.quotientKerEquivOfSurjective f ⋯;\n          E (E.symm y) = y",

@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapGluingTransitionExtensions.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFGlTrExzQInputOf C),\n  (CategoryTheory.GlueData.ofGlueData' S.D).t' S.i S.j S.k = S.D.t'' S.i S.j S.k",

@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapDiscreteArchimedeanCoordinates.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (D : MulDiscreteArchimedeanInput),\n  ⟨⟨D.fst, (LinearOrderedCommGroup.multiplicative_int_orderMonoidIso_of_isLeast_one_lt ⋯) D.snd⟩.fst,\n      (LinearOrderedCommGroup.multiplicative_int_orderMonoidIso_of_isLeast_one_lt ⋯).symm\n        ⟨D.fst, (LinearOrderedCommGroup.multiplicative_int_orderMonoidIso_of_isLeast_one_lt ⋯) D.snd⟩.snd⟩ =\n    D",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapDiscreteArchimedeanCoordinates.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (D : AddDiscreteArchimedeanInput),\n  ⟨⟨D.fst, (LinearOrderedAddCommGroup.int_orderAddMonoidIso_of_isLeast_pos ⋯) D.snd⟩.fst,\n      (LinearOrderedAddCommGroup.int_orderAddMonoidIso_of_isLeast_pos ⋯).symm\n        ⟨D.fst, (LinearOrderedAddCommGroup.int_orderAddMonoidIso_of_isLeast_pos ⋯) D.snd⟩.snd⟩ =\n    D",

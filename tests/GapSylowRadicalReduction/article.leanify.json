@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapSylowRadicalReduction.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (G : Type) [inst : Group G] (x : PositiveSylowData G),\n  ⟨⟨x.fst, (Sylow.equivProdPrimeFactors ⋯) x.snd⟩.fst,\n      (Sylow.equivProdPrimeFactors ⋯).symm ⟨x.fst, (Sylow.equivProdPrimeFactors ⋯) x.snd⟩.snd⟩ =\n    x",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapSylowRadicalReduction.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (G : Type) [inst : Group G] (x : PositiveSylowDataRadical G),\n  ⟨⟨x.fst, (Sylow.equivProdPrimeFactors ⋯).symm x.snd⟩.fst,\n      (Sylow.equivProdPrimeFactors ⋯) ⟨x.fst, (Sylow.equivProdPrimeFactors ⋯).symm x.snd⟩.snd⟩ =\n    x",

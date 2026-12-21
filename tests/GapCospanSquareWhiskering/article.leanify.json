@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapCospanSquareWhiskering.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFCsSqWhQInputOf C),\n  (((CategoryTheory.Limits.CategoricalPullback.CatCommSqOver.transform ↑S.I).obj S.T).obj\n            (((CategoryTheory.Limits.CategoricalPullback.CatCommSqOver.precompose S.F S.G).obj S.U).obj S.Q)).fst.obj\n      S.X =\n    (((CategoryTheory.Limits.CategoricalPullback.CatCommSqOver.precompose S.L S.R).obj S.U).obj\n            (((CategoryTheory.Limits.CategoricalPullback.CatCommSqOver.transform ↑S.J).obj S.T).obj S.Q)).fst.obj\n      S.X",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapCospanSquareWhiskering.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFCsSqWhQInputOf C),\n  (((CategoryTheory.Limits.CategoricalPullback.CatCommSqOver.transform ↑S.I).obj S.T).obj\n            (((CategoryTheory.Limits.CategoricalPullback.CatCommSqOver.precompose S.F S.G).obj S.U).obj S.Q)).fst.obj\n      S.X =\n    S.T.left.obj (S.Q.fst.obj (S.U.obj S.X))",

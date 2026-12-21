@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapCommaSubobjectLifts.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBCommaLiftStructuredArrow),\n  Sigma.casesOn x fun C snd =>\n    Sigma.casesOn snd fun c snd =>\n      Sigma.casesOn snd fun F snd =>\n        Sigma.casesOn snd fun X snd =>\n          Sigma.casesOn snd fun A snd =>\n            Prod.casesOn snd fun fst snd =>\n              PLift.casesOn fst fun h =>\n                Prod.casesOn snd fun fst P =>\n                  PLift.casesOn fst fun k =>\n                    CategoryTheory.StructuredArrow.liftSubobject (CategoryTheory.StructuredArrow.projectSubobject P) ⋯ =\n                      P",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapCommaSubobjectLifts.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBCommaLiftCostructuredArrow),\n  Sigma.casesOn x fun C snd =>\n    Sigma.casesOn snd fun c snd =>\n      Sigma.casesOn snd fun F snd =>\n        Sigma.casesOn snd fun X snd =>\n          Sigma.casesOn snd fun A snd =>\n            Prod.casesOn snd fun fst snd =>\n              PLift.casesOn fst fun h =>\n                Prod.casesOn snd fun fst P =>\n                  PLift.casesOn fst fun k =>\n                    CategoryTheory.CostructuredArrow.liftQuotient (CategoryTheory.CostructuredArrow.projectQuotient P)\n                        ⋯ =\n                      P",

@@ -97,7 +97,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1179.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (X : Type) [inst : MeasurableSpace X] (z : JBPartitionStageOf X),\n  ↑(ProbabilityTheory.partitionFiltration ⋯) z.n = MeasurableSpace.generateFrom (memPartition z.s z.n)",
@@ -119,7 +119,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1179.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (X : Type) [inst : MeasurableSpace X] (z : JBPartitionStageOf X),\n  ⨆ n, ↑(ProbabilityTheory.partitionFiltration ⋯) n = MeasurableSpace.generateFrom (Set.range z.s)",
@@ -141,7 +141,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapUnblockJB1179.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (X : Type) [inst : MeasurableSpace X] (z : JBPartitionStageOf X),\n  MeasurableSpace.generateFrom (memPartition z.s z.n) ≤ inst ↔ memPartition z.s z.n ⊆ {s | MeasurableSet s}",

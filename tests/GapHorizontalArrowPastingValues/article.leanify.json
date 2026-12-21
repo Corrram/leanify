@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapHorizontalArrowPastingValues.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFHorizontalArPaVlQInputOf C),\n  have i := CategoryTheory.TwoSquare.GuitartExact.costructuredArrowRightwardsComp S.w S.v S.X;\n  CategoryTheory.CategoryStruct.comp i.hom i.inv =\n    CategoryTheory.CategoryStruct.id\n      ((S.w.costructuredArrowRightwards S.X).comp (S.v.costructuredArrowRightwards (S.U.obj S.X)))",

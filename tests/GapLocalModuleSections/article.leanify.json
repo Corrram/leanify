@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapLocalModuleSections.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBLocalModuleMap),\n  Sigma.casesOn x fun X snd =>\n    Sigma.casesOn snd fun Y snd =>\n      Sigma.casesOn snd fun S snd =>\n        Sigma.casesOn snd fun T snd =>\n          Prod.casesOn snd fun f g =>\n            let F := CompHausLike.LocallyConstantModule.functorToPresheaves (ULift.{1, 0} ℤ);\n            CategoryTheory.CategoryStruct.comp ((F.obj X).map g.op) ((F.map f).app (Opposite.op S)) =\n              CategoryTheory.CategoryStruct.comp ((F.map f).app (Opposite.op T)) ((F.obj Y).map g.op)",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapLocalModuleSections.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBLocalModuleSheaf),\n  Sigma.casesOn x fun X snd =>\n    Sigma.casesOn snd fun Y snd =>\n      Sigma.casesOn snd fun Z snd =>\n        Prod.casesOn snd fun f g =>\n          have F := CompHausLike.LocallyConstantModule.functor (ULift.{1, 0} ℤ) JBLocalModuleSheafProperty._proof_4;\n          F.map (CategoryTheory.CategoryStruct.comp f g) = CategoryTheory.CategoryStruct.comp (F.map f) (F.map g)",

@@ -44,7 +44,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapPolynomialEvaluationInvariantSubmodules.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (D : EvaluationSubmoduleInput),\n  ⟨D,\n      (Module.AEval.restrict_equiv_mapSubmodule D.z D.U ⋯)\n        ((Module.AEval.of D.R (↥D.U) (LinearMap.restrict ((Algebra.lsmul D.R D.R D.M) D.z) ⋯)) D.v)⟩ =\n    ⟨D, (Module.AEval.equiv_mapSubmodule D.z D.U ⋯) D.v⟩",

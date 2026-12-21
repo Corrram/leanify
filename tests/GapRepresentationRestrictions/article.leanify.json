@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapRepresentationRestrictions.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBRepRestricted0),\n  Sigma.casesOn x fun R snd =>\n    Sigma.casesOn snd fun r snd =>\n      Sigma.casesOn snd fun G snd =>\n        Sigma.casesOn snd fun g snd =>\n          Sigma.casesOn snd fun A snd =>\n            Sigma.casesOn snd fun W snd =>\n              Prod.casesOn snd fun fst snd =>\n                PLift.casesOn fst fun h =>\n                  Prod.casesOn snd fun z x =>\n                    (Rep.Hom.hom (A.subtype W h)) (((A.subrepresentation W h).ρ z) x) = (A.ρ z) ↑x",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapRepresentationRestrictions.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBRepRestricted1),\n  Sigma.casesOn x fun R snd =>\n    Sigma.casesOn snd fun r snd =>\n      Sigma.casesOn snd fun G snd =>\n        Sigma.casesOn snd fun g snd =>\n          Sigma.casesOn snd fun A snd =>\n            Sigma.casesOn snd fun W snd =>\n              Prod.casesOn snd fun fst snd =>\n                PLift.casesOn fst fun h =>\n                  Prod.casesOn snd fun z x =>\n                    ((A.quotient W h).ρ z) ((Rep.Hom.hom (A.mkQ W h)) x) = (Rep.Hom.hom (A.mkQ W h)) ((A.ρ z) x)",

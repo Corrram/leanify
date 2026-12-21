@@ -97,7 +97,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapRepresentationResolutionAugmentations.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBRepStandardAug),\n  Sigma.casesOn x fun R snd =>\n    Sigma.casesOn snd fun r snd =>\n      Sigma.casesOn snd fun G snd =>\n        Sigma.casesOn snd fun g snd =>\n          Prod.casesOn snd fun x y =>\n            have f := Rep.Hom.hom (Rep.standardComplex.ε R G);\n            f (x + y) = f x + f y",
@@ -119,7 +119,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapRepresentationResolutionAugmentations.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBRepResolutionAug0),\n  Sigma.casesOn x fun R snd =>\n    Sigma.casesOn snd fun r snd =>\n      Sigma.casesOn snd fun G snd =>\n        Sigma.casesOn snd fun g snd =>\n          Prod.casesOn snd fun x y =>\n            have f := Rep.Hom.hom ((Rep.standardResolution R G).π.f 0);\n            f (x + y) = f x + f y",
@@ -141,7 +141,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapRepresentationResolutionAugmentations.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBRepResolutionAug1),\n  Sigma.casesOn x fun R snd =>\n    Sigma.casesOn snd fun r snd =>\n      Sigma.casesOn snd fun G snd =>\n        Sigma.casesOn snd fun g snd =>\n          Prod.casesOn snd fun x y =>\n            have f := Rep.Hom.hom ((Rep.barResolution R G).π.f 0);\n            f (x + y) = f x + f y",

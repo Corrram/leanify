@@ -58,7 +58,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapIndexedCategoryProjection.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (F : JFIDCoGrothendieckBaseOf C) (S : JFIDCoGrothendieckOf C),\n  S.fst = F → (CategoryTheory.Pseudofunctor.CoGrothendieck.forget S.fst).obj S.snd = S.snd.base",

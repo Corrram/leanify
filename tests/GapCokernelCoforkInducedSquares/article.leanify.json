@@ -45,7 +45,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapCokernelCoforkInducedSquares.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] (S : JFCokernelCoforkIndSqQInputOf C),\n  CategoryTheory.CategoryStruct.comp (CategoryTheory.Limits.Cofork.π S.s)\n      (CategoryTheory.Limits.CokernelCofork.mapOfIsColimit S.h S.t S.φ) =\n    CategoryTheory.CategoryStruct.comp (CategoryTheory.Arrow.Hom.right S.φ) (CategoryTheory.Limits.Cofork.π S.t)",

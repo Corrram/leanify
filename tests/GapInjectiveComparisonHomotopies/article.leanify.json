@@ -71,7 +71,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapInjectiveComparisonHomotopies.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBInjectiveResolutionIdentityHomotopy),\n  Sigma.casesOn x fun C snd =>\n    Sigma.casesOn snd fun c snd =>\n      Sigma.casesOn snd fun a snd =>\n        Sigma.casesOn snd fun X P => (CategoryTheory.InjectiveResolution.descIdHomotopy X P).hom 0 0 = 0",
@@ -93,7 +93,7 @@
    "rank": 0,
    "premises": [],
    "note": "",
-   "module": "",
+   "module": "GapInjectiveComparisonHomotopies.Proofs",
    "meaningful": "True",
    "lean":
    "∀ (x : JBInjectiveResolutionCompositeHomotopy),\n  Sigma.casesOn x fun C snd =>\n    Sigma.casesOn snd fun c snd =>\n      Sigma.casesOn snd fun a snd =>\n        Sigma.casesOn snd fun X snd =>\n          Sigma.casesOn snd fun Y snd =>\n            Sigma.casesOn snd fun Z snd =>\n              Prod.casesOn snd fun f snd =>\n                Prod.casesOn snd fun g snd =>\n                  Prod.casesOn snd fun P snd =>\n                    Prod.casesOn snd fun Q R =>\n                      (CategoryTheory.InjectiveResolution.descCompHomotopy f g P Q R).hom 0 0 = 0",
