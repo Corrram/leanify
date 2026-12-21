@@ -29,7 +29,7 @@
    "claims": [0]}],
  "notDefined": [],
  "namespace": "GapTypeFunctorUnderlyingCompositionValues",
- "leanify": "0.15.2",
+ "leanify": "0.15.3",
  "justifications": "GapTypeFunctorUnderlyingCompositionValues.Proofs",
  "definitions": [],
  "claims":

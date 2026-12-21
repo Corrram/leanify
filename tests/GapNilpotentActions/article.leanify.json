@@ -185,7 +185,7 @@
    "claims": [3]}],
  "notDefined": [],
  "namespace": "GapNilpotentActions",
- "leanify": "0.15.2",
+ "leanify": "0.15.3",
  "justifications": "GapNilpotentActions.Proofs",
  "definitions": [],
  "claims":

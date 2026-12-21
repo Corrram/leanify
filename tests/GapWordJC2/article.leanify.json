@@ -185,7 +185,7 @@
    "claims": [5]}],
  "notDefined": [],
  "namespace": "GapWordJC2",
- "leanify": "0.15.2",
+ "leanify": "0.15.3",
  "justifications": "GapWordJC2.Proofs",
  "definitions": [],
  "claims":

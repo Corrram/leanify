@@ -107,7 +107,7 @@
    "claims": [3]}],
  "notDefined": [],
  "namespace": "GapNumeralDecoding",
- "leanify": "0.15.2",
+ "leanify": "0.15.3",
  "justifications": "GapNumeralDecoding.Proofs",
  "definitions": [],
  "claims":

@@ -29,7 +29,7 @@
    "claims": [0]}],
  "notDefined": [],
  "namespace": "GapKaroubiEmbeddingArrowValues",
- "leanify": "0.15.2",
+ "leanify": "0.15.3",
  "justifications": "GapKaroubiEmbeddingArrowValues.Proofs",
  "definitions": [],
  "claims":

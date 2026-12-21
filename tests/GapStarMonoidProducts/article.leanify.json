@@ -172,7 +172,7 @@
    "claims": [3]}],
  "notDefined": [],
  "namespace": "GapStarMonoidProducts",
- "leanify": "0.15.2",
+ "leanify": "0.15.3",
  "justifications": "GapStarMonoidProducts.Proofs",
  "definitions": [],
  "claims":

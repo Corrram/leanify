@@ -81,7 +81,7 @@
    "claims": [2]}],
  "notDefined": [],
  "namespace": "GapSparseArrays",
- "leanify": "0.15.2",
+ "leanify": "0.15.3",
  "justifications": "GapSparseArrays.Proofs",
  "definitions": [],
  "claims":

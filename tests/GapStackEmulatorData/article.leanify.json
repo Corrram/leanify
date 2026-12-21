@@ -42,7 +42,7 @@
    "claims": [0]}],
  "notDefined": [],
  "namespace": "GapStackEmulatorData",
- "leanify": "0.15.2",
+ "leanify": "0.15.3",
  "justifications": "GapStackEmulatorData.Proofs",
  "definitions": [],
  "claims":

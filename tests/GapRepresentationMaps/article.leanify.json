@@ -224,7 +224,7 @@
    "claims": [3]}],
  "notDefined": [],
  "namespace": "GapRepresentationMaps",
- "leanify": "0.15.2",
+ "leanify": "0.15.3",
  "justifications": "GapRepresentationMaps.Proofs",
  "definitions": [],
  "claims":

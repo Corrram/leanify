@@ -55,7 +55,7 @@
    "claims": [1]}],
  "notDefined": [],
  "namespace": "GapSubobjectJoinFunctors",
- "leanify": "0.15.2",
+ "leanify": "0.15.3",
  "justifications": "GapSubobjectJoinFunctors.Proofs",
  "definitions": [],
  "claims":

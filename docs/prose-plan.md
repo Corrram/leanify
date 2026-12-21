@@ -46,7 +46,7 @@ The prose sentences fall into three groups:
 3. **Text that is not a sentence**: an `\iffalse … \fi` block, tikz and diagram code inside
    a display, and item headings (`\label{…}\emph{Title.`). These are counted as prose.
 
-Short sentences of ordinary analysis read well. Of the 62 probe theorems in
+Short sentences of ordinary analysis read well. Of the probe theorems in
 `scripts/prose_cases.txt`, 43 are read. Among those read are quantifiers, `if and only if`,
 `that is`, `:=`, `Moreover`, displays, `\(…\)`, the article's own `\newcommand`s, limits and
 sums.
@@ -326,8 +326,8 @@ predecessor. That measures reading only. A proof is a separate check.
 
 The three new readings cover real zeros of polynomials, including a bound
 on their number, and the geometric sequence written as a parenthesized
-power with an index range. The remaining probes have a citation with no
-policy yet and a theorem reference with no matching label.
+power with an index range. The remaining probes at that point were a bibliography
+citation and a theorem reference with no matching label.
 
 `tests/ProseForms` also checks a local definition in a conditional,
 consecutive labels, and contrast words at the start of a sentence.
@@ -337,13 +337,18 @@ The negative examples reject a mismatched index and a finite range
 on an infinite sequence. Questions and instructions of the form
 “Determine whether …” get their own warnings and stay unchecked.
 
-### Wave 5: citations inside statements (decide first)
+### Wave 5: citations inside statements (0.15.3)
 
-A citation in a statement can mean two things, and the maintainer decides which:
+A final `\cite{Smith}` credits Smith. Leanify shows the key and still
+asks for a proof. A local `by Lemma~\ref{positive}` must resolve to a
+label. The [writing guide](writing.md) gives examples of both forms.
 
-* `\cite` in a result: the result is quoted, an axiom that the certificate prints (rule 15);
-  or the `\cite` is attribution only, with no meaning.
-* `by Lemma~\ref{…}` inside a statement: the citation of its proof, as in a step.
+The original probes went from 100 to 101 of 102 read. With two more
+citation forms, 103 of 104 read. The remaining probe has a missing label.
+The six unchanged papers stayed at 3 of 459 result sentences read and the
+six holdouts at 5 of 258. Adding the package alone gave 3 of 459 and the
+earlier edits gave 5 of 462. None yielded a theorem claim. In this sample
+other parts of the statements still prevent a complete reading.
 
 ## Related work
 
@@ -368,7 +373,7 @@ python scripts/prose_gaps.py collect DIR                 # one JSON of sentences
 python scripts/prose_gaps.py stats DIR                   # outcomes and the table above
 python scripts/prose_gaps.py collect DIR2                # a copy of DIR, after a change of the checker
 python scripts/prose_gaps.py diff DIR DIR2 --show        # what moved: prose -> failed -> compiled
-python scripts/prose_gaps.py probe scripts/prose_cases.txt   # the 62 probe theorems
+python scripts/prose_gaps.py probe scripts/prose_cases.txt   # the probe theorems
 ```
 
 After a wave, add the probe sentences that it reads to `scripts/prose_cases.txt`, and record

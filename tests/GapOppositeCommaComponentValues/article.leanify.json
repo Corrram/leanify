@@ -29,7 +29,7 @@
    "claims": [0]}],
  "notDefined": [],
  "namespace": "GapOppositeCommaComponentValues",
- "leanify": "0.15.2",
+ "leanify": "0.15.3",
  "justifications": "GapOppositeCommaComponentValues.Proofs",
  "definitions": [],
  "claims":

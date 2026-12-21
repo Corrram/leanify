@@ -29,7 +29,7 @@
    "claims": [0]}],
  "notDefined": [],
  "namespace": "GapImagesOfLieRinehartMorphism",
- "leanify": "0.15.2",
+ "leanify": "0.15.3",
  "justifications": "GapImagesOfLieRinehartMorphism.Proofs",
  "definitions": [],
  "claims":

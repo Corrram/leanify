@@ -29,7 +29,7 @@
    "claims": [0]}],
  "notDefined": [],
  "namespace": "GapImagesOfSheafGenerators",
- "leanify": "0.15.2",
+ "leanify": "0.15.3",
  "justifications": "GapImagesOfSheafGenerators.Proofs",
  "definitions": [],
  "claims":

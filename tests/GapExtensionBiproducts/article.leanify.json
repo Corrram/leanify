@@ -107,7 +107,7 @@
    "claims": [3]}],
  "notDefined": [],
  "namespace": "GapExtensionBiproducts",
- "leanify": "0.15.2",
+ "leanify": "0.15.3",
  "justifications": "GapExtensionBiproducts.Proofs",
  "definitions": [],
  "claims":

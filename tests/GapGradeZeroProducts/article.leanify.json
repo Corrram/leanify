@@ -29,7 +29,7 @@
    "claims": [0]}],
  "notDefined": [],
  "namespace": "GapGradeZeroProducts",
- "leanify": "0.15.2",
+ "leanify": "0.15.3",
  "justifications": "GapGradeZeroProducts.Proofs",
  "definitions": [],
  "claims":

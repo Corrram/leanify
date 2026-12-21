@@ -29,7 +29,7 @@
    "claims": [0]}],
  "notDefined": [],
  "namespace": "GapEvaluationLinearEquivalences",
- "leanify": "0.15.2",
+ "leanify": "0.15.3",
  "justifications": "GapEvaluationLinearEquivalences.Proofs",
  "definitions": [],
  "claims":

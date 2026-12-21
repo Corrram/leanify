@@ -341,7 +341,7 @@
    "claims": [12]}],
  "notDefined": [],
  "namespace": "GapOrderCategoryArrows",
- "leanify": "0.15.2",
+ "leanify": "0.15.3",
  "justifications": "GapOrderCategoryArrows.Proofs",
  "definitions": [],
  "claims":

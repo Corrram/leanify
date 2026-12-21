@@ -107,7 +107,7 @@
    "claims": [1]}],
  "notDefined": [],
  "namespace": "GapAddExtensionOrbits",
- "leanify": "0.15.2",
+ "leanify": "0.15.3",
  "justifications": "GapAddExtensionOrbits.Proofs",
  "definitions": [],
  "claims":

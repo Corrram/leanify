@@ -315,7 +315,7 @@
    "claims": [5]}],
  "notDefined": [],
  "namespace": "GapRelativeClosures",
- "leanify": "0.15.2",
+ "leanify": "0.15.3",
  "justifications": "GapRelativeClosures.Proofs",
  "definitions": [],
  "claims":

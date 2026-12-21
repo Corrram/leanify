@@ -159,7 +159,7 @@
    "claims": [3]}],
  "notDefined": [],
  "namespace": "GapTautologicalModuleSolutions",
- "leanify": "0.15.2",
+ "leanify": "0.15.3",
  "justifications": "GapTautologicalModuleSolutions.Proofs",
  "definitions": [],
  "claims":

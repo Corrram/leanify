@@ -55,7 +55,7 @@
    "claims": [0]}],
  "notDefined": [],
  "namespace": "GapMatrixCategory",
- "leanify": "0.15.2",
+ "leanify": "0.15.3",
  "justifications": "GapMatrixCategory.Proofs",
  "definitions": [],
  "claims":

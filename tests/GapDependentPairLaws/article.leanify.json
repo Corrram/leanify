@@ -107,7 +107,7 @@
    "claims": [3]}],
  "notDefined": [],
  "namespace": "GapDependentPairLaws",
- "leanify": "0.15.2",
+ "leanify": "0.15.3",
  "justifications": "GapDependentPairLaws.Proofs",
  "definitions": [],
  "claims":

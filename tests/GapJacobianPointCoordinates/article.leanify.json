@@ -81,7 +81,7 @@
    "claims": [2]}],
  "notDefined": [],
  "namespace": "GapJacobianPointCoordinates",
- "leanify": "0.15.2",
+ "leanify": "0.15.3",
  "justifications": "GapJacobianPointCoordinates.Proofs",
  "definitions": [],
  "claims":

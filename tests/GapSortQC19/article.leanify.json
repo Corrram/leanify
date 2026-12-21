@@ -94,7 +94,7 @@
    "claims": [2]}],
  "notDefined": [],
  "namespace": "GapSortQC19",
- "leanify": "0.15.2",
+ "leanify": "0.15.3",
  "justifications": "GapSortQC19.Proofs",
  "definitions": [],
  "claims":

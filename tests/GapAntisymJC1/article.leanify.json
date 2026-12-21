@@ -289,7 +289,7 @@
    "claims": [8]}],
  "notDefined": [],
  "namespace": "GapAntisymJC1",
- "leanify": "0.15.2",
+ "leanify": "0.15.3",
  "justifications": "GapAntisymJC1.Proofs",
  "definitions": [],
  "claims":

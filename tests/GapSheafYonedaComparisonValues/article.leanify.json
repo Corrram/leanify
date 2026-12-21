@@ -29,7 +29,7 @@
    "claims": [0]}],
  "notDefined": [],
  "namespace": "GapSheafYonedaComparisonValues",
- "leanify": "0.15.2",
+ "leanify": "0.15.3",
  "justifications": "GapSheafYonedaComparisonValues.Proofs",
  "definitions": [],
  "claims":

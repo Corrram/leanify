@@ -29,7 +29,7 @@
    "claims": [0]}],
  "notDefined": [],
  "namespace": "GapPushoutLeftBoundaryValues",
- "leanify": "0.15.2",
+ "leanify": "0.15.3",
  "justifications": "GapPushoutLeftBoundaryValues.Proofs",
  "definitions": [],
  "claims":

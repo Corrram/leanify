@@ -341,7 +341,7 @@
    "claims": [6]}],
  "notDefined": [],
  "namespace": "GapPresentationProjections",
- "leanify": "0.15.2",
+ "leanify": "0.15.3",
  "justifications": "GapPresentationProjections.Proofs",
  "definitions": [],
  "claims":

@@ -380,7 +380,7 @@
    "claims": [10]}],
  "notDefined": [],
  "namespace": "GapLatticeProjections",
- "leanify": "0.15.2",
+ "leanify": "0.15.3",
  "justifications": "GapLatticeProjections.Proofs",
  "definitions": [],
  "claims":

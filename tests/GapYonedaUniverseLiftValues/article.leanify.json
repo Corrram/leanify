@@ -29,7 +29,7 @@
    "claims": [0]}],
  "notDefined": [],
  "namespace": "GapYonedaUniverseLiftValues",
- "leanify": "0.15.2",
+ "leanify": "0.15.3",
  "justifications": "GapYonedaUniverseLiftValues.Proofs",
  "definitions": [],
  "claims":

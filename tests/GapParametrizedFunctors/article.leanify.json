@@ -68,7 +68,7 @@
    "claims": [1]}],
  "notDefined": [],
  "namespace": "GapParametrizedFunctors",
- "leanify": "0.15.2",
+ "leanify": "0.15.3",
  "justifications": "GapParametrizedFunctors.Proofs",
  "definitions": [],
  "claims":

@@ -42,7 +42,7 @@
    "claims": [0]}],
  "notDefined": [],
  "namespace": "GapHomologyAgreement",
- "leanify": "0.15.2",
+ "leanify": "0.15.3",
  "justifications": "GapHomologyAgreement.Proofs",
  "definitions": [],
  "claims":

@@ -224,7 +224,7 @@
    "claims": [6]}],
  "notDefined": [],
  "namespace": "GapPolynomialSequences",
- "leanify": "0.15.2",
+ "leanify": "0.15.3",
  "justifications": "GapPolynomialSequences.Proofs",
  "definitions": [],
  "claims":

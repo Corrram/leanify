@@ -55,7 +55,7 @@
    "claims": [1]}],
  "notDefined": [],
  "namespace": "GapHNNDefiningRelations",
- "leanify": "0.15.2",
+ "leanify": "0.15.3",
  "justifications": "GapHNNDefiningRelations.Proofs",
  "definitions": [],
  "claims":

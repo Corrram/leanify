@@ -107,7 +107,7 @@
    "claims": [3]}],
  "notDefined": [],
  "namespace": "GapIntervalSegmentMaps",
- "leanify": "0.15.2",
+ "leanify": "0.15.3",
  "justifications": "GapIntervalSegmentMaps.Proofs",
  "definitions": [],
  "claims":

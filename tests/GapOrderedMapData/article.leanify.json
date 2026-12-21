@@ -250,7 +250,7 @@
    "claims": [6]}],
  "notDefined": [],
  "namespace": "GapOrderedMapData",
- "leanify": "0.15.2",
+ "leanify": "0.15.3",
  "justifications": "GapOrderedMapData.Proofs",
  "definitions": [],
  "claims":

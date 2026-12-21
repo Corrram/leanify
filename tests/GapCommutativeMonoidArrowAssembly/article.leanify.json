@@ -29,7 +29,7 @@
    "claims": [0]}],
  "notDefined": [],
  "namespace": "GapCommutativeMonoidArrowAssembly",
- "leanify": "0.15.2",
+ "leanify": "0.15.3",
  "justifications": "GapCommutativeMonoidArrowAssembly.Proofs",
  "definitions": [],
  "claims":

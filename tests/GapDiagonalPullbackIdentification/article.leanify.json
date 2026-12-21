@@ -29,7 +29,7 @@
    "claims": [0]}],
  "notDefined": [],
  "namespace": "GapDiagonalPullbackIdentification",
- "leanify": "0.15.2",
+ "leanify": "0.15.3",
  "justifications": "GapDiagonalPullbackIdentification.Proofs",
  "definitions": [],
  "claims":

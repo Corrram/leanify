@@ -302,7 +302,7 @@
    "claims": [9]}],
  "notDefined": [],
  "namespace": "GapDeviceWZ4",
- "leanify": "0.15.2",
+ "leanify": "0.15.3",
  "justifications": "GapDeviceWZ4.Proofs",
  "definitions": [],
  "claims":

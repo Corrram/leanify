@@ -29,7 +29,7 @@
    "claims": [0]}],
  "notDefined": [],
  "namespace": "GapRightHomsetTransportValues",
- "leanify": "0.15.2",
+ "leanify": "0.15.3",
  "justifications": "GapRightHomsetTransportValues.Proofs",
  "definitions": [],
  "claims":

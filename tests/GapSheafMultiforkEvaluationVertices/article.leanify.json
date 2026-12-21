@@ -29,7 +29,7 @@
    "claims": [0]}],
  "notDefined": [],
  "namespace": "GapSheafMultiforkEvaluationVertices",
- "leanify": "0.15.2",
+ "leanify": "0.15.3",
  "justifications": "GapSheafMultiforkEvaluationVertices.Proofs",
  "definitions": [],
  "claims":

@@ -81,7 +81,7 @@
    "claims": [2]}],
  "notDefined": [],
  "namespace": "GapPrimeFieldIdentifications",
- "leanify": "0.15.2",
+ "leanify": "0.15.3",
  "justifications": "GapPrimeFieldIdentifications.Proofs",
  "definitions": [],
  "claims":

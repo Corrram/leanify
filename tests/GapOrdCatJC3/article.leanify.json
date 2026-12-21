@@ -393,7 +393,7 @@
    "claims": [7]}],
  "notDefined": [],
  "namespace": "GapOrdCatJC3",
- "leanify": "0.15.2",
+ "leanify": "0.15.3",
  "justifications": "GapOrdCatJC3.Proofs",
  "definitions": [],
  "claims":

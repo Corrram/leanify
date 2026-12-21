@@ -29,7 +29,7 @@
    "claims": [0]}],
  "notDefined": [],
  "namespace": "GapGrothendieckFiberInclusionComponents",
- "leanify": "0.15.2",
+ "leanify": "0.15.3",
  "justifications": "GapGrothendieckFiberInclusionComponents.Proofs",
  "definitions": [],
  "claims":

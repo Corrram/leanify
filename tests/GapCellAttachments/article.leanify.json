@@ -172,7 +172,7 @@
    "claims": [4]}],
  "notDefined": [],
  "namespace": "GapCellAttachments",
- "leanify": "0.15.2",
+ "leanify": "0.15.3",
  "justifications": "GapCellAttachments.Proofs",
  "definitions": [],
  "claims":

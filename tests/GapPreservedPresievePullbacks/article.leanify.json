@@ -42,7 +42,7 @@
    "claims": [0]}],
  "notDefined": [],
  "namespace": "GapPreservedPresievePullbacks",
- "leanify": "0.15.2",
+ "leanify": "0.15.3",
  "justifications": "GapPreservedPresievePullbacks.Proofs",
  "definitions": [],
  "claims":

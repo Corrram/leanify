@@ -29,7 +29,7 @@
    "claims": [0]}],
  "notDefined": [],
  "namespace": "GapSmallHomUniverseComparisonValues",
- "leanify": "0.15.2",
+ "leanify": "0.15.3",
  "justifications": "GapSmallHomUniverseComparisonValues.Proofs",
  "definitions": [],
  "claims":

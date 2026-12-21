@@ -341,7 +341,7 @@
    "claims": [7]}],
  "notDefined": [],
  "namespace": "GapHomotopyData",
- "leanify": "0.15.2",
+ "leanify": "0.15.3",
  "justifications": "GapHomotopyData.Proofs",
  "definitions": [],
  "claims":

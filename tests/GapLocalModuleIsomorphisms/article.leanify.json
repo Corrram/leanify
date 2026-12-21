@@ -55,7 +55,7 @@
    "claims": [1]}],
  "notDefined": [],
  "namespace": "GapLocalModuleIsomorphisms",
- "leanify": "0.15.2",
+ "leanify": "0.15.3",
  "justifications": "GapLocalModuleIsomorphisms.Proofs",
  "definitions": [],
  "claims":

@@ -29,7 +29,7 @@
    "claims": [0]}],
  "notDefined": [],
  "namespace": "GapCompositeConeHomotopies",
- "leanify": "0.15.2",
+ "leanify": "0.15.3",
  "justifications": "GapCompositeConeHomotopies.Proofs",
  "definitions": [],
  "claims":

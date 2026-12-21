@@ -29,7 +29,7 @@
    "claims": [0]}],
  "notDefined": [],
  "namespace": "GapPastedLeftExtensionUniversality",
- "leanify": "0.15.2",
+ "leanify": "0.15.3",
  "justifications": "GapPastedLeftExtensionUniversality.Proofs",
  "definitions": [],
  "claims":

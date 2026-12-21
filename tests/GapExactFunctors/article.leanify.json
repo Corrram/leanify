@@ -185,7 +185,7 @@
    "claims": [3]}],
  "notDefined": [],
  "namespace": "GapExactFunctors",
- "leanify": "0.15.2",
+ "leanify": "0.15.3",
  "justifications": "GapExactFunctors.Proofs",
  "definitions": [],
  "claims":

@@ -133,7 +133,7 @@
    "claims": [1]}],
  "notDefined": [],
  "namespace": "GapCondensedValues",
- "leanify": "0.15.2",
+ "leanify": "0.15.3",
  "justifications": "GapCondensedValues.Proofs",
  "definitions": [],
  "claims":

@@ -146,7 +146,7 @@
    "claims": [6]}],
  "notDefined": [],
  "namespace": "GapDeviceVD6",
- "leanify": "0.15.2",
+ "leanify": "0.15.3",
  "justifications": "GapDeviceVD6.Proofs",
  "definitions": [],
  "claims":

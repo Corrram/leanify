@@ -81,7 +81,7 @@
    "claims": [2]}],
  "notDefined": [],
  "namespace": "GapSparseIndexLaws",
- "leanify": "0.15.2",
+ "leanify": "0.15.3",
  "justifications": "GapSparseIndexLaws.Proofs",
  "definitions": [],
  "claims":

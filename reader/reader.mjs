@@ -307,7 +307,7 @@ export function inspectorData(report, {declarationURL = () => null} = {}) {
           reading: renderReading(c.reading), lean: c.lean, meaningful: c.meaningful,
           justification: c.justification, justificationURL: declarationURL(c.justification, c.module),
           premises: c.premises.map(j => ({claim: j, sentence: sentenceOfClaim(j), status: report.claims[j].status})),
-          cites: c.cites};
+          cites: c.cites, attribution: c.attribution ?? []};
       }),
       definitions: (s.definitions ?? []).map(i => {
         const d = report.definitions[i];

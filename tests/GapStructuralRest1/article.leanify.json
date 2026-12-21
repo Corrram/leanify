@@ -562,7 +562,7 @@
    "claims": [13]}],
  "notDefined": [],
  "namespace": "GapStructuralRest1",
- "leanify": "0.15.2",
+ "leanify": "0.15.3",
  "justifications": "GapStructuralRest1.Proofs",
  "definitions": [],
  "claims":

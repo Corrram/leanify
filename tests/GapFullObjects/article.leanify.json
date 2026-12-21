@@ -68,7 +68,7 @@
    "claims": [0]}],
  "notDefined": [],
  "namespace": "GapFullObjects",
- "leanify": "0.15.2",
+ "leanify": "0.15.3",
  "justifications": "GapFullObjects.Proofs",
  "definitions": [],
  "claims":

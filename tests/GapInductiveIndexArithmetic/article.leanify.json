@@ -81,7 +81,7 @@
    "claims": [2]}],
  "notDefined": [],
  "namespace": "GapInductiveIndexArithmetic",
- "leanify": "0.15.2",
+ "leanify": "0.15.3",
  "justifications": "GapInductiveIndexArithmetic.Proofs",
  "definitions": [],
  "claims":

@@ -11053,7 +11053,7 @@ def conventionBody (r : List Chunk) : Option (List Chunk) :=
     let np ← verbs.findSome? fun v => kw v rest
     some ([.w w!"let"] ++ letters ++ [.w w!"be"] ++ np)
 
-def parseSentence (s : Sentence) : Option Sent := do
+def parsePlainSentence (s : Sentence) : Option Sent := do
   match s.toks with
   -- the heading of a case (`\item \emph{…}`)
   | ⟨.cmd h, _, _⟩ :: rest =>
@@ -11120,6 +11120,48 @@ def parseSentence (s : Sentence) : Option Sent := do
     | none => (convention ()).orElse fun _ => define ()
     | r => r
 
+
+/-- A bibliography at the end of a statement is attribution. Only the
+citation itself, or a complete parenthesis or comma clause naming it,
+can be removed. In particular no condition or proof reason is removed. -/
+def attribution (s : Sentence) : Option (List PTok × List Codes) := do
+  let .result env := s.ctx.kind | none
+  if env.take 3 == w!"def" then none
+  let period :: rest := s.toks.reverse | none
+  unless period.tok == .punct 46 do none
+  let paren := rest.head?.any (fun p => p.tok == .punct 41)
+  let rest := if paren then rest.drop 1 else rest
+  let refs := rest.takeWhile fun p => match p.tok with | .ref .cite _ => true | _ => false
+  if refs.isEmpty then none
+  let keys := refs.reverse.flatMap fun p => match p.tok with
+    | .ref .cite arg => (arg.splitOn 44).map fun key =>
+      let space := fun c => c == 32 || c == 9 || c == 10
+      ((key.dropWhile space).reverse.dropWhile space).reverse
+    | _ => []
+  if keys.isEmpty || keys.any (fun key => key.isEmpty || key.any (fun c => c ≤ 32 || [36, 92, 123, 125].contains c)) then none
+  let before := rest.drop refs.length
+  let see := before.head?.any fun p => match p.tok with
+    | .word w => lower w == w!"see"
+    | _ => false
+  let body ← if paren then do
+      let left :: r := (if see then before.drop 1 else before) | none
+      unless left.tok == .punct 40 do none
+      some r
+    else if see then do
+      let comma :: r := before.drop 1 | none
+      unless comma.tok == .punct 44 do none
+      some r
+    else some before
+  if body.any (fun p => match p.tok with | .ref .cite _ => true | _ => false) then none
+  return ((period :: body).reverse, keys.eraseDups)
+
+def parseSentence (s : Sentence) : Option Sent :=
+  match attribution s with
+  | none => parsePlainSentence s
+  | some (body, _) =>
+    match parsePlainSentence { s with toks := body } with
+    | some (.claims t bs cs) => some (.claims t bs cs)
+    | _ => parsePlainSentence s
 
 /-! ## Sentences of several parts
 

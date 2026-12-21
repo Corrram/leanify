@@ -29,7 +29,7 @@
    "claims": [0]}],
  "notDefined": [],
  "namespace": "GapExactSerreRestrictionValues",
- "leanify": "0.15.2",
+ "leanify": "0.15.3",
  "justifications": "GapExactSerreRestrictionValues.Proofs",
  "definitions": [],
  "claims":

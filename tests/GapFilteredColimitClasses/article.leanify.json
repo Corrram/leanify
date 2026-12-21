@@ -68,7 +68,7 @@
    "claims": [1]}],
  "notDefined": [],
  "namespace": "GapFilteredColimitClasses",
- "leanify": "0.15.2",
+ "leanify": "0.15.3",
  "justifications": "GapFilteredColimitClasses.Proofs",
  "definitions": [],
  "claims":

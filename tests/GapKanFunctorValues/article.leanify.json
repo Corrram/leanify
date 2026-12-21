@@ -159,7 +159,7 @@
    "claims": [5]}],
  "notDefined": [],
  "namespace": "GapKanFunctorValues",
- "leanify": "0.15.2",
+ "leanify": "0.15.3",
  "justifications": "GapKanFunctorValues.Proofs",
  "definitions": [],
  "claims":

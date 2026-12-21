@@ -81,7 +81,7 @@
    "claims": [2]}],
  "notDefined": [],
  "namespace": "GapLETruncationComponents",
- "leanify": "0.15.2",
+ "leanify": "0.15.3",
  "justifications": "GapLETruncationComponents.Proofs",
  "definitions": [],
  "claims":

@@ -81,7 +81,7 @@
    "claims": [0]}],
  "notDefined": [],
  "namespace": "GapQuotientPointData",
- "leanify": "0.15.2",
+ "leanify": "0.15.3",
  "justifications": "GapQuotientPointData.Proofs",
  "definitions": [],
  "claims":

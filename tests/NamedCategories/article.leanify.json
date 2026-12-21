@@ -146,7 +146,7 @@
    "claims": [6]}],
  "notDefined": [],
  "namespace": "NamedCategories",
- "leanify": "0.15.2",
+ "leanify": "0.15.3",
  "justifications": "NamedCategories.Proofs",
  "definitions": [],
  "claims":

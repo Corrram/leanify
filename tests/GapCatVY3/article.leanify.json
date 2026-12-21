@@ -380,7 +380,7 @@
    "claims": [12]}],
  "notDefined": [],
  "namespace": "GapCatVY3",
- "leanify": "0.15.2",
+ "leanify": "0.15.3",
  "justifications": "GapCatVY3.Proofs",
  "definitions": [],
  "claims":

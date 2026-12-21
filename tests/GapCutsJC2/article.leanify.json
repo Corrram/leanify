@@ -198,7 +198,7 @@
    "claims": [4]}],
  "notDefined": [],
  "namespace": "GapCutsJC2",
- "leanify": "0.15.2",
+ "leanify": "0.15.3",
  "justifications": "GapCutsJC2.Proofs",
  "definitions": [],
  "claims":

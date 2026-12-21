@@ -224,7 +224,7 @@
    "claims": [5, 6]}],
  "notDefined": [],
  "namespace": "GapRelJC3",
- "leanify": "0.15.2",
+ "leanify": "0.15.3",
  "justifications": "GapRelJC3.Proofs",
  "definitions": [],
  "claims":

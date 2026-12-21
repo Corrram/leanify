@@ -903,7 +903,7 @@
    "claims": [28]}],
  "notDefined": [],
  "namespace": "TypeModules",
- "leanify": "0.15.2",
+ "leanify": "0.15.3",
  "justifications": "TypeModules.Proofs",
  "definitions":
  [{"wellDefined": "True",

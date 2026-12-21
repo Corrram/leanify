@@ -29,7 +29,7 @@
    "claims": [0]}],
  "notDefined": [],
  "namespace": "GapPresieveSectionPullbackCompatibility",
- "leanify": "0.15.2",
+ "leanify": "0.15.3",
  "justifications": "GapPresieveSectionPullbackCompatibility.Proofs",
  "definitions": [],
  "claims":

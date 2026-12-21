@@ -29,7 +29,7 @@
    "claims": [0]}],
  "notDefined": [],
  "namespace": "GapSheafFreePullback",
- "leanify": "0.15.2",
+ "leanify": "0.15.3",
  "justifications": "GapSheafFreePullback.Proofs",
  "definitions": [],
  "claims":

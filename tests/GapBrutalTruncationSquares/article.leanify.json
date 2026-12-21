@@ -42,7 +42,7 @@
    "claims": [0]}],
  "notDefined": [],
  "namespace": "GapBrutalTruncationSquares",
- "leanify": "0.15.2",
+ "leanify": "0.15.3",
  "justifications": "GapBrutalTruncationSquares.Proofs",
  "definitions": [],
  "claims":

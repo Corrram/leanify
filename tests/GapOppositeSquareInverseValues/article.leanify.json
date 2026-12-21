@@ -29,7 +29,7 @@
    "claims": [0]}],
  "notDefined": [],
  "namespace": "GapOppositeSquareInverseValues",
- "leanify": "0.15.2",
+ "leanify": "0.15.3",
  "justifications": "GapOppositeSquareInverseValues.Proofs",
  "definitions": [],
  "claims":

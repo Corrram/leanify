@@ -29,7 +29,7 @@
    "claims": [0]}],
  "notDefined": [],
  "namespace": "GapPrecoverageFamilyCriteria",
- "leanify": "0.15.2",
+ "leanify": "0.15.3",
  "justifications": "GapPrecoverageFamilyCriteria.Proofs",
  "definitions": [],
  "claims":

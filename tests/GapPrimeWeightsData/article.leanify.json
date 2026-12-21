@@ -211,7 +211,7 @@
    "claims": [3]}],
  "notDefined": [],
  "namespace": "GapPrimeWeightsData",
- "leanify": "0.15.2",
+ "leanify": "0.15.3",
  "justifications": "GapPrimeWeightsData.Proofs",
  "definitions": [],
  "claims":

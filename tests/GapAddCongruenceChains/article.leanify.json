@@ -81,7 +81,7 @@
    "claims": [1]}],
  "notDefined": [],
  "namespace": "GapAddCongruenceChains",
- "leanify": "0.15.2",
+ "leanify": "0.15.3",
  "justifications": "GapAddCongruenceChains.Proofs",
  "definitions": [],
  "claims":

@@ -840,7 +840,7 @@
    "claims": [30]}],
  "notDefined": [],
  "namespace": "GapTopology",
- "leanify": "0.15.2",
+ "leanify": "0.15.3",
  "justifications": "GapTopology.Proofs",
  "definitions": [],
  "claims":

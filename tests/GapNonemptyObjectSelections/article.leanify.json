@@ -29,7 +29,7 @@
    "claims": [0]}],
  "notDefined": [],
  "namespace": "GapNonemptyObjectSelections",
- "leanify": "0.15.2",
+ "leanify": "0.15.3",
  "justifications": "GapNonemptyObjectSelections.Proofs",
  "definitions": [],
  "claims":

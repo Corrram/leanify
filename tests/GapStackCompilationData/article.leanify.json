@@ -68,7 +68,7 @@
    "claims": [1]}],
  "notDefined": [],
  "namespace": "GapStackCompilationData",
- "leanify": "0.15.2",
+ "leanify": "0.15.3",
  "justifications": "GapStackCompilationData.Proofs",
  "definitions": [],
  "claims":

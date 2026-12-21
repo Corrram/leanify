@@ -29,7 +29,7 @@
    "claims": [0]}],
  "notDefined": [],
  "namespace": "GapModuleTransitionPairs",
- "leanify": "0.15.2",
+ "leanify": "0.15.3",
  "justifications": "GapModuleTransitionPairs.Proofs",
  "definitions": [],
  "claims":

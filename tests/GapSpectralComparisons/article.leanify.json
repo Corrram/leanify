@@ -237,7 +237,7 @@
    "claims": [5]}],
  "notDefined": [],
  "namespace": "GapSpectralComparisons",
- "leanify": "0.15.2",
+ "leanify": "0.15.3",
  "justifications": "GapSpectralComparisons.Proofs",
  "definitions": [],
  "claims":

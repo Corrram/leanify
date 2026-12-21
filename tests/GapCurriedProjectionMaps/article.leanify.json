@@ -29,7 +29,7 @@
    "claims": [0]}],
  "notDefined": [],
  "namespace": "GapCurriedProjectionMaps",
- "leanify": "0.15.2",
+ "leanify": "0.15.3",
  "justifications": "GapCurriedProjectionMaps.Proofs",
  "definitions": [],
  "claims":

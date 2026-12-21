@@ -29,7 +29,7 @@
    "claims": [0]}],
  "notDefined": [],
  "namespace": "GapLeftJoinArrowRecoveries",
- "leanify": "0.15.2",
+ "leanify": "0.15.3",
  "justifications": "GapLeftJoinArrowRecoveries.Proofs",
  "definitions": [],
  "claims":

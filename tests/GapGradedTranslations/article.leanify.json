@@ -81,7 +81,7 @@
    "claims": [2]}],
  "notDefined": [],
  "namespace": "GapGradedTranslations",
- "leanify": "0.15.2",
+ "leanify": "0.15.3",
  "justifications": "GapGradedTranslations.Proofs",
  "definitions": [],
  "claims":

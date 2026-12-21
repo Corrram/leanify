@@ -445,7 +445,7 @@
    "claims": [14]}],
  "notDefined": [],
  "namespace": "GapFiniteJC1",
- "leanify": "0.15.2",
+ "leanify": "0.15.3",
  "justifications": "GapFiniteJC1.Proofs",
  "definitions":
  [{"wellDefined": "True",

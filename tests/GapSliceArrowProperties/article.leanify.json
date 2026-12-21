@@ -42,7 +42,7 @@
    "claims": [0]}],
  "notDefined": [],
  "namespace": "GapSliceArrowProperties",
- "leanify": "0.15.2",
+ "leanify": "0.15.3",
  "justifications": "GapSliceArrowProperties.Proofs",
  "definitions": [],
  "claims":

@@ -172,7 +172,7 @@
    "claims": [5]}],
  "notDefined": [],
  "namespace": "GapGradedChoices",
- "leanify": "0.15.2",
+ "leanify": "0.15.3",
  "justifications": "GapGradedChoices.Proofs",
  "definitions": [],
  "claims":

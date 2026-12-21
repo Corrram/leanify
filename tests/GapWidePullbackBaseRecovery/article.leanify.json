@@ -29,7 +29,7 @@
    "claims": [0]}],
  "notDefined": [],
  "namespace": "GapWidePullbackBaseRecovery",
- "leanify": "0.15.2",
+ "leanify": "0.15.3",
  "justifications": "GapWidePullbackBaseRecovery.Proofs",
  "definitions": [],
  "claims":

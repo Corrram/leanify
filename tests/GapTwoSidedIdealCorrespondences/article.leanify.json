@@ -133,7 +133,7 @@
    "claims": [4]}],
  "notDefined": [],
  "namespace": "GapTwoSidedIdealCorrespondences",
- "leanify": "0.15.2",
+ "leanify": "0.15.3",
  "justifications": "GapTwoSidedIdealCorrespondences.Proofs",
  "definitions": [],
  "claims":

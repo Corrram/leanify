@@ -29,7 +29,7 @@
    "claims": [0]}],
  "notDefined": [],
  "namespace": "GapTransportingGenerators",
- "leanify": "0.15.2",
+ "leanify": "0.15.3",
  "justifications": "GapTransportingGenerators.Proofs",
  "definitions": [],
  "claims":

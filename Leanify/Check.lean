@@ -13,7 +13,16 @@ namespace Leanify
 
 /-- The version of Leanify (of the Lean package and of `leanify.sty`). A reading is
 the reading of a version: reports and the PDF name it. -/
-def version : String := "0.15.2"
+def version : String := "0.15.3"
+
+/-- Sources printed with a result sentence do not name Lean premises. -/
+def Doc.sourceKeys (d : Doc) (i : Nat) : List String :=
+  ((d.attributions.lookup i).getD []).map Codes.toString
+
+def Doc.attributionJson (d : Doc) (i : Nat) : List (String × Lean.Json) :=
+  match d.sourceKeys i with
+  | [] => []
+  | keys => [("attribution", Lean.toJson keys)]
 
 /-- The text of a file. An article that is not UTF-8 (an older source in Latin-1) is read
 byte by byte, so that its formulas, which are ASCII, are read all the same. -/
@@ -1019,6 +1028,9 @@ def diagnostics (V : Vocab) (rel : String) (lines : List (List Nat)) (d : Doc)
           match d.claims[k]? with
           | some cl =>
             out := out ++ [s!"{rel}:{l}:{c}: info: claim {k}: {V.texTypes (cl.body.tex cs gs [])}"]
+            let sources := d.sourceKeys s
+            unless sources.isEmpty do
+              out := out ++ [s!"{rel}:{l}:{c}: info: attribution for claim {k} (no premises): {String.intercalate ", " sources}"]
             -- a claim after a sentence of its result or proof that is not read
             match d.unreadBefore s with
             | [] => pure ()
@@ -1168,7 +1180,7 @@ def checkJson (V : Vocab) (path : String) (src : SourceFiles) (d : Doc) (out : L
     | .definition => "definition" | .statement _ => "statement" | .step _ => "proof step" | .text => "text"
   let claims : List Json := (List.range d.claims.length).map fun k =>
     let c := d.claims[k]!
-    Json.mkObj [("index", toJson k), ("sentence", toJson c.sent), ("role", toJson (roleOf c.role)),
+    Json.mkObj <| d.attributionJson c.sent ++ [("index", toJson k), ("sentence", toJson c.sent), ("role", toJson (roleOf c.role)),
       ("reading", toJson (V.texTypes (c.body.tex cs gs []))), ("premises", toJson c.premises),
       ("hypothesisSources", toJson c.hypothesisSources),
       ("cites", toJson (c.cites.map Codes.toString)), ("after", toJson (d.unreadBefore c.sent))]

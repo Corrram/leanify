@@ -81,7 +81,7 @@
    "claims": [2]}],
  "notDefined": [],
  "namespace": "GapLocalSchemeProperties",
- "leanify": "0.15.2",
+ "leanify": "0.15.3",
  "justifications": "GapLocalSchemeProperties.Proofs",
  "definitions": [],
  "claims":

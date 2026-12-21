@@ -55,7 +55,7 @@
    "claims": [1]}],
  "notDefined": [],
  "namespace": "GapStrongHypercoverGluing",
- "leanify": "0.15.2",
+ "leanify": "0.15.3",
  "justifications": "GapStrongHypercoverGluing.Proofs",
  "definitions": [],
  "claims":

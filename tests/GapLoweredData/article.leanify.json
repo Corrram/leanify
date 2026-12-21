@@ -68,7 +68,7 @@
    "claims": [1]}],
  "notDefined": [],
  "namespace": "GapLoweredData",
- "leanify": "0.15.2",
+ "leanify": "0.15.3",
  "justifications": "GapLoweredData.Proofs",
  "definitions": [],
  "claims":

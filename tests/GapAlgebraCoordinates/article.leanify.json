@@ -276,7 +276,7 @@
    "claims": [6]}],
  "notDefined": [],
  "namespace": "GapAlgebraCoordinates",
- "leanify": "0.15.2",
+ "leanify": "0.15.3",
  "justifications": "GapAlgebraCoordinates.Proofs",
  "definitions": [],
  "claims":

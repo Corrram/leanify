@@ -159,7 +159,7 @@
    "claims": [4]}],
  "notDefined": [],
  "namespace": "GapInducedArrows",
- "leanify": "0.15.2",
+ "leanify": "0.15.3",
  "justifications": "GapInducedArrows.Proofs",
  "definitions": [],
  "claims":

@@ -497,7 +497,7 @@
    "claims": [12]}],
  "notDefined": [],
  "namespace": "GapAlgebraPowers",
- "leanify": "0.15.2",
+ "leanify": "0.15.3",
  "justifications": "GapAlgebraPowers.Proofs",
  "definitions": [],
  "claims":

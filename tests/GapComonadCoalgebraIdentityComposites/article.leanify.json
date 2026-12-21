@@ -29,7 +29,7 @@
    "claims": [0]}],
  "notDefined": [],
  "namespace": "GapComonadCoalgebraIdentityComposites",
- "leanify": "0.15.2",
+ "leanify": "0.15.3",
  "justifications": "GapComonadCoalgebraIdentityComposites.Proofs",
  "definitions": [],
  "claims":

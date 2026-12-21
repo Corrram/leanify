@@ -29,7 +29,7 @@
    "claims": [0]}],
  "notDefined": [],
  "namespace": "GapLeftExtensionWhiskerMapValues",
- "leanify": "0.15.2",
+ "leanify": "0.15.3",
  "justifications": "GapLeftExtensionWhiskerMapValues.Proofs",
  "definitions": [],
  "claims":

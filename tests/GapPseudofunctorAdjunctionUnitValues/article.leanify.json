@@ -29,7 +29,7 @@
    "claims": [0]}],
  "notDefined": [],
  "namespace": "GapPseudofunctorAdjunctionUnitValues",
- "leanify": "0.15.2",
+ "leanify": "0.15.3",
  "justifications": "GapPseudofunctorAdjunctionUnitValues.Proofs",
  "definitions": [],
  "claims":

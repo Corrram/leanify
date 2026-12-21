@@ -29,7 +29,7 @@
    "claims": [0]}],
  "notDefined": [],
  "namespace": "GapEquivalenceIsomorphismValues",
- "leanify": "0.15.2",
+ "leanify": "0.15.3",
  "justifications": "GapEquivalenceIsomorphismValues.Proofs",
  "definitions": [],
  "claims":

@@ -42,7 +42,7 @@
    "claims": [0]}],
  "notDefined": [],
  "namespace": "GapCochainLiftingBoundaries",
- "leanify": "0.15.2",
+ "leanify": "0.15.3",
  "justifications": "GapCochainLiftingBoundaries.Proofs",
  "definitions": [],
  "claims":

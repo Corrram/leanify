@@ -159,7 +159,7 @@
    "claims": [5]}],
  "notDefined": [],
  "namespace": "GapDiagramComparisons",
- "leanify": "0.15.2",
+ "leanify": "0.15.3",
  "justifications": "GapDiagramComparisons.Proofs",
  "definitions": [],
  "claims":

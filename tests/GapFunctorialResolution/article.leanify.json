@@ -42,7 +42,7 @@
    "claims": [0]}],
  "notDefined": [],
  "namespace": "GapFunctorialResolution",
- "leanify": "0.15.2",
+ "leanify": "0.15.3",
  "justifications": "GapFunctorialResolution.Proofs",
  "definitions": [],
  "claims":

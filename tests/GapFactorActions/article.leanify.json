@@ -133,7 +133,7 @@
    "claims": [2]}],
  "notDefined": [],
  "namespace": "GapFactorActions",
- "leanify": "0.15.2",
+ "leanify": "0.15.3",
  "justifications": "GapFactorActions.Proofs",
  "definitions": [],
  "claims":

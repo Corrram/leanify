@@ -29,7 +29,7 @@
    "claims": [0]}],
  "notDefined": [],
  "namespace": "GapWhiskeredKanLiftFactorizations",
- "leanify": "0.15.2",
+ "leanify": "0.15.3",
  "justifications": "GapWhiskeredKanLiftFactorizations.Proofs",
  "definitions": [],
  "claims":

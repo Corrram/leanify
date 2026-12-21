@@ -159,7 +159,7 @@
    "claims": [2]}],
  "notDefined": [],
  "namespace": "GapHNNUniversalMaps",
- "leanify": "0.15.2",
+ "leanify": "0.15.3",
  "justifications": "GapHNNUniversalMaps.Proofs",
  "definitions": [],
  "claims":

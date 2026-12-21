@@ -29,7 +29,7 @@
    "claims": [0]}],
  "notDefined": [],
  "namespace": "GapImagesOfDivisionSemiringInverseAssembly",
- "leanify": "0.15.2",
+ "leanify": "0.15.3",
  "justifications": "GapImagesOfDivisionSemiringInverseAssembly.Proofs",
  "definitions": [],
  "claims":

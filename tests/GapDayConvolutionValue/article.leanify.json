@@ -29,7 +29,7 @@
    "claims": [0]}],
  "notDefined": [],
  "namespace": "GapDayConvolutionValue",
- "leanify": "0.15.2",
+ "leanify": "0.15.3",
  "justifications": "GapDayConvolutionValue.Proofs",
  "definitions": [],
  "claims":

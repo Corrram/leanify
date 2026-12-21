@@ -81,7 +81,7 @@
    "claims": [2]}],
  "notDefined": [],
  "namespace": "GapDifferentialBaseChange",
- "leanify": "0.15.2",
+ "leanify": "0.15.3",
  "justifications": "GapDifferentialBaseChange.Proofs",
  "definitions": [],
  "claims":

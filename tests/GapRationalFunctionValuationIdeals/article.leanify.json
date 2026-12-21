@@ -29,7 +29,7 @@
    "claims": [0]}],
  "notDefined": [],
  "namespace": "GapRationalFunctionValuationIdeals",
- "leanify": "0.15.2",
+ "leanify": "0.15.3",
  "justifications": "GapRationalFunctionValuationIdeals.Proofs",
  "definitions": [],
  "claims":

@@ -29,7 +29,7 @@
    "claims": [0]}],
  "notDefined": [],
  "namespace": "GapCechCoproductComparisons",
- "leanify": "0.15.2",
+ "leanify": "0.15.3",
  "justifications": "GapCechCoproductComparisons.Proofs",
  "definitions": [],
  "claims":

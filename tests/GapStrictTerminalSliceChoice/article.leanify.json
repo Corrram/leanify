@@ -29,7 +29,7 @@
    "claims": [0]}],
  "notDefined": [],
  "namespace": "GapStrictTerminalSliceChoice",
- "leanify": "0.15.2",
+ "leanify": "0.15.3",
  "justifications": "GapStrictTerminalSliceChoice.Proofs",
  "definitions": [],
  "claims":

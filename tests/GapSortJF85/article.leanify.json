@@ -198,7 +198,7 @@
    "claims": [3]}],
  "notDefined": [],
  "namespace": "GapSortJF85",
- "leanify": "0.15.2",
+ "leanify": "0.15.3",
  "justifications": "GapSortJF85.Proofs",
  "definitions": [],
  "claims":

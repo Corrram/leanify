@@ -29,7 +29,7 @@
    "claims": [0]}],
  "notDefined": [],
  "namespace": "GapSortedQuotientFixedData",
- "leanify": "0.15.2",
+ "leanify": "0.15.3",
  "justifications": "GapSortedQuotientFixedData.Proofs",
  "definitions": [],
  "claims":

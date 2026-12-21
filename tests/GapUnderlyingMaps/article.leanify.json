@@ -354,7 +354,7 @@
    "claims": [8]}],
  "notDefined": [],
  "namespace": "GapUnderlyingMaps",
- "leanify": "0.15.2",
+ "leanify": "0.15.3",
  "justifications": "GapUnderlyingMaps.Proofs",
  "definitions": [],
  "claims":

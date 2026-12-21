@@ -29,7 +29,7 @@
    "claims": [0]}],
  "notDefined": [],
  "namespace": "GapOverMapEqualityValues",
- "leanify": "0.15.2",
+ "leanify": "0.15.3",
  "justifications": "GapOverMapEqualityValues.Proofs",
  "definitions": [],
  "claims":

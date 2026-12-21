@@ -94,7 +94,7 @@
    "claims": [1]}],
  "notDefined": [],
  "namespace": "GapProfunctors",
- "leanify": "0.15.2",
+ "leanify": "0.15.3",
  "justifications": "GapProfunctors.Proofs",
  "definitions": [],
  "claims":

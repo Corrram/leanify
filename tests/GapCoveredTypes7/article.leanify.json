@@ -29,7 +29,7 @@
    "claims": [0]}],
  "notDefined": [],
  "namespace": "GapCoveredTypes7",
- "leanify": "0.15.2",
+ "leanify": "0.15.3",
  "justifications": "GapCoveredTypes7.Proofs",
  "definitions": [],
  "claims":

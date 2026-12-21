@@ -29,7 +29,7 @@
    "claims": [0]}],
  "notDefined": [],
  "namespace": "GapMappedAddGrpFunctorObjectValues",
- "leanify": "0.15.2",
+ "leanify": "0.15.3",
  "justifications": "GapMappedAddGrpFunctorObjectValues.Proofs",
  "definitions": [],
  "claims":

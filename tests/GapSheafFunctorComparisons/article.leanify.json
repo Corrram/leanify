@@ -55,7 +55,7 @@
    "claims": [1]}],
  "notDefined": [],
  "namespace": "GapSheafFunctorComparisons",
- "leanify": "0.15.2",
+ "leanify": "0.15.3",
  "justifications": "GapSheafFunctorComparisons.Proofs",
  "definitions": [],
  "claims":

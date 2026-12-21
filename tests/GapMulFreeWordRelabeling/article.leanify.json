@@ -81,7 +81,7 @@
    "claims": [2]}],
  "notDefined": [],
  "namespace": "GapMulFreeWordRelabeling",
- "leanify": "0.15.2",
+ "leanify": "0.15.3",
  "justifications": "GapMulFreeWordRelabeling.Proofs",
  "definitions": [],
  "claims":

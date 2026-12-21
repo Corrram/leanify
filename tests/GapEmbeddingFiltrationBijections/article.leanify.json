@@ -81,7 +81,7 @@
    "claims": [2]}],
  "notDefined": [],
  "namespace": "GapEmbeddingFiltrationBijections",
- "leanify": "0.15.2",
+ "leanify": "0.15.3",
  "justifications": "GapEmbeddingFiltrationBijections.Proofs",
  "definitions": [],
  "claims":

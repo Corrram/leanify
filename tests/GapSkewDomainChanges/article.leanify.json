@@ -120,7 +120,7 @@
    "claims": [2]}],
  "notDefined": [],
  "namespace": "GapSkewDomainChanges",
- "leanify": "0.15.2",
+ "leanify": "0.15.3",
  "justifications": "GapSkewDomainChanges.Proofs",
  "definitions": [],
  "claims":

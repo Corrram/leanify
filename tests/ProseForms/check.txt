@@ -14,7 +14,15 @@ tests/ProseForms/article.tex:37:1: info: claim 8 is meaningful if: \forall x\in 
 tests/ProseForms/article.tex:49:1: info: claim 9: \forall x\in \mathbb{Z}\text{ with }0<x,\ 0\le {x}^{2}
 tests/ProseForms/article.tex:54:1: info: claim 10: \forall x\in \mathbb{R},\ \forall y\in \mathbb{R}\text{ with }y=\lvert x\rvert,\ 3\le y\Rightarrow 0<y
 tests/ProseForms/article.tex:60:1: info: claim 11: \forall x\in \mathbb{R},\ \forall y\in \mathbb{R}\text{ with }y=\lvert x\rvert,\ 3\le y\Rightarrow 0<y
-tests/ProseForms/article.tex: 1 definitions, 12 claims
-  results: 23 compiled, 0 failed, 0 prose (of 23)
+tests/ProseForms/article.tex:64:27: info: claim 12: \forall x\in \mathbb{R},\ 0<{x}^{2}+1
+tests/ProseForms/article.tex:64:27: info: attribution for claim 12 (no premises): Smith
+tests/ProseForms/article.tex:69:1: info: claim 13: \forall x\in \mathbb{R}\to \mathbb{R}\text{ with }\operatorname{IsPoly}(x)\land (\operatorname{IsPoly}(x)\land \neg (\forall z\in \mathbb{R},\ x(z)=0))\land \frac{\deg(x)-1}{2}\in \mathbb{Z},\ \operatorname{IsPoly}(x)\land (\exists z\in \mathbb{R},\ x(z)=0)
+tests/ProseForms/article.tex:69:1: info: attribution for claim 13 (no premises): Algebra, Roots
+tests/ProseForms/article.tex:69:1: info: claim 13 is meaningful if: \forall x\in \mathbb{R}\to \mathbb{R}\text{ with }\operatorname{IsPoly}(x),\ \operatorname{IsPoly}(x)\land \neg (\forall y\in \mathbb{R},\ x(y)=0)\Rightarrow \neg (2=0)
+tests/ProseForms/article.tex:74:1: info: claim 14: \forall x\in \mathbb{R},\ 0<{x}^{2}+1
+tests/ProseForms/article.tex:75:1: info: claim 15: \forall x\in \mathbb{R},\ 0\le {x}^{2}
+tests/ProseForms/article.tex:75:1: info: attribution for claim 15 (no premises): Squares
+tests/ProseForms/article.tex: 1 definitions, 16 claims
+  results: 30 compiled, 0 failed, 0 prose (of 30)
   text: 2 compiled, 0 failed, 0 prose (of 2)
-  all: 25 compiled, 0 failed, 0 prose (of 25)
+  all: 32 compiled, 0 failed, 0 prose (of 32)

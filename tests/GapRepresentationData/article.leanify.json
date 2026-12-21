@@ -536,7 +536,7 @@
    "claims": [10]}],
  "notDefined": [],
  "namespace": "GapRepresentationData",
- "leanify": "0.15.2",
+ "leanify": "0.15.3",
  "justifications": "GapRepresentationData.Proofs",
  "definitions": [],
  "claims":

@@ -29,7 +29,7 @@
    "claims": [0]}],
  "notDefined": [],
  "namespace": "GapSheafPointCompositeMaps",
- "leanify": "0.15.2",
+ "leanify": "0.15.3",
  "justifications": "GapSheafPointCompositeMaps.Proofs",
  "definitions": [],
  "claims":

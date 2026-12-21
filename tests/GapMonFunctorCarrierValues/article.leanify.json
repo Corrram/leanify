@@ -29,7 +29,7 @@
    "claims": [0]}],
  "notDefined": [],
  "namespace": "GapMonFunctorCarrierValues",
- "leanify": "0.15.2",
+ "leanify": "0.15.3",
  "justifications": "GapMonFunctorCarrierValues.Proofs",
  "definitions": [],
  "claims":

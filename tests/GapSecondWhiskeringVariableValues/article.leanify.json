@@ -29,7 +29,7 @@
    "claims": [0]}],
  "notDefined": [],
  "namespace": "GapSecondWhiskeringVariableValues",
- "leanify": "0.15.2",
+ "leanify": "0.15.3",
  "justifications": "GapSecondWhiskeringVariableValues.Proofs",
  "definitions": [],
  "claims":

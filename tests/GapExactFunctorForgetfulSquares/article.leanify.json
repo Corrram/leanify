@@ -81,7 +81,7 @@
    "claims": [1]}],
  "notDefined": [],
  "namespace": "GapExactFunctorForgetfulSquares",
- "leanify": "0.15.2",
+ "leanify": "0.15.3",
  "justifications": "GapExactFunctorForgetfulSquares.Proofs",
  "definitions": [],
  "claims":

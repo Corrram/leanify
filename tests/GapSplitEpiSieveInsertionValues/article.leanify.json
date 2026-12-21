@@ -29,7 +29,7 @@
    "claims": [0]}],
  "notDefined": [],
  "namespace": "GapSplitEpiSieveInsertionValues",
- "leanify": "0.15.2",
+ "leanify": "0.15.3",
  "justifications": "GapSplitEpiSieveInsertionValues.Proofs",
  "definitions": [],
  "claims":

@@ -263,7 +263,7 @@
    "claims": [5]}],
  "notDefined": [],
  "namespace": "GapRackLieProjections",
- "leanify": "0.15.2",
+ "leanify": "0.15.3",
  "justifications": "GapRackLieProjections.Proofs",
  "definitions": [],
  "claims":

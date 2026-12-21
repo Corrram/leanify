@@ -510,7 +510,7 @@
    "claims": [12]}],
  "notDefined": [],
  "namespace": "GapAlgebraActionsOrder",
- "leanify": "0.15.2",
+ "leanify": "0.15.3",
  "justifications": "GapAlgebraActionsOrder.Proofs",
  "definitions": [],
  "claims":

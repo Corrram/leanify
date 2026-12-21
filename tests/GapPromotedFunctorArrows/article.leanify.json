@@ -29,7 +29,7 @@
    "claims": [0]}],
  "notDefined": [],
  "namespace": "GapPromotedFunctorArrows",
- "leanify": "0.15.2",
+ "leanify": "0.15.3",
  "justifications": "GapPromotedFunctorArrows.Proofs",
  "definitions": [],
  "claims":

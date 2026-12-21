@@ -29,7 +29,7 @@
    "claims": [0]}],
  "notDefined": [],
  "namespace": "GapDomainActionTransport",
- "leanify": "0.15.2",
+ "leanify": "0.15.3",
  "justifications": "GapDomainActionTransport.Proofs",
  "definitions": [],
  "claims":

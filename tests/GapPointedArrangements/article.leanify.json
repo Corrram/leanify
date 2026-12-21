@@ -81,7 +81,7 @@
    "claims": [2]}],
  "notDefined": [],
  "namespace": "GapPointedArrangements",
- "leanify": "0.15.2",
+ "leanify": "0.15.3",
  "justifications": "GapPointedArrangements.Proofs",
  "definitions": [],
  "claims":

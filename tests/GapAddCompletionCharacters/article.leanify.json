@@ -94,7 +94,7 @@
    "claims": [1]}],
  "notDefined": [],
  "namespace": "GapAddCompletionCharacters",
- "leanify": "0.15.2",
+ "leanify": "0.15.3",
  "justifications": "GapAddCompletionCharacters.Proofs",
  "definitions": [],
  "claims":

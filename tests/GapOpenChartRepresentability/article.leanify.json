@@ -55,7 +55,7 @@
    "claims": [1]}],
  "notDefined": [],
  "namespace": "GapOpenChartRepresentability",
- "leanify": "0.15.2",
+ "leanify": "0.15.3",
  "justifications": "GapOpenChartRepresentability.Proofs",
  "definitions": [],
  "claims":

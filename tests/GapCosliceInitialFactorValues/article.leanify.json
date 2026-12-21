@@ -29,7 +29,7 @@
    "claims": [0]}],
  "notDefined": [],
  "namespace": "GapCosliceInitialFactorValues",
- "leanify": "0.15.2",
+ "leanify": "0.15.3",
  "justifications": "GapCosliceInitialFactorValues.Proofs",
  "definitions": [],
  "claims":

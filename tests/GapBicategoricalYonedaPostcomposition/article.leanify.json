@@ -29,7 +29,7 @@
    "claims": [0]}],
  "notDefined": [],
  "namespace": "GapBicategoricalYonedaPostcomposition",
- "leanify": "0.15.2",
+ "leanify": "0.15.3",
  "justifications": "GapBicategoricalYonedaPostcomposition.Proofs",
  "definitions": [],
  "claims":

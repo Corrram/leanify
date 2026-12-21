@@ -38,6 +38,8 @@ structure Doc where
   translator (`Leanify.Translate`), and `denote` has no meaning for them. -/
   typedDefs : List Bool := []
   typedClaims : List Bool := []
+  /-- Bibliography keys by sentence, independent of proof premises and quoted headings. -/
+  attributions : List (Nat × List Codes) := []
   deriving DecidableEq, Repr, Lean.ToExpr, Inhabited
 
 /-! ## Notation templates
@@ -16482,7 +16484,8 @@ def finish (ss : List Sentence) (c : CState) : Doc :=
     -- gcd of $A$`, has its claims stated by the translator too: `readable` has no constants of
     -- the vocabulary's types)
     if st.tyVars.isEmpty && !typedAny then [] else Tm.defTyped st.values,
-    if st.tyVars.isEmpty && !typedAny then [] else claims.map (·.body.typedVia (Tm.defTyped st.values))⟩
+    if st.tyVars.isEmpty && !typedAny then [] else claims.map (·.body.typedVia (Tm.defTyped st.values)),
+    ss.zipIdx.filterMap fun (s, i) => (Grammar.attribution s).map fun a => (i, a.2)⟩
 
 /-- Compile the sentences of an article into its document. -/
 def assemble (V : Vocab) (ss : List Sentence) : Doc :=

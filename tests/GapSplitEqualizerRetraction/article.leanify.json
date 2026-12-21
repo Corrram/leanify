@@ -29,7 +29,7 @@
    "claims": [0]}],
  "notDefined": [],
  "namespace": "GapSplitEqualizerRetraction",
- "leanify": "0.15.2",
+ "leanify": "0.15.3",
  "justifications": "GapSplitEqualizerRetraction.Proofs",
  "definitions": [],
  "claims":

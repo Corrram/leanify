@@ -29,7 +29,7 @@
    "claims": [0]}],
  "notDefined": [],
  "namespace": "GapHorizontalSquareExactnessCancellation",
- "leanify": "0.15.2",
+ "leanify": "0.15.3",
  "justifications": "GapHorizontalSquareExactnessCancellation.Proofs",
  "definitions": [],
  "claims":

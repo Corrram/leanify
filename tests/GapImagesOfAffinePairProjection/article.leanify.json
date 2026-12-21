@@ -81,7 +81,7 @@
    "claims": [2]}],
  "notDefined": [],
  "namespace": "GapImagesOfAffinePairProjection",
- "leanify": "0.15.2",
+ "leanify": "0.15.3",
  "justifications": "GapImagesOfAffinePairProjection.Proofs",
  "definitions": [],
  "claims":

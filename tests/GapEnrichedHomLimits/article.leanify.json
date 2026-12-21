@@ -107,7 +107,7 @@
    "claims": [3]}],
  "notDefined": [],
  "namespace": "GapEnrichedHomLimits",
- "leanify": "0.15.2",
+ "leanify": "0.15.3",
  "justifications": "GapEnrichedHomLimits.Proofs",
  "definitions": [],
  "claims":

@@ -42,7 +42,7 @@
    "claims": [0]}],
  "notDefined": [],
  "namespace": "GapExtensionDegreeComparisons",
- "leanify": "0.15.2",
+ "leanify": "0.15.3",
  "justifications": "GapExtensionDegreeComparisons.Proofs",
  "definitions": [],
  "claims":

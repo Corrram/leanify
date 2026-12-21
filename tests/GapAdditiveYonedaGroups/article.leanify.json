@@ -81,7 +81,7 @@
    "claims": [2]}],
  "notDefined": [],
  "namespace": "GapAdditiveYonedaGroups",
- "leanify": "0.15.2",
+ "leanify": "0.15.3",
  "justifications": "GapAdditiveYonedaGroups.Proofs",
  "definitions": [],
  "claims":

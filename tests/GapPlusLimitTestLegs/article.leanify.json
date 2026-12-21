@@ -55,7 +55,7 @@
    "claims": [1]}],
  "notDefined": [],
  "namespace": "GapPlusLimitTestLegs",
- "leanify": "0.15.2",
+ "leanify": "0.15.3",
  "justifications": "GapPlusLimitTestLegs.Proofs",
  "definitions": [],
  "claims":

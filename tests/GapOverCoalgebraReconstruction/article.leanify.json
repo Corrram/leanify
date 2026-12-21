@@ -29,7 +29,7 @@
    "claims": [0]}],
  "notDefined": [],
  "namespace": "GapOverCoalgebraReconstruction",
- "leanify": "0.15.2",
+ "leanify": "0.15.3",
  "justifications": "GapOverCoalgebraReconstruction.Proofs",
  "definitions": [],
  "claims":

@@ -81,7 +81,7 @@
    "claims": [1]}],
  "notDefined": [],
  "namespace": "GapSplicedComplexes",
- "leanify": "0.15.2",
+ "leanify": "0.15.3",
  "justifications": "GapSplicedComplexes.Proofs",
  "definitions": [],
  "claims":

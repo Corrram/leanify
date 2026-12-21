@@ -107,7 +107,7 @@
    "claims": [3]}],
  "notDefined": [],
  "namespace": "GapIndexedRecords",
- "leanify": "0.15.2",
+ "leanify": "0.15.3",
  "justifications": "GapIndexedRecords.Proofs",
  "definitions": [],
  "claims":

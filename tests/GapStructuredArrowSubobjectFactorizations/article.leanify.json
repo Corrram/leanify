@@ -29,7 +29,7 @@
    "claims": [0]}],
  "notDefined": [],
  "namespace": "GapStructuredArrowSubobjectFactorizations",
- "leanify": "0.15.2",
+ "leanify": "0.15.3",
  "justifications": "GapStructuredArrowSubobjectFactorizations.Proofs",
  "definitions": [],
  "claims":

@@ -29,7 +29,7 @@
    "claims": [0]}],
  "notDefined": [],
  "namespace": "GapLocallyDiscreteRetracts",
- "leanify": "0.15.2",
+ "leanify": "0.15.3",
  "justifications": "GapLocallyDiscreteRetracts.Proofs",
  "definitions": [],
  "claims":

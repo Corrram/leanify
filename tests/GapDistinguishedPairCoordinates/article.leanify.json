@@ -29,7 +29,7 @@
    "claims": [0]}],
  "notDefined": [],
  "namespace": "GapDistinguishedPairCoordinates",
- "leanify": "0.15.2",
+ "leanify": "0.15.3",
  "justifications": "GapDistinguishedPairCoordinates.Proofs",
  "definitions": [],
  "claims":

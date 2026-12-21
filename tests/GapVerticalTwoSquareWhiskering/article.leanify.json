@@ -29,7 +29,7 @@
    "claims": [0]}],
  "notDefined": [],
  "namespace": "GapVerticalTwoSquareWhiskering",
- "leanify": "0.15.2",
+ "leanify": "0.15.3",
  "justifications": "GapVerticalTwoSquareWhiskering.Proofs",
  "definitions": [],
  "claims":

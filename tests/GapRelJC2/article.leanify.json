@@ -159,7 +159,7 @@
    "claims": [4]}],
  "notDefined": [],
  "namespace": "GapRelJC2",
- "leanify": "0.15.2",
+ "leanify": "0.15.3",
  "justifications": "GapRelJC2.Proofs",
  "definitions": [],
  "claims":

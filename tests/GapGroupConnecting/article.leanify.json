@@ -107,7 +107,7 @@
    "claims": [3]}],
  "notDefined": [],
  "namespace": "GapGroupConnecting",
- "leanify": "0.15.2",
+ "leanify": "0.15.3",
  "justifications": "GapGroupConnecting.Proofs",
  "definitions": [],
  "claims":

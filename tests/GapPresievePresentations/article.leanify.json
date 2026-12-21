@@ -120,7 +120,7 @@
    "claims": [3]}],
  "notDefined": [],
  "namespace": "GapPresievePresentations",
- "leanify": "0.15.2",
+ "leanify": "0.15.3",
  "justifications": "GapPresievePresentations.Proofs",
  "definitions": [],
  "claims":

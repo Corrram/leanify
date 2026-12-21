@@ -263,7 +263,7 @@
    "claims": [3]}],
  "notDefined": [],
  "namespace": "GapStabilizerActions",
- "leanify": "0.15.2",
+ "leanify": "0.15.3",
  "justifications": "GapStabilizerActions.Proofs",
  "definitions": [],
  "claims":

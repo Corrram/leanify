@@ -159,7 +159,7 @@
    "claims": [3]}],
  "notDefined": [],
  "namespace": "GapBooleanConversions",
- "leanify": "0.15.2",
+ "leanify": "0.15.3",
  "justifications": "GapBooleanConversions.Proofs",
  "definitions": [],
  "claims":

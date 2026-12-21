@@ -29,7 +29,7 @@
    "claims": [0]}],
  "notDefined": [],
  "namespace": "GapPrelaxCompositeCells",
- "leanify": "0.15.2",
+ "leanify": "0.15.3",
  "justifications": "GapPrelaxCompositeCells.Proofs",
  "definitions": [],
  "claims":

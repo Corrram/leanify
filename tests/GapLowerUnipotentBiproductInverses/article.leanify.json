@@ -29,7 +29,7 @@
    "claims": [0]}],
  "notDefined": [],
  "namespace": "GapLowerUnipotentBiproductInverses",
- "leanify": "0.15.2",
+ "leanify": "0.15.3",
  "justifications": "GapLowerUnipotentBiproductInverses.Proofs",
  "definitions": [],
  "claims":

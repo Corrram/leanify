@@ -211,7 +211,7 @@
    "claims": [3]}],
  "notDefined": [],
  "namespace": "GapAlgebraicClosureLifts",
- "leanify": "0.15.2",
+ "leanify": "0.15.3",
  "justifications": "GapAlgebraicClosureLifts.Proofs",
  "definitions": [],
  "claims":

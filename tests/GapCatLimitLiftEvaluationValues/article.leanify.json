@@ -29,7 +29,7 @@
    "claims": [0]}],
  "notDefined": [],
  "namespace": "GapCatLimitLiftEvaluationValues",
- "leanify": "0.15.2",
+ "leanify": "0.15.3",
  "justifications": "GapCatLimitLiftEvaluationValues.Proofs",
  "definitions": [],
  "claims":

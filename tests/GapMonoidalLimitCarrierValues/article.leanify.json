@@ -29,7 +29,7 @@
    "claims": [0]}],
  "notDefined": [],
  "namespace": "GapMonoidalLimitCarrierValues",
- "leanify": "0.15.2",
+ "leanify": "0.15.3",
  "justifications": "GapMonoidalLimitCarrierValues.Proofs",
  "definitions": [],
  "claims":

@@ -4,6 +4,11 @@
 
 ## The reports
 
+An inline bibliography citation at the end of a result credits a source.
+The claim still needs a proof. The optional JSON field `attribution`
+lists the bibliography keys separately from `cites` and `premises`.
+A citation in a result heading follows the [rule for quoted results](writing.md).
+
 `#leanify_certify` writes three files next to the article.
 
 `article.leanify.md` is the report to read: how many claims the article makes and how they
@@ -186,7 +191,7 @@ python .lake/packages/leanify/scripts/leanify_status.py ARTICLE.tex [--all] [--l
 Where the article stands, in the words of its author, not of Lean:
 
 ```
-article.tex: read by Leanify 0.15.2
+article.tex: read by Leanify 0.15.3
 
 What Leanify reads
   50 sentences: 10 read as mathematics, 0 with a finding, 40 running text

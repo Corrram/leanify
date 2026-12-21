@@ -302,7 +302,7 @@
    "claims": [5]}],
  "notDefined": [],
  "namespace": "GapModuleSystems",
- "leanify": "0.15.2",
+ "leanify": "0.15.3",
  "justifications": "GapModuleSystems.Proofs",
  "definitions": [],
  "claims":

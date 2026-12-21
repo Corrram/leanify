@@ -302,7 +302,7 @@
    "claims": [10]}],
  "notDefined": [],
  "namespace": "GapCyclicChoices",
- "leanify": "0.15.2",
+ "leanify": "0.15.3",
  "justifications": "GapCyclicChoices.Proofs",
  "definitions": [],
  "claims":

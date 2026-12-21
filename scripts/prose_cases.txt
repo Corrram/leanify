@@ -100,3 +100,5 @@ Let $a,b>0$. Define $m:=\frac{a+b}{2}$. Then $m>0$.
 Let $a$ and $b$ be positive real numbers. Then the number $m\coloneqq\frac{a+b}{2}$ is positive.
 Let $x$ be a real number with $x>1$. Then the number $\ell\coloneqq\log x$ is positive.
 Let $x$ be a real number. Then the number $y\coloneqq x^2+1$ is positive.
+Let $x$ be real. Then $x^2\ge0$, see \citep{Squares}.
+Let $a$ and $b$ be positive real numbers. Then $a+b>0$ (see \cite{Order, Addition}).

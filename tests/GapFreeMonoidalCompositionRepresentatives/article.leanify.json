@@ -29,7 +29,7 @@
    "claims": [0]}],
  "notDefined": [],
  "namespace": "GapFreeMonoidalCompositionRepresentatives",
- "leanify": "0.15.2",
+ "leanify": "0.15.3",
  "justifications": "GapFreeMonoidalCompositionRepresentatives.Proofs",
  "definitions": [],
  "claims":

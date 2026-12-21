@@ -68,7 +68,7 @@
    "claims": [1]}],
  "notDefined": [],
  "namespace": "GapShiftData",
- "leanify": "0.15.2",
+ "leanify": "0.15.3",
  "justifications": "GapShiftData.Proofs",
  "definitions": [],
  "claims":

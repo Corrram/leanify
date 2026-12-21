@@ -29,7 +29,7 @@
    "claims": [0]}],
  "notDefined": [],
  "namespace": "GapYonedaExtensionLegs",
- "leanify": "0.15.2",
+ "leanify": "0.15.3",
  "justifications": "GapYonedaExtensionLegs.Proofs",
  "definitions": [],
  "claims":

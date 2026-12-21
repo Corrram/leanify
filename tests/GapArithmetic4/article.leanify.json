@@ -328,7 +328,7 @@
    "claims": [13]}],
  "notDefined": [],
  "namespace": "GapArithmetic4",
- "leanify": "0.15.2",
+ "leanify": "0.15.3",
  "justifications": "GapArithmetic4.Proofs",
  "definitions": [],
  "claims":

@@ -29,7 +29,7 @@
    "claims": [0]}],
  "notDefined": [],
  "namespace": "GapNestedExtendedTruncations",
- "leanify": "0.15.2",
+ "leanify": "0.15.3",
  "justifications": "GapNestedExtendedTruncations.Proofs",
  "definitions": [],
  "claims":

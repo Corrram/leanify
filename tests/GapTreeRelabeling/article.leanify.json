@@ -29,7 +29,7 @@
    "claims": [0]}],
  "notDefined": [],
  "namespace": "GapTreeRelabeling",
- "leanify": "0.15.2",
+ "leanify": "0.15.3",
  "justifications": "GapTreeRelabeling.Proofs",
  "definitions": [],
  "claims":

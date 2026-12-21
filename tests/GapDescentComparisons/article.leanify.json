@@ -107,7 +107,7 @@
    "claims": [2]}],
  "notDefined": [],
  "namespace": "GapDescentComparisons",
- "leanify": "0.15.2",
+ "leanify": "0.15.3",
  "justifications": "GapDescentComparisons.Proofs",
  "definitions": [],
  "claims":

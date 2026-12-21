@@ -29,7 +29,7 @@
    "claims": [0]}],
  "notDefined": [],
  "namespace": "GapContravariantCoyonedaColimits",
- "leanify": "0.15.2",
+ "leanify": "0.15.3",
  "justifications": "GapContravariantCoyonedaColimits.Proofs",
  "definitions": [],
  "claims":

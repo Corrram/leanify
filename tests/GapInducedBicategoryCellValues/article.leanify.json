@@ -29,7 +29,7 @@
    "claims": [0]}],
  "notDefined": [],
  "namespace": "GapInducedBicategoryCellValues",
- "leanify": "0.15.2",
+ "leanify": "0.15.3",
  "justifications": "GapInducedBicategoryCellValues.Proofs",
  "definitions": [],
  "claims":

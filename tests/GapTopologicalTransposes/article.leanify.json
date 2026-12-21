@@ -107,7 +107,7 @@
    "claims": [3]}],
  "notDefined": [],
  "namespace": "GapTopologicalTransposes",
- "leanify": "0.15.2",
+ "leanify": "0.15.3",
  "justifications": "GapTopologicalTransposes.Proofs",
  "definitions": [],
  "claims":

@@ -29,7 +29,7 @@
    "claims": [0]}],
  "notDefined": [],
  "namespace": "GapLeftKanLegs",
- "leanify": "0.15.2",
+ "leanify": "0.15.3",
  "justifications": "GapLeftKanLegs.Proofs",
  "definitions": [],
  "claims":

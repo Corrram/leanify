@@ -29,7 +29,7 @@
    "claims": [0]}],
  "notDefined": [],
  "namespace": "GapLinearYonedaComposition",
- "leanify": "0.15.2",
+ "leanify": "0.15.3",
  "justifications": "GapLinearYonedaComposition.Proofs",
  "definitions": [],
  "claims":

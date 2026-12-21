@@ -29,7 +29,7 @@
    "claims": [0]}],
  "notDefined": [],
  "namespace": "GapKaroubiComplementRecoveryValues",
- "leanify": "0.15.2",
+ "leanify": "0.15.3",
  "justifications": "GapKaroubiComplementRecoveryValues.Proofs",
  "definitions": [],
  "claims":

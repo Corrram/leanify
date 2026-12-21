@@ -7,4 +7,4 @@ set_option maxHeartbeats 0
 def ProseForms.vocabulary : Leanify.Vocab :=
   Leanify.Fields.select ["polynomials", "series"]
 
-#leanify_article ProseForms "article.tex" "fnv1a64:3998761375bc5bff" with ProseForms.vocabulary
+#leanify_article ProseForms "article.tex" "fnv1a64:0d0ae7d30d66d28a" with ProseForms.vocabulary

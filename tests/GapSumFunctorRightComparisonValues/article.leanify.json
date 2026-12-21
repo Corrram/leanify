@@ -29,7 +29,7 @@
    "claims": [0]}],
  "notDefined": [],
  "namespace": "GapSumFunctorRightComparisonValues",
- "leanify": "0.15.2",
+ "leanify": "0.15.3",
  "justifications": "GapSumFunctorRightComparisonValues.Proofs",
  "definitions": [],
  "claims":

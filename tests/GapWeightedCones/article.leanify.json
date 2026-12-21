@@ -94,7 +94,7 @@
    "claims": [2]}],
  "notDefined": [],
  "namespace": "GapWeightedCones",
- "leanify": "0.15.2",
+ "leanify": "0.15.3",
  "justifications": "GapWeightedCones.Proofs",
  "definitions": [],
  "claims":

@@ -81,7 +81,7 @@
    "claims": [2]}],
  "notDefined": [],
  "namespace": "GapMellinPairCorrections",
- "leanify": "0.15.2",
+ "leanify": "0.15.3",
  "justifications": "GapMellinPairCorrections.Proofs",
  "definitions": [],
  "claims":

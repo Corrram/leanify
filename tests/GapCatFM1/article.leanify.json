@@ -887,7 +887,7 @@
    "claims": [19]}],
  "notDefined": [],
  "namespace": "GapCatFM1",
- "leanify": "0.15.2",
+ "leanify": "0.15.3",
  "justifications": "GapCatFM1.Proofs",
  "definitions": [],
  "claims":

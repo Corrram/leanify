@@ -237,7 +237,7 @@
    "claims": [5]}],
  "notDefined": [],
  "namespace": "GapScalarRingMaps",
- "leanify": "0.15.2",
+ "leanify": "0.15.3",
  "justifications": "GapScalarRingMaps.Proofs",
  "definitions": [],
  "claims":

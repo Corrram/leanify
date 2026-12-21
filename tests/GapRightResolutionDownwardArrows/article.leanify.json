@@ -29,7 +29,7 @@
    "claims": [0]}],
  "notDefined": [],
  "namespace": "GapRightResolutionDownwardArrows",
- "leanify": "0.15.2",
+ "leanify": "0.15.3",
  "justifications": "GapRightResolutionDownwardArrows.Proofs",
  "definitions": [],
  "claims":

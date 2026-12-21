@@ -29,7 +29,7 @@
    "claims": [0]}],
  "notDefined": [],
  "namespace": "GapFullAdjunctionCorrespondenceRecovery",
- "leanify": "0.15.2",
+ "leanify": "0.15.3",
  "justifications": "GapFullAdjunctionCorrespondenceRecovery.Proofs",
  "definitions": [],
  "claims":

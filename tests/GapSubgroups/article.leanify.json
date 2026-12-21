@@ -575,7 +575,7 @@
    "claims": [21]}],
  "notDefined": [],
  "namespace": "GapSubgroups",
- "leanify": "0.15.2",
+ "leanify": "0.15.3",
  "justifications": "GapSubgroups.Proofs",
  "definitions": [],
  "claims":

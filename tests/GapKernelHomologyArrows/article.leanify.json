@@ -81,7 +81,7 @@
    "claims": [1]}],
  "notDefined": [],
  "namespace": "GapKernelHomologyArrows",
- "leanify": "0.15.2",
+ "leanify": "0.15.3",
  "justifications": "GapKernelHomologyArrows.Proofs",
  "definitions": [],
  "claims":

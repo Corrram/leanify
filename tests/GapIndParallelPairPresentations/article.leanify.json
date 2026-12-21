@@ -55,7 +55,7 @@
    "claims": [1]}],
  "notDefined": [],
  "namespace": "GapIndParallelPairPresentations",
- "leanify": "0.15.2",
+ "leanify": "0.15.3",
  "justifications": "GapIndParallelPairPresentations.Proofs",
  "definitions": [],
  "claims":
