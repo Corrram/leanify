@@ -215,6 +215,13 @@ theorem filterPieces {α : Type} (p : α → Bool) (a b : List α) : (a ++ b).fi
 theorem zipPieces {α β : Type} {a a' : List α} {b b' : List β} {k : Nat} (h : a.length = k) (h' : b.length = k) :
     (a ++ a').zip (b ++ b') = a.zip b ++ a'.zip b' := List.zip_append (h.trans h'.symm)
 
+theorem lengthPieces {α : Type} {a b : List α} {m n : Nat}
+    (ha : a.length = m) (hb : b.length = n) : (a ++ b).length = m + n := by
+  rw [List.length_append, ha, hb]
+
+theorem rangeLiteral {n k : Nat} (h : n = k) : List.range n = List.range' 0 k ++ [] := by
+  rw [h, List.range_eq_range', List.append_nil]
+
 theorem rangePieces (s m n : Nat) : List.range' s (m + n) = List.range' s m ++ List.range' (s + m) n := by
   simp
 
@@ -297,6 +304,31 @@ def listValue (α e : Expr) : MetaM (Array Expr) := do
   let some (_, xs) := v.listLit? | throwError "{α}: no list literal"
   pure xs.toArray
 
+/-- Prove the length of a concatenated table from the lengths of its literal
+blocks. Reducing the length of the entire append in a single reflexivity
+check keeps the intermediate lists in the kernel's reduction cache. -/
+partial def tableLength? (α e : Expr) : MetaM (Option (Nat × Expr)) := do
+  match e.getAppFnArgs with
+  | (``HAppend.hAppend, #[_, _, _, _, a, b]) | (``List.append, #[_, a, b]) =>
+    let some (m, ha) ← tableLength? α a | return none
+    let some (n, hb) ← tableLength? α b | return none
+    return some (m + n, mkAppN (Lean.mkConst ``lengthPieces) #[α, a, b, mkRawNatLit m, mkRawNatLit n, ha, hb])
+  | (``List.cons, _) | (``List.nil, _) =>
+    -- Lean inserts let bindings in long literals. Expose one cell at a time.
+    let mut tail := e
+    let mut k := 0
+    while !tail.isAppOf ``List.nil do
+      if tail.isAppOf ``List.cons then
+        k := k + 1
+        tail := tail.appArg!
+      else
+        let some t ← stepList? tail | return none
+        tail := t
+    return some (k, mkApp2 (Lean.mkConst ``Eq.refl [Level.one]) (Lean.mkConst ``Nat) (mkRawNatLit k))
+  | _ =>
+    let some e' ← stepList? e | return none
+    tableLength? α e'
+
 /-- The pieces of the list `applyMaps ms e`, where a piece has at most `size` values of `e`.
 `literal l` gives, for a list `l : List α`, the constant of its literal and the equation. -/
 partial def piecesOf (l₀ : Literals) (literal : Expr → Expr → CommandElabM (Option (Expr × Expr))) (size : Nat)
@@ -318,7 +350,15 @@ partial def piecesOf (l₀ : Literals) (literal : Expr → Expr → CommandElabM
   | (``List.range, #[n]) =>
     let k ← liftTermElabM <| unsafe Meta.evalExpr Nat (Lean.mkConst ``Nat) (l₀.runnable n)
     let r := mkApp3 (Lean.mkConst ``List.range') (mkRawNatLit 0) (mkRawNatLit k) (mkRawNatLit 1)
-    return .app ms α e r nil none (← pieces ms α root r) (piece nil (some 0))
+    let mut h := mkApp2 (Lean.mkConst ``Eq.refl [Level.one]) (Lean.mkConst ``Nat) (mkRawNatLit k)
+    if n.isAppOfArity ``List.length 2 then
+      if let some (_, pf) ← liftTermElabM <| tableLength? n.appFn!.appArg! n.appArg! then
+        h := pf
+    let pf := mkApp3 (Lean.mkConst ``rangeLiteral) n (mkRawNatLit k) h
+    -- Each range block rebuilds the same lookup tree in the kernel. A
+    -- block of indices is much cheaper than the same number of entries.
+    let block := max size 4000
+    return .app ms α e r nil (some pf) (← piecesOf l₀ literal block ms α root r) (piece nil (some 0))
   | (``List.range', #[.lit (.natVal s), .lit (.natVal k), o]) =>
     if k ≤ size then return piece e (some k)
     let r (s k : Nat) : Expr := mkApp3 (Lean.mkConst ``List.range') (mkRawNatLit s) (mkRawNatLit k) o
@@ -492,14 +532,15 @@ partial def kernelFields (L : IO.Ref Literals) (n : Name) (lhs val : Expr)
   -- (a literal that a step before has checked: the constant of that step)
   if ty.isAppOfArity ``List 1 && !(← L.get).names.contains ⟨val⟩ then
     if let some (α, xs) := val.listLit? then
-      -- (the parts of the type constructors, `GenericParts.pairs`, one by one: each is a search
-      -- through all entries)
-      let large := α.isAppOf ``Prod && α.appArg!.isConstOf ``GenericPart
-      if (← L.get).pieces && (xs.length > 100 || large) then
-        if ← kernelPieces L (if large then 1 else 500) n lhs α xs.toArray step then
+      -- The constructor groups share the filters in Generic.partsOf.
+      -- Keep the whole index in one kernel check so the shared searches
+      -- are reduced once. Splitting it repeats them for every group.
+      let pairs := α.isAppOf ``Prod && α.appArg!.isConstOf ``GenericPart
+      if !pairs && (← L.get).pieces && xs.length > 100 then
+        if ← kernelPieces L 500 n lhs α xs.toArray step then
           L.modify fun l => { l with names := l.names.insert ⟨val⟩ n }
           return
-      if xs.length > 1000 then
+      if !pairs && xs.length > 1000 then
         L.modify fun l => { l with names := l.names.insert ⟨val⟩ n }
         kernelList 700 n lhs ty α xs step
         return

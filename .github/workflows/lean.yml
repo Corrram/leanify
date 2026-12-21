@@ -43,9 +43,11 @@ concurrency:
 # repository (the libraries of lakefile.toml, every check.txt, every compiled article).
 # A new test or a changed option needs no change of this file.
 jobs:
-  # Compile the large vocabulary once before starting the twelve consumers.
-  # Only project outputs are shared. Each job gets its own Mathlib client.
+  # Compile the large vocabulary once before starting the other jobs.
+  # Only the certificate jobs need Mathlib artifacts.
   checker:
+    outputs:
+      parts: ${{ steps.plan.outputs.parts }}
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7.0.1
@@ -68,25 +70,18 @@ jobs:
       - name: Build the vocabulary, then the native checker
         run: bash scripts/ci.sh prepare
 
-  # Pull requests include every directly edited ledger fixture in the build
-  # and audit samples, subject to the audit memory budget. When only ledger
-  # fixtures change, the jobs skip unrelated ledger fixtures.
-  # On main and on demand no pull request filter or sample is applied.
-  # The build of the certificates is kept between runs (`.lake/build`, the cache below): Lake
-  # rebuilds only what a change touches, so a change that leaves the compiler alone builds
-  # only its own articles again. A change of the compiler rebuilds every article. A pull
-  # request then builds a sample of the articles of the Mathlib ledger (`tests/Gap*`, every
-  # tenth, `BUILD_SAMPLE`) and every other article; `main` and a run on demand build them all.
-  # The articles are built in two parts side by side (`BUILD_SHARD`), each with its own cache.
-  build:
+      - name: Size the certificate jobs from the selected libraries
+        id: plan
+        env:
+          BUILD_SAMPLE: &build_sample ${{ github.event_name == 'pull_request' && '10' || '' }}
+        run: |
+          parts=$(bash scripts/ci.sh build-plan)
+          echo "parts=$parts" >> "$GITHUB_OUTPUT"
+
+  models:
     needs: checker
-    # (not at night: the nightly run is the audit of every article alone)
     if: github.event_name != 'schedule'
     runs-on: ubuntu-latest
-    strategy:
-      fail-fast: false
-      matrix:
-        part: [1, 2]
     steps:
       - uses: actions/checkout@v7.0.1
         with:
@@ -95,24 +90,13 @@ jobs:
       - &mathlib_cache
         name: Fetch Mathlib artifacts
         run: python3 scripts/mathlib_cache.py
-      - uses: actions/setup-python@v6
-        with:
-          python-version: "3.12"
-      - uses: actions/setup-node@v6
-        with:
-          node-version: "24"
-          cache: npm
-      - run: npm ci --ignore-scripts
-      - name: The build of the last run
-        uses: actions/cache/restore@v4
+      - name: Reuse the Mathlib meanings and share this revision
+        uses: actions/cache@v4
         with:
           path: .lake/build
-          key: leanify-build-${{ runner.os }}-${{ hashFiles('lean-toolchain', 'lake-manifest.json') }}-part${{ matrix.part }}-${{ github.sha }}
-          # (else the build of another part, or of the time before the parts: the checker at least)
+          key: &models_key leanify-models-v1-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('lean-toolchain', 'lake-manifest.json') }}-${{ github.sha }}
           restore-keys: |
-            leanify-build-${{ runner.os }}-${{ hashFiles('lean-toolchain', 'lake-manifest.json') }}-part${{ matrix.part }}-
-            leanify-build-${{ runner.os }}-${{ hashFiles('lean-toolchain', 'lake-manifest.json') }}-
-      # Overlay the current compiler after restoring the older certificates.
+            leanify-models-v1-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('lean-toolchain', 'lake-manifest.json') }}-
       - &restore_checker
         name: Restore shared checker
         id: checker_cache
@@ -124,17 +108,76 @@ jobs:
         name: Prepare locally if the shared cache is unavailable
         if: steps.checker_cache.outputs.cache-hit != 'true'
         run: bash scripts/ci.sh prepare
-      - name: Build the checker and certify the articles (part ${{ matrix.part }} of 2)
+      - name: Build the Mathlib meanings and tactics once
+        run: LEAN_NUM_THREADS=2 lake build Leanify
+
+  # Pull requests include every directly edited ledger fixture in the build
+  # and audit samples, subject to the audit memory budget. When only ledger
+  # fixtures change, the jobs skip unrelated ledger fixtures.
+  # On main and on demand no pull request filter or sample is applied.
+  # The build of the certificates is kept between runs (`.lake/build`, the cache below): Lake
+  # rebuilds only what a change touches, so a change that leaves the compiler alone builds
+  # only its own articles again. A change of the compiler rebuilds every article. A pull
+  # request then builds a sample of the articles of the Mathlib ledger (`tests/Gap*`, every
+  # tenth, `BUILD_SAMPLE`) and every other article; `main` and a run on demand build them all.
+  # Each part has its own certificate cache. Limit simultaneous Mathlib downloads.
+  build:
+    needs: [checker, models]
+    # (not at night: the nightly run is the audit of every article alone)
+    if: github.event_name != 'schedule'
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      max-parallel: 8
+      matrix:
+        part: ${{ fromJSON(needs.checker.outputs.parts) }}
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          fetch-depth: 2
+      - *lean_setup
+      - *mathlib_cache
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - uses: actions/setup-node@v6
+        with:
+          node-version: "24"
+          cache: npm
+      - run: npm ci --ignore-scripts
+      - name: The certificate build of the last run
+        uses: actions/cache/restore@v4
+        with:
+          path: &certificate_paths |
+            .lake/build/lib/lean
+            .lake/build/ir
+            !.lake/build/lib/lean/Leanify*
+            !.lake/build/lib/lean/Leanify*/**
+            !.lake/build/ir/Leanify*
+            !.lake/build/ir/Leanify*/**
+          key: &certificate_key leanify-cert-v1-${{ runner.os }}-${{ hashFiles('lean-toolchain', 'lake-manifest.json') }}-${{ matrix.part }}of${{ strategy.job-total }}-${{ github.sha }}
+          restore-keys: |
+            leanify-cert-v1-${{ runner.os }}-${{ hashFiles('lean-toolchain', 'lake-manifest.json') }}-${{ matrix.part }}of${{ strategy.job-total }}-
+      - name: Restore shared compiler and Mathlib meanings
+        uses: actions/cache/restore@v4
+        id: checker_cache
+        with:
+          path: .lake/build
+          key: *models_key
+      - *ensure_checker
+      - name: Build the checker and certify the articles (part ${{ matrix.part }} of ${{ strategy.job-total }})
         env:
-          BUILD_SAMPLE: ${{ github.event_name == 'pull_request' && '10' || '' }}
-          BUILD_SHARD: ${{ matrix.part }}/2
+          LEAN_NUM_THREADS: '2'
+          AUDIT_SEPARATE: '1'
+          BUILD_SAMPLE: *build_sample
+          BUILD_SHARD: ${{ matrix.part }}/${{ strategy.job-total }}
         run: bash scripts/ci.sh build
       - name: Keep the build
         if: ${{ !cancelled() }}
         uses: actions/cache/save@v4
         with:
-          path: .lake/build
-          key: leanify-build-${{ runner.os }}-${{ hashFiles('lean-toolchain', 'lake-manifest.json') }}-part${{ matrix.part }}-${{ github.sha }}
+          path: *certificate_paths
+          key: *certificate_key
       - name: The proofs are verified, standard, and not empty
         run: bash scripts/ci.sh proofs
       - name: Reports and dependency pins are up to date
@@ -151,7 +194,6 @@ jobs:
       - *lean_setup
       - *restore_checker
       - *ensure_checker
-      - *mathlib_cache
       - uses: actions/setup-python@v6
         with:
           python-version: "3.12"
@@ -167,10 +209,64 @@ jobs:
           python -B -m unittest discover -s tests -p test_check_readings.py
       - name: Build the checker and the glossary
         run: bash scripts/ci.sh checker
-      - name: The articles are read as their expected outputs say
-        run: bash scripts/ci.sh checks
+      - name: Check the glossary and author workflow
+        run: COMPARISONS_SEPARATE=1 bash scripts/ci.sh checks
       - name: Reader tests
         run: bash scripts/ci.sh reader
+  comparisons:
+    needs: checker
+    if: github.event_name != 'schedule'
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        part: [1, 2, 3, 4, 5, 6]
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          fetch-depth: 2
+      - *lean_setup
+      - *restore_checker
+      - *ensure_checker
+      - name: Compare saved readings and vocabulary bundles
+        run: READING_SHARD=${{ matrix.part }}/${{ strategy.job-total }} bash scripts/ci.sh comparisons
+
+  # Compiled articles import the native compiler and vocabulary. The
+  # certificate jobs alone build the Mathlib meanings of these fields.
+  vocabulary:
+    needs: checker
+    runs-on: ${{ vars.AUDIT_RUNNER || 'ubuntu-latest' }}
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          fetch-depth: 2
+      - *lean_setup
+      - *restore_checker
+      - *ensure_checker
+      - name: Share the kernel-checked vocabulary across audit shards
+        id: audited
+        uses: actions/cache@v4
+        with: &vocabulary_cache
+          path: |
+            .lake/build/lib/lean/LeanifyAudited
+            .lake/build/ir/LeanifyAudited
+          key: leanify-audited-v1-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('lean-toolchain', 'lake-manifest.json') }}-${{ hashFiles('lakefile.toml', 'Leanify/**/*.lean', 'LeanifyAudited/**/*.lean') }}
+          # Lake can reuse the previous result if only unrelated models
+          # or fixture declarations changed. It checks every restored build.
+          restore-keys: |
+            leanify-audited-v1-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('lean-toolchain', 'lake-manifest.json') }}-
+      # The constant index can briefly use almost all 15 GiB of a hosted
+      # runner. The VM and its private swap file go away together.
+      - &vocabulary_memory
+        name: Reserve swap for a cold kernel check
+        if: runner.environment == 'github-hosted' && runner.os == 'Linux' && steps.audited.outputs.cache-hit != 'true'
+        run: |
+          swap=$(mktemp "$RUNNER_TEMP/leanify-swap.XXXXXXXX")
+          fallocate -l 12G "$swap"
+          mkswap "$swap"
+          sudo swapon "$swap"
+      - run: bash scripts/ci.sh audit-prepare
+
   # The audit is the longest part (the kernel evaluates the compiler on every article, each
   # on its own), and it needs the compiler alone, not the certificates. It runs beside the
   # build, in parts: `SHARD=K/N` of scripts/ci.sh is every N-th article, from the longest to
@@ -193,7 +289,7 @@ jobs:
   # that the job keeps what passed; the next run audits the rest. The time and memory of every
   # audit are kept as the artifact `audit-costs-K`, for `tests/audit-costs.txt`.
   audit:
-    needs: checker
+    needs: vocabulary
     runs-on: ${{ vars.AUDIT_RUNNER || 'ubuntu-latest' }}
     timeout-minutes: 345
     strategy:
@@ -207,9 +303,11 @@ jobs:
       - *lean_setup
       - *restore_checker
       - *ensure_checker
-      - *mathlib_cache
-      - name: Build the library and checker
-        run: lake build Leanify leanify
+      - name: Reuse the vocabulary (Lake checks freshness before auditing)
+        id: audited
+        uses: actions/cache/restore@v4
+        with: *vocabulary_cache
+      - *vocabulary_memory
       - name: The audits that passed before
         uses: actions/cache/restore@v4
         with:
@@ -219,6 +317,9 @@ jobs:
       - name: The kernel evaluates the compiler on the articles (the audit, part ${{ matrix.part }} of 9)
         env:
           AUDIT_SAMPLE: ${{ github.event_name == 'pull_request' && '10' || '' }}
+          # Even small types articles now exceed 6 GiB. Keep two GiB
+          # free for the runner and let each shard use the rest.
+          AUDIT_JOBS: ${{ !vars.AUDIT_RUNNER && '1' || '' }}
           AUDIT_MINUTES: '240'
           AUDIT_COSTS: audit-costs.txt
           AUDIT_ALL: ${{ vars.AUDIT_RUNNER && '1' || '' }}

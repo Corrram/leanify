@@ -1,4 +1,5 @@
 """Regression tests for the development commands and pull request selection."""
+import json
 import os
 from pathlib import Path
 import subprocess
@@ -32,6 +33,44 @@ class PreparationTests(unittest.TestCase):
                 if not status:
                     expected.append("2 build LeanifyNative:shared leanify glossary")
                 self.assertEqual(calls.read_text().splitlines(), expected)
+
+    def test_certificate_plan_covers_the_selection_once(self):
+        def run(mode, shard=""):
+            env = dict(os.environ, LEANIFY_PR_BASE="", BUILD_SAMPLE="", BUILD_SHARD=shard)
+            return subprocess.check_output(["bash", "scripts/ci.sh", mode], env=env, text=True)
+        expected = run("build-list").splitlines()
+        parts = json.loads(run("build-plan"))
+        self.assertEqual(parts, list(range(1, len(parts) + 1)))
+        seen = []
+        for k in parts:
+            names = run("build-list", f"{k}/{len(parts)}").splitlines()
+            self.assertLessEqual(len(names), 256)
+            seen.extend(names)
+        self.assertCountEqual(seen, expected)
+
+    def test_audited_vocabulary_is_separate_and_failure_is_fatal(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            lake = Path(tmp, "lake")
+            calls = Path(tmp, "calls")
+            lake.write_text('#!/bin/sh\necho "$LEAN_NUM_THREADS $*" >> "$CALLS"\n'
+                            'if [ "$2" = LeanifyAudited ]; then exit 17; fi\n')
+            lake.chmod(0o755)
+            env = dict(os.environ, PATH=tmp + os.pathsep + os.environ["PATH"],
+                       RUNNER_TEMP=tmp, PYTHON=sys.executable, LEANIFY_PR_BASE="",
+                       LEAN_NUM_THREADS="2", CALLS=str(calls), BUILD_SAMPLE="1000",
+                       BUILD_SHARD="", AUDIT_SEPARATE="1")
+            cmd = ["bash", "scripts/ci.sh"]
+            subprocess.run([*cmd, "build"], env=env, check=True, capture_output=True)
+            targets = calls.read_text().split()
+            self.assertNotIn("LeanifyAudited", targets)
+            self.assertEqual(targets.count("Leanify"), 1)
+            self.assertIn("ModelsCheck", targets)
+            for args, separate in (("audit-prepare", "1"), ("build", "")):
+                calls.write_text("")
+                result = subprocess.run([*cmd, args], env=dict(env, AUDIT_SEPARATE=separate),
+                                        capture_output=True)
+                self.assertNotEqual(result.returncode, 0)
+                self.assertEqual(calls.read_text().splitlines(), ["1 build LeanifyAudited"])
 
 
 class SelectionTests(unittest.TestCase):

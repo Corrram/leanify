@@ -34,6 +34,16 @@ def cases(paths):
         yield path, tex.as_posix(), args
 
 
+def reading_shard(items, spec):
+    """Stripe an ordered set of comparisons before grouping by vocabulary."""
+    if not spec:
+        return items
+    part, total = map(int, spec.split("/"))
+    if not 1 <= part <= total:
+        raise ValueError(f"Expected READING_SHARD=K/N with 1 <= K <= N, got {spec}")
+    return items[part - 1::total]
+
+
 def batches(items, jobs):
     groups = defaultdict(list)
     for expected, tex, args in items:
@@ -97,6 +107,8 @@ def main():
     items = list(cases(args.paths))
     if not items:
         parser.error("No saved readings found")
+    if not args.paths and not args.update:
+        items = reading_shard(items, os.environ.get("READING_SHARD"))
     results = read_all([checker], items, args.jobs)
     failures = 0
     for path, output in sorted(results):

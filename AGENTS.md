@@ -245,14 +245,22 @@ rather than the author unlearn:
 | `tests/`, `examples/` | test articles, each compiled and audited by the kernel in CI |
 
 A change is finished when `bash scripts/ci.sh` passes. It is what CI runs
-(`.github/workflows/lean.yml` only calls it: the build of the certificates in two jobs,
-each a part of the articles (`BUILD_SHARD=K/2`, each with its own cache), the readings
-(`checks`, which need the checker alone) in another beside them, and the audit in nine
-jobs, each a part of the articles, `SHARD=K/9 bash scripts/ci.sh audit`; a pull request audits a sample, `AUDIT_SAMPLE=10`, and `main`, every
-night and a run on demand audit every article. The build is kept between runs, so Lake
-rebuilds only what a change touches; a pull request builds every tenth article of the
-ledger, `tests/Gap*` (`BUILD_SAMPLE=10`), and every other article, and `main` builds them
-all), and it reads what to check from the repository:
+(`.github/workflows/lean.yml`). The checker builds once. The certificate jobs share the
+Mathlib build. `bash scripts/ci.sh build-plan` chooses the number of jobs from the selected
+libraries, aiming for at most 256 per job (`BUILD_SHARD=K/N`, up to eight jobs at once).
+Six jobs compare the saved readings and bundles (`READING_SHARD=K/6`),
+and one checks the glossary and author workflow. The kernel checks the shared vocabulary
+in a separate job (`bash scripts/ci.sh audit-prepare`). Nine audit jobs reuse it after
+Lake checks its dependencies (`SHARD=K/9 bash scripts/ci.sh audit`). They need only
+the native compiler and the compiled articles. Pull requests sample the ledger
+(`BUILD_SAMPLE=10`, `AUDIT_SAMPLE=10`) and include directly edited articles, subject
+to the audit memory budget. A change confined to ledger fixtures skips unrelated
+ledger fixtures. Main and on-demand runs use the full lists, and the nightly run
+covers the audit. CI keeps build outputs and successful audit keys across runs.
+On a standard hosted runner each shard audits one article at a time. A larger
+`AUDIT_RUNNER` uses the memory-based concurrency in `scripts/ci.sh`.
+
+The script reads what to check from the repository:
 
 * every `[[lean_lib]]` of `lakefile.toml` builds (the checker, and the certificates
   of the test articles);

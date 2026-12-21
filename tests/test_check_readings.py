@@ -4,10 +4,21 @@ import subprocess
 import unittest
 from unittest.mock import patch
 
-from scripts.check_readings import batches, cases, run
+from scripts.check_readings import batches, cases, reading_shard, run
 
 
 class ReadingTests(unittest.TestCase):
+    def test_shards_cover_every_comparison_once(self):
+        for size in (0, 3, 10447):
+            items = list(range(size))
+            self.assertEqual(reading_shard(items, ""), items)
+            parts = [reading_shard(items, f"{i}/6") for i in range(1, 7)]
+            self.assertEqual(sorted(x for part in parts for x in part), items)
+            self.assertLessEqual(max(map(len, parts)) - min(map(len, parts)), 1)
+        for spec in ("0/6", "7/6", "1/0", "1", "x/y"):
+            with self.assertRaises(ValueError):
+                reading_shard([], spec)
+
     def test_paths(self):
         paths = [Path("examples/Demo/draft.tex"), Path("tests/Graphs")]
         self.assertEqual([tex for _, tex, _ in cases(paths)],

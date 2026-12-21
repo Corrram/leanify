@@ -27,7 +27,7 @@ not know is read, and a letter that a field reserves (`\\zeta`, the Riemann zeta
 `special`) is that field's."""
 import pathlib, re, sys, os
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[1] / "scripts"))
-from check_readings import read_all
+from check_readings import read_all, reading_shard
 from ci_scope import reading_filter
 exe = sys.argv[1:]
 src = pathlib.Path('Leanify/Library/Fields.lean').read_text()
@@ -62,6 +62,7 @@ for args in sorted(list(pathlib.Path('tests').glob('*/*check.args')) + list(path
     for b in bundles:
         if not set(fields) <= closure(expand([b])): continue
         runs.append((art, b, fields, want, (*a[:i], '--vocab', b, *a[i + 2:])))
+runs = reading_shard(runs, os.environ.get("READING_SHARD"))
 jobs = int(os.environ.get('READING_JOBS') or min(6, int(os.environ.get('JOBS') or os.cpu_count() or 2)))
 items = [(i, r[0].as_posix(), r[4]) for i, r in enumerate(runs)]
 gots = dict(read_all(exe, items, jobs))

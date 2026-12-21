@@ -871,13 +871,14 @@ def auditCommand (path : System.FilePath) (opts : List String) : IO UInt32 := do
   let rest := match (command.getD "").splitOn "\"" with
     | _ :: _ :: _ :: pin :: more => s!"\"{pin}\"" ++ (String.intercalate "\"" more).replace "\r" ""
     | _ => ""
-  let inTerminal (args : Array String) : IO UInt32 := do
-    IO.println s!"$ lake {" ".intercalate args.toList}   (in {root})"
+  let inTerminal (cmd : String) (args : Array String)
+      (env : Array (String × Option String) := #[]) : IO UInt32 := do
+    IO.println s!"$ {cmd} {" ".intercalate args.toList}   (in {root})"
     try
-      let child ← IO.Process.spawn { cmd := "lake", args, cwd := some root }
+      let child ← IO.Process.spawn { cmd, args, env, cwd := some root }
       child.wait
-    catch e => IO.eprintln s!"lake could not be run: {e}"; pure 1
-  let code ← inTerminal #["build", module]
+    catch e => IO.eprintln s!"{cmd} could not be run: {e}"; pure 1
+  let code ← inTerminal "lake" #["build", module]
   if code != 0 then return code
   let article ← IO.FS.realPath path
   let auditDir := root / ".lake" / "leanify-audit"
@@ -908,7 +909,15 @@ theorem {ns}.Audit.built : Leanify.compileArticle {ns}.vocab {ns}.source = some 
 
 #print axioms {ns}.Audit.built
 "
-  let code ← inTerminal #["lean", file.toString]
+  -- In this repository Lake repeats the source directory once per library in
+  -- LEAN_SRC_PATH, exceeding Linux's limit for a single environment variable.
+  -- CI has built both imports above and needs only the local native compiler.
+  let code ← if opts.contains "--local-native" then
+    let lib := if System.Platform.isWindows then "leanify_LeanifyNative.dll"
+      else if System.Platform.isOSX then "libleanify_LeanifyNative.dylib" else "libleanify_LeanifyNative.so"
+    inTerminal "lean" #["-DautoImplicit=false", "-DrelaxedAutoImplicit=false", "-DwarningAsError=true",
+      s!"--load-dynlib=.lake/build/lib/{lib}", file.toString] #[("LEAN_PATH", some ".lake/build/lib/lean")]
+  else inTerminal "lake" #["lean", file.toString]
   if code == 0 then
     IO.println s!"The kernel evaluated the compiler on {path}: {ns}.doc is its compilation (theorem {ns}.Audit.built)."
   else IO.eprintln s!"leanify audit: the kernel did not confirm the compilation of {path}"
