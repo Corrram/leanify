@@ -9,7 +9,7 @@ import unittest
 from unittest.mock import patch
 
 from scripts.check_certificates import build_proofs, compare, fixture, generate
-from scripts.ci_scope import classify, selected
+from scripts.ci_scope import classify, selected, version_only_reports
 
 
 @unittest.skipUnless(sys.platform.startswith("linux"), "the workflow runs on Linux")
@@ -74,6 +74,18 @@ class PreparationTests(unittest.TestCase):
 
 
 class SelectionTests(unittest.TestCase):
+    def test_release_stamps_do_not_force_the_whole_ledger(self):
+        for ext, line in (("md", "Written by Leanify 1.2.3 for the article with pin xyz"),
+                          ("json", ' "leanify": "1.2.3",'), ("tex", r"\leanifyversion{1.2.3}")):
+            path = f"tests/GapA/article.leanify.{ext}"
+            patch = (f"diff --git a/{path} b/{path}\nindex abc..def 100644\n--- a/{path}\n"
+                     f"+++ b/{path}\n@@ -3 +3 @@\n-{line}\n+{line.replace('1.2.3', '1.2.4')}\n").encode()
+            self.assertEqual(version_only_reports(patch, b"1.2.3", b"1.2.4"), {path})
+            for changed in (patch + b"@@ -7 +7 @@\n-no\n+yes\n",
+                            patch[:-1] + b" changed\n", patch.replace(b"1.2.4", b"2.0.0"),
+                            patch.replace(b"index", b"old mode 100644\nnew mode 100755\nindex")):
+                self.assertFalse(version_only_reports(changed, b"1.2.3", b"1.2.4"))
+
     def test_only_local_articles_narrow_scope(self):
         local, names = classify(["tests/GapA/article.tex", "tests/GapB/Proofs.lean"])
         self.assertTrue(local)
