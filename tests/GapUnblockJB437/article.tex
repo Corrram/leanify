@@ -1,0 +1,26 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): the types of topology, geometry, analysis and measure theory that entries of the ledger need (checkpoint 133, batch JB133)
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Følner filters for multiplicative actions}
+
+\begin{lemma}\label{maximal}
+Let $G$ be a group and let $p$ be a multiplicative measure space action of $G$. Then the maximal Følner filter of $p$ is Følner.
+\end{lemma}
+
+\begin{lemma}\label{limit}
+Let $G$ be a group and let $p$ be a multiplicative action net of $G$. Then $p$ is Følner if and only if $p$ is convergent to the maximal Følner filter.
+\end{lemma}
+
+\begin{lemma}\label{image}
+Let $G$ be a group and let $p$ be a multiplicative action net of $G$. Then $p$ is Følner if and only if the image filter of $p$ is finer than the maximal Følner filter.
+\end{lemma}
+
+\end{document}

@@ -1,0 +1,5 @@
+tests/GapCoordinateClassesData/article.tex:8:116: info: claim 0: \forall X\in \mathrm{Type},\ \operatorname{Field}(X)\Rightarrow \forall y\in \operatorname{JFWeierstrassCurveOf}(X),\ \forall z\in \operatorname{JacobianPointData}(X)\text{ with }\operatorname{JacobianPointCurve}(y)(z),\ \operatorname{jacRep}(\operatorname{JacobianPointClassOf}(z))
+tests/GapCoordinateClassesData/article.tex:12:118: info: claim 1: \forall X\in \mathrm{Type},\ \operatorname{Field}(X)\Rightarrow \forall y\in \operatorname{JFWeierstrassCurveOf}(X),\ \forall z\in \operatorname{ProjectivePointData}(X)\text{ with }\operatorname{ProjectivePointCurve}(y)(z),\ \operatorname{projRep}(\operatorname{ProjectivePointClassOf}(z))
+tests/GapCoordinateClassesData/article.tex: 0 definitions, 2 claims
+  results: 6 compiled, 0 failed, 0 prose (of 6)
+  all: 6 compiled, 0 failed, 0 prose (of 6)

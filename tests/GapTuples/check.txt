@@ -1,0 +1,9 @@
+tests/GapTuples/article.tex:12:59: info: claim 0: \forall X\in \mathrm{Type},\ \forall y\in \mathbb{Z}\text{ with }0\le y,\ \forall z\in \operatorname{List}(X)\text{ with }\operatorname{length}(z)=y,\ \forall s\in X,\ \operatorname{length}(\operatorname{tupleSnoc}(s)(z))=y+1
+tests/GapTuples/article.tex:16:97: info: claim 1: \forall X\in \mathrm{Type},\ \forall y\in \mathbb{Z}\text{ with }0\le y,\ \forall z\in \operatorname{List}(X)\text{ with }\operatorname{length}(z)=y,\ \forall s\in X,\ \forall t\in \operatorname{List}(X)\text{ with }t=\operatorname{reverse}(z),\ \operatorname{reverse}(\operatorname{tupleSnoc}(s)(z))=\operatorname{cons}(t)(s)
+tests/GapTuples/article.tex:20:42: info: claim 2: \forall X\in \mathrm{Type},\ \forall y\in \mathbb{Z}\text{ with }0\le y,\ \forall z\in \operatorname{List}(X)\text{ with }\operatorname{length}(z)=y,\ \operatorname{card}(\operatorname{tupleForget}(z))=y
+tests/GapTuples/article.tex:24:70: info: claim 3: \forall X\in \mathrm{Type},\ \forall y\in \mathbb{Z}\text{ with }0\le y,\ \forall z\in \operatorname{Multiset}(X)\text{ with }\operatorname{card}(z)=y,\ \forall s\in X,\ \operatorname{card}(\operatorname{tupleAdjoin}(s)(z))=y+1
+tests/GapTuples/article.tex:28:121: info: claim 4: \forall X\in \mathrm{Type},\ \forall y\in \mathbb{Z}\text{ with }0\le y,\ \forall z\in \operatorname{Multiset}(X)\text{ with }\operatorname{card}(z)=y,\ \forall s\in X,\ \forall t\in X,\ \forall a\in \operatorname{Multiset}(X),\ \forall b\in \operatorname{Multiset}(X)\text{ with }a=\operatorname{tupleAdjoin}(s)(z)\land b=\operatorname{tupleAdjoin}(t)(z),\ \operatorname{tupleAdjoin}(t)(a)=\operatorname{tupleAdjoin}(s)(b)
+tests/GapTuples/article.tex: 0 definitions, 5 claims
+  text: 1 compiled, 0 failed, 0 prose (of 1)
+  results: 12 compiled, 0 failed, 0 prose (of 12)
+  all: 13 compiled, 0 failed, 0 prose (of 13)

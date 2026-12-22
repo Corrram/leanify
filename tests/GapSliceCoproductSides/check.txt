@@ -1,0 +1,5 @@
+tests/GapSliceCoproductSides/article.tex:10:69: info: claim 0: \forall X\in \mathrm{Type},\ \operatorname{SmallCategory}(X)\Rightarrow \operatorname{SlCpSiQFirstMap}=\operatorname{SlCpSiQFirst}
+tests/GapSliceCoproductSides/article.tex:14:69: info: claim 1: \forall X\in \mathrm{Type},\ \operatorname{SmallCategory}(X)\Rightarrow \operatorname{SlCpSiQSecondMap}=\operatorname{SlCpSiQSecond}
+tests/GapSliceCoproductSides/article.tex: 0 definitions, 2 claims
+  results: 4 compiled, 0 failed, 0 prose (of 4)
+  all: 4 compiled, 0 failed, 0 prose (of 4)

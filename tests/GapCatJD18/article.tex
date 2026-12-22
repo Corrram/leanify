@@ -1,0 +1,26 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): Rows about categories (full Mathlib support, batch JD, checkpoint 1): actions, subgroupoids and fibre functors.
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Categories built from a category, batch JD: actions, subgroupoids and fibre functors}
+
+\begin{lemma}\label{actions}
+Let $C$ be a category, let $G$ be a monoid, let $X,Y\in C$, let $(r_g\colon X\to X)_{g\in G}$ be a family of morphisms, let $(s_g\colon Y\to Y)_{g\in G}$ be a family of morphisms, let $f\colon X\to Y$ be a morphism and let $g,h\in G$. If $r$ acts on $X$, then $r(gh)=r(g)\circ r(h)$. If $r$ acts on $X$, then $r(1)=\mathrm{id}_X$. If $r$ is the trivial action of $G$ on the object $X$, then $r$ acts on $X$. If $f$ is equivariant for the actions $r$ and $s$, then $f\circ r(g)=s(g)\circ f$.
+\end{lemma}
+
+\begin{lemma}\label{subgroupoids}
+Let $G$ be a groupoid, let $S$ be a subgroupoid of $G$, let $X,Y\in G$, let $f\colon X\to Y$ be a morphism and let $A\subseteq G$. If $f$ belongs to $S$, then $X$ belongs to the set of objects of the subgroupoid $S$. If $S$ is a normal subgroupoid of $G$, then $S$ is a wide subgroupoid of $G$. If $S$ is a wide subgroupoid of $G$, then $\mathrm{id}_X$ belongs to $S$. Then the full subgroupoid on $A$ is a subgroupoid of $G$. If $S$ is the full subgroupoid on $A$, then the set of objects of the subgroupoid $S$ is equal to $A$.
+\end{lemma}
+
+\begin{lemma}\label{fibrefunctor}
+Let $C$ be a pre-galois category, let $E$ be a fibre functor over $C$ and let $X\in C$. Then the fibre of $E$ over $X$ is finite. If $X$ is an initial object of $C$, then the fibre of $E$ over $X$ is equal to $\emptyset$.
+\end{lemma}
+
+\end{document}

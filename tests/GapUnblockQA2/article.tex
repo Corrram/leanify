@@ -1,0 +1,32 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): The types that blocked rows of the ledger, team A (batch QA): Sides of an affine subspace.
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Sides of an affine subspace}
+
+Throughout, let $K$ be an ordered field, let $V$ be a vector space over $K$ and let $P$ be an affine space over $V$.
+
+\begin{lemma}\label{wsame}
+Let $A$ be an affine subspace of $P$ and let $x,y\in P$. If $x$ is strictly on the near side of $A$ to $y$, then $x$ is weakly on the near side of $A$ to $y$.
+\end{lemma}
+
+\begin{lemma}\label{ssame}
+Let $A$ be an affine subspace of $P$ and let $x,y\in P$. If $x$ is strictly on the near side of $A$ to $y$, then $y$ is strictly on the near side of $A$ to $x$.
+\end{lemma}
+
+\begin{lemma}\label{wopp}
+Let $A$ be an affine subspace of $P$ and let $x,y\in P$. If $x$ is strictly on the opposite side of $A$ to $y$, then $x$ is weakly on the opposite side of $A$ to $y$.
+\end{lemma}
+
+\begin{lemma}\label{sopp}
+Let $A$ be an affine subspace of $P$ and let $x,y\in P$. If $x$ is strictly on the opposite side of $A$ to $y$, then $y$ is strictly on the opposite side of $A$ to $x$.
+\end{lemma}
+
+\end{document}

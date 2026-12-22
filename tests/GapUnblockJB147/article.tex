@@ -1,0 +1,26 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): the types of topology, geometry, analysis and measure theory that entries of the ledger need (checkpoint 24, batch JB24)
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Presheaves and open gluing}
+
+\begin{lemma}\label{germ}
+Let $s$ be a germ of a section of a presheaf of commutative rings. Then $s$ is fixed by double negation.
+\end{lemma}
+
+\begin{lemma}\label{monoid}
+Let $P$ be a multiplicative submonoid presheaf of a presheaf of commutative rings. Then $P$ is unital on every open set.
+\end{lemma}
+
+\begin{lemma}\label{diagonal}
+Let $A$ be an open gluing atlas for topological spaces. Then $A$ is full on the diagonal.
+\end{lemma}
+
+\end{document}

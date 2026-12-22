@@ -1,0 +1,5 @@
+tests/GapUnblockJB28/article.tex:15:91: info: claim 0: \forall X\in \mathrm{Type},\ \operatorname{MetricSpace}(X)\Rightarrow \forall Y\in \mathrm{Type},\ \operatorname{MetricSpace}(Y)\Rightarrow \forall Z\in \mathrm{Type},\ \operatorname{MetricSpace}(Z)\Rightarrow \forall s\in X\to Y,\ \forall t\in Y\to Z\text{ with }\operatorname{JBBoundedSetsMapOf}(s)\land \operatorname{JBBoundedSetsMapOf}(t),\ \operatorname{JBBoundedSetsMapOf}((a\mapsto t(s(a))))
+tests/GapUnblockJB28/article.tex:19:115: info: claim 1: \forall X\in \mathrm{Type},\ \operatorname{PartialOrder}(X)\Rightarrow \forall Y\in \mathrm{Type},\ \operatorname{PartialOrder}(Y)\Rightarrow \forall Z\in \mathrm{Type},\ \operatorname{PartialOrder}(Z)\Rightarrow \forall s\in X\to Y\text{ with }\operatorname{JBPseudoEpiOf}(s),\ \forall t\in Y\to Z\text{ with }\operatorname{JBPseudoEpiOf}(t),\ \operatorname{JBPseudoEpiOf}((a\mapsto t(s(a))))
+tests/GapUnblockJB28/article.tex: 0 definitions, 2 claims
+  results: 6 compiled, 0 failed, 0 prose (of 6)
+  all: 6 compiled, 0 failed, 0 prose (of 6)

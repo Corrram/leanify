@@ -1,0 +1,5 @@
+tests/GapSortJF67/article.tex:15:88: info: claim 0: \forall x\in \operatorname{UFunctorOf}(\operatorname{LZTopCatOf})(\operatorname{JFSetCatOf})\text{ with }x=\operatorname{ForgetTopSet}(y\mapsto \top)(y\mapsto \top),\ \operatorname{Adjunction}(\operatorname{DiscreteFunctor}(y\mapsto \top)(y\mapsto \top))(x)
+tests/GapSortJF67/article.tex:19:88: info: claim 1: \forall x\in \operatorname{UFunctorOf}(\operatorname{JFSetCatOf})(\operatorname{LZTopCatOf})\text{ with }x=\operatorname{IndiscreteFunctor}(y\mapsto \top)(y\mapsto \top),\ \operatorname{Adjunction}(\operatorname{ForgetTopSet}(y\mapsto \top)(y\mapsto \top))(x)
+tests/GapSortJF67/article.tex: 0 definitions, 2 claims
+  results: 4 compiled, 0 failed, 0 prose (of 4)
+  all: 4 compiled, 0 failed, 0 prose (of 4)

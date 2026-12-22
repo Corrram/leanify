@@ -1,0 +1,5 @@
+tests/GapJacobianDescent/article.tex:8:183: info: claim 0: \forall X\in \mathrm{Type},\ \operatorname{CommRing}(X)\Rightarrow \forall Y\in \mathrm{Type},\ \operatorname{CommRing}(Y)\land \operatorname{Algebra}(X)(Y)\Rightarrow \forall z\in \operatorname{SubmersiveData}(X)(Y),\ \forall s\in \operatorname{SubmersiveRingOfDefinition}(X)(Y)\text{ with }\operatorname{SubmersiveRingOfDefinitionOf}(z)(s),\ \operatorname{DescendedJacobianValue}(s)=\operatorname{SubmersiveJacobian}(z)
+tests/GapJacobianDescent/article.tex:12:183: info: claim 1: \forall X\in \mathrm{Type},\ \operatorname{CommRing}(X)\Rightarrow \forall Y\in \mathrm{Type},\ \operatorname{CommRing}(Y)\land \operatorname{Algebra}(X)(Y)\Rightarrow \forall z\in \operatorname{SubmersiveData}(X)(Y),\ \forall s\in \operatorname{SubmersiveRingOfDefinition}(X)(Y)\text{ with }\operatorname{SubmersiveRingOfDefinitionOf}(z)(s),\ \operatorname{DescendedInverseValue}(s)=\operatorname{OriginalJacobianInverse}(z)
+tests/GapJacobianDescent/article.tex: 0 definitions, 2 claims
+  results: 8 compiled, 0 failed, 0 prose (of 8)
+  all: 8 compiled, 0 failed, 0 prose (of 8)

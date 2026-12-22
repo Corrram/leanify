@@ -1,0 +1,6 @@
+tests/GapOrderedSemiringEndomorphisms/article.tex:8:63: info: claim 0: \forall X\in \mathrm{Type},\ \operatorname{Semiring}(X)\land \operatorname{PartialOrder}(X)\land \operatorname{IsOrderedRing}(X)\Rightarrow \forall y\in X,\ \operatorname{MonotoneSemiringId}(y)=y
+tests/GapOrderedSemiringEndomorphisms/article.tex:12:82: info: claim 1: \forall X\in \mathrm{Type},\ \operatorname{Semiring}(X)\land \operatorname{PartialOrder}(X)\land \operatorname{IsOrderedRing}(X)\Rightarrow \forall y\in \operatorname{MonotoneSemiringEnd}(X),\ \operatorname{MonotoneSemiringSquare}(y)=\operatorname{MonotoneSemiringComp}(y)(y)
+tests/GapOrderedSemiringEndomorphisms/article.tex:16:112: info: claim 2: \forall X\in \mathrm{Type},\ \operatorname{Semiring}(X)\land \operatorname{PartialOrder}(X)\land \operatorname{IsOrderedRing}(X)\Rightarrow \operatorname{MonotoneSemiringAdd}=\operatorname{MonotoneSemiringMul}
+tests/GapOrderedSemiringEndomorphisms/article.tex: 0 definitions, 3 claims
+  results: 10 compiled, 0 failed, 0 prose (of 10)
+  all: 10 compiled, 0 failed, 0 prose (of 10)

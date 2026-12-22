@@ -1,0 +1,30 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): the types of topology, geometry, analysis and measure theory that entries of the ledger need (checkpoint 93, batch JB93)
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Transposes and algebraic dual isomorphisms}
+
+\begin{lemma}\label{transpose}
+Let $K$ be a field and let $p$ be a linear map between modules over $K$. Then the algebraic transpose of $p$ equals the algebraic dual map of $p$.
+\end{lemma}
+
+\begin{lemma}\label{dual}
+Let $K$ be a field and let $p$ be a vector space isomorphism over $K$. Then the underlying module map of the dual isomorphism of $p$ equals the algebraic dual map of the underlying module map of $p$.
+\end{lemma}
+
+\begin{lemma}\label{quotient}
+Let $K$ be a field and let $p$ be a vector subspace datum over $K$. Then the underlying module map of the quotient dual isomorphism of $p$ is bijective on the underlying modules.
+\end{lemma}
+
+\begin{lemma}\label{reflexive}
+Let $K$ be a field and let $p$ be an algebraically reflexive space over $K$. Then the underlying module map of the bidual isomorphism of $p$ is bijective on the underlying modules.
+\end{lemma}
+
+\end{document}

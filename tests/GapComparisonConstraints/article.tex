@@ -1,0 +1,61 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+\section{Constraints for composition and identities}
+
+\begin{lemma}\label{laxidentity}
+Let $B$ and $C$ be bicategories and let $F\colon B\to C$ be a lax functor.
+Let $A$ be a lax comparison system of $F$. Then $A$ is compatible with the identity constraint.
+\end{lemma}
+
+\begin{lemma}\label{laxcomposition}
+Let $B$ and $C$ be bicategories and let $F\colon B\to C$ be a lax functor.
+Let $A$ be a lax comparison system of $F$. Then $A$ is compatible with the composition constraint.
+\end{lemma}
+
+\begin{lemma}\label{laxstrong}
+Let $B$ and $C$ be bicategories and let $F\colon B\to C$ be a lax functor and let $G\colon B\to C$ be a lax functor.
+Let $A$ be a lax transformation of lax functors from $F$ to $G$.
+Let $P$ be a strong structure on $A$. Then $P$ is compatible with the naturality cells.
+\end{lemma}
+
+\begin{lemma}\label{oplaxidentity}
+Let $B$ and $C$ be bicategories and let $F\colon B\to C$ be an oplax functor.
+Let $A$ be an oplax comparison system of $F$. Then $A$ is compatible with the identity constraint.
+\end{lemma}
+
+\begin{lemma}\label{oplaxcomposition}
+Let $B$ and $C$ be bicategories and let $F\colon B\to C$ be an oplax functor.
+Let $A$ be an oplax comparison system of $F$. Then $A$ is compatible with the composition constraint.
+\end{lemma}
+
+\begin{lemma}\label{oplaxstrong}
+Let $B$ and $C$ be bicategories and let $F\colon B\to C$ be an oplax functor and let $G\colon B\to C$ be an oplax functor.
+Let $A$ be an oplax transformation of oplax functors from $F$ to $G$.
+Let $P$ be a strong structure on $A$. Then $P$ is compatible with the naturality cells.
+\end{lemma}
+
+\begin{lemma}\label{laxunit}
+Let $B$ and $C$ be bicategories and let $A\colon B\to C$ be a strictly unitary lax functor datum.
+Then $A$ is unital on two-cells.
+\end{lemma}
+
+\begin{lemma}\label{pseudounit}
+Let $B$ and $C$ be bicategories and let $A\colon B\to C$ be a strictly unitary pseudofunctor datum.
+Then $A$ is unital on two-cells.
+\end{lemma}
+
+\begin{lemma}\label{laxnatural}
+Let $B$ and $C$ be bicategories and let $A\colon B\to C$ be a strictly unitary lax functor datum.
+Then $A$ is natural in the first factor.
+\end{lemma}
+
+\begin{lemma}\label{pseudocomp}
+Let $B$ and $C$ be bicategories and let $A\colon B\to C$ be a strictly unitary pseudofunctor datum.
+Then $A$ is invertible on composition comparisons.
+\end{lemma}
+
+\end{document}

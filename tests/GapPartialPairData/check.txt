@@ -1,0 +1,5 @@
+tests/GapPartialPairData/article.tex:8:38: info: claim 0: \forall x\in \operatorname{PartialPairTest},\ \operatorname{PartialBackwardTest}(x)\Leftrightarrow \operatorname{PartialForwardTest}(x)
+tests/GapPartialPairData/article.tex:12:30: info: claim 1: \forall x\in \operatorname{TotalPairTest},\ \operatorname{TotalBackwardTest}(x)\Leftrightarrow \operatorname{TotalForwardTest}(x)
+tests/GapPartialPairData/article.tex: 0 definitions, 2 claims
+  results: 4 compiled, 0 failed, 0 prose (of 4)
+  all: 4 compiled, 0 failed, 0 prose (of 4)

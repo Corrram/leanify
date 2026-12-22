@@ -1,0 +1,6 @@
+tests/GapSetGluing/article.tex:11:1: info: claim 0: \forall X\in \mathrm{Type},\ \operatorname{SVtFirst}=\operatorname{SVtSecond}
+tests/GapSetGluing/article.tex:17:1: info: claim 1: \forall X\in \mathrm{Type},\ \forall y\in \operatorname{JFSVtPushOf}(X),\ \forall z\in \operatorname{JFSVtExpandedOf}(X)\text{ with }z=\operatorname{SVtExpandedClass}(y),\ \operatorname{SVtOrdinaryClass}(z)=y
+tests/GapSetGluing/article.tex:21:65: info: claim 2: \forall X\in \mathrm{Type},\ \forall y\in \operatorname{JFSVtSectionsOf}(X),\ \operatorname{SVtMatch}(y)
+tests/GapSetGluing/article.tex: 0 definitions, 3 claims
+  results: 7 compiled, 0 failed, 0 prose (of 7)
+  all: 7 compiled, 0 failed, 0 prose (of 7)

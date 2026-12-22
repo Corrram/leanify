@@ -128,6 +128,15 @@ def wDropText : List Codes :=
 `\marginpar{…}`; of `\textcolor{red}{text}`, the text stays. -/
 def wDropArg : List Codes := [w!"color", w!"textcolor", w!"marginpar", w!"marginnote", w!"pagecolor", w!"footnote",
   w!"index", w!"tikzset"]
+/-- Text in white is not printed for the reader, and it is not read as if it were
+(`\textcolor{white}{Suppose that $1=2$.}`): the command stays, and its sentence is not read. -/
+def whiteColor (name : Codes) (rest : Codes) : Bool :=
+  (name == w!"color" || name == w!"textcolor") &&
+  match (optArg rest).1 with
+  | 123 :: r => match group 100000 0 r [] with
+    | some (c, _, _) => (c.filter (· != 32)).map (fun d => if 65 ≤ d && d ≤ 90 then d + 32 else d) == w!"white"
+    | none => false
+  | _ => false
 def wDropMath : List Codes :=
   [w!"bigl", w!"bigr", w!"Bigl", w!"Bigr", w!"biggl", w!"biggr", w!"big", w!"Big", w!"left",
    w!"right", w!"displaystyle", w!"textstyle", w!"limits", w!"nolimits", w!"notag", w!"nonumber",
@@ -196,7 +205,8 @@ Articles declare their own result environments: `\newtheorem{thm}{Theorem}`,
 `\newtheorem{lem}[thm]{Lemma}`, `\newtheorem*{claim*}{Claim}`. The lexer reads
 `\begin{thm}` as `\begin{theorem}`: the printed name decides the kind. A claim, a
 fact or an observation is read as a lemma, a statement proved where it stands; a
-question, a problem or a hypothesis as a conjecture, a statement not asserted; a
+question, a problem or a hypothesis as a conjecture, a statement not asserted; an
+assumption as a paragraph of the running text that a result can name; a
 notation as a definition; a note, a heuristic or a principle as a remark. The
 common abbreviations (`thm`, `lem`, `prop`, `cor`, `defn`, `rem`, …) are read the
 same way when the preamble does not declare them, since they usually come from a
@@ -214,7 +224,9 @@ def kindWords : List (Codes × Codes) :=
    (w!"heuristic", w!"remark"), (w!"principle", w!"remark"),
    (w!"example", w!"example"), (w!"examples", w!"example"),
    (w!"conjecture", w!"conjecture"), (w!"question", w!"conjecture"), (w!"problem", w!"conjecture"),
-   (w!"hypothesis", w!"conjecture")]
+   (w!"hypothesis", w!"conjecture"),
+   -- (a paragraph of the running text with a label, `Segment.wAssumption`)
+   (w!"assumption", w!"assumption"), (w!"assumptions", w!"assumption")]
 
 /-- Abbreviated environment names, read when the preamble does not declare them. -/
 def kindAbbrevs : List (Codes × Codes) :=
@@ -223,7 +235,8 @@ def kindAbbrevs : List (Codes × Codes) :=
    (w!"coro", w!"corollary"), (w!"corr", w!"corollary"), (w!"defn", w!"definition"),
    (w!"defi", w!"definition"), (w!"dfn", w!"definition"), (w!"defin", w!"definition"),
    (w!"rem", w!"remark"), (w!"rmk", w!"remark"), (w!"ex", w!"example"), (w!"exa", w!"example"),
-   (w!"exm", w!"example"), (w!"conj", w!"conjecture"), (w!"obs", w!"lemma")] ++ kindWords
+   (w!"exm", w!"example"), (w!"conj", w!"conjecture"), (w!"obs", w!"lemma"),
+   (w!"ass", w!"assumption"), (w!"assu", w!"assumption"), (w!"assum", w!"assumption"), (w!"asm", w!"assumption")] ++ kindWords
 
 def lower (c : Nat) : Nat := if 65 ≤ c && c ≤ 90 then c + 32 else c
 
@@ -257,6 +270,16 @@ def kindOf (printed : Codes) : Option Codes :=
 /-- The environment an article's environment name stands for: its declared alias,
 an abbreviation, or the name itself (a starred result environment is the result). -/
 def envAlias (macros : Macros) (env : Codes) : Codes :=
+  -- Only a single, nullary control word with a literal display name as body.
+  -- Keep the original token positions and the lengths of both delimiters.
+  let env := match env with
+    | 92 :: m =>
+      if !m.isEmpty && m.all isLetter && (macros.lookup (0 :: m)).isNone then
+        match macros.lookup m with
+        | some b => if wDisplayEnvs.contains b then b else env
+        | none => env
+      else env
+    | _ => env
   let base := if env.getLast? == some 42 then env.dropLast else env
   match macros.lookup (123 :: env) with
   | some k => k
@@ -553,7 +576,9 @@ def lexAux (macros : Macros) : Nat → Codes → Nat → List Bool → List PTok
       | d :: ds =>
         if !isLetter d then
           -- control symbols
-          if d == 40 then lexAux macros f ds (pos + 2) (false :: st) (⟨.mopen, pos, true⟩ :: out)
+          if [40, 41, 91, 93].contains d && (macros.lookup [d]).isSome then
+            emit (.csym d) ds 2 st
+          else if d == 40 then lexAux macros f ds (pos + 2) (false :: st) (⟨.mopen, pos, true⟩ :: out)
           else if d == 91 then
             lexAux macros f ds (pos + 2) (false :: st) (⟨.begin w!"displaymath", pos, math⟩ :: out)
           else if d == 41 then
@@ -621,6 +646,8 @@ def lexAux (macros : Macros) : Nat → Codes → Nat → List Bool → List PTok
               let (env0, r') := takeWhile (· != 125) r
               let len := n + env0.length + 2
               let env := envAlias macros env0
+              -- An unresolved command could change the math/text boundary.
+              if env0.head? == some 92 && env == env0 then none else
               let isDisplay := wDisplayEnvs.contains env
               -- drawings and verbatim text are not prose: skipped to their end
               if name == w!"begin" && wSkipEnvs.contains env0 then
@@ -699,6 +726,7 @@ def lexAux (macros : Macros) : Nat → Codes → Nat → List Bool → List PTok
             match drawingArg (name == w!"tikz") rest with
             | some (r', k') => lexAux macros f r' (pos + n + k') st out
             | none => emit (.cmd name) rest n st
+          else if whiteColor name rest then emit (.cmd w!"@white") rest n st
           else if wDropArg.contains name then
             -- colour and margin notes are layout: the command with its argument
             let (r1, n1) := optArg rest
@@ -889,7 +917,12 @@ def defParams : Codes → Nat → Option (Nat × Codes)
   | _, _ => none
 
 /-- Add a definition; a later definition of the same name replaces the earlier one. -/
-def define (m b : Codes) (acc : Macros) : Macros := (m, b) :: acc.filter (·.1 != m)
+def define (m b : Codes) (acc : Macros) : Macros :=
+  -- A conflicting preamble definition disqualifies a display alias. The
+  -- sentinel cannot be a control word. Ordinary macro lookup is unchanged.
+  let marked := if (acc.lookup m).any (· != b) && (acc.lookup (0 :: m)).isNone
+    then (0 :: m, []) :: acc else acc
+  (m, b) :: marked.filter (·.1 != m)
 
 /-- The macros and theorem environments of a preamble. -/
 def macrosAux : Nat → Codes → Macros → Option Macros

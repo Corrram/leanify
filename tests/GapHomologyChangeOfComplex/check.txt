@@ -1,0 +1,8 @@
+tests/GapHomologyChangeOfComplex/article.tex:8:85: info: claim 0: \forall X\in \mathrm{Type},\ \operatorname{SmallCategory}(X)\land \operatorname{CategoryTheory.Preadditive}(X)\Rightarrow \operatorname{HomologyChangeCyclesIso}=\operatorname{HomologyChangeCyclesMap}
+tests/GapHomologyChangeOfComplex/article.tex:12:85: info: claim 1: \forall X\in \mathrm{Type},\ \operatorname{SmallCategory}(X)\land \operatorname{CategoryTheory.Preadditive}(X)\Rightarrow \operatorname{HomologyChangeOpcyclesIso}=\operatorname{HomologyChangeOpcyclesMap}
+tests/GapHomologyChangeOfComplex/article.tex:16:85: info: claim 2: \forall X\in \mathrm{Type},\ \operatorname{SmallCategory}(X)\land \operatorname{CategoryTheory.Preadditive}(X)\Rightarrow \operatorname{HomologyChangeLeftIso}=\operatorname{HomologyChangeLeftMap}
+tests/GapHomologyChangeOfComplex/article.tex:20:85: info: claim 3: \forall X\in \mathrm{Type},\ \operatorname{SmallCategory}(X)\land \operatorname{CategoryTheory.Preadditive}(X)\Rightarrow \operatorname{HomologyChangeRightIso}=\operatorname{HomologyChangeRightMap}
+tests/GapHomologyChangeOfComplex/article.tex:24:85: info: claim 4: \forall X\in \mathrm{Type},\ \operatorname{SmallCategory}(X)\land \operatorname{CategoryTheory.Preadditive}(X)\Rightarrow \operatorname{HomologyChangeFullIso}=\operatorname{HomologyChangeFullMap}
+tests/GapHomologyChangeOfComplex/article.tex: 0 definitions, 5 claims
+  results: 15 compiled, 0 failed, 0 prose (of 15)
+  all: 15 compiled, 0 failed, 0 prose (of 15)

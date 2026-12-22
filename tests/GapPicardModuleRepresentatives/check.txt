@@ -1,0 +1,5 @@
+tests/GapPicardModuleRepresentatives/article.tex:8:49: info: claim 0: \forall x\in \operatorname{JBPicardModuleRepresentation},\ \operatorname{JBPicardModuleRepresentationProperty}(x)
+tests/GapPicardModuleRepresentatives/article.tex:12:52: info: claim 1: \forall x\in \operatorname{JBPicardUnitRepresentation},\ \operatorname{JBPicardUnitRepresentationProperty}(x)
+tests/GapPicardModuleRepresentatives/article.tex: 0 definitions, 2 claims
+  results: 4 compiled, 0 failed, 0 prose (of 4)
+  all: 4 compiled, 0 failed, 0 prose (of 4)

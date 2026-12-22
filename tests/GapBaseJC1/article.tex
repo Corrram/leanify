@@ -1,0 +1,50 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): Rows of the ledger (full Mathlib support, round 1, batch JC2): matroids given by their bases or independent sets, direct sums, bonds and bridges, cyclically reduced words, cyclic words, binary trees.
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Bases, bonds and words, batch JC2}
+
+\begin{lemma}\label{m2comap}
+Let $X$ and $Y$ be sets, let $N$ be a matroid on $Y$, let $f\colon X\to Y$ be an injective map, let $A$ be a subset of $X$ and let $M$ be a matroid on $A$. Let $I$ be a subset of $A$ and let $J$ be the image of $I$ under $f$. If $M$ equals the preimage of $N$ under $f$ restricted to $A$, then $I$ is independent in $M$ if and only if $J$ is independent in $N$.
+\end{lemma}
+
+\begin{lemma}\label{m2sum}
+Let $X$ be a set, let $A$ and $B$ be subsets of $X$ with $A\cap B=\emptyset$, let $M$ be a matroid on $A$ and let $N$ be a matroid on $B$. Then the direct sum of $M$ and $N$ equals the direct sum of $N$ and $M$.
+\end{lemma}
+
+\begin{lemma}\label{m2sumindep}
+Let $X$ be a set, let $A$ and $B$ be subsets of $X$ with $A\cap B=\emptyset$, let $M$ be a matroid on $A$ and let $N$ be a matroid on $B$. Let $I$ be a subset of $A$ and let $D$ be a matroid on $A\cup B$. If $D$ equals the direct sum of $M$ and $N$, then $I$ is independent in $D$ if and only if $I$ is independent in $M$.
+\end{lemma}
+
+\begin{lemma}\label{m2fund}
+Let $X$ be a set, let $M$ be a matroid on $X$, let $B$ be a base of $M$ and let $e\in B$. Then the fundamental cocircuit of $e$ with respect to $B$ in $M$ is a cocircuit of $M$.
+\end{lemma}
+
+\begin{lemma}\label{m2bases}
+Let $X$ be a set, let $M$ be a matroid on $X$ and let $\mathcal{B}$ be a set of subsets of $X$. If $\mathcal{B}$ equals the set of the bases of $M$, then the matroid on $X$ with the set of bases $\mathcal{B}$ equals $M$.
+\end{lemma}
+
+\begin{lemma}\label{t2dyck}
+Let $t$ be a binary tree. Then the binary tree of the Dyck word of $t$ equals $t$.
+\end{lemma}
+
+\begin{lemma}\label{t2semi}
+Let $w$ be a Dyck word. Then the number of nodes of the binary tree of $w$ equals the semilength of $w$.
+\end{lemma}
+
+\begin{lemma}\label{t2pair}
+Let $t$ be a binary tree, let $m,n\in\mathbb{N}$, let $\mathcal{A}$ be the binary-tree class of size $m$ and let $\mathcal{B}$ be the binary-tree class of size $n$. Let $\mathcal{C}$ be a set of binary trees. Suppose that $t\in\mathcal{C}$. If $\mathcal{C}$ equals the set of the binary trees with a left subtree in $\mathcal{A}$ and a right subtree in $\mathcal{B}$, then the number of nodes of $t$ equals $m+n+1$.
+\end{lemma}
+
+\begin{lemma}\label{t2rows}
+Let $\mu$ be a Young diagram and let $w$ be a list of natural numbers. If $w$ equals the list of the row lengths of $\mu$, then the Young diagram with the row lengths $w$ equals $\mu$.
+\end{lemma}
+
+\end{document}

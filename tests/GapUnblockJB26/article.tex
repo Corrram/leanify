@@ -1,0 +1,62 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): the types of topology, geometry, analysis and measure theory that entries of the ledger need (checkpoint 3, batch JB3)
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Types of geometry, analysis and measure theory}
+
+\begin{lemma}\label{skeletonsub}
+Let $X$ be a Hausdorff space. Let $C$ be a subset of $X$. Let $K$ be a CW structure on $C$. Let $n\in\mathbb{N}$. Then the skeleton of dimension $n$ of $K$ is a subcomplex of $K$.
+\end{lemma}
+
+\begin{lemma}\label{skeletonmono}
+Let $X$ be a Hausdorff space. Let $C$ be a subset of $X$. Let $K$ be a CW structure on $C$. Let $m,n\in\mathbb{N}$ with $m\le n$. Let $A$ be the skeleton of dimension $m$ of $K$ and let $B$ be the skeleton of dimension $n$ of $K$. Then $A\subseteq B$.
+\end{lemma}
+
+\begin{lemma}\label{skeletonbase}
+Let $X$ be a Hausdorff space. Let $C$ be a subset of $X$. Let $K$ be a CW structure on $C$. Let $A$ be the skeleton of dimension $-1$ of $K$. Then $A=\emptyset$.
+\end{lemma}
+
+\begin{lemma}\label{skeletoncell}
+Let $X$ be a Hausdorff space. Let $C$ be a subset of $X$. Let $K$ be a CW structure on $C$. Let $n\in\mathbb{N}$. Let $e$ be a closed cell of $K$. Let $A$ be the skeleton of dimension $n$ of $K$. If $e$ is of dimension $n$ in $K$, then $e\subseteq A$.
+\end{lemma}
+
+\begin{lemma}\label{subcomplexclosed}
+Let $X$ be a Hausdorff space. Let $C$ be a subset of $X$. Let $K$ be a CW structure on $C$. Let $E$ be a subcomplex of $K$. Then $E$ is closed.
+\end{lemma}
+
+\begin{lemma}\label{subcomplexsub}
+Let $X$ be a Hausdorff space. Let $C$ be a subset of $X$. Let $K$ be a CW structure on $C$. Let $E$ be a subcomplex of $K$. Then $E\subseteq C$.
+\end{lemma}
+
+\begin{lemma}\label{contentouter}
+Let $X$ be a locally compact Hausdorff space. Let $\lambda$ be a content on $X$. Let $\mu$ be the outer measure induced by the content $\lambda$ and let $\nu$ be the inner content of $\lambda$. Let $U$ be an open subset of $X$. Then $\mu(U)=\nu(U)$.
+\end{lemma}
+
+\begin{lemma}\label{contentcompact}
+Let $X$ be a Hausdorff space. Let $\lambda$ be a content on $X$. Let $\mu$ be the outer measure induced by the content $\lambda$. Let $K$ be a compact subset of $X$. Then $\lambda(K)\le\mu(K)$.
+\end{lemma}
+
+\begin{lemma}\label{dualconemono}
+Let $E$ be a real inner product space. Let $A$ and $B$ be subsets of $E$. Let $C$ be the dual cone of $A$ and let $D$ be the dual cone of $B$. If $A\subseteq B$, then $D\subseteq C$.
+\end{lemma}
+
+\begin{lemma}\label{dualconeclosed}
+Let $E$ be a real inner product space. Let $A$ be a subset of $E$. Then the dual cone of $A$ is closed and convex.
+\end{lemma}
+
+\begin{lemma}\label{partitionsub}
+Let $X$ be a topological space. Let $I$ be a set. Let $(U_i)_{i\in I}$ be a family of subsets of $X$. Let $\rho_i\colon X\to\mathbb{R}$ be a map for every $i\in I$. Suppose that $\rho$ is a partition of unity on $X$ and that $\rho$ is subordinate to $U$. Let $x\in X$. Then there is an $i\in I$ such that $x\in U_i$.
+\end{lemma}
+
+\begin{lemma}\label{exhaustion}
+Let $X$ be a topological space. Let $(K_n)_{n\in\mathbb{N}}$ be a sequence of subsets of $X$. Let $A$ be a compact subset of $X$. If $K$ is a compact exhaustion of $X$, then there is an $n\in\mathbb{N}$ such that $A\subseteq K_n$.
+\end{lemma}
+
+\end{document}

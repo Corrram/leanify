@@ -1,0 +1,4 @@
+tests/GapCoendGenerators/article.tex:10:74: info: claim 0: \forall X\in \mathrm{Type},\ \operatorname{SmallCategory}(X)\Rightarrow \forall y\in \operatorname{JFCoendGQDiagramOf}(X)\text{ with }\operatorname{CoendGQRelated}(y),\ \operatorname{CoendGQEqual}(y)
+tests/GapCoendGenerators/article.tex: 0 definitions, 1 claims
+  results: 2 compiled, 0 failed, 0 prose (of 2)
+  all: 2 compiled, 0 failed, 0 prose (of 2)

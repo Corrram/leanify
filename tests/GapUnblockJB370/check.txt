@@ -1,0 +1,8 @@
+tests/GapUnblockJB370/article.tex:15:90: info: claim 0: \forall X\in \mathrm{Type},\ \operatorname{NormedAddCommGroup}(X)\land \operatorname{NormedSpace}(\mathbb{R})(X)\Rightarrow \operatorname{selfUnderlyingAdd}=\operatorname{selfUnderlying}
+tests/GapUnblockJB370/article.tex:19:90: info: claim 1: \forall X\in \mathrm{Type},\ \operatorname{NormedAddCommGroup}(X)\land \operatorname{NormedSpace}(\mathbb{R})(X)\Rightarrow \operatorname{selfUnderlyingLinear}=\operatorname{selfUnderlying}
+tests/GapUnblockJB370/article.tex:23:90: info: claim 2: \forall X\in \mathrm{Type},\ \operatorname{NormedAddCommGroup}(X)\land \operatorname{NormedSpace}(\mathbb{R})(X)\Rightarrow \operatorname{selfUnderlyingIso}=\operatorname{selfUnderlying}
+tests/GapUnblockJB370/article.tex:27:90: info: claim 3: \forall X\in \mathrm{Type},\ \operatorname{NormedAddCommGroup}(X)\land \operatorname{NormedSpace}(\mathbb{R})(X)\Rightarrow \forall y\in \operatorname{JBSelfAlternatingOf}(X),\ \operatorname{selfForgetAlt}(\operatorname{selfAlgebraic}(y))=\operatorname{selfForget}(\operatorname{selfUnderlying}(y))
+tests/GapUnblockJB370/article.tex:31:90: info: claim 4: \forall X\in \mathrm{Type},\ \operatorname{NormedAddCommGroup}(X)\land \operatorname{NormedSpace}(\mathbb{R})(X)\Rightarrow \forall y\in \operatorname{JBSelfAlternatingOf}(X),\ \operatorname{alternatingNormPreserved}(y)
+tests/GapUnblockJB370/article.tex: 0 definitions, 5 claims
+  results: 10 compiled, 0 failed, 0 prose (of 10)
+  all: 10 compiled, 0 failed, 0 prose (of 10)

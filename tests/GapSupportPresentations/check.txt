@@ -1,0 +1,6 @@
+tests/GapSupportPresentations/article.tex:8:41: info: claim 0: \forall x\in \operatorname{FiniteSupportGraphSource},\ \operatorname{FiniteSupportGraphBackward}(\operatorname{FiniteSupportGraphForward}(x))=x
+tests/GapSupportPresentations/article.tex:12:35: info: claim 1: \forall x\in \operatorname{GivenSupportGraphSource},\ \operatorname{GivenSupportGraphBackward}(\operatorname{GivenSupportGraphForward}(x))=x
+tests/GapSupportPresentations/article.tex:16:39: info: claim 2: \forall x\in \operatorname{ChangeSparseBaseSource},\ \operatorname{ChangeSparseBaseBackward}(\operatorname{ChangeSparseBaseForward}(x))=x
+tests/GapSupportPresentations/article.tex: 0 definitions, 3 claims
+  results: 6 compiled, 0 failed, 0 prose (of 6)
+  all: 6 compiled, 0 failed, 0 prose (of 6)

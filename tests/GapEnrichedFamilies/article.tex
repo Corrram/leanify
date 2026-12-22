@@ -1,0 +1,22 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+\section{Passage to underlying categories}
+
+\begin{lemma}\label{underlying}
+Let $V$ be a monoidal category and let $A$ and $B$ be bundled enriched categories over $V$.
+Let $F$ be a functor of enriched categories from $A$ to $B$.
+Let $X$ be an object of the underlying category of $A$. Then the underlying category of $B$ is nonempty as a category.
+\end{lemma}
+
+\begin{lemma}\label{component}
+Let $V$ be a monoidal category and let $A$ and $B$ be bundled enriched categories over $V$.
+Let $F$ be a functor of enriched categories from $A$ to $B$ and let $G$ be a functor of enriched categories from $A$ to $B$.
+Let $H$ be a morphism of enriched functors from $F$ to $G$.
+If $H$ is invertible, then $H$ is componentwise invertible.
+\end{lemma}
+
+\end{document}

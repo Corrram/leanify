@@ -1,0 +1,9 @@
+tests/GapFocalTransfers/article.tex:8:80: info: claim 0: \forall X\in \mathrm{Type},\ \operatorname{Group}(X)\Rightarrow \forall y\in \operatorname{MulTransferSubgroup}(X),\ \operatorname{MulFocalTrivial}(\operatorname{MulFocalTransfer}(y)(1))
+tests/GapFocalTransfers/article.tex:12:132: info: claim 1: \forall X\in \mathrm{Type},\ \operatorname{Group}(X)\Rightarrow \forall y\in \operatorname{MulTransferSubgroup}(X),\ \forall z\in \operatorname{MulTransferPoint}(X)\text{ with }\operatorname{MulTransferPointBaseOf}(y)(z),\ \operatorname{MulFocalInverse}(\operatorname{MulFocalInverse}(z))=z
+tests/GapFocalTransfers/article.tex:16:94: info: claim 2: \forall X\in \mathrm{Type},\ \operatorname{Group}(X)\Rightarrow \forall y\in \operatorname{MulTransferSubgroup}(X),\ \forall z\in X,\ \operatorname{MulFocalInverse}(\operatorname{MulFocalTransfer}(y)(z))=\operatorname{MulFocalTransfer}(y)(z^{-1})
+tests/GapFocalTransfers/article.tex:20:99: info: claim 3: \forall X\in \mathrm{Type},\ \operatorname{AddGroup}(X)\Rightarrow \forall y\in \operatorname{AddTransferSubgroup}(X),\ \operatorname{AddFocalTrivial}(\operatorname{AddFocalTransfer}(y)(0))
+tests/GapFocalTransfers/article.tex:24:160: info: claim 4: \forall X\in \mathrm{Type},\ \operatorname{AddGroup}(X)\Rightarrow \forall y\in \operatorname{AddTransferSubgroup}(X),\ \forall z\in \operatorname{AddTransferPoint}(X)\text{ with }\operatorname{AddTransferPointBaseOf}(y)(z),\ \operatorname{AddFocalInverse}(\operatorname{AddFocalInverse}(z))=z
+tests/GapFocalTransfers/article.tex:28:113: info: claim 5: \forall X\in \mathrm{Type},\ \operatorname{AddGroup}(X)\Rightarrow \forall y\in \operatorname{AddTransferSubgroup}(X),\ \forall z\in X,\ \operatorname{AddFocalInverse}(\operatorname{AddFocalTransfer}(y)(z))=\operatorname{AddFocalTransfer}(y)(-z)
+tests/GapFocalTransfers/article.tex: 0 definitions, 6 claims
+  results: 16 compiled, 0 failed, 0 prose (of 16)
+  all: 16 compiled, 0 failed, 0 prose (of 16)

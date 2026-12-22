@@ -1,0 +1,26 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): the types of topology, geometry, analysis and measure theory that entries of the ledger need (checkpoint 297, batch JB297)
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Lifting charts and acting on fibers}
+
+\begin{lemma}\label{lift}
+Let $X$ be a topological space and let $z$ be an embedded chart sample on $X$. Then the lifted chart value of $z$ equals the original chart value of $z$.
+\end{lemma}
+
+\begin{lemma}\label{fiber}
+Let $z$ be a quotient covering sample. Then $z$ is faithful on the marked fiber.
+\end{lemma}
+
+\begin{lemma}\label{deck}
+Let $z$ be a quotient covering sample. Then $z$ is invariant under its deck transformation.
+\end{lemma}
+
+\end{document}

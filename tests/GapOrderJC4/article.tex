@@ -1,0 +1,38 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): Rows of the ledger (full Mathlib support, round 1, batch JC1): monomial orders, closure operators, upper and lower sets, order ideals, increasing sequences.
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Monomial orders and closures in ordered sets, batch JC1}
+
+\begin{lemma}\label{upperici}
+Let $X$ be a partially ordered set and let $a,b\in X$. Let $B$ be the principal upper set of $a$. Then $b\in B$ if and only if $a\le b$.
+\end{lemma}
+
+\begin{lemma}\label{idealprinc}
+Let $X$ be a partially ordered set and let $a,b\in X$. Let $B$ be the principal order ideal of $a$. Then $b\in B$ if and only if $b\le a$.
+\end{lemma}
+
+\begin{lemma}\label{idealmax}
+Let $X$ be a partially ordered set and let $A$ be a subset of $X$. If $A$ is maximal as an order ideal, then $A$ is proper as an order ideal.
+\end{lemma}
+
+\begin{lemma}\label{idealprime}
+Let $X$ be a partially ordered set and let $A$ be a subset of $X$. If $A$ is prime as an order ideal, then $A$ is an order ideal of $X$.
+\end{lemma}
+
+\begin{lemma}\label{omegasup}
+Let $X$ be an omega-complete partial order and let $x$ be a sequence in $X$ with $x_n\le x_{n+1}$ for every $n\in\mathbb{N}$. Let $s$ be the supremum of the increasing sequence $x$. Then $x_n\le s$ for every $n\in\mathbb{N}$.
+\end{lemma}
+
+\begin{lemma}\label{hyper}
+Let $X$ be an infinite set and let $A$ be a finite subset of $X$. Let $\mathcal{F}$ be the hyperfilter on $X$. Then $A\notin\mathcal{F}$.
+\end{lemma}
+
+\end{document}

@@ -1,0 +1,22 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): the types of topology, geometry, analysis and measure theory that entries of the ledger need (checkpoint 656, batch JB656)
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{A copy with the cofinite topology}
+
+\begin{lemma}\label{point}
+Let $E$ be a topological space and let $z$ be a cofinite topology sample on $E$. Then the point after forgetting the cofinite topology of $z$ equals the original point before the topology change of $z$.
+\end{lemma}
+
+\begin{lemma}\label{inverse}
+Let $E$ be a topological space and let $z$ be a cofinite topology sample on $E$. Then $z$ is compatible with cancellation of the cofinite identification.
+\end{lemma}
+
+\end{document}

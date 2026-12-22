@@ -1,0 +1,8 @@
+tests/GapSetDecompositionBijections/article.tex:8:37: info: claim 0: \forall x\in \operatorname{JBDisjointSetComplement},\ \operatorname{JBDisjointSetComplementProperty}(x)
+tests/GapSetDecompositionBijections/article.tex:12:43: info: claim 1: \forall x\in \operatorname{JBDisjointSetPredicate},\ \operatorname{JBDisjointSetPredicateProperty}(x)
+tests/GapSetDecompositionBijections/article.tex:16:38: info: claim 2: \forall x\in \operatorname{JBDisjointSetPairs},\ \operatorname{JBDisjointSetPairsProperty}(x)
+tests/GapSetDecompositionBijections/article.tex:20:41: info: claim 3: \forall x\in \operatorname{JBDisjointSetUnion},\ \operatorname{JBDisjointSetUnionProperty}(x)
+tests/GapSetDecompositionBijections/article.tex:24:37: info: claim 4: \forall x\in \operatorname{JBDisjointSetDiff},\ \operatorname{JBDisjointSetDiffProperty}(x)
+tests/GapSetDecompositionBijections/article.tex: 0 definitions, 5 claims
+  results: 10 compiled, 0 failed, 0 prose (of 10)
+  all: 10 compiled, 0 failed, 0 prose (of 10)

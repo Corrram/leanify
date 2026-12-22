@@ -1,0 +1,5 @@
+tests/GapReversedCurryingBijections/article.tex:10:73: info: claim 0: \forall X\in \mathrm{Type},\ \operatorname{SmallCategory}(X)\Rightarrow \forall y\in \operatorname{JFRvCrByQCurriedOf}(X),\ \operatorname{RvCrByQReverse}(\operatorname{RvCrByQBundle}(y))=y
+tests/GapReversedCurryingBijections/article.tex:14:72: info: claim 1: \forall X\in \mathrm{Type},\ \operatorname{SmallCategory}(X)\Rightarrow \forall y\in \operatorname{JFRvCrByQProductOf}(X),\ \operatorname{RvCrByQBundle}(\operatorname{RvCrByQReverse}(y))=y
+tests/GapReversedCurryingBijections/article.tex: 0 definitions, 2 claims
+  results: 4 compiled, 0 failed, 0 prose (of 4)
+  all: 4 compiled, 0 failed, 0 prose (of 4)

@@ -1,0 +1,29 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+\section{Underlying maps and homotopy diagonals}
+
+\begin{lemma}\label{Kleisli}
+Let $C$ be a category and let $T$ be a monad on $C$.
+Let $A$ be a Kleisli arrow of $T$. Then $A$ is determined by the underlying Kleisli map.
+\end{lemma}
+
+\begin{lemma}\label{cokleisli}
+Let $C$ be a category and let $T$ be a comonad on $C$.
+Let $A$ be a cokleisli arrow of $T$. Then $A$ is determined by the underlying cokleisli map.
+\end{lemma}
+
+\begin{lemma}\label{left}
+Let $C$ be a preadditive category and let $A$ be a left arrow homotopy in $C$.
+Then $A$ is compatible with the left difference.
+\end{lemma}
+
+\begin{lemma}\label{right}
+Let $C$ be a preadditive category and let $A$ be a right arrow homotopy in $C$.
+Then $A$ is compatible with the right difference.
+\end{lemma}
+
+\end{document}

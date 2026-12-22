@@ -1,0 +1,5 @@
+tests/GapIndecomposableBases/article.tex:8:94: info: claim 0: \forall X\in \mathrm{Type},\ \forall y\in \operatorname{MonoidHeightSystem}(X),\ \forall z\in X\text{ with }\operatorname{MonoidHeightBase}(y)(z),\ \operatorname{MonoidHeightIndices}(y)(z)
+tests/GapIndecomposableBases/article.tex:12:89: info: claim 1: \forall X\in \mathrm{Type},\ \forall y\in \operatorname{AddMonoidHeightSystem}(X),\ \forall z\in X\text{ with }\operatorname{AddMonoidHeightBase}(y)(z),\ \operatorname{AddMonoidHeightIndices}(y)(z)
+tests/GapIndecomposableBases/article.tex: 0 definitions, 2 claims
+  results: 6 compiled, 0 failed, 0 prose (of 6)
+  all: 6 compiled, 0 failed, 0 prose (of 6)

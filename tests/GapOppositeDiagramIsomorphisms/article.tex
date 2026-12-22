@@ -1,0 +1,29 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+\section{Reversing natural diagram isomorphisms}
+
+\begin{lemma}\label{plain}
+Let $C$ be a category and let $A$ be a covariant diagram isomorphism on $C$.
+Then the opposite diagram isomorphism of the opposite diagram isomorphism of $A$ equals $A$.
+\end{lemma}
+
+\begin{lemma}\label{dual}
+Let $C$ be a category and let $A$ be a doubly opposite diagram isomorphism on $C$.
+Then the opposite diagram isomorphism of the opposite diagram isomorphism of $A$ equals $A$.
+\end{lemma}
+
+\begin{lemma}\label{source}
+Let $C$ be a category and let $A$ be a contravariant diagram isomorphism on $C$.
+Then the transposed diagram isomorphism of the transposed diagram isomorphism of $A$ equals $A$.
+\end{lemma}
+
+\begin{lemma}\label{target}
+Let $C$ be a category and let $A$ be an opposite valued diagram isomorphism on $C$.
+Then the transposed diagram isomorphism of the transposed diagram isomorphism of $A$ equals $A$.
+\end{lemma}
+
+\end{document}

@@ -1,0 +1,39 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+\section{Bicategorical Kan choices}
+
+\begin{lemma}\label{existsextension}
+Let $C$ be a bicategory and let $S$ be a bicategorical extension problem in $C$.
+If $S$ is absolutely left solvable, then $S$ is left solvable.
+\end{lemma}
+
+\begin{lemma}\label{kanextension}
+Let $C$ be a bicategory and let $S$ be a solvable extension problem in $C$.
+Then the chosen left extension of $S$ is universal.
+\end{lemma}
+
+\begin{lemma}\label{cellextension}
+Let $C$ be a bicategory and let $S$ be a solvable extension problem in $C$.
+Then the underlying one-cell of the chosen left extension of $S$ equals the chosen extension cell of $S$.
+\end{lemma}
+
+\begin{lemma}\label{existslift}
+Let $C$ be a bicategory and let $S$ be a bicategorical lifting problem in $C$.
+If $S$ is absolutely left solvable, then $S$ is left solvable.
+\end{lemma}
+
+\begin{lemma}\label{kanlift}
+Let $C$ be a bicategory and let $S$ be a solvable lifting problem in $C$.
+Then the chosen left lift of $S$ is universal.
+\end{lemma}
+
+\begin{lemma}\label{celllift}
+Let $C$ be a bicategory and let $S$ be a solvable lifting problem in $C$.
+Then the underlying one-cell of the chosen left lift of $S$ equals the chosen lift cell of $S$.
+\end{lemma}
+
+\end{document}

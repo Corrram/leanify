@@ -1,0 +1,6 @@
+tests/GapUnblockJB221/article.tex:15:86: info: claim 0: \forall x\in \operatorname{JBQuotFixOf},\ \operatorname{quotFold}(\operatorname{quotUnfold}(x))=x
+tests/GapUnblockJB221/article.tex:19:83: info: claim 1: \forall x\in \operatorname{JBQuotLayerOf},\ \operatorname{quotUnfold}(\operatorname{quotFold}(x))=x
+tests/GapUnblockJB221/article.tex:23:86: info: claim 2: \forall x\in \operatorname{JBQuotCofixOf},\ \operatorname{quotRep}(\operatorname{quotObserve}(x))
+tests/GapUnblockJB221/article.tex: 0 definitions, 3 claims
+  results: 6 compiled, 0 failed, 0 prose (of 6)
+  all: 6 compiled, 0 failed, 0 prose (of 6)

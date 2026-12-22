@@ -1,0 +1,26 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): the types of topology, geometry, analysis and measure theory that entries of the ledger need (checkpoint 5, batch JB5)
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Light condensed sets and modules}
+
+\begin{lemma}\label{sequential}
+Let $X$ be a light condensed set. Then the underlying topological space of $X$ is sequential.
+\end{lemma}
+
+\begin{lemma}\label{modules}
+Let $R$ be a ring and let $M$ be a light condensed module over $R$. Then $M$ is discrete if and only if the underlying light condensed set of $M$ is discrete.
+\end{lemma}
+
+\begin{lemma}\label{groups}
+Let $A$ be a light condensed abelian group. Then $A$ is discrete if and only if the underlying light condensed set of $A$ is discrete.
+\end{lemma}
+
+\end{document}

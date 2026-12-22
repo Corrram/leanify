@@ -1,0 +1,29 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+\section{Moving opposition across a diagram}
+
+\begin{lemma}\label{right}
+Let $C$ be a category and let $F$ be a contravariant diagram in $C$.
+Then the left opposite of the right opposite of $F$ equals $F$.
+\end{lemma}
+
+\begin{lemma}\label{left}
+Let $C$ be a category and let $F$ be a diagram in the opposite of $C$.
+Then the right opposite of the left opposite of $F$ equals $F$.
+\end{lemma}
+
+\begin{lemma}\label{both}
+Let $C$ be a category and let $F$ be a diagram in $C$.
+Then the unopposite diagram of the opposite diagram of $F$ equals $F$.
+\end{lemma}
+
+\begin{lemma}\label{neither}
+Let $C$ be a category and let $F$ be a contravariant diagram in the opposite of $C$.
+Then the opposite diagram of the unopposite diagram of $F$ equals $F$.
+\end{lemma}
+
+\end{document}

@@ -1,0 +1,8 @@
+tests/GapUnitProjections/article.tex:8:90: info: claim 0: \forall X\in \mathrm{Type},\ \operatorname{Monoid}(X)\Rightarrow \forall y\in \operatorname{MultiplicativeUnitChoice}(X),\ \forall z\in X,\ \forall s\in X\text{ with }z=\operatorname{MultiplicativeUnitValue}(y)\land s=\operatorname{MultiplicativeUnitInverse}(y),\ z\,s=1
+tests/GapUnitProjections/article.tex:12:78: info: claim 1: \forall X\in \mathrm{Type},\ \operatorname{AddMonoid}(X)\Rightarrow \forall y\in \operatorname{AddUnitsCarrier}(X),\ \operatorname{AddUnit}(\operatorname{AdditiveUnitNegative}(y))
+tests/GapUnitProjections/article.tex:16:97: info: claim 2: \forall X\in \mathrm{Type},\ \operatorname{Group}(X)\Rightarrow \forall Y\in \mathrm{Type},\ \operatorname{Group}(Y)\Rightarrow \forall z\in \operatorname{WreathData}(Y)(X),\ \operatorname{WreathBaseFunction}(\operatorname{WreathInverse}(\operatorname{WreathInverse}(z)))=\operatorname{WreathBaseFunction}(z)
+tests/GapUnitProjections/article.tex:20:65: info: claim 3: \forall X\in \mathrm{Type},\ \operatorname{Field}(X)\Rightarrow \forall y\in \operatorname{RatFunc}(X),\ \operatorname{RationalFractionOfPolynomialFraction}(\operatorname{RationalFractionUnderlying}(y))=y
+tests/GapUnitProjections/article.tex:24:134: info: claim 4: \forall X\in \mathrm{Type},\ \operatorname{CommRing}(X)\Rightarrow \forall Y\in \mathrm{Type},\ \operatorname{LieRing}(Y)\land \operatorname{LieAlgebra}(X)(Y)\Rightarrow \forall z\in \operatorname{LieEquivalenceOnto}(X)(Y),\ \operatorname{FunctionWithTargetBijective}(\operatorname{LieEquivalenceInverseFunction}(z))
+tests/GapUnitProjections/article.tex: 0 definitions, 5 claims
+  results: 13 compiled, 0 failed, 0 prose (of 13)
+  all: 13 compiled, 0 failed, 0 prose (of 13)

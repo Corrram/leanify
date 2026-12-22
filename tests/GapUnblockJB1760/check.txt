@@ -1,0 +1,5 @@
+tests/GapUnblockJB1760/article.tex:15:49: info: claim 0: \operatorname{truncatedPathWindowPoint}=\operatorname{truncatedPathWindowBase}
+tests/GapUnblockJB1760/article.tex:19:49: info: claim 1: \forall x\in \operatorname{JBTruncatedPathWindowOf},\ \operatorname{truncatedPathWindowMap}(x)
+tests/GapUnblockJB1760/article.tex: 0 definitions, 2 claims
+  results: 4 compiled, 0 failed, 0 prose (of 4)
+  all: 4 compiled, 0 failed, 0 prose (of 4)

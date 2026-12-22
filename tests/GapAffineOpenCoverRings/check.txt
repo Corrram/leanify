@@ -1,0 +1,5 @@
+tests/GapAffineOpenCoverRings/article.tex:8:39: info: claim 0: \forall x\in \operatorname{JBAffineCoverCharts},\ \operatorname{JBAffineCoverChartsProperty}(x)
+tests/GapAffineOpenCoverRings/article.tex:12:37: info: claim 1: \forall x\in \operatorname{JBSchemeQuotientLift},\ \operatorname{JBSchemeQuotientLiftProperty}(x)
+tests/GapAffineOpenCoverRings/article.tex: 0 definitions, 2 claims
+  results: 4 compiled, 0 failed, 0 prose (of 4)
+  all: 4 compiled, 0 failed, 0 prose (of 4)

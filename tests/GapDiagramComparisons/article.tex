@@ -1,0 +1,39 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+\section{Universal arrows for small diagrams}
+
+\begin{lemma}\label{lift}
+Let $C$ be a category with limits and let $S$ be a diagram cone in $C$.
+Then the canonical limit lift of $S$ equals the limit comparison map of $S$.
+\end{lemma}
+
+\begin{lemma}\label{desc}
+Let $C$ be a category with colimits and let $S$ be a diagram cocone in $C$.
+Then the canonical colimit descent of $S$ equals the colimit comparison map of $S$.
+\end{lemma}
+
+\begin{lemma}\label{limit}
+Let $C$ be a category with limits and let $S$ be a diagram cone in $C$.
+If $S$ is limiting, then the canonical limit lift of $S$ is an isomorphism.
+\end{lemma}
+
+\begin{lemma}\label{colimit}
+Let $C$ be a category with colimits and let $S$ be a diagram cocone in $C$.
+If $S$ is colimiting, then the canonical colimit descent of $S$ is an isomorphism.
+\end{lemma}
+
+\begin{lemma}\label{limitiso}
+Let $C$ be a category with limits and let $S$ be a diagram isomorphism in $C$.
+Then the limit transport of $S$ is an isomorphism.
+\end{lemma}
+
+\begin{lemma}\label{colimitiso}
+Let $C$ be a category with colimits and let $S$ be a diagram isomorphism in $C$.
+Then the colimit transport of $S$ is an isomorphism.
+\end{lemma}
+
+\end{document}

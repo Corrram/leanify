@@ -1,0 +1,24 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): Maps that keep a further structure, said by an adjective of the map (stage `devices`, 2026-12): star-preserving maps, the elements of the centroid of a ring, and equivariant maps between two sets with a group action.
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Star-preserving, centroid and equivariant maps, batch VA}
+
+\begin{lemma}\label{star}
+Let $R$ and $S$ be star rings and let $f\colon R\to S$ be a ring isomorphism. If $f$ is star-preserving, then the inverse ring isomorphism of $f$ is star-preserving.
+Let $h\colon R\to R$ be a map. If $h$ is centroid-linear, then $h(0)=0$.
+\end{lemma}
+
+\begin{lemma}\label{equivariant}
+Let $G$ and $H$ be groups, let $X$ be an action set over $G$ and let $Y$ be an action set over $H$. Let $\varphi\colon G\to H$ be a map and let $f\colon X\to Y$ be a map. Let $g\in G$ and $x\in X$.
+If $f$ is equivariant along $\varphi$, then $f(g\cdot x)=\varphi(g)\cdot f(x)$.
+\end{lemma}
+
+\end{document}

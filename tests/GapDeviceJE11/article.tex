@@ -1,0 +1,30 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): Simplicial objects, triangulated and derived categories, spectral objects (agent JE): preradicals.
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Homological algebra, batch JE: preradicals}
+
+\begin{lemma}\label{precolonepi}
+Let $C$ be an abelian category. Let $r$ and $s$ be preradicals on $C$. Let $X\in C$. Then the projection of the colon preradical of $r$ and $s$ at $X$ is an epimorphism. Then the canonical morphism to the colon preradical of $r$ and $s$ is a monomorphism.
+\end{lemma}
+
+\begin{lemma}\label{preses}
+Let $C$ be an abelian category. Let $r$ be a preradical on $C$. Let $X,Y,Z\in C$. Let $i\colon Y\to X$ and $q\colon X\to Z$ be morphisms. If the inclusion of $r$ at $X$ is equal to $i$ and the quotient morphism of $r$ at $X$ is equal to $q$, then $i$ is short exact before $q$.
+\end{lemma}
+
+\begin{lemma}\label{precolon}
+Let $C$ be an abelian category. Let $r$, $s$ and $t$ be preradicals on $C$. Let $P,Q,R,X\in C$. Let $u\colon P\to X$, $v\colon P\to Q$, $q\colon X\to R$ and $w\colon Q\to R$ be morphisms. Suppose that $t$ is the colon preradical of $r$ and $s$. Suppose that the inclusion of $t$ at $X$ is equal to $u$. Suppose that the projection of the colon preradical of $r$ and $s$ at $X$ is equal to $v$. Suppose that the quotient morphism of $r$ at $X$ is equal to $q$. Suppose that the inclusion of $s$ at $R$ is equal to $w$. Then $q\circ u=w\circ v$.
+\end{lemma}
+
+\begin{lemma}\label{prezero}
+Let $C$ be an abelian category. Let $r$ be a preradical on $C$. Let $F$ and $G$ be functors from $C$ to $C$. Let $X\in C$. If $F$ is the underlying functor of $r$ and $F(X)$ is a zero object and $G$ is the quotient functor of $r$, then $G(X)$ is isomorphic as an object to $X$.
+\end{lemma}
+
+\end{document}

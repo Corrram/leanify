@@ -1,0 +1,6 @@
+tests/GapArtinianResidueProducts/article.tex:8:51: info: claim 0: \forall x\in \operatorname{JBArtinianResidues0},\ \operatorname{JBArtinianResidues0Property}(x)
+tests/GapArtinianResidueProducts/article.tex:12:43: info: claim 1: \forall x\in \operatorname{JBArtinianResidues1},\ \operatorname{JBArtinianResidues1Property}(x)
+tests/GapArtinianResidueProducts/article.tex:16:46: info: claim 2: \forall x\in \operatorname{JBArtinianResidues2},\ \operatorname{JBArtinianResidues2Property}(x)
+tests/GapArtinianResidueProducts/article.tex: 0 definitions, 3 claims
+  results: 6 compiled, 0 failed, 0 prose (of 6)
+  all: 6 compiled, 0 failed, 0 prose (of 6)

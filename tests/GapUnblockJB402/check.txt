@@ -1,0 +1,8 @@
+tests/GapUnblockJB402/article.tex:15:47: info: claim 0: \forall X\in \mathrm{Type},\ \operatorname{SmallCategory}(X)\land \operatorname{HomotopicalAlgebra.ModelCategory}(X)\Rightarrow \forall y\in X,\ \operatorname{modelWeak}(\operatorname{cofibrantProjection}(y))
+tests/GapUnblockJB402/article.tex:19:75: info: claim 1: \forall X\in \mathrm{Type},\ \operatorname{SmallCategory}(X)\land \operatorname{HomotopicalAlgebra.ModelCategory}(X)\Rightarrow \forall y\in \operatorname{JBModelArrowOf}(X),\ \operatorname{modelWeak}(\operatorname{cofibrantArrow}(y))\Leftrightarrow \operatorname{modelWeak}(y)
+tests/GapUnblockJB402/article.tex:23:77: info: claim 2: \forall X\in \mathrm{Type},\ \operatorname{SmallCategory}(X)\land \operatorname{HomotopicalAlgebra.ModelCategory}(X)\Rightarrow \forall y\in \operatorname{JBModelLocalizationOf}(X),\ \operatorname{cofibrantSubLocalization}(y)
+tests/GapUnblockJB402/article.tex:27:77: info: claim 3: \forall X\in \mathrm{Type},\ \operatorname{SmallCategory}(X)\land \operatorname{HomotopicalAlgebra.ModelCategory}(X)\Rightarrow \forall y\in \operatorname{JBModelLocalizationOf}(X),\ \operatorname{cofibrantCompLocalization}(y)
+tests/GapUnblockJB402/article.tex:31:77: info: claim 4: \forall X\in \mathrm{Type},\ \operatorname{SmallCategory}(X)\land \operatorname{HomotopicalAlgebra.ModelCategory}(X)\Rightarrow \forall y\in \operatorname{JBModelLocalizationOf}(X),\ \operatorname{cofibrantFactor}(y)
+tests/GapUnblockJB402/article.tex: 0 definitions, 5 claims
+  results: 10 compiled, 0 failed, 0 prose (of 10)
+  all: 10 compiled, 0 failed, 0 prose (of 10)

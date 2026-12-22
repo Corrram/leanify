@@ -1,0 +1,5 @@
+tests/GapPrintedExpressions/article.tex:8:97: info: claim 0: \forall x\in \operatorname{PrintedProductExpressionData},\ \forall y\in \operatorname{NaturalProductExpression},\ \forall z\in \operatorname{NaturalProductExpression}\text{ with }x=\operatorname{PrintedProductExpression}(\operatorname{ProductExpressionCombine}(y)(z)),\ \operatorname{ProductExpressionCompound}(x)
+tests/GapPrintedExpressions/article.tex:12:89: info: claim 1: \forall x\in \operatorname{PrintedSumExpressionData},\ \forall y\in \operatorname{NaturalSumExpression},\ \forall z\in \operatorname{NaturalSumExpression}\text{ with }x=\operatorname{PrintedSumExpression}(\operatorname{SumExpressionCombine}(y)(z)),\ \operatorname{SumExpressionCompound}(x)
+tests/GapPrintedExpressions/article.tex: 0 definitions, 2 claims
+  results: 6 compiled, 0 failed, 0 prose (of 6)
+  all: 6 compiled, 0 failed, 0 prose (of 6)

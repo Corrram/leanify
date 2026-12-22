@@ -1,0 +1,5 @@
+tests/GapModuleActions/article.tex:8:153: info: claim 0: \forall X\in \mathrm{Type},\ \operatorname{Monoid}(X)\Rightarrow \forall Y\in \mathrm{Type},\ \operatorname{Ring}(Y)\Rightarrow \forall z\in \operatorname{ModuleActionData}(Y)(X),\ \forall s\in \operatorname{ModuleActionVector}(Y)(X)\text{ with }\operatorname{ModuleActionVectorBaseOf}(z)(s),\ \operatorname{ModulePointRep}(\operatorname{ModuleActionPoint}(s))=\operatorname{ModuleActionRep}(z)
+tests/GapModuleActions/article.tex:12:167: info: claim 1: \forall X\in \mathrm{Type},\ \operatorname{Monoid}(X)\Rightarrow \forall Y\in \mathrm{Type},\ \operatorname{Ring}(Y)\Rightarrow \forall z\in \operatorname{ModuleActionData}(Y)(X),\ \forall s\in \operatorname{ModuleActionVector}(Y)(X)\text{ with }\operatorname{ModuleActionVectorBaseOf}(z)(s),\ \forall t\in X,\ \operatorname{ModuleActionPointZero}(s)\Rightarrow \operatorname{ModuleActionPointZero}(\operatorname{ModuleActionValue}(s)(t))
+tests/GapModuleActions/article.tex: 0 definitions, 2 claims
+  results: 9 compiled, 0 failed, 0 prose (of 9)
+  all: 9 compiled, 0 failed, 0 prose (of 9)

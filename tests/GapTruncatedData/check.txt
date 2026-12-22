@@ -1,0 +1,6 @@
+tests/GapTruncatedData/article.tex:8:38: info: claim 0: \forall X\in \mathrm{Type},\ \forall y\in X,\ \forall z\in X,\ \operatorname{TruncatedImage}(y)=\operatorname{TruncatedImage}(z)
+tests/GapTruncatedData/article.tex:12:94: info: claim 1: \forall X\in \mathrm{Type},\ \forall y\in \operatorname{SetSemiringCarrier}(X),\ \forall z\in X\to \mathrm{Prop}\text{ with }(\forall s\in X,\ z(s)\Leftrightarrow \operatorname{SetUnderlyingSubset}(y)(s)),\ \operatorname{SetAsElement}(z)=y
+tests/GapTruncatedData/article.tex:16:91: info: claim 2: \forall X\in \mathrm{Type},\ \forall y\in X,\ \forall z\in \operatorname{AdditiveDomainCarrier}(X)\text{ with }z=\operatorname{AdditiveDomainCopy}(y),\ \operatorname{AdditiveDomainValue}(z)=y
+tests/GapTruncatedData/article.tex: 0 definitions, 3 claims
+  results: 7 compiled, 0 failed, 0 prose (of 7)
+  all: 7 compiled, 0 failed, 0 prose (of 7)

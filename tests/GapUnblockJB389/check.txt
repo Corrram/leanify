@@ -1,0 +1,8 @@
+tests/GapUnblockJB389/article.tex:15:74: info: claim 0: \forall X\in \mathrm{Type},\ \operatorname{CommRing}(X)\Rightarrow \operatorname{tensorHomPair}=\operatorname{tensorArrowMap}
+tests/GapUnblockJB389/article.tex:19:78: info: claim 1: \forall X\in \mathrm{Type},\ \operatorname{CommRing}(X)\Rightarrow \forall y\in \operatorname{JBTensorOperatorOf}(X),\ \operatorname{tensorArrowLeft}(y)=\operatorname{tensorArrowMap}(\operatorname{tensorIdentityLeft}(y))
+tests/GapUnblockJB389/article.tex:23:78: info: claim 2: \forall X\in \mathrm{Type},\ \operatorname{CommRing}(X)\Rightarrow \forall y\in \operatorname{JBTensorOperatorOf}(X),\ \operatorname{tensorArrowRight}(y)=\operatorname{tensorArrowMap}(\operatorname{tensorIdentityRight}(y))
+tests/GapUnblockJB389/article.tex:27:85: info: claim 3: \forall X\in \mathrm{Type},\ \operatorname{CommRing}(X)\Rightarrow \forall y\in \operatorname{JBTensorMarkedOpOf}(X),\ \operatorname{tensorMarkedLeft}(y)
+tests/GapUnblockJB389/article.tex:31:85: info: claim 4: \forall X\in \mathrm{Type},\ \operatorname{CommRing}(X)\Rightarrow \forall y\in \operatorname{JBTensorMarkedOpOf}(X),\ \operatorname{tensorMarkedRight}(y)
+tests/GapUnblockJB389/article.tex: 0 definitions, 5 claims
+  results: 10 compiled, 0 failed, 0 prose (of 10)
+  all: 10 compiled, 0 failed, 0 prose (of 10)

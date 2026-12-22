@@ -1,0 +1,25 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+\section{Retractions and endomorphisms}
+
+\begin{lemma}\label{split}
+Let $B$ be a bicategory and let $R$ be a one-cell retraction in $B$.
+Then $R$ is split at the source.
+\end{lemma}
+
+\begin{lemma}\label{pith}
+Let $B$ be a bicategory and let $X\in B$.
+Let $P$ be a pith object of $B$.
+If $P$ is the pith representative of $X$, then the ambient object of $P$ is $X$.
+\end{lemma}
+
+\begin{lemma}\label{comonad}
+Let $B$ be a bicategory and let $A$ be a bicategorical comonad in $B$.
+Let $f$ be a one-cell in $B$. If $f$ is the underlying cell of $A$, then $f$ is endomorphic.
+\end{lemma}
+
+\end{document}

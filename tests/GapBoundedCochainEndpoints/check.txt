@@ -1,0 +1,5 @@
+tests/GapBoundedCochainEndpoints/article.tex:8:47: info: claim 0: \forall x\in \operatorname{JBCochainEndpoint0},\ \operatorname{JBCochainEndpoint0Property}(x)
+tests/GapBoundedCochainEndpoints/article.tex:12:43: info: claim 1: \forall x\in \operatorname{JBCochainEndpoint1},\ \operatorname{JBCochainEndpoint1Property}(x)
+tests/GapBoundedCochainEndpoints/article.tex: 0 definitions, 2 claims
+  results: 4 compiled, 0 failed, 0 prose (of 4)
+  all: 4 compiled, 0 failed, 0 prose (of 4)

@@ -1,0 +1,8 @@
+tests/GapQuaternionCoordinatePairs/article.tex:8:69: info: claim 0: \forall X\in \mathrm{Type},\ \operatorname{CommRing}(X)\Rightarrow \operatorname{ClassicalQuaternionTuple}=\operatorname{ClassicalQuaternionProduct}
+tests/GapQuaternionCoordinatePairs/article.tex:12:69: info: claim 1: \forall X\in \mathrm{Type},\ \operatorname{CommRing}(X)\Rightarrow \operatorname{ClassicalQuaternionOpposite}=\operatorname{ClassicalQuaternionStar}
+tests/GapQuaternionCoordinatePairs/article.tex:16:81: info: claim 2: \forall X\in \mathrm{Type},\ \operatorname{CommRing}(X)\Rightarrow \operatorname{GeneralQuaternionTuple}=\operatorname{GeneralQuaternionProduct}
+tests/GapQuaternionCoordinatePairs/article.tex:20:81: info: claim 3: \forall X\in \mathrm{Type},\ \operatorname{CommRing}(X)\Rightarrow \operatorname{GeneralQuaternionAdditive}=\operatorname{GeneralQuaternionProduct}
+tests/GapQuaternionCoordinatePairs/article.tex:24:81: info: claim 4: \forall X\in \mathrm{Type},\ \operatorname{CommRing}(X)\Rightarrow \operatorname{GeneralQuaternionOpposite}=\operatorname{GeneralQuaternionStar}
+tests/GapQuaternionCoordinatePairs/article.tex: 0 definitions, 5 claims
+  results: 10 compiled, 0 failed, 0 prose (of 10)
+  all: 10 compiled, 0 failed, 0 prose (of 10)

@@ -1,0 +1,28 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): The types that blocked rows of the ledger, team A (batch JA, checkpoint 4): The canonical bilinear form of a root system.
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{The canonical bilinear form of a root system}
+
+Throughout, let $K$ be a field and let $V$ be a vector space over $K$. Let $\Phi$ be a root system in $V$.
+
+\begin{lemma}\label{rfsym}
+Let $B$ be the canonical bilinear form of the root system $\Phi$ and let $x,y\in V$. Then $B(x,y)=B(y,x)$.
+\end{lemma}
+
+\begin{lemma}\label{rfinv}
+Let $B$ be the canonical bilinear form of the root system $\Phi$. Let $\alpha\in\Phi$ and let $s$ be the reflection in the root $\alpha$ of $\Phi$. Then $B(s(x),s(y))=B(x,y)$ for all $x,y\in V$.
+\end{lemma}
+
+\begin{lemma}\label{rfcoroot}
+Let $B$ be the canonical bilinear form of the root system $\Phi$. Let $\alpha\in\Phi$ and let $f$ be the coroot of $\alpha$ in $\Phi$. Then $B(\alpha,\alpha)f(x)=2B(\alpha,x)$ for all $x\in V$.
+\end{lemma}
+
+\end{document}

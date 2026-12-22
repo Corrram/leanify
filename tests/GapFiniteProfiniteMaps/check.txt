@@ -1,0 +1,5 @@
+tests/GapFiniteProfiniteMaps/article.tex:8:49: info: claim 0: \forall x\in \operatorname{FullPointAssignment},\ \operatorname{FullPointRestriction}(\operatorname{FullPointExtension}(x))=x
+tests/GapFiniteProfiniteMaps/article.tex:12:55: info: claim 1: \forall x\in \operatorname{LightPointAssignment},\ \operatorname{LightPointRestriction}(\operatorname{LightPointExtension}(x))=x
+tests/GapFiniteProfiniteMaps/article.tex: 0 definitions, 2 claims
+  results: 4 compiled, 0 failed, 0 prose (of 4)
+  all: 4 compiled, 0 failed, 0 prose (of 4)

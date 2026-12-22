@@ -1,0 +1,42 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab={types,complex}]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): the types of topology, geometry, analysis and measure theory that entries of the ledger need (round 1, batch JB1)
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Types of geometry, analysis and measure theory}
+
+\begin{lemma}\label{hurwitzsplit}
+Let $a$ be a real number and let $s$ be a complex number with $s\ne1$. Let $u$ be the even hurwitz zeta function of $a$ at $s$ and let $v$ be the odd hurwitz zeta function of $a$ at $s$. Then the hurwitz zeta function of $a$ at $s$ is $u+v$.
+\end{lemma}
+
+\begin{lemma}\label{hurwitzeven}
+Let $a$ be a real number and let $s$ be a complex number with $s\ne1$. Then the even hurwitz zeta function of $-a$ at $s$ is the even hurwitz zeta function of $a$ at $s$.
+\end{lemma}
+
+\begin{lemma}\label{hurwitzcompleted}
+Let $a$ be a real number and let $s$ be a complex number with $s\ne0$ and $s\ne1$. Then the completed even hurwitz zeta function of $a$ at $1-s$ is the completed cosine zeta function of $a$ at $s$.
+\end{lemma}
+
+\begin{lemma}\label{hurwitzcompletedodd}
+Let $a$ be a real number and let $s$ be a complex number. Then the completed odd hurwitz zeta function of $a$ at $1-s$ is the completed sine zeta function of $a$ at $s$.
+\end{lemma}
+
+\begin{lemma}\label{coszetaatzero}
+Let $a$ be a real number. Then the cosine zeta function of $a$ at $0$ is $-\frac12$.
+\end{lemma}
+
+\begin{lemma}\label{expzeta}
+Let $a$ be a real number and let $s$ be a complex number with $s\ne1$. Let $c$ be the cosine zeta function of $a$ at $s$ and let $d$ be the sine zeta function of $a$ at $s$. Let $e$ be the exponential zeta function of $a$ at $s$. Then $e=c+id$.
+\end{lemma}
+
+\begin{lemma}\label{charactermultiplicative}
+Let $A$ be a complex Banach algebra. Let $f\colon A\to\mathbb{C}$ be a continuous character. Then $f(1)=1$.
+\end{lemma}
+
+\end{document}

@@ -1,3 +1,4 @@
+import {readFileSync} from 'node:fs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {sourcePin, mathRegions, markSentences, sentenceStatus, validateReport, renderCompiledArticle, renderCompiledReader, inspectorData, coverage, levels, readingLines, renderReading} from '../reader/reader.mjs';
@@ -282,4 +283,29 @@ test('the two levels: the results first, and a sentence that is not read outside
   const html = bar(page(inStatement));
   assert.match(html, /class="lm-alert lm-failed" data-step="failed"[^>]*>.*?<\/span>1 not compiled</);
   assert(!html.includes('lm-results') && !html.includes('lm-quiet'));
+});
+
+test('bibliography credits remain separate from the proof graph', () => {
+  const r = report();
+  r.claims[0].attribution = ['Smith', 'Jones'];
+  const claim = inspectorData(r)[1].claims[0];
+  assert.deepEqual(claim.attribution, ['Smith', 'Jones']);
+  assert.deepEqual(claim.cites, []);
+  assert.deepEqual(claim.premises.map(p => p.claim), [1]);
+  assert.equal(claim.status, 'text');
+});
+
+test('cited results in the compiled article still need proofs', () => {
+  const r = JSON.parse(readFileSync(new URL('./ProseForms/article.leanify.json', import.meta.url), 'utf8'));
+  const credited = r.claims.filter(c => c.attribution);
+  assert.deepEqual(credited.map(c => c.attribution), [['Smith'], ['Algebra', 'Roots'], ['Squares']]);
+  for (const c of credited) {
+    assert.equal(c.status, 'unverified');
+    assert.deepEqual(c.cites, []);
+    assert.deepEqual(c.premises, []);
+    assert.deepEqual(c.rests, []);
+  }
+  const local = r.claims.find(c => c.cites.includes('positive'));
+  assert.equal(local.attribution, undefined);
+  assert.equal(local.status, 'unverified');
 });

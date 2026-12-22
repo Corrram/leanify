@@ -1,0 +1,6 @@
+tests/GapUnblockJB438/article.tex:15:86: info: claim 0: \forall X\in \mathrm{Type},\ \operatorname{AddGroup}(X)\Rightarrow \forall y\in \operatorname{JBAddMeasuredActionOf}(X),\ \operatorname{addFilterFoelner}(\operatorname{addMaxFoelner}(y))
+tests/GapUnblockJB438/article.tex:19:76: info: claim 1: \forall X\in \mathrm{Type},\ \operatorname{AddGroup}(X)\Rightarrow \forall y\in \operatorname{JBAddActionNetOf}(X),\ \operatorname{addNetFoelner}(y)\Leftrightarrow \operatorname{addNetConverges}(y)
+tests/GapUnblockJB438/article.tex:23:76: info: claim 2: \forall X\in \mathrm{Type},\ \operatorname{AddGroup}(X)\Rightarrow \forall y\in \operatorname{JBAddActionNetOf}(X),\ \operatorname{addNetFoelner}(y)\Leftrightarrow \operatorname{addFilterRefines}(\operatorname{addNetFilter}(y))
+tests/GapUnblockJB438/article.tex: 0 definitions, 3 claims
+  results: 6 compiled, 0 failed, 0 prose (of 6)
+  all: 6 compiled, 0 failed, 0 prose (of 6)

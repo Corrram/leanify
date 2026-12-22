@@ -1,0 +1,5 @@
+tests/GapHomologyMaps/article.tex:12:1: info: claim 0: \forall X\in \mathrm{Type},\ \operatorname{SmallCategory}(X)\land \operatorname{CategoryTheory.Limits.HasZeroMorphisms}(X)\Rightarrow \forall y\in \operatorname{JFLeftSCMorphismOf}(X),\ \forall z\in \operatorname{JFLeftSCMapsOf}(X)\text{ with }\operatorname{LeftSCMapsFor}(y)(z),\ \forall s\in \operatorname{JFLeftSCMapsOf}(X)\text{ with }\operatorname{LeftSCMapsFor}(y)(s),\ z=s
+tests/GapHomologyMaps/article.tex:18:1: info: claim 1: \forall X\in \mathrm{Type},\ \operatorname{SmallCategory}(X)\land \operatorname{CategoryTheory.Limits.HasZeroMorphisms}(X)\Rightarrow \forall y\in \operatorname{JFRightSCMorphismOf}(X),\ \forall z\in \operatorname{JFRightSCMapsOf}(X)\text{ with }\operatorname{RightSCMapsFor}(y)(z),\ \forall s\in \operatorname{JFRightSCMapsOf}(X)\text{ with }\operatorname{RightSCMapsFor}(y)(s),\ z=s
+tests/GapHomologyMaps/article.tex: 0 definitions, 2 claims
+  results: 8 compiled, 0 failed, 0 prose (of 8)
+  all: 8 compiled, 0 failed, 0 prose (of 8)

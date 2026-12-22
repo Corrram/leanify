@@ -1,0 +1,9 @@
+tests/GapMonoidCoefficientIsomorphisms/article.tex:8:128: info: claim 0: \forall X\in \mathrm{Type},\ \operatorname{Monoid}(X)\Rightarrow \forall Y\in \mathrm{Type},\ \operatorname{CommRing}(Y)\Rightarrow \operatorname{MulSeriesCoeffLinear}=\operatorname{MulSeriesCoeffFamily}
+tests/GapMonoidCoefficientIsomorphisms/article.tex:12:128: info: claim 1: \forall X\in \mathrm{Type},\ \operatorname{Monoid}(X)\Rightarrow \forall Y\in \mathrm{Type},\ \operatorname{CommRing}(Y)\Rightarrow \operatorname{MulSeriesCoeffAdd}=\operatorname{MulSeriesCoeffFamily}
+tests/GapMonoidCoefficientIsomorphisms/article.tex:16:128: info: claim 2: \forall X\in \mathrm{Type},\ \operatorname{Monoid}(X)\Rightarrow \forall Y\in \mathrm{Type},\ \operatorname{CommRing}(Y)\Rightarrow \forall z\in \operatorname{MulSeriesOnSubset}(X)(Y),\ \operatorname{MulSeriesSupportedRecovery}(z)=z
+tests/GapMonoidCoefficientIsomorphisms/article.tex:20:148: info: claim 3: \forall X\in \mathrm{Type},\ \operatorname{AddMonoid}(X)\Rightarrow \forall Y\in \mathrm{Type},\ \operatorname{CommRing}(Y)\Rightarrow \operatorname{AddSeriesCoeffLinear}=\operatorname{AddSeriesCoeffFamily}
+tests/GapMonoidCoefficientIsomorphisms/article.tex:24:148: info: claim 4: \forall X\in \mathrm{Type},\ \operatorname{AddMonoid}(X)\Rightarrow \forall Y\in \mathrm{Type},\ \operatorname{CommRing}(Y)\Rightarrow \operatorname{AddSeriesCoeffAdd}=\operatorname{AddSeriesCoeffFamily}
+tests/GapMonoidCoefficientIsomorphisms/article.tex:28:148: info: claim 5: \forall X\in \mathrm{Type},\ \operatorname{AddMonoid}(X)\Rightarrow \forall Y\in \mathrm{Type},\ \operatorname{CommRing}(Y)\Rightarrow \forall z\in \operatorname{AddSeriesOnSubset}(X)(Y),\ \operatorname{AddSeriesSupportedRecovery}(z)=z
+tests/GapMonoidCoefficientIsomorphisms/article.tex: 0 definitions, 6 claims
+  results: 18 compiled, 0 failed, 0 prose (of 18)
+  all: 18 compiled, 0 failed, 0 prose (of 18)

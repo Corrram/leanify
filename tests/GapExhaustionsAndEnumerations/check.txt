@@ -1,0 +1,7 @@
+tests/GapExhaustionsAndEnumerations/article.tex:8:47: info: claim 0: \forall x\in \operatorname{JBExhaustiveStages},\ \operatorname{JBExhaustiveStagesProperty}(x)
+tests/GapExhaustionsAndEnumerations/article.tex:12:41: info: claim 1: \forall x\in \operatorname{JBFiniteEnumerationValues},\ \operatorname{JBFiniteEnumerationValuesProperty}(x)
+tests/GapExhaustionsAndEnumerations/article.tex:16:42: info: claim 2: \forall x\in \operatorname{JBWellOrderPresentation},\ \operatorname{JBWellOrderPresentationProperty}(x)
+tests/GapExhaustionsAndEnumerations/article.tex:20:36: info: claim 3: \forall x\in \operatorname{JBPreSetFamily},\ \operatorname{JBPreSetFamilyProperty}(x)
+tests/GapExhaustionsAndEnumerations/article.tex: 0 definitions, 4 claims
+  results: 8 compiled, 0 failed, 0 prose (of 8)
+  all: 8 compiled, 0 failed, 0 prose (of 8)

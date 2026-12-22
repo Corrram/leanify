@@ -1,0 +1,9 @@
+tests/GapQuotientScalarMaps/article.tex:8:94: info: claim 0: \forall X\in \mathrm{Type},\ \operatorname{CommRing}(X)\Rightarrow \forall y\in \operatorname{QuotientAlgebraMap}(X),\ \operatorname{ExtendQuotientAlgebraMap}(\operatorname{RestrictQuotientAlgebraMap}(y))=y
+tests/GapQuotientScalarMaps/article.tex:12:93: info: claim 1: \forall X\in \mathrm{Type},\ \operatorname{CommRing}(X)\Rightarrow \forall y\in \operatorname{QuotientAlgebraEquiv}(X),\ \operatorname{ExtendQuotientAlgebraEquiv}(\operatorname{RestrictQuotientAlgebraEquiv}(y))=y
+tests/GapQuotientScalarMaps/article.tex:16:94: info: claim 2: \forall X\in \mathrm{Type},\ \operatorname{CommRing}(X)\Rightarrow \forall y\in \operatorname{QuotientAlgebraEnd}(X),\ \operatorname{ExtendQuotientAlgebraEnd}(\operatorname{RestrictQuotientAlgebraEnd}(y))=y
+tests/GapQuotientScalarMaps/article.tex:20:94: info: claim 3: \forall X\in \mathrm{Type},\ \operatorname{CommRing}(X)\Rightarrow \forall y\in \operatorname{QuotientAlgebraAuto}(X),\ \operatorname{ExtendQuotientAlgebraAuto}(\operatorname{RestrictQuotientAlgebraAuto}(y))=y
+tests/GapQuotientScalarMaps/article.tex:24:83: info: claim 4: \forall X\in \mathrm{Type},\ \operatorname{CommRing}(X)\Rightarrow \forall y\in \operatorname{QuotientLinearMap}(X),\ \operatorname{ExtendQuotientLinearMap}(\operatorname{RestrictQuotientLinearMap}(y))=y
+tests/GapQuotientScalarMaps/article.tex:28:91: info: claim 5: \forall X\in \mathrm{Type},\ \operatorname{CommRing}(X)\Rightarrow \forall y\in \operatorname{QuotientLinearEquiv}(X),\ \operatorname{ExtendQuotientLinearEquiv}(\operatorname{RestrictQuotientLinearEquiv}(y))=y
+tests/GapQuotientScalarMaps/article.tex: 0 definitions, 6 claims
+  results: 12 compiled, 0 failed, 0 prose (of 12)
+  all: 12 compiled, 0 failed, 0 prose (of 12)

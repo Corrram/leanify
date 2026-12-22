@@ -1,0 +1,34 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): the types of topology, geometry, analysis and measure theory that entries of the ledger need (checkpoint 126, batch JB126)
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Tensor products of subalgebras}
+
+\begin{lemma}\label{onto}
+Let $K$ be a field and let $p$ be a subalgebra tensor pair over $K$. Then $p$ is surjective onto the join under multiplication.
+\end{lemma}
+
+\begin{lemma}\label{product}
+Let $K$ be a field and let $p$ be a subalgebra tensor factor pair over $K$. Then the tensor multiplication image of $p$ equals the ambient product of $p$.
+\end{lemma}
+
+\begin{lemma}\label{left}
+Let $K$ be a field and let $p$ be a subalgebra element over $K$. Then the left scalar contraction of the left unit insertion of $p$ equals $p$.
+\end{lemma}
+
+\begin{lemma}\label{right}
+Let $K$ be a field and let $p$ be a subalgebra element over $K$. Then the right scalar contraction of the right unit insertion of $p$ equals $p$.
+\end{lemma}
+
+\begin{lemma}\label{linear}
+Let $K$ be a field and let $p$ be a commutative algebra tensor over $K$. Then the algebra transport to the ranges of $p$ equals the linear transport to the ranges of $p$.
+\end{lemma}
+
+\end{document}

@@ -1,0 +1,6 @@
+tests/GapLatticeStructureRestrictions/article.tex:8:61: info: claim 0: \forall x\in \operatorname{JBForgetBoundedLatticeHom},\ \operatorname{JBForgetBoundedLatticeHomProperty}(x)
+tests/GapLatticeStructureRestrictions/article.tex:12:62: info: claim 1: \forall x\in \operatorname{JBForgetCompleteLatticeHom},\ \operatorname{JBForgetCompleteLatticeHomProperty}(x)
+tests/GapLatticeStructureRestrictions/article.tex:16:51: info: claim 2: \forall x\in \operatorname{JBForgetFrameHom},\ \operatorname{JBForgetFrameHomProperty}(x)
+tests/GapLatticeStructureRestrictions/article.tex: 0 definitions, 3 claims
+  results: 6 compiled, 0 failed, 0 prose (of 6)
+  all: 6 compiled, 0 failed, 0 prose (of 6)

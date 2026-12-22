@@ -1,0 +1,8 @@
+tests/GapUnblockJB936/article.tex:15:82: info: claim 0: \forall X\in \mathrm{Type},\ \operatorname{UniformSpace}(X)\Rightarrow \operatorname{completionPairValue}=\operatorname{completionPairBase}
+tests/GapUnblockJB936/article.tex:19:82: info: claim 1: \forall X\in \mathrm{Type},\ \operatorname{UniformSpace}(X)\Rightarrow \forall y\in \operatorname{JBCompletionPairOf}(X),\ \operatorname{completionPairComparison}(y)
+tests/GapUnblockJB936/article.tex:23:82: info: claim 2: \forall X\in \mathrm{Type},\ \operatorname{UniformSpace}(X)\Rightarrow \forall y\in \operatorname{JBCompletionPairOf}(X),\ \operatorname{completionPairInverse}(y)
+tests/GapUnblockJB936/article.tex:27:82: info: claim 3: \forall X\in \mathrm{Type},\ \operatorname{UniformSpace}(X)\Rightarrow \forall y\in \operatorname{JBCompletionPairOf}(X),\ \operatorname{completionPairMap}(y)
+tests/GapUnblockJB936/article.tex:31:82: info: claim 4: \forall X\in \mathrm{Type},\ \operatorname{UniformSpace}(X)\Rightarrow \forall y\in \operatorname{JBCompletionPairOf}(X),\ \operatorname{completionPairEquiv}(y)
+tests/GapUnblockJB936/article.tex: 0 definitions, 5 claims
+  results: 10 compiled, 0 failed, 0 prose (of 10)
+  all: 10 compiled, 0 failed, 0 prose (of 10)

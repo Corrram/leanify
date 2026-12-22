@@ -1,0 +1,26 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): the types of topology, geometry, analysis and measure theory that entries of the ledger need (checkpoint 32, batch JB32)
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Reproducing kernels}
+
+\begin{lemma}\label{seed}
+Let $X$ be a set and let $f$ be a finite formal kernel combination on $X$. Then the completion image of $f$ is associated with the original reproducing kernel.
+\end{lemma}
+
+\begin{lemma}\label{kernel}
+Let $X$ be a set and let $f$ be an element of a real kernel completion on $X$. Then $f$ is associated with the original reproducing kernel.
+\end{lemma}
+
+\begin{lemma}\label{sum}
+Let $X$ be a set and let $f$ be an element of a sum of two real kernel completions on $X$. Then $f$ is decomposable with additive squared norms.
+\end{lemma}
+
+\end{document}

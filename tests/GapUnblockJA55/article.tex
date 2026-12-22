@@ -1,0 +1,24 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): The types that blocked rows of the ledger, team A (batch JA, checkpoint 3): Filtrations by submodules.
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Filtrations by submodules}
+
+Throughout, let $R$ be a commutative ring and let $M$ be a module over $R$.
+
+\begin{lemma}\label{filstable}
+Let $I$ be an ideal of $R$ and let $N$ be a submodule of $M$. Then the adic filtration of $N$ for the ideal $I$ is a stable filtration for $I$.
+\end{lemma}
+
+\begin{lemma}\label{filsmul}
+Let $I$ be an ideal of $R$. Let $(N_k)$ be a sequence of subsets of $M$. Let $a\in I$, let $k\in\mathbb{N}$ and let $m\in N_k$. If $N$ is a filtration for $I$, then $am\in N_{k+1}$.
+\end{lemma}
+
+\end{document}

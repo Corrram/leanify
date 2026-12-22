@@ -1,0 +1,31 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+\begin{lemma}\label{image}
+Let $R$ be a commutative ring and let $X$ be a module over $R$. Let $P$ be a choice of quadratic form on $X$ over $R$. Let $Q$ be a choice of quadratic form on $X$ over $R$. Let $f$ be an isometry of forms from $P$ to $Q$. Let $x,y\in X$. If $y$ equals the linear image of $x$ under $f$, then the quadratic value of $Q$ at $y$ equals the quadratic value of $P$ at $x$.
+\end{lemma}
+
+\begin{lemma}\label{linear}
+Let $R$ be a commutative ring and let $X$ be a module over $R$. Let $P$ be a choice of quadratic form on $X$ over $R$. Let $Q$ be a choice of quadratic form on $X$ over $R$. Let $f$ be an isometric equivalence of forms from $P$ to $Q$. Then the underlying linear function of $f$ is bijective.
+\end{lemma}
+
+\begin{lemma}\label{dual}
+Let $K$ be a field and let $V$ be a vector space over $K$. Let $P$ be a root pairing on $V$ over $K$. Let $Q$ be a root pairing on $V$ over $K$. Let $f$ be an equivalence of root pairings from $P$ to $Q$. Then the coweight map of $f$ is bijective on the dual.
+\end{lemma}
+
+\begin{lemma}\label{component}
+Let $R$ be a commutative ring and let $X$ be a Lie algebra over $R$. Let $D$ be a derivation action of $X$ over $R$. Let $u$ be an element of the semidirect sum of $D$ and let $x\in X$. If $u$ is the canonical lift of $x$ under $D$, then the kernel component of $u$ is zero in the kernel.
+\end{lemma}
+
+\begin{lemma}\label{adjoint}
+Let $R$ be a commutative ring and let $X$ be a Lie algebra over $R$. Let $f$ be an automorphism of the adjoint module of $X$ over $R$. Then the underlying module function of $f$ is bijective.
+\end{lemma}
+
+\begin{lemma}\label{etale}
+Let $R$ be a commutative ring and let $X$ be a commutative algebra over $R$. Let $P$ be a standard etale presentation of $X$ over $R$. Then the distinguished generator of $P$ is integral over $R$.
+\end{lemma}
+
+\end{document}

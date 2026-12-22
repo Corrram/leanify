@@ -1,0 +1,18 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): Homological algebra and simplicial sets (agent JE, checkpoint 4): double complexes.
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Homological algebra, batch JE: double complexes}
+
+\begin{lemma}\label{dcobj}
+Let $C$ be a preadditive category. Let $K$ and $L$ be double complexes in $C$. Let $X,Y,Z,W\in C$. Let $u\colon X\to Y$, $v\colon Y\to Z$, $a\colon X\to W$ and $b\colon W\to Z$ be morphisms. Let $p$ and $q$ be integers. If $L$ is the transpose of $K$, then the object of $L$ in bidegree $p$ and $q$ is equal to the object of $K$ in bidegree $q$ and $p$. If $L$ is the transpose of $K$, then the horizontal differential of $L$ in bidegree $p$ and $q$ is equal to the vertical differential of $K$ in bidegree $q$ and $p$. If $L$ is the transpose of $K$, then $K$ is the transpose of $L$. If $u$ is the horizontal differential of $K$ in bidegree $p$ and $q$ and $v$ is the horizontal differential of $K$ in bidegree $p+1$ and $q$, then $v\circ u$ is a zero morphism. If $u$ is the vertical differential of $K$ in bidegree $p$ and $q$ and $v$ is the vertical differential of $K$ in bidegree $p$ and $q+1$, then $v\circ u$ is a zero morphism. Suppose that $u$ is the horizontal differential of $K$ in bidegree $p$ and $q$ and $v$ is the vertical differential of $K$ in bidegree $p+1$ and $q$. If $a$ is the vertical differential of $K$ in bidegree $p$ and $q$ and $b$ is the horizontal differential of $K$ in bidegree $p$ and $q+1$, then $v\circ u=b\circ a$.
+\end{lemma}
+
+\end{document}

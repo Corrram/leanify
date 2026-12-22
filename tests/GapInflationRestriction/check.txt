@@ -1,0 +1,5 @@
+tests/GapInflationRestriction/article.tex:8:52: info: claim 0: \forall x\in \operatorname{JBInfResOne},\ \operatorname{JBInfResOneProperty}(x)
+tests/GapInflationRestriction/article.tex:12:62: info: claim 1: \forall x\in \operatorname{JBInfResHigher},\ \operatorname{JBInfResHigherProperty}(x)
+tests/GapInflationRestriction/article.tex: 0 definitions, 2 claims
+  results: 4 compiled, 0 failed, 0 prose (of 4)
+  all: 4 compiled, 0 failed, 0 prose (of 4)

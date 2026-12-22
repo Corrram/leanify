@@ -1,0 +1,6 @@
+tests/GapRegularDiagonal/article.tex:8:116: info: claim 0: \forall X\in \mathrm{Type},\ \operatorname{Monoid}(X)\Rightarrow \forall Y\in \mathrm{Type},\ \operatorname{Ring}(Y)\Rightarrow \forall z\in \operatorname{RegularVectorData}(Y)(X),\ \operatorname{RegularDiagonalImage}(\operatorname{RegularDiagonalLift}(z))=z
+tests/GapRegularDiagonal/article.tex:12:118: info: claim 1: \forall X\in \mathrm{Type},\ \operatorname{Monoid}(X)\Rightarrow \forall Y\in \mathrm{Type},\ \operatorname{Ring}(Y)\Rightarrow \forall z\in \operatorname{DiagonalVectorData}(Y)(X),\ \operatorname{RegularDiagonalLift}(\operatorname{RegularDiagonalImage}(z))=z
+tests/GapRegularDiagonal/article.tex:16:127: info: claim 2: \forall X\in \mathrm{Type},\ \operatorname{Monoid}(X)\Rightarrow \forall Y\in \mathrm{Type},\ \operatorname{Ring}(Y)\Rightarrow \forall z\in \operatorname{DiagonalPowerData}(Y)(X),\ \forall s\in X,\ \operatorname{DiagonalVectorZero}(z)\Rightarrow \operatorname{DiagonalVectorZero}(\operatorname{DiagonalActionValue}(z)(s))
+tests/GapRegularDiagonal/article.tex: 0 definitions, 3 claims
+  results: 9 compiled, 0 failed, 0 prose (of 9)
+  all: 9 compiled, 0 failed, 0 prose (of 9)

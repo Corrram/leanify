@@ -1,0 +1,4 @@
+tests/GapUnblockJB58/article.tex:15:164: info: claim 0: \forall X\in \mathrm{Type},\ \operatorname{SmallCategory}(X)\Rightarrow \forall y\in X,\ \forall z\in \operatorname{LZGrothendieckTopologyOf}(X),\ \forall s\in \operatorname{JBSiteCoverOf}(X)\text{ with }\operatorname{siteTarget}(y)(s)\land \operatorname{siteFor}(z)(s),\ \forall t\in \operatorname{JBSiteArrowOf}(X)\text{ with }\operatorname{siteArrowIn}(s)(t),\ \operatorname{relationFrom}(t)(\operatorname{relationDiagonal}(t))\land \operatorname{relationTo}(t)(\operatorname{relationDiagonal}(t))
+tests/GapUnblockJB58/article.tex: 0 definitions, 1 claims
+  results: 5 compiled, 0 failed, 0 prose (of 5)
+  all: 5 compiled, 0 failed, 0 prose (of 5)

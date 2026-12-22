@@ -1,0 +1,4 @@
+tests/GapQuotientPointData/article.tex:8:208: info: claim 0: \forall X\in \mathrm{Type},\ \forall Y\in \mathrm{Type},\ \forall z\in X\to Y,\ \forall s\in X\to Y,\ \forall t\in X,\ \forall a\in Y,\ \forall b\in Y,\ \forall p\in \operatorname{QuotientPointOf}(Y)(X)\text{ with }\operatorname{CoequalizerLeftMap}(z)(p)\land \operatorname{CoequalizerRightMap}(s)(p),\ a=z(t)\Rightarrow b=s(t)\Rightarrow \operatorname{CoequalizerClass}(a)(p)\Rightarrow \operatorname{CoequalizerClass}(b)(p)
+tests/GapQuotientPointData/article.tex: 0 definitions, 1 claims
+  results: 6 compiled, 0 failed, 0 prose (of 6)
+  all: 6 compiled, 0 failed, 0 prose (of 6)

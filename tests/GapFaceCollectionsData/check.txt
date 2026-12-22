@@ -1,0 +1,6 @@
+tests/GapFaceCollectionsData/article.tex:8:163: info: claim 0: \forall X\in \mathrm{Type},\ \forall y\in \operatorname{FaceFamily}(X),\ \forall z\in \operatorname{FullFaceComplex}(X),\ \forall s\in \operatorname{FaceFamily}(X)\text{ with }z=\operatorname{CompleteVertices}(y)\land s=\operatorname{ForgetVertices}(z),\ \operatorname{CompleteVertices}(s)=z
+tests/GapFaceCollectionsData/article.tex:12:75: info: claim 1: \forall X\in \mathrm{Type},\ \forall y\in \operatorname{IntegerPolyFunction}(X),\ \forall z\in \operatorname{IntegerPolyFunction}(X)\text{ with }z=\operatorname{PolyOpp}(y),\ \operatorname{PolyOpp}(z)=y
+tests/GapFaceCollectionsData/article.tex:16:138: info: claim 2: \forall X\in \mathrm{Type},\ \forall y\in X,\ \forall z\in X,\ \forall s\in \operatorname{IntegerPolyFunction}(X)\text{ with }s=\operatorname{PolyCoordinate}(y),\ s=\operatorname{PolyCoordinate}(z)\Rightarrow y=z
+tests/GapFaceCollectionsData/article.tex: 0 definitions, 3 claims
+  results: 8 compiled, 0 failed, 0 prose (of 8)
+  all: 8 compiled, 0 failed, 0 prose (of 8)

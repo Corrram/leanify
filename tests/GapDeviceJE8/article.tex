@@ -1,0 +1,26 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): Simplicial objects, triangulated and derived categories, spectral objects (agent JE): functors of derived categories and bounded below complexes.
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Homological algebra, batch JE: functors of derived categories and bounded below complexes}
+
+\begin{lemma}\label{derfun}
+Let $C$ and $D$ be abelian categories. Let $F\colon C\to D$ be a functor. Let $A\in C$. Let $n$ be an integer. Let $X$ be an object of the derived category of $C$. Let $Y$ be an object of the derived category of $D$. Suppose that $F$ is exact between abelian categories. If $X$ is the stalk object of $A$ in degree $n$ of the derived category and $Y$ is the stalk object of $F(A)$ in degree $n$ of the derived category, then the image of $X$ under $F$ is isomorphic as an object to $Y$.
+\end{lemma}
+
+\begin{lemma}\label{derfactor}
+Let $C$ and $D$ be abelian categories. Let $F\colon C\to D$ be an additive functor. Let $K$ be a cochain complex in $C$. Let $L$ be a cochain complex in $D$. Let $X$ be an object of the derived category of $C$. Let $Y$ be an object of the derived category of $D$. Suppose that $F$ is exact between abelian categories. If $L$ is the image of $K$ under $F$ and $X$ is the image of $K$ in the derived category and $Y$ is the image of $L$ in the derived category, then the image of $X$ under $F$ is isomorphic as an object to $Y$.
+\end{lemma}
+
+\begin{lemma}\label{pluscomplex}
+Let $C$ and $D$ be abelian categories. Let $F\colon C\to D$ be an additive functor. Let $K$ be a bounded below cochain complex in $C$. Then the image of $K$ under $F$ is bounded below.
+\end{lemma}
+
+\end{document}

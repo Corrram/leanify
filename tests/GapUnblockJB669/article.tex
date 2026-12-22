@@ -1,0 +1,22 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): the types of topology, geometry, analysis and measure theory that entries of the ledger need (checkpoint 249, batch JB249)
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Coordinates after scalar extension}
+
+\begin{lemma}\label{tuple}
+Let $R$ be a commutative ring and let $z$ be a tensor coefficient test over $R$. Then the tuple coefficient of $z$ equals the scaled basis coefficient of $z$.
+\end{lemma}
+
+\begin{lemma}\label{support}
+Let $R$ be a commutative ring and let $z$ be a tensor coefficient test over $R$. Then the finite support coefficient of $z$ equals the scaled basis coefficient of $z$.
+\end{lemma}
+
+\end{document}

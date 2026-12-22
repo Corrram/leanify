@@ -1,0 +1,5 @@
+tests/GapDiscreteArchimedeanCoordinates/article.tex:8:59: info: claim 0: \forall x\in \operatorname{MulDiscreteArchimedeanInput},\ \operatorname{MulDiscreteArchimedeanBackward}(\operatorname{MulDiscreteArchimedeanForward}(x))=x
+tests/GapDiscreteArchimedeanCoordinates/article.tex:12:53: info: claim 1: \forall x\in \operatorname{AddDiscreteArchimedeanInput},\ \operatorname{AddDiscreteArchimedeanBackward}(\operatorname{AddDiscreteArchimedeanForward}(x))=x
+tests/GapDiscreteArchimedeanCoordinates/article.tex: 0 definitions, 2 claims
+  results: 4 compiled, 0 failed, 0 prose (of 4)
+  all: 4 compiled, 0 failed, 0 prose (of 4)

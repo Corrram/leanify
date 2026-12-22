@@ -1,0 +1,15 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+\begin{lemma}\label{entry}
+Let $f$ be a recursive list program and let $p$ be a compiled program position. If $p$ is the entry position of $f$, then the instruction at $p$ equals the initial instruction of $f$.
+\end{lemma}
+
+\begin{lemma}\label{continuation}
+Let $k$ be a list program continuation and let $c$ be a compiled continuation. Let $p$ be a compiled program position. If $c$ is the translation of $k$ and $p$ is the return position of $c$, then the instruction at $p$ equals the return instruction of $k$.
+\end{lemma}
+
+\end{document}

@@ -1,0 +1,26 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): Rows about the categories of modules and algebras, changes of variables and projective spectra (agent JF, checkpoint 3): Changes of variables of Weierstrass curves (2).
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Categories of algebraic structures and projective spectra, batch JF: Changes of variables of Weierstrass curves (2)}
+
+\begin{lemma}\label{nfnottwo}
+Let $R$ be a commutative ring and let $W$ and $V$ be Weierstrass curves over $R$. Let $C$ be an admissible change of variables over $R$. Let $u\in R$. If $2u=1$ and $C$ is the change of variables that takes $W$ to normal form for characteristic different from two, then the image of $W$ under $C$ is in normal form for characteristic different from two. If $6u=1$ and $C$ is the change of variables that takes $W$ to short normal form, then the image of $W$ under $C$ is in short normal form.
+\end{lemma}
+
+\begin{lemma}\label{nfthree}
+Let $R$ be a field of characteristic $3$, let $W$ be a Weierstrass curve over $R$ and let $C$ be an admissible change of variables over $R$. If $C$ is the change of variables that takes $W$ to normal form for characteristic three, then the image of $W$ under $C$ is in normal form for characteristic three.
+\end{lemma}
+
+\begin{lemma}\label{nftwo}
+Let $R$ be a field of characteristic $2$, let $W$ be a Weierstrass curve over $R$ and let $C$ be an admissible change of variables over $R$. If $C$ is the change of variables that takes $W$ to normal form for characteristic two, then the image of $W$ under $C$ is in normal form for characteristic two.
+\end{lemma}
+
+\end{document}

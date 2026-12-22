@@ -1,0 +1,22 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): the types of topology, geometry, analysis and measure theory that entries of the ledger need (checkpoint 185, batch JB185)
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Orthonormality and dimension}
+
+\begin{lemma}\label{norm}
+Let $E$ be an inner product space and let $p$ be an orthonormal transport test in $E$. Then $p$ is norm preserving on all vectors.
+\end{lemma}
+
+\begin{lemma}\label{basis}
+Let $E$ be an inner product space and let $p$ be a full size orthonormal list in $E$. Then $p$ is unchanged by promotion to a basis.
+\end{lemma}
+
+\end{document}

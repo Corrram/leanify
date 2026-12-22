@@ -1,0 +1,5 @@
+tests/GapLocalizationAndSplitPresentations/article.tex:8:52: info: claim 0: \forall x\in \operatorname{JBAwayPolynomialPresentation},\ \operatorname{JBAwayPolynomialPresentationProperty}(x)
+tests/GapLocalizationAndSplitPresentations/article.tex:12:42: info: claim 1: \forall x\in \operatorname{JBSplitAlgebraPoint},\ \operatorname{JBSplitAlgebraPointProperty}(x)
+tests/GapLocalizationAndSplitPresentations/article.tex: 0 definitions, 2 claims
+  results: 4 compiled, 0 failed, 0 prose (of 4)
+  all: 4 compiled, 0 failed, 0 prose (of 4)

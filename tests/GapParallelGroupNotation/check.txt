@@ -1,0 +1,7 @@
+tests/GapParallelGroupNotation/article.tex:8:52: info: claim 0: \forall x\in \operatorname{GrpCatParallelConversions},\ \operatorname{AddGrpCatParallelConversionsToMultiplicative}(\operatorname{GrpCatParallelConversionsToAdditive}(x))=x
+tests/GapParallelGroupNotation/article.tex:12:61: info: claim 1: \forall x\in \operatorname{AddGrpCatParallelConversions},\ \operatorname{GrpCatParallelConversionsToAdditive}(\operatorname{AddGrpCatParallelConversionsToMultiplicative}(x))=x
+tests/GapParallelGroupNotation/article.tex:16:64: info: claim 2: \forall x\in \operatorname{CommGrpCatParallelConversions},\ \operatorname{AddCommGrpCatParallelConversionsToMultiplicative}(\operatorname{CommGrpCatParallelConversionsToAdditive}(x))=x
+tests/GapParallelGroupNotation/article.tex:20:73: info: claim 3: \forall x\in \operatorname{AddCommGrpCatParallelConversions},\ \operatorname{CommGrpCatParallelConversionsToAdditive}(\operatorname{AddCommGrpCatParallelConversionsToMultiplicative}(x))=x
+tests/GapParallelGroupNotation/article.tex: 0 definitions, 4 claims
+  results: 8 compiled, 0 failed, 0 prose (of 8)
+  all: 8 compiled, 0 failed, 0 prose (of 8)

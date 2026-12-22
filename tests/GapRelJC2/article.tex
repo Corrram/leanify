@@ -1,0 +1,34 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): Rows of the ledger (full Mathlib support, round 1, batch JC1): relations as sets of pairs, covers and separated sets up to a relation, dynamical covering numbers and entropies.
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Relations and dynamical covers, batch JC1}
+
+\begin{lemma}\label{relid}
+Let $X$ be a set and let $A$ be a subset of $X$. Let $R$ be the equality relation on $X$. Then the relational image of $A$ under $R$ equals $A$.
+\end{lemma}
+
+\begin{lemma}\label{relgraph}
+Let $X$ and $Y$ be sets, let $f\colon X\to Y$ be a map and let $A$ be a subset of $X$. Let $R$ be the graph relation of $f$. Then the relational image of $A$ under $R$ equals the image of $A$ under $f$.
+\end{lemma}
+
+\begin{lemma}\label{relfindim}
+Let $X$ be a set and let $R$ be a relation on $X$. If $R$ is with chains of every length, then $R$ is not with chains of bounded length.
+\end{lemma}
+
+\begin{lemma}\label{relcover}
+Let $X$ be a set, let $U$ be a relation on $X$ and let $A$, $B$ and $N$ be subsets of $X$. If $N$ is covering $B$ up to $U$ and $A\subseteq B$, then $N$ is covering $A$ up to $U$.
+\end{lemma}
+
+\begin{lemma}\label{relsep}
+Let $X$ be a set, let $U$ be a relation on $X$ and let $M$ and $N$ be subsets of $X$. If $N$ is separated up to $U$ and $M\subseteq N$, then $M$ is separated up to $U$.
+\end{lemma}
+
+\end{document}

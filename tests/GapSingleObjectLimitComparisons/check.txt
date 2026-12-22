@@ -1,0 +1,6 @@
+tests/GapSingleObjectLimitComparisons/article.tex:8:40: info: claim 0: \forall x\in \operatorname{JBSingleObjAction0},\ \operatorname{JBSingleObjAction0Property}(x)
+tests/GapSingleObjectLimitComparisons/article.tex:12:42: info: claim 1: \forall x\in \operatorname{JBSingleObjAction1},\ \operatorname{JBSingleObjAction1Property}(x)
+tests/GapSingleObjectLimitComparisons/article.tex:16:49: info: claim 2: \forall x\in \operatorname{JBSingleObjAction2},\ \operatorname{JBSingleObjAction2Property}(x)
+tests/GapSingleObjectLimitComparisons/article.tex: 0 definitions, 3 claims
+  results: 6 compiled, 0 failed, 0 prose (of 6)
+  all: 6 compiled, 0 failed, 0 prose (of 6)

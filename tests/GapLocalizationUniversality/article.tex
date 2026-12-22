@@ -1,0 +1,35 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+\begin{lemma}\label{one}
+Let $R$ be a commutative ring and let $S$ be a commutative algebra over $R$. Let $D$ be a localization presentation of $S$ over $R$. Then the localization image of $1$ under $D$ equals $1$.
+\end{lemma}
+
+\begin{lemma}\label{fraction}
+Let $R$ be a commutative ring and let $S$ be a commutative algebra over $R$. Let $D$ be a localization presentation of $S$ over $R$. Let $x,y\in S$. If the standard fraction of $x$ under $D$ equals the standard fraction of $y$ under $D$, then $x=y$.
+\end{lemma}
+
+\begin{lemma}\label{ideal}
+Let $R$ be a commutative ring and let $S$ be a commutative algebra over $R$. Let $D$ be a localization presentation of $S$ over $R$. Let $I$ be a choice of ideal in $S$. Then $0$ lies in the contracted ideal of $I$ along $D$.
+\end{lemma}
+
+\begin{lemma}\label{invertingmap}
+Let $R$ be a commutative ring and let $S$ be a commutative algebra over $R$. Let $D$ be a localization presentation of $S$ over $R$. Let $f$ be a ring map inverting the denominators of $D$. Let $h$ be the localization lift of $f$. Then $h(1)=1$.
+\end{lemma}
+
+\begin{lemma}\label{denominatorendomorphism}
+Let $R$ be a commutative ring and let $S$ be a commutative algebra over $R$. Let $D$ be a localization presentation of $S$ over $R$. Let $f$ be an endomorphism preserving the denominators of $D$. Let $h$ be the localized endomorphism of $f$. Then $h(1)=1$.
+\end{lemma}
+
+\begin{lemma}\label{back}
+Let $R$ be a commutative ring and let $S$ be a commutative algebra over $R$. Let $D$ be a localization presentation at units of $S$ over $R$. Let $h$ be the inverse localization map of $D$. Then $h(1)=1$.
+\end{lemma}
+
+\begin{lemma}\label{units}
+Let $R$ be a commutative ring and let $S$ be a commutative algebra over $R$. Let $D$ be a localization presentation of $S$ over $R$. Let $x,y\in R$. Suppose that $D$ is supported on units. If the localization image of $x$ under $D$ equals the localization image of $y$ under $D$, then $x=y$.
+\end{lemma}
+
+\end{document}

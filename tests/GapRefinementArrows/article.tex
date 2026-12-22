@@ -1,0 +1,35 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+\section{Factorizations and refinements}
+
+\begin{lemma}\label{sieve}
+Let $C$ be a category and let $A$ be a sieve factorization in $C$.
+Then $A$ is compatible with the factored arrow.
+\end{lemma}
+
+\begin{lemma}\label{refinement}
+Let $C$ be a category and let $A$ be a zero hypercover refinement in $C$.
+Then $A$ is compatible with the covering maps.
+\end{lemma}
+
+\begin{lemma}\label{pair}
+Let $C$ be a category with colimits and let $A$ be an orthogonal reflection pair in $C$.
+Then $A$ is equalized by the selected arrow.
+\end{lemma}
+
+\begin{lemma}\label{descent}
+Let $C$ be a category and let $F$ be a functor from $C$ to the category of sets.
+Let $T$ be a cocone of sets on $F$ and let $H$ be a colimit structure on $T$.
+Then $H$ is compatible with descent to every cocone.
+\end{lemma}
+
+\begin{lemma}\label{overlap}
+Let $C$ and $D$ be categories and let $F\colon C\to D$ be a functor.
+Let $P$ be a lifted pre-one-hypercover of $F$. Then $P$ is compatible on all overlap indices.
+\end{lemma}
+
+\end{document}

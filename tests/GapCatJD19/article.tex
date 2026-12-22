@@ -1,0 +1,22 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): Rows about categories (full Mathlib support, batch JD, checkpoint 2): the Drinfeld centre.
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Categories built from a category, batch JD: the Drinfeld centre}
+
+\begin{lemma}\label{centre}
+Let $C$ be a monoidal category, let $P,Q,R,S,U\in\mathrm{Center}(C)$ and let $X\in C$. Then the forgetful functor from $\mathrm{Center}(C)$ to $C$ is faithful. Then the forgetful functor from $\mathrm{Center}(C)$ to $C$ is conservative. If $R$ is the tensor product of $P$ and $Q$ in $\mathrm{Center}(C)$ and $S$ is the tensor product of $Q$ and $P$ in $\mathrm{Center}(C)$, then $R$ is isomorphic as an object to $S$. If $U$ is the tensor unit of $\mathrm{Center}(C)$ and $R$ is the tensor product of $U$ and $P$ in $\mathrm{Center}(C)$, then $R$ is isomorphic as an object to $P$. Then the half-braiding of $P$ at $X$ is an isomorphism.
+\end{lemma}
+
+\begin{lemma}\label{centrebraided}
+Let $C$ be a braided monoidal category. Then the canonical functor from $C$ to $\mathrm{Center}(C)$ is faithful.
+\end{lemma}
+
+\end{document}

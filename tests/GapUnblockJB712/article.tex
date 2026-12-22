@@ -1,0 +1,26 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): the types of topology, geometry, analysis and measure theory that entries of the ledger need (checkpoint 270, batch JB270)
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Multilinear coordinates}
+
+\begin{lemma}\label{product}
+Let $R$ be a commutative ring and let $z$ be a multilinear coordinate test over $R$. Then $z$ is supported in single slots on the product basis.
+\end{lemma}
+
+\begin{lemma}\label{basis}
+Let $R$ be a commutative ring and let $z$ be a multilinear coordinate test over $R$. Then $z$ is factored into input coordinates on the multilinear basis.
+\end{lemma}
+
+\begin{lemma}\label{free}
+Let $R$ be a commutative ring and let $z$ be a multilinear coordinate test over $R$. Then $z$ is factored in free coordinates.
+\end{lemma}
+
+\end{document}

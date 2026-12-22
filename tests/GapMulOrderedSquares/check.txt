@@ -1,0 +1,8 @@
+tests/GapMulOrderedSquares/article.tex:8:73: info: claim 0: \forall X\in \mathrm{Type},\ \operatorname{CommMonoid}(X)\land \operatorname{PartialOrder}(X)\land \operatorname{IsOrderedMonoid}(X)\Rightarrow \forall y\in X,\ \operatorname{OctMulLeftProj}(\operatorname{OctMulLeft}(y))=\operatorname{OctMulId}(y)
+tests/GapMulOrderedSquares/article.tex:12:73: info: claim 1: \forall X\in \mathrm{Type},\ \operatorname{CommMonoid}(X)\land \operatorname{PartialOrder}(X)\land \operatorname{IsOrderedMonoid}(X)\Rightarrow \forall y\in X,\ \operatorname{OctMulView}(\operatorname{OctMulLeft}(y))=\operatorname{OctMulLeftLex}(y)
+tests/GapMulOrderedSquares/article.tex:16:73: info: claim 2: \forall X\in \mathrm{Type},\ \operatorname{CommMonoid}(X)\land \operatorname{PartialOrder}(X)\land \operatorname{IsOrderedMonoid}(X)\Rightarrow \forall y\in X,\ \operatorname{OctMulRightProj}(\operatorname{OctMulRight}(y))=\operatorname{OctMulId}(y)
+tests/GapMulOrderedSquares/article.tex:20:73: info: claim 3: \forall X\in \mathrm{Type},\ \operatorname{CommMonoid}(X)\land \operatorname{PartialOrder}(X)\land \operatorname{IsOrderedMonoid}(X)\Rightarrow \forall y\in X,\ \operatorname{OctMulView}(\operatorname{OctMulRight}(y))=\operatorname{OctMulRightLex}(y)
+tests/GapMulOrderedSquares/article.tex:24:73: info: claim 4: \forall X\in \mathrm{Type},\ \operatorname{CommMonoid}(X)\land \operatorname{PartialOrder}(X)\land \operatorname{IsOrderedMonoid}(X)\Rightarrow \forall y\in X,\ \operatorname{OctMulLexFirst}(\operatorname{OctMulLeftLex}(y))=y
+tests/GapMulOrderedSquares/article.tex: 0 definitions, 5 claims
+  results: 15 compiled, 0 failed, 0 prose (of 15)
+  all: 15 compiled, 0 failed, 0 prose (of 15)

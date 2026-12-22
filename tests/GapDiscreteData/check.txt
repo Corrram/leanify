@@ -1,0 +1,7 @@
+tests/GapDiscreteData/article.tex:8:81: info: claim 0: \forall X\in \mathrm{Type},\ \forall y\in \operatorname{MarkedPairOf}(X),\ \forall z\in \operatorname{MarkedPairOf}(X)\text{ with }z=\operatorname{SwapPointing}(y),\ \operatorname{Markedfst}(z)=\operatorname{Markedsnd}(y)
+tests/GapDiscreteData/article.tex:12:88: info: claim 1: \forall X\in \mathrm{Type},\ \forall y\in \operatorname{PartialPairOf}(X),\ \forall z\in \operatorname{PartialPairOf}(X)\text{ with }z=\operatorname{ExchangeCoefficients}(y),\ \operatorname{PartialNumerator}(z)=\operatorname{PartialDenominator}(y)
+tests/GapDiscreteData/article.tex:16:59: info: claim 2: \forall X\in \mathrm{Type},\ \forall y\in \operatorname{BracketSumOf}(X),\ 0<\operatorname{BracketSumLength}(y)
+tests/GapDiscreteData/article.tex:20:134: info: claim 3: \forall X\in \mathrm{Type},\ \forall y\in \operatorname{IndependencePresentationOf}(X),\ \forall z\in X\to \mathrm{Prop},\ \forall s\in X\to \mathrm{Prop}\text{ with }(\forall t\in X,\ s(t)\Leftrightarrow \operatorname{PresentationGround}(y)(t)),\ \operatorname{PresentedIndep}(y)(z)\Rightarrow \forall t\in X\text{ with }z(t),\ s(t)
+tests/GapDiscreteData/article.tex: 0 definitions, 4 claims
+  results: 9 compiled, 0 failed, 0 prose (of 9)
+  all: 9 compiled, 0 failed, 0 prose (of 9)

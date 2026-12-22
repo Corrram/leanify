@@ -1,0 +1,34 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): the types of topology, geometry, analysis and measure theory that entries of the ledger need (checkpoint 416, batch JB416)
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Generators of the tensor algebra}
+
+\begin{lemma}\label{value}
+Let $z$ be a tensor word sample. Then the tensor generator projection weight of $z$ equals the initial tensor vector weight of $z$.
+\end{lemma}
+
+\begin{lemma}\label{sum}
+Let $z$ be a tensor word sample. Then $z$ is subject to the additive tensor relation.
+\end{lemma}
+
+\begin{lemma}\label{scalar}
+Let $z$ be a tensor word sample. Then $z$ is subject to the scalar tensor relation.
+\end{lemma}
+
+\begin{lemma}\label{free}
+Let $z$ be a tensor word sample. Then $z$ is compatible with the free algebra projection.
+\end{lemma}
+
+\begin{lemma}\label{basis}
+Let $z$ be a tensor word sample. Then $z$ is compatible with the free algebra basis identification.
+\end{lemma}
+
+\end{document}

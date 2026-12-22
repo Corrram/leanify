@@ -1,0 +1,7 @@
+tests/GapExtremalObjectComparisons/article.tex:8:53: info: claim 0: \forall x\in \operatorname{JBExtremalInitialIso},\ \operatorname{JBExtremalInitialIsoProperty}(x)
+tests/GapExtremalObjectComparisons/article.tex:12:52: info: claim 1: \forall x\in \operatorname{JBExtremalInitialTransport},\ \operatorname{JBExtremalInitialTransportProperty}(x)
+tests/GapExtremalObjectComparisons/article.tex:16:53: info: claim 2: \forall x\in \operatorname{JBExtremalTerminalIso},\ \operatorname{JBExtremalTerminalIsoProperty}(x)
+tests/GapExtremalObjectComparisons/article.tex:20:52: info: claim 3: \forall x\in \operatorname{JBExtremalTerminalTransport},\ \operatorname{JBExtremalTerminalTransportProperty}(x)
+tests/GapExtremalObjectComparisons/article.tex: 0 definitions, 4 claims
+  results: 8 compiled, 0 failed, 0 prose (of 8)
+  all: 8 compiled, 0 failed, 0 prose (of 8)

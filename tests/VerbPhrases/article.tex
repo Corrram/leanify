@@ -1,0 +1,34 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab={types,complex}]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Verbs of the vocabulary with their complements (docs/writing.md, "Verbs"): a field has the
+% phrase `vanishing at the infinite cusp`, and the article says `vanishes`.
+% The letters of the types are the same in every result, and a sentence binds few types: so the
+% kernel's audit stays small.
+
+\section{Verbs with complements}
+
+\begin{lemma}\label{sites}
+Let $X$ be a category, let $J$ be a grothendieck topology on $X$ and let $K$ be a coverage on $X$ that contains the isomorphisms. Let $L$ be a coverage on $X$. If $K$ generates $J$ and $L$ does not generate $J$, then $K\neq L$. If $L$ does not contain the isomorphisms, then $K\neq L$.
+\end{lemma}
+
+\begin{lemma}\label{curves}
+Let $X$ be a discrete valuation ring, let $Y$ be a fraction field of $X$ and let $W$ be a Weierstrass curve over $Y$. If $W$ has additive reduction over $X$, then $W$ does not have good reduction over $X$.
+\end{lemma}
+
+\begin{lemma}\label{representations}
+Let $X$ be a monoid. Let $Y$ be a complex vector space. Let $(r_g)_{g\in X}$ be a family of maps from $Y$ to $Y$. Suppose that $r$ is a linear representation of $X$ on $Y$. Let $g\in X$ and let $v\in Y$. If $r$ acts trivially, then $r_g(v)=v$.
+\end{lemma}
+
+\begin{lemma}\label{conjugates}
+Let $X$ be a group and let $a,b\in X$. If $a$ does not commute with $b$, then $b$ does not commute with $a$.
+\end{lemma}
+
+\begin{lemma}\label{cusps}
+Let $f,g\colon\mathbb{C}\to\mathbb{C}$ be maps. If $f$ vanishes at the infinite cusp, then $f$ remains bounded at the infinite cusp. If $f$ and $g$ vanish at the infinite cusp, then $f$ and $g$ remain bounded at the infinite cusp.
+\end{lemma}
+
+\end{document}

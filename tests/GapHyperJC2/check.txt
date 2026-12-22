@@ -1,0 +1,8 @@
+tests/GapHyperJC2/article.tex:15:74: info: claim 0: \forall X\in \mathrm{Type},\ \forall y\in \operatorname{JCHypergraphOf}(X),\ \forall z\in X\to \mathrm{Prop}\text{ with }y=\operatorname{HyperCompleteOn}(z),\ \operatorname{HyperComplete}(y)
+tests/GapHyperJC2/article.tex:19:76: info: claim 1: \forall X\in \mathrm{Type},\ \forall y\in \operatorname{JCHypergraphOf}(X),\ \forall z\in X\to \mathrm{Prop},\ \forall s\in X\to \mathrm{Prop}\text{ with }(\forall t\in X\text{ with }s(t),\ z(t))\land y=\operatorname{HyperCompleteOn}(z),\ \operatorname{HyperEdges}(y)(s)
+tests/GapHyperJC2/article.tex:23:74: info: claim 2: \forall X\in \mathrm{Type},\ \forall y\in \operatorname{JCHypergraphOf}(X),\ \forall z\in X\to \mathrm{Prop}\text{ with }y=\operatorname{HyperTrivialOn}(z)\land (\exists t\in X,\ z(t)),\ \operatorname{HyperTrivial}(y)
+tests/GapHyperJC2/article.tex:27:140: info: claim 3: \forall X\in \mathrm{Type},\ \forall Y\in \mathrm{Type},\ \forall z\in \operatorname{JCHypergraphOf}(X),\ \forall s\in \operatorname{JCHypergraphOf}(Y),\ \forall t\in X\to Y,\ \forall a\in X,\ \forall b\in X\text{ with }s=\operatorname{HyperImage}(z)(t)\land \operatorname{HyperAdj}(b)(z)(a),\ \operatorname{HyperAdj}(t(b))(s)(t(a))
+tests/GapHyperJC2/article.tex:31:144: info: claim 4: \forall X\in \mathrm{Type},\ \forall Y\in \mathrm{Type},\ \forall z\in \operatorname{JCHypergraphOf}(X),\ \forall s\in \operatorname{JCHypergraphOf}(Y),\ \forall t\in X\to Y,\ \forall a\in X\to \mathrm{Prop}\text{ with }s=\operatorname{HyperImage}(z)(t)\land \operatorname{HyperEdges}(z)(a),\ \operatorname{HyperEdges}(s)(t(a))
+tests/GapHyperJC2/article.tex: 0 definitions, 5 claims
+  results: 15 compiled, 0 failed, 0 prose (of 15)
+  all: 15 compiled, 0 failed, 0 prose (of 15)

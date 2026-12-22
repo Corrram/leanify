@@ -1,0 +1,50 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): Rows of the ledger (full Mathlib support, the tail, batch JC3): derivations by context-free rules, codes of partial recursive functions.
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Context-free rules and codes, batch JC3}
+
+\begin{lemma}\label{r3produce}
+Let $T$ and $N$ be sets, let $R$ be a set of context-free rules over $T$ with nonterminals in $N$ and let $u$ be a sentential form over $T$ with nonterminals in $N$. Let $v$ be a sentential form over $T$ with nonterminals in $N$ and let $w$ be a sentential form over $T$ with nonterminals in $N$. If $v$ is obtained from $u$ in one step by the rules $R$, then $v$ is derived from $u$ by the rules $R$.
+\end{lemma}
+
+\begin{lemma}\label{r3rule}
+Let $T$ and $N$ be sets, let $R$ be a set of context-free rules over $T$ with nonterminals in $N$ and let $u$ be a sentential form over $T$ with nonterminals in $N$. Let $v$ be a sentential form over $T$ with nonterminals in $N$ and let $w$ be a sentential form over $T$ with nonterminals in $N$. Let $r$ be a context-free rule over $T$ with nonterminals in $N$. If $r\in R$ and $v$ is obtained from $u$ by applying $r$ once, then $v$ is obtained from $u$ in one step by the rules $R$.
+\end{lemma}
+
+\begin{lemma}\label{r3trans}
+Let $T$ and $N$ be sets, let $R$ be a set of context-free rules over $T$ with nonterminals in $N$ and let $u$ be a sentential form over $T$ with nonterminals in $N$. Let $v$ be a sentential form over $T$ with nonterminals in $N$ and let $w$ be a sentential form over $T$ with nonterminals in $N$. If $v$ is derived from $u$ by the rules $R$ and $w$ is derived from $v$ by the rules $R$, then $w$ is derived from $u$ by the rules $R$.
+\end{lemma}
+
+\begin{lemma}\label{r3gen}
+Let $T$ and $N$ be sets, let $R$ be a set of context-free rules over $T$ with nonterminals in $N$ and let $u$ be a sentential form over $T$ with nonterminals in $N$. Let $v$ be a sentential form over $T$ with nonterminals in $N$ and let $w$ be a sentential form over $T$ with nonterminals in $N$. Let $s\in N$. If $v$ is generated from the start symbol $s$ by the rules $R$ and $w$ is derived from $v$ by the rules $R$, then $w$ is generated from the start symbol $s$ by the rules $R$.
+\end{lemma}
+
+\begin{lemma}\label{r3rev}
+Let $T$ and $N$ be sets, let $r$ be a context-free rule over $T$ with nonterminals in $N$ and let $u$ be a sentential form over $T$ with nonterminals in $N$. Let $v$ be a sentential form over $T$ with nonterminals in $N$. Let $p$ be a context-free rule over $T$ with nonterminals in $N$. If $p$ equals the reversed rule of $r$, then $r$ equals the reversed rule of $p$.
+\end{lemma}
+
+\begin{lemma}\label{r3revform}
+Let $T$ and $N$ be sets, let $r$ be a context-free rule over $T$ with nonterminals in $N$ and let $u$ be a sentential form over $T$ with nonterminals in $N$. Let $v$ be a sentential form over $T$ with nonterminals in $N$. Let $p$ be a context-free rule over $T$ with nonterminals in $N$. Let $w$ be a sentential form over $T$ with nonterminals in $N$ and let $z$ be a sentential form over $T$ with nonterminals in $N$. If $p$ equals the reversed rule of $r$, $w$ equals the reversal of $u$, $z$ equals the reversal of $v$ and $v$ is obtained from $u$ by applying $r$ once, then $z$ is obtained from $w$ by applying $p$ once.
+\end{lemma}
+
+\begin{lemma}\label{k3eval}
+Let $c$ be a code for partial recursive functions. Then the partial function computed by $c$ is partial recursive.
+\end{lemma}
+
+\begin{lemma}\label{k3exists}
+Let $f$ be a number-theoretic partial function. If $f$ is partial recursive, then there is a code for partial recursive functions $c$ such that $f$ equals the partial function computed by $c$.
+\end{lemma}
+
+\begin{lemma}\label{k3step}
+Let $c$ be a code for partial recursive functions and let $k,m,n\in\mathbb{N}$. Let $f$ be a number-theoretic partial function. If $f$ equals the approximation of $c$ at the stage $k$ and $m$ is taken by $f$ at $n$, then $m$ is computed by $c$ from $n$.
+\end{lemma}
+
+\end{document}

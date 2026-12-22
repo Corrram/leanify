@@ -1,0 +1,5 @@
+tests/GapSplittingFieldAction/article.tex:8:120: info: claim 0: \forall X\in \mathrm{Type},\ \operatorname{Field}(X)\Rightarrow \forall Y\in \mathrm{Type},\ \operatorname{Field}(Y)\land \operatorname{Algebra}(X)(Y)\Rightarrow \operatorname{GaloisRootRestricted}=\operatorname{GaloisRootAmbient}
+tests/GapSplittingFieldAction/article.tex:12:120: info: claim 1: \forall X\in \mathrm{Type},\ \operatorname{Field}(X)\Rightarrow \forall Y\in \mathrm{Type},\ \operatorname{Field}(Y)\land \operatorname{Algebra}(X)(Y)\Rightarrow \operatorname{GaloisRootRestricted}=\operatorname{GaloisRootTransport}
+tests/GapSplittingFieldAction/article.tex: 0 definitions, 2 claims
+  results: 6 compiled, 0 failed, 0 prose (of 6)
+  all: 6 compiled, 0 failed, 0 prose (of 6)

@@ -1,0 +1,30 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): the types of topology, geometry, analysis and measure theory that entries of the ledger need (checkpoint 327, batch JB327)
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Transport of operator matrices}
+
+\begin{lemma}\label{reindex}
+Let $A$ be a unital $C^*$-algebra and let $z$ be an operator matrix sample on $A$. Then $z$ is compatible with simultaneous matrix reindexing.
+\end{lemma}
+
+\begin{lemma}\label{scalar}
+Let $A$ be a unital $C^*$-algebra and let $z$ be an operator matrix sample on $A$. Then $z$ is compatible with the induced matrix homomorphism.
+\end{lemma}
+
+\begin{lemma}\label{image}
+Let $A$ be a unital $C^*$-algebra and let $z$ be an operator matrix sample on $A$. Then $z$ is compatible with entrywise transport.
+\end{lemma}
+
+\begin{lemma}\label{operator}
+Let $A$ be a unital $C^*$-algebra and let $z$ be an operator matrix sample on $A$. Then $z$ is compatible with the opposite operator algebra.
+\end{lemma}
+
+\end{document}

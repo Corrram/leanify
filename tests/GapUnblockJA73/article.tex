@@ -1,0 +1,28 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab={types,complex}]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): The types that blocked rows of the ledger, team A (batch JA, checkpoint 5): The completed L-function of a Dirichlet character.
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{The completed L-function of a Dirichlet character}
+
+Throughout, let $N\ge 2$ be an integer and let $\chi$ be a primitive Dirichlet character modulo $N$.
+
+\begin{lemma}\label{deentire}
+Let $\Lambda$ be the completed L-function of the Dirichlet character $\chi$ modulo $N$. Then $\Lambda$ is entire.
+\end{lemma}
+
+\begin{lemma}\label{defe}
+Let $\psi$ be a primitive Dirichlet character modulo $N$. Suppose that $\psi(n)=\overline{\chi(n)}$ for all $n\in\mathbb{Z}$. Let $F$ be the completed L-function of the Dirichlet character $\chi$ modulo $N$ and let $G$ be the completed L-function of the Dirichlet character $\psi$ modulo $N$. Let $w$ be the root number of the Dirichlet character $\chi$ modulo $N$ and let $s\in\mathbb{C}$. Then $F(1-s)=e^{(s-1/2)\log N}wG(s)$.
+\end{lemma}
+
+\begin{lemma}\label{degamma}
+Let $\Lambda$ be the completed L-function of the Dirichlet character $\chi$ modulo $N$ and let $L$ be the L-function of the Dirichlet character $\chi$ modulo $N$. Let $s\in\mathbb{C}$ with $\operatorname{Re}(s)>0$ and let $g$ be the Gamma factor of the Dirichlet character $\chi$ modulo $N$ at $s$. Then $\Lambda(s)=L(s)g$.
+\end{lemma}
+
+\end{document}

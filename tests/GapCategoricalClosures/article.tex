@@ -1,0 +1,31 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+\section{Classes of objects and arrows}
+
+\begin{lemma}\label{composition}
+Let $C$ be a category and let $W$ be a class of morphisms of $C$.
+Let $X,Y\in C$ and let $f\colon X\to Y$ be a morphism.
+If $f$ belongs to $W$, then $f$ belongs to the multiplicative closure of $W$.
+\end{lemma}
+
+\begin{lemma}\label{locality}
+Let $C$ be a category and let $W$ be a class of morphisms of $C$. Let $K$ be a precoverage on $C$.
+Let $X,Y\in C$ and let $f\colon X\to Y$ be a morphism.
+If $f$ belongs to $W$, then $f$ belongs to the source-local closure of $W$ for $K$.
+\end{lemma}
+
+\begin{lemma}\label{limit}
+Let $C$ be a category and let $A$ be a subset of $C$. Let $J$ be an object of the category of small categories and let $X\in C$.
+If $X\in A$, then $X$ belongs to the closure of $A$ under limits of shape $J$.
+\end{lemma}
+
+\begin{lemma}\label{colimit}
+Let $C$ be a category and let $A$ be a subset of $C$. Let $J$ be an object of the category of small categories and let $X\in C$.
+If $X\in A$, then $X$ belongs to the closure of $A$ under colimits of shape $J$.
+\end{lemma}
+
+\end{document}

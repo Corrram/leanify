@@ -1,0 +1,60 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): The types that blocked rows of the ledger, team A (batch JA): Generalized polynomials.
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Generalized polynomials}
+
+Throughout, let $R$ and $S$ be commutative rings, let $M$ and $N$ be additive abelian groups and let $f\colon R\to S$ be a ring homomorphism.
+
+\begin{lemma}\label{asingle}
+Let $a\in M$ and let $r\in R$. Let $x$ be a generalized polynomial over $R$ with exponents in $M$. If $x$ is the term of exponent $a$ with coefficient $r$, then $x(a)=r$.
+\end{lemma}
+
+\begin{lemma}\label{amul}
+Let $a,b\in M$. Let $x$ be a generalized polynomial over $R$ with exponents in $M$. Let $y$ be a generalized polynomial over $R$ with exponents in $M$. If $x$ is the monic term of exponent $a$ over $R$ and $y$ is the monic term of exponent $b$ over $R$, then $xy$ is the monic term of exponent $a+b$ over $R$.
+\end{lemma}
+
+\begin{lemma}\label{acoeffimage}
+Let $x$ be a generalized polynomial over $R$ with exponents in $M$. Let $y$ be a generalized polynomial over $S$ with exponents in $M$. Let $a\in M$. If $y$ is the coefficientwise image of $x$ under $f$, then $y(a)=f(x(a))$.
+\end{lemma}
+
+\begin{lemma}\label{aexponent}
+Let $\varphi\colon M\to N$ be an additive monoid homomorphism. Let $a\in M$. Let $x$ be a generalized polynomial over $R$ with exponents in $M$. If $x$ is the monic term of exponent $a$ over $R$, then the exponentwise image of $x$ under $\varphi$ is the monic term of exponent $\varphi(a)$ over $R$.
+\end{lemma}
+
+\begin{lemma}\label{asupported}
+Let $x$ be a generalized polynomial over $R$ with exponents in $M$. Let $A\subseteq M$ and $B\subseteq M$. If $x$ is supported in the subset $A$ and $A\subseteq B$, then $x$ is supported in the subset $B$.
+\end{lemma}
+
+\begin{lemma}\label{agrade}
+Let $a\in M$. Let $x$ be a generalized polynomial over $R$ with exponents in $M$. If $x$ is the monic term of exponent $a$ over $R$, then $x$ is concentrated in the exponent $a$.
+\end{lemma}
+
+\begin{lemma}\label{asupdegree}
+Let $R$ be a commutative ring, let $M$ be an additive abelian group and let $I$ be a conditionally complete linear order with a least element. Let $D\colon M\to I$ be a map and let $a\in M$. Let $x$ be a generalized polynomial over $R$ with exponents in $M$. Let $d\in I$. If $x(a)\ne 0$ and $d$ is the degree of $x$ with respect to $D$, then $D(a)\le d$.
+\end{lemma}
+
+\begin{lemma}\label{amonic}
+Let $R$ be a commutative ring, let $M$ be an additive abelian group and let $I$ be a conditionally complete linear order with a least element. Let $D\colon M\to I$ be an injective map. Let $x$ be a generalized polynomial over $R$ with exponents in $M$. If $x$ is monic with respect to $D$, then the leading coefficient of $x$ with respect to $D$ is $1$.
+\end{lemma}
+
+\begin{lemma}\label{agradeby}
+Let $R$ be a commutative ring, let $M$ be an additive abelian group and let $I$ be a conditionally complete linear order with a least element. Let $D\colon M\to I$ be a map, let $i\in I$ and let $a\in M$. Let $x$ be a generalized polynomial over $R$ with exponents in $M$. If $x$ is homogeneous of degree $i$ with respect to $D$ and $x(a)\ne 0$, then $D(a)=i$.
+\end{lemma}
+
+\begin{lemma}\label{adivmod}
+Let $R$ be a commutative ring and let $M$ be a cancellative additive commutative monoid. Let $a,b\in M$. Let $x$ be a generalized polynomial over $R$ with exponents in $M$. Let $z$ be a generalized polynomial over $R$ with exponents in $M$. If the remainder of $x$ by the term of exponent $a$ is $z$, then $z(a+b)=0$.
+\end{lemma}
+
+\begin{lemma}\label{adivof}
+Let $R$ be a commutative ring and let $M$ be a cancellative additive commutative monoid. Let $a,b\in M$. Let $x$ be a generalized polynomial over $R$ with exponents in $M$. Let $y$ be a generalized polynomial over $R$ with exponents in $M$. If the quotient of $x$ by the term of exponent $a$ is $y$, then $y(b)=x(a+b)$.
+\end{lemma}
+
+\end{document}

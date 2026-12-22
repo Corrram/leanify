@@ -1,0 +1,26 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): Rows of the ledger (full Mathlib support, round 1, batch JC1): multigraphs with loops and parallel edges, and their subgraphs.
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Multigraphs, batch JC1}
+
+\begin{lemma}\label{gind}
+Let $V$ and $E$ be sets, let $G$ be a multigraph on $V$ with edges in $E$ and let $H$ be a spanning subgraph of $G$. If $H$ is an induced subgraph of $G$, then $H=G$.
+\end{lemma}
+
+\begin{lemma}\label{gclosed}
+Let $V$ and $E$ be sets, let $G$ be a multigraph on $V$ with edges in $E$, let $H$ be a union of components of $G$ and let $x,y\in V$. Let $W$ be the vertex set of $H$. If $x\in W$ and $x$ is adjacent to $y$ in $G$, then $x$ is adjacent to $y$ in $H$.
+\end{lemma}
+
+\begin{lemma}\label{gdelete}
+Let $V$ and $E$ be sets, let $G$ be a multigraph on $V$ with edges in $E$ and let $F$ be a subset of $E$. Then the deletion from $G$ of the edges $F$ is a spanning subgraph of $G$.
+\end{lemma}
+
+\end{document}

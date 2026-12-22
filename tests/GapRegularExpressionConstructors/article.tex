@@ -1,0 +1,31 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+\begin{lemma}\label{zero}
+Let $X$ and $Y$ be sets, let $f\colon X\to Y$ be a map, let $r$ be a regular expression over $X$. If $r$ is syntactically zero, then the letterwise image of $r$ under $f$ is syntactically zero.
+\end{lemma}
+
+\begin{lemma}\label{epsilon}
+Let $X$ and $Y$ be sets, let $f\colon X\to Y$ be a map, let $r$ be a regular expression over $X$. If $r$ is syntactically epsilon, then the letterwise image of $r$ under $f$ is syntactically epsilon.
+\end{lemma}
+
+\begin{lemma}\label{char}
+Let $X$ be a set, let $a,b\in X$. If the letter expression of $a$ equals the letter expression of $b$, then $a=b$.
+\end{lemma}
+
+\begin{lemma}\label{star}
+Let $X$ be a set, let $r$ and $s$ be regular expressions over $X$. If the Kleene star of $r$ equals the Kleene star of $s$, then $r=s$.
+\end{lemma}
+
+\begin{lemma}\label{plus}
+Let $X$ be a set, let $r$, $s$ and $t$ be regular expressions over $X$. If the expression sum of $r$ and $t$ equals the expression sum of $s$ and $t$, then $r=s$.
+\end{lemma}
+
+\begin{lemma}\label{comp}
+Let $X$ be a set, let $r$, $s$ and $t$ be regular expressions over $X$. If the expression concatenation of $r$ and $t$ equals the expression concatenation of $s$ and $t$, then $r=s$.
+\end{lemma}
+
+\end{document}

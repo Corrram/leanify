@@ -1,0 +1,27 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+\section{Adjoint one-cells}
+
+\begin{lemma}\label{left}
+Let $B$ be a bicategory and let $f$ and $g$ be one-cells in $B$.
+Let $A$ be a chosen left adjoint of $g$.
+If $f$ is the left adjoint cell of $A$, then $f$ is left adjoint to $g$.
+\end{lemma}
+
+\begin{lemma}\label{right}
+Let $B$ be a bicategory and let $f$ and $g$ be one-cells in $B$.
+Let $A$ be a chosen right adjoint of $f$.
+If $g$ is the right adjoint cell of $A$, then $f$ is left adjoint to $g$.
+\end{lemma}
+
+\begin{lemma}\label{equivalence}
+Let $B$ be a bicategory and let $A$ be a bicategorical equivalence in $B$.
+Let $f$ and $g$ be one-cells in $B$.
+If $f$ is the forward cell of $A$ and $g$ is the backward cell of $A$, then $f$ is left adjoint to $g$.
+\end{lemma}
+
+\end{document}

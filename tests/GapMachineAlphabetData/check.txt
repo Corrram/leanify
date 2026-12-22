@@ -1,0 +1,5 @@
+tests/GapMachineAlphabetData/article.tex:8:36: info: claim 0: \forall x\in \operatorname{StandardTapeSymbol},\ \operatorname{ReverseStandardBracket}(\operatorname{FlipStandardSymbol}(x))=\operatorname{FlipStandardSymbol}(\operatorname{ReverseStandardBracket}(x))
+tests/GapMachineAlphabetData/article.tex:12:36: info: claim 1: \forall x\in \operatorname{StandardTapeSymbol},\ \operatorname{FlipStandardSymbol}(\operatorname{FlipStandardSymbol}(x))=x
+tests/GapMachineAlphabetData/article.tex: 0 definitions, 2 claims
+  results: 4 compiled, 0 failed, 0 prose (of 4)
+  all: 4 compiled, 0 failed, 0 prose (of 4)

@@ -1,0 +1,6 @@
+tests/GapAffineSheafComparisonMaps/article.tex:8:42: info: claim 0: \forall x\in \operatorname{JBAffineSheafFull},\ \operatorname{JBAffineSheafFullProperty}(x)
+tests/GapAffineSheafComparisonMaps/article.tex:12:47: info: claim 1: \forall x\in \operatorname{JBAffineSheafCounit},\ \operatorname{JBAffineSheafCounitProperty}(x)
+tests/GapAffineSheafComparisonMaps/article.tex:16:47: info: claim 2: \forall x\in \operatorname{JBAffinePushSheaf},\ \operatorname{JBAffinePushSheafProperty}(x)
+tests/GapAffineSheafComparisonMaps/article.tex: 0 definitions, 3 claims
+  results: 6 compiled, 0 failed, 0 prose (of 6)
+  all: 6 compiled, 0 failed, 0 prose (of 6)

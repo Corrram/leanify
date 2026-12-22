@@ -1,0 +1,11 @@
+import GapAdditiveActionKernels.Article
+
+namespace GapAdditiveActionKernels.Proofs
+open Leanify.Types
+
+theorem proof0 : obligation0 := ⟨True.intro, by
+  unfold claim0
+  intro D
+  rfl⟩
+
+end GapAdditiveActionKernels.Proofs

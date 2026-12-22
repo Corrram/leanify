@@ -1,0 +1,8 @@
+tests/GapEmbeddingPresentations/article.tex:8:37: info: claim 0: \forall x\in \operatorname{FiniteSelfEmbeddingSource},\ \operatorname{FiniteSelfEmbeddingBackward}(\operatorname{FiniteSelfEmbeddingForward}(x))=x
+tests/GapEmbeddingPresentations/article.tex:12:39: info: claim 1: \forall x\in \operatorname{DisjointRangeEmbeddingSource},\ \operatorname{DisjointRangeEmbeddingBackward}(\operatorname{DisjointRangeEmbeddingForward}(x))=x
+tests/GapEmbeddingPresentations/article.tex:16:36: info: claim 2: \forall x\in \operatorname{SetFamilyEntrySource},\ \operatorname{SetFamilyEntryBackward}(\operatorname{SetFamilyEntryForward}(x))=x
+tests/GapEmbeddingPresentations/article.tex:20:36: info: claim 3: \forall x\in \operatorname{FunctionFiberEntrySource},\ \operatorname{FunctionFiberEntryBackward}(\operatorname{FunctionFiberEntryForward}(x))=x
+tests/GapEmbeddingPresentations/article.tex:24:34: info: claim 4: \forall x\in \operatorname{PointOptionEntrySource},\ \operatorname{PointOptionEntryBackward}(\operatorname{PointOptionEntryForward}(x))=x
+tests/GapEmbeddingPresentations/article.tex: 0 definitions, 5 claims
+  results: 10 compiled, 0 failed, 0 prose (of 10)
+  all: 10 compiled, 0 failed, 0 prose (of 10)

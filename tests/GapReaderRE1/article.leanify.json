@@ -406,7 +406,7 @@
    "claims": [11]}],
  "notDefined": [],
  "namespace": "GapReaderRE1",
- "leanify": "0.12.0",
+ "leanify": "0.15.4",
  "justifications": "GapReaderRE1.Proofs",
  "definitions": [],
  "claims":

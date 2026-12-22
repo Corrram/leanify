@@ -1,0 +1,23 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+\section{Resolution triangles}
+
+\begin{lemma}\label{left}
+Let $C$ and $D$ be categories and let $L\colon C\to D$ be a morphism of localizers.
+Let $X\in D$ and let $A$ be a left resolution of $X$ relative to $L$.
+Let $B$ be a left resolution of $X$ relative to $L$ and let $P$ be a morphism of left resolutions from $A$ to $B$.
+Then $P$ is compatible with the resolution arrows.
+\end{lemma}
+
+\begin{lemma}\label{right}
+Let $C$ and $D$ be categories and let $L\colon C\to D$ be a morphism of localizers.
+Let $X\in D$ and let $A$ be a right resolution of $X$ relative to $L$.
+Let $B$ be a right resolution of $X$ relative to $L$ and let $P$ be a morphism of right resolutions from $A$ to $B$.
+Then $P$ is compatible with the resolution arrows.
+\end{lemma}
+
+\end{document}

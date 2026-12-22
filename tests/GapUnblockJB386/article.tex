@@ -1,0 +1,34 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): the types of topology, geometry, analysis and measure theory that entries of the ledger need (checkpoint 108, batch JB108)
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Bases over principal ideal domains}
+
+\begin{lemma}\label{ambient}
+Let $R$ be a principal ideal domain and let $p$ be a based ambient module datum over $R$. Then the chosen submodule basis of $p$ is independent in its basis vectors.
+\end{lemma}
+
+\begin{lemma}\label{nested}
+Let $R$ be a principal ideal domain and let $p$ be a nested submodule datum over $R$. Then the lower submodule basis of $p$ is independent in its basis vectors.
+\end{lemma}
+
+\begin{lemma}\label{span}
+Let $R$ be a principal ideal domain and let $p$ be an independent span datum over $R$. Then the submodule basis from the span of $p$ is independent in its basis vectors.
+\end{lemma}
+
+\begin{lemma}\label{torsion}
+Let $R$ be a principal ideal domain and let $p$ be a finite type torsion free module datum over $R$. Then the torsion free module basis of $p$ is independent in its basis vectors.
+\end{lemma}
+
+\begin{lemma}\label{generators}
+Let $R$ be a principal ideal domain and let $p$ be a torsion free generating datum over $R$. Then the basis from the generators of $p$ is independent in its basis vectors.
+\end{lemma}
+
+\end{document}

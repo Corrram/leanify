@@ -1,0 +1,52 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): Rows of the ledger (stage curated of full Mathlib support, batch QC): first-order languages, theories, structures and formulas.
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{First-order logic, batch QC}
+
+\begin{lemma}\label{modelct}
+Let $M$ be a first-order structure and let $T$ be a first-order theory. If $T$ equals the complete theory of $M$, then $M$ is satisfying $T$.
+\end{lemma}
+
+\begin{lemma}\label{ctcompl}
+Let $M$ be a nonempty first-order structure. Then the complete theory of $M$ is complete.
+\end{lemma}
+
+\begin{lemma}\label{modelsat}
+Let $M$ be a nonempty first-order structure and let $T$ be a first-order theory. If $M$ is satisfying $T$, then $T$ is satisfiable.
+\end{lemma}
+
+\begin{lemma}\label{langsum}
+Let $L$ and $K$ be first-order languages. Then the cardinal of the disjoint sum of $L$ and $K$ equals the cardinal of the disjoint sum of $K$ and $L$.
+\end{lemma}
+
+\begin{lemma}\label{langconst}
+Let $X$ be a set and let $A$ be a subset of $X$. Then the cardinal of the language of constants of $A$ equals the cardinal of $A$.
+\end{lemma}
+
+\begin{lemma}\label{langwith}
+Let $L$ be a first-order language, let $X$ be a set, let $A$ be a subset of $X$ and let $\kappa$ and $\lambda$ be cardinals. If $\kappa$ equals the cardinal of $L$ and $\lambda$ equals the cardinal of the expansion of $L$ by the constants $A$, then $\kappa\le\lambda$.
+\end{lemma}
+
+\begin{lemma}\label{eldiag}
+Let $M$ be a nonempty first-order structure. Then the elementary diagram of $M$ is complete.
+\end{lemma}
+
+We write $L_P$ for the language of Presburger arithmetic.
+
+\begin{lemma}\label{presb}
+The first-order language $L_P$ is algebraic.
+\end{lemma}
+
+\begin{lemma}\label{thchar}
+The theory of fields of characteristic $0$ is satisfiable.
+\end{lemma}
+
+\end{document}

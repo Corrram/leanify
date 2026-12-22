@@ -1,0 +1,6 @@
+tests/GapRelJC1/article.tex:15:176: info: claim 0: \forall X\in \mathrm{Type},\ \forall Y\in \mathrm{Type},\ \forall z\in X\to Y\to \mathrm{Prop},\ \forall s\in X\to \mathrm{Prop},\ \forall t\in Y\to \mathrm{Prop},\ \forall a\in X\to \mathrm{Prop}\text{ with }(\forall b\in X,\ a(b)\Leftrightarrow \operatorname{RelCore}(t)(z)(b)),\ (\forall b\in X\text{ with }s(b),\ a(b))\Leftrightarrow (\forall b\in Y\text{ with }\operatorname{RelImage}(s)(z)(b),\ t(b))
+tests/GapRelJC1/article.tex:19:135: info: claim 1: \forall X\in \mathrm{Type},\ \forall Y\in \mathrm{Type},\ \forall z\in X\to Y\to \mathrm{Prop},\ \forall s\in Y\to X\to \mathrm{Prop},\ \forall t\in Y\to \mathrm{Prop},\ s=\operatorname{RelInv}(z)\Rightarrow \operatorname{RelPreimage}(t)(z)=\operatorname{RelImage}(t)(s)
+tests/GapRelJC1/article.tex:23:107: info: claim 2: \forall X\in \mathrm{Type},\ \forall Y\in \mathrm{Type},\ \forall z\in X\to Y\to \mathrm{Prop},\ \forall s\text{ with }s=\operatorname{RelInv}(z),\ \operatorname{RelDom}(s)=\operatorname{RelCod}(z)
+tests/GapRelJC1/article.tex: 0 definitions, 3 claims
+  results: 8 compiled, 0 failed, 0 prose (of 8)
+  all: 8 compiled, 0 failed, 0 prose (of 8)

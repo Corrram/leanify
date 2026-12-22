@@ -1,0 +1,6 @@
+tests/GapOrderSequenceData/article.tex:8:130: info: claim 0: \forall X\in \mathrm{Type},\ \operatorname{PartialOrder}(X)\Rightarrow \forall y\in \operatorname{NonemptyFiniteChainsCarrier}(X),\ \forall z\in X\to \mathrm{Prop}\text{ with }(\forall s\in X,\ z(s)\Leftrightarrow \operatorname{FiniteChainSet}(y)(s)),\ \forall s\in X\text{ with }z(s),\ \forall t\in X\text{ with }z(t),\ s\le t\lor t\le s
+tests/GapOrderSequenceData/article.tex:12:155: info: claim 1: \forall X\in \mathrm{Type},\ \operatorname{PartialOrder}(X)\Rightarrow \forall y\in \operatorname{AscendingChainCarrier}(X),\ \forall z\in X\text{ with }z=\operatorname{ChainEntry0}(y),\ \forall s\in X\text{ with }s=\operatorname{ChainEntry1}(y),\ z\le s
+tests/GapOrderSequenceData/article.tex:16:78: info: claim 2: \forall X\in \mathrm{Type},\ \operatorname{AddMonoid}(X)\Rightarrow \forall y\in \operatorname{AddUnitsCarrier}(X),\ \operatorname{OppositeAddUnit}(\operatorname{OppositeAddUnit}(y))=y
+tests/GapOrderSequenceData/article.tex: 0 definitions, 3 claims
+  results: 9 compiled, 0 failed, 0 prose (of 9)
+  all: 9 compiled, 0 failed, 0 prose (of 9)

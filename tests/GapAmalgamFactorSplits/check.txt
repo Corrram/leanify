@@ -1,0 +1,7 @@
+tests/GapAmalgamFactorSplits/article.tex:8:139: info: claim 0: \forall X\in \mathrm{Type},\ \operatorname{Group}(X)\Rightarrow \forall y\in \operatorname{AmalgamData}(X),\ \forall z\in \operatorname{MarkedAmalgamWord}(X)\text{ with }\operatorname{MarkedAmalgamWordOf}(y)(z),\ \operatorname{RebuildAmalgamAtFactor}(\operatorname{SplitAmalgamAtFactor}(z))=z
+tests/GapAmalgamFactorSplits/article.tex:12:187: info: claim 1: \forall X\in \mathrm{Type},\ \operatorname{Group}(X)\Rightarrow \forall y\in \operatorname{AmalgamData}(X),\ \forall z\in \operatorname{AmalgamPrepending}(X)\text{ with }\operatorname{AmalgamPrependingOf}(y)(z),\ \forall s\in \operatorname{AmalgamWord}(X)\text{ with }\operatorname{AmalgamWordOf}(y)(s),\ s=\operatorname{PrependAmalgamLetter}(z)\Rightarrow \operatorname{AmalgamValue}(s)=\operatorname{AmalgamPrefixProduct}(z)
+tests/GapAmalgamFactorSplits/article.tex:16:87: info: claim 2: \forall X\in \mathrm{Type},\ \operatorname{Group}(X)\Rightarrow \operatorname{EmptyAmalgamNormalLetters}=\operatorname{EmptyAmalgamLetters}
+tests/GapAmalgamFactorSplits/article.tex:20:87: info: claim 3: \forall X\in \mathrm{Type},\ \operatorname{Group}(X)\Rightarrow \forall y\in \operatorname{AmalgamData}(X),\ \operatorname{AmalgamReducedOverBase}(\operatorname{EmptyAmalgamLetters}(y))
+tests/GapAmalgamFactorSplits/article.tex: 0 definitions, 4 claims
+  results: 15 compiled, 0 failed, 0 prose (of 15)
+  all: 15 compiled, 0 failed, 0 prose (of 15)

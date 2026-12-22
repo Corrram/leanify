@@ -1,0 +1,5 @@
+tests/GapMapsFromGlobalSections/article.tex:8:44: info: claim 0: \forall x\in \operatorname{JBProjGlobalCover},\ \operatorname{JBProjGlobalCoverProperty}(x)
+tests/GapMapsFromGlobalSections/article.tex:12:44: info: claim 1: \forall x\in \operatorname{JBProjGlobalChart},\ \operatorname{JBProjGlobalChartProperty}(x)
+tests/GapMapsFromGlobalSections/article.tex: 0 definitions, 2 claims
+  results: 4 compiled, 0 failed, 0 prose (of 4)
+  all: 4 compiled, 0 failed, 0 prose (of 4)

@@ -1,0 +1,5 @@
+tests/GapConstantCoproductComparisons/article.tex:10:86: info: claim 0: \forall X\in \mathrm{Type},\ \operatorname{SmallCategory}(X)\Rightarrow \operatorname{CoCpMkQForward}=\operatorname{CoCpMkQImage}
+tests/GapConstantCoproductComparisons/article.tex:14:86: info: claim 1: \forall X\in \mathrm{Type},\ \operatorname{SmallCategory}(X)\Rightarrow \operatorname{CoCpMkQBackward}=\operatorname{CoCpMkQMapped}
+tests/GapConstantCoproductComparisons/article.tex: 0 definitions, 2 claims
+  results: 4 compiled, 0 failed, 0 prose (of 4)
+  all: 4 compiled, 0 failed, 0 prose (of 4)

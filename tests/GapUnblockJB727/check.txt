@@ -1,0 +1,5 @@
+tests/GapUnblockJB727/article.tex:15:85: info: claim 0: \forall X\in \mathrm{Type},\ \operatorname{MeasurableSpace}(X)\Rightarrow \forall y\in \operatorname{JBPredictableTestOf}(X),\ \operatorname{predictableProp}(y)\Leftrightarrow \operatorname{predictableStages}(y)
+tests/GapUnblockJB727/article.tex:19:76: info: claim 1: \forall X\in \mathrm{Type},\ \operatorname{MeasurableSpace}(X)\Rightarrow \forall y\in \operatorname{JBFilteredLimitOf}(X),\ \operatorname{filteredLimitMeas}(y)
+tests/GapUnblockJB727/article.tex: 0 definitions, 2 claims
+  results: 4 compiled, 0 failed, 0 prose (of 4)
+  all: 4 compiled, 0 failed, 0 prose (of 4)

@@ -1,0 +1,6 @@
+tests/GapUnblockJB501/article.tex:15:42: info: claim 0: \forall x\in \operatorname{JBDecisionTaskOf},\ \operatorname{riskRuleBound}(x)
+tests/GapUnblockJB501/article.tex:19:42: info: claim 1: \forall x\in \operatorname{JBDecisionTaskOf},\ \operatorname{riskWorstBound}(x)
+tests/GapUnblockJB501/article.tex:23:39: info: claim 2: \forall x\in \operatorname{JBFallbackRuleOf},\ \operatorname{riskFinite}(\operatorname{riskPenalty}(x))
+tests/GapUnblockJB501/article.tex: 0 definitions, 3 claims
+  results: 6 compiled, 0 failed, 0 prose (of 6)
+  all: 6 compiled, 0 failed, 0 prose (of 6)

@@ -1,0 +1,22 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): the types of topology, geometry, analysis and measure theory that entries of the ledger need (checkpoint 212, batch JB212)
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Two events under a Markov kernel}
+
+\begin{lemma}\label{pair}
+Let $p$ be a Markov event pair. Then $p$ is independent in its two events if and only if $p$ is multiplicative on the event intersection.
+\end{lemma}
+
+\begin{lemma}\label{swap}
+Let $p$ be a Markov event pair. Then the reversed Markov event pair of $p$ is independent in its two events if and only if $p$ is independent in its two events.
+\end{lemma}
+
+\end{document}

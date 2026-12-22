@@ -1,0 +1,8 @@
+tests/GapUnblockJB200/article.tex:15:77: info: claim 0: \forall X\in \mathrm{Type},\ \forall y\in \operatorname{JBSetChoiceOf}(X),\ \operatorname{setChoiceRun}(y)
+tests/GapUnblockJB200/article.tex:19:78: info: claim 1: \forall X\in \mathrm{Type},\ \forall y\in \operatorname{JBSquashedOf}(X),\ \operatorname{squashRep}(y)
+tests/GapUnblockJB200/article.tex:23:72: info: claim 2: \forall X\in \mathrm{Type},\ \forall y\in \operatorname{JBDependentGermOf}(X),\ \operatorname{germRep}(y)
+tests/GapUnblockJB200/article.tex:27:68: info: claim 3: \forall x\in \operatorname{JBPrjItemOf},\ \operatorname{prjRound}(x)
+tests/GapUnblockJB200/article.tex:31:81: info: claim 4: \forall x\in \operatorname{JBTypeProductOf},\ \operatorname{typeProjection}(x)
+tests/GapUnblockJB200/article.tex: 0 definitions, 5 claims
+  results: 10 compiled, 0 failed, 0 prose (of 10)
+  all: 10 compiled, 0 failed, 0 prose (of 10)

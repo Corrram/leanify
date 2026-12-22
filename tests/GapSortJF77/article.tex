@@ -1,0 +1,30 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): Rows about open covers, rational maps, Weierstrass curves, sieves and sheaves (agent JF, checkpoint 5): Open covers of fibre products.
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Covers, curves and sheaves, batch JF: Open covers of fibre products}
+
+\begin{lemma}\label{firstfactor}
+Let $X$, $Y$ and $Z$ be schemes. Let $f\colon X\to Z$ be a morphism. Let $g\colon Y\to Z$ be a morphism. Let $E$ be an open cover of $X$. If $Y$, $Z$ and $E$ are affine, then the open cover of the pullback of $f$ and $g$ given by the open cover $E$ of the first factor is affine.
+\end{lemma}
+
+\begin{lemma}\label{secondfactor}
+Let $X$, $Y$ and $Z$ be schemes. Let $f\colon X\to Z$ be a morphism. Let $g\colon Y\to Z$ be a morphism. Let $E$ be an open cover of $Y$. If $X$, $Z$ and $E$ are affine, then the open cover of the pullback of $f$ and $g$ given by the open cover $E$ of the second factor is affine.
+\end{lemma}
+
+\begin{lemma}\label{basecover}
+Let $X$, $Y$ and $Z$ be schemes. Let $f\colon X\to Z$ be a morphism. Let $g\colon Y\to Z$ be a morphism. Let $E$ be an open cover of $Z$. If $E$ is affine and $f$ and $g$ are affine, then the open cover of the pullback of $f$ and $g$ given by the open cover $E$ of the base is affine. If $E$ is finite, then the open cover of the pullback of $f$ and $g$ given by the open cover $E$ of the base is finite.
+\end{lemma}
+
+\begin{lemma}\label{bothfactors}
+Let $X$, $Y$ and $Z$ be schemes. Let $f\colon X\to Z$ be a morphism. Let $g\colon Y\to Z$ be a morphism. Let $E$ be an open cover of $X$. Let $F$ be an open cover of $Y$. If $Z$, $E$ and $F$ are affine, then the open cover of the pullback of $f$ and $g$ given by the open covers $E$ and $F$ of the factors is affine. If $E$ and $F$ are finite, then the open cover of the pullback of $f$ and $g$ given by the open covers $E$ and $F$ of the factors is finite.
+\end{lemma}
+
+\end{document}

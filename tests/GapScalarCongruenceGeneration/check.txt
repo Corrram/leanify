@@ -1,0 +1,4 @@
+tests/GapScalarCongruenceGeneration/article.tex:8:59: info: claim 0: \operatorname{ScalarCongruenceGenerate}=\operatorname{ScalarCongruenceRelation}
+tests/GapScalarCongruenceGeneration/article.tex: 0 definitions, 1 claims
+  results: 2 compiled, 0 failed, 0 prose (of 2)
+  all: 2 compiled, 0 failed, 0 prose (of 2)

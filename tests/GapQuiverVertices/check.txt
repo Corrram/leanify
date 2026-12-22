@@ -1,0 +1,5 @@
+tests/GapQuiverVertices/article.tex:11:1: info: claim 0: \forall X\in \mathrm{Type},\ \operatorname{LinearOrder}(X)\Rightarrow \forall y\in \operatorname{JBThickPathOf}(X),\ \operatorname{SSzBounded}(y)
+tests/GapQuiverVertices/article.tex:16:1: info: claim 1: \forall x\in \operatorname{JFSSzReflQuivOf},\ \forall y\in \operatorname{JFSSzQuivOf}\text{ with }y=\operatorname{SSzForget}(x),\ \operatorname{SSzLoop}(y)
+tests/GapQuiverVertices/article.tex: 0 definitions, 2 claims
+  results: 4 compiled, 0 failed, 0 prose (of 4)
+  all: 4 compiled, 0 failed, 0 prose (of 4)

@@ -1,0 +1,22 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): the types of topology, geometry, analysis and measure theory that entries of the ledger need (checkpoint 275, batch JB275)
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Densities and products of vector measures}
+
+\begin{lemma}\label{restrict}
+Let $X$ be a measurable space and let $z$ be a vector density test on $X$. Then the restricted density mass of $z$ equals the original density mass of $z$.
+\end{lemma}
+
+\begin{lemma}\label{product}
+Let $X$ be a measurable space and let $z$ be a vector product test on $X$. Then $z$ is admitting a vector product measure if and only if $z$ is admitting a reversed vector product measure.
+\end{lemma}
+
+\end{document}

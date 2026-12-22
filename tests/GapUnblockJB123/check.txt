@@ -1,0 +1,7 @@
+tests/GapUnblockJB123/article.tex:15:40: info: claim 0: \forall x\in \operatorname{JBTopGlueOf},\ \operatorname{gluingOpen}(x)
+tests/GapUnblockJB123/article.tex:19:89: info: claim 1: \forall x\in \operatorname{JBPresheafGlueOf},\ \operatorname{gluingOpen}(\operatorname{forgetPresheafGlue}(x))
+tests/GapUnblockJB123/article.tex:23:46: info: claim 2: \forall x\in \operatorname{JBRingedGlueOf},\ \operatorname{gluingOpen}(\operatorname{forgetPresheafGlue}(\operatorname{forgetRingedGlue}(x)))
+tests/GapUnblockJB123/article.tex:27:54: info: claim 3: \forall x\in \operatorname{JBLocalGlueOf},\ \operatorname{forgetRingedGlue}(\operatorname{forgetLocality}(x))=\operatorname{forgetLocalGlue}(x)
+tests/GapUnblockJB123/article.tex: 0 definitions, 4 claims
+  results: 8 compiled, 0 failed, 0 prose (of 8)
+  all: 8 compiled, 0 failed, 0 prose (of 8)

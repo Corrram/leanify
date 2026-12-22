@@ -1,0 +1,36 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): The types that blocked rows of the ledger, team A (batch JA, checkpoint 5): Finite places and their prime ideals.
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Finite places and their prime ideals}
+
+Throughout, let $K$ be a number field.
+
+\begin{lemma}\label{fplt}
+Let $v\colon K\to\mathbb{R}$ be a finite place and let $P$ be the prime ideal of the finite place $v$. Let $O$ be the ring of integers of $K$ and let $x\in O$. Then $x\in P$ if and only if $v(x)<1$.
+\end{lemma}
+
+\begin{lemma}\label{fpround}
+Let $v\colon K\to\mathbb{R}$ be a finite place and let $P$ be the prime ideal of the finite place $v$. Then the finite place of the prime ideal $P$ is $v$.
+\end{lemma}
+
+\begin{lemma}\label{fpprime}
+Let $P$ be a nonzero prime ideal of the ring of integers of $K$. Let $v$ be the finite place of the prime ideal $P$. Then the prime ideal of the finite place $v$ is $P$.
+\end{lemma}
+
+\begin{lemma}\label{fpnorm}
+Let $P$ be a nonzero prime ideal of the ring of integers of $K$. Let $v$ be the finite place of the prime ideal $P$ and let $x\in K$. Then $v(x)$ is the normalized absolute value of $x$ at the prime ideal $P$.
+\end{lemma}
+
+\begin{lemma}\label{fpeq}
+Let $v\colon K\to\mathbb{R}$ be a finite place and let $w\colon K\to\mathbb{R}$ be a finite place. Let $P$ be the prime ideal of the finite place $v$. Suppose that $P$ is the prime ideal of the finite place $w$. Then $v=w$.
+\end{lemma}
+
+\end{document}

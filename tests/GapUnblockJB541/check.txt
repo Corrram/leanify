@@ -1,0 +1,5 @@
+tests/GapUnblockJB541/article.tex:15:94: info: claim 0: \forall X\in \mathrm{Type},\ \operatorname{NormedAddCommGroup}(X)\land \operatorname{InnerProductSpace}(\mathbb{R})(X)\Rightarrow \operatorname{orthogonalTransport}=\operatorname{orthogonalTarget}
+tests/GapUnblockJB541/article.tex:19:94: info: claim 1: \forall X\in \mathrm{Type},\ \operatorname{NormedAddCommGroup}(X)\land \operatorname{InnerProductSpace}(\mathbb{R})(X)\Rightarrow \forall y\in \operatorname{JBOrthogonalCorrespondenceOf}(X),\ \operatorname{orthogonalInverse}(y)
+tests/GapUnblockJB541/article.tex: 0 definitions, 2 claims
+  results: 4 compiled, 0 failed, 0 prose (of 4)
+  all: 4 compiled, 0 failed, 0 prose (of 4)

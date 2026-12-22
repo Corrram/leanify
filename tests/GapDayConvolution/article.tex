@@ -1,0 +1,25 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+\section{Day convolution and internal homs}
+
+\begin{lemma}\label{day}
+Let $C$ and $D$ be monoidal categories and let $F$ be a functor from $C$ to $D$.
+Let $P$ be a Day presentation of $F$. Then the underlying functor of $P$ is $F$.
+\end{lemma}
+
+\begin{lemma}\label{extension}
+Let $C$ and $D$ be monoidal categories and let $F$ be a functor from $C$ to $D$.
+Let $P$ be a Day convolution with $F$. Then $P$ is universal along tensor.
+\end{lemma}
+
+\begin{lemma}\label{end}
+Let $C$ be a monoidal category and let $D$ be a monoidal closed category.
+Let $F$ be a functor from $C$ to $D$ and let $P$ be a Day internal hom of $F$.
+Then $P$ is limiting at every object.
+\end{lemma}
+
+\end{document}

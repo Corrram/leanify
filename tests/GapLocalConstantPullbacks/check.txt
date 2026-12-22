@@ -1,0 +1,5 @@
+tests/GapLocalConstantPullbacks/article.tex:8:38: info: claim 0: \forall x\in \operatorname{JBFiberComap},\ \operatorname{JBFiberComapProperty}(x)
+tests/GapLocalConstantPullbacks/article.tex:12:41: info: claim 1: \forall x\in \operatorname{JBFiberCounit},\ \operatorname{JBFiberCounitProperty}(x)
+tests/GapLocalConstantPullbacks/article.tex: 0 definitions, 2 claims
+  results: 4 compiled, 0 failed, 0 prose (of 4)
+  all: 4 compiled, 0 failed, 0 prose (of 4)

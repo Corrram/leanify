@@ -1,0 +1,8 @@
+tests/GapUnblockJB961/article.tex:15:86: info: claim 0: \forall X\in \mathrm{Type},\ \operatorname{NormedAddCommGroup}(X)\land \operatorname{NormedSpace}(\mathbb{R})(X)\Rightarrow \forall y\in \operatorname{JBOpConvergenceOf}(X),\ \operatorname{opConvergenceCompactPre}(y)
+tests/GapUnblockJB961/article.tex:19:86: info: claim 1: \forall X\in \mathrm{Type},\ \operatorname{NormedAddCommGroup}(X)\land \operatorname{NormedSpace}(\mathbb{R})(X)\Rightarrow \forall y\in \operatorname{JBOpConvergenceOf}(X),\ \operatorname{opConvergenceCompactPost}(y)
+tests/GapUnblockJB961/article.tex:23:86: info: claim 2: \forall X\in \mathrm{Type},\ \operatorname{NormedAddCommGroup}(X)\land \operatorname{NormedSpace}(\mathbb{R})(X)\Rightarrow \forall y\in \operatorname{JBOpConvergenceOf}(X),\ \operatorname{opConvergenceCompactProduct}(y)
+tests/GapUnblockJB961/article.tex:27:86: info: claim 3: \forall X\in \mathrm{Type},\ \operatorname{NormedAddCommGroup}(X)\land \operatorname{NormedSpace}(\mathbb{R})(X)\Rightarrow \forall y\in \operatorname{JBOpConvergenceOf}(X),\ \operatorname{opConvergenceCompactCongruence}(y)
+tests/GapUnblockJB961/article.tex:31:86: info: claim 4: \forall X\in \mathrm{Type},\ \operatorname{NormedAddCommGroup}(X)\land \operatorname{NormedSpace}(\mathbb{R})(X)\Rightarrow \forall y\in \operatorname{JBOpConvergenceOf}(X),\ \operatorname{opConvergenceCompactSemi}(y)
+tests/GapUnblockJB961/article.tex: 0 definitions, 5 claims
+  results: 10 compiled, 0 failed, 0 prose (of 10)
+  all: 10 compiled, 0 failed, 0 prose (of 10)

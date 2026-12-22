@@ -1,0 +1,7 @@
+tests/GapHahnFamilyCoordinates/article.tex:8:50: info: claim 0: \forall x\in \operatorname{JBHahnFamilyCoefficient},\ \operatorname{JBHahnFamilyCoefficientProperty}(x)
+tests/GapHahnFamilyCoordinates/article.tex:12:38: info: claim 1: \forall x\in \operatorname{JBHahnFamilySingle},\ \operatorname{JBHahnFamilySingleProperty}(x)
+tests/GapHahnFamilyCoordinates/article.tex:16:45: info: claim 2: \forall x\in \operatorname{JBHahnFamilySparse},\ \operatorname{JBHahnFamilySparseProperty}(x)
+tests/GapHahnFamilyCoordinates/article.tex:20:42: info: claim 3: \forall x\in \operatorname{JBHahnFamilyLinear},\ \operatorname{JBHahnFamilyLinearProperty}(x)
+tests/GapHahnFamilyCoordinates/article.tex: 0 definitions, 4 claims
+  results: 8 compiled, 0 failed, 0 prose (of 8)
+  all: 8 compiled, 0 failed, 0 prose (of 8)

@@ -1,0 +1,7 @@
+tests/GapUnblockJB1119/article.tex:15:80: info: claim 0: \forall X\in \mathrm{Type},\ \operatorname{TopologicalSpace}(X)\land \operatorname{T2Space}(X)\Rightarrow \forall y\in \operatorname{JBUnitizedPointOf}(X),\ \operatorname{unitizedPointSmul}(y)
+tests/GapUnblockJB1119/article.tex:19:80: info: claim 1: \forall X\in \mathrm{Type},\ \operatorname{TopologicalSpace}(X)\land \operatorname{T2Space}(X)\Rightarrow \forall y\in \operatorname{JBUnitizedPointOf}(X),\ \operatorname{unitizedPointMul}(y)
+tests/GapUnblockJB1119/article.tex:23:80: info: claim 2: \forall X\in \mathrm{Type},\ \operatorname{TopologicalSpace}(X)\land \operatorname{T2Space}(X)\Rightarrow \forall y\in \operatorname{JBUnitizedPointOf}(X),\ \operatorname{unitizedPointComm}(y)
+tests/GapUnblockJB1119/article.tex:27:80: info: claim 3: \forall X\in \mathrm{Type},\ \operatorname{TopologicalSpace}(X)\land \operatorname{T2Space}(X)\Rightarrow \forall y\in \operatorname{JBUnitizedPointOf}(X),\ \operatorname{unitizedPointStar}(y)
+tests/GapUnblockJB1119/article.tex: 0 definitions, 4 claims
+  results: 8 compiled, 0 failed, 0 prose (of 8)
+  all: 8 compiled, 0 failed, 0 prose (of 8)

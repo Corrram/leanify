@@ -1,0 +1,7 @@
+tests/CommaCategories/findings.tex:9:87: warning: $\mathrm{Comma}(…)$ does not fit its arguments: the vocabulary builds it from two categories (Join), from two functors to the same category (Comma), from an object and a functor to its category (StructuredArrow, the object first; CostructuredArrow, the functor first): sentence not checked
+tests/CommaCategories/findings.tex:14:84: warning: $\mathrm{StructuredArrow}(…)$ does not fit its arguments: the vocabulary builds it from two categories (Join), from two functors to the same category (Comma), from an object and a functor to its category (StructuredArrow, the object first; CostructuredArrow, the functor first): sentence not checked
+tests/CommaCategories/findings.tex:19:84: warning: $\mathrm{StructuredArrow}(…)$ does not fit its arguments: the vocabulary builds it from two categories (Join), from two functors to the same category (Comma), from an object and a functor to its category (StructuredArrow, the object first; CostructuredArrow, the functor first): sentence not checked
+tests/CommaCategories/findings.tex:24:24: warning: Join is not defined: sentence not checked; the same at line 28
+tests/CommaCategories/findings.tex: 0 definitions, 0 claims
+  results: 5 compiled, 5 failed, 0 prose (of 10)
+  all: 5 compiled, 5 failed, 0 prose (of 10)

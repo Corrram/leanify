@@ -1,0 +1,5 @@
+tests/GapFiniteCategoricalDuality/article.tex:8:80: info: claim 0: \forall X\in \mathrm{Type},\ \operatorname{Field}(X)\Rightarrow \operatorname{CategoricalCovectorValue}=\operatorname{FiniteCovectorValue}
+tests/GapFiniteCategoricalDuality/article.tex:12:101: info: claim 1: \forall X\in \mathrm{Type},\ \operatorname{Field}(X)\Rightarrow \operatorname{CategoricalDualTensor}=\operatorname{LinearDualTensor}
+tests/GapFiniteCategoricalDuality/article.tex: 0 definitions, 2 claims
+  results: 4 compiled, 0 failed, 0 prose (of 4)
+  all: 4 compiled, 0 failed, 0 prose (of 4)

@@ -1,0 +1,6 @@
+tests/GapTridentMapComparisons/article.tex:8:45: info: claim 0: \forall x\in \operatorname{JBTridentApexIso},\ \operatorname{JBTridentApexIsoProperty}(x)
+tests/GapTridentMapComparisons/article.tex:12:42: info: claim 1: \forall x\in \operatorname{JBTridentApexMap},\ \operatorname{JBTridentApexMapProperty}(x)
+tests/GapTridentMapComparisons/article.tex:16:54: info: claim 2: \forall x\in \operatorname{JBTridentUniversalHom},\ \operatorname{JBTridentUniversalHomProperty}(x)
+tests/GapTridentMapComparisons/article.tex: 0 definitions, 3 claims
+  results: 6 compiled, 0 failed, 0 prose (of 6)
+  all: 6 compiled, 0 failed, 0 prose (of 6)

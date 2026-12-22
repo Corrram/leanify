@@ -1,0 +1,30 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): the types of topology, geometry, analysis and measure theory that entries of the ledger need (checkpoint 36, batch JB36)
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Parameterized fixed points}
+
+\begin{lemma}\label{levelFixroot}
+Let $t$ be an element of the initial algebra of a multivariate quotient polynomial functor. Then the assembly of the outer layer of $t$ equals $t$.
+\end{lemma}
+
+\begin{lemma}\label{levelFixlayer}
+Let $t$ be a layer of the initial algebra of a multivariate quotient polynomial functor. Then the outer layer of the assembly of $t$ equals $t$.
+\end{lemma}
+
+\begin{lemma}\label{levelCofixroot}
+Let $t$ be an element of the final coalgebra of a multivariate quotient polynomial functor. Then the assembly of the outer layer of $t$ equals $t$.
+\end{lemma}
+
+\begin{lemma}\label{levelCofixlayer}
+Let $t$ be a layer of the final coalgebra of a multivariate quotient polynomial functor. Then the outer layer of the assembly of $t$ equals $t$.
+\end{lemma}
+
+\end{document}

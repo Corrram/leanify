@@ -1,0 +1,38 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): Rows about open covers, rational maps, Weierstrass curves, sieves and sheaves (agent JF, checkpoint 5): Open covers and morphisms.
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Covers, curves and sheaves, batch JF: Open covers and morphisms}
+
+\begin{lemma}\label{pullbackfinite}
+Let $X$ and $Y$ be schemes. Let $f\colon X\to Y$ be a morphism. Let $E$ be an open cover of $Y$. If $E$ is finite, then the pullback of $E$ along $f$ is finite. If $f$ is affine and $E$ is affine, then the pullback of $E$ along $f$ is affine.
+\end{lemma}
+
+\begin{lemma}\label{addedmember}
+Let $X$ and $Y$ be schemes. Let $f\colon X\to Y$ be a morphism. Let $E$ and $F$ be open covers of $Y$. If $f$ is an open immersion and $F$ is the open cover $E$ with the member $f$ added, then $E$ is finer than $F$.
+\end{lemma}
+
+\begin{lemma}\label{pullbackfiner}
+Let $X$ and $Y$ be schemes. Let $f\colon X\to Y$ be a morphism. Let $E$ and $F$ be open covers of $Y$. Let $G$ and $H$ be open covers of $X$. If $E$ is finer than $F$, $G$ equals the pullback of $E$ along $f$ and $H$ equals the pullback of $F$ along $f$, then $G$ is finer than $H$.
+\end{lemma}
+
+\begin{lemma}\label{singlemember}
+Let $X$ and $Y$ be schemes. Let $f\colon X\to Y$ be a morphism. If $f$ is an isomorphism, then the open cover with the single member $f$ is finite. If $f$ is an isomorphism and $X$ is affine, then the open cover with the single member $f$ is affine.
+\end{lemma}
+
+\begin{lemma}\label{pushforwardaffine}
+Let $X$ and $Y$ be schemes. Let $f\colon X\to Y$ be a morphism. Let $E$ be an open cover of $X$. If $f$ is an isomorphism and $E$ is affine, then the pushforward of $E$ along $f$ is affine.
+\end{lemma}
+
+\begin{lemma}\label{restrictionfinite}
+Let $X$ be a scheme. Let $E$ be an open cover of $X$. Let $U$ be an open subscheme of $X$. If $E$ is finite, then the restriction of $E$ to $U$ is finite.
+\end{lemma}
+
+\end{document}

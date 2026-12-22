@@ -1,0 +1,7 @@
+tests/GapUnblockJB926/article.tex:15:45: info: claim 0: \operatorname{segalExtensionValue}=\operatorname{segalExtensionBase}
+tests/GapUnblockJB926/article.tex:19:45: info: claim 1: \forall x\in \operatorname{JBSegalExtensionOf},\ \operatorname{segalExtensionTarget}(x)
+tests/GapUnblockJB926/article.tex:23:45: info: claim 2: \forall x\in \operatorname{JBSegalExtensionOf},\ \operatorname{segalExtensionVertex}(x)
+tests/GapUnblockJB926/article.tex:27:45: info: claim 3: \forall x\in \operatorname{JBSegalExtensionOf},\ \operatorname{segalExtensionEdge}(x)
+tests/GapUnblockJB926/article.tex: 0 definitions, 4 claims
+  results: 8 compiled, 0 failed, 0 prose (of 8)
+  all: 8 compiled, 0 failed, 0 prose (of 8)

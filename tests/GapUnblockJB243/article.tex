@@ -1,0 +1,26 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): the types of topology, geometry, analysis and measure theory that entries of the ledger need (checkpoint 47, batch JB47)
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Brauer classes and separable closures}
+
+\begin{lemma}\label{brauer}
+Let $K$ be a field and let $b$ be a Brauer class over $K$. Then $b$ is represented by a central simple algebra.
+\end{lemma}
+
+\begin{lemma}\label{dimension}
+Let $K$ be a field and let $A$ be a Brauer representative over $K$. Then the representative dimension of $A$ is nonnegative.
+\end{lemma}
+
+\begin{lemma}\label{separable}
+Let $K$ be a field and let $x$ be an element of the canonical separable closure of $K$. Then $x$ is algebraic over the original field.
+\end{lemma}
+
+\end{document}

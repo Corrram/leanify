@@ -1,0 +1,7 @@
+tests/GapCenterUnitMaps/article.tex:8:65: info: claim 0: \forall X\in \mathrm{Type},\ \operatorname{Monoid}(X)\Rightarrow \forall y\in \operatorname{MulUnitOfCenter}(X)\text{ with }\operatorname{MulUnitCenterNeutral}(\operatorname{MulCenterUnitImage}(y)),\ \operatorname{MulCenterUnitNeutral}(y)
+tests/GapCenterUnitMaps/article.tex:12:89: info: claim 1: \forall X\in \mathrm{Type},\ \operatorname{CommMonoid}(X)\Rightarrow \forall y\in \operatorname{MulSubmonoidInversePoint}(X)\text{ with }\operatorname{MulSubmonoidSource}(y)=1,\ \operatorname{MulSubmonoidInverse}(y)=1
+tests/GapCenterUnitMaps/article.tex:16:85: info: claim 2: \forall X\in \mathrm{Type},\ \operatorname{AddMonoid}(X)\Rightarrow \forall y\in \operatorname{AddUnitOfCenter}(X)\text{ with }\operatorname{AddUnitCenterNeutral}(\operatorname{AddCenterUnitImage}(y)),\ \operatorname{AddCenterUnitNeutral}(y)
+tests/GapCenterUnitMaps/article.tex:20:108: info: claim 3: \forall X\in \mathrm{Type},\ \operatorname{AddCommMonoid}(X)\Rightarrow \forall y\in \operatorname{AddSubmonoidInversePoint}(X)\text{ with }\operatorname{AddSubmonoidSource}(y)=0,\ \operatorname{AddSubmonoidInverse}(y)=0
+tests/GapCenterUnitMaps/article.tex: 0 definitions, 4 claims
+  results: 8 compiled, 0 failed, 0 prose (of 8)
+  all: 8 compiled, 0 failed, 0 prose (of 8)

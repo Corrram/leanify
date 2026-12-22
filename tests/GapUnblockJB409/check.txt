@@ -1,0 +1,6 @@
+tests/GapUnblockJB409/article.tex:15:62: info: claim 0: \forall x\in \operatorname{JBRealLineLOneOf},\ \operatorname{lineScalarFormula}(x)=\operatorname{lineUnderlying}(\operatorname{lineFourier}(x))
+tests/GapUnblockJB409/article.tex:19:62: info: claim 1: \forall x\in \operatorname{JBRealLineLOneOf},\ \operatorname{lineVectorFormula}(x)=\operatorname{lineUnderlying}(\operatorname{lineFourier}(x))
+tests/GapUnblockJB409/article.tex:23:62: info: claim 2: \forall x\in \operatorname{JBRealLineLOneOf},\ \operatorname{lineDecay}(\operatorname{lineFourier}(x))
+tests/GapUnblockJB409/article.tex: 0 definitions, 3 claims
+  results: 6 compiled, 0 failed, 0 prose (of 6)
+  all: 6 compiled, 0 failed, 0 prose (of 6)

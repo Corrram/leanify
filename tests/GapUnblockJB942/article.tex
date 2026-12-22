@@ -1,0 +1,26 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): the types of topology, geometry, analysis and measure theory that entries of the ledger need (checkpoint 384, batch JB384)
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Associativity of concatenation}
+
+\begin{lemma}\label{value}
+Let $X$ be a topological space and let $z$ be a path concatenation sample on $X$. Then the initial associator value of $z$ equals the left associated value of $z$.
+\end{lemma}
+
+\begin{lemma}\label{assoc}
+Let $X$ be a topological space and let $z$ be a path concatenation sample on $X$. Then $z$ is right associated at the final time.
+\end{lemma}
+
+\begin{lemma}\label{endpoint}
+Let $X$ be a topological space and let $z$ be a path concatenation sample on $X$. Then $z$ is fixed at the last endpoint during reassociation.
+\end{lemma}
+
+\end{document}

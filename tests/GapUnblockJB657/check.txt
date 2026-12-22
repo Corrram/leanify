@@ -1,0 +1,5 @@
+tests/GapUnblockJB657/article.tex:15:78: info: claim 0: \forall X\in \mathrm{Type},\ \operatorname{SmallCategory}(X)\Rightarrow \operatorname{transferredSummand}=\operatorname{originalSummand}
+tests/GapUnblockJB657/article.tex:19:78: info: claim 1: \forall X\in \mathrm{Type},\ \operatorname{SmallCategory}(X)\Rightarrow \forall y\in \operatorname{JBSplittingTransferOf}(X),\ \operatorname{transferredInclusion}(y)
+tests/GapUnblockJB657/article.tex: 0 definitions, 2 claims
+  results: 4 compiled, 0 failed, 0 prose (of 4)
+  all: 4 compiled, 0 failed, 0 prose (of 4)

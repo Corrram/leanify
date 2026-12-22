@@ -1,0 +1,78 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): the types of topology, geometry, analysis and measure theory that the curated rows of Mathlib need (agent QT, batch QT1)
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Curated types}
+
+\begin{lemma}\label{riemanndist}
+Let $M$ be a Riemannian manifold. Let $x,y\in M$. Then the riemannian distance of $x$ and $y$ is the riemannian distance of $y$ and $x$.
+\end{lemma}
+
+\begin{lemma}\label{riemannlength}
+Let $M$ be a Riemannian manifold. Let $p\in M$ and let $c\colon\mathbb{R}\to M$ be a map with $c(t)=p$ for every real number $t$. Let $a\le b$ be real numbers. Let $s$ be the riemannian length of $c$ between the times $a$ and $b$. Then $s=0$.
+\end{lemma}
+
+\begin{lemma}\label{sigmaalgebra}
+Let $X$ be a set and let $\mathcal{A}$ be a sigma-algebra on $X$. Then $X\in\mathcal{A}$.
+\end{lemma}
+
+\begin{lemma}\label{subsigmaalgebra}
+Let $X$ be a measurable space. Let $\mathcal{A}$ be a sub-sigma-algebra on $X$. Then $\mathcal{A}$ is a sigma-algebra on $X$.
+\end{lemma}
+
+\begin{lemma}\label{filtration}
+Let $I$ be a partially ordered set. Let $X$ be a measurable space. Let $(f_i)_{i\in I}$ be a family of maps from $X$ to $\mathbb{R}$. Let $\mathcal{F}$ be a filtration on $X$ indexed by $I$. If $i,j\in I$ and $i\le j$, then $\mathcal{F}_i\subseteq\mathcal{F}_j$.
+\end{lemma}
+
+\begin{lemma}\label{sigmafinitefiltration}
+Let $I$ be a partially ordered set. Let $X$ be a measurable space. Let $(f_i)_{i\in I}$ be a family of maps from $X$ to $\mathbb{R}$. Let $\mathcal{F}$ be a filtration on $X$ indexed by $I$. Let $\mu$ be a measure on $X$. Let $i\in I$. If $\mathcal{F}$ is of sigma-finite type under $\mu$, then $X\in\mathcal{F}_i$.
+\end{lemma}
+
+\begin{lemma}\label{stronglyadapted}
+Let $I$ be a partially ordered set. Let $X$ be a measurable space. Let $(f_i)_{i\in I}$ be a family of maps from $X$ to $\mathbb{R}$. Let $\mathcal{F}$ be a filtration on $X$ indexed by $I$. If $f$ is strongly adapted to $\mathcal{F}$, then $f$ is adapted to $\mathcal{F}$.
+\end{lemma}
+
+\begin{lemma}\label{progressive}
+Let $I$ be an ordered measurable space, let $X$ be a measurable space and let $(f_i)_{i\in I}$ be a family of maps from $X$ to $\mathbb{R}$. Let $\mathcal{F}$ be a filtration on $X$ indexed by $I$. If $f$ is strongly progressively measurable for $\mathcal{F}$, then $f$ is strongly adapted to $\mathcal{F}$.
+\end{lemma}
+
+\begin{lemma}\label{martingale}
+Let $I$ be a partially ordered set. Let $X$ be a measurable space. Let $(f_i)_{i\in I}$ be a family of maps from $X$ to $\mathbb{R}$. Let $\mathcal{F}$ be a filtration on $X$ indexed by $I$. Let $\mu$ be a measure on $X$. Suppose that $f$ is satisfying the martingale property for $\mathcal{F}$ under $\mu$. Then $f$ is strongly adapted to $\mathcal{F}$.
+\end{lemma}
+
+\begin{lemma}\label{submartingale}
+Let $I$ be a partially ordered set. Let $X$ be a measurable space. Let $(f_i)_{i\in I}$ be a family of maps from $X$ to $\mathbb{R}$. Let $\mathcal{F}$ be a filtration on $X$ indexed by $I$. Let $\mu$ be a measure on $X$. Suppose that $f$ is satisfying the martingale property for $\mathcal{F}$ under $\mu$. Then $f$ is satisfying the submartingale property for $\mathcal{F}$ under $\mu$.
+\end{lemma}
+
+\begin{lemma}\label{supermartingale}
+Let $I$ be a partially ordered set. Let $X$ be a measurable space. Let $(f_i)_{i\in I}$ be a family of maps from $X$ to $\mathbb{R}$. Let $\mathcal{F}$ be a filtration on $X$ indexed by $I$. Let $\mu$ be a measure on $X$. Suppose that $f$ is satisfying the martingale property for $\mathcal{F}$ under $\mu$. Then $f$ is satisfying the supermartingale property for $\mathcal{F}$ under $\mu$.
+\end{lemma}
+
+\begin{lemma}\label{stoppingtime}
+Let $I$ be a partially ordered set. Let $X$ be a measurable space. Let $(f_i)_{i\in I}$ be a family of maps from $X$ to $\mathbb{R}$. Let $\mathcal{F}$ be a filtration on $X$ indexed by $I$. Let $\tau\colon X\to I$ be a map. Let $i\in I$. Suppose that $\tau$ is a stopping time for $\mathcal{F}$. Then $\{x\in X:\tau(x)\le i\}\in\mathcal{F}_i$.
+\end{lemma}
+
+\begin{lemma}\label{rightcontinuous}
+Let $I$ be a partially ordered set. Let $X$ be a measurable space. Let $(f_i)_{i\in I}$ be a family of maps from $X$ to $\mathbb{R}$. Let $\mathcal{F}$ be a filtration on $X$ indexed by $I$. Suppose that $\mathcal{F}$ is without jumps from the right. Let $\mathcal{G}$ be the right-continuous modification of the filtration $\mathcal{F}$. Then $\mathcal{G}_i\subseteq\mathcal{F}_i$ for every $i\in I$.
+\end{lemma}
+
+\begin{lemma}\label{condexp}
+Let $X$ be a measurable space. Let $\mathcal{A}$ be a sub-sigma-algebra on $X$ and let $\mu$ be a zero-or-probability measure on $X$. Let $f\colon X\to\mathbb{R}$ be a map. If $f$ is integrable under $\mu$, then the conditional expectation of $f$ given $\mathcal{A}$ under $\mu$ is integrable under $\mu$.
+\end{lemma}
+
+\begin{lemma}\label{condvar}
+Let $X$ be a measurable space. Let $\mathcal{A}$ be a sub-sigma-algebra on $X$ and let $\mu$ be a zero-or-probability measure on $X$. Let $f\colon X\to\mathbb{R}$ be a map with $f(x)=0$ for every $x\in X$. Let $g$ be the conditional variance of $f$ given $\mathcal{A}$ under $\mu$. Then $g$ is integrable under $\mu$.
+\end{lemma}
+
+\begin{lemma}\label{mutuallyindependent}
+Let $X$ be a measurable space, let $I$ be a set, let $\mu$ be a measure on $X$, let $(f_i)_{i\in I}$ be a family of maps from $X$ to $\mathbb{R}$ and let $\mathcal{A}$ be a family of sigma-algebras on $X$ indexed by $I$. Let $i,j\in I$ with $i\ne j$. If $\mathcal{A}$ is mutually independent as sets of events under $\mu$, then $\mathcal{A}_i$ is independent of $\mathcal{A}_j$ under $\mu$.
+\end{lemma}
+
+\end{document}

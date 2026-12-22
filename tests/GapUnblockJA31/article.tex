@@ -1,0 +1,28 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): The types that blocked rows of the ledger, team A (batch JA, checkpoint 2): Evaluations of group algebras in an algebra.
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Evaluations of group algebras in an algebra}
+
+Throughout, let $k$ be a commutative ring, let $A$ be an algebra over $k$ and let $M$ be an additive abelian group.
+
+\begin{lemma}\label{alift}
+Let $f\colon M\to A$ be a map and let $a\in M$. Let $x$ be a generalized polynomial over $k$ with exponents in $M$. Suppose that $f(0)=1$ and $f(b+c)=f(b)f(c)$ for all $b,c\in M$. If $x$ is the monic term of exponent $a$ over $k$, then the value of the generalized polynomial $x$ under $f$ is $f(a)$.
+\end{lemma}
+
+\begin{lemma}\label{repaction}
+Let $k$ be a commutative ring, let $V$ be a module over $k$ and let $G$ be a group. Let $(r_g)_{g\in G}$ be a family of maps from $V$ to $V$. Suppose that $r$ is a linear representation of $G$ on $V$. Let $g\in G$ and let $v\in V$. Let $x$ be an element of the group algebra of $G$ over $k$. If $x$ is the canonical image of $g$ in the group algebra over $k$, then the action of the group algebra element $x$ on $v$ under $r$ is $r_g(v)$.
+\end{lemma}
+
+\begin{lemma}\label{ainfdegree}
+Let $k$ be a commutative ring, let $M$ be an additive abelian group and let $I$ be a complete lattice. Let $D\colon M\to I$ be a map and let $a\in M$. Let $x$ be a generalized polynomial over $k$ with exponents in $M$. Let $d\in I$. If $x(a)\ne 0$ and $d$ is the lowest degree of $x$ with respect to $D$, then $d\le D(a)$.
+\end{lemma}
+
+\end{document}

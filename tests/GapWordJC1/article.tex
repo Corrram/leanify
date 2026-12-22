@@ -1,0 +1,38 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): Rows of the ledger (full Mathlib support, round 1, batch JC1): group words, the reduction in a free group, and cyclic words.
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Group words and cyclic words, batch JC1}
+
+\begin{lemma}\label{wstep}
+Let $X$ be a set and let $v$ and $w$ be group words over $X$. If $v$ is reducible in one step to $w$, then $v$ is reducible to $w$.
+\end{lemma}
+
+\begin{lemma}\label{wclass}
+Let $X$ be a set and let $v$ and $w$ be group words over $X$. If $v$ is reducible to $w$, then the free-group class of $v$ equals the free-group class of $w$.
+\end{lemma}
+
+\begin{lemma}\label{wreduce}
+Let $X$ be a set and let $v$ and $w$ be group words over $X$. If $v$ equals the reduced form of $w$, then $w$ is reducible to $v$.
+\end{lemma}
+
+\begin{lemma}\label{wreduced}
+Let $X$ be a set and let $w$ be a group word over $X$. Then the reduced form of $w$ is reduced.
+\end{lemma}
+
+\begin{lemma}\label{winv}
+Let $X$ be a set, let $w$ be a group word over $X$ and let $u$ be a reduced word in $X$. If $u$ equals the free-group class of $w$, then $u^{-1}$ equals the free-group class of the formal inverse of $w$.
+\end{lemma}
+
+\begin{lemma}\label{cyrev}
+Let $X$ be a set and let $c$ be a cyclic word over $X$. Then the reversal of the reversal of $c$ equals $c$.
+\end{lemma}
+
+\end{document}

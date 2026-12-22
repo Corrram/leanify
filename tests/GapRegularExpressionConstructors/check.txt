@@ -1,0 +1,9 @@
+tests/GapRegularExpressionConstructors/article.tex:8:99: info: claim 0: \forall X\in \mathrm{Type},\ \forall Y\in \mathrm{Type},\ \forall z\in X\to Y,\ \forall s\in \operatorname{QCRegexOf}(X)\text{ with }\operatorname{JBRegexzero}(s),\ \operatorname{JBRegexzero}(\operatorname{RegexMap}(s)(z))
+tests/GapRegularExpressionConstructors/article.tex:12:99: info: claim 1: \forall X\in \mathrm{Type},\ \forall Y\in \mathrm{Type},\ \forall z\in X\to Y,\ \forall s\in \operatorname{QCRegexOf}(X)\text{ with }\operatorname{JBRegexepsilon}(s),\ \operatorname{JBRegexepsilon}(\operatorname{RegexMap}(s)(z))
+tests/GapRegularExpressionConstructors/article.tex:16:35: info: claim 2: \forall X\in \mathrm{Type},\ \forall y\in X,\ \forall z\in X\text{ with }\operatorname{JBRegexchar}(y)=\operatorname{JBRegexchar}(z),\ y=z
+tests/GapRegularExpressionConstructors/article.tex:20:68: info: claim 3: \forall X\in \mathrm{Type},\ \forall y\in \operatorname{QCRegexOf}(X),\ \forall z\in \operatorname{QCRegexOf}(X)\text{ with }\operatorname{JBRegexstar}(y)=\operatorname{JBRegexstar}(z),\ y=z
+tests/GapRegularExpressionConstructors/article.tex:24:73: info: claim 4: \forall X\in \mathrm{Type},\ \forall y\in \operatorname{QCRegexOf}(X),\ \forall z\in \operatorname{QCRegexOf}(X),\ \forall s\in \operatorname{QCRegexOf}(X)\text{ with }\operatorname{JBRegexplus}(y)(s)=\operatorname{JBRegexplus}(z)(s),\ y=z
+tests/GapRegularExpressionConstructors/article.tex:28:73: info: claim 5: \forall X\in \mathrm{Type},\ \forall y\in \operatorname{QCRegexOf}(X),\ \forall z\in \operatorname{QCRegexOf}(X),\ \forall s\in \operatorname{QCRegexOf}(X)\text{ with }\operatorname{JBRegexcomp}(y)(s)=\operatorname{JBRegexcomp}(z)(s),\ y=z
+tests/GapRegularExpressionConstructors/article.tex: 0 definitions, 6 claims
+  results: 12 compiled, 0 failed, 0 prose (of 12)
+  all: 12 compiled, 0 failed, 0 prose (of 12)

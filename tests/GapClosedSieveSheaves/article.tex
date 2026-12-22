@@ -1,0 +1,19 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+\section{Closed sieves determine the topology}
+
+\begin{lemma}\label{glue}
+Let $C$ be a category and let $J$ be a Grothendieck topology on $C$.
+Then the presheaf of closed sieves for $J$ has unique gluing for $J$.
+\end{lemma}
+
+\begin{lemma}\label{detect}
+Let $C$ be a category and let $J$ and $K$ be Grothendieck topologies on $C$.
+If the presheaf of closed sieves for $K$ has unique gluing for $J$, then $J$ is coarser than $K$.
+\end{lemma}
+
+\end{document}

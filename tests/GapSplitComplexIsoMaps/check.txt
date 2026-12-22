@@ -1,0 +1,5 @@
+tests/GapSplitComplexIsoMaps/article.tex:8:94: info: claim 0: \forall X\in \mathrm{Type},\ \operatorname{SmallCategory}(X)\land \operatorname{CategoryTheory.Preadditive}(X)\Rightarrow \operatorname{SplitComplexIsoSection}=\operatorname{SplitComplexIsoConjugate}
+tests/GapSplitComplexIsoMaps/article.tex:12:86: info: claim 1: \forall X\in \mathrm{Type},\ \operatorname{SmallCategory}(X)\land \operatorname{CategoryTheory.Preadditive}(X)\Rightarrow \operatorname{SplitComplexFunctorSection}=\operatorname{SplitComplexFunctorImage}
+tests/GapSplitComplexIsoMaps/article.tex: 0 definitions, 2 claims
+  results: 6 compiled, 0 failed, 0 prose (of 6)
+  all: 6 compiled, 0 failed, 0 prose (of 6)

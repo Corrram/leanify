@@ -1,0 +1,22 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): the types of topology, geometry, analysis and measure theory that entries of the ledger need (checkpoint 28, batch JB28)
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Convex neighborhoods and eigenvectors}
+
+\begin{lemma}\label{absregion}
+Let $X$ be a normed space and let $U$ be an open absolutely convex neighborhood of zero in $X$. Then $U$ is convex.
+\end{lemma}
+
+\begin{lemma}\label{eigenpair}
+Let $X$ be a normed space and let $p$ be a real eigenvalue of a linear endomorphism of $X$. Then $p$ is associated with a nonzero eigenvector.
+\end{lemma}
+
+\end{document}

@@ -1,0 +1,5 @@
+tests/GapUnblockJB1336/article.tex:15:34: info: claim 0: \operatorname{dualMatrixActionValue}=\operatorname{dualMatrixActionBase}
+tests/GapUnblockJB1336/article.tex:19:34: info: claim 1: \forall x\in \operatorname{JBDualMatrixActionOf},\ \operatorname{dualMatrixActionDual}(x)
+tests/GapUnblockJB1336/article.tex: 0 definitions, 2 claims
+  results: 4 compiled, 0 failed, 0 prose (of 4)
+  all: 4 compiled, 0 failed, 0 prose (of 4)

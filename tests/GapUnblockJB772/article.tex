@@ -1,0 +1,26 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): the types of topology, geometry, analysis and measure theory that entries of the ledger need (checkpoint 299, batch JB299)
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Derivatives and open images}
+
+\begin{lemma}\label{deriv}
+Let $z$ be a real chart derivative sample. Then the manifold derivative on the unit direction of $z$ equals the ordinary derivative on the unit direction of $z$.
+\end{lemma}
+
+\begin{lemma}\label{inverse}
+Let $z$ be a real chart derivative sample. Then $z$ is of admissible order for inversion away from zero.
+\end{lemma}
+
+\begin{lemma}\label{image}
+Let $z$ be a local image sample. Then $z$ is represented by its range as an open set.
+\end{lemma}
+
+\end{document}

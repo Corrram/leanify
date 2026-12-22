@@ -1,0 +1,26 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): the types of topology, geometry, analysis and measure theory that entries of the ledger need (checkpoint 383, batch JB383)
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Moving the base point}
+
+\begin{lemma}\label{transport}
+Let $X$ be a topological space and let $z$ be a fundamental group sample on $X$. Then $z$ is reversible under change of base point.
+\end{lemma}
+
+\begin{lemma}\label{mapped}
+Let $X$ be a topological space and let $z$ be a fundamental group sample on $X$. Then $z$ is compatible with the induced loop map.
+\end{lemma}
+
+\begin{lemma}\label{image}
+Let $X$ be a topological space and let $z$ be a fundamental group sample on $X$. Then $z$ is compatible with changing the image base point.
+\end{lemma}
+
+\end{document}

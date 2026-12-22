@@ -1,0 +1,8 @@
+tests/GapFilteredDiagrams/article.tex:11:1: info: claim 0: \forall X\in \mathrm{Type},\ \operatorname{SmallCategory}(X)\Rightarrow \forall y\in \operatorname{JFFDzFiltrationOf}(X),\ \operatorname{FDzMono}(y)
+tests/GapFilteredDiagrams/article.tex:16:40: info: claim 1: \forall X\in \mathrm{Type},\ \operatorname{SmallCategory}(X)\Rightarrow \forall y\in \operatorname{UFunctorOf}(X)(\operatorname{JFMonCatOf}),\ \forall z\in \operatorname{JFFnSubmonoidOf}(X)\text{ with }\operatorname{FnSubmonoidFor}(y)(z),\ \operatorname{FDzOne}(z)
+tests/GapFilteredDiagrams/article.tex:21:1: info: claim 2: \forall X\in \mathrm{Type},\ \operatorname{SmallCategory}(X)\land \operatorname{CategoryTheory.Preadditive}(X)\Rightarrow \forall y\in \operatorname{JFCRnMatrixOf}(X),\ 0\le \operatorname{FDzRows}(y)
+tests/GapFilteredDiagrams/article.tex:26:1: info: claim 3: \forall X\in \mathrm{Type},\ \operatorname{SmallCategory}(X)\land \operatorname{CategoryTheory.Preadditive}(X)\Rightarrow \forall y\in \operatorname{JFCRnMatrixOf}(X),\ 0\le \operatorname{FDzColumns}(y)
+tests/GapFilteredDiagrams/article.tex:31:1: info: claim 4: \forall X\in \mathrm{Type},\ \operatorname{SmallCategory}(X)\land \operatorname{CategoryTheory.MonoidalCategory}(X)\Rightarrow \forall y\in \operatorname{JFFDzGradedOf}(X),\ \operatorname{FDzExt}(y)
+tests/GapFilteredDiagrams/article.tex: 0 definitions, 5 claims
+  results: 11 compiled, 0 failed, 0 prose (of 11)
+  all: 11 compiled, 0 failed, 0 prose (of 11)

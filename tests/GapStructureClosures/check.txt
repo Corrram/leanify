@@ -1,0 +1,5 @@
+tests/GapStructureClosures/article.tex:8:39: info: claim 0: \forall x\in \operatorname{JBClosedLanguageSymbol},\ \operatorname{JBClosedLanguageSymbolProperty}(x)
+tests/GapStructureClosures/article.tex:12:34: info: claim 1: \forall x\in \operatorname{JBStructureAge},\ \operatorname{JBStructureAgeProperty}(x)
+tests/GapStructureClosures/article.tex: 0 definitions, 2 claims
+  results: 4 compiled, 0 failed, 0 prose (of 4)
+  all: 4 compiled, 0 failed, 0 prose (of 4)

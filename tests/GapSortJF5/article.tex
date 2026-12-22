@@ -1,0 +1,30 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): Rows about elliptic curves, sites, sheaves and concrete categories (agent JF): Division polynomials and reduction of elliptic curves.
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Rows of concrete categories, sites and curves, batch JF: Division polynomials and reduction of elliptic curves}
+
+\begin{lemma}\label{prepsi}
+Let $R$ be a commutative ring and let $W$ be a Weierstrass curve over $R$. Let $n$ be an integer, let $p$ be a polynomial over $R$ and let $x\in R$. If $p$ equals the univariate division polynomial of $W$ of index $2$, then $p(x)=1$. Then the squared division polynomial of $W$ of index $-n$ equals the squared division polynomial of $W$ of index $n$. Then the multiplication numerator of $W$ of index $-n$ equals the multiplication numerator of $W$ of index $n$. Then the multiplication numerator of $W$ of index $n$ is monic.
+\end{lemma}
+
+\begin{lemma}\label{psitwo}
+Let $R$ be a commutative ring and let $W$ be a Weierstrass curve over $R$. Let $V$ be a Weierstrass curve over $R$. If the division polynomial of $W$ of index $2$ equals the division polynomial of $V$ of index $2$, then the Weierstrass coefficient of index $1$ of $W$ equals the Weierstrass coefficient of index $1$ of $V$.
+\end{lemma}
+
+\begin{lemma}\label{goodminimal}
+Let $R$ be a discrete valuation ring, let $K$ be a fraction field of $R$ and let $W$ be a Weierstrass curve over $K$. If $W$ has good reduction over $R$, then $W$ is minimal over $R$. If $W$ is minimal over $R$, then $W$ is given by an integral equation over $R$. If $W$ has multiplicative reduction over $R$, then $W$ does not have additive reduction over $R$. If $W$ has additive reduction over $R$, then $W$ does not have good reduction over $R$.
+\end{lemma}
+
+\begin{lemma}\label{integralmodel}
+Let $R$ be a discrete valuation ring, let $K$ be a fraction field of $R$ and let $W$ be a Weierstrass curve over $K$. Let $V$ be a Weierstrass curve over $R$. If $W$ is given by an integral equation over $R$ and $V$ equals the integral model of $W$ over $R$, then the base change of $V$ to $K$ equals $W$.
+\end{lemma}
+
+\end{document}

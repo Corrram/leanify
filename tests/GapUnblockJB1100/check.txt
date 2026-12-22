@@ -1,0 +1,8 @@
+tests/GapUnblockJB1100/article.tex:15:82: info: claim 0: \forall X\in \mathrm{Type},\ \operatorname{TopologicalSpace}(X)\Rightarrow \operatorname{cocompactOrderPoint}=\operatorname{cocompactOrderImage}
+tests/GapUnblockJB1100/article.tex:19:82: info: claim 1: \forall X\in \mathrm{Type},\ \operatorname{TopologicalSpace}(X)\Rightarrow \forall y\in \operatorname{JBCocompactOrderOf}(X),\ \operatorname{cocompactOrderHomeo}(y)
+tests/GapUnblockJB1100/article.tex:23:82: info: claim 2: \forall X\in \mathrm{Type},\ \operatorname{TopologicalSpace}(X)\Rightarrow \forall y\in \operatorname{JBCocompactOrderOf}(X),\ \operatorname{cocompactOrderIdentity}(y)
+tests/GapUnblockJB1100/article.tex:27:82: info: claim 3: \forall X\in \mathrm{Type},\ \operatorname{TopologicalSpace}(X)\Rightarrow \forall y\in \operatorname{JBCocompactOrderOf}(X),\ \operatorname{cocompactOrderCopy}(y)
+tests/GapUnblockJB1100/article.tex:31:82: info: claim 4: \forall X\in \mathrm{Type},\ \operatorname{TopologicalSpace}(X)\Rightarrow \forall y\in \operatorname{JBCocompactOrderOf}(X),\ \operatorname{cocompactOrderBundle}(y)
+tests/GapUnblockJB1100/article.tex: 0 definitions, 5 claims
+  results: 10 compiled, 0 failed, 0 prose (of 10)
+  all: 10 compiled, 0 failed, 0 prose (of 10)

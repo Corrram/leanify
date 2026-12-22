@@ -1,0 +1,8 @@
+tests/GapOrdinalEmbeddingTests/article.tex:8:40: info: claim 0: \forall x\in \operatorname{JBOrdLiftAgreement},\ \operatorname{JBOrdLiftAgreementProperty}(x)
+tests/GapOrdinalEmbeddingTests/article.tex:12:40: info: claim 1: \forall x\in \operatorname{JBCardLiftAgreement},\ \operatorname{JBCardLiftAgreementProperty}(x)
+tests/GapOrdinalEmbeddingTests/article.tex:16:41: info: claim 2: \forall x\in \operatorname{JBOrdPredRetraction},\ \operatorname{JBOrdPredRetractionProperty}(x)
+tests/GapOrdinalEmbeddingTests/article.tex:20:37: info: claim 3: \forall x\in \operatorname{JBOrdCardRetraction},\ \operatorname{JBOrdCardRetractionProperty}(x)
+tests/GapOrdinalEmbeddingTests/article.tex:24:39: info: claim 4: \forall x\in \operatorname{JBENatCardRetraction},\ \operatorname{JBENatCardRetractionProperty}(x)
+tests/GapOrdinalEmbeddingTests/article.tex: 0 definitions, 5 claims
+  results: 10 compiled, 0 failed, 0 prose (of 10)
+  all: 10 compiled, 0 failed, 0 prose (of 10)

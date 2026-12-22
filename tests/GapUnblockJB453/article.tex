@@ -1,0 +1,26 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): the types of topology, geometry, analysis and measure theory that entries of the ledger need (checkpoint 141, batch JB141)
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Reindexing the finite composition sum}
+
+\begin{lemma}\label{count}
+Let $p$ be a composition cutoff triple. Then the admissible list count of $p$ equals the admissible composition count of $p$.
+\end{lemma}
+
+\begin{lemma}\label{length}
+Let $p$ be a bounded part list. Then the converted composition length of $p$ equals the part list length of $p$.
+\end{lemma}
+
+\begin{lemma}\label{listing}
+Let $p$ be a bounded composition datum. Then $p$ is listed in the composition sum.
+\end{lemma}
+
+\end{document}

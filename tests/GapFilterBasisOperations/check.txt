@@ -1,0 +1,6 @@
+tests/GapFilterBasisOperations/article.tex:8:36: info: claim 0: \forall x\in \operatorname{JBPrincipalFilterBasis},\ \operatorname{JBPrincipalFilterBasisProperty}(x)
+tests/GapFilterBasisOperations/article.tex:12:37: info: claim 1: \forall x\in \operatorname{JBPrincipalFilterBasisImage},\ \operatorname{JBPrincipalFilterBasisImageProperty}(x)
+tests/GapFilterBasisOperations/article.tex:16:32: info: claim 2: \forall x\in \operatorname{JBCofiniteBasis},\ \operatorname{JBCofiniteBasisProperty}(x)
+tests/GapFilterBasisOperations/article.tex: 0 definitions, 3 claims
+  results: 6 compiled, 0 failed, 0 prose (of 6)
+  all: 6 compiled, 0 failed, 0 prose (of 6)

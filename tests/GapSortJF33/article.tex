@@ -1,0 +1,22 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): Rows about the categories of modules and algebras, changes of variables and projective spectra (agent JF, checkpoint 3): Finite groups.
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Categories of algebraic structures and projective spectra, batch JF: Finite groups}
+
+\begin{lemma}\label{finitegroupiso}
+Let $M$ and $N$ be finite groups and let $f\colon M\to N$ be a map. Let $X$ and $Y$ be objects of the category of finite groups and let $g\colon X\to Y$ be a morphism. If $g$ is induced by the homomorphism $f$, then $g$ is an isomorphism if and only if $f$ is bijective. If $X$ is the finite group $M$ as an object of the category of finite groups, $Y$ is the finite group $N$ as an object of the category of finite groups and $X$ is isomorphic as an object to $Y$, then $|M|=|N|$.
+\end{lemma}
+
+\begin{lemma}\label{finiteaddgroupiso}
+Let $M$ and $N$ be finite additive groups and let $f\colon M\to N$ be a map. Let $X$ and $Y$ be objects of the category of finite additive groups and let $g\colon X\to Y$ be a morphism. If $g$ is induced by the homomorphism $f$, then $g$ is an isomorphism if and only if $f$ is bijective. If $X$ is the finite additive group $M$ as an object of the category of finite additive groups, $Y$ is the finite additive group $N$ as an object of the category of finite additive groups and $X$ is isomorphic as an object to $Y$, then $|M|=|N|$.
+\end{lemma}
+
+\end{document}

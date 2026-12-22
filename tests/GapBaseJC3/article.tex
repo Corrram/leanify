@@ -1,0 +1,26 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): Rows of the ledger (full Mathlib support, round 1, batch JC2): matroids given by their bases or independent sets, direct sums, bonds and bridges, cyclically reduced words, cyclic words, binary trees.
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Bases, bonds and words, batch JC2}
+
+\begin{lemma}\label{g2bond}
+Let $V$ and $E$ be sets, let $G$ be a multigraph on $V$ with edges in $E$ and let $\mathcal{B}$ be a set of subsets of $E$. Let $F\in\mathcal{B}$. If $\mathcal{B}$ equals the set of the bonds of $G$, then $F$ is nonempty.
+\end{lemma}
+
+\begin{lemma}\label{g2bridge}
+Let $V$ and $E$ be sets, let $G$ be a multigraph on $V$ with edges in $E$ and let $\mathcal{B}$ be a set of subsets of $E$. Let $A$ be a subset of $E$ and let $e\in E$. If $\mathcal{B}$ equals the set of the bonds of $G$ and $A$ equals the set of the bridges of $G$, then $e\in A$ if and only if $\{e\}\in\mathcal{B}$.
+\end{lemma}
+
+\begin{lemma}\label{g2induce}
+Let $V$ and $E$ be sets, let $G$ be a multigraph on $V$ with edges in $E$ and let $W$ be a subset of $V$. Let $H$ be a multigraph on $W$ with edges in $E$ and let $x,y\in W$. If $H$ equals the subgraph of $G$ induced by $W$, then $x$ is adjacent to $y$ in $H$ if and only if $x$ is adjacent to $y$ in $G$.
+\end{lemma}
+
+\end{document}

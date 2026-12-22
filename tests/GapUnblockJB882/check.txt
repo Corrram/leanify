@@ -1,0 +1,8 @@
+tests/GapUnblockJB882/article.tex:15:51: info: claim 0: \operatorname{sequentialFiniteWeight}=\operatorname{sequentialFiniteEdge}
+tests/GapUnblockJB882/article.tex:19:51: info: claim 1: \forall x\in \operatorname{JBSequentialFiniteOf},\ \operatorname{sequentialFiniteIndex}(x)
+tests/GapUnblockJB882/article.tex:23:51: info: claim 2: \forall x\in \operatorname{JBSequentialFiniteOf},\ \operatorname{sequentialFiniteDual}(x)
+tests/GapUnblockJB882/article.tex:27:51: info: claim 3: \forall x\in \operatorname{JBSequentialFiniteOf},\ \operatorname{sequentialFiniteFinite}(x)
+tests/GapUnblockJB882/article.tex:31:51: info: claim 4: \forall x\in \operatorname{JBSequentialFiniteOf},\ \operatorname{sequentialFiniteSpace}(x)
+tests/GapUnblockJB882/article.tex: 0 definitions, 5 claims
+  results: 10 compiled, 0 failed, 0 prose (of 10)
+  all: 10 compiled, 0 failed, 0 prose (of 10)

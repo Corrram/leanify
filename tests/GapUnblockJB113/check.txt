@@ -1,0 +1,5 @@
+tests/GapUnblockJB113/article.tex:15:91: info: claim 0: \forall X\in \mathrm{Type},\ \operatorname{TopologicalSpace}(X)\land \operatorname{LinearOrder}(X)\Rightarrow \forall Y\in \mathrm{Type},\ \operatorname{TopologicalSpace}(Y)\land \operatorname{LinearOrder}(Y)\Rightarrow \forall z\in X\to Y\text{ with }\operatorname{contOrder}(z),\ \operatorname{Monotone}(z)
+tests/GapUnblockJB113/article.tex:19:74: info: claim 1: \forall X\in \mathrm{Type},\ \operatorname{TopologicalSpace}(X)\Rightarrow \forall Y\in \mathrm{Type},\ \operatorname{TopologicalSpace}(Y)\Rightarrow \forall z\in X\to Y\text{ with }\operatorname{contOpen}(z),\ \operatorname{Continuous}(z)
+tests/GapUnblockJB113/article.tex: 0 definitions, 2 claims
+  results: 4 compiled, 0 failed, 0 prose (of 4)
+  all: 4 compiled, 0 failed, 0 prose (of 4)

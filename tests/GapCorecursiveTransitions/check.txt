@@ -1,0 +1,5 @@
+tests/GapCorecursiveTransitions/article.tex:8:38: info: claim 0: \forall x\in \operatorname{JBComputationTransition},\ \operatorname{JBComputationTransitionProperty}(x)
+tests/GapCorecursiveTransitions/article.tex:12:35: info: claim 1: \forall x\in \operatorname{JBSequenceTransition},\ \operatorname{JBSequenceTransitionProperty}(x)
+tests/GapCorecursiveTransitions/article.tex: 0 definitions, 2 claims
+  results: 4 compiled, 0 failed, 0 prose (of 4)
+  all: 4 compiled, 0 failed, 0 prose (of 4)

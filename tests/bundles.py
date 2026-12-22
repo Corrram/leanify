@@ -25,7 +25,10 @@ of the fields (`Let $f$ be bounded.`, where `bounded` is said of functions, sets
 variables: the article names the kind, `Let $f$ be a bounded function.`). Its words are more than any article's fields: a noun that the fields did
 not know is read, and a letter that a field reserves (`\\zeta`, the Riemann zeta function of
 `special`) is that field's."""
-import pathlib, re, subprocess, sys
+import pathlib, re, sys, os
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[1] / "scripts"))
+from check_readings import read_all, reading_shard
+from ci_scope import reading_filter
 exe = sys.argv[1:]
 src = pathlib.Path('Leanify/Library/Fields.lean').read_text()
 block = src[src.index('def bundles'):src.index('def bundleNames')]
@@ -46,9 +49,10 @@ def closure(fs):
     return set(fs) | {g for f in fs for g in inc.get(f, [])}
 bad = n = 0
 # (the readings are independent: several at a time, reported in order)
-import concurrent.futures, os
 runs = []
+include = reading_filter()
 for args in sorted(list(pathlib.Path('tests').glob('*/*check.args')) + list(pathlib.Path('examples').glob('*/*check.args'))):
+    if not include(args.parent): continue
     a = args.read_text().split()
     if '--vocab' not in a: continue
     i = a.index('--vocab'); fields = a[i + 1].split(',')
@@ -57,15 +61,16 @@ for args in sorted(list(pathlib.Path('tests').glob('*/*check.args')) + list(path
     want = exp.read_text().replace('\r\n', '\n')
     for b in bundles:
         if not set(fields) <= closure(expand([b])): continue
-        runs.append((art, b, fields, want, [*exe, 'check', art.as_posix(), *a[:i], '--vocab', b, *a[i + 2:]]))
-def run(r):
-    return subprocess.run(r[4], capture_output=True, text=True, encoding='utf-8').stdout.replace('\r\n', '\n')
-with concurrent.futures.ThreadPoolExecutor(int(os.environ.get('JOBS') or os.cpu_count() or 2)) as pool:
-    gots = list(pool.map(run, runs))
+        runs.append((art, b, fields, want, (*a[:i], '--vocab', b, *a[i + 2:])))
+runs = reading_shard(runs, os.environ.get("READING_SHARD"))
+jobs = int(os.environ.get('READING_JOBS') or min(6, int(os.environ.get('JOBS') or os.cpu_count() or 2)))
+items = [(i, r[0].as_posix(), r[4]) for i, r in enumerate(runs)]
+gots = dict(read_all(exe, items, jobs))
 # (the words of an unread statement that have no reading depend on the words of the
 # vocabulary, and a bundle has more of them: the reason is not compared)
 reason = re.compile(r'; no reading for [^(]*\(docs/writing\.md lists the forms that are read\)')
-for (art, b, fields, want, _), got in zip(runs, gots):
+for i, (art, b, fields, want, _) in enumerate(runs):
+        got = gots[i]
         n += 1
         want, got = reason.sub('', want), reason.sub('', got)
         if 'unitsquare' in closure(expand([b])) and 'unitsquare' not in closure(fields):

@@ -1,0 +1,19 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+\begin{lemma}\label{product}
+Let $X$ be a set, let $u$ and $v$ be multiplicative words over $X$ and let $w$ be a multiplicative word over $X$. If $w$ is the concatenation of $u$ and $v$, then the first letter of $w$ equals the first letter of $u$.
+\end{lemma}
+
+\begin{lemma}\label{sum}
+Let $X$ be a set, let $u$ and $v$ be additive words over $X$ and let $w$ be a additive word over $X$. If $w$ is the concatenation of $u$ and $v$, then the first letter of $w$ equals the first letter of $u$.
+\end{lemma}
+
+\begin{lemma}\label{delay}
+Let $X$ be a set and let $c$ and $d$ be computations over $X$. If $d$ is the delay of $c$, then the remainder of $d$ equals $c$.
+\end{lemma}
+
+\end{document}

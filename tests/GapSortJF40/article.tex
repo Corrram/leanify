@@ -1,0 +1,22 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): Rows about the categories of modules and algebras, changes of variables and projective spectra (agent JF, checkpoint 3): Changes of variables of Weierstrass curves (1).
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Categories of algebraic structures and projective spectra, batch JF: Changes of variables of Weierstrass curves (1)}
+
+\begin{lemma}\label{product}
+Let $R$ be a commutative ring. Let $W$ and $V$ be Weierstrass curves over $R$. Let $C$, $D$ and $E$ be admissible changes of variables over $R$. If $E$ is the product of the changes of variables $C$ and $D$ and $V$ is the image of $W$ under $D$, then the image of $W$ under $E$ equals the image of $V$ under $C$. If $V$ is the image of $W$ under $C$ and $D$ is the inverse of the change of variables $C$, then $W$ is the image of $V$ under $D$. If $V$ is the image of $W$ under $C$, then $V$ is elliptic if and only if $W$ is elliptic.
+\end{lemma}
+
+\begin{lemma}\label{discriminant}
+Let $R$ be a commutative ring. Let $W$ and $V$ be Weierstrass curves over $R$. Let $u,r,s,t\in R$. Let $C$ be an admissible change of variables over $R$. Suppose that $u$ is a unit and that $C$ is the admissible change of variables with parameters $u$, $r$, $s$ and $t$. Let $a,b\in R$. If $V$ is the image of $W$ under $C$, $a$ is the discriminant of $V$ and $b$ is the discriminant of $W$, then $u^{12}a=b$. If $V$ is the image of $W$ under $C$, $a$ is the Weierstrass coefficient of index $1$ of $V$ and $b$ is the Weierstrass coefficient of index $1$ of $W$, then $ua=b+2s$.
+\end{lemma}
+
+\end{document}

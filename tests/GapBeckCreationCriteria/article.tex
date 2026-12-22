@@ -1,0 +1,17 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+\section{Creation criteria for monadicity and comonadicity}
+
+\begin{lemma}\label{monadic}
+Let $C$ and $D$ be categories and let $F$ be a functor from $C$ to $D$. If $F$ is a right adjoint and $F$ is creating coequalizers of relatively split pairs, then $F$ is monadic.
+\end{lemma}
+
+\begin{lemma}\label{comonadic}
+Let $C$ and $D$ be categories and let $F$ be a functor from $C$ to $D$. If $F$ is a left adjoint and $F$ is creating equalizers of relatively cosplit pairs, then $F$ is comonadic.
+\end{lemma}
+
+\end{document}

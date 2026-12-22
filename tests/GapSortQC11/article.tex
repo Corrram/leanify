@@ -1,0 +1,38 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): Rows of the ledger (stage curated of full Mathlib support, batch QC): subgraphs of simple graphs and matchings.
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Subgraphs and matchings, batch QC}
+
+\begin{lemma}\label{subinc}
+Let $V$ be a set, let $G$ be a simple graph on $V$, let $H$ be a subgraph of $G$, let $v\in V$, let $E$ be a set of unordered pairs of elements of $V$ and let $F$ be a set of unordered pairs of elements of $V$. If $E$ equals the edge set of $H$ and $F$ equals the incidence set in $H$ of $v$, then $F\subseteq E$.
+\end{lemma}
+
+\begin{lemma}\label{subspan}
+Let $V$ be a set, let $G$ be a simple graph on $V$ and let $H$ be a subgraph of $G$. Then the spanning graph of $H$ is embeddable in $G$.
+\end{lemma}
+
+\begin{lemma}\label{subinduce}
+Let $V$ be a set, let $G$ be a simple graph on $V$ and let $H$ be a subgraph of $G$. Let $A\subseteq V$. Then the vertex set of the induced part of $H$ on $A$ equals $A$.
+\end{lemma}
+
+\begin{lemma}\label{subdelv}
+Let $V$ be a set, let $G$ be a simple graph on $V$, let $H$ be a subgraph of $G$ and let $A\subseteq V$. Let $B\subseteq V$. If $B$ equals the vertex set of $H$, then the vertex set of the subgraph obtained from $H$ by deleting the vertices $A$ equals $B\setminus A$.
+\end{lemma}
+
+\begin{lemma}\label{subdele}
+Let $V$ be a set, let $G$ be a simple graph on $V$, let $H$ be a subgraph of $G$ and let $E$ be a set of unordered pairs of elements of $V$. Then the vertex set of the subgraph obtained from $H$ by deleting the edges $E$ equals the vertex set of $H$.
+\end{lemma}
+
+\begin{lemma}\label{subsing}
+Let $V$ be a set, let $G$ be a simple graph on $V$ and let $v\in V$. Then the single-vertex subgraph of $G$ at $v$ is connected.
+\end{lemma}
+
+\end{document}

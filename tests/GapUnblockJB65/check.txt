@@ -1,0 +1,5 @@
+tests/GapUnblockJB65/article.tex:15:71: info: claim 0: \forall X\in \mathrm{Type},\ \operatorname{TopologicalSpace}(X)\Rightarrow \forall Y\in \mathrm{Type},\ \operatorname{TopologicalSpace}(Y)\Rightarrow \forall z\in X\to Y\text{ with }\operatorname{homotopyEquiv}(z),\ \operatorname{Continuous}(z)
+tests/GapUnblockJB65/article.tex:19:206: info: claim 1: \forall X\in \mathrm{Type},\ \operatorname{TopologicalSpace}(X)\Rightarrow \forall Y\in \mathrm{Type},\ \operatorname{TopologicalSpace}(Y)\Rightarrow \forall z\in X\to Y,\ \forall s\in X\to Y,\ \forall t\in \operatorname{JBRelativeHomotopyOf}(X)(Y),\ \forall a\in X\to \mathrm{Prop}\text{ with }(\forall b\in X,\ a(b)\Leftrightarrow \operatorname{relativeSet}(t)(b)),\ \operatorname{relativeFrom}(z)(t)\land \operatorname{relativeTo}(s)(t)\Rightarrow \operatorname{HomotopicRel}(z)(s)(a)
+tests/GapUnblockJB65/article.tex: 0 definitions, 2 claims
+  results: 8 compiled, 0 failed, 0 prose (of 8)
+  all: 8 compiled, 0 failed, 0 prose (of 8)

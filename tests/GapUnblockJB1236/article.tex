@@ -1,0 +1,26 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): the types of topology, geometry, analysis and measure theory that entries of the ledger need (checkpoint 531, batch JB531)
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Pairings of square-summable families}
+
+\begin{lemma}\label{value}
+Let $E$ be a real normed space and let $z$ be a square summable pairing sample on $E$. Then the induced pairing value of $z$ equals the sum of paired coordinates of $z$.
+\end{lemma}
+
+\begin{lemma}\label{dual}
+Let $E$ be a real normed space and let $z$ be a square summable pairing sample on $E$. Then $z$ is compatible with the uniform pairing bound.
+\end{lemma}
+
+\begin{lemma}\label{operator}
+Let $E$ be a real normed space and let $z$ be a square summable pairing sample on $E$. Then $z$ is compatible with the coordinate operator bound.
+\end{lemma}
+
+\end{document}

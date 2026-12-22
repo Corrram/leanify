@@ -1,0 +1,36 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): The types that blocked rows of the ledger, team A (batch JA): Continued fractions.
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Continued fractions}
+
+Throughout, let $K$ be a field.
+
+\begin{lemma}\label{cfquotient}
+Let $g$ be a generalized continued fraction over $K$. Let $n\in\mathbb{N}$ and let $a,b,c\in K$. Suppose that the continued fraction denominator of $g$ at index $n$ is nonzero. If $a$ is the continued fraction numerator of $g$ at index $n$ and $b$ is the continued fraction denominator of $g$ at index $n$ and $c$ is the convergent of $g$ at index $n$, then $bc=a$.
+\end{lemma}
+
+\begin{lemma}\label{cfden}
+Let $g$ be a generalized continued fraction over $K$. Then the continued fraction denominator of $g$ at index $0$ is $1$.
+\end{lemma}
+
+\begin{lemma}\label{cfterm}
+Let $g$ be a generalized continued fraction over $K$. Let $m,n\in\mathbb{N}$. If $g$ is terminated at index $m$ and $m\le n$, then $g$ is terminated at index $n$.
+\end{lemma}
+
+\begin{lemma}\label{cfstable}
+Let $g$ be a generalized continued fraction over $K$. Let $m,n\in\mathbb{N}$. Suppose that the continued fraction denominator of $g$ at index $m$ is nonzero. If $g$ is terminated at index $m$ and $m\le n$, then the convergent of $g$ at index $n$ is the convergent of $g$ at index $m$.
+\end{lemma}
+
+\begin{lemma}\label{cfof}
+Let $K$ be an archimedean ordered field. Let $x\in K$ and let $n\in\mathbb{N}$. Let $g$ be a generalized continued fraction over $K$. Suppose that the continued fraction denominator of $g$ at index $n$ is nonzero. If $g$ is the continued fraction expansion of $x$ and $g$ is terminated at index $n$, then the convergent of $g$ at index $n$ is $x$.
+\end{lemma}
+
+\end{document}

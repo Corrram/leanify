@@ -1,0 +1,30 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): the types of topology, geometry, analysis and measure theory that entries of the ledger need (checkpoint 112, batch JB112)
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Binary products and four tensor factors}
+
+\begin{lemma}\label{left}
+Let $R$ be a commutative ring and let $p$ be an ordered module triple over $R$. Then the forward module map of the left product tensor isomorphism of $p$ is bijective on the underlying modules.
+\end{lemma}
+
+\begin{lemma}\label{right}
+Let $R$ be a commutative ring and let $p$ be an ordered module triple over $R$. Then the forward module map of the right product tensor isomorphism of $p$ is bijective on the underlying modules.
+\end{lemma}
+
+\begin{lemma}\label{interchange}
+Let $R$ be a commutative ring and let $p$ be an ordered module quadruple over $R$. Then the forward module map of the middle interchange isomorphism of $p$ is bijective on the underlying modules.
+\end{lemma}
+
+\begin{lemma}\label{associate}
+Let $R$ be a commutative ring and let $p$ be an ordered module quadruple over $R$. Then the forward module map of the four factor reassociation of $p$ is bijective on the underlying modules.
+\end{lemma}
+
+\end{document}

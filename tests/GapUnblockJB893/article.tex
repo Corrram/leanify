@@ -1,0 +1,30 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): the types of topology, geometry, analysis and measure theory that entries of the ledger need (checkpoint 359, batch JB359)
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Additivity on partitions}
+
+\begin{lemma}\label{measure}
+Let $z$ be a box measure sample. Then $z$ is additive over the partition in measure.
+\end{lemma}
+
+\begin{lemma}\label{integral}
+Let $z$ be a box measure sample. Then $z$ is additive over the partition in integral.
+\end{lemma}
+
+\begin{lemma}\label{subbox}
+Let $z$ be a box measure sample. Then $z$ is integrable on the marked subbox.
+\end{lemma}
+
+\begin{lemma}\label{flux}
+Let $z$ be a box measure sample. Then $z$ is additive over the partition in face differences.
+\end{lemma}
+
+\end{document}

@@ -1,0 +1,26 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): the types of topology, geometry, analysis and measure theory that entries of the ledger need (checkpoint 507, batch JB507)
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Bounds for the chosen version}
+
+\begin{lemma}\label{meas}
+Let $X$ be a measurable space and let $z$ be a conditional distribution sample on $X$. Then $z$ is subject to joint measurability at the marked threshold.
+\end{lemma}
+
+\begin{lemma}\label{low}
+Let $X$ be a measurable space and let $z$ be a conditional distribution sample on $X$. Then $z$ is subject to the lower conditional probability bound.
+\end{lemma}
+
+\begin{lemma}\label{high}
+Let $X$ be a measurable space and let $z$ be a conditional distribution sample on $X$. Then $z$ is subject to the upper conditional probability bound.
+\end{lemma}
+
+\end{document}

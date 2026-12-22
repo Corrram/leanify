@@ -1,0 +1,30 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): the types of topology, geometry, analysis and measure theory that entries of the ledger need (checkpoint 459, batch JB459)
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Cylinders and homotopy composition}
+
+\begin{lemma}\label{cylinder}
+Let $z$ be a topological homotopy sample. Then $z$ is compatible with the initial cylinder inclusion.
+\end{lemma}
+
+\begin{lemma}\label{reverse}
+Let $z$ be a topological homotopy sample. Then $z$ is compatible with the reversed cylinder homotopy.
+\end{lemma}
+
+\begin{lemma}\label{trans}
+Let $z$ be a topological homotopy sample. Then $z$ is compatible with the concatenated cylinder homotopy.
+\end{lemma}
+
+\begin{lemma}\label{comp}
+Let $z$ be a topological homotopy sample. Then $z$ is compatible with constant homotopy postcomposition.
+\end{lemma}
+
+\end{document}

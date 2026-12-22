@@ -1,0 +1,5 @@
+tests/GapCyclotomicFieldGenerators/article.tex:8:42: info: claim 0: \forall x\in \operatorname{JBPrimitiveFieldGen0},\ \operatorname{JBPrimitiveFieldGen0Property}(x)
+tests/GapCyclotomicFieldGenerators/article.tex:12:53: info: claim 1: \forall x\in \operatorname{JBPrimitiveFieldGen1},\ \operatorname{JBPrimitiveFieldGen1Property}(x)
+tests/GapCyclotomicFieldGenerators/article.tex: 0 definitions, 2 claims
+  results: 4 compiled, 0 failed, 0 prose (of 4)
+  all: 4 compiled, 0 failed, 0 prose (of 4)

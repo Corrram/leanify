@@ -1,0 +1,26 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): the types of topology, geometry, analysis and measure theory that entries of the ledger need (checkpoint 833, batch JB833)
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Preserving joins and meets}
+
+\begin{lemma}\label{point}
+Let $E$ be a complete lattice and let $z$ be a bounded lattice endomorphism presentation on $E$. Then the image of the marked join of $z$ equals the join of the marked images of $z$.
+\end{lemma}
+
+\begin{lemma}\label{meet}
+Let $E$ be a complete lattice and let $z$ be a bounded lattice endomorphism presentation on $E$. Then the image of the marked meet of $z$ equals the meet of the marked images of $z$.
+\end{lemma}
+
+\begin{lemma}\label{monotone}
+Let $E$ be a complete lattice and let $z$ be a bounded lattice endomorphism presentation on $E$. Then $z$ is order preserving after assembly.
+\end{lemma}
+
+\end{document}

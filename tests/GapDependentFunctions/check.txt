@@ -1,0 +1,7 @@
+tests/GapDependentFunctions/article.tex:8:39: info: claim 0: \forall x\in \operatorname{SigmaFunction},\ \operatorname{DepUncurry}(\operatorname{DepCurry}(x))=x
+tests/GapDependentFunctions/article.tex:12:47: info: claim 1: \forall x\in \operatorname{CurriedSigmaFunction},\ \operatorname{DepCurry}(\operatorname{DepUncurry}(x))=x
+tests/GapDependentFunctions/article.tex:16:40: info: claim 2: \operatorname{DirectPairImage}=\operatorname{EquivPairImage}
+tests/GapDependentFunctions/article.tex:20:40: info: claim 3: \operatorname{DirectPairImage}=\operatorname{PSigmaPairImage}
+tests/GapDependentFunctions/article.tex: 0 definitions, 4 claims
+  results: 8 compiled, 0 failed, 0 prose (of 8)
+  all: 8 compiled, 0 failed, 0 prose (of 8)

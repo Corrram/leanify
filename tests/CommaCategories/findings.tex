@@ -1,0 +1,31 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab={types}]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Arguments that do not fit: the functors do not end at the same category.
+\begin{lemma}\label{ends}
+Let $C$ and $D$ be categories, let $F\colon C\to D$ and $G\colon D\to C$ be functors. Then $\mathrm{Comma}(F,G)$ is connected.
+\end{lemma}
+
+% The object is one of `C`, not of `D`.
+\begin{lemma}\label{object}
+Let $C$ and $D$ be categories, let $F\colon C\to D$ be a functor and let $X\in C$. Then $\mathrm{StructuredArrow}(X,F)$ is connected.
+\end{lemma}
+
+% The arguments in the other order.
+\begin{lemma}\label{order}
+Let $C$ and $D$ be categories, let $F\colon C\to D$ be a functor and let $X\in D$. Then $\mathrm{StructuredArrow}(F,X)$ is connected.
+\end{lemma}
+
+% One category is missing, or is none.
+\begin{lemma}\label{missing}
+Let $C$ be a category. Then $\mathrm{Join}(C)$ is connected.
+\end{lemma}
+
+\begin{lemma}\label{set}
+Let $C$ be a category and let $D$ be a set. Then $\mathrm{Join}(C,D)$ is connected.
+\end{lemma}
+
+\end{document}

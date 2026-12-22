@@ -1,0 +1,26 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): the types of topology, geometry, analysis and measure theory that entries of the ledger need (checkpoint 238, batch JB238)
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Simplicial colimits}
+
+\begin{lemma}\label{generated}
+Let $X$ be a simplicial set. Then $X$ is reconstructed as a colimit of its generated subcomplexes.
+\end{lemma}
+
+\begin{lemma}\label{standard}
+Let $z$ be a nonsingular simplicial set. Then $z$ is reconstructed as a colimit of its standard simplices.
+\end{lemma}
+
+\begin{lemma}\label{desc}
+Let $z$ be a nonsingular simplicial set. Then $z$ is unchanged by the universal endomorphism of the standard simplex cocone.
+\end{lemma}
+
+\end{document}

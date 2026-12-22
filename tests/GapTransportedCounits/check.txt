@@ -1,0 +1,5 @@
+tests/GapTransportedCounits/article.tex:8:87: info: claim 0: \forall X\in \mathrm{Type},\ \operatorname{CommRing}(X)\Rightarrow \operatorname{BialgCatCounitTransportHom}=\operatorname{BialgCatCounitTransportEquiv}
+tests/GapTransportedCounits/article.tex:12:90: info: claim 1: \forall X\in \mathrm{Type},\ \operatorname{CommRing}(X)\Rightarrow \operatorname{HopfAlgCatCounitTransportHom}=\operatorname{HopfAlgCatCounitTransportEquiv}
+tests/GapTransportedCounits/article.tex: 0 definitions, 2 claims
+  results: 4 compiled, 0 failed, 0 prose (of 4)
+  all: 4 compiled, 0 failed, 0 prose (of 4)

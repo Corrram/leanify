@@ -1,0 +1,8 @@
+tests/GapDependentPairs/article.tex:8:35: info: claim 0: \forall x\in \operatorname{FlexiblePairSource},\ \operatorname{FlexiblePairBackward}(\operatorname{FlexiblePairForward}(x))=x
+tests/GapDependentPairs/article.tex:12:35: info: claim 1: \forall x\in \operatorname{ProofPairSource},\ \operatorname{ProofPairBackward}(\operatorname{ProofPairForward}(x))=x
+tests/GapDependentPairs/article.tex:16:45: info: claim 2: \forall x\in \operatorname{FlexibleTripleSource},\ \operatorname{FlexibleTripleBackward}(\operatorname{FlexibleTripleForward}(x))=x
+tests/GapDependentPairs/article.tex:20:37: info: claim 3: \forall x\in \operatorname{FlexibleTransportSource},\ \operatorname{FlexibleTransportBackward}(\operatorname{FlexibleTransportForward}(x))=x
+tests/GapDependentPairs/article.tex:24:42: info: claim 4: \forall x\in \operatorname{FlexibleRestrictionSource},\ \operatorname{FlexibleRestrictionBackward}(\operatorname{FlexibleRestrictionForward}(x))=x
+tests/GapDependentPairs/article.tex: 0 definitions, 5 claims
+  results: 10 compiled, 0 failed, 0 prose (of 10)
+  all: 10 compiled, 0 failed, 0 prose (of 10)

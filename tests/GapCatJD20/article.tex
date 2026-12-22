@@ -1,0 +1,26 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): Rows about categories (full Mathlib support, batch JD, checkpoint 2): the free monoidal category.
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Categories built from a category, batch JD: the free monoidal category}
+
+\begin{lemma}\label{free}
+Let $I$ be a set, let $P,Q\in\mathrm{FreeMonCat}(I)$ and let $f,g\colon P\to Q$ be morphisms. Then $f=g$. Then $f$ is an isomorphism.
+\end{lemma}
+
+\begin{lemma}\label{freewords}
+Let $I$ be a set, let $P,Q,R,S,T,U,V\in\mathrm{FreeMonCat}(I)$ and let $i\in I$. If $S$ is the tensor product of $P$ and $Q$ in $\mathrm{FreeMonCat}(I)$, $T$ is the tensor product of $S$ and $R$ in $\mathrm{FreeMonCat}(I)$, $U$ is the tensor product of $Q$ and $R$ in $\mathrm{FreeMonCat}(I)$ and $V$ is the tensor product of $P$ and $U$ in $\mathrm{FreeMonCat}(I)$, then $T$ is isomorphic as an object to $V$. If $P$ is the generator $i$ of $\mathrm{FreeMonCat}(I)$, $U$ is the tensor unit of $\mathrm{FreeMonCat}(I)$ and $S$ is the tensor product of $U$ and $P$ in $\mathrm{FreeMonCat}(I)$, then $S$ is isomorphic as an object to $P$.
+\end{lemma}
+
+\begin{lemma}\label{freefunctor}
+Let $C$ be a monoidal category, let $I$ be a set and let $(X_i)_{i\in I}$ be a family of elements of $C$. Then the functor induced by $X$ from $\mathrm{FreeMonCat}(I)$ to $C$ is faithful. If $X$ is surjective, then the functor induced by $X$ from $\mathrm{FreeMonCat}(I)$ to $C$ is essentially surjective.
+\end{lemma}
+
+\end{document}

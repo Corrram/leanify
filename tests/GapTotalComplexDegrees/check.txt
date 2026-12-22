@@ -1,0 +1,6 @@
+tests/GapTotalComplexDegrees/article.tex:8:39: info: claim 0: \forall x\in \operatorname{JBTotalDegree},\ \operatorname{JBTotalDegreeProperty}(x)
+tests/GapTotalComplexDegrees/article.tex:12:46: info: claim 1: \forall x\in \operatorname{JBTotalAssociation},\ \operatorname{JBTotalAssociationProperty}(x)
+tests/GapTotalComplexDegrees/article.tex:16:51: info: claim 2: \forall x\in \operatorname{JBTensorSign},\ \operatorname{JBTensorSignProperty}(x)
+tests/GapTotalComplexDegrees/article.tex: 0 definitions, 3 claims
+  results: 6 compiled, 0 failed, 0 prose (of 6)
+  all: 6 compiled, 0 failed, 0 prose (of 6)

@@ -1,0 +1,30 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): the types of topology, geometry, analysis and measure theory that entries of the ledger need (checkpoint 33, batch JB33)
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Graphs and paths}
+
+\begin{lemma}\label{degree}
+Let $X$ be a set and let $G$ be a marked locally finite simple graph on $X$. Then the marked degree of $G$ is nonnegative.
+\end{lemma}
+
+\begin{lemma}\label{bound}
+Let $Q$ be a quiver and let $p$ be a length-bounded directed walk in $Q$. Then the length of the underlying directed path of $p$ is at most the specified length bound of $p$.
+\end{lemma}
+
+\begin{lemma}\label{weight}
+Let $Q$ be a quiver and let $p$ be a marked real labelling of $Q$. Then the square of the marked label of $p$ is nonnegative.
+\end{lemma}
+
+\begin{lemma}\label{vertex}
+Let $Q$ be a quiver, let $W$ be a wide subquiver of $Q$ and let $v\in Q$. Then the ambient vertex of the vertex of $W$ corresponding to $v$ equals $v$.
+\end{lemma}
+
+\end{document}

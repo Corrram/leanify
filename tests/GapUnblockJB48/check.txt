@@ -1,0 +1,4 @@
+tests/GapUnblockJB48/article.tex:15:71: info: claim 0: \forall X\in \mathrm{Type},\ \forall y\in \operatorname{JBCoxeterMatrixOf}(X),\ \forall z\in X,\ \forall s\in X,\ \operatorname{coxeterEntry}(y)(z)(s)=\operatorname{coxeterEntry}(y)(s)(z)
+tests/GapUnblockJB48/article.tex: 0 definitions, 1 claims
+  results: 4 compiled, 0 failed, 0 prose (of 4)
+  all: 4 compiled, 0 failed, 0 prose (of 4)

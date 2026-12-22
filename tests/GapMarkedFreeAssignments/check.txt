@@ -1,0 +1,5 @@
+tests/GapMarkedFreeAssignments/article.tex:8:111: info: claim 0: \forall X\in \mathrm{Type},\ \operatorname{Ring}(X)\Rightarrow \forall Y\in \mathrm{Type},\ \operatorname{AddCommGroup}(Y)\land \operatorname{Module}(X)(Y)\Rightarrow \operatorname{FreeAssignmentCore}=\operatorname{FreeAssignmentValue}
+tests/GapMarkedFreeAssignments/article.tex:12:111: info: claim 1: \forall X\in \mathrm{Type},\ \operatorname{Ring}(X)\Rightarrow \forall Y\in \mathrm{Type},\ \operatorname{AddCommGroup}(Y)\land \operatorname{Module}(X)(Y)\Rightarrow \operatorname{FreeAssignmentDesc}=\operatorname{FreeAssignmentValue}
+tests/GapMarkedFreeAssignments/article.tex: 0 definitions, 2 claims
+  results: 6 compiled, 0 failed, 0 prose (of 6)
+  all: 6 compiled, 0 failed, 0 prose (of 6)

@@ -1,0 +1,62 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): Rows of the ledger (stage curated of full Mathlib support, batch QC): Dyck words, doubling constants, products of transpositions.
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Dyck words, sumsets and transpositions, batch QC}
+
+\begin{lemma}\label{dycknest}
+Let $w$ be a Dyck word. Then the nesting of $w$ is nested.
+\end{lemma}
+
+\begin{lemma}\label{dycksemi}
+Let $w$ be a Dyck word. Then the semilength of the nesting of $w$ is greater than the semilength of $w$.
+\end{lemma}
+
+\begin{lemma}\label{dyckdenest}
+Let $w$ be a nested Dyck word. Then the nesting of the denesting of $w$ equals $w$.
+\end{lemma}
+
+\begin{lemma}\label{dyckinside}
+Let $w$ be a nonempty Dyck word. Then the semilength of the inside part of $w$ is less than the semilength of $w$.
+\end{lemma}
+
+\begin{lemma}\label{dyckoutside}
+Let $w$ be a nonempty Dyck word. Then the semilength of the outside part of $w$ is less than the semilength of $w$.
+\end{lemma}
+
+\begin{lemma}\label{dyckfirst}
+Let $w$ be a nonempty Dyck word. Then the first return index of $w$ is positive.
+\end{lemma}
+
+\begin{lemma}\label{addconst}
+Let $G$ be an additive group and let $A$ be a nonempty finite subset of $G$. Then the doubling constant of $A$ and $A$ is at least $1$.
+\end{lemma}
+
+\begin{lemma}\label{mulconst}
+Let $G$ be a group and let $A$ be a nonempty finite subset of $G$. Then the multiplicative doubling constant of $A$ and $A$ is at least $1$.
+\end{lemma}
+
+\begin{lemma}\label{subconst}
+Let $G$ be an additive group and let $A$ be a nonempty finite subset of $G$. Then the difference constant of $A$ and $A$ is at least $1$.
+\end{lemma}
+
+\begin{lemma}\label{divconst}
+Let $G$ be a group and let $A$ be a nonempty finite subset of $G$. Then the quotient doubling constant of $A$ and $A$ is at least $1$.
+\end{lemma}
+
+\begin{lemma}\label{dens}
+Let $X$ be a finite index set and let $A$ be a subset of $X$. Then the proportion of $A$ is at most $1$.
+\end{lemma}
+
+\begin{lemma}\label{swapfactors}
+Let $X$ be a finite set and let $\sigma\colon X\to X$ be a bijection. Then $\sigma$ is decomposable into transpositions.
+\end{lemma}
+
+\end{document}

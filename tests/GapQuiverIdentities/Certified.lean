@@ -1,0 +1,9 @@
+import GapQuiverIdentities.Proofs
+import Leanify.Certify
+
+/-! # The certified article
+
+The kernel checks `GapQuiverIdentities.certificate`: every verified claim of `article.tex` holds. The
+command also writes `article.leanify.json`, `article.leanify.tex` and `article.leanify.md`. -/
+
+#leanify_certify GapQuiverIdentities "article.tex" using GapQuiverIdentities.Proofs

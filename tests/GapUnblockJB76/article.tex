@@ -1,0 +1,22 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): the types of topology, geometry, analysis and measure theory that entries of the ledger need (checkpoint 12, batch JB12)
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Linear functionals and closed subspaces}
+
+\begin{lemma}\label{functional}
+Let $E$ be a normed space. Let $f$ be a point of the weak-star dual of $E$. Then the functional represented by $f$ is continuous.
+\end{lemma}
+
+\begin{lemma}\label{subspace}
+Let $E$ be a normed space. Let $V$ be an element of the lattice of closed subspaces of $E$. Then the carrier of $V$ is closed.
+\end{lemma}
+
+\end{document}

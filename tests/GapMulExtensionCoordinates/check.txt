@@ -1,0 +1,5 @@
+tests/GapMulExtensionCoordinates/article.tex:8:129: info: claim 0: \forall X\in \mathrm{Type},\ \operatorname{Group}(X)\Rightarrow \forall Y\in \mathrm{Type},\ \operatorname{Group}(Y)\Rightarrow \forall z\in \operatorname{GroupSequenceData}(Y)(X),\ \forall s\in \operatorname{MulExtensionCoords}(Y)(X)\text{ with }\operatorname{MulExtensionCoordsOf}(z)(s),\ \operatorname{MulExtensionCoordsAction}(s)=\operatorname{MulExtensionCoordsConj}(s)
+tests/GapMulExtensionCoordinates/article.tex:12:129: info: claim 1: \forall X\in \mathrm{Type},\ \operatorname{Group}(X)\Rightarrow \forall Y\in \mathrm{Type},\ \operatorname{Group}(Y)\Rightarrow \forall z\in \operatorname{GroupSequenceData}(Y)(X),\ \forall s\in \operatorname{MulExtensionCoords}(Y)(X)\text{ with }\operatorname{MulExtensionCoordsOf}(z)(s),\ \operatorname{MulExtensionCoordsProduct}(s)=\operatorname{MulExtensionCoordsExtension}(s)
+tests/GapMulExtensionCoordinates/article.tex: 0 definitions, 2 claims
+  results: 8 compiled, 0 failed, 0 prose (of 8)
+  all: 8 compiled, 0 failed, 0 prose (of 8)

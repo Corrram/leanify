@@ -1,0 +1,6 @@
+tests/GapPellSolutionData/article.tex:8:61: info: claim 0: \forall x\in \operatorname{PellUnit},\ \forall y\in \mathbb{R},\ \forall z\in \mathbb{R},\ \forall s\in \mathbb{R}\text{ with }y=\operatorname{PellParameter}(x)\land z=\operatorname{PellX}(x)\land s=\operatorname{PellY}(x),\ {z}^{2}-y\,{s}^{2}=1
+tests/GapPellSolutionData/article.tex:12:68: info: claim 1: \forall x\in \operatorname{PellUnit},\ \forall y\in \operatorname{FormalSurdData}\text{ with }y=\operatorname{PellToSurd}(x),\ \operatorname{SurdConstant}(y)=\operatorname{PellX}(x)
+tests/GapPellSolutionData/article.tex:16:68: info: claim 2: \forall x\in \operatorname{PellUnit},\ \forall y\in \operatorname{FormalSurdData}\text{ with }y=\operatorname{PellToSurd}(x),\ \operatorname{SurdRadical}(y)=\operatorname{PellY}(x)
+tests/GapPellSolutionData/article.tex: 0 definitions, 3 claims
+  results: 6 compiled, 0 failed, 0 prose (of 6)
+  all: 6 compiled, 0 failed, 0 prose (of 6)

@@ -1,0 +1,7 @@
+tests/GapCylinderProjectionMaps/article.tex:8:40: info: claim 0: \forall x\in \operatorname{JBCylinderLeft},\ \operatorname{JBCylinderLeftProperty}(x)
+tests/GapCylinderProjectionMaps/article.tex:12:40: info: claim 1: \forall x\in \operatorname{JBCylinderRight},\ \operatorname{JBCylinderRightProperty}(x)
+tests/GapCylinderProjectionMaps/article.tex:16:44: info: claim 2: \forall x\in \operatorname{JBCylinderHomotopy},\ \operatorname{JBCylinderHomotopyProperty}(x)
+tests/GapCylinderProjectionMaps/article.tex:20:43: info: claim 3: \forall x\in \operatorname{JBCylinderFunctor},\ \operatorname{JBCylinderFunctorProperty}(x)
+tests/GapCylinderProjectionMaps/article.tex: 0 definitions, 4 claims
+  results: 8 compiled, 0 failed, 0 prose (of 8)
+  all: 8 compiled, 0 failed, 0 prose (of 8)

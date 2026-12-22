@@ -1,0 +1,26 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): Rows about categories (full Mathlib support, batch JD, checkpoint 4): arrows from a functor to an object.
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Categories, batch JD: arrows from a functor to an object}
+
+\begin{lemma}\label{catriangle}
+Let $C$ be a category. Let $D$ be a category. Let $F\colon C\to D$ be a functor. Let $X,V\in D$ and let $v\colon V\to X$ be a morphism. Let $Y,Z\in C$ and let $g\colon Y\to Z$ be a morphism. Let $P,Q\in\mathrm{CostructuredArrow}(F,X)$. Let $S\colon\mathrm{CostructuredArrow}(F,X)\to C$ be a functor. Suppose that $S$ is the projection of $\mathrm{CostructuredArrow}(F,X)$. Suppose that $v$ is the structure morphism of $Q$. Suppose that $Y$ is the underlying object of $P$ and $Z$ is the underlying object of $Q$. Let $R$ be a chain of composable morphisms in $D$. Suppose that $R$ is the chain formed by $F(g)$ and $v$. If the composite of $R$ is equal to the structure morphism of $P$, then there exists a morphism $h\colon P\to Q$ such that $S(h)=g$. Let $h\colon P\to Q$ be a morphism. If $S(h)=g$, then the composite of $R$ is equal to the structure morphism of $P$.
+\end{lemma}
+
+\begin{lemma}\label{caobjects}
+Let $C$ be a category. Let $D$ be a category. Let $F\colon C\to D$ be a functor. Let $X,W\in D$ and let $Z\in C$. Let $f\colon W\to X$ be a morphism. If $W=F(Z)$, then there exists $P\in\mathrm{CostructuredArrow}(F,X)$ such that the underlying object of $P$ is equal to $Z$ and the structure morphism of $P$ is equal to $f$. If $X=F(Z)$ and $F$ is fully faithful, then $\mathrm{CostructuredArrow}(F,X)$ has a terminal object.
+\end{lemma}
+
+\begin{lemma}\label{camorphisms}
+Let $C$ be a category. Let $D$ be a category. Let $F\colon C\to D$ be a functor. Let $X\in D$. Let $P,Q\in\mathrm{CostructuredArrow}(F,X)$ and let $h\colon P\to Q$ be a morphism. Let $S\colon\mathrm{CostructuredArrow}(F,X)\to C$ be a functor. Suppose that $S$ is the projection of $\mathrm{CostructuredArrow}(F,X)$. If $S(h)$ is an isomorphism, then $h$ is an isomorphism. Then $S(P)$ is equal to the underlying object of $P$.
+\end{lemma}
+
+\end{document}

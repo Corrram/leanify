@@ -1,0 +1,7 @@
+tests/GapHahnCoefficientSections/article.tex:8:43: info: claim 0: \forall x\in \operatorname{JBHahnAddSection},\ \operatorname{JBHahnAddSectionProperty}(x)
+tests/GapHahnCoefficientSections/article.tex:12:40: info: claim 1: \forall x\in \operatorname{JBHahnLinearSection},\ \operatorname{JBHahnLinearSectionProperty}(x)
+tests/GapHahnCoefficientSections/article.tex:16:44: info: claim 2: \forall x\in \operatorname{JBHahnSparseSection},\ \operatorname{JBHahnSparseSectionProperty}(x)
+tests/GapHahnCoefficientSections/article.tex:20:39: info: claim 3: \forall x\in \operatorname{JBHahnTruncate},\ \operatorname{JBHahnTruncateProperty}(x)
+tests/GapHahnCoefficientSections/article.tex: 0 definitions, 4 claims
+  results: 8 compiled, 0 failed, 0 prose (of 8)
+  all: 8 compiled, 0 failed, 0 prose (of 8)

@@ -1,0 +1,22 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): the types of topology, geometry, analysis and measure theory that entries of the ledger need (checkpoint 217, batch JB217)
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Vanishing outside a set}
+
+\begin{lemma}\label{closed}
+Let $X$ be a topological space and let $s$ be a subset of $X$. Then the exterior vanishing ideal of $s$ is closed in the function ring.
+\end{lemma}
+
+\begin{lemma}\label{interior}
+Let $X$ be a compact Hausdorff space and let $s$ be a subset of $X$. Then $s$ is recovered up to interior by exterior vanishing.
+\end{lemma}
+
+\end{document}

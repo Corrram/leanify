@@ -1,0 +1,18 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): the types of topology, geometry, analysis and measure theory that entries of the ledger need (checkpoint 17, batch JB17)
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{The homotopy category}
+
+\begin{lemma}\label{vertex}
+Let $X$ be a simplicial set and let $p$ be a simplicial homotopy object of $X$. Let $T$ be a truncated simplicial set. If $T$ equals the second truncation of $X$, then the representing vertex of $p$ is a quiver vertex of $T$.
+\end{lemma}
+
+\end{document}

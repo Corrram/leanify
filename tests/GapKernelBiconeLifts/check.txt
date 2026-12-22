@@ -1,0 +1,5 @@
+tests/GapKernelBiconeLifts/article.tex:8:34: info: claim 0: \forall x\in \operatorname{JBKernelBiconeLift0},\ \operatorname{JBKernelBiconeLift0Property}(x)
+tests/GapKernelBiconeLifts/article.tex:12:35: info: claim 1: \forall x\in \operatorname{JBKernelBiconeLift1},\ \operatorname{JBKernelBiconeLift1Property}(x)
+tests/GapKernelBiconeLifts/article.tex: 0 definitions, 2 claims
+  results: 4 compiled, 0 failed, 0 prose (of 4)
+  all: 4 compiled, 0 failed, 0 prose (of 4)

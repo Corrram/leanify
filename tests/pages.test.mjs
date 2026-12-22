@@ -3,6 +3,8 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
+import {spawnSync} from 'node:child_process';
+import {renderChanges} from '../reader/changes.mjs';
 import {sourcePin, renderCompiledReader, withoutStrayLabels, markSentences} from '../reader/reader.mjs';
 import {proofFiles, proofsOf} from '../reader/proofs.mjs';
 import {projectOf, stamped, writeReaderPages} from '../reader/pages.mjs';
@@ -60,6 +62,73 @@ function repository() {
   return {top, dir, tex: path.join(dir, 'note.tex')};
 }
 
+test('the comparison tracks both line ranges, highlights words and escapes both drafts', () => {
+  const before = 'drop\r\nkeep\r\nEvery <script>\r\nend\r\n';
+  const edited = 'keep\nEvery &number\nend\nextra\n';
+  const html = renderChanges({before, source: edited, title: '<title>'});
+  assert.match(html, /3 changed blocks/);
+  assert.match(html, /Original · L3/);
+  assert.match(html, /Edited · L2/);
+  assert.match(html, /Every <del>&lt;script&gt;<\/del>/);
+  assert.match(html, /Every <ins>&amp;number<\/ins>/);
+  assert.doesNotMatch(html, /<script>|<title><title>/);
+  assert.ok(html.includes(sourcePin(edited)));
+  assert.match(renderChanges({before, source: before.replaceAll('\r', ''), title: ''}), /No source changes/);
+  assert.match(renderChanges({before: 'x', source: 'x\n', title: ''}), /No final newline/);
+});
+
+test('rendered edits keep both formulas, checked diagnostics and pinned editor notes distinct', () => {
+  const before = source.replace('Every real number $x$ satisfies $q(x)\\ge0$.', 'Clearly $q(x)>0$.');
+  const notes = {original: sourcePin(before), edited: sourcePin(source), reasons: ['Include <zero> & specify the domain.']};
+  const checks = {before: {findings: [{line: 8, message: 'Cannot read <Clearly>'}, {line: 2, message: 'Other warning'}]},
+    after: {findings: [], sentences: [{line: 8, outcome: 'compiled', claims: [0]}]}};
+  const html = renderChanges({before, source, title: 'Squares', checks, notes});
+  const passage = html.slice(html.indexOf('id="review-1"'), html.indexOf('<h2 id="source">'));
+  assert.match(passage, /review-old[\s\S]*Clearly <span class="katex"/);
+  assert.match(passage, /review-new[\s\S]*Every real number <span class="katex"/);
+  assert.match(passage, /Cannot read &lt;Clearly&gt;/);
+  assert.doesNotMatch(passage, /Other warning/);
+  assert.match(passage, /Leanify read a claim here/);
+  assert.match(passage, /Include &lt;zero&gt; &amp; specify/);
+  assert.match(passage, /href="#edit-1"/);
+  assert.throws(() => renderChanges({before, source: source + ' ', notes}), /source pins/);
+  assert.throws(() => renderChanges({before, source, notes: {...notes, reasons: []}}), /one reason/);
+});
+
+test('a removed paragraph stays in context, with no invented justification', () => {
+  const before = source.replace('Nothing more.', 'Omitted paragraph.\n\nNothing more.');
+  const html = renderChanges({before, source, title: 'Note'});
+  assert.match(html, /review-old[\s\S]*Omitted paragraph\.[\s\S]*No reason recorded[\s\S]*Nothing more\./);
+  assert.doesNotMatch(html, /class="review-new"/);
+});
+
+test('a comparison works before certification and is only included on request', t => {
+  const {top, tex, dir} = repository();
+  t.after(() => fs.rmSync(top, {recursive: true, force: true}));
+  const out = path.join(top, 'reader');
+  const original = path.join(top, 'old.tex');
+  const changes = path.join(out, 'changes.html');
+  const index = path.join(out, 'index.html');
+  fs.writeFileSync(original, 'private draft');
+  const run = (...args) => spawnSync(process.execPath, ['reader/build.mjs', tex, '--out', out, ...args], {encoding: 'utf8'});
+  const reportFile = path.join(dir, 'note.leanify.json');
+  fs.rmSync(reportFile);
+  assert.equal(run('--changes-only').status, 2);
+  const result = run('--changes-only', '--original', original);
+  assert.equal(result.status, 0, result.stderr);
+  assert.ok(fs.existsSync(path.join(out, 'katex/katex.min.css')));
+  assert.ok(!fs.existsSync(index));
+  assert.match(fs.readFileSync(changes, 'utf8'), /<del>private<\/del>/);
+  assert.equal(run('--original', original).status, 1);
+  fs.writeFileSync(reportFile, JSON.stringify(report()));
+  writeReaderPages({texPath: tex, out, before: 'private draft'});
+  assert.match(fs.readFileSync(index, 'utf8'), /href="changes.html">Changes/);
+  assert.match(fs.readFileSync(changes, 'utf8'), /href="index.html">Back to article/);
+  writeReaderPages({texPath: tex, out});
+  assert.ok(!fs.existsSync(changes));
+  assert.doesNotMatch(fs.readFileSync(index, 'utf8'), /changes.html/);
+});
+
 test('the proofs of an article are those beside it, then its development, by their paths in the repository', () => {
   const {top, tex} = repository();
   const files = proofFiles(tex, 'Papers.Note.Source', {development: ['..']});
@@ -88,6 +157,7 @@ test('the bar of the reader has the way back and one link; the article begins th
     leanSource: 'https://example.org/blob/abc/', sourceName: 'Papers/Note/Source/note.tex', guide: 'verify/'});
   assert(html.includes('<header class="lm-bar"><a class="lm-brand" href="/all/" title="All articles">Leanify</a>'));
   assert(html.includes('<nav class="lm-links"><a href="verify/">Source files &amp; verification</a></nav>'));
+  assert.match(html, /<details class="lm-evidence" open><summary>Verification · 1\/1 results/);
   // nothing stands between the bar and the article: no summary, no links under the title
   assert.match(html, /<main id="lm-article" tabindex="-1">\s*<article class="mirror-full-article">/);
   assert(!html.includes('Published source') && !html.includes('Verification map') && !html.includes('Further files'));
@@ -113,7 +183,7 @@ test('the pages of an article: the reader, the Lean version, and the files with 
     assert(fs.existsSync(path.join(out, file)), file);
   const page = fs.readFileSync(path.join(out, 'index.html'), 'utf8');
   assert.match(page, /<title>The note, compiled · Leanify<\/title>/);
-  assert(page.includes('<a class="lm-brand" href="../index.html">') && page.includes('<nav class="lm-links"><a href="verify/index.html">Source files and verification</a><a href="https://corrram.github.io/leanify/">What is Leanify?</a></nav>'));
+  assert(page.includes('<a class="lm-brand" href="../index.html">') && page.includes('<nav class="lm-links"><a href="lean/index.html">Lean</a><a href="verify/index.html">Source files and verification</a><a href="https://corrram.github.io/leanify/">What is Leanify?</a></nav>'));
   assert.match(page, /href="standalone\.css\?v=[0-9a-f]{10}"><link rel="stylesheet" href="reader\.css\?v=[0-9a-f]{10}">/);
   assert.match(page, /src="proofs\.js\?v=[0-9a-f]{10}"><\/script><script defer src="reader\.js\?v=[0-9a-f]{10}">/);
   assert(page.includes(`"source":"https://github.com/someone/notes/blob/${'a'.repeat(40)}/"`));
@@ -121,7 +191,7 @@ test('the pages of an article: the reader, the Lean version, and the files with 
   // (what the page was made from: the Leanify of the report, the commit and its day, the pin of the text)
   assert.match(page, /<p class="lm-small lm-stamp">Certified with <a href="https:\/\/corrram\.github\.io\/leanify\/">Leanify<\/a> 0\.11\.0 \(<code>bbbbbbb<\/code>\) and Lean v4\.34\.0\. This page is made from commit <a href="https:\/\/github\.com\/someone\/notes\/tree\/a{40}"><code>aaaaaaa<\/code><\/a> of 31 January 2026\. The commands to check it are under <a href="verify\/index\.html">Source files and verification<\/a>\. Pin of the article’s text: <code>fnv1a64:[0-9a-f]{16}<\/code>\.<\/p>/);
   // (the files of the article are listed on the page of the guide, not on the article)
-  assert(!page.includes('note.leanify.md') && !page.includes('href="lean/index.html"'));
+  assert(!page.includes('note.leanify.md') && page.includes('href="lean/index.html"'));
   assert.equal(pages.proofs.main_result.file, 'Papers/Note/Main.lean');
   const lean = fs.readFileSync(path.join(out, 'lean/index.html'), 'utf8');
   assert(lean.includes('<a class="lm-brand" href="../../index.html">') && lean.includes('href="../reader.css?v='));
@@ -157,7 +227,7 @@ test('a site gives the pages its own addresses', () => {
     address: file => '/s/leanify/note/' + file, asset: name => stamped('/s/assets/leanify/' + name, name), home: {href: '/s/leanify/', title: 'All articles'},
     more: [{href: '/s/companions/note/', label: 'the original article'}], shortTitle: 'The note'});
   const page = fs.readFileSync(path.join(out, 'index.html'), 'utf8');
-  assert(page.includes('<nav class="lm-links"><a href="/s/leanify/note/verify/">Source files and verification</a><a href="https://corrram.github.io/leanify/">What is Leanify?</a></nav>'));
+  assert(page.includes('<nav class="lm-links"><a href="/s/leanify/note/lean/">Lean</a><a href="/s/leanify/note/verify/">Source files and verification</a><a href="https://corrram.github.io/leanify/">What is Leanify?</a></nav>'));
   assert.match(page, /href="\/s\/assets\/leanify\/reader\.css\?v=[0-9a-f]{10}"/);
   const guide = fs.readFileSync(path.join(out, 'verify/index.html'), 'utf8');
   assert(!page.includes('/s/companions/note/') && guide.includes('<a href="/s/companions/note/">the original article</a>') && guide.includes('<a href="/s/leanify/note/lean/">Lean version</a>'));

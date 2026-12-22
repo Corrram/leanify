@@ -1,0 +1,8 @@
+tests/GapPresentationCounts/article.tex:8:163: info: claim 0: \forall X\in \mathrm{Type},\ \operatorname{PartialOrder}(X)\land \operatorname{OrderTop}(X)\Rightarrow \forall Y\in \mathrm{Type},\ \operatorname{PartialOrder}(Y)\land \operatorname{OrderTop}(Y)\Rightarrow \forall z\in \operatorname{TopMapChoice}(X)(Y),\ \operatorname{TopMapFunction}(z)=\top(Y)
+tests/GapPresentationCounts/article.tex:12:166: info: claim 1: \forall X\in \mathrm{Type},\ \operatorname{PartialOrder}(X)\land \operatorname{OrderBot}(X)\Rightarrow \forall Y\in \mathrm{Type},\ \operatorname{PartialOrder}(Y)\land \operatorname{OrderBot}(Y)\Rightarrow \forall z\in \operatorname{BottomMapChoice}(X)(Y),\ \operatorname{BottomMapFunction}(z)=\bot(Y)
+tests/GapPresentationCounts/article.tex:16:87: info: claim 2: \forall X\in \mathrm{Type},\ \operatorname{Ring}(X)\Rightarrow \forall y\in \operatorname{FiniteModulePresentation}(X),\ 0\le \operatorname{FiniteModulePresentationGeneratorCount}(y)
+tests/GapPresentationCounts/article.tex:20:91: info: claim 3: \forall X\in \mathrm{Type},\ \operatorname{CommRing}(X)\Rightarrow \forall y\in \operatorname{AlgebraQuotientDatum}(X),\ 0\le \operatorname{AlgebraQuotientDatumGeneratorCount}(y)
+tests/GapPresentationCounts/article.tex:24:139: info: claim 4: \forall X\in \mathrm{Type},\ \operatorname{CommRing}(X)\Rightarrow \forall Y\in \mathrm{Type},\ \operatorname{LieRing}(Y)\land \operatorname{LieAlgebra}(X)(Y)\land \operatorname{LieRing.IsNilpotent}(Y)\Rightarrow \forall z\in \operatorname{AdjointWeightData}(X)(Y),\ \operatorname{AdjointWeightRealized}(z)
+tests/GapPresentationCounts/article.tex: 0 definitions, 5 claims
+  results: 13 compiled, 0 failed, 0 prose (of 13)
+  all: 13 compiled, 0 failed, 0 prose (of 13)

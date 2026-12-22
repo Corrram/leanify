@@ -1790,3 +1790,485 @@ Not read (by what they need): maps and equivalences between two disjoint unions 
 `Equiv.sigmaAssoc`, entries over two built types); `Σ` of a constant family as a product (`Equiv.sigmaEquivProd`);
 lists and multisets of dependent pairs; finitely supported maps on `Σ` (`Finsupp.curry`, `split`); orders on `Σ`
 (`Sigma.Lex`).
+
+# Unblock, wave 1, integration 1 (2026-12-15): what the batches VD, VA and QA left open
+
+Batch VD (categories, homological algebra, schemes):
+
+- `ComplexShape.Embedding.AreComplementary`: an entry about three types with two maps into one of them (`I → K`,
+  `J → K`) is not read (`Elab.ensureMaps` reads triples for maps from one type, or one after the other). Design: read
+  `[a, b, c]` and `[b, a, c]` also when `a → c` is bound and then `b → c`.
+- Open sets and sections of a scheme as sorts; complexes of an arbitrary shape; families of morphisms between the terms
+  of complexes; pseudofunctors.
+- Short complexes of a category as a type of the article (then `ShortComplex.Homotopy`), simplicial objects of a
+  category (then `Splitting`), families with two indices (then `GlueData`).
+- Not read: `the object of $X$ in degree $n$ is isomorphic to …` with `$p-n$` or a chain restriction inside. `$M$ is equal to
+  the chain restriction of $K$ below degree $p$` is.
+
+Batch VA (bundled maps, partial linear maps, points of a scheme):
+
+- An equation of two morphisms whose ends are equal only by a hypothesis (`$p$ is equal to the residue map at $x$` with
+  `$R$ is equal to the stalk at $x$`) is read but has no Lean statement: the translator refuses it. `Let $R$ be the stalk at
+  $x$.` is not read.
+- Points of other objects than a scheme (`TopCat.carrier`); the words about a morphism of rings need a morphism with its
+  signature in the text.
+
+Batch QA (affine subspaces, representations, elements of algebras, p-adic numbers):
+
+- (Corrected in 0.15.0.) `Let $M$ be a finitely generated $R$-module.` is read as `AddMonoid.FG M`, finitely generated as a monoid under addition,
+  not as `Module.Finite R M` (the entry `kindAdj phrase!"finitely generated" (K0 + 47)` of Types.lean, older than this
+  batch). That is not the meaning of the sentence, and docs/writing.md has it as an example.
+- `a noncommutative polynomial over $K$ with variables in $X$` over a field was not read in one probe (`type mismatch`); over a
+  commutative ring it is.
+- `rational function`, `word` of a free group and `linear functional` are not read in these places; the entries say
+  `rational fraction`, `reduced word`, `linear form`.
+
+# Unblock, wave 1, integration 2 (2026-12-15): what the batches QC and QT left open
+
+Batch QC (cardinals, ordinals, ZFC sets, subgraphs, automata, formal languages, first-order logic):
+
+- A defect of the reader: a claim that has only the notation of a sort (`Then $(\alpha+\beta)+\gamma=\alpha+(\beta+\gamma)$.` for
+  ordinals) is read by the checker, but `#leanify_semantics` fails on it (`a type that the article binds … is stated by the
+  translator, not here`). With one word of the vocabulary in the claim it builds. The constant of a method is `Tm.const`, so
+  `Tm.typed` is false. Fix: `Tm.typed` is true of a variable whose type is a constructor of the vocabulary.
+- Notation for a closed sort by itself: cardinals and ordinals have an argument that says nothing (`QCCardinalOf ℝ`).
+- Numerals and `\aleph_0` as cardinals and ordinals; a sort as the domain of a signature (`f\colon\mathrm{Ord}\to\mathrm{Ord}`)
+  and as the type of a family.
+- The vertices of a subgraph as a type (`SimpleGraph.Subgraph.coe`, 103 uses), automata with states in a product or in the
+  power set; maps of first-order languages; `M^I` as the domain of a signature.
+- Readable, not written yet: 23 rows, first `Hindman.FP`, `Hindman.FS`, `NNRat.num`, `NNRat.den`.
+
+Batch QT (manifolds, filtrations, cones, distributions, completions):
+
+- `f\colon\mathbb{R}^I\to\mathbb{R}` as a signature; a product with `\mathbb{R}` as a type (then `condCDF`).
+- Vector bundles other than the tangent bundle; affine connections on the tangent bundle (no change of the reader).
+- Locally ringed spaces, presheafed spaces and measurable spaces as objects of large categories; the hyperreal numbers: sorts,
+  no change of the reader. `L^p` as a type of classes of functions.
+- `Let $A$ be the minimal tensor product of the cones $C$ and $D$.` is not read (`$A\subseteq M\otimes_R N$` has to be bound first).
+- Some claims of the test articles say little (`localinvariant` and `henstock` are near tautologies): they test that the phrase is
+  read, not that its meaning is right.
+
+# Unblock, round 1, integration 3 (2026-12-15): what the batches JD and JB left open
+
+Batch JD (categories built from a category, graded objects, actions, subgroupoids):
+
+- Done in 0.14.0: a built category at an end of a functor (`Let $T\colon\mathrm{Kar}(C)\to C$ be a functor.`), built types of two
+  arguments and of built types (`\mathrm{Join}(C,D)`, `\mathrm{Kar}(\mathrm{Kar}(C))`; not `C\star D`).
+- Built types in `Type 1` (`FormalCoproduct`, `Mat_`, `Ind`), bicategories and pseudofunctors, the large categories (`Cat`, `Grpd`).
+- A defect of the reader: `Let $C$ be a pre-galois category and let $E$ be a fibre functor over $C$. Then $C$ is a galois category.` is
+  read without `$E$`, since a bound type that the claim does not name is left out with its classes. The reading is stronger than
+  the sentence. Either the type stays in the claim, or the report names the letters that it left out. (Done in 0.13.0,
+  agent RD: the type stays.)
+- Continuous actions: no change of the reader. (`Center(C)`, the free monoidal category, gluing data and the subobject classifier came with
+  checkpoint 2; differential objects and fundamental groups of Galois categories wait for the reader, see integration 5.)
+
+Batch JB (upper half plane, periods, angles, spheres, vector measures, outer measures, seminorms, compactifications, boxes):
+
+- Reader: the entries about two types are read only after a map between them, so `Let $f$ be a continuous flow of $T$ on $X$.` is not
+  read. In `headOf`, a noun with two complements that name two types would read them first (`ensureMaps`).
+- Reader: `f\colon\mathbb{R}^I\to E` as a signature (the box integral, 125 uses; also named by batch QT).
+- Reader: a notion whose value is a measure is not read in `Let $\mu$ be the …`; the article binds a measure and supposes the equation.
+- No change of the reader: cusps of a group with the projective real line as a sort, vector measures with a scalar density, the sort of
+  `RCLike` fields, the sorts with a category (`Profinite`, `LightProfinite`, `CompHaus`, `ProfiniteGrp`, `SemiNormedGrp`, `TopPair`).
+
+# Unblock, round 1, integration 4 (2026-12-16): what the batches JA, JC, JE and JF left open
+
+Batch JA (monoid algebras, Hahn series, free products, infinite places, continued fractions, congruences, low cohomology):
+
+- Reader: `\mathrm{Rep}_K(G)` as a category of the article, an operator with two type arguments (45 stuck rows). Then induced
+  representations and `$H^n(G,A)$` as an object of the modules.
+- Reader: a finitely supported family on `G\times G` with values in `V`; the entries read at the components of a product type.
+- Reader: a sort of two types compares the classes of its first type with the classes that the type is bound with, not with what these
+  imply: `a free product element of $G$ with $H$` is not read where `$G$` is an abelian group.
+- Reader: `Fin n` and `K^n` as types of the article; entries about four types (`KaehlerDifferential.map`); a binder for a tuple whose parts
+  make one structure (`WeakFEPair`, `Algebra.Extension`).
+- Reader: `If A, B and C, then` with commas is not read, `If A and B and C` is. The plural of a noun with two complements is not read.
+- No change of the reader: Hahn series with partially ordered exponents; nonempty words as a sort (`FreeSemigroup`); 863 rows of
+  `rows-left.tsv` of checkpoint 2, all used fewer than ten times.
+
+Batch JC (matroids, multigraphs, relations, partial maps, words, monomial orders, quivers):
+
+- Reader: a directed system, a family of maps with two indices and a condition on them (`DirectedSystem`, 294 uses).
+- Reader: `a partial function on $X$` is not read, since `function on $X$` is taken for a map into the real numbers first (`fixedBefore`);
+  the noun is `partial map` until then.
+- Reader: `Let $N$ be the contraction of $M$ by $A$.` for an object of a sort.
+- Reader: two nouns with the same words and the same type of object, told apart by their complement alone (`independent set in $G$`,
+  `of $M$`): the later one is taken.
+- Reader: an adjective takes a formula as its argument, not a phrase (`$A$ is independent in the restriction of $M$ to $B$`; also named by JE).
+- Reader: the entries about two types at `[X, X]` without a map of `X` to itself, and at the triples of a chain of objects.
+- A defect of the reader: a hypothesis about letters that the conclusion does not name is left out without a message (`let $F$ be a quiver covering
+  on $V$ with values in $W$. Then $V$ is thin.`). It is the defect that batch JD found. (Done in 0.13.0, agent RD.)
+- No change of the reader: truncations with an index in `ℤ ∪ {-∞, ∞}` (the t-structures of JE are there now), `Quiver.Symmetrify`,
+  `SmallQuiver` with its arrows in `Type`.
+
+Batch JE (simplicial objects, triangles, t-structures, derived categories, spectral objects, preradicals, snake diagrams):
+
+- Translator, before more entries have morphisms as values: `If $f$ is the first morphism of $T$` with `$f\colon A\to B$` is read, and its Lean
+  statement is refused, since the ends differ. The equality of the two with their ends is the right statement. Until then the articles say
+  `is equal as a morphism to $f$`, which no author writes. (Done in 0.13.0, agent RD: `is`.)
+- Reader: `Elab.ensureBuiltSort` does not look for properties (`HasZeroObject`), so the derived category is not read as a triangulated
+  category, and its triangles are a sort of their own. About ten lines.
+- Reader: triangles in `C^{\mathrm{op}}`; a family of objects of a sort; `$X_n$` with a letter `n` is read as a name.
+- Reader: an entry whose domain uses a constant that needs a class of the sort is left out without a message.
+- No change of the reader: homotopy categories as sorts.
+
+Batch JF (sites, sheaves, Weierstrass curves, more large categories):
+
+- Reader, small: `$W$ has good reduction over $R$` is not read; `is of good reduction over $R$` is. (Done in 0.13.0: `has` is read.)
+- Reader: functors between large categories (most of the rows left of `MonCat`, `AddMonCat`, `AddGrpCat`, `TopModuleCat`).
+- Reader: the words about a morphism of a large category are read only after a morphism of it was bound. So an earlier lemma decides
+  whether a sentence is read, which the author cannot see.
+- Reader: entries about three types where no map leads to the third (`HasSheafCompose`); values that exist only under a condition (`sheafifyLift`).
+- No change of the reader: a gluing datum over a type of indices; 158 rows about the concrete large categories were not looked at.
+
+Wording that no author uses and that should change before more articles have it:
+`$A$ is covering $B$ up to $U$` and `$S$ is dynamically covering …` (JC: verbs), `$f$ is admitting a cech nerve` (JE), `$p$ is with
+the representative vector $v$` (JA), `is equal as a morphism to`, `is isomorphic as a triangle to` (JE), `$S$ is of maximal rank as a system of
+units`, `$v$ is ramified as a place over $k$` (JA), `$I$ is proper as an order ideal`, `$e$ is attached as a loop to $x$ in $G$` (JC),
+`$F$ is dense as a subsite for $J$ and $K$`, `with a weak sheafification in $A$` (JF), `free product element`, `trivial extension element`, `mixed vector`
+(JA). `Let $M$ be a matroid on $X$` and the words of the curves, of the triangles and of the simplicial objects are as authors write them.
+
+# Unblock, round 1, integration 5 (2026-12-16): what the second checkpoints of JA, JB, JC, JD, JE and JF left open
+
+**A wrong reading, corrected in 0.13.0** (agent RD and its merge). For elements of a type that the article binds, `$x(y+1)^2$` was read as
+`$(x(y+1))^2$`, without a warning. No article had the form. The merge found four more of the same kind, also for real numbers, and corrected them:
+`$x(y(z+1))^2$` was `$xy(z+1)^2$`, `$\sqrt{x(y+1)}$` was `$x\sqrt{y+1}$`, `$\{x(y+1)\}^2$` was `$x(y+1)^2$`, and `$n(n+1)!$` was `$(n(n+1))!$`.
+Test: `tests/BracketPowers`.
+
+Reader, verbs and nouns of the vocabulary (the reason for most of the stiff phrases):
+(The first item is done in 0.13.0, agent RD: a verb says the adjective of the vocabulary that begins with its form on -ing. This integration had replaced
+those adjectives; the merge put seven of them back beside the new wordings, `vanishing at …`, `remaining bounded at …`, `tending to $c$ at …`, `containing the
+isomorphisms`, `generating $J$`. Still to do the same way: `touches the sphere …`, `covers the final object for $J$`, `admits a cech nerve` as `admitting`,
+`exhibits`.)
+
+- A verb of the vocabulary has at most three words, no article word and one object at the end. So these are not read: `$f$ vanishes at the infinite cusp`,
+  `$f$ tends to $c$ at …`, `$A$ touches the sphere with …`, `$\nu$ has density $f$ with respect to $\mu$` (JB), `$R$ tends to $\mathcal{G}$ along $\mathcal{F}$` (JC),
+  `$K$ contains all isomorphisms`, `$X$ covers the final object for $J$` (JF), `$a$ exhibits $G$ as a fundamental group of $C$` (JD). Change: after the
+  subject, try the longest phrase of the vocabulary that begins with the verb, with its words and formulas in their places. The base form (`does not contain`)
+  should come with the first entry; JF wrote it as a second entry.
+- `$f$ admits a cech nerve`: the reader looks for the noun after `admits` first (JE). `$K$ generates $J$` is taken by the rule for generating sets (JF);
+  `$F$ is injective on objects` by the rule for `injective on $A$`, `$f$ commutes with the actions $r$ and $s$` by that for `commutes with` (JD).
+- `Let $p$ be the uniform probability mass function on $A$.` is refused, since `function on $A$` is a noun of the core. The longest phrase should win (JB; JC has the same
+  defect with `partial function on $X$`).
+- A noun whose complement is of a type over two types (`a bond $F$ of $G$`) is not read: `pairEntries` looks only at the type of its objects (JC).
+- `Let $f\colon A\to B$ be an augmentation of $X$.`: a noun of morphisms with a complement, in the binding of a map (JE).
+- The complement of a noun may not have a word that ends other nouns: an entry with `of the group $G$` made every noun that ends in `group` unreadable in all
+  articles of the field. `glossary --bundles` could refuse such an entry (JA).
+
+Reader, other:
+
+- `$x\in y$` for two ZFC sets: `y is not defined: sentence not checked`, though `y` was bound. The article says `$x$ is belonging to $y$` (JC, QC).
+- `Doc.newBuilt` asks for the classes of a built type without the properties (`HasZeroObject`): one line, then `\mathrm{Diff}(C)` (differential objects) is there;
+  its entries, article and proofs are in JD's checkpoint 2, switched off (`GapCatJD22`). `\mathrm{Dial}(C)` waits for the same line: its category asks for
+  `HasPullbacks` (5 heads, 13 rows). The line is `let have_ := (← Elab.classesOf k) ++ (← Elab.propsOf k)` in `newBuilt` (JD, design 11).
+- A phrase as the subject of a verb, or on the right of `is left adjoint to`: the six claims `mapadj…` of JD say only that a functor is a left adjoint, not of which functor.
+- Morphisms with different ends (14 rows wait for `$f$ is the first morphism of $T$`), families of objects of a sort, functors between categories of spaces (29 rows).
+- The vocabulary about morphisms of a sort, and about classes and topologies of schemes, is read only after a letter of the sort was bound (JE, JF).
+
+Wording that no author uses (second checkpoints): `the value with zero at $x$ of $f$`, `the zero-extended copy of $g$`, `the total of the ordered formal sum $c$`, `the laurent value of $v$ at $x$ under $f$`,
+`equivalent as an additive valuation to`, `a ring with a compatible action of $G$`, `module coefficient`, `module monomial` (JA); `$f$ is zero at the infinite cusp` and `$f$ is convergent to $c$ at …`
+(better than the participles, but an author writes `vanishes` and `tends to`), `at the point of external tangency of …`, `uniform convex weights` (JB); `the largest lower subset of $A$ without $x$`,
+`top-reducible modulo $B$ for $\preceq$`, `the diagonal line over $s$ with coordinates in $A$` (JC); `$a$ is compatible with the morphisms of $C$`, which says more than its words: `a` is an
+action on each fibre too (JD); `the edge between $i$ and $j$ in dimension $n$ of the simplex category`, `iterated zeroth face morphism`, `the augmentation of $X$ over the terminal object`,
+`isomorphic as an object to` (JE); `the Weierstrass curve with coefficients $a$ and $b$ and $c$ and $d$ and $e$` (commas are not read), `the finest Grothendieck topology with $F$ as a sheaf`
+(JF). `cech` has no accent.
+
+Skipped, and still notions that an article states (to be opened again): the presentation of the simplex category by generators and relations (`SimplexCategoryGenRel`, 6 rows of JE),
+the inclusion of the normalized Moore complex into the alternating face map complex (`inclusionOfMooreComplex`, JE), the relative homology as a functor of the pair
+(`SSetPair.homologyFunctor`, JE). (Done: all three are read since the third checkpoint of JE.)
+
+# Merge of RD (0.13.0): what the probes left open
+
+- `$fg(x)^2$` for two maps `f`, `g` of a type to itself is read as `$f(g(x)^2)$`, and `$fg(x)$` as `$f(g(x))$`: doubtful, since an author may mean the product of
+  the two maps. Older than 0.13.0. Refusing it would be safer.
+- `$x(2)^2$` and `$x(n+1)^2$` of a ring element are refused, as `$x\cdot2^2$` is: a power of a numeral is not read in a ring that the article binds.
+- `$P$ does not lie over $p$` is refused: the vocabulary has `lies over $v$` (ideals) and `lying over $v$` (objects), two first words for one verb.
+- `$[x(y+1)]^2$`: square brackets are not read as parentheses.
+- (Reported since 0.15.0.) An object with a condition that is about nothing in the claim is left out without a message (`Let $z\in\mathbb{R}$ with $z^2<0$. Then $1=2$.`).
+  The claim is stronger than the sentence. A line in the reports would help the author who cannot prove it.
+  JF met it with a hypothesis: `Let $f\colon R\to R$ be a map. Suppose that $f$ is bijective. Then $X$ is isomorphic as an object to $Y$.`
+
+# Unblock, round 1, integration 6 (2026-12-16): what the third checkpoints of JB and JF left open
+
+**A wrong reading, corrected in 0.15.0** (`tests/ModuleAdjectives`: `finitely generated module` is `Module.Finite`, `finite module` is refused and the warning names the two
+meanings; the same for the other adjectives that were said of a part of the structure). It was: `Let $R$ be a commutative ring and let $M$ be a finitely generated module over $R$.` is
+read with `AddMonoid.FG M`, generated as an additive monoid, and not with `Module.Finite R M`. `Let $M$ be a finite module over $R$.` is read with `Finite M`, a
+finite set. There is no warning. The adjectives of an additive monoid and of a type are taken before the noun `module`. `finite-dimensional module over $R$`
+gives `Module.Finite`. No test article has the sentence. This one comes before all others below, since the statement is another one.
+
+Reader (JB, defects R1 to R9 of its designs; each sentence is refused if nothing else is said):
+
+- R2, to repair first, and more general than the item of JF in integration 4: `isomorphism`, `epimorphism` and `monomorphism` at a built sort are read only after a
+  sentence of the article has bound a morphism of this sort (`Elab.ensureBuiltSort`). `Let $M$ and $N$ be smooth manifolds. Let $f\colon M\to N$ be a diffeomorphism. Then the
+  morphism of locally ringed spaces of smooth functions induced by $f$ is an isomorphism.` is refused in an article that binds no locally ringed space. `is an
+  open immersion` is read. So an earlier result decides whether a sentence is read.
+- R4, a fault of the checker: `Suppose that $f$ is a split epimorphism.` at a built category is read, and then the Lean file fails (`YIsSplitEpiOf is not stated for the type …`).
+  The checker has to refuse it. (Reported by JB, not repeated.)
+- R1. A letter for an object or a morphism of a built category that a phrase gives: `Let $T$ be the Stone-Cech compactification of $X$.`, `Let $p$ be the projection of $S$
+  onto its finite quotient of level $n$.` The articles say the phrase where it is used, or `If $X$ equals the …`.
+- R9, the same with a property: `Let $g$ be the morphism to $H$ from the profinite completion of $G$ that extends $f$.`
+- R3. Arithmetic and order at a built field: `Let $x$ and $y$ be hyperreal numbers. Then $xy=yx$.`, `$x<y$`, `$-x$`, `$x^{-1}$`. JB found `$x+y$` read; `Then $x+y=y+x$.`
+  was refused at the integration.
+- R5. `and` inside a phrase of a hypothesis splits the sentence: `If $P$ equals the topological pair of the whole space and its subset $A$, then …`.
+- R6. A set that a phrase or a formula gives, on the right of an inclusion: `$A$ is contained in the skeleton of dimension $n$ of $K$` and
+  `$A\subseteq\bigcup_{i\in I}U_i$`. `Let $B$ be the skeleton …. Then $A\subseteq B$.` is read.
+- R7. `Let $(\rho_i)_{i\in I}$ be a family of maps from $X$ to $\mathbb{R}$.` is refused (a family of maps into a type of the article is read);
+  `Let $\rho_i\colon X\to\mathbb{R}$ be a map for every $i\in I$.` is read.
+- R8. `Suppose that $\lim_{n\to\infty}a_n=0$.` gives a meaningfulness that nobody can prove: the existence of the limit should be part of the hypothesis. `Suppose that
+  $a_n\to0$ as $n\to\infty$.` is read well.
+
+Reader (JF, designs 14):
+
+- `Let $X$ be an object of the category of groups with zero.`: the noun ends before `with`. So the sort of `GrpWithZero` was left out.
+- `If $D$ is the base change of $C$ along $f$, then …` is not read for a change of variables `$C$`; `$D$ equals the base change of $C$ along $f$` is. Two entries
+  have the phrase.
+- A phrase after `to` or `under`: `$X$ is isomorphic as an object to the restriction of scalars of $Y$ along $f$`, `the image of $W$ under the product of the changes of variables
+  $C$ and $D$`. Only a letter is read there. (The adjective of JC and JE in integration 4, for two more forms.)
+- A commutative ring that a sentence binds is not a semiring for the entries about semirings, and an additive abelian group is no additive semigroup: `Let $M$ and $N$ be commutative
+  rings. … $g\colon X\to Y$ in the category of commutative semirings is induced by the homomorphism $f\colon M\to N$.` The articles bind commutative semirings apart.
+- `Let $X$ be an object of the category of modules over $R$. Then $X$ is a zero object.` (also `terminal object`, `the image of $f$`): the constants about a category at universe 1,
+  and the entries of the parameter `P` read at the sorts that have a category (JF, design 12; 111 stuck rows).
+
+Rows with a mark that should be looked at again (found in a sample of 40 skips; the marks are not changed):
+
+- `Topology.RelCWComplex.map` and `Topology.CWComplex.map` (JB, skip): it is the characteristic map of a cell, which every article on CW complexes names. The note takes it for an image of the complex.
+- `TopologicalSpace.IrreducibleCloseds.orderIsoOfIsOpenEmbedding` (JB, skip): the correspondence of the irreducible closed subsets of an open subspace is a statement of
+  articles. The note is about sets with two adjectives.
+- The notes of `Profinite.Nobeling.ι` (an embedding in one proof) and `Complex.UnitDisc.mk` (a constructor) give the reason of another row; the skip is right.
+
+Wording that no author uses (third checkpoints): `the covering map of the canonical extremally disconnected cover of $S$`, `coequalizer object of $f$ and $g$`,
+`object of the category of norm-nonincreasing homomorphisms of seminormed groups` (a category named by its morphisms), `image point of $x$ under $f$`, `the topological pair of
+the whole space and its subset $A$`, `the hyperreal number of the sequence of natural numbers`, `cell boundary of $K$`, `the canonical morphism to $P$ from the pair of its first space and the empty space` (JB); `object of the category of … given by $M$` (both),
+`the free object of the category of modules over $R$ on $M$` (an author writes `the free module on $M$`), `$X$ is isomorphic as an object to $Y$`, `the admissible change of variables with parameters $u$, $r$, $s$ and $t$`,
+`class of morphisms determined by $P$ over affine targets`, `class of morphisms in $P$ with affine target`, `the change of variables that takes $W$ to normal form for characteristic three` (JF).
+
+# Unblock, round 1, integration 7 (2026-12-16): what the third checkpoints of JA, JC, JD and JE left open
+
+Each sentence below is refused, except one that is read without a hypothesis (JA, the last but one of its reader items). Those marked + were tried with the merged checker (0.13.0) and are refused there; the others are as the teams
+report them.
+
+Reader (JC, design D13):
+
+- + A map with its signature and a noun with a complement: `Let $c\colon X\to K$ be a proper coloring of $G$.`, `let $l\colon X\to Y$ be a lower adjoint of $u$`. The articles say
+  `let $c\colon X\to K$ be a map. Suppose that $c$ is a proper coloring of $G$.` (The same form as JE's augmentation in integration 5, for maps of sets.)
+- + `is a subset of` and `is a subgraph of` before a phrase: `$A$ is a subset of the Boolean subalgebra generated by $A$` gives `unknown noun: a subset`. With a letter on the right it
+  is read. `$H$ is a subgraph of $G$` of two simple graphs on one set has no reading at all.
+- + The right side of `if and only if` may not be a modifier or a verb: `$y$ lies in the lower class of $c$ if and only if $y\le x$`, `$x\in L$ if and only if $x$ belongs to $y$`
+  (ZFC sets). With `$x$ belongs to $L$` on the left the second is read.
+- An argument at the end of the first clause takes the `and`: `If $f$ equals the zeta function of $X$ over $R$ and $x\le y$, then …`. With the clauses in the other order it is read. (The
+  relative of R5 in integration 6.)
+- `If …, then $B$ is a Boolean subalgebra of $X$.`: a noun over a whole type with its complement is read after `Then`, not after `If …, then`.
+- A modifier that begins with an article: `$A$ is an edge meeting $B$ in $H$` is looked up as a noun.
+- Nouns with `function`, `map` or `family` in them: `an incidence function on $X$ with values in $R$`, `the map pieced together from $f$ along $A$`. (The defect of `partial function`,
+  integrations 4 and 5.)
+- + `$x^{\prime}$` as a letter: `unknown notation \prime`. `$x'$` is read.
+- A fault that should be looked for first: `$A$ is paired with $B$ in a formal concept of $R$` is read in `tests/GapCutsJC2`, and has `several meanings (in types)` in one file
+  with the other 98 results of the batch, although there is one entry. It looks as if the entries about a pair of types were added twice. So earlier results decide
+  whether a sentence is read.
+
+Design (JC, D14): a first-order language, its arities and its structures as parameters (129 rows, `Structure.RelMap` and `Structure.funMap` with 69 uses each): `Let $M$ be a structure of
+the language $L$.` needs a class of a type over an object of a sort, and the symbols of $L$ as a sort with the arity as a notion. The operations of a valued constraint problem are of the
+same kind.
+
+Reader (JD, designs 11 and 12; 11 is at `Doc.newBuilt` in integration 5):
+
+- A long list of `let … be a functor` in one sentence is refused, the same list in two sentences is read: `Let $K$, $L$, $A$, $B$ and $T$ be categories, let $F\colon A\to T$ be a functor, let
+  $G,H\colon B\to T$ be functors, let $P\colon K\to A$ be a functor, … and let $\alpha\colon U\to V$ be a natural transformation.` A limit on the length should say that it is one.
+- + A natural transformation between composites: `Let $\alpha\colon F\circ P\to G\circ Q$ be a natural transformation.`, `$\alpha\colon\mathrm{id}_C\to\mathrm{id}_C$`. The articles name the
+  composites with letters. This is how every article on commutative squares of functors writes, so it comes before the others of this list.
+- + A morphism between values of two functors: `Let $a\in A$ and $b\in B$, and let $f\colon F(a)\to G(b)$ be a morphism.`
+- `If the underlying bimonoid object of $P$ in $\mathrm{Bimon}(C)$ is isomorphic as an object to the underlying bimonoid object of $Q$ in $\mathrm{Bimon}(C)$, then …` (a phrase after `to`,
+  as JF in integration 6; `is equal to` is read).
+- + A verb of the vocabulary after `such that`: `there exists $Y\in D$ such that $Y$ represents the partial left adjoint of $F$ at $X$`.
+- `If $F(X)\in A$ for every $X\in C$, then …`: JD found it refused. `If $F(X)\in A$ for every $X\in C$, then $F(X)\in A$ for every $X\in C$.` is read with the merged checker, so the
+  cause is another part of JD's sentence.
+
+Reader (JE, design 10):
+
+- A condition with two clauses whose subjects are notions: `the first component of $f$ is an epimorphism and the second component of $f$ is an isomorphism`. Each alone is read.
+- + An existence claim about an object of a sort: `Then there exist an object $c$ of the augmented simplex category and a morphism $g\colon a\to c$ such that …`. With a letter in `C`,
+  `there exist morphisms $g\colon a\to c$ and $h\colon c\to b$ such that $f=h\circ g$` gives `type mismatch`.
+- + `Let $F\colon C\to\mathrm{Ho}(C)$ be a functor.` gives `unknown noun: functor` (the signature with a built category, JD in integration 3), and `Let $F$ be the localization functor from $C$ to
+  $\mathrm{Ho}(C)$.` gives `unsupported construction`.
+- + `initial object` at a closed sort: `$a$ is an initial object` for an object of the augmented simplex category asks for the structure `category`. (R2 of integration 6, for another word.)
+- A noun with `and` in it cannot be bound: `objects of the simplex category presented by generators and relations` is cut at `and`.
+- + `$f-g$ is homotopic to $0$` (chain maps, or morphisms of complexes): `type mismatch`. `0` is no morphism where an adjective takes one.
+- `the cofibrant object $X$` needs `a model category with initial object with terminal object`. The class `model category` has both by definition and should give them.
+- A category named with an exponent (`$K^+(C)$`, `$D^+(C)$`): a built category is `\mathrm{NAME}(C)` only.
+- Audit: a step reads the hypotheses before it again. The claim of `tests/GapDeviceJE43` costs the sum of its two hypotheses (3.2 and 4.8 GB, the claim 8.4 GB). Their reading, kept from their
+  own step, would halve it.
+
+Design (JA, R8 to R11). Of the reader items, the first (its first sentence), the Picard class, EVEN, LIST, the sum of SCAL and the hypothesis left out were tried with the merged checker and confirmed:
+
+- R8. A family of types: `Let $(G_i)_{i\in I}$ be a family of groups` (rings, modules). Free products of families, pushouts, direct limits and products over all primes wait for it (8 rows with
+  ten uses or more).
+- R9. A sort of the functions that are given for every ring at once, as `class of ring homomorphisms` is for classes: then `$f$ is polynomial in the components of the Witt vectors`
+  (`WittVector.IsPoly`). Perhaps vocabulary only; the natural sentence is missing.
+- R10. A property of a class of morphisms (`stable under composition`) at the closed categories (schemes, commutative rings). It is read only at a category that the article binds, so `the
+  class of morphisms of commutative rings in $P$` has no claim.
+- R11. A type that depends on objects of the article (an ideal, a grading, two subgroups, a polynomial): the adic completion, homogeneous localizations, HNN extensions, the tilt (9 rows).
+
+Reader (JA, designs, checkpoint 3):
+
+- A condition of two clauses, where a shorter phrase begins with the same words: `If $P$ is local for standard coverings of the target and $f$ belongs to the class $P$, then …` (`local` is a phrase too; with `$P$ is
+  local` it is read). The shorter phrase is taken and the longer one not tried; the same fault makes `If …, then $w$ lies over the infinite place $v$.` unreadable (`tests/GapUnblockJA8` keeps `is lying over the
+  infinite place`). The longest phrase should win (the uniform probability mass function of JB in integration 5). JA's other sentence, `If $P$ is stable under composition and $P$ contains the localization maps at
+  elements, then …`, is read with the merged checker.
+- `Let $c$ be the Picard class of $M$ over $R$.` is `unsupported construction`, where the notion takes its type from the second argument. (R1 of integration 6 for another kind of notion.)
+- `Throughout, let $R$ be a commutative ring, let $M$ be an invertible module over $R$ and let $N$ be an invertible module over $R$.` gives `has several meanings` for a later phrase; in two
+  sentences with `Throughout` it is read. Compare JC's fault above: the entries seem to be there twice.
+- `Let $(N_k)$ be a filtration for $I$.` (a noun of sequences with a complement); `$N$ is a filtration for the ideal $I$`.
+- EVEN `Suppose that $n$ is even.` for a natural number in the field `types`.
+- LIST `Suppose that $a\ne 0$, $b\ne 0$ and $c\ne 0$.`: a list of formulas with commas. With `and` alone it is read.
+- SCAL `$A=cB$` for matrices over a ring `$R$` and `$c\in R$`; `$\sum_{i\in I}c_i$` in a field `$K$` of the article (`an element of $K$ where a number is expected`).
+- `Let $P$ be the class of flat ring homomorphisms.` is taken for the binding of a map. `$P$ consists of the flat ring homomorphisms` is read.
+- `the determinant of $A$ is invertible`; `Let $A$ be an invertible square matrix over $R$ indexed by $I$.` is read.
+- (Reported since 0.15.0.) A hypothesis about a letter that the claim does not name is still left out: `Let $h\in A$. Suppose that $2h=1$. Let $x$ … . Then $xy=yx$.` The claim is stronger than the sentence, so nothing false is
+  certified, but it cannot be proved and nothing says why. (The line in the reports that the merge of RD asks for.)
+- A check for the vocabulary: a noun with the complement `of $X$` and a notion that begins with the same words. `the ideal class of $I$` was read as `an ideal class of $I$`. The entry has other
+  words now; `glossary --bundles` could refuse such a pair, as the complement of integration 5.
+
+Rows with a mark that should be looked at again (from a sample of 130 skips and the rows with the most uses of some groups; the marks are not changed):
+
+- `Turing.*` (JC, skip, some twenty rows: `Turing.TM0.eval`, `Turing.TM0.step`, `Turing.Tape.move`, `Turing.Tape.write`, `Turing.ToPartrec.Code.eval`): the note says `a data structure or a machine of a programming
+  language, which articles do not name`. Articles on computability define Turing machines, their tape and their computation. They are stuck, not skipped; the translations between the models (`TM1to1.tr…`) are skips.
+- `CategoryTheory.Comma.mapLeftIso` (JD, skip, 18 uses): isomorphic functors give equivalent comma categories. The note is `an isomorphism between two constructions`; it is an equivalence of
+  categories, and its dual `Comma.mapRightIso` is marked done.
+- `ChainComplex.toSingle₀AsComplex` (JE, skip): the chain complex of a map from a complex to an object in degree zero is what `the augmented chain complex of $K$ and $f$` means. Covered by a phrase, not bookkeeping.
+- JD's pattern `…Iso` also took statements about functors with values in sets that articles state and that cannot be read: `colimitHomIsoLimitYoneda` and its variants (Hom takes colimits to
+  limits), `colimitYonedaHomIsoLimit…` (the Ind-Yoneda lemma), `limitCompYonedaIsoCocone`. JD's own rule for functors to `Type` makes them stuck. `Functor.FullyFaithful.homMulEquiv` and
+  `yonedaMonObjIsoOfRepresentableBy` are decided by their head too, and say more than the note.
+- `NumberField.Units.logEmbedding`, `NumberField.Units.unitLattice` (JA, skip): the logarithmic embedding of the units and its lattice are in every account of Dirichlet's unit theorem. That Mathlib leaves
+  out a place of its choice makes them stuck (the place as an argument), not skipped. `ValuationSubring.valuation` (JA, skip) is the valuation of a valuation ring, which articles name; its value group
+  is what is missing.
+
+A note on the ledger: most of the marks skip and stuck are on rows that are still blocked by their types (`mathlib_gap.py` keeps the mark only of a row in the ledger), so they have no effect and the number
+of blocked rows does not show them. After integration 7 these are 4739 of the 16182 blocked rows (2821 skip, 1881 stuck, 37 done). A column for the mark in `.mathlib-gap/blocked.tsv` would show how much is left to decide.
+
+Wording that no author uses (third checkpoints of JA, JC, JD, JE): `$x$ forms with $y$ the fundamental solution of the Pell equation with parameter $d$`, `the value of the dual number $x$ at $e$`, `the max-plus element of $a$`, `the image of $m$ in the symmetric
+algebra over $R$`, `the skew variable over $R$`, `the two-torsion polynomial of $W$`, `the image of the free magma element $u$ under $g$`, `Let $u$ be an element of the free nonassociative algebra …` with its type repeated in every phrase (JA); `$x$ is sent by $f$ to $y$` (an author writes `$f$ sends $x$ to $y$` or `$f(x)=y$`), `$x$ is joined by an arrow of $D$ to $y$`, `code for partial recursive
+functions`, `constant code of $n$`, `the approximation of $f$ at the stage $n$`, `the one-point partial bijection from $x$ to $y$`, `the covering function of $X$ over $R$`, `the value of the incidence function $f$ at $x$
+and $y$` (`$f(x,y)$`), `the value of the extension of $f$ to the Dedekind cuts at $c$`, `the system obtained from $\mathcal{C}$ by removing the empty set`, `$a$ is below $b$ in the antisymmetrization` (JC); `$M$ is induced by an
+adjunction of $F$ with $G$` (`by the adjunction $F\dashv G$`), `$\alpha$ is induced by the adjoint triple $F$ and $G$ and $H$` (commas, or `$F\dashv G\dashv H$`), `the isomorphism class of $X$ in $\mathrm{Sk}(C)$`, `isomorphic as an object to`
+(JD); `the canonical morphism of $E$ from $f$ to the composite with $g$ in degree $n$`, `a model category with initial object with terminal object`, `the first inclusion into the ordinal sum of $a$ and $b$`, `the coface
+generator from dimension $n$ with index $i$`, `the normalized summand inclusion at $x$ with coefficients in $R$`, `a composite of codegeneracy generators`, `equal as a morphism to` (JE). `exhibits … as the comma category of $F$ and $G$`,
+`$F$ is left adjoint to $G$`, `proper coloring`, `hypergraph`, `cylinder object`, `split simplicial object` and `left-homotopic` are as authors write them.
+
+
+# Named categories and categories built from several arguments (0.14.0, agent RD)
+
+What reads now: `docs/writing.md`, `tests/ConcreteCategories`, `tests/NamedCategories`, `tests/CommaCategories`, `tests/JoinCategories`. What is left open:
+
+- A natural transformation between two functors that start at a named category: `$a(X)$` and `$a=b$` are read, a word about it as a morphism
+  (`$a$ is an isomorphism`) is refused. These natural transformations are in `Type 1`, and `SmallCategory` has its morphisms in `Type`: it needs a second universe.
+  From a category of the article to a named one it is read.
+- `TypesModel.lean` still has definitions about one category that take it in `Type` only. A claim that says one of them of a named category is read, but
+  its Lean statement cannot be written, and the build stops with a message. Of 115 claims of existing articles with one end of the functor replaced
+  by the category of abelian groups, one did this (`the augmentation point` of an augmented simplicial object, `JEAugPointOf`).
+- Counted at the merge: about 500 of the definitions of the last batches (JE 274, JD 223, JB 16, JF 13) and 240 older ones take a category in
+  `Type` only (`.{0,0}`). They need a universe for the objects to be said of a named category.
+- `We write $\mathbf{Top}$ for the category of topological spaces.` gives a symbol for the set of the objects (`$X\in\mathbf{Top}$`). The symbol is
+  refused at an end of a functor (`$F\colon C\to\mathbf{Top}$`, the warning says `unknown noun: functor`).
+- `Let $F$ be the forgetful functor from … to ….` is not read: the sentence has to say something of the functor. The same for `Let $P$ be the first
+  projection of $\mathrm{Comma}(F,G)$.`
+- `$F\downarrow G$` and `$X\downarrow F$` are not read for the comma category: write `\mathrm{Comma}(F,G)`, `\mathrm{StructuredArrow}(X,F)`.
+- `$\mathrm{StructuredArrow}(X,F)^{\mathrm{op}}$`, and `\mathrm{Comma}(F,G)` of functors to a named category, are refused.
+- `\mathrm{Rep}_K(G)` and `\mathrm{Act}(G,C)` are in `Type 1` and are built from a group and a field (a category): they need a named category with two
+  arguments (`Elab.categoryName` has one letter). The reading of the arguments is there (`Elab.builtArgs`).
+
+
+# Integration 8: checkpoint 4 of JA (reader 0.15.0)
+
+Reader (JA; R12 of its designs, and what it met while writing the articles; its `designs.md` has more):
+- A family of objects of a sort: `Let $(x_i)_{i\in I}$ be a summable family of Hahn series over $R$.` A noun binds one object of a sort, and `family of` is read as `set of`.
+- The condition that makes a phrase meaningful is not found in a later `Suppose`: `Let $p,q\in S$. Let $c$ be the incenter of the simplex with vertex set $S$. Suppose that $p\ne q$.` Give it where you bind
+  (`let $p,q\in S$ with $p\ne q$`).
+- A phrase of a field cannot contain a formula that names no object of the article: `root system of type $G_2$`.
+- One phrase after two subjects (tried at the integration, refused): `Then $\alpha$ or $-\alpha$ is positive with respect to the system $\Delta$ of simple roots of $\Phi$.` (`type mismatch`), `Then either $\alpha$ or $-\alpha$ is …`.
+- One phrase for several objects (refused): `Let $a$, $b$ and $c$ be the heights of $\alpha$, $\beta$ and $\alpha+\beta$ with respect to ….` So `tests/GapUnblockJA58` says the whole phrase three times.
+- `Let $(A_n)$ be a nonnegative grading of $R$.` does not define the letter `$A$` (`A is not defined`); `tests/GapUnblockJA64` writes `Let $(A_n)$ be a sequence of subsets of $R$. Suppose that $A$ is a nonnegative grading of $R$.`
+- `Suppose that $\chi(a)\notin\{0,1\}$ for some integer $a$.` with complex values is a type mismatch.
+
+Decisions of JA that were not taken over (the rows stay undecided):
+- skip of `LieDerivation.ad`: `every derivation of $L$ is inner` is a theorem that articles state (Mathlib `LieDerivation.IsKilling.range_ad_eq_top`), and no phrase says `inner derivation`.
+- skip of `Orientation.map`: an article says that a linear map preserves the orientation, and that this holds exactly where the determinant is positive (Mathlib `Orientation.map_eq_iff_det_pos`).
+- stuck of `LieModule.Weight.IsNonZero`, `IsZero`, `toLinear`, `LieModule.chainTopCoeff`, `chainBotCoeff`, `chainTop`: the note says that a weight is a form on a subalgebra of the article. Here it is a function on the nilpotent Lie algebra `L` itself, a type that a
+  sentence binds. (For `LieSubalgebra.root` and `LieAlgebra.IsKilling.…` the note is right.)
+- stuck of `ContRepresentation.restrict`, `invariants`, `coind₁`: the note says `an object of a category`. `ContRepresentation` is a homomorphism of a group into the continuous linear maps, no category is in it.
+- stuck of 16 rows of `Algebra.Generators`, `Algebra.Presentation`, `Algebra.PreSubmersivePresentation`, `Algebra.SubmersivePresentation`: the note says that the types of the variables and relations are inside. They are parameters there: generators are a
+  family `I → S` with a section, a presentation has a family of polynomials too. For `Algebra.Extension` and `Module.Relations` the note is right.
+- done of `Orientation.volumeForm`: JA's area form is the one of a plane, Mathlib's has `n` vectors of an oriented space of dimension `n`. Now stuck.
+- Doubtful, kept as stuck: `RootPairing.CorootForm`, `coreflection`, `corootSpan` (the note says that the dual space is no type of the article, but the coroots and the dual root system are read as linear forms on `V`).
+
+Wording that is stiff: `the height of $\alpha$ with respect to the system $\Delta$ of simple roots of $\Phi$` (an author writes `the height of $\alpha$` once `$\Delta$` is fixed), `the element obtained from the dual number $x$ by substituting $e$ for the dual unit`,
+`the conductor of the Dirichlet character $\chi$ modulo $N$` (`the conductor of $\chi$`), `Suppose that $f$ is compatible with the divided powers $\gamma$ on $I$ and $\delta$ on $J$`. A phrase has to repeat every object that its meaning needs: the reader could
+take them from the sentence that binds the letter.
+
+# Integration 8, second part: checkpoint 4 of JB (reader 0.15.0)
+
+Reader (met in `tests/GapUnblockJB30` to `JB38`; each sentence was tried at the integration and is refused; R18 and design 34 are in JB's `designs.md`):
+- A noun that takes two objects binds one letter: `Let $p$ and $q$ be formal multilinear series on $E$ with values in $F$.`, `Let $s$ and $t$ be sections of the structure sheaf of $X$ over $U$.` The articles say the sentence twice.
+- One phrase after two subjects, for a modifier with an object: `If $\omega$ and $\psi$ are integrable along the path $\gamma$, …`.
+- A word may not be left out where the letter says it: `integrable along $\gamma$`, `the reverse of $\gamma$`, `Riemann-integrable over $B$`, `the concatenation of $\gamma$ and $\delta$`. (Written: `along the path $\gamma$`, `over the box $B$`.)
+- `Let $\gamma$ be a path from $x$ to $y$.`: `path` is not read as a noun with these two points. Written: `Let $\gamma$ be a path in $X$ with $\gamma(0)=x$ and $\gamma(1)=y$.`
+- `Let $f\colon\mathbb{R}^I\to\mathbb{R}$ be a map.` with an index set `$I$` (`type mismatch`). Written, and stiff: `Let $f$ be a real function of real vectors over $I$.`
+- `the constant path at $\gamma(0)$`: a phrase takes a letter there, so `tests/GapUnblockJB32` introduces `$x$`, `$\delta$`, `$\eta$` and `$c$` for one sentence.
+- `Let $\mu$ be the measure induced by the content $m$.` (`unsupported construction`). Written: `Let $\mu$ be a measure on $X$. If $\mu$ equals the measure induced by …`.
+- `Let $x\in X$.` for a locally ringed space `$X$`. Written: `Let $x$ be a point of $X$.`
+- The fiber product of two continuous maps of profinite spaces that are bound as types is not read, only the one of two morphisms of the category.
+
+Decisions of JB that are doubtful and were kept:
+- skip of `ordinaryHypergeometricSeries` and `schwartzSeminormFamily`: an article can name both. The terms of the series and the seminorms are read as formulas.
+- stuck of `kuratowskiEmbedding`: the note speaks of the space `ℓ^p` of a family. Here it is the space of the bounded real sequences, and that is the only thing to build.
+
+Less general than Mathlib, as documented: curve integrals and power series over the real numbers, box integrals of real functions.
+
+Wording that is stiff: `the embedding of the topological pair of the embedding $f$`, `real function of real vectors over $I$`, `the partition of $B$ into its half-size parts`.
+
+# Integration 9: checkpoint 4 of JF (reader 0.15.0)
+
+Reader (each sentence was tried at the integration and is refused; JF's `designs.md` 15 to 18 have more):
+- A sort of things on an object is not read at an object of a named category: `Let $X$ be a scheme. Let $E$ be a sink on $X$.` (`unknown noun: sink on`). So the covers of a scheme are no sinks, and `QuasiCompactCover` has no subject.
+- A named category has no short complexes: `Let $R$ be a ring. Let $S$ be a short complex in the category of modules over $R$.` (`"short complex" needs the structure category on $R$`).
+- A functor between named categories cannot be named by a noun phrase: `Let $G$ be the forgetful functor from the category of groups to the category of sets.` (`unknown noun`). The articles write `Let $G$ be a functor from … to …. If $G$ is the
+  forgetful functor from … to …, then …`. `The free functor … is left adjoint to the forgetful functor …` without the letter `$G$` is refused too.
+- `Let $f\colon Y\to X$ be a morphism of $C$.` with objects that no sentence binds before; `Let $g\colon X\to Y$ be a morphism of the category of modules over $R$.`
+- A phrase with two objects inside another or after `contained in`: `the restriction of the pullback of $s$ along $f$ to $V$`, `… is contained in the pullback of $T$ along $f$`. It gets a letter in the articles. (With one object it is read: `the closed subscheme defined by the radical of $I$`.)
+- `Let $S$ be the maximal sieve on $X$.` (`type mismatch`), `Let $J$ be the radical of $I$.` (`unsupported construction`): a phrase whose value is of a sort defines no letter. So the articles write `Let $S$ be a sieve on $X$. If $S$ is the maximal sieve on $X$, then …`, and many sentences begin with such an `If`.
+- `$U\cap V$` of open subschemes (`type mismatch`), `the inclusion of $U$` (written: `the inclusion morphism of $U$`).
+- `$f^*S$` for the pullback of a sieve; `Let $S$ be a closed sieve on $X$ for $J$.` (written: `$S$ is closed for $J$`).
+- `If $M$ is isomorphic to $N$` for sheaves of modules on a scheme (written: `isomorphic as a sheaf of modules to`), since the sort has no morphisms (design 16).
+
+Read, though the articles do not use it: `Let $f\colon X\to Y$ be a quasi-compact morphism. Let $U$ be a quasi-compact open subscheme of $Y$.`, `Let $C$ be a category with pullbacks.`, `Let $M$ be a quasi-coherent sheaf of modules on $X$.`
+
+Decisions of JF that were not taken over (the rows stay undecided), 31 stuck rows:
+- 19 rows about sheafed spaces, 8 about sieves, presieves, a point and the coborder, and `GrothendieckTopology.Point.map`: the notes say themselves that an entry is possible now and was not written, or that nothing was decided.
+- `PreZeroHypercover.pullbackCoverOfLeft`, `pullbackCoverOfRight`, `sigmaOfIsColimit`: the note speaks of the covers of a scheme. They are about sinks on an object of any category, which JF reads.
+- Doubtful, kept: `Sheaf.Ω` (one presheaf of sets, no category of sheaves is needed to say it).
+
+Wording that is stiff: `the sieve on $X$ generated by the objects $Y$`, `the complement of the support of $I$`, `the module of pairs of $X$ and $Y$` (`the product of`), `is isomorphic as an object to`, `the extension of scalars along $f$` only as `the functor of extension of scalars along $f$`.
+`tests/GapSortJF56` binds `$V$` and `$W$` in two lemmas that do not use them.
+
+Audit: a sentence that names two categories costs 6 to 8 GB (`tests/GapSortJF48` to `50`, `53`, `59`, `60`, `65` to `67`, `70`, `71`, `73`); JF's design 18 has the cause so far.
+
+# Integration 9, second part: checkpoint 4 of JE (reader 0.15.0)
+
+Reader (each sentence was tried at the integration and is refused):
+- `Let $F\colon C\to D$ be an exact functor.` and `Suppose that $F$ is exact.` between abelian categories. Written, and stiff: `$F$ is exact between abelian categories`.
+- `Let $s$ be an edge of $X$.`, `Let $x$ be a vertex of $X$.`, `the $n$-skeleton of $X$` (written: `the skeleton of $X$ of dimension $n$`), `Let $x$ be a simplex of $A$.` for a simplicial subset `$A$`.
+- `$A\cup B$`, `$A\cap B$` and `$A\subseteq B$` of simplicial subsets (`type mismatch`). Written: `the union of $A$ and $B$`, `is contained in`.
+- `Then $A$ is contained in the union of $A$ and $B$.`, `… in the skeleton of $X$ of dimension $n$`: a phrase with two objects after `contained in`. Such a phrase gets a letter (`If $D$ is the intersection of $A$ and $B$, …`). As the subject it is read.
+- `Let $z$ be a cochain from $K$ to $L$ of degree $n$.` without `in $C$`, `If $z$ is a cocycle, …`. Written: `a cochain in $C$ from $K$ to $L$ of degree $n$`, `a cocycle in $C$`: the complexes know their category.
+- `Let $a$ and $b$ be extension classes in $C$ of $X$ by $Y$.`: a noun with several objects binds one letter, as in JF and JB.
+- `the total complex of $K$ is isomorphic to the total complex of $L$`. Written with letters for both.
+- `the composite of $u$ and then $v$` is the order of Mathlib; an author writes `$v\circ u$` or `$v\cdot u$`.
+
+Corrected at the integration: `the vertex of $s$ with index $i$` took any number `$i$` and counted modulo the number of vertices. It asks for `$i$` at most the dimension of `$s$` now.
+
+Decisions of JE that were not taken over (the rows stay undecided):
+- 53 rows that the notes call `next candidates`: nothing stands against an entry, it was not written.
+- Rows whose note does not meet the definition: `Ext.hom'`, three `opEquiv`, `prodStdSimplex₁.filtration`, `intersectionNondeg`, `SSet.Edge.CompStruct.map`, `skeletonOfMono` and others (the list is in the report of the integration).
+- 6 rows about functors to `$\mathrm{K}(D)$` and their natural transformations: such a functor is read, only the phrase is missing. (For triangles in `$\mathrm{K}(C)$` and groups of morphisms the note is right.)
+- skip of `CochainComplex.mappingCone.trianglehRotateIsoTrianglehOfDegreewiseSplit`: the isomorphism of triangles is a statement that an article makes.
+
+Wording that is stiff: `Suppose further that …` several times in one lemma, `Let $S\subseteq\mathbb{R}$.` for a set of vertices of a standard simplex (`tests/GapDeviceJE45`), `$F$ is invertible after localization at $W$ and $V$`.

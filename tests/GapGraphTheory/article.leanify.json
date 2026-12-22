@@ -627,7 +627,7 @@
    "claims": [19]}],
  "notDefined": [],
  "namespace": "GapGraphTheory",
- "leanify": "0.12.0",
+ "leanify": "0.15.4",
  "justifications": "GapGraphTheory.Proofs",
  "definitions": [],
  "claims":

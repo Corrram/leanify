@@ -1,0 +1,16 @@
+import GapCanonicalImages.Article
+
+namespace GapCanonicalImages.Proofs
+open Leanify.Types
+
+theorem proof0 : obligation0 := ⟨True.intro, by
+  unfold claim0
+  intro R _ f a
+  exact ⟨a,rfl⟩⟩
+
+theorem proof1 : obligation1 := ⟨True.intro, by
+  unfold claim1
+  intro X _ p
+  exact p.property⟩
+
+end GapCanonicalImages.Proofs

@@ -1,0 +1,4 @@
+tests/GapSortJF37/article.tex:15:187: info: claim 0: \forall X\in \mathrm{Type},\ \operatorname{CommRing}(X)\Rightarrow \forall Y\in \mathrm{Type},\ \operatorname{AddCommGroup}(Y)\land \operatorname{Module}(X)(Y)\Rightarrow \forall Z\in \mathrm{Type},\ \operatorname{AddCommGroup}(Z)\land \operatorname{Module}(X)(Z)\Rightarrow \forall s\in Y\to Z,\ \forall t\in \operatorname{JFModuleCatOf}(X),\ \forall a\in \operatorname{JFModuleCatOf}(X)\text{ with }\operatorname{Bijective}(s)\land t=\operatorname{FreeModule}(b\mapsto \top)(b\mapsto \top)\land a=\operatorname{FreeModule}(b\mapsto \top)(b\mapsto \top),\ \operatorname{IsIsomorphic}(t)(a)
+tests/GapSortJF37/article.tex: 0 definitions, 1 claims
+  results: 6 compiled, 0 failed, 0 prose (of 6)
+  all: 6 compiled, 0 failed, 0 prose (of 6)

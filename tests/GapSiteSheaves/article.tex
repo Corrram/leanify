@@ -1,0 +1,15 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+\section{Morphisms of sheaves on a site}
+
+\begin{lemma}\label{sheafmaps}
+Let $C$ and $A$ be categories, let $J$ be a Grothendieck topology on $C$, let $F\colon C^{\mathrm{op}}\to A$ be a functor, let $G\colon C^{\mathrm{op}}\to A$ be a functor and let $\alpha\colon F\to G$ be a natural transformation.
+If $F$ is a sheaf for $J$, $G$ is a sheaf for $J$ and $\alpha$ is a monomorphism, then $\alpha$ is monic as a morphism of sheaves for $J$.
+If $F$ is a sheaf for $J$, $G$ is a sheaf for $J$ and $\alpha$ is an epimorphism, then $\alpha$ is epic as a morphism of sheaves for $J$.
+\end{lemma}
+
+\end{document}

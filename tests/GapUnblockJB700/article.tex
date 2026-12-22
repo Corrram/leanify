@@ -1,0 +1,26 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): the types of topology, geometry, analysis and measure theory that entries of the ledger need (checkpoint 264, batch JB264)
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Graded tensor and exterior algebras}
+
+\begin{lemma}\label{exterior}
+Let $R$ be a commutative ring and let $z$ be a graded algebra test over $R$. Then $z$ is square zero on the exterior generator.
+\end{lemma}
+
+\begin{lemma}\label{negation}
+Let $R$ be a commutative ring and let $z$ be a graded algebra test over $R$. Then $z$ is compatible with negation on tensor generators.
+\end{lemma}
+
+\begin{lemma}\label{decomposition}
+Let $R$ be a commutative ring and let $z$ be a graded algebra test over $R$. Then $z$ is recovered from its tensor powers.
+\end{lemma}
+
+\end{document}

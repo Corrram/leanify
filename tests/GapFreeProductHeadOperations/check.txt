@@ -1,0 +1,6 @@
+tests/GapFreeProductHeadOperations/article.tex:8:134: info: claim 0: \forall X\in \mathrm{Type},\ \operatorname{Monoid}(X)\Rightarrow \forall Y\in \mathrm{Type},\ \operatorname{UpdatedBracketedWord}=\operatorname{ReplacedBracketedWord}
+tests/GapFreeProductHeadOperations/article.tex:12:141: info: claim 1: \forall X\in \mathrm{Type},\ \operatorname{Monoid}(X)\Rightarrow \forall Y\in \mathrm{Type},\ \forall z\in \operatorname{MonoidTreeData}(Y)(X),\ \operatorname{TreeWordLength}(z)=\operatorname{UnbracketedWordLength}(\operatorname{MonoidTreeWord}(z))
+tests/GapFreeProductHeadOperations/article.tex:16:140: info: claim 2: \forall X\in \mathrm{Type},\ \operatorname{Group}(X)\Rightarrow \forall Y\in \mathrm{Type},\ \forall z\in \operatorname{MonoidTreeData}(Y)(X),\ \operatorname{InverseOfBracketProduct}(\operatorname{InvertedBracketedWord}(\operatorname{InvertedBracketedWord}(z)))=\operatorname{InverseOfBracketProduct}(z)
+tests/GapFreeProductHeadOperations/article.tex: 0 definitions, 3 claims
+  results: 9 compiled, 0 failed, 0 prose (of 9)
+  all: 9 compiled, 0 failed, 0 prose (of 9)

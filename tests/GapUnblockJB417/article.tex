@@ -1,0 +1,26 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): the types of topology, geometry, analysis and measure theory that entries of the ledger need (checkpoint 123, batch JB123)
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Linear sums and transport}
+
+\begin{lemma}\label{multiplication}
+Let $K$ be a field and let $p$ be a subspace product datum over $K$. Then the left product sum of $p$ equals the right product sum of $p$.
+\end{lemma}
+
+\begin{lemma}\label{summation}
+Let $K$ be a field and let $p$ be a subspace product datum over $K$. Then the linear sum of multipliers of $p$ equals the left product sum of $p$.
+\end{lemma}
+
+\begin{lemma}\label{transport}
+Let $K$ be a field and let $p$ be a direct sum symmetry datum over $K$. Then the inverse sum automorphism of the direct sum transport of $p$ equals the direct sum transport of the reversed symmetry of $p$.
+\end{lemma}
+
+\end{document}

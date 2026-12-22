@@ -1,0 +1,24 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+\section{Joint cancellation}
+
+\begin{lemma}\label{limit}
+Let $C$ be a category, let $X\in C$ and let $P$ be a limit presentation of $X$.
+Then $P$ is jointly monic.
+\end{lemma}
+
+\begin{lemma}\label{colimit}
+Let $C$ be a category, let $X\in C$ and let $P$ be a colimit presentation of $X$.
+Then $P$ is jointly epic.
+\end{lemma}
+
+\begin{lemma}\label{descent}
+Let $C$ be a category, let $X\in C$ and let $E$ be a sink on $X$.
+Let $P$ be an effective epimorphism structure on $E$. Then $E$ is jointly epic.
+\end{lemma}
+
+\end{document}

@@ -1,0 +1,47 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+\section{Classes at ideals}
+
+\begin{lemma}\label{conormal}
+Let $R$ be a commutative ring and let $I$ be an ideal of $R$. Let $u$ be an element of the conormal module of $R$ at $I$ and let $x\in R$. If $u$ is represented by $x$, then the additive inverse of $u$ is represented by $-x$.
+\end{lemma}
+
+\begin{lemma}\label{residue}
+Let $R$ be a commutative ring and let $P$ be a prime ideal of $R$. Let $u$ be an element of the residue field at $P$ and let $x\in R$. If $u$ is represented by $x$, then $u$ is zero in the residue field if and only if $x$ lies in $P$.
+\end{lemma}
+
+\begin{lemma}\label{away}
+Let $R$ be a commutative ring and let $x\in R$. Let $u$ be an element of the localization of $R$ away from $x$. If $u$ is represented by $x$, then $u$ is invertible.
+\end{lemma}
+
+\section{Modules}
+
+\begin{lemma}\label{fiber}
+Let $R$ be a commutative ring and let $M$ be a module over $R$. Let $P$ be a prime ideal of $R$ and let $u$ be an element of the fiber of $M$ at $P$. Let $x\in M$. If $u$ is represented by $x$, then the additive inverse of $u$ is represented by $-x$.
+\end{lemma}
+
+\begin{lemma}\label{reduction}
+Let $R$ be a commutative ring and let $M$ be a module over $R$. Let $r\in R$ and let $u$ be an element of the reduction of $M$ modulo $r$. Let $x\in M$. If $u$ is represented by $x$, then the additive inverse of $u$ is represented by $-x$.
+\end{lemma}
+
+\section{Bases and Galois groups}
+
+\begin{lemma}\label{indices}
+Let $K$ be a field and let $V$ be a vector space over $K$. Let $i$ be an index of the chosen basis of $V$ over $K$. Let $j$ be an index of the chosen basis of $V$ over $K$. If the chosen basis vector at $i$ equals the chosen basis vector at $j$, then $i=j$.
+\end{lemma}
+
+\begin{lemma}\label{galois}
+Let $K$ be a field and let $f$ be a polynomial over $K$. Let $g$ be an element of the Galois group of $f$. Then the inverse of the inverse of $g$ equals $g$.
+\end{lemma}
+
+\section{Extensions}
+
+\begin{lemma}\label{identity}
+Let $R$ be a commutative ring and let $A$ be a commutative algebra over $R$. Let $P$ be an algebra extension of $A$ over $R$. Let $f$ be a homomorphism of algebra extensions from $P$ to $P$. Let $x$ be an element of the cotangent module of $P$. If $f$ is the identity extension morphism of $P$, then $x$ is fixed by the cotangent map of $f$.
+\end{lemma}
+
+\end{document}

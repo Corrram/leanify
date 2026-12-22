@@ -1,0 +1,7 @@
+tests/GapBinaryCofanFrameChanges/article.tex:8:54: info: claim 0: \forall x\in \operatorname{JBBinaryCofanRebuild},\ \operatorname{JBBinaryCofanRebuildProperty}(x)
+tests/GapBinaryCofanFrameChanges/article.tex:12:52: info: claim 1: \forall x\in \operatorname{JBBinaryCofanReturn},\ \operatorname{JBBinaryCofanReturnProperty}(x)
+tests/GapBinaryCofanFrameChanges/article.tex:16:44: info: claim 2: \forall x\in \operatorname{JBBinaryCofanChangeLeft},\ \operatorname{JBBinaryCofanChangeLeftProperty}(x)
+tests/GapBinaryCofanFrameChanges/article.tex:20:45: info: claim 3: \forall x\in \operatorname{JBBinaryCofanChangeRight},\ \operatorname{JBBinaryCofanChangeRightProperty}(x)
+tests/GapBinaryCofanFrameChanges/article.tex: 0 definitions, 4 claims
+  results: 8 compiled, 0 failed, 0 prose (of 8)
+  all: 8 compiled, 0 failed, 0 prose (of 8)

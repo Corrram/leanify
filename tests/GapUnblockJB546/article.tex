@@ -1,0 +1,22 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): the types of topology, geometry, analysis and measure theory that entries of the ledger need (checkpoint 187, batch JB187)
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{The nerve of an order}
+
+\begin{lemma}\label{order}
+Let $p$ be a marked poset. Then the order nerve of $p$ equals the categorical nerve of $p$.
+\end{lemma}
+
+\begin{lemma}\label{mark}
+Let $p$ be a marked poset. Then $p$ is recovered at its marked vertex.
+\end{lemma}
+
+\end{document}

@@ -1,0 +1,6 @@
+tests/GapImageFactorTransport/article.tex:8:45: info: claim 0: \forall x\in \operatorname{JBImageComparisonArrow},\ \operatorname{JBImageComparisonArrowProperty}(x)
+tests/GapImageFactorTransport/article.tex:12:46: info: claim 1: \forall x\in \operatorname{JBImageComparisonApex},\ \operatorname{JBImageComparisonApexProperty}(x)
+tests/GapImageFactorTransport/article.tex:16:46: info: claim 2: \forall x\in \operatorname{JBImageComparisonCopy},\ \operatorname{JBImageComparisonCopyProperty}(x)
+tests/GapImageFactorTransport/article.tex: 0 definitions, 3 claims
+  results: 6 compiled, 0 failed, 0 prose (of 6)
+  all: 6 compiled, 0 failed, 0 prose (of 6)

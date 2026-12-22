@@ -1,0 +1,5 @@
+tests/GapSplittingRelations/article.tex:8:72: info: claim 0: \forall X\in \mathrm{Type},\ \operatorname{Field}(X)\Rightarrow \forall y\in \operatorname{SplittingCoefficientIndex}(X),\ \operatorname{SplittingInSpan}(\operatorname{SplittingRelationCoefficient}(y))
+tests/GapSplittingRelations/article.tex:12:72: info: claim 1: \forall X\in \mathrm{Type},\ \operatorname{Field}(X)\Rightarrow \forall y\in \operatorname{SplittingCoefficientIndex}(X),\ \operatorname{SplittingInMax}(\operatorname{SplittingRelationCoefficient}(y))
+tests/GapSplittingRelations/article.tex: 0 definitions, 2 claims
+  results: 4 compiled, 0 failed, 0 prose (of 4)
+  all: 4 compiled, 0 failed, 0 prose (of 4)

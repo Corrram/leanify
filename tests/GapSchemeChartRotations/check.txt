@@ -1,0 +1,5 @@
+tests/GapSchemeChartRotations/article.tex:8:44: info: claim 0: \forall x\in \operatorname{JBCoverRotation},\ \operatorname{JBCoverRotationProperty}(x)
+tests/GapSchemeChartRotations/article.tex:12:45: info: claim 1: \forall x\in \operatorname{JBQuasiAffineChart},\ \operatorname{JBQuasiAffineChartProperty}(x)
+tests/GapSchemeChartRotations/article.tex: 0 definitions, 2 claims
+  results: 4 compiled, 0 failed, 0 prose (of 4)
+  all: 4 compiled, 0 failed, 0 prose (of 4)

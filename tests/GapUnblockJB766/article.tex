@@ -1,0 +1,26 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): the types of topology, geometry, analysis and measure theory that entries of the ledger need (checkpoint 297, batch JB297)
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Nested opens and compact sets}
+
+\begin{lemma}\label{open}
+Let $X$ be a topological space and let $z$ be an open inclusion chain in $X$. Then $z$ is functorial on the marked compact subset.
+\end{lemma}
+
+\begin{lemma}\label{over}
+Let $X$ be a topological space and let $z$ be an open inclusion chain in $X$. Then $z$ is compatible with membership in the relative open.
+\end{lemma}
+
+\begin{lemma}\label{compact}
+Let $X$ be a topological space and let $z$ be a compact inclusion chain in $X$. Then $z$ is functorial on the marked open neighborhood.
+\end{lemma}
+
+\end{document}

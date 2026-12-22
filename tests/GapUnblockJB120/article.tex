@@ -1,0 +1,26 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): the types of topology, geometry, analysis and measure theory that entries of the ledger need (checkpoint 20, batch JB20)
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Pairs of spaces}
+
+\begin{lemma}\label{boundary}
+Let $H$ be an abelian-group-valued homology pretheory. Then $H$ is equipped with boundary maps of degree minus one.
+\end{lemma}
+
+\begin{lemma}\label{pairs}
+Let $H$ be a homotopy of maps of topological pairs. Then the initial arrow of the ambient homotopy of $H$ is continuous.
+\end{lemma}
+
+\begin{lemma}\label{arrows}
+Let $H$ be a homotopy of continuous maps. Then the target space of the initial arrow of $H$ equals the target space of the final arrow of $H$.
+\end{lemma}
+
+\end{document}

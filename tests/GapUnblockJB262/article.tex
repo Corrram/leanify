@@ -1,0 +1,26 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): the types of topology, geometry, analysis and measure theory that entries of the ledger need (checkpoint 54, batch JB54)
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Hyperspaces of compact sets}
+
+\begin{lemma}\label{compact}
+Let $X$ be a topological space. Let $A$ be a point of the hyperspace of compact sets of $X$. Then the underlying set of $A$ is compact.
+\end{lemma}
+
+\begin{lemma}\label{nonempty}
+Let $X$ be a topological space. Let $A$ be a point of the hyperspace of nonempty compact sets of $X$. Then the underlying set of $A$ is nonempty.
+\end{lemma}
+
+\begin{lemma}\label{inclusion}
+Let $X$ be a topological space. Let $A$ be a point of the hyperspace of nonempty compact sets of $X$. Then the underlying set of the image in the full hyperspace of $A$ equals the underlying set of $A$.
+\end{lemma}
+
+\end{document}

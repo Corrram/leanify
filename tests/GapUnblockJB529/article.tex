@@ -1,0 +1,26 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): the types of topology, geometry, analysis and measure theory that entries of the ledger need (checkpoint 179, batch JB179)
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Images of open sets}
+
+\begin{lemma}\label{range}
+Let $p$ be an open topological arrow. Then $p$ is compatible with restriction to the range.
+\end{lemma}
+
+\begin{lemma}\label{injective}
+Let $p$ be a topological open embedding. Then $p$ is one to one on open sets.
+\end{lemma}
+
+\begin{lemma}\label{adjoint}
+Let $p$ be a topological open embedding. Then the underlying open arrow of $p$ is left adjoint on opens by direct image.
+\end{lemma}
+
+\end{document}

@@ -1,0 +1,18 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): Rows about the categories of modules and algebras, changes of variables and projective spectra (agent JF, checkpoint 3): Homomorphisms as morphisms of the categories of additive groups.
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Categories of algebraic structures and projective spectra, batch JF: Homomorphisms as morphisms of the categories of additive groups}
+
+\begin{lemma}\label{boolringiso}
+Let $M$ be a boolean ring. Let $N$ be a boolean ring. Let $f\colon M\to N$ be a map. Let $X$ and $Y$ be objects of the category of boolean rings and let $g\colon X\to Y$ be a morphism. If $g$ is induced by the homomorphism $f$, then $g$ is an isomorphism if and only if $f$ is bijective. If $X$ is the boolean ring $M$ as an object of the category of boolean rings, $Y$ is the boolean ring $N$ as an object of the category of boolean rings, $X$ is isomorphic as an object to $Y$ and $M$ is finite, then $N$ is finite.
+\end{lemma}
+
+\end{document}

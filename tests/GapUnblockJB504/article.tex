@@ -1,0 +1,26 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): the types of topology, geometry, analysis and measure theory that entries of the ledger need (checkpoint 166, batch JB166)
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Processes with Brownian finite dimensional laws}
+
+\begin{lemma}\label{cov}
+Let $p$ be a marked real preBrownian process. Then the marked process covariance of $p$ equals the earlier marked time of $p$.
+\end{lemma}
+
+\begin{lemma}\label{restart}
+Let $p$ be a marked real preBrownian process. Then $p$ is preBrownian after restarting.
+\end{lemma}
+
+\begin{lemma}\label{indep}
+Let $p$ be a marked real preBrownian process. Then $p$ is of independent increments.
+\end{lemma}
+
+\end{document}

@@ -1,0 +1,22 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): Homological algebra and simplicial sets (agent JE, checkpoint 3): projectors of the Dold-Kan correspondence.
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Homological algebra, batch JE: projectors of the Dold-Kan correspondence}
+
+\begin{lemma}\label{dkidem}
+Let $C$ be a preadditive category. Let $X$ be a simplicial object in $C$. Let $K$ be a chain complex in $C$. Let $p,q\colon K\to K$ be morphisms. If $p$ is the projector onto the normalized chains of $X$, then $p\circ p=p$. If $p$ is the projector onto the normalized chains of $X$ and $q$ is the projector onto the degenerate chains of $X$, then $q\circ p$ is a zero morphism. If $p$ is the projector onto the normalized chains of $X$ and $q$ is the projector onto the degenerate chains of $X$, then $p+q=\mathrm{id}_K$. If $p$ is the projector onto the normalized chains of $X$, then $p$ is homotopic to $\mathrm{id}_K$.
+\end{lemma}
+
+\begin{lemma}\label{moorenat}
+Let $C$ be an abelian category. Let $X$ and $Y$ be simplicial objects in $C$. Let $f\colon X\to Y$ be a morphism. Let $K$, $L$, $M$ and $N$ be chain complexes in $C$. Let $a\colon K\to L$, $b\colon M\to N$, $i\colon K\to M$ and $j\colon L\to N$ be morphisms. If $i$ is the inclusion of the normalized Moore complex of $X$ and $j$ is the inclusion of the normalized Moore complex of $Y$ and $a$ is the morphism of normalized Moore complexes induced by $f$ and $b$ is the morphism of alternating face map complexes induced by $f$, then $b\circ i=j\circ a$. Then the inclusion of the normalized Moore complex of $X$ is a homotopy equivalence.
+\end{lemma}
+
+\end{document}

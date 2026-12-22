@@ -1,0 +1,22 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): the types of topology, geometry, analysis and measure theory that entries of the ledger need (checkpoint 129, batch JB129)
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Products of linear functionals}
+
+\begin{lemma}\label{product}
+Let $K$ be a field and let $p$ be a linear functional pair over $K$. Then the bilinear product of $p$ is decomposable as a product of functionals.
+\end{lemma}
+
+\begin{lemma}\label{simultaneous}
+Let $K$ be a field and let $p$ be a functional substitution datum over $K$. Then the simultaneous substitution of the product substitution datum of $p$ equals the bilinear product of the substituted functional pair of $p$.
+\end{lemma}
+
+\end{document}

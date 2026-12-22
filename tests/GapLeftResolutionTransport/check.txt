@@ -1,0 +1,5 @@
+tests/GapLeftResolutionTransport/article.tex:8:83: info: claim 0: \forall X\in \mathrm{Type},\ \operatorname{SmallCategory}(X)\land \operatorname{CategoryTheory.Abelian}(X)\Rightarrow \operatorname{TransportResolutionEquivInduced}=\operatorname{TransportResolutionEquivDirect}
+tests/GapLeftResolutionTransport/article.tex:12:85: info: claim 1: \forall X\in \mathrm{Type},\ \operatorname{SmallCategory}(X)\land \operatorname{CategoryTheory.Abelian}(X)\Rightarrow \operatorname{TransportResolutionCompInduced}=\operatorname{TransportResolutionCompDirect}
+tests/GapLeftResolutionTransport/article.tex: 0 definitions, 2 claims
+  results: 6 compiled, 0 failed, 0 prose (of 6)
+  all: 6 compiled, 0 failed, 0 prose (of 6)

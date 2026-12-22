@@ -1,0 +1,26 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): the types of topology, geometry, analysis and measure theory that entries of the ledger need (checkpoint 83, batch JB83)
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Products and marginal kernels}
+
+\begin{lemma}\label{conditional}
+Let $p$ be a conditional pair of Markov kernels. Then the first marginal kernel of the conditional product of $p$ equals the initial kernel of $p$.
+\end{lemma}
+
+\begin{lemma}\label{independent}
+Let $p$ be a common-source pair of Markov kernels. Then the second marginal kernel of the independent kernel product of $p$ equals the second factor kernel of $p$.
+\end{lemma}
+
+\begin{lemma}\label{parallel}
+Let $p$ be an ordered pair of Markov kernels. Then the first marginal kernel of the parallel kernel product of $p$ is Markov.
+\end{lemma}
+
+\end{document}

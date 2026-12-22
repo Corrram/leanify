@@ -1,0 +1,30 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): the types of topology, geometry, analysis and measure theory that entries of the ledger need (checkpoint 103, batch JB103)
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Independence of kernel observations}
+
+\begin{lemma}\label{family}
+Let $p$ be a kernel observation system. Then $p$ is jointly independent in its observations if and only if the generated sigma algebra system of $p$ is jointly independent in its sigma algebras.
+\end{lemma}
+
+\begin{lemma}\label{collections}
+Let $p$ be a kernel sigma algebra system. Then $p$ is jointly independent in its sigma algebras if and only if the measurable collection system of $p$ is jointly independent in its collections.
+\end{lemma}
+
+\begin{lemma}\label{selection}
+Let $p$ be a marked independent kernel observation system. Then the marked observation pair of $p$ is independent in its two observations.
+\end{lemma}
+
+\begin{lemma}\label{symmetry}
+Let $p$ be a marked independent kernel observation system. Then the reversed observation pair of the marked observation pair of $p$ is independent in its two observations.
+\end{lemma}
+
+\end{document}

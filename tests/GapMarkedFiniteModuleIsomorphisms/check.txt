@@ -1,0 +1,5 @@
+tests/GapMarkedFiniteModuleIsomorphisms/article.tex:8:79: info: claim 0: \forall X\in \mathrm{Type},\ \operatorname{Ring}(X)\Rightarrow \operatorname{MarkedFiniteLift}=\operatorname{MarkedFiniteDirect}
+tests/GapMarkedFiniteModuleIsomorphisms/article.tex:12:79: info: claim 1: \forall X\in \mathrm{Type},\ \operatorname{Ring}(X)\Rightarrow \operatorname{MarkedFiniteEquiv}=\operatorname{MarkedFiniteDirect}
+tests/GapMarkedFiniteModuleIsomorphisms/article.tex: 0 definitions, 2 claims
+  results: 4 compiled, 0 failed, 0 prose (of 4)
+  all: 4 compiled, 0 failed, 0 prose (of 4)

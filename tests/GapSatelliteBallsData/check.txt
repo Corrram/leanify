@@ -1,0 +1,5 @@
+tests/GapSatelliteBallsData/article.tex:8:124: info: claim 0: \forall X\in \mathrm{Type},\ \operatorname{MetricSpace}(X)\Rightarrow \forall y\in \operatorname{JBSatelliteOf}(X),\ \forall z\in X\text{ with }z=\operatorname{FinalSatelliteCenter}(y),\ \operatorname{FamilyOfCenters}(\operatorname{FinalBallFamily}(y))(z)
+tests/GapSatelliteBallsData/article.tex:12:124: info: claim 1: \forall X\in \mathrm{Type},\ \operatorname{MetricSpace}(X)\Rightarrow \forall y\in \operatorname{JBSatelliteOf}(X),\ \forall z\in \mathbb{R}\text{ with }z=\operatorname{satelliteRadius}(y),\ \operatorname{FamilyOfRadii}(\operatorname{FinalBallFamily}(y))(z)
+tests/GapSatelliteBallsData/article.tex: 0 definitions, 2 claims
+  results: 6 compiled, 0 failed, 0 prose (of 6)
+  all: 6 compiled, 0 failed, 0 prose (of 6)

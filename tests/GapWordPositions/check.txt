@@ -1,0 +1,5 @@
+tests/GapWordPositions/article.tex:8:73: info: claim 0: \forall X\in \mathrm{Type},\ \forall y\in X,\ \forall z\in \operatorname{WordGapVector}(X),\ \operatorname{WordMarkDelete}(\operatorname{WordMarkInsert}(y)(z))=z
+tests/GapWordPositions/article.tex:12:76: info: claim 1: \forall X\in \mathrm{Type},\ \forall y\in X,\ \forall z\in \operatorname{WordIndexVector}(X),\ \operatorname{WordMarkRead}(\operatorname{WordMarkSet}(y)(z))=y
+tests/GapWordPositions/article.tex: 0 definitions, 2 claims
+  results: 6 compiled, 0 failed, 0 prose (of 6)
+  all: 6 compiled, 0 failed, 0 prose (of 6)

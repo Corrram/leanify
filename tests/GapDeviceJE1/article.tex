@@ -1,0 +1,34 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): Simplicial objects, triangulated and derived categories, spectral objects (agent JE): simplicial and cosimplicial objects.
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Homological algebra, batch JE: simplicial and cosimplicial objects}
+
+\begin{lemma}\label{simpobj}
+Let $C$ be a category. Let $X$ and $Y$ be simplicial objects in $C$. Let $n$ and $i$ be nonnegative integers. Let $A,B\in C$. Let $f\colon A\to B$ be a morphism. Then $X(n)$ is equal to the object of $X$ in degree $n$. If $i\le n$ and the face morphism of $X$ into degree $n$ with index $i$ is equal to $f$, then $f$ is an epimorphism. If $i\le n$ and the degeneracy morphism of $X$ from degree $n$ with index $i$ is equal to $f$, then $f$ is a monomorphism. If $Y$ is the opposite simplicial object of $X$, then the opposite simplicial object of $Y$ is isomorphic to $X$.
+\end{lemma}
+
+\begin{lemma}\label{simpimage}
+Let $C$ and $D$ be categories. Let $F\colon C\to D$ be a functor. Let $X$ be a simplicial object in $C$. Let $Y$ be a simplicial object in $D$. Let $n$ be a nonnegative integer. If $Y$ is the image of $X$ under $F$, then $Y(n)=F(X(n))$.
+\end{lemma}
+
+\begin{lemma}\label{facedeg}
+Let $C$ be a category. Let $X$ be a simplicial object in $C$. Let $n$ and $i$ be nonnegative integers. Let $A,B\in C$. Let $s\colon A\to B$ and $d\colon B\to A$ be morphisms. If $i\le n$ and the degeneracy morphism of $X$ from degree $n$ with index $i$ is equal to $s$ and the face morphism of $X$ into degree $n$ with index $i$ is equal to $d$, then $d\circ s=\mathrm{id}_A$.
+\end{lemma}
+
+\begin{lemma}\label{cosimpobj}
+Let $C$ be a category. Let $X$ be a cosimplicial object in $C$. Let $n$ and $i$ be nonnegative integers. Let $A,B\in C$. Let $f\colon A\to B$ be a morphism. Then $X^n$ is equal to the object of $X$ in degree $n$. If $i\le n$ and the coface morphism of $X$ from degree $n$ with index $i$ is equal to $f$, then $f$ is a monomorphism. If $i\le n$ and the codegeneracy morphism of $X$ into degree $n$ with index $i$ is equal to $f$, then $f$ is an epimorphism. If $i\le n+1$ and $X$ is the constant cosimplicial object at $A$ and the coface morphism of $X$ from degree $n$ with index $i$ is equal to $f$, then $f$ is an isomorphism.
+\end{lemma}
+
+\begin{lemma}\label{constface}
+Let $C$ be a category. Let $X$ be a simplicial object in $C$. Let $n$ and $i$ be nonnegative integers. Let $A,B\in C$. Let $f\colon A\to B$ be a morphism. If $i\le n+1$ and $X$ is the constant simplicial object at $A$ and the face morphism of $X$ into degree $n$ with index $i$ is equal to $f$, then $f$ is an isomorphism.
+\end{lemma}
+
+\end{document}

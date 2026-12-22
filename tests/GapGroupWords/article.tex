@@ -1,0 +1,35 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+\begin{lemma}\label{hnn}
+Let $G$ be a group and let $D$ be an HNN datum on $G$. Let $T$ be a pair of transversals of $D$. Let $u$ be a normal word relative to $T$ and let $v$ be a normal word relative to $T$. If the normal word value of $u$ equals the normal word value of $v$, then $u=v$.
+\end{lemma}
+
+\begin{lemma}\label{reduce}
+Let $G$ be a group and let $D$ be an HNN datum on $G$. Let $T$ be a pair of transversals of $D$. Let $u$ be a normal word relative to $T$. Let $w$ be a reduced word in the HNN extension of $D$ and let $x$ be an element of the HNN extension of $D$. If $w$ is the underlying reduced word of $u$ and $x$ is the product of the letters of $w$, then the normal word value of $u$ equals $x$.
+\end{lemma}
+
+\begin{lemma}\label{amalgam}
+Let $G$ be a group and let $D$ be a choice of transversals for a group amalgam over $G$. Let $w$ be a normal word in the amalgamated product of $D$ and let $x$ be an element of the amalgamated product of $D$. If $x$ is the product of the letters of $w$, then the normal form of $x$ equals $w$.
+\end{lemma}
+
+\begin{lemma}\label{pair}
+Let $G$ be a group and let $D$ be a choice of transversals for a group amalgam over $G$. Let $p$ be a normalized factor decomposition of $D$ and let $q$ be a reduced factor decomposition of $D$. If $q$ is the underlying factor decomposition of $p$, then $q$ is separated at the first factor and $p$ is separated at the first factor.
+\end{lemma}
+
+\begin{lemma}\label{transvection}
+Let $R$ be a commutative ring and let $I$ be a finite index set. Let $t$ be a transvection datum over $R$ indexed by $I$. Let $A$ be a matrix of prescribed determinant over $R$ indexed by $I$. If $A$ is the transvection matrix of $t$, then the actual determinant of $A$ equals the prescribed determinant of $A$.
+\end{lemma}
+
+\begin{lemma}\label{projective}
+Let $R$ be a commutative ring and let $I$ be a finite index set. Let $x$ be an element of the projective special linear group over $R$ indexed by $I$. Then the inverse of the inverse of $x$ equals $x$.
+\end{lemma}
+
+\begin{lemma}\label{transpose}
+Let $I$ be a set and let $J$ be a set. Let $A$ be a dependent matrix on $I$ by $J$. Then the transpose of the transpose of $A$ equals $A$.
+\end{lemma}
+
+\end{document}

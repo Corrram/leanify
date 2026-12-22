@@ -1,0 +1,29 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+\section{Functorial arrow categories}
+
+\begin{lemma}\label{structured}
+Let $C$ and $D$ be categories, let $F\colon C\to D$ be a functor and let $X\in D$.
+Then the structured arrow category of $F$ at $X$ equals the structured arrow functor value of $F$ at $X$.
+\end{lemma}
+
+\begin{lemma}\label{costructured}
+Let $C$ and $D$ be categories, let $F\colon C\to D$ be a functor and let $X\in D$.
+Then the costructured arrow category of $F$ at $X$ equals the costructured arrow functor value of $F$ at $X$.
+\end{lemma}
+
+\begin{lemma}\label{inverse}
+Let $C$ be a category and let $S$ be a comma presentation in $C$.
+Then the reconstructed comma map of $S$ equals the comma structure map of $S$.
+\end{lemma}
+
+\begin{lemma}\label{equivalence}
+Let $C$ be a category and let $S$ be a comma presentation in $C$.
+Then the comma equivalence component of $S$ equals the comma structure map of $S$.
+\end{lemma}
+
+\end{document}

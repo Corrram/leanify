@@ -1,0 +1,46 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): Rows of the ledger (stage curated of full Mathlib support, batch QC): cardinals and ordinals: alephs, beths, regular and inaccessible cardinals, cardinal ranks and degrees, categories with a regular cardinal.
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Cardinals, batch QC}
+
+We write $\mathfrak{a}$ for the first infinite cardinal.
+
+We write $\mathfrak{c}$ for the cardinal of the continuum.
+
+\begin{lemma}\label{continuum}
+We have $\mathfrak{a}<\mathfrak{c}$.
+\end{lemma}
+
+\begin{lemma}\label{inaccessible}
+Let $\kappa$ be an inaccessible cardinal. Then $\kappa$ is regular.
+\end{lemma}
+
+\begin{lemma}\label{crank}
+Let $R$ be a ring, let $I$ be a finite index set, let $A$ be a square matrix over $R$ indexed by $I$ and let $\kappa$ be a cardinal. If $\kappa$ equals the cardinal rank of the matrix $A$, then the cardinal rank of the matrix $A$ equals $\kappa$.
+\end{lemma}
+
+\begin{lemma}\label{cardinter}
+Let $X$ be a set, let $\mathcal{F}$ be a set of subsets of $X$ and let $\kappa$ be a cardinal. If $\mathcal{F}$ is stable under intersections of fewer than $\kappa$ sets, then $X\in\mathcal{F}$.
+\end{lemma}
+
+\begin{lemma}\label{kfiltered}
+Let $\kappa$ be a cardinal and let $C$ be a category. If $C$ is $\kappa$-filtered, then $\kappa$ is regular.
+\end{lemma}
+
+\begin{lemma}\label{kacc}
+Let $\kappa$ be a cardinal and let $C$ be a category. If $C$ is $\kappa$-accessible, then $C$ is generated under $\kappa$-filtered colimits.
+\end{lemma}
+
+\begin{lemma}\label{kacc2}
+Let $\kappa$ be a cardinal and let $C$ be a category. If $C$ is $\kappa$-accessible, then $C$ is with $\kappa$-filtered colimits.
+\end{lemma}
+
+\end{document}

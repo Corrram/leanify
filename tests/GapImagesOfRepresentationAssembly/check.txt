@@ -1,0 +1,4 @@
+tests/GapImagesOfRepresentationAssembly/article.tex:8:56: info: claim 0: \forall x\in \operatorname{JQRepresentationAssemblyInput},\ \operatorname{JQRepresentationAssemblyLaw0}(x)
+tests/GapImagesOfRepresentationAssembly/article.tex: 0 definitions, 1 claims
+  results: 2 compiled, 0 failed, 0 prose (of 2)
+  all: 2 compiled, 0 failed, 0 prose (of 2)

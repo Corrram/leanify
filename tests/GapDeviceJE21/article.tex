@@ -1,0 +1,22 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): Homological algebra and simplicial sets (agent JE, checkpoint 2): iterated face and degeneracy morphisms.
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Homological algebra, batch JE: iterated face and degeneracy morphisms}
+
+\begin{lemma}\label{faceiter}
+Let $C$ be a category. Let $X$ be a simplicial object in $C$. Let $m$ and $n$ be nonnegative integers. Suppose that $n\le m$. Then the iterated zeroth face morphism of $X$ from degree $m$ into degree $n$ is an epimorphism. Then the iterated zeroth degeneracy morphism of $X$ from degree $n$ into degree $m$ is a monomorphism. Then the iterated zeroth coface map of the simplex category from dimension $n$ into dimension $m$ is a monomorphism. Then the iterated zeroth codegeneracy map of the simplex category from dimension $m$ into dimension $n$ is an epimorphism.
+\end{lemma}
+
+\begin{lemma}\label{simplexedge}
+Let $i$, $j$ and $n$ be nonnegative integers. Suppose that $j\le n$. If $i<j$, then the edge between $i$ and $j$ in dimension $n$ of the simplex category is a monomorphism. If $i\le j$, then the inclusion of the interval from $i$ to $j$ into dimension $n$ of the simplex category is a monomorphism.
+\end{lemma}
+
+\end{document}

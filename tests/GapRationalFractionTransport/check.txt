@@ -1,0 +1,5 @@
+tests/GapRationalFractionTransport/article.tex:8:117: info: claim 0: \forall X\in \mathrm{Type},\ \operatorname{Field}(X)\Rightarrow \forall y\in \operatorname{RatFunc}(X),\ \forall z\in \operatorname{PolynomialFractionAction}(X)\text{ with }\operatorname{PolynomialFractionActionOf}(y)(z),\ \operatorname{ConjugateByAlgEquiv}(z)=\operatorname{ConjugateByRingEquiv}(z)
+tests/GapRationalFractionTransport/article.tex:12:118: info: claim 1: \forall X\in \mathrm{Type},\ \operatorname{Field}(X)\Rightarrow \forall y\in \operatorname{RatFunc}(X),\ \forall z\in \operatorname{PolynomialEndomorphismChoice}(X)\text{ with }\operatorname{PolynomialEndomorphismChoiceOf}(y)(z),\ \operatorname{PolynomialEndomorphismByMap}(z)=\operatorname{PolynomialEndomorphismByRing}(z)
+tests/GapRationalFractionTransport/article.tex: 0 definitions, 2 claims
+  results: 8 compiled, 0 failed, 0 prose (of 8)
+  all: 8 compiled, 0 failed, 0 prose (of 8)

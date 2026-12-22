@@ -1,0 +1,6 @@
+tests/GapStreamData/article.tex:8:82: info: claim 0: \forall X\in \mathrm{Type},\ \forall y\in X,\ \forall z\in \operatorname{InfiniteStreamOf}(X),\ \forall s\in \operatorname{InfiniteStreamOf}(X)\text{ with }s=\operatorname{InfiniteStreamCons}(y)(z),\ \operatorname{InfiniteStreamTail}(s)=z
+tests/GapStreamData/article.tex:12:89: info: claim 1: \forall X\in \mathrm{Type},\ \forall y\in X,\ \forall z\in \operatorname{LazySequenceOf}(X),\ \forall s\in \operatorname{LazySequenceOf}(X)\text{ with }s=\operatorname{LazySequenceCons}(y)(z),\ \operatorname{LazySequenceTail}(s)=z
+tests/GapStreamData/article.tex:16:79: info: claim 2: \forall X\in \mathrm{Type},\ \forall y\in X,\ \forall z\in \operatorname{WeakSequenceOf}(X),\ \forall s\in \operatorname{WeakSequenceOf}(X)\text{ with }s=\operatorname{WeakSequenceCons}(y)(z),\ \operatorname{WeakSequenceTail}(s)=z
+tests/GapStreamData/article.tex: 0 definitions, 3 claims
+  results: 6 compiled, 0 failed, 0 prose (of 6)
+  all: 6 compiled, 0 failed, 0 prose (of 6)

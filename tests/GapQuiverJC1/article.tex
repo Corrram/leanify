@@ -1,0 +1,22 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): Rows of the ledger (full Mathlib support, round 1, batch JC1): morphisms and coverings of quivers.
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Morphisms of quivers, batch JC1}
+
+\begin{lemma}\label{qthin}
+Let $V$ be a quiver, let $W$ be a thin quiver and let $F$ be a quiver morphism on $V$ with values in $W$. If $F$ is a quiver covering on $V$ with values in $W$, then $V$ is thin.
+\end{lemma}
+
+\begin{lemma}\label{qrev}
+Let $V$ be a quiver with reverse, let $W$ be a thin quiver with reverse and let $F$ be a quiver morphism on $V$ with values in $W$. Then $F$ is compatible with the reversal of arrows.
+\end{lemma}
+
+\end{document}

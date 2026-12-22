@@ -1,0 +1,32 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): The types that blocked rows of the ledger, team A (batch JA, checkpoint 2): Unitizations.
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Unitizations}
+
+Throughout, let $R$ be a commutative ring and let $A$ be a nonunital algebra over $R$.
+
+\begin{lemma}\label{unmul}
+Let $x$ be an element of the unitization of $A$ over $R$. Let $y$ be an element of the unitization of $A$ over $R$. Let $a,b\in A$. If $x$ is the image of $a$ in the unitization over $R$ and $y$ is the image of $b$ in the unitization over $R$, then $xy$ is the image of $ab$ in the unitization over $R$.
+\end{lemma}
+
+\begin{lemma}\label{unscalar}
+Let $x$ be an element of the unitization of $A$ over $R$. Let $y$ be an element of the unitization of $A$ over $R$. Let $r\in R$ and let $a\in A$. If $x$ is the scalar $r$ of the unitization of $A$ and $y$ is the image of $a$ in the unitization over $R$, then $xy$ is the image of $ra$ in the unitization over $R$.
+\end{lemma}
+
+\begin{lemma}\label{unparts}
+Let $x$ be an element of the unitization of $A$ over $R$. Let $y$ be an element of the unitization of $A$ over $R$. Let $r\in R$ and let $a\in A$. If $r$ is the scalar part of the unitization element $x$ and $a$ is the nonunital part of the unitization element $x$ and $y$ is the scalar $r$ of the unitization of $A$, then $x-y$ is the image of $a$ in the unitization over $R$.
+\end{lemma}
+
+\begin{lemma}\label{unlift}
+Let $R$ be a commutative ring, let $A$ be a nonunital algebra over $R$ and let $B$ be an algebra over $R$. Let $f\colon A\to B$ be a map and let $c\in A$. Let $x$ be an element of the unitization of $A$ over $R$. Suppose that $f(ra)=rf(a)$ for all $r\in R$ and $a\in A$. Suppose that $f(a+b)=f(a)+f(b)$ and $f(ab)=f(a)f(b)$ for all $a,b\in A$. If $x$ is the image of $c$ in the unitization over $R$, then the value at $x$ of the unital extension of $f$ is $f(c)$.
+\end{lemma}
+
+\end{document}

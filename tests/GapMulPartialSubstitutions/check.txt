@@ -1,0 +1,4 @@
+tests/GapMulPartialSubstitutions/article.tex:8:79: info: claim 0: \forall X\in \mathrm{Type},\ \operatorname{MulPartialBefore}=\operatorname{MulPartialAfter}
+tests/GapMulPartialSubstitutions/article.tex: 0 definitions, 1 claims
+  results: 2 compiled, 0 failed, 0 prose (of 2)
+  all: 2 compiled, 0 failed, 0 prose (of 2)

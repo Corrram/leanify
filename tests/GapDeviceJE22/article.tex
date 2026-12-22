@@ -1,0 +1,34 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): Homological algebra and simplicial sets (agent JE, checkpoint 2): augmented simplicial objects.
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Homological algebra, batch JE: augmented simplicial objects}
+
+\begin{lemma}\label{constaug}
+Let $C$ be a category. Let $A\in C$. Let $X$ be an augmented simplicial object in $C$. Let $Y$ be an augmented cosimplicial object in $C$. Let $n$ be a nonnegative integer. If $X$ is the constant augmented simplicial object at $A$, then the augmentation of $X$ in degree $n$ is an isomorphism. If $Y$ is the constant augmented cosimplicial object at $A$, then the augmentation of $Y$ in degree $n$ is an isomorphism.
+\end{lemma}
+
+\begin{lemma}\label{augterm}
+Let $C$ be a category with initial object with terminal object. Let $X$ be a simplicial object in $C$. Let $Y$ be a cosimplicial object in $C$. Then the augmentation object of the augmentation of $X$ over the terminal object is a terminal object. Then the augmentation object of the augmentation of $Y$ under the initial object is an initial object.
+\end{lemma}
+
+\begin{lemma}\label{augobj}
+Let $C$ be a category. Let $X$ be a simplicial object in $C$. Let $Y$ be an augmented simplicial object in $C$. Let $A,B\in C$. Let $f\colon A\to B$ be a morphism. Suppose that $f$ is an augmentation of $X$. If $Y$ is the augmented simplicial object of $X$ and $f$, then the augmentation object of $Y$ is equal to $B$. If $Y$ is the augmented simplicial object of $X$ and $f$, then the underlying simplicial object of $Y$ is equal to $X$. Then $X(0)=A$.
+\end{lemma}
+
+\begin{lemma}\label{coaugobj}
+Let $C$ be a category. Let $X$ be a cosimplicial object in $C$. Let $Y$ be an augmented cosimplicial object in $C$. Let $A,B\in C$. Let $f\colon A\to B$ be a morphism. Suppose that $f$ is a coaugmentation of $X$. If $Y$ is the augmented cosimplicial object of $X$ and $f$, then the augmentation object of $Y$ is equal to $A$. If $Y$ is the augmented cosimplicial object of $X$ and $f$, then the underlying cosimplicial object of $Y$ is equal to $X$.
+\end{lemma}
+
+\begin{lemma}\label{augimage}
+Let $C$ and $D$ be categories. Let $F\colon C\to D$ be a functor. Let $X$ be an augmented simplicial object in $C$. Let $Y$ be an augmented cosimplicial object in $C$. Let $A\in C$. If $A$ is the augmentation object of $X$, then the augmentation object of the image of $X$ under $F$ is equal to $F(A)$. If $A$ is the augmentation object of $Y$, then the augmentation object of the image of $Y$ under $F$ is equal to $F(A)$.
+\end{lemma}
+
+\end{document}

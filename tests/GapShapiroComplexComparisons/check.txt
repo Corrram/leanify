@@ -1,0 +1,5 @@
+tests/GapShapiroComplexComparisons/article.tex:8:52: info: claim 0: \forall x\in \operatorname{JBShapiroComplex0},\ \operatorname{JBShapiroComplex0Property}(x)
+tests/GapShapiroComplexComparisons/article.tex:12:55: info: claim 1: \forall x\in \operatorname{JBShapiroComplex1},\ \operatorname{JBShapiroComplex1Property}(x)
+tests/GapShapiroComplexComparisons/article.tex: 0 definitions, 2 claims
+  results: 4 compiled, 0 failed, 0 prose (of 4)
+  all: 4 compiled, 0 failed, 0 prose (of 4)

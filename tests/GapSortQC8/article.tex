@@ -1,0 +1,58 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): Rows of the ledger (stage curated of full Mathlib support, batch QC): the sets of a model of ZFC.
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Sets of ZFC, batch QC}
+
+\begin{lemma}\label{zord}
+Let $x$ be a ZFC ordinal. Then $x$ is transitive.
+\end{lemma}
+
+\begin{lemma}\label{zcardpow}
+Let $x$ and $y$ be ZFC sets and let $\kappa$ and $\lambda$ be cardinals. If $x$ is included in $y$, $\kappa$ equals the cardinal of $x$ and $\lambda$ equals the cardinal of $y$, then $\kappa\le\lambda$.
+\end{lemma}
+
+\begin{lemma}\label{zunion}
+Let $x$, $y$ and $z$ be ZFC sets. If $y$ is belonging to $x$ and $z$ equals the set-theoretic union of $x$, then $y$ is included in $z$.
+\end{lemma}
+
+\begin{lemma}\label{znonempty}
+Let $x$ and $y$ be ZFC sets. If $x$ is belonging to $y$, then $y$ is nonempty.
+\end{lemma}
+
+\begin{lemma}\label{zrange}
+Let $I$ be a set, let $x$ be a ZFC family on $I$, let $j\in I$ and let $y$ be a ZFC set. If $y$ equals the set-theoretic range of $x$, then $x_j$ is belonging to $y$.
+\end{lemma}
+
+\begin{lemma}\label{ziunion}
+Let $I$ be a set, let $x$ be a ZFC family on $I$, let $j\in I$ and let $y$ be a ZFC set. If $y$ equals the set-theoretic family union of $x$, then $x_j$ is included in $y$.
+\end{lemma}
+
+\begin{lemma}\label{zcup}
+Let $x$, $y$ and $z$ be ZFC sets. If $x$ is included in $z$ and $y$ is included in $z$, then the set-theoretic union of $x$ and $y$ is included in $z$.
+\end{lemma}
+
+\begin{lemma}\label{zcap}
+Let $x$ and $y$ be ZFC sets. Then the set-theoretic intersection of $x$ and $y$ is included in $x$.
+\end{lemma}
+
+We write $e$ for the empty ZFC set.
+
+We write $\mathfrak{n}$ for the ZFC set of the natural numbers.
+
+\begin{lemma}\label{zomega}
+The ZFC set $e$ is belonging to $\mathfrak{n}$.
+\end{lemma}
+
+\begin{lemma}\label{zfuns}
+Let $x$, $y$, $z$ and $w$ be ZFC sets. If $w$ equals the ZFC set of functions into $y$ on $x$ and $z$ is belonging to $w$, then $z$ is functional from $x$ to $y$.
+\end{lemma}
+
+\end{document}

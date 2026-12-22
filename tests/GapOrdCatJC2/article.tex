@@ -1,0 +1,38 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): Rows of the ledger (full Mathlib support, the tail, batch JC4): the object of a category that an ordered set gives, the morphism that a map of ordered sets induces.
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Ordered sets as objects of categories, batch JC4}
+
+\begin{lemma}\label{a4isoLat}
+Let $M$ and $N$ be lattices and let $f\colon M\to N$ be a map. Let $X$ and $Y$ be objects of the category of lattices and let $g\colon X\to Y$ be a morphism. If $g$ is induced by the lattice homomorphism $f$, then $g$ is an isomorphism if and only if $f$ is bijective.
+\end{lemma}
+
+\begin{lemma}\label{a4objLat}
+Let $M$ and $N$ be lattices and let $f\colon M\to N$ be a map. Let $X$ and $Y$ be objects of the category of lattices and let $g\colon X\to Y$ be a morphism. If $g$ is induced by the lattice homomorphism $f$, then $X$ equals the object of the category of lattices given by $M$.
+\end{lemma}
+
+\begin{lemma}\label{a4isoDistLat}
+Let $M$ and $N$ be distributive lattices and let $f\colon M\to N$ be a map. Let $X$ and $Y$ be objects of the category of distributive lattices and let $g\colon X\to Y$ be a morphism. If $g$ is induced by the lattice homomorphism $f$, then $g$ is an isomorphism if and only if $f$ is bijective.
+\end{lemma}
+
+\begin{lemma}\label{a4objDistLat}
+Let $M$ and $N$ be distributive lattices and let $f\colon M\to N$ be a map. Let $X$ and $Y$ be objects of the category of distributive lattices and let $g\colon X\to Y$ be a morphism. If $g$ is induced by the lattice homomorphism $f$, then $X$ equals the object of the category of distributive lattices given by $M$.
+\end{lemma}
+
+\begin{lemma}\label{a4isoBddOrd}
+Let $M$ and $N$ be bounded partially ordered sets and let $f\colon M\to N$ be a map. Let $X$ and $Y$ be objects of the category of bounded partially ordered sets and let $g\colon X\to Y$ be a morphism. If $g$ is induced by the bounded monotone map $f$ and $g$ is an isomorphism, then $f$ is bijective.
+\end{lemma}
+
+\begin{lemma}\label{a4objBddOrd}
+Let $M$ and $N$ be bounded partially ordered sets and let $f\colon M\to N$ be a map. Let $X$ and $Y$ be objects of the category of bounded partially ordered sets and let $g\colon X\to Y$ be a morphism. If $g$ is induced by the bounded monotone map $f$, then $X$ equals the object of the category of bounded partially ordered sets given by $M$.
+\end{lemma}
+
+\end{document}

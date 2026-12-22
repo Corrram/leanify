@@ -1,0 +1,22 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): the types of topology, geometry, analysis and measure theory that entries of the ledger need (checkpoint 612, batch JB612)
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Real coordinates of a quaternion}
+
+\begin{lemma}\label{length}
+Let $z$ be a quaternion coordinate sample. Then the Euclidean quaternion length of $z$ equals the given quaternion norm of $z$.
+\end{lemma}
+
+\begin{lemma}\label{real}
+Let $z$ be a quaternion coordinate sample. Then $z$ is compatible with the leading real coordinate.
+\end{lemma}
+
+\end{document}

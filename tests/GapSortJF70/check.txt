@@ -1,0 +1,5 @@
+tests/GapSortJF70/article.tex:15:206: info: claim 0: \forall X\in \mathrm{Type},\ \operatorname{CommRing}(X)\Rightarrow \forall Y\in \mathrm{Type},\ \operatorname{CommRing}(Y)\Rightarrow \forall z\in Y\to X\text{ with }\operatorname{RingHom}(z),\ \forall s\in \operatorname{UFunctorOf}(\operatorname{JFAlgCatOf}(X))(\operatorname{JFAlgCatOf}(Y))\text{ with }\operatorname{Bijective}(z)\land s=\operatorname{AlgRestrictFun}(z),\ \operatorname{IsEquivalence}(s)
+tests/GapSortJF70/article.tex:15:206: info: claim 0 is meaningful if: \forall X\in \mathrm{Type},\ \operatorname{CommRing}(X)\Rightarrow \forall Y\in \mathrm{Type},\ \operatorname{CommRing}(Y)\Rightarrow \forall z\in Y\to X\text{ with }\operatorname{RingHom}(z),\ \forall s\in \operatorname{UFunctorOf}(\operatorname{JFAlgCatOf}(X))(\operatorname{JFAlgCatOf}(Y)),\ \operatorname{Bijective}(z)\Rightarrow \operatorname{IsCommRingHom}(z)
+tests/GapSortJF70/article.tex: 0 definitions, 1 claims
+  results: 5 compiled, 0 failed, 0 prose (of 5)
+  all: 5 compiled, 0 failed, 0 prose (of 5)

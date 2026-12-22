@@ -1,0 +1,6 @@
+tests/GapMixedCoordinateMaps/article.tex:8:48: info: claim 0: \forall x\in \operatorname{JBMixedRealModel},\ \operatorname{JBMixedRealModelProperty}(x)
+tests/GapMixedCoordinateMaps/article.tex:12:42: info: claim 1: \forall x\in \operatorname{JBMixedEuclideanModel},\ \operatorname{JBMixedEuclideanModelProperty}(x)
+tests/GapMixedCoordinateMaps/article.tex:16:48: info: claim 2: \forall x\in \operatorname{JBMixedIndex},\ \operatorname{JBMixedIndexProperty}(x)
+tests/GapMixedCoordinateMaps/article.tex: 0 definitions, 3 claims
+  results: 6 compiled, 0 failed, 0 prose (of 6)
+  all: 6 compiled, 0 failed, 0 prose (of 6)

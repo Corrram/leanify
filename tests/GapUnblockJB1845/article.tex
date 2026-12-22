@@ -1,0 +1,26 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): the types of topology, geometry, analysis and measure theory that entries of the ledger need (checkpoint 833, batch JB833)
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Preserving the bounds}
+
+\begin{lemma}\label{bottom}
+Let $E$ be a complete lattice and let $z$ be a bounded lattice endomorphism presentation on $E$. Then $z$ is consistent on the bottom element.
+\end{lemma}
+
+\begin{lemma}\label{top}
+Let $E$ be a complete lattice and let $z$ be a bounded lattice endomorphism presentation on $E$. Then $z$ is consistent on the top element.
+\end{lemma}
+
+\begin{lemma}\label{both}
+Let $E$ be a complete lattice and let $z$ be a bounded lattice endomorphism presentation on $E$. Then $z$ is bound preserving after assembly.
+\end{lemma}
+
+\end{document}

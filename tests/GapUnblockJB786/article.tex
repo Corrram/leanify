@@ -1,0 +1,30 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): the types of topology, geometry, analysis and measure theory that entries of the ledger need (checkpoint 306, batch JB306)
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Constrained homotopies of self maps}
+
+\begin{lemma}\label{reverse}
+Let $X$ be a topological space and let $z$ be a constrained homotopy chain on $X$. Then $z$ is reversed by concatenating the reversed constrained homotopies in opposite order.
+\end{lemma}
+
+\begin{lemma}\label{cast}
+Let $X$ be a topological space and let $z$ be a constrained homotopy chain on $X$. Then the retargeted constrained homotopy value of $z$ equals the concatenated constrained homotopy value of $z$.
+\end{lemma}
+
+\begin{lemma}\label{refl}
+Let $X$ be a topological space and let $z$ be a constrained homotopy chain on $X$. Then $z$ is stationary under the constant constrained homotopy.
+\end{lemma}
+
+\begin{lemma}\label{family}
+Let $X$ be a topological space and let $z$ be an indexed homotopy sample on $X$. Then $z$ is assembled on the diagonal of the product.
+\end{lemma}
+
+\end{document}

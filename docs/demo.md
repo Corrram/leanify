@@ -1,46 +1,17 @@
-# Live demo
+# Try the reader
 
-These pages are the web reader of two articles, built from the reports their
-certificates wrote: the short note of the tutorial, as a draft with a false
-theorem and as the certified note, and a research article. Each renders from its
-LaTeX source with a marker at the start of every sentence. Select a marker to
-see what Lean checked for that sentence: its formal reading, its Lean
-statement, its definedness condition, the premises it rests on and the
-declaration that justifies it.
+A positive number plus its reciprocal is **at least** two. What happens
+if the paper accidentally says **greater than** two?
 
-<div class="grid cards pr-two" markdown>
+[Open the draft](demo/refuted/index.html){ .md-button .md-button--primary }
+[Compare the correction](demo/note/changes.html#review-6){ .md-button }
+[Read the verified note](demo/note/index.html){ .md-button }
 
--   :material-check-decagram:{ .lg .middle } **The note of the tutorial**
+1. In the draft, select **False as stated** to see why *x = 1* refutes the claim.
+2. In **Changes**, compare the two formulas. Five other edits shorten the introduction. Only edit 6 corrects the mathematics.
+3. In the verified note, select a sentence marker to see its reading, premises and proof. Open **Lean** for the complete formal text.
 
-    ---
-
-    *A number and its reciprocal*, the note of the [tutorial](getting-started.md),
-    at two moments. As a draft, its theorem says `f(x) > 2`: Lean refutes it at
-    `x = 1`, and the corollary that rests on it is not verified. In the certified
-    note every one of the 7 claims is derived in the text from what it cites, so
-    the printed proofs are the proofs that Lean checked.
-
-    [:octicons-arrow-right-24: The draft with a false theorem](demo/refuted/index.html)
-
-    [:octicons-arrow-right-24: The certified note](demo/note/index.html)
-
--   :material-school-outline:{ .lg .middle } **A research article**
-
-    ---
-
-    *Kendall and Spearman bounds for Chatterjee's rank correlation under positive
-    dependence*: a preprint with two main theorems, their sharpness and equality
-    cases, and five examples. All 13 results are verified, 43 claims in all, each
-    by a Lean proof of its own; the printed proofs are not derived sentence by
-    sentence.
-
-    [:octicons-arrow-right-24: Open the reader](https://corrram.github.io/lean-verifications/leanify/xi-tau-bounds/)
-
-    [:octicons-arrow-right-24: What changed from the preprint](case-study.md)
-
-</div>
-
-![The reader of the draft: Theorem 3.1 is selected, its reading is shown with the three premises it rests on and the refutation](images/demo-reader-refuted.png){ .pr-shot }
+[Work through the example](getting-started.md) · [Explore research articles](research.md)
 
 ## The markers
 
@@ -54,18 +25,8 @@ declaration that justifies it.
 | <span class="pr-dot failed"></span> | Not compiled: an undefined symbol or a construction the grammar does not read |
 | <span class="pr-dot prose"></span> | Prose: it asserts nothing checked |
 
-The article fills the reading column from its first line. Beside it an
-overview says how many claims are proved and lists the kinds of markers, each
-with its number, arrows to its sentences and a box that hides its markers. What
-is still open is at hand everywhere: the bar says how many results are verified,
-and has a button for the sentences that are false as stated, not verified or not
-read, which goes to the next one. A sentence that is not read in a proof, an
-example or the running text leaves the results as they are, so its button is a
-note; inside a statement or a definition it is an alert.
-A selected sentence or result takes the place of the overview, with its reading,
-its Lean statement and its Lean proof one under the other; the button at its
-head fills the page with it. The bar has one link, to the page with the files
-of the article and the guide to checking the certificate oneself.
+On a phone, expand **Verification** for the filters and proof counts.
+Use the arrows beside a status to step through matching sentences.
 
 ## The files behind the pages
 
@@ -75,9 +36,4 @@ of the article and the guide to checking the certificate oneself.
 | The draft with a false theorem | [`tests/Refuted`](../tests/Refuted) | [article](../tests/Refuted/article.tex) · [proofs](../tests/Refuted/Proofs.lean) · [report](../tests/Refuted/article.leanify.json) |
 | A research article | [`Papers/Rockel2026XiTau/Source`](https://github.com/Corrram/lean-verifications/tree/main/Papers/Rockel2026XiTau/Source) of `lean-verifications` | [article](https://github.com/Corrram/lean-verifications/blob/main/Papers/Rockel2026XiTau/Source/article.tex) · [proofs](https://github.com/Corrram/lean-verifications/blob/main/Papers/Rockel2026XiTau/Source/Proofs.lean) · [report](https://github.com/Corrram/lean-verifications/blob/main/Papers/Rockel2026XiTau/Source/article.leanify.md) · [diff to the preprint](https://github.com/Corrram/lean-verifications/blob/main/Papers/Rockel2026XiTau/Source/article-edits.diff) |
 
-CI certifies the note on every push of this repository, and the research article
-on every push of its own, so the reports cannot go stale. A third example,
-[`examples/Means`](../examples/Means) (symbols defined inside a theorem, in a
-`where`-clause and in apposition), is certified with them and has no page here. To build
-the reader of your own article, see
-[step 8 of the tutorial](getting-started.md#8-read-and-share-the-result).
+[Build a reader for your own paper](web-reader.md).

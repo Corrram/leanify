@@ -1,0 +1,20 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+\section{Formal coproducts}
+
+\begin{lemma}\label{single}
+Let $C$ be a category and let $X,Y\in C$. Let $U$ and $V$ be formal coproducts in $C$.
+Suppose that $U$ is the formal coproduct with the single summand $X$ and $V$ is the formal coproduct with the single summand $Y$.
+If $X$ is isomorphic as an object to $Y$, then $U$ is isomorphic to $V$.
+\end{lemma}
+
+\begin{lemma}\label{inclusion}
+Let $C$ be a category and let $X\in C$. Let $U$ and $V$ be formal coproducts in $C$.
+If $X$ is a summand of $U$ and $V$ is the formal coproduct with the single summand $X$, then $V$ admits a morphism to $U$.
+\end{lemma}
+
+\end{document}

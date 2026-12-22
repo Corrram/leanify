@@ -1,0 +1,40 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): The types that blocked rows of the ledger, team A (batch JA, checkpoint 3): Classes of ring homomorphisms.
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Classes of ring homomorphisms}
+
+Throughout, let $R$, $S$ and $T$ be commutative rings.
+
+\begin{lemma}\label{rhcomp}
+Let $P$ be a class of ring homomorphisms. Let $f\colon R\to S$ and $g\colon S\to T$ be maps. If $P$ is stable under composition, $f$ belongs to the class $P$ and $g$ belongs to the class $P$, then $g\circ f$ belongs to the class $P$.
+\end{lemma}
+
+\begin{lemma}\label{rhiso}
+Let $P$ be a class of ring homomorphisms. Let $f\colon R\to S$ be a map and let $e\colon S\to T$ be a bijective ring homomorphism. If $P$ respects isomorphisms and $f$ belongs to the class $P$, then $e\circ f$ belongs to the class $P$.
+\end{lemma}
+
+\begin{lemma}\label{rhident}
+Let $P$ be a class of ring homomorphisms. Let $e\colon R\to S$ be a bijective ring homomorphism. If $P$ respects isomorphisms and $P$ contains the identities, then $e$ belongs to the class $P$.
+\end{lemma}
+
+\begin{lemma}\label{rhlocally}
+Let $P$ be a class of ring homomorphisms. Let $Q$ be a class of ring homomorphisms. Let $f\colon R\to S$ be a map. Suppose that $Q$ is the class of ring homomorphisms locally in $P$. If $P$ respects isomorphisms and $f$ belongs to the class $P$, then $f$ belongs to the class $Q$.
+\end{lemma}
+
+\begin{lemma}\label{rhtarget}
+Let $P$ be a class of ring homomorphisms. Let $Q$ be a class of ring homomorphisms. Let $f\colon R\to S$ be a map. Suppose that $Q$ is the class of ring homomorphisms locally in $P$. Suppose that $P$ is local for standard coverings of the target. If $f$ belongs to the class $Q$, then $f$ belongs to the class $P$.
+\end{lemma}
+
+\begin{lemma}\label{rhflatmem}
+Let $P$ be a class of ring homomorphisms. Suppose that $P$ consists of the finite ring homomorphisms. Let $f\colon R\to S$ be a ring homomorphism. If $f$ is surjective, then $f$ belongs to the class $P$.
+\end{lemma}
+
+\end{document}

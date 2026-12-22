@@ -1,0 +1,39 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+\section{Acting on morphisms}
+
+\begin{lemma}\label{leftobject}
+Let $V$ be a monoidal category and let $D$ be a left-acted category over $V$. Let $X\in V$ and let $A,B\in D$. Let $g\colon A\to B$ be a morphism.
+Then the left action map of $X$ on $g$ equals the left translation of $g$ by $X$.
+\end{lemma}
+
+\begin{lemma}\label{leftcomponent}
+Let $V$ be a monoidal category and let $D$ be a left-acted category over $V$. Let $X,Y\in V$ and let $A\in D$. Let $f\colon X\to Y$ be a morphism.
+Then the left action component of $f$ at $A$ equals the left orbit map of $f$ at $A$.
+\end{lemma}
+
+\begin{lemma}\label{leftjoint}
+Let $V$ be a monoidal category and let $D$ be a left-acted category over $V$. Let $X,Y\in V$ and let $A,B\in D$. Let $f\colon X\to Y$ and $g\colon A\to B$ be morphisms.
+Then the joint left action of $f$ on $g$ equals the curried left action of $f$ on $g$.
+\end{lemma}
+
+\begin{lemma}\label{rightobject}
+Let $V$ be a monoidal category and let $D$ be a right-acted category over $V$. Let $X\in V$ and let $A,B\in D$. Let $g\colon A\to B$ be a morphism.
+Then the right action map of $X$ on $g$ equals the right translation of $g$ by $X$.
+\end{lemma}
+
+\begin{lemma}\label{rightcomponent}
+Let $V$ be a monoidal category and let $D$ be a right-acted category over $V$. Let $X,Y\in V$ and let $A\in D$. Let $f\colon X\to Y$ be a morphism.
+Then the right action component of $f$ at $A$ equals the right orbit map of $f$ at $A$.
+\end{lemma}
+
+\begin{lemma}\label{rightjoint}
+Let $V$ be a monoidal category and let $D$ be a right-acted category over $V$. Let $X,Y\in V$ and let $A,B\in D$. Let $f\colon X\to Y$ and $g\colon A\to B$ be morphisms.
+Then the joint right action of $f$ on $g$ equals the curried right action of $f$ on $g$.
+\end{lemma}
+
+\end{document}

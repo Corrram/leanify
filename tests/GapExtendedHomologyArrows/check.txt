@@ -1,0 +1,5 @@
+tests/GapExtendedHomologyArrows/article.tex:8:81: info: claim 0: \forall X\in \mathrm{Type},\ \operatorname{SmallCategory}(X)\land \operatorname{CategoryTheory.Abelian}(X)\Rightarrow \operatorname{WindowExtendedCycles}=\operatorname{WindowExtendedForkCycles}
+tests/GapExtendedHomologyArrows/article.tex:12:81: info: claim 1: \forall X\in \mathrm{Type},\ \operatorname{SmallCategory}(X)\land \operatorname{CategoryTheory.Abelian}(X)\Rightarrow \operatorname{WindowExtendedOpcycles}=\operatorname{WindowExtendedForkOpcycles}
+tests/GapExtendedHomologyArrows/article.tex: 0 definitions, 2 claims
+  results: 6 compiled, 0 failed, 0 prose (of 6)
+  all: 6 compiled, 0 failed, 0 prose (of 6)

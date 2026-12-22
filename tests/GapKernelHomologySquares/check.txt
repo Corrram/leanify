@@ -1,0 +1,5 @@
+tests/GapKernelHomologySquares/article.tex:8:47: info: claim 0: \forall x\in \operatorname{JBLimitKernelForkHomologyMap0},\ \operatorname{JBLimitKernelForkHomologyMap0Property}(x)
+tests/GapKernelHomologySquares/article.tex:12:47: info: claim 1: \forall x\in \operatorname{JBLimitKernelForkHomologyMap1},\ \operatorname{JBLimitKernelForkHomologyMap1Property}(x)
+tests/GapKernelHomologySquares/article.tex: 0 definitions, 2 claims
+  results: 4 compiled, 0 failed, 0 prose (of 4)
+  all: 4 compiled, 0 failed, 0 prose (of 4)

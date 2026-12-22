@@ -46,7 +46,7 @@ The prose sentences fall into three groups:
 3. **Text that is not a sentence**: an `\iffalse … \fi` block, tikz and diagram code inside
    a display, and item headings (`\label{…}\emph{Title.`). These are counted as prose.
 
-Short sentences of ordinary analysis read well. Of the 62 probe theorems in
+Short sentences of ordinary analysis read well. Of the probe theorems in
 `scripts/prose_cases.txt`, 43 are read. Among those read are quantifiers, `if and only if`,
 `that is`, `:=`, `Moreover`, displays, `\(…\)`, the article's own `\newcommand`s, limits and
 sums.
@@ -318,13 +318,65 @@ wrong certificate waiting to happen), then the non-claims recognized as such, th
 fields of calculus on `ℝⁿ` and of measures. The rewritten articles and one
 `<id>.residual.json` per article lie with the downloaded articles, outside the repository.
 
-### Wave 5: citations inside statements (decide first)
+### Regression checks in 0.15.1
 
-A citation in a statement can mean two things, and the maintainer decides which:
+The probe reads 100 of the 102 cases in `scripts/prose_cases.txt` (97 in 0.15.0).
+It checks the outcome of every sentence and requires a claim with no unread
+predecessor. That measures reading only. A proof is a separate check.
 
-* `\cite` in a result: the result is quoted, an axiom that the certificate prints (rule 15);
-  or the `\cite` is attribution only, with no meaning.
-* `by Lemma~\ref{…}` inside a statement: the citation of its proof, as in a step.
+The three new readings cover real zeros of polynomials, including a bound
+on their number, and the geometric sequence written as a parenthesized
+power with an index range. The remaining probes at that point were a bibliography
+citation and a theorem reference with no matching label.
+
+`tests/ProseForms` also checks a local definition in a conditional,
+consecutive labels, and contrast words at the start of a sentence.
+Repeated conventions with the same pattern and replacement agree up to
+renaming the arguments. Conflicting replacements block uses in either order.
+The negative examples reject a mismatched index and a finite range
+on an infinite sequence. Questions and instructions of the form
+“Determine whether …” get their own warnings and stay unchecked.
+
+### Wave 5: citations inside statements (0.15.3)
+
+A final `\cite{Smith}` credits Smith. Leanify shows the key and still
+asks for a proof. A local `by Lemma~\ref{positive}` must resolve to a
+label. The [writing guide](writing.md) gives examples of both forms.
+
+The original probes went from 100 to 101 of 102 read. With two more
+citation forms, 103 of 104 read. The remaining probe has a missing label.
+The six unchanged papers stayed at 3 of 459 result sentences read and the
+six holdouts at 5 of 258. Adding the package alone gave 3 of 459 and the
+earlier edits gave 5 of 462. None yielded a theorem claim. In this sample
+other parts of the statements still prevent a complete reading.
+
+### Wave 6: other wordings of definitions and statements (0.15.4)
+
+`Leanify/Wording.lean` turns a sentence that has no reading into sentences that have one. It
+matches the whole sentence, so nothing in it is lost. It reads definitions of functions,
+families, sequences and sets in words, solutions of equations, cases, conditions, strict
+inequalities, and assumptions by name. The grammar itself now reads `A if and only if there
+is …`, `A if and only if every …`, and lists of equivalent statements with a period, a number
+(`three conditions`) or a range. `tests/Rephrased` has the examples, with proofs, and
+`tests/Ambiguous` the negative ones.
+
+One reading was wrong and is corrected. `There is a real number $x$ such that $x^2=a$ if and
+only if $a\ge0$` was read as $\exists x\,(x^2=a\Leftrightarrow a\ge0)$, which says less than
+the sentence. The existence is now one side of the equivalence.
+
+| Measured on | Before | After |
+| --- | ---: | ---: |
+| 104 new probe theorems, in the words of textbooks | 72 | 90 |
+| `scripts/prose_cases.txt` (89 cases added) | 103 of 193 | 192 of 193 |
+| results of five real articles as written (592 sentences) | 11 | 13 |
+| results of the held-out articles (110 sentences) | 0 | 0 |
+
+So these forms help an author who writes or edits a statement in ordinary words. They hardly
+change what is read of a research article as it stands. There, the sentences that are not read
+name objects or notations that neither the article's definitions nor the vocabulary give
+(`modular tensor category`, `$\partial G$`, `$\operatorname{Irr}(\mathcal{C})$`, the zeros of a
+polynomial with multiplicity). The next gain is there: the definitions of an article read in
+full, and a field for polynomials and their roots.
 
 ## Related work
 
@@ -349,7 +401,7 @@ python scripts/prose_gaps.py collect DIR                 # one JSON of sentences
 python scripts/prose_gaps.py stats DIR                   # outcomes and the table above
 python scripts/prose_gaps.py collect DIR2                # a copy of DIR, after a change of the checker
 python scripts/prose_gaps.py diff DIR DIR2 --show        # what moved: prose -> failed -> compiled
-python scripts/prose_gaps.py probe scripts/prose_cases.txt   # the 62 probe theorems
+python scripts/prose_gaps.py probe scripts/prose_cases.txt   # the probe theorems
 ```
 
 After a wave, add the probe sentences that it reads to `scripts/prose_cases.txt`, and record

@@ -1,0 +1,5 @@
+tests/GapCondensedValues/article.tex:13:1: info: claim 0: \forall X\in \mathrm{Type},\ \operatorname{SmallCategory}(X)\Rightarrow \forall y\in \operatorname{JFCondensedObjOf}(X),\ \forall z\in \operatorname{JFCondensedObjOf}(X),\ \forall s\in \operatorname{JBCompHausOf},\ \forall t\in X,\ \forall a\in X,\ t=\operatorname{CondensedValue}(y)(s)\Rightarrow a=\operatorname{CondensedValue}(z)(s)\Rightarrow \operatorname{CondensedObjectIso}(z)(y)\Rightarrow \operatorname{IsIsomorphic}(t)(a)
+tests/GapCondensedValues/article.tex:20:1: info: claim 1: \forall X\in \mathrm{Type},\ \operatorname{SmallCategory}(X)\Rightarrow \forall y\in \operatorname{JFLightCondensedObjOf}(X),\ \forall z\in \operatorname{JFLightCondensedObjOf}(X),\ \forall s\in \operatorname{JBLightProfiniteOf},\ \forall t\in X,\ \forall a\in X,\ t=\operatorname{LightCondensedValue}(y)(s)\Rightarrow a=\operatorname{LightCondensedValue}(z)(s)\Rightarrow \operatorname{LightCondensedObjectIso}(z)(y)\Rightarrow \operatorname{IsIsomorphic}(t)(a)
+tests/GapCondensedValues/article.tex: 0 definitions, 2 claims
+  results: 10 compiled, 0 failed, 0 prose (of 10)
+  all: 10 compiled, 0 failed, 0 prose (of 10)

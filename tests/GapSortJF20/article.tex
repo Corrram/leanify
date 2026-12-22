@@ -1,0 +1,22 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): Rows with fewer uses about sites, sheaves, schemes and elliptic curves (agent JF, checkpoint 2): The topologies on the category of schemes.
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Further rows of sites, sheaves and curves, batch JF: The topologies on the category of schemes}
+
+\begin{lemma}\label{zariskietale}
+Let $J$ and $K$ be Grothendieck topologies on the category of schemes. If $J$ is the Zariski topology on the category of schemes and $K$ is the étale topology on the category of schemes, then $K$ is finer than $J$. If $J$ is the étale topology on the category of schemes and $K$ is the fppf topology on the category of schemes, then $K$ is finer than $J$. If $J$ is the étale topology on the category of schemes and $K$ is the pro-étale topology on the category of schemes, then $K$ is finer than $J$. If $J$ is the pro-étale topology on the category of schemes and $K$ is the fpqc topology on the category of schemes, then $K$ is finer than $J$. If $J$ is the fppf topology on the category of schemes and $K$ is the fpqc topology on the category of schemes, then $K$ is finer than $J$. If $J$ is the étale topology on the category of schemes and $K$ is the jointly surjective topology on the category of schemes, then $K$ is finer than $J$.
+\end{lemma}
+
+\begin{lemma}\label{etalesub}
+Let $J$ be a Grothendieck topology on the category of schemes. If $J$ is the étale topology on the category of schemes, then $J$ is subcanonical. If $J$ is the fppf topology on the category of schemes, then $J$ is subcanonical. If $J$ is the pro-étale topology on the category of schemes, then $J$ is subcanonical. If $J$ is the fpqc topology on the category of schemes, then $J$ is subcanonical.
+\end{lemma}
+
+\end{document}

@@ -1,0 +1,5 @@
+tests/GapInternalGroupEquivalences/article.tex:8:47: info: claim 0: \forall x\in \operatorname{JBInternalTypeGroupComparison0},\ \operatorname{JBInternalTypeGroupComparison0Property}(x)
+tests/GapInternalGroupEquivalences/article.tex:12:59: info: claim 1: \forall x\in \operatorname{JBInternalTypeGroupComparison1},\ \operatorname{JBInternalTypeGroupComparison1Property}(x)
+tests/GapInternalGroupEquivalences/article.tex: 0 definitions, 2 claims
+  results: 4 compiled, 0 failed, 0 prose (of 4)
+  all: 4 compiled, 0 failed, 0 prose (of 4)

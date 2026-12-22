@@ -1,0 +1,5 @@
+tests/GapUnblockJB1491/article.tex:15:76: info: claim 0: \forall X\in \mathrm{Type},\ \operatorname{MetricSpace}(X)\Rightarrow \forall y\in \operatorname{JBUniformBasisSampleOf}(X),\ \operatorname{uniformBasisSampleTwo}(y)
+tests/GapUnblockJB1491/article.tex:19:76: info: claim 1: \forall X\in \mathrm{Type},\ \operatorname{MetricSpace}(X)\Rightarrow \forall y\in \operatorname{JBUniformBasisSampleOf}(X),\ \operatorname{uniformBasisSampleBasis}(y)
+tests/GapUnblockJB1491/article.tex: 0 definitions, 2 claims
+  results: 4 compiled, 0 failed, 0 prose (of 4)
+  all: 4 compiled, 0 failed, 0 prose (of 4)

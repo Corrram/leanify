@@ -1,0 +1,26 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): Rows of the ledger (full Mathlib support, round 1, batch JC1): monomial orders, closure operators, upper and lower sets, order ideals, increasing sequences.
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Monomial orders and closures in ordered sets, batch JC1}
+
+\begin{lemma}\label{molead}
+Let $X$ be a set, let $m$ be a monomial order on $X$ and let $R$ be a commutative ring. Let $p$ be a multivariate polynomial over $R$ with variables in $X$. If $p$ is monic for $m$, then the leading coefficient of $p$ for $m$ equals $1$.
+\end{lemma}
+
+\begin{lemma}\label{moterm}
+Let $X$ be a set, let $m$ be a monomial order on $X$ and let $R$ be a commutative ring. Let $p$ be a multivariate polynomial over $R$ with variables in $X$. Let $q$ be a multivariate polynomial over $R$ with variables in $X$. If $q$ equals the leading term of $p$ for $m$, then the leading coefficient of $q$ for $m$ equals the leading coefficient of $p$ for $m$.
+\end{lemma}
+
+\begin{lemma}\label{modeg}
+Let $X$ be a set, let $m$ be a monomial order on $X$, let $R$ be a nontrivial commutative ring and let $p$ be a multivariate polynomial over $R$ with variables in $X$. Suppose that $p$ is monic for $m$. Then the coefficient of $p$ at the multidegree of $p$ for $m$ equals $1$.
+\end{lemma}
+
+\end{document}

@@ -1,0 +1,30 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): Rows about open covers, rational maps, Weierstrass curves, sieves and sheaves (agent JF, checkpoint 5): The group of rational points.
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Covers, curves and sheaves, batch JF: The group of rational points}
+
+\begin{lemma}\label{pointplusinfinity}
+Let $K$ be a field. Let $W$ be a Weierstrass curve over $K$. Let $P$ and $Q$ be rational points on $W$. If $Q$ is the point at infinity of $W$, then the sum of $P$ and $Q$ in the group law is $P$. If $Q$ is the inverse of $P$ in the group law, then the sum of $P$ and $Q$ in the group law is the point at infinity of $W$. If $Q$ is the inverse of $P$ in the group law, then $P$ is the inverse of $Q$ in the group law. The sum of $P$ and $Q$ in the group law equals the sum of $Q$ and $P$ in the group law. If the ideal class of the rational point $P$ equals the ideal class of the rational point $Q$, then $P=Q$. If $Q$ is the point at infinity of $W$, then the ideal class of the rational point $Q$ is the trivial ideal class of the coordinate ring of $W$.
+\end{lemma}
+
+\begin{lemma}\label{pointcases}
+Let $K$ be a field. Let $W$ be a Weierstrass curve over $K$. Let $P$ be a rational point on $W$. If $P$ is not the point at infinity of $W$, then there is an affine point $p$ over $K$ such that $p$ is nonsingular on $W$ and $P$ is the rational point on $W$ given by $p$.
+\end{lemma}
+
+\begin{lemma}\label{cancel}
+Let $K$ be a field. Let $W$ be a Weierstrass curve over $K$. Let $P$, $Q$ and $S$ be rational points on $W$. If the sum of $P$ and $Q$ in the group law equals the sum of $P$ and $S$ in the group law, then $Q=S$.
+\end{lemma}
+
+\begin{lemma}\label{basechangeinjective}
+Let $K$ be a field. Let $L$ be a field. Let $f\colon K\to L$ be a ring homomorphism. Let $W$ be a Weierstrass curve over $K$. Let $P$ and $Q$ be rational points on $W$. If the base change of $P$ along $f$ equals the base change of $Q$ along $f$, then $P=Q$.
+\end{lemma}
+
+\end{document}

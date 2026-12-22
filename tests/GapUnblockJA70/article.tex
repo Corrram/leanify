@@ -1,0 +1,32 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): The types that blocked rows of the ledger, team A (batch JA, checkpoint 5): Equilateral, scalene and acute-angled simplices.
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Equilateral, scalene and acute-angled simplices}
+
+Throughout, let $V$ be a real inner product space. Let $S$ be a finite nonempty affinely independent subset of $V$.
+
+\begin{lemma}\label{eqacute}
+If the simplex with vertex set $S$ is equilateral, then the simplex with vertex set $S$ is acute-angled.
+\end{lemma}
+
+\begin{lemma}\label{eqsides}
+Let $p,q,r\in S$ with $p\ne q$ and $q\ne r$. If the simplex with vertex set $S$ is equilateral, then $\|p-q\|=\|q-r\|$.
+\end{lemma}
+
+\begin{lemma}\label{scsides}
+Let $p,q,r\in S$ with $p\ne q$, $q\ne r$ and $p\ne r$. If the simplex with vertex set $S$ is scalene, then $\|p-q\|\ne\|q-r\|$.
+\end{lemma}
+
+\begin{lemma}\label{acsides}
+Let $p,q,r\in S$ with $p\ne q$, $q\ne r$ and $p\ne r$. If the simplex with vertex set $S$ is acute-angled, then $\langle p-q,r-q\rangle>0$.
+\end{lemma}
+
+\end{document}

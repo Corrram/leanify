@@ -1,0 +1,22 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): Rows about categories, homological algebra and schemes that are said through a device (agent VD): sections of a presheaf and embeddings of complex shapes.
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Rows said through a device, batch VD: sections of a presheaf and embeddings of complex shapes}
+
+\begin{lemma}\label{presheaf}
+Let $C$ be a category and let $F$ be a presheaf of sets over $C$. Let $X,Y\in C$ and let $x,y\in F$. If the fibre index of $x$ is $X$, then the presheaf restriction of $x$ along $\operatorname{id}_X$ is $x$.
+\end{lemma}
+
+\begin{lemma}\label{shapes}
+Let $I$ and $J$ be sets, let $R$ be a relation on $I$, let $S$ be a relation on $J$, let $f\colon I\to J$ be a map and let $i,j\in I$. If $f$ is upward-truncating shape-embedding for $R$ and $S$, then $f$ is relation-faithful shape-embedding for $R$ and $S$. If $f$ is downward-truncating shape-embedding for $R$ and $S$, then $f$ is relation-faithful shape-embedding for $R$ and $S$. If $f$ is shape-embedding for $R$ and $S$, then $f$ is injective. If $S(f(j),f(i))$, then $i$ is not lower-boundary under $f$ for $R$ and $S$. If $S(f(i),f(j))$, then $i$ is not upper-boundary under $f$ for $R$ and $S$.
+\end{lemma}
+
+\end{document}

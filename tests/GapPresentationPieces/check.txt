@@ -1,0 +1,5 @@
+tests/GapPresentationPieces/article.tex:12:1: info: claim 0: \forall X\in \mathrm{Type},\ \operatorname{SmallCategory}(X)\Rightarrow \forall y\in \operatorname{JFCRnTotalOf}(X),\ \forall z\in \operatorname{JFCRnTotalHomOf}(X)\text{ with }y=\operatorname{CRnSource}(z),\ \operatorname{CRnTotalComm}(z)
+tests/GapPresentationPieces/article.tex:17:1: info: claim 1: \forall X\in \mathrm{Type},\ \operatorname{SmallCategory}(X)\Rightarrow \forall y\in \operatorname{JFCRnReflectionOf}(X),\ \operatorname{CRnReflectionMap}(y)
+tests/GapPresentationPieces/article.tex: 0 definitions, 2 claims
+  results: 5 compiled, 0 failed, 0 prose (of 5)
+  all: 5 compiled, 0 failed, 0 prose (of 5)

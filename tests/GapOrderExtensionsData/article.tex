@@ -1,0 +1,23 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+\begin{lemma}\label{literal}
+Let $X$ be a set and let $a$ and $b$ be formal Boolean literals over $X$. If $b$ is the formal complement of $a$, then the formal complement of $b$ equals $a$.
+\end{lemma}
+
+\begin{lemma}\label{inclusion}
+Let $X$ be a set, let $x,y\in X$ and let $a$ be a two-sided extension point over $X$. Suppose that $a$ is the two-sided extension image of $x$. If $a$ is the two-sided extension image of $y$, then $x=y$.
+\end{lemma}
+
+\begin{lemma}\label{regular}
+Let $X$ be a Heyting algebra and let $a$ be a regular Heyting element of $X$. Let $x$ be the underlying element of $a$. Then the regularization of $x$ equals $a$.
+\end{lemma}
+
+\begin{lemma}\label{linear}
+Let $X$ be a partially ordered set, let $x,y\in X$ and let $a$ and $b$ be linear extension points of $X$. Suppose that $a$ is the linear extension image of $x$ and $b$ is the linear extension image of $y$. If $x\le y$, then $a$ is below or equal to $b$.
+\end{lemma}
+
+\end{document}

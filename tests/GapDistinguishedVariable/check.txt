@@ -1,0 +1,7 @@
+tests/GapDistinguishedVariable/article.tex:8:130: info: claim 0: \forall X\in \mathrm{Type},\ \operatorname{CommRing}(X)\Rightarrow \forall Y\in \mathrm{Type},\ \forall z\in \operatorname{ExtraVariablePolynomial}(Y)(X),\ \operatorname{RecombineExtraVariable}(\operatorname{ExpandExtraVariable}(z))=z
+tests/GapDistinguishedVariable/article.tex:12:130: info: claim 1: \forall X\in \mathrm{Type},\ \operatorname{CommRing}(X)\Rightarrow \forall Y\in \mathrm{Type},\ \forall z\in \operatorname{ExtraVariablePolynomial}(Y)(X)\text{ with }\operatorname{ExtraVariableIsX}(z),\ \operatorname{IsExtraVariableItself}(\operatorname{ExpandExtraVariable}(z))
+tests/GapDistinguishedVariable/article.tex:16:130: info: claim 2: \forall X\in \mathrm{Type},\ \operatorname{CommRing}(X)\Rightarrow \forall Y\in \mathrm{Type},\ \forall z\in \operatorname{ExtraVariablePolynomial}(Y)(X),\ \operatorname{RecombineParameter}(\operatorname{ExpandParameter}(z))=z
+tests/GapDistinguishedVariable/article.tex:20:130: info: claim 3: \forall X\in \mathrm{Type},\ \operatorname{CommRing}(X)\Rightarrow \forall Y\in \mathrm{Type},\ \forall z\in \operatorname{ExtraVariablePolynomial}(Y)(X)\text{ with }\operatorname{ExtraVariableIsX}(z),\ \operatorname{IsParameterItself}(\operatorname{ExpandParameter}(z))
+tests/GapDistinguishedVariable/article.tex: 0 definitions, 4 claims
+  results: 8 compiled, 0 failed, 0 prose (of 8)
+  all: 8 compiled, 0 failed, 0 prose (of 8)

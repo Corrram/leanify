@@ -1,0 +1,30 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): the types of topology, geometry, analysis and measure theory that entries of the ledger need (checkpoint 112, batch JB112)
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Tensor products with finite products}
+
+\begin{lemma}\label{left}
+Let $R$ be a commutative ring and let $p$ be a module product datum over $R$. Then the forward module map of the left finite product isomorphism of $p$ is bijective on the underlying modules.
+\end{lemma}
+
+\begin{lemma}\label{right}
+Let $R$ be a commutative ring and let $p$ be a module product datum over $R$. Then the forward module map of the right finite product isomorphism of $p$ equals the product comparison map of $p$.
+\end{lemma}
+
+\begin{lemma}\label{bijective}
+Let $R$ be a commutative ring and let $p$ be a module product datum over $R$. Then $p$ is bijective under product comparison.
+\end{lemma}
+
+\begin{lemma}\label{scalar}
+Let $R$ be a commutative ring and let $p$ be a module power datum over $R$. Then the forward module map of the scalar power tensor isomorphism of $p$ equals the scalar power comparison map of $p$.
+\end{lemma}
+
+\end{document}

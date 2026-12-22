@@ -1,0 +1,7 @@
+tests/GapIndexData/article.tex:8:89: info: claim 0: \forall x\in \operatorname{QCOrdinalOf}(\mathbb{R}),\ \forall y\in \operatorname{QCOrdinalOf}(\mathbb{R}),\ \forall z\in \operatorname{OrdinalPlace}\text{ with }\operatorname{OrdinalPlaceOver}(y)(z),\ x=\operatorname{PlaceRank}(z)\Rightarrow \operatorname{OrdLt}(x)(y)
+tests/GapIndexData/article.tex:12:73: info: claim 1: \forall x\in \operatorname{QCTheoryOf},\ \forall y\in \operatorname{BundledModel}\text{ with }\operatorname{BundledModelOver}(x)(y),\ \operatorname{TheorySatisfiable}(x)
+tests/GapIndexData/article.tex:16:57: info: claim 2: \forall X\in \mathrm{Type},\ \forall y\in \operatorname{EmptyFamilyOf}(X),\ \operatorname{EmptyFamilyRange}(y)=(z\mapsto \bot)
+tests/GapIndexData/article.tex:16:57: info: claim 3: \forall X\in \mathrm{Type},\ \forall y\in \operatorname{EmptyFamilyOf}(X),\ \operatorname{EmptyFamilyDomain}(y)=(z\mapsto \bot)
+tests/GapIndexData/article.tex: 0 definitions, 4 claims
+  results: 7 compiled, 0 failed, 0 prose (of 7)
+  all: 7 compiled, 0 failed, 0 prose (of 7)

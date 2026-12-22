@@ -1,0 +1,9 @@
+import GapHomOverSheafComponents.Proofs
+import Leanify.Certify
+
+/-! # The certified article
+
+The kernel checks `GapHomOverSheafComponents.certificate`: every verified claim of `article.tex` holds. The
+command also writes `article.leanify.json`, `article.leanify.tex` and `article.leanify.md`. -/
+
+#leanify_certify GapHomOverSheafComponents "article.tex" using GapHomOverSheafComponents.Proofs

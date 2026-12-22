@@ -1,0 +1,9 @@
+tests/GapUnblockJB827/article.tex:15:77: info: claim 0: \forall X\in \mathrm{Type},\ \operatorname{NormedAddCommGroup}(X)\land \operatorname{NormedSpace}(\mathbb{R})(X)\Rightarrow \forall y\in \operatorname{JBNormedPowerLpOf}(X),\ \operatorname{normedPowerLpUnique}(y)
+tests/GapUnblockJB827/article.tex:19:77: info: claim 1: \forall X\in \mathrm{Type},\ \operatorname{NormedAddCommGroup}(X)\land \operatorname{NormedSpace}(\mathbb{R})(X)\Rightarrow \forall y\in \operatorname{JBNormedPowerLpOf}(X),\ \operatorname{normedPowerLpPermute}(y)
+tests/GapUnblockJB827/article.tex:23:77: info: claim 2: \forall X\in \mathrm{Type},\ \operatorname{NormedAddCommGroup}(X)\land \operatorname{NormedSpace}(\mathbb{R})(X)\Rightarrow \forall y\in \operatorname{JBNormedPowerLpOf}(X),\ \operatorname{normedPowerLpFamily}(y)
+tests/GapUnblockJB827/article.tex:27:77: info: claim 3: \forall X\in \mathrm{Type},\ \operatorname{NormedAddCommGroup}(X)\land \operatorname{NormedSpace}(\mathbb{R})(X)\Rightarrow \forall y\in \operatorname{JBNormedPowerLpOf}(X),\ \operatorname{normedPowerLpCurry}(y)
+tests/GapUnblockJB827/article.tex:31:77: info: claim 4: \forall X\in \mathrm{Type},\ \operatorname{NormedAddCommGroup}(X)\land \operatorname{NormedSpace}(\mathbb{R})(X)\Rightarrow \forall y\in \operatorname{JBNormedPowerLpOf}(X),\ \operatorname{normedPowerLpLeft}(y)
+tests/GapUnblockJB827/article.tex:35:77: info: claim 5: \forall X\in \mathrm{Type},\ \operatorname{NormedAddCommGroup}(X)\land \operatorname{NormedSpace}(\mathbb{R})(X)\Rightarrow \forall y\in \operatorname{JBNormedPowerLpOf}(X),\ \operatorname{normedPowerLpRight}(y)
+tests/GapUnblockJB827/article.tex: 0 definitions, 6 claims
+  results: 12 compiled, 0 failed, 0 prose (of 12)
+  all: 12 compiled, 0 failed, 0 prose (of 12)

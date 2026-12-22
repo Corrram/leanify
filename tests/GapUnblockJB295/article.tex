@@ -1,0 +1,22 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): the types of topology, geometry, analysis and measure theory that entries of the ledger need (checkpoint 66, batch JB66)
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Paths and restrictions to subspaces}
+
+\begin{lemma}\label{path}
+Let $X$ be a topological space and let $p$ be a categorical path in $X$. Then the interval arrow of $p$ is continuous.
+\end{lemma}
+
+\begin{lemma}\label{homotopy}
+Let $H$ be a homotopy of maps of topological pairs. Then the underlying continuous map of the initial arrow of the subspace homotopy of $H$ is continuous by the open set criterion.
+\end{lemma}
+
+\end{document}

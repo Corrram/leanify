@@ -1,0 +1,5 @@
+tests/GapEvaluatedFunctorTensors/article.tex:10:80: info: claim 0: \forall X\in \mathrm{Type},\ \operatorname{SmallCategory}(X)\land \operatorname{CategoryTheory.MonoidalCategory}(X)\Rightarrow \operatorname{EvFnTQEvaluated}=\operatorname{EvFnTQSource}
+tests/GapEvaluatedFunctorTensors/article.tex:14:80: info: claim 1: \forall X\in \mathrm{Type},\ \operatorname{SmallCategory}(X)\land \operatorname{CategoryTheory.MonoidalCategory}(X)\Rightarrow \operatorname{EvFnTQTensor}=\operatorname{EvFnTQPointwise}
+tests/GapEvaluatedFunctorTensors/article.tex: 0 definitions, 2 claims
+  results: 4 compiled, 0 failed, 0 prose (of 4)
+  all: 4 compiled, 0 failed, 0 prose (of 4)

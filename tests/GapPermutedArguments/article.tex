@@ -1,0 +1,39 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+\section{Reordering functor arguments}
+
+\begin{lemma}\label{flip}
+Let $C$ be a category and let $S$ be a pointed bifunctor in $C$.
+Then the flipped bifunctor value of $S$ equals the original bifunctor value of $S$.
+\end{lemma}
+
+\begin{lemma}\label{component}
+Let $C$ be a category and let $S$ be a pointed bifunctor transformation in $C$.
+Then the flipped transformation component of $S$ equals the reversed argument component of $S$.
+\end{lemma}
+
+\begin{lemma}\label{uncurry}
+Let $C$ be a category and let $S$ be a pointed trifunctor in $C$.
+Then the uncurried triple value of $S$ equals the original triple value of $S$.
+\end{lemma}
+
+\begin{lemma}\label{curry}
+Let $C$ be a category and let $S$ be a pointed trifunctor in $C$.
+Then the curried triple value of $S$ equals the currying equivalence value of $S$.
+\end{lemma}
+
+\begin{lemma}\label{reverse}
+Let $C$ be a category and let $S$ be a pointed trifunctor in $C$.
+Then the reversed triple value of $S$ equals the reversal functor value of $S$.
+\end{lemma}
+
+\begin{lemma}\label{swap}
+Let $C$ be a category and let $S$ be a pointed trifunctor in $C$.
+Then the last pair swap value of $S$ equals the swap functor value of $S$.
+\end{lemma}
+
+\end{document}

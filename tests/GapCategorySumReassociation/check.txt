@@ -1,0 +1,4 @@
+tests/GapCategorySumReassociation/article.tex:10:68: info: claim 0: \forall X\in \mathrm{Type},\ \operatorname{SmallCategory}(X)\Rightarrow \forall y\in \operatorname{JFSmAsRcQInputOf}(X),\ \operatorname{SmAsRcQRestore}(y)=y
+tests/GapCategorySumReassociation/article.tex: 0 definitions, 1 claims
+  results: 2 compiled, 0 failed, 0 prose (of 2)
+  all: 2 compiled, 0 failed, 0 prose (of 2)

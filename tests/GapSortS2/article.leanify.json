@@ -588,7 +588,7 @@
    "claims": [18]}],
  "notDefined": [],
  "namespace": "GapSortS2",
- "leanify": "0.12.0",
+ "leanify": "0.15.4",
  "justifications": "GapSortS2.Proofs",
  "definitions": [],
  "claims":

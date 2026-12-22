@@ -1,0 +1,32 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): The types that blocked rows of the ledger, team A (batch JA, checkpoint 3): Linear recurrences and the Pell equation.
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Linear recurrences and the Pell equation}
+
+Throughout, let $K$ be a field.
+
+\begin{lemma}\label{lrgeom}
+Let $n\in\mathbb{N}$ and let $(c_k)$ be a sequence in $K$. Let $(u_k)$ be a sequence in $K$ and let $q\in K$. Let $f$ be a polynomial over $K$. Suppose that $u_k=q^k$ for all $k\in\mathbb{N}$. Suppose that $f$ is the characteristic polynomial of the linear recurrence of order $n$ with coefficients $c$. If $f(q)=0$, then $u$ satisfies the linear recurrence of order $n$ with coefficients $c$.
+\end{lemma}
+
+\begin{lemma}\label{lrunique}
+Let $n\in\mathbb{N}$ and let $(c_k)$ be a sequence in $K$. Let $(u_k)$ and $(v_k)$ be sequences in $K$. Suppose that $u_k=v_k$ for all $k\in\mathbb{N}$ with $k<n$. If $u$ satisfies the linear recurrence of order $n$ with coefficients $c$ and $v$ satisfies the linear recurrence of order $n$ with coefficients $c$, then $u_k=v_k$ for all $k\in\mathbb{N}$.
+\end{lemma}
+
+\begin{lemma}\label{lrsol}
+Let $n\in\mathbb{N}$ and let $(c_k)$ be a sequence in $K$. Let $(a_k)$ be a sequence in $K$. Let $(u_k)$ be a sequence in $K$. If $u$ is the solution of the linear recurrence of order $n$ with coefficients $c$ and initial values $a$, then $u$ satisfies the linear recurrence of order $n$ with coefficients $c$.
+\end{lemma}
+
+\begin{lemma}\label{lrtwo}
+Let $(c_k)$ and $(u_k)$ be sequences in $K$. If $u$ satisfies the linear recurrence of order $2$ with coefficients $c$, then $u_2=c_0u_0+c_1u_1$.
+\end{lemma}
+
+\end{document}

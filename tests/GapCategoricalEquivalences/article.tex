@@ -1,0 +1,39 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+\section{Units and counits of equivalences}
+
+\begin{lemma}\label{reverse}
+Let $C$ and $D$ be categories and let $F$ be a functor from $C$ to $D$. Let $E$ be an equivalence structure on $F$.
+Then the reverse equivalence of the reverse equivalence of $E$ equals $E$.
+\end{lemma}
+
+\begin{lemma}\label{opposite}
+Let $C$ and $D$ be categories and let $F$ be a functor from $C$ to $D$. Let $E$ be an equivalence structure on $F$.
+Then the unopposite equivalence of the opposite equivalence of $E$ equals $E$.
+\end{lemma}
+
+\begin{lemma}\label{unit}
+Let $C$ and $D$ be categories and let $F$ be a functor from $C$ to $D$. Let $E$ be an equivalence structure on $F$. Let $X\in C$.
+Then the adjunction unit of $E$ at $X$ equals the equivalence unit of $E$ at $X$.
+\end{lemma}
+
+\begin{lemma}\label{counit}
+Let $C$ and $D$ be categories and let $F$ be a functor from $C$ to $D$. Let $E$ be an equivalence structure on $F$. Let $X\in D$.
+Then the adjunction counit of $E$ at $X$ equals the equivalence counit of $E$ at $X$.
+\end{lemma}
+
+\begin{lemma}\label{unitinv}
+Let $C$ and $D$ be categories and let $F$ be a functor from $C$ to $D$. Let $E$ be an equivalence structure on $F$. Let $X\in C$.
+Then the inverse equivalence unit of $E$ at $X$ is an isomorphism.
+\end{lemma}
+
+\begin{lemma}\label{counitinv}
+Let $C$ and $D$ be categories and let $F$ be a functor from $C$ to $D$. Let $E$ be an equivalence structure on $F$. Let $X\in D$.
+Then the inverse equivalence counit of $E$ at $X$ is an isomorphism.
+\end{lemma}
+
+\end{document}

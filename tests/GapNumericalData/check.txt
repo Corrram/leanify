@@ -1,0 +1,12 @@
+tests/GapNumericalData/article.tex:8:48: info: claim 0: \forall x\in \operatorname{StackMachine},\ 0<\operatorname{StackCardinality}(x)
+tests/GapNumericalData/article.tex:12:48: info: claim 1: \forall x\in \operatorname{StackMachine},\ 0<\operatorname{StateCardinality}(x)
+tests/GapNumericalData/article.tex:16:48: info: claim 2: \forall x\in \operatorname{StackMachine},\ 0<\operatorname{LabelCardinality}(x)
+tests/GapNumericalData/article.tex:20:41: info: claim 3: \forall x\in \operatorname{ConfiguredFloat},\ \forall y\in \operatorname{ConfiguredFloat}\text{ with }y=\operatorname{FloatReverse}(x),\ x=\operatorname{FloatReverse}(y)
+tests/GapNumericalData/article.tex:24:49: info: claim 4: \forall x\in \operatorname{BinaryRoundMode},\ x=\operatorname{NearestEvenMode}
+tests/GapNumericalData/article.tex:28:48: info: claim 5: \forall x\in \operatorname{BoxParameters}\text{ with }x=\operatorname{GaugeGP},\ \operatorname{InternalTags}(x)
+tests/GapNumericalData/article.tex:28:48: info: claim 6: \forall x\in \operatorname{BoxParameters}\text{ with }x=\operatorname{GaugeGP},\ \operatorname{UsesDistortion}(x)
+tests/GapNumericalData/article.tex:32:97: info: claim 7: \forall x\in \operatorname{PointUnitDisc},\ \forall y\in \operatorname{PointUnitDisc},\ \forall z\in \mathbb{R}\text{ with }z=\operatorname{UnitDiscre}(x),\ y=\operatorname{UnitDiscOpp}(x)\Rightarrow \operatorname{UnitDiscre}(y)=-z
+tests/GapNumericalData/article.tex:36:104: info: claim 8: \forall x\in \operatorname{PointUnitClosedDisc},\ \forall y\in \operatorname{PointUnitClosedDisc},\ \forall z\in \mathbb{R}\text{ with }z=\operatorname{UnitClosedDiscim}(x),\ y=\operatorname{UnitClosedDiscOpp}(x)\Rightarrow \operatorname{UnitClosedDiscim}(y)=-z
+tests/GapNumericalData/article.tex: 0 definitions, 9 claims
+  results: 18 compiled, 0 failed, 0 prose (of 18)
+  all: 18 compiled, 0 failed, 0 prose (of 18)

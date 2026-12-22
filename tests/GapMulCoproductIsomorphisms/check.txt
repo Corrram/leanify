@@ -1,0 +1,6 @@
+tests/GapMulCoproductIsomorphisms/article.tex:8:97: info: claim 0: \forall X\in \mathrm{Type},\ \operatorname{Monoid}(X)\Rightarrow \forall y\in \operatorname{MulLeftAssociatedElement}(X),\ \operatorname{MulAssociateLeft}(\operatorname{MulAssociateRight}(y))=y
+tests/GapMulCoproductIsomorphisms/article.tex:12:94: info: claim 1: \forall X\in \mathrm{Type},\ \operatorname{Monoid}(X)\Rightarrow \forall y\in \operatorname{MulLeftTrivialElement}(X),\ \operatorname{MulLeftExpand}(\operatorname{MulLeftCollapse}(y))=y
+tests/GapMulCoproductIsomorphisms/article.tex:16:95: info: claim 2: \forall X\in \mathrm{Type},\ \operatorname{Monoid}(X)\Rightarrow \forall y\in \operatorname{MulRightTrivialElement}(X),\ \operatorname{MulRightExpand}(\operatorname{MulRightCollapse}(y))=y
+tests/GapMulCoproductIsomorphisms/article.tex: 0 definitions, 3 claims
+  results: 6 compiled, 0 failed, 0 prose (of 6)
+  all: 6 compiled, 0 failed, 0 prose (of 6)

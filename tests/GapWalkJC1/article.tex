@@ -1,0 +1,86 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): Rows of the ledger (full Mathlib support, the tail, batch JC4): walks, trails, paths and cycles in a simple graph, the operations on walks, connected components.
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Walks in graphs, batch JC4}
+
+\begin{lemma}\label{w5trail}
+Let $V$ be a set and let $G$ be a simple graph on $V$. Let $p$ be a path in $G$. Then $p$ is a trail in $G$.
+\end{lemma}
+
+\begin{lemma}\label{w5cycle}
+Let $V$ be a set and let $G$ be a simple graph on $V$. Let $p$ be a cycle in $G$. Then $p$ is a circuit in $G$ and the length of $p$ is at least $3$.
+\end{lemma}
+
+\begin{lemma}\label{w5closed}
+Let $V$ be a set and let $G$ be a simple graph on $V$. Let $p$ be a circuit in $G$. Then $p$ is a closed walk in $G$ and $p$ is a trail in $G$.
+\end{lemma}
+
+\begin{lemma}\label{w5hampath}
+Let $V$ be a set and let $G$ be a simple graph on $V$. Let $p$ be a hamiltonian path in $G$. Then the vertex set of $p$ equals $V$ and $p$ is a path in $G$.
+\end{lemma}
+
+\begin{lemma}\label{w5hamcycle}
+Let $V$ be a set and let $G$ be a simple graph on $V$. Let $p$ be a hamiltonian cycle in $G$. Then the vertex set of $p$ equals $V$ and $p$ is a cycle in $G$.
+\end{lemma}
+
+\begin{lemma}\label{w5trivial}
+Let $V$ be a set, let $G$ be a simple graph on $V$ and let $x,y\in V$. Let $p$ be a walk in $G$ from $x$ to $y$. If $p$ is trivial, then $x=y$.
+\end{lemma}
+
+\begin{lemma}\label{w5triviallen}
+Let $V$ be a set, let $G$ be a simple graph on $V$ and let $x,y\in V$. Let $p$ be a walk in $G$ from $x$ to $y$. Then $p$ is trivial if and only if the length of $p$ equals $0$.
+\end{lemma}
+
+\begin{lemma}\label{w5chordless}
+Let $V$ be a set and let $G$ be a simple graph on $V$. Let $x\in V$. Then the trivial walk in $G$ at $x$ is chordless. Moreover, the length of the trivial walk in $G$ at $x$ equals $0$.
+\end{lemma}
+
+\begin{lemma}\label{w5subwalk}
+Let $V$ be a set and let $G$ be a simple graph on $V$. Let $p$ be a path in $G$ and let $q$ be a subwalk of $p$. Then $q$ is a path in $G$.
+\end{lemma}
+
+\begin{lemma}\label{w5sublen}
+Let $V$ be a set and let $G$ be a simple graph on $V$. Let $p$ be a walk in $G$ and let $q$ be a subwalk of $p$. Then the length of $q$ is at most the length of $p$.
+\end{lemma}
+
+\begin{lemma}\label{w5support}
+Let $V$ be a set, let $G$ be a simple graph on $V$ and let $x,y\in V$. Let $p$ be a walk in $G$ from $x$ to $y$. Let $n$ be the length of $p$. Then the length of the vertex sequence of $p$ equals $n+1$.
+\end{lemma}
+
+\begin{lemma}\label{w5edges}
+Let $V$ be a set, let $G$ be a simple graph on $V$ and let $x,y\in V$. Let $p$ be a walk in $G$ from $x$ to $y$. Then the length of the edge sequence of $p$ equals the length of $p$.
+\end{lemma}
+
+\begin{lemma}\label{w5edgeset}
+Let $V$ be a set and let $G$ be a simple graph on $V$. Let $p$ be a walk in $G$. Let $A$ be the edge set of $p$ and let $B$ be the edge set of $G$. Then $A\subseteq B$.
+\end{lemma}
+
+\begin{lemma}\label{w5start}
+Let $V$ be a set, let $G$ be a simple graph on $V$ and let $x,y\in V$. Let $p$ be a walk in $G$ from $x$ to $y$. Let $n$ be the length of $p$. Then the vertex after $n$ steps of $p$ equals $y$.
+\end{lemma}
+
+\begin{lemma}\label{w5second}
+Let $V$ be a set, let $G$ be a simple graph on $V$ and let $x,y\in V$. Let $p$ be a walk in $G$ from $x$ to $y$. Suppose that $p$ is not trivial. Let $z$ be the second vertex of $p$. Then $x$ is adjacent to $z$ in $G$.
+\end{lemma}
+
+\begin{lemma}\label{w5penult}
+Let $V$ be a set, let $G$ be a simple graph on $V$ and let $x,y\in V$. Let $p$ be a walk in $G$ from $x$ to $y$. Suppose that $p$ is not trivial. Let $z$ be the penultimate vertex of $p$. Then $z$ is adjacent to $y$ in $G$.
+\end{lemma}
+
+\begin{lemma}\label{w5reverse}
+Let $V$ be a set, let $G$ be a simple graph on $V$ and let $x,y\in V$. Let $p$ be a walk in $G$ from $x$ to $y$. Then the reverse of $p$ is a walk in $G$ from $y$ to $x$. Moreover, the length of the reverse of $p$ equals the length of $p$.
+\end{lemma}
+
+\begin{lemma}\label{w5append}
+Let $V$ be a set, let $G$ be a simple graph on $V$ and let $x,y,z\in V$. Let $p$ be a walk in $G$ from $x$ to $y$ and let $q$ be a walk in $G$ from $y$ to $z$. Then the concatenation of $p$ and $q$ is a walk in $G$ from $x$ to $z$.
+\end{lemma}
+
+\end{document}

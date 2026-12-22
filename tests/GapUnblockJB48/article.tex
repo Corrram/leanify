@@ -1,0 +1,18 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): the types of topology, geometry, analysis and measure theory that entries of the ledger need (checkpoint 8, batch JB8)
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Coxeter matrices}
+
+\begin{lemma}\label{symmetry}
+Let $X$ be a set. Let $M$ be a Coxeter matrix on $X$. Let $i,j\in X$. Then the entry of $M$ at $i$ and $j$ equals the entry of $M$ at $j$ and $i$.
+\end{lemma}
+
+\end{document}

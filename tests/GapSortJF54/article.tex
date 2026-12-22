@@ -1,0 +1,26 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): Rows about functors between named categories, sieves, sheaves and schemes (agent JF, checkpoint 4): Open subschemes and quasi-coherent ideal sheaves.
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Functors, sieves and schemes, batch JF: Open subschemes and quasi-coherent ideal sheaves}
+
+\begin{lemma}\label{affineopen}
+Let $X$ be a scheme. Let $U$ be an open subscheme of $X$. Let $Y$ be a scheme. Let $A$ be an object of the category of commutative rings. The open subscheme $U$ is affine if and only if the underlying scheme of $U$ is affine. If $U$ is affine, then $U$ is quasi-compact. The inclusion morphism of $U$ is an open immersion. The open subscheme $U$ is affine if and only if the canonical morphism from $U$ to the spectrum of its ring of sections is an isomorphism. If $U$ is affine, $A$ is the ring of sections over $U$ and $Y$ is the spectrum of $A$, then the underlying scheme of $U$ is isomorphic as an object to $Y$.
+\end{lemma}
+
+\begin{lemma}\label{preimagemono}
+Let $X$ and $Y$ be schemes. Let $f\colon X\to Y$ be a morphism. Let $U$ and $V$ be open subschemes of $Y$. Let $W$ be an open subscheme of $X$. If $U$ is contained in $V$ and $W$ is the preimage of $V$ under $f$, then the preimage of $U$ under $f$ is contained in $W$. If $f$ is affine and $U$ is affine, then the preimage of $U$ under $f$ is affine. If $f$ is quasi-compact and $U$ is quasi-compact, then the preimage of $U$ under $f$ is quasi-compact.
+\end{lemma}
+
+\begin{lemma}\label{imagepreimage}
+Let $X$ and $Y$ be schemes. Let $f\colon X\to Y$ be a morphism. Let $U$ be an open subscheme of $X$. Let $V$ be an open subscheme of $Y$. Suppose that $f$ is an open immersion. If $V$ is the image of $U$ under $f$, then the preimage of $V$ under $f$ equals $U$. If $U$ is affine, then the image of $U$ under $f$ is affine.
+\end{lemma}
+
+\end{document}

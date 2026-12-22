@@ -1,0 +1,5 @@
+tests/GapCharacterRestrictions/article.tex:8:46: info: claim 0: \forall x\in \operatorname{UnitRestrictionSource},\ \operatorname{UnitRestrictionBackward}(\operatorname{UnitRestrictionForward}(x))=x
+tests/GapCharacterRestrictions/article.tex:12:46: info: claim 1: \operatorname{MultiplicativeUnitRestriction}=\operatorname{UnitRestrictionForward}
+tests/GapCharacterRestrictions/article.tex: 0 definitions, 2 claims
+  results: 4 compiled, 0 failed, 0 prose (of 4)
+  all: 4 compiled, 0 failed, 0 prose (of 4)

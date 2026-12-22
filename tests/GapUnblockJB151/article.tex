@@ -1,0 +1,22 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): the types of topology, geometry, analysis and measure theory that entries of the ledger need (checkpoint 24, batch JB24)
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Binary subshifts}
+
+\begin{lemma}\label{additive}
+Let $G$ be an additive monoid and let $S$ be a binary additive subshift over $G$. Then $S$ is closed in the product topology.
+\end{lemma}
+
+\begin{lemma}\label{multiplicative}
+Let $G$ be a monoid and let $S$ be a binary multiplicative subshift over $G$. Then $S$ is closed in the product topology.
+\end{lemma}
+
+\end{document}

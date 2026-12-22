@@ -13,7 +13,16 @@ namespace Leanify
 
 /-- The version of Leanify (of the Lean package and of `leanify.sty`). A reading is
 the reading of a version: reports and the PDF name it. -/
-def version : String := "0.12.0"
+def version : String := "0.15.4"
+
+/-- Sources printed with a result sentence do not name Lean premises. -/
+def Doc.sourceKeys (d : Doc) (i : Nat) : List String :=
+  ((d.attributions.lookup i).getD []).map Codes.toString
+
+def Doc.attributionJson (d : Doc) (i : Nat) : List (String × Lean.Json) :=
+  match d.sourceKeys i with
+  | [] => []
+  | keys => [("attribution", Lean.toJson keys)]
 
 /-- The text of a file. An article that is not UTF-8 (an older source in Latin-1) is read
 byte by byte, so that its formulas, which are ASCII, are read all the same. -/
@@ -686,6 +695,32 @@ def Doc.openContext (d : Doc) : List (Nat × List Nat) :=
     | [] => none
     | ts => some (k, ts)
 
+/-- What a result says of objects that none of its claims uses (`Claim.without`): the environment
+of the result, its first claim without it, the sentence of the hypothesis (`none`: the one that
+binds the letter) and the letters. The claims are read without it, so each of them says more than
+the text does where no such object exists. Only of a result whose sentences are all read: a claim
+that is not read may use the object. -/
+def Doc.unusedHyps (d : Doc) : List (Nat × Nat × Option Nat × List Codes) :=
+  let claims : List (Nat × Nat × Claim) := d.claims.zipIdx.filterMap fun (cl, k) => match cl.role with
+    | .statement env => some (env, k, cl)
+    | _ => none
+  let unread : List Nat := (d.sentences.zip d.outcomes).filterMap fun ((c, _, _), o) => match o with
+    | .compiled _ _ => none
+    | _ => some c.env
+  ((claims.map (·.1)).eraseDups.filter (!unread.contains ·)).flatMap fun env =>
+    let own := claims.filter (·.1 == env)
+    if own.any (·.2.2.without.isNone) then [] else
+    ((own.flatMap fun e => e.2.2.without.getD []).eraseDups).filterMap fun x =>
+      let has (e : Nat × Nat × Claim) : Bool := (e.2.2.without.getD []).contains x
+      let before := own.takeWhile (!has ·)
+      let after := own.drop before.length
+      if !after.all has || before.any (fun e => x.2.any e.2.2.vars.contains) then none else
+      after.head?.map fun e => (env, e.2.1, (if x.1 == 0 then none else some (x.1 - 1)), x.2)
+
+/-- The letters `$x$`, `$y$` of the names `ns`, for a finding. -/
+def lettersText (ns : List Codes) : String :=
+  String.intercalate ", " (ns.map fun n => s!"${Codes.toString n}$")
+
 /-- The words that the article and the vocabulary have: those of the phrases of the
 vocabulary and of the names that the article defines. -/
 def knownWords (V : Vocab) (d : Doc) : Std.HashSet String :=
@@ -816,6 +851,18 @@ def diagnostics (V : Vocab) (rel : String) (lines : List (List Nat)) (d : Doc)
   let stated (ctx : Context) : Bool := match ctx.kind with
     | .result n => !wDiscussion.contains n | _ => false
   let isProse (s : Nat) : Bool := O[s]?.getD .prose == .prose
+  -- Keep these sentences unread for certification. Only the diagnostic changes.
+  let promptKind (s : Nat) : Option String := do
+    guard (isProse s)
+    let ⟨.word w, _, _⟩ :: rest := toks[s]?.getD [] | none
+    let first := Grammar.lower w
+    if first == w!"determine" then
+      let ⟨.word next, _, _⟩ :: _ := rest | none
+      guard (Grammar.lower next == w!"whether")
+      return "instruction"
+    guard ([w!"is", w!"are", w!"does", w!"do", w!"can", w!"must"].contains first)
+    guard ((String.ofList texts[s]!).trimAscii.endsWith "?")
+    return "question"
   -- a sentence of the notions block that defines nothing is commentary, as a sentence of
   -- the running text is, unless it begins as a context does (`Let …`, `Suppose …`): one
   -- that is not read would be missing from the definitions after it
@@ -834,6 +881,18 @@ def diagnostics (V : Vocab) (rel : String) (lines : List (List Nat)) (d : Doc)
     | some (.failed e) => e.code == E.unsupported
     | _ => true
   let derived (p : ProofInfo) : Bool := p.complete && !p.steps.isEmpty
+  let unused := d.unusedHyps
+  let namesLetter (t : Nat) (ns : List Codes) : Bool := (toks[t]?.getD []).any fun (p : PTok) => p.math && match p.tok with
+    | .mvar ch => ns.any fun n => n.head? == some ch
+    | .cmd nm => ns.any fun n => n.take (nm.length + 1) == 92 :: nm
+    | _ => false
+  -- a footnote to a sentence: up to the next sentence (`$x>0$.\footnote{…}`), without comments
+  let hasFootnote (s : Nat) : Bool :=
+    let (_, a, b) := S[s]!
+    let next := match S[s + 1]? with | some (_, a', _) => max b a' | none => b
+    ((Codes.toString (all.extract a next).toList).splitOn "\n").any fun l =>
+      (((l.replace "\\%" "").splitOn "%").headD "" |>.splitOn "\\footnote").drop 1 |>.any fun r =>
+        r.startsWith "{" || r.startsWith "["
   cov := { cov with proofs := d.proofs.length, complete := (d.proofs.filter derived).length }
   for s in [0:d.sentences.length] do
     let (pctx, pa, _) := S[s]!
@@ -857,6 +916,18 @@ def diagnostics (V : Vocab) (rel : String) (lines : List (List Nat)) (d : Doc)
     let (l, c) := lineColAt starts a
     let (rel, l) := origin l
     let o := O[s]?.getD .prose
+    -- (a hypothesis about objects that no claim of the result uses: it is in no claim)
+    for (_, _, h, ns) in unused.filter (fun (e, _, h, ns) => e == ctx.env &&
+        (match h with
+          | some t => t == s
+          | none => (List.range (s + 1)).find? (fun t => (S[t]!).1.env == e && namesLetter t ns) == some s)) do
+      let hyp := if h.isSome then "this hypothesis is in no claim" else s!"the condition on {lettersText ns} is in no claim"
+      out := out ++ [s!"{rel}:{l}:{c}: warning: no claim of the result uses {lettersText ns}: {hyp}, and the claims \
+        are made without it. If one needs it, say it there (If …, then …); if none does, leave it out"]
+    -- (a footnote may add a condition, and it is not part of the reading)
+    if stated ctx && !ctx.standing && (match o with | .compiled _ _ => true | _ => false) && hasFootnote s then
+      out := out ++ [s!"{rel}:{l}:{c}: warning: the footnote to this sentence is not read, and the claims are made \
+        without it. If it states a condition, say it in the text"]
     -- (a sentence of the standing context that is read is counted once, in the text)
     if !(ctx.standing && (match o with | .compiled _ _ => true | _ => false)) then
       cov := cov.add (resultKind ctx.kind) o
@@ -885,8 +956,10 @@ def diagnostics (V : Vocab) (rel : String) (lines : List (List Nat)) (d : Doc)
       if stated ctx && !commentary s then
         let env := (List.range d.sentences.length).filter fun t => (S[t]!).1.env == ctx.env && !(S[t]!).1.standing &&
           !commentary t
-        let unread := env.filter isProse
-        if unread.head? == some s then
+        let unread := env.filter fun t => isProse t && (promptKind t).isNone
+        if let some k := promptKind s then
+          out := out ++ [s!"{rel}:{l}:{c}: warning: {k} left unchecked. State the conclusion as a claim to check it{more}"]
+        else if unread.head? == some s then
           let first := env.headD s
           -- a result without a label is named by the beginning of its statement
           let name := capitalize (kindString ctx.kind) ++
@@ -898,6 +971,8 @@ def diagnostics (V : Vocab) (rel : String) (lines : List (List Nat)) (d : Doc)
             | some (.compiled _ _) => true | _ => false
           let what := if !read.isEmpty then
               s!"is only partly checked: Leanify cannot read {unread.length} of its {env.length} sentences ({linesText (unread.map lineOf)})"
+            else if env.any (fun t => (promptKind t).isSome) then
+              s!"is not checked: Leanify cannot read {unread.length} of its {env.length} sentences ({linesText (unread.map lineOf)})"
             else if env.length == 1 then "is not checked: Leanify cannot read its statement"
             else s!"is not checked: Leanify cannot read any of its {env.length} sentences"
           -- the noun phrases of the unread sentences that are not read as nouns: one that
@@ -964,6 +1039,9 @@ def diagnostics (V : Vocab) (rel : String) (lines : List (List Nat)) (d : Doc)
           match d.claims[k]? with
           | some cl =>
             out := out ++ [s!"{rel}:{l}:{c}: info: claim {k}: {V.texTypes (cl.body.tex cs gs [])}"]
+            let sources := d.sourceKeys s
+            unless sources.isEmpty do
+              out := out ++ [s!"{rel}:{l}:{c}: info: attribution for claim {k} (no premises): {String.intercalate ", " sources}"]
             -- a claim after a sentence of its result or proof that is not read
             match d.unreadBefore s with
             | [] => pure ()
@@ -1113,8 +1191,9 @@ def checkJson (V : Vocab) (path : String) (src : SourceFiles) (d : Doc) (out : L
     | .definition => "definition" | .statement _ => "statement" | .step _ => "proof step" | .text => "text"
   let claims : List Json := (List.range d.claims.length).map fun k =>
     let c := d.claims[k]!
-    Json.mkObj [("index", toJson k), ("sentence", toJson c.sent), ("role", toJson (roleOf c.role)),
+    Json.mkObj <| d.attributionJson c.sent ++ [("index", toJson k), ("sentence", toJson c.sent), ("role", toJson (roleOf c.role)),
       ("reading", toJson (V.texTypes (c.body.tex cs gs []))), ("premises", toJson c.premises),
+      ("hypothesisSources", toJson c.hypothesisSources),
       ("cites", toJson (c.cites.map Codes.toString)), ("after", toJson (d.unreadBefore c.sent))]
   let defs : List Json := (List.range d.values.length).map fun i =>
     Json.mkObj [("index", toJson i), ("name", toJson (defName d i)), ("symbol", toJson (gs.getD i ""))]

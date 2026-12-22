@@ -1,0 +1,82 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): Rows of the ledger (full Mathlib support, the tail, batch JC4): walks, trails, paths and cycles in a simple graph, the operations on walks, connected components.
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Walks in graphs, batch JC4}
+
+\begin{lemma}\label{w5appendlen}
+Let $V$ be a set, let $G$ be a simple graph on $V$ and let $x,y,z\in V$. Let $p$ be a walk in $G$ from $x$ to $y$ and let $q$ be a walk in $G$ from $y$ to $z$. Let $m$ be the length of $p$ and let $n$ be the length of $q$. Then the length of the concatenation of $p$ and $q$ equals $m+n$.
+\end{lemma}
+
+\begin{lemma}\label{w5concat}
+Let $V$ be a set, let $G$ be a simple graph on $V$ and let $x,y,z\in V$. Let $p$ be a walk in $G$ from $x$ to $y$ and let $q$ be a walk in $G$. Suppose that $y$ is adjacent to $z$ in $G$. If $q$ equals the walk in $G$ along the edge from $y$ to $z$, then the walk obtained from $p$ by appending $z$ equals the concatenation of $p$ and $q$.
+\end{lemma}
+
+\begin{lemma}\label{w5take}
+Let $V$ be a set, let $G$ be a simple graph on $V$ and let $x,y\in V$. Let $p$ be a walk in $G$ from $x$ to $y$. Let $q$ and $r$ be walks in $G$ and let $n\in\mathbb{N}$. If $q$ equals the part of $p$ along the first $n$ edges and $r$ equals the walk obtained from $p$ by removing the first $n$ edges, then $p$ equals the concatenation of $q$ and $r$.
+\end{lemma}
+
+\begin{lemma}\label{w5tail}
+Let $V$ be a set, let $G$ be a simple graph on $V$ and let $x,y\in V$. Let $p$ be a walk in $G$ from $x$ to $y$. Let $z$ be the second vertex of $p$. Then the walk obtained from $p$ by removing the first edge is a walk in $G$ from $z$ to $y$.
+\end{lemma}
+
+\begin{lemma}\label{w5droplast}
+Let $V$ be a set, let $G$ be a simple graph on $V$ and let $x,y\in V$. Let $p$ be a walk in $G$ from $x$ to $y$. Let $z$ be the penultimate vertex of $p$. Then the walk obtained from $p$ by removing the last edge is a walk in $G$ from $x$ to $z$.
+\end{lemma}
+
+\begin{lemma}\label{w5until}
+Let $V$ be a set, let $G$ be a simple graph on $V$ and let $x,y,z\in V$. Let $p$ be a walk in $G$ from $x$ to $y$ and let $q$ and $r$ be walks in $G$. Suppose that $z$ lies in the vertex set of $p$. If $q$ equals the part of $p$ up to the first visit to $z$ and $r$ equals the part of $p$ after the first visit to $z$, then $p$ equals the concatenation of $q$ and $r$.
+\end{lemma}
+
+\begin{lemma}\label{w5rotate}
+Let $V$ be a set and let $G$ be a simple graph on $V$. Let $x\in V$ and let $p$ be a closed walk in $G$. Suppose that $x$ lies in the vertex set of $p$. Then the rotation of $p$ to the vertex $x$ is a walk in $G$ from $x$ to $x$. Moreover, the length of the rotation of $p$ to the vertex $x$ equals the length of $p$.
+\end{lemma}
+
+\begin{lemma}\label{w5bypass}
+Let $V$ be a set, let $G$ be a simple graph on $V$ and let $x,y\in V$. Let $p$ be a walk in $G$ from $x$ to $y$. Then the path obtained from $p$ by removing cycles is a path in $G$ from $x$ to $y$. Moreover, the length of the path obtained from $p$ by removing cycles is at most the length of $p$.
+\end{lemma}
+
+\begin{lemma}\label{w5map}
+Let $V$ and $W$ be sets, let $G$ be a simple graph on $V$ and let $H$ be a simple graph on $W$. Let $f\colon V\to W$ be a map. Suppose that $G$ equals the pullback of $H$ along $f$. Let $p$ be a walk in $G$. Then the image of $p$ in $H$ under $f$ is a walk in $H$. Moreover, the length of the image of $p$ in $H$ under $f$ equals the length of $p$.
+\end{lemma}
+
+\begin{lemma}\label{w5transfer}
+Let $V$ be a set and let $G$ and $H$ be simple graphs on $V$. Let $A$ be the edge set of $G$ and let $B$ be the edge set of $H$. Suppose that $A\subseteq B$. Let $p$ be a path in $G$. Then the walk given by $p$ in $H$ is a path in $H$. Moreover, the edge set of the walk given by $p$ in $H$ equals the edge set of $p$.
+\end{lemma}
+
+\begin{lemma}\label{w5subgraph}
+Let $V$ be a set and let $G$ be a simple graph on $V$. Let $p$ be a walk in $G$. Then the vertex set of the subgraph formed by $p$ equals the vertex set of $p$. Moreover, the edge set of the subgraph formed by $p$ equals the edge set of $p$.
+\end{lemma}
+
+\begin{lemma}\label{w5comp}
+Let $V$ be a set, let $G$ be a simple graph on $V$ and let $x,y\in V$. Let $C$ be the component of $G$ containing $x$. If $y\in C$, then there exists a walk $p$ in $G$ from $x$ to $y$.
+\end{lemma}
+
+\begin{lemma}\label{w5compwalk}
+Let $V$ be a set, let $G$ be a simple graph on $V$ and let $x,y\in V$. Let $p$ be a walk in $G$ from $x$ to $y$. Then the component of $G$ containing $x$ equals the component of $G$ containing $y$.
+\end{lemma}
+
+\begin{lemma}\label{w5compis}
+Let $V$ be a set and let $G$ be a simple graph on $V$. Let $x\in V$ and let $C$ be the component of $G$ containing $x$. Then $C$ is a connected component of $G$ and $x\in C$.
+\end{lemma}
+
+\begin{lemma}\label{w5compdis}
+Let $V$ be a set and let $G$ be a simple graph on $V$. Let $C$ and $D$ be connected components of $G$. If $C\neq D$, then $C\cap D=\emptyset$.
+\end{lemma}
+
+\begin{lemma}\label{w5rep}
+Let $V$ be a set and let $G$ be a simple graph on $V$. Let $\mathcal{C}$ be a set of subsets of $V$ and let $A\subseteq V$. Suppose that $A$ represents the connected components $\mathcal{C}$ of $G$. Let $C\in\mathcal{C}$. Then there is $x\in A$ with $x\in C$.
+\end{lemma}
+
+\begin{lemma}\label{w5odd}
+Let $V$ be a set and let $G$ be a simple graph on $V$. Let $C$ be a subset of $V$. If $C$ lies in the set of the odd components of $G$, then $C$ is a connected component of $G$.
+\end{lemma}
+
+\end{document}

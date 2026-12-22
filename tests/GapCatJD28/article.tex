@@ -1,0 +1,18 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): Rows about categories (full Mathlib support, batch JD, checkpoint 2): gluing data.
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Categories built from a category, batch JD: gluing data}
+
+\begin{lemma}\label{gluing}
+Let $C$ and $D$ be categories with colimits, let $F\colon C\to D$ be a functor, let $G$ be a gluing datum in $C$, let $H$ be a gluing datum in $D$, let $X\in C$ and let $Y\in D$. Then the gluing morphism of $G$ is an epimorphism. Suppose that $F$ is preserving finite limits and $F$ is preserving colimits. If $H$ is the image of $G$ under $F$, $X$ is the glued object of $G$ and $Y$ is the glued object of $H$, then $F(X)$ is isomorphic as an object to $Y$. If $H$ is the image of $G$ under $F$, $X$ is the coproduct of the pieces of $G$ and $Y$ is the coproduct of the pieces of $H$, then $F(X)$ is isomorphic as an object to $Y$.
+\end{lemma}
+
+\end{document}

@@ -1,0 +1,5 @@
+tests/GapUnblockJB57/article.tex:15:140: info: claim 0: \forall X\in \mathrm{Type},\ \operatorname{SmallCategory}(X)\Rightarrow \forall y\in X,\ \forall z\in \operatorname{LZGrothendieckTopologyOf}(X),\ \forall s\in \operatorname{JBOneHyperOf}(X)\text{ with }\operatorname{oneTarget}(y)(s)\land \operatorname{oneFor}(z)(s),\ \operatorname{CoveringSieve}(z)(\operatorname{oneSieve}(s))
+tests/GapUnblockJB57/article.tex:19:81: info: claim 1: \forall X\in \mathrm{Type},\ \operatorname{SmallCategory}(X)\Rightarrow \forall y\in X,\ \forall z\in \operatorname{JBPreOneOf}(X)\text{ with }\operatorname{preOneTarget}(y)(z),\ \operatorname{oneFrom}(z)(\operatorname{oneIdentity}(z))\land \operatorname{oneTo}(z)(\operatorname{oneIdentity}(z))
+tests/GapUnblockJB57/article.tex: 0 definitions, 2 claims
+  results: 7 compiled, 0 failed, 0 prose (of 7)
+  all: 7 compiled, 0 failed, 0 prose (of 7)

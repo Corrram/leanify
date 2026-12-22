@@ -1,0 +1,12 @@
+tests/GapConcreteComparisons/article.tex:10:69: info: claim 0: \forall X\in \mathrm{Type},\ \operatorname{SmallBicategory}(X)\Rightarrow \forall y\in \operatorname{JFCTzOppositeOf}(X),\ \operatorname{CTzUnop}(y)
+tests/GapConcreteComparisons/article.tex:14:87: info: claim 1: \forall X\in \mathrm{Type},\ \forall Y\in \mathrm{Type},\ \forall z\in \operatorname{TypeCategoryArrow}(Y)(X),\ \operatorname{CTzFunction}(z)
+tests/GapConcreteComparisons/article.tex:18:36: info: claim 2: \forall x\in \operatorname{JFCTzPointedOf},\ \operatorname{CTzPointedPoints}(x)
+tests/GapConcreteComparisons/article.tex:22:38: info: claim 3: \forall x\in \operatorname{JFCTzBipointedOf},\ \operatorname{CTzBipointedPoints}(x)
+tests/GapConcreteComparisons/article.tex:26:55: info: claim 4: \forall x\in \operatorname{JFCTzActionOf},\ \operatorname{CTzCommute}(x)
+tests/GapConcreteComparisons/article.tex:30:42: info: claim 5: \forall x\in \operatorname{JFCTzFiniteOf},\ \operatorname{CTzLength}(x)
+tests/GapConcreteComparisons/article.tex:34:42: info: claim 6: \forall x\in \operatorname{JFCTzFiniteOf},\ \operatorname{CTzIndex}(x)
+tests/GapConcreteComparisons/article.tex:38:49: info: claim 7: \forall x\in \operatorname{JFCTzCoconeOf},\ \operatorname{CTzUniversal}(x)
+tests/GapConcreteComparisons/article.tex:42:39: info: claim 8: \forall x\in \operatorname{JFCTzBoundOf},\ \operatorname{CTzSize}(x)
+tests/GapConcreteComparisons/article.tex: 0 definitions, 9 claims
+  results: 19 compiled, 0 failed, 0 prose (of 19)
+  all: 19 compiled, 0 failed, 0 prose (of 19)

@@ -1,0 +1,6 @@
+tests/GapMarkedLieDerivations/article.tex:8:122: info: claim 0: \forall X\in \mathrm{Type},\ \operatorname{CommRing}(X)\Rightarrow \forall Y\in \mathrm{Type},\ \operatorname{LieRing}(Y)\land \operatorname{LieAlgebra}(X)(Y)\Rightarrow \operatorname{AdjointDerivationPointAdd}=\operatorname{AdjointDerivationPointDirect}
+tests/GapMarkedLieDerivations/article.tex:12:122: info: claim 1: \forall X\in \mathrm{Type},\ \operatorname{CommRing}(X)\Rightarrow \forall Y\in \mathrm{Type},\ \operatorname{LieRing}(Y)\land \operatorname{LieAlgebra}(X)(Y)\Rightarrow \operatorname{AdjointDerivationPointLie}=\operatorname{AdjointDerivationPointDirect}
+tests/GapMarkedLieDerivations/article.tex:16:122: info: claim 2: \forall X\in \mathrm{Type},\ \operatorname{CommRing}(X)\Rightarrow \forall Y\in \mathrm{Type},\ \operatorname{LieRing}(Y)\land \operatorname{LieAlgebra}(X)(Y)\Rightarrow \operatorname{AdjointDerivationPointInner}=\operatorname{AdjointDerivationPointBracket}
+tests/GapMarkedLieDerivations/article.tex: 0 definitions, 3 claims
+  results: 9 compiled, 0 failed, 0 prose (of 9)
+  all: 9 compiled, 0 failed, 0 prose (of 9)

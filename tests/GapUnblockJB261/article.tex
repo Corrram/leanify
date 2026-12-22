@@ -1,0 +1,22 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): the types of topology, geometry, analysis and measure theory that entries of the ledger need (checkpoint 54, batch JB54)
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Lattices of subsets}
+
+\begin{lemma}\label{closed}
+Let $X$ be a topological space. Let $A$ be a member of the lattice of closed sets of $X$. Then the underlying set of $A$ is closed.
+\end{lemma}
+
+\begin{lemma}\label{clopen}
+Let $X$ be a topological space. Let $A$ be a member of the Boolean algebra of clopen sets of $X$. Then the underlying set of $A$ is clopen.
+\end{lemma}
+
+\end{document}

@@ -1,0 +1,30 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): Rows about categories (full Mathlib support, batch JD, checkpoint 1): graded objects.
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Categories built from a category, batch JD: graded objects}
+
+\begin{lemma}\label{gradedpush}
+Let $C$ be a category with coproducts, let $I$ and $J$ be sets, let $(X_i)_{i\in I}$ be a family of elements of $C$, let $(Y_i)_{i\in I}$ be a family of elements of $C$ and let $(f_i\colon X_i\to Y_i)_{i\in I}$ be a family of morphisms. Let $p\colon I\to J$ be a map, let $j\in J$ and let $i\in I$. Then $X$ admits coproducts along $p$. If $p$ is injective, then the coproduct inclusion of $X$ at $i$ over the fibres of $p$ is an isomorphism. If $p$ is injective and $j=p(i)$, then the coproduct of $X$ over the fibre of $p$ at $j$ is isomorphic as an object to $X(i)$. If $p$ is injective, $j=p(i)$ and $f(i)$ is an isomorphism, then the coproduct of $f$ over the fibre of $p$ at $j$ is an isomorphism.
+\end{lemma}
+
+\begin{lemma}\label{gradedtensor}
+Let $C$ be a monoidal category with coproducts, let $M$ be an additive monoid, let $(X_i)_{i\in M}$ be a family of elements of $C$, let $(Y_i)_{i\in M}$ be a family of elements of $C$, let $(Z_i)_{i\in M}$ be a family of elements of $C$ and let $m,n\in M$. Then $X$ is tensorable with $Y$. If $Z$ is the graded tensor product of $X$ and $Y$, then the graded tensor product of $X$ and $Y$ in degree $n$ is equal to $Z(n)$. If the inclusion of degrees $m$ and $n$ into the graded tensor product of $X$ and $Y$ is an isomorphism and $Z$ is the graded tensor product of $X$ and $Y$, then $X(m)\otimes Y(n)$ is isomorphic as an object to $Z(m+n)$.
+\end{lemma}
+
+\begin{lemma}\label{gradedsingles}
+Let $C$ be a monoidal category with initial object, let $M$ be an additive monoid, let $(Z_i)_{i\in M}$ be a family of elements of $C$, let $m,n\in M$ and let $A\in C$. If $Z$ is the graded object concentrated in degree $n$ with value $A$, then $Z(n)=A$. If $Z$ is the graded object concentrated in degree $n$ with value $A$ and $m\neq n$, then $Z(m)$ is an initial object of $C$. If $Z$ is the graded tensor unit of $C$ with degrees in $M$ and $m+n\neq n$, then $Z(m)$ is an initial object of $C$.
+\end{lemma}
+
+\begin{lemma}\label{gradedhom}
+Let $C$ be a monoidal category with coproducts, let $M$ be an additive monoid, let $(X_i)_{i\in M}$ be a family of elements of $C$, let $(Y_i)_{i\in M}$ be a family of elements of $C$, let $(f_i\colon X_i\to X_i)_{i\in M}$ be a family of morphisms, let $(g_i\colon Y_i\to Y_i)_{i\in M}$ be a family of morphisms and let $n\in M$. Suppose that $f(i)=\mathrm{id}_{X(i)}$ and $g(i)=\mathrm{id}_{Y(i)}$ for every $i\in M$. Then the graded tensor product of $f$ and $g$ in degree $n$ is an isomorphism.
+\end{lemma}
+
+\end{document}

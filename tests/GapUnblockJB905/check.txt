@@ -1,0 +1,9 @@
+tests/GapUnblockJB905/article.tex:15:69: info: claim 0: \forall X\in \mathrm{Type},\ \operatorname{SmallCategory}(X)\Rightarrow \forall y\in \operatorname{JBOpenOverlapOf}(X),\ \operatorname{openOverlapPairwise}(y)
+tests/GapUnblockJB905/article.tex:19:69: info: claim 1: \forall X\in \mathrm{Type},\ \operatorname{SmallCategory}(X)\Rightarrow \forall y\in \operatorname{JBOpenOverlapOf}(X),\ \operatorname{openOverlapPreserving}(y)
+tests/GapUnblockJB905/article.tex:23:69: info: claim 2: \forall X\in \mathrm{Type},\ \operatorname{SmallCategory}(X)\Rightarrow \forall y\in \operatorname{JBOpenOverlapOf}(X),\ \operatorname{openOverlapFirst}(y)
+tests/GapUnblockJB905/article.tex:27:69: info: claim 3: \forall X\in \mathrm{Type},\ \operatorname{SmallCategory}(X)\Rightarrow \forall y\in \operatorname{JBOpenOverlapOf}(X),\ \operatorname{openOverlapSecond}(y)
+tests/GapUnblockJB905/article.tex:31:69: info: claim 4: \forall X\in \mathrm{Type},\ \operatorname{SmallCategory}(X)\Rightarrow \forall y\in \operatorname{JBOpenOverlapOf}(X),\ \operatorname{openOverlapIntegral}(y)
+tests/GapUnblockJB905/article.tex:35:69: info: claim 5: \forall X\in \mathrm{Type},\ \operatorname{SmallCategory}(X)\Rightarrow \forall y\in \operatorname{JBOpenOverlapOf}(X),\ \operatorname{openOverlapProduct}(y)
+tests/GapUnblockJB905/article.tex: 0 definitions, 6 claims
+  results: 12 compiled, 0 failed, 0 prose (of 12)
+  all: 12 compiled, 0 failed, 0 prose (of 12)

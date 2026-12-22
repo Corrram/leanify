@@ -1,0 +1,22 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): the types of topology, geometry, analysis and measure theory that entries of the ledger need (checkpoint 474, batch JB474)
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Limits under conjugation and modulus}
+
+\begin{lemma}\label{norm}
+Let $z$ be a complex Cauchy sequence. Then the limit of the complex moduli of $z$ equals the modulus of the complex limit of $z$.
+\end{lemma}
+
+\begin{lemma}\label{conj}
+Let $z$ be a complex Cauchy sequence. Then $z$ is compatible with conjugation at the limit.
+\end{lemma}
+
+\end{document}

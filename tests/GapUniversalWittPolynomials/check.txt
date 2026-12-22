@@ -1,0 +1,8 @@
+tests/GapUniversalWittPolynomials/article.tex:8:26: info: claim 0: \forall x\in \operatorname{PrimeCoordinate},\ \operatorname{CoordinateNoConstant}(\operatorname{IntegralGhostPolynomial}(x))
+tests/GapUniversalWittPolynomials/article.tex:12:26: info: claim 1: \forall x\in \operatorname{PrimeCoordinate}\text{ with }\operatorname{PrimeInitial}(x),\ \operatorname{CoordinateIsZero}(\operatorname{ShiftPolynomial}(x))
+tests/GapUniversalWittPolynomials/article.tex:16:26: info: claim 2: \forall x\in \operatorname{PrimeCoordinate},\ \operatorname{WittRationalization}(\operatorname{IntegralFrobeniusPolynomial}(x))=\operatorname{RationalFrobeniusPolynomial}(x)
+tests/GapUniversalWittPolynomials/article.tex:20:26: info: claim 3: \forall x\in \operatorname{PrimeCoordinate},\ \operatorname{WittBinaryBound}(\operatorname{WittBinarywittPolyProd}(x))(x)
+tests/GapUniversalWittPolynomials/article.tex:24:26: info: claim 4: \forall x\in \operatorname{PrimeCoordinate},\ \operatorname{WittBinaryBound}(\operatorname{WittBinarypolyOfInterest}(x))(x)
+tests/GapUniversalWittPolynomials/article.tex: 0 definitions, 5 claims
+  results: 10 compiled, 0 failed, 0 prose (of 10)
+  all: 10 compiled, 0 failed, 0 prose (of 10)

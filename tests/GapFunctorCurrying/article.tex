@@ -1,0 +1,19 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+\section{Currying natural transformations}
+
+\begin{lemma}\label{binary}
+Let $C$ be a category and let $A$ be a binary diagram transformation on $C$.
+Then the uncurried transformation of the curried transformation of $A$ equals $A$.
+\end{lemma}
+
+\begin{lemma}\label{curried}
+Let $C$ be a category and let $A$ be a curried diagram transformation on $C$.
+Then the curried transformation of the uncurried transformation of $A$ equals $A$.
+\end{lemma}
+
+\end{document}

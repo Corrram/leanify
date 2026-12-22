@@ -1,0 +1,26 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): Rows about categories, homological algebra and schemes that are said through a device (agent VD): universal sections, right homology data, extensions of complexes.
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Rows said through a device, batch VD: universal sections, right homology data, extensions of complexes}
+
+\begin{lemma}\label{universalsection}
+Let $C$ be a category and let $F$ be a presheaf of sets over $C$. Let $X,Y\in C$, let $x$ be a universal section of $F$ and let $y\in F$. If the fibre index of $x$ is $X$ and the fibre index of $y$ is $Y$, then there is a morphism $f\colon Y\to X$ such that the presheaf restriction of $x$ along $f$ is $y$.
+\end{lemma}
+
+\begin{lemma}\label{rightexactright}
+Let $C$ and $D$ be categories with zero morphisms, let $Q,H,X,Y,Z\in C$, let $p\colon Y\to Q$, $m\colon H\to Q$, $f\colon X\to Y$ and $g\colon Y\to Z$ be morphisms and let $F\colon C\to D$ be a functor. If $F$ is preserving homology and $p$ is right-homology-forming beside $m$ for $f$ and $g$, then $F$ is right-homology-exact between the data $p$ and $m$ and the complex $f$ and $g$.
+\end{lemma}
+
+\begin{lemma}\label{complexes}
+Let $C$ be an abelian category, let $p$ be an integer, let $n$ be a nonnegative integer, let $K$ be a chain complex in $C$ and let $L$ be a cochain complex in $C$. Then the homology comparison of the extension of $K$ below degree $p$ in degree $n$ is an isomorphism. Then the cycles comparison of the extension of $K$ below degree $p$ in degree $n$ is an isomorphism. Then the extension of $K$ below degree $p$ is concentrated in degrees at most $p$. Then the stupid truncation of $L$ in degrees at most $p$ is concentrated in degrees at most $p$. Then the stupid truncation of $L$ in degrees at least $p$ is concentrated in degrees at least $p$.
+\end{lemma}
+
+\end{document}

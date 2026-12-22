@@ -1,0 +1,30 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): Rows of the ledger (full Mathlib support, round 1, batch JC2): matroids given by their bases or independent sets, direct sums, bonds and bridges, cyclically reduced words, cyclic words, binary trees.
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Bases, bonds and words, batch JC2}
+
+\begin{lemma}\label{m2indeps}
+Let $X$ be a set, let $M$ be a matroid on $X$ and let $\mathcal{I}$ be a set of subsets of $X$. If $\mathcal{I}$ equals the set of the independent sets of $M$, then the matroid on $X$ with the set of independent sets $\mathcal{I}$ equals $M$.
+\end{lemma}
+
+\begin{lemma}\label{g2simple}
+Let $V$ and $E$ be sets, let $G$ be a multigraph on $V$ with edges in $E$. If $G$ is simple, then $G$ is loopless.
+\end{lemma}
+
+\begin{lemma}\label{g2cut}
+Let $V$ and $E$ be sets, let $G$ be a multigraph on $V$ with edges in $E$ and let $\mathcal{B}$ be a set of subsets of $E$. Let $\mathcal{C}$ be a set of subsets of $E$. If $\mathcal{B}$ equals the set of the bonds of $G$ and $\mathcal{C}$ equals the set of the edge cuts of $G$, then $\mathcal{B}\subseteq\mathcal{C}$.
+\end{lemma}
+
+\begin{lemma}\label{w2red}
+Let $X$ be a set and let $w$ be a group word over $X$. If $w$ is cyclically reduced, then $w$ is reduced.
+\end{lemma}
+
+\end{document}

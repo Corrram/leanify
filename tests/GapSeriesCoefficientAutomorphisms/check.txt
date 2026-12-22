@@ -1,0 +1,11 @@
+tests/GapSeriesCoefficientAutomorphisms/article.tex:8:138: info: claim 0: \forall X\in \mathrm{Type},\ \operatorname{Monoid}(X)\Rightarrow \forall Y\in \mathrm{Type},\ \operatorname{CommRing}(Y)\Rightarrow \operatorname{MulAutoCoeffAdd}=\operatorname{MulAutoCoeffAlgebra}
+tests/GapSeriesCoefficientAutomorphisms/article.tex:12:138: info: claim 1: \forall X\in \mathrm{Type},\ \operatorname{Monoid}(X)\Rightarrow \forall Y\in \mathrm{Type},\ \operatorname{CommRing}(Y)\Rightarrow \operatorname{MulAutoCoeffRing}=\operatorname{MulAutoCoeffAlgebra}
+tests/GapSeriesCoefficientAutomorphisms/article.tex:16:138: info: claim 2: \forall X\in \mathrm{Type},\ \operatorname{Monoid}(X)\Rightarrow \forall Y\in \mathrm{Type},\ \operatorname{CommRing}(Y)\Rightarrow \operatorname{MulAutoCoeffAut}=\operatorname{MulAutoCoeffAlgebra}
+tests/GapSeriesCoefficientAutomorphisms/article.tex:20:138: info: claim 3: \forall X\in \mathrm{Type},\ \operatorname{Monoid}(X)\Rightarrow \forall Y\in \mathrm{Type},\ \operatorname{CommRing}(Y)\Rightarrow \operatorname{MulAutoCoeffHom}=\operatorname{MulAutoCoeffAlgebra}
+tests/GapSeriesCoefficientAutomorphisms/article.tex:24:158: info: claim 4: \forall X\in \mathrm{Type},\ \operatorname{AddMonoid}(X)\Rightarrow \forall Y\in \mathrm{Type},\ \operatorname{CommRing}(Y)\Rightarrow \operatorname{AddAutoCoeffAdd}=\operatorname{AddAutoCoeffAlgebra}
+tests/GapSeriesCoefficientAutomorphisms/article.tex:28:158: info: claim 5: \forall X\in \mathrm{Type},\ \operatorname{AddMonoid}(X)\Rightarrow \forall Y\in \mathrm{Type},\ \operatorname{CommRing}(Y)\Rightarrow \operatorname{AddAutoCoeffRing}=\operatorname{AddAutoCoeffAlgebra}
+tests/GapSeriesCoefficientAutomorphisms/article.tex:32:158: info: claim 6: \forall X\in \mathrm{Type},\ \operatorname{AddMonoid}(X)\Rightarrow \forall Y\in \mathrm{Type},\ \operatorname{CommRing}(Y)\Rightarrow \operatorname{AddAutoCoeffAut}=\operatorname{AddAutoCoeffAlgebra}
+tests/GapSeriesCoefficientAutomorphisms/article.tex:36:158: info: claim 7: \forall X\in \mathrm{Type},\ \operatorname{AddMonoid}(X)\Rightarrow \forall Y\in \mathrm{Type},\ \operatorname{CommRing}(Y)\Rightarrow \operatorname{AddAutoCoeffHom}=\operatorname{AddAutoCoeffAlgebra}
+tests/GapSeriesCoefficientAutomorphisms/article.tex: 0 definitions, 8 claims
+  results: 24 compiled, 0 failed, 0 prose (of 24)
+  all: 24 compiled, 0 failed, 0 prose (of 24)

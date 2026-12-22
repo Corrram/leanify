@@ -1,0 +1,19 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+\begin{lemma}\label{jbtapeupdate}
+Let $x$ be a tape symbol replacement instruction. Then $x$ is writing before the final head move.
+\end{lemma}
+
+\begin{lemma}\label{jbtapeload}
+Let $x$ be a tape register instruction. Then $x$ is updating only the register before halting.
+\end{lemma}
+
+\begin{lemma}\label{jbtapetest}
+Let $x$ be a tape branching instruction. Then $x$ is branching on the scanned symbol and register.
+\end{lemma}
+
+\end{document}

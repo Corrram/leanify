@@ -1,0 +1,24 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+\section{Specified inverses and image lifts}
+
+\begin{lemma}\label{monic}
+Let $C$ be a category and let $X,Y\in C$. Let $f\colon X\to Y$ be a morphism.
+Let $A$ be a monic splitting of $f$. Then $A$ is split on the left.
+\end{lemma}
+
+\begin{lemma}\label{epic}
+Let $C$ be a category and let $X,Y\in C$. Let $f\colon X\to Y$ be a morphism.
+Let $A$ be an epic splitting of $f$. Then $A$ is split on the right.
+\end{lemma}
+
+\begin{lemma}\label{lift}
+Let $C$ be a category and let $X,Y\in C$. Let $f\colon X\to Y$ be a morphism.
+Let $A$ be an image factorization of $f$. Then $A$ is compatible with every mono factorization.
+\end{lemma}
+
+\end{document}

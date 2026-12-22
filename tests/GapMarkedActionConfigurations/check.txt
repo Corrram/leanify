@@ -1,0 +1,5 @@
+tests/GapMarkedActionConfigurations/article.tex:8:94: info: claim 0: \forall X\in \mathrm{Type},\ \operatorname{Group}(X)\Rightarrow \operatorname{MulMarkedConfigurationRestrict}=\operatorname{MulMarkedConfigurationEvaluate}
+tests/GapMarkedActionConfigurations/article.tex:12:99: info: claim 1: \forall X\in \mathrm{Type},\ \operatorname{AddGroup}(X)\Rightarrow \operatorname{AddMarkedConfigurationRestrict}=\operatorname{AddMarkedConfigurationEvaluate}
+tests/GapMarkedActionConfigurations/article.tex: 0 definitions, 2 claims
+  results: 4 compiled, 0 failed, 0 prose (of 4)
+  all: 4 compiled, 0 failed, 0 prose (of 4)

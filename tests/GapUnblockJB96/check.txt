@@ -1,0 +1,6 @@
+tests/GapUnblockJB96/article.tex:15:107: info: claim 0: \forall X\in \mathrm{Type},\ \operatorname{MetricSpace}(X)\Rightarrow \forall y\in \operatorname{JBSnowflakeOf}(X),\ \forall z\in \mathbb{R}\text{ with }z=\operatorname{snowExponent}(y),\ 0<z\land z\le 1
+tests/GapUnblockJB96/article.tex:19:115: info: claim 1: \forall X\in \mathrm{Type},\ \operatorname{MetricSpace}(X)\Rightarrow \forall y\in \operatorname{JBTauFamilyOf}(X),\ \forall z\in \mathbb{R}\text{ with }z=\operatorname{selectionFactor}(y),\ 1<z
+tests/GapUnblockJB96/article.tex:23:75: info: claim 2: \forall X\in \mathrm{Type},\ \operatorname{MetricSpace}(X)\Rightarrow \forall y\in \operatorname{JBTauFamilyOf}(X),\ \operatorname{radiusBound}(\operatorname{tauUnderlying}(y))=\operatorname{tauBound}(y)
+tests/GapUnblockJB96/article.tex: 0 definitions, 3 claims
+  results: 11 compiled, 0 failed, 0 prose (of 11)
+  all: 11 compiled, 0 failed, 0 prose (of 11)

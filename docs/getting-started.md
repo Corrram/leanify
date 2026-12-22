@@ -1,6 +1,6 @@
 # Tutorial: one note, from a draft to a certificate
 
-This tutorial takes a one-page note through every step by hand. The draft,
+Follow three stages by hand. [Compile the draft](#compile-the-draft), [clarify the statements](#clarify-the-statements), then [verify and share](#verify-and-share). The draft,
 [`examples/Demo/draft.tex`](../examples/Demo/draft.tex), has four mistakes of the kind
 that reach referees, and each is caught at a different step:
 
@@ -15,7 +15,9 @@ The finished note is [`examples/Demo/article.tex`](../examples/Demo/article.tex)
 only want the result for your own article, `leanify certify article.tex` does steps 1, 4
 and 5 in one command: see the [quick start](quickstart.md).
 
-## 1. Set up a project
+## Compile the draft
+
+### 1. Set up a project
 
 Install Lean with [elan](https://github.com/leanprover/elan). Then create a
 folder for the project with two files.
@@ -45,7 +47,7 @@ lake update
 
 The first `lake exe leanify` builds the checker (a few minutes, once).
 
-## 2. Write the article
+### 2. Write the article
 
 Put the article in a folder named after it, here `Note/article.tex`. The folder
 name becomes the Lean namespace. Load the usual packages and `leanify.sty`
@@ -119,7 +121,9 @@ In the language of the introduction, among all rectangles of area one the square
 % … the result among the inequalities between means, with references
 ```
 
-## 3. Check while you write
+## Clarify the statements
+
+### 3. Check while you write
 
 ```sh
 lake exe leanify check Note/article.tex
@@ -176,7 +180,9 @@ Every sentence of the results and proofs now has a reading.
 [`leanify_suggest.py`](reference.md#leanify_suggestpy) lets a model propose a rewrite of a
 sentence without a reading.
 
-## 4. Generate the Lean files
+## Verify and share
+
+### 4. Generate the Lean files
 
 ```sh
 lake exe leanify init Note/article.tex
@@ -230,7 +236,7 @@ theorem satisfied0 : satisfiable0 := by
 Here one positive number is enough: `leanify_values 1` in place of the two lines gives
 the value `1` to `x` and proves `0<1`.
 
-## 5. Build: the definitions must make sense
+### 5. Build: the definitions must make sense
 
 ```sh
 lake build Note.Certified
@@ -270,7 +276,7 @@ The certificate is built, and it covers the definition only: a proof that
 still uses `sorry` leaves its claim unverified. You can certify an article
 while its proofs are being written.
 
-## 6. Prove the claims
+### 6. Prove the claims
 
 Replace each `sorry` by a proof. Most proof steps are routine, and
 [`leanify_prove.py`](reference.md#leanify_provepy) proves those with standard tactics, and
@@ -342,7 +348,7 @@ Note/article.tex:81:1: warning: proof step (claim 6) compiled but not verified: 
 
 The web reader shows the same: the [live demo](demo.md) has the reader of this draft.
 
-## 7. Fix the statement
+### 7. Fix the statement
 
 The theorem should say `$f(x)\ge2$`. After the edit, `prepare` and the
 original proof of the theorem (with `refute2` removed):
@@ -355,7 +361,7 @@ Every claim of the note is now derived in the text: each sentence of every proof
 follows from what it cites, and each result from its proof.
 [`examples/Demo/Proofs.lean`](../examples/Demo/Proofs.lean) has all the proofs.
 
-## 8. Read and share the result
+### 8. Read and share the result
 
 * **The PDF.** Without an option, the typeset article is unchanged, which is what you
   submit. `\usepackage[status]{leanify}` puts the status of every labelled result in the
@@ -371,7 +377,7 @@ follows from what it cites, and each result from its proof.
 * **The diagnostics.** `leanify_diagnostics.py … --verified` exits with an error unless
   every compiled claim is verified, so it can gate CI.
 
-## 9. Check in CI
+### 9. Check in CI
 
 ```yaml
 name: Leanify

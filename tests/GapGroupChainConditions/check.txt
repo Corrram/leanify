@@ -1,0 +1,5 @@
+tests/GapGroupChainConditions/article.tex:8:31: info: claim 0: \forall x\in \operatorname{GroupChainOne}\text{ with }\operatorname{GroupChainOneBoundary}(x),\ \operatorname{GroupChainOneCycle}(x)
+tests/GapGroupChainConditions/article.tex:12:31: info: claim 1: \forall x\in \operatorname{GroupChainTwo}\text{ with }\operatorname{GroupChainTwoBoundary}(x),\ \operatorname{GroupChainTwoCycle}(x)
+tests/GapGroupChainConditions/article.tex: 0 definitions, 2 claims
+  results: 4 compiled, 0 failed, 0 prose (of 4)
+  all: 4 compiled, 0 failed, 0 prose (of 4)

@@ -1,0 +1,9 @@
+tests/GapCopiesData/article.tex:8:102: info: claim 0: \forall X\in \mathrm{Type},\ \operatorname{PartialOrder}(X)\Rightarrow \forall y\in X,\ \forall z\in \operatorname{DualPointOf}(X)\text{ with }z=\operatorname{IntoDualPoint}(y),\ \operatorname{FromDualPoint}(z)=y
+tests/GapCopiesData/article.tex:12:92: info: claim 1: \forall X\in \mathrm{Type},\ \operatorname{Monoid}(X)\Rightarrow \forall y\in X,\ \forall z\in \operatorname{OppositePointOf}(X)\text{ with }z=\operatorname{IntoOppositePoint}(y),\ \operatorname{FromOppositePoint}(z)=y
+tests/GapCopiesData/article.tex:16:90: info: claim 2: \forall X\in \mathrm{Type},\ \operatorname{Monoid}(X)\Rightarrow \forall y\in X,\ \forall z\in \operatorname{AdditivePointOf}(X)\text{ with }z=\operatorname{IntoAdditivePoint}(y),\ \operatorname{FromAdditivePoint}(z)=y
+tests/GapCopiesData/article.tex:20:106: info: claim 3: \forall X\in \mathrm{Type},\ \operatorname{AddMonoid}(X)\Rightarrow \forall y\in X,\ \forall z\in \operatorname{MultiplicativePointOf}(X)\text{ with }z=\operatorname{IntoMultiplicativePoint}(y),\ \operatorname{FromMultiplicativePoint}(z)=y
+tests/GapCopiesData/article.tex:24:93: info: claim 4: \forall X\in \mathrm{Type},\ \operatorname{Group}(X)\Rightarrow \forall y\in X,\ \forall z\in \operatorname{ConjugatingPointOf}(X)\text{ with }z=\operatorname{IntoConjugatingPoint}(y),\ \operatorname{FromConjugatingPoint}(z)=y
+tests/GapCopiesData/article.tex:28:90: info: claim 5: \forall X\in \mathrm{Type},\ \forall y\in \operatorname{SetEndOf}(X),\ \forall z\in \operatorname{SetEndOf}(X),\ \forall s\in X\to X,\ \forall t\in X\to X\text{ with }z=\operatorname{EndSquare}(y)\land s=\operatorname{EndFunction}(y)\land t=\operatorname{EndFunction}(z),\ t=(a\mapsto s(s(a)))
+tests/GapCopiesData/article.tex: 0 definitions, 6 claims
+  results: 13 compiled, 0 failed, 0 prose (of 13)
+  all: 13 compiled, 0 failed, 0 prose (of 13)

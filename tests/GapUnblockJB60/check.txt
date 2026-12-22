@@ -1,0 +1,4 @@
+tests/GapUnblockJB60/article.tex:15:165: info: claim 0: \forall X\in \mathrm{Type},\ \operatorname{SmallCategory}(X)\Rightarrow \forall y\in X,\ \forall z\in \operatorname{JFPresieveOf}(X)\text{ with }\operatorname{PresieveOn}(y)(z),\ \forall s\in \operatorname{JBSetPresheafOf}(X),\ \forall t\in \operatorname{JBElementsOf}(X)\text{ with }\operatorname{elementsFor}(s)(t)\land \operatorname{elementsOver}(z)(t),\ \operatorname{amalgamation}(t)\Rightarrow \operatorname{compatibleFamily}(t)
+tests/GapUnblockJB60/article.tex: 0 definitions, 1 claims
+  results: 5 compiled, 0 failed, 0 prose (of 5)
+  all: 5 compiled, 0 failed, 0 prose (of 5)

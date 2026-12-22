@@ -1,0 +1,22 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): Homological algebra and simplicial sets (agent JE, checkpoint 3): extra degeneracies.
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Homological algebra, batch JE: extra degeneracies}
+
+\begin{lemma}\label{edconst}
+Let $C$ be a category. Let $X$ and $Y$ be augmented simplicial objects in $C$. Let $A\in C$. Let $n$ be a nonnegative integer. If $X$ is the constant augmented simplicial object at $A$, then $X$ has an extra degeneracy. If $X$ has an extra degeneracy and $X$ is isomorphic to $Y$, then $Y$ has an extra degeneracy. If $X$ has an extra degeneracy, then the augmentation of $X$ in degree $n$ is a split epimorphism.
+\end{lemma}
+
+\begin{lemma}\label{edmap}
+Let $C$ and $D$ be categories. Let $F\colon C\to D$ be a functor. Let $X$ be an augmented simplicial object in $C$. If $X$ has an extra degeneracy, then the image of $X$ under $F$ has an extra degeneracy.
+\end{lemma}
+
+\end{document}

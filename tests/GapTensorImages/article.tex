@@ -1,0 +1,29 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+\section{Images of tensor products}
+
+\begin{lemma}\label{pairbefore}
+Let $C$ be a monoidal category and let $S$ be a tensor pair in $C$.
+Then the tensor of images of $S$ equals the value of the tensor bifunctor before composition of $S$.
+\end{lemma}
+
+\begin{lemma}\label{pairafter}
+Let $C$ be a monoidal category and let $S$ be a tensor pair in $C$.
+Then the image of the tensor of $S$ equals the value of the tensor bifunctor after composition of $S$.
+\end{lemma}
+
+\begin{lemma}\label{associatebefore}
+Let $C$ be a monoidal category and let $S$ be a tensor triple in $C$.
+Then the lax associator for the tensor of images of $S$ equals the oplax associator for the tensor of images of $S$.
+\end{lemma}
+
+\begin{lemma}\label{associateafter}
+Let $C$ be a monoidal category and let $S$ be a tensor triple in $C$.
+Then the lax associator for the image of the tensor of $S$ equals the oplax associator for the image of the tensor of $S$.
+\end{lemma}
+
+\end{document}

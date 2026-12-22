@@ -1,0 +1,22 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): the types of topology, geometry, analysis and measure theory that entries of the ledger need (checkpoint 215, batch JB215)
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Centered covariance}
+
+\begin{lemma}\label{centered}
+Let $E$ be an inner product space and let $z$ be a second moment datum on $E$. Then the centered covariance value of $z$ equals the centered product integral of $z$.
+\end{lemma}
+
+\begin{lemma}\label{positive}
+Let $E$ be an inner product space and let $z$ be a second moment datum on $E$. Then $z$ is nonnegative in the first covariance direction.
+\end{lemma}
+
+\end{document}

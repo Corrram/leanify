@@ -1,0 +1,10 @@
+tests/GapCongruenceProjections/article.tex:8:79: info: claim 0: \forall X\in \mathrm{Type},\ \operatorname{Monoid}(X)\Rightarrow \forall y\in \operatorname{ChosenMultiplicativeCongruence}(X),\ \operatorname{EquivalenceRelationRefl}(\operatorname{MultiplicativeCongruenceRelation}(y))
+tests/GapCongruenceProjections/article.tex:12:83: info: claim 1: \forall X\in \mathrm{Type},\ \operatorname{AddMonoid}(X)\Rightarrow \forall y\in \operatorname{ChosenAdditiveCongruence}(X),\ \operatorname{EquivalenceRelationRefl}(\operatorname{AdditiveCongruenceRelation}(y))
+tests/GapCongruenceProjections/article.tex:16:67: info: claim 2: \forall X\in \mathrm{Type},\ \operatorname{Ring}(X)\Rightarrow \forall y\in \operatorname{ChosenRingCongruence}(X),\ \operatorname{EquivalenceRelationRefl}(\operatorname{MultiplicativeCongruenceRelation}(\operatorname{RingCongruenceCon}(y)))
+tests/GapCongruenceProjections/article.tex:20:67: info: claim 3: \forall X\in \mathrm{Type},\ \operatorname{Ring}(X)\Rightarrow \forall y\in \operatorname{ChosenRingCongruence}(X),\ \operatorname{EquivalenceRelationRefl}(\operatorname{AdditiveCongruenceRelation}(\operatorname{RingCongruenceAddCon}(y)))
+tests/GapCongruenceProjections/article.tex:24:61: info: claim 4: \forall X\in \mathrm{Type},\ \operatorname{Field}(X)\Rightarrow \forall y\in \operatorname{ChosenSubfield}(X),\ \exists s\in X,\ \operatorname{ChosenSubfieldForget}(y)(s)
+tests/GapCongruenceProjections/article.tex:28:80: info: claim 5: \forall X\in \mathrm{Type},\ \operatorname{CommRing}(X)\Rightarrow \forall y\in \operatorname{ChosenRingPreordering}(X),\ \exists s\in X,\ \operatorname{ChosenRingPreorderingForget}(y)(s)
+tests/GapCongruenceProjections/article.tex:32:69: info: claim 6: \forall X\in \mathrm{Type},\ \operatorname{Ring}(X)\Rightarrow \forall y\in \operatorname{ChosenNonUnitalSubring}(X),\ \exists s\in X,\ \operatorname{ChosenNonUnitalSubringForget}(y)(s)
+tests/GapCongruenceProjections/article.tex: 0 definitions, 7 claims
+  results: 21 compiled, 0 failed, 0 prose (of 21)
+  all: 21 compiled, 0 failed, 0 prose (of 21)

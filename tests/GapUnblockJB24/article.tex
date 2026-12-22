@@ -1,0 +1,94 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): the types of topology, geometry, analysis and measure theory that entries of the ledger need (checkpoint 3, batch JB3)
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Types of geometry, analysis and measure theory}
+
+\begin{lemma}\label{lrspsh}
+Let $X$ and $Y$ be locally ringed spaces. Let $f\colon X\to Y$ be a morphism. If the morphism of presheafed spaces underlying $f$ is an open immersion and the underlying continuous map of $f$ is an epimorphism, then $f$ is an isomorphism.
+\end{lemma}
+
+\begin{lemma}\label{giryiso}
+Let $X$ and $Y$ be objects of the category of measurable spaces. Let $f\colon X\to Y$ be a morphism. If $f$ is an isomorphism, then the pushforward morphism of $f$ is an isomorphism.
+\end{lemma}
+
+\begin{lemma}\label{boreliso}
+Let $X$ and $Y$ be objects of the category of topological spaces. Let $f\colon X\to Y$ be a morphism. If $f$ is an isomorphism, then the Borel measurable map of $f$ is an isomorphism.
+\end{lemma}
+
+\begin{lemma}\label{diracnotiso}
+Let $X$ be an object of the category of measurable spaces. Then the Dirac morphism of $X$ is not an isomorphism.
+\end{lemma}
+
+\begin{lemma}\label{infinitesimalsum}
+Let $x$ and $y$ be hyperreal numbers. If $x$ is infinitesimal and $y$ is infinitesimal, then $x+y$ is infinitesimal.
+\end{lemma}
+
+\begin{lemma}\label{infinitesimalstandard}
+Let $x$ be a hyperreal number. Suppose that $x$ is finite. Then $x$ is infinitesimal if and only if the standard part of $x$ is $0$.
+\end{lemma}
+
+\begin{lemma}\label{infinitesimalfinite}
+Let $x$ be a hyperreal number. If $x$ is infinitesimal, then $x$ is finite.
+\end{lemma}
+
+\begin{lemma}\label{standardpartreal}
+Let $r$ be a real number. Then the standard part of the hyperreal number of $r$ is $r$.
+\end{lemma}
+
+\begin{lemma}\label{standardpartinfinitesimal}
+Let $x$ and $y$ be hyperreal numbers. Suppose that $x$ is finite and $y$ is infinitesimal. Let $z$ be a hyperreal number with $z=x+y$. Then the standard part of $z$ is the standard part of $x$.
+\end{lemma}
+
+\begin{lemma}\label{omegainfinite}
+Let $x$ be a hyperreal number. If $x$ is the class of the sequence of natural numbers in the hyperreal numbers, then $x$ is not finite.
+\end{lemma}
+
+\begin{lemma}\label{hyperseq}
+Let $(a_n)_{n\in\mathbb{N}}$ be a sequence of real numbers. Suppose that $a_n\to0$ as $n\to\infty$. Then the hyperreal number of the sequence $a$ is infinitesimal.
+\end{lemma}
+
+\begin{lemma}\label{ghisometric}
+Let $X$ and $Y$ be nonempty compact metric spaces. Let $f\colon X\to Y$ be a map. If $f$ is an isometry and $f$ is surjective, then the isometry class of $X$ is the isometry class of $Y$.
+\end{lemma}
+
+\begin{lemma}\label{ghcompactsubset}
+Let $X$ be a nonempty compact metric space. Let $A$ be a subset of $X$. If $A=X$, then the isometry class of the compact subset $A$ is the isometry class of $X$.
+\end{lemma}
+
+\begin{lemma}\label{ghclass}
+Let $X$ and $Y$ be nonempty compact metric spaces. Suppose that the isometry class of $X$ is the isometry class of $Y$. If $X$ is finite, then $Y$ is finite.
+\end{lemma}
+
+\begin{lemma}\label{cellcompact}
+Let $X$ be a topological space. Let $C$ be a subset of $X$. Let $K$ be a CW structure on $C$. Let $e$ be a closed cell of $K$. Then $e$ is compact.
+\end{lemma}
+
+\begin{lemma}\label{cellsubset}
+Let $X$ be a topological space. Let $C$ be a subset of $X$. Let $K$ be a CW structure on $C$. Let $e$ be an open cell of $K$. Then $e\subseteq C$.
+\end{lemma}
+
+\begin{lemma}\label{celldisjoint}
+Let $X$ be a topological space. Let $C$ be a subset of $X$. Let $K$ be a CW structure on $C$. Let $e$ and $f$ be open cells of $K$. If $e\cap f\ne\emptyset$, then $e=f$.
+\end{lemma}
+
+\begin{lemma}\label{cellboundarycompact}
+Let $X$ be a topological space. Let $C$ be a subset of $X$. Let $K$ be a CW structure on $C$. Let $e$ be a subset of $X$. If $e$ is the boundary of a cell of $K$, then $e$ is compact.
+\end{lemma}
+
+\begin{lemma}\label{cellzero}
+Let $X$ be a topological space. Let $C$ be a subset of $X$. Let $K$ be a CW structure on $C$. Let $e$ be a closed cell of $K$. If $e$ is of dimension $0$ in $K$, then $e$ is an open cell of $K$.
+\end{lemma}
+
+\begin{lemma}\label{cellboundaryempty}
+Let $X$ be a topological space. Let $C$ be a subset of $X$. Let $K$ be a CW structure on $C$. Let $e$ be a subset of $X$. If $e$ is the boundary of a cell of $K$, then $e\subseteq C$.
+\end{lemma}
+
+\end{document}

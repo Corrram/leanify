@@ -1,0 +1,5 @@
+tests/GapInertiaAndCoideals/article.tex:8:131: info: claim 0: \forall X\in \mathrm{Type},\ \operatorname{Group}(X)\Rightarrow \forall Y\in \mathrm{Type},\ \operatorname{Ring}(Y)\Rightarrow \forall z\in \operatorname{IdealActionInput}(X)(Y),\ \forall s\in X,\ \operatorname{IdealActionTrivial}(z)\Rightarrow \operatorname{IdealInertiaElements}(z)(s)
+tests/GapInertiaAndCoideals/article.tex:12:126: info: claim 1: \forall X\in \mathrm{Type},\ \operatorname{CommRing}(X)\Rightarrow \forall y\in \operatorname{CoalgebraSubspace}(X),\ \forall z\in \operatorname{CoalgebraSubspacePoint}(X)\text{ with }\operatorname{CoalgebraSubspaceVectorOf}(y)(z),\ \operatorname{SubspaceCoideal}(y)\Rightarrow \operatorname{SubspaceCounit}(z)=0
+tests/GapInertiaAndCoideals/article.tex: 0 definitions, 2 claims
+  results: 7 compiled, 0 failed, 0 prose (of 7)
+  all: 7 compiled, 0 failed, 0 prose (of 7)

@@ -1,0 +1,4 @@
+tests/GapUnblockJB2106/article.tex:15:73: info: claim 0: \forall X\in \mathrm{Type},\ \operatorname{MetricSpace}(X)\Rightarrow \forall y\in \operatorname{JBDeloneRadiiOf}(X),\ \operatorname{deloneRadiiTest0}(y)
+tests/GapUnblockJB2106/article.tex: 0 definitions, 1 claims
+  results: 2 compiled, 0 failed, 0 prose (of 2)
+  all: 2 compiled, 0 failed, 0 prose (of 2)

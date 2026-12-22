@@ -1,0 +1,5 @@
+tests/GapAssociatedCategories/article.tex:10:171: info: claim 0: \forall x\in \operatorname{JFCatSmallOf},\ \forall y\in \operatorname{JFMonCatOf}\text{ with }x=\operatorname{MonoidCategory}(y),\ \operatorname{CatUniqueObj}(x)
+tests/GapAssociatedCategories/article.tex:15:109: info: claim 1: \forall x\in \operatorname{JFCatSmallOf},\ \forall y\in \operatorname{JFSetCatOf}\text{ with }x=\operatorname{PairwiseCategory}(y),\ \operatorname{CatHasObj}(x)\Rightarrow \neg \operatorname{CatThin}(x)
+tests/GapAssociatedCategories/article.tex: 0 definitions, 2 claims
+  results: 8 compiled, 0 failed, 0 prose (of 8)
+  all: 8 compiled, 0 failed, 0 prose (of 8)

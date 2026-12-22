@@ -1,0 +1,5 @@
+tests/GapSchemeImageMaps/article.tex:8:42: info: claim 0: \forall x\in \operatorname{JBSchemeImageFactorization},\ \operatorname{JBSchemeImageFactorizationProperty}(x)
+tests/GapSchemeImageMaps/article.tex:12:46: info: claim 1: \forall x\in \operatorname{JBSchemeImageGluing},\ \operatorname{JBSchemeImageGluingProperty}(x)
+tests/GapSchemeImageMaps/article.tex: 0 definitions, 2 claims
+  results: 4 compiled, 0 failed, 0 prose (of 4)
+  all: 4 compiled, 0 failed, 0 prose (of 4)

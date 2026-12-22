@@ -1,0 +1,42 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): Rows of the ledger (full Mathlib support, the tail, batch JC3): digraphs and the simple graphs under them.
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Digraphs, batch JC3}
+
+\begin{lemma}\label{d3incl}
+Let $X$ be a set, let $D$ be a digraph on $X$ and let $G$ be a simple graph on $X$. Let $x,y\in X$. If $G$ equals the underlying simple graph of $D$, $x$ is joined by an arrow of $D$ to $y$ and $x\neq y$, then $x$ is adjacent to $y$ in $G$.
+\end{lemma}
+
+\begin{lemma}\label{d3strict}
+Let $X$ be a set, let $D$ be a digraph on $X$ and let $G$ be a simple graph on $X$. Let $x,y\in X$. If $G$ equals the simple graph of the two-way arrows of $D$ and $x$ is adjacent to $y$ in $G$, then $y$ is joined by an arrow of $D$ to $x$.
+\end{lemma}
+
+\begin{lemma}\label{d3le}
+Let $X$ be a set, let $D$ be a digraph on $X$ and let $G$ be a simple graph on $X$. Let $H$ be a simple graph on $X$ and let $x,y\in X$. If $G$ equals the underlying simple graph of $D$, $H$ equals the simple graph of the two-way arrows of $D$ and $x$ is adjacent to $y$ in $H$, then $x$ is adjacent to $y$ in $G$.
+\end{lemma}
+
+\begin{lemma}\label{d3complete}
+Let $X$ be a set and let $D$ be a digraph on $X$. Let $F$ be a digraph on $X$. If $D$ equals the complete digraph on $X$, then $F$ is a subgraph of $D$.
+\end{lemma}
+
+\begin{lemma}\label{d3completeloop}
+Let $X$ be a set and let $D$ be a digraph on $X$. Let $x\in X$. If $D$ equals the complete digraph on $X$, then $x$ is joined by an arrow of $D$ to $x$.
+\end{lemma}
+
+\begin{lemma}\label{d3empty}
+Let $X$ be a set and let $D$ be a digraph on $X$. Let $x,y\in X$. If $D$ equals the digraph without arrows on $X$, then $x$ is not joined by an arrow of $D$ to $y$.
+\end{lemma}
+
+\begin{lemma}\label{d3sub}
+Let $X$ be a set and let $D$ be a digraph on $X$. Let $F$ be a subgraph of $D$ and let $x,y\in X$. If $x$ is joined by an arrow of $F$ to $y$, then $x$ is joined by an arrow of $D$ to $y$.
+\end{lemma}
+
+\end{document}

@@ -1,0 +1,5 @@
+tests/GapSparseDescent/article.tex:8:36: info: claim 0: \operatorname{QuotientSparseValue}=\operatorname{OriginalSparseValue}
+tests/GapSparseDescent/article.tex:12:36: info: claim 1: \forall x\in \operatorname{TotalSparseSection},\ \operatorname{SparseAssembly}(\operatorname{SparseDisassembly}(x))=x
+tests/GapSparseDescent/article.tex: 0 definitions, 2 claims
+  results: 4 compiled, 0 failed, 0 prose (of 4)
+  all: 4 compiled, 0 failed, 0 prose (of 4)

@@ -1,0 +1,26 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): Rows about categories, homological algebra and schemes that are said through a device (agent VD): functors, biproducts and coproducts of families.
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Rows said through a device, batch VD: functors, biproducts and coproducts of families}
+
+\begin{lemma}\label{exactdata}
+Let $C$ and $D$ be categories with zero morphisms, let $K,H,X,Y,Z\in C$, let $i\colon K\to Y$, $k\colon K\to H$, $f\colon X\to Y$ and $g\colon Y\to Z$ be morphisms and let $F\colon C\to D$ be a functor. If $F$ is left-homology-exact between the data $i$ and $k$ and the complex $f$ and $g$, then $F$ is preserving zero morphisms. If $F$ is preserving homology and $i$ is left-homology-forming beside $k$ for $f$ and $g$, then $F$ is left-homology-exact between the data $i$ and $k$ and the complex $f$ and $g$.
+\end{lemma}
+
+\begin{lemma}\label{coproductfamily}
+Let $C$ be a category with coproducts, let $X\in C$ and let $I$ be a set. Let $(Y_i)_{i\in I}$ be a family of elements of $C$ and let $(f_i\colon Y_i\to X)_{i\in I}$ be a family of morphisms. If the copairing of the family $f$ is an isomorphism, then $f$ is coproduct-forming.
+\end{lemma}
+
+\begin{lemma}\label{biproductfamily}
+Let $C$ be a category with zero morphisms, let $X\in C$ and let $I$ be a set. Let $(Y_i)_{i\in I}$ be a family of elements of $C$, let $(p_i\colon X\to Y_i)_{i\in I}$ be a family of morphisms and let $(q_i\colon Y_i\to X)_{i\in I}$ be a family of morphisms. If $q$ is biproduct-forming beside $p$, then $p$ is product-forming.
+\end{lemma}
+
+\end{document}

@@ -1,0 +1,66 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): the types of topology, geometry, analysis and measure theory that entries of the ledger need (round 1, batch JB2)
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Types of geometry, analysis and measure theory}
+
+\begin{lemma}\label{sphereset}
+Let $X$ be a metric space. Let $c,x\in X$ and let $r$ be a real number. Let $S$ be the sphere with center $c$ and radius $r$. Then $x\in S$ if and only if $d(x,c)=r$.
+\end{lemma}
+
+\begin{lemma}\label{spheresexternal}
+Let $E$ be an inner product space. Let $c,d\in E$ and let $r$ and $t$ be positive real numbers. Let $S$ be the sphere with center $c$ and radius $r$ and let $T$ be the sphere with center $d$ and radius $t$. If $\|c-d\|=r+t$, then $S$ is externally tangent to the sphere $T$.
+\end{lemma}
+
+\begin{lemma}\label{spheresexternalsymmetric}
+Let $V$ be an inner product space and let $P$ be a euclidean affine space over $V$. Let $S$ and $T$ be subsets of $P$. If $S$ is externally tangent to the sphere $T$, then $T$ is externally tangent to the sphere $S$.
+\end{lemma}
+
+\begin{lemma}\label{spheresinternal}
+Let $E$ be an inner product space. Let $S$ and $T$ be subsets of $E$. If $S$ is internally tangent to the sphere $T$, then $S\cap T\ne\emptyset$.
+\end{lemma}
+
+\begin{lemma}\label{tangenthyperplane}
+Let $E$ be an inner product space. Let $c\in E$ and let $r$ be a real number. Let $S$ be the sphere with center $c$ and radius $r$. Let $p\in E$ with $p\ne c$ and $\|p-c\|=r$. Let $A$ be the hyperplane through $p$ orthogonal to the radius from $c$. Then $A$ is a tangent hyperplane of $S$.
+\end{lemma}
+
+\begin{lemma}\label{tangenthyperplanepoint}
+Let $E$ be an inner product space. Let $S$ be a subset of $E$. Let $A$ be a tangent hyperplane of $S$. Then $S\cap A\ne\emptyset$.
+\end{lemma}
+
+\begin{lemma}\label{commonexternal}
+Let $E$ be an inner product space. Let $S$ and $T$ be subsets of $E$. Let $A$ be a subset of $E$. If $A$ is externally tangent to both $S$ and $T$, then $A$ is a tangent hyperplane of $S$.
+\end{lemma}
+
+\begin{lemma}\label{commonexternalsecond}
+Let $E$ be an inner product space. Let $S$ and $T$ be subsets of $E$. Let $A$ be a subset of $E$. If $A$ is externally tangent to both $S$ and $T$, then $A$ is a tangent hyperplane of $T$.
+\end{lemma}
+
+\begin{lemma}\label{commoninternal}
+Let $E$ be an inner product space. Let $S$ and $T$ be subsets of $E$. Let $A$ be a subset of $E$. If $A$ is internally tangent to both $S$ and $T$, then $A$ is internally tangent to both $T$ and $S$.
+\end{lemma}
+
+\begin{lemma}\label{diametersphere}
+Let $E$ be an inner product space. Let $p,q,x\in E$. Let $S$ be the sphere on the diameter from $p$ to $q$. Then $x\in S$ if and only if $\langle x-p,x-q\rangle=0$.
+\end{lemma}
+
+\begin{lemma}\label{spherepole}
+Let $E$ be an inner product space. Let $c\in E$ and let $r$ be a real number with $r\ne0$. Let $p\in E$ with $p\ne c$. Let $A$ be the hyperplane through $p$ orthogonal to the radius from $c$. Then the pole of $A$ with respect to the sphere with center $c$ and radius $r$ is the inversion of $p$ in the sphere with center $c$ and radius $r$.
+\end{lemma}
+
+\begin{lemma}\label{periodicbernoulli}
+Let $k$ be a positive integer and let $x$ be a real number. Then the periodic Bernoulli function of order $k$ at $x+1$ is the periodic Bernoulli function of order $k$ at $x$.
+\end{lemma}
+
+\begin{lemma}\label{periodicbernoullione}
+Let $x$ be a real number with $0<x<1$. Then the periodic Bernoulli function of order $1$ at $x$ is $x-\frac12$.
+\end{lemma}
+
+\end{document}

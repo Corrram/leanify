@@ -1,0 +1,7 @@
+tests/GapComposedSemiringMorphisms/article.tex:8:57: info: claim 0: \operatorname{MagmaCatHomCompositeVia}=\operatorname{MagmaCatHomCompositeDirect}
+tests/GapComposedSemiringMorphisms/article.tex:12:61: info: claim 1: \operatorname{SemigrpHomCompositeVia}=\operatorname{SemigrpHomCompositeDirect}
+tests/GapComposedSemiringMorphisms/article.tex:16:60: info: claim 2: \operatorname{SemiRingCatHomCompositeVia}=\operatorname{SemiRingCatHomCompositeDirect}
+tests/GapComposedSemiringMorphisms/article.tex:20:72: info: claim 3: \operatorname{CommSemiRingCatHomCompositeVia}=\operatorname{CommSemiRingCatHomCompositeDirect}
+tests/GapComposedSemiringMorphisms/article.tex: 0 definitions, 4 claims
+  results: 8 compiled, 0 failed, 0 prose (of 8)
+  all: 8 compiled, 0 failed, 0 prose (of 8)

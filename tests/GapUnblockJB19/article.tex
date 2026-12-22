@@ -1,0 +1,38 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): the types of topology, geometry, analysis and measure theory that entries of the ledger need (checkpoint 3, batch JB3)
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Types of geometry, analysis and measure theory}
+
+\begin{lemma}\label{stonecechiso}
+Let $X$ and $Y$ be objects of the category of topological spaces. Let $f\colon X\to Y$ be a morphism. If $f$ is an isomorphism, then the morphism of Stone-Cech compactifications induced by $f$ is an isomorphism.
+\end{lemma}
+
+\begin{lemma}\label{chauscover}
+Let $S$ be an object of the category of compact Hausdorff spaces. Then the canonical morphism to $S$ from its extremally disconnected cover is surjective.
+\end{lemma}
+
+\begin{lemma}\label{profcover}
+Let $S$ be an object of the category of profinite spaces. Then the canonical morphism to $S$ from its extremally disconnected cover is surjective.
+\end{lemma}
+
+\begin{lemma}\label{profgiven}
+Let $X$ be a profinite space. If $X$ is finite, then the object of the category of profinite spaces given by $X$ is finite.
+\end{lemma}
+
+\begin{lemma}\label{finiteprof}
+Let $X$ and $Y$ be finite sets and let $f\colon X\to Y$ be a map. If $f$ is surjective, then the morphism of discrete profinite spaces given by $f$ is surjective.
+\end{lemma}
+
+\begin{lemma}\label{finitelight}
+Let $X$ and $Y$ be finite sets and let $f\colon X\to Y$ be a map. If $f$ is injective, then the morphism of discrete light profinite spaces given by $f$ is injective.
+\end{lemma}
+
+\end{document}

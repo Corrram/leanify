@@ -1,0 +1,7 @@
+tests/GapOptionalFibers/article.tex:8:38: info: claim 0: \forall x\in \operatorname{PresentValueSource},\ \operatorname{PresentValueBackward}(\operatorname{PresentValueForward}(x))=x
+tests/GapOptionalFibers/article.tex:12:40: info: claim 1: \forall x\in \operatorname{OptionSectionSource},\ \operatorname{OptionSectionBackward}(\operatorname{OptionSectionForward}(x))=x
+tests/GapOptionalFibers/article.tex:16:47: info: claim 2: \forall x\in \operatorname{OptionSigmaSource},\ \operatorname{OptionSigmaBackward}(\operatorname{OptionSigmaForward}(x))=x
+tests/GapOptionalFibers/article.tex:20:42: info: claim 3: \forall x\in \operatorname{OptionInjectionSource},\ \operatorname{OptionInjectionBackward}(\operatorname{OptionInjectionForward}(x))=x
+tests/GapOptionalFibers/article.tex: 0 definitions, 4 claims
+  results: 8 compiled, 0 failed, 0 prose (of 8)
+  all: 8 compiled, 0 failed, 0 prose (of 8)

@@ -1,0 +1,34 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): Homological algebra and simplicial sets (agent JE, checkpoint 3): exact sequences of a spectral object.
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Homological algebra, batch JE: exact sequences of a spectral object}
+
+\begin{lemma}\label{sxcyc}
+Let $C$ be an abelian category. Let $I$ be a category. Let $E$ be a spectral object in $C$ indexed by $I$. Let $i,j,k\in I$. Let $f\colon i\to j$ and $g\colon j\to k$ be morphisms. Let $X,Y,Z\in C$. Let $u\colon X\to Y$ and $v\colon Y\to Z$ be morphisms. Let $n$ be an integer. Suppose that $u$ is the inclusion of the cycles of $E$ at $f$ and $g$ in degree $n$. Suppose further that $v$ is the connecting morphism of $E$ at $f$ and $g$ from degree $n$ into degree $n+1$. Then $u$ is exact before $v$. Moreover, $v\circ u$ is a zero morphism.
+\end{lemma}
+
+\begin{lemma}\label{sxopc}
+Let $C$ be an abelian category. Let $I$ be a category. Let $E$ be a spectral object in $C$ indexed by $I$. Let $i,j,k\in I$. Let $f\colon i\to j$ and $g\colon j\to k$ be morphisms. Let $X,Y,Z\in C$. Let $u\colon X\to Y$ and $v\colon Y\to Z$ be morphisms. Let $n$ be an integer. Suppose that $u$ is the connecting morphism of $E$ at $f$ and $g$ from degree $n$ into degree $n+1$. Suppose further that $v$ is the projection onto the opcycles of $E$ at $f$ and $g$ in degree $n+1$. Then $u$ is exact before $v$. Moreover, $v\circ u$ is a zero morphism.
+\end{lemma}
+
+\begin{lemma}\label{sxccyc}
+Let $C$ be an abelian category. Let $I$ be a category. Let $E$ be a spectral object in $C$ indexed by $I$. Let $i,j,k\in I$. Let $f\colon i\to j$ and $g\colon j\to k$ be morphisms. Let $X,Y,Z\in C$. Let $u\colon X\to Y$ and $v\colon Y\to Z$ be morphisms. Let $n$ be an integer. Suppose that $u$ is the canonical morphism of $E$ from $f$ to the composite with $g$ in degree $n$. Suppose further that $v$ is the canonical morphism to the cycles of $E$ at $f$ and $g$ in degree $n$. Then $u$ is exact before $v$.
+\end{lemma}
+
+\begin{lemma}\label{sxkopc}
+Let $C$ be an abelian category. Let $I$ be a category. Let $E$ be a spectral object in $C$ indexed by $I$. Let $i,j,k\in I$. Let $f\colon i\to j$ and $g\colon j\to k$ be morphisms. Let $X,Y,Z\in C$. Let $u\colon X\to Y$ and $v\colon Y\to Z$ be morphisms. Let $n$ be an integer. Suppose that $u$ is the canonical morphism from the opcycles of $E$ at $f$ and $g$ in degree $n$. Suppose further that $v$ is the canonical morphism of $E$ from the composite of $f$ and $g$ to the second morphism in degree $n$. Then $u$ is exact before $v$.
+\end{lemma}
+
+\begin{lemma}\label{sxlong}
+Let $C$ be an abelian category. Let $I$ be a category. Let $E$ be a spectral object in $C$ indexed by $I$. Let $i,j,k\in I$. Let $f\colon i\to j$ and $g\colon j\to k$ be morphisms. Let $X,Y,Z\in C$. Let $u\colon X\to Y$ and $v\colon Y\to Z$ be morphisms. Let $n$ be an integer. Suppose that $u$ is the canonical morphism of $E$ from $f$ to the composite with $g$ in degree $n$. Suppose further that $v$ is the canonical morphism of $E$ from the composite of $f$ and $g$ to the second morphism in degree $n$. Then $u$ is exact before $v$.
+\end{lemma}
+
+\end{document}

@@ -1,0 +1,5 @@
+tests/GapKernelSubobjectLifts/article.tex:10:93: info: claim 0: \forall X\in \mathrm{Type},\ \operatorname{SmallCategory}(X)\land \operatorname{CategoryTheory.Limits.HasZeroMorphisms}(X)\Rightarrow \operatorname{KrSbLfQComposite}=\operatorname{KrSbLfQOriginal}
+tests/GapKernelSubobjectLifts/article.tex:14:93: info: claim 1: \forall X\in \mathrm{Type},\ \operatorname{SmallCategory}(X)\land \operatorname{CategoryTheory.Limits.HasZeroMorphisms}(X)\Rightarrow \operatorname{KrSbLfQTransport}=\operatorname{KrSbLfQLift}
+tests/GapKernelSubobjectLifts/article.tex: 0 definitions, 2 claims
+  results: 4 compiled, 0 failed, 0 prose (of 4)
+  all: 4 compiled, 0 failed, 0 prose (of 4)

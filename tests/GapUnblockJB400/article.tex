@@ -1,0 +1,30 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): the types of topology, geometry, analysis and measure theory that entries of the ledger need (checkpoint 115, batch JB115)
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Duality of simplicial objects}
+
+\begin{lemma}\label{simplicial}
+Let $C$ be a category and let $p$ be a simplicial object in $C$. Then the restored simplicial object of the cosimplicial dual of $p$ equals $p$.
+\end{lemma}
+
+\begin{lemma}\label{cosimplicial}
+Let $C$ be a category and let $p$ be a cosimplicial object in $C$. Then the restored cosimplicial object of the simplicial dual of $p$ equals $p$.
+\end{lemma}
+
+\begin{lemma}\label{simplicialiso}
+Let $C$ be a category and let $p$ be a simplicial object in the opposite category of $C$. Then $p$ is recovered up to simplicial isomorphism.
+\end{lemma}
+
+\begin{lemma}\label{cosimplicialiso}
+Let $C$ be a category and let $p$ be a cosimplicial object in the opposite category of $C$. Then $p$ is recovered up to cosimplicial isomorphism.
+\end{lemma}
+
+\end{document}

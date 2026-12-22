@@ -1,0 +1,7 @@
+tests/GapFirstOrderData/article.tex:8:89: info: claim 0: \forall X\in \mathrm{Type},\ \operatorname{QFirstOrderStructure}(X)\Rightarrow \forall y\in \operatorname{PartialAutomorphism}(X),\ \forall z\in \operatorname{PartialAutomorphism}(X)\text{ with }z=\operatorname{InversePartialAut}(y),\ \operatorname{InversePartialAut}(z)=y
+tests/GapFirstOrderData/article.tex:12:112: info: claim 1: \forall X\in \mathrm{Type},\ \operatorname{QFirstOrderStructure}(X)\Rightarrow \forall y\in \operatorname{PartialAutomorphism}(X),\ \forall z\in X\to \mathrm{Prop}\text{ with }(\forall s\in X,\ z(s)\Leftrightarrow \operatorname{PartialAutDomain}(y)(s)),\ \operatorname{IsSubstructure}(z)
+tests/GapFirstOrderData/article.tex:16:113: info: claim 2: \forall X\in \mathrm{Type},\ \operatorname{QFirstOrderStructure}(X)\Rightarrow \forall y\in \operatorname{ElementaryPart}(X),\ \forall z\in X\to \mathrm{Prop}\text{ with }(\forall s\in X,\ z(s)\Leftrightarrow \operatorname{ElementaryCarrier}(y)(s)),\ \operatorname{IsElementarySubstructure}(z)
+tests/GapFirstOrderData/article.tex:20:103: info: claim 3: \forall X\in \mathrm{Type},\ \operatorname{QFirstOrderStructure}(X)\Rightarrow \forall y\in \operatorname{DefinableUnary}(X),\ \forall z\in \operatorname{DefinableUnary}(X)\text{ with }z=\operatorname{UnaryDefinableComplement}(y),\ \operatorname{UnaryDefinableComplement}(z)=y
+tests/GapFirstOrderData/article.tex: 0 definitions, 4 claims
+  results: 10 compiled, 0 failed, 0 prose (of 10)
+  all: 10 compiled, 0 failed, 0 prose (of 10)

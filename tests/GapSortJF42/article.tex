@@ -1,0 +1,22 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): Rows about the categories of modules and algebras, changes of variables and projective spectra (agent JF, checkpoint 3): The projective spectrum of a graded ring.
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Categories of algebraic structures and projective spectra, batch JF: The projective spectrum of a graded ring}
+
+\begin{lemma}\label{basicopenproduct}
+Let $R$ be a commutative ring and let $A$ be a nonnegative grading of $R$. Let $a,b\in R$ and let $D$ be a set of subsets of $R$, let $E$ be a set of subsets of $R$ and let $F$ be a set of subsets of $R$. If $D$ is the basic open set of $a$ in the projective spectrum of $A$, $E$ is the basic open set of $b$ in the projective spectrum of $A$ and $F$ is the basic open set of $ab$ in the projective spectrum of $A$, then $F=D\cap E$.
+\end{lemma}
+
+\begin{lemma}\label{basicopenmember}
+Let $R$ be a commutative ring and let $A$ be a nonnegative grading of $R$. Let $a\in R$, let $I$ and $J$ be subsets of $R$. Let $D$ be a set of subsets of $R$, let $E$ be a set of subsets of $R$ and let $F$ be a set of subsets of $R$. If $D$ is the projective spectrum of $A$ and $E$ is the basic open set of $a$ in the projective spectrum of $A$, then $I\in E$ if and only if $I\in D$ and $a\notin I$. If $D$ is the projective spectrum of $A$ and $E$ is the zero locus of $J$ in the projective spectrum of $A$, then $I\in E$ if and only if $I\in D$ and $J\subseteq I$. If $D$ is the projective spectrum of $A$ and $I\in D$, then $I$ is a prime ideal of $R$. If $D$ is the projective spectrum of $A$, $E\subseteq D$, $I$ is the vanishing ideal of $E$ in the projective spectrum of $A$ and $F$ is the zero locus of $J$ in the projective spectrum of $A$, then $J\subseteq I$ if and only if $E\subseteq F$.
+\end{lemma}
+
+\end{document}

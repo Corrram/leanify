@@ -1,0 +1,5 @@
+tests/GapOrderedZeroExtensions/article.tex:8:88: info: claim 0: \forall X\in \mathrm{Type},\ \operatorname{Group}(X)\land \operatorname{LinearOrder}(X)\land \operatorname{MulLeftMono}(X)\Rightarrow \operatorname{OrderedGroupUnitImage}=\operatorname{OrderedGroupUnitDirect}
+tests/GapOrderedZeroExtensions/article.tex:12:88: info: claim 1: \forall X\in \mathrm{Type},\ \operatorname{Group}(X)\land \operatorname{LinearOrder}(X)\land \operatorname{MulLeftMono}(X)\Rightarrow \operatorname{OrderedZeroExtensionOrdered}=\operatorname{OrderedZeroExtensionMultiplicative}
+tests/GapOrderedZeroExtensions/article.tex: 0 definitions, 2 claims
+  results: 4 compiled, 0 failed, 0 prose (of 4)
+  all: 4 compiled, 0 failed, 0 prose (of 4)

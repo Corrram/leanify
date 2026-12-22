@@ -1,0 +1,26 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): the types of topology, geometry, analysis and measure theory that entries of the ledger need (checkpoint 168, batch JB168)
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Consequences of convergence in power norm}
+
+\begin{lemma}\label{measure}
+Let $E$ be a real normed space and let $p$ be a power norm convergence datum in $E$. Then $p$ is convergent in measure to the specified limit.
+\end{lemma}
+
+\begin{lemma}\label{small}
+Let $E$ be a real normed space and let $p$ be a power norm convergence datum in $E$. Then the approximating sequence of $p$ is uniformly small on sets of small measure.
+\end{lemma}
+
+\begin{lemma}\label{tight}
+Let $E$ be a real normed space and let $p$ be a power norm convergence datum in $E$. Then the approximating sequence of $p$ is uniformly tight in power norm.
+\end{lemma}
+
+\end{document}

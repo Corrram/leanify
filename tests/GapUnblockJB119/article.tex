@@ -1,0 +1,26 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): the types of topology, geometry, analysis and measure theory that entries of the ledger need (checkpoint 20, batch JB20)
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Differentials}
+
+\begin{lemma}\label{left}
+Let $d$ be a connecting datum for complexes of abelian groups. Then $d$ is zero after precomposition with the incoming differential.
+\end{lemma}
+
+\begin{lemma}\label{right}
+Let $d$ be a connecting datum for complexes of abelian groups. Then $d$ is zero after postcomposition with the outgoing differential.
+\end{lemma}
+
+\begin{lemma}\label{commuting}
+Let $f$ be a chain map of nonnegative complexes of abelian groups. Then $f$ is compatible with the differentials.
+\end{lemma}
+
+\end{document}

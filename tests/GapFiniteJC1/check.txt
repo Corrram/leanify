@@ -1,0 +1,25 @@
+tests/GapFiniteJC1/article.tex:15:108: info: claim 0: \forall X\in \mathrm{Type},\ \operatorname{Field}(X)\land \operatorname{LinearOrder}(X)\land \operatorname{IsStrictOrderedRing}(X)\Rightarrow \forall y\in X,\ \forall z\in X,\ \forall s\in \mathbb{R}\text{ with }s=\operatorname{Sign}(y),\ \forall t\in \mathbb{R}\text{ with }t=\operatorname{Sign}(z),\ \operatorname{Sign}(y\,z)=s\,t
+tests/GapFiniteJC1/article.tex:19:27: info: claim 1: \forall x\in \mathbb{R}\text{ with }x<0,\ \operatorname{SignReal}(x)=-1
+tests/GapFiniteJC1/article.tex:23:68: info: claim 2: \forall X\in \mathrm{Type},\ \forall y\in X\to X\to \mathrm{Prop}\text{ with }\operatorname{Equivalence}(y),\ \operatorname{IsPartition}(\operatorname{EquivClasses}(y))
+tests/GapFiniteJC1/article.tex:23:68: info: claim 2 is meaningful if: \forall X\in \mathrm{Type},\ \forall y\in X\to X\to \mathrm{Prop}\text{ with }\operatorname{Equivalence}(y),\ \operatorname{IsEquivalence}(y)
+tests/GapFiniteJC1/article.tex:27:29: info: claim 3: \forall x\in \mathbb{R}\text{ with }x\in \mathbb{Z}\land 1\le x,\ \operatorname{PrimeProduct}(\operatorname{FactorMultiset}(x))=x
+tests/GapFiniteJC1/article.tex:27:29: info: claim 3 is meaningful if: \forall x\in \mathbb{R}\text{ with }x\in \mathbb{Z}\land 1\le x,\ \operatorname{PositiveNat}(x)\land \operatorname{PrimeMultiset}(\operatorname{FactorMultiset}(x))
+tests/GapFiniteJC1/article.tex:31:65: info: claim 4: \forall x\in \operatorname{JCYoungOf},\ \forall y\in \operatorname{JCYoungOf},\ \forall z\in \mathbb{N},\ y=\operatorname{YoungTranspose}(x)\Rightarrow \operatorname{YoungRowLen}(y)(z)=\operatorname{YoungColLen}(x)(z)
+tests/GapFiniteJC1/article.tex:31:65: info: claim 4 is meaningful if: \forall x\in \operatorname{JCYoungOf},\ \forall y\in \operatorname{JCYoungOf},\ \forall z\in \mathbb{N},\ y=\operatorname{YoungTranspose}(x)\Rightarrow z\in \mathbb{N}\land z\in \mathbb{N}
+tests/GapFiniteJC1/article.tex:35:31: info: claim 5: \forall x\in \operatorname{JCYoungOf},\ \operatorname{length}(\operatorname{YoungRowLens}(x))=\operatorname{YoungColLen}(x)(0)
+tests/GapFiniteJC1/article.tex:35:31: info: claim 5 is meaningful if: \forall x\in \operatorname{JCYoungOf},\ 0\in \mathbb{N}
+tests/GapFiniteJC1/article.tex:39:31: info: claim 6: \forall x\in \operatorname{JCYoungOf},\ \operatorname{YoungCard}(\operatorname{YoungTranspose}(x))=\operatorname{YoungCard}(x)
+tests/GapFiniteJC1/article.tex:43:114: info: claim 7: \forall X\in \mathrm{Type},\ \forall Y\in \mathrm{Type},\ \forall z\in \operatorname{JCLineOf}(X)(Y),\ \forall s\in X,\ \forall t\in X\text{ with }\operatorname{LinePoint}(z)(s)=\operatorname{LinePoint}(z)(t),\ s=t
+tests/GapFiniteJC1/article.tex:47:69: info: claim 8: \forall x\in \operatorname{JCTreeOf},\ \forall y\in \mathbb{R}\text{ with }y=\operatorname{TreeNodes}(x),\ \operatorname{TreeLeaves}(x)=y+1
+tests/GapFiniteJC1/article.tex:51:27: info: claim 9: \forall x\in \operatorname{JCTreeOf},\ \operatorname{TreeHeight}(x)\le \operatorname{TreeNodes}(x)
+tests/GapFiniteJC1/article.tex:55:108: info: claim 10: \forall x\in \operatorname{JCTreeOf},\ \forall y\in \mathbb{N},\ \forall z\in \operatorname{JCTreeOf}\to \mathrm{Prop}\text{ with }(\forall s\in \operatorname{JCTreeOf},\ z(s)\Leftrightarrow \operatorname{TreesWithNodes}(y)(s)),\ z(x)\Leftrightarrow \operatorname{TreeNodes}(x)=y
+tests/GapFiniteJC1/article.tex:55:108: info: claim 10 is meaningful if: \forall x\in \operatorname{JCTreeOf},\ \forall y\in \mathbb{N},\ \forall z\in \operatorname{JCTreeOf}\to \mathrm{Prop},\ \forall s\in \operatorname{JCTreeOf},\ y\in \mathbb{N}
+tests/GapFiniteJC1/article.tex:59:27: info: claim 11: \forall x\in \operatorname{JCTreeOf},\ \operatorname{TreeNodes}(\operatorname{TreeLeft}(x))\le \operatorname{TreeNodes}(x)
+tests/GapFiniteJC1/article.tex:63:27: info: claim 12: \forall x\in \operatorname{JCTreeOf},\ \operatorname{TreeNodes}(\operatorname{TreeRight}(x))\le \operatorname{TreeNodes}(x)
+tests/GapFiniteJC1/article.tex:67:65: info: claim 13: \forall x\in \operatorname{QCZFSetOf},\ \forall y\in \operatorname{QCZFSetOf},\ \forall z\in \operatorname{QCZFSetOf}\to \mathrm{Prop}\text{ with }(\forall s\in \operatorname{QCZFSetOf},\ z(s)\Leftrightarrow \operatorname{ClassOfSet}(y)(s)),\ \operatorname{ClassMem}(z)(x)\Leftrightarrow \operatorname{ZMem}(y)(x)
+tests/GapFiniteJC1/article.tex:70:1: info: defines \mathbf{V} (mathbfV)
+tests/GapFiniteJC1/article.tex:73:23: info: claim 14: \forall x\in \operatorname{QCZFSetOf},\ \mathbf{V}(x)
+tests/GapFiniteJC1/article.tex: 1 definitions, 15 claims
+  results: 33 compiled, 0 failed, 0 prose (of 33)
+  text: 1 compiled, 0 failed, 0 prose (of 1)
+  all: 34 compiled, 0 failed, 0 prose (of 34)

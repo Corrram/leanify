@@ -1,0 +1,5 @@
+tests/GapCyclotomicEmbeddings/article.tex:8:38: info: claim 0: \operatorname{CyclotomicMappedRoot}=\operatorname{CyclotomicChosenRoot}
+tests/GapCyclotomicEmbeddings/article.tex:12:38: info: claim 1: \operatorname{CyclotomicEmbeddedRoot}=\operatorname{CyclotomicChosenRoot}
+tests/GapCyclotomicEmbeddings/article.tex: 0 definitions, 2 claims
+  results: 4 compiled, 0 failed, 0 prose (of 4)
+  all: 4 compiled, 0 failed, 0 prose (of 4)

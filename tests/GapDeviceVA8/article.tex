@@ -1,0 +1,24 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): Localization maps of commutative monoids, written multiplicatively and additively (stage `devices`, 2026-12): the quotient of two elements and the lift of a homomorphism, said through the map and the submonoid.
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Localization maps of monoids, batch VA}
+
+\begin{lemma}\label{localization}
+Let $M$, $N$ and $P$ be commutative monoids, let $S$ be a submonoid of $M$, let $f\colon M\to N$ and $g\colon M\to P$ be monoid homomorphisms. Suppose that $f$ is localizing at $S$. Let $x\in M$, let $y\in S$ and let $z$ be the localized quotient of $x$ by $y$ under $f$ at $S$. Then $z\cdot f(y)=f(x)$.
+Suppose that $g(s)$ is a unit of $P$ for every $s\in S$. Let $h$ be the localization lift of $g$ along $f$ at $S$. Then $h(f(x))=g(x)$.
+\end{lemma}
+
+\begin{lemma}\label{additivelocalization}
+Let $M$, $N$ and $P$ be additive commutative monoids, let $S$ be an additive submonoid of $M$, let $f\colon M\to N$ and $g\colon M\to P$ be additive monoid homomorphisms. Suppose that $f$ is additively localizing at $S$. Let $x\in M$, let $y\in S$ and let $z$ be the localized difference of $x$ and $y$ under $f$ at $S$. Then $z+f(y)=f(x)$.
+Suppose that $g(s)$ is an additive unit of $P$ for every $s\in S$. Let $h$ be the additive localization lift of $g$ along $f$ at $S$. Then $h(f(x))=g(x)$.
+\end{lemma}
+
+\end{document}

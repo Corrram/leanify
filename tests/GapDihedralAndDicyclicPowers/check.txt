@@ -1,0 +1,5 @@
+tests/GapDihedralAndDicyclicPowers/article.tex:8:33: info: claim 0: \forall x\in \operatorname{DihedralExponent},\ \operatorname{DihedralTransform}(\operatorname{DihedralPower}(x))=\operatorname{DihedralTwist}(x)
+tests/GapDihedralAndDicyclicPowers/article.tex:12:33: info: claim 1: \forall x\in \operatorname{QuaternionExponent},\ \operatorname{QuaternionTransform}(\operatorname{QuaternionPower}(x))=\operatorname{QuaternionTwist}(x)
+tests/GapDihedralAndDicyclicPowers/article.tex: 0 definitions, 2 claims
+  results: 4 compiled, 0 failed, 0 prose (of 4)
+  all: 4 compiled, 0 failed, 0 prose (of 4)

@@ -1,0 +1,11 @@
+tests/GapUnblockJB1903/article.tex:15:89: info: claim 0: \forall X\in \mathrm{Type},\ \operatorname{TopologicalSpace}(X)\Rightarrow \forall y\in \operatorname{JBSumHomeoLawOf}(X),\ \operatorname{sumHomeoLawTest0}(y)
+tests/GapUnblockJB1903/article.tex:19:89: info: claim 1: \forall X\in \mathrm{Type},\ \operatorname{TopologicalSpace}(X)\Rightarrow \forall y\in \operatorname{JBSumHomeoLawOf}(X),\ \operatorname{sumHomeoLawTest1}(y)
+tests/GapUnblockJB1903/article.tex:23:89: info: claim 2: \forall X\in \mathrm{Type},\ \operatorname{TopologicalSpace}(X)\Rightarrow \forall y\in \operatorname{JBSumHomeoLawOf}(X),\ \operatorname{sumHomeoLawTest2}(y)
+tests/GapUnblockJB1903/article.tex:27:89: info: claim 3: \forall X\in \mathrm{Type},\ \operatorname{TopologicalSpace}(X)\Rightarrow \forall y\in \operatorname{JBSumHomeoLawOf}(X),\ \operatorname{sumHomeoLawTest3}(y)
+tests/GapUnblockJB1903/article.tex:31:89: info: claim 4: \forall X\in \mathrm{Type},\ \operatorname{TopologicalSpace}(X)\Rightarrow \forall y\in \operatorname{JBSumHomeoLawOf}(X),\ \operatorname{sumHomeoLawTest4}(y)
+tests/GapUnblockJB1903/article.tex:35:89: info: claim 5: \forall X\in \mathrm{Type},\ \operatorname{TopologicalSpace}(X)\Rightarrow \forall y\in \operatorname{JBSumHomeoLawOf}(X),\ \operatorname{sumHomeoLawTest5}(y)
+tests/GapUnblockJB1903/article.tex:39:89: info: claim 6: \forall X\in \mathrm{Type},\ \operatorname{TopologicalSpace}(X)\Rightarrow \forall y\in \operatorname{JBSumHomeoLawOf}(X),\ \operatorname{sumHomeoLawTest6}(y)
+tests/GapUnblockJB1903/article.tex:43:89: info: claim 7: \forall X\in \mathrm{Type},\ \operatorname{TopologicalSpace}(X)\Rightarrow \forall y\in \operatorname{JBSumHomeoLawOf}(X),\ \operatorname{sumHomeoLawTest7}(y)
+tests/GapUnblockJB1903/article.tex: 0 definitions, 8 claims
+  results: 16 compiled, 0 failed, 0 prose (of 16)
+  all: 16 compiled, 0 failed, 0 prose (of 16)

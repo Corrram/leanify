@@ -1,0 +1,26 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): Simplicial objects, triangulated and derived categories, spectral objects (agent JE): coskeletal simplicial objects and the Dold-Kan correspondence.
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Homological algebra, batch JE: coskeletal simplicial objects and the Dold-Kan correspondence}
+
+\begin{lemma}\label{coskeletal}
+Let $C$ be a category. Let $X$ and $Y$ be simplicial objects in $C$. Let $f\colon X\to Y$ be an isomorphism. Let $n$ be a nonnegative integer. If $X$ is $n$-coskeletal, then $Y$ is $n$-coskeletal.
+\end{lemma}
+
+\begin{lemma}\label{altdeg}
+Let $C$ be an abelian category. Let $X$ be a simplicial object in $C$. Let $K$ and $L$ be chain complexes in $C$. Let $n$ be a nonnegative integer. If $K$ is the alternating face map complex of $X$, then the object of $K$ in degree $n$ is isomorphic as an object to $X(n)$. Then the inclusion of the normalized Moore complex of $X$ is a monomorphism. If $K$ is the normalized Moore complex of $X$, then the normalized chain complex of $X$ is isomorphic to $K$. If $K$ is the normalized Moore complex of $X$, then the simplicial object associated with $K$ is isomorphic to $X$. If $X$ is the simplicial object associated with $K$, then the normalized Moore complex of $X$ is isomorphic to $K$.
+\end{lemma}
+
+\begin{lemma}\label{mooreproj}
+Let $C$ be an abelian category. Let $X$ be a simplicial object in $C$. Let $K$ and $L$ be chain complexes in $C$. Let $i\colon K\to L$ and $p\colon L\to K$ be morphisms. If the inclusion of the normalized Moore complex of $X$ is equal to $i$ and the projection onto the normalized Moore complex of $X$ is equal to $p$, then $p\circ i=\mathrm{id}_K$.
+\end{lemma}
+
+\end{document}

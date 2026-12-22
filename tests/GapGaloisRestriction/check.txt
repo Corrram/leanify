@@ -1,0 +1,7 @@
+tests/GapGaloisRestriction/article.tex:8:50: info: claim 0: \forall x\in \operatorname{JBIntegralGalois0},\ \operatorname{JBIntegralGalois0Property}(x)
+tests/GapGaloisRestriction/article.tex:12:50: info: claim 1: \forall x\in \operatorname{JBIntegralGalois1},\ \operatorname{JBIntegralGalois1Property}(x)
+tests/GapGaloisRestriction/article.tex:16:43: info: claim 2: \forall x\in \operatorname{JBIntegralGalois2},\ \operatorname{JBIntegralGalois2Property}(x)
+tests/GapGaloisRestriction/article.tex:20:43: info: claim 3: \forall x\in \operatorname{JBIntegralGalois3},\ \operatorname{JBIntegralGalois3Property}(x)
+tests/GapGaloisRestriction/article.tex: 0 definitions, 4 claims
+  results: 8 compiled, 0 failed, 0 prose (of 8)
+  all: 8 compiled, 0 failed, 0 prose (of 8)

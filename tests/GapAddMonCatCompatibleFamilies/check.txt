@@ -1,0 +1,5 @@
+tests/GapAddMonCatCompatibleFamilies/article.tex:8:54: info: claim 0: \forall x\in \operatorname{JBConstantSectionAddMonCat},\ \operatorname{JBConstantSectionAddMonCatProperty}(x)
+tests/GapAddMonCatCompatibleFamilies/article.tex:12:53: info: claim 1: \forall x\in \operatorname{JBLimitProjectionAddMonCat},\ \operatorname{JBLimitProjectionAddMonCatProperty}(x)
+tests/GapAddMonCatCompatibleFamilies/article.tex: 0 definitions, 2 claims
+  results: 4 compiled, 0 failed, 0 prose (of 4)
+  all: 4 compiled, 0 failed, 0 prose (of 4)

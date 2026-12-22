@@ -1,0 +1,82 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): the types of topology, geometry, analysis and measure theory that entries of the ledger need (checkpoint 3, batch JB3)
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Types of geometry, analysis and measure theory}
+
+\begin{lemma}\label{lightlevelfinite}
+Let $S$ be a light profinite space. Let $n\in\mathbb{N}$. Then the finite quotient of $S$ of level $n$ is finite.
+\end{lemma}
+
+\begin{lemma}\label{lightprojsurj}
+Let $S$ be a light profinite space. Let $n\in\mathbb{N}$. Then the projection of $S$ onto its finite quotient of level $n$ is surjective.
+\end{lemma}
+
+\begin{lemma}\label{lighttransition}
+Let $S$ be a light profinite space. Let $m,n\in\mathbb{N}$ with $n\le m$. Then the transition map of $S$ from level $m$ to level $n$ is surjective.
+\end{lemma}
+
+\begin{lemma}\label{natinfty}
+Let $S$ be a light profinite space. If $S$ is the one-point compactification of the natural numbers, then $S$ is not finite.
+\end{lemma}
+
+\begin{lemma}\label{proflimitfinite}
+Let $J$ be a category. Let $F$ be a diagram of profinite spaces on $J$. Let $u,v\in J$ and let $a\colon u\to v$ be a morphism. If $a$ is an isomorphism, then the morphism of $F$ along $a$ is an isomorphism.
+\end{lemma}
+
+\begin{lemma}\label{chausdiagram}
+Let $J$ be a category. Let $F$ be a diagram of compact Hausdorff spaces on $J$. Let $u,v\in J$ and let $a\colon u\to v$ be a morphism. If $a$ is an isomorphism, then the morphism of $F$ along $a$ is an isomorphism.
+\end{lemma}
+
+\begin{lemma}\label{pgrpdiagram}
+Let $J$ be a category. Let $F$ be a diagram of profinite groups on $J$. Let $u,v\in J$ and let $a\colon u\to v$ be a morphism. If $a$ is an isomorphism, then the morphism of $F$ along $a$ is an isomorphism.
+\end{lemma}
+
+\begin{lemma}\label{padddiagram}
+Let $J$ be a category. Let $F$ be a diagram of additive profinite groups on $J$. Let $u,v\in J$ and let $a\colon u\to v$ be a morphism. If $a$ is an isomorphism, then the morphism of $F$ along $a$ is an isomorphism.
+\end{lemma}
+
+\begin{lemma}\label{proflimitinitial}
+Let $J$ be a category. Let $F$ be a diagram of profinite spaces on $J$. Let $j\in J$. If $j$ is an initial object, then the projection of the limit of $F$ to its value at $j$ is an isomorphism.
+\end{lemma}
+
+\begin{lemma}\label{chauslimitinitial}
+Let $J$ be a category. Let $F$ be a diagram of compact Hausdorff spaces on $J$. Let $j\in J$. If $j$ is an initial object, then the projection of the limit of $F$ to its value at $j$ is an isomorphism.
+\end{lemma}
+
+\begin{lemma}\label{pgrplimitinitial}
+Let $J$ be a category. Let $F$ be a diagram of profinite groups on $J$. Let $j\in J$. If $j$ is an initial object, then the projection of the limit of $F$ to its value at $j$ is an isomorphism.
+\end{lemma}
+
+\begin{lemma}\label{paddlimitinitial}
+Let $J$ be a category. Let $F$ be a diagram of additive profinite groups on $J$. Let $j\in J$. If $j$ is an initial object, then the projection of the limit of $F$ to its value at $j$ is an isomorphism.
+\end{lemma}
+
+\begin{lemma}\label{pgrpquotientlimit}
+Let $G$ be an object of the category of profinite groups. Then the canonical morphism of $G$ to the limit of its finite quotients is an isomorphism.
+\end{lemma}
+
+\begin{lemma}\label{paddquotientlimit}
+Let $G$ be an object of the category of additive profinite groups. Then the canonical morphism of $G$ to the limit of its finite quotients is an isomorphism.
+\end{lemma}
+
+\begin{lemma}\label{pgrpbij}
+Let $G$ and $H$ be objects of the category of profinite groups. Let $f\colon G\to H$ be a morphism. If $f$ is injective and $f$ is surjective, then $f$ is an isomorphism.
+\end{lemma}
+
+\begin{lemma}\label{pgrpgiven}
+Let $G$ and $H$ be profinite groups. Let $f\colon G\to H$ be a continuous group homomorphism. If $f$ is bijective, then the morphism of profinite groups given by $f$ is an isomorphism.
+\end{lemma}
+
+\begin{lemma}\label{pgrpmono}
+Let $G$ and $H$ be objects of the category of profinite groups. Let $f\colon G\to H$ be a morphism. If the underlying group homomorphism of $f$ is a monomorphism, then $f$ is a monomorphism.
+\end{lemma}
+
+\end{document}

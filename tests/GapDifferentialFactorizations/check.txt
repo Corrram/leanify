@@ -1,0 +1,7 @@
+tests/GapDifferentialFactorizations/article.tex:8:31: info: claim 0: \forall x\in \operatorname{JBCycleArrow0},\ \operatorname{JBCycleArrow0Property}(x)
+tests/GapDifferentialFactorizations/article.tex:12:37: info: claim 1: \forall x\in \operatorname{JBCycleArrow1},\ \operatorname{JBCycleArrow1Property}(x)
+tests/GapDifferentialFactorizations/article.tex:16:39: info: claim 2: \forall x\in \operatorname{JBCycleArrow2},\ \operatorname{JBCycleArrow2Property}(x)
+tests/GapDifferentialFactorizations/article.tex:20:45: info: claim 3: \forall x\in \operatorname{JBCycleArrow3},\ \operatorname{JBCycleArrow3Property}(x)
+tests/GapDifferentialFactorizations/article.tex: 0 definitions, 4 claims
+  results: 8 compiled, 0 failed, 0 prose (of 8)
+  all: 8 compiled, 0 failed, 0 prose (of 8)

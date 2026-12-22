@@ -1,0 +1,6 @@
+tests/GapModuleRestrictionComparisons/article.tex:8:51: info: claim 0: \forall x\in \operatorname{JBRestrictPush},\ \operatorname{JBRestrictPushProperty}(x)
+tests/GapModuleRestrictionComparisons/article.tex:12:47: info: claim 1: \forall x\in \operatorname{JBRestrictPull},\ \operatorname{JBRestrictPullProperty}(x)
+tests/GapModuleRestrictionComparisons/article.tex:16:43: info: claim 2: \forall x\in \operatorname{JBRestrictStalk},\ \operatorname{JBRestrictStalkProperty}(x)
+tests/GapModuleRestrictionComparisons/article.tex: 0 definitions, 3 claims
+  results: 6 compiled, 0 failed, 0 prose (of 6)
+  all: 6 compiled, 0 failed, 0 prose (of 6)

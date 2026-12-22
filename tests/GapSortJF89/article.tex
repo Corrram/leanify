@@ -1,0 +1,26 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): Rows about open covers, rational maps, Weierstrass curves, sieves and sheaves (agent JF, checkpoint 5): Flasque sheaves.
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Covers, curves and sheaves, batch JF: Flasque sheaves}
+
+\begin{lemma}\label{functionsflasque}
+Let $X$ be a topological space. Let $B$ be a nonempty set. Let $A$ be an object of the category of sets. Let $x\in X$. If $A$ is the set $B$ as an object of the category of sets, then the sheaf of functions on $X$ with values in $A$ is flasque. If $A$ is the set $B$ as an object of the category of sets, then the skyscraper sheaf at $x$ with value $A$ is flasque.
+\end{lemma}
+
+\begin{lemma}\label{directflasque}
+Let $X$ be a topological space. Let $Y$ be a topological space. Let $f\colon X\to Y$ be a continuous map. Let $F$ be a sheaf of sets on $X$. If $F$ is flasque, then the direct image of $F$ along $f$ is flasque.
+\end{lemma}
+
+\begin{lemma}\label{discreteflasque}
+Let $X$ be a discrete topological space. Let $Y$ be a topological space. Let $f\colon X\to Y$ be a continuous map. Let $F$ be a sheaf of sets on $X$. If $F$ is the sheaf of continuous functions on $X$ with values in $Y$, then the direct image of $F$ along $f$ is flasque.
+\end{lemma}
+
+\end{document}

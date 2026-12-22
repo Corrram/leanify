@@ -1,0 +1,22 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): the types of topology, geometry, analysis and measure theory that entries of the ledger need (checkpoint 78, batch JB78)
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Hahn modules and series}
+
+\begin{lemma}\label{series}
+Let $s$ be a Hahn series for a scalar action. Then the Hahn expansion of the Hahn module representative of $s$ equals $s$.
+\end{lemma}
+
+\begin{lemma}\label{module}
+Let $x$ be a Hahn module element. Then the Hahn module representative of the Hahn expansion of $x$ equals $x$.
+\end{lemma}
+
+\end{document}

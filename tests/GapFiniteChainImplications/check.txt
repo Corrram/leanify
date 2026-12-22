@@ -1,0 +1,5 @@
+tests/GapFiniteChainImplications/article.tex:8:51: info: claim 0: \forall x\in \operatorname{JBChainImplication},\ \operatorname{JBChainImplicationProperty}(x)
+tests/GapFiniteChainImplications/article.tex:12:45: info: claim 1: \forall x\in \operatorname{JBChainSelfImplication},\ \operatorname{JBChainSelfImplicationProperty}(x)
+tests/GapFiniteChainImplications/article.tex: 0 definitions, 2 claims
+  results: 4 compiled, 0 failed, 0 prose (of 4)
+  all: 4 compiled, 0 failed, 0 prose (of 4)

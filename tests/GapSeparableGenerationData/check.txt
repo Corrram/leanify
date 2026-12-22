@@ -1,0 +1,5 @@
+tests/GapSeparableGenerationData/article.tex:8:128: info: claim 0: \forall X\in \mathrm{Type},\ \operatorname{Field}(X)\Rightarrow \forall Y\in \mathrm{Type},\ \operatorname{Field}(Y)\land \operatorname{Algebra}(X)(Y)\Rightarrow \forall z\in \operatorname{SeparableBasisIndex}(X)(Y),\ \neg (\operatorname{PoweredBasisPoint}(z)=0)
+tests/GapSeparableGenerationData/article.tex:12:123: info: claim 1: \forall X\in \mathrm{Type},\ \operatorname{Field}(X)\Rightarrow \forall Y\in \mathrm{Type},\ \operatorname{Field}(Y)\land \operatorname{Algebra}(X)(Y)\Rightarrow \forall z\in \operatorname{MarkedPolynomialSpecialization}(X)(Y)\text{ with }\operatorname{SpecializedPointVanishing}(z),\ \operatorname{SpecializedRemainingZero}(\operatorname{UnivariateAtOthers}(z))
+tests/GapSeparableGenerationData/article.tex: 0 definitions, 2 claims
+  results: 6 compiled, 0 failed, 0 prose (of 6)
+  all: 6 compiled, 0 failed, 0 prose (of 6)

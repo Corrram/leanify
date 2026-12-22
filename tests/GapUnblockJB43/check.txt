@@ -1,0 +1,4 @@
+tests/GapUnblockJB43/article.tex:15:165: info: claim 0: \forall X\in \mathrm{Type},\ \forall Y\in \mathrm{Type},\ \operatorname{TypeFamilyOf}(X)(Y)\Rightarrow \forall z\in X\to Y\text{ with }\operatorname{IsSection}(z),\ \forall s\in X,\ \forall t\in X\text{ with }t=\operatorname{bundleProjection}(z(s)),\ t=s
+tests/GapUnblockJB43/article.tex: 0 definitions, 1 claims
+  results: 4 compiled, 0 failed, 0 prose (of 4)
+  all: 4 compiled, 0 failed, 0 prose (of 4)

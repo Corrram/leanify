@@ -1,0 +1,5 @@
+tests/GapUnblockJB118/article.tex:15:80: info: claim 0: \forall x\in \operatorname{JBBelowHomotopyOf},\ \operatorname{strictRepresentative}(x)
+tests/GapUnblockJB118/article.tex:19:67: info: claim 1: \forall x\in \operatorname{JBHomCohomologyOf},\ \operatorname{hasCocycle}(x)
+tests/GapUnblockJB118/article.tex: 0 definitions, 2 claims
+  results: 4 compiled, 0 failed, 0 prose (of 4)
+  all: 4 compiled, 0 failed, 0 prose (of 4)

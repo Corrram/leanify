@@ -1,0 +1,8 @@
+tests/GapUnblockJB892/article.tex:15:34: info: claim 0: \operatorname{boxMeasureValue}=\operatorname{boxMeasureBase}
+tests/GapUnblockJB892/article.tex:19:34: info: claim 1: \forall x\in \operatorname{JBBoxMeasureOf},\ \operatorname{boxMeasureRestriction}(x)
+tests/GapUnblockJB892/article.tex:23:34: info: claim 2: \forall x\in \operatorname{JBBoxMeasureOf},\ \operatorname{boxMeasureOperator}(x)
+tests/GapUnblockJB892/article.tex:27:34: info: claim 3: \forall x\in \operatorname{JBBoxMeasureOf},\ \operatorname{boxMeasureMapped}(x)
+tests/GapUnblockJB892/article.tex:31:34: info: claim 4: \forall x\in \operatorname{JBBoxMeasureOf},\ \operatorname{boxMeasureSplit}(x)
+tests/GapUnblockJB892/article.tex: 0 definitions, 5 claims
+  results: 10 compiled, 0 failed, 0 prose (of 10)
+  all: 10 compiled, 0 failed, 0 prose (of 10)

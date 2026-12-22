@@ -1,0 +1,21 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+\section{Objects in equivalent models}
+
+\begin{lemma}\label{lift}
+Let $C$ be a category and let $X\in C$.
+Let $A$ be an object of the lifted category of $C$.
+If $A$ is the category lift of $X$, then the base object of $A$ is $X$.
+\end{lemma}
+
+\begin{lemma}\label{index}
+Let $C$ be a category with finitely many objects and morphisms and let $X$ be a numbered object of $C$.
+Let $i$ be an object index of $C$.
+If $i$ is the object index of $X$, then the numbered object at $i$ is $X$.
+\end{lemma}
+
+\end{document}

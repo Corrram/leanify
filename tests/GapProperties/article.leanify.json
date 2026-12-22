@@ -302,7 +302,7 @@
    "claims": [8]}],
  "notDefined": [],
  "namespace": "GapProperties",
- "leanify": "0.12.0",
+ "leanify": "0.15.4",
  "justifications": "GapProperties.Proofs",
  "definitions": [],
  "claims":

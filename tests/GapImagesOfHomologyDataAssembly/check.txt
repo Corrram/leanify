@@ -1,0 +1,4 @@
+tests/GapImagesOfHomologyDataAssembly/article.tex:8:52: info: claim 0: \forall x\in \operatorname{JQHomologyDataAssemblyInput},\ \operatorname{JQHomologyDataAssemblyLaw0}(x)
+tests/GapImagesOfHomologyDataAssembly/article.tex: 0 definitions, 1 claims
+  results: 2 compiled, 0 failed, 0 prose (of 2)
+  all: 2 compiled, 0 failed, 0 prose (of 2)

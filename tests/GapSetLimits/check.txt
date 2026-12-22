@@ -1,0 +1,5 @@
+tests/GapSetLimits/article.tex:12:1: info: claim 0: \forall X\in \mathrm{Type},\ \operatorname{SmallCategory}(X)\Rightarrow \forall y\in \operatorname{UFunctorOf}(X)(\operatorname{JFSetCatOf}),\ \forall z\in \operatorname{JFDDSetLimitOf}(X)\text{ with }\operatorname{DDSetLimitAt}(y)(z),\ \forall s\in \operatorname{JFDDSetLimitOf}(X)\text{ with }\operatorname{DDSetLimitAt}(y)(s),\ \operatorname{DDCoordinates}(s)(z)\Rightarrow z=s
+tests/GapSetLimits/article.tex:17:46: info: claim 1: \forall X\in \mathrm{Type},\ \operatorname{SmallCategory}(X)\Rightarrow \forall y\in \operatorname{UFunctorOf}(X)(\operatorname{JFSetCatOf}),\ \forall z\in \operatorname{JFDDSetColimitOf}(X)\text{ with }\operatorname{DDSetColimitAt}(y)(z),\ \operatorname{DDRepresented}(z)
+tests/GapSetLimits/article.tex: 0 definitions, 2 claims
+  results: 6 compiled, 0 failed, 0 prose (of 6)
+  all: 6 compiled, 0 failed, 0 prose (of 6)

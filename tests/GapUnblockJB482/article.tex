@@ -1,0 +1,22 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): the types of topology, geometry, analysis and measure theory that entries of the ledger need (checkpoint 155, batch JB155)
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Coefficient tables of multilinear maps}
+
+\begin{lemma}\label{table}
+Let $R$ be a commutative ring and let $p$ be a free multilinear coefficient table over $R$. Then the free coefficient table of the induced free operation of $p$ equals $p$.
+\end{lemma}
+
+\begin{lemma}\label{operation}
+Let $R$ be a commutative ring and let $p$ be a free multilinear operation over $R$. Then the induced free operation of the free coefficient table of $p$ equals $p$.
+\end{lemma}
+
+\end{document}

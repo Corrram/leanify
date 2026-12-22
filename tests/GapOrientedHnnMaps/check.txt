@@ -1,0 +1,5 @@
+tests/GapOrientedHnnMaps/article.tex:8:104: info: claim 0: \forall X\in \mathrm{Type},\ \operatorname{Group}(X)\Rightarrow \forall y\in \operatorname{HnnDatum}(X),\ \forall z\in \operatorname{HnnOrientedPoint}(X)\text{ with }\operatorname{HnnOrientedPointBaseOf}(y)(z),\ \operatorname{HnnGroupValue}(\operatorname{HnnChangeSide}(\operatorname{HnnChangeSide}(z)))=\operatorname{HnnGroupValue}(z)
+tests/GapOrientedHnnMaps/article.tex:12:104: info: claim 1: \forall X\in \mathrm{Type},\ \operatorname{Group}(X)\Rightarrow \forall y\in \operatorname{HnnDatum}(X),\ \forall z\in \operatorname{HnnOrientedPoint}(X)\text{ with }\operatorname{HnnOrientedPointBaseOf}(y)(z),\ \operatorname{HnnOrientationPositive}(z)\Rightarrow \operatorname{HnnOrientationNegative}(\operatorname{HnnChangeSide}(z))
+tests/GapOrientedHnnMaps/article.tex: 0 definitions, 2 claims
+  results: 6 compiled, 0 failed, 0 prose (of 6)
+  all: 6 compiled, 0 failed, 0 prose (of 6)

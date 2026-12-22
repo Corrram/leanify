@@ -1,0 +1,44 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+\section{Lifts of cones and transfinite comparisons}
+
+\begin{lemma}\label{cone}
+Let $C$ be a category and let $A$ be a cone lift in $C$.
+Then $A$ is invertible on the original cone.
+\end{lemma}
+
+\begin{lemma}\label{cocone}
+Let $C$ be a category and let $A$ be a cocone lift in $C$.
+Then $A$ is invertible on the original cocone.
+\end{lemma}
+
+\begin{lemma}\label{limit}
+Let $C$ be a category and let $A$ be a limit lift in $C$.
+Then $A$ is normalized at the lifted cone.
+\end{lemma}
+
+\begin{lemma}\label{colimit}
+Let $C$ be a category and let $A$ be a colimit lift in $C$.
+Then $A$ is normalized at the lifted cocone.
+\end{lemma}
+
+\begin{lemma}\label{final}
+Let $C$ be a category, let $X,Y\in C$ and let $f\colon X\to Y$ be a morphism.
+Let $T$ be a transfinite decomposition of $f$. Then $T$ is normalized at the final cocone.
+\end{lemma}
+
+\begin{lemma}\label{restricted}
+Let $C$ be a category and let $A$ be a restricted transfinite decomposition in $C$.
+Then $A$ is compatible with the initial comparison.
+\end{lemma}
+
+\begin{lemma}\label{stage}
+Let $C$ be a category and let $A$ be a partial transfinite lift in $C$.
+Then $A$ is compatible with the stage inclusion.
+\end{lemma}
+
+\end{document}

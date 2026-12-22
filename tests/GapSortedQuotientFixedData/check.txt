@@ -1,0 +1,4 @@
+tests/GapSortedQuotientFixedData/article.tex:8:83: info: claim 0: \forall x\in \operatorname{SortedQuotientTree},\ \forall y\in \operatorname{SortedQuotientLayer}\text{ with }y=\operatorname{SortedQuotientRoot}(x),\ \operatorname{SortedQuotientAssemble}(y)=x
+tests/GapSortedQuotientFixedData/article.tex: 0 definitions, 1 claims
+  results: 2 compiled, 0 failed, 0 prose (of 2)
+  all: 2 compiled, 0 failed, 0 prose (of 2)

@@ -1,0 +1,26 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): the types of topology, geometry, analysis and measure theory that entries of the ledger need (checkpoint 78, batch JB78)
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Recursion on the rank of submodules}
+
+\begin{lemma}\label{finite}
+Let $r$ be a finite basis rank recursion. Then the recursion datum of the finite basis result of $r$ equals the finite basis datum of $r$.
+\end{lemma}
+
+\begin{lemma}\label{bounded}
+Let $r$ be a bounded rank recursion. Then the recursion datum of the bounded recursion result of $r$ equals the bounded recursion datum of $r$.
+\end{lemma}
+
+\begin{lemma}\label{inhabited}
+Let $v$ be a submodule recursion value. Then the recursion datum of $v$ is solvable at the target.
+\end{lemma}
+
+\end{document}

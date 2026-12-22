@@ -1,0 +1,5 @@
+tests/GapDiscreteTilesData/article.tex:8:59: info: claim 0: \forall x\in \operatorname{TilePlacement},\ \forall y\in \operatorname{PaletteIndex}\text{ with }y=\operatorname{PlacementIndex}(x),\ \operatorname{IndexPalette}(y)=\operatorname{PlacementPalette}(x)
+tests/GapDiscreteTilesData/article.tex:12:59: info: claim 1: \forall x\in \operatorname{TilePlacement},\ \forall y\in \operatorname{PaletteIndex}\text{ with }y=\operatorname{PlacementIndex}(x),\ \operatorname{PalettePrototype}(y)=\operatorname{PlacementPrototype}(x)
+tests/GapDiscreteTilesData/article.tex: 0 definitions, 2 claims
+  results: 4 compiled, 0 failed, 0 prose (of 4)
+  all: 4 compiled, 0 failed, 0 prose (of 4)

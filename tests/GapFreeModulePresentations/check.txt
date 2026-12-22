@@ -1,0 +1,6 @@
+tests/GapFreeModulePresentations/article.tex:8:81: info: claim 0: \forall X\in \mathrm{Type},\ \operatorname{Ring}(X)\Rightarrow \forall y\in \operatorname{JFModuleCatOf}(X),\ \operatorname{ModuleComplexExact}(\operatorname{FreePresentationComplex}(y))
+tests/GapFreeModulePresentations/article.tex:12:81: info: claim 1: \forall X\in \mathrm{Type},\ \operatorname{Ring}(X)\Rightarrow \forall y\in \operatorname{JFModuleCatOf}(X),\ \operatorname{ModuleObjectFree}(\operatorname{ModuleComplexMiddle}(\operatorname{FreePresentationComplex}(y)))
+tests/GapFreeModulePresentations/article.tex:16:81: info: claim 2: \forall X\in \mathrm{Type},\ \operatorname{Ring}(X)\Rightarrow \forall y\in \operatorname{JFModuleCatOf}(X),\ \operatorname{ModuleComplexLast}(\operatorname{FreePresentationComplex}(y))=y
+tests/GapFreeModulePresentations/article.tex: 0 definitions, 3 claims
+  results: 6 compiled, 0 failed, 0 prose (of 6)
+  all: 6 compiled, 0 failed, 0 prose (of 6)

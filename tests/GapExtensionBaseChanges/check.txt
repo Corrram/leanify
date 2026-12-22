@@ -1,0 +1,5 @@
+tests/GapExtensionBaseChanges/article.tex:8:166: info: claim 0: \forall X\in \mathrm{Type},\ \operatorname{CommRing}(X)\Rightarrow \forall Y\in \mathrm{Type},\ \operatorname{CommRing}(Y)\land \operatorname{Algebra}(X)(Y)\Rightarrow \forall z\in \operatorname{ExtensionData}(X)(Y),\ \forall s\in \operatorname{ExtensionScalarChange}(X)(Y)\text{ with }\operatorname{ExtensionScalarChangeOf}(z)(s),\ \operatorname{ExtensionScalarPoint}(s)=\operatorname{ExtensionScalarTensor}(s)
+tests/GapExtensionBaseChanges/article.tex:12:127: info: claim 1: \forall X\in \mathrm{Type},\ \operatorname{CommRing}(X)\Rightarrow \forall Y\in \mathrm{Type},\ \operatorname{CommRing}(Y)\land \operatorname{Algebra}(X)(Y)\Rightarrow \forall z\in \operatorname{ExtensionData}(X)(Y),\ \operatorname{ExtensionMorphTarget}(\operatorname{ExtensionReductionMorph}(z))=\operatorname{ExtensionInfinitesimal}(z)
+tests/GapExtensionBaseChanges/article.tex: 0 definitions, 2 claims
+  results: 7 compiled, 0 failed, 0 prose (of 7)
+  all: 7 compiled, 0 failed, 0 prose (of 7)

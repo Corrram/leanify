@@ -1,0 +1,23 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+\begin{lemma}\label{replace}
+Let $x$ be a pending record update. The key sequence of the replacement update of $x$ equals the key sequence of $x$.
+\end{lemma}
+
+\begin{lemma}\label{insert}
+Let $x$ be a pending record update. The insertion update of $x$ equals the prefixed update of the deletion update of $x$.
+\end{lemma}
+
+\begin{lemma}\label{delete}
+Let $x$ be a pending record update. The deduplicated update of $x$ is free of duplicate keys.
+\end{lemma}
+
+\begin{lemma}\label{merge}
+Let $x$ be a pending record update. The matching value sequence of the priority update of $x$ equals the matching value sequence of the insertion update of $x$.
+\end{lemma}
+
+\end{document}

@@ -1,0 +1,30 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): the types of topology, geometry, analysis and measure theory that entries of the ledger need (checkpoint 373, batch JB373)
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Indexed products of paths}
+
+\begin{lemma}\label{value}
+Let $z$ be a path product sample. Then the product path homotopy weight of $z$ equals the component homotopy weight of $z$.
+\end{lemma}
+
+\begin{lemma}\label{class}
+Let $z$ be a path product sample. Then $z$ is compatible with forming the indexed path class.
+\end{lemma}
+
+\begin{lemma}\label{coordinate}
+Let $z$ be a path product sample. Then $z$ is recovered by projection to the first marked coordinate.
+\end{lemma}
+
+\begin{lemma}\label{recover}
+Let $z$ be a path product sample. Then $z$ is recovered by combining all coordinate projections.
+\end{lemma}
+
+\end{document}

@@ -10,6 +10,8 @@ import Leanify.Library.Fields
   diagnostics (fast; certifies nothing); `--json` prints them for tools, with every
   sentence, its place and its text. Projects with their own vocabulary define a
   three-line executable calling `Leanify.checkArticle`.
+* `leanify check-batch --vocab FIELDS [OPTIONS]` checks one article path per line of stdin and
+  emits one JSON record per article with its file, check status and output.
 * `leanify fields ARTICLE.tex [--vocab FIELDS]` tries every field of the vocabulary on
   the article and names the fields that read more of its sentences.
 * `leanify certify ARTICLE.tex [--vocab FIELDS] [--name NAME]` goes from the article to
@@ -55,7 +57,7 @@ def usage : String :=
   "       leanify init ARTICLE.tex [--name NAME] [--vocab FIELD,FIELD,…] [--leanify REV|PATH]\n" ++
   "       leanify prepare ARTICLE.tex --lean COMPILED.lean\n" ++
   "       leanify audit ARTICLE.tex\n" ++
-  "       leanify reader ARTICLE.tex [--out DIR] [--home URL] [--title TITLE] [--no-proofs] [--no-guide] (the web pages; needs Node.js)\n" ++
+  "       leanify reader ARTICLE.tex [--original FILE.tex [--changes-only] [--reasons FILE.json] [--vocab FIELDS]] [--out DIR] [--home URL] [--title TITLE] [--no-proofs] [--no-guide] (the web pages; needs Node.js)\n" ++
   "without --vocab an article is read with every field (--vocab math); --vocab core is the core vocabulary alone"
 
 def optArg (opts : List String) (flag : String) : Option String :=
@@ -869,28 +871,33 @@ def auditCommand (path : System.FilePath) (opts : List String) : IO UInt32 := do
   let rest := match (command.getD "").splitOn "\"" with
     | _ :: _ :: _ :: pin :: more => s!"\"{pin}\"" ++ (String.intercalate "\"" more).replace "\r" ""
     | _ => ""
-  let inTerminal (args : Array String) : IO UInt32 := do
-    IO.println s!"$ lake {" ".intercalate args.toList}   (in {root})"
+  let inTerminal (cmd : String) (args : Array String)
+      (env : Array (String × Option String) := #[]) : IO UInt32 := do
+    IO.println s!"$ {cmd} {" ".intercalate args.toList}   (in {root})"
     try
-      let child ← IO.Process.spawn { cmd := "lake", args, cwd := some root }
+      let child ← IO.Process.spawn { cmd, args, env, cwd := some root }
       child.wait
-    catch e => IO.eprintln s!"lake could not be run: {e}"; pure 1
-  let code ← inTerminal #["build", module]
+    catch e => IO.eprintln s!"{cmd} could not be run: {e}"; pure 1
+  let code ← inTerminal "lake" #["build", module]
   if code != 0 then return code
   let article ← IO.FS.realPath path
   let auditDir := root / ".lake" / "leanify-audit"
   IO.FS.createDirAll auditDir
   let file := auditDir / (ns ++ ".lean")
+  -- (the vocabulary that most articles of this field read, as a literal that the kernel has checked
+  -- where this module was built: then it is not evaluated again for this article)
+  let vocabulary := if ((← IO.FS.readFile compiled).splitOn "Leanify.Fields.select [\"types\"]").length > 1 then
+    "import LeanifyAudited.Types\n" else ""
   IO.FS.writeFile file s!"import {module}
-
+{vocabulary}
 /-! The audit of `{path}`, written by `leanify audit`: the kernel evaluates the compiler. -/
 
 set_option maxRecDepth 100000
 set_option maxHeartbeats 0
 set_option leanify.kernel true
--- (two sentences in each step that the kernel checks: a fifth less memory than with the
--- default of eight, in the same time)
-set_option leanify.chunk 2
+-- (one sentence in each step that the kernel checks: what the kernel holds is that of the
+-- costliest sentence)
+set_option leanify.chunk 1
 -- (each step is checked when it is added, one after the other: its memory is freed before the
 -- next, and `leanify.timing` measures the kernel's work and not only the elaboration)
 set_option Elab.async false
@@ -902,7 +909,15 @@ theorem {ns}.Audit.built : Leanify.compileArticle {ns}.vocab {ns}.source = some 
 
 #print axioms {ns}.Audit.built
 "
-  let code ← inTerminal #["lean", file.toString]
+  -- In this repository Lake repeats the source directory once per library in
+  -- LEAN_SRC_PATH, exceeding Linux's limit for a single environment variable.
+  -- CI has built both imports above and needs only the local native compiler.
+  let code ← if opts.contains "--local-native" then
+    let lib := if System.Platform.isWindows then "leanify_LeanifyNative.dll"
+      else if System.Platform.isOSX then "libleanify_LeanifyNative.dylib" else "libleanify_LeanifyNative.so"
+    inTerminal "lean" #["-DautoImplicit=false", "-DrelaxedAutoImplicit=false", "-DwarningAsError=true",
+      s!"--load-dynlib=.lake/build/lib/{lib}", file.toString] #[("LEAN_PATH", some ".lake/build/lib/lean")]
+  else inTerminal "lake" #["lean", file.toString]
   if code == 0 then
     IO.println s!"The kernel evaluated the compiler on {path}: {ns}.doc is its compilation (theorem {ns}.Audit.built)."
   else IO.eprintln s!"leanify audit: the kernel did not confirm the compilation of {path}"
@@ -919,7 +934,7 @@ partial def exprHash64 : Lean.Expr → UInt64
 
 /-- `leanify reader`: the web pages of a certified article, written by `reader/build.mjs`
 with Node.js. The reader is in the checkout of Leanify that this checker was built in
-(or in the one that `LEANIFY_HOME` names); KaTeX, the one package it needs, is installed
+(or in the one that `LEANIFY_HOME` names); the reader dependencies are installed
 there on the first run. -/
 def readerCommand (path : System.FilePath) (opts : List String) : IO UInt32 := do
   let app ← try some <$> (do IO.FS.realPath (← IO.appPath)) catch _ => pure none
@@ -938,23 +953,18 @@ def readerCommand (path : System.FilePath) (opts : List String) : IO UInt32 := d
       -- (on Windows npm is a batch file, which the shell runs)
       let (cmd, args) := if System.Platform.isWindows && cmd == "npm" then ("cmd", #["/c", cmd] ++ args) else (cmd, args)
       try
-        let child ← IO.Process.spawn { cmd, args }
+        let env := if cmd == "node" then #[("LEANIFY_REVIEW_CHECKER", app.map toString)] else #[]
+        let child ← IO.Process.spawn { cmd, args, env }
         child.wait
       catch e => IO.eprintln s!"{cmd} could not be run: {e}"; pure 1
-    if !(← (root / "node_modules" / "katex").pathExists) then
-      IO.println s!"$ npm ci --ignore-scripts --prefix {root}   (KaTeX, once)"
+    if !(← (root / "node_modules" / "katex").pathExists) ||
+        !(← (root / "node_modules" / "diff").pathExists) then
+      IO.println s!"$ npm ci --ignore-scripts --prefix {root}   (reader dependencies, once)"
       let code ← inTerminal "npm" #["ci", "--ignore-scripts", "--prefix", root.toString]
       if code != 0 then return code
     inTerminal "node" (#[script.toString, path.toString] ++ opts.toArray)
 
-def main (args : List String) : IO UInt32 := do
-  match args with
-  | "check" :: path :: opts =>
-    let fs ← fieldsFor path opts
-    if let .error e := vocabOf fs then
-      IO.eprintln s!"leanify check: {e}"
-      return 2
-    let vocab := (vocabOf fs).toOption.getD Vocab.core
+private def checkWith (vocab : Vocab) (path : String) (opts : List String) : IO UInt32 := do
     -- (`--notions "graph, finite graph"`: as the option `notions` of the package, to try it)
     let extra := (((optArg opts "--notions").getD "").splitOn ",").filterMap (fun e =>
       Declared.ofEntry (Codes.ofString e)) ++
@@ -963,6 +973,36 @@ def main (args : List String) : IO UInt32 := do
     let failed ← checkArticle vocab path (opts.contains "--prose") (opts.contains "--claims")
       (opts.contains "--json") (opts.contains "--defined") extra
     pure (if failed == 0 then 0 else 1)
+
+/-- Reuse only the immutable vocabulary. Each source goes through the ordinary
+checker with fresh per-article definitions, declarations and diagnostics. -/
+private def checkBatch (opts : List String) : IO UInt32 := do
+  if (optArg opts "--vocab").isNone then
+    IO.eprintln "leanify check-batch requires --vocab FIELDS"
+    return 2
+  let .ok vocab := vocabOf (fieldsOf opts) | do
+    IO.eprintln "leanify check-batch: unknown vocabulary"
+    return 2
+  let input ← IO.getStdin
+  repeat
+    let line ← input.getLine
+    if line.isEmpty then break
+    let path := line.trimAsciiEnd.toString
+    if path.isEmpty then continue
+    let (out, status) ← IO.FS.withIsolatedStreams (checkWith vocab path opts)
+    IO.println (Lean.Json.mkObj [("file", Lean.toJson path), ("status", Lean.toJson status.toNat),
+      ("output", Lean.toJson out)]).compress
+    (← IO.getStdout).flush
+  return 0
+
+def main (args : List String) : IO UInt32 := do
+  match args with
+  | "check-batch" :: opts => checkBatch opts
+  | "check" :: path :: opts =>
+    let fs ← fieldsFor path opts
+    match vocabOf fs with
+    | .error e => IO.eprintln s!"leanify check: {e}"; pure 2
+    | .ok vocab => checkWith vocab path opts
   | "fields" :: path :: opts =>
     if let .error e := vocabOf (fieldsOf opts) then
       IO.eprintln s!"leanify fields: {e}"

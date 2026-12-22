@@ -1,0 +1,26 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): the types of topology, geometry, analysis and measure theory that entries of the ledger need (checkpoint 382, batch JB382)
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Transport of uniform convergence}
+
+\begin{lemma}\label{value}
+Let $X$ be a set and let $z$ be a uniform convergence sample on $X$. Then the uniformly transported value of $z$ equals the transformed point value of $z$.
+\end{lemma}
+
+\begin{lemma}\label{domain}
+Let $X$ be a set and let $z$ be a uniform convergence sample on $X$. Then $z$ is compatible with uniform reindexing.
+\end{lemma}
+
+\begin{lemma}\label{total}
+Let $X$ be a set and let $z$ be a uniform convergence sample on $X$. Then $z$ is compatible with global uniform convergence.
+\end{lemma}
+
+\end{document}

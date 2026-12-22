@@ -1,0 +1,28 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): The types that blocked rows of the ledger, team A (batch JA, checkpoint 5): Medians and medial simplices.
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Medians and medial simplices}
+
+Throughout, let $V$ be a real inner product space. Let $S$ be a finite affinely independent subset of $V$ and let $p,q\in S$ with $p\ne q$.
+
+\begin{lemma}\label{mdcent}
+Let $A$ be the median through $p$ of the simplex with vertex set $S$. Then the centroid of the simplex with vertex set $S$ lies in $A$.
+\end{lemma}
+
+\begin{lemma}\label{mdinter}
+Let $r\in S$ with $r\ne p$ and $r\ne q$ and let $x\in V$. Let $A$ be the median through $p$ of the simplex with vertex set $S$ and let $B$ be the median through $q$ of the simplex with vertex set $S$. If $x\in A$ and $x\in B$, then $x$ is the centroid of the simplex with vertex set $S$.
+\end{lemma}
+
+\begin{lemma}\label{mdmedial}
+Let $M$ be the vertex set of the medial simplex of the simplex with vertex set $S$. Then the centroid of the simplex with vertex set $M$ is the centroid of the simplex with vertex set $S$.
+\end{lemma}
+
+\end{document}

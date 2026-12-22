@@ -1,0 +1,26 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): the types of topology, geometry, analysis and measure theory that entries of the ledger need (checkpoint 131, batch JB131)
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Countably branching schemes}
+
+\begin{lemma}\label{nested}
+Let $X$ be a metric space and let $p$ be a closure nested scheme in $X$. Then the underlying scheme of $p$ is nested along every branch.
+\end{lemma}
+
+\begin{lemma}\label{shrinking}
+Let $X$ be a metric space and let $p$ be a disjoint shrinking scheme in $X$. Then the underlying scheme of $p$ is shrinking along every branch.
+\end{lemma}
+
+\begin{lemma}\label{siblings}
+Let $X$ be a metric space and let $p$ be a disjoint shrinking scheme in $X$. Then the underlying scheme of $p$ is disjoint among siblings.
+\end{lemma}
+
+\end{document}

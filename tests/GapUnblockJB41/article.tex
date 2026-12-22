@@ -1,0 +1,18 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): the types of topology, geometry, analysis and measure theory that entries of the ledger need (checkpoint 5, batch JB5)
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Restricted products}
+
+\begin{lemma}\label{monotonicity}
+Let $I$ be a set and let $(M_i)_{i\in I}$ be a family of sets. Let $A$ and $B$ be subsets of $M$ with $A\subseteq B$. Let $x\colon I\to M$ be a map. If $x$ belongs to the restricted product over $I$ of $M$ with respect to $A$, then $x$ belongs to the restricted product over $I$ of $M$ with respect to $B$.
+\end{lemma}
+
+\end{document}

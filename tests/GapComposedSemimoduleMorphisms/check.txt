@@ -1,0 +1,5 @@
+tests/GapComposedSemimoduleMorphisms/article.tex:8:62: info: claim 0: \operatorname{SemimoduleCatHomCompositeVia}=\operatorname{SemimoduleCatHomCompositeDirect}
+tests/GapComposedSemimoduleMorphisms/article.tex:12:70: info: claim 1: \operatorname{TopModuleCatHomCompositeVia}=\operatorname{TopModuleCatHomCompositeDirect}
+tests/GapComposedSemimoduleMorphisms/article.tex: 0 definitions, 2 claims
+  results: 4 compiled, 0 failed, 0 prose (of 4)
+  all: 4 compiled, 0 failed, 0 prose (of 4)

@@ -1,0 +1,28 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): The types that blocked rows of the ledger, team A (batch QA): Characters, norm and average of a representation.
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Characters, norm and average of a representation}
+
+Throughout, let $K$ be a field, let $V$ be a finite-dimensional vector space over $K$ and let $G$ be a finite group.
+
+\begin{lemma}\label{character}
+Let $(r_g)_{g\in G}$ be a family of maps from $V$ to $V$. Suppose that $r$ is a linear representation of $G$ on $V$. Let $g,h\in G$. Then the character of $r$ at $gh$ is equal to the character of $r$ at $hg$.
+\end{lemma}
+
+\begin{lemma}\label{norm}
+Let $(r_g)_{g\in G}$ be a family of maps from $V$ to $V$. Suppose that $r$ is a linear representation of $G$ on $V$. Let $g\in G$. Let $v\in V$. Then the norm map of $r$ at $r_g(v)$ is the norm map of $r$ at $v$.
+\end{lemma}
+
+\begin{lemma}\label{average}
+Let $(r_g)_{g\in G}$ be a family of maps from $V$ to $V$. Suppose that $r$ is a linear representation of $G$ on $V$. Let $v\in V$. If $K$ has characteristic zero, then the average map of $r$ at $v$ is the average map of $r$ at $v$.
+\end{lemma}
+
+\end{document}

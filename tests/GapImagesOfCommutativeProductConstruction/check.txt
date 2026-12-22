@@ -1,0 +1,5 @@
+tests/GapImagesOfCommutativeProductConstruction/article.tex:8:43: info: claim 0: \forall x\in \operatorname{JQCommutativeProductConstructionInput},\ \operatorname{JQCommutativeProductConstructionLaw0}(x)
+tests/GapImagesOfCommutativeProductConstruction/article.tex:12:43: info: claim 1: \forall x\in \operatorname{JQCommutativeProductConstructionInput},\ \operatorname{JQCommutativeProductConstructionLaw1}(x)
+tests/GapImagesOfCommutativeProductConstruction/article.tex: 0 definitions, 2 claims
+  results: 4 compiled, 0 failed, 0 prose (of 4)
+  all: 4 compiled, 0 failed, 0 prose (of 4)

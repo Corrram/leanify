@@ -1,0 +1,22 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): Rows about categories (full Mathlib support, batch JD, checkpoint 4): coalgebras over a comonad.
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Categories, batch JD: coalgebras over a comonad}
+
+\begin{lemma}\label{coemfunctors}
+Let $C$ be a category. Let $T$ be a comonad on $C$. Let $L\colon C\to\mathrm{CoEM}(T)$ be a functor and let $U\colon\mathrm{CoEM}(T)\to C$ be a functor. Suppose that $L$ is the cofree functor from $C$ to $\mathrm{CoEM}(T)$ and $U$ is the forgetful functor from $\mathrm{CoEM}(T)$ to $C$. Then $U$ is left adjoint to $L$. Then the underlying functor of $T$ is equal to $U\circ L$. Then $T$ is induced by an adjunction between $U$ and $L$. Then $U$ is faithful and conservative.
+\end{lemma}
+
+\begin{lemma}\label{coemobjects}
+Let $C$ be a category. Let $T$ be a comonad on $C$. Let $P\in\mathrm{CoEM}(T)$. Let $X,Y\in C$. Let $a\colon X\to Y$ and $e\colon Y\to X$ be morphisms. Suppose that $a$ is the structure morphism of $P$ and $e$ is the counit of $T$ at $X$. Then $e\circ a=\mathrm{id}_X$.
+\end{lemma}
+
+\end{document}

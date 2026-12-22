@@ -1,0 +1,23 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+\begin{lemma}\label{forget}
+Let $X$ be a set and let $c$ be a linear order comparison on $X$. Then the first operand of the weakened comparison of the weakened comparison of $c$ equals the first operand of $c$.
+\end{lemma}
+
+\begin{lemma}\label{equal}
+Let $X$ be a set and let $c$ be a linear order comparison on $X$. Suppose that $c$ is decided equal. Then the first operand of $c$ equals the second operand of $c$.
+\end{lemma}
+
+\begin{lemma}\label{less}
+Let $X$ be a set and let $c$ be a linear order comparison on $X$. Suppose that $c$ is decided increasing. Then the weakened comparison of the weakened comparison of $c$ is strictly increasing.
+\end{lemma}
+
+\begin{lemma}\label{weak}
+Let $X$ be a set and let $c$ be a linear order comparison on $X$. Suppose that $c$ is decided nondecreasing. Then the weakened comparison of the weakened comparison of $c$ is weakly increasing.
+\end{lemma}
+
+\end{document}

@@ -1,0 +1,59 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+\begin{lemma}\label{involution}
+Let $R$ be a ring and let $f$ be a ring involution of $R$. Let $x,y\in R$. If $y$ is the image of $x$ under the involution $f$, then the image of $y$ under the involution $f$ equals $x$.
+\end{lemma}
+
+\begin{lemma}\label{circle}
+Let $R$ be a ring. Let $u,v$ be elements of the circle monoid of $R$ and let $x,y\in R$. If $x$ is the ring coordinate of $u$ and $y$ is the ring coordinate of $v$, then the ring coordinate of the circle product of $u$ and $v$ equals $x+y+xy$.
+\end{lemma}
+
+\begin{lemma}\label{away}
+Let $M$ be a commutative monoid and let $N$ be a commutative monoid. Let $f$ be a localization map away from one element from $M$ to $N$. Let $x\in M$. If $x$ is the distinguished element of $f$, then the image of $x$ under the localization map $f$ is invertible under multiplication.
+\end{lemma}
+
+\begin{lemma}\label{awayadd}
+Let $M$ be an additive commutative monoid and let $N$ be an additive commutative monoid. Let $f$ be an additive localization map away from one element from $M$ to $N$. Let $x\in M$. If $x$ is the distinguished element of $f$, then the image of $x$ under the localization map $f$ is invertible under addition.
+\end{lemma}
+
+\begin{lemma}\label{grouplike}
+Let $R$ be a commutative ring and let $A$ be a coalgebra over $R$. Let $g$ be an element of the set of group-like elements of $A$ over $R$ and let $a\in A$. If $a$ is the underlying coalgebra element of $g$, then the counit of $a$ equals $1$.
+\end{lemma}
+
+\begin{lemma}\label{contract}
+Let $R$ be a commutative ring and let $A$ be a coalgebra over $R$. Let $a\in A$ and let $T$ be a tensor expansion of the comultiplication of $a$. Then the left counit contraction of $T$ equals $a$.
+\end{lemma}
+
+\begin{lemma}\label{tilt}
+Let $R$ be a commutative ring. Let $x$ be an element of the pretilt at a noninvertible prime of $R$. Then $x$ is compatible with Frobenius.
+\end{lemma}
+
+\begin{lemma}\label{factors}
+Let $M$ be a commutative monoid with zero. Let $a,b$ be extended multisets of irreducible associates of $M$. Then the multiset sum of $a$ and $b$ equals the multiset sum of $b$ and $a$.
+\end{lemma}
+
+\begin{lemma}\label{embedding}
+Let $K$ be a field and let $L$ be a field extension of $K$. Let $f$ be an embedding into the algebraic closure of $L$ over $K$. Then $f$ is injective.
+\end{lemma}
+
+\begin{lemma}\label{nonunitalstarsubsemiring}
+Let $R$ be a star ring and let $S$ be a nonunital star subsemiring of $R$. Let $x,y\in R$. If $x$ lies in the carrier of $S$ and $y$ lies in the carrier of $S$, then $xy$ lies in the carrier of $S$.
+\end{lemma}
+
+\begin{lemma}\label{starsubsemiring}
+Let $R$ be a star ring and let $S$ be a star subsemiring of $R$. Let $x,y\in R$. If $x$ lies in the carrier of $S$ and $y$ lies in the carrier of $S$, then $xy$ lies in the carrier of $S$.
+\end{lemma}
+
+\begin{lemma}\label{restrict}
+Let $R$ be a commutative ring and let $S$ be an algebra over $R$. Let $V$ be a module equipped for restriction of scalars from $S$ to $R$. Let $x$ be an element of the restricted module of $V$. Then $x$ is annihilated by zero.
+\end{lemma}
+
+\begin{lemma}\label{action}
+Let $G$ be a group and let $X$ be an action set over $G$. Let $C$ be an action congruence on $X$ over $G$. Let $q$ be an element of the action quotient of $C$ and let $t$ be an element of the action quotient of $C$. Let $g,h\in G$. If $t$ is the image of $q$ under the action of $h$, then the image of $t$ under the action of $g$ equals the image of $q$ under the action of $gh$.
+\end{lemma}
+
+\end{document}

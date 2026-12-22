@@ -1,0 +1,30 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): the types of topology, geometry, analysis and measure theory that entries of the ledger need (checkpoint 29, batch JB29)
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Completeness and weak extended metrics}
+
+\begin{lemma}\label{completemetric}
+Let $X$ be a set and let $p$ be a complete metric structure on $X$. Then $p$ is sequentially complete.
+\end{lemma}
+
+\begin{lemma}\label{completepseudo}
+Let $X$ be a set and let $p$ be a complete pseudometric structure on $X$. Then $p$ is sequentially complete.
+\end{lemma}
+
+\begin{lemma}\label{weakextended}
+Let $X$ be a topological space and let $d$ be a weak extended metric on $X$. Then $d$ is point separating.
+\end{lemma}
+
+\begin{lemma}\label{weakpseudo}
+Let $X$ be a topological space and let $d$ be a weak extended pseudometric on $X$. Then $d$ is symmetric.
+\end{lemma}
+
+\end{document}

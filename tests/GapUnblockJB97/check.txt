@@ -1,0 +1,5 @@
+tests/GapUnblockJB97/article.tex:15:111: info: claim 0: \forall x\in \operatorname{LZSSetOf},\ \forall y\in \operatorname{JESubcomplexOf}\text{ with }\operatorname{SubcomplexIn}(x)(y),\ \forall z\in \operatorname{JBExteriorSimplexOf}\text{ with }\operatorname{exteriorSimplexIn}(y)(z),\ \operatorname{SimplexNondegenerate}(\operatorname{exteriorToSimplex}(z))
+tests/GapUnblockJB97/article.tex:19:106: info: claim 1: \forall x\in \operatorname{LZSSetOf},\ \forall y\in \operatorname{JESubcomplexOf}\text{ with }\operatorname{SubcomplexIn}(x)(y),\ \forall z\in \operatorname{JBPairingCoreOf}\text{ with }\operatorname{pairingCoreIn}(y)(z),\ \operatorname{coreProper}(z)\Rightarrow \operatorname{pairingProper}(\operatorname{corePairing}(z))
+tests/GapUnblockJB97/article.tex: 0 definitions, 2 claims
+  results: 6 compiled, 0 failed, 0 prose (of 6)
+  all: 6 compiled, 0 failed, 0 prose (of 6)

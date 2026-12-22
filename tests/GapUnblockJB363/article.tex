@@ -1,0 +1,26 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): the types of topology, geometry, analysis and measure theory that entries of the ledger need (checkpoint 96, batch JB96)
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Dual bases and finite support}
+
+\begin{lemma}\label{independence}
+Let $K$ be a field and let $p$ be a dual basis datum over $K$. Then $p$ is independent in its vectors.
+\end{lemma}
+
+\begin{lemma}\label{vector}
+Let $K$ be a field and let $p$ be a dual basis vector datum over $K$. Then the dual basis reconstruction of the dual coordinate vector of $p$ equals $p$.
+\end{lemma}
+
+\begin{lemma}\label{coefficient}
+Let $K$ be a field and let $p$ be a dual basis coefficient datum over $K$. Then the dual coordinate vector of the dual basis reconstruction of $p$ equals $p$.
+\end{lemma}
+
+\end{document}

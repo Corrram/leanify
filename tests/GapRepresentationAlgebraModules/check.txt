@@ -1,0 +1,5 @@
+tests/GapRepresentationAlgebraModules/article.tex:8:42: info: claim 0: \forall x\in \operatorname{MonoidAlgebraTransferSource},\ \operatorname{MonoidAlgebraTransferBackward}(\operatorname{MonoidAlgebraTransferForward}(x))=x
+tests/GapRepresentationAlgebraModules/article.tex:12:49: info: claim 1: \forall x\in \operatorname{MonoidAlgebraReturnSource},\ \operatorname{MonoidAlgebraReturnBackward}(\operatorname{MonoidAlgebraReturnForward}(x))=x
+tests/GapRepresentationAlgebraModules/article.tex: 0 definitions, 2 claims
+  results: 4 compiled, 0 failed, 0 prose (of 4)
+  all: 4 compiled, 0 failed, 0 prose (of 4)

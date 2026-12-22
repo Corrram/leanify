@@ -1,0 +1,36 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): The types that blocked rows of the ledger, team A (batch JA): Free products of groups.
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Free products of groups}
+
+Throughout, let $G$, $H$ and $L$ be groups.
+
+\begin{lemma}\label{cpfst}
+Let $a\in G$. Let $x$ be a free product element of $G$ with $H$. If $x$ is the left image of $a$ in the free product with $H$, then the left component of the free product element $x$ is $a$.
+\end{lemma}
+
+\begin{lemma}\label{cpsnd}
+Let $b\in H$. Let $x$ be a free product element of $G$ with $H$. If $x$ is the right image of $b$ in the free product with $G$, then the right component of the free product element $x$ is $b$.
+\end{lemma}
+
+\begin{lemma}\label{cpcross}
+Let $b\in H$. Let $x$ be a free product element of $G$ with $H$. If $x$ is the right image of $b$ in the free product with $G$, then the left component of the free product element $x$ is $1$.
+\end{lemma}
+
+\begin{lemma}\label{cpswap}
+Let $a\in G$. Let $x$ be a free product element of $G$ with $H$. If $x$ is the left image of $a$ in the free product with $H$, then the swap of the free product element $x$ is the right image of $a$ in the free product with $H$.
+\end{lemma}
+
+\begin{lemma}\label{cplift}
+Let $f\colon G\to L$ be a homomorphism and let $g\colon H\to L$ be a homomorphism. Let $a\in G$ and let $b\in H$. Let $x$ be a free product element of $G$ with $H$. Let $y$ be a free product element of $G$ with $H$. If $x$ is the left image of $a$ in the free product with $H$ and $y$ is the right image of $b$ in the free product with $G$, then the joint evaluation of $xy$ under $f$ and $g$ is equal to $f(a)g(b)$.
+\end{lemma}
+
+\end{document}

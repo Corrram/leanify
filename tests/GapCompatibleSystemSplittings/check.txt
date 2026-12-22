@@ -1,0 +1,7 @@
+tests/GapCompatibleSystemSplittings/article.tex:8:47: info: claim 0: \forall x\in \operatorname{JBFamilyRestrictSplitting},\ \operatorname{JBFamilyRestrictSplittingProperty}(x)
+tests/GapCompatibleSystemSplittings/article.tex:12:42: info: claim 1: \forall x\in \operatorname{JBFamilyGlueSplitting},\ \operatorname{JBFamilyGlueSplittingProperty}(x)
+tests/GapCompatibleSystemSplittings/article.tex:16:46: info: claim 2: \forall x\in \operatorname{JBFamilySuccSplitting},\ \operatorname{JBFamilySuccSplittingProperty}(x)
+tests/GapCompatibleSystemSplittings/article.tex:20:42: info: claim 3: \forall x\in \operatorname{JBFamilyLimSplitting},\ \operatorname{JBFamilyLimSplittingProperty}(x)
+tests/GapCompatibleSystemSplittings/article.tex: 0 definitions, 4 claims
+  results: 8 compiled, 0 failed, 0 prose (of 8)
+  all: 8 compiled, 0 failed, 0 prose (of 8)

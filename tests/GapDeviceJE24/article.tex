@@ -1,0 +1,26 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): Homological algebra and simplicial sets (agent JE, checkpoint 2): the homology of simplicial sets.
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Homological algebra, batch JE: the homology of simplicial sets}
+
+\begin{lemma}\label{sshom}
+Let $C$ be an abelian category with coproducts. Let $R\in C$. Let $X$ and $Y$ be simplicial sets. Let $f\colon X\to Y$ be a morphism. Let $K$ be a chain complex in $C$. Let $A\in C$. Let $n$ be a nonnegative integer. If $K$ is the chain complex of $X$ with coefficients in $R$ and $A$ is the homology of $X$ in degree $n$ with coefficients in $R$, then the homology of $K$ in degree $n$ is isomorphic as an object to $A$. If $f$ is an isomorphism, then the homology morphism of $f$ in degree $n$ with coefficients in $R$ is an isomorphism. If $R$ is a zero object, then the homology of $X$ in degree $n$ with coefficients in $R$ is a zero object.
+\end{lemma}
+
+\begin{lemma}\label{sssummand}
+Let $C$ be an abelian category with coproducts. Let $R\in C$. Let $X$ be a simplicial set. Let $x$ be a simplex of $X$. Then the summand inclusion at $x$ with coefficients in $R$ is a monomorphism.
+\end{lemma}
+
+\begin{lemma}\label{relpi}
+Let $C$ be an abelian category with coproducts. Let $R\in C$. Let $A$ and $X$ be simplicial sets. Let $i\colon A\to X$ be a monomorphism. Let $n$ be a nonnegative integer. Then the projection onto the relative chain complex of $i$ with coefficients in $R$ is an epimorphism. If the homology of $A$ in degree $n$ with coefficients in $R$ is a zero object, then the canonical morphism to the relative homology of $i$ in degree $n$ with coefficients in $R$ is a monomorphism. If the homology of $X$ in degree $n+1$ with coefficients in $R$ is a zero object, then the connecting morphism of the pair $i$ into degree $n$ with coefficients in $R$ is a monomorphism. If the homology of $X$ in degree $n$ with coefficients in $R$ is a zero object, then the connecting morphism of the pair $i$ into degree $n$ with coefficients in $R$ is an epimorphism.
+\end{lemma}
+
+\end{document}

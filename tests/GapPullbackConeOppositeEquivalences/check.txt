@@ -1,0 +1,7 @@
+tests/GapPullbackConeOppositeEquivalences/article.tex:8:51: info: claim 0: \forall x\in \operatorname{JBPullbackConeDouble0},\ \operatorname{JBPullbackConeDouble0Property}(x)
+tests/GapPullbackConeOppositeEquivalences/article.tex:12:61: info: claim 1: \forall x\in \operatorname{JBPullbackConeOpposite0},\ \operatorname{JBPullbackConeOpposite0Property}(x)
+tests/GapPullbackConeOppositeEquivalences/article.tex:16:53: info: claim 2: \forall x\in \operatorname{JBPullbackConeDouble1},\ \operatorname{JBPullbackConeDouble1Property}(x)
+tests/GapPullbackConeOppositeEquivalences/article.tex:20:63: info: claim 3: \forall x\in \operatorname{JBPullbackConeOpposite1},\ \operatorname{JBPullbackConeOpposite1Property}(x)
+tests/GapPullbackConeOppositeEquivalences/article.tex: 0 definitions, 4 claims
+  results: 8 compiled, 0 failed, 0 prose (of 8)
+  all: 8 compiled, 0 failed, 0 prose (of 8)

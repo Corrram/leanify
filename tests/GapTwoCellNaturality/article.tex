@@ -1,0 +1,56 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+\section{Comparisons and naturality}
+
+\begin{lemma}\label{identity}
+Let $C$ and $D$ be bicategories.
+Let $F\colon C\to D$ be a pseudofunctor.
+Then $F$ is invertible on identity comparisons.
+\end{lemma}
+
+\begin{lemma}\label{composition}
+Let $C$ and $D$ be bicategories.
+Let $F\colon C\to D$ be a pseudofunctor.
+Then $F$ is invertible on composition comparisons.
+\end{lemma}
+
+\begin{lemma}\label{stronglax}
+Let $C$ and $D$ be bicategories.
+Let $F\colon C\to D$ be a lax functor and let $G\colon C\to D$ be a lax functor.
+Let $A$ be a strong transformation of lax functors from $F$ to $G$.
+Then $A$ is natural with respect to two-cells.
+\end{lemma}
+
+\begin{lemma}\label{oplaxlax}
+Let $C$ and $D$ be bicategories.
+Let $F\colon C\to D$ be a lax functor and let $G\colon C\to D$ be a lax functor.
+Let $A$ be an oplax transformation of lax functors from $F$ to $G$.
+Then $A$ is natural with respect to two-cells.
+\end{lemma}
+
+\begin{lemma}\label{strongoplax}
+Let $C$ and $D$ be bicategories.
+Let $F\colon C\to D$ be an oplax functor and let $G\colon C\to D$ be an oplax functor.
+Let $A$ be a strong transformation of oplax functors from $F$ to $G$.
+Then $A$ is natural with respect to two-cells.
+\end{lemma}
+
+\begin{lemma}\label{laxoplax}
+Let $C$ and $D$ be bicategories.
+Let $F\colon C\to D$ be an oplax functor and let $G\colon C\to D$ be an oplax functor.
+Let $A$ be a lax transformation of oplax functors from $F$ to $G$.
+Then $A$ is natural with respect to two-cells.
+\end{lemma}
+
+\begin{lemma}\label{strongpseudofunctor}
+Let $C$ and $D$ be bicategories.
+Let $F\colon C\to D$ be a pseudofunctor and let $G\colon C\to D$ be a pseudofunctor.
+Let $A$ be a strong transformation of pseudofunctors from $F$ to $G$.
+Then $A$ is natural with respect to two-cells.
+\end{lemma}
+
+\end{document}

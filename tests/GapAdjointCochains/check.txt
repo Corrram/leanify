@@ -1,0 +1,5 @@
+tests/GapAdjointCochains/article.tex:8:121: info: claim 0: \forall X\in \mathrm{Type},\ \operatorname{CommRing}(X)\Rightarrow \forall Y\in \mathrm{Type},\ \operatorname{LieRing}(Y)\land \operatorname{LieAlgebra}(X)(Y)\Rightarrow \forall z\in \operatorname{AdjointOneForm}(X)(Y),\ \operatorname{AdjointTrilinearZero}(\operatorname{AdjointSecondDifferential}(\operatorname{AdjointFirstDifferential}(z)))
+tests/GapAdjointCochains/article.tex:12:128: info: claim 1: \forall X\in \mathrm{Type},\ \operatorname{CommRing}(X)\Rightarrow \forall Y\in \mathrm{Type},\ \operatorname{LieRing}(Y)\land \operatorname{LieAlgebra}(X)(Y)\Rightarrow \forall z\in \operatorname{GradedBracketDatum}(X)(Y),\ \operatorname{GradedPairValid}(z)
+tests/GapAdjointCochains/article.tex: 0 definitions, 2 claims
+  results: 6 compiled, 0 failed, 0 prose (of 6)
+  all: 6 compiled, 0 failed, 0 prose (of 6)

@@ -1,0 +1,24 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+\section{Pullback pairs and pushout classes}
+
+\begin{lemma}\label{pair}
+Let $S$ be a set and let $p$ be a pullback pair over $S$.
+Then the first image of $p$ is the second image of $p$.
+\end{lemma}
+
+\begin{lemma}\label{class}
+Let $S$ be a set and let $p$ be a pushout class over $S$.
+Let $q$ be an expanded pushout class over $S$.
+If $q$ is the expanded class of $p$, then the ordinary class of $q$ is $p$.
+\end{lemma}
+
+\begin{lemma}\label{match}
+Let $S$ be a set and let $s$ be a multicospan section over $S$. Then $s$ is compatible on overlaps.
+\end{lemma}
+
+\end{document}

@@ -442,6 +442,36 @@ def withEnds (A x : Expr) : MetaM (Option Expr) := do
     return none
   catch _ => return none
 
+/-- `x = y`. An equation of two morphisms of one category is one of morphisms with their ends (the
+elements of the sort, `Σ X Y, X ⟶ Y`): where Lean sees that the ends are the same, it is the equation
+in `X ⟶ Y`, which says the same; where it does not (`f : A ⟶ B` and the first morphism `T.mor₁ :
+T.obj₁ ⟶ T.obj₂` of a triangle), it is `⟨A, B, f⟩ = ⟨T.obj₁, T.obj₂, T.mor₁⟩`: the ends are equal, and
+the morphisms are. -/
+def equation (x y : Expr) : MetaM Expr := do
+  let tx ← instantiateMVars (← inferType x)
+  let ty ← instantiateMVars (← inferType y)
+  if ← isDefEq tx ty then return ← mkEq x y
+  let hom (t : Expr) : MetaM (Option (Expr × Expr)) := do
+    let t ← whnfR t
+    pure (if t.isAppOfArity `Quiver.Hom 4 then some (t.getArg! 0, t.getArg! 1) else none)
+  match ← hom tx, ← hom ty with
+  | some (C, q), some (C', q') => do
+    unless (← isDefEq C C') && (← isDefEq q q') do return ← mkEq x y
+    let A ← withLocalDeclD `X C fun X => withLocalDeclD `Y C fun Y => do
+      let h ← mkAppOptM `Quiver.Hom #[some C, some q, some X, some Y]
+      let inner ← mkAppM ``Sigma #[← mkLambdaFVars #[Y] h]
+      mkAppM ``Sigma #[← mkLambdaFVars #[X] inner]
+    match ← withEnds A x, ← withEnds A y with
+    | some x', some y' => mkEq x' y'
+    | _, _ => mkEq x y
+  | some _, none => do
+    let some x' ← withEnds ty x | mkEq x y
+    mkEq x' y
+  | none, some _ => do
+    let some y' ← withEnds tx y | mkEq x y
+    mkEq x y'
+  | none, none => mkEq x y
+
 /-- The Lean expression of a core term; `ls` are the variables bound around it, the nearest
 first. -/
 partial def term (C : Ctx) (ls : List Expr) : Tm → TermElabM Expr
@@ -609,7 +639,7 @@ partial def term (C : Ctx) (ls : List Expr) : Tm → TermElabM Expr
   | .undef .real => do mkNumeral (← tyExpr C .real) 0
   | .undef .prop => pure (Lean.mkConst ``False)
   | .undef _ => throwError "a value that is not defined, of a type other than the real numbers, is not translated"
-  | .eq x y => do mkEq (← term C ls x) (← term C ls y)
+  | .eq x y => do equation (← term C ls x) (← term C ls y)
   | .lt x y => do mkAppM ``LT.lt #[← term C ls x, ← term C ls y]
   | .le x y => do mkAppM ``LE.le #[← term C ls x, ← term C ls y]
   | .tt => pure (Lean.mkConst ``True)
@@ -638,6 +668,7 @@ partial def term (C : Ctx) (ls : List Expr) : Tm → TermElabM Expr
     if let some e ← builtFunctorCat C ls n b then return e
     if let some e ← builtSlice C ls n b then return e
     if let some e ← builtNamed C ls n b then return e
+    if let some e ← builtNamedN C ls n b then return e
     withLocalDeclD (typeName C n) (mkSort (Level.succ Level.zero)) fun α => do
       mkForallFVars #[α] (← term { C with bound := (n, α) :: C.bound } (α :: ls) b)
   | .all ty b => do
@@ -998,7 +1029,7 @@ where
     let some (.constAt _ [_, td, te]) := ps[k]? | return none
     -- (with the classes of the two categories, which follow them: `atTypes`)
     let FT? ← try
-        pure (some (← atTypes m!"the category of functors" (mkConst `Leanify.Types.UFunctorOf) [← tyExpr C td, ← tyExpr C te]))
+        pure (some (← atTypes m!"the category of functors" (← mkConstWithFreshMVarLevels `Leanify.Types.UFunctorOf) [← tyExpr C td, ← tyExpr C te]))
       catch _ => pure none
     let some FT := FT? | return none
     let thm ← leanConst "the theorem of a built type" (thmOf (ps.getD k .tt))
@@ -1113,6 +1144,63 @@ where
           if let some i ← synthInstance? (← inferType m) then
             unless ← isDefEq m i do return none
     let OT ← instantiateMVars (stmt.getArg! 0)
+    if OT.hasMVar then return none
+    let C' := { C with bound := (n, OT) :: C.bound }
+    let ls' := OT :: ls
+    let mut keep : List Tm := []
+    for (h, j) in ps.zipIdx do
+      if j == k then
+        -- (the hypothesis is what the theorem says of Mathlib's type)
+        unless ← isDefEq (← term { C' with names := [] } ls' h) stmt do return none
+      else
+        match h with
+        | .inst t => unless (← synthInstance? (← tyExpr C' t)).isSome do return none
+        | .tt => pure ()
+        | _ => keep := keep ++ [h]
+    for m in ms do
+      unless ← m.mvarId!.isAssigned do
+        let some i ← synthInstance? (← inferType m) | return none
+        unless ← isDefEq m i do return none
+    some <$> hyps C' ls' keep body
+  /-- `builtNamed`, of a type that is built from several types, or from objects of sorts of them
+  (`Comma F G`): the statement of the role is at `[B, C_1, …, C_n]` and applied to the objects
+  (`Doc.newBuiltN`), and the theorem's statement names Mathlib's type, the types `C_i` and, last, the
+  objects. The translator unifies all of them with the translations of those of the formula. -/
+  builtNamedN (C : Ctx) (ls : List Expr) (n : Nat) (b : Tm) : TermElabM (Option Expr) := do
+    let .imp cl body := b | return none
+    let ps := parts cl
+    let rec headOf : Tm → List Tm → Option (Nat × List Ty × List Tm)
+      | .app f x, xs => headOf f (x :: xs)
+      | .constAt i (.tvar n' :: ts), xs =>
+        if n' == n && (w!"built:").isPrefixOf (C.vocab.constIncl.getD i []) then some (i, ts, xs) else none
+      | _, _ => none
+    let some k := ps.findIdx? (fun h => (headOf h []).isSome) | return none
+    let some (i, cs, xs) := headOf (ps.getD k .tt) [] | return none
+    let thmName := C.vocab.constBuilt.getD i []
+    if thmName.isEmpty then return none
+    let thm ← leanConst "the theorem of a built type" thmName
+    let (ms, _, stmt) ← forallMetaTelescope (← inferType thm)
+    -- (the types and the objects: terms of the scope outside the type)
+    let es? ← withLocalDeclD `O (mkSort (Level.succ Level.zero)) fun q => do
+      try
+        let es ← cs.mapM fun c => do instantiateMVars (← tyExpr { C with names := [] } c)
+        let os ← xs.mapM fun x => do instantiateMVars (← term { C with names := [] } (q :: ls) x)
+        if (es ++ os).any fun e => e.containsFVar q.fvarId! then return none
+        pure (some (es, os))
+      catch _ => pure none
+    let some (es, os) := es? | return none
+    let args := stmt.getAppArgs
+    unless args.size ≥ 1 + es.length + os.length do return none
+    for (e, j) in es.zipIdx do
+      unless ← isDefEq args[1 + j]! e do return none
+    for (e, j) in os.zipIdx do
+      unless ← isDefEq args[args.size - os.length + j]! e do return none
+    for m in ms do
+      unless ← m.mvarId!.isAssigned do
+        if (← isClass? (← inferType m)).isSome then
+          if let some i ← synthInstance? (← inferType m) then
+            unless ← isDefEq m i do return none
+    let OT ← instantiateMVars args[0]!
     if OT.hasMVar then return none
     let C' := { C with bound := (n, OT) :: C.bound }
     let ls' := OT :: ls

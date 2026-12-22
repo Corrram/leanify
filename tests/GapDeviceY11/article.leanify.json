@@ -510,7 +510,7 @@
    "claims": [17]}],
  "notDefined": [],
  "namespace": "GapDeviceY11",
- "leanify": "0.12.0",
+ "leanify": "0.15.4",
  "justifications": "GapDeviceY11.Proofs",
  "definitions": [],
  "claims":

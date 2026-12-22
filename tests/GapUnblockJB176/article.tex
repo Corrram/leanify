@@ -1,0 +1,26 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): the types of topology, geometry, analysis and measure theory that entries of the ledger need (checkpoint 27, batch JB27)
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Charts and fiber metrics}
+
+\begin{lemma}\label{chartlin}
+Let $X$ be a topological space and let $A$ be a chart structure modeled on the real line on $X$. Then $A$ is equipped with a covering atlas.
+\end{lemma}
+
+\begin{lemma}\label{chartpair}
+Let $p$ be a local chart presentation of a property of a real function. Then $p$ is compatible with the chart domains.
+\end{lemma}
+
+\begin{lemma}\label{fibermetric}
+Let $g$ be a fiberwise Riemannian structure on indexed real modules. Then $g$ is symmetric on each fiber.
+\end{lemma}
+
+\end{document}

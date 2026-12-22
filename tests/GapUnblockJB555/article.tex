@@ -1,0 +1,26 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): the types of topology, geometry, analysis and measure theory that entries of the ledger need (checkpoint 192, batch JB192)
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Coefficients of a local frame}
+
+\begin{lemma}\label{coefficient}
+Let $E$ be a real normed space and let $p$ be a smooth local frame datum on $E$. Then the local frame coefficient of $p$ equals the fiber basis coordinate of $p$.
+\end{lemma}
+
+\begin{lemma}\label{basis}
+Let $E$ be a real normed space and let $p$ be a smooth local frame datum on $E$. Then $p$ is compatible with frame evaluation.
+\end{lemma}
+
+\begin{lemma}\label{reconstruct}
+Let $E$ be a real normed space and let $p$ be a smooth local frame datum on $E$. Then $p$ is reconstructed from local frame coefficients.
+\end{lemma}
+
+\end{document}

@@ -1,0 +1,5 @@
+tests/GapUnblockJB601/article.tex:15:80: info: claim 0: \forall X\in \mathrm{Type},\ \operatorname{NormedAddCommGroup}(X)\land \operatorname{InnerProductSpace}(\mathbb{R})(X)\Rightarrow \operatorname{centeredMoment}=\operatorname{centeredProjectionIntegral}
+tests/GapUnblockJB601/article.tex:19:80: info: claim 1: \forall X\in \mathrm{Type},\ \operatorname{NormedAddCommGroup}(X)\land \operatorname{InnerProductSpace}(\mathbb{R})(X)\Rightarrow \forall y\in \operatorname{JBSecondMomentOf}(X),\ \operatorname{secondMomentPositive}(y)
+tests/GapUnblockJB601/article.tex: 0 definitions, 2 claims
+  results: 4 compiled, 0 failed, 0 prose (of 4)
+  all: 4 compiled, 0 failed, 0 prose (of 4)

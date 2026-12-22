@@ -1,0 +1,5 @@
+tests/GapUnblockJB321/article.tex:15:94: info: claim 0: \forall X\in \mathrm{Type},\ \operatorname{TopologicalSpace}(X)\land \operatorname{Group}(X)\land \operatorname{IsTopologicalGroup}(X)\Rightarrow \forall y\in \operatorname{JBOpenSubgroupOf}(X),\ \operatorname{oCarrier}(\operatorname{oMulOpen}(y))=\operatorname{oGroupCarrier}(\operatorname{oMulGroup}(y))
+tests/GapUnblockJB321/article.tex:19:112: info: claim 1: \forall X\in \mathrm{Type},\ \operatorname{TopologicalSpace}(X)\land \operatorname{AddCommGroup}(X)\land \operatorname{IsTopologicalAddGroup}(X)\Rightarrow \forall y\in \operatorname{JBOpenGroupOf}(X),\ \operatorname{oCarrier}(\operatorname{oAddOpen}(y))=\operatorname{oAddCarrier}(\operatorname{oAddGroupEntry}(y))
+tests/GapUnblockJB321/article.tex: 0 definitions, 2 claims
+  results: 6 compiled, 0 failed, 0 prose (of 6)
+  all: 6 compiled, 0 failed, 0 prose (of 6)

@@ -1,0 +1,22 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): the types of topology, geometry, analysis and measure theory that entries of the ledger need (checkpoint 49, batch JB49)
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Contraction to the root}
+
+\begin{lemma}\label{loop}
+Let $f$ be an arrow of a free groupoid relative to a rooted spanning tree. Then the spanning tree of the contracted loop of $f$ equals the spanning tree of $f$.
+\end{lemma}
+
+\begin{lemma}\label{representation}
+Let $M$ be a monoid and let $p$ be a marked representation of a root group in $M$. Then the extended functor value of $p$ equals the contracted loop value of $p$.
+\end{lemma}
+
+\end{document}

@@ -1,0 +1,26 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): the types of topology, geometry, analysis and measure theory that entries of the ledger need (checkpoint 147, batch JB147)
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Self adjoint parts in a complex star module}
+
+\begin{lemma}\label{reconstruct}
+Let $p$ be a complex star module element. Then the reconstruction from self adjoint parts of $p$ equals $p$.
+\end{lemma}
+
+\begin{lemma}\label{turn}
+Let $p$ be a complex star module element. Then the self adjoint imaginary part of the quarter turn of $p$ equals the self adjoint real part of $p$.
+\end{lemma}
+
+\begin{lemma}\label{fixed}
+Let $p$ be a complex star module element. Then the self adjoint imaginary part of $p$ is fixed by the involution.
+\end{lemma}
+
+\end{document}

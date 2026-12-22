@@ -1,9 +1,15 @@
-# From the `.tex` file to the certificate
+# How verification works
 
-Leanify compiles an ordinary LaTeX article and verifies it in Lean. Readers
-and Lean work from one text: the definitions, statements and proof sentences
-that people read are the ones the kernel checks. There is no second,
-hand-written formal version that could drift away from the paper.
+<div class="pr-flow" aria-label="Verification stages">
+<span>LaTeX article</span> → <span>Formal reading</span> → <span>Proof obligations</span> → <span>Lean certificate</span>
+</div>
+
+You write the article once. A fixed grammar and the vocabulary you select
+determine each reading. Inspect that reading before proving it.
+The report tells readers which claims Lean checked and where the printed
+argument still needs work.
+
+[What is trusted?](#trust-boundary) · [Read a certificate](reports.md)
 
 ## Stages
 
@@ -197,12 +203,14 @@ is written for one article.
 
 ## Trust boundary
 
-The kernel checks the compilation of the file, the identity of the readable
+The kernel checks the identity of the readable
 definitions and claims with the compiled semantics, every justification and the
-certificate. Outside the proof are: the fixed readings of the grammar's
+certificate. Lean's evaluator runs the compiler on the file. `leanify audit` has the
+kernel evaluate it too, and until an article is audited the evaluator is trusted for its
+compilation. Outside the proof are: the fixed readings of the grammar's
 constructions (documented in `Leanify/Grammar.lean` and `Leanify/Doc.lean`; they
 are the readings of a version of Leanify, which the reports and
 `\leanifyreadings` name),
-the vocabulary and its model (a short, reviewable list), the native evaluation
-that proposes stage results (the kernel re-checks them), and the presentation
+the vocabulary and its model (large: review the entries that the article uses, which its
+report names), and the presentation
 (the PDF, KaTeX typesetting of formal readings and the HTML reader).

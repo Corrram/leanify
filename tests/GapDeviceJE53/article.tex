@@ -1,0 +1,22 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): Homological algebra and simplicial sets (agent JE, checkpoint 4): total complexes.
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Homological algebra, batch JE: total complexes}
+
+\begin{lemma}\label{dciso}
+Let $C$ be a preadditive category. Let $K$ and $L$ be double complexes in $C$. Let $f\colon K\to L$ be a morphism. Let $M$ and $N$ be cochain complexes in $C$. Suppose that $K$ has a total complex. If $K$ is isomorphic to $L$, then $L$ has a total complex. If $L$ has a total complex and $f$ is an isomorphism, then the morphism of total complexes induced by $f$ is an isomorphism. If $L$ is the transpose of $K$, then $L$ has a total complex. If $L$ is the transpose of $K$ and $L$ has a total complex and $M$ is the total complex of $K$ and $N$ is the total complex of $L$, then $N$ is isomorphic to $M$.
+\end{lemma}
+
+\begin{lemma}\label{dcsh1t}
+Let $C$ be a preadditive category. Let $K$ and $L$ be double complexes in $C$. Let $M$ and $N$ be cochain complexes in $C$. Let $p$ be an integer. Suppose that $K$ has a total complex. Suppose further that $M$ is the total complex of $K$. Suppose further that $L$ has a total complex. Suppose further that $N$ is the total complex of $L$. If $L$ is equal to the horizontal shift of $K$ by $p$, then there is a cochain complex $E$ in $C$ such that $E$ is equal to the shift of $M$ by $p$ and $N$ is isomorphic to $E$. If $L$ is equal to the vertical shift of $K$ by $p$, then there is a cochain complex $E$ in $C$ such that $E$ is equal to the shift of $M$ by $p$ and $N$ is isomorphic to $E$.
+\end{lemma}
+
+\end{document}

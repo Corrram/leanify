@@ -1,0 +1,15 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+\begin{lemma}\label{input}
+Let $m$ be a finite multistack Turing machine and let $w$ be a stack machine input. Let $c$ be a multistack machine configuration. If $w$ is the empty machine input of $m$ and $c$ is the starting configuration for $w$, then the underlying machine of $c$ equals $m$.
+\end{lemma}
+
+\begin{lemma}\label{output}
+Let $m$ be a finite multistack Turing machine and let $w$ be a stack machine output. Let $c$ be a multistack machine configuration. If $w$ is the empty machine output of $m$ and $c$ is the terminal configuration for $w$, then the underlying machine of $c$ equals $m$.
+\end{lemma}
+
+\end{document}

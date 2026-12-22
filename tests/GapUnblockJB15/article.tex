@@ -1,0 +1,22 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): the types of topology, geometry, analysis and measure theory that entries of the ledger need (round 1, batch JB2)
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Types of geometry, analysis and measure theory}
+
+\begin{lemma}\label{componentsmap}
+Let $X$ and $Z$ be topological spaces. Let $Y$ be a component space of $X$ and let $W$ be a component space of $Z$. Let $f\colon X\to Z$ be a continuous map. Let $g\colon Y\to W$ be a map. Suppose that $g$ is the map induced by $f$ from the component space $Y$ to the component space $W$. Then $g$ is continuous.
+\end{lemma}
+
+\begin{lemma}\label{componentslift}
+Let $X$ be a topological space. Let $Y$ be a component space of $X$. Let $Z$ be a totally disconnected topological space. Let $f\colon X\to Z$ be a continuous map. Let $q\colon X\to Y$ be a map. Let $g\colon Y\to Z$ be a map. Suppose that $g$ is the map induced by $f$ on the component space $Y$. Let $x\in X$ and let $y$ be the canonical image of $x$ in the component space $Y$. Then $g(y)=f(x)$.
+\end{lemma}
+
+\end{document}

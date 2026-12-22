@@ -1,0 +1,21 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+\section{Fibers of Grothendieck constructions}
+
+\begin{lemma}\label{covariant}
+Let $C$ be a category and let $F$ be a covariant category-valued pseudofunctor on $C$.
+Let $P$ be an object of the covariant Grothendieck construction of $F$ and let $X\in C$.
+If $X$ is the base object of $P$, then $F$ is inhabited over $X$.
+\end{lemma}
+
+\begin{lemma}\label{indexed}
+Let $C$ be a category and let $F$ be an indexed category over $C$.
+Let $P$ be an object of the contravariant Grothendieck construction of $F$ and let $X\in C$.
+If $X$ is the base object of $P$, then $F$ is inhabited over $X$.
+\end{lemma}
+
+\end{document}

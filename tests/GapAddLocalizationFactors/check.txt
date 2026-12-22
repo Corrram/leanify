@@ -1,0 +1,6 @@
+tests/GapAddLocalizationFactors/article.tex:8:159: info: claim 0: \forall X\in \mathrm{Type},\ \operatorname{AddCommMonoid}(X)\Rightarrow \forall Y\in \mathrm{Type},\ \operatorname{AddCommMonoid}(Y)\Rightarrow \operatorname{AddLocalizationFactorsInverse}=\operatorname{AddLocalizationFactorsTransport}
+tests/GapAddLocalizationFactors/article.tex:12:159: info: claim 1: \forall X\in \mathrm{Type},\ \operatorname{AddCommMonoid}(X)\Rightarrow \forall Y\in \mathrm{Type},\ \operatorname{AddCommMonoid}(Y)\Rightarrow \operatorname{AddLocalizationFactorsLift}=\operatorname{AddLocalizationFactorsSecond}
+tests/GapAddLocalizationFactors/article.tex:16:159: info: claim 2: \forall X\in \mathrm{Type},\ \operatorname{AddCommMonoid}(X)\Rightarrow \forall Y\in \mathrm{Type},\ \operatorname{AddCommMonoid}(Y)\Rightarrow \operatorname{AddLocalizationFactorsSuccessive}=\operatorname{AddLocalizationFactorsSecond}
+tests/GapAddLocalizationFactors/article.tex: 0 definitions, 3 claims
+  results: 9 compiled, 0 failed, 0 prose (of 9)
+  all: 9 compiled, 0 failed, 0 prose (of 9)

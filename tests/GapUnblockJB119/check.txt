@@ -1,0 +1,6 @@
+tests/GapUnblockJB119/article.tex:15:64: info: claim 0: \forall x\in \operatorname{JBConnectingOf},\ \operatorname{leftVanishing}(x)
+tests/GapUnblockJB119/article.tex:19:64: info: claim 1: \forall x\in \operatorname{JBConnectingOf},\ \operatorname{rightVanishing}(x)
+tests/GapUnblockJB119/article.tex:23:68: info: claim 2: \forall x\in \operatorname{JBChainMorphismOf},\ \operatorname{chainCommuting}(x)
+tests/GapUnblockJB119/article.tex: 0 definitions, 3 claims
+  results: 6 compiled, 0 failed, 0 prose (of 6)
+  all: 6 compiled, 0 failed, 0 prose (of 6)

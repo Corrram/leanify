@@ -1,0 +1,6 @@
+tests/GapImagesOfAffinePairProjection/article.tex:8:47: info: claim 0: \forall x\in \operatorname{JQAffinePairProjectionInput},\ \operatorname{JQAffinePairProjectionLaw0}(x)
+tests/GapImagesOfAffinePairProjection/article.tex:12:47: info: claim 1: \forall x\in \operatorname{JQAffinePairProjectionInput},\ \operatorname{JQAffinePairProjectionLaw1}(x)
+tests/GapImagesOfAffinePairProjection/article.tex:16:47: info: claim 2: \forall x\in \operatorname{JQAffinePairProjectionInput},\ \operatorname{JQAffinePairProjectionLaw2}(x)
+tests/GapImagesOfAffinePairProjection/article.tex: 0 definitions, 3 claims
+  results: 6 compiled, 0 failed, 0 prose (of 6)
+  all: 6 compiled, 0 failed, 0 prose (of 6)

@@ -1,0 +1,22 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): the types of topology, geometry, analysis and measure theory that entries of the ledger need (checkpoint 64, batch JB64)
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Distances in metric constructions}
+
+\begin{lemma}\label{ambient}
+Let $X$ be a metric space. Let $p$ be a doubly marked isometric realization of $X$. Then the ambient distance of $p$ equals the original distance of $p$.
+\end{lemma}
+
+\begin{lemma}\label{snowflake}
+Let $X$ be a metric space and let $x\in X$. Then the underlying point of the snowflake point of exponent one associated to $x$ equals $x$.
+\end{lemma}
+
+\end{document}

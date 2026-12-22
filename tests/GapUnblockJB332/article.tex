@@ -1,0 +1,22 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): the types of topology, geometry, analysis and measure theory that entries of the ledger need (checkpoint 81, batch JB81)
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Simplicial spans and nondegenerate representatives}
+
+\begin{lemma}\label{span}
+Let $p$ be an ordered pair of simplices. If $p$ is formed by simplices generating the same simplicial subset, then $p$ is formed by simplices having the same nondegenerate representative.
+\end{lemma}
+
+\begin{lemma}\label{rep}
+Let $p$ be an ordered pair of simplices. If $p$ is formed by simplices having the same nondegenerate representative, then the reversal of $p$ is formed by simplices generating the same simplicial subset.
+\end{lemma}
+
+\end{document}

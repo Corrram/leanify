@@ -29,7 +29,7 @@
    "claims": [0]}],
  "notDefined": [],
  "namespace": "GapCoveredLearning1",
- "leanify": "0.12.0",
+ "leanify": "0.15.4",
  "justifications": "GapCoveredLearning1.Proofs",
  "definitions": [],
  "claims":

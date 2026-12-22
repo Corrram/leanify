@@ -1,0 +1,8 @@
+tests/GapResidueBases/article.tex:8:86: info: claim 0: \forall X\in \mathrm{Type},\ \operatorname{CommRing}(X)\Rightarrow \operatorname{MonicPolynomialResidueGenerator}=\operatorname{MonicPolynomialResidueRoot}
+tests/GapResidueBases/article.tex:12:86: info: claim 1: \forall X\in \mathrm{Type},\ \operatorname{CommRing}(X)\Rightarrow \forall y\in \operatorname{MonicPolynomialResidue}(X),\ \operatorname{MonicPolynomialResidueBasis}(y)
+tests/GapResidueBases/article.tex:16:155: info: claim 2: \forall X\in \mathrm{Type},\ \operatorname{CommRing}(X)\Rightarrow \forall y\in \operatorname{MonicPolynomialResidue}(X),\ \forall z\in \operatorname{MonicResidueClass}(X)\text{ with }\operatorname{MonicResidueOwnerOf}(y)(z),\ \forall s\in \operatorname{Polynomial}(X)\text{ with }s=\operatorname{MonicResiduePolynomial}(z),\ \operatorname{MonicResidueMk}(s)(y)=z
+tests/GapResidueBases/article.tex:20:77: info: claim 3: \forall X\in \mathrm{Type},\ \operatorname{Field}(X)\Rightarrow \operatorname{NonzeroPolynomialResidueGenerator}=\operatorname{NonzeroPolynomialResidueRoot}
+tests/GapResidueBases/article.tex:24:77: info: claim 4: \forall X\in \mathrm{Type},\ \operatorname{Field}(X)\Rightarrow \forall y\in \operatorname{NonzeroPolynomialResidue}(X),\ \operatorname{NonzeroPolynomialResidueBasis}(y)
+tests/GapResidueBases/article.tex: 0 definitions, 5 claims
+  results: 17 compiled, 0 failed, 0 prose (of 17)
+  all: 17 compiled, 0 failed, 0 prose (of 17)

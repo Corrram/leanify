@@ -1,0 +1,6 @@
+tests/GapRestrictedPseudofunctorCells/article.tex:10:80: info: claim 0: \forall X\in \mathrm{Type},\ \operatorname{SmallBicategory}(X)\Rightarrow \forall y\in \operatorname{JFRsPsClQInputOf}(X),\ \operatorname{RsPsClQObject}(y)
+tests/GapRestrictedPseudofunctorCells/article.tex:14:80: info: claim 1: \forall X\in \mathrm{Type},\ \operatorname{SmallBicategory}(X)\Rightarrow \forall y\in \operatorname{JFRsPsClQInputOf}(X),\ \operatorname{RsPsClQCell}(y)
+tests/GapRestrictedPseudofunctorCells/article.tex:18:80: info: claim 2: \forall X\in \mathrm{Type},\ \operatorname{SmallBicategory}(X)\Rightarrow \forall y\in \operatorname{JFRsPsClQInputOf}(X),\ \operatorname{RsPsClQIdentity}(y)
+tests/GapRestrictedPseudofunctorCells/article.tex: 0 definitions, 3 claims
+  results: 6 compiled, 0 failed, 0 prose (of 6)
+  all: 6 compiled, 0 failed, 0 prose (of 6)

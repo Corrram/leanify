@@ -1,0 +1,26 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): the types of topology, geometry, analysis and measure theory that entries of the ledger need (checkpoint 528, batch JB528)
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Differences of connections}
+
+\begin{lemma}\label{diff}
+Let $E$ be a real normed space and let $z$ be a tangent connection sample on $E$. Then $z$ is compatible with the connection difference on the zero fiber vector.
+\end{lemma}
+
+\begin{lemma}\label{double}
+Let $E$ be a real normed space and let $z$ be a tangent connection sample on $E$. Then $z$ is compatible with additivity of the connection difference.
+\end{lemma}
+
+\begin{lemma}\label{regular}
+Let $E$ be a real normed space and let $z$ be a tangent connection sample on $E$. Then $z$ is subject to the global connection regularity criterion.
+\end{lemma}
+
+\end{document}

@@ -1,0 +1,7 @@
+tests/GapGoursatFactors/article.tex:8:98: info: claim 0: \forall X\in \mathrm{Type},\ \operatorname{Group}(X)\Rightarrow \forall Y\in \mathrm{Type},\ \operatorname{Group}(Y)\Rightarrow \forall z\in \operatorname{MulProductSubgroup}(X)(Y)\text{ with }\operatorname{MulSubdirect}(z),\ \operatorname{MulGoursatFirst}(z)\trianglelefteq (t\mapsto \top)
+tests/GapGoursatFactors/article.tex:12:98: info: claim 1: \forall X\in \mathrm{Type},\ \operatorname{Group}(X)\Rightarrow \forall Y\in \mathrm{Type},\ \operatorname{Group}(Y)\Rightarrow \forall z\in \operatorname{MulProductSubgroup}(X)(Y)\text{ with }\operatorname{MulSubdirect}(z),\ \operatorname{MulGoursatSecond}(z)\trianglelefteq (t\mapsto \top)
+tests/GapGoursatFactors/article.tex:16:128: info: claim 2: \forall X\in \mathrm{Type},\ \operatorname{AddGroup}(X)\Rightarrow \forall Y\in \mathrm{Type},\ \operatorname{AddGroup}(Y)\Rightarrow \forall z\in \operatorname{AddProductSubgroup}(X)(Y)\text{ with }\operatorname{AddSubdirect}(z),\ \operatorname{AddSubgroupNormal}(\operatorname{AddGoursatFirst}(z))
+tests/GapGoursatFactors/article.tex:20:128: info: claim 3: \forall X\in \mathrm{Type},\ \operatorname{AddGroup}(X)\Rightarrow \forall Y\in \mathrm{Type},\ \operatorname{AddGroup}(Y)\Rightarrow \forall z\in \operatorname{AddProductSubgroup}(X)(Y)\text{ with }\operatorname{AddSubdirect}(z),\ \operatorname{AddSubgroupNormal}(\operatorname{AddGoursatSecond}(z))
+tests/GapGoursatFactors/article.tex: 0 definitions, 4 claims
+  results: 12 compiled, 0 failed, 0 prose (of 12)
+  all: 12 compiled, 0 failed, 0 prose (of 12)

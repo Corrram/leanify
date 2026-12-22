@@ -1,0 +1,4 @@
+tests/GapUnblockJB84/article.tex:15:126: info: claim 0: \forall X\in \mathrm{Type},\ \operatorname{NormedAddCommGroup}(X)\land \operatorname{NormedSpace}(\mathbb{R})(X)\Rightarrow \forall y\in (X\to \mathrm{Prop})\to \mathrm{Prop},\ \forall z\in \operatorname{JBUniformLinearOf}(X)\text{ with }\operatorname{uniformLinearOn}(y)(z),\ \operatorname{Continuous}(\operatorname{uniformLinearFunctional}(z))
+tests/GapUnblockJB84/article.tex: 0 definitions, 1 claims
+  results: 3 compiled, 0 failed, 0 prose (of 3)
+  all: 3 compiled, 0 failed, 0 prose (of 3)

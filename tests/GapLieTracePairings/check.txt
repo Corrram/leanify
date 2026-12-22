@@ -1,0 +1,7 @@
+tests/GapLieTracePairings/article.tex:8:92: info: claim 0: \forall X\in \mathrm{Type},\ \operatorname{CommRing}(X)\Rightarrow \forall y\in \operatorname{FiniteLieCarrier}(X),\ \operatorname{FiniteLieInvariant}(\operatorname{FiniteLieKilling}(y))
+tests/GapLieTracePairings/article.tex:12:92: info: claim 1: \forall X\in \mathrm{Type},\ \operatorname{CommRing}(X)\Rightarrow \forall y\in \operatorname{FiniteLieCarrier}(X),\ \operatorname{FiniteLieSymmetric}(\operatorname{FiniteLieKilling}(y))
+tests/GapLieTracePairings/article.tex:16:131: info: claim 2: \forall X\in \mathrm{Type},\ \operatorname{CommRing}(X)\Rightarrow \forall Y\in \mathrm{Type},\ \operatorname{LieRing}(Y)\land \operatorname{LieAlgebra}(X)(Y)\Rightarrow \forall z\in \operatorname{FiniteLieRepresentation}(X)(Y),\ \operatorname{ScalarLieInvariant}(\operatorname{FiniteLieTracePairing}(z))
+tests/GapLieTracePairings/article.tex:20:131: info: claim 3: \forall X\in \mathrm{Type},\ \operatorname{CommRing}(X)\Rightarrow \forall Y\in \mathrm{Type},\ \operatorname{LieRing}(Y)\land \operatorname{LieAlgebra}(X)(Y)\Rightarrow \forall z\in \operatorname{FiniteLieRepresentation}(X)(Y),\ \operatorname{ScalarLieSymmetric}(\operatorname{FiniteLieTracePairing}(z))
+tests/GapLieTracePairings/article.tex: 0 definitions, 4 claims
+  results: 10 compiled, 0 failed, 0 prose (of 10)
+  all: 10 compiled, 0 failed, 0 prose (of 10)

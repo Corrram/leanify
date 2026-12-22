@@ -1,0 +1,7 @@
+tests/GapUnblockJB833/article.tex:15:78: info: claim 0: \forall X\in \mathrm{Type},\ \operatorname{NormedAddCommGroup}(X)\land \operatorname{NormedSpace}(\mathbb{R})(X)\Rightarrow \forall y\in \operatorname{JBWeakOpPairOf}(X),\ \operatorname{weakOpPairIdentity}(y)
+tests/GapUnblockJB833/article.tex:19:78: info: claim 1: \forall X\in \mathrm{Type},\ \operatorname{NormedAddCommGroup}(X)\land \operatorname{NormedSpace}(\mathbb{R})(X)\Rightarrow \forall y\in \operatorname{JBWeakOpPairOf}(X),\ \operatorname{weakOpPairRound}(y)
+tests/GapUnblockJB833/article.tex:23:78: info: claim 2: \forall X\in \mathrm{Type},\ \operatorname{NormedAddCommGroup}(X)\land \operatorname{NormedSpace}(\mathbb{R})(X)\Rightarrow \forall y\in \operatorname{JBWeakOpPairOf}(X),\ \operatorname{weakOpPairPre}(y)
+tests/GapUnblockJB833/article.tex:27:78: info: claim 3: \forall X\in \mathrm{Type},\ \operatorname{NormedAddCommGroup}(X)\land \operatorname{NormedSpace}(\mathbb{R})(X)\Rightarrow \forall y\in \operatorname{JBWeakOpPairOf}(X),\ \operatorname{weakOpPairPost}(y)
+tests/GapUnblockJB833/article.tex: 0 definitions, 4 claims
+  results: 8 compiled, 0 failed, 0 prose (of 8)
+  all: 8 compiled, 0 failed, 0 prose (of 8)

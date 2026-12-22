@@ -1,0 +1,5 @@
+tests/GapLieIdealForms/article.tex:8:234: info: claim 0: \forall X\in \mathrm{Type},\ \operatorname{Field}(X)\Rightarrow \forall Y\in \mathrm{Type},\ \operatorname{LieRing}(Y)\land \operatorname{LieAlgebra}(X)(Y)\Rightarrow \forall z\in \operatorname{FiniteLieIdeal}(X)(Y),\ \forall s\in \operatorname{FiniteInvariantLieForm}(X)(Y)\text{ with }\operatorname{LieFormIsKilling}(s),\ \operatorname{LieIdealRightComplement}(z)(s)=\operatorname{IdealKillingOrthogonal}(z)
+tests/GapLieIdealForms/article.tex:12:108: info: claim 1: \forall X\in \mathrm{Type},\ \operatorname{Field}(X)\Rightarrow \forall Y\in \mathrm{Type},\ \operatorname{LieRing}(Y)\land \operatorname{LieAlgebra}(X)(Y)\Rightarrow \forall z\in \operatorname{SolvableLieIdealChoice}(X)(Y)\text{ with }\operatorname{SolvableIdealZero}(z),\ \operatorname{SolvableLieIdealLength}(z)=0
+tests/GapLieIdealForms/article.tex: 0 definitions, 2 claims
+  results: 7 compiled, 0 failed, 0 prose (of 7)
+  all: 7 compiled, 0 failed, 0 prose (of 7)

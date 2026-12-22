@@ -1,0 +1,96 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm,xcolor}
+\usepackage[vocab=core]{leanify}
+\newtheorem{theorem}{Theorem}
+\begin{document}
+
+A test of notation that readers read in two ways. Leanify does not choose: such a formula is
+not read, and the finding says what to write. After each one stand the forms that are read.
+
+\section{What is below a slash}
+
+\begin{theorem}
+Let $x,y>0$. Then $x/2y>0$.
+\end{theorem}
+
+\begin{theorem}
+Let $x,\sigma>0$. Then $e^{-x^2/2\sigma^2}<1$.
+\end{theorem}
+
+\begin{theorem}
+Let $x,y>0$. Then $x/(2y)>0$. Moreover, $(x/2)y>0$. Moreover, $x/2\cdot y>0$.
+\end{theorem}
+
+\begin{theorem}
+Let $n\ge1$ be an integer. Then $1/n\sum_{i=1}^n i\ge1$. Moreover, $\int_0^1 x/2\,dx\le1$.
+\end{theorem}
+
+\section{What a function applies to}
+
+\begin{theorem}
+Let $x,y>0$. Then $\log xy\le xy$.
+\end{theorem}
+
+\begin{theorem}
+Let $x\in\mathbb{R}$. Then $\sin 2x\le1$.
+\end{theorem}
+
+\begin{theorem}
+Let $x\in\mathbb{R}$. Then $\sin^{-1}(x)\le2$.
+\end{theorem}
+
+\begin{theorem}
+Let $x,y>0$. Then $\log(xy)=\log x+\log y$. Moreover, $y\log x\le xy$.
+Moreover, $\sin x\cos y\le1$. Moreover, $\sin^2x+\cos^2x=1$.
+\end{theorem}
+
+\section{The reach of not}
+
+\begin{theorem}
+Let $x\in\mathbb{R}$. Then $x$ is not positive or negative.
+\end{theorem}
+
+\begin{theorem}
+Let $x\in\mathbb{R}$. Then $x$ is not positive or $x$ is not negative.
+\end{theorem}
+
+\section{The reach of if and only if}
+
+% `if and only if` after `such that`: the existence is one side of the equivalence, unless the
+% other side names its object.
+
+\begin{theorem}
+Let $a$ be a real number. Then there is no real number $x$ such that $x^2=a$ if and only if $a<0$.
+\end{theorem}
+
+\begin{theorem}
+Let $a$ be a real number. Then there is a real number $m$ such that for every real number $x$,
+$x>m$ if and only if $x>a$.
+\end{theorem}
+
+% How many roots there are may count multiplicities, a strict sign has no strict case, and the
+% condition names the unknown: not read.
+
+\begin{theorem}
+Let $a$ be a real number. The polynomial $x^2-a$ has exactly one real root if $a=0$.
+\end{theorem}
+
+\begin{theorem}
+Let $a$ be a real number. Then $a^2+1>0$, with strict inequality if $a>0$.
+\end{theorem}
+
+\begin{theorem}
+Let $a$ be a real number. The equation $x^2=a$ has a real solution if and only if $x\ge0$.
+\end{theorem}
+
+\section{Text that a reader may miss}
+
+\begin{theorem}
+\textcolor{white}{Suppose that $1=2$.} We have $3=4$.
+\end{theorem}
+
+\begin{theorem}
+Let $x\in\mathbb{R}$.\footnote{We assume that $x>1$.} Then $x^2>1$.
+\end{theorem}
+
+\end{document}

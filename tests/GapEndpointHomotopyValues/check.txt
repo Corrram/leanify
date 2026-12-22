@@ -1,0 +1,5 @@
+tests/GapEndpointHomotopyValues/article.tex:8:84: info: claim 0: \forall X\in \mathrm{Type},\ \operatorname{SmallCategory}(X)\land \operatorname{CategoryTheory.Abelian}(X)\Rightarrow \operatorname{CochainEndpointCylinderFirst}=\operatorname{CochainEndpointPathFirst}
+tests/GapEndpointHomotopyValues/article.tex:12:84: info: claim 1: \forall X\in \mathrm{Type},\ \operatorname{SmallCategory}(X)\land \operatorname{CategoryTheory.Abelian}(X)\Rightarrow \operatorname{CochainEndpointCylinderSecond}=\operatorname{CochainEndpointPathSecond}
+tests/GapEndpointHomotopyValues/article.tex: 0 definitions, 2 claims
+  results: 6 compiled, 0 failed, 0 prose (of 6)
+  all: 6 compiled, 0 failed, 0 prose (of 6)

@@ -1,0 +1,22 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): the types of topology, geometry, analysis and measure theory that entries of the ledger need (checkpoint 245, batch JB245)
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Matrix representations of endomorphisms}
+
+\begin{lemma}\label{columns}
+Let $R$ be a commutative ring and let $z$ be a matrix representation test over $R$. Then $z$ is representing the specified endomorphism if and only if $z$ is correct on every column.
+\end{lemma}
+
+\begin{lemma}\label{algebra}
+Let $R$ be a commutative ring and let $z$ be a matrix representation test over $R$. Then $z$ is in the representation subalgebra if and only if $z$ is representing some endomorphism.
+\end{lemma}
+
+\end{document}

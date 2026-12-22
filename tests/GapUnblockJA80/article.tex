@@ -1,0 +1,36 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): The types that blocked rows of the ledger, team A (batch JA, checkpoint 5): Subspaces of a projective space.
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Subspaces of a projective space}
+
+Throughout, let $K$ be a field and let $V$ be a vector space over $K$.
+
+\begin{lemma}\label{pjmem}
+Let $A$ be a projective subspace of $V$ over $K$. Let $p$ be a projective point of $V$ over $K$. Let $U$ be the linear subspace of the projective subspace $A$ and let $\ell$ be the line of the projective point $p$. Then $p\in A$ if and only if $\ell\subseteq U$.
+\end{lemma}
+
+\begin{lemma}\label{pjthird}
+Let $A$ be a projective subspace of $V$ over $K$. Let $p$ be a projective point of $V$ over $K$. Let $q$ be a projective point of $V$ over $K$. Let $r$ be a projective point of $V$ over $K$. Let $\ell$ be the line of the projective point $p$, let $m$ be the line of the projective point $q$ and let $n$ be the line of the projective point $r$. Suppose that $p\in A$ and $q\in A$. If $n\subseteq\ell+m$, then $r\in A$.
+\end{lemma}
+
+\begin{lemma}\label{pjround}
+Let $U$ be a subspace of $V$ and let $A$ be the projectivization of the subspace $U$ over $K$. Then the linear subspace of the projective subspace $A$ is $U$.
+\end{lemma}
+
+\begin{lemma}\label{pjback}
+Let $A$ be a projective subspace of $V$ over $K$. Let $U$ be the linear subspace of the projective subspace $A$. Then the projectivization of the subspace $U$ over $K$ is $A$.
+\end{lemma}
+
+\begin{lemma}\label{pjspan}
+Let $A$ be a projective subspace of $V$ over $K$. Let $S$ be a set of projective points of $V$ over $K$. Let $T$ be the projective subspace spanned by $S$. If $S\subseteq A$, then $T\subseteq A$.
+\end{lemma}
+
+\end{document}

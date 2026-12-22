@@ -1,0 +1,33 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+\section{Transformations of lax functors}
+
+\begin{lemma}\label{laxcells}
+Let $C$ and $D$ be bicategories.
+Let $F\colon C\to D$ be a lax functor and let $G\colon C\to D$ be a lax functor.
+Let $A$ be a lax transformation of lax functors from $F$ to $G$ and let $B$ be a lax transformation of lax functors from $F$ to $G$.
+Let $h$ be a two-cell in the category of lax transformations of lax functors from $A$ to $B$.
+If the underlying modification of $h$ is pointwise invertible, then $h$ is pointwise monic.
+\end{lemma}
+
+\begin{lemma}\label{oplaxcells}
+Let $C$ and $D$ be bicategories.
+Let $F\colon C\to D$ be a lax functor and let $G\colon C\to D$ be a lax functor.
+Let $A$ be an oplax transformation of lax functors from $F$ to $G$ and let $B$ be an oplax transformation of lax functors from $F$ to $G$.
+Let $h$ be a two-cell in the category of oplax transformations of lax functors from $A$ to $B$.
+If the underlying modification of $h$ is pointwise invertible, then $h$ is pointwise monic.
+\end{lemma}
+
+\begin{lemma}\label{strong}
+Let $C$ and $D$ be bicategories.
+Let $F\colon C\to D$ be a lax functor and let $G\colon C\to D$ be a lax functor.
+Let $A$ be a lax transformation of lax functors from $F$ to $G$.
+Let $P$ be a strong structure on $A$ and let $T$ be a strong transformation of lax functors from $F$ to $G$.
+If $T$ is the strong transformation induced by $P$, then the underlying lax transformation of $T$ is strong.
+\end{lemma}
+
+\end{document}

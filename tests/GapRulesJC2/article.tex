@@ -1,0 +1,38 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): Rows of the ledger (full Mathlib support, the tail, batch JC3): derivations by context-free rules, codes of partial recursive functions.
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Context-free rules and codes, batch JC3}
+
+\begin{lemma}\label{k3bound}
+Let $c$ be a code for partial recursive functions and let $k,m,n\in\mathbb{N}$. Let $f$ be a number-theoretic partial function. If $f$ equals the approximation of $c$ at the stage $k$ and $m$ is taken by $f$ at $n$, then $n<k$.
+\end{lemma}
+
+\begin{lemma}\label{k3mono}
+Let $c$ be a code for partial recursive functions and let $k,l,m,n\in\mathbb{N}$ with $k\le l$. Let $f$ and $g$ be number-theoretic partial functions. Suppose that $f$ equals the approximation of $c$ at the stage $k$ and $g$ equals the approximation of $c$ at the stage $l$. If $m$ is taken by $f$ at $n$, then $m$ is taken by $g$ at $n$.
+\end{lemma}
+
+\begin{lemma}\label{k3uniq}
+Let $c$ be a code for partial recursive functions and let $l,m,n\in\mathbb{N}$. If $l$ is computed by $c$ from $n$ and $m$ is computed by $c$ from $n$, then $l=m$.
+\end{lemma}
+
+\begin{lemma}\label{k3const}
+Let $c$ be a code for partial recursive functions and let $m,n\in\mathbb{N}$. If $c$ equals the constant code of $m$, then $m$ is computed by $c$ from $n$.
+\end{lemma}
+
+\begin{lemma}\label{k3number}
+Let $c$ be a code for partial recursive functions and let $n\in\mathbb{N}$. If $n$ equals the number of the code $c$, then $c$ equals the code with the number $n$.
+\end{lemma}
+
+\begin{lemma}\label{k3curryinj}
+Let $c$ be a code for partial recursive functions and let $m,n\in\mathbb{N}$. If the code obtained from $c$ by fixing the first entry $m$ equals the code obtained from $c$ by fixing the first entry $n$, then $m=n$.
+\end{lemma}
+
+\end{document}

@@ -1,0 +1,30 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): the types of topology, geometry, analysis and measure theory that entries of the ledger need (checkpoint 418, batch JB418)
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Graded multiplication and the universal lift}
+
+\begin{lemma}\label{product}
+Let $z$ be a graded tensor sample. Then $z$ is factored through the graded inclusions.
+\end{lemma}
+
+\begin{lemma}\label{multiplication}
+Let $z$ be a graded tensor sample. Then $z$ is compatible with graded bilinear multiplication.
+\end{lemma}
+
+\begin{lemma}\label{equiv}
+Let $z$ be a graded tensor sample. Then $z$ is recoverable from the graded tensor lift.
+\end{lemma}
+
+\begin{lemma}\label{swap}
+Let $z$ be a graded tensor sample. Then $z$ is reversible under graded interchange.
+\end{lemma}
+
+\end{document}

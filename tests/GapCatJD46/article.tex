@@ -1,0 +1,30 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): Rows about categories (full Mathlib support, batch JD, checkpoint 3): retracts.
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Categories, batch JD: retracts}
+
+\begin{lemma}\label{retracts}
+Let $C$ be a category and let $X,Y,Z\in C$. If $X$ is a retract of $Y$ and $Y$ is a retract of $Z$, then $X$ is a retract of $Z$. If $X$ is a retract of $Y$ and $Y$ is an injective object, then $X$ is an injective object. If $X$ is a retract of $Y$ and $Y$ is a projective object, then $X$ is a projective object. If $X$ is isomorphic as an object to $Y$, then $X$ is a retract of $Y$.
+\end{lemma}
+
+\begin{lemma}\label{retractmorphisms}
+Let $C$ be a category, let $X,Y\in C$, let $i\colon X\to Y$ be a morphism and let $r\colon Y\to X$ be a morphism. Suppose that $i$ exhibits $X$ as a retract of $Y$ with the retraction $r$. Then $r\circ i=\mathrm{id}_X$. Then $i$ is a monomorphism. Then $r$ is an epimorphism. Then $X$ is a retract of $Y$.
+\end{lemma}
+
+\begin{lemma}\label{retractfunctor}
+Let $C$ and $D$ be categories, let $F\colon C\to D$ be a functor and let $X,Y\in C$. If $X$ is a retract of $Y$, then $F(X)$ is a retract of $F(Y)$.
+\end{lemma}
+
+\begin{lemma}\label{retractarrows}
+Let $C$ be a category, let $X,Y,Z,W\in C$, let $f\colon X\to Y$ be a morphism and let $g\colon Z\to W$ be a morphism. If $f$ is a retract of $g$ and $g$ is an isomorphism, then $f$ is an isomorphism. If $f$ is a retract of $g$ and $g$ is a monomorphism, then $f$ is a monomorphism.
+\end{lemma}
+
+\end{document}

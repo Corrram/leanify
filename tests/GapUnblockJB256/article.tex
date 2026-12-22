@@ -1,0 +1,22 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): the types of topology, geometry, analysis and measure theory that entries of the ledger need (checkpoint 52, batch JB52)
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Bijections onto the empty type}
+
+\begin{lemma}\label{domain}
+Let $A$ be a finite type of cardinality zero. Then the canonical empty bijection of $A$ is defined on an empty type.
+\end{lemma}
+
+\begin{lemma}\label{unique}
+Let $f$ be a bijection onto the empty type. Then the canonical empty bijection of the finite domain of $f$ equals $f$.
+\end{lemma}
+
+\end{document}

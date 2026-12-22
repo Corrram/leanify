@@ -1,0 +1,6 @@
+tests/GapAutomatonTransitionsData/article.tex:8:95: info: claim 0: \forall X\in \mathrm{Type},\ \forall Y\in \mathrm{Type},\ \forall z\in \operatorname{QCDFAOf}(X)(Y),\ \operatorname{AutomatonNFAStart}(\operatorname{DFAToNFA}(z))=\operatorname{AutomatonDFAStart}(z)
+tests/GapAutomatonTransitionsData/article.tex:12:98: info: claim 1: \forall X\in \mathrm{Type},\ \forall Y\in \mathrm{Type},\ \forall z\in \operatorname{QCNFAOf}(X)(Y),\ \operatorname{AutomatonEpsNFAAccept}(\operatorname{NFAToEps}(z))=\operatorname{AutomatonNFAAccept}(z)
+tests/GapAutomatonTransitionsData/article.tex:16:193: info: claim 2: \forall X\in \mathrm{Type},\ \forall Y\in \mathrm{Type},\ \forall z\in \operatorname{QCNFAOf}(X)(Y),\ \forall s\in Y,\ \forall t\in X,\ \forall a\in \operatorname{QCEpsNFAOf}(X)(Y)\text{ with }a=\operatorname{NFAToEps}(z),\ \operatorname{AutomatonEpsNFATransition}(a)(s)(t)=\operatorname{AutomatonNFATransition}(z)(s)(t)
+tests/GapAutomatonTransitionsData/article.tex: 0 definitions, 3 claims
+  results: 8 compiled, 0 failed, 0 prose (of 8)
+  all: 8 compiled, 0 failed, 0 prose (of 8)

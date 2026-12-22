@@ -1,0 +1,5 @@
+tests/GapUnblockJB263/article.tex:15:113: info: claim 0: \forall X\in \mathrm{Type},\ \operatorname{PseudoEMetricSpace}(X)\Rightarrow \forall Y\in \mathrm{Type},\ \operatorname{PseudoEMetricSpace}(Y)\Rightarrow \forall z\in \operatorname{JBDilationMapOf}(X)(Y),\ \operatorname{positiveScale}(\operatorname{dilationMapFun}(z))
+tests/GapUnblockJB263/article.tex:19:110: info: claim 1: \forall X\in \mathrm{Type},\ \operatorname{Bornology}(X)\Rightarrow \forall Y\in \mathrm{Type},\ \operatorname{Bornology}(Y)\Rightarrow \forall z\in \operatorname{JBBornologicalMapOf}(X)(Y),\ \forall s\text{ with }s=\operatorname{bornologicalMapFun}(z),\ \operatorname{bornological}(s)
+tests/GapUnblockJB263/article.tex: 0 definitions, 2 claims
+  results: 6 compiled, 0 failed, 0 prose (of 6)
+  all: 6 compiled, 0 failed, 0 prose (of 6)

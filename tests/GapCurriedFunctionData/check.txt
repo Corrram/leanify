@@ -1,0 +1,5 @@
+tests/GapCurriedFunctionData/article.tex:8:81: info: claim 0: \forall x\in \operatorname{ConstantFunctionParameters},\ \forall y\in \operatorname{CurriedFunction}\text{ with }y=\operatorname{CurriedConstant}(x),\ \operatorname{CurriedArgumentTypes}(y)=\operatorname{ConstantArgumentTypes}(x)
+tests/GapCurriedFunctionData/article.tex:12:73: info: claim 1: \forall x\in \operatorname{CurriedFunction},\ \forall y\in \operatorname{FiniteArgumentFamily}\text{ with }y=\operatorname{CurriedArgumentTypes}(x),\ \operatorname{CurriedArity}(x)=\operatorname{ArgumentCount}(y)
+tests/GapCurriedFunctionData/article.tex: 0 definitions, 2 claims
+  results: 4 compiled, 0 failed, 0 prose (of 4)
+  all: 4 compiled, 0 failed, 0 prose (of 4)

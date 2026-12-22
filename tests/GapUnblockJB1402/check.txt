@@ -1,0 +1,5 @@
+tests/GapUnblockJB1402/article.tex:15:41: info: claim 0: \operatorname{seminormedDescentValue}=\operatorname{seminormedDescentBase}
+tests/GapUnblockJB1402/article.tex:19:41: info: claim 1: \forall x\in \operatorname{JBSeminormedDescentOf},\ \operatorname{seminormedDescentDesc}(x)
+tests/GapUnblockJB1402/article.tex: 0 definitions, 2 claims
+  results: 4 compiled, 0 failed, 0 prose (of 4)
+  all: 4 compiled, 0 failed, 0 prose (of 4)

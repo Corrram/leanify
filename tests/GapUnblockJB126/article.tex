@@ -1,0 +1,26 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): the types of topology, geometry, analysis and measure theory that entries of the ledger need (checkpoint 21, batch JB21)
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Smooth models and structure maps}
+
+\begin{lemma}\label{identity}
+Let $X$ be a topological space and let $P$ be a pregroupoid on $X$. Then $P$ is unital on the whole space.
+\end{lemma}
+
+\begin{lemma}\label{singular}
+Let $X$ be a topological space and let $M$ be a smooth singular manifold over $X$. Then $M$ is equipped with a continuous structure map.
+\end{lemma}
+
+\begin{lemma}\label{dimension}
+Let $M$ be an object of the category of smooth real manifolds. Then the model dimension of $M$ is nonnegative.
+\end{lemma}
+
+\end{document}

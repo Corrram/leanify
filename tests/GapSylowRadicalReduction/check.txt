@@ -1,0 +1,5 @@
+tests/GapSylowRadicalReduction/article.tex:8:67: info: claim 0: \forall X\in \mathrm{Type},\ \operatorname{Group}(X)\Rightarrow \forall y\in \operatorname{PositiveSylowData}(X),\ \operatorname{PositiveSylowDataRestore}(\operatorname{PositiveSylowDataReduce}(y))=y
+tests/GapSylowRadicalReduction/article.tex:12:72: info: claim 1: \forall X\in \mathrm{Type},\ \operatorname{Group}(X)\Rightarrow \forall y\in \operatorname{PositiveSylowDataRadical}(X),\ \operatorname{PositiveSylowDataReduce}(\operatorname{PositiveSylowDataRestore}(y))=y
+tests/GapSylowRadicalReduction/article.tex: 0 definitions, 2 claims
+  results: 4 compiled, 0 failed, 0 prose (of 4)
+  all: 4 compiled, 0 failed, 0 prose (of 4)

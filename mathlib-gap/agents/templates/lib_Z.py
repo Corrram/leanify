@@ -113,7 +113,7 @@ class Batch:
                 d='def methods : List Method := [\n'; i=src.index(d,src.index('«SegA: notations»'))+len(d)
                 src=src[:i]+',\n'.join(s.meths)+',\n'+src[i:]
         open(s.p,'w',newline='\n').write(src)
-        p=R+'Leanify/Library/TypesModel.lean'; t=open(p).read()
+        p=R+'Leanify/Library/TypesModel/Base.lean'; t=open(p).read()
         old='noncomputable abbrev argminOf {α β : Type} [Nonempty α] [LT β] [WellFoundedLT β]'
         assert t.count(old)==1
         t=t.replace(old,'\n'.join(s.wr)+'\n'+old)

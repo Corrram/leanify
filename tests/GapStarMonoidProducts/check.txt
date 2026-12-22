@@ -1,0 +1,7 @@
+tests/GapStarMonoidProducts/article.tex:8:73: info: claim 0: \forall X\in \mathrm{Type},\ \operatorname{Monoid}(X)\land \operatorname{StarMul}(X)\Rightarrow \forall y\in \operatorname{StarMonoidSelfMap}(X),\ \operatorname{StarMonoidConj}(y)=y
+tests/GapStarMonoidProducts/article.tex:12:73: info: claim 1: \forall X\in \mathrm{Type},\ \operatorname{Monoid}(X)\land \operatorname{StarMul}(X)\Rightarrow \forall y\in \operatorname{StarMonoidSelfMap}(X),\ \operatorname{StarMonoidSquare}(y)=\operatorname{StarMonoidComposite}(y)(y)
+tests/GapStarMonoidProducts/article.tex:16:73: info: claim 2: \forall X\in \mathrm{Type},\ \operatorname{Monoid}(X)\land \operatorname{StarMul}(X)\Rightarrow \forall y\in \operatorname{StarMonoidAutoMap}(X),\ \operatorname{StarMonoidInvEnd}(y)=\operatorname{StarMonoidAutoForget}(\operatorname{StarMonoidAutoInv}(y))
+tests/GapStarMonoidProducts/article.tex:20:103: info: claim 3: \forall X\in \mathrm{Type},\ \operatorname{Monoid}(X)\land \operatorname{StarMul}(X)\Rightarrow \forall y\in \operatorname{StarMonoidSelfMap}(X),\ \forall z\in X,\ \operatorname{StarMonoidIdentity}(\operatorname{StarMonoidValue}(y)(z))=\operatorname{StarMonoidValue}(y)(z)
+tests/GapStarMonoidProducts/article.tex: 0 definitions, 4 claims
+  results: 13 compiled, 0 failed, 0 prose (of 13)
+  all: 13 compiled, 0 failed, 0 prose (of 13)

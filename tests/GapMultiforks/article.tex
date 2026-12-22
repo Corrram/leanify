@@ -1,0 +1,23 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+\section{Uniqueness of multiequalizers and multicoequalizers}
+
+\begin{lemma}\label{multifork}
+Let $C$ be a category and let $D$ be a multicospan diagram in $C$.
+Let $K$ be a multifork over $D$ and let $L$ be a multifork over $D$.
+Let $X,Y\in C$. Suppose that $X$ is the vertex of $K$ and $Y$ is the vertex of $L$.
+If $K$ is limiting and $L$ is limiting, then $X$ is isomorphic as an object to $Y$.
+\end{lemma}
+
+\begin{lemma}\label{multicofork}
+Let $C$ be a category and let $D$ be a multispan diagram in $C$.
+Let $K$ be a multicofork over $D$ and let $L$ be a multicofork over $D$.
+Let $X,Y\in C$. Suppose that $X$ is the vertex of $K$ and $Y$ is the vertex of $L$.
+If $K$ is colimiting and $L$ is colimiting, then $X$ is isomorphic as an object to $Y$.
+\end{lemma}
+
+\end{document}

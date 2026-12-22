@@ -1,0 +1,18 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): Homological algebra and simplicial sets (agent JE, checkpoint 4): the homotopy category of cochain complexes.
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Homological algebra, batch JE: the homotopy category of cochain complexes}
+
+\begin{lemma}\label{khtpy}
+Let $C$ be a preadditive category. Let $A$ and $B$ be cochain complexes in $C$. Let $f,g\colon A\to B$ be morphisms. Then $f$ is homotopic to $g$ if and only if the homotopy class of $f$ in $\mathrm{K}(C)$ is equal to the homotopy class of $g$ in $\mathrm{K}(C)$. Moreover, $f$ is a homotopy equivalence if and only if the homotopy class of $f$ in $\mathrm{K}(C)$ is an isomorphism. If $A$ is bounded below, then the class of $A$ in $\mathrm{K}(C)$ is bounded below in $\mathrm{K}(C)$.
+\end{lemma}
+
+\end{document}

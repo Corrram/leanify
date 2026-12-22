@@ -1,0 +1,5 @@
+tests/GapUniversalFactorizationComparisons/article.tex:8:40: info: claim 0: \forall x\in \operatorname{JBMonicFactorizationLift},\ \operatorname{JBMonicFactorizationLiftProperty}(x)
+tests/GapUniversalFactorizationComparisons/article.tex:12:51: info: claim 1: \forall x\in \operatorname{JBUniversalResultant},\ \operatorname{JBUniversalResultantProperty}(x)
+tests/GapUniversalFactorizationComparisons/article.tex: 0 definitions, 2 claims
+  results: 4 compiled, 0 failed, 0 prose (of 4)
+  all: 4 compiled, 0 failed, 0 prose (of 4)

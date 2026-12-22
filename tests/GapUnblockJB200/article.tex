@@ -1,0 +1,34 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): the types of topology, geometry, analysis and measure theory that entries of the ledger need (checkpoint 30, batch JB30)
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Dependent products and representations}
+
+\begin{lemma}\label{setchoice}
+Let $X$ be a set and let $p$ be a computation in the powerset monad on $X$. Then $p$ is unchanged in its results by returning each output.
+\end{lemma}
+
+\begin{lemma}\label{squashed}
+Let $X$ be a set and let $p$ be a point of the subsingleton quotient of $X$. Then $p$ is in the image of the quotient map.
+\end{lemma}
+
+\begin{lemma}\label{dependentgerm}
+Let $X$ be a set and let $p$ be a germ of a dependent function on $X$. Then $p$ is represented by a section of the family.
+\end{lemma}
+
+\begin{lemma}\label{prjitem}
+Let $p$ be an element of a coordinate projection of a type vector. Then $p$ is recovered from its polynomial representation.
+\end{lemma}
+
+\begin{lemma}\label{typeproduct}
+Let $p$ be a pair of elements in corresponding coordinates of two type vectors. Then $p$ is preserved in its first coordinate by pairing and projection.
+\end{lemma}
+
+\end{document}

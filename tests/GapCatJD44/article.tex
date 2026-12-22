@@ -1,0 +1,18 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): Rows about categories (full Mathlib support, batch JD, checkpoint 3): partial adjoints.
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Categories, batch JD: partial adjoints}
+
+\begin{lemma}\label{partialadjoints}
+Let $C$ and $D$ be categories, let $F\colon D\to C$ be a functor, let $G\colon C\to D$ be a functor, let $X\in C$ and let $Y,Z\in D$. If $Y$ represents the partial left adjoint of $F$ at $X$ and $Z$ represents the partial left adjoint of $F$ at $X$, then $Y$ is isomorphic as an object to $Z$. If $G$ is left adjoint to $F$, then $G(X)$ represents the partial left adjoint of $F$ at $X$. If $Y$ represents the partial left adjoint of $F$ at $X$, then $X$ belongs to the domain of the partial left adjoint of $F$. If the domain of the partial left adjoint of $F$ is equal to $C$, then $F$ is a right adjoint. If $Y$ represents the partial right adjoint of $F$ at $X$ and $Z$ represents the partial right adjoint of $F$ at $X$, then $Y$ is isomorphic as an object to $Z$. If $G$ is right adjoint to $F$, then $G(X)$ represents the partial right adjoint of $F$ at $X$. If $Y$ represents the partial right adjoint of $F$ at $X$, then $X$ belongs to the domain of the partial right adjoint of $F$. If the domain of the partial right adjoint of $F$ is equal to $C$, then $F$ is a left adjoint.
+\end{lemma}
+
+\end{document}

@@ -1,0 +1,10 @@
+tests/NamedCategories/article.tex:13:138: info: claim 0: \forall X\in \mathrm{Type},\ \operatorname{SmallCategory}(X)\Rightarrow \forall y\in \operatorname{UFunctorOf}(X)(\operatorname{LZGrpCatOf}),\ \forall z\in \operatorname{UFunctorOf}(\operatorname{LZGrpCatOf})(X)\text{ with }\operatorname{Adjunction}(y)(z),\ \operatorname{PreservesColimits}(y)
+tests/NamedCategories/article.tex:13:138: info: claim 1: \forall X\in \mathrm{Type},\ \operatorname{SmallCategory}(X)\Rightarrow \forall y\in \operatorname{UFunctorOf}(X)(\operatorname{LZGrpCatOf}),\ \forall z\in \operatorname{UFunctorOf}(\operatorname{LZGrpCatOf})(X)\text{ with }\operatorname{Adjunction}(y)(z),\ \operatorname{PreservesLimits}(z)
+tests/NamedCategories/article.tex:17:1: info: claim 2: \operatorname{CategoryTheory.Limits.HasLimits}(\operatorname{JBCompHausOf})
+tests/NamedCategories/article.tex:17:54: info: claim 3: \operatorname{CategoryTheory.Limits.HasColimits}(\operatorname{LZTopCatOf})
+tests/NamedCategories/article.tex:21:1: info: claim 4: \operatorname{Faithful}(\operatorname{ForgetGrpSet}(x\mapsto \top)(x\mapsto \top))
+tests/NamedCategories/article.tex:21:88: info: claim 5: \operatorname{FullyFaithful}(\operatorname{ForgetProfiniteTop}(x\mapsto \top)(x\mapsto \top))
+tests/NamedCategories/article.tex:25:114: info: claim 6: \forall X\in \mathrm{Type},\ \operatorname{Ring}(X)\Rightarrow \forall y\in \operatorname{UFunctorOf}(\operatorname{JFModuleCatOf}(X))(\operatorname{LZAddCommGrpCatOf})\text{ with }\operatorname{Additive}(y),\ \operatorname{PreservesZeroMorphisms}(y)
+tests/NamedCategories/article.tex: 0 definitions, 7 claims
+  results: 11 compiled, 0 failed, 0 prose (of 11)
+  all: 11 compiled, 0 failed, 0 prose (of 11)

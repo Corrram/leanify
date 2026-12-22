@@ -1,0 +1,19 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+\section{Filtered presentations}
+
+\begin{lemma}\label{objects}
+Let $C$ be a category, let $A$ be a subset of $C$ and let $X\in A$.
+Then $X$ lies in the class of filtered colimits of $A$.
+\end{lemma}
+
+\begin{lemma}\label{arrows}
+Let $C$ be a category, let $W$ be a class of morphisms of $C$ and let $X,Y\in C$. Let $f\colon X\to Y$ be a morphism.
+If $f\in W$, then $f$ lies in the class of filtered colimits with fixed source of $W$.
+\end{lemma}
+
+\end{document}

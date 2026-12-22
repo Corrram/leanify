@@ -1,0 +1,7 @@
+tests/GapRegularBimoduleSubmodules/article.tex:8:95: info: claim 0: \forall X\in \mathrm{Type},\ \operatorname{Ring}(X)\Rightarrow \forall y\in \operatorname{RegularNatSubbimodule}(X),\ \operatorname{RegularSubbimoduleAsNat}(\operatorname{RegularSubbimoduleAsInt}(y))=y
+tests/GapRegularBimoduleSubmodules/article.tex:12:96: info: claim 1: \forall X\in \mathrm{Type},\ \operatorname{Ring}(X)\Rightarrow \forall y\in \operatorname{RegularIntSubbimodule}(X),\ \operatorname{RegularSubbimoduleAsInt}(\operatorname{RegularSubbimoduleAsNat}(y))=y
+tests/GapRegularBimoduleSubmodules/article.tex:16:96: info: claim 2: \forall X\in \mathrm{Type},\ \operatorname{Ring}(X)\Rightarrow \forall y\in \operatorname{RegularIntSubbimodule}(X),\ \operatorname{RegularReconstructed}(y)=y
+tests/GapRegularBimoduleSubmodules/article.tex:20:96: info: claim 3: \forall X\in \mathrm{Type},\ \operatorname{Ring}(X)\Rightarrow \operatorname{RegularLeftIdealCarrier}=\operatorname{RegularRightIdealCarrier}
+tests/GapRegularBimoduleSubmodules/article.tex: 0 definitions, 4 claims
+  results: 8 compiled, 0 failed, 0 prose (of 8)
+  all: 8 compiled, 0 failed, 0 prose (of 8)

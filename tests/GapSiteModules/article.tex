@@ -1,0 +1,15 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+\section{Restriction of scalars for presheaves of modules}
+
+\begin{lemma}\label{scalars}
+Let $C$ be a category. Let $R$ be a functor from $C^{\mathrm{op}}$ to the category of rings. Let $S$ be a functor from $C^{\mathrm{op}}$ to the category of rings. Let $\alpha\colon R\to S$ be a natural transformation.
+Let $M$ be a presheaf of modules over $S$. Let $P$ be a functor from $C^{\mathrm{op}}$ to the category of abelian groups.
+If $P$ is the underlying presheaf of $M$, then the underlying presheaf of the restriction of scalars of $M$ along $\alpha$ is equal to $P$.
+\end{lemma}
+
+\end{document}

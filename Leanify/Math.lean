@@ -544,6 +544,24 @@ def startsFactor : MTok → Bool
         n != w!"dots")
   | _ => false
 
+/-- Does an implicit factor that begins with `ts` belong, by every convention, to the product
+and not to what stands before it? A big operator (`1/n\sum_i x_i`), a named function
+(`\sin x\cos y`) and a differential with a plain `d` (`\sin x\,dx`) do. -/
+def ownFactor : List MTok → Bool
+  | .cmd n :: _ => n == w!"sum" || n == w!"prod" || n == w!"int" || wFunctions.contains n
+  | .id [100] :: .id _ :: _ => true
+  | _ => false
+
+/-- An argument of a named function without parentheses that a further factor may continue: a
+letter or a number, with subscripts and exponents (`x` of `\log xy`, `2` of `\sin 2x`). A
+fraction, a root or an absolute value shows where it ends. -/
+def openArg : MT → Bool
+  -- (not a name of several letters: `\operatorname{im}` of `\dim\operatorname{im}T` takes the `T`)
+  | .id n => n.length ≤ 1 || n.head? == some 92
+  | .num _ => true
+  | .sub b _ | .sup b _ => openArg b
+  | _ => false
+
 /-- The letters of the subscripts of a formula (`a_n`, `b_{n+1}`: `n`), the index of a
 sequence's terms. -/
 def subLetters : Nat → MT → List Codes
@@ -642,6 +660,23 @@ def topCommas : Nat → Int → List MTok → List MTok → List (List MTok) →
 /-- The name of the integer that an interval of integers `\{1,\dots,n\}` is the set of: a
 name that no article writes (a command of LaTeX has no `@`). -/
 def intervalVar : Codes := (("\\@i").toList).map Char.toNat
+
+/-- A formula `x` as one factor. `x(y+1)` is an application or a product, which the parser does
+not know, and the exponent of `x(y+1)^2` is the bracket's where it is a product. In `(x(y+1))^2`
+and `\sqrt{x(y+1)}` it is of the whole: the marker `@paren` says so. -/
+def asFactor : MT → MT
+  -- (`(n(n+1)!)^2`, beside `n(n+1)!^2`)
+  | x@(.app (.id [64, 102, 97, 99, 116, 111, 114, 105, 97, 108]) [.app _ [_]]) => .app (.id w!"@paren") [x]
+  | x@(.app (.id (64 :: _)) _) => x
+  | x@(.app _ [_]) => .app (.id w!"@paren") [x]
+  | x => x
+
+/-- A formula `x` in parentheses or braces before the tokens `rest`: one factor (`asFactor`) for
+an exponent or a factorial that follows. -/
+def bracketed (x : MT) (rest : List MTok) : MT :=
+  match rest with
+  | .sym 94 :: _ | .sym 33 :: _ => asFactor x
+  | _ => x
 
 /-- One structurally recursive parser with explicit modes (kernel-reducible). -/
 def run : Nat → Mode → List MTok → R
@@ -784,7 +819,15 @@ def run : Nat → Mode → List MTok → R
       (do
         let (m, rest') ← run f (.list 41 []) rest
         match m with
-        | .conj [x] => some (x, rest')
+        | .conj [x] =>
+          -- A subscript after a closing parenthesis belongs to the whole
+          -- power. The postfix rule for ungrouped scripts would move it
+          -- inside the power, changing the term of a sequence.
+          match x, rest' with
+          | .sup .., .sym 95 :: more => do
+            let (i, tail) ← run f .group more
+            some (.sub x i, tail)
+          | _, _ => some (bracketed x rest', rest')
         | .conj xs => some (.tuple xs, rest')
         | _ => none) <|>
       (do
@@ -869,7 +912,7 @@ def run : Nat → Mode → List MTok → R
         -- (braces around a pair are a set: `\{(0,0)\}`)
         match x with
         | .tuple [a, b] => some (.finset [.tuple [a, b]], r2)
-        | _ => some (x, r2))
+        | _ => some (bracketed x r2, r2))
     | .cmd n :: rest =>
       if n == w!"frac" then do
         let (a, r1) ← run f .group rest
@@ -890,10 +933,10 @@ def run : Nat → Mode → List MTok → R
           let (k, r1) ← run f (.additive false) r
           let r2 ← expect (.sym 93) r1
           let (a, r3) ← run f .group r2
-          some (.sup a (.frac (.num 1) k), r3)
+          some (.sup (asFactor a) (.frac (.num 1) k), r3)
         | _ => do
           let (a, r1) ← run f .group rest
-          some (.sup a (.frac (.num 1) (.num 2)), r1)
+          some (.sup (asFactor a) (.frac (.num 1) (.num 2)), r1)
       -- (`\deg_G(v)`: a name with a subscript is a symbol of the article, not the function)
       -- `\angle ABC`: the angle at `B`, of three points (letters)
       else if n == w!"angle" && (match rest with
@@ -931,10 +974,17 @@ def run : Nat → Mode → List MTok → R
           | r => do
             let (x0, r') ← run f (.atom false) r
             let (x, r'') ← run f (.postfix false x0) r'
-            some ([x], r'')
+            -- (`\log xy`, `\sin 2x`: does the function take the next factor? marked, and not read)
+            let more := openArg x && !ownFactor r'' && (match r'' with | t :: _ => startsFactor t | [] => false) &&
+              (run f (.atom false) r'').isSome
+            some ([if more then .app (.id w!"@openarg") [x] else x], r'')
         let name := if n == w!"ln" then w!"log" else n
         let app := MT.app (.id ([92] ++ name)) args
-        some (match pow with | some e => .sup app e | none => app, r2)
+        -- (`\sin^{-1}(x)`: the inverse function or the reciprocal? marked, and not read)
+        some (match pow with
+          | some (.neg _) => .app (.id w!"@fninv") [app]
+          | some e => .sup app e
+          | none => app, r2)
 
       else if n == w!"sum" || n == w!"prod" then
         (do
@@ -1411,7 +1461,11 @@ where
         mulRest g bar (.mul x y) rest'
       | .sym 47 :: rest => do
         let (y, rest') ← run g (.factor bar) rest
-        mulRest g bar (.div x y) rest'
+        -- (`x/2y`, `x^2/2\sigma^2`: is the next factor below the slash? marked, and not read. A
+        -- denominator in parentheses, `x/(2y)z`, shows where it ends)
+        let more := rest.head? != some (.sym 40) && !ownFactor rest' &&
+          (match rest' with | t :: _ => startsFactor t | [] => false) && (run g (.atom bar) rest').isSome
+        mulRest g bar (if more then .app (.id w!"@slashmul") [.div x y] else .div x y) rest'
       -- `A\times B`
       | .cmd [116, 105, 109, 101, 115] :: rest => do
         let (y, rest') ← run g (.factor bar) rest

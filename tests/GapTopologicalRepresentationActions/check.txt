@@ -1,0 +1,6 @@
+tests/GapTopologicalRepresentationActions/article.tex:8:51: info: claim 0: \forall x\in \operatorname{JBTopRepAction},\ \operatorname{JBTopRepActionProperty}(x)
+tests/GapTopologicalRepresentationActions/article.tex:12:51: info: claim 1: \forall x\in \operatorname{JBTopRepCategory},\ \operatorname{JBTopRepCategoryProperty}(x)
+tests/GapTopologicalRepresentationActions/article.tex:16:54: info: claim 2: \forall x\in \operatorname{JBTopRepActions},\ \operatorname{JBTopRepActionsProperty}(x)
+tests/GapTopologicalRepresentationActions/article.tex: 0 definitions, 3 claims
+  results: 6 compiled, 0 failed, 0 prose (of 6)
+  all: 6 compiled, 0 failed, 0 prose (of 6)

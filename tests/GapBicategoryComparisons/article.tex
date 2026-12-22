@@ -1,0 +1,25 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+\section{Assignments and comparison isomorphisms}
+
+\begin{lemma}\label{prelax}
+Let $B$ and $C$ be bicategories and let $F\colon B\to C$ be a prelax functor.
+Let $A\colon B\to C$ be a prelax assignment.
+If $A$ is the underlying assignment of $F$, then $A$ is unital on two-cells.
+\end{lemma}
+
+\begin{lemma}\label{lax}
+Let $B$ and $C$ be bicategories and let $F\colon B\to C$ be a lax functor.
+Let $A$ be a lax comparison system of $F$. Then $A$ is invertible on units.
+\end{lemma}
+
+\begin{lemma}\label{oplax}
+Let $B$ and $C$ be bicategories and let $F\colon B\to C$ be an oplax functor.
+Let $A$ be an oplax comparison system of $F$. Then $A$ is invertible on units.
+\end{lemma}
+
+\end{document}

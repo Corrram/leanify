@@ -1,0 +1,5 @@
+tests/GapCoxeterLiftPairs/article.tex:8:109: info: claim 0: \forall X\in \mathrm{Type},\ \operatorname{Monoid}(X)\Rightarrow \forall Y\in \mathrm{Type},\ \operatorname{AssignedCoxeterLift}=\operatorname{AssignedCoxeterImage}
+tests/GapCoxeterLiftPairs/article.tex:12:109: info: claim 1: \forall X\in \mathrm{Type},\ \operatorname{Monoid}(X)\Rightarrow \forall Y\in \mathrm{Type},\ \operatorname{AssignedCoxeterLeft}=\operatorname{AssignedCoxeterRight}
+tests/GapCoxeterLiftPairs/article.tex: 0 definitions, 2 claims
+  results: 6 compiled, 0 failed, 0 prose (of 6)
+  all: 6 compiled, 0 failed, 0 prose (of 6)

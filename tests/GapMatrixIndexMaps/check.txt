@@ -1,0 +1,6 @@
+tests/GapMatrixIndexMaps/article.tex:8:37: info: claim 0: \operatorname{PredicateBlock}=\operatorname{RestrictedMatrix}
+tests/GapMatrixIndexMaps/article.tex:12:44: info: claim 1: \operatorname{RingMappedMatrix}=\operatorname{EntryMappedMatrix}
+tests/GapMatrixIndexMaps/article.tex:16:39: info: claim 2: \operatorname{LiftedMatrixFunctional}=\operatorname{SummedMatrixFunctional}
+tests/GapMatrixIndexMaps/article.tex: 0 definitions, 3 claims
+  results: 6 compiled, 0 failed, 0 prose (of 6)
+  all: 6 compiled, 0 failed, 0 prose (of 6)

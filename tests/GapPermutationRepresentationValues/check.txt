@@ -1,0 +1,6 @@
+tests/GapPermutationRepresentationValues/article.tex:8:91: info: claim 0: \forall X\in \mathrm{Type},\ \operatorname{Group}(X)\Rightarrow \operatorname{MulRegularUnits}=\operatorname{MulRegularEnd}
+tests/GapPermutationRepresentationValues/article.tex:12:91: info: claim 1: \forall X\in \mathrm{Type},\ \operatorname{Group}(X)\Rightarrow \operatorname{MulRegularPerm}=\operatorname{MulRegularUnits}
+tests/GapPermutationRepresentationValues/article.tex:16:110: info: claim 2: \forall X\in \mathrm{Type},\ \operatorname{AddGroup}(X)\Rightarrow \operatorname{AddRegularUnits}=\operatorname{AddRegularEnd}
+tests/GapPermutationRepresentationValues/article.tex: 0 definitions, 3 claims
+  results: 6 compiled, 0 failed, 0 prose (of 6)
+  all: 6 compiled, 0 failed, 0 prose (of 6)

@@ -1,0 +1,56 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): The types that blocked rows of the ledger, team A (batch QA): Linear representations.
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Linear representations}
+
+Throughout, let $K$ be a field, let $V$ be a vector space over $K$ and let $G$ be a group.
+
+\begin{lemma}\label{rephom}
+Let $(r_g)_{g\in G}$ be a family of maps from $V$ to $V$. Suppose that $r$ is a linear representation of $G$ on $V$. Let $g,h\in G$. Let $v\in V$. Then $r_{gh}(v)=r_g(r_h(v))$.
+\end{lemma}
+
+\begin{lemma}\label{acttrivially}
+Let $(r_g)_{g\in G}$ be a family of maps from $V$ to $V$. Suppose that $r$ is a linear representation of $G$ on $V$. Let $g\in G$. Let $v\in V$. If $r$ is acting trivially, then $r_g(v)=v$.
+\end{lemma}
+
+\begin{lemma}\label{trivialrep}
+Let $(r_g)_{g\in G}$ be a family of maps from $V$ to $V$. Suppose that $r$ is a linear representation of $G$ on $V$. If $r$ is the trivial representation of $G$ on $V$, then $r$ is acting trivially.
+\end{lemma}
+
+\begin{lemma}\label{irreducible}
+Let $(r_g)_{g\in G}$ be a family of maps from $V$ to $V$. Suppose that $r$ is an irreducible linear representation of $G$ on $V$. Then $V$ is nontrivial.
+\end{lemma}
+
+\begin{lemma}\label{completelyreducible}
+Let $(r_g)_{g\in G}$ be a family of maps from $V$ to $V$. Suppose that $r$ is an irreducible linear representation of $G$ on $V$. Then $r$ is completely reducible.
+\end{lemma}
+
+\begin{lemma}\label{invariants}
+Let $(r_g)_{g\in G}$ be a family of maps from $V$ to $V$. Suppose that $r$ is a linear representation of $G$ on $V$. Let $v\in V$ and $g\in G$. If $v$ lies in the space of invariants of $r$, then $r_g(v)=v$.
+\end{lemma}
+
+\begin{lemma}\label{coinvariants}
+Let $(r_g)_{g\in G}$ be a family of maps from $V$ to $V$. Suppose that $r$ is a linear representation of $G$ on $V$. Then $0$ lies in the coinvariant kernel of $r$.
+\end{lemma}
+
+\begin{lemma}\label{stabilizer}
+Let $(r_g)_{g\in G}$ be a family of maps from $V$ to $V$. Suppose that $r$ is a linear representation of $G$ on $V$. Let $g\in G$ and $v\in V$. If $r_g(v)=v$, then $g$ lies in the isotropy group of $r$ at $v$.
+\end{lemma}
+
+\begin{lemma}\label{stable}
+Let $(r_g)_{g\in G}$ be a family of maps from $V$ to $V$. Suppose that $r$ is a linear representation of $G$ on $V$. Then $V$ is stable under the representation $r$.
+\end{lemma}
+
+\begin{lemma}\label{dual}
+Let $(r_g)_{g\in G}$ be a family of maps from $V$ to $V$. Suppose that $r$ is a linear representation of $G$ on $V$. Let $f\colon V\to K$ be a linear form. Let $g\in G$. Then the dual action of $r$ at $g$ on $f$ is the dual action of $r$ at $g$ on $f$.
+\end{lemma}
+
+\end{document}

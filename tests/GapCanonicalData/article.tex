@@ -1,0 +1,55 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+\section{Field extensions and perfection}
+
+\begin{lemma}\label{closure}
+Let $K$ be a field and let $x$ be an element of the algebraic closure of $K$. Then $x$ is algebraic over $K$.
+\end{lemma}
+
+\begin{lemma}\label{splitting}
+Let $K$ be a field and let $f$ be a polynomial over $K$. Let $x$ be an element of the splitting field of $f$. Then $x$ is algebraic over $K$.
+\end{lemma}
+
+\begin{lemma}\label{perfection}
+Let $R$ be a commutative ring and let $x$ be an element of the perfection of $R$. Let $y$ be an element of the perfection of $R$. If $y$ is the inverse Frobenius image of $x$, then the Frobenius image of $y$ equals $x$.
+\end{lemma}
+
+\section{Representations and substructures}
+
+\begin{lemma}\label{character}
+Let $K$ be a field and let $G$ be a group. Let $V$ be an object of the category of finite-dimensional representations of $G$ over $K$. Let $g,h\in G$. Then the character value of $V$ at $gh$ equals the character value of $V$ at $hg$.
+\end{lemma}
+
+\begin{lemma}\label{subspace}
+Let $K$ be a field, let $V$ be a vector space over $K$ and let $U$ be a vector subspace of $V$. If $x,y\in U$, then $x+y\in U$.
+\end{lemma}
+
+\begin{lemma}\label{normal}
+Let $G$ be a group and let $H$ be a finite-index normal subgroup of $G$. Let $g\in G$ and let $h\in H$. Then $ghg^{-1}\in H$.
+\end{lemma}
+
+\begin{lemma}\label{subring}
+Let $R$ be a commutative ring and let $A$ be a local subring of $R$. If $x,y\in A$, then $xy\in A$.
+\end{lemma}
+
+\section{Conjugation and localization}
+
+\begin{lemma}\label{surd}
+Let $z$ and $w$ be formal quadratic surds. If $w$ is the conjugate surd of $z$, then the quadratic norm of $w$ equals the quadratic norm of $z$.
+\end{lemma}
+
+\begin{lemma}\label{additive}
+Let $M$ be an additive commutative monoid and let $S$ be an additive submonoid of $M$. Let $x$ be an element of the additive localization of $M$ at $S$ and let $y$ be an element of the additive localization of $M$ at $S$. Let $a\in M$. If $x$ is represented by $a$ and $y$ is represented by $a$, then $x=y$.
+\end{lemma}
+
+\section{Isomorphic representations}
+
+\begin{lemma}\label{isomorphic}
+Let $K$ be a field and let $G$ be a group. Let $V$ be an object of the category of finite-dimensional representations of $G$ over $K$ and let $W$ be an object of the category of finite-dimensional representations of $G$ over $K$. Let $g\in G$. If $V$ is isomorphic as a representation to $W$, then the character value of $V$ at $g$ equals the character value of $W$ at $g$.
+\end{lemma}
+
+\end{document}

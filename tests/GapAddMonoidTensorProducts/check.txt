@@ -1,0 +1,5 @@
+tests/GapAddMonoidTensorProducts/article.tex:8:50: info: claim 0: \forall x\in \operatorname{JBProductAddTensor},\ \operatorname{JBProductAddTensorProperty}(x)
+tests/GapAddMonoidTensorProducts/article.tex:12:55: info: claim 1: \forall x\in \operatorname{JBInvAddTensorSum},\ \operatorname{JBInvAddTensorSumProperty}(x)
+tests/GapAddMonoidTensorProducts/article.tex: 0 definitions, 2 claims
+  results: 4 compiled, 0 failed, 0 prose (of 4)
+  all: 4 compiled, 0 failed, 0 prose (of 4)

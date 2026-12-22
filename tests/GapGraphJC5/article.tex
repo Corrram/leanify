@@ -1,0 +1,22 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): Rows of the ledger (full Mathlib support, round 1, batch JC1): multigraphs with loops and parallel edges, and their subgraphs.
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Multigraphs, batch JC1}
+
+\begin{lemma}\label{gnoedge}
+Let $V$ and $E$ be sets and let $A$ be a subset of $V$. Then the edgeless multigraph on $A$ for the edges $E$ is loopless.
+\end{lemma}
+
+\begin{lemma}\label{gmap}
+Let $V$, $E$ and $W$ be sets, let $G$ be a multigraph on $V$ with edges in $E$ and let $f\colon V\to W$ be a map. Then the vertex set of the image of $G$ under $f$ equals the range of $f$.
+\end{lemma}
+
+\end{document}

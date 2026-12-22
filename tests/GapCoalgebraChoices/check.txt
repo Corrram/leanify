@@ -1,0 +1,9 @@
+tests/GapCoalgebraChoices/article.tex:8:120: info: claim 0: \forall X\in \mathrm{Type},\ \operatorname{CommRing}(X)\Rightarrow \forall Y\in \mathrm{Type},\ \operatorname{AddCommGroup}(Y)\land \operatorname{Module}(X)(Y)\Rightarrow \forall z\in \operatorname{ChosenCoalgebraStruct}(X)(Y),\ \operatorname{ChosenCoalgebraStructCounit}(z)(0)=0
+tests/GapCoalgebraChoices/article.tex:12:125: info: claim 1: \forall X\in \mathrm{Type},\ \operatorname{CommRing}(X)\Rightarrow \forall Y\in \mathrm{Type},\ \operatorname{AddCommGroup}(Y)\land \operatorname{Module}(X)(Y)\Rightarrow \forall z\in \operatorname{ChosenCoalgebra}(X)(Y),\ \operatorname{ChosenCoalgebraCounit}(z)(0)=0
+tests/GapCoalgebraChoices/article.tex:16:118: info: claim 2: \forall X\in \mathrm{Type},\ \operatorname{CommRing}(X)\Rightarrow \forall Y\in \mathrm{Type},\ \operatorname{Semiring}(Y)\Rightarrow \forall z\in \operatorname{ChosenBialgebra}(X)(Y),\ \operatorname{ChosenBialgebraCounit}(z)(1)=1
+tests/GapCoalgebraChoices/article.tex:20:126: info: claim 3: \forall X\in \mathrm{Type},\ \operatorname{CommRing}(X)\Rightarrow \forall Y\in \mathrm{Type},\ \operatorname{Semiring}(Y)\Rightarrow \forall z\in \operatorname{ChosenHopfAlgebraStruct}(X)(Y),\ \operatorname{ChosenHopfAlgebraStructAntipode}(z)(0)=0
+tests/GapCoalgebraChoices/article.tex:24:121: info: claim 4: \forall X\in \mathrm{Type},\ \operatorname{CommRing}(X)\Rightarrow \forall Y\in \mathrm{Type},\ \operatorname{Semiring}(Y)\Rightarrow \forall z\in \operatorname{ChosenHopfAlgebra}(X)(Y),\ \operatorname{ChosenHopfAlgebraAntipode}(z)(1)=1
+tests/GapCoalgebraChoices/article.tex:28:92: info: claim 5: \forall X\in \mathrm{Type},\ \operatorname{CommMonoidWithZero}(X)\Rightarrow \forall y\in \operatorname{ChosenGCDMonoid}(X),\ \operatorname{ChosenGCDDivides}(y)
+tests/GapCoalgebraChoices/article.tex: 0 definitions, 6 claims
+  results: 17 compiled, 0 failed, 0 prose (of 17)
+  all: 17 compiled, 0 failed, 0 prose (of 17)

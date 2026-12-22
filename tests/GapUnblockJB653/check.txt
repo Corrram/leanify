@@ -1,0 +1,5 @@
+tests/GapUnblockJB653/article.tex:15:42: info: claim 0: \operatorname{skeletalStage}=\operatorname{skeletalExtension}
+tests/GapUnblockJB653/article.tex:19:42: info: claim 1: \operatorname{coskeletalStage}=\operatorname{coskeletalExtension}
+tests/GapUnblockJB653/article.tex: 0 definitions, 2 claims
+  results: 4 compiled, 0 failed, 0 prose (of 4)
+  all: 4 compiled, 0 failed, 0 prose (of 4)

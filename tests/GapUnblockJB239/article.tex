@@ -1,0 +1,22 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): the types of topology, geometry, analysis and measure theory that entries of the ledger need (checkpoint 45, batch JB45)
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Morphisms in spectral sequences and spectral objects}
+
+\begin{lemma}\label{transition}
+Let $C$ be an abelian category and let $f$ be a morphism of spectral sequences in $C$. Then $f$ is compatible with passage to the next page.
+\end{lemma}
+
+\begin{lemma}\label{connecting}
+Let $C$ be an abelian category and let $f$ be a morphism of spectral objects in $C$. Then $f$ is compatible with the connecting maps.
+\end{lemma}
+
+\end{document}

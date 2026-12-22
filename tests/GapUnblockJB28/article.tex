@@ -1,0 +1,22 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): the types of topology, geometry, analysis and measure theory that entries of the ledger need (checkpoint 3, batch JB3)
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Types of geometry, analysis and measure theory}
+
+\begin{lemma}\label{boundedsets}
+Let $X$, $Y$ and $Z$ be metric spaces. Let $f\colon X\to Y$ and $g\colon Y\to Z$ be maps. If $f$ maps bounded sets to bounded sets and $g$ maps bounded sets to bounded sets, then $g\circ f$ maps bounded sets to bounded sets.
+\end{lemma}
+
+\begin{lemma}\label{pseudoepi}
+Let $X$, $Y$ and $Z$ be partially ordered sets. Let $f\colon X\to Y$ and $g\colon Y\to Z$ be pseudo-epimorphisms. Then $g\circ f$ is a pseudo-epimorphism.
+\end{lemma}
+
+\end{document}

@@ -1,0 +1,5 @@
+tests/GapPresheafChangeValues/article.tex:10:71: info: claim 0: \forall X\in \mathrm{Type},\ \operatorname{SmallCategory}(X)\Rightarrow \operatorname{PsChVZMapped}=\operatorname{PsChVZValue}
+tests/GapPresheafChangeValues/article.tex:14:70: info: claim 1: \forall X\in \mathrm{Type},\ \operatorname{SmallCategory}(X)\Rightarrow \operatorname{PsChVZFunctor}=\operatorname{PsChVZSheafified}
+tests/GapPresheafChangeValues/article.tex: 0 definitions, 2 claims
+  results: 4 compiled, 0 failed, 0 prose (of 4)
+  all: 4 compiled, 0 failed, 0 prose (of 4)

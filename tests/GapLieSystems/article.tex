@@ -1,0 +1,39 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+\begin{lemma}\label{extension}
+Let $R$ be a commutative ring and let $L$ be a Lie algebra over $R$. Let $E$ be a Lie algebra extension of $L$ over $R$. Then $E$ is surjective on the quotient.
+\end{lemma}
+
+\begin{lemma}\label{lieaction}
+Let $R$ be a commutative ring and let $L$ be a Lie algebra over $R$. Let $D$ be a derivation action of $L$ over $R$. Let $x$ be an element of the semidirect sum of $D$ and let $z\in L$. If $x$ is the canonical lift of $z$ under $D$, then the quotient component of $x$ equals $z$.
+\end{lemma}
+
+\begin{lemma}\label{liecocycle}
+Let $R$ be a commutative ring and let $L$ be a Lie algebra over $R$. Let $D$ be a module-valued two-cocycle of $L$ over $R$. Let $x$ be an element of the cocycle extension of $D$ and let $z\in L$. If $x$ is the canonical lift of $z$ under $D$, then the quotient component of $x$ equals $z$.
+\end{lemma}
+
+\begin{lemma}\label{loop}
+Let $R$ be a commutative ring and let $L$ be a Lie algebra over $R$. Let $u$ be an element of the loop algebra of $L$ over $R$ and let $x\in L$. If $u$ is the constant loop at $x$, then the constant coefficient of $u$ equals $x$.
+\end{lemma}
+
+\begin{lemma}\label{envelope}
+Let $X$ be a rack. Let $w$ be a formal group word of $X$ and let $g$ be an element of the enveloping group of $X$. If $g$ is the group value of $w$, then the group value of the formal inverse of $w$ equals the inverse of $g$.
+\end{lemma}
+
+\begin{lemma}\label{universal}
+Let $G$ be a group and let $X$ be a rack. Let $f$ be a rack homomorphism from $X$ to the conjugation quandle of $G$. Let $x\in X$. Let $y$ be an element of the conjugation quandle of $G$ and let $z$ be an element of the enveloping group of $X$. If $y$ is the image of $x$ under $f$ and $z$ is the generator of the enveloping group at $x$, then the image of $z$ under the induced homomorphism of $f$ equals the underlying group element of $y$.
+\end{lemma}
+
+\begin{lemma}\label{presentation}
+Let $G$ be a group and let $I$ be a set. Let $P$ be a group presentation of $G$ indexed by $I$. Then $P$ is trivial on the defining relators.
+\end{lemma}
+
+\begin{lemma}\label{iwasawa}
+Let $G$ be a group and let $X$ be an action set over $G$. Let $T$ be an Iwasawa structure on $X$ over $G$. Then $T$ is generating.
+\end{lemma}
+
+\end{document}

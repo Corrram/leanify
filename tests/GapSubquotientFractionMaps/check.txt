@@ -1,0 +1,5 @@
+tests/GapSubquotientFractionMaps/article.tex:8:124: info: claim 0: \forall X\in \mathrm{Type},\ \operatorname{CommRing}(X)\Rightarrow \forall Y\in \mathrm{Type},\ \operatorname{AddCommGroup}(Y)\land \operatorname{Module}(X)(Y)\Rightarrow \operatorname{LocalizedSubTransfer}=\operatorname{LocalizedSubDirect}
+tests/GapSubquotientFractionMaps/article.tex:12:130: info: claim 1: \forall X\in \mathrm{Type},\ \operatorname{CommRing}(X)\Rightarrow \forall Y\in \mathrm{Type},\ \operatorname{AddCommGroup}(Y)\land \operatorname{Module}(X)(Y)\Rightarrow \operatorname{LocalizedQuotTransfer}=\operatorname{LocalizedQuotDirect}
+tests/GapSubquotientFractionMaps/article.tex: 0 definitions, 2 claims
+  results: 6 compiled, 0 failed, 0 prose (of 6)
+  all: 6 compiled, 0 failed, 0 prose (of 6)

@@ -1,0 +1,5 @@
+tests/GapUnblockJB271/article.tex:15:143: info: claim 0: \forall X\in \mathrm{Type},\ \operatorname{TopologicalSpace}(X)\land \operatorname{Mul}(X)\Rightarrow \forall Y\in \mathrm{Type},\ \operatorname{TopologicalSpace}(Y)\land \operatorname{Mul}(Y)\Rightarrow \forall z\in \operatorname{JBHomeoMulOf}(X)(Y),\ \operatorname{Bijective}(\operatorname{homeoMulFun}(z))
+tests/GapUnblockJB271/article.tex:19:131: info: claim 1: \forall X\in \mathrm{Type},\ \operatorname{TopologicalSpace}(X)\land \operatorname{Add}(X)\Rightarrow \forall Y\in \mathrm{Type},\ \operatorname{TopologicalSpace}(Y)\land \operatorname{Add}(Y)\Rightarrow \forall z\in \operatorname{JBHomeoAddOf}(X)(Y),\ \operatorname{Bijective}(\operatorname{homeoAddFun}(z))
+tests/GapUnblockJB271/article.tex: 0 definitions, 2 claims
+  results: 6 compiled, 0 failed, 0 prose (of 6)
+  all: 6 compiled, 0 failed, 0 prose (of 6)

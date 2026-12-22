@@ -1,0 +1,6 @@
+tests/GapUnblockJB1143/article.tex:15:81: info: claim 0: \forall X\in \mathrm{Type},\ \operatorname{TopologicalSpace}(X)\Rightarrow \forall y\in \operatorname{JBSubpathSeriesOf}(X),\ \operatorname{subpathSeriesStart}(y)
+tests/GapUnblockJB1143/article.tex:19:81: info: claim 1: \forall X\in \mathrm{Type},\ \operatorname{TopologicalSpace}(X)\Rightarrow \forall y\in \operatorname{JBSubpathSeriesOf}(X),\ \operatorname{subpathSeriesEnd}(y)
+tests/GapUnblockJB1143/article.tex:23:81: info: claim 2: \forall X\in \mathrm{Type},\ \operatorname{TopologicalSpace}(X)\Rightarrow \forall y\in \operatorname{JBSubpathSeriesOf}(X),\ \operatorname{subpathSeriesConcat}(y)
+tests/GapUnblockJB1143/article.tex: 0 definitions, 3 claims
+  results: 6 compiled, 0 failed, 0 prose (of 6)
+  all: 6 compiled, 0 failed, 0 prose (of 6)

@@ -1,0 +1,26 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): the types of topology, geometry, analysis and measure theory that entries of the ledger need (checkpoint 444, batch JB444)
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Coequalizers of locally ringed morphisms}
+
+\begin{lemma}\label{point}
+Let $z$ be a local parallel pair. Then the weighted first coequalized morphism of $z$ equals the weighted second coequalized morphism of $z$.
+\end{lemma}
+
+\begin{lemma}\label{cofork}
+Let $z$ be a local parallel pair. Then $z$ is subject to the local coequalizer property.
+\end{lemma}
+
+\begin{lemma}\label{diagram}
+Let $z$ be a local parallel pair. Then $z$ is subject to the direct image colimit formula.
+\end{lemma}
+
+\end{document}

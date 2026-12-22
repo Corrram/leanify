@@ -1,0 +1,30 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): the types of topology, geometry, analysis and measure theory that entries of the ledger need (checkpoint 39, batch JB39)
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Period rings and tilts}
+
+\begin{lemma}\label{localization}
+Let $R$ be a commutative ring and let $x$ be an element of the positive de Rham period ring of $R$. Then the period prime of the localized period of $x$ equals the period prime of $x$.
+\end{lemma}
+
+\begin{lemma}\label{prime}
+Let $R$ be a commutative ring and let $x$ be an element of the de Rham period ring of $R$. Then the period prime of $x$ is positive.
+\end{lemma}
+
+\begin{lemma}\label{tilt}
+Let $K$ be a field and let $x$ be an element of a tilt of $K$. Then the tilting prime of $x$ is positive.
+\end{lemma}
+
+\begin{lemma}\label{commute}
+Let $K$ be a field and let $x$ be an element of the abelianized absolute Galois group of $K$. Then $x$ is central in the abelianized absolute Galois group.
+\end{lemma}
+
+\end{document}

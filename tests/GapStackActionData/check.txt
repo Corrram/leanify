@@ -1,0 +1,4 @@
+tests/GapStackActionData/article.tex:8:113: info: claim 0: \forall x\in \operatorname{StackPushInput},\ \forall y\in \operatorname{StackActionInput},\ \forall z\in \mathbb{R}\text{ with }z=\operatorname{PushStackLength}(x),\ y=\operatorname{PushAsAction}(x)\Rightarrow \operatorname{ActionStackLength}(y)=z+1
+tests/GapStackActionData/article.tex: 0 definitions, 1 claims
+  results: 3 compiled, 0 failed, 0 prose (of 3)
+  all: 3 compiled, 0 failed, 0 prose (of 3)

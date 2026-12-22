@@ -1,0 +1,5 @@
+tests/GapIndexedCategories/article.tex:12:1: info: claim 0: \forall X\in \mathrm{Type},\ \operatorname{SmallCategory}(X)\Rightarrow \forall y\in \operatorname{JFIDGrothendieckBaseOf}(X),\ \forall z\in \operatorname{JFIDGrothendieckOf}(X)\text{ with }\operatorname{IDGrothendieckFor}(y)(z),\ \forall s\in X\text{ with }s=\operatorname{IDGrothendieckBaseObject}(z),\ \operatorname{IDGrothendieckInhabited}(s)(y)
+tests/GapIndexedCategories/article.tex:18:1: info: claim 1: \forall X\in \mathrm{Type},\ \operatorname{SmallCategory}(X)\Rightarrow \forall y\in \operatorname{JFIDCoGrothendieckBaseOf}(X),\ \forall z\in \operatorname{JFIDCoGrothendieckOf}(X)\text{ with }\operatorname{IDCoGrothendieckFor}(y)(z),\ \forall s\in X\text{ with }s=\operatorname{IDCoGrothendieckBaseObject}(z),\ \operatorname{IDCoGrothendieckInhabited}(s)(y)
+tests/GapIndexedCategories/article.tex: 0 definitions, 2 claims
+  results: 6 compiled, 0 failed, 0 prose (of 6)
+  all: 6 compiled, 0 failed, 0 prose (of 6)

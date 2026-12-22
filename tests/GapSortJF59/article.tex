@@ -1,0 +1,18 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): Rows about functors between named categories, sieves, sheaves and schemes (agent JF, checkpoint 4): Constant sheaves and global sections.
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Functors, sieves and schemes, batch JF: Constant sheaves and global sections}
+
+\begin{lemma}\label{constantvalue}
+Let $C$ be a category. Let $J$ be a Grothendieck topology on $C$. Let $E$ be an object of the category of abelian groups. Let $F$ be a functor from $C^{\mathrm{op}}$ to the category of abelian groups. If $F$ is isomorphic to the constant sheaf with value $E$ for $J$, then $F$ is a constant sheaf for $J$. Suppose that $J$ has a weak sheafification for presheaves with values in the category of abelian groups. Let $T$ be a terminal object of $C$. If $F$ is a sheaf for $J$ and $E=F(T^{\mathrm{op}})$, then $F$ has global sections $E$ for $J$.
+\end{lemma}
+
+\end{document}

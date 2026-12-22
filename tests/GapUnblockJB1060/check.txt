@@ -1,0 +1,7 @@
+tests/GapUnblockJB1060/article.tex:15:41: info: claim 0: \operatorname{localComparisonPoint}=\operatorname{localComparisonImage}
+tests/GapUnblockJB1060/article.tex:19:41: info: claim 1: \forall x\in \operatorname{JBLocalComparisonOf},\ \operatorname{localComparisonForget}(x)
+tests/GapUnblockJB1060/article.tex:23:41: info: claim 2: \forall x\in \operatorname{JBLocalComparisonOf},\ \operatorname{localComparisonIdentity}(x)
+tests/GapUnblockJB1060/article.tex:27:41: info: claim 3: \forall x\in \operatorname{JBLocalComparisonOf},\ \operatorname{localComparisonComposite}(x)
+tests/GapUnblockJB1060/article.tex: 0 definitions, 4 claims
+  results: 8 compiled, 0 failed, 0 prose (of 8)
+  all: 8 compiled, 0 failed, 0 prose (of 8)

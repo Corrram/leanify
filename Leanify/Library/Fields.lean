@@ -432,13 +432,9 @@ def ownWords (V : Vocab) (at_ : Places) (f : String) (chain : List String) : Voc
     { V' with intervals := ivs }
   | _, _ => V
 
-/-- The core vocabulary followed by the named fields, in order (each entry tagged
-with its field). A bundle stands for its fields. A field that builds on other fields
-(`includes`) comes with them: they stand before it, once, and every field that builds on
-them shares their words and types (a vector of `majorization` is a vector for
-`randomvectors`). -/
-def select (fs : List String) : Vocab :=
-  ((expand fs).foldl (place 8) (Vocab.core, [])).1.prepare
+/-- The vocabulary of the fields `fs` before what is computed of it (`Vocab.prepare`). -/
+def selected (fs : List String) : Vocab :=
+  ((expand fs).foldl (place 8) (Vocab.core, [])).1
 where
   /-- The vocabulary with the field `f`, after the fields it builds on (unless it is there). -/
   place : Nat → Vocab × Places → String → Vocab × Places
@@ -462,6 +458,79 @@ where
         if bases.isEmpty then (V ++ tag W, at_ ++ [(f, here)])
         else (ownWords V at_ f bases, at_ ++ [(f, here)])
       | none, none => (V, at_)
+
+/-- The core vocabulary followed by the named fields, in order (each entry tagged
+with its field). A bundle stands for its fields. A field that builds on other fields
+(`includes`) comes with them: they stand before it, once, and every field that builds on
+them shares their words and types (a vector of `majorization` is a vector for
+`randomvectors`). -/
+def select (fs : List String) : Vocab := (selected fs).prepare
+
+/-! ## One field alone
+
+Most articles read one field. Its vocabulary follows the core, which has no types, constants or
+classes of its own, so the entries of the field stand as they are and nothing is renumbered. The
+audit takes the vocabulary from this equation (`selectedAlone?`): the kernel does not renumber
+every entry by `0`. -/
+
+end Leanify.Fields
+
+namespace Leanify
+
+theorem Tm.mapTy_id : ∀ t : Tm, t.mapTy id = t := by
+  intro t
+  induction t <;> simp_all [Tm.mapTy]
+
+theorem Tm.shiftConst_zero : ∀ t : Tm, t.shiftConst 0 = t := by
+  intro t
+  induction t <;> simp_all [Tm.shiftConst]
+
+theorem Vocab.remapTy_id (t : Ty) : Vocab.remapTy (fun i => i + 0) 0 t = t := by
+  induction t <;> simp_all [Vocab.remapTy]
+
+/-- The vocabulary `W` after the core: its entries as they are. -/
+def Vocab.afterCore (W : Vocab) : Vocab :=
+  { W with
+    nouns := Vocab.core.nouns ++ W.nouns, mods := Vocab.core.mods ++ W.mods, notions := Vocab.core.notions ++ W.notions
+    methodTys := [], globNeeds := [], needsT := none, index := none
+    generic := { W.generic with info := none, parts := none, phrases := none } }
+
+theorem Vocab.core_append (W : Vocab) : Vocab.core ++ W = W.afterCore := by
+  have hs : ∀ i, Vocab.sameType Vocab.core W i = none := by
+    intro i
+    unfold Vocab.sameType
+    split
+    · split <;> rfl
+    · rfl
+  show Vocab.append _ _ = _
+  have h0 : ∀ i : Nat, i + Vocab.core.types.length = i := fun _ => rfl
+  have hany : ((List.range W.types.length).any fun i => (Vocab.sameType Vocab.core W i).isSome) = false := by
+    simp [hs]
+  have hc : Vocab.core.consts.length = 0 := rfl
+  have hk : Vocab.core.tycons.length = 0 := rfl
+  have hty : Vocab.remapTy (fun i => i) 0 = id := funext Vocab.remapTy_id
+  unfold Vocab.append
+  simp only [hany, h0, hc, hk, hty, Bool.not_false, ite_true, Tm.mapTy_id, Tm.shiftConst_zero, Nat.add_zero, id]
+  unfold Vocab.afterCore
+  have hm : core.modules = [] := rfl
+  simp [Generic.append, Generic.map, hm]
+  and_intros <;> rfl
+
+end Leanify
+
+namespace Leanify.Fields
+
+/-- Whether `f` is one field that builds on no other. -/
+def alone (f : String) : Bool :=
+  expand [f] == [f] && (includes.lookup f).isNone && (extensions.lookup f).isNone
+
+theorem selected_one {f : String} {c : Codes} {W : Vocab} (h : alone f = true)
+    (ha : all.lookup f = some W) (hc : f.toList.map Char.toNat = c) :
+    selected [f] = (Vocab.tag c W).afterCore := by
+  simp only [alone, Bool.and_eq_true, beq_iff_eq, Option.isNone_iff_eq_none] at h
+  obtain ⟨⟨he, hi⟩, hx⟩ := h
+  rw [← Vocab.core_append, ← hc]
+  simp [selected, he, selected.place, hi, hx, ha]
 
 /-- The phrases of a vocabulary that have more than one meaning, with the fields of the
 meanings: a notion with the same name and another type or value, a modifier or a noun with

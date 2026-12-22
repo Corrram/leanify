@@ -1,0 +1,4 @@
+tests/GapDependentSupportData/article.tex:8:79: info: claim 0: \forall X\in \mathrm{Type},\ \forall y\in \operatorname{DependentFiniteFamily}(X),\ \operatorname{Finite}(\operatorname{DependentNonzeroSet}(y))
+tests/GapDependentSupportData/article.tex: 0 definitions, 1 claims
+  results: 2 compiled, 0 failed, 0 prose (of 2)
+  all: 2 compiled, 0 failed, 0 prose (of 2)

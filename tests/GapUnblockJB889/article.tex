@@ -1,0 +1,30 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): the types of topology, geometry, analysis and measure theory that entries of the ledger need (checkpoint 357, batch JB357)
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Change of coordinates and scalar extension}
+
+\begin{lemma}\label{transport}
+Let $K$ be a field and let $z$ be a special linear coordinate sample over $K$. Then $z$ is compatible with transport of matrix coordinates.
+\end{lemma}
+
+\begin{lemma}\label{standard}
+Let $K$ be a field and let $z$ be a special linear coordinate sample over $K$. Then $z$ is recovered from the standard matrix realization.
+\end{lemma}
+
+\begin{lemma}\label{polynomial}
+Let $K$ be a field and let $z$ be a special linear coordinate sample over $K$. Then $z$ is compatible with polynomial scalar extension.
+\end{lemma}
+
+\begin{lemma}\label{centre}
+Let $K$ be a field and let $z$ be a special linear coordinate sample over $K$. Then $z$ is recovered from the central root of unity.
+\end{lemma}
+
+\end{document}

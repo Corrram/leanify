@@ -1,0 +1,34 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+\section{Components and indices of diagrams}
+
+\begin{lemma}\label{filtration}
+Let $C$ be a category and let $A$ be a categorical filtration in $C$.
+Then $A$ is monic at every stage.
+\end{lemma}
+
+\begin{lemma}\label{submonoid}
+Let $C$ be a category and let $F$ be a functor from $C$ to the category of monoids.
+Let $S$ be a submonoid functor of $F$. Then $S$ is unital at every object.
+\end{lemma}
+
+\begin{lemma}\label{rows}
+Let $C$ be a preadditive category and let $A$ be a matrix of morphisms in $C$.
+Then the number of rows of $A$ is nonnegative.
+\end{lemma}
+
+\begin{lemma}\label{columns}
+Let $C$ be a preadditive category and let $A$ be a matrix of morphisms in $C$.
+Then the number of columns of $A$ is nonnegative.
+\end{lemma}
+
+\begin{lemma}\label{graded}
+Let $C$ be a monoidal category and let $A$ be a graded enriched transformation over $C$.
+Then $A$ is determined by the graded components.
+\end{lemma}
+
+\end{document}

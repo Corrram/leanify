@@ -1,0 +1,7 @@
+tests/GapUnblockJB182/article.tex:15:49: info: claim 0: \forall x\in \operatorname{JBNonnegEltOf},\ 0\le \operatorname{nonnegVal}(x)
+tests/GapUnblockJB182/article.tex:19:73: info: claim 1: \forall X\in \mathrm{Type},\ \operatorname{Ring}(X)\Rightarrow \forall y\in \operatorname{JBMultSNOf}(X),\ \operatorname{multSNOne}(y)=1
+tests/GapUnblockJB182/article.tex:23:90: info: claim 2: \forall X\in \mathrm{Type},\ \operatorname{AddGroup}(X)\Rightarrow \forall y\in \operatorname{JBNAGroupOf}(X),\ \operatorname{nAVanish}(y)
+tests/GapUnblockJB182/article.tex:27:94: info: claim 3: \forall X\in \mathrm{Type},\ \operatorname{AddGroup}(X)\Rightarrow \forall y\in \operatorname{JBNASemiOf}(X),\ \operatorname{nASum}(y)
+tests/GapUnblockJB182/article.tex: 0 definitions, 4 claims
+  results: 8 compiled, 0 failed, 0 prose (of 8)
+  all: 8 compiled, 0 failed, 0 prose (of 8)

@@ -1,0 +1,34 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): the types of topology, geometry, analysis and measure theory that entries of the ledger need (checkpoint 100, batch JB100)
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Forgetting alternation}
+
+\begin{lemma}\label{additive}
+Let $E$ be a real normed space and let $p$ be a continuous alternating operation on $E$. Then the additive inclusion of $p$ equals the underlying multilinear operation of $p$.
+\end{lemma}
+
+\begin{lemma}\label{linear}
+Let $E$ be a real normed space and let $p$ be a continuous alternating operation on $E$. Then the linear inclusion of $p$ equals the underlying multilinear operation of $p$.
+\end{lemma}
+
+\begin{lemma}\label{isometric}
+Let $E$ be a real normed space and let $p$ be a continuous alternating operation on $E$. Then the isometric inclusion of $p$ equals the underlying multilinear operation of $p$.
+\end{lemma}
+
+\begin{lemma}\label{algebraic}
+Let $E$ be a real normed space and let $p$ be a continuous alternating operation on $E$. Then the multilinear part of the algebraic alternating part of $p$ equals the algebraic multilinear part of the underlying multilinear operation of $p$.
+\end{lemma}
+
+\begin{lemma}\label{norm}
+Let $E$ be a real normed space and let $p$ be a continuous alternating operation on $E$. Then $p$ is unchanged in norm on forgetting alternation.
+\end{lemma}
+
+\end{document}

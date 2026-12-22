@@ -1,4 +1,6 @@
-# Vocabularies and models
+# Vocabulary internals
+
+For authors, start with [choosing a library](libraries.md). This page explains how developers add new mathematical meanings.
 
 An article defines its own symbols. What it does not define, such as
 "probability measure on $[0,1]^2$" or "Lebesgue measure", comes from a *vocabulary*: a reviewed

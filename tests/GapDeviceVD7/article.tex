@@ -1,0 +1,38 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): Rows about categories, homological algebra and schemes that are said through a device (agent VD): truncations, extension maps, schemes.
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Rows said through a device, batch VD: truncations, extension maps, schemes}
+
+\begin{lemma}\label{chaintrunc}
+Let $C$ be an abelian category, let $p$ be an integer and let $K$ be an acyclic cochain complex in $C$. Then the chain truncation of $K$ in degrees at most $p$ is acyclic.
+\end{lemma}
+
+\begin{lemma}\label{extendmapiso}
+Let $C$ be an abelian category, let $p$ be an integer, let $K,L$ be chain complexes in $C$ and let $f\colon K\to L$ be an isomorphism. Then the extension map of $f$ below degree $p$ is an isomorphism.
+\end{lemma}
+
+\begin{lemma}\label{restrictmapiso}
+Let $C$ be an abelian category, let $p$ be an integer, let $K,L$ be cochain complexes in $C$ and let $f\colon K\to L$ be an isomorphism. Then the chain restriction map of $f$ below degree $p$ is an isomorphism.
+\end{lemma}
+
+\begin{lemma}\label{chainrestriction}
+Let $C$ be an abelian category, let $p$ be an integer, let $n$ be a nonnegative integer, let $K$ be a cochain complex in $C$ and let $M$ be a chain complex in $C$. If $M$ is equal to the chain restriction of $K$ below degree $p$, then the object of $M$ in degree $n$ is equal to the object of $K$ in degree $p-n$.
+\end{lemma}
+
+\begin{lemma}\label{schemeover}
+Let $X$, $Y$ and $S$ be schemes and let $f\colon X\to Y$, $p\colon X\to S$ and $q\colon Y\to S$ be morphisms. If $f$ is compatible over the base by $p$ and $q$, then $q\circ f=p$.
+\end{lemma}
+
+\begin{lemma}\label{partialmaps}
+Let $X$, $Y$, $U$, $S$ be schemes, let $j\colon U\to X$, $f\colon U\to Y$, $p\colon X\to S$ and $q\colon Y\to S$ be morphisms. If $f$ is partial-map-forming along $j$, then $f$ is rationally equal along $j$ to $f$ along $j$. If $f$ is dominant and partial-map-forming along $j$, then $f$ is rationally dominant along $j$. If $f$ is partially compatible along $j$ over the base by $p$ and $q$, then $f$ is rationally compatible along $j$ over the base by $p$ and $q$. If $f$ is partially compatible along $j$ over the base by $p$ and $q$, then $f$ is partial-map-forming along $j$.
+\end{lemma}
+
+\end{document}

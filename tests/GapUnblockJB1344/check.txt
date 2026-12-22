@@ -1,0 +1,5 @@
+tests/GapUnblockJB1344/article.tex:15:40: info: claim 0: \operatorname{signIsometryValue}=\operatorname{signIsometryBase}
+tests/GapUnblockJB1344/article.tex:19:40: info: claim 1: \forall x\in \operatorname{JBSignIsometryOf},\ \operatorname{signIsometryReverse}(x)
+tests/GapUnblockJB1344/article.tex: 0 definitions, 2 claims
+  results: 4 compiled, 0 failed, 0 prose (of 4)
+  all: 4 compiled, 0 failed, 0 prose (of 4)

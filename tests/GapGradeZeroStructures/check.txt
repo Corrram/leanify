@@ -1,0 +1,7 @@
+tests/GapGradeZeroStructures/article.tex:8:83: info: claim 0: \forall X\in \mathrm{Type},\ \operatorname{CommRing}(X)\Rightarrow \forall y\in \operatorname{NatGradingData}(X),\ \operatorname{AlgebraSubmonoidClosed}(\operatorname{AllHomogeneousSubmonoid}(y))
+tests/GapGradeZeroStructures/article.tex:12:83: info: claim 1: \forall X\in \mathrm{Type},\ \operatorname{CommRing}(X)\Rightarrow \forall y\in \operatorname{NatGradingData}(X),\ \operatorname{SubsemiringAsMultiplicativeSubmonoid}(\operatorname{DegreeZeroSubsemiring}(y))=\operatorname{DegreeZeroSubmonoid}(y)
+tests/GapGradeZeroStructures/article.tex:16:83: info: claim 2: \forall X\in \mathrm{Type},\ \operatorname{CommRing}(X)\Rightarrow \forall y\in \operatorname{NatGradingData}(X),\ \operatorname{SubringAsMultiplicativeSubmonoid}(\operatorname{DegreeZeroSubring}(y))=\operatorname{DegreeZeroSubmonoid}(y)
+tests/GapGradeZeroStructures/article.tex:20:83: info: claim 3: \forall X\in \mathrm{Type},\ \operatorname{CommRing}(X)\Rightarrow \forall y\in \operatorname{NatGradingData}(X),\ \operatorname{SubalgebraAsMultiplicativeSubmonoid}(\operatorname{DegreeZeroSubalgebra}(y))=\operatorname{DegreeZeroSubmonoid}(y)
+tests/GapGradeZeroStructures/article.tex: 0 definitions, 4 claims
+  results: 8 compiled, 0 failed, 0 prose (of 8)
+  all: 8 compiled, 0 failed, 0 prose (of 8)

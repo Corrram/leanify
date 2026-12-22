@@ -1,0 +1,26 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): Partially defined linear maps, said by the map and its domain (stage `devices`, 2026-12): the kernel, closable operators, the closure and the adjoint of an unbounded operator with their domains.
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Partially defined linear maps, batch VA}
+
+\begin{lemma}\label{partialmap}
+Let $R$ be a ring, let $E$ and $F$ be modules over $R$, let $D$ be a subset of $E$, let $f\colon E\to F$ be a map and let $x\in D$. Let $A$ be the kernel of $f$ on $D$. If $f$ is linear on $D$, then $x\in A$ if and only if $f(x)=0$.
+\end{lemma}
+
+\begin{lemma}\label{operators}
+Let $E$ and $F$ be complex Hilbert spaces, let $D$ be a subset of $E$ and let $T\colon E\to F$ be a map. Let $x\in D$.
+If $T$ is closable on $D$, then $T$ is linear on $D$.
+Let $C$ be the closure domain of $T$ on $D$. If $T$ is linear on $D$, then $x\in C$.
+Let $S\colon E\to F$ be a map. If $T$ is linear on $D$ and $S$ is the operator closure of $T$ on $D$, then $S(x)=T(x)$.
+Let $A$ be the operator adjoint of $T$ on $D$, let $U$ be the adjoint domain of $T$ on $D$ and let $y\in U$. If $D$ is dense and $T$ is linear on $D$, then $\langle A(y),x\rangle=\langle y,T(x)\rangle$.
+\end{lemma}
+
+\end{document}

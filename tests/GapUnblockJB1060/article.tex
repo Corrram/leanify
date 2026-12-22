@@ -1,0 +1,30 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): the types of topology, geometry, analysis and measure theory that entries of the ledger need (checkpoint 443, batch JB443)
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Forgetting locality}
+
+\begin{lemma}\label{point}
+Let $z$ be a local morphism comparison. Then the weighted underlying local composite of $z$ equals the weighted composite of underlying maps of $z$.
+\end{lemma}
+
+\begin{lemma}\label{forget}
+Let $z$ be a local morphism comparison. Then $z$ is compatible with forgetting locality.
+\end{lemma}
+
+\begin{lemma}\label{identity}
+Let $z$ be a local morphism comparison. Then $z$ is compatible with forgetting the local identity.
+\end{lemma}
+
+\begin{lemma}\label{composite}
+Let $z$ be a local morphism comparison. Then $z$ is compatible with the underlying presheafed composite.
+\end{lemma}
+
+\end{document}

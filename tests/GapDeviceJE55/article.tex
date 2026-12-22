@@ -1,0 +1,26 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): Homological algebra and simplicial sets (agent JE, checkpoint 4): functors that are equivalences after localization.
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Homological algebra, batch JE: functors that are equivalences after localization}
+
+\begin{lemma}\label{locloc}
+Let $C$ and $D$ be categories. Let $F\colon C\to D$ be a functor. Let $W$ be a class of morphisms of $C$. Let $V$ be a class of morphisms of $D$. Let $E$ be a category. Let $L\colon D\to E$ be a functor. Suppose that $L$ is localizing at $V$. If $F$ is invertible after localization at $W$ and $V$, then $L\circ F$ is localizing at $W$. If $F$ is compatible with $W$ and $V$ and $L\circ F$ is localizing at $W$, then $F$ is invertible after localization at $W$ and $V$.
+\end{lemma}
+
+\begin{lemma}\label{locff}
+Let $C$ and $D$ be categories. Let $F\colon C\to D$ be a functor. Let $W$ be a class of morphisms of $C$. Let $V$ be a class of morphisms of $D$. If $F$ is invertible after localization at $W$ and $V$, then $F$ is fully faithful after localization at $W$ and $V$. If $F$ has a right derivability structure for $W$ and $V$, then $F$ has right resolutions with respect to $W$ and $V$. If $F$ has a left derivability structure for $W$ and $V$, then $F$ has left resolutions with respect to $W$ and $V$. If $W$ is the preimage class of $V$ under $F$, then $F$ is compatible with $W$ and $V$.
+\end{lemma}
+
+\begin{lemma}\label{loccomp}
+Let $C$ and $D$ be categories. Let $F\colon C\to D$ be a functor. Let $W$ be a class of morphisms of $C$. Let $V$ be a class of morphisms of $D$. Let $E$ be a category. Let $G\colon D\to E$ be a functor. Let $U$ be a class of morphisms of $E$. If $F$ is invertible after localization at $W$ and $V$ and $G$ is invertible after localization at $V$ and $U$, then $G\circ F$ is invertible after localization at $W$ and $U$. If $F$ is fully faithful after localization at $W$ and $V$ and $G$ is fully faithful after localization at $V$ and $U$, then $G\circ F$ is fully faithful after localization at $W$ and $U$.
+\end{lemma}
+
+\end{document}

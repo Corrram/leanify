@@ -1,0 +1,26 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): the types of topology, geometry, analysis and measure theory that entries of the ledger need (checkpoint 514, batch JB514)
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Building an iterated measure}
+
+\begin{lemma}\label{cons}
+Let $X$ be a measurable space and let $z$ be a listed product measure sample on $X$. Then $z$ is compatible with extending the measure list at the front.
+\end{lemma}
+
+\begin{lemma}\label{nil}
+Let $X$ be a measurable space and let $z$ be a listed product measure sample on $X$. Then $z$ is compatible with the empty measure list.
+\end{lemma}
+
+\begin{lemma}\label{head}
+Let $X$ be a measurable space and let $z$ be a listed product measure sample on $X$. Then $z$ is compatible with the extended rectangle mass.
+\end{lemma}
+
+\end{document}

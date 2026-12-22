@@ -1,0 +1,8 @@
+tests/GapUnblockJB902/article.tex:15:44: info: claim 0: \operatorname{productHornValue}=\operatorname{productHornBase}
+tests/GapUnblockJB902/article.tex:19:44: info: claim 1: \forall x\in \operatorname{JBProductHornOf},\ \operatorname{productHornIndex}(x)
+tests/GapUnblockJB902/article.tex:23:44: info: claim 2: \forall x\in \operatorname{JBProductHornOf},\ \operatorname{productHornRecover}(x)
+tests/GapUnblockJB902/article.tex:27:44: info: claim 3: \forall x\in \operatorname{JBProductHornOf},\ \operatorname{productHornLower}(x)
+tests/GapUnblockJB902/article.tex:31:44: info: claim 4: \forall x\in \operatorname{JBProductHornOf},\ \operatorname{productHornInsertion}(x)
+tests/GapUnblockJB902/article.tex: 0 definitions, 5 claims
+  results: 10 compiled, 0 failed, 0 prose (of 10)
+  all: 10 compiled, 0 failed, 0 prose (of 10)

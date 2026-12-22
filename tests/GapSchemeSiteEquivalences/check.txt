@@ -1,0 +1,6 @@
+tests/GapSchemeSiteEquivalences/article.tex:8:46: info: claim 0: \forall x\in \operatorname{JBZariskiSheafComparison},\ \operatorname{JBZariskiSheafComparisonProperty}(x)
+tests/GapSchemeSiteEquivalences/article.tex:12:44: info: claim 1: \forall x\in \operatorname{JBEtaleSheafComparison},\ \operatorname{JBEtaleSheafComparisonProperty}(x)
+tests/GapSchemeSiteEquivalences/article.tex:16:44: info: claim 2: \forall x\in \operatorname{JBEtaleSheafUnit},\ \operatorname{JBEtaleSheafUnitProperty}(x)
+tests/GapSchemeSiteEquivalences/article.tex: 0 definitions, 3 claims
+  results: 6 compiled, 0 failed, 0 prose (of 6)
+  all: 6 compiled, 0 failed, 0 prose (of 6)

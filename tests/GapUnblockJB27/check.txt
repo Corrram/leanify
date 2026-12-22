@@ -1,0 +1,6 @@
+tests/GapUnblockJB27/article.tex:15:85: info: claim 0: \forall X\in \mathrm{Type},\ \operatorname{NormedAddCommGroup}(X)\land \operatorname{NormedSpace}(\mathbb{R})(X)\land \operatorname{CompleteSpace}(X)\Rightarrow \forall y\in \mathbb{R}\to X\text{ with }\operatorname{JBSchauderBasisOf}(y),\ \operatorname{TopologicalSpace.SeparableSpace}(X)
+tests/GapUnblockJB27/article.tex:19:98: info: claim 1: \forall X\in \mathrm{Type},\ \operatorname{MetricSpace}(X)\Rightarrow \forall Y\in \mathrm{Type},\ \operatorname{MetricSpace}(Y)\Rightarrow \forall z\in X\to Y,\ \forall s\in X\to \mathrm{Prop}\text{ with }\operatorname{JBDeloneOf}(s),\ \operatorname{Isometry}(z)\land \operatorname{Surjective}(z)\Rightarrow \operatorname{JBDeloneOf}(z(s))
+tests/GapUnblockJB27/article.tex:23:105: info: claim 2: \forall X\in \mathrm{Type},\ \operatorname{TopologicalSpace}(X)\Rightarrow \forall Y\in \mathrm{Type},\ \operatorname{TopologicalSpace}(Y)\Rightarrow \forall Z\in \mathrm{Type},\ \operatorname{TopologicalSpace}(Z)\Rightarrow \forall s\in X\to Y\text{ with }\operatorname{SpectralMap}(s),\ \forall t\in Y\to Z\text{ with }\operatorname{SpectralMap}(t),\ \operatorname{JBSpectralMapOf}((a\mapsto t(s(a))))
+tests/GapUnblockJB27/article.tex: 0 definitions, 3 claims
+  results: 10 compiled, 0 failed, 0 prose (of 10)
+  all: 10 compiled, 0 failed, 0 prose (of 10)

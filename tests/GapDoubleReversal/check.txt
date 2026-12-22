@@ -1,0 +1,5 @@
+tests/GapDoubleReversal/article.tex:10:50: info: claim 0: \forall X\in \mathrm{Type},\ \operatorname{SmallCategory}(X)\land \operatorname{CategoryTheory.MonoidalCategory}(X)\Rightarrow \forall y\in X,\ \operatorname{DRQRestore}(\operatorname{DRQReverse}(y))=y
+tests/GapDoubleReversal/article.tex:15:1: info: claim 1: \forall X\in \mathrm{Type},\ \operatorname{SmallCategory}(X)\land \operatorname{CategoryTheory.MonoidalCategory}(X)\Rightarrow \forall y\in X,\ \forall z\in X,\ \forall s\in \operatorname{JFDRQObjectOf}(X),\ \forall t\in \operatorname{JFDRQObjectOf}(X)\text{ with }y=\operatorname{DRQRestore}(s)\land z=\operatorname{DRQRestore}(t),\ \operatorname{DRQRestore}(\operatorname{DRQTensor}(s)(t))=y\otimes z
+tests/GapDoubleReversal/article.tex: 0 definitions, 2 claims
+  results: 4 compiled, 0 failed, 0 prose (of 4)
+  all: 4 compiled, 0 failed, 0 prose (of 4)

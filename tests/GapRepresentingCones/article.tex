@@ -1,0 +1,29 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+\section{Representing cones and cocones}
+
+\begin{lemma}\label{limit}
+Let $C$ and $D$ be categories and let $F\colon C\to D$ be a functor.
+If $F$ has a limit, then $F$ has a representable cone presheaf.
+\end{lemma}
+
+\begin{lemma}\label{limitexists}
+Let $C$ and $D$ be categories and let $F\colon C\to D$ be a functor.
+If $F$ has a representable cone presheaf, then $F$ has a limit.
+\end{lemma}
+
+\begin{lemma}\label{colimit}
+Let $C$ and $D$ be categories and let $F\colon C\to D$ be a functor.
+If $F$ has a colimit, then $F$ has a corepresentable cocone functor.
+\end{lemma}
+
+\begin{lemma}\label{colimitexists}
+Let $C$ and $D$ be categories and let $F\colon C\to D$ be a functor.
+If $F$ has a corepresentable cocone functor, then $F$ has a colimit.
+\end{lemma}
+
+\end{document}

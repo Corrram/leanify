@@ -1,0 +1,30 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): the types of topology, geometry, analysis and measure theory that entries of the ledger need (checkpoint 111, batch JB111)
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Tensor products and scalar quotients}
+
+\begin{lemma}\label{left}
+Let $R$ be a commutative ring and let $p$ be a module and ideal pair over $R$. Then the forward module map of the left scalar quotient isomorphism of $p$ is bijective on the underlying modules.
+\end{lemma}
+
+\begin{lemma}\label{right}
+Let $R$ be a commutative ring and let $p$ be a module and ideal pair over $R$. Then the forward module map of the right scalar quotient isomorphism of $p$ is bijective on the underlying modules.
+\end{lemma}
+
+\begin{lemma}\label{change}
+Let $R$ be a commutative ring and let $p$ be a quotient extension datum over $R$. Then $p$ is bijective under quotient base change.
+\end{lemma}
+
+\begin{lemma}\label{tensor}
+Let $R$ be a commutative ring and let $p$ be a quotient extension datum over $R$. Then $p$ is bijective under tensoring the module quotient.
+\end{lemma}
+
+\end{document}

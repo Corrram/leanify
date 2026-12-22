@@ -1,0 +1,6 @@
+tests/GapGraphJC4/article.tex:15:107: info: claim 0: \forall X\in \mathrm{Type},\ \forall Y\in \mathrm{Type},\ \forall z\in \operatorname{JCGraphOf}(X)(Y)\text{ with }\operatorname{GraphOn}(t\mapsto \top)(z)\land \operatorname{GraphEdgesIn}(t\mapsto \top)(z),\ \forall s\in Y\to \mathrm{Prop},\ \forall t\in Y\text{ with }\operatorname{GraphEdges}(\operatorname{GraphRestrict}(z)(s))(t),\ s(t)
+tests/GapGraphJC4/article.tex:19:71: info: claim 1: \forall X\in \mathrm{Type},\ \forall Y\in \mathrm{Type},\ \forall z\in X,\ \forall s\in Y\to \mathrm{Prop},\ \operatorname{GraphEdges}(\operatorname{GraphBouquet}(z)(s))=s
+tests/GapGraphJC4/article.tex:23:160: info: claim 2: \forall X\in \mathrm{Type},\ \forall Y\in \mathrm{Type},\ \forall z\in X,\ \forall s\in X,\ \forall t\in Y\to \mathrm{Prop}\text{ with }(\exists b\in Y,\ t(b)),\ \forall a\in X\to \mathrm{Prop},\ \forall b\in \operatorname{JCGraphOf}(X)(Y)\text{ with }\operatorname{GraphOn}(a)(b)\land \operatorname{GraphEdgesIn}(q\mapsto \top)(b),\ b=\operatorname{GraphBanana}(z)(s)(t)\Rightarrow \operatorname{GraphAdj}(s)(b)(z)
+tests/GapGraphJC4/article.tex: 0 definitions, 3 claims
+  results: 6 compiled, 0 failed, 0 prose (of 6)
+  all: 6 compiled, 0 failed, 0 prose (of 6)

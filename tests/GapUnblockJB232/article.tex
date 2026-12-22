@@ -1,0 +1,26 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): the types of topology, geometry, analysis and measure theory that entries of the ledger need (checkpoint 41, batch JB41)
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Horns and homotopy classes}
+
+\begin{lemma}\label{mono}
+Let $i$ be an inner horn inclusion. Then $i$ is monic in simplicial sets.
+\end{lemma}
+
+\begin{lemma}\label{edge}
+Let $r$ be a triangle relation in a two-truncated simplicial set. Then $r$ is valid in the homotopy category.
+\end{lemma}
+
+\begin{lemma}\label{class}
+Let $f$ be a morphism of the homotopy category of a two-truncated quasicategory. Then $f$ is represented by an edge.
+\end{lemma}
+
+\end{document}

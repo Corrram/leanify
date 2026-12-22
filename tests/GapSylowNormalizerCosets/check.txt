@@ -1,0 +1,4 @@
+tests/GapSylowNormalizerCosets/article.tex:8:94: info: claim 0: \forall X\in \mathrm{Type},\ \operatorname{Group}(X)\land \operatorname{Finite}(X)\Rightarrow \forall y\in \operatorname{SylowNormalizerPair}(X),\ \operatorname{SylowNormalizerPairRestore}(\operatorname{SylowNormalizerPairReduce}(y))=y
+tests/GapSylowNormalizerCosets/article.tex: 0 definitions, 1 claims
+  results: 2 compiled, 0 failed, 0 prose (of 2)
+  all: 2 compiled, 0 failed, 0 prose (of 2)

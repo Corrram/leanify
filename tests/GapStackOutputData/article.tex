@@ -1,0 +1,11 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+\begin{lemma}\label{halt}
+Let $v$ be a list machine output and let $c$ be a compiled list machine configuration. If $c$ is the halting configuration for $v$, then the main stack of $c$ equals the stack encoding of $v$.
+\end{lemma}
+
+\end{document}

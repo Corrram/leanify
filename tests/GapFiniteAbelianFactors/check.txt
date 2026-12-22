@@ -1,0 +1,5 @@
+tests/GapFiniteAbelianFactors/article.tex:8:90: info: claim 0: \forall X\in \mathrm{Type},\ \operatorname{Finite}(X)\Rightarrow \operatorname{AbelianProductByBiproduct}=\operatorname{AbelianProductByCoordinate}
+tests/GapFiniteAbelianFactors/article.tex:12:90: info: claim 1: \forall X\in \mathrm{Type},\ \operatorname{Finite}(X)\Rightarrow \operatorname{AbelianProductByCone}=\operatorname{AbelianProductByCoordinate}
+tests/GapFiniteAbelianFactors/article.tex: 0 definitions, 2 claims
+  results: 4 compiled, 0 failed, 0 prose (of 4)
+  all: 4 compiled, 0 failed, 0 prose (of 4)

@@ -1,0 +1,30 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): the types of topology, geometry, analysis and measure theory that entries of the ledger need (checkpoint 29, batch JB29)
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Order completions and chains}
+
+\begin{lemma}\label{orderfill}
+Let $X$ be a linearly ordered set and let $p$ be a point of the rational filling of $X$. Then $p$ is at height zero whenever its base point has no immediate neighbors.
+\end{lemma}
+
+\begin{lemma}\label{chaindata}
+Let $X$ be a preordered set and let $p$ be a nonempty chain in $X$. Then $p$ is pairwise comparable.
+\end{lemma}
+
+\begin{lemma}\label{primeduo}
+Let $X$ be a preordered set and let $p$ be a prime ideal and filter pair in $X$. Then $p$ is complementary.
+\end{lemma}
+
+\begin{lemma}\label{fixedclosure}
+Let $X$ be a preordered set and let $x$ be a closed element of a closure operator on $X$. Then $x$ is fixed by its closure operator.
+\end{lemma}
+
+\end{document}

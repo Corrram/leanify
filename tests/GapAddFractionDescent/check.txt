@@ -1,0 +1,5 @@
+tests/GapAddFractionDescent/article.tex:8:92: info: claim 0: \forall X\in \mathrm{Type},\ \operatorname{AddCommMonoid}(X)\Rightarrow \operatorname{AddFractionEvaluationPair}=\operatorname{AddFractionEvaluationRaw}
+tests/GapAddFractionDescent/article.tex:12:92: info: claim 1: \forall X\in \mathrm{Type},\ \operatorname{AddCommMonoid}(X)\Rightarrow \operatorname{AddFractionEvaluationLeft}=\operatorname{AddFractionEvaluationRaw}
+tests/GapAddFractionDescent/article.tex: 0 definitions, 2 claims
+  results: 6 compiled, 0 failed, 0 prose (of 6)
+  all: 6 compiled, 0 failed, 0 prose (of 6)

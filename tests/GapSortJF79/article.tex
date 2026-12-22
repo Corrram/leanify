@@ -1,0 +1,34 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): Rows about open covers, rational maps, Weierstrass curves, sieves and sheaves (agent JF, checkpoint 5): Rational maps.
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Covers, curves and sheaves, batch JF: Rational maps}
+
+\begin{lemma}\label{mapdomain}
+Let $X$ and $Y$ be schemes. Let $f\colon X\to Y$ be a morphism. Let $r$ be a rational map from $X$ to $Y$. Let $U$ and $V$ be open subschemes of $X$. If $r$ is the rational map given by $f$ and $U$ is the domain of definition of $r$, then $V$ is contained in $U$.
+\end{lemma}
+
+\begin{lemma}\label{identitythen}
+Let $X$ and $Y$ be schemes. Let $f\colon X\to Y$ be a morphism. Let $r$ be a rational map from $X$ to $X$. Let $s$ be a rational map from $X$ to $Y$. If $r$ is the identity rational map of $X$ and $s$ is the rational map $r$ followed by $f$, then $s$ is the rational map given by $f$.
+\end{lemma}
+
+\begin{lemma}\label{domaindense}
+Let $X$ and $Y$ be schemes. Let $r$ be a rational map from $X$ to $Y$. The domain of definition of $r$ is dense.
+\end{lemma}
+
+\begin{lemma}\label{mapthen}
+Let $X$, $Y$ and $Z$ be schemes. Let $f\colon X\to Y$ be a morphism. Let $g\colon Y\to Z$ be a morphism. Let $h\colon X\to Z$ be a morphism. Let $r$ be a rational map from $X$ to $Y$. Let $s$ be a rational map from $X$ to $Z$. Suppose that $h=g\circ f$ and that $r$ is the rational map given by $f$. If $s$ is the rational map $r$ followed by $g$, then $s$ is the rational map given by $h$.
+\end{lemma}
+
+\begin{lemma}\label{mapondense}
+Let $X$, $Y$ and $Z$ be schemes. Let $r$ be a rational map from $X$ to $Y$. Let $f\colon Z\to Y$ be a morphism. Let $U$ and $V$ be open subschemes of $X$. If $U$ is dense, $Z$ is the underlying scheme of $U$, $r$ is the rational map given by $f$ on $U$ and $V$ is the domain of definition of $r$, then $U$ is contained in $V$.
+\end{lemma}
+
+\end{document}

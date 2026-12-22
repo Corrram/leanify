@@ -17,7 +17,7 @@ compares two collections of the same articles (before and after a change of the 
 
 The sources in DIR are the authors'; they are read here, not redistributed.
 """
-import argparse, collections, glob, json, os, re, subprocess, sys
+import argparse, collections, glob, json, os, re, subprocess, sys, tempfile
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 EXE = os.path.join(ROOT, '.lake', 'build', 'bin', 'leanify' + ('.exe' if os.name == 'nt' else ''))
@@ -138,23 +138,26 @@ def diff(args):
 def probe(args):
     cases = [c for c in open(args.file, encoding='utf-8').read().splitlines() if c.strip() and not c.startswith('#')]
     body = ''.join('\\begin{theorem}\n' + c + '\n\\end{theorem}\n' for c in cases)
-    tmp = os.path.join(os.environ.get('TEMP', '/tmp'), 'leanify-probe')
-    os.makedirs(tmp, exist_ok=True)
-    f = os.path.join(tmp, 'probe.tex')
-    open(f, 'w', encoding='utf-8', newline='\n').write('\\documentclass{article}\n\\begin{document}\n' + body + '\\end{document}\n')
     extra = ['--vocab', args.vocab] if args.vocab else []
-    out = subprocess.run([EXE, 'check', f, '--claims'] + extra, capture_output=True, text=True, encoding='utf-8').stdout
-    res = {}
-    for l in out.splitlines():
-        l = l.split('probe.tex')[-1]
-        m = re.match(r':(\d+):', l)
-        if m and ('warning' in l or 'claim' in l):
-            res.setdefault(int(m.group(1)), []).append(l)
+    with tempfile.TemporaryDirectory(prefix='leanify-probe-') as tmp:
+        f = os.path.join(tmp, 'probe.tex')
+        with open(f, 'w', encoding='utf-8', newline='\n') as out:
+            out.write('\\documentclass{article}\n\\begin{document}\n' + body + '\\end{document}\n')
+        run = subprocess.run([EXE, 'check', f, '--claims', '--prose', '--json', *extra],
+                             stdout=subprocess.PIPE, encoding='utf-8')
+        if run.returncode not in (0, 1):  # Findings give status 1.
+            run.check_returncode()
+        report = json.loads(run.stdout)
+    # A claim after an unread hypothesis does not make the entire case readable.
+    claims = {c['sentence'] for c in report['claims'] if not c['after']}
     ok = 0
     for i, c in enumerate(cases):
-        line = 3 + 3 * i + 1
-        r = [x for k, v in res.items() if line <= k <= line + 1 for x in v]
-        good = any('claim' in x for x in r) and not any('warning' in x for x in r)
+        line = 4 + 3 * i
+        sentences = [s for s in report['sentences'] if s['line'] == line]
+        r = [f":{line}:{w['column']}: warning: {w['message']}" for w in report['findings']
+             if w['line'] == line and w['severity'] == 'warning']
+        good = (not r and any(s['index'] in claims for s in sentences)
+                and all(s['outcome'] == 'compiled' for s in sentences))
         ok += good
         print(('READ  ' if good else 'NO    ') + c[:120])
         if not good:

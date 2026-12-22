@@ -1,0 +1,29 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+\section{The two adjunctions for discrete categories}
+
+\begin{lemma}\label{family}
+Let $C$ be a category and let $A$ be an object assignment in $C$.
+Then the underlying object assignment of the associated discrete diagram of $A$ equals $A$.
+\end{lemma}
+
+\begin{lemma}\label{diagram}
+Let $C$ be a category and let $A$ be a discrete diagram in $C$.
+Then the associated discrete diagram of the underlying object assignment of $A$ equals $A$.
+\end{lemma}
+
+\begin{lemma}\label{labels}
+Let $C$ be a category and let $A$ be a component labelling of $C$.
+Then the component labelling of the associated discrete target functor of $A$ equals $A$.
+\end{lemma}
+
+\begin{lemma}\label{functor}
+Let $C$ be a category and let $A$ be a discrete target functor from $C$.
+Then the associated discrete target functor of the component labelling of $A$ equals $A$.
+\end{lemma}
+
+\end{document}

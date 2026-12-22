@@ -1,0 +1,7 @@
+tests/GapGaloisChoiceComparisons/article.tex:8:44: info: claim 0: \forall x\in \operatorname{JBInsertionChoice},\ \operatorname{JBInsertionChoiceProperty}(x)
+tests/GapGaloisChoiceComparisons/article.tex:12:46: info: claim 1: \forall x\in \operatorname{JBCoinsertionChoice},\ \operatorname{JBCoinsertionChoiceProperty}(x)
+tests/GapGaloisChoiceComparisons/article.tex:16:44: info: claim 2: \forall x\in \operatorname{JBInsertionMonotone},\ \operatorname{JBInsertionMonotoneProperty}(x)
+tests/GapGaloisChoiceComparisons/article.tex:20:47: info: claim 3: \forall x\in \operatorname{JBCoinsertionMonotone},\ \operatorname{JBCoinsertionMonotoneProperty}(x)
+tests/GapGaloisChoiceComparisons/article.tex: 0 definitions, 4 claims
+  results: 8 compiled, 0 failed, 0 prose (of 8)
+  all: 8 compiled, 0 failed, 0 prose (of 8)

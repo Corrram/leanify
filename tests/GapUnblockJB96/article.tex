@@ -1,0 +1,26 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): the types of topology, geometry, analysis and measure theory that entries of the ledger need (checkpoint 15, batch JB15)
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Metrics and ball families}
+
+\begin{lemma}\label{exponent}
+Let $X$ be a metric space. Let $p$ be a snowflake point of $X$. Let $a$ be the snowflake exponent of $p$. Then $0<a\le 1$.
+\end{lemma}
+
+\begin{lemma}\label{factor}
+Let $X$ be a metric space. Let $B$ be a parameterized ball family in $X$. Let $t$ be the selection factor of $B$. Then $1<t$.
+\end{lemma}
+
+\begin{lemma}\label{bound}
+Let $X$ be a metric space. Let $B$ be a parameterized ball family in $X$. Then the radius bound of the underlying ball system of $B$ equals the upper radius bound of $B$.
+\end{lemma}
+
+\end{document}

@@ -1,0 +1,5 @@
+tests/GapImagesOfEtaleConstruction/article.tex:8:46: info: claim 0: \forall x\in \operatorname{JQEtaleConstructionInput},\ \operatorname{JQEtaleConstructionLaw0}(x)
+tests/GapImagesOfEtaleConstruction/article.tex:12:46: info: claim 1: \forall x\in \operatorname{JQEtaleConstructionInput},\ \operatorname{JQEtaleConstructionLaw1}(x)
+tests/GapImagesOfEtaleConstruction/article.tex: 0 definitions, 2 claims
+  results: 4 compiled, 0 failed, 0 prose (of 4)
+  all: 4 compiled, 0 failed, 0 prose (of 4)

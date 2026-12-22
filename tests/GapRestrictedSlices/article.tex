@@ -1,0 +1,23 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+\section{Composition in restricted slices and coslices}
+
+\begin{lemma}\label{slice}
+Let $C$ be a category and let $X\in C$. Let $P$ be a class of morphisms of $C$ and let $Q$ be a class of morphisms of $C$.
+Let $A,B,D\in C/X$. Let $f\colon A\to B$ be a morphism and let $g\colon B\to D$ be a morphism.
+Suppose that $f$ is admissible for the restricted slice defined by $P$ and $Q$.
+If $g$ is admissible for the restricted slice defined by $P$ and $Q$, then $g\circ f$ is admissible for the restricted slice defined by $P$ and $Q$.
+\end{lemma}
+
+\begin{lemma}\label{coslice}
+Let $C$ be a category and let $X\in C$. Let $P$ be a class of morphisms of $C$ and let $Q$ be a class of morphisms of $C$.
+Let $A,B,D\in X/C$. Let $f\colon A\to B$ be a morphism and let $g\colon B\to D$ be a morphism.
+Suppose that $f$ is admissible for the restricted coslice defined by $P$ and $Q$.
+If $g$ is admissible for the restricted coslice defined by $P$ and $Q$, then $g\circ f$ is admissible for the restricted coslice defined by $P$ and $Q$.
+\end{lemma}
+
+\end{document}

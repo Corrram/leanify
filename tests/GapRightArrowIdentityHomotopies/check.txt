@@ -1,0 +1,5 @@
+tests/GapRightArrowIdentityHomotopies/article.tex:8:57: info: claim 0: \forall x\in \operatorname{JBRightArrowPreId},\ \operatorname{JBRightArrowPreIdProperty}(x)
+tests/GapRightArrowIdentityHomotopies/article.tex:12:57: info: claim 1: \forall x\in \operatorname{JBRightArrowPostId},\ \operatorname{JBRightArrowPostIdProperty}(x)
+tests/GapRightArrowIdentityHomotopies/article.tex: 0 definitions, 2 claims
+  results: 4 compiled, 0 failed, 0 prose (of 4)
+  all: 4 compiled, 0 failed, 0 prose (of 4)

@@ -1,0 +1,7 @@
+tests/GapCoxeterRelabelings/article.tex:8:69: info: claim 0: \forall X\in \mathrm{Type},\ \forall y\in \operatorname{MarkedCoxeterRelabel}(X),\ \operatorname{MarkedCoxeterRelations}(y)(\operatorname{MarkedCoxeterRelator}(y))
+tests/GapCoxeterRelabelings/article.tex:12:69: info: claim 1: \forall X\in \mathrm{Type},\ \operatorname{MarkedCoxeterSimple}=\operatorname{MarkedCoxeterTransport}
+tests/GapCoxeterRelabelings/article.tex:16:69: info: claim 2: \forall X\in \mathrm{Type},\ \operatorname{MarkedCoxeterMapped}=\operatorname{MarkedCoxeterTransport}
+tests/GapCoxeterRelabelings/article.tex:20:69: info: claim 3: \forall X\in \mathrm{Type},\ \forall y\in \operatorname{MarkedCoxeterRelabel}(X),\ \operatorname{MarkedCoxeterParity}(y)=1
+tests/GapCoxeterRelabelings/article.tex: 0 definitions, 4 claims
+  results: 8 compiled, 0 failed, 0 prose (of 8)
+  all: 8 compiled, 0 failed, 0 prose (of 8)

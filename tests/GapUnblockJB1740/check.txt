@@ -1,0 +1,5 @@
+tests/GapUnblockJB1740/article.tex:15:85: info: claim 0: \forall X\in \mathrm{Type},\ \operatorname{NormedAddCommGroup}(X)\land \operatorname{NormedSpace}(\mathbb{R})(X)\Rightarrow \operatorname{graphDomainMapsPoint}=\operatorname{graphDomainMapsBase}
+tests/GapUnblockJB1740/article.tex:19:85: info: claim 1: \forall X\in \mathrm{Type},\ \operatorname{NormedAddCommGroup}(X)\land \operatorname{NormedSpace}(\mathbb{R})(X)\Rightarrow \forall y\in \operatorname{JBGraphDomainMapsOf}(X),\ \operatorname{graphDomainMapsMap}(y)
+tests/GapUnblockJB1740/article.tex: 0 definitions, 2 claims
+  results: 4 compiled, 0 failed, 0 prose (of 4)
+  all: 4 compiled, 0 failed, 0 prose (of 4)

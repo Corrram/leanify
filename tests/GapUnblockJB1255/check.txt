@@ -1,0 +1,5 @@
+tests/GapUnblockJB1255/article.tex:15:87: info: claim 0: \forall X\in \mathrm{Type},\ \operatorname{NormedAddCommGroup}(X)\land \operatorname{InnerProductSpace}(\mathbb{R})(X)\Rightarrow \forall y\in \operatorname{JBAffineNormalOf}(X),\ \operatorname{affineNormalZero}(y)
+tests/GapUnblockJB1255/article.tex:19:87: info: claim 1: \forall X\in \mathrm{Type},\ \operatorname{NormedAddCommGroup}(X)\land \operatorname{InnerProductSpace}(\mathbb{R})(X)\Rightarrow \forall y\in \operatorname{JBAffineNormalOf}(X),\ \operatorname{affineNormalNormal}(y)
+tests/GapUnblockJB1255/article.tex: 0 definitions, 2 claims
+  results: 4 compiled, 0 failed, 0 prose (of 4)
+  all: 4 compiled, 0 failed, 0 prose (of 4)

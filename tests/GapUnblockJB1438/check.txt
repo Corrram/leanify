@@ -1,0 +1,5 @@
+tests/GapUnblockJB1438/article.tex:15:39: info: claim 0: \operatorname{ringCompletionDataExtension}=\operatorname{ringCompletionDataBase}
+tests/GapUnblockJB1438/article.tex:19:39: info: claim 1: \forall x\in \operatorname{JBRingCompletionDataOf},\ \operatorname{ringCompletionDataInv}(x)
+tests/GapUnblockJB1438/article.tex: 0 definitions, 2 claims
+  results: 4 compiled, 0 failed, 0 prose (of 4)
+  all: 4 compiled, 0 failed, 0 prose (of 4)

@@ -1,0 +1,6 @@
+tests/GapProjectiveCoordinates/article.tex:8:38: info: claim 0: \forall x\in \operatorname{JBProjOpenImage},\ \operatorname{JBProjOpenImageProperty}(x)
+tests/GapProjectiveCoordinates/article.tex:12:52: info: claim 1: \forall x\in \operatorname{JBProjOpenSpec},\ \operatorname{JBProjOpenSpecProperty}(x)
+tests/GapProjectiveCoordinates/article.tex:16:51: info: claim 2: \forall x\in \operatorname{JBProjOpenAway},\ \operatorname{JBProjOpenAwayProperty}(x)
+tests/GapProjectiveCoordinates/article.tex: 0 definitions, 3 claims
+  results: 6 compiled, 0 failed, 0 prose (of 6)
+  all: 6 compiled, 0 failed, 0 prose (of 6)

@@ -1,0 +1,5 @@
+tests/GapMonCatConeFactoring/article.tex:8:63: info: claim 0: \forall x\in \operatorname{JBMonCatConeFactor},\ \operatorname{JBMonCatConeFactorProperty}(x)
+tests/GapMonCatConeFactoring/article.tex:12:58: info: claim 1: \forall x\in \operatorname{JBAddMonCatConeFactor},\ \operatorname{JBAddMonCatConeFactorProperty}(x)
+tests/GapMonCatConeFactoring/article.tex: 0 definitions, 2 claims
+  results: 4 compiled, 0 failed, 0 prose (of 4)
+  all: 4 compiled, 0 failed, 0 prose (of 4)

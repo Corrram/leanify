@@ -1,0 +1,5 @@
+tests/GapOmegaChainCoordinates/article.tex:8:44: info: claim 0: \forall x\in \operatorname{JBChainStart},\ \operatorname{JBChainStartProperty}(x)
+tests/GapOmegaChainCoordinates/article.tex:12:41: info: claim 1: \forall x\in \operatorname{JBChainIteration},\ \operatorname{JBChainIterationProperty}(x)
+tests/GapOmegaChainCoordinates/article.tex: 0 definitions, 2 claims
+  results: 4 compiled, 0 failed, 0 prose (of 4)
+  all: 4 compiled, 0 failed, 0 prose (of 4)

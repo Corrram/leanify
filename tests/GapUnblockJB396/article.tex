@@ -1,0 +1,26 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): the types of topology, geometry, analysis and measure theory that entries of the ledger need (checkpoint 113, batch JB113)
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Mixed bilinear maps}
+
+\begin{lemma}\label{lift}
+Let $R$ be a commutative ring and let $p$ be a mixed bilinear map over $R$. Then the mixed tensor lift of $p$ equals the mixed uncurrying of $p$.
+\end{lemma}
+
+\begin{lemma}\label{currying}
+Let $R$ be a commutative ring and let $p$ be a mixed tensor map over $R$. Then the mixed currying of $p$ equals the mixed linear currying image of $p$.
+\end{lemma}
+
+\begin{lemma}\label{hom}
+Let $R$ be a commutative ring and let $p$ be a mixed map pair over $R$. Then the mixed hom tensor image of $p$ equals the mixed tensor product map of $p$.
+\end{lemma}
+
+\end{document}

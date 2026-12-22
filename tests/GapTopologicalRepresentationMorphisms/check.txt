@@ -1,0 +1,6 @@
+tests/GapTopologicalRepresentationMorphisms/article.tex:8:57: info: claim 0: \forall x\in \operatorname{JBTopRepOf},\ \operatorname{JBTopRepOfProperty}(x)
+tests/GapTopologicalRepresentationMorphisms/article.tex:12:56: info: claim 1: \forall x\in \operatorname{JBTopRepHom},\ \operatorname{JBTopRepHomProperty}(x)
+tests/GapTopologicalRepresentationMorphisms/article.tex:16:54: info: claim 2: \forall x\in \operatorname{JBTopRepForget},\ \operatorname{JBTopRepForgetProperty}(x)
+tests/GapTopologicalRepresentationMorphisms/article.tex: 0 definitions, 3 claims
+  results: 6 compiled, 0 failed, 0 prose (of 6)
+  all: 6 compiled, 0 failed, 0 prose (of 6)

@@ -1,0 +1,18 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): Rows of the ledger (full Mathlib support, round 1, batch JC1): morphisms and coverings of quivers.
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Morphisms of quivers, batch JC1}
+
+\begin{lemma}\label{qreach}
+Let $V$ and $W$ be quivers, let $F$ be a quiver morphism on $V$ with values in $W$ and let $a,b\in V$. Let $c$ be the image vertex of $a$ under $F$ and let $d$ be the image vertex of $b$ under $F$. If $b$ is reachable by a path from $a$, then $d$ is reachable by a path from $c$.
+\end{lemma}
+
+\end{document}

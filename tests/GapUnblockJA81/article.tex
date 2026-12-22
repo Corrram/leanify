@@ -1,0 +1,40 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): The types that blocked rows of the ledger, team A (batch JA, checkpoint 5): Word length in a group.
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Word length in a group}
+
+Throughout, let $G$ be a group and let $S$ be a generating set of $G$.
+
+\begin{lemma}\label{wltri}
+Let $g,h\in G$. Let $m$ be the word length of $g$ with respect to the generating set $S$ and let $n$ be the word length of $h$ with respect to the generating set $S$. Then the word length of $gh$ with respect to the generating set $S$ is at most $m+n$.
+\end{lemma}
+
+\begin{lemma}\label{wlinv}
+Let $g\in G$. Then the word length of $g^{-1}$ with respect to the generating set $S$ is the word length of $g$ with respect to the generating set $S$.
+\end{lemma}
+
+\begin{lemma}\label{wlzero}
+Let $g\in G$. If the word length of $g$ with respect to the generating set $S$ is $0$, then $g=1$.
+\end{lemma}
+
+\begin{lemma}\label{wlgen}
+Let $s\in S$ with $s\ne1$. Then the word length of $s$ with respect to the generating set $S$ is $1$.
+\end{lemma}
+
+\begin{lemma}\label{wdinvar}
+Let $g,h,k\in G$. Then the word distance between $kg$ and $kh$ with respect to the generating set $S$ is the word distance between $g$ and $h$ with respect to the generating set $S$.
+\end{lemma}
+
+\begin{lemma}\label{wdsym}
+Let $g,h\in G$. Then the word distance between $g$ and $h$ with respect to the generating set $S$ is the word distance between $h$ and $g$ with respect to the generating set $S$.
+\end{lemma}
+
+\end{document}

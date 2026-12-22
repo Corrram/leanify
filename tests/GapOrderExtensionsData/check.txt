@@ -1,0 +1,7 @@
+tests/GapOrderExtensionsData/article.tex:8:75: info: claim 0: \forall X\in \mathrm{Type},\ \forall y\in \operatorname{SignedCopy}(X),\ \forall z\in \operatorname{SignedCopy}(X)\text{ with }z=\operatorname{SwitchSign}(y),\ \operatorname{SwitchSign}(z)=y
+tests/GapOrderExtensionsData/article.tex:12:145: info: claim 1: \forall X\in \mathrm{Type},\ \forall y\in X,\ \forall z\in X,\ \forall s\in \operatorname{ExtendedCarrier}(X)\text{ with }s=\operatorname{ExtendedInclusion}(y),\ s=\operatorname{ExtendedInclusion}(z)\Rightarrow y=z
+tests/GapOrderExtensionsData/article.tex:16:121: info: claim 2: \forall X\in \mathrm{Type},\ \operatorname{HeytingAlgebra}(X)\Rightarrow \forall y\in \operatorname{RegularHeytingPoint}(X),\ \forall z\in X\text{ with }z=\operatorname{ForgetRegular}(y),\ \operatorname{RegularizePoint}(z)=y
+tests/GapOrderExtensionsData/article.tex:20:207: info: claim 3: \forall X\in \mathrm{Type},\ \operatorname{PartialOrder}(X)\Rightarrow \forall y\in X,\ \forall z\in X,\ \forall s\in \operatorname{LinearCopy}(X),\ \forall t\in \operatorname{LinearCopy}(X),\ s=\operatorname{ExtendOrderPoint}(y)\Rightarrow t=\operatorname{ExtendOrderPoint}(z)\Rightarrow y\le z\Rightarrow \operatorname{InLinearExtension}(t)(s)
+tests/GapOrderExtensionsData/article.tex: 0 definitions, 4 claims
+  results: 11 compiled, 0 failed, 0 prose (of 11)
+  all: 11 compiled, 0 failed, 0 prose (of 11)

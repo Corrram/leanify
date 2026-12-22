@@ -1,0 +1,5 @@
+tests/GapSortJF30/article.tex:15:119: info: claim 0: \forall X\in \mathrm{Type},\ \operatorname{CommRing}(X)\land \operatorname{IsDomain}(X)\land \operatorname{IsDiscreteValuationRing}(X)\Rightarrow \forall Y\in \mathrm{Type},\ \operatorname{Field}(Y)\land \operatorname{Algebra}(X)(Y)\land \operatorname{IsFractionRing}(X)(Y)\Rightarrow \forall z\in \operatorname{JFWeierstrassCurveOf}(Y)\text{ with }\operatorname{WSplitReduction}(s\mapsto \top)(z),\ \operatorname{WMultReduction}(s\mapsto \top)(z)
+tests/GapSortJF30/article.tex:15:219: info: claim 1: \forall X\in \mathrm{Type},\ \operatorname{CommRing}(X)\land \operatorname{IsDomain}(X)\land \operatorname{IsDiscreteValuationRing}(X)\Rightarrow \forall Y\in \mathrm{Type},\ \operatorname{Field}(Y)\land \operatorname{Algebra}(X)(Y)\land \operatorname{IsFractionRing}(X)(Y)\Rightarrow \forall z\in \operatorname{JFWeierstrassCurveOf}(Y),\ \operatorname{WIsMinimal}(s\mapsto \top)(\operatorname{WMinimal}(z)(s\mapsto \top))
+tests/GapSortJF30/article.tex: 0 definitions, 2 claims
+  results: 3 compiled, 0 failed, 0 prose (of 3)
+  all: 3 compiled, 0 failed, 0 prose (of 3)

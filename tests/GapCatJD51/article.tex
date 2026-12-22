@@ -1,0 +1,18 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): Rows about categories (full Mathlib support, batch JD, checkpoint 4): functors between categories of arrows from an object.
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Categories, batch JD: functors between categories of arrows from an object}
+
+\begin{lemma}\label{samaps}
+Let $C$ be a category. Let $D$ be a category. Let $F\colon C\to D$ be a functor. Let $X,Y\in D$ and let $f\colon X\to Y$ be a morphism. Let $T\colon\mathrm{StructuredArrow}(Y,F)\to\mathrm{StructuredArrow}(X,F)$ be a functor. Suppose that $T$ is induced by the morphism $f$. If $f$ is an isomorphism, then $T$ is an equivalence of categories. Then $T$ is faithful. If $f$ is an epimorphism, then $T$ is full. Let $P\in\mathrm{StructuredArrow}(Y,F)$, let $W\in D$ and let $u\colon Y\to W$ be a morphism. If $u$ is the structure morphism of $P$, then $u\circ f$ is the structure morphism of $T(P)$.
+\end{lemma}
+
+\end{document}

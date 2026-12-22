@@ -1,0 +1,26 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): the types of topology, geometry, analysis and measure theory that entries of the ledger need (checkpoint 385, batch JB385)
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Slices and local conditions}
+
+\begin{lemma}\label{left}
+Let $X$ be a topological space and let $z$ be a germ evaluation sample on $X$. Then $z$ is compatible with left germ slicing.
+\end{lemma}
+
+\begin{lemma}\label{right}
+Let $X$ be a topological space and let $z$ be a germ evaluation sample on $X$. Then $z$ is compatible with right germ slicing.
+\end{lemma}
+
+\begin{lemma}\label{restrict}
+Let $X$ be a topological space and let $z$ be a germ evaluation sample on $X$. Then $z$ is locally tested along the subset.
+\end{lemma}
+
+\end{document}

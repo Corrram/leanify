@@ -1,0 +1,5 @@
+tests/GapUnblockJB1816/article.tex:15:32: info: claim 0: \forall X\in \mathrm{Type},\ \operatorname{MeasurableSpace}(X)\Rightarrow \operatorname{stateKernelMarkov}(\operatorname{stateKernelIdentity}(X))
+tests/GapUnblockJB1816/article.tex:19:65: info: claim 1: \forall X\in \mathrm{Type},\ \operatorname{MeasurableSpace}(X)\Rightarrow \forall y\in X,\ \operatorname{stateKernelValue}(\operatorname{stateKernelIdentity}(X))(y)=\operatorname{JBDiracProbaOf}(y)
+tests/GapUnblockJB1816/article.tex: 0 definitions, 2 claims
+  results: 4 compiled, 0 failed, 0 prose (of 4)
+  all: 4 compiled, 0 failed, 0 prose (of 4)

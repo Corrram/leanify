@@ -1,0 +1,5 @@
+tests/GapLeftHomologyTransportComparisons/article.tex:8:90: info: claim 0: \forall X\in \mathrm{Type},\ \operatorname{SmallCategory}(X)\land \operatorname{CategoryTheory.Preadditive}(X)\Rightarrow \operatorname{LeftHomologyTransportInduced}=\operatorname{LeftHomologyTransportImage}
+tests/GapLeftHomologyTransportComparisons/article.tex:12:91: info: claim 1: \forall X\in \mathrm{Type},\ \operatorname{SmallCategory}(X)\land \operatorname{CategoryTheory.Preadditive}(X)\Rightarrow \operatorname{RightHomologyTransportInduced}=\operatorname{RightHomologyTransportImage}
+tests/GapLeftHomologyTransportComparisons/article.tex: 0 definitions, 2 claims
+  results: 6 compiled, 0 failed, 0 prose (of 6)
+  all: 6 compiled, 0 failed, 0 prose (of 6)

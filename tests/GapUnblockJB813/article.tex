@@ -1,0 +1,38 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): the types of topology, geometry, analysis and measure theory that entries of the ledger need (checkpoint 319, batch JB319)
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{The stalk adjunction}
+
+\begin{lemma}\label{forget}
+Let $X$ be a topological space and let $z$ be a skyscraper comparison sample on $X$. Then $z$ is unchanged on forgetting the sheaf condition.
+\end{lemma}
+
+\begin{lemma}\label{recover}
+Let $X$ be a topological space and let $z$ be a skyscraper comparison sample on $X$. Then $z$ is recovered by the stalk correspondence.
+\end{lemma}
+
+\begin{lemma}\label{unit}
+Let $X$ be a topological space and let $z$ be a skyscraper comparison sample on $X$. Then $z$ is compatible with the skyscraper unit.
+\end{lemma}
+
+\begin{lemma}\label{counit}
+Let $X$ be a topological space and let $z$ be a skyscraper comparison sample on $X$. Then $z$ is compatible with the skyscraper counit.
+\end{lemma}
+
+\begin{lemma}\label{sheaf}
+Let $X$ be a topological space and let $z$ be a skyscraper comparison sample on $X$. Then $z$ is compatible with the sheaf counit.
+\end{lemma}
+
+\begin{lemma}\label{factor}
+Let $X$ be a topological space and let $z$ be a skyscraper comparison sample on $X$. Then $z$ is compatible with the factored adjunction.
+\end{lemma}
+
+\end{document}

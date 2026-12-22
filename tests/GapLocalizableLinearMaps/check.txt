@@ -1,0 +1,5 @@
+tests/GapLocalizableLinearMaps/article.tex:8:70: info: claim 0: \operatorname{LocalizableHomLift}=\operatorname{LocalizableHomDirect}
+tests/GapLocalizableLinearMaps/article.tex:12:70: info: claim 1: \operatorname{LocalizableHomExtendScalarsLift}=\operatorname{LocalizableHomExtendScalarsDirect}
+tests/GapLocalizableLinearMaps/article.tex: 0 definitions, 2 claims
+  results: 4 compiled, 0 failed, 0 prose (of 4)
+  all: 4 compiled, 0 failed, 0 prose (of 4)

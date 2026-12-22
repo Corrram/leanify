@@ -1,0 +1,26 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): the types of topology, geometry, analysis and measure theory that entries of the ledger need (checkpoint 101, batch JB101)
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Changes of variables for indexed maps}
+
+\begin{lemma}\label{pullback}
+Let $K$ be a field and let $p$ be an alternating pullback datum over $K$. Then the indexed multilinear inclusion of the indexed alternating pullback of $p$ equals the indexed multilinear pullback of $p$.
+\end{lemma}
+
+\begin{lemma}\label{post}
+Let $K$ be a field and let $p$ be an alternating postcomposition datum over $K$. Then the indexed multilinear inclusion of the indexed alternating composite of $p$ equals the indexed multilinear composite of $p$.
+\end{lemma}
+
+\begin{lemma}\label{change}
+Let $K$ be a field and let $p$ be an alternating change of variables datum over $K$. Then the indexed multilinear inclusion of the transformed alternating map of $p$ equals the transformed multilinear map of $p$.
+\end{lemma}
+
+\end{document}

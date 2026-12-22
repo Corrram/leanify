@@ -1,0 +1,5 @@
+tests/GapPrelaxIsomorphismImages/article.tex:10:74: info: claim 0: \forall X\in \mathrm{Type},\ \operatorname{SmallBicategory}(X)\Rightarrow \forall y\in \operatorname{JFPrLxIsImQInputOf}(X),\ \operatorname{PrLxIsImQForward}(y)
+tests/GapPrelaxIsomorphismImages/article.tex:14:74: info: claim 1: \forall X\in \mathrm{Type},\ \operatorname{SmallBicategory}(X)\Rightarrow \forall y\in \operatorname{JFPrLxIsImQInputOf}(X),\ \operatorname{PrLxIsImQBackward}(y)
+tests/GapPrelaxIsomorphismImages/article.tex: 0 definitions, 2 claims
+  results: 4 compiled, 0 failed, 0 prose (of 4)
+  all: 4 compiled, 0 failed, 0 prose (of 4)

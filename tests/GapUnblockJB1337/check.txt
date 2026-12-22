@@ -1,0 +1,6 @@
+tests/GapUnblockJB1337/article.tex:15:34: info: claim 0: \forall x\in \operatorname{JBDualMatrixActionOf},\ \operatorname{dualMatrixActionApply}(x)
+tests/GapUnblockJB1337/article.tex:19:34: info: claim 1: \forall x\in \operatorname{JBDualMatrixActionOf},\ \operatorname{dualMatrixActionEquiv}(x)
+tests/GapUnblockJB1337/article.tex:23:34: info: claim 2: \forall x\in \operatorname{JBDualMatrixActionOf},\ \operatorname{dualMatrixActionMul}(x)
+tests/GapUnblockJB1337/article.tex: 0 definitions, 3 claims
+  results: 6 compiled, 0 failed, 0 prose (of 6)
+  all: 6 compiled, 0 failed, 0 prose (of 6)

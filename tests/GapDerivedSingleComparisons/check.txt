@@ -1,0 +1,6 @@
+tests/GapDerivedSingleComparisons/article.tex:8:50: info: claim 0: \forall x\in \operatorname{JBDerivedSingleComparison0},\ \operatorname{JBDerivedSingleComparison0Property}(x)
+tests/GapDerivedSingleComparisons/article.tex:12:50: info: claim 1: \forall x\in \operatorname{JBDerivedSingleComparison1},\ \operatorname{JBDerivedSingleComparison1Property}(x)
+tests/GapDerivedSingleComparisons/article.tex:16:48: info: claim 2: \forall x\in \operatorname{JBDerivedSingleComparison2},\ \operatorname{JBDerivedSingleComparison2Property}(x)
+tests/GapDerivedSingleComparisons/article.tex: 0 definitions, 3 claims
+  results: 6 compiled, 0 failed, 0 prose (of 6)
+  all: 6 compiled, 0 failed, 0 prose (of 6)

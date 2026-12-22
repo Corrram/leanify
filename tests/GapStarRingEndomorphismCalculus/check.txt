@@ -1,0 +1,9 @@
+tests/GapStarRingEndomorphismCalculus/article.tex:8:82: info: claim 0: \forall X\in \mathrm{Type},\ \operatorname{Ring}(X)\land \operatorname{StarRing}(X)\Rightarrow \forall y\in \operatorname{ChosenStarRingAuto}(X),\ \operatorname{StarEndSquare}(\operatorname{StarEndForgetUnit}(y))=\operatorname{StarEndForgetUnit}(\operatorname{StarEndAutoSquare}(y))
+tests/GapStarRingEndomorphismCalculus/article.tex:12:82: info: claim 1: \forall X\in \mathrm{Type},\ \operatorname{Ring}(X)\land \operatorname{StarRing}(X)\Rightarrow \forall y\in \operatorname{ChosenStarRingAuto}(X),\ \operatorname{StarEndReverse}(\operatorname{StarEndReverse}(y))=y
+tests/GapStarRingEndomorphismCalculus/article.tex:16:82: info: claim 2: \forall X\in \mathrm{Type},\ \operatorname{Ring}(X)\land \operatorname{StarRing}(X)\Rightarrow \forall y\in \operatorname{ChosenStarRingAuto}(X),\ \operatorname{StarEndInversePair}(y)=y
+tests/GapStarRingEndomorphismCalculus/article.tex:20:82: info: claim 3: \forall X\in \mathrm{Type},\ \operatorname{Ring}(X)\land \operatorname{StarRing}(X)\Rightarrow \forall y\in \operatorname{ChosenStarRingAuto}(X),\ \operatorname{StarEndRecover}(y)=y
+tests/GapStarRingEndomorphismCalculus/article.tex:24:82: info: claim 4: \forall X\in \mathrm{Type},\ \operatorname{Ring}(X)\land \operatorname{StarRing}(X)\Rightarrow \forall y\in \operatorname{ChosenStarRingAuto}(X),\ \operatorname{StarEndAfterId}(y)=y
+tests/GapStarRingEndomorphismCalculus/article.tex:28:82: info: claim 5: \forall X\in \mathrm{Type},\ \operatorname{Ring}(X)\land \operatorname{StarRing}(X)\Rightarrow \forall y\in \operatorname{StarEndWithoutUnit}(X),\ \operatorname{StarEndAfterNonId}(y)=y
+tests/GapStarRingEndomorphismCalculus/article.tex: 0 definitions, 6 claims
+  results: 12 compiled, 0 failed, 0 prose (of 12)
+  all: 12 compiled, 0 failed, 0 prose (of 12)

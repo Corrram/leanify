@@ -4,8 +4,8 @@
 # INCREMENTAL: run on the repository AFTER checkpoints 1-4 (gen.py `bZ`, gen2.py `bZ2`, gen3.py `bZ3`, gen4.py `bZ4`)
 # and batch U checkpoint 1; every class and constant number is taken from the state of the repository at
 # LEANIFY_ROOT (lib.Batch).
-#   LEANIFY_ROOT=/path/to/leanify python3 gen5.py     writes Types.lean / TypesModel.lean, bZ5.json
-# Every new Lean name of TypesModel.lean starts with `Z` (`Leanify.Types.ZFunctorIsIsoOf`).
+#   LEANIFY_ROOT=/path/to/leanify python3 gen5.py     writes Types.lean / TypesModel/Base.lean, bZ5.json
+# Every new Lean name of TypesModel/Base.lean starts with `Z` (`Leanify.Types.ZFunctorIsIsoOf`).
 import sys,os,re; sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
 from lib import *
 b=Batch()
@@ -329,7 +329,7 @@ b.claim('tensorunitright',r'Let $C$ be a monoidal category. Then the right unit 
  'intros; exact CategoryTheory.Functor.Faithful.of_iso (CategoryTheory.MonoidalCategory.rightUnitorNatIso _).symm')
 
 # the modules of the rows said here (the ledger's column 16), imported by the model where it does not already
-_tm=open(R+'Leanify/Library/TypesModel.lean',encoding='utf-8').read()
+_tm=open(R+'Leanify/Library/TypesModel/Base.lean',encoding='utf-8').read()
 for _m in b.done:
     _mod=LEDGERMOD.get(_m,'')
     if _mod.startswith('Mathlib.') and 'import '+_mod+'\n' not in _tm and _mod not in b.imps: b.imps.append(_mod)

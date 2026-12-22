@@ -1,0 +1,5 @@
+tests/GapColimitShortComplexDiagrams/article.tex:10:97: info: claim 0: \forall X\in \mathrm{Type},\ \operatorname{SmallCategory}(X)\land \operatorname{CategoryTheory.Limits.HasZeroMorphisms}(X)\Rightarrow \forall y\in \operatorname{JFColScDZInputOf}(X),\ \operatorname{ShortX1}(\operatorname{ColScDZComplex}(y))=\operatorname{ColScDZFirst}(y)
+tests/GapColimitShortComplexDiagrams/article.tex:14:97: info: claim 1: \forall X\in \mathrm{Type},\ \operatorname{SmallCategory}(X)\land \operatorname{CategoryTheory.Limits.HasZeroMorphisms}(X)\Rightarrow \forall y\in \operatorname{JFColScDZInputOf}(X),\ \operatorname{ShortX3}(\operatorname{ColScDZComplex}(y))=\operatorname{ColScDZLast}(y)
+tests/GapColimitShortComplexDiagrams/article.tex: 0 definitions, 2 claims
+  results: 4 compiled, 0 failed, 0 prose (of 4)
+  all: 4 compiled, 0 failed, 0 prose (of 4)

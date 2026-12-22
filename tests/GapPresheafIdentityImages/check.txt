@@ -1,0 +1,5 @@
+tests/GapPresheafIdentityImages/article.tex:8:70: info: claim 0: \forall X\in \mathrm{Type},\ \operatorname{SmallCategory}(X)\Rightarrow \operatorname{PresheafIdentityPullback}=\operatorname{PresheafIdentityOriginal}
+tests/GapPresheafIdentityImages/article.tex:12:70: info: claim 1: \forall X\in \mathrm{Type},\ \operatorname{SmallCategory}(X)\Rightarrow \operatorname{PresheafIdentityPushforward}=\operatorname{PresheafIdentityOriginal}
+tests/GapPresheafIdentityImages/article.tex: 0 definitions, 2 claims
+  results: 4 compiled, 0 failed, 0 prose (of 4)
+  all: 4 compiled, 0 failed, 0 prose (of 4)

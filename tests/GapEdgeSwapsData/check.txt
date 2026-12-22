@@ -1,0 +1,5 @@
+tests/GapEdgeSwapsData/article.tex:8:64: info: claim 0: \forall X\in \mathrm{Type},\ \forall y\in \operatorname{BinaryEdgeColoring}(X),\ \operatorname{SwappedEdges}(\operatorname{SwappedEdges}(y))=y
+tests/GapEdgeSwapsData/article.tex:12:64: info: claim 1: \forall X\in \mathrm{Type},\ \forall y\in \operatorname{BinaryEdgeColoring}(X),\ \operatorname{ColoredUnderlyingGraph}(\operatorname{SwappedEdges}(y))=\operatorname{ColoredUnderlyingGraph}(y)
+tests/GapEdgeSwapsData/article.tex: 0 definitions, 2 claims
+  results: 4 compiled, 0 failed, 0 prose (of 4)
+  all: 4 compiled, 0 failed, 0 prose (of 4)

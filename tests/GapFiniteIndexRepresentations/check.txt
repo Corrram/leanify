@@ -1,0 +1,4 @@
+tests/GapFiniteIndexRepresentations/article.tex:8:43: info: claim 0: \forall x\in \operatorname{FiniteIndexInductionSource},\ \operatorname{FiniteIndexInductionBackward}(\operatorname{FiniteIndexInductionForward}(x))=x
+tests/GapFiniteIndexRepresentations/article.tex: 0 definitions, 1 claims
+  results: 2 compiled, 0 failed, 0 prose (of 2)
+  all: 2 compiled, 0 failed, 0 prose (of 2)

@@ -1,0 +1,9 @@
+import GapConeExponentialDerivatives.Proofs
+import Leanify.Certify
+
+/-! # The certified article
+
+The kernel checks `GapConeExponentialDerivatives.certificate`: every verified claim of `article.tex` holds. The
+command also writes `article.leanify.json`, `article.leanify.tex` and `article.leanify.md`. -/
+
+#leanify_certify GapConeExponentialDerivatives "article.tex" using GapConeExponentialDerivatives.Proofs

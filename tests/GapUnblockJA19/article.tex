@@ -1,0 +1,56 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): The types that blocked rows of the ledger, team A (batch JA, checkpoint 2): Absolute values at primes.
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Absolute values at primes}
+
+Throughout, let $R$ be a Dedekind domain and let $K$ be a field of fractions of $R$.
+
+\begin{lemma}\label{primering}
+Let $\mathfrak{p}$ be a nonzero prime ideal of $R$. Let $A\subseteq K$. If $A$ is the valuation ring of the prime ideal $\mathfrak{p}$ in $K$, then $A$ is a valuation subring of $K$.
+\end{lemma}
+
+\begin{lemma}\label{absmul}
+Let $\mathfrak{p}$ be a nonzero prime ideal of $R$. Let $x,y\in K$ and let $b,s,t\in\mathbb{R}$. Suppose that $b>1$. If $s$ is the absolute value of $x$ at the prime ideal $\mathfrak{p}$ with base $b$ and $t$ is the absolute value of $y$ at the prime ideal $\mathfrak{p}$ with base $b$, then the absolute value of $xy$ at the prime ideal $\mathfrak{p}$ with base $b$ is $st$.
+\end{lemma}
+
+\begin{lemma}\label{intabs}
+Let $\mathfrak{p}$ be a nonzero prime ideal of $R$. Let $x\in\mathfrak{p}$ and let $b\in\mathbb{R}$. Suppose that $b>1$. Then the absolute value of $x$ at the prime ideal $\mathfrak{p}$ with base $b$ is less than $1$.
+\end{lemma}
+
+\begin{lemma}\label{sunit}
+Let $R$ be a Dedekind domain and let $K$ be a field of fractions of $R$. Let $S$ be a set of nonzero prime ideals of $R$. Let $x\in K$. If $x$ lies in the group of $S$-units in $K$, then $x^{-1}$ lies in the ring of $S$-integers in $K$.
+\end{lemma}
+
+\begin{lemma}\label{normabs}
+Let $K$ be a number field. Let $P$ be a nonzero prime ideal of the ring of integers of $K$ and let $x\in P$. Then the normalized absolute value of $x$ at the prime ideal $P$ is less than $1$.
+\end{lemma}
+
+\begin{lemma}\label{normabsmul}
+Let $K$ be a number field. Let $P$ be a nonzero prime ideal of the ring of integers of $K$. Let $x,y\in K$ and let $s,t\in\mathbb{R}$. If $s$ is the normalized absolute value of $x$ at the prime ideal $P$ and $t$ is the normalized absolute value of $y$ at the prime ideal $P$, then the normalized absolute value of $xy$ at the prime ideal $P$ is $st$.
+\end{lemma}
+
+\begin{lemma}\label{orderzero}
+Let $K$ be a field. Let $f$ and $g$ be rational fractions over $K$. Let $m,n\in\mathbb{Z}$. Suppose that $f$ is nonzero and $g$ is nonzero. If $m$ is the order at zero of the rational fraction $f$ and $n$ is the order at zero of the rational fraction $g$, then the order at zero of the rational fraction $fg$ is $m+n$.
+\end{lemma}
+
+\begin{lemma}\label{orderx}
+Let $K$ be a field. Let $f$ be a rational fraction over $K$. If $f$ is the indeterminate rational fraction over $K$, then the order at zero of the rational fraction $f$ is $1$.
+\end{lemma}
+
+\begin{lemma}\label{liouville}
+ Let $m$ and $n$ be positive integers. Let $s,t\in\mathbb{R}$. If $s$ is the value of the Liouville function at $m$ and $t$ is the value of the Liouville function at $n$, then the value of the Liouville function at $mn$ is $st$.
+\end{lemma}
+
+\begin{lemma}\label{carmichael}
+ The value of the Carmichael function at $8$ is $2$.
+\end{lemma}
+
+\end{document}

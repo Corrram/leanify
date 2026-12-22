@@ -1,0 +1,5 @@
+tests/GapCodiscreteObjectFunctions/article.tex:10:66: info: claim 0: \forall X\in \mathrm{Type},\ \operatorname{SmallCategory}(X)\Rightarrow \forall y\in \operatorname{JFCdFnQLabelsOf}(X),\ \operatorname{CdFnQForget}(\operatorname{CdFnQLift}(y))=y
+tests/GapCodiscreteObjectFunctions/article.tex:14:74: info: claim 1: \forall X\in \mathrm{Type},\ \operatorname{SmallCategory}(X)\Rightarrow \forall y\in \operatorname{JFCdFnQTargetOf}(X),\ \operatorname{CdFnQLift}(\operatorname{CdFnQForget}(y))=y
+tests/GapCodiscreteObjectFunctions/article.tex: 0 definitions, 2 claims
+  results: 4 compiled, 0 failed, 0 prose (of 4)
+  all: 4 compiled, 0 failed, 0 prose (of 4)

@@ -1,0 +1,5 @@
+tests/GapMarkedLieRootKernels/article.tex:8:135: info: claim 0: \forall X\in \mathrm{Type},\ \operatorname{Field}(X)\land \operatorname{CharZero}(X)\Rightarrow \forall Y\in \mathrm{Type},\ \operatorname{LieRing}(Y)\land \operatorname{LieAlgebra}(X)(Y)\Rightarrow \operatorname{MarkedLieRoot}=\operatorname{MarkedLieIndex}
+tests/GapMarkedLieRootKernels/article.tex:12:135: info: claim 1: \forall X\in \mathrm{Type},\ \operatorname{Field}(X)\land \operatorname{CharZero}(X)\Rightarrow \forall Y\in \mathrm{Type},\ \operatorname{LieRing}(Y)\land \operatorname{LieAlgebra}(X)(Y)\Rightarrow \operatorname{MarkedLieSupport}=\operatorname{MarkedLieIndex}
+tests/GapMarkedLieRootKernels/article.tex: 0 definitions, 2 claims
+  results: 6 compiled, 0 failed, 0 prose (of 6)
+  all: 6 compiled, 0 failed, 0 prose (of 6)

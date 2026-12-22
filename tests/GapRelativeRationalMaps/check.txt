@@ -1,0 +1,5 @@
+tests/GapRelativeRationalMaps/article.tex:8:51: info: claim 0: \forall x\in \operatorname{JBRationalBaseExtension},\ \operatorname{JBRationalBaseExtensionProperty}(x)
+tests/GapRelativeRationalMaps/article.tex:12:42: info: claim 1: \forall x\in \operatorname{JBRationalDomainChart},\ \operatorname{JBRationalDomainChartProperty}(x)
+tests/GapRelativeRationalMaps/article.tex: 0 definitions, 2 claims
+  results: 4 compiled, 0 failed, 0 prose (of 4)
+  all: 4 compiled, 0 failed, 0 prose (of 4)

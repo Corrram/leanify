@@ -1,0 +1,78 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): Rows of the ledger (full Mathlib support, the tail, batch JC4): kinds of first-order formulas, consequences of a theory, terms, sentences; Turing machines.
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{First-order formulas, terms and sentences, batch JC4}
+
+\begin{lemma}\label{l5atomic}
+Let $X$ be a set and let $\varphi$ be a first-order formula over $X$. If $\varphi$ is atomic, then $\varphi$ is quantifier-free.
+\end{lemma}
+
+\begin{lemma}\label{l5qf}
+Let $X$ be a set and let $\varphi$ be a first-order formula over $X$. If $\varphi$ is quantifier-free, then $\varphi$ is universal and $\varphi$ is existential.
+\end{lemma}
+
+\begin{lemma}\label{l5prenex}
+Let $X$ be a set and let $\varphi$ be a first-order formula over $X$. If $\varphi$ is existential, then $\varphi$ is in prenex normal form.
+\end{lemma}
+
+\begin{lemma}\label{l5toprenex}
+Let $X$ be a set and let $\varphi$ be a first-order formula over $X$. Then the prenex normal form of $\varphi$ is in prenex normal form.
+\end{lemma}
+
+\begin{lemma}\label{l5equivalent}
+Let $X$ be a set, let $T$ be a first-order theory, let $\varphi$ be a first-order formula over $X$ and let $\psi$ be a first-order formula over $X$. Suppose that the language of $\varphi$ equals the language of $T$. If $\psi$ equals the prenex normal form of $\varphi$, then $\varphi$ is equivalent to $\psi$ modulo $T$.
+\end{lemma}
+
+\begin{lemma}\label{l5iff}
+Let $X$ be a set, let $T$ be a first-order theory, let $\varphi$ be a first-order formula over $X$ and let $\psi$ be a first-order formula over $X$. Then $\varphi$ is equivalent to $\psi$ modulo $T$ if and only if $\varphi$ implies $\psi$ modulo $T$ and $\psi$ implies $\varphi$ modulo $T$.
+\end{lemma}
+
+\begin{lemma}\label{l5follow}
+Let $X$ be a set, let $T$ be a first-order theory, let $\varphi$ be a first-order formula over $X$ and let $\psi$ be a first-order formula over $X$. If $\varphi$ follows from $T$ and $\varphi$ implies $\psi$ modulo $T$, then $\psi$ follows from $T$.
+\end{lemma}
+
+\begin{lemma}\label{l5equation}
+Let $X$ be a set, let $t$ be a first-order term over $X$ and let $\varphi$ be a first-order formula over $X$. If $\varphi$ equals the equation between $t$ and $t$, then the set of the free variables of $\varphi$ equals the set of the variables of $t$ and $\varphi$ is atomic.
+\end{lemma}
+
+\begin{lemma}\label{l5relabel}
+Let $X$ and $Y$ be sets, let $M$ be a first-order structure and let $f\colon X\to Y$, $v\colon Y\to M$ and $w\colon X\to M$ be maps with $w=v\circ f$. Let $t$ be a first-order term over $X$ and let $u$ be a first-order term over $Y$. Suppose that $u$ equals the term obtained from $t$ by renaming the variables by $f$. Let $y\in M$. If $t$ has the value $y$ under $w$, then $u$ has the value $y$ under $v$.
+\end{lemma}
+
+\begin{lemma}\label{l5model}
+Let $M$ be a first-order structure, let $T$ be a first-order theory and let $\sigma$ be a first-order sentence. If $T$ equals the complete theory of $M$ and $\sigma$ belongs to $T$, then $\sigma$ is true in $M$.
+\end{lemma}
+
+\begin{lemma}\label{l5negation}
+Let $M$ be a first-order structure and let $\sigma$ be a first-order sentence. If $\sigma$ is true in $M$, then the negation of $\sigma$ is not true in $M$.
+\end{lemma}
+
+\begin{lemma}\label{l5closure}
+Let $X$ be a set, let $M$ be a first-order structure, let $v\colon X\to M$ be a map and let $\varphi$ be a first-order formula over $X$. If $\varphi$ is true at $v$, then the existential closure of $\varphi$ is true in $M$.
+\end{lemma}
+
+\begin{lemma}\label{t5final}
+Let $X$ and $Q$ be sets, let $M$ be a Turing machine over $X$ with states in $Q$, let $w$ be a list of elements of $X$ and let $q\in Q$. Suppose that $q$ lies in the set of the final states of $M$. If $M$ is in the state $q$ after some steps on $w$, then $M$ halts on $w$.
+\end{lemma}
+
+\begin{lemma}\label{t5start}
+Let $X$ and $Q$ be sets, let $M$ be a Turing machine over $X$ with states in $Q$, let $w$ be a list of elements of $X$ and let $q\in Q$. If $q$ equals the start state of $M$, then $M$ is in the state $q$ after some steps on $w$.
+\end{lemma}
+
+\begin{lemma}\label{t5computes}
+Let $X$ and $Q$ be sets, let $M$ be a Turing machine over $X$ with states in $Q$ and let $u$ and $w$ be lists of elements of $X$. If $M$ computes $u$ from $w$, then $M$ halts on $w$.
+\end{lemma}
+
+\begin{lemma}\label{t5supports}
+Let $X$ and $Q$ be sets, let $M$ be a Turing machine over $X$ with states in $Q$, let $w$ be a list of elements of $X$ and let $q\in Q$. Let $S\subseteq Q$. If $S$ supports $M$ and $M$ is in the state $q$ after some steps on $w$, then $q\in S$.
+\end{lemma}
+
+\end{document}

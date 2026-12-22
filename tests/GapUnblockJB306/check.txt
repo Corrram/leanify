@@ -1,0 +1,5 @@
+tests/GapUnblockJB306/article.tex:15:35: info: claim 0: \forall x\in \operatorname{JBSimplicialPairOf},\ \operatorname{simplicialMonic}(\operatorname{pairArrow}(x))
+tests/GapUnblockJB306/article.tex:19:62: info: claim 1: \forall x\in \operatorname{LZSSetOf},\ \forall y\in \operatorname{JESimplexOf}\text{ with }\operatorname{SimplexIn}(x)(y),\ \operatorname{SimplexNondegenerate}(\operatorname{nDUnderlying}(\operatorname{nDSupport}(y)))
+tests/GapUnblockJB306/article.tex: 0 definitions, 2 claims
+  results: 4 compiled, 0 failed, 0 prose (of 4)
+  all: 4 compiled, 0 failed, 0 prose (of 4)

@@ -1,0 +1,7 @@
+tests/GapEtalePresentations/article.tex:8:50: info: claim 0: \forall x\in \operatorname{JBEtaleRingCoordinate},\ \operatorname{JBEtaleRingCoordinateProperty}(x)
+tests/GapEtalePresentations/article.tex:12:52: info: claim 1: \forall x\in \operatorname{JBEtalePresentationEval},\ \operatorname{JBEtalePresentationEvalProperty}(x)
+tests/GapEtalePresentations/article.tex:16:51: info: claim 2: \forall x\in \operatorname{JBEtaleRationalChange},\ \operatorname{JBEtaleRationalChangeProperty}(x)
+tests/GapEtalePresentations/article.tex:20:53: info: claim 3: \forall x\in \operatorname{JBEtaleMapIso},\ \operatorname{JBEtaleMapIsoProperty}(x)
+tests/GapEtalePresentations/article.tex: 0 definitions, 4 claims
+  results: 8 compiled, 0 failed, 0 prose (of 8)
+  all: 8 compiled, 0 failed, 0 prose (of 8)

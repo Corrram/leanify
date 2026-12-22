@@ -1,0 +1,6 @@
+tests/GapTriangleFunctorComparisons/article.tex:10:72: info: claim 0: \forall X\in \mathrm{Type},\ \operatorname{SmallCategory}(X)\Rightarrow \operatorname{TrFvZQIdentity}=\operatorname{TrFvZQMiddle}
+tests/GapTriangleFunctorComparisons/article.tex:14:76: info: claim 1: \forall X\in \mathrm{Type},\ \operatorname{SmallCategory}(X)\Rightarrow \operatorname{TrFvZQComposition}=\operatorname{TrFvZQComposite}
+tests/GapTriangleFunctorComparisons/article.tex:18:77: info: claim 2: \forall X\in \mathrm{Type},\ \operatorname{SmallCategory}(X)\Rightarrow \operatorname{TrFvZQIsoMap}=\operatorname{TrFvZQComponent}
+tests/GapTriangleFunctorComparisons/article.tex: 0 definitions, 3 claims
+  results: 6 compiled, 0 failed, 0 prose (of 6)
+  all: 6 compiled, 0 failed, 0 prose (of 6)

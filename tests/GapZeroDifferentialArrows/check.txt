@@ -1,0 +1,5 @@
+tests/GapZeroDifferentialArrows/article.tex:8:85: info: claim 0: \forall X\in \mathrm{Type},\ \operatorname{SmallCategory}(X)\land \operatorname{CategoryTheory.Preadditive}(X)\Rightarrow \operatorname{ZeroDifferentialLeft}=\operatorname{ZeroDifferentialMiddle}
+tests/GapZeroDifferentialArrows/article.tex:12:85: info: claim 1: \forall X\in \mathrm{Type},\ \operatorname{SmallCategory}(X)\land \operatorname{CategoryTheory.Preadditive}(X)\Rightarrow \operatorname{ZeroDifferentialRight}=\operatorname{ZeroDifferentialMiddle}
+tests/GapZeroDifferentialArrows/article.tex: 0 definitions, 2 claims
+  results: 6 compiled, 0 failed, 0 prose (of 6)
+  all: 6 compiled, 0 failed, 0 prose (of 6)

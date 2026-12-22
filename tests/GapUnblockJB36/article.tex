@@ -1,0 +1,46 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): the types of topology, geometry, analysis and measure theory that entries of the ledger need (checkpoint 4, batch JB4)
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Types of geometry, analysis and measure theory}
+
+\begin{lemma}\label{bumpsupport}
+Let $E$ be a proper real normed space. Let $c\in E$. Let $r$ and $R$ be positive real numbers with $r<R$. Let $\varphi$ be the standard bump function at $c$ with inner radius $r$ and outer radius $R$. Let $x\in E$. Then $\varphi(x)=0$ if and only if $\|x-c\|\ge R$.
+\end{lemma}
+
+\begin{lemma}\label{bumpone}
+Let $E$ be a proper real normed space. Let $c\in E$. Let $r$ and $R$ be positive real numbers with $r<R$. Let $\varphi$ be the standard bump function at $c$ with inner radius $r$ and outer radius $R$. Let $x\in E$ with $\|x-c\|\le r$. Then $\varphi(x)=1$.
+\end{lemma}
+
+\begin{lemma}\label{bumpsmooth}
+Let $E$ be a proper real normed space. Let $c\in E$. Let $r$ and $R$ be positive real numbers with $r<R$. Let $\varphi$ be the standard bump function at $c$ with inner radius $r$ and outer radius $R$. Then $\varphi$ is smooth.
+\end{lemma}
+
+\begin{lemma}\label{bumppartition}
+Let $X$ be a topological space. Let $I$ be a set. Let $(U_i)_{i\in I}$ be a family of subsets of $X$. Let $f_i\colon X\to\mathbb{R}$ be a map for every $i\in I$. Suppose that $f$ is a bump covering of $X$. Suppose that $U_i=\{x\in X:f_i(x)=1\}$ for every $i\in I$. Let $x\in X$. Then there is $i\in I$ with $x\in U_i$.
+\end{lemma}
+
+\begin{lemma}\label{bumpunity}
+Let $X$ be a topological space. Let $I$ be a set. Let $(U_i)_{i\in I}$ be a family of subsets of $X$. Let $f_i\colon X\to\mathbb{R}$ be a map for every $i\in I$. Suppose that $f$ is a bump covering of $X$. Then the partition of unity induced by the bump covering $f$ is a partition of unity on $X$.
+\end{lemma}
+
+\begin{lemma}\label{bumpsubordinate}
+Let $X$ be a topological space. Let $I$ be a set. Let $(U_i)_{i\in I}$ be a family of subsets of $X$. Let $f_i\colon X\to\mathbb{R}$ be a map for every $i\in I$. Suppose that $f$ is a bump covering of $X$. If $f$ is subordinate to $U$, then the partition of unity induced by the bump covering $f$ is subordinate to $U$.
+\end{lemma}
+
+\begin{lemma}\label{divisormero}
+Let $K$ be a nontrivially normed field. Let $E$ be a normed space over $K$. Let $f\colon K\to E$ be a map. Let $U$ be a subset of $K$. Suppose that $f$ is meromorphic on $U$. Then the divisor of $f$ on $U$ is a divisor on $U$.
+\end{lemma}
+
+\begin{lemma}\label{divisorcompact}
+Let $X$ be a Hausdorff space. Let $U$ be a compact subset of $X$. Let $D$ be a divisor on $U$. Then the support of $D$ is finite.
+\end{lemma}
+
+\end{document}

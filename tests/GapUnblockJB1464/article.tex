@@ -1,0 +1,22 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): the types of topology, geometry, analysis and measure theory that entries of the ledger need (checkpoint 644, batch JB644)
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Coding the Hilbert cube}
+
+\begin{lemma}\label{point}
+Let $z$ be a Hilbert cube coding sample. Then the coordinate of the coded cube point of $z$ equals the binary value of the marked row of $z$.
+\end{lemma}
+
+\begin{lemma}\label{bound}
+Let $z$ be a Hilbert cube coding sample. Then $z$ is compatible with the unit interval bound on the code.
+\end{lemma}
+
+\end{document}

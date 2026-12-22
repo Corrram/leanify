@@ -1,0 +1,34 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): the types of topology, geometry, analysis and measure theory that entries of the ledger need (checkpoint 367, batch JB367)
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Order coordinates and duality}
+
+\begin{lemma}\label{order}
+Let $E$ be a preordered set and let $z$ be an order topology comparison sample on $E$. Then $z$ is order reflecting in upper coordinates.
+\end{lemma}
+
+\begin{lemma}\label{reverse}
+Let $E$ be a preordered set and let $z$ be an order topology comparison sample on $E$. Then $z$ is order reflecting in lower coordinates.
+\end{lemma}
+
+\begin{lemma}\label{upperpoint}
+Let $E$ be a preordered set and let $z$ be an order topology comparison sample on $E$. Then $z$ is recovered by the upper set homeomorphism.
+\end{lemma}
+
+\begin{lemma}\label{lowerpoint}
+Let $E$ be a preordered set and let $z$ be an order topology comparison sample on $E$. Then $z$ is recovered by the lower set homeomorphism.
+\end{lemma}
+
+\begin{lemma}\label{dual}
+Let $E$ be a preordered set and let $z$ be an order topology comparison sample on $E$. Then $z$ is compatible with the homeomorphism to the dual order.
+\end{lemma}
+
+\end{document}

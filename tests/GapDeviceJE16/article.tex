@@ -1,0 +1,26 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): Homological algebra and simplicial sets (agent JE, checkpoint 2): shifts, rotations and images of triangles.
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Homological algebra, batch JE: shifts, rotations and images of triangles}
+
+\begin{lemma}\label{trishiftadd}
+Let $C$ be a pretriangulated preadditive category with zero object. Let $T$, $S$ and $U$ be triangles in $C$. Let $m$ and $n$ be integers. If the shift of $T$ by $m$ is isomorphic to $S$ and the shift of $S$ by $n$ is isomorphic to $U$, then the shift of $T$ by $m+n$ is isomorphic to $U$. Then the shift of $T$ by $0$ is isomorphic to $T$. If $S$ is the inverse rotation of $T$, then the rotation of $S$ is isomorphic to $T$.
+\end{lemma}
+
+\begin{lemma}\label{triisotwo}
+Let $C$ be a pretriangulated preadditive category with zero object. Let $T$ and $S$ be distinguished triangles in $C$. Let $f$ be a morphism of triangles from $T$ to $S$. Suppose that the first component of $f$ is an isomorphism. If the second component of $f$ is an isomorphism, then $T$ is isomorphic to $S$. If the third component of $f$ is an isomorphism, then $T$ is isomorphic to $S$.
+\end{lemma}
+
+\begin{lemma}\label{trimaprot}
+Let $C$ and $D$ be pretriangulated preadditive categories with zero object. Let $F\colon C\to D$ be a triangulated functor. Let $T$ and $S$ be triangles in $C$. Let $U$ and $V$ be triangles in $D$. Suppose that $U$ is the image of $T$ under $F$. Let $n$ be an integer. If $S$ is the rotation of $T$ and $V$ is the rotation of $U$, then the image of $S$ under $F$ is isomorphic to $V$. If $S$ is the inverse rotation of $T$ and $V$ is the inverse rotation of $U$, then the image of $S$ under $F$ is isomorphic to $V$. If the shift of $T$ by $n$ is isomorphic to $S$ and the shift of $U$ by $n$ is isomorphic to $V$, then the image of $S$ under $F$ is isomorphic to $V$.
+\end{lemma}
+
+\end{document}

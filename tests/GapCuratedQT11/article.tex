@@ -1,0 +1,22 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): the types of topology, geometry, analysis and measure theory that the curated rows of Mathlib need (agent QT, batch QT1)
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Curated types}
+
+\begin{lemma}\label{mapcompletion}
+Let $X$ be a uniform space. Let $C$ be a completion of $X$. Let $Y$ be a uniform space. Let $D$ be a completion of $Y$. Let $b\in Y$ and let $f\colon X\to Y$ be a map with $f(x)=b$ for every $x\in X$. Let $g\colon C\to D$ be a map. Suppose that $g$ is the map induced by $f$ from the completion $C$ to the completion $D$. Then $g$ is continuous.
+\end{lemma}
+
+\begin{lemma}\label{stonecech}
+Let $X$ be a topological space. Let $B$ be a stone-cech compactification of $X$. Then $B$ is compact.
+\end{lemma}
+
+\end{document}

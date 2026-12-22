@@ -1,0 +1,8 @@
+tests/GapWittOperations/article.tex:8:87: info: claim 0: \forall X\in \mathrm{Type},\ \operatorname{CommRing}(X)\Rightarrow \forall y\in \operatorname{WittNaturalMultiple}(X),\ \operatorname{WittMarkedValue}(\operatorname{WittNaturalMultipleResult}(y))=\operatorname{WittNaturalCoefficient}(y)
+tests/GapWittOperations/article.tex:12:87: info: claim 1: \forall X\in \mathrm{Type},\ \operatorname{CommRing}(X)\Rightarrow \forall y\in \operatorname{WittNaturalMultiple}(X),\ \operatorname{WittMarkedValue}(\operatorname{WittNaturalMultipleResult}(y))=\operatorname{WittMultiplicationByNatural}(y)
+tests/GapWittOperations/article.tex:16:88: info: claim 2: \forall X\in \mathrm{Type},\ \operatorname{CommRing}(X)\Rightarrow \forall y\in \operatorname{WittIntegralMultiple}(X),\ \operatorname{WittMarkedValue}(\operatorname{WittIntegralMultipleResult}(y))=\operatorname{WittIntegralMultipleCoefficient}(y)
+tests/GapWittOperations/article.tex:20:76: info: claim 3: \forall X\in \mathrm{Type},\ \operatorname{CommRing}(X)\Rightarrow \forall y\in \operatorname{WittPower}(X),\ \operatorname{WittMarkedValue}(\operatorname{WittPowerResult}(y))=\operatorname{WittPowerCoefficient}(y)
+tests/GapWittOperations/article.tex:24:76: info: claim 4: \forall X\in \mathrm{Type},\ \operatorname{CommRing}(X)\Rightarrow \forall y\in \operatorname{WittPower}(X)\text{ with }\operatorname{WittPowerZero}(y),\ \operatorname{WittMarkedOne}(\operatorname{WittPowerResult}(y))
+tests/GapWittOperations/article.tex: 0 definitions, 5 claims
+  results: 10 compiled, 0 failed, 0 prose (of 10)
+  all: 10 compiled, 0 failed, 0 prose (of 10)

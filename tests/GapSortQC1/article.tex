@@ -1,0 +1,46 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): Rows of the ledger (stage curated of full Mathlib support, batch QC): cardinals and ordinals: alephs, beths, regular and inaccessible cardinals, cardinal ranks and degrees, categories with a regular cardinal.
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Cardinals, batch QC}
+
+\begin{lemma}\label{cardlt}
+Let $X$ be a set, let $A$ be a subset of $X$ and let $\kappa$ and $\lambda$ be cardinals. If $A$ is of cardinality less than $\kappa$ and $\lambda$ equals the cardinal of $A$, then $\lambda<\kappa$.
+\end{lemma}
+
+\begin{lemma}\label{cardord}
+Let $\alpha$ and $\beta$ be ordinals with $\alpha\le\beta$ and let $\kappa$ and $\lambda$ be cardinals. If $\kappa$ equals the cardinal of $\alpha$ and $\lambda$ equals the cardinal of $\beta$, then $\kappa\le\lambda$.
+\end{lemma}
+
+\begin{lemma}\label{prealeph}
+Let $\alpha$ be an ordinal and let $\kappa$ and $\lambda$ be cardinals. If $\kappa$ equals the cardinal of index $\alpha$ and $\lambda$ equals the aleph number of index $\alpha$, then $\kappa\le\lambda$.
+\end{lemma}
+
+\begin{lemma}\label{tonat}
+Let $\kappa$ be a cardinal. If $\kappa$ equals the cardinal of the natural number $3$, then the natural value of $\kappa$ equals $3$.
+\end{lemma}
+
+\begin{lemma}\label{cardsum}
+Let $I$ be a set, let $\kappa$ be a cardinal family on $I$, let $j\in I$ and let $\lambda$ be a cardinal. If $\lambda$ equals the cardinal sum of $\kappa$, then $\kappa_j\le\lambda$.
+\end{lemma}
+
+\begin{lemma}\label{cardprod}
+Let $I$ be a set, let $\kappa$ and $\lambda$ be cardinal families on $I$ and let $\mu$ and $\nu$ be cardinals. Suppose that $\kappa_i<\lambda_i$ for every $i\in I$. If $\mu$ equals the cardinal sum of $\kappa$ and $\nu$ equals the cardinal product of $\lambda$, then $\mu<\nu$.
+\end{lemma}
+
+\begin{lemma}\label{sharply}
+Let $\kappa$ and $\lambda$ be cardinals. If $\kappa$ is sharply less than $\lambda$, then $\kappa<\lambda$.
+\end{lemma}
+
+\begin{lemma}\label{spanrank}
+Let $R$ be a ring, let $M$ be a module over $R$, let $N$ be a submodule of $M$ and let $\kappa$ be a cardinal. If $\kappa$ equals the cardinal span rank of $N$, then the cardinal span rank of $N$ equals $\kappa$.
+\end{lemma}
+
+\end{document}

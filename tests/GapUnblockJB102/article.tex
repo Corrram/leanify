@@ -1,0 +1,26 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): the types of topology, geometry, analysis and measure theory that entries of the ledger need (checkpoint 17, batch JB17)
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Segal structures}
+
+\begin{lemma}\label{spine}
+Let $X$ be a simplicial set and let $S$ be a strict Segal structure on $X$. Then $X$ is strict Segal.
+\end{lemma}
+
+\begin{lemma}\label{core}
+Let $X$ be a simplicial set and let $C$ be a Segal concatenation system on $X$. Then the induced Segal structure of $C$ is a strict Segal structure on $X$.
+\end{lemma}
+
+\begin{lemma}\label{degree}
+Let $X$ be a simplicial set and let $S$ be a strict Segal structure on $X$. Then the truncation degree of the second Segal truncation of $S$ equals $2$.
+\end{lemma}
+
+\end{document}

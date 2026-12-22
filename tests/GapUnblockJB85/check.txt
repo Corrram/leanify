@@ -1,0 +1,5 @@
+tests/GapUnblockJB85/article.tex:15:115: info: claim 0: \forall x\in \operatorname{JBMatrixGroupOf},\ \forall y\in \operatorname{JBModularOf}\text{ with }\operatorname{modularOn}(x)(y),\ \operatorname{slashWeight}(\operatorname{modularSlash}(y))=\operatorname{modularWeight}(y)
+tests/GapUnblockJB85/article.tex:19:112: info: claim 1: \forall x\in \operatorname{JBMatrixGroupOf},\ \forall y\in \operatorname{JBCuspOf}\text{ with }\operatorname{cuspOn}(x)(y),\ \operatorname{modularWeight}(\operatorname{cuspModular}(y))=\operatorname{cuspWeight}(y)
+tests/GapUnblockJB85/article.tex: 0 definitions, 2 claims
+  results: 6 compiled, 0 failed, 0 prose (of 6)
+  all: 6 compiled, 0 failed, 0 prose (of 6)

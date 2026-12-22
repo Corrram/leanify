@@ -1,0 +1,34 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): Homological algebra and simplicial sets (agent JE, checkpoint 3): the terms and the differentials of a spectral object.
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Homological algebra, batch JE: the terms and the differentials of a spectral object}
+
+\begin{lemma}\label{sxcycE}
+Let $C$ be an abelian category. Let $I$ be a category. Let $E$ be a spectral object in $C$ indexed by $I$. Let $i,j,k,l\in I$. Let $f\colon i\to j$, $g\colon j\to k$ and $h\colon k\to l$ be morphisms. Let $X,Y,Z\in C$. Let $u\colon X\to Y$ and $v\colon Y\to Z$ be morphisms. Let $n$ be an integer. Suppose that $u$ is the connecting morphism to the cycles of $E$ at $f$, $g$ and $h$ from degree $n-1$ into degree $n$. Suppose further that $v$ is the projection from the cycles to the spectral sequence term of $E$ at $f$, $g$ and $h$ in degree $n$. Then $u$ is exact before $v$. Moreover, $v\circ u$ is a zero morphism.
+\end{lemma}
+
+\begin{lemma}\label{sxopcE}
+Let $C$ be an abelian category. Let $I$ be a category. Let $E$ be a spectral object in $C$ indexed by $I$. Let $i,j,k,l\in I$. Let $f\colon i\to j$, $g\colon j\to k$ and $h\colon k\to l$ be morphisms. Let $X,Y,Z\in C$. Let $u\colon X\to Y$ and $v\colon Y\to Z$ be morphisms. Let $n$ be an integer. Suppose that $u$ is the inclusion into the opcycles of $E$ of the spectral sequence term at $f$, $g$ and $h$ in degree $n$. Suppose further that $v$ is the connecting morphism from the opcycles of $E$ at $f$, $g$ and $h$ from degree $n$ into degree $n+1$. Then $u$ is exact before $v$.
+\end{lemma}
+
+\begin{lemma}\label{sxcopcE}
+Let $C$ be an abelian category. Let $I$ be a category. Let $E$ be a spectral object in $C$ indexed by $I$. Let $i,j,k,l\in I$. Let $f\colon i\to j$, $g\colon j\to k$, $h\colon k\to l$, $p\colon i\to k$ and $q\colon j\to l$ be morphisms. Suppose that $p=g\circ f$ and $q=h\circ g$. Let $W,X,Y,Z\in C$. Let $u\colon X\to Y$, $v\colon Y\to Z$ and $w\colon Z\to W$ be morphisms. Let $n$ be an integer. Suppose that $u$ is the canonical morphism of $E$ from $f$ to the composite with $g$ in degree $n$. Suppose further that $v$ is the projection onto the opcycles of $E$ at $p$ and $h$ in degree $n$. Suppose further that $w$ is the projection from the opcycles to the spectral sequence term of $E$ at $f$, $g$ and $h$ in degree $n$. Then $v\circ u$ is exact before $w$.
+\end{lemma}
+
+\begin{lemma}\label{sxkcycE}
+Let $C$ be an abelian category. Let $I$ be a category. Let $E$ be a spectral object in $C$ indexed by $I$. Let $i,j,k,l\in I$. Let $f\colon i\to j$, $g\colon j\to k$, $h\colon k\to l$, $p\colon i\to k$ and $q\colon j\to l$ be morphisms. Suppose that $p=g\circ f$ and $q=h\circ g$. Let $W,X,Y,Z\in C$. Let $u\colon X\to Y$, $v\colon Y\to Z$ and $w\colon Z\to W$ be morphisms. Let $n$ be an integer. Suppose that $u$ is the inclusion into the cycles of $E$ of the spectral sequence term at $f$, $g$ and $h$ in degree $n$. Suppose further that $v$ is the inclusion of the cycles of $E$ at $f$ and $q$ in degree $n$. Suppose further that $w$ is the canonical morphism of $E$ from the composite of $g$ and $h$ to the second morphism in degree $n$. Then $u$ is exact before $w\circ v$.
+\end{lemma}
+
+\begin{lemma}\label{sxdd}
+Let $C$ be an abelian category. Let $I$ be a category. Let $E$ be a spectral object in $C$ indexed by $I$. Let $a,b,c,d,i,j,k,l\in I$. Let $f\colon a\to b$, $g\colon b\to c$, $h\colon c\to d$, $p\colon d\to i$, $q\colon i\to j$, $r\colon j\to k$ and $s\colon k\to l$ be morphisms. Let $X,Y,Z\in C$. Let $u\colon X\to Y$ and $v\colon Y\to Z$ be morphisms. Let $n$ be an integer. Suppose that $u$ is the spectral sequence differential of $E$ at $h$, $p$, $q$, $r$ and $s$ from degree $n$ into degree $n+1$. Suppose further that $v$ is the spectral sequence differential of $E$ at $f$, $g$, $h$, $p$ and $q$ from degree $n+1$ into degree $n+2$. Then $v\circ u$ is a zero morphism.
+\end{lemma}
+
+\end{document}

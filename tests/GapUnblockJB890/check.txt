@@ -1,0 +1,8 @@
+tests/GapUnblockJB890/article.tex:15:49: info: claim 0: \operatorname{boxFilterValue}=\operatorname{boxFilterBase}
+tests/GapUnblockJB890/article.tex:19:49: info: claim 1: \forall x\in \operatorname{JBBoxFilterOf},\ \operatorname{boxFilterOrder}(x)
+tests/GapUnblockJB890/article.tex:23:49: info: claim 2: \forall x\in \operatorname{JBBoxFilterOf},\ \operatorname{boxFilterCoordinates}(x)
+tests/GapUnblockJB890/article.tex:27:49: info: claim 3: \forall x\in \operatorname{JBBoxFilterOf},\ \operatorname{boxFilterBound}(x)
+tests/GapUnblockJB890/article.tex:31:49: info: claim 4: \forall x\in \operatorname{JBBoxFilterOf},\ \operatorname{boxFilterTotal}(x)
+tests/GapUnblockJB890/article.tex: 0 definitions, 5 claims
+  results: 10 compiled, 0 failed, 0 prose (of 10)
+  all: 10 compiled, 0 failed, 0 prose (of 10)

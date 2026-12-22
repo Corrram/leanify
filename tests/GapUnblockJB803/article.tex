@@ -1,0 +1,38 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): the types of topology, geometry, analysis and measure theory that entries of the ledger need (checkpoint 314, batch JB314)
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Operations on path classes}
+
+\begin{lemma}\label{constant}
+Let $X$ be a topological space and let $z$ be a path homotopy sample on $X$. Then $z$ is compatible with constant homotopies.
+\end{lemma}
+
+\begin{lemma}\label{map}
+Let $X$ be a topological space and let $z$ be a path homotopy sample on $X$. Then $z$ is compatible with induced maps of path classes.
+\end{lemma}
+
+\begin{lemma}\label{unit}
+Let $X$ be a topological space and let $z$ be a path homotopy sample on $X$. Then $z$ is compatible with constant path classes.
+\end{lemma}
+
+\begin{lemma}\label{reverse}
+Let $X$ be a topological space and let $z$ be a path homotopy sample on $X$. Then $z$ is compatible with reversal of path classes.
+\end{lemma}
+
+\begin{lemma}\label{concat}
+Let $X$ be a topological space and let $z$ be a path homotopy sample on $X$. Then $z$ is compatible with concatenation of path classes.
+\end{lemma}
+
+\begin{lemma}\label{endpoint}
+Let $X$ be a topological space and let $z$ be a path homotopy sample on $X$. Then $z$ is compatible with transport of path classes.
+\end{lemma}
+
+\end{document}

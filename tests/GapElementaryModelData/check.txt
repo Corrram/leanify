@@ -1,0 +1,5 @@
+tests/GapElementaryModelData/article.tex:8:38: info: claim 0: \forall x\in \operatorname{ElementaryModelPair},\ \operatorname{UnderlyingSpecifiedTheory}(\operatorname{ElementaryModelChild}(x))=\operatorname{UnderlyingSpecifiedTheory}(\operatorname{ElementaryModelParent}(x))
+tests/GapElementaryModelData/article.tex:12:33: info: claim 1: \forall x\in \operatorname{ModelRelabelling},\ \operatorname{UnderlyingSpecifiedTheory}(\operatorname{RelabelledModel}(x))=\operatorname{UnderlyingSpecifiedTheory}(\operatorname{RelabelledSource}(x))
+tests/GapElementaryModelData/article.tex: 0 definitions, 2 claims
+  results: 4 compiled, 0 failed, 0 prose (of 4)
+  all: 4 compiled, 0 failed, 0 prose (of 4)

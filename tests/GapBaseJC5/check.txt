@@ -1,0 +1,6 @@
+tests/GapBaseJC5/article.tex:15:99: info: claim 0: \forall X\in \mathrm{Type},\ \forall y\in \operatorname{JCCycleOf}(X),\ \forall z\in X,\ \forall s\text{ with }s=\operatorname{CycleLetters}(y),\ \operatorname{CycleMem}(y)(z)\Leftrightarrow s(z)
+tests/GapBaseJC5/article.tex:19:57: info: claim 1: \forall X\in \mathrm{Type},\ \forall y\in \operatorname{JCCycleOf}(X),\ \operatorname{card}(\operatorname{CycleMultiset}(y))=\operatorname{CycleLength}(y)
+tests/GapBaseJC5/article.tex:23:60: info: claim 2: \forall X\in \mathrm{Type},\ \operatorname{Finite}(X)\Rightarrow \forall y\in X\to X\text{ with }\operatorname{IsCycleMap}(y),\ \operatorname{CycleNodup}(\operatorname{CycleNotation}(y))
+tests/GapBaseJC5/article.tex: 0 definitions, 3 claims
+  results: 7 compiled, 0 failed, 0 prose (of 7)
+  all: 7 compiled, 0 failed, 0 prose (of 7)

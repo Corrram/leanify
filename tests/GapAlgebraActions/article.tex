@@ -1,0 +1,59 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+\section{Coordinates on Weierstrass curves}
+
+\begin{lemma}\label{jacobian}
+Let $K$ be a field and let $W$ be a Weierstrass curve over $K$. Let $P$ be a point in Jacobian coordinates on $W$. Let $Q$ be a point in Jacobian coordinates on $W$. Let $S$ be a rational point on $W$. If $Q$ is the inverse of $P$ in the group law and $S$ is the corresponding rational point of $P$, then the corresponding rational point of $Q$ equals the inverse of $S$ in the group law.
+\end{lemma}
+
+\begin{lemma}\label{projective}
+Let $K$ be a field and let $W$ be a Weierstrass curve over $K$. Let $P$ be a point in projective coordinates on $W$. Let $Q$ be a point in projective coordinates on $W$. Let $S$ be a rational point on $W$. If $Q$ is the inverse of $P$ in the group law and $S$ is the corresponding rational point of $P$, then the corresponding rational point of $Q$ equals the inverse of $S$ in the group law.
+\end{lemma}
+
+\section{Generators and modules}
+
+\begin{lemma}\label{serre}
+Let $I$ be a set. Let $u$ be a Serre generator over $I$. Let $i\in I$. If $u$ is the Cartan Serre generator at $i$, then the index of the Serre generator $u$ equals $i$. If $u$ is the positive Serre generator at $i$, then the index of the Serre generator $u$ equals $i$. If $u$ is the negative Serre generator at $i$, then the index of the Serre generator $u$ equals $i$.
+\end{lemma}
+
+\begin{lemma}\label{conv}
+Let $M$ be an additive abelian group. Let $u$ be an element of the convolution copy of $M$. Let $v$ be an element of the convolution copy of $M$ and let $x\in M$. If $v$ is the additive inverse of $u$ and $x$ is the underlying additive element of $u$, then the underlying additive element of $v$ equals $-x$.
+\end{lemma}
+
+\begin{lemma}\label{action}
+Let $R$ be a commutative ring and let $M$ be a module over $R$. Let $r\in R$ and let $u$ be an element of the evaluation module of $M$ at $r$. Let $v$ be an element of the evaluation module of $M$ at $r$ and let $x\in M$. If $v$ is the indeterminate times $u$ and $x$ is the underlying module element of $u$, then the underlying module element of $v$ equals $rx$.
+\end{lemma}
+
+\section{Forms}
+
+\begin{lemma}\label{isometry}
+Let $R$ be a commutative ring and let $M$ be a module over $R$. Let $(B_x)_{x\in M}$ be a family of maps from $M$ to $R$. Let $(C_x)_{x\in M}$ be a family of maps from $M$ to $R$. Let $f\colon M\to M$ be a map and let $a\in M$. If $f$ is a linear isometry of bilinear forms from $B$ to $C$, then $f(-a)=-f(a)$.
+\end{lemma}
+
+\begin{lemma}\label{isoequiv}
+Let $R$ be a commutative ring and let $M$ be a module over $R$. Let $(B_x)_{x\in M}$ be a family of maps from $M$ to $R$. Let $(C_x)_{x\in M}$ be a family of maps from $M$ to $R$. Let $f\colon M\to M$ be a map. If $f$ is an isometric equivalence of bilinear forms from $B$ to $C$, then $f$ is injective.
+\end{lemma}
+
+\begin{lemma}\label{quadratic}
+Let $R$ be a commutative ring and let $X$ be a quadratic module over $R$. Let $Y$ be a quadratic module over $R$. If $X$ is isomorphic as a quadratic module to $Y$, then $Y$ is isomorphic as a quadratic module to $X$.
+\end{lemma}
+
+\section{Algebras}
+
+\begin{lemma}\label{cotangent}
+Let $R$ be a commutative ring and let $A$ be a commutative algebra over $R$. Let $h$ be an element of the first relative cotangent homology of $A$ over $R$. Then the additive inverse of the additive inverse of $h$ equals $h$.
+\end{lemma}
+
+\begin{lemma}\label{quaternion}
+Let $R$ be a commutative ring and let $A$ be an algebra over $R$. Let $B$ be a quaternion basis in $A$ over $R$. Let $x,y\in A$. If $x$ is the first imaginary unit of $B$ and $y$ is the second imaginary unit of $B$, then $xy$ equals the third imaginary unit of $B$.
+\end{lemma}
+
+\begin{lemma}\label{multiplicative}
+Let $R$ be a normed commutative ring and let $A$ be an algebra over $R$. Let $n$ be a multiplicative algebra norm on $A$ over $R$. Let $a,b\in A$ and let $x,y\in\mathbb{R}$. If $x$ is the value of the multiplicative algebra norm $n$ at $a$ and $y$ is the value of the multiplicative algebra norm $n$ at $b$, then the value of the multiplicative algebra norm $n$ at $ab$ equals $xy$.
+\end{lemma}
+
+\end{document}

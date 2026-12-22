@@ -1,0 +1,5 @@
+tests/GapUnblockJB1939/article.tex:15:73: info: claim 0: \forall X\in \mathrm{Type},\ \operatorname{MetricSpace}(X)\Rightarrow \forall y\in \operatorname{JBTwoMetricCopiesOf}(X),\ \operatorname{twoMetricCopiesTest0}(y)
+tests/GapUnblockJB1939/article.tex:19:73: info: claim 1: \forall X\in \mathrm{Type},\ \operatorname{MetricSpace}(X)\Rightarrow \forall y\in \operatorname{JBTwoMetricCopiesOf}(X),\ \operatorname{twoMetricCopiesTest1}(y)
+tests/GapUnblockJB1939/article.tex: 0 definitions, 2 claims
+  results: 4 compiled, 0 failed, 0 prose (of 4)
+  all: 4 compiled, 0 failed, 0 prose (of 4)

@@ -1,0 +1,6 @@
+tests/GapIsomorphicAlgebraPresentations/article.tex:8:97: info: claim 0: \forall X\in \mathrm{Type},\ \operatorname{CommRing}(X)\Rightarrow \operatorname{PreEmptyPresentationByScalars}=\operatorname{EmptyPresentationByScalars}
+tests/GapIsomorphicAlgebraPresentations/article.tex:12:97: info: claim 1: \forall X\in \mathrm{Type},\ \operatorname{CommRing}(X)\Rightarrow \operatorname{SubEmptyPresentationByScalars}=\operatorname{EmptyPresentationByScalars}
+tests/GapIsomorphicAlgebraPresentations/article.tex:16:97: info: claim 2: \forall X\in \mathrm{Type},\ \operatorname{CommRing}(X)\Rightarrow \forall y\in \operatorname{AlgebraByScalarIsomorphism}(X),\ \operatorname{EmptySystemByPresentation}(\operatorname{EmptyPresentationByScalars}(y))=\operatorname{EmptySystemByScalars}(y)
+tests/GapIsomorphicAlgebraPresentations/article.tex: 0 definitions, 3 claims
+  results: 6 compiled, 0 failed, 0 prose (of 6)
+  all: 6 compiled, 0 failed, 0 prose (of 6)

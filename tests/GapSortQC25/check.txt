@@ -1,0 +1,17 @@
+tests/GapSortQC25/article.tex:15:34: info: claim 0: \forall x\in \operatorname{QCTheoryOf}\text{ with }\operatorname{TheoryUniversal}(x),\ \operatorname{TheoryUniversal}(x)
+tests/GapSortQC25/article.tex:18:1: info: defines \@n0 (n0)
+tests/GapSortQC25/article.tex:21:1: info: claim 1: \operatorname{LangOrdered}(\@n0)
+tests/GapSortQC25/article.tex:24:1: info: defines \@n1 (n1)
+tests/GapSortQC25/article.tex:27:1: info: claim 2: \operatorname{TheorySatisfiable}(\@n1)
+tests/GapSortQC25/article.tex:31:138: info: claim 3: \forall X\in \mathrm{Type},\ \operatorname{QFirstOrderStructure}(X)\Rightarrow \forall Y\in \mathrm{Type},\ \forall z\in \operatorname{QCFormulaOf}(Y),\ \forall s\in Y\to X\text{ with }\operatorname{FormulaRealize}(s)(z),\ \operatorname{FormulaRealize}(s)(\operatorname{FormulaIff}(z)(z))
+tests/GapSortQC25/article.tex:31:138: info: claim 3 is meaningful if: \forall X\in \mathrm{Type},\ \operatorname{QFirstOrderStructure}(X)\Rightarrow \forall Y\in \mathrm{Type},\ \forall z\in \operatorname{QCFormulaOf}(Y),\ \forall s\in Y\to X\text{ with }\operatorname{FormulaRealize}(s)(z),\ \operatorname{FormulaSameLang}(z)(z)
+tests/GapSortQC25/article.tex:35:109: info: claim 4: \forall X\in \mathrm{Type},\ \forall Y\in \mathrm{Type},\ \forall z\in X\to Y,\ \forall s\in \operatorname{QCFormulaOf}(X),\ \operatorname{FormulaLang}(\operatorname{FormulaRelabel}(s)(z))=\operatorname{FormulaLang}(s)
+tests/GapSortQC25/article.tex:39:73: info: claim 5: \forall X\in \mathrm{Type},\ \operatorname{QFirstOrderStructure}(X)\Rightarrow \forall y\in \operatorname{QCTheoryOf}\text{ with }y=\operatorname{CompleteTheory}((z\mapsto \top)),\ \operatorname{TheoryLang}(y)=\operatorname{LangOf}((z\mapsto \top))
+tests/GapSortQC25/article.tex:39:73: info: claim 5 is meaningful if: \forall X\in \mathrm{Type},\ \operatorname{QFirstOrderStructure}(X)\Rightarrow \forall y\in \operatorname{QCTheoryOf},\ \operatorname{WholeSet}(z\mapsto \top)\land (y=\operatorname{CompleteTheory}((z\mapsto \top))\Rightarrow \operatorname{WholeSet}(z\mapsto \top))
+tests/GapSortQC25/article.tex:42:1: info: defines \@n2 (n2)
+tests/GapSortQC25/article.tex:45:1: info: claim 6: \operatorname{TheorySatisfiable}(\@n2)
+tests/GapSortQC25/article.tex:49:110: info: claim 7: \forall x\in \operatorname{QCLanguageOf},\ \forall Y\in \mathrm{Type},\ \forall z\in Y\to \mathrm{Prop},\ \forall s\in \operatorname{QCTheoryOf}\text{ with }s=\operatorname{TheoryDistinct}(x)(z),\ \operatorname{TheoryDistinct}(x)(z)=s
+tests/GapSortQC25/article.tex: 3 definitions, 8 claims
+  results: 13 compiled, 0 failed, 0 prose (of 13)
+  text: 3 compiled, 0 failed, 0 prose (of 3)
+  all: 16 compiled, 0 failed, 0 prose (of 16)

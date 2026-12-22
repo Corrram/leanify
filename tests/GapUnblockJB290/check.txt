@@ -1,0 +1,5 @@
+tests/GapUnblockJB290/article.tex:15:85: info: claim 0: \forall X\in \mathrm{Type},\ \operatorname{MetricSpace}(X)\Rightarrow \operatorname{markedAmbient}=\operatorname{markedOriginal}
+tests/GapUnblockJB290/article.tex:19:45: info: claim 1: \forall X\in \mathrm{Type},\ \operatorname{MetricSpace}(X)\Rightarrow \forall y\in X,\ \operatorname{snowUnderlying}(\operatorname{snowExponentOne}(y))=y
+tests/GapUnblockJB290/article.tex: 0 definitions, 2 claims
+  results: 5 compiled, 0 failed, 0 prose (of 5)
+  all: 5 compiled, 0 failed, 0 prose (of 5)

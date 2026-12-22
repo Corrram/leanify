@@ -1,0 +1,52 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): The types that blocked rows of the ledger, team A (batch JA): Laurent polynomials and quaternions.
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Laurent polynomials and quaternions}
+
+Throughout, let $R$ be a commutative ring.
+
+\begin{lemma}\label{lmono}
+Let $f$ and $g$ be laurent polynomials over $R$. Let $m,n\in\mathbb{Z}$. If $f$ is the laurent monomial of degree $m$ over $R$ and $g$ is the laurent monomial of degree $n$ over $R$, then $fg$ is the laurent monomial of degree $m+n$ over $R$.
+\end{lemma}
+
+\begin{lemma}\label{lconst}
+Let $f$ and $g$ be laurent polynomials over $R$. Let $a,b\in R$. If $f$ is the constant laurent polynomial of $a$ and $g$ is the constant laurent polynomial of $b$, then $fg$ is the constant laurent polynomial of $ab$.
+\end{lemma}
+
+\begin{lemma}\label{lcoeff}
+Let $f$ and $g$ be laurent polynomials over $R$. Let $n\in\mathbb{Z}$. If $f$ is the laurent monomial of degree $n$ over $R$, then the laurent coefficient of $f$ at $n$ is $1$.
+\end{lemma}
+
+\begin{lemma}\label{lpoly}
+Let $p$ be a polynomial over $R$. Let $f$ be a laurent polynomial over $R$. Let $n\in\mathbb{N}$. If $f$ is the laurent form of $p$, then the laurent coefficient of $f$ at $n$ is the $n$th coefficient of $p$.
+\end{lemma}
+
+\begin{lemma}\label{lvalue}
+Let $f$ be a laurent polynomial over $R$. Let $a,u\in R$. If $u$ is invertible and $f$ is the constant laurent polynomial of $a$, then the laurent value of $f$ at $u$ is $a$.
+\end{lemma}
+
+\begin{lemma}\label{ldegree}
+Let $f$ be a laurent polynomial over $R$. Let $n\in\mathbb{Z}$. If $R$ is nontrivial and $f$ is the laurent monomial of degree $n$ over $R$, then the laurent degree of $f$ is $n$.
+\end{lemma}
+
+\begin{lemma}\label{qparts}
+Let $x$ be a quaternion over $R$. Let $y$ be a quaternion over $R$. Let $z$ be a quaternion over $R$. Let $a\in R$. If $a$ is the scalar part of the quaternion $x$ and $y$ is the scalar quaternion of $a$ and $z$ is the pure part of the quaternion $x$, then $y+z=x$.
+\end{lemma}
+
+\begin{lemma}\label{qnorm}
+Let $x$ be a quaternion over $R$. Let $y$ be a quaternion over $R$. Let $a,b\in R$. If $a$ is the reduced norm of the quaternion $x$ and $b$ is the reduced norm of the quaternion $y$, then the reduced norm of the quaternion $xy$ is $ab$.
+\end{lemma}
+
+\begin{lemma}\label{qconj}
+Let $x$ be a quaternion over $R$. Let $y$ be a quaternion over $R$. Let $a\in R$. If $y$ is the conjugate quaternion of $x$ and $a$ is the reduced norm of the quaternion $x$, then $xy$ is the scalar quaternion of $a$.
+\end{lemma}
+
+\end{document}

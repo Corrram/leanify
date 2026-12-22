@@ -1,0 +1,4 @@
+tests/GapListTreeData/article.tex:8:105: info: claim 0: \forall X\in \mathrm{Type},\ \forall y\in \operatorname{ListConstructorTree}(X),\ \forall z\in \operatorname{List}(X)\text{ with }z=\operatorname{ListConstructorContents}(y),\ \operatorname{ListConstructorBuild}(z)=y
+tests/GapListTreeData/article.tex: 0 definitions, 1 claims
+  results: 2 compiled, 0 failed, 0 prose (of 2)
+  all: 2 compiled, 0 failed, 0 prose (of 2)

@@ -1,0 +1,6 @@
+tests/GapLieImageTransport/article.tex:8:126: info: claim 0: \forall X\in \mathrm{Type},\ \operatorname{CommRing}(X)\Rightarrow \forall Y\in \mathrm{Type},\ \operatorname{LieRing}(Y)\land \operatorname{LieAlgebra}(X)(Y)\Rightarrow \operatorname{LieImageDataInduced}=\operatorname{LieImageDataDirect}
+tests/GapLieImageTransport/article.tex:12:126: info: claim 1: \forall X\in \mathrm{Type},\ \operatorname{CommRing}(X)\Rightarrow \forall Y\in \mathrm{Type},\ \operatorname{LieRing}(Y)\land \operatorname{LieAlgebra}(X)(Y)\Rightarrow \operatorname{LieImageDataInverse}=\operatorname{LieImageDataOriginal}
+tests/GapLieImageTransport/article.tex:16:126: info: claim 2: \forall X\in \mathrm{Type},\ \operatorname{CommRing}(X)\Rightarrow \forall Y\in \mathrm{Type},\ \operatorname{LieRing}(Y)\land \operatorname{LieAlgebra}(X)(Y)\Rightarrow \operatorname{LieImageDataOrder}=\operatorname{LieImageDataMap}
+tests/GapLieImageTransport/article.tex: 0 definitions, 3 claims
+  results: 9 compiled, 0 failed, 0 prose (of 9)
+  all: 9 compiled, 0 failed, 0 prose (of 9)

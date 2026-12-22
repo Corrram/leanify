@@ -1,0 +1,5 @@
+tests/GapUnblockJB1641/article.tex:15:86: info: claim 0: \forall X\in \mathrm{Type},\ \operatorname{TopologicalSpace}(X)\Rightarrow \forall y\in \operatorname{JBRestrictedChartLiftsOf}(X),\ \operatorname{restrictedChartLiftsSource}(y)
+tests/GapUnblockJB1641/article.tex:19:86: info: claim 1: \forall X\in \mathrm{Type},\ \operatorname{TopologicalSpace}(X)\Rightarrow \forall y\in \operatorname{JBRestrictedChartLiftsOf}(X),\ \operatorname{restrictedChartLiftsRecover}(y)
+tests/GapUnblockJB1641/article.tex: 0 definitions, 2 claims
+  results: 4 compiled, 0 failed, 0 prose (of 4)
+  all: 4 compiled, 0 failed, 0 prose (of 4)

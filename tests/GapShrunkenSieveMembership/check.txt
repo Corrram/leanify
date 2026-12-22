@@ -1,0 +1,5 @@
+tests/GapShrunkenSieveMembership/article.tex:10:70: info: claim 0: \forall X\in \mathrm{Type},\ \operatorname{SmallCategory}(X)\Rightarrow \forall y\in \operatorname{JFShSvMbQInputOf}(X)\text{ with }\operatorname{ShSvMbQSmall}(y),\ \operatorname{ShSvMbQOriginal}(y)
+tests/GapShrunkenSieveMembership/article.tex:14:70: info: claim 1: \forall X\in \mathrm{Type},\ \operatorname{SmallCategory}(X)\Rightarrow \forall y\in \operatorname{JFShSvMbQInputOf}(X)\text{ with }\operatorname{ShSvMbQOriginal}(y),\ \operatorname{ShSvMbQSmall}(y)
+tests/GapShrunkenSieveMembership/article.tex: 0 definitions, 2 claims
+  results: 4 compiled, 0 failed, 0 prose (of 4)
+  all: 4 compiled, 0 failed, 0 prose (of 4)

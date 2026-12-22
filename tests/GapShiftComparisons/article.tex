@@ -1,0 +1,34 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+\section{Functor comparisons and shifts}
+
+\begin{lemma}\label{zero}
+Let $C$ be a category and let $A$ be a shift presentation in $C$.
+Then $A$ is compatible with addition of zero on the right.
+\end{lemma}
+
+\begin{lemma}\label{adj}
+Let $C$ be a category and let $A$ be a parametrized adjunction over $C$.
+Then $A$ is bijective on hom sets at every parameter.
+\end{lemma}
+
+\begin{lemma}\label{twist}
+Let $C$ be a category and let $A$ be a bifunctor shift convention in $C$.
+Then $A$ is compatible with the commutation factor.
+\end{lemma}
+
+\begin{lemma}\label{single}
+Let $C$ be a category and let $D$ be a pretriangulated preadditive category with zero object.
+Let $F\colon C\to D$ be a shift-compatible functor family. Then $F$ is normalized at shift zero.
+\end{lemma}
+
+\begin{lemma}\label{bifunctor}
+Let $C$ be a preadditive category and let $A$ be an integrally shifted bifunctor in $C$.
+Then $A$ is compatible with shifts in the second variable.
+\end{lemma}
+
+\end{document}

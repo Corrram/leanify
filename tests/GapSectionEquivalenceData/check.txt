@@ -1,0 +1,5 @@
+tests/GapSectionEquivalenceData/article.tex:8:42: info: claim 0: \forall x\in \operatorname{PairedSection},\ \operatorname{SeparateSections}(\operatorname{CombineSections}(x))=x
+tests/GapSectionEquivalenceData/article.tex:12:38: info: claim 1: \forall x\in \operatorname{RangeImagePoint},\ \operatorname{MapToRange}(\operatorname{ReturnFromRange}(x))=x
+tests/GapSectionEquivalenceData/article.tex: 0 definitions, 2 claims
+  results: 4 compiled, 0 failed, 0 prose (of 4)
+  all: 4 compiled, 0 failed, 0 prose (of 4)

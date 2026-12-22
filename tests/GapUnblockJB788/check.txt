@@ -1,0 +1,9 @@
+tests/GapUnblockJB788/article.tex:15:77: info: claim 0: \forall X\in \mathrm{Type},\ \operatorname{NormedAddCommGroup}(X)\land \operatorname{NormedSpace}(\mathbb{R})(X)\Rightarrow \operatorname{productFstCont}=\operatorname{productFstLin}
+tests/GapUnblockJB788/article.tex:19:77: info: claim 1: \forall X\in \mathrm{Type},\ \operatorname{NormedAddCommGroup}(X)\land \operatorname{NormedSpace}(\mathbb{R})(X)\Rightarrow \operatorname{productSndCont}=\operatorname{productSndLin}
+tests/GapUnblockJB788/article.tex:23:77: info: claim 2: \forall X\in \mathrm{Type},\ \operatorname{NormedAddCommGroup}(X)\land \operatorname{NormedSpace}(\mathbb{R})(X)\Rightarrow \forall y\in \operatorname{JBProductMetricOf}(X),\ \operatorname{productRebuild}(y)
+tests/GapUnblockJB788/article.tex:27:77: info: claim 3: \forall X\in \mathrm{Type},\ \operatorname{NormedAddCommGroup}(X)\land \operatorname{NormedSpace}(\mathbb{R})(X)\Rightarrow \forall y\in \operatorname{JBProductMetricOf}(X),\ \operatorname{productUniform}(y)
+tests/GapUnblockJB788/article.tex:31:77: info: claim 4: \forall X\in \mathrm{Type},\ \operatorname{NormedAddCommGroup}(X)\land \operatorname{NormedSpace}(\mathbb{R})(X)\Rightarrow \forall y\in \operatorname{JBProductMetricOf}(X),\ \operatorname{productForget}(y)
+tests/GapUnblockJB788/article.tex:35:77: info: claim 5: \forall X\in \mathrm{Type},\ \operatorname{NormedAddCommGroup}(X)\land \operatorname{NormedSpace}(\mathbb{R})(X)\Rightarrow \forall y\in \operatorname{JBProductMetricOf}(X),\ \operatorname{productMaximum}(y)
+tests/GapUnblockJB788/article.tex: 0 definitions, 6 claims
+  results: 12 compiled, 0 failed, 0 prose (of 12)
+  all: 12 compiled, 0 failed, 0 prose (of 12)

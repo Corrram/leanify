@@ -1,0 +1,22 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): the types of topology, geometry, analysis and measure theory that entries of the ledger need (checkpoint 279, batch JB279)
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Stabilizers up to null sets}
+
+\begin{lemma}\label{multiplicative}
+Let $X$ be a measurable space and let $z$ be a multiplicative stabilizer test on $X$. Then $z$ is in the essential multiplicative stabilizer if and only if $z$ is unchanged almost everywhere under multiplication.
+\end{lemma}
+
+\begin{lemma}\label{additive}
+Let $X$ be a measurable space and let $z$ be an additive stabilizer test on $X$. Then $z$ is in the essential additive stabilizer if and only if $z$ is unchanged almost everywhere under translation.
+\end{lemma}
+
+\end{document}

@@ -1,0 +1,55 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+\section{Open normal subgroups}
+
+\begin{lemma}\label{open}
+Let $G$ be a topological group and let $U$ be an element of the poset of open normal subgroups of $G$. Then the carrier of $U$ is closed.
+\end{lemma}
+
+\begin{lemma}\label{openadd}
+Let $G$ be a topological additive group and let $U$ be an element of the poset of open normal additive subgroups of $G$. Then the carrier of $U$ is closed.
+\end{lemma}
+
+\section{Generators and characters}
+
+\begin{lemma}\label{basis}
+Let $G$ be a group and let $I$ be a set. Let $B$ be a free group basis of $G$ indexed by $I$. Let $i,j\in I$. If the basis element of $B$ at $i$ equals the basis element of $B$ at $j$, then $i=j$.
+\end{lemma}
+
+\begin{lemma}\label{addbasis}
+Let $G$ be an additive group and let $I$ be a set. Let $B$ be a free additive group basis of $G$ indexed by $I$. Let $i,j\in I$. If the basis element of $B$ at $i$ equals the basis element of $B$ at $j$, then $i=j$.
+\end{lemma}
+
+\begin{lemma}\label{character}
+Let $A$ be an additive abelian group and let $c$ be an element of the character module of $A$. Let $x,y\in A$. If $x$ lies in the kernel of the additive character $c$ and $y$ lies in the kernel of the additive character $c$, then $x-y$ lies in the kernel of the additive character $c$.
+\end{lemma}
+
+\section{Transformations}
+
+\begin{lemma}\label{linear}
+Let $K$ be a field and let $V$ be a finite-dimensional vector space over $K$. Let $f$ be an element of the special linear group of $V$ over $K$. Let $x,y\in V$. If the image of $x$ under the special linear transformation $f$ equals the image of $y$ under the special linear transformation $f$, then $x=y$.
+\end{lemma}
+
+\begin{lemma}\label{wreath}
+Let $D$ and $G$ be groups. Let $x$ be an element of the regular wreath product of $D$ with $G$. Let $g\in G$. If $g$ is the acting component of $x$, then the acting component of the inverse of $x$ equals $g^{-1}$.
+\end{lemma}
+
+\begin{lemma}\label{absolute}
+Let $K$ be a field and let $v\colon K\to\mathbb{R}$ be a map. Let $x$ be an element of the normed field attached to $v$. Let $a\in K$. If $a$ is the underlying field element of $x$, then the norm of $x$ equals $v(a)$.
+\end{lemma}
+
+\section{Translations}
+
+\begin{lemma}\label{translation}
+Let $G$ and $H$ be additive groups and let $f\colon G\to H$ be a map. Let $a,x\in G$ and let $b\in H$. If $f$ is equivariant for the translations by $a$ and $b$, then $f(x+a)=f(x)+b$.
+\end{lemma}
+
+\begin{lemma}\label{bijection}
+Let $G$ and $H$ be additive groups and let $f\colon G\to H$ be a map. Let $a\in G$ and let $b\in H$. If $f$ is a conjugacy between the translations by $a$ and $b$, then $f$ is injective.
+\end{lemma}
+
+\end{document}

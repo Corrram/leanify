@@ -1,0 +1,30 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): Simplicial objects, triangulated and derived categories, spectral objects (agent JE): Cech nerves and augmented objects.
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Homological algebra, batch JE: Cech nerves and augmented objects}
+
+\begin{lemma}\label{cechdrop}
+Let $C$ be a category. Let $X,Y\in C$. Let $f\colon X\to Y$ be a morphism. Let $S$ be a simplicial object in $C$. Suppose that $f$ admits a Cech nerve. Suppose that $S$ is the cech nerve of $f$. Then the underlying simplicial object of the augmented cech nerve of $f$ is isomorphic to $S$. Then the augmentation object of the augmented cech nerve of $f$ is isomorphic as an object to $Y$. Then $S(0)$ is isomorphic as an object to $X$.
+\end{lemma}
+
+\begin{lemma}\label{conervedrop}
+Let $C$ be a category. Let $X,Y\in C$. Let $f\colon X\to Y$ be a morphism. Let $S$ be a cosimplicial object in $C$. Suppose that $f$ admits a Cech conerve. Suppose that $S$ is the cech conerve of $f$. Then the underlying cosimplicial object of the augmented cech conerve of $f$ is isomorphic to $S$. Then the augmentation object of the augmented cech conerve of $f$ is isomorphic as an object to $X$. Then $S^0$ is isomorphic as an object to $Y$.
+\end{lemma}
+
+\begin{lemma}\label{augeq}
+Let $C$ be a category. Let $X$ be an augmented simplicial object in $C$. Let $S$ be a simplicial object in $C$. Let $n$, $i$ and $j$ be nonnegative integers with $i\le n+1$ and $j\le n+1$. Let $P,Q,R\in C$. Let $d,e\colon P\to Q$ and $a\colon Q\to R$ be morphisms. Suppose that $S$ is the underlying simplicial object of $X$. Suppose that the face morphism of $S$ into degree $n$ with index $i$ is equal to $d$. Suppose that the face morphism of $S$ into degree $n$ with index $j$ is equal to $e$. Suppose that the augmentation of $X$ in degree $n$ is equal to $a$. Then $a\circ d=a\circ e$.
+\end{lemma}
+
+\begin{lemma}\label{coaugeq}
+Let $C$ be a category. Let $Y$ be an augmented cosimplicial object in $C$. Let $S$ be a cosimplicial object in $C$. Let $n$, $i$ and $j$ be nonnegative integers with $i\le n+1$ and $j\le n+1$. Let $P,Q,R\in C$. Let $a\colon P\to Q$ and $d,e\colon Q\to R$ be morphisms. Suppose that $S$ is the underlying cosimplicial object of $Y$. Suppose that the coface morphism of $S$ from degree $n$ with index $i$ is equal to $d$. Suppose that the coface morphism of $S$ from degree $n$ with index $j$ is equal to $e$. Suppose that the augmentation of $Y$ in degree $n$ is equal to $a$. Then $d\circ a=e\circ a$.
+\end{lemma}
+
+\end{document}

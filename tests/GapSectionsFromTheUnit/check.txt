@@ -1,0 +1,5 @@
+tests/GapSectionsFromTheUnit/article.tex:8:91: info: claim 0: \forall X\in \mathrm{Type},\ \operatorname{SmallCategory}(X)\Rightarrow \operatorname{SectionFromComposite}=\operatorname{SectionViaMap}
+tests/GapSectionsFromTheUnit/article.tex:12:91: info: claim 1: \forall X\in \mathrm{Type},\ \operatorname{SmallCategory}(X)\Rightarrow \operatorname{SectionViaFunctor}=\operatorname{SectionViaMap}
+tests/GapSectionsFromTheUnit/article.tex: 0 definitions, 2 claims
+  results: 4 compiled, 0 failed, 0 prose (of 4)
+  all: 4 compiled, 0 failed, 0 prose (of 4)

@@ -1,0 +1,7 @@
+tests/GapExactTriangleComponents/article.tex:8:52: info: claim 0: \forall x\in \operatorname{JBSingleTriangleIso},\ \operatorname{JBSingleTriangleIsoProperty}(x)
+tests/GapExactTriangleComponents/article.tex:12:46: info: claim 1: \forall x\in \operatorname{JBTriangleMorphism0},\ \operatorname{JBTriangleMorphism0Property}(x)
+tests/GapExactTriangleComponents/article.tex:16:47: info: claim 2: \forall x\in \operatorname{JBTriangleMorphism1},\ \operatorname{JBTriangleMorphism1Property}(x)
+tests/GapExactTriangleComponents/article.tex:20:53: info: claim 3: \forall x\in \operatorname{JBPlusDerivedComparison},\ \operatorname{JBPlusDerivedComparisonProperty}(x)
+tests/GapExactTriangleComponents/article.tex: 0 definitions, 4 claims
+  results: 8 compiled, 0 failed, 0 prose (of 8)
+  all: 8 compiled, 0 failed, 0 prose (of 8)

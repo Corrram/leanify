@@ -1,0 +1,7 @@
+tests/GapFreeGroupBasisChanges/article.tex:8:85: info: claim 0: \forall X\in \mathrm{Type},\ \operatorname{Group}(X)\land \operatorname{IsFreeGroup}(X)\Rightarrow \operatorname{MulBasisChangeValue}=\operatorname{MulBasisChangeExplicit}
+tests/GapFreeGroupBasisChanges/article.tex:12:85: info: claim 1: \forall X\in \mathrm{Type},\ \operatorname{Group}(X)\land \operatorname{IsFreeGroup}(X)\Rightarrow \operatorname{MulBasisChangeRev}=\operatorname{MulBasisChangeExplicit}
+tests/GapFreeGroupBasisChanges/article.tex:16:103: info: claim 2: \forall X\in \mathrm{Type},\ \operatorname{AddGroup}(X)\land \operatorname{IsFreeAddGroup}(X)\Rightarrow \operatorname{AddBasisChangeValue}=\operatorname{AddBasisChangeExplicit}
+tests/GapFreeGroupBasisChanges/article.tex:20:103: info: claim 3: \forall X\in \mathrm{Type},\ \operatorname{AddGroup}(X)\land \operatorname{IsFreeAddGroup}(X)\Rightarrow \operatorname{AddBasisChangeRev}=\operatorname{AddBasisChangeExplicit}
+tests/GapFreeGroupBasisChanges/article.tex: 0 definitions, 4 claims
+  results: 12 compiled, 0 failed, 0 prose (of 12)
+  all: 12 compiled, 0 failed, 0 prose (of 12)

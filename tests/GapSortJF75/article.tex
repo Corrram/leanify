@@ -1,0 +1,34 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): Rows about open covers, rational maps, Weierstrass curves, sieves and sheaves (agent JF, checkpoint 5): Open covers of schemes.
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Covers, curves and sheaves, batch JF: Open covers of schemes}
+
+\begin{lemma}\label{chosencover}
+Let $X$ be a scheme. The chosen affine open cover of $X$ is affine.
+\end{lemma}
+
+\begin{lemma}\label{affinerefinement}
+Let $X$ be a scheme. Let $E$ be an open cover of $X$. The affine refinement of $E$ is affine. The affine refinement of $E$ is finer than $E$. If $E$ is finite and affine, then $X$ is quasi-compact. The sink of the members of $E$ is quasi-compact.
+\end{lemma}
+
+\begin{lemma}\label{finitesubcover}
+Let $X$ be a scheme. Let $E$ and $F$ be open covers of $X$. If $X$ is quasi-compact and $F$ is the finite subcover of $E$, then $F$ is finite. If $X$ is quasi-compact and $F$ is the finite subcover of $E$, then $F$ is finer than $E$. The common refinement of $E$ and $F$ is finer than $E$ and finer than $F$. If $E$ and $F$ are finite, then the common refinement of $E$ and $F$ is finite. If $E$ and $F$ are finite, then the disjoint union of $E$ and $F$ is finite. The disjoint union of $E$ and $F$ is affine if and only if $E$ and $F$ are affine.
+\end{lemma}
+
+\begin{lemma}\label{disjointunion}
+Let $X$ be a scheme. Let $E$, $F$ and $G$ be open covers of $X$. If $G$ is the disjoint union of $E$ and $F$, then $E$ is finer than $G$. If $E$ is finer than $F$ and $F$ is finer than $G$, then $E$ is finer than $G$.
+\end{lemma}
+
+\begin{lemma}\label{finestcommon}
+Let $X$ be a scheme. Let $E$, $F$ and $G$ be open covers of $X$. Let $H$ be an open cover of $X$. If $H$ is the common refinement of $E$ and $F$, $G$ is finer than $E$ and $G$ is finer than $F$, then $G$ is finer than $H$.
+\end{lemma}
+
+\end{document}

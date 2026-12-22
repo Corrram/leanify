@@ -1,0 +1,5 @@
+tests/GapCocommutativeStructureMaps/article.tex:8:53: info: claim 0: \forall x\in \operatorname{JBBialgebraComultiplication},\ \operatorname{JBBialgebraComultiplicationProperty}(x)
+tests/GapCocommutativeStructureMaps/article.tex:12:49: info: claim 1: \forall x\in \operatorname{JBCoalgebraGroupLike},\ \operatorname{JBCoalgebraGroupLikeProperty}(x)
+tests/GapCocommutativeStructureMaps/article.tex: 0 definitions, 2 claims
+  results: 4 compiled, 0 failed, 0 prose (of 4)
+  all: 4 compiled, 0 failed, 0 prose (of 4)

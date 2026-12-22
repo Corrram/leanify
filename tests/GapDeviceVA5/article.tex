@@ -1,0 +1,25 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): Homomorphisms of Lie modules, of graphs and of relations, said through the map (stage `devices`, 2026-12); an isomorphism of graphs is a bijection that is adjacency-embedding.
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Homomorphisms of Lie modules, of graphs and of relations, batch VA}
+
+\begin{lemma}\label{liemodulehom}
+Let $R$ be a commutative ring, let $L$ be a Lie algebra over $R$, let $M$ be a module over $R$ and a Lie ring module over $L$, and let $N$ be a module over $R$ and a Lie ring module over $L$. Let $f\colon M\to N$ be a map. If $f$ is a lie module homomorphism, then $f(0)=0$.
+\end{lemma}
+
+\begin{lemma}\label{graphhom}
+Let $V$ and $W$ be sets, let $G$ be a simple graph on $V$, let $H$ be a simple graph on $W$ and let $f\colon V\to W$ be a map.
+If $f$ is adjacency-embedding for $G$ and $H$, then $f$ is adjacency-preserving for $G$ and $H$.
+If $f$ is adjacency-embedding for $G$ and $H$, then $f$ is injective.
+Let $r$ be a relation on $V$, let $s$ be a relation on $W$ and let $x,y\in V$. Suppose that $f$ is relation-preserving for $r$ and $s$. If $r(x,y)$, then $s(f(x),f(y))$.
+\end{lemma}
+
+\end{document}

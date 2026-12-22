@@ -1,0 +1,10 @@
+tests/GapUnblockJA37/article.tex:17:39: info: claim 0: \forall X\in \mathrm{Type},\ \operatorname{Field}(X)\land \operatorname{LinearOrder}(X)\land \operatorname{IsStrictOrderedRing}(X)\land \operatorname{FloorRing}(X)\Rightarrow \forall y\in X,\ \forall z\in X,\ 0<y\land y<1\Rightarrow z=\operatorname{JACFRemainder}(y)(1)\Rightarrow 0\le z\land z<1
+tests/GapUnblockJA37/article.tex:17:39: info: claim 0 is meaningful if: \forall X\in \mathrm{Type},\ \operatorname{Field}(X)\land \operatorname{LinearOrder}(X)\land \operatorname{IsStrictOrderedRing}(X)\land \operatorname{FloorRing}(X)\Rightarrow \forall y\in X,\ \forall z\in X,\ 0<y\land y<1\Rightarrow \operatorname{JAHasCFStep}(y)(1)
+tests/GapUnblockJA37/article.tex:21:42: info: claim 1: \forall X\in \mathrm{Type},\ \operatorname{Field}(X)\land \operatorname{LinearOrder}(X)\land \operatorname{IsStrictOrderedRing}(X)\land \operatorname{FloorRing}(X)\Rightarrow \forall y\in X,\ \forall z\in X,\ 0\le y\land y<1\Rightarrow z=\operatorname{JACFRemainder}(y)(0)\Rightarrow z=y
+tests/GapUnblockJA37/article.tex:21:42: info: claim 1 is meaningful if: \forall X\in \mathrm{Type},\ \operatorname{Field}(X)\land \operatorname{LinearOrder}(X)\land \operatorname{IsStrictOrderedRing}(X)\land \operatorname{FloorRing}(X)\Rightarrow \forall y\in X,\ \forall z\in X,\ 0\le y\land y<1\Rightarrow \operatorname{JAHasCFStep}(y)(0)
+tests/GapUnblockJA37/article.tex:25:96: info: claim 2: \forall x\in \mathbb{C},\ \forall y\in \mathbb{C},\ \operatorname{JAGaussianInteger}(x)\Rightarrow \operatorname{JAGaussianInteger}(y)\Rightarrow x\,y=1\Rightarrow \lvert x\rvert=1
+tests/GapUnblockJA37/article.tex:29:24: info: claim 3: \forall x\in \mathbb{C}\text{ with }\operatorname{JAGaussianInteger}(x)\land \lvert x\rvert<1,\ x=0
+tests/GapUnblockJA37/article.tex: 0 definitions, 4 claims
+  text: 1 compiled, 0 failed, 0 prose (of 1)
+  results: 11 compiled, 0 failed, 0 prose (of 11)
+  all: 12 compiled, 0 failed, 0 prose (of 12)

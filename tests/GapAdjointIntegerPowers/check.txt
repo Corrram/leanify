@@ -1,0 +1,5 @@
+tests/GapAdjointIntegerPowers/article.tex:8:41: info: claim 0: \forall x\in \operatorname{JBPositiveLogBase},\ \operatorname{JBPositiveLogBaseProperty}(x)
+tests/GapAdjointIntegerPowers/article.tex:12:47: info: claim 1: \forall x\in \operatorname{JBNonnegRationalChoice},\ \operatorname{JBNonnegRationalChoiceProperty}(x)
+tests/GapAdjointIntegerPowers/article.tex: 0 definitions, 2 claims
+  results: 4 compiled, 0 failed, 0 prose (of 4)
+  all: 4 compiled, 0 failed, 0 prose (of 4)

@@ -1,0 +1,5 @@
+tests/GapTileSymmetriesData/article.tex:8:25: info: claim 0: \forall x\in \operatorname{TilePrototype},\ \operatorname{PrototypeFootprint}(\operatorname{FullTileSymmetry}(x))=\operatorname{PrototypeFootprint}(x)
+tests/GapTileSymmetriesData/article.tex:12:27: info: claim 1: \forall x\in \operatorname{TilePlacement},\ \operatorname{PlacementClass}(\operatorname{TileAtIdentity}(x))=\operatorname{SpecifiedMotions}(\operatorname{PlacementPrototype}(x))
+tests/GapTileSymmetriesData/article.tex: 0 definitions, 2 claims
+  results: 4 compiled, 0 failed, 0 prose (of 4)
+  all: 4 compiled, 0 failed, 0 prose (of 4)

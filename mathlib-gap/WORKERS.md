@@ -28,7 +28,7 @@ Read this guide once, then [README.md](README.md) (the ledger's columns), then t
 
 - `Leanify/Library/Types.lean`: only the lists inside your open segment `namespace SegX`
   (replace `:= []` by your entries; the comments `«SegX: …»` name each list).
-- `Leanify/Library/TypesModel.lean`: your imports after `-- «SegX: imports»` (before the
+- `Leanify/Library/TypesModel/Base.lean`: your imports after `-- «SegX: imports»` (before the
   comment that closes the imports of the segment), and your Lean meanings after
   `-- «SegX: meanings»`, after what earlier rounds wrote there, before `-- (end of segment X)`.
 - `lakefile.toml`: your libraries in the region `# «SegX: test articles»` (the helper below
@@ -65,7 +65,7 @@ over `Q` (`Module Q P`). Built types: `POL` (polynomials over `P`), `GR` (simple
   `args := [.par 1], argNeeds := [11]` for a class over a second type (`Algebra Q P`, see
   `bialgebra`); `carried := [.mul]`/`[.add]`/`[.le]` for a class that carries the notation.
   **A class must be a class of Lean**: Mathlib's predicates of a type that are `def`s
-  (`IsMulTorsion`, `Monoid.ExponentExists`) get a class of their own in `TypesModel.lean`
+  (`IsMulTorsion`, `Monoid.ExponentExists`) get a class of their own in `TypesModel/Base.lean`
   (`class IsMulTorsionType (α : Type) [Monoid α] : Prop where out : IsMulTorsion α`, see that one)
   and the entry names it. A class with a universe parameter for other types (`HasRankNullity`)
   is fixed the same way (`HasRankNullityType`). `grep 'lean := w!"Name"' Leanify/Library/Types.lean`
@@ -74,7 +74,7 @@ over `Q` (`Module Q P`). Built types: `POL` (polynomials over `P`), `GR` (simple
   `(P ⟶ P ⟶ .prop, w!"#1\\lessdot #2", w!"Leanify.Types.CovByOf", [cls 31])`,
   `(PQ ⟶ .prop, w!"\\operatorname{DenseRange}", w!"Leanify.Types.HasDenseRange", [cls 13 Q])`,
   `(.real ⟶ SP ⟶ SP, w!"\\operatorname{thickening}", w!"Leanify.Types.thickeningOf", [cls 196])`.
-  The Lean name is a wrapper in `TypesModel.lean`, an `abbrev` with the classes as instance
+  The Lean name is a wrapper in `TypesModel/Base.lean`, an `abbrev` with the classes as instance
   arguments in the order of the list, sets as `α → Prop` (`Set α`), numbers as `ℝ`:
   `abbrev CovByOf [LT α] (a b : α) : Prop := a ⋖ b`,
   `noncomputable abbrev floorOf [Ring α] [LinearOrder α] [FloorRing α] (x : α) : ℝ := ((⌊x⌋ : ℤ) : ℝ)`;
@@ -218,7 +218,7 @@ They are not `types`: each is a constant of a field that `\usepackage{leanify}` 
   `<Field>Model.lean`; `Leanify/Library/Fields.lean` lists the groups), the imports of
   `tests/Default/Article.lean` and `tests/Fields/Article.lean`, its own test articles (region
   `# «Numbers: test articles»` of `lakefile.toml`, template `tests/GapNumbers`). No other worker
-  writes these files. It does not write `Types.lean`, `TypesModel.lean` or `Fields.lean`.
+  writes these files. It does not write `Types.lean`, `TypesModel/Base.lean` or `Fields.lean`.
 - **How a field is written**: read the field's file. Its constants are lists by position
   (`consts`, `constNames`, `constLean`, `modules`): append at the end of each list, never in the
   middle (the indices of the symbols and notions are positions). A function of natural numbers

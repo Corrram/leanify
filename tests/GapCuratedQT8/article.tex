@@ -1,0 +1,42 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab={types,complex}]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): the types of topology, geometry, analysis and measure theory that the curated rows of Mathlib need (agent QT, batch QT1)
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Curated types}
+
+\begin{lemma}\label{characteristicfunctional}
+Let $E$ be a Borel real normed space. Let $\mu$ be a zero-or-probability measure on $E$ and let $f\colon E\to\mathbb{R}$ be a map with $f(x)=0$ for every $x\in E$. Let $s$ be the characteristic functional of $\mu$ at $f$. Then $ss=s$.
+\end{lemma}
+
+\begin{lemma}\label{fouriermonomial}
+Let $x$ and $T$ be real numbers with $T>0$. Let $z$ be the fourier monomial of degree $0$ and period $T$ at $x$. Then $z=1$.
+\end{lemma}
+
+\begin{lemma}\label{circlepoint}
+Let $T$ be a real number with $T>0$. Let $z$ be the circle point of $0$ for the period $T$. Then $z=1$.
+\end{lemma}
+
+\begin{lemma}\label{tempereddistribution}
+Let $E$ be a Borel euclidean inner product space. Let $T$ be a tempered distribution on $E$ and let $f\colon E\to\mathbb{C}$ be a schwartz function. Let $g\colon E\to\mathbb{C}$ be a map with $g(x)=-f(x)$ for every $x\in E$. Then $T(g)=-T(f)$.
+\end{lemma}
+
+\begin{lemma}\label{temperedproduct}
+Let $E$ be a Borel euclidean inner product space. Let $T$ be a tempered distribution on $E$. Let $g\colon E\to\mathbb{C}$ be a map with $g(x)=1$ for every $x\in E$. Let $S$ be the product of the function $g$ and the tempered distribution $T$. Then $S$ is a tempered distribution on $E$.
+\end{lemma}
+
+\begin{lemma}\label{temperedmultiplier}
+Let $E$ be a Borel euclidean inner product space. Let $T$ be a tempered distribution on $E$. Let $g\colon E\to\mathbb{C}$ be a map with $g(x)=1$ for every $x\in E$. Let $S$ be the fourier multiplier with symbol $g$ of the tempered distribution $T$. Then $S$ is a tempered distribution on $E$.
+\end{lemma}
+
+\begin{lemma}\label{temperedoffunction}
+Let $E$ be a Borel euclidean inner product space. Let $\mu$ be a measure on $E$, let $g\colon E\to\mathbb{C}$ be a map with $g(x)=0$ for every $x\in E$ and let $p\ge1$ be a real number. If $\mu$ is of temperate growth, then the tempered distribution of the function $g$ with exponent $p$ under $\mu$ is a tempered distribution on $E$.
+\end{lemma}
+
+\end{document}

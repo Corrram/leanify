@@ -1,0 +1,6 @@
+tests/GapEtaleSchemeArrows/article.tex:8:40: info: claim 0: \forall x\in \operatorname{JBEtaleSchemeBundle},\ \operatorname{JBEtaleSchemeBundleProperty}(x)
+tests/GapEtaleSchemeArrows/article.tex:12:40: info: claim 1: \forall x\in \operatorname{JBEtaleArrowFull},\ \operatorname{JBEtaleArrowFullProperty}(x)
+tests/GapEtaleSchemeArrows/article.tex:16:38: info: claim 2: \forall x\in \operatorname{JBEtaleObjectInduction},\ \operatorname{JBEtaleObjectInductionProperty}(x)
+tests/GapEtaleSchemeArrows/article.tex: 0 definitions, 3 claims
+  results: 6 compiled, 0 failed, 0 prose (of 6)
+  all: 6 compiled, 0 failed, 0 prose (of 6)

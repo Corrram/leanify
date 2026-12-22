@@ -1,0 +1,5 @@
+tests/GapAdditiveCharacterSums/article.tex:8:102: info: claim 0: \forall X\in \mathrm{Type},\ \operatorname{CommMonoid}(X)\Rightarrow \forall y\in \operatorname{AdditiveCharacterSystem}(X),\ \operatorname{RestrictToSummands}(\operatorname{CharacterOnDirectSum}(y))=y
+tests/GapAdditiveCharacterSums/article.tex:12:99: info: claim 1: \forall X\in \mathrm{Type},\ \operatorname{CommMonoid}(X)\Rightarrow \operatorname{DoubleDualCharacterValue}=\operatorname{DirectCharacterValue}
+tests/GapAdditiveCharacterSums/article.tex: 0 definitions, 2 claims
+  results: 4 compiled, 0 failed, 0 prose (of 4)
+  all: 4 compiled, 0 failed, 0 prose (of 4)

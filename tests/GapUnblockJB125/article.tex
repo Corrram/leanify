@@ -1,0 +1,26 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): the types of topology, geometry, analysis and measure theory that entries of the ledger need (checkpoint 21, batch JB21)
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Charts and diffeologies}
+
+\begin{lemma}\label{charts}
+Let $X$ be a set and let $A$ be a real chart atlas on $X$. Then $A$ is defined at each point in the chart chosen there.
+\end{lemma}
+
+\begin{lemma}\label{plots}
+Let $X$ be a set and let $D$ be a diffeology on $X$. Then $D$ is equipped with all constant plots.
+\end{lemma}
+
+\begin{lemma}\label{localplots}
+Let $X$ be a set and let $D$ be a system of local plots on $X$. Then $D$ is equipped with all constant global plots.
+\end{lemma}
+
+\end{document}

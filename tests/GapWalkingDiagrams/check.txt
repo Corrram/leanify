@@ -1,0 +1,5 @@
+tests/GapWalkingDiagrams/article.tex:10:143: info: claim 0: \forall x\in \operatorname{JFCatSmallOf},\ \forall y\in \operatorname{JFMulticospanShapeOf}\text{ with }x=\operatorname{WalkingMulticospan}(y),\ \operatorname{CatHasObj}(x)\Leftrightarrow \operatorname{MulticospanHasIndex}(y)
+tests/GapWalkingDiagrams/article.tex:14:139: info: claim 1: \forall x\in \operatorname{JFCatSmallOf},\ \forall y\in \operatorname{JFMultispanShapeOf}\text{ with }x=\operatorname{WalkingMultispan}(y),\ \operatorname{CatHasObj}(x)\Leftrightarrow \operatorname{MultispanHasIndex}(y)
+tests/GapWalkingDiagrams/article.tex: 0 definitions, 2 claims
+  results: 8 compiled, 0 failed, 0 prose (of 8)
+  all: 8 compiled, 0 failed, 0 prose (of 8)

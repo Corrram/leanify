@@ -1,0 +1,21 @@
+import Leanify.Meta
+import Leanify.Library.Fields
+
+/-! # `article.tex`, compiled
+
+A test of entries of the field `types` added from the ledger of what Mathlib has
+(`mathlib-gap/ledger.tsv`): Rows about the categories of modules and algebras, changes of variables and projective spectra (agent JF, checkpoint 3): Bialgebras and their categories.
+Regenerate the pin with
+
+    lake exe leanify prepare tests/GapSortJF45/article.tex --lean tests/GapSortJF45/Compiled.lean
+
+and then `lake build`. -/
+
+set_option maxRecDepth 100000
+set_option maxHeartbeats 0
+
+/-- The vocabulary of the article: the core and the field `types`. -/
+def GapSortJF45.vocabulary : Leanify.Vocab :=
+  Leanify.Fields.select ["types"]
+
+#leanify_article GapSortJF45 "article.tex" "fnv1a64:1311952b9ff84f00" with GapSortJF45.vocabulary

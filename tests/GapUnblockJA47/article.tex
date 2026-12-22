@@ -1,0 +1,44 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): The types that blocked rows of the ledger, team A (batch JA, checkpoint 3): Rays and divisible hulls.
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Rays and divisible hulls}
+
+Throughout, let $K$ be an ordered field and let $V$ be a vector space over $K$.
+
+\begin{lemma}\label{raysame}
+Let $r$ be a ray in $V$ over $K$. Let $s$ be a ray in $V$ over $K$. Let $v,w\in V$ and let $c\in K$. Suppose that $c>0$ and $w=cv$. If $r$ is spanned by the vector $v$ and $s$ is spanned by the vector $w$, then $r=s$.
+\end{lemma}
+
+\begin{lemma}\label{rayneg}
+Let $r$ be a ray in $V$ over $K$. Let $s$ be a ray in $V$ over $K$. Let $v\in V$. If $r$ is spanned by the vector $v$ and $s$ is spanned by the vector $-v$, then $s=-r$.
+\end{lemma}
+
+\begin{lemma}\label{rayopp}
+Let $r$ be a ray in $V$ over $K$. Then $-r\ne r$.
+\end{lemma}
+
+\begin{lemma}\label{raychosen}
+Let $r$ be a ray in $V$ over $K$. Let $v$ be the chosen vector on the ray $r$. Then $r$ is spanned by the vector $v$.
+\end{lemma}
+
+\begin{lemma}\label{dhhalf}
+Let $M$ be an additive abelian group. Let $x$ be an element of the divisible hull of $M$. Let $y$ be an element of the divisible hull of $M$. Let $m\in M$. If $x$ is the fraction with numerator $m$ and denominator $2$ in the divisible hull and $y$ is the fraction with numerator $m$ and denominator $1$ in the divisible hull, then $x+x=y$.
+\end{lemma}
+
+\begin{lemma}\label{dhtorsion}
+Let $M$ be an additive abelian group. Let $x$ be an element of the divisible hull of $M$. Let $y$ be an element of the divisible hull of $M$. Let $m\in M$ and let $k,n\in\mathbb{N}$. Suppose that $k>0$ and $n>0$. Suppose that $km=0$. If $x$ is the fraction with numerator $m$ and denominator $n$ in the divisible hull, then $x+y=y$.
+\end{lemma}
+
+\begin{lemma}\label{dhorder}
+Let $A$ be a linearly ordered additive abelian group. Let $a,b\in A$ and let $n\in\mathbb{N}$. Suppose that $n>0$ and $a\le b$. Let $x$ be an element of the divisible hull of $A$. Let $y$ be an element of the divisible hull of $A$. If $x$ is the fraction with numerator $a$ and denominator $n$ in the divisible hull and $y$ is the fraction with numerator $b$ and denominator $n$ in the divisible hull, then $x\le y$.
+\end{lemma}
+
+\end{document}

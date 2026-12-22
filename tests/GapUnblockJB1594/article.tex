@@ -1,0 +1,22 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): the types of topology, geometry, analysis and measure theory that entries of the ledger need (checkpoint 709, batch JB709)
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{The least neighborhood of the empty compact set}
+
+\begin{lemma}\label{point}
+Let $E$ be a topological space and let $z$ be an empty compact neighborhood sample on $E$. Then the least empty neighborhood of $z$ equals the empty neighborhood carrier of $z$.
+\end{lemma}
+
+\begin{lemma}\label{initial}
+Let $E$ be a topological space and let $z$ be an empty compact neighborhood sample on $E$. Then $z$ is compatible with least neighborhood inclusion.
+\end{lemma}
+
+\end{document}

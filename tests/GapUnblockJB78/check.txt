@@ -1,0 +1,5 @@
+tests/GapUnblockJB78/article.tex:15:71: info: claim 0: \forall X\in \mathrm{Type},\ \operatorname{TopologicalSpace}(X)\Rightarrow \forall Y\in \mathrm{Type},\ \operatorname{TopologicalSpace}(Y)\Rightarrow \forall z\in X\to Y\text{ with }\operatorname{Continuous}(z),\ \operatorname{pathContinuous}(z)
+tests/GapUnblockJB78/article.tex:19:74: info: claim 1: \forall x\in \operatorname{JBPathCategoryOf},\ \operatorname{arcTopology}(\operatorname{arcUnderlying}(\operatorname{arcReplacement}(x)))
+tests/GapUnblockJB78/article.tex: 0 definitions, 2 claims
+  results: 5 compiled, 0 failed, 0 prose (of 5)
+  all: 5 compiled, 0 failed, 0 prose (of 5)

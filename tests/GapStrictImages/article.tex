@@ -1,0 +1,32 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+\section{Images and components}
+
+\begin{lemma}\label{objects}
+Let $C$ and $D$ be categories and let $F\colon C\to D$ be a functor.
+Let $X\in C$. Then $F(X)$ belongs to the object image of $F$.
+\end{lemma}
+
+\begin{lemma}\label{subset}
+Let $C$ and $D$ be categories and let $F\colon C\to D$ be a functor.
+Let $A$ be a subset of $C$ and let $X\in C$.
+If $X\in A$, then $F(X)$ belongs to the strict image of $A$ under $F$.
+\end{lemma}
+
+\begin{lemma}\label{arrows}
+Let $C$ and $D$ be categories and let $F\colon C\to D$ be a functor.
+Let $W$ be a class of morphisms of $C$. Let $X,Y\in C$ and let $f\colon X\to Y$ be a morphism.
+If $f$ belongs to $W$, then $F(f)$ belongs to the strict image of $W$ under $F$.
+\end{lemma}
+
+\begin{lemma}\label{components}
+Let $C$ and $D$ be categories and let $F\colon C\to D$ be a functor.
+Let $G\colon C\to D$ be a functor and let $\eta\colon F\to G$ be a natural transformation.
+Let $X\in C$. Then $\eta_X$ belongs to the component class of $\eta$.
+\end{lemma}
+
+\end{document}

@@ -169,7 +169,10 @@ article-reader/
 # the sources of the corpus (python scripts/corpus.py --fetch); its list is committed
 /corpus/*/
 /.audit-cache/
+/.cert-cache/
 /.mathlib-gap/
 
 # work lists of the agents, derived from the ledger (scripts/agents/lists.py)
 /mathlib-gap/agents/lists/
+/.claude/
+/.claude/worktrees/

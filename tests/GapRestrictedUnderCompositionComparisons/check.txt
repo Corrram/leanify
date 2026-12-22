@@ -1,0 +1,4 @@
+tests/GapRestrictedUnderCompositionComparisons/article.tex:10:90: info: claim 0: \forall X\in \mathrm{Type},\ \operatorname{SmallCategory}(X)\Rightarrow \operatorname{ResUnderCompositionCpQMapped}=\operatorname{ResUnderCompositionCpQImage}
+tests/GapRestrictedUnderCompositionComparisons/article.tex: 0 definitions, 1 claims
+  results: 2 compiled, 0 failed, 0 prose (of 2)
+  all: 2 compiled, 0 failed, 0 prose (of 2)

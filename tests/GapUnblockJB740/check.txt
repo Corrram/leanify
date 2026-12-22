@@ -1,0 +1,5 @@
+tests/GapUnblockJB740/article.tex:15:77: info: claim 0: \forall X\in \mathrm{Type},\ \operatorname{CommRing}(X)\Rightarrow \forall y\in \operatorname{JBAdicModuleOf}(X),\ \operatorname{adicPower}(y)
+tests/GapUnblockJB740/article.tex:19:77: info: claim 1: \forall X\in \mathrm{Type},\ \operatorname{CommRing}(X)\Rightarrow \operatorname{adicNilradical}=\operatorname{adicVanishing}
+tests/GapUnblockJB740/article.tex: 0 definitions, 2 claims
+  results: 4 compiled, 0 failed, 0 prose (of 4)
+  all: 4 compiled, 0 failed, 0 prose (of 4)

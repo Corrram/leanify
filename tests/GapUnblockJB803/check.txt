@@ -1,0 +1,9 @@
+tests/GapUnblockJB803/article.tex:15:78: info: claim 0: \forall X\in \mathrm{Type},\ \operatorname{TopologicalSpace}(X)\Rightarrow \forall y\in \operatorname{JBPathSquareOf}(X),\ \operatorname{pathSquareConstant}(y)
+tests/GapUnblockJB803/article.tex:19:78: info: claim 1: \forall X\in \mathrm{Type},\ \operatorname{TopologicalSpace}(X)\Rightarrow \forall y\in \operatorname{JBPathSquareOf}(X),\ \operatorname{pathSquareMap}(y)
+tests/GapUnblockJB803/article.tex:23:78: info: claim 2: \forall X\in \mathrm{Type},\ \operatorname{TopologicalSpace}(X)\Rightarrow \forall y\in \operatorname{JBPathSquareOf}(X),\ \operatorname{pathSquareUnit}(y)
+tests/GapUnblockJB803/article.tex:27:78: info: claim 3: \forall X\in \mathrm{Type},\ \operatorname{TopologicalSpace}(X)\Rightarrow \forall y\in \operatorname{JBPathSquareOf}(X),\ \operatorname{pathSquareReverse}(y)
+tests/GapUnblockJB803/article.tex:31:78: info: claim 4: \forall X\in \mathrm{Type},\ \operatorname{TopologicalSpace}(X)\Rightarrow \forall y\in \operatorname{JBPathSquareOf}(X),\ \operatorname{pathSquareConcat}(y)
+tests/GapUnblockJB803/article.tex:35:78: info: claim 5: \forall X\in \mathrm{Type},\ \operatorname{TopologicalSpace}(X)\Rightarrow \forall y\in \operatorname{JBPathSquareOf}(X),\ \operatorname{pathSquareEndpoint}(y)
+tests/GapUnblockJB803/article.tex: 0 definitions, 6 claims
+  results: 12 compiled, 0 failed, 0 prose (of 12)
+  all: 12 compiled, 0 failed, 0 prose (of 12)

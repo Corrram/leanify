@@ -1,0 +1,30 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): Rows about elliptic curves, sites, sheaves and concrete categories (agent JF): Local properties and inverse images of precoverages (1).
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Rows of concrete categories, sites and curves, batch JF: Local properties and inverse images of precoverages (1)}
+
+\begin{lemma}\label{localtargetiso}
+Let $C$ be a category, let $W$ be a class of morphisms of $C$ and let $K$ be a precoverage on $C$. If $W$ is local at the target for $K$, then $W$ respects isomorphisms. If $W$ is local at the source for $K$, then $W$ respects isomorphisms.
+\end{lemma}
+
+\begin{lemma}\label{objlocal}
+Let $C$ be a category, let $A\subseteq C$, let $K$ be a precoverage on $C$ and let $X,Y\in C$. Suppose that $A$ is local for $K$. If $X\in A$ and $X$ is isomorphic as an object to $Y$, then $Y\in A$.
+\end{lemma}
+
+\begin{lemma}\label{comapisos}
+Let $C$ and $D$ be categories, let $K$ be a precoverage on $D$, let $L$ be a precoverage on $C$ and let $F\colon C\to D$ be a functor. If $K$ contains isomorphisms and $L$ equals the inverse image precoverage of $K$ along $F$, then $L$ contains isomorphisms.
+\end{lemma}
+
+\begin{lemma}\label{coverstop}
+Let $I$ be a set, let $C$ be a category and let $(X_i)_{i\in I}$ be a family of elements of $C$. Let $J$ and $K$ be Grothendieck topologies on $C$. Suppose that $K$ is finer than $J$. If $X$ is a covering of the final object for $J$, then $X$ is a covering of the final object for $K$.
+\end{lemma}
+
+\end{document}

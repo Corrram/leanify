@@ -1,0 +1,6 @@
+tests/GapImagesOfExteriorRelationAssembly/article.tex:8:55: info: claim 0: \forall x\in \operatorname{JQExteriorRelationAssemblyInput},\ \operatorname{JQExteriorRelationAssemblyLaw0}(x)
+tests/GapImagesOfExteriorRelationAssembly/article.tex:12:55: info: claim 1: \forall x\in \operatorname{JQExteriorRelationAssemblyInput},\ \operatorname{JQExteriorRelationAssemblyLaw1}(x)
+tests/GapImagesOfExteriorRelationAssembly/article.tex:16:55: info: claim 2: \forall x\in \operatorname{JQExteriorRelationAssemblyInput},\ \operatorname{JQExteriorRelationAssemblyLaw2}(x)
+tests/GapImagesOfExteriorRelationAssembly/article.tex: 0 definitions, 3 claims
+  results: 6 compiled, 0 failed, 0 prose (of 6)
+  all: 6 compiled, 0 failed, 0 prose (of 6)

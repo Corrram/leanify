@@ -1,0 +1,7 @@
+tests/GapUnblockJB159/article.tex:15:75: info: claim 0: \forall X\in \mathrm{Type},\ \operatorname{MetricSpace}(X)\Rightarrow \forall y\in \operatorname{JBMetricAmbientOf}(X),\ \operatorname{ambientInjective}(y)
+tests/GapUnblockJB159/article.tex:19:62: info: claim 1: \forall x\in \operatorname{JBGHPointOf},\ \operatorname{gHCompact}(x)
+tests/GapUnblockJB159/article.tex:23:40: info: claim 2: \forall x\in \operatorname{JBMetricGluedOf},\ \operatorname{metricIdentified}(x)
+tests/GapUnblockJB159/article.tex:27:49: info: claim 3: \forall x\in \operatorname{JBMetricLimitOf},\ \operatorname{metricRepresented}(x)
+tests/GapUnblockJB159/article.tex: 0 definitions, 4 claims
+  results: 8 compiled, 0 failed, 0 prose (of 8)
+  all: 8 compiled, 0 failed, 0 prose (of 8)

@@ -1,0 +1,5 @@
+tests/GapRingStageClasses/article.tex:8:144: info: claim 0: \forall X\in \mathrm{Type},\ \operatorname{Preorder}(X)\Rightarrow \forall y\in \operatorname{RingDiagram}(X),\ \forall z\in \operatorname{RingDiagramLimit}(X)\text{ with }\operatorname{RingDiagramLimitOf}(y)(z),\ \operatorname{RingStageInduced}(z)=\operatorname{RingStageCanonical}(z)
+tests/GapRingStageClasses/article.tex:12:139: info: claim 1: \forall X\in \mathrm{Type},\ \operatorname{Preorder}(X)\Rightarrow \forall y\in \operatorname{RingDiagram}(X),\ \forall z\in \operatorname{RingStageClass}(X)\text{ with }\operatorname{RingStageClassOf}(y)(z),\ \operatorname{RingStageClassInduced}(z)=\operatorname{RingStageClassCanonical}(z)
+tests/GapRingStageClasses/article.tex: 0 definitions, 2 claims
+  results: 8 compiled, 0 failed, 0 prose (of 8)
+  all: 8 compiled, 0 failed, 0 prose (of 8)

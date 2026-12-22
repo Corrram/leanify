@@ -1,0 +1,18 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): Rows about categories (full Mathlib support, batch JD, checkpoint 1): functors of monoid objects and group objects.
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Categories built from a category, batch JD: functors of monoid objects and group objects}
+
+\begin{lemma}\label{mapsmongrp}
+Let $C$ and $D$ be cartesian monoidal categories and let $F\colon C\to D$ be a functor. Suppose that $F$ is monoidal and faithful. Then the functor induced by $F$ from $\mathrm{Mon}(C)$ to $\mathrm{Mon}(D)$ is faithful. Then the functor induced by $F$ from $\mathrm{Grp}(C)$ to $\mathrm{Grp}(D)$ is faithful.
+\end{lemma}
+
+\end{document}

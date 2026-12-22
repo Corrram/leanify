@@ -1,0 +1,5 @@
+tests/GapUnblockJB1272/article.tex:15:76: info: claim 0: \forall X\in \mathrm{Type},\ \operatorname{NormedAddCommGroup}(X)\land \operatorname{NormedSpace}(\mathbb{R})(X)\Rightarrow \operatorname{weylRootActionValue}=\operatorname{weylRootActionBase}
+tests/GapUnblockJB1272/article.tex:19:76: info: claim 1: \forall X\in \mathrm{Type},\ \operatorname{NormedAddCommGroup}(X)\land \operatorname{NormedSpace}(\mathbb{R})(X)\Rightarrow \forall y\in \operatorname{JBWeylRootActionOf}(X),\ \operatorname{weylRootActionReflection}(y)
+tests/GapUnblockJB1272/article.tex: 0 definitions, 2 claims
+  results: 4 compiled, 0 failed, 0 prose (of 4)
+  all: 4 compiled, 0 failed, 0 prose (of 4)

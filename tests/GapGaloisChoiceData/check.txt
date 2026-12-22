@@ -1,0 +1,5 @@
+tests/GapGaloisChoiceData/article.tex:8:50: info: claim 0: \operatorname{InsertionChosenValue}=\operatorname{InsertionAdjointValue}
+tests/GapGaloisChoiceData/article.tex:12:52: info: claim 1: \operatorname{CoinsertionChosenValue}=\operatorname{CoinsertionAdjointValue}
+tests/GapGaloisChoiceData/article.tex: 0 definitions, 2 claims
+  results: 4 compiled, 0 failed, 0 prose (of 4)
+  all: 4 compiled, 0 failed, 0 prose (of 4)

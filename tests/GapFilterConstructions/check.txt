@@ -1,0 +1,7 @@
+tests/GapFilterConstructions/article.tex:8:36: info: claim 0: \operatorname{BindFamily}=\operatorname{JoinFamily}
+tests/GapFilterConstructions/article.tex:12:27: info: claim 1: \operatorname{CurryPair}=\operatorname{SliceBindPair}
+tests/GapFilterConstructions/article.tex:16:27: info: claim 2: \operatorname{CoprodPair}=\operatorname{UpperPair}
+tests/GapFilterConstructions/article.tex:20:43: info: claim 3: \operatorname{SetLift}=\operatorname{PrincipalLift}
+tests/GapFilterConstructions/article.tex: 0 definitions, 4 claims
+  results: 8 compiled, 0 failed, 0 prose (of 8)
+  all: 8 compiled, 0 failed, 0 prose (of 8)

@@ -1,0 +1,4 @@
+tests/GapCotangentTensorsOverAlgebras/article.tex:8:168: info: claim 0: \forall X\in \mathrm{Type},\ \operatorname{CommRing}(X)\Rightarrow \forall Y\in \mathrm{Type},\ \operatorname{CommRing}(Y)\land \operatorname{Algebra}(X)(Y)\Rightarrow \forall z\in \operatorname{ExtensionData}(X)(Y),\ \forall s\in \operatorname{RelativeKernelTensor}(X)(Y)\text{ with }\operatorname{RelativeKernelTensorOf}(z)(s),\ \operatorname{RelativeComplexOnTensor}(s)=\operatorname{RelativeTensorOfDifferential}(s)
+tests/GapCotangentTensorsOverAlgebras/article.tex: 0 definitions, 1 claims
+  results: 4 compiled, 0 failed, 0 prose (of 4)
+  all: 4 compiled, 0 failed, 0 prose (of 4)

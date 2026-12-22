@@ -1,0 +1,31 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+\section{Quaternion algebras}
+
+\begin{lemma}\label{conjugation}
+Let $R$ be a commutative ring and let $q$ be a generalized quaternion over $R$. Let $p$ be a generalized quaternion over $R$. If $p$ equals the quaternion conjugate of $q$, then $q$ equals the quaternion conjugate of $p$.
+\end{lemma}
+
+\section{Canonical images}
+
+\begin{lemma}\label{completion}
+Let $R$ be a commutative ring, let $M$ be a module over $R$ and let $I$ be an ideal of $R$. Let $u$ be an element of the adic completion of $M$ at $I$ and let $v$ be an element of the adic completion of $M$ at $I$. Let $x\in M$. If $u$ is represented by $x$ and $v$ is represented by $x$, then $u=v$.
+\end{lemma}
+
+\begin{lemma}\label{localized}
+Let $R$ be a commutative ring, let $M$ be a module over $R$ and let $S$ be a submonoid of $R$. Let $u$ be an element of the localization of $M$ at $S$ and let $v$ be an element of the localization of $M$ at $S$. Let $x\in M$. If $u$ is represented by $x$ and $v$ is represented by $x$, then $u=v$.
+\end{lemma}
+
+\begin{lemma}\label{localring}
+Let $R$ be a commutative ring and let $P$ be a prime ideal of $R$. Let $u$ be an element of the local ring of $R$ at $P$. Let $x\in R$. Suppose that $u$ is represented by $x$. Then $u$ is invertible if and only if $x\notin P$.
+\end{lemma}
+
+\begin{lemma}\label{ore}
+Let $M$ be a monoid and let $S$ be a left Ore set of $M$. Let $u$ be an element of the left Ore localization of $M$ at $S$. Let $x\in S$. If $u$ is represented by $x$, then $u$ is invertible.
+\end{lemma}
+
+\end{document}

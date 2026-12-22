@@ -1,0 +1,38 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): Rows of the ledger (full Mathlib support, round 1, batch JC1): relations as sets of pairs, covers and separated sets up to a relation, dynamical covering numbers and entropies.
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Relations and dynamical covers, batch JC1}
+
+\begin{lemma}\label{hausclose}
+Let $X$ be a set, let $U$ be a relation on $X$ and let $A$ and $B$ be subsets of $X$. Suppose that $A$ is hausdorff-close to $B$ up to $U$. If $A$ is nonempty, then $B$ is nonempty.
+\end{lemma}
+
+\begin{lemma}\label{dynent}
+Let $X$ be a set, let $T\colon X\to X$ be a map, let $U$ be a relation on $X$ and let $A$ and $N$ be subsets of $X$. Let $n\in\mathbb{N}$ and let $V$ be the dynamical entourage of $U$ under $T$ at time $n$. Then $N$ is dynamically covering $A$ under $T$ up to $U$ at time $n$ if and only if $N$ is covering $A$ up to $V$.
+\end{lemma}
+
+\begin{lemma}\label{dyncover}
+Let $X$ be a set, let $T\colon X\to X$ be a map, let $U$ be a relation on $X$ and let $A$ and $B$ be subsets of $X$ with $A\subseteq B$. Let $n\in\mathbb{N}$. Then the dynamical covering number of $A$ under $T$ up to $U$ at time $n$ is at most the dynamical covering number of $B$ under $T$ up to $U$ at time $n$.
+\end{lemma}
+
+\begin{lemma}\label{dynnet}
+Let $X$ be a set, let $T\colon X\to X$ be a map, let $U$ be a relation on $X$ and let $A$ and $B$ be subsets of $X$ with $A\subseteq B$. Let $n\in\mathbb{N}$. Then the dynamical packing number of $A$ under $T$ up to $U$ at time $n$ is at most the dynamical packing number of $B$ under $T$ up to $U$ at time $n$.
+\end{lemma}
+
+\begin{lemma}\label{dynnetin}
+Let $X$ be a set, let $T\colon X\to X$ be a map, let $U$ be a relation on $X$ and let $A$ and $N$ be subsets of $X$. Let $n\in\mathbb{N}$. If $N$ is dynamically separated in $A$ under $T$ up to $U$ at time $n$, then $N\subseteq A$.
+\end{lemma}
+
+\begin{lemma}\label{covent}
+Let $X$ be a set, let $T\colon X\to X$ be a map, let $U$ be a relation on $X$ and let $A$ be a subset of $X$. Then the lower covering entropy of $A$ under $T$ up to $U$ is at most the upper covering entropy of $A$ under $T$ up to $U$, and the lower packing entropy of $A$ under $T$ up to $U$ is at most the upper packing entropy of $A$ under $T$ up to $U$.
+\end{lemma}
+
+\end{document}

@@ -81,7 +81,7 @@
    "claims": [1]}],
  "notDefined": [],
  "namespace": "GapNewDevT5",
- "leanify": "0.12.0",
+ "leanify": "0.15.4",
  "justifications": "GapNewDevT5.Proofs",
  "definitions": [],
  "claims":

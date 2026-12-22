@@ -872,6 +872,7 @@ def moreCites : Nat → List Chunk → List Codes × List Chunk
 /-- Discourse markers: they connect sentences and assert nothing. -/
 def wMarkers : List (List Codes) :=
   [[w!"to", w!"make", w!"this", w!"precise"], [w!"consequently"], [w!"hence"], [w!"in", w!"particular"],
+   [w!"however"], [w!"but"], [w!"nevertheless"], [w!"in", w!"contrast"],
    [w!"then"], [w!"thus"], [w!"therefore"], [w!"indeed"], [w!"moreover"], [w!"furthermore"],
    [w!"in", w!"addition"], [w!"finally"], [w!"again"], [w!"conversely"], [w!"similarly"], [w!"likewise"],
    [w!"in", w!"other", w!"words"], [w!"that", w!"is"], [w!"we", w!"have"], [w!"it", w!"follows", w!"that"],
@@ -5101,6 +5102,67 @@ def quantHyp (cs : List Chunk) : Option (Clause × List Chunk) :=
     let (c, r') ← clause r
     some (.under (.every vs d) c, r'))
 
+/-- The letters that `there is …` binds, as its words show them (`cs`: from `there` to the words
+before `such that`, `with`): those of each formula that does not stand after a preposition
+(`a homomorphism $f$ from $G$ to $H$`: `f` alone), up to its relation or its colon. -/
+def thereLetters (cs : List Chunk) : List MTok :=
+  let rec go : Bool → List Chunk → List MTok
+    | _, [] => []
+    | skip, c :: r => match c with
+      | .w w => go ([w!"of", w!"from", w!"to", w!"in", w!"on", w!"over", w!"into", w!"onto", w!"between", w!"by", w!"under", w!"at", w!"for"].contains w) r
+      | .m ts =>
+        (if skip then [] else
+          (ts.takeWhile fun t => match t with
+            | .id _ | .digit _ | .sym 44 | .sym 95 | .lb | .rb => true | _ => false).filter fun t => match t with | .id _ => true | _ => false) ++ go false r
+      | _ => go false r
+  go false cs
+
+/-- `there is $x$ such that $φ$ if and only if $ψ$`, where `ψ` does not name `x`: the existence is
+one side of the equivalence, `(∃ x, φ) ↔ ψ`. (`∃ x, (φ ↔ ψ)` says less: it holds as soon as `ψ` is
+false and `φ` is false for one `x`.) If `ψ` names `x`, or a binder of its own stands in the
+sentence, the words are read as before: `some none`. If `ψ` is not read, neither is the sentence:
+`none`. -/
+def thereIff (cs : List Chunk) : Option (Option (Clause × List Chunk)) :=
+  let iffW := [w!"if", w!"and", w!"only", w!"if"]
+  if (kw [w!"there"] cs).isNone then some none else
+  match (List.range cs.length).find? fun i => (kw iffW (cs.drop i)).isSome with
+  | none => some none
+  | some i =>
+    let left := cs.take i
+    let right := cs.drop (i + 4)
+    let isCond (c : Chunk) : Bool := match c with
+      | .w w => [w!"such", w!"with", w!"satisfying", w!"for", w!"whose"].contains w | _ => false
+    let binds (c : Chunk) : Bool := match c with
+      | .w w => [w!"for", w!"every", w!"each", w!"all", w!"any", w!"if", w!"then", w!"whenever", w!"when", w!"where"].contains w
+      | .p 46 | .p 59 | .p 58 => true
+      | _ => false
+    let xs := thereLetters (left.takeWhile (!isCond ·))
+    let names : Bool := right.any fun c => match c with
+      | .m ts | .d ts _ => xs.any ts.contains
+      | _ => false
+    let rightStart : Bool := match right with | .w w :: _ => [w!"for", w!"every", w!"each"].contains w | _ => false
+    if xs.isEmpty || !left.any isCond || left.any binds || names || (!rightStart && right.any fun c => match c with
+        | .w w => [w!"for", w!"every", w!"each", w!"all", w!"any", w!"if"].contains w | _ => false) then some none else
+    match thereIs0 (left ++ [.p 46]), (if rightStart then quantHyp right else thereIs0 right <|> clause right) with
+    | some (p, r), some (q, r') => if isEnd r then some (some (.iffC p q, r')) else none
+    | _, _ => none
+
+/-- `CLAUSE if and only if there is $x$ such that $φ$`, `CLAUSE if and only if for every NP $x$,
+CLAUSE`: the words after `if and only if` begin a clause with a binder of its own, which is the
+whole second side. -/
+def iffBinder (cs : List Chunk) : Option (Clause × List Chunk) := do
+  let iffW := [w!"if", w!"and", w!"only", w!"if"]
+  let i ← (List.range cs.length).find? fun i => (kw iffW (cs.drop i)).isSome
+  let right := cs.drop (i + 4)
+  if (List.range right.length).any fun j => (kw iffW (right.drop j)).isSome then none
+  let .w w :: _ := right | none
+  if ![w!"there", w!"for", w!"every", w!"each"].contains w then none
+  let (p, r) ← clause (cs.take i ++ [.p 46])
+  if !isEnd r then none
+  -- (`every nonzero element of $R$ is a unit`: a clause about every such object)
+  let (q, r') ← if w == w!"there" then thereIs0 right else quantHyp right <|> clause right <|> everyIsClause right
+  some (.iffC p q, r')
+
 /-- A reason in words up to a comma: words, and formulas that state nothing (`$(U_i,V_i)$`,
 no relation), with at least two words. The chunks from the comma on. -/
 def wordsReason (cs : List Chunk) : Option (List Chunk) :=
@@ -5250,7 +5312,11 @@ def cclause (cs : List Chunk) : Option (CClause × List Chunk) :=
         | some (vs, d), some r' => ([.every vs d], r')
         | _, _ => ([], r0)
       | none => ([], r0)
-    let (c, r1) ← thereIs r0 <|> clause r0
+    -- (`there is $x$ such that $φ$ if and only if $ψ$`, and `CLAUSE if and only if there is …`)
+    let (c, r1) ← match thereIff r0 with
+      | none => none
+      | some (some x) => some x
+      | some none => iffBinder r0 <|> thereIs r0 <|> clause r0
     let (c, r1) := everyNPAfter c r1
     let c := match hyp with | some m => Clause.ifThen m c | none => c
     let c := match hypC with | some h => Clause.ifClause h c | none => c
@@ -6672,6 +6738,35 @@ def unIndex (a n : Codes) (cs : List Chunk) : List Chunk :=
     | .m ts => .m (go (ts.length + 1) ts)
     | c => c
 
+/-- A binder of a `let` (`letBinderCore`); and a morphism with its ends, followed by the category
+that they are in (`$f\colon X\to Y$ be a morphism in $C$`, `$f$ be an isomorphism from $X$ to $Y$ in
+$C$`): `in $C$` belongs to its noun phrase. -/
+def letBinderIn (cs : List Chunk) : Option (Bind × List Chunk) :=
+  let kinds := [w!"morphism", w!"morphisms", w!"isomorphism", w!"isomorphisms", w!"monomorphism",
+    w!"monomorphisms", w!"epimorphism", w!"epimorphisms"]
+  let takes : Bind → Bool := fun b => match b with
+    | .noun np => np.any (fun (c : Chunk) => match c with | .w w => kinds.contains w | _ => false) &&
+        (match np.getLast? with | some (.m ts) => ts.contains (.cmd w!"to") | _ => false)
+    | _ => false
+  match letBinderCore cs with
+  | some (b, .w i :: .m c :: r) =>
+    if i != w!"in" then some (b, .w i :: .m c :: r) else
+    match b with
+    | .noun np => if takes b then some (.noun (np ++ [.w i, .m c]), r) else some (b, .w i :: .m c :: r)
+    | .many bs =>
+      if bs.all takes then
+        some (.many (bs.map fun b => match b with | .noun np => .noun (np ++ [.w i, .m c]) | b => b), r)
+      else some (b, .w i :: .m c :: r)
+    | b => some (b, .w i :: .m c :: r)
+  -- (a signature is put after all the words, `in` among them)
+  | some (.noun np, .m c :: r) =>
+    match np.reverse with
+    | .m ts :: .w i :: pre =>
+      let np' := pre.reverse ++ [.m ts]
+      if i == w!"in" && takes (.noun np') then some (.noun (np' ++ [.w i, .m c]), r) else some (.noun np, .m c :: r)
+    | _ => some (.noun np, .m c :: r)
+  | r => r
+
 /-- A binder of a `let` (`letBinderCore`). `$G=(V,E)$ be a graph`: the object `G` as
 `$G$ be a graph`, then its parts, which the vocabulary names for the objects of the noun
 (the noun phrase `@parts $G$ $V$ $E$`: `V` is the vertex set of `G` and `E` its edge set). -/
@@ -6694,7 +6789,7 @@ def letBinder (cs : List Chunk) : Option (Bind × List Chunk) :=
         match letBinderCore (.m [.id x] :: rest) with
         | some (.noun np, r) => some (.many [.noun np, .ifCond (.chain (.id x) [(.ne, b)])], r)
         | _ => letBinderCore cs
-      | _, _ => letBinderCore cs
+      | _, _ => letBinderIn cs
   | _ => letBinderCore cs
 
 /-- Further variables and definitions of a `let`: `, and let $u\in A$`, `and $v\in B$`,
@@ -6806,11 +6901,16 @@ def itemFormula (it : List Chunk) : Option MT :=
   | [.d ts _] => Math.parseDisplay ts
   | _ => none
 
-/-- The words that announce a list of equivalent statements. -/
-def tfaeIntros : List (List Codes) :=
-  [[w!"the", w!"following", w!"are", w!"equivalent"], [w!"the", w!"following", w!"statements", w!"are", w!"equivalent"],
-   [w!"the", w!"following", w!"conditions", w!"are", w!"equivalent"], [w!"the", w!"following", w!"assertions", w!"are", w!"equivalent"],
-   [w!"the", w!"following", w!"properties", w!"are", w!"equivalent"]]
+/-- The words that announce a list of equivalent statements: `the following [three] [statements]
+are [all] equivalent`. -/
+def tfaeWords (cs : List Chunk) : Option (List Chunk) := do
+  let opt (ws : List Codes) (r : List Chunk) : List Chunk := match r with
+    | .w w :: r' => if ws.contains w then r' else r
+    | _ => r
+  let r ← kw [w!"the", w!"following"] cs
+  let r := opt [w!"two", w!"three", w!"four", w!"five", w!"six", w!"seven", w!"eight"] r
+  let r ← kw [w!"are"] (opt [w!"statements", w!"conditions", w!"assertions", w!"properties", w!"claims"] r)
+  kw [w!"equivalent"] (opt [w!"all", w!"pairwise", w!"mutually"] r)
 
 /-- The statement of an item (`[(ii)] $f$ is continuous and bounded;`): its label and its
 final `;`, `.`, `,` or `, and` removed, read as one or several clauses joined by `and`. -/
@@ -6830,7 +6930,8 @@ def itemClause (it : List Chunk) : Option Clause := do
   if it.isEmpty then none
   -- (`There exists $x\in A$ with $φ$ and $ψ$.`: an object with its conditions, before the
   -- clauses joined by `and`)
-  let (c, r) ← (thereIs (it ++ [.p 46])).filter (fun (_, r) => isEnd r) <|> andClauses (it ++ [.p 46])
+  let full (x : Option (Clause × List Chunk)) := x.filter fun (_, r) => isEnd r
+  let (c, r) ← full (thereIs (it ++ [.p 46])) <|> full (andClauses (it ++ [.p 46])) <|> full (quantHyp (it ++ [.p 46]))
   if isEnd r then some c else none
 
 /-- `the following [statements] are equivalent:` and a list of formulas, or of statements:
@@ -6851,7 +6952,7 @@ def tfae (cs : List Chunk) : Option (List CClause) := do
     | [p, q] => some [({ cites := [], clause := .xorC p q } : CClause)]
     | _ => none
   if let some r := exactlyOne then return r
-  let r ← tfaeIntros.findSome? (kw · cs) >>= punct 58
+  let r ← tfaeWords cs >>= punct 58
   let items := (listItems r [] []).filter fun it => match it with
     | [] | [.p 46] => false
     | _ => true
@@ -10049,6 +10150,8 @@ def nestedIndef (avoid : List Codes) (generic : Bool) (cs : List Chunk) : Option
       | _, cur :: more => (ch :: cur) :: more
       | _, [] => [[ch]]) [[]]).filter (!·.isEmpty)
     if x.any (fun ch => match ch with | .w w => w == w!"and" | _ => false) then none
+    -- (`SUBJ is not X or Y` is neither: `not` is of both, and is not left with the first alone)
+    if x.any (fun ch => match ch with | .w w => w == w!"not" | _ => false) then none
     let items := xs ++ [y]
     let alts := items.map fun it => subj ++ [Chunk.w w!"is"] ++ it
     some (pre ++ (alts.intersperse [Chunk.w w!"or"]).flatten ++ [.p 46])
@@ -11023,7 +11126,7 @@ def conventionBody (r : List Chunk) : Option (List Chunk) :=
     let np ← verbs.findSome? fun v => kw v rest
     some ([.w w!"let"] ++ letters ++ [.w w!"be"] ++ np)
 
-def parseSentence (s : Sentence) : Option Sent := do
+def parsePlainSentence (s : Sentence) : Option Sent := do
   match s.toks with
   -- the heading of a case (`\item \emph{…}`)
   | ⟨.cmd h, _, _⟩ :: rest =>
@@ -11090,6 +11193,48 @@ def parseSentence (s : Sentence) : Option Sent := do
     | none => (convention ()).orElse fun _ => define ()
     | r => r
 
+
+/-- A bibliography at the end of a statement is attribution. Only the
+citation itself, or a complete parenthesis or comma clause naming it,
+can be removed. In particular no condition or proof reason is removed. -/
+def attribution (s : Sentence) : Option (List PTok × List Codes) := do
+  let .result env := s.ctx.kind | none
+  if env.take 3 == w!"def" then none
+  let period :: rest := s.toks.reverse | none
+  unless period.tok == .punct 46 do none
+  let paren := rest.head?.any (fun p => p.tok == .punct 41)
+  let rest := if paren then rest.drop 1 else rest
+  let refs := rest.takeWhile fun p => match p.tok with | .ref .cite _ => true | _ => false
+  if refs.isEmpty then none
+  let keys := refs.reverse.flatMap fun p => match p.tok with
+    | .ref .cite arg => (arg.splitOn 44).map fun key =>
+      let space := fun c => c == 32 || c == 9 || c == 10
+      ((key.dropWhile space).reverse.dropWhile space).reverse
+    | _ => []
+  if keys.isEmpty || keys.any (fun key => key.isEmpty || key.any (fun c => c ≤ 32 || [36, 92, 123, 125].contains c)) then none
+  let before := rest.drop refs.length
+  let see := before.head?.any fun p => match p.tok with
+    | .word w => lower w == w!"see"
+    | _ => false
+  let body ← if paren then do
+      let left :: r := (if see then before.drop 1 else before) | none
+      unless left.tok == .punct 40 do none
+      some r
+    else if see then do
+      let comma :: r := before.drop 1 | none
+      unless comma.tok == .punct 44 do none
+      some r
+    else some before
+  if body.any (fun p => match p.tok with | .ref .cite _ => true | _ => false) then none
+  return ((period :: body).reverse, keys.eraseDups)
+
+def parseSentence (s : Sentence) : Option Sent :=
+  match attribution s with
+  | none => parsePlainSentence s
+  | some (body, _) =>
+    match parsePlainSentence { s with toks := body } with
+    | some (.claims t bs cs) => some (.claims t bs cs)
+    | _ => parsePlainSentence s
 
 /-! ## Sentences of several parts
 

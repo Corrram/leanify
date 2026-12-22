@@ -1,0 +1,5 @@
+tests/GapContinuousActionChanges/article.tex:10:84: info: claim 0: \forall X\in \mathrm{Type},\ \operatorname{TopologicalSpace}(X)\land \operatorname{Monoid}(X)\land \operatorname{ContinuousMul}(X)\Rightarrow \forall y\in \operatorname{JFCtAcChQInputOf}(X),\ \operatorname{CtAcChQRestricted}(y)
+tests/GapContinuousActionChanges/article.tex:14:84: info: claim 1: \forall X\in \mathrm{Type},\ \operatorname{TopologicalSpace}(X)\land \operatorname{Monoid}(X)\land \operatorname{ContinuousMul}(X)\Rightarrow \forall y\in \operatorname{JFCtAcChQInputOf}(X),\ \operatorname{CtAcChQMapped}(y)
+tests/GapContinuousActionChanges/article.tex: 0 definitions, 2 claims
+  results: 6 compiled, 0 failed, 0 prose (of 6)
+  all: 6 compiled, 0 failed, 0 prose (of 6)

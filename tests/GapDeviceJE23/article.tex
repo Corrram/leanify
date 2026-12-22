@@ -1,0 +1,22 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): Homological algebra and simplicial sets (agent JE, checkpoint 2): Cech nerves and complexes of simplicial objects.
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Homological algebra, batch JE: Cech nerves and complexes of simplicial objects}
+
+\begin{lemma}\label{cechobject}
+Let $C$ be a category with finite products. Let $A\in C$. Let $S$ be a simplicial object in $C$. If $S$ is the cech nerve of the object $A$, then $S(0)$ is isomorphic as an object to $A$.
+\end{lemma}
+
+\begin{lemma}\label{altmap}
+Let $C$ be an abelian category. Let $X$ and $Y$ be simplicial objects in $C$. Let $K$ be a chain complex in $C$. Let $f\colon X\to Y$ be a morphism. If $f$ is a monomorphism, then the morphism of alternating face map complexes induced by $f$ is a monomorphism. If $f$ is a monomorphism, then the morphism of normalized Moore complexes induced by $f$ is a monomorphism. Then the inclusion of the normalized Moore complex of $X$ is a homotopy equivalence.
+\end{lemma}
+
+\end{document}

@@ -1,0 +1,5 @@
+tests/GapUnblockJB154/article.tex:15:47: info: claim 0: \forall x\in \operatorname{JBPadicSeriesOf},\ 0\le \operatorname{padicSize}(x)
+tests/GapUnblockJB154/article.tex:19:37: info: claim 1: \forall x\in \operatorname{JBPadicClosureOf},\ 0\le \operatorname{padicComplexSize}(x)
+tests/GapUnblockJB154/article.tex: 0 definitions, 2 claims
+  results: 4 compiled, 0 failed, 0 prose (of 4)
+  all: 4 compiled, 0 failed, 0 prose (of 4)

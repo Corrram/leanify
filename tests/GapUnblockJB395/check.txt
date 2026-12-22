@@ -1,0 +1,7 @@
+tests/GapUnblockJB395/article.tex:15:79: info: claim 0: \forall X\in \mathrm{Type},\ \operatorname{CommRing}(X)\Rightarrow \forall y\in \operatorname{JBModuleProductOf}(X),\ \operatorname{ModulePairBijective}(\operatorname{ringModuleForward}(\operatorname{modulePiLeft}(y)))
+tests/GapUnblockJB395/article.tex:19:79: info: claim 1: \forall X\in \mathrm{Type},\ \operatorname{CommRing}(X)\Rightarrow \forall y\in \operatorname{JBModuleProductOf}(X),\ \operatorname{ringModuleForward}(\operatorname{modulePiRight}(y))=\operatorname{modulePiMap}(y)
+tests/GapUnblockJB395/article.tex:23:79: info: claim 2: \forall X\in \mathrm{Type},\ \operatorname{CommRing}(X)\Rightarrow \forall y\in \operatorname{JBModuleProductOf}(X),\ \operatorname{modulePiBijective}(y)
+tests/GapUnblockJB395/article.tex:27:77: info: claim 3: \forall X\in \mathrm{Type},\ \operatorname{CommRing}(X)\Rightarrow \forall y\in \operatorname{JBModulePowerOf}(X),\ \operatorname{ringModuleForward}(\operatorname{moduleScalarPi}(y))=\operatorname{moduleScalarPiMap}(y)
+tests/GapUnblockJB395/article.tex: 0 definitions, 4 claims
+  results: 8 compiled, 0 failed, 0 prose (of 8)
+  all: 8 compiled, 0 failed, 0 prose (of 8)

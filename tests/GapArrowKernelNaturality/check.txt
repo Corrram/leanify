@@ -1,0 +1,5 @@
+tests/GapArrowKernelNaturality/article.tex:10:103: info: claim 0: \forall X\in \mathrm{Type},\ \operatorname{SmallCategory}(X)\land \operatorname{CategoryTheory.Limits.HasZeroMorphisms}(X)\land \operatorname{CategoryTheory.Limits.HasKernels}(X)\Rightarrow \operatorname{ArKerNQKernelMap}=\operatorname{ArKerNQKernelOther}
+tests/GapArrowKernelNaturality/article.tex:14:105: info: claim 1: \forall X\in \mathrm{Type},\ \operatorname{SmallCategory}(X)\land \operatorname{CategoryTheory.Limits.HasZeroMorphisms}(X)\land \operatorname{CategoryTheory.Limits.HasCokernels}(X)\Rightarrow \operatorname{ArKerNQCokernelMap}=\operatorname{ArKerNQCokernelOther}
+tests/GapArrowKernelNaturality/article.tex: 0 definitions, 2 claims
+  results: 4 compiled, 0 failed, 0 prose (of 4)
+  all: 4 compiled, 0 failed, 0 prose (of 4)

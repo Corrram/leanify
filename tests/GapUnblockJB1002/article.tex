@@ -1,0 +1,30 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): the types of topology, geometry, analysis and measure theory that entries of the ledger need (checkpoint 414, batch JB414)
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{The exterior linearization}
+
+\begin{lemma}\label{value}
+Let $z$ be an exterior presentation sample. Then the linearized alternating weight of $z$ equals the direct alternating weight of $z$.
+\end{lemma}
+
+\begin{lemma}\label{inverse}
+Let $z$ be an exterior presentation sample. Then $z$ is recoverable from the exterior linearization.
+\end{lemma}
+
+\begin{lemma}\label{empty}
+Let $z$ be an exterior presentation sample. Then $z$ is normalized on the empty exterior product.
+\end{lemma}
+
+\begin{lemma}\label{single}
+Let $z$ be an exterior presentation sample. Then $z$ is normalized on a single exterior factor.
+\end{lemma}
+
+\end{document}

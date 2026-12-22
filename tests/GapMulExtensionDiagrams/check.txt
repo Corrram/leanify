@@ -1,0 +1,5 @@
+tests/GapMulExtensionDiagrams/article.tex:8:126: info: claim 0: \forall X\in \mathrm{Type},\ \operatorname{Group}(X)\Rightarrow \forall Y\in \mathrm{Type},\ \operatorname{Group}(Y)\Rightarrow \forall z\in \operatorname{GroupSequenceData}(Y)(X),\ \forall s\in \operatorname{MulSequenceDiagram}(Y)(X)\text{ with }\operatorname{MulSequenceDiagramSourceOf}(z)(s),\ \operatorname{MulSequenceDiagramDom}(\operatorname{MulSequenceDiagramIso}(s))=\operatorname{MulSequenceDiagramOriginal}(s)
+tests/GapMulExtensionDiagrams/article.tex:12:126: info: claim 1: \forall X\in \mathrm{Type},\ \operatorname{Group}(X)\Rightarrow \forall Y\in \mathrm{Type},\ \operatorname{Group}(Y)\Rightarrow \forall z\in \operatorname{GroupSequenceData}(Y)(X),\ \forall s\in \operatorname{MulSequenceDiagram}(Y)(X)\text{ with }\operatorname{MulSequenceDiagramSourceOf}(z)(s),\ \operatorname{MulSequenceDiagramOfIso}(\operatorname{MulSequenceDiagramIso}(s))=s
+tests/GapMulExtensionDiagrams/article.tex: 0 definitions, 2 claims
+  results: 8 compiled, 0 failed, 0 prose (of 8)
+  all: 8 compiled, 0 failed, 0 prose (of 8)

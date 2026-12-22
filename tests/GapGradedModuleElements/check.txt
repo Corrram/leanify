@@ -1,0 +1,5 @@
+tests/GapGradedModuleElements/article.tex:8:132: info: claim 0: \forall X\in \mathrm{Type},\ \operatorname{AddMonoid}(X)\Rightarrow \forall y\in \operatorname{GradedModuleFamily}(X),\ \forall z\in \operatorname{GradedActionInput}(X)\text{ with }\operatorname{GradedActionInputBaseOf}(y)(z),\ \operatorname{GradedInputZero}(z)\Rightarrow \operatorname{GradedModuleOutputZero}(\operatorname{GradedScalarProduct}(z))
+tests/GapGradedModuleElements/article.tex:12:135: info: claim 1: \forall X\in \mathrm{Type},\ \operatorname{CommRing}(X)\Rightarrow \forall y\in \operatorname{NatGradingData}(X),\ \forall z\in \operatorname{InternalGradedPoint}(X)\text{ with }\operatorname{InternalGradedPointBaseOf}(y)(z),\ \operatorname{RegularComponentsSum}(\operatorname{RegularComponents}(z))=z
+tests/GapGradedModuleElements/article.tex: 0 definitions, 2 claims
+  results: 6 compiled, 0 failed, 0 prose (of 6)
+  all: 6 compiled, 0 failed, 0 prose (of 6)

@@ -1,0 +1,38 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): the types of topology, geometry, analysis and measure theory that entries of the ledger need (checkpoint 365, batch JB365)
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Gluing along an intersection}
+
+\begin{lemma}\label{pairwise}
+Let $C$ be a category and let $z$ be a sheaf overlap sample in $C$. Then $z$ is valid for pairwise intersections.
+\end{lemma}
+
+\begin{lemma}\label{preserving}
+Let $C$ be a category and let $z$ be a sheaf overlap sample in $C$. Then $z$ is limit preserving on pairwise covers.
+\end{lemma}
+
+\begin{lemma}\label{first}
+Let $C$ be a category and let $z$ be a sheaf overlap sample in $C$. Then $z$ is compatible with first restriction after gluing.
+\end{lemma}
+
+\begin{lemma}\label{second}
+Let $C$ be a category and let $z$ be a sheaf overlap sample in $C$. Then $z$ is compatible with second restriction after gluing.
+\end{lemma}
+
+\begin{lemma}\label{integral}
+Let $C$ be a category and let $z$ be a sheaf overlap sample in $C$. Then $z$ is normalized on the pullback cone.
+\end{lemma}
+
+\begin{lemma}\label{product}
+Let $C$ be a category and let $z$ be a sheaf overlap sample in $C$. Then $z$ is normalized on the product cone for disjoint opens.
+\end{lemma}
+
+\end{document}

@@ -1,0 +1,90 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): the types of topology, geometry, analysis and measure theory that entries of the ledger need (checkpoint 3, batch JB3)
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Types of geometry, analysis and measure theory}
+
+\begin{lemma}\label{pairempty}
+Let $X$ be an object of the category of topological spaces. Then the first space of the topological pair of $X$ and the empty space equals $X$.
+\end{lemma}
+
+\begin{lemma}\label{pairsecond}
+Let $X$ be an object of the category of topological spaces. Then the second space of the topological pair of $X$ and itself equals the first space of the topological pair of $X$ and itself.
+\end{lemma}
+
+\begin{lemma}\label{lrsopeniso}
+Let $X$ and $Y$ be locally ringed spaces. Let $f\colon X\to Y$ be a morphism. If $f$ is an isomorphism, then $f$ is an open immersion.
+\end{lemma}
+
+\begin{lemma}\label{lrsopencomp}
+Let $X$, $Y$ and $Z$ be locally ringed spaces. Let $f\colon X\to Y$ be a morphism. Let $g\colon Y\to Z$ be a morphism. If $f$ is an open immersion and $g$ is an open immersion, then $g\circ f$ is an open immersion.
+\end{lemma}
+
+\begin{lemma}\label{lrsopenepi}
+Let $X$ and $Y$ be locally ringed spaces. Let $f\colon X\to Y$ be an open immersion. If the underlying continuous map of $f$ is an epimorphism, then $f$ is an isomorphism.
+\end{lemma}
+
+\begin{lemma}\label{lrsopenmono}
+Let $X$ and $Y$ be locally ringed spaces. Let $f\colon X\to Y$ be an open immersion. Then $f$ is a monomorphism.
+\end{lemma}
+
+\begin{lemma}\label{lrsgamma}
+Let $X$ and $Y$ be locally ringed spaces. Let $f\colon X\to Y$ be a morphism. If $f$ is an isomorphism, then the morphism of global sections induced by $f$ is an isomorphism.
+\end{lemma}
+
+\begin{lemma}\label{lrsstalk}
+Let $X$ and $Y$ be locally ringed spaces. Let $f\colon X\to Y$ be an open immersion. Let $x$ be a point of $X$. Then the stalk map of $f$ at $x$ is an isomorphism.
+\end{lemma}
+
+\begin{lemma}\label{lrsresidue}
+Let $X$ and $Y$ be locally ringed spaces. Let $f\colon X\to Y$ be an open immersion. Let $x$ be a point of $X$. Then the residue field map of $f$ at $x$ is an isomorphism.
+\end{lemma}
+
+\begin{lemma}\label{lrsresidueepi}
+Let $X$ be a locally ringed space. Let $x$ be a point of $X$. Then the residue map at $x$ is an epimorphism.
+\end{lemma}
+
+\begin{lemma}\label{lrsevaluation}
+Let $X$ be a locally ringed space. Let $x$ be a point of $X$. If the canonical morphism of $X$ to the spectrum of its global sections is an isomorphism, then the evaluation of global sections at $x$ is an epimorphism.
+\end{lemma}
+
+\begin{lemma}\label{schemelrs}
+Let $X$ and $Y$ be schemes. Let $f\colon X\to Y$ be a morphism. If the morphism of locally ringed spaces underlying $f$ is an open immersion, then $f$ is an open immersion.
+\end{lemma}
+
+\begin{lemma}\label{schemelrsiso}
+Let $X$ and $Y$ be schemes. Let $f\colon X\to Y$ be a morphism. If the morphism of locally ringed spaces underlying $f$ is an isomorphism, then $f$ is an isomorphism.
+\end{lemma}
+
+\begin{lemma}\label{speclrs}
+Let $R$ and $S$ be objects of the category of commutative rings. Let $f\colon R\to S$ be a morphism. If $f$ is an isomorphism, then the morphism of spectra as locally ringed spaces induced by $f$ is an isomorphism.
+\end{lemma}
+
+\begin{lemma}\label{speclrscanonical}
+Let $R$ be an object of the category of commutative rings. Let $X$ be a locally ringed space. If $X$ equals the spectrum of $R$ as a locally ringed space, then the canonical morphism of $X$ to the spectrum of its global sections is an isomorphism.
+\end{lemma}
+
+\begin{lemma}\label{lrsemptyiso}
+Let $X$ and $Y$ be locally ringed spaces. Let $f\colon X\to Y$ be a morphism. If $X$ is the empty locally ringed space and $Y$ is the empty locally ringed space, then $f$ is an isomorphism.
+\end{lemma}
+
+\begin{lemma}\label{lrscoequalizer}
+Let $X$ and $Y$ be locally ringed spaces. Let $f\colon X\to Y$ and $g\colon X\to Y$ be morphisms. Then the projection onto the coequalizer of $f$ and $g$ is an epimorphism.
+\end{lemma}
+
+\begin{lemma}\label{lrsrestrict}
+Let $X$ be a locally ringed space. Let $U$ be an open set of $X$. Then the inclusion of the open subspace on $U$ is an open immersion.
+\end{lemma}
+
+\begin{lemma}\label{lrsrestrictwhole}
+Let $X$ be a locally ringed space. Let $U$ be an open set of $X$. If $U$ is the whole space of $X$, then the inclusion of the open subspace on $U$ is an isomorphism.
+\end{lemma}
+
+\end{document}

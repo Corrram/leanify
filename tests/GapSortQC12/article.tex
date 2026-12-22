@@ -1,0 +1,34 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): Rows of the ledger (stage curated of full Mathlib support, batch QC): subgraphs of simple graphs and matchings.
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Subgraphs and matchings, batch QC}
+
+\begin{lemma}\label{subadj}
+Let $V$ be a set, let $G$ be a simple graph on $V$ and let $v,w\in V$. If $v$ is adjacent to $w$ in $G$, then the single-edge subgraph of $G$ between $v$ and $w$ is connected.
+\end{lemma}
+
+\begin{lemma}\label{subdeg}
+Let $V$ be a finite set, let $G$ be a simple graph on $V$, let $M$ be a perfect matching in $G$ and let $v\in V$. Then the degree of $v$ in $M$ equals $1$.
+\end{lemma}
+
+\begin{lemma}\label{subtosub}
+Let $V$ be a set and let $G$ be a simple graph on $V$. Then the spanning subgraph of $G$ with the edges of $G$ is spanning.
+\end{lemma}
+
+\begin{lemma}\label{subuniv}
+Let $V$ be a set and let $G$ be a simple graph on $V$. Then the subgraph of $G$ off its universal vertices is induced.
+\end{lemma}
+
+\begin{lemma}\label{submap}
+Let $V$ and $W$ be sets, let $G$ be a simple graph on $V$, let $K$ be a simple graph on $W$, let $H$ be a subgraph of $G$, let $A\subseteq V$ and let $f\colon V\to W$ be a map. Suppose that $f$ is edge-preserving for $G$ and $K$. If $A$ equals the vertex set of $H$, then the vertex set of the image subgraph of $H$ under $f$ in $K$ equals the image of $A$ under $f$.
+\end{lemma}
+
+\end{document}

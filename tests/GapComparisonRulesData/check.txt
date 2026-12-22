@@ -1,0 +1,7 @@
+tests/GapComparisonRulesData/article.tex:8:67: info: claim 0: \forall X\in \mathrm{Type},\ \forall y\in \operatorname{TotalComparisonRule}(X),\ \operatorname{WeakComparisonRuleFirst}(\operatorname{PartialComparisonRuleReduct}(\operatorname{TotalComparisonRuleReduct}(y)))=\operatorname{TotalComparisonRuleFirst}(y)
+tests/GapComparisonRulesData/article.tex:12:102: info: claim 1: \forall X\in \mathrm{Type},\ \forall y\in \operatorname{TotalComparisonRule}(X)\text{ with }\operatorname{EqualDecision}(y),\ \operatorname{TotalComparisonRuleFirst}(y)=\operatorname{TotalComparisonRuleSecond}(y)
+tests/GapComparisonRulesData/article.tex:16:107: info: claim 2: \forall X\in \mathrm{Type},\ \forall y\in \operatorname{TotalComparisonRule}(X)\text{ with }\operatorname{StrictDecision}(y),\ \operatorname{StrictCompare}(\operatorname{PartialComparisonRuleReduct}(\operatorname{TotalComparisonRuleReduct}(y)))
+tests/GapComparisonRulesData/article.tex:20:110: info: claim 3: \forall X\in \mathrm{Type},\ \forall y\in \operatorname{TotalComparisonRule}(X)\text{ with }\operatorname{WeakDecision}(y),\ \operatorname{WeakCompare}(\operatorname{PartialComparisonRuleReduct}(\operatorname{TotalComparisonRuleReduct}(y)))
+tests/GapComparisonRulesData/article.tex: 0 definitions, 4 claims
+  results: 11 compiled, 0 failed, 0 prose (of 11)
+  all: 11 compiled, 0 failed, 0 prose (of 11)

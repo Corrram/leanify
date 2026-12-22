@@ -1,0 +1,22 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): Rows about categories (full Mathlib support, batch JD, checkpoint 2): the transposition of squares, functors from cones.
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Categories built from a category, batch JD: the transposition of squares, functors from cones}
+
+\begin{lemma}\label{transposition}
+Let $C$ be a category. Then the transposition functor of $\mathrm{Sq}(C)$ is an equivalence of categories.
+\end{lemma}
+
+\begin{lemma}\label{fromcones}
+Let $C$ and $D$ be categories, let $F\colon C\to D$ be a functor and let $Z\in D$. If $Z$ is an initial object of $D$ and $F$ is essentially surjective, then the extension of $F$ to $\mathrm{LCone}(C)$ with value $Z$ at the cone point is essentially surjective. If $Z$ is an initial object of $D$ and the extension of $F$ to $\mathrm{LCone}(C)$ with value $Z$ at the cone point is faithful, then $F$ is faithful. If $Z$ is a terminal object of $D$ and $F$ is essentially surjective, then the extension of $F$ to $\mathrm{RCone}(C)$ with value $Z$ at the cone point is essentially surjective. If $Z$ is a terminal object of $D$ and the extension of $F$ to $\mathrm{RCone}(C)$ with value $Z$ at the cone point is faithful, then $F$ is faithful.
+\end{lemma}
+
+\end{document}

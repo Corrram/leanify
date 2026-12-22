@@ -1,0 +1,21 @@
+import Leanify.Meta
+import Leanify.Library.Fields
+
+/-! # `article.tex`, compiled
+
+A test of entries of the field `types` added from the ledger of what Mathlib has
+(`mathlib-gap/ledger.tsv`): Unique lifting comparison after adjoining a terminal object.
+Regenerate the pin with
+
+    lake exe leanify prepare tests/GapWithTerminalLiftComparisons/article.tex --lean tests/GapWithTerminalLiftComparisons/Compiled.lean
+
+and then `lake build`. -/
+
+set_option maxRecDepth 100000
+set_option maxHeartbeats 0
+
+/-- The vocabulary of the article: the core and the field `types`. -/
+def GapWithTerminalLiftComparisons.vocabulary : Leanify.Vocab :=
+  Leanify.Fields.select ["types"]
+
+#leanify_article GapWithTerminalLiftComparisons "article.tex" "fnv1a64:9fa4085ece9bd51a" with GapWithTerminalLiftComparisons.vocabulary

@@ -1,0 +1,22 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): the types of topology, geometry, analysis and measure theory that entries of the ledger need (checkpoint 33, batch JB33)
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Abstract measures and reindexing}
+
+\begin{lemma}\label{zero}
+Let $X$ be a topological space and let $m$ be a real abstract measure on $X$. Then the value of $m$ on the zero function equals $0$.
+\end{lemma}
+
+\begin{lemma}\label{lift}
+Let $X$ be a set and let $p$ be a point of a pullback family over $X$. Then $p$ is lifted over the image of its base point.
+\end{lemma}
+
+\end{document}

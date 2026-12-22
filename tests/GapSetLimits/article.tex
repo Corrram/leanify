@@ -1,0 +1,20 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+\section{Limits and colimits of sets}
+
+\begin{lemma}\label{coordinates}
+Let $C$ be a category and let $F$ be a functor from $C$ to the category of sets.
+Let $x$ be an element of the limit of $F$ and let $y$ be an element of the limit of $F$.
+If $x$ is coordinatewise equal to $y$, then $x=y$.
+\end{lemma}
+
+\begin{lemma}\label{representatives}
+Let $C$ be a category and let $F$ be a functor from $C$ to the category of sets.
+Let $x$ be an element of the colimit of $F$. Then $x$ is represented by a section.
+\end{lemma}
+
+\end{document}

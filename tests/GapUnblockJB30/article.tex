@@ -1,0 +1,74 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): the types of topology, geometry, analysis and measure theory that entries of the ledger need (checkpoint 4, batch JB4)
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Types of geometry, analysis and measure theory}
+
+\begin{lemma}\label{profquotientfinite}
+Let $S$ be an object of the category of profinite spaces. If the limit of the finite quotients of $S$ is finite, then $S$ is finite.
+\end{lemma}
+
+\begin{lemma}\label{chausfibersurj}
+Let $S$, $T$ and $R$ be objects of the category of compact Hausdorff spaces. Let $f\colon S\to R$ and $g\colon T\to R$ be morphisms. If $g$ is surjective, then the first projection of the fiber product of $f$ and $g$ is surjective.
+\end{lemma}
+
+\begin{lemma}\label{chausfiberinj}
+Let $S$, $T$ and $R$ be objects of the category of compact Hausdorff spaces. Let $f\colon S\to R$ and $g\colon T\to R$ be morphisms. If $f$ is injective, then the second projection of the fiber product of $f$ and $g$ is injective.
+\end{lemma}
+
+\begin{lemma}\label{proffibersurj}
+Let $S$, $T$ and $R$ be objects of the category of profinite spaces. Let $f\colon S\to R$ and $g\colon T\to R$ be morphisms. If $g$ is surjective, then the first projection of the fiber product of $f$ and $g$ is surjective.
+\end{lemma}
+
+\begin{lemma}\label{proffiberinj}
+Let $S$, $T$ and $R$ be objects of the category of profinite spaces. Let $f\colon S\to R$ and $g\colon T\to R$ be morphisms. If $f$ is injective, then the second projection of the fiber product of $f$ and $g$ is injective.
+\end{lemma}
+
+\begin{lemma}\label{profquotientlimit}
+Let $S$ be an object of the category of profinite spaces. Then the canonical morphism of $S$ to the limit of its finite quotients is an isomorphism.
+\end{lemma}
+
+\begin{lemma}\label{localeiso}
+Let $X$ and $Y$ be objects of the category of topological spaces. Let $f\colon X\to Y$ be a morphism. If $f$ is an isomorphism, then the morphism of locales of open sets induced by $f$ is an isomorphism.
+\end{lemma}
+
+\begin{lemma}\label{localepoints}
+Let $L$ be a locale. Let $X$ be an object of the category of topological spaces. If $X$ is the space of points of $L$, then the canonical morphism of $X$ to the space of points of its locale is an isomorphism.
+\end{lemma}
+
+\begin{lemma}\label{localefaithful}
+Let $L$ and $M$ be locales. Let $f\colon L\to M$ be a morphism. If $f$ is an isomorphism, then the continuous map of the spaces of points induced by $f$ is an isomorphism.
+\end{lemma}
+
+\begin{lemma}\label{localespatial}
+Let $L$ be a locale. Let $X$ be an object of the category of topological spaces. If $L$ is the locale of open sets of $X$, then the canonical morphism from the locale of the space of points of $L$ is an isomorphism.
+\end{lemma}
+
+\begin{lemma}\label{localeframe}
+Let $F$ be a frame. Let $L$ be a locale. If $L$ is the locale of the frame $F$, then the canonical morphism from the locale of the space of points of $L$ is a monomorphism.
+\end{lemma}
+
+\begin{lemma}\label{deltacoreflection}
+Let $X$ be an object of the category of delta-generated spaces. Let $Y$ be an object of the category of topological spaces. If $Y$ is the underlying topological space of $X$, then the canonical morphism to $Y$ from its delta-generated coreflection is an isomorphism.
+\end{lemma}
+
+\begin{lemma}\label{deltamono}
+Let $X$ be an object of the category of topological spaces. Then the canonical morphism to $X$ from its delta-generated coreflection is a monomorphism.
+\end{lemma}
+
+\begin{lemma}\label{deltainduced}
+Let $X$ and $Y$ be objects of the category of topological spaces. Let $f\colon X\to Y$ be a morphism. If $f$ is a monomorphism, then the underlying continuous map of the morphism of delta-generated coreflections induced by $f$ is a monomorphism.
+\end{lemma}
+
+\begin{lemma}\label{pairembedding}
+Let $A$ and $X$ be objects of the category of topological spaces. Let $f\colon A\to X$ be a morphism. If $f$ is an isomorphism, then the embedding of the topological pair of the embedding $f$ is an isomorphism.
+\end{lemma}
+
+\end{document}

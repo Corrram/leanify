@@ -1,0 +1,30 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): Rows about categories, homological algebra and schemes that are said through a device (agent VD): categories and families of morphisms.
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Rows said through a device, batch VD: categories and families of morphisms}
+
+\begin{lemma}\label{categories}
+Let $C$ be a category, let $W,X,Y,Z\in C$, let $p\colon W\to X$, $q\colon W\to Y$, $i\colon X\to W$, $j\colon Y\to W$, $f,g\colon Z\to W$ and $u,v\colon W\to Z$ be morphisms and let $r$ be a composition-congruent hom-relation of $C$. If $W$ is a terminal object of $C$, then $f=g$. If $W$ is an initial object of $C$, then $u=v$. If $q$ is product-forming beside $p$, $p\circ f=p\circ g$ and $q\circ f=q\circ g$, then $f=g$. If $j$ is coproduct-forming beside $i$, $u\circ i=v\circ i$ and $u\circ j=v\circ j$, then $u=v$. Then $r$ is stable under postcomposition. Then $r$ is stable under precomposition. Then $f$ is equivalent to $f$ under $r$.
+\end{lemma}
+
+\begin{lemma}\label{homotopies}
+Let $C$ be a category with weak equivalences, let $X,Y\in C$ and let $f,g\colon X\to Y$ be morphisms. If $f$ is left-homotopic to $g$, then $g$ is left-homotopic to $f$. If $f$ is right-homotopic to $g$, then $g$ is right-homotopic to $f$.
+\end{lemma}
+
+\begin{lemma}\label{homrelshift}
+Let $M$ be an additive group, let $C$ be a shifted category over $M$ and let $r$ be a hom-relation of $C$. If $r$ is stable under the shifts by $M$, then $r$ is stable under the shifts by $M$.
+\end{lemma}
+
+\begin{lemma}\label{productfamily}
+Let $C$ be a category with products, let $X\in C$ and let $I$ be a set. Let $(Y_i)_{i\in I}$ be a family of elements of $C$ and let $(f_i\colon X\to Y_i)_{i\in I}$ be a family of morphisms. If the pairing of the family $f$ is an isomorphism, then $f$ is product-forming.
+\end{lemma}
+
+\end{document}

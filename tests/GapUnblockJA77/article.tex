@@ -1,0 +1,36 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): The types that blocked rows of the ledger, team A (batch JA, checkpoint 5): Two-cocycles of a Lie algebra.
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Two-cocycles of a Lie algebra}
+
+Throughout, let $R$ be a commutative ring, let $L$ be a Lie algebra over $R$ and let $M$ be a module over $R$ and a Lie ring module over $L$.
+
+\begin{lemma}\label{lccocycle}
+Suppose that $M$ is bracket-linear under $L$. Let $f\colon L\to M$ be a linear map. Let $c$ be the Lie algebra coboundary of $f$. Then $c$ is a Lie algebra two-cocycle over $R$.
+\end{lemma}
+
+\begin{lemma}\label{lcskew}
+Let $f\colon L\to M$ be a linear map. Let $c$ be the Lie algebra coboundary of $f$. Let $x,y\in L$. Then $c(x,y)=-c(y,x)$.
+\end{lemma}
+
+\begin{lemma}\label{lcadd}
+Let $f\colon L\to M$ be a linear map. Let $c$ be the Lie algebra coboundary of $f$. Let $x,y,z\in L$. Then $c(x+y,z)=c(x,z)+c(y,z)$.
+\end{lemma}
+
+\begin{lemma}\label{lctrivial}
+Let $R$ be a commutative ring, let $L$ be a Lie algebra over $R$ and let $M$ be a module over $R$ and a trivial Lie ring module over $L$. Let $f\colon L\to M$ be a linear map. Let $c$ be the Lie algebra coboundary of $f$. Let $x,y\in L$. Then $c(x,y)=-f([x,y])$.
+\end{lemma}
+
+\begin{lemma}\label{lcbracket}
+Let $R$ be a commutative ring, let $L$ be a Lie algebra over $R$ and let $M$ be a module over $R$ and a trivial Lie ring module over $L$. Let $f\colon L\to M$ be a linear map. Let $c$ be the Lie algebra coboundary of $f$. If $c(x,y)=0$ for all $x,y\in L$, then $f([x,y])=0$ for all $x,y\in L$.
+\end{lemma}
+
+\end{document}

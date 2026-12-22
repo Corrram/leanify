@@ -1,0 +1,5 @@
+tests/GapComplexConnectingMaps/article.tex:8:46: info: claim 0: \forall x\in \operatorname{JBExactTriangleBoundary},\ \operatorname{JBExactTriangleBoundaryProperty}(x)
+tests/GapComplexConnectingMaps/article.tex:12:33: info: claim 1: \forall x\in \operatorname{JBExtBoundary},\ \operatorname{JBExtBoundaryProperty}(x)
+tests/GapComplexConnectingMaps/article.tex: 0 definitions, 2 claims
+  results: 4 compiled, 0 failed, 0 prose (of 4)
+  all: 4 compiled, 0 failed, 0 prose (of 4)

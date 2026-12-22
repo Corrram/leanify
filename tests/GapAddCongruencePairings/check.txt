@@ -1,0 +1,5 @@
+tests/GapAddCongruencePairings/article.tex:8:88: info: claim 0: \forall X\in \mathrm{Type},\ \operatorname{AddMonoid}(X)\Rightarrow \operatorname{AddCongPairActionProduct}=\operatorname{AddCongPairActionJoint}
+tests/GapAddCongruencePairings/article.tex:12:88: info: claim 1: \forall X\in \mathrm{Type},\ \operatorname{AddMonoid}(X)\Rightarrow \operatorname{AddCongPairActionDouble}=\operatorname{AddCongPairActionJoint}
+tests/GapAddCongruencePairings/article.tex: 0 definitions, 2 claims
+  results: 6 compiled, 0 failed, 0 prose (of 6)
+  all: 6 compiled, 0 failed, 0 prose (of 6)

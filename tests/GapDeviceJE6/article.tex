@@ -1,0 +1,26 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): Simplicial objects, triangulated and derived categories, spectral objects (agent JE): t-structures.
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Homological algebra, batch JE: t-structures}
+
+\begin{lemma}\label{tplus}
+Let $C$ be a pretriangulated preadditive category with zero object. Let $t$ be a t-structure on $C$. Let $X\in C$. Let $m$ and $n$ be integers. If $X$ is concentrated in degrees at least $n$ with respect to $t$, then $X$ is bounded below with respect to $t$. If $X$ lies in the heart of $t$, then $X$ is bounded above with respect to $t$. If $X$ lies in the heart of $t$, then $X$ is concentrated in degrees at least $0$ with respect to $t$. Then the truncation of $X$ in degrees at most $n$ with respect to $t$ is concentrated in degrees at most $n$ with respect to $t$. Then the truncation of $X$ in degrees above $n$ with respect to $t$ is concentrated in degrees at least $n+1$ with respect to $t$. If $X$ is concentrated in degrees at most $n$ with respect to $t$, then the inclusion of the truncation of $X$ in degrees at most $n$ with respect to $t$ is an isomorphism. If $X$ is concentrated in degrees at least $n+1$ with respect to $t$, then the projection onto the truncation of $X$ in degrees above $n$ with respect to $t$ is an isomorphism. Then the truncation triangle of $X$ in degree $n$ with respect to $t$ is distinguished. Then the truncation of $X$ in degrees at least $m$ and below $n$ with respect to $t$ is concentrated in degrees at least $m$ with respect to $t$.
+\end{lemma}
+
+\begin{lemma}\label{tzero}
+Let $C$ be a pretriangulated preadditive category with zero object. Let $t$ be a t-structure on $C$. Let $X,Y\in C$. Let $f\colon X\to Y$ be a morphism. Let $m$ and $n$ be integers. If $m<n$ and $X$ is concentrated in degrees at most $m$ with respect to $t$ and $Y$ is concentrated in degrees at least $n$ with respect to $t$, then $f$ is a zero morphism.
+\end{lemma}
+
+\begin{lemma}\label{tcompare}
+Let $C$ be a pretriangulated preadditive category with zero object. Let $t$ be a t-structure on $C$. Let $A,B,X\in C$. Let $a\colon A\to B$ and $b\colon B\to X$ be morphisms. Let $m$ and $n$ be integers. If $m\le n$ and the comparison of the truncations of $X$ in degrees at most $m$ and at most $n$ with respect to $t$ is equal to $a$ and the inclusion of the truncation of $X$ in degrees at most $n$ with respect to $t$ is equal to $b$, then the inclusion of the truncation of $X$ in degrees at most $m$ with respect to $t$ is equal to $b\circ a$.
+\end{lemma}
+
+\end{document}

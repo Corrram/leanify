@@ -1,0 +1,6 @@
+tests/GapUnblockJB157/article.tex:15:97: info: claim 0: \forall X\in \mathrm{Type},\ \forall y\in \operatorname{JBUniformDataOf}(X),\ \forall z\in X,\ \operatorname{topoUnderlying}(\operatorname{uniformPoint}(y)(z))=z
+tests/GapUnblockJB157/article.tex:19:71: info: claim 1: \forall X\in \mathrm{Type},\ \forall y\in \operatorname{JBCofinitePointOf}(X),\ \operatorname{cofiniteSingleton}(y)
+tests/GapUnblockJB157/article.tex:23:102: info: claim 2: \forall X\in \mathrm{Type},\ \operatorname{TopologicalSpace}(X)\Rightarrow \forall y\in \operatorname{JBPreStoneOf}(X),\ \operatorname{ultrafilterRepresented}(y)
+tests/GapUnblockJB157/article.tex: 0 definitions, 3 claims
+  results: 7 compiled, 0 failed, 0 prose (of 7)
+  all: 7 compiled, 0 failed, 0 prose (of 7)

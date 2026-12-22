@@ -1,0 +1,26 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): Rows of the ledger (full Mathlib support, round 1, batch JC2): the duals of sets under a relation, filters along relations and partial maps, limits along ultrafilters.
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Duals of a relation and filters, batch JC2}
+
+\begin{lemma}\label{f2pmap}
+Let $X$ and $Y$ be sets, let $f$ be a partial map on $X$ with values in $Y$, let $\mathcal{F}$ be a filter on $X$ and let $B$ be a subset of $Y$. Let $\mathcal{H}$ be the image filter of $\mathcal{F}$ under $f$ and let $D$ be the core of $B$ under $f$. Then $B\in\mathcal{H}$ if and only if $D\in\mathcal{F}$.
+\end{lemma}
+
+\begin{lemma}\label{f2rcomap}
+Let $X$ and $Y$ be sets, let $R$ be a relation from $X$ to $Y$, let $\mathcal{G}$ be a filter on $Y$ and let $B\in\mathcal{G}$. Let $\mathcal{H}$ be the preimage filter of $\mathcal{G}$ under $R$ and let $A$ be the relational preimage of $B$ under $R$. Then $A\in\mathcal{H}$.
+\end{lemma}
+
+\begin{lemma}\label{f2ultra}
+Let $X$ be a set, let $Y$ be a nonempty compact Hausdorff space, let $f\colon X\to Y$ be a map and let $\mathcal{U}$ be an ultrafilter on $X$. Let $y$ be the limit of $f$ along the ultrafilter $\mathcal{U}$, let $V$ be an open subset of $Y$ and let $A$ be the preimage of $V$ under $f$. If $y\in V$, then $A\in\mathcal{U}$.
+\end{lemma}
+
+\end{document}

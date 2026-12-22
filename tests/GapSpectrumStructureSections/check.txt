@@ -1,0 +1,5 @@
+tests/GapSpectrumStructureSections/article.tex:8:52: info: claim 0: \forall x\in \operatorname{JBPushStalkHom},\ \operatorname{JBPushStalkHomProperty}(x)
+tests/GapSpectrumStructureSections/article.tex:12:43: info: claim 1: \forall x\in \operatorname{JBSpectrumCounitMap},\ \operatorname{JBSpectrumCounitMapProperty}(x)
+tests/GapSpectrumStructureSections/article.tex: 0 definitions, 2 claims
+  results: 4 compiled, 0 failed, 0 prose (of 4)
+  all: 4 compiled, 0 failed, 0 prose (of 4)

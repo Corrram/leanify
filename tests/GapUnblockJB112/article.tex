@@ -1,0 +1,22 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): the types of topology, geometry, analysis and measure theory that entries of the ledger need (checkpoint 19, batch JB19)
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Specialization and curves}
+
+\begin{lemma}\label{specialization}
+Let $X$ and $Y$ be topological spaces and let $f\colon X\to Y$ be a map. If $f$ is continuous, then $f$ is specialization-preserving.
+\end{lemma}
+
+\begin{lemma}\label{curves}
+Let $X$ be a topological space and let $S$ be a subset of $X$. If $S$ is open, then $S$ is curve-open.
+\end{lemma}
+
+\end{document}

@@ -1,0 +1,56 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): The types that blocked rows of the ledger, team A (batch QA): Affine subspaces, the general linear group.
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Affine subspaces, the general linear group}
+
+Throughout, let $K$ be a field, let $V$ be a vector space over $K$ and let $P$ be an affine space over $V$.
+
+\begin{lemma}\label{span}
+Let $A\subseteq P$ and let $p\in A$. Then $p$ lies in the affine span of $A$.
+\end{lemma}
+
+\begin{lemma}\label{spanv}
+Let $A\subseteq V$ and let $v\in A$. Then $v$ lies in the affine span of $A$.
+\end{lemma}
+
+\begin{lemma}\label{spanaffine}
+Let $A$ be an affine subspace of $P$. Then the affine span of $A$ is $A$.
+\end{lemma}
+
+\begin{lemma}\label{direction}
+Let $A\subseteq P$. Then $0$ lies in the direction of $A$.
+\end{lemma}
+
+\begin{lemma}\label{directionv}
+Let $A\subseteq V$. Then $0$ lies in the direction of $A$.
+\end{lemma}
+
+\begin{lemma}\label{parallel}
+Let $A$ be an affine subspace of $P$. Then $A$ is parallel to $A$.
+\end{lemma}
+
+\begin{lemma}\label{parallelv}
+Let $A$ be an affine subspace of $V$. Then $A$ is parallel to $A$.
+\end{lemma}
+
+\begin{lemma}\label{through}
+Let $p\in P$ and let $W\subseteq V$. Then $p$ lies in the affine subspace at $p$ along $W$.
+\end{lemma}
+
+\begin{lemma}\label{throughv}
+Let $p\in V$ and let $W\subseteq V$. Then $p$ lies in the affine subspace at $p$ along $W$.
+\end{lemma}
+
+\begin{lemma}\label{gl}
+Let $K$ be a field and let $V$ be a vector space over $K$. Let $f\colon V\to V$ be a map. If $f$ lies in the general linear group of $V$ over $K$, then $f$ is bijective.
+\end{lemma}
+
+\end{document}

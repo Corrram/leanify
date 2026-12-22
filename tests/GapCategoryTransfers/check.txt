@@ -1,0 +1,8 @@
+tests/GapCategoryTransfers/article.tex:10:56: info: claim 0: \forall X\in \mathrm{Type},\ \operatorname{SmallCategory}(X)\Rightarrow \forall y\in X,\ \operatorname{IsIso}(\operatorname{DCzProjector}(y))
+tests/GapCategoryTransfers/article.tex:14:81: info: claim 1: \forall X\in \mathrm{Type},\ \operatorname{SmallCategory}(X)\Rightarrow \forall y\in \operatorname{JFDCzTruthOf}(X),\ \operatorname{Mono}(\operatorname{DCzTruthArrow}(y))
+tests/GapCategoryTransfers/article.tex:19:1: info: claim 2: \forall X\in \mathrm{Type},\ \operatorname{SmallCategory}(X)\Rightarrow \forall y\in \operatorname{JFDCzDiagramOf}(X),\ \operatorname{DCzNatural}(y)
+tests/GapCategoryTransfers/article.tex:23:45: info: claim 3: \forall x\in \operatorname{JFDCzFamiliesOf},\ \operatorname{DCzRestrict}(x)
+tests/GapCategoryTransfers/article.tex:27:48: info: claim 4: \forall x\in \operatorname{JFDCzAdjunctionOf},\ \operatorname{DCzTransfer}(x)
+tests/GapCategoryTransfers/article.tex: 0 definitions, 5 claims
+  results: 10 compiled, 0 failed, 0 prose (of 10)
+  all: 10 compiled, 0 failed, 0 prose (of 10)

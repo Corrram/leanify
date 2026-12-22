@@ -1,0 +1,5 @@
+tests/GapUnblockJB489/article.tex:15:66: info: claim 0: \forall X\in \mathrm{Type},\ \operatorname{SmallCategory}(X)\Rightarrow \operatorname{squareNerveForget}=\operatorname{squareNerveDirect}
+tests/GapUnblockJB489/article.tex:19:66: info: claim 1: \forall X\in \mathrm{Type},\ \operatorname{SmallCategory}(X)\Rightarrow \forall y\in \operatorname{JBSquareNerveOf}(X),\ \operatorname{squareNerveBase}(y)
+tests/GapUnblockJB489/article.tex: 0 definitions, 2 claims
+  results: 4 compiled, 0 failed, 0 prose (of 4)
+  all: 4 compiled, 0 failed, 0 prose (of 4)

@@ -1,0 +1,5 @@
+tests/GapCofanProductFactorizations/article.tex:8:38: info: claim 0: \forall x\in \operatorname{JBCofanRecognition},\ \operatorname{JBCofanRecognitionProperty}(x)
+tests/GapCofanProductFactorizations/article.tex:12:45: info: claim 1: \forall x\in \operatorname{JBCofanFubini},\ \operatorname{JBCofanFubiniProperty}(x)
+tests/GapCofanProductFactorizations/article.tex: 0 definitions, 2 claims
+  results: 4 compiled, 0 failed, 0 prose (of 4)
+  all: 4 compiled, 0 failed, 0 prose (of 4)

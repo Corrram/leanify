@@ -1,0 +1,7 @@
+tests/GapUnblockJB228/article.tex:15:101: info: claim 0: \forall X\in \mathrm{Type},\ \operatorname{CommRing}(X)\Rightarrow \forall y\in \operatorname{JBPeriodPlusOf}(X),\ \operatorname{periodPrime}(\operatorname{periodMap}(y))=\operatorname{periodPlusPrime}(y)
+tests/GapUnblockJB228/article.tex:19:92: info: claim 1: \forall X\in \mathrm{Type},\ \operatorname{CommRing}(X)\Rightarrow \forall y\in \operatorname{JBPeriodOf}(X),\ 0<\operatorname{periodPrime}(y)
+tests/GapUnblockJB228/article.tex:23:64: info: claim 2: \forall X\in \mathrm{Type},\ \operatorname{Field}(X)\Rightarrow \forall y\in \operatorname{JBTiltedOf}(X),\ 0<\operatorname{tiltPrime}(y)
+tests/GapUnblockJB228/article.tex:27:95: info: claim 3: \forall X\in \mathrm{Type},\ \operatorname{Field}(X)\Rightarrow \forall y\in \operatorname{JBGaloisAbOf}(X),\ \operatorname{galoisCentral}(y)
+tests/GapUnblockJB228/article.tex: 0 definitions, 4 claims
+  results: 8 compiled, 0 failed, 0 prose (of 8)
+  all: 8 compiled, 0 failed, 0 prose (of 8)

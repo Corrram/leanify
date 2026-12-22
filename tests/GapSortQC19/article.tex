@@ -1,0 +1,26 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): Rows of the ledger (stage curated of full Mathlib support, batch QC): formal languages, automata, context-free grammars, regular expressions.
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Formal languages and automata, batch QC}
+
+\begin{lemma}\label{cadd}
+Let $\kappa$ be a cardinal and let $\lambda$ be a regular cardinal. Then $\kappa+\lambda=\lambda+\kappa$.
+\end{lemma}
+
+\begin{lemma}\label{oadd}
+Let $\alpha$ and $\beta$ be ordinals and let $\gamma$ be an initial ordinal. Then $(\alpha+\beta)+\gamma=\alpha+(\beta+\gamma)$.
+\end{lemma}
+
+\begin{lemma}\label{nfafrom}
+Let $X$ and $S$ be sets, let $M$ be a nondeterministic automaton over $X$ with states in $S$, let $w$ be a list of elements of $X$, let $A\subseteq S$ and let $L$ be a formal language over $X$. Suppose that $L$ equals the language accepted by $M$. If $A$ equals the state set of $M$ reached by $w$, then the language accepted by $M$ from $A$ equals the left quotient of $L$ by $w$.
+\end{lemma}
+
+\end{document}

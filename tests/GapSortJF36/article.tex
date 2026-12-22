@@ -1,0 +1,18 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): Rows about the categories of modules and algebras, changes of variables and projective spectra (agent JF, checkpoint 3): Change of rings (2).
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Categories of algebraic structures and projective spectra, batch JF: Change of rings (2)}
+
+\begin{lemma}\label{algrestrictiso}
+Let $R$ be a commutative ring. Let $S$ be a commutative ring. Let $f\colon R\to S$ be a ring homomorphism. Let $X$ and $Y$ be objects of the category of algebras over $S$, let $g\colon X\to Y$ be a morphism and let $Z$ and $T$ be objects of the category of algebras over $R$. If $g$ is an isomorphism, then the restriction of scalars of $g$ along $f$ is an isomorphism. If $X$ is isomorphic as an object to $Y$, $Z$ is the restriction of scalars of $X$ along $f$ and $T$ is the restriction of scalars of $Y$ along $f$, then $Z$ is isomorphic as an object to $T$.
+\end{lemma}
+
+\end{document}

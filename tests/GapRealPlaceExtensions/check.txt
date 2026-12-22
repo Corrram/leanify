@@ -1,0 +1,6 @@
+tests/GapRealPlaceExtensions/article.tex:8:42: info: claim 0: \forall x\in \operatorname{JBArchimedeanReal0},\ \operatorname{JBArchimedeanReal0Property}(x)
+tests/GapRealPlaceExtensions/article.tex:12:44: info: claim 1: \forall x\in \operatorname{JBArchimedeanReal1},\ \operatorname{JBArchimedeanReal1Property}(x)
+tests/GapRealPlaceExtensions/article.tex:16:40: info: claim 2: \forall x\in \operatorname{JBPlaceSumReal},\ \operatorname{JBPlaceSumRealProperty}(x)
+tests/GapRealPlaceExtensions/article.tex: 0 definitions, 3 claims
+  results: 6 compiled, 0 failed, 0 prose (of 6)
+  all: 6 compiled, 0 failed, 0 prose (of 6)

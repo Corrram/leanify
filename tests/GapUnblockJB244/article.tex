@@ -1,0 +1,26 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): the types of topology, geometry, analysis and measure theory that entries of the ledger need (checkpoint 47, batch JB47)
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Cotangent spaces and localization}
+
+\begin{lemma}\label{cotangent}
+Let $R$ be a local commutative ring and let $x$ be an element of the local cotangent space of $R$. Then the opposite cotangent vector of the opposite cotangent vector of $x$ equals $x$.
+\end{lemma}
+
+\begin{lemma}\label{powers}
+Let $R$ be a commutative ring and let $x$ be an element of a module localized away from a scalar over $R$. Then the inverted scalar of $x$ belongs to the denominator set of $x$.
+\end{lemma}
+
+\begin{lemma}\label{prime}
+Let $R$ be a commutative ring and let $x$ be an element of a module localized at a prime ideal over $R$. Then $1$ belongs to the denominator set of $x$.
+\end{lemma}
+
+\end{document}

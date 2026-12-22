@@ -1,0 +1,29 @@
+{
+  "revision": "a760f223828dd25e07770ad8895a087de805cdda",
+  "papers": [
+    {
+      "title": "Kendall and Spearman bounds for Chatterjee’s rank correlation",
+      "slug": "xi-tau-bounds",
+      "report": "Papers/Rockel2026XiTau/Source/article.leanify.json",
+      "definitions": 26,
+      "claims": 43,
+      "verified": 43
+    },
+    {
+      "title": "Rank weighting and asymmetry in Blest’s rank correlation",
+      "slug": "exact-blest-regions",
+      "report": "Papers/Rockel2026ExactBlest/Source/article.leanify.json",
+      "definitions": 51,
+      "claims": 71,
+      "verified": 71
+    },
+    {
+      "title": "Spearman’s rho and Gini’s gamma",
+      "slug": "rho-gamma",
+      "report": "Papers/AnsariRockelSteinmassl2026RhoGamma/Source/article.leanify.json",
+      "definitions": 12,
+      "claims": 9,
+      "verified": 9
+    }
+  ]
+}

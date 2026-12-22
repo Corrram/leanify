@@ -1,0 +1,13 @@
+tests/GapOrderChoices/article.tex:8:62: info: claim 0: \forall X\in \mathrm{Type},\ \forall y\in \operatorname{ChosenPreorder}(X),\ \operatorname{ChosenPreorderTransitive}(y)
+tests/GapOrderChoices/article.tex:12:97: info: claim 1: \forall X\in \mathrm{Type},\ \forall y\in \operatorname{ChosenPartialOrder}(X),\ \forall z\in X,\ \exists t\in X,\ \operatorname{ChosenPartialOrderLower}(y)(z)(t)
+tests/GapOrderChoices/article.tex:16:90: info: claim 2: \forall X\in \mathrm{Type},\ \forall y\in \operatorname{ChosenConditionallyCompletePartialOrder}(X),\ \operatorname{ChosenConditionallyCompletePartialOrderTransitive}(y)
+tests/GapOrderChoices/article.tex:20:129: info: claim 3: \forall X\in \mathrm{Type},\ \forall y\in \operatorname{ChosenConditionallyCompletePartialOrderSup}(X),\ \forall z\in X,\ \exists t\in X,\ \operatorname{ChosenConditionallyCompletePartialOrderSupLower}(y)(z)(t)
+tests/GapOrderChoices/article.tex:24:129: info: claim 4: \forall X\in \mathrm{Type},\ \forall y\in \operatorname{ChosenConditionallyCompletePartialOrderInf}(X),\ \forall z\in X,\ \exists t\in X,\ \operatorname{ChosenConditionallyCompletePartialOrderInfUpper}(y)(z)(t)
+tests/GapOrderChoices/article.tex:28:106: info: claim 5: \forall X\in \mathrm{Type},\ \forall y\in \operatorname{ChosenCompletePartialOrder}(X),\ \forall z\in X,\ \exists t\in X,\ \operatorname{ChosenCompletePartialOrderUpper}(y)(z)(t)
+tests/GapOrderChoices/article.tex:32:112: info: claim 6: \forall X\in \mathrm{Type},\ \forall y\in \operatorname{ChosenChainCompletePartialOrder}(X),\ \forall z\in X,\ \exists t\in X,\ \operatorname{ChosenChainCompletePartialOrderLower}(y)(z)(t)
+tests/GapOrderChoices/article.tex:36:82: info: claim 7: \forall X\in \mathrm{Type},\ \forall y\in \operatorname{ChosenOmegaCompletePartialOrder}(X),\ \operatorname{ChosenOmegaCompletePartialOrderTransitive}(y)
+tests/GapOrderChoices/article.tex:40:109: info: claim 8: \forall X\in \mathrm{Type},\ \forall y\in \operatorname{ChosenCompleteSemilatticeSup}(X),\ \forall z\in X,\ \exists t\in X,\ \operatorname{ChosenCompleteSemilatticeSupLower}(y)(z)(t)
+tests/GapOrderChoices/article.tex:44:109: info: claim 9: \forall X\in \mathrm{Type},\ \forall y\in \operatorname{ChosenCompleteSemilatticeInf}(X),\ \forall z\in X,\ \exists t\in X,\ \operatorname{ChosenCompleteSemilatticeInfUpper}(y)(z)(t)
+tests/GapOrderChoices/article.tex: 0 definitions, 10 claims
+  results: 27 compiled, 0 failed, 0 prose (of 27)
+  all: 27 compiled, 0 failed, 0 prose (of 27)

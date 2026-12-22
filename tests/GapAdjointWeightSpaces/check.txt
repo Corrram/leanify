@@ -1,0 +1,5 @@
+tests/GapAdjointWeightSpaces/article.tex:8:92: info: claim 0: \forall X\in \mathrm{Type},\ \operatorname{Field}(X)\land \operatorname{CharZero}(X)\Rightarrow \operatorname{ReverseChainWeightSpace}=\operatorname{ChainWeightSpace}
+tests/GapAdjointWeightSpaces/article.tex:12:99: info: claim 1: \forall X\in \mathrm{Type},\ \operatorname{Field}(X)\land \operatorname{CharZero}(X)\Rightarrow \operatorname{ShiftedAdjointResult}=\operatorname{SubtractWeightAction}
+tests/GapAdjointWeightSpaces/article.tex: 0 definitions, 2 claims
+  results: 4 compiled, 0 failed, 0 prose (of 4)
+  all: 4 compiled, 0 failed, 0 prose (of 4)

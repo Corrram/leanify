@@ -1,0 +1,22 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): the types of topology, geometry, analysis and measure theory that entries of the ledger need (checkpoint 88, batch JB88)
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Convolution and the Plancherel transform}
+
+\begin{lemma}\label{convolution}
+Let $p$ be an ordered pair of complex Schwartz functions on the line. Then the Schwartz Fourier transform of the Schwartz convolution of $p$ equals the pointwise product of the pair of Fourier transforms of $p$.
+\end{lemma}
+
+\begin{lemma}\label{inverse}
+Let $f$ be a square integrable complex function class on the line. Then the inverse Plancherel transform of the Plancherel transform of $f$ equals $f$.
+\end{lemma}
+
+\end{document}

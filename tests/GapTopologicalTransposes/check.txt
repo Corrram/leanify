@@ -1,0 +1,7 @@
+tests/GapTopologicalTransposes/article.tex:8:47: info: claim 0: \forall x\in \operatorname{LightCondSetTopTransferSource},\ \operatorname{LightCondSetTopTransferBackward}(\operatorname{LightCondSetTopTransferForward}(x))=x
+tests/GapTopologicalTransposes/article.tex:12:49: info: claim 1: \forall x\in \operatorname{LightCondSetPointCounitSource},\ \operatorname{LightCondSetPointCounitBackward}(\operatorname{LightCondSetPointCounitForward}(x))=x
+tests/GapTopologicalTransposes/article.tex:16:41: info: claim 2: \forall x\in \operatorname{CondensedSetTopTransferSource},\ \operatorname{CondensedSetTopTransferBackward}(\operatorname{CondensedSetTopTransferForward}(x))=x
+tests/GapTopologicalTransposes/article.tex:20:43: info: claim 3: \forall x\in \operatorname{CondensedSetPointCounitSource},\ \operatorname{CondensedSetPointCounitBackward}(\operatorname{CondensedSetPointCounitForward}(x))=x
+tests/GapTopologicalTransposes/article.tex: 0 definitions, 4 claims
+  results: 8 compiled, 0 failed, 0 prose (of 8)
+  all: 8 compiled, 0 failed, 0 prose (of 8)

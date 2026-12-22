@@ -1,0 +1,26 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): the types of topology, geometry, analysis and measure theory that entries of the ledger need (checkpoint 17, batch JB17)
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Pointed simplices}
+
+\begin{lemma}\label{base}
+Let $X$ be a simplicial set and let $s$ be a pointed simplex in $X$. Then the base vertex of $s$ is a simplex of $X$.
+\end{lemma}
+
+\begin{lemma}\label{relation}
+Let $X$ be a simplicial set and let $w$ be a pointed relation witness in $X$. Then the first related face of $w$ is a pointed simplex in $X$.
+\end{lemma}
+
+\begin{lemma}\label{product}
+Let $X$ be a simplicial set and let $w$ be a pointed multiplication witness in $X$. Then the product face of $w$ is a pointed simplex in $X$.
+\end{lemma}
+
+\end{document}

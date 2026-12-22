@@ -1,0 +1,18 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): Homological algebra and simplicial sets (agent JE, checkpoint 4): edges of a simplicial set.
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Homological algebra, batch JE: edges of a simplicial set}
+
+\begin{lemma}\label{edgeex}
+Let $X$ be a simplicial set. Let $x$, $y$, $z$, $w$ and $s$ be simplices of $X$. Let $Y$ be a simplicial set. Let $a$, $b$ and $t$ be simplices of $Y$. Let $f\colon X\to Y$ be a morphism. If $s$ is an edge and $x$ is the vertex of $s$ with index $0$ and $y$ is the vertex of $s$ with index $1$, then $s$ is an edge from $x$ to $y$. If $s$ is an edge from $x$ to $y$ and $s$ is an edge from $z$ to $w$, then $x=z$. If $s$ is an edge from $x$ to $y$ and $s$ is an edge from $z$ to $w$, then $y=w$. If $x$ is of dimension $0$, then the degeneracy of $x$ with index $0$ is an edge from $x$ to $x$. If $s$ is an edge from $x$ to $y$ and $t$ is the image of $s$ under $f$ and $a$ is the image of $x$ under $f$ and $b$ is the image of $y$ under $f$, then $t$ is an edge from $a$ to $b$.
+\end{lemma}
+
+\end{document}

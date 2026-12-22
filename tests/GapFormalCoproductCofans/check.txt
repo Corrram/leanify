@@ -1,0 +1,4 @@
+tests/GapFormalCoproductCofans/article.tex:8:43: info: claim 0: \forall x\in \operatorname{JBFormalCofan},\ \operatorname{JBFormalCofanProperty}(x)
+tests/GapFormalCoproductCofans/article.tex: 0 definitions, 1 claims
+  results: 2 compiled, 0 failed, 0 prose (of 2)
+  all: 2 compiled, 0 failed, 0 prose (of 2)

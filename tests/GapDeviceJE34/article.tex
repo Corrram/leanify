@@ -1,0 +1,22 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): Homological algebra and simplicial sets (agent JE, checkpoint 3): cylinder objects.
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Homological algebra, batch JE: cylinder objects}
+
+\begin{lemma}\label{cyweq}
+Let $C$ be a model category. Let $A\in C$. Let $P$ and $Q$ be cylinder objects of $A$. Let $X\in C$. Let $u\colon A\to X$ and $v\colon X\to A$ be morphisms. Then the first inclusion of $P$ is a weak equivalence. If $u$ is the second inclusion of $P$ and $v$ is the projection of $P$, then $v\circ u=\mathrm{id}_A$. If $A$ is a cofibrant object and $P$ is good, then the first inclusion of $P$ is a cofibration. If $A$ is a cofibrant object and $P$ is good, then the total object of $P$ is a cofibrant object. If $A$ is a fibrant object and $P$ is very good, then the total object of $P$ is a fibrant object. If $P$ is good, then the reversal of $P$ is good. If $A$ is a cofibrant object and $P$ is good and $Q$ is good, then the gluing of $P$ and $Q$ is good.
+\end{lemma}
+
+\begin{lemma}\label{lhrefl}
+Let $C$ be a model category. Let $X,Y,Z\in C$. Let $f,g,e\colon X\to Y$ and $h\colon Y\to Z$ be morphisms. Let $P$ and $Q$ be cylinder objects of $X$. If $Q$ is the reversal of $P$ and $f$ is left-homotopic to $g$ through $P$, then $g$ is left-homotopic to $f$ through $Q$. If $f$ is left-homotopic to $g$ through $P$, then $h\circ f$ is left-homotopic to $h\circ g$ through $P$. If $f$ is left-homotopic to $g$ through $P$ and $f$ is a weak equivalence, then $g$ is a weak equivalence. If $X$ is a cofibrant object and $Y$ is a fibrant object and $P$ is good and $f$ is left-homotopic to $g$, then $f$ is left-homotopic to $g$ through $P$.
+\end{lemma}
+
+\end{document}

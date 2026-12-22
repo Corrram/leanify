@@ -1,0 +1,6 @@
+tests/GapUnblockJB475/article.tex:15:80: info: claim 0: \forall X\in \mathrm{Type},\ \operatorname{CommRing}(X)\Rightarrow \forall y\in \operatorname{JBPartialSpanOf}(X),\ \operatorname{partialSpanSurj}(y)
+tests/GapUnblockJB475/article.tex:19:84: info: claim 1: \forall X\in \mathrm{Type},\ \operatorname{CommRing}(X)\Rightarrow \operatorname{spannedRebuilt}=\operatorname{spannedValue}
+tests/GapUnblockJB475/article.tex:23:82: info: claim 2: \forall X\in \mathrm{Type},\ \operatorname{CommRing}(X)\Rightarrow \operatorname{shearWeights}=\operatorname{shearVectors}
+tests/GapUnblockJB475/article.tex: 0 definitions, 3 claims
+  results: 6 compiled, 0 failed, 0 prose (of 6)
+  all: 6 compiled, 0 failed, 0 prose (of 6)

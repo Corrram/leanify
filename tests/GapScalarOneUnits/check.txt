@@ -1,0 +1,5 @@
+tests/GapScalarOneUnits/article.tex:8:122: info: claim 0: \forall X\in \mathrm{Type},\ \operatorname{CommRing}(X)\Rightarrow \forall Y\in \mathrm{Type},\ \operatorname{NonUnitalRing}(Y)\land \operatorname{Module}(X)(Y)\land \operatorname{JANonUnitalAlgebra}(X)(Y)\Rightarrow \operatorname{ScalarOneRegular}=\operatorname{ScalarOneComponent}
+tests/GapScalarOneUnits/article.tex:12:122: info: claim 1: \forall X\in \mathrm{Type},\ \operatorname{CommRing}(X)\Rightarrow \forall Y\in \mathrm{Type},\ \operatorname{NonUnitalRing}(Y)\land \operatorname{Module}(X)(Y)\land \operatorname{JANonUnitalAlgebra}(X)(Y)\Rightarrow \operatorname{ScalarOneInverse}=\operatorname{ScalarOneInv}
+tests/GapScalarOneUnits/article.tex: 0 definitions, 2 claims
+  results: 6 compiled, 0 failed, 0 prose (of 6)
+  all: 6 compiled, 0 failed, 0 prose (of 6)

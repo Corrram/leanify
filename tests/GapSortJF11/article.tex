@@ -1,0 +1,22 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): Rows about elliptic curves, sites, sheaves and concrete categories (agent JF): Sheaves with values in a category and sheafification (1).
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Rows of concrete categories, sites and curves, batch JF: Sheaves with values in a category and sheafification (1)}
+
+\begin{lemma}\label{sheafiso}
+Let $C$ and $A$ be categories, let $J$ be a Grothendieck topology on $C$, let $F\colon C^{\mathrm{op}}\to A$ be a functor, let $G\colon C^{\mathrm{op}}\to A$ be a functor and let $\alpha\colon F\to G$ be a natural transformation. If $\alpha$ is an isomorphism and $F$ is a sheaf for $J$, then $G$ is a sheaf for $J$. If $\alpha$ is an isomorphism, then $\alpha$ is inverted by sheafification for $J$. If $F$ is a sheaf for $J$, $G$ is a sheaf for $J$ and $\alpha$ is inverted by sheafification for $J$, then $\alpha$ is an isomorphism. If $J$ has a weak sheafification for presheaves with values in $A$, then the sheafification of $F$ for $J$ is a sheaf for $J$. If $J$ has a weak sheafification for presheaves with values in $A$ and $F$ is a sheaf for $J$, then the sheafification morphism of $F$ for $J$ is an isomorphism. If $J$ has a weak sheafification for presheaves with values in $A$, then the sheafification morphism of $F$ for $J$ is inverted by sheafification for $J$. If $J$ has a sheafification for presheaves with values in $A$, then $J$ has a weak sheafification for presheaves with values in $A$. If $J$ has a global sections functor in $A$, then $J$ has a weak sheafification for presheaves with values in $A$.
+\end{lemma}
+
+\begin{lemma}\label{sheafcoarser}
+Let $C$ and $A$ be categories, let $J$ and $K$ be Grothendieck topologies on $C$ and let $F\colon C^{\mathrm{op}}\to A$ be a functor. If $K$ is finer than $J$ and $F$ is a sheaf for $K$, then $F$ is a sheaf for $J$.
+\end{lemma}
+
+\end{document}

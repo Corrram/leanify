@@ -1,0 +1,6 @@
+tests/GapMonoidalCenterIdentities/article.tex:8:39: info: claim 0: \forall x\in \operatorname{JBMonoidalCenterIdentity0},\ \operatorname{JBMonoidalCenterIdentity0Property}(x)
+tests/GapMonoidalCenterIdentities/article.tex:12:47: info: claim 1: \forall x\in \operatorname{JBMonoidalCenterIdentity1},\ \operatorname{JBMonoidalCenterIdentity1Property}(x)
+tests/GapMonoidalCenterIdentities/article.tex:16:48: info: claim 2: \forall x\in \operatorname{JBMonoidalCenterIdentity2},\ \operatorname{JBMonoidalCenterIdentity2Property}(x)
+tests/GapMonoidalCenterIdentities/article.tex: 0 definitions, 3 claims
+  results: 6 compiled, 0 failed, 0 prose (of 6)
+  all: 6 compiled, 0 failed, 0 prose (of 6)

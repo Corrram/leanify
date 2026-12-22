@@ -1,0 +1,26 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): the types of topology, geometry, analysis and measure theory that entries of the ledger need (checkpoint 22, batch JB22)
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Paths and pointed simplices}
+
+\begin{lemma}\label{endpoints}
+Let $X$ be a linearly ordered set and let $p$ be a path in the simplicial thickening of $X$. Then the underlying element of the initial endpoint of $p$ is at most the underlying element of the final endpoint of $p$.
+\end{lemma}
+
+\begin{lemma}\label{length}
+Let $p$ be a path in a one-truncated simplicial set. Then the edge count of $p$ is nonnegative.
+\end{lemma}
+
+\begin{lemma}\label{witness}
+Let $h$ be a zeroth relation witness for pointed simplices. Then $h$ is equal on the zeroth face to the first simplex.
+\end{lemma}
+
+\end{document}

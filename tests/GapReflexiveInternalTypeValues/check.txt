@@ -1,0 +1,4 @@
+tests/GapReflexiveInternalTypeValues/article.tex:10:56: info: claim 0: \forall x\in \operatorname{JFReInTyVlQInputOf},\ \operatorname{ReInTyVlQLaw}(x)
+tests/GapReflexiveInternalTypeValues/article.tex: 0 definitions, 1 claims
+  results: 2 compiled, 0 failed, 0 prose (of 2)
+  all: 2 compiled, 0 failed, 0 prose (of 2)

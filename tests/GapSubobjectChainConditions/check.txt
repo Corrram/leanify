@@ -1,0 +1,5 @@
+tests/GapSubobjectChainConditions/article.tex:8:51: info: claim 0: \forall x\in \operatorname{JBSubobjectArtinianTest},\ \operatorname{JBSubobjectArtinianTestProperty}(x)
+tests/GapSubobjectChainConditions/article.tex:12:53: info: claim 1: \forall x\in \operatorname{JBSubobjectNoetherianTest},\ \operatorname{JBSubobjectNoetherianTestProperty}(x)
+tests/GapSubobjectChainConditions/article.tex: 0 definitions, 2 claims
+  results: 4 compiled, 0 failed, 0 prose (of 4)
+  all: 4 compiled, 0 failed, 0 prose (of 4)

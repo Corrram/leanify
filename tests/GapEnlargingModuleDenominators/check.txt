@@ -1,0 +1,4 @@
+tests/GapEnlargingModuleDenominators/article.tex:8:52: info: claim 0: \operatorname{NestedDenominatorLift}=\operatorname{NestedDenominatorDirect}
+tests/GapEnlargingModuleDenominators/article.tex: 0 definitions, 1 claims
+  results: 2 compiled, 0 failed, 0 prose (of 2)
+  all: 2 compiled, 0 failed, 0 prose (of 2)

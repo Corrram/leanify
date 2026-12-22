@@ -1,0 +1,5 @@
+tests/GapAdicIntegralResidues/article.tex:8:42: info: claim 0: \forall x\in \operatorname{JBIntegralSequenceResidues},\ \operatorname{JBIntegralSequenceResiduesProperty}(x)
+tests/GapAdicIntegralResidues/article.tex:12:36: info: claim 1: \forall x\in \operatorname{JBIntegralSequenceAddition},\ \operatorname{JBIntegralSequenceAdditionProperty}(x)
+tests/GapAdicIntegralResidues/article.tex: 0 definitions, 2 claims
+  results: 4 compiled, 0 failed, 0 prose (of 4)
+  all: 4 compiled, 0 failed, 0 prose (of 4)

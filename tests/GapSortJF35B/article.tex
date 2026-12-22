@@ -1,0 +1,18 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): Rows about the categories of modules and algebras, changes of variables and projective spectra (agent JF, checkpoint 3): Change of rings (1).
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Categories of algebraic structures and projective spectra, batch JF: Change of rings (1)}
+
+\begin{lemma}\label{extendepi}
+Let $R$ be a commutative ring. Let $S$ be a commutative ring. Let $f\colon R\to S$ be a ring homomorphism. Let $X$ and $Y$ be objects of the category of modules over $R$, let $g\colon X\to Y$ be a morphism and let $Z$ and $T$ be objects of the category of modules over $S$. If $g$ is an epimorphism, then the extension of scalars of $g$ along $f$ is an epimorphism. If $g$ is a monomorphism, then the coextension of scalars of $g$ along $f$ is a monomorphism. If $X$ is isomorphic as an object to $Y$, $Z$ is the extension of scalars of $X$ along $f$ and $T$ is the extension of scalars of $Y$ along $f$, then $Z$ is isomorphic as an object to $T$. If $X$ is isomorphic as an object to $Y$, $Z$ is the coextension of scalars of $X$ along $f$ and $T$ is the coextension of scalars of $Y$ along $f$, then $Z$ is isomorphic as an object to $T$.
+\end{lemma}
+
+\end{document}

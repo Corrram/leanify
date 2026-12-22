@@ -1,0 +1,26 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): the types of topology, geometry, analysis and measure theory that entries of the ledger need (checkpoint 596, batch JB596)
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Removal of the empty face}
+
+\begin{lemma}\label{erase}
+Let $E$ be a real normed space and let $z$ be a geometric face sample on $E$. Then $z$ is compatible with deletion of the empty face.
+\end{lemma}
+
+\begin{lemma}\label{empty}
+Let $E$ be a real normed space and let $z$ be a geometric face sample on $E$. Then $z$ is compatible with exclusion of the empty face.
+\end{lemma}
+
+\begin{lemma}\label{sub}
+Let $E$ be a real normed space and let $z$ be a geometric face sample on $E$. Then $z$ is compatible with restriction to the empty family.
+\end{lemma}
+
+\end{document}

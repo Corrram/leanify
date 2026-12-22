@@ -1,0 +1,8 @@
+tests/GapCondensedEqualizerConstructions/article.tex:8:54: info: claim 0: \forall x\in \operatorname{JBCondensedSetRebuild},\ \operatorname{JBCondensedSetRebuildProperty}(x)
+tests/GapCondensedEqualizerConstructions/article.tex:12:57: info: claim 1: \forall x\in \operatorname{JBCondensedModRebuild},\ \operatorname{JBCondensedModRebuildProperty}(x)
+tests/GapCondensedEqualizerConstructions/article.tex:16:60: info: claim 2: \forall x\in \operatorname{JBLightCondSetRebuild},\ \operatorname{JBLightCondSetRebuildProperty}(x)
+tests/GapCondensedEqualizerConstructions/article.tex:20:63: info: claim 3: \forall x\in \operatorname{JBLightCondModRebuild},\ \operatorname{JBLightCondModRebuildProperty}(x)
+tests/GapCondensedEqualizerConstructions/article.tex:24:70: info: claim 4: \forall x\in \operatorname{JBLightCondAbRebuild},\ \operatorname{JBLightCondAbRebuildProperty}(x)
+tests/GapCondensedEqualizerConstructions/article.tex: 0 definitions, 5 claims
+  results: 10 compiled, 0 failed, 0 prose (of 10)
+  all: 10 compiled, 0 failed, 0 prose (of 10)

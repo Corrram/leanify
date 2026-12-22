@@ -1,0 +1,5 @@
+tests/GapSpectrumSpecializationOrders/article.tex:8:50: info: claim 0: \forall x\in \operatorname{JBSpectrumOrder},\ \operatorname{JBSpectrumOrderProperty}(x)
+tests/GapSpectrumSpecializationOrders/article.tex:12:38: info: claim 1: \forall x\in \operatorname{JBPrimeOrder},\ \operatorname{JBPrimeOrderProperty}(x)
+tests/GapSpectrumSpecializationOrders/article.tex: 0 definitions, 2 claims
+  results: 4 compiled, 0 failed, 0 prose (of 4)
+  all: 4 compiled, 0 failed, 0 prose (of 4)

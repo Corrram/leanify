@@ -1,0 +1,26 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): the types of topology, geometry, analysis and measure theory that entries of the ledger need (checkpoint 19, batch JB19)
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Order topologies}
+
+\begin{lemma}\label{scott}
+Let $X$ be a preordered set and let $S$ be a subset of $X$. If $S$ is Scott-closed, then $S$ is Lawson-closed.
+\end{lemma}
+
+\begin{lemma}\label{lower}
+Let $X$ be a preordered set and let $S$ be a subset of $X$. If $S$ is lower-closed, then $S$ is Lawson-closed.
+\end{lemma}
+
+\begin{lemma}\label{upper}
+Let $X$ be a preordered set and let $S$ be a subset of $X$. If $S$ is upper-closed, then $S$ is a lower set.
+\end{lemma}
+
+\end{document}

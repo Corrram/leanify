@@ -1,0 +1,6 @@
+tests/GapMarkedGroupImages/article.tex:8:107: info: claim 0: \forall X\in \mathrm{Type},\ \operatorname{Group}(X)\Rightarrow \forall Y\in \mathrm{Type},\ \operatorname{Group}(Y)\Rightarrow \operatorname{MarkedGroupTransferHomInduced}=\operatorname{MarkedGroupTransferHomDirect}
+tests/GapMarkedGroupImages/article.tex:12:106: info: claim 1: \forall X\in \mathrm{Type},\ \operatorname{Group}(X)\Rightarrow \forall Y\in \mathrm{Type},\ \operatorname{Group}(Y)\Rightarrow \operatorname{MarkedGroupTransferIsoInduced}=\operatorname{MarkedGroupTransferIsoDirect}
+tests/GapMarkedGroupImages/article.tex:16:106: info: claim 2: \forall X\in \mathrm{Type},\ \operatorname{Group}(X)\Rightarrow \forall Y\in \mathrm{Type},\ \operatorname{Group}(Y)\Rightarrow \operatorname{MarkedGroupTransferIsoTransport}=\operatorname{MarkedGroupTransferIsoInduced}
+tests/GapMarkedGroupImages/article.tex: 0 definitions, 3 claims
+  results: 9 compiled, 0 failed, 0 prose (of 9)
+  all: 9 compiled, 0 failed, 0 prose (of 9)

@@ -1,0 +1,7 @@
+tests/GapUnblockJB127/article.tex:15:85: info: claim 0: \forall X\in \mathrm{Type},\ \operatorname{TopologicalSpace}(X)\Rightarrow \forall y\in \operatorname{JBLineCoreOf}(X),\ \operatorname{lineCover}(y)
+tests/GapUnblockJB127/article.tex:19:89: info: claim 1: \forall X\in \mathrm{Type},\ \operatorname{TopologicalSpace}(X)\Rightarrow \forall y\in \operatorname{JBLineFiberOf}(X),\ \operatorname{lineFiberCover}(y)
+tests/GapUnblockJB127/article.tex:23:90: info: claim 2: \forall X\in \mathrm{Type},\ \operatorname{TopologicalSpace}(X)\Rightarrow \forall y\in \operatorname{JBLineVectorOf}(X),\ \operatorname{lineVectorCover}(y)
+tests/GapUnblockJB127/article.tex:27:109: info: claim 3: \forall X\in \mathrm{Type},\ \operatorname{TopologicalSpace}(X)\Rightarrow \forall y\in \operatorname{JBLineMetricOf}(X),\ \operatorname{lineSymmetry}(y)
+tests/GapUnblockJB127/article.tex: 0 definitions, 4 claims
+  results: 8 compiled, 0 failed, 0 prose (of 8)
+  all: 8 compiled, 0 failed, 0 prose (of 8)

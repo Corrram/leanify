@@ -1,0 +1,44 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): The types that blocked rows of the ledger, team A (batch JA, checkpoint 3): Saturations and preorderings.
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Saturations and preorderings}
+
+Throughout, let $R$ be a commutative ring.
+
+\begin{lemma}\label{satmem}
+Let $S$ be a submonoid of $R$ and let $x\in R$. If $x$ lies in the saturation of the submonoid $S$, then there exists $y\in R$ such that $xy\in S$.
+\end{lemma}
+
+\begin{lemma}\label{satdiv}
+Let $S$ be a submonoid of $R$ and let $x\in R$. Suppose that $S=\{1\}$. If $x$ lies in the saturation of the submonoid $S$, then $x$ is a unit.
+\end{lemma}
+
+\begin{lemma}\label{addsat}
+Let $S$ be an additive submonoid of $R$ and let $x\in R$. If $x\in S$, then $-x$ lies in the saturation of the additive submonoid $S$.
+\end{lemma}
+
+\begin{lemma}\label{pofield}
+Let $R$ be a commutative ring. Let $K$ be a field and let $P$ be a preordering of $K$. Then the support of the preordering $P$ is $\{0\}$.
+\end{lemma}
+
+\begin{lemma}\label{posupport}
+Let $R$ be a commutative ring. Let $P$ be a preordering of $R$. Suppose that $a\in P$ or $-a\in P$ for all $a\in R$. Then $P$ has ideal support.
+\end{lemma}
+
+\begin{lemma}\label{poideal}
+Let $R$ be a commutative ring. Let $P$ be a preordering of $R$ and let $I$ be the support of the preordering $P$. If $P$ has ideal support, then $I$ is an ideal of $R$.
+\end{lemma}
+
+\begin{lemma}\label{poprime}
+Let $R$ be a commutative ring. Let $P$ be a prime ordering of $R$ and let $a,b\in R$. If $ab$ lies in the support of the preordering $P$ and $a$ does not lie in the support of the preordering $P$, then $b$ lies in the support of the preordering $P$.
+\end{lemma}
+
+\end{document}

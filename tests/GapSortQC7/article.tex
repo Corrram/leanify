@@ -1,0 +1,62 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): Rows of the ledger (stage curated of full Mathlib support, batch QC): ordinals: order types, initial ordinals, the Veblen hierarchy, fixed points, approximations by ordinals.
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Ordinals, batch QC}
+
+We write $\mathfrak{a}$ for the first infinite cardinal.
+
+We write $\omega_0$ for the first infinite ordinal.
+
+\begin{lemma}\label{omega0}
+The cardinal of $\omega_0$ equals $\mathfrak{a}$.
+\end{lemma}
+
+\begin{lemma}\label{omega}
+Let $\alpha$ be an ordinal. Then the cardinal of the infinite initial ordinal of index $\alpha$ equals the aleph number of index $\alpha$.
+\end{lemma}
+
+\begin{lemma}\label{preomega}
+Let $\alpha$ be an ordinal. Then the initial ordinal of index $\alpha$ is initial.
+\end{lemma}
+
+\begin{lemma}\label{addprincipal}
+The ordinal $\omega_0$ is additively indecomposable.
+\end{lemma}
+
+\begin{lemma}\label{veblen}
+Let $\alpha$, $\beta$ and $\gamma$ be ordinals with $\beta<\gamma$ and let $\delta$ and $\varepsilon$ be ordinals. If $\delta$ equals the Veblen function of index $\alpha$ at $\beta$ and $\varepsilon$ equals the Veblen function of index $\alpha$ at $\gamma$, then $\delta<\varepsilon$.
+\end{lemma}
+
+\begin{lemma}\label{gamma}
+Let $\alpha$ and $\beta$ be ordinals with $\alpha<\beta$ and let $\gamma$ and $\delta$ be ordinals. If $\gamma$ equals the gamma number of index $\alpha$ and $\delta$ equals the gamma number of index $\beta$, then $\gamma<\delta$.
+\end{lemma}
+
+\begin{lemma}\label{invveblen}
+Let $\alpha$, $\beta$ and $\gamma$ be ordinals. Suppose that $\beta$ equals the Veblen index of the exponent $\alpha$. If $\gamma$ equals the Veblen argument of the exponent $\alpha$, then the Veblen function of index $\beta$ at $\gamma$ equals the power of $\omega_0$ with the exponent $\alpha$.
+\end{lemma}
+
+\begin{lemma}\label{oderiv}
+Let $f$ be an ordinal function. Let $\alpha$ and $\beta$ be ordinals with $\alpha<\beta$ and let $\gamma$ and $\delta$ be ordinals. If $\gamma$ equals the fixed point of $f$ of index $\alpha$ and $\delta$ equals the fixed point of $f$ of index $\beta$, then $\gamma<\delta$.
+\end{lemma}
+
+\begin{lemma}\label{fundseq}
+Let $f$ be an ordinal function. Let $\alpha$, $\beta$ and $\gamma$ be ordinals. If $f$ is fundamental of length $\alpha$ for $\beta$ and $\gamma<\alpha$, then $f(\gamma)<\beta$.
+\end{lemma}
+
+\begin{lemma}\label{genmeas}
+Let $X$ be a set, let $\mathcal{A}$ be a set of subsets of $X$, let $\alpha$ be an ordinal and let $A\in\mathcal{A}$. Let $\mathcal{B}$ be a set of subsets of $X$. If $\mathcal{B}$ equals the generated stage of index $\alpha$ over $\mathcal{A}$, then $A\in\mathcal{B}$.
+\end{lemma}
+
+\begin{lemma}\label{cantorb}
+Let $X$ be a topological space, let $A\subseteq X$ and let $\alpha$ be an ordinal. If $\alpha$ equals the ordinal of the natural number $0$, then the Cantor-Bendixson derivative of $A$ of order $\alpha$ equals $A$.
+\end{lemma}
+
+\end{document}

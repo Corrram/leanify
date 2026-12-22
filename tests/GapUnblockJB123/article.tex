@@ -1,0 +1,30 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): the types of topology, geometry, analysis and measure theory that entries of the ledger need (checkpoint 20, batch JB20)
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Gluing along open subspaces}
+
+\begin{lemma}\label{topological}
+Let $D$ be a topological gluing datum. Then $D$ is glued by open embeddings.
+\end{lemma}
+
+\begin{lemma}\label{presheaf}
+Let $D$ be a gluing datum for presheafed spaces over the category of commutative rings. Then the underlying topological gluing datum of $D$ is glued by open embeddings.
+\end{lemma}
+
+\begin{lemma}\label{ringed}
+Let $D$ be a gluing datum for ringed spaces. Then the underlying topological gluing datum of the associated presheaf gluing datum of $D$ is glued by open embeddings.
+\end{lemma}
+
+\begin{lemma}\label{local}
+Let $D$ be a gluing datum for locally ringed spaces. Then the associated presheaf gluing datum of the associated ringed gluing datum of $D$ equals the underlying presheaf gluing datum of $D$.
+\end{lemma}
+
+\end{document}

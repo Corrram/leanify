@@ -1,0 +1,7 @@
+tests/GapBoundedFrobenius/article.tex:8:115: info: claim 0: \forall X\in \mathrm{Type},\ \operatorname{Field}(X)\Rightarrow \forall Y\in \mathrm{Type},\ \operatorname{Field}(Y)\land \operatorname{Algebra}(X)(Y)\Rightarrow \forall z\in \operatorname{BoundedFrobeniusData}(X)(Y),\ \operatorname{BoundedFrobeniusValue}(z)(1)=1
+tests/GapBoundedFrobenius/article.tex:12:115: info: claim 1: \forall X\in \mathrm{Type},\ \operatorname{Field}(X)\Rightarrow \forall Y\in \mathrm{Type},\ \operatorname{Field}(Y)\land \operatorname{Algebra}(X)(Y)\Rightarrow \forall z\in \operatorname{BoundedFrobeniusData}(X)(Y),\ \operatorname{BoundedFrobeniusSemilinear}(z)(0)=0
+tests/GapBoundedFrobenius/article.tex:16:115: info: claim 2: \forall X\in \mathrm{Type},\ \operatorname{Field}(X)\Rightarrow \forall Y\in \mathrm{Type},\ \operatorname{Field}(Y)\land \operatorname{Algebra}(X)(Y)\Rightarrow \forall z\in \operatorname{BoundedFrobeniusData}(X)(Y),\ \operatorname{DescentIsMinimal}(\operatorname{DescentMinimalDatum}(z))
+tests/GapBoundedFrobenius/article.tex:20:130: info: claim 3: \forall X\in \mathrm{Type},\ \operatorname{CommRing}(X)\Rightarrow \forall Y\in \mathrm{Type},\ \operatorname{CommRing}(Y)\land \operatorname{Algebra}(X)(Y)\Rightarrow \forall z\in \operatorname{ExponentialCharacteristicScalar}(X)(Y),\ \operatorname{RelativePerfectClosureSet}(z)(1)
+tests/GapBoundedFrobenius/article.tex: 0 definitions, 4 claims
+  results: 12 compiled, 0 failed, 0 prose (of 12)
+  all: 12 compiled, 0 failed, 0 prose (of 12)

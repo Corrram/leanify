@@ -1,0 +1,40 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): The types that blocked rows of the ledger, team A (batch QA): Smooth, étale and unramified loci, localizations.
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Smooth, étale and unramified loci, localizations}
+
+Throughout, let $R$ be a commutative ring and let $A$ be a commutative algebra over $R$.
+
+\begin{lemma}\label{smooth}
+Let $\mathfrak{p}\subseteq A$. If $\mathfrak{p}$ lies in the smooth locus of $A$, then $\mathfrak{p}$ lies in the prime spectrum of $A$.
+\end{lemma}
+
+\begin{lemma}\label{etale}
+Let $\mathfrak{p}\subseteq A$. If $\mathfrak{p}$ lies in the étale locus of $A$, then $\mathfrak{p}$ lies in the prime spectrum of $A$.
+\end{lemma}
+
+\begin{lemma}\label{unramified}
+Let $\mathfrak{p}\subseteq A$. If $\mathfrak{p}$ lies in the unramified locus of $A$, then $\mathfrak{p}$ lies in the prime spectrum of $A$.
+\end{lemma}
+
+\begin{lemma}\label{localmk}
+Let $R$ be a commutative ring and let $S$ be a submonoid of $R$. Let $a\in R$ and $s\in S$. Then the localized fraction of $as$ by $s$ at $S$ is the localized image of $a$ at $S$.
+\end{lemma}
+
+\begin{lemma}\label{localmul}
+Let $R$ be a commutative ring and let $S$ be a submonoid of $R$. Let $a,b\in R$ and let $y,z$ be localized elements over $R$. If $y$ is the localized image of $a$ at $S$ and $z$ is the localized image of $b$ at $S$, then $yz$ is the localized image of $ab$ at $S$.
+\end{lemma}
+
+\begin{lemma}\label{perfect}
+Let $R$ be a commutative ring and let $S$ be a submonoid of $R$. Let $T$ be a commutative ring of characteristic $2$ and let $x\in T$. Then $x$ is equal after $0$ roots to $x$ after $0$ roots in the perfect closure for $2$.
+\end{lemma}
+
+\end{document}

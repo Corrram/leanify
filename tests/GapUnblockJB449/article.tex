@@ -1,0 +1,34 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): the types of topology, geometry, analysis and measure theory that entries of the ledger need (checkpoint 139, batch JB139)
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Types of invertible real plane matrices}
+
+\begin{lemma}\label{parabolic}
+Let $g$ be an invertible real plane matrix. Then the opposite matrix of $g$ is parabolic if and only if $g$ is parabolic.
+\end{lemma}
+
+\begin{lemma}\label{hyperbolic}
+Let $g$ be an invertible real plane matrix. Then the opposite matrix of $g$ is hyperbolic if and only if $g$ is hyperbolic.
+\end{lemma}
+
+\begin{lemma}\label{elliptic}
+Let $g$ be an invertible real plane matrix. Then the opposite matrix of $g$ is elliptic if and only if $g$ is elliptic.
+\end{lemma}
+
+\begin{lemma}\label{scalar}
+Let $g$ be an invertible real plane matrix. Then $g$ is of vanishing fixed point polynomial if and only if $g$ is scalar.
+\end{lemma}
+
+\begin{lemma}\label{shear}
+Let $t$ be a real number. Then the upper right entry of the upper shear matrix of $t$ equals $t$.
+\end{lemma}
+
+\end{document}

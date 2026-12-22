@@ -1,0 +1,5 @@
+tests/GapAddExtensionOrbits/article.tex:8:151: info: claim 0: \forall X\in \mathrm{Type},\ \operatorname{AddGroup}(X)\Rightarrow \forall Y\in \mathrm{Type},\ \operatorname{AddGroup}(Y)\Rightarrow \forall z\in \operatorname{AddGroupSequenceData}(Y)(X),\ \forall s\in \operatorname{AddExtensionOrbit}(Y)(X)\text{ with }\operatorname{AddExtensionOrbitOf}(z)(s),\ \operatorname{AddExtensionOrbitUnit}(s)=\operatorname{AddExtensionOrbitSection}(s)
+tests/GapAddExtensionOrbits/article.tex:12:151: info: claim 1: \forall X\in \mathrm{Type},\ \operatorname{AddGroup}(X)\Rightarrow \forall Y\in \mathrm{Type},\ \operatorname{AddGroup}(Y)\Rightarrow \forall z\in \operatorname{AddGroupSequenceData}(Y)(X),\ \forall s\in \operatorname{AddExtensionOrbit}(Y)(X)\text{ with }\operatorname{AddExtensionOrbitOf}(z)(s),\ \operatorname{AddExtensionOrbitSquare}(s)=\operatorname{AddExtensionOrbitTwice}(s)
+tests/GapAddExtensionOrbits/article.tex: 0 definitions, 2 claims
+  results: 8 compiled, 0 failed, 0 prose (of 8)
+  all: 8 compiled, 0 failed, 0 prose (of 8)

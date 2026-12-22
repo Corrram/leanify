@@ -1,0 +1,4 @@
+tests/GapQuiverJC2/article.tex:15:199: info: claim 0: \forall X\in \mathrm{Type},\ \operatorname{SmallQuiver}(X)\Rightarrow \forall Y\in \mathrm{Type},\ \operatorname{SmallQuiver}(Y)\Rightarrow \forall z\in \operatorname{JCPrefunctorOf}(X)(Y),\ \forall s\in X,\ \forall t\in X,\ \forall a\in Y\text{ with }a=\operatorname{QuiverVertexImage}(s)(z),\ \forall b\in Y\text{ with }b=\operatorname{QuiverVertexImage}(t)(z),\ \operatorname{Reachable}(s)(t)\Rightarrow \operatorname{Reachable}(a)(b)
+tests/GapQuiverJC2/article.tex: 0 definitions, 1 claims
+  results: 3 compiled, 0 failed, 0 prose (of 3)
+  all: 3 compiled, 0 failed, 0 prose (of 3)

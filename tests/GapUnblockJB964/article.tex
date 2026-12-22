@@ -1,0 +1,30 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): the types of topology, geometry, analysis and measure theory that entries of the ledger need (checkpoint 395, batch JB395)
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Topological limits and colimits}
+
+\begin{lemma}\label{value}
+Let $C$ be a category and let $z$ be a topological diagram sample over $C$. Then the lifted topological cone weight of $z$ equals the direct topological cone weight of $z$.
+\end{lemma}
+
+\begin{lemma}\label{limit}
+Let $C$ be a category and let $z$ be a topological diagram sample over $C$. Then $z$ is compatible with the standard topological projection.
+\end{lemma}
+
+\begin{lemma}\label{forgotten}
+Let $C$ be a category and let $z$ be a topological diagram sample over $C$. Then $z$ is compatible with the induced limit topology.
+\end{lemma}
+
+\begin{lemma}\label{coinduced}
+Let $C$ be a category and let $z$ be a topological diagram sample over $C$. Then $z$ is compatible with the coinduced colimit topology.
+\end{lemma}
+
+\end{document}

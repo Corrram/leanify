@@ -1,0 +1,22 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): the types of topology, geometry, analysis and measure theory that entries of the ledger need (checkpoint 512, batch JB512)
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{The Borel isomorphism to Cantor space}
+
+\begin{lemma}\label{value}
+Let $X$ be a measurable space and let $z$ be a Borel coding sample on $X$. Then the point recovered from the Borel code of $z$ equals the original point of the Borel coding of $z$.
+\end{lemma}
+
+\begin{lemma}\label{forward}
+Let $X$ be a measurable space and let $z$ be a Borel coding sample on $X$. Then $z$ is compatible with measurability of the chosen Borel code.
+\end{lemma}
+
+\end{document}

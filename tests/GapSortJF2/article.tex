@@ -1,0 +1,30 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): Rows about elliptic curves, sites, sheaves and concrete categories (agent JF): Affine points of Weierstrass curves.
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Rows of concrete categories, sites and curves, batch JF: Affine points of Weierstrass curves}
+
+\begin{lemma}\label{nonsingularon}
+Let $R$ be a commutative ring, let $W$ be a Weierstrass curve over $R$, let $P$ be an affine point over $R$, let $\ell,x\in R$ and let $q$ be a polynomial over $R$. If $P$ is nonsingular on $W$, then $P$ is on $W$. If $P$ is on $W$, then the affine negative of $P$ on $W$ is on $W$. Then the x-coordinate of the affine negative of $P$ on $W$ equals the x-coordinate of $P$. If $P$ is on $W$, $q$ equals the addition polynomial at $P$ of slope $\ell$ on $W$ and $x$ equals the x-coordinate of $P$, then $q(x)=0$.
+\end{lemma}
+
+\begin{lemma}\label{ellipticnonsingular}
+Let $K$ be a field and let $E$ be an elliptic curve over $K$. Let $P$ be an affine point over $K$. If $P$ is on $E$, then $P$ is nonsingular on $E$.
+\end{lemma}
+
+\begin{lemma}\label{slope}
+Let $K$ be a field, let $W$ be a Weierstrass curve over $K$, let $P$ and $Q$ be affine points over $K$ and let $\ell,x,y,u,v\in K$. Suppose that $P$ is on $W$ and $Q$ is on $W$. Suppose that $P$ equals the affine point with coordinates $x$ and $y$ and $Q$ equals the affine point with coordinates $u$ and $v$. If $x\neq u$ and $\ell$ equals the slope of the line through $P$ and $Q$ on $W$, then $\ell(x-u)=y-v$.
+\end{lemma}
+
+\begin{lemma}\label{affinesum}
+Let $K$ be a field, let $W$ be a Weierstrass curve over $K$, let $P$ and $Q$ be affine points over $K$ and let $\ell,x,y,u,v\in K$. Suppose that $P$ is nonsingular on $W$ and $Q$ is nonsingular on $W$. Suppose that $x$ equals the x-coordinate of $P$ and $u$ equals the x-coordinate of $Q$. If $x\neq u$, then the affine sum of $P$ and $Q$ on $W$ is nonsingular on $W$.
+\end{lemma}
+
+\end{document}

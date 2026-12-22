@@ -1,0 +1,5 @@
+tests/GapNonunitalRingCocones/article.tex:8:55: info: claim 0: \operatorname{CoconeEvalNonUnitalRingLift}=\operatorname{CoconeEvalNonUnitalRingDirect}
+tests/GapNonunitalRingCocones/article.tex:12:60: info: claim 1: \operatorname{CoconeEvalNonUnitalStarRingLift}=\operatorname{CoconeEvalNonUnitalStarRingDirect}
+tests/GapNonunitalRingCocones/article.tex: 0 definitions, 2 claims
+  results: 4 compiled, 0 failed, 0 prose (of 4)
+  all: 4 compiled, 0 failed, 0 prose (of 4)

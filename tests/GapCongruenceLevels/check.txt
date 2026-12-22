@@ -1,0 +1,7 @@
+tests/GapCongruenceLevels/article.tex:8:41: info: claim 0: \forall x\in \operatorname{PositiveGroupLevel},\ \operatorname{ModularCongruence}(\operatorname{PrincipalLevelGroup}(x))
+tests/GapCongruenceLevels/article.tex:12:41: info: claim 1: \forall x\in \operatorname{PositiveGroupLevel},\ \operatorname{ModularCongruence}(\operatorname{TriangularLevelGroup}(x))
+tests/GapCongruenceLevels/article.tex:16:41: info: claim 2: \forall x\in \operatorname{PositiveGroupLevel},\ \operatorname{ModularCongruence}(\operatorname{UnipotentLevelGroup}(x))
+tests/GapCongruenceLevels/article.tex:20:33: info: claim 3: \forall x\in \operatorname{GammaZeroMember}\text{ with }\operatorname{GammaOneKernel}(x),\ \operatorname{UnitLowerRight}(x)
+tests/GapCongruenceLevels/article.tex: 0 definitions, 4 claims
+  results: 8 compiled, 0 failed, 0 prose (of 8)
+  all: 8 compiled, 0 failed, 0 prose (of 8)

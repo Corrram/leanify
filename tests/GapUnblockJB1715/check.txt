@@ -1,0 +1,5 @@
+tests/GapUnblockJB1715/article.tex:15:46: info: claim 0: \forall x\in \operatorname{JBBifibrantFactorOf},\ \operatorname{bifibrantFactorPre}(x)
+tests/GapUnblockJB1715/article.tex:19:46: info: claim 1: \forall x\in \operatorname{JBBifibrantFactorOf},\ \operatorname{bifibrantFactorPost}(x)
+tests/GapUnblockJB1715/article.tex: 0 definitions, 2 claims
+  results: 4 compiled, 0 failed, 0 prose (of 4)
+  all: 4 compiled, 0 failed, 0 prose (of 4)

@@ -55,7 +55,7 @@
    "claims": [1]}],
  "notDefined": [],
  "namespace": "GapCoveredRealfunctions1",
- "leanify": "0.12.0",
+ "leanify": "0.15.4",
  "justifications": "GapCoveredRealfunctions1.Proofs",
  "definitions": [],
  "claims":

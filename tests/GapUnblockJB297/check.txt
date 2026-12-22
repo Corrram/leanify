@@ -1,0 +1,5 @@
+tests/GapUnblockJB297/article.tex:15:68: info: claim 0: \operatorname{liftedApex}=\operatorname{finalApex}
+tests/GapUnblockJB297/article.tex:19:67: info: claim 1: \forall x\in \operatorname{JBRefinementDatumOf},\ \operatorname{refinedCondition}(\operatorname{refinedSubfamily}(x))
+tests/GapUnblockJB297/article.tex: 0 definitions, 2 claims
+  results: 4 compiled, 0 failed, 0 prose (of 4)
+  all: 4 compiled, 0 failed, 0 prose (of 4)

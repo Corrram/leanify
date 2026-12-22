@@ -1,0 +1,15 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+\begin{lemma}\label{pure}
+Let $X$ be a set, let $x\in X$ and let $p$ be a nondeterministic choice in $X$. If $p$ is the deterministic choice of $x$, then $x$ belongs to the outcome set of $p$.
+\end{lemma}
+
+\begin{lemma}\label{alternative}
+Let $X$ be a set and let $p$, $q$ and $r$ be nondeterministic choices in $X$. Let $A$ be the outcome set of $p$ and let $B$ be the outcome set of $r$. If $r$ is the alternative of $p$ and $q$, then $A\subseteq B$.
+\end{lemma}
+
+\end{document}

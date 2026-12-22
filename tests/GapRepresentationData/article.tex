@@ -1,0 +1,59 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+\section{Actions on spaces}
+
+\begin{lemma}\label{continuous}
+Let $G$ be a topological group. Let $X$ be an object of the category of continuous actions of $G$. Then the underlying action of $X$ is jointly continuous.
+\end{lemma}
+
+\begin{lemma}\label{identity}
+Let $G$ be a group and let $X$ be an action by continuous maps of $G$. Let $u$ be a morphism of actions by continuous maps from $X$ to $X$ and let $x$ be a point of the space of $X$. If $u$ is the identity morphism of actions by continuous maps of $X$, then $x$ is sent by $u$ to $x$.
+\end{lemma}
+
+\section{Representations}
+
+\begin{lemma}\label{module}
+Let $R$ be a ring and let $G$ be a group. Let $X$ be an object of the representation category of $G$ over $R$. Let $u$ be a morphism of representations from $X$ to $X$. Let $x$ be an element of the associated monoid algebra module of $X$. If $u$ is the identity morphism of representations of $X$, then $x$ is sent by $u$ to $x$.
+\end{lemma}
+
+\begin{lemma}\label{stable}
+Let $R$ be a ring and let $G$ be a group. Let $X$ be an object of the representation category of $G$ over $R$. Let $S$ be a subrepresentation of $X$ and let $x$ be an element of the associated monoid algebra module of $X$. If $x$ is contained in the subrepresentation $S$, then the additive inverse of $x$ is contained in the subrepresentation $S$.
+\end{lemma}
+
+\begin{lemma}\label{topological}
+Let $R$ be a topological ring and let $G$ be a group. Let $X$ be an object of the topological representation category of $G$ over $R$. Let $f$ be a morphism of topological representations from $X$ to $X$. Let $x$ be a vector in the space of $X$. If $f$ is the identity morphism of topological representations of $X$, then $x$ is sent by $f$ to $x$.
+\end{lemma}
+
+\begin{lemma}\label{inverse}
+Let $R$ be a topological ring and let $G$ be a group. Let $X$ be an object of the topological representation category of $G$ over $R$. Let $Y$ be an object of the topological representation category of $G$ over $R$. Let $e$ be an equivalence of topological representations from $X$ to $Y$. Then the inverse equivalence of the inverse equivalence of $e$ equals $e$.
+\end{lemma}
+
+\section{Conjugation and orbits}
+
+\begin{lemma}\label{conjugacy}
+Let $G$ be a group and let $x\in G$. Let $C$ be an element of the set of conjugacy classes of $G$. If $C$ is represented by $x$, then $x$ lies in the carrier of $C$.
+\end{lemma}
+
+\begin{lemma}\label{additive}
+Let $G$ be an additive group and let $x\in G$. Let $C$ be an element of the set of additive conjugacy classes of $G$. If $C$ is represented by $x$, then $x$ lies in the carrier of $C$.
+\end{lemma}
+
+\begin{lemma}\label{orbit}
+Let $G$ be an additive group and let $X$ be an additive action set over $G$. Let $q$ be an element of the additive orbit space of $X$ by $G$ and let $x\in X$. If $q$ is represented by $x$, then $x$ lies in the underlying orbit of $q$.
+\end{lemma}
+
+\section{Monoids}
+
+\begin{lemma}\label{precomposition}
+Let $M$ be a monoid. Let $a,b$ be elements of the precomposition monoid of $M$. Let $x,y\in M$. If $x$ is the underlying monoid element of $a$ and $y$ is the underlying monoid element of $b$, then the underlying monoid element of the product of $a$ and $b$ equals $yx$.
+\end{lemma}
+
+\begin{lemma}\label{endomorphism}
+Let $M$ be a monoid and let $f\colon M\to M$ be a map. Let $x,y\in M$. If $f$ is a monoid endomorphism, then $f(xy)=f(x)f(y)$.
+\end{lemma}
+
+\end{document}

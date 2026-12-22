@@ -1,0 +1,5 @@
+tests/GapEmbeddingCardinalityComparison/article.tex:8:119: info: claim 0: \forall X\in \mathrm{Type},\ \operatorname{Field}(X)\Rightarrow \forall Y\in \mathrm{Type},\ \operatorname{Field}(Y)\land \operatorname{Algebra}(X)(Y)\Rightarrow \forall z\in \operatorname{SplittingEmbeddingComparison}(X)(Y),\ \operatorname{EmbeddingComparisonInjective}(\operatorname{EmbeddingSetInjection}(z))
+tests/GapEmbeddingCardinalityComparison/article.tex:12:166: info: claim 1: \forall X\in \mathrm{Type},\ \operatorname{Field}(X)\Rightarrow \forall Y\in \mathrm{Type},\ \operatorname{Field}(Y)\land \operatorname{Algebra}(X)(Y)\Rightarrow \forall z\in \operatorname{SplittingEmbeddingComparison}(X)(Y),\ \forall s\in \operatorname{ComparisonInjection}(X)(Y)\text{ with }\operatorname{ComparisonInjectionBaseOf}(z)(s),\ \operatorname{EmbeddingComparisonBijective}(s)\Rightarrow \operatorname{EmbeddingComparisonSurjective}(s)
+tests/GapEmbeddingCardinalityComparison/article.tex: 0 definitions, 2 claims
+  results: 7 compiled, 0 failed, 0 prose (of 7)
+  all: 7 compiled, 0 failed, 0 prose (of 7)

@@ -1,0 +1,7 @@
+tests/GapCoproductLetters/article.tex:8:128: info: claim 0: \forall X\in \mathrm{Type},\ \operatorname{Monoid}(X)\Rightarrow \forall Y\in \mathrm{Type},\ \forall z\in \operatorname{NontrivialCopyLetter}(Y)(X),\ \operatorname{CopyFirstLetter}(\operatorname{CopyLetterWord}(z))=\operatorname{CopyLetterElement}(z)
+tests/GapCoproductLetters/article.tex:12:128: info: claim 1: \forall X\in \mathrm{Type},\ \operatorname{Monoid}(X)\Rightarrow \forall Y\in \mathrm{Type},\ \forall z\in \operatorname{NontrivialCopyLetter}(Y)(X),\ \operatorname{CopyLastLetter}(\operatorname{CopyLetterWord}(z))=\operatorname{CopyLetterElement}(z)
+tests/GapCoproductLetters/article.tex:16:128: info: claim 2: \forall X\in \mathrm{Type},\ \operatorname{Monoid}(X)\Rightarrow \forall Y\in \mathrm{Type},\ \forall z\in \operatorname{NontrivialCopyLetter}(Y)(X),\ \operatorname{CopyTreeProduct}(\operatorname{CopyLetterWord}(z))=\operatorname{CopyLetterEmbedding}(z)
+tests/GapCoproductLetters/article.tex:20:116: info: claim 3: \forall X\in \mathrm{Type},\ \operatorname{Monoid}(X)\Rightarrow \forall Y\in \mathrm{Type},\ \operatorname{CopyInducedMap}=\operatorname{CopyPrescribedValue}
+tests/GapCoproductLetters/article.tex: 0 definitions, 4 claims
+  results: 12 compiled, 0 failed, 0 prose (of 12)
+  all: 12 compiled, 0 failed, 0 prose (of 12)

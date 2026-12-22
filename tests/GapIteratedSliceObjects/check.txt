@@ -1,0 +1,5 @@
+tests/GapIteratedSliceObjects/article.tex:10:71: info: claim 0: \forall X\in \mathrm{Type},\ \operatorname{SmallCategory}(X)\Rightarrow \forall y\in \operatorname{JFItSlObQIteratedOf}(X),\ \operatorname{ItSlObQSource}(\operatorname{ItSlObQForward}(y))=\operatorname{ItSlObQIteratedSource}(y)
+tests/GapIteratedSliceObjects/article.tex:14:68: info: claim 1: \forall X\in \mathrm{Type},\ \operatorname{SmallCategory}(X)\Rightarrow \forall y\in \operatorname{JFItSlObQDomainOf}(X),\ \operatorname{ItSlObQIteratedSource}(\operatorname{ItSlObQBackward}(y))=\operatorname{ItSlObQSource}(y)
+tests/GapIteratedSliceObjects/article.tex: 0 definitions, 2 claims
+  results: 4 compiled, 0 failed, 0 prose (of 4)
+  all: 4 compiled, 0 failed, 0 prose (of 4)

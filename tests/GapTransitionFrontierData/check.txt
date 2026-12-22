@@ -1,0 +1,5 @@
+tests/GapTransitionFrontierData/article.tex:8:69: info: claim 0: \forall X\in \mathrm{Type},\ \forall y\in \operatorname{MarkedTransitionSystem}(X),\ \operatorname{InitialFrontierAt}(y)(\operatorname{InitialStateAt}(y))
+tests/GapTransitionFrontierData/article.tex:12:69: info: claim 1: \forall X\in \mathrm{Type},\ \forall y\in \operatorname{MarkedTransitionSystem}(X),\ \operatorname{FirstFrontierAt}(\operatorname{IteratedTransitionAt}(y))=\operatorname{SecondFrontierAt}(y)
+tests/GapTransitionFrontierData/article.tex: 0 definitions, 2 claims
+  results: 4 compiled, 0 failed, 0 prose (of 4)
+  all: 4 compiled, 0 failed, 0 prose (of 4)

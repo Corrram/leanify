@@ -1,0 +1,22 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): the types of topology, geometry, analysis and measure theory that entries of the ledger need (checkpoint 55, batch JB55)
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Spectral maps and Esakia morphisms}
+
+\begin{lemma}\label{spectral}
+Let $X$ and $Y$ be topological spaces. Let $f$ be a member of the space of spectral maps from $X$ to $Y$. Then the underlying function of $f$ is continuous.
+\end{lemma}
+
+\begin{lemma}\label{esakia}
+Let $X$ and $Y$ be preordered topological spaces. Let $f$ be a member of the space of Esakia morphisms from $X$ to $Y$. Then the underlying function of $f$ is continuous.
+\end{lemma}
+
+\end{document}

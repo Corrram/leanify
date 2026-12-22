@@ -1,0 +1,4 @@
+tests/GapBooleanisationComparisons/article.tex:8:41: info: claim 0: \forall x\in \operatorname{JBBooleanisationComparison},\ \operatorname{JBBooleanisationComparisonProperty}(x)
+tests/GapBooleanisationComparisons/article.tex: 0 definitions, 1 claims
+  results: 2 compiled, 0 failed, 0 prose (of 2)
+  all: 2 compiled, 0 failed, 0 prose (of 2)

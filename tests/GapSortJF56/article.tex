@@ -1,0 +1,30 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): Rows about functors between named categories, sieves, sheaves and schemes (agent JF, checkpoint 4): Sections over open subschemes and restrictions of morphisms.
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Functors, sieves and schemes, batch JF: Sections over open subschemes and restrictions of morphisms}
+
+\begin{lemma}\label{basicopensub}
+Let $X$ be a scheme. Let $U$ and $V$ be open subschemes of $X$. Let $W$ be an open subscheme of $X$. Let $s$ be a section over $U$. The basic open subscheme of $s$ is contained in $U$. If $U$ is affine, then the basic open subscheme of $s$ is affine.
+\end{lemma}
+
+\begin{lemma}\label{sectionrestrict}
+Let $X$ be a scheme. Let $U$ and $V$ be open subschemes of $X$. Let $W$ be an open subscheme of $X$. Let $s$ be a section over $U$. Let $t$ be a section over $V$. If $V$ is contained in $U$, $t$ is the restriction of $s$ to $V$ and $W$ is the basic open subscheme of $s$, then the basic open subscheme of $t$ is contained in $W$.
+\end{lemma}
+
+\begin{lemma}\label{basicopenpullback}
+Let $X$ and $Y$ be schemes. Let $f\colon X\to Y$ be a morphism. Let $U$ and $V$ be open subschemes of $Y$. Let $s$ be a section over $U$. If $V$ is the basic open subscheme of $s$, then the preimage of $V$ under $f$ equals the basic open subscheme of the pullback of $s$ along $f$.
+\end{lemma}
+
+\begin{lemma}\label{restrictaffine}
+Let $X$ and $Y$ be schemes. Let $f\colon X\to Y$ be a morphism. Let $U$ be an open subscheme of $Y$. Let $V$ and $W$ be open subschemes of $X$. If $f$ is affine, then the restriction of $f$ over $U$ is affine. If $f$ is an open immersion, then the restriction of $f$ over $U$ is an open immersion. Suppose that $f$ is an open immersion. If $W$ is the preimage of $U$ under $f$ and $V$ is contained in $W$, then the restriction of $f$ to a morphism from $V$ to $U$ is an open immersion.
+\end{lemma}
+
+\end{document}

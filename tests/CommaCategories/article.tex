@@ -1,0 +1,36 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab={types}]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Categories that the vocabulary builds from functors and objects of two categories: comma
+% categories, and the categories of the arrows from or to an object. The letters of the types are
+% the same in every result, and a sentence names at most one new category: so the kernel's audit
+% stays small.
+
+\begin{lemma}\label{arrows}
+Let $C$ and $D$ be categories, let $F\colon C\to D$ be a functor and let $X\in D$. The projection of $\mathrm{StructuredArrow}(X,F)$ is faithful and conservative.
+\end{lemma}
+
+\begin{lemma}\label{coarrows}
+Let $C$ and $D$ be categories, let $F\colon C\to D$ be a functor and let $X\in D$. The projection of $\mathrm{CostructuredArrow}(F,X)$ is faithful and conservative.
+\end{lemma}
+
+\begin{lemma}\label{final}
+Let $C$ and $D$ be categories, let $F\colon C\to D$ be a functor and let $X\in D$. If $F$ is final, then $\mathrm{StructuredArrow}(X,F)$ is connected.
+\end{lemma}
+
+\begin{lemma}\label{comma}
+Let $C$ and $D$ be categories, let $F\colon C\to D$ and $G\colon C\to D$ be functors. Let $X,Y\in\mathrm{Comma}(F,G)$ and let $f\colon X\to Y$ be a morphism. Let $P$ be a functor from $\mathrm{Comma}(F,G)$ to $C$. If $f$ is an isomorphism, then $P(f)$ is an isomorphism.
+\end{lemma}
+
+\begin{lemma}\label{objects}
+Let $C$ and $D$ be categories, let $F\colon C\to D$ and $G\colon C\to D$ be functors. Let $X,Y\in\mathrm{Comma}(F,G)$. If $X=Y$, then the left object of $X$ is equal to the left object of $Y$. If $X=Y$, then the right object of $X$ is equal to the right object of $Y$.
+\end{lemma}
+
+\begin{lemma}\label{limits}
+Let $C$ and $D$ be categories with finite limits, and let $F\colon C\to D$ and $G\colon C\to D$ be functors. If $G$ preserves finite limits, then $\mathrm{Comma}(F,G)$ has finite limits.
+\end{lemma}
+
+\end{document}

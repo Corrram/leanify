@@ -1,0 +1,7 @@
+tests/GapListEnumerations/article.tex:8:33: info: claim 0: \forall x\in \operatorname{TupleCodingSource},\ \operatorname{TupleCodingBackward}(\operatorname{TupleCodingForward}(x))=x
+tests/GapListEnumerations/article.tex:12:38: info: claim 1: \forall x\in \operatorname{DistinctListingSource},\ \operatorname{DistinctListingBackward}(\operatorname{DistinctListingForward}(x))=x
+tests/GapListEnumerations/article.tex:16:37: info: claim 2: \forall x\in \operatorname{TotalListingSource},\ \operatorname{TotalListingBackward}(\operatorname{TotalListingForward}(x))=x
+tests/GapListEnumerations/article.tex:20:43: info: claim 3: \forall x\in \operatorname{CountListingSource},\ \operatorname{CountListingBackward}(\operatorname{CountListingForward}(x))=x
+tests/GapListEnumerations/article.tex: 0 definitions, 4 claims
+  results: 8 compiled, 0 failed, 0 prose (of 8)
+  all: 8 compiled, 0 failed, 0 prose (of 8)

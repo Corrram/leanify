@@ -1,0 +1,40 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+\section{Common denominators}
+
+\begin{lemma}\label{left}
+Let $C$ be a category and let $W$ be a class of morphisms of $C$.
+Let $P$ be a left fraction over $W$. Then the denominator of $P$ belongs to $W$.
+\end{lemma}
+
+\begin{lemma}\label{right}
+Let $C$ be a category and let $W$ be a class of morphisms of $C$.
+Let $P$ be a right fraction over $W$. Then the denominator of $P$ belongs to $W$.
+\end{lemma}
+
+\begin{lemma}\label{leftpair}
+Let $C$ be a category and let $W$ be a class of morphisms of $C$.
+Let $P$ be a common-denominator pair of left fractions over $W$.
+Let $A$ and $B$ be left fractions over $W$.
+If $A$ is the first fraction of $P$ and $B$ is the second fraction of $P$, then the denominator of $A$ is the denominator of $B$.
+\end{lemma}
+
+\begin{lemma}\label{rightpair}
+Let $C$ be a category and let $W$ be a class of morphisms of $C$.
+Let $P$ be a common-denominator pair of right fractions over $W$.
+Let $A$ and $B$ be right fractions over $W$.
+If $A$ is the first fraction of $P$ and $B$ is the second fraction of $P$, then the denominator of $A$ is the denominator of $B$.
+\end{lemma}
+
+\begin{lemma}\label{lefttriple}
+Let $C$ be a category and let $W$ be a class of morphisms of $C$.
+Let $P$ be a common-denominator triple of left fractions over $W$.
+Let $A$ and $B$ be left fractions over $W$.
+If $A$ is the first fraction of $P$ and $B$ is the third fraction of $P$, then the denominator of $A$ is the denominator of $B$.
+\end{lemma}
+
+\end{document}

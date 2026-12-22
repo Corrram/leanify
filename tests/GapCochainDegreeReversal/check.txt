@@ -1,0 +1,6 @@
+tests/GapCochainDegreeReversal/article.tex:8:37: info: claim 0: \forall x\in \operatorname{JBCochainDirection0},\ \operatorname{JBCochainDirection0Property}(x)
+tests/GapCochainDegreeReversal/article.tex:12:44: info: claim 1: \forall x\in \operatorname{JBCochainDirection1},\ \operatorname{JBCochainDirection1Property}(x)
+tests/GapCochainDegreeReversal/article.tex:16:46: info: claim 2: \forall x\in \operatorname{JBFunctorComplex},\ \operatorname{JBFunctorComplexProperty}(x)
+tests/GapCochainDegreeReversal/article.tex: 0 definitions, 3 claims
+  results: 6 compiled, 0 failed, 0 prose (of 6)
+  all: 6 compiled, 0 failed, 0 prose (of 6)

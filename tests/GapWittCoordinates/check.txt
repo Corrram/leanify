@@ -1,0 +1,9 @@
+tests/GapWittCoordinates/article.tex:8:82: info: claim 0: \forall X\in \mathrm{Type},\ \operatorname{CommRing}(X)\Rightarrow \forall y\in \operatorname{WittCoordinatePair}(X),\ \operatorname{WittMarkedValue}(\operatorname{MarkedWittAdd}(y))=\operatorname{EvaluateWittAdd}(y)
+tests/GapWittCoordinates/article.tex:12:82: info: claim 1: \forall X\in \mathrm{Type},\ \operatorname{CommRing}(X)\Rightarrow \forall y\in \operatorname{WittCoordinatePair}(X),\ \operatorname{WittMarkedValue}(\operatorname{MarkedWittSub}(y))=\operatorname{EvaluateWittSub}(y)
+tests/GapWittCoordinates/article.tex:16:82: info: claim 2: \forall X\in \mathrm{Type},\ \operatorname{CommRing}(X)\Rightarrow \forall y\in \operatorname{WittCoordinatePair}(X),\ \operatorname{WittMarkedValue}(\operatorname{MarkedWittMul}(y))=\operatorname{EvaluateWittMul}(y)
+tests/GapWittCoordinates/article.tex:20:77: info: claim 3: \forall X\in \mathrm{Type},\ \operatorname{CommRing}(X)\Rightarrow \forall y\in \operatorname{WittCoordinateData}(X),\ \operatorname{WittMarkedValue}(\operatorname{MarkedWittNeg}(y))=\operatorname{EvaluateWittNeg}(y)
+tests/GapWittCoordinates/article.tex:24:77: info: claim 4: \forall X\in \mathrm{Type},\ \operatorname{CommRing}(X)\Rightarrow \forall y\in \operatorname{WittCoordinateData}(X),\ \operatorname{EvaluateWittZero}(y)=0
+tests/GapWittCoordinates/article.tex:28:77: info: claim 5: \forall X\in \mathrm{Type},\ \operatorname{CommRing}(X)\Rightarrow \forall y\in \operatorname{WittCoordinateData}(X)\text{ with }\operatorname{WittInitialMark}(y),\ \operatorname{EvaluateWittOne}(y)=1
+tests/GapWittCoordinates/article.tex: 0 definitions, 6 claims
+  results: 12 compiled, 0 failed, 0 prose (of 12)
+  all: 12 compiled, 0 failed, 0 prose (of 12)

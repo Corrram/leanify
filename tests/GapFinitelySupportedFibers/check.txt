@@ -1,0 +1,5 @@
+tests/GapFinitelySupportedFibers/article.tex:8:37: info: claim 0: \forall x\in \operatorname{MarkedFiberFunction},\ \operatorname{MarkedSlice}(\operatorname{FiberZeroExtension}(x))=x
+tests/GapFinitelySupportedFibers/article.tex:12:35: info: claim 1: \operatorname{SliceSizeSupport}=\operatorname{OccupiedFibers}
+tests/GapFinitelySupportedFibers/article.tex: 0 definitions, 2 claims
+  results: 4 compiled, 0 failed, 0 prose (of 4)
+  all: 4 compiled, 0 failed, 0 prose (of 4)

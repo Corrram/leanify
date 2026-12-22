@@ -1,0 +1,7 @@
+tests/GapCommGrpCatFilteredCocones/article.tex:8:102: info: claim 0: \forall X\in \mathrm{Type},\ \operatorname{SmallCategory}(X)\land \operatorname{CategoryTheory.IsFiltered}(X)\Rightarrow \operatorname{CommGrpCatFilteredViaLeg}=\operatorname{CommGrpCatFilteredDirect}
+tests/GapCommGrpCatFilteredCocones/article.tex:12:102: info: claim 1: \forall X\in \mathrm{Type},\ \operatorname{SmallCategory}(X)\land \operatorname{CategoryTheory.IsFiltered}(X)\Rightarrow \operatorname{CommGrpCatFilteredViaForget}=\operatorname{CommGrpCatFilteredDirect}
+tests/GapCommGrpCatFilteredCocones/article.tex:16:98: info: claim 2: \forall X\in \mathrm{Type},\ \operatorname{SmallCategory}(X)\land \operatorname{CategoryTheory.IsFiltered}(X)\Rightarrow \operatorname{AddCommGrpCatFilteredViaLeg}=\operatorname{AddCommGrpCatFilteredDirect}
+tests/GapCommGrpCatFilteredCocones/article.tex:20:98: info: claim 3: \forall X\in \mathrm{Type},\ \operatorname{SmallCategory}(X)\land \operatorname{CategoryTheory.IsFiltered}(X)\Rightarrow \operatorname{AddCommGrpCatFilteredViaForget}=\operatorname{AddCommGrpCatFilteredDirect}
+tests/GapCommGrpCatFilteredCocones/article.tex: 0 definitions, 4 claims
+  results: 8 compiled, 0 failed, 0 prose (of 8)
+  all: 8 compiled, 0 failed, 0 prose (of 8)

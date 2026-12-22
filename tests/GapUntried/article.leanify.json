@@ -510,7 +510,7 @@
    "claims": [12]}],
  "notDefined": [],
  "namespace": "GapUntried",
- "leanify": "0.12.0",
+ "leanify": "0.15.4",
  "justifications": "GapUntried.Proofs",
  "definitions": [],
  "claims":

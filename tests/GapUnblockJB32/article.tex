@@ -1,0 +1,82 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): the types of topology, geometry, analysis and measure theory that entries of the ledger need (checkpoint 4, batch JB4)
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Types of geometry, analysis and measure theory}
+
+\begin{lemma}\label{pathimage}
+Let $X$ and $Y$ be topological spaces. Let $\gamma$ be a path in $X$. Let $f\colon X\to Y$ be a continuous map. Then $f\circ\gamma$ is a path in $Y$.
+\end{lemma}
+
+\begin{lemma}\label{pathconcat}
+Let $X$ be a topological space. Let $\gamma$ and $\delta$ be paths in $X$ with $\gamma(1)=\delta(0)$. Then the concatenation of the paths $\gamma$ and $\delta$ is a path in $X$.
+\end{lemma}
+
+\begin{lemma}\label{pathreverse}
+Let $X$ be a topological space. Let $\gamma$ be a path in $X$. Then the reverse path of $\gamma$ is a path in $X$.
+\end{lemma}
+
+\begin{lemma}\label{pathreversehomotopic}
+Let $X$ be a topological space. Let $\gamma$ be a path in $X$. Let $x\in X$ with $x=\gamma(0)$. Let $\delta$ be the reverse path of $\gamma$. Let $\eta$ be the concatenation of the paths $\gamma$ and $\delta$. Let $c$ be the constant path at $x$. Then $\eta$ is path-homotopic to $c$.
+\end{lemma}
+
+\begin{lemma}\label{pathconstant}
+Let $X$ be a topological space. Let $\gamma$ be a path in $X$. Let $y\in X$ with $y=\gamma(1)$. Let $c$ be the constant path at $y$. Then the concatenation of the paths $\gamma$ and $c$ is path-homotopic to $\gamma$.
+\end{lemma}
+
+\begin{lemma}\label{pathsimply}
+Let $X$ be a simply connected topological space. Let $\gamma$ and $\delta$ be paths in $X$ with $\gamma(0)=\delta(0)$ and $\gamma(1)=\delta(1)$. Then $\gamma$ is path-homotopic to $\delta$.
+\end{lemma}
+
+\begin{lemma}\label{pathmonodromy}
+Let $X$ and $E$ be topological spaces. Let $p\colon E\to X$ be a covering map. Let $\gamma$ and $\delta$ be paths in $E$ with $\gamma(0)=\delta(0)$. If $p\circ\gamma$ is path-homotopic to $p\circ\delta$, then $\gamma(1)=\delta(1)$.
+\end{lemma}
+
+\begin{lemma}\label{pathlift}
+Let $X$ and $E$ be topological spaces. Let $p\colon E\to X$ be a covering map. Let $\gamma$ be a path in $X$. Let $a\in E$ with $p(a)=\gamma(0)$. Let $\delta$ be the lift of the path $\gamma$ under $p$ from $a$. Then $p(\delta(1))=\gamma(1)$.
+\end{lemma}
+
+\begin{lemma}\label{curvesum}
+Let $E$ be a real normed space. Let $\gamma$ be a path in $E$. Let $\omega$ be a one-form on $E$. Let $\psi$ and $\chi$ be one-forms on $E$. Suppose that $\chi(x)(v)=\omega(x)(v)+\psi(x)(v)$ for all $x,v\in E$. If $\omega$ is integrable along the path $\gamma$ and $\psi$ is integrable along the path $\gamma$, then $\chi$ is integrable along the path $\gamma$.
+\end{lemma}
+
+\begin{lemma}\label{curvereverse}
+Let $E$ be a real normed space. Let $\gamma$ be a path in $E$. Let $\omega$ be a one-form on $E$. Suppose that $\omega$ is integrable along the path $\gamma$. Let $c$ be a real number. Let $\delta$ be the reverse path of $\gamma$. If $c$ equals the integral of $\omega$ along the path $\gamma$, then the integral of $\omega$ along the path $\delta$ is $-c$.
+\end{lemma}
+
+\begin{lemma}\label{curveconcat}
+Let $E$ be a real normed space. Let $\gamma$ be a path in $E$. Let $\omega$ be a one-form on $E$. Let $\delta$ be a path in $E$ with $\delta(0)=\gamma(1)$. Suppose that $\omega$ is integrable along the path $\gamma$ and $\omega$ is integrable along the path $\delta$. Let $\eta$ be the concatenation of the paths $\gamma$ and $\delta$. Then $\omega$ is integrable along the path $\eta$.
+\end{lemma}
+
+\begin{lemma}\label{seriesanalytic}
+Let $E$ and $F$ be real normed spaces. Let $f\colon E\to F$ be a map. Let $x\in E$. Let $p$ be a formal multilinear series on $E$ with values in $F$. Let $r$ be a positive real number. If $f$ is represented by the series $p$ on the ball of radius $r$ about $x$, then $f$ is represented by the series $p$ at $x$.
+\end{lemma}
+
+\begin{lemma}\label{seriesvalue}
+Let $E$ and $F$ be real normed spaces. Let $f\colon E\to F$ be a map. Let $x\in E$. Let $p$ be a formal multilinear series on $E$ with values in $F$. Suppose that $f$ is represented by the series $p$ at $x$. Let $y\in E$. Then $p_0(y)=f(x)$.
+\end{lemma}
+
+\begin{lemma}\label{seriesball}
+Let $E$ and $F$ be real normed spaces. Let $f\colon E\to F$ be a map. Let $x\in E$. Let $p$ be a formal multilinear series on $E$ with values in $F$. Let $r$ and $s$ be positive real numbers with $s\le r$. If $f$ is represented by the series $p$ on the ball of radius $r$ about $x$, then $f$ is represented by the series $p$ on the ball of radius $s$ about $x$.
+\end{lemma}
+
+\begin{lemma}\label{seriesunique}
+Let $E$ and $F$ be real normed spaces. Let $f\colon E\to F$ be a map. Let $x\in E$. Let $p$ be a formal multilinear series on $E$ with values in $F$. Let $q$ be a formal multilinear series on $E$ with values in $F$. Suppose that $f$ is represented by the series $p$ at $x$ and $f$ is represented by the series $q$ at $x$. Let $n\in\mathbb{N}$ and let $y\in E$. Then $p_n(y)=q_n(y)$.
+\end{lemma}
+
+\begin{lemma}\label{serieswithin}
+Let $E$ and $F$ be real normed spaces. Let $f\colon E\to F$ be a map. Let $x\in E$. Let $p$ be a formal multilinear series on $E$ with values in $F$. Let $A$ be a subset of $E$. Let $r$ be a real number. If $f$ is represented by the series $p$ on the ball of radius $r$ about $x$, then $f$ is represented by the series $p$ within $A$ on the ball of radius $r$ about $x$.
+\end{lemma}
+
+\begin{lemma}\label{serieswithinat}
+Let $E$ and $F$ be real normed spaces. Let $f\colon E\to F$ be a map. Let $x\in E$. Let $p$ be a formal multilinear series on $E$ with values in $F$. Let $A$ be a subset of $E$. If $f$ is represented by the series $p$ within $A$ at $x$ and $A=E$, then $f$ is represented by the series $p$ at $x$.
+\end{lemma}
+
+\end{document}

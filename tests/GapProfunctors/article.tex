@@ -1,0 +1,22 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+\section{Profunctors and component maps}
+
+\begin{lemma}\label{total}
+Let $C$ and $D$ be categories and let $F\colon C\to D$ be a functor.
+Let $P\colon C\to D$ be a profunctor.
+If $P$ is the profunctor represented by $F$, then $P$ is left total.
+\end{lemma}
+
+\begin{lemma}\label{components}
+Let $C$ and $D$ be categories.
+Let $A\colon C\to D$ be a profunctor datum and let $B\colon C\to D$ be a profunctor datum.
+Let $t$ be a morphism of profunctor data from $A$ to $B$.
+If $t$ is componentwise bijective, then $t$ is componentwise injective.
+\end{lemma}
+
+\end{document}

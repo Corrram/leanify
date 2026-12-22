@@ -1,0 +1,22 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): the types of topology, geometry, analysis and measure theory that entries of the ledger need (checkpoint 18, batch JB18)
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Affine schemes}
+
+\begin{lemma}\label{affine}
+Let $A$ be an object of the category of affine schemes. Then the underlying scheme of $A$ is affine.
+\end{lemma}
+
+\begin{lemma}\label{patch}
+Let $X$ be a scheme and let $U$ be an object of the affine Zariski site of $X$. Then the corresponding open subscheme of $U$ is affine.
+\end{lemma}
+
+\end{document}

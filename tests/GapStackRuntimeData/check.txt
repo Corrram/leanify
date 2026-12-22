@@ -1,0 +1,7 @@
+tests/GapStackRuntimeData/article.tex:8:130: info: claim 0: \forall x\in \operatorname{TimedRun},\ \forall y\in \mathbb{R}\text{ with }y=\operatorname{TimedRunSteps}(x),\ \forall z\in \mathbb{R}\text{ with }z=\operatorname{TimedRunBound}(x),\ y\le z
+tests/GapStackRuntimeData/article.tex:12:133: info: claim 1: \forall x\in \operatorname{PolynomialRun},\ \forall y\in \mathbb{R}\text{ with }y=\operatorname{PolynomialRunSteps}(x),\ \forall z\in \mathbb{R}\text{ with }z=\operatorname{PolynomialRunBound}(x),\ y\le z
+tests/GapStackRuntimeData/article.tex:16:85: info: claim 2: \forall x\in \operatorname{TimedRun},\ \forall y\in \operatorname{PlainRun}\text{ with }y=\operatorname{ForgetMachineTime}(x),\ \operatorname{PlainRunSteps}(y)=\operatorname{TimedRunSteps}(x)
+tests/GapStackRuntimeData/article.tex:20:101: info: claim 3: \forall x\in \operatorname{PolynomialRun},\ \forall y\in \operatorname{TimedRun}\text{ with }y=\operatorname{ForgetPolynomialBound}(x),\ \operatorname{TimedRunMachine}(y)=\operatorname{PolynomialRunMachine}(x)
+tests/GapStackRuntimeData/article.tex: 0 definitions, 4 claims
+  results: 10 compiled, 0 failed, 0 prose (of 10)
+  all: 10 compiled, 0 failed, 0 prose (of 10)

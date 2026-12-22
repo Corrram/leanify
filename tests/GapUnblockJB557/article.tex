@@ -1,0 +1,26 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): the types of topology, geometry, analysis and measure theory that entries of the ledger need (checkpoint 193, batch JB193)
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Affine combinations of connections}
+
+\begin{lemma}\label{pair}
+Let $E$ be a real normed space and let $p$ be a weighted connection pair on $E$. Then the weighted connection of $p$ is valid on the marked subset.
+\end{lemma}
+
+\begin{lemma}\label{sum}
+Let $E$ be a real normed space and let $p$ be a finite connection mixture on $E$. Then the combined connection of $p$ is valid on the marked subset.
+\end{lemma}
+
+\begin{lemma}\label{zero}
+Let $E$ be a real normed space and let $p$ be a finite connection mixture on $E$. Then the combined connection of $p$ is vanishing on the zero section.
+\end{lemma}
+
+\end{document}

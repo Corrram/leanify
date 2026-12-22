@@ -1,0 +1,5 @@
+tests/GapChainFlagTransport/article.tex:8:44: info: claim 0: \forall x\in \operatorname{JBFlagTransport},\ \operatorname{JBFlagTransportProperty}(x)
+tests/GapChainFlagTransport/article.tex:12:38: info: claim 1: \forall x\in \operatorname{JBPrincipalLowerInf},\ \operatorname{JBPrincipalLowerInfProperty}(x)
+tests/GapChainFlagTransport/article.tex: 0 definitions, 2 claims
+  results: 4 compiled, 0 failed, 0 prose (of 4)
+  all: 4 compiled, 0 failed, 0 prose (of 4)

@@ -1,0 +1,11 @@
+tests/GapFiniteCarrierData/article.tex:8:104: info: claim 0: \forall x\in \operatorname{GrpWithZeroObject},\ \forall y\in \operatorname{GroupZeroPoint}\text{ with }\operatorname{GroupZeroOwner}(x)(y),\ y=\operatorname{GroupZeroOne}(x)\Rightarrow \operatorname{GroupZeroSquare}(y)=y
+tests/GapFiniteCarrierData/article.tex:12:126: info: claim 1: \forall x\in \operatorname{JCOmegaCPOOf},\ \forall y\in \operatorname{OmegaObjectChain}\text{ with }\operatorname{OmegaChainOwner}(x)(y),\ \operatorname{OmegaObjectBounded}(y)
+tests/GapFiniteCarrierData/article.tex:16:56: info: claim 2: \forall x\in \operatorname{JFFiniteGrpOf},\ 0<\operatorname{FiniteGrpObjectSize}(x)
+tests/GapFiniteCarrierData/article.tex:20:65: info: claim 3: \forall x\in \operatorname{JFFiniteAddGrpOf},\ 0<\operatorname{FiniteAddGrpObjectSize}(x)
+tests/GapFiniteCarrierData/article.tex:24:72: info: claim 4: \forall x\in \operatorname{JCFinPartOrdOf},\ 0\le \operatorname{FinPartOrdObjectSize}(x)
+tests/GapFiniteCarrierData/article.tex:28:79: info: claim 5: \forall x\in \operatorname{JCFinBddDistLatOf},\ 0\le \operatorname{FinBddDistLatObjectSize}(x)
+tests/GapFiniteCarrierData/article.tex:32:66: info: claim 6: \forall x\in \operatorname{JCFinBoolAlgOf},\ 0\le \operatorname{FinBoolAlgObjectSize}(x)
+tests/GapFiniteCarrierData/article.tex:36:80: info: claim 7: \forall x\in \operatorname{JCFinLinOrdOf},\ 0\le \operatorname{NonemptyFinLinOrdObjectSize}(x)
+tests/GapFiniteCarrierData/article.tex: 0 definitions, 8 claims
+  results: 18 compiled, 0 failed, 0 prose (of 18)
+  all: 18 compiled, 0 failed, 0 prose (of 18)

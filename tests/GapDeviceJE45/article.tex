@@ -1,0 +1,26 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): Homological algebra and simplicial sets (agent JE, checkpoint 4): skeleta, boundaries and horns.
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Homological algebra, batch JE: skeleta, boundaries and horns}
+
+\begin{lemma}\label{skmem}
+Let $X$ be a simplicial set. Let $A$ and $B$ be simplicial subsets of $X$. Let $x$ be a simplex of $X$. Let $m$, $n$ and $i$ be nonnegative integers. Let $S\subseteq\mathbb{R}$. If $A$ is the skeleton of $X$ of dimension $n$ and $x$ is of dimension $m$ and $m\le n$, then $x$ is contained in $A$. If $A$ is the skeleton of $X$ of dimension $n$ and $x$ is of dimension $m$ and $x$ is nondegenerate and $x$ is contained in $A$, then $m\le n$. If $A$ is the skeleton of $X$ of dimension $m$ and $B$ is the skeleton of $X$ of dimension $n$ and $m\le n$, then $A$ is contained in $B$. If $i\le n$ and $A$ is the horn of the standard simplex of dimension $n$ with index $i$ and $B$ is the boundary of the standard simplex of dimension $n$, then $A$ is contained in $B$. Suppose that $i\le n$ and $i\notin S$. If $A$ is the face of the standard simplex of dimension $n$ with vertices in $S$ and $B$ is the boundary of the standard simplex of dimension $n$, then $A$ is contained in $B$.
+\end{lemma}
+
+\begin{lemma}\label{bdsk}
+Let $X$ be a simplicial set.  Let $n$ be a nonnegative integer. Suppose that $X$ is the standard simplex of dimension $n+1$. Then the boundary of the standard simplex of dimension $n+1$ is equal to the skeleton of $X$ of dimension $n$.
+\end{lemma}
+
+\begin{lemma}\label{prodle}
+Let $X$ be a simplicial set. Let $Y$ be a simplicial set. Let $A$ and $B$ be simplicial subsets of $X$. Let $D$ and $E$ be simplicial subsets of $Y$. Let $Z$ be a simplicial set. Let $U$ and $V$ be simplicial subsets of $Z$. If $A$ is contained in $B$ and $D$ is contained in $E$ and $U$ is the product of $A$ and $D$ and $V$ is the product of $B$ and $E$, then $U$ is contained in $V$. If $U$ is the product of $A$ and $D$ and $V$ is the pushout product of $A$ and $D$, then $U$ is contained in $V$. If $U$ is the opposite of $A$ and $V$ is the opposite of $B$, then $U$ is contained in $V$ if and only if $A$ is contained in $B$.
+\end{lemma}
+
+\end{document}

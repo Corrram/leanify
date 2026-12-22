@@ -1,0 +1,30 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): Rows about functors between named categories, sieves, sheaves and schemes (agent JF, checkpoint 4): Sheaves of modules on schemes.
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Functors, sieves and schemes, batch JF: Sheaves of modules on schemes}
+
+\begin{lemma}\label{tildequasi}
+Let $R$ be a commutative ring. Let $M$ and $N$ be objects of the category of modules over $R$. Let $X$ be a scheme. Let $P$ be a sheaf of modules on $X$. The sheaf of modules associated to $M$ is quasi-coherent. If $P$ is the sheaf of modules associated to $N$, then the sheaf of modules associated to $M$ is isomorphic as a sheaf of modules to $P$ if and only if $M$ is isomorphic as an object to $N$.
+\end{lemma}
+
+\begin{lemma}\label{directimageiso}
+Let $X$ and $Y$ be schemes. Let $f\colon X\to Y$ be a morphism. Let $M$ and $N$ be sheaves of modules on $X$. Let $P$ be a sheaf of modules on $Y$. Let $U$ be an open subscheme of $Y$. Let $V$ be an open subscheme of $X$. If $M$ is isomorphic as a sheaf of modules to $N$ and $P$ equals the direct image of $N$ along $f$, then the direct image of $M$ along $f$ is isomorphic as a sheaf of modules to $P$. If $P$ equals the direct image of $M$ along $f$ and $V$ is the preimage of $U$ under $f$, then the group of sections of $P$ over $U$ equals the group of sections of $M$ over $V$. If $f$ is an open immersion and $P$ equals the direct image of $M$ along $f$, then the inverse image of $P$ along $f$ is isomorphic as a sheaf of modules to $M$.
+\end{lemma}
+
+\begin{lemma}\label{directcomposite}
+Let $X$, $Y$ and $Z$ be schemes. Let $f\colon X\to Y$ be a morphism. Let $g\colon Y\to Z$ be a morphism. Let $M$ be a sheaf of modules on $X$. Let $N$ and $Q$ be sheaves of modules on $Y$. Let $P$ be a sheaf of modules on $Z$. If $N$ equals the direct image of $M$ along $f$ and $P$ equals the direct image of $N$ along $g$, then the direct image of $M$ along $g\circ f$ is isomorphic as a sheaf of modules to $P$. If $N$ equals the inverse image of $P$ along $g$ and $M$ equals the inverse image of $N$ along $f$, then the inverse image of $P$ along $g\circ f$ is isomorphic as a sheaf of modules to $M$.
+\end{lemma}
+
+\begin{lemma}\label{restrictquasi}
+Let $X$ be a scheme. Let $U$ be an open subscheme of $X$. Let $M$ be a sheaf of modules on $X$. Let $Y$ be a scheme. Let $N$ be a sheaf of modules on $Y$. If $M$ is quasi-coherent, then the restriction of $M$ to $U$ is quasi-coherent. If $M$ is the structure sheaf of $X$, $Y$ is the underlying scheme of $U$ and $N$ is the structure sheaf of $Y$, then the restriction of $M$ to $U$ is isomorphic as a sheaf of modules to $N$. Let $Z$ be a scheme. Let $i\colon Z\to X$ be a morphism. If $i$ equals the inclusion morphism of $U$ and $N$ equals the restriction of $M$ to $U$, then the inverse image of $M$ along $i$ is isomorphic as a sheaf of modules to $N$.
+\end{lemma}
+
+\end{document}

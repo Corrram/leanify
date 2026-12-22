@@ -1,0 +1,5 @@
+tests/GapSilentSteps/article.tex:8:42: info: claim 0: \forall x\in \operatorname{SilentStep}\text{ with }\operatorname{IsAllowedTransition}(x),\ \operatorname{IsSingleStepPath}(x)
+tests/GapSilentSteps/article.tex:12:42: info: claim 1: \forall x\in \operatorname{SilentStep}\text{ with }\operatorname{IsSingleStepPath}(x),\ \operatorname{IsAllowedTransition}(x)
+tests/GapSilentSteps/article.tex: 0 definitions, 2 claims
+  results: 4 compiled, 0 failed, 0 prose (of 4)
+  all: 4 compiled, 0 failed, 0 prose (of 4)

@@ -1,0 +1,5 @@
+tests/GapGeneratorSubstitutions/article.tex:8:185: info: claim 0: \forall X\in \mathrm{Type},\ \operatorname{CommRing}(X)\Rightarrow \forall Y\in \mathrm{Type},\ \operatorname{CommRing}(Y)\land \operatorname{Algebra}(X)(Y)\Rightarrow \forall z\in \operatorname{GeneratorFamilyData}(X)(Y),\ \forall s\in \operatorname{ComposableSubstitutions}(X)(Y)\text{ with }\operatorname{ComposableSubstitutionsOf}(z)(s),\ \operatorname{SubstitutionRightUnit}(\operatorname{SuccessiveGeneratorComposite}(s))=\operatorname{SuccessiveGeneratorComposite}(s)
+tests/GapGeneratorSubstitutions/article.tex:12:137: info: claim 1: \forall X\in \mathrm{Type},\ \operatorname{CommRing}(X)\Rightarrow \forall Y\in \mathrm{Type},\ \operatorname{CommRing}(Y)\land \operatorname{Algebra}(X)(Y)\Rightarrow \forall z\in \operatorname{GeneratorFamilyData}(X)(Y),\ \operatorname{SubstitutionThroughPolynomials}(\operatorname{GeneratorSectionArrow}(z))=\operatorname{GeneratorSectionArrow}(z)
+tests/GapGeneratorSubstitutions/article.tex: 0 definitions, 2 claims
+  results: 7 compiled, 0 failed, 0 prose (of 7)
+  all: 7 compiled, 0 failed, 0 prose (of 7)

@@ -1,0 +1,23 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+\begin{lemma}\label{degrees}
+Let $f$ and $g$ be number-theoretic partial functions. Let $a$ and $b$ be Turing degrees. Suppose that $a$ is the Turing degree of $f$ and $b$ is the Turing degree of $g$. If $f$ is Turing reducible to $g$, then $a$ is below or equal to $b$.
+\end{lemma}
+
+\begin{lemma}\label{identity}
+Let $f$ be a function on binary words. If $f$ is the identity function on binary words, then $f$ is computable in polynomial time.
+\end{lemma}
+
+\begin{lemma}\label{timed}
+Let $f$ be a function on binary words. If $f$ is computable in polynomial time, then $f$ is computable with a time bound.
+\end{lemma}
+
+\begin{lemma}\label{plain}
+Let $f$ be a function on binary words. If $f$ is computable with a time bound, then $f$ is computable by a multistack machine.
+\end{lemma}
+
+\end{document}

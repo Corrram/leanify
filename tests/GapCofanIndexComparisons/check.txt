@@ -1,0 +1,6 @@
+tests/GapCofanIndexComparisons/article.tex:8:39: info: claim 0: \forall x\in \operatorname{JBCofanReindex},\ \operatorname{JBCofanReindexProperty}(x)
+tests/GapCofanIndexComparisons/article.tex:12:45: info: claim 1: \forall x\in \operatorname{JBCofanMapCone},\ \operatorname{JBCofanMapConeProperty}(x)
+tests/GapCofanIndexComparisons/article.tex:16:51: info: claim 2: \forall x\in \operatorname{JBCofanBuild},\ \operatorname{JBCofanBuildProperty}(x)
+tests/GapCofanIndexComparisons/article.tex: 0 definitions, 3 claims
+  results: 6 compiled, 0 failed, 0 prose (of 6)
+  all: 6 compiled, 0 failed, 0 prose (of 6)

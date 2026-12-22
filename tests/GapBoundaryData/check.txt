@@ -1,0 +1,5 @@
+tests/GapBoundaryData/article.tex:8:32: info: claim 0: \forall x\in \operatorname{PathStep},\ \forall y\in \operatorname{PathStep}\text{ with }y=\operatorname{FlipPathStep}(x),\ \operatorname{FlipPathStep}(y)=x
+tests/GapBoundaryData/article.tex:12:94: info: claim 1: \forall x\in \operatorname{CutComposition},\ \forall y\in \mathbb{N},\ \forall z\in \operatorname{JCCompositionOf}\text{ with }\operatorname{CompositionSum}(y)(z),\ x=\operatorname{BoundaryEncoding}(z)\Rightarrow \operatorname{BlockEncoding}(x)=z
+tests/GapBoundaryData/article.tex: 0 definitions, 2 claims
+  results: 5 compiled, 0 failed, 0 prose (of 5)
+  all: 5 compiled, 0 failed, 0 prose (of 5)

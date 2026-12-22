@@ -1,0 +1,5 @@
+tests/GapUnblockJB506/article.tex:15:47: info: claim 0: \forall x\in \operatorname{JBReducedStepOf},\ \operatorname{stepIrreducible}(\operatorname{stepReduced}(x))
+tests/GapUnblockJB506/article.tex:19:41: info: claim 1: \forall x\in \operatorname{JBProperStepOf},\ \operatorname{properInter}(x)
+tests/GapUnblockJB506/article.tex: 0 definitions, 2 claims
+  results: 4 compiled, 0 failed, 0 prose (of 4)
+  all: 4 compiled, 0 failed, 0 prose (of 4)

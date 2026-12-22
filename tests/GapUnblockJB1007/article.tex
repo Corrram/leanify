@@ -1,0 +1,34 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): the types of topology, geometry, analysis and measure theory that entries of the ledger need (checkpoint 416, batch JB416)
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Tensor powers and projections}
+
+\begin{lemma}\label{tuple}
+Let $z$ be a tensor word sample. Then $z$ is compatible with the homogeneous tensor inclusion.
+\end{lemma}
+
+\begin{lemma}\label{decompose}
+Let $z$ be a tensor word sample. Then $z$ is recoverable from the homogeneous tensor components.
+\end{lemma}
+
+\begin{lemma}\label{augment}
+Let $z$ be a tensor word sample. Then $z$ is recoverable by the tensor augmentation.
+\end{lemma}
+
+\begin{lemma}\label{exterior}
+Let $z$ be a tensor word sample. Then $z$ is compatible with the tensor projection to the exterior algebra.
+\end{lemma}
+
+\begin{lemma}\label{square}
+Let $z$ be a tensor word sample. Then $z$ is compatible with the tensor square zero quotient.
+\end{lemma}
+
+\end{document}

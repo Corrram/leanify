@@ -1,0 +1,22 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): the types of topology, geometry, analysis and measure theory that entries of the ledger need (checkpoint 70, batch JB70)
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Stages of a relative cell complex}
+
+\begin{lemma}\label{stage}
+Let $C$ be a category. Let $S$ be a nonterminal stage of a relative cell complex in $C$. Then the successor attachment of $S$ is defined by a pushout square.
+\end{lemma}
+
+\begin{lemma}\label{index}
+Let $C$ be a category and let $P$ be a relative cell complex in $C$. Let $i$ be a cell of $P$. Then the attachment corresponding to the stage index of $i$ equals the successor attachment of the attachment stage of $i$.
+\end{lemma}
+
+\end{document}

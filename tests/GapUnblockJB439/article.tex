@@ -1,0 +1,26 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): the types of topology, geometry, analysis and measure theory that entries of the ledger need (checkpoint 134, batch JB134)
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Covolume for multiplicative actions}
+
+\begin{lemma}\label{existence}
+Let $G$ be a group and let $p$ be a multiplicative fundamental domain datum of $G$. Then $p$ is equipped with a fundamental domain.
+\end{lemma}
+
+\begin{lemma}\label{covolume}
+Let $G$ be a group and let $p$ be a multiplicative fundamental domain datum of $G$. Then the action covolume of $p$ equals the domain measure of $p$.
+\end{lemma}
+
+\begin{lemma}\label{slice}
+Let $G$ be a group and let $p$ be a multiplicative quotient measure test of $G$. Then the quotient mass of $p$ equals the domain slice measure of $p$.
+\end{lemma}
+
+\end{document}

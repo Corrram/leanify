@@ -1,0 +1,22 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): the types of topology, geometry, analysis and measure theory that entries of the ledger need (checkpoint 825, batch JB825)
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Disintegration of a finite joint measure}
+
+\begin{lemma}\label{recover}
+Let $z$ be a finite joint kernel from a singleton. Then $z$ is recovered by disintegration using real distribution functions.
+\end{lemma}
+
+\begin{lemma}\label{recoverborel}
+Let $z$ be a finite joint kernel from a singleton. Then $z$ is recovered by disintegration using Borel coding.
+\end{lemma}
+
+\end{document}

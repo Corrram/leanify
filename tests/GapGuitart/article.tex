@@ -1,0 +1,16 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+\section{Exact squares of functors}
+
+\begin{lemma}\label{square}
+Let $K$, $A$, $B$ and $T$ be categories. Let $F\colon A\to T$ be a functor and let $G\colon B\to T$ be a functor.
+Let $P\colon K\to A$ be a functor and let $Q\colon K\to B$ be a functor.
+Let $U,V\colon K\to T$ be functors and let $\alpha\colon U\to V$ be a natural transformation. Suppose that $U=F\circ P$ and $V=G\circ Q$.
+Suppose further that $Q$ is an equivalence of categories and $F$ is an equivalence of categories. If $\alpha$ is an isomorphism, then $\alpha$ is Guitart exact for the square with horizontal functors $P$ and $G$ and vertical functors $Q$ and $F$.
+\end{lemma}
+
+\end{document}

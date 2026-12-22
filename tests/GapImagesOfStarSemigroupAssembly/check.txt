@@ -1,0 +1,4 @@
+tests/GapImagesOfStarSemigroupAssembly/article.tex:8:45: info: claim 0: \forall x\in \operatorname{JQStarSemigroupAssemblyInput},\ \operatorname{JQStarSemigroupAssemblyLaw0}(x)
+tests/GapImagesOfStarSemigroupAssembly/article.tex: 0 definitions, 1 claims
+  results: 2 compiled, 0 failed, 0 prose (of 2)
+  all: 2 compiled, 0 failed, 0 prose (of 2)

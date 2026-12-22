@@ -1,0 +1,26 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): Rows about categories (full Mathlib support, batch JD, checkpoint 4): categories of elements.
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Categories, batch JD: categories of elements}
+
+\begin{lemma}\label{elements}
+Let $C$ be a category. Let $F$ be a functor from $C$ to the category of sets. Let $P,Q\in\mathrm{El}(F)$ and let $h\colon P\to Q$ be a morphism. Let $S\colon\mathrm{El}(F)\to C$ be a functor. Suppose that $S$ is the projection functor from $\mathrm{El}(F)$ to $C$. If $S(h)$ is an isomorphism, then $h$ is an isomorphism. Then $S(P)$ is equal to the underlying object of $P$. Then $S$ is faithful.
+\end{lemma}
+
+\begin{lemma}\label{elementslift}
+Let $C$ be a category. Let $F$ be a functor from $C$ to the category of sets. Let $P\in\mathrm{El}(F)$. Let $X,Y\in C$ and let $f\colon X\to Y$ be a morphism. Let $S\colon\mathrm{El}(F)\to C$ be a functor. Suppose that $S$ is the projection functor from $\mathrm{El}(F)$ to $C$. Suppose that $X$ is the underlying object of $P$. Then there exists $Q\in\mathrm{El}(F)$ such that there exists a morphism $h\colon P\to Q$ such that $S(h)=f$.
+\end{lemma}
+
+\begin{lemma}\label{elementslimits}
+Let $C$ be a category with finite limits. Let $F$ be a functor from $C$ to the category of sets. If $F$ preserves finite limits, then $\mathrm{El}(F)$ is cofiltered.
+\end{lemma}
+
+\end{document}

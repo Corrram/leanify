@@ -1,0 +1,16 @@
+tests/GapSortQC23/article.tex:14:1: info: defines \@n0 (n0)
+tests/GapSortQC23/article.tex:17:1: info: claim 0: \operatorname{LangRelational}(\@n0)
+tests/GapSortQC23/article.tex:21:1: info: claim 1: \operatorname{TheoryComplete}(\operatorname{TheoryACF}(0))
+tests/GapSortQC23/article.tex:21:1: info: claim 1 is meaningful if: 0\in \mathbb{N}
+tests/GapSortQC23/article.tex:25:86: info: claim 2: \forall X\in \mathrm{Type},\ \operatorname{QFirstOrderStructure}(X)\Rightarrow \forall y\in X\to \mathrm{Prop}\text{ with }\operatorname{IsElementarySubstructure}(y),\ \operatorname{IsSubstructure}(y)
+tests/GapSortQC23/article.tex:29:74: info: claim 3: \forall X\in \mathrm{Type},\ \operatorname{QFirstOrderStructure}(X)\Rightarrow \forall y\in X\to \mathrm{Prop}\text{ with }\operatorname{IsSubstructure}(y),\ \operatorname{SubstructureFG}(y)\Rightarrow \operatorname{SubstructureCG}(y)
+tests/GapSortQC23/article.tex:33:103: info: claim 4: \forall X\in \mathrm{Type},\ \operatorname{QFirstOrderStructure}(X)\Rightarrow \forall y\in X\to \mathrm{Prop},\ \forall z\in X\to \mathrm{Prop},\ \forall s\in X\to \mathrm{Prop}\text{ with }\operatorname{SetDefinableOne}(y)(s)\land (\forall t\in X\text{ with }y(t),\ z(t)),\ \operatorname{SetDefinableOne}(z)(s)
+tests/GapSortQC23/article.tex:37:145: info: claim 5: \forall X\in \mathrm{Type},\ \operatorname{QFirstOrderStructure}(X)\Rightarrow \forall y\in X\to \mathrm{Prop},\ \forall z\in X\to \mathrm{Prop},\ \forall S\in \mathrm{Type},\ \forall t\in (S\to X)\to \mathrm{Prop}\text{ with }\operatorname{SetDefinable}(y)(t)\land (\forall a\in X\text{ with }y(a),\ z(a)),\ \operatorname{SetDefinable}(z)(t)
+tests/GapSortQC23/article.tex:41:105: info: claim 6: \forall X\in \mathrm{Type},\ \operatorname{QFirstOrderStructure}(X)\Rightarrow \forall y\in X\to \mathrm{Prop},\ \forall z\in X\to \mathrm{Prop},\ \forall s\in X\to X\to \mathrm{Prop}\text{ with }\operatorname{SetDefinableTwo}(y)(s)\land (\forall t\in X\text{ with }y(t),\ z(t)),\ \operatorname{SetDefinableTwo}(z)(s)
+tests/GapSortQC23/article.tex:44:1: info: defines \@n1 (n1)
+tests/GapSortQC23/article.tex:47:1: info: claim 7: \operatorname{TheorySatisfiable}(\@n1)
+tests/GapSortQC23/article.tex:51:72: info: claim 8: \forall x\in \operatorname{QCLanguageOf},\ \forall y\in \operatorname{QCTheoryOf}\text{ with }y=\operatorname{TheoryNonempty}(x),\ \operatorname{TheoryLang}(y)=x
+tests/GapSortQC23/article.tex: 2 definitions, 9 claims
+  text: 2 compiled, 0 failed, 0 prose (of 2)
+  results: 15 compiled, 0 failed, 0 prose (of 15)
+  all: 17 compiled, 0 failed, 0 prose (of 17)

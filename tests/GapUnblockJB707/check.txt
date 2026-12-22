@@ -1,0 +1,6 @@
+tests/GapUnblockJB707/article.tex:15:67: info: claim 0: \forall X\in \mathrm{Type},\ \operatorname{Field}(X)\Rightarrow \forall y\in \operatorname{JBQuotientBasesOf}(X),\ \operatorname{quotientLeft}(y)
+tests/GapUnblockJB707/article.tex:19:67: info: claim 1: \forall X\in \mathrm{Type},\ \operatorname{Field}(X)\Rightarrow \forall y\in \operatorname{JBQuotientBasesOf}(X),\ \operatorname{quotientRight}(y)
+tests/GapUnblockJB707/article.tex:23:75: info: claim 2: \forall X\in \mathrm{Type},\ \operatorname{Field}(X)\Rightarrow \forall y\in \operatorname{JBExtendFamilyOf}(X),\ \operatorname{extendedIndependent}(y)
+tests/GapUnblockJB707/article.tex: 0 definitions, 3 claims
+  results: 6 compiled, 0 failed, 0 prose (of 6)
+  all: 6 compiled, 0 failed, 0 prose (of 6)

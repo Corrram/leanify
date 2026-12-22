@@ -1,0 +1,5 @@
+tests/GapMonoidAlgebraModules/article.tex:8:117: info: claim 0: \forall X\in \mathrm{Type},\ \operatorname{Monoid}(X)\Rightarrow \forall Y\in \mathrm{Type},\ \operatorname{CommRing}(Y)\Rightarrow \forall z\in \operatorname{ActionAlgebraModule}(Y)(X),\ \operatorname{MonoidModuleSource}(\operatorname{MonoidModuleCounit}(z))=\operatorname{MonoidModuleFromRep}(\operatorname{MonoidModuleToRep}(z))
+tests/GapMonoidAlgebraModules/article.tex:12:117: info: claim 1: \forall X\in \mathrm{Type},\ \operatorname{Monoid}(X)\Rightarrow \forall Y\in \mathrm{Type},\ \operatorname{CommRing}(Y)\Rightarrow \forall z\in \operatorname{ActionAlgebraModule}(Y)(X),\ \operatorname{MonoidModuleIso}(\operatorname{MonoidModuleCounit}(z))
+tests/GapMonoidAlgebraModules/article.tex: 0 definitions, 2 claims
+  results: 6 compiled, 0 failed, 0 prose (of 6)
+  all: 6 compiled, 0 failed, 0 prose (of 6)

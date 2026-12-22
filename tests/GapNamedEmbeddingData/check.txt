@@ -1,0 +1,5 @@
+tests/GapNamedEmbeddingData/article.tex:8:90: info: claim 0: \forall X\in \mathrm{Type},\ \operatorname{QFirstOrderStructure}(X)\Rightarrow \forall y\in \operatorname{MarkedLanguageMap}(X),\ \operatorname{NamedPointForget}(\operatorname{NamedMapAt}(y))=\operatorname{NamedMapAtOriginal}(y)
+tests/GapNamedEmbeddingData/article.tex:12:101: info: claim 1: \forall X\in \mathrm{Type},\ \operatorname{QFirstOrderStructure}(X)\Rightarrow \forall y\in \operatorname{MarkedElementaryMap}(X),\ \operatorname{NamedMapAt}(\operatorname{NamedUnderlying}(y))=\operatorname{NamedElementaryAt}(y)
+tests/GapNamedEmbeddingData/article.tex: 0 definitions, 2 claims
+  results: 4 compiled, 0 failed, 0 prose (of 4)
+  all: 4 compiled, 0 failed, 0 prose (of 4)

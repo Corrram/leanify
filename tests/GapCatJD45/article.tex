@@ -1,0 +1,26 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): Rows about categories (full Mathlib support, batch JD, checkpoint 3): adjoint triples and filtrations.
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Categories, batch JD: adjoint triples and filtrations}
+
+\begin{lemma}\label{triples}
+Let $C$ and $D$ be categories, let $F,H\colon C\to D$ be functors, let $G\colon D\to C$ be a functor, let $\alpha\colon F\to H$ be a natural transformation and let $\beta\colon H\to F$ be a natural transformation. If $F$ is left adjoint to $G$, $G$ is left adjoint to $H$ and $F$ is fully faithful, then $H$ is fully faithful. If $F$ is left adjoint to $G$, $G$ is left adjoint to $H$ and $H$ is fully faithful, then $F$ is fully faithful. If $\alpha$ is induced by the adjoint triple $F$ and $G$ and $H$ and $G$ is an equivalence of categories, then $\alpha$ is an isomorphism. If $\beta$ is induced by the adjoint triple $F$ and $G$ and $H$ and $G$ is an equivalence of categories, then $\beta$ is an isomorphism.
+\end{lemma}
+
+\begin{lemma}\label{filtrations}
+Let $I$ and $C$ be categories, let $F,S\colon I\to C$ be functors, let $\alpha\colon F\to S$ be a natural transformation, let $X\in C$ and let $i,j\in I$. Suppose that $\alpha$ exhibits $F$ as a filtration of $X$. Then $\alpha_i$ is a monomorphism. Then $S(i)=X$.
+\end{lemma}
+
+\begin{lemma}\label{filtrationmorphisms}
+Let $I$ and $C$ be categories, let $F,S\colon I\to C$ be functors, let $\alpha\colon F\to S$ be a natural transformation, let $X\in C$ and let $i,j\in I$. Suppose that $\alpha$ exhibits $F$ as a filtration of $X$. Let $u,v\colon i\to j$ be morphisms. Then $F(u)$ is a monomorphism. Then $F(u)=F(v)$.
+\end{lemma}
+
+\end{document}

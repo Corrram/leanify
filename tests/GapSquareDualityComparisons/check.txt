@@ -1,0 +1,7 @@
+tests/GapSquareDualityComparisons/article.tex:8:46: info: claim 0: \forall x\in \operatorname{JBSquareDual0},\ \operatorname{JBSquareDual0Property}(x)
+tests/GapSquareDualityComparisons/article.tex:12:48: info: claim 1: \forall x\in \operatorname{JBSquareDual1},\ \operatorname{JBSquareDual1Property}(x)
+tests/GapSquareDualityComparisons/article.tex:16:54: info: claim 2: \forall x\in \operatorname{JBSquareDual2},\ \operatorname{JBSquareDual2Property}(x)
+tests/GapSquareDualityComparisons/article.tex:20:56: info: claim 3: \forall x\in \operatorname{JBSquareDual3},\ \operatorname{JBSquareDual3Property}(x)
+tests/GapSquareDualityComparisons/article.tex: 0 definitions, 4 claims
+  results: 8 compiled, 0 failed, 0 prose (of 8)
+  all: 8 compiled, 0 failed, 0 prose (of 8)

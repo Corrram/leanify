@@ -1,0 +1,44 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): The types that blocked rows of the ledger, team A (batch QA): Fractional ideals, adjoined roots.
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Fractional ideals, adjoined roots}
+
+Throughout, let $R$ be a Dedekind domain and let $K$ be a fraction field of $R$.
+
+\begin{lemma}\label{fracideal}
+Let $I$ be an ideal of $R$. Let $x\in K$. If $x$ lies in the fractional ideal from $I$, then $x$ lies in the fractional ideal from $I$.
+\end{lemma}
+
+\begin{lemma}\label{fracprincipal}
+Let $x\in K$. Then $x$ lies in the principal fractional ideal of $x$ over $R$.
+\end{lemma}
+
+\begin{lemma}\label{fracnum}
+Let $I$ be a fractional ideal in $K$. Then $0$ lies in the numerator ideal of $I$.
+\end{lemma}
+
+\begin{lemma}\label{fracden}
+Let $I$ be a fractional ideal in $K$. Then the chosen denominator of $I$ is nonzero.
+\end{lemma}
+
+\begin{lemma}\label{adjroot}
+Let $R$ be a commutative ring and let $f$ be a polynomial over $R$. The polynomial residue of $f$ with modulus $f$ is the constant residue of $0$ with modulus $f$.
+\end{lemma}
+
+\begin{lemma}\label{adjx}
+Let $R$ be a commutative ring and let $f$ be a polynomial over $R$. Let $z$ be a polynomial residue over $R$. If $z$ is the adjoined root of $f$, then $z$ is the adjoined root of $f$.
+\end{lemma}
+
+\begin{lemma}\label{adjadd}
+Let $R$ be a commutative ring and let $f$ be a polynomial over $R$. Let $a,b\in R$ and let $y,z$ be polynomial residues over $R$. Suppose that $y$ is the constant residue of $a$ with modulus $f$. Suppose that $z$ is the constant residue of $b$ with modulus $f$. Then $y+z$ is the constant residue of $a+b$ with modulus $f$.
+\end{lemma}
+
+\end{document}

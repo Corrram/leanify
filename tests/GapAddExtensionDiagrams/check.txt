@@ -1,0 +1,5 @@
+tests/GapAddExtensionDiagrams/article.tex:8:140: info: claim 0: \forall X\in \mathrm{Type},\ \operatorname{AddGroup}(X)\Rightarrow \forall Y\in \mathrm{Type},\ \operatorname{AddGroup}(Y)\Rightarrow \forall z\in \operatorname{AddGroupSequenceData}(Y)(X),\ \forall s\in \operatorname{AddSequenceDiagram}(Y)(X)\text{ with }\operatorname{AddSequenceDiagramSourceOf}(z)(s),\ \operatorname{AddSequenceDiagramDom}(\operatorname{AddSequenceDiagramIso}(s))=\operatorname{AddSequenceDiagramOriginal}(s)
+tests/GapAddExtensionDiagrams/article.tex:12:140: info: claim 1: \forall X\in \mathrm{Type},\ \operatorname{AddGroup}(X)\Rightarrow \forall Y\in \mathrm{Type},\ \operatorname{AddGroup}(Y)\Rightarrow \forall z\in \operatorname{AddGroupSequenceData}(Y)(X),\ \forall s\in \operatorname{AddSequenceDiagram}(Y)(X)\text{ with }\operatorname{AddSequenceDiagramSourceOf}(z)(s),\ \operatorname{AddSequenceDiagramOfIso}(\operatorname{AddSequenceDiagramIso}(s))=s
+tests/GapAddExtensionDiagrams/article.tex: 0 definitions, 2 claims
+  results: 8 compiled, 0 failed, 0 prose (of 8)
+  all: 8 compiled, 0 failed, 0 prose (of 8)

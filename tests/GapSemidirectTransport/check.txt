@@ -1,0 +1,5 @@
+tests/GapSemidirectTransport/article.tex:8:137: info: claim 0: \forall X\in \mathrm{Type},\ \operatorname{Group}(X)\Rightarrow \forall Y\in \mathrm{Type},\ \operatorname{Group}(Y)\Rightarrow \forall z\in \operatorname{SemidirectElementData}(Y)(X),\ \forall s\in \operatorname{SemidirectTransportData}(Y)(X)\text{ with }\operatorname{SemidirectTransportDataOf}(z)(s),\ \operatorname{TransportSemidirectEquiv}(s)=\operatorname{TransportSemidirectExplicit}(s)
+tests/GapSemidirectTransport/article.tex:12:137: info: claim 1: \forall X\in \mathrm{Type},\ \operatorname{Group}(X)\Rightarrow \forall Y\in \mathrm{Type},\ \operatorname{Group}(Y)\Rightarrow \forall z\in \operatorname{SemidirectElementData}(Y)(X),\ \forall s\in \operatorname{SemidirectTransportData}(Y)(X)\text{ with }\operatorname{SemidirectTransportDataOf}(z)(s),\ \operatorname{TransportSemidirectMap}(s)=\operatorname{TransportSemidirectExplicit}(s)
+tests/GapSemidirectTransport/article.tex: 0 definitions, 2 claims
+  results: 8 compiled, 0 failed, 0 prose (of 8)
+  all: 8 compiled, 0 failed, 0 prose (of 8)

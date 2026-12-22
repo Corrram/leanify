@@ -1,0 +1,5 @@
+tests/GapTriangulatedAdjunctions/article.tex:11:39: info: claim 0: \forall X\in \mathrm{Type},\ \operatorname{SmallCategory}(X)\land \operatorname{PretriangulatedCat}(X)\land \operatorname{CategoryTheory.Preadditive}(X)\land \operatorname{CategoryTheory.Limits.HasZeroObject}(X)\Rightarrow \forall y\in \operatorname{JFTrAdQDiagramOf}(X)\text{ with }\operatorname{TrAdQTriangulated}(y),\ \operatorname{TrAdQLeft}(y)
+tests/GapTriangulatedAdjunctions/article.tex:16:39: info: claim 1: \forall X\in \mathrm{Type},\ \operatorname{SmallCategory}(X)\land \operatorname{PretriangulatedCat}(X)\land \operatorname{CategoryTheory.Preadditive}(X)\land \operatorname{CategoryTheory.Limits.HasZeroObject}(X)\Rightarrow \forall y\in \operatorname{JFTrAdQDiagramOf}(X)\text{ with }\operatorname{TrAdQTriangulated}(y),\ \operatorname{TrAdQRight}(y)
+tests/GapTriangulatedAdjunctions/article.tex: 0 definitions, 2 claims
+  results: 6 compiled, 0 failed, 0 prose (of 6)
+  all: 6 compiled, 0 failed, 0 prose (of 6)

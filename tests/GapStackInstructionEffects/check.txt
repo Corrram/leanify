@@ -1,0 +1,8 @@
+tests/GapStackInstructionEffects/article.tex:8:38: info: claim 0: \forall x\in \operatorname{JBStackPush},\ \operatorname{JBStackPushProperty}(x)
+tests/GapStackInstructionEffects/article.tex:12:44: info: claim 1: \forall x\in \operatorname{JBStackPeek},\ \operatorname{JBStackPeekProperty}(x)
+tests/GapStackInstructionEffects/article.tex:16:41: info: claim 2: \forall x\in \operatorname{JBStackPop},\ \operatorname{JBStackPopProperty}(x)
+tests/GapStackInstructionEffects/article.tex:20:39: info: claim 3: \forall x\in \operatorname{JBStackJump},\ \operatorname{JBStackJumpProperty}(x)
+tests/GapStackInstructionEffects/article.tex:24:36: info: claim 4: \forall x\in \operatorname{JBStackBranch},\ \operatorname{JBStackBranchProperty}(x)
+tests/GapStackInstructionEffects/article.tex: 0 definitions, 5 claims
+  results: 10 compiled, 0 failed, 0 prose (of 10)
+  all: 10 compiled, 0 failed, 0 prose (of 10)

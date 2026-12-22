@@ -1,0 +1,38 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): the types of topology, geometry, analysis and measure theory that entries of the ledger need (checkpoint 338, batch JB338)
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Polygonal triangle boundaries}
+
+\begin{lemma}\label{vertex}
+Let $E$ be a real inner product space and let $z$ be a marked triangle sample in $E$. Then the polygonal vertex of $z$ equals the augmented triangle vertex of $z$.
+\end{lemma}
+
+\begin{lemma}\label{edges}
+Let $E$ be a real inner product space and let $z$ be a marked triangle sample in $E$. Then $z$ is nondegenerate along its polygonal edges.
+\end{lemma}
+
+\begin{lemma}\label{independent}
+Let $E$ be a real inner product space and let $z$ be a marked triangle sample in $E$. Then $z$ is independent at consecutive polygonal vertices.
+\end{lemma}
+
+\begin{lemma}\label{recover}
+Let $E$ be a real inner product space and let $z$ be a marked triangle sample in $E$. Then $z$ is recovered from its polygonal vertices.
+\end{lemma}
+
+\begin{lemma}\label{edge}
+Let $E$ be a real inner product space and let $z$ be a marked triangle sample in $E$. Then $z$ is parametrized on the marked polygon edge.
+\end{lemma}
+
+\begin{lemma}\label{boundary}
+Let $E$ be a real inner product space and let $z$ be a marked triangle sample in $E$. Then $z$ is enclosed by its three polygon edges.
+\end{lemma}
+
+\end{document}

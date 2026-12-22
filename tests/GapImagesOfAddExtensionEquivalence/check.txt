@@ -1,0 +1,4 @@
+tests/GapImagesOfAddExtensionEquivalence/article.tex:8:55: info: claim 0: \forall x\in \operatorname{JQAddExtensionEquivalenceInput},\ \operatorname{JQAddExtensionEquivalenceLaw0}(x)
+tests/GapImagesOfAddExtensionEquivalence/article.tex: 0 definitions, 1 claims
+  results: 2 compiled, 0 failed, 0 prose (of 2)
+  all: 2 compiled, 0 failed, 0 prose (of 2)

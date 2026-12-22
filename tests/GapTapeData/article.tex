@@ -1,0 +1,19 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+\begin{lemma}\label{reverse}
+Let $d$ and $e$ be tape directions. If $e$ is the opposite direction of $d$, then the opposite direction of $e$ equals $d$.
+\end{lemma}
+
+\begin{lemma}\label{move}
+Let $X$ be a set and let $S$ and $T$ be Turing tapes over $X$. Let $d$ and $e$ be tape directions. Suppose that $e$ is the opposite direction of $d$. If $T$ is the result of moving the head of $S$ in direction $d$, then the result of moving the head of $T$ in direction $e$ equals $S$.
+\end{lemma}
+
+\begin{lemma}\label{tail}
+Let $X$ be a set, let $x\in X$ and let $s$ and $t$ be tape rays over $X$. If $t$ is the result of prepending $x$ to $s$, then the tail of $t$ equals $s$.
+\end{lemma}
+
+\end{document}

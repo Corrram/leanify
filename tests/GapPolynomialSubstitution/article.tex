@@ -1,0 +1,23 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+\begin{lemma}\label{variable}
+Let $R$ be a commutative ring, let $X$ be a set and let $p$ be a multivariate polynomial over $R$ with variables in $X$. Let $f$ be a variable substitution over $R$ with variables in $X$. If $f$ is identical to the identity substitution, then the substitution of $f$ into $p$ equals $p$.
+\end{lemma}
+
+\begin{lemma}\label{expandvariable}
+Let $R$ be a commutative ring, let $X$ be a set and let $p$ be a multivariate polynomial over $R$ with variables in $X$. Then the expanded polynomial of the outer variable of $p$ equals $p$.
+\end{lemma}
+
+\begin{lemma}\label{coefficient}
+Let $R$ be a commutative ring, let $X$ be a set and let $p$ be a multivariate polynomial over $R$ with variables in $X$. Let $f$ be a coefficient substitution over $R$ with variables in $X$. If $f$ is identical to the standard inclusion, then the substitution of $f$ into $p$ equals $p$.
+\end{lemma}
+
+\begin{lemma}\label{expandcoefficient}
+Let $R$ be a commutative ring, let $X$ be a set and let $p$ be a multivariate polynomial over $R$ with variables in $X$. Then the expanded polynomial of the outer constant of $p$ equals $p$.
+\end{lemma}
+
+\end{document}

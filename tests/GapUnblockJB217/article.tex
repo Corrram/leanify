@@ -1,0 +1,22 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): the types of topology, geometry, analysis and measure theory that entries of the ledger need (checkpoint 34, batch JB34)
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Bases and coreflections}
+
+\begin{lemma}\label{basis}
+Let $X$ be a set and let $B$ be a countable filter basis on $X$. Then the system of basic sets of $B$ is nonempty.
+\end{lemma}
+
+\begin{lemma}\label{delta}
+Let $X$ be a topological space and let $x$ be a point of the delta-generated coreflection of $X$. Then the delta-generated copy of the original topological point of $x$ equals $x$.
+\end{lemma}
+
+\end{document}

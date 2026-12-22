@@ -1,0 +1,4 @@
+tests/GapUnblockJB303/article.tex:15:38: info: claim 0: \forall x\in \operatorname{JBReedyOf},\ \operatorname{reedySource}(\operatorname{reedyOp}(x))=\operatorname{reedyTarget}(x)
+tests/GapUnblockJB303/article.tex: 0 definitions, 1 claims
+  results: 2 compiled, 0 failed, 0 prose (of 2)
+  all: 2 compiled, 0 failed, 0 prose (of 2)

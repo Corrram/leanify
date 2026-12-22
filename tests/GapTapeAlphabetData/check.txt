@@ -1,0 +1,5 @@
+tests/GapTapeAlphabetData/article.tex:8:36: info: claim 0: \forall x\in \operatorname{StandardTapeSymbol},\ \operatorname{DecodeTapeSymbol}(\operatorname{EncodeTapeSymbol}(x))=x
+tests/GapTapeAlphabetData/article.tex:12:32: info: claim 1: \forall x\in \operatorname{TapeSymbolCode},\ \operatorname{EncodeTapeSymbol}(\operatorname{DecodeTapeSymbol}(x))=x
+tests/GapTapeAlphabetData/article.tex: 0 definitions, 2 claims
+  results: 4 compiled, 0 failed, 0 prose (of 4)
+  all: 4 compiled, 0 failed, 0 prose (of 4)

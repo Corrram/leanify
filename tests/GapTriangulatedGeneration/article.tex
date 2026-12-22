@@ -1,0 +1,24 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+\section{Generating triangulated categories}
+
+\begin{lemma}\label{strong}
+Let $C$ be a pretriangulated preadditive category with zero object and let $A$ be a subset of $C$.
+If $A$ is a strong triangulated generator, then $A$ is a classical triangulated generator.
+\end{lemma}
+
+\begin{lemma}\label{shift}
+Let $C$ be a pretriangulated preadditive category with zero object and let $A$ be a subset of $C$.
+Let $X\in C$. If $X\in A$, then $X$ belongs to the shift closure of $A$.
+\end{lemma}
+
+\begin{lemma}\label{stage}
+Let $C$ be a pretriangulated preadditive category with zero object and let $A$ be a triangulated generation stage in $C$.
+Let $X\in C$. If $X$ belongs to the stage objects of $A$, then $X$ belongs to the triangulated envelope of the initial generating class of $A$.
+\end{lemma}
+
+\end{document}

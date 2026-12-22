@@ -1,0 +1,8 @@
+tests/GapUnblockJB386/article.tex:15:91: info: claim 0: \forall X\in \mathrm{Type},\ \operatorname{CommRing}(X)\land \operatorname{IsDomain}(X)\land \operatorname{IsPrincipalIdealRing}(X)\Rightarrow \forall y\in \operatorname{JBPidSubmoduleOf}(X),\ \operatorname{pidIndependent}(\operatorname{pidSubBasis}(y))
+tests/GapUnblockJB386/article.tex:19:87: info: claim 1: \forall X\in \mathrm{Type},\ \operatorname{CommRing}(X)\land \operatorname{IsDomain}(X)\land \operatorname{IsPrincipalIdealRing}(X)\Rightarrow \forall y\in \operatorname{JBPidInclusionOf}(X),\ \operatorname{pidIndependent}(\operatorname{pidLowerBasis}(y))
+tests/GapUnblockJB386/article.tex:23:88: info: claim 2: \forall X\in \mathrm{Type},\ \operatorname{CommRing}(X)\land \operatorname{IsDomain}(X)\land \operatorname{IsPrincipalIdealRing}(X)\Rightarrow \forall y\in \operatorname{JBPidSpanOf}(X),\ \operatorname{pidIndependent}(\operatorname{pidSpanBasis}(y))
+tests/GapUnblockJB386/article.tex:27:102: info: claim 3: \forall X\in \mathrm{Type},\ \operatorname{CommRing}(X)\land \operatorname{IsDomain}(X)\land \operatorname{IsPrincipalIdealRing}(X)\Rightarrow \forall y\in \operatorname{JBPidTorsionFreeOf}(X),\ \operatorname{pidIndependent}(\operatorname{pidTorsionBasis}(y))
+tests/GapUnblockJB386/article.tex:31:94: info: claim 4: \forall X\in \mathrm{Type},\ \operatorname{CommRing}(X)\land \operatorname{IsDomain}(X)\land \operatorname{IsPrincipalIdealRing}(X)\Rightarrow \forall y\in \operatorname{JBPidGeneratingOf}(X),\ \operatorname{pidIndependent}(\operatorname{pidGeneratedBasis}(y))
+tests/GapUnblockJB386/article.tex: 0 definitions, 5 claims
+  results: 10 compiled, 0 failed, 0 prose (of 10)
+  all: 10 compiled, 0 failed, 0 prose (of 10)

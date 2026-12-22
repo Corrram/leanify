@@ -1,0 +1,5 @@
+tests/GapIdealComponents/article.tex:8:71: info: claim 0: \forall X\in \mathrm{Type},\ \operatorname{Ring}(X)\Rightarrow \forall y\in \operatorname{MarkedIdealDecomposition}(X),\ \operatorname{MarkedIdealComponent}(y)(1)=\operatorname{MarkedIdealIdempotent}(y)
+tests/GapIdealComponents/article.tex:12:71: info: claim 1: \forall X\in \mathrm{Type},\ \operatorname{Ring}(X)\Rightarrow \forall y\in \operatorname{MarkedIdealDecomposition}(X)\text{ with }\operatorname{MarkedIdealTrivial}(y),\ \operatorname{MarkedIdealIdempotent}(y)=0
+tests/GapIdealComponents/article.tex: 0 definitions, 2 claims
+  results: 4 compiled, 0 failed, 0 prose (of 4)
+  all: 4 compiled, 0 failed, 0 prose (of 4)

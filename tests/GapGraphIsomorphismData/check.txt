@@ -1,0 +1,5 @@
+tests/GapGraphIsomorphismData/article.tex:8:47: info: claim 0: \forall x\in \operatorname{GraphRelabeling},\ \forall y\in \operatorname{GraphRelabeling}\text{ with }y=\operatorname{RelabelingInverse}(x),\ \operatorname{RelabelingSource}(y)=\operatorname{RelabelingTarget}(x)
+tests/GapGraphIsomorphismData/article.tex:12:79: info: claim 1: \forall x\in \operatorname{SimpleGraphBundle},\ \forall y\in \operatorname{GraphRelabeling}\text{ with }y=\operatorname{RelabelingIdentity}(x),\ \operatorname{RelabelingInverse}(y)=y
+tests/GapGraphIsomorphismData/article.tex: 0 definitions, 2 claims
+  results: 4 compiled, 0 failed, 0 prose (of 4)
+  all: 4 compiled, 0 failed, 0 prose (of 4)

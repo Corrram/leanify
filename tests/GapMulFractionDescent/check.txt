@@ -1,0 +1,5 @@
+tests/GapMulFractionDescent/article.tex:8:87: info: claim 0: \forall X\in \mathrm{Type},\ \operatorname{CommMonoid}(X)\Rightarrow \operatorname{MulFractionEvaluationPair}=\operatorname{MulFractionEvaluationRaw}
+tests/GapMulFractionDescent/article.tex:12:87: info: claim 1: \forall X\in \mathrm{Type},\ \operatorname{CommMonoid}(X)\Rightarrow \operatorname{MulFractionEvaluationLeft}=\operatorname{MulFractionEvaluationRaw}
+tests/GapMulFractionDescent/article.tex: 0 definitions, 2 claims
+  results: 6 compiled, 0 failed, 0 prose (of 6)
+  all: 6 compiled, 0 failed, 0 prose (of 6)

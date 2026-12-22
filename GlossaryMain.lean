@@ -256,10 +256,20 @@ def modelsFile : List String :=
       " ".intercalate ([Codes.toString x.lean] ++ x.args.map (leanTy V) ++ ["α"])
     -- (a sort of the vocabulary without a type argument, `Scheme`: a class that a constant of the
     -- role `built class` names alone, as `Elab.ensureBuiltSort` reads it; it is a type, in `Type 1`)
-    let bare : List Nat := (V.constIncl.zipIdx.filter fun (r, _) => r == w!"built class").filterMap fun (_, i) =>
+    -- (or a sort indexed by an object of one, the points of a scheme: its guard `guard1` names it)
+    let bare : List Nat := (V.constIncl.zipIdx.filter fun (r, _) => [w!"built class", w!"guard1"].contains r).filterMap fun (_, i) =>
       match V.consts.getD i .prop with
       | .tapp _ (.tcon k) => some k
+      | .fn (.tcon k) _ => some k
       | _ => none
+    -- (and one that the type of a constant names by itself, `a ZFC set`: no type is its argument)
+    let rec alone : Ty → List Nat
+      | .tcon k => [k]
+      | .fn a b => alone a ++ alone b
+      | .tapp (.tcon _) a => alone a
+      | .tapp f a => alone f ++ alone a
+      | _ => []
+    let bare := (bare ++ V.consts.flatMap alone).eraseDups
     let cls := V.tycons.zipIdx.flatMap fun (c, k) =>
       if bare.contains k then ["example : Type _ := " ++ Codes.toString c.lean] else
       let L := at_ c
@@ -296,7 +306,9 @@ def modelsFile : List String :=
                 if x.args == [.par 1] then
                   some (" ".intercalate ((x.needs.filterMap fun h => (V.tycons[h]?).map fun z =>
                     "[" ++ Codes.toString z.lean ++ " " ++ y ++ "]") ++ ["[" ++ Codes.toString x.lean ++ " β " ++ y ++ "]"]))
-                else none) ++ " ")
+                -- (no class over the first is asked: the three are categories, `RDCommaOf β γ α3 α`)
+                else if c.argNeeds.any fun h => (V.tycons[h]?).any fun z => z.args == [.par 1] then none
+                else some ("[" ++ Codes.toString x.lean ++ " " ++ y ++ "]")) ++ " ")
         else ""
       -- (what it needs, with what that needs: `Module.Finite β α` needs `Module β α`, which
       -- needs `AddCommGroup α`)

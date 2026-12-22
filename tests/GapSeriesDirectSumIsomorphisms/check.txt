@@ -1,0 +1,6 @@
+tests/GapSeriesDirectSumIsomorphisms/article.tex:8:130: info: claim 0: \forall X\in \mathrm{Type},\ \operatorname{AddMonoid}(X)\Rightarrow \forall Y\in \mathrm{Type},\ \operatorname{CommRing}(Y)\Rightarrow \operatorname{AddSeriesDirectSumAdd}=\operatorname{AddSeriesDirectSumSet}
+tests/GapSeriesDirectSumIsomorphisms/article.tex:12:130: info: claim 1: \forall X\in \mathrm{Type},\ \operatorname{AddMonoid}(X)\Rightarrow \forall Y\in \mathrm{Type},\ \operatorname{CommRing}(Y)\Rightarrow \operatorname{AddSeriesDirectSumRing}=\operatorname{AddSeriesDirectSumSet}
+tests/GapSeriesDirectSumIsomorphisms/article.tex:16:130: info: claim 2: \forall X\in \mathrm{Type},\ \operatorname{AddMonoid}(X)\Rightarrow \forall Y\in \mathrm{Type},\ \operatorname{CommRing}(Y)\Rightarrow \operatorname{AddSeriesDirectSumAlgebra}=\operatorname{AddSeriesDirectSumSet}
+tests/GapSeriesDirectSumIsomorphisms/article.tex: 0 definitions, 3 claims
+  results: 9 compiled, 0 failed, 0 prose (of 9)
+  all: 9 compiled, 0 failed, 0 prose (of 9)

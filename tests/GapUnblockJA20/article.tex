@@ -1,0 +1,52 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): The types that blocked rows of the ledger, team A (batch JA, checkpoint 2): Infinite places over a place and the mixed space.
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Infinite places over a place and the mixed space}
+
+Throughout, let $k$ be a number field and let $K$ be a finite extension of $k$.
+
+\begin{lemma}\label{placeunr}
+Let $v\colon k\to\mathbb{R}$ be an infinite place and let $w\colon K\to\mathbb{R}$ be an infinite place. If $v$ is unramified in $K$ and $w$ lies over the infinite place $v$, then $w$ is unramified as a place over $k$.
+\end{lemma}
+
+\begin{lemma}\label{placeinertia}
+Let $v\colon k\to\mathbb{R}$ be an infinite place and let $w\colon K\to\mathbb{R}$ be an infinite place. If $w$ lies in the set of unramified infinite places of $K$ over $v$, then the inertia degree of the infinite place $w$ over $v$ is $1$.
+\end{lemma}
+
+\begin{lemma}\label{placeover}
+Let $v\colon k\to\mathbb{R}$ be an infinite place and let $w\colon K\to\mathbb{R}$ be an infinite place. If $w$ lies over the infinite place $v$, then $w$ lies in the set of infinite places of $K$ over $v$.
+\end{lemma}
+
+\begin{lemma}\label{placeunrover}
+Let $v\colon k\to\mathbb{R}$ be an infinite place and let $w\colon K\to\mathbb{R}$ be an infinite place. If $v$ is unramified in $K$ and $w$ lies in the set of infinite places of $K$ over $v$, then $w$ lies in the set of unramified infinite places of $K$ over $v$.
+\end{lemma}
+
+\begin{lemma}\label{mixneg}
+Let $K$ be a number field and let $x$ be a mixed vector over $K$. Let $s$ be a set of maps from $K$ to $\mathbb{R}$. Suppose that for every $v\in s$, $v$ is a real infinite place. Then the mixed norm of the mixed vector $x$ with the signs changed at $s$ is the mixed norm of $x$.
+\end{lemma}
+
+\begin{lemma}\label{mixint}
+Let $K$ be a number field and let $x$ be a mixed vector over $K$. Let $a\in K$. If $a$ lies in the ring of integers of $K$ and $x$ is the mixed embedding of $a$, then $x$ lies in the lattice of algebraic integers in the mixed space of $K$.
+\end{lemma}
+
+\begin{lemma}\label{mixideal}
+Let $K$ be a number field and let $x$ be a mixed vector over $K$. Let $I\subseteq K$. Suppose that $I$ is the ring of integers of $K$. If $x$ lies in the set of points of the ideal $I$ in the fundamental cone, then $x$ lies in the integral part of the fundamental cone of $K$.
+\end{lemma}
+
+\begin{lemma}\label{mixlattice}
+Let $K$ be a number field and let $x$ be a mixed vector over $K$. Let $I\subseteq K$. Suppose that $I$ is the ring of integers of $K$. Then the lattice of the fractional ideal $I$ in the mixed space is the lattice of algebraic integers in the mixed space of $K$.
+\end{lemma}
+
+\begin{lemma}\label{minkowski}
+Let $K$ be a number field and let $x$ be a mixed vector over $K$. Let $I\subseteq K$. Suppose that $I$ is the ring of integers of $K$. Then the Minkowski bound of the fractional ideal $I$ is positive.
+\end{lemma}
+
+\end{document}

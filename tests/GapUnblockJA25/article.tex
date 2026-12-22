@@ -1,0 +1,36 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): The types that blocked rows of the ledger, team A (batch JA, checkpoint 2): Trivial extensions and monoids with a zero adjoined.
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Trivial extensions and monoids with a zero adjoined}
+
+Throughout, let $R$ be a commutative ring, let $M$ be a module over $R$ and let $N$ be a module over $R$.
+
+\begin{lemma}\label{tzmap}
+Let $f\colon M\to N$ be a linear map. Let $m\in M$. Let $x$ be an element of the trivial extension of $R$ by $M$. If $x$ is the image of $m$ in the trivial extension of $R$, then the image of the trivial extension element $x$ under $f$ is the image of $f(m)$ in the trivial extension of $R$.
+\end{lemma}
+
+\begin{lemma}\label{tzlift}
+Let $R$ be a commutative ring, let $M$ be a module over $R$ and let $A$ be a commutative ring. Let $f\colon R\to A$ be a ring homomorphism. Let $g\colon M\to A$ be an additive monoid homomorphism. Let $r\in R$. Let $x$ be an element of the trivial extension of $R$ by $M$. Suppose that $g(m)g(n)=0$ for all $m,n\in M$. Suppose that $g(sm)=f(s)g(m)$ for all $s\in R$ and $m\in M$. If $x$ is the image of $r$ in the trivial extension by $M$, then the value of the trivial extension element $x$ under $f$ and $g$ is $f(r)$.
+\end{lemma}
+
+\begin{lemma}\label{wzmul}
+Let $G$ and $H$ be groups and let $f\colon G\to H$ be a homomorphism. Let $x$ be an element of the zero extension of $G$. Let $y$ be an element of the zero extension of $G$. Let $g,h\in G$. If $x$ is the zero-extended copy of $g$ and $y$ is the zero-extended copy of $h$, then $xy$ is the zero-extended copy of $gh$.
+\end{lemma}
+
+\begin{lemma}\label{wzmap}
+Let $G$ and $H$ be groups and let $f\colon G\to H$ be a homomorphism. Let $x$ be an element of the zero extension of $G$. Let $g\in G$. If $x$ is the zero-extended copy of $g$, then the zero-extended value of $x$ under $f$ is the zero-extended copy of $f(g)$.
+\end{lemma}
+
+\begin{lemma}\label{wzlift}
+Let $G$ be a group and let $N$ be a monoid with zero. Let $f\colon G\to N$ be a monoid homomorphism and let $g\in G$. Let $x$ be an element of the zero extension of $G$. If $x$ is the zero-extended copy of $g$, then the value with zero at $x$ of $f$ is $f(g)$.
+\end{lemma}
+
+\end{document}

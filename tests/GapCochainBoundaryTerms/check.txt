@@ -1,0 +1,7 @@
+tests/GapCochainBoundaryTerms/article.tex:8:52: info: claim 0: \forall x\in \operatorname{JBCochainBoundary0},\ \operatorname{JBCochainBoundary0Property}(x)
+tests/GapCochainBoundaryTerms/article.tex:12:53: info: claim 1: \forall x\in \operatorname{JBCochainBoundary1},\ \operatorname{JBCochainBoundary1Property}(x)
+tests/GapCochainBoundaryTerms/article.tex:16:52: info: claim 2: \forall x\in \operatorname{JBCochainBoundary2},\ \operatorname{JBCochainBoundary2Property}(x)
+tests/GapCochainBoundaryTerms/article.tex:20:53: info: claim 3: \forall x\in \operatorname{JBCochainBoundary3},\ \operatorname{JBCochainBoundary3Property}(x)
+tests/GapCochainBoundaryTerms/article.tex: 0 definitions, 4 claims
+  results: 8 compiled, 0 failed, 0 prose (of 8)
+  all: 8 compiled, 0 failed, 0 prose (of 8)

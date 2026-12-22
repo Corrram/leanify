@@ -1,0 +1,5 @@
+tests/GapSupportMultisetData/article.tex:8:76: info: claim 0: \forall X\in \mathrm{Type},\ \forall y\in \operatorname{MarkedRealFamily}(X),\ \operatorname{Multiset.Nodup}(\operatorname{SupportMultisetReal}(y))
+tests/GapSupportMultisetData/article.tex:12:277: info: claim 1: \forall X\in \mathrm{Type},\ \forall y\in \operatorname{MarkedRealFamily}(X),\ \forall z\in X,\ \forall s\in \mathbb{R}\text{ with }s=\operatorname{MarkedRealEntry}(y),\ \forall t\in \operatorname{Multiset}(X),\ z=\operatorname{MarkedSupportIndex}(y)\Rightarrow t=\operatorname{SupportMultisetReal}(y)\Rightarrow 0<s\Rightarrow \operatorname{mem}(t)(z)
+tests/GapSupportMultisetData/article.tex: 0 definitions, 2 claims
+  results: 7 compiled, 0 failed, 0 prose (of 7)
+  all: 7 compiled, 0 failed, 0 prose (of 7)

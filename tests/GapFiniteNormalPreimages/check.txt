@@ -1,0 +1,5 @@
+tests/GapFiniteNormalPreimages/article.tex:8:102: info: claim 0: \forall X\in \mathrm{Type},\ \operatorname{Group}(X)\Rightarrow \forall Y\in \mathrm{Type},\ \operatorname{Group}(Y)\Rightarrow \operatorname{MulFiniteNormalPullbackNormal}=\operatorname{MulFiniteNormalPullbackDirect}
+tests/GapFiniteNormalPreimages/article.tex:12:132: info: claim 1: \forall X\in \mathrm{Type},\ \operatorname{AddGroup}(X)\Rightarrow \forall Y\in \mathrm{Type},\ \operatorname{AddGroup}(Y)\Rightarrow \operatorname{AddFiniteNormalPullbackNormal}=\operatorname{AddFiniteNormalPullbackDirect}
+tests/GapFiniteNormalPreimages/article.tex: 0 definitions, 2 claims
+  results: 6 compiled, 0 failed, 0 prose (of 6)
+  all: 6 compiled, 0 failed, 0 prose (of 6)

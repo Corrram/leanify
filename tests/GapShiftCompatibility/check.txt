@@ -1,0 +1,6 @@
+tests/GapShiftCompatibility/article.tex:11:1: info: claim 0: \forall X\in \mathrm{Type},\ \operatorname{SmallCategory}(X)\Rightarrow \forall y\in \operatorname{JFSHCPointOf}(X),\ \operatorname{IsIso}(\operatorname{SHCComparison}(y))
+tests/GapShiftCompatibility/article.tex:16:1: info: claim 1: \forall X\in \mathrm{Type},\ \operatorname{SmallCategory}(X)\Rightarrow \forall y\in \operatorname{JFSHCTransformationOf}(X)\text{ with }\operatorname{SHCEach}(y),\ \operatorname{SHCCompatible}(y)
+tests/GapShiftCompatibility/article.tex:21:1: info: claim 2: \forall X\in \mathrm{Type},\ \operatorname{SmallCategory}(X)\Rightarrow \forall y\in \operatorname{JFSHCTransformationOf}(X)\text{ with }\operatorname{SHCCompatible}(y),\ \operatorname{SHCEach}(y)
+tests/GapShiftCompatibility/article.tex: 0 definitions, 3 claims
+  results: 6 compiled, 0 failed, 0 prose (of 6)
+  all: 6 compiled, 0 failed, 0 prose (of 6)

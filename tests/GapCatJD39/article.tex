@@ -1,0 +1,38 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): Rows about categories (full Mathlib support, batch JD, checkpoint 3): the right Freyd category.
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Categories, batch JD: the right Freyd category}
+
+\begin{lemma}\label{freyd}
+Let $C$ be a preadditive category with zero object. Then the canonical functor from $C$ to $\mathrm{Freyd}(C)$ is full. Then the canonical functor from $C$ to $\mathrm{Freyd}(C)$ is faithful.
+\end{lemma}
+
+\begin{lemma}\label{freydquotients}
+Let $C$ be a preadditive category. Then the quotient functor from $\mathrm{Arr}(C)$ to $\mathrm{Freyd}(C)$ is full. Then the quotient functor from $\mathrm{Arr}(C)$ to $\mathrm{Freyd}(C)$ is essentially surjective.
+\end{lemma}
+
+\begin{lemma}\label{commutativecomonoids}
+Let $C$ be a braided monoidal category. Then the forgetful functor from $\mathrm{CommComon}(C)$ to $\mathrm{Comon}(C)$ is full. Then the forgetful functor from $\mathrm{CommComon}(C)$ to $\mathrm{Comon}(C)$ is faithful.
+\end{lemma}
+
+\begin{lemma}\label{commutativecomonoidobjects}
+Let $C$ be a braided monoidal category and let $P\in\mathrm{CommComon}(C)$. If $P$ is the trivial comonoid object of $\mathrm{CommComon}(C)$, then the underlying comonoid object of $P$ in $\mathrm{Comon}(C)$ is the trivial comonoid object of $\mathrm{Comon}(C)$.
+\end{lemma}
+
+\begin{lemma}\label{hopfobjects}
+Let $C$ be a braided monoidal category and let $P\in\mathrm{Hopf}(C)$. Then the underlying object of $P$ is a Hopf object.
+\end{lemma}
+
+\begin{lemma}\label{hopfisomorphisms}
+Let $C$ be a braided monoidal category, let $P,Q\in\mathrm{Hopf}(C)$ and let $X,Y\in\mathrm{Bimon}(C)$. If $X$ is the underlying bimonoid object of $P$ in $\mathrm{Bimon}(C)$, $Y$ is the underlying bimonoid object of $Q$ in $\mathrm{Bimon}(C)$ and $X$ is isomorphic as an object to $Y$, then $P$ is isomorphic as an object to $Q$.
+\end{lemma}
+
+\end{document}

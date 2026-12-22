@@ -1,0 +1,32 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): The types that blocked rows of the ledger, team A (batch JA, checkpoint 4): Simplices.
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Simplices}
+
+Throughout, let $V$ be a real inner product space. Let $S$ be a finite nonempty affinely independent subset of $V$.
+
+\begin{lemma}\label{sxhull}
+The simplex with vertex set $S$ is the convex hull of $S$.
+\end{lemma}
+
+\begin{lemma}\label{sxcirc}
+Let $c$ be the circumcenter of the simplex with vertex set $S$ and let $p\in S$. Then $\|p-c\|$ is the circumradius of the simplex with vertex set $S$.
+\end{lemma}
+
+\begin{lemma}\label{sxmedian}
+Let $p,q\in S$ with $p\ne q$ and let $n$ be the number of elements of $S$. Let $g$ be the centroid of the simplex with vertex set $S$ and let $h$ be the centroid of the simplex with vertex set $S\setminus\{p\}$. Then $n(g-p)=(n-1)(h-p)$.
+\end{lemma}
+
+\begin{lemma}\label{sxalt}
+Let $p\in S$ and let $A$ be the altitude through $p$ of the simplex with vertex set $S$. Then $p\in A$.
+\end{lemma}
+
+\end{document}

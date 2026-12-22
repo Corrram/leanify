@@ -1,0 +1,6 @@
+tests/GapUnblockJB315/article.tex:15:32: info: claim 0: \forall x\in \operatorname{JBSimplicialArrowOf}\text{ with }\operatorname{innerHornArrow}(x),\ \operatorname{simplicialMonic}(x)
+tests/GapUnblockJB315/article.tex:19:70: info: claim 1: \forall x\in \operatorname{LZSSetOf},\ \forall y\in \operatorname{JBSimpInverseOf}\text{ with }\operatorname{simpInverseIn}(x)(y),\ \operatorname{simpTriangleIn}(x)(\operatorname{secondInverseTriangle}(y))
+tests/GapUnblockJB315/article.tex:23:85: info: claim 2: \forall x\in \operatorname{LZSSetOf},\ \forall y\in \operatorname{JBSimplexProductOf}\text{ with }\operatorname{simplexProductIn}(x)(y),\ \operatorname{productInterior}(y)=\operatorname{pointedArrow}(\operatorname{productFace}(y))
+tests/GapUnblockJB315/article.tex: 0 definitions, 3 claims
+  results: 6 compiled, 0 failed, 0 prose (of 6)
+  all: 6 compiled, 0 failed, 0 prose (of 6)

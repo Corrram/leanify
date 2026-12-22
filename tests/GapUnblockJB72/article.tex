@@ -1,0 +1,22 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): the types of topology, geometry, analysis and measure theory that entries of the ledger need (checkpoint 12, batch JB12)
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Fundamental groups and groupoids}
+
+\begin{lemma}\label{object}
+Let $X$ be a topological space. Let $a$ be an object of the fundamental groupoid of $X$. Let $x$ be the underlying point of $a$. Then the fundamental groupoid object at $x$ equals $a$.
+\end{lemma}
+
+\begin{lemma}\label{inverse}
+Let $X$ be a topological space and let $x\in X$. Let $g$ be an element of the fundamental group at $x$. Then the inverse loop class of the inverse loop class of $g$ equals $g$.
+\end{lemma}
+
+\end{document}

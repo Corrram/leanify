@@ -1,0 +1,5 @@
+tests/GapUnblockJB93/article.tex:15:89: info: claim 0: \forall X\in \mathrm{Type},\ \forall y\in \operatorname{SimpleGraph}(X),\ \forall z\in \operatorname{JBGraphPathOf}(X)\text{ with }\operatorname{graphPathIn}(y)(z),\ \operatorname{WalkIsTrail}(\operatorname{pathWalk}(z))\land \operatorname{WalkIn}(y)(\operatorname{pathWalk}(z))\land \operatorname{WalkIsTrail}(\operatorname{pathWalk}(z))
+tests/GapUnblockJB93/article.tex:19:114: info: claim 1: \forall X\in \mathrm{Type},\ \forall Y\in \mathrm{Type},\ \operatorname{MetricSpace}(Y)\Rightarrow \forall z\in \operatorname{SimpleGraph}(X),\ \forall s\in X\to Y\text{ with }\operatorname{unitDistance}(z)(s),\ \operatorname{Injective}(s)
+tests/GapUnblockJB93/article.tex: 0 definitions, 2 claims
+  results: 7 compiled, 0 failed, 0 prose (of 7)
+  all: 7 compiled, 0 failed, 0 prose (of 7)

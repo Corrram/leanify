@@ -1,0 +1,6 @@
+tests/GapUnblockJB415/article.tex:15:86: info: claim 0: \forall X\in \mathrm{Type},\ \operatorname{NormedAddCommGroup}(X)\land \operatorname{NormedSpace}(\mathbb{R})(X)\Rightarrow \operatorname{altVariationLinear}=\operatorname{altVariationImage}
+tests/GapUnblockJB415/article.tex:19:86: info: claim 1: \forall X\in \mathrm{Type},\ \operatorname{NormedAddCommGroup}(X)\land \operatorname{NormedSpace}(\mathbb{R})(X)\Rightarrow \forall y\in \operatorname{JBAltVariationOf}(X),\ \operatorname{selfUnderlying}(\operatorname{altVariationImage}(y))=\operatorname{altVariationMulti}(y)
+tests/GapUnblockJB415/article.tex:23:86: info: claim 2: \forall X\in \mathrm{Type},\ \operatorname{NormedAddCommGroup}(X)\land \operatorname{NormedSpace}(\mathbb{R})(X)\Rightarrow \forall y\in \operatorname{JBAltVariationOf}(X),\ \operatorname{altVariationSum}(y)
+tests/GapUnblockJB415/article.tex: 0 definitions, 3 claims
+  results: 6 compiled, 0 failed, 0 prose (of 6)
+  all: 6 compiled, 0 failed, 0 prose (of 6)

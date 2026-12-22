@@ -1,0 +1,32 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): The types that blocked rows of the ledger, team A (batch JA, checkpoint 4): Homogeneous ideals.
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Homogeneous ideals}
+
+Throughout, let $R$ be a commutative ring.
+
+\begin{lemma}\label{grirr}
+Let $(A_n)$ be a sequence of subsets of $R$, let $x\in R$ and let $n\in\mathbb{N}$. Suppose that $A$ is a nonnegative grading of $R$. If $n\ge 1$ and $x\in A_n$, then $x$ lies in the irrelevant ideal of $A$.
+\end{lemma}
+
+\begin{lemma}\label{grirrhom}
+Let $A$ be a nonnegative grading of $R$. The irrelevant ideal of $A$ is homogeneous with respect to the grading $A$.
+\end{lemma}
+
+\begin{lemma}\label{grcore}
+Let $A$ be a nonnegative grading of $R$. Let $I$ be an ideal of $R$ and let $J$ be the homogeneous core of $I$ with respect to the grading $A$. Then $J\subseteq I$.
+\end{lemma}
+
+\begin{lemma}\label{grcoreeq}
+Let $A$ be a nonnegative grading of $R$. Let $I$ be an ideal of $R$. If $I$ is homogeneous with respect to the grading $A$, then the homogeneous core of $I$ with respect to the grading $A$ is $I$.
+\end{lemma}
+
+\end{document}

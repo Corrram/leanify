@@ -1,0 +1,5 @@
+tests/GapKernelCokernelConnectingMaps/article.tex:8:53: info: claim 0: \forall x\in \operatorname{JBKernelCokernelConnecting},\ \operatorname{JBKernelCokernelConnectingProperty}(x)
+tests/GapKernelCokernelConnectingMaps/article.tex:12:45: info: claim 1: \forall x\in \operatorname{JBKernelCokernelSequence},\ \operatorname{JBKernelCokernelSequenceProperty}(x)
+tests/GapKernelCokernelConnectingMaps/article.tex: 0 definitions, 2 claims
+  results: 4 compiled, 0 failed, 0 prose (of 4)
+  all: 4 compiled, 0 failed, 0 prose (of 4)

@@ -1,0 +1,32 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): The types that blocked rows of the ledger, team A (batch JA, checkpoint 3): Ideal classes.
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Ideal classes}
+
+Throughout, let $R$ be a Dedekind domain.
+
+\begin{lemma}\label{icprincipal}
+Let $I$ and $J$ be ideals of $R$. Let $a\in R$ and let $f\colon R\to R$ be a map. Suppose that $a\ne 0$ and $I\ne\{0\}$. Suppose that $f(x)=ax$ for all $x\in R$. If $f(I)=J$, then the class of the ideal $I$ in the ideal class group is the class of the ideal $J$ in the ideal class group.
+\end{lemma}
+
+\begin{lemma}\label{iccomm}
+Let $c$ and $d$ be ideal classes of $R$. If $R$ is a principal ideal domain, then $cd=d$.
+\end{lemma}
+
+\begin{lemma}\label{icexists}
+Let $c$ be an ideal class of $R$. Then there exists an ideal $I$ of $R$ such that $I\ne\{0\}$ and $c$ is the class of the ideal $I$ in the ideal class group.
+\end{lemma}
+
+\begin{lemma}\label{icfrac}
+Let $R$ be a Dedekind domain and let $K$ be a field of fractions of $R$. Let $c$ be an ideal class of $R$. Then there exists a fractional ideal $J$ in $K$ such that $J\ne\{0\}$ and $c$ is the class of the fractional ideal $J$ over $R$.
+\end{lemma}
+
+\end{document}

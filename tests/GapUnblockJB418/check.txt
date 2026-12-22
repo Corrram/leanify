@@ -1,0 +1,7 @@
+tests/GapUnblockJB418/article.tex:15:75: info: claim 0: \forall X\in \mathrm{Type},\ \operatorname{Field}(X)\Rightarrow \forall y\in \operatorname{JBVComplementOf}(X),\ \operatorname{vKernelComplement}(\operatorname{vProject}(y))=y
+tests/GapUnblockJB418/article.tex:19:67: info: claim 1: \forall X\in \mathrm{Type},\ \operatorname{Field}(X)\Rightarrow \forall y\in \operatorname{JBVRetractionOf}(X),\ \operatorname{vProject}(\operatorname{vKernelComplement}(y))=y
+tests/GapUnblockJB418/article.tex:23:67: info: claim 2: \forall X\in \mathrm{Type},\ \operatorname{Field}(X)\Rightarrow \forall y\in \operatorname{JBVRetractionOf}(X),\ \operatorname{vRestrictRange}(\operatorname{vProjectEnd}(y))=y
+tests/GapUnblockJB418/article.tex:27:72: info: claim 3: \forall X\in \mathrm{Type},\ \operatorname{Field}(X)\Rightarrow \forall y\in \operatorname{JBVRangeIdemOf}(X),\ \operatorname{vIdemProjection}(y)
+tests/GapUnblockJB418/article.tex: 0 definitions, 4 claims
+  results: 8 compiled, 0 failed, 0 prose (of 8)
+  all: 8 compiled, 0 failed, 0 prose (of 8)

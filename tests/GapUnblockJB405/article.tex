@@ -1,0 +1,26 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): the types of topology, geometry, analysis and measure theory that entries of the ledger need (checkpoint 117, batch JB117)
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Bifibrant objects and inclusions}
+
+\begin{lemma}\label{cofibrant}
+Let $C$ be a model category and let $p$ be a bifibrant object arrow in $C$. Then the cofibrant inclusion image of $p$ is marked as a weak equivalence if and only if $p$ is marked as a weak equivalence.
+\end{lemma}
+
+\begin{lemma}\label{fibrant}
+Let $C$ be a model category and let $p$ be a bifibrant object arrow in $C$. Then the fibrant inclusion image of $p$ is marked as a weak equivalence if and only if $p$ is marked as a weak equivalence.
+\end{lemma}
+
+\begin{lemma}\label{identity}
+Let $C$ be a model category and let $p$ be a bifibrant model object in $C$. Then the bifibrant homotopy class of the bifibrant identity of $p$ is invertible up to homotopy.
+\end{lemma}
+
+\end{document}

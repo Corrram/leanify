@@ -1,0 +1,27 @@
+import GapSmallHomShiftComparisonValues.Article
+
+/-! # Proofs of the claims of `article.tex`
+
+Every claim is about a type that a sentence binds with Mathlib's classes, so its statement is
+Mathlib's and its proof is an instance or a lemma of Mathlib.
+
+* `proofK : obligationK`: claim `K` is meaningful and holds. -/
+
+namespace GapSmallHomShiftComparisonValues.Proofs
+open GapSmallHomShiftComparisonValues Leanify.Types CategoryTheory
+
+theorem proof0 : obligation0 := ⟨True.intro, by
+  unfold claim0
+  intro C hC S
+  let := S.d
+  let := S.u
+  let := S.v
+  let := S.w
+  let := S.p
+  let := S.q
+  let := S.r
+  let := S.b
+  let := S.z
+  exact Localization.SmallHom.equiv_shift S.L S.f S.a⟩
+
+end GapSmallHomShiftComparisonValues.Proofs

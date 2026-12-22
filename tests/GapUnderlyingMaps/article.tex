@@ -1,0 +1,43 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+\begin{lemma}\label{inverse}
+Let $X$ be a set and let $Y$ be a set. Let $e$ be a choice of bijection from $X$ to $Y$. Then the inverse function of $e$ is injective.
+\end{lemma}
+
+\begin{lemma}\label{forward}
+Let $X$ be a set and let $Y$ be a set. Let $e$ be a choice of bijection from $X$ to $Y$. Then the forward function of $e$ is surjective.
+\end{lemma}
+
+\begin{lemma}\label{addequiv}
+Let $X$ be an additive monoid and let $Y$ be an additive monoid. Let $e$ be a choice of additive isomorphism from $X$ to $Y$. Then the underlying bijection of $e$ is invertible in both directions.
+\end{lemma}
+
+\begin{lemma}\label{mulequiv}
+Let $X$ be a monoid and let $Y$ be a monoid. Let $e$ be a choice of multiplicative isomorphism from $X$ to $Y$. Then the underlying bijection of $e$ is invertible in both directions.
+\end{lemma}
+
+\begin{lemma}\label{ringequiv}
+Let $X$ be a ring and let $Y$ be a ring. Let $e$ be a choice of ring isomorphism from $X$ to $Y$. Then the underlying bijection of $e$ is invertible in both directions.
+\end{lemma}
+
+\begin{lemma}\label{linear}
+Let $R$ be a ring and let $X$ be a module over $R$. Let $e$ be a choice of linear automorphism of $X$ over $R$. Then the underlying linear endomorphism of $e$ is bijective as an endomorphism.
+\end{lemma}
+
+\begin{lemma}\label{reverse}
+Let $R$ be a ring and let $X$ be a module over $R$. Let $e$ be a choice of linear automorphism of $X$ over $R$. Then the inverse function of $e$ is injective.
+\end{lemma}
+
+\begin{lemma}\label{lie}
+Let $R$ be a commutative ring and let $X$ be a Lie algebra over $R$. Let $e$ be a choice of Lie algebra automorphism of $X$ over $R$. Then the underlying linear endomorphism of the underlying Lie endomorphism of $e$ is bijective as an endomorphism.
+\end{lemma}
+
+\begin{lemma}\label{algebra}
+Let $R$ be a commutative ring and let $X$ be a commutative algebra over $R$. Let $e$ be a choice of algebra automorphism of $X$ over $R$. Then the underlying permutation of $e$ is equipped with a two sided inverse.
+\end{lemma}
+
+\end{document}

@@ -1,0 +1,28 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+\section{Comparison with tensor extension}
+
+\begin{lemma}\label{extension}
+Let $S$ be a set and let $T$ be a tensor extension functor over $S$.
+Let $E$ be an expanded normalization functor over $S$.
+Then $T$ is naturally isomorphic to $E$.
+\end{lemma}
+
+\begin{lemma}\label{comparison}
+Let $S$ be a set and let $X$ be a tensor expression over $S$.
+Let $A$ be a normalization isomorphism over $S$.
+Then $A$ is invertible in the functor category.
+Then the component of $A$ at $X$ is the normalization comparison at $X$.
+\end{lemma}
+
+\begin{lemma}\label{word}
+Let $S$ be a set and let $X$ be a tensor expression over $S$.
+Let $w$ be a discrete normal word over $S$.
+Then the normalization component of $X$ at $w$ is the normalization comparison of $X$ with $w$.
+\end{lemma}
+
+\end{document}

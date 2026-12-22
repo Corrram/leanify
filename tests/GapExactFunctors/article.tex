@@ -1,0 +1,31 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+\section{Exactness and additivity}
+
+\begin{lemma}\label{left}
+Let $C$ and $D$ be categories. Let $F\colon C\to D$ be a bundled left exact functor and let $G\colon C\to D$ be a functor.
+If $G$ is the underlying functor of $F$, then $G$ preserves finite limits.
+\end{lemma}
+
+\begin{lemma}\label{right}
+Let $C$ and $D$ be categories. Let $F\colon C\to D$ be a bundled right exact functor and let $G\colon C\to D$ be a functor.
+If $G$ is the underlying functor of $F$, then $G$ preserves finite colimits.
+\end{lemma}
+
+\begin{lemma}\label{additive}
+Let $C$ and $D$ be preadditive categories. Let $F\colon C\to D$ be a bundled additive functor and let $G\colon C\to D$ be a functor.
+If $G$ is the underlying functor of $F$, then $G$ is additive.
+\end{lemma}
+
+\begin{lemma}\label{exact}
+Let $C$ and $D$ be categories. Let $F\colon C\to D$ be a bundled exact functor.
+Let $L\colon C\to D$ be a bundled left exact functor and let $R\colon C\to D$ be a bundled right exact functor.
+Suppose that $L$ is the underlying bundled left exact functor of $F$ and $R$ is the underlying bundled right exact functor of $F$.
+Then the underlying functor of $L$ is equal to the underlying functor of $R$.
+\end{lemma}
+
+\end{document}

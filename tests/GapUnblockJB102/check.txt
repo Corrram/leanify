@@ -1,0 +1,6 @@
+tests/GapUnblockJB102/article.tex:15:77: info: claim 0: \forall x\in \operatorname{LZSSetOf},\ \forall y\in \operatorname{JBSegalOf}\text{ with }\operatorname{segalIn}(x)(y),\ \operatorname{hasSegal}(x)
+tests/GapUnblockJB102/article.tex:19:81: info: claim 1: \forall x\in \operatorname{LZSSetOf},\ \forall y\in \operatorname{JBSegalCoreOf}\text{ with }\operatorname{segalCoreIn}(x)(y),\ \operatorname{segalIn}(x)(\operatorname{segalFromCore}(y))
+tests/GapUnblockJB102/article.tex:23:77: info: claim 2: \forall x\in \operatorname{LZSSetOf},\ \forall y\in \operatorname{JBSegalOf}\text{ with }\operatorname{segalIn}(x)(y),\ \operatorname{truncDegree}(\operatorname{segalTruncation}(y))=2
+tests/GapUnblockJB102/article.tex: 0 definitions, 3 claims
+  results: 6 compiled, 0 failed, 0 prose (of 6)
+  all: 6 compiled, 0 failed, 0 prose (of 6)

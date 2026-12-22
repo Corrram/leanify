@@ -1,0 +1,5 @@
+tests/GapRationalFractionLifts/article.tex:8:119: info: claim 0: \forall X\in \mathrm{Type},\ \operatorname{Field}(X)\Rightarrow \forall y\in \operatorname{RatFunc}(X),\ \forall z\in \operatorname{RationalSubstitutionChoice}(X)\text{ with }\operatorname{RationalSubstitutionChoiceOf}(y)(z),\ \operatorname{RationalSubstitutionAlgebra}(z)=\operatorname{RationalSubstitutionRing}(z)
+tests/GapRationalFractionLifts/article.tex:12:62: info: claim 1: \forall X\in \mathrm{Type},\ \operatorname{Field}(X)\Rightarrow \forall y\in \operatorname{RatFunc}(X),\ \operatorname{QuotientPairValue}(\operatorname{ReducedQuotientPair}(y))=y
+tests/GapRationalFractionLifts/article.tex: 0 definitions, 2 claims
+  results: 7 compiled, 0 failed, 0 prose (of 7)
+  all: 7 compiled, 0 failed, 0 prose (of 7)

@@ -1,0 +1,12 @@
+tests/GapSortQC5/article.tex:14:1: info: defines \mathfrak{a} (mathfraka)
+tests/GapSortQC5/article.tex:17:37: info: claim 0: \forall x\in \operatorname{QCCardinalOf}(\mathbb{R})\text{ with }\operatorname{CardIsRegular}(x),\ \operatorname{CardLe}(\mathfrak{a})(x)
+tests/GapSortQC5/article.tex:21:73: info: claim 1: \forall x\in \operatorname{QCOrdinalOf}(\mathbb{R}),\ \forall y\in \operatorname{QCCardinalOf}(\mathbb{R}),\ \forall z\in \operatorname{QCCardinalOf}(\mathbb{R})\text{ with }y=\operatorname{Aleph}(x)\land z=\operatorname{Beth}(x),\ \operatorname{CardLe}(y)(z)
+tests/GapSortQC5/article.tex:25:29: info: claim 2: \forall x\in \operatorname{QCCardinalOf}(\mathbb{R})\text{ with }\operatorname{CardLe}(\mathfrak{a})(x),\ \operatorname{CardToENat}(x)=\infty
+tests/GapSortQC5/article.tex:29:42: info: claim 3: \forall x\in \operatorname{QCCardinalOf}(\mathbb{R})\text{ with }\operatorname{IsStrongLimit}(x),\ \operatorname{IsStrongPrelimit}(x)
+tests/GapSortQC5/article.tex:33:89: info: claim 4: \forall X\in \mathrm{Type},\ \operatorname{SmallCategory}(X)\Rightarrow \forall y\in X\to \mathrm{Prop},\ \forall z\in \operatorname{QCCardinalOf}(\mathbb{R}),\ \forall s\in X\text{ with }y(s),\ \operatorname{CardinalFilteredGenerator}(z)(y)\Rightarrow \operatorname{CardinalPresentable}(z)(s)
+tests/GapSortQC5/article.tex:37:119: info: claim 5: \forall x\in \operatorname{QCCardinalOf}(\mathbb{R})\text{ with }\operatorname{CardIsRegular}(x),\ \forall Y\in \mathrm{Type},\ \operatorname{SmallCategory}(Y)\Rightarrow \forall z\in Y,\ \forall s\in Y,\ \forall t\in \operatorname{ArrowsOf}(Y)\text{ with }(\operatorname{source}(t)(z)\land \operatorname{target}(t)(s))\land \operatorname{IsIso}(t),\ \operatorname{CardinalPure}(t)(x)
+tests/GapSortQC5/article.tex:41:90: info: claim 6: \forall X\in \mathrm{Type},\ \operatorname{SmallCategory}(X)\Rightarrow \forall y\in X\to \mathrm{Prop},\ \forall z\in X\to \mathrm{Prop},\ \forall s\in \operatorname{QCCardinalOf}(\mathbb{R})\text{ with }z=\operatorname{ColimitsCardinalClosure}(y)(s),\ \forall t\in X\text{ with }y(t),\ z(t)
+tests/GapSortQC5/article.tex: 1 definitions, 7 claims
+  text: 1 compiled, 0 failed, 0 prose (of 1)
+  results: 14 compiled, 0 failed, 0 prose (of 14)
+  all: 15 compiled, 0 failed, 0 prose (of 15)

@@ -1,0 +1,10 @@
+tests/GapUnblockJB842/article.tex:15:44: info: claim 0: \operatorname{truncatedPairWeight}=\operatorname{truncatedPairDiagonal}
+tests/GapUnblockJB842/article.tex:19:44: info: claim 1: \forall x\in \operatorname{JBTruncatedPairOf},\ \operatorname{truncatedPairSimplicialSteps}(x)
+tests/GapUnblockJB842/article.tex:23:44: info: claim 2: \forall x\in \operatorname{JBTruncatedPairOf},\ \operatorname{truncatedPairSimplicialIso}(x)
+tests/GapUnblockJB842/article.tex:27:44: info: claim 3: \forall x\in \operatorname{JBTruncatedPairOf},\ \operatorname{truncatedPairSimplicialWhisker}(x)
+tests/GapUnblockJB842/article.tex:31:44: info: claim 4: \forall x\in \operatorname{JBTruncatedPairOf},\ \operatorname{truncatedPairCosimplicialSteps}(x)
+tests/GapUnblockJB842/article.tex:35:44: info: claim 5: \forall x\in \operatorname{JBTruncatedPairOf},\ \operatorname{truncatedPairCosimplicialIso}(x)
+tests/GapUnblockJB842/article.tex:39:44: info: claim 6: \forall x\in \operatorname{JBTruncatedPairOf},\ \operatorname{truncatedPairCosimplicialWhisker}(x)
+tests/GapUnblockJB842/article.tex: 0 definitions, 7 claims
+  results: 14 compiled, 0 failed, 0 prose (of 14)
+  all: 14 compiled, 0 failed, 0 prose (of 14)

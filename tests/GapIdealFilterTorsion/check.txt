@@ -1,0 +1,5 @@
+tests/GapIdealFilterTorsion/article.tex:8:49: info: claim 0: \forall x\in \operatorname{JBIdealTorsionQuot},\ \operatorname{JBIdealTorsionQuotProperty}(x)
+tests/GapIdealFilterTorsion/article.tex:12:44: info: claim 1: \forall x\in \operatorname{JBIdealTorsionUnit},\ \operatorname{JBIdealTorsionUnitProperty}(x)
+tests/GapIdealFilterTorsion/article.tex: 0 definitions, 2 claims
+  results: 4 compiled, 0 failed, 0 prose (of 4)
+  all: 4 compiled, 0 failed, 0 prose (of 4)

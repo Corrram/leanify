@@ -1,0 +1,54 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): Rows of the ledger (full Mathlib support, the tail, batch JC4): order duality, forgetful functors, the free constructions on ordered sets and pointed sets.
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Functors between categories of ordered sets, batch JC4}
+
+\begin{lemma}\label{f4fin}
+The forgetful functor from the category of finite partially ordered sets to the category of partially ordered sets is fully faithful.
+\end{lemma}
+
+\begin{lemma}\label{f4finbool}
+The forgetful functor from the category of finite boolean algebras to the category of boolean algebras is fully faithful.
+\end{lemma}
+
+\begin{lemma}\label{f4findist}
+The forgetful functor from the category of finite bounded distributive lattices to the category of bounded distributive lattices is fully faithful.
+\end{lemma}
+
+\begin{lemma}\label{f4frm}
+The forgetful functor from the category of frames to the category of lattices is faithful.
+\end{lemma}
+
+\begin{lemma}\label{f4compl}
+The forgetful functor from the category of complete lattices to the category of bounded lattices is faithful.
+\end{lemma}
+
+\begin{lemma}\label{f4sup}
+The forgetful functor from the category of bounded join semilattices to the category of partially ordered sets is faithful.
+\end{lemma}
+
+\begin{lemma}\label{f4inf}
+The forgetful functor from the category of bounded meet semilattices to the category of partially ordered sets is faithful.
+\end{lemma}
+
+\begin{lemma}\label{f4emb}
+The forgetful functor from the category of order embeddings to the category of partially ordered sets is faithful.
+\end{lemma}
+
+\begin{lemma}\label{f4set}
+Let $F$ be a functor from the category of lattices to the category of partially ordered sets. Let $G$ be a functor from the category of partially ordered sets to the category of sets. Let $H$ be a functor from the category of lattices to the category of sets. Suppose that $F$ is the forgetful functor from the category of lattices to the category of partially ordered sets. Suppose moreover that $G$ is the forgetful functor from the category of partially ordered sets to the category of sets. Suppose moreover that $H$ is the forgetful functor from the category of lattices to the category of sets. Then $G\circ F=H$.
+\end{lemma}
+
+\begin{lemma}\label{f4omega}
+The category of omega complete partial orders has limits.
+\end{lemma}
+
+\end{document}

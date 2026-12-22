@@ -1,0 +1,5 @@
+tests/GapTensorCoinvariantMaps/article.tex:8:43: info: claim 0: \forall x\in \operatorname{InducedCoinvariantSource},\ \operatorname{InducedCoinvariantBackward}(\operatorname{InducedCoinvariantForward}(x))=x
+tests/GapTensorCoinvariantMaps/article.tex:12:39: info: claim 1: \forall x\in \operatorname{FreeCoinvariantSource},\ \operatorname{FreeCoinvariantBackward}(\operatorname{FreeCoinvariantForward}(x))=x
+tests/GapTensorCoinvariantMaps/article.tex: 0 definitions, 2 claims
+  results: 4 compiled, 0 failed, 0 prose (of 4)
+  all: 4 compiled, 0 failed, 0 prose (of 4)

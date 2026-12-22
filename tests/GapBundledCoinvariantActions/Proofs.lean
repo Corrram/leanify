@@ -1,0 +1,16 @@
+import GapBundledCoinvariantActions.Article
+
+namespace GapBundledCoinvariantActions.Proofs
+open Leanify.Types
+
+theorem proof0 : obligation0 := ⟨True.intro, by
+  unfold claim0
+  rintro ⟨R,r,G,g,A,H,⟨h⟩,z,x⟩
+  rfl⟩
+
+theorem proof1 : obligation1 := ⟨True.intro, by
+  unfold claim1
+  rintro ⟨R,r,G,g,A,H,⟨h⟩,z,x⟩
+  rfl⟩
+
+end GapBundledCoinvariantActions.Proofs

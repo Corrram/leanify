@@ -1,0 +1,6 @@
+tests/GapUnblockJB1110/article.tex:15:93: info: claim 0: \forall X\in \mathrm{Type},\ \operatorname{NonUnitalCStarAlgebra}(X)\Rightarrow \operatorname{multiplierTrialPoint}=\operatorname{multiplierTrialImage}
+tests/GapUnblockJB1110/article.tex:19:93: info: claim 1: \forall X\in \mathrm{Type},\ \operatorname{NonUnitalCStarAlgebra}(X)\Rightarrow \forall y\in \operatorname{JBMultiplierTrialOf}(X),\ \operatorname{multiplierTrialCentral}(y)
+tests/GapUnblockJB1110/article.tex:23:93: info: claim 2: \forall X\in \mathrm{Type},\ \operatorname{NonUnitalCStarAlgebra}(X)\Rightarrow \forall y\in \operatorname{JBMultiplierTrialOf}(X),\ \operatorname{multiplierTrialEmbedded}(y)
+tests/GapUnblockJB1110/article.tex: 0 definitions, 3 claims
+  results: 6 compiled, 0 failed, 0 prose (of 6)
+  all: 6 compiled, 0 failed, 0 prose (of 6)

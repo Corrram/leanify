@@ -1,0 +1,5 @@
+tests/GapSubstructuresWithParameters/article.tex:8:37: info: claim 0: \forall x\in \operatorname{JBSubstructureNames},\ \operatorname{JBSubstructureNamesProperty}(x)
+tests/GapSubstructuresWithParameters/article.tex:12:47: info: claim 1: \forall x\in \operatorname{JBSubstructureClosureChoice},\ \operatorname{JBSubstructureClosureChoiceProperty}(x)
+tests/GapSubstructuresWithParameters/article.tex: 0 definitions, 2 claims
+  results: 4 compiled, 0 failed, 0 prose (of 4)
+  all: 4 compiled, 0 failed, 0 prose (of 4)

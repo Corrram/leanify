@@ -1,0 +1,26 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): the types of topology, geometry, analysis and measure theory that entries of the ledger need (checkpoint 103, batch JB103)
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Pairs of kernel observations}
+
+\begin{lemma}\label{pair}
+Let $p$ be a kernel observation pair. Then $p$ is independent in its two observations if and only if the generated sigma algebra pair of $p$ is independent in its two sigma algebras.
+\end{lemma}
+
+\begin{lemma}\label{sets}
+Let $p$ be a kernel sigma algebra pair. Then $p$ is independent in its two sigma algebras if and only if the measurable collection pair of $p$ is independent in its two collections.
+\end{lemma}
+
+\begin{lemma}\label{swap}
+Let $p$ be a kernel observation pair. Then the reversed observation pair of the reversed observation pair of $p$ equals $p$.
+\end{lemma}
+
+\end{document}

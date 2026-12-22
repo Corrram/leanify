@@ -1,0 +1,22 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): the types of topology, geometry, analysis and measure theory that entries of the ledger need (checkpoint 25, batch JB25)
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Residues and cyclotomic characters}
+
+\begin{lemma}\label{opposite}
+Let $x$ be a Lucas-Lehmer residue pair. Then the opposite residue pair of the opposite residue pair of $x$ equals $x$.
+\end{lemma}
+
+\begin{lemma}\label{index}
+Let $R$ be a commutative ring and let $f$ be a primitive cyclotomic additive character of $R$. Then the cyclotomic index of $f$ is positive.
+\end{lemma}
+
+\end{document}

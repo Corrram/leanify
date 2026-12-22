@@ -1,0 +1,26 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): the types of topology, geometry, analysis and measure theory that entries of the ledger need (checkpoint 27, batch JB27)
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Cycles and maps of schemes}
+
+\begin{lemma}\label{cyclez}
+Let $c$ be an integer algebraic cycle. Then $c$ is finitely supported on every compact subset.
+\end{lemma}
+
+\begin{lemma}\label{etalearrow}
+Let $f$ be an étale morphism of schemes. Then $f$ is smooth of relative dimension zero.
+\end{lemma}
+
+\begin{lemma}\label{valsquare}
+Let $D$ be a valuative square. Then $D$ is based on an integral domain.
+\end{lemma}
+
+\end{document}

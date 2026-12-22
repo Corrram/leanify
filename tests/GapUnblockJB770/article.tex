@@ -1,0 +1,22 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): the types of topology, geometry, analysis and measure theory that entries of the ledger need (checkpoint 298, batch JB298)
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Change of coefficients and coproducts}
+
+\begin{lemma}\label{base}
+Let $z$ be a presheaf coefficient change. Then $z$ is trivial on the underlying space.
+\end{lemma}
+
+\begin{lemma}\label{cofan}
+Let $z$ be a ringed coproduct diagram. Then the locally ringed coproduct of $z$ equals the canonical cofan vertex of $z$.
+\end{lemma}
+
+\end{document}

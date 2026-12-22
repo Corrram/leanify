@@ -1,0 +1,19 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+\begin{lemma}\label{split}
+Let $M$ be a monoid and let $I$ be a set. Let $w$ be a reduced word in the free product of copies of $M$ indexed by $I$. Let $i\in I$. Then the reconstructed free product word of the decomposition of $w$ at $i$ equals $w$.
+\end{lemma}
+
+\begin{lemma}\label{cons}
+Let $M$ be a monoid and let $I$ be a set. Let $x$ be a nontrivial decomposition in the free product of copies of $M$ indexed by $I$. Then the reconstructed free product word of the underlying word decomposition of $x$ equals the word obtained by prepending the head of $x$.
+\end{lemma}
+
+\begin{lemma}\label{recursive}
+Let $M$ be a monoid and let $I$ be a set. Let $w$ be a reduced word in the free product of copies of $M$ indexed by $I$. Then the recursive word product of $w$ equals the product of the letters of $w$.
+\end{lemma}
+
+\end{document}

@@ -1,0 +1,38 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): the types of topology, geometry, analysis and measure theory that entries of the ledger need (checkpoint 307, batch JB307)
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Isometries of products}
+
+\begin{lemma}\label{switch}
+Let $E$ be a real normed space and let $z$ be a product norm sample on $E$. Then $z$ is compatible with the metric factor exchange.
+\end{lemma}
+
+\begin{lemma}\label{assoc}
+Let $E$ be a real normed space and let $z$ be a product norm sample on $E$. Then $z$ is compatible with metric reassociation.
+\end{lemma}
+
+\begin{lemma}\label{congruent}
+Let $E$ be a real normed space and let $z$ be a product norm sample on $E$. Then $z$ is compatible with coordinatewise isometries.
+\end{lemma}
+
+\begin{lemma}\label{map}
+Let $E$ be a real normed space and let $z$ be a product norm sample on $E$. Then $z$ is compatible with the underlying product map.
+\end{lemma}
+
+\begin{lemma}\label{uniqueright}
+Let $E$ be a real normed space and let $z$ be a product norm sample on $E$. Then $z$ is compatible with dropping a trivial right factor.
+\end{lemma}
+
+\begin{lemma}\label{uniqueleft}
+Let $E$ be a real normed space and let $z$ be a product norm sample on $E$. Then $z$ is compatible with dropping a trivial left factor.
+\end{lemma}
+
+\end{document}

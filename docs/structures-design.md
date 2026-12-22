@@ -112,8 +112,8 @@ map $f$ from $X$ to $Y$`), and what is said of it is Mathlib's notion of functio
   compiler records the pairs it has read maps between (`St.tyMaps`).
 * **In the audit, the entries of a type are computed once.** Binding a type or reading a
   map only adds entries to the vocabulary of the compiler's state. The audit writes the
-  vocabulary of a state as a constant: the vocabulary of the state before, with the new
-  entries as they stand (`Vocab.plus`). The kernel computes the entries of a type where the
+  vocabulary of a state as a constant, each list as it stands, and a list without new entries
+  as the constant of the state before (`defineNext` in `Leanify/Meta.lean`). The kernel computes the entries of a type where the
   sentence binds it, compares them with those written down, and reads them as they stand in
   every sentence after it.
 * **A noun without a signature is said of a subject**: `$f$ is a homomorphism` is the noun
@@ -232,9 +232,18 @@ its types, as every constant at types, and `tests/TypeMaps/Statements.lean` comp
 statements with Mathlib's.
 
 A claim about types keeps the binders of the result that say something about these types
-though the claim does not name them (`Doc.usedBinders`): a binder with a condition whose
-objects are of types that are all used. `Let $\varphi\colon G\to H$ be an isomorphism.
-Then $G$ is isomorphic to $H$.` would otherwise claim that any two groups are isomorphic.
+though the claim does not name them (`Doc.usedBinders`): a binder that is about a type of the
+claim and may have no value, since it has a condition or is of a type that is not known to
+have an element (`hasElement`: a set, a space, a category may be empty; a group, a nonempty
+set, an abelian category are not). `Let $\varphi\colon G\to H$ be an isomorphism. Then $G$ is
+isomorphic to $H$.` would otherwise claim that any two groups are isomorphic, and `Let $C$ be
+a pre-galois category and let $E$ be a fibre functor over $C$. Then $C$ is a galois category.`
+that every pre-galois category is one. The other types of such a binder are kept too, with
+their conditions, and then the binders about these, until nothing is added. Two kinds of
+binders are left out when the claim does not use them: those about nothing that the claim is
+about (`Let $a>0$.` in a claim about a group), and those of the running text (`Throughout, let
+$f\colon X\to X$ be a map.`), of which a result has only what it uses. Leaving out a hypothesis
+makes a claim stronger, never weaker.
 
 ### Subgroups, ideals and subrings
 

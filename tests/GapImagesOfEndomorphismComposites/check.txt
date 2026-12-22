@@ -1,0 +1,4 @@
+tests/GapImagesOfEndomorphismComposites/article.tex:8:47: info: claim 0: \forall x\in \operatorname{JQEndomorphismCompositesInput},\ \operatorname{JQEndomorphismCompositesLaw0}(x)
+tests/GapImagesOfEndomorphismComposites/article.tex: 0 definitions, 1 claims
+  results: 2 compiled, 0 failed, 0 prose (of 2)
+  all: 2 compiled, 0 failed, 0 prose (of 2)

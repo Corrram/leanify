@@ -1,0 +1,4 @@
+tests/GapStackOutputWitnessData/article.tex:8:205: info: claim 0: \forall x\in \operatorname{StackOutputWitness},\ \forall y\in \operatorname{TimedStackOutputWitness},\ \forall z\in \mathbb{R}\text{ with }z=\operatorname{StackOutputSteps}(x),\ \forall s\in \mathbb{R}\text{ with }s=\operatorname{StackOutputBound}(y),\ x=\operatorname{ForgetStackOutputTime}(y)\Rightarrow z\le s
+tests/GapStackOutputWitnessData/article.tex: 0 definitions, 1 claims
+  results: 6 compiled, 0 failed, 0 prose (of 6)
+  all: 6 compiled, 0 failed, 0 prose (of 6)

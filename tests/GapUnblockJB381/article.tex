@@ -1,0 +1,30 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): the types of topology, geometry, analysis and measure theory that entries of the ledger need (checkpoint 105, batch JB105)
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Rational and real distribution functions}
+
+\begin{lemma}\label{agreement}
+Let $p$ be a measurable rational distribution system. Then $p$ is preserved at rational thresholds.
+\end{lemma}
+
+\begin{lemma}\label{normalized}
+Let $p$ be a measurable rational distribution system. Then the right continuous extension of $p$ is normalized in every section.
+\end{lemma}
+
+\begin{lemma}\label{conditional}
+Let $p$ be a finite joint response measure. Then the conditional distribution system of $p$ is normalized in every section.
+\end{lemma}
+
+\begin{lemma}\label{integrable}
+Let $p$ be a finite joint response measure. Then $p$ is integrable at all conditional thresholds.
+\end{lemma}
+
+\end{document}

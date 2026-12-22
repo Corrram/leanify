@@ -1,0 +1,21 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+\section{Membership and spreading of morphism properties}
+
+\begin{lemma}\label{forward}
+Let $C$ be a category and let $S$ be a tested morphism in $C$. If $S$ is contained as a singleton, then $S$ is in the tested property.
+\end{lemma}
+
+\begin{lemma}\label{reverse}
+Let $C$ be a category and let $S$ be a tested morphism in $C$. If $S$ is in the tested property, then $S$ is contained as a singleton.
+\end{lemma}
+
+\begin{lemma}\label{spreads}
+Let $C$ be a category and let $S$ be a spreading test in $C$. If $S$ is subject to the spreading condition, then $S$ is obtained by pushout at a stage.
+\end{lemma}
+
+\end{document}

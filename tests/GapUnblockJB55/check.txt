@@ -1,0 +1,5 @@
+tests/GapUnblockJB55/article.tex:15:136: info: claim 0: \forall X\in \mathrm{Type},\ \operatorname{SmallCategory}(X)\Rightarrow \forall y\in X,\ \forall z\in \operatorname{LZGrothendieckTopologyOf}(X),\ \forall s\in \operatorname{JBSiteCoverOf}(X)\text{ with }\operatorname{siteTarget}(y)(s)\land \operatorname{siteFor}(z)(s),\ \operatorname{CoveringSieve}(z)(\operatorname{siteSieve}(s))
+tests/GapUnblockJB55/article.tex:19:164: info: claim 1: \forall X\in \mathrm{Type},\ \operatorname{SmallCategory}(X)\Rightarrow \forall y\in X,\ \forall z\in \operatorname{LZGrothendieckTopologyOf}(X),\ \forall s\in \operatorname{JBSiteCoverOf}(X)\text{ with }\operatorname{siteTarget}(y)(s)\land \operatorname{siteFor}(z)(s),\ \forall t\in \operatorname{JBSiteArrowOf}(X)\text{ with }\operatorname{siteArrowIn}(s)(t),\ \operatorname{siteArrowTarget}(t)=y
+tests/GapUnblockJB55/article.tex: 0 definitions, 2 claims
+  results: 9 compiled, 0 failed, 0 prose (of 9)
+  all: 9 compiled, 0 failed, 0 prose (of 9)

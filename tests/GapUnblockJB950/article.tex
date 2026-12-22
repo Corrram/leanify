@@ -1,0 +1,26 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): the types of topology, geometry, analysis and measure theory that entries of the ledger need (checkpoint 388, batch JB388)
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Products of open additive subgroups}
+
+\begin{lemma}\label{point}
+Let $G$ be a topological additive group and let $z$ be an open additive subgroup diagram on $G$. Then the additive subgroup inverse image test value of $z$ equals the additive subgroup double image of $z$.
+\end{lemma}
+
+\begin{lemma}\label{forget}
+Let $G$ be a topological additive group and let $z$ be an open additive subgroup diagram on $G$. Then $z$ is unchanged on forgetting additive subgroup structure.
+\end{lemma}
+
+\begin{lemma}\label{product}
+Let $G$ be a topological additive group and let $z$ be an open additive subgroup diagram on $G$. Then $z$ is tested by the product of open additive subgroups.
+\end{lemma}
+
+\end{document}

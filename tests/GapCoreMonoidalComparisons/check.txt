@@ -1,0 +1,5 @@
+tests/GapCoreMonoidalComparisons/article.tex:8:46: info: claim 0: \forall x\in \operatorname{JBCoreMonoidalComparison0},\ \operatorname{JBCoreMonoidalComparison0Property}(x)
+tests/GapCoreMonoidalComparisons/article.tex:12:49: info: claim 1: \forall x\in \operatorname{JBCoreMonoidalComparison1},\ \operatorname{JBCoreMonoidalComparison1Property}(x)
+tests/GapCoreMonoidalComparisons/article.tex: 0 definitions, 2 claims
+  results: 4 compiled, 0 failed, 0 prose (of 4)
+  all: 4 compiled, 0 failed, 0 prose (of 4)

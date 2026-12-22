@@ -1,0 +1,4 @@
+tests/GapSubgraphData/article.tex:8:191: info: claim 0: \forall X\in \mathrm{Type},\ \forall y\in \operatorname{DeletedComponent}(X),\ \forall z\in X\to \mathrm{Prop},\ \forall s\in X\to \mathrm{Prop},\ \forall t\in X,\ (\forall a\in X,\ z(a)\Leftrightarrow \operatorname{DeletionSupport}(y)(a))\Rightarrow (\forall a\in X,\ s(a)\Leftrightarrow \operatorname{DeletedVertices}(y)(a))\Rightarrow z(t)\Rightarrow \neg s(t)
+tests/GapSubgraphData/article.tex: 0 definitions, 1 claims
+  results: 4 compiled, 0 failed, 0 prose (of 4)
+  all: 4 compiled, 0 failed, 0 prose (of 4)

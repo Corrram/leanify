@@ -1,0 +1,7 @@
+tests/GapUnblockJA34/article.tex:17:151: info: claim 0: \forall x\in \operatorname{JARingHomClassOf},\ \forall y\in \operatorname{ArrowsOf}(\operatorname{LZSchemeOf})\to \mathrm{Prop},\ \forall z\in \operatorname{ArrowsOf}(\operatorname{LZSchemeOf})\to \mathrm{Prop},\ \operatorname{JARHSchemeProperty}(x)(y)\Rightarrow \operatorname{JARHSchemeProperty}(x)(z)\Rightarrow \forall s\in \operatorname{ArrowsOf}(\operatorname{LZSchemeOf}),\ y(s)\Leftrightarrow z(s)
+tests/GapUnblockJA34/article.tex:21:122: info: claim 1: \forall x\in \operatorname{JARingHomClassOf},\ \forall y\in \operatorname{ArrowsOf}(\operatorname{LZSchemeOf})\to \mathrm{Prop}\text{ with }(\forall z\in \operatorname{ArrowsOf}(\operatorname{LZSchemeOf}),\ y(z)\Leftrightarrow \operatorname{JARHAffineLocally}(x)(z)),\ \operatorname{JARHPropertyIsLocal}(x)\Rightarrow \operatorname{JARHSchemeProperty}(x)(y)
+tests/GapUnblockJA34/article.tex:25:103: info: claim 2: \forall x\in \operatorname{ArrowsOf}(\operatorname{LZSchemeOf})\to \mathrm{Prop},\ \forall y\in \operatorname{JARingHomClassOf}\text{ with }\operatorname{JARingHomClassFlat}(y),\ (\forall z\in \operatorname{ArrowsOf}(\operatorname{LZSchemeOf}),\ x(z)\Leftrightarrow \operatorname{JARHStalkwise}(y)(z))\Rightarrow \operatorname{JARHSchemeProperty}(y)(x)
+tests/GapUnblockJA34/article.tex: 0 definitions, 3 claims
+  text: 1 compiled, 0 failed, 0 prose (of 1)
+  results: 10 compiled, 0 failed, 0 prose (of 10)
+  all: 11 compiled, 0 failed, 0 prose (of 11)

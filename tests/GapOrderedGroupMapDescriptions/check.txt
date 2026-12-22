@@ -1,0 +1,7 @@
+tests/GapOrderedGroupMapDescriptions/article.tex:8:72: info: claim 0: \operatorname{MulOrderedGroupRuleDirect}=\operatorname{MulOrderedGroupRuleForget}
+tests/GapOrderedGroupMapDescriptions/article.tex:12:72: info: claim 1: \operatorname{MulOrderedGroupRuleCopy}=\operatorname{MulOrderedGroupRuleDirect}
+tests/GapOrderedGroupMapDescriptions/article.tex:16:67: info: claim 2: \operatorname{AddOrderedGroupRuleDirect}=\operatorname{AddOrderedGroupRuleForget}
+tests/GapOrderedGroupMapDescriptions/article.tex:20:67: info: claim 3: \operatorname{AddOrderedGroupRuleCopy}=\operatorname{AddOrderedGroupRuleDirect}
+tests/GapOrderedGroupMapDescriptions/article.tex: 0 definitions, 4 claims
+  results: 8 compiled, 0 failed, 0 prose (of 8)
+  all: 8 compiled, 0 failed, 0 prose (of 8)

@@ -1,0 +1,26 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): the types of topology, geometry, analysis and measure theory that entries of the ledger need (checkpoint 197, batch JB197)
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Products of continuous linear maps}
+
+\begin{lemma}\label{linear}
+Let $E$ be a real normed space and let $p$ be a continuous operator pair on $E$. Then the linear product operator of $p$ equals the continuous product operator of $p$.
+\end{lemma}
+
+\begin{lemma}\label{isometric}
+Let $E$ be a real normed space and let $p$ be a continuous operator pair on $E$. Then the isometric product realization of $p$ equals the continuous product operator of $p$.
+\end{lemma}
+
+\begin{lemma}\label{norm}
+Let $E$ be a real normed space and let $p$ be a continuous operator pair on $E$. Then $p$ is paired with the maximum norm.
+\end{lemma}
+
+\end{document}

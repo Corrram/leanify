@@ -1,0 +1,7 @@
+tests/GapBiproductComplements/article.tex:11:1: info: claim 0: \forall X\in \mathrm{Type},\ \operatorname{SmallCategory}(X)\land \operatorname{CategoryTheory.Limits.HasZeroMorphisms}(X)\land \operatorname{CategoryTheory.Limits.HasFiniteBiproducts}(X)\Rightarrow \operatorname{BCQKernelVertex}=\operatorname{BCQComplement}
+tests/GapBiproductComplements/article.tex:16:1: info: claim 1: \forall X\in \mathrm{Type},\ \operatorname{SmallCategory}(X)\land \operatorname{CategoryTheory.Limits.HasZeroMorphisms}(X)\land \operatorname{CategoryTheory.Limits.HasFiniteBiproducts}(X)\Rightarrow \forall y\in \operatorname{JFBCQFamilyOf}(X),\ \operatorname{IsIso}(\operatorname{BCQKernelIso}(y))
+tests/GapBiproductComplements/article.tex:21:1: info: claim 2: \forall X\in \mathrm{Type},\ \operatorname{SmallCategory}(X)\land \operatorname{CategoryTheory.Limits.HasZeroMorphisms}(X)\land \operatorname{CategoryTheory.Limits.HasFiniteBiproducts}(X)\Rightarrow \operatorname{BCQCokernelVertex}=\operatorname{BCQComplement}
+tests/GapBiproductComplements/article.tex:26:1: info: claim 3: \forall X\in \mathrm{Type},\ \operatorname{SmallCategory}(X)\land \operatorname{CategoryTheory.Limits.HasZeroMorphisms}(X)\land \operatorname{CategoryTheory.Limits.HasFiniteBiproducts}(X)\Rightarrow \forall y\in \operatorname{JFBCQFamilyOf}(X),\ \operatorname{IsIso}(\operatorname{BCQCokernelIso}(y))
+tests/GapBiproductComplements/article.tex: 0 definitions, 4 claims
+  results: 8 compiled, 0 failed, 0 prose (of 8)
+  all: 8 compiled, 0 failed, 0 prose (of 8)

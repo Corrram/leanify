@@ -1,0 +1,6 @@
+tests/GapIndexedReparametrization/article.tex:8:37: info: claim 0: \forall x\in \operatorname{PullIndexSource},\ \operatorname{PullIndexBackward}(\operatorname{PullIndexForward}(x))=x
+tests/GapIndexedReparametrization/article.tex:12:35: info: claim 1: \forall x\in \operatorname{PushIndexSource},\ \operatorname{PushIndexBackward}(\operatorname{PushIndexForward}(x))=x
+tests/GapIndexedReparametrization/article.tex:16:40: info: claim 2: \forall x\in \operatorname{TrivializeIndexSource},\ \operatorname{TrivializeIndexBackward}(\operatorname{TrivializeIndexForward}(x))=x
+tests/GapIndexedReparametrization/article.tex: 0 definitions, 3 claims
+  results: 6 compiled, 0 failed, 0 prose (of 6)
+  all: 6 compiled, 0 failed, 0 prose (of 6)

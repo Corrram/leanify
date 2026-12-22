@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # The checks of the repository, as CI runs them: `bash scripts/ci.sh` (all of them), or one
-# part: `checker`, `build`, `quick`, `models`, `checks`, `proofs`, `audit`, `reader`, `clean`. `bash scripts/ci.sh update`
+# part: `prepare`, `checker`, `build`, `quick`, `focus DIR...`, `models`, `checks`, `proofs`, `audit`, `reader`, `clean`. `bash scripts/ci.sh update`
 # rewrites the expected outputs (review the diff before committing it). `SHARD=K/N bash
 # scripts/ci.sh audit` audits one part of the articles (CI runs the parts in jobs side by
 # side); `audit-list` names them. `AUDIT_SAMPLE=N` audits the examples and every N-th test
@@ -11,7 +11,9 @@
 # stopped for its memory is named and left to a larger machine; `AUDIT_ALL=1` makes it fail.
 # `BUILD_SAMPLE=N` builds every N-th article of the Mathlib ledger (`tests/Gap*`) and every
 # other article (CI on a pull request; on `main` and on demand, all of them). `BUILD_SHARD=K/N`
-# builds one part of these (CI builds them in two jobs side by side).
+# builds one part of these, and `CERT_CACHE=DIR` leaves out the certificates that passed before
+# with the same sources (`clean` records them in DIR). `build-select` prints what is left to build,
+# and `BUILD_LIST=FILE` has `build-plan` and `build` take that list. `build-plan` prints the job numbers for the same selection.
 #
 # What is checked is read from the repository, so that a new test needs no change here and
 # none in `.github/workflows/lean.yml`, which only calls this script:
@@ -25,10 +27,17 @@ set -euo pipefail
 cd "$(dirname "$0")/.."
 
 LEANIFY=.lake/build/bin/leanify
+GLOSSARY=.lake/build/bin/glossary
 # (on Windows, Python starts the checker only by its absolute path with its extension)
 [ -f "$LEANIFY.exe" ] && LEANIFY=$(cygpath -m "$PWD/$LEANIFY.exe")
 PYTHON=${PYTHON:-python3}
 TMP=${RUNNER_TEMP:-$(mktemp -d)}
+unset LEANIFY_PR_SCOPE
+if [ -n "${LEANIFY_PR_BASE:-}" ]; then
+  export LEANIFY_PR_SCOPE="$TMP/pr-scope"
+  "$PYTHON" scripts/ci_scope.py "$LEANIFY_PR_BASE" > "$LEANIFY_PR_SCOPE"
+  echo "Pull request scope: $(head -1 "$LEANIFY_PR_SCOPE"), $(($(wc -l < "$LEANIFY_PR_SCOPE") - 1)) changed ledger articles" >&2
+fi
 
 group() { if [ -n "${GITHUB_ACTIONS:-}" ]; then echo "::group::$1"; else echo "== $1"; fi; }
 endgroup() { if [ -n "${GITHUB_ACTIONS:-}" ]; then echo "::endgroup::"; fi; }
@@ -46,29 +55,34 @@ throttle() { while [ "$(jobs -rp | wc -l)" -ge "$JOBS" ]; do wait -n || true; do
 # `ARTICLE SECONDS PEAK_MB` per article (`bash scripts/ci.sh audit` prints the cost of every
 # audit and, with AUDIT_COSTS=FILE, writes these lines; CI keeps them as an artifact of the
 # audit jobs). An article without a line is estimated: one of the field `types` (each type
-# that it binds is read at every entry written for every type) as the heaviest that are
-# measured, any other by its length.
+# that it binds is read at every entry written for every type) as the median of those that are
+# measured, any other by its length. An audit that needs more than the runner has is stopped
+# (`audit_one`), so an estimate that is too low costs time and not the runner.
 COSTS=tests/audit-costs.txt
 # `SECONDS PEAK_MB ARTICLE`, one line for each article of the input
 costs() {
   local list; list=$(cat)
   [ -n "$list" ] || return 0
-  # (one grep and one wc for all of them: the lists have hundreds of articles)
-  { grep -l 'Fields\.select \[.*"types"' $(for a in $list; do echo "$(dirname "$a")/Compiled.lean"; done) 2>/dev/null |
-      sed 's|Compiled\.lean$|article.tex|; s|^|heavy |'
-    # shellcheck disable=SC2086
-    wc -c $list | awk '$2 != "total" {print "size", $2, $1}'
+  # Thousands of article paths exceed command line limits on Windows.
+  { { echo "$list"; awk '/^[^#]/ && NF >= 3 {print $1}' "$COSTS" 2>/dev/null; } |
+      sed 's|/[^/]*$|/Compiled.lean|' | sort -u | xargs -s 12000 grep -l 'Fields\.select \[.*"types"' 2>/dev/null |
+      sed 's|Compiled\.lean$|article.tex|; s|^|heavy |' || true
+    echo "$list" | xargs -s 12000 wc -c | awk '$2 != "total" {print "size", $2, $1}'
     for a in $list; do echo "article $a"; done
   } | awk -v costs="$COSTS" '
     BEGIN {
-      while ((getline l < costs) > 0) { split(l, f, " "); if (f[1] !~ /^#/ && f[3] != "") { t[f[1]] = f[2]; m[f[1]] = f[3]; if (f[2] + 0 > maxT) maxT = f[2] + 0; if (f[3] + 0 > maxM) maxM = f[3] + 0 } }
-      if (maxT == "") { maxT = 3600; maxM = 32768 }
+      while ((getline l < costs) > 0) { split(l, f, " "); if (f[1] !~ /^#/ && f[3] != "") { t[f[1]] = f[2]; m[f[1]] = f[3] } }
     }
-    $1 == "heavy" { isHeavy[$2] = 1; next }
+    function median(v, n,   i, j, x) {
+      for (i = 2; i <= n; i++) { x = v[i]; for (j = i - 1; j >= 1 && v[j] > x; j--) v[j + 1] = v[j]; v[j + 1] = x }
+      return v[int((n + 1) / 2)]
+    }
+    $1 == "heavy" { isHeavy[$2] = 1; if ($2 in t) { n++; ht[n] = t[$2] + 0; hm[n] = m[$2] + 0 }; next }
+    !planned { planned = 1; if (n) { typT = median(ht, n); typM = median(hm, n) } else { typT = 600; typM = 6144 } }
     $1 == "size" { size[$2] = $3; next }
     { a = $2
       if (a in t) print t[a], m[a], a
-      else if (a in isHeavy) print maxT, maxM, a
+      else if (a in isHeavy) print typT, typM, a
       else print int(size[a] / 50) + 60, 4096, a }'
 }
 
@@ -92,15 +106,17 @@ shard() {
 sample() {
   local n=${AUDIT_SAMPLE:-}
   if [ -z "$n" ] || [ "$n" -le 1 ] 2>/dev/null; then cat; return; fi
-  costs | awk -v n="$n" -v limit="$(( ${AUDIT_MEM_GB:-$(audit_mem_gb)} * 1024 ))" '
+  costs | awk -v n="$n" -v scope="${LEANIFY_PR_SCOPE:-}" -v limit="$(( ${AUDIT_MEM_GB:-$(audit_mem_gb)} * 1024 ))" '
+    BEGIN { if (scope != "") { getline mode < scope; while ((getline name < scope) > 0) changed[name]=1 } }
     $3 ~ /^examples\// { print $3; next }
-    { i++; if (i % n != 1) next
+    { i++; split($3, path, "/")
+      if (!(path[2] in changed) && ((mode == "local" && path[2] ~ /^Gap/) || i % n != 1)) next
       if ($2 > limit) { printf "left to the full audit: %s (about %d GB)\n", $3, ($2 + 1023) / 1024 > "/dev/stderr"; next }
       print $3 }'
 }
 
 libraries() { awk '/^\[\[lean_lib\]\]/{lib=1; next} lib && /^name *=/{gsub(/[" ]/,"",$0); sub(/^name=/,"",$0); if ($0 != "Leanify" && $0 != "LeanifyNative") print $0; lib=0}' lakefile.toml; }
-articles() { for f in examples/*/Compiled.lean tests/*/Compiled.lean; do echo "$(dirname "$f")/article.tex"; done; }
+articles() { local f; for f in examples/*/Compiled.lean tests/*/Compiled.lean; do echo "${f%/*}/article.tex"; done; }
 # The articles from the costliest audit to the cheapest (`costs`): the parts of the audit
 # (`shard`) then take about the same time, and the long audits start first.
 articles_by_cost() { articles | costs | sort -k1,1nr -k3,3 | cut -d' ' -f3; }
@@ -136,7 +152,7 @@ audit_one() {
   echo "started: $a"
   if [ "$(uname -s)" = Linux ] && command -v setsid > /dev/null; then
     # (`-w`: waits for the audit, also where setsid has to start it as a new process)
-    setsid -w "$LEANIFY" audit "$a" > "$log" 2>&1 &
+    setsid -w "$LEANIFY" audit "$a" --local-native > "$log" 2>&1 &
     pid=$!
     while kill -0 "$pid" 2> /dev/null; do
       # (`|| true`: an audit that has just ended has no processes, `ps` fails, and with
@@ -175,7 +191,10 @@ audit_one() {
 # the article (as a value: see below), the checker's own source, and the pins of Lean and of
 # the packages. One line per article: `KEY ARTICLE` (`scripts/ci.sh audit-keys` prints them).
 audit_keys() {
-  $PYTHON - "$LEANIFY" "$@" <<'PY'
+  local paths
+  paths=$(mktemp "$TMP/keys.XXXXXX")
+  cat > "$paths"
+  "$PYTHON" - "$LEANIFY" "$paths" <<'PY'
 import hashlib, os, re, subprocess, sys
 # The key of the audit of an article: what the audit reads. The kernel evaluates the compiler
 # (`Leanify/*.lean`) on the article with its vocabulary, and the library enters through that
@@ -185,10 +204,20 @@ import hashlib, os, re, subprocess, sys
 # library runs the audits of the articles that read it again, and no others. For any other
 # vocabulary, or without the checker, the key has every source that the compiled file
 # imports, as before.
-leanify, articles = sys.argv[1], sys.argv[2:]
+from functools import lru_cache
+leanify = sys.argv[1]
+with open(sys.argv[2], encoding="utf-8") as file:
+    articles = file.read().splitlines()
+@lru_cache(maxsize=512)
+def source(path):
+    with open(path, 'rb') as file:
+        return file.read()
+@lru_cache(maxsize=512)
+def dependencies(path):
+    return re.findall(r'^import\s+(Leanify(?:\.\w+)*)', source(path).decode('utf-8'), re.M)
 def imports(path, seen, library=True):
-    for m in re.finditer(r'^import\s+(Leanify(?:\.\w+)*)', open(path, encoding='utf-8').read(), re.M):
-        f = m.group(1).replace('.', '/') + '.lean'
+    for module in dependencies(path):
+        f = module.replace('.', '/') + '.lean'
         if not library and f.startswith('Leanify/Library/'): continue
         if f not in seen and os.path.exists(f):
             seen.add(f); imports(f, seen, library)
@@ -220,24 +249,48 @@ for a in articles:
     compiled = os.path.join(os.path.dirname(a), 'Compiled.lean')
     vocab = hashes.get(lists[a]) if lists[a] else None
     seen = set(); imports(compiled, seen, library=vocab is None)
+    # (the vocabulary as a checked literal, which `leanify audit` imports)
+    if lists[a] == 'types': seen.add('LeanifyAudited/Types.lean')
     h = hashlib.sha256()
     for f in ['lean-toolchain', 'lake-manifest.json', 'LeanifyCli.lean', a, compiled] + sorted(seen):
-        h.update(f.encode() + b'\0' + open(f, 'rb').read() + b'\0')
+        h.update(f.encode() + b'\0' + source(f) + b'\0')
     if vocab is not None: h.update(b'vocabulary\0' + vocab.encode() + b'\0')
     print(h.hexdigest(), a)
 PY
 }
-expectations() { ls examples/*/*check.txt tests/*/*check.txt 2>/dev/null; }
-# the article and the options of an expected output
-article_of() { case "$(basename "$1")" in check.txt) echo "$(dirname "$1")/article.tex";; *) echo "${1%.check.txt}.tex";; esac; }
-args_of() { local a="${1%check.txt}check.args"; if [ -f "$a" ]; then cat "$a"; fi; }
-
 # The libraries that `build` builds: all of them, or with `BUILD_SAMPLE=N` every N-th of the
 # articles of the Mathlib ledger (`Gap*`, the most of them and the slowest) and all others.
 build_sample() {
   local n=${BUILD_SAMPLE:-}
   if [ -z "$n" ] || [ "$n" -le 1 ] 2>/dev/null; then cat; return; fi
-  awk -v n="$n" '/^Gap/ { i++; if (i % n == 1) print; next } { print }'
+  awk -v n="$n" -v scope="${LEANIFY_PR_SCOPE:-}" '
+    BEGIN { if (scope != "") { getline mode < scope; while ((getline name < scope) > 0) changed[name]=1 } }
+    /^Gap/ { i++; if (($0 in changed) || (mode != "local" && i % n == 1)) print; next }
+    { print }'
+}
+
+# What the build jobs share: the list in BUILD_LIST (`build-select` wrote it, in one job, so
+# that every part is a part of the same list), or the selection of the repository.
+build_list() { if [ -n "${BUILD_LIST:-}" ]; then tr -d '\r' < "$BUILD_LIST"; else libraries | build_sample; fi; }
+
+# The certificates that did not pass before with the same sources (scripts/certificate_cache.py).
+build_select() {
+  if [ -z "${CERT_CACHE:-}" ]; then build_list; return; fi
+  build_list > "$TMP/selected"
+  "$PYTHON" scripts/certificate_cache.py select "$CERT_CACHE" < "$TMP/selected" | tr -d '\r'
+}
+
+# Cold jobs must fit a hosted runner's time limit even when a large PR
+# selects the entire ledger. Changing the job count never changes the sample.
+build_plan() {
+  build_list | awk 'END {
+    n = int((NR + 255) / 256)
+    if (n < 2) n = 2
+    if (n > 256) n = 256
+    printf "[1"
+    for (i = 2; i <= n; i++) printf ",%d", i
+    print "]"
+  }'
 }
 
 # One part of the libraries for a build job that runs beside others: with `BUILD_SHARD=K/N`,
@@ -255,6 +308,24 @@ build_shard() {
 # `scripts/lake_libs.py` writes the lists, and a list that is not current fails here.
 checker_libs() { "$PYTHON" scripts/lake_libs.py || fail "the libraries of the checker in lakefile.toml are not current"; }
 
+# On a cold runner the large types tables can overlap with both C builds
+# of Elab. Finish the tables first, and limit native compilation separately.
+prepare() {
+  checker_libs
+  local -a measure=()
+  if [ -x /usr/bin/time ] && [ "$(uname -s)" = Linux ]; then
+    measure=(/usr/bin/time -v)
+    df -h .
+    free -h
+  fi
+  group "Build the types vocabulary in isolation"
+  LEAN_NUM_THREADS=1 "${measure[@]}" lake build Leanify.Library.Types
+  endgroup
+  group "Build the shared compiler and command line tools"
+  LEAN_NUM_THREADS=2 "${measure[@]}" lake build LeanifyNative:shared leanify glossary
+  endgroup
+}
+
 # The checker and the glossary alone (what `checks` needs).
 checker() {
   checker_libs
@@ -265,11 +336,44 @@ checker() {
 
 build() {
   checker_libs
-  # (checked here: a failure in the list below, inside `$(…)`, would not stop the build)
-  libraries | build_shard > /dev/null || exit 1
+  build_list | build_shard > "$TMP/build-libraries"
+  # In Actions the kernel checks this library in a dedicated job. Keep it
+  # in local builds, but never overlap it with certificate elaboration.
+  if grep -qx LeanifyAudited "$TMP/build-libraries"; then
+    if [ "${AUDIT_SEPARATE:-}" != 1 ]; then audit_prepare; fi
+    awk '$0 != "LeanifyAudited"' "$TMP/build-libraries" > "$TMP/certificates"
+    mv "$TMP/certificates" "$TMP/build-libraries"
+  fi
+  # A certificate that passed with the same sources is not built again: with CERT_CACHE set to
+  # a folder, `clean` records there what was built (scripts/certificate_cache.py).
+  if [ -n "${CERT_CACHE:-}" ]; then
+    "$PYTHON" scripts/certificate_cache.py select "$CERT_CACHE" < "$TMP/build-libraries" | tr -d '\r' > "$TMP/certificates"
+    mv "$TMP/certificates" "$TMP/build-libraries"
+  fi
+  # Audit jobs only need LeanifyNative. Keep the complete Mathlib library
+  # in the certificate build, once across all shards.
+  if [[ "${BUILD_SHARD:-1/1}" == 1/* ]]; then
+    group "Build the Mathlib meanings and tactics"
+    lake build Leanify
+    endgroup
+  fi
+  # Most of the time of a small certificate is the import of Mathlib, four times. The articles
+  # of the ledger are certified sixteen in one Lean process, by the same commands and against
+  # the same reports; Lake builds the others, and every article whose pack did not pass
+  # (scripts/certify_packs.py). CERT_PACKS is the number of these processes, 0 for none.
+  if [ "${CERT_PACKS:-2}" != 0 ]; then
+    group "Certify the articles of the ledger, many in one Lean process"
+    "$PYTHON" scripts/certify_packs.py --jobs "${CERT_PACKS:-2}" < "$TMP/build-libraries" | tr -d '\r' > "$TMP/certificates"
+    mv "$TMP/certificates" "$TMP/build-libraries"
+    endgroup
+  fi
   group "Build the checker, the glossary and the certificates of the articles"
-  # shellcheck disable=SC2046
-  lake build leanify glossary $(libraries | build_sample | build_shard)
+  # The full target list can exceed the Windows command line limit.
+  if [ -n "${WINDIR:-}" ]; then
+    xargs -s 12000 lake build leanify glossary < "$TMP/build-libraries"
+  else
+    xargs -n 128 lake build leanify glossary < "$TMP/build-libraries"
+  fi
   endgroup
 }
 
@@ -281,38 +385,41 @@ build() {
 quick() {
   checker
   checks
-  local base=${BASE:-@{upstream}} libs="" d
-  for d in $( { git diff --name-only "$base" -- examples tests 2>/dev/null; git ls-files --others --exclude-standard -- examples tests; } | cut -d/ -f1,2 | sort -u); do
-    if libraries | grep -qx "$(basename "$d")"; then libs="$libs $(basename "$d")"; fi
-  done
-  if [ -n "$libs" ]; then
-    group "Build the certificates of the changed articles:$libs"
-    # shellcheck disable=SC2086
-    lake build $libs
+  local base=${BASE:-'@{upstream}'}
+  if [ -z "${BASE:-}" ] && ! git rev-parse --verify "$base" >/dev/null 2>&1; then base=HEAD; fi
+  libraries > "$TMP/libraries"
+  { git diff --name-only "$base" -- examples tests
+    git ls-files --others --exclude-standard -- examples tests
+  } | cut -d/ -f2 | sort -u | awk 'NR==FNR {lib[$0]=1; next} $0 in lib' "$TMP/libraries" - > "$TMP/changed"
+  if [ -s "$TMP/changed" ]; then
+    group "Build the certificates of the changed articles"
+    xargs -s 12000 lake build < "$TMP/changed"
     endgroup
   fi
 }
 
-checks() {
+comparisons() {
   group "The articles are read as their expected outputs say"
-  local bad=0 out="$TMP/checks" exp art
-  rm -rf "$out"; mkdir -p "$out"
-  # (read in parallel, compared in order)
-  for exp in $(expectations); do
-    art=$(article_of "$exp")
-    throttle
-    # shellcheck disable=SC2046
-    $LEANIFY check "$art" $(args_of "$exp") > "$out/${exp//\//_}" 2>&1 &
-  done
-  wait || true
-  for exp in $(expectations); do
-    local got="$out/${exp//\//_}"
-    if [ "${UPDATE:-}" = 1 ]; then cp "$got" "$exp"; echo "wrote $exp"
-    elif diff "$exp" "$got" > "$TMP/check.diff"; then echo "ok   $exp"
-    else echo "DIFF $exp"; head -20 "$TMP/check.diff"; bad=1; fi
-  done
-  [ $bad = 0 ] || fail "an article is not read as its check.txt says (bash scripts/ci.sh update rewrites them)"
+  local jobs="${READING_JOBS:-$JOBS}"
+  local flags=()
+  if [ -z "${READING_JOBS:-}" ] && [ "$jobs" -gt 6 ]; then jobs=6; fi
+  if [ "${UPDATE:-}" = 1 ]; then flags+=(--update); fi
+  "$PYTHON" scripts/check_readings.py --checker "$LEANIFY" --jobs "$jobs" "${flags[@]}" ||
+    fail "an article is not read as its check.txt says (bash scripts/ci.sh update rewrites them)"
   endgroup
+
+  group "Compare each article with the bundles that include its fields"
+  $PYTHON tests/bundles.py $LEANIFY > "$TMP/bundles.txt" || { grep -v "^ok" "$TMP/bundles.txt"; fail "a bundle reads a test article differently"; }
+  tail -1 "$TMP/bundles.txt"
+  endgroup
+}
+
+checks() {
+  group "The kernel checks the constructor index"
+  LEAN_PATH=.lake/build/lib/lean lean -DwarningAsError=true tests/PairIndex.lean
+  endgroup
+
+  if [ "${COMPARISONS_SEPARATE:-}" != 1 ]; then comparisons; fi
 
   group "The example articles are read without a finding"
   $LEANIFY check examples/Means/article.tex --claims --prose > "$TMP/means.check.txt" || fail "examples/Means has a finding"
@@ -374,22 +481,22 @@ checks() {
   grep -q "no other field of the vocabulary reads more" "$TMP/fields.txt" || fail "tests/Graphs: a further field is suggested"
   endgroup
 
+  $PYTHON tests/author_workflow.py $LEANIFY || fail "author workflow"
+
   group "A bundle of fields reads an article as its fields do"
-  lake exe glossary --bundles || fail "two fields of a bundle give a phrase different meanings"
-  $PYTHON tests/bundles.py $LEANIFY > "$TMP/bundles.txt" || { grep -v "^ok" "$TMP/bundles.txt"; fail "a bundle reads a test article differently"; }
-  tail -1 "$TMP/bundles.txt"
+  "$GLOSSARY" --bundles || fail "glossary --bundles failed (see output above)"
   $LEANIFY fields tests/Information/article.tex --vocab core > "$TMP/fields.txt" || fail "leanify fields"
   grep -q "the bundle probability has distributions, information" "$TMP/fields.txt" || fail "tests/Information: the bundle is not named"
   endgroup
 
   group "The glossary of the vocabulary is up to date"
-  lake exe glossary > "$TMP/glossary.md"
+  "$GLOSSARY" > "$TMP/glossary.md"
   if [ "${UPDATE:-}" = 1 ]; then cp "$TMP/glossary.md" docs/glossary.md; echo "wrote docs/glossary.md"
   else diff docs/glossary.md "$TMP/glossary.md" || fail "docs/glossary.md (lake exe glossary > docs/glossary.md)"; fi
   endgroup
 
   group "The check of the Lean meanings of the vocabulary is up to date"
-  lake exe glossary --models > "$TMP/models.lean"
+  "$GLOSSARY" --models > "$TMP/models.lean"
   if [ "${UPDATE:-}" = 1 ]; then cp "$TMP/models.lean" tests/ModelsCheck/Check.lean; echo "wrote tests/ModelsCheck/Check.lean"
   else diff tests/ModelsCheck/Check.lean "$TMP/models.lean" > /dev/null ||
     fail "tests/ModelsCheck/Check.lean (lake exe glossary --models > tests/ModelsCheck/Check.lean)"; fi
@@ -406,7 +513,7 @@ checks() {
 
 proofs() {
   group "Every claim of the examples is verified"
-  for a in examples/Demo examples/Means tests/TailDependence; do
+  for a in examples/Demo examples/Means tests/TailDependence tests/Colorings; do
     $PYTHON scripts/leanify_diagnostics.py $a/article.leanify.json --strict --verified
   done
   endgroup
@@ -479,6 +586,18 @@ PY
   endgroup
 }
 
+audit_prepare() {
+  echo "Checking the shared types vocabulary with the kernel"
+  local -a measure=()
+  if [ -x /usr/bin/time ] && [ "$(uname -s)" = Linux ]; then
+    measure=(/usr/bin/time -v)
+    df -h .
+    free -h
+  fi
+  LEAN_NUM_THREADS=1 "${measure[@]}" lake build LeanifyAudited ||
+    fail "the vocabulary of the field types was not checked"
+}
+
 audit() {
   group "The kernel evaluates the compiler on the articles (the audit)"
   local out="$TMP/audit" bad=0 a
@@ -502,7 +621,18 @@ audit() {
   # starting it again for half a minute each, as long as its sources and N stay the same.
   # With AUDIT_ALL=1, on a machine that is meant to hold every audit, it fails the audit.
   local list key skipped=0 left=0 big=0 deadline=$(( SECONDS + ${AUDIT_MINUTES:-100000} * 60 ))
-  list=$(audit_keys $(articles_by_cost | sample | shard) | tr -d '\r')  # (Python on Windows ends lines with \r\n)
+  echo "Computing audit keys"
+  list=$(articles_by_cost | sample | shard | audit_keys | tr -d '\r')  # (Python on Windows ends lines with \r\n)
+  # The audits of the articles of the field `types` import its vocabulary as a literal that the
+  # kernel has checked (`LeanifyAudited`): it is built once, before them, and not by the first
+  # of them under its limit of memory.
+  if "$PYTHON" -c 'import pathlib, sys
+for a in sys.stdin:
+    if a.strip() and "Leanify.Fields.select [\"types\"]" in pathlib.Path(a.strip()).with_name("Compiled.lean").read_text(encoding="utf-8"):
+        sys.exit(0)
+sys.exit(1)' <<< "$(cut -d' ' -f2 <<< "$list")"; then
+    audit_prepare
+  fi
   while read -r key a; do
     [ -n "$a" ] || continue
     if [ -n "${AUDIT_CACHE:-}" ] && [ -e "$AUDIT_CACHE/$key" ]; then skipped=$((skipped + 1)); continue; fi
@@ -550,6 +680,8 @@ reader() {
 
 clean() {
   group "Reports and dependency pins are up to date"
+  # (an article whose report the build changed is not recorded, and the others are)
+  if [ -n "${CERT_CACHE:-}" ]; then "$PYTHON" scripts/certificate_cache.py record "$CERT_CACHE"; fi
   git diff --exit-code -- lean-toolchain lakefile.toml lake-manifest.json examples tests ||
     fail "the build changed a committed report or pin: commit the new files"
   endgroup
@@ -565,19 +697,30 @@ models() {
 }
 
 case "${1:-all}" in
+  prepare) prepare;;
   build) build;;
+  build-plan) build_plan;;
+  build-select) build_select;;
+  build-list) build_list | build_shard;;
   models) models;;
   checks) checks;;
+  comparisons) comparisons;;
+  audit-prepare) audit_prepare;;
   proofs) proofs;;
   audit) audit;;
   audit-list) articles_by_cost | sample | shard;;
-  audit-keys) audit_keys $(articles_by_cost | sample | shard);;
+  audit-keys) articles_by_cost | sample | shard | audit_keys;;
   reader) reader;;
   clean) clean;;
+  focus)
+    shift
+    [ "$#" -gt 0 ] || fail "give at least one test or example directory"
+    lake build leanify
+    "$PYTHON" scripts/check_readings.py --checker "$LEANIFY" "$@";;
   quick) quick;;
   # (with the checker of the sources as they are: an older one writes its own readings)
   checker) checker;;
   update) checker; UPDATE=1 checks;;
   all) build; checks; proofs; audit; reader; clean;;
-  *) echo "usage: bash scripts/ci.sh [checker|build|quick|models|checks|proofs|audit|reader|clean|update|all]" >&2; exit 2;;
+  *) echo "usage: bash scripts/ci.sh [prepare|checker|build|build-select|build-plan|build-list|quick|focus DIR...|models|checks|comparisons|proofs|audit-prepare|audit|reader|clean|update|all]" >&2; exit 2;;
 esac

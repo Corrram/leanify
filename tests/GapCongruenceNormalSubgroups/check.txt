@@ -1,0 +1,5 @@
+tests/GapCongruenceNormalSubgroups/article.tex:8:81: info: claim 0: \forall X\in \mathrm{Type},\ \operatorname{Group}(X)\Rightarrow \forall y\in \operatorname{ChosenMultiplicativeCongruence}(X),\ \operatorname{ConNormalChoiceBack}(\operatorname{ConNormalChoiceOf}(y))=y
+tests/GapCongruenceNormalSubgroups/article.tex:12:85: info: claim 1: \forall X\in \mathrm{Type},\ \operatorname{AddGroup}(X)\Rightarrow \forall y\in \operatorname{ChosenAdditiveCongruence}(X),\ \operatorname{AddConNormalChoiceBack}(\operatorname{AddConNormalChoiceOf}(y))=y
+tests/GapCongruenceNormalSubgroups/article.tex: 0 definitions, 2 claims
+  results: 4 compiled, 0 failed, 0 prose (of 4)
+  all: 4 compiled, 0 failed, 0 prose (of 4)

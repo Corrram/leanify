@@ -1,0 +1,54 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): the types of topology, geometry, analysis and measure theory that entries of the ledger need (checkpoint 3, batch JB3)
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Types of geometry, analysis and measure theory}
+
+\begin{lemma}\label{relcellbase}
+Let $X$ be a topological space. Let $C$ and $D$ be subsets of $X$. Let $K$ be a relative CW structure on $C$ with base $D$. Let $e$ be an open cell of $K$. Then $e\cap D=\emptyset$.
+\end{lemma}
+
+\begin{lemma}\label{seqtotopiso}
+Let $X$ and $Y$ be objects of the category of sequential spaces. Let $f\colon X\to Y$ be a morphism. If the underlying continuous map of $f$ is an isomorphism, then $f$ is an isomorphism.
+\end{lemma}
+
+\begin{lemma}\label{cgentotopiso}
+Let $X$ and $Y$ be objects of the category of compactly generated spaces. Let $f\colon X\to Y$ be a morphism. If the underlying continuous map of $f$ is an isomorphism, then $f$ is an isomorphism.
+\end{lemma}
+
+\begin{lemma}\label{alextotopiso}
+Let $X$ and $Y$ be objects of the category of Alexandrov-discrete spaces. Let $f\colon X\to Y$ be a morphism. If $f$ is an epimorphism, then the underlying continuous map of $f$ is an epimorphism.
+\end{lemma}
+
+\begin{lemma}\label{uniformtotop}
+Let $X$ and $Y$ be objects of the category of uniform spaces. Let $f\colon X\to Y$ be a morphism. If $f$ is an epimorphism, then the underlying continuous map of $f$ is an epimorphism.
+\end{lemma}
+
+\begin{lemma}\label{cpltseptouniform}
+Let $X$ and $Y$ be objects of the category of complete separated uniform spaces. Let $f\colon X\to Y$ be a morphism. If the underlying uniformly continuous map of $f$ is an isomorphism, then $f$ is an isomorphism.
+\end{lemma}
+
+\begin{lemma}\label{uniformcompletion}
+Let $X$ be an object of the category of uniform spaces. Let $Y$ be an object of the category of complete separated uniform spaces. If $X$ equals the underlying uniform space of $Y$, then the canonical morphism of $X$ to its completion is an isomorphism.
+\end{lemma}
+
+\begin{lemma}\label{uniformcompletioniso}
+Let $X$ and $Y$ be objects of the category of uniform spaces. Let $f\colon X\to Y$ be a morphism. If $f$ is an isomorphism, then the morphism of completions induced by $f$ is an isomorphism.
+\end{lemma}
+
+\begin{lemma}\label{normone}
+Let $V$ be an object of the category of seminormed groups and norm-nonincreasing homomorphisms. Let $W$ be an object of the category of seminormed groups and norm-nonincreasing homomorphisms. Let $f\colon V\to W$ be a morphism. Then the underlying bounded homomorphism of $f$ is norm-nonincreasing.
+\end{lemma}
+
+\begin{lemma}\label{normoneiso}
+Let $V$ be an object of the category of seminormed groups and norm-nonincreasing homomorphisms. Let $W$ be an object of the category of seminormed groups and norm-nonincreasing homomorphisms. Let $f\colon V\to W$ be a morphism. If $f$ is an isomorphism, then the underlying bounded homomorphism of $f$ is isometric.
+\end{lemma}
+
+\end{document}

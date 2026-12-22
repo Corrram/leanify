@@ -1,0 +1,18 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): Rows about the categories of modules and algebras, changes of variables and projective spectra (agent JF, checkpoint 3): Homomorphisms as morphisms of the categories of monoids, groups and rings.
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Categories of algebraic structures and projective spectra, batch JF: Homomorphisms as morphisms of the categories of monoids, groups and rings}
+
+\begin{lemma}\label{semiringiso}
+Let $M$ be a commutative semiring. Let $N$ be a commutative semiring. Let $f\colon M\to N$ be a map. Let $X$ and $Y$ be objects of the category of semirings and let $g\colon X\to Y$ be a morphism. If $g$ is induced by the homomorphism $f$, then $g$ is an isomorphism if and only if $f$ is bijective. If $X$ is the semiring $M$ as an object of the category of semirings, $Y$ is the semiring $N$ as an object of the category of semirings, $X$ is isomorphic as an object to $Y$ and $M$ is finite, then $N$ is finite. Let $U$ and $V$ be objects of the category of commutative semirings and let $h\colon U\to V$ be a morphism. If $h$ is induced by the homomorphism $f$, then $h$ is an isomorphism if and only if $f$ is bijective. If $U$ is the commutative semiring $M$ as an object of the category of commutative semirings, $V$ is the commutative semiring $N$ as an object of the category of commutative semirings, $U$ is isomorphic as an object to $V$ and $M$ is finite, then $N$ is finite.
+\end{lemma}
+
+\end{document}

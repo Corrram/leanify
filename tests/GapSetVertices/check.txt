@@ -1,0 +1,5 @@
+tests/GapSetVertices/article.tex:12:1: info: claim 0: \forall X\in \mathrm{Type},\ \operatorname{SmallCategory}(X)\Rightarrow \forall y\in \operatorname{UFunctorOf}(X)(\operatorname{JFSetCatOf}),\ \forall z\in \operatorname{JFSVtConeOf}(X)\text{ with }\operatorname{SVtConeFor}(y)(z),\ \forall s\in \operatorname{JFSVtConePointOf}(X)\text{ with }\operatorname{SVtConePointFor}(z)(s),\ \operatorname{SVtCompatible}(s)
+tests/GapSetVertices/article.tex:18:44: info: claim 1: \forall X\in \mathrm{Type},\ \operatorname{SmallCategory}(X)\Rightarrow \forall y\in \operatorname{UFunctorOf}(X)(\operatorname{JFSetCatOf}),\ \forall z\in \operatorname{JFSVtCoconeOf}(X)\text{ with }\operatorname{SVtCoconeFor}(y)(z),\ \forall s\in \operatorname{JFSVtUniversalOf}(X)\text{ with }\operatorname{SVtUniversalFor}(z)(s),\ \forall t\in \operatorname{JFSVtPointOf}(X)\text{ with }\operatorname{SVtPointFor}(z)(t),\ \operatorname{SVtRepresent}(t)
+tests/GapSetVertices/article.tex: 0 definitions, 2 claims
+  results: 7 compiled, 0 failed, 0 prose (of 7)
+  all: 7 compiled, 0 failed, 0 prose (of 7)

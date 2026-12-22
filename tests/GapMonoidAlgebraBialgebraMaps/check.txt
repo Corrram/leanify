@@ -1,0 +1,5 @@
+tests/GapMonoidAlgebraBialgebraMaps/article.tex:8:45: info: claim 0: \forall x\in \operatorname{JBMonoidBialgMap},\ \operatorname{JBMonoidBialgMapProperty}(x)
+tests/GapMonoidAlgebraBialgebraMaps/article.tex:12:45: info: claim 1: \forall x\in \operatorname{JBMonoidBialgEquiv},\ \operatorname{JBMonoidBialgEquivProperty}(x)
+tests/GapMonoidAlgebraBialgebraMaps/article.tex: 0 definitions, 2 claims
+  results: 4 compiled, 0 failed, 0 prose (of 4)
+  all: 4 compiled, 0 failed, 0 prose (of 4)

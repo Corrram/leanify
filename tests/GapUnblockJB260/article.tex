@@ -1,0 +1,22 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): the types of topology, geometry, analysis and measure theory that entries of the ledger need (checkpoint 53, batch JB53)
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Support and preservation of zero}
+
+\begin{lemma}\label{support}
+Let $X$ be a topological space and let $Y$ be a topological space with zero. Let $f$ be a member of the space of compactly supported continuous functions on $X$ with values in $Y$. Then the underlying function of $f$ is compactly supported.
+\end{lemma}
+
+\begin{lemma}\label{zero}
+Let $X$ and $Y$ be topological spaces with zero. Let $f$ be a member of the space of zero-preserving continuous functions on $X$ with values in $Y$. Then the underlying function of $f$ is zero-preserving.
+\end{lemma}
+
+\end{document}

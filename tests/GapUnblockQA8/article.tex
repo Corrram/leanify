@@ -1,0 +1,36 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): The types that blocked rows of the ledger, team A (batch QA): Support, free locus and local rank of a module, free algebras.
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Support, free locus and local rank of a module, free algebras}
+
+Throughout, let $R$ be a local ring and let $M$ be a module over $R$.
+
+\begin{lemma}\label{closedpoint}
+Let $a\in R$ with $a+a=a$. Then $a$ lies in the closed point of $R$.
+\end{lemma}
+
+\begin{lemma}\label{support}
+Let $\mathfrak{p}\subseteq R$. If $\mathfrak{p}$ lies in the support locus of $M$, then $\mathfrak{p}$ lies in the prime spectrum of $R$.
+\end{lemma}
+
+\begin{lemma}\label{freelocus}
+Let $\mathfrak{p}\subseteq R$. If $\mathfrak{p}$ lies in the free locus of $M$, then $\mathfrak{p}$ lies in the prime spectrum of $R$.
+\end{lemma}
+
+\begin{lemma}\label{rank}
+Let $K$ be a field, let $V$ be a finite-dimensional vector space over $K$ and let $\mathfrak{p}$ be a prime ideal of $K$. Then the local rank of $V$ at $\mathfrak{p}$ is nonnegative.
+\end{lemma}
+
+\begin{lemma}\label{freealg}
+Let $R$ be a commutative ring, let $X$ be a set and let $A$ be an algebra over $R$. Let $f\colon X\to A$ be a map and let $x\in X$. Let $y$ be a noncommutative polynomial over $R$ with variables in $X$. If $y$ is the free algebra generator of $x$, then the free evaluation of $y$ under $f$ is $f(x)$.
+\end{lemma}
+
+\end{document}

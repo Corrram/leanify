@@ -1,0 +1,5 @@
+tests/GapLocalizedPresentationClasses/article.tex:8:192: info: claim 0: \forall X\in \mathrm{Type},\ \operatorname{CommRing}(X)\Rightarrow \forall Y\in \mathrm{Type},\ \operatorname{CommRing}(Y)\land \operatorname{Algebra}(X)(Y)\Rightarrow \forall z\in \operatorname{GeneratorFamilyData}(X)(Y),\ \forall s\in \operatorname{LocalizationClassLift}(X)(Y)\text{ with }\operatorname{LocalizationClassLiftOf}(z)(s),\ \operatorname{SectionLocalizationClass}(s)=\operatorname{UnderlyingLocalizationClass}(s)
+tests/GapLocalizedPresentationClasses/article.tex:12:192: info: claim 1: \forall X\in \mathrm{Type},\ \operatorname{CommRing}(X)\Rightarrow \forall Y\in \mathrm{Type},\ \operatorname{CommRing}(Y)\land \operatorname{Algebra}(X)(Y)\Rightarrow \forall z\in \operatorname{GeneratorFamilyData}(X)(Y),\ \forall s\in \operatorname{LocalizationClassLift}(X)(Y)\text{ with }\operatorname{LocalizationClassLiftOf}(z)(s),\ \operatorname{SplitLocalizationClass}(s)=\operatorname{UnderlyingLocalizationClass}(s)
+tests/GapLocalizedPresentationClasses/article.tex: 0 definitions, 2 claims
+  results: 8 compiled, 0 failed, 0 prose (of 8)
+  all: 8 compiled, 0 failed, 0 prose (of 8)

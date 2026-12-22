@@ -1,0 +1,6 @@
+tests/GapSparseOrders/article.tex:8:37: info: claim 0: \forall x\in \operatorname{SparseOrderPair}\text{ with }\operatorname{SparseHigherDegree}(x),\ \operatorname{SparseDLexLT}(x)
+tests/GapSparseOrders/article.tex:12:37: info: claim 1: \forall x\in \operatorname{SparseOrderPair}\text{ with }\operatorname{SparseLexLT}(x),\ \operatorname{SparseDepLex}(x)
+tests/GapSparseOrders/article.tex:16:37: info: claim 2: \forall x\in \operatorname{SparseOrderPair}\text{ with }\operatorname{SparseSameDegree}(x)\land \operatorname{SparseLexLT}(x),\ \operatorname{SparseDLexLT}(x)
+tests/GapSparseOrders/article.tex: 0 definitions, 3 claims
+  results: 6 compiled, 0 failed, 0 prose (of 6)
+  all: 6 compiled, 0 failed, 0 prose (of 6)

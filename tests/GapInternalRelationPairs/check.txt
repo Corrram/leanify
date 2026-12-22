@@ -1,0 +1,5 @@
+tests/GapInternalRelationPairs/article.tex:10:68: info: claim 0: \forall X\in \mathrm{Type},\ \operatorname{SmallCategory}(X)\Rightarrow \forall y\in \operatorname{JFIntRelQPairOf}(X)\text{ with }\operatorname{IntRelQEquivalence}(y),\ \operatorname{IntRelQMonic}(y)
+tests/GapInternalRelationPairs/article.tex:14:68: info: claim 1: \forall X\in \mathrm{Type},\ \operatorname{SmallCategory}(X)\Rightarrow \forall y\in \operatorname{JFIntRelQPairOf}(X)\text{ with }\operatorname{IntRelQEquivalence}(y),\ \operatorname{IntRelQSymmetric}(y)
+tests/GapInternalRelationPairs/article.tex: 0 definitions, 2 claims
+  results: 4 compiled, 0 failed, 0 prose (of 4)
+  all: 4 compiled, 0 failed, 0 prose (of 4)

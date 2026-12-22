@@ -1,0 +1,7 @@
+tests/GapSegmentProjections/article.tex:8:157: info: claim 0: \forall X\in \mathrm{Type},\ \operatorname{PartialOrder}(X)\Rightarrow \forall Y\in \mathrm{Type},\ \operatorname{PartialOrder}(Y)\Rightarrow \forall z\in \operatorname{ChosenPrincipalSegment}(X)(Y),\ \forall s\in Y\to \mathrm{Prop},\ \forall t\in Y\text{ with }s=\operatorname{PrincipalSegmentRange}(z)\land t=\operatorname{PrincipalSegmentEndpoint}(z),\ \neg s(t)
+tests/GapSegmentProjections/article.tex:12:112: info: claim 1: \forall X\in \mathrm{Type},\ \operatorname{PartialOrder}(X)\Rightarrow \forall Y\in \mathrm{Type},\ \operatorname{PartialOrder}(Y)\Rightarrow \forall z\in \operatorname{ChosenPrincipalSegment}(X)(Y),\ \operatorname{PrincipalSegmentProper}(z)
+tests/GapSegmentProjections/article.tex:16:71: info: claim 2: \forall x\in \mathbb{Z}\text{ with }0\le x,\ \forall y\in \operatorname{JCCompositionOf}\text{ with }\operatorname{CompositionSum}(x)(y),\ \operatorname{BlockSizeListLength}(\operatorname{CompositionBlockSizeList}(y))=\operatorname{CompositionLength}(y)
+tests/GapSegmentProjections/article.tex:20:87: info: claim 3: \forall x\in \mathbb{Z}\text{ with }0\le x,\ \forall y\in \operatorname{ChainPartitionData}\text{ with }\operatorname{ChainPartitionDataLength}(y)=x,\ \operatorname{BlockSizeListLength}(\operatorname{PartitionBlockSizeList}(y))=\operatorname{ChainPartitionBlockCount}(y)
+tests/GapSegmentProjections/article.tex: 0 definitions, 4 claims
+  results: 11 compiled, 0 failed, 0 prose (of 11)
+  all: 11 compiled, 0 failed, 0 prose (of 11)

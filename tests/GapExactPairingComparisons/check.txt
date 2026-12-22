@@ -1,0 +1,5 @@
+tests/GapExactPairingComparisons/article.tex:8:45: info: claim 0: \forall x\in \operatorname{JBLeftExactPairingComparison},\ \operatorname{JBLeftExactPairingComparisonProperty}(x)
+tests/GapExactPairingComparisons/article.tex:12:46: info: claim 1: \forall x\in \operatorname{JBRightExactPairingComparison},\ \operatorname{JBRightExactPairingComparisonProperty}(x)
+tests/GapExactPairingComparisons/article.tex: 0 definitions, 2 claims
+  results: 4 compiled, 0 failed, 0 prose (of 4)
+  all: 4 compiled, 0 failed, 0 prose (of 4)

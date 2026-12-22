@@ -1,0 +1,26 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): the types of topology, geometry, analysis and measure theory that entries of the ledger need (checkpoint 122, batch JB122)
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Variation of alternating pullbacks}
+
+\begin{lemma}\label{linear}
+Let $E$ be a real normed space and let $p$ be an alternating variation datum on $E$. Then the linear variation image of $p$ equals the alternating pullback variation of $p$.
+\end{lemma}
+
+\begin{lemma}\label{underlying}
+Let $E$ be a real normed space and let $p$ be an alternating variation datum on $E$. Then the underlying multilinear operation of the alternating pullback variation of $p$ equals the multilinear pullback variation of $p$.
+\end{lemma}
+
+\begin{lemma}\label{slots}
+Let $E$ be a real normed space and let $p$ be an alternating variation datum on $E$. Then $p$ is governed by the slot sum formula.
+\end{lemma}
+
+\end{document}

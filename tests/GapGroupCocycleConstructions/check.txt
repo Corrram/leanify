@@ -1,0 +1,7 @@
+tests/GapGroupCocycleConstructions/article.tex:8:50: info: claim 0: \forall x\in \operatorname{JBCocycleTransfer0},\ \operatorname{JBCocycleTransfer0Property}(x)
+tests/GapGroupCocycleConstructions/article.tex:12:51: info: claim 1: \forall x\in \operatorname{JBCocycleTransfer1},\ \operatorname{JBCocycleTransfer1Property}(x)
+tests/GapGroupCocycleConstructions/article.tex:16:53: info: claim 2: \forall x\in \operatorname{JBCocycleTransfer2},\ \operatorname{JBCocycleTransfer2Property}(x)
+tests/GapGroupCocycleConstructions/article.tex:20:54: info: claim 3: \forall x\in \operatorname{JBCocycleTransfer3},\ \operatorname{JBCocycleTransfer3Property}(x)
+tests/GapGroupCocycleConstructions/article.tex: 0 definitions, 4 claims
+  results: 8 compiled, 0 failed, 0 prose (of 8)
+  all: 8 compiled, 0 failed, 0 prose (of 8)

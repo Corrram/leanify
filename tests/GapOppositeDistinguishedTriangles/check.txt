@@ -1,0 +1,5 @@
+tests/GapOppositeDistinguishedTriangles/article.tex:11:41: info: claim 0: \forall X\in \mathrm{Type},\ \operatorname{SmallCategory}(X)\land \operatorname{PretriangulatedCat}(X)\land \operatorname{CategoryTheory.Preadditive}(X)\land \operatorname{CategoryTheory.Limits.HasZeroObject}(X)\Rightarrow \forall y\in \operatorname{JFOpDTrQDiagramOf}(X)\text{ with }\operatorname{OpDTrQDistinguished}(y),\ \operatorname{OpDTrQDistinguished}(\operatorname{OpDTrQRotate}(y))
+tests/GapOppositeDistinguishedTriangles/article.tex:16:41: info: claim 1: \forall X\in \mathrm{Type},\ \operatorname{SmallCategory}(X)\land \operatorname{PretriangulatedCat}(X)\land \operatorname{CategoryTheory.Preadditive}(X)\land \operatorname{CategoryTheory.Limits.HasZeroObject}(X)\Rightarrow \forall y\in \operatorname{JFOpDTrQDiagramOf}(X)\text{ with }\operatorname{OpDTrQDistinguished}(\operatorname{OpDTrQRotate}(y)),\ \operatorname{OpDTrQDistinguished}(y)
+tests/GapOppositeDistinguishedTriangles/article.tex: 0 definitions, 2 claims
+  results: 6 compiled, 0 failed, 0 prose (of 6)
+  all: 6 compiled, 0 failed, 0 prose (of 6)

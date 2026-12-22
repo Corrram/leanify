@@ -232,11 +232,13 @@ rather than the author unlearn:
 | --- | --- |
 | `Leanify/Lex.lean`, `Segment.lean`, `Math.lean` | lexing, sentences, formulas |
 | `Leanify/Grammar.lean` | the sentence constructions (each with one reading) |
+| `Leanify/Wording.lean` | other wordings of a definition or a statement (`definitionForms`, `statementForms`): a function from a sentence to sentences that are read, tried only where the sentence has no reading. Each matches the whole sentence. It compiles in seconds, so add a wording here rather than in `Doc.lean` |
 | `Leanify/Elab.lean`, `Doc.lean` | the readings: formulas and clauses to core terms, the article to a document |
 | `Leanify/Syntax.lean`, `Denote.lean` | the core language and its Mathlib meaning |
 | `Leanify/Vocab.lean`, `Library/` | vocabulary fields (data), the core vocabulary (`Library/Core.lean`), the Lean meanings of the fields' constants, the field registry. A notion's argument domains go both in `doms` and in its value's `lamT` (`Build.dom1/2/3`), so that a definition made from it is well defined and each use asks for them. `Fields.bundles` is a tree: `math`, its realms (`Fields.realms`) and their areas; every field is in a realm, and a bundle may not contain two fields that give a phrase different meanings, except a notion whose meanings take arguments of different types (`Fields.resolvedByType`; `theMeaningBy` picks by the arguments, a `We write` definition by a noun before its letter), a modifier whose meanings take variables of different types (`dense in $v$` of a set and of a topology), and a noun whose meanings have different complements, one of them none (`vector space over $K$` and `vector space`, `vector in $V$` and `vector`: `Fields.collisions`) (`lake exe glossary --bundles`, `tests/bundles.py`). `Build.dom4` for a domain about three arguments before |
 | `Leanify/Meta.lean`, `Readable.lean`, `Certify.lean` | the commands `#leanify_article` (with the kernel audit), `#leanify_semantics`, `#leanify_certify` |
 | `lakefile.toml`, `scripts/lake_libs.py` | the checker is two libraries. `LeanifyNative` has the modules that import no Mathlib (the compiler, the vocabulary, the reports): Lake compiles them to native code, and Lean loads it to build an article. `Leanify` has the modules that import Mathlib. Lake tells the modules of a library by their names, so both list theirs: after a new module, or a new import of Mathlib, run `python scripts/lake_libs.py --write` (`ci.sh` checks the lists). Keep Mathlib out of the compile path: a module that imports it is interpreted again |
+| `LeanifyAudited/Types.lean` | the vocabulary of the field `types` as a literal that the kernel has checked (`#leanify_vocabulary`); `leanify audit` imports it for an article with this vocabulary alone, and `ci.sh audit` builds it first |
 | `Leanify/Check.lean`, `LeanifyCli.lean` | `lake exe leanify check/certify/audit/init/prepare/flatten/tex`; `Leanify.version` |
 | `Leanify/Tactic.lean`, `Integers.lean` | `intro_premises`, `definedness`, `leanify_values`, `leanify_counter`, and `leanify_step`, the measure of a standard step (a change of it changes the reports) |
 | `scripts/` | `ci.sh` (the checks of the repository, which CI runs), `leanify_suggest.py`, `leanify_prove.py` (a hook proposes, the checker or Lean decides; counterexamples by `leanify_counter`), `leanify_hook.py` (a model behind a hook), `leanify_auto.py` (certify, prove, certify, status), `leanify_status.py` (what is left, for the author), `leanify_diagnostics.py` |
@@ -244,14 +246,32 @@ rather than the author unlearn:
 | `tests/`, `examples/` | test articles, each compiled and audited by the kernel in CI |
 
 A change is finished when `bash scripts/ci.sh` passes. It is what CI runs
-(`.github/workflows/lean.yml` only calls it: the build of the certificates in two jobs,
-each a part of the articles (`BUILD_SHARD=K/2`, each with its own cache), the readings
-(`checks`, which need the checker alone) in another beside them, and the audit in nine
-jobs, each a part of the articles, `SHARD=K/9 bash scripts/ci.sh audit`; a pull request audits a sample, `AUDIT_SAMPLE=10`, and `main`, every
-night and a run on demand audit every article. The build is kept between runs, so Lake
-rebuilds only what a change touches; a pull request builds every tenth article of the
-ledger, `tests/Gap*` (`BUILD_SAMPLE=10`), and every other article, and `main` builds them
-all), and it reads what to check from the repository:
+(`.github/workflows/lean.yml`). The checker builds once. The certificate jobs share the
+Mathlib build. `bash scripts/ci.sh build-plan` chooses the number of jobs from the selected
+libraries, aiming for at most 256 per job (`BUILD_SHARD=K/N`, up to eight jobs at once).
+Six jobs compare the saved readings and bundles (`READING_SHARD=K/6`),
+and one checks the glossary and author workflow. The kernel checks the shared vocabulary
+in a separate job (`bash scripts/ci.sh audit-prepare`). Nine audit jobs reuse it after
+Lake checks its dependencies (`SHARD=K/9 bash scripts/ci.sh audit`). They need only
+the native compiler and the compiled articles. Pull requests sample the ledger
+(`BUILD_SAMPLE=10`, `AUDIT_SAMPLE=10`) and include directly edited articles, subject
+to the audit memory budget. A change confined to ledger fixtures skips unrelated
+ledger fixtures. Main and on-demand runs use the full lists, and the nightly run
+covers the audit. CI keeps the build of the checker across runs, and two small records: the
+certificates that passed (`CERT_CACHE`, `scripts/certificate_cache.py`) and the audits that
+passed. Each has a key of everything it reads, so what has not changed is not done again, and
+the job `remember` puts the records of the parallel jobs together. A run on demand builds
+every certificate. Most of the time of a small certificate is the import of Mathlib, so the
+build certifies the articles of the ledger sixteen in one Lean process
+(`scripts/certify_packs.py`, `CERT_PACKS` processes at a time, 0 for none): the same commands,
+each file in a section of its own, and each report has to be the committed one. An article
+whose files reach beyond themselves (an instance, an attribute, a notation), or whose pack
+fails, is built by Lake. The certificates' own builds are not kept: they filled the ten gigabytes
+of the repository's caches and pushed the records of the audits out.
+On a standard hosted runner each shard audits one article at a time. A larger
+`AUDIT_RUNNER` uses the memory-based concurrency in `scripts/ci.sh`.
+
+The script reads what to check from the repository:
 
 * every `[[lean_lib]]` of `lakefile.toml` builds (the checker, and the certificates
   of the test articles);
@@ -310,7 +330,7 @@ Measured in December 2026 (`leanify audit`, one article, with `leanify.timing`):
   kernel holds while it checks one step, and it is freed after the step. It grows with the
   sentences of a step and with the vocabulary: `tests/Graphs` peaks at 3.7 GB with eight
   sentences in a step and at 2.5 GB with two, in nearly the same time, so `leanify audit`
-  sets `leanify.chunk 2` (and `Elab.async false`, so that the steps are checked one after
+  sets `leanify.chunk 1`, one sentence in a step (and `Elab.async false`, so that the steps are checked one after
   the other). An article of the field `types` peaked at 4.5 to 6 GB before round 5, and
   `tests/Default` (every field) at 5.4 GB; CI plans 7 GB for each audit.
 * A type that a sentence binds reads every entry written for every type at it
@@ -391,12 +411,102 @@ Measured in December 2026 on `tests/GapDeviceX2` (18 results, 48 sentences, 18 b
   pairs read only for the types a sentence can use together (above), and until then its
   cost is in `tests/audit-costs.txt`.
 
+Measured after the lookups, the parts and the stages below (December 2026; peak working set
+on Windows, one sentence in a step, before and after):
+
+| Article | | Before | After |
+| --- | --- | --- | --- |
+| `tests/GapCatU8` | 8 sentences, 1 type | 166 s, 8.1 GB | 238 s, 2.4 GB |
+| `tests/GapMonMO1` | 24 sentences, 4 types | 2188 s, 99.2 GB | 337 s, 3.4 GB |
+| `tests/GapSortKN1` | 36 sentences, 7 types | 508 s, 14.9 GB | 365 s, 3.9 GB |
+| `tests/GapOrder` | 70 sentences, 18 types | 3023 s, 28.4 GB | 703 s, 5.6 GB |
+| `tests/GapDeviceX2` | 48 sentences, 18 types | 2211 s, 64.2 GB | 1113 s, 16.9 GB |
+| `tests/Default` | every field | 84 s, 14.9 GB | 454 s, 4.6 GB |
+
+* Memory follows the number of definitions that the kernel unfolds, about 1 KB for each.
+  `set_option diagnostics true` and `Kernel.getDiagnostics env |>.unfoldCounter` count them.
+* One sentence of `tests/GapMonMO1` (`Let $C$ be a monoidal category, let $F$ be a functor`)
+  took 87 GB and more: it asked for the classes of every entry written for every type, each time
+  with a walk through `constNeeds` (3121 long). The lists of the vocabulary that are read at a
+  number are read through trees now (`Vocab.index`: `tycon?`, `const?`, `needs`). Do not write
+  `V.consts[i]?` or `V.constNeeds.lookup c` on the compile path.
+* A set of classes is a number, a bit for each class (`Bits`, `EntryInfo.cons`, `EntryInfo.sig`):
+  the kernel computes `Nat.land` on literals natively. `EntryInfo.sig` rejects most entries with
+  one such operation. An entry with `sig` 0 is not known and is looked at in full.
+* The entries written for every type are also in parts, by the number of their types and by the
+  constructor they are about (`Generic.parts`). A reading at two types looks at those for two.
+* Entries that several steps of one sentence add are collected apart and put after the others
+  once (`Vocab.addedFor`, `Vocab.withAdded`). `V.mods ++ …` in a loop walks `V.mods` each time.
+* A phrase is told from most others by its first letters before it is matched
+  (`Notation.startsApart` in `Leanify/Doc.lean`).
+* The kernel keeps what it has reduced by the term. So `A.filter f ++ B.filter f` over two lists
+  of the vocabulary is computed once in a step and `(A ++ B).filter f` again in every call, since
+  the appended list is another term each time. A `for` loop of a monad costs about three times a
+  plain walk. Both mattered in `withoutSlotArgs`, which asks every modifier at every place of every
+  noun phrase: 9.2 GB for a sentence of `tests/GapSortKS1`, 5.2 GB now.
+* The vocabulary literal is checked field by field, lists of more than 1000 entries in parts of
+  700, and in the stages of `Vocab.prepare` (`kernelFields`, `kernelList` in `Leanify/Meta.lean`).
+  The terms of the literals are shared in memory (`share`). This takes longer than one step, since
+  every part evaluates `Fields.select` again: about 130 s for the field `types` (50 s before).
+* What is left grows with the types that an article binds under different letters, since each new
+  type is read in pairs with every one before it. The eleven articles measured with at most 20 results
+  and at most 6 such types need 2.4 to 5.3 GB. With more types some still fit (`tests/GapOrder`, 18
+  types, 5.6 GB) and some do not: `tests/GapRingTheory3` (12 types, 8.5 GB), `tests/GapTheories1`
+  (18, 10.0 GB), `tests/GapDeviceX2` (16.9 GB). Use the same letters in every result of a test
+  article.
+* The same audits with some 800 more entries of the field `types` (the first batches of the branch
+  `unblock`, measured on it) need about a quarter to a third more memory: `tests/GapCatU8` 3.0 GB,
+  `tests/GapMonMO1` 4.2 GB, `tests/GapSortKS1` 7.0 GB. Four of the eight articles measured there are
+  over 6 GB, each with at most 20 results and 6 types: `tests/GapSortKS1` (3 types),
+  `tests/GapDeviceVA5` (6 types and 4 results, 9.1 GB), `tests/GapCuratedQT2` (6 types, 6.4 GB) and
+  `tests/GapUnblockQA8` (6 types, 6.2 GB).
+
 Measured with the compile path as native code (December 2026): the audit of `tests/Scopes`
 takes 36 s (200 s when the compiler was interpreted: the literals of every stage are computed
-by the evaluator, and only the comparisons are the kernel's). `tests/Default` (every field)
-peaks at 14.9 GB since the vocabulary is checked once as a literal (5.4 GB before): it does
-not fit a runner with 15 GB, and its cost is in `tests/audit-costs.txt`, so the sample of a
-pull request leaves it to the full audit.
+by the evaluator, and only the comparisons are the kernel's).
+
+Measured after the vocabulary in pieces (December 2026, Windows, one audit at a time, peak
+working set):
+
+| Article | | Before | After |
+| --- | --- | --- | --- |
+| `tests/GapCatU8` | 8 sentences, 1 type | 716 s, 3.1 GB | 43 s, 2.2 GB |
+| `tests/GapCatJD17` | 17 sentences | 814 s, 7.0 GB | 164 s, 4.8 GB |
+| `tests/GapMonMO1` | 24 sentences, 4 types | 458 s, 4.3 GB | 113 s, 3.4 GB |
+| `tests/GapUnblockQA8` | 6 types | 436 s, 6.4 GB | 118 s, 4.1 GB |
+| `tests/GapDeviceVA5` | 6 types | 464 s, 9.3 GB | 153 s, 6.5 GB |
+
+With the vocabulary of the third checkpoints (at the merge): `tests/GapCatU8` 49 s, 2.3 GB; `tests/GapCatJD17` 191 s, 5.2 GB;
+`tests/GapDeviceVA5` 180 s, 7.3 GB; `tests/GapDeviceJE43` 390 s, 7.1 GB (1370 s, 11.8 GB before); `tests/GapCatJD36`, `tests/GapSortJF37`,
+`tests/GapSortJF37B` 7.2 to 7.3 GB; `tests/GapOrder` (18 types) 974 s, 7.6 GB. These are still above 6 GB.
+
+* Of the 716 s of `tests/GapCatU8`, 495 s were the check of the lists of `Fields.select`. The
+  kernel walked 70 to 90 nested `++` again for every part of 700 entries, so a list that is
+  nearly empty cost as much as a long one (`constIncl`, 77 s). The check grew with the square of
+  the vocabulary. Each list is now checked in the pieces it is put together from (`kernelPieces`
+  in `Leanify/Meta.lean`), each piece once.
+* The vocabulary of the field `types` is the same for every article of that field alone. It is
+  checked once, in the module `LeanifyAudited/Types.lean` (four to six minutes with two threads),
+  and the audits import the theorem. An article that names a further field still checks its own
+  vocabulary (`tests/GapCuratedQT8`: 382 s, 3.6 GB).
+* A selection of more than eight fields (`math`, the default) has its lists checked whole, as before (`Literals.pieces`). It has
+  some hundred pieces in each list, the kernel finds the place of each field from all the fields before it, and a piece costs
+  up to 15 s: `tests/Default` took 2730 s with the pieces and takes 434 s without them (403 s before, 4.6 GB each time).
+* A reading of the entries at a type gives only what it adds (`Vocab.addedFor`); the state is
+  put together once for a sentence (`Vocab.withAdded`). The phrases written for every type are
+  looked up by the first two letters of their first word (`PhraseTree`): this lookup
+  passes over a new entry unless it begins with such a word.
+* What still grows: a bound type adds 550 entries or more to the state (1050 for a commutative
+  ring), and every entry written for every type costs the kernel 12 to 19 unfoldings at each
+  such reading, also when it is rejected. Each claim of a result reads the hypotheses of the
+  result again, against the state with all of these entries. In `tests/GapDeviceJE43` the steps
+  of the claims cost three times what the step of the hypotheses does. Keep the results of such
+  an article short, or bind fewer types in one.
+* Tried and not kept: the same lookup by words for the entries of the state (`Vocab.nouns`,
+  `mods`, `notions`), extended whenever a type is bound. The steps of claims took up to 28% less
+  memory, but the steps that bind types, which are the peaks, took more: `tests/GapCatU8` 2.7 GB
+  for 2.2, `tests/GapCatJD17` 5.3 GB for 4.8. It may pay if the keys of the added entries are
+  computed with the vocabulary, as `EntryInfo` is (not measured).
 
 CI plans the audits by their measured costs (`tests/audit-costs.txt`, the artifact
 `audit-costs-K` of each audit job), stops an audit that needs more than its share of the

@@ -1,0 +1,26 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): the types of topology, geometry, analysis and measure theory that entries of the ledger need (checkpoint 27, batch JB27)
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Convex sets and cones}
+
+\begin{lemma}\label{quadpt}
+Let $x$ be a point of a Euclidean quadrant. Then $x$ is coordinatewise nonnegative.
+\end{lemma}
+
+\begin{lemma}\label{body}
+Let $X$ be a normed space and let $B$ be a convex body in $X$. Then $B$ is closed.
+\end{lemma}
+
+\begin{lemma}\label{coneface}
+Let $X$ be a normed space and let $F$ be a face of a pointed cone in $X$. Then $F$ is contained in its cone.
+\end{lemma}
+
+\end{document}

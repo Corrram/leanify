@@ -1,0 +1,7 @@
+tests/GapMachineControlData/article.tex:8:35: info: claim 0: \forall x\in \operatorname{StackConfigurationData},\ \operatorname{StackRecordConfiguration}(\operatorname{StackMachineRecord}(x))=x
+tests/GapMachineControlData/article.tex:12:35: info: claim 1: \forall x\in \operatorname{StackConfigurationData},\ \operatorname{StackStopConfiguration}(\operatorname{StackStopConfiguration}(x))=\operatorname{StackStopConfiguration}(x)
+tests/GapMachineControlData/article.tex:16:34: info: claim 2: \forall x\in \operatorname{TapeConfigurationData},\ \operatorname{TapeRecordConfiguration}(\operatorname{TapeMachineRecord}(x))=x
+tests/GapMachineControlData/article.tex:20:34: info: claim 3: \forall x\in \operatorname{TapeConfigurationData},\ \operatorname{TapeStopConfiguration}(\operatorname{TapeStopConfiguration}(x))=\operatorname{TapeStopConfiguration}(x)
+tests/GapMachineControlData/article.tex: 0 definitions, 4 claims
+  results: 8 compiled, 0 failed, 0 prose (of 8)
+  all: 8 compiled, 0 failed, 0 prose (of 8)

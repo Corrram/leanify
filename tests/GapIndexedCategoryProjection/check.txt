@@ -1,0 +1,4 @@
+tests/GapIndexedCategoryProjection/article.tex:10:144: info: claim 0: \forall X\in \mathrm{Type},\ \operatorname{SmallCategory}(X)\Rightarrow \forall y\in \operatorname{JFIDCoGrothendieckBaseOf}(X),\ \forall z\in \operatorname{JFIDCoGrothendieckOf}(X)\text{ with }\operatorname{IDCoGrothendieckFor}(y)(z),\ \operatorname{IxCtPrQProject}(z)=\operatorname{IDCoGrothendieckBaseObject}(z)
+tests/GapIndexedCategoryProjection/article.tex: 0 definitions, 1 claims
+  results: 3 compiled, 0 failed, 0 prose (of 3)
+  all: 3 compiled, 0 failed, 0 prose (of 3)

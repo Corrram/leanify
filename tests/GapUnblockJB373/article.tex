@@ -1,0 +1,30 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): the types of topology, geometry, analysis and measure theory that entries of the ledger need (checkpoint 101, batch JB101)
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Constant maps and scaling}
+
+\begin{lemma}\label{nullary}
+Let $K$ be a field and let $p$ be a nullary map datum over $K$. Then the nullary alternating image of $p$ equals the constant alternating map of $p$.
+\end{lemma}
+
+\begin{lemma}\label{constant}
+Let $K$ be a field and let $p$ be a nullary map datum over $K$. Then the indexed multilinear inclusion of the constant alternating map of $p$ equals the nullary multilinear image of $p$.
+\end{lemma}
+
+\begin{lemma}\label{scaling}
+Let $K$ be a field and let $p$ be an alternating scaling datum over $K$. Then the indexed multilinear inclusion of the scaled alternating map of $p$ equals the scaled multilinear map of $p$.
+\end{lemma}
+
+\begin{lemma}\label{span}
+Let $K$ be a field and let $p$ be an alternating scaling datum over $K$. Then $p$ is valued in the span of its vector.
+\end{lemma}
+
+\end{document}

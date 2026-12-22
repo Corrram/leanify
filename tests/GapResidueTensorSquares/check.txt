@@ -1,0 +1,6 @@
+tests/GapResidueTensorSquares/article.tex:8:37: info: claim 0: \forall x\in \operatorname{JBTensorFieldSquare},\ \operatorname{JBTensorFieldSquareProperty}(x)
+tests/GapResidueTensorSquares/article.tex:12:44: info: claim 1: \forall x\in \operatorname{JBPointFieldTensor},\ \operatorname{JBPointFieldTensorProperty}(x)
+tests/GapResidueTensorSquares/article.tex:16:40: info: claim 2: \forall x\in \operatorname{JBFieldTensorCongr},\ \operatorname{JBFieldTensorCongrProperty}(x)
+tests/GapResidueTensorSquares/article.tex: 0 definitions, 3 claims
+  results: 6 compiled, 0 failed, 0 prose (of 6)
+  all: 6 compiled, 0 failed, 0 prose (of 6)

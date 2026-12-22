@@ -1,0 +1,6 @@
+tests/GapUnblockJB100/article.tex:15:83: info: claim 0: \forall x\in \operatorname{JBTwoTruncatedOf},\ \forall y\in \operatorname{JBTruncEdgeOf}\text{ with }\operatorname{truncEdgeIn}(x)(y),\ \operatorname{hoVertexIn}(x)(\operatorname{hoSource}(y))
+tests/GapUnblockJB100/article.tex:19:99: info: claim 1: \forall x\in \operatorname{JBTwoTruncatedOf},\ \forall y\in \operatorname{JBTruncTriangleOf}\text{ with }\operatorname{truncTriangleIn}(x)(y),\ \operatorname{truncEdgeIn}(x)(\operatorname{truncDiagonal}(y))
+tests/GapUnblockJB100/article.tex:23:83: info: claim 2: \forall x\in \operatorname{JBTwoTruncatedOf},\ \forall y\in \operatorname{JBTruncPathOf}\text{ with }\operatorname{truncPathIn}(x)(y),\ \operatorname{hoVertexIn}(x)(\operatorname{truncStart}(y))
+tests/GapUnblockJB100/article.tex: 0 definitions, 3 claims
+  results: 6 compiled, 0 failed, 0 prose (of 6)
+  all: 6 compiled, 0 failed, 0 prose (of 6)

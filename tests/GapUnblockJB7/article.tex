@@ -1,0 +1,38 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): the types of topology, geometry, analysis and measure theory that entries of the ledger need (round 1, batch JB1)
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Types of geometry, analysis and measure theory}
+
+\begin{lemma}\label{convexweights}
+Let $I$ be a set. Let $w$ be a system of convex weights on $I$. Let $i\in I$. Then $0\le w(i)\le1$.
+\end{lemma}
+
+\begin{lemma}\label{convexfamily}
+Let $I$ be a set. Let $w$ be a system of convex weights on $I$. Let $X$ be a nonempty real convex space. Let $c\in X$ and let $f\colon I\to X$ be a map with $f(i)=c$ for every $i\in I$. Then the convex combination of the family $f$ with the weights $w$ is $c$.
+\end{lemma}
+
+\begin{lemma}\label{convexbarycenter}
+Let $I$ be a set. Let $w$ be a system of convex weights on $I$. Let $X$ be a nonempty real convex space. Let $f\colon I\to X$ be a map. Let $u$ be the image of the convex weights $w$ under $f$. Let $b$ be the barycenter of the convex weights $u$. Then $b$ is the convex combination of the family $f$ with the weights $w$.
+\end{lemma}
+
+\begin{lemma}\label{onepointcompact}
+Let $X$ be a topological space. Let $Y$ be a one-point compactification of $X$. Then $Y$ is compact.
+\end{lemma}
+
+\begin{lemma}\label{onepointinfinity}
+Let $X$ be a topological space. Let $Y$ be a one-point compactification of $X$. Let $z$ be the point at infinity of $Y$ over $X$. Let $x\in X$ and let $y$ be the point of $x$ in the one-point compactification $Y$. Then $y\ne z$.
+\end{lemma}
+
+\begin{lemma}\label{onepointextend}
+Let $X$ be a hausdorff topological space. Let $Y$ be a one-point compactification of $X$. Let $f\colon X\to\mathbb{R}$ be a map with $f(x)=0$ for every $x\in X$. Let $g$ be the extension of $f$ by zero to the one-point compactification $Y$. Let $y\in Y$. Then $g(y)=0$.
+\end{lemma}
+
+\end{document}

@@ -1,0 +1,6 @@
+tests/GapGradedCoefficientSums/article.tex:8:128: info: claim 0: \forall X\in \mathrm{Type},\ \operatorname{Ring}(X)\Rightarrow \forall y\in \operatorname{GradedAdditivePieces}(X),\ \forall z\in \operatorname{GradedZeroPoint}(X)\text{ with }\operatorname{GradedZeroPointBaseOf}(y)(z),\ \operatorname{GradedSumCoefficients}(\operatorname{GradedSumConstant}(z))=\operatorname{GradedZeroValue}(z)
+tests/GapGradedCoefficientSums/article.tex:12:122: info: claim 1: \forall X\in \mathrm{Type},\ \operatorname{Ring}(X)\Rightarrow \forall y\in \operatorname{GradedAdditivePieces}(X),\ \forall z\in \operatorname{GradedSumPoint}(X)\text{ with }\operatorname{GradedSumPointBaseOf}(y)(z),\ \operatorname{GradedVectorZero}(z)\Rightarrow \operatorname{GradedVectorZero}(\operatorname{GradedConvolutionSquare}(z))
+tests/GapGradedCoefficientSums/article.tex:16:126: info: claim 2: \forall X\in \mathrm{Type},\ \operatorname{Ring}(X)\Rightarrow \forall y\in \operatorname{GradedAdditivePieces}(X),\ \forall z\in \operatorname{GradedSumHom}(X)\text{ with }\operatorname{GradedSumHomBaseOf}(y)(z),\ \operatorname{GradedMapsLift}(\operatorname{GradedMapsRestrict}(z))=z
+tests/GapGradedCoefficientSums/article.tex: 0 definitions, 3 claims
+  results: 9 compiled, 0 failed, 0 prose (of 9)
+  all: 9 compiled, 0 failed, 0 prose (of 9)

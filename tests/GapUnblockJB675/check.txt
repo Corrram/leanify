@@ -1,0 +1,5 @@
+tests/GapUnblockJB675/article.tex:15:86: info: claim 0: \forall X\in \mathrm{Type},\ \operatorname{CStarAlgebra}(X)\Rightarrow \forall y\in \operatorname{JBLittleUnitaryOf}(X),\ \operatorname{unitaryChartSource}(y)
+tests/GapUnblockJB675/article.tex:19:86: info: claim 1: \forall X\in \mathrm{Type},\ \operatorname{CStarAlgebra}(X)\Rightarrow \operatorname{recoveredUnitary}=\operatorname{littleUnitaryValue}
+tests/GapUnblockJB675/article.tex: 0 definitions, 2 claims
+  results: 4 compiled, 0 failed, 0 prose (of 4)
+  all: 4 compiled, 0 failed, 0 prose (of 4)

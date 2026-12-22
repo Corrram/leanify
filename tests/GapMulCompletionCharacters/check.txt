@@ -1,0 +1,5 @@
+tests/GapMulCompletionCharacters/article.tex:8:138: info: claim 0: \forall X\in \mathrm{Type},\ \operatorname{CommMonoid}(X)\Rightarrow \forall Y\in \mathrm{Type},\ \operatorname{CommGroup}(Y)\Rightarrow \forall z\in \operatorname{MulCompletionMorph}(X)(Y),\ \operatorname{MulCompletionMorphRes}(\operatorname{MulCompletionMorphExt}(z))=z
+tests/GapMulCompletionCharacters/article.tex:12:168: info: claim 1: \forall X\in \mathrm{Type},\ \operatorname{CommMonoid}(X)\Rightarrow \forall Y\in \mathrm{Type},\ \operatorname{CommGroup}(Y)\Rightarrow \forall z\in \operatorname{MulCompletionMorph}(X)(Y),\ \forall s\in X,\ \operatorname{MulCompletionMorphLiftVal}(z)(\operatorname{MulCompletionMorphOf}(s))=\operatorname{MulCompletionMorphVal}(z)(s)
+tests/GapMulCompletionCharacters/article.tex: 0 definitions, 2 claims
+  results: 7 compiled, 0 failed, 0 prose (of 7)
+  all: 7 compiled, 0 failed, 0 prose (of 7)

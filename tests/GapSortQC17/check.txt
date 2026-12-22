@@ -1,0 +1,8 @@
+tests/GapSortQC17/article.tex:15:66: info: claim 0: \forall X\in \mathrm{Type},\ \forall y\in \operatorname{QCGrammarOf}(X),\ \operatorname{GrammarLanguage}(\operatorname{GrammarReverse}(y))=\operatorname{LanguageReverse}(\operatorname{GrammarLanguage}(y))
+tests/GapSortQC17/article.tex:19:66: info: claim 1: \forall X\in \mathrm{Type},\ \forall y\in \operatorname{QCGrammarOf}(X),\ \operatorname{LanguageIsContextFree}(\operatorname{GrammarLanguage}(y))
+tests/GapSortQC17/article.tex:23:141: info: claim 2: \forall X\in \mathrm{Type},\ \forall Y\in \mathrm{Type},\ \forall z\in X\to Y,\ \forall s\in \operatorname{QCRegexOf}(X),\ \forall t\text{ with }t=\operatorname{RegexMatches}(s),\ \operatorname{RegexMatches}(\operatorname{RegexMap}(s)(z))=\operatorname{LanguageMap}(t)(z)
+tests/GapSortQC17/article.tex:27:155: info: claim 3: \forall X\in \mathrm{Type},\ \forall y\in \operatorname{QCRegexOf}(X),\ \forall z\in X,\ \forall s\in \operatorname{List}(X),\ \forall t\text{ with }t=\operatorname{RegexMatches}(\operatorname{RegexDeriv}(y)(z)),\ t=\operatorname{RegexMatches}(\operatorname{RegexDeriv}(y)(z))
+tests/GapSortQC17/article.tex:31:115: info: claim 4: \forall X\in \mathrm{Type},\ \forall y\in X\to X\to \mathrm{Prop},\ \forall z\in \operatorname{QCOrdinalOf}(\mathbb{R}),\ \operatorname{IsWellOrderRel}(y)\Rightarrow z=\operatorname{OrderTypeRel}(y)\Rightarrow \operatorname{OrdCard}(z)=\operatorname{CardMk}(s\mapsto \top)
+tests/GapSortQC17/article.tex: 0 definitions, 5 claims
+  results: 11 compiled, 0 failed, 0 prose (of 11)
+  all: 11 compiled, 0 failed, 0 prose (of 11)

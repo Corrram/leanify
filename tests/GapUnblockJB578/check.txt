@@ -1,0 +1,5 @@
+tests/GapUnblockJB578/article.tex:15:88: info: claim 0: \forall X\in \mathrm{Type},\ \operatorname{CommRing}(X)\Rightarrow \operatorname{dependentCoordinate}=\operatorname{dependentFiber}
+tests/GapUnblockJB578/article.tex:19:88: info: claim 1: \forall X\in \mathrm{Type},\ \operatorname{CommRing}(X)\Rightarrow \forall y\in \operatorname{JBDependentBasisOf}(X),\ \operatorname{dependentSplit}(y)
+tests/GapUnblockJB578/article.tex: 0 definitions, 2 claims
+  results: 4 compiled, 0 failed, 0 prose (of 4)
+  all: 4 compiled, 0 failed, 0 prose (of 4)

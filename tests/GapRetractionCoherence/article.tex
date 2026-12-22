@@ -1,0 +1,29 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+\section{Retractions, equivalences and adjunctions}
+
+\begin{lemma}\label{squares}
+Let $B$ be a bicategory and let $A$ be a one-cell retraction in $B$.
+Then $A$ is coherent on the retraction squares.
+\end{lemma}
+
+\begin{lemma}\label{forward}
+Let $B$ be a bicategory and let $A$ be a bicategorical equivalence in $B$.
+Then $A$ is triangular at the forward cell.
+\end{lemma}
+
+\begin{lemma}\label{left}
+Let $B$ be a bicategory and let $f$ be a one-cell in $B$.
+Let $A$ be a chosen left adjoint of $f$. Then $A$ is triangular at the left adjoint.
+\end{lemma}
+
+\begin{lemma}\label{right}
+Let $B$ be a bicategory and let $f$ be a one-cell in $B$.
+Let $A$ be a chosen right adjoint of $f$. Then $A$ is triangular at the left adjoint.
+\end{lemma}
+
+\end{document}

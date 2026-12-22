@@ -1,0 +1,50 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): the types of topology, geometry, analysis and measure theory that entries of the ledger need (checkpoint 3, batch JB3)
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Types of geometry, analysis and measure theory}
+
+\begin{lemma}\label{manifoldlrs}
+Let $M$ and $N$ be smooth manifolds. Let $f\colon M\to N$ be a diffeomorphism. Then $f$ is a homeomorphism.
+\end{lemma}
+
+\begin{lemma}\label{manifoldlrsmap}
+Let $M$ and $N$ be smooth manifolds. Let $f\colon M\to N$ be a diffeomorphism. Then the morphism of locally ringed spaces of smooth functions induced by $f$ is an open immersion.
+\end{lemma}
+
+\begin{lemma}\label{diffeolocal}
+Let $M$ and $N$ be smooth manifolds. Let $f\colon M\to N$ be a map. Then $f$ is a diffeomorphism if and only if $f$ is bijective and $f$ is locally diffeomorphic.
+\end{lemma}
+
+\begin{lemma}\label{pshopeniso}
+Let $X$ and $Y$ be presheafed spaces of commutative rings. Let $f\colon X\to Y$ be a morphism. If $f$ is an isomorphism, then $f$ is an open immersion.
+\end{lemma}
+
+\begin{lemma}\label{pshopencomp}
+Let $X$, $Y$ and $Z$ be presheafed spaces of commutative rings. Let $f\colon X\to Y$ be a morphism. Let $g\colon Y\to Z$ be a morphism. If $f$ is an open immersion and $g$ is an open immersion, then $g\circ f$ is an open immersion.
+\end{lemma}
+
+\begin{lemma}\label{pshopenepi}
+Let $X$ and $Y$ be presheafed spaces of commutative rings. Let $f\colon X\to Y$ be an open immersion. If the underlying continuous map of $f$ is an epimorphism, then $f$ is an isomorphism.
+\end{lemma}
+
+\begin{lemma}\label{pshgamma}
+Let $X$ and $Y$ be presheafed spaces of commutative rings. Let $f\colon X\to Y$ be a morphism. If $f$ is an isomorphism, then the morphism of global sections induced by $f$ is an isomorphism.
+\end{lemma}
+
+\begin{lemma}\label{pshrestrict}
+Let $X$ be a presheafed space of commutative rings. Let $U$ be an open set of $X$. Then the inclusion of the open subspace on $U$ is an open immersion.
+\end{lemma}
+
+\begin{lemma}\label{pshconst}
+Let $X$ be an object of the category of topological spaces. Let $R$ be an object of the category of commutative rings. Then the ring of global sections of the space $X$ with the constant presheaf $R$ equals $R$.
+\end{lemma}
+
+\end{document}

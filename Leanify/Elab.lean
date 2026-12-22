@@ -87,6 +87,14 @@ structure Claim where
   result and of the sentence; an empty one: a variable without a letter of the article). For
   the Lean statement, which names its variables by them; they say nothing about the claim. -/
   vars : List Codes := []
+  /-- Of a claim of a result: what the result says of objects that the claim does not use, and of
+  which the claim has nothing (`Let $z\in\mathbb{R}$ with $z^2<0$.` before `Then $1=1$.`): the
+  letters, with the sentence of a hypothesis (`0`: the sentence that binds the letter; `n + 1`:
+  the sentence `n`). `none`: not known. For the findings only (`Doc.unusedHyps`); it says nothing
+  about the claim. -/
+  without : Option (List (Nat × List Codes)) := none
+  /-- Sentence indices of explicit hypotheses wrapped around this clause. -/
+  hypothesisSources : List Nat := []
   deriving DecidableEq, Repr, Lean.ToExpr, Inhabited
 
 structure Err where
@@ -689,7 +697,7 @@ def addGlob (g : Glob) (v : Tm) : M Nat := do
     let v := if v.typed then v.dropUniv 4096 else v
     -- (a definition is stated with the structures of its types, not with their properties)
     if let some p := (st.vocab.propsMissing [] v).head? then
-      let cname := ((p.conApp.map (·.1)).bind fun j => (st.vocab.tycons[j]?).map (·.name)).getD w!"property"
+      let cname := ((p.conApp.map (·.1)).bind fun j => (st.vocab.tycon? j).map (·.name)).getD w!"property"
       fail E.finding (w!"a word of this definition is said of a type with the property `" ++ cname ++
         w!"`: a definition is made for the structures of its types; state the notion in a result that names the property")
     set { st with globs := st.globs ++ [g], values := st.values ++ [v] }
@@ -711,14 +719,14 @@ structure EndsConsts where
   comps : List Nat
 
 def endsConsts (V : Vocab) : Option EndsConsts := do
-  let g ← V.constIncl.findIdx? (· == w!"guard")
-  let g2 ← V.constIncl.findIdx? (· == w!"guard2")
-  let s ← match V.consts.getD g .prop with
+  let g ← V.role? w!"guard"
+  let g2 ← V.role? w!"guard2"
+  let s ← match (V.const? g).getD .prop with
     | .fn s _ => some s
     | _ => none
   let comps := (V.generic.methods.filter fun m => m.op == .fn w!"\\circ" && m.ty == s &&
-    V.consts.getD m.const .prop == .fn s (.fn s s)).map (·.const)
-  pure { guard := g, guard2 := g2, ident := V.constIncl.findIdx? (· == w!"identity"), comps }
+    (V.const? m.const).getD .prop == .fn s (.fn s s)).map (·.const)
+  pure { guard := g, guard2 := g2, ident := V.role? w!"identity", comps }
 
 /-- The source and the target of a morphism that a hypothesis of the variable `loc 0` names
 (`source(f)(X) ∧ target(f)(Y)`, as the translator binds it, `f : X ⟶ Y`): where both are there
@@ -803,6 +811,30 @@ def endsClash (R : EndsConsts) (env : List (Option (Tm × Tm))) : Tm → Option 
   | .cases c v r => endsClash R env c <|> endsClash R env v <|> endsClash R env r
   | _ => none
 
+/-- Are the objects of the category `t` of the vocabulary in `Type 1`: the groups (`.tcon k`), the
+modules over `R` (`.tapp (.tcon k) R`)? Not those of a category made from a category (the cochain
+complexes in `C`): the constant of the role `built class` that makes it one asks that of `C`. -/
+def largeCategory (V : Vocab) (cat : Nat) (t : Ty) : Bool :=
+  match t with
+  | .tcon _ => true
+  | .tapp (.tcon k) _ => V.roles.any fun (r, i) => r == w!"built class" &&
+      (match (V.const? i).getD .prop with
+       | .tapp (.tcon c) (.tapp (.tcon k') (.par 0)) => c == cat && k == k'
+       | _ => false) && !(V.needs i).contains (.tapp (.tcon cat) (.par 0))
+  | _ => false
+
+/-- Does the term need a functor category whose functors start at a large category that the article
+names? The natural transformations of such functors are in `Type 1` too, and the categories of the
+vocabulary have their morphisms in `Type`. -/
+def transformsLarge (V : Vocab) (t : Tm) : Bool :=
+  match (V.role? w!"functor op").bind fun i => match (V.const? i).getD .prop with
+    | .fn (.tapp (.tapp (.tcon k) _) _) _ => some k
+    | _ => none with
+  | none => false
+  | some k => (V.needsOf t).any fun c => match c with
+    | .tapp (.tcon cat) (.tapp (.tapp (.tcon k') a) _) => k == k' && largeCategory V cat a
+    | _ => false
+
 /-- Whether a term binds a variable of a structure type (`Ty.tapp`), as a morphism of a
 category is: only then does `addClaim` look for the constants of `endsConsts`. -/
 def bindsTapp : Tm → Bool
@@ -843,13 +875,19 @@ def addClaim (c : Claim) : M Nat := do
   -- (a constant that needs a property of a type, `IsDomain R`: a binder in force or a
   -- hypothesis of the claim states it)
   let V := st.vocab
-  if let some p := (V.propsMissing closedBody.insts closedBody).head? then
-    let cname := ((p.conApp.map (·.1)).bind fun j => (V.tycons[j]?).map (·.name)).getD w!"property"
+  -- (or, of a category that the article names, the vocabulary)
+  let known : List Ty := (V.tyClasses.filter fun e => match e.1 with | .tcon _ | .tapp _ _ => true | _ => false).flatMap (·.2)
+  if let some p := (V.propsMissing (closedBody.insts ++ known) closedBody).head? then
+    let cname := ((p.conApp.map (·.1)).bind fun j => (V.tycon? j).map (·.name)).getD w!"property"
     let tname : Codes := match p.conApp.bind (·.2.getLast?) with
       | some (.tvar n) => (((st.tyVars[n]?).map (·.1)).map (w!"$" ++ · ++ w!"$")).getD w!"the type"
       | _ => w!"the type"
     fail E.finding (w!"a word of this sentence is said of a type with the property `" ++ cname ++ w!"`, which the sentence does not state of " ++
       tname ++ w!": state it where the type is bound (Let … be a …) or as a hypothesis (If … is …)")
+  unless known.isEmpty do
+    if transformsLarge V closedBody then
+      fail E.finding (w!"the natural transformations between functors that start at a category of the vocabulary (the category of groups) " ++
+        w!"are too many for a type of the vocabulary: let the functors start at a category of the article (Let $C$ be a category)")
   let c := if typed then { c with body := closedBody, vars := closedVars } else c
   set { st with claims := st.claims ++ [c], closedKinds := st.closedKinds ++ closed }
   pure st.claims.length
@@ -983,9 +1021,9 @@ def inducedOnDomain (tx : Ty) (setPred : Option Tm) : M (List (Ty × Nat)) := do
   let st ← get
   let V := st.vocab
   let have_ := V.classesAt (st.tyVars.map (·.2)) tx
-  let cands : List (Ty × Nat) := (V.constIncl.zipIdx.filterMap fun ((r, i) : Codes × Nat) =>
+  let cands : List (Ty × Nat) := (V.roles.filterMap fun ((r, i) : Codes × Nat) =>
     if r != w!"induced" && r != w!"induced carrier" then none else
-    match (V.constNeeds.lookup i).getD [] with
+    match V.needs i with
     | [c0, c1] =>
       -- (a class of one type, on both sides: the same structure)
       match c0.conApp, c1.conApp with
@@ -993,8 +1031,8 @@ def inducedOnDomain (tx : Ty) (setPred : Option Tm) : M (List (Ty × Nat)) := do
         if c != c' || !V.givesClass have_ (c1.instPars [.par 0, tx]) then none else
         if r == w!"induced" then some (c0, i) else
         -- (the set carries the structure: its binder says so)
-        let carrier := V.constIncl.zipIdx.any fun ((r', j) : Codes × Nat) => r' == w!"carrier" &&
-          ((V.constNeeds.lookup j).getD []).any (fun n => (n.conApp.map (·.1)) == some c) &&
+        let carrier := V.roles.any fun ((r', j) : Codes × Nat) => r' == w!"carrier" &&
+          (V.needs j).any (fun n => (n.conApp.map (·.1)) == some c) &&
           (setPred.any fun p => namesConst j 64 p)
         if carrier then some (c0, i) else none
       | _, _ => none
@@ -1013,8 +1051,8 @@ def bindType (name : Codes) (cls : List Ty) (props : List Ty := []) : M Nat := d
     | 92 :: 64 :: 83 :: setName => do
       let st ← get
       let V := st.vocab
-      let incl : Option Nat := (V.constIncl.findIdx? (· == w!"inclusion")).bind fun i =>
-        (((V.constNeeds.lookup i).getD []).head?.bind (·.conApp)).map (·.1)
+      let incl : Option Nat := (V.role? w!"inclusion").bind fun i =>
+        ((V.needs i).head?.bind (·.conApp)).map (·.1)
       let tx? : Option Ty := cls.findSome? fun c => match c.conApp with
         | some (c', [s, _]) => if some c' == incl then some s else none
         | _ => none
@@ -1031,14 +1069,15 @@ def bindType (name : Codes) (cls : List Ty) (props : List Ty := []) : M Nat := d
     | some (_, n) => pure n
     | none =>
       let n := st.tyVars.length
-      let V := st.vocab.instancesAt (.tvar n) (at_ n)
-      -- (and the entries about types built from two types, `Matrix I I R`, at the pairs of
-      -- this type with each type bound before it)
-      let V := V.pairsAt ((st.tyVars.map (·.2)) ++ [at_ n]) n
-      -- (and the entries about a matrix and a map, with this type as the third for the maps
-      -- read before it)
-      let V := st.tyMaps.foldl (fun (V : Vocab) e =>
-        V.pairMapsAt ((st.tyVars.map (·.2)) ++ [at_ n]) e.2.1 e.2.2 [n]) V
+      let V := st.vocab
+      let classes := (st.tyVars.map (·.2)) ++ [at_ n]
+      let V := V.withAdded ([V.addedFor V.generic [.tvar n] (at_ n)] ++
+        -- (and the entries about types built from two types, `Matrix I I R`, at the pairs of
+        -- this type with each type bound before it)
+        V.pairsAt classes n ++
+        -- (and the entries about a matrix and a map, with this type as the third for the maps
+        -- read before it)
+        st.tyMaps.flatMap fun e => V.pairMapsAt classes e.2.1 e.2.2 [n])
       set { st with tyVars := st.tyVars ++ [(name, at_ n)], vocab := V }
       pure n
   -- (the properties are those of this binder: another binder of the letter states its own)
@@ -1058,57 +1097,63 @@ def ensureMaps (t : Ty) : M Unit := do
     | _ => t
   let .fn a b := t | pure ()
   let st ← get
-  let bound (u : Ty) : Bool := match u with | .tvar _ => true | _ => false
+  -- (also a category of the vocabulary that the article has named, `ensureCategory`)
+  let bound (u : Ty) : Bool := match u with
+    | .tvar _ => true
+    | .tcon _ | .tapp _ _ => st.vocab.tyClasses.any fun e => e.1 == u
+    | _ => false
   if !bound a then return
   if !(bound b || st.vocab.tyClasses.any fun e => e.1 == b) then return
   if st.tyMaps.any fun e => e.2.1 == a && e.2.2 == b then return
   let classes := st.tyVars.map fun (e : Codes × List Ty) => e.2
-  let V := st.vocab.withMaps classes a b
-  -- (two modules over the same ring or field: the entries about the maps between them that
-  -- name the scalars, a third type, are read with it)
-  let scalars (t : Ty) : List Ty := (V.classesAt classes t).filterMap fun c => match c.conApp with
-    | some (k, [s, _]) => if ((V.tycons[k]?).map (·.args)) == some [.par 1] then some s else none
-    | _ => none
-  -- (also the scalars of one of them alone: a family of vectors `ι → V` over `K`, a map
-  -- from a field to a normed space over it)
-  let common := ((scalars a) ++ (scalars b)).eraseDups.filter fun s => s != a && s != b
-  let V := common.foldl (fun (V : Vocab) s =>
-    V.instancesFor [a, b, s] (V.classesAt classes a ++ V.classesAt classes b ++ V.classesAt classes s)) V
-  -- (two maps from one type: the entries about a map that name a second map from its domain
-  -- are read with the target of the other as the third type, `$f$ is monovarying with $g$`)
-  let others := ((st.tyMaps.filter fun e => e.2.1 == a && e.2.2 != b).map (·.2.2)).eraseDups.filter fun c =>
-    c != a && !common.contains c
-  let V := others.foldl (fun (V : Vocab) c =>
-    let cl := V.classesAt classes a ++ V.classesAt classes b ++ V.classesAt classes c
-    (V.instancesFor [a, b, c] cl).instancesFor [a, c, b] cl) V
-  -- (two maps one after the other, `$f\colon X\to Y$` and `$g\colon Y\to Z$`: the entries
-  -- about a map that name a map from its target are read with the target of that map as the
-  -- third type, `$f$ is exact before $g$`)
-  let after := ((st.tyMaps.filter fun e => e.2.1 == b && e.2.2 != a && e.2.2 != b).map (·.2.2)).eraseDups.filter fun c =>
-    !common.contains c && !others.contains c
-  let V := after.foldl (fun (V : Vocab) c =>
-    V.instancesFor [a, b, c] (V.classesAt classes a ++ V.classesAt classes b ++ V.classesAt classes c)) V
-  let before := ((st.tyMaps.filter fun e => e.2.2 == a && e.2.1 != a && e.2.1 != b).map (·.2.1)).eraseDups.filter fun z =>
-    (match z with | .tvar _ => true | _ => false)
-  let V := before.foldl (fun (V : Vocab) z =>
-    V.instancesFor [z, a, b] (V.classesAt classes z ++ V.classesAt classes a ++ V.classesAt classes b)) V
-  -- (a map and a matrix: the entries about a matrix that name a map of its coefficients or of
-  -- its indices, with each other type as the third, `Vocab.pairMapsAt`)
-  let V := V.pairMapsAt classes a b (List.range classes.length)
-  -- (entries of four types, `Vocab.foursAt`: two maps between four types that the article
-  -- binds, `$f\colon X\to Y$` and `$g\colon Z\to W$`, in both orders; and two maps from one
-  -- type into two types over the same scalars, with the scalars as the fourth,
-  -- `$m\colon I\to M$` and `$n\colon I\to N$` for two modules over `R`)
-  let isT (u : Ty) : Bool := match u with | .tvar _ => true | _ => false
-  let two : List (List Ty) := if a == b then [] else (st.tyMaps.flatMap fun e =>
-    let c := e.2.1
-    let d := e.2.2
-    if isT c && c != a && c != b && d != a && d != b && c != d then [[c, d, a, b], [a, b, c, d]] else []).eraseDups
-  let withScalars : List (List Ty) := others.flatMap fun c =>
-    ((scalars b).filter fun s => (scalars c).contains s && s != a && s != b && s != c).flatMap fun s =>
-      [[a, b, c, s], [a, c, b, s]]
-  let V := V.foursAt classes (two ++ withScalars)
-  set { st with tyMaps := st.tyMaps ++ [(st.tyVars.length, a, b)], vocab := V }
+  let V := st.vocab
+  let added : List Vocab.Added :=
+    let maps := [V.mapsAt classes a b]
+    -- (two modules over the same ring or field: the entries about the maps between them that
+    -- name the scalars, a third type, are read with it)
+    let scalars (t : Ty) : List Ty := (V.classesAt classes t).filterMap fun c => match c.conApp with
+      | some (k, [s, _]) => if ((V.tycon? k).map (·.args)) == some [.par 1] then some s else none
+      | _ => none
+    -- (also the scalars of one of them alone: a family of vectors `ι → V` over `K`, a map
+    -- from a field to a normed space over it)
+    let common := ((scalars a) ++ (scalars b)).eraseDups.filter fun s => s != a && s != b
+    let overScalars := common.map fun s =>
+      V.addedFor V.generic [a, b, s] (V.classesAt classes a ++ V.classesAt classes b ++ V.classesAt classes s)
+    -- (two maps from one type: the entries about a map that name a second map from its domain
+    -- are read with the target of the other as the third type, `$f$ is monovarying with $g$`)
+    let others := ((st.tyMaps.filter fun e => e.2.1 == a && e.2.2 != b).map (·.2.2)).eraseDups.filter fun c =>
+      c != a && !common.contains c
+    let fromOne := others.flatMap fun c =>
+      let cl := V.classesAt classes a ++ V.classesAt classes b ++ V.classesAt classes c
+      [V.addedFor V.generic [a, b, c] cl, V.addedFor V.generic [a, c, b] cl]
+    -- (two maps one after the other, `$f\colon X\to Y$` and `$g\colon Y\to Z$`: the entries
+    -- about a map that name a map from its target are read with the target of that map as the
+    -- third type, `$f$ is exact before $g$`)
+    let after := ((st.tyMaps.filter fun e => e.2.1 == b && e.2.2 != a && e.2.2 != b).map (·.2.2)).eraseDups.filter fun c =>
+      !common.contains c && !others.contains c
+    let afterThis := after.map fun c =>
+      V.addedFor V.generic [a, b, c] (V.classesAt classes a ++ V.classesAt classes b ++ V.classesAt classes c)
+    let before := ((st.tyMaps.filter fun e => e.2.2 == a && e.2.1 != a && e.2.1 != b).map (·.2.1)).eraseDups.filter fun z =>
+      (match z with | .tvar _ => true | _ => false)
+    let beforeThis := before.map fun z =>
+      V.addedFor V.generic [z, a, b] (V.classesAt classes z ++ V.classesAt classes a ++ V.classesAt classes b)
+    -- (a map and a matrix: the entries about a matrix that name a map of its coefficients or of
+    -- its indices, with each other type as the third, `Vocab.pairMapsAt`)
+    let matrices := V.pairMapsAt classes a b (List.range classes.length)
+    -- (entries of four types, `Vocab.foursAt`: two maps between four types that the article
+    -- binds, `$f\colon X\to Y$` and `$g\colon Z\to W$`, in both orders; and two maps from one
+    -- type into two types over the same scalars, with the scalars as the fourth,
+    -- `$m\colon I\to M$` and `$n\colon I\to N$` for two modules over `R`)
+    let isT (u : Ty) : Bool := match u with | .tvar _ => true | _ => false
+    let two : List (List Ty) := if a == b then [] else (st.tyMaps.flatMap fun e =>
+      let c := e.2.1
+      let d := e.2.2
+      if isT c && c != a && c != b && d != a && d != b && c != d then [[c, d, a, b], [a, b, c, d]] else []).eraseDups
+    let withScalars : List (List Ty) := others.flatMap fun c =>
+      ((scalars b).filter fun s => (scalars c).contains s && s != a && s != b && s != c).flatMap fun s =>
+        [[a, b, c, s], [a, c, b, s]]
+    maps ++ overScalars ++ fromOne ++ afterThis ++ beforeThis ++ matrices ++ V.foursAt classes (two ++ withScalars)
+  set { st with tyMaps := st.tyMaps ++ [(st.tyVars.length, a, b)], vocab := V.withAdded added }
 
 /-- A family of maps from `a` to `b` indexed by `i` is read (`Let $(f_i)_{i\in I}$ be a family
 of maps from $X$ to $Y$.`): the entries of the vocabulary written for three types, a family
@@ -1123,22 +1168,23 @@ def ensureMapFamily (i a b : Ty) : M Unit := do
   let st ← get
   let classes := st.tyVars.map fun (e : Codes × List Ty) => e.2
   let V := st.vocab
-  let V := V.instancesFor [i, a, b] (V.classesAt classes i ++ V.classesAt classes a ++ V.classesAt classes b)
-  -- (a family of maps between types over the same scalars as its indices, a map of two
-  -- arguments `E → F → G` of three modules over `R`: the entries of four types about it are
-  -- read with the scalars as the fourth, `Vocab.foursAt`)
-  let scalars (t : Ty) : List Ty := (V.classesAt classes t).filterMap fun c => match c.conApp with
-    | some (k, [s, _]) => if ((V.tycons[k]?).map (·.args)) == some [.par 1] then some s else none
-    | _ => none
-  let ss := ((scalars i).filter fun s => (scalars a).contains s && (scalars b).contains s &&
-    s != i && s != a && s != b).eraseDups
-  let V := V.foursAt classes (ss.map fun s => [i, a, b, s])
-  set { st with tyMaps := st.tyMaps ++ [(st.tyVars.length, Ty.fn i a, b)], vocab := V }
+  let added : List Vocab.Added :=
+    let family := V.addedFor V.generic [i, a, b] (V.classesAt classes i ++ V.classesAt classes a ++ V.classesAt classes b)
+    -- (a family of maps between types over the same scalars as its indices, a map of two
+    -- arguments `E → F → G` of three modules over `R`: the entries of four types about it are
+    -- read with the scalars as the fourth, `Vocab.foursAt`)
+    let scalars (t : Ty) : List Ty := (V.classesAt classes t).filterMap fun c => match c.conApp with
+      | some (k, [s, _]) => if ((V.tycon? k).map (·.args)) == some [.par 1] then some s else none
+      | _ => none
+    let ss := ((scalars i).filter fun s => (scalars a).contains s && (scalars b).contains s &&
+      s != i && s != a && s != b).eraseDups
+    [family] ++ V.foursAt classes (ss.map fun s => [i, a, b, s])
+  set { st with tyMaps := st.tyMaps ++ [(st.tyVars.length, Ty.fn i a, b)], vocab := V.withAdded added }
 
 /-- Two objects of sorts that the constructor `k` builds from two types are composed, the
 second from `a` to `b` and the first from `b` to `c` (two functors `F\colon C\to D` and
 `G\colon D\to E`, `G\circ F`): the entries of the vocabulary about such sorts (those whose types
-name the constructor, `Vocab.pairEntries`) written for three types are read at `[a, b, c]` from
+name the constructor, `Generic.about`) written for three types are read at `[a, b, c]` from
 here on (once; `genericAt` holds the triple as a mark that no type of objects is). A sort of one
 category to itself takes part like any other (`a = b`), which the maps of `ensureMaps` do not. -/
 def ensureBuiltTriple (k : Nat) (a b c : Ty) : M Unit := do
@@ -1147,9 +1193,9 @@ def ensureBuiltTriple (k : Nat) (a b c : Ty) : M Unit := do
   if st.genericAt.contains mark then return
   let classes := st.tyVars.map fun (e : Codes × List Ty) => e.2
   let V := st.vocab
-  let D := (V.emptiedFor (Vocab.pairEntries [k] V.generic)).instancesFor [a, b, c]
+  let D := V.addedFor (V.generic.pairPart k) [a, b, c]
     (V.classesAt classes a ++ V.classesAt classes b ++ V.classesAt classes c)
-  set { st with genericAt := st.genericAt ++ [mark], vocab := V.withInstancesOf D }
+  set { st with genericAt := st.genericAt ++ [mark], vocab := V.withAdded [D] }
 
 /-- The composition of the sorts that the constructor `k` builds from two types (`C ⥤ D`): the
 constant of a method `\circ` of the vocabulary written for three types, on the sort of `(Q, R)`
@@ -1158,7 +1204,7 @@ first `F`, then `G`). -/
 def builtCompositionOf (V : Vocab) (k : Nat) : Option Nat :=
   let s (a b : Ty) : Ty := .tapp (.tapp (.tcon k) a) b
   (V.generic.methods.find? fun m => m.op == .fn w!"\\circ" && m.ty == s (.par 1) (.par 2) &&
-    V.consts.getD m.const .prop == .fn (s (.par 1) (.par 2)) (.fn (s (.par 0) (.par 1)) (s (.par 0) (.par 2)))).map (·.const)
+    (V.const? m.const).getD .prop == .fn (s (.par 1) (.par 2)) (.fn (s (.par 0) (.par 1)) (s (.par 0) (.par 2)))).map (·.const)
 
 /-- `builtCompositionOf` in the vocabulary of the article. -/
 def builtComposition (k : Nat) : M (Option Nat) := do
@@ -1182,8 +1228,8 @@ def ensureBuiltSort (t : Ty) : M Unit := do
     let st ← get
     if st.genericAt.contains t then return
     let V := st.vocab
-    let cls : List Ty := (V.constIncl.zipIdx.filter fun (r, _) => r == w!"built class").filterMap fun (_, i) =>
-      match V.consts.getD i .prop with
+    let cls : List Ty := (V.roles.filter fun (r, _) => r == w!"built class").filterMap fun (_, i) =>
+      match (V.const? i).getD .prop with
       | .tapp c (.tcon k') => if k' == k then some (.tapp c t) else none
       | _ => none
     if cls.isEmpty then return
@@ -1197,10 +1243,10 @@ def ensureBuiltSort (t : Ty) : M Unit := do
     if st.genericAt.contains t then return
     let V := st.vocab
     let have_ : List Ty := ((st.tyVars[c]?).map (·.2)).getD []
-    let cls : List Ty := (V.constIncl.zipIdx.filter fun (r, _) => r == w!"built class").filterMap fun (_, i) =>
-      match V.consts.getD i .prop with
+    let cls : List Ty := (V.roles.filter fun (r, _) => r == w!"built class").filterMap fun (_, i) =>
+      match (V.const? i).getD .prop with
       | .tapp cl (.tapp (.tcon k') (.par 0)) =>
-        if k' == k && ((V.constNeeds.lookup i).getD []).all (fun x => V.givesClass have_ (x.instPars [.tvar c])) then
+        if k' == k && (V.needs i).all (fun x => V.givesClass have_ (x.instPars [.tvar c])) then
           some (.tapp cl t)
         else none
       | _ => none
@@ -1208,20 +1254,103 @@ def ensureBuiltSort (t : Ty) : M Unit := do
     set { st with genericAt := st.genericAt ++ [t], vocab := V.instancesAt t cls }
     return
   let .tapp (.tapp (.tcon k) a) b := t | return
-  let (.tvar _, .tvar _) := (a, b) | return
+  -- (the two are types of the article, or categories of the vocabulary that it has named)
+  let named := (← get).vocab.tyClasses
+  let ok (u : Ty) : Bool := match u with
+    | .tvar _ => true
+    | .tcon _ | .tapp _ _ => named.any fun e => e.1 == u
+    | _ => false
+  unless ok a && ok b do return
   if (← builtComposition k).isNone then return
   ensureMaps (.fn a b)
   let st ← get
   if st.genericAt.contains t then return
   let V := st.vocab
-  let cls : List Ty := (V.constIncl.zipIdx.filter fun (r, _) => r == w!"built class").filterMap fun (_, i) =>
-    match V.consts.getD i .prop with
+  let cls : List Ty := (V.roles.filter fun (r, _) => r == w!"built class").filterMap fun (_, i) =>
+    match (V.const? i).getD .prop with
     | .tapp c (.tapp (.tapp (.tcon k') (.par 0)) (.par 1)) => if k' == k then some (.tapp c t) else none
     | _ => none
   set { st with genericAt := st.genericAt ++ [t] }
   if cls.isEmpty then return
   let st ← get
   set { st with vocab := st.vocab.instancesAt t cls }
+
+/-- The name of a category of the vocabulary in a formula (`Doc.CategoryNames`, for `the category of
+topological spaces`, `the category of cochain complexes in $C$`): the number of the constructor
+of its sort, and the letter of the complement, if any. No name of an article, since a command of
+LaTeX has no `@`. -/
+def categoryName (k : Nat) (x : Option Codes) : Codes :=
+  w!"\\@C" ++ (Nat.toDigits 10 k).map Char.toNat ++ (match x with | some x => 40 :: x | none => [])
+
+/-- The constructor of the sort and the letter of `categoryName`. -/
+def categoryOfName (n : Codes) : Option (Nat × Option Codes) :=
+  match n with
+  | 92 :: 64 :: 67 :: r =>
+    let ds := r.takeWhile (· != 40)
+    if ds.isEmpty || !(ds.all fun d => 48 ≤ d && d ≤ 57) then none else
+    some (ds.foldl (fun m d => 10 * m + (d - 48)) 0, match r.drop ds.length with
+      | _ :: x => some x
+      | [] => none)
+  | _ => none
+
+/-- The classes that the constants of the role `built class` give the sort `t`: of a sort that no type
+of the article builds (`.tcon k`), and of a sort of one type of the article (`.tapp (.tcon k) u`)
+where `u` has the classes `have_` that the constant needs. -/
+def builtClassesOf (V : Vocab) (t : Ty) (have_ : List Ty) : List Ty :=
+  (V.roles.filter fun (r, _) => r == w!"built class").filterMap fun (_, i) =>
+    match (V.const? i).getD .prop, t with
+    | .tapp c (.tcon k'), .tcon k => if k' == k then some (.tapp c t) else none
+    | .tapp c (.tapp (.tcon k') (.par 0)), .tapp (.tcon k) u =>
+      if k' == k && (V.needs i).all (fun x => V.givesClass have_ (x.instPars [u])) then some (.tapp c t) else none
+    | _, _ => none
+
+/-- The classes that a category has in the vocabulary: those that the constructor of the functors
+asks of its two types (the role `functor op` names a constant about functors). -/
+def categoryClasses : M (List Nat) := do
+  let V := (← get).vocab
+  pure (((V.role? w!"functor op").bind fun i => match (V.const? i).getD .prop with
+    | .fn (.tapp (.tapp (.tcon k) _) _) _ => (V.tycon? k).map (·.argNeeds)
+    | _ => none).getD [])
+
+/-- Is the sort that the constructor `k` builds a category of the vocabulary: a constant of the role
+`built class` gives it the class of a category? -/
+def isCategorySort (V : Vocab) (cat : List Nat) (k : Nat) : Bool :=
+  !cat.isEmpty && cat.all fun c => V.roles.any fun (r, i) => r == w!"built class" &&
+    match (V.const? i).getD .prop with
+    | .tapp (.tcon c') (.tcon k') => c == c' && k == k'
+    | .tapp (.tcon c') (.tapp (.tcon k') (.par 0)) => c == c' && k == k'
+    | _ => false
+
+/-- A sentence names the sort `t` as a category: its classes are those of a type of the article from
+here on (`Vocab.classesAt`), so that the entries about two types are read at it and another type
+where a signature or a phrase names the two (`ensureMaps`), and at no other pair; the entries of
+one type are read at it (`ensureBuiltSort`). Refused where it is no category, the modules over a
+set. -/
+def ensureCategory (t : Ty) : M Unit := do
+  let st ← get
+  if st.vocab.tyClasses.any fun e => e.1 == t then return
+  let have_ : List Ty := match t with
+    | .tapp _ u => st.vocab.classesAt (st.tyVars.map (·.2)) u
+    | _ => []
+  let cls := builtClassesOf st.vocab t have_
+  let cat ← categoryClasses
+  if cat.isEmpty || !(cat.all fun c => cls.contains (.tapp (.tcon c) t)) then
+    fail E.finding w!"the category that this sentence names is one only over a type with more structure than the article gives it"
+  ensureBuiltSort t
+  modify fun st => { st with vocab := { st.vocab with tyClasses := st.vocab.tyClasses ++ [(t, cls)] } }
+
+/-- The sort that `categoryName` names in the scope: a category of the vocabulary. -/
+def categorySort (sc : Scope) (n : Codes) : M (Option Ty) := do
+  let some (k, x?) := categoryOfName n | return none
+  let t ← match x? with
+    | none => pure (Ty.tcon k)
+    | some x =>
+      let env : Scope := ((← get).envBinders.map fun (b : BindInfo) => (b.name, b.ty)).reverse
+      match lookupLocal sc x <|> lookupLocal env x with
+      | some (_, .kind j) => pure (Ty.tapp (.tcon k) (.tvar j))
+      | _ => fail E.finding (w!"$" ++ x ++ w!"$ is no type that the article binds")
+  ensureCategory t
+  pure (some t)
 
 /-- A type `t` is bound with a class that names two other types (`SlashAction β G α`, said `over
 $G$ and over $W$`): the entries of the vocabulary written for three types are read at the
@@ -1254,8 +1383,8 @@ vocabulary's inclusion, `Vocab.constIncl`): the inclusion constant, and the type
 objects. -/
 def domainOf (k : Nat) : M (Option (Nat × Ty)) := do
   let V := (← get).vocab
-  let some i := V.constIncl.findIdx? (· == w!"inclusion") | return none
-  let some c := (((V.constNeeds.lookup i).getD []).head?.bind (·.conApp)).map (·.1) | return none
+  let some i := V.role? w!"inclusion" | return none
+  let some c := ((V.needs i).head?.bind (·.conApp)).map (·.1) | return none
   for cl in ← classesOf k do
     if let some (c', [s, _]) := cl.conApp then
       if c' == c then return some (i, s)
@@ -1269,9 +1398,9 @@ def domainInduced (k : Nat) : M (List Tm) := do
   let V := (← get).vocab
   let cls ← classesOf k
   let mut out : List Tm := []
-  for ((r, i) : Codes × Nat) in V.constIncl.zipIdx do
+  for ((r, i) : Codes × Nat) in V.roles do
     if r == w!"induced" || r == w!"induced carrier" then
-      if let [c0, _] := (V.constNeeds.lookup i).getD [] then
+      if let [c0, _] := V.needs i then
         let c := c0.instPars [.tvar k]
         if cls.contains c then
           out := out ++ [Tm.inst c, .app (.constAt i [.tvar k, tx]) (.constAt ci [.tvar k, tx])]
@@ -1282,7 +1411,7 @@ def domainInduced (k : Nat) : M (List Tm) := do
 make the type the product. -/
 def pairConsts : M (Option (Nat × Nat × Nat × Nat)) := do
   let V := (← get).vocab
-  let at_ (r : Codes) : Option Nat := V.constIncl.findIdx? (· == r)
+  let at_ (r : Codes) : Option Nat := V.role? r
   pure (do some (← at_ w!"first", ← at_ w!"second", ← at_ w!"pair", ← at_ w!"product"))
 
 /-- A product `p` of the types `a` and `b` is bound: the entries of the vocabulary written for
@@ -1297,7 +1426,7 @@ def ensureProductFours (p a b : Ty) : M Unit := do
   let some (cF, _, _, _) ← pairConsts | return
   let st ← get
   let V := st.vocab
-  let some tc := (((V.constNeeds.lookup cF).getD []).head?.bind (·.conApp)).map (·.1) | return
+  let some tc := ((V.needs cF).head?.bind (·.conApp)).map (·.1) | return
   let pc : Ty := .tapp (.tapp (.tapp (.tcon tc) (.par 1)) (.par 2)) (.par 0)
   let ss := ((List.range st.tyVars.length).map Ty.tvar ++ V.tyClasses.map (·.1)).filter fun s =>
     s != p && s != a && s != b
@@ -1311,7 +1440,7 @@ def ensureProductFours (p a b : Ty) : M Unit := do
       | some (c', [c, d, _]) => if c' == tc && c != p && d != p then some [s, c, d, p] else none
       | _ => none
     | _ => none
-  set { st with vocab := V.productFoursAt classes pc (ss.map (fun s => [p, a, b, s]) ++ rs) }
+  set { st with vocab := V.withAdded (V.productFoursAt classes pc (ss.map (fun s => [p, a, b, s]) ++ rs)) }
 
 /-- The structures that the product of the types `ta` and `tb` has from them: each as its
 class at the new type (`par 0`), with the constant that says so of the projections, and
@@ -1325,8 +1454,8 @@ def inducedOnProduct (ta tb : Ty) : M (List (Ty × Nat × Bool)) := do
   let V := st.vocab
   let classes := st.tyVars.map (·.2)
   let has (t : Ty) (c : Ty) : Bool := V.givesClass (V.classesAt classes t) c
-  let cands : List (Ty × Nat × Bool) := V.constIncl.zipIdx.filterMap fun ((r, i) : Codes × Nat) =>
-    match r == w!"product structure", r == w!"induced carrier", (V.constNeeds.lookup i).getD [] with
+  let cands : List (Ty × Nat × Bool) := V.roles.filterMap fun ((r, i) : Codes × Nat) =>
+    match r == w!"product structure", r == w!"induced carrier", V.needs i with
     | true, _, [c0, c1, c2] =>
       if has ta (c1.instPars [.par 0, ta, tb]) && has tb (c2.instPars [.par 0, ta, tb]) then some (c0, i, true) else none
     | _, true, [c0, c1] =>
@@ -1342,7 +1471,7 @@ class of the vocabulary's projections): the two types. -/
 def pairsOf (k : Nat) : M (Option (Ty × Ty)) := do
   let V := (← get).vocab
   let some (i, _) ← pairConsts | return none
-  let some c := (((V.constNeeds.lookup i).getD []).head?.bind (·.conApp)).map (·.1) | return none
+  let some c := ((V.needs i).head?.bind (·.conApp)).map (·.1) | return none
   for cl in ← classesOf k do
     if let some (c', [a, b, _]) := cl.conApp then
       if c' == c then return some (a, b)
@@ -1363,7 +1492,7 @@ of the types `[T, R, M, N]`: the tensor product, the ring, the two modules), and
 tensor `m ⊗ n` of two elements (`tmul`). -/
 def tensorConsts : M (Option (Nat × Nat)) := do
   let V := (← get).vocab
-  let at_ (r : Codes) : Option Nat := V.constIncl.findIdx? (· == r)
+  let at_ (r : Codes) : Option Nat := V.role? r
   pure (do some (← at_ w!"tensor", ← at_ w!"tmul"))
 
 /-- The class of the tensor products: the last class that the statement of the role `tensor`
@@ -1371,7 +1500,7 @@ needs (`Leanify.Types.MNTensorOf R M N T`). -/
 def tensorClass : M (Option Nat) := do
   let some (cT, _) ← tensorConsts | return none
   let V := (← get).vocab
-  pure ((((V.constNeeds.lookup cT).getD []).getLast?).bind fun c => c.conApp.map (·.1))
+  pure (((V.needs cT).getLast?).bind fun c => c.conApp.map (·.1))
 
 /-- The type number `k` that the article binds, as the tensor product of two modules
 (`Doc.newTensor`): its ring and its two factors. -/
@@ -1408,7 +1537,7 @@ def tensorFactorsOk (r m n : Ty) : M Bool := do
   let st ← get
   let V := st.vocab
   let classes := st.tyVars.map (·.2)
-  let ns := (V.constNeeds.lookup cT).getD []
+  let ns := V.needs cT
   let only (c : Ty) (ks : List Nat) : Bool :=
     (List.range 4).all fun j => !c.hasParAt j || ks.contains j
   let ringNeeds := ns.filter fun c => c.hasParAt 1 && only c [1]
@@ -1487,7 +1616,7 @@ def ensureTensorEntries (k : Nat) : M Unit := do
   let tuples := tuples ++ three
   let st ← get
   let classes := st.tyVars.map (·.2)
-  set { st with vocab := st.vocab.tensorsAt classes tc tuples.eraseDups }
+  set { st with vocab := st.vocab.withAdded (st.vocab.tensorsAt classes tc tuples.eraseDups) }
 
 /-- The constants of the opposite of a category, by their roles in the vocabulary
 (`Vocab.constIncl`): the object `op X` of an object, the object `unop Y` of an object of the
@@ -1495,7 +1624,7 @@ opposite, the statement that a type is the opposite (`opposite`), the morphisms 
 `g.unop`, and the functor `F.op` between the opposites. -/
 def oppositeConsts : M (Option (Nat × Nat × Nat × Nat × Nat × Nat)) := do
   let V := (← get).vocab
-  let at_ (r : Codes) : Option Nat := V.constIncl.findIdx? (· == r)
+  let at_ (r : Codes) : Option Nat := V.role? r
   pure (do some (← at_ w!"op", ← at_ w!"unop", ← at_ w!"opposite", ← at_ w!"hom op", ← at_ w!"hom unop", ← at_ w!"functor op"))
 
 /-- The class that says of a type that it is the opposite of a category (the one that the
@@ -1503,7 +1632,7 @@ statement of the role `opposite` needs at `[par 1, par 0]`). -/
 def oppositeClass : M (Option Nat) := do
   let some (_, _, cH, _, _, _) ← oppositeConsts | return none
   let V := (← get).vocab
-  pure (((V.constNeeds.lookup cH).getD []).findSome? fun c => match c.conApp with
+  pure ((V.needs cH).findSome? fun c => match c.conApp with
     | some (k, [.par 1, .par 0]) => some k
     | _ => none)
 
@@ -1529,7 +1658,7 @@ an index map into a type `I` is the disjoint union `⊔ A_i` of a family of subs
 (`Doc.newSigma`); and the constant of the role `sigma value`, that map. -/
 def sigmaConsts : M (Option (Nat × Nat)) := do
   let V := (← get).vocab
-  let at_ (r : Codes) : Option Nat := V.constIncl.findIdx? (· == r)
+  let at_ (r : Codes) : Option Nat := V.role? r
   pure (do some (← at_ w!"sigma", ← at_ w!"sigma value"))
 
 /-- The name of the type that `$\bigsqcup_{i\in I}A_i$` binds (`Doc.newSigma`), of the family
@@ -1556,7 +1685,7 @@ def sigmaIn (sc : Scope) (a i : Codes) : M (Option Nat) := do
 statement that a type is the category of the functors from one category to another
 (`$\mathrm{Fun}(D,E)$`, `Doc.newFunctorCat`). -/
 def functorCatConst : M (Option Nat) := do
-  pure ((← get).vocab.constIncl.findIdx? (· == w!"functor category"))
+  pure ((← get).vocab.role? w!"functor category")
 
 /-- The class that says of a type that it is the category of the functors from one category to
 another (the one that the statement of the role `functor category` needs at `[par 1, par 2,
@@ -1564,7 +1693,7 @@ par 0]`). -/
 def functorCatClass : M (Option Nat) := do
   let some cH ← functorCatConst | return none
   let V := (← get).vocab
-  pure (((V.constNeeds.lookup cH).getD []).findSome? fun c => match c.conApp with
+  pure ((V.needs cH).findSome? fun c => match c.conApp with
     | some (k, [.par 1, .par 2, .par 0]) => some k
     | _ => none)
 
@@ -1590,19 +1719,14 @@ def ensureClassEntries (fc : Nat) (o d e : Ty) : M Unit := do
   let V := st.vocab
   let isFc (c : Ty) : Bool := (c.conApp.map (·.1)) == some fc
   let need (t : Tm) : Bool := (V.needsOf t).any isFc
-  let needC (i : Nat) : Bool := ((V.constNeeds.lookup i).getD []).any isFc
+  let needC (i : Nat) : Bool := (V.needs i).any isFc
   let G := V.generic
-  let P : Generic :=
-    { nouns := G.nouns.filter fun n => need n.pred || (n.arg.any fun a => need a.2.2)
-      mods := G.mods.filter fun m => need m.pred
-      adjectives := G.adjectives.filter fun a => need a.pred
-      notions := G.notions.filter fun n => need n.value
-      methods := G.methods.filter fun m => needC m.const }
+  let P : Generic := G.keep (fun a => need a.pred) (fun n => need n.pred || (n.arg.any fun a => need a.2.2))
+    (fun m => need m.pred) (fun n => need n.value) (fun m => needC m.const) (Vocab.mayNeed fc)
   let classes := st.tyVars.map fun (x : Codes × List Ty) => x.2
   let cl := V.classesAt classes o ++ V.classesAt classes d ++ V.classesAt classes e
-  let D := (V.emptiedFor P).instancesFor [o, d, e] cl
-  let D := if d == e then D.instancesFor [o, d] cl else D
-  set { st with genericAt := st.genericAt ++ [mark], vocab := V.withInstancesOf D }
+  let D := [V.addedFor P [o, d, e] cl] ++ if d == e then [V.addedFor P [o, d] cl] else []
+  set { st with genericAt := st.genericAt ++ [mark], vocab := V.withAdded D }
 
 /-- The entries of the vocabulary about the category `o` of the functors from `d` to `e`: those
 whose constants need the class of such a category (`functorCatClass`, `ensureClassEntries`). -/
@@ -1619,35 +1743,33 @@ def ensureFunctorCatEntries (o d e : Ty) : M Unit := do
   let need (t : Tm) : Bool := (V.needsOf t).any isFc
   let h : Ty → Bool := Ty.hasParAt 3
   let G := V.generic
-  let P : Generic :=
-    { nouns := G.nouns.filter fun n => need n.pred && (h n.ty || n.pred.anyTy h)
-      mods := G.mods.filter fun m => need m.pred && (h m.ty || m.pred.anyTy h)
-      adjectives := G.adjectives.filter fun a => need a.pred && (h a.ty || a.pred.anyTy h)
-      notions := G.notions.filter fun n => need n.value && (h n.ty || n.value.anyTy h)
-      methods := [] }
+  let P : Generic := G.keep (fun a => need a.pred && (h a.ty || a.pred.anyTy h))
+    (fun n => need n.pred && (h n.ty || n.pred.anyTy h)) (fun m => need m.pred && (h m.ty || m.pred.anyTy h))
+    (fun n => need n.value && (h n.ty || n.value.anyTy h)) (fun _ => false)
+    (fun e => Vocab.mayNeed fc e && Vocab.mayBeFour e)
   if P.nouns.isEmpty && P.mods.isEmpty && P.adjectives.isEmpty && P.notions.isEmpty then return
   let classes := st.tyVars.map fun (x : Codes × List Ty) => x.2
   let ss := ((List.range st.tyVars.length).map Ty.tvar).filter fun s =>
     s != o && s != d && s != e && !st.genericAt.contains (.fn o (.fn d (.fn e (.fn s (.tcon fc)))))
   if ss.isEmpty then return
-  let D := ss.foldl (fun (D : Vocab) s =>
-    D.instancesFor [o, d, e, s] (V.classesAt classes o ++ V.classesAt classes d ++ V.classesAt classes e ++
-      V.classesAt classes s)) (V.emptiedFor P)
+  let D := ss.map fun s =>
+    V.addedFor P [o, d, e, s] (V.classesAt classes o ++ V.classesAt classes d ++ V.classesAt classes e ++
+      V.classesAt classes s)
   set { st with genericAt := st.genericAt ++ ss.map (fun s => Ty.fn o (.fn d (.fn e (.fn s (.tcon fc))))),
-                vocab := V.withInstancesOf D }
+                vocab := V.withAdded D }
 
 /-- The constant of the role `product category` in the vocabulary (`Vocab.constIncl`): the
 statement that a product of two categories (`$C\times D$`, `Doc.newProduct`) is their product
 category, said of its two projections. -/
 def prodCatConst : M (Option Nat) := do
-  pure ((← get).vocab.constIncl.findIdx? (· == w!"product category"))
+  pure ((← get).vocab.role? w!"product category")
 
 /-- The class that says of a type that it is the product category of two categories (the one that
 the statement of the role `product category` needs at `[par 1, par 2, par 0]`). -/
 def prodCatClass : M (Option Nat) := do
   let some cH ← prodCatConst | return none
   let V := (← get).vocab
-  pure (((V.constNeeds.lookup cH).getD []).findSome? fun c => match c.conApp with
+  pure ((V.needs cH).findSome? fun c => match c.conApp with
     | some (k, [.par 1, .par 2, .par 0]) => some k
     | _ => none)
 
@@ -1660,7 +1782,7 @@ def prodCatClasses (ta tb : Ty) : M (Option (List Ty × Nat)) := do
   let some cH ← prodCatConst | return none
   let some pc ← prodCatClass | return none
   let V := (← get).vocab
-  let some tcon := V.tycons[pc]? | return none
+  let some tcon := V.tycon? pc | return none
   let ha ← classesOf ka
   let hb ← classesOf kb
   unless tcon.argNeeds.all (fun c => V.givesClass ha (Ty.tapp (.tcon c) ta) && V.givesClass hb (Ty.tapp (.tcon c) tb)) do
@@ -1691,8 +1813,8 @@ def ensureProdCatEntries (p a b : Ty) : M Unit := do
 `[par 1, par 0]` (`Leanify.Types.OYOverOf C O`). -/
 def sliceRole (under : Bool) : M (Option (Nat × Nat)) := do
   let V := (← get).vocab
-  let some cH := V.constIncl.findIdx? (· == (if under then w!"under" else w!"over")) | return none
-  pure ((((V.constNeeds.lookup cH).getD []).findSome? fun c => match c.conApp with
+  let some cH := V.role? (if under then w!"under" else w!"over") | return none
+  pure (((V.needs cH).findSome? fun c => match c.conApp with
     | some (k, [.par 1, .par 0]) => some k
     | _ => none).map (cH, ·))
 
@@ -1741,7 +1863,8 @@ def ensureSliceTuples (n : Nat) : M Unit := do
       else if c' == c then [[.tvar m, .tvar n, c], [.tvar n, .tvar m, c], [.tvar m, .tvar n, c, c],
         [.tvar n, .tvar m, c, c]]
       else [[.tvar m, .tvar n, c', c], [.tvar n, .tvar m, c, c']]
-    let V := tss.foldl (fun (V : Vocab) ts => V.instancesFor ts (ts.flatMap (V.classesAt classes))) st.vocab
+    let V := st.vocab
+    let V := V.withAdded (tss.map fun ts => V.addedFor V.generic ts (ts.flatMap (V.classesAt classes)))
     set { st with tyMaps := st.tyMaps ++ [(st.tyVars.length, mark, Ty.prop)], vocab := V }
     ensureMaps (.fn (.tvar m) (.tvar n))
     ensureMaps (.fn (.tvar n) (.tvar m))
@@ -1770,11 +1893,11 @@ that the reading builds from a category or from an object of a category, such as
 statement of the role then takes it, `C ⟶ prop`) rather than the category itself. -/
 def builtRole (nm : Codes) : M (Option (Nat × Nat × Bool)) := do
   let V := (← get).vocab
-  let some cH := V.constIncl.findIdx? (· == w!"built:" ++ nm) | return none
-  let some oc := ((V.constNeeds.lookup cH).getD []).findSome? (fun c => match c.conApp with
+  let some cH := V.role? (w!"built:" ++ nm) | return none
+  let some oc := (V.needs cH).findSome? (fun c => match c.conApp with
     | some (k, [.par 1, .par 0]) => some k
     | _ => none) | return none
-  let obj : Bool := match V.consts.getD cH .prop with
+  let obj : Bool := match (V.const? cH).getD .prop with
     | .prop => false
     | _ => true
   pure (some (cH, oc, obj))
@@ -1782,7 +1905,7 @@ def builtRole (nm : Codes) : M (Option (Nat × Nat × Bool)) := do
 /-- The names `N` of the roles `built:N` of the vocabulary. -/
 def builtNames : M (List Codes) := do
   let pre := w!"built:"
-  pure ((← get).vocab.constIncl.filterMap fun r => if pre.isPrefixOf r then some (r.drop pre.length) else none)
+  pure ((← get).vocab.roles.filterMap fun (r, _) => if pre.isPrefixOf r then some (r.drop pre.length) else none)
 
 /-- The name of the type that `$\mathrm{N}(a)$` binds (`Doc.newBuilt`): no letter of an article, since
 a command of LaTeX has no `@`. -/
@@ -1826,7 +1949,8 @@ def ensureBuiltTuples (n : Nat) : M Unit := do
       else if c' == c then [[.tvar m, .tvar n, c], [.tvar n, .tvar m, c], [.tvar m, .tvar n, c, c],
         [.tvar n, .tvar m, c, c]]
       else [[.tvar m, .tvar n, c', c], [.tvar n, .tvar m, c, c']]
-    let V := tss.foldl (fun (V : Vocab) ts => V.instancesFor ts (ts.flatMap (V.classesAt classes))) st.vocab
+    let V := st.vocab
+    let V := V.withAdded (tss.map fun ts => V.addedFor V.generic ts (ts.flatMap (V.classesAt classes)))
     set { st with tyMaps := st.tyMaps ++ [(st.tyVars.length, mark, Ty.prop)], vocab := V }
     ensureMaps (.fn (.tvar m) (.tvar n))
     ensureMaps (.fn (.tvar n) (.tvar m))
@@ -1942,8 +2066,8 @@ def method (t : Ty) (op : OpKey) : M (Option (Tm × Ty)) := do
   pure ((V.methods.find? fun m => m.ty == t && m.op == op).map fun m =>
     -- (a constant written for every type, at the types of the method)
     match V.methodTys.find? fun e => e.1 == t && e.2.1 == op with
-    | some (_, _, tys) => (Tm.constAt m.const tys, (V.consts.getD m.const .prop).instPars tys)
-    | none => (Tm.const m.const, V.consts.getD m.const .prop))
+    | some (_, _, tys) => (Tm.constAt m.const tys, ((V.const? m.const).getD .prop).instPars tys)
+    | none => (Tm.const m.const, (V.const? m.const).getD .prop))
 
 /-- The methods `op` of the type `t`, each with its constant and the constant's type: several
 where a type has one notation for arguments of several types (`F(X)` and `F(f)` of a functor,
@@ -1954,8 +2078,8 @@ def methodsOf (t : Ty) (op : OpKey) : M (List (Tm × Ty)) := do
   let V := (← get).vocab
   pure ((V.methods.filter fun m => m.ty == t && m.op == op && m.dom.isNone).map fun m =>
     match V.methodTys.find? fun e => e.1 == t && e.2.1 == op with
-    | some (_, _, tys) => (Tm.constAt m.const tys, (V.consts.getD m.const .prop).instPars tys)
-    | none => (Tm.const m.const, V.consts.getD m.const .prop))
+    | some (_, _, tys) => (Tm.constAt m.const tys, ((V.const? m.const).getD .prop).instPars tys)
+    | none => (Tm.const m.const, (V.const? m.const).getD .prop))
 
 /-- The name of a type of the vocabulary, for findings. -/
 def tyName (t : Ty) : M Codes := do
@@ -2026,7 +2150,7 @@ a set of objects of `t` (the inclusion of the domain at an element, `Elab.domain
 number of the domain, its inclusion, and the elements. -/
 def domainArgs (t : Ty) (args : List Tm) : M (Option (Nat × Tm × List Tm)) := do
   let V := (← get).vocab
-  let some ci := V.constIncl.findIdx? (· == w!"inclusion") | return none
+  let some ci := V.role? w!"inclusion" | return none
   match args with
   | .app (.constAt i [.tvar k, t']) _ :: _ =>
     if i != ci || t' != t then return none
@@ -2044,9 +2168,9 @@ def smulBy (t s : Ty) : M (Option (Tm × Ty)) := do
   let V := (← get).vocab
   let cands := (V.methodTys.filter fun e => e.1 == t && e.2.1 == .fn w!"@smul").filterMap fun (_, _, tys) =>
     (V.methods.find? fun m => m.ty == t && m.op == .fn w!"@smul" &&
-      match (V.consts.getD m.const .prop).instPars tys with
+      match ((V.const? m.const).getD .prop).instPars tys with
       | .fn a _ => a == s
-      | _ => false).map fun m => (Tm.constAt m.const tys, (V.consts.getD m.const .prop).instPars tys)
+      | _ => false).map fun m => (Tm.constAt m.const tys, ((V.const? m.const).getD .prop).instPars tys)
   pure cands.head?
 
 /-- `op` on elements of `t`, applied to `args`: the method's constant. -/
@@ -2117,7 +2241,7 @@ def numeralAt (t : Tm) (k : Nat) : M Tm := do
   let have_ ← classesOf k
   if let .num n := t then
     let lit := if n ≥ 2 then 2 else n
-    let ok := V.tycons.zipIdx.any fun (c, i) => c.numerals.contains lit && V.givesClass have_ (.tapp (.tcon i) dst)
+    let ok := V.numeralClasses.any fun (ns, i) => ns.contains lit && V.givesClass have_ (.tapp (.tcon i) dst)
     if ok then return .numAt n dst
   fail E.finding (w!"this number is not an element of " ++ (← tyName dst) ++ w!": a numeral is an element of a type whose class has it ($1$ in a group; $0$, $1$, $2$, … in a ring)")
 
@@ -2197,7 +2321,7 @@ def coerce (t : Tm) (src dst : Ty) : M Tm := do
   -- takes it (a vector as the constant random vector, in `X+b`)
   if isBase src && isBase dst then
     let V := (← get).vocab
-    if let some m := V.methods.find? fun m => m.ty == dst && m.op == .fn w!"@of" && V.consts.getD m.const .prop == .fn src dst then
+    if let some m := V.methods.find? fun m => m.ty == dst && m.op == .fn w!"@of" && (V.const? m.const).getD .prop == .fn src dst then
       return .app (.const m.const) t
   if src != .real then kindMismatch src dst
   match ← intervalOf dst with
@@ -2261,7 +2385,7 @@ def arith (op : OpKey) (a b : Tm × Ty) : M (Tm × Ty) := do
   -- vector): the method `@act` of the second type for the first
   if mixed && op == .mul then
     let V := (← get).vocab
-    if let some m := V.methods.find? fun m => m.ty == b.2 && m.op == .fn w!"@act" && V.consts.getD m.const .prop == .fn a.2 (.fn b.2 b.2) then
+    if let some m := V.methods.find? fun m => m.ty == b.2 && m.op == .fn w!"@act" && (V.const? m.const).getD .prop == .fn a.2 (.fn b.2 b.2) then
       let r := Tm.app (.app (.const m.const) a.1) b.1
       return (match m.dom with | some d => .guard (.app (.app d a.1) b.1) r | none => r, b.2)
   -- (of two types of the vocabulary, the one that takes the elements of the other)
@@ -2346,7 +2470,7 @@ def globAt (i : Nat) (ty : Ty) (doms : List (Option Tm)) (σ : List (Nat × Ty))
       if !(← hasClassesOf m n σ) then
         let cls (k : Nat) : List Ty := ((st.tyVars[k]?).map (·.2)).getD []
         let missing := (cls n).filter fun c => !st.vocab.givesClass (cls m) (c.substTvars σ)
-        let names := missing.filterMap fun c => c.conApp.bind fun (k, _) => (st.vocab.tycons[k]?).map fun tc => w!"`" ++ tc.name ++ w!"`"
+        let names := missing.filterMap fun c => c.conApp.bind fun (k, _) => (st.vocab.tycon? k).map fun tc => w!"`" ++ tc.name ++ w!"`"
         fail E.finding ((← globName i) ++ w!" is defined for " ++
           (← tyName (.tvar n)) ++ w!" with the structure " ++ (names.intersperse w!", ").flatten ++ w!", and " ++ (← tyName t) ++
           w!" was bound without it")
@@ -2511,6 +2635,53 @@ def applyArgs (head : Tm) (ty : Ty) (doms : List (Option Tm)) :
         let (t, t') ← arith .mul (head, ty) (a, aty)
         pure (t, t', [])
       else fail E.type
+
+/-- The type of `h` if it is an element of a type with a product, so that `h(a)` may be a
+product (`applyArgs`): a variable or a constant, a term of a family of them, the value of a map,
+a power, or a product of such elements by juxtaposition. -/
+def elementHead (sc : Scope) : Nat → MT → M (Option Ty)
+  | 0, _ => pure none
+  | fuel + 1, h => do
+    let elem (t : Ty) : M (Option Ty) := do
+      match t with
+      | .fn _ _ | .real | .prop => pure none
+      -- (not of a type whose elements are applied, `p(x)^2` of a polynomial, `\sigma(i)^2` of a
+      -- permutation: the square of the value)
+      | _ => if (← ownTy t) && (← get).vocab.methods.any (fun m => m.ty == t && m.op == .mul) &&
+          (← method t .call).isNone then pure (some t) else pure none
+    let nameTy (n : Codes) : M (Option Ty) := do
+      match lookupLocal sc n with
+      | some (_, t) => pure (some t)
+      | none => pure ((← lookupGlob n).map (·.2.ty))
+    let value (t : Option Ty) : M (Option Ty) := match t with
+      | some (.fn _ c) => elem c
+      | _ => pure none
+    match h with
+    | .id n => match ← nameTy n with
+      | some t => elem t
+      | none => pure none
+    | .sub (.id k) _ => match (← (match symKey h with | some key => nameTy key | none => pure none)) with
+      | some t => elem t
+      | none => value (← nameTy k)
+    | .app g [_] => match ← elementHead sc fuel g with
+      | some t => pure (some t)
+      | none => match g with
+        | .id n => value (← nameTy n)
+        | _ => pure none
+    | .sup b _ => elementHead sc fuel b
+    | .mul _ y => elementHead sc fuel y
+    | _ => pure none
+
+/-- Is `h(a)` a product, for `h` of the type `t` (`elementHead`) and `a` of the type `a?`: `a` is
+of the same type or a number, or `t` has an addition (its elements are scalars; `g(x)` for a group
+that acts on the type of `x` is the action, and `g(x)^2` the square of its value)? -/
+def multiplies (t : Ty) (a? : Option Ty) : M Bool := do
+  match a? with
+  | none => pure false
+  | some a => do
+    if a == t || a == .real then return true
+    if (match a with | .fn _ _ | .prop => true | _ => false) then return false
+    pure ((← get).vocab.methods.any fun m => m.ty == t && m.op == .add)
 
 /-- Apply a head of type `ty` to arguments (`applyArgs`); a definition of the article about
 types that it binds is taken at the types of its arguments (`globAtArgs`). -/
@@ -2791,7 +2962,7 @@ def typeRel (phrase : Phrase) (said : Codes) (a b : Nat) : M (Option Tm) := do
   if cands.isEmpty then return none
   -- (of modules: over the ring of the scalars of the first)
   let scalars : List Ty := (← classesOf a).filterMap fun c => match c.conApp with
-    | some (j, [s, _]) => if ((V.tycons[j]?).map (·.args)).any (!·.isEmpty) then some s else none
+    | some (j, [s, _]) => if ((V.tycon? j).map (·.args)).any (!·.isEmpty) then some s else none
     | _ => none
   -- (each type of scalars in turn: a module over an algebra `A` and over its ring `R` has
   -- both, and a relation of it with `A` is over `R`)
@@ -3369,7 +3540,7 @@ def opTerm (T : Scope → PF → MT → M (Tm × Ty)) : Nat → Scope → PF →
           let V := (← get).vocab
           match V.methods.find? fun md => md.ty == xty && md.op == .fn w!"@sim" with
           | some md =>
-            match V.consts.getD md.const .prop with
+            match (V.const? md.const).getD .prop with
             | .fn _ (.fn want _) =>
               let (dt, dty) ← T sc pf d
               pure (some (Tm.app (.app (.const md.const) xt) (← coerce dt dty want), Ty.prop))
@@ -3813,6 +3984,12 @@ def productTerm (T : Scope → PF → MT → M (Tm × Ty)) (sc : Scope) (pf : PF
   | _ => pure ()
   match m with
   | .app (.id h) [_] =>
+    if h == w!"@slashmul" then
+      fail E.finding w!"a product after a slash does not say what is below it: write $x/(2y)$ or $\\frac{x}{2y}$, or $\\frac{x}{2}y$"
+    if h == w!"@openarg" then
+      fail E.finding w!"a function name before a product does not say what it applies to: write $\\log(xy)$ or $(\\log x)y$"
+    if h == w!"@fninv" then
+      fail E.finding w!"the exponent $-1$ of a function name is read as the inverse function by some and as the reciprocal by others: write $\\arcsin(x)$ or $\\frac{1}{\\sin(x)}$"
     if h == w!"@opchain" then
       fail E.finding w!"an operation symbol next to another one, or in a sum, does not say which is applied first: write parentheses, $(x\\star y)\\star z$ or $x\\star(y\\star z)$"
   | .app (.id h) [_, _] =>
@@ -3923,10 +4100,10 @@ def oppositeTerm (T : Scope → PF → MT → M (Tm × Ty)) (sc : Scope) (pf : P
   let some (cOp, cUnop, _, cHOp, cHUnop, cFOp) ← oppositeConsts | return none
   let V := (← get).vocab
   -- (the constructors of the sorts of morphisms and of functors, from the types of the constants)
-  let arrK : Option Nat := match V.consts.getD cHOp .prop with
+  let arrK : Option Nat := match (V.const? cHOp).getD .prop with
     | .fn (.tapp (.tcon k) _) _ => some k
     | _ => none
-  let funK : Option Nat := match V.consts.getD cFOp .prop with
+  let funK : Option Nat := match (V.const? cFOp).getD .prop with
     | .fn (.tapp (.tapp (.tcon k) _) _) _ => some k
     | _ => none
   -- (the category itself: all of its opposite)
@@ -4006,7 +4183,7 @@ def tensorTerm (T : Scope → PF → MT → M (Tm × Ty)) (sc : Scope) (pf : PF)
       -- (two maps `f\colon M\to M'`, `g\colon N\to N'`: their tensor product, the map from `M ⊗ N` to
       -- `M' ⊗ N'` of the constant of the role `tensor map`, where both tensor products are bound)
       | _, .fn (.tvar ka) (.tvar ka'), _, .fn (.tvar kb) (.tvar kb') =>
-        let some cMap := (← get).vocab.constIncl.findIdx? (· == w!"tensor map") | return none
+        let some cMap := (← get).vocab.role? w!"tensor map" | return none
         let some (kx, tr) ← tensorIn sc rt (.tvar ka) (.tvar kb) | return none
         let some (ky, _) ← tensorIn sc (some tr) (.tvar ka') (.tvar kb') | return none
         -- (with the domains of the notion of the constant: the maps are linear, which the claim
@@ -4047,7 +4224,7 @@ the two components of a morphism (`hom first`, `hom second`), the pair of two mo
 domain (`functor pair`). -/
 def prodCatConsts : M (Option (Nat × Nat × Nat × Nat × Nat)) := do
   let V := (← get).vocab
-  let at_ (r : Codes) : Option Nat := V.constIncl.findIdx? (· == r)
+  let at_ (r : Codes) : Option Nat := V.role? r
   pure (do some (← at_ w!"hom first", ← at_ w!"hom second", ← at_ w!"hom pair", ← at_ w!"functor prod", ← at_ w!"functor pair"))
 
 /-- The notation of a product category `P` of `C` and `D` (`Doc.newProduct`, `prodCatOf`) for its
@@ -4072,12 +4249,12 @@ def prodCatTerm (T : Scope → PF → MT → M (Tm × Ty)) (sc : Scope) (pf : PF
   let V := (← get).vocab
   -- (the product of two natural transformations, `\alpha\times\beta`: a role of its own, which a
   -- vocabulary may not have)
-  let cNP : Option Nat := V.constIncl.findIdx? (· == w!"nat prod")
+  let cNP : Option Nat := V.role? w!"nat prod"
   -- (the constructors of the sorts of morphisms and of functors, from the types of the constants)
-  let arrK : Option Nat := match V.consts.getD cHF .prop with
+  let arrK : Option Nat := match (V.const? cHF).getD .prop with
     | .fn (.tapp (.tcon k) _) _ => some k
     | _ => none
-  let funK : Option Nat := match V.consts.getD cFP .prop with
+  let funK : Option Nat := match (V.const? cFP).getD .prop with
     | .fn (.tapp (.tapp (.tcon k) _) _) _ => some k
     | _ => none
   let (some arrK, some funK) := (arrK, funK) | return none
@@ -4150,6 +4327,122 @@ def wholeTypeOf (T : Scope → PF → MT → M (Tm × Ty)) (sc : Scope) (pf : PF
     set st0
     return none
 
+/-- The role `built:N` of a type that the vocabulary builds from several types of the article, or from
+objects of sorts of them (`$\mathrm{Comma}(F,G)$` of two functors): its constant, the constructor of the
+class that the role asks of the type and the types `par 1`, …, `par n` that it is built from, their
+number, and the sorts of the objects that the constant takes. The types come first in the class, in
+their order, then the type built (`[par 1, …, par n, par 0]`). -/
+def builtRoleN (nm : Codes) : M (Option (Nat × Nat × Nat × List Ty)) := do
+  let V := (← get).vocab
+  let some cH := V.role? (w!"built:" ++ nm) | return none
+  let some (oc, n) := (V.needs cH).findSome? (fun c => match c.conApp with
+    | some (k, as) =>
+      let n := as.length - 1
+      if 1 ≤ n && as == ((List.range n).map fun i => Ty.par (i + 1)) ++ [.par 0] then some (k, n) else none
+    | none => none) | return none
+  let rec doms : Ty → List Ty
+    | .fn a b => a :: doms b
+    | _ => []
+  pure (some (cH, oc, n, doms ((V.const? cH).getD .prop)))
+
+/-- What `$\mathrm{N}(a_1,\ldots,a_m)$` is built from (`builtArgs`): the constant and the constructor of
+the role, the types in the order of the role, and the objects with their letters. -/
+structure BuiltArgs where
+  const : Nat
+  con : Nat
+  tys : List Ty
+  objs : List (Codes × Tm)
+
+/-- The arguments of `$\mathrm{N}(a_1,\ldots,a_m)$` for a role `built:N`, read by `T`: each is a type of the
+article as a whole (a letter, or a type that the reading has built, `\mathrm{Kar}(C)`, `C^{\mathrm{op}}`), or
+the letter of an object of the scope. The objects are those that the constant of the role takes, in
+their order, and their sorts say of which types they are; the types are the others, in their order.
+`none` where this does not determine each of the types, or where the article gives `N` a meaning of
+its own. -/
+def builtArgs (T : Scope → PF → MT → M (Tm × Ty)) (sc : Scope) (pf : PF) (m : MT) : M (Option BuiltArgs) := do
+  let .app (.id nm) args := m | return none
+  if (lookupLocal sc nm).isSome then return none
+  let some (cH, oc, n, doms) ← builtRoleN nm | return none
+  if (← lookupGlob nm).isSome then return none
+  let env : Scope := ((← get).envBinders.map fun (b : BindInfo) => (b.name, b.ty)).reverse
+  let mut tys : List Ty := []
+  let mut objs : List (Codes × Tm × Ty) := []
+  for a in args do
+    let obj : Option (Codes × Tm × Ty) := match a with
+      | .id x => match lookupLocal sc x <|> lookupLocal env x with
+        | some (_, .kind _) | none => none
+        | some (j, t) => some (x, .loc j, t)
+      | _ => none
+    if let some o := obj then objs := objs ++ [o] else
+    if let .id x := a then
+      if let some (_, .kind k) := lookupLocal sc x <|> lookupLocal env x then
+        tys := tys ++ [.tvar k]
+        continue
+    let some t ← wholeTypeOf T sc pf a | return none
+    tys := tys ++ [t]
+  unless objs.length == doms.length do return none
+  let some σ := (doms.zip (objs.map (·.2.2))).foldl (fun (acc : Option (List (Nat × Ty))) (d, t) =>
+      acc.bind (Ty.parsAt d t)) (some []) | return none
+  let open_ := ((List.range n).map (· + 1)).filter fun i => (σ.lookup i).isNone
+  unless open_.length == tys.length do return none
+  let σ := σ ++ open_.zip tys
+  pure (some ⟨cH, oc, (List.range n).map fun i => (σ.lookup (i + 1)).getD (.par (i + 1)), objs.map fun o => (o.1, o.2.1)⟩)
+
+/-- The type of the scope that the binder of `$\mathrm{N}(a_1,\ldots,a_m)$` has bound (`Doc.newBuiltN`), for
+its arguments `b`: the type with the class of the role at the types of `b`. Where it is built from
+objects, the innermost binder with their letters in its name, bound after the binders of these
+letters, so that a later binder of a letter is another object. -/
+def builtInN (sc : Scope) (nm : Codes) (b : BuiltArgs) : M (Option Nat) := do
+  let is (k : Nat) : M Bool := do
+    pure ((← classesOf k).any fun cl => cl.conApp == some (b.con, b.tys ++ [.tvar k]))
+  let env : Scope := ((← get).envBinders.map fun (b : BindInfo) => (b.name, b.ty)).reverse
+  if b.objs.isEmpty then
+    for (_, t) in sc ++ env do
+      if let .kind k := t then
+        if ← is k then return some k
+    return none
+  let name := builtName nm ((b.objs.map (·.1)).intersperse [44]).flatten
+  let find (s : Scope) : Option Nat := match lookupLocal s name with
+    | some (i, .kind k) =>
+      if b.objs.any fun o => (lookupLocal s o.1).any (·.1 < i) then none else some k
+    | _ => none
+  let some k := find sc <|> find env | return none
+  if ← is k then return some k
+  return none
+
+/-- The entries of the vocabulary whose constants need the class `oc` of a type that the reading builds
+from several types (`builtArgs`), read at that type `o` and the types `tys` that it is built from, in
+the order of the class: `[o, t_1, …, t_n]` (`ensureClassEntries`, for any number of types). Once for
+each type `o`. -/
+def ensureBuiltEntries (oc : Nat) (o : Ty) (tys : List Ty) : M Unit := do
+  let st ← get
+  let mark : Ty := .fn o (.tcon oc)
+  if st.genericAt.contains mark then return
+  let V := st.vocab
+  let isOc (c : Ty) : Bool := (c.conApp.map (·.1)) == some oc
+  let need (t : Tm) : Bool := (V.needsOf t).any isOc
+  let P : Generic := V.generic.keep (fun a => need a.pred) (fun n => need n.pred || (n.arg.any fun a => need a.2.2))
+    (fun m => need m.pred) (fun n => need n.value) (fun m => (V.needs m.const).any isOc) (Vocab.mayNeed oc)
+  let classes := st.tyVars.map fun (x : Codes × List Ty) => x.2
+  let D := V.addedFor P (o :: tys) ((o :: tys).flatMap (V.classesAt classes))
+  set { st with genericAt := st.genericAt ++ [mark], vocab := V.withAdded [D] }
+  -- (the entries about maps, of which the functors are part, between `o` and a type that one of these
+  -- entries goes to or from, `the first projection of $v$`: at no other pair, since each costs)
+  let ends : List (Ty × Ty) := (D.notions.filterMap fun (n : Notion) => match (resultTy 8 n.ty).conApp with
+    | some (_, [a, b]) => if (a == o && tys.contains b) || (b == o && tys.contains a) then some (a, b) else none
+    | _ => none).eraseDups
+  for (a, b) in ends do ensureMaps (.fn a b)
+
+/-- `$\mathrm{N}(a_1,\ldots,a_m)$` of several arguments, or of one that is no letter, read by `T`, where the
+scope has bound the type that it builds (`Doc.newBuiltN`): all of that type, as `builtTerm`. -/
+def builtTermN (T : Scope → PF → MT → M (Tm × Ty)) (sc : Scope) (pf : PF) (m : MT) : M (Option (Tm × Ty)) := do
+  let .app (.id nm) args := m | return none
+  let some b ← builtArgs T sc pf m
+    | if args.length < 2 || (lookupLocal sc nm).isSome || (← builtRoleN nm).isNone || (← lookupGlob nm).isSome then return none
+      fail E.finding (w!"$\\mathrm{" ++ nm ++ w!"}(…)$ does not fit its arguments: the vocabulary builds it from two categories (Join), from two functors to the same category (Comma), from an object and a functor to its category (StructuredArrow, the object first; CostructuredArrow, the functor first)")
+  let some k ← builtInN sc nm b | return none
+  return some (.lam (.tvar k) .tt .tt, .fn (.tvar k) .prop)
+
 /-- `\mathrm{Fun}(D,E)` (`\operatorname{Fun}(D,E)`), read by `T`, where the scope has bound the
 category of the functors from `D` to `E` (`Doc.newFunctorCat`): all of it (a domain, `$X\in
 \mathrm{Fun}(D,E)$`, the target of a functor `$F\colon C\to\mathrm{Fun}(D,E)$`). `none` for
@@ -4186,6 +4479,8 @@ def term : Nat → Scope → PF → MT → M (Tm × Ty)
     if let some r ← functorCatTerm (term f) sc pf m0 then return r
     -- (a type that the reading builds from a category or an object, `$\mathrm{Arr}(C)$`, `builtTerm`)
     if let some r ← builtTerm sc m0 then return r
+    -- (and one that it builds from several, `$\mathrm{Comma}(F,G)$`, or from such a type)
+    if let some r ← builtTermN (term f) sc pf m0 then return r
     -- `Q(\nu)` for the `Q` of `there is $Q=Q(\nu)$`
     let als : List (Codes × List Codes × MT) := (← get).aliases
     let m : MT := match m0 with
@@ -4500,6 +4795,8 @@ def term : Nat → Scope → PF → MT → M (Tm × Ty)
     match m with
     | .num n => pure (.num n, .real)
     | .id n => do
+      -- (a category of the vocabulary, `the category of topological spaces`: all its objects)
+      if let some t ← categorySort sc n then return (.lam t .tt .tt, .fn t .prop)
       -- (`a_n\to a`: a sequence `(a_n)` and a number `a` of the same letter; the letter alone
       -- is the number)
       let st ← get
@@ -4789,9 +5086,28 @@ def term : Nat → Scope → PF → MT → M (Tm × Ty)
     | .minm (x :: y :: z :: rest) => term f sc pf (.minm (.minm [x, y] :: z :: rest))
     | .maxm (x :: y :: z :: rest) => term f sc pf (.maxm (.maxm [x, y] :: z :: rest))
     -- `v(s-v)^2`: a number before parentheses is a factor, and the exponent is the factor's
+    -- (`(v(s-v))^2`: the exponent is of what the parentheses hold, `Math.bracketed`)
+    | .sup (.app (.id [64, 112, 97, 114, 101, 110]) [x]) e => supTerm f sc pf x e
+    | .app (.id [64, 112, 97, 114, 101, 110]) [x] => term f sc pf x
     | .sup (.app h [a]) e => do
-      if ← productHead sc 8 h then term f sc pf (.mul h (.sup a e))
-      else supTerm f sc pf (.app h [a]) e
+      -- (`n(n+1)!^2` is `n\cdot((n+1)!)^2`)
+      let factor ← match h, a with
+        | .id n, .app g [b] => do
+          if n == w!"@factorial" && (← productHead sc 8 g) then pure (some (n, g, b)) else pure none
+        | _, _ => pure none
+      if let some (n, g, b) := factor then term f sc pf (.mul g (.sup (.app (.id n) [Math.asFactor b]) e)) else
+      -- (the bracket is one factor: `x(y(z+1))^2` is `x\cdot(y(z+1))^2`)
+      if ← productHead sc 8 h then term f sc pf (.mul h (.sup (Math.asFactor a) e)) else
+      -- (and an element of a type of the vocabulary or of the article: `x(y+1)^2` in a ring,
+      -- `a(ba)^{-1}` in a group, `c(v+w)^2` for a scalar `c`)
+      match ← elementHead sc 8 h with
+      | none => supTerm f sc pf (.app h [a]) e
+      | some t => do
+        let st0 ← get
+        let at? ← tryCatch (do pure (some (← term f sc pf a).2)) (fun _ => pure none)
+        set st0
+        if ← multiplies t at? then term f sc pf (.mul h (.sup (Math.asFactor a) e))
+        else supTerm f sc pf (.app h [a]) e
     | .sup b e => supTerm f sc pf b e
     | .hat x => do
       -- `\hat x` is a name of its own (`\hat{x}`), unless the article or its vocabulary
@@ -4980,6 +5296,12 @@ def term : Nat → Scope → PF → MT → M (Tm × Ty)
         let c ← propOf f sc pf a
         pure (.cases c (.num 1) (.num 0), .real)
       else
+      -- `n(n+1)!`: the factorial is the bracket's where `n(n+1)` is a product, as an exponent is
+      let factor ← match a with
+        | .app h [b] => do
+          if n == w!"@factorial" && (← productHead sc 8 h) then pure (some (h, b)) else pure none
+        | _ => pure none
+      if let some (h, b) := factor then term f sc pf (.mul h (.app (.id n) [Math.asFactor b])) else
       if n == w!"@card" then do
         unstatedCount a
         let (p, pty) ← term f sc pf a
@@ -5329,7 +5651,10 @@ def term : Nat → Scope → PF → MT → M (Tm × Ty)
                 let (_, t') ← term f sc pf y
                 match t, t' with
                 | .tapp (.tapp (.tcon k) b) c, .tapp (.tapp (.tcon k') a) b' =>
-                  pure (k == k' && b == b' && a.bound && b.bound && c.bound && (← builtComposition k).isSome)
+                  -- (a category of the vocabulary that the article has named is one too, `ensureCategory`)
+                  let named := (← get).vocab.tyClasses
+                  let ok (u : Ty) : Bool := u.bound || named.any fun e => e.1 == u
+                  pure (k == k' && b == b' && ok a && ok b && ok c && (← builtComposition k).isSome)
                 | _, _ => pure false) fun _ => pure false
             set st
             pure r)) then do
@@ -6969,11 +7294,11 @@ where
         -- `identity`: the identity morphism of an object of a category)
         if key == w!"id" || key == w!"\\mathrm{id}" || key == w!"\\operatorname{id}" || key == w!"\\mathrm{Id}" then
           let V := (← get).vocab
-          if let some c := V.constIncl.findIdx? (· == w!"identity") then
+          if let some c := V.role? w!"identity" then
             let stI ← get
             match ← tryCatch (some <$> term f sc none i) (fun _ => do set stI; pure none) with
             | some (ti, tty) =>
-              if let .fn a r := (V.consts.getD c .prop).instPars [tty] then
+              if let .fn a r := ((V.const? c).getD .prop).instPars [tty] then
                 if a == tty && !r.hasPar then return (.app (.constAt c [tty]) ti, r)
               set stI
             | none => pure ()

@@ -1,0 +1,26 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): the types of topology, geometry, analysis and measure theory that entries of the ledger need (checkpoint 500, batch JB500)
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Measurability in the enlarged sigma algebra}
+
+\begin{lemma}\label{function}
+Let $X$ be a measurable space and let $z$ be an eventual measurability sample on $X$. Then $z$ is compatible with eventual measurability of the modified function.
+\end{lemma}
+
+\begin{lemma}\label{compose}
+Let $X$ be a measurable space and let $z$ be an eventual measurability sample on $X$. Then $z$ is compatible with measurable postcomposition of the modification.
+\end{lemma}
+
+\begin{lemma}\label{event}
+Let $X$ be a measurable space and let $z$ be an eventual measurability sample on $X$. Then $z$ is compatible with eventual measurability of transformed preimages.
+\end{lemma}
+
+\end{document}

@@ -195,6 +195,7 @@
       ${notes.map(t => `<p class="lm-small lm-note">${t}</p>`).join('')}
       <p class="lm-small lm-step lm-as-read" title="${esc(asReadPlain)}">As Leanify reads it</p>
       <div class="lm-reading">${c.reading}</div>
+      ${c.attribution?.length ? `<p class="lm-small">This statement credits ${c.attribution.map(esc).join(', ')}. The citation supplies no proof.</p>` : ''}
       ${part('Lean statement')}${copyable(c.lean)}
       ${part(refuted ? 'Lean refutation' : 'Lean proof', own)}${how}${step}${refuted ? failsAt(c.justification) : ''}${proofPanel(c, refuted ? 'Refuted by' : 'Proved by')}
       <details class="lm-fold"><summary>Conditions under which it is defined</summary><p class="lm-small">${c.hypotheses === 'shown' ? 'Its hypotheses are shown to hold together. ' : ''}Every expression of the statement is defined (no division by zero, every argument in its domain) under this condition, which is proved with the claim:</p>${codeBlock(esc(c.meaningful))}</details></section>`;
@@ -248,6 +249,17 @@
   // narrower one. It shows the result that is open and the one the reader has reached.
 
   const bar = document.querySelector('.lm-bar');
+  const evidence = document.querySelector('.lm-evidence');
+  if (evidence) {
+    const narrow = matchMedia('(max-width: 900px)');
+    const setOverview = () => { evidence.open = !narrow.matches || location.hash === '#lm-summary'; };
+    setOverview();
+    narrow.addEventListener('change', setOverview);
+    bar?.querySelector('.lm-results')?.addEventListener('click', () => {
+      document.querySelector('.lm-inspector .lm-close')?.click();
+      evidence.open = true;
+    });
+  }
   let rail = null, railToggle = null;
   const openRail = open => {
     if (!rail) return;

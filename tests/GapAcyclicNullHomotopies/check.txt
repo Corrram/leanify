@@ -1,0 +1,5 @@
+tests/GapAcyclicNullHomotopies/article.tex:8:47: info: claim 0: \forall x\in \operatorname{JBChosenKProjectiveHomotopy},\ \operatorname{JBChosenKProjectiveHomotopyProperty}(x)
+tests/GapAcyclicNullHomotopies/article.tex:12:46: info: claim 1: \forall x\in \operatorname{JBChosenKInjectiveHomotopy},\ \operatorname{JBChosenKInjectiveHomotopyProperty}(x)
+tests/GapAcyclicNullHomotopies/article.tex: 0 definitions, 2 claims
+  results: 4 compiled, 0 failed, 0 prose (of 4)
+  all: 4 compiled, 0 failed, 0 prose (of 4)

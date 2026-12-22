@@ -1,0 +1,90 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): the types of topology, geometry, analysis and measure theory that entries of the ledger need (round 1, batch JB1)
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Types of geometry, analysis and measure theory}
+
+\begin{lemma}\label{principalangle}
+Let $x$ be a real number with $-\pi<x$ and $x\le\pi$. Then the principal value of the angle $x$ is $x$.
+\end{lemma}
+
+\begin{lemma}\label{principalsine}
+Let $x$ be a real number and let $y$ be the principal value of the angle $x$. Then $\sin(y)=\sin(x)$.
+\end{lemma}
+
+\begin{lemma}\label{principalcoterminal}
+Let $x$ be a real number and let $y$ be the principal value of the angle $x$. Then $y$ is coterminal with $x$.
+\end{lemma}
+
+\begin{lemma}\label{sameangle}
+Let $x$ and $y$ be real numbers. Suppose that $x$ is coterminal with $y$. Then $\cos(x)=\cos(y)$.
+\end{lemma}
+
+\begin{lemma}\label{orientedanglezero}
+Let $E$ be an oriented euclidean plane. Let $p,q\in E$ with $p\ne q$. Then the oriented angle from $p$ over $q$ to $p$ is $0$.
+\end{lemma}
+
+\begin{lemma}\label{orientedanglereverse}
+Let $E$ be an oriented euclidean plane. Let $p,q,r\in E$ with $p\ne q$ and $r\ne q$. Let $a$ be the oriented angle from $p$ over $q$ to $r$ and let $b$ be the oriented angle from $r$ over $q$ to $p$. Then $b$ is coterminal with $-a$.
+\end{lemma}
+
+\begin{lemma}\label{spheretangentat}
+Let $V$ be an inner product space and let $P$ be a euclidean affine space over $V$. Let $c\in P$ and let $r$ be a real number. Let $p\in P$ and let $A$ be a subset of $P$ that is tangent to the sphere with center $c$ and radius $r$ at $p$. Then $A$ is tangent to the sphere with center $c$ and radius $r$.
+\end{lemma}
+
+\begin{lemma}\label{spheretangentpoint}
+Let $E$ be an inner product space. Let $c\in E$ and let $r$ be a real number. Let $p\in E$ and let $A\subseteq E$. If $A$ is tangent to the sphere with center $c$ and radius $r$ at $p$, then $p\in A$.
+\end{lemma}
+
+\begin{lemma}\label{spheretangentradius}
+Let $E$ be an inner product space. Let $c\in E$ and let $r$ be a real number. Let $p\in E$ and let $A\subseteq E$. If $A$ is tangent to the sphere with center $c$ and radius $r$ at $p$, then $\|p-c\|=r$.
+\end{lemma}
+
+\begin{lemma}\label{sphereantipodal}
+Let $V$ be an inner product space and let $P$ be a euclidean affine space over $V$. Let $c\in P$ and let $r$ be a real number. Let $p,q\in P$. If $q$ is antipodal to $p$ on the sphere with center $c$ and radius $r$, then $p$ is antipodal to $q$ on the sphere with center $c$ and radius $r$.
+\end{lemma}
+
+\begin{lemma}\label{sphereantipodaldistance}
+Let $E$ be an inner product space. Let $c\in E$ and let $r$ be a real number. Let $p,q\in E$. If $q$ is antipodal to $p$ on the sphere with center $c$ and radius $r$, then $\|p-q\|=2r$.
+\end{lemma}
+
+\begin{lemma}\label{sphereorthogonal}
+Let $V$ be an inner product space and let $P$ be a euclidean affine space over $V$. Let $c\in P$ and let $r$ be a real number. Let $p\in P$ with $p\ne c$. Let $A$ be the hyperplane through $p$ orthogonal to the radius from $c$. Then $p\in A$.
+\end{lemma}
+
+\begin{lemma}\label{sphereorthogonaltangent}
+Let $E$ be an inner product space. Let $c\in E$ and let $r$ be a real number. Let $p\in E$ with $p\ne c$ and $\|p-c\|=r$. Let $A$ be the hyperplane through $p$ orthogonal to the radius from $c$. Then $A$ is tangent to the sphere with center $c$ and radius $r$ at $p$.
+\end{lemma}
+
+\begin{lemma}\label{spherepolar}
+Let $E$ be an inner product space. Let $c\in E$ and let $r$ be a real number with $r\ne0$. Let $p,q\in E$ with $p\ne c$ and $q\ne c$. Let $A$ be the polar of $p$ with respect to the sphere with center $c$ and radius $r$ and let $B$ be the polar of $q$ with respect to the sphere with center $c$ and radius $r$. If $q\in A$, then $p\in B$.
+\end{lemma}
+
+\begin{lemma}\label{spheresecond}
+Let $E$ be an inner product space. Let $c\in E$ and let $r$ be a real number. Let $p,v\in E$ with $v\ne0$ and $\|p-c\|=r$. Let $q$ be the second intersection of the line through $p$ along $v$ with the sphere with center $c$ and radius $r$. Then $\|q-c\|=r$.
+\end{lemma}
+
+\begin{lemma}\label{spheresecondaffine}
+Let $V$ be an inner product space and let $P$ be a euclidean affine space over $V$. Let $c\in P$ and let $r$ be a real number. Let $v\in V$ with $v\ne0$ and let $p\in P$ with $d(p,c)=r$. Let $q$ be the second intersection of the line through $p$ along $v$ with the sphere with center $c$ and radius $r$. Then $d(q,c)=r$.
+\end{lemma}
+
+\begin{lemma}\label{spherepower}
+Let $X$ be a metric space. Let $c,p\in X$ and let $r\ge0$ be a real number. Then the power of $p$ with respect to the sphere with center $c$ and radius $r$ is $0$ if and only if $d(p,c)=r$.
+\end{lemma}
+
+\begin{lemma}\label{sphereexternal}
+Let $E$ be an inner product space. Let $c\in E$ and let $r$ be a real number. Let $d\in E$ and let $t$ be a real number. Let $p\in E$. Suppose that $p$ is at the point of external tangency of the sphere with center $c$ and radius $r$ and the sphere with center $d$ and radius $t$. Then $\|c-d\|=r+t$.
+\end{lemma}
+
+\begin{lemma}\label{sphereinternal}
+Let $V$ be an inner product space and let $P$ be a euclidean affine space over $V$. Let $c\in P$ and let $r$ be a real number. Let $q\in P$ and let $t$ be a real number. Let $p\in P$. Suppose that $p$ is at the point of internal tangency of the sphere with center $c$ and radius $r$ and the sphere with center $q$ and radius $t$. Then $d(p,c)=r$.
+\end{lemma}
+
+\end{document}

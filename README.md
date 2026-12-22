@@ -137,7 +137,10 @@ The same source gives the two readable outputs:
   article from its source with the status of every sentence and, for each
   claim, its formal reading, Lean statement, premises and justification, and
   writes beside it the Lean version of the article and a guide to checking the
-  certificate oneself.
+  certificate oneself. Add `--original original.tex` to see edits and checker
+  findings in the rendered paper, and `--reasons reasons.json` to include
+  the editor's explanations. Before certification, use `--original original.tex --changes-only`
+  to generate just the comparison in `article-reader/changes.html`.
 
 The examples are short papers in the usual style, each certified by CI:
 
@@ -190,6 +193,37 @@ The examples are short papers in the usual style, each certified by CI:
 | `scripts/leanify_auto.py`, `scripts/leanify_hook.py`, `scripts/leanify_status.py` | From the article to its certificate in one command, with a model behind a ready hook; and where the article stands, in the words of its author |
 
 ## Build
+
+For a quick check while editing, compare the readings of just the articles you
+changed. The first command builds the checker. The second uses the existing
+binary, so use it when only the article changed.
+
+```sh
+bash scripts/ci.sh focus tests/Graphs tests/GapCoveredGraphs1
+python scripts/check_readings.py tests/Graphs
+lake build Graphs   # also check the proofs of this article
+```
+
+The reading checks accept a directory, a source file or a saved reading such as
+`examples/Demo/draft.check.txt`. They reuse the vocabulary when articles name
+the same fields and options. Each article starts with fresh definitions.
+Use `bash scripts/ci.sh quick` for all saved readings and changed certificates,
+and `bash scripts/ci.sh` for the full suite including kernel audits.
+
+To recheck several small ledger certificates together, run
+
+```sh
+python scripts/check_certificates.py tests/GapActionProducts tests/GapActionProjections
+```
+
+This command accepts standard generated certificates with up to eight standalone
+claims proved by companion proofs. Lake builds each article and proof in its own
+module. Up to eight final certification commands share a Lean process. The
+command compares the JSON, Markdown and TeX reports with the saved files in
+each test directory. It leaves them unchanged. Use `lake build NAME` to build
+the individual certificate module or regenerate its reports.
+
+To build the project from scratch, run
 
 ```sh
 lake exe cache get

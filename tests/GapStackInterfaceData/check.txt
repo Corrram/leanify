@@ -1,0 +1,5 @@
+tests/GapStackInterfaceData/article.tex:8:132: info: claim 0: \forall x\in \operatorname{StackMachineState},\ \forall y\in \operatorname{StackMachine},\ \forall z\in \operatorname{StackMachineInput}\text{ with }z=\operatorname{StackEmptyInput}(y)\land x=\operatorname{StackInputState}(z),\ \operatorname{StackStateMachine}(x)=y
+tests/GapStackInterfaceData/article.tex:12:133: info: claim 1: \forall x\in \operatorname{StackMachineState},\ \forall y\in \operatorname{StackMachine},\ \forall z\in \operatorname{StackMachineOutput}\text{ with }z=\operatorname{StackEmptyOutput}(y)\land x=\operatorname{StackOutputState}(z),\ \operatorname{StackStateMachine}(x)=y
+tests/GapStackInterfaceData/article.tex: 0 definitions, 2 claims
+  results: 6 compiled, 0 failed, 0 prose (of 6)
+  all: 6 compiled, 0 failed, 0 prose (of 6)

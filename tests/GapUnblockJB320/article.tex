@@ -1,0 +1,22 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): the types of topology, geometry, analysis and measure theory that entries of the ledger need (checkpoint 75, batch JB75)
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Finite codes for augmented simplex indices}
+
+\begin{lemma}\label{decode}
+Let $i$ be an augmented simplex index. Then the decoded index of the index code of $i$ equals $i$.
+\end{lemma}
+
+\begin{lemma}\label{encode}
+Let $c$ be an augmented simplex index code. Then the index code of the decoded index of $c$ equals $c$.
+\end{lemma}
+
+\end{document}

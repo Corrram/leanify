@@ -1,0 +1,8 @@
+tests/GapMagmaSemiringElements/article.tex:8:94: info: claim 0: \forall x\in \operatorname{JFMagmaCatOf},\ \forall y\in \operatorname{MagmaCatElement}\text{ with }\operatorname{MagmaCatElementOf}(x)(y),\ \operatorname{MagmaCatElementIdem}(y)\Rightarrow \operatorname{MagmaCatElementDiagonal}(y)=y
+tests/GapMagmaSemiringElements/article.tex:12:103: info: claim 1: \forall x\in \operatorname{JFAddMagmaCatOf},\ \forall y\in \operatorname{AddMagmaCatElement}\text{ with }\operatorname{AddMagmaCatElementOf}(x)(y),\ \operatorname{AddMagmaCatElementIdem}(y)\Rightarrow \operatorname{AddMagmaCatElementDiagonal}(y)=y
+tests/GapMagmaSemiringElements/article.tex:16:97: info: claim 2: \forall x\in \operatorname{JFSemiRingCatOf},\ \forall y\in \operatorname{SemiRingCatElement}\text{ with }\operatorname{SemiRingCatElementOf}(x)(y),\ y=\operatorname{SemiRingCatElementOne}(x)\Rightarrow \operatorname{SemiRingCatElementDiagonal}(y)=y
+tests/GapMagmaSemiringElements/article.tex:20:109: info: claim 3: \forall x\in \operatorname{JFCommSemiRingCatOf},\ \forall y\in \operatorname{CommSemiRingCatElement}\text{ with }\operatorname{CommSemiRingCatElementOf}(x)(y),\ y=\operatorname{CommSemiRingCatElementOne}(x)\Rightarrow \operatorname{CommSemiRingCatElementDiagonal}(y)=y
+tests/GapMagmaSemiringElements/article.tex:24:27: info: claim 4: \forall x\in \operatorname{OrderTree},\ \operatorname{TreeNodePred}(\operatorname{TreeBaseNode}(x))=\operatorname{TreeBaseNode}(x)
+tests/GapMagmaSemiringElements/article.tex: 0 definitions, 5 claims
+  results: 14 compiled, 0 failed, 0 prose (of 14)
+  all: 14 compiled, 0 failed, 0 prose (of 14)

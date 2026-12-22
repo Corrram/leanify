@@ -1,0 +1,6 @@
+tests/GapSliceModuleRestrictions/article.tex:8:80: info: claim 0: \forall X\in \mathrm{Type},\ \operatorname{SmallCategory}(X)\Rightarrow \forall y\in \operatorname{SliceModuleInput}(X),\ \operatorname{SliceModuleTarget}(\operatorname{SliceModuleCompare}(y))=\operatorname{SliceModuleDirect}(y)
+tests/GapSliceModuleRestrictions/article.tex:12:80: info: claim 1: \forall X\in \mathrm{Type},\ \operatorname{SmallCategory}(X)\Rightarrow \forall y\in \operatorname{SliceModuleInput}(X),\ \operatorname{SliceModuleSource}(\operatorname{SliceModuleCompare}(y))=\operatorname{SliceModuleIndirect}(y)
+tests/GapSliceModuleRestrictions/article.tex:16:80: info: claim 2: \forall X\in \mathrm{Type},\ \operatorname{SmallCategory}(X)\Rightarrow \forall y\in \operatorname{SliceModuleInput}(X),\ \operatorname{SliceModuleTarget}(\operatorname{SliceModuleUnitCompare}(y))=\operatorname{SliceModuleUnit}(y)
+tests/GapSliceModuleRestrictions/article.tex: 0 definitions, 3 claims
+  results: 6 compiled, 0 failed, 0 prose (of 6)
+  all: 6 compiled, 0 failed, 0 prose (of 6)

@@ -1,0 +1,8 @@
+tests/GapStructureArrows/article.tex:8:50: info: claim 0: \forall x\in \operatorname{StructureArrowHom},\ \operatorname{StructurePostHom}(x)=x
+tests/GapStructureArrows/article.tex:12:47: info: claim 1: \forall x\in \operatorname{StructureArrowEmbedding},\ \operatorname{StructurePostEmbedding}(x)=x
+tests/GapStructureArrows/article.tex:16:49: info: claim 2: \forall x\in \operatorname{StructureArrowEquiv},\ \operatorname{StructurePostEquiv}(x)=x
+tests/GapStructureArrows/article.tex:20:49: info: claim 3: \forall x\in \operatorname{StructureArrowEquiv},\ \operatorname{ArrowEquivToEquiv}(\operatorname{ArrowEquivToEquiv}(x))=x
+tests/GapStructureArrows/article.tex:24:49: info: claim 4: \forall x\in \operatorname{StructureArrowEquiv},\ \operatorname{ArrowEmbeddingToHom}(\operatorname{ArrowEquivToEmbedding}(x))=\operatorname{ArrowEquivToHom}(x)
+tests/GapStructureArrows/article.tex: 0 definitions, 5 claims
+  results: 10 compiled, 0 failed, 0 prose (of 10)
+  all: 10 compiled, 0 failed, 0 prose (of 10)

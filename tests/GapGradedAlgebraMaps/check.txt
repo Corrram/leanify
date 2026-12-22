@@ -1,0 +1,5 @@
+tests/GapGradedAlgebraMaps/article.tex:8:125: info: claim 0: \forall X\in \mathrm{Type},\ \operatorname{CommRing}(X)\Rightarrow \forall Y\in \mathrm{Type},\ \operatorname{Ring}(Y)\land \operatorname{Algebra}(X)(Y)\Rightarrow \forall z\in \operatorname{GradedSubspaceSystem}(X)(Y),\ \operatorname{GradedLinearLift}(\operatorname{GradedLinearInclusions}(z))=\operatorname{GradedAlgebraSum}(z)
+tests/GapGradedAlgebraMaps/article.tex:12:125: info: claim 1: \forall X\in \mathrm{Type},\ \operatorname{CommRing}(X)\Rightarrow \forall Y\in \mathrm{Type},\ \operatorname{Ring}(Y)\land \operatorname{Algebra}(X)(Y)\Rightarrow \forall z\in \operatorname{GradedSubspaceSystem}(X)(Y)\text{ with }\operatorname{GradedSumInjective}(\operatorname{GradedAlgebraSum}(z)),\ \operatorname{GradedSumInjective}(\operatorname{GradedLinearLift}(\operatorname{GradedLinearInclusions}(z)))
+tests/GapGradedAlgebraMaps/article.tex: 0 definitions, 2 claims
+  results: 6 compiled, 0 failed, 0 prose (of 6)
+  all: 6 compiled, 0 failed, 0 prose (of 6)

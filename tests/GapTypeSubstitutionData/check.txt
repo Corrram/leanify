@@ -1,0 +1,4 @@
+tests/GapTypeSubstitutionData/article.tex:8:73: info: claim 0: \forall x\in \operatorname{TypeFamilyValue},\ \forall y\in \operatorname{CompositeTypeValue}\text{ with }y=\operatorname{ConstantTypeSubstitution}(x),\ \operatorname{FlattenTypeSubstitution}(y)=x
+tests/GapTypeSubstitutionData/article.tex: 0 definitions, 1 claims
+  results: 2 compiled, 0 failed, 0 prose (of 2)
+  all: 2 compiled, 0 failed, 0 prose (of 2)

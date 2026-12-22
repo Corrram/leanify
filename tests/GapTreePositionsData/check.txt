@@ -1,0 +1,5 @@
+tests/GapTreePositionsData/article.tex:8:84: info: claim 0: \forall x\in \operatorname{MarkedWBranch},\ \forall y\in \operatorname{PolynomialPosition}\text{ with }y=\operatorname{BranchPosition}(x),\ \operatorname{PositionConstructor}(y)=\operatorname{BranchShape}(x)
+tests/GapTreePositionsData/article.tex:12:161: info: claim 1: \forall x\in \operatorname{PolynomialConstructor},\ \forall y\in \operatorname{MarkedWBranch},\ \forall z\in \operatorname{PolynomialShape},\ \forall s\in \operatorname{WTreePackage}\text{ with }\operatorname{WTreePackageOver}(z)(s),\ s=\operatorname{BranchTree}(y)\land x=\operatorname{BranchShape}(y)\Rightarrow \operatorname{InductiveTreeFunctor}(s)=\operatorname{ConstructorFunctor}(x)
+tests/GapTreePositionsData/article.tex: 0 definitions, 2 claims
+  results: 6 compiled, 0 failed, 0 prose (of 6)
+  all: 6 compiled, 0 failed, 0 prose (of 6)

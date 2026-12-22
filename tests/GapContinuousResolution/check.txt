@@ -1,0 +1,5 @@
+tests/GapContinuousResolution/article.tex:8:55: info: claim 0: \forall x\in \operatorname{JBContinuousDifferentials},\ \operatorname{JBContinuousDifferentialsProperty}(x)
+tests/GapContinuousResolution/article.tex:12:56: info: claim 1: \forall x\in \operatorname{JBContinuousCochains},\ \operatorname{JBContinuousCochainsProperty}(x)
+tests/GapContinuousResolution/article.tex: 0 definitions, 2 claims
+  results: 4 compiled, 0 failed, 0 prose (of 4)
+  all: 4 compiled, 0 failed, 0 prose (of 4)

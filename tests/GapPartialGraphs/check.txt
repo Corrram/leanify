@@ -1,0 +1,5 @@
+tests/GapPartialGraphs/article.tex:8:37: info: claim 0: \forall x\in \operatorname{PartialGraphPairInput}\text{ with }\operatorname{PairedAtInput}(x),\ \operatorname{ProductAtDiagonal}(x)
+tests/GapPartialGraphs/article.tex:12:39: info: claim 1: \forall x\in \operatorname{PartialLoopTest}\text{ with }\operatorname{ImmediateReturn}(x),\ \operatorname{EventualReturn}(x)
+tests/GapPartialGraphs/article.tex: 0 definitions, 2 claims
+  results: 4 compiled, 0 failed, 0 prose (of 4)
+  all: 4 compiled, 0 failed, 0 prose (of 4)

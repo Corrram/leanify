@@ -1,0 +1,48 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab={types,complex}]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): The types that blocked rows of the ledger, team A (batch JA, checkpoint 4): Rotations of an oriented plane.
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Rotations of an oriented plane}
+
+Throughout, let $V$ be an oriented euclidean plane.
+
+\begin{lemma}\label{oranti}
+Let $x,y\in V$ with $x\ne 0$ and $y\ne 0$. Let $t$ be the oriented angle from the vector $x$ to the vector $y$ and let $u$ be the oriented angle from the vector $y$ to the vector $x$. If $t\ne\pi$, then $u=-t$.
+\end{lemma}
+
+\begin{lemma}\label{orrot}
+Let $x\in V$ with $x\ne 0$ and let $t\in(-\pi,\pi]$. Let $f$ be the rotation of $V$ by the angle $t$. Then the oriented angle from the vector $x$ to the vector $f(x)$ is $t$.
+\end{lemma}
+
+\begin{lemma}\label{orcomp}
+Let $s,t\in\mathbb{R}$. Let $f$ be the rotation of $V$ by the angle $s$, let $g$ be the rotation of $V$ by the angle $t$ and let $h$ be the rotation of $V$ by the angle $s+t$. Then $f(g(x))=h(x)$ for all $x\in V$.
+\end{lemma}
+
+\begin{lemma}\label{orright}
+Let $J$ be the rotation of $V$ by a right angle and let $x\in V$. Then $J(J(x))=-x$.
+\end{lemma}
+
+\begin{lemma}\label{orhalf}
+Let $J$ be the rotation of $V$ by a right angle and let $f$ be the rotation of $V$ by the angle $\pi/2$. Then $J=f$.
+\end{lemma}
+
+\begin{lemma}\label{orarea}
+Let $J$ be the rotation of $V$ by a right angle, let $B$ be the area form of $V$ and let $x,y\in V$. Then $B(x,y)=\langle J(x),y\rangle$.
+\end{lemma}
+
+\begin{lemma}\label{orsin}
+Let $x,y\in V$ with $x\ne 0$ and $y\ne 0$. Let $t$ be the oriented angle from the vector $x$ to the vector $y$. Let $B$ be the area form of $V$. Then $B(x,y)=\|x\|\|y\|\sin t$.
+\end{lemma}
+
+\begin{lemma}\label{orkahler}
+Let $H$ be the Kähler form of $V$, let $B$ be the area form of $V$ and let $x,y\in V$. Then $H(x,y)=\langle x,y\rangle+iB(x,y)$.
+\end{lemma}
+
+\end{document}

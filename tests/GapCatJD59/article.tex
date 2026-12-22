@@ -1,0 +1,26 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): Rows about categories (full Mathlib support, batch JD, checkpoint 4): chains of composable morphisms.
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Categories, batch JD: chains of composable morphisms}
+
+\begin{lemma}\label{chains}
+Let $C$ be a category. Let $X,Y,Z\in C$. Let $f\colon X\to Y$ and $g\colon Y\to Z$ be morphisms. Let $S$ be a chain of composable morphisms in $C$.  If $S$ is the chain formed by $f$ and $g$, then the composite of $S$ is equal to $g\circ f$. If $S$ is the chain formed by $f$ and $g$, then the length of $S$ is equal to $2$. If $S$ is the chain formed by $f$ and $g$, then the object of $S$ with index $1$ is equal to $Y$. If $S$ is the chain formed by $f$ and $g$, then the chain obtained from $S$ by removing the first object is equal to the chain with the only morphism $g$. If $S$ is the chain formed by $f$ and $g$, then the chain obtained from $S$ by removing the last object is equal to the chain with the only morphism $f$.
+\end{lemma}
+
+\begin{lemma}\label{chainends}
+Let $C$ be a category. Let $X,Y\in C$ and let $f\colon X\to Y$ be a morphism. Let $S$ be a chain of composable morphisms in $C$.  Then the object of $S$ with index $0$ is equal to the first object of $S$. Let $T$ be a chain of composable morphisms in $C$. Suppose that $Y$ is the first object of $S$. If $T$ is the chain obtained from $S$ by prepending $f$, then the chain obtained from $T$ by removing the first object is equal to $S$. Let $n\in\mathbb{N}$. If $S$ is of length $n$, then the composite of $S$ is equal to the morphism of $S$ from index $0$ to index $n$.
+\end{lemma}
+
+\begin{lemma}\label{chainfunctor}
+Let $C$ and $D$ be categories. Let $F\colon C\to D$ be a functor. Let $X,Y\in C$ and let $f\colon X\to Y$ be a morphism. Let $S$ be a chain of composable morphisms in $C$.  If $f$ is the composite of $S$, then the composite of the image of $S$ under $F$ is equal to $F(f)$.
+\end{lemma}
+
+\end{document}

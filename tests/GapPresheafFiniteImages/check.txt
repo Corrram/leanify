@@ -1,0 +1,5 @@
+tests/GapPresheafFiniteImages/article.tex:10:72: info: claim 0: \forall X\in \mathrm{Type},\ \operatorname{SmallCategory}(X)\Rightarrow \forall y\in \operatorname{JFPrCharQDiagramOf}(X)\text{ with }\operatorname{PfFgIzQSource}(y),\ \operatorname{PfFgIzQRange}(y)
+tests/GapPresheafFiniteImages/article.tex:14:72: info: claim 1: \forall X\in \mathrm{Type},\ \operatorname{SmallCategory}(X)\Rightarrow \forall y\in \operatorname{JFPrCharQDiagramOf}(X)\text{ with }\operatorname{PfFgIzQSource}(y)\land \operatorname{PfFgIzQEpi}(y),\ \operatorname{PfFgIzQTarget}(y)
+tests/GapPresheafFiniteImages/article.tex: 0 definitions, 2 claims
+  results: 4 compiled, 0 failed, 0 prose (of 4)
+  all: 4 compiled, 0 failed, 0 prose (of 4)

@@ -1,0 +1,26 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): Rows about categories (full Mathlib support, batch JD, checkpoint 3): skeletons.
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Categories, batch JD: skeletons}
+
+\begin{lemma}\label{skeleta}
+Let $C$ be a category, let $X,Y\in C$ and let $P\in\mathrm{Sk}(C)$. Then the inclusion functor from $\mathrm{Sk}(C)$ to $C$ is an equivalence of categories. Then the canonical functor from $C$ to $\mathrm{Sk}(C)$ is an equivalence of categories. Then $\mathrm{Sk}(C)$ is skeletal. Then $X$ is isomorphic as an object to $Y$ if and only if the isomorphism class of $X$ in $\mathrm{Sk}(C)$ is equal to the isomorphism class of $Y$ in $\mathrm{Sk}(C)$. If $P$ is the isomorphism class of $X$ in $\mathrm{Sk}(C)$, then the underlying object of $P$ is isomorphic as an object to $X$.
+\end{lemma}
+
+\begin{lemma}\label{skeletonmaps}
+Let $C$ and $D$ be categories and let $F\colon C\to D$ be a functor. If $F$ is faithful, then the functor induced by $F$ from $\mathrm{Sk}(C)$ to $\mathrm{Sk}(D)$ is faithful. If $F$ is full, then the functor induced by $F$ from $\mathrm{Sk}(C)$ to $\mathrm{Sk}(D)$ is full.
+\end{lemma}
+
+\begin{lemma}\label{askeleton}
+Let $C$ and $K$ be categories and let $J\colon K\to C$ be a functor. If $J$ exhibits $K$ as a skeleton of $C$, then $J$ is an equivalence of categories. If $J$ exhibits $K$ as a skeleton of $C$, then $K$ is skeletal. If $J$ is an equivalence of categories and $K$ is skeletal, then $J$ exhibits $K$ as a skeleton of $C$.
+\end{lemma}
+
+\end{document}

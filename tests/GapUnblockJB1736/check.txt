@@ -1,0 +1,5 @@
+tests/GapUnblockJB1736/article.tex:15:41: info: claim 0: \operatorname{productHornSuccessorIndexPoint}=\operatorname{productHornSuccessorIndexBase}
+tests/GapUnblockJB1736/article.tex:19:41: info: claim 1: \forall x\in \operatorname{JBProductHornSuccessorIndexOf},\ \operatorname{productHornSuccessorIndexMap}(x)
+tests/GapUnblockJB1736/article.tex: 0 definitions, 2 claims
+  results: 4 compiled, 0 failed, 0 prose (of 4)
+  all: 4 compiled, 0 failed, 0 prose (of 4)

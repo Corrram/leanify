@@ -1,0 +1,26 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): the types of topology, geometry, analysis and measure theory that entries of the ledger need (checkpoint 467, batch JB467)
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Algebraic coordinates of a pair}
+
+\begin{lemma}\label{point}
+Let $A$ be a unital $C^*$-algebra and let $z$ be a module coordinate sample on $A$. Then the first additive module coordinate of $z$ equals the first underlying pair coordinate of $z$.
+\end{lemma}
+
+\begin{lemma}\label{sum}
+Let $A$ be a unital $C^*$-algebra and let $z$ be a module coordinate sample on $A$. Then $z$ is compatible with additive module coordinates.
+\end{lemma}
+
+\begin{lemma}\label{scalar}
+Let $A$ be a unital $C^*$-algebra and let $z$ be a module coordinate sample on $A$. Then $z$ is compatible with complex module coordinates.
+\end{lemma}
+
+\end{document}

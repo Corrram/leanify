@@ -1,0 +1,6 @@
+tests/GapListProgramInstructions/article.tex:8:45: info: claim 0: \forall x\in \operatorname{JBListZeroPrefix},\ \operatorname{JBListZeroPrefixProperty}(x)
+tests/GapListProgramInstructions/article.tex:12:43: info: claim 1: \forall x\in \operatorname{JBListHeadSuccessor},\ \operatorname{JBListHeadSuccessorProperty}(x)
+tests/GapListProgramInstructions/article.tex:16:38: info: claim 2: \forall x\in \operatorname{JBListTailInstruction},\ \operatorname{JBListTailInstructionProperty}(x)
+tests/GapListProgramInstructions/article.tex: 0 definitions, 3 claims
+  results: 6 compiled, 0 failed, 0 prose (of 6)
+  all: 6 compiled, 0 failed, 0 prose (of 6)

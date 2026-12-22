@@ -1,0 +1,6 @@
+tests/GapRepresentablePresheafColimits/article.tex:8:49: info: claim 0: \forall x\in \operatorname{JBPresheafRepresentable0},\ \operatorname{JBPresheafRepresentable0Property}(x)
+tests/GapRepresentablePresheafColimits/article.tex:12:47: info: claim 1: \forall x\in \operatorname{JBPresheafRepresentable1},\ \operatorname{JBPresheafRepresentable1Property}(x)
+tests/GapRepresentablePresheafColimits/article.tex:16:40: info: claim 2: \forall x\in \operatorname{JBPresheafRepresentable2},\ \operatorname{JBPresheafRepresentable2Property}(x)
+tests/GapRepresentablePresheafColimits/article.tex: 0 definitions, 3 claims
+  results: 6 compiled, 0 failed, 0 prose (of 6)
+  all: 6 compiled, 0 failed, 0 prose (of 6)

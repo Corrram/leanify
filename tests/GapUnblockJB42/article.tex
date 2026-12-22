@@ -1,0 +1,26 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): the types of topology, geometry, analysis and measure theory that entries of the ledger need (checkpoint 6, batch JB6)
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Product and sequence norms}
+
+\begin{lemma}\label{pair}
+Let $E$ and $F$ be real normed spaces. Let $f\colon E\to F$ be a map and let $x\in E$. Let $p\in[0,\infty]$. If $1\le p$, then the product norm of exponent $p$ of $x$ and $f(x)$ is at least $\|x\|$.
+\end{lemma}
+
+\begin{lemma}\label{family}
+Let $I$ be a finite set and let $E$ be a real normed space. Let $p\in[0,\infty]$ and let $f\colon I\to E$ be a map. Let $i\in I$. If $1\le p$, then the finite product norm of exponent $p$ of $f$ is at least $\|f(i)\|$.
+\end{lemma}
+
+\begin{lemma}\label{sequence}
+Let $I$ be a set and let $E$ be a real normed space. Let $p\in[0,\infty]$ and let $f\colon I\to E$ be a map. Let $i\in I$. Suppose that $1\le p$ and $f$ is in the sequence space of exponent $p$. Then the sequence norm of exponent $p$ of $f$ is at least $\|f(i)\|$.
+\end{lemma}
+
+\end{document}

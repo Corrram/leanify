@@ -172,7 +172,7 @@
    "claims": [4]}],
  "notDefined": [],
  "namespace": "GapFinsuppMN2",
- "leanify": "0.12.0",
+ "leanify": "0.15.4",
  "justifications": "GapFinsuppMN2.Proofs",
  "definitions": [],
  "claims":

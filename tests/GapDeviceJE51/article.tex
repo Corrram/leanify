@@ -1,0 +1,18 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): Homological algebra and simplicial sets (agent JE, checkpoint 4): the cochains of a mapping cone.
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Homological algebra, batch JE: the cochains of a mapping cone}
+
+\begin{lemma}\label{cninl}
+Let $C$ be a preadditive category. Let $K$ and $L$ be cochain complexes in $C$. Let $f\colon K\to L$ be a morphism. Suppose that $f$ admits a homotopy cofiber. Let $u$, $v$, $w$, $s$ and $t$ be cochains in $C$. Suppose that $u$ is the first inclusion cochain of the homotopy cofiber of $f$. Suppose further that $v$ is the first projection cochain of the homotopy cofiber of $f$. Suppose further that $w$ is the second projection cochain of the homotopy cofiber of $f$. Then the composite of $u$ and then $v$ is equal to the cochain of $\mathrm{id}_K$. Moreover, $v$ is a cocycle in $C$. If $s$ is the cochain of $f$ and $t$ is the composite of $v$ and then $s$, then the differential of $w$ is equal to $-t$.
+\end{lemma}
+
+\end{document}

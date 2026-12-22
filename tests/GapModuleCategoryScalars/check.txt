@@ -1,0 +1,7 @@
+tests/GapModuleCategoryScalars/article.tex:8:119: info: claim 0: \forall X\in \mathrm{Type},\ \operatorname{Ring}(X)\Rightarrow \forall Y\in \mathrm{Type},\ \operatorname{AddCommGroup}(Y)\land \operatorname{Module}(X)(Y)\Rightarrow \operatorname{ModuleEndTransport}=\operatorname{ModuleEndImage}
+tests/GapModuleCategoryScalars/article.tex:12:103: info: claim 1: \forall X\in \mathrm{Type},\ \operatorname{Ring}(X)\Rightarrow \forall Y\in \mathrm{Type},\ \operatorname{AddCommGroup}(Y)\land \operatorname{Module}(X)(Y)\Rightarrow \operatorname{ScalarActionImage}=\operatorname{ScalarActionProduct}
+tests/GapModuleCategoryScalars/article.tex:16:103: info: claim 2: \forall X\in \mathrm{Type},\ \operatorname{Ring}(X)\Rightarrow \forall Y\in \mathrm{Type},\ \operatorname{AddCommGroup}(Y)\land \operatorname{Module}(X)(Y)\Rightarrow \operatorname{ScalarActionNatural}=\operatorname{ScalarActionProduct}
+tests/GapModuleCategoryScalars/article.tex:20:103: info: claim 3: \forall X\in \mathrm{Type},\ \operatorname{Ring}(X)\Rightarrow \forall Y\in \mathrm{Type},\ \operatorname{AddCommGroup}(Y)\land \operatorname{Module}(X)(Y)\Rightarrow \operatorname{ScalarActionRecover}=\operatorname{ScalarActionProduct}
+tests/GapModuleCategoryScalars/article.tex: 0 definitions, 4 claims
+  results: 12 compiled, 0 failed, 0 prose (of 12)
+  all: 12 compiled, 0 failed, 0 prose (of 12)

@@ -1,0 +1,34 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): Rows about elliptic curves, sites, sheaves and concrete categories (agent JF): Weierstrass curves: invariants and normal forms.
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Rows of concrete categories, sites and curves, batch JF: Weierstrass curves: invariants and normal forms}
+
+\begin{lemma}\label{brelation}
+Let $R$ be a commutative ring and let $W$ be a Weierstrass curve over $R$. Let $b$ be the b-invariant of index $8$ of $W$, let $u$ be the b-invariant of index $2$ of $W$, let $v$ be the b-invariant of index $6$ of $W$ and let $w$ be the b-invariant of index $4$ of $W$. Then $4b=uv-w^2$.
+\end{lemma}
+
+\begin{lemma}\label{crelation}
+Let $R$ be a commutative ring and let $W$ be a Weierstrass curve over $R$. Let $d$ be the discriminant of $W$, let $u$ be the c-invariant of index $4$ of $W$ and let $v$ be the c-invariant of index $6$ of $W$. Then $1728d=u^3-v^2$.
+\end{lemma}
+
+\begin{lemma}\label{ellipticunit}
+Let $R$ be a commutative ring and let $W$ be a Weierstrass curve over $R$. If $W$ is elliptic, then the discriminant of $W$ is a unit. If $W$ is in short normal form, then the Weierstrass coefficient of index $1$ of $W$ equals $0$. If $W$ is in short normal form, then the b-invariant of index $2$ of $W$ equals $0$. If $W$ is in normal form for characteristic two with nonzero j-invariant, then the Weierstrass coefficient of index $1$ of $W$ equals $1$. If $W$ is in normal form for characteristic two with zero j-invariant, then the Weierstrass coefficient of index $2$ of $W$ equals $0$. If $W$ is in normal form for characteristic three with nonzero j-invariant, then $W$ is in normal form for characteristic different from two. If $W$ is in short normal form, then $W$ is in normal form for characteristic different from two.
+\end{lemma}
+
+\begin{lemma}\label{ellipticdisc}
+Let $K$ be a field and let $E$ be an elliptic curve over $K$. Then the discriminant of $E$ is nonzero.
+\end{lemma}
+
+\begin{lemma}\label{jinvariant}
+Let $K$ be a field and let $E$ be an elliptic curve over $K$. Let $j$ be the j-invariant of $E$, let $d$ be the discriminant of $E$ and let $c$ be the c-invariant of index $4$ of $E$. Then $jd=c^3$.
+\end{lemma}
+
+\end{document}

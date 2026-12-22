@@ -1,0 +1,5 @@
+tests/GapQuotientUnits/article.tex:8:121: info: claim 0: \forall X\in \mathrm{Type},\ \operatorname{Monoid}(X)\Rightarrow \forall y\in \operatorname{ChosenMultiplicativeCongruence}(X),\ \forall z\in \operatorname{QuotientUnitClass}(X)\text{ with }\operatorname{QuotientUnitClassOwnerOf}(y)(z),\ z=\operatorname{QuotientUnitClassId}(y)\Rightarrow \operatorname{QuotientUnitClassSelf}(z)
+tests/GapQuotientUnits/article.tex:12:135: info: claim 1: \forall X\in \mathrm{Type},\ \operatorname{AddMonoid}(X)\Rightarrow \forall y\in \operatorname{ChosenAdditiveCongruence}(X),\ \forall z\in \operatorname{AddQuotientUnitClass}(X)\text{ with }\operatorname{AddQuotientUnitClassOwnerOf}(y)(z),\ z=\operatorname{AddQuotientUnitClassId}(y)\Rightarrow \operatorname{AddQuotientUnitClassSelf}(z)
+tests/GapQuotientUnits/article.tex: 0 definitions, 2 claims
+  results: 8 compiled, 0 failed, 0 prose (of 8)
+  all: 8 compiled, 0 failed, 0 prose (of 8)

@@ -1,0 +1,7 @@
+tests/GapAdjoinedIdentityRetractions/article.tex:8:82: info: claim 0: \forall X\in \mathrm{Type},\ \operatorname{Monoid}(X)\Rightarrow \operatorname{MulBinaryRetraction}=\operatorname{MulCaseRetraction}
+tests/GapAdjoinedIdentityRetractions/article.tex:12:82: info: claim 1: \forall X\in \mathrm{Type},\ \operatorname{Monoid}(X)\Rightarrow \operatorname{MulBinaryRetraction}=\operatorname{MulOriginalRetraction}
+tests/GapAdjoinedIdentityRetractions/article.tex:16:93: info: claim 2: \forall X\in \mathrm{Type},\ \operatorname{AddMonoid}(X)\Rightarrow \operatorname{AddBinaryRetraction}=\operatorname{AddCaseRetraction}
+tests/GapAdjoinedIdentityRetractions/article.tex:20:93: info: claim 3: \forall X\in \mathrm{Type},\ \operatorname{AddMonoid}(X)\Rightarrow \operatorname{AddBinaryRetraction}=\operatorname{AddOriginalRetraction}
+tests/GapAdjoinedIdentityRetractions/article.tex: 0 definitions, 4 claims
+  results: 8 compiled, 0 failed, 0 prose (of 8)
+  all: 8 compiled, 0 failed, 0 prose (of 8)

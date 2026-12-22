@@ -1,0 +1,30 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): Homological algebra and simplicial sets (agent JE, checkpoint 3): normalized chains and singular chains.
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Homological algebra, batch JE: normalized chains and singular chains}
+
+\begin{lemma}\label{ncpi}
+Let $C$ be a preadditive category with coproducts. Let $R\in C$. Let $X$ be a simplicial set. Let $x$ be a simplex of $X$. Then the projection onto the normalized chain complex of $X$ with coefficients in $R$ is a homotopy equivalence. Then the inclusion of the normalized chain complex of $X$ with coefficients in $R$ is a homotopy equivalence. If $x$ is degenerate, then the inclusion of the summand of $x$ with coefficients in $R$ is a zero morphism.
+\end{lemma}
+
+\begin{lemma}\label{nciso}
+Let $C$ be a preadditive category with coproducts. Let $R\in C$. Let $X$ and $Y$ be simplicial sets. Let $f\colon X\to Y$ be a morphism. Let $K$ and $L$ be chain complexes in $C$. Let $u\colon K\to L$ be a morphism. If $f$ is an isomorphism and $u$ is the morphism of chain complexes induced by $f$ with coefficients in $R$, then $u$ is an isomorphism. If $f$ is an isomorphism and $u$ is the morphism of normalized chain complexes induced by $f$ with coefficients in $R$, then $u$ is an isomorphism.
+\end{lemma}
+
+\begin{lemma}\label{h0con}
+Let $C$ be an abelian category with coproducts. Let $R\in C$. Let $X$ be a simplicial set. If $X$ is connected, then the augmentation of the homology of $X$ with coefficients in $R$ is an isomorphism.
+\end{lemma}
+
+\begin{lemma}\label{singiso}
+Let $C$ be an abelian category with coproducts. Let $R\in C$. Let $X$ and $Y$ be objects of the category of topological spaces. Let $f\colon X\to Y$ be a morphism. Let $n$ be a nonnegative integer. If $f$ is an isomorphism, then the singular homology morphism of $f$ in degree $n$ with coefficients in $R$ is an isomorphism. If the singular chain complex of $X$ with coefficients in $R$ is exact in degree $n$, then the singular homology of $X$ in degree $n$ with coefficients in $R$ is a zero object.
+\end{lemma}
+
+\end{document}

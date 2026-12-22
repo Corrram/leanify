@@ -1,0 +1,19 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+\begin{lemma}\label{inductive}
+Let $P$ be a polynomial functor on sets and let $t$ be an inductive tree over $P$. Let $d$ be an inductive root decomposition. If $d$ is the root decomposition of $t$, then the tree assembled from $d$ equals $t$.
+\end{lemma}
+
+\begin{lemma}\label{coinductive}
+Let $P$ be a polynomial functor on sets and let $t$ be a coinductive tree over $P$. Let $d$ be a coinductive root decomposition. If $d$ is the root decomposition of $t$, then the tree assembled from $d$ equals $t$.
+\end{lemma}
+
+\begin{lemma}\label{size}
+Let $X$ be a linearly ordered set and let $S$ be a balanced search set over $X$. Let $t$ be a raw search tree over $X$. If $t$ is the underlying tree of $S$, then the stored size of $t$ equals the size of $S$.
+\end{lemma}
+
+\end{document}

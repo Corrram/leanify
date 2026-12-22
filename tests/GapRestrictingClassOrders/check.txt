@@ -1,0 +1,5 @@
+tests/GapRestrictingClassOrders/article.tex:8:77: info: claim 0: \operatorname{MulFiniteClassTransportRestrict}=\operatorname{MulFiniteClassTransportDirect}
+tests/GapRestrictingClassOrders/article.tex:12:71: info: claim 1: \operatorname{AddFiniteClassTransportRestrict}=\operatorname{AddFiniteClassTransportDirect}
+tests/GapRestrictingClassOrders/article.tex: 0 definitions, 2 claims
+  results: 4 compiled, 0 failed, 0 prose (of 4)
+  all: 4 compiled, 0 failed, 0 prose (of 4)

@@ -1,0 +1,22 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): the types of topology, geometry, analysis and measure theory that entries of the ledger need (checkpoint 43, batch JB43)
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Affine tests for morphisms}
+
+\begin{lemma}\label{source}
+Let $f$ be a ring map test for an affine target. If $f$ is globally admissible with affine source, then the source scheme of $f$ is affine.
+\end{lemma}
+
+\begin{lemma}\label{global}
+Let $f$ be a ring map test for an affine target. If the source scheme of $f$ is affine and $f$ is admissible on every affine source open, then $f$ is globally admissible with affine source.
+\end{lemma}
+
+\end{document}

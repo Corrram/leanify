@@ -1,0 +1,22 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): the types of topology, geometry, analysis and measure theory that entries of the ledger need (checkpoint 18, batch JB18)
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{The étale sites}
+
+\begin{lemma}\label{affine}
+Let $X$ be a scheme and let $U$ be an object of the affine étale site of $X$. Then the associated étale object of $U$ is an object of the étale site of $X$.
+\end{lemma}
+
+\begin{lemma}\label{forget}
+Let $X$ be a scheme and let $U$ be an object of the étale site of $X$. Then the associated pro-étale object of $U$ is an object of the pro-étale site of $X$.
+\end{lemma}
+
+\end{document}

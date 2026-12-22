@@ -1,0 +1,24 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+\section{Induced categories and quotient categories}
+
+\begin{lemma}\label{induced}
+Let $I$ be a nonempty set, let $C$ be a category and let $f\colon I\to C$ be a map.
+Let $A$ be an object of the category of small categories. Suppose that $A$ is the category induced by $f$. Then $A$ is nonempty as a category.
+\end{lemma}
+
+\begin{lemma}\label{quotient}
+Let $C$ be a nonempty category and let $r$ be a hom-relation of $C$.
+Let $A$ be an object of the category of small categories. Suppose that $A$ is the quotient category for $r$. Then $A$ is nonempty as a category.
+\end{lemma}
+
+\begin{lemma}\label{identification}
+Let $C$ be a category, let $X,Y\in C$ and let $f,g\colon X\to Y$ be morphisms. Let $r$ be a hom-relation of $C$.
+If $f$ is equivalent to $g$ under $r$, then $f$ is identified with $g$ in the quotient by $r$.
+\end{lemma}
+
+\end{document}

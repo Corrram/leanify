@@ -1,0 +1,22 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): Rows about categories (full Mathlib support, batch JD, checkpoint 4): algebras over a monad.
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Categories, batch JD: algebras over a monad}
+
+\begin{lemma}\label{emfunctors}
+Let $C$ be a category. Let $T$ be a monad on $C$. Let $L\colon C\to\mathrm{EM}(T)$ be a functor. Let $U\colon\mathrm{EM}(T)\to C$ be a functor. Suppose that $L$ is the free functor from $C$ to $\mathrm{EM}(T)$ and $U$ is the forgetful functor from $\mathrm{EM}(T)$ to $C$. Then $L$ is left adjoint to $U$. Then the underlying functor of $T$ is equal to $U\circ L$. Then $T$ is induced by an adjunction between $L$ and $U$. Then $U$ is faithful and conservative.
+\end{lemma}
+
+\begin{lemma}\label{emobjects}
+Let $C$ be a category. Let $T$ be a monad on $C$. Let $P\in\mathrm{EM}(T)$. Let $X,Y\in C$. Let $a\colon Y\to X$ and $e\colon X\to Y$ be morphisms. Suppose that $a$ is the structure morphism of $P$ and $e$ is the unit of $T$ at $X$. Then $a\circ e=\mathrm{id}_X$.
+\end{lemma}
+
+\end{document}

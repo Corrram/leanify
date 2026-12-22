@@ -1,0 +1,5 @@
+tests/GapImagesOfAddMonoidHomRestrictions/article.tex:8:53: info: claim 0: \forall x\in \operatorname{JQAddMonoidHomRestrictionsInput},\ \operatorname{JQAddMonoidHomRestrictionsLaw0}(x)
+tests/GapImagesOfAddMonoidHomRestrictions/article.tex:12:53: info: claim 1: \forall x\in \operatorname{JQAddMonoidHomRestrictionsInput},\ \operatorname{JQAddMonoidHomRestrictionsLaw1}(x)
+tests/GapImagesOfAddMonoidHomRestrictions/article.tex: 0 definitions, 2 claims
+  results: 4 compiled, 0 failed, 0 prose (of 4)
+  all: 4 compiled, 0 failed, 0 prose (of 4)

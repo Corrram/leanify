@@ -1,0 +1,7 @@
+tests/GapDisjointBinarySummands/article.tex:8:49: info: claim 0: \forall x\in \operatorname{JBDisjointBinary},\ \operatorname{JBDisjointBinaryProperty}(x)
+tests/GapDisjointBinarySummands/article.tex:12:43: info: claim 1: \forall x\in \operatorname{JBDisjointBinaryColimit},\ \operatorname{JBDisjointBinaryColimitProperty}(x)
+tests/GapDisjointBinarySummands/article.tex:16:41: info: claim 2: \forall x\in \operatorname{JBDisjointBinaryLimit},\ \operatorname{JBDisjointBinaryLimitProperty}(x)
+tests/GapDisjointBinarySummands/article.tex:20:44: info: claim 3: \forall x\in \operatorname{JBDisjointBinaryBoth},\ \operatorname{JBDisjointBinaryBothProperty}(x)
+tests/GapDisjointBinarySummands/article.tex: 0 definitions, 4 claims
+  results: 8 compiled, 0 failed, 0 prose (of 8)
+  all: 8 compiled, 0 failed, 0 prose (of 8)

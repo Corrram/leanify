@@ -1,0 +1,27 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+\section{Objects under changes of universe}
+
+\begin{lemma}\label{lift}
+Let $C$ be a category and let $X\in C$.
+Let $A$ be an object of the hom lift of $C$.
+If $A$ is the hom lift of $X$, then the original object of $A$ is $X$.
+\end{lemma}
+
+\begin{lemma}\label{shrink}
+Let $C$ be a category and let $X\in C$.
+Let $A$ be an object of the hom reduction of $C$.
+If $A$ is the hom reduction of $X$, then the original object of $A$ is $X$.
+\end{lemma}
+
+\begin{lemma}\label{model}
+Let $C$ be a category and let $X,Y\in C$.
+Let $A$ be an object of the chosen model of $C$.
+If $A$ is the chosen model of $X$ and $Y$ is the original object of $A$, then $Y$ is isomorphic in the category to $X$.
+\end{lemma}
+
+\end{document}

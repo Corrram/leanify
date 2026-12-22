@@ -1,0 +1,36 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): The types that blocked rows of the ledger, team A (batch JA, checkpoint 4): Divided power structures.
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Divided power structures}
+
+Throughout, let $R$ be a commutative ring, let $I$ be an ideal of $R$ and let $(\gamma_n)$ be a divided power structure on $I$.
+
+\begin{lemma}\label{dvone}
+Let $x\in I$. Then $\gamma_1(x)=x$.
+\end{lemma}
+
+\begin{lemma}\label{dvfact}
+Let $x\in I$ and $a\in R$ and let $n\in\mathbb{N}$. Then $\gamma_n(ax)=a^n\gamma_n(x)$.
+\end{lemma}
+
+\begin{lemma}\label{dvmem}
+Let $x\in I$ and let $n\ge 1$ be an integer. Then $\gamma_n(x)\in I$.
+\end{lemma}
+
+\begin{lemma}\label{dvsub}
+Let $J$ be a subset of $R$ that is closed under the divided powers $\gamma$ on $I$ and let $x\in J$. Then $\gamma_2(x)\in J$.
+\end{lemma}
+
+\begin{lemma}\label{dvmor}
+Let $R$ and $S$ be commutative rings, let $I$ be an ideal of $R$, let $J$ be an ideal of $S$, let $(\gamma_n)$ be a divided power structure on $I$ and let $(\delta_n)$ be a divided power structure on $J$. Let $f\colon R\to S$ be a map. Suppose that $f$ is compatible with the divided powers $\gamma$ on $I$ and $\delta$ on $J$. Let $x\in I$ and let $n\in\mathbb{N}$. Then $\delta_n(f(x))=f(\gamma_n(x))$.
+\end{lemma}
+
+\end{document}

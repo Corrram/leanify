@@ -1,0 +1,29 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+\section{Diagrams with an adjoined vertex}
+
+\begin{lemma}\label{terminalapex}
+Let $C$ be a category and let $A$ be a terminal extension diagram in $C$.
+Then the terminal vertex value of $A$ equals the cocone apex of the associated comma cocone of $A$.
+\end{lemma}
+
+\begin{lemma}\label{terminalrecover}
+Let $C$ be a category and let $A$ be a comma cocone in $C$.
+Then the terminal vertex value of the reconstructed terminal diagram of $A$ equals the cocone apex of $A$.
+\end{lemma}
+
+\begin{lemma}\label{initialapex}
+Let $C$ be a category and let $A$ be an initial extension diagram in $C$.
+Then the initial vertex value of $A$ equals the cone apex of the associated comma cone of $A$.
+\end{lemma}
+
+\begin{lemma}\label{initialrecover}
+Let $C$ be a category and let $A$ be a comma cone in $C$.
+Then the initial vertex value of the reconstructed initial diagram of $A$ equals the cone apex of $A$.
+\end{lemma}
+
+\end{document}

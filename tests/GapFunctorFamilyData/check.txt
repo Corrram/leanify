@@ -1,0 +1,4 @@
+tests/GapFunctorFamilyData/article.tex:8:87: info: claim 0: \forall x\in \operatorname{PointedFunctorProduct},\ \forall y\in \operatorname{FunctorSumPoint}\text{ with }y=\operatorname{ChooseFunctorSummand}(x),\ \operatorname{FunctorSumCoordinate}(y)=\operatorname{FunctorProductCoordinate}(x)
+tests/GapFunctorFamilyData/article.tex: 0 definitions, 1 claims
+  results: 2 compiled, 0 failed, 0 prose (of 2)
+  all: 2 compiled, 0 failed, 0 prose (of 2)

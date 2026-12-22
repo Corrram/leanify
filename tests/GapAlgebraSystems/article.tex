@@ -1,0 +1,37 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+\section{Local rings and bimodules}
+
+\begin{lemma}\label{residue}
+Let $R$ be a local commutative ring, let $x\in R$ and let $a$ be an element of the residue field of $R$. If $a$ is the residue class of $x$ in the residue field, then $a$ is zero in the residue field if and only if $x$ lies in the unique maximal ideal of $R$.
+\end{lemma}
+
+\begin{lemma}\label{actors}
+Let $C$ be a monoidal category and let $B$ be a bimodule object in $C$. Then the object acting on the left of $B$ is a monoid object. Then the object acting on the right of $B$ is a monoid object.
+\end{lemma}
+
+\section{Generators and relations}
+
+\begin{lemma}\label{generating}
+Let $R$ be a ring and let $M$ be a module over $R$. Let $P$ be a module presentation of $M$ over $R$. Let $D$ be a system of module relations over $R$. Let $s$ be a module solution of $D$ with values in $M$. If $s$ is the defining solution of $P$, then $s$ is generating.
+\end{lemma}
+
+\begin{lemma}\label{relations}
+Let $R$ be a ring and let $M$ be a module over $R$. Let $P$ be a module presentation of $M$ over $R$. Let $D$ be a system of module relations over $R$. Let $s$ be a module solution of $D$ with values in $M$. If $s$ is the defining solution of $P$, then $D$ is the system of relations of $P$.
+\end{lemma}
+
+\section{Maps of weight spaces}
+
+\begin{lemma}\label{weights}
+Let $K$ be a field and let $V$ be a vector space over $K$. Let $P$ be a root pairing on $V$ over $K$. Let $Q$ be a root pairing on $V$ over $K$. Let $f$ be an equivalence of root pairings from $P$ to $Q$. Let $x,y\in V$. If the image of $x$ under the weight map of $f$ equals the image of $y$ under the weight map of $f$, then $x=y$.
+\end{lemma}
+
+\begin{lemma}\label{auto}
+Let $K$ be a field and let $V$ be a vector space over $K$. Let $P$ be a root pairing on $V$ over $K$. Let $f$ be an automorphism of the root pairing $P$. Let $x,y\in V$. If the image of $x$ under the weight map of $f$ equals the image of $y$ under the weight map of $f$, then $x=y$.
+\end{lemma}
+
+\end{document}

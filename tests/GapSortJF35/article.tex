@@ -1,0 +1,22 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): Rows about the categories of modules and algebras, changes of variables and projective spectra (agent JF, checkpoint 3): Change of rings (1).
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Categories of algebraic structures and projective spectra, batch JF: Change of rings (1)}
+
+\begin{lemma}\label{restrictiso}
+Let $R$ be a commutative ring. Let $S$ be a commutative ring. Let $f\colon R\to S$ be a ring homomorphism. Let $X$ and $Y$ be objects of the category of modules over $S$, let $g\colon X\to Y$ be a morphism and let $Z$ and $T$ be objects of the category of modules over $R$. Then the restriction of scalars of $g$ along $f$ is an isomorphism if and only if $g$ is an isomorphism. If $X$ is isomorphic as an object to $Y$, $Z$ is the restriction of scalars of $X$ along $f$ and $T$ is the restriction of scalars of $Y$ along $f$, then $Z$ is isomorphic as an object to $T$.
+\end{lemma}
+
+\begin{lemma}\label{restrictidentity}
+Let $R$ be a commutative ring, let $f\colon R\to R$ be a ring homomorphism and let $X$ and $Y$ be objects of the category of modules over $R$. Suppose that $f(x)=x$ for every $x\in R$. If $Y$ is the restriction of scalars of $X$ along $f$, then $Y$ is isomorphic as an object to $X$. If $Y$ is the extension of scalars of $X$ along $f$, then $Y$ is isomorphic as an object to $X$.
+\end{lemma}
+
+\end{document}

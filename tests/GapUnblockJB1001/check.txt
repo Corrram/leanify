@@ -1,0 +1,6 @@
+tests/GapUnblockJB1001/article.tex:15:43: info: claim 0: \forall x\in \operatorname{JBQuadraticTransportOf},\ \operatorname{quadraticTransportRecover}(x)
+tests/GapUnblockJB1001/article.tex:19:43: info: claim 1: \forall x\in \operatorname{JBQuadraticTransportOf},\ \operatorname{quadraticTransportFunctor}(x)
+tests/GapUnblockJB1001/article.tex:23:43: info: claim 2: \forall x\in \operatorname{JBQuadraticTransportOf},\ \operatorname{quadraticTransportGenerator}(x)
+tests/GapUnblockJB1001/article.tex: 0 definitions, 3 claims
+  results: 6 compiled, 0 failed, 0 prose (of 6)
+  all: 6 compiled, 0 failed, 0 prose (of 6)

@@ -1,0 +1,4 @@
+tests/GapSimplicialProductMatchingDimension/article.tex:11:1: info: claim 0: \forall X\in \mathrm{Type},\ \forall y\in \operatorname{JFNewCat3488QInputOf}(X),\ \operatorname{NewCat3488QLaw}(y)
+tests/GapSimplicialProductMatchingDimension/article.tex: 0 definitions, 1 claims
+  results: 2 compiled, 0 failed, 0 prose (of 2)
+  all: 2 compiled, 0 failed, 0 prose (of 2)

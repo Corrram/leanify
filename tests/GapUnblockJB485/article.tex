@@ -1,0 +1,22 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): the types of topology, geometry, analysis and measure theory that entries of the ledger need (checkpoint 157, batch JB157)
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Schwartz functions and their derivatives}
+
+\begin{lemma}\label{iter}
+Let $E$ be a real normed space and let $p$ be a Schwartz jet datum on $E$. Then the iterated directional value of $p$ equals the iterated Frechet value of $p$.
+\end{lemma}
+
+\begin{lemma}\label{support}
+Let $E$ be a real normed space and let $p$ be a Schwartz jet datum on $E$. Then $p$ is nonexpanding in support under differentiation.
+\end{lemma}
+
+\end{document}

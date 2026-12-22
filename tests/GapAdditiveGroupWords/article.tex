@@ -1,0 +1,31 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+\begin{lemma}\label{word}
+Let $X$ be a set and let $a$ be an ordered formal sum over $X$. Then the additive class of the reduced additive word of $a$ equals $a$.
+\end{lemma}
+
+\begin{lemma}\label{reduce}
+Let $X$ be a set and let $w$ be a group word over $X$. Then the reduced additive word of the additive class of $w$ equals the reduced form of $w$.
+\end{lemma}
+
+\begin{lemma}\label{empty}
+Let $X$ be a set and let $a$ be an ordered formal sum over $X$. If $a$ is additively zero, then the reduced additive word of $a$ is empty.
+\end{lemma}
+
+\begin{lemma}\label{zero}
+Let $X$ be a set and let $a$ be an ordered formal sum over $X$. If the reduced additive word of $a$ is empty, then $a$ is additively zero.
+\end{lemma}
+
+\begin{lemma}\label{freegroup}
+Let $X$ be a set and let $Y$ be a set. Let $e$ be a choice of bijection from $X$ to $Y$. Let $w$ be a reduced word in $X$. Then the inverse relabeling by $e$ of the relabeling by $e$ of $w$ equals $w$.
+\end{lemma}
+
+\begin{lemma}\label{freeaddgroup}
+Let $X$ be a set and let $Y$ be a set. Let $e$ be a choice of bijection from $X$ to $Y$. Let $w$ be an ordered formal sum over $X$. Then the inverse relabeling by $e$ of the relabeling by $e$ of $w$ equals $w$.
+\end{lemma}
+
+\end{document}

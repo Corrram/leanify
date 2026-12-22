@@ -1,0 +1,22 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): Rows about categories (full Mathlib support, batch JD, checkpoint 1): the left cone, the comonad of an object.
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Categories built from a category, batch JD: the left cone, the comonad of an object}
+
+\begin{lemma}\label{coneleftcone}
+Let $C$ and $D$ be categories and let $F\colon C\to D$ be a functor. Then the inclusion functor from $C$ to $\mathrm{LCone}(C)$ is full. Then the inclusion functor from $C$ to $\mathrm{LCone}(C)$ is faithful. Then the cone point of $\mathrm{LCone}(C)$ is an initial object of $\mathrm{LCone}(C)$. If $F$ is faithful, then the functor induced by $F$ from $\mathrm{LCone}(C)$ to $\mathrm{LCone}(D)$ is faithful.
+\end{lemma}
+
+\begin{lemma}\label{comonad}
+Let $C$ be a category with binary products, let $X,Y\in C$, let $G\colon C\to C$ be a functor and let $T\in\mathrm{Comonad}(C)$. If $T$ is the product comonad of $X$ in $\mathrm{Comonad}(C)$ and $G$ is the underlying functor of $T$, then the product of the objects $X$ and $Y$ is isomorphic as an object to $G(Y)$.
+\end{lemma}
+
+\end{document}

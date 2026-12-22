@@ -1,0 +1,7 @@
+tests/GapUnblockJB192/article.tex:15:104: info: claim 0: \forall X\in \mathrm{Type},\ \operatorname{TopologicalSpace}(X)\Rightarrow \forall y\in \operatorname{JBESAddMonoidOf}(X),\ \operatorname{eSAddMonoidAt}(y)
+tests/GapUnblockJB192/article.tex:19:110: info: claim 1: \forall X\in \mathrm{Type},\ \operatorname{TopologicalSpace}(X)\Rightarrow \forall y\in \operatorname{JBESMonoidOf}(X),\ \operatorname{eSMonoidAt}(y)
+tests/GapUnblockJB192/article.tex:23:116: info: claim 2: \forall X\in \mathrm{Type},\ \operatorname{TopologicalSpace}(X)\Rightarrow \forall y\in \operatorname{JBESAddCommMonoidOf}(X),\ \operatorname{eSAddCommMonoidAt}(y)
+tests/GapUnblockJB192/article.tex:27:122: info: claim 3: \forall X\in \mathrm{Type},\ \operatorname{TopologicalSpace}(X)\Rightarrow \forall y\in \operatorname{JBESCommMonoidOf}(X),\ \operatorname{eSCommMonoidAt}(y)
+tests/GapUnblockJB192/article.tex: 0 definitions, 4 claims
+  results: 8 compiled, 0 failed, 0 prose (of 8)
+  all: 8 compiled, 0 failed, 0 prose (of 8)

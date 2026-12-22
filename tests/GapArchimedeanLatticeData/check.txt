@@ -1,0 +1,6 @@
+tests/GapArchimedeanLatticeData/article.tex:8:56: info: claim 0: \forall x\in \operatorname{JBConeIntegerSurjection},\ \operatorname{JBConeIntegerSurjectionProperty}(x)
+tests/GapArchimedeanLatticeData/article.tex:12:58: info: claim 1: \forall x\in \operatorname{JBConeBasisDifferential},\ \operatorname{JBConeBasisDifferentialProperty}(x)
+tests/GapArchimedeanLatticeData/article.tex:16:52: info: claim 2: \forall x\in \operatorname{JBEuclideanIntegerLattice},\ \operatorname{JBEuclideanIntegerLatticeProperty}(x)
+tests/GapArchimedeanLatticeData/article.tex: 0 definitions, 3 claims
+  results: 6 compiled, 0 failed, 0 prose (of 6)
+  all: 6 compiled, 0 failed, 0 prose (of 6)

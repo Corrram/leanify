@@ -1,0 +1,43 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+\begin{lemma}\label{morita}
+Let $R$ be a commutative ring and let $e$ be a Morita equivalence over $R$. Then the inverse Morita equivalence of the inverse Morita equivalence of $e$ equals $e$.
+\end{lemma}
+
+\begin{lemma}\label{factors}
+Let $R$ be a commutative ring and let $D$ be a monic factorization problem over $R$. Let $x$ be an element of the universal factorization ring of $D$ and let $y$ be an element of the universal coprime factorization ring of $D$. If $y$ is the canonical localization image of $x$, then the canonical localization image of the additive inverse of $x$ equals the additive inverse of $y$.
+\end{lemma}
+
+\begin{lemma}\label{root}
+Let $R$ be a field and let $X$ be a vector space over $R$. Let $P$ be a root pairing on $X$ over $R$. Let $e$ be a root pairing endomorphism of $P$ and let $f$ be a morphism of root pairings from $P$ to $P$. Let $x,y\in X$. If $f$ is the underlying morphism of $e$, then the image of $x+y$ under the weight map of $f$ equals the image of $x$ under the weight map of $e$ plus the image of $y$ under the weight map of $e$.
+\end{lemma}
+
+\begin{lemma}\label{positive}
+Let $R$ be an ordered field and let $X$ be a vector space over $R$. Let $P$ be a root pairing on $X$ over $R$. Let $B$ be a root positive form on $P$. Then $B$ is symmetric.
+\end{lemma}
+
+\begin{lemma}\label{extension}
+Let $R$ be a ring and let $X$ be a module over $R$. Let $e$ be a partial linear extension over $R$ with values in $X$. Then $e$ is defined throughout the embedded submodule.
+\end{lemma}
+
+\begin{lemma}\label{clifford}
+Let $R$ be a commutative ring and let $X$ be a module over $R$. Let $B$ be a Clifford bilinear map on $X$ over $R$. Then $B$ is compatible with the quadratic form.
+\end{lemma}
+
+\begin{lemma}\label{assoc}
+Let $X$ be a unital magma. Let $a,b$ be elements of the associative quotient of $X$ and let $x,y\in X$. If $a$ is the associative class of $x$ and $b$ is the associative class of $y$, then the quotient product of $a$ and $b$ equals the associative class of $xy$.
+\end{lemma}
+
+\begin{lemma}\label{assocadd}
+Let $X$ be an additive unital magma. Let $a,b$ be elements of the additive associative quotient of $X$ and let $x,y\in X$. If $a$ is the additive associative class of $x$ and $b$ is the additive associative class of $y$, then the quotient sum of $a$ and $b$ equals the additive associative class of $x+y$.
+\end{lemma}
+
+\begin{lemma}\label{cycle}
+Let $X$ be a finite index set and let $B$ be a permutation cycle basis on $X$. Then $B$ is injective.
+\end{lemma}
+
+\end{document}

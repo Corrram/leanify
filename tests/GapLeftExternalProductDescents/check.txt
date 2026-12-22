@@ -1,0 +1,5 @@
+tests/GapLeftExternalProductDescents/article.tex:8:45: info: claim 0: \forall x\in \operatorname{JBExternalProductKanLeft0},\ \operatorname{JBExternalProductKanLeft0Property}(x)
+tests/GapLeftExternalProductDescents/article.tex:12:51: info: claim 1: \forall x\in \operatorname{JBExternalProductKanLeft1},\ \operatorname{JBExternalProductKanLeft1Property}(x)
+tests/GapLeftExternalProductDescents/article.tex: 0 definitions, 2 claims
+  results: 4 compiled, 0 failed, 0 prose (of 4)
+  all: 4 compiled, 0 failed, 0 prose (of 4)

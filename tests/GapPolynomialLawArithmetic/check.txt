@@ -1,0 +1,6 @@
+tests/GapPolynomialLawArithmetic/article.tex:8:39: info: claim 0: \forall x\in \operatorname{JBPolyLawArith0},\ \operatorname{JBPolyLawArith0Property}(x)
+tests/GapPolynomialLawArithmetic/article.tex:12:39: info: claim 1: \forall x\in \operatorname{JBPolyLawArith1},\ \operatorname{JBPolyLawArith1Property}(x)
+tests/GapPolynomialLawArithmetic/article.tex:16:38: info: claim 2: \forall x\in \operatorname{JBPolyLawArith2},\ \operatorname{JBPolyLawArith2Property}(x)
+tests/GapPolynomialLawArithmetic/article.tex: 0 definitions, 3 claims
+  results: 6 compiled, 0 failed, 0 prose (of 6)
+  all: 6 compiled, 0 failed, 0 prose (of 6)

@@ -1,0 +1,22 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): Rows about categories (full Mathlib support, batch JD, checkpoint 4): monomorphisms into an object.
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Categories, batch JD: monomorphisms into an object}
+
+\begin{lemma}\label{monos}
+Let $C$ be a category. Let $X\in C$. Let $P,Q\in\mathrm{Mono}(X)$ and let $g,h\colon P\to Q$ be morphisms. Then $g=h$. Then the structure morphism of $P$ is a monomorphism.
+\end{lemma}
+
+\begin{lemma}\label{monoexist}
+Let $C$ be a category. Let $X,Y\in C$ and let $f\colon Y\to X$ be a monomorphism. Then there exists $P\in\mathrm{Mono}(X)$ such that the underlying object of $P$ is equal to $Y$ and the structure morphism of $P$ is equal to $f$.
+\end{lemma}
+
+\end{document}

@@ -1,0 +1,7 @@
+tests/GapGroupValuedPostcomposition/article.tex:8:66: info: claim 0: \operatorname{CommGrpCatPostcompositionHom}=\operatorname{CommGrpCatPostcompositionDirect}
+tests/GapGroupValuedPostcomposition/article.tex:12:66: info: claim 1: \operatorname{CommGrpCatPostcompositionFun}=\operatorname{CommGrpCatPostcompositionDirect}
+tests/GapGroupValuedPostcomposition/article.tex:16:62: info: claim 2: \operatorname{AddCommGrpCatPostcompositionHom}=\operatorname{AddCommGrpCatPostcompositionDirect}
+tests/GapGroupValuedPostcomposition/article.tex:20:62: info: claim 3: \operatorname{AddCommGrpCatPostcompositionFun}=\operatorname{AddCommGrpCatPostcompositionDirect}
+tests/GapGroupValuedPostcomposition/article.tex: 0 definitions, 4 claims
+  results: 8 compiled, 0 failed, 0 prose (of 8)
+  all: 8 compiled, 0 failed, 0 prose (of 8)

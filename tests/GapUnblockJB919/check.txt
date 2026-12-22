@@ -1,0 +1,8 @@
+tests/GapUnblockJB919/article.tex:15:46: info: claim 0: \forall x\in \operatorname{JBRingOverlapOf},\ \operatorname{ringOverlapRegular}(x)
+tests/GapUnblockJB919/article.tex:19:46: info: claim 1: \forall x\in \operatorname{JBRingOverlapOf},\ \operatorname{ringOverlapContinuous}(x)
+tests/GapUnblockJB919/article.tex:23:46: info: claim 2: \forall x\in \operatorname{JBRingOverlapOf},\ \operatorname{ringOverlapPullback}(x)
+tests/GapUnblockJB919/article.tex:27:46: info: claim 3: \forall x\in \operatorname{JBRingOverlapOf},\ \operatorname{ringOverlapTarget}(x)
+tests/GapUnblockJB919/article.tex:31:46: info: claim 4: \forall x\in \operatorname{JBRingOverlapOf},\ \operatorname{ringOverlapSquare}(x)
+tests/GapUnblockJB919/article.tex: 0 definitions, 5 claims
+  results: 10 compiled, 0 failed, 0 prose (of 10)
+  all: 10 compiled, 0 failed, 0 prose (of 10)

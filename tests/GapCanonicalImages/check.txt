@@ -1,0 +1,5 @@
+tests/GapCanonicalImages/article.tex:8:83: info: claim 0: \forall X\in \mathrm{Type},\ \operatorname{CommRing}(X)\Rightarrow \forall y\in \operatorname{Polynomial}(X),\ \forall z\in X,\ \operatorname{IsBaseResidue}(\operatorname{QAAdjoinConst}(z)(y))
+tests/GapCanonicalImages/article.tex:12:85: info: claim 1: \forall X\in \mathrm{Type},\ \operatorname{CompleteLattice}(X)\Rightarrow \forall y\in \operatorname{JBComplementedOf}(X),\ \operatorname{Complemented}(\operatorname{UnderlyingComplementedElement}(y))
+tests/GapCanonicalImages/article.tex: 0 definitions, 2 claims
+  results: 5 compiled, 0 failed, 0 prose (of 5)
+  all: 5 compiled, 0 failed, 0 prose (of 5)

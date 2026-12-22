@@ -1,0 +1,8 @@
+tests/GapCoordinateEquivalences/article.tex:8:41: info: claim 0: \forall x\in \operatorname{JBOptionFinsuppSplitSource},\ \operatorname{JBOptionFinsuppSplitBackward}(\operatorname{JBOptionFinsuppSplitForward}(x))=x
+tests/GapCoordinateEquivalences/article.tex:12:37: info: claim 1: \forall x\in \operatorname{JBSymOneEntrySource},\ \operatorname{JBSymOneEntryBackward}(\operatorname{JBSymOneEntryForward}(x))=x
+tests/GapCoordinateEquivalences/article.tex:16:44: info: claim 2: \forall x\in \operatorname{JBCurriedAritySource},\ \operatorname{JBCurriedArityBackward}(\operatorname{JBCurriedArityForward}(x))=x
+tests/GapCoordinateEquivalences/article.tex:20:41: info: claim 3: \forall x\in \operatorname{JBCurriedFamilySource},\ \operatorname{JBCurriedFamilyBackward}(\operatorname{JBCurriedFamilyForward}(x))=x
+tests/GapCoordinateEquivalences/article.tex:24:38: info: claim 4: \forall x\in \operatorname{JBQuotientClassSetSource},\ \operatorname{JBQuotientClassSetBackward}(\operatorname{JBQuotientClassSetForward}(x))=x
+tests/GapCoordinateEquivalences/article.tex: 0 definitions, 5 claims
+  results: 10 compiled, 0 failed, 0 prose (of 10)
+  all: 10 compiled, 0 failed, 0 prose (of 10)

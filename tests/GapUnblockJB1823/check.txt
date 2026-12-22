@@ -1,0 +1,5 @@
+tests/GapUnblockJB1823/article.tex:15:34: info: claim 0: \operatorname{branchTransitionOutside}=\operatorname{branchTransitionSecond}
+tests/GapUnblockJB1823/article.tex:19:34: info: claim 1: \forall x\in \operatorname{JBBranchTransitionOf},\ \operatorname{branchTransitionIdentical}(x)
+tests/GapUnblockJB1823/article.tex: 0 definitions, 2 claims
+  results: 4 compiled, 0 failed, 0 prose (of 4)
+  all: 4 compiled, 0 failed, 0 prose (of 4)

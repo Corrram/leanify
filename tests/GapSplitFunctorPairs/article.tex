@@ -1,0 +1,19 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+\section{Split pairs under a functor}
+
+\begin{lemma}\label{split}
+Let $C$ and $D$ be categories, let $F\colon C\to D$ be a functor, let $X,Y\in C$ and let $f\colon X\to Y$ and $g\colon X\to Y$ be morphisms.
+If $f$ has a split coequalizer with $g$, then $f$ is split with $g$ under $F$.
+\end{lemma}
+
+\begin{lemma}\label{cosplit}
+Let $C$ and $D$ be categories, let $F\colon C\to D$ be a functor, let $X,Y\in C$ and let $f\colon X\to Y$ and $g\colon X\to Y$ be morphisms.
+If $f$ has a split equalizer with $g$, then $f$ is cosplit with $g$ under $F$.
+\end{lemma}
+
+\end{document}

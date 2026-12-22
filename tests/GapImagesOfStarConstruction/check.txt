@@ -1,0 +1,5 @@
+tests/GapImagesOfStarConstruction/article.tex:8:52: info: claim 0: \forall x\in \operatorname{JQStarConstructionInput},\ \operatorname{JQStarConstructionLaw0}(x)
+tests/GapImagesOfStarConstruction/article.tex:12:52: info: claim 1: \forall x\in \operatorname{JQStarConstructionInput},\ \operatorname{JQStarConstructionLaw1}(x)
+tests/GapImagesOfStarConstruction/article.tex: 0 definitions, 2 claims
+  results: 4 compiled, 0 failed, 0 prose (of 4)
+  all: 4 compiled, 0 failed, 0 prose (of 4)

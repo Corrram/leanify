@@ -1,0 +1,44 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): Points of a scheme as a sort indexed by the scheme (stage `devices`, 2026-12): the stalk and the residue field at a point, the maps that a morphism of schemes gives between them, the canonical morphisms of their spectra, and the fiber of a morphism at a point.
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Points of a scheme, batch VA}
+
+\begin{lemma}\label{residue}
+Let $X$ be a scheme, let $x$ be a point of $X$, let $R$ be an object of the category of commutative rings and let $g\colon R\to R$ be a morphism. Then the residue map at $x$ is an epimorphism.
+\end{lemma}
+
+\begin{lemma}\label{fromspec}
+Let $X$ be a scheme, let $x$ be a point of $X$ and let $f\colon X\to X$ be a morphism. Then the canonical morphism of the stalk spectrum at $x$ is a preimmersion. Then the canonical morphism of the residue spectrum at $x$ is a preimmersion.
+\end{lemma}
+
+\begin{lemma}\label{stalkmap}
+Let $X$ and $Y$ be schemes, let $f\colon X\to Y$ be a morphism, let $x$ be a point of $X$, let $R$ be an object of the category of commutative rings and let $g\colon R\to R$ be a morphism.
+If $f$ is an open immersion, then the stalk map of $f$ at $x$ is an isomorphism.
+If $f$ is an open immersion, then the residue field map of $f$ at $x$ is an isomorphism.
+\end{lemma}
+
+\begin{lemma}\label{imagepoint}
+Let $X$ and $Y$ be schemes, let $f\colon X\to Y$ be an open immersion and let $x$ and $z$ be points of $X$. If the image point of $x$ under $f$ is equal to the image point of $z$ under $f$, then $x=z$.
+\end{lemma}
+
+\begin{lemma}\label{quasifinite}
+Let $X$ and $Y$ be schemes, let $f\colon X\to Y$ be a morphism and let $x$ be a point of $X$. If $f$ is an open immersion, then $f$ is quasi-finite at $x$.
+\end{lemma}
+
+\begin{lemma}\label{fiber}
+Let $X$, $Y$ and $Z$ be schemes, let $f\colon X\to Y$ be a morphism and let $y$ be a point of $Y$. Suppose that $Z$ is equal to the scheme-theoretic fiber of $f$ at $y$. If $f$ is affine, then $Z$ is affine. If $f$ is affine, then the structure morphism of the fiber of $f$ at $y$ is affine.
+\end{lemma}
+
+\begin{lemma}\label{germ}
+Let $X$ be an integral scheme and let $x$ be a point of $X$. Then $x$ is germ-injective.
+\end{lemma}
+
+\end{document}

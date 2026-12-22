@@ -1,0 +1,7 @@
+tests/GapFirstOrderIdentityMaps/article.tex:8:47: info: claim 0: \forall x\in \operatorname{JBLogicalHom},\ \operatorname{JBLogicalHomProperty}(x)
+tests/GapFirstOrderIdentityMaps/article.tex:12:44: info: claim 1: \forall x\in \operatorname{JBLogicalEmbedding},\ \operatorname{JBLogicalEmbeddingProperty}(x)
+tests/GapFirstOrderIdentityMaps/article.tex:16:46: info: claim 2: \forall x\in \operatorname{JBLogicalIsomorphism},\ \operatorname{JBLogicalIsomorphismProperty}(x)
+tests/GapFirstOrderIdentityMaps/article.tex:20:55: info: claim 3: \forall x\in \operatorname{JBLogicalElementary},\ \operatorname{JBLogicalElementaryProperty}(x)
+tests/GapFirstOrderIdentityMaps/article.tex: 0 definitions, 4 claims
+  results: 8 compiled, 0 failed, 0 prose (of 8)
+  all: 8 compiled, 0 failed, 0 prose (of 8)

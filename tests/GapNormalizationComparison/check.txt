@@ -1,0 +1,7 @@
+tests/GapNormalizationComparison/article.tex:12:1: info: claim 0: \forall X\in \mathrm{Type},\ \forall y\in \operatorname{JFTNfTensorOf}(X)\text{ with }\operatorname{TNfTensorSpec}(y),\ \forall z\in \operatorname{JFTNfExpandedOf}(X)\text{ with }\operatorname{TNfExpandedSpec}(z),\ \operatorname{TNfIsoFunctors}(z)(y)
+tests/GapNormalizationComparison/article.tex:18:1: info: claim 1: \forall X\in \mathrm{Type},\ \forall y\in \operatorname{JFTNfWordOf}(X),\ \forall z\in \operatorname{JFTNfIsoOf}(X)\text{ with }\operatorname{TNfIsoSpec}(z),\ \operatorname{TNfIsoNat}(z)
+tests/GapNormalizationComparison/article.tex:19:1: info: claim 2: \forall X\in \mathrm{Type},\ \forall y\in \operatorname{JFTNfWordOf}(X),\ \forall z\in \operatorname{JFTNfIsoOf}(X)\text{ with }\operatorname{TNfIsoSpec}(z),\ \operatorname{TNfComponent}(z)(y)=\operatorname{TNfAux}(y)
+tests/GapNormalizationComparison/article.tex:25:1: info: claim 3: \forall X\in \mathrm{Type},\ \operatorname{TNfAppComponent}=\operatorname{TNfApp}
+tests/GapNormalizationComparison/article.tex: 0 definitions, 4 claims
+  results: 10 compiled, 0 failed, 0 prose (of 10)
+  all: 10 compiled, 0 failed, 0 prose (of 10)

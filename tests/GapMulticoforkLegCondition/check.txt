@@ -1,0 +1,4 @@
+tests/GapMulticoforkLegCondition/article.tex:10:78: info: claim 0: \forall X\in \mathrm{Type},\ \operatorname{SmallCategory}(X)\Rightarrow \operatorname{NewCat3240QMapped}=\operatorname{NewCat3240QImage}
+tests/GapMulticoforkLegCondition/article.tex: 0 definitions, 1 claims
+  results: 2 compiled, 0 failed, 0 prose (of 2)
+  all: 2 compiled, 0 failed, 0 prose (of 2)

@@ -1,0 +1,26 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): Rows about elliptic curves, sites, sheaves and concrete categories (agent JF): Monoids and groups as objects of their categories (1).
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Rows of concrete categories, sites and curves, batch JF: Monoids and groups as objects of their categories (1)}
+
+\begin{lemma}\label{monoid}
+Let $M$ and $N$ be monoids, let $f\colon M\to N$ be a monoid homomorphism, let $X$ and $Y$ be objects of the category of monoids and let $g\colon X\to Y$ be a morphism. If $f$ is bijective, then the morphism of the category of monoids given by $f$ is an isomorphism. If $f$ is bijective and $X$ is the monoid $M$ as an object of the category of monoids and $Y$ is the monoid $N$ as an object of the category of monoids, then $X$ is isomorphic as an object to $Y$.
+\end{lemma}
+
+\begin{lemma}\label{commutativemonoid}
+Let $M$ and $N$ be commutative monoids, let $f\colon M\to N$ be a monoid homomorphism, let $X$ and $Y$ be objects of the category of commutative monoids and let $g\colon X\to Y$ be a morphism. If $f$ is bijective, then the morphism of the category of commutative monoids given by $f$ is an isomorphism. If $f$ is bijective and $X$ is the commutative monoid $M$ as an object of the category of commutative monoids and $Y$ is the commutative monoid $N$ as an object of the category of commutative monoids, then $X$ is isomorphic as an object to $Y$.
+\end{lemma}
+
+\begin{lemma}\label{additivemonoid}
+Let $M$ and $N$ be additive monoids, let $f\colon M\to N$ be an additive monoid homomorphism, let $X$ and $Y$ be objects of the category of additive monoids and let $g\colon X\to Y$ be a morphism. If $f$ is bijective, then the morphism of the category of additive monoids given by $f$ is an isomorphism. If $f$ is bijective and $X$ is the additive monoid $M$ as an object of the category of additive monoids and $Y$ is the additive monoid $N$ as an object of the category of additive monoids, then $X$ is isomorphic as an object to $Y$.
+\end{lemma}
+
+\end{document}

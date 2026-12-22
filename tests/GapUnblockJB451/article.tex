@@ -1,0 +1,30 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): the types of topology, geometry, analysis and measure theory that entries of the ledger need (checkpoint 140, batch JB140)
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Changing the center of a multilinear series}
+
+\begin{lemma}\label{sum}
+Let $E$ be a real normed space and let $p$ be an admissible series shift on $E$. Then the recentered sum of $p$ equals the translated sum of $p$.
+\end{lemma}
+
+\begin{lemma}\label{positive}
+Let $E$ be a real normed space and let $p$ be an admissible series shift on $E$. Then the recentered series of $p$ is of positive convergence radius.
+\end{lemma}
+
+\begin{lemma}\label{derivative}
+Let $E$ be a real normed space and let $p$ be a scalar multilinear series on $E$. Then $p$ is of nondecreasing radius under formal differentiation.
+\end{lemma}
+
+\begin{lemma}\label{degree}
+Let $E$ be a real normed space and let $p$ be a series degree datum on $E$. Then $p$ is of nondecreasing radius under coefficient translation.
+\end{lemma}
+
+\end{document}

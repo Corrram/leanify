@@ -1,0 +1,5 @@
+tests/GapUnblockJB62/article.tex:15:101: info: claim 0: \forall x\in \operatorname{LZTopCatOf},\ \forall y\in \operatorname{JBPrelocalOf}\text{ with }\operatorname{prelocalOn}(x)(y),\ \operatorname{localOn}(x)(\operatorname{localize}(y))
+tests/GapUnblockJB62/article.tex:19:98: info: claim 1: \forall x\in \operatorname{LZTopCatOf},\ \forall y\in \operatorname{JBLocalOf}\text{ with }\operatorname{localOn}(x)(y),\ \operatorname{satisfiesSheaf}(\operatorname{underlyingPrelocal}(y))
+tests/GapUnblockJB62/article.tex: 0 definitions, 2 claims
+  results: 6 compiled, 0 failed, 0 prose (of 6)
+  all: 6 compiled, 0 failed, 0 prose (of 6)

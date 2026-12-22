@@ -1,0 +1,30 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): the types of topology, geometry, analysis and measure theory that entries of the ledger need (checkpoint 309, batch JB309)
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Smooth germs and sections}
+
+\begin{lemma}\label{ring}
+Let $z$ be a smooth evaluation sample. Then the ring germ value of $z$ equals the ring section value of $z$.
+\end{lemma}
+
+\begin{lemma}\label{set}
+Let $z$ be a smooth evaluation sample. Then the underlying germ value of $z$ equals the underlying section value of $z$.
+\end{lemma}
+
+\begin{lemma}\label{forget}
+Let $z$ be a smooth evaluation sample. Then the value after forgetting the stalk ring structure of $z$ equals the ring germ value of $z$.
+\end{lemma}
+
+\begin{lemma}\label{surjective}
+Let $z$ be a smooth evaluation sample. Then $z$ is surjective under stalk evaluation.
+\end{lemma}
+
+\end{document}

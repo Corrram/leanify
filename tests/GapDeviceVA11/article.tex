@@ -1,0 +1,24 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): Intertwining maps of two representations, each given by its family of linear maps (stage `devices`, 2026-12); and the maps of ordered monoids that Mathlib bundles, said by the nouns and adjectives that the field has.
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Intertwining maps of representations and ordered homomorphisms, batch VA}
+
+\begin{lemma}\label{intertwining}
+Let $k$ be a commutative ring, let $G$ be a group and let $V$ and $W$ be modules over $k$. Let $(r_g)_{g\in G}$ be a family of maps from $V$ to $V$ and let $(s_g)_{g\in G}$ be a family of maps from $W$ to $W$. Let $f\colon V\to W$ be a map, let $g\in G$ and let $v\in V$.
+If $f$ is intertwining for $r$ and $s$, then $f$ is linear.
+If $f$ is intertwining for $r$ and $s$, then $f(r_g(v))=s_g(f(v))$.
+\end{lemma}
+
+\begin{lemma}\label{orderedmonoids}
+Let $M$ and $N$ be ordered commutative monoids and let $f\colon M\to N$ be a monotone monoid homomorphism. If $f$ is an order isomorphism, then $f$ is an order embedding.
+\end{lemma}
+
+\end{document}

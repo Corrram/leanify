@@ -1,0 +1,6 @@
+tests/GapPartialSearchDomains/article.tex:8:41: info: claim 0: \forall x\in \operatorname{JBSearchDefined},\ \operatorname{JBSearchDefinedProperty}(x)
+tests/GapPartialSearchDomains/article.tex:12:34: info: claim 1: \forall x\in \operatorname{JBStateTerminal},\ \operatorname{JBStateTerminalProperty}(x)
+tests/GapPartialSearchDomains/article.tex:16:41: info: claim 2: \forall x\in \operatorname{JBRecInTwo},\ \operatorname{JBRecInTwoProperty}(x)
+tests/GapPartialSearchDomains/article.tex: 0 definitions, 3 claims
+  results: 6 compiled, 0 failed, 0 prose (of 6)
+  all: 6 compiled, 0 failed, 0 prose (of 6)

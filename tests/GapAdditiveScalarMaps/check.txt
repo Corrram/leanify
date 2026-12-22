@@ -1,0 +1,7 @@
+tests/GapAdditiveScalarMaps/article.tex:8:113: info: claim 0: \forall X\in \mathrm{Type},\ \operatorname{AddMonoid}(X)\Rightarrow \forall y\in \operatorname{NatToAdditive}(X),\ \operatorname{MultiplesAsHom}(\operatorname{NatAdditiveAtOne}(y))=y
+tests/GapAdditiveScalarMaps/article.tex:12:104: info: claim 1: \forall X\in \mathrm{Type},\ \operatorname{AddCommMonoid}(X)\Rightarrow \forall y\in \operatorname{NatToLinear}(X),\ \operatorname{NatAdditiveToLinear}(\operatorname{NatLinearToAdditive}(y))=y
+tests/GapAdditiveScalarMaps/article.tex:16:104: info: claim 2: \forall X\in \mathrm{Type},\ \operatorname{AddCommMonoid}(X)\Rightarrow \forall y\in \operatorname{NatToLinear}(X),\ \operatorname{LinearMultiplesHom}(\operatorname{NatAdditiveAtOne}(\operatorname{NatLinearToAdditive}(y)))=y
+tests/GapAdditiveScalarMaps/article.tex:20:92: info: claim 3: \forall X\in \mathrm{Type},\ \operatorname{AddCommGroup}(X)\Rightarrow \forall y\in \operatorname{IntToLinear}(X),\ \operatorname{IntAdditiveToLinear}(\operatorname{IntLinearToAdditive}(y))=y
+tests/GapAdditiveScalarMaps/article.tex: 0 definitions, 4 claims
+  results: 8 compiled, 0 failed, 0 prose (of 8)
+  all: 8 compiled, 0 failed, 0 prose (of 8)

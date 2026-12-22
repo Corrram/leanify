@@ -1,0 +1,5 @@
+tests/GapPartialNaturalDifferences/article.tex:8:46: info: claim 0: \forall x\in \operatorname{JBNaturalDifference},\ \operatorname{JBNaturalDifferenceProperty}(x)
+tests/GapPartialNaturalDifferences/article.tex:12:36: info: claim 1: \forall x\in \operatorname{JBTiedComparison},\ \operatorname{JBTiedComparisonProperty}(x)
+tests/GapPartialNaturalDifferences/article.tex: 0 definitions, 2 claims
+  results: 4 compiled, 0 failed, 0 prose (of 4)
+  all: 4 compiled, 0 failed, 0 prose (of 4)

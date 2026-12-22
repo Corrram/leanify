@@ -1,0 +1,5 @@
+tests/GapFanApexComparisons/article.tex:8:43: info: claim 0: \forall x\in \operatorname{JBFanApex0},\ \operatorname{JBFanApex0Property}(x)
+tests/GapFanApexComparisons/article.tex:12:43: info: claim 1: \forall x\in \operatorname{JBFanApex1},\ \operatorname{JBFanApex1Property}(x)
+tests/GapFanApexComparisons/article.tex: 0 definitions, 2 claims
+  results: 4 compiled, 0 failed, 0 prose (of 4)
+  all: 4 compiled, 0 failed, 0 prose (of 4)

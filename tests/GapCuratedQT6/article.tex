@@ -1,0 +1,82 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): the types of topology, geometry, analysis and measure theory that the curated rows of Mathlib need (agent QT, batch QT1)
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Curated types}
+
+\begin{lemma}\label{condindepfun}
+Let $X$ be a standard Borel space. Let $\mu$ be a measure on $X$ and let $\mathcal{C}$ be a sub-sigma-algebra on $X$. Let $f,g\colon X\to\mathbb{R}$ be maps. If $f$ is conditionally independent from $g$ given $\mathcal{C}$ under $\mu$, then $g$ is conditionally independent from $f$ given $\mathcal{C}$ under $\mu$.
+\end{lemma}
+
+\begin{lemma}\label{condindep}
+Let $X$ be a standard Borel space. Let $\mu$ be a measure on $X$ and let $\mathcal{C}$ be a sub-sigma-algebra on $X$. Let $\mathcal{A}$ and $\mathcal{B}$ be sub-sigma-algebras on $X$. If $\mathcal{A}$ is conditionally independent from $\mathcal{B}$ given $\mathcal{C}$ under $\mu$, then $\mathcal{B}$ is conditionally independent from $\mathcal{A}$ given $\mathcal{C}$ under $\mu$.
+\end{lemma}
+
+\begin{lemma}\label{condindepset}
+Let $X$ be a standard Borel space. Let $\mu$ be a measure on $X$ and let $\mathcal{C}$ be a sub-sigma-algebra on $X$. Let $A,B\subseteq X$. If $A$ is conditionally independent from $B$ given $\mathcal{C}$ under $\mu$, then $B$ is conditionally independent from $A$ given $\mathcal{C}$ under $\mu$.
+\end{lemma}
+
+\begin{lemma}\label{icondindepfun}
+Let $X$ be a standard Borel space. Let $I$ be a set. Let $\mu$ be a measure on $X$ and let $\mathcal{C}$ be a sub-sigma-algebra on $X$. Let $i,j\in I$ with $i\ne j$. Let $(f_i)_{i\in I}$ be a family of maps from $X$ to $\mathbb{R}$. If $f$ is mutually conditionally independent given $\mathcal{C}$ under $\mu$, then $f_i$ is conditionally independent from $f_j$ given $\mathcal{C}$ under $\mu$.
+\end{lemma}
+
+\begin{lemma}\label{icondindep}
+Let $X$ be a standard Borel space. Let $I$ be a set. Let $\mu$ be a measure on $X$ and let $\mathcal{C}$ be a sub-sigma-algebra on $X$. Let $i,j\in I$ with $i\ne j$. Let $\mathcal{A}$ be a family of sigma-algebras on $X$ indexed by $I$. If $\mathcal{A}$ is mutually conditionally independent given $\mathcal{C}$ under $\mu$, then $\mathcal{A}_i$ is conditionally independent from $\mathcal{A}_j$ given $\mathcal{C}$ under $\mu$.
+\end{lemma}
+
+\begin{lemma}\label{icondindepset}
+Let $X$ be a standard Borel space. Let $I$ be a set. Let $\mu$ be a measure on $X$ and let $\mathcal{C}$ be a sub-sigma-algebra on $X$. Let $i,j\in I$ with $i\ne j$. Let $(A_i)_{i\in I}$ be a family of subsets of $X$. If $A$ is mutually conditionally independent given $\mathcal{C}$ under $\mu$, then $A_i$ is conditionally independent from $A_j$ given $\mathcal{C}$ under $\mu$.
+\end{lemma}
+
+\begin{lemma}\label{condexpkernel}
+Let $X$ be a standard Borel space. Let $\mu$ be a zero-or-probability measure on $X$ and let $\mathcal{C}$ be a sub-sigma-algebra on $X$. Let $x\in X$. Then the conditional kernel of $\mu$ with respect to $\mathcal{C}$ at $x$ is s-finite.
+\end{lemma}
+
+\begin{lemma}\label{condsubgaussian}
+Let $X$ be a standard Borel space. Let $\mu$ be a measure on $X$ and let $\mathcal{C}$ be a sub-sigma-algebra on $X$. Let $f\colon X\to\mathbb{R}$ be a map and let $c$ be a real number. If $f$ is conditionally subgaussian with parameter $c$ given $\mathcal{C}$ under $\mu$, then $c\ge0$.
+\end{lemma}
+
+\begin{lemma}\label{predictablepart}
+Let $X$ be a measurable space. Let $\mathcal{F}$ be a discrete-time filtration on $X$, let $\mu$ be a zero-or-probability measure on $X$ and let $(f_n)_{n\ge0}$ be a sequence of maps from $X$ to $\mathbb{R}$. If $f_n(x)=0$ for all $n\ge0$ and $x\in X$, then the predictable part of $f$ for $\mathcal{F}$ under $\mu$ at time $1$ is integrable under $\mu$.
+\end{lemma}
+
+\begin{lemma}\label{martingalepart}
+Let $X$ be a measurable space. Let $\mathcal{F}$ be a discrete-time filtration on $X$, let $\mu$ be a zero-or-probability measure on $X$ and let $(f_n)_{n\ge0}$ be a sequence of maps from $X$ to $\mathbb{R}$. If $f_n(x)=0$ for all $n\ge0$ and $x\in X$, then the martingale part of $f$ for $\mathcal{F}$ under $\mu$ at time $1$ is integrable under $\mu$.
+\end{lemma}
+
+\begin{lemma}\label{hassum}
+Let $V$ be a normed space. Let $I$ be a set. Let $(x_i)_{i\in I}$ be a family of elements of $V$ and let $a,b\in V$. If $x$ is unconditionally summable with sum $a$ and $x$ is unconditionally summable with sum $b$, then $a=b$.
+\end{lemma}
+
+\begin{lemma}\label{hasprod}
+Let $G$ be a commutative topological ring. Let $I$ be a set. Let $(x_i)_{i\in I}$ be a family of elements of $G$ and let $a\in G$. If $x$ is unconditionally multipliable with product $a$, then $x$ is unconditionally multipliable.
+\end{lemma}
+
+\begin{lemma}\label{tprod}
+Let $G$ be a commutative topological ring. Let $I$ be a set. Let $(x_i)_{i\in I}$ be a family of elements of $G$ and let $a\in G$. If $G$ is hausdorff and $x$ is unconditionally multipliable with product $a$, then the unconditional product of $x$ is $a$.
+\end{lemma}
+
+\begin{lemma}\label{conditionalsum}
+Let $V$ be a normed space. Let $x\colon\mathbb{R}\to V$ be a map and let $a\in V$. Suppose that $x(t)=0$ for every real number $t$. Then $x$ is conditionally summable with sum $0$.
+\end{lemma}
+
+\begin{lemma}\label{symmetricsum}
+Let $V$ be a normed space. Let $x\colon\mathbb{R}\to V$ be a map and let $a\in V$. Suppose that $x(t)=0$ for every real number $t$. Then $x$ is symmetrically summable with sum $0$.
+\end{lemma}
+
+\begin{lemma}\label{halfopensum}
+Let $V$ be a normed space. Let $x\colon\mathbb{R}\to V$ be a map and let $a\in V$. Suppose that $x(t)=0$ for every real number $t$. Then $x$ is half-open symmetrically summable with sum $0$.
+\end{lemma}
+
+\begin{lemma}\label{covariancefunctionals}
+Let $E$ be a Borel real normed space. Let $\mu$ be a measure on $E$ with finite second moment. Let $f\colon E\to\mathbb{R}$ be a map with $f(x)=0$ for every $x\in E$ and let $g\colon E\to\mathbb{R}$ be a map with $g(x)=0$ for every $x\in E$. Let $s$ be the covariance of the functionals $f$ and $g$ under $\mu$. Then $s=0$.
+\end{lemma}
+
+\end{document}

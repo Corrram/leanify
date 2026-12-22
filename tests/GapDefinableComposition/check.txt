@@ -1,0 +1,4 @@
+tests/GapDefinableComposition/article.tex:8:86: info: claim 0: \forall x\in \operatorname{DefinableMapPair}\text{ with }\operatorname{DefinableInnerMap}(x),\ \operatorname{DefinableOuterMap}(x)\Rightarrow \operatorname{DefinableComposedMap}(x)
+tests/GapDefinableComposition/article.tex: 0 definitions, 1 claims
+  results: 3 compiled, 0 failed, 0 prose (of 3)
+  all: 3 compiled, 0 failed, 0 prose (of 3)

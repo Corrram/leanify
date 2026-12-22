@@ -1,0 +1,44 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): The types that blocked rows of the ledger, team A (batch JA, checkpoint 5): Representations by continuous linear maps and inner derivations.
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Representations by continuous linear maps and inner derivations}
+
+Throughout, let $K$ be a commutative ring, let $G$ be a topological group and let $V$ be a Hausdorff topological space and a module over $K$.
+
+\begin{lemma}\label{crinv}
+Let $(r_g)_{g\in G}$ be a family of maps from $V$ to $V$. Suppose that $r$ is a representation by continuous linear maps of $G$ on $V$. Then the space of invariants of $r$ is closed.
+\end{lemma}
+
+\begin{lemma}\label{crcont}
+Let $(r_g)_{g\in G}$ be a family of maps from $V$ to $V$. Suppose that $r$ is a representation by continuous linear maps of $G$ on $V$. Let $f\colon G\to V$ be a continuous map and let $g\in G$. Then the translate of $f$ by $g$ under the representation $r$ is continuous.
+\end{lemma}
+
+\begin{lemma}\label{crmul}
+Let $(r_g)_{g\in G}$ be a family of maps from $V$ to $V$. Suppose that $r$ is a representation by continuous linear maps of $G$ on $V$. Let $f\colon G\to V$ be a map and let $g,h\in G$. Let $u\colon G\to V$ and $w\colon G\to V$ be maps. Suppose that $u(x)=r_h(f(h^{-1}x))$ for all $x\in G$ and that $w(x)=r_{gh}(f((gh)^{-1}x))$ for all $x\in G$. Then the translate of $u$ by $g$ under the representation $r$ is $w$.
+\end{lemma}
+
+\begin{lemma}\label{crfix}
+Let $(r_g)_{g\in G}$ be a family of maps from $V$ to $V$. Suppose that $r$ is a representation by continuous linear maps of $G$ on $V$. Let $v\in V$ and let $f\colon G\to V$ be a map with $f(x)=r_x(v)$ for all $x\in G$. Let $g\in G$. Then the translate of $f$ by $g$ under the representation $r$ is $f$.
+\end{lemma}
+
+\begin{lemma}\label{crres}
+Let $K$ be a commutative ring, let $G$ and $H$ be groups and let $V$ be a topological space and a module over $K$. Let $(r_g)_{g\in G}$ be a family of maps from $V$ to $V$. Suppose that $r$ is a representation by continuous linear maps of $G$ on $V$. Let $f\colon H\to G$ be a homomorphism. Let $(s_h)_{h\in H}$ be a family of maps from $V$ to $V$. Suppose that $s_h(v)=r_{f(h)}(v)$ for every $h\in H$ and every $v\in V$. Then $s$ is a representation by continuous linear maps of $H$ on $V$.
+\end{lemma}
+
+\begin{lemma}\label{idall}
+Let $K$ be a field and let $L$ be a finite-dimensional Killing Lie algebra over $K$. Let $D\colon L\to L$ be a linear map. If $D([x,y])=[D(x),y]+[x,D(y)]$ for all $x,y\in L$, then $D$ is an inner Lie derivation of $L$.
+\end{lemma}
+
+\begin{lemma}\label{idcomm}
+Let $K$ be a field and let $L$ be a finite-dimensional Killing Lie algebra over $K$. Let $D\colon L\to L$, $E\colon L\to L$ and $F\colon L\to L$ be maps with $F(x)=D(E(x))-E(D(x))$ for all $x\in L$. If $D$ is an inner Lie derivation of $L$ and $E$ is an inner Lie derivation of $L$, then $F$ is an inner Lie derivation of $L$.
+\end{lemma}
+
+\end{document}

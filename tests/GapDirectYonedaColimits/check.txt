@@ -1,0 +1,5 @@
+tests/GapDirectYonedaColimits/article.tex:8:53: info: claim 0: \forall x\in \operatorname{JBDirectCoyonedaLimit},\ \operatorname{JBDirectCoyonedaLimitProperty}(x)
+tests/GapDirectYonedaColimits/article.tex:12:51: info: claim 1: \forall x\in \operatorname{JBDirectYonedaLimit},\ \operatorname{JBDirectYonedaLimitProperty}(x)
+tests/GapDirectYonedaColimits/article.tex: 0 definitions, 2 claims
+  results: 4 compiled, 0 failed, 0 prose (of 4)
+  all: 4 compiled, 0 failed, 0 prose (of 4)

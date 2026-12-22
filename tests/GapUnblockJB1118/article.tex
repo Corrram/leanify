@@ -1,0 +1,26 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): the types of topology, geometry, analysis and measure theory that entries of the ledger need (checkpoint 472, batch JB472)
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Extension to the point at infinity}
+
+\begin{lemma}\label{value}
+Let $X$ be a Hausdorff space and let $z$ be a unitized function sample on $X$. Then the unitized value at infinity of $z$ equals the first scalar component of $z$.
+\end{lemma}
+
+\begin{lemma}\label{marked}
+Let $X$ be a Hausdorff space and let $z$ be a unitized function sample on $X$. Then $z$ is compatible with evaluation at the marked finite point.
+\end{lemma}
+
+\begin{lemma}\label{add}
+Let $X$ be a Hausdorff space and let $z$ be a unitized function sample on $X$. Then $z$ is compatible with addition of unitized functions.
+\end{lemma}
+
+\end{document}

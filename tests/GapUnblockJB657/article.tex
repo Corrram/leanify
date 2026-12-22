@@ -1,0 +1,22 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): the types of topology, geometry, analysis and measure theory that entries of the ledger need (checkpoint 243, batch JB243)
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Transporting simplicial splittings}
+
+\begin{lemma}\label{summand}
+Let $C$ be a category and let $z$ be a simplicial splitting transfer in $C$. Then the transported nondegenerate summand of $z$ equals the original nondegenerate summand of $z$.
+\end{lemma}
+
+\begin{lemma}\label{inclusion}
+Let $C$ be a category and let $z$ be a simplicial splitting transfer in $C$. Then $z$ is compatible with the transported inclusion.
+\end{lemma}
+
+\end{document}

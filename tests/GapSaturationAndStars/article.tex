@@ -1,0 +1,23 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+\begin{lemma}\label{factor}
+Let $M$ be a monoid and let $S$ be a saturated submonoid of $M$. Let $x,y\in M$. If $x*y$ lies in the carrier of $S$, then $x$ lies in the carrier of $S$.
+\end{lemma}
+
+\begin{lemma}\label{addfactor}
+Let $M$ be an additive monoid and let $S$ be a saturated additive submonoid of $M$. Let $x,y\in M$. If $x+y$ lies in the carrier of $S$, then $x$ lies in the carrier of $S$.
+\end{lemma}
+
+\begin{lemma}\label{inverse}
+Let $M$ be an additive monoid and let $f$ be an additive automorphism of $M$. Then the inverse automorphism of the inverse automorphism of $f$ equals $f$.
+\end{lemma}
+
+\begin{lemma}\label{star}
+Let $R$ be a commutative star ring and let $A$ be a star algebra over $R$. Let $S$ be a choice of star subalgebra of $A$ over $R$. Then $S$ is closed under the involution.
+\end{lemma}
+
+\end{document}

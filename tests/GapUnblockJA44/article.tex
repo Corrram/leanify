@@ -1,0 +1,20 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): The types that blocked rows of the ledger, team A (batch JA, checkpoint 3): Free nonassociative algebras.
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Free nonassociative algebras}
+
+Throughout, let $X$ be a set, let $R$ be a commutative ring and let $A$ be an algebra over $R$.
+
+\begin{lemma}\label{navalue}
+Let $u$ be an element of the free nonassociative algebra on $X$ over $R$. Let $f\colon X\to A$ be a map and let $x\in X$. If $u$ is the image of $x$ in the free nonassociative algebra over $R$, then the image of $uu-u$ under the homomorphism that extends $f$ is $f(x)f(x)-f(x)$.
+\end{lemma}
+
+\end{document}

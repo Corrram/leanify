@@ -1,0 +1,22 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): Rows about categories (full Mathlib support, batch JD, checkpoint 2): trivial monoid, comonoid and bimonoid objects.
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Categories built from a category, batch JD: trivial monoid, comonoid and bimonoid objects}
+
+\begin{lemma}\label{trivialmonoids}
+Let $C$ be a braided monoidal category. Then the trivial commutative monoid object of $\mathrm{CommMon}(C)$ is an initial object of $\mathrm{CommMon}(C)$. Then the trivial bimonoid object of $\mathrm{Bimon}(C)$ is an initial object of $\mathrm{Bimon}(C)$. Then the trivial bimonoid object of $\mathrm{Bimon}(C)$ is a terminal object of $\mathrm{Bimon}(C)$.
+\end{lemma}
+
+\begin{lemma}\label{trivialcomonoids}
+Let $C$ be a monoidal category. Then the trivial comonoid object of $\mathrm{Comon}(C)$ is a terminal object of $\mathrm{Comon}(C)$.
+\end{lemma}
+
+\end{document}

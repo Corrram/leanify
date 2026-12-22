@@ -1,0 +1,5 @@
+tests/GapMulExtensionOrbits/article.tex:8:138: info: claim 0: \forall X\in \mathrm{Type},\ \operatorname{Group}(X)\Rightarrow \forall Y\in \mathrm{Type},\ \operatorname{Group}(Y)\Rightarrow \forall z\in \operatorname{GroupSequenceData}(Y)(X),\ \forall s\in \operatorname{MulExtensionOrbit}(Y)(X)\text{ with }\operatorname{MulExtensionOrbitOf}(z)(s),\ \operatorname{MulExtensionOrbitUnit}(s)=\operatorname{MulExtensionOrbitSection}(s)
+tests/GapMulExtensionOrbits/article.tex:12:138: info: claim 1: \forall X\in \mathrm{Type},\ \operatorname{Group}(X)\Rightarrow \forall Y\in \mathrm{Type},\ \operatorname{Group}(Y)\Rightarrow \forall z\in \operatorname{GroupSequenceData}(Y)(X),\ \forall s\in \operatorname{MulExtensionOrbit}(Y)(X)\text{ with }\operatorname{MulExtensionOrbitOf}(z)(s),\ \operatorname{MulExtensionOrbitSquare}(s)=\operatorname{MulExtensionOrbitTwice}(s)
+tests/GapMulExtensionOrbits/article.tex: 0 definitions, 2 claims
+  results: 8 compiled, 0 failed, 0 prose (of 8)
+  all: 8 compiled, 0 failed, 0 prose (of 8)

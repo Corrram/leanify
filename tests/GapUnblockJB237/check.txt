@@ -1,0 +1,5 @@
+tests/GapUnblockJB237/article.tex:15:94: info: claim 0: \forall X\in \mathrm{Type},\ \operatorname{SmallCategory}(X)\land \operatorname{CategoryTheory.Abelian}(X)\Rightarrow \forall y\in \operatorname{JBDerivedMarkedOf}(X),\ \operatorname{quasiIndexed}(\operatorname{derivedComplex}(y))
+tests/GapUnblockJB237/article.tex:19:97: info: claim 1: \forall X\in \mathrm{Type},\ \operatorname{SmallCategory}(X)\land \operatorname{CategoryTheory.Abelian}(X)\Rightarrow \forall y\in \operatorname{JBDerivedBoundedOf}(X),\ \operatorname{aboveUnderlying}(\operatorname{asAbove}(y))=\operatorname{boundedUnderlying}(y)
+tests/GapUnblockJB237/article.tex: 0 definitions, 2 claims
+  results: 4 compiled, 0 failed, 0 prose (of 4)
+  all: 4 compiled, 0 failed, 0 prose (of 4)

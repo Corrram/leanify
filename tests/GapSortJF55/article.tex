@@ -1,0 +1,22 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): Rows about functors between named categories, sieves, sheaves and schemes (agent JF, checkpoint 4): Closed subschemes of ideal sheaves.
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Functors, sieves and schemes, batch JF: Closed subschemes of ideal sheaves}
+
+\begin{lemma}\label{closedimmersion}
+Let $X$ be a scheme. Let $I$ be a quasi-coherent ideal sheaf on $X$. The inclusion morphism of the closed subscheme defined by $I$ is a closed immersion. The kernel ideal sheaf of the inclusion morphism of the closed subscheme defined by $I$ equals $I$. If $X$ is affine, then the closed subscheme defined by $I$ is affine.
+\end{lemma}
+
+\begin{lemma}\label{inversemono}
+Let $X$ and $Y$ be schemes. Let $f\colon X\to Y$ be a morphism. Let $I$ and $J$ be quasi-coherent ideal sheaves on $Y$. Let $K$ be a quasi-coherent ideal sheaf on $X$. If $I$ is contained in $J$ and $K$ equals the inverse image ideal sheaf of $J$ along $f$, then the inverse image ideal sheaf of $I$ along $f$ is contained in $K$. Suppose that $f$ is quasi-compact. If $J$ is the kernel ideal sheaf of $f$, then the inverse image ideal sheaf of $J$ along $f$ is contained in $K$.
+\end{lemma}
+
+\end{document}

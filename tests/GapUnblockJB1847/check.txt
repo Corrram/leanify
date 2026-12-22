@@ -1,0 +1,5 @@
+tests/GapUnblockJB1847/article.tex:15:99: info: claim 0: \forall X\in \mathrm{Type},\ \operatorname{CompleteLattice}(X)\Rightarrow \forall y\in \operatorname{JBCompleteMorphismOf}(X),\ \operatorname{completeMorphismFrameTop}(y)
+tests/GapUnblockJB1847/article.tex:19:99: info: claim 1: \forall X\in \mathrm{Type},\ \operatorname{CompleteLattice}(X)\Rightarrow \forall y\in \operatorname{JBCompleteMorphismOf}(X),\ \operatorname{completeMorphismEmpty}(y)
+tests/GapUnblockJB1847/article.tex: 0 definitions, 2 claims
+  results: 4 compiled, 0 failed, 0 prose (of 4)
+  all: 4 compiled, 0 failed, 0 prose (of 4)

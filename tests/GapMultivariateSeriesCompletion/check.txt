@@ -1,0 +1,5 @@
+tests/GapMultivariateSeriesCompletion/article.tex:8:50: info: claim 0: \forall x\in \operatorname{JBPowerSeriesAdicModel},\ \operatorname{JBPowerSeriesAdicModelProperty}(x)
+tests/GapMultivariateSeriesCompletion/article.tex:12:50: info: claim 1: \forall x\in \operatorname{JBPowerSeriesAdicInverse},\ \operatorname{JBPowerSeriesAdicInverseProperty}(x)
+tests/GapMultivariateSeriesCompletion/article.tex: 0 definitions, 2 claims
+  results: 4 compiled, 0 failed, 0 prose (of 4)
+  all: 4 compiled, 0 failed, 0 prose (of 4)

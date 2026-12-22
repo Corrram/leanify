@@ -1,0 +1,10 @@
+tests/GapUnblockJB365/article.tex:15:47: info: claim 0: \forall x\in \operatorname{JBInnerEquivPairOf},\ \operatorname{innerBijective}(\operatorname{innerCongr}(x))
+tests/GapUnblockJB365/article.tex:19:48: info: claim 1: \forall x\in \operatorname{JBInnerEquivFactorOf},\ \operatorname{innerBijective}(\operatorname{innerLeftEquiv}(x))
+tests/GapUnblockJB365/article.tex:23:48: info: claim 2: \forall x\in \operatorname{JBInnerEquivFactorOf},\ \operatorname{innerBijective}(\operatorname{innerRightEquiv}(x))
+tests/GapUnblockJB365/article.tex:27:45: info: claim 3: \forall x\in \operatorname{JBInnerEmbeddingPairOf},\ \operatorname{innerInjective}(\operatorname{innerMap}(x))
+tests/GapUnblockJB365/article.tex:31:46: info: claim 4: \forall x\in \operatorname{JBInnerEmbeddingFactorOf},\ \operatorname{innerInjective}(\operatorname{innerLeftEmbedding}(x))
+tests/GapUnblockJB365/article.tex:35:46: info: claim 5: \forall x\in \operatorname{JBInnerEmbeddingFactorOf},\ \operatorname{innerInjective}(\operatorname{innerRightEmbedding}(x))
+tests/GapUnblockJB365/article.tex:39:48: info: claim 6: \forall x\in \operatorname{JBInnerSubspacesOf},\ \operatorname{innerInjective}(\operatorname{innerInclusion}(x))
+tests/GapUnblockJB365/article.tex: 0 definitions, 7 claims
+  results: 14 compiled, 0 failed, 0 prose (of 14)
+  all: 14 compiled, 0 failed, 0 prose (of 14)

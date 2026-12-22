@@ -1,0 +1,7 @@
+tests/GapFilterRealizerChanges/article.tex:8:38: info: claim 0: \forall x\in \operatorname{JBFilterBasisReindex},\ \operatorname{JBFilterBasisReindexProperty}(x)
+tests/GapFilterRealizerChanges/article.tex:12:38: info: claim 1: \forall x\in \operatorname{JBFilterBasisGenerator},\ \operatorname{JBFilterBasisGeneratorProperty}(x)
+tests/GapFilterRealizerChanges/article.tex:16:42: info: claim 2: \forall x\in \operatorname{JBFilterCanonical},\ \operatorname{JBFilterCanonicalProperty}(x)
+tests/GapFilterRealizerChanges/article.tex:20:38: info: claim 3: \forall x\in \operatorname{JBFilterTransport},\ \operatorname{JBFilterTransportProperty}(x)
+tests/GapFilterRealizerChanges/article.tex: 0 definitions, 4 claims
+  results: 8 compiled, 0 failed, 0 prose (of 8)
+  all: 8 compiled, 0 failed, 0 prose (of 8)

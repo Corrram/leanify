@@ -1,0 +1,5 @@
+tests/GapDivisorialOrderTests/article.tex:8:45: info: claim 0: \forall x\in \operatorname{JBDivisorialOrderProduct},\ \operatorname{JBDivisorialOrderProductProperty}(x)
+tests/GapDivisorialOrderTests/article.tex:12:47: info: claim 1: \forall x\in \operatorname{JBOpenImageAdjunction},\ \operatorname{JBOpenImageAdjunctionProperty}(x)
+tests/GapDivisorialOrderTests/article.tex: 0 definitions, 2 claims
+  results: 4 compiled, 0 failed, 0 prose (of 4)
+  all: 4 compiled, 0 failed, 0 prose (of 4)

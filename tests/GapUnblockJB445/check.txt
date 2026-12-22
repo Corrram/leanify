@@ -1,0 +1,7 @@
+tests/GapUnblockJB445/article.tex:15:50: info: claim 0: \forall x\in \operatorname{JBFiniteJointKernelOf},\ \operatorname{factorMarkov}(\operatorname{chosenFactor}(x))
+tests/GapUnblockJB445/article.tex:19:50: info: claim 1: \forall x\in \operatorname{JBFiniteJointKernelOf},\ \operatorname{factorReconstructs}(\operatorname{chosenFactor}(x))
+tests/GapUnblockJB445/article.tex:23:53: info: claim 2: \forall x\in \operatorname{JBGeneratedJointOf},\ \operatorname{factorReconstructs}(\operatorname{borelFactor}(x))
+tests/GapUnblockJB445/article.tex:27:48: info: claim 3: \forall x\in \operatorname{JBRealJointOf},\ \operatorname{realFactorReconstructs}(\operatorname{realFactor}(x))
+tests/GapUnblockJB445/article.tex: 0 definitions, 4 claims
+  results: 8 compiled, 0 failed, 0 prose (of 8)
+  all: 8 compiled, 0 failed, 0 prose (of 8)

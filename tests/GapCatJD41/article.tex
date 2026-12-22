@@ -1,0 +1,26 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): Rows about categories (full Mathlib support, batch JD, checkpoint 3): comma categories.
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Categories, batch JD: comma categories}
+
+\begin{lemma}\label{commas}
+Let $K$, $A$, $B$ and $T$ be categories. Let $F\colon A\to T$ be a functor and let $G\colon B\to T$ be a functor. Let $P\colon K\to A$ be a functor and let $Q\colon K\to B$ be a functor. Let $U,V\colon K\to T$ be functors and let $\alpha\colon U\to V$ be a natural transformation. Suppose that $U=F\circ P$ and $V=G\circ Q$. Suppose that $\alpha$ exhibits $K$ as the comma category of $F$ and $G$ with the projections $P$ and $Q$. If $G$ is essentially surjective, then $P$ is essentially surjective. If $F$ is essentially surjective, then $Q$ is essentially surjective.
+\end{lemma}
+
+\begin{lemma}\label{commaobjects}
+Let $K$, $A$, $B$ and $T$ be categories. Let $F\colon A\to T$ be a functor and let $G\colon B\to T$ be a functor. Let $P\colon K\to A$ be a functor and let $Q\colon K\to B$ be a functor. Let $U,V\colon K\to T$ be functors and let $\alpha\colon U\to V$ be a natural transformation. Suppose that $U=F\circ P$ and $V=G\circ Q$. Suppose that $\alpha$ exhibits $K$ as the comma category of $F$ and $G$ with the projections $P$ and $Q$. Let $X\in A$, let $Y\in B$, let $Z,W\in T$ and let $f\colon Z\to W$ be a morphism. If $Z=F(X)$ and $W=G(Y)$, then there exists $S\in K$ such that $P(S)=X$ and $Q(S)=Y$.
+\end{lemma}
+
+\begin{lemma}\label{commamorphisms}
+Let $K$, $A$, $B$ and $T$ be categories. Let $F\colon A\to T$ be a functor and let $G\colon B\to T$ be a functor. Let $P\colon K\to A$ be a functor and let $Q\colon K\to B$ be a functor. Let $U,V\colon K\to T$ be functors and let $\alpha\colon U\to V$ be a natural transformation. Suppose that $U=F\circ P$ and $V=G\circ Q$. Suppose that $\alpha$ exhibits $K$ as the comma category of $F$ and $G$ with the projections $P$ and $Q$. Let $X,Y\in K$ and let $g,h\colon X\to Y$ be morphisms. If $P(g)=P(h)$ and $Q(g)=Q(h)$, then $g=h$. If $P(g)$ is an isomorphism and $Q(g)$ is an isomorphism, then $g$ is an isomorphism.
+\end{lemma}
+
+\end{document}

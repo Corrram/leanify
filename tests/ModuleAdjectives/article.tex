@@ -1,0 +1,30 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab={types}]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% `finitely generated`, `torsion-free` and `free` of a module and of an algebra: each word is said of the
+% structure that the noun names, not of a part of it (the addition of a module, the multiplication of a ring).
+
+\begin{lemma}\label{noetherian}
+Let $R$ be a commutative ring and let $M$ be a finitely generated module over $R$. If $R$ is noetherian, then $M$ is noetherian.
+\end{lemma}
+
+\begin{lemma}\label{presented}
+Let $R$ be a commutative ring and let $M$ be a finitely presented module over $R$. Then $M$ is finitely generated.
+\end{lemma}
+
+\begin{lemma}\label{finiteset}
+Let $R$ be a commutative ring and let $M$ be a module over $R$. If $M$ is finite as a set, then $M$ is finitely generated.
+\end{lemma}
+
+\begin{lemma}\label{algebra}
+Let $R$ be a commutative ring and let $M$ be a commutative algebra over $R$. If $M$ is finitely generated as a module, then $M$ is finitely generated.
+\end{lemma}
+
+\begin{lemma}\label{free}
+Let $R$ be an integral domain and let $M$ be a commutative algebra over $R$. If $M$ is free as a module, then $M$ is torsion-free.
+\end{lemma}
+
+\end{document}

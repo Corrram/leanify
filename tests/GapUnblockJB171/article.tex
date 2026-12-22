@@ -1,0 +1,26 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): the types of topology, geometry, analysis and measure theory that entries of the ledger need (checkpoint 27, batch JB27)
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Sheaves of modules on schemes}
+
+\begin{lemma}\label{localgen}
+Let $G$ be a system of local generators for a module sheaf on a scheme. Then $G$ is defined on a family covering the whole scheme.
+\end{lemma}
+
+\begin{lemma}\label{subsheafmod}
+Let $N$ be a subsheaf of modules on a scheme. Then $N$ is closed under taking zero sections.
+\end{lemma}
+
+\begin{lemma}\label{sheaflin}
+Let $f$ be a morphism of module sheaves on a scheme. Then $f$ is zero preserving on sections.
+\end{lemma}
+
+\end{document}

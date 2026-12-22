@@ -1,0 +1,6 @@
+tests/GapMonoOverFunctorLifts/article.tex:8:53: info: claim 0: \forall x\in \operatorname{JBMonoOverLiftIdentity},\ \operatorname{JBMonoOverLiftIdentityProperty}(x)
+tests/GapMonoOverFunctorLifts/article.tex:12:54: info: claim 1: \forall x\in \operatorname{JBMonoOverLiftComposition},\ \operatorname{JBMonoOverLiftCompositionProperty}(x)
+tests/GapMonoOverFunctorLifts/article.tex:16:56: info: claim 2: \forall x\in \operatorname{JBMonoOverLiftIsomorphism},\ \operatorname{JBMonoOverLiftIsomorphismProperty}(x)
+tests/GapMonoOverFunctorLifts/article.tex: 0 definitions, 3 claims
+  results: 6 compiled, 0 failed, 0 prose (of 6)
+  all: 6 compiled, 0 failed, 0 prose (of 6)

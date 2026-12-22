@@ -1,0 +1,7 @@
+tests/GapUnorderedPairConversions/article.tex:8:44: info: claim 0: \forall x\in \operatorname{JBPairMultiset},\ \operatorname{JBPairMultisetProperty}(x)
+tests/GapUnorderedPairConversions/article.tex:12:39: info: claim 1: \forall x\in \operatorname{JBPairSorted},\ \operatorname{JBPairSortedProperty}(x)
+tests/GapUnorderedPairConversions/article.tex:16:39: info: claim 2: \forall x\in \operatorname{JBPairDiagonal},\ \operatorname{JBPairDiagonalProperty}(x)
+tests/GapUnorderedPairConversions/article.tex:20:51: info: claim 3: \forall x\in \operatorname{JBPairEmbedding},\ \operatorname{JBPairEmbeddingProperty}(x)
+tests/GapUnorderedPairConversions/article.tex: 0 definitions, 4 claims
+  results: 8 compiled, 0 failed, 0 prose (of 8)
+  all: 8 compiled, 0 failed, 0 prose (of 8)

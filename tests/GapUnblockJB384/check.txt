@@ -1,0 +1,8 @@
+tests/GapUnblockJB384/article.tex:15:73: info: claim 0: \forall X\in \mathrm{Type},\ \operatorname{Field}(X)\Rightarrow \operatorname{fsLeft}=\operatorname{fsPure}
+tests/GapUnblockJB384/article.tex:19:73: info: claim 1: \forall X\in \mathrm{Type},\ \operatorname{Field}(X)\Rightarrow \operatorname{fsRight}=\operatorname{fsPure}
+tests/GapUnblockJB384/article.tex:23:73: info: claim 2: \forall X\in \mathrm{Type},\ \operatorname{Field}(X)\Rightarrow \operatorname{fsBoth}=\operatorname{fsPure}
+tests/GapUnblockJB384/article.tex:27:73: info: claim 3: \forall X\in \mathrm{Type},\ \operatorname{Field}(X)\Rightarrow \operatorname{fsProductEntry}=\operatorname{fsEntryProduct}
+tests/GapUnblockJB384/article.tex:31:73: info: claim 4: \forall X\in \mathrm{Type},\ \operatorname{Field}(X)\Rightarrow \forall y\in \operatorname{JBFsProductOf}(X),\ \operatorname{fsPureZero}(y)
+tests/GapUnblockJB384/article.tex: 0 definitions, 5 claims
+  results: 10 compiled, 0 failed, 0 prose (of 10)
+  all: 10 compiled, 0 failed, 0 prose (of 10)

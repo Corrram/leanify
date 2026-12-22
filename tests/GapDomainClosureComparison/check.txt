@@ -1,0 +1,5 @@
+tests/GapDomainClosureComparison/article.tex:8:163: info: claim 0: \forall X\in \mathrm{Type},\ \operatorname{CommRing}(X)\land \operatorname{IsDomain}(X)\Rightarrow \forall y\in \operatorname{DomainClosureDatum}(X),\ \forall z\in \operatorname{DomainClosurePoint}(X)\text{ with }\operatorname{DomainClosurePointBaseOf}(y)(z),\ \operatorname{DomainClosurePreimage}(\operatorname{DomainClosureImage}(z))=z
+tests/GapDomainClosureComparison/article.tex:12:158: info: claim 1: \forall X\in \mathrm{Type},\ \operatorname{CommRing}(X)\land \operatorname{IsDomain}(X)\Rightarrow \forall y\in \operatorname{DomainClosureDatum}(X),\ \forall z\in \operatorname{BaseClosurePoint}(X)\text{ with }\operatorname{BaseClosurePointBaseOf}(y)(z),\ \operatorname{DomainClosureImage}(\operatorname{DomainClosurePreimage}(z))=z
+tests/GapDomainClosureComparison/article.tex: 0 definitions, 2 claims
+  results: 6 compiled, 0 failed, 0 prose (of 6)
+  all: 6 compiled, 0 failed, 0 prose (of 6)

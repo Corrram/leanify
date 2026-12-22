@@ -1,0 +1,4 @@
+tests/GapMachineTransitionData/article.tex:8:111: info: claim 0: \forall x\in \operatorname{StackConfigurationData},\ \forall y\in \operatorname{StackExecutionData},\ \forall z\in \operatorname{StackInstructionData}\text{ with }z=\operatorname{InstanceInstruction}(y)\land x=\operatorname{InstanceResult}(y),\ \operatorname{ConfigurationSignature}(x)=\operatorname{InstructionSignature}(z)
+tests/GapMachineTransitionData/article.tex: 0 definitions, 1 claims
+  results: 3 compiled, 0 failed, 0 prose (of 3)
+  all: 3 compiled, 0 failed, 0 prose (of 3)

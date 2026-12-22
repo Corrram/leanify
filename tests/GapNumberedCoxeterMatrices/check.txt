@@ -1,0 +1,14 @@
+tests/GapNumberedCoxeterMatrices/article.tex:8:33: info: claim 0: \forall x\in \operatorname{CoxeterParameter},\ \operatorname{NumberedCoxeterRank}(\operatorname{CoxeterTypeA}(x))=\operatorname{CoxeterParameterValue}(x)
+tests/GapNumberedCoxeterMatrices/article.tex:12:33: info: claim 1: \forall x\in \operatorname{CoxeterParameter},\ \operatorname{NumberedCoxeterRank}(\operatorname{CoxeterTypeB}(x))=\operatorname{CoxeterParameterValue}(x)
+tests/GapNumberedCoxeterMatrices/article.tex:16:33: info: claim 2: \forall x\in \operatorname{CoxeterParameter},\ \operatorname{NumberedCoxeterRank}(\operatorname{CoxeterTypeD}(x))=\operatorname{CoxeterParameterValue}(x)
+tests/GapNumberedCoxeterMatrices/article.tex:20:33: info: claim 3: \forall x\in \operatorname{CoxeterParameter},\ \operatorname{NumberedCoxeterRank}(\operatorname{CoxeterTypeI}(x))=2
+tests/GapNumberedCoxeterMatrices/article.tex:24:33: info: claim 4: \forall x\in \operatorname{CoxeterParameter},\ \operatorname{NumberedCoxeterRank}(\operatorname{CoxeterTypeE6}(x))=6
+tests/GapNumberedCoxeterMatrices/article.tex:28:33: info: claim 5: \forall x\in \operatorname{CoxeterParameter},\ \operatorname{NumberedCoxeterRank}(\operatorname{CoxeterTypeE7}(x))=7
+tests/GapNumberedCoxeterMatrices/article.tex:32:33: info: claim 6: \forall x\in \operatorname{CoxeterParameter},\ \operatorname{NumberedCoxeterRank}(\operatorname{CoxeterTypeE8}(x))=8
+tests/GapNumberedCoxeterMatrices/article.tex:36:33: info: claim 7: \forall x\in \operatorname{CoxeterParameter},\ \operatorname{NumberedCoxeterRank}(\operatorname{CoxeterTypeF4}(x))=4
+tests/GapNumberedCoxeterMatrices/article.tex:40:33: info: claim 8: \forall x\in \operatorname{CoxeterParameter},\ \operatorname{NumberedCoxeterRank}(\operatorname{CoxeterTypeG2}(x))=2
+tests/GapNumberedCoxeterMatrices/article.tex:44:33: info: claim 9: \forall x\in \operatorname{CoxeterParameter},\ \operatorname{NumberedCoxeterRank}(\operatorname{CoxeterTypeH3}(x))=3
+tests/GapNumberedCoxeterMatrices/article.tex:48:33: info: claim 10: \forall x\in \operatorname{CoxeterParameter},\ \operatorname{NumberedCoxeterRank}(\operatorname{CoxeterTypeH4}(x))=4
+tests/GapNumberedCoxeterMatrices/article.tex: 0 definitions, 11 claims
+  results: 22 compiled, 0 failed, 0 prose (of 22)
+  all: 22 compiled, 0 failed, 0 prose (of 22)

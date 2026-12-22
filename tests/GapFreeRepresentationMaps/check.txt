@@ -1,0 +1,5 @@
+tests/GapFreeRepresentationMaps/article.tex:8:44: info: claim 0: \forall x\in \operatorname{FreeRepresentationTransferSource},\ \operatorname{FreeRepresentationTransferBackward}(\operatorname{FreeRepresentationTransferForward}(x))=x
+tests/GapFreeRepresentationMaps/article.tex:12:51: info: claim 1: \forall x\in \operatorname{LinearizationTransferSource},\ \operatorname{LinearizationTransferBackward}(\operatorname{LinearizationTransferForward}(x))=x
+tests/GapFreeRepresentationMaps/article.tex: 0 definitions, 2 claims
+  results: 4 compiled, 0 failed, 0 prose (of 4)
+  all: 4 compiled, 0 failed, 0 prose (of 4)

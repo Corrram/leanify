@@ -1,0 +1,5 @@
+tests/GapManifoldChartsData/article.tex:8:40: info: claim 0: \forall x\in \operatorname{SingularChartPoint},\ \operatorname{ChartAtMarkedPoint}(x)
+tests/GapManifoldChartsData/article.tex:12:83: info: claim 1: \forall x\in \operatorname{GroupoidCoordinateChange}\text{ with }\operatorname{GroupoidAllows}(x),\ \operatorname{GroupoidAllows}(\operatorname{InverseCoordinateChange}(x))
+tests/GapManifoldChartsData/article.tex: 0 definitions, 2 claims
+  results: 5 compiled, 0 failed, 0 prose (of 5)
+  all: 5 compiled, 0 failed, 0 prose (of 5)

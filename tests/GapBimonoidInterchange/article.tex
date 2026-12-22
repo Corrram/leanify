@@ -1,0 +1,19 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+\section{Interchanging monoids and comonoids}
+
+\begin{lemma}\label{forward}
+Let $C$ be a braided monoidal category and let $A$ be a comonoid in monoids in $C$.
+Then the comonoid presentation carrier of the interchanged monoid of $A$ equals the underlying bimonoid object of $A$.
+\end{lemma}
+
+\begin{lemma}\label{backward}
+Let $C$ be a braided monoidal category and let $A$ be a monoid in comonoids in $C$.
+Then the underlying bimonoid object of the interchanged comonoid of $A$ equals the comonoid presentation carrier of $A$.
+\end{lemma}
+
+\end{document}

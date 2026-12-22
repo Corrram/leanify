@@ -1,0 +1,7 @@
+tests/GapInfinitePlaceProducts/article.tex:8:45: info: claim 0: \forall x\in \operatorname{JBLocalAdeleRing0},\ \operatorname{JBLocalAdeleRing0Property}(x)
+tests/GapInfinitePlaceProducts/article.tex:12:45: info: claim 1: \forall x\in \operatorname{JBLocalIdeleGroup0},\ \operatorname{JBLocalIdeleGroup0Property}(x)
+tests/GapInfinitePlaceProducts/article.tex:16:51: info: claim 2: \forall x\in \operatorname{JBLocalIdeleClassGroup0},\ \operatorname{JBLocalIdeleClassGroup0Property}(x)
+tests/GapInfinitePlaceProducts/article.tex:20:57: info: claim 3: \forall x\in \operatorname{JBLocalInfiniteAdeleRing0},\ \operatorname{JBLocalInfiniteAdeleRing0Property}(x)
+tests/GapInfinitePlaceProducts/article.tex: 0 definitions, 4 claims
+  results: 8 compiled, 0 failed, 0 prose (of 8)
+  all: 8 compiled, 0 failed, 0 prose (of 8)

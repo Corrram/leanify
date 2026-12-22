@@ -1,0 +1,34 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): Rows about categories (full Mathlib support, batch JD, checkpoint 4): algebras of an endofunctor.
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Categories, batch JD: algebras of an endofunctor}
+
+\begin{lemma}\label{algcoalg}
+Let $C$ be a category. Let $F,G\colon C\to C$ be functors. If $F$ is left adjoint to $G$, then $\mathrm{Alg}(F)$ is equivalent as a category to $\mathrm{Coalg}(G)$.
+\end{lemma}
+
+\begin{lemma}\label{algsquare}
+Let $C$ be a category. Let $F\colon C\to C$ be a functor. Let $X,Y,Z,W\in C$. Let $a\colon X\to Y$, $b\colon Z\to W$ and $g\colon Y\to W$ be morphisms. Let $P,Q\in\mathrm{Alg}(F)$. Let $U\colon\mathrm{Alg}(F)\to C$ be a functor. Suppose that $U$ is the forgetful functor from $\mathrm{Alg}(F)$ to $C$. Suppose that $a$ is the structure morphism of $P$ and $b$ is the structure morphism of $Q$. Let $T$ be a chain of composable morphisms in $C$. Suppose that $T$ is the chain formed by $F(g)$ and $b$. If the composite of $T$ is equal to $g\circ a$, then there exists a morphism $h\colon P\to Q$ such that $U(h)=g$. Let $h\colon P\to Q$ be a morphism. If $U(h)=g$, then the composite of $T$ is equal to $g\circ a$.
+\end{lemma}
+
+\begin{lemma}\label{algs}
+Let $C$ be a category. Let $F\colon C\to C$ be a functor. Let $P\in\mathrm{Alg}(F)$. If $P$ is an initial object of $\mathrm{Alg}(F)$, then the structure morphism of $P$ is an isomorphism.
+\end{lemma}
+
+\begin{lemma}\label{algmor}
+Let $C$ be a category. Let $F\colon C\to C$ be a functor. Let $P,Q\in\mathrm{Alg}(F)$ and let $h\colon P\to Q$ be a morphism. Let $U\colon\mathrm{Alg}(F)\to C$ be a functor. Suppose that $U$ is the forgetful functor from $\mathrm{Alg}(F)$ to $C$. If $U(h)$ is an isomorphism, then $h$ is an isomorphism. If $U(h)$ is a monomorphism, then $h$ is a monomorphism. If $U(h)$ is an epimorphism, then $h$ is an epimorphism. Then $U(P)$ is equal to the underlying object of $P$.
+\end{lemma}
+
+\begin{lemma}\label{algmap}
+Let $C$ be a category. Let $F,G\colon C\to C$ be functors and let $\alpha\colon F\to G$ be a natural transformation. Let $T\colon\mathrm{Alg}(G)\to\mathrm{Alg}(F)$ be a functor. Suppose that $T$ is induced by the natural transformation $\alpha$. If $\alpha$ is an isomorphism, then $T$ is an equivalence of categories. Then $T$ is faithful.
+\end{lemma}
+
+\end{document}

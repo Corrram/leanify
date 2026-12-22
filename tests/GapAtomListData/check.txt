@@ -1,0 +1,5 @@
+tests/GapAtomListData/article.tex:8:61: info: claim 0: \forall X\in \mathrm{Type},\ \forall y\in \operatorname{ProperAtomList}(X),\ \operatorname{ProperListRoundTrip}(y)=y
+tests/GapAtomListData/article.tex:12:93: info: claim 1: \forall X\in \mathrm{Type},\ \forall y\in \operatorname{ProperAtomList}(X),\ \forall z\in \operatorname{AtomList}(X)\text{ with }z=\operatorname{ProperAsList}(y),\ \operatorname{ListAsSetObject}(z)=\operatorname{ProperListSet}(y)
+tests/GapAtomListData/article.tex: 0 definitions, 2 claims
+  results: 4 compiled, 0 failed, 0 prose (of 4)
+  all: 4 compiled, 0 failed, 0 prose (of 4)

@@ -1,0 +1,5 @@
+tests/GapExtendingDirectSums/article.tex:8:111: info: claim 0: \forall X\in \mathrm{Type},\ \operatorname{Ring}(X)\Rightarrow \forall y\in \operatorname{NestedSumSupports}(X),\ \forall z\in \operatorname{RestrictedSum}(X)\text{ with }\operatorname{RestrictedSumBaseOf}(y)(z),\ \operatorname{InnerSumVectorZero}(z)\Rightarrow \operatorname{OuterSumVectorZero}(\operatorname{ModuleSumExtend}(z))
+tests/GapExtendingDirectSums/article.tex:12:121: info: claim 1: \forall X\in \mathrm{Type},\ \operatorname{Ring}(X)\Rightarrow \forall y\in \operatorname{NestedSumSupports}(X),\ \forall z\in \operatorname{RestrictedSumMap}(X)\text{ with }\operatorname{RestrictedSumMapBaseOf}(y)(z),\ \operatorname{OuterSumVectorZero}(\operatorname{OuterSumJointValue}(0)(\operatorname{AdditiveSumExtend}(z)))
+tests/GapExtendingDirectSums/article.tex: 0 definitions, 2 claims
+  results: 6 compiled, 0 failed, 0 prose (of 6)
+  all: 6 compiled, 0 failed, 0 prose (of 6)

@@ -1,0 +1,18 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): the types of topology, geometry, analysis and measure theory that entries of the ledger need (checkpoint 11, batch JB11)
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Filter realizers}
+
+\begin{lemma}\label{basic}
+Let $X$ be a set and let $F$ be a filter on $X$. Let $R$ be a realizer of $F$. Let $A$ be a basic set of $R$. Then $A\in F$.
+\end{lemma}
+
+\end{document}

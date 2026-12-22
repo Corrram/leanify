@@ -1,0 +1,5 @@
+tests/GapKernelArrowComparisons/article.tex:8:38: info: claim 0: \forall x\in \operatorname{JBKernelForkMapComparison},\ \operatorname{JBKernelForkMapComparisonProperty}(x)
+tests/GapKernelArrowComparisons/article.tex:12:40: info: claim 1: \forall x\in \operatorname{JBCokernelCoforkMapComparison},\ \operatorname{JBCokernelCoforkMapComparisonProperty}(x)
+tests/GapKernelArrowComparisons/article.tex: 0 definitions, 2 claims
+  results: 4 compiled, 0 failed, 0 prose (of 4)
+  all: 4 compiled, 0 failed, 0 prose (of 4)

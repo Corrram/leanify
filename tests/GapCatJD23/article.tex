@@ -1,0 +1,22 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): Rows about categories (full Mathlib support, batch JD, checkpoint 2): trivial group objects.
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Categories built from a category, batch JD: trivial group objects}
+
+\begin{lemma}\label{trivialgroups}
+Let $C$ be a cartesian monoidal category. Then the trivial group object of $\mathrm{Grp}(C)$ is an initial object of $\mathrm{Grp}(C)$. Then the trivial group object of $\mathrm{Grp}(C)$ is a terminal object of $\mathrm{Grp}(C)$. Then the trivial additive group object of $\mathrm{AddGrp}(C)$ is an initial object of $\mathrm{AddGrp}(C)$. Then the trivial additive group object of $\mathrm{AddGrp}(C)$ is a terminal object of $\mathrm{AddGrp}(C)$.
+\end{lemma}
+
+\begin{lemma}\label{trivialcommgroups}
+Let $C$ be a braided cartesian monoidal category. Then the trivial commutative group object of $\mathrm{CommGrp}(C)$ is an initial object of $\mathrm{CommGrp}(C)$. Then the trivial commutative group object of $\mathrm{CommGrp}(C)$ is a terminal object of $\mathrm{CommGrp}(C)$.
+\end{lemma}
+
+\end{document}

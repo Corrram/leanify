@@ -1,0 +1,22 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): the types of topology, geometry, analysis and measure theory that entries of the ledger need (checkpoint 256, batch JB256)
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Topologies induced by bilinear forms}
+
+\begin{lemma}\label{weak}
+Let $E$ be a real normed space and let $z$ be a bilinear topology test on $E$. Then $z$ is inducing the given weak topology if and only if $z$ is initial for the first argument evaluations.
+\end{lemma}
+
+\begin{lemma}\label{perfect}
+Let $E$ be a real normed space and let $z$ be a bilinear topology test on $E$. Then $z$ is topologically perfect if and only if $z$ is topologically perfect after transposition.
+\end{lemma}
+
+\end{document}

@@ -307,7 +307,7 @@ export function inspectorData(report, {declarationURL = () => null} = {}) {
           reading: renderReading(c.reading), lean: c.lean, meaningful: c.meaningful,
           justification: c.justification, justificationURL: declarationURL(c.justification, c.module),
           premises: c.premises.map(j => ({claim: j, sentence: sentenceOfClaim(j), status: report.claims[j].status})),
-          cites: c.cites};
+          cites: c.cites, attribution: c.attribution ?? []};
       }),
       definitions: (s.definitions ?? []).map(i => {
         const d = report.definitions[i];
@@ -510,7 +510,7 @@ export function renderCompiledReader({title, source, bibliography, report, confi
   const resultsPill = lv.results ? `<a class="lm-results${allVerified ? ' lm-results-verified' : ''}" href="#lm-summary" title="A result is verified when every claim of its statement is proved in Lean">${lv.verified} of ${lv.results} result${lv.results === 1 ? '' : 's'} verified</a>` : '';
   const where = lv.unread.statements ? `${n(lv.unread.statements, 'sentence')} of a statement or definition ${lv.unread.statements === 1 ? 'is' : 'are'} not read` : '';
   const levelLines = lv.results ? `<ul class="lm-levels"><li><strong>Results:</strong> ${lv.verified} of ${lv.results} verified${where ? ` (${where})` : ''}. Every claim of a verified result is proved in Lean.</li>` +
-    (lv.proofs ? `<li><strong>Printed proofs:</strong> ${lv.derived} of ${lv.proofs} derived sentence by sentence${lv.unread.elsewhere ? `; ${n(lv.unread.elsewhere, 'sentence')} of the proofs, examples and running text ${lv.unread.elsewhere === 1 ? 'is' : 'are'} not read` : ''}. A result whose proof is not derived is proved by a Lean proof of its own.</li>` : '') + '</ul>' : '';
+    (lv.proofs ? `<li><strong>Printed proofs:</strong> ${lv.derived} of ${lv.proofs} derived sentence by sentence${lv.unread.elsewhere ? `; ${n(lv.unread.elsewhere, 'sentence')} of the proofs, examples and running text ${lv.unread.elsewhere === 1 ? 'is' : 'are'} not read` : ''}. A verified result can have a separate Lean proof even when the printed steps remain unchecked.</li>` : '') + '</ul>' : '';
   const most = 12;
   const openList = openStatuses.map(st => `<p class="lm-open-list"><strong>${openText[st].replace(/^./, ch => ch.toUpperCase())}:</strong> ${marks.get(st).slice(0, most).map(jump).join(' ')}${marks.get(st).length > most ? ` and ${marks.get(st).length - most} more` : ''}</p>`).join('');
   // the verdict in one sentence, then what is still open, then the numbers behind it
@@ -552,15 +552,16 @@ ${assets.proofs ? `<script defer src="${escape(assets.proofs)}"></script>` : ''}
 <div class="lm-layout"><main id="lm-article" tabindex="-1">
 ${body}</main>
 <aside class="lm-side" aria-label="What Lean checked">
-<section class="lm-overview" id="lm-summary"><p class="lm-kicker">Single source · compiled by the Lean kernel</p>
+<section class="lm-overview" id="lm-summary"><details class="lm-evidence" open><summary>Verification · ${lv.verified}/${lv.results} results${lv.proofs ? ` · ${lv.derived}/${lv.proofs} printed proofs` : ''}</summary>
+<p class="lm-kicker">Single source · compiled by the Lean kernel</p>
 <p class="lm-verdict${c.refuted ? ' lm-verdict-refuted' : proven === c.claims && c.claims ? ' lm-verdict-proved' : ''}"><strong>${verdict}</strong>${open.length ? ` ${open.join(', ').replace(/^./, ch => ch.toUpperCase())}.` : ''}</p>
-${levelLines}<p class="lm-small lm-what"><a href="${leanifyURL}">Leanify</a> compiles the LaTeX source of an article to Lean statements, and Lean checks a proof of each of them. <a href="${leanifyURL}">What is Leanify?</a></p>
+${levelLines}<p class="lm-small lm-what"><a href="${leanifyURL}">Leanify</a> compiles the LaTeX source of an article to Lean statements, and Lean checks the proofs supplied for them. <a href="${leanifyURL}">What is Leanify?</a></p>
 <p class="lm-small lm-numbers">${numbers}</p>
 ${openList}<fieldset class="lm-legend">${legend}</fieldset>
 ${perSentence}<p class="lm-small lm-hint">Select a marker <span class="lm-dot lm-companion" aria-hidden="true"></span> at the start of a sentence to see what Lean checked for it, or the <strong>Lean</strong> button of a result for its statement and proof.</p>
 ${proved.length ? `<p class="lm-proved">Results whose proof is compiled sentence by sentence: ${proved.join(' · ')}</p>` : ''}
 <details class="lm-about"><summary>How to read this page</summary><p>${intro}</p>${details ? `<p>${details}</p>` : ''}</details>
-<p class="lm-small lm-stamp">${stampLine}</p></section>
+<p class="lm-small lm-stamp">${stampLine}</p></details></section>
 <div class="lm-inspector" aria-label="Sentence inspector" aria-live="polite" hidden></div></aside></div>
 <script id="lm-site" type="application/json">${site}</script><script id="lm-data" type="application/json">${data}</script></body></html>`;
 }

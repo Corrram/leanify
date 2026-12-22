@@ -1,0 +1,44 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): The types that blocked rows of the ledger, team A (batch JA, checkpoint 5): Descents and inversions in a Coxeter group.
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Descents and inversions in a Coxeter group}
+
+Throughout, let $W$ be a group and let $S$ be a Coxeter generating set of $W$.
+
+\begin{lemma}\label{cdinv}
+Let $w\in W$. Then the left descent set of $w^{-1}$ with respect to the Coxeter generating set $S$ is the right descent set of $w$ with respect to the Coxeter generating set $S$.
+\end{lemma}
+
+\begin{lemma}\label{cdex}
+Let $w\in W$ with $w\ne 1$. Then the left descent set of $w$ with respect to the Coxeter generating set $S$ is nonempty.
+\end{lemma}
+
+\begin{lemma}\label{cdlen}
+Let $w\in W$ and let $D$ be the right descent set of $w$ with respect to the Coxeter generating set $S$. Let $s\in D$. Let $m$ be the length of $w$ with respect to the Coxeter generating set $S$ and let $n$ be the length of $ws$ with respect to the Coxeter generating set $S$. Then $n+1=m$.
+\end{lemma}
+
+\begin{lemma}\label{cdalt}
+Let $w\in W$ and $s\in S$. Let $D$ be the left descent set of $w$ with respect to the Coxeter generating set $S$ and let $E$ be the left descent set of $sw$ with respect to the Coxeter generating set $S$. Then $s\in D$ or $s\in E$.
+\end{lemma}
+
+\begin{lemma}\label{cdin}
+Let $w\in W$ and let $D$ be the left descent set of $w$ with respect to the Coxeter generating set $S$. Let $N$ be the left inversion set of $w$ with respect to the Coxeter generating set $S$. Then $D=N\cap S$.
+\end{lemma}
+
+\begin{lemma}\label{cdri}
+Let $w\in W$. Then the right inversion set of $w$ with respect to the Coxeter generating set $S$ is the left inversion set of $w^{-1}$ with respect to the Coxeter generating set $S$.
+\end{lemma}
+
+\begin{lemma}\label{cdsq}
+Let $w\in W$ and let $N$ be the left inversion set of $w$ with respect to the Coxeter generating set $S$. Let $t\in N$. Then $t^2=1$.
+\end{lemma}
+
+\end{document}

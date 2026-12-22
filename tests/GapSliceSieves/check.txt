@@ -1,0 +1,5 @@
+tests/GapSliceSieves/article.tex:11:1: info: claim 0: \forall X\in \mathrm{Type},\ \operatorname{SmallCategory}(X)\Rightarrow \forall y\in \operatorname{JFSSQSieveOf}(X)\text{ with }\operatorname{SSQSieveTop}(y),\ \operatorname{SSQSieveFull}(\operatorname{SSQSieveUnderlying}(y))
+tests/GapSliceSieves/article.tex:16:1: info: claim 1: \forall X\in \mathrm{Type},\ \operatorname{SmallCategory}(X)\Rightarrow \forall y\in \operatorname{JFSSQPresieveOf}(X)\text{ with }\operatorname{SSQPresieveTop}(y),\ \operatorname{SSQPresieveFull}(\operatorname{SSQPresieveUnderlying}(y))
+tests/GapSliceSieves/article.tex: 0 definitions, 2 claims
+  results: 4 compiled, 0 failed, 0 prose (of 4)
+  all: 4 compiled, 0 failed, 0 prose (of 4)

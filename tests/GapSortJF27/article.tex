@@ -1,0 +1,22 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): Rows with fewer uses about sites, sheaves, schemes and elliptic curves (agent JF, checkpoint 2): Separated presheaves and morphisms of sheafifications (1).
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Further rows of sites, sheaves and curves, batch JF: Separated presheaves and morphisms of sheafifications (1)}
+
+\begin{lemma}\label{sheafifymapiso}
+Let $C$ and $A$ be categories, let $J$ be a Grothendieck topology on $C$, let $F\colon C^{\mathrm{op}}\to A$ be a functor, let $G\colon C^{\mathrm{op}}\to A$ be a functor and let $\alpha\colon F\to G$ be a natural transformation. If $J$ has a weak sheafification for presheaves with values in $A$ and $\alpha$ is inverted by sheafification for $J$, then the sheafification of the morphism $\alpha$ for $J$ is an isomorphism.
+\end{lemma}
+
+\begin{lemma}\label{separatediso}
+Let $C$ be a category, let $A$ be a concrete category, let $J$ be a Grothendieck topology on $C$, let $F\colon C^{\mathrm{op}}\to A$ be a functor, let $G\colon C^{\mathrm{op}}\to A$ be a functor and let $\alpha\colon F\to G$ be a natural transformation. If $\alpha$ is an isomorphism and $F$ is separated for $J$, then $G$ is separated for $J$.
+\end{lemma}
+
+\end{document}

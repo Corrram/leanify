@@ -1,0 +1,5 @@
+tests/GapNormalInvariantActions/article.tex:8:50: info: claim 0: \forall x\in \operatorname{JBNormalInvariantAction0},\ \operatorname{JBNormalInvariantAction0Property}(x)
+tests/GapNormalInvariantActions/article.tex:12:52: info: claim 1: \forall x\in \operatorname{JBNormalInvariantAction1},\ \operatorname{JBNormalInvariantAction1Property}(x)
+tests/GapNormalInvariantActions/article.tex: 0 definitions, 2 claims
+  results: 4 compiled, 0 failed, 0 prose (of 4)
+  all: 4 compiled, 0 failed, 0 prose (of 4)

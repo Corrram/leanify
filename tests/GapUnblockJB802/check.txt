@@ -1,0 +1,9 @@
+tests/GapUnblockJB802/article.tex:15:78: info: claim 0: \forall X\in \mathrm{Type},\ \operatorname{TopologicalSpace}(X)\Rightarrow \operatorname{pathSquareStart}=\operatorname{pathSquarePath}
+tests/GapUnblockJB802/article.tex:19:78: info: claim 1: \forall X\in \mathrm{Type},\ \operatorname{TopologicalSpace}(X)\Rightarrow \forall y\in \operatorname{JBPathSquareOf}(X),\ \operatorname{pathSquareVertical}(y)
+tests/GapUnblockJB802/article.tex:23:78: info: claim 2: \forall X\in \mathrm{Type},\ \operatorname{TopologicalSpace}(X)\Rightarrow \forall y\in \operatorname{JBPathSquareOf}(X),\ \operatorname{pathSquareTrans}(y)
+tests/GapUnblockJB802/article.tex:27:78: info: claim 3: \forall X\in \mathrm{Type},\ \operatorname{TopologicalSpace}(X)\Rightarrow \forall y\in \operatorname{JBPathSquareOf}(X),\ \operatorname{pathSquareHcomp}(y)
+tests/GapUnblockJB802/article.tex:31:78: info: claim 4: \forall X\in \mathrm{Type},\ \operatorname{TopologicalSpace}(X)\Rightarrow \forall y\in \operatorname{JBPathSquareOf}(X),\ \operatorname{pathSquareReparam}(y)
+tests/GapUnblockJB802/article.tex:35:78: info: claim 5: \forall X\in \mathrm{Type},\ \operatorname{TopologicalSpace}(X)\Rightarrow \forall y\in \operatorname{JBPathSquareOf}(X),\ \operatorname{pathSquareCast}(y)
+tests/GapUnblockJB802/article.tex: 0 definitions, 6 claims
+  results: 12 compiled, 0 failed, 0 prose (of 12)
+  all: 12 compiled, 0 failed, 0 prose (of 12)

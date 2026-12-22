@@ -1,0 +1,26 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): the types of topology, geometry, analysis and measure theory that entries of the ledger need (checkpoint 19, batch JB19)
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Open neighborhoods}
+
+\begin{lemma}\label{inner}
+Let $X$ be a topological space and let $p$ be a Urysohn pair in $X$. Then the inner set of $p$ is closed.
+\end{lemma}
+
+\begin{lemma}\label{outer}
+Let $X$ be a topological space and let $p$ be a Urysohn pair in $X$. Then the outer set of $p$ is open.
+\end{lemma}
+
+\begin{lemma}\label{neighborhood}
+Let $X$ be a topological space and let $x\in X$. Let $U$ be an element of the open neighborhood poset of $x$. Then the carrier of $U$ is open.
+\end{lemma}
+
+\end{document}

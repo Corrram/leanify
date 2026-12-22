@@ -1,0 +1,20 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+\section{Vertices and arrows}
+
+\begin{lemma}\label{arrows}
+Let $C$ be a category and let $D$ be a cardinally bounded diagram in $C$.
+Then $D$ is within the arrow bound.
+\end{lemma}
+
+\begin{lemma}\label{vertex}
+Let $C$ be a category and let $T$ be a uniquely terminal diagram in $C$.
+Let $D$ be a cardinally bounded diagram in $C$ and let $X\in C$.
+If $D$ is the underlying diagram of $T$ and $X$ is the terminal vertex of $T$, then $D$ is defined at $X$.
+\end{lemma}
+
+\end{document}

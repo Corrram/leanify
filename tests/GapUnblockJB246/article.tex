@@ -1,0 +1,22 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): the types of topology, geometry, analysis and measure theory that entries of the ledger need (checkpoint 48, batch JB48)
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Localization and separation}
+
+\begin{lemma}\label{homology}
+Let $C$ be an abelian category and let $K$ be a degree-marked complex in $C$. Then $K$ is unchanged in homology under localization.
+\end{lemma}
+
+\begin{lemma}\label{descent}
+Let $R$ be a commutative ring and let $f$ be a marked linear map to an adically separated module over $R$. Then the descended image of the marked element of $f$ equals the direct image of the marked element of $f$.
+\end{lemma}
+
+\end{document}

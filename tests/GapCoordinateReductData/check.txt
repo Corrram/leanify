@@ -1,0 +1,5 @@
+tests/GapCoordinateReductData/article.tex:8:52: info: claim 0: \forall x\in \operatorname{CoordRing},\ \operatorname{CoordMonToMul}(\operatorname{CoordRingToMon}(x))=\operatorname{CoordNonunitToMul}(\operatorname{CoordRingToNonunit}(x))
+tests/GapCoordinateReductData/article.tex:12:66: info: claim 1: \forall x\in \operatorname{CoordContAlg},\ \operatorname{CoordContLinToLin}(\operatorname{CoordContAlgToContLin}(x))=\operatorname{CoordAlgToLin}(\operatorname{CoordContAlgToAlg}(x))
+tests/GapCoordinateReductData/article.tex: 0 definitions, 2 claims
+  results: 4 compiled, 0 failed, 0 prose (of 4)
+  all: 4 compiled, 0 failed, 0 prose (of 4)

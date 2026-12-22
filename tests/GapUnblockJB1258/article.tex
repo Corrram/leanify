@@ -1,0 +1,22 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): the types of topology, geometry, analysis and measure theory that entries of the ledger need (checkpoint 542, batch JB542)
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Torsion of the Levi-Civita connection}
+
+\begin{lemma}\label{value}
+Let $E$ be a real inner product space and let $z$ be a Levi Civita connection sample on $E$. Then the torsion diagonal value of $z$ equals the zero tangent displacement of $z$.
+\end{lemma}
+
+\begin{lemma}\label{torsion}
+Let $E$ be a real inner product space and let $z$ be a Levi Civita connection sample on $E$. Then $z$ is compatible with vanishing of the torsion tensor.
+\end{lemma}
+
+\end{document}

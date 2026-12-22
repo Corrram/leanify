@@ -1,0 +1,5 @@
+tests/GapUnblockJB35/article.tex:15:76: info: claim 0: \forall X\in \mathrm{Type},\ \operatorname{NormedAddCommGroup}(X)\land \operatorname{InnerProductSpace}(\mathbb{C})(X)\land \operatorname{CompleteSpace}(X)\Rightarrow \forall y\in X\to \mathrm{Prop}\text{ with }\operatorname{JBStandardSubspaceOf}(y),\ \operatorname{JBStandardSubspaceOf}(\operatorname{JBSymplCompOf}(y))
+tests/GapUnblockJB35/article.tex:19:76: info: claim 1: \forall X\in \mathrm{Type},\ \operatorname{NormedAddCommGroup}(X)\land \operatorname{InnerProductSpace}(\mathbb{C})(X)\land \operatorname{CompleteSpace}(X)\Rightarrow \forall y\in X\to \mathrm{Prop}\text{ with }\operatorname{JBStandardSubspaceOf}(y),\ \forall z\in X,\ \operatorname{JBSymplCompOf}(\operatorname{JBSymplCompOf}(y))(z)\Leftrightarrow y(z)
+tests/GapUnblockJB35/article.tex: 0 definitions, 2 claims
+  results: 6 compiled, 0 failed, 0 prose (of 6)
+  all: 6 compiled, 0 failed, 0 prose (of 6)

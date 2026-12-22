@@ -1,0 +1,8 @@
+tests/GapUnblockJB859/article.tex:15:34: info: claim 0: \forall x\in \operatorname{JBPairedHornOf},\ \operatorname{pairedHornSuccessor}(x)
+tests/GapUnblockJB859/article.tex:19:34: info: claim 1: \forall x\in \operatorname{JBPairedHornOf},\ \operatorname{pairedHornHorn}(x)
+tests/GapUnblockJB859/article.tex:23:34: info: claim 2: \forall x\in \operatorname{JBPairedHornOf},\ \operatorname{pairedHornTop}(x)
+tests/GapUnblockJB859/article.tex:27:34: info: claim 3: \forall x\in \operatorname{JBPairedHornOf},\ \operatorname{pairedHornBottom}(x)
+tests/GapUnblockJB859/article.tex:31:34: info: claim 4: \forall x\in \operatorname{JBPairedHornOf},\ \operatorname{pairedHornSquare}(x)
+tests/GapUnblockJB859/article.tex: 0 definitions, 5 claims
+  results: 10 compiled, 0 failed, 0 prose (of 10)
+  all: 10 compiled, 0 failed, 0 prose (of 10)

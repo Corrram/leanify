@@ -1,0 +1,4 @@
+tests/GapImagesOfZeroNegationConstruction/article.tex:8:50: info: claim 0: \forall x\in \operatorname{JQZeroNegationConstructionInput},\ \operatorname{JQZeroNegationConstructionLaw0}(x)
+tests/GapImagesOfZeroNegationConstruction/article.tex: 0 definitions, 1 claims
+  results: 2 compiled, 0 failed, 0 prose (of 2)
+  all: 2 compiled, 0 failed, 0 prose (of 2)

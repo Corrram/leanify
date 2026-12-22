@@ -1,0 +1,22 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): the types of topology, geometry, analysis and measure theory that entries of the ledger need (checkpoint 76, batch JB76)
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Lattice images of open subgroups}
+
+\begin{lemma}\label{multiplicative}
+Let $G$ be a topological group. Let $H$ be an element of the poset of open subgroups of $G$. Then the open carrier of the open lattice image of $H$ equals the subgroup carrier of the subgroup lattice image of $H$.
+\end{lemma}
+
+\begin{lemma}\label{additive}
+Let $G$ be a topological additive group. Let $H$ be an element of the poset of open additive subgroups of $G$. Then the open carrier of the open lattice image of $H$ equals the additive subgroup carrier of the additive subgroup lattice image of $H$.
+\end{lemma}
+
+\end{document}

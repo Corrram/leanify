@@ -1,0 +1,22 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): the types of topology, geometry, analysis and measure theory that entries of the ledger need (checkpoint 267, batch JB267)
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Two sided ideals and congruences of matrices}
+
+\begin{lemma}\label{ideal}
+Let $R$ be a ring and let $z$ be a matrix relation test over $R$. Then $z$ is admissible for the matrix ideal if and only if $z$ is admissible for the original ideal entry by entry.
+\end{lemma}
+
+\begin{lemma}\label{congruence}
+Let $R$ be a ring and let $z$ be a matrix relation test over $R$. Then $z$ is congruent under the matrix relation if and only if $z$ is congruent entry by entry.
+\end{lemma}
+
+\end{document}

@@ -1,0 +1,5 @@
+tests/GapOrderUnitReconstruction/article.tex:8:108: info: claim 0: \forall X\in \mathrm{Type},\ \operatorname{LinearOrderedCommGroupWithZero}(X)\Rightarrow \operatorname{OrderUnitAugmentationValue}=\operatorname{OrderUnitAugmentationDirect}
+tests/GapOrderUnitReconstruction/article.tex:12:86: info: claim 1: \forall X\in \mathrm{Type},\ \operatorname{Group}(X)\land \operatorname{LinearOrder}(X)\land \operatorname{MulLeftMono}(X)\Rightarrow \operatorname{OrderAugmentedUnitValue}=\operatorname{OrderAugmentedUnitDirect}
+tests/GapOrderUnitReconstruction/article.tex: 0 definitions, 2 claims
+  results: 4 compiled, 0 failed, 0 prose (of 4)
+  all: 4 compiled, 0 failed, 0 prose (of 4)

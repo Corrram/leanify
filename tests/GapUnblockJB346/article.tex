@@ -1,0 +1,26 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): the types of topology, geometry, analysis and measure theory that entries of the ledger need (checkpoint 88, batch JB88)
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Tempered distributions from functions and measures}
+
+\begin{lemma}\label{compact}
+Let $f$ be a complex test function on the line. Then the Schwartz extension of $f$ is compactly supported on the line.
+\end{lemma}
+
+\begin{lemma}\label{derivative}
+Let $f$ be a complex Schwartz function on the line. Then the tempered derivative of the regular tempered distribution of $f$ equals the regular tempered distribution of the classical Schwartz derivative of $f$.
+\end{lemma}
+
+\begin{lemma}\label{delta}
+Let $x$ be a real number. Then the distribution of the point mass of $x$ equals the delta distribution of $x$.
+\end{lemma}
+
+\end{document}

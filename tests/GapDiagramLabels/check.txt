@@ -1,0 +1,6 @@
+tests/GapDiagramLabels/article.tex:10:45: info: claim 0: \forall x\in \operatorname{JFDLzPairwiseLabelOf},\ \operatorname{DLzPairwiseRecover}(x)
+tests/GapDiagramLabels/article.tex:14:40: info: claim 1: \forall x\in \operatorname{JFDLzMulticospanLabelOf},\ \operatorname{DLzMulticospanRecover}(x)
+tests/GapDiagramLabels/article.tex:18:38: info: claim 2: \forall x\in \operatorname{JFDLzMultispanLabelOf},\ \operatorname{DLzMultispanRecover}(x)
+tests/GapDiagramLabels/article.tex: 0 definitions, 3 claims
+  results: 6 compiled, 0 failed, 0 prose (of 6)
+  all: 6 compiled, 0 failed, 0 prose (of 6)

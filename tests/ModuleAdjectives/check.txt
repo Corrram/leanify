@@ -1,0 +1,8 @@
+tests/ModuleAdjectives/article.tex:11:84: info: claim 0: \forall X\in \mathrm{Type},\ \operatorname{CommRing}(X)\Rightarrow \forall Y\in \mathrm{Type},\ \operatorname{AddCommGroup}(Y)\land \operatorname{Module}(X)(Y)\land \operatorname{Module.Finite}(X)(Y)\Rightarrow \operatorname{IsNoetherianRing}(X)\Rightarrow \operatorname{IsNoetherian}(X)(Y)
+tests/ModuleAdjectives/article.tex:15:84: info: claim 1: \forall X\in \mathrm{Type},\ \operatorname{CommRing}(X)\Rightarrow \forall Y\in \mathrm{Type},\ \operatorname{AddCommGroup}(Y)\land \operatorname{Module}(X)(Y)\land \operatorname{Module.FinitePresentation}(X)(Y)\Rightarrow \operatorname{Module.Finite}(X)(Y)
+tests/ModuleAdjectives/article.tex:19:65: info: claim 2: \forall X\in \mathrm{Type},\ \operatorname{CommRing}(X)\Rightarrow \forall Y\in \mathrm{Type},\ \operatorname{AddCommGroup}(Y)\land \operatorname{Module}(X)(Y)\Rightarrow \operatorname{Finite}(Y)\Rightarrow \operatorname{Module.Finite}(X)(Y)
+tests/ModuleAdjectives/article.tex:23:78: info: claim 3: \forall X\in \mathrm{Type},\ \operatorname{CommRing}(X)\Rightarrow \forall Y\in \mathrm{Type},\ \operatorname{CommRing}(Y)\land \operatorname{Algebra}(X)(Y)\Rightarrow \operatorname{Module.Finite}(X)(Y)\Rightarrow \operatorname{Algebra.FiniteType}(X)(Y)
+tests/ModuleAdjectives/article.tex:27:78: info: claim 4: \forall X\in \mathrm{Type},\ \operatorname{CommRing}(X)\land \operatorname{IsDomain}(X)\Rightarrow \forall Y\in \mathrm{Type},\ \operatorname{CommRing}(Y)\land \operatorname{Algebra}(X)(Y)\Rightarrow \operatorname{Module.Free}(X)(Y)\Rightarrow \operatorname{Module.IsTorsionFree}(X)(Y)
+tests/ModuleAdjectives/article.tex: 0 definitions, 5 claims
+  results: 10 compiled, 0 failed, 0 prose (of 10)
+  all: 10 compiled, 0 failed, 0 prose (of 10)

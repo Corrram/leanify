@@ -1,0 +1,5 @@
+tests/GapResolutionInitialDifferentials/article.tex:10:74: info: claim 0: \forall X\in \mathrm{Type},\ \operatorname{SmallCategory}(X)\land \operatorname{CategoryTheory.Abelian}(X)\land \operatorname{CategoryTheory.EnoughProjectives}(X)\Rightarrow \operatorname{RsInDfQProjective}=\operatorname{RsInDfQProjectiveMap}
+tests/GapResolutionInitialDifferentials/article.tex:14:73: info: claim 1: \forall X\in \mathrm{Type},\ \operatorname{SmallCategory}(X)\land \operatorname{CategoryTheory.Abelian}(X)\land \operatorname{CategoryTheory.EnoughInjectives}(X)\Rightarrow \operatorname{RsInDfQInjective}=\operatorname{RsInDfQInjectiveMap}
+tests/GapResolutionInitialDifferentials/article.tex: 0 definitions, 2 claims
+  results: 4 compiled, 0 failed, 0 prose (of 4)
+  all: 4 compiled, 0 failed, 0 prose (of 4)

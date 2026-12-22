@@ -1,0 +1,30 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): Rows about categories, homological algebra and schemes that are said through a device (agent VD): homology data of a short complex.
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Rows said through a device, batch VD: homology data of a short complex}
+
+\begin{lemma}\label{homologydata}
+Let $C$ be a category with zero morphisms, let $K,H,Q,X,Y,Z\in C$ and let $i\colon K\to Y$, $k\colon K\to H$, $p\colon Y\to Q$, $m\colon H\to Q$, $f\colon X\to Y$ and $g\colon Y\to Z$ be morphisms. If $i$ is left-homology-forming beside $k$ for $f$ and $g$, then $i$ is a monomorphism. If $i$ is left-homology-forming beside $k$ for $f$ and $g$, then the cycles comparison of the left data $i$ and $k$ for $f$ and $g$ is an isomorphism. If $i$ is left-homology-forming beside $k$ for $f$ and $g$, then the left homology comparison of the left data $i$ and $k$ for $f$ and $g$ is an isomorphism. If $i$ is left-homology-forming beside $k$ for $f$ and $g$ and $f$ is a monomorphism, then the lift of $f$ to the left data $i$ and $k$ for $f$ and $g$ is a monomorphism. If $i$ is left-homology-forming beside $k$ for $f$ and $g$, then $\operatorname{id}_{H}$ is induced on left homology by $\operatorname{id}_{Y}$ between the data $i$ and $k$ and the data $i$ and $k$. If $i$ is left-homology-forming beside $k$ for $f$ and $g$, then $\operatorname{id}_{K}$ is induced on cycles by $\operatorname{id}_{Y}$ between the data $i$ and $k$ and the data $i$ and $k$. If $p$ is right-homology-forming beside $m$ for $f$ and $g$, then $p$ is an epimorphism. If $p$ is right-homology-forming beside $m$ for $f$ and $g$, then the opcycles comparison of the right data $p$ and $m$ for $f$ and $g$ is an isomorphism. If $p$ is right-homology-forming beside $m$ for $f$ and $g$, then the right homology comparison of the right data $p$ and $m$ for $f$ and $g$ is an isomorphism. If $p$ is right-homology-forming beside $m$ for $f$ and $g$ and $g$ is an epimorphism, then the descent of $g$ to the right data $p$ and $m$ for $f$ and $g$ is an epimorphism. If $p$ is right-homology-forming beside $m$ for $f$ and $g$, then $\operatorname{id}_{H}$ is induced on right homology by $\operatorname{id}_{Y}$ between the data $p$ and $m$ and the data $p$ and $m$. If $p$ is right-homology-forming beside $m$ for $f$ and $g$, then $\operatorname{id}_{Q}$ is induced on opcycles by $\operatorname{id}_{Y}$ between the data $p$ and $m$ and the data $p$ and $m$. If $i$ is homology-forming beside $k$ between the data $p$ and $m$ and the complex $f$ and $g$, then the homology comparison of the left data $i$ and $k$ against the right data $p$ and $m$ for $f$ and $g$ is an isomorphism. If $i$ is homology-forming beside $k$ between the data $p$ and $m$ and the complex $f$ and $g$, then $i$ is left-homology-forming beside $k$ for $f$ and $g$.
+\end{lemma}
+
+\begin{lemma}\label{homologycomparisons}
+Let $C$ be a category with zero morphisms, let $K,H,Q,X,Y,Z\in C$ and let $i\colon K\to Y$, $k\colon K\to H$, $p\colon Y\to Q$, $m\colon H\to Q$, $f\colon X\to Y$ and $g\colon Y\to Z$ be morphisms. Suppose that $f$ is admitting homology before $g$. If $i$ is left-homology-forming beside $k$ for $f$ and $g$, then the homology comparison of the left data $i$ and $k$ for $f$ and $g$ is an isomorphism. If $p$ is right-homology-forming beside $m$ for $f$ and $g$, then the homology comparison of the right data $p$ and $m$ for $f$ and $g$ is an isomorphism.
+\end{lemma}
+
+\begin{lemma}\label{splittinglegs}
+Let $C$ be a preadditive category, let $X,Y,Z\in C$ and let $r\colon Y\to X$, $s\colon Z\to Y$, $f\colon X\to Y$ and $g\colon Y\to Z$ be morphisms. If $r$ is splitting-forming beside $s$ for $f$ and $g$, then $f$ is a monomorphism.
+\end{lemma}
+
+\begin{lemma}\label{biproductlegs}
+Let $C$ be a category with zero morphisms, let $W,X,Y\in C$ and let $p\colon W\to X$, $q\colon W\to Y$, $i\colon X\to W$ and $j\colon Y\to W$ be morphisms. If $j$ is biproduct-forming beside $p$ against $q$ and $i$, then $q$ is product-forming beside $p$.
+\end{lemma}
+
+\end{document}

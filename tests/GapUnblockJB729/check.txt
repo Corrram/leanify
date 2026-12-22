@@ -1,0 +1,5 @@
+tests/GapUnblockJB729/article.tex:15:87: info: claim 0: \forall X\in \mathrm{Type},\ \operatorname{MeasurableSpace}(X)\Rightarrow \forall y\in \operatorname{JBInvariantMulOf}(X),\ \operatorname{invariantMulMem}(y)\Leftrightarrow \operatorname{invariantMulFixed}(y)
+tests/GapUnblockJB729/article.tex:19:82: info: claim 1: \forall X\in \mathrm{Type},\ \operatorname{MeasurableSpace}(X)\Rightarrow \forall y\in \operatorname{JBInvariantAddOf}(X),\ \operatorname{invariantAddMem}(y)\Leftrightarrow \operatorname{invariantAddFixed}(y)
+tests/GapUnblockJB729/article.tex: 0 definitions, 2 claims
+  results: 4 compiled, 0 failed, 0 prose (of 4)
+  all: 4 compiled, 0 failed, 0 prose (of 4)

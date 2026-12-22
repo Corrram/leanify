@@ -1,0 +1,4 @@
+tests/GapListEncodingData/article.tex:8:67: info: claim 0: \forall x\in \operatorname{EncodingInput},\ \forall y\in \operatorname{EncodingWord}\text{ with }y=\operatorname{EncodedList}(x),\ \operatorname{DecodedList}(y)=\operatorname{SuccessfulDecoding}(x)
+tests/GapListEncodingData/article.tex: 0 definitions, 1 claims
+  results: 2 compiled, 0 failed, 0 prose (of 2)
+  all: 2 compiled, 0 failed, 0 prose (of 2)

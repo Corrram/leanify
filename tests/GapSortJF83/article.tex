@@ -1,0 +1,30 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): Rows about open covers, rational maps, Weierstrass curves, sieves and sheaves (agent JF, checkpoint 5): Ideals of the coordinate ring of a Weierstrass curve.
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Covers, curves and sheaves, batch JF: Ideals of the coordinate ring of a Weierstrass curve}
+
+\begin{lemma}\label{verticalline}
+Let $R$ be a commutative ring. Let $W$ be a Weierstrass curve over $R$. Let $u$ be an element of the coordinate ring of $W$. Let $a\in R$. Let $J$ be an ideal of the coordinate ring of $W$. Suppose that $J$ is the ideal of the vertical line at $a$ on $W$ and that $u$ is the vertical line function at $a$ on $W$. Then $u$ belongs to $J$.
+\end{lemma}
+
+\begin{lemma}\label{graphfunction}
+Let $R$ be a commutative ring. Let $W$ be a Weierstrass curve over $R$. Let $u$ be an element of the coordinate ring of $W$. Let $y$ be a polynomial over $R$. Let $J$ be an ideal of the coordinate ring of $W$. Suppose that $J$ is the ideal of the graph of $y$ on $W$ and that $u$ is the function of the graph of $y$ on $W$. Then $u$ belongs to $J$.
+\end{lemma}
+
+\begin{lemma}\label{pointideal}
+Let $R$ be a commutative ring. Let $W$ be a Weierstrass curve over $R$. Let $u$ be an element of the coordinate ring of $W$. Let $p$ be an affine point over $R$. Let $a\in R$. Let $J$ be an ideal of the coordinate ring of $W$. Suppose that $a$ is the x-coordinate of $p$. Suppose that $J$ is the ideal of $p$ on $W$ and that $u$ is the vertical line function at $a$ on $W$. Then $u$ belongs to $J$.
+\end{lemma}
+
+\begin{lemma}\label{productmember}
+Let $R$ be a commutative ring. Let $W$ be a Weierstrass curve over $R$. Let $u$ be an element of the coordinate ring of $W$. Let $I$, $J$ and $P$ be ideals of the coordinate ring of $W$. Suppose that $P$ is the product of the ideals $I$ and $J$ and that $u$ belongs to $P$. Then $u$ belongs to $I$.
+\end{lemma}
+
+\end{document}

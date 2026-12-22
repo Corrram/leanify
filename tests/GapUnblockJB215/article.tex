@@ -1,0 +1,22 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): the types of topology, geometry, analysis and measure theory that entries of the ledger need (checkpoint 34, batch JB34)
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Combinatorial lines}
+
+\begin{lemma}\label{color}
+Let $X$ be a set and let $L$ be an almost monochromatic combinatorial line over $X$. Then $L$ is of its main color at every original letter.
+\end{lemma}
+
+\begin{lemma}\label{focus}
+Let $X$ be a set and let $F$ be a color-focused multiset of lines over $X$. Then $F$ is without repeated main colors.
+\end{lemma}
+
+\end{document}

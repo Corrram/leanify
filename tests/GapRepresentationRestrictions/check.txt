@@ -1,0 +1,5 @@
+tests/GapRepresentationRestrictions/article.tex:8:55: info: claim 0: \forall x\in \operatorname{JBRepRestricted0},\ \operatorname{JBRepRestricted0Property}(x)
+tests/GapRepresentationRestrictions/article.tex:12:54: info: claim 1: \forall x\in \operatorname{JBRepRestricted1},\ \operatorname{JBRepRestricted1Property}(x)
+tests/GapRepresentationRestrictions/article.tex: 0 definitions, 2 claims
+  results: 4 compiled, 0 failed, 0 prose (of 4)
+  all: 4 compiled, 0 failed, 0 prose (of 4)

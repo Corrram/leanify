@@ -1,0 +1,9 @@
+tests/GapUnblockJB790/article.tex:15:42: info: claim 0: \operatorname{sequenceEval}=\operatorname{sequenceEvalLinear}
+tests/GapUnblockJB790/article.tex:19:42: info: claim 1: \operatorname{sequenceEval}=\operatorname{sequenceEvalAdd}
+tests/GapUnblockJB790/article.tex:23:42: info: claim 2: \operatorname{sequenceEval}=\operatorname{sequenceEvalLarger}
+tests/GapUnblockJB790/article.tex:27:42: info: claim 3: \forall x\in \operatorname{JBSequenceCoordinateOf},\ \operatorname{sequenceNorm}(x)
+tests/GapUnblockJB790/article.tex:31:42: info: claim 4: \forall x\in \operatorname{JBSequenceCoordinateOf},\ \operatorname{sequenceSubmodule}(x)
+tests/GapUnblockJB790/article.tex:35:42: info: claim 5: \forall x\in \operatorname{JBSequenceCoordinateOf},\ \operatorname{sequenceInfinity}(x)
+tests/GapUnblockJB790/article.tex: 0 definitions, 6 claims
+  results: 12 compiled, 0 failed, 0 prose (of 12)
+  all: 12 compiled, 0 failed, 0 prose (of 12)

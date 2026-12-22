@@ -1,0 +1,34 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): Rows of the ledger (full Mathlib support, round 1, batch JC2): matroids given by their bases or independent sets, direct sums, bonds and bridges, cyclically reduced words, cyclic words, binary trees.
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Bases, bonds and words, batch JC2}
+
+\begin{lemma}\label{w2cyc}
+Let $X$ be a set and let $w$ be a group word over $X$. If $w$ is reduced, then the cyclic reduction of $w$ is cyclically reduced.
+\end{lemma}
+
+\begin{lemma}\label{w2conj}
+Let $X$ be a set and let $w$ be a group word over $X$. Let $g$ and $h$ be reduced words in $X$. If $g$ equals the free-group class of the conjugator of the cyclic reduction of $w$ and $h$ equals the free-group class of the cyclic reduction of $w$, then the free-group class of $w$ equals $ghg^{-1}$.
+\end{lemma}
+
+\begin{lemma}\label{w2start}
+Let $X$ be a set, let $x,y\in X$ and let $g$ be a reduced word in $X$. If $g$ starts with $x$ and $g$ starts with $y$, then $x=y$.
+\end{lemma}
+
+\begin{lemma}\label{c2prev}
+Let $X$ be a set, let $c$ be a cyclic word over $X$ that is without repeated letters and let $x$ be a letter of $c$. Let $y$ be the predecessor in $c$ of $x$. Then the successor in $c$ of $y$ equals $x$.
+\end{lemma}
+
+\begin{lemma}\label{c2map}
+Let $X$ and $Y$ be sets, let $f\colon X\to Y$ be a map and let $c$ be a cyclic word over $X$. Then the length of the image of $c$ under $f$ equals the length of $c$.
+\end{lemma}
+
+\end{document}

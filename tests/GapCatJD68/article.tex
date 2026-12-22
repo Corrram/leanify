@@ -1,0 +1,18 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): Rows about categories (full Mathlib support, batch JD, checkpoint 4): images of monomorphisms.
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Categories, batch JD: images of monomorphisms}
+
+\begin{lemma}\label{monoimage}
+Let $C$ be a category with pullbacks with images. Let $X,Y\in C$ and let $f\colon X\to Y$ be a morphism. Let $S\colon\mathrm{Mono}(X)\to\mathrm{Mono}(Y)$ be a functor. Let $T\colon\mathrm{Mono}(Y)\to\mathrm{Mono}(X)$ be a functor. Suppose that $S$ is the direct image functor of $f$ from $\mathrm{Mono}(X)$ to $\mathrm{Mono}(Y)$ and $T$ is the pullback functor of $f$ from $\mathrm{Mono}(Y)$ to $\mathrm{Mono}(X)$. Then $S$ is left adjoint to $T$. If $f$ is a monomorphism, then the identity functor of $\mathrm{Mono}(X)$ is naturally isomorphic to $T\circ S$.
+\end{lemma}
+
+\end{document}

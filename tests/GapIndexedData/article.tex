@@ -1,0 +1,37 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+\section{Indexed tensor products}
+
+\begin{lemma}\label{zero}
+Let $R$ be a commutative ring, let $I$ be a set and let $M$ be a system of modules over $R$ indexed by $I$. Let $x$ be a section of $M$ and let $i\in I$. If $x$ is zero at $i$, then the pure tensor associated to $x$ is zero.
+\end{lemma}
+
+\begin{lemma}\label{pure}
+Let $R$ be a commutative ring, let $I$ be a set and let $M$ be a system of modules over $R$ indexed by $I$. Let $x$ be a section of $M$ and let $t$ be an element of the indexed tensor product of $M$. If $t$ is the pure tensor associated to $x$, then $t$ is pure.
+\end{lemma}
+
+\section{Generators and relations}
+
+\begin{lemma}\label{finite}
+Let $R$ be a commutative ring and let $A$ be a commutative algebra over $R$. Let $P$ be a presentation of $A$ over $R$. If $P$ is finite, then $A$ is finitely presented.
+\end{lemma}
+
+\begin{lemma}\label{jacobian}
+Let $R$ be a commutative ring and let $A$ be a commutative algebra over $R$. Let $P$ be a submersive presentation of $A$ over $R$. Then the Jacobian determinant of $P$ is a unit.
+\end{lemma}
+
+\begin{lemma}\label{variables}
+Let $R$ be a commutative ring and let $A$ be a commutative algebra over $R$. Let $P$ be a presubmersive presentation of $A$ over $R$ with finitely many generators. Then the underlying presentation of $P$ is finite.
+\end{lemma}
+
+\section{Hahn sums}
+
+\begin{lemma}\label{support}
+Let $R$ be a ring and let $G$ be a totally ordered set. Let $F$ be a summable system of Hahn series over $R$ with exponents in $G$. Let $f$ be a Hahn series over $R$ with exponents in $G$. Suppose that $f$ is the Hahn sum of $F$. Let $g\in G$. If $g$ lies in the support of the Hahn series $f$, then $g$ lies in the union of the supports of $F$.
+\end{lemma}
+
+\end{document}

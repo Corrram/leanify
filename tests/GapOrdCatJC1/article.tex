@@ -1,0 +1,46 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): Rows of the ledger (full Mathlib support, the tail, batch JC4): the object of a category that an ordered set gives, the morphism that a map of ordered sets induces.
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Ordered sets as objects of categories, batch JC4}
+
+\begin{lemma}\label{a4isoPreord}
+Let $M$ and $N$ be preordered sets and let $f\colon M\to N$ be a map. Let $X$ and $Y$ be objects of the category of preordered sets and let $g\colon X\to Y$ be a morphism. If $g$ is induced by the monotone map $f$ and $g$ is an isomorphism, then $f$ is bijective.
+\end{lemma}
+
+\begin{lemma}\label{a4objPreord}
+Let $M$ and $N$ be preordered sets and let $f\colon M\to N$ be a map. Let $X$ and $Y$ be objects of the category of preordered sets and let $g\colon X\to Y$ be a morphism. If $g$ is induced by the monotone map $f$, then $X$ equals the object of the category of preordered sets given by $M$.
+\end{lemma}
+
+\begin{lemma}\label{a4isoPartOrd}
+Let $M$ and $N$ be partially ordered sets and let $f\colon M\to N$ be a map. Let $X$ and $Y$ be objects of the category of partially ordered sets and let $g\colon X\to Y$ be a morphism. If $g$ is induced by the monotone map $f$ and $g$ is an isomorphism, then $f$ is bijective.
+\end{lemma}
+
+\begin{lemma}\label{a4objPartOrd}
+Let $M$ and $N$ be partially ordered sets and let $f\colon M\to N$ be a map. Let $X$ and $Y$ be objects of the category of partially ordered sets and let $g\colon X\to Y$ be a morphism. If $g$ is induced by the monotone map $f$, then $X$ equals the object of the category of partially ordered sets given by $M$.
+\end{lemma}
+
+\begin{lemma}\label{a4isoLinOrd}
+Let $M$ and $N$ be linearly ordered sets and let $f\colon M\to N$ be a map. Let $X$ and $Y$ be objects of the category of linearly ordered sets and let $g\colon X\to Y$ be a morphism. If $g$ is induced by the monotone map $f$, then $g$ is an isomorphism if and only if $f$ is bijective.
+\end{lemma}
+
+\begin{lemma}\label{a4objLinOrd}
+Let $M$ and $N$ be linearly ordered sets and let $f\colon M\to N$ be a map. Let $X$ and $Y$ be objects of the category of linearly ordered sets and let $g\colon X\to Y$ be a morphism. If $g$ is induced by the monotone map $f$, then $X$ equals the object of the category of linearly ordered sets given by $M$.
+\end{lemma}
+
+\begin{lemma}\label{a4isoPartOrdEmb}
+Let $M$ and $N$ be partially ordered sets and let $f\colon M\to N$ be a map. Let $X$ and $Y$ be objects of the category of order embeddings and let $g\colon X\to Y$ be a morphism. If $g$ is induced by the order embedding $f$, then $g$ is an isomorphism if and only if $f$ is surjective.
+\end{lemma}
+
+\begin{lemma}\label{a4objPartOrdEmb}
+Let $M$ and $N$ be partially ordered sets and let $f\colon M\to N$ be a map. Let $X$ and $Y$ be objects of the category of order embeddings and let $g\colon X\to Y$ be a morphism. If $g$ is induced by the order embedding $f$, then $X$ equals the object of the category of order embeddings given by $M$.
+\end{lemma}
+
+\end{document}

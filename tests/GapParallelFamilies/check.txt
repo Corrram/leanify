@@ -1,0 +1,6 @@
+tests/GapParallelFamilies/article.tex:10:56: info: claim 0: \forall X\in \mathrm{Type},\ \operatorname{SmallCategory}(X)\Rightarrow \forall y\in \operatorname{JFSCTridentOf}(X),\ \operatorname{SCTridentComm}(y)
+tests/GapParallelFamilies/article.tex:14:58: info: claim 1: \forall X\in \mathrm{Type},\ \operatorname{SmallCategory}(X)\Rightarrow \forall y\in \operatorname{JFSCCotridentOf}(X),\ \operatorname{SCCotridentComm}(y)
+tests/GapParallelFamilies/article.tex:19:37: info: claim 2: \forall X\in \mathrm{Type},\ \operatorname{SmallCategory}(X)\Rightarrow \forall y\in \operatorname{JFSCTridentOf}(X),\ \forall z\in \operatorname{JFSCTridentVertexOf}(X)\text{ with }\operatorname{SCTridentVertexFor}(y)(z),\ \neg \operatorname{SCTridentSource}(z)\Rightarrow \operatorname{SCTridentTarget}(z)
+tests/GapParallelFamilies/article.tex: 0 definitions, 3 claims
+  results: 7 compiled, 0 failed, 0 prose (of 7)
+  all: 7 compiled, 0 failed, 0 prose (of 7)

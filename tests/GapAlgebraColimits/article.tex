@@ -1,0 +1,47 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+\begin{lemma}\label{mon}
+Let $X$ be a category. Let $D$ be a diagram of monoids over $X$. Let $u$ be a formal colimit expression of $D$ and let $x$ be an element of the colimit quotient of $D$. If $x$ is the colimit class of $u$, then the colimit class of the formal square of $u$ equals the square in the colimit of $x$.
+\end{lemma}
+
+\begin{lemma}\label{ring}
+Let $X$ be a category. Let $D$ be a diagram of rings over $X$. Let $u$ be a formal colimit expression of $D$ and let $x$ be an element of the colimit quotient of $D$. If $x$ is the colimit class of $u$, then the colimit class of the formal square of $u$ equals the square in the colimit of $x$.
+\end{lemma}
+
+\begin{lemma}\label{commring}
+Let $X$ be a category. Let $D$ be a diagram of commutative rings over $X$. Let $u$ be a formal colimit expression of $D$ and let $x$ be an element of the colimit quotient of $D$. If $x$ is the colimit class of $u$, then the colimit class of the formal square of $u$ equals the square in the colimit of $x$.
+\end{lemma}
+
+\begin{lemma}\label{abelian}
+Let $X$ be a category. Let $D$ be a diagram of abelian groups over $X$. Let $x$ be an element of the colimit quotient of $D$. Then the additive inverse of the additive inverse of $x$ equals $x$.
+\end{lemma}
+
+\begin{lemma}\label{free}
+Let $R$ be a commutative ring and let $X$ be a set. Let $u$ be a formal noncommutative polynomial expression over $R$ with variables in $X$. Let $p$ be a noncommutative polynomial over $R$ with variables in $X$. If $p$ is the polynomial represented by $u$, then the polynomial represented by the formal square of $u$ equals $pp$.
+\end{lemma}
+
+\begin{lemma}\label{presentedmonoid}
+Let $X$ be a set and let $D$ be a system of monoid relations on $X$. Let $x$ be an element of the monoid presented by the relations of $D$. Then $x$ is represented by a word.
+\end{lemma}
+
+\begin{lemma}\label{presentedaddmonoid}
+Let $X$ be a set and let $D$ be a system of additive monoid relations on $X$. Let $x$ be an element of the additive monoid presented by the relations of $D$. Then $x$ is represented by a word.
+\end{lemma}
+
+\begin{lemma}\label{coxeter}
+Let $X$ be a set and let $M$ be a Coxeter matrix on $X$. Let $x$ be an element of the Coxeter group of $M$ and let $i\in X$. If $x$ is the simple reflection of $M$ at $i$, then the inverse of $x$ equals $x$.
+\end{lemma}
+
+\begin{lemma}\label{cartan}
+Let $R$ be a commutative ring and let $X$ be a finite index set. Let $D$ be a realisation of a finite Cartan matrix over $R$ indexed by $X$. Let $i,j\in X$. Then the root and coroot pairing of $D$ at $i$ and $j$ equals the Cartan entry of $D$ at $i$ and $j$.
+\end{lemma}
+
+\begin{lemma}\label{completion}
+Let $X$ be a ring. Let $v$ be an absolute valuation on $X$. Let $z$ be a completion point of $v$ and let $x,y\in X$. If $z$ is the constant sequence class of $x$ under $v$ and $z$ is the constant sequence class of $y$ under $v$, then $x=y$.
+\end{lemma}
+
+\end{document}

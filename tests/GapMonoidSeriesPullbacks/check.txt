@@ -1,0 +1,5 @@
+tests/GapMonoidSeriesPullbacks/article.tex:8:129: info: claim 0: \forall X\in \mathrm{Type},\ \operatorname{Monoid}(X)\Rightarrow \forall Y\in \mathrm{Type},\ \operatorname{CommRing}(Y)\Rightarrow \operatorname{MulInjectionPullback}=\operatorname{MulInjectionHom}
+tests/GapMonoidSeriesPullbacks/article.tex:12:149: info: claim 1: \forall X\in \mathrm{Type},\ \operatorname{AddMonoid}(X)\Rightarrow \forall Y\in \mathrm{Type},\ \operatorname{CommRing}(Y)\Rightarrow \operatorname{AddInjectionPullback}=\operatorname{AddInjectionHom}
+tests/GapMonoidSeriesPullbacks/article.tex: 0 definitions, 2 claims
+  results: 6 compiled, 0 failed, 0 prose (of 6)
+  all: 6 compiled, 0 failed, 0 prose (of 6)

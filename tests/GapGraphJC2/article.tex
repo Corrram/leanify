@@ -1,0 +1,26 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): Rows of the ledger (full Mathlib support, round 1, batch JC1): multigraphs with loops and parallel edges, and their subgraphs.
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Multigraphs, batch JC1}
+
+\begin{lemma}\label{gnonloop}
+Let $V$ and $E$ be sets, let $G$ be a multigraph on $V$ with edges in $E$, let $x\in V$ and let $e\in E$. If $e$ is attached as a loop to $x$ in $G$, then $e$ is not attached as a nonloop edge to $x$ in $G$.
+\end{lemma}
+
+\begin{lemma}\label{gsub}
+Let $V$ and $E$ be sets, let $G$ be a multigraph on $V$ with edges in $E$ and let $H$ be a subgraph of $G$. Then $H$ is compatible with $G$.
+\end{lemma}
+
+\begin{lemma}\label{gspan}
+Let $V$ and $E$ be sets, let $G$ be a multigraph on $V$ with edges in $E$ and let $H$ be a spanning subgraph of $G$. Then the vertex set of $H$ equals $V$.
+\end{lemma}
+
+\end{document}

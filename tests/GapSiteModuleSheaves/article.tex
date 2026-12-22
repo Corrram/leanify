@@ -1,0 +1,16 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+\section{Restriction of scalars for sheaves of modules}
+
+\begin{lemma}\label{sheafscalars}
+Let $C$ be a category and let $J$ be a Grothendieck topology on $C$.
+Let $R$ be a functor from $C^{\mathrm{op}}$ to the category of rings. Let $S$ be a functor from $C^{\mathrm{op}}$ to the category of rings.
+Let $\alpha\colon R\to S$ be a natural transformation. Let $M$ be a presheaf of modules over $S$.
+If $R$ is a sheaf for $J$ and $M$ is a sheaf of modules for $J$, then the restriction of scalars of $M$ along $\alpha$ is a sheaf of modules for $J$.
+\end{lemma}
+
+\end{document}

@@ -1,0 +1,22 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): the types of topology, geometry, analysis and measure theory that entries of the ledger need (checkpoint 71, batch JB71)
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Simplicial pairs and representatives}
+
+\begin{lemma}\label{pair}
+Let $P$ be a simplicial set pair. Then the structure arrow of $P$ is monic as a simplicial map.
+\end{lemma}
+
+\begin{lemma}\label{simplex}
+Let $X$ be a simplicial set and let $x$ be a simplex of $X$. Then the underlying simplex of the nondegenerate representative of $x$ is nondegenerate.
+\end{lemma}
+
+\end{document}

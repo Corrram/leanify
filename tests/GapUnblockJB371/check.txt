@@ -1,0 +1,7 @@
+tests/GapUnblockJB371/article.tex:15:88: info: claim 0: \forall X\in \mathrm{Type},\ \operatorname{NormedAddCommGroup}(X)\land \operatorname{NormedSpace}(\mathbb{R})(X)\Rightarrow \forall y\in \operatorname{JBAlternatingActionOf}(X),\ \operatorname{selfUnderlying}(\operatorname{alternatingPullback}(y))=\operatorname{multilinearPullback}(y)
+tests/GapUnblockJB371/article.tex:19:88: info: claim 1: \forall X\in \mathrm{Type},\ \operatorname{NormedAddCommGroup}(X)\land \operatorname{NormedSpace}(\mathbb{R})(X)\Rightarrow \forall y\in \operatorname{JBAlternatingActionOf}(X),\ \operatorname{selfUnderlying}(\operatorname{alternatingPost}(y))=\operatorname{multilinearPost}(y)
+tests/GapUnblockJB371/article.tex:23:81: info: claim 2: \forall X\in \mathrm{Type},\ \operatorname{NormedAddCommGroup}(X)\land \operatorname{NormedSpace}(\mathbb{R})(X)\Rightarrow \operatorname{alternatingSlotMap}=\operatorname{multilinearSlotMap}
+tests/GapUnblockJB371/article.tex:27:86: info: claim 3: \forall X\in \mathrm{Type},\ \operatorname{NormedAddCommGroup}(X)\land \operatorname{NormedSpace}(\mathbb{R})(X)\Rightarrow \operatorname{alternatingConjugate}=\operatorname{alternatingTransport}
+tests/GapUnblockJB371/article.tex: 0 definitions, 4 claims
+  results: 8 compiled, 0 failed, 0 prose (of 8)
+  all: 8 compiled, 0 failed, 0 prose (of 8)

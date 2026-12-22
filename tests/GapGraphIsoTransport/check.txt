@@ -1,0 +1,7 @@
+tests/GapGraphIsoTransport/article.tex:8:33: info: claim 0: \forall x\in \operatorname{IsoEdgeSource},\ \operatorname{IsoEdgeBackward}(\operatorname{IsoEdgeForward}(x))=x
+tests/GapGraphIsoTransport/article.tex:12:38: info: claim 1: \forall x\in \operatorname{IsoComponentSource},\ \operatorname{IsoComponentBackward}(\operatorname{IsoComponentForward}(x))=x
+tests/GapGraphIsoTransport/article.tex:16:37: info: claim 2: \forall x\in \operatorname{IsoNeighborSource},\ \operatorname{IsoNeighborBackward}(\operatorname{IsoNeighborForward}(x))=x
+tests/GapGraphIsoTransport/article.tex:20:40: info: claim 3: \forall x\in \operatorname{IsoLineSource},\ \operatorname{IsoLineBackward}(\operatorname{IsoLineForward}(x))=x
+tests/GapGraphIsoTransport/article.tex: 0 definitions, 4 claims
+  results: 8 compiled, 0 failed, 0 prose (of 8)
+  all: 8 compiled, 0 failed, 0 prose (of 8)

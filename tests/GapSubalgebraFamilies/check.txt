@@ -1,0 +1,5 @@
+tests/GapSubalgebraFamilies/article.tex:8:101: info: claim 0: \forall X\in \mathrm{Type},\ \operatorname{CommRing}(X)\Rightarrow \operatorname{DirectedUnionValue}=\operatorname{DirectedStageValue}
+tests/GapSubalgebraFamilies/article.tex:12:89: info: claim 1: \forall X\in \mathrm{Type},\ \operatorname{CommRing}(X)\Rightarrow \forall y\in \operatorname{SubalgebraProductTest}(X)\text{ with }\operatorname{ProductPointwiseMember}(y),\ \operatorname{ProductSubalgebraMember}(y)
+tests/GapSubalgebraFamilies/article.tex: 0 definitions, 2 claims
+  results: 4 compiled, 0 failed, 0 prose (of 4)
+  all: 4 compiled, 0 failed, 0 prose (of 4)

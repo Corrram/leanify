@@ -1,0 +1,42 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): the types of topology, geometry, analysis and measure theory that entries of the ledger need (round 1, batch JB1)
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Types of geometry, analysis and measure theory}
+
+\begin{lemma}\label{kolmogorovlift}
+Let $X$ be a topological space. Let $Y$ be a kolmogorov quotient of $X$. Let $Z$ be a hausdorff topological space. Let $f\colon X\to Z$ be a continuous map. Let $q\colon X\to Y$ be a map. Let $g\colon Y\to Z$ be a map. Suppose that $g$ is the map induced by $f$ on the kolmogorov quotient $Y$. Let $x\in X$ and let $y$ be the canonical image of $x$ in the kolmogorov quotient $Y$. Then $g(y)=f(x)$.
+\end{lemma}
+
+\begin{lemma}\label{boxhull}
+Let $I$ be a set. Let $B$ be a half-open box over $I$. Let $C$ be the closed hull of the box $B$. Then $B\subseteq C$.
+\end{lemma}
+
+\begin{lemma}\label{boxdistortion}
+Let $I$ be a finite index set. Let $i\in I$. Let $B$ be a half-open box over $I$. Let $d$ be the distortion of the box $B$. Then $d\ge1$.
+\end{lemma}
+
+\begin{lemma}\label{boxhalf}
+Let $I$ be a set. Let $B$ be a half-open box over $I$. Let $S$ be a subset of $I$. Let $D$ be the half-size part of the box $B$ upper in $S$. Then $D\subseteq B$.
+\end{lemma}
+
+\begin{lemma}\label{gridbox}
+Let $I$ be a set. Let $f\colon I\to\mathbb{R}$ be a map with $f(i)=0$ for every $i\in I$. Let $B$ be the unit-partition box of scale $1$ of index $f$. Let $x\colon I\to\mathbb{R}$ be a map with $x\in B$. Let $i\in I$. Then $x(i)\le1$.
+\end{lemma}
+
+\begin{lemma}\label{singlebox}
+Let $I$ be a set. Let $B$ be a half-open box over $I$. Let $D$ be a half-open box over $I$ with $D\subseteq B$. Let $x\colon I\to\mathbb{R}$ be a map with $x\in D$. Let $C$ be the closed hull of the box $B$. Suppose that $x\in C$. Let $p$ be a tagged box prepartition over $I$. Suppose that the single box prepartition of $B$ by $D$ with the tag $x$ is $p$. Then the covered region of $p$ is $D$.
+\end{lemma}
+
+\begin{lemma}\label{boxparts}
+Let $I$ be a set. Let $B$ be a half-open box over $I$. Let $i\in I$ and let $a$ be a real number. Let $C$ be the part of the box $B$ below $a$ in the coordinate $i$ and let $D$ be the part of the box $B$ above $a$ in the coordinate $i$. Then $C\cup D=B$.
+\end{lemma}
+
+\end{document}

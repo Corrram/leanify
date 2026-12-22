@@ -1,0 +1,41 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+\section{Graded algebras and polynomial laws}
+
+\begin{lemma}\label{identity}
+Let $R$ be a commutative ring and let $A$ be a naturally graded algebra over $R$. Let $f$ be a graded algebra homomorphism over $R$. If $f$ is the graded identity homomorphism of $A$, then $f$ is injective.
+\end{lemma}
+
+\begin{lemma}\label{graded}
+Let $R$ be a commutative ring and let $A$ and $B$ be naturally graded algebras over $R$. Let $t$ be an element of the graded tensor product of $A$ with $B$. If $t$ is zero, then $t$ is pure.
+\end{lemma}
+
+\begin{lemma}\label{law}
+Let $R$ be a commutative ring and let $M$ be an object of the category of modules over $R$. Let $f$ be a polynomial law over $R$. If $f$ is the identity polynomial law of $M$, then $f$ is injective before base change.
+\end{lemma}
+
+\section{Commutative rings}
+
+\begin{lemma}\label{maximal}
+Let $R$ be a commutative ring and let $x$ be a point of the maximal spectrum of $R$. Then the ideal corresponding to $x$ is a maximal ideal of $R$.
+\end{lemma}
+
+\begin{lemma}\label{witt}
+Let $R$ be a commutative ring and let $x$ be a truncated Witt vector over $R$ of length $0$. Then $x$ is zero.
+\end{lemma}
+
+\section{Products and powers}
+
+\begin{lemma}\label{semidirect}
+Let $N$ and $G$ be groups. Let $x$ be an element of a semidirect product of $N$ by $G$. Let $g\in G$. If $g$ is the acting component of $x$, then the acting component of the inverse of $x$ equals $g^{-1}$.
+\end{lemma}
+
+\begin{lemma}\label{power}
+Let $R$ be a commutative ring and let $M$ be a module over $R$. Let $n$ be a positive integer and let $t$ be an element of the tensor power of $M$ of degree $n$. If $t$ is zero, then $t$ is pure.
+\end{lemma}
+
+\end{document}

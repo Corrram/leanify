@@ -1,0 +1,5 @@
+tests/GapQuotientRelations/article.tex:8:39: info: claim 0: \forall x\in \operatorname{QuotientRelationTest}\text{ with }\operatorname{HoldsBeforeQuotient}(x),\ \operatorname{HoldsAfterQuotient}(x)
+tests/GapQuotientRelations/article.tex:12:39: info: claim 1: \forall x\in \operatorname{QuotientRelationTest}\text{ with }\operatorname{HoldsAfterQuotient}(x),\ \operatorname{HoldsBeforeQuotient}(x)
+tests/GapQuotientRelations/article.tex: 0 definitions, 2 claims
+  results: 4 compiled, 0 failed, 0 prose (of 4)
+  all: 4 compiled, 0 failed, 0 prose (of 4)

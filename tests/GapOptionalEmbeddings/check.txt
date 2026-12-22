@@ -1,0 +1,6 @@
+tests/GapOptionalEmbeddings/article.tex:8:38: info: claim 0: \forall x\in \operatorname{OptionMarkedEmbedding},\ \operatorname{OptionMarkedEmbeddingProperty}(x)
+tests/GapOptionalEmbeddings/article.tex:12:42: info: claim 1: \forall x\in \operatorname{OptionEmbeddingExtra},\ \operatorname{OptionEmbeddingExtraProperty}(x)
+tests/GapOptionalEmbeddings/article.tex:16:39: info: claim 2: \forall x\in \operatorname{OptionalCancelEvaluation},\ \operatorname{OptionalCancelEvaluationProperty}(x)
+tests/GapOptionalEmbeddings/article.tex: 0 definitions, 3 claims
+  results: 6 compiled, 0 failed, 0 prose (of 6)
+  all: 6 compiled, 0 failed, 0 prose (of 6)

@@ -1,0 +1,5 @@
+tests/GapTensorStructures/article.tex:11:41: info: claim 0: \forall X\in \mathrm{Type},\ \operatorname{SmallCategory}(X)\land \operatorname{CategoryTheory.MonoidalCategory}(X)\Rightarrow \forall Y\in \mathrm{Type},\ \operatorname{SmallCategory}(Y)\land \operatorname{CategoryTheory.MonoidalCategory}(Y)\Rightarrow \forall z\in \operatorname{UFunctorOf}(X)(Y),\ \forall s\in \operatorname{JFTStCoreOf}(X)(Y)\text{ with }\operatorname{TStCoreOfFunctor}(z)(s),\ \operatorname{TStCoreUnit}(s)
+tests/GapTensorStructures/article.tex:16:47: info: claim 1: \forall X\in \mathrm{Type},\ \operatorname{SmallCategory}(X)\land \operatorname{CategoryTheory.MonoidalCategory}(X)\Rightarrow \forall Y\in \mathrm{Type},\ \operatorname{SmallCategory}(Y)\land \operatorname{CategoryTheory.MonoidalCategory}(Y)\Rightarrow \forall z\in \operatorname{UFunctorOf}(X)(Y),\ \forall s\in \operatorname{JFTStInduceOf}(X)(Y)\text{ with }\operatorname{TStInduceOfFunctor}(z)(s),\ \operatorname{TStTensor}(s)
+tests/GapTensorStructures/article.tex: 0 definitions, 2 claims
+  results: 6 compiled, 0 failed, 0 prose (of 6)
+  all: 6 compiled, 0 failed, 0 prose (of 6)

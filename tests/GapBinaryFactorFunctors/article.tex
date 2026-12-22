@@ -1,0 +1,19 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+\section{Products and coproducts with a fixed object}
+
+\begin{lemma}\label{product}
+Let $C$ be a category with binary products, let $X,Y\in C$ and let $F\colon C\to C$ be a functor.
+If the product functor with left factor $X$ is naturally isomorphic to $F$, then the product of the objects $X$ and $Y$ is isomorphic as an object to $F(Y)$.
+\end{lemma}
+
+\begin{lemma}\label{coproduct}
+Let $C$ be a category with binary coproducts, let $X,Y\in C$ and let $F\colon C\to C$ be a functor.
+If the coproduct functor with first summand $X$ is naturally isomorphic to $F$, then the coproduct of the objects $X$ and $Y$ is isomorphic as an object to $F(Y)$.
+\end{lemma}
+
+\end{document}

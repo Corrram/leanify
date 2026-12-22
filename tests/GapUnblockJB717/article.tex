@@ -1,0 +1,22 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): the types of topology, geometry, analysis and measure theory that entries of the ledger need (checkpoint 273, batch JB273)
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Two matrix actions}
+
+\begin{lemma}\label{displacement}
+Let $K$ be a field and let $z$ be a special linear displacement test over $K$. Then $z$ is trivial modulo the subspace if and only if $z$ is confined in displacement to the subspace.
+\end{lemma}
+
+\begin{lemma}\label{unitary}
+Let $z$ be a unitary matrix test. Then the unitary operator coordinate of $z$ equals the unitary matrix product coordinate of $z$.
+\end{lemma}
+
+\end{document}

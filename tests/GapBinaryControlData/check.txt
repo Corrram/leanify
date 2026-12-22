@@ -1,0 +1,5 @@
+tests/GapBinaryControlData/article.tex:8:35: info: claim 0: \forall x\in \operatorname{BinaryDigitValue},\ \forall y\in \operatorname{BinaryDigitValue}\text{ with }y=\operatorname{BinaryDigitFlip}(x),\ \operatorname{BinaryDigitFlip}(y)=x
+tests/GapBinaryControlData/article.tex:12:65: info: claim 1: \forall x\in \operatorname{BinaryProgramLabel},\ \forall y\in \operatorname{BinaryControlState}\text{ with }y=\operatorname{BinaryLabelNormal}(x),\ \operatorname{BinaryLabelGoto}(y)=\operatorname{BinaryJumpNormal}(x)
+tests/GapBinaryControlData/article.tex: 0 definitions, 2 claims
+  results: 4 compiled, 0 failed, 0 prose (of 4)
+  all: 4 compiled, 0 failed, 0 prose (of 4)

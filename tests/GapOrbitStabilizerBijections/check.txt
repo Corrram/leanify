@@ -1,0 +1,4 @@
+tests/GapOrbitStabilizerBijections/article.tex:10:60: info: claim 0: \forall X\in \mathrm{Type},\ \operatorname{Group}(X)\Rightarrow \forall y\in \operatorname{JFOrStBiJQInputOf}(X),\ \operatorname{OrStBiJQLaw}(\operatorname{OrStBiJQCanonical}(y))
+tests/GapOrbitStabilizerBijections/article.tex: 0 definitions, 1 claims
+  results: 2 compiled, 0 failed, 0 prose (of 2)
+  all: 2 compiled, 0 failed, 0 prose (of 2)

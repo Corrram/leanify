@@ -1,0 +1,5 @@
+tests/GapUnderlyingQuiverMaps/article.tex:11:1: info: claim 0: \forall X\in \mathrm{Type},\ \operatorname{SmallCategory}(X)\Rightarrow \forall Y\in \mathrm{Type},\ \operatorname{SmallCategory}(Y)\Rightarrow \forall z\in \operatorname{UFunctorOf}(X)(Y),\ \forall s\in \operatorname{UFunctorOf}(X)(Y)\text{ with }\operatorname{UQQQuiver}(s)(z),\ z=s
+tests/GapUnderlyingQuiverMaps/article.tex:16:1: info: claim 1: \forall X\in \mathrm{Type},\ \operatorname{SmallCategory}(X)\Rightarrow \forall Y\in \mathrm{Type},\ \operatorname{SmallCategory}(Y)\Rightarrow \forall z\in \operatorname{UFunctorOf}(X)(Y),\ \forall s\in \operatorname{UFunctorOf}(X)(Y)\text{ with }\operatorname{UQQReflexive}(s)(z),\ z=s
+tests/GapUnderlyingQuiverMaps/article.tex: 0 definitions, 2 claims
+  results: 4 compiled, 0 failed, 0 prose (of 4)
+  all: 4 compiled, 0 failed, 0 prose (of 4)

@@ -1,0 +1,32 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab={types,complex}]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): The types that blocked rows of the ledger, team A (batch JA, checkpoint 5): Primitive Dirichlet characters.
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Primitive Dirichlet characters}
+
+Throughout, let $N$ be a positive integer.
+
+\begin{lemma}\label{dpcond}
+Let $\chi$ be a primitive Dirichlet character modulo $N$. Then the conductor of the Dirichlet character $\chi$ modulo $N$ is $N$.
+\end{lemma}
+
+\begin{lemma}\label{dpind}
+Let $\chi$ be a Dirichlet character modulo $N$. Let $\psi$ be the primitive character that induces the Dirichlet character $\chi$ modulo $N$ and let $n\in\mathbb{Z}$. If $\chi(n)\ne0$, then $\psi(n)=\chi(n)$.
+\end{lemma}
+
+\begin{lemma}\label{dpisprim}
+Let $\chi$ be a Dirichlet character modulo $N$. Let $\psi$ be the primitive character that induces the Dirichlet character $\chi$ modulo $N$ and let $d$ be the conductor of the Dirichlet character $\chi$ modulo $N$. Then $\psi$ is a primitive Dirichlet character modulo $d$.
+\end{lemma}
+
+\begin{lemma}\label{dpodd}
+Let $\chi$ be a Dirichlet character modulo $N$ and let $n\in\mathbb{Z}$. If $\chi(-1)=-1$, then $\chi(-n)=-\chi(n)$.
+\end{lemma}
+
+\end{document}

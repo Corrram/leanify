@@ -1,0 +1,5 @@
+tests/GapUnblockJB543/article.tex:15:32: info: claim 0: \forall x\in \operatorname{JBSingularCellOf},\ \operatorname{singularClass}(\operatorname{singularEvaluation}(x))=x
+tests/GapUnblockJB543/article.tex:19:38: info: claim 1: \forall x\in \operatorname{JBTopologicalCellOf},\ \operatorname{singularEvaluation}(\operatorname{singularClass}(x))=x
+tests/GapUnblockJB543/article.tex: 0 definitions, 2 claims
+  results: 4 compiled, 0 failed, 0 prose (of 4)
+  all: 4 compiled, 0 failed, 0 prose (of 4)

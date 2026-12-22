@@ -1,0 +1,5 @@
+tests/GapUnblockJB261/article.tex:15:91: info: claim 0: \forall X\in \mathrm{Type},\ \operatorname{TopologicalSpace}(X)\Rightarrow \forall y\in \operatorname{JBClosedLatticeOf}(X),\ \operatorname{Closed}(\operatorname{closedUnderlying}(y))
+tests/GapUnblockJB261/article.tex:19:99: info: claim 1: \forall X\in \mathrm{Type},\ \operatorname{TopologicalSpace}(X)\Rightarrow \forall y\in \operatorname{JBClopenAlgebraOf}(X),\ \operatorname{openAndClosed}(\operatorname{clopenUnderlying}(y))
+tests/GapUnblockJB261/article.tex: 0 definitions, 2 claims
+  results: 6 compiled, 0 failed, 0 prose (of 6)
+  all: 6 compiled, 0 failed, 0 prose (of 6)

@@ -1,0 +1,5 @@
+tests/GapPeriodicResolutionMaps/article.tex:8:39: info: claim 0: \forall x\in \operatorname{ChainPeriodicResolutionSource},\ \operatorname{ChainPeriodicResolutionBackward}(\operatorname{ChainPeriodicResolutionForward}(x))=x
+tests/GapPeriodicResolutionMaps/article.tex:12:41: info: claim 1: \forall x\in \operatorname{CochainPeriodicResolutionSource},\ \operatorname{CochainPeriodicResolutionBackward}(\operatorname{CochainPeriodicResolutionForward}(x))=x
+tests/GapPeriodicResolutionMaps/article.tex: 0 definitions, 2 claims
+  results: 4 compiled, 0 failed, 0 prose (of 4)
+  all: 4 compiled, 0 failed, 0 prose (of 4)

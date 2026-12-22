@@ -1,0 +1,9 @@
+tests/GapSortJF15/article.tex:15:45: info: claim 0: \forall x\in \operatorname{ArrowsOf}(\operatorname{LZSchemeOf})\to \mathrm{Prop},\ \operatorname{SchemeJointlySurjective}(\operatorname{SchemePrecoverage}(x))
+tests/GapSortJF15/article.tex:15:120: info: claim 1: \forall x\in \operatorname{ArrowsOf}(\operatorname{LZSchemeOf})\to \mathrm{Prop},\ \operatorname{SchemeJointlySurjective}(\operatorname{SchemeQCPrecoverage}(x))
+tests/GapSortJF15/article.tex:19:64: info: claim 2: \forall x\in \operatorname{LZGrothendieckTopologyOf}(\operatorname{LZSchemeOf})\text{ with }x=\operatorname{SchemeZariski},\ \operatorname{Subcanonical}(x)
+tests/GapSortJF15/article.tex:23:227: info: claim 3: \forall x\in \operatorname{JFSetCatOf},\ \forall y\in \operatorname{JFSetCatOf},\ \forall z\in \operatorname{ArrowsOf}(\operatorname{JFSetCatOf})\text{ with }\operatorname{source}(z)(x)\land \operatorname{target}(z)(y),\ \operatorname{IsIso}(z)\Rightarrow \operatorname{Mono}(z)
+tests/GapSortJF15/article.tex:23:281: info: claim 4: \forall x\in \operatorname{LZGrothendieckTopologyOf}(\operatorname{JFSetCatOf})\text{ with }x=\operatorname{SetTopology},\ \forall y\in \operatorname{JFPrecoverageOf}(\operatorname{JFSetCatOf})\text{ with }y=\operatorname{SetPrecoverage},\ x=\operatorname{PreToGrothendieck}(y)
+tests/GapSortJF15/article.tex:27:63: info: claim 5: \forall x\in \operatorname{JFSchemeGlueDataOf},\ \forall y\in \operatorname{LZSchemeOf}\text{ with }y=\operatorname{SchemeGlued}(x)\land \operatorname{IsAffine}(y),\ \operatorname{IsSeparated}(y)
+tests/GapSortJF15/article.tex: 0 definitions, 6 claims
+  results: 10 compiled, 0 failed, 0 prose (of 10)
+  all: 10 compiled, 0 failed, 0 prose (of 10)

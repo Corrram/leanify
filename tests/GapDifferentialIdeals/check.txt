@@ -1,0 +1,6 @@
+tests/GapDifferentialIdeals/article.tex:8:41: info: claim 0: \forall x\in \operatorname{JBKaehlerDifference},\ \operatorname{JBKaehlerDifferenceProperty}(x)
+tests/GapDifferentialIdeals/article.tex:12:50: info: claim 1: \forall x\in \operatorname{JBKaehlerRelations},\ \operatorname{JBKaehlerRelationsProperty}(x)
+tests/GapDifferentialIdeals/article.tex:16:45: info: claim 2: \forall x\in \operatorname{JBKaehlerQuot},\ \operatorname{JBKaehlerQuotProperty}(x)
+tests/GapDifferentialIdeals/article.tex: 0 definitions, 3 claims
+  results: 6 compiled, 0 failed, 0 prose (of 6)
+  all: 6 compiled, 0 failed, 0 prose (of 6)

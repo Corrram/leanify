@@ -1,0 +1,9 @@
+tests/GapOrderJC3/article.tex:15:54: info: claim 0: \forall X\in \mathrm{Type},\ \operatorname{Lattice}(X)\Rightarrow \forall y\in X\to \mathrm{Prop},\ \operatorname{Sublattice}(\operatorname{LatticeClosure}(y))
+tests/GapOrderJC3/article.tex:19:161: info: claim 1: \forall X\in \mathrm{Type},\ \operatorname{NormedAddCommGroup}(X)\land \operatorname{NormedSpace}(\mathbb{R})(X)\Rightarrow \forall y\in X\to \mathrm{Prop},\ \forall z\in X\to \mathrm{Prop}\text{ with }(\forall s\in X,\ z(s)\Leftrightarrow \operatorname{AbsConvexHull}(y)(s)),\ \forall s\in X\to \mathrm{Prop}\text{ with }(\forall t\in X,\ s(t)\Leftrightarrow \operatorname{ClosedAbsConvexHull}(y)(t)),\ \forall t\in X\text{ with }z(t),\ s(t)
+tests/GapOrderJC3/article.tex:23:59: info: claim 2: \forall X\in \mathrm{Type},\ \operatorname{NormedAddCommGroup}(X)\land \operatorname{NormedSpace}(\mathbb{R})(X)\Rightarrow \forall y\in X\to \mathrm{Prop},\ \operatorname{ClosedConvexHull}(y)=\operatorname{cl}(\operatorname{conv}(y))
+tests/GapOrderJC3/article.tex:27:92: info: claim 3: \forall X\in \mathrm{Type},\ \operatorname{PartialOrder}(X)\Rightarrow \forall y\in X\to X\text{ with }\operatorname{IsClosureOperator}(y),\ \forall z\in X,\ z\le y(z)
+tests/GapOrderJC3/article.tex:31:68: info: claim 4: \forall X\in \mathrm{Type},\ \operatorname{PartialOrder}(X)\Rightarrow \forall y\in X\to \mathrm{Prop},\ \operatorname{UpperSet}(y)\Leftrightarrow \operatorname{UpperClosure}(y)=y
+tests/GapOrderJC3/article.tex:35:54: info: claim 5: \forall X\in \mathrm{Type},\ \operatorname{PartialOrder}(X)\Rightarrow \forall y\in X,\ \operatorname{LowerClosure}(z\mapsto z=y)=\operatorname{LowerSetIic}(y)
+tests/GapOrderJC3/article.tex: 0 definitions, 6 claims
+  results: 13 compiled, 0 failed, 0 prose (of 13)
+  all: 13 compiled, 0 failed, 0 prose (of 13)

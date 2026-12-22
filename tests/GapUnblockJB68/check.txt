@@ -1,0 +1,4 @@
+tests/GapUnblockJB68/article.tex:15:129: info: claim 0: \forall X\in \mathrm{Type},\ \forall y\in \operatorname{JBBinaryPatternOf}(X),\ \forall z\in X\to \mathrm{Prop}\text{ with }(\forall s\in X,\ z(s)\Leftrightarrow \operatorname{patternOnes}(y)(s)),\ \forall s\in X\to \mathrm{Prop}\text{ with }(\forall t\in X,\ s(t)\Leftrightarrow \operatorname{patternSupport}(y)(t)),\ \forall t\in X\text{ with }z(t),\ s(t)
+tests/GapUnblockJB68/article.tex: 0 definitions, 1 claims
+  results: 4 compiled, 0 failed, 0 prose (of 4)
+  all: 4 compiled, 0 failed, 0 prose (of 4)

@@ -1,0 +1,34 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): the types of topology, geometry, analysis and measure theory that entries of the ledger need (checkpoint 359, batch JB359)
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Additive volumes from measures}
+
+\begin{lemma}\label{value}
+Let $z$ be a box measure sample. Then the induced box volume of $z$ equals the subbox measure of $z$.
+\end{lemma}
+
+\begin{lemma}\label{restriction}
+Let $z$ be a box measure sample. Then $z$ is compatible with volume restriction.
+\end{lemma}
+
+\begin{lemma}\label{operator}
+Let $z$ be a box measure sample. Then $z$ is compatible with scalar multiplication by volume.
+\end{lemma}
+
+\begin{lemma}\label{mapped}
+Let $z$ be a box measure sample. Then $z$ is compatible with negation of the measure values.
+\end{lemma}
+
+\begin{lemma}\label{split}
+Let $z$ be a box measure sample. Then $z$ is recovered from split additivity.
+\end{lemma}
+
+\end{document}

@@ -1,0 +1,5 @@
+tests/GapMarkedPartialEquivalenceData/article.tex:8:79: info: claim 0: \forall X\in \mathrm{Type},\ \operatorname{RecoveredTargetPoint}=\operatorname{MarkedPartialTarget}
+tests/GapMarkedPartialEquivalenceData/article.tex:12:79: info: claim 1: \forall X\in \mathrm{Type},\ \forall y\in \operatorname{PartialTargetPoint}(X),\ \operatorname{MarkedPartialTargetSet}(y)(\operatorname{MarkedPartialTarget}(y))
+tests/GapMarkedPartialEquivalenceData/article.tex: 0 definitions, 2 claims
+  results: 4 compiled, 0 failed, 0 prose (of 4)
+  all: 4 compiled, 0 failed, 0 prose (of 4)

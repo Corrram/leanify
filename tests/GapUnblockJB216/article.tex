@@ -1,0 +1,22 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): the types of topology, geometry, analysis and measure theory that entries of the ledger need (checkpoint 34, batch JB34)
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Restriction and empty quivers}
+
+\begin{lemma}\label{matroid}
+Let $X$ be a set and let $M$ be a matroid in the restriction order on $X$. Then the restriction order copy of the underlying matroid of $M$ equals $M$.
+\end{lemma}
+
+\begin{lemma}\label{quiver}
+Let $X$ be a set and let $x$ be a vertex of the edgeless quiver on $X$. Then $x$ is without outgoing arrows.
+\end{lemma}
+
+\end{document}

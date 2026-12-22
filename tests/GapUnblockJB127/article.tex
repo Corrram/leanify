@@ -1,0 +1,30 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): the types of topology, geometry, analysis and measure theory that entries of the ledger need (checkpoint 21, batch JB21)
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Local coordinates on real fibers}
+
+\begin{lemma}\label{cocycle}
+Let $X$ be a topological space and let $C$ be a real fiber bundle cocycle over $X$. Then $C$ is defined at each point in its selected neighborhood.
+\end{lemma}
+
+\begin{lemma}\label{fiber}
+Let $X$ be a topological space and let $E$ be a fiber prebundle of real lines over $X$. Then $E$ is defined at each point in the chosen pretrivialization.
+\end{lemma}
+
+\begin{lemma}\label{vector}
+Let $X$ be a topological space and let $E$ be a vector prebundle of real lines over $X$. Then $E$ is defined at each point in the chosen linear pretrivialization.
+\end{lemma}
+
+\begin{lemma}\label{metric}
+Let $X$ be a topological space and let $g$ be a continuous metric on the trivial real line bundle over $X$. Then $g$ is fiberwise symmetric.
+\end{lemma}
+
+\end{document}

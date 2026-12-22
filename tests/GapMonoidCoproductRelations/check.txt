@@ -1,0 +1,4 @@
+tests/GapMonoidCoproductRelations/article.tex:8:56: info: claim 0: \operatorname{MonoidCoproductRelationLeft}=\operatorname{MonoidCoproductRelationRight}
+tests/GapMonoidCoproductRelations/article.tex: 0 definitions, 1 claims
+  results: 2 compiled, 0 failed, 0 prose (of 2)
+  all: 2 compiled, 0 failed, 0 prose (of 2)

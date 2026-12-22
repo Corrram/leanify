@@ -1,0 +1,5 @@
+tests/GapFactorizationMorphisms/article.tex:11:36: info: claim 0: \forall X\in \mathrm{Type},\ \operatorname{SmallCategory}(X)\Rightarrow \forall y\in X,\ \forall z\in X,\ \forall s\in \operatorname{ArrowsOf}(X)\text{ with }\operatorname{source}(s)(y)\land \operatorname{target}(s)(z),\ \forall t\in \operatorname{JFPDnFactorOf}(X)\text{ with }\operatorname{PDnFactorFor}(s)(t),\ \operatorname{Mono}(s)\Rightarrow \operatorname{PDnFirstMono}(t)
+tests/GapFactorizationMorphisms/article.tex:16:1: info: claim 1: \forall X\in \mathrm{Type},\ \operatorname{SmallCategory}(X)\Rightarrow \forall y\in \operatorname{JFPDnFactorHomOf}(X),\ \operatorname{PDnFactorComm}(y)
+tests/GapFactorizationMorphisms/article.tex: 0 definitions, 2 claims
+  results: 5 compiled, 0 failed, 0 prose (of 5)
+  all: 5 compiled, 0 failed, 0 prose (of 5)
