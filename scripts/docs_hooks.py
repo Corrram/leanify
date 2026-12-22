@@ -52,11 +52,11 @@ def on_page_markdown(markdown, page, config, files):
         "writing": "writing-for-leanify",
     }
     for old in legacy.get(page.file.src_uri[:-3], "").split():
-        markdown = f'<span id="{old}" hidden></span>\\n\\n' + markdown
+        markdown = f'<span id="{old}" hidden></span>\n\n' + markdown
     if page.file.src_uri == "index.md":
         for old, url in [("from-a-sentence-to-a-theorem", "demo/"), ("or-point-your-agent-at-your-article", "ai/"),
                          ("where-to-go-next", "quickstart/")]:
-            markdown += f'\\n<a id="{old}" data-moved href="{url}" hidden>Moved</a>\\n'
+            markdown += f'\n<a id="{old}" data-moved href="{url}" hidden>Moved</a>\n'
     if page.file.src_uri == "glossary.md":
         markdown += "\n" + "\n".join(f'<span hidden id="{field}"></span>' for field in FIELDS) + "\n"
 
@@ -174,7 +174,7 @@ def prepare_docs(files, config):
     leads = {
         "notation": "Give each symbol a domain. Start with `Let $x$ be a real number.` Then introduce notation before its first use.",
         "conventions": "Set a convention once near the start. State exactly which variables a constant may depend on.",
-        "definitions": r"Name the object and give its full domain. For a reciprocal, `$x\\in(0,\\infty)$` excludes division by zero.",
+        "definitions": r"Name the object and give its full domain. For a reciprocal, `$x\in(0,\infty)$` excludes division by zero.",
         "claims": "Make the quantifier clear. In `For every positive integer $n$, …` the domain and the scope of $n$ are explicit.",
         "proofs": "State each inference and cite the results it uses. Inspect any step Leanify cannot read before relying on the proof.",
         "checking": "Run `leanify check article.tex --claims --prose`. Compare the readings before and after each edit.",

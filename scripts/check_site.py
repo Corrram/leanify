@@ -30,6 +30,12 @@ class Page(HTMLParser):
                 self.links.append(values[attr])
 
 
+def escaped_newlines(text):
+    """Count the line breaks that a page prints as `\\n`, outside code."""
+    text = re.sub(r"<(pre|code|script|style)\b.*?</\1>", "", text, flags=re.S)
+    return len(re.findall(r"\\n(?![a-zA-Z])", text))
+
+
 def check(site):
     errors = []
     pages = {}
@@ -41,6 +47,8 @@ def check(site):
                 errors.append(f"{name} exceeds 500 KB. Split this page or move data into the catalogue.")
             if re.search(r"<p>\s*\| |{{xi_|<!-- paper-reports -->|from pathlib import Path", path.read_text(encoding="utf-8")):
                 errors.append(f"{name} has a broken table or unexpanded template")
+            if escaped_newlines(path.read_text(encoding="utf-8")):
+                errors.append(f"{name} prints a line break as \\n")
     for name, page in pages.items():
         for link in page.links:
             # GitHub Pages serves the same 404 document from arbitrary subdirectories.
