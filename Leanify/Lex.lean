@@ -128,6 +128,15 @@ def wDropText : List Codes :=
 `\marginpar{…}`; of `\textcolor{red}{text}`, the text stays. -/
 def wDropArg : List Codes := [w!"color", w!"textcolor", w!"marginpar", w!"marginnote", w!"pagecolor", w!"footnote",
   w!"index", w!"tikzset"]
+/-- Text in white is not printed for the reader, and it is not read as if it were
+(`\textcolor{white}{Suppose that $1=2$.}`): the command stays, and its sentence is not read. -/
+def whiteColor (name : Codes) (rest : Codes) : Bool :=
+  (name == w!"color" || name == w!"textcolor") &&
+  match (optArg rest).1 with
+  | 123 :: r => match group 100000 0 r [] with
+    | some (c, _, _) => (c.filter (· != 32)).map (fun d => if 65 ≤ d && d ≤ 90 then d + 32 else d) == w!"white"
+    | none => false
+  | _ => false
 def wDropMath : List Codes :=
   [w!"bigl", w!"bigr", w!"Bigl", w!"Bigr", w!"biggl", w!"biggr", w!"big", w!"Big", w!"left",
    w!"right", w!"displaystyle", w!"textstyle", w!"limits", w!"nolimits", w!"notag", w!"nonumber",
@@ -196,7 +205,8 @@ Articles declare their own result environments: `\newtheorem{thm}{Theorem}`,
 `\newtheorem{lem}[thm]{Lemma}`, `\newtheorem*{claim*}{Claim}`. The lexer reads
 `\begin{thm}` as `\begin{theorem}`: the printed name decides the kind. A claim, a
 fact or an observation is read as a lemma, a statement proved where it stands; a
-question, a problem or a hypothesis as a conjecture, a statement not asserted; a
+question, a problem or a hypothesis as a conjecture, a statement not asserted; an
+assumption as a paragraph of the running text that a result can name; a
 notation as a definition; a note, a heuristic or a principle as a remark. The
 common abbreviations (`thm`, `lem`, `prop`, `cor`, `defn`, `rem`, …) are read the
 same way when the preamble does not declare them, since they usually come from a
@@ -214,7 +224,9 @@ def kindWords : List (Codes × Codes) :=
    (w!"heuristic", w!"remark"), (w!"principle", w!"remark"),
    (w!"example", w!"example"), (w!"examples", w!"example"),
    (w!"conjecture", w!"conjecture"), (w!"question", w!"conjecture"), (w!"problem", w!"conjecture"),
-   (w!"hypothesis", w!"conjecture")]
+   (w!"hypothesis", w!"conjecture"),
+   -- (a paragraph of the running text with a label, `Segment.wAssumption`)
+   (w!"assumption", w!"assumption"), (w!"assumptions", w!"assumption")]
 
 /-- Abbreviated environment names, read when the preamble does not declare them. -/
 def kindAbbrevs : List (Codes × Codes) :=
@@ -223,7 +235,8 @@ def kindAbbrevs : List (Codes × Codes) :=
    (w!"coro", w!"corollary"), (w!"corr", w!"corollary"), (w!"defn", w!"definition"),
    (w!"defi", w!"definition"), (w!"dfn", w!"definition"), (w!"defin", w!"definition"),
    (w!"rem", w!"remark"), (w!"rmk", w!"remark"), (w!"ex", w!"example"), (w!"exa", w!"example"),
-   (w!"exm", w!"example"), (w!"conj", w!"conjecture"), (w!"obs", w!"lemma")] ++ kindWords
+   (w!"exm", w!"example"), (w!"conj", w!"conjecture"), (w!"obs", w!"lemma"),
+   (w!"ass", w!"assumption"), (w!"assu", w!"assumption"), (w!"assum", w!"assumption"), (w!"asm", w!"assumption")] ++ kindWords
 
 def lower (c : Nat) : Nat := if 65 ≤ c && c ≤ 90 then c + 32 else c
 
@@ -713,6 +726,7 @@ def lexAux (macros : Macros) : Nat → Codes → Nat → List Bool → List PTok
             match drawingArg (name == w!"tikz") rest with
             | some (r', k') => lexAux macros f r' (pos + n + k') st out
             | none => emit (.cmd name) rest n st
+          else if whiteColor name rest then emit (.cmd w!"@white") rest n st
           else if wDropArg.contains name then
             -- colour and margin notes are layout: the command with its argument
             let (r1, n1) := optArg rest

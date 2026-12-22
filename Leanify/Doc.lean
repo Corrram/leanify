@@ -1,4 +1,5 @@
 import Leanify.Elab
+import Leanify.Wording
 
 /-! # Compiling an article
 
@@ -9347,6 +9348,29 @@ def multiDefs (bs0 : List BindInfo) (defs : List MT) (labels : List Codes) (imp 
       let (i, _) ← recDef { key := k, ty := .real, doms := [], family := true, indices := names.length } all rhs
       if !(Elab.dropKinds imp).isEmpty then modify fun st => { st with implicits := st.implicits ++ [(i, (Elab.dropKinds imp).map (·.name))] }
       ds := ds ++ [i]
+    -- `For every integer $n\ge1$ and every real number $c>0$, set $P_{n,c}(x)\coloneqq e$`: a
+    -- family with the first variables of the binder as its subscripts, of functions of the
+    -- others, or else of real variables with their natural domains
+    | .chain (.app (.sub (.id k) (.tuple idx)) args) [(.defeq, rhs)] =>
+      let names ← idx.mapM fun a => match a with | .id n => pure n | _ => fail E.unsupported
+      let argNames ← args.mapM fun a => match a with | .id n => pure n | _ => fail E.unsupported
+      let subs := bs.take names.length
+      let rest := bs.drop names.length
+      if names != subs.map (·.name) then
+        fail E.finding (w!"the subscripts of the family " ++ k ++ w!" are the first variables of the binder before it, in its order (For $r\\in[0,1]$ and $s>0$, set $f_{r,s}(x)\\coloneqq …$)")
+      let i ← if rest.isEmpty then do
+          if argNames.any names.contains || argNames.eraseDups.length != argNames.length then fail E.unsupported
+          let ats := argNames.map fun _ => Ty.real
+          let front := imp ++ subs
+          let (v, vty) ← term F ((argNames.zip ats).reverse ++ scopeOf front) none rhs
+          let argDoms := naturalPreds (ats.map (·, none)) v
+          let value := front.foldr (fun b t => Tm.lam b.ty (holdsAt b.pred (.loc 0)) t) (lamWrapD argDoms v)
+          addGlob ⟨k, front.foldr (fun b t => Ty.fn b.ty t) (tyWrap ats vty), front.map (·.pred) ++ argDoms.map (·.2), true, names.length⟩ value
+        else do
+          if argNames != rest.map (·.name) then fail E.unsupported
+          pure (← recDef { key := k, ty := .real, doms := [], family := true, indices := names.length } (imp ++ bs) rhs).1
+      if !(Elab.dropKinds imp).isEmpty then modify fun st => { st with implicits := st.implicits ++ [(i, (Elab.dropKinds imp).map (·.name))] }
+      ds := ds ++ [i]
     -- `For $s\in[0,1]$ and $u,v\in[0,1]$, set $S_s(u,v)\coloneqq e$`: a family, indexed by
     -- the first variable, of functions of the others. Inside a result or a proof, the
     -- variables of the result it uses (`imp`) are implicit parameters
@@ -14180,46 +14204,6 @@ a definition about a letter that an earlier definition introduced (`For a copula
 
 namespace Flex
 
-def isW (p : PTok) (w : Codes) : Bool :=
-  match p.tok with | .word v => !p.math && Grammar.lower v == w | _ => false
-def isWs (p : PTok) (ws : List Codes) : Bool := ws.any (isW p)
-def W (pos : Nat) (w : Codes) : PTok := ⟨.word w, pos, false⟩
-def comma (pos : Nat) : PTok := ⟨.punct 44, pos, false⟩
-def period (pos : Nat) : PTok := ⟨.punct 46, pos, false⟩
-def isP (p : PTok) (c : Nat) : Bool := !p.math && p.tok == .punct c
-
-structure SegSt where
-  out : List (Bool × List PTok) := []
-  cur : List PTok := []
-  mode : Nat := 0
-  env : Codes := []
-
-def segStep (s : SegSt) (t : PTok) : SegSt :=
-  let flush : List (Bool × List PTok) := if s.cur.isEmpty then s.out else (false, s.cur.reverse) :: s.out
-  match s.mode with
-  | 0 =>
-    match t.tok with
-    | .mopen => { out := flush, cur := [t], mode := 1 }
-    | .begin e =>
-      if Lex.wDisplayEnvs.contains e then { out := flush, cur := [t], mode := 2, env := e }
-      else { s with cur := t :: s.cur }
-    | _ => { s with cur := t :: s.cur }
-  | 1 =>
-    if t.tok == .mclose then { out := (true, (t :: s.cur).reverse) :: s.out }
-    else { s with cur := t :: s.cur }
-  | _ =>
-    if t.tok == .finish s.env then { out := (true, (t :: s.cur).reverse) :: s.out }
-    else { s with cur := t :: s.cur }
-
-/-- The stretches of words and the formulas of a sentence, in order. -/
-def segs (ts : List PTok) : List (Bool × List PTok) :=
-  let s := ts.foldl segStep {}
-  (if s.cur.isEmpty then s.out else (s.mode != 0, s.cur.reverse) :: s.out).reverse
-
-def unsegs (ss : List (Bool × List PTok)) : List PTok := ss.foldr (fun s acc => s.2 ++ acc) []
-
-def isDefSign (p : PTok) : Bool := p.tok == .cmd w!"coloneqq"
-def hasDef (seg : List PTok) : Bool := seg.any isDefSign
 
 /-- The letters of a formula before its first relation sign. -/
 def headVars (seg : List PTok) : List Tok :=
@@ -14273,8 +14257,6 @@ def andParts : List PTok → List PTok → List (List PTok)
         cur.reverse :: andParts rest []
       else andParts rest (t :: cur)
     | [] => andParts rest (t :: cur)
-
-def dropLast {α : Type} (l : List α) : List α := l.take (l.length - 1)
 
 /-- Words that do not change what a definition says: `the coupling` before the formula
 after `associated with`, a reference `from Section 2`. -/
@@ -14368,10 +14350,6 @@ def tidyRef : List PTok → List PTok
       | _ => a :: tidyRef (b :: c :: rest)
     else a :: tidyRef (b :: c :: rest)
   | ts => ts
-
-def inner (m : List PTok) : List PTok := m.filter fun p => p.tok != .mopen && p.tok != .mclose
-
-def symKey (t : PTok) : Codes := match t.tok with | .cmd n => 92 :: n | .mvar c => [c] | _ => []
 
 /-- Apply the functionals of a formula (the defined symbols that have no argument) to `x`:
 `\nu-\rho` at `C` is `\nu(C)-\rho(C)`. -/
@@ -14881,26 +14859,6 @@ def inStatement (s : Sentence) : Bool := match s.ctx.kind with
   | .result e => e.take 3 != w!"def"
   | _ => false
 
-/-- The formula that the tokens start with (`$…$`), and the tokens after it. -/
-def mathAt : List PTok → Option (List PTok × List PTok)
-  | o :: rest =>
-    if o.tok != .mopen then none else
-    let body := rest.takeWhile (·.tok != .mclose)
-    if body.length == rest.length then none else some (body, rest.drop (body.length + 1))
-  | [] => none
-
-/-- The tokens after the words `ws` that they start with. -/
-def afterWords : List Codes → List PTok → Option (List PTok)
-  | [], ts => some ts
-  | w :: ws, t :: ts => if isW t w then afterWords ws ts else none
-  | _ :: _, [] => none
-
-/-- Words that a noun in apposition to a formula does not have (`letDenote`). -/
-def apposStops : List Codes :=
-  [w!"of", w!"in", w!"on", w!"for", w!"with", w!"to", w!"from", w!"over", w!"at", w!"by", w!"under",
-   w!"between", w!"least", w!"smallest", w!"largest", w!"greatest", w!"minimal", w!"maximal",
-   w!"first", w!"last", w!"unique", w!"only", w!"such", w!"that", w!"which", w!"some", w!"any"]
-
 /-- `let $X$ denote $e$` as `let $X\coloneqq e$`; `let $X$ denote a NP` as `let $X$ be a NP`;
 `let $X$ denote the WORDS $e$ [of …]` (up to four words: `the number`, `the arithmetic mean`)
 as `let $X\coloneqq e$`: the words name the value and are not read. -/
@@ -14964,11 +14922,6 @@ def namingWords : List (List Codes) :=
    [w!"that", w!"we", w!"refer", w!"to", w!"as"], [w!"which", w!"we", w!"will", w!"refer", w!"to", w!"as"],
    [w!"which", w!"we", w!"shall", w!"refer", w!"to", w!"as"], [w!"which", w!"is", w!"called"],
    [w!"which", w!"will", w!"be", w!"called"], [w!"called"]]
-
-/-- Words that a name does not have: with them the clause says more than a name. -/
-def notInName : List Codes :=
-  [w!"if", w!"iff", w!"when", w!"whenever", w!"such", w!"provided", w!"where", w!"which", w!"that",
-   w!"whose", w!"satisfying", w!"then", w!"is", w!"are", w!"satisfies", w!"has", w!"have", w!"with"]
 
 /-- A name: a few words and formulas, with none of `notInName` and no display. -/
 def isName (name : List PTok) : Bool :=
@@ -15331,6 +15284,7 @@ def compileOneWith (useFixed : Bool) (envs : List (Codes × Nat)) (c : CState) (
   let conflict := !templates.isEmpty && s.toks.any (·.tok == Notation.conflictMark)
   let s := if capturedVar.isSome || conflict then { s with toks := toks0 } else s
   -- other wordings of the forms that are read, then the words of the article's conventions
+  let asWritten := s.toks
   let stdToks := Notation.rewriteWords Notation.standardWords (s.toks.length + 1) none s.toks
   let stdToks := Notation.familyVars stdToks
   let stdToks := Notation.andOver (stdToks.length + 1) stdToks
@@ -15411,9 +15365,17 @@ def compileOneWith (useFixed : Bool) (envs : List (Codes × Nat)) (c : CState) (
     match (Grammar.parseSentence s).orElse fun _ => undefinedAlt with
     | some sent => some [(s, sent)]
     | none => partsOf ()
+  -- (each sentence of another wording: its reading, or those of its parts)
+  let reworded (ts : List PTok) : Option (List (Sentence × Grammar.Sent)) :=
+    let p := { s with toks := ts }
+    ((Grammar.parseSentence p).map fun sn => [(p, sn)]) <|>
+    ((Grammar.partsOf p).bind fun ps => ps.mapM fun q => (Grammar.parseSentence q).map (q, ·)) <|>
+    (if inResult then (Grammar.nestedAlts avoidVars p (st0.verbs.map (·.1))).head?.map fun sn => [(p, sn)] else none)
   -- (a sentence without a reading, or whose reading does not compile: the sentences of a
   -- freer wording that it is read through)
   let flex : Unit → List (List (Sentence × Grammar.Sent) × List PTok) := fun _ =>
+    (Flex.definitionForms avoidVars s.toks ++ (Flex.definitionForms avoidVars asWritten).map (·.map finish)).eraseDups.filterMap (fun v =>
+      (v.mapM reworded).map fun ps => (ps.flatten, [])) ++
     let ops : List (List Codes × Codes) := st0.ops.filterMap fun (nm, i) => (st0.globs[i]?).map fun g => (nm, g.key)
     (Flex.variants (st0.globs.map (·.key)) ops st0.forPrefixes st0.lastAttained s).filterMap fun (v, x) =>
       if Flex.coversDefinition (st0.globs.map (·.key)) s v then
@@ -15433,10 +15395,19 @@ def compileOneWith (useFixed : Bool) (envs : List (Codes × Nat)) (c : CState) (
       let parts : Option (List (Sentence × Grammar.Sent)) :=
         (Grammar.partsOf sv).bind fun ps => ps.mapM fun p => (Grammar.parseSentence p).map (p, ·)
       (whole.toList ++ parts.toList).map (·, [])
+  -- (the other wordings of a statement, `Leanify/Wording.lean`: as it is, and in the standard forms
+  -- of what an author writes. They come after every older alternative, so that a sentence that
+  -- was read before keeps its reading)
+  let statementAlt : Unit → List (List (Sentence × Grammar.Sent) × List PTok) := fun _ =>
+    let statements := if inResult then Flex.statementForms avoidVars s.toks
+      else if s.ctx.kind == .text then Flex.hypothesisForms (Flex.sentenceBody s.toks) else []
+    let written := if inResult then Flex.statementForms avoidVars asWritten else []
+    (statements ++ (statements ++ written).map (·.map finish)).eraseDups.filterMap fun v =>
+      (v.mapM reworded).map fun ps => (ps.flatten, [])
   let nestedPre : Unit → List Grammar.Sent := fun _ => if inResult then Grammar.nestedAlts avoidVars s (st0.verbs.map (·.1)) else []
   let parsed := match parsed with
     | some p => some p
-    | none => if (flex ()).isEmpty && (nestedPre ()).isEmpty && (verbAlt ()).isEmpty then none else some []
+    | none => if (flex ()).isEmpty && (nestedPre ()).isEmpty && (verbAlt ()).isEmpty && (statementAlt ()).isEmpty then none else some []
   match parsed with
   | none => { c with st := st0u, idx := c.idx + 1, outcomesRev := .prose :: c.outcomesRev, proofs := incomplete ps }
   | some parts =>
@@ -15554,7 +15525,7 @@ def compileOneWith (useFixed : Bool) (envs : List (Codes × Nat)) (c : CState) (
             let r ← runParts v
             unless x.isEmpty do modify fun st => { st with lastAttained := x }
             pure r) fun e' => go rest (if cat && e'.code == E.finding then e' else e)
-      go (flex () ++ verbAlt ()) e
+      go (flex () ++ verbAlt () ++ statementAlt ()) e
     -- (the readings with nested indefinites of a sentence without a reading of its own, or
     -- whose parts do not compile; then the freer wordings)
     let tryNested (e : Err) : M (List Nat × List Nat) := do
@@ -16667,6 +16638,96 @@ def standing (toks : List PTok) : Option (Bool × List PTok) :=
     some (w, { t with tok := cap } :: rest)
   | _, _ => none
 
+/-- The labels of the assumptions that a sentence of a result makes by their names, and what else
+it says: `Under Assumption~\ref{a}, CLAIM`, `CLAIM under Assumption~\ref{a}.`, `Suppose that
+Assumptions~\ref{a} and~\ref{b} hold.`, `Assume Assumption~\ref{a} and that CONDITION.` -/
+def byName (labels : List Codes) (toks : List PTok) : Option (List Codes × List PTok) :=
+  let body := Flex.sentenceBody toks
+  let isRef (p : PTok) : Option Codes := match p.tok with
+    | .ref k l => if (k == .ref || k == .eqref) && labels.contains l then some l else none
+    | _ => none
+  -- `the assumptions~\ref{a}, \ref{b} and~\ref{c}`
+  let rec refs : Nat → List Codes → List PTok → List Codes × List PTok
+    | 0, acc, ts => (acc.reverse, ts)
+    | f + 1, acc, ts =>
+      let skip := ts.takeWhile fun p => Flex.isP p 44 || Flex.isWs p [w!"and", w!"assumption", w!"assumptions", w!"the"]
+      match ts.drop skip.length with
+      | r :: more => (match isRef r with
+          | some l => refs f (l :: acc) more
+          | none => (acc.reverse, ts))
+      | [] => (acc.reverse, ts)
+  let names (ts : List PTok) : Option (List Codes × List PTok) :=
+    match refs (ts.length + 1) [] ts with
+    | ([], _) => none
+    | r => if ts.head?.any (Flex.isP · 44) then none else some r
+  let pos := (toks.head?.map (·.pos)).getD 0
+  let stop (ts : List PTok) : List PTok := if ts.isEmpty || Flex.closesDisplay ts then ts else ts ++ [Flex.period pos]
+  let under : Option (List Codes × List PTok) := do
+    let r ← Flex.afterAny [[w!"under"]] ((toks.take 1).filterMap fun p => match p.tok with | .word w => some (Grammar.lower w) | _ => none)
+    if !r.isEmpty then none
+    let (ls, rest) ← names (body.drop 1)
+    match rest with
+    | c :: more => if more.isEmpty then none else some (ls, stop (if Flex.isP c 44 then more else rest))
+    | [] => none
+  let suppose : Option (List Codes × List PTok) := do
+    let t ← body.head?
+    if !Flex.isWs t [w!"suppose", w!"assume", w!"let"] then none
+    let r := match body.drop 1 with | a :: r => if Flex.isW a w!"that" then r else a :: r | [] => []
+    let (ls, rest) ← names r
+    let (held, rest) := match rest with
+      | h :: more => if Flex.isWs h [w!"holds", w!"hold"] then (true, more) else (false, rest)
+      | [] => (false, [])
+    if Flex.isW t w!"let" && !held then none
+    match rest with
+    | [] => some (ls, [])
+    | a :: more =>
+      if !Flex.isW a w!"and" || more.isEmpty then none else
+      some (ls, stop ({ t with tok := .word w!"Suppose" } :: (if more.head?.any (Flex.isW · w!"that") then more else Flex.W pos w!"that" :: more)))
+  let trailing : Option (List Codes × List PTok) := do
+    let i := body.findIdx (Flex.isW · w!"under")
+    if i == 0 || i ≥ body.length then none
+    let (ls, []) ← names (body.drop (i + 1)) | none
+    some (ls, stop (body.take i))
+  under <|> suppose <|> trailing
+
+/-- A sentence of an assumption as a hypothesis: `Let …` and `Suppose …` as they are, a statement
+after `Suppose that`. -/
+def asHypothesis (toks : List PTok) : List PTok :=
+  match toks with
+  | t :: rest =>
+    if Flex.isWs t [w!"let", w!"suppose", w!"assume", w!"fix"] then toks else
+    let t' := match t.tok with
+      -- (a word with a capital letter alone starts the sentence)
+      | .word (c :: cs) => { t with tok := .word (Lex.lower c :: cs) }
+      | _ => t
+    Flex.W t.pos w!"Suppose" :: Flex.W t.pos w!"that" :: t' :: rest
+  | [] => []
+
+/-- The sentences with the assumptions that a result makes by name stated in the result: a copy of
+each sentence of the assumption, before what else the sentence says. An assumption that a
+result has stated already is not stated again. Only an assumption that comes before the
+result, all of whose sentences are copied. In the running text a condition of such an
+assumption asserts nothing: only the sentences that bind its letters stay there. -/
+def assumed (ss : List Sentence) : List Sentence :=
+  let mine := ss.filter fun s => s.ctx.kind == .text && !s.ctx.label.isEmpty
+  if mine.isEmpty then ss else
+  let (out, _, made) := ss.foldl (fun (acc : List Sentence × List Codes × List (Nat × Codes)) s =>
+    let (out, seen, made) := acc
+    if s.ctx.kind == .text then
+      (out ++ [s], if s.ctx.label.isEmpty || seen.contains s.ctx.label then seen else s.ctx.label :: seen, made)
+    else if !Flex.inStatement s then (out ++ [s], seen, made) else
+    match byName seen s.toks with
+    | none => (out ++ [s], seen, made)
+    | some (ls, rest) =>
+      let new := ls.eraseDups.filter fun l => !made.contains (s.ctx.env, l)
+      let copies := new.flatMap fun l => (mine.filter (·.ctx.label == l)).map fun a =>
+        { ctx := { s.ctx with standing := true }, toks := asHypothesis a.toks, start := a.start, stop := a.stop }
+      (out ++ copies ++ (if rest.isEmpty then [] else [{ s with toks := rest }]), seen, made ++ new.map (s.ctx.env, ·)))
+    ([], [], [])
+  let named := made.map (·.2)
+  out.filter fun s => !(s.ctx.kind == .text && named.contains s.ctx.label && !s.ctx.label.isEmpty) ||
+    s.toks.head?.any (Flex.isWs · [w!"let", w!"fix"])
+
 structure Entry where
   idx : Nat
   sec : Nat
@@ -16680,7 +16741,7 @@ structure Entry where
 /-- The sentences of an article with its standing context stated in the results (and the
 definitions `Here …` of a statement before the sentences that use them, `hereFirst`). -/
 def expand (ss0 : List Sentence) : List Sentence :=
-  let ss := hereFirst ss0
+  let ss := hereFirst (assumed ss0)
   let st : List Entry := ss.zipIdx.filterMap fun (s, i) =>
     if s.ctx.kind != .text then none else
     match standing s.toks with

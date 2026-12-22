@@ -21,6 +21,18 @@ Define the symbol earlier, or fix the typo.
 
 The grammar does not read this command, and the article does not define it. Write the statement without it, or define it.
 
+## A formula that can be read in two ways
+
+`a product after a slash does not say what is below it`, `a function name before a product does not say what it applies to`, `the exponent $-1$ of a function name …`
+
+Readers take `$x/2y$`, `$\log xy$` and `$\sin^{-1}(x)$` in two ways, and Leanify does not choose one. Write what you mean: `$x/(2y)$` or `$\frac{x}{2}y$`, `$\log(xy)$` or `$(\log x)y$`, `$\arcsin(x)$` or `$\frac{1}{\sin(x)}$`.
+
+## A footnote to a statement
+
+`the footnote to this sentence is not read, and the claims are made without it`
+
+A footnote is not part of the statement that is checked. If it states a condition, move the condition into the text.
+
 ## An unknown noun
 
 `unknown noun: …`, `not read as a noun: "…"`

@@ -91,7 +91,7 @@ or [use an AI agent](ai.md). Repeat the command to update the certificate.
 
     | Variable | Effect |
     | --- | --- |
-    | `LEANIFY_VERSION=0.12.0` | install that release instead of the latest |
+    | `LEANIFY_VERSION=v0.12.0` | install that release instead of the latest |
     | `LEANIFY_INSTALL_DIR=DIR` | install `leanify` into `DIR` |
     | `LEANIFY_NO_ELAN=1` | do not install elan (then `leanify` goes to `~/.local/bin`, or on Windows to `%LOCALAPPDATA%\Programs\leanify`, if there is no `~/.elan/bin`) |
     | `LEANIFY_NO_MODIFY_PATH=1` | Windows: do not add the folder to the user's `PATH` |

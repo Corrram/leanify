@@ -350,6 +350,34 @@ six holdouts at 5 of 258. Adding the package alone gave 3 of 459 and the
 earlier edits gave 5 of 462. None yielded a theorem claim. In this sample
 other parts of the statements still prevent a complete reading.
 
+### Wave 6: other wordings of definitions and statements (0.15.4)
+
+`Leanify/Wording.lean` turns a sentence that has no reading into sentences that have one. It
+matches the whole sentence, so nothing in it is lost. It reads definitions of functions,
+families, sequences and sets in words, solutions of equations, cases, conditions, strict
+inequalities, and assumptions by name. The grammar itself now reads `A if and only if there
+is …`, `A if and only if every …`, and lists of equivalent statements with a period, a number
+(`three conditions`) or a range. `tests/Rephrased` has the examples, with proofs, and
+`tests/Ambiguous` the negative ones.
+
+One reading was wrong and is corrected. `There is a real number $x$ such that $x^2=a$ if and
+only if $a\ge0$` was read as $\exists x\,(x^2=a\Leftrightarrow a\ge0)$, which says less than
+the sentence. The existence is now one side of the equivalence.
+
+| Measured on | Before | After |
+| --- | ---: | ---: |
+| 104 new probe theorems, in the words of textbooks | 72 | 90 |
+| `scripts/prose_cases.txt` (89 cases added) | 103 of 193 | 192 of 193 |
+| results of five real articles as written (592 sentences) | 11 | 13 |
+| results of the held-out articles (110 sentences) | 0 | 0 |
+
+So these forms help an author who writes or edits a statement in ordinary words. They hardly
+change what is read of a research article as it stands. There, the sentences that are not read
+name objects or notations that neither the article's definitions nor the vocabulary give
+(`modular tensor category`, `$\partial G$`, `$\operatorname{Irr}(\mathcal{C})$`, the zeros of a
+polynomial with multiplicity). The next gain is there: the definitions of an article read in
+full, and a field for polynomials and their roots.
+
 ## Related work
 
 * **Definitions that are used at a concrete instance.** This is on the branch

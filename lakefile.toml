@@ -1,5 +1,5 @@
 name = "leanify"
-version = "0.15.3"
+version = "0.15.4"
 description = "Mathematical articles in LaTeX, compiled and checked by Lean"
 license = "Apache-2.0"
 defaultTargets = ["Leanify"]
@@ -208,6 +208,7 @@ globs = [
   "Leanify.Syntax",
   "Leanify.Translate",
   "Leanify.Vocab",
+  "Leanify.Wording",
 ]
 roots = [
   "Leanify.Check",
@@ -380,6 +381,7 @@ roots = [
   "Leanify.Syntax",
   "Leanify.Translate",
   "Leanify.Vocab",
+  "Leanify.Wording",
 ]
 
 [[lean_lib]]
@@ -858,6 +860,20 @@ globs = ["TraceDomain.+"]
 name = "HeldOut"
 srcDir = "tests"
 globs = ["HeldOut.+"]
+
+[[lean_lib]]
+# Notation that readers read in two ways: not read, with what to write instead.
+name = "Ambiguous"
+srcDir = "tests"
+globs = ["Ambiguous.+"]
+
+[[lean_lib]]
+# One definition and one statement in other words (`Consider the function $h(x)=e$.`, `The
+# equation … has a unique solution in …`), a family with two subscripts and an argument, and
+# assumptions by their names (`Under Assumption~\ref{a}`).
+name = "Rephrased"
+srcDir = "tests"
+globs = ["Rephrased.+"]
 
 [[lean_lib]]
 # Where a binder, a hypothesis and a domain end; lists and trailing phrases after an equivalence.

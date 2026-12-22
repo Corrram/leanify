@@ -62,6 +62,9 @@ namespace Segment
 
 def wResults : List Codes := [w!"theorem", w!"lemma", w!"corollary", w!"proposition", w!"definition",
   w!"remark", w!"example", w!"conjecture"]
+/-- The environment of an assumption (`\begin{assumption}\label{a}`): its sentences are of the
+running text, with its label, by which a result states them (`Standing.assumed`). -/
+def wAssumption : Codes := w!"assumption"
 /-- The environment that the lexer puts around a paragraph of the notions block
 (`Lex.wrapNotions`). -/
 def wNotion : Codes := w!"leanifynotion"
@@ -95,15 +98,31 @@ def abbrevBefore : List PTok → Bool
         | _, _ => false)
   | _ => false
 
+/-- The words (the latest first) `the following [three] [statements] are [all] equivalent`. -/
+def equivWords (ts : List PTok) : Bool :=
+  let ws : List Codes := (ts.take 7).map fun p => match p.tok with | .word w => w.map Lex.lower | _ => []
+  let opt (l : List Codes) (ws : List Codes) : List Codes := match ws with
+    | w :: r => if l.contains w then r else ws
+    | [] => []
+  match ws with
+  | e :: r =>
+    e == w!"equivalent" &&
+    (match opt [w!"all", w!"pairwise", w!"mutually"] r with
+      | a :: r => a == w!"are" &&
+        (opt [w!"two", w!"three", w!"four", w!"five", w!"six", w!"seven", w!"eight"]
+          (opt [w!"statements", w!"conditions", w!"assertions", w!"properties", w!"claims"] r)).head? == some w!"following"
+      | [] => false)
+  | [] => false
+
 /-- Does the current sentence (latest token first) end with `the following are
-equivalent:`? Its list then belongs to it. -/
+equivalent:`, or `the following are equivalent for a real number $x$:`? Its list then belongs
+to it. -/
 def tfaeIntroEq : List PTok → Bool
-  | ⟨.punct 58, _, false⟩ :: ⟨.word e, _, _⟩ :: ⟨.word a, _, _⟩ :: ⟨.word f, _, _⟩ :: rest =>
-    e == w!"equivalent" && a == w!"are" && (f == w!"following" || f == w!"Following" ||
-      ([w!"statements", w!"conditions", w!"assertions", w!"properties"].contains f &&
-        (match rest with
-          | ⟨.word g, _, _⟩ :: _ => g == w!"following" || g == w!"Following"
-          | _ => false)))
+  | ⟨.punct 58, _, false⟩ :: rest =>
+    equivWords rest ||
+    -- (the range after `for`: no other sentence sign between)
+    (let range := rest.takeWhile fun p => !(match p.tok with | .word w => w == w!"for" | .punct 58 | .punct 59 | .par => true | _ => false)
+     range.length < rest.length && equivWords (rest.drop (range.length + 1)))
   | _ => false
 
 /-- Does the current sentence end with `the following are equivalent:` or `exactly one of
@@ -114,7 +133,7 @@ def tfaeIntro : List PTok → Bool
     let ws := (rest.take 8).filterMap fun t => match t.tok with | .word w => some w | _ => none
     (([w!"holds", w!"occurs", w!"true"].contains h) && ws.contains w!"following" && ws.contains w!"one" &&
       (ws.contains w!"exactly" || ws.contains w!"Exactly")) || tfaeIntroEq (⟨.punct 58, 0, false⟩ :: ⟨.word h, 0, false⟩ :: rest)
-  | _ => false
+  | cur => tfaeIntroEq cur
 
 /-- Does the current sentence (latest token first) run on into a list? It does when it
 stops at a word that needs its object (`Every copula $C$ satisfies`, `Then`, `we have`,
@@ -137,7 +156,14 @@ def listIntroPeriod (cur : List PTok) (ts : List PTok) : Bool :=
   (match ts with
     | ⟨.begin e, _, false⟩ :: _ => Lex.wListEnvs.contains e
     | _ => false) &&
-  listIntro (⟨.punct 58, 0, false⟩ :: cur)
+  (listIntro (⟨.punct 58, 0, false⟩ :: cur) || tfaeIntroEq (⟨.punct 58, 0, false⟩ :: cur))
+
+/-- The current sentence (latest token first) without its colon after a word that needs its object
+(`Then:`, `we have:`, `such that:`), before a list: the list is that object, as without the colon. -/
+def dropColon (cur : List PTok) : List PTok :=
+  match cur with
+  | ⟨.punct 58, _, false⟩ :: rest => if listIntro rest && (match rest with | ⟨.word _, _, _⟩ :: _ => true | _ => false) then rest else cur
+  | _ => cur
 
 /-- `… with the following property.`, `… such that the following holds.` (reversed): the next
 sentence states the property, and belongs to this one. -/
@@ -273,6 +299,11 @@ def go : Nat → List PTok → St → St
         -- (a proof after it proves this result, also where the result has no label)
         let labels := if lab.isEmpty then s.resultLabels else lab :: s.resultLabels
         go f rest { s with ctx := c, envCount := n, lastResult := resultKey lab n, resultLabels := labels }
+      else if e == wAssumption && s.ctx.kind == .text then
+        let s := flush s
+        let (_, rest) := skipTitle ts
+        let (lab, rest) := labelOf rest
+        go f rest { s with ctx := { sec := s.sec, label := lab } }
       else if e == w!"@proofsec" then
         let s := flush s
         let (target, rest) := match ts with
@@ -306,15 +337,15 @@ def go : Nat → List PTok → St → St
           let s := if drawing then s else { s with cur := closer :: (body.reverse ++ (t :: s.cur)) }
           if ends && !s.tfae then go f rest (flush s) else go f rest s
         | none => go f ts { s with cur := t :: s.cur }
-      else if Lex.wListEnvs.contains e && (tfaeIntro s.cur || listIntro s.cur) then
-        go f ts { s with cur := t :: s.cur, tfae := true }
+      else if Lex.wListEnvs.contains e && (tfaeIntro s.cur || listIntro (dropColon s.cur)) then
+        go f ts { s with cur := t :: dropColon s.cur, tfae := true }
       -- a list: its items are numbered, for the cases of a proof
       else if Lex.wListEnvs.contains e then go f ts { flush s with items := 0 :: s.items }
       else go f ts (flush s)
     | .finish e =>
       if s.tfae && Lex.wListEnvs.contains e then
         go f ts { flush { s with cur := t :: s.cur } with tfae := false }
-      else if wResults.contains e || e == w!"proof" || e == wNotion then
+      else if wResults.contains e || e == w!"proof" || e == wNotion || (e == wAssumption && s.ctx.kind == .text) then
         let c : Context := { sec := s.sec }
         go f ts { flush s with ctx := c, items := [] }
       else if Lex.wListEnvs.contains e then go f ts { flush s with items := s.items.drop 1 }

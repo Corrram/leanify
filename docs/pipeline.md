@@ -203,12 +203,14 @@ is written for one article.
 
 ## Trust boundary
 
-The kernel checks the compilation of the file, the identity of the readable
+The kernel checks the identity of the readable
 definitions and claims with the compiled semantics, every justification and the
-certificate. Outside the proof are: the fixed readings of the grammar's
+certificate. Lean's evaluator runs the compiler on the file. `leanify audit` has the
+kernel evaluate it too, and until an article is audited the evaluator is trusted for its
+compilation. Outside the proof are: the fixed readings of the grammar's
 constructions (documented in `Leanify/Grammar.lean` and `Leanify/Doc.lean`; they
 are the readings of a version of Leanify, which the reports and
 `\leanifyreadings` name),
-the vocabulary and its model (a short, reviewable list), the native evaluation
-that proposes stage results (the kernel re-checks them), and the presentation
+the vocabulary and its model (large: review the entries that the article uses, which its
+report names), and the presentation
 (the PDF, KaTeX typesetting of formal readings and the HTML reader).

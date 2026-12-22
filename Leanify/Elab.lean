@@ -3984,6 +3984,12 @@ def productTerm (T : Scope → PF → MT → M (Tm × Ty)) (sc : Scope) (pf : PF
   | _ => pure ()
   match m with
   | .app (.id h) [_] =>
+    if h == w!"@slashmul" then
+      fail E.finding w!"a product after a slash does not say what is below it: write $x/(2y)$ or $\\frac{x}{2y}$, or $\\frac{x}{2}y$"
+    if h == w!"@openarg" then
+      fail E.finding w!"a function name before a product does not say what it applies to: write $\\log(xy)$ or $(\\log x)y$"
+    if h == w!"@fninv" then
+      fail E.finding w!"the exponent $-1$ of a function name is read as the inverse function by some and as the reciprocal by others: write $\\arcsin(x)$ or $\\frac{1}{\\sin(x)}$"
     if h == w!"@opchain" then
       fail E.finding w!"an operation symbol next to another one, or in a sum, does not say which is applied first: write parentheses, $(x\\star y)\\star z$ or $x\\star(y\\star z)$"
   | .app (.id h) [_, _] =>

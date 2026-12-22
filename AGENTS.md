@@ -232,6 +232,7 @@ rather than the author unlearn:
 | --- | --- |
 | `Leanify/Lex.lean`, `Segment.lean`, `Math.lean` | lexing, sentences, formulas |
 | `Leanify/Grammar.lean` | the sentence constructions (each with one reading) |
+| `Leanify/Wording.lean` | other wordings of a definition or a statement (`definitionForms`, `statementForms`): a function from a sentence to sentences that are read, tried only where the sentence has no reading. Each matches the whole sentence. It compiles in seconds, so add a wording here rather than in `Doc.lean` |
 | `Leanify/Elab.lean`, `Doc.lean` | the readings: formulas and clauses to core terms, the article to a document |
 | `Leanify/Syntax.lean`, `Denote.lean` | the core language and its Mathlib meaning |
 | `Leanify/Vocab.lean`, `Library/` | vocabulary fields (data), the core vocabulary (`Library/Core.lean`), the Lean meanings of the fields' constants, the field registry. A notion's argument domains go both in `doms` and in its value's `lamT` (`Build.dom1/2/3`), so that a definition made from it is well defined and each use asks for them. `Fields.bundles` is a tree: `math`, its realms (`Fields.realms`) and their areas; every field is in a realm, and a bundle may not contain two fields that give a phrase different meanings, except a notion whose meanings take arguments of different types (`Fields.resolvedByType`; `theMeaningBy` picks by the arguments, a `We write` definition by a noun before its letter), a modifier whose meanings take variables of different types (`dense in $v$` of a set and of a topology), and a noun whose meanings have different complements, one of them none (`vector space over $K$` and `vector space`, `vector in $V$` and `vector`: `Fields.collisions`) (`lake exe glossary --bundles`, `tests/bundles.py`). `Build.dom4` for a domain about three arguments before |
@@ -256,7 +257,17 @@ the native compiler and the compiled articles. Pull requests sample the ledger
 (`BUILD_SAMPLE=10`, `AUDIT_SAMPLE=10`) and include directly edited articles, subject
 to the audit memory budget. A change confined to ledger fixtures skips unrelated
 ledger fixtures. Main and on-demand runs use the full lists, and the nightly run
-covers the audit. CI keeps build outputs and successful audit keys across runs.
+covers the audit. CI keeps the build of the checker across runs, and two small records: the
+certificates that passed (`CERT_CACHE`, `scripts/certificate_cache.py`) and the audits that
+passed. Each has a key of everything it reads, so what has not changed is not done again, and
+the job `remember` puts the records of the parallel jobs together. A run on demand builds
+every certificate. Most of the time of a small certificate is the import of Mathlib, so the
+build certifies the articles of the ledger sixteen in one Lean process
+(`scripts/certify_packs.py`, `CERT_PACKS` processes at a time, 0 for none): the same commands,
+each file in a section of its own, and each report has to be the committed one. An article
+whose files reach beyond themselves (an instance, an attribute, a notation), or whose pack
+fails, is built by Lake. The certificates' own builds are not kept: they filled the ten gigabytes
+of the repository's caches and pushed the records of the audits out.
 On a standard hosted runner each shard audits one article at a time. A larger
 `AUDIT_RUNNER` uses the memory-based concurrency in `scripts/ci.sh`.
 

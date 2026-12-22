@@ -1,0 +1,176 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=numbers]{leanify}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{assumption}{Assumption}
+\begin{document}
+
+% One definition, and one statement, in other words (docs/writing.md, "Definitions in the
+% running text" and "Other wordings of the same forms").
+
+\section{Functions}
+
+% A family with two subscripts, applied to an argument.
+
+For every integer $n\ge1$ and every real number $\gamma>0$, let
+\begin{equation}\label{eq:q}
+Q_{n,\gamma}(x)=\gamma x^n+1.
+\end{equation}
+
+For $a>0$, define $f_a\colon\mathbb{R}\to\mathbb{R}$ by $f_a(x)=ax^2$.
+
+Consider the function $h(x)=x^4+1$.
+
+Let $k$ be the function on $[0,1]$ given by $k(x)=x^2$.
+
+We denote $x^2+x$ by $w(x)$.
+
+Throughout the paper, $c$ denotes the number $1+\sqrt2$.
+
+Let $T$ be the map $x\mapsto x^3$ on $\mathbb{R}$.
+
+\begin{theorem}\label{at-zero}
+Fix an integer $n\ge1$ and a real $\gamma\in(0,1)$. Then $Q_{n,\gamma}(1)=\gamma+1$.
+\end{theorem}
+
+\begin{lemma}
+Given a real number $a>0$, we have $f_a(1)=a$.
+\end{lemma}
+
+\begin{lemma}
+We have $h(0)=1$, $k(1)=1$, $w(1)=2$, $T(2)=8$ and $c>2$.
+\end{lemma}
+
+\section{Numbers}
+
+Put $S_n=\sum_{j=1}^n j$ for each integer $n\ge1$.
+
+Let $(b_n)_{n\ge1}$ be the sequence defined by $b_1=1$ and $b_{n+1}=2b_n$ for $n\ge1$.
+
+Let $A$ denote the set of all integers $m$ such that $m^2<5$.
+
+\begin{lemma}
+We have $S_2=3$, $b_2=2$ and $2\in A$.
+\end{lemma}
+
+\begin{theorem}
+Let $n$ be an integer. Then $n^2$ is even if $n$ is even, and odd if $n$ is odd.
+\end{theorem}
+
+\begin{theorem}
+In fact, for every integer $n$, $n$ is even if and only if $n+2$ is.
+\end{theorem}
+
+\section{Equations}
+
+\begin{theorem}
+For every real number $a>0$, the equation $x^2=a$ has a unique solution in $(0,\infty)$.
+\end{theorem}
+
+\begin{lemma}
+The equation $x^2=-1$ has no real solutions.
+\end{lemma}
+
+\begin{lemma}
+The polynomial $x^3-x$ has a real root.
+\end{lemma}
+
+\begin{lemma}
+The function $g\colon\mathbb{R}\to\mathbb{R}$ given by $g(x)=x^2$ is convex.
+\end{lemma}
+
+\begin{lemma}
+The sequence $d_n=1/n$ converges to $0$ as $n\to\infty$.
+\end{lemma}
+
+\begin{theorem}\label{real-solution}
+Let $a$ be a real number. The equation $x^2=a$ has a real solution if and only if $a\ge0$.
+The equation $x^2=a$ has no real solution if $a<0$.
+\end{theorem}
+
+\section{Equivalences and conditions}
+
+% `if and only if` after `there is $x$ such that` joins the existence and the condition.
+
+\begin{theorem}
+Let $a$ be a real number. Then there is a real number $x$ such that $x^2=a$ if and only if
+$a\ge0$.
+\end{theorem}
+
+\begin{theorem}
+Let $n$ be an integer. Then $n$ is even if and only if there exists an integer $k$ such that
+$n=2k$.
+\end{theorem}
+
+\begin{theorem}
+For a real number $y$, the following conditions are equivalent.
+\begin{enumerate}
+\item $y^2=1$.
+\item $y\in\{-1,1\}$.
+\end{enumerate}
+\end{theorem}
+
+\begin{theorem}
+The following three statements are equivalent for every real number $y$:
+\begin{enumerate}
+\item $y=0$.
+\item $y^2=0$.
+\item For every real number $z>0$, we have $yz=0$.
+\end{enumerate}
+\end{theorem}
+
+\begin{theorem}
+Let $a$ be a real number. Then:
+\begin{enumerate}
+\item $a^2\ge0$;
+\item $a^2=0$ exactly when $a=0$.
+\end{enumerate}
+\end{theorem}
+
+\begin{theorem}
+Let $a$ be a real number. If $a>1$, then $a^2>a$; if $a<0$, then $a^2>a$.
+\end{theorem}
+
+\begin{theorem}
+For all real numbers $x$ and $y$, we have $x^2+y^2\ge2xy$. Equality holds if and only if $x=y$.
+\end{theorem}
+
+\begin{theorem}
+For every real number $x$, we have $x^2\ge0$, with strict inequality if $x\ne0$.
+\end{theorem}
+
+\begin{lemma}
+Let $a$ and $b$ be real numbers with $a<b$. Then there exists a real number $m$ satisfying
+$a<m<b$.
+\end{lemma}
+
+\begin{lemma}
+Any two real numbers $x$ and $y$ satisfy $2xy\le x^2+y^2$.
+\end{lemma}
+
+\begin{lemma}
+Let $v$ be a real-valued function on $[0,1]$ with $v(0)=1$. Then $v(0)^2=1$.
+\end{lemma}
+
+\section{Assumptions by name}
+
+Let $m$ be a real number.
+
+\begin{assumption}[Positivity]\label{pos}
+The number $m$ is positive.
+\end{assumption}
+
+\begin{assumption}\label{small}
+$m<1$.
+\end{assumption}
+
+\begin{theorem}
+Under Assumption~\ref{pos}, we have $m^2>0$.
+\end{theorem}
+
+\begin{theorem}
+Suppose that Assumptions~\ref{pos} and~\ref{small} hold. Then $m^2<m$.
+\end{theorem}
+
+\end{document}

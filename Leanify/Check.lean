@@ -13,7 +13,7 @@ namespace Leanify
 
 /-- The version of Leanify (of the Lean package and of `leanify.sty`). A reading is
 the reading of a version: reports and the PDF name it. -/
-def version : String := "0.15.3"
+def version : String := "0.15.4"
 
 /-- Sources printed with a result sentence do not name Lean premises. -/
 def Doc.sourceKeys (d : Doc) (i : Nat) : List String :=
@@ -886,6 +886,13 @@ def diagnostics (V : Vocab) (rel : String) (lines : List (List Nat)) (d : Doc)
     | .mvar ch => ns.any fun n => n.head? == some ch
     | .cmd nm => ns.any fun n => n.take (nm.length + 1) == 92 :: nm
     | _ => false
+  -- a footnote to a sentence: up to the next sentence (`$x>0$.\footnote{…}`), without comments
+  let hasFootnote (s : Nat) : Bool :=
+    let (_, a, b) := S[s]!
+    let next := match S[s + 1]? with | some (_, a', _) => max b a' | none => b
+    ((Codes.toString (all.extract a next).toList).splitOn "\n").any fun l =>
+      (((l.replace "\\%" "").splitOn "%").headD "" |>.splitOn "\\footnote").drop 1 |>.any fun r =>
+        r.startsWith "{" || r.startsWith "["
   cov := { cov with proofs := d.proofs.length, complete := (d.proofs.filter derived).length }
   for s in [0:d.sentences.length] do
     let (pctx, pa, _) := S[s]!
@@ -917,6 +924,10 @@ def diagnostics (V : Vocab) (rel : String) (lines : List (List Nat)) (d : Doc)
       let hyp := if h.isSome then "this hypothesis is in no claim" else s!"the condition on {lettersText ns} is in no claim"
       out := out ++ [s!"{rel}:{l}:{c}: warning: no claim of the result uses {lettersText ns}: {hyp}, and the claims \
         are made without it. If one needs it, say it there (If …, then …); if none does, leave it out"]
+    -- (a footnote may add a condition, and it is not part of the reading)
+    if stated ctx && !ctx.standing && (match o with | .compiled _ _ => true | _ => false) && hasFootnote s then
+      out := out ++ [s!"{rel}:{l}:{c}: warning: the footnote to this sentence is not read, and the claims are made \
+        without it. If it states a condition, say it in the text"]
     -- (a sentence of the standing context that is read is counted once, in the text)
     if !(ctx.standing && (match o with | .compiled _ _ => true | _ => false)) then
       cov := cov.add (resultKind ctx.kind) o

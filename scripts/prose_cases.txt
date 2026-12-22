@@ -102,3 +102,92 @@ Let $x$ be a real number with $x>1$. Then the number $\ell\coloneqq\log x$ is po
 Let $x$ be a real number. Then the number $y\coloneqq x^2+1$ is positive.
 Let $x$ be real. Then $x^2\ge0$, see \citep{Squares}.
 Let $a$ and $b$ be positive real numbers. Then $a+b>0$ (see \cite{Order, Addition}).
+$x^2+1$ has no real zeros.
+A real number $a$ is nonnegative if and only if there is a real number $x$ such that $x^2=a$.
+All real numbers $x$ and $y$ satisfy $xy\le(x^2+y^2)/2$.
+All real numbers $x$ satisfy $x^2\ge0$.
+Any two real numbers $x$ and $y$ satisfy $xy\le(x^2+y^2)/2$.
+Fix a real $\gamma\in(0,1)$ and an integer $n\ge1$. Then $\gamma^n<1$.
+Fix a real number $a>0$ and an integer $n\ge1$. Then $a^n>0$.
+For a real number $\gamma$, the following conditions are equivalent. \begin{enumerate} \item $\gamma^2=1$. \item $\gamma\in\{-1,1\}$. \end{enumerate}
+For a real number $\gamma$, the following conditions are equivalent: \begin{enumerate} \item $\gamma^2=1$. \item $\gamma\in\{-1,1\}$. \end{enumerate}
+For all real $x,y>0$, $x+y\ge2\sqrt{xy}$, where equality holds if and only if $x=y$.
+For all real $x,y>0$, $x+y\ge2\sqrt{xy}$, with equality exactly when $x=y$.
+For all real $x,y>0$, we have $x+y\ge2\sqrt{xy}$. Equality holds if and only if $x=y$.
+For any two real numbers $x$ and $y$, $xy\le(x^2+y^2)/2$.
+For every $a>0$, the function $f_a(x)=ax^2$ is convex.
+For every integer $n$, $n$ is even if and only if $n^2$ is.
+For every integer $n$, $n$ is even if and only if there exists an integer $k$ such that $n=2k$.
+For every integer $n$, $n^2$ is even if $n$ is even, and odd if $n$ is odd.
+For every real number $\gamma$, the following are equivalent. \begin{enumerate} \item $\gamma^2=1$. \item $\gamma\in\{-1,1\}$. \end{enumerate}
+For every real number $\gamma$, the following conditions are equivalent: \begin{enumerate} \item $\gamma^2=1$. \item $\gamma\in\{-1,1\}$. \end{enumerate}
+For every real number $a>0$, the equation $x^2=a$ has a unique solution in $(0,\infty)$.
+Given a finite group $G$, the order of $G$ is positive.
+Given a real number $x$, there exists an integer $n$ such that $n>x$.
+Given an integer $n\ge1$ and a real number $x>1$, we have $x^n>1$.
+In fact, $1<2$.
+It is well known that $\sqrt2$ is irrational.
+Let $G$ be a finite group. Then $G$ is trivial if and only if there is a subgroup $H$ of $G$ such that $H$ is trivial.
+Let $G$ be a group. Then $G$ is abelian if $G$ is.
+Let $G$ be a group. Then $G$ is trivial if and only if there is $g\in G$ such that $g^2=1$.
+Let $G$ be a group. Then there is $g\in G$ such that $g^2=1$ if and only if $G$ is trivial.
+Let $R$ be a commutative ring. The following conditions are equivalent. \begin{enumerate} \item $R$ is a field. \item Every nonzero element of $R$ is a unit. \end{enumerate}
+Let $R$ be a commutative ring. Then $R$ is a field if and only if every nonzero element of $R$ is a unit.
+Let $X$ be a compact topological space and $f\colon X\to\mathbb{R}$ continuous. Then $f$ is bounded.
+Let $\gamma>0$ be real and let $n$ be an integer. If $0<\gamma<1$ and $n=2$, then $n$ is even.
+Let $\gamma>0$ be real and let $n$ be an integer. If $0<\gamma<1$, then $n$ is even when $n=2$ and odd when $n=3$.
+Let $\gamma>0$ be real and let $n\ge1$ be an integer. Then $\gamma^n>0$.
+Let $a$ and $b$ be real numbers with $a<b$. Then there exists a real number $c$ satisfying $a<c<b$.
+Let $a$ be a real number. If $a>0$, then the equation $x^2=a$ has a unique solution in $(0,\infty)$.
+Let $a$ be a real number. If $a>1$, then $a^2>a$; if $a<0$, then $a^2>a$.
+Let $a$ be a real number. If $a\ne 0$, then $2^a+x^2$ has no real zeros when $a>0$ and no real zeros when $a<0$.
+Let $a$ be a real number. If $a\ne0$, then $x^2+a^2$ has no real zeros.
+Let $a$ be a real number. Then $2a$ is positive when $a>0$ and negative when $a<0$.
+Let $a$ be a real number. Then $a\ge0$ if and only if there is a real number $x$ such that $x^2=a$.
+Let $a$ be a real number. We have $a\ge0$ if and only if for every $x>0$ we have $a+x>0$.
+Let $a>0$ be a real number. The following are equivalent: \begin{enumerate} \item $a^2=1$. \item There is an integer $n$ such that $a=n$. \item For every $x>0$, we have $ax=x$. \end{enumerate}
+Let $a>0$ be a real number. The following conditions are equivalent. \begin{enumerate} \item $a^2=1$. \item $a=1$. \end{enumerate}
+Let $a>0$ be a real number. The following conditions are equivalent. \begin{itemize} \item[(a)] $a^2=1$. \item[(b)] $a=1$. \end{itemize}
+Let $a>0$ be a real number. The following statements are all equivalent: \begin{enumerate} \item $a^2=1$. \item $a=1$. \end{enumerate}
+Let $a>0$ be a real number. The following three conditions are equivalent: \begin{enumerate} \item $a^2=1$. \item $a=1$. \end{enumerate}
+Let $a>0$ be a real number. Then $a+1/a\ge2$, and we have equality if and only if $a=1$.
+Let $a>0$ be a real number. Then $a+1/a\ge2$. Moreover, equality holds if and only if $a=1$.
+Let $a>0$. Then the equation $x^2=a$ has exactly one positive real solution.
+Let $f$ be a continuous real-valued function on $[0,1]$. Then $f$ is bounded.
+Let $f$ be a real-valued function on $[0,1]$ with $f(0)=0$. Then $f(0)^2=0$.
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Then $f$ is bounded if and only if there exists a real number $M$ such that $|f(x)|\le M$ for all $x\in\mathbb{R}$.
+Let $n$ be an integer. Then $n$ is even if and only if $n^2$ is.
+Let $n$ be an integer. Then $n$ is even if and only if there exists an integer $k$ such that $n=2k$.
+Let $n$ be an integer. Then $n^2$ is even if $n$ is even and odd if $n$ is odd.
+Let $n$ be an integer. Then $n^2$ is even if $n$ is even, and odd if $n$ is odd.
+Let $n$ be an integer. Then $n^2$ is even when $n$ is even, and odd when $n$ is odd.
+Let $n$ be an integer. Then $x^2+n$ has no real zeros if $n\ge1$.
+Let $x>0$. Then $\log x\le x-1$, where equality holds if and only if $x=1$.
+Let $x>1$. Then $x^2>1$. On the other hand, $1/x<1$.
+Let $x\in\mathbb{R}$. Then: \begin{enumerate} \item $x^2\ge0$, \item $x^4\ge0$. \end{enumerate}
+On the other hand, there is a real number $x$ such that $x^2=2$.
+The equation $\cos x=x$ has a unique solution in $(0,\infty)$.
+The equation $e^x=2$ has a unique real solution.
+The equation $x^2=-1$ has no solution in $\mathbb R$.
+The equation $x^2=2$ has a positive real solution.
+The equation $x^2=2$ has no solution in $\mathbb{Q}$.
+The equation $x^3+x=1$ has a unique real solution.
+The equation $x^3=2$ has a unique real solution.
+The equation $x^5+x=1$ has exactly one solution $x\in(0,1)$.
+The following are equivalent for a real number $x$: (i) $x>0$; (ii) $x^3>0$.
+The following are equivalent for a real number $x$: \begin{enumerate} \item $x^2=1$. \item $x\in\{-1,1\}$. \end{enumerate}
+The following conditions are equivalent for every real number $x$: \begin{enumerate} \item $x^2=1$. \item $x\in\{-1,1\}$. \end{enumerate}
+The following three conditions are equivalent for every real number $x$: \begin{enumerate} \item $x^2=1$. \item $x\in\{-1,1\}$. \item For every $y>0$, we have $x^2y=y$. \end{enumerate}
+The function $f:\mathbb{R}\to\mathbb{R}$ given by $f(x)=x^3$ is strictly increasing.
+The function $f\colon(0,\infty)\to\mathbb R$ defined by $f(x)=x^2$ is increasing.
+The function $f\colon\mathbb R\to\mathbb R$ given by $f(x)=x^2$ is convex.
+The function $f\colon\mathbb R\to\mathbb R$, $f(x)=x^2$, is convex.
+The function $f\colon\mathbb{R}\to\mathbb{R}$, $f(x)=x^3$, is strictly increasing.
+The polynomial $x^2+1$ has no real roots.
+The polynomial $x^2+1$ has no real zeros.
+The polynomial $x^3-x-1$ has a real root.
+The sequence $a_n=1/n$ converges to $0$ as $n\to\infty$.
+The sequence $a_n=n/(n+1)$ converges to $1$.
+The series $\sum_{n=1}^\infty 1/n$ does not converge.
+There exist irrational numbers $a$ and $b$ such that $a^b$ is rational.
+We prove that the equation $x^3=2$ has a unique real solution.

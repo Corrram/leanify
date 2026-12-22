@@ -1,0 +1,31 @@
+tests/Ambiguous/article.tex:13:14: warning: a product after a slash does not say what is below it: write $x/(2y)$ or $\frac{x}{2y}$, or $\frac{x}{2}y$: sentence not checked
+tests/Ambiguous/article.tex:17:19: warning: a product after a slash does not say what is below it: write $x/(2y)$ or $\frac{x}{2y}$, or $\frac{x}{2}y$: sentence not checked
+tests/Ambiguous/article.tex:21:14: info: claim 0: \forall x\in \mathbb{R}\text{ with }0<x,\ \forall y\in \mathbb{R}\text{ with }0<y,\ 0<\frac{x}{2\,y}
+tests/Ambiguous/article.tex:21:31: info: claim 1: \forall x\in \mathbb{R}\text{ with }0<x,\ \forall y\in \mathbb{R}\text{ with }0<y,\ 0<\frac{x}{2}\,y
+tests/Ambiguous/article.tex:21:53: info: claim 2: \forall x\in \mathbb{R}\text{ with }0<x,\ \forall y\in \mathbb{R}\text{ with }0<y,\ 0<\frac{x}{2}\,y
+tests/Ambiguous/article.tex:25:28: info: claim 3: \forall x\in \mathbb{R}\text{ with }x\in \mathbb{Z}\land 1\le x,\ 1\le \frac{1}{x}\,\sum_{y=1}^{x}y
+tests/Ambiguous/article.tex:25:58: info: claim 4: \int_{0}^{1}\frac{x}{2}\,dx\le 1
+tests/Ambiguous/article.tex:31:14: warning: a function name before a product does not say what it applies to: write $\log(xy)$ or $(\log x)y$: sentence not checked
+tests/Ambiguous/article.tex:35:23: warning: a function name before a product does not say what it applies to: write $\log(xy)$ or $(\log x)y$: sentence not checked
+tests/Ambiguous/article.tex:39:23: warning: the exponent $-1$ of a function name is read as the inverse function by some and as the reciprocal by others: write $\arcsin(x)$ or $\frac{1}{\sin(x)}$: sentence not checked
+tests/Ambiguous/article.tex:43:14: info: claim 5: \forall x\in \mathbb{R}\text{ with }0<x,\ \forall y\in \mathbb{R}\text{ with }0<y,\ \log(x\,y)=\log(x)+\log(y)
+tests/Ambiguous/article.tex:43:45: info: claim 6: \forall x\in \mathbb{R}\text{ with }0<x,\ \forall y\in \mathbb{R}\text{ with }0<y,\ y\,\log(x)\le x\,y
+tests/Ambiguous/article.tex:44:1: info: claim 7: \forall x\in \mathbb{R}\text{ with }0<x,\ \forall y\in \mathbb{R}\text{ with }0<y,\ \sin(x)\,\cos(y)\le 1
+tests/Ambiguous/article.tex:44:31: info: claim 8: \forall x\in \mathbb{R}\text{ with }0<x,\ {\sin(x)}^{2}+{\cos(x)}^{2}=1
+tests/Ambiguous/article.tex:50:23: warning: Theorem "Let $x\in\mathbb{R}$." is only partly checked: Leanify cannot read 1 of its 2 sentences (line 50); docs/writing.md lists the forms it reads
+tests/Ambiguous/article.tex:54:23: info: claim 9: \forall x\in \mathbb{R},\ \neg (0<x)\lor \neg (x<0)
+tests/Ambiguous/article.tex:63:27: info: claim 10: \forall x\in \mathbb{R},\ \neg (\exists y\in \mathbb{R},\ {y}^{2}=x)\Leftrightarrow x<0
+tests/Ambiguous/article.tex:67:27: info: claim 11: \forall x\in \mathbb{R},\ \exists y\in \mathbb{R},\ \forall z\in \mathbb{R},\ y<z\Leftrightarrow x<z
+tests/Ambiguous/article.tex:75:27: warning: Theorem "Let $a$ be a real number." is only partly checked: Leanify cannot read 1 of its 2 sentences (line 75); no form reads its beginning "The polynomial $…$ has exactly …" (docs/writing.md lists the forms that are read)
+tests/Ambiguous/article.tex:79:27: warning: Theorem "Let $a$ be a real number." is only partly checked: Leanify cannot read 1 of its 2 sentences (line 79); no reading for "strict" (docs/writing.md lists the forms that are read)
+tests/Ambiguous/article.tex:83:27: warning: x is not defined: sentence not checked
+tests/Ambiguous/article.tex:89:1: warning: Theorem "\textcolor{white}{Suppose that $…" is only partly checked: Leanify cannot read 1 of its 2 sentences (line 89); no form reads its beginning "white Suppose that $…$ …" (docs/writing.md lists the forms that are read)
+tests/Ambiguous/article.tex:89:40: info: claim 12: 3=4
+tests/Ambiguous/article.tex:89:40: info: claim 12 follows a sentence that Leanify does not read (line 89): its reading has the hypotheses of the sentences that are read, and may lack one or keep one that has ended
+tests/Ambiguous/article.tex:93:1: warning: the footnote to this sentence is not read, and the claims are made without it. If it states a condition, say it in the text
+tests/Ambiguous/article.tex:93:55: info: claim 13: \forall x\in \mathbb{R},\ 1<{x}^{2}
+tests/Ambiguous/article.tex: 0 definitions, 14 claims
+  text: 0 compiled, 0 failed, 3 prose (of 3)
+  results: 30 compiled, 6 failed, 4 prose (of 40)
+  all: 30 compiled, 6 failed, 7 prose (of 43)
+tests/Ambiguous/article.tex: 1 of the 14 claims follows a sentence of its result or proof that is not read: its reading may lack a hypothesis, or keep one that has ended (--claims names it)

@@ -276,18 +276,25 @@ def modelOfVocab (ns : Name) (V : Vocab) (d : Doc) : CommandElabM Expr := do
   let opaqueConst (name : String) (ty : Ty) : CommandElabM Expr :=
     notion name (mkApp2 (Lean.mkConst ``Ty.denote) baseE (toExpr ty))
       (mkApp3 (Lean.mkConst ``Ty.default) baseE defaultE (toExpr ty))
+  -- (the lists of the vocabulary are read once, into arrays: the field `types` has some ten
+  -- thousand constants, and a lookup by number walks the list from its start)
+  let consts := V.consts.toArray
+  let constLean := V.constLean.toArray
+  let constNames := V.constNames.toArray
+  let needs : Std.HashMap Nat (List Ty) := V.constNeeds.foldl (fun m (i, ts) => m.insertIfNew i ts) {}
   let mut cs : Array Expr := #[]
-  for i in [0:V.consts.length] do
-    let l := V.constLean.getD i []
+  for h : i in [0:consts.size] do
+    let l := constLean.getD i []
+    let ty := consts[i]
     -- (a constant written for every type has no value of one type: its place is kept, and
     -- the translator states the terms that use it)
     -- (also a relation of types, whose type is a statement: its types are in its classes)
-    let c ← if generic V.consts[i]! || ((V.constNeeds.lookup i).getD []).any generic then
-        pure (mkApp3 (Lean.mkConst ``Ty.default) baseE defaultE (toExpr (V.consts[i]!)))
-      else if Vocab.isDeclaredName l then opaqueConst (clean l) V.consts[i]!
-      else lean s!"its constant {i} ({Codes.toString (V.constNames.getD i [])})" l
+    let c ← if generic ty || (needs.getD i []).any generic then
+        pure (mkApp3 (Lean.mkConst ``Ty.default) baseE defaultE (toExpr ty))
+      else if Vocab.isDeclaredName l then opaqueConst (clean l) ty
+      else lean s!"its constant {i} ({Codes.toString (constNames.getD i [])})" l
     cs := cs.push (mkApp4 (Lean.mkConst ``Sigma.mk [Level.zero, Level.zero]) (Lean.mkConst ``Ty)
-      (mkApp (Lean.mkConst ``Ty.denote) baseE) (toExpr (V.consts[i]!)) c)
+      (mkApp (Lean.mkConst ``Ty.denote) baseE) (toExpr ty) c)
   -- the quantities that the article introduces without defining them (`Let $\chi(G)$
   -- denote the chromatic number of a graph $G$.`): the constants after the vocabulary's
   for i in undefinedDefs V d do
