@@ -11,7 +11,9 @@
 # stopped for its memory is named and left to a larger machine; `AUDIT_ALL=1` makes it fail.
 # `BUILD_SAMPLE=N` builds every N-th article of the Mathlib ledger (`tests/Gap*`) and every
 # other article (CI on a pull request; on `main` and on demand, all of them). `BUILD_SHARD=K/N`
-# builds one part of these. `build-plan` prints the job numbers for the same selection.
+# builds one part of these, and `CERT_CACHE=DIR` leaves out the certificates that passed before
+# with the same sources (`clean` records them in DIR). `build-select` prints what is left to build,
+# and `BUILD_LIST=FILE` has `build-plan` and `build` take that list. `build-plan` prints the job numbers for the same selection.
 #
 # What is checked is read from the repository, so that a new test needs no change here and
 # none in `.github/workflows/lean.yml`, which only calls this script:
@@ -267,10 +269,21 @@ build_sample() {
     { print }'
 }
 
+# What the build jobs share: the list in BUILD_LIST (`build-select` wrote it, in one job, so
+# that every part is a part of the same list), or the selection of the repository.
+build_list() { if [ -n "${BUILD_LIST:-}" ]; then tr -d '\r' < "$BUILD_LIST"; else libraries | build_sample; fi; }
+
+# The certificates that did not pass before with the same sources (scripts/certificate_cache.py).
+build_select() {
+  if [ -z "${CERT_CACHE:-}" ]; then build_list; return; fi
+  build_list > "$TMP/selected"
+  "$PYTHON" scripts/certificate_cache.py select "$CERT_CACHE" < "$TMP/selected" | tr -d '\r'
+}
+
 # Cold jobs must fit a hosted runner's time limit even when a large PR
 # selects the entire ledger. Changing the job count never changes the sample.
 build_plan() {
-  libraries | build_sample | awk 'END {
+  build_list | awk 'END {
     n = int((NR + 255) / 256)
     if (n < 2) n = 2
     if (n > 256) n = 256
@@ -323,7 +336,7 @@ checker() {
 
 build() {
   checker_libs
-  libraries | build_sample | build_shard > "$TMP/build-libraries"
+  build_list | build_shard > "$TMP/build-libraries"
   # In Actions the kernel checks this library in a dedicated job. Keep it
   # in local builds, but never overlap it with certificate elaboration.
   if grep -qx LeanifyAudited "$TMP/build-libraries"; then
@@ -331,11 +344,27 @@ build() {
     awk '$0 != "LeanifyAudited"' "$TMP/build-libraries" > "$TMP/certificates"
     mv "$TMP/certificates" "$TMP/build-libraries"
   fi
+  # A certificate that passed with the same sources is not built again: with CERT_CACHE set to
+  # a folder, `clean` records there what was built (scripts/certificate_cache.py).
+  if [ -n "${CERT_CACHE:-}" ]; then
+    "$PYTHON" scripts/certificate_cache.py select "$CERT_CACHE" < "$TMP/build-libraries" | tr -d '\r' > "$TMP/certificates"
+    mv "$TMP/certificates" "$TMP/build-libraries"
+  fi
   # Audit jobs only need LeanifyNative. Keep the complete Mathlib library
   # in the certificate build, once across all shards.
   if [[ "${BUILD_SHARD:-1/1}" == 1/* ]]; then
     group "Build the Mathlib meanings and tactics"
     lake build Leanify
+    endgroup
+  fi
+  # Most of the time of a small certificate is the import of Mathlib, four times. The articles
+  # of the ledger are certified sixteen in one Lean process, by the same commands and against
+  # the same reports; Lake builds the others, and every article whose pack did not pass
+  # (scripts/certify_packs.py). CERT_PACKS is the number of these processes, 0 for none.
+  if [ "${CERT_PACKS:-2}" != 0 ]; then
+    group "Certify the articles of the ledger, many in one Lean process"
+    "$PYTHON" scripts/certify_packs.py --jobs "${CERT_PACKS:-2}" < "$TMP/build-libraries" | tr -d '\r' > "$TMP/certificates"
+    mv "$TMP/certificates" "$TMP/build-libraries"
     endgroup
   fi
   group "Build the checker, the glossary and the certificates of the articles"
@@ -651,6 +680,8 @@ reader() {
 
 clean() {
   group "Reports and dependency pins are up to date"
+  # (an article whose report the build changed is not recorded, and the others are)
+  if [ -n "${CERT_CACHE:-}" ]; then "$PYTHON" scripts/certificate_cache.py record "$CERT_CACHE"; fi
   git diff --exit-code -- lean-toolchain lakefile.toml lake-manifest.json examples tests ||
     fail "the build changed a committed report or pin: commit the new files"
   endgroup
@@ -669,7 +700,8 @@ case "${1:-all}" in
   prepare) prepare;;
   build) build;;
   build-plan) build_plan;;
-  build-list) libraries | build_sample | build_shard;;
+  build-select) build_select;;
+  build-list) build_list | build_shard;;
   models) models;;
   checks) checks;;
   comparisons) comparisons;;
@@ -690,5 +722,5 @@ case "${1:-all}" in
   checker) checker;;
   update) checker; UPDATE=1 checks;;
   all) build; checks; proofs; audit; reader; clean;;
-  *) echo "usage: bash scripts/ci.sh [prepare|checker|build|build-plan|build-list|quick|focus DIR...|models|checks|comparisons|proofs|audit-prepare|audit|reader|clean|update|all]" >&2; exit 2;;
+  *) echo "usage: bash scripts/ci.sh [prepare|checker|build|build-select|build-plan|build-list|quick|focus DIR...|models|checks|comparisons|proofs|audit-prepare|audit|reader|clean|update|all]" >&2; exit 2;;
 esac

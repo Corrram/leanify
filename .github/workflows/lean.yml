@@ -70,13 +70,30 @@ jobs:
       - name: Build the vocabulary, then the native checker
         run: bash scripts/ci.sh prepare
 
-      - name: Size the certificate jobs from the selected libraries
+      # (one record for all jobs, so that a new article, which moves the others to other parts,
+      # does not lose it. A run on demand builds everything)
+      - name: The certificates that passed before
+        if: github.event_name != 'workflow_dispatch' && github.event_name != 'schedule'
+        uses: actions/cache/restore@v4
+        with:
+          path: .cert-cache
+          key: certificates-v1-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: certificates-v1-
+      - name: Size the certificate jobs from the certificates that are left to build
         id: plan
         env:
           BUILD_SAMPLE: &build_sample ${{ github.event_name == 'pull_request' && '10' || '' }}
         run: |
-          parts=$(bash scripts/ci.sh build-plan)
+          CERT_CACHE=.cert-cache bash scripts/ci.sh build-select > certificates.txt
+          wc -l certificates.txt
+          parts=$(BUILD_LIST=certificates.txt bash scripts/ci.sh build-plan)
           echo "parts=$parts" >> "$GITHUB_OUTPUT"
+      - name: Give every build job the same list
+        uses: actions/upload-artifact@v4
+        with:
+          name: certificates
+          path: certificates.txt
+          overwrite: true
 
   models:
     needs: checker
@@ -115,12 +132,12 @@ jobs:
   # and audit samples, subject to the audit memory budget. When only ledger
   # fixtures change, the jobs skip unrelated ledger fixtures.
   # On main and on demand no pull request filter or sample is applied.
-  # The build of the certificates is kept between runs (`.lake/build`, the cache below): Lake
-  # rebuilds only what a change touches, so a change that leaves the compiler alone builds
-  # only its own articles again. A change of the compiler rebuilds every article. A pull
+  # The names of the certificates that passed are kept between runs (`.cert-cache`), each by a
+  # hash of all that it reads (scripts/certificate_cache.py), so a change that leaves the
+  # compiler alone builds only its own articles again. A change of the compiler rebuilds every article. A pull
   # request then builds a sample of the articles of the Mathlib ledger (`tests/Gap*`, every
   # tenth, `BUILD_SAMPLE`) and every other article; `main` and a run on demand build them all.
-  # Each part has its own certificate cache. Limit simultaneous Mathlib downloads.
+  # Limit simultaneous Mathlib downloads.
   build:
     needs: [checker, models]
     # (not at night: the nightly run is the audit of every article alone)
@@ -145,19 +162,10 @@ jobs:
           node-version: "24"
           cache: npm
       - run: npm ci --ignore-scripts
-      - name: The certificate build of the last run
-        uses: actions/cache/restore@v4
+      - name: The certificates to build
+        uses: actions/download-artifact@v4
         with:
-          path: &certificate_paths |
-            .lake/build/lib/lean
-            .lake/build/ir
-            !.lake/build/lib/lean/Leanify*
-            !.lake/build/lib/lean/Leanify*/**
-            !.lake/build/ir/Leanify*
-            !.lake/build/ir/Leanify*/**
-          key: &certificate_key leanify-cert-v1-${{ runner.os }}-${{ hashFiles('lean-toolchain', 'lake-manifest.json') }}-${{ matrix.part }}of${{ strategy.job-total }}-${{ github.sha }}
-          restore-keys: |
-            leanify-cert-v1-${{ runner.os }}-${{ hashFiles('lean-toolchain', 'lake-manifest.json') }}-${{ matrix.part }}of${{ strategy.job-total }}-
+          name: certificates
       - name: Restore shared compiler and Mathlib meanings
         uses: actions/cache/restore@v4
         id: checker_cache
@@ -171,17 +179,23 @@ jobs:
           AUDIT_SEPARATE: '1'
           BUILD_SAMPLE: *build_sample
           BUILD_SHARD: ${{ matrix.part }}/${{ strategy.job-total }}
+          BUILD_LIST: certificates.txt
+          CERT_CACHE: .cert-cache
         run: bash scripts/ci.sh build
-      - name: Keep the build
-        if: ${{ !cancelled() }}
-        uses: actions/cache/save@v4
-        with:
-          path: *certificate_paths
-          key: *certificate_key
       - name: The proofs are verified, standard, and not empty
         run: bash scripts/ci.sh proofs
       - name: Reports and dependency pins are up to date
-        run: bash scripts/ci.sh clean
+        run: CERT_CACHE=.cert-cache bash scripts/ci.sh clean
+      - name: Keep the names of the certificates that passed
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: certificates-passed-${{ matrix.part }}
+          path: .cert-cache/passed
+          if-no-files-found: ignore
+          include-hidden-files: true
+          overwrite: true
+          retention-days: 3
   # The readings run beside the certificate build using the same checker.
   read:
     needs: checker
@@ -207,6 +221,8 @@ jobs:
           python -B -m unittest discover -s tests -p test_mathlib_cache.py
           python -B -m unittest discover -s tests -p test_ci_performance.py
           python -B -m unittest discover -s tests -p test_check_readings.py
+          python -B -m unittest discover -s tests -p test_certificate_cache.py
+          python -B -m unittest discover -s tests -p test_certify_packs.py
       - name: Build the checker and the glossary
         run: bash scripts/ci.sh checker
       - name: Check the glossary and author workflow
@@ -308,12 +324,13 @@ jobs:
         uses: actions/cache/restore@v4
         with: *vocabulary_cache
       - *vocabulary_memory
+      # (one record for all parts: an article changes its part when a cost changes)
       - name: The audits that passed before
         uses: actions/cache/restore@v4
         with:
           path: .audit-cache
-          key: audit-${{ matrix.part }}-${{ github.run_id }}-${{ github.run_attempt }}
-          restore-keys: audit-${{ matrix.part }}-
+          key: audits-v1-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: audits-v1-
       - name: The kernel evaluates the compiler on the articles (the audit, part ${{ matrix.part }} of 9)
         env:
           AUDIT_SAMPLE: ${{ github.event_name == 'pull_request' && '10' || '' }}
@@ -331,9 +348,57 @@ jobs:
           name: audit-costs-${{ matrix.part }}
           path: audit-costs.txt
           if-no-files-found: ignore
+      - name: Pack the audits that passed
+        if: always()
+        run: mkdir -p .audit-cache && tar -cf audits-passed.tar -C .audit-cache .
       - name: Keep the audits that passed
         if: always()
-        uses: actions/cache/save@v4
+        uses: actions/upload-artifact@v4
+        with:
+          name: audits-passed-${{ matrix.part }}
+          path: audits-passed.tar
+          overwrite: true
+          retention-days: 3
+
+  # What passed in the jobs above, for the next run: one small record for the certificates and
+  # one for the audits. The builds themselves are not kept: they are two gigabytes for each
+  # job, and forty of them pushed every other cache out of the ten gigabytes of the repository.
+  # It runs also after a failed or cancelled job, so that what passed is not done again.
+  remember:
+    needs: [build, audit]
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7.0.1
+      - uses: actions/cache/restore@v4
+        with:
+          path: .cert-cache
+          key: certificates-v1-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: certificates-v1-
+      - uses: actions/cache/restore@v4
         with:
           path: .audit-cache
-          key: audit-${{ matrix.part }}-${{ github.run_id }}-${{ github.run_attempt }}
+          key: audits-v1-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: audits-v1-
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: '*-passed-*'
+          path: passed
+      - name: Put the records together
+        run: |
+          mkdir -p passed .audit-cache
+          python3 scripts/certificate_cache.py merge .cert-cache passed/certificates-passed-*/
+          for f in passed/audits-passed-*/audits-passed.tar; do
+            [ ! -e "$f" ] || tar -xf "$f" -C .audit-cache
+          done
+          # (the keys of old sources go when there are more than the articles of a few versions)
+          (cd .audit-cache && ls -t | tail -n +60001 | xargs -r rm --)
+          echo "audits in the record: $(ls .audit-cache | wc -l)"
+      - uses: actions/cache/save@v4
+        with:
+          path: .cert-cache
+          key: certificates-v1-${{ github.run_id }}-${{ github.run_attempt }}
+      - uses: actions/cache/save@v4
+        with:
+          path: .audit-cache
+          key: audits-v1-${{ github.run_id }}-${{ github.run_attempt }}
