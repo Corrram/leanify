@@ -29,7 +29,7 @@
    "claims": [0]}],
  "notDefined": [],
  "namespace": "GapPowersetTopologyBases",
- "leanify": "0.15.3",
+ "leanify": "0.15.4",
  "justifications": "GapPowersetTopologyBases.Proofs",
  "definitions": [],
  "claims":

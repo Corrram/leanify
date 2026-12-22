@@ -94,7 +94,7 @@
    "claims": [1]}],
  "notDefined": [],
  "namespace": "GapCollectingModuleBases",
- "leanify": "0.15.3",
+ "leanify": "0.15.4",
  "justifications": "GapCollectingModuleBases.Proofs",
  "definitions": [],
  "claims":

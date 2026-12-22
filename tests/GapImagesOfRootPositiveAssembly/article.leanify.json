@@ -29,7 +29,7 @@
    "claims": [0]}],
  "notDefined": [],
  "namespace": "GapImagesOfRootPositiveAssembly",
- "leanify": "0.15.3",
+ "leanify": "0.15.4",
  "justifications": "GapImagesOfRootPositiveAssembly.Proofs",
  "definitions": [],
  "claims":

@@ -159,7 +159,7 @@
    "claims": [5]}],
  "notDefined": [],
  "namespace": "GapWalkingArrows",
- "leanify": "0.15.3",
+ "leanify": "0.15.4",
  "justifications": "GapWalkingArrows.Proofs",
  "definitions": [],
  "claims":

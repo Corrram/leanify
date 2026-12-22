@@ -133,7 +133,7 @@
    "claims": [4]}],
  "notDefined": [],
  "namespace": "GapFiberArrows",
- "leanify": "0.15.3",
+ "leanify": "0.15.4",
  "justifications": "GapFiberArrows.Proofs",
  "definitions": [],
  "claims":

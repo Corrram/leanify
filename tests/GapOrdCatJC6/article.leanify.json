@@ -120,7 +120,7 @@
    "claims": [1]}],
  "notDefined": [],
  "namespace": "GapOrdCatJC6",
- "leanify": "0.15.3",
+ "leanify": "0.15.4",
  "justifications": "GapOrdCatJC6.Proofs",
  "definitions": [],
  "claims":

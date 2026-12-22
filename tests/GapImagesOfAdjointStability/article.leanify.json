@@ -55,7 +55,7 @@
    "claims": [1]}],
  "notDefined": [],
  "namespace": "GapImagesOfAdjointStability",
- "leanify": "0.15.3",
+ "leanify": "0.15.4",
  "justifications": "GapImagesOfAdjointStability.Proofs",
  "definitions": [],
  "claims":

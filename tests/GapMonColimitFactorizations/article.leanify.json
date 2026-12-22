@@ -133,7 +133,7 @@
    "claims": [4]}],
  "notDefined": [],
  "namespace": "GapMonColimitFactorizations",
- "leanify": "0.15.3",
+ "leanify": "0.15.4",
  "justifications": "GapMonColimitFactorizations.Proofs",
  "definitions": [],
  "claims":

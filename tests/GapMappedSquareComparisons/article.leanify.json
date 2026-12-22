@@ -55,7 +55,7 @@
    "claims": [1]}],
  "notDefined": [],
  "namespace": "GapMappedSquareComparisons",
- "leanify": "0.15.3",
+ "leanify": "0.15.4",
  "justifications": "GapMappedSquareComparisons.Proofs",
  "definitions": [],
  "claims":

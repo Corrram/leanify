@@ -29,7 +29,7 @@
    "claims": [0]}],
  "notDefined": [],
  "namespace": "GapInternalCommutativeGroupIsomorphisms",
- "leanify": "0.15.3",
+ "leanify": "0.15.4",
  "justifications": "GapInternalCommutativeGroupIsomorphisms.Proofs",
  "definitions": [],
  "claims":

@@ -55,7 +55,7 @@
    "claims": [1]}],
  "notDefined": [],
  "namespace": "GapExactComplexSplittings",
- "leanify": "0.15.3",
+ "leanify": "0.15.4",
  "justifications": "GapExactComplexSplittings.Proofs",
  "definitions": [],
  "claims":

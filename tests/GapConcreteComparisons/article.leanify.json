@@ -250,7 +250,7 @@
    "claims": [8]}],
  "notDefined": [],
  "namespace": "GapConcreteComparisons",
- "leanify": "0.15.3",
+ "leanify": "0.15.4",
  "justifications": "GapConcreteComparisons.Proofs",
  "definitions": [],
  "claims":

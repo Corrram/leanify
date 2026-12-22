@@ -29,7 +29,7 @@
    "claims": [0]}],
  "notDefined": [],
  "namespace": "GapLeibnizPushoutSymmetries",
- "leanify": "0.15.3",
+ "leanify": "0.15.4",
  "justifications": "GapLeibnizPushoutSymmetries.Proofs",
  "definitions": [],
  "claims":

@@ -81,7 +81,7 @@
    "claims": [1]}],
  "notDefined": [],
  "namespace": "GapRegularWreathAction",
- "leanify": "0.15.3",
+ "leanify": "0.15.4",
  "justifications": "GapRegularWreathAction.Proofs",
  "definitions": [],
  "claims":

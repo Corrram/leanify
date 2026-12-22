@@ -29,7 +29,7 @@
    "claims": [0]}],
  "notDefined": [],
  "namespace": "GapTrivialLiftComponentValues",
- "leanify": "0.15.3",
+ "leanify": "0.15.4",
  "justifications": "GapTrivialLiftComponentValues.Proofs",
  "definitions": [],
  "claims":

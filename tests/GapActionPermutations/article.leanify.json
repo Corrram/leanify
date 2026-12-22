@@ -159,7 +159,7 @@
    "claims": [2]}],
  "notDefined": [],
  "namespace": "GapActionPermutations",
- "leanify": "0.15.3",
+ "leanify": "0.15.4",
  "justifications": "GapActionPermutations.Proofs",
  "definitions": [],
  "claims":

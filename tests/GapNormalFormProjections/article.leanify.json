@@ -250,7 +250,7 @@
    "claims": [5]}],
  "notDefined": [],
  "namespace": "GapNormalFormProjections",
- "leanify": "0.15.3",
+ "leanify": "0.15.4",
  "justifications": "GapNormalFormProjections.Proofs",
  "definitions": [],
  "claims":

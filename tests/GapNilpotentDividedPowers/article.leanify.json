@@ -81,7 +81,7 @@
    "claims": [2]}],
  "notDefined": [],
  "namespace": "GapNilpotentDividedPowers",
- "leanify": "0.15.3",
+ "leanify": "0.15.4",
  "justifications": "GapNilpotentDividedPowers.Proofs",
  "definitions": [],
  "claims":

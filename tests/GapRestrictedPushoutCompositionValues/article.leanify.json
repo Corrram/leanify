@@ -29,7 +29,7 @@
    "claims": [0]}],
  "notDefined": [],
  "namespace": "GapRestrictedPushoutCompositionValues",
- "leanify": "0.15.3",
+ "leanify": "0.15.4",
  "justifications": "GapRestrictedPushoutCompositionValues.Proofs",
  "definitions": [],
  "claims":

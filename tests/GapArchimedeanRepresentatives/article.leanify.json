@@ -81,7 +81,7 @@
    "claims": [2]}],
  "notDefined": [],
  "namespace": "GapArchimedeanRepresentatives",
- "leanify": "0.15.3",
+ "leanify": "0.15.4",
  "justifications": "GapArchimedeanRepresentatives.Proofs",
  "definitions": [],
  "claims":

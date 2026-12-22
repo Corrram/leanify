@@ -29,7 +29,7 @@
    "claims": [0]}],
  "notDefined": [],
  "namespace": "GapEffectiveFamilyDescentComponent",
- "leanify": "0.15.3",
+ "leanify": "0.15.4",
  "justifications": "GapEffectiveFamilyDescentComponent.Proofs",
  "definitions": [],
  "claims":

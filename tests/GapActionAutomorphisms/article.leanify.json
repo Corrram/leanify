@@ -315,7 +315,7 @@
    "claims": [5]}],
  "notDefined": [],
  "namespace": "GapActionAutomorphisms",
- "leanify": "0.15.3",
+ "leanify": "0.15.4",
  "justifications": "GapActionAutomorphisms.Proofs",
  "definitions": [],
  "claims":

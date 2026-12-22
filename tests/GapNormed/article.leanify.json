@@ -770,7 +770,7 @@
    "claims": [23]}],
  "notDefined": [],
  "namespace": "GapNormed",
- "leanify": "0.15.3",
+ "leanify": "0.15.4",
  "justifications": "GapNormed.Proofs",
  "definitions": [],
  "claims":

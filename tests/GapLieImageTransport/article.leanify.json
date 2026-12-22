@@ -120,7 +120,7 @@
    "claims": [2]}],
  "notDefined": [],
  "namespace": "GapLieImageTransport",
- "leanify": "0.15.3",
+ "leanify": "0.15.4",
  "justifications": "GapLieImageTransport.Proofs",
  "definitions": [],
  "claims":

@@ -29,7 +29,7 @@
    "claims": [0]}],
  "notDefined": [],
  "namespace": "GapInverseSequenceDiagrams",
- "leanify": "0.15.3",
+ "leanify": "0.15.4",
  "justifications": "GapInverseSequenceDiagrams.Proofs",
  "definitions": [],
  "claims":

@@ -55,7 +55,7 @@
    "claims": [1]}],
  "notDefined": [],
  "namespace": "GapPostcompositionOnSlices",
- "leanify": "0.15.3",
+ "leanify": "0.15.4",
  "justifications": "GapPostcompositionOnSlices.Proofs",
  "definitions": [],
  "claims":

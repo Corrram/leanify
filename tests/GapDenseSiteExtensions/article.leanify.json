@@ -81,7 +81,7 @@
    "claims": [2]}],
  "notDefined": [],
  "namespace": "GapDenseSiteExtensions",
- "leanify": "0.15.3",
+ "leanify": "0.15.4",
  "justifications": "GapDenseSiteExtensions.Proofs",
  "definitions": [],
  "claims":

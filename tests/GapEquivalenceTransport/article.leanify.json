@@ -159,7 +159,7 @@
    "claims": [2]}],
  "notDefined": [],
  "namespace": "GapEquivalenceTransport",
- "leanify": "0.15.3",
+ "leanify": "0.15.4",
  "justifications": "GapEquivalenceTransport.Proofs",
  "definitions": [],
  "claims":

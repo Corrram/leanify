@@ -29,7 +29,7 @@
    "claims": [0]}],
  "notDefined": [],
  "namespace": "GapInducedGrpTransformationComponents",
- "leanify": "0.15.3",
+ "leanify": "0.15.4",
  "justifications": "GapInducedGrpTransformationComponents.Proofs",
  "definitions": [],
  "claims":

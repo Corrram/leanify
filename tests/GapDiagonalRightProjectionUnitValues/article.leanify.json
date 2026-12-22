@@ -29,7 +29,7 @@
    "claims": [0]}],
  "notDefined": [],
  "namespace": "GapDiagonalRightProjectionUnitValues",
- "leanify": "0.15.3",
+ "leanify": "0.15.4",
  "justifications": "GapDiagonalRightProjectionUnitValues.Proofs",
  "definitions": [],
  "claims":

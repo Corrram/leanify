@@ -29,7 +29,7 @@
    "claims": [0]}],
  "notDefined": [],
  "namespace": "GapCommaFibreUnderValues",
- "leanify": "0.15.3",
+ "leanify": "0.15.4",
  "justifications": "GapCommaFibreUnderValues.Proofs",
  "definitions": [],
  "claims":

@@ -107,7 +107,7 @@
    "claims": [1]}],
  "notDefined": [],
  "namespace": "GapCommutingLieSums",
- "leanify": "0.15.3",
+ "leanify": "0.15.4",
  "justifications": "GapCommutingLieSums.Proofs",
  "definitions": [],
  "claims":

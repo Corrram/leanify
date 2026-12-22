@@ -81,7 +81,7 @@
    "claims": [2]}],
  "notDefined": [],
  "namespace": "GapTranslatedOrderCones",
- "leanify": "0.15.3",
+ "leanify": "0.15.4",
  "justifications": "GapTranslatedOrderCones.Proofs",
  "definitions": [],
  "claims":

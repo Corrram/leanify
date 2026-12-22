@@ -107,7 +107,7 @@
    "claims": [3]}],
  "notDefined": [],
  "namespace": "GapAutomataLanguages",
- "leanify": "0.15.3",
+ "leanify": "0.15.4",
  "justifications": "GapAutomataLanguages.Proofs",
  "definitions": [],
  "claims":

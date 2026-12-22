@@ -120,7 +120,7 @@
    "claims": [2]}],
  "notDefined": [],
  "namespace": "GapGradedCoefficientSums",
- "leanify": "0.15.3",
+ "leanify": "0.15.4",
  "justifications": "GapGradedCoefficientSums.Proofs",
  "definitions": [],
  "claims":

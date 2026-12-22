@@ -29,7 +29,7 @@
    "claims": [0]}],
  "notDefined": [],
  "namespace": "GapKaroubiBiconeInjections",
- "leanify": "0.15.3",
+ "leanify": "0.15.4",
  "justifications": "GapKaroubiBiconeInjections.Proofs",
  "definitions": [],
  "claims":

@@ -29,7 +29,7 @@
    "claims": [0]}],
  "notDefined": [],
  "namespace": "GapDenseHypercoverComparisonComponents",
- "leanify": "0.15.3",
+ "leanify": "0.15.4",
  "justifications": "GapDenseHypercoverComparisonComponents.Proofs",
  "definitions": [],
  "claims":

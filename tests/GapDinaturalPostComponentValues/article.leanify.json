@@ -29,7 +29,7 @@
    "claims": [0]}],
  "notDefined": [],
  "namespace": "GapDinaturalPostComponentValues",
- "leanify": "0.15.3",
+ "leanify": "0.15.4",
  "justifications": "GapDinaturalPostComponentValues.Proofs",
  "definitions": [],
  "claims":

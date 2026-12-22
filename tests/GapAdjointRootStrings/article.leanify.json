@@ -81,7 +81,7 @@
    "claims": [1]}],
  "notDefined": [],
  "namespace": "GapAdjointRootStrings",
- "leanify": "0.15.3",
+ "leanify": "0.15.4",
  "justifications": "GapAdjointRootStrings.Proofs",
  "definitions": [],
  "claims":

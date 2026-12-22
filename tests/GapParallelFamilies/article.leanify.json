@@ -94,7 +94,7 @@
    "claims": [2]}],
  "notDefined": [],
  "namespace": "GapParallelFamilies",
- "leanify": "0.15.3",
+ "leanify": "0.15.4",
  "justifications": "GapParallelFamilies.Proofs",
  "definitions": [],
  "claims":

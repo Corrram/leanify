@@ -55,7 +55,7 @@
    "claims": [1]}],
  "notDefined": [],
  "namespace": "GapIntegralAlgebraMaps",
- "leanify": "0.15.3",
+ "leanify": "0.15.4",
  "justifications": "GapIntegralAlgebraMaps.Proofs",
  "definitions": [],
  "claims":

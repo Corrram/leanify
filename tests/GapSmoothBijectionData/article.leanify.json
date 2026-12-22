@@ -68,7 +68,7 @@
    "claims": [1]}],
  "notDefined": [],
  "namespace": "GapSmoothBijectionData",
- "leanify": "0.15.3",
+ "leanify": "0.15.4",
  "justifications": "GapSmoothBijectionData.Proofs",
  "definitions": [],
  "claims":

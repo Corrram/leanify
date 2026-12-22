@@ -94,7 +94,7 @@
    "claims": [1]}],
  "notDefined": [],
  "namespace": "GapSupportMultisetData",
- "leanify": "0.15.3",
+ "leanify": "0.15.4",
  "justifications": "GapSupportMultisetData.Proofs",
  "definitions": [],
  "claims":

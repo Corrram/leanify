@@ -94,7 +94,7 @@
    "claims": [0]}],
  "notDefined": [],
  "namespace": "GapGuitart",
- "leanify": "0.15.3",
+ "leanify": "0.15.4",
  "justifications": "GapGuitart.Proofs",
  "definitions": [],
  "claims":

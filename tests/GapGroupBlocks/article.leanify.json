@@ -224,7 +224,7 @@
    "claims": [4]}],
  "notDefined": [],
  "namespace": "GapGroupBlocks",
- "leanify": "0.15.3",
+ "leanify": "0.15.4",
  "justifications": "GapGroupBlocks.Proofs",
  "definitions": [],
  "claims":

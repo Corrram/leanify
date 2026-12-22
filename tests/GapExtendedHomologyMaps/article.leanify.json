@@ -81,7 +81,7 @@
    "claims": [1]}],
  "notDefined": [],
  "namespace": "GapExtendedHomologyMaps",
- "leanify": "0.15.3",
+ "leanify": "0.15.4",
  "justifications": "GapExtendedHomologyMaps.Proofs",
  "definitions": [],
  "claims":

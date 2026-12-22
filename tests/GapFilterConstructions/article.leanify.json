@@ -107,7 +107,7 @@
    "claims": [3]}],
  "notDefined": [],
  "namespace": "GapFilterConstructions",
- "leanify": "0.15.3",
+ "leanify": "0.15.4",
  "justifications": "GapFilterConstructions.Proofs",
  "definitions": [],
  "claims":

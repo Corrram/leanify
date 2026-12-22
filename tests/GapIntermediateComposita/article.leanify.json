@@ -185,7 +185,7 @@
    "claims": [3]}],
  "notDefined": [],
  "namespace": "GapIntermediateComposita",
- "leanify": "0.15.3",
+ "leanify": "0.15.4",
  "justifications": "GapIntermediateComposita.Proofs",
  "definitions": [],
  "claims":

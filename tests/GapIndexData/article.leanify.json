@@ -94,7 +94,7 @@
    "claims": [2, 3]}],
  "notDefined": [],
  "namespace": "GapIndexData",
- "leanify": "0.15.3",
+ "leanify": "0.15.4",
  "justifications": "GapIndexData.Proofs",
  "definitions": [],
  "claims":

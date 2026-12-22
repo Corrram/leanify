@@ -55,7 +55,7 @@
    "claims": [1]}],
  "notDefined": [],
  "namespace": "GapFieldGeneratorsAndCoordinates",
- "leanify": "0.15.3",
+ "leanify": "0.15.4",
  "justifications": "GapFieldGeneratorsAndCoordinates.Proofs",
  "definitions": [],
  "claims":

@@ -29,7 +29,7 @@
    "claims": [0]}],
  "notDefined": [],
  "namespace": "GapEvaluationInvariantSubmodules",
- "leanify": "0.15.3",
+ "leanify": "0.15.4",
  "justifications": "GapEvaluationInvariantSubmodules.Proofs",
  "definitions": [],
  "claims":

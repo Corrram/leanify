@@ -55,7 +55,7 @@
    "claims": [1]}],
  "notDefined": [],
  "namespace": "GapProjectiveExtRepresentatives",
- "leanify": "0.15.3",
+ "leanify": "0.15.4",
  "justifications": "GapProjectiveExtRepresentatives.Proofs",
  "definitions": [],
  "claims":

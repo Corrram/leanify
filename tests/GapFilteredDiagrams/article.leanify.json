@@ -146,7 +146,7 @@
    "claims": [4]}],
  "notDefined": [],
  "namespace": "GapFilteredDiagrams",
- "leanify": "0.15.3",
+ "leanify": "0.15.4",
  "justifications": "GapFilteredDiagrams.Proofs",
  "definitions": [],
  "claims":

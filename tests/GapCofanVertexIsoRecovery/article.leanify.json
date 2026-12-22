@@ -29,7 +29,7 @@
    "claims": [0]}],
  "notDefined": [],
  "namespace": "GapCofanVertexIsoRecovery",
- "leanify": "0.15.3",
+ "leanify": "0.15.4",
  "justifications": "GapCofanVertexIsoRecovery.Proofs",
  "definitions": [],
  "claims":

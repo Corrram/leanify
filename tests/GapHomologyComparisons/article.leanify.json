@@ -159,7 +159,7 @@
    "claims": [5]}],
  "notDefined": [],
  "namespace": "GapHomologyComparisons",
- "leanify": "0.15.3",
+ "leanify": "0.15.4",
  "justifications": "GapHomologyComparisons.Proofs",
  "definitions": [],
  "claims":

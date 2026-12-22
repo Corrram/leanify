@@ -29,7 +29,7 @@
    "claims": [0]}],
  "notDefined": [],
  "namespace": "GapThinSkeletonMapComponentValues",
- "leanify": "0.15.3",
+ "leanify": "0.15.4",
  "justifications": "GapThinSkeletonMapComponentValues.Proofs",
  "definitions": [],
  "claims":

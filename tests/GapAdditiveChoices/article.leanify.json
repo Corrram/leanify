@@ -432,7 +432,7 @@
    "claims": [11]}],
  "notDefined": [],
  "namespace": "GapAdditiveChoices",
- "leanify": "0.15.3",
+ "leanify": "0.15.4",
  "justifications": "GapAdditiveChoices.Proofs",
  "definitions": [],
  "claims":

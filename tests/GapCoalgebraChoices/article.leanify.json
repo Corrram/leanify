@@ -224,7 +224,7 @@
    "claims": [5]}],
  "notDefined": [],
  "namespace": "GapCoalgebraChoices",
- "leanify": "0.15.3",
+ "leanify": "0.15.4",
  "justifications": "GapCoalgebraChoices.Proofs",
  "definitions": [],
  "claims":

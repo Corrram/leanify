@@ -380,7 +380,7 @@
    "claims": [7]}],
  "notDefined": [],
  "namespace": "GapUnblockJA3",
- "leanify": "0.15.3",
+ "leanify": "0.15.4",
  "justifications": "GapUnblockJA3.Proofs",
  "definitions": [],
  "claims":

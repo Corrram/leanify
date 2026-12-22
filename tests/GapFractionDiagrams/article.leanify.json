@@ -237,7 +237,7 @@
    "claims": [4]}],
  "notDefined": [],
  "namespace": "GapFractionDiagrams",
- "leanify": "0.15.3",
+ "leanify": "0.15.4",
  "justifications": "GapFractionDiagrams.Proofs",
  "definitions": [],
  "claims":

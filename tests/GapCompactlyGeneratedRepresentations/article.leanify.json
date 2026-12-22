@@ -81,7 +81,7 @@
    "claims": [2]}],
  "notDefined": [],
  "namespace": "GapCompactlyGeneratedRepresentations",
- "leanify": "0.15.3",
+ "leanify": "0.15.4",
  "justifications": "GapCompactlyGeneratedRepresentations.Proofs",
  "definitions": [],
  "claims":

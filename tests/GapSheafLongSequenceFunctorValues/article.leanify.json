@@ -29,7 +29,7 @@
    "claims": [0]}],
  "notDefined": [],
  "namespace": "GapSheafLongSequenceFunctorValues",
- "leanify": "0.15.3",
+ "leanify": "0.15.4",
  "justifications": "GapSheafLongSequenceFunctorValues.Proofs",
  "definitions": [],
  "claims":

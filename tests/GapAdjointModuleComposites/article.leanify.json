@@ -211,7 +211,7 @@
    "claims": [4]}],
  "notDefined": [],
  "namespace": "GapAdjointModuleComposites",
- "leanify": "0.15.3",
+ "leanify": "0.15.4",
  "justifications": "GapAdjointModuleComposites.Proofs",
  "definitions": [],
  "claims":

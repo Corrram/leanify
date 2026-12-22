@@ -29,7 +29,7 @@
    "claims": [0]}],
  "notDefined": [],
  "namespace": "GapImagesOfIntermediateFieldObjects",
- "leanify": "0.15.3",
+ "leanify": "0.15.4",
  "justifications": "GapImagesOfIntermediateFieldObjects.Proofs",
  "definitions": [],
  "claims":

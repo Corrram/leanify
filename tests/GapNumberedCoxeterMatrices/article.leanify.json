@@ -289,7 +289,7 @@
    "claims": [10]}],
  "notDefined": [],
  "namespace": "GapNumberedCoxeterMatrices",
- "leanify": "0.15.3",
+ "leanify": "0.15.4",
  "justifications": "GapNumberedCoxeterMatrices.Proofs",
  "definitions": [],
  "claims":

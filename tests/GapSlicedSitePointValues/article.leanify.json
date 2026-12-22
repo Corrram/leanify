@@ -29,7 +29,7 @@
    "claims": [0]}],
  "notDefined": [],
  "namespace": "GapSlicedSitePointValues",
- "leanify": "0.15.3",
+ "leanify": "0.15.4",
  "justifications": "GapSlicedSitePointValues.Proofs",
  "definitions": [],
  "claims":

@@ -315,7 +315,7 @@
    "claims": [6]}],
  "notDefined": [],
  "namespace": "GapValuedData",
- "leanify": "0.15.3",
+ "leanify": "0.15.4",
  "justifications": "GapValuedData.Proofs",
  "definitions": [],
  "claims":

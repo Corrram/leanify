@@ -29,7 +29,7 @@
    "claims": [0]}],
  "notDefined": [],
  "namespace": "GapInjectiveResolutionMapComponent",
- "leanify": "0.15.3",
+ "leanify": "0.15.4",
  "justifications": "GapInjectiveResolutionMapComponent.Proofs",
  "definitions": [],
  "claims":

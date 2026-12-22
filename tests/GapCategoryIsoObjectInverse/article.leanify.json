@@ -29,7 +29,7 @@
    "claims": [0]}],
  "notDefined": [],
  "namespace": "GapCategoryIsoObjectInverse",
- "leanify": "0.15.3",
+ "leanify": "0.15.4",
  "justifications": "GapCategoryIsoObjectInverse.Proofs",
  "definitions": [],
  "claims":

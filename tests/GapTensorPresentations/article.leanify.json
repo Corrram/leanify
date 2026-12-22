@@ -159,7 +159,7 @@
    "claims": [3]}],
  "notDefined": [],
  "namespace": "GapTensorPresentations",
- "leanify": "0.15.3",
+ "leanify": "0.15.4",
  "justifications": "GapTensorPresentations.Proofs",
  "definitions": [],
  "claims":

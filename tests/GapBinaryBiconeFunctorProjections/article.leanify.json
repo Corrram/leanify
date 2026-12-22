@@ -29,7 +29,7 @@
    "claims": [0]}],
  "notDefined": [],
  "namespace": "GapBinaryBiconeFunctorProjections",
- "leanify": "0.15.3",
+ "leanify": "0.15.4",
  "justifications": "GapBinaryBiconeFunctorProjections.Proofs",
  "definitions": [],
  "claims":

@@ -107,7 +107,7 @@
    "claims": [3]}],
  "notDefined": [],
  "namespace": "GapCoefficientReconstructions",
- "leanify": "0.15.3",
+ "leanify": "0.15.4",
  "justifications": "GapCoefficientReconstructions.Proofs",
  "definitions": [],
  "claims":

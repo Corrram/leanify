@@ -276,7 +276,7 @@
    "claims": [8]}],
  "notDefined": [],
  "namespace": "GapSortS5",
- "leanify": "0.15.3",
+ "leanify": "0.15.4",
  "justifications": "GapSortS5.Proofs",
  "definitions": [],
  "claims":

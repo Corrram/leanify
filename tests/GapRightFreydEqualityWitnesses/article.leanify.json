@@ -29,7 +29,7 @@
    "claims": [0]}],
  "notDefined": [],
  "namespace": "GapRightFreydEqualityWitnesses",
- "leanify": "0.15.3",
+ "leanify": "0.15.4",
  "justifications": "GapRightFreydEqualityWitnesses.Proofs",
  "definitions": [],
  "claims":

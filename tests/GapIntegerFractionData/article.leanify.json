@@ -55,7 +55,7 @@
    "claims": [0]}],
  "notDefined": [],
  "namespace": "GapIntegerFractionData",
- "leanify": "0.15.3",
+ "leanify": "0.15.4",
  "justifications": "GapIntegerFractionData.Proofs",
  "definitions": [],
  "claims":

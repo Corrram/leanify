@@ -55,7 +55,7 @@
    "claims": [1]}],
  "notDefined": [],
  "namespace": "GapBundledArrowEncodings",
- "leanify": "0.15.3",
+ "leanify": "0.15.4",
  "justifications": "GapBundledArrowEncodings.Proofs",
  "definitions": [],
  "claims":

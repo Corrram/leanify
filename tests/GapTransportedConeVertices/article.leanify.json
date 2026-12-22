@@ -55,7 +55,7 @@
    "claims": [1]}],
  "notDefined": [],
  "namespace": "GapTransportedConeVertices",
- "leanify": "0.15.3",
+ "leanify": "0.15.4",
  "justifications": "GapTransportedConeVertices.Proofs",
  "definitions": [],
  "claims":

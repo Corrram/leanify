@@ -81,7 +81,7 @@
    "claims": [2]}],
  "notDefined": [],
  "namespace": "GapFilterBasisOperations",
- "leanify": "0.15.3",
+ "leanify": "0.15.4",
  "justifications": "GapFilterBasisOperations.Proofs",
  "definitions": [],
  "claims":

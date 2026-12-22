@@ -879,7 +879,7 @@
    "claims": [30]}],
  "notDefined": [],
  "namespace": "GapPosets",
- "leanify": "0.15.3",
+ "leanify": "0.15.4",
  "justifications": "GapPosets.Proofs",
  "definitions": [],
  "claims":

@@ -81,7 +81,7 @@
    "claims": [2]}],
  "notDefined": [],
  "namespace": "GapRealContinuedCoefficients",
- "leanify": "0.15.3",
+ "leanify": "0.15.4",
  "justifications": "GapRealContinuedCoefficients.Proofs",
  "definitions": [],
  "claims":

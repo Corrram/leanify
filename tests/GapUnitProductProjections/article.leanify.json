@@ -81,7 +81,7 @@
    "claims": [1]}],
  "notDefined": [],
  "namespace": "GapUnitProductProjections",
- "leanify": "0.15.3",
+ "leanify": "0.15.4",
  "justifications": "GapUnitProductProjections.Proofs",
  "definitions": [],
  "claims":

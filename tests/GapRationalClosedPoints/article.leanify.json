@@ -55,7 +55,7 @@
    "claims": [1]}],
  "notDefined": [],
  "namespace": "GapRationalClosedPoints",
- "leanify": "0.15.3",
+ "leanify": "0.15.4",
  "justifications": "GapRationalClosedPoints.Proofs",
  "definitions": [],
  "claims":

@@ -29,7 +29,7 @@
    "claims": [0]}],
  "notDefined": [],
  "namespace": "GapSieveFamilyGeneration",
- "leanify": "0.15.3",
+ "leanify": "0.15.4",
  "justifications": "GapSieveFamilyGeneration.Proofs",
  "definitions": [],
  "claims":

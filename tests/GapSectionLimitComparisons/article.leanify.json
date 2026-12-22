@@ -55,7 +55,7 @@
    "claims": [1]}],
  "notDefined": [],
  "namespace": "GapSectionLimitComparisons",
- "leanify": "0.15.3",
+ "leanify": "0.15.4",
  "justifications": "GapSectionLimitComparisons.Proofs",
  "definitions": [],
  "claims":

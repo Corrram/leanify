@@ -81,7 +81,7 @@
    "claims": [2]}],
  "notDefined": [],
  "namespace": "GapIndexedReparametrization",
- "leanify": "0.15.3",
+ "leanify": "0.15.4",
  "justifications": "GapIndexedReparametrization.Proofs",
  "definitions": [],
  "claims":

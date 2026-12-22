@@ -29,7 +29,7 @@
    "claims": [0]}],
  "notDefined": [],
  "namespace": "GapLeftExtensionCoconeMapValues",
- "leanify": "0.15.3",
+ "leanify": "0.15.4",
  "justifications": "GapLeftExtensionCoconeMapValues.Proofs",
  "definitions": [],
  "claims":

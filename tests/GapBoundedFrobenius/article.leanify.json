@@ -159,7 +159,7 @@
    "claims": [3]}],
  "notDefined": [],
  "namespace": "GapBoundedFrobenius",
- "leanify": "0.15.3",
+ "leanify": "0.15.4",
  "justifications": "GapBoundedFrobenius.Proofs",
  "definitions": [],
  "claims":

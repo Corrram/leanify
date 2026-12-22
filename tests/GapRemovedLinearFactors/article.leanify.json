@@ -29,7 +29,7 @@
    "claims": [0]}],
  "notDefined": [],
  "namespace": "GapRemovedLinearFactors",
- "leanify": "0.15.3",
+ "leanify": "0.15.4",
  "justifications": "GapRemovedLinearFactors.Proofs",
  "definitions": [],
  "claims":

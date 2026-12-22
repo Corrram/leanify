@@ -94,7 +94,7 @@
    "claims": [1]}],
  "notDefined": [],
  "namespace": "GapRationalFractionLifts",
- "leanify": "0.15.3",
+ "leanify": "0.15.4",
  "justifications": "GapRationalFractionLifts.Proofs",
  "definitions": [],
  "claims":

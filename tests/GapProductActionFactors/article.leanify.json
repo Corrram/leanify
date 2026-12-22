@@ -120,7 +120,7 @@
    "claims": [2]}],
  "notDefined": [],
  "namespace": "GapProductActionFactors",
- "leanify": "0.15.3",
+ "leanify": "0.15.4",
  "justifications": "GapProductActionFactors.Proofs",
  "definitions": [],
  "claims":

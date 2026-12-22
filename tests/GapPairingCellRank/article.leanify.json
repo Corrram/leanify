@@ -29,7 +29,7 @@
    "claims": [0]}],
  "notDefined": [],
  "namespace": "GapPairingCellRank",
- "leanify": "0.15.3",
+ "leanify": "0.15.4",
  "justifications": "GapPairingCellRank.Proofs",
  "definitions": [],
  "claims":

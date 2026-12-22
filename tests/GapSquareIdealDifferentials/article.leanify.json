@@ -55,7 +55,7 @@
    "claims": [1]}],
  "notDefined": [],
  "namespace": "GapSquareIdealDifferentials",
- "leanify": "0.15.3",
+ "leanify": "0.15.4",
  "justifications": "GapSquareIdealDifferentials.Proofs",
  "definitions": [],
  "claims":

@@ -29,7 +29,7 @@
    "claims": [0]}],
  "notDefined": [],
  "namespace": "GapGrothendieckTensorTransposes",
- "leanify": "0.15.3",
+ "leanify": "0.15.4",
  "justifications": "GapGrothendieckTensorTransposes.Proofs",
  "definitions": [],
  "claims":

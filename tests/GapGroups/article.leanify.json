@@ -640,7 +640,7 @@
    "claims": [22]}],
  "notDefined": [],
  "namespace": "GapGroups",
- "leanify": "0.15.3",
+ "leanify": "0.15.4",
  "justifications": "GapGroups.Proofs",
  "definitions": [],
  "claims":

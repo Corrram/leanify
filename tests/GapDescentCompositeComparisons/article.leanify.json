@@ -29,7 +29,7 @@
    "claims": [0]}],
  "notDefined": [],
  "namespace": "GapDescentCompositeComparisons",
- "leanify": "0.15.3",
+ "leanify": "0.15.4",
  "justifications": "GapDescentCompositeComparisons.Proofs",
  "definitions": [],
  "claims":

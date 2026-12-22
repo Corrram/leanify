@@ -29,7 +29,7 @@
    "claims": [0]}],
  "notDefined": [],
  "namespace": "GapSubgroupoidInverseMembership",
- "leanify": "0.15.3",
+ "leanify": "0.15.4",
  "justifications": "GapSubgroupoidInverseMembership.Proofs",
  "definitions": [],
  "claims":

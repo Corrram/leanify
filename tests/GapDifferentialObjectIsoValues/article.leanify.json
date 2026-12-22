@@ -29,7 +29,7 @@
    "claims": [0]}],
  "notDefined": [],
  "namespace": "GapDifferentialObjectIsoValues",
- "leanify": "0.15.3",
+ "leanify": "0.15.4",
  "justifications": "GapDifferentialObjectIsoValues.Proofs",
  "definitions": [],
  "claims":

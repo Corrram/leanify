@@ -81,7 +81,7 @@
    "claims": [2]}],
  "notDefined": [],
  "namespace": "GapAdjoinedArrows",
- "leanify": "0.15.3",
+ "leanify": "0.15.4",
  "justifications": "GapAdjoinedArrows.Proofs",
  "definitions": [],
  "claims":

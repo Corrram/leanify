@@ -29,7 +29,7 @@
    "claims": [0]}],
  "notDefined": [],
  "namespace": "GapGrothendieckBaseInverseValues",
- "leanify": "0.15.3",
+ "leanify": "0.15.4",
  "justifications": "GapGrothendieckBaseInverseValues.Proofs",
  "definitions": [],
  "claims":

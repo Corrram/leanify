@@ -29,7 +29,7 @@
    "claims": [0]}],
  "notDefined": [],
  "namespace": "GapBimonoidCarrierReconstruction",
- "leanify": "0.15.3",
+ "leanify": "0.15.4",
  "justifications": "GapBimonoidCarrierReconstruction.Proofs",
  "definitions": [],
  "claims":

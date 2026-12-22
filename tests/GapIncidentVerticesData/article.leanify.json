@@ -81,7 +81,7 @@
    "claims": [1]}],
  "notDefined": [],
  "namespace": "GapIncidentVerticesData",
- "leanify": "0.15.3",
+ "leanify": "0.15.4",
  "justifications": "GapIncidentVerticesData.Proofs",
  "definitions": [],
  "claims":

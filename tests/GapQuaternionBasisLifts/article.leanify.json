@@ -146,7 +146,7 @@
    "claims": [2]}],
  "notDefined": [],
  "namespace": "GapQuaternionBasisLifts",
- "leanify": "0.15.3",
+ "leanify": "0.15.4",
  "justifications": "GapQuaternionBasisLifts.Proofs",
  "definitions": [],
  "claims":

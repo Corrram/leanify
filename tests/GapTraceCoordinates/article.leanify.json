@@ -81,7 +81,7 @@
    "claims": [2]}],
  "notDefined": [],
  "namespace": "GapTraceCoordinates",
- "leanify": "0.15.3",
+ "leanify": "0.15.4",
  "justifications": "GapTraceCoordinates.Proofs",
  "definitions": [],
  "claims":

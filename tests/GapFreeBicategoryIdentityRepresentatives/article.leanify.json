@@ -29,7 +29,7 @@
    "claims": [0]}],
  "notDefined": [],
  "namespace": "GapFreeBicategoryIdentityRepresentatives",
- "leanify": "0.15.3",
+ "leanify": "0.15.4",
  "justifications": "GapFreeBicategoryIdentityRepresentatives.Proofs",
  "definitions": [],
  "claims":

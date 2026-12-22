@@ -81,7 +81,7 @@
    "claims": [1]}],
  "notDefined": [],
  "namespace": "GapOppositeDistinguishedTriangles",
- "leanify": "0.15.3",
+ "leanify": "0.15.4",
  "justifications": "GapOppositeDistinguishedTriangles.Proofs",
  "definitions": [],
  "claims":

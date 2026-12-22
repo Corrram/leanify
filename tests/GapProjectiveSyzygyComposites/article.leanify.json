@@ -29,7 +29,7 @@
    "claims": [0]}],
  "notDefined": [],
  "namespace": "GapProjectiveSyzygyComposites",
- "leanify": "0.15.3",
+ "leanify": "0.15.4",
  "justifications": "GapProjectiveSyzygyComposites.Proofs",
  "definitions": [],
  "claims":

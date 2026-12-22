@@ -81,7 +81,7 @@
    "claims": [2]}],
  "notDefined": [],
  "namespace": "GapSequenceAndVectorSteps",
- "leanify": "0.15.3",
+ "leanify": "0.15.4",
  "justifications": "GapSequenceAndVectorSteps.Proofs",
  "definitions": [],
  "claims":

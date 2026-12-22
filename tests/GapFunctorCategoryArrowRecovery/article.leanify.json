@@ -29,7 +29,7 @@
    "claims": [0]}],
  "notDefined": [],
  "namespace": "GapFunctorCategoryArrowRecovery",
- "leanify": "0.15.3",
+ "leanify": "0.15.4",
  "justifications": "GapFunctorCategoryArrowRecovery.Proofs",
  "definitions": [],
  "claims":

@@ -68,7 +68,7 @@
    "claims": [1]}],
  "notDefined": [],
  "namespace": "GapDyadicNumberData",
- "leanify": "0.15.3",
+ "leanify": "0.15.4",
  "justifications": "GapDyadicNumberData.Proofs",
  "definitions": [],
  "claims":

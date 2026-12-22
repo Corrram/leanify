@@ -107,7 +107,7 @@
    "claims": [1]}],
  "notDefined": [],
  "namespace": "GapComparingCotangentHomology",
- "leanify": "0.15.3",
+ "leanify": "0.15.4",
  "justifications": "GapComparingCotangentHomology.Proofs",
  "definitions": [],
  "claims":

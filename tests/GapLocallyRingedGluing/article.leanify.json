@@ -29,7 +29,7 @@
    "claims": [0]}],
  "notDefined": [],
  "namespace": "GapLocallyRingedGluing",
- "leanify": "0.15.3",
+ "leanify": "0.15.4",
  "justifications": "GapLocallyRingedGluing.Proofs",
  "definitions": [],
  "claims":

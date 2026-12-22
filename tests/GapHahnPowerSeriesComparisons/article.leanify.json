@@ -55,7 +55,7 @@
    "claims": [1]}],
  "notDefined": [],
  "namespace": "GapHahnPowerSeriesComparisons",
- "leanify": "0.15.3",
+ "leanify": "0.15.4",
  "justifications": "GapHahnPowerSeriesComparisons.Proofs",
  "definitions": [],
  "claims":

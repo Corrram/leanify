@@ -250,7 +250,7 @@
    "claims": [8]}],
  "notDefined": [],
  "namespace": "GapNormalizationChoices",
- "leanify": "0.15.3",
+ "leanify": "0.15.4",
  "justifications": "GapNormalizationChoices.Proofs",
  "definitions": [],
  "claims":

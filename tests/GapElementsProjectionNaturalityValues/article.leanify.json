@@ -29,7 +29,7 @@
    "claims": [0]}],
  "notDefined": [],
  "namespace": "GapElementsProjectionNaturalityValues",
- "leanify": "0.15.3",
+ "leanify": "0.15.4",
  "justifications": "GapElementsProjectionNaturalityValues.Proofs",
  "definitions": [],
  "claims":

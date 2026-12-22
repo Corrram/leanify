@@ -237,7 +237,7 @@
    "claims": [5]}],
  "notDefined": [],
  "namespace": "GapSeriesAutomorphismReindexing",
- "leanify": "0.15.3",
+ "leanify": "0.15.4",
  "justifications": "GapSeriesAutomorphismReindexing.Proofs",
  "definitions": [],
  "claims":

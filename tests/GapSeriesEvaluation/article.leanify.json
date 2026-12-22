@@ -237,7 +237,7 @@
    "claims": [5]}],
  "notDefined": [],
  "namespace": "GapSeriesEvaluation",
- "leanify": "0.15.3",
+ "leanify": "0.15.4",
  "justifications": "GapSeriesEvaluation.Proofs",
  "definitions": [],
  "claims":

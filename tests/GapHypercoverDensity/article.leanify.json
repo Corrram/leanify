@@ -55,7 +55,7 @@
    "claims": [0]}],
  "notDefined": [],
  "namespace": "GapHypercoverDensity",
- "leanify": "0.15.3",
+ "leanify": "0.15.4",
  "justifications": "GapHypercoverDensity.Proofs",
  "definitions": [],
  "claims":

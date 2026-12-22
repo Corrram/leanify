@@ -107,7 +107,7 @@
    "claims": [3]}],
  "notDefined": [],
  "namespace": "GapRingCatFilteredCocones",
- "leanify": "0.15.3",
+ "leanify": "0.15.4",
  "justifications": "GapRingCatFilteredCocones.Proofs",
  "definitions": [],
  "claims":

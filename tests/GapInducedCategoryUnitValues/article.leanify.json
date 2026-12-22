@@ -29,7 +29,7 @@
    "claims": [0]}],
  "notDefined": [],
  "namespace": "GapInducedCategoryUnitValues",
- "leanify": "0.15.3",
+ "leanify": "0.15.4",
  "justifications": "GapInducedCategoryUnitValues.Proofs",
  "definitions": [],
  "claims":

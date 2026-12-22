@@ -159,7 +159,7 @@
    "claims": [2]}],
  "notDefined": [],
  "namespace": "GapCentralLieSubmodules",
- "leanify": "0.15.3",
+ "leanify": "0.15.4",
  "justifications": "GapCentralLieSubmodules.Proofs",
  "definitions": [],
  "claims":

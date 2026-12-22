@@ -55,7 +55,7 @@
    "claims": [1]}],
  "notDefined": [],
  "namespace": "GapDerivationCoefficientEvaluation",
- "leanify": "0.15.3",
+ "leanify": "0.15.4",
  "justifications": "GapDerivationCoefficientEvaluation.Proofs",
  "definitions": [],
  "claims":

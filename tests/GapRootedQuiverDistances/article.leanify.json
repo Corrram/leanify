@@ -81,7 +81,7 @@
    "claims": [2]}],
  "notDefined": [],
  "namespace": "GapRootedQuiverDistances",
- "leanify": "0.15.3",
+ "leanify": "0.15.4",
  "justifications": "GapRootedQuiverDistances.Proofs",
  "definitions": [],
  "claims":

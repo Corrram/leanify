@@ -29,7 +29,7 @@
    "claims": [0]}],
  "notDefined": [],
  "namespace": "GapLeftFractionNegativeValues",
- "leanify": "0.15.3",
+ "leanify": "0.15.4",
  "justifications": "GapLeftFractionNegativeValues.Proofs",
  "definitions": [],
  "claims":

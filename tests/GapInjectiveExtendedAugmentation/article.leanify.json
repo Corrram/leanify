@@ -42,7 +42,7 @@
    "claims": [0]}],
  "notDefined": [],
  "namespace": "GapInjectiveExtendedAugmentation",
- "leanify": "0.15.3",
+ "leanify": "0.15.4",
  "justifications": "GapInjectiveExtendedAugmentation.Proofs",
  "definitions": [],
  "claims":

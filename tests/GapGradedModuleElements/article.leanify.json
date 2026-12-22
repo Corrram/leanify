@@ -81,7 +81,7 @@
    "claims": [1]}],
  "notDefined": [],
  "namespace": "GapGradedModuleElements",
- "leanify": "0.15.3",
+ "leanify": "0.15.4",
  "justifications": "GapGradedModuleElements.Proofs",
  "definitions": [],
  "claims":

@@ -29,7 +29,7 @@
    "claims": [0]}],
  "notDefined": [],
  "namespace": "GapExtendedTruncationLTLTToLT",
- "leanify": "0.15.3",
+ "leanify": "0.15.4",
  "justifications": "GapExtendedTruncationLTLTToLT.Proofs",
  "definitions": [],
  "claims":

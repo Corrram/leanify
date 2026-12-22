@@ -42,7 +42,7 @@
    "claims": [0]}],
  "notDefined": [],
  "namespace": "GapAdditiveHomotopyImages",
- "leanify": "0.15.3",
+ "leanify": "0.15.4",
  "justifications": "GapAdditiveHomotopyImages.Proofs",
  "definitions": [],
  "claims":

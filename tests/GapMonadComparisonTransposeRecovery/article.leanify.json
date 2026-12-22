@@ -29,7 +29,7 @@
    "claims": [0]}],
  "notDefined": [],
  "namespace": "GapMonadComparisonTransposeRecovery",
- "leanify": "0.15.3",
+ "leanify": "0.15.4",
  "justifications": "GapMonadComparisonTransposeRecovery.Proofs",
  "definitions": [],
  "claims":

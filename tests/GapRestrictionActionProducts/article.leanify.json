@@ -29,7 +29,7 @@
    "claims": [0]}],
  "notDefined": [],
  "namespace": "GapRestrictionActionProducts",
- "leanify": "0.15.3",
+ "leanify": "0.15.4",
  "justifications": "GapRestrictionActionProducts.Proofs",
  "definitions": [],
  "claims":

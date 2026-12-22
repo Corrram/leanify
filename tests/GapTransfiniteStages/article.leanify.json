@@ -94,7 +94,7 @@
    "claims": [2]}],
  "notDefined": [],
  "namespace": "GapTransfiniteStages",
- "leanify": "0.15.3",
+ "leanify": "0.15.4",
  "justifications": "GapTransfiniteStages.Proofs",
  "definitions": [],
  "claims":

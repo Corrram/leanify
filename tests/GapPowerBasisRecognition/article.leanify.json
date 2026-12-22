@@ -29,7 +29,7 @@
    "claims": [0]}],
  "notDefined": [],
  "namespace": "GapPowerBasisRecognition",
- "leanify": "0.15.3",
+ "leanify": "0.15.4",
  "justifications": "GapPowerBasisRecognition.Proofs",
  "definitions": [],
  "claims":

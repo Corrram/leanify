@@ -81,7 +81,7 @@
    "claims": [2]}],
  "notDefined": [],
  "namespace": "GapPerfectionRingMaps",
- "leanify": "0.15.3",
+ "leanify": "0.15.4",
  "justifications": "GapPerfectionRingMaps.Proofs",
  "definitions": [],
  "claims":

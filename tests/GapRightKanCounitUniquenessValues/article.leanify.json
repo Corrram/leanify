@@ -29,7 +29,7 @@
    "claims": [0]}],
  "notDefined": [],
  "namespace": "GapRightKanCounitUniquenessValues",
- "leanify": "0.15.3",
+ "leanify": "0.15.4",
  "justifications": "GapRightKanCounitUniquenessValues.Proofs",
  "definitions": [],
  "claims":

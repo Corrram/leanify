@@ -211,7 +211,7 @@
    "claims": [4]}],
  "notDefined": [],
  "namespace": "GapSemiringCentroidMaps",
- "leanify": "0.15.3",
+ "leanify": "0.15.4",
  "justifications": "GapSemiringCentroidMaps.Proofs",
  "definitions": [],
  "claims":

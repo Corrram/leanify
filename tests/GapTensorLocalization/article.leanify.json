@@ -237,7 +237,7 @@
    "claims": [5]}],
  "notDefined": [],
  "namespace": "GapTensorLocalization",
- "leanify": "0.15.3",
+ "leanify": "0.15.4",
  "justifications": "GapTensorLocalization.Proofs",
  "definitions": [],
  "claims":

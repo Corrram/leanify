@@ -29,7 +29,7 @@
    "claims": [0]}],
  "notDefined": [],
  "namespace": "GapMonicImageSetValues",
- "leanify": "0.15.3",
+ "leanify": "0.15.4",
  "justifications": "GapMonicImageSetValues.Proofs",
  "definitions": [],
  "claims":

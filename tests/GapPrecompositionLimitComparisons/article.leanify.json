@@ -55,7 +55,7 @@
    "claims": [1]}],
  "notDefined": [],
  "namespace": "GapPrecompositionLimitComparisons",
- "leanify": "0.15.3",
+ "leanify": "0.15.4",
  "justifications": "GapPrecompositionLimitComparisons.Proofs",
  "definitions": [],
  "claims":

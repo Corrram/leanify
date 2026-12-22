@@ -120,7 +120,7 @@
    "claims": [2]}],
  "notDefined": [],
  "namespace": "GapAdmissibleSubstitutions",
- "leanify": "0.15.3",
+ "leanify": "0.15.4",
  "justifications": "GapAdmissibleSubstitutions.Proofs",
  "definitions": [],
  "claims":

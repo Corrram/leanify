@@ -81,7 +81,7 @@
    "claims": [2]}],
  "notDefined": [],
  "namespace": "GapAffineCoveringFamilies",
- "leanify": "0.15.3",
+ "leanify": "0.15.4",
  "justifications": "GapAffineCoveringFamilies.Proofs",
  "definitions": [],
  "claims":

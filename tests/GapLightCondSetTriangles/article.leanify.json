@@ -55,7 +55,7 @@
    "claims": [1]}],
  "notDefined": [],
  "namespace": "GapLightCondSetTriangles",
- "leanify": "0.15.3",
+ "leanify": "0.15.4",
  "justifications": "GapLightCondSetTriangles.Proofs",
  "definitions": [],
  "claims":

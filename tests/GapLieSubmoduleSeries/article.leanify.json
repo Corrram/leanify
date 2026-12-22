@@ -341,7 +341,7 @@
    "claims": [5]}],
  "notDefined": [],
  "namespace": "GapLieSubmoduleSeries",
- "leanify": "0.15.3",
+ "leanify": "0.15.4",
  "justifications": "GapLieSubmoduleSeries.Proofs",
  "definitions": [],
  "claims":

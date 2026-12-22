@@ -367,7 +367,7 @@
    "claims": [9]}],
  "notDefined": [],
  "namespace": "GapComparisonConstraints",
- "leanify": "0.15.3",
+ "leanify": "0.15.4",
  "justifications": "GapComparisonConstraints.Proofs",
  "definitions": [],
  "claims":

@@ -81,7 +81,7 @@
    "claims": [2]}],
  "notDefined": [],
  "namespace": "GapPolynomialLawEvaluation",
- "leanify": "0.15.3",
+ "leanify": "0.15.4",
  "justifications": "GapPolynomialLawEvaluation.Proofs",
  "definitions": [],
  "claims":

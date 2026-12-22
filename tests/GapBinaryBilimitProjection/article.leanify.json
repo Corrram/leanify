@@ -29,7 +29,7 @@
    "claims": [0]}],
  "notDefined": [],
  "namespace": "GapBinaryBilimitProjection",
- "leanify": "0.15.3",
+ "leanify": "0.15.4",
  "justifications": "GapBinaryBilimitProjection.Proofs",
  "definitions": [],
  "claims":

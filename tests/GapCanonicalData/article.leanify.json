@@ -380,7 +380,7 @@
    "claims": [9]}],
  "notDefined": [],
  "namespace": "GapCanonicalData",
- "leanify": "0.15.3",
+ "leanify": "0.15.4",
  "justifications": "GapCanonicalData.Proofs",
  "definitions": [],
  "claims":

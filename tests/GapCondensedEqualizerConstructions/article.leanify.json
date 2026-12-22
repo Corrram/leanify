@@ -133,7 +133,7 @@
    "claims": [4]}],
  "notDefined": [],
  "namespace": "GapCondensedEqualizerConstructions",
- "leanify": "0.15.3",
+ "leanify": "0.15.4",
  "justifications": "GapCondensedEqualizerConstructions.Proofs",
  "definitions": [],
  "claims":

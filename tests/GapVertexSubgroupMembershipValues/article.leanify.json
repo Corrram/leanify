@@ -29,7 +29,7 @@
    "claims": [0]}],
  "notDefined": [],
  "namespace": "GapVertexSubgroupMembershipValues",
- "leanify": "0.15.3",
+ "leanify": "0.15.4",
  "justifications": "GapVertexSubgroupMembershipValues.Proofs",
  "definitions": [],
  "claims":

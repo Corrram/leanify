@@ -653,7 +653,7 @@
    "claims": [22]}],
  "notDefined": [],
  "namespace": "GapPolynomials",
- "leanify": "0.15.3",
+ "leanify": "0.15.4",
  "justifications": "GapPolynomials.Proofs",
  "definitions": [],
  "claims":

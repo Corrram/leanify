@@ -965,7 +965,7 @@
    "claims": [21]}],
  "notDefined": [],
  "namespace": "GapFiniteAlg3",
- "leanify": "0.15.3",
+ "leanify": "0.15.4",
  "justifications": "GapFiniteAlg3.Proofs",
  "definitions": [],
  "claims":

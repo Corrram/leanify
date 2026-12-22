@@ -276,7 +276,7 @@
    "claims": [6]}],
  "notDefined": [],
  "namespace": "GapDigraphJC1",
- "leanify": "0.15.3",
+ "leanify": "0.15.4",
  "justifications": "GapDigraphJC1.Proofs",
  "definitions": [],
  "claims":

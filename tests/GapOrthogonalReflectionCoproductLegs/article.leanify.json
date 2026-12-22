@@ -29,7 +29,7 @@
    "claims": [0]}],
  "notDefined": [],
  "namespace": "GapOrthogonalReflectionCoproductLegs",
- "leanify": "0.15.3",
+ "leanify": "0.15.4",
  "justifications": "GapOrthogonalReflectionCoproductLegs.Proofs",
  "definitions": [],
  "claims":

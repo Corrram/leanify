@@ -29,7 +29,7 @@
    "claims": [0]}],
  "notDefined": [],
  "namespace": "GapFreeMonoidalAssociatorRepresentatives",
- "leanify": "0.15.3",
+ "leanify": "0.15.4",
  "justifications": "GapFreeMonoidalAssociatorRepresentatives.Proofs",
  "definitions": [],
  "claims":

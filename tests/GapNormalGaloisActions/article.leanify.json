@@ -42,7 +42,7 @@
    "claims": [0]}],
  "notDefined": [],
  "namespace": "GapNormalGaloisActions",
- "leanify": "0.15.3",
+ "leanify": "0.15.4",
  "justifications": "GapNormalGaloisActions.Proofs",
  "definitions": [],
  "claims":

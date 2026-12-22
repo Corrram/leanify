@@ -120,7 +120,7 @@
    "claims": [5]}],
  "notDefined": [],
  "namespace": "GapSortJF24",
- "leanify": "0.15.3",
+ "leanify": "0.15.4",
  "justifications": "GapSortJF24.Proofs",
  "definitions": [],
  "claims":

@@ -55,7 +55,7 @@
    "claims": [1]}],
  "notDefined": [],
  "namespace": "GapSubstructuresWithParameters",
- "leanify": "0.15.3",
+ "leanify": "0.15.4",
  "justifications": "GapSubstructuresWithParameters.Proofs",
  "definitions": [],
  "claims":

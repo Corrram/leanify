@@ -29,7 +29,7 @@
    "claims": [0]}],
  "notDefined": [],
  "namespace": "GapPresheafOverElementImages",
- "leanify": "0.15.3",
+ "leanify": "0.15.4",
  "justifications": "GapPresheafOverElementImages.Proofs",
  "definitions": [],
  "claims":

@@ -81,7 +81,7 @@
    "claims": [2]}],
  "notDefined": [],
  "namespace": "GapGraphJC4",
- "leanify": "0.15.3",
+ "leanify": "0.15.4",
  "justifications": "GapGraphJC4.Proofs",
  "definitions": [],
  "claims":

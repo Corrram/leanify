@@ -81,7 +81,7 @@
    "claims": [1]}],
  "notDefined": [],
  "namespace": "GapResolutionMaps",
- "leanify": "0.15.3",
+ "leanify": "0.15.4",
  "justifications": "GapResolutionMaps.Proofs",
  "definitions": [],
  "claims":

@@ -29,7 +29,7 @@
    "claims": [0]}],
  "notDefined": [],
  "namespace": "GapSubmonoidFunctorInclusions",
- "leanify": "0.15.3",
+ "leanify": "0.15.4",
  "justifications": "GapSubmonoidFunctorInclusions.Proofs",
  "definitions": [],
  "claims":

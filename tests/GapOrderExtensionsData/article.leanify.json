@@ -146,7 +146,7 @@
    "claims": [3]}],
  "notDefined": [],
  "namespace": "GapOrderExtensionsData",
- "leanify": "0.15.3",
+ "leanify": "0.15.4",
  "justifications": "GapOrderExtensionsData.Proofs",
  "definitions": [],
  "claims":

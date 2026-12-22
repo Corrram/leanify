@@ -159,7 +159,7 @@
    "claims": [1]}],
  "notDefined": [],
  "namespace": "GapReductionData",
- "leanify": "0.15.3",
+ "leanify": "0.15.4",
  "justifications": "GapReductionData.Proofs",
  "definitions": [],
  "claims":

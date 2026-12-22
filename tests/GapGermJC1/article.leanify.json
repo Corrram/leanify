@@ -250,7 +250,7 @@
    "claims": [5]}],
  "notDefined": [],
  "namespace": "GapGermJC1",
- "leanify": "0.15.3",
+ "leanify": "0.15.4",
  "justifications": "GapGermJC1.Proofs",
  "definitions": [],
  "claims":

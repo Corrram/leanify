@@ -29,7 +29,7 @@
    "claims": [0]}],
  "notDefined": [],
  "namespace": "GapLinearHomTransportValues",
- "leanify": "0.15.3",
+ "leanify": "0.15.4",
  "justifications": "GapLinearHomTransportValues.Proofs",
  "definitions": [],
  "claims":

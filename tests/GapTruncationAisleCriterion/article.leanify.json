@@ -29,7 +29,7 @@
    "claims": [0]}],
  "notDefined": [],
  "namespace": "GapTruncationAisleCriterion",
- "leanify": "0.15.3",
+ "leanify": "0.15.4",
  "justifications": "GapTruncationAisleCriterion.Proofs",
  "definitions": [],
  "claims":

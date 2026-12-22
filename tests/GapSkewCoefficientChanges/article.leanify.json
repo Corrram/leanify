@@ -68,7 +68,7 @@
    "claims": [1]}],
  "notDefined": [],
  "namespace": "GapSkewCoefficientChanges",
- "leanify": "0.15.3",
+ "leanify": "0.15.4",
  "justifications": "GapSkewCoefficientChanges.Proofs",
  "definitions": [],
  "claims":

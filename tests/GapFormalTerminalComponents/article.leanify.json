@@ -29,7 +29,7 @@
    "claims": [0]}],
  "notDefined": [],
  "namespace": "GapFormalTerminalComponents",
- "leanify": "0.15.3",
+ "leanify": "0.15.4",
  "justifications": "GapFormalTerminalComponents.Proofs",
  "definitions": [],
  "claims":

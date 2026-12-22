@@ -159,7 +159,7 @@
    "claims": [3]}],
  "notDefined": [],
  "namespace": "GapCocycleShiftTransport",
- "leanify": "0.15.3",
+ "leanify": "0.15.4",
  "justifications": "GapCocycleShiftTransport.Proofs",
  "definitions": [],
  "claims":

@@ -55,7 +55,7 @@
    "claims": [1]}],
  "notDefined": [],
  "namespace": "GapModularExpansionData",
- "leanify": "0.15.3",
+ "leanify": "0.15.4",
  "justifications": "GapModularExpansionData.Proofs",
  "definitions": [],
  "claims":

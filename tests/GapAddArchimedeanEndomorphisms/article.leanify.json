@@ -81,7 +81,7 @@
    "claims": [2]}],
  "notDefined": [],
  "namespace": "GapAddArchimedeanEndomorphisms",
- "leanify": "0.15.3",
+ "leanify": "0.15.4",
  "justifications": "GapAddArchimedeanEndomorphisms.Proofs",
  "definitions": [],
  "claims":

@@ -29,7 +29,7 @@
    "claims": [0]}],
  "notDefined": [],
  "namespace": "GapRestrictedScalarEvaluations",
- "leanify": "0.15.3",
+ "leanify": "0.15.4",
  "justifications": "GapRestrictedScalarEvaluations.Proofs",
  "definitions": [],
  "claims":

@@ -29,7 +29,7 @@
    "claims": [0]}],
  "notDefined": [],
  "namespace": "GapCostructuredGrothendieckProjectionValues",
- "leanify": "0.15.3",
+ "leanify": "0.15.4",
  "justifications": "GapCostructuredGrothendieckProjectionValues.Proofs",
  "definitions": [],
  "claims":

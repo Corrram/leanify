@@ -94,7 +94,7 @@
    "claims": [0]}],
  "notDefined": [],
  "namespace": "GapRightExtensions",
- "leanify": "0.15.3",
+ "leanify": "0.15.4",
  "justifications": "GapRightExtensions.Proofs",
  "definitions": [],
  "claims":

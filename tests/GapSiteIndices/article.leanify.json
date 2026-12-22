@@ -81,7 +81,7 @@
    "claims": [2]}],
  "notDefined": [],
  "namespace": "GapSiteIndices",
- "leanify": "0.15.3",
+ "leanify": "0.15.4",
  "justifications": "GapSiteIndices.Proofs",
  "definitions": [],
  "claims":

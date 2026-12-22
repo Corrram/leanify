@@ -133,7 +133,7 @@
    "claims": [2]}],
  "notDefined": [],
  "namespace": "GapJacobianWitnesses",
- "leanify": "0.15.3",
+ "leanify": "0.15.4",
  "justifications": "GapJacobianWitnesses.Proofs",
  "definitions": [],
  "claims":

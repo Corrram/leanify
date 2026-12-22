@@ -640,7 +640,7 @@
    "claims": [16]}],
  "notDefined": [],
  "namespace": "GapStructured2",
- "leanify": "0.15.3",
+ "leanify": "0.15.4",
  "justifications": "GapStructured2.Proofs",
  "definitions": [],
  "claims":

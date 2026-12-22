@@ -120,7 +120,7 @@
    "claims": [2]}],
  "notDefined": [],
  "namespace": "GapMulCongruencePullbacks",
- "leanify": "0.15.3",
+ "leanify": "0.15.4",
  "justifications": "GapMulCongruencePullbacks.Proofs",
  "definitions": [],
  "claims":

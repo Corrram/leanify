@@ -29,7 +29,7 @@
    "claims": [0]}],
  "notDefined": [],
  "namespace": "GapPrelaxIdentityTwoCells",
- "leanify": "0.15.3",
+ "leanify": "0.15.4",
  "justifications": "GapPrelaxIdentityTwoCells.Proofs",
  "definitions": [],
  "claims":

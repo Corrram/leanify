@@ -315,7 +315,7 @@
    "claims": [5]}],
  "notDefined": [],
  "namespace": "GapSurjectionFibers",
- "leanify": "0.15.3",
+ "leanify": "0.15.4",
  "justifications": "GapSurjectionFibers.Proofs",
  "definitions": [],
  "claims":

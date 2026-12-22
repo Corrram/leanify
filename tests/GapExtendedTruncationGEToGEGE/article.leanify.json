@@ -29,7 +29,7 @@
    "claims": [0]}],
  "notDefined": [],
  "namespace": "GapExtendedTruncationGEToGEGE",
- "leanify": "0.15.3",
+ "leanify": "0.15.4",
  "justifications": "GapExtendedTruncationGEToGEGE.Proofs",
  "definitions": [],
  "claims":

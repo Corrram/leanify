@@ -55,7 +55,7 @@
    "claims": [1]}],
  "notDefined": [],
  "namespace": "GapEndMapComponents",
- "leanify": "0.15.3",
+ "leanify": "0.15.4",
  "justifications": "GapEndMapComponents.Proofs",
  "definitions": [],
  "claims":

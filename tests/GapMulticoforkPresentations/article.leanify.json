@@ -81,7 +81,7 @@
    "claims": [2]}],
  "notDefined": [],
  "namespace": "GapMulticoforkPresentations",
- "leanify": "0.15.3",
+ "leanify": "0.15.4",
  "justifications": "GapMulticoforkPresentations.Proofs",
  "definitions": [],
  "claims":

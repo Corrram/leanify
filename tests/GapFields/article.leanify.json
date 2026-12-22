@@ -786,7 +786,7 @@
    "claims": [28]}],
  "notDefined": [],
  "namespace": "GapFields",
- "leanify": "0.15.3",
+ "leanify": "0.15.4",
  "justifications": "GapFields.Proofs",
  "definitions": [],
  "claims":

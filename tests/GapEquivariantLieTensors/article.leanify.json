@@ -120,7 +120,7 @@
    "claims": [2]}],
  "notDefined": [],
  "namespace": "GapEquivariantLieTensors",
- "leanify": "0.15.3",
+ "leanify": "0.15.4",
  "justifications": "GapEquivariantLieTensors.Proofs",
  "definitions": [],
  "claims":

@@ -94,7 +94,7 @@
    "claims": [1]}],
  "notDefined": [],
  "namespace": "GapExtensionBaseChanges",
- "leanify": "0.15.3",
+ "leanify": "0.15.4",
  "justifications": "GapExtensionBaseChanges.Proofs",
  "definitions": [],
  "claims":

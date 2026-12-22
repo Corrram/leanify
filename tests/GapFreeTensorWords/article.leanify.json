@@ -68,7 +68,7 @@
    "claims": [1]}],
  "notDefined": [],
  "namespace": "GapFreeTensorWords",
- "leanify": "0.15.3",
+ "leanify": "0.15.4",
  "justifications": "GapFreeTensorWords.Proofs",
  "definitions": [],
  "claims":

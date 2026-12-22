@@ -29,7 +29,7 @@
    "claims": [0]}],
  "notDefined": [],
  "namespace": "GapSingletonCorepresentationValues",
- "leanify": "0.15.3",
+ "leanify": "0.15.4",
  "justifications": "GapSingletonCorepresentationValues.Proofs",
  "definitions": [],
  "claims":

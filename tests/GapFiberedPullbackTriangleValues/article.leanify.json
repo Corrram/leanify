@@ -29,7 +29,7 @@
    "claims": [0]}],
  "notDefined": [],
  "namespace": "GapFiberedPullbackTriangleValues",
- "leanify": "0.15.3",
+ "leanify": "0.15.4",
  "justifications": "GapFiberedPullbackTriangleValues.Proofs",
  "definitions": [],
  "claims":

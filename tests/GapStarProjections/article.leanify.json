@@ -250,7 +250,7 @@
    "claims": [6]}],
  "notDefined": [],
  "namespace": "GapStarProjections",
- "leanify": "0.15.3",
+ "leanify": "0.15.4",
  "justifications": "GapStarProjections.Proofs",
  "definitions": [],
  "claims":
