@@ -50,7 +50,7 @@ We have $x+\frac1x\ge2$.
 
 The author has positive numbers in mind, but the text does not say so. Leanify reports the line:
 
-```text
+``` { .text .no-copy }
 warning: x is not defined: sentence not checked
 ```
 
@@ -62,7 +62,9 @@ Let $x$ be a positive real number. Then $x+\frac1x\ge2$.
 
 Leanify now reads one precise claim, which you can compare with what you meant and prove in Lean:
 
-<div class="pr-formula">∀ x ∈ ℝ with 0 &lt; x, 2 ≤ x + 1/x</div>
+``` { .text .no-copy }
+∀ x ∈ ℝ with 0 < x, 2 ≤ x + 1/x
+```
 
 [Read the verified note](demo/note/index.html) · [See how a false claim is reported](demo/refuted/index.html) · [Work through the example](getting-started.md)
 
