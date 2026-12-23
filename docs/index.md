@@ -38,19 +38,33 @@ the proofs. Lean checks them.
 
 </div>
 
-## Can you spot the mistake?
+## From an informal statement to a checked theorem
 
 <div class="pr-example" markdown>
 
-For every positive real number *x*,
+A draft says:
 
-<div class="pr-formula" aria-label="x plus one over x is greater than two">x + 1/x &gt; 2</div>
+```latex
+We have $x+\frac1x\ge2$.
+```
 
-<details><summary>Show the counterexample</summary>
-<p>At <strong>x = 1</strong>, the left side equals 2. Changing &gt; to ≥ changes the claim. The author must approve that correction.</p>
-</details>
+The author has positive numbers in mind, but the text does not say so. Leanify reports the line:
 
-[Inspect the false theorem](demo/refuted/index.html) · [See the correction](demo/note/changes.html#review-6) · [Read the verified note](demo/note/index.html)
+```text
+warning: x is not defined: sentence not checked
+```
+
+State the assumption:
+
+```latex
+Let $x$ be a positive real number. Then $x+\frac1x\ge2$.
+```
+
+Leanify now reads one precise claim, which you can compare with what you meant and prove in Lean:
+
+<div class="pr-formula">∀ x ∈ ℝ with 0 &lt; x, 2 ≤ x + 1/x</div>
+
+[Read the verified note](demo/note/index.html) · [See how a false claim is reported](demo/refuted/index.html) · [Work through the example](getting-started.md)
 
 </div>
 
