@@ -58,7 +58,6 @@
 .md-typeset table:not([class]) td:first-child code { white-space: normal; }
 
 .pr-example { padding: .8rem 1.25rem; border: 1px solid var(--md-default-fg-color--lightest); border-radius: .65rem; background: var(--md-code-bg-color); }
-.pr-formula { text-align:center; font: italic 1.55rem Georgia,serif; padding:.45rem 0; }
 .pr-flow { display:flex; flex-wrap:wrap; align-items:center; gap:.45rem; }
 .pr-flow span { padding:.45rem .65rem; border-radius:.4rem; background:var(--md-code-bg-color); font-weight:600; }
 @media(max-width: 35em) {
