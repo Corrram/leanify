@@ -33,6 +33,7 @@ import Leanify.Library.StochasticOrders
 import Leanify.Library.Finance
 import Leanify.Library.Topologies
 import Leanify.Library.Types
+import Leanify.Library.TypesGraphs
 import Leanify.Library.MetricSpaces
 import Leanify.Library.Approximation
 import Leanify.Library.Iteration
@@ -192,7 +193,7 @@ def all : List (String × Vocab) := [
   ("stochasticorders", StochasticOrders.vocab),
   ("finance", Finance.vocab),
   ("topologies", Topologies.vocab),
-  ("types", Types.vocab),
+  ("types", { Types.vocab with generic := Types.vocab.generic.append Types.SegA.graphWords }),
   ("metricspaces", MetricSpaces.vocab),
   ("approximation", Approximation.vocab),
   ("iteration", Iteration.vocab),

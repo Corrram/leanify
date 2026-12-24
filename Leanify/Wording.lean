@@ -58,7 +58,7 @@ def dropLast {α : Type} (l : List α) : List α := l.take (l.length - 1)
 
 def inner (m : List PTok) : List PTok := m.filter fun p => p.tok != .mopen && p.tok != .mclose
 
-def symKey (t : PTok) : Codes := match t.tok with | .cmd n => 92 :: n | .mvar c => [c] | _ => []
+def symKey (t : PTok) : Codes := match t.tok with | .cmd n => Math.cmdKey n | .mvar c => [c] | _ => []
 
 /-- The formula that the tokens start with (`$…$`), and the tokens after it. -/
 def mathAt : List PTok → Option (List PTok × List PTok)

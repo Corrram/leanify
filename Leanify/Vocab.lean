@@ -1770,6 +1770,8 @@ A phrase that `V` has already is not added. -/
 def declareOne (V : Vocab) (d : Declared) : Vocab :=
   let ph (ws : List Codes) : Phrase := ws.map PItem.w
   if V.nouns.any (fun n => n.sing == ph d.words) then V else
+  -- (nor a phrase that it has for every type of an article, `path` of a graph)
+  if (V.generic.kinds ++ V.generic.nouns).any (fun n => n.sing == ph d.words) then V else
   -- a word for a real number: a noun of real numbers that says nothing about them
   if d.number then
     { V with nouns := V.nouns ++ [{

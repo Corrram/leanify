@@ -400,8 +400,7 @@ def initArticle (path : System.FilePath) (opts : List String) : IO UInt32 := do
   noteInputs path
   let contents ← IO.FS.readFile path
   let lines ← readLines path
-  let V := V.forArticleRead lines
-  let some d := compileArticle V lines
+  let some { vocab := V, doc := d, .. } := readArticle V lines
     | IO.eprintln s!"{path}: error: the article could not be read (no \\begin\{document}, or unbalanced math)"; pure 1
   let pin := sourcePin contents
   let cs := V.constNames.map Codes.toString
@@ -626,10 +625,9 @@ def splitFinding (f : String) : Option (String × Nat × String × String) :=
 def checkRecs (V : Vocab) (path : System.FilePath) : IO (Array Rec) := do
   let src ← readSource path
   let lines := src.lines.toList
-  let V := V.forArticleRead lines
-  match compileArticle V lines with
+  match readArticle V lines with
   | none => pure #[.warn "Leanify could not read the article (no \\begin{document}, or unbalanced math)"]
-  | some d =>
+  | some { vocab := V, doc := d, .. } =>
     let origin (l : Nat) : String × Nat := src.origin[l - 1]?.getD (path.toString, l)
     let (out, cov) := diagnostics V path.toString lines d false false origin
     let mut recs : Array Rec := #[]

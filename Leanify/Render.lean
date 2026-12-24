@@ -841,6 +841,8 @@ def defNameRaw (d : Doc) (i : Nat) : String :=
     | [] => s!"def{i}"
     | p :: ps => String.join (p :: ps.map String.capitalize)
   if key.isEmpty then (phrase.map camel).getD s!"def{i}"
+  -- (`x^+`, `x^-` of the article)
+  else if phrase.isNone && key == "^+" then "plus" else if phrase.isNone && key == "^-" then "minus"
   else if key.startsWith "^" || key == "\\widehat" || key == "\\hat" || key == "\\overline" then
     match phrase with
     -- (not a word that only joins the name: `the reflections of $C$ in the first and in the
@@ -860,6 +862,8 @@ def defNameRaw (d : Doc) (i : Nat) : String :=
   -- `R_b^-`, `z_+`
   else if key.endsWith "^-" || key.endsWith "_-" then clean key ++ "Minus"
   else if key.endsWith "^+" || key.endsWith "_+" then clean key ++ "Plus"
+  -- `T'` next to `T`
+  else if key.endsWith "'" && d.globs.any (fun o => o.key == Math.markBase g.key) then clean key ++ "Prime"
   -- the family `M_r` next to the constant `M`
   else if g.family && d.globs.any (fun o => o.key == g.key && !o.family) then clean key ++ "Family"
   else clean key

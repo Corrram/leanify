@@ -148,6 +148,78 @@ def substId (v : Codes) (k : MT) : Nat → MT → MT
     | .finset xs => .finset (xs.map go)
     | .limit w t body => .limit w (go t) (if w == v then body else go body)
 
+/-- The subformulas of a formula. -/
+def children : MT → List MT
+  | .sub b i | .sup b i => [b, i]
+  | .hat x | .neg x | .abs x | .lnot x => [x]
+  | .app f as => f :: as
+  | .add x y | .minus x y | .mul x y | .div x y | .frac x y | .equiv x y
+  | .land x y | .lor x y | .limp x y | .liff x y => [x, y]
+  | .minm xs | .maxm xs | .tuple xs | .conj xs | .finset xs => xs
+  | .int lo hi b _ => [lo, hi, b]
+  | .interval a b | .ival a b _ _ => [a, b]
+  | .setOf p d cs => p :: d :: cs
+  | .setCond p cs => p :: cs
+  | .image e _ d => [e, d]
+  | .mapsto p b => [p, b]
+  | .chain x rs => x :: rs.map (·.2)
+  | .cases rows => rows.flatMap fun (a, b) => [a, b]
+  | .sig n d c => [n, d, c]
+  | .extr _ s | .bound _ s => [s]
+  | .bigop _ _ lo hi b => [lo, hi, b]
+  | .quant _ _ d b => [d, b]
+  | .limit _ t b => [t, b]
+  | _ => []
+
+/-- The names in a formula. -/
+def names : Nat → MT → List Codes
+  | 0, _ => []
+  | f + 1, m => match m with | .id w => [w] | _ => (children m).flatMap (names f)
+
+/-- Whether the letter `v` occurs in a formula. -/
+def mentions (v : Codes) : Nat → MT → Bool
+  | 0, _ => false
+  | f + 1, m => (match m with | .id w => w == v | _ => false) || (children m).any (mentions v f)
+
+/-- A term `t` that a sum, an integral, a limit or a set around it gives a letter of its own, one of `ws`, or (`quant`) a quantifier. -/
+def besideOne (quant : Bool) (ws : List Codes) (t : MT) : MT :=
+  match t with
+  | .app (.id s) _ => if s != w!"@with" && ws.any (fun w => mentions w 32 t) then .app (.id w!"@with") [t, .tuple (ws.map .id), .num (if quant then 1 else 0)] else t
+  | _ => if ws.any (fun w => mentions w 32 t) then .app (.id w!"@with") [t, .tuple (ws.map .id), .num (if quant then 1 else 0)] else t
+
+/-- The term of `besideOne`, the letters, and whether a quantifier binds them. -/
+def besideParts (m : MT) : MT × List Codes × Bool :=
+  match m with
+  | .app (.id s) [t, .tuple ws, .num q] =>
+    if s == w!"@with" then (t, ws.filterMap (fun w => match w with | .id x => some x | _ => none), q == 1) else (m, [], false)
+  | _ => (m, [], false)
+
+/-- The terms with the letter `v` in their subscript or among their arguments (`x_v`, `x_{v+1}`, `f(v)`, `f'(v-1)`), where no sum,
+integral, limit, map or quantifier of the formula binds `v`. A term that also has a letter which one of these binds is marked
+(`besideOne`). -/
+def valueTerms (v : Codes) : Nat → MT → List MT
+  | 0, _ => []
+  | f + 1, m =>
+    let go (xs : List MT) : List MT := xs.flatMap (valueTerms v f)
+    match m with
+    | .sub b i => (if mentions v 32 i then [m] else []) ++ go [b, i]
+    | .app g args =>
+      let named : Bool := match g with
+        | .id n => n.head? != some 64
+        | .sup (.id _) (.id p) => p.all (· == 39)
+        | .sub (.id _) _ => true
+        | _ => false
+      (if named && args.any (mentions v 32) then [m] else []) ++ go (g :: args)
+    | .bigop _ w lo hi b => go [lo, hi] ++ (if w == v then [] else (go [b]).map (besideOne false [w]))
+    | .int lo hi b w => go [lo, hi] ++ (if w == v then [] else (go [b]).map (besideOne false [w]))
+    | .image e w d => go [d] ++ (if w == v then [] else (go [e]).map (besideOne false [w]))
+    | .limit w t b => go [t] ++ (if w == v then [] else (go [b]).map (besideOne false [w]))
+    | .quant _ vs d b => if vs.contains v then [] else go [d] ++ (go [b]).map (besideOne true vs)
+    | .setOf p d cs => go [d] ++ (if mentions v 32 p then [] else (go (p :: cs)).map (besideOne false (names 16 p)))
+    | .setCond p cs => if mentions v 32 p then [] else (go (p :: cs)).map (besideOne false (names 16 p))
+    | .mapsto p b => if mentions v 32 p then [] else (go [b]).map (besideOne false (names 16 p))
+    | _ => go (children m)
+
 end MT
 
 namespace Math
@@ -232,6 +304,41 @@ def greekNames : List Codes :=
    w!"varphi", w!"chi", w!"psi", w!"omega", w!"Gamma", w!"Delta", w!"Theta", w!"Lambda", w!"Xi",
    w!"Pi", w!"Sigma", w!"Upsilon", w!"Phi", w!"Psi", w!"Omega", w!"ell"]
 
+/-- Whether a name has a mark that the reading joins with its letter (`Leanify/Marks.lean`): primes (`x'`), a star, a sign or a
+number above (`x^*`, `T^-`, `x^{(1)}`), a sign below (`a_+`), a hat (`hat{x}`). No command of LaTeX is such a name. -/
+def isMarked (n : Codes) : Bool :=
+  n.head? != some 64 && (n.getLast? == some 39 || n.contains 94 || n.take 4 == w!"hat{" ||
+    ((n.getLast? == some 43 || n.getLast? == some 45) && n.contains 95))
+
+/-- Such a name without its mark (a hat stays: `\hat{x}` is no letter with something after it). -/
+def markBase (n : Codes) : Codes := n.takeWhile fun c => c != 39 && c != 94 && c != 95
+
+/-- The name that a token stands for which the reading makes and no command of LaTeX is: a letter with a
+mark that the text introduces as a name (`x'`, `\lambda^*`, `Leanify/Marks.lean`), and the words of a
+value (`@the length of $`, `Natural.valueInWords`). -/
+def fusedName (n : Codes) : Option Codes :=
+  if isMarked n then some (if (markBase n).length == 1 then n else 92 :: n)
+  else if n.take 5 == w!"@the " then some n else none
+
+/-- Whether a command names a variable: a Greek letter, or a name with a mark. -/
+def isNameCmd (n : Codes) : Bool := greekNames.contains n || isMarked n
+
+/-- The name of a variable by its command: `\lambda`, `x'`. -/
+def cmdKey (n : Codes) : Codes := (fusedName n).getD (92 :: n)
+
+/-- The token of a name: `x`, `\lambda`, `x'`. -/
+def keyTok (v : Codes) : Option Tok := match v with
+  | [c] => some (.mvar c)
+  | 92 :: n => some (.cmd n)
+  | n => if isMarked n then some (.cmd n) else none
+
+/-- The ordinary operator that is kept beside a notation of the article with the same sign (`Notation.usual`):
+`@!setminus` is `\setminus`, `@!/` the sign `/`. -/
+def usualSign : Codes → Option MTok
+  | [64, 33, c] => some (.sym c)
+  | 64 :: 33 :: n => some (.cmd n)
+  | _ => none
+
 /-- Join font commands with their letters; `\mathrm{d}` is a differential. -/
 def simplify : Nat → List PTok → Option (List MTok)
   | 0, _ => none
@@ -264,7 +371,9 @@ def simplify : Nat → List PTok → Option (List MTok)
     | .finish e => (MTok.finish e :: ·) <$> simplify f ts
     | .ref _ _ => simplify f ts
     | .cmd n =>
-      if n == w!"longmapsto" then (MTok.cmd w!"mapsto" :: ·) <$> simplify f ts
+      if let some s := usualSign n then (s :: ·) <$> simplify f ts
+      else if (fusedName n).isSome then (MTok.id (cmdKey n) :: ·) <$> simplify f ts
+      else if n == w!"longmapsto" then (MTok.cmd w!"mapsto" :: ·) <$> simplify f ts
       else if n == w!"text" then
         match ts with
         | ⟨.lbrace, _, _⟩ :: rest =>
@@ -454,11 +563,163 @@ def subParts (ts : List MTok) : Option (List (List MTok) × List MTok) :=
 integers, a limit of a sequence (`n\to\infty`) over the natural numbers. -/
 def indexNames : List Codes := [w!"n", w!"m", w!"k", w!"j", w!"i", w!"N", w!"M", w!"K"]
 
+/-- The letters that name an integer where the text introduces them by a bound alone (`Let
+$n\ge2$.`, `there is $1\le k<n$ such that …`): the indices without `M` and `K`, which name
+constants there (`there is $K>0$ such that …`). -/
+def indexLetters : List Codes := [w!"n", w!"m", w!"k", w!"j", w!"i", w!"N"]
+
+/-- Such a letter, also with a subscript or primes (`n_0`, `k_j`, `n'`). -/
+def isIndexLetter (v : Codes) : Bool := indexLetters.contains (markBase v)
+
+/-- One of the `indexNames`, also with primes (`n'`). -/
+def isIndexName (v : Codes) : Bool := indexNames.contains (if isMarked v then markBase v else v)
+
+/-- The domain of a binder that is a bound alone (`Let $n\ge2$.`, `for every $a<x\le b$`): the
+text says the bound and not what the letter is, which its name then says (`isIndexLetter`: an
+integer, otherwise a real number). `$x\in[2,\infty)$` says it, and has no mark. -/
+def alone (d : MT) : MT := .app (.id w!"@bound") [d]
+
+/-- A domain without the mark of `alone`, and whether it had one. -/
+def aloneOf (d : MT) : MT × Bool :=
+  match d with
+  | .app (.id s) [x] => if s == w!"@bound" then (x, true) else (d, false)
+  | _ => (d, false)
+
+/-- The domain, below the mark of `alone`, of `x` in `for all $x$ and $y\in A$`: the words do not say whether `x` lies in the set of
+`y` too. -/
+def shared (y : Codes) : MT := .app (.id w!"@shared") [.id y]
+
+/-- The letter `y` of such a domain. -/
+def sharedWith (d : MT) : Option Codes :=
+  match d with
+  | .app (.id s) [.id y] => if s == w!"@shared" then some y else none
+  | _ => none
+
+/-- Whether the domain is a bound alone (`$x>0$`), not a letter without any domain (`for all $x$`). -/
+def boundAlone (d : MT) : Bool :=
+  let isInf (m : MT) : Bool := match m with | .id c | .neg (.id c) => c == w!"\\infty" | _ => false
+  match aloneOf d with
+  | (.id _, _) => false
+  | (.ival lo hi _ _, b) => b && !(isInf lo && isInf hi)
+  | (x, b) => b && (sharedWith x).isNone
+
+/-- The value of a numeral or a quotient of numerals: numerator and denominator. -/
+def numeralOf (m : MT) : Option (Int × Nat) :=
+  let pos (m : MT) : Option (Int × Nat) := match m with
+    | .num n => some (n, 1)
+    | .frac (.num a) (.num b) | .div (.num a) (.num b) => if b == 0 then none else some (a, b)
+    | _ => none
+  match m with
+  | .neg x => (pos x).map fun (a, b) => (-a, b)
+  | x => pos x
+
+/-- Why a bound alone does not say what its letters `vs` are, with the words to write; `none`:
+it does. An index letter is an integer, but not
+
+* in one list with a letter that is none (`$n,a>0$`);
+* `$k>0$` and `$m>0$`, which are written for real constants as well;
+* where a numeral of the bound is no integer (`$k\ge\frac12$`), or no integer is within it
+  (`$0<k<1$`);
+* without any bound (`for every $n$`).
+
+And `for all $x$ and $y\in A$` does not say what `x` is (`shared`). -/
+def aloneIssue (vs : List Codes) (d : MT) : Option Codes :=
+  if let (some y, x :: _) := (sharedWith d, vs) then
+    some (w!"the words do not say whether $" ++ x ++ w!"$ lies in the set of $" ++ y ++ w!"$ too: write for all $" ++ x ++ w!"," ++ y ++
+      w!"\\in A$, or say what $" ++ x ++ w!"$ is (for every real number $" ++ x ++ w!"$ and every $" ++ y ++ w!"\\in A$)")
+  else
+  match vs.find? isIndexLetter with
+  | none => none
+  | some v =>
+    let name := w!"$" ++ v ++ w!"$"
+    match vs.find? (!isIndexLetter ·) with
+    | some r => some (name ++ w!" names an integer and $" ++ r ++ w!"$ a real number, and one bound introduces both: give each its own (Let " ++
+        name ++ w!" be an integer and let $" ++ r ++ w!"$ be a real number …)")
+    | none =>
+      let inf : MT := .id w!"\\infty"
+      let (lo, hi, lopen, hopen) : MT × MT × Bool × Bool := match d with
+        | .interval a b => (a, b, false, false)
+        | .ival a b l h => (a, b, l, h)
+        | _ => (.neg inf, inf, true, true)
+      let say (why : Codes) : Option Codes := some (why ++ w!": say what it is (an integer " ++ name ++ w!", a real number " ++ name ++ w!")")
+      let isInf (m : MT) : Bool := match m with | .id c | .neg (.id c) => c == w!"\\infty" | _ => false
+      if isInf lo && isInf hi then some (w!"nothing says what " ++ name ++ w!" is: write an integer " ++ name ++
+        w!", or give its bound ($" ++ v ++ w!"\\ge1$)") else
+      let constant := match lo with
+        | .num 0 => lopen && isInf hi && (v.head? == some 107 || v.head? == some 109)
+        | _ => false
+      if constant then
+        some (w!"$" ++ v ++ w!">0$ alone is written for an integer and for a real constant: write $" ++ v ++
+          w!"\\ge1$ for an integer, or say a real number " ++ name) else
+      let l := numeralOf lo
+      let h := numeralOf hi
+      let whole (x : Option (Int × Nat)) : Bool := match x with
+        | some (a, b) => a % (b : Int) == 0
+        | none => true
+      if !whole l || !whole h then say (w!"the bound on " ++ name ++ w!" is no integer") else
+      match l, h with
+      | some (a, b), some (a', b') =>
+        let least := a / (b : Int) + (if lopen then 1 else 0)
+        let greatest := a' / (b' : Int) - (if hopen then 1 else 0)
+        if greatest < least then say (w!"no integer is within the bound on " ++ name) else none
+      | _, _ => none
+
 /-- The real numbers, as the domain of a set `\{1\le t\le N : φ\}` whose variable has no
 stated domain and is not an index: written `(-\infty,\infty)`, so that the reading of
 such a set knows that the text did not say `t\in\mathbb{R}` (its number of elements is
 not read, since an article that counts such `t` means integers). -/
 def unstatedReals : MT := .ival (.neg (.id w!"\\infty")) (.id w!"\\infty") true true
+
+/-- The domain of the letters `vs` that the text gives without one (`$x_i\ge0$ for all $i$`, `$f(x)\ge0$ for all $x$`): the terms
+of the formula `m` that have a letter in a subscript or as an argument say what it ranges over
+(`Elab.valueDomain`), and where they do not, `dflt`. -/
+def valueDom (dflt : MT) (vs : List Codes) (m : MT) : MT :=
+  if vs.all fun v => (MT.valueTerms v 64 m).isEmpty then dflt else .app (.id w!"@values") [dflt]
+
+/-- Such a domain with the terms of the formulas `fs` that say it, for a binder that is read apart from them, and the letters
+`later` that the same words bind after it. A letter without a domain has the mark of `alone`. -/
+def withUses (vs : List Codes) (fs : List MT) (d : MT) (later : List Codes := []) : MT :=
+  let dflt : Option MT := match d with
+    | .app (.id s) (x :: _) => if s == w!"@values" then some x else if s == w!"@bound" && !boundAlone d then some d else none
+    | _ => none
+  match dflt with
+  | some x =>
+    let uses := fs.flatMap fun m => vs.flatMap fun v => MT.valueTerms v 64 m
+    if uses.isEmpty then x else .app (.id w!"@values") (x :: .tuple (later.map .id) :: uses)
+  | none => d
+
+/-- The default and the terms of such a domain, and the letters after it. -/
+def valueUses (d : MT) : Option (MT × List MT × List Codes) :=
+  match d with
+  | .app (.id s) (dflt :: .tuple ls :: uses) => if s == w!"@values" then some (dflt, uses, ls.flatMap (MT.names 4)) else none
+  | .app (.id s) (dflt :: uses) => if s == w!"@values" then some (dflt, uses, []) else none
+  | _ => none
+
+/-- The variable of the sets of values that such a domain is read as. -/
+def valueVar : Codes := (("\\@v").toList).map Char.toNat
+
+/-- Whether two formulas are the same (`n`, `2m+1`, `n_0`, `(0,\infty)`), or two relations of formulas (`n\ge1`). -/
+def sameTerm : Nat → MT → MT → Bool
+  | 0, _, _ => false
+  | f + 1, x, y =>
+    let same (xs ys : List MT) : Bool := xs.length == ys.length && (xs.zip ys).all fun (a, b) => sameTerm f a b
+    match x, y with
+    | .num a, .num b => a == b
+    | .id a, .id b => a == b
+    | .tuple a, .tuple b | .finset a, .finset b | .conj a, .conj b | .minm a, .minm b | .maxm a, .maxm b => same a b
+    | .app g a, .app h b => sameTerm f g h && same a b
+    | .hat a, .hat b | .abs a, .abs b => sameTerm f a b
+    | .setOf p d cs, .setOf p' d' cs' => sameTerm f p p' && sameTerm f d d' && same cs cs'
+    | .setCond p cs, .setCond p' cs' => sameTerm f p p' && same cs cs'
+    | .image a v d, .image b w d' => v == w && sameTerm f a b && sameTerm f d d'
+    | .add a b, .add c d | .minus a b, .minus c d | .mul a b, .mul c d | .div a b, .div c d | .frac a b, .frac c d
+    | .sub a b, .sub c d | .sup a b, .sup c d => sameTerm f a c && sameTerm f b d
+    | .neg a, .neg b => sameTerm f a b
+    | .chain a rs, .chain b ss => sameTerm f a b && rs.length == ss.length &&
+        (rs.zip ss).all fun ((r, c), (s, d)) => r == s && sameTerm f c d
+    | .interval a b, .interval c d => sameTerm f a c && sameTerm f b d
+    | .ival a b l r, .ival c d l' r' => l == l' && r == r' && sameTerm f a c && sameTerm f b d
+    | _, _ => false
 
 def isUnstatedReals : MT → Bool
   | .ival (.neg (.id a)) (.id b) true true => a == w!"\\infty" && b == w!"\\infty"
@@ -499,13 +760,13 @@ def extrRange (conds : List MT) : Option (Codes × MT) :=
   match conds, bounds with
   | [.chain (.id v) [(.mem, dom)]], _ => some (v, dom)
   | .chain (.id v) [(.mem, dom)] :: rest, _ => some (v, .setOf (.id v) dom rest)
-  | _, some (v, d) => if indexNames.contains v then some (v, .setOf (.id v) (.id w!"\\mathbb{Z}") conds) else some (v, d)
+  | _, some (v, d) => if isIndexName v then some (v, .setOf (.id v) (.id w!"\\mathbb{Z}") conds) else some (v, d)
   | c :: _, none =>
     let v? := match c with
       | .chain (.id v) _ => some v
       | .chain _ ((_, .id v) :: _ :: _) => some v
       | _ => none
-    v?.map fun v => (v, .setOf (.id v) (.id (if indexNames.contains v then w!"\\mathbb{Z}" else w!"\\mathbb{R}")) conds)
+    v?.map fun v => (v, .setOf (.id v) (.id (if isIndexName v then w!"\\mathbb{Z}" else w!"\\mathbb{R}")) conds)
   | [], _ => none
 
 /-- A term `x\star y` of an operation symbol of the article (`opSyms`). -/
@@ -677,6 +938,345 @@ def bracketed (x : MT) (rest : List MTok) : MT :=
   match rest with
   | .sym 94 :: _ | .sym 33 :: _ => asFactor x
   | _ => x
+
+/-! ### Terms with an ellipsis
+
+`x_1+\cdots+x_n` is about the terms `x_i`, for the integers `i` from `1` to `n`. The dots leave out what the
+terms beside them show: the terms are instances of one general term, the last one written before the dots and
+the first one after them (`x_1` and `x_n`, `\frac1{n_1}` and `\frac1{n_k}`), or the last term is the general
+one (`n^2` in `1+4+9+\cdots+n^2`). The terms before the dots must be the values of the general term one after
+the other: `x_1+x_3+\dots+x_{2n-1}` is not the sum of the `x_i` from `x_3` on. This is checked with numbers
+(`Sample`), and what fails the check is not read. -/
+
+/-! The value of a formula where each letter is a fixed large number and each sequence or function a fixed
+polynomial, modulo a prime. Equal terms have equal values; two terms that differ have different values but
+for a coincidence, and a term is read by its general term, not by its value. -/
+
+namespace Sample
+
+def P : Nat := 2305843009213693951
+
+/-- `acc * b ^ e` modulo `P`. -/
+def pow : Nat → Nat → Nat → Nat → Nat
+  | 0, _, _, acc => acc
+  | f + 1, b, e, acc => if e == 0 then acc else pow f (b * b % P) (e / 2) (if e % 2 == 1 then acc * b % P else acc)
+
+def inv (x : Nat) : Nat := pow 64 x (P - 2) 1
+
+/-- A value modulo `P`, and the integer that it is, for an exponent. -/
+structure Val where
+  v : Nat
+  z : Option Int
+
+def ofInt (z : Int) : Nat := (z % (P : Int)).toNat
+
+def val (v : Nat) (z : Option Int) : Val := ⟨v % P, z.filter fun z => z.natAbs < 2 ^ 200⟩
+
+def code (c : Codes) : Nat := c.foldl (fun h x => (h * 8191 + x + 1) % P) 17
+
+/-- The value of a function without a meaning here. -/
+def mix (h : Nat) (xs : List Nat) : Val :=
+  ⟨xs.foldl (fun h x => (h * h + 1000003 * x + 97 * (x * x % P) + 12345) % P) (h % P), none⟩
+
+def eval : Nat → MT → Option Val
+  | 0, _ => none
+  | f + 1, m =>
+    let two (x y : MT) (g : Val → Val → Option Val) : Option Val := do g (← eval f x) (← eval f y)
+    let quot (x y : MT) : Option Val := two x y fun a b => if b.v == 0 then none else some ⟨a.v * inv b.v % P, none⟩
+    let prod (a b : Val) : Val := val (a.v * b.v) (do some ((← a.z) * (← b.z)))
+    match m with
+    | .num n => some (val n (some n))
+    | .id c => let k := 1000 + code c % 100003; some ⟨k, some k⟩
+    | .sub b i => two b i fun x y => some (mix 1 [x.v, y.v])
+    | .sup b e => two b e fun x y => match y.z with
+      | some z =>
+        let p := pow 200 x.v z.natAbs 1
+        if z ≥ 0 then some (val p (if z.natAbs ≤ 64 then x.z.map (· ^ z.natAbs) else none))
+        else if p == 0 then none else some ⟨inv p, none⟩
+      | none => some (mix 2 [x.v, y.v])
+    | .hat x => do some (mix 3 [(← eval f x).v])
+    | .abs x => do
+      let a ← eval f x
+      match a.z with | some z => some (val z.natAbs (some z.natAbs)) | none => some (mix 4 [a.v])
+    | .add x y => two x y fun a b => some (val (a.v + b.v) (do some ((← a.z) + (← b.z))))
+    | .minus x y => two x y fun a b => some (val (a.v + (P - b.v)) (do some ((← a.z) - (← b.z))))
+    | .neg x => do let a ← eval f x; some (val (P - a.v) (a.z.map (- ·)))
+    | .mul x y => two x y fun a b => some (prod a b)
+    | .div x y | .frac x y => quot x y
+    | .minm xs => do some (mix 6 (← xs.mapM fun x => (eval f x).map (·.v)))
+    | .maxm xs => do some (mix 7 (← xs.mapM fun x => (eval f x).map (·.v)))
+    | .tuple [x] => eval f x
+    | .tuple xs => do some (mix 8 (← xs.mapM fun x => (eval f x).map (·.v)))
+    | .app g args => do
+      let ys ← args.mapM (eval f)
+      let vs := ys.map (·.v)
+      match g, ys with
+      -- (`(n(n+1))^2`: the marker of a bracket)
+      | .id (64 :: c), [y] => if c == w!"paren" then some y else some (mix (code c) vs)
+      | .id c, _ => some (mix (code c) vs)
+      | .sub _ _, _ | .sup _ _, _ | .hat _, _ | .app _ _, _ => do some (mix 5 ((← eval f g).v :: vs))
+      -- (`n(n+1)` with a number for `n`: a product)
+      | _, [y] => do some (prod (← eval f g) y)
+      | _, _ => none
+    | _ => none
+
+/-- Whether the letter `v` stands in subscripts and in arguments of functions only. -/
+def indexOnly (v : Codes) : Nat → MT → Bool
+  | 0, _ => false
+  | f + 1, m =>
+    let go := indexOnly v f
+    match m with
+    | .num _ => true
+    | .id n => n != v
+    | .sub b _ => go b
+    | .sup b e => go b && go e
+    | .hat x | .abs x | .neg x => go x
+    | .add x y | .minus x y | .mul x y | .div x y | .frac x y => go x && go y
+    | .app (.id (64 :: _)) args => args.all go
+    | .app (.id g) _ => g != v
+    | .app g args => go g && args.all go
+    | .tuple xs => xs.all go
+    | _ => false
+
+end Sample
+
+/-- Is `t` an ellipsis (`\cdots`, `\dots`, `\ldots`)? -/
+def isDots (t : MTok) : Bool := t == .cmd w!"cdots" || t == .cmd w!"dots" || t == .cmd w!"ldots"
+
+/-- The items of a formula: single tokens, and braced groups (a group of one token is
+that token). -/
+def items : Nat → List MTok → List (List MTok)
+  | 0, _ => []
+  | _ + 1, [] => []
+  | f + 1, .lb :: ts =>
+    match untilClose (ts.length + 1) 0 [] ts with
+    | some (inner, after) => (if inner.length == 1 then inner else .lb :: inner ++ [.rb]) :: items f after
+    | none => [.lb] :: items f ts
+  | f + 1, t :: ts => [t] :: items f ts
+
+/-- The inside of a braced group, or the tokens. -/
+def unbrace (ts : List MTok) : List MTok :=
+  match ts with
+  | .lb :: r => match r.reverse with
+    | .rb :: r' => r'.reverse
+    | _ => ts
+  | _ => ts
+
+/-- The term that the item lists are instances of, item by item: the template, with the
+index `v` where they differ, and the pairs of what stands there. -/
+def antiUnifyItems (v : Codes) : Nat → List (List MTok × List MTok) →
+    Option (List MTok × List (List MTok × List MTok))
+  | 0, _ => none
+  | _ + 1, [] => some ([], [])
+  | f + 1, (p, q) :: rest => do
+    let (t, ds) ← antiUnifyItems v f rest
+    if p == q then some (p ++ t, ds) else
+    match p, q with
+    | .lb :: _, .lb :: _ =>
+      let ia := items (p.length + 1) (unbrace p)
+      let ib := items (q.length + 1) (unbrace q)
+      if ia.length != ib.length then some ([.lb, .id v, .rb] ++ t, (p, q) :: ds) else do
+      let (t', ds') ← antiUnifyItems v f (ia.zip ib)
+      some ([.lb] ++ t' ++ [.rb] ++ t, ds' ++ ds)
+    | _, _ => some ([.lb, .id v, .rb] ++ t, (p, q) :: ds)
+
+/-- The term that `a` and `b` are instances of: the template, with the index `v` where they
+differ, and the pairs of what stands there in `a` and in `b`. -/
+def antiUnify (v : Codes) (a b : List MTok) : Option (List MTok × List (List MTok × List MTok)) :=
+  let ia := items (a.length + 1) a
+  let ib := items (b.length + 1) b
+  if ia.length != ib.length then some ([.lb, .id v, .rb], [(a, b)])
+  else antiUnifyItems v (2 * (a.length + b.length) + 4) (ia.zip ib)
+
+/-- The depth of brackets before each token. -/
+def depths (ts : List MTok) : List Int :=
+  (ts.foldl (fun (acc : List Int × Int) t =>
+    let d := acc.2
+    let d' := match t with
+      | .lb | .setl | .sym 40 | .sym 91 | .begin _ => d + 1
+      | .rb | .setr | .sym 41 | .sym 93 | .finish _ => d - 1
+      | _ => d
+    (d :: acc.1, d')) ([], 0)).1.reverse
+
+/-- The general term and the bounds of `a ⋯ b`, with a fresh index: the place where the two differ. -/
+def instances (all a b : List MTok) : Option (Codes × List MTok × List MTok × List MTok) := do
+  let ids := all.filterMap fun t => match t with | .id c => some c | _ => none
+  let v ← [w!"i", w!"j", w!"l", w!"r", w!"s", w!"t"].find? (!ids.contains ·)
+  let (tmpl, ds) ← antiUnify v a b
+  let (lo, hi) ← ds.head?
+  let lo := unbrace lo
+  let hi := unbrace hi
+  if lo.isEmpty || hi.isEmpty || !ds.all (fun (p, q) => unbrace p == lo && unbrace q == hi) then none else
+  some (v, tmpl, lo, hi)
+
+/-- The inside of a formula that is one pair of parentheses. -/
+def unparen (ts : List MTok) : List MTok :=
+  match ts with
+  | .sym 40 :: r => match r.reverse with
+    | .sym 41 :: r' => if (depths r'.reverse).all (0 ≤ ·) then r'.reverse else ts
+    | _ => ts
+  | _ => ts
+
+/-- The number that the digits name. -/
+def numOf (ts : List MTok) : Option Nat :=
+  if ts.isEmpty then none else ts.foldlM (fun n t => match t with | .digit d => some (10 * n + d) | _ => none) 0
+
+def numToks (n : Nat) : List MTok := (Nat.toDigits 10 n).map fun c => .digit (c.toNat - 48)
+
+def isLetter (t : MTok) : Bool := match t with
+  | .id [_] => true
+  | .cmd n => greekNames.contains n
+  | _ => false
+
+/-- An index in its simplest form: a letter, a number, `n+1`, `n-1`. -/
+def simpleIndex (ts : List MTok) : Bool := (numOf ts).isSome || match ts with
+  | [t] => isLetter t
+  | t :: .sym s :: r => isLetter t && (s == 43 || s == 45) && (numOf r).isSome
+  | _ => false
+
+/-- What terms with an ellipsis are: how many of the terms before the dots belong to them (from the last one
+back), the general term `tmpl` with its index `v`, and the first and the last index. `down`: they are written
+from the last index to the first (`n+(n-1)+\dots+1`). -/
+structure Pattern where
+  count : Nat
+  v : Codes
+  tmpl : List MTok
+  lo : List MTok
+  hi : List MTok
+  down : Bool
+
+/-- The index at which `t` is an instance of the general term `tmpl` that `a` is one of. -/
+def instanceIndex (v : Codes) (tmpl t a : List MTok) : Option (List MTok) := do
+  let (tmpl', ds) ← antiUnify v t a
+  let (p, _) ← ds.head?
+  if tmpl' == tmpl && ds.all (fun d => unbrace d.1 == unbrace p) then some (unparen (unbrace p)) else none
+
+/-- Terms `shown, …, last` by the general term of which the last one before the dots and `last` are
+instances. The terms before are its values at the indices before, or they are other terms (`y+x_1+\dots+x_n`).
+`isSet`: of `\{…\}`, where one term before the dots is enough to say that the integers are meant. -/
+def patternEnds (parse : List MTok → Option MT) (isSet : Bool) (all : List MTok) (shown : List (List MTok)) (last : List MTok) :
+    Option Pattern := do
+  let a ← shown.getLast?
+  let (v, tmpl, lo, hi) ← instances all a last
+  let lo := unparen lo
+  let hi := unparen hi
+  let bare := tmpl == [.lb, .id v, .rb]
+  let prev := shown.dropLast.reverse
+  let t ← parse tmpl
+  let l ← parse lo
+  let _ ← parse hi
+  let value (m : MT) : Option Nat := (Sample.eval 64 m).map (·.v)
+  let back (down : Bool) (m : Nat) : MT := match l with
+    | .num k => if down then .num (k + m) else if m ≤ k then .num (k - m) else .neg (.num (m - k))
+    | _ => if down then .add l (.num m) else .minus l (.num m)
+  let same (down : Bool) (x : List MTok × Nat) : Bool :=
+    (match (parse x.1).bind value, value (MT.substId v (back down (x.2 + 1)) 64 t) with
+      | some p, some q => p == q
+      | _, _ => false) ||
+    -- (a term without a value here: by its index)
+    (match numOf lo, (instanceIndex v tmpl x.1 a).bind numOf with
+      | some k, some i => i == k + x.2 + 1 && down || i + x.2 + 1 == k && !down
+      | _, _ => false)
+  let count (down : Bool) : Nat := (prev.zipIdx.takeWhile (same down)).length
+  let down : Bool := match numOf lo, numOf hi with
+    | some k, some m => m < k
+    | none, some _ => true
+    | _, none => !prev.isEmpty && count false == 0 && count true > 0
+  let c := count down
+  -- (a term before that is one of the same kind and not the next one: another step)
+  if (prev[c]?).any fun p => bare || (instanceIndex v tmpl p a).isSome then none
+  -- (one term before the dots does not show the step: `1+\dots+n^2`)
+  if c == 0 && !isSet && !(simpleIndex lo && simpleIndex hi) && !(Sample.indexOnly v 64 t) &&
+      !((numOf lo).isNone && simpleIndex lo && hi.all fun x => isDigitTok x || isLetter x || x == .sym 43 || x == .sym 45) then none
+  let first : List MTok ← if c == 0 then some lo else match numOf lo with
+    | some k => if down then some (numToks (k + c)) else if c ≤ k then some (numToks (k - c)) else none
+    | none => some (((prev[c - 1]?).bind fun p => instanceIndex v tmpl p a).getD (lo ++ [.sym (if down then 43 else 45)] ++ numToks c))
+  some (if down then ⟨c + 1, v, tmpl, hi, first, true⟩ else ⟨c + 1, v, tmpl, first, hi, false⟩)
+
+/-- Terms `shown, …, last` (two at least before the dots) by a term that is the general one: the last one,
+`1+3+5+\dots+(2n-1)`, with a letter that the others do not have, or the first one, `n^2+(n-1)^2+\dots+1`. -/
+def patternTerm (parse : List MTok → Option MT) (all : List MTok) (shown : List (List MTok)) (last : List MTok) :
+    Option Pattern := do
+  if shown.length < 2 then none
+  let value (m : MT) : Option Nat := (Sample.eval 64 m).map (·.v)
+  let ids := all.filterMap fun t => match t with | .id c => some c | _ => none
+  let v ← [w!"i", w!"j", w!"l", w!"r", w!"s", w!"t"].find? (!ids.contains ·)
+  let vals ← shown.mapM fun t => (parse t).bind value
+  let own (g : List MTok) (others : List (List MTok)) : Option Codes :=
+    match (g.filterMap fun t => match t with | .id [c] => some [c] | _ => none).eraseDups.filter fun c => !others.any (·.contains (.id c)) with
+    | [n] => some n
+    | _ => none
+  let general (g : List MTok) (n : Codes) : List MTok := g.map fun t => if t == .id n then .id v else t
+  let up : Option Pattern := do
+    let n ← own last shown
+    let t ← parse last
+    let at_ (k : Nat) : Option Nat := value (MT.substId n (.num k) 64 t)
+    let [k] := [0, 1, 2, 3].filter fun k => vals.zipIdx.all fun (x, i) => at_ (k + i) == some x | none
+    some ⟨shown.length, v, general last n, numToks k, [.id n], false⟩
+  up <|> do
+    let g ← shown.head?
+    let n ← own g [last]
+    let t ← parse g
+    let x ← (parse last).bind value
+    if !(vals.zipIdx.all fun (x, i) => value (MT.substId n (.minus (.id n) (.num i)) 64 t) == some x) then none
+    let [k] := [0, 1, 2, 3].filter fun k => value (MT.substId n (.num k) 64 t) == some x | none
+    some ⟨shown.length, v, general g n, numToks k, [.id n], true⟩
+
+/-- Whether `next`, the term after the last one, agrees with the general term: it is another term
+(`x_1+\dots+x_n+y`), or the one with the next index (`x_1+\dots+x_{n-1}+x_n`). `x_{2n-1}+\dots+x_3+x_1` shows
+other steps. -/
+def followsLast (parse : List MTok → Option MT) (p : Pattern) (last next : List MTok) : Bool :=
+  let bare := p.tmpl == [.lb, .id p.v, .rb]
+  let near := (numOf (unparen next)).isSome || next.any fun t => isLetter t && last.contains t
+  if bare && !near then true else
+  match instanceIndex p.v p.tmpl next last with
+  | none => true
+  | some i =>
+    let value (m : MT) : Option Nat := (Sample.eval 64 m).map (·.v)
+    let l := if p.down then p.lo else p.hi
+    match parse i, parse l with
+    | some i, some l => match value i, value (if p.down then .minus l (.num 1) else .add l (.num 1)) with
+      | some a, some b => a == b
+      | _, _ => false
+    | _, _ => false
+
+/-- What the terms `shown`, the dots and `last` are, if the terms written show it. `comm`: the order of the
+terms does not matter (a sum, a set). `next`: the term after `last`. -/
+def pattern (parse : List MTok → Option MT) (isSet comm : Bool) (all : List MTok) (shown : List (List MTok)) (last : List MTok)
+    (next : Option (List MTok) := none) : Option Pattern := do
+  let p ← patternEnds parse isSet all shown last <|> patternTerm parse all shown last
+  -- (one term before the dots does not show the step; one after the last term may)
+  if p.count == 1 && next.any fun t => !followsLast parse p last t then none
+  -- (a product from the last factor to the first one: of numbers)
+  if p.down && !comm && p.tmpl.any (fun t => isLetter t && t != .id p.v) then none
+  some p
+
+/-- The variables of a quantifier, `x,y\in`: their names and the tokens after `\in`. -/
+def quantVars : List MTok → Option (List Codes × List MTok)
+  | .id v :: .sym 44 :: rest => do let (vs, r) ← quantVars rest; some (v :: vs, r)
+  | .id v :: .cmd i :: rest => if i == w!"in" then some ([v], rest) else none
+  | _ => none
+
+/-- The quantifier that a condition of a set begins with, `\exists e\in`, `\forall x,y\in`: whether it is about all, its variables
+and the tokens after `\in`. -/
+def quantHead : List MTok → Option (Bool × List Codes × List MTok)
+  | .cmd q :: rest => if q == w!"forall" || q == w!"exists" then (quantVars rest).map fun (vs, r) => (q == w!"forall", vs, r) else none
+  | _ => none
+
+/-- The quantifier after a condition of a set, `v\in e\text{ for some }e\in F`, `f(x,y)>0\ \forall y\in B`. -/
+def quantAfter : List MTok → Option (Bool × List Codes × List MTok)
+  | .text p :: .text q :: rest =>
+    if p != w!"for" then none
+    else if q == w!"some" then (quantVars rest).map fun (vs, r) => (false, vs, r)
+    else if q == w!"all" || q == w!"every" || q == w!"each" then (quantVars rest).map fun (vs, r) => (true, vs, r)
+    else none
+  | .cmd q :: rest => if q == w!"forall" then (quantVars rest).map fun (vs, r) => (true, vs, r) else none
+  | _ => none
+
+/-- The conditions of a set as the body of a quantifier. -/
+def condBody : List MT → MT
+  | [c] => c
+  | cs => .conj cs
 
 /-- One structurally recursive parser with explicit modes (kernel-reducible). -/
 def run : Nat → Mode → List MTok → R
@@ -872,30 +1472,23 @@ def run : Nat → Mode → List MTok → R
     | .setl :: rest =>
       setBuilder f rest <|>
       (do
-        -- an interval of integers, `\{1,\dots,n\}`, `\{0,1,\ldots,n\}`: the integers from the
-        -- first to the last (a second element, if written, is the one after the first)
+        -- `\{1,\dots,n\}`, `\{0,1,\ldots,n\}`: the integers from the first to the last;
+        -- `\{x_1,\dots,x_n\}`, `\{2,4,\dots,2n\}`: the values of the general term (`pattern`)
         let (inner, r1) ← untilSetr (rest.length + 1) 0 [] rest
-        let dots (t : MTok) : Bool := t == .cmd w!"dots" || t == .cmd w!"ldots" || t == .cmd w!"cdots" ||
-          t == .cmd w!"dotsc" || t == .cmd w!"dotso"
-        let (first, second, last) ← match topCommas (inner.length + 1) 0 [] inner [] with
-          | [a, [d], b] => if dots d then some (a, none, b) else none
-          | [a, a2, [d], b] => if dots d then some (a, some a2, b) else none
+        let parts := topCommas (inner.length + 1) 0 [] inner []
+        let dots (t : List MTok) : Bool := match t with | [d] => isDots d || d == .cmd w!"dotsc" || d == .cmd w!"dotso" | _ => false
+        if parts.length < 3 || !(parts[parts.length - 2]?).any dots then none
+        let parse (ts : List MTok) : Option MT := match run f (.additive false) ts with
+          | some (m, []) => some m
           | _ => none
-        let (lo, ra) ← run f (.additive false) first
-        let (hi, rb) ← run f (.additive false) last
-        if !ra.isEmpty || !rb.isEmpty then none
-        let next : Bool ← match second with
-          | none => some true
-          | some s2 => do
-            let (m, rc) ← run f (.additive false) s2
-            if !rc.isEmpty then none
-            match lo, m with
-            | .num a, .num b => some (b == a + 1)
-            -- (`\{a,a+1,\dots,b\}`: the first, written again, and `+1`)
-            | _, _ => some (s2 == first ++ [.sym 43, .digit 1])
-        if !next then none
-        some (.setOf (.id intervalVar) (.id w!"\\mathbb{Z}") [.chain lo [(.le, .id intervalVar), (.le, hi)]], r1)) <|>
-      (do
+        let shown := parts.take (parts.length - 2)
+        let p ← pattern parse true true inner shown (← parts.getLast?)
+        if p.count != shown.length then none
+        let lo ← parse p.lo
+        let hi ← parse p.hi
+        let over (v : Codes) : MT := .setOf (.id v) (.id w!"\\mathbb{Z}") [.chain lo [(.le, .id v), (.le, hi)]]
+        let t ← parse p.tmpl
+        some (if p.tmpl == [.lb, .id p.v, .rb] then over intervalVar else .image t p.v (over p.v), r1)) <|>      (do
         -- a finite set `\{0,2\}`
         let (m, r1) ← run f (.list 125 []) rest
         match m with
@@ -1158,7 +1751,7 @@ def run : Nat → Mode → List MTok → R
           -- to infinity
           let (body, r1) ← run f (.product false) rest
           let [v] := (subLetters 50 body).eraseDups | none
-          if !indexNames.contains v then none
+          if !isIndexName v then none
           some (.limit v (.id w!"\\infty") body, r1)
       else if n == w!"binom" || n == w!"tbinom" || n == w!"dbinom" then do
         let (a, r1) ← run f .group rest
@@ -1170,6 +1763,11 @@ def run : Nat → Mode → List MTok → R
         let (a, r1) ← run f .group rest
         let (b, r2) ← run f .group r1
         some (.app (.id w!"@son") [.mapsto (.tuple [.id [85], .id [86]]) (.limp a b)], r2)
+      else if n == w!"@on" then do
+        -- `$f\ge0$ on $D$` (`Natural.onStep`): the relation between the values at every point of `D`
+        let (a, r1) ← run f .group rest
+        let (b, r2) ← run f .group r1
+        some (.app (.id w!"@on") [a, b], r2)
       else if n == w!"lVert" then
         (do
           -- `\lVert T|_{A}\rVert`: the norm of an operator on a class of functions
@@ -1333,15 +1931,40 @@ def run : Nat → Mode → List MTok → R
     | .sym 43 :: rest => some (.id [43], rest)
     | _ => none
   | _ + 1, .args acc, ts => some (.tuple acc.reverse, ts)
-  | f + 1, .list close acc, ts => do
-    let (x, r1) ← run f .top ts
-    match r1 with
-    | .sym 44 :: r2 => run f (.list close (x :: acc)) r2
-    | t :: r2 =>
-      if (close == 41 && t == .sym 41) || (close == 125 && t == .setr) || (close == 0 && t == .rb) then
-        some (MT.conj (x :: acc).reverse, r2)
-      else none
-    | [] => none
+  | f + 1, .list close acc, ts =>
+    match (if close == 125 then quantHead ts else none) with
+    -- a condition of a set that begins with a quantifier, `\{v\in V : \exists e\in F,\ v\in e\}`: as in a formula (`logic`), its
+    -- domain ends at the first `:` or `,` (or the next quantifier), and the conditions after it are its body; after `\forall` one
+    -- condition, since a second one could also stand outside of it
+    | some (isAll, vs, r) => do
+      let (dom, r1) ← run f (.additive false) r
+      let r2 ← match r1 with
+        | .sym 44 :: r' | .sym 58 :: r' => some r'
+        | t :: _ => if t == .cmd w!"exists" || t == .cmd w!"forall" then some r1 else none
+        | [] => none
+      let (body, r3) ← run f (.list 125 []) r2
+      match body with
+      | .conj cs => if isAll && cs.length > 1 then none else some (MT.conj ((MT.quant isAll vs dom (condBody cs)) :: acc).reverse, r3)
+      | _ => none
+    | none => do
+      let (x, r1) ← run f .top ts
+      match (if close == 125 then quantAfter r1 else none) with
+      -- the quantifier after the conditions: `for some` is about all of them, `for all` about the one that it follows, which is
+      -- then the only one
+      | some (isAll, vs, r) => do
+        let (dom, r2) ← run f (.additive false) r
+        if isAll && !acc.isEmpty then none else
+        match r2 with
+        | .setr :: r3 => some (MT.conj [MT.quant isAll vs dom (condBody (x :: acc).reverse)], r3)
+        | _ => none
+      | none =>
+      match r1 with
+      | .sym 44 :: r2 => run f (.list close (x :: acc)) r2
+      | t :: r2 =>
+        if (close == 41 && t == .sym 41) || (close == 125 && t == .setr) || (close == 0 && t == .rb) then
+          some (MT.conj (x :: acc).reverse, r2)
+        else none
+      | [] => none
   | f + 1, .casesRows acc, ts =>
     match ts with
     | .finish e :: rest => if e == w!"cases" then some (.cases acc.reverse, rest) else none
@@ -1546,7 +2169,7 @@ where
       let (conds, r3) ← run g (.list 125 []) r2
       match conds with
       | .conj cs =>
-        some (.setOf (.id v) (if indexNames.contains v then .id w!"\\mathbb{Z}" else unstatedReals) (c :: cs), r3)
+        some (.setOf (.id v) (if isIndexName v then .id w!"\\mathbb{Z}" else unstatedReals) (c :: cs), r3)
       | _ => none) <|> do
       -- `{pat ∈ dom : conds}` or `{elem : v ∈ dom}`
       let (head, r1) ← run g (.additive false) ts
@@ -1654,12 +2277,6 @@ def quantVarKey : List MTok → Option Codes
       let ns ← parts.mapM fun p => match p with | [.id n] => some n | _ => none
       if ns.length < 2 then none
       some (k ++ [95, 123] ++ (ns.intersperse [44]).flatten ++ [125])
-  | _ => none
-
-/-- The variables of a quantifier, `x,y\in`: their names and the tokens after `\in`. -/
-def quantVars : List MTok → Option (List Codes × List MTok)
-  | .id v :: .sym 44 :: rest => do let (vs, r) ← quantVars rest; some (v :: vs, r)
-  | .id v :: .cmd i :: rest => if i == w!"in" then some ([v], rest) else none
   | _ => none
 
 /-- The whole token list as one chain (or term). -/
@@ -1794,108 +2411,122 @@ and the last term are instances of; `a_1<\cdots<a_m` says that each term is less
 next. The terms must differ in one place only, the index (`x_1` and `x_n`; `\frac1{n_1}` and
 `\frac1{n_k}`; `x_0` and `x_{N-1}`). -/
 
-/-- Is `t` an ellipsis (`\cdots`, `\dots`, `\ldots`)? -/
-def isDots (t : MTok) : Bool := t == .cmd w!"cdots" || t == .cmd w!"dots" || t == .cmd w!"ldots"
-
-/-- The items of a formula: single tokens, and braced groups (a group of one token is
-that token). -/
-def items : Nat → List MTok → List (List MTok)
-  | 0, _ => []
-  | _ + 1, [] => []
-  | f + 1, .lb :: ts =>
-    match untilClose (ts.length + 1) 0 [] ts with
-    | some (inner, after) => (if inner.length == 1 then inner else .lb :: inner ++ [.rb]) :: items f after
-    | none => [.lb] :: items f ts
-  | f + 1, t :: ts => [t] :: items f ts
-
-/-- The inside of a braced group, or the tokens. -/
-def unbrace (ts : List MTok) : List MTok :=
-  match ts with
-  | .lb :: r => match r.reverse with
-    | .rb :: r' => r'.reverse
-    | _ => ts
-  | _ => ts
-
-/-- The term that the item lists are instances of, item by item: the template, with the
-index `v` where they differ, and the pairs of what stands there. -/
-def antiUnifyItems (v : Codes) : Nat → List (List MTok × List MTok) →
-    Option (List MTok × List (List MTok × List MTok))
-  | 0, _ => none
-  | _ + 1, [] => some ([], [])
-  | f + 1, (p, q) :: rest => do
-    let (t, ds) ← antiUnifyItems v f rest
-    if p == q then some (p ++ t, ds) else
-    match p, q with
-    | .lb :: _, .lb :: _ =>
-      let ia := items (p.length + 1) (unbrace p)
-      let ib := items (q.length + 1) (unbrace q)
-      if ia.length != ib.length then some ([.lb, .id v, .rb] ++ t, (p, q) :: ds) else do
-      let (t', ds') ← antiUnifyItems v f (ia.zip ib)
-      some ([.lb] ++ t' ++ [.rb] ++ t, ds' ++ ds)
-    | _, _ => some ([.lb, .id v, .rb] ++ t, (p, q) :: ds)
-
-/-- The term that `a` and `b` are instances of: the template, with the index `v` where they
-differ, and the pairs of what stands there in `a` and in `b`. -/
-def antiUnify (v : Codes) (a b : List MTok) : Option (List MTok × List (List MTok × List MTok)) :=
-  let ia := items (a.length + 1) a
-  let ib := items (b.length + 1) b
-  if ia.length != ib.length then some ([.lb, .id v, .rb], [(a, b)])
-  else antiUnifyItems v (2 * (a.length + b.length) + 4) (ia.zip ib)
-
-/-- The template and the bounds of `a ⋯ b`, with a fresh index. -/
-def instances (all a b : List MTok) : Option (Codes × List MTok × List MTok × List MTok) := do
-  let ids := all.filterMap fun t => match t with | .id c => some c | _ => none
-  let v ← [w!"i", w!"j", w!"l", w!"r", w!"s", w!"t"].find? (!ids.contains ·)
-  let (tmpl, ds) ← antiUnify v a b
-  let (lo, hi) ← ds.head?
-  let lo := unbrace lo
-  let hi := unbrace hi
-  if lo.isEmpty || hi.isEmpty || !ds.all (fun (p, q) => unbrace p == lo && unbrace q == hi) then none else
-  some (v, tmpl, lo, hi)
-
-/-- The depth of brackets before each token. -/
-def depths (ts : List MTok) : List Int :=
-  (ts.foldl (fun (acc : List Int × Int) t =>
-    let d := acc.2
-    let d' := match t with
-      | .lb | .setl | .sym 40 | .sym 91 | .begin _ => d + 1
-      | .rb | .setr | .sym 41 | .sym 93 | .finish _ => d - 1
-      | _ => d
-    (d :: acc.1, d')) ([], 0)).1.reverse
-
-/-- `X+\cdots+Y` (and `X\cdot\cdots\cdot Y`) as `\sum_{i=lo}^{hi}(T)` (`\prod`): the first such
-ellipsis outside brackets. -/
-def sumEllipsis (ts : List MTok) : Option (List MTok) := do
+/-- `x_1+\cdots+x_n`, `x_1\cdot\cdots\cdot x_n`, `A_1\cup\dots\cup A_n` as `\sum_{i=1}^{n}(x_i)` (`\prod`, `\bigcup`): the
+first such ellipsis outside brackets, then inside them (`\operatorname{Var}(X_1+\cdots+X_n)`). -/
+def sumEllipsis (parse : List MTok → Option MT) (ts : List MTok) : Option (List MTok) := do
   let ds := depths ts
   let n := ts.length
   let at_ (k : Nat) : MTok := ts.getD k (.sym 0)
-  -- (outside brackets first; then inside them, `\operatorname{Var}(X_1+\cdots+X_n)`)
-  let isEll (k : Nat) : Bool := isDots (at_ (k + 1)) &&
-      ((at_ k == .sym 43 && at_ (k + 2) == .sym 43) || (at_ k == .cmd w!"cdot" && at_ (k + 2) == .cmd w!"cdot"))
+  let ops : List (MTok × Codes) := [(.sym 43, w!"sum"), (.cmd w!"cdot", w!"prod"), (.cmd w!"cup", w!"bigcup"), (.cmd w!"cap", w!"bigcap")]
+  let isEll (k : Nat) : Bool := isDots (at_ (k + 1)) && at_ (k + 2) == at_ k && ops.any (·.1 == at_ k)
   let k ← (List.range n).find? (fun k => ds.getD k 1 == 0 && isEll k) <|> (List.range n).find? isEll
   let d0 := ds.getD k 0
-  let isSum := at_ k == .sym 43
-  let boundary (t : MTok) : Bool :=
-    t == .sym 43 || t == .sym 45 || t == .sym 44 || (relOf t).isSome || t == .cmd w!"quad" ||
-      t == .cmd w!"qquad" || isCmdIn wConnectives t || (!isSum && t == .cmd w!"cdot")
+  let op := at_ k
+  let big ← ops.lookup op
+  let boundary (t : MTok) : Bool := t != op &&
+    (t == .sym 43 || t == .sym 45 || t == .sym 44 || (relOf t).isSome || t == .cmd w!"quad" ||
+      t == .cmd w!"qquad" || isCmdIn wConnectives t || t == .cmd w!"cup" || t == .cmd w!"cap" || t == .cmd w!"setminus")
   let isClose (t : MTok) : Bool := match t with
     | .rb | .setr | .sym 41 | .sym 93 | .finish _ => true
     | _ => false
   -- (the group of the ellipsis: from after its opening bracket to before its closing one)
   let start := ((List.range k).filter fun j => (ds.getD j 1 == d0 && boundary (at_ j)) || ds.getD j 1 < d0).getLast?.map (· + 1) |>.getD 0
-  let stop := ((List.range n).find? fun j => k + 2 < j && ds.getD j 1 == d0 && (boundary (at_ j) || isClose (at_ j))).getD n
-  let a := (ts.take k).drop start
-  let b := (ts.take stop).drop (k + 3)
-  let (v, tmpl, lo, hi) ← instances ts a b
-  let op := if isSum then w!"sum" else w!"prod"
-  some (ts.take start ++ [.cmd op, .sym 95, .lb, .id v, .sym 61] ++ lo ++ [.rb, .sym 94, .lb] ++ hi ++
-    [.rb, .sym 40] ++ tmpl ++ [.sym 41] ++ ts.drop stop)
+  -- (`y-x_1+\dots+x_n`: the sign is of the first term alone)
+  if op == .sym 43 && start ≥ 1 && at_ (start - 1) == .sym 45 then none
+  let stop := ((List.range n).find? fun j => k + 2 < j && ds.getD j 1 == d0 && (boundary (at_ j) || at_ j == op || isClose (at_ j))).getD n
+  let shown := splitOuter op (k + 1) 0 [] ((ts.take k).drop start) []
+  let next : Option (List MTok) := if at_ stop != op then none else
+    let e := ((List.range n).find? fun j => stop < j && ds.getD j 1 == d0 && (boundary (at_ j) || at_ j == op || isClose (at_ j))).getD n
+    some ((ts.take e).drop (stop + 1))
+  let p ← pattern parse false (op != .cmd w!"cdot") ts shown ((ts.take stop).drop (k + 3)) next
+  let from_ := start + (((shown.take (shown.length - p.count)).map (·.length + 1)).foldl (· + ·) 0)
+  let body := [.cmd big, .sym 95, .lb, .id p.v, .sym 61] ++ p.lo ++ [.rb, .sym 94, .lb] ++ p.hi ++ [.rb]
+  let body := if op == .sym 43 then body ++ [.sym 40] ++ p.tmpl ++ [.sym 41]
+    -- (one group: what follows a product is no part of its term)
+    else if op == .cmd w!"cdot" then [.lb] ++ body ++ [.sym 40] ++ p.tmpl ++ [.sym 41, .rb]
+    else [.lb] ++ body ++ p.tmpl ++ [.rb]
+  some (ts.take from_ ++ body ++ ts.drop stop)
+
+/-- The first factor of a product without signs, and what follows it: a number, a letter, a group in brackets, a
+fraction, with its scripts. -/
+def firstFactor (ts : List MTok) : Option (List MTok × List MTok) := do
+  let n := ts.length
+  let ds := depths ts
+  -- (the end of the group that begins at `i`)
+  let close (i : Nat) : Option Nat := (List.range n).find? fun j => i < j && ds.getD (j + 1) (if j + 1 == n then 0 else 1) == ds.getD i 0
+  let group (i : Nat) : Option Nat := match ts[i]? with
+    | some .lb => (close i).map (· + 1)
+    | some _ => some (i + 1)
+    | none => none
+  let base ← match ts with
+    | .digit _ :: _ => some (ts.takeWhile isDigitTok).length
+    | .id _ :: _ => some 1
+    | .lb :: _ | .sym 40 :: _ => (close 0).map (· + 1)
+    | .cmd c :: _ =>
+      if c == w!"frac" || c == w!"binom" then do group (← group 1)
+      else if greekNames.contains c then some 1 else none
+    | _ => none
+  let rec scripts : Nat → Nat → Option Nat
+    | 0, i => some i
+    | f + 1, i => match ts[i]? with
+      | some (.sym 95) | some (.sym 94) => do scripts f (← group (i + 1))
+      | some (.sym 33) => scripts f (i + 1)
+      | _ => some i
+  let e ← scripts n base
+  some (ts.take e, ts.drop e)
+
+/-- The factors of a product, without the signs `\cdot` between them, each with its place. -/
+def factorsOf : Nat → Nat → List MTok → Option (List (Nat × List MTok))
+  | 0, _, _ => none
+  | _ + 1, _, [] => some []
+  | f + 1, i, ts => do
+    let (a, r) ← firstFactor ts
+    let (r, d) := match r with | .cmd c :: r' => if c == w!"cdot" && !r'.isEmpty then (r', 1) else (r, 0) | _ => (r, 0)
+    some ((i, a) :: (← factorsOf f (i + a.length + d) r))
+
+/-- `x_1\cdots x_n`, `x_1x_2\dots x_n`, `n(n-1)\cdots(n-k+1)`, `1\cdot3\cdot5\cdots(2n-1)`: a product with dots and
+without a sign beside them. -/
+def factorEllipsis (parse : List MTok → Option MT) (ts : List MTok) : Option (List MTok) := do
+  let ds := depths ts
+  let n := ts.length
+  let at_ (k : Nat) : MTok := ts.getD k (.sym 0)
+  let ends (t : MTok) : Bool := isLetter t || isDigitTok t || t == .rb || t == .sym 41 || t == .sym 33 || (match t with | .id _ => true | _ => false)
+  let begins (t : MTok) : Bool := isLetter t || isDigitTok t || t == .lb || t == .sym 40 || t == .cmd w!"frac" || (match t with | .id _ => true | _ => false)
+  let k ← (List.range n).find? fun k => k ≥ 1 && isDots (at_ k) && ends (at_ (k - 1)) && begins (at_ (k + 1))
+  let d0 := ds.getD k 0
+  let start := ((List.range k).filter fun j => ds.getD j 1 < d0 || (ds.getD j 1 == d0 && !(at_ j == .cmd w!"cdot" || at_ j == .cmd w!"frac" ||
+    at_ j == .cmd w!"binom" || begins (at_ j) || ends (at_ j) || at_ j == .sym 95 || at_ j == .sym 94))).getLast?.map (· + 1) |>.getD 0
+  -- (`a_{i_1\dots i_k}`: indices side by side, no product)
+  if start ≥ 2 && at_ (start - 1) == .lb && at_ (start - 2) == .sym 95 then none
+  let before ← factorsOf (n + 1) start ((ts.take k).drop start)
+  let after' := ts.drop (k + 1)
+  -- (terms of `r` factors, `a_1b_1\cdots a_nb_n`, `f(x_1)\cdots f(x_n)`)
+  let try_ (r : Nat) : Option (List MTok) := do
+    let rec firsts : Nat → List MTok → Option (List MTok)
+      | 0, _ => some []
+      | m + 1, ts => do
+        let (a, rest) ← firstFactor ts
+        some (a ++ (← firsts m rest))
+    let last ← firsts r after'
+    let m := before.length / r
+    if m == 0 then none
+    let own := before.drop (before.length - m * r)
+    let shown := (List.range m).map fun j => (((own.drop (j * r)).take r).map (·.2)).flatten
+    let more := after'.drop last.length
+    let p ← pattern parse false false ts shown last (firsts r (match more with | .cmd c :: m => if c == w!"cdot" then m else more | _ => more))
+    -- (a number alone is the first one of `1\cdot2\cdots n`; `f(1)\cdots f(n)` is another product)
+    if p.tmpl == [.lb, .id p.v, .rb] && !(shown.getLast?.any fun a => (numOf a).isSome || p.count > 1) then none
+    -- (a factor before of the same kind that is not the next one)
+    let (from_, _) ← own[(m - p.count) * r]?
+    some (ts.take from_ ++ [.lb, .cmd w!"prod", .sym 95, .lb, .id p.v, .sym 61] ++ p.lo ++ [.rb, .sym 94, .lb] ++ p.hi ++
+      [.rb, .sym 40] ++ p.tmpl ++ [.sym 41, .rb] ++ after'.drop last.length)
+  try_ 1 <|> try_ 2 <|> try_ 3 <|> try_ 4
 
 /-- All the sums and products with an ellipsis. -/
-def sumEllipses : Nat → List MTok → List MTok
+def sumEllipses (parse : List MTok → Option MT) : Nat → List MTok → List MTok
   | 0, ts => ts
-  | f + 1, ts => match sumEllipsis ts with
-    | some ts' => sumEllipses f ts'
+  | f + 1, ts => match sumEllipsis parse ts <|> factorEllipsis parse ts with
+    | some ts' => sumEllipses parse f ts'
     | none => ts
 
 /-- `L X r\cdots r Y R` (`a_1<\cdots<a_m`, `2\le n_1<\cdots<n_k`): the tokens before and
@@ -1915,7 +2546,9 @@ def parseFormula (ts : List MTok) : Option MT :=
     | _ => none
   if lone.isSome then lone else
   let ts := modToks (ts.length + 1) [] (divergenceToks ts)
-  let ts := sumEllipses 8 ts
+  -- (a formula without dots has none of them)
+  let ts := if !ts.any isDots then ts else
+    sumEllipses (fun ts => match run (8 * ts.length + 64) .top ts with | some (m, []) => some m | _ => none) 8 ts
   let plain (ts : List MTok) : Option MT :=
     match run (8 * ts.length + 64) .top ts with
     -- the left side of a definition, `\Phi^2(C)\coloneqq e`: a symbol with a numeral as
@@ -1924,27 +2557,39 @@ def parseFormula (ts : List MTok) : Option MT :=
       some (.chain (.app (.sup (.id k) (.num n)) (match y with | .tuple as => as | a => [a])) ((.defeq, rhs) :: more))
     | some (x, []) => some x
     | _ => if ts.any (isCmdIn wConnectives) then logic (ts.length + 2) ts else none
-  match chainEllipsis ts with
+  match (if ts.any isDots then chainEllipsis ts else none) with
   | some (left, r, right) => do
     -- `X` ends the left part, `Y` begins the right one (each up to a relation)
     let lds := depths left
     let rds := depths right
     let isRel (t : MTok) : Bool := (relOf t).isSome
-    let xs := ((List.range left.length).filter fun j => lds.getD j 1 == 0 && isRel (left.getD j (.sym 0))).getLast?.map (· + 1) |>.getD 0
+    -- (the terms of the chain before the dots, back to another relation)
+    let rels := (List.range left.length).filter fun j => lds.getD j 1 == 0 && isRel (left.getD j (.sym 0))
+    let own := (rels.reverse.takeWhile fun j => left.getD j (.sym 0) == r).reverse
+    let xs := (rels.filter (!own.contains ·)).getLast?.map (· + 1) |>.getD 0
+    let shown := ((xs :: own.map (· + 1)).zip (own ++ [left.length])).map fun (i, j) => (left.take j).drop i
     let ye := ((List.range right.length).find? fun j => rds.getD j 1 == 0 && isRel (right.getD j (.sym 0))).getD right.length
-    let x := left.drop xs
     let y := right.take ye
-    let (v, tmpl, lo, hi) ← instances ts x y
+    let after' := (right.drop (ye + 1))
+    let next : Option (List MTok) := if right.getD ye (.sym 0) != r then none else
+      let ds' := depths after'
+      some (after'.take (((List.range after'.length).find? fun j => ds'.getD j 1 == 0 && isRel (after'.getD j (.sym 0))).getD after'.length))
+    let p ← pattern plain false true ts shown y next
+    let v := p.v
+    let tmpl := p.tmpl
+    -- (what is before the terms, with the first of them)
+    let skip := shown.length - p.count
+    let first := xs + (((shown.take (skip + 1)).map (·.length + 1)).foldl (· + ·) 0) - 1
     let next := tmpl.flatMap fun t => if t == .id v then [.lb, .id v, .sym 43, .digit 1, .rb] else [t]
     let rel ← relOf r
     let e ← plain tmpl
     let e1 ← plain next
-    let lo ← plain lo
-    let hi ← plain hi
+    let lo ← plain p.lo
+    let hi ← plain p.hi
     -- each term and the next: for every integer `i` with `lo ≤ i < hi`
     let step := MT.quant true [v] (.setOf (.id v) (.id w!"\\mathbb{Z}") [.chain lo [(.le, .id v), (.lt, hi)]])
-      (.chain e [(rel, e1)])
-    let before ← if xs == 0 then some [] else (plain left).map ([·])
+      (if p.down then .chain e1 [(rel, e)] else .chain e [(rel, e1)])
+    let before ← if xs == 0 && skip == 0 then some [] else (plain (left.take first)).map ([·])
     let after ← if ye == right.length then some [] else (plain right).map ([·])
     some (.conj (before ++ [step] ++ after))
   | none => plain ts

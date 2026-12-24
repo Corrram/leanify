@@ -1108,10 +1108,9 @@ syntax (name := leanifyCheck) "#leanify_check " str (" with " ident)? : command
   let V ← liftCoreM <| evalVocab vocabName
   let path ← liftCoreM (resolvePath rel)
   let lines ← readLines path
-  let V := V.forArticleRead lines
-  match compileArticle V lines with
+  match readArticle V lines with
   | none => throwError "{rel} could not be read (no \\begin\{document}, or unbalanced math)"
-  | some d =>
+  | some { vocab := V, doc := d, .. } =>
     let (out, cov) := diagnostics V rel lines d true false
     for l in out do logWarning l
     logInfo m!"{d.globs.length} definitions, {d.claims.length} claims\n{cov.render}"
