@@ -1,5 +1,5 @@
 name = "leanify"
-version = "0.15.4"
+version = "0.16.0"
 description = "Mathematical articles in LaTeX, compiled and checked by Lean"
 license = "Apache-2.0"
 defaultTargets = ["Leanify"]
@@ -40,6 +40,7 @@ precompileModules = true
 globs = [
   "Leanify.Check",
   "Leanify.Codes",
+  "Leanify.Compose",
   "Leanify.Doc",
   "Leanify.Elab",
   "Leanify.Grammar",
@@ -200,11 +201,11 @@ globs = [
   "Leanify.Library.Voting",
   "Leanify.Library.Waves",
   "Leanify.Library.Words",
+  "Leanify.Marks",
   "Leanify.Math",
   "Leanify.Md5",
   "Leanify.Meta",
   "Leanify.Natural",
-  "Leanify.Marks",
   "Leanify.Render",
   "Leanify.Report",
   "Leanify.Segment",
@@ -216,6 +217,7 @@ globs = [
 roots = [
   "Leanify.Check",
   "Leanify.Codes",
+  "Leanify.Compose",
   "Leanify.Doc",
   "Leanify.Elab",
   "Leanify.Grammar",
@@ -376,11 +378,11 @@ roots = [
   "Leanify.Library.Voting",
   "Leanify.Library.Waves",
   "Leanify.Library.Words",
+  "Leanify.Marks",
   "Leanify.Math",
   "Leanify.Md5",
   "Leanify.Meta",
   "Leanify.Natural",
-  "Leanify.Marks",
   "Leanify.Render",
   "Leanify.Report",
   "Leanify.Segment",

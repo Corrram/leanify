@@ -13,7 +13,7 @@ namespace Leanify
 
 /-- The version of Leanify (of the Lean package and of `leanify.sty`). A reading is
 the reading of a version: reports and the PDF name it. -/
-def version : String := "0.15.4"
+def version : String := "0.16.0"
 
 /-- Sources printed with a result sentence do not name Lean premises. -/
 def Doc.sourceKeys (d : Doc) (i : Nat) : List String :=
@@ -802,11 +802,12 @@ sentence with `\coloneqq` that has no reading is reported wherever it is.
 Sentences of remarks, examples and conjectures without a reading are not
 reported. `prose` also lists the sentences of proofs (and of remarks) without a
 reading, and the proof sentences whose construction is not supported; `claims`
-prints the reading of every claim, and `defined` what each claim and definition needs
-in order to be meaningful (nonzero denominators, arguments inside domains). -/
+prints the reading of every claim, `definitions` that of every definition too, and `defined`
+what each claim and definition needs in order to be meaningful (nonzero denominators,
+arguments inside domains). -/
 def diagnostics (V : Vocab) (rel : String) (lines : List (List Nat)) (d : Doc)
-    (prose claims : Bool) (origin : Nat → String × Nat := fun l => (rel, l)) (defined : Bool := false) :
-    List String × Coverage := Id.run do
+    (prose claims : Bool) (origin : Nat → String × Nat := fun l => (rel, l)) (defined : Bool := false)
+    (definitions : Bool := false) : List String × Coverage := Id.run do
   let mut out : List String := []
   let mut cov : Coverage := {}
   let cs := V.constNames.map Codes.toString
@@ -1051,6 +1052,11 @@ def diagnostics (V : Vocab) (rel : String) (lines : List (List Nat)) (d : Doc)
             | _ => false
           let verb := if named then "names, without a definition," else "defines"
           out := out ++ [s!"{rel}:{l}:{c}: info: {verb} {gs.getD i s!"g{i}"} ({defName d i})"]
+          -- (`--definitions`: what the definition says)
+          if definitions && !named then
+            match d.values[i]? with
+            | some v => out := out ++ [s!"{rel}:{l}:{c}: info: definition of {gs.getD i s!"g{i}"}: {V.texTypes (v.tex cs gs [])}"]
+            | none => pure ()
           -- (`--defined`: what the definition needs in order to be well defined)
           if defined then
             match d.values[i]? with
@@ -1174,7 +1180,7 @@ def nounCandidates (V : Vocab) (cov : Coverage) (k : Nat := 12) : List String :=
 
 open Lean (Json toJson) in
 /-- The check as JSON, for tools: the findings, every sentence with its place, its
-text and its outcome, the definitions, the claims with their readings, and the proofs. With
+text and its outcome, the definitions and the claims with their readings, and the proofs. With
 `prose`, a sentence without a reading has its `reason` (`proseReason`). -/
 def checkJson (V : Vocab) (path : String) (src : SourceFiles) (d : Doc) (out : List String)
     (cov : Coverage) (taken readAs : List String := []) (prose : Bool := false) : Json := Id.run do
@@ -1218,7 +1224,8 @@ def checkJson (V : Vocab) (path : String) (src : SourceFiles) (d : Doc) (out : L
       ("hypothesisSources", toJson c.hypothesisSources),
       ("cites", toJson (c.cites.map Codes.toString)), ("after", toJson (d.unreadBefore c.sent))]
   let defs : List Json := (List.range d.values.length).map fun i =>
-    Json.mkObj [("index", toJson i), ("name", toJson (defName d i)), ("symbol", toJson (gs.getD i ""))]
+    Json.mkObj [("index", toJson i), ("name", toJson (defName d i)), ("symbol", toJson (gs.getD i "")),
+      ("reading", toJson (V.texTypes (d.values[i]!.tex cs gs [])))]
   let proofs : List Json := d.proofs.map fun p =>
     Json.mkObj [("env", toJson p.env), ("proves", toJson (Codes.toString (provesLabel p.proves))),
       ("complete", toJson (p.complete && !p.steps.isEmpty)), ("steps", toJson p.steps)]
@@ -1238,7 +1245,8 @@ def checkJson (V : Vocab) (path : String) (src : SourceFiles) (d : Doc) (out : L
 diagnostics (as JSON with `json`). Returns the number of sentences that failed to
 compile. -/
 def checkArticle (V : Vocab) (path : System.FilePath) (prose claims : Bool := false)
-    (json : Bool := false) (defined : Bool := false) (extra : List Declared := []) : IO Nat := do
+    (json : Bool := false) (defined : Bool := false) (extra : List Declared := [])
+    (definitions : Bool := false) : IO Nat := do
   let src ← readSource path
   let lines := src.lines.toList
   -- the notions that the article declares in its preamble (and those of `--notions`)
@@ -1261,7 +1269,7 @@ def checkArticle (V : Vocab) (path : System.FilePath) (prose claims : Bool := fa
     pure 1
   | some d =>
     let origin (l : Nat) : String × Nat := src.origin[l - 1]?.getD (path.toString, l)
-    let (out, cov) := diagnostics V path.toString lines d prose (claims || defined) origin defined
+    let (out, cov) := diagnostics V path.toString lines d prose (claims || defined || definitions) origin defined definitions
     let name (d : Declared) : String := Codes.toString ((d.words.intersperse [32]).flatten) |>.replace " - " "-"
     let readAs := (readAs.map name).eraseDups
     if json then
@@ -1327,6 +1335,17 @@ def preambleFields (lines : List (List Nat)) : List String := Id.run do
       | _ => pure ()
   return []
 
+/-- The fields of an article that names none (`Fields.default`), from its text without comments. -/
+def defaultFields (lines : List (List Nat)) : List String :=
+  let k := (lines.findIdx? isBeginDocument).getD 0
+  -- (what stands after a `%` is a comment, but after `\%`)
+  let rec printed : List Nat → List Nat
+    | 92 :: c :: r => 92 :: c :: printed r
+    | 37 :: _ => []
+    | c :: r => c :: printed r
+    | [] => []
+  Fields.default ("\n".intercalate ((lines.drop k).map fun l => Codes.toString (printed l)))
+
 /-- `leanify fields`: the fields that read more of the article than `fs` (the fields it
 names now), greedily, at most `k` of them. -/
 def suggestFields (path : System.FilePath) (given : Option (List String)) (extra : List Declared := [])
@@ -1368,8 +1387,8 @@ def suggestFields (path : System.FilePath) (given : Option (List String)) (extra
       | none => break
     -- (an article that names no field is read with all of them)
     if given.isNone && named.isEmpty then
-      IO.println s!"(the article names no field, so it is read with every field, vocab=math; naming the fields \
-        below instead keeps its reading the same when the vocabulary grows)"
+      IO.println s!"(the article names no field, so it is read with every field, vocab={String.intercalate "," (defaultFields lines)}; \
+        naming the fields below instead keeps its reading the same when the vocabulary grows)"
     if added.isEmpty then
       IO.println s!"{path}: no other field of the vocabulary reads more of it. What is not read is a wording \
         (docs/writing.md lists the forms that are read) or a notion that no field has \

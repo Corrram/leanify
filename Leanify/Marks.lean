@@ -402,6 +402,13 @@ def introducedLetters (ts : List PTok) : List Codes :=
   (formulas ts).flatMap fun (w, m) =>
     if introducers.contains w && (splitTop (fun t => t == .cmd w!"coloneqq") m).isNone then lettersOf m else []
 
+/-- The letters that a sentence with `let`, `set`, `define` gives a meaning: `a` and `S` in `Let $a=1$ and $S=\{1,2\}$.` -/
+def definedLetters (ts : List PTok) : List Codes :=
+  let words : List Codes := [w!"let", w!"fix", w!"take", w!"choose", w!"pick", w!"put", w!"set", w!"define", w!"write"]
+  ((formulas ts).foldl (fun (on, out) (w, m) =>
+    let on := words.contains w || (on && (w.isEmpty || w == w!"and"))
+    (on, if on then out ++ lettersOf m else out)) (false, [])).2
+
 /-- Whether the sentence gives the mark as an operation on the letter: it says of which letter the object is (`Let $T^*$ be the
 adjoint of $T$`), or defines the name with a letter that it introduces. `wide`: in the running text or a definition, where the
 name is for the rest of the article. -/

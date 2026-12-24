@@ -89,6 +89,8 @@ def Tm.prec : Tm → Nat
   | .add .. | .sub .. => 6
   | .mul .. | .div .. => 7
   | .neg .. => 8
+  -- (what is said where it has a meaning is written as itself: a statement or a sum with its own strength)
+  | .guard _ e => if e.prec ≤ 6 then e.prec else 9
   | t => match t.bodyAtArgs with
     | some b => match b with
       | .iff .. => 1 | .imp .. => 2 | .or .. => 3 | .and .. => 4 | .all .. | .ex .. | .the .. => 0
@@ -223,6 +225,7 @@ def Tm.texPrec (cs gs : List String) (t : Tm) : Nat :=
   -- (a predicate applied to an argument is read as its body)
   | .app (.app (.lam _ _ (.lam _ _ b)) _) _ => b.texPrec cs gs
   | .app (.lam _ _ b) _ => b.texPrec cs gs
+  | .guard _ e => let p := e.texPrec cs gs; if p ≤ 6 then p else 9
   | _ => if (t.pointwiseEq cs gs).isSome then 5 else t.prec
 
 /-- The symbol of a class that a hypothesis `P(x)` says the bound variable `x` is in

@@ -134,9 +134,15 @@ def E.nounWords := 14
 /-- A finding about a wording that has two readings, or whose words would lose a domain: no other
 wording of the sentence is tried (`Leanify/Natural.lean`). -/
 def E.final := 15
+/-- A finding about words that every wording of the sentence would misread (`smooth` of a function on `[0,1]`, where the vocabulary
+speaks of the line): neither another wording nor a split of the sentence is tried. -/
+def E.stop := 16
+
+/-- A finding after which no other wording of the sentence as it stands is tried. -/
+def Err.isFinal (e : Err) : Bool := e.code == E.final || e.code == E.stop
 
 /-- The detail is a message about what the sentence says, whether or not other wordings are tried. -/
-def Err.isFinding (e : Err) : Bool := e.code == E.finding || e.code == E.final
+def Err.isFinding (e : Err) : Bool := e.code == E.finding || e.isFinal
 
 abbrev Local := Codes × Ty
 abbrev Scope := List Local
@@ -395,6 +401,9 @@ structure St where
   /-- Definitions local to an environment (made inside a result or a proof): the
   definition and the environment. They are visible there and in its proof. -/
   locals : List (Nat × Nat) := []
+  /-- The other definitions made inside a result or a proof (`Let $S=\{1,2\}$.`), with its environment: symbols of the article until a later
+  sentence gives their letter another meaning; from there on they are local to that result. -/
+  resultConsts : List (Nat × Nat) := []
   /-- The variables of each result at its end (its proof starts with them). -/
   resultBinders : List (Nat × List BindInfo) := []
   /-- The domain of the map that the noun phrase being read binds by a signature
@@ -414,6 +423,9 @@ adjective of maps that is meant on a domain (`homomorphism`, `injective`) is abo
   numbers`): the environment and the name; `a_n` is the term at `n`, and `(a_n)` with an index
   that nothing binds is the sequence. -/
   infSeqs : List (Nat × Codes) := []
+  /-- The letters that a noun phrase introduces as polynomials, with their environment: `nonzero` and `nonconstant` are said of them as of
+  polynomials. -/
+  polys : List (Nat × Codes) := []
   /-- A noun of sequences was read in the current noun phrase. -/
   pendingSeq : Bool := false
   /-- The objects bound by a noun with a complement (`Let $H$ be a subgroup of $G$`): the
@@ -672,7 +684,59 @@ def dropKinds (bs : List BindInfo) : List BindInfo :=
         | _ => none
       some { b with pred := ks.foldl (fun p i => p.map (Tm.subst .tt (j - i))) b.pred }
 
+/-- The type of a term all of whose parts have the types that they need (`none`: it is not well formed). `gs`: the types of the definitions;
+`ls`: those of the locals. A definition or a claim that is not well formed is no reading: it is refused here, and not first where it is stated in
+Lean. -/
+def wellFormed (V : Vocab) (gs : List Ty) : List Ty → Tm → Option Ty
+  | _, .glob i => gs[i]?
+  | ls, .loc i => ls[i]?
+  | _, .prim p => some p.ty
+  | _, .const i => V.const? i
+  | ls, .app f x => match wellFormed V gs ls f, wellFormed V gs ls x with
+    | some (.fn a b), some a' => if a == a' then some b else none
+    | _, _ => none
+  | ls, .lam t d b => match wellFormed V gs (t :: ls) d, wellFormed V gs (t :: ls) b with
+    | some .prop, some c => some (.fn t c)
+    | _, _ => none
+  | _, .num _ => some .real
+  | ls, .add x y | ls, .sub x y | ls, .mul x y | ls, .div x y => match wellFormed V gs ls x, wellFormed V gs ls y with
+    | some .real, some .real => some .real
+    | _, _ => none
+  | ls, .neg x | ls, .abs x => match wellFormed V gs ls x with
+    | some .real => some .real
+    | _ => none
+  | ls, .powNat x _ => wellFormed V gs ls x
+  | ls, .cases c v r => match wellFormed V gs ls c, wellFormed V gs ls v, wellFormed V gs ls r with
+    | some .prop, some a, some b => if a == b then some a else none
+    | _, _, _ => none
+  | _, .undef t | _, .numAt _ t => some t
+  | ls, .eq x y | ls, .lt x y | ls, .le x y => match wellFormed V gs ls x, wellFormed V gs ls y with
+    | some a, some b => if a == b then some .prop else none
+    | _, _ => none
+  | _, .tt | _, .inst _ => some .prop
+  | ls, .not p => match wellFormed V gs ls p with
+    | some .prop => some .prop
+    | _ => none
+  | ls, .and p q | ls, .or p q | ls, .imp p q | ls, .iff p q => match wellFormed V gs ls p, wellFormed V gs ls q with
+    | some .prop, some .prop => some .prop
+    | _, _ => none
+  | ls, .all t b | ls, .ex t b => match wellFormed V gs (t :: ls) b with
+    | some .prop => some .prop
+    | _ => none
+  | ls, .guard c e => match wellFormed V gs ls c with
+    | some .prop => wellFormed V gs ls e
+    | _ => none
+  | ls, .the t b => match wellFormed V gs (t :: ls) b with
+    | some .prop => some t
+    | _ => none
+  | _, .constAt i tys => (V.const? i).map (Ty.instPars tys)
+  | _, .globAt i σ => (gs[i]?).map (Ty.substTvars σ)
+
 def addGlob (g : Glob) (v : Tm) : M Nat := do
+  let V := (← get).vocab
+  -- (a quantity that the article does not define is a constant after those of the vocabulary)
+  let named : Bool := match v with | .const j => V.consts.length ≤ j | _ => false
+  if !named && wellFormed V ((← get).globs.map (·.ty)) [] v != some g.ty then fail E.type
   -- (a type that the article binds is no parameter of a definition)
   let rec kindArg : Ty → Bool
     | .fn (.kind _) _ => true
@@ -875,6 +939,7 @@ def bindsTapp : Tm → Bool
 
 def addClaim (c : Claim) : M Nat := do
   let st ← get
+  if wellFormed st.vocab (st.globs.map (·.ty)) [] c.body != some .prop then fail E.type
   -- (an equation or a composite of morphisms whose ends do not fit: refused, not given to Lean,
   -- where a morphism has its ends in its type, `endsClash`)
   if bindsTapp c.body then
@@ -1434,7 +1499,8 @@ def _root_.Leanify.St.sayAlso (st : St) (e e' : Nat) (names : List Codes) : St :
     objSigs := alsoIn e e' names st.objSigs
     objParts := alsoIn e e' names st.objParts
     families := alsoIn e e' names st.families
-    infSeqs := (alsoIn e e' names (st.infSeqs.map fun x => (x.1, x.2, ()))).map fun x => (x.1, x.2.1) }
+    infSeqs := (alsoIn e e' names (st.infSeqs.map fun x => (x.1, x.2, ()))).map fun x => (x.1, x.2.1)
+    polys := (alsoIn e e' names (st.polys.map fun x => (x.1, x.2, ()))).map fun x => (x.1, x.2.1) }
 
 /-- Nothing is said of any letter in the environment `e`. -/
 def _root_.Leanify.St.sayNothing (st : St) (e : Nat) : St :=
@@ -1445,7 +1511,8 @@ def _root_.Leanify.St.sayNothing (st : St) (e : Nat) : St :=
     objSigs := st.objSigs.filter (·.1 != e)
     objParts := st.objParts.filter (·.1 != e)
     families := st.families.filter (·.1 != e)
-    infSeqs := st.infSeqs.filter (·.1 != e) }
+    infSeqs := st.infSeqs.filter (·.1 != e)
+    polys := st.polys.filter (·.1 != e) }
 
 /-- The section in which the running text has bound the letter `n` that is in force in the section `sec`. -/
 def _root_.Leanify.St.sectionOf (st : St) (sec : Nat) (n : Codes) : Option Nat :=
@@ -1471,7 +1538,8 @@ def _root_.Leanify.St.saysOf (st : St) (sec : Nat) (n : Codes) : Bool := match s
     st.sigDoms.any (fun x => x.1 == e && x.2.1 == n) || st.argDoms.any (fun x => x.1 == e && x.2.1 == n) ||
       st.complements.any (fun x => x.1 == e && x.2.1 == n) || st.objSigs.any (fun x => x.1 == e && x.2.1 == n) ||
       st.objParts.any (fun x => x.1 == e && x.2.1 == n) || st.families.any (fun x => x.1 == e && x.2.1 == n) ||
-      st.infSeqs.any (fun x => x.1 == e && x.2 == n) || st.textSeqs.any (fun x => x.1 == e && x.2.1 == n)
+      st.infSeqs.any (fun x => x.1 == e && x.2 == n) || st.polys.any (fun x => x.1 == e && x.2 == n) ||
+      st.textSeqs.any (fun x => x.1 == e && x.2.1 == n)
 
 /-- The classes of a type that the article binds. -/
 def classesOf (n : Nat) : M (List Ty) := do
@@ -3574,7 +3642,7 @@ def fnDomains (mem : Scope → Tm × Ty → MT → M Tm) (sc : Scope) (a : Ty) :
 /-- What a domain says of its point `loc 0` makes it smaller than the line. The numbers of the terms of a sequence are no such domain. -/
 def isSmaller : Tm → Bool
   | .tt => false
-  | .app (.prim .isNat) (.loc 0) | .app (.prim .isInt) (.loc 0) => false
+  | .app (.prim .isNat) (.loc 0) => false
   | .and (.app (.prim .isNat) (.loc 0)) _ | .and (.app (.prim .isInt) (.loc 0)) _ => false
   | _ => true
 
@@ -3583,6 +3651,33 @@ smaller domain: it would say more than the text, so it is refused. -/
 def wholeLineText (words : List Codes) : Codes :=
   w!"`" ++ (words.intersperse [32]).flatten ++
     w!"` is said of a function on the whole line, and this function has a smaller domain: Leanify does not read it on the domain. Bind the function on $\\mathbb{R}$, or state the property on the domain in a formula"
+
+/-- Words as a finding prints them: the vocabulary has them in small letters, `riemann integrable`. -/
+def shownWords (words : List Codes) : Codes :=
+  let names := [w!"riemann", w!"lebesgue", w!"lipschitz", w!"cauchy", w!"borel", w!"gaussian", w!"schwartz"]
+  ((words.map fun w => match w with
+    | c :: r => if names.contains w then (c - 32) :: r else w
+    | [] => w).intersperse [32]).flatten
+
+/-- Words of the vocabulary about a function of a real variable (`convex`, `smooth`) that the text says of a sequence or of another
+function on integers: refused, since the vocabulary says nothing of the terms. -/
+def realVariableText (words : List Codes) : Codes :=
+  w!"`" ++ shownWords words ++
+    w!"` is said of a function of a real variable, and this function is defined on integers: state the property of its values in a formula"
+
+/-- Words of the vocabulary about the terms of a sequence (`convergent`, `summable`) that the text says of a function on the line: refused, since
+they would be said of its values at the natural numbers. -/
+def ofTermsText (words : List Codes) : Codes :=
+  w!"`" ++ shownWords words ++
+    w!"` is said of a sequence, and this is a function on the line: name the sequence of its values, or state the property in a formula"
+
+/-- `Riemann integrable` of a function on the line, on a half-line or on integers. -/
+def riemannText : Codes :=
+  w!"`Riemann integrable` is said of a function on a bounded interval: name the interval (`on $[a,b]$`), or write `integrable`"
+
+/-- `a nonzero function`, `$f$ is nonzero`. -/
+def nonzeroText : Codes :=
+  w!"a nonzero function can be one that is not zero everywhere, or one that is zero nowhere: write `not identically zero`, or `nowhere zero`"
 
 /-- The words of a phrase of the vocabulary, without its variables. -/
 def phraseWords (p : Phrase) : List Codes := p.filterMap fun i => match i with
@@ -3607,7 +3702,7 @@ def smallerArgs (mem : Scope → Tm × Ty → MT → M Tm) (sc : Scope) (args : 
 defines on a smaller set only: a finding. -/
 def wholeLineArgs (mem : Scope → Tm × Ty → MT → M Tm) (sc : Scope) (p : Phrase) (args : List (MT × Ty)) : M Unit := do
   if saysWhere p then return
-  if !(← smallerArgs mem sc args).isEmpty then fail E.final (wholeLineText (phraseWords p))
+  if !(← smallerArgs mem sc args).isEmpty then fail E.stop (wholeLineText (phraseWords p))
 
 /-- The value that words of the vocabulary give a function that the text defines on a smaller set than the line: the image, the zeros and the fixed
 points of the function are those on its set, and other words are refused (`wholeLineArgs`). `none`: the function is one on the line. -/
@@ -3624,8 +3719,8 @@ def valueOnDomain (mem : Scope → Tm × Ty → MT → M Tm) (sc : Scope) (p : P
       set (.ex .real (.and (shift 1 1 d) (.eq (.app (shift 2 0 v) (.loc 0)) (.loc 1))))
     else if words == [w!"set", w!"of", w!"zeros", w!"of"] then set (.and d (.eq (.app (shift 1 0 v) (.loc 0)) (.num 0)))
     else if words == [w!"set", w!"of", w!"fixed", w!"points", w!"of"] then set (.and d (.eq (.app (shift 1 0 v) (.loc 0)) (.loc 0)))
-    else fail E.final (wholeLineText words)
-  | _ => fail E.final (wholeLineText words)
+    else fail E.stop (wholeLineText words)
+  | _ => fail E.stop (wholeLineText words)
 
 /-- A notation of the article for such words, at the same functions. -/
 def wholeNotation (mem : Scope → Tm × Ty → MT → M Tm) (typeOf : MT → M Ty) (sc : Scope) (n : Codes) (args : List MT) : M Unit := do
@@ -3637,7 +3732,7 @@ def wholeNotation (mem : Scope → Tm × Ty → MT → M Tm) (typeOf : MT → M 
   let st0 ← get
   let ts ← xs.mapM fun x => tryCatch (typeOf x) fun _ => pure .real
   set st0
-  if !(← smallerArgs mem sc (xs.zip ts)).isEmpty then fail E.final (wholeLineText ws)
+  if !(← smallerArgs mem sc (xs.zip ts)).isEmpty then fail E.stop (wholeLineText ws)
 
 /-- An equation `f=g` of two functions (`r` is `=`, `\ne` or `\equiv`): their values are equal at every point of the set on which the text
 defines them, with a signature (`f,g\colon D\to\mathbb{R}`) or by a definition. With a number, `f=0`, `f\equiv c`: every value is the number.
@@ -3956,20 +4051,42 @@ def ValueDomain.beyond (d : ValueDomain) (v : Codes) (cs : List MT) : List MT ×
     (own ++ d.conds, none)
   | .type _ p => (d.conds, p)
 
-/-- The finding for a letter `i` with a bound by a second one that nothing binds (`$x_i<x_j$ for all $i<j$`). -/
-def looseBoundText (i j : Codes) : Codes :=
-  w!"nothing says what $" ++ j ++ w!"$ is in the bound on $" ++ i ++ w!"$: introduce both letters (for all $" ++ i ++ w!"$ and $" ++ j ++ w!"$ with $…$)"
-
 /-- Whether the scope, the result, the running text or a definition says what the letter `j` is. -/
 def explained (sc : Scope) (st : St) (j : Codes) : Bool :=
   (lookupLocal sc j).isSome || st.globs.any (·.key == j) || st.envBinders.any (·.name == j) || st.fixed.any (·.2.name == j)
 
-/-- A letter `i` that the words introduce by the bound `cond` alone has a second letter in it, which nothing says what it is and which
-the formulas `fs` have as an index or an argument (`$x_i<x_j$ for all $i<j$`, `$f(x)\le f(y)$ for all $x<y$`): the words introduce both. -/
-def checkLoose (sc : Scope) (i : Codes) (names : List Codes) (cond : MT) (fs : List MT) : M Unit := do
-  let st ← get
-  if let some j := (mtIds 32 cond).find? fun j => j != i && !names.contains j && !explained sc st j && fs.any fun m => !(MT.valueTerms j 64 m).isEmpty then
-    fail E.finding (looseBoundText i j)
+/-- The letters of a formula, a letter with a number below it as one name (`x_1`). -/
+def letterNames : Nat → MT → List Codes
+  | 0, _ => []
+  | f + 1, m => match m with
+    | .id n => [n]
+    | .sub (.id _) (.num _) => (symKey m).toList
+    | .sub (.id _) i => letterNames f i
+    | m => (MT.children m).flatMap (letterNames f)
+
+/-- Whether a formula has the letter `v` as an argument (`f(v)`, `f(v+1)`) or as an index (`x_v`), where no quantifier of the formula
+binds it. -/
+def isArgument (v : Codes) : Nat → MT → Bool
+  | 0, _ => false
+  | f + 1, m => match m with
+    | .quant _ vs d b => !vs.contains v && (isArgument v f d || isArgument v f b)
+    | .sub (.id _) (.num _) => false
+    | .sub b i => (letterNames 32 i).contains v || isArgument v f b || isArgument v f i
+    | .app (.id g) args => (g.head? != some 64 && args.any fun a => (letterNames 32 a).contains v) || args.any (isArgument v f)
+    | .app (.sup (.id _) (.id p)) args => (p.all (· == 39) && args.any fun a => (letterNames 32 a).contains v) || args.any (isArgument v f)
+    | m => (MT.children m).any (isArgument v f)
+
+/-- `$f(x)<f(y)$ for all $x<y$`, `$x_i<x_j$ for all $i<j$`: the words after `for all` introduce the second letter of a bound too, where
+nothing says what it is and the formula has it as an argument or as an index. The quantifier with both letters; `none`: there is no such
+letter. -/
+def bindLoose (known : Codes → Bool) (isAll : Bool) (vs : List Codes) (d body : MT) : Option MT :=
+  if !Math.boundAlone d then none else
+  let bound := vs.flatMap fun v => letterNames 32 (boundsOf v (Math.aloneOf d).1)
+  match bound.find? fun j => !vs.contains j && !known j && isArgument j 64 body with
+  | none => none
+  | some j =>
+    let inner : MT := .quant isAll vs d body
+    some (.quant isAll [j] (Math.withUses [j] [body] (Math.alone (if Math.isIndexLetter j then Math.unstatedReals else .id w!"\\mathbb{R}"))) inner)
 
 /-- The derivative operators in front of a function: `\partial_x`, `\partial_1`,
 `\partial_x^2`, `\partial_x\partial_y` (each `some` subscript) and `\Delta` (`none`). -/
@@ -4265,6 +4382,22 @@ def seqTermVar (sc : Scope) (m : MT) : M (Option Codes) := do
   let some (some i) := seqTermIndex isSeq 40 m | return none
   if (lookupLocal sc i).isSome || (← lookupGlob i).isSome then return none
   pure (some i)
+
+/-- Whether the letter `n` of a sequence names also a number that the result defines (`let $a=\lim_{n\to\infty}a_n$`). -/
+def definedBeside (sc : Scope) (n : Codes) : M Bool := do
+  let some (i, g) ← lookupGlob n | return false
+  if !((← get).locals.any (·.1 == i)) then return false
+  let (_, ty, _) ← withImplicit sc i g
+  pure (ty == .real)
+
+/-- Whether the limit `l` of a sequence is a letter that is only the name of a sequence here (`a_n\to a`, `\lim_{n\to\infty}a_n=a`, with no
+number `a`): a number that nothing defines, bound where the sentence binds such letters. -/
+def limitOfOwnLetter (sc : Scope) (l : MT) : M Bool := do
+  let .id n := l | return false
+  let st ← get
+  if !(st.infSeqs.any fun (e, k) => k == n && (e == st.curEnv || st.curProved == some e)) then return false
+  if (lookupLocalTy (· == .real) sc n).isSome || (← definedBeside sc n) then return false
+  pure (match lookupLocal sc n with | some (_, .fn _ _) => true | _ => false)
 
 /-- `f a₁ … aₙ`, β-reduced where `f` is a λ without a domain. -/
 def betaAll : Tm → List Tm → Tm
@@ -5458,6 +5591,9 @@ def term : Nat → Scope → PF → MT → M (Tm × Ty)
         | _ =>
           set st0
           return ← term f sc pf plain
+    -- (`a=\lim_{n\to\infty}a_n` with no number `a`)
+    if let .chain (.id ln) [(.eq, .limit _ _ _)] := m then
+      if ← limitOfOwnLetter sc (.id ln) then fail E.undefined ln
     -- `a_n\to L` (the marker `@tendsto` of the grammar): for every `ε>0` the terms from some
     -- index on are within `ε` of `L` (as `converging to $L$`; no limit need exist beforehand)
     if let .app (.id tn) [.limit v c body, l] := m then
@@ -5468,11 +5604,8 @@ def term : Nat → Scope → PF → MT → M (Tm × Ty)
         if (lookupLocal sc v).isSome then fail E.shadow v
         -- (`a_n\to a` with no number `a`: the letter of the sequence alone is a number that
         -- nothing defines, bound where the sentence binds such letters)
-        if let .id ln := l then
-          let st ← get
-          let seqName := st.infSeqs.any fun (e, k) => k == ln && (e == st.curEnv || st.curProved == some e)
-          if seqName && (lookupLocalTy (· == .real) sc ln).isNone then
-            if let some (_, .fn _ _) := lookupLocal sc ln then fail E.undefined ln
+        if ← limitOfOwnLetter sc l then
+          if let .id ln := l then fail E.undefined ln
         -- (the terms are elements of a type that the article binds, `x_n\to a` in a space: the
         -- convergence of the vocabulary for the sequence of these terms and the point)
         let stT ← get
@@ -5703,7 +5836,10 @@ def term : Nat → Scope → PF → MT → M (Tm × Ty)
       -- is the number)
       let st ← get
       let seqName := st.infSeqs.any fun (e, k) => k == n && (e == st.curEnv || st.curProved == some e)
-      let hit := if seqName then lookupLocalTy (· == .real) sc n <|> lookupLocal sc n else lookupLocal sc n
+      let hit ← if !seqName then pure (lookupLocal sc n) else
+        match lookupLocalTy (· == .real) sc n with
+        | some h => pure (some h)
+        | none => if ← definedBeside sc n then pure none else pure (lookupLocal sc n)
       match hit with
       | some (i, t) =>
         match pf, t with
@@ -6248,7 +6384,7 @@ def term : Nat → Scope → PF → MT → M (Tm × Ty)
       match lookupLocal sc n with
       | some (_, t) =>
         -- `Q(\nu)` with `Q` a number is a product or a name that says what it depends on
-        let single := match a with | .id _ | .sub (.id _) _ => true | _ => false
+        let single := match a with | .id _ | .sub (.id _) _ | .num _ => true | _ => false
         let isNum ← numTy t
         if isNum && single then
           fail E.finding (n ++ w!"(…) is a product or a name that states what it depends on: write the product without parentheses, or introduce the name as `there is $" ++ n ++ w!"=" ++ n ++ w!"(…)$`")
@@ -6837,8 +6973,9 @@ def term : Nat → Scope → PF → MT → M (Tm × Ty)
         -- (`\exists N\ \forall n\ge N:\ …`: nothing says what `N` is, and nothing has to)
         let marked : MT := if !isAll && (Math.aloneOf marked).2 && Math.isUnstatedReals (Math.aloneOf marked).1 &&
             vs.all (fun w => Math.isIndexLetter w && onlyStarts w 64 body) then .id w!"\\mathbb{R}" else marked
+        let st0 ← get
+        if let some m := bindLoose (explained sc st0) isAll vs marked body then return ← term f sc pf m
         let (dom, ints) ← aloneDom vs marked
-        if Math.boundAlone marked then checkLoose sc v rest (boundsOf v dom) [body]
         -- (a set of elements of a vocabulary's type, `for all $g\in G$` of a group: the
         -- variable is one of them, not a number)
         -- (`for all $z\in\mathbb{C}$`: the type that the vocabulary's symbol names, every object
@@ -6847,6 +6984,10 @@ def term : Nat → Scope → PF → MT → M (Tm × Ty)
           | .id n => do
             if (lookupLocal sc n).isSome then pure none else
             pure (((← get).vocab.symbols.find? fun sy => sy.sym == n && sy.const.isNone && isBase sy.ty).map (·.ty))
+          -- (the points of an interval that is a type, `Doc.onOwnDomain`)
+          | .app (.id s) [.num k] => do
+            let st ← get
+            pure (if s == w!"@points" then (st.vocab.intervals[k]?).map (·.ty) else none)
           | _ => pure none
         if let some t := symTy then
           let b ← propOf f ((v, t) :: sc) pf' (.quant isAll rest dom body)
@@ -7020,6 +7161,9 @@ def term : Nat → Scope → PF → MT → M (Tm × Ty)
     -- numbers), which accumulate at `a`
     | .chain (.limit v target body) [(.eq, inf)] =>
       if !(isInfty true inf || isInfty false inf) then do
+        -- (`\lim_{n\to\infty}a_n=a` with no number `a`, as for `a_n\to a`)
+        if ← limitOfOwnLetter sc inf then
+          if let .id ln := inf then fail E.undefined ln
         -- (`\lim_{n\to\infty}x_n=a`, `x_n\to a` as `n\to\infty`, of a sequence of elements of a
         -- type that the article binds: `x_n\to a`, the convergence of the vocabulary)
         if isInfty true target && (lookupLocal sc v).isNone then
@@ -7811,7 +7955,7 @@ where
                   else args := args ++ [(.loc k, t)]
                 | none => fail E.free n
               return ← applyAllD (.glob j) gl.ty gl.doms args
-        let (h, gl) ← liftO (← lookupFam key) E.undefined key
+        let (h, gl) ← liftO (← lookupFam key) E.undefined (match i with | .num _ => (symKey hd).getD key | _ => key)
         -- (a family with several subscripts, `C_{r,g}`, at all of them)
         let as ← match i with
           | .tuple xs => if gl.family && gl.indices == xs.length then xs.mapM (term g sc none) else fail E.unsupported key
@@ -8424,7 +8568,8 @@ where
             | none => pure ()
         let sign := match i with | .id [c] => c == 43 || c == 45 || c == 42 | _ => false
         if sign then fail E.undefined ((symKey m).getD key)
-        let (h, g) ← liftO (← lookupFam key) E.undefined key
+        -- (`x_0` is what is not defined, not `x`)
+        let (h, g) ← liftO (← lookupFam key) E.undefined (match i with | .num _ => (symKey m).getD key | _ => key)
         if !g.family then fail E.unsupported key
         let as ← match i with
           | .tuple xs => if g.indices == xs.length then xs.mapM (term f sc none) else fail E.unsupported key

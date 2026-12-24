@@ -70,12 +70,24 @@ def seqPred (p : Option (B → B)) : Tm := close <| lamT F (fun _ => tt) fun a =
 def seqNoun (sing plural : Phrase) (p : Option (B → B)) (doc : String) : Noun :=
   { sing, plural, ty := F, pred := seqPred p, doc, seq := true }
 
+/-- The complement of `a sequence in $S$`: the terms are elements of the set `S` of real numbers. -/
+def inSet (n : Noun) (preps : List Codes := [w!"in"]) : Noun :=
+  let S : Ty := .fn .real .prop
+  { n with needsArg := true, arg := some (preps, S, close <| lamT S (fun _ => tt) fun s => lamT F (fun _ => tt) fun a =>
+      allR fun n => imp (nat n) (app s (app a n))) }
+
 def vocab : Vocab where
   nouns := [
     seqNoun phrase!"sequence of real numbers" phrase!"sequences of real numbers" none
       "`a_0, a_1, …`: a function of the natural numbers (Mathlib `ℕ → ℝ`)",
     seqNoun phrase!"real sequence" phrase!"real sequences" none "(Mathlib `ℕ → ℝ`)",
     seqNoun phrase!"sequence" phrase!"sequences" none "a sequence of real numbers (Mathlib `ℕ → ℝ`)",
+    -- (`a sequence in $[0,1]$`)
+    inSet (seqNoun phrase!"sequence" phrase!"sequences" none "a sequence whose terms are elements of the set"),
+    inSet (seqNoun phrase!"sequence of real numbers" phrase!"sequences of real numbers" none "as `sequence in`"),
+    inSet (seqNoun phrase!"real sequence" phrase!"real sequences" none "as `sequence in`"),
+    inSet (seqNoun phrase!"sequence of points" phrase!"sequences of points" none "as `sequence in`") [w!"in", w!"of"],
+    inSet (seqNoun phrase!"sequence of integers" phrase!"sequences of integers" (some fun x => isInt x) "integers of the set"),
     seqNoun phrase!"sequence of positive real numbers" phrase!"sequences of positive real numbers" (some fun x => lt (num 0) x)
       "`a_n > 0`",
     seqNoun phrase!"sequence of nonnegative real numbers" phrase!"sequences of nonnegative real numbers" (some fun x => le (num 0) x)

@@ -336,6 +336,10 @@ every member with the bundle and compares). `docs/libraries.md` draws the tree. 
 def bundles : List (String × List String) := [
   -- the realms, and `math` with all of them
   ("math", ["analysis", "algebra", "topology", "numerics", "stochastic", "discrete", "numbertheory"]),
+  -- `math` without `dependence`, for whose fields `[0,1]` is a type of its own (`default`)
+  ("general", ["analysis", "algebra", "topology", "numerics", "probability", "samples", "regression", "timeseries", "testing", "bayesian",
+    "diagnostictests", "learning", "surveysampling", "variograms", "finance", "fixedincome", "options", "utility", "economics", "macroeconomics", "games",
+    "ratings", "queues", "reliability", "actuarial", "inventory", "voting", "traffic", "discrete", "numbertheory"]),
   ("analysis", ["realfunctions", "realsets", "calculus", "series", "integration", "optimization", "asymptotics",
     "transforms", "fourier", "signals", "dynamics", "functionalequations", "convexity", "fractional", "summability", "functionsequences", "odes", "epidemics", "populationdynamics", "pharmacokinetics", "variations", "physics", "integralequations", "classicalpdes", "elementary", "complex", "torus"]),
   ("algebra", ["linearalgebra", "polynomials", "quadratics", "structures", "finitefields", "liealgebras"]),
@@ -359,6 +363,13 @@ another field in another way. `types` binds a type where `structures` binds a se
 elements (`Let $G$ be a group`); an article is read with it where it names it, and not by
 default. -/
 def apart : List String := ["types"]
+
+/-- The fields of an article that names none, from its text: every field, `math`, where it is about copulas, couplings or the unit square, for whose
+fields `[0,1]` is a type of its own; every other field, `general`, elsewhere: there `[0,1]` is an interval like `[a,b]`. -/
+def default (text : String) : List String :=
+  let t := (text.toLower).replace " " ""
+  let names (w : String) : Bool := (t.splitOn w).length > 1
+  if ["copula", "coupling", "unitsquare", "[0,1]^2", "[0,1]^{2}", "[0,1]\\times[0,1]"].any names then ["math"] else ["general"]
 
 /-- The realms: the bundles that `math` names, each a branch of mathematics. -/
 def realms : List String := (bundles.lookup "math").getD []

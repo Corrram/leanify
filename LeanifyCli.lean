@@ -5,13 +5,14 @@ import Leanify.Library.Fields
 
 /-! The `leanify` command line.
 
-* `leanify check ARTICLE.tex [--vocab FIELDS] [--notions NOUNS] [--quantities WORDS] [--prose] [--claims] [--defined] [--json]`
+* `leanify check ARTICLE.tex [--vocab FIELDS] [--notions NOUNS] [--quantities WORDS] [--prose] [--claims] [--definitions] [--defined] [--json]`
   compiles the article natively, with the files it inputs, and prints its
   diagnostics (fast; certifies nothing); `--json` prints them for tools, with every
   sentence, its place and its text. Projects with their own vocabulary define a
   three-line executable calling `Leanify.checkArticle`.
-* `leanify check-batch --vocab FIELDS [OPTIONS]` checks one article path per line of stdin and
-  emits one JSON record per article with its file, check status and output.
+* `leanify check-batch [--vocab FIELDS] [OPTIONS]` checks one article path per line of stdin and
+  emits one JSON record per article with its file, check status and output (without `--vocab`
+  each article is read with its own fields, as by `leanify check`).
 * `leanify fields ARTICLE.tex [--vocab FIELDS]` tries every field of the vocabulary on
   the article and names the fields that read more of its sentences.
 * `leanify certify ARTICLE.tex [--vocab FIELDS] [--name NAME]` goes from the article to
@@ -42,13 +43,14 @@ import Leanify.Library.Fields
 
 `FIELDS` are the fields of the vocabulary the article uses, separated by commas
 (`numbers,analysis`; `docs/vocabulary.md` lists them); the core vocabulary is
-always there. Without `--vocab` the article is read with every field (as `--vocab math`);
-`--vocab core` is the core vocabulary alone. -/
+always there. Without `--vocab` the article is read with the fields that its preamble names, and
+if it names none with every field (as `--vocab general`, or `--vocab math` for an article about
+copulas or the unit square); `--vocab core` is the core vocabulary alone. -/
 
 open Leanify
 
 def usage : String :=
-  "usage: leanify check ARTICLE.tex [--vocab FIELD,FIELD,…] [--notions NOUN,NOUN,…] [--quantities WORD,…] [--prose] [--claims] [--defined] [--json]\n" ++
+  "usage: leanify check ARTICLE.tex [--vocab FIELD,FIELD,…] [--notions NOUN,NOUN,…] [--quantities WORD,…] [--prose] [--claims] [--definitions] [--defined] [--json]\n" ++
   "       leanify fields ARTICLE.tex [--vocab FIELD,FIELD,…] (the fields of the vocabulary that read more of it)\n" ++
   "       leanify certify ARTICLE.tex [--vocab FIELD,FIELD,…] [--name NAME] [--leanify REV|PATH]\n" ++
   "       leanify tex ARTICLE.tex [--vocab FIELD,FIELD,…] [--certify] [--status] [--no-project] (for leanify.sty)\n" ++
@@ -58,19 +60,18 @@ def usage : String :=
   "       leanify prepare ARTICLE.tex --lean COMPILED.lean\n" ++
   "       leanify audit ARTICLE.tex\n" ++
   "       leanify reader ARTICLE.tex [--original FILE.tex [--changes-only] [--reasons FILE.json] [--vocab FIELDS]] [--out DIR] [--home URL] [--title TITLE] [--no-proofs] [--no-guide] (the web pages; needs Node.js)\n" ++
-  "without --vocab an article is read with every field (--vocab math); --vocab core is the core vocabulary alone"
+  "without --vocab an article is read with the fields that its preamble names, and if it names none with every field (--vocab general; --vocab math, where [0,1] is a type of its own, for an article about copulas or the unit square); --vocab core is the core vocabulary alone"
 
 def optArg (opts : List String) (flag : String) : Option String :=
   match opts.dropWhile (· != flag) with
   | _ :: v :: _ => some v
   | _ => none
 
-/-- The fields named by `--vocab`. Without the option they are `math`, every field: an
-author who names no field has the whole vocabulary. `--vocab core` names none: the core
-vocabulary alone. -/
+/-- The fields named by `--vocab` (without the option, see `fieldsOfPreamble`). `--vocab core` names none:
+the core vocabulary alone. -/
 def fieldsOf (opts : List String) : List String :=
   match optArg opts "--vocab" with
-  | none => ["math"]
+  | none => []
   | some v => (v.splitOn ",").map (fun n => String.ofList (n.toList.filter (· != ' ')))
       |>.filter fun n => n != "" && n != "core"
 
@@ -212,19 +213,22 @@ def findCompiled (path : System.FilePath) (given : Option String) : IO (Option S
   return none
 
 /-- The fields that the preamble of the article names (`\usepackage[vocab={types}]{leanify}`;
-`vocab=core`: none, the core alone), and `math`, every field, where it names none. -/
+`vocab=core`: none, the core alone), and every field where it names none (`Fields.default`: an
+author who names no field has the whole vocabulary). -/
 def fieldsOfPreamble (path : System.FilePath) : IO (List String) := do
   let lines : List Codes ← try (fun (s : String) => (s.splitOn "\n").map fun l => l.toList.map Char.toNat) <$> IO.FS.readFile path catch _ => pure []
   let k := (lines.findIdx? isBeginDocument).getD lines.length
   let names := (lines.take k).any fun l =>
     let t := Codes.toString l
     (t.splitOn "{leanify}").length > 1 && (t.splitOn "vocab=").length > 1
-  return if names then preambleFields lines else ["math"]
+  if names then return preambleFields lines
+  return defaultFields (← try (·.lines.toList) <$> readSource path catch _ => pure lines)
 
 /-- The fields an article is read with: those of `--vocab`; without the option, those of
 its certificate if it has Lean files, so that an article keeps the reading it was certified
 with (no `with` in its `#leanify_article`: the core alone); otherwise those that its
-preamble names (`\usepackage[vocab={…}]{leanify}`); and otherwise `math`. -/
+preamble names (`\usepackage[vocab={…}]{leanify}`); and otherwise every field
+(`Fields.default`). -/
 def fieldsFor (path : System.FilePath) (opts : List String) : IO (List String) := do
   if opts.contains "--vocab" then return fieldsOf opts
   let compiled? ← try findCompiled path (optArg opts "--lean") catch _ => pure none
@@ -239,7 +243,7 @@ def fieldsFor (path : System.FilePath) (opts : List String) : IO (List String) :
     | _ :: r :: _ =>
       return (((r.splitOn "]").headD "").splitOn ",").map (fun n =>
         String.ofList (n.toList.filter fun c => c != ' ' && c != '"' && c != '\n' && c != '\r')) |>.filter (· != "")
-    | _ => return fieldsOf opts
+    | _ => fieldsOfPreamble path
   | _ => return []
 
 /-- The namespace a compiled Lean file compiles its article into. -/
@@ -358,7 +362,7 @@ def makeProject (proj : System.FilePath) (name libs : String) (opts : List Strin
   pure which
 
 def initArticle (path : System.FilePath) (opts : List String) : IO UInt32 := do
-  let fs := fieldsOf opts
+  let fs ← if opts.contains "--vocab" then pure (fieldsOf opts) else fieldsOfPreamble path
   if let .error e := vocabOf fs then
     IO.eprintln s!"leanify init: {e}"
     return 2
@@ -410,7 +414,7 @@ def initArticle (path : System.FilePath) (opts : List String) : IO UInt32 := do
   let vocabImport := if selected then "import Leanify.Library.Fields\n"
     else if unitSquare then "import Leanify.Library.UnitSquare\n" else ""
   let vocabDef := if selected then
-      (if fs == ["math"] then "\n/-- The vocabulary of the article: every field (`math`). -/\n"
+      (if fs == ["math"] || fs == ["general"] then s!"\n/-- The vocabulary of the article: every field (`{String.join fs}`). -/\n"
         else s!"\n/-- The vocabulary of the article: the core and the fields {String.intercalate ", " fs}. -/\n") ++
       s!"def {ns}.vocabulary : Leanify.Vocab := Leanify.Fields.select [{fieldList}]\n"
     else ""
@@ -969,24 +973,31 @@ private def checkWith (vocab : Vocab) (path : String) (opts : List String) : IO 
       (((optArg opts "--quantities").getD "").splitOn ",").filterMap fun e =>
         (Declared.ofEntry (Codes.ofString e)).map fun d => { d with number := true }
     let failed ← checkArticle vocab path (opts.contains "--prose") (opts.contains "--claims")
-      (opts.contains "--json") (opts.contains "--defined") extra
+      (opts.contains "--json") (opts.contains "--defined") extra (opts.contains "--definitions")
     pure (if failed == 0 then 0 else 1)
 
-/-- Reuse only the immutable vocabulary. Each source goes through the ordinary
-checker with fresh per-article definitions, declarations and diagnostics. -/
+/-- Reuse only the immutable vocabularies, one for each list of fields. Each source goes through the
+ordinary checker with fresh per-article definitions, declarations and diagnostics. -/
 private def checkBatch (opts : List String) : IO UInt32 := do
-  if (optArg opts "--vocab").isNone then
-    IO.eprintln "leanify check-batch requires --vocab FIELDS"
-    return 2
-  let .ok vocab := vocabOf (fieldsOf opts) | do
-    IO.eprintln "leanify check-batch: unknown vocabulary"
-    return 2
+  if opts.contains "--vocab" then
+    if let .error e := vocabOf (fieldsOf opts) then
+      IO.eprintln s!"leanify check-batch: {e}"
+      return 2
   let input ← IO.getStdin
+  let mut vocabs : List (List String × Vocab) := []
   repeat
     let line ← input.getLine
     if line.isEmpty then break
     let path := line.trimAsciiEnd.toString
     if path.isEmpty then continue
+    let fs ← fieldsFor path opts
+    if (vocabs.lookup fs).isNone then
+      match vocabOf fs with
+      | .ok V => vocabs := (fs, V) :: vocabs
+      | .error e =>
+        IO.eprintln s!"leanify check-batch: {path}: {e}"
+        return 2
+    let some vocab := vocabs.lookup fs | continue
     let (out, status) ← IO.FS.withIsolatedStreams (checkWith vocab path opts)
     IO.println (Lean.Json.mkObj [("file", Lean.toJson path), ("status", Lean.toJson status.toNat),
       ("output", Lean.toJson out)]).compress

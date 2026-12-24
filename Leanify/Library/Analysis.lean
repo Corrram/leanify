@@ -118,6 +118,7 @@ def vocab : Vocab where
       pred := close (lamT (.real ⟶ .prop) (fun _ => tt) fun d => lamT F (fun _ => tt) fun f => app2 (const 16) d f),
       doc := "real analytic at every point of the domain of the signature (Mathlib `AnalyticOnNhd`)" },
     mod phrase!"bounded" true (fPred fun f => bounded f) "`|f| ≤ M` for some `M`",
+    mod phrase!"unbounded" true (fPred fun f => not (bounded f)) "not bounded",
     mod phrase!"increasing" true (fnP .monotone) "`x ≤ y → f(x) ≤ f(y)` (Mathlib `Monotone`)",
     mod phrase!"nondecreasing" true (fnP .monotone) "(Mathlib `Monotone`)",
     mod phrase!"decreasing" true (fnP .antitone) "`x ≤ y → f(y) ≤ f(x)` (Mathlib `Antitone`)",
