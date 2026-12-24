@@ -16,4 +16,4 @@ set_option maxHeartbeats 0
 def Arithmetic.vocabulary : Leanify.Vocab :=
   Leanify.Fields.select ["numbers", "arithmetic"]
 
-#leanify_article Arithmetic "article.tex" "fnv1a64:aeb414f842641864" with Arithmetic.vocabulary
+#leanify_article Arithmetic "article.tex" "fnv1a64:0c5a462a6c485a81" with Arithmetic.vocabulary

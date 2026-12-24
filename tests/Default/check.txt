@@ -10,8 +10,9 @@ tests/Default/article.tex:12:1: info: claim 1 is meaningful if: 3\in \mathbb{Z}\
 tests/Default/article.tex:12:1: info: claim 2: \gamma(0,1)=1
 tests/Default/article.tex:12:1: info: claim 2 is meaningful if: 0<1\land \lvert 0\rvert<1
 tests/Default/article.tex:16:45: info: claim 3: \forall x\in \mathbb{R}\text{ with }0\le x\land x\le 1,\ {x}^{2}\le x
-tests/Default/article.tex:20:1: info: claim 4: \forall x\in \mathbb{Z}\text{ with }2\le x\land (\forall y\in \mathbb{R},\ \forall z\in \mathbb{R}\text{ with }(y\in \mathbb{N}\land z\in \mathbb{N})\land y\,z=x,\ y=1\lor z=1),\ \forall y\in \mathrm{El}\to \mathrm{Prop}\text{ with }\operatorname{Group}(y)\land \lvert y\rvert=x,\ \operatorname{Cyclic}(y)
-tests/Default/article.tex: 3 definitions, 5 claims
+tests/Default/article.tex:20:48: info: claim 4: \forall x\in \mathbb{R}\to \mathbb{R}\text{ with }\operatorname{nondecreasing}(x)\text{ on }\{y:0\le y\land y\le 1\},\ x(0)\le x(1)
+tests/Default/article.tex:24:1: info: claim 5: \forall x\in \mathbb{Z}\text{ with }2\le x\land (\forall y\in \mathbb{R},\ \forall z\in \mathbb{R}\text{ with }(y\in \mathbb{N}\land z\in \mathbb{N})\land y\,z=x,\ y=1\lor z=1),\ \forall y\in \mathrm{El}\to \mathrm{Prop}\text{ with }\operatorname{Group}(y)\land \lvert y\rvert=x,\ \operatorname{Cyclic}(y)
+tests/Default/article.tex: 3 definitions, 6 claims
   text: 3 compiled, 0 failed, 0 prose (of 3)
-  results: 4 compiled, 0 failed, 0 prose (of 4)
-  all: 7 compiled, 0 failed, 0 prose (of 7)
+  results: 6 compiled, 0 failed, 0 prose (of 6)
+  all: 9 compiled, 0 failed, 0 prose (of 9)

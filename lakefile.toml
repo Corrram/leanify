@@ -884,6 +884,26 @@ srcDir = "tests"
 globs = ["Rephrased.+"]
 
 [[lean_lib]]
+# Wordings that are rewritten in small steps until a form reads them (`Leanify/Natural.lean`), and
+# statements made of statements (`Leanify/Compose.lean`).
+name = "NaturalWordings"
+srcDir = "tests"
+globs = ["NaturalWordings.+"]
+
+[[lean_lib]]
+# The same for definitions, with properties of sequences and words that the article defines in
+# sentences that are not read.
+name = "NaturalDefinitions"
+srcDir = "tests"
+globs = ["NaturalDefinitions.+"]
+
+[[lean_lib]]
+# Wordings that readers take in two ways: each has a finding that names the edit.
+name = "NaturalRefused"
+srcDir = "tests"
+globs = ["NaturalRefused.+"]
+
+[[lean_lib]]
 # Where a binder, a hypothesis and a domain end; lists and trailing phrases after an equivalence.
 name = "Scopes"
 srcDir = "tests"

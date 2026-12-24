@@ -1,0 +1,158 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab={numbers,series,realsets,realfunctions,polynomials}]{leanify}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\begin{document}
+
+Definitions in wordings that no form reads as they stand (\texttt{docs/writing.md}, ``Natural
+wordings''). A letter of a range that nothing introduces is no part of a definition: the text
+has to introduce it (\texttt{tests/NaturalRefused}).
+
+\begin{definition}
+We call $x\in\mathbb{R}$ small if $x<1$.
+\end{definition}
+
+\begin{theorem}
+The number $0$ is small.
+\end{theorem}
+
+\begin{definition}
+We say that $A\subseteq\mathbb{R}$ is thin if every $x\in A$ satisfies $x\le1$.
+\end{definition}
+
+\begin{theorem}
+Let $A$ be a thin set of real numbers. If $2\in A$, then $1<0$.
+\end{theorem}
+
+\begin{definition}
+A function $f\colon\mathbb{R}\to\mathbb{R}$ is called tame if $f(x)\le x^2$ for every $x\in\mathbb{R}$.
+\end{definition}
+
+\begin{theorem}
+Let $f(x)=x^2-1$. Then $f$ is tame.
+\end{theorem}
+
+\begin{definition}
+By a round number we mean an integer $n$ such that $10$ divides $n$.
+\end{definition}
+
+\begin{theorem}
+The number $20$ is a round number.
+\end{theorem}
+
+\begin{definition}
+A golden number is a real number $x$ such that $x^2=x+1$.
+\end{definition}
+
+\begin{theorem}
+If $x$ is a golden number, then $x\ne0$.
+\end{theorem}
+
+\begin{definition}
+A set $A\subseteq\mathbb{R}$ is called symmetric about zero if $-x\in A$ whenever $x\in A$.
+\end{definition}
+
+\begin{theorem}
+Let $A\subseteq\mathbb{R}$ be symmetric about zero. If $1\in A$, then $-1\in A$.
+\end{theorem}
+
+\begin{definition}
+A function $f\colon\mathbb{R}\to\mathbb{R}$ is called climbing if $x<y$ implies $f(x)<f(y)$.
+\end{definition}
+
+\begin{theorem}
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be climbing. Then $f(0)<f(1)$.
+\end{theorem}
+
+\begin{definition}
+A function $f\colon\mathbb{R}\to\mathbb{R}$ is called rooted if $f(x)=0$ if and only if $x=0$.
+\end{definition}
+
+\begin{theorem}
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be rooted. Then $f(0)=0$ and $f(1)\ne0$.
+\end{theorem}
+
+\begin{definition}
+A function $f\colon\mathbb{R}\to\mathbb{R}$ is called sub-additive if $f(x+y)\le f(x)+f(y)$ for all $x,y\in\mathbb{R}$.
+\end{definition}
+
+\begin{theorem}
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a sub-additive function. Then $f(0)\ge0$.
+\end{theorem}
+
+\begin{definition}
+Let $M$ be a real number. A function $f\colon\mathbb{R}\to\mathbb{R}$ is called compatible with $M$ if $f(x)>0$ for all $x>M$.
+\end{definition}
+
+\begin{theorem}
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be compatible with $1$. Then $f(2)>0$.
+\end{theorem}
+
+\begin{definition}
+The height of $n$ is $h(n)=2n$.
+\end{definition}
+
+\begin{theorem}
+We have $h(3)=6$.
+\end{theorem}
+
+% Properties of a sequence, written with its terms.
+
+\begin{definition}
+A sequence $(x_n)$ of real numbers is called moderate if $x_n\le1$ for all $n$.
+\end{definition}
+
+\begin{theorem}
+Let $(x_n)$ be a moderate sequence of real numbers. Then $x_3\le1$.
+\end{theorem}
+
+\begin{definition}
+Let $(x_n)$ and $(y_n)$ be sequences of real numbers. We say that $(x_n)$ dominates $(y_n)$ if $x_n\ge y_n$ for all $n$.
+\end{definition}
+
+\begin{theorem}
+Let $(x_n)$ and $(y_n)$ be sequences of real numbers. If $(x_n)$ dominates $(y_n)$ and $(y_n)$ dominates $(x_n)$, then $x_3=y_3$.
+\end{theorem}
+
+% A term that the article defines in a sentence without a reading is taken as given, of every function and every sequence.
+
+\begin{definition}
+A function or a sequence is called \emph{mellow} if it behaves well at every scale.
+\end{definition}
+
+\begin{theorem}
+Let $f\colon[0,1]\to\mathbb{R}$ be a function. If $f$ is mellow and increasing, then $f(0)\le f(1)$.
+\end{theorem}
+
+\begin{theorem}
+Let $(a_n)$ be an increasing sequence of real numbers. Suppose that $(a_n)$ is mellow. Then $a_0\le a_1$.
+\end{theorem}
+
+% Two theorems may define the same letter.
+
+\begin{theorem}
+Let $a$ and $b$ be real numbers, and let $c=a+b$. Then $c-a=b$.
+\end{theorem}
+
+\begin{theorem}
+Let $a$ and $b$ be real numbers, and let $c=ab$. Then $c^2=a^2b^2$.
+\end{theorem}
+
+% Letters with marks are names of their own where the text introduces them.
+
+\begin{theorem}
+Let $x$ and $x'$ be real numbers with $x<x'$. Then $x\ne x'$.
+\end{theorem}
+
+\begin{theorem}
+Let $x_1'$ and $x_2'$ be real numbers. Then $x_1'x_2'=x_2'x_1'$.
+\end{theorem}
+
+\begin{theorem}
+Let $\lambda^*>0$ be a real number. Then $\lambda^*+1>1$.
+\end{theorem}
+
+\end{document}

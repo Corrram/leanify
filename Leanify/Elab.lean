@@ -274,6 +274,8 @@ structure St where
   /-- The same, of the sentences of results and proofs, with their environment: they are
   symbols of that result (and of its proof) only. -/
   unreadLocal : List (Nat × Codes) := []
+  /-- The letters that the sentence itself introduces (`$h$` in `Let $h\ne0$.`): they are new, whatever an unread sentence has called so. -/
+  introduced : List Codes := []
   /-- The introductions of the definitions read so far (`For a copula $C$,`), latest first. -/
   forPrefixes : List (List PTok) := []
   /-- The object that the latest sentence says a value is attained by. -/
@@ -533,6 +535,12 @@ adjective of maps that is meant on a domain (`homomorphism`, `injective`) is abo
   vocabulary about maps are read between the types of a pair from then on. -/
   tyMaps : List (Nat × Ty × Ty) := []
   deriving Inhabited, Lean.ToExpr
+
+/-- Whether a sentence that is not read may have introduced the letter `n` (`unreadIds`, `unreadLocal`): it is then no new letter here, unless
+this sentence introduces it (`introduced`). -/
+def St.unreadHere (st : St) (n : Codes) : Bool :=
+  !st.introduced.contains n &&
+    (st.unreadIds.contains n || st.unreadLocal.any fun (e, m) => m == n && (e == st.curEnv || st.curProved == some e))
 
 abbrev M := ExceptT Err (StateM St)
 
@@ -3987,7 +3995,10 @@ def boundsOf (v : Codes) (d : MT) : MT :=
     | some l, none => .chain (.id v) [l]
     | none, some u => .chain (.id v) [u]
     | none, none => .chain (.id v) [(.mem, d)]
-  | _ => .chain (.id v) [(.mem, d)]
+  | _ => match Math.otherThanOf d with
+    | some [b] => .chain (.id v) [(.ne, b)]
+    | some bs => .conj (bs.map fun b => .chain (.id v) [(.ne, b)])
+    | none => .chain (.id v) [(.mem, d)]
 
 /-- Whether the conditions `cs` give the letter `v` a first and a last value, or a set, that do not depend on the letters `vs`
 that they introduce (`1\le i<j\le n` for `i` and for `j`; `i<j` for neither). -/

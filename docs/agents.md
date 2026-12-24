@@ -54,7 +54,7 @@ These hold in every step. A verified article is worth something only because of 
    or so that it can be proved.
 2. **Leanify decides what a sentence means, not you.** The reading of a sentence is
    fixed by the grammar. After every edit, compare the printed reading with what the
-   author means (`leanify check --claims`). If they differ, the edit is wrong.
+   author means (`leanify check --claims --definitions`). If they differ, the edit is wrong.
 3. **A false claim goes to the author.** If a claim is refuted, report it with the values
    at which it fails. Do not repair it without the author's consent: the fix may be a
    hypothesis, a strict inequality or a typo, and only the author knows which.
@@ -99,7 +99,7 @@ this first copy throughout all three steps. In the commands below,
 tree and use `leanify flatten` on both versions for the visual comparison.
 
 ```sh
-leanify check ARTICLE.tex --claims --prose
+leanify check ARTICLE.tex --claims --definitions --prose
 ```
 
 Every warning is at a line of the article: a sentence without a reading, a symbol that
@@ -168,8 +168,8 @@ leanify fields ARTICLE.tex
 prints the line for the preamble (`\usepackage[vocab={…}]{leanify}`).
 
 **Done when**, for the first level, `leanify check ARTICLE.tex --prose` has no warning
-in a result or a definition, you have compared every reading of `--claims` with its
-sentence, and you have read every edited result once more as its reader will (rule 7).
+in a result or a definition, you have compared every reading of `--claims` and
+`--definitions` with its sentence, and you have read every edited result once more as its reader will (rule 7).
 For the second level, every proof is read completely as well (`complete proofs: n of n`).
 A sentence of a proof that is read only in a wording the author would not write stays as
 it is: its result then stays at the first level, and the sentence goes on the list of

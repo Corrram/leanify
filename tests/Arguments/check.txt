@@ -48,7 +48,7 @@ tests/Arguments/article.tex:184:1: info: claim 46: \forall x\in \mathbb{Z}\text{
 tests/Arguments/article.tex:185:1: info: claim 47: \forall x\in \mathbb{Z}\text{ with }0<x,\ 2\le x\Rightarrow (x-1\in \mathbb{Z}\land 0<x-1\Rightarrow 2\,(x-1)\le {(x-1)}^{2}+1)\Rightarrow 2\,x\le {(x-1)}^{2}+3
 tests/Arguments/article.tex:185:1: info: claim 48: \forall x\in \mathbb{Z}\text{ with }0<x,\ 2\le x\Rightarrow (x-1\in \mathbb{Z}\land 0<x-1\Rightarrow 2\,(x-1)\le {(x-1)}^{2}+1)\Rightarrow {(x-1)}^{2}+3={x}^{2}-2\,x+4\land {x}^{2}-2\,x+4\le {x}^{2}+1
 tests/Arguments/article.tex:193:1: info: claim 49: \forall x\in \mathbb{Z}\text{ with }0<x,\ 1\le x
-tests/Arguments/article.tex:199:1: info: claim 50: \forall x\in \mathbb{Z}\text{ with }0<x,\ (\forall y\in \mathbb{R}\text{ with }y<x,\ y\in \mathbb{Z}\land 0<y\Rightarrow 1\le y)\Rightarrow 1\le x
+tests/Arguments/article.tex:199:1: info: claim 50: \forall x\in \mathbb{Z}\text{ with }0<x,\ (\forall y\in \mathbb{Z}\text{ with }y<x,\ y\in \mathbb{Z}\land 0<y\Rightarrow 1\le y)\Rightarrow 1\le x
 tests/Arguments/article.tex:206:1: info: claim 51: \forall x\in \mathbb{Z}\text{ with }0<x,\ x+1\le 2\,x
 tests/Arguments/article.tex:212:1: info: claim 52: \forall x\in \mathbb{Z}\text{ with }0<x,\ (\forall y\in \mathbb{R}\text{ with }y<x,\ y\in \mathbb{Z}\land 0<y\Rightarrow y+1\le 2\,y)\Rightarrow x+1\le 2\,x
 tests/Arguments/article.tex:221:1: info: claim 53: \forall x\in \mathbb{R}\text{ with }0<x,\ \forall y\in \mathbb{R}\text{ with }0<y,\ 0<x\,y

@@ -1,4 +1,4 @@
-tests/RunningText/findings.tex:23:1: warning: G is not defined: sentence not checked
+tests/RunningText/findings.tex:23:1: warning: G is not defined here (line 12 says what it is, and holds to the end of its section: begin that sentence with `Throughout,`): sentence not checked
 tests/RunningText/findings.tex:34:1: warning: definition not read; c is then undefined at line 37
 tests/RunningText/findings.tex: 0 definitions, 3 claims
   text: 2 compiled, 0 failed, 2 prose (of 4)

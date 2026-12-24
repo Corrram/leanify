@@ -412,6 +412,12 @@ comparisons() {
   $PYTHON tests/bundles.py $LEANIFY > "$TMP/bundles.txt" || { grep -v "^ok" "$TMP/bundles.txt"; fail "a bundle reads a test article differently"; }
   tail -1 "$TMP/bundles.txt"
   endgroup
+
+  # (every sentence with WORDING_SAMPLE=1: about ten minutes with 28 checkers side by side)
+  group "Generated sentences are read as their words say"
+  "$PYTHON" scripts/check_wordings.py --checker "$LEANIFY" --jobs "$jobs" --sample "${WORDING_SAMPLE:-25}" ||
+    fail "a generated sentence is misread, or fewer of them are read than before (scripts/check_wordings.py)"
+  endgroup
 }
 
 checks() {
@@ -458,6 +464,12 @@ checks() {
     fail "the Lean files of the article are not in the new project"
   grep -q '^name = "MyNote"' "$lone/my-note/lean/lakefile.toml" ||
     fail "the library of the article is not in the lakefile of the new project"
+  # (the certificate has the fields that the preamble names)
+  mkdir "$lone/fields"
+  sed 's/\\usepackage{leanify}/\\usepackage[vocab={calculus,numbers}]{leanify}/' tests/Default/article.tex > "$lone/fields/note.tex"
+  (cd "$lone/fields" && "$leanify" init note.tex > "$TMP/fields.init.txt") || fail "leanify init with fields in the preamble"
+  grep -qF 'Leanify.Fields.select ["calculus", "numbers"]' "$lone/fields/lean/Fields/Compiled.lean" ||
+    fail "leanify init did not take the fields of the preamble"
   (cd "$lone/plain" && "$leanify" tex note.tex --no-project > note.leanify.log) || fail "leanify tex --no-project"
   [ ! -e "$lone/plain/lean" ] || fail "--no-project made a project"
   endgroup
@@ -465,8 +477,13 @@ checks() {
   group "An article that names no field is read with every field; one with a certificate, with its fields"
   cp tests/Default/article.tex "$TMP/default.tex"
   $LEANIFY check "$TMP/default.tex" > "$TMP/default.txt" || fail "an article without fields is not read with all of them"
-  grep -q "all: 7 compiled, 0 failed" "$TMP/default.txt" || fail "the default vocabulary"
+  grep -q "all: 9 compiled, 0 failed" "$TMP/default.txt" || fail "the default vocabulary"
   $LEANIFY check "$TMP/default.tex" --vocab core > "$TMP/default.txt" && fail "vocab=core read the words of fields" || true
+  # (an article about copulas is read with the bundle where `[0,1]` is a type of its own)
+  sed 's/^Let \$p\$ be a real number with .*/Let $C$ be a copula and let $u,v\\in[0,1]$. Then $C(u,v)\\le u$./' \
+    tests/Default/article.tex > "$TMP/copula.tex"
+  $LEANIFY check "$TMP/copula.tex" --claims > "$TMP/default.txt" || true
+  grep -qF 'x\in [0,1]\to [0,1]\to \mathbb{R}' "$TMP/default.txt" || fail "an article about copulas is not read with vocab=math"
   # (tests/Notation has a certificate with the core alone: `[0,1]` is not a type there)
   $LEANIFY check tests/Notation/article.tex --claims > "$TMP/default.txt" || true
   grep -qF 'claim 26: \int_{0}^{1}x' "$TMP/default.txt" || fail "an article with a certificate is not read with its fields"

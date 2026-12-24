@@ -107,7 +107,8 @@ TCCs. A claim means `defined ∧ claim`. The condition includes:
 * exactly one solution of a definite description ("the $b$ with $e_b=e$").
 
 So `1/0 = 0` cannot make a claim true for a conventional reason. `leanify check
---defined` prints the condition of every claim and definition. A condition is asked
+--defined` prints the condition of every claim and definition, `--claims` and `--definitions`
+their readings. A condition is asked
 once: a guard about an argument already asks that the argument is defined.
 
 ## Justifications and the citation audit

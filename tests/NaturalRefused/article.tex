@@ -1,0 +1,141 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab={numbers,series,realsets,realfunctions,polynomials,calculus}]{leanify}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\begin{document}
+
+Wordings with more than one meaning. Leanify does not choose: the sentence is not read, and the
+finding says what to write. The forms that settle it stand in \texttt{tests/NaturalWordings}.
+
+\section{The reach of a condition}
+
+\begin{theorem}
+Let $a$, $b$, $c$ and $d$ be real numbers. Then $a>1$ and $b>2$ if $c>3$.
+\end{theorem}
+
+\begin{theorem}
+Let $a$, $b$, $c$ and $d$ be real numbers. Then $a>1$ and $b>2$ only if $c>3$.
+\end{theorem}
+
+\begin{theorem}
+Let $a$, $b$, $c$ and $d$ be real numbers. Then $a>1$ and $b>2$ unless $c>3$.
+\end{theorem}
+
+\begin{theorem}
+Let $a$, $b$, $c$ and $d$ be real numbers. Then $a>1$ and $b>2$ or $c>3$.
+\end{theorem}
+
+\begin{theorem}
+Let $a$, $b$, $c$ and $d$ be real numbers. Then $a>1$ if $b>2$ but $c>3$.
+\end{theorem}
+
+\begin{theorem}
+Let $a$, $b$, $c$ and $d$ be real numbers. Then $a>1$ implies $b>2$ if and only if $c>3$.
+\end{theorem}
+
+\begin{theorem}
+Let $a$, $b$, $c$ and $d$ be real numbers. Then $a>1$ if and only if $b>2$ if and only if $c>3$.
+\end{theorem}
+
+\begin{theorem}
+Let $a$, $b$, $c$ and $d$ be real numbers. Then $a>1$ if $b>2$ and $c>3$ if and only if $d>4$.
+\end{theorem}
+
+\section{The reach of a quantifier}
+
+\begin{theorem}
+Let $A\subseteq\mathbb{R}$ and let $n$ be an integer. Then $n>0$ if and only if for every $x\in A$ we have $x<0$ and $n>3$.
+\end{theorem}
+
+\begin{theorem}
+Let $f\colon\mathbb{R}\to\mathbb{R}$. If $f(x)=0$ for any $x$, then $f(0)=0$.
+\end{theorem}
+
+\begin{theorem}
+Let $f\colon\mathbb{R}\to\mathbb{R}$. Then $f(0)=0$ whenever $f(x)=0$ for any $x$.
+\end{theorem}
+
+\begin{theorem}
+Let $A=[0,1]$. For all $x$ and $y\in A$ we have $x\le y$.
+\end{theorem}
+
+\section{Letters that nothing introduces}
+
+\begin{theorem}
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Suppose that $f(x)\ge M$ for all $x>M$. Then $f$ is bounded.
+\end{theorem}
+
+\begin{theorem}
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Suppose that $a\le f(x)\le b$ whenever $a\le x\le b$. Then $f$ is bounded.
+\end{theorem}
+
+\begin{theorem}
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. If $f$ is bounded, then $|f(x)|\le M$ for all $x$.
+\end{theorem}
+
+\begin{theorem}
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Then $f$ is bounded if and only if $|f(x)|\le M$ for all $x$.
+\end{theorem}
+
+\begin{definition}
+A function $f\colon\mathbb{R}\to\mathbb{R}$ is called high if $f(x)>0$ for all $x>M$.
+\end{definition}
+
+\section{Properties that say more, less or something else}
+
+\begin{theorem}
+Let $f\colon[0,2]\to\mathbb{R}$ be a nonzero function. Then $f(1)\ne0$.
+\end{theorem}
+
+\begin{theorem}
+Let $f\colon[0,2]\to\mathbb{R}$ be a function. If $f$ is increasing, then $f^2$ is increasing.
+\end{theorem}
+
+\begin{theorem}
+Let $f\colon[0,2]\to\mathbb{R}$ be a twice differentiable function. Then $f(0)\le f(1)$.
+\end{theorem}
+
+\begin{theorem}
+Let $(a_n)$ be a convex sequence. Then $a_0\le a_1$.
+\end{theorem}
+
+\begin{theorem}
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a convergent function. Then $f(0)\le f(1)$.
+\end{theorem}
+
+\begin{theorem}
+Let $(a_n)$ be a sequence of integers that is even. Then $a_1\ne1$.
+\end{theorem}
+
+\section{Number words}
+
+\begin{theorem}
+Let $a$ and $b$ be three integers. Then $a+b>0$.
+\end{theorem}
+
+\begin{theorem}
+There are two integers $a$ and $b$ with $a+b=1$.
+\end{theorem}
+
+\section{Words about an unclear object}
+
+\begin{theorem}
+Let $x\in\mathbb{R}$ and $n\in\mathbb{Z}$ be odd. Then $xn$ is odd.
+\end{theorem}
+
+\begin{theorem}
+Let $a$ and $b$ be integers. If $a>b$, then it is positive.
+\end{theorem}
+
+\begin{theorem}
+Let $x$ and $y$ be real numbers. If $x$ and $x+y=1$, then $x<y$.
+\end{theorem}
+
+\begin{theorem}
+Let $S$ be the set of all numbers $1+\dots+n^2$ with $n\ge1$. Then $1\in S$.
+\end{theorem}
+
+\end{document}

@@ -489,7 +489,7 @@ With the vocabulary of the third checkpoints (at the merge): `tests/GapCatU8` 49
   checked once, in the module `LeanifyAudited/Types.lean` (four to six minutes with two threads),
   and the audits import the theorem. An article that names a further field still checks its own
   vocabulary (`tests/GapCuratedQT8`: 382 s, 3.6 GB).
-* A selection of more than eight fields (`math`, the default) has its lists checked whole, as before (`Literals.pieces`). It has
+* A selection of more than eight fields (`math`, and `general`, the default) has its lists checked whole, as before (`Literals.pieces`). It has
   some hundred pieces in each list, the kernel finds the place of each field from all the fields before it, and a piece costs
   up to 15 s: `tests/Default` took 2730 s with the pieces and takes 434 s without them (403 s before, 4.6 GB each time).
 * A reading of the entries at a type gives only what it adds (`Vocab.addedFor`); the state is

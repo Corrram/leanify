@@ -585,6 +585,18 @@ def aloneOf (d : MT) : MT × Bool :=
   | .app (.id s) [x] => if s == w!"@bound" then (x, true) else (d, false)
   | _ => (d, false)
 
+/-- The range of `x` in `for all $x\ne0$` and `for all $x\ne0,1$`: every value but `bs`. -/
+def otherThan (bs : List MT) : MT :=
+  .setOf (.id w!"x@") (.id w!"\\mathbb{R}") (bs.map fun b => .chain (.id w!"x@") [(.ne, b)])
+
+/-- The values that such a range leaves out. -/
+def otherThanOf (d : MT) : Option (List MT) :=
+  match d with
+  | .setOf (.id x) _ cs => if x != w!"x@" then none else cs.mapM fun c => match c with
+    | .chain _ [(.ne, b)] => some b
+    | _ => none
+  | _ => none
+
 /-- The domain, below the mark of `alone`, of `x` in `for all $x$ and $y\in A$`: the words do not say whether `x` lies in the set of
 `y` too. -/
 def shared (y : Codes) : MT := .app (.id w!"@shared") [.id y]
@@ -636,6 +648,13 @@ def aloneIssue (vs : List Codes) (d : MT) : Option Codes :=
     | some r => some (name ++ w!" names an integer and $" ++ r ++ w!"$ a real number, and one bound introduces both: give each its own (Let " ++
         name ++ w!" be an integer and let $" ++ r ++ w!"$ be a real number …)")
     | none =>
+      -- (`$n\ne0$`: an integer, as `$n\ge1$`)
+      if (otherThanOf d).isSome then
+        if v.head? == some 107 || v.head? == some 109 then
+          some (name ++ w!" with $\\ne$ alone is written for an integer and for a real constant: say what it is (an integer " ++ name ++
+            w!", a real number " ++ name ++ w!")")
+        else none
+      else
       let inf : MT := .id w!"\\infty"
       let (lo, hi, lopen, hopen) : MT × MT × Bool × Bool := match d with
         | .interval a b => (a, b, false, false)

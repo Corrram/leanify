@@ -248,16 +248,25 @@ def normIID : List Chunk → List Chunk
   | [] => []
 
 /-- Adjectives about several variables together, among the words `ws`: `distinct`
-(`pairwise distinct`), `relatively prime` or `coprime` (`pairwise …`). The other words, and
+(`pairwise distinct`), `relatively prime` or `coprime` (`pairwise …`), `disjoint` (`pairwise …`). The other words, and
 the properties found (`distinct`, `coprime`, `pairwise coprime`). -/
 def collectiveWords : Nat → List Chunk → List Chunk × List Codes
   | 0, ws => (ws, [])
   | f + 1, ws =>
+    let setsAhead (r : List Chunk) : Bool := match r with
+      | [] => true
+      | .w a :: _ => a == w!"and" || r.any fun c => match c with
+        | .w w => [w!"sets", w!"subsets", w!"intervals", w!"events", w!"unions", w!"supports"].contains w
+        | _ => false
+      | _ => false
     let found : Option (Codes × List Chunk) :=
       ((kw [w!"pairwise", w!"distinct"] ws <|> kw [w!"distinct"] ws).map (w!"distinct", ·)) <|>
       ((kw [w!"pairwise", w!"relatively", w!"prime"] ws <|> kw [w!"pairwise", w!"coprime"] ws).map
         (w!"pairwise coprime", ·)) <|>
       ((kw [w!"relatively", w!"prime"] ws <|> kw [w!"coprime"] ws).map (w!"coprime", ·)) <|>
+      -- (of sets; a noun of a vocabulary may begin with this word)
+      (((kw [w!"pairwise", w!"disjoint"] ws <|> kw [w!"mutually", w!"disjoint"] ws).filter setsAhead).map (w!"pairwise disjoint", ·)) <|>
+      (((kw [w!"disjoint"] ws).filter setsAhead).map (w!"disjoint", ·)) <|>
       -- (of integers: each the one before plus one)
       ((kw [w!"consecutive"] ws).map (w!"consecutive", ·)) <|>
       -- (of random variables)
@@ -282,13 +291,15 @@ def collectiveWords : Nat → List Chunk → List Chunk × List Codes
 
 /-- The condition the collective properties `ps` put on the variables `vars` (several
 variables, each possibly with a bound, or one sequence `x_1,\ldots,x_n`): any two of
-them are different (`distinct`), or have greatest common divisor `1` (`pairwise
-coprime`; `coprime` of exactly two variables: of more it is ambiguous). -/
+them are different (`distinct`), have greatest common divisor `1` (`pairwise
+coprime`) or no common element (`pairwise disjoint`); `coprime` and `disjoint` of exactly two
+variables: of more they are ambiguous. -/
 def collectiveCond (ps : List Codes) (vars : List (List MTok)) : Option MT := do
   let pairCond (p : Codes) (a b : MT) : MT :=
     if p == w!"distinct" then .chain a [(.ne, b)]
     else if p == w!"orthogonal" then .chain (.app (.id w!"@inner") [a, b]) [(.eq, .num 0)]
-    else .chain (.app (.id w!"\\gcd") [.tuple [a, b]]) [(.eq, .num 1)]
+    else if p == w!"disjoint" || p == w!"pairwise disjoint" then .chain (.app (.id w!"\\cap") [a, b]) [(.eq, .id w!"\\emptyset")]
+    else .chain (.app (.id w!"\\gcd") [a, b]) [(.eq, .num 1)]
   let name (v : List MTok) : List MTok := v.takeWhile fun t => (Math.relOf t).isNone
   -- (random variables: independent, identically distributed, both)
   let rvConds (p : Codes) : Option (List MT) := do
@@ -347,7 +358,7 @@ def collectiveCond (ps : List Codes) (vars : List (List MTok)) : Option MT := do
       -- a sequence: any two terms with different indices of its range
       let (list, _) ← seqBound ts
       let (x, _, lo, hi) ← seqVars list
-      if p == w!"coprime" then none else
+      if p == w!"coprime" || p == w!"disjoint" then none else
       let range (v : Codes) : MT := .setOf (.id v) (.id w!"\\mathbb{Z}") [.chain lo [(.le, .id v), (.le, hi)]]
       -- (names that are no variable of the article, and no existential threshold `@…`)
       let (i, j) := (w!"i@", w!"j@")
@@ -355,7 +366,7 @@ def collectiveCond (ps : List Codes) (vars : List (List MTok)) : Option MT := do
         (.limp (.chain (.id i) [(.ne, .id j)]) (pairCond p (.sub (.id x) (.id i)) (.sub (.id x) (.id j))))))
     | _ => do
       let ms ← vars.mapM fun v => Math.parseFormula (name v)
-      if p == w!"coprime" && ms.length != 2 then none else
+      if (p == w!"coprime" || p == w!"disjoint") && ms.length != 2 then none else
       let pairs := ms.zipIdx.flatMap fun (a, k) => (ms.drop (k + 1)).map (a, ·)
       some (.conj (pairs.map fun (a, b) => pairCond p a b))
   match conds with
@@ -428,7 +439,7 @@ def binderIn (ts : List MTok) : Option (List Codes × MT) := do
 
 /-- A binder written as a bound on one real variable: `c>0` is `c\in(0,\infty)`,
 `x\ge a` is `x\in[a,\infty)`, `x<b` is `x\in(-\infty,b)`, and `a<x\le b` is
-`x\in(a,b]`. -/
+`x\in(a,b]`; `x\ne0` and `x\ne0,1` leave out values (`Math.otherThan`). -/
 def boundBinder (ts : List MTok) : Option (List Codes × MT) := do
   let inf : MT := .id w!"\\infty"
   let named : MT → Option Codes := fun m => match m with
@@ -436,6 +447,9 @@ def boundBinder (ts : List MTok) : Option (List Codes × MT) := do
     | .sub (.id k) (.id i) => some (k ++ [95] ++ i)
     | .sub (.id k) (.num n) => some (k ++ [95] ++ (Nat.toDigits 10 n).map Char.toNat)
     | _ => none
+  -- (not of a value that names the variable, `x\ne x^2`)
+  let other (ns : List Codes) (bs : List MT) : Option (List Codes × MT) :=
+    if ns.any fun n => bs.any (MT.mentions n 32) then none else some (ns, Math.otherThan bs)
   match ← Math.parseFormula ts with
   -- `c_1,c_2>0`: the same bound on each variable
   | .tuple xs@(_ :: _ :: _) => do
@@ -449,6 +463,7 @@ def boundBinder (ts : List MTok) : Option (List Codes × MT) := do
     | .ge => some (ns, .ival b inf false true)
     | .lt => some (ns, .ival (.neg inf) b true true)
     | .le => some (ns, .ival (.neg inf) b true false)
+    | .ne => other ns [b]
     | _ => none
   | .chain (.tuple vs) [(r, b)] => do
     let xs ← vs.mapM named
@@ -458,6 +473,7 @@ def boundBinder (ts : List MTok) : Option (List Codes × MT) := do
     | .ge => some (xs, .ival b inf false true)
     | .lt => some (xs, .ival (.neg inf) b true true)
     | .le => some (xs, .ival (.neg inf) b true false)
+    | .ne => other xs [b]
     | _ => none
   | .chain v [(r, b)] =>
     let x ← named v
@@ -466,6 +482,7 @@ def boundBinder (ts : List MTok) : Option (List Codes × MT) := do
     | .ge => some ([x], .ival b inf false true)
     | .lt => some ([x], .ival (.neg inf) b true true)
     | .le => some ([x], .ival (.neg inf) b true false)
+    | .ne => other [x] [b]
     | _ => none
   | .chain a [(r1, v), (r2, b)] =>
     let x ← named v
@@ -476,7 +493,7 @@ def boundBinder (ts : List MTok) : Option (List Codes × MT) := do
   | _ => none
 
 /-- The same bound on several variables: `a,b>0`, `c_1,c_2\ge1`; on each term of a
-sequence: `a_1,\ldots,a_n>0`. -/
+sequence: `a_1,\ldots,a_n>0`. Several values that a variable does not have: `x\ne0,1`. -/
 def boundBinders (ts : List MTok) : Option (List Codes × MT) := do
   if let some (list, bound) := seqBound ts then
     let (x, _, lo, hi) ← seqVars list
@@ -484,6 +501,15 @@ def boundBinders (ts : List MTok) : Option (List Codes × MT) := do
     return ([x], .app (.id w!"@seq") [lo, hi, d])
   let parts := Math.commaParts (ts.length + 1) 0 [] ts []
   if parts.length < 2 then none else
+  let values : Option (List Codes × MT) := do
+    let p :: rest := parts | none
+    let nums ← rest.mapM fun q => match Math.parseFormula q with
+      | some (.num n) => some (MT.num n)
+      | some (.neg (.num n)) => some (MT.neg (.num n))
+      | _ => none
+    let (vs, d) ← boundBinder p
+    some (vs, Math.otherThan ((← Math.otherThanOf d) ++ nums))
+  if let some r := values then return r
   let (vs, d) ← boundBinder (parts.getLast?.getD [])
   let names ← (parts.dropLast).mapM fun p => match Math.parseFormula p with
     | some (.id x) => some x
@@ -5320,11 +5346,11 @@ def thereIsWith (sub : List Chunk → Option (Clause × List Chunk)) (cs : List 
   | some res => some res
   | none =>
   -- `there is no $x\in A$ with $φ$`, `there are no $x,y\in A$ such that CLAUSE`: no element of
-  -- the set is so
+  -- the set is so; also of letters alone, `there is no $x$ with $φ$`, `there are no $x$ and $y$ such that CLAUSE`
   match (do
       if !none_ then none
-      let (ts, r1) ← mathChunk r
-      let (vs, d) ← binderMath ts
+      let (ts, r1) ← joinedVars r
+      let (vs, d) ← binderMath ts <|> bareBinder ts
       let r2 ← followingProperty r1 <|> kw [w!"such", w!"that"] r1 <|> kw [w!"with"] r1 <|> kw [w!"satisfying"] r1
       let (c, r4) ← suchThatClauses sub r2
       some (Clause.noneExist (Clause.thereIs (.every vs d) c), r4)) with
@@ -5366,7 +5392,11 @@ def thereIsWith (sub : List Chunk → Option (Clause × List Chunk)) (cs : List 
       -- `there is a unique $y\in C$ with …`: one variable with its domain
       | .m ts :: r1 =>
         if !unique then none else
-        let ([_], _) ← binderMath ts | none
+        -- (a letter alone, `there is a unique $x$ with …`: a real number, not an index letter)
+        let ts : List MTok ← match binderMath ts, bareBinder ts with
+          | some ([_], _), _ => some ts
+          | none, some ([v], _) => if Math.isIndexLetter v then none else some (ts ++ [MTok.cmd w!"in", MTok.id w!"\\mathbb{R}"])
+          | _, _ => none
         match followingProperty r1 <|> kw [w!"such", w!"that"] r1 <|> kw [w!"with"] r1 with
         | some r2 => do
           let (c, r4) ← suchThatClauses sub r2

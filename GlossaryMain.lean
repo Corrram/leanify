@@ -159,7 +159,8 @@ partial def bundleTree (b : String) (depth : Nat) : List String :=
 def bundleSection : List String :=
   ["## Bundles", "",
    "A bundle is a name for several fields: `\\usepackage[vocab=analysis]{leanify}` reads an",
-   "article with all of them, and `vocab=math` with every field. The realms are the bundles",
+   "article with all of them, and `vocab=math` with every field (`vocab=general`, the default, has",
+   "every field but those with `[0,1]` as a type of its own). The realms are the bundles",
    "that `math` is made of. No two fields of a bundle give a phrase different meanings,",
    "except a notion whose meanings take arguments of different types, which the types decide",
    "(`lake exe glossary --bundles` checks this).", ""] ++

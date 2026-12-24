@@ -9,7 +9,7 @@
 ### `leanify check`
 
 ```sh
-lake exe leanify check ARTICLE.tex [--vocab FIELDS] [--notions NOUNS] [--quantities WORDS] [--claims] [--defined] [--prose] [--json]
+lake exe leanify check ARTICLE.tex [--vocab FIELDS] [--notions NOUNS] [--quantities WORDS] [--claims] [--definitions] [--defined] [--prose] [--json]
 ```
 
 Compiles the article natively, in about a second, and prints findings in the
@@ -25,6 +25,7 @@ loads): a finding in such a file is reported at that file and line.
 | a definition without a reading whose symbols later sentences use | warning |
 | a proof with sentences that are not read (prose, or a construction of proofs the grammar does not have), of a result whose statement is read: `the proof of thm:bound is not read completely (Leanify cannot read 1 of its 4 sentences): thm:bound can be checked, but it is not derived from this proof` | info |
 | with `--claims`: every definition and the formal reading of every claim, and for a claim that follows a sentence of its result or proof which is not read: `claim 4 follows a sentence that Leanify does not read (line 33): its reading has the hypotheses of the sentences that are read, and may lack one or keep one that has ended`. The summary counts these claims | info |
+| with `--definitions`: the formal reading of every definition, `definition of tame: x\in \mathbb{R}\mapsto x\le 1`. Compare it with the text, as the readings of the claims: a claim about a defined word shows only the word | info |
 | with `--defined`: also what each claim and definition needs in order to be meaningful (`claim 4 is meaningful if: …`, `y is well defined if: \forall x\in\mathbb{R}\text{ with }\neg(x=0),\ \neg(x=0)`): nonzero denominators, arguments inside the domains of the functions they are given to, integrable integrands. These are the statements `meaningfulK` and `wellDefinedI` of the Lean files | info |
 | what a result says of an object that none of its claims uses: `no claim of the result uses $z$: the condition on $z$ is in no claim, and the claims are made without it`. `Let $z\in\mathbb{R}$ with $z^2<0$. Then $1=1$.` is the claim `1=1`: it is stronger than the sentence, and may have no proof. Not reported: a condition that some object always meets (`an integer $n\ge2$`), and a result with sentences that are not read. The report `article.leanify.md` lists them too (`Hypotheses that are in no claim`) | warning |
 | with `--prose`: every sentence of a proof, a remark, an example or a conjecture without a reading, a proof sentence whose construction is not supported, and every definition of the running text without a reading | info |
@@ -55,12 +56,24 @@ a missing file). The exit status is 1 if a sentence failed to compile.
 `--vocab unitsquare` adds the vocabulary of probability on the unit
 square ([Vocabularies and models](vocabularies.md)). Without `--vocab` the article is read
 with the fields of its certificate, if it has Lean files; else with the fields that its
-preamble names (`\usepackage[vocab={types}]{leanify}`); and with the `math` bundle if it names
-none. The separate `types` field must be named explicitly.
+preamble names (`\usepackage[vocab={types}]{leanify}`). If it names none, it is read with the
+bundle `general`, and with `math` if its text names a copula, a coupling or the unit square
+([Loading `math`](library-guide.md#loading-math)). The separate `types` field must be named
+explicitly.
 
 `--json` prints one JSON object instead, for tools: the findings, every sentence
-with its file, place, text and outcome, the definitions, the claims with their
+with its file, place, text and outcome, the definitions and the claims with their
 readings, the proofs, and the version of Leanify.
+
+### `leanify check-batch`
+
+```sh
+lake exe leanify check-batch [--vocab FIELDS] [OPTIONS]
+```
+
+Checks many articles in one process: one path in each line of the standard input. The options are
+those of `check`. For each article it prints one line, a JSON object with the path (`file`), the exit status
+(`status`) and what `check` prints (`output`). Without `--vocab` each article is read with its own fields.
 
 ### `leanify fields`
 

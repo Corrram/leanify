@@ -1,0 +1,786 @@
+# The wordings of docs/writing.md and their plain forms, read by scripts/check_wordings.py: `= ` the plain form, `~ ` a text that says
+# something else, `! ` a part of the finding with which the wording is refused.
+
+# Statements and their links
+
+If $n$ is an odd integer, then $n^2$ is odd, and hence $n^2+1$ is even.
+= If $n$ is an odd integer, then $n^2$ is odd. If $n$ is an odd integer, then $n^2+1$ is even.
+
+Let $n$ be an integer. If $n$ is odd, then so is $n^2$.
+= Let $n$ be an integer. If $n$ is odd, then $n^2$ is odd.
+
+Let $n$ be an integer. If $n$ is odd, then so is $n^2$, and hence $n^2+1$ is even.
+= Let $n$ be an integer. If $n$ is odd, then $n^2$ is odd. If $n$ is odd, then $n^2+1$ is even.
+
+Let $x$ be a real number. Then $x^2\ge0$, and $x^2>0$ if $x\ne0$.
+= Let $x$ be a real number. Then $x^2\ge0$. If $x\ne0$, then $x^2>0$.
+
+Let $x$ be a real number. Then $x^2>0$ whenever $x\ne0$.
+= Let $x$ be a real number. If $x\ne0$, then $x^2>0$.
+
+Let $x$ be a real number. Then $x^2>0$ provided that $x\ne0$.
+= Let $x$ be a real number. If $x\ne0$, then $x^2>0$.
+
+Let $x$ be a real number. Then $x^2>0$ as long as $x\ne0$.
+= Let $x$ be a real number. If $x\ne0$, then $x^2>0$.
+
+Let $x$ be a real number. Then $x^2>0$ assuming that $x\ne0$.
+= Let $x$ be a real number. If $x\ne0$, then $x^2>0$.
+
+Let $n$ be an integer. If $n^2$ is odd, then $n$ is itself odd.
+= Let $n$ be an integer. If $n^2$ is odd, then $n$ is odd.
+
+Let $n$ be an integer. If $n$ is even, then $n^2$ is even as well.
+= Let $n$ be an integer. If $n$ is even, then $n^2$ is even.
+
+Let $n$ be an integer. If $n$ is even, then $n^2$ is also even.
+= Let $n$ be an integer. If $n$ is even, then $n^2$ is even.
+
+Let $n$ be an integer. Then $n^2$ is odd exactly when $n$ is odd.
+= Let $n$ be an integer. Then $n^2$ is odd if and only if $n$ is odd.
+
+Let $n$ be an integer. Then $n^2$ is odd precisely if $n$ is odd.
+= Let $n$ be an integer. Then $n^2$ is odd if and only if $n$ is odd.
+
+Let $a$ and $b$ be integers. If $ab$ is odd, then both $a$ and $b$ are odd.
+= Let $a$ and $b$ be integers. If $ab$ is odd, then $a$ is odd. If $ab$ is odd, then $b$ is odd.
+
+Let $a$ and $b$ be integers. If $ab$ is odd, then $a$ and $b$ are both odd.
+= Let $a$ and $b$ be integers. If $ab$ is odd, then $a$ and $b$ are odd.
+
+Let $a$ and $b$ be real numbers, not both zero. Then $a^2+b^2>0$.
+= Let $a$ and $b$ be real numbers with $a\ne0$ or $b\ne0$. Then $a^2+b^2>0$.
+
+Let $a$ and $b$ be integers. If $3$ divides both $a$ and $b$, then $3$ divides $a+b$.
+= Let $a$ and $b$ be integers. If $3$ divides $a$ and $3$ divides $b$, then $3$ divides $a+b$.
+
+Let $a$, $b$ and $d$ be integers. If $d$ divides $a$ or $b$, then $d$ divides $ab$.
+= Let $a$, $b$ and $d$ be integers. If $d$ divides $a$ or $d$ divides $b$, then $d$ divides $ab$.
+
+Let $a$, $b$ and $p$ be integers. If $p$ divides $a$ but not $b$, then $p$ does not divide $a+b$.
+= Let $a$, $b$ and $p$ be integers. If $p$ divides $a$ and $p$ does not divide $b$, then $p$ does not divide $a+b$.
+
+Let $n$ be an integer. If $n$ is divisible by $2$ but not by $4$, then $\frac n2$ is odd.
+= Let $n$ be an integer. If $n$ is divisible by $2$ and $n$ is not divisible by $4$, then $\frac n2$ is odd.
+
+Let $n$ be an integer divisible by $2$ but not by $4$. Then $\frac n2$ is odd.
+= Let $n$ be an integer divisible by $2$. Suppose that $n$ is not divisible by $4$. Then $\frac n2$ is odd.
+
+Let $f\colon[0,1]\to\mathbb{R}$ be continuous. Then $f$ attains its maximum and its minimum.
+= Let $f\colon[0,1]\to\mathbb{R}$ be continuous. Then $f$ attains its maximum. Then $f$ attains its minimum.
+
+Let $f\colon[0,1]\to\mathbb{R}$ be continuous. Then $f$ has a maximum.
+= Let $f\colon[0,1]\to\mathbb{R}$ be continuous. Then $f$ attains its maximum.
+
+Let $a$ and $b$ be positive real numbers. Then (a) $a+b>a$; (b) $ab>0$; and (c) $a^2>0$.
+= Let $a$ and $b$ be positive real numbers. Then $a+b>a$. Then $ab>0$. Then $a^2>0$.
+
+Let $m$ and $n$ be integers. Suppose that $m$ is even. Then the product $mn$ is even.
+= Let $m$ and $n$ be integers. Suppose that $m$ is even. Then $mn$ is even.
+
+The sum of the series $\sum_{n=1}^\infty\frac{1}{2^n}$ is $1$.
+= We have $\sum_{n=1}^\infty\frac{1}{2^n}=1$.
+
+The value of the integral $\int_0^1x\,dx$ equals $\frac12$.
+= We have $\int_0^1x\,dx=\frac12$.
+
+Let $f\colon\mathbb{R}\to\mathbb{R}$. If $f$ vanishes identically on $[0,1]$, then $f(0)=0$.
+= Let $f\colon\mathbb{R}\to\mathbb{R}$. If for every $x\in[0,1]$ we have $f(x)=0$, then $f(0)=0$.
+
+Let $n$ be an integer. If $n$ is odd, then it is not divisible by $4$.
+= Let $n$ be an integer. If $n$ is odd, then $n$ is not divisible by $4$.
+
+Let $a$ and $b$ be real numbers. Then $2ab\le a^2+b^2$, with equality only if $a=b$.
+= Let $a$ and $b$ be real numbers. Then $2ab\le a^2+b^2$. If $2ab=a^2+b^2$, then $a=b$.
+
+Let $a$ and $b$ be real numbers. Then $2ab\le a^2+b^2$. Equality holds exactly when $a=b$.
+= Let $a$ and $b$ be real numbers. Then $2ab\le a^2+b^2$. Then $2ab=a^2+b^2$ if and only if $a=b$.
+
+Let $n$ be an integer. If $n$ is even, then $n^2$ is even. The converse also holds.
+= Let $n$ be an integer. If $n$ is even, then $n^2$ is even. If $n^2$ is even, then $n$ is even.
+
+Let $n$ be an integer. The following are equivalent: $n$ is odd; $n+1$ is even; $n^2$ is odd.
+= Let $n$ be an integer. Then $n$ is odd if and only if $n+1$ is even. Then $n+1$ is even if and only if $n^2$ is odd.
+
+Let $x$ and $y$ be real numbers. If $x$ and $y$ satisfy $x+y=1$, then $x=1-y$.
+= Let $x$ and $y$ be real numbers. If $x+y=1$, then $x=1-y$.
+
+# Quantifiers
+
+Let $A$ be a set of real numbers and let $n$ be an even integer. Then every $x\in A$ is positive and $n^2$ is even.
+= Let $A$ be a set of real numbers and let $n$ be an even integer. Then every $x\in A$ is positive. Then $n^2$ is even.
+
+Then for every integer $n$ the number $n^2+n$ is even.
+= For every integer $n$, $n^2+n$ is even.
+
+For every real number $x$, some integer $n$ satisfies $n>x$.
+= For every real number $x$ there is an integer $n$ such that $n>x$.
+
+Let $A$ be a set of real numbers. Then no $x\in A$ satisfies $x>1$.
+= Let $A$ be a set of real numbers. Then there is no $x\in A$ such that $x>1$.
+
+Let $A$ be a set of real numbers. Then every element of $A$ is positive.
+= Let $A$ be a set of real numbers. Then every $x\in A$ is positive.
+
+Let $x$ be a real number. Then $x\le0$ if and only if, for every $\varepsilon>0$, $x<\varepsilon$.
+= Let $x$ be a real number. Then $x\le0$ if and only if for every $\varepsilon>0$ we have $x<\varepsilon$.
+
+For any two distinct real numbers $x$ and $y$, we have $(x-y)^2>0$.
+= For all real numbers $x$ and $y$ with $x\ne y$, we have $(x-y)^2>0$.
+
+For all distinct $x,y\in\mathbb{R}$ we have $(x-y)^2>0$.
+= For all $x,y\in\mathbb{R}$ with $x\ne y$ we have $(x-y)^2>0$.
+
+Let $x$ be a real number. If $x<\varepsilon$ for every $\varepsilon>0$, then $x\le0$.
+= Let $x$ be a real number. If for every $\varepsilon>0$ we have $x<\varepsilon$, then $x\le0$.
+
+Let $x\ge0$ be a real number such that for every $\varepsilon>0$ we have $x\le\varepsilon$. Then $x=0$.
+= Let $x\ge0$ be a real number. Suppose that for every $\varepsilon>0$ we have $x\le\varepsilon$. Then $x=0$.
+
+Let $A$ be a set of real numbers. For all $x$, we have $x\in A$ or $x\notin A$.
+= Let $A$ be a set of real numbers. For every real number $x$, we have $x\in A$ or $x\notin A$.
+
+There does not exist an integer $n$ with $n^2=2$.
+= There is no integer $n$ with $n^2=2$.
+
+For some integer $n$ we have $n^2=4$.
+= There is an integer $n$ such that $n^2=4$.
+
+For some integer $n$, $n^2=4$.
+= There is an integer $n$ such that $n^2=4$.
+
+Let $A$ be a set of real numbers. Some element of $A$ is positive.
+= Let $A$ be a set of real numbers. There is $x\in A$ such that $x$ is positive.
+
+Let $A$ be a set of real numbers. If some element of $A$ is positive, then $1\in A$.
+= Let $A$ be a set of real numbers. If there is $x\in A$ such that $x$ is positive, then $1\in A$.
+
+Let $A$ be a set of real numbers. At least one element of $A$ is positive.
+= Let $A$ be a set of real numbers. There is $x\in A$ such that $x$ is positive.
+
+For an arbitrary integer $n$ we have $n^2\ge0$.
+= For every integer $n$ we have $n^2\ge0$.
+
+For a suitable integer $n$ we have $n^2=4$.
+= There is an integer $n$ such that $n^2=4$.
+
+Consider a real number $x$. Then $x^2\ge0$.
+= Let $x$ be a real number. Then $x^2\ge0$.
+
+Fix real numbers $x$ and $y$. Then $x^2+y^2\ge2xy$.
+= Let $x$ and $y$ be real numbers. Then $x^2+y^2\ge2xy$.
+
+For some integer $n$ we have $n\le10$.
+~ For every integer $n$ we have $n\le10$.
+
+Let $A$ be a set of real numbers. There are elements $x$ and $y$ of $A$ with $x+y=1$.
+= Let $A$ be a set of real numbers. There are $x,y\in A$ with $x+y=1$.
+
+Let $A$ be a set of real numbers. There is an element $x$ of $A$ and an element $y$ of $A$ such that $x+y=1$.
+= Let $A$ be a set of real numbers. There are $x,y\in A$ with $x+y=1$.
+
+Let $A$ be a set of real numbers. There are two distinct elements $x$ and $y$ of $A$ such that $x+y=1$.
+= Let $A$ be a set of real numbers. There are $x,y\in A$ with $x\ne y$ and $x+y=1$.
+
+Let $A$ be a set of real numbers. For some $x,y\in A$ we have $x+y=0$.
+= Let $A$ be a set of real numbers. There are $x,y\in A$ with $x+y=0$.
+
+Let $A$ be a set of real numbers. Then there are elements $x$ and $y$ of $A$ satisfying $x+y=0$.
+= Let $A$ be a set of real numbers. There are $x,y\in A$ with $x+y=0$.
+
+Let $n$ be an integer. There is a divisor $a$ of $n$ and a divisor $b$ of $n$ with $a+b=1$.
+= Let $n$ be an integer. There are divisors $a$ and $b$ of $n$ with $a+b=1$.
+
+There are integers $a,b,c$ with $a+b+c=12$.
+= There are integers $a$, $b$ and $c$ with $a+b+c=12$.
+
+There are distinct primes $p$ and $q$ with $p+q=12$.
+= There are primes $p$ and $q$ with $p\ne q$ and $p+q=12$.
+
+# Conditions and the objects of Let
+
+If $x$ is a real number and $x>1$, then $x^2>x$.
+= Let $x$ be a real number. If $x>1$, then $x^2>x$.
+
+If a real number $x$ satisfies $x^2<1$, then $x<1$.
+= Let $x$ be a real number. If $x^2<1$, then $x<1$.
+
+If an integer $n$ is divisible by $4$, then $n$ is even.
+= Let $n$ be an integer. If $n$ is divisible by $4$, then $n$ is even.
+
+If an integer is divisible by $4$, then it is even.
+= Let $n$ be an integer. If $n$ is divisible by $4$, then $n$ is even.
+
+If two integers $a$ and $b$ are even, then $a+b$ is even.
+= Let $a$ and $b$ be integers. If $a$ and $b$ are even, then $a+b$ is even.
+
+If a real number $x$ is positive and a real number $y$ is negative, then $xy<0$.
+= Let $x$ be a real number. Let $y$ be a real number. If $x$ is positive and $y$ is negative, then $xy<0$.
+
+Suppose that a real number $x$ satisfies $x^2<1$. Then $x<1$.
+= Let $x$ be a real number. Suppose that $x^2<1$. Then $x<1$.
+
+If $f\colon\mathbb{R}\to\mathbb{R}$ is strictly increasing, then $f$ is injective.
+= Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. If $f$ is strictly increasing, then $f$ is injective.
+
+For all integers $a$ and $b$, not both zero, we have $a^2+b^2>0$.
+= For all integers $a$ and $b$ with $a\ne0$ or $b\ne0$ we have $a^2+b^2>0$.
+
+Given real numbers $x<y$, we have $x<\frac{x+y}{2}<y$.
+= Let $x$ and $y$ be real numbers with $x<y$. Then $x<\frac{x+y}{2}<y$.
+
+Let $a$ and $b$ be real numbers. Suppose that $a>0$, that $b>0$, and that $ab=1$. Then $a+b\ge2$.
+= Let $a$ and $b$ be real numbers. Suppose that $a>0$. Suppose that $b>0$. Suppose that $ab=1$. Then $a+b\ge2$.
+
+Let $x$ be a real number and suppose that $x>1$. Then $x^2>1$.
+= Let $x$ be a real number. Suppose that $x>1$. Then $x^2>1$.
+
+Suppose that $n$ is an odd integer, and write $m=n+1$. Then $m$ is even.
+= Let $n$ be an odd integer. Let $m=n+1$. Then $m$ is even.
+
+Let $f,g\colon\mathbb{R}\to\mathbb{R}$ be continuous. Then $f+g$ is continuous.
+= Let $f\colon\mathbb{R}\to\mathbb{R}$ and $g\colon\mathbb{R}\to\mathbb{R}$ be continuous functions. Then $f+g$ is continuous.
+
+Let $f,g\colon\mathbb{R}\to\mathbb{R}$. Then $f+g=g+f$.
+= Let $f\colon\mathbb{R}\to\mathbb{R}$. Let $g\colon\mathbb{R}\to\mathbb{R}$. Then $f+g=g+f$.
+
+Let $1\le k\le n$ be integers. Then $k\le n^2$.
+= Let $k$ and $n$ be integers with $1\le k\le n$. Then $k\le n^2$.
+
+Let $S$ be the set $\{1,2,3\}$. Then $2\in S$.
+= Let $S=\{1,2,3\}$. Then $2\in S$.
+
+Let $x\in[0,1]$ be a real number. Then $x^2\le x$.
+= Let $x$ be a real number with $x\in[0,1]$. Then $x^2\le x$.
+
+For every real number $x\in[0,1]$ we have $x^2\le x$.
+= For every real number $x$ with $x\in[0,1]$ we have $x^2\le x$.
+
+There is a point $c\in(0,1)$ such that $c^2=\frac14$.
+= There is $c\in(0,1)$ such that $c^2=\frac14$.
+
+Assume $a,b\in\mathbb{R}$ and $a\ge24$. Then $a+b\ge b$.
+= Let $a,b\in\mathbb{R}$. Suppose that $a\ge24$. Then $a+b\ge b$.
+
+Suppose that $a,b\in\mathbb{Z}$ and that $a\le b$. Then $b-a\ge0$.
+= Let $a,b\in\mathbb{Z}$. Suppose that $a\le b$. Then $b-a\ge0$.
+
+# Sequences and limits
+
+Let $(a_n)$ be a sequence of real numbers and let $a$ be a real number. If $(a_n)$ tends to $a$, then $(a_n^2)$ tends to $a^2$.
+= Let $(a_n)$ be a sequence of real numbers and let $a$ be a real number. If $a_n\to a$, then $a_n^2\to a^2$.
+
+Let $(a_n)$ be a sequence of real numbers and let $a$ be a real number. If $a_n$ tends to $a$ as $n\to\infty$, then $a_n-a\to0$.
+= Let $(a_n)$ be a sequence of real numbers and let $a$ be a real number. If $a_n\to a$, then $a_n-a\to0$.
+
+Let $(a_n)$ be a sequence of real numbers with limit $a$. Then $a_n^2\to a^2$.
+= Let $(a_n)$ be a sequence of real numbers converging to $a$. Then $a_n^2\to a^2$.
+
+Let $(a_n)$ and $(b_n)$ be sequences of real numbers converging to $a$ and $b$, respectively. Then $a_n+b_n\to a+b$.
+= Let $(a_n)$ and $(b_n)$ be sequences of real numbers with $a_n\to a$ and $b_n\to b$. Then $a_n+b_n\to a+b$.
+
+Let $(a_n)$ and $(b_n)$ be sequences of real numbers. If $(a_n)$ and $(b_n)$ converge to $a$ and $b$, respectively, then $(a_n+b_n)$ converges to $a+b$.
+= Let $(a_n)$ and $(b_n)$ be sequences of real numbers. If $(a_n)$ converges to $a$ and $(b_n)$ converges to $b$, then $(a_n+b_n)$ converges to $a+b$.
+
+Let $(a_n)$ be a convergent sequence of real numbers, and let $L$ denote its limit. Then $a_n-L\to0$.
+= Let $(a_n)$ be a convergent sequence of real numbers. Let $L=\lim_{n\to\infty}a_n$. Then $a_n-L\to0$.
+
+The sequence $\left(1+\frac1n\right)^n$ converges to $e$.
+= We have $\lim_{n\to\infty}\left(1+\frac1n\right)^n=e$.
+
+If a sequence $(x_n)$ of real numbers is increasing and bounded, then it converges.
+= Let $(x_n)$ be a sequence of real numbers. If $(x_n)$ is increasing and bounded, then $(x_n)$ converges.
+
+# Numbers and lists
+
+Let $a_1,\dots,a_n$ be real numbers with $a_i\le1$ for $i=1,\dots,n$. Then $\sum_{i=1}^na_i\le n$.
+= Let $a_1,\dots,a_n$ be real numbers with $a_i\le1$ for all $i\in\{1,\dots,n\}$. Then $\sum_{i=1}^na_i\le n$.
+
+Let $x_1,\dots,x_n$ be real numbers. If each $x_i$ is positive, then $\sum_{i=1}^nx_i^2\ge0$.
+= Let $x_1,\dots,x_n$ be real numbers. If $x_i>0$ for all $i$, then $\sum_{i=1}^nx_i^2\ge0$.
+
+Let $x_1,\dots,x_n$ be real numbers, not all zero. Then $\sum_{i=1}^nx_i^2>0$.
+= Let $x_1,\dots,x_n$ be real numbers with $x_i\ne0$ for some $i$. Then $\sum_{i=1}^nx_i^2>0$.
+
+Let $a$ and $b$ be real numbers with $ab=0$. Then at least one of $a$ and $b$ is zero.
+= Let $a$ and $b$ be real numbers with $ab=0$. Then $a$ is zero or $b$ is zero.
+
+Every even integer can be written as $a+b$ with odd integers $a$ and $b$.
+= For every even integer $n$ there exist odd integers $a$ and $b$ such that $n=a+b$.
+
+Let $a>0$. The equation $x^2=a$ has exactly two real solutions.
+= Let $a>0$. There are exactly two real numbers $x$ such that $x^2=a$.
+
+The sum of a rational number and an irrational number is irrational.
+= For every irrational number $y$ and every rational number $x$, $x+y$ is irrational.
+
+Let $S$ be the set of all integers $n$ with $n^2<10$. Then $3\in S$.
+= Let $S=\{n\in\mathbb{Z}:n^2<10\}$. Then $3\in S$.
+
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be monotonically increasing. Then $f(0)\le f(1)$.
+= Let $f\colon\mathbb{R}\to\mathbb{R}$ be increasing. Then $f(0)\le f(1)$.
+
+Let $a<b<c$. Then $a<c$.
+= Let $a$, $b$ and $c$ be real numbers with $a<b<c$. Then $a<c$.
+
+Let $x\ne y$ be real numbers. Then $(x-y)^2>0$.
+= Let $x$ and $y$ be real numbers with $x\ne y$. Then $(x-y)^2>0$.
+
+Let $x$ and $y$ be distinct real numbers. Then $(x-y)^2>0$.
+= Let $x$ and $y$ be real numbers with $x\ne y$. Then $(x-y)^2>0$.
+
+Let $x$ and $y$ be two different real numbers. Then $(x-y)^2>0$.
+= Let $x$ and $y$ be real numbers with $x\ne y$. Then $(x-y)^2>0$.
+
+Let $x$ and $y$ be real numbers. If $x$ is different from $y$, then $(x-y)^2>0$.
+= Let $x$ and $y$ be real numbers. If $x\ne y$, then $(x-y)^2>0$.
+
+Let $A$ be a set of real numbers. There are two distinct elements $x$ and $y$ of $A$ with $x+y=1$.
+= Let $A$ be a set of real numbers. There exist $x\in A$ and $y\in A$ such that $x\ne y$ and $x+y=1$.
+
+Let $a$ and $b$ be three integers. Then $a+b>0$.
+! three
+
+There are two integers $a$ and $b$ with $a+b=1$.
+! distinct
+
+# Functions on a set
+
+Let $f\colon\mathbb{R}\to\mathbb{R}$. If $f\ge0$ on $[0,1]$, then $f(0)\ge0$.
+= Let $f\colon\mathbb{R}\to\mathbb{R}$. If $f(x)\ge0$ for every $x\in[0,1]$, then $f(0)\ge0$.
+
+Let $f\colon\mathbb{R}\to\mathbb{R}$. If $f(x)>0$ on $(0,1)$, then $f(\frac12)>0$.
+= Let $f\colon\mathbb{R}\to\mathbb{R}$. If $f(x)>0$ for every $x\in(0,1)$, then $f(\frac12)>0$.
+
+Let $f,g\colon\mathbb{R}\to\mathbb{R}$. If $f=g$ on $(0,1)$, then $f(\frac12)=g(\frac12)$.
+= Let $f,g\colon\mathbb{R}\to\mathbb{R}$. If $f(x)=g(x)$ for every $x\in(0,1)$, then $f(\frac12)=g(\frac12)$.
+
+Let $f\colon\mathbb{R}\to\mathbb{R}$. If $0\le f\le1$, then $f(0)\le1$.
+= Let $f\colon\mathbb{R}\to\mathbb{R}$. If $0\le f(x)\le1$ for every $x\in\mathbb{R}$, then $f(0)\le1$.
+
+Let $f\colon\mathbb{R}\to\mathbb{R}$. If $f\equiv1$, then $f(0)=1$.
+= Let $f\colon\mathbb{R}\to\mathbb{R}$. If $f(x)=1$ for every $x\in\mathbb{R}$, then $f(0)=1$.
+
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Suppose that $f(x)>0$ on $[0,1]$. Then $f(1)>0$.
+= Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Suppose that $f(x)>0$ for every $x\in[0,1]$. Then $f(1)>0$.
+
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. If $f$ vanishes on $(0,2)$, then $f(1)=0$.
+= Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. If $f(x)=0$ for every $x\in(0,2)$, then $f(1)=0$.
+
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. If $f$ is identically equal to $2$ on $(0,2)$, then $f(1)=2$.
+= Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. If $f(x)=2$ for every $x\in(0,2)$, then $f(1)=2$.
+
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. If $f$ vanishes identically, then $f$ is continuous.
+= Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. If $f$ is identically zero, then $f$ is continuous.
+
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Suppose that $f$ does not vanish identically. Then $f(1)=0$.
+= Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Suppose that $f$ is not identically zero. Then $f(1)=0$.
+
+Let $f\colon[0,2]\to\mathbb{R}$ be increasing. Then $f(0)\le f(1)$.
+= Let $f\colon[0,2]\to\mathbb{R}$ be a function. Suppose that $f$ is increasing. Then $f(0)\le f(1)$.
+
+Let $f$ be an increasing function on $[0,2]$. Then $f(0)\le f(1)$.
+= Let $f\colon[0,2]\to\mathbb{R}$ be a function. Suppose that $f$ is increasing. Then $f(0)\le f(1)$.
+
+Let $f$ be a function on $[0,2]$ that is bounded and continuous. Then $f(1)\le f(2)$.
+= Let $f\colon[0,2]\to\mathbb{R}$ be a function. Suppose that $f$ is bounded and continuous. Then $f(1)\le f(2)$.
+
+If $f$ is a convex function on $[0,2]$, then $2f(1)\le f(0)+f(2)$.
+= Let $f\colon[0,2]\to\mathbb{R}$ be a function. If $f$ is convex, then $2f(1)\le f(0)+f(2)$.
+
+Let $f\colon[0,2]\to\mathbb{R}$ be nonconstant. Then $f(0)\ne f(1)$.
+= Let $f\colon[0,2]\to\mathbb{R}$ be a function. Suppose that $f$ is not constant. Then $f(0)\ne f(1)$.
+
+Let $f\colon[0,2]\to\mathbb{R}$ be an unbounded function. Then $f(1)>0$.
+= Let $f\colon[0,2]\to\mathbb{R}$ be a function. Suppose that $f$ is not bounded. Then $f(1)>0$.
+
+Let $f$ be a continuous function on $[0,2]$ without real zeros. Then $f(1)\ne0$.
+= Let $f$ be a continuous function on $[0,2]$. Suppose that $f(x)\ne0$ for every $x\in[0,2]$. Then $f(1)\ne0$.
+
+Let $f\colon[0,2]\to\mathbb{R}$ be a function that is not identically zero. Then $f(1)\ne0$.
+= Let $f\colon[0,2]\to\mathbb{R}$ be a function. Suppose that $f$ is not identically zero. Then $f(1)\ne0$.
+
+Let $(a_n)$ be an increasing sequence. Then $a_0\le a_1$.
+= Let $(a_n)$ be a sequence of real numbers. Suppose that $(a_n)$ is increasing. Then $a_0\le a_1$.
+
+Let $(a_n)$ be a sequence of real numbers that is bounded and increasing. Then $a_0\le a_1$.
+= Let $(a_n)$ be a sequence of real numbers. Suppose that $(a_n)$ is bounded and increasing. Then $a_0\le a_1$.
+
+Let $A$ be a set of real numbers. Let $(a_n)$ be a sequence in $A$. Then $a_3\in A$.
+= Let $A$ be a set of real numbers. Let $(a_n)$ be a sequence of real numbers with $a_n\in A$ for all $n\ge0$. Then $a_3\in A$.
+
+Let $(x_n)$ be a sequence of points in $[0,1]$. Then $x_1\le1$.
+= Let $(x_n)$ be a sequence in $[0,1]$. Then $x_1\le1$.
+
+Let $f\colon[0,2]\to\mathbb{R}$ be increasing. Then $f(0)\le f(1)$.
+~ Let $f\colon\mathbb{R}\to\mathbb{R}$ be increasing. Then $f(0)\le f(1)$.
+
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a nonconstant function. Then $f(0)\ne f(1)$.
+~ Let $f\colon\mathbb{R}\to\mathbb{R}$ be a nonconstant polynomial. Then $f(0)\ne f(1)$.
+
+Let $f$ be a nonzero function. Then $f(0)\ne0$.
+! nowhere zero
+
+Let $f\colon[0,2]\to\mathbb{R}$ be a function. Suppose that $f^2$ is increasing. Then $f(0)\le f(1)$.
+! can mean
+
+Let $f\colon[0,2]\to\mathbb{R}$ be a smooth function. Then $f(0)\le f(1)$.
+! on the whole line
+
+Let $(a_n)$ be a convex sequence. Then $a_0\le a_1$.
+! function of a real variable
+
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a convergent function. Then $f(0)\le f(1)$.
+! said of a sequence
+
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be Riemann integrable on $\mathbb{R}$. Then $f(0)\le f(1)$.
+! bounded interval
+
+Let $(a_n)$ be a sequence of integers that is even. Then $a_1\ne1$.
+! defined on integers
+
+Let $(a_n)$ be a sequence of integers that are even. Then $a_1\ne1$.
+= Let $(a_n)$ be a sequence of even integers. Then $a_1\ne1$.
+
+# Letters that nothing introduces
+
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Suppose that $f(x)<f(y)$ whenever $x<y$. Then $f$ is injective.
+= Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Suppose that $f(x)<f(y)$ for all real numbers $x$ and $y$ with $x<y$. Then $f$ is injective.
+
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Suppose that $x<y$ implies $f(x)<f(y)$. Then $f$ is injective.
+= Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Suppose that $f(x)<f(y)$ for all real numbers $x$ and $y$ with $x<y$. Then $f$ is injective.
+
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Suppose that $f(x)>0$ for all $x>M$. Then $f(M+1)>0$.
+= Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Let $M$ be a real number. Suppose that $f(x)>0$ for all $x>M$. Then $f(M+1)>0$.
+
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Suppose that $f(x)>0$ whenever $x>M$. Then $f(M+1)>0$.
+= Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Let $M$ be a real number. Suppose that $f(x)>0$ whenever $x>M$. Then $f(M+1)>0$.
+
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. If $|f(x)|\le M$ for all $x$, then $f$ is bounded.
+= Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Let $M$ be a real number. If $|f(x)|\le M$ for all $x$, then $f$ is bounded.
+
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Suppose that $f(x)\le f(x_0)$ for all $x$. Then $f(0)\le f(x_0)$.
+= Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Let $x_0$ be a real number. Suppose that $f(x)\le f(x_0)$ for all $x$. Then $f(0)\le f(x_0)$.
+
+Let $(a_n)$ be a sequence of real numbers. Suppose that $a_n>0$ for all $n\ge N$. Then $a_n\ge0$ for all $n\ge N$.
+= Let $(a_n)$ be a sequence of real numbers. Let $N$ be an integer. Suppose that $a_n>0$ for all $n\ge N$. Then $a_n\ge0$ for all $n\ge N$.
+
+Let $A$ be a set of real numbers. Suppose that $x\in A$ if and only if $-x\in A$. If $1\in A$, then $-1\in A$.
+= Let $A$ be a set of real numbers. Suppose that for every real number $x$, $x\in A$ if and only if $-x\in A$. If $1\in A$, then $-1\in A$.
+
+Let $(a_n)$ be a sequence of real numbers. Suppose that $a_n\to a$. Then $a_n^2\to a^2$.
+= Let $(a_n)$ be a sequence of real numbers. Let $a$ be a real number. Suppose that $a_n\to a$. Then $a_n^2\to a^2$.
+
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Suppose that $f(x)\ge M$ for all $x>M$. Then $f$ is bounded.
+! nothing says whether $M$ is one number or varies with $x$
+
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Suppose that $a\le f(x)\le b$ whenever $a\le x\le b$. Then $f$ is bounded.
+! nothing says whether $a$ is one number or varies with $x$
+
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. If $f$ is bounded, then $|f(x)|\le M$ for all $x$.
+! M is not defined
+
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function and let $M>5$. Suppose that $f(x)>0$ for all $x>M$. Then $f(M+1)>0$.
+~ Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function and let $M$ be a real number. Suppose that $f(x)>0$ for all $x>M$. Then $f(M+1)>0$.
+
+Let $n$ be a positive integer. Suppose that $d+e\le M$ for all divisors $d$ and $e$ of $n$. Then $2n\le M$.
+= Let $M$ be a real number and let $n$ be a positive integer. Suppose that $d+e\le M$ for all divisors $d$ and $e$ of $n$. Then $2n\le M$.
+
+Let $A$ be a set of real numbers. Suppose that $x<M$ for all elements $x$ and $y$ of $A$. Then $A$ is bounded above.
+= Let $M$ be a real number and let $A$ be a set of real numbers. Suppose that $x<M$ for all elements $x$ and $y$ of $A$. Then $A$ is bounded above.
+
+# The letter of a phrase
+
+Let $A$ be a set of real numbers. Then every $x\in A$ is positive if and only if $2x$ is positive.
+= Let $A$ be a set of real numbers. Then for every $x\in A$, $x$ is positive if and only if $2x$ is positive.
+
+Let $A$ be a set of real numbers. Then every $x\in A$ is positive only if $2x$ is positive.
+= Let $A$ be a set of real numbers. Then for every $x\in A$, if $x$ is positive, then $2x$ is positive.
+
+Let $A$ be a set of real numbers. Then every $x\in A$ is positive if $2x$ is positive.
+= Let $A$ be a set of real numbers. Then for every $x\in A$, if $2x$ is positive, then $x$ is positive.
+
+Let $A$ be a set of real numbers. Suppose that every $x\in A$ is positive if and only if $2x$ is positive. If $1\in A$, then $2>0$.
+= Let $A$ be a set of real numbers. Suppose that for every $x\in A$, $x$ is positive if and only if $2x$ is positive. If $1\in A$, then $2>0$.
+
+Let $a$ be a positive integer. Suppose that every divisor $d$ of $a$ is even and $d<10$. Then $a<10$.
+= Let $a$ be a positive integer. Suppose that for every divisor $d$ of $a$, $d$ is even and $d<10$. Then $a<10$.
+
+Let $A$ be a set of real numbers and let $n$ be an integer. Then every element of $A$ is positive if and only if $n>0$.
+= Let $A$ be a set of real numbers and let $n$ be an integer. Then we have $x>0$ for every $x\in A$ if and only if $n>0$.
+
+Let $a$ and $b$ be integers. Then all divisors of $a$ are even if and only if $b>0$.
+= Let $a$ and $b$ be integers. If every divisor of $a$ is even, then $b>0$. If $b>0$, then every divisor of $a$ is even.
+
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Suppose that $f(d)>0$ whenever $d>1$. Then $f(2)>0$.
+= Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Suppose that $f(x)>0$ whenever $x>1$. Then $f(2)>0$.
+
+Let $A$ be a set of real numbers. If every $x\in A$ is positive, then $2x>0$.
+! x is not defined
+
+Let $A$ be a set of real numbers. Then $x>0$ for all $x\in A$ if and only if $2x>0$.
+! x is not defined
+
+Let $a$ and $c$ be integers. Suppose that $n+a>c$ and every integer $n>a$ is even. Then $a>0$.
+! for two things
+
+Let $a$ and $c$ be real numbers. If $x>a$, then every integer $x$ satisfies $x<c$.
+! for two things
+
+Let $n$ be an integer. Whenever $n>3$, we have $n^2>9$.
+= Let $n$ be an integer. If $n>3$, then $n^2>9$.
+
+Let $n$ be an integer. Then $n>5$ if and only if whenever $n>3$, $n>4$.
+= Let $n$ be an integer. Then $n>5$ if and only if $n>3$ implies $n>4$.
+
+# Every word counts
+
+Let $a$ and $b$ be integers. Then $a$ and $b$ are even and nonnegative.
+~ Let $a$ and $b$ be integers. Then $a$ and $b$ are even.
+
+Let $a$ and $b$ be integers. Then $2a$ and $b$ are even and nonnegative.
+~ Let $a$ and $b$ be integers. Then $2a$ and $b$ are even.
+
+Let $a$ and $b$ be integers. Suppose that $a$ and $b$ are even and nonnegative. Then $a+b\ge0$.
+~ Let $a$ and $b$ be integers. Suppose that $a$ and $b$ are even. Then $a+b\ge0$.
+
+Let $a$ and $b$ be integers. If $a+b$ and $ab$ are even, then $a$ is even.
+= Let $a$ and $b$ be integers. If $a+b$ is even and $ab$ is even, then $a$ is even.
+
+Let $a$ and $b$ be integers. Suppose that both $a+b$ and $ab$ are even. Then $a$ is even.
+= Let $a$ and $b$ be integers. Suppose that $a+b$ is even and $ab$ is even. Then $a$ is even.
+
+Let $a$ and $b$ be real numbers. Then $a^2$ and $b^2$ are positive and rational.
+= Let $a$ and $b$ be real numbers. Then $a^2$ is positive and rational. Then $b^2$ is positive and rational.
+
+Let $a$ and $b$ be integers. Then $2a$ and $4b$ are divisible by $2$.
+= Let $a$ and $b$ be integers. Then $2a$ is divisible by $2$. Then $4b$ is divisible by $2$.
+
+Let $G$ be a group and let $H\subseteq G$. Then $H$ is a normal subgroup.
+! read
+
+# Phrases in front
+
+Let $A$ be a set of real numbers and let $n$ be an integer. Then for every $x\in A$ we have $x<0$ and $n>3$.
+= Let $A$ be a set of real numbers and let $n$ be an integer. Then for every $x\in A$, we have $x<0$. Then for every $x\in A$, we have $n>3$.
+
+Let $A$ be a set of real numbers and let $n$ be an integer. Suppose that for every $x\in A$ we have $x<0$ and $n>3$. Then $n>5$.
+= Let $A$ be a set of real numbers and let $n$ be an integer. Suppose that both $x<0$ and $n>3$ for every $x\in A$. Then $n>5$.
+
+Let $f$ be a function such that for every real number $x$ we have $f(x)>0$. Then $f(1)>0$.
+= Let $f$ be a function. Suppose that for every real number $x$ we have $f(x)>0$. Then $f(1)>0$.
+
+Let $n$ be an integer such that for every integer $k$ we have $nk=0$. Then $n=0$.
+= Let $n$ be an integer. Suppose that for every integer $k$ we have $nk=0$. Then $n=0$.
+
+Let $a$ and $c$ be positive integers. Suppose that $n+a>c$ and every integer $n>a$ is even. Then $a>0$.
+! for two things
+
+# Limits
+
+Let $(a_n)$ and $(b_n)$ be sequences of real numbers. If $(a_n)$ and $(b_n)$ converge to $a$ and $b$, respectively, then $a_n+b_n\to a+b$.
+= Let $(a_n)$ and $(b_n)$ be sequences of real numbers. If $a_n\to a$ and $b_n\to b$, then $a_n+b_n\to a+b$.
+
+Let $(a_n)$ be a sequence of real numbers. If $a_n$ tends to $a$ as $n\to\infty$, then $2a_n\to2a$.
+= Let $(a_n)$ be a sequence of real numbers. If $a_n\to a$, then $2a_n\to2a$.
+
+# Statements made of statements
+
+Let $a$, $b$, $c$ and $d$ be real numbers. Then $a>1$ if $b>2$ and $c>3$.
+= Let $a$, $b$, $c$ and $d$ be real numbers. If $b>2$ and $c>3$, then $a>1$.
+
+Let $a$, $b$, $c$ and $d$ be real numbers. Then $a>1$ whenever $b>2$, $c>3$, and $d>4$.
+= Let $a$, $b$, $c$ and $d$ be real numbers. If $b>2$, $c>3$, and $d>4$, then $a>1$.
+
+Let $a$, $b$, $c$ and $d$ be real numbers. Then $a>1$ if $b>2$, and $c>3$.
+= Let $a$, $b$, $c$ and $d$ be real numbers. If $b>2$, then $a>1$. Then $c>3$.
+
+Let $a$, $b$, $c$ and $d$ be real numbers. Then $a>1$ only if $b>2$, and $c>3$.
+= Let $a$, $b$, $c$ and $d$ be real numbers. If $a>1$, then $b>2$. Then $c>3$.
+
+Let $a$, $b$, $c$ and $d$ be real numbers. Then $a>1$ if and only if $b>2$, and $c>3$.
+= Let $a$, $b$, $c$ and $d$ be real numbers. Then $a>1$ if and only if $b>2$. Then $c>3$.
+
+Let $a$, $b$, $c$ and $d$ be real numbers. Then $a>1$, and $b>2$ if $c>3$.
+= Let $a$, $b$, $c$ and $d$ be real numbers. Then $a>1$. If $c>3$, then $b>2$.
+
+Let $a$, $b$, $c$ and $d$ be real numbers. If $a>1$, then $b>2$, and $c>3$.
+= Let $a$, $b$, $c$ and $d$ be real numbers. If $a>1$, then $b>2$. If $a>1$, then $c>3$.
+
+Let $a$, $b$, $c$ and $d$ be real numbers. If $a>1$, then $b>2$, and if $c>3$, then $d>4$.
+= Let $a$, $b$, $c$ and $d$ be real numbers. If $a>1$, then $b>2$. If $c>3$, then $d>4$.
+
+Let $a$, $b$, $c$ and $d$ be real numbers. Suppose that if $a>1$, then $b>2$ and that $c>3$. Then $d>4$.
+= Let $a$, $b$, $c$ and $d$ be real numbers. Suppose that if $a>1$, then $b>2$. Suppose that $c>3$. Then $d>4$.
+
+Let $a$, $b$, $c$ and $d$ be real numbers. Then $a>1$ implies $b>2$ if $c>3$.
+= Let $a$, $b$, $c$ and $d$ be real numbers. If $c>3$, then $a>1$ implies $b>2$.
+
+Let $a$, $b$, $c$ and $d$ be real numbers. Then both $a>1$ and $b>2$ if $c>3$.
+= Let $a$, $b$, $c$ and $d$ be real numbers. If $c>3$, then $a>1$. If $c>3$, then $b>2$.
+
+Let $a$, $b$, $c$ and $d$ be real numbers. Then $a>1$ and $b>2$ hold if $c>3$.
+= Let $a$, $b$, $c$ and $d$ be real numbers. If $c>3$, then $a>1$. If $c>3$, then $b>2$.
+
+Let $a$, $b$, $c$ and $d$ be real numbers. Then $a>1$ and $b>2$, if $c>3$.
+= Let $a$, $b$, $c$ and $d$ be real numbers. If $c>3$, then $a>1$. If $c>3$, then $b>2$.
+
+Let $a$, $b$, $c$ and $d$ be real numbers. Then $a>1$ and $b>2$ if and only if $c>3$.
+= Let $a$, $b$, $c$ and $d$ be real numbers. Then $a>1$. Then $b>2$ if and only if $c>3$.
+
+Let $A$ be a set of real numbers and let $y$ be an element of $A$. If no $x\in A$ is negative, then $y\ge0$.
+= Let $A$ be a set of real numbers and let $y$ be an element of $A$. If there is no $x\in A$ such that $x$ is negative, then $y\ge0$.
+
+Let $A$ be a set of real numbers and let $y$ be an element of $A$. Suppose that every element of $A$ is positive. Then $y>0$.
+= Let $A$ be a set of real numbers and let $y$ be an element of $A$. Suppose that every $x\in A$ is positive. Then $y>0$.
+
+Let $a$, $b$, $c$ and $d$ be real numbers. Then $a>1$ and $b>2$ if $c>3$.
+! the condition at the end may be one of the last statement alone or of both
+
+Let $a$, $b$, $c$ and $d$ be real numbers. Then $a>1$ and $b>2$ only if $c>3$.
+! `only if` at the end may be about the last statement alone or about both
+
+Let $a$, $b$, $c$ and $d$ be real numbers. Then $a>1$ and $b>2$ unless $c>3$.
+! the condition at the end may be one of the last statement alone or of both
+
+Let $a$, $b$, $c$ and $d$ be real numbers. Then $a>1$ and $b>2$ or $c>3$.
+! or
+
+Let $a$, $b$, $c$ and $d$ be real numbers. Then $a>1$ if $b>2$ but $c>3$.
+! but
+
+Let $a$, $b$, $c$ and $d$ be real numbers. Then $a>1$ implies $b>2$ if and only if $c>3$.
+! implies
+
+Let $a$, $b$, $c$ and $d$ be real numbers. Then $a>1$ if and only if $b>2$ if and only if $c>3$.
+! a chain of equivalences may say
+
+Let $f\colon\mathbb{R}\to\mathbb{R}$. If $f(x)=0$ for any $x$, then $f(0)=0$.
+! any
+
+# Values that a variable does not have
+
+For all $x\ne0$ we have $x^2>0$.
+= For all real numbers $x$ with $x\ne0$ we have $x^2>0$.
+
+For every $x\ne0,1$ we have $x^2\ne x$.
+= For every real number $x$ with $x\ne0$ and $x\ne1$ we have $x^2\ne x$.
+
+For all $n\ne0$ we have $n^2\ge1$.
+= For all integers $n$ with $n\ne0$ we have $n^2\ge1$.
+
+For all $x\ne0$ we have $x^2>0$.
+~ For all integers $x$ with $x\ne0$ we have $x^2>0$.
+
+There is $x\ne0$ with $x^2=x$.
+= There is a real number $x$ with $x\ne0$ and $x^2=x$.
+
+There is no $x\ne0$ with $x^2=0$.
+= There is no real number $x$ with $x\ne0$ and $x^2=0$.
+
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function such that $f(x)>0$ for all $x\ne0$. Then $f(1)>0$.
+= Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function such that $f(x)>0$ for all real numbers $x$ with $x\ne0$. Then $f(1)>0$.
+
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Suppose that $f(x)\ne f(y)$ for all $x\ne y$. Then $f$ is injective.
+= Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Suppose that $f(x)\ne f(y)$ for all real numbers $y$ and $x$ with $x\ne y$. Then $f$ is injective.
+
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Suppose that $f(x)>0$ for all $x\ne c$. Then $f(c+1)>0$.
+= Let $c$ be a real number and let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Suppose that $f(x)>0$ for all real numbers $x$ with $x\ne c$. Then $f(c+1)>0$.
+
+Let $x\ne0,1$. Then $x^2\ne x$.
+= Let $x$ be a real number with $x\ne0$ and $x\ne1$. Then $x^2\ne x$.
+
+For all $k\ne0$ we have $k^2>0$.
+! say what it is
+
+For all $x\notin\{0,1\}$ we have $x^2\ne x$.
+! no form reads
+
+# Conditions set off by commas
+
+For every $x\in\mathbb{R}$, $x\ne0$, we have $x^2>0$.
+= For every $x\in\mathbb{R}$ with $x\ne0$ we have $x^2>0$.
+
+Then $x^2>0$ for all $x\in\mathbb{R}$, $x\ne0$.
+= Then $x^2>0$ for all $x\in\mathbb{R}$ with $x\ne0$.
+
+Let $A$ be a set of integers. For all $x,y\in A$, $x\ne y$, we have $(x-y)^2>0$.
+= Let $A$ be a set of integers. For all $x,y\in A$ with $x\ne y$ we have $(x-y)^2>0$.
+
+# Lists of conditions
+
+Let $x$ and $y$ be real numbers with $x>0$, $y>0$ and $x+y=1$. Then $xy\le1$.
+= Let $x$ and $y$ be real numbers. Suppose that $x>0$, that $y>0$ and that $x+y=1$. Then $xy\le1$.
+
+Let $m$ and $n$ be integers such that $m$ is even, $n$ is odd, and $m<n$. Then $m+n$ is odd.
+= Let $m$ and $n$ be integers. Suppose that $m$ is even, that $n$ is odd and that $m<n$. Then $m+n$ is odd.
+
+There are real numbers $a$, $b$ and $c$ with $a+b=1$, $b+c=2$ and $a+c=3$.
+= There are real numbers $a$, $b$ and $c$ with $(a+b=1)\land(b+c=2)\land(a+c=3)$.
+
+For all real numbers $x$ and $y$ with $x>0$, $y>0$ and $x+y=1$ we have $xy\le1$.
+= For all real numbers $x$ and $y$ with $(x>0)\land(y>0)\land(x+y=1)$ we have $xy\le1$.
+
+For all $x$ with $x>0$, $x^2>0$ and $x^3>0$.
+= For all real numbers $x$ with $x>0$ we have $x^2>0$. For all real numbers $x$ with $x>0$ we have $x^3>0$.
+
+# Existence
+
+There is no $x$ such that $x^2=-1$.
+= There is no real number $x$ such that $x^2=-1$.
+
+There do not exist $x$ and $y$ with $x^2+y^2=-1$.
+= There do not exist real numbers $x$ and $y$ with $x^2+y^2=-1$.
+
+There are $x,y>0$ with $x+y=1$.
+= There are positive real numbers $x$ and $y$ with $x+y=1$.
+
+There is a unique $x$ with $x^3=2$.
+= There is a unique real number $x$ with $x^3=2$.
+
+# Coprime integers and disjoint sets
+
+Let $a$ and $b$ be integers. Suppose that $a$ and $b$ are coprime. Then $a^2$ and $b$ are coprime.
+= Let $a$ and $b$ be integers. Suppose that $\gcd(a,b)=1$. Then $\gcd(a^2,b)=1$.
+
+Let $a$, $b$ and $c$ be integers. Suppose that $a$, $b$ and $c$ are pairwise coprime. Then $\gcd(a,b)=1$.
+= Let $a$, $b$ and $c$ be integers. Suppose that $\gcd(a,b)=1$, $\gcd(a,c)=1$ and $\gcd(b,c)=1$. Then $\gcd(a,b)=1$.
+
+If $\gcd(n,6)=1$, then $n$ is odd.
+= Let $n$ be an integer. If $\gcd(n,6)=1$, then $n$ is odd.
+
+Let $A$ and $B$ be disjoint sets of real numbers. Then $A\cap B$ is finite.
+= Let $A$ and $B$ be sets of real numbers with $A\cap B=\emptyset$. Then $A\cap B$ is finite.
+
+Let $A$ and $B$ be sets of real numbers. If $A$ is disjoint from $B$, then $B\subseteq\mathbb{R}\setminus A$.
+= Let $A$ and $B$ be sets of real numbers. If $A\cap B=\emptyset$, then $B\subseteq\mathbb{R}\setminus A$.
+
+Let $A$, $B$ and $C$ be sets of real numbers. If $A\cup B$ and $C$ are disjoint, then $B$ and $C$ do not intersect.
+= Let $A$, $B$ and $C$ be sets of real numbers. If $(A\cup B)\cap C=\emptyset$, then $B\cap C=\emptyset$.
+
+Let $A$ and $B$ be sets of real numbers. If $A$ intersects $B$, then $A$ and $B$ are not disjoint.
+= Let $A$ and $B$ be sets of real numbers. If $A\cap B\ne\emptyset$, then $A\cap B\ne\emptyset$.
+
+Let $A$, $B$ and $C$ be pairwise disjoint sets of real numbers. Then $A\cap C=\emptyset$.
+= Let $A$, $B$ and $C$ be sets of real numbers with $(A\cap B=\emptyset)\land(A\cap C=\emptyset)\land(B\cap C=\emptyset)$. Then $A\cap C=\emptyset$.
+
+Let $A$, $B$ and $C$ be sets of real numbers. Then $A$, $B$ and $C$ are disjoint.
+! write `pairwise disjoint`
+
+Let $A$, $B$ and $C$ be disjoint sets of real numbers. Then $A\cap B=\emptyset$.
+! write `pairwise disjoint`
+
+Let $a$, $b$ and $c$ be integers. Suppose that $a$, $b$ and $c$ are coprime. Then $\gcd(a,b)=1$.
+! write `pairwise coprime`
+
+# Nouns before letters
+
+Let $A$ and $B$ be finite sets of real numbers. Then the sets $A$ and $B$ are bounded.
+= Let $A$ and $B$ be finite sets of real numbers. Then $A$ and $B$ are bounded.
+
+# Notations with and without braces
+
+\begin{definition}For every real number $x$ and every positive integer $n$, let $a_{n}(x)\coloneqq nx$.\end{definition}
+\begin{theorem}Let $x$ be a real number. Then $a_2(x)=2x$.\end{theorem}
+= \begin{definition}For every real number $x$ and every positive integer $n$, let $a_n(x)\coloneqq nx$.\end{definition}
+\begin{theorem}Let $x$ be a real number. Then $a_{2}(x)=2x$.\end{theorem}

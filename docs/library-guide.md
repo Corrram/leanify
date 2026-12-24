@@ -7,6 +7,7 @@ branch of mathematics instead of its fields. The `math` bundle groups seven bran
 
 ```latex
 \usepackage[vocab=math]{leanify}         % fields in the math bundle (excludes types)
+\usepackage[vocab=general]{leanify}      % the same without the copulas: [0,1] is an interval
 \usepackage[vocab=analysis]{leanify}     % a realm
 \usepackage[vocab=probability]{leanify}  % an area inside a realm
 ```
@@ -229,7 +230,13 @@ the report:
   variable in `[0,1]` is a point of that interval and `\int_0^1` its integral, as copulas
   need. The mathematics is the same, the Lean statements differ. The same holds for
   `stochastic`, `statistics` and `dependence`; an article without copulas loads
-  `probability` instead.
+  `probability` instead. A property of a function on `[0,1]` (`$f$ is increasing`) is read with
+  fewer words there than on `[a,b]`.
+
+`general` has the fields of `math` but those of `dependence`. With it `[0,1]` is an interval like
+`[a,b]`. It is the default: an article that names no field is read with `general`, and with
+`math` if its text names a copula, a coupling or the unit square (`the unit square`, `[0,1]^2`,
+`[0,1]\times[0,1]`). `leanify fields ARTICLE.tex` prints which one it takes.
 
 For an article you certify, name the smallest bundle that reads it: fewer words in the vocabulary
 mean fewer phrases that your own definitions could shadow, a faster audit, and a reading that

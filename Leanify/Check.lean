@@ -427,6 +427,42 @@ def bindsSym (t : List Char) (m : String) : Bool :=
 def mentions (t : List Char) (m : String) : Bool :=
   (spellings m).any fun sp => !(occurrences t sp).isEmpty
 
+/-- The sentences as a report lists them. A definition of the running text that uses a letter in force is compiled in an environment of its own,
+with copies of the sentences that introduce the letter (`Standing.ownDefinitions`); for the reader it is a sentence of the text. -/
+def Doc.listed (d : Doc) : Array (Context × Nat × Nat) :=
+  (d.sentences.map fun (c, a, b) => (if c.env < 2 * ownEnv then c else { c with kind := .text }, a, b)).toArray
+
+/-- For each sentence, whether it is such a copy of a sentence that is listed already. A report lists it once. -/
+def Doc.repeated (d : Doc) : Array Bool := Id.run do
+  let copy (c : Context) : Bool := c.standing && 2 * ownEnv ≤ c.env
+  let mut seen : Std.HashSet Nat := Std.HashSet.ofList ((d.sentences.filter fun (c, _, _) => !copy c).map fun (_, a, _) => a)
+  let mut out : Array Bool := #[]
+  for (c, a, _) in d.sentences do
+    if copy c then
+      out := out.push (seen.contains a)
+      seen := seen.insert a
+    else out := out.push false
+  return out
+
+/-- Whether text stands after `\begin{document}` on the same line, apart from commands with their arguments and a comment. The body of the
+article is read from the next line on. -/
+def textBesideBegin (l : List Nat) : Bool := Id.run do
+  let mut depth := 0
+  let mut name := false
+  for c in (l.drop 16).map Char.ofNat do
+    if depth > 0 then
+      if c == '{' || c == '[' then depth := depth + 1
+      else if c == '}' || c == ']' then depth := depth - 1
+    else if c == '%' then return false
+    else if c == '{' || c == '[' then
+      depth := 1
+      name := false
+    else if c == '\\' then name := true
+    else if !(name && c.isAlpha) then
+      name := false
+      if c.isAlpha || c == '$' then return true
+  return false
+
 /-- For every sentence that fails on an undefined symbol defined by an earlier
 sentence that was not read: that sentence. -/
 def rootsOf (d : Doc) (texts : Array (List Char)) : List (Nat × Nat) := Id.run do
@@ -814,7 +850,8 @@ def diagnostics (V : Vocab) (rel : String) (lines : List (List Nat)) (d : Doc)
   let gs := d.globNames
   let all := (joinLines lines).toArray
   let starts := lineStarts lines
-  let S := d.sentences.toArray
+  let S := d.listed
+  let repeated := d.repeated
   let O := d.outcomes.toArray
   let texts : Array (List Char) := S.map fun (_, a, b) =>
     (Codes.toString (all.extract a b).toList).toList
@@ -917,7 +954,12 @@ def diagnostics (V : Vocab) (rel : String) (lines : List (List Nat)) (d : Doc)
       (((l.replace "\\%" "").splitOn "%").headD "" |>.splitOn "\\footnote").drop 1 |>.any fun r =>
         r.startsWith "{" || r.startsWith "["
   cov := { cov with proofs := d.proofs.length, complete := (d.proofs.filter derived).length }
+  if let some k := lines.findIdx? isBeginDocument then
+    if textBesideBegin (lines.getD k []) then
+      let (file, l) := origin (k + 1)
+      out := out ++ [s!"{file}:{l}:17: warning: the text after \\begin\{document} on this line is not read: begin it on the next line"]
   for s in [0:d.sentences.length] do
+    if repeated[s]! then continue
     let (pctx, pa, _) := S[s]!
     if pctx.kind == .proof && (List.range s).all (fun t => (S[t]!).1.env != pctx.env) then
       if let some p := d.proofs.find? (·.env == pctx.env) then
@@ -1187,7 +1229,7 @@ def checkJson (V : Vocab) (path : String) (src : SourceFiles) (d : Doc) (out : L
   let lines := src.lines.toList
   let all := (joinLines lines).toArray
   let starts := lineStarts lines
-  let S := d.sentences.toArray
+  let S := d.listed
   let O := d.outcomes.toArray
   let origin (l : Nat) : String × Nat := src.origin[l - 1]?.getD (path, l)
   let cs := V.constNames.map Codes.toString
@@ -1213,7 +1255,9 @@ def checkJson (V : Vocab) (path : String) (src : SourceFiles) (d : Doc) (out : L
       ("endFile", toJson f2), ("endLine", toJson l2), ("endColumn", toJson c2),
       ("environment", toJson (kindString ctx.kind)), ("env", toJson ctx.env),
       ("label", toJson (Codes.toString ctx.label)), ("proves", toJson (Codes.toString (provesLabel ctx.proves))),
-      ("text", toJson (Codes.toString (all.extract a b).toList))]
+      ("text", toJson (Codes.toString (all.extract a b).toList))] ++
+      -- (a sentence of the running text that is stated here again)
+      (if ctx.standing then [("standing", toJson true)] else [])
     sents := sents.push (Json.mkObj (base ++ o))
   let roleOf (r : Role) : String := match r with
     | .definition => "definition" | .statement _ => "statement" | .step _ => "proof step" | .text => "text"

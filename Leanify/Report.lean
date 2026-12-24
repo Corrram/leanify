@@ -233,8 +233,10 @@ def reportMd (rel pin : String) (lines : List (List Nat)) (d : Doc) (claims : Ar
     let parts := (kinds.filterMap fun s => if count s ks == 0 then none else some s!"{count s ks} {how s}") ++
       (if open_ ks == 0 then [] else [s!"{open_ ks} not verified"])
     if parts.isEmpty then "none" else String.intercalate ", " parts
-  let sents := List.range d.sentences.length
-  let ctxOf (s : Nat) : Context := (d.sentences[s]!).1
+  let listed := d.listed
+  let repeated := d.repeated
+  let sents := (List.range d.sentences.length).filter fun s => !repeated[s]!
+  let ctxOf (s : Nat) : Context := (listed[s]!).1
   let compiled (s : Nat) : Bool := match d.outcomes[s]? with | some (.compiled _ _) => true | _ => false
   let claimsOf (s : Nat) : List Nat := match d.outcomes[s]? with | some (.compiled _ cs) => cs | _ => []
   let lineOf (s : Nat) : Nat := (lineCol lines (d.sentences[s]!).2.1).1
@@ -390,8 +392,9 @@ def writeReport (ns jn : Name) (rel : String) (d : Doc) (claims : Array ClaimInf
       -- (a quantity that the article introduces and does not define)
       ("undefined", toJson ((undefinedDefs V d).contains i))]
   let mut sentsJ : Array Json := #[]
+  let listed := d.listed
   for s in [0:d.sentences.length] do
-    let (ctx, a, b) := d.sentences[s]!
+    let (ctx, a, b) := listed[s]!
     let (l1, c1) := lineCol lines a
     let (l2, c2) := lineCol lines b
     let out : List (String × Json) := match d.outcomes[s]? with
@@ -402,7 +405,7 @@ def writeReport (ns jn : Name) (rel : String) (d : Doc) (claims : Array ClaimInf
       ("index", toJson s), ("start", toJson a), ("stop", toJson b), ("line", toJson l1),
       ("column", toJson c1), ("endLine", toJson l2), ("endColumn", toJson c2),
       ("environment", toJson (kindString ctx.kind)), ("env", toJson ctx.env),
-      ("label", toJson (Codes.toString ctx.label))]
+      ("label", toJson (Codes.toString ctx.label))] ++ (if ctx.standing then [("standing", toJson true)] else [])
     sentsJ := sentsJ.push <| Json.mkObj (base ++ out)
   let report := Json.mkObj [
     ("article", toJson rel), ("leanify", toJson version), ("sourceHash", toJson (← recordedPin ns)),

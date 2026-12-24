@@ -37,7 +37,8 @@
 %% Options: status, certify (implies status), check=false (no quick check),
 %% vocab=FIELDS (the fields of the vocabulary the article uses, e.g.
 %% vocab={numbers,analysis}; see docs/vocabulary.md; without it every field,
-%% vocab=math, or the fields of the article's certificate if it has one;
+%% vocab=general (vocab=math for an article about copulas, couplings or the unit
+%% square), or the fields of the article's certificate if it has one;
 %% vocab=core is the core vocabulary alone), notions={graph, finite graph}
 %% (nouns the article uses without defining them) and quantities={degree} (words
 %% that name numbers): Leanify reads both from the source, nothing is printed for
@@ -53,7 +54,7 @@
 %% Optionally, \leanifyreport prints a one-line summary where it appears, and
 %% \leanifyreadings the readings (in an appendix, say).
 \NeedsTeXFormat{LaTeX2e}[2022/06/01]
-\ProvidesPackage{leanify}[2026/12/21 v0.15.4 Leanify checks, status marks and readings]
+\ProvidesPackage{leanify}[2026/12/24 v0.16.0 Leanify checks, status marks and readings]
 \RequirePackage{mathtools}
 \RequirePackage{amssymb}
 
@@ -97,7 +98,7 @@
 \tl_replace_all:Nnn \l__leanify_vocab_tl { , } { , ~ }
 \cs_new:Npn \leanify@vocab
   {
-    \str_if_empty:NTF \l__leanify_vocab_str { math ~ (every ~ field) }
+    \str_if_empty:NTF \l__leanify_vocab_str { every ~ field }
       {
         \str_if_eq:VnTF \l__leanify_vocab_str { core } { core }
           { core, ~ \tl_use:N \l__leanify_vocab_tl }
