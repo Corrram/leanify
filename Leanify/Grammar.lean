@@ -1942,6 +1942,8 @@ def binder (cs : List Chunk) : Option (Bind × List Chunk) :=
             let (b, r') ← everyBinders r
             match b with
             | .many (_ :: _ :: _) => some (b, r')
+            -- (`For real numbers $x<y$,`: a chain of them)
+            | .many [.noun np] => if (match np.getLast? with | some (.m ts) => (chainLetters ts).isSome | _ => false) then some (b, r') else none
             | _ => none
           | _ => none) <|> do
         let (ts, r') ← mathChunk r
@@ -2481,8 +2483,14 @@ def kwH : List Codes → List Chunk → Option (List Chunk)
   | _ :: _, _ => none
 
 def adjective (cs : List Chunk) : Option (List Codes × List Chunk) :=
+  -- (a set follows, `integrable on $A$`: not `integrable on the marked subbox`, `integrable on $A$ for the vector measure $\nu$`,
+  -- which the vocabulary has as phrases)
+  let onSet (r : List Chunk) : Bool := match kw [w!"on"] r >>= formula with
+    | some (_, .w f :: .w t :: _) => !(f == w!"for" && t == w!"the")
+    | some _ => true
+    | none => false
   -- (`bounded above on $D$` before `bounded`)
-  (wAdjectivesOn.findSome? fun pat => (kwH pat cs).bind fun r => if (kw [w!"on"] r).isSome then some (pat, r) else none) <|>
+  (wAdjectivesOn.findSome? fun pat => (kwH pat cs).bind fun r => if onSet r then some (pat, r) else none) <|>
   wAdjectives.findSome? fun (pat, a) => (kwH pat cs).map (a, ·)
 
 /-- `ADJ, ADJ [on $A$] and ADJ`. -/

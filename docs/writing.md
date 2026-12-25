@@ -11390,7 +11390,9 @@ unavailable as a delimiter.
    uses.
 6. **Make every quantifier explicit.** "for every $r\in[-1,1]$" instead of a
    free $r$. A variable bound at the start of a result ("For $w\in[0,1]$, …")
-   stays bound in the result's later sentences that use it.
+   stays bound in the result's later sentences that use it. What a sentence with a
+   condition of its own on this variable keeps is in
+   [Letters that several sentences share](#letters-that-several-sentences-share).
 7. **Cite what a step uses.** "By Lemma~\ref{…}, …", "By \cref{…}, …", "…, by
    \eqref{…}", "\eqref{…} gives …", and with several results "By \eqref{…} and
    Lemma~\ref{…}, we have …". A proof sentence may use the earlier sentences of its
@@ -12108,6 +12110,63 @@ sentence introduces it itself: after `let`, `fix` or a word like these (`Let $M\
 signature (`If $f\colon A\to B$ is injective, …`), or as the letter of a range (`x` of `for all
 $x>0$`).
 
+### Letters that several sentences share
+
+A theorem often makes several statements about one letter: `If $x>0$, then $x^3>0$. If $x<0$,
+then $x^3<0$.` What the first sentence says of `x` may hold for the second one, or end with the
+first. These rules decide it:
+
+* **What a letter is** holds for all later sentences of the result: its noun (`If $n$ is an odd
+  integer, …`), its signature, its set of numbers.
+* **A condition on a letter** (`$x>0$`, `is odd`) holds for a later sentence that names the letter
+  and has no condition of its own on it.
+* **A sentence that has a condition of its own on the letter** adds it to the earlier one, or puts
+  it in the place of the earlier one:
+
+| the sentence before | this sentence | read as |
+| --- | --- | --- |
+| `If $x>0$, then …` | `Moreover, $x^5>0$.` | the condition `$x>0$` still holds |
+| `If $x>0$, then …` | `If $x<0$, then …`, `Similarly, if $x<0$, then …` | the new condition takes the place of the old one. So with two properties (`is odd`, `is even`) and two sets (`$x\in[0,1]$`, `$x\in[2,3]$`) |
+| `If $n$ is an odd integer, then …` | `If $n$ is even, then …` | `n` is still an integer |
+| `If $n$ is an odd integer, then …`, `For every integer $n>2$ we have …` | `If $n$ is an even integer, …` after the first, `For every even integer $n$ we have …` after both | the phrase says again what the letter is, so it introduces it anew, and the earlier condition ends |
+| `If $x>0$, then …` | `If, in addition, $x<1$, then …` (`moreover`, `further`, `also`) | both conditions hold |
+| `Let $n$ be a prime.`, `Suppose that $x>0$.` | `If $n$ is odd, then …`, `If $x<1$, then …` | both conditions hold: after `Let` and `Suppose`, a condition is added |
+| `For every $x\in[0,1]$ we have …`, `For every integer $n>2$ we have …` | `If $x>\frac12$, then …`, `If $n$ is an even integer, then …` | both conditions hold: a range at the front of a statement holds for the `if` of a later sentence, as a `Let` does |
+| `For every prime $p$ we have …` | `For every $p\ge3$ we have …` | `p` is still a prime |
+| `If $a>0$, then …` | `If $x>a$, then …` | `x` is new, and `a` is the number from before, with its condition |
+
+Where the words leave it open, the sentence is refused, and the finding names the two ways to
+write it:
+
+| written | write |
+| --- | --- |
+| `If $x\in[0,1]$, then …. If $x$ is irrational, then …`: a set and a property. Does `$x\in[0,1]$` still hold? | `If, in addition, $x$ is irrational, …`, or `If $x$ is an irrational real number, …` |
+| `If $x>0$ and $y>0$, then …. If $x<0$, then $xy<0$.` Does `$y>0$` still hold? | `If $x<0$ and $y>0$, then $xy<0$.` |
+| `Let $x>0$. …. If $x<0$, then …`: the two conditions exclude each other, so the statement would say nothing | `Let $x$ be a real number.`, and both conditions with `if` |
+| `If, in addition, $x<1$, …` after a sentence that is not read | all conditions in this sentence |
+
+**A phrase about a known letter and a new one.** After `Let $a\ge5$ be an integer.`, the sentence
+`If $a$ and $b$ are even integers, then …` says of `a` that it is even, and introduces `b`. If the
+phrase says nothing new of the known letter (`If $a$ and $b$ are integers, …`), it introduces both.
+
+**Phrases in the plural.** `For all integers $m<n$ we have …` introduces both letters, and so do
+`There are integers $m<n$ with …` and `Let $m<n$ be integers.` A letter that a `Let`, a `Suppose`
+or a phrase around the statement has introduced keeps its meaning: `There is an integer $N$ such
+that for all integers $n>N$ we have …`. Two cases are refused. If both letters have a meaning, the
+plural does not say which of them it introduces. If only an earlier statement of the result used
+the letter (`For every integer $n>2$ we have …. For all integers $m<n$ we have …`), it does not say
+whether `n` is the same. Write the singular if the letter keeps its meaning (`for every integer
+$m<n$`), and name both letters if it does not (`for all integers $m$ and $n$ with $m<n$`).
+
+**In a proof**, the letters of the statement keep what the statement says of them at its end.
+`Let $x<0$.` introduces `x` anew. The rules for assumptions are in
+[Hypotheses](#hypotheses-assumptions-cases-contradictions).
+
+**Order.** In the Lean statement, the hypotheses of a result stand after its variables. A
+hypothesis stands before a variable where the condition on the variable has a meaning only under
+this hypothesis. In `Let $x$ be a real number. Suppose that $x>0$. Let $y$ be a real number with
+$y>\frac1x$.`, the condition on `y` divides by `x`, so `$x>0$` comes first.
+
 ### Indefinites inside other noun phrases
 
 An object that a noun phrase names with `a` inside `every`, `let` or `the` is one more
@@ -12349,7 +12408,7 @@ place. `tests/Arguments/article.tex` uses each form.
 | `Let $x$ and $y$ be positive real numbers.`, `Let $a$, $b$ and $c$ be integers.`, `Suppose that $a$ and $b$ are positive real numbers.`, `Suppose that $n$ is a positive integer.` | several variables of one kind; an assumption about variables that are not bound yet introduces them, as `Let` does |
 | `Suppose that $f\colon\mathbb{R}\to\mathbb{R}$ is a continuous function with $f(0)=1$.`, `Suppose that $f\colon\mathbb{R}\to\mathbb{R}$ is a function with $f(x)\ge x^2$ for all $x\in\mathbb{R}$.` | `Let $f\colon\mathbb{R}\to\mathbb{R}$ be a continuous function with $f(0)=1$.`: a map with its signature is a new variable. A letter without a signature (`Suppose that $g$ is a NOUN with …`) is read so where nothing else reads the sentence and the letter is not bound; of a letter that is bound, the sentence is not read |
 
-**The rules can be applied to a text that meant something else.** `Assume that
+**The rules can be applied to a text that meant something else.** In a proof, `Assume that
 $x\ge0$. … Assume that $x<0$. …`, meant as two cases, is read as one assumption
 added to the other, and every step after the second is then made under `x ≥ 0`
 and `x < 0`: it is true whatever it says, and would pass unchecked. Leanify

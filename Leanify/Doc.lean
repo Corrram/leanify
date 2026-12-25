@@ -3865,8 +3865,13 @@ def ofRealVariable (a : List Codes) : Bool :=
    [w!"continuously", w!"differentiable"], [w!"integrable"], [w!"lebesgue", w!"integrable"], [w!"riemann", w!"integrable"], [w!"analytic"],
    [w!"real", w!"analytic"]].contains (a.map Grammar.lower)
 
-/-- The fields whose words about real functions are about the terms of a sequence, or about functions on integers. -/
+/-- The words of the field `types` about the terms of a sequence, or about functions on the natural numbers. -/
+def termWords : List Phrase :=
+  [phrase!"primitive recursive", phrase!"successive-difference-bounded by $v$", phrase!"upper-moebius", phrase!"gcd-commuting"]
+
+/-- Whether a word about real functions is about the terms of a sequence, or about functions on integers: those of these fields. -/
 def aboutTerms (m : Modifier) : Bool :=
+  (m.field == w!"types" && termWords.contains m.phrase) ||
   [w!"series", w!"summability", w!"iteration", w!"descent", w!"recurrences", w!"timeseries", w!"codes", w!"arithmetic", w!"markovchains",
    w!"branching", w!"topologies", w!"metricspaces"].contains m.field
 
@@ -13155,10 +13160,11 @@ def vocabPredicate (sc : Scope) (x : Tm × Ty) (cs : List Chunk) (s : Option MT 
         let cs := ((punct 44 cs).bind fun r => (kw [w!"and"] r).getD r |> some).getD cs
         let cs := (kw [w!"and"] cs).getD cs
         if cs.isEmpty then pure acc.reverse else
-        -- (`$(x_n)$ is a Cauchy sequence`, of a sequence in a space: directly after the adjectives, the
-        -- noun `sequence`, which the type of the subject says already. No other word may be left out:
+        -- (`$(x_n)$ is a Cauchy sequence`, of a sequence in a space, `$s$ is a global section`, of a section: directly after
+        -- the adjectives, a noun that says no more than the type of the subject does. No other word may be left out:
         -- `even and nonnegative`, `a normal subgroup` of a set `H`)
-        if !acc.isEmpty && cs.length == given.length && V.nouns.any (fun n => n.seq && n.ty == x.2 &&
+        if !acc.isEmpty && cs.length == given.length && V.nouns.any (fun n => n.ty == x.2 &&
+            (n.seq || match n.pred with | .lam _ .tt .tt => true | _ => false) &&
             [n.sing, n.plural].any fun p => p.mapM (fun i => match i with | .w w => some w | _ => none) == some (wordsOf cs)) &&
             cs.all (fun c => match c with | .w _ => true | _ => false) then pure acc.reverse else
         -- (`$H$ is normal`, of a subgroup `H` of `G`: normal in `G`, where the vocabulary has the
@@ -14904,6 +14910,111 @@ def defsUnderHyps (c : SentCtx) (ds : List Nat) : M Unit := do
       globs := st.globs.set i { g with doms := doms },
       values := st.values.set i (under all.length v) }
 
+/-! ### A hypothesis before the object that needs it
+
+`Let $x$ be a real number. Suppose that $x>0$. Let $y$ be a real number with $y>1/x$. Then $xy>1$.` The hypotheses of a result stand after the
+variables of a claim. Where the condition of a variable has a meaning only under a hypothesis of an earlier sentence (`1/x`), the hypotheses of the
+earlier sentences stand before this variable, in the order of the text. -/
+
+/-- The parts of a condition of definedness that `known` does not state, each with the variables that it is about, by their index in the scope of
+`n` variables. `d`: the number of variables bound inside the condition. -/
+def askedOf (n : Nat) : Nat → Nat → List Tm → Tm → List (List Nat × Tm)
+  | 0, _, _, _ => []
+  | f + 1, d, known, t => match t with
+    | .tt => []
+    | .and p q => askedOf n f d known p ++ askedOf n f d known q
+    | .imp p q => askedOf n f d (known ++ Tm.conjuncts p) q
+    | .all _ b => askedOf n f (d + 1) (known.map (shift 1 0)) b
+    | t => if known.contains t then [] else [((List.range n).filter fun i => usesLoc (i + d) t, t)]
+
+/-- What the parts of a statement say, without the objects that they say it of: constants of the vocabulary (`is measurable`), definitions of the
+article, comparisons. -/
+def headsOf : Nat → Tm → List Tm
+  | 0, _ => []
+  | f + 1, t => match t with
+    | .and p q | .or p q | .imp p q | .iff p q | .guard p q | .lam _ p q => headsOf f p ++ headsOf f q
+    | .not p | .all _ p | .ex _ p | .app p _ => headsOf f p
+    | .constAt i _ => [.const i]
+    | .globAt i _ => [.glob i]
+    | t => [t]
+
+/-- The heads `todo`, and those of the definitions of the article (`values`) that they name, each definition once (`seen`). -/
+def headsWithin (values : List Tm) : Nat → List Nat → List Tm → List Tm
+  | 0, _, _ => []
+  | _ + 1, _, [] => []
+  | f + 1, seen, h :: todo => match h with
+    | .glob i => if seen.contains i then headsWithin values f seen todo else
+        h :: headsWithin values f (i :: seen) ((values[i]?).toList.flatMap (headsOf 64) ++ todo)
+    | h => h :: headsWithin values f seen todo
+
+/-- A statement with these heads compares numbers somewhere, or says something of the core language that follows from comparisons
+(`$\sum a_n$ converges`). It does not if it only says that an object has a property of the vocabulary (`is measurable`, `is a copula`). -/
+def aboutNumbers (heads : List Tm) : Bool :=
+  heads.any fun h => match h with | .lt _ _ | .le _ _ | .eq _ _ | .prim _ => true | _ => false
+
+/-- The properties, of the vocabulary or of the article, that two statements with these heads both name. -/
+def sameProperty (heads heads' : List Tm) : Bool :=
+  heads.any fun h => (match h with | .const _ | .glob _ => true | _ => false) && heads'.contains h
+
+/-- A hypothesis that only compares numbers (`$a>0$`, `$h(p,q)\ge0$ for all $p$ and $q$`). -/
+def comparesNumbers : Tm → Bool
+  | .all _ b => comparesNumbers b
+  | .imp _ q => comparesNumbers q
+  | .and p q => comparesNumbers p && comparesNumbers q
+  | .not p => comparesNumbers p
+  | .lt _ _ | .le _ _ | .eq _ (.num _) | .eq (.num _) _ => true
+  | _ => false
+
+/-- The claim about the variables `bs` whose body `p` begins with the hypotheses of the sentences `hyps`; `sentOf`: the sentence that introduces a
+variable; `values`: the definitions of the article. A hypothesis is needed for a question about numbers if it names one of its variables. For the
+question whether an object has a property of the vocabulary (`is measurable`, `is a copula`), it is needed if it names this property, or if the
+result says nothing else of the object; one that only compares numbers is no answer to it. -/
+def wrapInOrder (values : List Tm) (bs : List BindInfo) (sentOf : BindInfo → Option Nat) (hyps : List Nat) (p : Tm) : Tm :=
+  let n := bs.length
+  let later (s j : Nat) : Bool := (bs[j]?.bind sentOf).any (s < ·)
+  if !(hyps.any fun s => (List.range n).any (later s)) then wrap bs p else
+  let rec peel : List Nat → Tm → List (Nat × Tm) × Tm
+    | s :: ss, .imp h q => let (hs, r) := peel ss q; ((s, h) :: hs, r)
+    | _, q => ([], q)
+  let (hs, q) := peel hyps p
+  -- the condition of the variable `j`, in the scope of the first `j + 1`
+  let cond (j : Nat) : Tm := match bs[j]?.bind (·.pred) with
+    | some c => Notation.headBeta 4 (.app c (.loc 0))
+    | none => .tt
+  -- what has to be known for this condition to have a meaning: the variables before `j`, by their places
+  let asked (j : Nat) : List (List Nat × Tm) :=
+    let known := (List.range j).flatMap fun i => (Tm.conjuncts (betaDeep 64 (cond i))).map (shift (j - i) 0)
+    (askedOf (j + 1) 256 0 known (betaDeep 64 (Tm.defined (cond j)))).map fun a =>
+      (a.1.filterMap fun i => if i == 0 then none else some (j - i), a.2)
+  let heads (t : Tm) : List Tm := headsWithin values 4096 [] (headsOf 64 t)
+  let names (h : Tm) (i : Nat) : Bool := usesLoc (n - 1 - i) h
+  -- (more is known of a variable than that it is an integer, or a comparison)
+  let settled (i : Nat) : Bool := (Tm.conjuncts (betaDeep 64 (cond i))).any fun t =>
+    !comparesNumbers t && (match t with | .app (.prim .isInt) _ | .app (.prim .isNat) _ => false | _ => true)
+  -- the hypotheses that can stand before `j`
+  let before (j : Nat) (hs : List (Nat × Tm)) : List (Nat × Tm) :=
+    hs.filter fun (s, h) => later s j && (List.range (n - j)).all fun i => !names h (j + i)
+  let rec build : Nat → Nat → List (Nat × Tm) → Tm
+    | 0, _, hs => hs.foldr (fun h t => Tm.imp h.2 t) q
+    | f + 1, j, hs =>
+      let front := before j hs
+      let front := if front.isEmpty then [] else
+        let parts := asked j
+        let number (i : Nat) : Bool := bs[i]?.any (·.ty == .real)
+        if front.any fun h =>
+          let only := comparesNumbers h.2
+          parts.any fun a =>
+            let shared := a.1.filter (names h.2)
+            !shared.isEmpty && (shared.any (fun i => !settled i && (!only || number i)) || aboutNumbers (heads a.2) || sameProperty (heads a.2) (heads h.2))
+          then front else []
+      let t := wrapOne j (build f (j + 1) (hs.filter (!front.contains ·)))
+      front.foldr (fun h t => Tm.imp (lowerBy (n - j) h.2) t) t
+  build n 0 hs
+where
+  wrapOne (j : Nat) (t : Tm) : Tm := match bs[j]? with
+    | some b => wrap [b] t
+    | none => t
+
 /-- A later clause of the sentence has its own hypothesis (`If $φ$, A, and if $ψ$, B`). -/
 def laterIfC (cls : List CClause) : Bool :=
   (cls.drop 1).any fun cl => match cl.clause with | .ifThen .. | .ifClause .. => true | _ => false
@@ -15533,10 +15644,10 @@ def claimSentenceCore (c : SentCtx) (topic : Topic) (binds : List Bind) (cls : L
           ((clauseFree st0 [] cl ++ bindFree).filter envNames.contains).eraseDups
         let hs := st0.envHyps.filter (touches used)
         (hs.foldr (fun h cl =>
-          { cl with clause := Clause.ifClause h.clause cl.clause }) cl, (hs.map (·.sent)).eraseDups)).unzip
+          { cl with clause := Clause.ifClause h.clause cl.clause }) cl, hs.map (·.sent))).unzip
     | _ => (st0.envHyps.foldr (fun h acc => acc.map fun cl =>
         { cl with clause := Clause.ifClause h.clause cl.clause }) cls,
-        cls.map fun _ => (st0.envHyps.map (·.sent)).eraseDups)
+        cls.map fun _ => st0.envHyps.map (·.sent))
   let cls := withOrigins.1
   let origins := if withOrigins.2.isEmpty then holding.map fun ss => (ss.map (·.sent)).eraseDups else
     (withOrigins.2.zip holding).map fun (o, ss) => (o ++ ss.map (·.sent)).eraseDups
@@ -15741,7 +15852,13 @@ def claimSentenceCore (c : SentCtx) (topic : Topic) (binds : List Bind) (cls : L
           if !(outer ++ cbs).isEmpty && (inequality f).isSome then
             modify fun st => { st with lastIneq := some (outer ++ cbs, f) }
         | _ => pure ()
-        let id ← emit c (if gens.isEmpty then wrap (outer ++ cbs) p else wrapMixed order p) cl.cites
+        -- (a hypothesis stands before the variable of a later sentence that needs it)
+        let stH ← get
+        let sentOf (b : BindInfo) : Option Nat :=
+          if cbs.contains b then some c.idx else
+          (stH.opened.find? fun o => o.name == b.name && (o.env == stH.curEnv || stH.curProved == some o.env)).map (·.sent)
+        let hyps := withOrigins.2[cls.length - (rest.length + 1)]?.getD []
+        let id ← emit c (if gens.isEmpty then wrapInOrder stH.values (outer ++ cbs) sentOf hyps p else wrapMixed order p) cl.cites
           (if gens.isEmpty then some ((outer ++ cbs).map (·.name)) else none) (some ((outer ++ cbs).map (·.name))) (sources := sources)
         let ids ← go g rest (match rhsOf k with | some r => some r | none => last)
         pure (id :: ids)
@@ -18735,11 +18852,14 @@ def compileAttempt (useFixed : Bool) (envs : List (Codes × Nat)) (c : CState) (
   -- $x$` as `$f$ is vanishing at $x$`: the last reading that is tried, `VerbForms`)
   -- (before it, and with it, the sentence with the categories of the vocabulary as names,
   -- `CategoryNames`)
-  let catToks : Unit → Option (List PTok) := fun _ =>
-    CategoryNames.read st0.vocab (match (Elab.categoryClasses st0).1 with | .ok c => c | .error _ => []) stdToks
+  let catToksOf : List PTok → Option (List PTok) := fun ts =>
+    CategoryNames.read st0.vocab (match (Elab.categoryClasses st0).1 with | .ok c => c | .error _ => []) ts
+  let catToks : Unit → Option (List PTok) := fun _ => catToksOf stdToks
+  let verbToks : List PTok → List (List PTok) := fun ts0 =>
+    let cats := (catToksOf ts0).toList
+    cats ++ (cats ++ [ts0]).filterMap (VerbForms.read st0.vocab)
   let verbAlt : Unit → List (List (Sentence × Grammar.Sent) × List PTok) := fun _ => if made then [] else
-    let cats := (catToks ()).toList
-    (cats ++ ((cats ++ [stdToks]).filterMap (VerbForms.read st0.vocab))).flatMap fun ts =>
+    (verbToks stdToks).flatMap fun ts =>
       let sv := { s with toks := finish ts }
       let whole : Option (List (Sentence × Grammar.Sent)) := (Grammar.parseSentence sv).map fun sn => [(sv, sn)]
       let parts : Option (List (Sentence × Grammar.Sent)) :=
@@ -18772,6 +18892,12 @@ def compileAttempt (useFixed : Bool) (envs : List (Codes × Nat)) (c : CState) (
       defining := match s.ctx.kind with | .text => true | .result n => n == w!"definition" | .proof => false }
   let naturalAlt (every : Bool) : List (List (Sentence × Grammar.Sent) × List PTok) := if made then [] else
     (Natural.readings regrouped every 40 context asWritten).map (·, [])
+  -- (a sentence whose words have to be grouped, with its verbs as words of the vocabulary, and grouped again: `The sieve generated by $f$
+  -- and $g$ is contained in $S$ if and only if $f$ belongs to $S$.`)
+  let verbGrouped : Unit → List (List (Sentence × Grammar.Sent) × List PTok) := fun _ => if made then [] else
+    (verbToks asWritten).filterMap fun ts => match composeOf ts with
+      | some (.ok r) => some ([({ s with toks := finish (standard ts) }, r.sent)], [])
+      | _ => none
   -- (a finding about the grouping of the words: the grouping stops the sentence only where its statements are read)
   let stops (u : Natural.Unclear) : Bool := u.parts.all fun ts => !(regrouped ts).isEmpty || !(Natural.readings regrouped false 40 context ts).isEmpty
   let ownForm : Unit → Bool := fun _ => (Grammar.parseSentence s).isSome || (partsOf ()).isSome
@@ -18969,7 +19095,7 @@ def compileAttempt (useFixed : Bool) (envs : List (Codes × Nat)) (c : CState) (
         -- (where the words have to be grouped so: this reading, or that of another wording with the same grouping)
         if grouped then do
           let st ← get
-          tryCatch (one s sn toks0 []) fun e => if e.isFinal then throw e else last st (naturalAlt true) e
+          tryCatch (one s sn toks0 []) fun e => if e.isFinal then throw e else last st (verbGrouped () ++ naturalAlt true) e
         else do
         let st ← get
         -- (a notion whose condition only another wording of the sentence reads: before its subject alone is kept)
