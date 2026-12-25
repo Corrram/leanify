@@ -1,8 +1,8 @@
 """The wordings of the documentation: each has the reading of its plain form.
 
 A block of `tests/wordings.txt` is the text of one theorem, and after a line that begins with `= ` the text of another one. Every
-sentence of both has to be read, and with the same claims and definitions, up to the names of bound letters and the order of
-conditions. After `~ ` stands a text that is read and says something else: the words by which the two differ count. After `! ` stands
+sentence of both has to be read, and with the same claims and definitions, up to the names of bound letters, the order of the
+variables in front and the order of conditions. After `~ ` stands a text that is read and says something else: the words by which the two differ count. After `! ` stands
 a part of the finding: the wording is refused with it. A block that begins with an environment is the body of an article. Lines that
 begin with `#` are headings, and after `#vocab FIELDS` the blocks are read with these fields."""
 
@@ -10,7 +10,7 @@ import os
 import re
 
 from .checker import ROOT
-from .readings import outer
+from .readings import orders, plain
 
 FILE = os.path.join(ROOT, "tests", "wordings.txt")
 
@@ -45,7 +45,7 @@ def same(a, b):
         return True
     if a["definitions"] != b["definitions"] or len(a["claims"]) != len(b["claims"]):
         return False
-    return [outer(c) for c in a["claims"]] == [outer(c) for c in b["claims"]]
+    return all(plain(d) in map(plain, orders(c)) for c, d in zip(a["claims"], b["claims"]))
 
 
 def statements():

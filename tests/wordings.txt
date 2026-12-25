@@ -784,3 +784,130 @@ Let $A$ and $B$ be finite sets of real numbers. Then the sets $A$ and $B$ are bo
 \begin{theorem}Let $x$ be a real number. Then $a_2(x)=2x$.\end{theorem}
 = \begin{definition}For every real number $x$ and every positive integer $n$, let $a_n(x)\coloneqq nx$.\end{definition}
 \begin{theorem}Let $x$ be a real number. Then $a_{2}(x)=2x$.\end{theorem}
+
+# Several statements about one letter
+
+If $x>0$, then $x^3>0$. If $x<0$, then $x^3<0$.
+= Let $x$ be a real number. If $x>0$, then $x^3>0$. If $x<0$, then $x^3<0$.
+
+For $x>0$ we have $x^3>0$. For $x<0$ we have $x^3<0$.
+= Let $x$ be a real number. If $x>0$, then $x^3>0$. If $x<0$, then $x^3<0$.
+
+We have $x^3>0$ if $x>0$. We have $x^3<0$ if $x<0$.
+= Let $x$ be a real number. If $x>0$, then $x^3>0$. If $x<0$, then $x^3<0$.
+
+If $n$ is an odd integer, then $n+1$ is even. If $n$ is an even integer, then $n+1$ is odd.
+= Let $n$ be an integer. If $n$ is odd, then $n+1$ is even. If $n$ is even, then $n+1$ is odd.
+
+If $n$ is an odd integer, then $n+1$ is even. Similarly, if $n$ is even, then $n+1$ is odd.
+= Let $n$ be an integer. If $n$ is odd, then $n+1$ is even. If $n$ is even, then $n+1$ is odd.
+
+If $x$ is a positive real number, then $x^3>0$. If $x$ is negative, then $x^3<0$.
+= Let $x$ be a real number. If $x$ is positive, then $x^3>0$. If $x$ is negative, then $x^3<0$.
+
+If $a$ and $b$ are positive integers, then $a+b>0$. If $a$ and $b$ are negative, then $a+b<0$.
+= Let $a$ and $b$ be integers. If $a>0$ and $b>0$, then $a+b>0$. If $a<0$ and $b<0$, then $a+b<0$.
+
+If $f\colon\mathbb{R}\to\mathbb{R}$ is increasing, then $f(0)\le f(1)$. If $f$ is decreasing, then $f(1)\le f(0)$.
+= Let $f\colon\mathbb{R}\to\mathbb{R}$. If $f$ is increasing, then $f(0)\le f(1)$. If $f$ is decreasing, then $f(1)\le f(0)$.
+
+If $n\ge5$, then $n^2\ge25$. If $n\ge3$, then $n^2\ge9$.
+= Let $n$ be an integer. If $n\ge5$, then $n^2\ge25$. If $n\ge3$, then $n^2\ge9$.
+
+If $x\in[0,1]$, then $x^2\le1$. If $x\in[2,3]$, then $x^2\ge4$.
+= Let $x$ be a real number. If $x\in[0,1]$, then $x^2\le1$. If $x\in[2,3]$, then $x^2\ge4$.
+
+If $x>0$, then $x^3>0$. Moreover, $x^5>0$.
+= Let $x$ be a real number. If $x>0$, then $x^3>0$. If $x>0$, then $x^5>0$.
+
+If $n$ is odd, then $n+1$ is even. Moreover, $n+2$ is odd.
+= Let $n$ be an integer. If $n$ is odd, then $n+1$ is even. If $n$ is odd, then $n+2$ is odd.
+
+If $x>0$, then $x^3>0$. If, in addition, $x<1$, then $x^3<1$.
+= Let $x$ be a real number. If $x>0$, then $x^3>0$. If $0<x<1$, then $x^3<1$.
+
+If $n$ is an odd integer, then $n+1$ is even. If $n$ is also positive, then $n+1>1$.
+= Let $n$ be an integer. If $n$ is odd, then $n+1$ is even. If $n$ is odd and $n>0$, then $n+1>1$.
+
+Let $x$ be a real number. If $x>0$, then $x^3>0$. If, moreover, $x<1$, then $x^2<1$.
+= Let $x$ be a real number. If $x>0$, then $x^3>0$. If $x>0$ and $x<1$, then $x^2<1$.
+
+Let $n$ be a prime. If $n$ is odd, then $n\ge3$.
+= If $n$ is an odd prime, then $n\ge3$.
+
+For every $x\in[0,1]$ we have $x^2\le1$. If $x>\frac12$, then $x^2>\frac14$.
+= Let $x\in[0,1]$. Then $x^2\le1$. If $x>\frac12$, then $x^2>\frac14$.
+
+For every prime $p$ we have $p\ge2$. For every $p\ge3$ we have $p>2$.
+= Let $p$ be a prime. Then $p\ge2$. If $p\ge3$, then $p>2$.
+
+For every integer $n>2$ we have $n^2>4$. For every even integer $n$ we have $n^2\ne3$.
+= For every integer $n>2$ we have $n^2>4$. For every even integer $m$ we have $m^2\ne3$.
+
+If $a>0$, then $a^3>0$. If $x>a$, then $x+a>2a$.
+= Let $a>0$. Then $a^3>0$. If $x$ is a real number with $x>a$, then $x+a>2a$.
+
+Let $x>0$. Then $x^3>0$. Let $x<0$. Then $x^3<0$.
+= Let $x$ be a real number. If $x>0$, then $x^3>0$. If $x<0$, then $x^3<0$.
+
+If $x\in[0,1]$, then $x^2\le1$. If $x$ is irrational, then $x\ne\frac12$.
+! an earlier sentence states a condition on $x$, and the words do not say whether this one is added to it or takes its place
+
+If $x>0$ and $y>0$, then $xy>0$. If $x<0$, then $xy<0$.
+! the words do not say whether the earlier condition on $y$ still holds
+
+If $x>0$ and $y>0$, then $xy>0$. If $x<0$, then $x^3<0$.
+= Let $x$ and $y$ be real numbers. If $x>0$ and $y>0$, then $xy>0$. If $x<0$, then $x^3<0$.
+
+$n^2>9$ whenever $n>3$ is an integer. If $n$ is a negative integer, then $n^3<0$.
+= Let $n$ be an integer. If $n>3$, then $n^2>9$. If $n<0$, then $n^3<0$.
+
+Let $a\ge5$ be an integer. If $a$ and $b$ are even integers, then $a+b\ne9$.
+= Let $a\ge5$ be an integer. If $a$ is even and $b$ is an even integer, then $a+b\ne9$.
+
+Let $a\ge5$ be an integer. Suppose that $a$ and $b$ are even integers. Then $a+b\ne9$.
+= Let $a\ge5$ be an integer and let $b$ be an even integer. Suppose that $a$ is even. Then $a+b\ne9$.
+
+Let $x>0$. Then $x^3>0$. If $x<0$, then $x^3<0$.
+! the conditions on $x$ exclude each other
+
+Suppose that $x>0$. Then $x^3>0$. Suppose that $x<0$. Then $x^3<0$.
+! the conditions on $x$ exclude each other
+
+# Phrases in the plural
+
+For all integers $m<n$ we have $m^3<n^3$.
+= For all integers $m$ and $n$ with $m<n$ we have $m^3<n^3$.
+
+We have $x^3\le y^3$ for all real numbers $x\le y$.
+= For all real numbers $x$ and $y$ with $x\le y$ we have $x^3\le y^3$.
+
+There are real numbers $x<y$ with $x+y=0$.
+= There are real numbers $x$ and $y$ with $x<y$ and $x+y=0$.
+
+There is an integer $N$ such that for all integers $n>N$ we have $n^2>7$.
+= There is an integer $N$ such that for every integer $n$ with $n>N$ we have $n^2>7$.
+
+There is an integer $N$ such that $n^2>7$ for all integers $n>N$.
+= There is an integer $N$ such that for every integer $n$ with $n>N$ we have $n^2>7$.
+
+Let $N$ be a positive integer. For all integers $n>N$ we have $n>1$.
+= Let $N$ be a positive integer. For every integer $n$ with $n>N$ we have $n>1$.
+
+Let $N$ be an integer. There are integers $n>N$ with $n^2>7$.
+= Let $N$ be an integer. There is an integer $n$ with $n>N$ and $n^2>7$.
+
+For every integer $n$ we have $n^2\ge n$. For all integers $m<n$ we have $m^3<n^3$.
+= For every integer $n$ we have $n^2\ge n$. For all integers $a$ and $b$ with $a<b$ we have $a^3<b^3$.
+
+For every integer $n>2$ we have $n^2>4$. For all integers $m<n$ we have $m^3<n^3$.
+! an earlier statement introduced $n$, and the plural does not say whether this phrase introduces it anew
+
+For every integer $n$ we have $n^2\ge n$. There are integers $m<n$ with $m^2+n^2=5$.
+! write the singular if $n$ keeps its meaning (there is an integer $m<n$)
+
+Let $x$ and $y$ be positive real numbers. For all real numbers $x<y$ we have $x-y<0$.
+! $x$ and $y$ are in force
+
+There is a real number $M$ such that if $x>M$ is a real number, then $x^2\ne M+7$.
+= There is a real number $M$ such that for every real number $x$ with $x>M$ we have $x^2\ne M+7$.

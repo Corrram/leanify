@@ -204,6 +204,15 @@ def plug (c : Clause) : Nat → Clause → Option Clause
       | [] => none
     | _ => none
 
+/-- The bound of `$x>M$ is a real number` about a letter that the statement introduces: it says no more than `$x>M$`. -/
+def realBound : Clause → Option MT
+  | .isA φ np false => match φ with
+    | .chain (.id v) _ =>
+      let ws : List Codes := np.map fun (c : Chunk) => match c with | .w w => w | _ => []
+      if [[w!"a", w!"real", w!"number"], [w!"a", w!"real"]].contains ws && !Math.isIndexName v then some φ else none
+    | _ => none
+  | _ => none
+
 /-- A binder of a hypothesis about new letters. -/
 def newBind : Bind → Bind
   | .hyp b => b
@@ -687,6 +696,7 @@ def hypoNew : Nat → Env → Items → List Run → List Codes → R Scope
   | f + 1, e, h, rs, new => do
     let frame (e : Env) (is : Items) : R (List Bind × List Clause) :=
       match around e (say (posOf is) ph!"if" ++ is ++ say (posOf is) ph!"," ++ [markItem (posOf is)]) with
+      | some ([], [h]) => match realBound h with | some φ => .ok ([.ifCond φ], []) | none => unread
       | some (bs, hs) => if bs.isEmpty then unread else .ok (bs.map newBind, hs)
       | none => unread
     let hard := !listed rs

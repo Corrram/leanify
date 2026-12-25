@@ -1,6 +1,7 @@
 """Readings of `leanify check --claims` as trees, up to the names of bound letters, the order of conjuncts, and the ways to write a range
 (`\\forall z\\in\\mathbb{N}`, `\\forall z\\in\\mathbb{Z}\\text{ with }0\\le z`, `z\\in\\mathbb{N}\\Rightarrow`)."""
 
+import itertools
 import re
 
 
@@ -259,18 +260,38 @@ def tree(s, env=None, k=0):
     return ("a", atom(s, env))
 
 
-def needed(s):
-    """A reading without the variables in front of it that the claim does not name, and without what the hypotheses say of these alone: a
-    sentence that binds a letter of the theorem again (`there is an integer $n$ …`) has the older one in front of it."""
-    front = []  # each variable, with the text that binds it
+def front_of(s):
+    """The variables in front of a reading, each with the text that binds it, and the rest."""
+    front = []
     while True:
         s = strip(s)
         m = Q.match(s)
         if not m or m.group(1) != "forall":
-            break
+            return front, s
         _, _, body = head(s[m.end() :])
         front.append((m.group(3), s[: len(s) - len(body)]))
         s = body
+
+
+def orders(s):
+    """A reading with the variables in front of it in every order, and the conditions on them after these."""
+    front, body = front_of(s)
+    yield s
+    if len(front) > 4:
+        return
+    kinds, conditions = [], ""
+    for v, text in front:
+        T, c, _ = head(text[Q.match(text).end() :])
+        kinds.append(f"\\forall {v}\\in {T},\\ ")
+        conditions += f"({c})\\Rightarrow " if c else ""
+    for order in itertools.permutations(kinds):
+        yield "".join(order) + conditions + body
+
+
+def needed(s):
+    """A reading without the variables in front of it that the claim does not name, and without what the hypotheses say of these alone: a
+    sentence that binds a letter of the theorem again (`there is an integer $n$ …`) has the older one in front of it."""
+    front, s = front_of(s)
     parts = top(s, "\\Rightarrow ")
     k = next((i for i, p in enumerate(parts) if Q.match(p)), len(parts) - 1)
     hyps, claim = [top(h, "\\land ") for h in parts[:k]], "\\Rightarrow ".join(parts[k:])
@@ -325,6 +346,19 @@ def outer(s):
         cs.append(mk([("and", t[1])]))
         t = t[2]
     return nf, conj(mk(cs)), t
+
+
+def flat(t):
+    """A tree with the conditions on the variables in front of it at the last of them: `∀x (C ⇒ ∀y (D ⇒ A))` as `∀x ∀y (C ∧ D ⇒ A)`."""
+    if t[0] == "imp" and t[2][0] == "all":
+        return ("all", t[2][1], flat(imp(t[1], t[2][2])))
+    return ("all", t[1], flat(t[2])) if t[0] == "all" else t
+
+
+def plain(s):
+    """A reading for the comparison with another one: the number of functions, and the rest as `flat` has it."""
+    nf, cs, t = outer(s)
+    return nf, flat(imp(cs, t))
 
 
 def show(t):

@@ -3,7 +3,9 @@
 A statement that says what its letters are (`If $n$ is an even integer, …`, `For every $x\\in[0,1]$ …`) has the same reading after a
 statement that uses the same letters. So has a condition after another condition on the letter (`If $x>0$, …. If $x<0$, …`). A `Let` holds
 to the end of the theorem, and the range at the front of a statement holds for the conditions after it: there a condition on the letter
-(`Let $n$ be a prime. …. If $n$ is odd, …`) has the reading that it has after the `Let` alone. Where the words do not say which conditions
+(`Let $n$ be a prime. …. If $n$ is odd, …`) has the reading that it has after the `Let` alone. What a letter is (an integer) holds for the
+conditions after it, also in the plural (`If $a$ and $b$ are integers, …. If $a$ and $b$ are odd, …`). In a chain after a plural noun
+(`for all integers $m<n$`) a letter after the first one keeps the meaning that a `Let` gave it. Where the words do not say which conditions
 hold, or where the conditions exclude each other, Leanify refuses the second statement (`unread`)."""
 
 import itertools
@@ -109,6 +111,34 @@ CHAINS = [
 ]
 
 
+# two letters: what they are, in an assumption and in the condition of a statement
+KINDS_OF_TWO = {
+    "Let $a$ and $b$ be integers. ": [
+        "If $a$ and $b$ are integers, then $a+b$ is an integer.",
+        "If $a$ and $b$ are positive integers, then $a+b>0$.",
+        "If $a$ and $b$ are odd integers, then $a+b$ is even.",
+        "If $a$ is an integer and $b$ is an integer, then $a+b$ is an integer.",
+    ],
+    "Let $a$ and $b$ be real numbers. ": [
+        "If $a$ and $b$ are real numbers, then $a+b=b+a$.",
+        "If $a$ and $b$ are negative real numbers, then $a+b<0$.",
+        "If $a,b\\in\\mathbb{R}$, then $a+b=b+a$.",
+    ],
+}
+CONDITIONS_ON_TWO = [
+    "$a$ and $b$ are negative",
+    "$a$ and $b$ are positive",
+    "$a$ and $b$ are both nonzero",
+    "$a,b$ are rational",
+    "$a$ and $b$ are odd",
+    "$a$ is negative and $b$ is negative",
+    "$a<0$ and $b<0$",
+    "$a>0$ and $b>1$",
+    "$a<0$",
+    "$a<b$",
+]
+
+
 def letters(text):
     """The letters in the formulas of a text."""
     return set(re.findall(r"[A-Za-z]", re.sub(r"\\[A-Za-z]+", " ", " ".join(re.findall(r"\$([^$]*)\$", text)))))
@@ -130,8 +160,16 @@ def cases():
         # after a condition on the letter, a statement that says what it is
         for own, s in one + LET:
             if v in letters(own + s):
-                for c in conditions:
-                    yield "", FORMS[0].replace("{C}", c).replace("{A}", A), "", own + s
+                for a in single:
+                    yield "", a.replace("{A}", A), "", own + s
+    for kind, first in KINDS_OF_TWO.items():
+        for form in FORMS:
+            single = [form.replace("{C}", c).replace("{A}", "$a-b\\ne50$") for c in CONDITIONS_ON_TWO]
+            for a, c in itertools.product(first, single):
+                yield "", a, kind, c
+                yield "", c, "", a
+            for c, d in itertools.product(single, single):
+                yield kind, c, kind, d
 
 
 def test(read, every=1):

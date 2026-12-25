@@ -13,6 +13,8 @@ The tests are modules of scripts/wordings:
     hypotheses    a further hypothesis of a statement is in its reading
     words         a word exchanged in a statement changes its reading
     context       the reading is the same after a sentence of the running text that is not read
+    sequence      two statements in one theorem that use the same letters: the second one says what it says alone
+    nested        a quantifier phrase that names a letter in force (`for all integers $n>N$`) introduces its own letter alone
 
 A sentence is `right` or `unread` (Leanify does not read it, and says so); anything else is an error, which is printed with the
 reading. With `--sample N` each test takes every N-th of its sentences. tests/wordings-counts.json records how many of them are
@@ -28,7 +30,7 @@ import time
 
 from wordings.checker import CHECKER, ROOT, run
 
-TESTS = ["pairs", "connectives", "phrases", "quantifiers", "properties", "hypotheses", "words", "context", "sequence"]
+TESTS = ["pairs", "connectives", "phrases", "quantifiers", "properties", "hypotheses", "words", "context", "sequence", "nested"]
 COUNTS = os.path.join(ROOT, "tests", "wordings-counts.json")
 SHOWN = 20  # errors printed for each test
 
@@ -59,9 +61,7 @@ def main():
             found[kind] += 1
             if kind not in ("right", "unread"):
                 errors.append((kind, text, info))
-        numbers = ", ".join(
-            f"{n} {kind}" for kind, n in sorted(found.items(), key=lambda x: x[0] not in ("right", "unread"))
-        )
+        numbers = ", ".join(f"{n} {kind}" for kind, n in sorted(found.items(), key=lambda x: x[0] not in ("right", "unread")))
         print(f"{name}: {numbers} ({time.time() - start:.0f} s)")
         for kind, text, info in errors[:SHOWN]:
             print(f"  {kind}: {text}".replace("\n", " "))
@@ -72,9 +72,7 @@ def main():
         if args.update:
             counts[name] = found["right"]
         elif found["right"] < counts.get(name, 0):
-            print(
-                f"  only {found['right']} sentences are right, and {counts[name]} were before (tests/wordings-counts.json)"
-            )
+            print(f"  only {found['right']} sentences are right, and {counts[name]} were before (tests/wordings-counts.json)")
             failed = True
         failed |= bool(errors)
     if args.update:

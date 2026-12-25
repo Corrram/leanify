@@ -475,7 +475,8 @@ def adding (is : Items) : Option Items := do
           | none => if i.key == [44] && !hasThen then none else (go i.key rest).map (i :: ·)
     (go [] r).map (pre ++ ·)
 
-/-- How the first words of a sentence introduce its letters, after the phrases that place it in the text. -/
+/-- How the first words of a sentence introduce its letters, after the phrases that place it in the text; for a statement without such words, how
+the condition after it does (`$x^2>x$ whenever $x>1$`). -/
 def sentenceLead (is : Items) : Grammar.Lead :=
   let rec skip : Nat → Items → Items
     | 0, is => is
@@ -490,8 +491,13 @@ def sentenceLead (is : Items) : Grammar.Lead :=
     else if w == w!"for" then (if rest.head?.any (·.isIn every) then .every else .range)
     else if every.contains w then .every
     else if [w!"let", w!"fix", w!"consider", w!"choose", w!"take", w!"pick", w!"given"].contains w then .keep
-    else .other
-  | _ => .other
+    else behind rest
+  | rest => behind rest
+where
+  behind (is : Items) : Grammar.Lead :=
+    let words (ws : List Codes) : Bool := is.any (·.isIn ws)
+    if words [w!"if", w!"when", w!"whenever", w!"provided"] &&
+      !words [w!"for", w!"every", w!"each", w!"all", w!"any", w!"no", w!"there", w!"let", w!"such"] then .cond else .other
 
 /-- The names of the maps that a sentence writes with their signature, `$f\colon A\to B$`. -/
 def signatureLetters (is : Items) : List Codes := is.flatMap fun i => match i with
