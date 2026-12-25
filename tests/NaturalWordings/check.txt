@@ -76,8 +76,8 @@ tests/NaturalWordings/article.tex:225:1: info: claim 61: \exists x\in \mathbb{R}
 tests/NaturalWordings/article.tex:225:1: info: claim 61 is meaningful if: \forall x\in \mathbb{R}\text{ with }0<x\land x<1,\ \neg (4=0)
 tests/NaturalWordings/article.tex:231:52: info: claim 62: \forall x\in \mathbb{Z}\text{ with }1\le x,\ \forall y\in \mathbb{R}\to \mathbb{R}\text{ with }(\forall z\in \mathbb{Z}\text{ with }1\le z\land z\le x,\ \top),\ (\exists z\in \mathbb{R},\ (z\in \mathbb{Z}\land 1\le z\land z\le x)\land \neg (y(z)=0))\Rightarrow 0<\sum_{z=1}^{x}{y(z)}^{2}
 tests/NaturalWordings/article.tex:231:52: info: claim 62 is meaningful if: \forall x\in \mathbb{Z}\text{ with }1\le x,\ \forall y\in \mathbb{R}\to \mathbb{R}\text{ with }(\forall z\in \mathbb{Z}\text{ with }1\le z\land z\le x,\ \top),\ (\forall z\in \mathbb{Z}\text{ with }1\le z\land z\le x,\ z\in \mathbb{Z}\land 1\le z\land z\le x)\land ((\exists z\in \mathbb{R},\ (z\in \mathbb{Z}\land 1\le z\land z\le x)\land \neg (y(z)=0))\Rightarrow 1\in \mathbb{Z}\land x\in \mathbb{Z})
-tests/NaturalWordings/article.tex:235:56: info: claim 63: \forall x\in \mathbb{Z}\text{ with }1\le x,\ \forall y\in \mathbb{R}\to \mathbb{R}\text{ with }(\forall s\in \mathbb{Z}\text{ with }1\le s\land s\le x,\ \top)\land (\forall z\in \mathbb{Z}\text{ with }1\le z\land z\le x,\ \forall s\in \mathbb{Z}\text{ with }1\le s\land s\le x,\ \neg (z=s)\Rightarrow \neg (y(z)=y(s))),\ \forall z\in \mathbb{Z}\text{ with }1\le z\land z\le x,\ \forall s\in \mathbb{Z}\text{ with }1\le s\land s\le x,\ \neg (z=s)\Rightarrow 0<{(y(z)-y(s))}^{2}
-tests/NaturalWordings/article.tex:235:56: info: claim 63 is meaningful if: \forall x\in \mathbb{Z}\text{ with }1\le x,\ \forall y\in \mathbb{R}\to \mathbb{R},\ ((\forall s\in \mathbb{Z}\text{ with }1\le s\land s\le x,\ \top)\Rightarrow (\forall z\in \mathbb{Z}\text{ with }1\le z\land z\le x,\ \forall s\in \mathbb{Z}\text{ with }1\le s\land s\le x,\ \neg (z=s)\Rightarrow (z\in \mathbb{Z}\land 1\le z\land z\le x)\land s\in \mathbb{Z}\land 1\le s\land s\le x))\land ((\forall t\in \mathbb{Z}\text{ with }1\le t\land t\le x,\ \top)\land (\forall s\in \mathbb{Z}\text{ with }1\le s\land s\le x,\ \forall t\in \mathbb{Z}\text{ with }1\le t\land t\le x,\ \neg (s=t)\Rightarrow \neg (y(s)=y(t)))\Rightarrow (\forall z\in \mathbb{Z}\text{ with }1\le z\land z\le x,\ \forall s\in \mathbb{Z}\text{ with }1\le s\land s\le x,\ \neg (z=s)\Rightarrow (z\in \mathbb{Z}\land 1\le z\land z\le x)\land s\in \mathbb{Z}\land 1\le s\land s\le x))
+tests/NaturalWordings/article.tex:235:56: info: claim 63: \forall x\in \mathbb{Z}\text{ with }1\le x,\ \forall y\in \mathbb{R}\to \mathbb{R}\text{ with }(\forall s\in \mathbb{Z}\text{ with }1\le s\land s\le x,\ \top)\land (\forall z\in \mathbb{Z}\text{ with }1\le z\land z\le x,\ \forall s\in \mathbb{Z}\text{ with }1\le s\land s\le x,\ \neg (z=s)\Rightarrow \neg (y(z)=y(s))),\ \forall z\in \mathbb{Z}\text{ with }1\le z\land z\le x,\ \forall s\in \mathbb{R}\text{ with }((s\in \mathbb{Z}\land \neg (s=z))\land 1\le s)\land s\le x,\ 0<{(y(s)-y(z))}^{2}
+tests/NaturalWordings/article.tex:235:56: info: claim 63 is meaningful if: \forall x\in \mathbb{Z}\text{ with }1\le x,\ \forall y\in \mathbb{R}\to \mathbb{R},\ ((\forall s\in \mathbb{Z}\text{ with }1\le s\land s\le x,\ \top)\Rightarrow (\forall z\in \mathbb{Z}\text{ with }1\le z\land z\le x,\ \forall s\in \mathbb{Z}\text{ with }1\le s\land s\le x,\ \neg (z=s)\Rightarrow (z\in \mathbb{Z}\land 1\le z\land z\le x)\land s\in \mathbb{Z}\land 1\le s\land s\le x))\land ((\forall t\in \mathbb{Z}\text{ with }1\le t\land t\le x,\ \top)\land (\forall s\in \mathbb{Z}\text{ with }1\le s\land s\le x,\ \forall t\in \mathbb{Z}\text{ with }1\le t\land t\le x,\ \neg (s=t)\Rightarrow \neg (y(s)=y(t)))\Rightarrow (\forall z\in \mathbb{Z}\text{ with }1\le z\land z\le x,\ \forall s\in \mathbb{R}\text{ with }((s\in \mathbb{Z}\land \neg (s=z))\land 1\le s)\land s\le x,\ (s\in \mathbb{Z}\land 1\le s\land s\le x)\land z\in \mathbb{Z}\land 1\le z\land z\le x))
 tests/NaturalWordings/article.tex:239:38: info: claim 64: \forall x\in \mathbb{Z}\text{ with }1\le x,\ \forall y\in \mathbb{R}\to \mathbb{R}\text{ with }(\forall z\in \mathbb{Z}\text{ with }1\le z\land z\le x,\ \top),\ (\forall z\in \mathbb{Z}\text{ with }1\le z\land z\le x,\ 0<y(z))\Rightarrow 0\le \sum_{z=1}^{x}{y(z)}^{2}
 tests/NaturalWordings/article.tex:239:38: info: claim 64 is meaningful if: \forall x\in \mathbb{Z}\text{ with }1\le x,\ \forall y\in \mathbb{R}\to \mathbb{R}\text{ with }(\forall z\in \mathbb{Z}\text{ with }1\le z\land z\le x,\ \top),\ (\forall z\in \mathbb{Z}\text{ with }1\le z\land z\le x,\ z\in \mathbb{Z}\land 1\le z\land z\le x)\land ((\forall z\in \mathbb{Z}\text{ with }1\le z\land z\le x,\ 0<y(z))\Rightarrow 1\in \mathbb{Z}\land x\in \mathbb{Z})
 tests/NaturalWordings/article.tex:243:46: info: claim 65: \forall x\in \mathbb{R},\ \forall y\in \mathbb{R}\text{ with }x\,y=0,\ x=0\lor y=0
@@ -122,35 +122,80 @@ tests/NaturalWordings/article.tex:367:82: info: claim 95: \forall x\in \mathbb{R
 tests/NaturalWordings/article.tex:367:82: info: claim 95 is meaningful if: \forall x\in \mathbb{R}\to \mathbb{R}\text{ with }(\forall y\in \mathbb{R}\text{ with }\neg (y\in \mathbb{Z}\land 0\le y),\ x(y)=0),\ (\forall y\in \mathbb{N},\ \forall z\in \mathbb{N}\text{ with }z<y,\ z\in \mathbb{N}\land y\in \mathbb{N})\land ((\forall y\in \mathbb{N},\ \forall z\in \mathbb{N}\text{ with }z<y,\ x(z)<x(y))\Rightarrow 0\in \mathbb{N}\land 1\in \mathbb{N})
 tests/NaturalWordings/article.tex:371:91: info: claim 96: \forall x\in \mathbb{R}\to \mathbb{R}\text{ with }(\forall y\in \mathbb{R}\text{ with }\neg (y\in \mathbb{Z}\land 0\le y),\ x(y)=0),\ (\exists y\in \mathbb{R},\ (y\in \mathbb{N}\land y<1)\land x(y)=0)\Rightarrow x(0)=0
 tests/NaturalWordings/article.tex:371:91: info: claim 96 is meaningful if: \forall x\in \mathbb{R}\to \mathbb{R}\text{ with }(\forall y\in \mathbb{R}\text{ with }\neg (y\in \mathbb{Z}\land 0\le y),\ x(y)=0),\ (\forall y\in \mathbb{N}\text{ with }y<1,\ y\in \mathbb{N})\land ((\exists y\in \mathbb{R},\ (y\in \mathbb{N}\land y<1)\land x(y)=0)\Rightarrow 0\in \mathbb{N})
-tests/NaturalWordings/article.tex:379:94: info: claim 97: \forall x\in \mathbb{R}\to \mathbb{R}\text{ with }(\forall y\in \mathbb{R},\ \forall z\in \mathbb{R}\text{ with }y<z,\ x(y)<x(z)),\ \operatorname{injective}(x)\text{ on }\{y:\top\}
-tests/NaturalWordings/article.tex:383:93: info: claim 98: \forall x\in \mathbb{R}\to \mathbb{R}\text{ with }(\forall y\in \mathbb{R},\ \forall z\in \mathbb{R}\text{ with }y<z,\ x(y)<x(z)),\ \operatorname{injective}(x)\text{ on }\{y:\top\}
-tests/NaturalWordings/article.tex:387:83: info: claim 99: \forall x\in \mathbb{R}\to \mathrm{Prop}\text{ with }(\forall y\in \mathbb{R},\ x(y)\Leftrightarrow x(-y)),\ x(1)\Rightarrow x(-1)
-tests/NaturalWordings/article.tex:393:90: info: claim 100: \forall x\in \mathbb{R},\ \forall y\in \mathbb{R}\to \mathbb{R}\text{ with }(\forall z\in \mathbb{R}\text{ with }x<z,\ 0<y(z)),\ 0<y(x+1)
-tests/NaturalWordings/article.tex:397:111: info: claim 101: \forall x\in \mathbb{R},\ \forall y\in \mathbb{R},\ \forall z\in \mathbb{R}\to \mathbb{R}\text{ with }(\forall s\in \mathbb{R}\text{ with }\lvert s-x\rvert<y,\ \lvert z(s)-z(x)\rvert<1),\ 0<y\Rightarrow z(x+\frac{y}{2})<z(x)+1
-tests/NaturalWordings/article.tex:397:111: info: claim 101 is meaningful if: \forall x\in \mathbb{R},\ \forall y\in \mathbb{R},\ \forall z\in \mathbb{R}\to \mathbb{R}\text{ with }(\forall s\in \mathbb{R}\text{ with }\lvert s-x\rvert<y,\ \lvert z(s)-z(x)\rvert<1),\ 0<y\Rightarrow \neg (2=0)
-tests/NaturalWordings/article.tex:401:53: info: claim 102: \forall x\in \mathbb{R}\to \mathbb{R},\ \forall y\in \mathbb{R}\text{ with }(\forall z\in \mathbb{R},\ \lvert x(z)\rvert\le y),\ x(1)\le y
-tests/NaturalWordings/article.tex:408:143: info: claim 103: \forall x\in \mathbb{R}\to \mathbb{R},\ \forall y\in \mathbb{R}\text{ with }5<y,\ (\exists z\in \mathbb{R},\ 0<z\land (\forall s\in \mathbb{R}\text{ with }y<s,\ z<x(s)))\Rightarrow 0<x(y+1)
-tests/NaturalWordings/article.tex:412:113: info: claim 104: \forall x\in \mathbb{R}\to \mathbb{R}\text{ with }(\forall y\in \mathbb{R}\text{ with }\neg (y\in \mathbb{Z}\land 0\le y),\ x(y)=0),\ \forall y\in \mathbb{R}\text{ with }5<y,\ (\forall z\in \mathbb{N}\text{ with }1\le z,\ y<x(z))\Rightarrow 5<x(1)
-tests/NaturalWordings/article.tex:412:113: info: claim 104 is meaningful if: \forall x\in \mathbb{R}\to \mathbb{R}\text{ with }(\forall y\in \mathbb{R}\text{ with }\neg (y\in \mathbb{Z}\land 0\le y),\ x(y)=0),\ \forall y\in \mathbb{R}\text{ with }5<y,\ (\forall z\in \mathbb{N}\text{ with }1\le z,\ z\in \mathbb{N})\land ((\forall z\in \mathbb{N}\text{ with }1\le z,\ y<x(z))\Rightarrow 1\in \mathbb{N})
-tests/NaturalWordings/article.tex:418:44: info: claim 105: \forall x\in \mathbb{R},\ \forall y\in \mathbb{R}\text{ with }2<y,\ 1<x
-tests/NaturalWordings/article.tex:418:44: info: claim 106: \forall x\in \mathbb{R},\ 3<x
-tests/NaturalWordings/article.tex:422:44: info: claim 107: \forall x\in \mathbb{R},\ 1<x
-tests/NaturalWordings/article.tex:422:44: info: claim 108: \forall x\in \mathbb{R},\ \forall y\in \mathbb{R}\text{ with }3<y,\ 2<x
-tests/NaturalWordings/article.tex:426:44: info: claim 109: \forall x\in \mathbb{R},\ \forall y\in \mathbb{R},\ \forall z\in \mathbb{R},\ \forall s\in \mathbb{R},\ 1<x\Leftrightarrow (2<y\land 3<z)\land 4<s
-tests/NaturalWordings/article.tex:430:44: info: claim 110: \forall x\in \mathbb{R},\ \forall y\in \mathbb{R},\ 1<x\Rightarrow 2<y
-tests/NaturalWordings/article.tex:430:44: info: claim 111: \forall x\in \mathbb{R},\ \forall y\in \mathbb{R},\ 3<x\Rightarrow 4<y
-tests/NaturalWordings/article.tex:434:94: info: claim 112: \forall x\in \mathbb{R},\ \forall y\in \mathbb{R},\ \forall z\in \mathbb{R},\ (1<x\Rightarrow 2<y)\Rightarrow 3<z\Rightarrow 1<x\Rightarrow 5<y+z
-tests/NaturalWordings/article.tex:438:44: info: claim 113: \forall x\in \mathbb{R},\ \forall y\in \mathbb{R},\ \forall z\in \mathbb{R},\ 1<x\Leftrightarrow 2<y\Rightarrow 3<z
-tests/NaturalWordings/article.tex:442:44: info: claim 114: \forall x\in \mathbb{R},\ \forall y\in \mathbb{R}\text{ with }3<y,\ 1<x
-tests/NaturalWordings/article.tex:442:44: info: claim 115: \forall x\in \mathbb{R},\ \forall y\in \mathbb{R}\text{ with }3<y,\ 2<x
-tests/NaturalWordings/article.tex:446:95: info: claim 116: \forall x\in \mathbb{R},\ \forall y\in \mathbb{R},\ \forall z\in \mathbb{R},\ 1<x\Rightarrow (2<y\Leftrightarrow 3<z)\Rightarrow 3<z\Rightarrow 3<x+y
-tests/NaturalWordings/article.tex:450:107: info: claim 117: \forall x\in \mathbb{R}\text{ with }x\in \mathbb{Z}\land \neg (x=0),\ \forall y\in \mathbb{Z},\ ((\forall z\in \mathbb{R}\text{ with }z\in \mathbb{Z}\land x\in \mathbb{Z}\land (\exists t\in \mathbb{R},\ t\in \mathbb{Z}\land x=z\,t),\ \exists t\in \mathbb{R},\ t\in \mathbb{Z}\land z=2\,t)\Leftrightarrow 0<y)\Rightarrow 0<y\Rightarrow (\exists s\in \mathbb{R},\ s\in \mathbb{Z}\land x=2\,s)
-tests/NaturalWordings/article.tex:454:95: info: claim 118: \forall x\in \mathbb{Z},\ \forall y\in \mathbb{Z},\ \forall z\in \mathbb{Z},\ (0<x\land 0<y\Leftrightarrow 0<z)\Rightarrow 0<z\Rightarrow 0<x\,y
-tests/NaturalWordings/article.tex:458:1: info: claim 119: \forall x\in \mathbb{Z},\ (\exists z\in \mathbb{R},\ z\in \mathbb{Z}\land x=2\,z)\Leftrightarrow (\exists z\in \mathbb{R},\ z\in \mathbb{Z}\land x+2=2\,z)
-tests/NaturalWordings/article.tex:462:121: info: claim 120: \forall x\in \mathbb{R}\to \mathrm{Prop},\ \forall y\in \mathbb{Z},\ (0<y\Leftrightarrow (\forall z\in \mathbb{R}\text{ with }x(z),\ 0<z))\Rightarrow 0<y\land x(1)\Rightarrow 1\le y
-tests/NaturalWordings/article.tex:466:61: info: claim 121: \forall x\in \mathbb{R}\to \mathrm{Prop},\ \forall y\in \mathbb{Z},\ \neg (\exists z\in \mathbb{R},\ x(z)\land z<0)\land x(-1)\Rightarrow 0<y
-tests/NaturalWordings/article.tex:470:35: info: claim 122: \forall x\in \mathbb{R}\to \mathrm{Prop},\ \neg (\exists z\in \mathbb{R},\ x(z))\Leftrightarrow (\forall y\in \mathbb{R}\text{ with }x(y),\ y<0\land 0<y)
-tests/NaturalWordings/article.tex: 7 definitions, 123 claims
+tests/NaturalWordings/article.tex:377:24: info: claim 97: \forall x\in \mathbb{Z},\ \exists z\in \mathbb{R},\ z\in \mathbb{Z}\land {x}^{2}+x=2\,z
+tests/NaturalWordings/article.tex:377:46: info: claim 98: \forall x\in \mathbb{Z},\ \exists z\in \mathbb{R},\ z\in \mathbb{Z}\land {x}^{2}-x=2\,z
+tests/NaturalWordings/article.tex:377:73: info: claim 99: \forall x\in \mathbb{Z},\ \exists z\in \mathbb{R},\ z\in \mathbb{Z}\land 2\,{x}^{2}=2\,z
+tests/NaturalWordings/article.tex:381:24: info: claim 100: \forall x\in \mathbb{Z},\ \exists z\in \mathbb{R},\ z\in \mathbb{Z}\land {x}^{2}+x=2\,z
+tests/NaturalWordings/article.tex:381:64: info: claim 101: \forall x\in \mathbb{Z},\ \exists z\in \mathbb{R},\ z\in \mathbb{Z}\land {({x}^{2}+x)}^{2}=2\,z
+tests/NaturalWordings/article.tex:385:27: info: claim 102: \forall x\in \mathbb{R},\ 0\le {x}^{2}
+tests/NaturalWordings/article.tex:385:58: info: claim 103: \forall x\in \mathbb{R},\ 0<{x}^{2}+1
+tests/NaturalWordings/article.tex:389:84: info: claim 104: \forall x\in \mathbb{R},\ \forall y\in \mathbb{R},\ 0<x\Rightarrow 0<y\Rightarrow 0<x+y
+tests/NaturalWordings/article.tex:393:84: info: claim 105: \forall x\in \mathbb{R},\ \forall y\in \mathbb{R},\ 0<x\Rightarrow 0<y\Rightarrow 0<x\,y
+tests/NaturalWordings/article.tex:399:27: info: claim 106: \forall x\in \mathbb{R}\text{ with }1<x,\ 1<{x}^{2}
+tests/NaturalWordings/article.tex:399:27: info: claim 107: \forall x\in \mathbb{R}\text{ with }1<x,\ 0<{x}^{2}-1
+tests/NaturalWordings/article.tex:403:27: info: claim 108: \forall x\in \mathbb{R}\text{ with }1<x,\ 1<{x}^{2}
+tests/NaturalWordings/article.tex:403:27: info: claim 109: \forall x\in \mathbb{R}\text{ with }1<x,\ 1<{x}^{4}
+tests/NaturalWordings/article.tex:407:38: info: claim 110: \forall x\in \mathbb{R}\text{ with }1<x,\ x<{x}^{2}
+tests/NaturalWordings/article.tex:407:38: info: claim 111: \forall x\in \mathbb{R}\text{ with }1<x,\ 1<{x}^{2}
+tests/NaturalWordings/article.tex:411:38: info: claim 112: \forall x\in \mathbb{R}\text{ with }1<x,\ 1<{x}^{2}
+tests/NaturalWordings/article.tex:411:38: info: claim 113: \forall x\in \mathbb{R}\text{ with }1<x,\ 0<{x}^{2}-1
+tests/NaturalWordings/article.tex:415:38: info: claim 114: \forall x\in \mathbb{R}\text{ with }1<x,\ 1<{x}^{2}
+tests/NaturalWordings/article.tex:415:38: info: claim 115: \forall x\in \mathbb{R}\text{ with }1<x,\ 0<{x}^{2}-1
+tests/NaturalWordings/article.tex:419:38: info: claim 116: \forall x\in \mathbb{R}\text{ with }1<x,\ 1<{x}^{2}
+tests/NaturalWordings/article.tex:419:38: info: claim 117: \forall x\in \mathbb{R}\text{ with }1<x,\ 0<{x}^{2}-1
+tests/NaturalWordings/article.tex:423:1: info: claim 118: \forall x\in \mathbb{R}\text{ with }1<x,\ 1<{x}^{2}
+tests/NaturalWordings/article.tex:423:1: info: claim 119: \forall x\in \mathbb{R}\text{ with }1<x,\ 0<{x}^{2}-1
+tests/NaturalWordings/article.tex:427:38: info: claim 120: \forall x\in \mathbb{R}\text{ with }1<x,\ 1<{x}^{2}
+tests/NaturalWordings/article.tex:431:27: info: claim 121: \forall x\in \mathbb{R}\text{ with }1<x,\ 1<{x}^{2}
+tests/NaturalWordings/article.tex:435:27: info: claim 122: \forall x\in \mathbb{R},\ 0<x\Leftrightarrow -x<0
+tests/NaturalWordings/article.tex:439:27: info: claim 123: \forall x\in \mathbb{R},\ 0<{x}^{2}+1
+tests/NaturalWordings/article.tex:439:27: info: claim 124: \forall x\in \mathbb{R},\ -1<{x}^{2}
+tests/NaturalWordings/article.tex:445:77: info: claim 125: \forall x\in \mathbb{R}\text{ with }100<x,\ 100<{x}^{2}
+tests/NaturalWordings/article.tex:449:27: info: claim 126: \forall x\in \mathbb{R}\text{ with }100<x,\ 100<{x}^{2}
+tests/NaturalWordings/article.tex:453:90: info: claim 127: \forall x\in \mathbb{R},\ \forall y\in \mathbb{R},\ 0<x\Rightarrow 0<y\Rightarrow 0<y\Rightarrow 0<x+y
+tests/NaturalWordings/article.tex:457:34: info: claim 128: \forall x\in \mathbb{R},\ \forall y\in \mathbb{R}\text{ with }x\,y=0,\ {x}^{2}\,y=0
+tests/NaturalWordings/article.tex:461:24: info: claim 129: \forall x\in \mathbb{Z},\ {x}^{2}+x\in \mathbb{Z}\land 2\in \mathbb{Z}\land (\exists y\in \mathbb{R},\ y\in \mathbb{Z}\land {x}^{2}+x=2\,y)
+tests/NaturalWordings/article.tex:461:24: info: claim 130: \forall x\in \mathbb{Z},\ \exists z\in \mathbb{R},\ z\in \mathbb{Z}\land {x}^{2}+x=2\,z
+tests/NaturalWordings/article.tex:465:27: info: claim 131: \forall x\in \mathbb{R}\text{ with }\neg (x=0),\ 0<{x}^{2}
+tests/NaturalWordings/article.tex:469:27: info: claim 132: \forall x\in \mathbb{R},\ 0<x\Leftrightarrow -x<0
+tests/NaturalWordings/article.tex:469:27: info: claim 133: \forall x\in \mathbb{R},\ 0<x\Leftrightarrow -x<0
+tests/NaturalWordings/article.tex:473:55: info: claim 134: \forall x\in \mathbb{R}\text{ with }x\in \mathbb{Z}\land (\exists z\in \mathbb{R},\ z\in \mathbb{Z}\land x=2\,z),\ 2\in \mathbb{Z}\land x\in \mathbb{Z}\land (\exists y\in \mathbb{R},\ y\in \mathbb{Z}\land x=2\,y)\Rightarrow (\exists z\in \mathbb{R},\ z\in \mathbb{Z}\land {x}^{2}=2\,z)
+tests/NaturalWordings/article.tex:477:1: info: claim 135: \exists x\in \mathbb{R},\ 5<x\land 0<x-5
+tests/NaturalWordings/article.tex:483:1: info: claim 136: \forall x\in \mathbb{R}\text{ with }0<x\land x<1\land \neg (x=\frac{1}{2}),\ {x}^{2}<1
+tests/NaturalWordings/article.tex:483:1: info: claim 136 is meaningful if: \forall x\in \mathbb{R}\text{ with }0<x,\ x<1\Rightarrow \neg (2=0)
+tests/NaturalWordings/article.tex:489:90: info: claim 137: \forall x\in \mathbb{R}\text{ with }0<x,\ \forall y\in \mathbb{R}\text{ with }\frac{1}{x}<y,\ 1<x\,y
+tests/NaturalWordings/article.tex:489:90: info: claim 137 is meaningful if: \forall x\in \mathbb{R}\text{ with }0<x,\ \forall y\in \mathbb{R},\ \neg (x=0)
+tests/NaturalWordings/article.tex:493:120: info: claim 138: \forall x\in \mathbb{R},\ \forall y\in \mathbb{R}\text{ with }y<5,\ \neg (x=0)\Rightarrow \forall z\in \mathbb{R}\text{ with }z=\frac{y}{x},\ x\,z<5
+tests/NaturalWordings/article.tex:493:120: info: claim 138 is meaningful if: \forall x\in \mathbb{R},\ \forall y\in \mathbb{R}\text{ with }y<5,\ \neg (x=0)\Rightarrow \forall z\in \mathbb{R},\ \neg (x=0)
+tests/NaturalWordings/article.tex:501:94: info: claim 139: \forall x\in \mathbb{R}\to \mathbb{R}\text{ with }(\forall y\in \mathbb{R},\ \forall z\in \mathbb{R}\text{ with }y<z,\ x(y)<x(z)),\ \operatorname{injective}(x)\text{ on }\{y:\top\}
+tests/NaturalWordings/article.tex:505:93: info: claim 140: \forall x\in \mathbb{R}\to \mathbb{R}\text{ with }(\forall y\in \mathbb{R},\ \forall z\in \mathbb{R}\text{ with }y<z,\ x(y)<x(z)),\ \operatorname{injective}(x)\text{ on }\{y:\top\}
+tests/NaturalWordings/article.tex:509:83: info: claim 141: \forall x\in \mathbb{R}\to \mathrm{Prop}\text{ with }(\forall y\in \mathbb{R},\ x(y)\Leftrightarrow x(-y)),\ x(1)\Rightarrow x(-1)
+tests/NaturalWordings/article.tex:515:90: info: claim 142: \forall x\in \mathbb{R},\ \forall y\in \mathbb{R}\to \mathbb{R}\text{ with }(\forall z\in \mathbb{R}\text{ with }x<z,\ 0<y(z)),\ 0<y(x+1)
+tests/NaturalWordings/article.tex:519:111: info: claim 143: \forall x\in \mathbb{R},\ \forall y\in \mathbb{R},\ \forall z\in \mathbb{R}\to \mathbb{R}\text{ with }(\forall s\in \mathbb{R}\text{ with }\lvert s-x\rvert<y,\ \lvert z(s)-z(x)\rvert<1),\ 0<y\Rightarrow z(x+\frac{y}{2})<z(x)+1
+tests/NaturalWordings/article.tex:519:111: info: claim 143 is meaningful if: \forall x\in \mathbb{R},\ \forall y\in \mathbb{R},\ \forall z\in \mathbb{R}\to \mathbb{R}\text{ with }(\forall s\in \mathbb{R}\text{ with }\lvert s-x\rvert<y,\ \lvert z(s)-z(x)\rvert<1),\ 0<y\Rightarrow \neg (2=0)
+tests/NaturalWordings/article.tex:523:53: info: claim 144: \forall x\in \mathbb{R}\to \mathbb{R},\ \forall y\in \mathbb{R}\text{ with }(\forall z\in \mathbb{R},\ \lvert x(z)\rvert\le y),\ x(1)\le y
+tests/NaturalWordings/article.tex:530:143: info: claim 145: \forall x\in \mathbb{R}\to \mathbb{R},\ \forall y\in \mathbb{R}\text{ with }5<y,\ (\exists z\in \mathbb{R},\ 0<z\land (\forall s\in \mathbb{R}\text{ with }y<s,\ z<x(s)))\Rightarrow 0<x(y+1)
+tests/NaturalWordings/article.tex:534:113: info: claim 146: \forall x\in \mathbb{R}\to \mathbb{R}\text{ with }(\forall y\in \mathbb{R}\text{ with }\neg (y\in \mathbb{Z}\land 0\le y),\ x(y)=0),\ \forall y\in \mathbb{R}\text{ with }5<y,\ (\forall z\in \mathbb{N}\text{ with }1\le z,\ y<x(z))\Rightarrow 5<x(1)
+tests/NaturalWordings/article.tex:534:113: info: claim 146 is meaningful if: \forall x\in \mathbb{R}\to \mathbb{R}\text{ with }(\forall y\in \mathbb{R}\text{ with }\neg (y\in \mathbb{Z}\land 0\le y),\ x(y)=0),\ \forall y\in \mathbb{R}\text{ with }5<y,\ (\forall z\in \mathbb{N}\text{ with }1\le z,\ z\in \mathbb{N})\land ((\forall z\in \mathbb{N}\text{ with }1\le z,\ y<x(z))\Rightarrow 1\in \mathbb{N})
+tests/NaturalWordings/article.tex:540:44: info: claim 147: \forall x\in \mathbb{R},\ \forall y\in \mathbb{R}\text{ with }2<y,\ 1<x
+tests/NaturalWordings/article.tex:540:44: info: claim 148: \forall x\in \mathbb{R},\ 3<x
+tests/NaturalWordings/article.tex:544:44: info: claim 149: \forall x\in \mathbb{R},\ 1<x
+tests/NaturalWordings/article.tex:544:44: info: claim 150: \forall x\in \mathbb{R},\ \forall y\in \mathbb{R}\text{ with }3<y,\ 2<x
+tests/NaturalWordings/article.tex:548:44: info: claim 151: \forall x\in \mathbb{R},\ \forall y\in \mathbb{R},\ \forall z\in \mathbb{R},\ \forall s\in \mathbb{R},\ 1<x\Leftrightarrow (2<y\land 3<z)\land 4<s
+tests/NaturalWordings/article.tex:552:44: info: claim 152: \forall x\in \mathbb{R},\ \forall y\in \mathbb{R},\ 1<x\Rightarrow 2<y
+tests/NaturalWordings/article.tex:552:44: info: claim 153: \forall x\in \mathbb{R},\ \forall y\in \mathbb{R},\ 3<x\Rightarrow 4<y
+tests/NaturalWordings/article.tex:556:94: info: claim 154: \forall x\in \mathbb{R},\ \forall y\in \mathbb{R},\ \forall z\in \mathbb{R},\ (1<x\Rightarrow 2<y)\Rightarrow 3<z\Rightarrow 1<x\Rightarrow 5<y+z
+tests/NaturalWordings/article.tex:560:44: info: claim 155: \forall x\in \mathbb{R},\ \forall y\in \mathbb{R},\ \forall z\in \mathbb{R},\ 1<x\Leftrightarrow 2<y\Rightarrow 3<z
+tests/NaturalWordings/article.tex:564:44: info: claim 156: \forall x\in \mathbb{R},\ \forall y\in \mathbb{R}\text{ with }3<y,\ 1<x
+tests/NaturalWordings/article.tex:564:44: info: claim 157: \forall x\in \mathbb{R},\ \forall y\in \mathbb{R}\text{ with }3<y,\ 2<x
+tests/NaturalWordings/article.tex:568:95: info: claim 158: \forall x\in \mathbb{R},\ \forall y\in \mathbb{R},\ \forall z\in \mathbb{R},\ 1<x\Rightarrow (2<y\Leftrightarrow 3<z)\Rightarrow 3<z\Rightarrow 3<x+y
+tests/NaturalWordings/article.tex:572:107: info: claim 159: \forall x\in \mathbb{R}\text{ with }x\in \mathbb{Z}\land \neg (x=0),\ \forall y\in \mathbb{Z},\ ((\forall z\in \mathbb{R}\text{ with }z\in \mathbb{Z}\land x\in \mathbb{Z}\land (\exists t\in \mathbb{R},\ t\in \mathbb{Z}\land x=z\,t),\ \exists t\in \mathbb{R},\ t\in \mathbb{Z}\land z=2\,t)\Leftrightarrow 0<y)\Rightarrow 0<y\Rightarrow (\exists s\in \mathbb{R},\ s\in \mathbb{Z}\land x=2\,s)
+tests/NaturalWordings/article.tex:576:95: info: claim 160: \forall x\in \mathbb{Z},\ \forall y\in \mathbb{Z},\ \forall z\in \mathbb{Z},\ (0<x\land 0<y\Leftrightarrow 0<z)\Rightarrow 0<z\Rightarrow 0<x\,y
+tests/NaturalWordings/article.tex:580:1: info: claim 161: \forall x\in \mathbb{Z},\ (\exists z\in \mathbb{R},\ z\in \mathbb{Z}\land x=2\,z)\Leftrightarrow (\exists z\in \mathbb{R},\ z\in \mathbb{Z}\land x+2=2\,z)
+tests/NaturalWordings/article.tex:584:121: info: claim 162: \forall x\in \mathbb{R}\to \mathrm{Prop},\ \forall y\in \mathbb{Z},\ (0<y\Leftrightarrow (\forall z\in \mathbb{R}\text{ with }x(z),\ 0<z))\Rightarrow 0<y\land x(1)\Rightarrow 1\le y
+tests/NaturalWordings/article.tex:588:61: info: claim 163: \forall x\in \mathbb{R}\to \mathrm{Prop},\ \forall y\in \mathbb{Z},\ \neg (\exists z\in \mathbb{R},\ x(z)\land z<0)\land x(-1)\Rightarrow 0<y
+tests/NaturalWordings/article.tex:592:35: info: claim 164: \forall x\in \mathbb{R}\to \mathrm{Prop},\ \neg (\exists z\in \mathbb{R},\ x(z))\Leftrightarrow (\forall y\in \mathbb{R}\text{ with }x(y),\ y<0\land 0<y)
+tests/NaturalWordings/article.tex: 7 definitions, 165 claims
   text: 0 compiled, 0 failed, 3 prose (of 3)
-  results: 210 compiled, 0 failed, 0 prose (of 210)
-  all: 210 compiled, 0 failed, 3 prose (of 213)
+  results: 278 compiled, 0 failed, 0 prose (of 278)
+  all: 278 compiled, 0 failed, 3 prose (of 281)

@@ -132,16 +132,17 @@ for further hypotheses, and `NATURAL, that is, FORMAL` for a sentence or a displ
 Forms of careful authors that were *not* read there, and that the grammar should learn
 rather than the author unlearn:
 
-* `If $C$ is A, then … . Similarly, if $C$ is B, then …`: the second sentence keeps the
-  hypothesis A (it should open a new statement about `C`).
-* a sentence that begins with `However,`, `But`, `Nevertheless,`, `In contrast,`: not
-  read (the adverb should say nothing, as `Moreover,` does).
 * `…, and hence $C$ is SI.` after a clause that is not read: the claim is lost with it.
 * `for a.e. $u\in(0,1)$` after a condition (now written `$\lambda(\{…\})=1$`).
 * `Let $X\sim F$ and $Z\sim G$ be independent.` with `\mathbb{P}(X>Z)` and
   `\mathbb{E}[…]` in the field `unitsquare` (now a joint distribution function `H`
   with `P_H`, `\mathbb{E}_H`).
 * `Both inequalities are sharp:` before the statement of what sharp means.
+
+Two forms of this list are read since 0.16: `If $C$ is A, then … . Similarly, if $C$ is B,
+then …` (the second condition takes the place of the first one, `docs/writing.md`, "Letters
+that several sentences share"), and sentences that begin with `However,`, `But` or
+`In contrast,` ("Natural wordings").
 
 ### Certification
 

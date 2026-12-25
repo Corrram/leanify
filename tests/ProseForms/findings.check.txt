@@ -7,7 +7,7 @@ tests/ProseForms/findings.tex:31:1: warning: two conventions give this notation 
 tests/ProseForms/findings.tex:35:1: warning: two conventions give this notation different meanings for these arguments. Use different symbols or remove one convention: sentence not checked
 tests/ProseForms/findings.tex:37:1: warning: definition not read; d is then undefined at line 39
 tests/ProseForms/findings.tex:41:1: info: definition not read: We also set $e:=1$ unless $u=0$.
-tests/ProseForms/findings.tex:42:1: warning: I is not defined: sentence not checked
+tests/ProseForms/findings.tex:42:1: info: definition not read: We also set $g_i:=3$ if $i\in I$.
 tests/ProseForms/findings.tex:43:1: info: definition not read: We also set $h:=4$ for admissible radii.
 tests/ProseForms/findings.tex:44:1: info: defines z (z)
 tests/ProseForms/findings.tex:46:1: info: claim 0: z=5
@@ -19,5 +19,5 @@ tests/ProseForms/findings.tex:65:1: warning: unknown label: missing: sentence no
 tests/ProseForms/findings.tex:70:1: warning: Lemma "Let $x$ be real." is only partly checked: Leanify cannot read 1 of its 2 sentences (line 70); no form reads its beginning "Then $…$ …" (docs/writing.md lists the forms that are read)
 tests/ProseForms/findings.tex: 1 definitions, 2 claims
   results: 10 compiled, 7 failed, 6 prose (of 23)
-  text: 5 compiled, 1 failed, 4 prose (of 10)
-  all: 15 compiled, 8 failed, 10 prose (of 33)
+  text: 5 compiled, 0 failed, 5 prose (of 10)
+  all: 15 compiled, 7 failed, 11 prose (of 33)

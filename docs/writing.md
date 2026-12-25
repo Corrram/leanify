@@ -27,9 +27,11 @@ still counts when Leanify checks what a later claim depends on.
 * Consecutive labels before a result leave its first sentence intact.
   In `\label{square}\label{positive-square}Let $x$ be real.` use the first
   label, `square`, to cite the result in Leanify.
-* `However,`, `Nevertheless,`, `But` and `In contrast,` can introduce a
-  conclusion. They add no hypothesis. For instance, `Nevertheless, $x^2\ge0$.`
-  asserts the inequality.
+* Words that only place a sentence in the text add no hypothesis: `However,`,
+  `Nevertheless,`, `But`, `In contrast,`, `Moreover,`, `Hence`, `In particular,`,
+  `This shows that`, `It is easy to see that`. For instance, `Nevertheless,
+  $x^2\ge0$.` asserts the inequality. The table of openings in
+  [Natural wordings](#natural-wordings) has more of them.
 * `Let $x$ be real. Set $r\coloneqq x^2$. If $r>1$, then $r>0$.`
   uses the value just defined in both parts of the conditional.
 * In the field `polynomials`, a real zero is a real root. For example,
@@ -120,6 +122,7 @@ a type are read alike: in a ring `x(y+1)^2` is `x\cdot(y+1)^2`, in a group `a(ba
 | `(a,b)\in S`, `(a,b)\notin S` | a pair (a triple, …) in a set of pairs: a set that the result binds (`a set $K$ of pairs of integers`), one the article defines, the edge set of a graph, or a product `A\times B`. The components may be sets (`$(A,B)\in T$` for a set `T` of pairs of subsets of `V`) |
 | `\mathbb{R}_{>0}`, `\mathbb{R}_{\ge0}`, `\mathbb{R}_+` | `(0,\infty)`, `[0,\infty)`, `[0,\infty)` |
 | `\{x\in A\mid φ\}` | as `\{x\in A : φ\}` |
+| `\{n^2 : n\ge1\}`, `\{x+a : x>0\}`, `\{\frac kn : 0<k<n\}` | **the values of an expression** at every value of its variables that meets the conditions. The variables are the letters that a condition puts in a set (`x\in A`), or else the only letter that the conditions name (`x` in the second set: `a` is the `a` of the text). If the conditions name several letters, as in the third set, a letter that the text has introduced is the text's, and the others are variables. All letters of a letter or a tuple (`\{(k,r) : 0<k\le r\le1\}`) are variables. An index letter without a set is an integer. If a condition compares it with a real number (`\{(x,n) : \lvert n\rvert\le x\}`), it is a real number in every set of the sentence |
 | `\forall x,y\in A: φ`, `\exists x\in A: φ` | quantifiers over real numbers in `A` (the domain ends at the first `:` or `,`; the body extends to the end of the formula) |
 | `\neg`, `\land`/`\wedge`, `\lor`/`\vee`, `\Rightarrow`/`\implies`, `\iff`/`\Leftrightarrow` | the connectives, binding in this order (`\neg` the tightest) |
 | `(x>0\land y>0)\Rightarrow xy>0`, `xy=0\Rightarrow(x=0\lor y=0)` | parentheses (or braces) around a formula with connectives group it |
@@ -11411,7 +11414,8 @@ unavailable as a delimiter.
 12. **Fixed variables stay fixed.** "fix $b\in(0,\frac12)$" binds `b` for the
     following sentences of the section and for the results after it that use `b`
     (`Throughout, …` for those of the whole article), and "Let $w\in[\frac12,1)$."
-    at the start of a result binds `w` for the rest of the result. A symbol defined
+    at the start of a result binds `w` for the rest of the result
+    ([what a later condition on `w` changes](#letters-that-several-sentences-share)). A symbol defined
     under a binder whose name does not show the variable (`z_-(x)` under "For
     $b\in(0,\frac12]$") depends on it implicitly: each use takes the `b` of its
     context.
@@ -11745,7 +11749,7 @@ form they stand for before the sentence is read, so they are read as that form:
 | `Let $X$ be a compact topological space and $f\colon X\to\mathbb{R}$ continuous.` | `Let $X$ be a compact topological space.` and `Let $f\colon X\to\mathbb{R}$ be continuous.` |
 | `For a real number $y$, the following are equivalent: …`, `The following are equivalent for every real number $y$: …` | `Let $y$ be a real number.` and `The following are equivalent: …` |
 | `Then we also have …`, `Then necessarily …`, `Then clearly …` | `Then …` |
-| `In fact, …`, `Clearly, …`, `Obviously, …`, `Of course, …`, `On the other hand, …`, `As a consequence, …`, `As a result, …`, `It is [well] known that …`, `It is clear that …`, `It is easy to see that …`, `Note that …`, `We show that …`, `We prove that …` | the rest of the sentence. The words say nothing about it: it needs a proof like any other claim |
+| `In fact, …`, `Clearly, …`, `Obviously, …`, `Of course, …`, `On the other hand, …`, `As a consequence, …`, `As a result, …`, `It is [well] known that …`, `It is clear that …`, `It is easy to see that …`, `Note that …`, `We show that …`, `We prove that …` | the rest of the sentence. The words say nothing about it: it needs a proof like any other claim ([more openings](#natural-wordings)) |
 | `Given $x>0$, we have …` | `For $x>0$, we have …` |
 | `… so that $φ$` | `… such that $φ$` (after a comma and a claim: a consequence, see the table above) |
 | `$φ$ iff $ψ$` | `$φ$ if and only if $ψ$` |
@@ -11881,10 +11885,29 @@ Statements and their links:
 | `The converse holds.` after `If A, then B.`; `In this case, B.` after `A if and only if C.` | `If B, then A.`; `If A, then B.` |
 | `The following are equivalent: $φ$; $ψ$; $χ$.` in one sentence | each statement is equivalent to the next |
 
+Openings of sentences, reasons and consequences:
+
+| written | read as |
+| --- | --- |
+| `Moreover, $A$.`, `Hence $A$.`, `In particular, …`, `Similarly, …`, `Clearly, …`, `But …`, `So …`, `By definition, …`, `As before, …` | `$A$.` The word places the sentence in the text. `we have` may follow it |
+| `This shows that $A$.` (`implies`, `means`, `proves`, `gives`), `It follows that $A$.`, `We see that $A$.`, `One easily checks that $A$.`, `It is easy to see that $A$.`, `Note, however, that $A$.`, `This is because $A$.` | `$A$.` The words assert nothing: `$A$` needs a proof like any other claim |
+| `Moreover, suppose that $y>0$.` (`furthermore`, `in addition`, `also`, `hence`, `thus`), `We further assume that $y>0$.` | `Suppose further that $y>0$.` After `similarly`, `but`, `however` or `on the other hand`, an assumption may begin another case, and the sentence is not read. Write `Suppose further that …` or `Suppose now that …` |
+| `More generally, for every $x\in A$ …` | the rest of the sentence. Without `for every`, `every`, … after them, the words may give up a condition, and the sentence is not read |
+| `$x^2>1$, so that $x^2-1>0$.` (`so`, `hence`, `and thus`, `which implies that`, `which shows that`, `which gives`, `implying that`, `and this shows that`), `$A$, whereas $B$.` (`while`) | two claims, each behind the front of the sentence (`If $x>1$, then …`). Without the comma, `so that` is not read: it may be a condition (`such that`) |
+| `Since $x^2>1$, we have $x^2-1>0$.` (`as`, `because`, `in view of`), `$x^2-1>0$, because $x^2>1$.` (`since`, `as`), `From $x^2>1$ we get $x^2-1>0$.`, `It follows from $x^2>1$ that $x^2-1>0$.` | two claims, first the reason. A reason in words (`because squaring keeps the order`) asserts nothing. `As $n\to\infty$, …` and `as $x$ increases` give no reason, and are not read as one |
+| `For every $x>1$, because $x^2>1$, we have $x^2-1>0$.` | the same, each claim for every `$x>1$` |
+| `The inequality $x>1$ implies that $x^2>1$.` | `If $x>1$, then $x^2>1$.` |
+| `The conditions $A$ and $B$ are equivalent.`, `$A$ is equivalent to $B$.`, for formulas | `$A$ if and only if $B$.` |
+| `$A$, or equivalently, $B$.` | both are claimed |
+
+`In this case,`, `In general,`, `Otherwise,` and `Instead,` say under which conditions a sentence
+holds. Leanify does not guess them: write the condition (`If $x>0$, then …`).
+
 Quantifiers:
 
 | written | read as |
 | --- | --- |
+| `For every $x\in A$ such that $x>0$, $x<1$, and $x\ne\frac12$, we have …` | all three are conditions on `x`: the phrase ends at the comma before `we have` (`we get`, `there is`, `it holds`). Without such words it ends at the first comma that a statement follows |
 | `For an arbitrary integer $n$ we have …`, `Given any real number $x$, …`, `For each …` | `For every integer $n$ we have …`, and so on |
 | `For some integer $n$ we have $n^2=4$.`, `For a suitable integer $n$, …`, `For at least one …` | `There is an integer $n$ such that $n^2=4$.` |
 | `Some divisor of $n$ is even.`, `At least one element of $A$ is positive.` | `There is a divisor $d$ of $n$ such that $d$ is even.`, `There is $x\in A$ such that $x$ is positive.` |
@@ -12014,6 +12037,28 @@ Graphs, with the field `types`:
 | `a $u$--$w$ path in $G$`, `a $u$-$w$ walk in $G$` | `a path in $G$ from $u$ to $w$` |
 | `Every shortest path in $G$ from $u$ to $w$ contains an edge of $M$.` | `For every shortest path $P$ in $G$ from $u$ to $w$ there is an edge $e$ of $P$ with $e\in M$.` |
 | `$P$ contains a vertex of $S$` | `there is a vertex $v$ of $P$ with $v\in S$` |
+
+### Restatements with `that is`
+
+`, that is,` says again what the words before it mean. It can be written `, i.e.,`, `; that is,`,
+`(that is, …)` and `(i.e., …)`. What the restatement stands for depends on what it restates:
+
+| written | read as |
+| --- | --- |
+| `Suppose that $x$ is very large, that is, $x>100$.`, `If $x$ is very large, that is, $x>100$, then …`, `A real number $x$ is called tiny if it is very small, that is, $\lvert x\rvert<1$.` | the restatement in the place of the condition. The words before it need no reading |
+| `Suppose that $x>0$ and $y$ is positive, that is, $y>0$.`, `… is called neat if it is finite and has no negative elements, that is, …` | several conditions joined by `and`: all of them and the restatement. So each of them has to be read |
+| `If $x$ is zero or $y$ is zero, that is, if $xy=0$, then …` | the restatement repeats the word `if`, so it stands for the whole condition. The same with `Suppose that $A$ or $B$, that is, that $C$.` |
+| `$n^2+n$ is a multiple of $2$, that is, $n^2+n$ is even.` | two claims. If the words before `that is` have no reading, the restatement alone is the claim |
+| `$A$ if and only if $B$, that is, if and only if $C$.` | two equivalences |
+| `There is $x\in A$ with $x>5$, that is, $x-5>0$.` | `There is $x\in A$ with $x>5$ and $x-5>0$.` |
+| `Let $n$ be an even integer, that is, $2$ divides $n$.` | the object, and `Suppose further that $2$ divides $n$.` |
+
+These are refused:
+
+| written | what it may mean | write |
+| --- | --- | --- |
+| `If $A$ or $B$, that is, $C$, then …` | does `$C$` restate `$B$`, or both? | `If $A$ or $B$, that is, if $C$, then …`, or the restated condition first: `If $B$, that is, $C$, or $A$, then …` |
+| `$A$ if $B$, that is, $C$.` | does `$C$` restate the condition, or the whole statement? | `$A$ if $B$, that is, if $C$.`, or a sentence of its own: `$A$ if $B$. That is, $C$.` |
 
 ### Statements made of statements
 
@@ -12486,13 +12531,15 @@ Its domain is what the text says about those variables:
 
 A proof says why a step holds and which objects it works with, often in words. A
 reason in words asserts nothing: the claim it supports is checked, and the step may
-use what the sentence cites, nothing else. A restatement replaces an informal sentence
+use what the sentence cites, nothing else. A reason given by a formula is a claim of its
+own. The words that introduce a reason or a consequence are in
+[Natural wordings](#natural-wordings). A restatement replaces an informal sentence
 by one that Leanify reads. `tests/Steps/article.tex` uses these forms with examples from
 elementary analysis, `tests/Operators/article.tex` with operators on `L^2`.
 
 | Sentence | Reading |
 | --- | --- |
-| `Every square of a real number is nonnegative, that is, for every real number $x$, we have $x^2\ge0$.` | `INFORMAL, that is, FORMAL`: only the formal restatement after the first `, that is,` is read; the words before it may state the same informally, with formulas. Also when the words before it would be read on their own and their reading fails |
+| `Every square of a real number is nonnegative, that is, for every real number $x$, we have $x^2\ge0$.` | `INFORMAL, that is, FORMAL`: only the formal restatement after the first `, that is,` is read; the words before it may state the same informally, with formulas. Also when the words before it would be read on their own and their reading fails. Where both are read, both are claims. Of an assumption, a condition or a definition, see [Restatements](#restatements-with-that-is) |
 | `Since the hypothesis applies to $\varepsilon$, which is positive, $a\le\varepsilon$.`, `Since $c$ is positive, $b^2<b$.` | a reason in words before the claim (at least two words, with formulas that state nothing); a relative clause after a comma (`, whose maximal correlation is $1$,`, `, which is positive,`) belongs to it |
 | `Hence $(x-y)^2\ge0$ by Section~\ref{sec:squares}, and since the square is the expansion above, $x^2+y^2-2xy\ge0$.` | a second claim of the sentence with its own reason in words. A section (`Section~\ref{s}`, also an item `Section~\ref{s}~(d)`) is cited as a reason: it names no result, and the step may use no claim through it |
 | `The number $c$ is the distance from $b$ to $1$, so $b^2=b(1-c)$.`, `…, so that, by Lemma~\ref{l}, …` | a description in words before `, so`: a reason; the clauses after `so` are claims |

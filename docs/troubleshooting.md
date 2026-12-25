@@ -103,7 +103,7 @@ Prove `satisfiedK` with values for the variables (`leanify_values 1 2`, or `exac
 
 `unsolved goals` in `definedI` or `meaningfulK`
 
-A term is not defined everywhere it is used. Restrict the domain, or give `definedness [h₁, …]` the facts it needs. It finds hypotheses (also inside `∃ z, …`, a hypothesis about another variable), numeric side conditions and signs that `positivity` proves, but not facts about your definitions, such as `A x y ≠ 0` for a mean `A`.
+A term is not defined everywhere it is used. Restrict the domain, or give `definedness [h₁, …]` the facts it needs. It finds hypotheses (also inside `∃ z, …`, a hypothesis about another variable), instances such as `Finite V`, numeric side conditions and signs that `positivity` proves, but not facts about your definitions, such as `A x y ≠ 0` for a mean `A`.
 
 ## Missing citations
 

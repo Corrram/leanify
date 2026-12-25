@@ -19,25 +19,28 @@ tests/NaturalRefused/article.tex:72:53: warning: nothing says whether $a$ is one
 tests/NaturalRefused/article.tex:72:107: info: claim 1: \forall x\in \mathbb{R}\to \mathbb{R},\ \operatorname{bounded}(x)\text{ on }\{y:\top\}
 tests/NaturalRefused/article.tex:72:107: info: claim 1 follows a sentence that Leanify does not read (line 72): its reading has the hypotheses of the sentences that are read, and may lack one or keep one that has ended
 tests/NaturalRefused/article.tex:76:53: warning: M is not defined: sentence not checked; the same at lines 80, 84
-tests/NaturalRefused/article.tex:90:1: warning: a nonzero function can be one that is not zero everywhere, or one that is zero nowhere: write `not identically zero`, or `nowhere zero`: sentence not checked
-tests/NaturalRefused/article.tex:90:56: warning: f is not defined: sentence not checked; the same at lines 98, 106
-tests/NaturalRefused/article.tex:94:48: warning: an exponent of the function $f$ can mean a power of its values, a composition, the inverse function or a derivative: write the map ($x\mapsto f(x)^2$, $f\circ f$), or say it in words (the inverse of $f$): sentence not checked
-tests/NaturalRefused/article.tex:98:1: warning: `twice differentiable` is said of a function on the whole line, and this function has a smaller domain: Leanify does not read it on the domain. Bind the function on $\mathbb{R}$, or state the property on the domain in a formula: sentence not checked
-tests/NaturalRefused/article.tex:102:1: warning: `convex` is said of a function of a real variable, and this function is defined on integers: state the property of its values in a formula: sentence not checked
-tests/NaturalRefused/article.tex:102:35: warning: a_0 is not defined: sentence not checked
-tests/NaturalRefused/article.tex:106:1: warning: `convergent` is said of a sequence, and this is a function on the line: name the sequence of its values, or state the property in a formula: sentence not checked
-tests/NaturalRefused/article.tex:110:1: warning: `even` is said of a function of a real variable, and this function is defined on integers: state the property of its values in a formula: sentence not checked
-tests/NaturalRefused/article.tex:110:53: warning: a_1 is not defined: sentence not checked
-tests/NaturalRefused/article.tex:116:1: warning: the number word `three` does not agree with the letters that it counts (there are 2): correct the number or the letters: sentence not checked
-tests/NaturalRefused/article.tex:116:36: warning: a is not defined: sentence not checked
-tests/NaturalRefused/article.tex:120:1: warning: `two integers` may say that they are different from each other: write `two distinct integers`, or leave out `two`: sentence not checked
-tests/NaturalRefused/article.tex:126:1: warning: what `be` says may be said of all the objects before it or of the last one alone: write a `let` for each (Let $x\in A$, and let $n\in B$ be odd), or say it of both (Suppose that $x$ and $n$ are odd): sentence not checked; x is then undefined at line 126
-tests/NaturalRefused/article.tex:130:30: warning: Theorem "Let $a$ and $b$ be integers." is only partly checked: Leanify cannot read 1 of its 2 sentences (line 130); no form reads its beginning "If $…$ then it is …" (docs/writing.md lists the forms that are read)
-tests/NaturalRefused/article.tex:134:34: warning: type mismatch: sentence not checked
-tests/NaturalRefused/article.tex:138:1: warning: unknown noun: numbers with: sentence not checked; S is then undefined at line 138
+tests/NaturalRefused/article.tex:90:34: warning: `that is` may restate all the conditions before it or the last one alone: repeat the word before them where it restates all (if $A$ or $B$, that is, if $C$), else put the restated condition first (if $B$, that is, $C$, or $A$): sentence not checked
+tests/NaturalRefused/article.tex:94:27: warning: `that is` after a condition may restate the condition or the whole statement: repeat the word of the condition ($A$ if $B$, that is, if $C$), or give the restatement a sentence of its own ($A$ if $B$. That is, $C$): sentence not checked
+tests/NaturalRefused/article.tex:98:1: warning: `that is` may restate all the conditions before it or the last one alone: repeat the word before them where it restates all (if $A$ or $B$, that is, if $C$), else put the restated condition first (if $B$, that is, $C$, or $A$): sentence not checked
+tests/NaturalRefused/article.tex:104:1: warning: a nonzero function can be one that is not zero everywhere, or one that is zero nowhere: write `not identically zero`, or `nowhere zero`: sentence not checked
+tests/NaturalRefused/article.tex:104:56: warning: f is not defined: sentence not checked; the same at lines 112, 120
+tests/NaturalRefused/article.tex:108:48: warning: an exponent of the function $f$ can mean a power of its values, a composition, the inverse function or a derivative: write the map ($x\mapsto f(x)^2$, $f\circ f$), or say it in words (the inverse of $f$): sentence not checked
+tests/NaturalRefused/article.tex:112:1: warning: `twice differentiable` is said of a function on the whole line, and this function has a smaller domain: Leanify does not read it on the domain. Bind the function on $\mathbb{R}$, or state the property on the domain in a formula: sentence not checked
+tests/NaturalRefused/article.tex:116:1: warning: `convex` is said of a function of a real variable, and this function is defined on integers: state the property of its values in a formula: sentence not checked
+tests/NaturalRefused/article.tex:116:35: warning: a_0 is not defined: sentence not checked
+tests/NaturalRefused/article.tex:120:1: warning: `convergent` is said of a sequence, and this is a function on the line: name the sequence of its values, or state the property in a formula: sentence not checked
+tests/NaturalRefused/article.tex:124:1: warning: `even` is said of a function of a real variable, and this function is defined on integers: state the property of its values in a formula: sentence not checked
+tests/NaturalRefused/article.tex:124:53: warning: a_1 is not defined: sentence not checked
+tests/NaturalRefused/article.tex:130:1: warning: the number word `three` does not agree with the letters that it counts (there are 2): correct the number or the letters: sentence not checked
+tests/NaturalRefused/article.tex:130:36: warning: a is not defined: sentence not checked
+tests/NaturalRefused/article.tex:134:1: warning: `two integers` may say that they are different from each other: write `two distinct integers`, or leave out `two`: sentence not checked
+tests/NaturalRefused/article.tex:140:1: warning: what `be` says may be said of all the objects before it or of the last one alone: write a `let` for each (Let $x\in A$, and let $n\in B$ be odd), or say it of both (Suppose that $x$ and $n$ are odd): sentence not checked; x is then undefined at line 140
+tests/NaturalRefused/article.tex:144:30: warning: Theorem "Let $a$ and $b$ be integers." is only partly checked: Leanify cannot read 1 of its 2 sentences (line 144); no form reads its beginning "If $…$ then it is …" (docs/writing.md lists the forms that are read)
+tests/NaturalRefused/article.tex:148:34: warning: type mismatch: sentence not checked
+tests/NaturalRefused/article.tex:152:1: warning: unknown noun: numbers with: sentence not checked; S is then undefined at line 152
 tests/NaturalRefused/article.tex: 1 definitions, 2 claims
   text: 0 compiled, 0 failed, 3 prose (of 3)
-  results: 21 compiled, 36 failed, 1 prose (of 58)
-  all: 21 compiled, 36 failed, 4 prose (of 61)
+  results: 23 compiled, 39 failed, 1 prose (of 63)
+  all: 23 compiled, 39 failed, 4 prose (of 66)
 tests/NaturalRefused/article.tex: 2 of the 2 claims follow a sentence of their result or proof that is not read: their readings may lack a hypothesis, or keep one that has ended (--claims names them)
-tests/NaturalRefused/article.tex: defined here in sentences that are not read, and taken as given (what is stated about them is read, and holds whatever they mean): high function
+tests/NaturalRefused/article.tex: defined here in sentences that are not read, and taken as given (what is stated about them is read, and holds whatever they mean): high function, wide real number

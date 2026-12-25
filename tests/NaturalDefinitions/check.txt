@@ -48,17 +48,27 @@ tests/NaturalDefinitions/article.tex:123:1: warning: Definition "A function or a
 tests/NaturalDefinitions/article.tex:127:48: info: claim 14: \forall x\in \mathbb{R}\to \mathbb{R}\text{ with }\operatorname{mellow}(x)\land \operatorname{nondecreasing}(x)\text{ on }\{y:0\le y\land y\le 1\},\ x(0)\le x(1)
 tests/NaturalDefinitions/article.tex:131:88: info: claim 15: \forall x\in \mathbb{R}\to \mathbb{R}\text{ with }(\forall z\in \mathbb{R}\text{ with }\neg (z\in \mathbb{Z}\land 0\le z),\ x(z)=0)\land \operatorname{nondecreasing}(x)\text{ on }\{z:z\in \mathbb{N}\},\ \operatorname{mellow}(x)\Rightarrow x(0)\le x(1)
 tests/NaturalDefinitions/article.tex:131:88: info: claim 15 is meaningful if: \forall x\in \mathbb{R}\to \mathbb{R}\text{ with }(\forall z\in \mathbb{R}\text{ with }\neg (z\in \mathbb{Z}\land 0\le z),\ x(z)=0)\land \operatorname{nondecreasing}(x)\text{ on }\{z:z\in \mathbb{N}\},\ \operatorname{mellow}(x)\Rightarrow 0\in \mathbb{N}\land 1\in \mathbb{N}
-tests/NaturalDefinitions/article.tex:137:1: info: defines c (c)
-tests/NaturalDefinitions/article.tex:137:1: info: definition of c: (x\in \mathbb{R}\mapsto (y\in \mathbb{R}\mapsto x+y))
-tests/NaturalDefinitions/article.tex:137:51: info: claim 16: \forall x\in \mathbb{R},\ \forall y\in \mathbb{R},\ c(x,y)-x=y
-tests/NaturalDefinitions/article.tex:141:1: info: defines c (c15)
-tests/NaturalDefinitions/article.tex:141:1: info: definition of c: (x\in \mathbb{R}\mapsto (y\in \mathbb{R}\mapsto x\,y))
-tests/NaturalDefinitions/article.tex:141:50: info: claim 17: \forall x\in \mathbb{R},\ \forall y\in \mathbb{R},\ {c(x,y)}^{2}={x}^{2}\,{y}^{2}
-tests/NaturalDefinitions/article.tex:147:47: info: claim 18: \forall x\in \mathbb{R},\ \forall y\in \mathbb{R}\text{ with }x<y,\ \neg (x=y)
-tests/NaturalDefinitions/article.tex:151:40: info: claim 19: \forall x\in \mathbb{R},\ \forall y\in \mathbb{R},\ x\,y=y\,x
-tests/NaturalDefinitions/article.tex:155:37: info: claim 20: \forall x\in \mathbb{R}\text{ with }0<x,\ 1<x+1
-tests/NaturalDefinitions/article.tex: 16 definitions, 21 claims
+tests/NaturalDefinitions/article.tex:137:1: info: defines \operatorname{tiny} (tiny)
+tests/NaturalDefinitions/article.tex:137:1: info: definition of \operatorname{tiny}: (x\in \mathbb{R}\mapsto \lvert x\rvert<1)
+tests/NaturalDefinitions/article.tex:141:32: info: claim 16: \forall x\in \mathbb{R}\text{ with }\operatorname{tiny}(x),\ {x}^{2}<1
+tests/NaturalDefinitions/article.tex:145:1: info: defines \operatorname{low} (low)
+tests/NaturalDefinitions/article.tex:145:1: info: definition of \operatorname{low}: (x\in \mathbb{R}\to \mathrm{Prop}\mapsto \forall y\in \mathbb{R}\text{ with }x(y),\ y\le 1)
+tests/NaturalDefinitions/article.tex:149:39: info: claim 17: \forall x\in \mathbb{R}\to \mathrm{Prop}\text{ with }\operatorname{low}(x),\ \neg x(2)
+tests/NaturalDefinitions/article.tex:153:1: info: defines \operatorname{neat} (neat)
+tests/NaturalDefinitions/article.tex:153:1: info: definition of \operatorname{neat}: (x\in \mathbb{R}\to \mathrm{Prop}\mapsto (\operatorname{Finite}(x)\land \neg (\exists y\in \mathbb{R},\ x(y)\land y<0))\land (\forall y\in \mathbb{R}\text{ with }x(y),\ 0\le y))
+tests/NaturalDefinitions/article.tex:157:40: info: claim 18: \forall x\in \mathbb{R}\to \mathrm{Prop}\text{ with }\operatorname{neat}(x),\ \operatorname{Finite}(x)
+tests/NaturalDefinitions/article.tex:157:40: info: claim 19: \forall x\in \mathbb{R}\to \mathrm{Prop}\text{ with }\operatorname{neat}(x),\ \neg x(-1)
+tests/NaturalDefinitions/article.tex:163:1: info: defines c (c)
+tests/NaturalDefinitions/article.tex:163:1: info: definition of c: (x\in \mathbb{R}\mapsto (y\in \mathbb{R}\mapsto x+y))
+tests/NaturalDefinitions/article.tex:163:51: info: claim 20: \forall x\in \mathbb{R},\ \forall y\in \mathbb{R},\ c(x,y)-x=y
+tests/NaturalDefinitions/article.tex:167:1: info: defines c (c18)
+tests/NaturalDefinitions/article.tex:167:1: info: definition of c: (x\in \mathbb{R}\mapsto (y\in \mathbb{R}\mapsto x\,y))
+tests/NaturalDefinitions/article.tex:167:50: info: claim 21: \forall x\in \mathbb{R},\ \forall y\in \mathbb{R},\ {c(x,y)}^{2}={x}^{2}\,{y}^{2}
+tests/NaturalDefinitions/article.tex:173:47: info: claim 22: \forall x\in \mathbb{R},\ \forall y\in \mathbb{R}\text{ with }x<y,\ \neg (x=y)
+tests/NaturalDefinitions/article.tex:177:40: info: claim 23: \forall x\in \mathbb{R},\ \forall y\in \mathbb{R},\ x\,y=y\,x
+tests/NaturalDefinitions/article.tex:181:37: info: claim 24: \forall x\in \mathbb{R}\text{ with }0<x,\ 1<x+1
+tests/NaturalDefinitions/article.tex: 19 definitions, 25 claims
   text: 0 compiled, 0 failed, 2 prose (of 2)
-  results: 52 compiled, 0 failed, 1 prose (of 53)
-  all: 52 compiled, 0 failed, 3 prose (of 55)
+  results: 61 compiled, 0 failed, 1 prose (of 62)
+  all: 61 compiled, 0 failed, 3 prose (of 64)
 tests/NaturalDefinitions/article.tex: defined here in sentences that are not read, and taken as given (what is stated about them is read, and holds whatever they mean): mellow function

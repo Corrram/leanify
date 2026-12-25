@@ -911,3 +911,240 @@ Let $x$ and $y$ be positive real numbers. For all real numbers $x<y$ we have $x-
 
 There is a real number $M$ such that if $x>M$ is a real number, then $x^2\ne M+7$.
 = There is a real number $M$ such that for every real number $x$ with $x>M$ we have $x^2\ne M+7$.
+
+# Openings of sentences
+
+Let $x$ be a real number. Hence $x^2\ge0$.
+= Let $x$ be a real number. Then $x^2\ge0$.
+
+Let $x$ be a real number. Moreover, $x^2\ge0$.
+= Let $x$ be a real number. Then $x^2\ge0$.
+
+Let $x$ be a real number. In particular, $x^2+1>0$.
+= Let $x$ be a real number. Then $x^2+1>0$.
+
+Let $x$ be a real number. But $x^2\ge0$.
+= Let $x$ be a real number. Then $x^2\ge0$.
+
+Let $x$ be a real number. So $x^2+1>0$.
+= Let $x$ be a real number. Then $x^2+1>0$.
+
+Let $n$ be an integer. This shows that $n^2+n$ is even.
+= Let $n$ be an integer. Then $n^2+n$ is even.
+
+Let $n$ be an integer. It follows that $n^2+n$ is even.
+= Let $n$ be an integer. Then $n^2+n$ is even.
+
+Let $n$ be an integer. It is easy to see that $n^2+n$ is even.
+= Let $n$ be an integer. Then $n^2+n$ is even.
+
+Let $n$ be an integer. One easily checks that $n^2+n$ is even.
+= Let $n$ be an integer. Then $n^2+n$ is even.
+
+Let $n$ be an integer. Note, however, that $n^2+n$ is even.
+= Let $n$ be an integer. Then $n^2+n$ is even.
+
+Let $n$ be an integer. This is because $n^2+n$ is even.
+= Let $n$ be an integer. Then $n^2+n$ is even.
+
+Let $x$ be a real number. We must have $x^2\ge0$.
+= Let $x$ be a real number. Then $x^2\ge0$.
+
+More generally, for every real number $x$ we have $x^2\ge0$.
+= For every real number $x$ we have $x^2\ge0$.
+
+Let $x$ and $y$ be real numbers. Suppose that $x>0$. Moreover, suppose that $y>0$. Then $x+y>0$.
+= Let $x$ and $y$ be real numbers. Suppose that $x>0$. Suppose further that $y>0$. Then $x+y>0$.
+
+Let $x$ and $y$ be real numbers. Suppose that $x>0$. In addition, assume that $y>0$. Then $x+y>0$.
+= Let $x$ and $y$ be real numbers. Suppose that $x>0$. Suppose further that $y>0$. Then $x+y>0$.
+
+Let $x$ and $y$ be real numbers. Suppose that $x>0$. We further assume that $y>0$. Then $x+y>0$.
+= Let $x$ and $y$ be real numbers. Suppose that $x>0$. Suppose further that $y>0$. Then $x+y>0$.
+
+# Reasons and consequences
+
+Let $x$ be a real number. If $x>1$, then $x^2>1$, so that $x^2-1>0$.
+= Let $x$ be a real number. If $x>1$, then $x^2>1$. If $x>1$, then $x^2-1>0$.
+
+Let $x$ be a real number. If $x>1$, then $x^2>1$, so $x^2-1>0$.
+= Let $x$ be a real number. If $x>1$, then $x^2>1$. If $x>1$, then $x^2-1>0$.
+
+Let $x$ be a real number. If $x>1$, then $x^2>1$, which implies that $x^2-1>0$.
+= Let $x$ be a real number. If $x>1$, then $x^2>1$. If $x>1$, then $x^2-1>0$.
+
+Let $x$ be a real number. If $x>1$, then $x^2>1$, which gives $x^2-1>0$.
+= Let $x$ be a real number. If $x>1$, then $x^2>1$. If $x>1$, then $x^2-1>0$.
+
+Let $x$ be a real number. If $x>1$, then $x^2>1$, implying that $x^2-1>0$.
+= Let $x$ be a real number. If $x>1$, then $x^2>1$. If $x>1$, then $x^2-1>0$.
+
+Let $x$ be a real number. If $x>1$, then $x^2>1$, and this shows that $x^2-1>0$.
+= Let $x$ be a real number. If $x>1$, then $x^2>1$. If $x>1$, then $x^2-1>0$.
+
+Let $x$ and $y$ be real numbers with $x>1$ and $y<0$. Then $x^2>1$, whereas $y^3<0$.
+= Let $x$ and $y$ be real numbers with $x>1$ and $y<0$. Then $x^2>1$. We have $y^3<0$.
+
+Let $x$ be a real number with $x>1$. Since $x^2>1$, we have $x^2-1>0$.
+= Let $x$ be a real number with $x>1$. Then $x^2>1$. We have $x^2-1>0$.
+
+Let $x$ be a real number with $x>1$. As $x^2>1$, we get $x^2-1>0$.
+= Let $x$ be a real number with $x>1$. Then $x^2>1$. We have $x^2-1>0$.
+
+Let $x$ be a real number with $x>1$. Because $x^2>1$, $x^2-1>0$.
+= Let $x$ be a real number with $x>1$. Then $x^2>1$. We have $x^2-1>0$.
+
+Let $x$ be a real number with $x>1$. Then $x^2-1>0$, because $x^2>1$.
+= Let $x$ be a real number with $x>1$. Then $x^2>1$. We have $x^2-1>0$.
+
+Let $x$ be a real number with $x>1$. Then $x^2-1>0$ since $x^2>1$.
+= Let $x$ be a real number with $x>1$. Then $x^2>1$. We have $x^2-1>0$.
+
+Let $x$ be a real number with $x>1$. Then $x^2-1>0$, as $x^2>1$.
+= Let $x$ be a real number with $x>1$. Then $x^2>1$. We have $x^2-1>0$.
+
+Let $x$ be a real number with $x>1$. From $x^2>1$ we get $x^2-1>0$.
+= Let $x$ be a real number with $x>1$. Then $x^2>1$. We have $x^2-1>0$.
+
+Let $x$ be a real number with $x>1$. It follows from $x^2>1$ that $x^2-1>0$.
+= Let $x$ be a real number with $x>1$. Then $x^2>1$. We have $x^2-1>0$.
+
+Let $x$ be a real number with $x>1$. In view of $x^2>1$, we have $x^2-1>0$.
+= Let $x$ be a real number with $x>1$. Then $x^2>1$. We have $x^2-1>0$.
+
+Let $x$ be a real number with $x>1$. Then $x^2-1>0$ because the square of a number above one is above one.
+= Let $x$ be a real number with $x>1$. Then $x^2-1>0$.
+
+For every real number $x>1$, because $x^2>1$, we have $x^2-1>0$.
+= For every real number $x>1$, we have $x^2>1$. For every real number $x>1$, we have $x^2-1>0$.
+
+Let $x$ be a real number. The inequality $x>1$ implies that $x^2>1$.
+= Let $x$ be a real number. If $x>1$, then $x^2>1$.
+
+Let $x$ be a real number. The conditions $x>0$ and $-x<0$ are equivalent.
+= Let $x$ be a real number. Then $x>0$ if and only if $-x<0$.
+
+Let $x$ be a real number. Then $x>0$ is equivalent to $-x<0$.
+= Let $x$ be a real number. Then $x>0$ if and only if $-x<0$.
+
+Let $x$ be a real number. Then $x^2+1>0$, or equivalently, $x^2>-1$.
+= Let $x$ be a real number. Then $x^2+1>0$. We have $x^2>-1$.
+
+# Restatements with that is
+
+Let $x$ be a real number. Suppose that $x$ is negative, that is, $x<0$. Then $x^3<0$.
+= Let $x$ be a real number. Suppose that $x<0$. Then $x^3<0$.
+
+Let $x$ be a real number. Suppose that $x$ is very large, i.e., $x>100$. Then $x^2>100$.
+= Let $x$ be a real number. Suppose that $x>100$. Then $x^2>100$.
+
+Let $x$ be a real number. Suppose that $x$ is very large (that is, $x>100$). Then $x^2>100$.
+= Let $x$ be a real number. Suppose that $x>100$. Then $x^2>100$.
+
+Let $x$ be a real number. Suppose that $x$ is very large; that is, $x>100$. Then $x^2>100$.
+= Let $x$ be a real number. Suppose that $x>100$. Then $x^2>100$.
+
+Let $x$ be a real number. If $x$ is very large, that is, $x>100$, then $x^2>100$.
+= Let $x$ be a real number. If $x>100$, then $x^2>100$.
+
+Let $x$ be a real number. If $x$ is very large, that is, if $x>100$, then $x^2>100$.
+= Let $x$ be a real number. If $x>100$, then $x^2>100$.
+
+Let $x$ be a real number such that $x$ is very large, that is, $x>100$. Then $x^2>100$.
+= Let $x$ be a real number such that $x>100$. Then $x^2>100$.
+
+Let $x$ and $y$ be real numbers. Suppose that $x>0$ and $y$ is positive, that is, $y>0$. Then $x+y>0$.
+= Let $x$ and $y$ be real numbers. Suppose that $x>0$ and $y$ is positive. Suppose further that $y>0$. Then $x+y>0$.
+
+Let $x$ and $y$ be real numbers. If $x>0$ and $y$ is positive, that is, $y>0$, then $x+y>0$.
+= Let $x$ and $y$ be real numbers. If $x>0$ and $y$ is positive and $y>0$, then $x+y>0$.
+
+Let $x$ and $y$ be real numbers. If $x$ is zero or $y$ is zero, that is, if $xy=0$, then $x^2y=0$.
+= Let $x$ and $y$ be real numbers. If $xy=0$, then $x^2y=0$.
+
+Let $x$ and $y$ be real numbers. If $x$ is zero or $y$ is zero, that is, $y=0$, then $x^2y=0$.
+! `that is` may restate all the conditions before it or the last one alone
+
+Let $x$ be a real number. Then $x^2+1$ is positive, that is, $x^2+1>0$.
+= Let $x$ be a real number. Then $x^2+1$ is positive. We have $x^2+1>0$.
+
+Let $n$ be an integer. Then $n^2+n$ behaves well, that is, $n^2+n$ is even.
+= Let $n$ be an integer. Then $n^2+n$ is even.
+
+Let $x$ be a real number. Then $x$ is positive if and only if $-x$ is negative, that is, if and only if $-x<0$.
+= Let $x$ be a real number. Then $x$ is positive if and only if $-x$ is negative. Then $x$ is positive if and only if $-x<0$.
+
+Let $x$ be a real number. Then $x^2>0$ if $x$ is nonzero, that is, if $x\ne0$.
+= Let $x$ be a real number. If $x\ne0$, then $x^2>0$.
+
+Let $x$ be a real number. Then $x^2>0$ if $x$ is nonzero, that is, $x\ne0$.
+! `that is` after a condition may restate the condition or the whole statement
+
+There is a real number $x$ with $x>5$, that is, $x-5>0$.
+= There is a real number $x$ with $x>5$ and $x-5>0$.
+
+Let $n$ be an even integer, that is, $2$ divides $n$. Then $n^2$ is even.
+= Let $n$ be an even integer. Suppose further that $2$ divides $n$. Then $n^2$ is even.
+
+# Lists of conditions before we have
+
+For every real number $a$ such that $a>0$, $a<1$, and $a\ne\frac12$, we have $a^2<1$.
+= For every real number $a$ with $a>0$ and $a<1$ and $a\ne\frac12$ we have $a^2<1$.
+
+For every real number $x$ with $x>0$, $x<1$, and $x\ne\frac12$, there is a real number $y$ with $xy=1$.
+= For every real number $x$ with $x>0$ and $x<1$ and $x\ne\frac12$ there is a real number $y$ with $xy=1$.
+
+# Definitions whose condition is restated
+
+\begin{definition}A real number $x$ is \emph{tiny} if it is very small, that is, $\lvert x\rvert<1$.\end{definition}
+\begin{theorem}Let $x$ be a tiny real number. Then $x^2<1$.\end{theorem}
+= \begin{definition}A real number $x$ is \emph{tiny} if $\lvert x\rvert<1$.\end{definition}
+\begin{theorem}Let $x$ be a tiny real number. Then $x^2<1$.\end{theorem}
+
+\begin{definition}Let $A$ be a set of real numbers. We call $A$ \emph{tame} if it has no large elements, that is, if $x\le1$ for every $x\in A$.\end{definition}
+\begin{theorem}Let $A$ be a tame set of real numbers. Then $2\notin A$.\end{theorem}
+= \begin{definition}Let $A$ be a set of real numbers. We call $A$ \emph{tame} if $x\le1$ for every $x\in A$.\end{definition}
+\begin{theorem}Let $A$ be a tame set of real numbers. Then $2\notin A$.\end{theorem}
+
+\begin{definition}A set $A$ of real numbers is \emph{tame} if it is finite and has no negative elements, that is, $x\ge0$ for every $x\in A$.\end{definition}
+\begin{theorem}Let $A$ be a tame set of real numbers. Then $A$ is finite.\end{theorem}
+= \begin{definition}A set $A$ of real numbers is \emph{tame} if it is finite and has no negative elements, and $x\ge0$ for every $x\in A$.\end{definition}
+\begin{theorem}Let $A$ be a tame set of real numbers. Then $A$ is finite.\end{theorem}
+
+\begin{definition}A real number $x$ is \emph{tame} if $x>5$ or $x$ is negative, that is, $x<0$.\end{definition}
+\begin{theorem}Let $x$ be a tame real number. Then $x\ne1$.\end{theorem}
+! `that is` may restate all the conditions before it or the last one alone
+
+\begin{definition}A real number $x$ is \emph{tame} if $x$ is negative, that is, $x<0$, or $x>5$.\end{definition}
+\begin{theorem}Let $x$ be a tame real number. Then $x\ne1$.\end{theorem}
+= \begin{definition}A real number $x$ is \emph{tame} if $x<0$ or $x>5$.\end{definition}
+\begin{theorem}Let $x$ be a tame real number. Then $x\ne1$.\end{theorem}
+
+# Two statements about one letter
+
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. If $f$ is increasing, then $f(0)\le f(1)$. Similarly, if $f$ is decreasing, then $f(1)\le f(0)$.
+= Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. If $f$ is increasing, then $f(0)\le f(1)$. Let $g\colon\mathbb{R}\to\mathbb{R}$ be a function. If $g$ is decreasing, then $g(1)\le g(0)$.
+
+\begin{definition}For real numbers $a<b$, we set $m(a,b)\coloneqq\frac{a+b}2$.\end{definition}
+\begin{theorem}Let $a$ and $b$ be real numbers with $a<b$. Then $a<m(a,b)$.\end{theorem}
+= \begin{definition}For all real numbers $a$ and $b$ with $a<b$, we set $m(a,b)\coloneqq\frac{a+b}2$.\end{definition}
+\begin{theorem}Let $a$ and $b$ be real numbers with $a<b$. Then $a<m(a,b)$.\end{theorem}
+
+\begin{definition}Given real numbers $a<b$, we set $m(a,b)\coloneqq\frac{a+b}2$.\end{definition}
+\begin{theorem}Let $a$ and $b$ be real numbers with $a<b$. Then $a<m(a,b)$.\end{theorem}
+= \begin{definition}For all real numbers $a$ and $b$ with $a<b$, we set $m(a,b)\coloneqq\frac{a+b}2$.\end{definition}
+\begin{theorem}Let $a$ and $b$ be real numbers with $a<b$. Then $a<m(a,b)$.\end{theorem}
+
+Given real numbers $a<b$, we set $m\coloneqq\frac{a+b}2$. Then $a<m$.
+= Let $a$ and $b$ be real numbers with $a<b$. We set $m\coloneqq\frac{a+b}2$. Then $a<m$.
+
+#vocab types
+
+Let $f$ be a real Schwartz function on the line. Then $f$ is Lebesgue integrable on the line.
+= Let $f$ be a real Schwartz function on the line. We have that $f$ is Lebesgue integrable on the line.
+
+Let $C$ be a category. Let $X\in C$. Let $Y\in C$. Let $f\colon Y\to X$ be a morphism. Let $S$ be a sieve on $X$. Then the sieve generated by $f$ is contained in $S$ if and only if $f$ belongs to $S$.
+= Let $C$ be a category. Let $X\in C$. Let $Y\in C$. Let $f\colon Y\to X$ be a morphism. Let $S$ be a sieve on $X$. Then the sieve generated by $f$ is contained in $S$ if and only if $f$ is belonging to $S$.
+
+Let $C$ be a category. Let $X\in C$. Let $Y\in C$. Let $f\colon Y\to X$ be a morphism. Let $Z\in C$. Let $g\colon Z\to X$ be a morphism. Let $S$ be a sieve on $X$. The sieve generated by $f$ and $g$ is contained in $S$ if and only if $f$ belongs to $S$ and $g$ belongs to $S$.
+= Let $C$ be a category. Let $X\in C$. Let $Y\in C$. Let $f\colon Y\to X$ be a morphism. Let $Z\in C$. Let $g\colon Z\to X$ be a morphism. Let $S$ be a sieve on $X$. The sieve generated by $f$ and $g$ is contained in $S$ if and only if $f$ is belonging to $S$ and $g$ is belonging to $S$.
