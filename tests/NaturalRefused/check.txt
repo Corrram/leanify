@@ -38,9 +38,12 @@ tests/NaturalRefused/article.tex:140:1: warning: what `be` says may be said of a
 tests/NaturalRefused/article.tex:144:30: warning: Theorem "Let $a$ and $b$ be integers." is only partly checked: Leanify cannot read 1 of its 2 sentences (line 144); no form reads its beginning "If $…$ then it is …" (docs/writing.md lists the forms that are read)
 tests/NaturalRefused/article.tex:148:34: warning: type mismatch: sentence not checked
 tests/NaturalRefused/article.tex:152:1: warning: unknown noun: numbers with: sentence not checked; S is then undefined at line 152
+tests/NaturalRefused/article.tex:156:35: warning: Theorem "Let $a$, $b$ and $c$ be integers…" is only partly checked: Leanify cannot read 1 of its 2 sentences (line 156); docs/writing.md lists the forms it reads
+tests/NaturalRefused/article.tex:160:47: warning: a function before a number that can be its argument or a factor: the value of $f+g$ or $fg$ is read from $(f+g)(x)$, $(fg)(2)$ with a letter or a number in the parentheses, and else from $f(x+1)+g(x+1)$; a number that is a factor comes first ($2f$, $g(2)f$): sentence not checked
+tests/NaturalRefused/article.tex:164:56: warning: a function before a number that can be its argument or a factor: the value of $f+g$ or $fg$ is read from $(f+g)(x)$, $(fg)(2)$ with a letter or a number in the parentheses, and else from $f(x+1)+g(x+1)$; a number that is a factor comes first ($2f$, $g(2)f$): sentence not checked
 tests/NaturalRefused/article.tex: 1 definitions, 2 claims
   text: 0 compiled, 0 failed, 3 prose (of 3)
-  results: 23 compiled, 39 failed, 1 prose (of 63)
-  all: 23 compiled, 39 failed, 4 prose (of 66)
+  results: 26 compiled, 41 failed, 2 prose (of 69)
+  all: 26 compiled, 41 failed, 5 prose (of 72)
 tests/NaturalRefused/article.tex: 2 of the 2 claims follow a sentence of their result or proof that is not read: their readings may lack a hypothesis, or keep one that has ended (--claims names them)
 tests/NaturalRefused/article.tex: defined here in sentences that are not read, and taken as given (what is stated about them is read, and holds whatever they mean): high function, wide real number

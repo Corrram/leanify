@@ -11059,6 +11059,7 @@ Further forms that the fields use (they are read for any vocabulary):
 | `If $\alpha(C,A,B)=\frac{\pi}{2}$, then …` | a standard constant (`\pi`, `\mathbb{R}`) in a hypothesis is the constant, never a new variable |
 | `$f'(0)=0$`, `$|f'(x)|\le1$` | the derivative of a real function bound by a noun (`a differentiable function $f$`) |
 | `$f''\ge0$`, `$f''(0)$`, `$(fg)'=f'g+fg'$`, `$(f+g)'(x)$` | the derivative of the derivative, of a sum or product of functions (as functions: `t\mapsto f(t)g(t)`), defined where it exists |
+| `$(f+g)(x)$`, `$(fg)(2)$`, `$(2f-1)(x)$`, `$\frac fg(1)$`, `$(f+g)(x)^2$` | the value of an expression of real functions at a letter or a number in parentheses: `f(x)+g(x)`, `f(2)g(2)`, …, each under the condition that its function is defined there. Before another argument (`$(f+g)(x+1)$`), and without its own parentheses (`$fg(2)$`), the expression may also be a factor: a finding asks for the values (`$f(x+1)+g(x+1)$`). `$(f+g)c$` is a product with the number `c` |
 | `$\gcd(a,b)\cdot\operatorname{lcm}(a,b)=ab$`, `$\dim\ker T+\dim\operatorname{im}T=\dim V$` | the least common multiple (a natural number, `0` if `a` or `b` is); an operator name after another applies to what follows (`\dim(\operatorname{im}(T))`) |
 | `Then $n^2=8k+1$ for some integer $k$.`, `$f(c)=0$ for some $c\in(a,b)$`, `$x=\frac{p}{q}$ for some integers $p$ and $q$ with $q\ne0$` | there is such an object (such objects) with the clause |
 | `Suppose that $f(x)\ge0$ for all $x$.`, `… for all $a_n$`, `For all $x$, $x^2\ge0$.`, `$f(tx+(1-t)y)\le tf(x)+(1-t)f(y)$ for all $x,y$ and $t\in[0,1]$` | a letter without a domain after `for all`: a real number (a natural number where it is the index of a subscript); before the formula as after it, and a second group after `and` |
@@ -11518,6 +11519,7 @@ abbreviation after a `where`. Leanify reads these where they stand.
 | the negation of a notion | `$x$ is not NAME`, `If $h$ is not central, then …`; `nonNAME` and `non-NAME` where the article defines `NAME` and no notion of that name |
 | using a notion | `Every RM NOUN is DOM.`, `Let $F$ be an RM NOUN, and let $u,v\in[0,1]$.`, `For every RM NOUN $F$, …`, `If $F$ is an RM NOUN, then …`, `Every RM NOUN $F$ satisfies $F(u,v)\ge uv$ for all $u,v\in[0,1]$.`, `$F$ is RM`, `both RM and DOM` |
 | symbols inside a result | `Let $a,b\in(0,\infty)$, and let $A\coloneqq\frac{a+b}{2}$, $G\coloneqq\sqrt{ab}$ and $H\coloneqq\frac{2ab}{a+b}$. Then $H\le G\le A$.` (the symbols belong to the result and its proof, and depend on `a` and `b`) |
+| the same letter in a later result | `Let $x=1$.` in one theorem, `For $x>0$ we have $x^3>0$.` in the next: the second is about every `x`. A result is read as if the symbols of the other results did not exist. It has such a symbol only where a letter means nothing else: `Then $S$ is finite.` after a theorem with `Let $S=\{1,2\}$.` A sentence that gives the letter a meaning of its own ends that (`Let $S=\{3\}$.`, `Let $(a_n)$ be a sequence of real numbers.` for `a_1`, `a_2`, …) |
 | `where`-clause | `Then $\frac{a+b}{2}-\sqrt{ab}=\frac{d^2}{2}$, where $d\coloneqq\sqrt a-\sqrt b$.` |
 | in apposition | `For $a,b\in(0,\infty)$, the quadratic mean $Q\coloneqq\sqrt{\frac{a^2+b^2}{2}}$ is at least the arithmetic mean $\frac{a+b}{2}$.` |
 | a definition after its claim | `Let $a$ and $b$ be positive real numbers. Then $g\le m$. Here $m\coloneqq\frac{a+b}{2}$ and $g\coloneqq\sqrt{ab}$.`, `Then $2T=n(n+1)$. Here $T$ denotes $\sum_{k=1}^{n}k$.`, `Here, $S$ denotes the set of …` (in the statement of a result: the definition holds for the whole statement, and is read before the first sentence of the statement that uses a letter it defines, as `Set $m\coloneqq…$` or `Let $T$ denote …`. It stays where it is if that sentence binds a letter the definition uses. After `denotes` comes `the`, a formula or a name with a capital letter: `Here $C$ denotes a positive constant` is no definition. `Here $m=…$` is not read: `=` may be a claim) |
@@ -11862,6 +11864,9 @@ Statements and their links:
 | `$x^2\ge0$, and $x^2>0$ if $x\ne0$.` | two claims: a condition at the end belongs to the second one alone. After `and hence` it may be meant for both, and the sentence is not read |
 | `$x^2>0$ whenever $x\ne0$` (`when`, `provided that`, `as long as`, `assuming that`, `given that`, `in case`) | `If $x\ne0$, then $x^2>0$.` |
 | `If $n$ is odd, then so is $n^2$.`, `$n$ is odd, and so is $n^2$.` | the same with `$n^2$ is odd` |
+| `If $m$ lies in $A$, then so does $n$.`, `If $a$ divides $n$, then so do $b$ and $c$.`, `$f$ has a zero, and so does $fg$.` | the same with the verb of the first statement (`$n$ lies in $A$`), a statement for each object |
+| `$f$ is bounded and attains its maximum.`, `$n^2$ is positive and exceeds $25$.` | the subject is named again before the second verb: `$f$ is bounded and $f$ attains its maximum.` The subject has to be a formula. `Exactly one of $a$ and $b$ is even and divides $c$.` is not read |
+| `$x$ and $y$ belong to $A$.`, `both $a$ and $b$ divide $c$`, `$A$ and $B$ both contain $0$`, `$a$ and $b$ do not divide $c$` (`lie`, `exceed`, `converge`, `diverge`, `vanish`, `exist`, `attain`) | a statement for each object. With `and` or `or` after the verb too (`belong to $A$ and $B$`) the sentence may pair the objects, and it is not read |
 | `$n^2$ is also even`, `$p$ is itself a prime`, `… as well`, `… too` | the same without the word. After `not` the word stays, and the sentence is not read |
 | `$A$ is open exactly when $X\setminus A$ is closed` (`iff`, `precisely when`, `exactly if`, `just when`) | `$A$ is open if and only if …`. If a form reads it only with its sides exchanged, or as its two directions, it is read so |
 | `Both $a$ and $b$ are even.`, `$a$ and $b$ are both even.` | `$a$ and $b$ are even.` |
@@ -11876,7 +11881,9 @@ Statements and their links:
 | `$2$ is the only even prime.` | `$2$ is an even prime`, and every even prime is equal to it |
 | `(a) $a>0$; (b) $b>0$; and (c) $ab>0$.` | a statement for each label, behind the same front |
 | `the integer $n$ is even`, `the number $x$ is positive` | `$n$ is even`, `$x$ is positive`. A noun that says more than the text (`the integer $x$` of a real number `x`) is a part of the claim |
-| `the product $ab$ is even`, `the sum $a+b$ is odd` | `$ab$ is even`, `$a+b$ is odd`, where the formula has the shape that the noun names |
+| `the product $ab$ is even`, `the sum $a+b$ is odd`, `the factorial $n!$`, `the absolute value $|x|$`, `the derivative $f'$ of $f$`, `the product $xy$ of $x$ and $y$` | `$ab$ is even`, `$a+b$ is odd`, where the formula has the shape that the noun names. Letters after `of` have to be the letters of the formula |
+| `$x$ satisfies either $x>2$ or $x<-2$` | `$x>2$ or $x<-2$` |
+| `Then we can find $x\in A$ with $x>1$.`, `Then one can always find an integer $n$ with $n>x$.` in the statement of a result | `Then there is $x\in A$ with $x>1$.` In a proof these words choose the object |
 | `$x^2$ is a positive number`, `a strictly positive real number`, `strictly greater than $0$` | `$x^2$ is positive`, `a positive real number`, `greater than $0$` |
 | `The sum of the series $\sum_{n\ge1}a_n$ is $1$.`, `The value of the integral $\int_0^1x\,dx$ equals $\frac12$.` | `$\sum_{n\ge1}a_n=1$`, `$\int_0^1x\,dx=\frac12$` |
 | `$x$ is even, and it is positive.` | `it` and `its` stand for the only formula before them. With two formulas before it, the sentence is not read |
@@ -11935,6 +11942,7 @@ Conditions and the objects of `Let`:
 | --- | --- |
 | `Consider a real number $x$.`, `Take`, `Choose`, `Pick`, `Fix`, in a result | `Let $x$ be a real number.` |
 | `Let $a<b<c$.`, `Let $x\neq y$ be real numbers.` | `Let $a$, $b$ and $c$ be real numbers with $a<b<c$.`, and so on |
+| `Let $a$ and $b$ be real.`, `Let $m$ and $n$ be odd.` | `Let $a$ and $b$ be real numbers.`, `Let $m$ and $n$ be odd integers.` |
 | `If $x$ is a real number and $x>1$, then …`, `If $f\colon X\to Y$ is injective, then …`, `If $n$ is odd, then …`, where nothing has introduced the letter | `Let $x$ be a real number.`, and the rest of the condition. `Let $n$ be odd.` is about an odd integer |
 | `If a real number $x$ is positive, then …`, `If two integers $a$ and $b$ are odd, then …`, `Suppose that a real number $x$ satisfies $x>1$.` | the object first (`Let $x$ be a real number.`), and what is said of it. The statement is about every such object |
 | `If $U\subseteq X$ is open and $V\subseteq X$ is open, then …`, `Suppose that $x,y\in G$ are central.` | the memberships, and what is said of the letters |
@@ -11971,6 +11979,9 @@ Numbers, lists and sequences:
 | `The equation $x^2=a$ has exactly two real solutions.` | `There are exactly two real numbers $x$ such that $x^2=a$.` |
 | `$(a_n)$ converges to $L$`, `$a_n$ tends to $L$ as $n\to\infty$`, `$(a_n)$ has limit $L$`, `a sequence $(a_n)$ with limit $L$` | `$a_n\to L$` |
 | `$(a_n)$ and $(b_n)$ converge to $a$ and $b$, respectively` | `$a_n\to a$ and $b_n\to b$`. Without `respectively`, two lists are not paired |
+| `$(a_n)$ and $(b_n)$ have the same limit $L$`, `$(a_n)$ and $(b_n)$ converge to the same limit $L$` | `$a_n\to L$ and $b_n\to L$` |
+| `$a_n$ tends to the limit $L$`, `$(a_n)$ does not converge`, `bounded from above`, `bounded from below` | `$a_n$ tends to $L$`, `$(a_n)$ is not convergent`, `bounded above`, `bounded below` |
+| `Let $a_1=1$ and $a_{n+1}=2a_n$ for $n\ge1$.` | `Define $(a_n)$ by $a_1=1$ and $a_{n+1}=2a_n$ for $n\ge1$.` |
 | `Let $(a_n)$ be a convergent sequence of real numbers, and let $L$ be its limit.` | `let $L=\lim_{n\to\infty}a_n$` |
 | `The sequence $(1+\frac1n)^n$ converges to $e$.` | `$\lim_{n\to\infty}(1+\frac1n)^n=e$` |
 | `The sum of a rational number and an irrational number is irrational.` | a letter for each of the two |
@@ -11986,6 +11997,8 @@ Functions on a set:
 | `$f=0$`, `$f\equiv c$` | the value is `0`, is `c`, at every point of the domain. `$f=x^2$` is not read: write `$f(x)=x^2$ for all $x$` |
 | `$f$ vanishes on $D$`, `$f$ is zero on $D$`, `$f$ is identically zero on $D$`, `$f$ is identically equal to $c$ on $D$` | `$f(x)=0$ for every $x\in D$`, `$f(x)=c$ for every $x\in D$` |
 | `$f$ vanishes identically`, `$f$ does not vanish identically` | `$f$ is identically zero`, `$f$ is not identically zero` |
+| `$f$ vanishes at $a$`, `$f$ does not vanish at $0$`, `$f$ vanishes at $0$ and $1$` | `$f(a)=0$`, `$f(0)\ne0$`, `$f(0)=0$ and $f(1)=0$` |
+| `$f$ is not constant on $D$` (`not increasing on $D$`, …) | `$f$ is constant on $D$` does not hold. `$f$ is not zero on $D$` has two meanings, and is not read |
 
 Properties of a function or a sequence. A property is said of a function on the set where the
 function is defined, and of a sequence for its terms. The wording makes no difference:

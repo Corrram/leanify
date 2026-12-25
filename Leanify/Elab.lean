@@ -6134,6 +6134,17 @@ def term : Nat → Scope → PF → MT → M (Tm × Ty)
         | some as => applyAll D fty [] (← as.mapM (term f sc pf))
         | none => pure (D, fty)
       | none => do
+      -- (`(f+g)(x)`, `(f-1)(0)`, `(f+g)(x)^2`: the value of an expression of functions of a number)
+      let arg : Option (MT × Option MT) := if !Math.compound x then none else match y with
+        | .app (.id [64, 112, 97, 114, 101, 110]) [t] => some (t, none)
+        | .sup (.app (.id [64, 112, 97, 114, 101, 110]) [t]) e => some (t, some e)
+        | _ => none
+      if let some (t, e) := arg then
+        let st0 ← get
+        let r ← tryCatch (some <$> valueAt f sc true x t) fun _ => pure none
+        set st0
+        if let some (v, true) := r then
+          return ← term f sc pf (match e with | some e => .sup (.app (.id w!"@paren") [v]) e | none => v)
       let a ← term f sc pf x; let b ← term f sc pf y
       -- (`HK` of two sets of elements of a type that the article binds: the products of their
       -- elements, where the vocabulary has them; a set is said of no set)
@@ -6154,6 +6165,21 @@ def term : Nat → Scope → PF → MT → M (Tm × Ty)
           if let .fn e d' := b.2 then
             if d' == d && (← method r .mul).isNone then
               return (.lam e .tt (.app (shift 1 0 a.1) (.app (shift 1 0 b.1) (.loc 0))), .fn e r)
+      -- (`(f+g)c` is the product with the number `c`. What else stands after a function may be its argument or a factor, and `fg(2)` may
+      -- be the value of `fg`)
+      if let .fn d .real := a.2 then
+        if b.2 == .real && (d == .real || (← intervalOf d).isSome) then
+          let open_ : Bool ← match y with
+            | .id _ | .num _ | .sub _ _ => pure false
+            | .app h _ =>
+              if Math.compound x then pure true else do
+                let st0 ← get
+                let r ← tryCatch (do pure ((← term f sc none h).2 == a.2)) fun _ => pure false
+                set st0
+                pure r
+            | _ => pure (Math.compound x)
+          if open_ then
+            fail E.finding w!"a function before a number that can be its argument or a factor: the value of $f+g$ or $fg$ is read from $(f+g)(x)$, $(fg)(2)$ with a letter or a number in the parentheses, and else from $f(x+1)+g(x+1)$; a number that is a factor comes first ($2f$, $g(2)f$)"
       -- (two real functions, or a number and a real function: the product value by value,
       -- `pq` of two polynomials, `2p`)
       if (a.2 == Ty.rfun && b.2 == Ty.rfun) || (a.2 == Ty.rfun && b.2 == .real) || (a.2 == .real && b.2 == Ty.rfun) then
@@ -8088,6 +8114,55 @@ where
       | _ => do
         let (t, ty) ← term g sc none hd
         pure (t, ty, [])
+  /-- The value of an expression `m` of functions of a number at `t`, `f(t)+g(t)` for `f+g` and `2f(t)-1` for `2f-1`, and whether there is a
+  function in it. A product with an operator, `(Tf)(x)`, is not one of values: it is a function by itself, `top` where it is all of `m`. -/
+  valueAt : Nat → Scope → Bool → MT → MT → M (MT × Bool)
+    | 0, _, _, _, _ => fail E.unsupported
+    | g + 1, sc, top, m, t => do
+      let ofNumbers (ty : Ty) : M Bool := match ty with
+        | .fn d .real => do pure (d == .real || (← intervalOf d).isSome)
+        | _ => pure false
+      match m with
+      | .add a b => do
+        let a ← valueAt g sc false a t
+        let b ← valueAt g sc false b t
+        pure (.add a.1 b.1, a.2 || b.2)
+      | .minus a b => do
+        let a ← valueAt g sc false a t
+        let b ← valueAt g sc false b t
+        pure (.minus a.1 b.1, a.2 || b.2)
+      | .mul a b => do
+        let ta ← tryCatch (do pure (some (← term g sc none a).2)) fun _ => pure none
+        let tb ← tryCatch (do pure (some (← term g sc none b).2)) fun _ => pure none
+        let value (ty : Option Ty) : M Bool := match ty with
+          | some .real => pure true
+          | some ty => ofNumbers ty
+          | none => pure false
+        if (← value ta) && (← value tb) then
+          let a ← valueAt g sc false a t
+          let b ← valueAt g sc false b t
+          pure (.mul a.1 b.1, a.2 || b.2)
+        else
+          let (_, ty) ← term g sc none m
+          pure (if !top && (← ofNumbers ty) then (.mul m (.app (.id w!"@paren") [t]), true) else (m, false))
+      | .div a b => do
+        let a ← valueAt g sc false a t
+        let b ← valueAt g sc false b t
+        pure (.div a.1 b.1, a.2 || b.2)
+      | .frac a b => do
+        let a ← valueAt g sc false a t
+        let b ← valueAt g sc false b t
+        pure (.frac a.1 b.1, a.2 || b.2)
+      | .neg a => do
+        let a ← valueAt g sc false a t
+        pure (.neg a.1, a.2)
+      | .abs a => do
+        let a ← valueAt g sc false a t
+        pure (.abs a.1, a.2)
+      | .app (.id [64, 112, 97, 114, 101, 110]) [a] => valueAt g sc top a t
+      | _ => do
+        let (_, ty) ← term g sc none m
+        pure (if ← ofNumbers ty then (.app m [t], true) else (m, false))
   /-- `A\cup B` (sets of the same kind) and `A\times B` (sets of numbers; a number
   is the set containing it). -/
   setOp : Nat → Scope → PF → Codes → MT → MT → M (Tm × Ty)

@@ -1138,6 +1138,120 @@ Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. If $f$ is increasing, then $
 Given real numbers $a<b$, we set $m\coloneqq\frac{a+b}2$. Then $a<m$.
 = Let $a$ and $b$ be real numbers with $a<b$. We set $m\coloneqq\frac{a+b}2$. Then $a<m$.
 
+# Subjects and their verbs
+
+Let $A$ be a set of real numbers and let $x$ and $y$ be real numbers. If $x$ and $y$ belong to $A$, then $A$ is nonempty.
+= Let $A$ be a set of real numbers and let $x$ and $y$ be real numbers. If $x$ belongs to $A$ and $y$ belongs to $A$, then $A$ is nonempty.
+
+Let $a$, $b$ and $c$ be integers. Suppose that both $a$ and $b$ divide $c$. Then $ab$ divides $c^2$.
+= Let $a$, $b$ and $c$ be integers. Suppose that $a$ divides $c$ and $b$ divides $c$. Then $ab$ divides $c^2$.
+
+Let $A$ and $B$ be sets of real numbers. If $A$ and $B$ both contain $0$, then $0\in A\cap B$.
+= Let $A$ and $B$ be sets of real numbers. If $A$ contains $0$ and $B$ contains $0$, then $0\in A\cap B$.
+
+Let $(a_n)$ and $(b_n)$ be sequences of real numbers. If $(a_n)$ and $(b_n)$ converge, then so does $(a_n+b_n)$.
+= Let $(a_n)$ and $(b_n)$ be sequences of real numbers. If $(a_n)$ converges and $(b_n)$ converges, then $(a_n+b_n)$ converges.
+
+Let $a$, $b$ and $c$ be integers. If $a$ and $b$ do not divide $c$, then $c\ne0$.
+= Let $a$, $b$ and $c$ be integers. If $a$ does not divide $c$ and $b$ does not divide $c$, then $c\ne0$.
+
+Let $f\colon[0,1]\to\mathbb{R}$ be a continuous function. Then $f$ is bounded and attains its maximum.
+= Let $f\colon[0,1]\to\mathbb{R}$ be a continuous function. Then $f$ is bounded and $f$ attains its maximum.
+
+Let $n>5$ be an integer. Then $n^2$ is positive and exceeds $25$.
+= Let $n>5$ be an integer. Then $n^2$ is positive and $n^2$ exceeds $25$.
+
+Let $a$, $b$ and $c$ be integers. If $c$ is even and divides $b$, then $b$ is even.
+= Let $a$, $b$ and $c$ be integers. If $c$ is even and $c$ divides $b$, then $b$ is even.
+
+Let $A$ be a set of integers and let $m$ and $n$ be integers. If $m$ lies in $A$, then so does $n$.
+= Let $A$ be a set of integers and let $m$ and $n$ be integers. If $m$ lies in $A$, then $n$ lies in $A$.
+
+Let $a$, $b$, $c$ and $n$ be integers. If $a$ divides $n$, then so do $b$ and $c$.
+= Let $a$, $b$, $c$ and $n$ be integers. If $a$ divides $n$, then $b$ divides $n$ and $c$ divides $n$.
+
+Let $f$ and $g$ be functions on $\mathbb{R}$. If $f$ has a zero, then so does $fg$.
+= Let $f$ and $g$ be functions on $\mathbb{R}$. If $f$ has a zero, then $fg$ has a zero.
+
+Let $f$ be a function on $\mathbb{R}$. Then $f$ vanishes at $0$ if and only if so does $2f$.
+= Let $f$ be a function on $\mathbb{R}$. Then $f(0)=0$ if and only if $2f(0)=0$.
+
+Let $n$ be a positive integer. Then the factorial $n!$ is positive.
+= Let $n$ be a positive integer. Then $n!$ is positive.
+
+Let $x$ be a real number. Then the absolute value $|x|$ is nonnegative.
+= Let $x$ be a real number. Then $|x|$ is nonnegative.
+
+Let $f$ be a differentiable function on $\mathbb{R}$. If the derivative $f'$ of $f$ is nonnegative, then $f(0)\le f(1)$.
+= Let $f$ be a differentiable function on $\mathbb{R}$. If $f'$ is nonnegative, then $f(0)\le f(1)$.
+
+Let $x$ and $y$ be positive real numbers. Then the product $xy$ of $x$ and $y$ is positive.
+= Let $x$ and $y$ be positive real numbers. Then $xy$ is positive.
+
+Let $x$ be a real number. If $x$ satisfies either $x>2$ or $x<-2$, then $x^2>4$.
+= Let $x$ be a real number. If $x>2$ or $x<-2$, then $x^2>4$.
+
+Let $A$ be a nonempty set of real numbers. Then we can find $x\in A$ with $x\ge0$ or $x\le0$.
+= Let $A$ be a nonempty set of real numbers. Then there is $x\in A$ with $x\ge0$ or $x\le0$.
+
+Let $x$ be a real number. Then one can always find an integer $n$ with $n>x$.
+= Let $x$ be a real number. Then there is an integer $n$ with $n>x$.
+
+# Several sequences, and sequences given by a rule
+
+Let $(a_n)$ and $(b_n)$ be sequences of real numbers. Suppose that $(a_n)$ and $(b_n)$ have the same limit $L$. Then $a_n-b_n\to0$.
+= Let $(a_n)$ and $(b_n)$ be sequences of real numbers. Suppose that $a_n\to L$ and $b_n\to L$. Then $a_n-b_n\to0$.
+
+Let $(a_n)$ and $(b_n)$ be sequences of real numbers and let $L$ be a real number. If $(a_n)$ and $(b_n)$ converge to the same limit $L$, then $a_n-b_n\to0$.
+= Let $(a_n)$ and $(b_n)$ be sequences of real numbers and let $L$ be a real number. If $a_n\to L$ and $b_n\to L$, then $a_n-b_n\to0$.
+
+Let $(a_n)$ be a sequence of real numbers and let $L$ be a real number. If $a_n$ tends to the limit $L$, then $a_n^2\to L^2$.
+= Let $(a_n)$ be a sequence of real numbers and let $L$ be a real number. If $a_n$ tends to $L$, then $a_n^2\to L^2$.
+
+Let $a_1=1$ and $a_{n+1}=2a_n$ for $n\ge1$. Then $a_2=2$.
+= Define $(a_n)$ by $a_1=1$ and $a_{n+1}=2a_n$ for $n\ge1$. Then $a_2=2$.
+
+Let $A$ be a set of real numbers that is bounded from above. Then $A$ has an upper bound.
+= Let $A$ be a set of real numbers that is bounded above. Then $A$ has an upper bound.
+
+Let $a$ and $b$ be real. Then $a^2+b^2\ge0$.
+= Let $a$ and $b$ be real numbers. Then $a^2+b^2\ge0$.
+
+Let $m$ and $n$ be odd. Then $m+n$ is even.
+= Let $m$ and $n$ be odd integers. Then $m+n$ is even.
+
+# Values of functions
+
+Let $f$ and $g$ be functions on $\mathbb{R}$. If $f$ and $g$ vanish at $0$, then $f+g$ vanishes at $0$.
+= Let $f$ and $g$ be functions on $\mathbb{R}$. If $f(0)=0$ and $g(0)=0$, then $f(0)+g(0)=0$.
+
+Let $f$ be a function on $\mathbb{R}$ that does not vanish at $0$. Then $f(0)\ne0$.
+= Let $f$ be a function on $\mathbb{R}$ with $f(0)\ne0$. Then $f(0)\ne0$.
+
+Let $f$ be a function on $\mathbb{R}$. If $f$ vanishes at $0$ and $1$, then $f(0)=f(1)$.
+= Let $f$ be a function on $\mathbb{R}$. If $f(0)=0$ and $f(1)=0$, then $f(0)=f(1)$.
+
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function that is not constant on $[0,1]$. Then $f$ is not constant.
+= Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Suppose that $f$ is not constant on $[0,1]$. Then $f$ is not constant.
+
+Let $f$ and $g$ be functions on $\mathbb{R}$ and let $x$ be a real number. If $(f-g)(x)>0$, then $f(x)>g(x)$.
+= Let $f$ and $g$ be functions on $\mathbb{R}$ and let $x$ be a real number. If $f(x)-g(x)>0$, then $f(x)>g(x)$.
+
+Let $f$ and $g$ be functions on $\mathbb{R}$ and let $x$ be a real number. If $(f-g)(x)>0$, then $f(x)>g(x)$.
+~ Let $f$ and $g$ be functions on $\mathbb{R}$ and let $x$ be a real number. If $(f-g)x>0$, then $f(x)>g(x)$.
+
+Let $f$ and $g$ be functions on $\mathbb{R}$. Then $(f+g)(2)^2\le2f(2)^2+2g(2)^2$ and $(fg)(2)\le f(2)^2+g(2)^2$.
+= Let $f$ and $g$ be functions on $\mathbb{R}$. Then $(f(2)+g(2))^2\le2f(2)^2+2g(2)^2$ and $f(2)g(2)\le f(2)^2+g(2)^2$.
+
+Let $f,g\colon[0,1]\to\mathbb{R}$ be functions and let $c\in[0,1]$. If $g(c)\ne0$, then $(f/g)(c)\,g(c)=f(c)$ and $(1-f)(c)\le1+|f(c)|$.
+= Let $f,g\colon[0,1]\to\mathbb{R}$ be functions and let $c\in[0,1]$. If $g(c)\ne0$, then $\frac{f(c)}{g(c)}g(c)=f(c)$ and $1-f(c)\le1+|f(c)|$.
+
+Let $f$ and $g$ be functions on $\mathbb{R}$. Then $fg(2)>0$.
+! can be its argument or a factor
+
+Let $f$ and $g$ be functions on $\mathbb{R}$ and let $x$ be a real number. Then $(f+g)(x+1)>0$.
+! can be its argument or a factor
+
 #vocab types
 
 Let $f$ be a real Schwartz function on the line. Then $f$ is Lebesgue integrable on the line.

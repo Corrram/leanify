@@ -874,6 +874,31 @@ def appHead : MT → Bool
   | .sup (.id _) (.neg (.num 1)) => true
   | _ => false
 
+/-- A sum, a product or a quotient: before a factor it stands in parentheses, or it is the product of the factors so far. -/
+def compound : MT → Bool
+  | .add _ _ | .minus _ _ | .neg _ | .mul _ _ | .div _ _ | .frac _ _ => true
+  | _ => false
+
+/-- A letter, a letter with a subscript, or a number, with or without a minus sign. -/
+def bareAtom : MT → Bool
+  | .neg x => match x with | .id _ | .num _ | .sub (.id _) _ => true | _ => false
+  | .id _ | .num _ | .sub (.id _) _ => true
+  | _ => false
+
+/-- The tokens of a letter or a number up to the closing parenthesis, and the rest. -/
+def bareArg (ts : List MTok) : Option (List MTok × List MTok) :=
+  let inner := ts.takeWhile (· != .sym 41)
+  let plain (t : MTok) : Bool := match t with
+    | .id _ | .digit _ | .lb | .rb | .sym 95 | .sym 45 => true
+    | .cmd c => greekNames.contains c
+    | _ => false
+  if inner.isEmpty || inner.length > 12 || !inner.all plain then none else
+  match ts.drop inner.length with
+  | _ :: rest => match rest with
+    | .sym 95 :: _ | .sym 39 :: _ | .sym 33 :: _ => none
+    | _ => some (inner, rest)
+  | [] => none
+
 /-- The integrand and the variable of `e\,dx` written with a plain `d`. In
 `\int\int e\,dx\,dy` the inner integral has read all of `e\,dx\,dy` and taken the last
 variable: that variable is the outer integral's, and the inner one takes the one before. -/
@@ -1385,7 +1410,22 @@ def run : Nat → Mode → List MTok → R
         else some (x, ts)
       | _ => some (x, ts)
     | .sym 40 :: rest =>
-      if !appHead x then some (x, ts) else do
+      if !appHead x then
+        -- (`(f+g)(x)`, `(fg)(0)`: of functions the value there, `Elab.valueAt`, and of numbers a product. The letter is marked, for
+        -- the formula does not say otherwise that it stands in parentheses: `(f+g)c` is no value)
+        match (if compound x then bareArg rest else none) with
+        | none => some (x, ts)
+        | some (inner, rest') => match run f .top inner with
+          | some (t, []) =>
+            if !bareAtom t then some (x, ts) else
+            let t := MT.app (.id w!"@paren") [t]
+            match rest' with
+            | .sym 94 :: _ => match run f (.postfix bar t) rest' with
+              | some (y, r) => some (.mul x y, r)
+              | none => some (x, ts)
+            | _ => run f (.postfix bar (.mul x t)) rest'
+          | _ => some (x, ts)
+      else do
         let (m, rest') ← run f (.list 41 []) rest
         match m with
         | .conj as => run f (.postfix bar (.app x as)) rest'

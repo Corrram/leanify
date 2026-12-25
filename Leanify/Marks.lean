@@ -407,12 +407,39 @@ def introducedLetters (ts : List PTok) : List Codes :=
   (formulas ts).flatMap fun (w, m) =>
     if introducers.contains w && (splitTop (fun t => t == .cmd w!"coloneqq") m).isNone then lettersOf m else []
 
-/-- The letters that a sentence with `let`, `set`, `define` gives a meaning: `a` and `S` in `Let $a=1$ and $S=\{1,2\}$.` -/
-def definedLetters (ts : List PTok) : List Codes :=
+/-- The symbols before the first relation of the body of a formula (`lettersOf`), each with its subscript: a numeral (`some`), or another one
+(`some []`, `a_n` and `a_{n+1}`). -/
+def symbolsOf (ts : List PTok) : List (Codes × Option Codes) :=
+  let l := match splitTop saysOf ts with | some (l, _, _) => l | none => ts
+  let digits (r : List PTok) : Codes := (r.takeWhile fun t => t.tok != .rbrace).flatMap fun t => match t.tok with
+    | .mnum n => (Nat.toDigits 10 n).map Char.toNat
+    | _ => [0]
+  let sub (r : List PTok) : Option Codes := match r with
+    | u :: o :: r' => if u.tok != .msym 95 then none else
+      let ds := if o.tok == .lbrace then digits r' else digits [o]
+      some (if ds.contains 0 then [] else ds)
+    | _ => none
+  let rec go : Nat → List PTok → List (Codes × Option Codes)
+    | 0, _ => []
+    | f + 1, ts => match atom ts with
+      | some (_, nm, r) => (if nm.length > 1 then 92 :: nm else nm, sub r) ::
+        (match splitTop (· == .msym 44) r with | some (_, _, more) => go f more | none => [])
+      | none => (match ts with | t :: r => if t.tok == .cmd w!"dots" || t.tok == .cmd w!"ldots" || t.tok == .msym 44 || isFused t then go f r else [] | [] => [])
+  go (l.length + 1) l
+
+/-- Whether a sentence with `let`, `set`, `define` gives the symbol `key` a meaning: `a` and `S` in `Let $a=1$ and $S=\{1,2\}$.`, `a_1` in
+`Let $a_1=3$.`, and each of `a_1`, `a_2`, … in `Define $a_n=n+1$ for $n\ge1$.` and `Define $(a_n)$ by $a_1=1$ and $a_{n+1}=2a_n$ for
+$n\ge1$.` -/
+def givesMeaning (ts : List PTok) (key : Codes) : Bool :=
   let words : List Codes := [w!"let", w!"fix", w!"take", w!"choose", w!"pick", w!"put", w!"set", w!"define", w!"write"]
-  ((formulas ts).foldl (fun (on, out) (w, m) =>
-    let on := words.contains w || (on && (w.isEmpty || w == w!"and"))
-    (on, if on then out ++ lettersOf m else out)) (false, [])).2
+  let given : List (Codes × Option Codes) := ((formulas ts).foldl (fun (on, out) (w, m) =>
+    let equation : Bool := m.any fun t => t.tok == .msym 61 || isDefSign t
+    let on := words.contains w || (on && (w.isEmpty || w == w!"and" || (w == w!"by" && equation)))
+    (on, if on then out ++ symbolsOf m else out)) (false, [])).2
+  given.any fun (x, s) => key == x || match s with
+    | some [] => key.take (x.length + 1) == x ++ [95] && key.length > x.length + 1 && (key.drop (x.length + 1)).all fun c => 48 ≤ c && c ≤ 57
+    | some ds => key == x ++ [95] ++ ds
+    | none => false
 
 /-- Whether the sentence gives the mark as an operation on the letter: it says of which letter the object is (`Let $T^*$ be the
 adjoint of $T$`), or defines the name with a letter that it introduces. `wide`: in the running text or a definition, where the

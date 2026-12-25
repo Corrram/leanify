@@ -2525,6 +2525,16 @@ def nameWords : Nat → List Chunk → List Codes → List Codes × List Chunk
     if acc.isEmpty then ([], .p 45 :: cs) else nameWords f cs (w!"-" :: acc)
   | _, cs, acc => (acc.reverse, cs)
 
+/-- `$f$ is [not] NP`. `np`, the words after `not`, may also be an adjective with its domain, `$f$ is not increasing on $D$`: the negation of
+`$f$ is increasing on $D$`, unless the vocabulary has a phrase with these words. Not `zero`: `not zero on $D$` may mean nowhere zero there. -/
+def isNP (f : MT) (np : List Chunk) (neg : Bool) : Clause :=
+  let plain := Clause.isA f np neg
+  if !neg then plain else match adjective np with
+    | some (a, r) => match kw [w!"on"] r >>= formula with
+      | some (d, []) => if a == [w!"zero"] then plain else .firstOf plain (.noneExist (.adjectives f [(a, some d)]))
+      | _ => plain
+    | none => plain
+
 /-- The end of a clause: the period, a comma, or a trailing citation. -/
 def clauseEnd (cs : List Chunk) : Bool :=
   isEnd cs || (punct 44 cs).isSome || (kw [w!"by"] cs >>= cite).isSome
@@ -4204,7 +4214,7 @@ def clause1 (cs : List Chunk) (strictAdj : Bool := false) : Option (Clause × Li
                 (if np.isEmpty then none else some (.isA f np neg, r3))
               else some (.isA f (np.take i) false, [.w w!"and", .m ts] ++ r3)
             | _ => if np.isEmpty then none else some (.isA f np neg, r3)
-          | none => if np.isEmpty then none else some (.isA f np neg, r3)
+          | none => if np.isEmpty then none else some (isNP f np neg, r3)
         | _ => none
     | none =>
     match s, kw [w!"increases", w!"bijectively", w!"from"] r with

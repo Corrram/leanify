@@ -7234,6 +7234,15 @@ def envSubKeys (st : St) (bound : List Codes) (m : MT) : List Codes :=
   (subKeys 64 m).eraseDups.filter fun n =>
     !bound.contains n && (st.envBinders.any (·.name == n) || st.fixed.any (·.2.name == n))
 
+/-- Whether a subscript on the letter `k` is that of a family of the article (`C_1` after `For $t>0$, let $C_t=\dots$.`): one that is in
+force here, and not where the result has introduced a sequence or a family of its own with this letter (`Let $(a_n)$ be a sequence of real
+numbers.` after a theorem that defines another `(a_n)`), unless the result itself defines the family after it. -/
+def familyInForce (st : St) (k : Codes) : Bool :=
+  let here (e : Nat) : Bool := e == st.curEnv || st.curProved == some e
+  let own : Bool := st.infSeqs.any (fun (e, n) => n == k && here e) || st.families.any (fun (e, n, _, _) => n == k && here e)
+  st.globs.zipIdx.any fun (g, i) => g.family && g.key == k && Elab.visibleIn st i &&
+    (!own || (st.locals.lookup i).any here || (st.resultConsts.lookup i).any here)
+
 /-- The variables of the result or the proof that a formula uses as the base of a subscript,
 when no family of the article has that name: a kernel `F` in its component `F_S`; a natural
 transformation `\alpha` in its component `\alpha_X`, a functor `F` in `F_X` (an object of a sort
@@ -7243,8 +7252,7 @@ def subBaseVars (st : St) (bound : List Codes) (m : MT) : List Codes :=
     !bound.contains k && st.envBinders.any (fun b => b.name == k && match b.ty with
       | .fn _ _ => true
       | .tapp _ _ => (Elab.twoArgCons b.ty).any fun c => (Elab.builtCompositionOf st.vocab c).isSome
-      | _ => false) &&
-      !(st.globs.any fun g => g.key == k && g.family)
+      | _ => false) && !familyInForce st k
 
 /-- The superscripts `c` of the sets `A` in a formula (`A^c`, with `isSet` on the names), with
 repetitions. -/
@@ -7270,12 +7278,13 @@ def dropBoundIndices (st : St) (m : MT) (free : List Codes) : List Codes :=
   let compl := complSups isSet 64 m
   let free := free.filter fun i =>
     i != w!"\\complement" && !(i == [99] && (free.filter (· == i)).length ≤ compl.length)
-  -- (a family at a numeral, `Q_1` of the family `Q_t`, is no variable)
+  -- (a family at a numeral, `Q_1` of the family `Q_t`, is no variable, unless `Q_1` is one of the scope)
   let famAt (i : Codes) : Bool :=
+    !(st.envBinders.any (·.name == i) || st.fixed.any (·.2.name == i)) &&
     let ds := i.reverse.takeWhile fun c => 48 ≤ c && c ≤ 57
     let rest := i.reverse.drop ds.length
     match rest with
-    | 95 :: k => !ds.isEmpty && st.globs.any fun g => g.family && g.key == k.reverse
+    | 95 :: k => !ds.isEmpty && familyInForce st k.reverse
     | _ => false
   let free := free.filter fun i => !famAt i
   free.filter fun i =>
@@ -15277,7 +15286,7 @@ def _root_.Leanify.Opened.bare (o : Opened) : Bool := match o.bind with
 
 /-- The letters of the result that the sentence introduces anew, and the conditions that it puts in the place of older ones (the rule above).
 `binds` and `front` are its binders and its conditions, `range`: whether they are the range of a quantifier, `named`: the letters of the sentence.
-Where a letter is new, the reading of the sentence stops here, and begins again without the older one (`compileOneWith`). -/
+Where a letter is new, the reading of the sentence stops here, and begins again without the older one (`compileKnown`). -/
 def renewals (c : SentCtx) (range : Bool) (binds : List Bind) (front : List Clause) (named : List Codes) : M Unit := do
   let st ← get
   let isResult : Bool := match c.ctx.kind with | .result _ => true | _ => false
@@ -18680,8 +18689,7 @@ def compileAttempt (useFixed : Bool) (envs : List (Codes × Nat)) (c : CState) (
     | none => (st0, s)
   -- (`Let $S=\{1,2\}$.` after another result that defines `S`: the letter has its new meaning from here on)
   let st0 := if st0.resultConsts.isEmpty then st0 else
-    let again := Marks.definedLetters s.toks
-    let old := st0.resultConsts.filter fun (i, e) => e != s.ctx.env && proved != some e && (st0.globs[i]?).any fun g => again.contains g.key
+    let old := st0.resultConsts.filter fun (i, e) => e != s.ctx.env && proved != some e && (st0.globs[i]?).any fun g => Marks.givesMeaning s.toks g.key
     if old.isEmpty then st0 else { st0 with locals := old ++ st0.locals, resultConsts := st0.resultConsts.filter (!old.contains ·) }
   -- (also a display of an earlier sentence: `Suppose that \eqref{l} holds.`)
   let here := Notation.labelledDisplays (s.toks.length + 1) s.toks []
@@ -18884,12 +18892,16 @@ def compileAttempt (useFixed : Bool) (envs : List (Codes × Nat)) (c : CState) (
     (!st0.introduced.contains ·)
   -- (each sentence that they give with the grouping of its own words, and as a sentence made of several statements where its own reading does not
   -- compile: `Suppose that for every real number $x$ we have $f(x)>0$.`)
-  let regrouped (ts : List PTok) : List (List (Sentence × Grammar.Sent)) :=
+  let regroupedAs (ts : List PTok) : List (List (Sentence × Grammar.Sent)) :=
     let toks := finish (standard ts)
     match composeOf ts true with
     | some (.error _) => []
     | some (.ok r) => (if r.hard then [] else (reworded toks).toList) ++ [[({ s with toks }, r.sent)]]
     | none => (reworded toks).toList
+  -- (a sentence that no form reads, with its verbs as words of the vocabulary: `$f$ vanishes at $0$ and $g$ vanishes at $0$`, `VerbForms`)
+  let regrouped (ts : List PTok) : List (List (Sentence × Grammar.Sent)) := match regroupedAs ts with
+    | [] => ((VerbForms.read st0.vocab ts).toList.flatMap regroupedAs)
+    | rs => rs
   let context : Natural.Ctx :=
     { avoid := avoidVars, unread, prev := if c.prevEnv == s.ctx.env then c.prev else [], inResult, inProof := s.ctx.kind == .proof,
       defining := match s.ctx.kind with | .text => true | .result n => n == w!"definition" | .proof => false }
@@ -19204,9 +19216,22 @@ def compileAttempt (useFixed : Bool) (envs : List (Codes × Nat)) (c : CState) (
       let o : Outcome := if e.code == E.prose || thatIsOnly || proofLocal then .prose else .failed e
       { c with st := st0u, idx := c.idx + 1, outcomesRev := o :: c.outcomesRev, proofs := incomplete ps }
 
+/-- The symbols that other results define (`St.resultConsts`) and that this sentence names: each with the result and its key. A symbol that
+the vocabulary has too is not among them. -/
+def constantsOfOthers (envs : List (Codes × Nat)) (st : St) (s : Sentence) : List ((Nat × Nat) × Codes) :=
+  if st.resultConsts.isEmpty then [] else
+  let proved := match s.ctx.kind with | .proof => envs.lookup s.ctx.proves | _ => none
+  let names := (s.toks.filter (·.math)).map Flex.symKey
+  st.resultConsts.filterMap fun ((i, e) : Nat × Nat) => match st.globs[i]? with
+    | some g =>
+      let letter := g.key.takeWhile fun c => c != 95 && c != 123
+      if e == s.ctx.env || proved == some e || !names.contains letter || Compile.constName g.key || st.vocab.symbols.any (·.sym == g.key) ||
+          st.vocab.methods.any (·.op == .fn g.key) then none else some ((i, e), g.key)
+    | none => none
+
 /-- Compile one sentence (`compileAttempt`), again where it introduces letters anew that an earlier sentence of its result has introduced
 (`Compile.renewals`): then without what that sentence says of them. -/
-def compileOneWith (useFixed : Bool) (envs : List (Codes × Nat)) (c : CState) (s : Sentence) (made : Bool := false) : CState :=
+def compileKnown (useFixed : Bool) (envs : List (Codes × Nat)) (c : CState) (s : Sentence) (made : Bool := false) : CState :=
   let rec go : Nat → List (Codes × Bool) → CState
     | 0, renew =>
       let r := compileAttempt useFixed envs c s made renew
@@ -19222,6 +19247,28 @@ def compileOneWith (useFixed : Bool) (envs : List (Codes × Nat)) (c : CState) (
         | more => go f (renew ++ more))
       | _ => r
   go 8 []
+
+/-- A sentence, compiled (`compileKnown`). The symbols that a result defines belong to it and its proof: `For $x>0$ we have $x^3>0$.` is about
+every `x`, also after a theorem that says `Let $x=1$.` A later result has such a symbol only where a letter of it means nothing else, `Then
+$S$ is finite.` after a theorem with `Let $S=\{1,2\}$.`; a sentence that gives the letter a meaning of its own ends that. -/
+def compileOneWith (useFixed : Bool) (envs : List (Codes × Nat)) (c : CState) (s : Sentence) (made : Bool := false) : CState :=
+  let without (old : List ((Nat × Nat) × Codes)) : CState :=
+    let gone := old.map (·.1)
+    { c with st := { c.st with locals := gone ++ c.st.locals, resultConsts := c.st.resultConsts.filter (!gone.contains ·) } }
+  let rec go : Nat → List ((Nat × Nat) × Codes) → CState
+    | 0, _ | _, [] => compileKnown useFixed envs c s made
+    | f + 1, old =>
+      let r := compileKnown useFixed envs (without old) s made
+      match r.outcomesRev with
+      | .compiled _ _ :: _ => r
+      | .failed e :: _ =>
+        let letter (k : Codes) : Codes := k.takeWhile fun c => c != 95 && c != 123
+        go f (if e.code == E.undefined || e.code == E.free then
+          (if old.any (·.2 == e.detail) then old.filter (·.2 != e.detail) else
+           if old.any (letter ·.2 == letter e.detail) then old.filter (letter ·.2 != letter e.detail) else []) else [])
+      | _ => compileKnown useFixed envs c s made
+  let old := constantsOfOthers envs c.st s
+  go (old.length + 1) old
 
 /-! ## Nouns of the article for tuples
 
