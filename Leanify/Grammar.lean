@@ -1107,6 +1107,13 @@ inductive Bind where
   | hyp (b : Bind)
   deriving Repr, Inhabited, Lean.ToExpr
 
+/-- How the first words of a sentence introduce its letters: by a condition (`cond`: `If $x>0$, …`), by a range (`range`: `For $x>0$, …`), by
+a range that names every value (`every`: `For every $x>0$, …`, `Every integer $n$ …`), for the sentences after it (`keep`: `Let $x>0$.`), or
+by none of these words. -/
+inductive Lead where
+  | cond | range | every | keep | other
+  deriving DecidableEq, Repr, Inhabited, Lean.ToExpr
+
 /-- The letters that a binder names, as far as its formulas show them: those that it binds, and those of its bounds, domains and conditions. -/
 def namedBy (b : Bind) : List Codes :=
   let one (b : Bind) : List Codes := match b with

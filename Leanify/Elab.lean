@@ -251,6 +251,33 @@ structure Hyp where
   group : Nat := 0
   deriving Inhabited, Repr, Lean.ToExpr
 
+/-- How a sentence introduced a letter: by a condition (`If $x>0$, …`), by a range (`For every $x>0$, …`), or for the sentences after it
+(`Let $x>0$.`). -/
+inductive Introduced where
+  | byIf | byFor | byLet
+  deriving DecidableEq, Repr, Inhabited, Lean.ToExpr
+
+/-- A letter of a result or a proof: the sentence that introduced it, how, the binder, and the conditions of the sentence after it that name
+the letter (`with $x<y$`). -/
+structure Opened where
+  env : Nat
+  name : Codes
+  sent : Nat
+  how : Introduced
+  bind : Bind
+  more : List MT := []
+  deriving Repr, Inhabited, Lean.ToExpr
+
+/-- A condition of a claim about letters bound before it (`If $x>0$, …` after `Let $x$ be a real number.`): the sentence, the letters that it
+is about, its sort (`Compile.formulaSort`), and the condition. -/
+structure Said where
+  env : Nat
+  sent : Nat
+  letters : List Codes
+  sort : Nat
+  clause : Clause
+  deriving Repr, Inhabited, Lean.ToExpr
+
 /-- A noun of the article for a tuple of objects (`A dynamical system is a pair $(X,T)$
 where $X$ is a compact metric space and $T\colon X\to X$ is a continuous map.`): the words
 of the noun, the names of the components as the definition writes them, and for each
@@ -534,6 +561,22 @@ adjective of maps that is meant on a domain (`homomorphism`, `injective`) is abo
   its first map was read, in the order in which they were read. The entries of the
   vocabulary about maps are read between the types of a pair from then on. -/
   tyMaps : List (Nat × Ty × Ty) := []
+  /-- The letters of the results and proofs, with the words that introduced them: what a later sentence with a condition of its own takes over
+  (`Compile.renewals`). -/
+  opened : List Opened := []
+  /-- The conditions of the claims so far about letters bound before them. -/
+  said : List Said := []
+  /-- The sentences of a result or a proof to whose conditions `If, in addition, …` adds one. -/
+  lastConds : List (Nat × List Nat) := []
+  /-- The letters that a result introduced more than once, each with what the older one was, if that is a number: its proof has such a letter
+  only as that number. -/
+  renewed : List (Nat × Codes × Option BindInfo) := []
+  /-- The sentence that is read adds its condition to those before it (`If, in addition, $x<1$, …`). -/
+  additive : Bool := false
+  /-- How the words of the sentence that is read introduce its letters. -/
+  lead : Lead := .other
+  /-- The results and proofs with a sentence that is not read. -/
+  unreadIn : List Nat := []
   deriving Inhabited, Lean.ToExpr
 
 /-- Whether a sentence that is not read may have introduced the letter `n` (`unreadIds`, `unreadLocal`): it is then no new letter here, unless

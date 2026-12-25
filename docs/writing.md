@@ -178,7 +178,7 @@ for the rest of the article (`tests/Vocabulary/article.tex` uses each form):
 | --- | --- |
 | `We write $\langle a,b\rangle$ for $\frac{a+b}{2}$.` | later formulas `\langle x,y\rangle` are read as `\frac{x+y}{2}`; the letters and commands of the pattern that occur on the right are its arguments (`Let us write …` too) |
 | `We write $a\sim b$ if $|a-b|\le1$.` | a relation, read the same way |
-| `We write $r_k$ for $R(C^{\ast k})$.`, `We write $x^+$ for $\max\{x,0\}$.` | an argument in a subscript or a superscript is one symbol or one group, as in TeX: `r_k^{1/k}` is `r_k` to the power `1/k`, and `r_{k+1}` has the argument `k+1`. An argument before a script is the symbol or group before it, with the scripts the notation does not use: `x_1^+` is `\max\{x_1,0\}`. A letter on the right that is not an argument (`C`) is the one of the sentence that uses the notation |
+| `We write $r_k$ for $R(C^{\ast k})$.`, `We write $x^+$ for $\max\{x,0\}$.` | an argument in a subscript or a superscript is one symbol or one group, as in TeX: `r_k^{1/k}` is `r_k` to the power `1/k`, and `r_{k+1}` has the argument `k+1`. Braces around one symbol make no difference: `r_{k}` is `r_k`. An argument before a script is the symbol or group before it, with the scripts the notation does not use: `x_1^+` is `\max\{x_1,0\}`. A letter on the right that is not an argument (`C`) is the one of the sentence that uses the notation |
 | `We write $h_a$ for $a^2+1$.`, then in a result `For $x\in\mathbb R$, let $h_y(x)\coloneqq x+y$.` | a symbol that a result or its proof defines hides a notation of the article written with the same letter: in the sentence that defines it and after it, in the result and its proof, `h_y` is that symbol; elsewhere `h_2` is the notation |
 | `We write $\ell_A(x)$ for $\min\{R(C) : C\in\mathcal C,\ A(C)=x\}$.` | a notation may bind a variable (the `C` of the set, the variable of an integral, a sum or a limit). Where it is written with a formula that uses the same letter, `\ell_\beta(\beta(C))`, the bound variable is another one: the minimum is over the copulas whose `\beta` is `\beta(C)` |
 | `We write $(A,B)\preceq(C,D)$ if $A\subseteq C$ and $D\subseteq B$.` | a relation between pairs, or with any other brackets in its pattern: the letters of the pattern that occur on the right are its arguments. Several conditions joined by `and` all hold (`A\subseteq C\land D\subseteq B`) |
@@ -11336,6 +11336,9 @@ fields of the vocabulary and what happens when a word has several meanings.
 
 ## House style
 
+Leanify reads an article from the line after `\begin{document}`. Text on the same line gets
+a warning.
+
 A period can close an inline formula and its sentence together.
 For example, `Then $x^2\ge0.$ Hence $x^2+1>0$.` gives two sentences.
 Decimal points inside a formula stay inside it. A preamble command whose
@@ -11858,6 +11861,9 @@ Statements and their links:
 | `Both $a$ and $b$ are even.`, `$a$ and $b$ are both even.` | `$a$ and $b$ are even.` |
 | `$a+b$ and $ab$ are even`, `both $2a$ and $2b$ are even and nonnegative` | a statement for each term. Words that say something of the terms together (`coprime`, `distinct`, `equal`, `disjoint`) have no such step |
 | `$a$ and $b$ are not both zero.`, `Let $a$ and $b$ be real numbers, not both zero.` | `$a\ne0$ or $b\ne0$` |
+| `$a$ and $b$ are coprime`, `relatively prime` | `$\gcd(a,b)=1$`. Of three or more numbers write `pairwise coprime`. Without the first word the sentence gets a finding |
+| `$A$ and $B$ are disjoint`, `$A$ is disjoint from $B$`, `$A$ and $B$ do not intersect`, `$A$ and $B$ have empty intersection` | `$A\cap B=\emptyset$`. Of three or more sets write `pairwise disjoint` |
+| `$A$ intersects $B$`, `$A$ and $B$ are not disjoint`, `$A$ and $B$ have nonempty intersection` | `$A\cap B\ne\emptyset$` |
 | `$3$ divides both $a$ and $b$.`, `$p$ divides $a$ or $b$.`, `$p$ divides $ab$ but not $a$.` | a statement for each number |
 | `$n$ is divisible by $2$ but not by $4$.` | `$n$ is divisible by $2$ and is not divisible by $4$.` |
 | `$f$ attains its maximum and its minimum on $[a,b]$.` | a statement for each |
@@ -11883,6 +11889,9 @@ Quantifiers:
 | `There are elements $x$ and $y$ of $A$ with $x+y=1$.`, `There is a divisor $a$ of $n$ and a divisor $b$ of $n$ with $a<b$.` | an object for each letter: `There are $x,y\in A$ with $x+y=1$.` |
 | `$x+y>0$ for every $y\in B$.` of a sentence that is read only with the phrase in front | `For every $y\in B$, $x+y>0$.` Not after a statement that something exists (`$f$ has a zero for every …`): which of the two comes first is for the author to say |
 | `for $x>0$`, `for $1\le i\le n$`, `for $x\in A$` | `for all $x>0$`, `for all $1\le i\le n$`, `for all $x\in A$` |
+| `for all $x\ne0$`, `for every $x\ne0,1$`, `there is $x\ne c$ with …`, `whenever $x\ne y$` | `for all real numbers $x$ with $x\ne0$`, and so on. With `n`, `i`, `j` or `N` the numbers are integers. `k` and `m` are used for both, so the sentence has to say which: `for all integers $k\ne0$` |
+| `There is no $x$ such that $x^2=-1$.`, `There is a unique $x$ with $x^3=2$.` | a real number `x`. For an index letter the sentence has to say what it is: `There is no integer $n$ such that …` |
+| `For every $x\in\mathbb{R}$, $x\ne0$, we have …`, `… for all $x,y\in A$, $x\ne y$.` | `for every $x\in\mathbb{R}$ with $x\ne0$`. A formula between commas is a condition if it names a letter of the phrase before it |
 | `every $x\in A$ is positive and $n$ is even`, `$A$ is open and every $y\in B$ is negative`, `$A$ is open and there is $x\in A$ with $x>0$` | two statements |
 | `for every $x\in A$ we have $x<0$ and $n>3$` | the phrase in front is about both statements, in a claim, in an assumption and after `if`. On the second side of `if and only if` the sentence gets a finding if the second statement does not name `x` |
 | `no $x\in A$ is negative`, `there is no $x\in A$ that is negative`, `none of the integers $a$ and $b$ is even` | `there is no $x\in A$ such that $x$ is negative`; `$a$ is not even and $b$ is not even` |
@@ -11906,6 +11915,7 @@ Conditions and the objects of `Let`:
 | `If $U\subseteq X$ is open and $V\subseteq X$ is open, then …`, `Suppose that $x,y\in G$ are central.` | the memberships, and what is said of the letters |
 | `For all integers $a$ and $b$, not both zero, …`, `Given real numbers $x<y$, …` | `Let $a$ and $b$ be integers, not both zero.`, and the statement |
 | `Suppose that A, that B, and that C.` | a sentence for each condition |
+| `real numbers $x$ and $y$ with $x>0$, $y>0$ and $x+y=1$`, `integers $m$ and $n$ such that $m$ is even, $n$ is odd, and $m<n$` | every condition of the list |
 | `Let $f$ be a function such that for every real number $x$ we have $f(x)>0$.` | `Let $f$ be a function.`, and `Suppose that for every real number $x$ we have $f(x)>0$.` The same with every other condition after `such that` |
 | `Let $x$ be a real number and suppose that $x>1$.`, `Suppose that $n$ is odd, and write $m=n+1$.` | a sentence for each verb |
 | `Let $G$ be a group, $H$ a subgroup of $G$, and $x\in G$.` | a `Let` for each object |
@@ -11920,7 +11930,7 @@ Conditions and the objects of `Let`:
 | `for every open set $U\subseteq X$`, `there is a finite set $A\subseteq X$ with …` | `for every open subset $U$ of $X$`, `there is a finite subset $A$ of $X$ with …` |
 | `Let $n\in A$ be an integer.`, `for every real number $x\in[0,1]$` | `Let $n$ be an integer with $n\in A$.`, `for every real number $x$ with $x\in[0,1]$` |
 | `There is a point $c\in[0,1]$ such that …`, `for every index $i\in I$`, `Let $x$ be a point of $A$.` (`value`, `parameter`, `constant`, `time`, …) | an element of the set. With another word before it, the noun is a term of its own (`a fixed point $c\in[0,1]$`) and has to be one of the vocabulary |
-| `If the set $A$ is finite, then …`, `and the function $f$ is injective` | the clause about `A`, about `f` |
+| `If the set $A$ is finite, then …`, `and the function $f$ is injective`, `the sets $A$ and $B$ are finite` | the clause about `A`, about `f`, about both |
 
 Numbers, lists and sequences:
 
@@ -12090,6 +12100,13 @@ bound: one number `M`, or every `M`. The place where the sentence writes the let
 A number that only a hypothesis of the claim names (`If $a_n>c$ for all $n\ge N$, then …`) is
 bound in front of the whole claim. The index of a sequence is a natural number in every range. A
 letter that the result has introduced is always this object.
+
+A sentence that Leanify does not read may introduce a letter too: `Let $M$ be the wibble of $G$.`
+After it, `M` is not taken for a new number. A sentence that only uses it, such as `Suppose that
+$f(x)>0$ for all $x>M$.`, is refused with `M is not defined`. The letter is new where a later
+sentence introduces it itself: after `let`, `fix` or a word like these (`Let $M\ne0$.`), with a
+signature (`If $f\colon A\to B$ is injective, …`), or as the letter of a range (`x` of `for all
+$x>0$`).
 
 ### Indefinites inside other noun phrases
 

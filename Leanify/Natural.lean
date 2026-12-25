@@ -448,6 +448,56 @@ def clean (is : Items) : Items :=
   | some (a, _, []) => dropCommaEnd a
   | _ => is
 
+/-- The words that say of a condition that it is added to those before it. -/
+def addingWords : List (List Codes) := [ph!"in addition to this", ph!"in addition", ph!"moreover", ph!"furthermore", ph!"additionally", ph!"further",
+  ph!"besides", ph!"also"]
+
+/-- `If, in addition, $x<1$, …`, `If $n$ is also even, …`, `If $n$ is even as well, …`: the sentence without the words that say that its
+condition is added to those before it. Not `also` after an `and` of the same condition, which speaks of that condition. -/
+def adding (is : Items) : Option Items := do
+  let (a, w, r) ← cut [ph!"if", ph!"whenever", ph!"when"] is
+  let words (r : Items) : Option Items := (after (addingWords.map ([44] :: ·)) r <|> after addingWords r).map dropComma
+  let pre := a ++ say (posOf r) w
+  match words r with
+  | some r' => some (pre ++ r')
+  | none =>
+    let hasThen := has [w!"then"] r
+    let ends (r : Items) : Bool := match r.head? with | some i => i.key == [44] || i.key == w!"then" | none => true
+    let rec go : Codes → Items → Option Items
+      | _, [] => none
+      | prev, i :: rest =>
+        if i.isIn [w!"then", w!"and", w!"or", w!"but", w!"that", w!"for", w!"every", w!"there"] then none else
+        let verb := [w!"is", w!"are", w!"has", w!"have"].contains prev
+        match (if verb then words (i :: rest) else none) with
+        | some r' => some r'
+        | none => match (after [ph!"as well", ph!"too"] (i :: rest)).bind fun r' => if ends r' then some r' else none with
+          | some r' => some r'
+          | none => if i.key == [44] && !hasThen then none else (go i.key rest).map (i :: ·)
+    (go [] r).map (pre ++ ·)
+
+/-- How the first words of a sentence introduce its letters, after the phrases that place it in the text. -/
+def sentenceLead (is : Items) : Grammar.Lead :=
+  let rec skip : Nat → Items → Items
+    | 0, is => is
+    | f + 1, is => match after (leads ++ [ph!"then"]) is with
+      | some r => skip f (dropComma r)
+      | none => is
+  match skip 4 is with
+  | .wd w _ :: rest =>
+    let every : List Codes := [w!"every", w!"each", w!"all", w!"any", w!"no"]
+    if [w!"if", w!"when", w!"whenever", w!"provided", w!"unless", w!"suppose", w!"assume"].contains w then
+      (if w == w!"suppose" || w == w!"assume" then .keep else .cond)
+    else if w == w!"for" then (if rest.head?.any (·.isIn every) then .every else .range)
+    else if every.contains w then .every
+    else if [w!"let", w!"fix", w!"consider", w!"choose", w!"take", w!"pick", w!"given"].contains w then .keep
+    else .other
+  | _ => .other
+
+/-- The names of the maps that a sentence writes with their signature, `$f\colon A\to B$`. -/
+def signatureLetters (is : Items) : List Codes := is.flatMap fun i => match i with
+  | .mt ts => (match mapName ts with | some f => letters f | none => [])
+  | _ => []
+
 def cleanStep (is : Items) : Step :=
   let led := (after leads is).map dropComma
   let out := clean (led.getD is)
