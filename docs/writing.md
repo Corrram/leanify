@@ -121,6 +121,7 @@ a type are read alike: in a ring `x(y+1)^2` is `x\cdot(y+1)^2`, in a group `a(ba
 | `x\not\sim y`, `x\nsim y`, `a\not\le b`, `a\nleq b`, `x\not\preceq y`, `A\not\subseteq B` | the relation does not hold: `\not` before a relation symbol, or the symbol with a stroke (`\nsim`, `\nleq`, `\ngeq`, `\nless`, `\ngtr`, `\nprec`, `\nsucc`, `\npreceq`, `\nsucceq`, `\nsubseteq`, `\nsupseteq`, `\ncong`). One relation, not a chain of them |
 | `(a,b)\in S`, `(a,b)\notin S` | a pair (a triple, …) in a set of pairs: a set that the result binds (`a set $K$ of pairs of integers`), one the article defines, the edge set of a graph, or a product `A\times B`. The components may be sets (`$(A,B)\in T$` for a set `T` of pairs of subsets of `V`) |
 | `\mathbb{R}_{>0}`, `\mathbb{R}_{\ge0}`, `\mathbb{R}_+` | `(0,\infty)`, `[0,\infty)`, `[0,\infty)` |
+| `\mathbb{R}^+`, `\mathbb{R}^-`, `\mathbb{R}^*`, `\mathbb{Z}^\times` | names that the article has to define (`We write $\mathbb{R}^+$ for $(0,\infty)$.`): some authors count `0` in, and some do not. Without a definition the sentence gets a finding |
 | `\{x\in A\mid φ\}` | as `\{x\in A : φ\}` |
 | `\{n^2 : n\ge1\}`, `\{x+a : x>0\}`, `\{\frac kn : 0<k<n\}` | **the values of an expression** at every value of its variables that meets the conditions. The variables are the letters that a condition puts in a set (`x\in A`), or else the only letter that the conditions name (`x` in the second set: `a` is the `a` of the text). If the conditions name several letters, as in the third set, a letter that the text has introduced is the text's, and the others are variables. All letters of a letter or a tuple (`\{(k,r) : 0<k\le r\le1\}`) are variables. An index letter without a set is an integer. If a condition compares it with a real number (`\{(x,n) : \lvert n\rvert\le x\}`), it is a real number in every set of the sentence |
 | `\forall x,y\in A: φ`, `\exists x\in A: φ` | quantifiers over real numbers in `A` (the domain ends at the first `:` or `,`; the body extends to the end of the formula) |
@@ -144,6 +145,10 @@ a type are read alike: in a ring `x(y+1)^2` is `x\cdot(y+1)^2`, in a group `a(ba
 | `\int_0^1\int_0^1 e\,ds\,dt` | iterated integrals: the innermost integral takes the first differential |
 | `\cosh x`, `\sin^2 x`, `\arctan x` | a named function (LaTeX's operator names) applies to what follows it, with or without parentheses. What the name means is said by the core (`\exp`, `\log`, `\sin`, `\cos`, `\tan`) or by a field (`\cosh` in `hyperbolic`, `\arcsin` with its domain `[-1,1]` in `trigonometry`); a name without a meaning is reported, with the field that reads it |
 | `\log(xy)`, `y\log x`, `\sin x\cos y` | a function name without parentheses takes one letter, number, fraction or root. Before a further factor, as in `\log xy` or `\sin 2x`, the text does not say how far the function reaches. Such a formula is **not read**: write `\log(xy)` or `(\log x)y` |
+| `\log x/y`, `\sin x/2` | **not read**: the text does not say whether the quotient is the argument. Write `\log(x/y)` or `\frac{\log x}{y}`. A quotient of two such values, `\log x/\log y`, is read |
+| `x\ne y\ne z` | **not read**: it does not say whether `x=z` may hold. Write `x\ne y` and `y\ne z`, or `$x$, $y$ and $z$ are pairwise distinct` |
+| `(a,b)=1` | **not read**: a pair or an interval is no number. Write `\gcd(a,b)=1` |
+| `x=\pm1`, `x=\frac{-b\pm\sqrt{b^2-4ac}}{2a}`; `x\ne\pm1`; `\pm x\le1`, `(x\pm y)^2=x^2\pm2xy+y^2`, `f(\pm1)=0`; `\{\pm1\}` | signs. A letter that is equal to an expression with a sign is one of the two (`x=1` or `x=-1`). In every other relation with a sign on its left side, and after `\ne`, both statements hold, one for the upper and one for the lower signs (`\mp` has them exchanged). A set has both elements. Where a formula could mean one of the two or both (`x\pm y=1`, `x=\pm a\pm b`), and where one of several statements with signs is of the first kind (`If $x=\pm1$, then $f(x)=\pm2$.`), the sentence is **not read**: write the statements out |
 | `\sin^{-1}(x)`, `\tan^{-1}x` | **not read**: the inverse function to some readers and the reciprocal to others. Write `\arcsin(x)` or `\frac1{\sin(x)}` |
 | `x/2`, `x/(2y)`, `(x/2)y`, `x/2\cdot y`, `1/n\sum_{i=1}^n x_i` | a slash divides by the one factor after it, and `\cdot` and `/` are read from left to right (`x/2\cdot y` is `(x/2)y`). In `x/2y` and `e^{-x^2/2\sigma^2}` the text does not say whether the last factor is below the slash. Such a formula is **not read**: write `x/(2y)` or `\frac{x}{2}y`. A sum, a product, an integral or a named function after the slash is a factor of its own (`tests/Ambiguous`) |
 | `\mathbb{N}`, `\mathbb{N}_0`, `\mathbb{Z}` | the natural numbers (with 0, as in mathlib; write `n\ge1` for the positive ones) and the integers, as real numbers |
@@ -187,6 +192,7 @@ for the rest of the article (`tests/Vocabulary/article.tex` uses each form):
 | `We write $(A,B)\preceq(C,D)$ if $A\subseteq C$ and $D\subseteq B$.` | a relation between pairs, or with any other brackets in its pattern: the letters of the pattern that occur on the right are its arguments. Several conditions joined by `and` all hold (`A\subseteq C\land D\subseteq B`) |
 | `We write $A\subset B$ if $A\subseteq B$.` | one relation symbol for another: every later `\subset` is `\subseteq`, whatever stands on either side (Leanify refuses `\subset` without such a sentence, since it also means strict inclusion) |
 | `We write $\mathrm{Poi}(\lambda)$ for the Poisson distribution with mean $\lambda$.` | a symbol for a notion of the vocabulary, with its arguments |
+| `We denote by $a\oplus b$ the greatest common divisor of $a$ and $b$.` | an operator between two terms, for a notion of the vocabulary. A sentence such as `We denote by $\lvert A\rvert$ the cardinality of $A$.` or `… by $A^c$ the complement of $A$` is not read: bars and exponents have a meaning of their own, and a notation would take it away from the whole article |
 | `We write $C_n$ for the $n$th Catalan number.`, `We write $\deg_G(v)$ for the degree of $v$ in $G$.`, `We write $M_n$ for the set of $n\times n$ matrices.` | the same, for the notions of the fields of other branches (`docs/vocabulary.md`); `$n$-th` is `$n$th`, and a letter that stands for several arguments (`n` of `$n\times n$`) is one argument of the notation |
 | `We write $\mathcal P$ for the set of probability distributions on $\mathbb{N}_0$.` | a symbol for the class of a vocabulary noun |
 | `By a distribution we mean a probability distribution on $\mathbb{N}_0$.` | a noun of the article (`Let $\nu$ be a distribution.`) |
@@ -11051,7 +11057,8 @@ Further forms that the fields use (they are read for any vocabulary):
 | `Let $a$, $b$ and $c$ be real numbers with $a\ge0$.`, `Let $a$ and $b$ be real numbers with $a\ge0$, $b\ge0$ and $|b|<c$.`, `Let $x>0$ and $x<1$.` | a condition joins the domain of the last variable that it mentions (here `a`; each of several joined by `and` on its own), so that it stays when the claim does not use `c`. A formula after a comma or an `and` that only restates variables the sentence has bound (`$b\ge0$`, `$|b|<c$` with `c` bound before) is a further condition on them, not a new variable that hides the first |
 | `$\mathcal{C}$ is compact and perfect and nowhere dense` | adjectives of the core language (`compact`) and of a field (`perfect`) in one list, joined by `and`: where the core language has no such property of the object, the field's adjective with these words is meant |
 | `$\lVert x+y\rVert\le\lVert x\rVert+\lVert y\rVert$`, `$\langle x,y\rangle$` | the norm and the inner product of objects of a field's type that has them (vectors) |
-| `Let $u,v\in\mathbb{R}^n$.`, `For all $x\in\mathbb{R}^n$, …` (field `vectors`) | vectors of dimension `n`, as `vectors $u$ and $v$ in $\mathbb{R}^n$` |
+| `Let $u,v\in\mathbb{R}^n$.`, `For all $x\in\mathbb{R}^n$, …`, `If $x\in\mathbb{R}^n$, then …` (field `vectors`) | vectors of dimension `n`, as `vectors $u$ and $v$ in $\mathbb{R}^n$` |
+| `$x=0$`, `$x\ne0$`, `$Ax=0$`, `$A\ne0$`, `Let $x\in\mathbb{R}^n$ be nonzero.` (fields `vectors`, `matrices`) | the zero vector, or the zero matrix, of the size of the other side. Another number in an equation is an object of the size of a number (`$x^\top x=1$`), and the claim asks that the sizes agree: for `$x\in\mathbb{R}^2$`, `$x=1$` has no meaning. A number where a notion asks for a vector gets a finding |
 | `There is a subset $E$ of $\mathbb{R}^9$ such that $E$ is countable, $E$ is compact and $E$ is nonempty.`, `Let $E$ be a subset of $\mathbb{R}^n$.`, `If $E$ is finite, then $E$ is bounded.` (field `vectors`) | a set of vectors: `$\mathbb{R}^n$` as a set is the vectors of dimension `n`, and a subset of it is a set of them. Its adjectives (`open`, `closed`, `compact`, `bounded`, `finite`, `countable`, `nonempty`, …) are those of `ℝⁿ` with the topology of its norm. A subset of `$\mathbb{R}$` is a set of real numbers (field `realsets`) |
 | `the area of the triangle with vertices $A$, $B$ and $C$` | a phrase of the vocabulary may have commas |
 | `$C_n$ is connected, Hamiltonian and $2$-regular.` | a list of adjectives with commas is the list joined by `and`; an adjective may begin with a formula and a hyphen (`$1$-Lipschitz`, `$2$-regular`), also after `is` (`$f$ is $1$-Lipschitz`) |
@@ -11118,7 +11125,7 @@ Further forms that the fields use (they are read for any vocabulary):
 | `Every integer $n>1$ has a prime divisor.` | for every such `n` |
 | `$f$ has at most $n$ real roots`, `exactly`, `at least` (field `polynomials`) | the set of real roots is finite with at most `n` elements (the zero polynomial has infinitely many) |
 | `Then $n^2>n$ if $n$ is odd.`, `Then $\sqrt{n}$ is irrational if $n$ is not a perfect square.`, `Then $p$ divides $k^p-k$ for $k>0$.` | as `If $n$ is odd, then $n^2>n$.` (not `if and only if`, `only if`, `even if`; and not after a clause that binds variables of its own, `there exists $\delta>0$ such that …`, where a condition that names them is part of that clause) |
-| `there exists $\delta>0$ such that $|x^2-1|<\varepsilon$ whenever $|x-1|<\delta$` | `whenever $ψ$` is `for $ψ$`: for every value of the new variables of `ψ`, inside the clause. Of several statements after `whenever` (`whenever $x>0$ and $f(x)\neq0$`), all are the condition |
+| `there exists $\delta>0$ such that $|x^2-1|<\varepsilon$ whenever $|x-1|<\delta$` | `whenever $ψ$` is `for $ψ$`: for every value of the new variables of `ψ`, inside the clause. Of several statements after `whenever` (`whenever $x>0$ and $f(x)\neq0$`), all are the condition. More forms are in [Conditions at the end](#conditions-at-the-end) |
 | `Let $(X,d)$ be a metric space.`, `Then $(X,d)$ is complete.` | the space `X`, with the vocabulary's distance `d` (`$(X,d)$ is …` is about `X`) |
 | `Let $f\in C([0,1])$.`, `Let $f\in C^1([a,b])$.` | a real function continuous (continuously differentiable) on the set, which is its domain, as for `f\colon[0,1]\to\mathbb{R}`: its adjectives are said there. Where `[0,1]` is a type of a field (`unitsquare`), `C([0,1])` is the continuous functions on that type (`C^1([0,1])` is not read) |
 | `Let $X$ be a topological space and let $A\subseteq X$ be closed.`, `$A\subseteq X$` | a subset of the space (of its elements, not of numbers) |
@@ -11484,7 +11491,7 @@ unavailable as a delimiter.
 | a symbol with a variable as its subscript | `Let $c>0$, and let $n\ge2$ be an integer. Set $\delta_n\coloneqq\frac cn$. Then $\delta_n>0$.` (the name of the symbol is `\delta_n`, and it takes `c` and `n` as implicit parameters: each use is the symbol at the `n` of its context. Outside the result the name is not defined; a family for every `n` is defined under a binder, `For $n\ge2$, set …`) |
 | a function with parameters, said to be continuous or differentiable | `Let $k\colon\mathbb{R}\to\mathbb{R}$ be a differentiable function. For $t\in\mathbb{R}$, let $h(t)\coloneqq k(t)+t$. Then $h$ is differentiable.` (`h` takes `k` as a parameter; `h` is the function of `t` at the `k` of the result, `h(k)`, and the word is said on the domain of `t`, not on that of the parameter `k`) (`tests/HeldOut`) |
 | a domain that uses an earlier variable | `Let $x\in(0,1]$ and $e\in[0,x]$.` (the claims that use `e` are also about `x`) |
-| upper and lower signs | `For $c\in(0,\infty)$, set $x_\pm(c)\coloneqq c\pm1$.` defines `x_+` and `x_-`; a claim with `\pm` or `\mp` is the two claims, one for each sign |
+| upper and lower signs | `For $c\in(0,\infty)$, set $x_\pm(c)\coloneqq c\pm1$.` defines `x_+` and `x_-`; a claim with `\pm` or `\mp` is the two claims, one for each sign. The other places of a sign are in the table of the formulas |
 | the variable after the definition | `Write $g(t)\coloneqq\min\{\max\{t,0\},1\}$ for $t\in\mathbb{R}$.`, `Define the weight \[a(x,z)\coloneqq x(x+2z),\qquad (x,z)\in[0,1]^2.\]` |
 | the least or the greatest | `For a positive integer $n$, let $j(n)$ be the least positive integer $m$ such that $m^2\ge n$.` (also `smallest`, `minimal`, `largest`, `greatest`, `maximal`; `for which DISPLAY`; `Define $L$ to be|as …`, `We write $L$ for …`, `Denote by $L$ …`): a definite description, well defined where such a least number exists |
 | how many | `Let $N$ be the number of primes $p\le 10$.`, `Write $\omega(n)$ for the number of primes $p$ such that $p\mid n$.` (well defined where finitely many numbers are described) |
@@ -11684,9 +11691,9 @@ citations.
 | several variables of a noun | `Let $a,b$ be positive integers with $a<b$.`, `If $a$ and $b$ are positive integers, then …`, `For all $n\times n$ matrices $A$ and $B$, …`, `There are integers $c,d$ with $c+d=1$.` (each variable is of the noun; the condition after `with` is about all of them, and without `such that` it is what `there are` asserts); `there are integers $p$ and $q\ne0$`, `for all integers $m$ and $n\ge1$` (the condition of the last name is of it alone, as `integers $p$ and $q$ with $q\ne0$`; `$p,q\ne0$` is of both; `for all integers $m\ge0$ and $n\ge0$`: both names are of the noun, each with its condition, as `integers $m$ and $n$ with $m\ge0$ and $n\ge0$`; after a condition, a membership is not of the noun: in `for all integers $n\ge1$ and $x\in\mathbb{R}$` the set says what `x` is) |
 | several letters with one signature | `Let $p,q\colon R\to X$ be morphisms.`, `let $\varphi,\psi\colon G\to H$ be homomorphisms`, `let $f,g\colon X\to Y$ be continuous` (each letter with the signature, as `let $p\colon R\to X$ and $q\colon R\to X$ be morphisms`: where the words end with a plural noun of the vocabulary, that noun is said of each; other words are adjectives of maps) |
 | a sequence of variables | `For all $x_1,\ldots,x_n\in[0,1]$, …`, `for all $a_1,\ldots,a_n>0$`, `Let $a_1,\dots,a_k$ be positive integers.`, `If $b_1,\ldots,b_k$ are real numbers with $b_1\ge1$, then …`, `there are $\varepsilon_1,\ldots,\varepsilon_N\in\{-1,1\}$ such that …` (a sequence `x`, a real function, each of whose terms `x_i`, for the integers `i` from the first index to the last, is as the noun or the domain says; the terms written before the dots are the first ones, `x_1,x_2,\ldots,x_n`. A term `x_i` is defined only for those `i`: a claim about `x_{n+1}` is not meaningful) |
-| an infinite sequence | with the field `series`: `Let $(a_n)$ be a sequence of real numbers.`, `Let $(a_n)_{n\ge1}$ be a sequence of positive real numbers.`, `Let $(a_n)$ and $(b_n)$ be sequences of real numbers converging to $0$.`, `Let $a$ be a real sequence with $a_n\ge0$ for all $n$.`, `… such that $a_n\le a_{n+1}$ for all $n$`, `Let $a\colon\mathbb{N}\to\mathbb{R}$ be a function.` (a real function whose values at the natural numbers, `0` included, are its terms, `0` elsewhere: Mathlib `ℕ → ℝ`. `a_n` is its term at `n`, and `for all $n$` after a condition on terms ranges over the natural numbers. `$(a_n)$ converges to $l$`, `$(a_n)$ converges`, `diverges`; `increasing`, `strictly increasing`, `decreasing`, `monotone`, `bounded`, `positive`, `nonnegative`, `negative` are said of its terms. A sequence written by its terms, `$(a_n^2)$`, `the sequence $(a_n+b_n)$`, has these terms at the natural numbers and `0` elsewhere) |
+| an infinite sequence | with the field `series`: `Let $(a_n)$ be a sequence of real numbers.`, `Let $(a_n)_{n\ge1}$ be a sequence of positive real numbers.`, `Let $(a_n)$ and $(b_n)$ be sequences of real numbers converging to $0$.`, `Let $a$ be a real sequence with $a_n\ge0$ for all $n$.`, `… such that $a_n\le a_{n+1}$ for all $n$`, `Let $a\colon\mathbb{N}\to\mathbb{R}$ be a function.` (a real function whose values at the natural numbers, `0` included, are its terms, `0` elsewhere: Mathlib `ℕ → ℝ`. `a_n` is its term at `n`, and `for all $n$` after a condition on terms ranges over the natural numbers. For `$(a_n)_{n\ge1}$` it ranges over the numbers from `1` on. `$(a_n)$ converges to $l$`, `$(a_n)$ converges`, `diverges`; `increasing`, `strictly increasing`, `decreasing`, `monotone`, `bounded`, `positive`, `nonnegative`, `negative` are said of its terms. A sequence written by its terms, `$(a_n^2)$`, `the sequence $(a_n+b_n)$`, has these terms at the natural numbers and `0` elsewhere) |
 | a sequence of objects of a noun | `Let $(U_n)$ be a sequence of dense open subsets of $X$.`, `Let $(A_n)$ be a sequence of countable sets of real numbers.`, `… sets of real numbers with $A_{n+1}\subseteq A_n$ for all $n$` (a function of the natural numbers, `0` included, whose terms `U_n` are each as the noun phrase says; its values elsewhere are not used) |
-| `$\bigcap_n U_n$`, `$\bigcup_{n=1}^{\infty}A_n$`, `$\bigcap_{n=0}^{3}B_n$` | the elements in every (some) term of a sequence of sets, at the integers from the lower to the upper bound (`\bigcap_n`: at all natural numbers); a set of the terms' kind (Mathlib `Set.iInter`, `Set.iUnion`) |
+| `$\bigcap_n U_n$`, `$\bigcup_{n=1}^{\infty}A_n$`, `$\bigcap_{n=0}^{3}B_n$` | the elements in every (some) term of a sequence of sets, at the integers from the lower to the upper bound (`\bigcap_n`: at all indices of the sequence, from `1` on for `$(U_n)_{n\ge1}$`); a set of the terms' kind (Mathlib `Set.iInter`, `Set.iUnion`) |
 | variables together | `Let $p,q$ be distinct primes.`, `there are distinct positive integers $a,b,c$ with …`, `pairwise coprime integers $a,b,c$`, `$r$ and $s$ are relatively prime`, `$x_1,\ldots,x_n$ are distinct`, `Let $a$, $b$ and $c$ be consecutive integers.`, `The product of two consecutive integers is even.`, `$n$ and $n+1$ are coprime`, `Any two distinct primes are coprime.`, `Two consecutive integers are coprime.` (in a result: any two) (`distinct`: any two are different; `relatively prime`, `coprime`: their greatest common divisor is 1, for exactly two of them; of more, `pairwise` says that any two are; for a sequence, any two terms with different indices; `consecutive`: each is the one before plus one, in their order) |
 | families of vectors (field `structures`) | `Let $v_1,\ldots,v_n$ be linearly independent vectors in $V$.`, `Let $v,w\in V$ be linearly independent.`, `$u$ and $v$ are linearly dependent`, `Let $V$ and $W$ be vector spaces over a field $K$.` (one field for both) | `linearly independent` of several vectors, or of a sequence of them, is of the family: its terms are distinct and their set is linearly independent (as Mathlib `LinearIndependent` of a family); `linearly dependent`: not so. `vectors in $V$` are elements of the vector space `V` |
 | a family that spans (field `structures`) | `$v_1,\ldots,v_n$ span $V$`, `$u$ and $w$ span $V$` (their set is a spanning set of `V`, Mathlib `Submodule.span`); `Let $V$ be a vector space of dimension $n$ over a field $K$.` (the field, then the space: a phrase with a formula before the nested indefinite) |
@@ -11941,6 +11948,14 @@ Conditions and the objects of `Let`:
 | written | read as |
 | --- | --- |
 | `Consider a real number $x$.`, `Take`, `Choose`, `Pick`, `Fix`, in a result | `Let $x$ be a real number.` |
+| `Let $x$ be any real number.`, `Let $x\in A$ be arbitrary.`; `Let $a,b$ and $c$ be real numbers.` | the same without the word; `$a$, $b$ and $c$` |
+| `If $x\in A$ with $x>0$, then …`, `Fix $x\in A$ satisfying $x>0$.`, `Fix $x\in A$ and $y\in B$ such that $x<y$.` | `Let $x\in A$ with $x>0$.`, and so on |
+| `Let $x\in A$ be nonzero.`, `for all nonzero $x\in A$`, `$x\in A\setminus\{0\}$` | `$x\in A$ with $x\ne0$` |
+| `for every $f\colon A\to B$ with $f(0)=1$`, `there is $f\colon A\to B$ such that …`, `Let $f,g\colon A\to B$ with $f(0)=g(0)$.`, `whenever $f\colon A\to B$ …` | `for every function $f\colon A\to B$ with $f(0)=1$`, and so on |
+| `Let $f\colon A\to B$, $f(x)=x^2$.`, `Let $f\colon A\to B$, $x\mapsto x^2$.`, `Consider the function $f\colon A\to B$, $f(x)=x^2$.`, `Let $f\colon A\to B$ and $f(x)\coloneqq x^2$.` | `Define $f\colon A\to B$ by $f(x)\coloneqq x^2$.` Not if the text has said what `x` is |
+| `Every $n\times n$ matrix $A$ with $\det A=1$ satisfies $A\ne0$.`, `Suppose that $A$ and $B$ are $n\times n$ matrices with …` (field `matrices`) | `Let $A$ be an $n\times n$ matrix with $\det A=1$. Then $A\ne0$.`, and so on |
+| `Let $G=(V,E)$ be a graph with $\lvert V\rvert=3$.` | `Let $G=(V,E)$ be a graph.`, and `Suppose that $\lvert V\rvert=3$.`: the condition is about a part of `G` |
+| `If $x=0$ or $y=0$, we have $xy=0$.` | `If $x=0$ or $y=0$, then $xy=0$.` |
 | `Let $a<b<c$.`, `Let $x\neq y$ be real numbers.` | `Let $a$, $b$ and $c$ be real numbers with $a<b<c$.`, and so on |
 | `Let $a$ and $b$ be real.`, `Let $m$ and $n$ be odd.` | `Let $a$ and $b$ be real numbers.`, `Let $m$ and $n$ be odd integers.` |
 | `If $x$ is a real number and $x>1$, then …`, `If $f\colon X\to Y$ is injective, then …`, `If $n$ is odd, then …`, where nothing has introduced the letter | `Let $x$ be a real number.`, and the rest of the condition. `Let $n$ be odd.` is about an odd integer |
@@ -12051,6 +12066,58 @@ Graphs, with the field `types`:
 | `Every shortest path in $G$ from $u$ to $w$ contains an edge of $M$.` | `For every shortest path $P$ in $G$ from $u$ to $w$ there is an edge $e$ of $P$ with $e\in M$.` |
 | `$P$ contains a vertex of $S$` | `there is a vertex $v$ of $P$ with $v\in S$` |
 
+### Conditions at the end
+
+A condition or a range may stand behind its statement. It belongs to this statement alone: the
+next sentence, and a statement after `, and`, do not have it. (Where a condition after `if`
+introduces the letter itself, as in `We have $x^2\ge1$ if $x\ge1$.`, the letter keeps it, as after
+`If $x\ge1$, …`.)
+
+| written | read as |
+| --- | --- |
+| `Let $x$ be a real number. Then $x^2>1$ for $x>1$.` (`if`, `whenever`) | a condition on the `x` of the text: `If $x>1$, then $x^2>1$.` |
+| `We have $x^2>1$ for all $x>1$.` | the range introduces `x`. A later sentence cannot use this `x` |
+| `Then $x+y>2$ for $x>1$ and $y>1$.` | both conditions, where the text has introduced all of these letters |
+| `Then $x^2>1$ for $x>1$, and $f(0)=0$.`, `Then $x^2>1$ for $x>1$ and $f(0)=0$.` | two statements |
+| `Then $x^2>1$ whenever $x>1$ and $f(0)=0$.` (`if`) | two conditions |
+| `Then $x^2=1$ for $x=1$.`, `For $n=2$, we have $n^2=4$.` | the value that the statement is about: `If $x=1$, then $x^2=1$.` |
+| `Then $x^2\le4$ for $x=1$ and $x=2$.` | `for $x\in\{1,2\}$` |
+| `Then $x^2+y^2\ge\frac12$ for $x+y=1$.` | every other equation is a condition |
+| `We have $\lvert A\rvert=2$ for $A=\{1,2\}$.`, `We have $F(2)=4$ for $F(x)=x^2$.` | the equation says what a new symbol stands for, if it is no number |
+| `If $\varepsilon>0$, then $x^2+\varepsilon>0$ for all $x\in\mathbb{R}$.` | the range is about the statement after `then` |
+| `If $n>2$, then $n^2>4$ for all integers $n$.` | `For all integers $n$, if $n>2$, then $n^2>4$.`: the condition names the letter of the range, and nothing else introduces it |
+
+These are refused:
+
+| written | why | write |
+| --- | --- | --- |
+| `Then $x^2>1$ and $x^3>1$ for $x>1$.` with the `x` of the text | is the range about both statements? | `If $x>1$, then $x^2>1$ and $x^3>1$.`, or a comma before `and`. If the range introduces `x`, it is about both |
+| `Then $x^2>1$ for $x>1$, so $x^3>1$.` (`if`, `whenever`; `hence`, `and hence`, `thus`) | does the consequence have the condition? | `If $x>1$, then $x^2>1$, and hence $x^3>1$.` |
+| `Then $x^2\le4$ for $x=1$ or $x=2$.` | in both cases, or in one of them? | `whenever $x=1$ or $x=2$` |
+| `Then $x^2>0$ for $n>1$ and $y>0$.` | is `$y>0$` one more condition, or a second statement? | `If $n>1$ and $y>0$, then …`, or a comma before `and` |
+| `Then $f(x)\le1$ for all $x<0$ and all $x>1$.` | two phrases introduce one letter | `whenever $x<0$ or $x>1$` |
+
+### Terms of a sequence
+
+After `Let $(a_n)$ be a sequence of real numbers.`, `a_n` is the general term. A statement about
+`a_n` whose index nothing else binds holds for every index:
+
+| written | read as |
+| --- | --- |
+| `Let $(a_n)$ be a sequence with $a_n>0$.`, `Suppose that $a_n\le a_{n+1}$.`, `Then $a_n^2\ge0$.` | the same with `for all $n$` |
+| `Let $(a_n)_{n\ge1}$ be a sequence with $a_n>0$.` | for all `$n\ge1$`: a sequence begins at the index that it is introduced with, and at `0` without one |
+| `If $a_n>1$, then $a_n^2>1$.` | for every index `n`, the condition and the claim |
+| `$(a_n)$ is bounded`, `$a_n\to0$`, `$a_n=O(1)$` | said of the sequence |
+
+A condition on the sequence has to be written with its own index letter. In a claim, any one
+letter will do. These are refused:
+
+| written | why | write |
+| --- | --- | --- |
+| `Then $a_m\ge a_n$.` | for which `m` and `n`? | `for all $m\le n$` |
+| `If $a_n>0$, then $a_1>0$.` | is one term positive, or are all of them? | `If $a_n>0$ for all $n$, …`, `for some $n$` |
+| `Then $a_n>0$ or $a_n\le0$.` (`if and only if`, `not`) | does one of the two hold for all `n`, or one of them for each `n`? | `for every $n$ we have …` |
+
 ### Restatements with `that is`
 
 `, that is,` says again what the words before it mean. It can be written `, i.e.,`, `; that is,`,
@@ -12062,6 +12129,7 @@ Graphs, with the field `types`:
 | `Suppose that $x>0$ and $y$ is positive, that is, $y>0$.`, `… is called neat if it is finite and has no negative elements, that is, …` | several conditions joined by `and`: all of them and the restatement. So each of them has to be read |
 | `If $x$ is zero or $y$ is zero, that is, if $xy=0$, then …` | the restatement repeats the word `if`, so it stands for the whole condition. The same with `Suppose that $A$ or $B$, that is, that $C$.` |
 | `$n^2+n$ is a multiple of $2$, that is, $n^2+n$ is even.` | two claims. If the words before `that is` have no reading, the restatement alone is the claim |
+| `If $x>2$, then $x^2>4$, so $x^2$ is large, that is, $x^2>3$.` | the restatement stands for the last clause alone. The formula before it, `$x^2>4$`, is a claim of its own, and the condition holds for both |
 | `$A$ if and only if $B$, that is, if and only if $C$.` | two equivalences |
 | `There is $x\in A$ with $x>5$, that is, $x-5>0$.` | `There is $x\in A$ with $x>5$ and $x-5>0$.` |
 | `Let $n$ be an even integer, that is, $2$ divides $n$.` | the object, and `Suppose further that $2$ divides $n$.` |
@@ -12155,13 +12223,20 @@ bound: one number `M`, or every `M`. The place where the sentence writes the let
 | `Suppose that $f(x)>0$ for all $x\in[a,b]$.` | the ends of an interval are one number each |
 | `Suppose that $x\in A$ if and only if $-x\in A$.` | the letters on both sides of an equivalence vary |
 | `Suppose that $f(x)>M$ for all $x>M$.` | refused: nothing says whether `M` is one number or varies with `x`. Introduce it before (`Let $M$ be a real number.`), or name both in the range (`for all real numbers $x$ and $M$ with …`) |
-| `Suppose that $f(-x)=f(x)$.` | one number `x`, as the sentence has no range. For all of them, write `for every $x$` |
+| `Suppose that $f(-x)=f(x)$.`, `If $f(x)=x^2$, then $f$ is convex.` | refused: nothing says whether the condition is meant for every `x` or for one. Write `for every $x$`, or introduce `x` before |
+
+Such a letter is a number. As a side of an equation with a vector, a matrix or a set (`$AB=I$`),
+it is not defined. In `If $x\in\mathbb{R}^n$, then …`, `n` is the dimension.
+
+A letter is bound once. Where two phrases of a statement introduce one letter, one inside the
+other, the sentence is refused.
 
 A number that only a hypothesis of the claim names (`If $a_n>c$ for all $n\ge N$, then …`) is
 bound in front of the whole claim. The index of a sequence is a natural number in every range. A
 letter that the result has introduced is always this object.
 
-A sentence that Leanify does not read may introduce a letter too: `Let $M$ be the wibble of $G$.`
+A sentence that Leanify does not read may introduce a letter too: `Let $M$ be the wibble of $G$.`,
+`The wibble of $G$ is denoted by $M$.`, `The limit $M\coloneqq\lim_{r\to0}\dots$ exists.`
 After it, `M` is not taken for a new number. A sentence that only uses it, such as `Suppose that
 $f(x)>0$ for all $x>M$.`, is refused with `M is not defined`. The letter is new where a later
 sentence introduces it itself: after `let`, `fix` or a word like these (`Let $M\ne0$.`), with a
@@ -12193,6 +12268,12 @@ first. These rules decide it:
 | `For every prime $p$ we have …` | `For every $p\ge3$ we have …` | `p` is still a prime |
 | `If $a>0$, then …` | `If $x>a$, then …` | `x` is new, and `a` is the number from before, with its condition |
 
+The table is about letters that the condition itself introduces. **If an earlier sentence has
+introduced the letter** (`Let $x$ be a real number. If $x\ge1$, then $x^2\ge1$. Moreover,
+$x^4\ge0$.`), the condition after `if`, `whenever` or `for` belongs to its own statement, and the
+next claim is about every real number `x`. A condition that holds for all that follows is written
+with `Suppose that`.
+
 Where the words leave it open, the sentence is refused, and the finding names the two ways to
 write it:
 
@@ -12202,6 +12283,12 @@ write it:
 | `If $x>0$ and $y>0$, then …. If $x<0$, then $xy<0$.` Does `$y>0$` still hold? | `If $x<0$ and $y>0$, then $xy<0$.` |
 | `Let $x>0$. …. If $x<0$, then …`: the two conditions exclude each other, so the statement would say nothing | `Let $x$ be a real number.`, and both conditions with `if` |
 | `If, in addition, $x<1$, …` after a sentence that is not read | all conditions in this sentence |
+
+**A letter that is defined again.** After `Let $a$ and $b$ be real numbers.`, the sentence `Let
+$a=2b$.` (`set`, `put`, `take`) is the condition `Suppose that $a=2b$.` For an object that is no
+number (`Let $A$ be a finite set. … Let $A=\{1,2\}$.`) the sentence is refused: the text after it
+would be about both. So is a sentence that introduces a letter as a variable and defines it, `Let
+$a\in\mathbb{R}$ and $a\coloneqq2$.`
 
 **A phrase about a known letter and a new one.** After `Let $a\ge5$ be an integer.`, the sentence
 `If $a$ and $b$ are even integers, then …` says of `a` that it is even, and introduces `b`. If the
@@ -12396,9 +12483,10 @@ domain its definition states, or on `A`, which must lie in that domain.
 | | lower semicontinuous, upper semicontinuous, continuous, each *with respect to uniform convergence* | semicontinuity and continuity for the topology of uniform convergence on `[0,1]²` |
 | a class of such NOUNS | convex, compact with respect to uniform convergence, closed with respect to uniform convergence | `Convex ℝ`, `IsCompact`, `IsClosed` for uniform convergence |
 
-`Increasing` and `decreasing` alone are not read, because articles use them both
+`Increasing` and `decreasing` alone are not in this table, because articles use them both
 for the strict and for the weak property: write *strictly increasing* or
-*nondecreasing*. A hyphen may join the words (`non-decreasing`, `lower
+*nondecreasing*. The field `realfunctions` reads them, in the weak sense (`f(x)\le f(y)`
+for `x\le y`). A hyphen may join the words (`non-decreasing`, `lower
 semi-continuous`). `Continuous` for a quantity of NOUNS needs its topology:
 *continuous with respect to uniform convergence*.
 
@@ -12422,7 +12510,9 @@ article without warnings is not taken for an article whose proofs are all read.
 
 A section whose title announces a proof, `\subsection{Proof of
 Theorem~\ref{thm:main}}`, is a proof of that result up to the next sectioning
-command.
+command. A `proof` environment without a title in such a section proves that
+theorem too. If a lemma of the section stands before it and has no proof yet, it
+is the proof of the lemma.
 
 A proof proves the result that its title names: `\begin{proof}[Proof of
 Theorem~\ref{A}]`, `[Proof of \cref{A}]`, `[Proof of \Cref{A}]`, `[Proof of \autoref{A}]`, also

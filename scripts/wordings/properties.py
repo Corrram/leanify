@@ -87,22 +87,18 @@ FORMS = {  # hypothesis forms (name, text), claim forms
     "let that is W": lambda D, w: f"Let $f\\colon {D}\\to\\mathbb{{R}}$ be a function that is {w}." + END,
     "let which is W": lambda D, w: f"Let $f\\colon {D}\\to\\mathbb{{R}}$ be a function which is {w}." + END,
     "suppose is W": lambda D, w: f"Let $f\\colon {D}\\to\\mathbb{{R}}$ be a function. Suppose that $f$ is {w}." + END,
-    "suppose is a W function": lambda D,
-    w: f"Let $f\\colon {D}\\to\\mathbb{{R}}$ be a function. Suppose that $f$ is {art(w)} {w} function." + END,
-    "suppose the function": lambda D,
-    w: f"Let $f\\colon {D}\\to\\mathbb{{R}}$ be a function. Suppose that the function $f$ is {w}." + END,
+    "suppose is a W function": lambda D, w: f"Let $f\\colon {D}\\to\\mathbb{{R}}$ be a function. Suppose that $f$ is {art(w)} {w} function."
+    + END,
+    "suppose the function": lambda D, w: f"Let $f\\colon {D}\\to\\mathbb{{R}}$ be a function. Suppose that the function $f$ is {w}." + END,
     "if is W": lambda D, w: f"Let $f\\colon {D}\\to\\mathbb{{R}}$ be a function. If $f$ is {w}, then $f(1)=7$.",
     "if signature is W": lambda D, w: f"If $f\\colon {D}\\to\\mathbb{{R}}$ is {w}, then $f(1)=7$.",
-    "if signature is a W function": lambda D,
-    w: f"If $f\\colon {D}\\to\\mathbb{{R}}$ is {art(w)} {w} function, then $f(1)=7$.",
+    "if signature is a W function": lambda D, w: f"If $f\\colon {D}\\to\\mathbb{{R}}$ is {art(w)} {w} function, then $f(1)=7$.",
     "if f is a W function on": lambda D, w: f"If $f$ is {art(w)} {w} function on ${D}$, then $f(1)=7$.",
     "for every W function": lambda D, w: f"For every {w} function $f\\colon {D}\\to\\mathbb{{R}}$ we have $f(1)=7$.",
     "let W on D": lambda D, w: f"Let $f\\colon {D}\\to\\mathbb{{R}}$ be {w} on ${D}$." + END,
     "then is W": lambda D, w: f"Let $f\\colon {D}\\to\\mathbb{{R}}$ be a function. Then $f$ is {w}.",
-    "then is a W function": lambda D,
-    w: f"Let $f\\colon {D}\\to\\mathbb{{R}}$ be a function. Then $f$ is {art(w)} {w} function.",
-    "then the function": lambda D,
-    w: f"Let $f\\colon {D}\\to\\mathbb{{R}}$ be a function. Then the function $f$ is {w}.",
+    "then is a W function": lambda D, w: f"Let $f\\colon {D}\\to\\mathbb{{R}}$ be a function. Then $f$ is {art(w)} {w} function.",
+    "then the function": lambda D, w: f"Let $f\\colon {D}\\to\\mathbb{{R}}$ be a function. Then the function $f$ is {w}.",
     "then is not W": lambda D, w: f"Let $f\\colon {D}\\to\\mathbb{{R}}$ be a function. Then $f$ is not {w}.",
     "then is W on D": lambda D, w: f"Let $f\\colon {D}\\to\\mathbb{{R}}$ be a function. Then $f$ is {w} on ${D}$.",
 }
@@ -111,13 +107,10 @@ PAIR = {  # with a second word: the conjuncts are those of both
     "let be W and V": lambda D, w: f"Let $f\\colon {D}\\to\\mathbb{{R}}$ be {w} and bounded." + END,
     "let V function on, that is W": lambda D, w: f"Let $f$ be a bounded function on ${D}$ that is {w}." + END,
     "let function on, that is V and W": lambda D, w: f"Let $f$ be a function on ${D}$ that is bounded and {w}." + END,
-    "let V function that is W": lambda D, w: f"Let $f\\colon {D}\\to\\mathbb{{R}}$ be a bounded function that is {w}."
-    + END,
+    "let V function that is W": lambda D, w: f"Let $f\\colon {D}\\to\\mathbb{{R}}$ be a bounded function that is {w}." + END,
     "let V, W function": lambda D, w: f"Let $f\\colon {D}\\to\\mathbb{{R}}$ be a bounded, {w} function." + END,
-    "suppose V and W": lambda D,
-    w: f"Let $f\\colon {D}\\to\\mathbb{{R}}$ be a function. Suppose that $f$ is bounded and {w}." + END,
-    "if W and V": lambda D,
-    w: f"Let $f\\colon {D}\\to\\mathbb{{R}}$ be a function. If $f$ is {w} and bounded, then $f(1)=7$.",
+    "suppose V and W": lambda D, w: f"Let $f\\colon {D}\\to\\mathbb{{R}}$ be a function. Suppose that $f$ is bounded and {w}." + END,
+    "if W and V": lambda D, w: f"Let $f\\colon {D}\\to\\mathbb{{R}}$ be a function. If $f$ is {w} and bounded, then $f(1)=7$.",
 }
 SEQ = {
     "let W sequence": lambda w: f"Let $(a_n)$ be {art(w)} {w} sequence. Then $a_1=7$.",
@@ -249,9 +242,7 @@ def mapt(t, f):
     if t[0] in ("all", "ex", "ae"):
         return (t[0], t[1], mapt(t[2], f))
     if t[0] == "app":
-        return ("app", t[1]) + tuple(
-            (x[0], frozenset(mapt(c, f) for c in x[1])) if x[0] == "dom" else ("fn", f(x[1])) for x in t[2:]
-        )
+        return ("app", t[1]) + tuple((x[0], frozenset(mapt(c, f) for c in x[1])) if x[0] == "dom" else ("fn", f(x[1])) for x in t[2:])
     return (t[0],) + tuple(mapt(x, f) for x in t[1:])
 
 
@@ -326,11 +317,7 @@ def judge(D, w, k, n, text, claims, plain):
 def test(read, every=1):
     cases = list(sentences())[::every]
     first = [(D, w, CTX.get(D, "") + FORMS["then is W"](D, w)) for D in DOM for w in W]
-    plain = {
-        (D, w): outer(r["claims"][0])[2]
-        for (D, w, _), r in zip(first, read([x[2] for x in first]))
-        if r["read"] and r["claims"]
-    }
+    plain = {(D, w): outer(r["claims"][0])[2] for (D, w, _), r in zip(first, read([x[2] for x in first])) if r["read"] and r["claims"]}
     for (D, w, k, n, text), r in zip(cases, read([c[4] for c in cases])):
         yield (
             (judge(D, w, k, n, text, r["claims"], plain) if r["read"] and r["claims"] else "unread"),

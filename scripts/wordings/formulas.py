@@ -7,9 +7,7 @@ A reading with anything else raises `Bad`: the test then says so (`odd`) and doe
 
 import re
 
-TOK = re.compile(
-    r"\\text\{ with \}|\\mathbb\{[A-Z]\}|\\mathrm\{Prop\}|\\[A-Za-z]+|\\,|,\\ |\d+(?:\.\d+)?|[A-Za-z]|[<=()\-+,{}^_\[\]:]|\s+"
-)
+TOK = re.compile(r"\\text\{ with \}|\\mathbb\{[A-Z]\}|\\mathrm\{Prop\}|\\[A-Za-z]+|\\,|,\\ |\d+(?:\.\d+)?|[A-Za-z]|[<=()\-+,{}^_\[\]:]|\s+")
 
 
 class Bad(Exception):

@@ -235,6 +235,9 @@ def wFunctions : List Codes := [w!"exp", w!"log", w!"ln", w!"sin", w!"cos", w!"t
   -- (no command of an article: the reading of `$G/N$` writes it, `Doc.Notation.quotients`)
   w!"@quot"]
 
+/-- Those whose argument is an object and no number: `\deg p/2` is half the degree. -/
+def measures : List Codes := [w!"deg", w!"det", w!"ker", w!"dim", w!"Re", w!"Im", w!"@quot"]
+
 def isReals : MT → Bool
   | .id n => n == w!"\\mathbb{R}"
   | _ => false
@@ -255,6 +258,22 @@ def realsSub : List MTok → Option (Codes × List MTok)
   | .lb :: .sym 62 :: .digit 0 :: .rb :: rest => some (w!"\\mathbb{R}_{>0}", rest)
   | .lb :: .cmd c :: .digit 0 :: .rb :: rest =>
     if c == w!"ge" || c == w!"geq" then some (w!"\\mathbb{R}_{\\ge0}", rest) else none
+  | _ => none
+
+/-- A set of numbers with a sign as superscript, `\mathbb{R}^+`, `\mathbb{R}^*`, `\mathbb{Z}^\times`: a name that the article has to define, for the text does
+not say whether `0` belongs to it, and no power. What is wrong with it where nothing defines it. -/
+def markedSet : MT → Option Codes
+  | .sup (.id r) (.id d) =>
+    let marks : List Codes := [[43], [45], [42], w!"\\ast", w!"\\star", w!"\\times"]
+    if !(w!"\\mathbb{").isPrefixOf r || !marks.contains d then none else
+    let name := r ++ w!"^" ++ d
+    let ray : Bool := r == w!"\\mathbb{R}"
+    let set : Codes :=
+      if ray && d == [43] then w!"(0,\\infty)" else if ray && d == [45] then w!"(-\\infty,0)"
+      else if (w!"\\mathbb{R}_").isPrefixOf r then w!"(0,\\infty)"
+      else if d == [43] then w!"\\{x\\in" ++ r ++ w!":x>0\\}" else if d == [45] then w!"\\{x\\in" ++ r ++ w!":x<0\\}"
+      else r ++ w!"\\setminus\\{0\\}"
+    some (w!"nothing says what $" ++ name ++ w!"$ is: write the set ($" ++ set ++ w!"$), or say it first (We write $" ++ name ++ w!"$ for $" ++ set ++ w!"$.)")
   | _ => none
 
 /-- Connectives between formulas, from the loosest. -/
@@ -1629,7 +1648,13 @@ def run : Nat → Mode → List MTok → R
             -- (`\log xy`, `\sin 2x`: does the function take the next factor? marked, and not read)
             let more := openArg x && !ownFactor r'' && (match r'' with | t :: _ => startsFactor t | [] => false) &&
               (run f (.atom false) r'').isSome
-            some ([if more then .app (.id w!"@openarg") [x] else x], r'')
+            -- (`\log x/y`: the logarithm of the quotient, or a quotient? marked, and not read. A function name after the slash, `\log x/\log y`,
+            -- begins a term of its own)
+            let quotient := openArg x && !measures.contains n && (match r'' with
+              | .sym 47 :: .cmd m :: _ => !wFunctions.contains m
+              | .sym 47 :: _ => true
+              | _ => false)
+            some ([if more then .app (.id w!"@openarg") [x] else if quotient then .app (.id w!"@openquot") [x] else x], r'')
         let name := if n == w!"ln" then w!"log" else n
         let app := MT.app (.id ([92] ++ name)) args
         -- (`\sin^{-1}(x)`: the inverse function or the reciprocal? marked, and not read)
@@ -2359,6 +2384,18 @@ def enclosed (ts : List MTok) : Option (List MTok) :=
   | o :: rest => if opens o then go 0 rest [] else none
   | [] => none
 
+/-- A quantifier of a formula that gives its letters no domain, `\forall n\colon a_n>0`. As after the words `for all $n$`, the terms that have
+a letter in a subscript or as an argument say what it ranges over (`withUses`); an index letter that no term has is a finding (`aloneIssue`), and
+another letter is a real number. -/
+def bareQuant (isAll : Bool) (body : MT) : List Codes → MT
+  | [] => body
+  | v :: vs =>
+    let says (w : Codes) : Bool := isIndexLetter w || !(MT.valueTerms w 64 body).isEmpty
+    let reals : MT := .id w!"\\mathbb{R}"
+    if !(v :: vs).any says then .quant isAll (v :: vs) reals body else
+    if (v :: vs).all isIndexLetter then .quant isAll (v :: vs) (withUses (v :: vs) [body] (alone unstatedReals)) body else
+    .quant isAll [v] (if says v then withUses [v] [body] (alone (if isIndexLetter v then unstatedReals else reals)) vs else reals) (bareQuant isAll body vs)
+
 /-- A formula with connectives and quantifiers: `\forall x\in A: φ`, `φ\Rightarrow ψ`,
 `φ\iff ψ`, `φ\lor ψ`, `φ\land ψ`, `\neg φ`; its atoms are chains. A quantifier's
 domain ends at the first `:` or `,`, and its body extends to the end. -/
@@ -2388,7 +2425,7 @@ def logic : Nat → List MTok → Option MT
             let vs ← parts.mapM quantVarKey
             if vs.isEmpty then none
             let body ← logic f bts
-            some (.quant (q == w!"forall") vs (.id w!"\\mathbb{R}") body))
+            some (bareQuant (q == w!"forall") body vs))
         else none
       | _ => none
     match quant with
@@ -2597,7 +2634,111 @@ def chainEllipsis (ts : List MTok) : Option (List MTok × MTok × List MTok) := 
     ds.getD k 1 == 0 && isDots (at_ (k + 1)) && (relOf (at_ k)).isSome && at_ (k + 2) == at_ k
   some (ts.take k, at_ k, ts.drop (k + 3))
 
+/-! ### Upper and lower signs
+
+`\pm` and `\mp` write two formulas as one. What the text says with them depends on their place:
+
+* with a sign on the left side, the formula is one statement for each sign: `$x_\pm(c)=c\pm1$`, `$x\pm y\in A$`, and so is a bound: `$x\ne\pm1$`;
+* a letter that is equal to an expression with a sign is one of the two: `$x=\pm1$`, `$x=\frac{-b\pm\sqrt{b^2-4ac}}{2a}$`;
+* a set with a sign has both elements: `$\{\pm1\}$`.
+
+Other places do not say it (`$x\pm y=z$`, `$x=\pm a\pm b$`): a finding. -/
+
+def isSign (t : MTok) : Bool := t == .cmd w!"pm" || t == .cmd w!"mp"
+
+/-- `\pm` and `\mp` read as `+` and `-` (`upper`), or as `-` and `+`. -/
+def pmAs (upper : Bool) : List MTok → List MTok :=
+  List.map fun t =>
+    if t == .cmd w!"pm" then .sym (if upper then 43 else 45)
+    else if t == .cmd w!"mp" then .sym (if upper then 45 else 43)
+    else t
+
+/-- What the signs of a formula say: nothing (there are none), the statements for the upper and for the lower signs, one of the two, or it is
+not clear. -/
+inductive Signs where
+  | absent | both | either | unclear
+  deriving DecidableEq
+
+/-- The sides of a chain, each with the relation before it. With `deep`, also the relations inside parentheses count. -/
+def sidesOf (deep : Bool) (ts : List MTok) : List (Option Rel × List MTok) :=
+  let (out, r, cur) := (ts.zip (depths ts)).foldl (fun (acc : List (Option Rel × List MTok) × Option Rel × List MTok) (t : MTok × Int) =>
+    match (if deep || t.2 == 0 then relOf t.1 else none) with
+    | some r => (acc.1 ++ [(acc.2.1, acc.2.2.reverse)], some r, [])
+    | none => (acc.1, acc.2.1, t.1 :: acc.2.2)) (([] : List (Option Rel × List MTok)), (none : Option Rel), ([] : List MTok))
+  out ++ [(r, cur.reverse)]
+
+/-- What the signs of one chain say. -/
+def chainSigns (deep : Bool) (ts : List MTok) : Signs :=
+  if !ts.any isSign then .absent else
+  let equal (r : Option Rel) : Bool := r == some .eq || r == some .equiv
+  let order (r : Option Rel) : Bool := [some .lt, some .le, some .gt, some .ge, some .ne].contains r
+  -- (two signs that need not be the same, `\pm a\pm b`)
+  let twice (s : List MTok) : Bool := (s.filter (· == .cmd w!"pm")).length ≥ 2 && !s.contains (.cmd w!"mp")
+  -- (a sign between two terms or before one, not the one of a name, `x_\pm`)
+  let applied (s : List MTok) : Bool :=
+    ((((MTok.row :: s).zip s).zip (depths s)).any fun ((before, t), d) => isSign t && d == 0 && before != .sym 95 && before != .sym 94)
+  -- (`15.80\pm1.33`: a measured value)
+  let decimal (s : List MTok) : Bool := ((s.zip (s.drop 1)).zip (s.drop 2)).any fun ((a, b), c) => isDigitTok a && b == .sym 46 && isDigitTok c
+  match sidesOf deep ts with
+  | (_, first) :: rest@(_ :: _) =>
+    let later := rest.filter fun s => s.2.any isSign
+    if (first :: later.map (·.2)).any fun s => s.any isSign && decimal s then .unclear else
+    if first.any isSign then
+      (if later.isEmpty && (twice first || ((rest.head?.any fun s => equal s.1) && applied first)) then .unclear else .both)
+    else match later with
+      | [(r, s)] =>
+        if equal r then (if twice s || (ts.zip (depths ts)).any (fun t => t.1 == .sym 44 && (deep || t.2 == 0)) then .unclear else .either)
+        else if order r then .both else .unclear
+      | _ => if later.all fun s => order s.1 then .both else .unclear
+  | _ => .both
+
+/-- What the signs of a formula say. A formula with connectives is one of each of its statements; there, a letter that is one of two values is not
+clear. -/
+def signsOf (ts : List MTok) : Signs :=
+  if !ts.any isSign then .absent else
+  let joins (t : MTok) : Bool := isCmdIn wConnectives t || t == .cmd w!"forall" || t == .cmd w!"exists" || t == .sym 58
+  if !ts.any joins then chainSigns false ts else
+  let pieces := ts.foldr (fun t acc => if joins t then [] :: acc else match acc with
+    | p :: r => (t :: p) :: r
+    | [] => [[t]]) [[]]
+  if ts.contains (.cmd w!"exists") || pieces.any fun p => [.either, .unclear].contains (chainSigns true p) then .unclear else .both
+
+/-- Whether a formula states nothing and has its signs only as marks of names, `Y^\pm_N`, `x_{\pm}`. -/
+def onlyMarks (ts : List MTok) : Bool :=
+  let script (t : MTok) : Bool := t == .sym 94 || t == .sym 95
+  !(ts.any fun t => (relOf t).isSome) &&
+    ((MTok.row :: .row :: ts).zip ((MTok.row :: ts).zip ts)).all fun (a, b, t) => !isSign t || script b || (b == .lb && script a)
+
+/-- `x=\pm1`: the formula with the upper sign or the one with the lower. -/
+def oneSign (ts : List MTok) : List MTok := pmAs true ts ++ [.cmd w!"lor"] ++ pmAs false ts
+
+/-- The mark of a formula whose signs do not say what is meant (a finding of `Elab.term`). -/
+def twoSigns : MT := .app (.id w!"@twosigns") [.num 0]
+
+/-- `\{\pm1\}`, `\{0,\pm a\}`: a set with the elements for both signs. -/
+def signSets : Nat → List MTok → List MTok
+  | 0, ts => ts
+  | _ + 1, [] => []
+  | f + 1, t :: ts =>
+    if t != .setl || !ts.any isSign then t :: signSets f ts else
+    match untilSetr (ts.length + 1) 0 [] ts with
+    | none => t :: signSets f ts
+    | some (inner, rest) =>
+      let parts := commaParts (inner.length + 1) 0 [] inner []
+      let builds := (inner.zip (depths inner)).any fun t => t.2 == 0 && (t.1 == .sym 58 || t.1 == .cmd w!"mid")
+      if !inner.any isSign || builds || parts.any fun p => (p.filter isSign).length ≥ 2 then t :: signSets f ts else
+      let value (upper : Bool) (p : List MTok) : List MTok := match pmAs upper p with
+        | .sym 43 :: r => r
+        | r => r
+      let elements := parts.flatMap fun p => if p.any isSign then [value true p, value false p] else [p]
+      .setl :: ((elements.intersperse [.sym 44]).flatten ++ .setr :: signSets f rest)
+
 def parseFormula (ts : List MTok) : Option MT :=
+  let ts := if ts.any isSign then signSets (ts.length + 1) ts else ts
+  match signsOf ts with
+  | .unclear => some twoSigns
+  | signs =>
+  let ts := if signs == .either then oneSign ts else ts
   -- (`$\sim$` alone: the symbol as a name, `Let $\sim$ be an equivalence relation on $X$.`)
   -- (and every other symbol that is a name where it stands alone, `$\preceq$`, `$\star$`)
   let lone : Option MT := match ts with
@@ -2664,25 +2805,26 @@ def joinRows : List MT → Option (List MT)
       | y => some (.chain y more :: rs')
     | _ => some (x :: rs)
 
-/-- `\pm` and `\mp` read as `+` and `-` (`upper`), or as `-` and `+`. -/
-def pmAs (upper : Bool) : List MTok → List MTok :=
-  List.map fun t =>
-    if t == .cmd w!"pm" then .sym (if upper then 43 else 45)
-    else if t == .cmd w!"mp" then .sym (if upper then 45 else 43)
-    else t
-
 /-- Parse the content of a display or inline formula. A formula with `\pm` or `\mp` stands for two formulas,
-the upper and the lower signs: `x_\pm(c)\coloneqq c\pm1` defines `x_+` and `x_-`. -/
+the upper and the lower signs: `x_\pm(c)\coloneqq c\pm1` defines `x_+` and `x_-`; `x=\pm1` says one of the two (`signsOf`). -/
 def parseDisplay (ts : List MTok) : Option MT := do
   let ts := modToks (ts.length + 1) [] (stripEnv ts)
+  let ts := if ts.any isSign then signSets (ts.length + 1) ts else ts
   -- the punctuation that ends a display (`u(\cdot,0)=0,\tag{1.1}`)
   let ts := match ts.reverse with
     | .sym 44 :: r | .sym 46 :: r | .sym 59 :: r => r.reverse
     | _ => ts
   let parts := splitTop (ts.length + 1) [] ts 0 []
   let parts := parts.filter (!·.isEmpty)
-  let parts := if ts.any (fun t => t == .cmd w!"pm" || t == .cmd w!"mp") then
-      parts.map (pmAs true) ++ parts.map (pmAs false) else parts
+  -- (a part that begins with a relation goes on with the statement before it)
+  let groups : List (List (List MTok)) := if !ts.any isSign then [] else parts.foldl (fun acc p =>
+    match acc.getLast? with
+    | some g => if (p.head?.bind relOf).isSome then acc.dropLast ++ [g ++ [p]] else acc ++ [[p]]
+    | none => [[p]]) []
+  let signs := groups.map fun g => signsOf g.flatten
+  if signs.contains .unclear || (signs.contains .either && (signs.filter (· != .absent)).length ≥ 2) then some twoSigns else
+  let parts := if signs.contains .either then (groups.zip signs).flatMap fun (g, s) => if s == .either then [g.flatten] else g
+    else if !signs.isEmpty then parts.map (pmAs true) ++ parts.map (pmAs false) else parts
   -- `φ, \text{equivalently} ψ`
   match parts with
   | [p, [.text w], q] =>

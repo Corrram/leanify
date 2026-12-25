@@ -1,0 +1,122 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab={numbers,series,realsets,realfunctions,calculus,vectors,matrices}]{leanify}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\begin{document}
+
+The objects of a sentence, and what is said of them: vectors and matrices, the terms of a
+sequence, functions with their values, conditions at the end of a sentence
+(\texttt{docs/writing.md}). \texttt{check.txt} has the readings, and \texttt{Statements.lean}
+compares some of them with statements written by hand.
+
+\section{Vectors and matrices}
+
+The zero in $x\ne0$ is the zero of the size of $x$.
+
+\begin{theorem}
+Let $x\in\mathbb{R}^2$. If $x\ne0$, then $\lVert x\rVert>0$.
+\end{theorem}
+
+\begin{theorem}
+Let $n$ be a positive integer. If $x\in\mathbb{R}^n$ and $x=0$, then $\lVert x\rVert=0$.
+\end{theorem}
+
+\begin{theorem}
+For all $x\in\mathbb{R}^2$ and $y\in\mathbb{R}^2$ we have $\lVert x+y\rVert\le\lVert x\rVert+\lVert y\rVert$.
+\end{theorem}
+
+\begin{theorem}
+Let $A$ be a $2\times2$ matrix. If $A=0$, then $\det A=0$.
+\end{theorem}
+
+\begin{theorem}
+Every $n\times n$ matrix $A$ with $\det A=1$ satisfies $A\ne0$.
+\end{theorem}
+
+\section{Terms of a sequence}
+
+A sequence begins at the index that it is introduced with, and $a_n$ is its general term.
+
+\begin{theorem}
+Let $(a_n)_{n\ge1}$ be a sequence of real numbers with $a_n>0$. Then $a_3>0$.
+\end{theorem}
+
+\begin{theorem}
+Let $(a_n)$ be a sequence of real numbers with $a_n\le a_{n+1}$ for all $n$. Then $a_1\le a_2$.
+\end{theorem}
+
+\begin{theorem}
+Let $(a_n)$ be a sequence of positive real numbers. Then $a_n+1>1$.
+\end{theorem}
+
+\section{Conditions at the end}
+
+A condition or a range behind a statement is about this statement alone.
+
+\begin{theorem}
+Let $a,b\in\mathbb{R}$. Then $a+b>2$ for $a>1$ and $b>1$. Moreover, $a^2+b^2\ge0$.
+\end{theorem}
+
+\begin{theorem}
+Let $x$ be a real number. Then $x^2=1$ for $x=1$, and $x^2=4$ for $x=2$.
+\end{theorem}
+
+\begin{theorem}
+Let $x$ be a real number. If $x\ne\pm1$, then $x^2\ne1$.
+\end{theorem}
+
+\begin{theorem}
+Let $x$ be a real number. If $x=\pm1$, then $x^2=1$.
+\end{theorem}
+
+\section{Functions and their values}
+
+\begin{theorem}
+For every $f\colon[0,1]\to\mathbb{R}$ with $f(0)=1$ there is $x\in[0,1]$ such that $f(x)=1$.
+\end{theorem}
+
+\begin{theorem}
+Let $f\colon\mathbb{R}\to\mathbb{R}$, $f(x)=x^2$. Then $f(-2)=4$.
+\end{theorem}
+
+\begin{theorem}
+For every $x\in[0,1]\setminus\{0\}$ we have $x>0$.
+\end{theorem}
+
+\section{Notations in words}
+
+We denote by $|A|$ the cardinality of $A$. We denote by $a\oplus b$ the greatest common
+divisor of $a$ and $b$.
+
+The first notation is not read, so that $|x|$ keeps its meaning for a number.
+
+\begin{theorem}
+Let $x$ be a real number. Then $|x|\ge0$.
+\end{theorem}
+
+\begin{theorem}
+We have $4\oplus6=2$.
+\end{theorem}
+
+\section{A theorem that is proved later}
+
+\begin{theorem}\label{main}
+Let $x>1$. Then $x^3>1$.
+\end{theorem}
+
+\subsection{Proof of Theorem~\ref{main}}
+
+\begin{lemma}\label{square}
+Let $x>1$. Then $x^2>1$.
+\end{lemma}
+
+\begin{proof}
+We have $x^2-1=(x-1)(x+1)>0$.
+\end{proof}
+
+\begin{proof}
+By Lemma~\ref{square}, $x^2>1$. Hence $x^3=x\cdot x^2>1$.
+\end{proof}
+
+\end{document}

@@ -69,11 +69,7 @@ def low(s):
 
 def plain(q, np, place):
     s, p, art, st = np
-    body = (
-        ("for every " + s + ", " + st)
-        if q == "all"
-        else ("there is " + (art + " " if art else "") + s + " such that " + st)
-    )
+    body = ("for every " + s + ", " + st) if q == "all" else ("there is " + (art + " " if art else "") + s + " such that " + st)
     return put(place, body)
 
 
@@ -110,13 +106,5 @@ def test(read, every=1):
     res = dict(zip(texts, read(texts)))
     for text, pl in cases:
         r, p = res[text], res[pl]
-        kind = (
-            "unread"
-            if not r["read"]
-            else "alone"
-            if not p["read"]
-            else "right"
-            if r["claims"] == p["claims"]
-            else "wrong"
-        )
+        kind = "unread" if not r["read"] else "alone" if not p["read"] else "right" if r["claims"] == p["claims"] else "wrong"
         yield kind, text, [r["claims"], "the plain form:", p["claims"]]

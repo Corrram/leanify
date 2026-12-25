@@ -197,9 +197,7 @@ def extended(text):
 
 def test(read, every=1):
     some = random.Random(7).sample([t for t, _ in phrases.sentences()], 6000)
-    texts = list(dict.fromkeys([*pairs.statements(), *(t for t, _ in quantifiers.sentences() if t), *placed(), *some]))[
-        ::every
-    ]
+    texts = list(dict.fromkeys([*pairs.statements(), *(t for t, _ in quantifiers.sentences() if t), *placed(), *some]))[::every]
     cases = [(t, x) for t, r in zip(texts, read(texts)) if r["read"] and r["claims"] for x in extended(t)]
     for (_, x), r in zip(cases, read([x for _, x in cases])):
         shown = any("17" in c for c in r["claims"])

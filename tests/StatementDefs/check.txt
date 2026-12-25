@@ -14,7 +14,7 @@ tests/StatementDefs/article.tex:29:110: info: claim 2: \forall x\in \mathbb{R}\t
 tests/StatementDefs/article.tex:29:110: info: claim 2 is meaningful if: \forall x\in \mathbb{R}\text{ with }0<x,\ \forall y\in \mathbb{R}\text{ with }0<y,\ (0<y\land 0<x)\land \neg (2=0)
 tests/StatementDefs/article.tex:35:12: info: defines y (y)
 tests/StatementDefs/article.tex:35:12: info: y is well defined if: \forall x\in \mathbb{R}\text{ with }0<x,\ \neg (x=0)
-tests/StatementDefs/article.tex:35:12: info: claim 3: \forall x\in \mathbb{R}\text{ with }0<x,\ 2\le y(x)
+tests/StatementDefs/article.tex:35:12: info: claim 3: \forall z\in \mathbb{R}\text{ with }0<z,\ 2\le y(z)
 tests/StatementDefs/article.tex:41:27: info: claim 4: \forall x\in \mathbb{R},\ \forall y\in \mathbb{R}\text{ with }y=\lvert x\rvert,\ x\le y
 tests/StatementDefs/article.tex:41:27: info: claim 5: \forall x\in \mathbb{R},\ \forall y\in \mathbb{R}\text{ with }y=\lvert x\rvert,\ -x\le y
 tests/StatementDefs/article.tex:45:30: info: defines o (o)
@@ -30,9 +30,9 @@ tests/StatementDefs/article.tex:59:31: info: claim 9: \forall x\in \mathbb{R},\ 
 tests/StatementDefs/article.tex:67:27: info: claim 10: \forall x\in \mathbb{R},\ \exists y\in \mathbb{R},\ y\in \mathbb{Z}\land x<y
 tests/StatementDefs/article.tex:71:1: info: defines y (y8)
 tests/StatementDefs/article.tex:71:1: info: y is well defined if: \forall x\in \mathbb{R}\text{ with }0<x,\ \neg (x=0)
-tests/StatementDefs/article.tex:71:93: info: claim 11: \forall x\in \mathbb{R}\text{ with }0<x,\ 2\le y(x)
+tests/StatementDefs/article.tex:71:93: info: claim 11: \forall z\in \mathbb{R}\text{ with }0<z,\ 2\le y(z)
 tests/StatementDefs/article.tex:75:1: info: defines y (y9)
-tests/StatementDefs/article.tex:75:77: info: claim 12: \forall x\in \mathbb{R}\text{ with }0<x,\ 1<y(x)
+tests/StatementDefs/article.tex:75:77: info: claim 12: \forall z\in \mathbb{R}\text{ with }0<z,\ 1<y(z)
 tests/StatementDefs/article.tex:85:43: info: defines m (m10)
 tests/StatementDefs/article.tex:85:43: info: m is well defined if: \forall x\in \mathbb{R}\text{ with }0<x,\ \forall y\in \mathbb{R}\text{ with }0<y,\ \neg (2=0)
 tests/StatementDefs/article.tex:85:43: info: claim 13: \forall x\in \mathbb{R}\text{ with }0<x,\ \forall y\in \mathbb{R}\text{ with }0<y,\ 0<m(x,y)

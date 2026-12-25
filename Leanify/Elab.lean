@@ -582,7 +582,30 @@ adjective of maps that is meant on a domain (`homomorphism`, `injective`) is abo
   /-- The letters that the claims of the earlier sentences of the result introduced (`For every integer $n>2$, …`): a later phrase in the plural
   can introduce them anew (`for all integers $m<n$`, `Compile.pluralIn`). -/
   loose : List Codes := []
+  /-- The sequences and families that a sentence introduces by their terms, `(a_n)`, `(a_n)_{n\ge1}`: the environment, the letter of the sequence,
+  the letter of its index and the number of its first term (`Compile.generalTerms`). -/
+  seqIndex : List (Nat × Codes × Codes × Nat) := []
+  /-- The index letters of the assumptions about a general term (`Suppose that $a_n>0$.`), with their environment. -/
+  assumedTerms : List (Nat × Codes) := []
+  /-- The results and proofs with a formula that says one of two things (`$x=\pm1$`). -/
+  signedIn : List Nat := []
+  /-- The letters that nothing introduces and that a reading took for real numbers, with their environment (`loneNumbers`). -/
+  numbersMade : List (Nat × Codes) := []
+  /-- The letters that only an assumption of a result names, in an argument of a function (`x` in `Suppose that $f(x)>0$.`), with the environment and
+  the other letters of the assumption (`Compile.openArgument`). -/
+  openArguments : List (Nat × Codes × List Codes) := []
   deriving Inhabited, Lean.ToExpr
+
+/-- The number of the first term of the sequence `x`: `1` after `Let $(x_n)_{n\ge1}$ be a sequence`, `0` where the text does not say it. -/
+def St.firstIndex (st : St) (x : Codes) : Nat :=
+  ((st.seqIndex.find? fun (e, k, _, _) => k == x && (e == st.curEnv || st.curProved == some e)).map (·.2.2.2)).getD 0
+
+/-- The letter that the text has given the index of the sequence `x`: `n` after `Let $(x_n)$ be a sequence`. -/
+def St.indexOf (st : St) (x : Codes) : Option Codes :=
+  (st.seqIndex.find? fun (e, k, _, _) => k == x && (e == st.curEnv || st.curProved == some e)).map (·.2.2.1)
+
+/-- The state in which a reading takes `v` for a real number that nothing introduces. -/
+def St.makeNumber (st : St) (v : Codes) : St := { st with numbersMade := (st.curEnv, v) :: st.numbersMade }
 
 /-- Whether a sentence that is not read may have introduced the letter `n` (`unreadIds`, `unreadLocal`): it is then no new letter here, unless
 this sentence introduces it (`introduced`). -/
@@ -1560,6 +1583,7 @@ def _root_.Leanify.St.sayAlso (st : St) (e e' : Nat) (names : List Codes) : St :
     objSigs := alsoIn e e' names st.objSigs
     objParts := alsoIn e e' names st.objParts
     families := alsoIn e e' names st.families
+    seqIndex := alsoIn e e' names st.seqIndex
     infSeqs := (alsoIn e e' names (st.infSeqs.map fun x => (x.1, x.2, ()))).map fun x => (x.1, x.2.1)
     polys := (alsoIn e e' names (st.polys.map fun x => (x.1, x.2, ()))).map fun x => (x.1, x.2.1) }
 
@@ -1572,6 +1596,7 @@ def _root_.Leanify.St.sayNothing (st : St) (e : Nat) : St :=
     objSigs := st.objSigs.filter (·.1 != e)
     objParts := st.objParts.filter (·.1 != e)
     families := st.families.filter (·.1 != e)
+    seqIndex := st.seqIndex.filter (·.1 != e)
     infSeqs := st.infSeqs.filter (·.1 != e)
     polys := st.polys.filter (·.1 != e) }
 
@@ -2520,7 +2545,20 @@ def pairImage (f : Tm) (dom cod : Ty) (e : Tm) (t : Ty) : M (Option (Tm × Ty)) 
   pure ((← notionAt [.w w!"pair", .w w!"image", .w w!"of", .v, .w w!"under", .v] (.fn t (.fn (.fn dom cod) t'))).map fun g =>
     (.app (.app g e) f, t'))
 
-def coerce (t : Tm) (src dst : Ty) : M Tm := do
+/-- `f a₁ … aₙ`, β-reduced where `f` is a λ without a domain. -/
+def betaAll : Tm → List Tm → Tm
+  | .lam _ .tt b, a :: as => betaAll (Tm.subst a 0 b) as
+  | f, as => as.foldl .app f
+
+/-- The zero of the size of an object of the type `t`, as a function of the object, in the words of the vocabulary (`zero vector of the dimension of
+$x$`), where the objects of the type have a size. A number is no object of such a type by itself: in `$x=0$` it is this zero (`equalsNumber`). -/
+def zeroLike (t : Ty) : M (Option Tm) := do
+  if !isBase t then return none
+  pure (((← get).vocab.notions.find? fun n => n.ty == .fn t t && n.name.head? == some (.w w!"zero")).map (·.value))
+
+/-- The term `t` of the type `src` as one of the type `dst`. `scalar`: a number beside an object with a size, in a product, a sum or an order (`cx`,
+`x\ge0`), is an object of the size of a number. -/
+def coerce (t : Tm) (src dst : Ty) (scalar : Bool := false) : M Tm := do
   if src == dst then return t
   -- (`\{u,v\}` as an unordered pair)
   if let some p ← asPair t src dst then return p
@@ -2602,6 +2640,8 @@ def coerce (t : Tm) (src dst : Ty) : M Tm := do
   | none =>
     -- a real number as an element of a type of the vocabulary (its method `ofReal`)
     if isBase dst then
+      if !scalar && (← zeroLike dst).isSome then
+        fail E.finding (w!"a number stands where a vector or a matrix is asked, and nothing says of which size it is: name the object that is meant (Let $o$ be the zero vector in $\\mathbb{R}^n$.)")
       match ← method dst .ofReal with
       | some (c, _) =>
         -- (defined where the method's domain holds: a nonnegative number as an element of
@@ -2613,6 +2653,19 @@ def coerce (t : Tm) (src dst : Ty) : M Tm := do
     else kindMismatch src dst
 
 def asReal (p : Tm × Ty) : M Tm := coerce p.1 p.2 .real
+
+/-- `x=c` for an object `x` of a type `t` whose objects have a size, and a number `c`. `$x=0$` says that `x` is the zero of its size. Another number is an
+object of the size of a number, and the equation has a meaning where the difference has one (`$x^\top x=1$` for a column `x`). -/
+def equalsNumber (t : Ty) (x y : Tm × Ty) : M (Option Tm) := do
+  let some zero ← zeroLike t | return none
+  let (obj, num) := if x.2 == t then (x, y) else (y, x)
+  if obj.2 != t || num.2 == t then return none
+  let st ← get
+  let some c ← tryCatch (some <$> asReal num) (fun _ => do set st; pure none) | return none
+  if c == .num 0 then return some (.eq obj.1 (betaAll zero [obj.1]))
+  let e ← coerce c .real t true
+  let same := (st.vocab.methods.find? fun m => m.ty == t && m.op == .sub).bind (·.dom)
+  pure (some (match same with | some d => .guard (betaAll d [obj.1, e]) (.eq obj.1 e) | none => .eq obj.1 e))
 
 /-- The value of a set `\{e(v) : v\in D\}`: a number where it is one, and otherwise an object of its own type (a point
 of a set, an edge, a subset). -/
@@ -2671,14 +2724,14 @@ def arith (op : OpKey) (a b : Tm × Ty) : M (Tm × Ty) := do
   -- (of two types of the vocabulary, the one that takes the elements of the other)
   let bFirst ← if mixed then tryCatch (do discard <| coerce a.1 a.2 b.2; pure true) (fun _ => pure false) else pure false
   let t := if (← ownTy a.2) && !bFirst then a.2 else b.2
-  let x ← coerce a.1 a.2 t
-  let y ← coerce b.1 b.2 t
+  let x ← coerce a.1 a.2 t true
+  let y ← coerce b.1 b.2 t true
   let r ← callMethod t op [x, y]
   -- (a type with an inverse of its own says where division is meant, in the domain of its
   -- division: a group has no `0` to exclude)
   let ownInv := (← method t .inv).isSome
   if op == .div && !ownInv then
-    let zero ← coerce (.num 0) .real t
+    let zero ← coerce (.num 0) .real t true
     return (.guard (.not (.eq y zero)) r.1, r.2)
   return r
 
@@ -3139,8 +3192,8 @@ inductive ValueRange where
   /-- A symbol that the article defines (`For $t>0$, let $c_t\coloneqq …$`): the type of the index or the argument and the
   domain of the definition, where the letter is bound. -/
   | defined (ty : Ty) (dom : Tm)
-  /-- An infinite sequence: the natural numbers. -/
-  | nat
+  /-- An infinite sequence: the natural numbers, from the number of its first term on. -/
+  | nat (first : Nat)
   /-- A map with a domain that the article writes (`f\colon(0,\infty)\to\mathbb{R}`). -/
   | set (d : MT)
   /-- A map of a set of pairs: it does not say where one of the two letters lies. -/
@@ -3154,14 +3207,14 @@ def ValueRange.same : ValueRange → ValueRange → Bool
   | .family t n cs, .family t' n' cs' => t == t' && cs.length == cs'.length &&
       (cs.zip cs').all fun (a, b) => Math.sameTerm 32 a (MT.substId n' (.id n) 32 b)
   | .defined t d, .defined t' d' => t == t' && d == d'
-  | .nat, .nat => true
+  | .nat a, .nat b => a == b
   | .set d, .set d' => Math.sameTerm 32 d d'
   | .total t, .total t' => t == t'
   | _, _ => false
 
 /-- Whether the range says something of the letter: not the one of an infinite sequence or of a function on all real numbers. -/
 def ValueRange.says : ValueRange → Bool
-  | .nat => false
+  | .nat _ => false
   | .total t => t != .real
   | _ => true
 
@@ -3532,8 +3585,11 @@ def relTm (r : Rel) (x y : Tm × Ty) : M Tm := do
   -- an order is the type's method)
   if (← ownTy x.2) || (← ownTy y.2) then
     let t := if (← ownTy x.2) then x.2 else y.2
-    let a ← coerce x.1 x.2 t
-    let b ← coerce y.1 y.2 t
+    if r == .eq || r == .ne then
+      if let some e ← equalsNumber t x y then
+        return if r == .eq then e else match e with | .guard c p => .guard c (.not p) | p => .not p
+    let a ← coerce x.1 x.2 t true
+    let b ← coerce y.1 y.2 t true
     let hasEq := ((← get).vocab.methods.any fun m => m.ty == t && m.op == .eq)
     match r with
     | .eq => if hasEq then return (← callMethod t .eq [a, b]).1 else return .eq a b
@@ -3880,7 +3936,7 @@ def indexRange (sc : Scope) (x : Codes) : M (Option ValueRange) := do
   let here (e : Nat) : Bool := e == st.curEnv || st.curProved == some e
   match lookupLocal sc x with
   | some (_, t) =>
-    if st.infSeqs.any fun (e, k) => k == x && here e then return some .nat
+    if st.infSeqs.any fun (e, k) => k == x && here e then return some (.nat (st.firstIndex x))
     if let some (_, _, n, conds) := st.families.find? fun (e, k, _, _) => k == x && here e then
       return match t with | .fn a _ => some (.family a n conds) | _ => none
     return (st.seqs.find? (·.1 == x)).map fun (_, lo, hi) => .list lo hi
@@ -3915,7 +3971,7 @@ def argumentRange (sc : Scope) (g : Codes) (k n : Nat) (family : Bool) : M (Opti
     if let some iv ← intervalType d then
       if ty == some iv.ty then return some (.total iv.ty)
     return some (match d with
-      | .id s => if s == w!"\\mathbb{N}" then .nat else if s == w!"\\mathbb{R}" then .total .real else .set d
+      | .id s => if s == w!"\\mathbb{N}" then .nat 0 else if s == w!"\\mathbb{R}" then .total .real else .set d
       | _ => .set d)
   | none =>
     let found ← if family then lookupFam g else lookupGlob g
@@ -3983,11 +4039,13 @@ def valueDomain (sc : Scope) (vs : List Codes) (v : Codes) (uses : List MT) (bou
   | [] =>
     if let some t := ranged.head? then
       fail E.finding (w!"no term of $" ++ t.name ++ w!"$ has $" ++ v ++ w!"$ without another new letter" ++ give)
-    let nats := (found.filter fun t => match t.range with | .nat => true | _ => false).map fun t => (t.name, t.at_, t.range)
+    let nats := found.filterMap fun t => match t.range with | .nat first => some (t.at_, first) | _ => none
     if nats.isEmpty then return none
     -- (`a_{n-1}` of an infinite sequence: from the index on at which it exists)
-    let back := nats.foldl (fun b (_, e, _) => match offsetOf v e with | some k => max b (-k).toNat | none => b) 0
-    return some { base := .set (.id w!"\\mathbb{N}"), conds := if back == 0 then [] else [.chain (.id v) [(.ge, .num back)]] }
+    let back := nats.foldl (fun b (e, first) => match offsetOf v e with | some k => max b ((first : Int) - k).toNat | none => b) 0
+    -- (`a_{n^2}` of a sequence `(a_n)_{n\ge1}`)
+    let more := nats.filterMap fun (e, first) => if (offsetOf v e).isSome || first == 0 then none else some (MT.chain (.num first) [(.le, e)])
+    return some { base := .set (.id w!"\\mathbb{N}"), conds := (if back == 0 then [] else [.chain (.id v) [(.ge, .num back)]]) ++ more }
   | _ =>
     if let some (x, _, _) := own.find? fun (_, _, r) => match r with | .tuples => true | _ => false then
       fail E.finding (w!"$" ++ x ++ w!"$ is defined on a set of pairs, or its domain at one argument depends on another" ++ give)
@@ -4481,6 +4539,84 @@ def seqTermVar (sc : Scope) (m : MT) : M (Option Codes) := do
   if (lookupLocal sc i).isSome || (← lookupGlob i).isSome then return none
   pure (some i)
 
+/-- The numbers of the terms of a sequence that begins with the term number `first`, a condition on `.loc 0`. -/
+def termNumber (first : Nat) : Tm :=
+  let nat : Tm := .app (.prim .isNat) (.loc 0)
+  if first == 0 then nat else .and nat (.le (.num first) (.loc 0))
+
+/-- The number of the first term of a sequence written by its terms, `(a_n^2)` (`Compile.subjTerm`): the greatest one of its sequences. -/
+def firstOfTerms (sc : Scope) (n : Codes) (m : MT) : M Nat := do
+  let st ← get
+  let firsts := (MT.valueTerms n 64 m).filterMap fun u => match u with
+    | .sub (.id x) _ => if (lookupLocal sc x).isSome then some (st.firstIndex x) else none
+    | _ => none
+  pure (firsts.foldl max 0)
+
+/-- A sequence written by its terms, as `Compile.subjTerm` makes it: the number of its first term. -/
+def writtenByTerms (t : Tm) : Option Nat := match t with
+  | .lam .real .tt (.cases c _ (.num 0)) => match c with
+    | .app (.prim .isNat) (.loc 0) => some 0
+    | .and (.app (.prim .isNat) (.loc 0)) (.le (.num k) (.loc 0)) => some k
+    | _ => none
+  | _ => none
+
+/-- The relations that say something of the terms themselves, not of a sequence as a whole (`a_n\to a`, `a_n\sim b_n`). -/
+def aboutTerms (r : Rel) : Bool := match r with
+  | .eq | .ne | .lt | .le | .gt | .ge | .mem | .nmem | .subset | .supset | .psubset | .psupset | .dvd | .ndvd | .equiv => true
+  | _ => false
+
+/-- A letter that nothing introduces is a number where a formula has it as one. As a side of an equation with a matrix, a vector, a complex number, a set
+or an element (`$AB=I$`, `$x=c$` for a vector `x`), and in a set of such objects (`$u\in\mathbb{R}^3$`), it is not defined. -/
+def loneNumbers (sides : List MT) (rels : List Rel) (tys : List Ty) : M Unit := do
+  let st ← get
+  if st.numbersMade.isEmpty then return
+  let made (m : MT) (t : Ty) : Option Codes := match m with
+    | .id v => if t == .real && (st.numbersMade.any fun (e, k) => k == v && (e == st.curEnv || st.curProved == some e)) then some v else none
+    | _ => none
+  let ss := sides.zip tys
+  for (((a, s), (b, t)), r) in (ss.zip (ss.drop 1)).zip rels do
+    if r == .mem || r == .nmem then
+      if let (some v, .fn e .prop) := (made a s, t) then
+        if e != .real && (← intervalOf e).isNone then fail E.undefined v
+      continue
+    let other : Option (Codes × Ty) := match made a s, made b t with
+      | some v, none => some (v, t)
+      | none, some v => some (v, s)
+      | _, _ => none
+    match other with
+    | some (v, .base _) | some (v, .tcon _) | some (v, .tapp _ _) | some (v, .tvar _) | some (v, .fn _ .prop) => fail E.undefined v
+    | _ => pure ()
+
+/-- The terms `a_n` of a side of a relation, as pairs `(a, n)`, of which it uses the values: not those in a limit, a supremum or a set, which are
+about the sequence as a whole. -/
+def openTerms : Nat → MT → List (Codes × Codes)
+  | 0, _ => []
+  | f + 1, m => match m with
+    | .sub (.id x) (.id n) => [(x, n)]
+    | .add x y | .minus x y | .mul x y | .div x y | .frac x y | .sup x y => openTerms f x ++ openTerms f y
+    | .neg x | .abs x => openTerms f x
+    | .minm xs | .maxm xs => if xs.length < 2 then [] else xs.flatMap (openTerms f)
+    | .app (.id h) xs => if h.head? == some 64 then [] else xs.flatMap (openTerms f)
+    | _ => []
+
+/-- A term `a_n` in a relation, of a sequence or a family of the text, whose index nothing binds: the sentence does not say for which `n` it holds. -/
+def openTerm (sc : Scope) (sides : List MT) : M (Option (Codes × Codes)) := do
+  let st ← get
+  if st.infSeqs.isEmpty && st.families.isEmpty then return none
+  let here (e : Nat) : Bool := e == st.curEnv || st.curProved == some e
+  let own (x : Codes) : Bool := (lookupLocal sc x).isSome &&
+    (st.infSeqs.any (fun (e, k) => k == x && here e) || st.families.any fun (e, k, _, _) => k == x && here e)
+  for (x, n) in sides.flatMap (openTerms 32) do
+    if own x && (lookupLocal sc n).isNone && (lookupLocal sc (x ++ [95] ++ n)).isNone then
+      if (← lookupGlob n).isNone then return some (x, n)
+  pure none
+
+/-- The finding about such a term. -/
+def openTermText (x n : Codes) : Codes :=
+  let v := w!"$" ++ n ++ w!"$"
+  w!"nothing says for which " ++ v ++ w!" the statement about $" ++ x ++ w!"_" ++ n ++ w!"$ holds: write for all " ++ v ++ w!", for some " ++ v ++
+    w!", or introduce " ++ v ++ w!" before (Let $" ++ n ++ w!"\\ge1$ be an integer.)"
+
 /-- Whether the letter `n` of a sequence names also a number that the result defines (`let $a=\lim_{n\to\infty}a_n$`). -/
 def definedBeside (sc : Scope) (n : Codes) : M Bool := do
   let some (i, g) ← lookupGlob n | return false
@@ -4496,11 +4632,6 @@ def limitOfOwnLetter (sc : Scope) (l : MT) : M Bool := do
   if !(st.infSeqs.any fun (e, k) => k == n && (e == st.curEnv || st.curProved == some e)) then return false
   if (lookupLocalTy (· == .real) sc n).isSome || (← definedBeside sc n) then return false
   pure (match lookupLocal sc n with | some (_, .fn _ _) => true | _ => false)
-
-/-- `f a₁ … aₙ`, β-reduced where `f` is a λ without a domain. -/
-def betaAll : Tm → List Tm → Tm
-  | .lam _ .tt b, a :: as => betaAll (Tm.subst a 0 b) as
-  | f, as => as.foldl .app f
 
 /-- `x\in e` for an object `e` that is no set and has elements in the words of the vocabulary, `element of
 $e$` (an unordered pair, `v\in e` for an edge `e`; a multiset): what these words say of `x`. `none` for an
@@ -5033,13 +5164,37 @@ def productTerm (T : Scope → PF → MT → M (Tm × Ty)) (sc : Scope) (pf : PF
           pure (here :: (← steps b more))
       let ms ← steps x rs
       return some (← T sc pf (match ms with | [one] => one | _ => .conj ms))
+    -- (`$(a,b)=1$`: the greatest common divisor)
+    let pair (m : MT) : Option (MT × MT) := match m with | .tuple [a, b] | .ival a b true true => some (a, b) | _ => none
+    match pair x, rs with
+    | some _, [(.eq, .num n)] =>
+      fail E.finding (w!"a pair or an open interval is no number; if the greatest common divisor is meant, write $\\gcd(a,b)=" ++ (Nat.toDigits 10 n).map Char.toNat ++ w!"$")
+    | _, _ => pure ()
+    -- (`$x\ne y\ne z$`)
+    if (rs.zip (rs.drop 1)).any fun (a, b) => a.1 == .ne && b.1 == .ne then
+      fail E.finding w!"$x\\ne y\\ne z$ does not say whether $x=z$ may hold: write $x\\ne y$ and $y\\ne z$, or that $x$, $y$ and $z$ are pairwise distinct"
+    -- (`a_n=O(1)`: of the sequence as a whole)
+    let estimate (m : MT) : Bool := match m with | .app (.id [79]) _ | .app (.id [111]) _ => true | _ => false
+    if rs.all fun r => aboutTerms r.1 && !estimate r.2 then
+      if let some (a, n) ← openTerm sc (x :: rs.map (·.2)) then fail E.finding (openTermText a n)
+    -- (`$(a_n)<(b_n)$`, `$a>0$` of a sequence `(a_n)`: a sequence is no function on the line)
+    if rs.any fun r => [Rel.lt, .le, .gt, .ge].contains r.1 then
+      let st ← get
+      for s in x :: rs.map (·.2) do
+        if let .id k := s then
+          if (st.infSeqs.any fun (e, a) => a == k && (e == st.curEnv || st.curProved == some e)) && (match lookupLocal sc k with | some (_, .fn _ _) => true | _ => false) then
+            fail E.finding (w!"$" ++ k ++ w!"$ is a sequence: write the relation of its terms ($" ++ k ++ w!"_n>0$ for all $n$)")
   | _ => pure ()
   match m with
   | .app (.id h) [_] =>
+    if h == w!"@twosigns" then
+      fail E.finding w!"the signs $\\pm$ do not say here whether one of the two statements holds or both do: write them out ($x=1$ or $x=-1$)"
     if h == w!"@slashmul" then
       fail E.finding w!"a product after a slash does not say what is below it: write $x/(2y)$ or $\\frac{x}{2y}$, or $\\frac{x}{2}y$"
     if h == w!"@openarg" then
       fail E.finding w!"a function name before a product does not say what it applies to: write $\\log(xy)$ or $(\\log x)y$"
+    if h == w!"@openquot" then
+      fail E.finding w!"a function name before a quotient does not say what it applies to: write $\\log(x/y)$ or $\\frac{\\log x}{y}$"
     if h == w!"@fninv" then
       fail E.finding w!"the exponent $-1$ of a function name is read as the inverse function by some and as the reciprocal by others: write $\\arcsin(x)$ or $\\frac{1}{\\sin(x)}$"
     if h == w!"@opchain" then
@@ -6751,8 +6906,10 @@ def term : Nat → Scope → PF → MT → M (Tm × Ty)
       if let (.id op, [.id v, lo, hi, body]) := (hd, args) then
         if op == w!"@bigcap" || op == w!"@bigcup" then
           if (lookupLocal sc v).isSome then fail E.shadow v
-          let l ← asReal (← term f sc none lo)
           let hiInf := match hi with | .id h => h == w!"\\infty" | _ => false
+          -- (`\bigcap_n U_n` of a sequence `(U_n)_{n\ge1}`: of its terms)
+          let first ← match lo with | .num 0 => if hiInf then firstOfTerms sc v body else pure 0 | _ => pure 0
+          let l ← asReal (← term f sc none (if first == 0 then lo else .num first))
           let h ← if hiInf then pure none else some <$> asReal (← term f sc none hi)
           let (bt, bty) ← term f ((v, .real) :: sc) none body
           let .fn x .prop := bty | fail E.type
@@ -7126,15 +7283,21 @@ def term : Nat → Scope → PF → MT → M (Tm × Ty)
             | some (_, .fn a .prop) => pure (if isBase a || a.bound then some a else none)
             | _ => pure none
           | _ => pure none
-        -- (a set of elements of a type that the article binds, `\exists e\in E(P)`, `\forall v\in N(u)`)
+        -- (a set of elements of a type that the article binds, `\exists e\in E(P)`, `\forall v\in N(u)`, or of a type of the vocabulary, `\forall
+        -- y\in\mathbb{R}^n`)
         let elTy : Option Ty ← match elTy with
           | some a => pure (some a)
           | none => do
             let st0 ← get
-            if st0.tyVars.isEmpty || (Math.aloneOf marked).2 then pure none else
+            let rec numbers : MT → Bool
+              | .id _ | .interval .. | .ival .. | .tuple _ | .finset _ => true
+              | .setOf _ d _ => numbers d
+              | _ => false
+            let objects : Bool := !st0.vocab.types.isEmpty && !numbers dom
+            if (st0.tyVars.isEmpty && !objects) || (Math.aloneOf marked).2 then pure none else
             tryCatch (do
                 match (← term f sc none dom).2 with
-                | .fn a .prop => if a.bound then pure (some a) else do set st0; pure none
+                | .fn a .prop => if a.bound || (objects && isBase a && (← ownTy a)) then pure (some a) else do set st0; pure none
                 | _ => do set st0; pure none) fun _ => do set st0; pure none
         if let some a := elTy then
           let (d, _) ← term f sc none dom
@@ -7741,7 +7904,7 @@ where
         let dimLike : Bool := match e with
           | .id _ | .num _ | .add _ _ | .minus _ _ => true
           | _ => false
-        if r == w!"\\mathbb{R}" && dimLike then
+        if r == w!"\\mathbb{R}" && dimLike && (Math.markedSet (.sup b e)).isNone then
           let rn := (← get).vocab.notions.find? fun n =>
             (n.name.filterMap fun p => match p with | .w w => some w | _ => none) == [w!"set", w!"of", w!"vectors", w!"in"]
           if let some n := rn then
@@ -7917,6 +8080,8 @@ where
         let a ← term f sc none e
         applyAll (.glob h) g.ty g.doms [a]
       | none =>
+      -- (`\mathbb{R}^+` that the article does not define)
+      if let some msg := Math.markedSet (.sup b e) then fail E.finding msg
       -- `(x-1)^+`, `f(x)^-`: the positive (negative) part of a value that is not a name,
       -- `\max\{x-1,0\}` (`\max\{-f(x),0\}`); a name with `+` or `-` as superscript,
       -- `R^+`, is a name of its own
@@ -8180,6 +8345,13 @@ where
         if op == w!"\\cup" then .or p q
         else if op == w!"\\cap" then (if isTrue p then q else .and p q)
         else (if isTrue p then .not q else .and p (.not q))
+      -- (`A\setminus\{0\}`, `A\cap\{0\}` for a set of vectors or of matrices: without the zeros, the zeros alone)
+      let zeros (p q : Tm × Ty) : M (Tm × Ty) := do match p.2, q with
+        | .fn t .prop, (.lam .real .tt (.eq (.loc 0) (.num 0)), .fn .real .prop) => match ← zeroLike t with
+          | some z => pure (.lam t .tt (.eq (.loc 0) (betaAll z [.loc 0])), p.2)
+          | none => pure q
+        | _, _ => pure q
+      let (a, b) ← if op == w!"\\setminus" || op == w!"\\cap" then (do pure (← zeros b a, ← zeros a b) : M ((Tm × Ty) × (Tm × Ty))) else pure (a, b)
       -- (a set of numbers beside a set of points of an interval type: the points in it)
       let (a, b) ← (do
         if a.2 == b.2 then return (a, b)
@@ -8297,6 +8469,7 @@ where
         set st0
       let ts ← (x :: rest.map (·.2)).mapM (term f sc pf)
       let rels := rest.map (·.1)
+      loneNumbers (x :: rest.map (·.2)) rels (ts.map (·.2))
       -- (`$f=g$` of two functions on `D`, `$f\equiv0$`: at every point of `D`)
       if let ([p, q], [(r, y)]) := (ts, rest) then
         if let some t ← fnEquation (member f) sc r x p y q then return (t, .prop)
@@ -8634,7 +8807,9 @@ where
                 | _ => pure false
               if unbound then return (.loc j, sty)
               let a ← asReal (← term f sc none i)
-              return (.guard (.app (.prim .isNat) a) (.app (.loc j) a), et)
+              let first := st.firstIndex key
+              let exists_ : Tm := if first == 0 then .app (.prim .isNat) a else .and (.app (.prim .isNat) a) (.le (.num first) a)
+              return (.guard exists_ (.app (.loc j) a), et)
         -- `a_k` for a family `a` that the result binds for the indices of a set (`For every
         -- integer $n$ let $a_n$ be …`): its member at `k`, defined where `k` is an index;
         -- `(a_n)` with an index bound nowhere is the family
@@ -8754,6 +8929,9 @@ where
           | .chain (.id v) [(.gt, .num c)] => some (v, c + 1)
           | .chain (.id v) [(.mem, .id n)] => if n == w!"\\mathbb{N}" || n == w!"\\mathbb{N}_0" then some (v, 0) else none
           | _ => none
+        -- (`\sup a_n` of a sequence)
+        if let (.bound isSup (.id a), .id n) := (b, i) then
+          fail E.finding (w!"write the index below the sign: $\\" ++ (if isSup then w!"sup" else w!"inf") ++ w!"_{" ++ n ++ w!"\\ge1}" ++ a ++ w!"_" ++ n ++ w!"$")
         let some (v, c) := range
           | fail E.finding w!"a subscript on a formula, such as $(B_k)_L$: name the quantity (Set $C_k\\coloneqq …$) and subscript the name"
         let st ← get

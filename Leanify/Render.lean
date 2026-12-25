@@ -799,8 +799,23 @@ where
   trimComma (pre : String) : String :=
     if pre.endsWith ",\\ " then (pre.dropEnd 2).toString else pre
 
-/-- The reading of a term. -/
-def Tm.tex (cs gs : List String) (ls : List String) (t : Tm) : String := t.eraseAt.texTop cs gs ls
+/-- How many variables a term binds one inside the other. -/
+def Tm.depth : Tm → Nat
+  | .lam _ d b => max d.depth b.depth + 1
+  | .all _ b | .ex _ b | .the _ b => b.depth + 1
+  | .app x y | .add x y | .sub x y | .mul x y | .div x y | .eq x y | .lt x y | .le x y | .and x y | .or x y | .imp x y | .iff x y
+  | .guard x y => max x.depth y.depth
+  | .neg x | .abs x | .powNat x _ | .not x => x.depth
+  | .cases c v r => max c.depth (max v.depth r.depth)
+  | _ => 0
+
+/-- The reading of a term. The letters of its variables are not those of the definitions that it names (`x` for `Let $x=1$.`): the names begin at
+the first letter from which on none is taken. -/
+def Tm.tex (cs gs : List String) (ls : List String) (t : Tm) : String :=
+  let taken := ((t.globs.map (gs.getD · "")).filter varNames.contains).eraseDups
+  let free (s : Nat) : Bool := (List.range t.depth).all fun k => !taken.contains (varNames.getD (ls.length + s + k) "")
+  let start := if taken.isEmpty then 0 else ((List.range varNames.length).find? free).getD 0
+  t.eraseAt.texTop cs gs (ls ++ List.replicate start "?")
 
 /-- A phrase as text: words separated by spaces, hyphens joined (`left-tail`). -/
 def phraseText (ws : List Codes) : String :=

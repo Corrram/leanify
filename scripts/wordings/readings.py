@@ -85,6 +85,15 @@ def quants(s):
     return n
 
 
+def split(s, sep):
+    """The parts of s between the separators at the top level. What stands behind a quantifier belongs to it."""
+    ps = top(s, sep)
+    for i, p in enumerate(ps[:-1]):
+        if quants(p):
+            return ps[:i] + [sep.join(ps[i:])]
+    return ps
+
+
 def head(s):
     """`Q v∈T[ with C], B` as (T, C or None, B). A condition that is itself quantified takes as many commas as it has quantifiers."""
     ps = top(s, ",\\ ")
@@ -210,15 +219,15 @@ def tree(s, env=None, k=0):
             return ("all", T, imp(conj(cs), b)) if b != ("top",) else b
         return ("ex", T, mk([cs, b]))
     for sep, name in (("\\Leftrightarrow ", "iff"), ("\\Rightarrow ", "imp")):
-        ps = top(s, sep)
+        ps = split(s, sep)
         if len(ps) > 1:
             if name == "imp":
                 return imp(cond(ps[0], env, k), tree(sep.join(ps[1:]), env, k))
             return ("iff",) + tuple(tree(p, env, k) for p in ps)
-    ps = top(s, "\\lor ")
+    ps = split(s, "\\lor ")
     if len(ps) > 1:
         return ("or", frozenset(tree(p, env, k) for p in ps))
-    ps = top(s, "\\land ")
+    ps = split(s, "\\land ")
     if len(ps) > 1:
         return mk([tree(p, env, k) for p in ps])
     if s.startswith("\\neg "):

@@ -1252,6 +1252,271 @@ Let $f$ and $g$ be functions on $\mathbb{R}$. Then $fg(2)>0$.
 Let $f$ and $g$ be functions on $\mathbb{R}$ and let $x$ be a real number. Then $(f+g)(x+1)>0$.
 ! can be its argument or a factor
 
+# Terms of a sequence
+
+Let $(a_n)$ be a sequence of real numbers with $a_n>0$. Then $a_1>0$.
+= Let $(a_n)$ be a sequence of real numbers with $a_n>0$ for all $n$. Then $a_1>0$.
+
+Let $(a_n)$ be a sequence of real numbers. Suppose that $a_n\ge1$. Then $a_2\ge1$.
+= Let $(a_n)$ be a sequence of real numbers. Suppose that $a_n\ge1$ for all $n$. Then $a_2\ge1$.
+
+Let $(a_n)$ be a sequence of positive real numbers. Then $a_n^2>0$.
+= Let $(a_n)$ be a sequence of positive real numbers. Then $a_n^2>0$ for all $n$.
+
+Let $(a_n)$ be a sequence of real numbers with $a_n\le a_{n+1}$. Then $a_1\le a_2$.
+= Let $(a_n)$ be a sequence of real numbers with $a_n\le a_{n+1}$ for all $n$. Then $a_1\le a_2$.
+
+Let $(a_n)$ and $(b_n)$ be sequences of real numbers. If $a_n\le b_n$ for all $n$, then $a_1\le b_1$.
+= Let $(a_n)$ and $(b_n)$ be sequences of real numbers. Suppose that $a_n\le b_n$. Then $a_1\le b_1$.
+
+Let $(a_n)$ be a sequence of real numbers. Then $a_m\ge a_n$.
+! nothing says for which $m$ and $n$ this statement holds
+
+Let $(a_n)$ be a sequence of real numbers. If $a_n>0$, then $a_1>0$.
+! nothing says for which $n$ the statement about $a_n$ holds
+
+Let $(a_n)$ be a sequence of real numbers. Then $a_n>0$ or $a_n\le0$.
+! nothing says for which $n$ the statement about $a_n$ holds
+
+# Signs
+
+Let $x$ be a real number. If $x=\pm1$, then $x^2=1$.
+= Let $x$ be a real number. If $x=1$ or $x=-1$, then $x^2=1$.
+
+Let $x$ be a real number. If $x\ne\pm1$, then $x^2\ne1$.
+= Let $x$ be a real number. If $x\ne1$ and $x\ne-1$, then $x^2\ne1$.
+
+Let $x$ be a real number. If $\pm x\le1$, then $|x|\le1$.
+= Let $x$ be a real number. If $x\le1$ and $-x\le1$, then $|x|\le1$.
+
+Let $x$ and $y$ be real numbers. If $x=\pm y$, then $x^2=y^2$.
+= Let $x$ and $y$ be real numbers. If $x=y$ or $x=-y$, then $x^2=y^2$.
+
+# Equations after for
+
+Let $x$ be a real number. Then $x^2=1$ for $x=1$.
+= Let $x$ be a real number. If $x=1$, then $x^2=1$.
+
+Let $a$ be a real number. For $a=1$, we have $a^2=1$.
+= Let $a$ be a real number. If $a=1$, then $a^2=1$.
+
+Let $x$ be a real number. Then $x^2\le4$ for $x=1$ and $x=2$.
+= Let $x$ be a real number. Then $x^2\le4$ for $x\in\{1,2\}$.
+
+We have $x^2\le4$ for $x=1$ and $x=2$.
+= We have $x^2\le4$ for all $x\in\{1,2\}$.
+
+Let $x$ be a real number. Then $x^2\le4$ for $x=1$ or $x=2$.
+! or
+
+Let $x$ and $y$ be real numbers. Then $x^2+y^2\ge\frac12$ for $x+y=1$.
+= Let $x$ and $y$ be real numbers. If $x+y=1$, then $x^2+y^2\ge\frac12$.
+
+Let $x$ be a real number. Then $x^2=1$ whenever $x=1$.
+= Let $x$ be a real number. If $x=1$, then $x^2=1$.
+
+# Several ranges behind a statement
+
+Let $a$ and $b$ be real numbers. Then $a+b>2$ for $a>1$ and $b>1$.
+= Let $a$ and $b$ be real numbers. If $a>1$ and $b>1$, then $a+b>2$.
+
+We have $a+b>2$ for $a>1$ and $b>1$.
+= For all real numbers $a>1$ and $b>1$, we have $a+b>2$.
+
+Let $n$, $x$ and $y$ be real numbers. Then $x>0$ for $n>1$ and $y>0$.
+! y
+
+We have $x^2>0$ for all $x<0$ and all $x>1$.
+! two phrases introduce $x$
+
+Let $x$ be a real number. Then $x^2>1$ for $x>1$. Moreover, $x^2\ge0$.
+= Let $x$ be a real number. If $x>1$, then $x^2>1$. We have $x^2\ge0$.
+
+# Values other than zero
+
+Let $x\in\mathbb{R}\setminus\{0\}$. Then $x^2>0$.
+= Let $x\in\mathbb{R}$ with $x\ne0$. Then $x^2>0$.
+
+For every nonzero $x\in\mathbb{R}$ we have $x^2>0$.
+= For every $x\in\mathbb{R}$ with $x\ne0$ we have $x^2>0$.
+
+Let $x\in\mathbb{R}$ be nonzero. Then $x^2>0$.
+= Let $x\in\mathbb{R}$ with $x\ne0$. Then $x^2>0$.
+
+# Conditions of an object
+
+Fix $x\in\mathbb{R}$ with $x>1$. Then $x^2>1$.
+= Let $x\in\mathbb{R}$ with $x>1$. Then $x^2>1$.
+
+Fix $x\in\mathbb{R}$ satisfying $x>1$. Then $x^2>1$.
+= Let $x\in\mathbb{R}$ with $x>1$. Then $x^2>1$.
+
+Every integer $n$ such that $n>1$ satisfies $n^2>1$.
+= For every integer $n$ with $n>1$, we have $n^2>1$.
+
+If $n$ is an integer such that $n>1$, then $n^2>1$.
+= For every integer $n$ with $n>1$, we have $n^2>1$.
+
+Let $x$ be a real number. If $x>1$ or $x<-1$, we have $x^2>1$.
+= Let $x$ be a real number. If $x>1$ or $x<-1$, then $x^2>1$.
+
+# Functions given by their signature
+
+For all $f\colon\mathbb{R}\to\mathbb{R}$ with $f(0)>0$, we have $f(0)^2>0$.
+= For all functions $f\colon\mathbb{R}\to\mathbb{R}$ with $f(0)>0$, we have $f(0)^2>0$.
+
+There is $f\colon\mathbb{R}\to\mathbb{R}$ with $f(0)>0$.
+= There is a function $f\colon\mathbb{R}\to\mathbb{R}$ with $f(0)>0$.
+
+Let $f,g\colon\mathbb{R}\to\mathbb{R}$ with $f(0)>g(0)$. Then $f(0)-g(0)>0$.
+= Let $f$ and $g$ be functions from $\mathbb{R}$ to $\mathbb{R}$ with $f(0)>g(0)$. Then $f(0)-g(0)>0$.
+
+If $f\colon\mathbb{R}\to\mathbb{R}$ is convex, then $2f(0)\le f(1)+f(-1)$.
+= Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. If $f$ is convex, then $2f(0)\le f(1)+f(-1)$.
+
+Let $f\colon\mathbb{R}\to\mathbb{R}$, $f(x)=x^2$. Then $f(2)=4$.
+= Define $f\colon\mathbb{R}\to\mathbb{R}$ by $f(x)\coloneqq x^2$. Then $f(2)=4$.
+
+Let $f\colon\mathbb{R}\to\mathbb{R}$, $x\mapsto x^2$. Then $f(2)=4$.
+= Define $f\colon\mathbb{R}\to\mathbb{R}$ by $f(x)\coloneqq x^2$. Then $f(2)=4$.
+
+Let $a\in\mathbb{R}$ and $a\coloneqq2$. Then $a^2=4$.
+! a
+
+# Letters defined again
+
+Let $a$ and $b$ be real numbers. Let $a=2b$. Then $a+b=3b$.
+= Let $a$ and $b$ be real numbers with $a=2b$. Then $a+b=3b$.
+
+# Links
+
+Let $x$ be a real number. Then $x^2>1$ if $x>1$, so $x^3>1$.
+! consequence
+
+If $x\in\mathbb{R}^n$, then $\|x\|\ge0$.
+= Let $x\in\mathbb{R}^n$. Then $\|x\|\ge0$.
+
+# Conditions behind a statement
+
+Let $x\in\mathbb{R}^n$. Then $\|2x\|=2$ whenever $\|x\|=1$.
+= Let $x\in\mathbb{R}^n$. If $\|x\|=1$, then $\|2x\|=2$.
+
+Suppose that $u\in\mathbb{R}^3$ and $\|u\|=1$. Then $\|2u\|=2$.
+= Let $u\in\mathbb{R}^3$ with $\|u\|=1$. Then $\|2u\|=2$.
+
+Let $x\in\mathbb{R}$. Then $x+1>0$ for $x>0$ and $x+1<0$ for $x<-1$.
+= Let $x\in\mathbb{R}$. If $x>0$, then $x+1>0$. If $x<-1$, then $x+1<0$.
+
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Then $f(x)=2$ for $x=1$ and $f(x)=3$ for $x=2$.
+= Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Then $f(x)=2$ for all $x\in\{1\}$. We have $f(x)=3$ for all $x\in\{2\}$.
+
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function, and let $x\in\mathbb{R}$. Then $f(x)>0$ whenever $x>1$, and $f(0)=0$.
+= Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function, and let $x\in\mathbb{R}$. If $x>1$, then $f(x)>0$. We have $f(0)=0$.
+
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function, and let $x\in\mathbb{R}$. Then $f(x)>0$ whenever $x>1$ and $f(0)=0$.
+= Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function, and let $x\in\mathbb{R}$. If $x>1$ and $f(0)=0$, then $f(x)>0$.
+
+If $n>2$, then $n^2>4$ for all integers $n$.
+= For all integers $n$, if $n>2$, then $n^2>4$.
+
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. If $f(x)>0$, then $f(x)^2>0$ for all $x\in\mathbb{R}$.
+= Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. For all $x\in\mathbb{R}$, if $f(x)>0$, then $f(x)^2>0$.
+
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. If $f(x)=x^2$, then $f$ is convex.
+! x
+
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Suppose that $f(-x)=f(x)$. Then $f(1)=f(-1)$.
+! x
+
+# Formulas with two meanings
+
+Let $x>1$ and $y>1$. Then $\log x/y<x$.
+! log
+
+Let $x$, $y$ and $z$ be real numbers. Suppose that $x\ne y\ne z$. Then $x\ne y$.
+! ne
+
+Let $x\in\mathbb{R}^+$. Then $x\ge0$.
+! mathbb{R}
+
+Let $a$ and $b$ be integers with $(a,b)=1$. Then $a$ and $b$ are coprime.
+! gcd
+
+# Lists of letters
+
+Let $a,b$ and $c$ be real numbers. Then $a^2+b^2+c^2\ge0$.
+= Let $a$, $b$ and $c$ be real numbers. Then $a^2+b^2+c^2\ge0$.
+
+Let $x$ be any real number. Then $x^2\ge0$.
+= Let $x$ be a real number. Then $x^2\ge0$.
+
+Let $x>0$ be arbitrary. Then $x^2>0$.
+= Let $x>0$. Then $x^2>0$.
+
+Let $A$ be a set of real numbers. If $x\in A$ with $x>0$, then $x^2>0$.
+= Let $A$ be a set of real numbers. For every $x\in A$ with $x>0$, we have $x^2>0$.
+
+# Functions with their values
+
+Let $f\colon\mathbb{R}\to\mathbb{R}$, where $f(x)=x^2$. Then $f(2)=4$.
+= Define $f\colon\mathbb{R}\to\mathbb{R}$ by $f(x)\coloneqq x^2$. Then $f(2)=4$.
+
+Consider the function $f\colon\mathbb{R}\to\mathbb{R}$, $f(x)=x^2$. Then $f(2)=4$.
+= Define $f\colon\mathbb{R}\to\mathbb{R}$ by $f(x)\coloneqq x^2$. Then $f(2)=4$.
+
+Define $f\colon\mathbb{R}\to\mathbb{R}$, $f(x)=x^2$. Then $f(2)=4$.
+= Define $f\colon\mathbb{R}\to\mathbb{R}$ by $f(x)\coloneqq x^2$. Then $f(2)=4$.
+
+Let $f\colon\mathbb{R}\to\mathbb{R}$ and $f(x)\coloneqq x^2$. Then $f(2)=4$.
+= Define $f\colon\mathbb{R}\to\mathbb{R}$ by $f(x)\coloneqq x^2$. Then $f(2)=4$.
+
+# Matrices
+
+Every $n\times n$ matrix $A$ with $\det A=1$ satisfies $\det A\ne0$.
+= Let $A$ be an $n\times n$ matrix with $\det A=1$. Then $\det A\ne0$.
+
+Suppose that $A$ and $B$ are $n\times n$ matrices with $\det A=\det B$. Then $\det A-\det B=0$.
+= Let $A$ and $B$ be $n\times n$ matrices with $\det A=\det B$. Then $\det A-\det B=0$.
+
+Let $n$ be a positive integer and let $A$ be an $n\times n$ matrix satisfying $\det A=1$. Then $\det A\ne0$.
+= Let $n$ be a positive integer and let $A$ be an $n\times n$ matrix with $\det A=1$. Then $\det A\ne0$.
+
+# Restatements of the last clause
+
+Let $x$ be a real number. If $x>2$, then $x^2>4$, so $x^2$ is large, that is, $x^2>3$.
+= Let $x$ be a real number. If $x>2$, then $x^2>4$. If $x>2$, then $x^2>3$.
+
+Let $x$ be a real number. Then $x^2\ge0$, so $x^2$ is never negative, that is, $x^2\ge0$.
+= Let $x$ be a real number. Then $x^2\ge0$.
+
+Let $x$ be a real number. Then $x^2>1$ whenever $x>1$, hence $x^3>1$.
+! put it first
+
+Let $x$ be a real number. Then $x^2>1$ for $x>1$, and hence $x^3>1$.
+! put it first
+
+# Proofs in a section of their own
+
+\begin{theorem}\label{main}
+Let $x>1$. Then $x^2>1$.
+\end{theorem}
+\begin{lemma}\label{aux}
+Let $a>0$. Then $a^2>0$.
+\end{lemma}
+\subsection{Proof of Theorem~\ref{main}}
+\begin{proof}
+We have $x^2>x$. Hence $x^2>1$.
+\end{proof}
+= \begin{theorem}\label{main}
+Let $x>1$. Then $x^2>1$.
+\end{theorem}
+\begin{lemma}\label{aux}
+Let $a>0$. Then $a^2>0$.
+\end{lemma}
+\begin{proof}[Proof of Theorem~\ref{main}]
+We have $x^2>x$. Hence $x^2>1$.
+\end{proof}
+
 #vocab types
 
 Let $f$ be a real Schwartz function on the line. Then $f$ is Lebesgue integrable on the line.
@@ -1262,3 +1527,8 @@ Let $C$ be a category. Let $X\in C$. Let $Y\in C$. Let $f\colon Y\to X$ be a mor
 
 Let $C$ be a category. Let $X\in C$. Let $Y\in C$. Let $f\colon Y\to X$ be a morphism. Let $Z\in C$. Let $g\colon Z\to X$ be a morphism. Let $S$ be a sieve on $X$. The sieve generated by $f$ and $g$ is contained in $S$ if and only if $f$ belongs to $S$ and $g$ belongs to $S$.
 = Let $C$ be a category. Let $X\in C$. Let $Y\in C$. Let $f\colon Y\to X$ be a morphism. Let $Z\in C$. Let $g\colon Z\to X$ be a morphism. Let $S$ be a sieve on $X$. The sieve generated by $f$ and $g$ is contained in $S$ if and only if $f$ is belonging to $S$ and $g$ is belonging to $S$.
+
+#vocab graphs
+
+Let $G=(V,E)$ be a graph with $|V|=3$. Then $|V|>2$.
+= Let $G=(V,E)$ be a graph. Suppose that $|V|=3$. Then $|V|>2$.

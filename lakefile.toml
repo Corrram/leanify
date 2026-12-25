@@ -898,6 +898,13 @@ srcDir = "tests"
 globs = ["NaturalDefinitions.+"]
 
 [[lean_lib]]
+# What a sentence says of its objects: vectors and matrices, terms of a sequence, conditions at the
+# end, functions with their values. `Statements.lean` compares claims with statements in Mathlib's words.
+name = "NaturalObjects"
+srcDir = "tests"
+globs = ["NaturalObjects.+"]
+
+[[lean_lib]]
 # Wordings that readers take in two ways: each has a finding that names the edit.
 name = "NaturalRefused"
 srcDir = "tests"

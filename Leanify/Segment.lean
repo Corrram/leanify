@@ -210,6 +210,10 @@ structure St where
   and the number of items so far. -/
   items : List Nat := []
   itemCount : Nat := 0
+  /-- The result that the section is the proof of (`\subsection{Proof of Theorem~\ref{l}}`), up to the next sectioning command. -/
+  secTarget : Codes := []
+  /-- The last result has its proof, or stands before the section. -/
+  proved : Bool := false
   deriving Inhabited, Lean.ToExpr
 
 /-- The label of a proof that is a section (`\subsection{Proof of Theorem~\ref{l}}`):
@@ -217,6 +221,13 @@ it ends at the next sectioning command. -/
 def secProofLabel : Codes := w!"@section"
 
 def St.secProof (s : St) : Bool := s.ctx.kind == .proof && s.ctx.label == secProofLabel
+
+/-- The result that a proof without a title proves: the last one before it. In a section `Proof of Theorem~\ref{l}` it is that theorem,
+except after a lemma of the section that has no proof yet. -/
+def St.nextProved (s : St) : Codes := if s.secTarget.isEmpty || !s.proved then s.lastResult else s.secTarget
+
+/-- The environments that are proved. -/
+def wProved : List Codes := [w!"theorem", w!"lemma", w!"corollary", w!"proposition"]
 
 /-- The words of a heading that begin a case (`Case 2.`, `Base case.`, `Induction step.`):
 such a heading is read as a case. -/
@@ -298,7 +309,8 @@ def go : Nat → List PTok → St → St
         let c : Context := { kind := .result name, env := n, label := lab, sec := s.sec, quoted, notions := isNotion }
         -- (a proof after it proves this result, also where the result has no label)
         let labels := if lab.isEmpty then s.resultLabels else lab :: s.resultLabels
-        go f rest { s with ctx := c, envCount := n, lastResult := resultKey lab n, resultLabels := labels }
+        go f rest { s with ctx := c, envCount := n, lastResult := resultKey lab n, resultLabels := labels,
+                           proved := s.proved && !wProved.contains name }
       else if e == wAssumption && s.ctx.kind == .text then
         let s := flush s
         let (_, rest) := skipTitle ts
@@ -311,14 +323,14 @@ def go : Nat → List PTok → St → St
           | r => (s.lastResult, r)
         let n := s.envCount + 1
         let c : Context := { kind := .proof, env := n, label := secProofLabel, proves := target, sec := s.sec }
-        go f rest { s with ctx := c, envCount := n }
+        go f rest { s with ctx := c, envCount := n, secTarget := target, proved := true }
       else if e == w!"proof" then
         let s := flush s
         let (title, rest) := skipTitle ts
-        let target := match proofTarget s.resultLabels title with | [] => s.lastResult | l => l
+        let target := match proofTarget s.resultLabels title with | [] => s.nextProved | l => l
         let n := s.envCount + 1
         let c : Context := { kind := .proof, env := n, proves := target, sec := s.sec }
-        go f rest { s with ctx := c, envCount := n }
+        go f rest { s with ctx := c, envCount := n, proved := s.proved || target == s.lastResult }
       else if Lex.wDisplayEnvs.contains e then
         -- the display joins the current sentence; a final period ends it
         match displayEnd e ts 0 with
@@ -352,6 +364,8 @@ def go : Nat → List PTok → St → St
       else go f ts (flush s)
     | .par => if s.tfae then go f ts s else go f ts (flush s)
     | .cmd n =>
+      let s := if s.secTarget.isEmpty || !([w!"section", w!"section*", w!"subsection", w!"subsubsection", w!"paragraph", w!"appendix"].contains n)
+        then s else { s with secTarget := [] }
       if n == w!"section" || n == w!"section*" then
         let c : Context := { sec := s.sec + 1 }
         go f ts { flush s with sec := s.sec + 1, ctx := c }

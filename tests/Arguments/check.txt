@@ -54,11 +54,11 @@ tests/Arguments/article.tex:212:1: info: claim 52: \forall x\in \mathbb{Z}\text{
 tests/Arguments/article.tex:221:1: info: claim 53: \forall x\in \mathbb{R}\text{ with }0<x,\ \forall y\in \mathbb{R}\text{ with }0<y,\ 0<x\,y
 tests/Arguments/article.tex:226:1: info: claim 54: \forall x\in \mathbb{R}\text{ with }0<x,\ \forall y\in \mathbb{R}\text{ with }0<y,\ \forall z\in \mathbb{R}\text{ with }0<z,\ 0<x\,y+z
 tests/Arguments/article.tex:234:1: info: defines y (y)
-tests/Arguments/article.tex:235:1: info: claim 55: \forall x\in \mathbb{R}\text{ with }\neg (x=0),\ x\,y(x)=1
+tests/Arguments/article.tex:235:1: info: claim 55: \forall z\in \mathbb{R}\text{ with }\neg (z=0),\ z\,y(z)=1
 tests/Arguments/article.tex:235:1: info: claim 55 is meaningful if: \forall x\in \mathbb{R}\text{ with }\neg (x=0),\ \neg (x=0)
-tests/Arguments/article.tex:239:1: info: claim 56: \forall x\in \mathbb{R}\text{ with }\neg (x=0),\ x\,y(x)=x\,(\frac{1}{x})
+tests/Arguments/article.tex:239:1: info: claim 56: \forall z\in \mathbb{R}\text{ with }\neg (z=0),\ z\,y(z)=z\,(\frac{1}{z})
 tests/Arguments/article.tex:239:1: info: claim 56 is meaningful if: \forall x\in \mathbb{R}\text{ with }\neg (x=0),\ \neg (x=0)\land \neg (x=0)
-tests/Arguments/article.tex:240:1: info: claim 57: \forall x\in \mathbb{R}\text{ with }\neg (x=0),\ x\,y(x)=1
+tests/Arguments/article.tex:240:1: info: claim 57: \forall z\in \mathbb{R}\text{ with }\neg (z=0),\ z\,y(z)=1
 tests/Arguments/article.tex:240:1: info: claim 57 is meaningful if: \forall x\in \mathbb{R}\text{ with }\neg (x=0),\ \neg (x=0)
 tests/Arguments/article.tex:248:1: info: defines w (w)
 tests/Arguments/article.tex:248:1: info: w is well defined if: \forall x\in \mathbb{R}\text{ with }(\exists y\in \mathbb{R},\ \neg (x\,y=0)),\ \neg (x=0)

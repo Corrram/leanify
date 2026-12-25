@@ -1015,8 +1015,10 @@ def topicPhrase (cs : List Chunk) : Option (List Chunk) := do
     -- (a formula that names a symbol: no relation, no membership)
     match Math.parseFormula ts with
     | some (.id _) | some (.sub _ _) | some (.sup _ _) => some r'
-    -- `For $t=1$,` before claims that speak of the value itself (`Q_1`)
-    | some (.chain (.id _) [(.eq, .num _)]) => some r'
+    -- `For $t=1$,` before claims that speak of the value itself (`Q_1`), and not of `t`
+    | some (.chain (.id v) [(.eq, .num _)]) =>
+      if r'.any fun c => match c with | .m ts | .d ts _ => ts.contains (.id v) || (v.head? == some 92 && ts.contains (.cmd (v.drop 1))) | _ => false then none
+      else some r'
     | _ => none
   | .w w0 :: _ =>
     if [w!"every", w!"all", w!"each", w!"any", w!"some", w!"a", w!"an", w!"the", w!"no", w!"both",
@@ -2661,6 +2663,9 @@ def wheneverCond (cs : List Chunk) : Option (MT × List Chunk) := do
         if states q then list k (.land m q) r2 else none
   let (m, r) ← formula cs
   if !states m then none
+  -- (`$φ$ whenever $ψ$ and $χ$ whenever $ω$`: two statements)
+  let next : Bool := (((punct 44 r >>= kw [w!"and"]) <|> kw [w!"and"] r) >>= formula).any (ownCondition ·.2)
+  if next then return (m, r)
   match r with
   | .p 44 :: .m _ :: _ => list 8 m r
   | _ => do
@@ -5883,12 +5888,47 @@ def openCondition (cs : List Chunk) : Bool := match cs.reverse.findIdx? fun c =>
   | none => false
   | some k =>
     let tail := cs.drop (cs.length - k)
+    -- (`If $A$, then $B$, so $C$`: a condition in front is one of all that follows)
+    tail.any (fun c => match c with | .w w => lower w == w!"then" | _ => false) ||
     !(tail.zipIdx.any fun (c, i) => match c with
       | .p 59 => true
       | .p 44 => match tail[i + 1]? with
         | some (.w w) => [w!"and", w!"but", w!"while", w!"whereas", w!"so", w!"hence", w!"thus", w!"therefore"].contains (lower w)
         | _ => false
       | _ => false)
+
+/-- Whether the formula `ts` says something. -/
+def relational (ts : List MTok) : Bool := match Math.parseFormula ts with | some (.chain _ (_ :: _)) => true | _ => false
+
+/-- Whether `a` in `a, that is, r` says something in a formula of its own before its last clause, and `r` does not say it again: `$f(2)=4$, so $f$ is
+tame, that is, $f(3)=9$`. The restatement is then one of the last clause, and the formula is a claim beside it. -/
+def statesBefore (a r : List Chunk) : Bool :=
+  let links := [w!"so", w!"hence", w!"thus", w!"therefore", w!"but", w!"whereas", w!"while", w!"consequently", w!"moreover"]
+  let blocks := conditionWords ++ [w!"with", w!"such", w!"where", w!"for", w!"every", w!"each", w!"all", w!"any", w!"some", w!"no", w!"there", w!"let",
+    w!"suppose", w!"assume", w!"since", w!"because", w!"of", w!"between", w!"both", w!"either", w!"neither"]
+  let again (ts : List MTok) : Bool := r.any fun c => match c with | .m us | .d us _ => us == ts | _ => false
+  -- (what follows the formula: a further clause, and no second subject, `$x>0$ and $y>0$ are equivalent`)
+  let goesOn (rest : List Chunk) : Bool := match rest with
+    | .w w :: .m _ :: .w v :: _ => if lower w == w!"and" then ![w!"are", w!"have", w!"hold", w!"imply"].contains (lower v) else rest.any (link links)
+    | .w w :: _ => lower w == w!"and" || rest.any (link links)
+    | .p 44 :: _ | .p 59 :: _ => true
+    | _ => false
+  -- (whether a statement stands here, and whether a clause starts here)
+  let rec go : Bool → Bool → List Chunk → Bool
+    | _, _, [] => false
+    | on, start, c :: rest => match c with
+      | .m ts | .d ts _ => (on && start && relational ts && !again ts && goesOn rest) || go on false rest
+      | .w w =>
+        let w := lower w
+        if w == w!"then" || w == w!"have" || links.contains w then go true true rest
+        else if w == w!"and" || w == w!"that" then go on true rest
+        else go (on && !blocks.contains w) false rest
+      | .p 59 => go true true rest
+      | .p 44 => go on true rest
+      | _ => go on false rest
+  go true true a
+where
+  link (links : List Codes) (c : Chunk) : Bool := match c with | .w w => links.contains (lower w) || lower w == w!"and" | .p 59 => true | _ => false
 
 /-- Whether `r` restates all of `a` in `a, that is, r`. An assumption, a condition and a definition are restated by words that say so again (`Let …,
 that is, let …`), and what `a` says of the letters that it binds, by a sentence that binds them again. Otherwise `r` says what a part of `a` means
@@ -5903,8 +5943,13 @@ def restatesAll (a r : List Chunk) : Bool :=
     | _ => []
   -- (the letters after the first word that binds)
   let bound := letters (a.dropWhile fun c => match c with | .w w => !binders.contains (lower w) | _ => true)
+  -- (`$x$ is large for $x>1$, that is, $x^3>1$`: the range is one of the restatement too)
+  let ranged := letters ((a.zip (a.drop 1)).filterMap fun (f, d) => match f, d with
+    | .w w, .m ts => if lower w == w!"for" && relational ts then some d else none
+    | _, _ => none)
   (!anyWord assumed (opening a) || anyWord assumed (opening r)) && (!openCondition a || anyWord conditionWords r) &&
-  (!anyWord defining a || anyWord defining r) && (anyWord binders r || !(letters r).any bound.contains)
+  (!anyWord defining a || anyWord defining r) && (anyWord binders r || !(letters r).any bound.contains) &&
+  (anyWord (w!"for" :: conditionWords) r || !(letters r).any ranged.contains) && !statesBefore a r
 
 /-- `INFORMAL, that is, FORMAL`: the words before `, that is,` (which may state things
 informally, with formulas) are restated by what follows, which is read instead. The chunks

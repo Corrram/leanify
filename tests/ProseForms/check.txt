@@ -10,7 +10,7 @@ tests/ProseForms/article.tex:28:1: info: claim 6: \forall x\in \mathbb{Z}\text{ 
 tests/ProseForms/article.tex:32:1: info: claim 7: \forall x\in \mathbb{R}\text{ with }0<x,\ \exists y\in \mathbb{R},\ \forall z\in \mathbb{Z}\text{ with }0\le z\land y\le z,\ \lvert \begin{cases}{2}^{-z}&z\in \mathbb{N}\\0&\text{otherwise}\end{cases}-0\rvert<x
 tests/ProseForms/article.tex:32:1: info: claim 7 is meaningful if: \forall x\in \mathbb{R}\text{ with }0<x,\ \forall y\in \mathbb{R},\ \forall z\in \mathbb{Z}\text{ with }0\le z\land y\le z,\ z\in \mathbb{N}\Rightarrow -z\in \mathbb{Z}\land (\neg (2=0)\lor 0\le -z)
 tests/ProseForms/article.tex:37:1: info: claim 8: \forall x\in \mathbb{R}\to \mathbb{R}\text{ with }(\forall y\in \mathbb{R}\text{ with }\neg (y\in \mathbb{Z}\land 0\le y),\ x(y)=0),\ 0\le {x(1)}^{2}
-tests/ProseForms/article.tex:37:1: info: claim 8 is meaningful if: \forall x\in \mathbb{R}\to \mathbb{R}\text{ with }(\forall y\in \mathbb{R}\text{ with }\neg (y\in \mathbb{Z}\land 0\le y),\ x(y)=0),\ 1\in \mathbb{N}
+tests/ProseForms/article.tex:37:1: info: claim 8 is meaningful if: \forall x\in \mathbb{R}\to \mathbb{R}\text{ with }(\forall y\in \mathbb{R}\text{ with }\neg (y\in \mathbb{Z}\land 0\le y),\ x(y)=0),\ 1\in \mathbb{N}\land 1\le 1
 tests/ProseForms/article.tex:49:1: info: claim 9: \forall x\in \mathbb{Z}\text{ with }0<x,\ 0\le {x}^{2}
 tests/ProseForms/article.tex:54:1: info: claim 10: \forall x\in \mathbb{R},\ \forall y\in \mathbb{R}\text{ with }y=\lvert x\rvert,\ 3\le y\Rightarrow 0<y
 tests/ProseForms/article.tex:60:1: info: claim 11: \forall x\in \mathbb{R},\ \forall y\in \mathbb{R}\text{ with }y=\lvert x\rvert,\ 3\le y\Rightarrow 0<y

@@ -11,9 +11,7 @@ from functools import lru_cache
 from .formulas import Bad, Parser
 
 D = range(-4, 9)
-CTX = (
-    "Let $a>1$, $b>2$ and $c>3$ be integers, and let $A$ and $B$ be sets of real numbers with $4\\in A$ and $5\\in B$. "
-)
+CTX = "Let $a>1$, $b>2$ and $c>3$ be integers, and let $A$ and $B$ be sets of real numbers with $4\\in A$ and $5\\in B$. "
 R = ("$a+b+c\\in A\\cup B$", "((a+b+c) in A or (a+b+c) in B)")
 # ---- subjects: (words, number, meaning with P(·) for the predicate)
 ALL = lambda c: "all(P(d) for d in D if %s)" % c
@@ -386,9 +384,7 @@ def judge(meaning, claims):
     try:
         fs = [Parser(c).whole() for c in claims]
         code = compile(meaning, "<meaning>", "eval")
-        return (
-            "right" if all(bool(eval(code, {**G, **m})) == all(ev(f, {}, m) for f in fs) for m in MODELS) else "wrong"
-        )
+        return "right" if all(bool(eval(code, {**G, **m})) == all(ev(f, {}, m) for f in fs) for m in MODELS) else "wrong"
     except Bad:
         return "odd"
 

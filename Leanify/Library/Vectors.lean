@@ -135,6 +135,9 @@ def vocab : Vocab where
         guard (and (eq (dimOf x) (num 3)) (eq (dimOf y) (num 3))) (app2 (const 11) x y) },
     { name := phrase!"zero vector of dimension $v$", value := .const 12, ty := .real ⟶ V, doms := [natDom], doc := "`0 ∈ ℝⁿ`" },
     { name := phrase!"zero vector in $\\mathbb{R}^v$", value := .const 12, ty := .real ⟶ V, doms := [natDom], doc := "`0 ∈ ℝⁿ`" },
+    -- (what `0` is beside a vector, `Elab.zeroLike`)
+    { name := phrase!"zero vector of the dimension of $v$", value := close <| lamT V (fun _ => tt) fun x => app (const 12) (dimOf x),
+      ty := V ⟶ V, doc := "the `0` beside a vector `x`: `$x=0$`, `$x\\ne0$`" },
     { name := phrase!"$v$th standard basis vector of dimension $v$", ty := .real ⟶ .real ⟶ V, doc := "`eᵢ ∈ ℝⁿ`, for `1 ≤ i ≤ n`",
       value := close <| lamR fun i => lamR fun n =>
         guard (and (and (isInt i) (isInt n)) (and (le (num 1) i) (le i n))) (app2 (const 13) i n) },
