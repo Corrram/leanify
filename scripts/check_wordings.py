@@ -15,6 +15,7 @@ The tests are modules of scripts/wordings:
     context       the reading is the same after a sentence of the running text that is not read
     sequence      two statements in one theorem that use the same letters: the second one says what it says alone
     nested        a quantifier phrase that names a letter in force (`for all integers $n>N$`) introduces its own letter alone
+    links         words that link statements: openings of sentences, reasons and consequences, restatements with `that is`
 
 A sentence is `right` or `unread` (Leanify does not read it, and says so); anything else is an error, which is printed with the
 reading. With `--sample N` each test takes every N-th of its sentences. tests/wordings-counts.json records how many of them are
@@ -30,7 +31,7 @@ import time
 
 from wordings.checker import CHECKER, ROOT, run
 
-TESTS = ["pairs", "connectives", "phrases", "quantifiers", "properties", "hypotheses", "words", "context", "sequence", "nested"]
+TESTS = ["pairs", "connectives", "phrases", "quantifiers", "properties", "hypotheses", "words", "context", "sequence", "nested", "links"]
 COUNTS = os.path.join(ROOT, "tests", "wordings-counts.json")
 SHOWN = 20  # errors printed for each test
 

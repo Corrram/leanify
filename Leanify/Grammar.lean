@@ -5862,19 +5862,53 @@ def spaceQualifier (cs : List Chunk) : Option (List Chunk) := do
     | _ => none
   | _ => none
 
+/-- Words of a condition. -/
+def conditionWords : List Codes := [w!"if", w!"iff", w!"whenever", w!"when", w!"unless", w!"provided"]
+
+/-- Whether one of the words `ws` is in `cs`. -/
+def anyWord (ws : List Codes) (cs : List Chunk) : Bool := cs.any fun c => match c with | .w w => ws.contains (lower w) | _ => false
+
+/-- What follows the last condition word of `cs`, unless a clause of its own stands between the condition and the end (`$A$ if $B$, whereas $C$`). -/
+def openCondition (cs : List Chunk) : Bool := match cs.reverse.findIdx? fun c => match c with | .w w => conditionWords.contains (lower w) | _ => false with
+  | none => false
+  | some k =>
+    let tail := cs.drop (cs.length - k)
+    !(tail.zipIdx.any fun (c, i) => match c with
+      | .p 59 => true
+      | .p 44 => match tail[i + 1]? with
+        | some (.w w) => [w!"and", w!"but", w!"while", w!"whereas", w!"so", w!"hence", w!"thus", w!"therefore"].contains (lower w)
+        | _ => false
+      | _ => false)
+
+/-- Whether `r` restates all of `a` in `a, that is, r`. An assumption, a condition and a definition are restated by words that say so again (`Let …,
+that is, let …`), and what `a` says of the letters that it binds, by a sentence that binds them again. Otherwise `r` says what a part of `a` means
+(`Suppose that $x$ is large, that is, $x>5$`; `$A$ if $B$, that is, if $C$`), and it is no statement of its own. -/
+def restatesAll (a r : List Chunk) : Bool :=
+  let opening (cs : List Chunk) : List Chunk := (cs.takeWhile fun c => match c with | .m _ => false | _ => true).take 5
+  let assumed := [w!"let", w!"suppose", w!"assume"]
+  let defining := [w!"called", w!"call", w!"say", w!"said"]
+  let binders := [w!"every", w!"each", w!"all", w!"any", w!"some", w!"no", w!"there"]
+  let letters (cs : List Chunk) : List MTok := cs.flatMap fun c => match c with
+    | .m ts => ts.filter fun t => match t with | .id _ => true | .cmd n => Math.greekNames.contains n | _ => false
+    | _ => []
+  -- (the letters after the first word that binds)
+  let bound := letters (a.dropWhile fun c => match c with | .w w => !binders.contains (lower w) | _ => true)
+  (!anyWord assumed (opening a) || anyWord assumed (opening r)) && (!openCondition a || anyWord conditionWords r) &&
+  (!anyWord defining a || anyWord defining r) && (anyWord binders r || !(letters r).any bound.contains)
+
 /-- `INFORMAL, that is, FORMAL`: the words before `, that is,` (which may state things
 informally, with formulas) are restated by what follows, which is read instead. The chunks
-after the first `, that is,` (none if there is none, or nothing before it). -/
+after the first `, that is,` (none if there is none, or nothing before it, or where they restate a part of the sentence only). -/
 def skipThatIs (cs : List Chunk) : Option (List Chunk) :=
   go 96 cs 0
 where
   go : Nat → List Chunk → Nat → Option (List Chunk)
     | 0, _, _ => none
-    | f + 1, cs, n =>
-      match cs with
+    | f + 1, cs', n =>
+      match cs' with
       | .p 44 :: .w a :: .w b :: .p 44 :: r =>
-        if a == w!"that" && b == w!"is" then (if n ≥ 1 then some r else none)
-        else go f (cs.drop 1) (n + 1)
+        if a == w!"that" && b == w!"is" then (if n ≥ 1 && restatesAll (cs.take n) r then some r else none)
+        else go f (cs'.drop 1) (n + 1)
       | .p 46 :: _ => none
       | _ :: r => go f r (n + 1)
       | [] => none
@@ -5951,8 +5985,11 @@ def clauses : Nat → List Chunk → List CClause → Option (List CClause)
         let r' ← punct 44 r
         (kw [w!"and"] r' >>= showsThat) <|>
         kw [w!"and"] r' <|> kw [w!"so"] r' <|> kw [w!"whereas"] r' <|>
-          -- `, which gives $φ$`, `, that is, $φ$`: the next claim
-          kw [w!"which", w!"gives"] r' <|> (kw [w!"that", w!"is"] r' >>= punct 44) <|>
+          -- `, which gives $φ$`, `, that is, $φ$`: the next claim. (After a condition, `$A$ if and only if $B$, that is, $φ$`, nothing says
+          -- whether `φ` restates the condition or the claim)
+          kw [w!"which", w!"gives"] r' <|>
+          (if openCondition (cs.take (cs.length - r.length)) && !anyWord conditionWords r' then none
+            else kw [w!"that", w!"is"] r' >>= punct 44) <|>
           (match r' with | .m _ :: _ => some r' | _ => none) <|>
           -- `…, with $φ$ for $v\ge\frac12$ and …`: further claims about the same objects
           (match kw [w!"with"] r' with
@@ -7925,6 +7962,8 @@ def supposeSent (cs : List Chunk) : Option Sent := do
   let r := (anyKw [[w!"let", w!"us"], [w!"we", w!"may", w!"and", w!"do"], [w!"we", w!"may", w!"therefore"],
     [w!"we", w!"may", w!"thus"], [w!"we", w!"may"], [w!"we", w!"can"], [w!"one", w!"may"], [w!"we"]] r).getD r
   let r := wlog r
+  -- (`We now assume that`, `We further suppose that`)
+  let (fl, r) := supposeMods 3 r fl
   let r ← kw [w!"assume"] r <|> kw [w!"suppose"] r
   let ((additive, caseLike, contra), r) := supposeMods 3 r fl
   let r := wlog (optPunct 44 r)
@@ -10948,6 +10987,11 @@ def chunkForms : Nat → List Chunk → List Chunk
   | f + 1, c :: rest => c :: chunkForms f rest
   | _, [] => []
 
+/-- Words before `even` where it is an adjective: `is even if`, `is positive and even if`. After another word, `$n$ is positive even if $k<0$`, it is the
+adverb of `even if`. -/
+def beforeEven : List Codes := [w!"is", w!"are", w!"be", w!"both", w!"also", w!"all", w!"again", w!"not", w!"neither", w!"nor", w!"and", w!"or",
+  w!"either", w!"then", w!"always", w!"necessarily", w!"an", w!"indeed", w!"clearly", w!"thus", w!"hence", w!"therefore", w!"remains", w!"stays"]
+
 /-- `$X$ is cyclic if the order of $X$ is squarefree.` (in a result): `If the order of $X$ is
 squarefree, then $X$ is cyclic.`, after the binders of `For every NP $X$, …`. Not with `only
 if`, `even if`, `if and only if` or a `then` of its own. -/
@@ -10957,10 +11001,10 @@ def postIf (cs : List Chunk) : Option (List Chunk) := do
     | .w w => w == w!"if" && i > 0
     | _ => false
   let [(_, k)] := ifs | none
-  -- (`even if` after a comma; `$n$ is even if …` is about `even`)
+  -- (`even if`; `$n$ is even if …` is about `even`)
   if (match (cs[k - 2]? : Option Chunk), (cs[k - 1]? : Option Chunk), (cs[k + 1]? : Option Chunk) with
       | before, some (.w a), after =>
-        a == w!"only" || (a == w!"even" && (match before with | some (.p 44) => true | _ => false)) || (match after with | some (.w b) => b == w!"and" | _ => false)
+        a == w!"only" || (a == w!"even" && !(match before with | some (.w b) => beforeEven.contains b | _ => false)) || (match after with | some (.w b) => b == w!"and" | _ => false)
       | _, _, some (.w b) => b == w!"and"
       | _, _, _ => false) then none
   -- (the binders before the claim, `For every NP $X$,`)

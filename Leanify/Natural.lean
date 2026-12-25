@@ -287,6 +287,9 @@ def goesOn : List Codes := [w!"and", w!"or", w!"with", w!"without", w!"such", w!
   w!"into", w!"between", w!"then", w!"but", w!"so", w!"iff", w!"provided", w!"unless", w!"respectively", w!"whose", w!"modulo",
   w!"a", w!"an", w!"the", w!"be", w!"not"]
 
+/-- Whether the `even` at the end of `a` belongs to an `if` after it, as in `$n$ is positive even if $k<0$`, and is no adjective. -/
+def endsEven (a : Items) : Bool := (a.getLast?).any (·.key == w!"even") && !(a.dropLast.getLast?).any (·.isIn Grammar.beforeEven)
+
 /-- Whether a verb stands before the next comma. -/
 def verbAhead (is : Items) : Bool := (is.takeWhile fun i => !(i.isIn [[44], [59]])).any fun i =>
   i.isIn verbWords || (match i with | .mt ts => isStatement ts | _ => false)
@@ -356,16 +359,31 @@ def clausesOf (is : Items) : List Items := clauses (is.length + 1) [] [] is
 
 /-! ### The front of a statement -/
 
+/-- Where a phrase in front of a statement ends (`is`, the words after its first one): at the first comma before a clause. Where a comma before `we have`
+or `there is` follows, the clauses up to it are a list of conditions: `For every $x$ with $x>0$, $x<1$, and $x\ne a$, we have $A$`. -/
+def frontEnd (is : Items) : Option Nat := do
+  let i ← (List.range is.length).find? fun i => (is[i]?).any (·.key == [44]) && startsClause (is.drop (i + 1))
+  let stated : List (List Codes) := [ph!", we have", ph!", we also have", ph!", we get", ph!", we obtain", ph!", it holds", ph!", there is", ph!", there are",
+    ph!", there exists", ph!", there exist", ph!", one has"]
+  let others : List Codes := [w!"if", w!"iff", w!"since", w!"because", w!"as", w!"when", w!"whenever", w!"for", w!"every", w!"each", w!"all", w!"so", w!"hence",
+    w!"thus", w!"therefore", w!"there", w!"then", w!"let", w!"we", w!"from", w!"which", w!"while", w!"whereas", w!"but", w!"unless", w!"provided", [59]]
+  match (List.range is.length).find? fun k => k > i && stated.any (starts · (is.drop k)) with
+  | some k => if has others ((is.take k).drop i) then some i else some k
+  | none => some i
+
 /-- The front of a statement, its binders and conditions (`For every integer $n$,`, `If $n$ is odd,
 then`), and the statement. `Then` at the start of a sentence says nothing. -/
 def front : Nat → Items → Items × Items
   | 0, is => ([], is)
   | f + 1, is => match is with
     | .wd w t :: rest =>
-      let clauseComma : Option Nat := (List.range rest.length).find? fun i => (rest[i]?).any (·.key == [44]) && startsClause (rest.drop (i + 1))
+      let clauseComma : Option Nat := frontEnd rest
+      -- (`For every $x>1$, because $A$, $B$`)
+      let reasonComma : Option Nat := (List.range rest.length).find? fun i => (rest[i]?).any (·.key == [44]) &&
+        [ph!"since", ph!"because", ph!"as", ph!"from", ph!"in view of", ph!"by virtue of", ph!"in light of"].any (starts · (rest.drop (i + 1)))
       if w == w!"then" then front f (dropComma rest)
       else if w == w!"for" then
-        match clauseComma with
+        match (match clauseComma, reasonComma with | some i, some j => some (min i j) | some i, none => some i | none, j => j) with
         | some i =>
           if !(rest.take i).any (·.isM) then ([], is) else
           let (p, b) := front f (rest.drop (i + 1))
@@ -416,17 +434,100 @@ abbrev Step := List (List Items)
 
 /-! ### Words that say nothing -/
 
-/-- Phrases at the start of a sentence that place it in the text and say nothing about its content.
-`Equivalently,` claims an equivalence, and `In this case,` refers to a case: they are not here. -/
-def leads : List (List Codes) := [ph!"moreover ,", ph!"furthermore ,", ph!"in addition ,", ph!"additionally ,", ph!"also ,",
-  ph!"similarly ,", ph!"likewise ,", ph!"analogously ,", ph!"consequently ,", ph!"accordingly ,", ph!"conversely ,", ph!"finally ,",
-  ph!"hence ,", ph!"thus ,", ph!"therefore ,", ph!"hence", ph!"thus", ph!"therefore", ph!"as a consequence ,", ph!"as a result ,",
-  ph!"in particular ,", ph!"more precisely ,", ph!"more generally ,", ph!"indeed ,", ph!"in fact ,", ph!"clearly ,", ph!"obviously ,",
-  ph!"of course ,", ph!"on the other hand ,", ph!"on the contrary ,", ph!"however ,", ph!"next ,", ph!"now ,", ph!"note that",
-  ph!"recall that", ph!"observe that", ph!"notice that", ph!"we note that", ph!"we recall that", ph!"we observe that",
-  ph!"it is easy to see that", ph!"it is clear that", ph!"it is known that", ph!"it is well known that", ph!"we claim that",
-  ph!"we prove that", ph!"we show that", ph!"it is immediate that", ph!"and", ph!"but", ph!"moreover", ph!"consequently",
-  ph!"furthermore"]
+/-- Words at the start of a sentence that join it to the text before it and say nothing about its content. An assumption after one of them
+is added to those before it (`Thus suppose that $B$`). -/
+def joins : List (List Codes) := [ph!"moreover", ph!"furthermore", ph!"in addition", ph!"additionally", ph!"also", ph!"besides", ph!"further",
+  ph!"hence", ph!"thus", ph!"therefore", ph!"so", ph!"consequently", ph!"accordingly", ph!"as a consequence", ph!"as a result", ph!"indeed", ph!"and"]
+
+/-- Such words before a statement only: after `Similarly,` or `But`, `suppose that $B$` may begin another case, and the sentence is not read.
+`Equivalently,` claims an equivalence, `In this case,` refers to a case, and `In general,` may end a condition: they are not here. -/
+def places : List (List Codes) := [ph!"similarly", ph!"likewise", ph!"analogously", ph!"conversely", ph!"finally", ph!"lastly", ph!"next", ph!"now",
+  ph!"first", ph!"firstly", ph!"second", ph!"secondly", ph!"third", ph!"thirdly", ph!"again", ph!"in particular", ph!"in fact", ph!"in turn",
+  ph!"more precisely", ph!"precisely", ph!"specifically", ph!"explicitly", ph!"clearly", ph!"obviously", ph!"evidently", ph!"trivially",
+  ph!"certainly", ph!"naturally", ph!"actually", ph!"of course", ph!"on the other hand", ph!"on the contrary", ph!"by contrast",
+  ph!"in contrast", ph!"however", ph!"nevertheless", ph!"nonetheless", ph!"still", ph!"yet", ph!"but", ph!"in short", ph!"in summary",
+  ph!"in conclusion", ph!"to summarize", ph!"to sum up", ph!"altogether", ph!"overall", ph!"unfortunately", ph!"fortunately",
+  ph!"interestingly", ph!"remarkably", ph!"surprisingly", ph!"importantly", ph!"notably", ph!"meanwhile", ph!"as before", ph!"as above",
+  ph!"as we have seen", ph!"as we saw", ph!"as noted above", ph!"as mentioned above", ph!"as observed above", ph!"as shown above",
+  ph!"by definition", ph!"by assumption", ph!"by hypothesis", ph!"by construction"]
+
+/-- Whether a sentence of its own starts here: with a formula, or with a word that opens one. In `Precisely one element of $A$ is positive` and
+`First elements of $A$ are …`, the first word belongs to the words after it. -/
+def opensSentence (is : Items) : Bool := match is with
+  | .mt _ :: _ => true
+  | .wd w _ :: rest => [w!"we", w!"it", w!"this", w!"there", w!"the", w!"a", w!"an", w!"every", w!"each", w!"all", w!"any", w!"no", w!"both",
+      w!"either", w!"neither", w!"if", w!"whenever", w!"for", w!"since", w!"because", w!"as", w!"from", w!"by", w!"let", w!"suppose", w!"assume",
+      w!"note", w!"notice", w!"observe", w!"recall", w!"fix", w!"take", w!"choose", w!"consider"].contains w ||
+    (w == w!"one" && rest.head?.any (·.isIn [w!"has", w!"gets", w!"obtains", w!"sees", w!"finds", w!"checks", w!"can", w!"may", w!"must", w!"then",
+      w!"also", w!"easily"]))
+  | _ => false
+
+/-- Whether the sentence makes an assumption: `suppose that`, `we may assume that`. -/
+def assumes (is : Items) : Bool :=
+  has [w!"suppose", w!"assume"] ((is.takeWhile fun i => !i.isM && !i.isIn [w!"if", w!"when", w!"whenever", w!"since", w!"for", w!"because"]).take 12)
+
+/-- Adverbs inside a phrase like `it follows that`: `it then follows that`, `note, however, that`. -/
+def insideAdverbs : List (List Codes) := [ph!"also", ph!"then", ph!"thus", ph!"therefore", ph!"thereby", ph!"hence", ph!"now", ph!"further",
+  ph!"furthermore", ph!"moreover", ph!"again", ph!"first", ph!"next", ph!"finally", ph!"easily", ph!"immediately", ph!"readily", ph!"clearly",
+  ph!"indeed", ph!"directly", ph!"already", ph!"however", ph!"in particular", ph!"in fact", ph!"in addition", ph!"in turn", ph!"of course"]
+
+/-- What follows the words `ws`, with adverbs between them. -/
+def afterWords (ws : List Codes) (is : Items) : Option Items :=
+  let adverb : List (List Codes) := insideAdverbs.map (fun a => [44] :: a ++ [[44]]) ++ insideAdverbs
+  let rec adverbs : Nat → Items → Items
+    | 0, is => is
+    | f + 1, is => match after adverb is with | some r => adverbs f r | none => is
+  let rec go : List Codes → Items → Option Items
+    | [], is => some is
+    | w :: ws, i :: r => if i.key == w then go ws (if ws.isEmpty then r else adverbs 3 r) else none
+    | _ :: _, [] => none
+  go ws is
+
+/-- Verbs with which `this` or `which` states a consequence. -/
+def impliesWords : List Codes := [w!"implies", w!"shows", w!"means", w!"proves", w!"gives", w!"yields", w!"establishes", w!"ensures", w!"guarantees",
+  w!"entails"]
+
+/-- Phrases that announce the statement after them, `we see that $A$`, `it is clear that $A$`, `this shows that $A$`: the sentence states `$A$`. -/
+def announcements : List (List Codes) :=
+  let that (subject : List Codes) (verbs : List (List Codes)) : List (List Codes) := verbs.map fun v => subject ++ v ++ [w!"that"]
+  let point : List (List Codes) := [ph!"note", ph!"notice", ph!"observe", ph!"recall", ph!"remark"]
+  let check : List (List Codes) := [ph!"see", ph!"check", ph!"verify", ph!"show", ph!"prove"]
+  let checked : List (List Codes) := [ph!"seen", ph!"checked", ph!"verified", ph!"shown", ph!"proved", ph!"proven"]
+  that [] point ++ that ph!"let us" (point ++ [ph!"show", ph!"prove"]) ++
+  that ph!"we" (point ++ [ph!"see", ph!"find", ph!"know", ph!"conclude", ph!"deduce", ph!"infer", ph!"obtain", ph!"get", ph!"claim", ph!"prove",
+    ph!"show", ph!"emphasize", ph!"stress", ph!"point out", ph!"have seen", ph!"have shown", ph!"have proved", ph!"have proven", ph!"will prove",
+    ph!"shall prove", ph!"will show", ph!"shall show"] ++ check.map (ph!"can" ++ ·)) ++
+  that ph!"one" ([ph!"has", ph!"gets", ph!"obtains", ph!"sees", ph!"finds", ph!"checks", ph!"verifies"] ++ check.map (ph!"can" ++ ·)) ++
+  that ph!"it" [ph!"follows", ph!"turns out"] ++
+  that ph!"it is" ([ph!"clear", ph!"obvious", ph!"evident", ph!"immediate", ph!"apparent", ph!"known", ph!"well known", ph!"well - known",
+    ph!"a fact"] ++ checked ++ (check.flatMap fun v => [ph!"easy to" ++ v, ph!"straightforward to" ++ v, ph!"not hard to" ++ v, ph!"not difficult to" ++ v])) ++
+  that ph!"it can be" checked ++
+  that ph!"this" (impliesWords.map ([·])) ++
+  [ph!"our claim is that", ph!"the claim is that", ph!"this is because", ph!"this is so because", ph!"this holds because", ph!"this holds since", ph!"this follows because", ph!"this follows since",
+   ph!"this follows from the fact that"]
+
+/-- What follows a verb of consequence: after `that`, or a formula that says something (`this implies $x>0$`). -/
+def afterVerb (ws : List Codes) (is : Items) : Option Items :=
+  afterWords (ws ++ [w!"that"]) is <|> match afterWords ws is with
+    | some (.mt ts :: r) => if isStatement ts then some (.mt ts :: r) else none
+    | _ => none
+
+/-- The sentence without the words that only open it, where it starts with such words. A word without a comma is one of them only if a sentence
+starts after it. `More generally,` may give up the conditions that stand before it: it says nothing only where the sentence introduces its
+objects with a quantifier. -/
+def afterOpening (is : Items) : Option Items :=
+  let free : List (List Codes) := [ph!"hence", ph!"thus", ph!"therefore", ph!"and", ph!"but", ph!"moreover", ph!"consequently", ph!"furthermore"]
+  let word (ps : List (List Codes)) : Option Items := (ps.find? fun p => starts p is &&
+    (free.contains p || (is[p.length]?).any (·.key == [44]) || opensSentence (is.drop p.length))).map fun p => dropComma (is.drop p.length)
+  match word joins with
+  | some r => some r
+  | none => match word places with
+    | some r => if assumes r then none else some r
+    | none => match after [ph!"more generally ,"] is with
+      | some r =>
+        let every : List Codes := [w!"every", w!"each", w!"all", w!"any", w!"no"]
+        if r.head?.any (·.isIn every) || (r.head?.any (·.key == w!"for") && (r[1]?).any (·.isIn every)) then some r else none
+      | none => announcements.findSome? (afterWords · is) <|> impliesWords.findSome? fun v => afterVerb [w!"this", v] is
 
 def fillers : List Codes := [w!"also", w!"still", w!"again", w!"necessarily", w!"automatically", w!"clearly", w!"obviously",
   w!"evidently", w!"certainly", w!"therefore", w!"thus", w!"hence", w!"consequently", w!"indeed", w!"moreover", w!"furthermore",
@@ -441,6 +542,8 @@ def clean (is : Items) : Items :=
     | prev, i :: rest =>
       let filler := (fillers.contains i.key && [w!"is", w!"are", w!"has", w!"have", w!"we", w!"then", w!"one", w!"be"].contains prev && !rest.isEmpty) ||
         (i.key == w!"itself" && [w!"is", w!"are"].contains prev && !rest.isEmpty) ||
+        -- (not in `we now assume that`, where it may begin another case)
+        (i.key == w!"now" && ([w!"is", w!"are", w!"has", w!"have"].contains prev || (prev == w!"we" && rest.head?.any (·.key == w!"have"))) && !rest.isEmpty) ||
         (i.key == w!"must" && prev == w!"we" && (rest.head?.any (·.key == w!"have")))
       if filler then go prev rest else i :: go i.key rest
   let is := go [] is
@@ -480,8 +583,8 @@ the condition after it does (`$x^2>x$ whenever $x>1$`). -/
 def sentenceLead (is : Items) : Grammar.Lead :=
   let rec skip : Nat → Items → Items
     | 0, is => is
-    | f + 1, is => match after (leads ++ [ph!"then"]) is with
-      | some r => skip f (dropComma r)
+    | f + 1, is => match (after [ph!"then"] is).map dropComma <|> afterOpening is with
+      | some r => skip f r
       | none => is
   match skip 4 is with
   | .wd w _ :: rest =>
@@ -505,8 +608,7 @@ def signatureLetters (is : Items) : List Codes := is.flatMap fun i => match i wi
   | _ => []
 
 def cleanStep (is : Items) : Step :=
-  let led := (after leads is).map dropComma
-  let out := clean (led.getD is)
+  let out := clean ((afterOpening is).getD is)
   if out == is || out.isEmpty then [] else [[out]]
 
 /-! ### Statements -/
@@ -646,6 +748,23 @@ def binderAtEnd (is : Items) : Option (Items × Items) := do
   if !y.any (·.isM) || (clausesOf y).length != 1 || has [w!"if", w!"iff", w!"when", w!"whenever", w!"then", w!"where", w!"unless", w!"provided"] y then none
   some (dropCommaEnd x, (is.drop x.length).map tidy ++ say (posOf y) ph!",")
 
+/-- Two statements of one sentence, each behind the front. A binder at the end of one of them opens both, if both name what it binds. Not if `b`
+speaks of an object that `a` introduces (`own`: unless `b` introduces it itself), and not if `stop`. -/
+def eachBehind (c : Ctx) (pre a b : Items) (stop own : Bool) : Option (List Items) := do
+  let known := c.avoid ++ lettersIn pre
+  let shared (q x : Items) : Bool := (lettersIn x).any ((lettersIn q).filter (!known.contains ·)).contains
+  let plain (x : Items) : Bool := !has (binderWords ++ [w!"if", w!"iff", w!"when", w!"whenever", w!"or", w!"unless"]) x
+  let both : Option (Items × Items × Items) := match binderAtEnd a, binderAtEnd b with
+    | some (a', q), none => if shared q b then some (q, a', b) else none
+    | none, some (b', q) => if shared q a then some (q, a, b') else none
+    | _, _ => none
+  if let some (q, a', b') := both then
+    return ← if plain a' && plain b' then some [pre ++ q ++ a', pre ++ q ++ b'] else none
+  if stop then none
+  let mine := if own then boundIn known b else []
+  if (boundIn known a).any fun l => (lettersIn b).contains l && !mine.contains l then none
+  some [pre ++ a, pre ++ b]
+
 /-- `A, and hence B`: both statements, each behind the front. Not if `B` speaks of an object that `A`
 introduces (`there is a root $r$ of $f$, and hence $f(r)=0$`). A binder at the end of one of them opens
 both, if both name what it binds (`$0a=0$ for all $a\in R$, and moreover $(-1)a=-a$`). A condition at the
@@ -658,19 +777,157 @@ def consequenceStep (c : Ctx) (pre b : Items) : Step := (do
   | some (x, _, _) =>
     if (cut iffWords r).isNone && (x.getLast?.any (·.key == [44]) || ![ph!", and", ph!";", ph!", while", ph!", whereas", ph!", but"].contains link) then none
   | none => pure ()
-  let known := c.avoid ++ lettersIn pre
-  let shared (q x : Items) : Bool := (lettersIn x).any ((lettersIn q).filter (!known.contains ·)).contains
-  let plain (x : Items) : Bool := !has (binderWords ++ [w!"if", w!"iff", w!"when", w!"whenever", w!"or", w!"unless"]) x
-  let both : Option (Items × Items × Items) := match binderAtEnd a, binderAtEnd r with
-    | some (a', q), none => if shared q r then some (q, a', r) else none
-    | none, some (r', q) => if shared q a then some (q, a, r') else none
-    | _, _ => none
-  if let some (q, a', r') := both then
-    return ← if plain a' && plain r' then some [pre ++ q ++ a', pre ++ q ++ r'] else none
   -- (`A if B, and C`: `C` may be a part of the condition)
-  if has [w!"iff", w!"or", w!"if", w!"when", w!"whenever", w!"provided", w!"unless", w!"where"] a then none
-  if (boundIn (c.avoid ++ lettersIn pre) a).any (lettersIn r).contains then none
-  some [pre ++ a, pre ++ r] : Option (List Items)).toList
+  eachBehind c pre a r (has [w!"iff", w!"or", w!"if", w!"when", w!"whenever", w!"provided", w!"unless", w!"where"] a) false : Option (List Items)).toList
+
+/-! ### Reasons and consequences
+
+`Since $A$, $B$` states both, the reason first. A reason in words, without a formula that says something, asserts nothing: so the grammar reads
+`since` (docs/writing.md, "Reasons, restatements and objects chosen in a proof"), and so these steps read the other words. -/
+
+/-- Whether the words contain a formula that says something. -/
+def factual (is : Items) : Bool := is.any fun i => match i with | .mt ts => isStatement ts | _ => false
+
+/-- Whether the words are formulas that say something, `$x>0$, $y>0$, and $z>0$`. -/
+def onlyFormulas (is : Items) : Bool := factual is && is.all fun i => match i with | .mt ts => isStatement ts | i => i.isIn [[44], w!"and"]
+
+/-- Nouns before a formula that say what it is and nothing more. -/
+def statementNouns : List (List Codes) := [ph!"the inequality", ph!"the inequalities", ph!"the equality", ph!"the equalities", ph!"the equation",
+  ph!"the equations", ph!"the identity", ph!"the identities", ph!"the relation", ph!"the relations", ph!"the estimate", ph!"the condition",
+  ph!"the conditions", ph!"the statement", ph!"the statements", ph!"the assumption", ph!"the hypothesis"]
+
+/-- Words that open a statement after its reason, also without a comma: `since $x>0$ we have $B$`. -/
+def statedWords : List (List Codes) := [ph!"we have", ph!"we also have", ph!"we then have", ph!"we must have", ph!"we get", ph!"we obtain", ph!"we find",
+  ph!"we see", ph!"we conclude", ph!"we deduce", ph!"we infer", ph!"it follows", ph!"it holds", ph!"one has", ph!"one gets", ph!"one obtains",
+  ph!"there is", ph!"there are", ph!"there exists", ph!"there exist"]
+
+/-- The reason and the statement of `R, B` or `R we have B` (the words after `since`): at the comma before `we have`, `there is`, …, else at the only comma
+between two clauses, else at `we have`, `there is`, … without a comma. -/
+def reasonAhead (r : Items) : Option (Items × Items) :=
+  let joint : List Codes := [w!"that", w!"and", w!"or", w!"but", w!"if", w!"then", w!"where", w!"which", w!"such", w!"with", w!"for", w!"whenever", w!"when",
+    w!"unless", w!"because", w!"since", w!"as", w!"so", w!"hence", w!"thus", w!"of", w!"to", w!"in", w!"not", [44]]
+  let whole (a : Items) : Bool := startsClause a && a.getLast?.any (!·.isIn joint) &&
+    -- (`$x>0$, for every $y>0$`, `$x>0$, if $y>0$`: the phrase belongs to what follows)
+    (cut [ph!", for", ph!", if", ph!", whenever", ph!", when", ph!", given"] a).isNone
+  let bare : Option Nat := (List.range r.length).find? fun i => i > 0 && statedWords.any (starts · (r.drop i)) &&
+    (r[i - 1]?).any (!·.isIn joint) && startsClause (r.take i)
+  let commas := (List.range (bare.getD r.length)).filter fun i => (r[i]?).any (·.key == [44]) && whole (r.take i) &&
+    startsClause (let b := r.drop (i + 1); (after [ph!"then"] b).getD b)
+  let at' (i : Nat) : Items × Items := (r.take i, let b := r.drop (i + 1); (after [ph!"then"] b).getD b)
+  match commas.find? (fun i => statedWords.any (starts · (r.drop (i + 1)))), commas with
+  | some i, _ => some (at' i)
+  | none, [i] => some (at' i)
+  | none, [] => bare.map fun i => (r.take i, r.drop i)
+  | none, _ => none
+
+/-- `since R, B`, `B, since R`: the statements `R` and `B`, or `B` alone if the reason is in words. The reason at the end of the sentence is one
+statement, and nothing follows it (`$A$, since $B$, and $C$`); a condition in the sentence may be one of the reason too (`$A$ if $B$, since $C$`). -/
+def reasonStep (c : Ctx) (pre b : Items) : Step := (do
+  match after [ph!"since"] b with
+  | some r =>
+    let (r, a) ← reasonAhead (dropComma r)
+    if factual r then eachBehind c pre r a false true else some [pre ++ a]
+  | none =>
+    let (a, _, r) ← cut [ph!", since", ph!"since"] b
+    if !startsClause a then none
+    if factual r then
+      if !startsClause r || !(onlyFormulas r || !has [[44], [59]] r) ||
+        has [w!"if", w!"iff", w!"when", w!"whenever", w!"unless", w!"provided", w!"since", w!"because", w!"so", w!"hence", w!"thus", w!"therefore", w!"then"] r then none
+      (← eachBehind c pre a r (has [w!"iff", w!"or", w!"if", w!"when", w!"whenever", w!"provided", w!"unless", w!"where"] a) true).reverse
+    else if r.length ≥ 2 && !has [[44], [59], w!"so", w!"hence", w!"thus", w!"therefore", w!"then", w!"since", w!"because"] r then some [pre ++ a]
+    else none : Option (List Items)).toList
+
+/-- Whether `as` gives a reason here. `As $n\to\infty$, …` says where a limit is taken, and `as $x$ increases` how a letter moves. -/
+def asReason (r : Items) : Bool :=
+  let r := r.takeWhile (·.key != [44])
+  let arrows : List Tok := [.cmd w!"to", .cmd w!"rightarrow", .cmd w!"longrightarrow", .cmd w!"downarrow", .cmd w!"uparrow", .cmd w!"searrow", .cmd w!"nearrow"]
+  startsClause r && !has [w!"varies", w!"vary", w!"increases", w!"increase", w!"decreases", w!"decrease", w!"tends", w!"tend", w!"goes", w!"go",
+    w!"approaches", w!"approach", w!"ranges", w!"range", w!"runs", w!"run", w!"grows", w!"grow", w!"moves", w!"becomes", w!"gets", w!"passes"] r &&
+    !r.any fun i => match i with | .mt ts => (bodyOf ts).any fun t => arrows.contains t.tok | _ => false
+
+/-- `because R` and, where it gives a reason, `as R` are `since R`; so are `in view of`, `because of` and `due to` before formulas. Before words alone these
+phrases assert nothing. -/
+def becauseStep (pre b : Items) : Step := (do
+  let of' : List (List Codes) := [ph!"because of", ph!"due to", ph!"thanks to", ph!"owing to", ph!"in view of", ph!"by virtue of", ph!"in light of"]
+  let nouns (r : Items) : Items := (after statementNouns r).getD r
+  let p := posOf b
+  match after of' b with
+  | some r =>
+    let i ← r.findIdx? (·.key == [44])
+    let a := r.drop (i + 1)
+    if !startsClause a then none
+    if onlyFormulas (nouns (r.take i)) then some [pre ++ say p ph!"since" ++ nouns (r.take i) ++ say p ph!"," ++ a]
+    else if factual (r.take i) then none else some [pre ++ a]
+  | none =>
+    let front : Bool := match b with | .wd w _ :: r => w == w!"because" || (w == w!"as" && asReason r) | _ => false
+    if front then return [pre ++ say p ph!"since" ++ b.drop 1]
+    let (a, w, r) ← cut (of' ++ [ph!", because", ph!"because", ph!", as", ph!", which holds because", ph!", which holds since", ph!", which is true because",
+      ph!", which is true since", ph!", which follows since", ph!", which follows because"]) b
+    behind a w r : Option (List Items)).toList
+where
+  behind (a : Items) (w : List Codes) (r : Items) : Option (List Items) :=
+    let a := dropCommaEnd a
+    let p := posOf r
+    if !startsClause a then none else
+    if w == ph!", as" then (if asReason r then some [pre ++ a ++ say p ph!", since" ++ r] else none) else
+    if w.getLast? == some w!"of" || w.getLast? == some w!"to" then
+      let r := (after statementNouns r).getD r
+      if onlyFormulas r then some [pre ++ a ++ say p ph!", since" ++ r]
+      else if factual r || r.isEmpty || has [[44], [59], w!"so", w!"hence", w!"thus", w!"therefore", w!"then"] r then none else some [pre ++ a]
+    else some [pre ++ a ++ say p ph!", since" ++ r]
+
+/-- `From $R$ we get $B$`, `it follows from $R$ that $B$`: `since $R$, $B$`. The reason is given by formulas, or by a clause after `the fact that`. -/
+def fromStep (pre b : Items) : Step := (do
+  let p := posOf b
+  let reason (r : Items) : Option Items := match after [ph!"the fact that"] r with
+    | some r => if startsClause r then some r else none
+    | none => let r := (after statementNouns r).getD r; if onlyFormulas r then some r else none
+  match after [ph!"it follows from", ph!"it now follows from", ph!"it then follows from"] b with
+  | some r =>
+    let (a, _, x) ← cutLast [ph!"that"] r
+    if !startsClause x then none
+    some [pre ++ say p ph!"since" ++ (← reason a) ++ say p ph!"," ++ x]
+  | none =>
+    let r ← after [ph!"from"] b
+    let i ← (List.range r.length).find? fun i => i > 0 && statedWords.any (starts · (r.drop i))
+    some [pre ++ say p ph!"since" ++ (← reason (dropCommaEnd (r.take i))) ++ say p ph!"," ++ r.drop i] : Option (List Items)).toList
+
+/-- `$A$, which implies that $B$`, `$A$, implying that $B$`, `$A$, and this shows that $B$`, `$A$, which is equivalent to $B$`: `$A$, and hence $B$`. -/
+def whichStep (pre b : Items) : Step := (do
+  let doing : List Codes := [w!"implying", w!"showing", w!"proving", w!"giving", w!"yielding", w!"establishing", w!"meaning"]
+  let rest (x : Items) : Option Items :=
+    (after [ph!", which", ph!", and this", ph!"and this", ph!"; this"] x).bind (fun y =>
+      let y := (after insideAdverbs y).getD y
+      (impliesWords.findSome? fun v => afterVerb [v] y) <|> afterVerb ph!"is equivalent to" y) <|>
+    (after [ph!","] x).bind (fun y =>
+      let y := (after [ph!"thus", ph!"hence", ph!"therefore", ph!"thereby", ph!"so"] y).getD y
+      doing.findSome? fun v => afterVerb [v] y)
+  let i ← (List.range b.length).find? fun i => i > 0 && startsClause (b.take i) && (rest (b.drop i)).any startsClause
+  let r ← rest (b.drop i)
+  some [pre ++ b.take i ++ say (posOf r) ph!", and hence" ++ r] : Option (List Items)).toList
+
+/-- `$A$ is equivalent to $B$`, `the conditions $A$ and $B$ are equivalent`, between formulas that say something: `$A$ if and only if $B$`. The noun before such a
+formula says nothing (`the condition $A$ implies that $B$`). So `$A$, or equivalently, $B$` states both. -/
+def equivalentTo (c : Ctx) (pre b : Items) : Step := (do
+  let p := posOf b
+  let nouns (r : Items) : Items := (after statementNouns r).getD r
+  let says (i : Item) : Bool := match i with | .mt ts => isStatement ts | _ => false
+  match nouns b with
+  | x :: r =>
+    if !says x then none else
+    match after [ph!"is equivalent to"] r, r with
+    | some r', _ => match nouns r' with
+      | y :: r'' => if says y then some [pre ++ [tidy x] ++ say p ph!"if and only if" ++ (y :: r'')] else none
+      | [] => none
+    | none, a :: y :: r' =>
+      if a.key == w!"and" && says y && r'.map (·.key) == ph!"are equivalent" then some [pre ++ [tidy x] ++ say p ph!"if and only if" ++ [y]]
+      else if (nouns b).length < b.length && a.key == w!"implies" then some [pre ++ nouns b] else none
+    | none, _ => none
+  | [] => none : Option (List Items)).toList ++ (do
+  let (a, _, r) ← cut [ph!", or equivalently ,", ph!", or , equivalently ,", ph!", or equivalently", ph!"or , equivalently ,", ph!"or equivalently ,",
+    ph!", equivalently ,", ph!"; equivalently ,"] b
+  if !startsClause a || !startsClause r then none
+  eachBehind c pre a r (has [w!"iff", w!"or", w!"if", w!"when", w!"whenever", w!"provided", w!"unless", w!"where"] a) false : Option (List Items)).toList
 
 /-- `A and every $y\in B$ is negative`, `A and for every $x\in X$ we have B`, `A and there is $x\in X$ with B`, `every $x\in A$ is positive
 and $n$ is even`, without a comma before the `and`: two statements, each behind the front, as in `consequenceStep`. Not if the second
@@ -696,7 +953,7 @@ def conditionWords : List (List Codes) := [ph!"whenever", ph!"when", ph!"provide
 /-- `A whenever B`: `If B, then A`. Not for a letter that `A` binds, and not beside another `if`. -/
 def conditionStep (c : Ctx) (pre b : Items) : Step := (do
   let (a, _, r) ← cut conditionWords b
-  if (a.getLast?).any (·.isIn [w!"only", w!"even", w!"not", w!"exactly", w!"precisely", w!"and", w!"except"]) then none
+  if endsEven a || (a.getLast?).any (·.isIn [w!"only", w!"not", w!"exactly", w!"precisely", w!"and", w!"except"]) then none
   -- (`A, and hence B if C`: `C` may be a condition of `B` alone; with a comma, `A, and hence B, if C`, it is one of both)
   if (cutClause a).isSome && !(a.getLast?).any (·.key == [44]) then none
   let a := dropCommaEnd a
@@ -796,7 +1053,8 @@ def unclearCondition (avoid : List Codes) (toks : List PTok) : Option Unclear :=
     else none
   | none =>
   let a ← match cut (conditionWords ++ [ph!"unless"]) b with
-    | some (a, _, r) => if (a.getLast?).any (·.isIn [[44], w!"even", w!"not", w!"exactly", w!"precisely", w!"and", w!"except"]) || !startsClause r then none else some a
+    | some (a, _, r) =>
+      if endsEven a || (a.getLast?).any (·.isIn [[44], w!"not", w!"exactly", w!"precisely", w!"and", w!"except"]) || !startsClause r then none else some a
     | none => match cutLast [ph!"for"] b with
       | some (a, _, [.mt ts]) =>
         let ranged : Bool := (cutLast [ph!"and"] a).any fun x => (cut (ph!"for" :: ph!"unless" :: conditionWords) x.1).any fun y => y.2.2.any (·.isM)
@@ -818,6 +1076,262 @@ def unclearEquivalence (toks : List PTok) : Option Unclear := do
   if joinedByAnd a && startsClause r then
     some ⟨w!"the equivalence may be about the last statement alone or about both: write that both hold ($A$ and $B$ hold if and only if $C$), or put a comma before `and` ($A$, and $B$ if and only if $C$)", apart pre a b⟩
   else none
+
+/-! ### Restatements
+
+`, that is,` says what the words before it mean. Of an assumption, a condition or a definition the explanation counts: `Suppose that $x$ is large, that
+is, $x>5$.` assumes `$x>5$`. Of a statement both are claimed, where both are read. A restatement that says itself what it is (`Let …, that is, let …`,
+`$A$ if $B$, that is, if $C$, then $D$`) stands for the whole sentence: so the grammar reads it (`Grammar.skipThatIs`). -/
+
+/-- `, that is,` in its other spellings: `$A$, i.e. $B$`, `$A$ (i.e., $B$)`, `$A$; that is, $B$`, `$A$, that is $B$`. -/
+def thatIsStep (is : Items) : Step := (do
+  let ie : List Codes := [w!"i", [46], w!"e", [46]]
+  let opens : List Codes := [w!"if", w!"iff", w!"whenever", w!"when", w!"for", w!"there", w!"let", w!"suppose", w!"assume", w!"such", w!"with"]
+  let long (i : Nat) : Option Nat :=
+    let r := is.drop i
+    if i == 0 then none else if starts ie r then some 4 else
+    if !starts ph!"that is" r then none else
+    let before : Option Codes := (is[i - 1]?).map (·.key)
+    let next : Bool := match is[i + 2]? with
+      | some (.mt ts) => isStatement ts
+      | some x => x.isIn opens
+      | none => false
+    let comma : Bool := (is[i + 2]?).any (·.key == [44])
+    if (before == some [59] || before == some [40]) && (comma || next) || before == some [44] && next then some 2 else none
+  let i ← (List.range is.length).find? fun i => (long i).isSome
+  let a := is.take i
+  let r := dropComma (is.drop (i + (← long i)))
+  -- (what stands after the parenthesis goes on after a comma)
+  let (a, r) := if !(a.getLast?).any (·.key == [40]) then (a, r) else match r.findIdx? (·.key == [41]) with
+    | some k =>
+      let more := r.drop (k + 1)
+      (a.dropLast, r.take k ++ (if more.isEmpty || more.head?.any (·.isIn [[44], [59]]) then more else say (posOf more) ph!"," ++ more))
+    | none => (a, r)
+  let a := dropCommaEnd a
+  if a.isEmpty || r.isEmpty then none
+  some [a ++ say (posOf r) ph!", that is ," ++ r] : Option (List Items)).toList
+
+/-- The words that make a sentence an assumption, `Suppose now that`, `We assume further that`, and what it assumes. -/
+def assumptionLead (is : Items) : Option (Items × Items) := do
+  let i ← (is.take 6).findIdx? (·.isIn [w!"suppose", w!"assume"])
+  if (is.take i).any fun x => x.isM || x.isIn [w!"if", w!"when", w!"whenever", w!"since", w!"for", w!"because", w!"not"] then none
+  let r := is.drop (i + 1)
+  match (r.takeWhile fun x => !x.isM).findIdx? (·.key == w!"that") with
+  | some j => if j ≤ 4 then some (is.take (i + j + 2), r.drop (j + 1)) else none
+  | none => if r.head?.any (·.isM) then some (is.take (i + 1), r) else none
+
+/-- The words with which the condition of an object begins. -/
+def suchWords : List (List Codes) := [ph!"such that", ph!"so that", ph!"with the property that", ph!"with", ph!"satisfying", ph!"for which"]
+
+/-- Whether the words are one condition, so that their restatement restates all of them: one clause, where `and` joins letters only. -/
+def oneCondition (x : Items) : Bool :=
+  let joinsLetters (i : Nat) : Bool := match x[i - 1]?, x[i + 1]? with
+    | some (.mt a), some (.mt b) => !isStatement a && !isStatement b
+    | _, _ => false
+  !x.isEmpty && (clausesOf x).length == 1 &&
+  !has [[44], [59], w!"or", w!"if", w!"iff", w!"unless", w!"when", w!"whenever", w!"but", w!"then", w!"provided", w!"where"] x &&
+  (List.range x.length).all fun i => !(x[i]?).any (·.key == w!"and") || joinsLetters i
+
+/-- Whether a restatement is an assumption or an introduction itself, which stands for the whole sentence. -/
+def ownForce (r : Items) : Bool := (assumptionLead r).isSome || starts ph!"let" r
+
+/-- The condition at the end of `b`: the words before it, its first words, and what it says. None where another clause follows it (`$A$ if $B$, whereas
+$C$`). -/
+def conditionAtEnd (b : Items) : Option (Items × List Codes × Items) :=
+  let closed (y : Items) : Bool := (cut [ph!";", ph!", but", ph!", while", ph!", whereas", ph!", so", ph!", hence", ph!", thus", ph!", therefore"] y).isSome ||
+    (cut [ph!", and"] y).any fun x => startsClause x.2.2
+  let plain (x : Items × List Codes × Items) : Bool := !(cut (iffWords ++ conditionWords) x.2.2).isSome && !closed x.2.2 && !endsEven x.1 &&
+    !(x.1.getLast?).any (·.isIn [w!"only", w!"not", w!"exactly", w!"precisely", w!"and", w!"except", w!"or"])
+  ((cutLast iffWords b).filter plain).orElse fun _ => (cutLast conditionWords b).filter plain
+
+/-- What `, that is,` restates in a sentence, an assumption, a condition, or what a definition demands: the words before that part, the part (`old`), its
+restatement (`new`), and the words after it. The restatement speaks of the whole part if it repeats the word before it (`if $A$ and $B$, that is, if $C$`). -/
+structure Restated where
+  before : Items
+  old : Items
+  new : Items
+  rest : Items
+  whole : Bool
+
+/-- The part of a sentence that `, that is,` restates. -/
+def restatedPart (definition : Bool) (is : Items) : Option Restated := do
+  let (a, _, r) ← cut [ph!", that is ,"] is
+  let p := posOf r
+  if ownForce r then none
+  match assumptionLead a with
+  | some (lead, x) =>
+    let (pre, x) := front 4 x
+    some ⟨lead ++ pre, x, (after [ph!"that"] r).getD r, [], starts ph!"that" r⟩
+  | none =>
+  let atEnd : Option Restated := do
+    let (pre, b) := front 4 a
+    let (x, w, y) ← conditionAtEnd b
+    match after (if iffWords.contains w then iffWords else conditionWords) r with
+    -- (`$A$ if and only if $B$, that is, if and only if $C$`: two claims, `restatedStep`)
+    | some r' => if has [w!"then"] r' || (iffWords.contains w && !definition) then none else some ⟨pre ++ x ++ say p w, y, r', [], true⟩
+    | none => if definition then some ⟨pre ++ x ++ say p w, y, r, [], false⟩ else none
+  match a with
+  | .wd w t :: a' =>
+    -- `If A, that is, [if] B, then C`
+    if w == w!"if" && !has [w!"then"] a' && has [w!"then"] r then
+      let r' := (after [ph!"if"] r).getD r
+      let i ← r'.findIdx? (·.key == w!"then")
+      some ⟨[.wd w t], a', dropCommaEnd (r'.take i), say p ph!", then" ++ r'.drop (i + 1), starts ph!"if" r⟩
+    -- `Let NP with A, that is, [with] B`
+    else if w == w!"let" then
+      let (np, _, x) ← cutLast suchWords a
+      some ⟨np ++ say p ph!"such that", x, (after suchWords r).getD r, [], (after suchWords r).isSome⟩
+    -- `For every NP with A, that is, [with] B, C`; after `with A, B, and C, that is, D` only where `, we have` ends the list
+    else if w == w!"for" then
+      let inside (x r : Items) (rest : Items) : Option Restated := (cutLast suchWords x).map fun (np, _, x) =>
+        ⟨np ++ say p ph!"such that", x, (after suchWords r).getD r, rest, (after suchWords r).isSome⟩
+      let (pre, b) := front 1 is
+      match (cut [ph!", that is ,"] pre).map fun x => (x.1, dropCommaEnd x.2.2) with
+      | some (x, d :: r') => inside x (d :: r') (say p ph!"," ++ b)
+      | _ =>
+        if has [[44]] a' then atEnd else
+        let i ← (List.range r.length).find? fun i => (r[i]?).any (·.key == [44]) && startsClause (r.drop (i + 1))
+        inside a (r.take i) (r.drop i)
+    else atEnd
+  | _ => atEnd
+
+/-- The letters that a quantifier phrase of `b` or `there is` binds, known or not: those of the first formula after its first word. -/
+def quantified (b : Items) : List Codes := match b with
+  | [] => []
+  | i :: rest =>
+    if i.isIn binderWords then
+      (match rest.find? (·.isM) with
+        | some (.mt ts) => match introNames ts with | [] => (singles ts).getD [] | ns => ns
+        | _ => []) ++ quantified rest
+    else quantified rest
+
+/-- Whether the restatement speaks of an object that only the words before it introduce. -/
+def Restated.speaksOfOld (avoid : List Codes) (p : Restated) : Bool :=
+  let known := avoid ++ lettersIn p.before
+  let bound := (boundIn known p.old ++ quantified p.old).filter fun l => !(boundIn known p.new ++ quantified p.new).contains l
+  (lettersIn p.new).any bound.contains
+
+/-- Words of a condition made of statements that need not all hold. -/
+def alternativeWords : List Codes := [w!"or", w!"if", w!"iff", w!"unless", w!"when", w!"whenever", w!"provided"]
+
+/-- The sentence with the restatement in the place of what it restates (`restatedPart`): of one condition, or of `$A$ or $B$` where it restates the
+whole. Not where the restatement speaks of an object that only the words before it introduce. -/
+def replaced (definition : Bool) (avoid : List Codes) (is : Items) : Option Items := do
+  let p ← restatedPart definition is
+  if !(oneCondition p.old || (p.whole && has alternativeWords p.old)) || p.new.isEmpty || p.speaksOfOld avoid then none
+  else some (p.before ++ p.new ++ p.rest)
+
+/-- After several conditions, `that is` may restate all of them or the last one alone. In both cases the conditions and the restatement hold together:
+`Suppose that $A$ and $B$, that is, $C$` assumes the three. Not beside `or` or `if`, which leave no such reading. -/
+def besideOld (definition : Bool) (avoid : List Codes) (is : Items) : Option (List Items) := do
+  let p ← restatedPart definition is
+  let others : List Codes := alternativeWords ++ [w!"but", w!"then", w!"where", [59]]
+  if oneCondition p.old || has others p.old || p.new.isEmpty || p.speaksOfOld avoid then none else
+  let at' := posOf p.new
+  let list : Bool := has [[44]] p.old
+  if definition then some [p.before ++ p.old ++ say at' ph!", and" ++ p.new]
+  else if has [w!"suppose", w!"assume", w!"let"] (p.before.take 6) then some [p.before ++ p.old, say at' ph!"suppose further that" ++ p.new]
+  -- (`$A$ if $B$, $C$, and $D$, that is, if $E$`: a further `, and` would begin a statement)
+  else if has ([44] :: others) p.new || (list && p.rest.isEmpty) then none
+  -- (after a list with commas, one more item)
+  else some [p.before ++ p.old ++ say at' (if list then ph!", and" else ph!"and") ++ p.new ++ p.rest]
+
+/-- The sentence `toks` as it is read: with `, that is,` for `i.e.`, and with a restatement of an assumption, a condition or a definition in its place; a
+definition with several conditions demands them and the restatement. -/
+def restatement (defining : Bool) (avoid : List Codes) (toks : List PTok) : List PTok :=
+  let body := sentenceBody toks
+  let is := items body
+  if !has [w!"is", w!"e"] is then toks else
+  let spelled := match thatIsStep is with | [[s]] => some s | _ => none
+  let is := spelled.getD is
+  let definition := defining || has [w!"called", w!"call", w!"say", w!"said"] is
+  let one : Option Items := (replaced definition avoid is).orElse fun _ => match besideOld definition avoid is with | some [s] => some s | _ => none
+  match one, spelled with
+  | some s, _ => flat s ++ toks.drop body.length
+  | none, some s => flat s ++ toks.drop body.length
+  | none, none => toks
+
+/-- A quantified subject and what is said of it, `every element $x$ of $A$` and `is large`. Only where the subject names its letter. -/
+def quantifiedSubject (b : Items) : Option (Items × Items) := do
+  if !b.head?.any (·.isIn [w!"every", w!"each", w!"all", w!"any"]) then none
+  let j ← b.findIdx? (·.isM)
+  let v ← (b.drop j).findIdx? (·.isIn verbWords)
+  if has [w!"that", w!"which", w!"such", w!"whose", [44]] (b.take (j + v)) then none else some (b.take (j + v), b.drop (j + v))
+
+/-- The sentence with the restatement in the place of what it restates, or a restated statement as two claims. Not where the restatement speaks of an object
+that only the words before it introduce. -/
+def restatedStep (c : Ctx) (is : Items) : Step :=
+  let definition := c.defining || has [w!"called", w!"call", w!"say", w!"said"] is
+  if (restatedPart definition is).isSome then (((replaced definition c.avoid is).map ([·])).orElse fun _ => besideOld definition c.avoid is).toList else (do
+    let (a, _, r) ← cut [ph!", that is ,"] is
+    let p := posOf r
+    -- (not inside the phrase in front)
+    if has ph!"is" (front 4 is).1 && (cut [ph!", that is ,"] (front 4 is).1).isSome then none
+    if ownForce r || definition || !(c.inResult || c.inProof) then none
+    if starts ph!"let" a then
+      -- `Let $n$ be an even integer, that is, B`: the phrase introduces the object, and stays. `Let $f\\colon A\\to B$ be tame, that is, B`: words after `be`
+      -- without a noun only say what the restatement explains
+      let assumed := say p ph!"suppose further that" ++ r
+      return ← if (cut suchWords a).isSome then none else some ([a, assumed] :: match a with
+        | l :: .mt x :: .wd b _ :: ws => if b == w!"be" && !(introNames x).isEmpty && !has [w!"a", w!"an", w!"the", w!"and"] ws then [[[l, .mt x], assumed]] else []
+        | _ => [])
+    let (pre, b) := front 4 a
+    let known := c.avoid ++ lettersIn pre
+    match conditionAtEnd b with
+    | some (x, w, _) =>
+      if !iffWords.contains w then none else
+      let r' ← after iffWords r
+      some [[pre ++ b, pre ++ x ++ say p w ++ r'], [pre ++ x ++ say p w ++ r']]
+    | none =>
+    if has [w!"if", w!"iff", w!"unless"] b then none
+    match after [ph!"there is", ph!"there are", ph!"there exists", ph!"there exist"] b with
+    | some nr =>
+      let own := quantified b
+      if !(lettersIn r).any own.contains then some [[a, pre ++ r], [pre ++ r]] else
+      let r' := (after suchWords r).getD r
+      if (quantified r').any own.contains then none
+      let such := say p ph!"such that" ++ r'
+      match cut suchWords nr with
+      | some (np, _, y) =>
+        if has [w!"or"] y || has [w!"or"] r' then none
+        some [[a ++ say p ph!"and" ++ r'], [pre ++ b.take (b.length - nr.length) ++ np ++ such]]
+      -- (`there is an element $x$ of $A$ that is large, that is, B`)
+      | none => match cut [ph!"that is", ph!"which is", ph!"that has", ph!"which has"] nr with
+        | some (np, _, _) => some [[a ++ such], [pre ++ b.take (b.length - nr.length) ++ np ++ such]]
+        | none => some [[a ++ such]]
+    | none =>
+      match binderAtEnd b with
+      | some (x, q) =>
+        if (lettersIn r).any (quantified q).contains then some [[pre ++ q ++ x, pre ++ q ++ r], [pre ++ q ++ r]] else some [[a, pre ++ r], [pre ++ r]]
+      | none =>
+        let bound := (boundIn known b ++ quantified b).filter fun l => !(quantified r).contains l
+        if !(lettersIn r).any bound.contains then some [[a, pre ++ r], [pre ++ r]] else
+        -- (`every element $x$ of $A$ is large, that is, B`)
+        let (np, _) ← quantifiedSubject b
+        let every := pre ++ say p ph!"for" ++ np ++ say p ph!", we have" ++ r
+        some [[a, every], [every]] : Option Step).getD []
+
+/-- The finding about a restatement after `$A$ or $B$`: it may restate both conditions or the last one alone, and no reading is right in both cases. -/
+def unclearAlternatives (definition : Bool) (toks : List PTok) : Option Unclear := do
+  let is := items (sentenceBody toks)
+  let is := match thatIsStep is with | [[s]] => s | _ => is
+  let p ← restatedPart definition is
+  let sentence (s : Items) : List PTok := flat s ++ [period (posOf s)]
+  if p.whole || oneCondition p.old || !has alternativeWords p.old then none else
+    some ⟨w!"`that is` may restate all the conditions before it or the last one alone: repeat the word before them where it restates all (if $A$ or $B$, that is, if $C$), else put the restated condition first (if $B$, that is, $C$, or $A$)", [sentence (p.before ++ p.old ++ p.rest), sentence (p.before ++ p.new ++ p.rest)]⟩
+
+/-- The finding about a restatement after a condition (`$A$ if $B$, that is, $C$`), where it may restate the condition or the whole statement. -/
+def unclearRestatement (definition : Bool) (toks : List PTok) : Option Unclear := do
+  let is := items (sentenceBody toks)
+  let is := match thatIsStep is with | [[s]] => s | _ => is
+  let (a, _, r) ← cut [ph!", that is ,"] is
+  let sentence (s : Items) : List PTok := flat s ++ [period (posOf s)]
+  match restatedPart definition is with
+  | some _ => none
+  | none =>
+    if ownForce r || definition || has [w!"if", w!"iff", w!"whenever", w!"when", w!"unless", w!"provided"] r then none
+    let _ ← conditionAtEnd (front 4 a).2
+    some ⟨w!"`that is` after a condition may restate the condition or the whole statement: repeat the word of the condition ($A$ if $B$, that is, if $C$), or give the restatement a sentence of its own ($A$ if $B$. That is, $C$)", [sentence a, sentence r]⟩
 
 /-- `If A, B` where the front does not find the comma, and `Assuming that A, B`, `Whenever A, B`,
 `Provided that A, B`: `If A, then B`. -/
@@ -2142,18 +2656,22 @@ def supposeStep (c : Ctx) (is : Items) : Step :=
   | none => []
   | some r =>
     let p := posOf is
+    -- (the words of the sentence before its first condition: `Suppose now that` replaces the assumptions before it)
+    let own := is.take (is.length - r.length)
+    let lead := if has [w!"that"] own then own else say p ph!"suppose that"
     let step (s : Ctx × List Items) (cl : Items) : Ctx × List Items :=
       let (c, out) := s
       match introduction c cl with
       | some l => ({ c with avoid := c.avoid ++ lettersIn cl }, out ++ l)
       | none => match (if cl.any (·.isM) then objectClause c is cl else none) with
         | some (l, r) => ({ c with avoid := c.avoid ++ lettersIn l }, out ++ [l, say p ph!"suppose that" ++ r])
-        | none => (c, out ++ [say p ph!"suppose that" ++ cl])
+        | none => (c, out ++ [(if out.isEmpty then lead else say p ph!"suppose that") ++ cl])
     let out := ((clausesOf r).foldl step (c, [])).2
-    (if out == [is] || (out.length == 1 && (out.head?.map (·.map (·.key))) == some (is.map (·.key))) then [] else [out]) ++
+    let lost : Bool := has [w!"now"] own && !out.head?.any (starts (lead.map (·.key)))
+    (if lost || out == [is] || (out.length == 1 && (out.head?.map (·.map (·.key))) == some (is.map (·.key))) then [] else [out]) ++
     -- (`Suppose that A for every NP`: the binder in front)
     match clausesOf r with
-    | [cl] => ((binderFirst c (some c.avoid) cl).map fun x => [say p ph!"suppose that" ++ x]).toList
+    | [cl] => ((binderFirst c (some c.avoid) cl).map fun x => [lead ++ x]).toList
     | _ => []
 
 /-- `Let $x$ be a real number and suppose that $x>1$.`, `Suppose that $n$ is odd, and write $m=n+1$.`: a sentence
@@ -3928,7 +4446,7 @@ def steps (c : Ctx) (toks : List PTok) : List (List (List PTok)) :=
     (if c.defining then definitionSteps c is else []) ++
     match is with
     | .wd w _ :: r =>
-      if w == w!"let" then
+      if w == w!"let" && !starts ph!"let us" is then
         (match verbStep is, sharedStep is with
         | [], some s => s
         | v, some _ => v
@@ -3938,6 +4456,9 @@ def steps (c : Ctx) (toks : List PTok) : List (List (List PTok)) :=
       claim is
     | _ => if c.inResult || c.inProof then claim is else []
   let known := phraseSteps c is ++ apposedCondition c is ++ conditionList is ++ letterArticle is ++ (if defines is then [] else bareFront is) ++ known ++ subjectStep is
+  let known := match thatIsStep is with
+    | [] => if (unclearRestatement (c.defining || !(c.inResult || c.inProof)) toks).isSome then [] else restatedStep c is ++ known
+    | v => v
   let own := (known.filter fun v => v != [is] && v.all (!·.isEmpty)).map (·.map sentence)
   if defines is then own else
   own ++ if c.inResult then Flex.statementForms c.avoid toks else Flex.hypothesisForms body
@@ -3949,7 +4470,7 @@ where
     let (pre, b) := front 4 is
     let clean := cleanStep is
     if !clean.isEmpty then clean else
-    previousStep c is ++ shapeStep is ++ enumStep pre b ++ dividesStep is ++ bothZeroStep is ++ attainsStep pre b ++ onlyStep pre b ++ sequenceLimit c pre b ++ valueStep pre b ++ identicallyStep c pre b ++ solutionsStep c pre b ++ equalitySentence c b ++ equalityStep pre b ++ soIsStep pre b ++ noneStep pre b ++ weHave pre b ++ holdsStep pre b ++
+    previousStep c is ++ becauseStep pre b ++ fromStep pre b ++ whichStep pre b ++ reasonStep c pre b ++ equivalentTo c pre b ++ shapeStep is ++ enumStep pre b ++ dividesStep is ++ bothZeroStep is ++ attainsStep pre b ++ onlyStep pre b ++ sequenceLimit c pre b ++ valueStep pre b ++ identicallyStep c pre b ++ solutionsStep c pre b ++ equalitySentence c b ++ equalityStep pre b ++ soIsStep pre b ++ noneStep pre b ++ weHave pre b ++ holdsStep pre b ++
     consequenceStep c pre b ++ quantifiedClauseStep c pre b ++ equivalentStep pre b ++ bothStep pre b ++ appositionStep pre b ++ writtenStep c pre b ++ whereStep c pre b ++
     innerQuantifier c pre b ++ noStep c pre b ++ someStep c pre b ++ thatStep c pre b ++ everyStep c pre b ++ conditionStep c pre b ++ leadingCondition is ++ binderComma is ++ pronounStep is ++ iffBinder c pre b ++ iffStep c pre b ++ trailingBinder c pre b ++ conditionBinder c pre b ++
     introductionStep c is ++ operationStep c is ++ genericStep c is ++ frontToLet c is ++ thenFor is ++ eachTermStep pre b
@@ -3970,7 +4491,7 @@ def search {α : Type} (read : List PTok → List (List α)) (every : Bool) (lim
     let own := read ts
     if !own.isEmpty && !every then (seen, own) else
     (steps c ts).foldl (fun (seen, acc) v =>
-      if (!acc.isEmpty && !every) || acc.length ≥ 6 || seen.length ≥ limit then (seen, acc) else
+      if (!acc.isEmpty && !every) || acc.length ≥ 16 || seen.length ≥ limit then (seen, acc) else
       let part (s : Ctx × Seen α × Option (List (List (List α)))) (p : List PTok) : Ctx × Seen α × Option (List (List (List α))) :=
         match s with
         | (c, seen, none) => (c, seen, none)
@@ -3987,7 +4508,8 @@ def search {α : Type} (read : List PTok → List (List α)) (every : Bool) (lim
         | none => []
         | some rs =>
           let n := (rs.map (·.length)).foldl max 1
-          (List.range (if every then n else 1)).map fun i => (rs.map fun r => ((r[i]?).orElse fun _ => r.getLast?).getD []).flatten
+          -- (some of each step, so that every step has its turn)
+          (List.range (if every then min n 6 else 1)).map fun i => (rs.map fun r => ((r[i]?).orElse fun _ => r.getLast?).getD []).flatten
       (seen, acc ++ whole)) (seen, own)
 
 /-- The readings of a sentence that has none of its own. -/

@@ -272,7 +272,7 @@ def connective (e : Env) (closed : Bool) (cur is : Items) : Option (Op × Bool �
   let comma := is.head?.any (·.key == [44])
   let r := dropComma is
   if !closed && !startsClause cur then none else
-  if (cur.getLast?).any (·.isIn [w!"even", w!"not", w!"as", w!"except", w!"case", w!"and", w!"or", w!"but", w!"that", w!"than", w!"just",
+  if endsEven cur || (cur.getLast?).any (·.isIn [w!"not", w!"as", w!"except", w!"case", w!"and", w!"or", w!"but", w!"that", w!"than", w!"just",
       w!"only", w!"exactly", w!"precisely", w!"at", w!"such"]) then none else
   let go (op : Op) (x : Items) : Option (Op × Bool × Items) :=
     if startsStatement (afterLink x) then some (op, comma, afterFillers x) else none
@@ -1071,7 +1071,7 @@ def read (parse : List PTok → Option Sent) (vars names : List Codes) (toks : L
   match assumption e is with
   | some (mk, s) => run .hyp (fun c => mk (conjuncts 8 c)) s
   | none =>
-    let lead (is : Items) : Items := (after (ph!"then" :: leads) is).map dropComma |>.getD is
+    let lead (is : Items) : Items := ((after [ph!"then"] is).map dropComma <|> afterOpening is).getD is
     run .claim claimsOf (lead (lead is))
 
 end Compose

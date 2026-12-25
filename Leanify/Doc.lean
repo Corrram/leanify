@@ -18721,6 +18721,9 @@ def compileAttempt (useFixed : Bool) (envs : List (Codes × Nat)) (c : CState) (
   let asWritten := if Notation.declares s.toks then s.toks else Notation.logBases (s.toks.length + 1) s.toks
   -- (`A and B hold if C`: the condition first, as one of both)
   let asWritten := if made then asWritten else Natural.jointly asWritten
+  -- (`Suppose that $x$ is large, that is, $x>5$`: what the restatement says)
+  let asWritten := if made then asWritten else
+    Natural.restatement (match s.ctx.kind with | .text => true | .result n => n == w!"definition" | .proof => false) avoidVars asWritten
   -- (`$n+a>c$ and every integer $n>a$ is even`: one letter for two things)
   let phrases : List Codes := [w!"every", w!"each", w!"all", w!"any", w!"no", w!"some", w!"there", w!"for"]
   let st0 := if made || st0.pendingFinding.isSome || !(asWritten.any fun t => match t.tok with | .word w => phrases.contains (lower w) | _ => false) then st0 else
@@ -18905,7 +18908,9 @@ def compileAttempt (useFixed : Bool) (envs : List (Codes × Nat)) (c : CState) (
   let grouping : Option (Codes × Bool) := if made then none else match composed with
     | some (.ok _) => none
     | some (.error (msg, known)) => some (msg, known || ownForm ())
-    | none => (Natural.unclearCondition avoidVars asWritten).map fun u => (u.msg, ownForm () || stops u)
+    | none => ((Natural.unclearCondition avoidVars asWritten).map fun u => (u.msg, ownForm () || stops u)).orElse fun _ =>
+      -- (`if $A$ or $B$, that is, $C$`)
+      (Natural.unclearAlternatives context.defining asWritten).map fun u => (u.msg, ownForm () || stops u)
   if let some (msg, known) := grouping then
     { c with st := st0u, idx := c.idx + 1, proofs := incomplete ps, outcomesRev := (if known then .failed ⟨E.finding, msg⟩ else .prose) :: c.outcomesRev }
   else
@@ -18923,8 +18928,8 @@ def compileAttempt (useFixed : Bool) (envs : List (Codes × Nat)) (c : CState) (
     | none => if composedAlt.isEmpty && (flex ()).isEmpty && (nestedPre ()).isEmpty && (verbAlt ()).isEmpty && (statementAlt ()).isEmpty &&
         (naturalAlt false).isEmpty then none else some []
   -- (what stands after `be` may be said of the last object alone)
-  let unclear : Option Codes := (((Natural.unclearPredicate asWritten).orElse fun _ => Natural.unclearEquivalence asWritten).orElse fun _ =>
-    Natural.unclearTogether asWritten).bind fun u => if stops u then some u.msg else none
+  let unclear : Option Codes := ((((Natural.unclearPredicate asWritten).orElse fun _ => Natural.unclearEquivalence asWritten).orElse fun _ =>
+    Natural.unclearTogether asWritten).orElse fun _ => Natural.unclearRestatement context.defining asWritten).bind fun u => if stops u then some u.msg else none
   match parsed with
   | none => { c with st := st0u, idx := c.idx + 1, proofs := incomplete ps,
                      outcomesRev := (match unclear with | some msg => .failed ⟨E.finding, msg⟩ | none => .prose) :: c.outcomesRev }

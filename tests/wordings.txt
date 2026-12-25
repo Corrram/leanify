@@ -510,7 +510,7 @@ Let $A$ be a set of real numbers and let $n$ be an integer. Then every element o
 = Let $A$ be a set of real numbers and let $n$ be an integer. Then we have $x>0$ for every $x\in A$ if and only if $n>0$.
 
 Let $a$ and $b$ be integers. Then all divisors of $a$ are even if and only if $b>0$.
-= Let $a$ and $b$ be integers. If every divisor of $a$ is even, then $b>0$. If $b>0$, then every divisor of $a$ is even.
+= Let $a$ and $b$ be integers. Then we have that $d$ is even for every divisor $d$ of $a$ if and only if $b>0$.
 
 Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Suppose that $f(d)>0$ whenever $d>1$. Then $f(2)>0$.
 = Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Suppose that $f(x)>0$ whenever $x>1$. Then $f(2)>0$.
