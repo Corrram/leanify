@@ -765,38 +765,52 @@ def joinedByAnd (a : Items) : Bool := match cutLast [ph!"and"] a with
   | some (p, _, q) => !(p.getLast?).any (·.key == [44]) && startsClause p && startsClause q && (clausesOf a).length ≥ 2
   | none => false
 
+/-- A finding about the grouping of a sentence, and the sentences that the author would write instead. Where one of these is not read, the grouping
+is not what stops the sentence, and nothing is said about it. -/
+structure Unclear where
+  msg : Codes
+  parts : List (List PTok)
+
+/-- `A` and `B if C`, of the sentence `b` that starts with `A and B`, `a`; `pre`: the front of the sentence. -/
+def apart (pre a b : Items) : List (List PTok) := match cutLast [ph!"and"] a with
+  | some (p, _, _) => [pre ++ p, pre ++ b.drop (p.length + 1)].map fun is => flat is ++ [period (posOf is)]
+  | none => []
+
 /-- The finding about `A and B if C`, where nothing shows whether `C` is a condition of `B` alone or of both; so for `unless`, `only if` and a
-range of letters that are bound already (`A and B for $x\ne0$`; a new letter, `for $k\ge1$`, is one of every statement about it). `avoid`: the bound
-letters. -/
-def unclearCondition (avoid : List Codes) (toks : List PTok) : Option Codes := do
+range of letters that are bound already (`A and B for $x\ne0$`; a new letter, `for $k\ge1$`, is one of every statement about it; `A for $x>0$ and B for
+$x<0$` has a range for each). `avoid`: the bound letters. -/
+def unclearCondition (avoid : List Codes) (toks : List PTok) : Option Unclear := do
   let is := items (sentenceBody toks)
   if !has [w!"and"] is then none
   let (pre, b, _) := leadOf is
   match cut [ph!"only if"] b with
   | some (a, _, r) =>
     if joinedByAnd a && startsClause r then
-      some w!"`only if` at the end may be about the last statement alone or about both: put the statements first (If $A$ and $B$, then $C$), or put a comma before `and` ($A$, and $B$ only if $C$)"
+      some ⟨w!"`only if` at the end may be about the last statement alone or about both: put the statements first (If $A$ and $B$, then $C$), or put a comma before `and` ($A$, and $B$ only if $C$)", apart pre a b⟩
     else none
   | none =>
   let a ← match cut (conditionWords ++ [ph!"unless"]) b with
     | some (a, _, r) => if (a.getLast?).any (·.isIn [[44], w!"even", w!"not", w!"exactly", w!"precisely", w!"and", w!"except"]) || !startsClause r then none else some a
     | none => match cutLast [ph!"for"] b with
-      | some (a, _, [.mt ts]) => if isStatement ts && !(letters ts).isEmpty && (letters ts).all (avoid ++ lettersIn pre).contains then some a else none
+      | some (a, _, [.mt ts]) =>
+        let ranged : Bool := (cutLast [ph!"and"] a).any fun x => (cut (ph!"for" :: ph!"unless" :: conditionWords) x.1).any fun y => y.2.2.any (·.isM)
+        if !ranged && isStatement ts && !(letters ts).isEmpty && (letters ts).all (avoid ++ lettersIn pre).contains then some a else none
       | _ => none
   if has [w!"equality"] a then
-    if joinedByAnd ((cut equalityLinks a).map (·.1) |>.getD a) then
-      some w!"the equality may be that of the last inequality alone or of both: say it in a sentence for each of them"
+    let a' := (cut equalityLinks a).map (·.1) |>.getD a
+    if joinedByAnd a' then
+      some ⟨w!"the equality may be that of the last inequality alone or of both: say it in a sentence for each of them", apart pre a' b⟩
     else none
   else if joinedByAnd a then
-    some w!"the condition at the end may be one of the last statement alone or of both: put it first (If $C$, then $A$ and $B$), or put a comma before `and` ($A$, and $B$ if $C$)"
+    some ⟨w!"the condition at the end may be one of the last statement alone or of both: put it first (If $C$, then $A$ and $B$), or put a comma before `and` ($A$, and $B$ if $C$)", apart pre a b⟩
   else none
 
 /-- The finding about `A and B if and only if C` in a sentence without a reading: the equivalence may be one of `B` alone or of both. -/
-def unclearEquivalence (toks : List PTok) : Option Codes := do
-  let (_, b, _) := leadOf (items (sentenceBody toks))
+def unclearEquivalence (toks : List PTok) : Option Unclear := do
+  let (pre, b, _) := leadOf (items (sentenceBody toks))
   let (a, _, r) ← cut iffWords b
   if joinedByAnd a && startsClause r then
-    some w!"the equivalence may be about the last statement alone or about both: write that both hold ($A$ and $B$ hold if and only if $C$), or put a comma before `and` ($A$, and $B$ if and only if $C$)"
+    some ⟨w!"the equivalence may be about the last statement alone or about both: write that both hold ($A$ and $B$ hold if and only if $C$), or put a comma before `and` ($A$, and $B$ if and only if $C$)", apart pre a b⟩
   else none
 
 /-- `If A, B` where the front does not find the comma, and `Assuming that A, B`, `Whenever A, B`,
@@ -2662,13 +2676,17 @@ def numberStep (is : Items) : Step :=
     some [[.wd l lt, x, .wd b bt] ++ np ++ say (posOf is) ph!"with" ++ [.mt ts] ++ joined (r.drop np.length)] : Option (List Items)).toList
   named ++ after
 
+/-- The place of the `be` after a formula of a `let` whose words after it are no noun phrase. -/
+def predicateAt (is : Items) : Option Nat :=
+  (List.range is.length).find? fun b => (is[b]?).any (·.key == w!"be") && b ≥ 1 && (is[b - 1]?).any (·.isM) &&
+    (is[b + 1]?).any fun x => match x with | .wd w _ => !Grammar.ownPredicate.contains w | _ => false
+
 /-- `Let $x\in G$ and $y\in G$ be central.`: `Let $x\in G$. Let $y\in G$. Suppose that $x$ and $y$ are central.` What stands after `be` is said
 of all the objects that the `let` introduces the same way: of all subsets, of all maps, and of all elements of one set. Of elements of different sets
 (`Let $x\in\mathbb{R}$ and $n\in\mathbb{N}$ be odd.`) it is not clear whether it is said of both, and the sentence is not read.
 `none` where the sentence is not of this form. -/
 def sharedStep (is : Items) : Option Step := do
-  let b ← (List.range is.length).find? fun b => (is[b]?).any (·.key == w!"be") && b ≥ 1 && (is[b - 1]?).any (·.isM) &&
-    (is[b + 1]?).any fun x => match x with | .wd w _ => !Grammar.ownPredicate.contains w | _ => false
+  let b ← predicateAt is
   let isSep (i : Item) : Bool := i.key == [44] || i.key == w!"and"
   let run := (is.take b).reverse.takeWhile fun i => i.isM || isSep i
   let objs := run.reverse.filterMap fun i => match i with | .mt ts => some ts | _ => none
@@ -2695,10 +2713,14 @@ def sharedStep (is : Items) : Option Step := do
     [say p ph!"suppose that" ++ subjectOf p (same.flatMap (·.1) ++ names) ++ say p ph!"are" ++ rest]]
 
 /-- The finding about a sentence in which the words after `be` may be said of the last object alone (`sharedStep`). -/
-def unclearPredicate (toks : List PTok) : Option Codes :=
-  match sharedStep (items (sentenceBody toks)) with
-  | some [] => some w!"what `be` says may be said of all the objects before it or of the last one alone: write a `let` for each (Let $x\\in A$, and let $n\\in B$ be odd), or say it of both (Suppose that $x$ and $n$ are odd)"
-  | _ => none
+def unclearPredicate (toks : List PTok) : Option Unclear :=
+  let is := items (sentenceBody toks)
+  match sharedStep is, predicateAt is with
+  | some [], some b =>
+    let last := is.drop (b - 1)
+    some ⟨w!"what `be` says may be said of all the objects before it or of the last one alone: write a `let` for each (Let $x\\in A$, and let $n\\in B$ be odd), or say it of both (Suppose that $x$ and $n$ are odd)",
+      [flat (say (posOf last) ph!"let" ++ last) ++ [period (posOf last)]]⟩
+  | _, _ => none
 
 /-- `Let $f,g\colon A\to B$.`: `Let $f\colon A\to B$. Let $g\colon A\to B$.` -/
 def eachMap (p : Nat) (ts : List PTok) : List Items :=
@@ -2877,7 +2899,11 @@ def countIssue (toks : List PTok) : Option Codes :=
     some (w!"`" ++ w ++ w!" " ++ noun ++ w!"` may say that they are different from each other: write `" ++ w ++ w!" distinct " ++ noun ++ w!"`, or leave out `" ++ w ++ w!"`")
 
 /-- The finding about `coprime` and `disjoint` said of three or more objects without `pairwise`. -/
-def unclearTogether (toks : List PTok) : Option Codes :=
+def unclearTogether (toks : List PTok) : Option Unclear :=
+  let is := items (sentenceBody toks)
+  -- (with `pairwise` before the word)
+  let edited : List (List PTok) := [flat (is.flatMap fun i =>
+    if i.isIn [w!"coprime", w!"relatively", w!"disjoint"] then say i.pos ph!"pairwise" ++ [i] else [i]) ++ [period (posOf is)]]
   let rec go : Items → Option Codes
     | [] => none
     | i :: rest =>
@@ -2895,7 +2921,7 @@ def unclearTogether (toks : List PTok) : Option Codes :=
           some w!"`disjoint` may be meant of any two of three or more sets or of all together: write `pairwise disjoint`, or $A\\cap B\\cap C=\\emptyset$"
         else none
       here.orElse fun _ => go rest
-  go (items (sentenceBody toks))
+  (go is).map fun msg => ⟨msg, edited⟩
 
 /-- `there are two distinct integers $a$ and $b$ with …`: `there are distinct integers $a$ and $b$ with …`, where the letters are as many as the number
 says. `for every two numbers $x$ and $y$`: `for any two numbers …`. -/

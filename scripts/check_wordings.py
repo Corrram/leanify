@@ -28,7 +28,7 @@ import time
 
 from wordings.checker import CHECKER, ROOT, run
 
-TESTS = ["pairs", "connectives", "phrases", "quantifiers", "properties", "hypotheses", "words", "context"]
+TESTS = ["pairs", "connectives", "phrases", "quantifiers", "properties", "hypotheses", "words", "context", "sequence"]
 COUNTS = os.path.join(ROOT, "tests", "wordings-counts.json")
 SHOWN = 20  # errors printed for each test
 

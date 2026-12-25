@@ -105,12 +105,14 @@ structure Run where
   deriving Inhabited
 
 /-- `parse` reads a sentence, given without its period. `known`: the letters in force, the constants and the names of the article; `vars`: the
-variables among them. `reworded`: the sentence is one that the steps of `Natural` made. -/
+variables among them. `reworded`: the sentence is one that the steps of `Natural` made. `lenient`: where the words can be grouped in two ways, one of
+them is taken. The reading is then used for one thing alone: to know whether each statement of the sentence is read. -/
 structure Env where
   parse : Items → Option Sent
   known : List Codes
   vars : List Codes
   reworded : Bool := false
+  lenient : Bool := false
 
 def Env.with (e : Env) (ls : List Codes) : Env := { e with known := ls ++ e.known, vars := ls ++ e.vars }
 
@@ -367,7 +369,7 @@ def rangeAt (cond : Env → Items → Option Got) (e : Env) (is : Items) : R (Op
     | some (s, j) =>
       let last : Items := match cutLast [ph!"and", ph!"or"] (is.take j) with | some (_, _, x) => x | none => []
       let ls := lettersIn last
-      if !s.own.isEmpty && !ls.isEmpty && ls.all e.known.contains then unclear unclearRange
+      if !s.own.isEmpty && !ls.isEmpty && ls.all e.known.contains && !e.lenient then unclear unclearRange
       else .ok (some (s, is.drop j))
   | _ => .ok none
 
@@ -558,11 +560,11 @@ def thats : Bool → List Run → List Run
   | inside, r :: rest => { r with that := r.that && !inside } :: thats (inside || r.thatIn) rest
 
 /-- The statements with `but` as `and`. `A if B but C`: a part of the condition, or a further statement. -/
-def settle (rs : List Run) : R (List Run) :=
+def settle (e : Env) (rs : List Run) : R (List Run) :=
   let rec go : Bool → List Run → R (List Run)
     | _, [] => .ok []
     | cond, r :: rest =>
-      if r.op == .but && cond then unclear unclearBut else
+      if r.op == .but && cond && !e.lenient then unclear unclearBut else
       let cond := if r.op.isLink then [Op.cond, .unless, .only].contains r.op else cond && !r.comma
       match go cond rest with
       | .ok rs => .ok ((if r.op == .but then { r with op := .and } else r) :: rs)
@@ -604,7 +606,7 @@ mutual
 def runs : Nat → Env → Op → Bool → Items → R (List Run)
   | 0, _, _, _, _ => unread
   | f + 1, e, op, comma, is => do
-    let cond (e : Env) (is : Items) : Option Got := match (do eval f e .inner (← settle (← runs f e .and false is)) : R Got) with | .ok g => some g | .error _ => none
+    let cond (e : Env) (is : Items) : Option Got := match (do eval f e .inner (← settle e (← runs f e .and false is)) : R Got) with | .ok g => some g | .error _ => none
     let that := thatAhead is
     let is := opening (opening is)
     let front (s : Scope) (rs : List Run) : List Run := match rs with
@@ -642,7 +644,7 @@ def scan : Nat → Env → Items → Items → R (Items × Option Scope × Optio
   | _ + 1, _, cur, [] => return (cur, none, none)
   | f + 1, e, cur, i :: rest => do
     let is := i :: rest
-    let cond (e : Env) (is : Items) : Option Got := match (do eval f e .inner (← settle (← runs f e .and false is)) : R Got) with | .ok g => some g | .error _ => none
+    let cond (e : Env) (is : Items) : Option Got := match (do eval f e .inner (← settle e (← runs f e .and false is)) : R Got) with | .ok g => some g | .error _ => none
     if !i.isIn enders || !startsClause cur then scan f e (cur ++ [i]) rest else
     let next (r : Items) : R (Option (Op × Bool × Items)) :=
       if r.isEmpty then .ok none else match connective e true cur r with
@@ -655,15 +657,15 @@ def scan : Nat → Env → Items → Items → R (Items × Option Scope × Optio
       -- (`$f(x)>0$ whenever $x\in S$`: a condition that introduces letters is a range of them)
       let h := r.takeWhile fun i => !i.isIn [[44], [59], w!"if", w!"iff", w!"whenever", w!"when", w!"unless", w!"provided", w!"then", w!"only",
         w!"precisely", w!"exactly"]
-      checkAny h
-      let rs ← settle (← runs f e .and false h)
+      if !e.lenient then checkAny h
+      let rs ← settle e (← runs f e .and false h)
       let new := newIn e rs
       if new.isEmpty then return (cur, none, some (.cond, comma, r))
       let s ← hypoNew f e h rs new
       return (cur, some s, ← next (r.drop h.length))
     | some (op, comma, r) =>
       -- (`$a>1$ if and only if $f(x)>0$ for any $x\in S$`: for all of them or for one)
-      if op.isLink && op != .implies && op != .imply then checkAny (r.takeWhile (·.key != [44]))
+      if op.isLink && op != .implies && op != .imply && !e.lenient then checkAny (r.takeWhile (·.key != [44]))
       return (cur, none, some (op, comma, r))
     | none => scan f e (cur ++ [i]) rest
 
@@ -671,8 +673,8 @@ def scan : Nat → Env → Items → Items → R (Items × Option Scope × Optio
 def hypo : Nat → Env → Items → R Scope
   | 0, _, _ => unread
   | f + 1, e, h => do
-    checkAny h
-    let rs ← settle (← runs f e .and false h)
+    if !e.lenient then checkAny h
+    let rs ← settle e (← runs f e .and false h)
     let new := newIn e rs
     if new.isEmpty then
       let g ← eval f e .inner rs
@@ -700,6 +702,10 @@ def hypoNew : Nat → Env → Items → List Run → List Codes → R Scope
         else
           if !r.fronts.isEmpty || r.done.isSome || !r.group.isEmpty then unread
           let (bs, hs) ← frame e r.body
+          -- (`if $x>0$ and $x$ and $y$ are real numbers` about an `x` in force: the words would bind another `x`, without `x>0`)
+          let before := (rs.takeWhile fun s => s.body != r.body).flatMap (·.names e)
+          let subject := lettersIn (r.body.takeWhile fun i => !i.isIn [w!"is", w!"are", w!"be"])
+          if bs.any (fun b => match b with | .noun _ | .many _ => true | _ => false) && subject.any fun n => !ls.contains n && before.contains n then unread
           return (e.with ls, ws ++ [fun c => bs.foldr Clause.under (hs.foldr Clause.ifClause c)])) (e, [])
       return { kind := .cond, own := new, names, wrap := fun c => wraps.foldr (fun w c => w c) c, hard }
     else
@@ -732,7 +738,7 @@ def spans : Nat → Env → Place → List Run → R (List Run)
     let r := (rs[i]?).getD default
     let t := r.tail.getD default
     let start := match (List.range i).reverse.find? fun j => (rs[j]?).any (·.closed) with | some j => j + 1 | none => 0
-    if t.own.isEmpty && i > start && r.weight == 1 then unclear unclearCond
+    if t.own.isEmpty && i > start && r.weight == 1 && !e.lenient then unclear unclearCond
     let some k := (List.range (i + 1)).find? fun j => j ≥ start && (t.own.isEmpty && j == i || (rs[j]?).any fun s => meet (s.names e) t.own) | unread
     -- (`$f(x)>0$ for all $x\in X$, and moreover $f(x)<1$`: nothing else binds the letter of the second statement)
     let more := (rs.drop (i + 1)).takeWhile fun s => (s.op == .and || s.op == .list) && s.fronts.isEmpty && s.tail.isNone && meet (s.names e) t.own
@@ -769,7 +775,7 @@ def eval : Nat → Env → Place → List Run → R Got
       let bs := blocks (·.that) rs
       let os := (bs.drop 1).map fun b => (b.head?.map (·.op)).getD .and
       let o := os.getLast?.getD .and
-      if os.any fun p => p != o && p != .list then unclear unclearMix
+      if !e.lenient && os.any fun p => p != o && p != .list then unclear unclearMix
       if !(o == .and || o == .or) then unread
       let g := joinAll o (← bs.mapM (eval f e pl))
       return { g with hard := g.hard || bs.any (·.length > 1) }
@@ -782,7 +788,7 @@ def eval : Nat → Env → Place → List Run → R Got
       | some s =>
         if s.op != want || s.comma || r.tail.isSome || !s.fronts.isEmpty then unread
         -- (`either A or B and C`)
-        if (rs[i + 2]?).any fun u => u.weight == 1 && u.op != want then unclear unclearMix
+        if !e.lenient && (rs[i + 2]?).any fun u => u.weight == 1 && u.op != want then unclear unclearMix
         let g ← eval f e .inner [{ r with group := [], fronts := [], op := .and, comma := false }, s]
         return ← eval f e pl (put i 2 { op := r.op, comma := r.comma, fronts := r.fronts, done := some { g with hard := true } })
       | none => return ← eval f e pl (put i 1 { r with group := [], body := r.group ++ r.body })
@@ -833,12 +839,12 @@ def eval : Nat → Env → Place → List Run → R Got
           pure (go 0 0 rest)
       let under := rest.take n
       -- (`there is $x$ such that A and B if C`: a condition of `B`, or of the existence. `A or B if C`: of both)
-      if last == .exist && !under.isEmpty && (rest[n]?).any (fun s => s.op.isLink && !s.comma) then
+      if last == .exist && !e.lenient && !under.isEmpty && (rest[n]?).any (fun s => s.op.isLink && !s.comma) then
         let op := ((rest[n]?).map (·.op)).getD .cond
         if !((op == .cond || op == .unless) && under.all fun s => s.op == .or || s.op == .list) then
           unclear (if op == .iff then unclearIff else if op == .only then unclearOnly else if under.any (·.op == .list) then unclearList else unclearCond)
       -- (`A if and only if for every $x\in S$ we have B and C`, where `C` does not name `x`)
-      if last == .all && i > 0 && under.any (fun s => s.weight == 1 && s.op == .and && !ownIn [s] && s.fronts.isEmpty) then unclear unclearPhrase
+      if last == .all && i > 0 && !e.lenient && under.any (fun s => s.weight == 1 && s.op == .and && !ownIn [s] && s.fronts.isEmpty) then unclear unclearPhrase
       let whole := i == 0 && n == rest.length
       let g ← eval f (e.with own) (if whole && last != .exist then pl else .inner) ({ r with fronts := [], op := .and, comma := false } :: under)
       let g := r.fronts.foldr Scope.on g
@@ -854,6 +860,7 @@ def eval : Nat → Env → Place → List Run → R Got
 def combine : Nat → Env → Place → List Run → R Got
   | 0, _, _, _ => unread
   | f + 1, e, pl, rs => do
+    if e.lenient then return joinAll .and (← rs.mapM fun r => one f e .inner { r with op := .and, comma := false })
     let sub (rs : List Run) : R Got := eval f e pl rs
     let inner (rs : List Run) : R Got := eval f e .inner rs
     let at' (i : Nat) : Run := (rs[i]?).getD default
@@ -1025,8 +1032,10 @@ structure Reading where
 
 /-- The reading of a sentence made of several statements (`none`: it is not one, or it is not read here). `vars`: the letters in force; `names`: the
 constants and the names of the article. `reworded`: the sentence is not the author's but one that small steps made of it, and `A and B if and only if C`
-gets no reading (the author's sentence may say it of one statement, `$a$ divides both $b$ and $c$ if and only if $C$`). -/
-def read (parse : List PTok → Option Sent) (vars names : List Codes) (toks : List PTok) (reworded : Bool := false) : Option (Except Codes Reading) :=
+gets no reading (the author's sentence may say it of one statement, `$a$ divides both $b$ and $c$ if and only if $C$`). An error is the finding about
+its grouping, with whether each of its statements is read. -/
+def read (parse : List PTok → Option Sent) (vars names : List Codes) (toks : List PTok) (reworded : Bool := false) :
+    Option (Except (Codes × Bool) Reading) :=
   let is := (items (sentenceBody toks)).flatMap commaOut
   let is := match is.getLast? with | some i => if i.key == [44] then is.dropLast else is | none => is
   let pos := posOf is
@@ -1040,13 +1049,14 @@ def read (parse : List PTok → Option Sent) (vars names : List Codes) (toks : L
   let compound (rs : List Run) : Bool := match rs with
     | [r] => !r.fronts.isEmpty || r.tail.isSome
     | _ => true
-  let run (pl : Place) (mk : Clause → Sent) (is : Items) : Option (Except Codes Reading) :=
-    match (do
-        let rs ← settle (← runs fuel e .and false is)
-        if !compound rs && pl == .claim then unread
-        eval fuel e pl rs : R Got) with
+  let run (pl : Place) (mk : Clause → Sent) (is : Items) : Option (Except (Codes × Bool) Reading) :=
+    let got (e : Env) : R Got := do
+      let rs ← settle e (← runs fuel e .and false is)
+      if !compound rs && pl == .claim then unread
+      eval fuel e pl rs
+    match got e with
     | .ok g => some (.ok ⟨g.hard, g.names.any (!e.known.contains ·), mk g.clause⟩)
-    | .error (.unclear msg) => some (.error msg)
+    | .error (.unclear msg) => some (.error (msg, match got { e with lenient := true } with | .ok _ => true | .error _ => false))
     | .error .unread => none
   match assumption e is with
   | some (mk, s) => run .hyp (fun c => mk (conjuncts 8 c)) s

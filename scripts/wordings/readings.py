@@ -259,6 +259,35 @@ def tree(s, env=None, k=0):
     return ("a", atom(s, env))
 
 
+def needed(s):
+    """A reading without the variables in front of it that the claim does not name, and without what the hypotheses say of these alone: a
+    sentence that binds a letter of the theorem again (`there is an integer $n$ …`) has the older one in front of it."""
+    front = []  # each variable, with the text that binds it
+    while True:
+        s = strip(s)
+        m = Q.match(s)
+        if not m or m.group(1) != "forall":
+            break
+        _, _, body = head(s[m.end() :])
+        front.append((m.group(3), s[: len(s) - len(body)]))
+        s = body
+    parts = top(s, "\\Rightarrow ")
+    k = next((i for i, p in enumerate(parts) if Q.match(p)), len(parts) - 1)
+    hyps, claim = [top(h, "\\land ") for h in parts[:k]], "\\Rightarrow ".join(parts[k:])
+    bound = [v for v, _ in front]
+
+    def names(t, before=len(front)):
+        return set(bound[:before]) & set(WORD.findall(t))
+
+    used, more = set(), names(claim)
+    while more - used:
+        used |= more
+        more = set().union(*(names(c) for h in hyps for c in h if names(c) & used))
+        more |= set().union(*(names(t, i) for i, (v, t) in enumerate(front) if v in used))
+    kept = [[c for c in h if not names(c) or names(c) & used] for h in hyps]
+    return "".join(t for v, t in front if v in used) + "\\Rightarrow ".join(["\\land ".join(h) for h in kept if h] + [claim])
+
+
 def outer(s):
     """The binders in front of a reading, down to the last function: (the number of functions, their conditions and hypotheses, the claim). Sets are
     named `S, T`, functions `F, G, H`, and numbers bound in front of a function `A, B`."""

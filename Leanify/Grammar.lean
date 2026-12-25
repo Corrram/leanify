@@ -1483,6 +1483,17 @@ def joinedVars (cs : List Chunk) : Option (List MTok × List Chunk) := do
     | _ => some (ts, r)
   else some (ts, r)
 
+/-- The letters of a chain, `x<y` or `n\ge k\ge0`: letters and numbers. -/
+def chainLetters (ts : List MTok) : Option (List Codes) := do
+  let m ← Math.parseFormula ts
+  let .chain (.id x) rest := m | none
+  let ys ← rest.mapM fun (_, y) => match y with
+    | .id y => some (some y)
+    | .num _ => some none
+    | _ => none
+  let ys := ys.filterMap id
+  if ys.isEmpty then none else some (x :: ys)
+
 /-- One binder after `for every|each|all`: a smallness chain, `$x\in A$` (with
 conditions), or `NP $x$` (`For every LTD copula $C$`, as `For an LTD copula $C$`). -/
 def everyOne (r : List Chunk) : Option (Bind × List Chunk) :=
@@ -1535,22 +1546,15 @@ def everyOne (r : List Chunk) : Option (Bind × List Chunk) :=
         if !(vs.all fun v => match v with | [t] => isName t | _ => false) then none else
         some (vs, [], r'')
       | [.m ts], _ => ((seqBound ts).map fun _ => ([ts], [], r')) <|> (splitVars ts).map (·, [], r') <|>
-        -- `all integers $n\ge k\ge0$`: the variables of the chain, and the chain (after a
-        -- plural noun; `every integer $b\ge c$` bounds `b` by `c`)
+        -- `all integers $n\ge k\ge0$`: the variables of the chain that are not in force (`Compile.pluralNouns`; after a
+        -- plural noun: `every integer $b\ge c$` bounds `b` by `c`)
         (do
           let plural := match ws.getLast? with
             | some (.w w) => w.getLast? == some 115
             | _ => false
           if !plural then none
-          let m ← Math.parseFormula ts
-          let .chain (.id x) rest := m | none
-          let ys ← rest.mapM fun (_, y) => match y with
-            | .id y => some (some y)
-            | .num _ => some none
-            | _ => none
-          let ys := ys.filterMap id
-          if ys.isEmpty then none
-          some ((x :: ys).map fun n => [MTok.id n], [Bind.ifCond m], r'))
+          discard <| chainLetters ts
+          some ([ts], [], r'))
       -- `all real numbers $x,y$ with $y\ne0$`: a condition on all of them
       | .m ts :: post, _ => do
         let (c, rest) ← withConds post
@@ -1558,14 +1562,18 @@ def everyOne (r : List Chunk) : Option (Bind × List Chunk) :=
         let vars ← ((seqBound ts).map fun _ => [ts]) <|> splitVars ts
         some (vars, [Bind.ifCond c], r')
       | _, _ => none
-    let together : List Bind ← if ps.isEmpty then some [] else (collectiveCond ps vars).map ([.ifCond ·])
+    let chain : List (List MTok) := match vars with
+      | [ts] => ((chainLetters ts).getD []).map fun n => [MTok.id n]
+      | _ => []
+    let one : Bool := vars.length < 2 && chain.isEmpty
+    let together : List Bind ← if ps.isEmpty then some [] else (collectiveCond ps (if chain.isEmpty then vars else chain)).map ([.ifCond ·])
     -- (a condition on all of them after the names, `with $a<b$`)
-    let (conds, r'') : List Bind × List Chunk := if !conds.isEmpty || vars.length < 2 then (conds, r'') else
+    let (conds, r'') : List Bind × List Chunk := if !conds.isEmpty || one then (conds, r'') else
       match withConds r'' with
       | some (c, r3) => ([Bind.ifCond c], r3)
       | none => (conds, r'')
     -- (`all vectors $x$ and $y$ in $\mathbb{R}^n$`: a complement after the names, of each)
-    let (post, r'') : List Chunk × List Chunk := if vars.length < 2 || !conds.isEmpty then ([], r'') else
+    let (post, r'') : List Chunk × List Chunk := if one || !conds.isEmpty then ([], r'') else
       match r'' with
       | .w p :: .m t :: rest =>
         if [w!"in", w!"of", w!"on", w!"over"].contains p then

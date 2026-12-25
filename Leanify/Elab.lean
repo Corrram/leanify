@@ -577,6 +577,11 @@ adjective of maps that is meant on a domain (`homomorphism`, `injective`) is abo
   lead : Lead := .other
   /-- The results and proofs with a sentence that is not read. -/
   unreadIn : List Nat := []
+  /-- The index letters that a set of the sentence uses as real numbers (`Elab.realLetters`). -/
+  realLetters : List Codes := []
+  /-- The letters that the claims of the earlier sentences of the result introduced (`For every integer $n>2$, …`): a later phrase in the plural
+  can introduce them anew (`for all integers $m<n$`, `Compile.pluralIn`). -/
+  loose : List Codes := []
   deriving Inhabited, Lean.ToExpr
 
 /-- Whether a sentence that is not read may have introduced the letter `n` (`unreadIds`, `unreadLocal`): it is then no new letter here, unless
@@ -584,6 +589,11 @@ this sentence introduces it (`introduced`). -/
 def St.unreadHere (st : St) (n : Codes) : Bool :=
   !st.introduced.contains n &&
     (st.unreadIds.contains n || st.unreadLocal.any fun (e, m) => m == n && (e == st.curEnv || st.curProved == some e))
+
+/-- The same for the sentences of this result or proof alone: a range of the result does not introduce such a letter either (`for all $n>N$` after
+`Let $N$ be the wibble of $G$.`). -/
+def St.unreadInResult (st : St) (n : Codes) : Bool :=
+  !st.introduced.contains n && st.unreadLocal.any fun (e, m) => m == n && (e == st.curEnv || st.curProved == some e)
 
 abbrev M := ExceptT Err (StateM St)
 
@@ -3331,6 +3341,16 @@ def standsAlone (v : Codes) : Nat → MT → Bool
     | .sub (.id _) i => standsAlone v f i
     | m => (MT.children m).any (standsAlone v f)
 
+/-- Whether the letter `v` is a value in a formula: neither the base of a subscript nor what is applied (`d` in `0\le d\le1`, not in
+`d(x,y)\le1`). -/
+def standsAsValue (v : Codes) : Nat → MT → Bool
+  | 0, _ => false
+  | f + 1, m => match m with
+    | .id w => w == v
+    | .sub (.id _) i => standsAsValue v f i
+    | .app (.id _) as => as.any (standsAsValue v f)
+    | m => (MT.children m).any (standsAsValue v f)
+
 /-- `f,g\in\mathcal F` and `\lambda,\mu\ge0` among the conditions of a set: each of the variables before a
 membership is in the same set, and each before a bound has it. -/
 def expandMem : List MT → List MT
@@ -3375,6 +3395,27 @@ def patLetters (pat : MT) (conds : List MT) : List Codes × List Codes :=
   match own, left with
   | [], [v] => ([v], [])
   | _, _ => (own, left)
+
+/-- Whether a condition of a set compares the index letter `v` with another letter among `ls`, a real number (`n` in
+`\{(x,n) : |n|\le x\}`): it is a real number too. -/
+def besideReal (st : St) (ls : List Codes) (conds : List MT) (v : Codes) : Bool :=
+  let whole (v : Codes) : Bool := isIndex st v || conds.any fun c => match c with
+    | .chain (.id w) [(.mem, .id d)] => w == v && (d == w!"\\mathbb{Z}" || d == w!"\\mathbb{N}")
+    | _ => false
+  conds.any fun c => match c with
+    | .chain x rs => (x :: rs.map (·.2)).any (MT.mentions v 32) && ls.any fun w => !whole w && (x :: rs.map (·.2)).any (MT.mentions w 32)
+    | _ => false
+
+/-- The index letters that a set in the formula uses as real numbers (`besideReal`). They are real numbers in the other sets of the sentence too:
+`\{(x(s),n) : 0<s<1,\ |n|\le y(s)\}\cup\{(1,n) : |n|\le1\}`. -/
+def realLetters (st : St) : Nat → MT → List Codes
+  | 0, _ => []
+  | f + 1, m =>
+    (match m with
+      | .setCond pat conds =>
+        let ls := (openNames 32 [] pat).eraseDups
+        ls.filter fun v => isIndex st v && !(conds.flatMap memberLetters).contains v && besideReal st ls (expandMem conds) v
+      | _ => []) ++ (MT.children m).flatMap (realLetters st f)
 
 /-- The argument types of a real function of points of the vocabulary's types (a function
 on the unit square, `[0,1]\to[0,1]\to\mathbb{R}`). Such a function has a value at every
@@ -4048,7 +4089,10 @@ that they introduce (`1\le i<j\le n` for `i` and for `j`; `i<j` for neither). -/
 def boundedBoth (vs : List Codes) (v : Codes) (cs : List MT) : Bool :=
   let chains : List (MT × List (Rel × MT)) := (cs.flatMap fun c => match c with
     | .conj xs => xs | .land x y => [x, y] | c => [c]).filterMap fun c => match c with | .chain x rs => some (x, rs) | _ => none
-  let fixed (m : MT) : Bool := !isInfty true m && !isInfty false m && !vs.any fun w => MT.mentions w 32 m
+  -- (`g_*`, `x_0` and `\hat g` are other numbers than `g` and `x`)
+  let fixed (m : MT) : Bool := !isInfty true m && !isInfty false m && match m with
+    | .hat (.id _) => !(symKey m).any vs.contains
+    | _ => !(openNames 32 [] m).any vs.contains
   let is (m : MT) : Bool := match m with | .id w => w == v | _ => false
   let side (after : Bool) : Bool := chains.any fun (x, rs) =>
     let up := rs.all fun r => r.1 == .le || r.1 == .lt
@@ -7314,11 +7358,12 @@ def term : Nat → Scope → PF → MT → M (Tm × Ty)
       -- (a letter of the text, `\{x+y : x\in A,\ y\in B\}` after `Let $x$ be …`: the set would bind it again)
       for v in own do
         if (lookupLocal sc v).isSome || defined v then fail E.shadow v
-      -- (a function or an operation of the vocabulary is no variable)
-      let isMap (v : Codes) : Bool := st.vocab.methods.any (·.op == .fn v) || (v.head? == some 92 &&
+      -- (a function or an operation of the vocabulary is no variable, unless a condition says something of the letter alone, `0\le d\le1`)
+      let isMap (v : Codes) : Bool := (v.head? == some 92 &&
           (Math.wFunctions.contains (v.drop 1) || Math.opSyms.contains (v.drop 1) ||
             [w!"cup", w!"cap", w!"times", w!"setminus", w!"circ", w!"complement", w!"dots", w!"ldots"].contains (v.drop 1))) ||
-        st.vocab.symbols.any fun s => s.sym == v && (match s.ty with | .fn .. => true | _ => false)
+        !conds.any (standsAsValue v 32) && (st.vocab.methods.any (·.op == .fn v) ||
+          st.vocab.symbols.any fun s => s.sym == v && (match s.ty with | .fn .. => true | _ => false))
       let left := left.filter fun v => (lookupLocal sc v).isNone && !defined v && !isMap v
       for v in left do
         -- (the text has bound the letter, and what is read here does not have it)
@@ -7334,14 +7379,7 @@ def term : Nat → Scope → PF → MT → M (Tm × Ty)
       -- (an index without a set is an integer, as in `\{1\le k\le n : φ\}`; one that is compared with another letter of the element,
       -- a real number, is a real number too, `\{(m,r) : |m|\le r\le1\}`)
       let members := conds.flatMap memberLetters
-      let whole (v : Codes) : Bool := isIndex st v || conds.any fun c => match c with
-        | .chain (.id w) [(.mem, .id d)] => w == v && (d == w!"\\mathbb{Z}" || d == w!"\\mathbb{N}")
-        | _ => false
-      let withReal (v : Codes) : Bool := conds.any fun c => match c with
-        | .chain x rs => (x :: rs.map (·.2)).any (MT.mentions v 32) &&
-          fresh.any fun w => !whole w && (x :: rs.map (·.2)).any (MT.mentions w 32)
-        | _ => false
-      let integers := fresh.filter fun v => isIndex st v && !members.contains v && !withReal v
+      let integers := fresh.filter fun v => isIndex st v && !members.contains v && !besideReal st fresh conds v && !st.realLetters.contains v
       -- a variable with a membership `v\in D` among the conditions (`D` a class)
       -- ranges over the elements of `D`; the others over the real numbers
       let classOf (v : Codes) : Option Codes := conds.findSome? fun c => match c with

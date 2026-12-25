@@ -20,7 +20,9 @@ Such a name becomes one token of the reading (`Math.fusedName`), and everything 
 * Every other mark stays an operation where the sentence says what it does to a letter: `Let $T^*$ be the adjoint of $T$`, `For
   $x\in\mathbb{R}$, let $x^+\coloneqq\max\{x,0\}$`. In the running text and in a definition this holds for every formula that
   defines the name with its letter, and for a letter of `For $a\in A$, …` before the name; a mark that is defined there with
-  such a formula is an operation in the whole article.
+  such a formula, also by its values (`For a copula $C$, we write $\hat C(u,v)\coloneqq u+v-1+C(1-u,1-v)$`), is an operation in the
+  whole article.
+* What a sentence says something of, it does not introduce: `For every $x\in A$, $x^*$ is positive`, `Then the point $x^*$ lies in $A$`.
 * A sentence that binds such a name while the mark has a meaning for its letter in its scope is refused
   (`Compile.markGuard`), so the pass cannot turn a derivative or an adjoint into a new variable.
 -/
@@ -261,13 +263,16 @@ def introduced (ts : List PTok) : List Intro :=
   let intro (bef : List (Codes × List PTok)) (d : Bool) (l : List PTok) : List Intro := l.filterMap fun t => match t.tok with
     | .cmd n => some { name := n, before := bef, defined := d }
     | _ => none
+  -- (`…, $x^*$ is positive`, `the point $x^*$ lies in $A$`: the subject of a statement, unless `let` stands before it)
+  let subject (ws : List Codes) (r : Items) : Bool :=
+    (ws.isEmpty || (ws.contains w!"the" && !ws.contains w!"let")) && r.head?.any fun i => i.isIn verbWords
   let rec go : Items → List Codes → Bool → List (Codes × List PTok) → List Intro
     | [], _, _, _ => []
     -- (`ws`: the words since the last formula, the last one first; `q`: that formula introduced objects)
     | .wd w _ :: r, ws, q, bef => go r (w :: ws) q bef
     | .ot t :: r, ws, q, bef => if t.tok == .punct 44 || t.tok == .punct 45 then go r ws q bef else go r [] false bef
     | .mt m :: r, ws, q, bef =>
-      let here : Bool := match ws with
+      let here : Bool := !subject ws r && match ws with
         | [] => q
         | w :: before =>
           if w == w!"and" && before.isEmpty then q
@@ -423,14 +428,27 @@ def operates (wide : Bool) (ts : List PTok) (n : Intro) : Bool :=
 
 def isWide (s : Sentence) : Bool := match s.ctx.kind with | .text => true | .result k => k == w!"definition" | .proof => false
 
+/-- The marked names that a formula defines by their values: `$\hat C(u,v)\coloneqq u+v-1+C(1-u,1-v)$`. -/
+def valueNames : Nat → List PTok → List PTok
+  | 0, _ => []
+  | f + 1, ts => match splitTop (· == .cmd w!"coloneqq") ts with
+    | none => []
+    | some (l, _, r) =>
+      (match l with
+        | t :: o :: _ => if isFused t && o.tok == .msym 40 && l.getLast?.any (·.tok == .msym 41) then [t] else []
+        | _ => []) ++ valueNames f r
+
 /-- The marks that the article defines as operations with a formula, in its running text or in a definition: `For $x\in\mathbb{R}$, let
 $x^+\coloneqq\max\{x,0\}$.`, `We write $x^+$ for $\max\{x,0\}$.` -/
 def operations (ss : List Sentence) : List Codes :=
   (ss.flatMap fun s =>
     if !isWide s || !hasMark s.toks then [] else
     let ts := fuse (fun _ => true) (s.toks.length + 1) s.toks
-    (introduced ts).filterMap fun n =>
-      if n.defined && !isPrimed n.name && (formulas ts).any (fun (_, m) => alone (letterOf n.name) (m.length + 1) m) then some (markOf n.name)
+    let byValues : List Codes := (formulas ts).flatMap fun x => (valueNames (x.2.length + 1) x.2).filterMap fun t => match t.tok with
+      | .cmd n => some n
+      | _ => none
+    (((introduced ts).filter (·.defined)).map (·.name) ++ byValues).filterMap fun n =>
+      if !isPrimed n && (formulas ts).any (fun x => alone (letterOf n) (x.2.length + 1) x.2) then some (markOf n)
       else none).eraseDups
 
 /-! ### The pass -/
