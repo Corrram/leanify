@@ -3712,6 +3712,8 @@ def clause1 (cs : List Chunk) (strictAdj : Bool := false) : Option (Clause × Li
       let ws := ((ws.dropWhile isAnd).reverse.dropWhile isAnd).reverse
       let together : List Clause ← if ps.isEmpty then some [] else (collectiveCond ps vars).map ([Clause.fact ·])
       let each : List Clause ← if ws.isEmpty then some [] else
+        -- (`$p$ and $q$ are the even primes`: there are no others, `bothIs`)
+        if (kw [w!"the"] ws).isSome then none else
         match vars with
         | [v] => (seqEach v ws).map ([·])
         | _ => vars.mapM fun v => (Math.parseFormula v).map fun m => Clause.isA m ws false
@@ -4344,6 +4346,20 @@ def clause1 (cs : List Chunk) (strictAdj : Bool := false) : Option (Clause × Li
           let states (m : MT) : Bool := match m with
             | .chain _ (_ :: _) | .lor _ _ | .land _ _ | .lnot _ | .limp _ _ | .liff _ _ | .quant _ _ _ _ => true
             | _ => false
+          -- (`$x$ is the integer with $2x=2$ and $x>0$`: the conditions on `x` say which integer it is, `Compile.theNoun`)
+          let definite := match np.head? with | some (.w t) => t == w!"the" | _ => false
+          if definite && withAt.isSome then
+            let onSubject (ts : List MTok) : Bool := match f with
+              | .id v => (Math.parseFormula ts).any fun m => states m && MT.mentions v 64 m
+              | _ => false
+            let rec andOnSubject : Nat → List Chunk → List Chunk → List Chunk × List Chunk
+              | 0, np, r => (np, r)
+              | g + 1, np, r => match r with
+                | .w a :: .m us :: r' =>
+                  if a == w!"and" && onSubject us && (clauseEnd r' || (kw [w!"and"] r').isSome) then andOnSubject g (np ++ [.w a, .m us]) r' else (np, r)
+                | _ => (np, r)
+            let (np, r3) := match np.getLast? with | some (.m ts) => if onSubject ts then andOnSubject 4 np r3 else (np, r3) | _ => (np, r3)
+            return (.isA f np neg, r3)
           match withAt with
           | some i =>
             match np.drop (i + 1) with
@@ -11607,6 +11623,9 @@ def nestedAlts (avoid : List Codes) (s : Sentence) (verbs : List (List Codes) :=
     | .m x :: .w a :: .m y :: .w are :: rest =>
       if a != w!"and" || are != w!"are" then [] else
       let pred := match rest.getLast? with | some (.p 46) => rest.dropLast | _ => rest
+      let (definite, pred) : Bool × List Chunk := match kw [w!"the"] pred with | some r => (true, r) | none => (false, pred)
+      -- (`are not the primes less than $5$`: which part of it is denied, the words do not say)
+      if (kw [w!"not", w!"the"] pred).isSome then [] else
       let relational := [w!"isomorphic", w!"homeomorphic", w!"conjugate", w!"similar", w!"congruent", w!"equivalent",
         w!"parallel", w!"perpendicular", w!"adjacent", w!"comparable", w!"equinumerous", w!"related", w!"orthogonal",
         w!"distinct", w!"equal", w!"disjoint", w!"coprime", w!"independent", w!"pairwise", w!"mutually", w!"both",
@@ -11638,6 +11657,14 @@ def nestedAlts (avoid : List Codes) (s : Sentence) (verbs : List (List Codes) :=
               | _ => w!"a"
             Chunk.w art :: p
         | _ => []
+      -- (`$2$ and $3$ are the primes less than $5$`: each of them is one, and every one is one of them)
+      if definite then nouns.filterMap fun p => do
+        let .claims tp bs cls ← sentence (lead ++ mk p) | none
+        let (np, z) ← npWithLetter w!"\\oneofthem" (p.drop 1)
+        let a ← Math.parseFormula x
+        let b ← Math.parseFormula y
+        some (.claims tp bs (cls ++ [{ cites := [], clause := .forEveryNP (.fact (.lor (.chain (.id z) [(.eq, a)]) (.chain (.id z) [(.eq, b)]))) np }]))
+      else
       (pred :: nouns).filterMap fun p => sentence (lead ++ mk p)
     | _ => []
   -- (also after the binder of an indefinite object, `Any two bases of a finite-dimensional vector

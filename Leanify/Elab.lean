@@ -479,6 +479,11 @@ adjective of maps that is meant on a domain (`homomorphism`, `injective`) is abo
   vocabulary has relative to a structure (`normal in $G$`) is said relative to it (`$H$ is
   normal`). -/
   complements : List (Nat × Codes × List MTok) := []
+  /-- The subsets that a noun introduces as an ideal or as another part of a ring that its operations keep (`an ideal $I$ of $R$`): the environment, the letter
+  and the noun. Their product is no set of products (`Elab.idealProduct`). -/
+  ringParts : List (Nat × Codes × Codes) := []
+  /-- The type of whose noun phrase a condition is read (`a field with $1+1=0$`): numerals alone in the condition are its elements (`Elab.typedNumerals`). -/
+  numeralsOf : Option Nat := none
   /-- The triangles bound by `Let $ABC$ be a triangle.`: the environment and the names of the
   vertices; `\angle A` is the angle of the triangle at `A`. -/
   triangles : List (Nat × List Codes) := []
@@ -1607,6 +1612,7 @@ def _root_.Leanify.St.sayAlso (st : St) (e e' : Nat) (names : List Codes) : St :
     sigDoms := alsoIn e e' names st.sigDoms
     argDoms := alsoIn e e' names st.argDoms
     complements := alsoIn e e' names st.complements
+    ringParts := alsoIn e e' names st.ringParts
     objSigs := alsoIn e e' names st.objSigs
     objParts := alsoIn e e' names st.objParts
     families := alsoIn e e' names st.families
@@ -1620,6 +1626,7 @@ def _root_.Leanify.St.sayNothing (st : St) (e : Nat) : St :=
     sigDoms := st.sigDoms.filter (·.1 != e)
     argDoms := st.argDoms.filter (·.1 != e)
     complements := st.complements.filter (·.1 != e)
+    ringParts := st.ringParts.filter (·.1 != e)
     objSigs := st.objSigs.filter (·.1 != e)
     objParts := st.objParts.filter (·.1 != e)
     families := st.families.filter (·.1 != e)
@@ -2795,6 +2802,201 @@ def typesInForce : M (List Nat) := do
   pure ((st.envBinders ++ st.fixed.map (·.2)).filterMap fun b => match b.ty with
     | .kind m => some m
     | _ => none).eraseDups
+
+/-! Formulas that consist of numerals, where the text has bound types: `a field with $1+1=0$`, `Then $1\ne0$.` -/
+
+/-- The mark of a numeral that stands for an element of a type of the article, with the number of the type. -/
+def numeralMark : Codes := w!"@numat"
+
+/-- Whether a formula consists of numerals. -/
+def onlyNumerals : Nat → MT → Bool
+  | 0, _ => false
+  | f + 1, m => match m with
+    | .num _ => true
+    | .add x y | .minus x y | .mul x y | .div x y | .frac x y | .sup x y => onlyNumerals f x && onlyNumerals f y
+    | .neg x => onlyNumerals f x
+    | .app (.id p) [x] => p == w!"@paren" && onlyNumerals f x
+    | _ => false
+
+/-- A formula that consists of numerals (`1+1`, `(-1)^2`, `\frac12`), with each of them as an element of the `k`-th type of the article; an exponent stays
+a number. -/
+def numeralsAt (k : Nat) : Nat → MT → Option MT
+  | 0, _ => none
+  | f + 1, m => match m with
+    | .num n => some (.app (.id numeralMark) [.num n, .num k])
+    | .add x y => do some (.add (← numeralsAt k f x) (← numeralsAt k f y))
+    | .minus x y => do some (.minus (← numeralsAt k f x) (← numeralsAt k f y))
+    | .mul x y => do some (.mul (← numeralsAt k f x) (← numeralsAt k f y))
+    | .div x y => do some (.div (← numeralsAt k f x) (← numeralsAt k f y))
+    | .frac x y => do some (.frac (← numeralsAt k f x) (← numeralsAt k f y))
+    | .neg x => (numeralsAt k f x).map .neg
+    | .sup x e => if onlyNumerals f e then (numeralsAt k f x).map fun x => .sup x e else none
+    | .app (.id p) [x] => if p == w!"@paren" then (numeralsAt k f x).map fun x => .app (.id p) [x] else none
+    | _ => none
+
+/-- A formula about numbers that consists of numerals, some of them between the bars of a norm (`\|1\|`, `2\|1+1\|`), with those between the bars as elements
+of the `k`-th type of the article. -/
+def normsAt (k : Nat) : Nat → MT → Option MT
+  | 0, _ => none
+  | f + 1, m => match m with
+    | .num n => some (.num n)
+    | .add x y => do some (.add (← normsAt k f x) (← normsAt k f y))
+    | .minus x y => do some (.minus (← normsAt k f x) (← normsAt k f y))
+    | .mul x y => do some (.mul (← normsAt k f x) (← normsAt k f y))
+    | .div x y => do some (.div (← normsAt k f x) (← normsAt k f y))
+    | .frac x y => do some (.frac (← normsAt k f x) (← normsAt k f y))
+    | .neg x => (normsAt k f x).map .neg
+    | .sup x e => if onlyNumerals f e then (normsAt k f x).map fun x => .sup x e else none
+    | .app (.id p) [x] =>
+      if p == w!"@norm" then (numeralsAt k f x).map fun x => .app (.id p) [x]
+      else if p == w!"@paren" then (normsAt k f x).map fun x => .app (.id p) [x] else none
+    | _ => none
+
+/-- Whether a formula has the bars of a norm. -/
+def hasNorm : Nat → MT → Bool
+  | 0, _ => false
+  | f + 1, m => (match m with | .app (.id p) _ => p == w!"@norm" | _ => false) || (MT.children m).any (hasNorm f)
+
+/-- A number times the numeral `1` in a formula (`n\cdot1`, `p1`), which nobody writes of numbers. -/
+def timesOne : Nat → MT → Bool
+  | 0, _ => false
+  | f + 1, m => (match m with
+    | .mul x (.num 1) | .mul (.num 1) x => !onlyNumerals f x
+    | _ => false) || (match m with
+    | .add x y | .minus x y | .mul x y | .div x y | .frac x y => timesOne f x || timesOne f y
+    | .neg x | .app (.id _) [x] => timesOne f x
+    | _ => false)
+
+/-- The types that the scope or the text around it has bound and that no other type gives (as a subset gives its domain). -/
+def typesOfText (sc : Scope) : M (List Nat) := do
+  let st ← get
+  let own (k : Nat) : Bool := match (st.tyVars[k]?).map (·.1) with
+    | some (92 :: 64 :: _) => false
+    | _ => true
+  let bound := sc.filterMap fun ((_, t) : Local) => match t with | .kind k => some k | _ => none
+  pure (((bound ++ (← typesInForce)).eraseDups).filter own)
+
+/-- Whether `0`, `1` and a sum are read in the `k`-th type of the article: a ring, a field. -/
+def isRingType (k : Nat) : M Bool := do
+  let st ← get
+  let ok ← tryCatch (do
+    discard <| numeralAt (.num 0) k
+    discard <| numeralAt (.num 1) k
+    pure (← method (.tvar k) .add).isSome) fun _ => pure false
+  set st
+  pure ok
+
+/-- A relation between formulas that consist of numerals (`1+1=0`, `1\ne0`, `\|1\|=1`) where the text has bound types: a statement about the elements of the
+one type in which it has a meaning, and in a condition behind the noun phrase of a type (`a field with $1+1=0$`, `St.numeralsOf`) about those of that type.
+`none`: a statement about numbers. -/
+def typedNumerals (tm : MT → M (Tm × Ty)) (sc : Scope) (x : MT) (rest : List (Rel × MT)) : M (Option (Tm × Ty)) := do
+  let st0 ← get
+  if st0.tyVars.isEmpty || rest.isEmpty then return none
+  if !(rest.all fun (r, _) => [Rel.eq, .ne, .le, .lt, .ge, .gt].contains r) then return none
+  let sides := x :: rest.map (·.2)
+  let bars := sides.any (hasNorm 16)
+  let at_ (k : Nat) : Option MT := do
+    match ← sides.mapM (if bars then normsAt k 32 else numeralsAt k 32) with
+    | y :: ys => some (.chain y ((rest.map (·.1)).zip ys))
+    | [] => none
+  if (at_ 0).isNone then return none
+  let types ← match st0.numeralsOf with
+    | some k => pure [k]
+    | none => typesOfText sc
+  let fits ← types.filterM fun k => do
+    let some m := at_ k | pure false
+    let ok ← tryCatch (do discard <| tm m; pure true) fun _ => pure false
+    set st0
+    pure ok
+  match fits with
+  | [k] => do
+    -- (the letter of the type is one that the formula is about: a claim is read with the variables that it names)
+    if !(sc.any fun ((_, t) : Local) => t == .kind k) then
+      if let some (n, _) := st0.tyVars[k]? then fail E.undefined n
+    let some m := at_ k | return none
+    some <$> tm m
+  | [] => do
+    -- (`a bounded lattice with $0=1$`)
+    let bounds := sides.all (fun m => match m with | .num n => n ≤ 1 | _ => false) && sides.any fun m => match m with | .num 1 => true | _ => false
+    if bounds then
+      for k in types do
+        if (← method (.tvar k) .le).isSome && !(← isRingType k) then
+          fail E.finding (w!"$0$ and $1$ can be the least and the greatest element of " ++ (← tyName (.tvar k)) ++ w!", and in this formula they are numbers: write the two elements with letters that a sentence introduces (Let $a$ be the least element of $L$.)")
+    match st0.numeralsOf with
+    | some k => fail E.finding (w!"this condition on " ++ (← tyName (.tvar k)) ++ w!" consists of numerals that are no elements of " ++ (← tyName (.tvar k)) ++ w!", so it says nothing of it: leave it out, or say what is meant in words")
+    | none => return none
+  | a :: b :: _ => do
+    let na ← tyName (.tvar a)
+    let nb ← tyName (.tvar b)
+    let r := (((st0.tyVars[a]?).map (·.1)).getD [])
+    fail E.finding (w!"these numerals can be elements of " ++ na ++ w!" and of " ++ nb ++ w!": write of which they are elements as a subscript of one of them ($1_{" ++ r ++ w!"}\\ne0$)")
+
+/-- An equation about numbers alone that can be meant in a ring: `n\cdot1=0`, with a ring in force, and any one behind the noun phrase of a ring
+(`a field with $p=0$`). -/
+def numbersInRing (sc : Scope) (x : MT) (rest : List (Rel × MT)) : M Unit := do
+  let st0 ← get
+  if st0.tyVars.isEmpty || !(rest.all fun (r, _) => r == .eq || r == .ne) then return
+  let sides := x :: rest.map (·.2)
+  let times := sides.any (timesOne 16)
+  if !times && st0.numeralsOf.isNone then return
+  let names := ((sides.flatMap (MT.names 32)).filter fun n => n.head? != some 64).eraseDups
+  let mut numbers := true
+  for n in names do
+    let isNumber ← match lookupLocal sc n with
+      | some (_, t) => pure (t == .real)
+      | none => pure ((← lookupGlob n).any fun (_, g) => g.ty == .real)
+    if !isNumber then numbers := false
+  if !numbers then return
+  let types ← match st0.numeralsOf with
+    | some k => pure [k]
+    | none => typesOfText sc
+  for k in types do
+    if ← isRingType k then
+      let r ← tyName (.tvar k)
+      fail E.finding (w!"this equation is one about numbers, and it can be meant in " ++ r ++ w!" (a number stands there for a sum of ones): say it with the characteristic (`of characteristic $p$`, `the characteristic of " ++ r ++
+        w!" divides $n$`); an equation about numbers is a sentence of its own, before " ++ r ++ w!" is introduced")
+
+/-- What the text says of a formula for a subset of a ring: `ideal`, by the noun of its letter or as a sum, a product or an intersection of ideals, or
+the noun of another part that the operations keep. -/
+def ringPart (st : St) : Nat → MT → Option Codes
+  | 0, _ => none
+  | f + 1, m =>
+    let both (x y : MT) : Option Codes := match ringPart st f x, ringPart st f y with
+      | some a, some b => if a == w!"ideal" && b == w!"ideal" then some a else none
+      | _, _ => none
+    match m with
+    | .app (.id p) [x] => if p == w!"@paren" then ringPart st f x else none
+    | .add x y | .mul x y => both x y
+    | .app (.id p) [x, y] => if p == w!"\\cap" then both x y else none
+    | m => (symKey m).bind fun n => (st.ringParts.find? fun (e, k, _) => k == n && (e == st.curEnv || st.curProved == some e)).map (·.2.2)
+
+/-- `IJ` of two ideals `a` and `b`, written `x` and `y`: the ideal that the products generate, in the words of the vocabulary. `none`: of two sets, the set of
+the products. -/
+def idealProduct (x y : MT) (a b : Tm × Ty) : M (Option (Tm × Ty)) := do
+  let st ← get
+  if st.ringParts.isEmpty then return none
+  let .fn e .prop := a.2 | return none
+  if (← method e .add).isNone then return none
+  let sets : Codes := w!"$\\{ab : a\\in I,\\ b\\in J\\}$ is the set of the products of an element of $I$ and one of $J$"
+  match ringPart st 16 x, ringPart st 16 y with
+  | none, none => return none
+  | p, q => do
+    if p == some w!"ideal" && q == some w!"ideal" then
+      if let some g ← notionAt [.w w!"product", .w w!"of", .w w!"the", .w w!"ideals", .v, .w w!"and", .v] (.fn a.2 (.fn a.2 a.2)) then
+        return some (.app (.app g a.1) b.1, a.2)
+      fail E.finding (w!"the product $IJ$ of two ideals is the ideal that the products of their elements generate, and the vocabulary has it for a commutative ring only; " ++ sets)
+    fail E.finding (w!"the product of an ideal or of a subring and of another set can be the set of the products or what these generate: write which is meant (" ++ sets ++
+      w!"; `the ideal generated by …`)")
+
+/-- The noun of a condition `p` on a subset that makes it an ideal of its ring, or another part that the operations keep (`St.ringParts`). -/
+def partNoun (V : Vocab) (p : Tm) : Option Codes :=
+  let body := match p with | .lam _ _ b => b | b => b
+  (Tm.conjuncts body).findSome? fun c => match c with
+    | .app (.app (.constAt i _) s) (.loc 0) =>
+      let noun := V.constQuot.getD i []
+      if (w!"ideal").isSuffixOf noun then some (match s with | .lam _ .tt .tt => w!"ideal" | _ => w!"ideal of a subset") else none
+    | .app (.constAt i _) (.loc 0) => if (V.constStruct.getD i []).isEmpty then none else some w!"subring"
+    | _ => none
 
 /-- Whether the type `m` of the article has the structures that the definitions about the
 type `n` are stated with: the classes that `n` was bound with, each given by those of `m`. -/
@@ -6177,6 +6379,11 @@ def term : Nat → Scope → PF → MT → M (Tm × Ty)
         let finite := Tm.ex .real (.app (.app (.prim .cardIs) (shift 1 0 s)) (.loc 0))
         let p : Prim := if k == w!"@sumin" then .sumOn else .prodOn
         return (.guard finite (.app (.app (.prim p) s) lam), .real)
+    -- (a numeral as an element of a type: `1_R`, and in a formula of numerals, `typedNumerals`)
+    if let .sub (.num n) (.id r) := m then
+      if let some (_, .kind k) := lookupLocal sc r then return (← numeralAt (.num n) k, .tvar k)
+    if let .app (.id p) [.num n, .num k] := m then
+      if p == numeralMark then return (← numeralAt (.num n) k, .tvar k)
     match m with
     | .num n => pure (.num n, .real)
     | .id n => do
@@ -6402,6 +6609,7 @@ def term : Nat → Scope → PF → MT → M (Tm × Ty)
       -- elements, where the vocabulary has them; a set is said of no set)
       if let .fn (.tvar _) .prop := a.2 then
         if a.2 == b.2 && (← method a.2 .mul).isSome then
+          if let some r ← idealProduct x y a b then return r
           return ← callMethod a.2 .mul [a.1, b.1]
       if let some r ← applyOp a b then return r
       -- (`Tv`, `(Tg)(x)`: a map of objects that are no numbers beside an object of its domain,
@@ -7595,6 +7803,8 @@ def term : Nat → Scope → PF → MT → M (Tm × Ty)
         pure (.and (.app (.prim .isInt) a) (.and (.app (.prim .isInt) b) d), .prop)
       else chainRest f sc pf x [(.equiv, .app (.id md) [y, m])]
     | .chain x rest => do
+      if let some r ← typedNumerals (term f sc pf) sc x rest then return r
+      numbersInRing sc x rest
       -- an equation between fields (`\partial_tu+\nabla p=f`, `\nabla\cdot u=0`,
       -- `u(\cdot,0)=0`): componentwise, at every point of the fields' domain
       let st ← get
