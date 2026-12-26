@@ -815,6 +815,16 @@ def opensStatement (a r : Items) : Bool :=
     w!"since", [59]]) ||
   r.any (·.isIn [w!"we", w!"there", w!"it", w!"one"])
 
+/-- The links that a statement can have inside (`A if B`, `A or B`): what follows it may then be about a part of it. -/
+def sideLinks : List Codes := [w!"iff", w!"or", w!"if", w!"when", w!"whenever", w!"provided", w!"unless", w!"where"]
+
+/-- What does not stand in a single statement: a comma, a semicolon, a link to another one. -/
+def beyondOne : List Codes := [[44], [59], w!"if", w!"iff", w!"when", w!"whenever", w!"unless", w!"provided", w!"then", w!"but", w!"implies", w!"imply"]
+
+/-- What a clause can stand behind: a comma, or a word that joins it to the text before it. -/
+def beforeClause : List Codes := [[44], w!"if", w!"then", w!"that", w!"and", w!"or", w!"when", w!"whenever", w!"iff", w!"only", w!"hence", w!"thus",
+  w!"moreover", w!"since", w!"because", w!"therefore"]
+
 /-- A statement with a binder at its end, `A for all $x\in X$`: the statement, and the binder with a comma. -/
 def binderAtEnd (is : Items) : Option (Items × Items) := do
   let (x, _, y) ← cutLast [ph!"for all", ph!"for every", ph!"for each", ph!"for any"] is
@@ -855,11 +865,10 @@ def consequenceStep (c : Ctx) (pre b : Items) : Step := (do
     | none => false
   -- (`A, and B, if and only if C`: the equivalence is about both; `A and hence B if and only if C if D`)
   if (match cut iffWords r with | some (x, _, y) => commaEnd x || conditional x || conditional y | none => conditional r) then none
-  let others : List Codes := [w!"iff", w!"or", w!"if", w!"when", w!"whenever", w!"provided", w!"unless", w!"where"]
   -- (`A if B, and C`: `C` may be a part of the condition; `A if and only if B, so C`: `C` follows from the equivalence)
   let unclear : Bool := match cut iffWords a with
-    | some (x, _, y) => if [ph!", so", ph!", hence", ph!", thus", ph!", therefore", ph!"; hence", ph!"; thus", ph!"; therefore"].contains link then has others (x ++ y) else true
-    | none => has others a
+    | some (x, _, y) => if [ph!", so", ph!", hence", ph!", thus", ph!", therefore", ph!"; hence", ph!"; thus", ph!"; therefore"].contains link then has sideLinks (x ++ y) else true
+    | none => has sideLinks a
   eachBehind c pre a r unclear false : Option (List Items)).toList
 
 /-! ### Reasons and consequences
@@ -915,7 +924,7 @@ def reasonStep (c : Ctx) (pre b : Items) : Step := (do
     if factual r then
       if !startsClause r || !(onlyFormulas r || !has [[44], [59]] r) ||
         has [w!"if", w!"iff", w!"when", w!"whenever", w!"unless", w!"provided", w!"since", w!"because", w!"so", w!"hence", w!"thus", w!"therefore", w!"then"] r then none
-      (← eachBehind c pre a r (has [w!"iff", w!"or", w!"if", w!"when", w!"whenever", w!"provided", w!"unless", w!"where"] a) true).reverse
+      (← eachBehind c pre a r (has sideLinks a) true).reverse
     else if r.length ≥ 2 && !has [[44], [59], w!"so", w!"hence", w!"thus", w!"therefore", w!"then", w!"since", w!"because"] r then some [pre ++ a]
     else none : Option (List Items)).toList
 
@@ -1009,7 +1018,7 @@ def equivalentTo (c : Ctx) (pre b : Items) : Step := (do
   let (a, _, r) ← cut [ph!", or equivalently ,", ph!", or , equivalently ,", ph!", or equivalently", ph!"or , equivalently ,", ph!"or equivalently ,",
     ph!", equivalently ,", ph!"; equivalently ,"] b
   if !startsClause a || !startsClause r then none
-  eachBehind c pre a r (has [w!"iff", w!"or", w!"if", w!"when", w!"whenever", w!"provided", w!"unless", w!"where"] a) false : Option (List Items)).toList
+  eachBehind c pre a r (has sideLinks a) false : Option (List Items)).toList
 
 /-- `A and every $y\in B$ is negative`, `A and for every $x\in X$ we have B`, `A and there is $x\in X$ with B`, `every $x\in A$ is positive
 and $n$ is even`, without a comma before the `and`: two statements, each behind the front, as in `consequenceStep`. Not if the second
@@ -1123,6 +1132,15 @@ def apart (pre a b : Items) : List (List PTok) := match cutLast [ph!"and"] a wit
   | some (p, _, _) => [pre ++ p, pre ++ b.drop (p.length + 1)].map fun is => flat is ++ [period (posOf is)]
   | none => []
 
+/-! The findings about a link behind two statements, here and in `Leanify/Compose.lean`. -/
+
+def unclearCond : Codes :=
+  w!"the condition at the end may be one of the last statement alone or of both: put it first (If $C$, then $A$ and $B$), or put a comma before `and` ($A$, and $B$ if $C$)"
+def unclearOnly : Codes :=
+  w!"`only if` at the end may be about the last statement alone or about both: put the statements first (If $A$ and $B$, then $C$), or put a comma before `and` ($A$, and $B$ only if $C$)"
+def unclearIff : Codes :=
+  w!"the equivalence may be about the last statement alone or about both: write that both hold ($A$ and $B$ hold if and only if $C$), or put a comma before `and` ($A$, and $B$ if and only if $C$)"
+
 /-- The finding about `A and B if C`, where nothing shows whether `C` is a condition of `B` alone or of both; so for `unless`, `only if` and a
 range of letters that are bound already (`A and B for $x\ne0$`; a new letter, `for $k\ge1$`, is one of every statement about it; `A for $x>0$ and B for
 $x<0$` has a range for each). `avoid`: the bound letters. -/
@@ -1133,7 +1151,7 @@ def unclearCondition (avoid : List Codes) (toks : List PTok) : Option Unclear :=
   match cut [ph!"only if"] b with
   | some (a, _, r) =>
     if joinedByAnd a && startsClause r then
-      some ⟨w!"`only if` at the end may be about the last statement alone or about both: put the statements first (If $A$ and $B$, then $C$), or put a comma before `and` ($A$, and $B$ only if $C$)", apart pre a b⟩
+      some ⟨unclearOnly, apart pre a b⟩
     else none
   | none =>
   let a ← match cut (conditionWords ++ [ph!"unless"]) b with
@@ -1150,7 +1168,7 @@ def unclearCondition (avoid : List Codes) (toks : List PTok) : Option Unclear :=
       some ⟨w!"the equality may be that of the last inequality alone or of both: say it in a sentence for each of them", apart pre a' b⟩
     else none
   else if joinedByAnd a then
-    some ⟨w!"the condition at the end may be one of the last statement alone or of both: put it first (If $C$, then $A$ and $B$), or put a comma before `and` ($A$, and $B$ if $C$)", apart pre a b⟩
+    some ⟨unclearCond, apart pre a b⟩
   else none
 
 /-- The finding about `A if C, and hence B`, `A for $x>1$, so B`: the consequence may be drawn under the condition or without it. Where `B` has a
@@ -1175,7 +1193,7 @@ def unclearEquivalence (toks : List PTok) : Option Unclear := do
   let (pre, b, _) := leadOf (items (sentenceBody toks))
   let (a, _, r) ← cut iffWords b
   if joinedByAnd a && startsClause r then
-    some ⟨w!"the equivalence may be about the last statement alone or about both: write that both hold ($A$ and $B$ hold if and only if $C$), or put a comma before `and` ($A$, and $B$ if and only if $C$)", apart pre a b⟩
+    some ⟨unclearIff, apart pre a b⟩
   else none
 
 /-! ### Restatements
@@ -2833,7 +2851,7 @@ def solutionsStep (c : Ctx) (pre b : Items) : Step := (do
   let quant := if (after [ph!"exactly", ph!"precisely"] r).isSome then r.take 1 else r.take 2
   if !([ph!"exactly", ph!"precisely", ph!"at most", ph!"at least"].contains (quant.map (·.key))) then none
   let k ← (r.drop quant.length).head?
-  if !k.isIn [w!"one", w!"two", w!"three", w!"four", w!"five", w!"six"] then none
+  if !k.isIn Grammar.smallNumbers then none
   let r := r.drop (quant.length + 1)
   let kind := r.takeWhile fun x => !x.isIn [w!"solution", w!"solutions"]
   let s ← (r.drop kind.length).head?
@@ -3192,7 +3210,7 @@ def everyStep (c : Ctx) (pre b : Items) : Step := (do
   let sized := np.head?.any fun x => match x with | .mt ts => isSize ts | _ => false
   if !(sized || has [w!"with", w!"satisfying"] np) || vp.length < 2 || !(vp.head?.any fun i => !i.isIn pluralVerbs) then none
   if has [[44], [59], w!"that", w!"which", w!"such", w!"where", w!"whose", w!"if"] np then none
-  if has [[44], [59], w!"if", w!"iff", w!"when", w!"whenever", w!"unless", w!"provided", w!"then", w!"but", w!"implies", w!"imply"] vp then none
+  if has beyondOne vp then none
   let [l] := subjectLetters c pre (if sized then np.drop 1 else np) | none
   if (afterJoins vp).any fun y => startsClause y && !(lettersIn y).contains l then none
   let k ← Math.keyTok l
@@ -3209,7 +3227,7 @@ def allStep (c : Ctx) (pre b : Items) : Step := (do
   let vp := r.drop (v + 1)
   if !vp.head?.any (·.isM) || np.head?.any (·.key == w!"of") then none
   if has [[44], [59], w!"that", w!"which", w!"such", w!"where", w!"whose", w!"if", w!"but", w!"except"] np then none
-  if has [[44], [59], w!"if", w!"iff", w!"when", w!"whenever", w!"unless", w!"provided", w!"then", w!"but", w!"implies", w!"imply"] vp then none
+  if has beyondOne vp then none
   let sized := np.head?.any fun x => match x with | .mt ts => isSize ts | _ => false
   let ls := subjectLetters c pre (if sized then np.drop 1 else np)
   if ls.isEmpty || (afterJoins vp).any (fun y => startsClause y && !(lettersIn y).any ls.contains) then none
@@ -4354,8 +4372,7 @@ def nounBefore (is : Items) : Step := (do
       w!"length", w!"sum", w!"product", w!"quotient", w!"ratio", w!"difference", w!"integral", w!"limit", w!"norm", w!"quantity", w!"expression", w!"degree",
       w!"size", w!"cardinality", w!"maximum", w!"minimum", w!"supremum", w!"infimum", w!"union", w!"intersection"]) && (is[k + 2]?).any (·.isM) &&
     (is[k + 3]?).any (·.isIn [w!"is", w!"has", w!"contains", w!"satisfies", w!"divides", w!"equals", w!"converges", w!"diverges"]) &&
-    (k == 0 || (is[k - 1]?).any (·.isIn ([[44], w!"if", w!"then", w!"that", w!"and", w!"or", w!"when", w!"whenever", w!"iff", w!"only", w!"hence", w!"thus",
-      w!"moreover", w!"since", w!"because", w!"therefore"])))
+    (k == 0 || (is[k - 1]?).any (·.isIn beforeClause))
   -- (`the sum $ab$`: the noun says another thing than the formula)
   if !(match is[k + 1]?, is[k + 2]? with | some (.wd n _), some (.mt ts) => fitsNoun n ts | _, _ => true) then none
   some [is.take k ++ is.drop (k + 2)] : Option (List Items)).toList
@@ -4630,8 +4647,7 @@ def nounsBeforeList (is : Items) : Step := (do
   let k ← (List.range is.length).find? fun k =>
     (is[k]?).any (·.key == w!"the") && (is[k + 1]?).any (·.isIn [w!"sets", w!"functions", w!"maps", w!"intervals", w!"numbers", w!"values",
       w!"quantities", w!"expressions", w!"sums", w!"products", w!"norms"]) && (is[k + 2]?).any (·.isM) &&
-    (k == 0 || (is[k - 1]?).any (·.isIn ([[44], w!"if", w!"then", w!"that", w!"and", w!"or", w!"when", w!"whenever", w!"iff", w!"only", w!"hence", w!"thus",
-      w!"moreover", w!"since", w!"because", w!"therefore"])))
+    (k == 0 || (is[k - 1]?).any (·.isIn beforeClause))
   let r := is.drop (k + 2)
   let (l, ended) := formulaList (r.length + 1) r
   let list := r.takeWhile fun x => x.isM || x.key == [44] || x.key == w!"and"

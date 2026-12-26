@@ -828,8 +828,6 @@ def unclearMix : Codes :=
   w!"`and` and `or` without a comma between them can be grouped in two ways: put a comma where the outer one joins ($A$, or $B$ and $C$), or write `either … or` or `both … and`"
 def unclearSuch : Codes :=
   w!"the condition with `or` behind the noun is not read here: introduce the object in a sentence of its own (Let $x$ be a real number such that …)"
-def unclearCond : Codes :=
-  w!"the condition at the end may be one of the last statement alone or of both: put it first (If $C$, then $A$ and $B$), or put a comma before `and` ($A$, and $B$ if $C$)"
 def unclearElse : Codes :=
   w!"what stands after `, or` may go on with the condition before it, or be an alternative of the whole statement: drop the comma ($A$ if $B$ or $C$), or put the alternative first ($C$, or $A$ if $B$)"
 def unclearBehind : Codes :=
@@ -838,10 +836,6 @@ def unclearEnd : Codes :=
   w!"the link at the end may be about the last statement alone or about the whole alternative: write `either` if it is about all of it (either $A$ or $B$ if and only if $C$)"
 def unclearMany : Codes :=
   w!"several links of statements can be grouped in more than one way: put the last condition first (If $D$, then …), or write two sentences"
-def unclearOnly : Codes :=
-  w!"`only if` at the end may be about the last statement alone or about both: put the statements first (If $A$ and $B$, then $C$), or put a comma before `and` ($A$, and $B$ only if $C$)"
-def unclearIff : Codes :=
-  w!"the equivalence may be about the last statement alone or about both: write that both hold ($A$ and $B$ hold if and only if $C$), or put a comma before `and` ($A$, and $B$ if and only if $C$)"
 def unclearList : Codes :=
   w!"what stands after a list of statements may be about the last one alone or about all of them: put it first (If $D$, then $A$, $B$, and $C$), or put a comma before it"
 def unclearPhrase : Codes :=
@@ -1976,7 +1970,7 @@ def claimsOf (c : Clause) : Sent :=
     | [] => []
   .claims .none bs (cs.map fun c => ⟨[], c, [], [], []⟩)
 
-/-- The reading of a sentence made of several statements. `hard`: the older forms of the grammar may read its words in another grouping. `free`: it
+/-- The reading of a sentence made of several statements. `hard`: `Grammar.parseSentence` may group its words in another way. `free`: it
 names a letter that nothing has introduced and that the sentence does not bind. -/
 structure Reading where
   hard : Bool

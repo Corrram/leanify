@@ -372,9 +372,6 @@ def default (text : String) : List String :=
   let names (w : String) : Bool := (t.splitOn w).length > 1
   if ["copula", "coupling", "unitsquare", "[0,1]^2", "[0,1]^{2}", "[0,1]\\times[0,1]"].any names then ["math"] else ["general"]
 
-/-- The realms: the bundles that `math` names, each a branch of mathematics. -/
-def realms : List String := (bundles.lookup "math").getD []
-
 /-- The names of the bundles. -/
 def bundleNames : List String := bundles.map (·.1)
 

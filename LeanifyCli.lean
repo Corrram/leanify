@@ -85,11 +85,6 @@ def vocabOf (fs : List String) : Except String Vocab :=
       {String.intercalate ", " Fields.names}; the bundles of fields are \
       {String.intercalate ", " Fields.bundleNames}"
 
-def fnvHex (s : String) : String :=
-  let h := s.toUTF8.foldl (fun (h : UInt64) b => (h ^^^ b.toUInt64) * 0x100000001b3) 0xcbf29ce484222325
-  let hex := String.ofList (Nat.toDigits 16 h.toNat)
-  String.ofList (List.replicate (16 - hex.length) '0') ++ hex
-
 /-- Replace the pin of the `#leanify_article` command in a Lean file. -/
 def updatePin (file : System.FilePath) (pin : String) : IO Bool := do
   let s ← IO.FS.readFile file
@@ -412,7 +407,8 @@ def initArticle (path : System.FilePath) (opts : List String) : IO UInt32 := do
   let vocabImport := if selected then "import Leanify.Library.Fields\n"
     else if unitSquare then "import Leanify.Library.UnitSquare\n" else ""
   let vocabDef := if selected then
-      (if fs == ["math"] || fs == ["general"] then s!"\n/-- The vocabulary of the article: every field (`{String.join fs}`). -/\n"
+      (if fs == ["math"] then "\n/-- The vocabulary of the article: every field (`math`). -/\n"
+        else if fs == ["general"] then "\n/-- The vocabulary of the article: every field but those with `[0,1]` as a type of its own (`general`). -/\n"
         else s!"\n/-- The vocabulary of the article: the core and the fields {String.intercalate ", " fs}. -/\n") ++
       s!"def {ns}.vocabulary : Leanify.Vocab := Leanify.Fields.select [{fieldList}]\n"
     else ""

@@ -174,7 +174,7 @@ def isPrimed (n : Codes) : Bool := n.getLast? == some 39
 /-! ### Names with an index or an accent
 
 `every $x\in A$ satisfies $x<x_0$, and $x_0>0$`: where the article has given `x_0` a meaning, it is another letter than the `x` of the phrase, and the
-second statement says nothing of `x`. The name becomes one token (`Math.isOwnName`), which the formula parser reads as before. -/
+second statement says nothing of `x`. The name becomes one token (`Math.isOwnName`), which the formula parser reads like the name itself. -/
 
 /-- The key of a name that `atom` has found (`x`, `\gamma`, `\bar{x}`), and its letter. -/
 def atomKeys (own : List PTok) (nm : Codes) : Codes × Codes :=

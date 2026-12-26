@@ -1621,7 +1621,7 @@ def suggestFields (path : System.FilePath) (given : Option (List String)) (extra
       | none => break
     -- (an article that names no field is read with all of them)
     if given.isNone && named.isEmpty then
-      IO.println s!"(the article names no field, so it is read with every field, vocab={String.intercalate "," (defaultFields lines)}; \
+      IO.println s!"(the article names no field, so it is read with the bundle {String.intercalate "," (defaultFields lines)}; \
         naming the fields below instead keeps its reading the same when the vocabulary grows)"
     if added.isEmpty then
       IO.println s!"{path}: no other field of the vocabulary reads more of it. What is not read is a wording \

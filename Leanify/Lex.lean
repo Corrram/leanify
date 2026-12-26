@@ -786,7 +786,7 @@ def lexAux (macros : Macros) : Nat → Codes → Nat → List Bool → List PTok
           else if math && (name == w!"text" || name == w!"textup" || name == w!"textrm" ||
               name == w!"mbox" || name == w!"hbox" || name == w!"textnormal") then
             -- `\text{for every integer }`: words, as in the running text; `\text{for all $x\in A$}`: its words
-            -- and its formulas (anything else keeps the letters, as before)
+            -- and its formulas (anything else keeps the letters)
             match rest with
             | 123 :: r =>
               match group 100000 0 r [] with

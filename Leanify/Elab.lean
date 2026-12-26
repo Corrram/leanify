@@ -449,8 +449,6 @@ structure St where
   /-- The hypotheses of the current result or proof, in order: every later claim of
   their scope is made under them. -/
   envHyps : List Hyp := []
-  /-- A claim was made since the latest hypothesis. -/
-  hypUsed : Bool := false
   /-- The types that `addClaim` bound in front of a claim: those that the claim's reading
   reached without their binder among the variables it was read with. -/
   closedKinds : List Nat := []
@@ -803,7 +801,6 @@ def liftO {α : Type} (o : Option α) (code : Nat) (detail : Codes := []) : M α
 
 namespace Elab
 
-def tTrue : Tm := .tt
 def interval (lo hi : Tm) (x : Tm) : Tm := .and (.le lo x) (.le x hi)
 
 /-- Membership in an interval with open or closed ends. -/
@@ -1349,12 +1346,6 @@ def addClaim (c : Claim) : M Nat := do
   set { st with claims := st.claims ++ [c], closedKinds := st.closedKinds ++ closed }
   pure st.claims.length
 
-def globTy (i : Nat) : M Ty := do
-  let st ← get
-  match st.globs[i]? with
-  | some g => pure g.ty
-  | none => fail E.undefined
-
 /-- Whether a type is one of the elements of a structure (`\mathrm{El}` of the vocabulary, the elements of a type
 that the article binds), or of sets, maps or relations of such elements. -/
 def ofElements (V : Vocab) : Ty → Bool
@@ -1832,6 +1823,9 @@ def ensureOverTwo (t s w : Ty) : M Unit := do
 /-- The section of a convention of the running text that holds to the end of the article
 (`Throughout, $K$ denotes a field.`): every section. -/
 def everySection : Nat := 1000000000
+
+/-- The number of an environment that is never the current one: what is moved into it is out of sight. -/
+def noEnv : Nat := 1999999999
 
 /-- The variables that the running text has fixed and that are in force in the section
 `sec`: those of the section, and those of a convention of the whole article. The latest
@@ -3746,9 +3740,6 @@ def builtinConst (n : Codes) : Option (Tm × Ty) :=
   else if n == w!"\\mathbb{R}_{\\ge0}" then some (.lam .real .tt (.le (.num 0) (.loc 0)), .fn .real .prop)
   else none
 
-/-- Names of indices (`n`, `k`, …): integers, in exponents and limits. -/
-def indexNames : List Codes := Math.indexNames
-
 /-- An index: one of the index names, or a letter the article declares to be an integer. -/
 def isIndex (st : St) (v : Codes) : Bool := Math.isIndexName v || st.letters.contains v
 
@@ -4016,22 +4007,6 @@ def predArgs : Ty → Option (List Ty)
 def argTys : Ty → List Ty × Ty
   | .fn a b => let (as, r) := argTys b; (a :: as, r)
   | t => ([], t)
-
-/-- The identifiers of the pattern of a set `\{e : conds\}`, without those that the
-pattern binds itself (the variable of an integral, the variables of an integral against a
-distribution function). -/
-def patIds : Nat → MT → List Codes
-  | 0, _ => []
-  | f + 1, m =>
-    match m with
-    | .mapsto p b => (patIds f b).filter (!(mtIds 32 p).contains ·)
-    | .int lo hi b v => patIds f lo ++ patIds f hi ++ (patIds f b).filter (· != v)
-    | .app h as => patIds f h ++ as.flatMap (patIds f)
-    | .add x y | .minus x y | .mul x y | .div x y | .frac x y => patIds f x ++ patIds f y
-    | .neg x | .abs x => patIds f x
-    | .sup b e => patIds f b ++ patIds f e
-    | .tuple xs | .conj xs | .minm xs | .maxm xs | .finset xs => xs.flatMap (patIds f)
-    | m => mtIds (f + 1) m
 
 /-- The names of a formula that none of its sums, integrals, limits, maps, quantifiers and sets binds. A letter with a
 number as subscript is one name (`x_1`), as in `mtIds`. -/
@@ -5662,19 +5637,18 @@ def sumAll : List Tm → Tm
 domain and is not an index is not read: it would count real numbers, and an article
 that counts such `t` means integers. -/
 def unstatedCount (set : MT) : M Unit := do
+  let unstated (v how : Codes) : M Unit :=
+    fail E.finding (w!"the number of elements of a set that does not say what $" ++ v ++ w!"$ ranges over: write " ++ how ++
+      w!", or state the convention (Throughout, $" ++ v ++ w!"$ denotes an integer.)")
   match set with
   | .setOf (.id v) d _ =>
     if Math.isUnstatedReals d && !(← get).letters.contains v then
-      fail E.finding (w!"the number of elements of a set that does not say what $" ++ v ++
-        w!"$ ranges over: write $\\{" ++ v ++ w!"\\in\\mathbb{Z} : …\\}$, or state the convention (Throughout, $" ++
-        v ++ w!"$ denotes an integer.)")
+      unstated v (w!"$\\{" ++ v ++ w!"\\in\\mathbb{Z} : …\\}$")
   | .setCond pat conds =>
     let members := (expandMem conds).flatMap memberLetters
     let st ← get
     if let some v := (patLetters pat conds).1.find? fun v => !members.contains v && !isIndex st v then
-      fail E.finding (w!"the number of elements of a set that does not say what $" ++ v ++
-        w!"$ ranges over: write $" ++ v ++ w!"\\in\\mathbb{Z}$ among its conditions, or state the convention (Throughout, $" ++
-        v ++ w!"$ denotes an integer.)")
+      unstated v (w!"$" ++ v ++ w!"\\in\\mathbb{Z}$ among its conditions")
   | _ => pure ()
 
 /-- `a op b` for functions of points, value by value: `(1-r)\Pi+rM` is the function
@@ -7328,7 +7302,7 @@ def term : Nat → Scope → PF → MT → M (Tm × Ty)
         return (if n.pred == .lam n.ty .tt .tt then r else .and (.app n.pred set) r, .prop)
     -- `a_n\sim b_n`, where no relation `\sim` is in force and the index `n` is not bound:
     -- `a_n\sim b_n` as `n\to\infty`, the limit of `a_n/b_n` is `1` (where this is not read,
-    -- `\sim` is read as before: a relation, or a distribution)
+    -- `\sim` is a relation, or gives a distribution)
     if let .chain x [(.sim, y)] := m then
       if let some v := Grammar.seqLimitMT.seqIndex 12 x then
         if (lookupLocal sc v).isNone && (lookupLocal sc w!"\\sim").isNone && (← lookupGlob w!"\\sim").isNone then
@@ -10321,13 +10295,13 @@ where
         -- (`\sup a_n` of a sequence)
         if let (.bound isSup (.id a), .id n) := (b, i) then
           fail E.finding (w!"write the index below the sign: $\\" ++ (if isSup then w!"sup" else w!"inf") ++ w!"_{" ++ n ++ w!"\\ge1}" ++ a ++ w!"_" ++ n ++ w!"$")
-        let some (v, c) := range
-          | fail E.finding w!"a subscript on a formula, such as $(B_k)_L$: name the quantity (Set $C_k\\coloneqq …$) and subscript the name"
+        let unnamed := w!"a subscript on a formula, such as $(B_k)_L$: name the quantity (Set $C_k\\coloneqq …$) and subscript the name"
+        let some (v, c) := range | fail E.finding unnamed
         let st ← get
         let isSeq (k : Codes) : Bool := (lookupLocal sc k).isSome &&
           st.infSeqs.any fun (e, n) => n == k && (e == st.curEnv || st.curProved == some e)
         if !Math.isIndexName v || seqTermIndex isSeq 40 b != some none then
-          fail E.finding w!"a subscript on a formula, such as $(B_k)_L$: name the quantity (Set $C_k\\coloneqq …$) and subscript the name"
+          fail E.finding unnamed
         if (lookupLocal sc v).isSome then fail E.shadow v
         let bt ← asReal (← term f ((v, .real) :: sc) none b)
         let at_ : Tm := if c == 0 then bt else .app (.lam .real .tt (shift 1 1 bt)) (.add (.loc 0) (.num c))
