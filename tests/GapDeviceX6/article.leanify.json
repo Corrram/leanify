@@ -406,7 +406,7 @@
    "claims": [12]}],
  "notDefined": [],
  "namespace": "GapDeviceX6",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapDeviceX6.Proofs",
  "definitions": [],
  "claims":
@@ -571,19 +571,19 @@
    "status": "companion",
    "sentence": 17,
    "satisfiable":
-   "∃ R inst,\n  ∃ (inst_1 : Finite R),\n    ∃ K inst_2 z,\n      (∃ ψ, ⇑ψ = z) ∧\n        ∃ s,\n          (∃ ψ, ⇑ψ = s) ∧\n            ∃ t a,\n              a = XAt z (fun χ' => XAt s (fun ψ' => gaussSum χ' ψ') 0) 0 ∧ ∀ (b : R), (¬z t = 0 ∧ ¬z t = 1) ∧ s b = 1",
+   "∃ R inst,\n  ∃ (inst_1 : Finite R),\n    ∃ K inst_2 z,\n      (∃ ψ, ⇑ψ = z) ∧\n        ∃ s,\n          (∃ ψ, ⇑ψ = s) ∧\n            ∃ t a, a = XAt z (fun χ' => XAt s (fun ψ' => gaussSum χ' ψ') 0) 0 ∧ ¬z t = 0 ∧ ¬z t = 1 ∧ ∀ (b : R), s b = 1",
    "role": "statement",
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\land \\operatorname{Finite}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{Field}(Y)\\Rightarrow \\forall z\\in X\\to Y\\text{ with }\\operatorname{MulChar}(z),\\ \\forall s\\in X\\to Y\\text{ with }\\operatorname{AddChar}(s),\\ \\forall t\\in X,\\ \\forall a\\in Y\\text{ with }a=\\operatorname{gaussSum}(z)(s),\\ (\\forall b\\in X,\\ (\\neg (z(t)=0)\\land \\neg (z(t)=1))\\land s(b)=1)\\Rightarrow a=0",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\land \\operatorname{Finite}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{Field}(Y)\\Rightarrow \\forall z\\in X\\to Y\\text{ with }\\operatorname{MulChar}(z),\\ \\forall s\\in X\\to Y\\text{ with }\\operatorname{AddChar}(s),\\ \\forall t\\in X,\\ \\forall a\\in Y\\text{ with }a=\\operatorname{gaussSum}(z)(s),\\ \\neg (z(t)=0)\\land \\neg (z(t)=1)\\land (\\forall b\\in X,\\ s(b)=1)\\Rightarrow a=0",
    "rank": 0,
    "premises": [],
    "note": "",
    "module": "GapDeviceX6.Proofs",
    "meaningful": "True",
    "lean":
-   "∀ (R : Type) [inst : CommRing R] [inst_1 : Finite R] (K : Type) [inst_2 : Field K] (χ : R → K),\n  (∃ ψ, ⇑ψ = χ) →\n    ∀ (ψ : R → K),\n      (∃ ψ_1, ⇑ψ_1 = ψ) →\n        ∀ (a : R) (g : K),\n          g = XAt χ (fun χ' => XAt ψ (fun ψ' => gaussSum χ' ψ') 0) 0 →\n            (∀ (v7 : R), (¬χ a = 0 ∧ ¬χ a = 1) ∧ ψ v7 = 1) → g = 0",
+   "∀ (R : Type) [inst : CommRing R] [inst_1 : Finite R] (K : Type) [inst_2 : Field K] (χ : R → K),\n  (∃ ψ, ⇑ψ = χ) →\n    ∀ (ψ : R → K),\n      (∃ ψ_1, ⇑ψ_1 = ψ) →\n        ∀ (a : R) (g : K),\n          g = XAt χ (fun χ' => XAt ψ (fun ψ' => gaussSum χ' ψ') 0) 0 →\n            (¬χ a = 0 ∧ ¬χ a = 1 ∧ ∀ (v7 : R), ψ v7 = 1) → g = 0",
    "justification": "GapDeviceX6.Proofs.proof7",
    "index": 7,
    "hypothesesOf": 7,

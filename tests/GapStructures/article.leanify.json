@@ -866,7 +866,7 @@
    "claims": [30]}],
  "notDefined": [],
  "namespace": "GapStructures",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapStructures.Proofs",
  "definitions": [],
  "claims":
@@ -1109,7 +1109,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SubtractionMonoid}(X)\\Rightarrow \\forall y\\in X,\\ --y=y",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SubtractionMonoid}(X)\\Rightarrow \\forall y\\in X,\\ -(-y)=y",
    "rank": 0,
    "premises": [],
    "note": "",

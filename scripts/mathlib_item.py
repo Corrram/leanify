@@ -33,7 +33,9 @@ The gate (every stage reports `ok` or `FAIL`, and a failure shows the first line
 wrong; a stage that fails stops the gate):
 
   1 build      `lake build leanify glossary` (the vocabulary is Lean code: 20 s to 2 min)
-  2 phrases    `lake exe glossary --bundles`: no phrase of two fields has several meanings
+  2 phrases    `lake exe glossary --bundles`: no phrase of two fields has several meanings;
+               `--names`: the printed name of a constant shows all of its arguments, and no
+               other notion has it
   3 models     the glossary and tests/ModelsCheck/Check.lean are regenerated, and Check.lean
                builds: every Lean meaning of the vocabulary is the Mathlib statement (`rfl`)
   4 article    ARTICLE (default: every tests/Gap*/article.tex) is read as its check.txt says
@@ -281,6 +283,9 @@ def cmd_gate(a):
     if not ok:
         return 1
     ok, _ = stage("2 phrases   (glossary --bundles)", [LEAN, "exe", "glossary", "--bundles"])
+    if not ok:
+        return 1
+    ok, _ = stage("2 names     (glossary --names)", [LEAN, "exe", "glossary", "--names"])
     if not ok:
         return 1
     for out, flag in (("docs/glossary.md", None), ("tests/ModelsCheck/Check.lean", "--models")):

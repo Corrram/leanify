@@ -458,7 +458,7 @@
    "claims": [12, 13]}],
  "notDefined": [],
  "namespace": "NotionInstances",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "[anonymous]",
  "definitions":
  [{"wellDefined":
@@ -565,7 +565,7 @@
    "name": "good",
    "module": "",
    "lean":
-   "fun x x_1 x_2 =>\n  IsFinite x ∧\n    (∀ (x_3 : ℝ → Prop), x_1 x_3 ↔ ∀ (x_4 : ℝ), x_3 x_4 → x x_4) ∧\n      (∀ (x_3 : ℝ → Prop), x_2 x_3 → ∀ (x_5 : ℝ), x_3 x_5 → x x_5) ∧\n        (x_2 fun x => ¬True) ∧\n          ∀ (x : ℝ → Prop), x_2 x → ∀ (x_4 : ℝ → Prop), (x_1 x_4 ∧ ∀ (x_5 : ℝ), x_4 x_5 → x x_5) → x_2 x_4",
+   "fun x x_1 =>\n  IsFinite x ∧\n    ∃ x_2,\n      (∀ (x_3 : ℝ → Prop), x_2 x_3 ↔ ∀ (x_4 : ℝ), x_3 x_4 → x x_4) ∧\n        (∀ (x_3 : ℝ → Prop), x_1 x_3 → ∀ (x_5 : ℝ), x_3 x_5 → x x_5) ∧\n          (x_1 fun x => ¬True) ∧\n            ∀ (x : ℝ → Prop), x_1 x → ∀ (x_4 : ℝ → Prop), (x_2 x_4 ∧ ∀ (x_5 : ℝ), x_4 x_5 → x x_5) → x_1 x_4",
    "key": "",
    "justification": "",
    "index": 9},

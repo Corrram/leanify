@@ -38,7 +38,7 @@ def vocab : Vocab where
   consts := [.real ⟶ .real, .real ⟶ .real, .real ⟶ .real ⟶ .real, .real ⟶ .real, .real ⟶ .real ⟶ .real,
     .real ⟶ .real ⟶ .prop]
   constNames := [w!"\\#(\\mathbb{Z}^2\\cap D_{#})", w!"\\#(\\mathbb{Z}^3\\cap B_{#})", w!"\\#(\\mathbb{Z}^2\\cap[0,(#1,#2)])",
-    w!"\\operatorname{vis}", w!"\\operatorname{area}_{#1,#2}", w!"\\exists P_{#1,#2}"]
+    w!"\\operatorname{vis}", w!"\\operatorname{area}_{\\mathrm{Pick}}(#1,#2)", w!"\\exists P_{#1,#2}"]
   constLean := [w!"Leanify.LatticePoints.diskPoints", w!"Leanify.LatticePoints.ballPoints",
     w!"Leanify.LatticePoints.segmentPoints", w!"Leanify.LatticePoints.visiblePoints", w!"Leanify.LatticePoints.pickArea",
     w!"Leanify.LatticePoints.ExistsLatticePolygon"]
