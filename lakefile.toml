@@ -912,6 +912,13 @@ srcDir = "tests"
 globs = ["NaturalObjects.+"]
 
 [[lean_lib]]
+# The values that a letter without a domain ranges over: those at which its terms exist. The letter of
+# a phrase that says that there is an object.
+name = "NaturalRanges"
+srcDir = "tests"
+globs = ["NaturalRanges.+"]
+
+[[lean_lib]]
 # Wordings that readers take in two ways: each has a finding that names the edit.
 name = "NaturalRefused"
 srcDir = "tests"

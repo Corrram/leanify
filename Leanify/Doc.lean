@@ -11847,25 +11847,19 @@ def noteArguments (sc : Scope) (φ : MT) : M Unit := do
     if twice then fail E.final (openArgumentText v)
     modify fun st => { st with openArguments := (st.curEnv, v, (freeIds 64 [] φ).filter (· != v)) :: st.openArguments }
 
-/-- A phrase binds its letter for itself alone. Where another part of the clauses `cs`, or one of the formulas `others`, names the letter, and nothing
-else introduces it (`$2x>0$ if every $x\in A$ is positive`, `If there is an integer $a>m$, then $a$ is positive.`), it is not defined there. -/
-def lettersInside (sc : Scope) (others : List MT) (cs : List Clause) : M Unit := do
-  let bound := (cs.flatMap (boundInside 16)).eraseDups
-  if bound.isEmpty then return
-  for m in others ++ cs.flatMap (statedIn 16) do
-    if (freeIds 64 [] m).any bound.contains then
-      if let some v := (← newLetters sc m).find? bound.contains then fail E.undefined v
-
-/-- The letters of the objects that a clause says there are: `a` in `there is an integer $a>m$` and in `$n$ has a divisor $a$`. -/
-def existing : Nat → Clause → List Codes
+/-- The letters of the objects that a clause says there are: `a` in `there is an integer $a>m$` and in `$n$ has a divisor $a$`. With `deep`, also those
+of a condition or of one side of the clause. -/
+def existing (deep : Bool) : Nat → Clause → List Codes
   | 0, _ => []
   | f + 1, c => match c with
-    | .existsNP np _ c | .countNP np _ _ c | .infinitelyMany np c | .countSuch np _ _ c => npNew np ++ (c.map (existing f)).getD []
-    | .existsNPs nps cs => nps.flatMap npNew ++ cs.flatMap (existing f)
-    | .thereIs b c => lettersOfBind b ++ existing f c
-    | .aliased _ c => existing f c
-    | .firstOf p q => existing f p ++ existing f q
-    | .both cs => cs.flatMap (existing f)
+    | .existsNP np _ c | .countNP np _ _ c | .infinitelyMany np c | .countSuch np _ _ c => npNew np ++ (c.map (existing deep f)).getD []
+    | .existsNPs nps cs => nps.flatMap npNew ++ cs.flatMap (existing deep f)
+    | .thereIs b c => lettersOfBind b ++ existing deep f c
+    | .aliased _ c => existing deep f c
+    | .firstOf p q => existing deep f p ++ existing deep f q
+    | .both cs => cs.flatMap (existing deep f)
+    | .ifClause p q | .iffC p q | .orC p q | .xorC p q => if deep then existing deep f p ++ existing deep f q else []
+    | .under _ c | .ifThen _ c | .forEveryNP c _ | .noneExist c => if deep then existing deep f c else []
     | _ => []
 
 /-- The finding about a letter that a phrase binds for itself alone, where another part of the sentence or a later hypothesis names it. -/
@@ -11874,11 +11868,23 @@ def outsideText (v : Codes) : Codes :=
   v ++ w!" is not defined outside the phrase that introduces it: say in this phrase all that is said of " ++ q ++ w!" (there is an integer " ++ q ++
     w!" with …), or introduce " ++ q ++ w!" before (Let " ++ q ++ w!" be …, If " ++ q ++ w!" is …, then …)"
 
+/-- A phrase binds its letter for itself alone. Where another part of the clauses `cs`, or one of the formulas `others`, names the letter, and nothing
+else introduces it (`$2x>0$ if every $x\in A$ is positive`, `If there is an integer $a>m$, then $a$ is positive.`), it is not defined there. In a result
+(`isResult`), no other wording of the sentence binds the letter of an object that there is as a new number. -/
+def lettersInside (sc : Scope) (others : List MT) (cs : List Clause) (isResult : Bool := false) : M Unit := do
+  let bound := (cs.flatMap (boundInside 16)).eraseDups
+  if bound.isEmpty then return
+  for m in others ++ cs.flatMap (statedIn 16) do
+    if (freeIds 64 [] m).any bound.contains then
+      if let some v := (← newLetters sc m).find? bound.contains then
+        if isResult && (cs.flatMap (existing true 16)).contains v then fail E.final (outsideText v)
+        fail E.undefined v
+
 /-- The letters `vs` that nothing introduces, where a result would bind them as new numbers: none is the letter of an object that a hypothesis of the
 result says there is (`Suppose that $n$ has a divisor $d$. Suppose that $d>1$.`). -/
 def notOfPhrase (vs : List Codes) : M Unit := do
   let st ← get
-  let held := (st.envHyps.filter fun h => h.env == st.curEnv && !h.contra).flatMap fun h => existing 8 h.clause
+  let held := (st.envHyps.filter fun h => h.env == st.curEnv && !h.contra).flatMap fun h => existing false 8 h.clause
   if let some v := vs.find? fun v => held.contains v && !inForce st v then fail E.final (outsideText v)
 
 /-- The finding for a phrase in the plural with a chain (`for all integers $m<n$`; `every` or `there are`) about a letter `v` that an earlier claim of
@@ -13265,6 +13271,25 @@ def rangedOf (nat : Bool) (sc : Scope) (bs : List BindInfo) (from_ : List Bind) 
   let (alone, named, conds) := boundConds from_
   if alone.isEmpty && named.isEmpty then pure bs else
     rangedBinders nat sc bs alone named conds (from_.flatMap (fun b => (rangeOfBind b).2) ++ more) fs
+
+/-- The numbers `vs` that a result uses and nothing introduces (`numberInfo`): those for the front of the result, and those that lie where their terms
+in `fs` exist (`Suppose that $f(x)=0$.` for `$f\colon[a,b]\to\mathbb{R}$`). These come after the letters in force, which such a range may name. -/
+def newNumbers (vs : List Codes) (fs : List MT) : M (List BindInfo × List BindInfo) := do
+  let mut front : List BindInfo := []
+  let mut late : List BindInfo := []
+  for v in vs do
+    let bs ← numberInfo v
+    let r ← rangedBinders true (scopeOf ((← get).envBinders ++ late)) bs [] [v] [] [] fs
+    if r == bs then front := front ++ bs else late := late ++ r
+  pure (front, late)
+
+/-- What the claims `cls` and the binders `binds` around them say (`clauseUses`). -/
+def claimUses (binds : List Bind) (cls : List CClause) : List MT :=
+  let around (bs : List Bind) (ms : List MT) : List MT :=
+    let vs := bs.flatMap lettersOfBind
+    let ms := (bs.flatMap fun b => (rangeOfBind b).2) ++ ms
+    if vs.isEmpty then ms else ms.map (.quant true vs (.tuple []))
+  around binds (cls.flatMap fun cl => around cl.binds (clauseUses 16 cl.clause))
 
 /-- `A NP $x$ is called [a] NAME of [a NP] $y$ if COND.`: a notion of two objects, the
 subject `x` and the object `y` after the preposition (a noun phrase with its letter, or a
@@ -16851,11 +16876,15 @@ def oldAndNew (c : SentCtx) (b : Bind) (before : List Bind := []) : M (Option (L
 
 /-- `For all $x<y<z$, …`, where nothing introduces `x` and `z`: the condition `$x<y<z$` on three letters. -/
 def chainBind (sc : Scope) (b : Bind) : M Bind := do
-  let .every [v] d := b | pure b
-  let (.ival (.id x) (.id y) lo hi, true) := Math.aloneOf d | pure b
-  let φ : MT := .chain (.id x) [(if lo then .lt else .le, .id v), (if hi then .lt else .le, .id y)]
-  let new ← newLetters sc φ
-  pure (if x != y && new.contains x && new.contains y && new.contains v then .ifCond φ else b)
+  let one (beside : Scope) (b : Bind) : M Bind := do
+    let .every [v] d := b | pure b
+    let (.ival (.id x) (.id y) lo hi, true) := Math.aloneOf d | pure b
+    let φ : MT := .chain (.id x) [(if lo then .lt else .le, .id v), (if hi then .lt else .le, .id y)]
+    let new ← newLetters (beside.filter (·.1 != v) ++ sc) φ
+    pure (if x != y && new.contains x && new.contains y && new.contains v then .ifCond φ else b)
+  match b with
+  | .many bs => .many <$> bs.mapM (one (bs.flatMap scopeOfBind))
+  | b => one [] b
 
 /-- The claims of one sentence. `exactly one` takes the following clauses into its scope. -/
 def claimSentenceCore (c : SentCtx) (topic : Topic) (binds : List Bind) (cls : List CClause)
@@ -17316,6 +17345,12 @@ def missingNumber (maths : List MT) (name : Codes) : M (Option Codes) := do
       st.textLetters.contains name then none
     else some name)
 
+/-- The numbers `vs` that the claims of a sentence use and nothing introduces, bound before these claims; `fs`: what the sentence says (`newNumbers`). -/
+def openNumbers (c : SentCtx) (how : Introduced) (vs : List Codes) (fs : List MT) : M Unit := do
+  let (front, late) ← newNumbers vs fs
+  noteLetters c how (vs.map fun v => .every [v] (Grammar.bareDomain v)) (front ++ late)
+  modify fun st => { st with envBinders := front ++ st.envBinders ++ late, openBinders := front ++ late ++ st.openBinders }
+
 /-- The claims of a sentence whose hypotheses `maths` use numbers that nothing introduces, reported as undefined by `e`: about every such number
 (`If $|f(x)|\le M$ for all $x$, then $f$ is bounded.`). -/
 def claimOfNumbers (c : SentCtx) (topic : Topic) (binds : List Bind) (cls : List CClause) (maths : List MT) : Nat → Err → M (List Nat)
@@ -17323,9 +17358,7 @@ def claimOfNumbers (c : SentCtx) (topic : Topic) (binds : List Bind) (cls : List
   | f + 1, e => do
     if e.code != E.undefined then throw e
     let some name ← missingNumber maths e.detail | throw e
-    let front ← numberInfo name
-    noteLetters c (openedBy (← get) binds) [.every [name] (Grammar.bareDomain name)] front
-    modify fun st => { st with envBinders := front ++ st.envBinders, openBinders := front ++ st.openBinders }
+    openNumbers c (openedBy (← get) binds) [name] (claimUses binds cls)
     let st ← get
     tryCatch (claimSentenceWith c topic binds cls) fun e' => do
       set st
@@ -17382,7 +17415,7 @@ def claimSentence (c : SentCtx) (topic : Topic) (binds : List Bind) (cls : List 
       | .many bs => bs.flatMap fun b => match b with | .ifCond φ => [φ] | _ => []
       | _ => []
     lettersInside (bs.flatMap (fun b => (lettersOfBind b).map (·, Ty.fn .real .real)) ++ scopeOf st0.envBinders ++ scopeOf (st0.fixedAt c.ctx.sec))
-      conds [cl.clause]
+      conds [cl.clause] isResult
     onceInClause cl.clause (bs.flatMap lettersOfBind)
     -- (`If $f(x)=x^2$, then $f$ is convex.`)
     let own : Scope := (bs.flatMap (eachBind 8)).flatMap fun b => match b with | .ifCond _ => [] | b => scopeOfBind b
@@ -17405,9 +17438,7 @@ def claimSentence (c : SentCtx) (topic : Topic) (binds : List Bind) (cls : List 
   if let some v := out.head? then
     if !(c.ctx.kind matches .result _) then fail E.undefined v
     phraseEnds out
-    let front := (← out.mapM numberInfo).flatten
-    noteLetters c (openedBy st0 binds) (out.map fun v => .every [v] (Grammar.bareDomain v)) front
-    modify fun st => { st with envBinders := front ++ st.envBinders, openBinders := front ++ st.openBinders }
+    openNumbers c (openedBy st0 binds) out (claimUses binds cls)
   let st1 ← get
   tryCatch (claimSentenceWith c topic binds cls') fun (e : Err) => do
     if e.code != E.undefined && e.code != E.free then throw e
@@ -17631,7 +17662,7 @@ def withoutRange (st : St) (binds : List Bind) : List Codes := (binds.flatMap (s
 
 /-- `Let B, …, and let DEFS.`: variables of the rest of the result or proof (of the section,
 in the running text), and definitions local to it. -/
-def assumeIn (c : SentCtx) (binds : List Bind) (defs : List MT) : M (List Nat × List Nat) := do
+def assumeIn (c : SentCtx) (binds : List Bind) (defs : List MT) (beside : List MT := []) : M (List Nat × List Nat) := do
   -- (a domain may use the variables of the result: `Let $n\ge1$. Let $x_1,\ldots,x_n$ be
   -- real numbers.`; these binders come after all of them)
   let st0 ← get
@@ -17658,10 +17689,15 @@ def assumeIn (c : SentCtx) (binds : List Bind) (defs : List MT) : M (List Nat ×
   -- (the domain of a set, `Notation.domainBinder`, comes after them too: the set may be one
   -- that a formula of the result names, with the variables of the result in it)
   let late := !domEnv.isEmpty || bNames.any fun n => [92, 64, 83].isPrefixOf n
-  let before := if late then st0.envBinders else []
   -- (`Suppose that $f(x)>0$.`, `Let $x>0$ be such that $f(x)=0$.`: the values at which the terms of the conditions exist)
   let says := binds.flatMap fun b => (rangeOfBind b).2
-  let bs ← rangedOf true (scopeOf before) (← bindersInfos (valueBinders says binds) before) binds []
+  let infos (before : List BindInfo) (says : List MT) : M (List BindInfo) := do
+    rangedOf true (scopeOf before) (← bindersInfos (valueBinders says binds) before) binds [] beside
+  let bs ← infos (if late then st0.envBinders else []) (if late then says ++ beside else says)
+  -- (`Suppose that $x>2$ and $f(x)=0$.`: `beside` is what the sentence says besides. Such a range may name the letters in force)
+  let (late, bs) ← if late || beside.isEmpty then pure (late, bs) else do
+    let ranged ← infos st0.envBinders (says ++ beside)
+    pure (if ranged == bs then (late, bs) else (true, ranged))
   -- (`Let $f$ be a continuous function.` after `Let $f\colon\mathbb{R}^n\to\mathbb{R}$ be a function.`: on which set?)
   let unsaid := withoutRange st0 binds
   if !unsaid.isEmpty then
@@ -17910,7 +17946,7 @@ def supposeIn (c : SentCtx) (hyps : List Clause) (additive caseLike contra : Boo
   -- differentiable and $f'$ is bounded.`)
   | some (.many [b]) =>
     if contra then fail E.unsupported
-    discard <| assumeIn c [b] []
+    discard <| assumeIn c [b] [] (hyps.flatMap (clauseUses 16))
     if hyps.isEmpty then return ([], [])
   | some b =>
     if !contra && !defined && newVars b then
@@ -17931,7 +17967,7 @@ def supposeIn (c : SentCtx) (hyps : List Clause) (additive caseLike contra : Boo
     | none => pure ()
   let group : Nat := if additive then (latest.map (·.group)).getD c.idx else c.idx
   let stL ← get
-  lettersInside (scopeOf stL.envBinders ++ scopeOf (stL.fixedAt c.ctx.sec)) [] hyps
+  lettersInside (scopeOf stL.envBinders ++ scopeOf (stL.fixedAt c.ctx.sec)) [] hyps (isResult && !contra)
   for h in hyps do
     -- (the numbers that the ranges of the hypothesis use and nothing introduces are bound before it, `settleLetters`)
     let stH ← get
@@ -17945,8 +17981,8 @@ def supposeIn (c : SentCtx) (hyps : List Clause) (additive caseLike contra : Boo
     if let some v := out.head? then
       if !isResult || contra then fail E.undefined v
       phraseEnds out
-      let front := (← out.eraseDups.mapM numberInfo).flatten
-      modify fun st => { st with envBinders := front ++ st.envBinders }
+      let (front, late) ← newNumbers out.eraseDups (hyps.flatMap (clauseUses 16))
+      modify fun st => { st with envBinders := front ++ st.envBinders ++ late }
     let h := h'
     let stN ← get
     let inForce := stN.envBinders.map (·.name) ++ textual.map (·.1)
@@ -17961,7 +17997,7 @@ def supposeIn (c : SentCtx) (hyps : List Clause) (additive caseLike contra : Boo
     | some b =>
       if contra then fail E.finding w!"a hypothesis for contradiction about a variable it introduces: say that there is one (Suppose, for contradiction, that there is $c>0$ such that …)"
       phraseEnds (anew inForce b)
-      discard <| assumeIn c [b] []
+      discard <| assumeIn c [b] [] (hyps.flatMap (clauseUses 16))
     | none =>
       let h ← expandStmt c h
       -- (in a result, a letter that nothing defines in a hypothesis, `Let
@@ -17982,8 +18018,8 @@ def supposeIn (c : SentCtx) (hyps : List Clause) (additive caseLike contra : Boo
             throw e
           names := names ++ [name]
           phraseEnds [name]
-          let front ← numberInfo name
-          modify fun st => { st with envBinders := front ++ st.envBinders }
+          let (front, late) ← newNumbers [name] (hyps.flatMap (clauseUses 16))
+          modify fun st => { st with envBinders := front ++ st.envBinders ++ late }
       checkHyp c h
       modify fun st => { st with
         envHyps := st.envHyps ++ [({ item, contra, heading := false, env := c.ctx.env, sent := c.idx, clause := h, group } : Hyp)],

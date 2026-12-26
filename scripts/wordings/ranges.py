@@ -7,8 +7,8 @@ script writes down, as a claim, as a hypothesis and as a condition; the first wo
 letter ranges over all real numbers. A letter that only a hypothesis names (`LEAST`: `Suppose that $f(y)\\ge f(x)$ for all $y$.`) lies in the domain too.
 
 A phrase binds its letter for itself alone. Sentences that name the letter elsewhere (`INSIDE`: `If there is an integer $k>m$, then $k>0$.`, `AFTER`:
-`Suppose that there is an integer $k>m$. Suppose that $k>0$.`, `BESIDE`: `If there is $y>x$ with $f(x)=f(y)$, then $x>0$.`) or that introduce it twice
-(`AGAIN`: `For every integer $k>3$ there is an integer $k>5$.`) have to be refused."""
+`Suppose that there is an integer $k>m$. Suppose that $k>0$.`) or that introduce it twice (`AGAIN`: `For every integer $k>3$ there is an integer $k>5$.`)
+have to be refused."""
 
 import itertools
 
@@ -197,16 +197,6 @@ ABOUT = ["$k>0$", "$k$ is positive", "$k+m>0$"]
 INSIDE = ["If {p}, then {s}.", "Then {s} if {p}.", "Then {s} whenever {p}.", "Suppose that {p}. Then {s}.", "Then {p} only if {s}.", "Then {p} if and only if {s}."]
 # (of an object that there is)
 AFTER = ["Suppose that {p}. Suppose that {s}. Then $m>2$.", "Suppose that {p}. If {s}, then $m>2$."]
-# (statements that bind `x` with their range, and statements about `x` beside them)
-VARYING = [
-    "$f(y)>f(x)$ for all $y>x$",
-    "$f(y)\\ne f(x)$ for all $y\\ne x$",
-    "$f(x)<f(y)$ whenever $x<y$",
-    "there is $y>x$ with $f(x)=f(y)$",
-    "there are $x<y$ with $f(x)=f(y)$",
-    "there is no $y>x$ with $f(x)=f(y)$",
-]
-BESIDE = ["If {p}, then {s}.", "Suppose that {p}. Then {s}.", "Then {s} if {p}.", "If {p} and {s}, then $f(1)=7$."]
 AGAIN = [
     "For every integer $k>3$, {p}.",
     "Then {p} for every integer $k>3$.",
@@ -343,8 +333,6 @@ def refused():
         yield intro + place.format(p=p, s=s)
     for p, place in itertools.product(PHRASES, AGAIN):
         yield intro + place.format(p=p)
-    for domain, p, s, place in itertools.product([R, "[0,9]"], VARYING, ["$x>0$", "$x$ is positive"], BESIDE):
-        yield f"Let $f\\colon{domain}\\to{R}$ be a function. " + place.format(p=p, s=s)
 
 
 def cases():
