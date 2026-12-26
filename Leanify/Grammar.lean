@@ -4397,7 +4397,7 @@ def clause1 (cs : List Chunk) (strictAdj : Bool := false) : Option (Clause × Li
           -- (`for every $n$` of no index of a sequence: nothing says what `n` is, `aloneIssue`)
           -- (and the terms with the letter say where it lies, `valueDom`)
           let dflt : MT := if nat then .id w!"\\mathbb{N}" else if (v :: vs).any Math.isIndexLetter then Math.alone Math.unstatedReals
-            else .id w!"\\mathbb{R}"
+            else Math.alone (.id w!"\\mathbb{R}")
           some (v :: vs, Math.valueDom dflt (v :: vs) f)
         | _ => none
       -- `$φ$ for some integer $k$`, `… for some $x\in A$`, `… for some integers $p$ and $q$ with
@@ -5596,7 +5596,7 @@ def existenceWith (sub : List Chunk → Option (Clause × List Chunk)) (cs : Lis
         -- (a letter alone, `there is a unique $x$ with …`: a real number, not an index letter)
         let ts : List MTok ← match binderMath ts, bareBinder ts with
           | some ([_], _), _ => some ts
-          | none, some ([v], _) => if Math.isIndexLetter v then none else some (ts ++ [MTok.cmd w!"in", MTok.id w!"\\mathbb{R}"])
+          | none, some ([v], _) => if Math.isIndexLetter v then none else some ts
           | _, _ => none
         match followingProperty r1 <|> kw [w!"such", w!"that"] r1 <|> kw [w!"with"] r1 with
         | some r2 => do
@@ -8467,6 +8467,21 @@ def organizeSent (cs : List Chunk) : Option Sent :=
     | _ => none
   cases <|> contra <|> induction <|> announces <|> hoeffNote <|> usesFrom <|> reminder <|> limitEnd
 
+/-- Whether the gloss of a class, `Let $S$ denote the set of NOUNS, that is, GLOSS.`, is all that stands behind `that is`. The definition does not read a
+gloss, so that a statement, an assumption or an introduction behind it would be left out (`…, and suppose that …`, `…, where …`). Only a reference may
+follow, `…, and we refer to the literature for background`. -/
+def glossAlone (np : List Chunk) : Bool :=
+  let stop (c : Chunk) : Bool := match c with | .p 44 | .p 46 | .p 58 | .p 59 => true | _ => false
+  let says : List Codes := [w!"suppose", w!"assume", w!"let", w!"where", w!"we", w!"fix", w!"define", w!"put", w!"if", w!"then", w!"hence", w!"thus",
+    w!"therefore", w!"so", w!"since", w!"because", w!"while", w!"whereas", w!"but"]
+  let gloss := np.takeWhile (!stop ·)
+  !gloss.isEmpty && gloss.all (fun c => match c with | .w w => !says.contains (lower w) | _ => true) &&
+  match np.drop gloss.length with
+  | [] => true
+  | _ :: r => match kw [w!"and", w!"we", w!"refer", w!"to"] r with
+    | some r' => r'.all fun c => match c with | .w _ | .r _ _ => true | _ => false
+    | none => false
+
 def sentenceCore (cs : List Chunk) : Option Sent :=
   match descSent none cs with
   | some (.defDesc b s k np c _) =>
@@ -8701,7 +8716,7 @@ def sentenceCore (cs : List Chunk) : Option Sent :=
     if isEnd r3 then some (.defClass sym plural []) else do
     let r4 ← punct 44 r3 >>= kw [w!"that", w!"is"] >>= punct 44
     let np := r4.dropLast
-    if isEnd (r4.drop np.length) then some (.defClass sym plural np) else none)
+    if isEnd (r4.drop np.length) && glossAlone np then some (.defClass sym plural np) else none)
   | none =>
   -- `[We] denote by $S$ the class of NOUNS.`, `[We] denote the class of NOUNS by $S$.`
   let cs1 := (kw [w!"we"] cs).getD cs
@@ -12415,8 +12430,8 @@ def considerAsSet (ts : List PTok) : Option (List PTok) := do
 
 /-- The words that join a consequence to a claim in one sentence (`; in particular,`,
 `, so that`, `, hence`, `and hence`), and the marker that begins the consequence as a
-sentence of its own. (`so that` is read as `such that` before: after a comma and a claim,
-`such that` is `so that`, `partsOfAt`.) -/
+sentence of its own. (`so that` stays only after a comma, `Notation.soThat`; elsewhere it is read as
+`such that`. After a comma and a claim, `such that` is `so that`, `partsOfAt`.) -/
 def consequenceWords : List (List Codes × List Codes) :=
   [([w!"in", w!"particular"], [w!"in", w!"particular"]), ([w!"hence"], [w!"hence"]), ([w!"thus"], [w!"thus"]),
    ([w!"consequently"], [w!"consequently"]), ([w!"therefore"], [w!"therefore"]), ([w!"so", w!"that"], [w!"hence"]),

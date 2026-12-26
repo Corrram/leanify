@@ -63,8 +63,10 @@ most general; all of them are printed.
 
 5. **Otherwise Leanify refuses.** If the article's fields give a phrase two
    meanings that the steps above do not separate, the sentence is not checked and
-   Leanify says so: `"normal" has several meanings (in algebra and probability);
-   say which is meant in the text (By a … we mean …)`. It never picks one silently.
+   Leanify says so: `"distance from to" has several meanings (in realsets and
+   geometry); say which is meant in the text (By a … we mean …)`. It never picks one
+   silently. The same holds for the kind of an object: after `Let $X$ be normal.`,
+   where no noun says what `X` is, the finding asks for one.
 
 Words Leanify does not know are prose: the sentence is reported as not read, and
 nothing about it is certified.
