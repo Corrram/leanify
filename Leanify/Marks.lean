@@ -47,8 +47,15 @@ def atom : List PTok → Option (List PTok × Codes × List PTok)
     | .cmd n =>
       if Math.greekNames.contains n then some ([t], n, r) else
       let accent : Bool := Math.decorations.contains n || hats.contains n
-      if ![w!"mathcal", w!"mathscr", w!"mathfrak", w!"mathbf", w!"mathsf"].contains n && !accent then none else
+      if !Math.letterFonts.contains n && !accent then none else
       let n := if hats.contains n then w!"hat" else n
+      -- (`\bar{\mathbf{x}}`)
+      let inFont : Option (List PTok × Codes × List PTok) := match r with
+        | o :: r' => if !accent || o.tok != .lbrace then none else match Math.fontLetter r' with
+          | some (k, z :: rest) => if z.tok == .rbrace then some (t :: r.take (r.length - rest.length), n ++ [123] ++ k ++ [125], rest) else none
+          | _ => none
+        | [] => none
+      if inFont.isSome then inFont else
       match r with
       | o :: x :: z :: r' =>
         if o.tok == .lbrace && z.tok == .rbrace then
@@ -167,7 +174,7 @@ def isPrimed (n : Codes) : Bool := n.getLast? == some 39
 /-! ### Names with an index or an accent
 
 `every $x\in A$ satisfies $x<x_0$, and $x_0>0$`: where the article has given `x_0` a meaning, it is another letter than the `x` of the phrase, and the
-second statement says nothing of `x`. The name becomes one token (`Math.isOwnName`), which the formula parser reads as before. -/
+second statement says nothing of `x`. The name becomes one token (`Math.isOwnName`), which the formula parser reads like the name itself. -/
 
 /-- The key of a name that `atom` has found (`x`, `\gamma`, `\bar{x}`), and its letter. -/
 def atomKeys (own : List PTok) (nm : Codes) : Codes × Codes :=
@@ -383,7 +390,7 @@ def lettersOf (ts : List PTok) : List Codes :=
     | 0, _ => []
     | f + 1, ts => match atom ts with
       | some (_, nm, r) => nm :: (match splitTop (· == .msym 44) r with | some (_, _, more) => go f more | none => [])
-      | none => (match ts with | t :: r => if t.tok == .cmd w!"dots" || t.tok == .cmd w!"ldots" || t.tok == .msym 44 || isFused t then go f r else [] | [] => [])
+      | none => (match ts with | t :: r => if isDots [t] || t.tok == .msym 44 || isFused t then go f r else [] | [] => [])
   go (l.length + 1) l
 
 def letters (ts : List PTok) : List Codes := lettersOf (bodyOf ts)
@@ -494,7 +501,7 @@ def symbolsOf (ts : List PTok) : List (Codes × Option Codes) :=
     | f + 1, ts => match atom ts with
       | some (_, nm, r) => (if nm.length > 1 then 92 :: nm else nm, sub r) ::
         (match splitTop (· == .msym 44) r with | some (_, _, more) => go f more | none => [])
-      | none => (match ts with | t :: r => if t.tok == .cmd w!"dots" || t.tok == .cmd w!"ldots" || t.tok == .msym 44 || isFused t then go f r else [] | [] => [])
+      | none => (match ts with | t :: r => if isDots [t] || t.tok == .msym 44 || isFused t then go f r else [] | [] => [])
   go (l.length + 1) l
 
 /-- Whether a sentence with `let`, `set`, `define` gives the symbol `key` a meaning: `a` and `S` in `Let $a=1$ and $S=\{1,2\}$.`, `a_1` in
@@ -1111,7 +1118,7 @@ def headKeys (formula : List PTok) (what : Items) : List Codes :=
     w!"permutations", w!"path", w!"paths", w!"walk", w!"composition", w!"sequence", w!"index", w!"multi", w!"letters", w!"parts", w!"entries"].contains
   let bars (x : List Tok) : List Codes := match x with
     | [.mvar c] => if 65 ≤ c && c ≤ 90 then [w!"|A|", w!"|v|"] else if ofList then [w!"|v|"] else [w!"|x|", w!"|v|"]
-    | [.cmd n] => if ofList then [w!"|v|"] else if Natural.greek.contains n then [w!"|x|", w!"|v|"] else [w!"|x|", w!"|A|", w!"|v|"]
+    | [.cmd n] => if ofList then [w!"|v|"] else if Math.greekNames.contains n then [w!"|x|", w!"|v|"] else [w!"|x|", w!"|A|", w!"|v|"]
     | _ => [w!"|x|", w!"|A|", w!"|v|"]
   if let some (k, _) := numberSymbol l then [k] else
   match ks with
@@ -1190,13 +1197,17 @@ structure WordTelling where
   recalled : Bool := false
   deriving Inhabited
 
-/-- How many pieces at the start are a phrase that gives the sentence its place: `in this article`, `throughout the rest of the paper`, `from now on`. -/
+/-- How many pieces at the start are a phrase that gives the sentence its place: `in this article`, `throughout the rest of the paper`, `from now on`, `unless
+stated otherwise`. -/
 def placeLength (is : Items) : Nat :=
   let at? (k : Nat) (ws : List Codes) : Bool := is[k]?.any (·.isIn ws)
   let texts : List Codes := [w!"paper", w!"article", w!"note", w!"notes", w!"section", w!"subsection", w!"chapter", w!"work", w!"text", w!"appendix", w!"thesis",
     w!"survey", w!"book", w!"monograph"]
   let dets : List Codes := [w!"this", w!"the", w!"our"]
   let front := at? 0 [w!"in", w!"throughout", w!"for", w!"within"]
+  let says : List Codes := [w!"stated", w!"specified", w!"noted", w!"mentioned", w!"indicated", w!"said"]
+  if at? 0 [w!"unless"] && ((at? 1 [w!"otherwise"] && at? 2 says) || (at? 1 says && at? 2 [w!"otherwise"])) then 3
+  else if at? 0 [w!"unless"] && at? 1 [w!"explicitly"] && at? 2 says && at? 3 [w!"otherwise"] then 4 else
   if front && at? 1 dets && at? 2 texts then 3
   else if front && at? 1 dets && at? 2 [w!"present", w!"whole", w!"entire", w!"current", w!"following"] && at? 3 texts then 4
   else if front && at? 1 [w!"the"] && at? 2 [w!"rest", w!"remainder"] && at? 3 [w!"of"] && at? 4 dets && at? 5 texts then 6

@@ -31,7 +31,6 @@ def upTo (x : B) (body : B → B) : B := finSum (num 2) (floor x) body
 def countPrimes (x : B) (cond : B → B) : B := upTo x fun p => ind (and (prime p) (cond p))
 def nthPrime (n : B) : B := theR fun p => and (prime p) (eq (countPrimes p fun _ => tt) n)
 def posInt (n : B) : B := and (isInt n) (le (num 1) n)
-def tt' (_ : B) : B := tt
 
 def vocab : Vocab where
   notions := [

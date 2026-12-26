@@ -28,7 +28,7 @@ theorem proof5 : obligation5 := ⟨True.intro, by
 theorem proof6 : obligation6 := ⟨True.intro, by
   unfold claim6; intros; rename_i a h; obtain ⟨ψ, rfl, hq⟩ := h; rcases hq a with h | h | h <;> simp [h]⟩
 theorem proof7 : obligation7 := ⟨True.intro, by
-  unfold claim7; intros; rename_i hχ ψ hψ a g hg h; obtain ⟨χ', rfl⟩ := hχ; obtain ⟨ψ', rfl⟩ := hψ; subst hg; obtain ⟨⟨ha0, ha1⟩, -⟩ := h 0; obtain rfl : ψ' = 1 := AddChar.ext _ _ (fun x => by simp [(h x).2]); simp only [XAt_coe]; exact @gaussSum_one_right _ _ _ (Fintype.ofFinite _) _ _ _ (fun e => by subst e; by_cases hu : IsUnit a; exacts [ha1 (MulChar.one_apply hu), ha0 (MulChar.map_nonunit _ hu)])⟩
+  unfold claim7; intros; rename_i hχ ψ hψ a g hg h; obtain ⟨χ', rfl⟩ := hχ; obtain ⟨ψ', rfl⟩ := hψ; subst hg; obtain ⟨ha0, ha1, h⟩ := h; obtain rfl : ψ' = 1 := AddChar.ext _ _ (fun x => by simp [h x]); simp only [XAt_coe]; exact @gaussSum_one_right _ _ _ (Fintype.ofFinite _) _ _ _ (fun e => by subst e; by_cases hu : IsUnit a; exacts [ha1 (MulChar.one_apply hu), ha0 (MulChar.map_nonunit _ hu)])⟩
 
 theorem proof8 : obligation8 := ⟨True.intro, by
   unfold claim8; intros; rename_i hχ ψ hψ a ha b hb; obtain ⟨χ', rfl⟩ := hχ; obtain ⟨ψ', rfl⟩ := hψ; subst ha hb; simp only [XAt_coe]; exact @jacobiSum_comm _ _ _ (Fintype.ofFinite _) _ _ _⟩

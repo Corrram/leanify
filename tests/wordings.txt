@@ -892,6 +892,23 @@ Let $A$ and $B$ be finite sets of real numbers. Then the sets $A$ and $B$ are bo
 = \begin{definition}For every real number $x$ and every positive integer $n$, let $a_n(x)\coloneqq nx$.\end{definition}
 \begin{theorem}Let $x$ be a real number. Then $a_{2}(x)=2x$.\end{theorem}
 
+# Nouns of operations before a formula
+
+Let $a$ and $b$ be integers. Then the sum $a+b$ is even.
+= Let $a$ and $b$ be integers. Then $a+b$ is even.
+
+Let $a$ and $b$ be integers. Then the product $ab$ is even.
+= Let $a$ and $b$ be integers. Then $ab$ is even.
+
+Let $a$ and $b$ be integers. If the sum $ab$ is even, then $a^2\ge0$.
+! no form reads
+
+Let $a$ and $b$ be integers. If the product $a+b$ is even, then $a^2\ge0$.
+! no form reads
+
+Let $n$ be an integer and let $S=n+1$. If the sum $S$ is even, then $n$ is odd.
+= Let $n$ be an integer and let $S=n+1$. If $S$ is even, then $n$ is odd.
+
 # Several statements about one letter
 
 If $x>0$, then $x^3>0$. If $x<0$, then $x^3<0$.
@@ -956,6 +973,27 @@ If $a>0$, then $a^3>0$. If $x>a$, then $x+a>2a$.
 
 Let $x>0$. Then $x^3>0$. Let $x<0$. Then $x^3<0$.
 = Let $x$ be a real number. If $x>0$, then $x^3>0$. If $x<0$, then $x^3<0$.
+
+For every $x\in[-1,1]$ we have $x^2\le1$. For $x=-1$, we have $x^2=1$.
+= Let $x$ be a real number. If $x\in[-1,1]$, then $x^2\le1$. If $x=-1$, then $x^2=1$.
+
+If $x\in(0,1)$, then $x^2<x$. If $x=1$, then $x^2=x$. If $x\in(1,2)$, then $x^2>x$.
+= Let $x$ be a real number. If $x\in(0,1)$, then $x^2<x$. If $x=1$, then $x^2=x$. If $x\in(1,2)$, then $x^2>x$.
+
+For $x=1$, we have $x^2=x$. If $x>1$, then $x^2>x$.
+= Let $x$ be a real number. If $x=1$, then $x^2=x$. If $x>1$, then $x^2>x$.
+
+For $x\in[0,1]$, we have $x^2\le x$. For $x\in\{0,1\}$, we have $x^2=x$.
+= Let $x$ be a real number. If $x\in[0,1]$, then $x^2\le x$. If $x\in\{0,1\}$, then $x^2=x$.
+
+For $n=2$, we have $n^2=4$. If $n$ is an odd integer, then $n^2$ is odd.
+= For $m=2$, we have $m^2=4$. If $n$ is an odd integer, then $n^2$ is odd.
+
+For $x=1$, we have $x^2=x$. Moreover, $x^3=x$.
+= Let $x$ be a real number. If $x=1$, then $x^2=x$. If $x=1$, then $x^3=x$.
+
+If $x\in(0,y)$, then $x<y$. If $x=1$, then $x^2=x$.
+! an earlier sentence states a condition on $x$, and the words do not say whether this one is added to it or takes its place
 
 If $x\in[0,1]$, then $x^2\le1$. If $x$ is irrational, then $x\ne\frac12$.
 ! an earlier sentence states a condition on $x$, and the words do not say whether this one is added to it or takes its place
@@ -1617,6 +1655,127 @@ Let $x$ be a real number. Then $x^2>1$ whenever $x>1$, hence $x^3>1$.
 Let $x$ be a real number. Then $x^2>1$ for $x>1$, and hence $x^3>1$.
 ! put it first
 
+# Chains of statements
+
+Let $x$ and $y$ be real numbers. Then $x<y\iff x+1<y+1\iff x+2<y+2$.
+= Let $x$ and $y$ be real numbers. Then $(x<y\iff x+1<y+1)\land(x+1<y+1\iff x+2<y+2)$.
+
+Let $x$ and $y$ be real numbers. Then $x<y\implies x<y+1\implies x<y+2$.
+= Let $x$ and $y$ be real numbers. Then $(x<y\implies x<y+1)\land(x<y+1\implies x<y+2)$.
+
+Let $x$ and $y$ be real numbers. Then $x<y\implies x+1<y+1\iff x+2<y+2$.
+! which does not say what they join
+
+Let $x$ and $y$ be real numbers. If $x<y\iff x+1<y+1\iff x+2<y+2$, then $x<y$.
+! is read where it is a statement of its own
+
+Let $x$ be a real number. Then $x>1$ is equivalent to $x-1>0$, which is equivalent to $2x-2>0$.
+= Let $x$ be a real number. Then $x>1$ if and only if $x-1>0$. Moreover, $x-1>0$ if and only if $2x-2>0$.
+
+Let $x$ be a real number. Then $x>1$ if and only if $x-1>0$, which in turn is equivalent to $2x-2>0$.
+= Let $x$ be a real number. Then $x>1$ if and only if $x-1>0$. Moreover, $x-1>0$ if and only if $2x-2>0$.
+
+Let $x$ be a real number. Then $x>1$ if and only if $x-1>0$, and this is equivalent to $2x-2>0$.
+= Let $x$ be a real number. Then $x>1$ if and only if $x-1>0$. Moreover, $x-1>0$ if and only if $2x-2>0$.
+
+Let $x$ be a real number. Then $x>1$ if and only if $x-1>0$, or equivalently, $2x-2>0$.
+= Let $x$ be a real number. Then $x>1$ if and only if $x-1>0$. Moreover, $x-1>0$ if and only if $2x-2>0$.
+
+Let $x$ be a real number. Then $x>1$ implies $x-1>0$, which is equivalent to $2x-2>0$.
+= Let $x$ be a real number. Then $x>1$ implies $x-1>0$. Moreover, $x-1>0$ if and only if $2x-2>0$.
+
+Let $x$ be a real number. Then $x-1>0$ for all $x>1$, that is, $2x-2>0$.
+= For all $x>1$ we have $x-1>0$. For all $x>1$ we have $2x-2>0$.
+
+Let $x$ be a real number. Then $x-1>0$ if $x>1$, which is equivalent to $2x-2>0$.
+! write a sentence of its own
+
+Let $x$ be a real number. Then $x>1$ implies $x-1>0$, that is, $2x-2>0$.
+! write a sentence of its own
+
+Let $x$ be a real number. Then $x-1>0$ whenever $x>1$, that is, $2x-2>0$.
+! may restate the condition or the whole statement
+
+Let $x$ be a real number. Then $x>1$ implies $x-1>0$, hence $2x-2>0$.
+! put it first
+
+# Notations and their arguments
+
+We write $a_n$ for $2n+1$. \begin{theorem} We have $a_3=7$. \end{theorem}
+= \begin{theorem} We have $2\cdot3+1=7$. \end{theorem}
+
+We write $t(m,n)$ for $mn$. \begin{theorem} We have $t(2,3)=6$. \end{theorem}
+= \begin{theorem} We have $2\cdot3=6$. \end{theorem}
+
+We write $w(n)$ instead of $n^2+1$. \begin{theorem} We have $w(2)=5$. \end{theorem}
+= We write $w(n)$ for $n^2+1$. \begin{theorem} We have $w(2)=5$. \end{theorem}
+
+We denote $4n+1$ by $v_n$. \begin{theorem} We have $v_2=9$. \end{theorem}
+= We write $v_n$ for $4n+1$. \begin{theorem} We have $v_2=9$. \end{theorem}
+
+We write $\bar x$ for $1-x$. \begin{theorem} Let $x$ be a real number. Then $\bar x^2\ge0$. \end{theorem}
+= \begin{theorem} Let $x$ be a real number. Then $(1-x)^2\ge0$. \end{theorem}
+
+We write $x\star y$ for $\min\{x,y\}$. \begin{theorem} Let $x$ and $y$ be real numbers. Then $2x\star3y\le2x$. \end{theorem}
+= \begin{theorem} Let $x$ and $y$ be real numbers. Then $\min\{2x,3y\}\le2x$. \end{theorem}
+
+We write $x\star y$ for $\min\{x,y\}$. \begin{theorem} Let $x$ and $y$ be real numbers. Then $x\star y+1\le x+1$. \end{theorem}
+! the formula does not say which is applied first
+
+Let $x$ and $y$ be real numbers. Then $2x\wedge3y\le2x$.
+= Let $x$ and $y$ be real numbers. Then $\min\{2x,3y\}\le2x$.
+
+Let $x$ and $y$ be real numbers. Then $x\wedge y+1\le x+1$.
+! beside a sum does not say which is applied first
+
+We write $\lg x$ for $\frac{\log x}{\log2}$. \begin{theorem} Let $x>0$. Then $\lg2x=1+\lg x$. \end{theorem}
+! does not say where its argument ends
+
+We write $d(n)$ for $n^2+n$. \begin{theorem} Let $d$ be an integer. Then $d(d+1)$ is even. \end{theorem}
+= \begin{theorem} Let $d$ be an integer. Then $d\cdot(d+1)$ is even. \end{theorem}
+
+Let $b$ be a positive real number. We write $s(x)$ for $x+b$. \begin{theorem} Let $b$ and $x$ be real numbers. Then $s(x)>x$. \end{theorem}
+! use another letter for the new one
+
+\begin{definition} For $x\ge0$, let $\sqrt{x}=x+1$. \end{definition} \begin{theorem} We have $\sqrt1=2$. \end{theorem}
+! gives the sign $\sqrt{x}$ another meaning than the usual one
+
+# Letters with which a symbol was defined
+
+Let $a$ and $c$ be real numbers and let $m=\max\{a,c\}$. Then there is a real number $a$ with $a>m$.
+! use another letter for the new one
+
+Let $x$ be a real number and let $y=x+1$. Then $0\in\{x\in\mathbb{R}:x<y\}$.
+! use another letter for the new one
+
+Let $x$ be a real number and let $y=x+1$. Then $x\in\{t\in\mathbb{R}:t<y\}$.
+= Let $x$ be a real number and let $y=x+1$. Then $x<y$.
+
+# Conditions of notions, and references to conditions
+
+\begin{definition} Suppose that $x>0$. We say that $x$ is \emph{nice} if $x<1$. \end{definition}
+= \begin{definition} A real number $x$ is called \emph{nice} if $x>0$ and $x<1$. \end{definition}
+
+\begin{definition} A real number $x$ is called \emph{low} if $x<1$. If, in addition, $x>0$, then $x$ is called \emph{fine}. \end{definition}
+= \begin{definition} A real number $x$ is called \emph{low} if $x<1$. A real number $x$ is called \emph{fine} if $x$ is low and $x>0$. \end{definition}
+
+\begin{definition} An integer $n$ is called \emph{tame} if $n=k^2$ for some integer $k$ and $n>5$. \end{definition}
+! would introduce it again
+
+\begin{theorem}\label{p} Let $x$ be a real number. If $x>1$, then $x^2>1$. \end{theorem} \begin{theorem} Under the assumptions of Theorem~\ref{p}, we have $x^3>1$. \end{theorem}
+= \begin{theorem} Let $x$ be a real number. If $x>1$, then $x^2>1$. \end{theorem} \begin{theorem} Let $x$ be a real number with $x>1$. Then $x^3>1$. \end{theorem}
+
+\begin{theorem} Let $x$ be a real number satisfying \begin{equation}\label{e} x^2<4. \end{equation} Then $x<2$. \end{theorem} \begin{theorem} Let $y$ be a real number satisfying \eqref{e}. Then $y<2$. \end{theorem}
+! write the condition with $y$
+
+# Definitions inside a claim
+
+Let $f(t)=t^2$. The derivative of $f$ is $g(t)\coloneqq2t$.
+= Let $f(t)=t^2$. Set $g(t)\coloneqq2t$. The derivative of $f$ is $g$.
+
+Let $a>0$. The optimal constant is $c\coloneqq a+1$.
+! write the definition first
+
 # Membership and intervals in words
 
 Let $A$ be a set of real numbers. For all $x$ in $A$ we have $x^2\ge0$.
@@ -1694,6 +1853,62 @@ For $r>0$, let $D_r=(1,r)$. Then $D_2=D_2$.
 We have $(1)\ge(2)$.
 ! a numeral alone in parentheses
 
+# Pairs that the text uses as sets
+
+Let $I=(1,2)$. Then every $x\in I$ is positive.
+= Let $I$ be the open interval $(1,2)$. Then every $x\in I$ is positive.
+
+For $x\in\mathbb{R}$, let $I_x=(x,x+1)$. Then $1\notin I_1$.
+= For $x\in\mathbb{R}$, let $I_x$ be the open interval $(x,x+1)$. Then $1\notin I_1$.
+
+Let $a>0$ and set $I=(-a,a)$. Then $x^2<a^2$ for every $x\in I$.
+= Let $a>0$. Let $I$ be the open interval $(-a,a)$. Then $x^2<a^2$ for every $x\in I$.
+
+Let $I=(1,2)$. Then $x\mapsto x^2$ is strictly increasing on $I$.
+= Let $I$ be the open interval $(1,2)$. Then $x\mapsto x^2$ is strictly increasing on $I$.
+
+Let $I=(0,2)$ and let $J=(1,3)$. Then $I\cap J=(1,2)$.
+= Let $I$ be the open interval $(0,2)$ and let $J$ be the open interval $(1,3)$. Then $I\cap J=(1,2)$.
+
+Let $a>0$ and set $P=(-a,a)$. Then $a^2>0$.
+! can be a pair or the open interval
+
+\begin{definition}Set $I\coloneqq(1,2)$.\end{definition}
+\begin{theorem}Every $x\in I$ is positive.\end{theorem}
+= \begin{definition}Let $I$ be the open interval $(1,2)$.\end{definition}
+\begin{theorem}Every $x\in I$ is positive.\end{theorem}
+
+\begin{definition}Set $I\coloneqq(1,2)$.\end{definition}
+\begin{theorem}Let $I$ be a finite set of real numbers and let $x\in I$. Then $x^2\ge0$.\end{theorem}
+! can be a pair or the open interval
+
+\begin{definition}Set $I\coloneqq(4,6)$. An ideal of the integers has one generator.\end{definition}
+\begin{theorem}Every $x\in I$ is positive.\end{theorem}
+! can be a pair or the open interval
+
+# The only object with a property
+
+Let $m$ be a positive integer with $m^2=4$. Then $m$ is the only positive integer with $m^2=4$.
+= Let $m$ be a positive integer with $m^2=4$. Then $m$ is a positive integer with $m^2=4$, and every positive integer $n$ with $n^2=4$ is equal to $m$.
+
+Let $x$ be a real number with $x^3=8$. Then $x$ is the only real number with $x^3=8$.
+= Let $x$ be a real number with $x^3=8$. Then $x^3=8$, and every real number $y$ with $y^3=8$ is equal to $x$.
+
+# Sets of pairs whose elements have the letter $e$
+
+\begin{definition}Set $S\coloneqq\{(e,q^2):0\le q\le1,\ -q\le e\le q\}$.\end{definition}
+\begin{theorem}We have $(0,1)\in S$.\end{theorem}
+= \begin{definition}Set $S\coloneqq\{(t,q^2):0\le q\le1,\ -q\le t\le q\}$.\end{definition}
+\begin{theorem}We have $(0,1)\in S$.\end{theorem}
+
+\begin{definition}Set $S\coloneqq\{(e,q^2):0\le q\le1,\ e\le q\}$.\end{definition}
+\begin{theorem}We have $(0,1)\in S$.\end{theorem}
+! is a constant, and this set could also range over it
+
+\begin{definition}Set $S\coloneqq\{(e,e^{-q}):0\le q\le1,\ -q\le e\le q\}$.\end{definition}
+\begin{theorem}We have $(0,1)\in S$.\end{theorem}
+! is a constant, and this set could also range over it
+
 # Sentences after one that is not read
 
 Let $m$ be the wibble of the grok. Let $(a_n)$ be a sequence of real numbers. Suppose that $a_m\ge1$. Then $a_2\ge1$.
@@ -1701,6 +1916,17 @@ Let $m$ be the wibble of the grok. Let $(a_n)$ be a sequence of real numbers. Su
 
 Let $h(x)$ be the wibble of $x$. Let $h(x)=0$. Then $h(1)=0$.
 ! an earlier sentence, which is not read, writes $h$
+
+# Abbreviations before a formula
+
+Let $x$ be a real number. Suppose w.l.o.g. $x>0$. Then $x^3>0$.
+! w.l.o.g. is not read
+
+Let $x$ and $y$ be real numbers with $x<y$. Then there is a real number $z$ s.t. $x<z$ and $z<y$.
+! s.t. is not read
+
+Let $x$ be a real number. Suppose WLOG $x>0$. Then $x^3>0$.
+= Let $x$ be a real number. Suppose $x>0$. Then $x^3>0$.
 
 # Two objects with one letter
 
@@ -1830,6 +2056,26 @@ Let $A$ be a set of positive real numbers with $|A|=3$. Then $0\notin A$.
 
 Let $A$ be a set of real numbers with $A\ge1$. Then $0\notin A$.
 ! a set of numbers where a number is expected
+
+# Bars in sets
+
+Let $A=\{y\in\mathbb{R} | y>1\}$. Then $2\in A$.
+= Let $A=\{y\in\mathbb{R} : y>1\}$. Then $2\in A$.
+
+Let $A=\{y\in\mathbb{R}\,|\,y>1\}$. Then $2\in A$.
+= Let $A=\{y\in\mathbb{R} : y>1\}$. Then $2\in A$.
+
+Let $A=\{y\in\mathbb{R}\vert y>1\}$. Then $2\in A$.
+= Let $A=\{y\in\mathbb{R} : y>1\}$. Then $2\in A$.
+
+Let $A=\left\{y\in\mathbb{R}\,\middle|\,|y|>1\right\}$. Then $2\in A$.
+= Let $A=\{y\in\mathbb{R} : |y|>1\}$. Then $2\in A$.
+
+Let $x$ be a real number. Then $x\in\{|x|,-|x|\}$.
+~ Let $x$ be a real number. Then $x\in\{|x|\}$.
+
+Let $A=\{y\in\mathbb{R} | |y|>1\}$. Then $2\in A$.
+! a set with several bars
 
 # The order of quantifiers
 
@@ -2182,10 +2428,167 @@ Let $x\in[8,9]$. Suppose that $x$ and $y$ are real numbers. Then $x+y>y+7$.
 If $n>2$ is an integer, then $n^2>4$. If $m$ and $n$ are integers and $n<9$, then $m+n<m+9$.
 = If $n>2$ is an integer, then $n^2>4$. For all integers $m$ and $n$ with $n<9$ we have $m+n<m+9$.
 
+# Conditions of a description
+
+Suppose that $m$ is the smallest positive integer $k$ with $k>3$ and $k^2\ne16$. Then $m=5$.
+= Let $m$ be the smallest positive integer $k$ with $k>3$ and $k^2\ne16$. Then $m=5$.
+
+If $m$ is the smallest positive integer for which $m>3$ and $m^2\ne16$, then $m=5$.
+= Let $m$ be the smallest positive integer $k$ with $k>3$ and $k^2\ne16$. Then $m=5$.
+
+Then $m=5$ if $m$ is the smallest positive integer $k$ with $k>3$ and $k^2\ne16$.
+= Let $m$ be the smallest positive integer $k$ with $k>3$ and $k^2\ne16$. Then $m=5$.
+
+Let $m$ be the smallest positive integer $k$ with $k>3$, and $k^2\ne16$. Then $m=5$.
+= Let $m$ be the smallest positive integer $k$ with $k>3$ and $k^2\ne16$. Then $m=5$.
+
+Suppose that $N$ is the number of primes $p$ with $p<10$, and $p>3$. Then $N=2$.
+= Let $N$ be the number of primes $p$ with $p<10$ and $p>3$. Then $N=2$.
+
+Suppose that $m$ is the smallest positive integer $k$ with $k>3$ and $m$ is even. Then $m=4$.
+= Let $m$ be the smallest positive integer $k$ with $k>3$. Suppose that $m$ is even. Then $m=4$.
+
+Let $n$ be an integer. If $m$ is the smallest positive integer $k$ with $k>3$, and $n>4$, then $n>m$.
+= Let $n$ be an integer. Let $m$ be the smallest positive integer $k$ with $k>3$. If $n>4$, then $n>m$.
+
+Let $b$ be an integer, and let $r$ be the smallest positive integer $k$ for which there is a prime $p$ with $5<p<k$. Then $r=8$.
+= Let $b$ be an integer. Let $r$ be the smallest positive integer $k$ for which there is a prime $p$ with $5<p<k$. Then $r=8$.
+
+Suppose that $m$ is the only multiple of $3$ such that $10<m<13$. Then $m=12$.
+= Let $m$ be the only multiple of $3$ such that $10<m<13$. Then $m=12$.
+
+Suppose that $k_0$ is the only element of $[1,9]$ such that $k_0^2=4$. Then $k_0=2$.
+= Let $k_0$ be the only element $x$ of $[1,9]$ such that $x^2=4$. Then $k_0=2$.
+
+Let $n$ be a positive integer. Let $d$ be the smallest positive divisor $k$ of $n$ with $n>1$. Then $d=1$.
+= Let $n$ be a positive integer. Let $d$ be the smallest positive divisor $k$ of $n$. Suppose that $n>1$. Then $d=1$.
+
+Let $n$ be a positive integer. Let $d$ be the smallest positive divisor $k$ of $n$ satisfying $n^2>10$. Then $d=1$.
+= Let $n$ be a positive integer. Let $d$ be the smallest positive divisor $k$ of $n$. Suppose that $n^2>10$. Then $d=1$.
+
+Let $n$ be an integer. Let $m$ be the smallest positive integer $k$ such that $n>4$. Then $m\le n$.
+! the condition says nothing of the number $k$ that is described
+
+Let $n$ be an integer. Suppose that $m$ is the smallest prime $k$ with $n^2>10$. Then $m\le n$.
+! the condition says nothing of the number $k$ that is described
+
+Let $n$ be an integer. Let $N$ be the number of primes $p$ with $n>4$. Then $N\ge0$.
+! the condition says nothing of the objects $p$ that are counted
+
+Let $A$ be a set of real numbers. Let $y$ be the smallest member of $A$. Then $y\in A$.
+= Let $A$ be a set of real numbers. Let $y$ be the smallest element of $A$. Then $y\in A$.
+
+Define $S$ to be the set of all integers $k$ with $k^2>10$. Then $4\in S$.
+= Let $S$ be the set of all integers $k$ with $k^2>10$. Then $4\in S$.
+
+We define $S$ as the set of all integers $k$ with $k^2>10$. Then $4\in S$.
+= Let $S$ be the set of all integers $k$ with $k^2>10$. Then $4\in S$.
+
+Then $4\in S$, where $S$ is the set of all integers $k$ with $k^2>10$.
+= Let $S$ be the set of all integers $k$ with $k^2>10$. Then $4\in S$.
+
+Then $m=4$, where $m$ denotes the smallest positive integer $k$ with $k^2>10$.
+= Let $m$ be the smallest positive integer $k$ with $k^2>10$. Then $m=4$.
+
+Let $N$ be the number of all primes $p$ with $p<10$. Then $N=4$.
+= Let $N$ be the number of primes $p$ with $p<10$. Then $N=4$.
+
+Let $N$ be the number of integers $k$ that satisfy $0<k<5$. Then $N=4$.
+= Let $N$ be the number of integers $k$ with $0<k<5$. Then $N=4$.
+
+Given an integer $n\ge1$, let $m_n$ be the smallest positive integer $k$ with $k>n$. Then $m_1=2$.
+= For an integer $n\ge1$, let $m_n$ be the smallest positive integer $k$ with $k>n$. Then $m_1=2$.
+
+# The kind of a letter
+
+Suppose that $m$ is an element of $[1,9]$. Then $m^2\ge1$.
+= Let $x$ be a real number in $[1,9]$. Then $x^2\ge1$.
+
+Let $A$ be a set of real numbers. Suppose that $m>1$ and $m\in A$. Then $m^2>1$.
+= Let $A$ be a set of real numbers. Let $x$ be a real number. Suppose that $x>1$ and $x\in A$. Then $x^2>1$.
+
+Let $A$ be a set of real numbers. If $m$ is not an element of $A$, then $m^2\ge0$.
+= Let $A$ be a set of real numbers. Let $x$ be a real number. If $x\notin A$, then $x^2\ge0$.
+
+Suppose that $n_0$ is an element of $[0,1]$. Then $n_0\le1$.
+= Let $x$ be a real number in $[0,1]$. Then $x\le1$.
+
+Suppose that $n$ is irrational. Then $n^2>0$.
+= Let $x$ be a real number. Suppose that $x$ is irrational. Then $x^2>0$.
+
+Let $a$ and $b$ be real numbers. Suppose that $m=\max\{a,b\}$. Then $m\ge a$.
+= Let $a$ and $b$ be real numbers. Let $x$ be a real number. Suppose that $x=\max\{a,b\}$. Then $x\ge a$.
+
+Suppose that $n_1$ and $n_2$ are elements of $[0,1]$. Then $n_1+n_2\le2$.
+= Let $x$ and $y$ be real numbers. Suppose that $x$ and $y$ are elements of $[0,1]$. Then $x+y\le2$.
+
+Suppose that $n$ is an element of $\mathbb{Q}$ and $n>1$. Then $n^2\ne2$.
+= Let $x$ be a real number. Suppose that $x$ is an element of $\mathbb{Q}$ and $x>1$. Then $x^2\ne2$.
+
+Suppose that $n$ is not an integer. Then $n\ne0$.
+= Let $x$ be a real number. Suppose that $x$ is not an integer. Then $x\ne0$.
+
+Suppose that $n\notin\mathbb{Z}$. Then $n\ne0$.
+= Let $x$ be a real number. Suppose that $x\notin\mathbb{Z}$. Then $x\ne0$.
+
+Let $A\subseteq\mathbb{Z}$. Suppose that $m\notin A$. Then $m^2\ge0$.
+= Let $A\subseteq\mathbb{Z}$. Let $m$ be an integer. Suppose that $m\notin A$. Then $m^2\ge0$.
+
+Suppose that $m\in\{1,2,3\}$ and $m>1$. Then $m\ge2$.
+= Let $m$ be an integer. Suppose that $m\in\{1,2,3\}$ and $m>1$. Then $m\ge2$.
+
 # Objects without a letter
 
 If an integer is even, then its square is even. Moreover, $n^2\ge0$.
 ! n is not defined
+
+# Consequences after an introduction
+
+Let $x>1$, so that $x^2>1$. Then $x^3>1$.
+= Let $x>1$. Hence, $x^2>1$. Then $x^3>1$.
+
+Let $x>1$, so that $x^2>1$. Then $x^3>1$.
+~ Let $x>1$ with $x^2>1$. Then $x^3>1$.
+
+Let $n$ be an even integer, so that $n^2$ is even. Then $n^3$ is even.
+= Let $n$ be an even integer. Hence, $n^2$ is even. Then $n^3$ is even.
+
+Let $x$ be a real number so that $x>1$. Then $x^3>1$.
+= Let $x$ be a real number such that $x>1$. Then $x^3>1$.
+
+# Letters with words and no noun
+
+Let $x$ be positive. Then $x^2>0$.
+= Let $x$ be a positive real number. Then $x^2>0$.
+
+Let $T$ be positive. Then $T^2>0$.
+! say what kind of object $T$ is
+
+For every positive $T$ we have $T^2>0$.
+! say what kind of object $T$ is
+
+Let $f$ be odd. Then $f\ne0$.
+! say what kind of object $f$ is
+
+If $f$ is odd, then $f\ne0$.
+! say what kind of object $f$ is
+
+Let $f$ and $g$ be even. Then $f+g$ is even.
+! say what kind of object $f$ is
+
+Suppose that $S$ and $T$ are independent. Then $S=T$.
+! say what kind of object $S$ is
+
+Suppose that $S$ and $T$ are positive. Then $S+T>0$.
+! say what kind of object $S$ is
+
+# Products of letters
+
+Suppose that $ab\in\mathbb{Z}$. Then $a\in\mathbb{Z}$.
+= Let $a$ and $b$ be real numbers. Suppose that $ab\in\mathbb{Z}$. Then $a\in\mathbb{Z}$.
+
+Suppose that $ab\in\mathbb{Z}$. Then $a\in\mathbb{Z}$.
+~ Suppose that $a,b\in\mathbb{Z}$. Then $a\in\mathbb{Z}$.
 
 #vocab structures
 
@@ -2209,7 +2612,132 @@ Let $C$ be a category. Let $X\in C$. Let $Y\in C$. Let $f\colon Y\to X$ be a mor
 Let $C$ be a category. Let $X\in C$. Let $Y\in C$. Let $f\colon Y\to X$ be a morphism. Let $Z\in C$. Let $g\colon Z\to X$ be a morphism. Let $S$ be a sieve on $X$. The sieve generated by $f$ and $g$ is contained in $S$ if and only if $f$ belongs to $S$ and $g$ belongs to $S$.
 = Let $C$ be a category. Let $X\in C$. Let $Y\in C$. Let $f\colon Y\to X$ be a morphism. Let $Z\in C$. Let $g\colon Z\to X$ be a morphism. Let $S$ be a sieve on $X$. The sieve generated by $f$ and $g$ is contained in $S$ if and only if $f$ is belonging to $S$ and $g$ is belonging to $S$.
 
+Let $X$ be a finite nonempty set and let $A\subseteq X$. Let $y$ be the unique member of $A$. Then $y=y$.
+= Let $X$ be a finite nonempty set and let $A\subseteq X$, and let $y$ be the unique member of $A$. Then $y=y$.
+
+Let $X$ be a finite nonempty set and let $A\subseteq X$. Let $y$ be the only element of $A$. Then $y=y$.
+= Let $X$ be a finite nonempty set and let $A\subseteq X$, and let $y$ be the unique member of $A$. Then $y=y$.
+
+Let $R$ be a local commutative ring. Let $M$ be the unique maximal ideal of $R$. Then $M$ is prime.
+= Let $R$ be a local commutative ring, and let $M$ be the unique maximal ideal of $R$. Then $M$ is prime.
+
 #vocab graphs
 
 Let $G=(V,E)$ be a graph with $|V|=3$. Then $|V|>2$.
 = Let $G=(V,E)$ be a graph. Suppose that $|V|=3$. Then $|V|>2$.
+
+# The condition of a letter that the claim names
+
+#vocab types,numbers
+
+If $n\le3$, then every group $G$ of order $n$ is abelian.
+= Assume that $n\le3$. Every group $G$ of order $n$ is abelian.
+
+If $n=4$, then every group $G$ of order $n$ is abelian.
+~ Let $n$ be an integer. Then every group $G$ of order $n$ is abelian.
+
+Every group $G$ of order $p$, where $p$ is a prime, is cyclic.
+= Let $p$ be a prime. Then every group $G$ of order $p$ is cyclic.
+
+If $p$ is a prime, then every group $G$ of order $p$ is cyclic.
+= Let $p$ be a prime. Then every group $G$ of order $p$ is cyclic.
+
+If $H$ is a finite group, then every group $G$ of order $|H|$ is finite.
+= Let $H$ be a finite group. Then every group $G$ of order $|H|$ is finite.
+
+# Letters beside a group or a ring
+
+#vocab types,numbers
+
+Let $G$ be a group and let $H$ be a subgroup of $G$. If $xy\in H$, then $yx\in H$.
+! nothing says what $x$ and $y$ are
+
+Let $R$ be a commutative ring. If $xy=0$, then $x=0$ or $y=0$.
+! real numbers or elements of $R$
+
+Let $R$ be a commutative ring. If $x,y\in R$ and $xy=0$, then $x=0$ or $y=0$.
+= Let $R$ be a commutative ring and let $x,y\in R$. If $xy=0$, then $x=0$ or $y=0$.
+
+Let $G$ be a group. Then $xy=yx$ for all $x,y$.
+! real numbers or elements of $G$
+
+Let $G$ be a group. Then there is a unique $x$ with $x^2=x$.
+! a real number or an element of $G$
+
+Let $R$ be a commutative ring. Then $x^2\ne0$ for every nonzero $x$.
+! a real number or an element of $R$
+
+Let $K$ be an ordered field. Let $x$ be positive. Then $x^2>0$.
+! a real number or an element of $K$
+
+Let $K$ be an ordered field. If $x$ is positive, then $x^2>0$.
+! a real number or an element of $K$
+
+Let $G$ be a group with $x^2=1$ for all $x$. Then $x=1$ for all $x$.
+! a real number or an element of $G$
+
+Let $G$ be a group. If $t>0$, then $t^2>0$.
+= Let $G$ be a group. Let $t$ be a real number. If $t>0$, then $t^2>0$.
+
+# Objects that a description determines
+
+#vocab types,numbers
+
+Let $x$ be an integer. If $x$ is the integer with $2x=4$, then $x>1$.
+= Let $x$ be an integer. If $x$ is an integer with $2x=4$ and $y=x$ for all integers $y$ with $2y=4$, then $x>1$.
+
+Let $x$ be an integer. If $x$ is the integer with $2x=4$, then $x>1$.
+~ Let $x$ be an integer. If $x$ is an integer with $2x=4$, then $x>1$.
+
+Let $G$ be a group, and let $H$ be a subgroup of $G$. If $H$ is the subgroup of $G$ of order $2$, then $H$ is normal in $G$.
+= Let $G$ be a group, and let $H$ be a subgroup of $G$. If $H$ is the only subgroup of $G$ of order $2$, then $H$ is normal in $G$.
+
+Let $G$ be a group, and let $H$ be a subgroup of $G$. If $H$ is the center of $G$, then $H$ is normal in $G$.
+= Let $G$ be a group, and let $H$ be a subgroup of $G$. If $H=Z(G)$, then $H$ is normal in $G$.
+
+$2$ and $3$ are the prime numbers less than $5$.
+= $2$ is a prime number less than $5$. $3$ is a prime number less than $5$. If $p$ is a prime number less than $5$, then $p=2$ or $p=3$.
+
+Let $R$ be an integral domain. Then $0$ and $1$ are the idempotent elements of $R$.
+= Let $R$ be an integral domain. Then $0$ is an idempotent element of $R$. Then $1$ is an idempotent element of $R$. If $x$ is an idempotent element of $R$, then $x=0$ or $x=1$.
+
+Let $S$ be a set of integers. If $S$ is the set of positive integers, then $1\in S$.
+= Let $S$ be a set of integers. If $S=\{n\in\mathbb{Z}:n>0\}$, then $1\in S$.
+
+Let $S$ be a set of integers. If $S$ is a set of positive integers, then $0\notin S$.
+~ Let $S$ be a set of integers. If $S$ is the set of positive integers, then $0\notin S$.
+
+Let $x$ be a real number with $x<-1$. Set $y\coloneqq x+1$, which is negative. Then $y^2>0$.
+= Let $x$ be a real number with $x<-1$. Set $y\coloneqq x+1$. Then $y$ is negative. Then $y^2>0$.
+
+#vocab types,numbers,realsets
+
+Let $S$ be the set of all integers $n$ with $n>1$, which is infinite. Then $2\in S$.
+= Let $S$ be the set of all integers $n$ with $n>1$. Then $S$ is infinite. Then $2\in S$.
+
+Let $n$ be an integer, which is even. Then $n^2$ is even.
+= Let $n$ be an even integer. Then $n^2$ is even.
+
+Let $G$ be a group and let $Z$ be the center of $G$, which is trivial. Then $xy=yx$ for all $x,y\in Z$.
+! give it a sentence of its own
+
+Let $n$ be an integer. Then $n$ is the integer.
+! the only
+
+Let $R$ be a commutative ring and let $I$ and $J$ be ideals of $R$. Then $IJ\subseteq I\cap J$.
+~ Let $R$ be a commutative ring and let $I$ and $J$ be subsets of $R$. Then $IJ\subseteq I\cap J$.
+
+Let $R$ be a commutative ring and let $I$ and $J$ be ideals of $R$. Then $IJ$ is an ideal of $R$.
+= Let $R$ be a commutative ring and let $I$ and $J$ be ideals of $R$. Then the product of the ideals $I$ and $J$ is an ideal of $R$.
+
+Let $K$ be a finite field with $1+1=0$. Then the order of $K$ is even.
+= Let $K$ be a finite field with $1_K+1_K=0_K$. Then the order of $K$ is even.
+
+Let $R$ be a ring. If $1=0$, then $x=y$ for all $x,y\in R$.
+= Let $R$ be a ring. If $1_R=0_R$, then $x=y$ for all $x,y\in R$.
+
+Let $K$ be a field. Then $1\ne0$.
+= Let $K$ be a field. Then $1_K\ne0_K$.
+
+Let $R$ and $S$ be rings. Then $1\ne0$.
+! write of which they are elements

@@ -63,8 +63,10 @@ most general; all of them are printed.
 
 5. **Otherwise Leanify refuses.** If the article's fields give a phrase two
    meanings that the steps above do not separate, the sentence is not checked and
-   Leanify says so: `"normal" has several meanings (in algebra and probability);
+   Leanify says so: `"bijection" has several meanings (in realfunctions and structures);
    say which is meant in the text (By a … we mean …)`. It never picks one silently.
+   The same holds for the kind of an object: after `Let $X$ be normal.`, where no noun
+   says what `X` is, the finding asks for one.
 
 Words Leanify does not know are prose: the sentence is reported as not read, and
 nothing about it is certified.
@@ -77,17 +79,19 @@ left undefined, and `\leanifyreport` and every report list these words.
 
 ## Words that are ambiguous in every field
 
-Some words are ambiguous even within one field, and Leanify does not read them
-alone, whatever the fields:
+Articles use these words in two senses, whatever their field:
 
-* *increasing* and *decreasing* (strictly or not): write *strictly increasing* or
-  *non-decreasing*, or state the convention (`Throughout, increasing means
-  non-decreasing.`);
-* *natural number*: say *non-negative integer* or *positive integer*, or state
-  the convention (`By a natural number we mean a non-negative integer.`). The
-  symbol $\mathbb{N}$ includes 0, as in Mathlib, unless the article says otherwise
-  (`Throughout, $\mathbb{N}$ denotes the set of positive integers.`); $\mathbb{N}_0$ says so
-  explicitly.
+* *natural number*: Leanify does not read it alone. Say *non-negative integer* or
+  *positive integer*, or state the convention (`By a natural number we mean a
+  non-negative integer.`). The symbol $\mathbb{N}$ includes 0, as in Mathlib;
+  $\mathbb{N}_0$ says so explicitly. An article whose $\mathbb{N}$ begins with 1 states
+  that too (`Throughout, $\mathbb{N}$ denotes the set of positive integers.`).
+* *increasing* and *decreasing* (strictly or not): the fields that have these words, such as
+  `realfunctions` and `unitsquare`, read them in the weak sense, so `$f$ is increasing`
+  allows equal values. The default vocabulary has these fields. Without them the words are
+  not read alone. For the strict sense write *strictly increasing*, or state the convention
+  (`Throughout, increasing means strictly increasing.`). An article helps its readers if it
+  writes *non-decreasing* or states the convention for the weak sense, too.
 
 ## The core vocabulary
 
@@ -95,13 +99,13 @@ Every article is read with the core vocabulary, whatever fields it names: *real
 number*, *integer*, *positive*, *negative* and *nonnegative integer*, *rational* and
 *irrational number*, and the adjectives *positive*, *negative*, *nonnegative*,
 *nonpositive*, *nonzero*, *rational*, *irrational* of a real number, and after the noun
-*greater than*, *less than* (*larger*, *smaller*; *or equal to*) a bound; *the square root of $x$*
+*greater than*, *less than* (*larger*, *smaller*; *greater* and *less than or equal to*) a bound; *the square root of $x$*
 (of `x ≥ 0`), *the absolute value*, *the square*, *the cube* and *the reciprocal of $x$* (of
 `x ≠ 0`), *a square root of $x$* (any `y` with `y² = x`), and *in $S$* after the noun, of a set
 of real numbers (`a real number in $(0,1)$`). So
 `Let $x$ and $y$ be positive real numbers.` needs no field. The words of number
-theory (*prime*, *even*, *squarefree*, the greatest common divisor) are the field
-`numbers`. A symbol or noun that a field would read is reported with the field's
+theory (*prime*, *even*, *squarefree*, the phrase *greatest common divisor*) are the field
+`numbers`. (The symbol `\gcd` needs no field.) A symbol or noun that a field would read is reported with the field's
 name: `unknown notation \cosh: the field hyperbolic of the vocabulary reads it`.
 
 [How the fields supply their meanings](field-meanings.md)
