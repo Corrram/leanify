@@ -6041,6 +6041,23 @@ def ownNotionInPart (sc : Scope) (x : Tm × Ty) (ws : List Codes) : M Unit := do
   if a.own && el.bound && ((st.notions.lookup ws).bind fun i => st.values[i]?).any speaksOfWhole then
     fail E.stop (partText isSet (← Elab.wholeName el) k a ((ws.intersperse [32]).flatten) (if isSet then w!"subset" else w!"element"))
 
+/-- The predicate of the noun `n` in `$B$ is a basis of $W$`, with the words `ws`, where the complement `m` with the value `a` is a part of a structure: what the noun says in the
+part, or a finding. -/
+def nounOfPart (sc : Scope) (s : Tm × Ty) (ws : List Codes) (m : MT) (a : Tm) (n : Noun) : M Tm := do
+  let some (el, isSet) := elementType s.2 | return n.pred
+  if !(← isPart sc el m) then return n.pred
+  let noun := (ws.intersperse [32]).flatten
+  let ofWhole : Bool := match n.arg with
+    | some (_, _, .lam _ .tt (.lam _ .tt .tt)) => el.bound
+    | some (_, _, rel) => (asksWhole (.lam s.2 .tt (Notation.betaApply rel [shift 1 0 a, .loc 0]))).isSome
+    | none => false
+  if ofWhole then
+    fail E.stop (Elab.wholeOnlyText noun (match Elab.shortText 16 m with | some x => [36] ++ x ++ [36] | none => w!"the set behind it"))
+  if (match n.pred with | .lam _ .tt .tt => true | _ => false) || ws.any outsideWords.contains then return n.pred
+  let st ← get
+  let some around := Elab.aroundOf st el 8 { words := ws, isSet, inside := some m } | return n.pred
+  saidInPart (([], s.2) :: sc) s.2 ((lettersOfSet st sc s.1).headD []) noun (some m) around n.sing n.pred
+
 /-- Read a noun phrase (without its determiner). -/
 def nounPhrase1Core (np : List Chunk) (outer : Scope := []) : M BindInfo := do
   let subject := (← get).subjPart
@@ -6824,8 +6841,17 @@ def nounPhrase1Core (np : List Chunk) (outer : Scope := []) : M BindInfo := do
   if let some i := preds.findSome? asksWhole then
     let sc : Scope := (if outer.isEmpty then [] else [([], ty)]) ++ outer
     let name : Codes := ((i.bind fun i => sc[i]?).map fun (q : Codes × Ty) => w!"$" ++ q.1 ++ w!"$").getD w!"the set behind it"
-    fail E.stop (w!"`" ++ nounText np ++ w!"` is read of a whole structure only, and " ++ name ++ w!" is a part of one: introduce " ++ name ++
-      w!" as a structure of its own, or state the property in formulas")
+    fail E.stop (Elab.wholeOnlyText (nounText np) name)
+  -- (`a sigma-algebra on $A$` with a subset `A` of `X`: the noun says nothing of its complement)
+  let ignored : Option (Ty × List MTok) := V.nouns.findSome? fun n => if n.ty != ty then none else match n.arg with
+    | some (ws, _, .lam (.fn t .prop) .tt (.lam _ .tt .tt)) =>
+      if !t.bound then none else ((matchPhrase n.sing (restAt k)) <|> (matchPhrase n.plural (restAt k))).bind (fun (_, r) => match (match r with | .m _ :: r' => r' | r' => r') with
+        | .w w :: .m ts :: _ => if ws.contains w then some (t, ts) else none
+        | _ => none)
+    | _ => none
+  if let some (t, ts) := ignored then
+    if let some m := Math.parseFormula ts then
+      if ← isPart outer t m then fail E.stop (Elab.wholeOnlyText (nounText np) ([36] ++ Grammar.toksName ts ++ [36]))
   if part.isSome then
     let whole (p : Tm) : Bool := match p with | .lam _ .tt .tt => true | _ => false
     let own := V.nouns.filter fun n => n.ty == ty && ((!whole n.pred && preds.contains n.pred) || (n.arg.isSome && n.needsArg && (complementOf np).isNone)) &&
@@ -11641,7 +11667,8 @@ def vocabOf (sc : Scope) (s : Tm × Ty) (phrase : List Codes) (o : Obj) : M Tm :
             let a ← if aty == .real then Elab.asReal v else pure v.1
             -- (`$x$ is a zero of $f$`: a point of the domain of `f`)
             let dom : List Tm ← if n.argOnDomain then do pure [← complementDomain sc mt] else pure []
-            return Tm.mkAnd (Notation.betaApply n.pred [s.1]) (Notation.betaApply rel (dom ++ [a, s.1]))
+            let pred ← nounOfPart sc s ws mt a n
+            return Tm.mkAnd (Notation.betaApply pred [s.1]) (Notation.betaApply rel (dom ++ [a, s.1]))
         | _ => pure ()
     fail E.noun ((phrase.intersperse [32]).flatten)
 
@@ -15707,6 +15734,7 @@ def notionApp (x : Tm × Ty) (name : List Codes) (sc : Scope := []) : M Tm := do
   let wrap (p : Tm) : Tm := if neg then .not p else p
   let some i := st.notions.lookup name | fail E.prose name.flatten
   let some g := st.globs[i]? | fail E.noun ((name.intersperse [32]).flatten)
+  ownNotionInPart sc x name
   -- a notion of types (`A ring $R$ is called reduced if …`), said of a type that the article
   -- binds (`$K$ is reduced`): the statement about that type, which has the structures that
   -- the notion was defined with
@@ -18188,9 +18216,7 @@ def clauseTm (c : SentCtx) (sc : Scope) (onVar : Option BindInfo) (lastRhs : Opt
         tryCatch (some <$> notionApp (t, ty) a sc) fun e => do
           set st0
           if e.isFinding then throw e else pure none)
-      if let some p := own then
-        ownNotionInPart sc (t, ty) a
-        return p
+      if let some p := own then return p
       -- the standard adjectives, else the vocabulary's (`even` of an integer)
       tryCatch (adjectiveTm sc t ty defDom a on defCod) fun e => if e.code == E.stop then throw e else
         -- (`$f$ is injective on $A$`: the vocabulary's modifier `injective on $v$`, of the
