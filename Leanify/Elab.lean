@@ -245,10 +245,6 @@ structure Hyp where
   env : Nat
   sent : Nat
   clause : Clause
-  /-- The assumption it belongs to: the sentence that began it (`Assume further that …`
-  belongs to the assumption before it). A new case and a contradiction end an
-  assumption as a whole. -/
-  group : Nat := 0
   deriving Inhabited, Repr, Lean.ToExpr
 
 /-- How a sentence introduced a letter: by a condition (`If $x>0$, …`), by a range (`For every $x>0$, …`), or for the sentences after it
@@ -277,6 +273,69 @@ structure Said where
   sort : Nat
   clause : Clause
   deriving Repr, Inhabited, Lean.ToExpr
+
+/-- What begins at a place of a result or a proof: an assumption (`plain`), one made to be refuted (`contra`), one that costs nothing (`costless`,
+`We may assume that …`), one that is not read (`unread`); a case with its heading (`headed`), a part (`part`, `Proof of (b).`), a step (`step`) or a
+direction (`side`, `Sufficiency.`) of a proof. -/
+inductive Opening where
+  | plain | contra | costless | unread | headed | part | step | side
+  deriving DecidableEq, Repr, Inhabited, Lean.ToExpr
+
+/-- Whether a heading begins there. -/
+def Opening.isHeading : Opening → Bool
+  | .headed | .part | .step | .side => true
+  | _ => false
+
+/-- A case that has ended (`Suppose first that …. Suppose now that …`): its conditions, the letters that its assumption introduced, as far as they are
+numbers, and whether a contradiction has ended it. -/
+structure PastCase where
+  conds : Option (List Clause)
+  letters : List BindInfo
+  refuted : Bool
+  deriving Inhabited, Repr, Lean.ToExpr
+
+/-- An assumption of a result or a proof, or the heading of one of its cases or parts, with what was in force before it: this is in force again where it
+ends (`St.leave`). So the letters and the conditions that are introduced under an assumption end with it. -/
+structure Frame where
+  env : Nat
+  /-- The list item it holds in (`0`: the whole result or proof). -/
+  item : Nat
+  /-- The sentence that made it. `Assume further that …` belongs to the assumption before it: the two are one frame. -/
+  sent : Nat
+  kind : Opening
+  /-- What the assumption states, also where it introduces a letter with it (`Suppose $x\in A$.`). Nothing where only the reading of the letter is known. -/
+  conds : Option (List Clause)
+  /-- The letters that the assumption itself introduced (`Suppose $x\in A$.`). -/
+  letters : List Codes
+  /-- The first of several cases (`Suppose first that …`). -/
+  first : Bool
+  /-- The cases that this one follows, the latest first. -/
+  before : List PastCase
+  /-- A contradiction has ended this case: nothing holds under it any more. -/
+  closed : Bool
+  /-- The sort of a heading and its number (`Natural.Head`). -/
+  label : List Codes
+  binders : List BindInfo
+  loose : List BindInfo
+  hyps : List Hyp
+  opened : List Opened
+  said : List Said
+  seqs : List (Codes × MT × MT)
+  deriving Inhabited, Repr, Lean.ToExpr
+
+/-- What the words of a sentence say of the parts of its proof, noted before it is read (`Compile.placeOf`). -/
+structure Place where
+  /-- The heading in front of it: what begins there, whether all that the part before it has assumed ends, and its sort with its number. -/
+  heading : Option (Opening × Bool × List Codes) := none
+  /-- It speaks of all the cases before it (`In both cases, …`): how many these are (`0`: not said), and whether the sentence before it names them. -/
+  cases : Option (Nat × Bool) := none
+  /-- What the words leave open. -/
+  unclear : Option Codes := none
+  /-- The sentence before it has a condition of its own (`If $B$, then $A$.`): `Conversely, …` is about this statement. -/
+  given : Bool := false
+  /-- A list of cases has ended before it, each of them with a contradiction. -/
+  refuted : Bool := false
+  deriving Inhabited, Repr, Lean.ToExpr
 
 /-- A noun of the article for a tuple of objects (`A dynamical system is a pair $(X,T)$
 where $X$ is a compact metric space and $T\colon X\to X$ is a continuous map.`): the words
@@ -517,6 +576,8 @@ adjective of maps that is meant on a domain (`homomorphism`, `injective`) is abo
   /-- The binders and the formula of the latest inequality claimed for every point
   of a domain (for `equality holds exactly on …`). -/
   lastIneq : Option (List BindInfo × MT) := none
+  /-- The formulas with an inequality that the statements of the last sentence have, and the number of this sentence. -/
+  ineqs : Nat × List MT := (0, [])
   /-- The binders and the inequalities of the latest claim about every element of a
   domain (for `both constants are sharp`). -/
   lastBounds : Option (List BindInfo × List MT) := none
@@ -614,6 +675,16 @@ adjective of maps that is meant on a domain (`homomorphism`, `injective`) is abo
   /-- The letters that only an assumption of a result names, in an argument of a function (`x` in `Suppose that $f(x)>0$.`), with the environment and
   the other letters of the assumption (`Compile.openArgument`). -/
   openArguments : List (Nat × Codes × List Codes) := []
+  /-- The assumptions and the parts of the current result or proof that have not ended, the latest first. -/
+  frames : List Frame := []
+  /-- What the words of the sentence that is read say of the assumptions before it. -/
+  turn : Turn := {}
+  /-- What they say of the parts of the proof. -/
+  place : Place := {}
+  /-- The latest sentence that states a contradiction, with its environment. -/
+  refutedAt : Option (Nat × Nat) := none
+  /-- The letters of the current result whose assumption has ended with its item (`\\item Suppose that $x\in A$. … \\item …`). -/
+  ended : List Codes := []
   deriving Inhabited, Lean.ToExpr
 
 /-- The number of the first term of the sequence `x`: `1` after `Let $(x_n)_{n\ge1}$ be a sequence`, `0` where the text does not say it. -/

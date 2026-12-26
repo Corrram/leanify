@@ -410,6 +410,27 @@ def paraHeading (rest : Codes) : Bool :=
     | none => false
   | _ => false
 
+/-- A group `{$x\ge0$.}` of formulas that ends with a period, with `and`, `or` and commas between them, and with a mark in front of them (`(i)`). -/
+def formulaHeading (rest : Codes) : Bool :=
+  match rest with
+  | 123 :: r =>
+    match group 100000 0 r [] with
+    | some (inner, _, _) =>
+      let trim (t : Codes) : Codes := ((t.dropWhile (· == 32)).reverse.dropWhile (· == 32)).reverse
+      -- (the text outside the formulas)
+      let rec outside : Bool → List Codes → List Codes
+        | _, [] => []
+        | out, t :: ts => (if out then [trim t] else []) ++ outside (!out) ts
+      let parts := inner.splitOn 36
+      match outside true parts with
+      | first :: more =>
+        parts.length ≥ 3 && parts.length % 2 == 1 && more.getLast? == some [46] &&
+          (first.isEmpty || (first.head? == some 40 && first.getLast? == some 41 && first.length ≤ 6)) &&
+          more.dropLast.all [w!"and", w!"or", [44], w!", and", w!", or"].contains
+      | [] => false
+    | none => false
+  | _ => false
+
 /-- Directly after `\item` (or `\item[…]`), and after a `\label{…}` there: the emitted
 tokens, latest first. -/
 def afterItem (out : List PTok) : Bool :=
@@ -763,8 +784,9 @@ def lexAux (macros : Macros) : Nat → Codes → Nat → List Bool → List PTok
               | _ => emit (.cmd w!"@heading") rest n st
             -- `\emph{Signed coefficients.}` at the start of a paragraph of a proof: the
             -- heading of the paragraph, words that end with a period
+            -- (and `\emph{$x\ge0$.}`)
             else if afterPar out && (name == w!"emph" || name == w!"textit" || name == w!"textbf") &&
-                paraHeading rest then
+                (paraHeading rest || formulaHeading rest) then
               emit (.cmd w!"@paraheading") rest n st
             else lexAux macros f rest (pos + n) st out
           else if math && wDropMath.contains name then lexAux macros f rest (pos + n) st out

@@ -251,6 +251,10 @@ def flush (s : St) : St :=
   | [] => s
   | c =>
     let toks := c.reverse
+    -- (formulas that begin a paragraph as a heading does, `\emph{$x\ge0$.}`: only a proof has cases)
+    let toks := match toks with
+      | ⟨.cmd h, _, _⟩ :: r => if h == w!"@paraheading" && s.ctx.kind != .proof && r.any (·.math) then r else toks
+      | _ => toks
     let start := (toks.headD default).pos
     let stop := (c.headD default).pos + 1
     let keep (toks : List PTok) : St :=
