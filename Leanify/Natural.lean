@@ -203,7 +203,14 @@ def namedAnew (is : Items) : List Codes :=
     | name, written, .mt ts :: r =>
       (if name || (written && r.head?.any (·.isIn [w!"for"])) || r.head?.any (·.isIn [w!"denotes", w!"denote"]) then subjects ts else []) ++ go false false r
     | name, _, i :: r => go (i.isIn [w!"denote", w!"denoted"] || (name && i.isIn [w!"by"])) (i.isIn [w!"write"]) r
-  letLetters is ++ go false false is
+  -- (`We take a real number $x$.`: `1` behind the verb, `2` behind the article too)
+  let rec chosen : Nat → Items → List Codes
+    | _, [] => []
+    | n, .mt ts :: r => (if n == 2 then (match mapName ts with | some f => letters f | none => subjects ts) else []) ++ chosen 0 r
+    | n, i :: r => chosen (if i.isIn [w!"let", w!"fix", w!"consider", w!"choose", w!"take", w!"pick"] then 1
+        else if n == 1 && i.isIn [w!"a", w!"an", w!"any", w!"some", w!"arbitrary", w!"two", w!"three", w!"real", w!"integers"] then 2
+        else if n == 2 && !i.isIn [[44], w!"of", w!"in", w!"on", w!"with", w!"for", w!"to", w!"from", w!"such", w!"whose", w!"that", w!"over", w!"by"] then 2 else 0) r
+  letLetters is ++ go false false is ++ chosen 0 is
 
 def isDots (ts : List PTok) : Bool := !ts.isEmpty && ts.all fun t =>
   [Tok.cmd w!"dots", .cmd w!"ldots", .cmd w!"cdots", .cmd w!"dotsc"].contains t.tok

@@ -52,6 +52,7 @@ around it read as they do without it (`tests/NotText`):
 | figures, tables, `tikzpicture`, `tikzcd`, `CD`, `xy`, `pspicture`, `circuitikz`, `\xymatrix@C=2pc{…}`, `\tikz[…]{…}`, `\tikz \draw …;`, `\tikzset{…}`, a macro that begins a drawing (`\newcommand{\bpic}{\begin{tikzpicture}}`) up to its end | nothing; a display with nothing else in it (`\[\begin{tikzcd}…\end{tikzcd}\]`) is not part of the sentence before it. A claim before it (`Then $x^2\ge0$`) needs a period of its own, as at the end of a paragraph |
 | `\item[\emph{Monotonicity.}] …`, `\item[Scaling.] …`, `\item\label{i}\emph{Positivity.} …`, `\item \textbf{Symmetry.} …`, `\emph{Notation.}` at the start of a paragraph | the heading of an item or a paragraph, words that end with a period: nothing in a result or in the running text; in a proof it organizes the proof. A heading that begins with `Case`, `Base` or `Induction` is that of a case, also in `\item[\emph{Case $x\ge0$.}]` (see the cases of a proof) |
 | `\item[(i)] If $x>0$, then $x^3>0$.`, `\item[(a)] …`, `\item[b)] …`, `\item[2.] …`, `\item[\textbf{(c)}] …` | the mark of an item (at most six letters, digits and `().-*`, without a space) is layout: the sentence of the item is read without it (`tests/HeldOut`) |
+| `\item\label{i} If $x>0$, then $x^3>0$.`, `\item[(i)]\label{i} …`, `\item $x^2\ge0$. \label{i}`, and in a list that is the statement of the sentence, `Then: \begin{enumerate} \item\label{i} $x^2\ge0$, …` | the label of an item says nothing, and names the claims of the item (`tests/NaturalContext`) |
 
 The examples come from the example articles of this documentation and from
 research articles compiled with Leanify. Where an example needs a word of the
@@ -223,6 +224,7 @@ for the rest of the article (`tests/Vocabulary/article.tex` uses each form):
 | `Throughout, $p$ and $q$ denote integers.`, `In this paper, the letters $s,t$ always denote integers.`, `Here and below, $d$ is an integer.` | from here on, each of the letters is an integer wherever it is bound: `For every $p\ge2$`, `If $q>2$`, `Let $p\in[1,3]$`, `\{1\le p\le5 : φ\}`, `\max_{1\le p\le3}`, `\forall p\in A`; `\lim_{q\to\infty}` is the limit of a sequence, and an exponent built from them is an integer power. Without the convention, a letter that is bounded by inequalities alone is an integer if it is `n`, `m`, `k`, `j`, `i` or `N`, and a real number otherwise. In a set, an extremum or a limit (`\{1\le K\le5 : φ\}`, `\max_{1\le K\le3}`, `\lim_{K\to\infty}`) and after `for all sufficiently large`, `M` and `K` are integers too |
 | In the running text: `Let $G$ be a group.`, `Fix $b\in(0,1)$.`, `We fix a commutative ring $R$.`, `We consider a topological space $Y$ and a continuous map $f\colon Y\to Y$.`, `Throughout this section, let $a>0$ be a real number.`, `In this section, $X$ is a metric space.`; `Throughout, $K$ denotes a field.`, `In this paper, let $V$ be a vector space over $K$.`, `From now on, $G$ and $H$ are groups.` | **a letter that the running text binds** holds to the end of its section; after `Throughout`, `In this paper` (`article`, `note`), `From now on`, `In the sequel`, `In what follows`, `Henceforth`, `For the rest of this paper`, to the end of the article. Every result after it that uses the letter and does not bind it has the binder as its first hypothesis, with the types that the binder is about: after `Let $G$ be a group.`, the lemma `For all $x\in G$, $xx^{-1}=1$.` is `∀ (G : Type) [Group G] (x : G), x * x⁻¹ = 1`, and its proof has the same `G`. A result that uses none of the letters has none of the binders. A result that binds the letter itself (`Let $G$ be an abelian group.`, `For every $b\in(2,3)$`, `There is a real number $b$ …`, `Consider a real number $b$.`, `If a real number $b$ is positive, then …`) has its own; `If $b>\frac12$, then …` is a hypothesis about the `b` of the text ([Where a letter holds](#where-a-letter-holds)). The convention says what the letters are with `denotes`, `denote`, `is`, `are`, `will denote`, `will be`, `stands for`, or with `let … be`, `fix`, `we fix`. `Throughout this subsection` is not read (a letter would hold longer than the sentence says); bind the letter in the section, or in the results. `tests/RunningText` has the forms |
 | In the running text: `Let $V$ be a finite set. Let $P$ be the set of all subsets of $V$. Let $K$ be a subset of $P$. Let $v\in V$.`, `Throughout, let $f\colon W\to W$ be a map.` | **a standing context**: sentences of the running text that begin with `Let` or `Fix` (after `Throughout,`, `In this paper,`, `From now on,` … to the end of the article; otherwise to the end of their section) where one is about a letter of another. Every result of their scope that uses one of these letters begins with all of them, in their order, as if it stated them itself (`Let $V$ be …. Let $P$ be …. Let $K$ be ….` before its first sentence), and its proof has them. So a notion that a definition makes with `K` takes the `K` of every later result. A result that binds one of the letters itself (`Let $K$ be a subset of $P$ with …`) has its own and not that sentence; a result that uses none of the letters has none of the sentences. A finding about a sentence of the context names its place in the text. `tests/StandingContext` has the forms |
+| In the running text, about letters that it has bound: `We assume that $G$ is finite.`, `Suppose that $n\ge3$.`, `Throughout this section, we assume that $f$ is continuous.`, `From now on, $G$ is finite.`, `$f$ is assumed to be continuous throughout.` | **an assumption of the running text**: a condition of every later result of its section that uses the letter (after `Throughout`, `From now on`, `In what follows`, …, of the article). The result begins with the sentences that bind the letters and with the assumption, as in a standing context. See [Where a letter holds](#where-a-letter-holds) for assumptions that are refused |
 
 ### Objects of the fields, and modifiers with numbers
 
@@ -12593,6 +12595,7 @@ $x>0$`).
 | introduced | holds |
 | --- | --- |
 | in a result | in this result and its proof |
+| in an item of a list, in a result or a proof | in this item, and in the proof of the result where no other item introduces the letter |
 | in the running text of a section | in the rest of this section, and in its results that use the letter |
 | in the running text after `Throughout`, `In this paper`, `From now on` | in the rest of the article, and in its results that use the letter |
 
@@ -12636,9 +12639,30 @@ A `Let` can also speak about letters without introducing them:
 
 The last two rows hold in the same way for a letter that an earlier sentence of the result has introduced.
 
-In the running text, a later `Let` about a letter takes the place of the earlier one. No sentence of
-the running text adds to what an earlier one says of a letter, so `Let $X$ be compact.` is refused
-there: say it all in one sentence (`Let $X$ be a compact topological space.`).
+In the running text, a later `Let` about a letter takes the place of the earlier one. What the text
+has described with the earlier letter ends with it. After `Let $a$ be a positive real number. Let
+$b$ be a real number with $b>a$.` and a result, the sentence `Now let $a$ be a negative real
+number.` introduces a new `a`, and a later result that uses `b` is refused, because `b` was
+described with the earlier `a`. The same holds in a result that introduces the `a` of the text again:
+say there what `b` is, or use another letter.
+
+A `Let` of the running text does not add to an earlier one, so `Let $X$ be compact.` is refused there.
+Say it all in one sentence (`Let $X$ be a compact topological space.`), or write an assumption (`We
+assume that $X$ is compact.`).
+
+**An assumption of the running text** adds a condition to a letter:
+
+| written in the text | in a later result that uses the letter |
+| --- | --- |
+| `Let $n$ be an integer. Suppose that $n\ge3$.` | a condition of the result: `$n\ge3$` |
+| the same, and the result introduces the letter again (`Let $n$ be an integer.`, `For every $n\ge1$ we have …`) | the letter of the result, without the condition |
+| `We may assume that $n\ge3$.`, `For simplicity, let us assume …`, `In this example we assume …`, `Suppose that $n\ge3$. Then …` | refused: the words do not say whether the condition holds in the result |
+| a second assumption about the letter behind a result (`Suppose that $n\ge3$.`, a theorem, `Suppose now that $n$ is even.`) | refused, unless a word says that it is added (`Suppose, in addition, that …`): the first one may have ended |
+| `We assume that $n$ is large.`, which is not read | refused: the condition would be lost |
+| `We assume that all groups are finite.`, `Throughout this paper, all groups are finite.` | the sentence is refused. A claim is only about the objects that it names, so write the condition where each of them is introduced |
+
+The words that say how far an assumption or a `Let` holds may also stand at its end: `Let $G$ be a
+finite group throughout this section.`, `… from now on.`, `… in what follows.`
 
 A sentence of the running text may say anew what a letter is and not be read (`Let $x$ be the wibble
 of the grok.`, `From now on, $x$ denotes …`). What the text has said of the letter before does not
@@ -12673,7 +12697,21 @@ first. These rules decide it:
 | `For $n=1$, …`, `If $n=1$, then …` | `For $n\in(0,1)$, …`, `If $n>1$, then …` | the condition takes the place of the value |
 | `If $a>0$, then …` | `If $x>a$, then …` | `x` is new, and `a` is the number from before, with its condition |
 
-The table is about letters that the condition itself introduces. **If an earlier sentence has
+**A phrase that introduces a letter again** (`For every real number $x$ we have …`, `… for every
+positive integer $n$.`) ends for its sentence all that is known of the earlier letter: what its
+`Let` says, what `Suppose that $x>1$` assumes, and the hypothesis of an induction. So `Hence $2^n>n$
+for every positive integer $n$.` at the end of an induction is a claim about every `n`.
+
+| written, after `Let $x$ and $y$ be real numbers. Suppose that $x<y$ and $x>1$.` | read as |
+| --- | --- |
+| `For every real number $x$ we have $x^2\ge0$.` | a claim about every `x`, without a condition |
+| `For every real number $x$ we have $x+y\ge y$.` | `x` is new. `y` keeps the condition that it is greater than the earlier `x` |
+| `For every $x>2$ we have $x^2>4$.` | the bound takes the place of the bound `$x>1$` |
+| `Then $x>0$, and $x^2\ge0$ for every real number $x$.` | two statements: the first one about the earlier `x`, the second one about every `x` |
+| `For every real number $x$ we have $x+y\ge x$, and $x>1$.` | `x` is new in the whole sentence |
+| a later sentence, `Then $x>0$.`, after a phrase in front of such a claim | refused: `x` may be either. Say what `x` is in this sentence, or use another letter |
+
+The table above is about letters that the condition itself introduces. **If an earlier sentence has
 introduced the letter** (`Let $x$ be a real number. If $x\ge1$, then $x^2\ge1$. Moreover,
 $x^4\ge0$.`), the condition after `if`, `whenever` or `for` belongs to its own statement, and the
 next claim is about every real number `x`. A condition that holds for all that follows is written
@@ -12689,8 +12727,12 @@ write it:
 | `Let $x>0$. …. If $x<0$, then …`: the two conditions exclude each other, so the statement would say nothing | `Let $x$ be a real number.`, and both conditions with `if` |
 | `If, in addition, $x<1$, …` after a sentence that is not read | all conditions in this sentence |
 
-**Two sentences with `Let` about one letter.** If no statement stands between them, both hold. A
-statement ends what a bound alone says of the letter:
+A condition after `if` that introduces a new letter and speaks of a letter in force (`Let $a$ and
+$b$ be real numbers. If $a<b$ and $\varepsilon>0$, then …`) introduces `$\varepsilon>0$` for the
+later sentences too. The condition `$a<b$` belongs to its own statement.
+
+**Two sentences with `Let` about one letter.** If no statement stands between them, both hold, with
+what a `Suppose` between them assumes. A statement ends what a bound alone says of the letter:
 
 | written | read as |
 | --- | --- |
@@ -12698,10 +12740,23 @@ statement ends what a bound alone says of the letter:
 | `Let $x>1$. Then …. Let $x<0$. Then …` | the second `Let` introduces `x` anew |
 | `Let $x$ be an integer. Then …. Let $x>5$. Then …` | `x` is still an integer: a bound does not say what a letter is |
 | `Let $x$ be an integer. Then …. Let $x\in[0,1]$. Then …` | the second `Let` introduces `x` anew. So does a noun (`Let $x$ be a real number.`) |
+| `Let $k$ be an integer with $n=2k$. Then …. Let $k$ be an integer with $n=3k$. Then …` | the second `Let` introduces `k` anew, and `$n=2k$` ends. So it is with `Let $x\in[0,a]$.` and `Let $x\in[-1,a+1]$.` |
 
 Where a noun of the second sentence cannot be a condition on the letter, and no statement stands
 between the two, the sentence is refused: say in one sentence what the letter is. (After
 `Let $x$ be a real number.`, which says nothing more of `x`, the second sentence counts.)
+
+**The items of a list.** What an item introduces, assumes or defines holds in this item. The next
+item, and the sentences behind the list, begin with what holds in front of the list. So `\item Let
+$x>0$. …` and `\item Let $x<0$. …` are two cases, and two items may define the same symbol. A letter
+that only an item introduces is refused in a later item and behind the list: introduce it in front
+of the list. The proof of the result knows the letters of the items that a single item introduces.
+
+**Terms of a sequence.** After `Let $(a_n)$ be a sequence of real numbers.`, the words `Let
+$a_0\le1$.` and `…, and let $a_0=1$.` state a condition on the sequence: `Suppose that $a_0\le1$.`
+So it is with the terms of a list (`$x_1$` and `$x_n$` after `Let $x_1,\ldots,x_n$ be real numbers.`), and
+with `$a_k$` where `k` is in force. `Let $x_n\in[0,1]$.` is refused: write `Suppose that $x_n\in[0,1]$.` A
+name that is no term introduces a letter: `$a_0$` beside `$(a_n)_{n\ge1}$`, or `Let $a_0$ be a real number.`
 
 **A letter that is defined again.** After `Let $a$ and $b$ be real numbers.`, the sentence `Let
 $a=2b$.` (`set`, `put`, `take`) is the condition `Suppose that $a=2b$.` For an object that is no
@@ -12728,8 +12783,11 @@ $m<n$`), and name both letters if it does not (`for all integers $m$ and $n$ wit
 
 **In a proof**, the letters of the statement keep what the statement says of them at its end.
 `Let $x<0$.` is a condition on them. `Let $x\in[0,1]$.` and `Let $x$ be an integer.` introduce `x`
-anew. The rules for assumptions are in
-[Hypotheses](#hypotheses-assumptions-cases-contradictions).
+anew. A second `Let` with a condition of the same sort begins another case, as `Suppose now` does: in
+`Let $x\ge0$. Then …. Let $x<0$. Then …` the second case is made without `$x\ge0$`. If the first
+condition is of another sort (`Suppose that $n$ is even. Then …. Let $n>2$.`), the sentence is
+refused: write `Suppose, in addition, that $n>2$.` or `Suppose now that $n>2$.` The rules for
+assumptions are in [Hypotheses](#hypotheses-assumptions-cases-contradictions).
 
 **Order.** In the Lean statement, the hypotheses of a result stand after its variables. A
 hypothesis stands before a variable where the condition on the variable has a meaning only under
