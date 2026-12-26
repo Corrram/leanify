@@ -5301,6 +5301,16 @@ def followingProperty (cs : List Chunk) : Option (List Chunk) := do
   | .p 46 :: r' | .p 58 :: r' => some r'
   | _ => none
 
+/-- Whether a statement, written in the pieces `span`, has a range of its own for one of the letters `vs`: `$x>0$ for some $x\in A$`. A range behind a
+later statement is not one of this statement, `$x>0$ for some $x\in A$ and $x<1$ for all $x\in A$`. -/
+def rangesOver (vs : List Codes) (span : List Chunk) : Bool :=
+  (List.range span.length).any fun i => (match (span[i]? : Option Chunk) with
+    | some (.w w) => [w!"for", w!"every", w!"each", w!"all", w!"some", w!"any", w!"there"].contains w
+    | _ => false) && (match (span.drop (i + 1)).find? fun ch => match ch with | .m _ => true | _ => false with
+      | some (.m (.id v :: _)) => vs.contains v
+      | some (.m (.cmd n :: _)) => vs.contains ([92] ++ n)
+      | _ => false)
+
 /-- The clauses after `such that`: `CLAUSE [and CLAUSE]*`, each with the binders after it
 (`for every NP`). -/
 def suchThatClauses (sub : List Chunk → Option (Clause × List Chunk)) (cs : List Chunk) :
@@ -5358,17 +5368,12 @@ def suchThatClauses (sub : List Chunk → Option (Clause × List Chunk)) (cs : L
   | _ =>
     -- `$ea=a$ and $ae=a$ for every $a\in R$`: the binder after the last clause is the binder
     -- of the clauses before it that are about its letter
-    -- (not of one with a range of its own: `$x>0$ for some $x\in A$ and $x<1$ for all $x\in A$` are two statements)
-    let ranged (vs : List Codes) (span : List Chunk) : Bool := (List.range span.length).any fun i => (match (span[i]? : Option Chunk) with
-      | some (.w w) => [w!"for", w!"every", w!"each", w!"all", w!"some", w!"any", w!"there"].contains w
-      | _ => false) && (match (span.drop (i + 1)).find? fun ch => match ch with | .m _ => true | _ => false with
-        | some (.m (t :: _)) => about vs [.m [t]]
-        | _ => false)
+    -- (not of one with a range of its own, `rangesOver`)
     let all : List (Clause × List Chunk) := (c, cs.take (cs.length - r.length)) :: rest
     match all.getLast? with
     | some (.scoped _ vs (some dom) _, _) =>
       let before := all.dropLast
-      let under (x : Clause × List Chunk) : Bool := about vs x.2 && !ranged vs x.2
+      let under (x : Clause × List Chunk) : Bool := about vs x.2 && !rangesOver vs x.2
       if vs.isEmpty || before.isEmpty || !before.any under then
         some (if rest.isEmpty then c else .both (c :: rest.map (·.1)), r')
       else
@@ -8151,7 +8156,8 @@ def hypClauses : Nat → List Chunk → List Clause → List (List Chunk) → Op
       | some (.m ts) => (ts.takeWhile fun t => match t with | .id _ | .sym 44 => true | _ => false).filterMap
           fun t => match t with | .id v => some v | _ => none
       | _ => []
-    let namesOf (ws : List Codes) (sp : List Chunk) : Bool := sp.any fun c => match c with
+    -- (not a clause with a range of its own, `$x>0$ for some $x\in A$, and that $x<1$ for all $x\in A$`)
+    let namesOf (ws : List Codes) (sp : List Chunk) : Bool := !rangesOver ws sp && sp.any fun c => match c with
       | .m ts | .d ts _ => ws.any fun v => ts.contains (.id v)
       | _ => false
     let run := (spans.takeWhile (namesOf vs)).length
@@ -10773,6 +10779,12 @@ def nestedIndef (avoid : List Codes) (generic : Bool) (cs : List Chunk) : Option
       some ([.w w!"for", .w w!"every"] ++ np ++ [.m [.id x], .w w!"and", .w w!"every"] ++ np2 ++ [.m [.id y], .p 44, .w q] ++
         front ++ [sig (mapLetter [x, y]) x y] ++ after2)
     else
+      -- (`every divisor of an integer $n>1$`: the letter with its condition)
+      let (x, own, after) : Codes × Chunk × List Chunk := match v?, after with
+        | none, .m (.id v :: t :: ts) :: r => match nounMath (.id v :: t :: ts) with
+          | some ([_], _) => (v, .m (.id v :: t :: ts), r)
+          | _ => (x, .m [.id x], after)
+        | _, _ => (x, .m [.id x], after)
       let (chain, after) := nestChain 4 after
       -- (the object of the noun phrase, with a letter: `For every cyclic group $X$ and every
       -- subgroup $Y$ of $X$, $Y$ is cyclic.`)
@@ -10780,7 +10792,7 @@ def nestedIndef (avoid : List Codes) (generic : Bool) (cs : List Chunk) : Option
       -- (what stands between the noun phrases and the verb is a part of the first one: `every subgroup of a group $G$ of index $2$ is …`)
       let verbs : List Codes := statementVerbs ++ [w!"admits", w!"attains", w!"converges", w!"diverges", w!"vanishes", w!"equals", w!"exceeds"]
       let (more, after) := (chunksUntilV verbs after []).getD ([], after)
-      some ([.w w!"for", .w w!"every"] ++ np ++ [.m [.id x]] ++ chain ++ [.w w!"and", .w w!"every"] ++ front ++
+      some ([.w w!"for", .w w!"every"] ++ np ++ [own] ++ chain ++ [.w w!"and", .w w!"every"] ++ front ++
         [.m [.id y], .w prep, .m [.id x]] ++ more ++ [.p 44, .m [.id y]] ++ after)
   -- `the continuous image of a NP is …`
   let image : Option (List Chunk) := do

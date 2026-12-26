@@ -12003,7 +12003,7 @@ def termLetters (isSeq : Codes → Bool) : Nat → MT → List (Codes × Codes)
     | .bigop _ v lo hi b | .int lo hi b v => go [lo, hi] ++ (termLetters isSeq f b).filter (·.2 != v)
     | .limit .. | .image .. | .setOf .. | .setCond .. | .finset .. | .bound .. | .extr .. | .mapsto .. | .sig .. => []
     | .maxm xs | .minm xs => if xs.length < 2 then [] else go xs
-    | .app (.id h) xs => if h.head? == some 64 && h != w!"@paren" && h != w!"@norm" && h != w!"@mod" then [] else go xs
+    | .app (.id h) xs => if h.head? == some 64 && ![w!"@paren", w!"@norm", w!"@mod", w!"@rexp", w!"@expect", w!"@prob"].contains h then [] else go xs
     | m => go (mtChildren m)
 
 /-- Those in what a formula states: a formula `$(a_n)$` or `$a_n^2$` that states nothing says nothing of the terms. -/
@@ -12466,6 +12466,294 @@ def generalTerms (definition : Bool) (sc : Scope) (written : List (Codes × Code
       if s == .assumed && !definition then assumed := v :: assumed
     | none => return open_
   pure (.ok (Natural.flat out ++ toks.drop body.length, assumed.eraseDups))
+
+/-! ### Words behind `of a NOUN`
+
+`a subgroup $H$ of a group $G$ of order $n$`: a subgroup with `n` elements, or a group with `n` elements? What stands behind the second noun can be said of
+either, the text does not tell which, and the reading that is meant makes the difference between a theorem and a triviality. Such a sentence is not read,
+and the finding offers a wording for each of the two. Where only one of the nouns can have the words (`of index $2$`), they are that noun's. -/
+
+/-- What a noun is said of: types with the classes `classes`, or objects of one type, in which a type that a sentence binds is `par 0`. -/
+inductive NounSort where
+  | kind (classes : List Ty)
+  | obj (ty : Ty)
+  deriving Inhabited
+
+/-- A noun of a sentence: its words in the singular, what it is said of, the adjectives before it, whether the sentence has it in the plural, the words
+that begin its complement, the word before its article (`of`), and its letter. -/
+structure NounIn where
+  words : List Codes
+  sorts : List NounSort
+  adjs : List Chunk := []
+  plural : Bool := false
+  preps : List Codes := []
+  prep : Codes := []
+  letter : Option Codes := none
+  deriving Inhabited
+
+/-- The longest noun at the start of `cs`, and what follows it. -/
+def nounAhead (st : St) (cs : List Chunk) : Option (NounIn × List Chunk) :=
+  let V := st.vocab
+  let hits (sort : Noun → Option NounSort) (ns : List Noun) : List (NounIn × List Chunk) := ns.filterMap fun n => do
+    let s ← sort n
+    let at_ (p : Phrase) : Option (List Chunk) := (matchPhrase p cs).bind fun (_, r) => if r.length < cs.length then some r else none
+    let (r, plural) ← match at_ n.sing, at_ n.plural with
+      | some a, some b => some (if b.length < a.length then (b, true) else (a, false))
+      | some a, none => some (a, false)
+      | none, some b => some (b, true)
+      | none, none => none
+    some ({ words := Elab.phraseWords n.sing, sorts := [s], plural := plural, preps := (n.arg.map (·.1)).getD [] }, r)
+  let obj (n : Noun) : Option NounSort := if n.ty.bound then none else some (.obj n.ty)
+  let own : List (NounIn × List Chunk) := match matchWords st.nouns cs with
+    | some (i, r) =>
+      let gty : Option Ty := (st.globs[i]?).map (·.ty)
+      match gty with
+      | some (.fn a .prop) => if a.bound then [] else
+        [({ words := wordsOf (cs.take (cs.length - r.length)), sorts := [.obj a] }, r)]
+      | _ => []
+    | none => []
+  let all := own ++ hits (fun n => (kindParts n.pred).map fun p => .kind p.1) (kindsAt V.generic cs) ++ hits obj (nounsAt V.generic cs) ++ hits obj V.nouns
+  match (all.map (·.2.length)).min? with
+  | none => none
+  | some k =>
+    let best := all.filter (·.2.length == k)
+    best.head?.map fun (n, r) =>
+      ({ n with sorts := best.flatMap (·.1.sorts), preps := (best.flatMap (·.1.preps)).eraseDups, plural := best.all (·.1.plural) }, r)
+
+/-- Words that end a noun phrase without its noun. -/
+def phraseStops : List Codes := [w!"is", w!"are", w!"be", w!"has", w!"have", w!"let", w!"if", w!"iff", w!"then", w!"that", w!"which", w!"such", w!"whose",
+  w!"where", w!"when", w!"whenever", w!"we", w!"there", w!"exists", w!"exist", w!"satisfies", w!"satisfy", w!"satisfying", w!"suppose", w!"assume",
+  w!"holds", w!"hold", w!"so", w!"since", w!"because", w!"while", w!"but", w!"unless", w!"provided", w!"denote", w!"denotes", w!"called", w!"with",
+  w!"without", w!"does", w!"do", w!"can", w!"contains", w!"contain", w!"divides", w!"divide", w!"admits", w!"attains", w!"converges", w!"lies", w!"lie"]
+
+/-- The noun of a phrase behind its article: after the adjectives, and of two nouns side by side the second one (`prime divisor`). -/
+def nounBehind (st : St) : Nat → List Chunk → List Chunk → Option (NounIn × List Chunk)
+  | 0, _, _ => none
+  | f + 1, cs, acc => match cs with
+    | .w w :: rest => if phraseStops.contains w then none else
+      match nounAhead st cs with
+      | some (n, r) =>
+        let own := cs.take (cs.length - r.length)
+        (match nounAhead st r with
+        | some _ => nounBehind st f r (acc ++ own)
+        | none => some ({ n with adjs := acc }, r))
+      | none => nounBehind st f rest (acc ++ [.w w])
+    | .p 45 :: rest => nounBehind st f rest (acc ++ [.p 45])
+    | .m ts :: rest => (match rest with
+      | .p 45 :: _ => nounBehind st f rest (acc ++ [.m ts])
+      | .w _ :: _ => if acc.isEmpty || (nounAhead st rest).isSome then (if (nounAhead st rest).isSome then nounBehind st f rest (acc ++ [.m ts]) else none) else none
+      | _ => none)
+    | _ => none
+
+/-- The leading arguments of the predicate of a modifier with variables, left out. -/
+def withoutSlots : Nat → Tm → Tm
+  | 0, p => p
+  | k + 1, .lam _ _ b => withoutSlots k b
+  | _, p => p
+
+/-- The number of the variables of a phrase. -/
+def slotCount (p : Phrase) : Nat := (p.filter fun i => match i with | .v | .f _ => true | _ => false).length
+
+/-- The modifiers of the vocabulary at the start of `cs` that are said of objects of the sort `s`, where the type has the classes `have_` (`none`: they are
+not known), each with what follows it. `rel`: behind `that is`, where the adjectives stand that otherwise precede a noun. -/
+def modsAhead (st : St) (s : NounSort) (have_ : Option (List Ty)) (rel : Bool) (cs : List Chunk) : List (Modifier × List Chunk) :=
+  let V := st.vocab
+  let on (m : Modifier) : Option (Modifier × List Chunk) := if m.prenominal && !rel then none else
+    if Notation.hasSlots m.phrase then (Notation.matchPrefix m.phrase cs []).map fun (_, r) => (m, r) else
+    (matchPhrase m.phrase cs).bind fun (v, r) => if v.isNone then some (m, r) else none
+  match s with
+  | .kind cls => (kindModsAt V.generic cs).filterMap fun m =>
+      (on m).bind fun x => if kindModFits V cls (.par 0) [.par 1] { m with pred := withoutSlots (slotCount m.phrase) m.pred } then some x else none
+  | .obj t =>
+    let given (m : Modifier) : Bool := match have_ with
+      | some cls => (V.needsOf (m.pred.instPars [.par 0, .par 1])).all (V.givesClass cls)
+      | none => true
+    ((if t.hasPar then modsAt V.generic cs else V.mods).filter (·.ty == t)).filterMap fun m => (on m).bind fun x => if given m then some x else none
+
+/-- Words that say how large something is: of a set of elements and of a structure, of an element and of its group. -/
+def sizeWords : List Codes := [w!"order", w!"exponent", w!"rank", w!"cardinality", w!"size", w!"length", w!"dimension", w!"diameter", w!"measure", w!"width",
+  w!"height", w!"degree"]
+
+/-- The words of a noun phrase as text: a hyphen joins the words around it. -/
+def phraseText : List Chunk → Codes
+  | [] => []
+  | [c] => one c
+  | c :: .p 45 :: rest => one c ++ [45] ++ phraseText rest
+  | c :: .p k :: rest => one c ++ phraseText (.p k :: rest)
+  | c :: rest => one c ++ [32] ++ phraseText rest
+where
+  one : Chunk → Codes
+    | .w w => w
+    | .m ts => [36] ++ toksName ts ++ [36]
+    | .p c => [c]
+    | _ => []
+
+/-- `a` or `an` before the text of a phrase. -/
+def withArticle (t : Codes) : Codes := match t with
+  | c :: _ => (if [97, 101, 105, 111, 117].contains c then w!"an " else w!"a ") ++ t
+  | [] => []
+
+/-- A letter for the noun `n` that is none of `used`. -/
+def letterFor (n : NounIn) (used : List Codes) : Codes :=
+  let ws := n.words
+  let first : List Codes :=
+    if ws.contains w!"group" then [w!"G"] else if ws.contains w!"subgroup" then [w!"H", w!"K"] else if ws.contains w!"ring" then [w!"R"]
+    else if ws.contains w!"field" then [w!"K"] else if ws.contains w!"space" then [w!"X"] else if ws.contains w!"ideal" then [w!"I"]
+    else if ws.contains w!"module" then [w!"M"] else if ws.contains w!"graph" then [w!"G"] else if ws.contains w!"subgraph" then [w!"H"]
+    else if ws.contains w!"tree" then [w!"T"] else if ws.contains w!"divisor" then [w!"d"] else if ws.contains w!"integer" then [w!"n", w!"m"]
+    else if ws.contains w!"prime" then [w!"p", w!"q"] else if ws.contains w!"polynomial" then [w!"p"] else if ws.contains w!"function" then [w!"f", w!"g"]
+    else if ws.contains w!"set" then [w!"A", w!"B"] else if ws.contains w!"subset" then [w!"A", w!"B"] else []
+  let more : List Codes := match n.sorts with
+    | .kind _ :: _ => [w!"G", w!"X", w!"R", w!"M", w!"Y", w!"L"]
+    | .obj (.fn _ .prop) :: _ => [w!"A", w!"B", w!"S", w!"T", w!"H"]
+    | _ => [w!"x", w!"y", w!"n", w!"m", w!"d", w!"a", w!"b"]
+  ((first ++ more).find? (!used.contains ·)).getD w!"x"
+
+/-- The finding about the words `mods` (`that is` before them: `rel`) that can be said of the noun `a` and of the noun `b`, a complement of it. -/
+def unclearNounText (used : List Codes) (rel : Bool) (mods : List Chunk) (chain : Nat) (a b : NounIn) : Codes :=
+  let y := b.letter.getD (letterFor b used)
+  let x := a.letter.getD (letterFor a (y :: used))
+  let text (cs : List Chunk) (n : NounIn) : Codes := phraseText (cs ++ n.adjs ++ n.words.map .w)
+  let noun (n : NounIn) : Codes := phraseText (n.words.map .w)
+  let m := phraseText mods
+  let front := w!"`" ++ (if rel then w!"that is " else []) ++ m ++ w!"` can be said of the " ++ noun a ++ w!" or of the " ++ noun b ++ w!": "
+  let of_ := (if b.prep.isEmpty then w!"of" else b.prep)
+  -- (a bound of a number: `$n>1$`)
+  let bound : Option Codes := match a.sorts, mods with
+    | .obj .real :: _, [.w g, .w t, .m v] =>
+      if t == w!"than" then (if g == w!"greater" || g == w!"larger" then some ([62] ++ toksName v) else if g == w!"less" || g == w!"smaller" then some ([60] ++ toksName v) else none)
+      else if g == w!"at" && t == w!"least" then some (w!"\\ge " ++ toksName v) else if g == w!"at" && t == w!"most" then some (w!"\\le " ++ toksName v) else none
+    | _, _ => none
+  if chain > 2 then
+    front ++ w!"introduce the objects one after the other, each with what is said of it (Let $" ++ y ++ w!"$ be " ++ withArticle (text [] b) ++ [32] ++
+      (if rel then w!"that is " else []) ++ m ++ w!".)"
+  else match bound with
+  | some r => front ++ w!"write the condition with the letter that it is about (" ++ withArticle (text [] a) ++ w!" $" ++ x ++ w!"$ " ++ of_ ++ [32] ++
+      withArticle (text [] b) ++ w!" $" ++ y ++ r ++ w!"$, or " ++ withArticle (text [] a) ++ w!" $" ++ x ++ r ++ w!"$ " ++ of_ ++ [32] ++ withArticle (text [] b) ++ w!" $" ++ y ++ w!"$)"
+  | none =>
+    let (pre, tail) : List Chunk × Codes := if rel then (mods, []) else ([], [32] ++ m)
+    front ++ w!"introduce the objects one after the other (Let $" ++ y ++ w!"$ be " ++ withArticle (text pre b) ++ tail ++ w!" and let $" ++ x ++ w!"$ be " ++
+      withArticle (text [] a) ++ [32] ++ of_ ++ w!" $" ++ y ++ w!"$., or Let $" ++ y ++ w!"$ be " ++ withArticle (text [] b) ++ w!" and let $" ++ x ++ w!"$ be " ++
+      withArticle (text pre a) ++ [32] ++ of_ ++ w!" $" ++ y ++ w!"$" ++ tail ++ w!".)"
+
+/-- Modifiers that a structure can have as well as a set of its elements, whether or not the vocabulary says them of both. -/
+def ofBoth : List (List Codes) := [ph!"nonempty", ph!"finite", ph!"infinite", ph!"countable", ph!"uncountable", ph!"trivial", ph!"nontrivial", ph!"cyclic", ph!"abelian",
+  ph!"bounded", ph!"totally bounded", ph!"compact", ph!"sequentially compact", ph!"countably compact", ph!"sigma compact", ph!"connected", ph!"path connected", ph!"simply connected",
+  ph!"convex", ph!"irreducible", ph!"totally disconnected", ph!"complete", ph!"separable", ph!"discrete", ph!"directed", ph!"well founded"]
+
+/-- What a sentence says behind a noun phrase: whether it begins with `that is`, the words, the nouns of the phrase that can have them, and the rest. -/
+structure Behind where
+  rel : Bool
+  mods : List Chunk
+  who : List NounIn
+  rest : List Chunk
+
+/-- Whether the piece `i` is one of the words `ws`. -/
+def wordAt (cs : List Chunk) (i : Nat) (ws : List Codes) : Bool := match (cs[i]? : Option Chunk) with
+  | some (.w w) => ws.contains w
+  | _ => false
+
+/-- What stands at the start of `cs`, behind the nouns `chain` of a noun phrase (the outer one first). `have_`: the classes of the type that the phrase
+names. `none`: nothing that a noun of the phrase can have. -/
+def behind (st : St) (have_ : Option (List Ty)) (chain : List NounIn) (cs : List Chunk) : Option Behind :=
+  let clause : Bool := wordAt cs 0 [w!"that", w!"which"]
+  let one : Bool := wordAt cs 1 [w!"is", w!"has", w!"contains"]
+  let several : Bool := wordAt cs 1 [w!"are", w!"have", w!"contain"]
+  if clause && !one && !several then none else
+  -- (the verb of a relative clause agrees with its noun)
+  let chain : List NounIn := if !clause then chain else chain.filter (·.plural == several)
+  let rel : Bool := clause && wordAt cs 1 [w!"is", w!"are"]
+  let front : Nat := if clause then 2 else 0
+  let no : Nat := if wordAt cs front [w!"not"] then 1 else 0
+  let body : List Chunk := cs.drop (front + no)
+  let done (k : Nat) (who : List NounIn) : Option Behind := if who.isEmpty || k == 0 then none else
+    some ⟨rel, (cs.take (front + no + k)).drop (if rel then 2 else 0), who, body.drop k⟩
+  let isReal (n : NounIn) : Bool := n.sorts.any fun s => match s with | .obj .real => true | _ => false
+  let isSet (n : NounIn) : Bool := n.sorts.any fun s => match s with | .obj (.fn _ .prop) => true | _ => false
+  let isKind (n : NounIn) : Bool := n.sorts.any fun s => match s with | .kind _ => true | _ => false
+  let same (s t : NounSort) : Bool := match s, t with
+    | .kind _, .kind _ => true
+    | .obj a, .obj b => a == b
+    | _, _ => false
+  let formula : Bool := match (body[1]? : Option Chunk) with | some (.m _) => true | _ => false
+  -- (`that is a prime`: a noun of the same objects)
+  if rel && wordAt body 0 [w!"a", w!"an"] then
+    (nounBehind st 8 (body.drop 1) []).bind fun (n, r') => done (body.length - r'.length) (chain.filter fun m => m.sorts.any fun s => n.sorts.any (same s))
+  else if !rel && wordAt body 0 [w!"in"] && formula then done 2 (chain.filter isReal)
+  else if !rel && wordAt body 0 [w!"containing"] && formula then done 2 (chain.filter isSet)
+  else if wordAt body 0 [w!"of"] && wordAt body 1 [w!"the"] && wordAt body 2 [w!"form"] then done 4 (chain.filter isReal)
+  else
+    -- (`that has no isolated vertices`: as `without isolated vertices`)
+    let has : Bool := clause && !rel
+    let (words, extra) : List Chunk × Nat := if !has then (body, 0) else if wordAt body 0 [w!"no"] then (.w w!"without" :: body.drop 1, 0) else (.w w!"with" :: body, 1)
+    let hits : List (NounIn × Nat) := chain.filterMap fun n =>
+      let ms := n.sorts.flatMap fun s => modsAhead st s have_ rel words
+      (ms.map (·.2.length)).min?.map fun k => (n, words.length - k - extra)
+    let k : Nat := (hits.map (·.2)).foldl max 0
+    let who : List NounIn := hits.map (·.1)
+    -- (a size, `of order $n$`, or a property that a structure has as well as a set: the structure too)
+    let ws : List Codes := wordsOf (body.take k)
+    let size : Bool := ws.head? == some w!"of" && ws.any sizeWords.contains
+    done k (match chain.getLast? with
+      | some b => if !who.isEmpty && isKind b && !who.any isKind && (size || ofBoth.contains ws) then who ++ [b] else who
+      | none => who)
+
+/-- The letter behind a noun, `$G$` or `$n>1$`, and what follows it. -/
+def letterBehind (cs : List Chunk) : Option Codes × List Chunk := match cs with
+  | .m (.id v :: ts) :: r => (if ts.isEmpty then some v else none, r)
+  | .m (.cmd c :: ts) :: r => (if ts.isEmpty && Math.greekNames.contains c then some ([92] ++ c) else none, r)
+  | .m _ :: r => (none, r)
+  | _ => (none, cs)
+
+/-- The first words of a sentence that can be said of two nouns of one noun phrase (`unclearNounText`). -/
+def unclearNoun (st : St) (used : List Codes) : Nat → List Chunk → List NounIn → Option Codes
+  | 0, _, _ => none
+  | _, [], _ => none
+  | f + 1, c :: rest, chain => match c with
+    | .p 45 | .m _ => unclearNoun st used f rest chain
+    | .w w =>
+      let inner : Bool := !chain.isEmpty && [w!"of", w!"over", w!"in", w!"on", w!"from", w!"to", w!"by", w!"than", w!"modulo", w!"dividing", w!"into", w!"inside",
+        w!"within", w!"under"].contains w && (match rest with | .w a :: _ => [w!"a", w!"an", w!"some", w!"any", w!"every", w!"each"].contains a | _ => false)
+      if inner then
+        match nounBehind st 12 (rest.drop 1) [] with
+        | none => unclearNoun st used f rest []
+        | some (n, r) =>
+          let (v, r) := letterBehind r
+          -- (its own complement, `a subgroup $H$ of $G$`)
+          let r := match r with | .w p :: .m _ :: r' => if n.preps.contains p then r' else r | _ => r
+          -- (`from a group $G$ to a group $H$`: two objects side by side)
+          let chain := (if w == w!"to" && (chain.getLast?.map (·.prep)) == some w!"from" then chain.dropLast else chain) ++ [{ n with prep := w, letter := v }]
+          let have_ : Option (List Ty) := n.sorts.findSome? fun s => match s with | .kind cls => some cls | _ => none
+          let rec said : Nat → List Chunk → Except Codes (List Chunk)
+            | 0, r => .ok r
+            | k + 1, r => match behind st have_ chain r with
+              | none => .ok r
+              | some b => match b.who with
+                | [_] => said k b.rest
+                | who => .error (unclearNounText used b.rel b.mods chain.length (who.headD n) (who.getLastD n))
+          match said 6 r with
+          | .error msg => some msg
+          | .ok r => unclearNoun st used f r chain
+      else if phraseStops.contains w then unclearNoun st used f rest [] else
+      match nounAhead st (c :: rest) with
+      | some (n, r) =>
+        let (v, r) := letterBehind r
+        unclearNoun st used f r [{ n with letter := v }]
+      | none => unclearNoun st used f rest chain
+    | _ => unclearNoun st used f rest []
+
+/-- The finding about words of a sentence that can be said of two nouns of one noun phrase. -/
+def unclearModifier (st : St) (avoid : List Codes) (toks : List PTok) : Option Codes := do
+  let cs ← chunks (toks.length + 1) toks []
+  let letters := cs.flatMap fun c => match c with
+    | .m ts | .d ts _ => ts.filterMap fun t => match t with | .id v => some v | _ => none
+    | _ => []
+  unclearNoun st (avoid ++ letters) (cs.length + 1) cs []
+
+/-- Whether a noun with `a`, `an`, … stands behind a preposition: the sentences that `unclearModifier` looks at. -/
+def insideNoun (toks : List PTok) : Bool := (toks.zip (toks.drop 1)).any fun (a, b) =>
+  (Grammar.textWord a).any [w!"of", w!"over", w!"in", w!"on", w!"from", w!"to", w!"by", w!"than", w!"modulo", w!"dividing", w!"into", w!"inside", w!"within", w!"under"].contains &&
+  (Grammar.textWord b).any [w!"a", w!"an", w!"some", w!"any", w!"every", w!"each"].contains
 
 /-- Signs `\pm` in several formulas of a sentence, or of the sentences of a result, where one of them says one of two things: the text does not say whether
 the signs belong together (`If $x=\pm1$, then $f(x)=\pm2$.`). Whether the sentence has such a formula, and the finding. -/
@@ -20474,6 +20762,8 @@ def compileAttempt (useFixed : Bool) (envs : List (Codes × Nat)) (c : CState) (
     let ts := Notation.adjectiveCommas st0.vocab (st0.notions.map (·.1)) ts
     if st0.wordAliases.isEmpty then ts else Notation.rewriteWords st0.wordAliases (ts.length + 1) none ts
   let s := { s with toks := finish stdToks }
+  -- (`Let $H$ be a subgroup of a group $G$ of order $n$.`)
+  let st0 := if made || st0.pendingFinding.isSome || !Compile.insideNoun s.toks then st0 else { st0 with pendingFinding := Compile.unclearModifier st0 avoidVars s.toks }
   -- the symbols this sentence introduces, if it is not read
   let unread : List Codes := introducedSymbols s.toks
   let applied := (Natural.appliedSymbols asWritten).filter (!st0.usedUnread.contains ·)
