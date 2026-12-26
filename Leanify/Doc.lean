@@ -42,6 +42,9 @@ structure Doc where
   typedClaims : List Bool := []
   /-- Bibliography keys by sentence, independent of proof premises and quoted headings. -/
   attributions : List (Nat × List Codes) := []
+  /-- The definitions that a notation of the article stands for (`We write $\deg_G(v)$ for the degree of $v$ in $G$.`), with the notation as its
+  readings print it (`Notation.placesText`). -/
+  notations : List (Nat × Codes) := []
   deriving DecidableEq, Repr, Lean.ToExpr, Inhabited
 
 /-! ## Notation templates
@@ -1136,6 +1139,15 @@ def definedLetter : List PTok → Option Nat
     | _, _ => none
   | _ => none
 
+/-- A template, and one with its subscript and its superscript in the other order: `T^0_q` is `T_q^0`, as typeset. -/
+def bothOrders (tpl : Template) : List Template :=
+  match tpl.pat with
+  | [b, .fixed (.msym s), x, .fixed (.msym t), y] =>
+    if (s == 94 && t == 95) || (s == 95 && t == 94) then
+      [tpl, { tpl with pat := [b, .fixed (.msym t), y, .fixed (.msym s), x] }]
+    else [tpl]
+  | _ => [tpl]
+
 /-- All templates, in order, three times (a notation may use an earlier one). `inForce` are the letters that the text has bound where
 the sentence stands, `declared` those whose kind it declares (`boundClash`). -/
 def rewriteAll (tpls : List Template) (ts : List PTok) (inForce declared : List Tok := []) : List PTok :=
@@ -1146,7 +1158,7 @@ def rewriteAll (tpls : List Template) (ts : List PTok) (inForce declared : List 
   -- `rewriteOver`; a statement among them is a conflict)
   -- (`$d_{G}(u,w)$` and `$d_G(u,w)$` are the same notation)
   let item (it : TItem) : Option Tok := match it with | .fixed t => some t | .slot _ => none
-  let tpls := tpls.map fun t => { t with pat := plainAccents (plainScripts item t.pat), repl := plainScripts item t.repl }
+  let tpls := tpls.flatMap fun t => bothOrders { t with pat := plainAccents (plainScripts item t.pat), repl := plainScripts item t.repl }
   let related (repl : List TItem) : Bool :=
     let toks : List PTok := repl.map fun it => ⟨(match it with | .fixed u => u | .slot _ => .mvar 120), 0, true⟩
     (Flex.withTop 0 toks).any fun (p, top) => top && Flex.isRelTok p.tok
@@ -1373,6 +1385,30 @@ def symbolOf (pat : List TItem) : Option Codes :=
     let tx := texOf (toks.length + 1) toks
     if tx.length ≤ 1 then none else some (tx.drop 1)
   | _ => none
+
+/-- Arguments between commas at the end of a pattern, read from the end (after its closing parenthesis): the arguments in order, and what
+stands before the opening parenthesis. -/
+def lastArgs : List TItem → Option (List Nat × List TItem)
+  | .slot k :: .fixed (.msym 40) :: r => some ([k], r.reverse)
+  | .slot k :: .fixed (.msym 44) :: r => (lastArgs r).map fun (ks, before) => (ks ++ [k], before)
+  | _ => none
+
+/-- The pattern of a notation as text, `\deg_{#2}(#1)`, with `#1` in the place of the first argument of what it stands for. Arguments in
+parentheses at the end of the pattern are left out if they are the last ones in order (`\phi_{#1,#2}` for `\phi_{\mu,v}(t)`, `L` for `L(i,j)`):
+a reading has them there. Empty if the pattern has more than nine arguments. -/
+def placesText (pat : List TItem) : Codes :=
+  let slots (is : List TItem) : List Nat := is.filterMap fun it => match it with | .slot k => some k | .fixed _ => none
+  let pat := match pat.reverse with
+    | .fixed (.msym 41) :: r => match lastArgs r with
+      | some (ks, before) =>
+        let own := slots before
+        if !before.isEmpty && (List.range own.length).all own.contains && ks == (List.range ks.length).map (· + own.length) then before else pat
+      | none => pat
+    | _ => pat
+  if (slots pat).any (· ≥ 9) then [] else
+  (pat.splitBy fun a b => match a, b with | .fixed _, .fixed _ => true | _, _ => false).flatMap fun run =>
+    run.flatMap (fun it => match it with | .slot k => [35, 49 + k] | .fixed _ => []) ++
+      texOf (run.length + 1) (run.filterMap fun it => match it with | .fixed t => some t | .slot _ => none)
 
 /-- The token of a variable formula `$X$` or `$\lambda$`. -/
 def varTok : List MTok → Option Tok
@@ -8082,10 +8118,23 @@ def complSups (isSet : Codes → Bool) : Nat → MT → List Codes
     (match m with | .sup (.id k) (.id [99]) => if isSet k then [[99]] else [] | _ => []) ++
       (mtChildren m).flatMap (complSups isSet f)
 
+/-- The index of `a_n\sim b_n` for sequences of numbers, where the scope has no relation `\sim` and no `n`: the limit of `a_n/b_n`, as which it is
+read (`Elab.term`), binds it. -/
+def ratioIndex (st : St) (m : MT) : Option Codes := match m with
+  | .chain x [(.sim, _)] => do
+    let v ← Grammar.seqLimitMT.seqIndex 12 x
+    let bs := st.envBinders ++ st.fixed.map (·.2)
+    if bs.any (fun b => b.name == v || b.name == w!"\\sim") || st.globs.any (·.key == w!"\\sim") then none else
+    let numbers (k : Codes) : Bool := bs.any (fun b => b.name == k && b.ty == .fn .real .real) ||
+      st.globs.any fun g => g.family && g.key == k && g.ty == .fn .real .real
+    if (Elab.openTerms 32 x).any (fun (k, n) => n == v && numbers k) then some v else none
+  | _ => none
+
 /-- The free identifiers `free` of a condition `m` (with repetitions) without the letters
 that occur in it only as the subscript of a name that the scope binds (`k` in `x_k`,
-after `Let $x_k>0$.`): such a letter is part of the name, not a variable. -/
+after `Let $x_k>0$.`): such a letter is part of the name, not a variable. Nor is the index of a limit (`ratioIndex`). -/
 def dropBoundIndices (st : St) (m : MT) (free : List Codes) : List Codes :=
+  let free := match ratioIndex st m with | some v => free.filter (· != v) | none => free
   let keys := (subKeys 64 m).filter fun n =>
     st.envBinders.any (·.name == n) || st.fixed.any (·.2.name == n)
   -- (the letter of a symbol with a numeral as superscript, `\Phi` of `\Phi^2`, is no variable)
@@ -11883,7 +11932,10 @@ where setDefMain (m : MT) : M (List Nat × List Nat) := do
       | .sub (.id k) (.id p) =>
         if p == b.name then pure (k, true) else
         match Elab.symKey hd with | some k' => pure (k', false) | none => fail E.unsupported
-      | .sup (.sub (.id k) (.id p)) (.id s) => if p == b.name then pure (k ++ w!"^" ++ s, true) else fail E.unsupported
+      | .sup (.sub (.id _) (.id p)) _ =>
+        match familyKey hd with
+        | some (k, _) => if p == b.name then pure (k, true) else fail E.unsupported
+        | none => fail E.unsupported
       | .id k => pure (k, false)
       | _ => match Elab.symKey hd with | some k' => pure (k', false) | none => fail E.unsupported
     if !more.isEmpty && !args.isEmpty then fail E.unsupported
@@ -23728,6 +23780,20 @@ def beginDocument (ts : List PTok) : List PTok :=
   | some i => ts.drop (i + 1)
   | none => ts
 
+/-- The notations of the article that stand for one of its definitions, applied to the arguments of the pattern in order: the definition with the
+pattern as text (`Notation.placesText`). -/
+def notationNames (st : St) : List (Nat × Codes) :=
+  st.templates.filterMap fun t => do
+    let .fixed h :: r := t.repl | none
+    let key ← match h with | .mvar c => some [c] | .cmd k => some (92 :: k) | _ => none
+    let slots := r.filterMap fun it => match it with | .slot k => some k | .fixed _ => none
+    let call : List TItem := if slots.isEmpty then [] else
+      [.fixed (.msym 40)] ++ ((slots.map TItem.slot).intersperse (.fixed (.msym 44))) ++ [.fixed (.msym 41)]
+    if r != call || slots != List.range slots.length then none else
+    let i ← st.globs.findIdx? (·.key == key)
+    let s := Notation.placesText t.pat
+    if s.isEmpty then none else some (i, s)
+
 /-- The document of a compiled article, from the final compiler state. -/
 def finish (ss : List Sentence) (c : CState) : Doc :=
   let st := c.st
@@ -23754,7 +23820,7 @@ def finish (ss : List Sentence) (c : CState) : Doc :=
     -- the vocabulary's types)
     if st.tyVars.isEmpty && !typedAny then [] else Tm.defTyped st.values,
     if st.tyVars.isEmpty && !typedAny then [] else claims.map (·.body.typedVia (Tm.defTyped st.values)),
-    ss.zipIdx.filterMap fun (s, i) => (Grammar.attribution s).map fun a => (i, a.2)⟩
+    ss.zipIdx.filterMap fun (s, i) => (Grammar.attribution s).map fun a => (i, a.2), notationNames st⟩
 
 /-- Compile the sentences of an article into its document. -/
 def assemble (V : Vocab) (ss : List Sentence) : Doc :=

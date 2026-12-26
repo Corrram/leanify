@@ -228,6 +228,13 @@ def failedMessage (e : Err) : String :=
     -- (dots that `Math.pattern` does not read)
     else if ["\\dots", "\\ldots", "\\cdots", "\\dotsc", "\\dotsb", "\\dotso"].contains d then
       s!"{d}: the terms beside the dots do not show which terms are left out. They are read where the terms before the dots are the first values of one general term, up to the last term ($x_1+x_2+\\cdots+x_n$, $1+4+9+\\cdots+n^2$, $\\\{x_1,\\dots,x_n\\}$): write the term with its index ($\\sum_\{i=1}^\{n} a_i$, $\\\{a_i : 1\\le i\\le n\\}$)"
+    -- (dots between the terms of a maximum)
+    else if d == "\\max\\dots" || d == "\\min\\dots" then
+      let op := (d.dropEnd 5).toString
+      s!"\\dots: the terms of a maximum or a minimum are not read from a list with dots: write them with their index (${op}_\{1\\le i\\le n}x_i$ for ${op}\\\{x_1,\\dots,x_n\\}$)"
+    -- (`x^+`: a letter with a sign above it)
+    else if d.endsWith "^+" || d.endsWith "^-" || d.endsWith "^*" then
+      s!"{d} is not defined: a letter with a sign above it is a name of its own. Say first what it is (We write $x^+$ for $\\max\\\{x,0\\}$.)"
     else if isNotation d then
       -- (a field of the vocabulary that reads the symbol is named)
       match Fields.all.find? (fun (_, V) => V.symbols.any (·.sym == e.detail)) with
@@ -787,18 +794,41 @@ inductive Stop where
   | upTo (before after : List String)
   /-- No form reads its beginning, the words `first`. -/
   | start (first : List String)
+  /-- It ends without a period, and a form reads it with one. -/
+  | period
+  /-- It is a question, which claims nothing. -/
+  | question
   /-- It has no words. -/
   | empty
 
-/-- Where the reading of the sentence with the tokens `ts` stops: its longest beginning that
-is a sentence of a form that is read, cut before a word of the text. -/
-def proseStop (ctx : Context) (ts : List PTok) : Stop :=
+/-- Does the sentence with the tokens `ts` end without a period? (A display ends with it inside.) -/
+def noPeriod (ts : List PTok) : Bool :=
+  let last := ts.reverse.find? fun p => match p.tok with | .mclose | .finish _ => false | _ => true
+  last.any fun p => ![Tok.punct 46, .msym 46, .punct 63, .msym 63].contains p.tok
+
+/-- Is the sentence with the tokens `ts` one without a period at its end that is read with
+one, or a question? (A sign alone, `$\square$`, is no sentence.) -/
+def endStop (ctx : Context) (ts : List PTok) : Option Stop :=
+  let says := ts.any fun p => Flex.isRelTok p.tok || match p.tok with | .word _ => true | _ => false
+  if (ts.getLast?.map (·.tok)) == some (.punct 63) then some .question
+  else if says && noPeriod ts &&
+      (Grammar.parseSentence { ctx, toks := ts ++ [⟨.punct 46, 0, false⟩], start := 0, stop := 0 }).isSome then
+    some .period
+  else none
+
+/-- The words and the places of the formulas of a sentence. -/
+def shownWords (ps : List PTok) : List String :=
   let showTok (p : PTok) : Option String := match p.tok with
     | .word w => some (Codes.toString w)
     | .mopen => some "$…$"
     | .begin e => if Lex.wDisplayEnvs.contains e then some "\\[…\\]" else none
     | _ => none
-  let shown (ps : List PTok) : List String := ps.filterMap fun p => if p.math && p.tok != .mopen then none else showTok p
+  ps.filterMap fun p => if p.math && p.tok != .mopen then none else showTok p
+
+/-- Where the reading of the sentence with the tokens `ts` stops: its longest beginning that
+is a sentence of a form that is read, cut before a word of the text. -/
+def proseStop (ctx : Context) (ts : List PTok) : Stop :=
+  let shown := shownWords
   -- (a cut before a word of the text, not inside a formula)
   let cuts := (List.range ts.length).filter fun k => k > 0 && (match ts[k]? with
     | some p => !p.math && (match p.tok with | .word _ => true | _ => false)
@@ -809,6 +839,9 @@ def proseStop (ctx : Context) (ts : List PTok) : Stop :=
     (Grammar.parseSentence { ctx, toks := pre ++ [⟨.punct 46, 0, false⟩], start := 0, stop := 0 }).isSome
   -- (a sentence whose form is read, and not what it says: no place to name)
   if (Grammar.parseSentence { ctx, toks := ts, start := 0, stop := 0 }).isSome then .form else
+  match endStop ctx ts with
+  | some e => e
+  | none =>
   match cuts.reverse.find? reads with
   | some k => .upTo ((shown (ts.take k)).reverse.take 4 |>.reverse) ((shown (ts.drop k)).take 4)
   | none =>
@@ -823,10 +856,13 @@ def proseReason (known : Std.HashSet String) (ctx : Context) (ts : List PTok) : 
     | .form => "its form is read, and what it says is not"
     | .upTo b a => s!"a form reads it up to {q b}, and none reads it with {q a} after that"
     | .start f => s!"no form reads its beginning {q (f ++ ["…"])}"
+    | .period => "it ends without a period, and a form reads it with one"
+    | .question => "it is a question, which claims nothing"
     | .empty => "it has no words that a form reads"
-  match wordsWithoutReading known ts with
-  | [] => stop
-  | ws => s!"{stop}; no reading for {fewOf 4 (ws.map fun w => s!"\"{w}\"")}"
+  let stop := match wordsWithoutReading known ts with
+    | [] => stop
+    | ws => s!"{stop}; no reading for {fewOf 4 (ws.map fun w => s!"\"{w}\"")}"
+  if (endStop ctx ts).isNone && !(shownWords ts).isEmpty && noPeriod ts then stop ++ "; it ends without a period" else stop
 
 /-- Diagnostics for a compiled document. A result (theorem, lemma, …) whose
 sentences have no reading is reported once, at its first such sentence, with the
@@ -846,8 +882,9 @@ def diagnostics (V : Vocab) (rel : String) (lines : List (List Nat)) (d : Doc)
     (definitions : Bool := false) : List String × Coverage := Id.run do
   let mut out : List String := []
   let mut cov : Coverage := {}
-  let cs := V.constNames.map Codes.toString
-  let gs := d.globNames
+  let cs := V.printNames
+  let gs := d.printNames
+  let symbols := d.globNames
   let all := (joinLines lines).toArray
   let starts := lineStarts lines
   let S := d.listed
@@ -1071,9 +1108,18 @@ def diagnostics (V : Vocab) (rel : String) (lines : List (List Nat)) (d : Doc)
                 s!"; a form reads it up to \"{" ".intercalate before}\", and none reads it with \"{" ".intercalate after}\" after that (docs/writing.md lists the forms that are read)"
               | .start first =>
                 s!"; no form reads its beginning \"{" ".intercalate first} …\" (docs/writing.md lists the forms that are read)"
-          let hint := if hint.isEmpty then
+              | .period => "; it ends without a period, and a form reads it with one: write the period"
+              | .question => "; it is a question, which claims nothing: state the answer as a claim"
+          -- (what the end of the sentence says comes first)
+          let firstToks := (unread.head?.bind (toks[·]?)).getD []
+          let atEnd : Bool := match unread.head? with
+            | some t => (endStop (S[t]!).1 firstToks).isSome
+            | none => false
+          let hint := if atEnd then stopHint
+            else (if hint.isEmpty then
               (if wordHint.isEmpty then stopHint
-               else wordHint ++ " (docs/writing.md lists the forms that are read)") else hint
+               else wordHint ++ " (docs/writing.md lists the forms that are read)") else hint) ++
+              (if noPeriod firstToks && !(shownWords firstToks).isEmpty then "; it ends without a period" else "")
           let mores := String.join (unread.map consequences)
           out := out ++ [s!"{rel}:{l}:{c}: warning: {name} {what}{hint}{mores}"]
       else if !more.isEmpty then
@@ -1093,17 +1139,17 @@ def diagnostics (V : Vocab) (rel : String) (lines : List (List Nat)) (d : Doc)
             | some (.const j) => decide (V.consts.length ≤ j)
             | _ => false
           let verb := if named then "names, without a definition," else "defines"
-          out := out ++ [s!"{rel}:{l}:{c}: info: {verb} {gs.getD i s!"g{i}"} ({defName d i})"]
+          out := out ++ [s!"{rel}:{l}:{c}: info: {verb} {symbols.getD i s!"g{i}"} ({defName d i})"]
           -- (`--definitions`: what the definition says)
           if definitions && !named then
             match d.values[i]? with
-            | some v => out := out ++ [s!"{rel}:{l}:{c}: info: definition of {gs.getD i s!"g{i}"}: {V.texTypes (v.tex cs gs [])}"]
+            | some v => out := out ++ [s!"{rel}:{l}:{c}: info: definition of {symbols.getD i s!"g{i}"}: {V.texTypes (v.tex cs gs [])}"]
             | none => pure ()
           -- (`--defined`: what the definition needs in order to be well defined)
           if defined then
             match d.values[i]? with
             | some v => if v.defined != .tt then
-                out := out ++ [s!"{rel}:{l}:{c}: info: {gs.getD i s!"g{i}"} is well defined if: {V.texTypes (v.defined.tex cs gs [])}"]
+                out := out ++ [s!"{rel}:{l}:{c}: info: {symbols.getD i s!"g{i}"} is well defined if: {V.texTypes (v.defined.tex cs gs [])}"]
             | none => pure ()
         for k in ks do
           match d.claims[k]? with
@@ -1246,8 +1292,9 @@ def checkJson (V : Vocab) (path : String) (src : SourceFiles) (d : Doc) (out : L
   let S := d.listed
   let O := d.outcomes.toArray
   let origin (l : Nat) : String × Nat := src.origin[l - 1]?.getD (path, l)
-  let cs := V.constNames.map Codes.toString
-  let gs := d.globNames
+  let cs := V.printNames
+  let gs := d.printNames
+  let symbols := d.globNames
   let toks := if prose then sentenceToks lines else #[]
   let known : Std.HashSet String := if prose then knownWords V d else {}
   let mut sents : Array Json := #[]
@@ -1282,7 +1329,7 @@ def checkJson (V : Vocab) (path : String) (src : SourceFiles) (d : Doc) (out : L
       ("hypothesisSources", toJson c.hypothesisSources),
       ("cites", toJson (c.cites.map Codes.toString)), ("after", toJson (d.unreadBefore c.sent))]
   let defs : List Json := (List.range d.values.length).map fun i =>
-    Json.mkObj [("index", toJson i), ("name", toJson (defName d i)), ("symbol", toJson (gs.getD i "")),
+    Json.mkObj [("index", toJson i), ("name", toJson (defName d i)), ("symbol", toJson (symbols.getD i "")),
       ("reading", toJson (V.texTypes (d.values[i]!.tex cs gs [])))]
   let proofs : List Json := d.proofs.map fun p =>
     Json.mkObj [("env", toJson p.env), ("proves", toJson (Codes.toString (provesLabel p.proves))),
