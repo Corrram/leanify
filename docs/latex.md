@@ -98,6 +98,6 @@ article (the folder `lean` with its lakefile) itself. An article whose project i
 is built is checked by the checker of that project, the version it requires. Load the
 package with `check=false` where the article need not be checked (a submission): no
 warning then. Without `status` the typeset article is unchanged, which is what you
-submit. Once `leanify.sty` is on CTAN, arXiv and journals have
-it; until then, upload it with the article, or leave it out: Leanify reads the
-article without it.
+submit. `leanify.sty` has been on CTAN since 21 December 2026, so arXiv and a journal
+have it only if their TeX distribution is newer. Otherwise upload it with the article, or
+leave it out: Leanify reads the article without it.

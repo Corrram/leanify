@@ -77,15 +77,19 @@ left undefined, and `\leanifyreport` and every report list these words.
 
 ## Words that are ambiguous in every field
 
-Some words are ambiguous even within one field, and Leanify does not read them
-alone, whatever the fields:
+Some words are ambiguous even within one field:
 
-* *increasing* and *decreasing* (strictly or not): write *strictly increasing* or
-  *non-decreasing*, or state the convention (`Throughout, increasing means
-  non-decreasing.`);
-* *natural number*: say *non-negative integer* or *positive integer*, or state
-  the convention (`By a natural number we mean a non-negative integer.`). The
-  symbol $\mathbb{N}$ includes 0, as in Mathlib; $\mathbb{N}_0$ says so explicitly.
+* *increasing* and *decreasing* (strictly or not). The core vocabulary alone refuses
+  them. The fields that have these words (`realfunctions`, `unitsquare`, and so the
+  default vocabulary) read the weak sense, `f(x) ≤ f(y)` for `x ≤ y`, and the reading of
+  the sentence shows it. Write *strictly increasing* or *non-decreasing*, or state the
+  convention (`Throughout, increasing means strictly increasing.`);
+* *natural number* (with 0 or without). Leanify does not read it alone, whatever the
+  fields: say *non-negative integer* or *positive integer*, or state the convention
+  (`By a natural number we mean a non-negative integer.`). The symbol $\mathbb{N}$
+  includes 0, as in Mathlib; $\mathbb{N}_0$ says so explicitly. An article whose
+  $\mathbb{N}$ begins with 1 states that too (`Throughout, $\mathbb{N}$ denotes the set of
+  positive integers.`).
 
 ## The core vocabulary
 

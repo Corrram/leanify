@@ -197,8 +197,9 @@ lake exe leanify audit ARTICLE.tex [--lean COMPILED.lean] [--module MODULE]
 ```
 
 Has Lean's kernel evaluate the compiler on the article, and confirm the document
-the project was built with (theorem `NS.Audit.built`). It takes half a minute to
-a few minutes and changes nothing in the project
+the project was built with (theorem `NS.Audit.built`). It changes nothing in the
+project. It is much faster for an article that names its fields than with the default
+vocabulary, which has every field
 ([What is trusted, and the audit](pipeline.md#what-is-trusted-and-the-audit)).
 
 ### `leanify tex`

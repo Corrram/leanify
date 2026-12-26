@@ -83,10 +83,15 @@ theorem Note.Audit.built : compileArticle Note.vocab Note.source = some Note.doc
 ```
 
 which the kernel accepts only if the source and the document of your build are
-the ones it computed. It takes from half a minute for a note to a few minutes
-for a long article (`set_option leanify.chunk n` sets the number of sentences
-in one kernel check, `set_option leanify.timing "file"` records the time of every
-stage). Run it before you submit, and in CI.
+the ones it computed. Run it before you submit, and in CI.
+
+How long it takes depends first on the vocabulary: before the kernel reads a sentence, it
+checks the lists of every field that the article uses. An article that names no field uses
+all of them. So a note that names the two or three fields it needs is much faster than the
+same note without them ({AUDITTIMES}), and [`leanify fields`](reference.md#leanify-fields)
+finds these fields. After that the time grows with the sentences, and with the types that
+they bind. `set_option leanify.chunk n` sets the number of sentences in one kernel check,
+and `set_option leanify.timing "file"` records the time of every stage.
 
 ## Definedness
 

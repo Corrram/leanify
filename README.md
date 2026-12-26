@@ -51,20 +51,22 @@ sentences of its proof and the lemma they cite.
 
 ## Exemplars
 
-Two articles are compiled in
-[lean-verifications](https://github.com/Corrram/lean-verifications):
+Three research articles are compiled in
+[lean-verifications](https://github.com/Corrram/lean-verifications). All their claims
+are certified, and all their definitions are shown to be well defined:
 
-* *Rank weighting and asymmetry in Blest's rank correlation: two exact regions*
-  (arXiv:2609.27634), `Papers/Rockel2026ExactBlest/Source`: 37 definitions and
-  48 claims, all certified. The proof of Corollary 3.2 is checked sentence by
-  sentence against what it cites; the other results are proved through bridges to
-  the companion development.
+* *Kendall and Spearman bounds for Chatterjee's rank correlation under positive
+  dependence*, `Papers/Rockel2026XiTau/Source`: 26 definitions and 43 claims.
+* *Rank weighting and asymmetry in Blest's rank correlation*, the revised version of
+  arXiv:2609.27634, `Papers/Rockel2026ExactBlest/Source`: 51 definitions and 71 claims.
+  The steps in the proof of Corollary 3.3 are checked against what they cite.
 * *The exact region determined by Spearman's rho and Gini's gamma*
-  (arXiv:2609.19890), `Papers/AnsariRockelSteinmassl2026RhoGamma/Source`: 11
-  definitions and 8 claims, all certified.
+  (arXiv:2609.19890), `Papers/AnsariRockelSteinmassl2026RhoGamma/Source`: 12
+  definitions and 9 claims.
 
-Each folder's `article-edits.diff` lists every edit the conventions asked for,
-and its README the coverage: which sentences compiled, and which are still prose.
+The other claims are proved through bridges to the formalization beside each article.
+Each folder's README gives the coverage: which sentences are read, and which are prose.
+The first and the third folder list every edit of the preprint in `article-edits.diff`.
 
 ## Use
 
