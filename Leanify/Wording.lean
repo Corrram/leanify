@@ -87,6 +87,40 @@ def inner (m : List PTok) : List PTok := m.filter fun p => p.tok != .mopen && p.
 
 def symKey (t : PTok) : Codes := match t.tok with | .cmd n => Math.cmdKey n | .mvar c => [c] | _ => []
 
+/-! ### Letters of numbers and letters of functions
+
+A letter with words and no noun (`Let $n$ be odd.`, `every positive $x$`) is a number, where the letter is one that numbers have or the words are of numbers
+alone. -/
+
+/-- A letter without its marks, its index and its accent: `x` for `x'`, `x_1` and `\hat{x}`. -/
+def letterBase (v : Codes) : Codes :=
+  let b := Math.markBase v
+  let inner := (b.dropWhile (· != 123)).drop 1
+  if inner.isEmpty then b else inner.filter (· != 125)
+
+/-- The letters that authors give to functions. -/
+def functionLetter (v : Codes) : Bool :=
+  match letterBase v with
+  | [c] => ([102, 103, 104, 117, 118, 119, 70, 71, 72] : List Nat).contains c
+  | 92 :: g => [w!"phi", w!"varphi", w!"psi", w!"Phi", w!"Psi"].contains g
+  | _ => false
+
+/-- Whether a letter `v` with the words `ws`, which fit a number, is one without doubt: `x`, `K` and `\varepsilon` are, `f`, `T` and `\mu` are not
+(`Let $f$ be odd.`), unless the words themselves are of numbers alone (`for all sufficiently large $T$`). -/
+def numberLetter (ws : List Codes) (v : Codes) : Bool :=
+  let says (l : List Codes) : Bool := ws.any l.contains
+  let ofIntegers : Bool := says [w!"prime", w!"composite", w!"squarefree", w!"coprime", w!"divisible"]
+  says [w!"irrational", w!"sufficiently", w!"small", w!"large"] || (ws.contains w!"real" && !functionLetter v) ||
+  match letterBase v with
+  | [c] =>
+    -- (`u`, `v` and `w` are functions as well: `Let $u$ be positive.`)
+    if 97 ≤ c && c ≤ 122 then !functionLetter v || ((ofIntegers || says [w!"real", w!"rational"]) && 117 ≤ c)
+    else ([75, 77, 78] : List Nat).contains c || (c == 67 && !ofIntegers && !says [w!"even", w!"odd"])
+  | 92 :: g => g == w!"ell" || (!ofIntegers && !says [w!"even", w!"odd"] &&
+      [w!"alpha", w!"beta", w!"gamma", w!"delta", w!"epsilon", w!"varepsilon", w!"zeta", w!"eta", w!"theta", w!"vartheta", w!"kappa",
+        w!"lambda", w!"xi", w!"rho", w!"varrho", w!"sigma", w!"tau"].contains g)
+  | _ => false
+
 /-- The formula that the tokens start with (`$…$`), and the tokens after it. -/
 def mathAt : List PTok → Option (List PTok × List PTok)
   | o :: rest =>

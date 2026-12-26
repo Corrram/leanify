@@ -2549,8 +2549,10 @@ def numeralAt (t : Tm) (k : Nat) : M Tm := do
     let ok := V.numeralClasses.any fun (ns, i) => ns.contains lit && V.givesClass have_ (.tapp (.tcon i) dst)
     if ok then return .numAt n dst
   -- (a formula with letters that nothing introduces, the product of `If $xy\in H$, …`)
-  let made := (← get).lettersMade.eraseDups.reverse
-  if !made.isEmpty && shift 1 0 t != t then
+  -- (not in a proof, whose sentences before this one may have chosen the letter, `Choose $t\in T$.`)
+  let st ← get
+  let made := st.lettersMade.eraseDups.reverse
+  if !made.isEmpty && st.curProved.isNone && shift 1 0 t != t then
     let name ← tyName dst
     fail E.finding (w!"nothing says what " ++ namedLetters made ++ (if made.length == 1 then w!" is" else w!" are") ++
       w!", and a number is not an element of " ++ name ++ w!": introduce " ++ (if made.length == 1 then w!"it" else w!"them") ++ w!" first " ++
@@ -3223,7 +3225,9 @@ object that is no number (`Let $B$ be a set of real numbers.`). A number may hav
 `$(a_n)$`, `$x$` beside `$x_1,\dots,x_n$`. -/
 def otherObject (st : St) (vs : List Codes) : Option Codes :=
   let terms (n : Codes) : Bool := st.infSeqs.any (·.2 == n) || st.seqs.any (·.1 == n) || st.families.any (·.2.1 == n)
-  vs.find? fun v => !terms v && ((st.envBinders.any fun b => b.name == v && b.ty != .real) ||
+  -- (in the second reading of a sentence, `St.asElements`, its letters are elements of a type: `x` of a hypothesis and `x` of the claim)
+  let element (v : Codes) : Bool := st.asElements.any (·.2.contains v)
+  vs.find? fun v => !terms v && !element v && ((st.envBinders.any fun b => b.name == v && b.ty != .real) ||
     (st.textLetters.contains v && st.fixed.any fun (_, b) => b.name == v && b.ty != .real))
 
 /-- The finding about such a letter. -/
