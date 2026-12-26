@@ -317,6 +317,16 @@ structure ItemState where
   ofText : List Codes := []
   deriving Inhabited, Repr, Lean.ToExpr
 
+/-- A symbol of the vocabulary to which the article gives a meaning of its own in a sentence that is not read (`Throughout, $\log$ denotes the discrete
+logarithm.`): the result for which it does (`none`: from there on), the symbol as the lookups name it (`usualMeaning`), as the sentence writes it, and the
+sentence. -/
+structure OwnMeaning where
+  env : Option Nat
+  key : Codes
+  shown : Codes
+  said : Codes
+  deriving Inhabited, Repr, Lean.ToExpr
+
 structure St where
   /-- The vocabulary of the article. -/
   vocab : Vocab := {}
@@ -329,6 +339,11 @@ structure St where
   unreadLocal : List (Nat × Codes) := []
   /-- The symbols that the sentences which are not read write with an argument or an index (`Natural.appliedSymbols`). -/
   usedUnread : List Codes := []
+  /-- The symbols of the vocabulary to which sentences that are not read give a meaning of their own. -/
+  ownMeanings : List OwnMeaning := []
+  /-- The definitions that a later sentence replaces which is not read (`Let $q=5$.`, and then `Let $q$ be the nice exponent of $G$.`), each with the
+  result for which it does (`none`: from there on). -/
+  hiddenIn : List (Nat × Option Nat) := []
   /-- The letters that the sentence itself introduces (`$h$` in `Let $h\ne0$.`): they are new, whatever an unread sentence has called so. -/
   introduced : List Codes := []
   /-- The names that the sentence which is read writes only in front of parentheses (`Natural.onlyApplied`): functions, which the text has to introduce
@@ -704,18 +719,38 @@ def St.unreadHere (st : St) (n : Codes) : Bool :=
   !st.introduced.contains n &&
     (st.unreadIds.contains n || st.unreadLocal.any fun (e, m) => m == n && (e == st.curEnv || st.curProved == some e))
 
+/-- Whether what holds in the result `e` (`none`: everywhere) holds in the sentence that is read: in the result, and in its proof. -/
+def St.holdsIn (st : St) (e : Option Nat) : Bool := match e with
+  | none => true
+  | some e => e == st.curEnv || st.curProved == some e
+
+/-- What a sentence that is not read says of the symbol `key` of the vocabulary. -/
+def St.ownMeaning? (st : St) (key : Codes) : Option OwnMeaning :=
+  if st.ownMeanings.isEmpty then none else st.ownMeanings.find? fun o => o.key == key && st.holdsIn o.env
+
 /-- Whether a sentence that is not read has introduced the symbol `n`, which has a standard meaning (`\pi`, `\Gamma`, Euler's `e`): that meaning is
 not used then, whatever this sentence introduces. -/
 def St.unreadMeaning (st : St) (n : Codes) : Bool :=
-  st.unreadIds.contains n || st.unreadLocal.any fun (e, m) => m == n && (e == st.curEnv || st.curProved == some e)
+  st.unreadIds.contains n || (st.unreadLocal.any fun (e, m) => m == n && (e == st.curEnv || st.curProved == some e)) || (st.ownMeaning? n).isSome
 
 abbrev M := ExceptT Err (StateM St)
 
 def fail {α : Type} (code : Nat) (detail : Codes := []) : M α := throw ⟨code, detail⟩
 
+/-- The message about a symbol of the vocabulary that a sentence which is not read gives a meaning of its own. -/
+def OwnMeaning.message (o : OwnMeaning) : Codes :=
+  w!"a sentence that is not read says what " ++ o.shown ++ w!" means in this article (`" ++ o.said ++
+    w!"`), so its usual meaning is not used here: say it in words that are read, or use another symbol"
+
+/-- A symbol or a notation of the vocabulary has its usual meaning where no sentence of the article gives it another one that is not read. The notations are
+named as in `Marks.headKeys`: `|x|`, `|A|` and `|v|` for bars around a number, a set and another object, `^{-1}` for the inverse of a function. -/
+def usualMeaning (key : Codes) : M Unit := do
+  if let some o := (← get).ownMeaning? key then fail E.finding o.message
+
 /-- A symbol of the vocabulary has its standard meaning (`\pi`, `\Gamma`, `\sin`, `\mathbb{N}`, Euler's `e`) where nothing in the article says what it is:
 not after a sentence that introduces it and is not read (`Let $\pi$ be the canonical projection.`). -/
 def standardMeaning (n : Codes) : M Unit := do
+  usualMeaning n
   if (← get).unreadMeaning n then fail E.undefined n
 
 def liftO {α : Type} (o : Option α) (code : Nat) (detail : Codes := []) : M α :=
@@ -797,8 +832,9 @@ def singular (w : Codes) : Codes :=
   | _ => w
 
 /-- Is definition `i` visible here? A definition local to an environment is visible in
-that environment and in the proof of the result it belongs to. -/
+that environment and in the proof of the result it belongs to. One that a later sentence replaces which is not read is not visible after it (`hiddenIn`). -/
 def visibleIn (st : St) (i : Nat) : Bool :=
+  if !st.hiddenIn.isEmpty && st.hiddenIn.any (fun (j, e) => j == i && st.holdsIn e) then false else
   match st.locals.lookup i with
   | some e => e == st.curEnv || st.curProved == some e || st.sentEnv == some e ||
     st.imports.contains (st.curEnv, e)
@@ -813,7 +849,8 @@ def _root_.Leanify.St.definedType (st : St) (key : Codes) : Option Ty :=
 
 /-- The visible definition named `key`. A symbol may name a constant and, written with a
 subscript, a family (`M`, and `M_r` for `r\in[0,1]`): the printed use says which one is
-meant, and `fam` is that. Where the symbol has one definition only, it is that one. -/
+meant, and `fam` is that. Where the symbol has one definition only, it is that one, unless a sentence that is not read introduces the symbol without a
+subscript. -/
 def lookupGlobAs (fam : Bool) (key : Codes) : M (Option (Nat × Glob)) := do
   let st ← get
   -- (the latest of the kind, and the latest of the other kind)
@@ -825,7 +862,7 @@ def lookupGlobAs (fam : Bool) (key : Codes) : M (Option (Nat × Glob)) := do
         if g.family == fam then (same <|> some (i, g), other) else (same, other <|> some (i, g))
       else (same, other)
   let (same, other) := find 0 st.globs
-  pure (same <|> other)
+  pure (same <|> (if !fam && other.isSome && st.unreadMeaning key then none else other))
 
 /-- The definition that the symbol `key`, written without a subscript, names. -/
 def lookupGlob (key : Codes) : M (Option (Nat × Glob)) := lookupGlobAs false key
@@ -2559,6 +2596,10 @@ def smulBy (t s : Ty) : M (Option (Tm × Ty)) := do
 
 /-- `op` on elements of `t`, applied to `args`: the method's constant. -/
 def callMethodAt (t : Ty) (op : OpKey) (args : List Tm) : M (Tm × Ty) := do
+  match op with
+  | .fn n => usualMeaning n
+  | .abs => usualMeaning w!"|v|"
+  | _ => pure ()
   let some (c, cty) ← method t op
     | fail E.finding (opName op ++ w!" has no meaning on " ++ (← tyName t) ++ w!" in the vocabulary")
   -- (a notation defined on some elements only, such as the product of two matrices of
@@ -6976,24 +7017,25 @@ def term : Nat → Scope → PF → MT → M (Tm × Ty)
       -- `|u(x,t)|`: the Euclidean norm of the value of a field
       | .app (.id n) _ =>
         if (st.fields.lookup n).isSome then do
+          usualMeaning w!"|v|"
           match ← fieldAt f sc [] x with
           | [v] => pure (.abs v, .real)
           | vs => pure (.app (.app (.prim .rpow) (sumAll (vs.map fun v => Tm.mul v v))) (.div (.num 1) (.num 2)), .real)
         else do
           let (a, aty) ← term f sc pf x
           -- (`|A\cup B|`: the number of elements of a set)
-          if aty == .fn .real .prop then pure (cardTm a, .real)
+          if aty == .fn .real .prop then do usualMeaning w!"|A|"; pure (cardTm a, .real)
           else if (← ownTy aty) || (← method aty .abs).isSome then callMethod aty .abs [a]
-          else do let a ← asReal (a, aty); pure (.abs a, .real)
+          else do let a ← asReal (a, aty); usualMeaning w!"|x|"; pure (.abs a, .real)
       | _ => do
         -- `|A|` of a set: its number of elements
         unstatedCount x
         let (a, aty) ← term f sc pf x
-        if aty == .fn .real .prop then pure (cardTm a, .real)
+        if aty == .fn .real .prop then do usualMeaning w!"|A|"; pure (cardTm a, .real)
         -- (of an element of a vocabulary's type: its method, the modulus of a
         -- complex number)
         else if (← ownTy aty) || (← method aty .abs).isSome then callMethod aty .abs [a]
-        else do let a ← asReal (a, aty); pure (.abs a, .real)
+        else do let a ← asReal (a, aty); usualMeaning w!"|x|"; pure (.abs a, .real)
     | .minm [x, y] => do
       let a ← asReal (← term f sc pf x); let b ← asReal (← term f sc pf y)
       pure (.app (.app (.prim .min) a) b, .real)
@@ -7073,7 +7115,7 @@ def term : Nat → Scope → PF → MT → M (Tm × Ty)
       applyAll (.glob h) g.ty g.doms [a]
     | .sub b i =>
       match b with
-      | .app (.id nm) [x] => if nm == w!"@norm" then normTm f sc pf x (some i) else subTm f sc pf m b i
+      | .app (.id nm) [x] => if nm == w!"@norm" then do usualMeaning nm; normTm f sc pf x (some i) else subTm f sc pf m b i
       | _ => subTm f sc pf m b i
     -- `\int_{[0,1]^2} e\,\mathrm{d}C(u,v)`: the integral of `e`, a function of the points
     -- `u`, `v` of an interval type of the vocabulary, against the probability measure whose
@@ -7202,6 +7244,7 @@ def term : Nat → Scope → PF → MT → M (Tm × Ty)
       pure (.guard (Tm.mkAnd (.app (.app (.const ib2) ct) fn) ae) (.app (.app (.const i2) ct) fn), .real)
     | .app (.sup (.sub (.id k) (.id s)) (.neg (.num 1))) [a] => do
       -- `\Phi_{\mathrm N}^{-1}(a)`: the inverse of a function with a subscript in its name
+      usualMeaning w!"^{-1}"
       let fn := (symKey (.sub (.id k) (.id s))).getD k
       let (i, g) ← liftO (← lookupGlob fn) E.undefined fn
       if g.family then fail E.unsupported fn
@@ -7214,6 +7257,7 @@ def term : Nat → Scope → PF → MT → M (Tm × Ty)
         pure (.the dty (conjAll (dom ++ [.eq fy.1 (shift 1 0 a')])), dty)
       | _ => fail E.type fn
     | .app (.sup (.id fn) (.neg (.num 1))) [a] => do
+      usualMeaning w!"^{-1}"
       -- `\varphi^{-1}(U)` of a map of structures and a set: the type's method for the preimage
       if let some (i, t) := lookupLocal sc fn then
         if (← ownTy t) && (← method t (.fn w!"@preimage")).isSome then
@@ -7241,10 +7285,10 @@ def term : Nat → Scope → PF → MT → M (Tm × Ty)
     -- `xz(x+z)`: a number before parentheses is a factor, not a function
     | .app (.id n) [a] => do
       wholeNotation (member f) (fun m => (·.2) <$> term f sc none m) sc n [a]
-      if n == w!"@norm" then normTm f sc pf a none else
+      if n == w!"@norm" then do usualMeaning n; normTm f sc pf a none else
       -- `\pi(1-\cos t)`: the number `π` before parentheses is a factor (no function is
       -- named `\pi`)
-      if n == w!"\\pi" && (lookupLocal sc n).isNone && (← lookupGlob n).isNone then term f sc pf (.mul (.id n) a) else
+      if n == w!"\\pi" && (lookupLocal sc n).isNone && (← lookupGlob n).isNone then do usualMeaning w!"\\pi("; term f sc pf (.mul (.id n) a) else
       -- `\mathbf 1\{φ\}`: the indicator of a condition, `1` where it holds and `0` elsewhere
       if n == w!"@ind" then do
         let c ← propOf f sc pf a
@@ -7266,6 +7310,7 @@ def term : Nat → Scope → PF → MT → M (Tm × Ty)
         match a with
         | .tuple [x, y] => do
           if (← lookupGlob n).isSome then fail E.unsupported
+          standardMeaning n
           pure (gcdTm (← asReal (← term f sc pf x)) (← asReal (← term f sc pf y)), .real)
         | _ => fail E.undefined n
       else
@@ -7582,10 +7627,12 @@ def term : Nat → Scope → PF → MT → M (Tm × Ty)
             term f sc pf y
         else
         if op == w!"\\gcd" && (lookupLocal sc op).isNone && (← lookupGlob op).isNone then do
+          standardMeaning op
           pure (gcdTm (← asReal (← term f sc pf x)) (← asReal (← term f sc pf y)), .real)
         else
         -- `\operatorname{lcm}(a,b)`, unless the article defines `lcm`
         if (op == w!"lcm" || op == w!"\\lcm") && (lookupLocal sc op).isNone && (← lookupGlob op).isNone then do
+          standardMeaning op
           pure (lcmTm (← asReal (← term f sc pf x)) (← asReal (← term f sc pf y)), .real)
         else
         if op == w!"\\cup" || op == w!"\\times" || op == w!"\\cap" || op == w!"\\setminus" then setOp f sc pf op x y
