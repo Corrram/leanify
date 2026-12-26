@@ -517,11 +517,20 @@ force, `for $x\ne0$`, is one of the statement; `for all $x\ne0$` would bind the 
 def phraseAlone (e : Env) (q : Items) : Option Scope :=
   if starts ph!"for infinitely many" q then manyPhrase e q else
   let pos := posOf q
+  -- (`for $ab>0$`, `for $\lvert c\rvert<1$`: no phrase of the grammar, and a condition as `for $c>0$` is, where all its letters are in force)
+  let given : Option Scope := match q with
+    | [f, .mt ts] => if f.key != w!"for" || !isStatement ts || (Natural.letters ts).isEmpty || !(Natural.letters ts).all e.known.contains then none else
+      match e.parse [.mt ts] with
+      | some (.claims .none [] [cl]) =>
+        if plain cl then some { kind := .cond, wrap := .ifClause cl.clause, names := Natural.letters ts, conds := [⟨headsOf ts, Natural.letters ts, sortOf [.mt ts]⟩] }
+        else none
+      | _ => none
+    | _ => none
   let (some_, q') : Bool × Items := match q with
     | f :: s :: r => if s.key == w!"some" then (true, f :: say pos ph!"every" ++ r) else (false, q)
     | _ => (false, q)
   match around e (q' ++ say pos ph!"," ++ [markItem pos]) with
-  | none => none
+  | none => given
   | some (bs, hs) =>
     -- (`for $a>1$` of a constant `a` of the article is a condition)
     let binds := (q[1]?).any (fun i => !i.isM) || (match q.find? (·.isM) with | some (.mt ts) => ts.any (·.tok == .cmd w!"in") | _ => false)
@@ -1870,14 +1879,24 @@ def mixed (e : Env) (is : Items) : Option Codes :=
   | .error (.unclear msg) => if msg == unclearMix then some msg else none
   | _ => none
 
-/-- The finding about a condition inside a sentence (`mixed`): what stands behind one of the `links`, up to the next comma or link. -/
+/-- The finding about a condition at the end of the condition of another sentence, `$a>0$ and $a<c$ for $c>0$` about a `c` in force: one of the last
+statement alone, or of both. -/
+def ended (e : Env) (is : Items) : Option Codes :=
+  if !has [w!"and"] is || !has [w!"for"] is then none else
+  match condition { e with skeleton := true } is with
+  | .error (.unclear msg) => if msg == unclearCond then some msg else none
+  | _ => none
+
+/-- The finding about a condition inside a sentence (`mixed`, `ended`): what stands behind one of the `links`, up to the next comma or link. -/
 def mixedInside (links : List (List Codes)) (e : Env) (is : Items) : Option Codes :=
-  if !has [w!"and"] is || !has [w!"or"] is then none else
+  if !has [w!"and"] is || !has [w!"or", w!"for"] is then none else
   (List.range is.length).findSome? fun i => do
     let r ← after links (is.drop i)
     let here := (opening r).takeWhile fun x => !x.isIn [[44], [59], [58], w!"then", w!"we", w!"let", w!"if", w!"iff", w!"when", w!"whenever", w!"unless", w!"provided",
       w!"implies", w!"imply", w!"such"]
-    if startsStatement here then mixed (e.with (lettersIn (is.take i))) here else none
+    -- (the index of `a sequence $(a_n)$ such that $a_0=1$ and $a_{n+1}=2a_n$ for $n\ge0$` is not in force)
+    let named := (is.take i).flatMap fun x => match x with | .mt ts => Natural.headLetters ts | _ => []
+    if startsStatement here then (mixed (e.with (lettersIn (is.take i))) here).orElse fun _ => ended (e.with named) here else none
 
 /-- Whether the forms of the grammar group the statements of the condition of a notion so (`c`: with `Env.skeleton`): each part between two `and` is one
 statement, or alternatives that are one statement each. -/
@@ -1908,6 +1927,19 @@ def nounCut (is : Items) : Option (Items × Items) := do
   let i ← (List.range is.length).find? fun i => i > 0 && (after nounLinks (is.drop i)).any startsStatement
   let r ← after nounLinks (is.drop i)
   some (is.take (is.length - r.length), r)
+
+/-- A sentence that names a notion behind its condition, cut around the condition: `If`, `$x>0$ and $x<1$, or $x=-2$`, and `, then a real number $x$ is called good`. -/
+def frontCut (is : Items) : Option (Items × Items × Items) := do
+  let lead := (is.takeWhile (·.isIn [w!"then", w!"moreover", w!"furthermore", w!"finally", w!"similarly", w!"now", w!"also", w!"next", [44]])).length
+  let r ← after [ph!"if", ph!"when", ph!"whenever"] (is.drop lead)
+  let v ← r.findIdx? (·.isIn [w!"called", w!"call", w!"say", w!"said"])
+  let c ← (List.range v).reverse.find? fun i => (r[i]?).any (·.key == [44])
+  if c == 0 || !startsStatement r then none
+  some (is.take (is.length - r.length), r.take c, r.drop c)
+
+/-- The ways to cut a definition around its condition: the words before it, the condition, and the words behind it. -/
+def notionCuts (is : Items) : List (Items × Items × Items) :=
+  ((notionCut is).map fun (a, c) => (a, c, [])).toList ++ (frontCut is).toList ++ ((nounCut is).map fun (a, c) => (a, c, [])).toList
 
 /-- The definition of a notion with the clause `c` in place of the mark (`markItem`) that stands for its condition. -/
 def plugNotion (c : Clause) (sn : Sent) : Option Sent :=

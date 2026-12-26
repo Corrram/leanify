@@ -12143,29 +12143,100 @@ def figureBounds : Nat → Tm → List (Nat × Bool × (Int × Nat) × Bool)
     | .eq (.loc i) a | .eq a (.loc i) => bound i true a false ++ bound i false a false
     | _ => []
 
-/-- A variable for which the conditions of a claim leave no number (`x>0` and `x<0`), by its place among the variables in front of the claim. -/
-def noNumberLeft : Nat → Nat → List (Nat × Bool × (Int × Nat) × Bool) → Tm → Option Nat
+/-- The bounds in figures that a formula writes, `$x<0$`, `$0\le x\le\frac12$`, `$x\in[0,1]$`, as `figureBounds` has them (`none`: a number that is
+written in another way). -/
+def writtenBounds : Nat → MT → List (Bool × Option (Int × Nat) × Bool)
+  | 0, _ => []
+  | f + 1, m =>
+    let bound (below : Bool) (x : MT) (strict : Bool) : List (Bool × Option (Int × Nat) × Bool) :=
+      if (freeIds 64 [] x).isEmpty then [(below, Math.numeralOf x, strict)] else []
+    let own := match m with
+      | .chain x rest => ((x :: rest.map (·.2)).zip rest).flatMap fun (a, rel, b) => match rel with
+        | .lt => bound false b true ++ bound true a true
+        | .le => bound false b false ++ bound true a false
+        | .gt => bound true b true ++ bound false a true
+        | .ge => bound true b false ++ bound false a false
+        | .eq | .defeq => bound true b false ++ bound false b false ++ bound true a false ++ bound false a false
+        | _ => []
+      | .interval a b => bound true a false ++ bound false b false
+      | .ival a b l r => bound true a l ++ bound false b r
+      | _ => []
+    own ++ (mtChildren m).flatMap (writtenBounds f)
+
+/-- The bounds in figures that a sentence or a noun phrase writes: those of its formulas, `positive`, and `less than $1$`. -/
+def writtenIn (cs : List Chunk) : List (Bool × Option (Int × Nat) × Bool) :=
+  let any (v : Option (Int × Nat)) : List (Bool × Option (Int × Nat) × Bool) := [(true, v, true), (true, v, false), (false, v, true), (false, v, false)]
+  let formula (ts : List MTok) : List (Bool × Option (Int × Nat) × Bool) := match Math.parseFormula ts with
+    | some x => writtenBounds 64 x
+    | none => if ts.any [MTok.sym 60, .sym 61, .sym 62, .cmd w!"le", .cmd w!"ge", .cmd w!"leq", .cmd w!"geq"].contains then any none else []
+  (cs.flatMap fun c => match c with
+    | .m ts | .d ts _ => formula ts
+    | .w w =>
+      if w == w!"positive" then [(true, some (0, 1), true), (true, some (1, 1), false)] else if w == w!"negative" then [(false, some (0, 1), true)]
+      else if w == w!"nonnegative" then [(true, some (0, 1), false)] else if w == w!"nonpositive" then [(false, some (0, 1), false)] else []
+    | _ => []) ++
+  (cs.zip (cs.drop 1)).flatMap fun (a, b) => match a, b with
+    | .w w, .m ts =>
+      if !([w!"than", w!"least", w!"most", w!"above", w!"below", w!"between", w!"and", w!"exceeding"] : List Codes).contains w then [] else
+      match Math.parseFormula ts with
+      | some x => if (freeIds 64 [] x).isEmpty then any (Math.numeralOf x) else []
+      | none => []
+    | _, _ => []
+
+/-- The noun phrases of a clause and of its binders: `positive real number $x<1$` of `$f(x)=0$ for every positive real number $x<1$`. -/
+def clausePhrases : Nat → Clause → List (List Chunk)
+  | 0, _ => []
+  | f + 1, c =>
+    let ofBind (b : Bind) : List (List Chunk) :=
+      (match b with | .many bs | .hyp (.many bs) => bs | .hyp b => [b] | b => [b]).filterMap fun b => match b with | .noun np => some np | _ => none
+    match c with
+    | .under b c | .thereIs b c => ofBind b ++ clausePhrases f c
+    | .everyNP np _ bs => np :: bs.flatMap ofBind
+    | .everyIs np _ _ | .isA _ np _ | .existsNP np _ none | .countNP np _ _ none | .infinitelyMany np none | .countSuch np _ _ none => [np]
+    | .everyMod np md => [np, md]
+    | .forEveryNP c np | .existsNP np _ (some c) | .countNP np _ _ (some c) | .infinitelyMany np (some c) | .countSuch np _ _ (some c) => np :: clausePhrases f c
+    | .existsNPs nps cs => nps ++ cs.flatMap (clausePhrases f)
+    | .ifThen _ c | .aliased _ c | .noneExist c => clausePhrases f c
+    | .ifClause p q | .iffC p q | .orC p q | .xorC p q | .firstOf p q => clausePhrases f p ++ clausePhrases f q
+    | .both cs => cs.flatMap (clausePhrases f)
+    | _ => []
+
+/-- The bounds in figures that a hypothesis writes. -/
+def writtenInClause (c : Clause) : List (Bool × Option (Int × Nat) × Bool) :=
+  (clauseMaths c ++ clauseRanges 16 c).flatMap (writtenBounds 64) ++ (clausePhrases 16 c).flatMap writtenIn
+
+/-- Whether one of the bounds that are written is the bound of a condition. A notion of the vocabulary has bounds of its own: `a periodic point of least
+period $1$` says something of all `z` with `1\le z` and `z<1`, and the author has not written this range. -/
+def isWritten (written : List (Bool × Option (Int × Nat) × Bool)) (b : Bool × (Int × Nat) × Bool) : Bool :=
+  let (below, (c, d), strict) := b
+  written.any fun (below', v, strict') => below == below' && strict == strict' && match v with
+    | some (a, b) => a * Int.ofNat d == c * Int.ofNat b
+    | none => true
+
+/-- A variable for which the conditions of a claim leave no number (`x>0` and `x<0`), by its place among the variables in front of the claim. `counts`: the
+bounds that are looked at. -/
+def noNumberLeft (counts : Bool × (Int × Nat) × Bool → Bool) : Nat → Nat → List (Nat × Bool × (Int × Nat) × Bool) → Tm → Option Nat
   | 0, _, _, _ => none
-  | f + 1, n, bs, .all _ b => noNumberLeft f (n + 1) (bs.map fun (i, r) => (i + 1, r)) b
+  | f + 1, n, bs, .all _ b => noNumberLeft counts f (n + 1) (bs.map fun (i, r) => (i + 1, r)) b
   | f + 1, n, bs, .imp h b =>
-    let bs := bs ++ figureBounds 64 h
+    let bs := bs ++ (figureBounds 64 h).filter fun (_, r) => counts r
     let none_ := bs.find? fun (i, below, (a, b), s) => below && bs.any fun (j, below', (c, d), s') =>
       i == j && !below' && (decide (c * b < a * d) || (c * b == a * d && (s || s')))
     match none_ with
     | some (i, _) => if i < n then some (n - 1 - i) else none
-    | none => noNumberLeft f n bs b
+    | none => noNumberLeft counts f n bs b
   | _, _, _, _ => none
 
 /-- Whether a range inside of a term leaves no number, `for $x<0$ and $x>1$` in a definition or in a condition of a claim. `front`: the quantifiers and conditions in front of a claim are left
 out, of which `emit` takes care. -/
-def emptyRange : Nat → Bool → Tm → Bool
+def emptyRange (counts : Bool × (Int × Nat) × Bool → Bool) : Nat → Bool → Tm → Bool
   | 0, _, _ => false
   | f + 1, front, t =>
-    let inside := emptyRange f false
+    let inside := emptyRange counts f false
     match t with
-    | .all ty b => (!front && (noNumberLeft 64 0 [] (.all ty b)).isSome) || emptyRange f front b
-    | .imp h b => inside h || emptyRange f front b
-    | .lam ty d b => (noNumberLeft 64 0 [] (.all ty (.imp d .tt))).isSome || inside d || inside b
+    | .all ty b => (!front && (noNumberLeft counts 64 0 [] (.all ty b)).isSome) || emptyRange counts f front b
+    | .imp h b => inside h || emptyRange counts f front b
+    | .lam ty d b => (noNumberLeft counts 64 0 [] (.all ty (.imp d .tt))).isSome || inside d || inside b
     | .app x y | .add x y | .sub x y | .mul x y | .div x y | .eq x y | .lt x y | .le x y | .and x y | .or x y | .iff x y | .guard x y => inside x || inside y
     | .neg x | .abs x | .powNat x _ | .not x => inside x
     | .cases c v r => inside c || inside v || inside r
@@ -12185,7 +12256,7 @@ def emit (c : SentCtx) (body : Tm) (cites : List Codes) (vars? : Option (List Co
     fail E.finding w!"that such an object exists is not checked: a noun that the article does not define is assumed to have an element"
   -- (`Let $x>0$. … If $x<0$, …`: the claim would say nothing. In a proof, a contradiction may be the aim)
   if (match c.ctx.kind with | .result _ => !(st.envHyps.any (·.contra)) | _ => false) then
-    if let some k := noNumberLeft 64 0 [] body then
+    if let some k := noNumberLeft (fun _ => true) 64 0 [] body then
       fail E.final (w!"the conditions on " ++ (match vars[k]? with | some v => w!"$" ++ v ++ w!"$" | none => w!"a number of this statement") ++
         w!" exclude each other, with those that hold from the sentences or the `if` before it (`Let $x>0$. … If $x<0$, …`): the statement would say nothing")
   match c.ctx.kind with
@@ -26281,29 +26352,29 @@ def compileAttempt (useFixed : Bool) (envs : List (Codes × Nat)) (c : CState) (
     ((Grammar.parseSentence p).map fun sn => [(p, sn)]) <|>
     ((Grammar.partsOf p).bind fun ps => ps.mapM fun q => (Grammar.parseSentence q).map (q, ·)) <|>
     (if inResult then (Grammar.nestedAlts avoidVars p (st0.verbs.map (·.1))).head?.map fun sn => [(p, sn)] else none)
-  -- (`By a \emph{good number} we mean a real number $x$ such that A and B, or C.`: `A real number $x$ is called a good number if A and B, or C.`, `Natural.meanStep`)
-  let nounAs (ts : List PTok) : Option (Except (Codes × Bool) (Option (List (Sentence × Grammar.Sent)))) :=
-    match Grammar.parseSentence { s with toks := finish (standard ts) } with
-    | some (.defNotion ..) => do
-      let (before, cond) ← Compose.nounCut (Natural.items (Flex.sentenceBody (inLine ts)))
-      let e := Compose.envOf parseWritten varsHere (namesIn ts) constants (Natural.posOf cond) true st0.together [] (Natural.lettersIn before)
-      match Compose.condition { e with skeleton := true } cond with
-      | .ok g => if Compose.flatGroups 40 g.clause then none else some (.ok none)
-      | .error (.unclear msg) => if msg == Compose.unclearMix then some (.error (msg, true)) else none
-      | .error .unread => none
-    | _ => none
-  let verbNotion (ts : List PTok) : Option (Except (Codes × Bool) (Option (List (Sentence × Grammar.Sent)))) := do
-    let (before, cond) ← Compose.notionCut (Natural.items (Flex.sentenceBody (inLine ts)))
+  -- (the sentence with a mark in place of its condition: as the forms read it, `Then $x$ is called good if …`, `By a \emph{good number} we mean a real number
+  -- $x$ such that …` and `If …, then a real number $x$ is called good.` by `Grammar.defAlt`)
+  let framed (c : Natural.Items × Natural.Items × Natural.Items) : Option ((Natural.Items × Natural.Items × Natural.Items) × List (Sentence × Grammar.Sent)) :=
+    let p := Natural.posOf c.2.1
+    let marked := finish (standard (Natural.flat (c.1 ++ [Compose.markItem p] ++ c.2.2) ++ [Flex.period p]))
+    let fits (frame : List (Sentence × Grammar.Sent)) : Bool := (frame.filter fun x => (Compose.plugNotion .absurd x.2).isSome).length == 1
+    let q : Sentence := { s with toks := marked }
+    (((asIs marked).filter fits) <|> (((Grammar.defAlt q).map fun sn => [(q, sn)]).filter fits)).map fun frame => (c, frame)
+  let notionAs (ts : List PTok) : Option (Except (Codes × Bool) (Option (List (Sentence × Grammar.Sent)))) := do
+    if !ts.any (fun t => Grammar.textWord t == some w!"or") then none
+    let ((before, cond, rest), frame) ← (Compose.notionCuts (Natural.items (Flex.sentenceBody (inLine ts)))).findSome? framed
     let p := Natural.posOf cond
-    let frame ← asIs (finish (standard (Natural.flat (before ++ [Compose.markItem p]) ++ [Flex.period p])))
-    if (frame.filter fun x => (Compose.plugNotion .absurd x.2).isSome).length != 1 then none
-    let e := Compose.envOf parseWritten varsHere (namesIn ts) constants p true st0.together [] (Natural.lettersIn before)
+    -- (`If an integer $n$ satisfies A, then $n$ is called good.`: the condition introduces the letter)
+    let named := rest.takeWhile fun i => !i.isM
+    let introduces : Bool := !rest.isEmpty && !named.any (·.isIn [w!"a", w!"an", w!"any", w!"every", w!"each", w!"the"]) &&
+      (Natural.lettersIn ((rest.drop named.length).take 1)).any fun l => !varsHere.contains l
+    let e := Compose.envOf parseWritten varsHere (namesIn ts) constants p true st0.together [] (Natural.lettersIn (before ++ rest))
     let read (e : Compose.Env) : Compose.R Compose.Got := Compose.condition e cond
     match read { e with skeleton := true } with
     | .error (.unclear msg) => if msg != Compose.unclearMix then none else
         some (.error (msg, match read { e with lenient := true } with | .ok _ => true | .error _ => false))
     | .error .unread => none
-    | .ok g => if Compose.flatGroups 40 g.clause then none else match read e with
+    | .ok g => if Compose.flatGroups 40 g.clause then none else if introduces then some (.ok none) else match read e with
       | .ok g =>
         let whole := finish (standard ts)
         let cut := finish (standard (Natural.flat cond))
@@ -26312,8 +26383,6 @@ def compileAttempt (useFixed : Bool) (envs : List (Codes × Nat)) (c : CState) (
           | none => (q, sn))))
       | .error (.unclear msg) => some (.error (msg, true))
       | .error .unread => some (.ok none)
-  let notionAs (ts : List PTok) : Option (Except (Codes × Bool) (Option (List (Sentence × Grammar.Sent)))) :=
-    if !ts.any (fun t => Grammar.textWord t == some w!"or") then none else (verbNotion ts).orElse fun _ => nounAs ts
   let readAs (p : Sentence) : Option (List (Sentence × Grammar.Sent)) := match notionAs p.toks with
     | some (.ok r) => r
     | some (.error _) => none
@@ -26418,7 +26487,7 @@ def compileAttempt (useFixed : Bool) (envs : List (Codes × Nat)) (c : CState) (
     -- (`\[A,\qquad B\quad\text{or}\quad C\]` in a result)
     if inResult && st0.pendingFinding == some Compile.displayOrText then some (Compile.displayOrText, true) else
     -- (`$A$ is not empty and bounded`; `$A$ if and only if $B$, which means that $C$`; `$A$ if $C$, and hence $B$`)
-    match ((Natural.unclearNegation (st0.verbs.map (·.1.headD [])) asWritten).orElse fun _ => explainedIssue.orElse fun _ =>
+    match ((Natural.unclearNegation (st0.verbs.map (·.1.headD [])) asWritten).orElse fun _ => (Natural.mixedPredicates asWritten).orElse fun _ => explainedIssue.orElse fun _ =>
         (Natural.unclearConsequence settled asWritten).orElse fun _ => Natural.unclearRelative asWritten).orElse fun _ =>
         if isResult then Natural.unclearImplied asWritten else none with
     | some u => some (asked u)
@@ -28064,8 +28133,14 @@ def compileOne (envs : List (Codes × Nat)) (c : CState) (s : Sentence) : CState
   -- (`$f(x)=0$ for $x<0$ and $x>1$` in a definition or a condition: `and` joins two conditions on one number)
   let r := match r.outcomesRev.head? with
     | some (.compiled ds cs) =>
-      if (ds.any fun i => i ≥ c.st.values.length && (r.st.values[i]?).any (Compile.emptyRange 200 false)) ||
-          (cs.any fun i => i ≥ c.st.claims.length && (r.st.claims[i]?).any fun (k : Claim) => !k.refuted && Compile.emptyRange 200 (!(k.role matches .text)) k.body) then
+      let new : List BindInfo := r.st.envBinders.filter fun (b : BindInfo) => !c.st.envBinders.contains b
+      let empty (counts : Bool × (Int × Nat) × Bool → Bool) : Bool := (ds.any fun i => i ≥ c.st.values.length && (r.st.values[i]?).any (Compile.emptyRange counts 200 false)) ||
+        (new.any fun (b : BindInfo) => b.pred.any (Compile.emptyRange counts 200 false)) ||
+        (cs.any fun i => i ≥ c.st.claims.length && (r.st.claims[i]?).any fun (k : Claim) => !k.refuted && Compile.emptyRange counts 200 (!(k.role matches .text)) k.body)
+      -- (only a range that the article writes, here or in a hypothesis: `Compile.isWritten`)
+      let written : Unit → List (Bool × Option (Int × Nat) × Bool) := fun _ => ((Grammar.chunks (s.toks.length + 1) s.toks []).elim [(true, none, true), (true, none, false),
+        (false, none, true), (false, none, false)] Compile.writtenIn) ++ (c.st.envHyps ++ r.st.envHyps).flatMap fun (h : Hyp) => Compile.writtenInClause h.clause
+      if empty (fun _ => true) && empty (Compile.isWritten (written ())) then
         { r with st := c.st, outcomesRev := .failed ⟨E.finding, w!"no number satisfies all conditions of a range of this sentence, or of a hypothesis before it (`$f(x)=0$ for $x<0$ and $x>1$`), so that it says nothing: `and` joins conditions on one number. Write `whenever $x<0$ or $x>1$`, or say it for each of the two"⟩ :: c.outcomesRev }
       else r
     | _ => r

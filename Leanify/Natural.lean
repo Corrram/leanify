@@ -4843,6 +4843,42 @@ def unclearNegation (verbs : List Codes) (toks : List PTok) : Option Unclear :=
     some ⟨msg, [sentence (is.take j ++ is.drop (j + 1 + m.length)), sentence (is.take (v + 1) ++ is.drop (j + 1))]⟩
   (List.range is.length).findSome? at'
 
+/-- The finding about `is A and B or C` and `is A or B and C`, where nothing shows which of the two words joins first. `either` and `both` show it, and `or` can stand inside one
+predicate (`greater than or equal to`, `bounded above or below`). -/
+def mixedPredicates (toks : List PTok) : Option Unclear :=
+  let is := items (sentenceBody toks)
+  if !has [w!"and"] is || !has [w!"or"] is then none else
+  let sentence (s : Items) : List PTok := flat s ++ [period (posOf is)]
+  let sides : List Codes := [w!"above", w!"below", w!"left", w!"right", w!"addition", w!"multiplication", w!"sums", w!"products", w!"unions", w!"intersections"]
+  (List.range is.length).findSome? fun k => do
+    let v ← is[k]?
+    if !v.isIn [w!"is", w!"are", w!"be"] then none
+    let list := (is.drop (k + 1)).takeWhile fun i => !i.isIn ([44] :: verbWords ++ predicateEnds) && (match i with
+      | .ot t => t.tok == .punct 45
+      | .mt ts => !isStatement ts
+      | _ => true)
+    if has [w!"either", w!"both", w!"neither", w!"nor", w!"not", w!"never"] list then none
+    -- the places of `and` and `or` that a predicate follows
+    let begins (i : Item) : Bool := match i with | .wd w _ => !newStatement.contains w && !verbWords.contains w && w != w!"equal" | _ => false
+    let joins := (List.range list.length).filter fun j => (list[j]?).any (·.isIn [w!"and", w!"or"]) && (list[j + 1]?).any begins &&
+      !(j > 0 && (list[j - 1]?).any (·.isIn sides) && (list[j + 1]?).any (·.isIn sides))
+    if !list.head?.any begins then none
+    let (a, b) ← (joins.zip (joins.drop 1)).find? fun (a, b) => (list[a]?).map (·.key) != (list[b]?).map (·.key)
+    let from' := ((joins.filter (· < a)).getLast?.map (· + 1)).getD 0
+    let till := ((joins.find? (· > b))).getD list.length
+    let text (i j : Nat) (d : Codes) : Codes := (asText ((list.take j).drop i)).getD d
+    let one := text from' a w!"A"
+    let two := text (a + 1) b w!"B"
+    let three := text (b + 1) till w!"C"
+    let verb := if v.key == w!"be" then w!"is" else v.key
+    let first := (list[a]?).any (·.key == w!"and")
+    let msg := w!"`and` and `or` without a comma between them can be grouped in two ways: " ++ (if first then
+        w!"write `" ++ verb ++ w!" " ++ one ++ w!" and either " ++ two ++ w!" or " ++ three ++ w!"`, or repeat the subject after a comma (`$x$ " ++ verb ++ w!" " ++ one ++
+          w!" and " ++ two ++ w!", or $x$ " ++ verb ++ w!" " ++ three ++ w!"`)"
+      else w!"repeat the subject after a comma where the outer one joins (`$x$ " ++ verb ++ w!" " ++ one ++ w!", or $x$ " ++ verb ++ w!" " ++ two ++ w!" and " ++ three ++
+        w!"`, `$x$ " ++ verb ++ w!" " ++ one ++ w!" or " ++ two ++ w!", and $x$ " ++ verb ++ w!" " ++ three ++ w!"`)")
+    some ⟨msg, [sentence (is.take (k + 1 + b) ++ is.drop (k + 1 + till)), sentence (is.take (k + 1 + from') ++ is.drop (k + 1 + a + 1))]⟩
+
 /-! ### Ranges and conditions behind an existence
 
 `There is no prime $p$ with $n<p\le2n$ for $n\ge1$.`: the range says for which `n` this is so, and there may be another `p` for each of them. `There is a constant $C$ with
