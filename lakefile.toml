@@ -925,6 +925,12 @@ srcDir = "tests"
 globs = ["NaturalRefused.+"]
 
 [[lean_lib]]
+# The object of a kind, clauses behind a new object, classes with two descriptions, products of ideals, numerals of a ring.
+name = "NaturalDescribed"
+srcDir = "tests"
+globs = ["NaturalDescribed.+"]
+
+[[lean_lib]]
 # Where a binder, a hypothesis and a domain end; lists and trailing phrases after an equivalence.
 name = "Scopes"
 srcDir = "tests"

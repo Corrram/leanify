@@ -12977,6 +12977,22 @@ def weSay (subj : List Chunk) (phrase : List Codes) (o : List Chunk) (cond : MT)
   modify fun st => { st with preds := st.preds ++ [(phrase, i)] }
   pure ([i], [])
 
+/-- The members that a gloss names, without the words around them: `that is, of NOUNS`, `that is, of all NOUNS`, `that is, the set of all NOUNS`,
+`that is, all NOUNS`, `that is, the NOUNS`. (Behind `the`, the noun is a plural: `the NOUN $x$` is one object.) -/
+def glossMembers (np : List Chunk) : List Chunk :=
+  let np := (kw [w!"of"] np).getD np
+  match kw [w!"the"] np with
+  | some r =>
+    match Grammar.classOf r with
+    | some s => s
+    | none =>
+      let stops : List Codes := [w!"with", w!"on", w!"of", w!"in", w!"from", w!"to", w!"such", w!"that", w!"which", w!"whose", w!"satisfying", w!"where", w!"for", w!"over"]
+      let ws := r.takeWhile fun c => match c with | .w w => !stops.contains w | .p 45 => true | _ => false
+      match ws.getLast? with
+      | some (.w w) => if Grammar.pluralWord w then r else np
+      | _ => np
+  | none => (kw [w!"all"] np).getD np
+
 /-- `let $S$ denote the class of Ns, that is, NP`: `S` is the class described by
 the noun phrase `NP`, and `N` (singular) names it. -/
 def defClass (c : SentCtx) (sym : MT) (plural : List Codes) (np : List Chunk) : M (List Nat × List Nat) := do
@@ -12986,7 +13002,7 @@ def defClass (c : SentCtx) (sym : MT) (plural : List Codes) (np : List Chunk) : 
   let st0 ← get
   -- (behind the gloss, `…, and we refer to the literature for background`)
   let ends := (List.range np.length).find? fun i => (punct 44 (np.drop i) >>= kw [w!"and", w!"we", w!"refer"]).isSome && !(np.drop i).any fun ch => match ch with | .m _ | .d _ _ => true | _ => false
-  let np := match ends with | some i => np.take i | none => np
+  let np := glossMembers (DefForm.dropCites (np.length + 1) (match ends with | some i => np.take i | none => np))
   let read (cs : List Chunk) : M (Except Err (BindInfo × St)) := do
     set { st0 with strongConds := plural.isEmpty }
     tryCatch (do let b ← nounPhrase cs; pure (.ok (b, ← get))) fun e => pure (.error e)

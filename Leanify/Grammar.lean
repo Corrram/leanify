@@ -6528,21 +6528,43 @@ def defItem (cs : List Chunk) : Option (DefItem × List Chunk) := do
     some (⟨name, m, []⟩, r2)
 
 /-- The words with which a relative clause speaks of the name of an object, of its use or of its history: `, which will be used below`, `, which emphasizes the
-leading ranks`. Any other relative clause says something of the object, and is no remark (`, which is negative`). -/
-def remarkOpenings : List (List Codes) :=
-  let is_ : List (List Codes) := [[w!"called"], [w!"known", w!"as"], [w!"denoted"], [w!"used"], [w!"needed"], [w!"useful"], [w!"convenient"], [w!"standard"], [w!"classical"],
-    [w!"well", w!"known"], [w!"due", w!"to"], [w!"of", w!"interest"], [w!"of", w!"independent", w!"interest"], [w!"important"]]
+leading ranks`. Any other relative clause says something of the object, and is no remark (`, which is negative`). `true`: the words name something
+(`called the leading rank`, `we use this map`); behind the others only a place, a time or a purpose may follow (`remarkOf`). -/
+def remarkOpenings : List (List Codes × Bool) :=
+  let named : List (List Codes) := [[w!"called"], [w!"known", w!"as"], [w!"denoted"], [w!"due", w!"to"]]
+  let said : List (List Codes) := [[w!"used"], [w!"needed"], [w!"useful"], [w!"convenient"], [w!"standard"], [w!"classical"], [w!"well", w!"known"],
+    [w!"of", w!"interest"], [w!"of", w!"independent", w!"interest"], [w!"important"]]
   let how : List (List Codes) := [[], [w!"also"], [w!"often"], [w!"usually"], [w!"sometimes"], [w!"commonly"]]
   let past : List (List Codes) := [[w!"introduced"], [w!"studied"], [w!"used"], [w!"considered"], [w!"first", w!"introduced"], [w!"first", w!"studied"], [w!"first", w!"used"]]
-  [w!"emphasizes", w!"emphasises", w!"stresses", w!"highlights", w!"underlines", w!"underscores", w!"illustrates", w!"motivates", w!"explains", w!"clarifies"].map ([·]) ++
-  [[w!"simplifies", w!"the", w!"notation"], [w!"simplifies", w!"notation"], [w!"shortens", w!"the", w!"notation"], [w!"shortens", w!"notation"],
-   [w!"goes", w!"back", w!"to"], [w!"dates", w!"back", w!"to"], [w!"plays"], [w!"will", w!"play"]] ++
-  (how.flatMap fun h => is_.map fun p => w!"is" :: h ++ p) ++ past.map ([w!"was"] ++ ·) ++ past.map ([w!"has", w!"been"] ++ ·) ++
-  [w!"used", w!"needed", w!"useful", w!"convenient", w!"important", w!"studied", w!"considered"].map (fun p => [w!"will", w!"be", p]) ++
-  ([[w!"we"], [w!"we", w!"will"], [w!"we", w!"shall"], [w!"we", w!"also"]].flatMap fun h => [w!"use", w!"need", w!"study", w!"consider", w!"call"].map fun p => h ++ [p])
+  ([w!"emphasizes", w!"emphasises", w!"stresses", w!"highlights", w!"underlines", w!"underscores", w!"illustrates", w!"motivates", w!"explains", w!"clarifies"].map ([·]) ++
+    [[w!"goes", w!"back", w!"to"], [w!"dates", w!"back", w!"to"], [w!"plays"], [w!"will", w!"play"]] ++
+    (how.flatMap fun h => named.map fun p => w!"is" :: h ++ p) ++
+    ([[w!"we"], [w!"we", w!"will"], [w!"we", w!"shall"], [w!"we", w!"also"]].flatMap fun h =>
+      [w!"use", w!"need", w!"study", w!"consider", w!"call"].map fun p => h ++ [p])).map (·, true) ++
+  ([[w!"simplifies", w!"the", w!"notation"], [w!"simplifies", w!"notation"], [w!"shortens", w!"the", w!"notation"], [w!"shortens", w!"notation"]] ++
+    (how.flatMap fun h => said.map fun p => w!"is" :: h ++ p) ++ past.map ([w!"was"] ++ ·) ++ past.map ([w!"has", w!"been"] ++ ·) ++
+    [w!"used", w!"needed", w!"useful", w!"convenient", w!"important", w!"studied", w!"considered"].map (fun p => [w!"will", w!"be", p])).map (·, false)
 
-/-- Whether the words behind `which` are a remark (`remarkOpenings`). -/
-def isRemark (r : List Chunk) : Bool := remarkOpenings.any fun p => (kw p r).isSome
+/-- The words that begin a place, a time or a purpose, behind `, which is used`. -/
+def remarkOf : List Codes := [w!"in", w!"for", w!"by", w!"below", w!"later", w!"here", w!"again", w!"when", w!"whenever", w!"throughout", w!"from", w!"to", w!"since",
+  w!"because", w!"as", w!"on", w!"at", w!"only", w!"repeatedly", w!"frequently", w!"often"]
+
+/-- Whether every `and` goes on with a place, a time, a purpose or a name, `in Section 2 and in the appendix`: not `used below and negative`. -/
+def joinsRemarks : List Chunk → Bool
+  | [] => true
+  | c :: cs => (match c, cs with
+      | .w a, .w b :: _ => a != w!"and" || remarkOf.contains b || [w!"the", w!"a", w!"an", w!"of", w!"its", w!"their"].contains b
+      | .w a, _ => a != w!"and"
+      | _, _ => true) && joinsRemarks cs
+
+/-- Whether the words behind `which` are a remark (`remarkOpenings`), and say nothing else of the object: not `, which is standard normal`,
+`, which is used below and is negative`, `, which is needed to be negative`. -/
+def isRemark (r : List Chunk) : Bool :=
+  remarkOpenings.any fun (p, names) => match kw p r with
+    | none => false
+    | some rest =>
+      !(rest.any fun c => match c with | .w w => statementVerbs.contains w || w == w!"be" | _ => false) && joinsRemarks rest &&
+        (names || (match rest with | .w w :: _ => remarkOf.contains w | _ => true))
 
 /-- Trailing bibliographic remarks without mathematical content. -/
 def trailer (cs : List Chunk) : List Chunk :=

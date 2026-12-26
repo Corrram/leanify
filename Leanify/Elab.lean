@@ -3284,8 +3284,8 @@ def numbersInRing (sc : Scope) (x : MT) (rest : List (Rel × MT)) : M Unit := do
   for k in types do
     if ← isRingType k then
       let r ← tyName (.tvar k)
-      fail E.finding (w!"this equation is one about numbers, and it can be meant in " ++ r ++ w!" (a number stands there for a sum of ones): say it with the characteristic (`of characteristic $p$`, `the characteristic of " ++ r ++
-        w!" divides $n$`); an equation about numbers is a sentence of its own, before " ++ r ++ w!" is introduced")
+      fail E.finding (w!"this formula is one about numbers, and it can be meant in " ++ r ++ w!" (a number stands there for a sum of ones): say it with the characteristic (`of characteristic $p$`, `the characteristic of " ++ r ++
+        w!" divides $n$`); a formula about numbers is a sentence of its own, before " ++ r ++ w!" is introduced")
 
 /-- What the text says of a formula for a subset of a ring: `ideal`, by the noun of its letter or as a sum, a product or an intersection of ideals, or
 the noun of another part that the operations keep. -/
