@@ -51,6 +51,10 @@ The statement has words that are in no form of [Writing for Leanify](writing.md)
 
 Every word of the statement is known, and its wording is no form of [Writing for Leanify](writing.md). The first names the longest beginning of the first unread sentence that is a sentence of a form that is read, and the words after it: the wording to change starts there, or is the way the two parts are joined. The second: no form reads how the sentence begins
 
+`…; it ends without a period, and a form reads it with one: write the period`
+
+The statement or paragraph ends, or a drawing begins, before the sentence has its period.
+
 ## Nouns without a reading
 
 `nouns without a reading: polynomial, …` (last line of the check)

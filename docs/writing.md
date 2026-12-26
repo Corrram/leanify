@@ -15,7 +15,8 @@ reading stops (`a form reads it up to "…", and none reads it with "…" after 
 its words that have no reading.
 
 `Is $x>0$?` and `Determine whether $x>0$.` leave a question or instruction
-unchecked. To check a proposed answer, state it as a claim. An unread sentence
+unchecked. A question ends at its question mark, and the sentence after it is read
+by itself. To check a proposed answer, state it as a claim. An unread sentence
 still counts when Leanify checks what a later claim depends on.
 
 ### Sentence openings and local names
@@ -48,7 +49,7 @@ around it read as they do without it (`tests/NotText`):
 | Text | Read as |
 | --- | --- |
 | `\iffalse … \fi`, also over blank lines, in the preamble and inside a sentence; `\iffalse A \else B \fi`, `\iftrue A \else B \fi` | nothing; `B`; `A`. A macro defined inside `\iffalse … \fi` is not defined |
-| figures, tables, `tikzpicture`, `tikzcd`, `CD`, `xy`, `pspicture`, `circuitikz`, `\xymatrix@C=2pc{…}`, `\tikz[…]{…}`, `\tikz \draw …;`, `\tikzset{…}`, a macro that begins a drawing (`\newcommand{\bpic}{\begin{tikzpicture}}`) up to its end | nothing; a display with nothing else in it (`\[\begin{tikzcd}…\end{tikzcd}\]`) is not part of the sentence before it, and its period ends that sentence |
+| figures, tables, `tikzpicture`, `tikzcd`, `CD`, `xy`, `pspicture`, `circuitikz`, `\xymatrix@C=2pc{…}`, `\tikz[…]{…}`, `\tikz \draw …;`, `\tikzset{…}`, a macro that begins a drawing (`\newcommand{\bpic}{\begin{tikzpicture}}`) up to its end | nothing; a display with nothing else in it (`\[\begin{tikzcd}…\end{tikzcd}\]`) is not part of the sentence before it. A claim before it (`Then $x^2\ge0$`) needs a period of its own, as at the end of a paragraph |
 | `\item[\emph{Monotonicity.}] …`, `\item[Scaling.] …`, `\item\label{i}\emph{Positivity.} …`, `\item \textbf{Symmetry.} …`, `\emph{Notation.}` at the start of a paragraph | the heading of an item or a paragraph, words that end with a period: nothing in a result or in the running text; in a proof it organizes the proof. A heading that begins with `Case`, `Base` or `Induction` is that of a case, also in `\item[\emph{Case $x\ge0$.}]` (see the cases of a proof) |
 | `\item[(i)] If $x>0$, then $x^3>0$.`, `\item[(a)] …`, `\item[b)] …`, `\item[2.] …`, `\item[\textbf{(c)}] …` | the mark of an item (at most six letters, digits and `().-*`, without a space) is layout: the sentence of the item is read without it (`tests/HeldOut`) |
 
@@ -62,7 +63,7 @@ quantities and classes defined earlier in the article.
 ## Notation
 
 Formulas are read as they are typeset: `T^0_q` and `T_q^0` are the same symbol,
-`\widehat S_s` is the hat of `S_s`, `\min\{a,b,c\}` takes three arguments, a
+`\widehat S_s` is the hat of `S_s` where `\widehat` is defined, `\min\{a,b,c\}` takes three arguments, a
 variable before parentheses is a factor (`xz(x+z)`, `v(s-v)^2`, and with several brackets the exponent is of the last one: `k(2k+1)(a+b)^3` is `k(2k+1)\cdot(a+b)^3`, `f(a)(a+1)^2` is `f(a)\cdot(a+1)^2`; but `Q(x)` with a single
 variable in the parentheses may be a name that states its dependence, and is refused; the elements of
 a type are read alike: in a ring `x(y+1)^2` is `x\cdot(y+1)^2`, in a group `a(ba)^{-1}` is `a\cdot(ba)^{-1}`, and `(x(y+1))^2` is the square of the whole product; `x(y(z+1))^2` is `x\cdot(y(z+1))^2`; `\sqrt{x(y+1)}` is the root of the product, and `n(n+1)!` is `n\cdot(n+1)!`; `f(x)^2` is the square of the value of a map or a polynomial `f`), and
@@ -87,12 +88,12 @@ a type are read alike: in a ring `x(y+1)^2` is `x\cdot(y+1)^2`, in a group `a(ba
 | `\sum_{v\in A}f(v)`, `\prod_{v\in A}f(v)` for a set `A` of elements of a type that the article binds (a subset, a set that the article defines such as `N(v)`, a product `X\times Y`), `\sum_{g\in G}f(g)` over all elements of a type | the sum (product) of the real numbers `f(v)` over the elements of the set: Mathlib's `∑ᶠ v ∈ A, f v` (`∏ᶠ`), and over all elements of a type the sum over `Set.univ`. The claim is meaningful where the set is finite (`Let $V$ be a finite set.`, `a finite subset $A$ of $V$`); the number of its elements is `\lvert A\rvert` |
 | `f^\prime`, `f^{\prime\prime}` | as `f'` and `f''`: the derivatives |
 | `\sum_{i=1}^n x_i^2\sum_{i=1}^n y_i^2` | a sum over the same index after the terms of a sum ends it: the product of the two sums |
-| `\lim_{x\to a} e`, `\lim_{x\to\infty} e` | the limit within the points where `e` is defined (`x\ne a`), defined only when it exists and the points accumulate at `a` |
+| `\lim_{x\to a} e`, `\lim_{x\to\infty} e` | the limit within the points where `e` is defined (`x\ne a`), defined only when it exists and the points accumulate at `a`. The reading names these points where they matter: `\lim_{x\to 0,\ 0<x}` for `\lim_{x\to0}\log x` |
 | `\limsup_{n\to\infty} a_n`, `\liminf_{x\to\infty} f(x)` | the number `L` such that for every `ε>0` the values exceed `L-ε` beyond every bound and eventually stay below `L+ε` (`\liminf`: the reverse); defined only when it is finite. An index runs through the natural numbers |
 | `$a_n\to L$ as $n\to\infty$`, `$f(x)\to L$ as $x\to\infty$`, `$f(x)\sim g(x)$ as $x\to\infty$`, `$f(x)=o(g(x))$ as $x\to c$` | **the limit exists and is** `L` (`1` for `\lim\frac{f}{g}`, `0` for `o`), as limits are read: the statement says that the limit exists, so that as a hypothesis (`If $f(x)\to0$ as $x\to\infty$, then …`) it needs no side condition. The terms of a sequence converge, as `$a_n\to L$` without `as` (below). A limit `\infty` is read as `\lim … =\infty` (`tests/HeldOut`) |
 | `$a_n=O(1/n)$ as $n\to\infty$`, `$\sin(x)=O(x)$ as $x\to0$`, `$f(x)=O(g(x))$ as $x\to-\infty$` | **big O along the variable**: there are `C` and a bound `N` (for a finite `c`, a `δ>0`) such that at every point `x\ge N` (`x\le N`; `0<\lvert x-c\rvert<δ`) both sides are defined and `\lvert f(x)\rvert\le C\lvert g(x)\rvert`; an index runs through the natural numbers. This is Mathlib's `f =O[atTop] g` (`𝓝[≠] c`) with the definedness of both sides, as for limits the point `c` itself does not count. Without `as`, `$A=O(B)$` is the bound with the implied constant of the article's convention, as before |
 | `\[\frac{c}{n}\to0\qquad\text{as }n\to\infty.\]`, `\[f(x)=O(x^2)\quad\text{as }x\to0\]` | the display formula `as $n\to\infty$`, as in the two rows above |
-| `$b_n\sim\frac{n^2}{2}$`, `$a_n\sim b_n$` | where the article has no relation `\sim` and the index `n` is not bound: `$a_n\sim b_n$ as $n\to\infty$` (as `$a_n\to L$` is `$a_n\to L$ as $n\to\infty$`) |
+| `$b_n\sim\frac{n^2}{2}$`, `$a_n\sim b_n$`, `If $a_n\sim b_n$, then …` | where the article has no relation `\sim` and the index `n` is not bound: `$a_n\sim b_n$ as $n\to\infty$` (as `$a_n\to L$` is `$a_n\to L$ as $n\to\infty$`) |
 | `with $a_n\to0$`, `with $a_n\to L$ as $n\to\infty$`, `Suppose $a_n\to L$.`, `If $a_n\to0$, then …` | the terms converge to `L`: for every `ε>0` there is `N` with `|a_n-L|<ε` for every natural number `n\ge N` (as `converging to $L$`); no limit has to exist beforehand, so a hypothesis needs no side condition |
 | `$|a_n-L|<\varepsilon$ for all $n\ge N$`, `$d(x_m,x_n)<\varepsilon$ for all $m,n\ge N$`, after `Let $(a_n)$ be a sequence …` | a letter that the formula has only as the index of an infinite sequence of the result is a natural number: the natural numbers from the bound on, as `for all $n$` is every natural number. (A letter that is the index of a family or of a function is as its domain says.) |
 | `If $x_n\to a$, then for every $\varepsilon>0$ there is a positive integer $N$ such that …` | a binder after `if …, then` and before `there is`: no comma is needed |
@@ -120,7 +121,7 @@ a type are read alike: in a ring `x(y+1)^2` is `x\cdot(y+1)^2`, in a group `a(ba
 | `x\notin A` | not `x\in A` |
 | `x\not\sim y`, `x\nsim y`, `a\not\le b`, `a\nleq b`, `x\not\preceq y`, `A\not\subseteq B` | the relation does not hold: `\not` before a relation symbol, or the symbol with a stroke (`\nsim`, `\nleq`, `\ngeq`, `\nless`, `\ngtr`, `\nprec`, `\nsucc`, `\npreceq`, `\nsucceq`, `\nsubseteq`, `\nsupseteq`, `\ncong`). One relation, not a chain of them |
 | `(a,b)\in S`, `(a,b)\notin S` | a pair (a triple, …) in a set of pairs: a set that the result binds (`a set $K$ of pairs of integers`), one the article defines, the edge set of a graph, or a product `A\times B`. The components may be sets (`$(A,B)\in T$` for a set `T` of pairs of subsets of `V`) |
-| `\mathbb{R}_{>0}`, `\mathbb{R}_{\ge0}`, `\mathbb{R}_+` | `(0,\infty)`, `[0,\infty)`, `[0,\infty)` |
+| `\mathbb{R}_{>0}`, `\mathbb{R}_{\ge0}`, `\mathbb{R}_+` (or `\mathbb{R}_{+}`) | `(0,\infty)`, `[0,\infty)`, `[0,\infty)` |
 | `\mathbb{R}^+`, `\mathbb{R}^-`, `\mathbb{R}^*`, `\mathbb{Z}^\times` | names that the article has to define (`We write $\mathbb{R}^+$ for $(0,\infty)$.`): some authors count `0` in, and some do not. Without a definition the sentence gets a finding |
 | `\{x\in A\mid φ\}` | as `\{x\in A : φ\}` |
 | `\{n^2 : n\ge1\}`, `\{x+a : x>0\}`, `\{\frac kn : 0<k<n\}` | **the values of an expression** at every value of its variables that meets the conditions. The variables are the letters that a condition puts in a set (`x\in A`), or else the only letter that the conditions name (`x` in the second set: `a` is the `a` of the text). If the conditions name several letters, as in the third set, a letter that the text has introduced is the text's, and the others are variables. All letters of a letter or a tuple (`\{(k,r) : 0<k\le r\le1\}`) are variables. An index letter without a set is an integer. If a condition compares it with a real number (`\{(x,n) : \lvert n\rvert\le x\}`), it is a real number in every set of the sentence |

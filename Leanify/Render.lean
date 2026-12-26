@@ -284,10 +284,10 @@ where
     | .place _ :: _ | .group _ :: _ => 10
     | .command c _ :: _ => if relationCommand c then 5 else 10
     | .sign s :: r =>
-      -- (`C^{\ast n}`: the operator says what the script is)
+      -- (`C^{\ast n}`: the operator says what the script is; `C^{\ast (n+1)}`)
       let first := match r.dropWhile (fun p => p matches .sign " ") with | [.sign "{"] => true | _ => false
       if s == "{" then 0
-      else if first && (operatorStrength s).isSome then (if s == "-" then 8 else 0)
+      else if first && (operatorStrength s).isSome then (if s == "-" then 8 else 7)
       else (sideStrengths s).2
   /-- The strength that the parts on the right ask for, and the script or the sign that would take the end of the argument. -/
   needRight (r : List NamePart) : Nat × Option Char :=
@@ -463,13 +463,24 @@ def Tm.allConjuncts : Tm → List Tm
   | .tt => []
   | p => [p]
 
+/-- Whether `t` takes each value at finitely many points only: the variable `loc 0` with signs, powers, and sums and products with numbers
+(`2y-1`, `y^2/2`). -/
+def Tm.finiteToOne : Tm → Bool
+  | .loc 0 => true
+  | .neg t => t.finiteToOne
+  | .add s t | .sub s t => (s.finiteToOne && !Compile.occursLoc 0 t) || (t.finiteToOne && !Compile.occursLoc 0 s)
+  | .mul s t => (match s with | .num n => n != 0 && t.finiteToOne | _ => false) || (match t with | .num n => n != 0 && s.finiteToOne | _ => false)
+  | .div s t => match t with | .num n => n != 0 && s.finiteToOne | _ => false
+  | .powNat t n => n != 0 && t.finiteToOne
+  | _ => false
+
 /-- The conditions on the variable of a limit, which is a limit within the points where its expression is defined: `n\in \mathbb{N}` for a
 sequence, `0<x` for a function on the positive numbers. A single point that is left out does not matter, and at infinity (`top`) no lower
 bound does. -/
 def limDomain (D : Tm) (top : Bool) : List Tm :=
   let free (t : Tm) : Bool := !Compile.occursLoc 0 t
   let cs := D.lamBody.allConjuncts.eraseDups.filter fun c => match c with
-    | .not (.eq (.loc 0) c) | .not (.eq c (.loc 0)) => !free c
+    | .not (.eq s t) => !((s.finiteToOne && free t) || (t.finiteToOne && free s))
     | .le c (.loc 0) | .lt c (.loc 0) => !(top && free c)
     | c => !free c
   let nat := cs.contains (.app (.prim .isNat) (.loc 0))
@@ -965,21 +976,25 @@ where
     | .guard _ e => unguard e
     | .app (.const i) e => if (cs.name i).isEmpty then unguard e else t
     | _ => t
-  /-- `t`, parenthesized when it binds more loosely than `p`. (A product under a guard is one factor.) -/
+  /-- Whether `t` binds more loosely than `p`. (A product under a guard is one factor.) -/
+  looser (p : Nat) (t : Tm) : Bool :=
+    let q := t.strength cs gs
+    (if t matches .guard .. && q > 6 then 10 else q) < p
+  /-- `t`, parenthesized when it binds more loosely than `p`. (Each term is printed once: the text decides about its sign.) -/
   wrap (p : Nat) (t : Tm) : String :=
     let s := t.texCore cs gs ls
-    let q := t.strength cs gs
-    let q := if t matches .guard .. && q > 6 then 10 else q
-    if q < p then "(" ++ s ++ ")" else s
-  /-- Whether the term begins with a minus sign. -/
-  negative (t : Tm) : Bool := (t.texCore cs gs ls).startsWith "-"
+    if looser p t then "(" ++ s ++ ")" else s
   /-- The left factor of a product: one that goes on to the right, and a negative one, has parentheses. -/
-  left (t : Tm) : String := if t.openEnd cs gs || negative t then "(" ++ t.texCore cs gs ls ++ ")" else wrap 8 t
+  left (t : Tm) : String :=
+    let s := t.texCore cs gs ls
+    if t.openEnd cs gs || s.startsWith "-" || looser 8 t then "(" ++ s ++ ")" else s
   /-- Two factors, `x\,y`, with a sign between two numerals: `10\cdot 500`. -/
   times (s r : String) : String := s ++ (if endsInDigit s && r.toList.head?.any Char.isDigit then "\\cdot " else "\\,") ++ r
   /-- The right operand of a sum, a difference or a product: a negative term is put in
   parentheses, so that `x\,(-y)` is not printed as `x\,-y`, which reads as a difference. -/
-  wrapR (p : Nat) (t : Tm) : String := if negative t then "(" ++ t.texCore cs gs ls ++ ")" else wrap p t
+  wrapR (p : Nat) (t : Tm) : String :=
+    let s := t.texCore cs gs ls
+    if s.startsWith "-" || looser p t then "(" ++ s ++ ")" else s
   /-- `t` in the names `ls'`, in parentheses if it binds less than `p`. -/
   cwrap (p : Nat) (t : Tm) (ls' : List String) : String :=
     let s := t.texCore cs gs ls'
@@ -1026,14 +1041,17 @@ where
     let n := cs.name i
     let own := cs.own i
     -- the right operand of an operation
-    let right := fun (p : Nat) (y : Tm) => if negative y then "(" ++ text y ++ ")" else cwrap p y ls
+    let right := fun (p : Nat) (y : Tm) =>
+      let s := text y
+      if s.startsWith "-" || y.strength cs gs < p then "(" ++ s ++ ")" else s
     match n, args with
     | "\\sum", a :: b :: f :: rest | "\\prod", a :: b :: f :: rest =>
       let v := gs.var ls.length
       behind (n ++ "_{" ++ v ++ "=" ++ text a ++ "}^{" ++ text b ++ "}" ++ cwrap 7 f.lamBody (v :: ls)) true rest
     | "+", x :: y :: rest => behind (cwrap 6 x ls ++ "+" ++ right 7 y) true rest
     | "\\cdot", x :: y :: rest =>
-      behind (times (if x.openEnd cs gs || (text x).startsWith "-" then "(" ++ text x ++ ")" else cwrap 8 x ls) (right 9 y)) true rest
+      let s := text x
+      behind (times (if x.openEnd cs gs || s.startsWith "-" || x.strength cs gs < 8 then "(" ++ s ++ ")" else s) (right 9 y)) true rest
     | "/", x :: y :: rest => behind ("\\frac{" ++ text x ++ "}{" ++ text y ++ "}") true rest
     | "^", x :: y :: rest =>
       let inner := match x.spine with | (.const _, _) | (.constAt .., _) => false | _ => true
