@@ -667,7 +667,7 @@ it does. An index letter is an integer, but not
 * in one list with a letter that is none (`$n,a>0$`);
 * `$k>0$` and `$m>0$`, which are written for real constants as well;
 * where a numeral of the bound is no integer (`$k\ge\frac12$`), or no integer is within it
-  (`$0<k<1$`);
+  (`$0<k<1$`), or none but the end of a half-open one (`$0\le k<1$`, a constant);
 * without any bound (`for every $n$`).
 
 And `for all $x$ and $y\in A$` does not say what `x` is (`shared`). -/
@@ -716,8 +716,20 @@ def aloneIssue (vs : List Codes) (d : MT) : Option Codes :=
       | some (a, b), some (a', b') =>
         let least := a / (b : Int) + (if lopen then 1 else 0)
         let greatest := a' / (b' : Int) - (if hopen then 1 else 0)
-        if greatest < least then say (w!"no integer is within the bound on " ++ name) else none
+        if greatest < least then say (w!"no integer is within the bound on " ++ name)
+        else if greatest == least && lopen != hopen then say (w!"the only integer within the bound on " ++ name ++ w!" is an end of it") else none
       | _, _ => none
+
+/-- Whether a range between two numerals has no integer, or none but the end of a half-open one (`$0<k<1$`, `$0\le k<1$`): what `aloneIssue` says of a bound
+alone, for the bounds of a hypothesis. -/
+def fewIntegers (d : MT) : Bool := match d with
+  | .ival lo hi lopen hopen => match numeralOf lo, numeralOf hi with
+    | some (a, b), some (a', b') =>
+      let least := a / (b : Int) + (if lopen || a % (b : Int) != 0 then 1 else 0)
+      let greatest := a' / (b' : Int) - (if hopen && a' % (b' : Int) == 0 then 1 else 0)
+      greatest < least || (greatest == least && lopen != hopen)
+    | _, _ => false
+  | _ => false
 
 /-- The real numbers, as the domain of a set `\{1\le t\le N : φ\}` whose variable has no
 stated domain and is not an index: written `(-\infty,\infty)`, so that the reading of
