@@ -77,19 +77,19 @@ left undefined, and `\leanifyreport` and every report list these words.
 
 ## Words that are ambiguous in every field
 
-Some words are ambiguous even within one field:
+Articles use these words in two senses, whatever their field:
 
-* *increasing* and *decreasing* (strictly or not). The core vocabulary alone refuses
-  them. The fields that have these words (`realfunctions`, `unitsquare`, and so the
-  default vocabulary) read the weak sense, `f(x) ≤ f(y)` for `x ≤ y`, and the reading of
-  the sentence shows it. Write *strictly increasing* or *non-decreasing*, or state the
-  convention (`Throughout, increasing means strictly increasing.`);
-* *natural number* (with 0 or without). Leanify does not read it alone, whatever the
-  fields: say *non-negative integer* or *positive integer*, or state the convention
-  (`By a natural number we mean a non-negative integer.`). The symbol $\mathbb{N}$
-  includes 0, as in Mathlib; $\mathbb{N}_0$ says so explicitly. An article whose
-  $\mathbb{N}$ begins with 1 states that too (`Throughout, $\mathbb{N}$ denotes the set of
-  positive integers.`).
+* *natural number*: Leanify does not read it alone. Say *non-negative integer* or
+  *positive integer*, or state the convention (`By a natural number we mean a
+  non-negative integer.`). The symbol $\mathbb{N}$ includes 0, as in Mathlib;
+  $\mathbb{N}_0$ says so explicitly. An article whose $\mathbb{N}$ begins with 1 states
+  that too (`Throughout, $\mathbb{N}$ denotes the set of positive integers.`).
+* *increasing* and *decreasing* (strictly or not): the fields that have these words, such as
+  `realfunctions` and `unitsquare`, read them in the weak sense, so `$f$ is increasing`
+  allows equal values. The default vocabulary has these fields. Without them the words are
+  not read alone. For the strict sense write *strictly increasing*, or state the convention
+  (`Throughout, increasing means strictly increasing.`). An article helps its readers if it
+  writes *non-decreasing* or states the convention for the weak sense, too.
 
 ## The core vocabulary
 

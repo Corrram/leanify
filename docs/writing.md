@@ -105,7 +105,7 @@ a type are read alike: in a ring `x(y+1)^2` is `x\cdot(y+1)^2`, in a group `a(ba
 | `The sequence $(1/n)_{n\ge1}$ converges to $0$.`, `$(\frac{1}{2^k})_{k\ge0}$ is decreasing`, `$(e)_{n>0}$`, `$(e)_{k\in\mathbb{N}}$` | a sequence written by its terms with the range of its index (an index letter, from a natural number `c` on): its term at the natural number `j` is the formula at `n=j+c` (`1, 1/2, 1/3, …`), and `0` at the numbers that are no natural numbers, as the article's sequences. With the terms of a sequence of the article in it, write it without the range: `(a_n^2)`, from the first index of `a` on. `(a_n)_{n\ge1}` is the sequence `(a_n)` where the article has introduced it with this range. `(a_n)_{n\ge0}` and `\{a_n\}_{n\in\mathbb{N}}` are the sequence `(a_n)` where it was introduced from `0` on, or without a range. With another range the sentence gets a finding |
 | `(-1)^k`, `2^{n+1}` | an exponent built from indices is an integer power, for any base. An exponent written as a quotient (`x^{1/k}`, `x^{\frac{1}{2k}}`) is a root: a real power of a nonnegative base, whatever its letters |
 | `n!`, `\binom{n}{k}` | for natural numbers `n`, `k` |
-| `\exp(x)`, `\exp x`, `e^{x}`, `\frac{1}{e}` | the exponential function, and `e` alone Euler's number `\exp(1)` (unless the article names something `e`, or a sentence binds it: `For every $e>0$`) |
+| `\exp(x)`, `\exp x`, `e^{x}`, `\frac{1}{e}` | the exponential function, and `e` alone Euler's number `\exp(1)` (unless the article names something `e`, a sentence binds it (`For every $e>0$`), or it is a component of the elements of a set and lies between two bounds there: `\{(e,x) : 0\le e\le x\}`) |
 | `\log x`, `\ln x` | the natural logarithm, applied only to positive numbers (the claim asks that the argument be positive) |
 | `\sin x`, `\cos x`, `\tan x`, `\sin^2 x` | the trigonometric functions (`\tan` only where `\cos` is not zero); `\sin^2 x` is the square of `\sin x` |
 | `\pi` | the number π, unless the article defines `\pi` |
@@ -11584,10 +11584,11 @@ A notion is a property of the objects of a class, and its definition is its
 only meaning: `RM(F)` unfolds to the condition after "if". A monotone map is
 `non-increasing`, `non-decreasing`, `strictly increasing` or `strictly
 decreasing` on the domain written after it (`u\in(0,1]`). A bare `increasing`
-of such a map is not read, because papers use it in both senses, unless the article
-says which (`Throughout, increasing means non-decreasing.`). A symbol defined inside a
-result (`A`, `G`, `H`) is not visible after the result and its proof, so the
-next theorem may define its own `A`. A notion whose condition needs words the
+means `non-decreasing` with the default vocabulary and is not read without the
+field `realfunctions` (see [ambiguous
+words](vocabulary.md#words-that-are-ambiguous-in-every-field)). A symbol defined
+inside a result (`A`, `G`, `H`) is not visible after the result and its proof, so
+the next theorem may define its own `A`. A notion whose condition needs words the
 vocabulary does not have yet (a Markov kernel, say) stays prose, and so do the
 sentences that use it. Its subject still counts: after `We call a NOUN $F$
 \emph{NAME} if its Markov kernel can be chosen such that …`, the sentence `$F$
@@ -11660,7 +11661,7 @@ citations.
 | formula, chain, equivalence | `$\lvert\alpha(x)-\beta(x)\rvert\le\frac14$`, `$0\le\Upsilon(e)\le\frac{27}{128}$ for every $e\in[-1,1]$` |
 | joint range | `It holds that \[\bigl\{(\alpha(x),\beta(x)):x\in\mathcal{X}\bigr\}=\bigl\{(s,t)\in[-1,1]^2:2s-\Phi(s)\le t\le\Phi(s)\bigr\}.\]` |
 | unique attainment | `exactly one NOUN $x$ with $\alpha(x)=s$ satisfies $\beta(x)=\Phi(s)$` |
-| the only one | `its transpose is the only NOUN with $\alpha=s$ and $\beta=2s-\Phi(s)$`, `$S_{3/4}$ is the only NOUN $C$ with $\eta(C)-\rho(C)=\frac{27}{128}$` |
+| the only one | `its transpose is the only NOUN with $\alpha=s$ and $\beta=2s-\Phi(s)$`, `$S_{3/4}$ is the only NOUN $C$ with $\eta(C)-\rho(C)=\frac{27}{128}$`, `$C$ is the only NOUN with $\alpha(C)=0$` |
 | a condition on the variable | `Every NOUN $C$ with $\rho(C)=0$ satisfies $|\eta(C)|\le1-2^{-1/3}$.` |
 | a condition after the variable of a binder | `For every NOUN $C$ with $C^\top=C$ and every integer $k\ge1$, we have …` |
 | a noun with conditions, said of an object | `For every $t\in[0,1]$, $Q_t$ is a NOUN with $D(Q_t)=0$ and $R(Q_t)=\sqrt t$.` (what follows `with` is said of the same object: three claims; a statement only: after `$x$ is aligned with $y$`, `$g$ is cancelling with $h$`, `$f$ is composing trivially with $g$`, the formula is the object of the phrase) |
@@ -12052,6 +12053,7 @@ Conditions and the objects of `Let`:
 | `Let $f\colon A\to B$ be continuous on $A$ and …` | `Let $f\colon A\to B$ be a function.`, and what is said of `f` |
 | `Let $S$ be the set $\{1,2,3\}$.` (`the number`) | `Let $S=\{1,2,3\}$.` |
 | `Let $I$ be the open interval $(0,1)$.`, `Let $I=(0,1)$ be an open interval.`, `For $x\in\mathbb{R}$, let $I_x$ be the open interval $(x,x+1)$.` | the interval is the value of `I`. The words before `interval` (`open`, `closed`, `half-open`, `compact`, `bounded`, `finite`, `unit`, `real`) have to agree with the formula |
+| `Let $I=(a,b)$.`, `For $t>0$, set $I_t\coloneqq(-t,t)$.`, where another sentence uses the symbol as a set: `$x\in I$`, `$I\cap J$`, `$\int_{I_t}f(x)\,dx$`, `$\mathbf{1}_I(x)$`, `$f\colon I\to\mathbb{R}$`, `continuous on $I$`, `on the interval $I$` | the open interval. The use may stand anywhere behind a definition of the running text, also in a sentence that is not read. For a symbol of a result it stands in the result or its proof, for a symbol of a proof in this proof |
 | `a function on the closed interval $[0,1]$`, `a map from the interval $[0,1]$ to …`, `If $x$ is in the open interval $(0,1)$, …` | the same without the words: `a function on $[0,1]$` |
 | `Let $x$ be in $A$.`, `Let $x$ be a number in $A$.` (`a point`, `a value`, `a parameter`, …), `Every number in $A$ is positive.` | `Let $x\in A$.`, `Every element of $A$ is positive.` |
 | `for every open set $U\subseteq X$`, `there is a finite set $A\subseteq X$ with …` | `for every open subset $U$ of $X$`, `there is a finite subset $A$ of $X$ with …` |
@@ -12140,7 +12142,7 @@ These are refused:
 
 | written | why | write |
 | --- | --- | --- |
-| `Let $P=(a,b)$.`, `For $r>0$, let $D_r=(C,r)$.` | the open interval, or the pair of its two parts? | `Let $I$ be the open interval $(a,b)$.` A pair as a value is not read. `$[a,b]$`, `$(a,b]$` and `$(0,\infty)$` need no words |
+| `Let $P=(a,b)$.`, `For $r>0$, let $D_r=(C,r)$.`, where no sentence uses the symbol as a set | the open interval, or the pair of its two parts? | `Let $I$ be the open interval $(a,b)$.` A pair as a value is not read. `$[a,b]$`, `$(a,b]$` and `$(0,\infty)$` need no words |
 | `Let $I$ denote the open interval $[0,1]$.` | the words and the formula do not say the same | the one that is meant |
 | `Let $f(x)=0$.`, where an earlier sentence, which is not read, writes `f(…)` or `f_…` | the definition of a constant function, or a condition on `x`? | `Define $f(x)=0$ for all $x$.`, `Suppose that $f(x)=0$.` |
 | `$(1)\ge(2)$`, `$\lambda=(5)$` | a number, the statement with this label, or an ideal? | the number without parentheses, or the reference of the statement (`\eqref{…}`) |
@@ -12494,6 +12496,8 @@ first. These rules decide it:
 | `Let $n$ be a prime.`, `Let $A$ be a finite set.` | `If $m$ and $n$ are integers, …`, `If $A$ and $B$ are sets, …` | `n` is still a prime and `A` is finite. `m` and `B` are new |
 | `For every $x\in[0,1]$ we have …`, `For every integer $n>2$ we have …` | `If $x>\frac12$, then …`, `If $n$ is an even integer, then …` | both conditions hold: a range at the front of a statement holds for the `if` of a later sentence, as a `Let` does |
 | `For every prime $p$ we have …` | `For every $p\ge3$ we have …` | `p` is still a prime |
+| `For every $n\in[-1,1]$ we have …`, `If $n\in(0,1)$, then …` | `For $n=1$, …` | the value takes the place of the condition: beside a value, another condition on `n` alone says nothing, or excludes it |
+| `For $n=1$, …`, `If $n=1$, then …` | `For $n\in(0,1)$, …`, `If $n>1$, then …` | the condition takes the place of the value |
 | `If $a>0$, then …` | `If $x>a$, then …` | `x` is new, and `a` is the number from before, with its condition |
 
 The table is about letters that the condition itself introduces. **If an earlier sentence has
