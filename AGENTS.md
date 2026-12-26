@@ -488,7 +488,7 @@ With the vocabulary of the third checkpoints (at the merge): `tests/GapCatU8` 49
   the vocabulary. Each list is now checked in the pieces it is put together from (`kernelPieces`
   in `Leanify/Meta.lean`), each piece once.
 * The vocabulary of the field `types` is the same for every article of that field alone. It is
-  checked once, in the module `LeanifyAudited/Types.lean` (four to six minutes with two threads),
+  checked once, in the module `LeanifyAudited/Types.lean` ({AUDITTIMES} with two threads),
   and the audits import the theorem. An article that names a further field still checks its own
   vocabulary (`tests/GapCuratedQT8`: 382 s, 3.6 GB).
 * A selection of more than eight fields (`math`, and `general`, the default) has its lists checked whole, as before (`Literals.pieces`). It has

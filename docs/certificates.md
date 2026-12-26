@@ -30,7 +30,8 @@ in turn. It may not use the justification (`J.proofN`, `J.refuteN`) of a claim
 that is not among its premises, directly or through a helper: its premises are
 the hypotheses of its obligation, and another result has to be cited in the
 text. The certificate and every refutation may use only the axioms
-`propext`, `Classical.choice` and `Quot.sound`.
+`propext`, `Classical.choice` and `Quot.sound`, and the axioms for what the article assumes:
+`NS.Quoted.claimK` for a result that it quotes, and `NS.Assumed.wellDefinedI` as below.
 
 ### Definitions that are assumed to be well defined
 

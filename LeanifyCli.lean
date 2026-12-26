@@ -51,14 +51,15 @@ open Leanify
 
 def usage : String :=
   "usage: leanify check ARTICLE.tex [--vocab FIELD,FIELD,…] [--notions NOUN,NOUN,…] [--quantities WORD,…] [--prose] [--claims] [--definitions] [--defined] [--json]\n" ++
-  "       leanify fields ARTICLE.tex [--vocab FIELD,FIELD,…] (the fields of the vocabulary that read more of it)\n" ++
+  "       leanify check-batch [--vocab FIELD,FIELD,…] [the other options of check] (one path per line of the input; a JSON record for each)\n" ++
+  "       leanify fields ARTICLE.tex [--vocab FIELD,FIELD,…] [--notions NOUN,NOUN,…] [--quantities WORD,…] (the fields of the vocabulary that read more of it)\n" ++
   "       leanify certify ARTICLE.tex [--vocab FIELD,FIELD,…] [--name NAME] [--leanify REV|PATH]\n" ++
-  "       leanify tex ARTICLE.tex [--vocab FIELD,FIELD,…] [--certify] [--status] [--no-project] (for leanify.sty)\n" ++
+  "       leanify tex ARTICLE.tex [--vocab FIELD,FIELD,…] [--certify] [--status] [--no-check] [--no-project] [--lean COMPILED.lean] [--module MODULE] (for leanify.sty)\n" ++
   "       leanify flatten ARTICLE.tex [OUT.tex]\n" ++
   "       leanify --version\n" ++
   "       leanify init ARTICLE.tex [--name NAME] [--vocab FIELD,FIELD,…] [--leanify REV|PATH]\n" ++
   "       leanify prepare ARTICLE.tex --lean COMPILED.lean\n" ++
-  "       leanify audit ARTICLE.tex\n" ++
+  "       leanify audit ARTICLE.tex [--lean COMPILED.lean] [--module MODULE]\n" ++
   "       leanify reader ARTICLE.tex [--original FILE.tex [--changes-only] [--reasons FILE.json] [--vocab FIELDS]] [--out DIR] [--home URL] [--title TITLE] [--no-proofs] [--no-guide] (the web pages; needs Node.js)\n" ++
   "without --vocab an article is read with the fields that its preamble names, and if it names none with every field (--vocab general; --vocab math, where [0,1] is a type of its own, for an article about copulas or the unit square); --vocab core is the core vocabulary alone"
 
@@ -217,11 +218,7 @@ def findCompiled (path : System.FilePath) (given : Option String) : IO (Option S
 author who names no field has the whole vocabulary). -/
 def fieldsOfPreamble (path : System.FilePath) : IO (List String) := do
   let lines : List Codes ← try (fun (s : String) => (s.splitOn "\n").map fun l => l.toList.map Char.toNat) <$> IO.FS.readFile path catch _ => pure []
-  let k := (lines.findIdx? isBeginDocument).getD lines.length
-  let names := (lines.take k).any fun l =>
-    let t := Codes.toString l
-    (t.splitOn "{leanify}").length > 1 && (t.splitOn "vocab=").length > 1
-  if names then return preambleFields lines
+  if !(preambleVocab lines).isEmpty then return preambleFields lines
   return defaultFields (← try (·.lines.toList) <$> readSource path catch _ => pure lines)
 
 /-- The fields an article is read with: those of `--vocab`; without the option, those of
@@ -407,8 +404,9 @@ def initArticle (path : System.FilePath) (opts : List String) : IO UInt32 := do
   let some { vocab := V, doc := d, .. } := readArticle V lines
     | IO.eprintln s!"{path}: error: the article could not be read (no \\begin\{document}, or unbalanced math)"; pure 1
   let pin := sourcePin contents
-  let cs := V.constNames.map Codes.toString
-  let gs := d.globNames
+  let cs := V.printNames
+  let gs := d.printNames
+  let symbols := d.globNames
   let nsParts := ns.splitOn "."
   let fieldList := String.intercalate ", " (fs.map fun f => s!"\"{f}\"")
   let vocabImport := if selected then "import Leanify.Library.Fields\n"
@@ -455,7 +453,7 @@ set_option maxHeartbeats 0
 #leanify_semantics {ns} \"{relArticle}\"{modelWith}
 "
   let defStubs := (List.range d.values.length).map fun i =>
-    let sym := gs.getD i ""
+    let sym := symbols.getD i ""
     let what := if sym == defName d i || sym.isEmpty then s!"`{defName d i}`" else s!"`{defName d i}` (`{sym}`)"
     s!"/-- Definition {i}: {what} is well defined. -/
 theorem defined{i} : wellDefined{i} := by
@@ -990,6 +988,12 @@ private def checkBatch (opts : List String) : IO UInt32 := do
     if line.isEmpty then break
     let path := line.trimAsciiEnd.toString
     if path.isEmpty then continue
+    -- (a path without a file: a record of its own, and the next article)
+    unless ← System.FilePath.pathExists path do
+      IO.println (Lean.Json.mkObj [("file", Lean.toJson path), ("status", Lean.toJson (1 : Nat)),
+        ("output", Lean.toJson s!"{path}: error: no such file\n")]).compress
+      (← IO.getStdout).flush
+      continue
     let fs ← fieldsFor path opts
     if (vocabs.lookup fs).isNone then
       match vocabOf fs with

@@ -54,7 +54,7 @@ def vocab : Vocab where
   consts := [.real ⟶ .real ⟶ .real ⟶ .real, .real ⟶ .real ⟶ .real ⟶ .real, .real ⟶ .real ⟶ .real ⟶ .real,
     .real ⟶ .real ⟶ .real ⟶ .real, .real ⟶ .real ⟶ .real ⟶ .real ⟶ .real, .real ⟶ .real ⟶ .real ⟶ .real,
     .real ⟶ .real ⟶ .real ⟶ F]
-  constNames := [w!"r_{#1}(#2,#3)", w!"w_{#1}(#2,#3)", w!"D_{#1}(#2,#3)", w!"P(S_{#2}=#1)_{#3}", w!"\\operatorname{hit}",
+  constNames := [w!"r_{#1}(#2,#3)", w!"\\operatorname{reach}_{#1}(#2,#3)", w!"D_{#1}(#2,#3)", w!"P(S_{#2}=#1)_{#3}", w!"\\operatorname{hit}",
     w!"\\mathbb{E}\\tau(#1,#2,#3)", w!"\\varphi"]
   constLean := [w!"Leanify.RandomWalks.ruin", w!"Leanify.RandomWalks.reachTarget", w!"Leanify.RandomWalks.duration",
     w!"Leanify.RandomWalks.atAfter", w!"Leanify.RandomWalks.brownianHit", w!"Leanify.RandomWalks.brownianExit",
