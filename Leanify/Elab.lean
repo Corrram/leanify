@@ -4262,6 +4262,44 @@ def letterNames : Nat → MT → List Codes
     | .sub (.id _) i => letterNames f i
     | m => (MT.children m).flatMap (letterNames f)
 
+/-- What `h(…)` is for a number `h` that a phrase names with the variables on which it depends (`there is a constant $C=C(n)$`). -/
+inductive NamedNumber where
+  /-- `C(n)`: the number itself. -/
+  | value (m : MT)
+  /-- `C(1+x)`: a product. -/
+  | factor
+  /-- `C(n+1)`, `C(3)`: nothing that the phrase names. -/
+  | unclear
+
+/-- `h(args)` where `h` is such a number (`St.aliases`); `none`: it is none. -/
+def namedNumber (als : List (Codes × List Codes × MT)) (h : MT) (args : List MT) : Option NamedNumber := do
+  let k ← symKey h
+  let own := als.filter (·.1 == k)
+  if own.isEmpty then none else
+  match (args.mapM symKey).bind fun ks => own.find? (·.2.1 == ks) with
+  | some a => some (.value a.2.2)
+  | none =>
+    let sum : Bool := match args with
+      | [.add _ _] | [.minus _ _] => true
+      | _ => false
+    some (if sum && !(args.flatMap (letterNames 32)).any (own.flatMap (·.2.1)).contains then .factor else .unclear)
+
+/-- Whether `h(a)` is a product before an exponent or the sign of a factorial, which are then of the bracket alone. -/
+def isProduct (sc : Scope) (h a : MT) : M Bool := do
+  match namedNumber (← get).aliases h [a] with
+  | some .factor => pure true
+  | some _ => pure false
+  | none => productHead sc 8 h
+
+/-- Whether an argument is a letter or a numeral: `Q(\nu)` with a number `Q` is a product, or a name that says on what the number depends. -/
+def isSingle : MT → Bool
+  | .id _ | .sub (.id _) _ | .num _ => true
+  | _ => false
+
+/-- The finding about `n(a)` for a number `n` and such an argument. -/
+def numberBefore (n : Codes) : Codes :=
+  n ++ w!"(…) is a product or a name that states what it depends on: write the product without parentheses, or introduce the name as `there is $" ++ n ++ w!"=" ++ n ++ w!"(…)$`"
+
 /-- Whether a formula has the letter `v` as an argument (`f(v)`, `f(v+1)`) or as an index (`x_v`), where no quantifier of the formula
 binds it. -/
 def isArgument (v : Codes) : Nat → MT → Bool
@@ -5834,21 +5872,16 @@ def term : Nat → Scope → PF → MT → M (Tm × Ty)
     -- (and one that it builds from several, `$\mathrm{Comma}(F,G)$`, or from such a type)
     if let some r ← builtTermN (term f) sc pf m0 then return r
     -- `Q(\nu)` for the `Q` of `there is $Q=Q(\nu)$`
-    let als : List (Codes × List Codes × MT) := (← get).aliases
-    let m : MT := match m0 with
+    let m : MT ← match m0 with
       | .app h args =>
-        match symKey h, args.mapM symKey with
-        | some k, some ks =>
-          match als.find? (fun a => a.1 == k && a.2.1 == ks) with
-          | some a => a.2.2
-          | none => m0
-        | _, _ => m0
-      | _ => m0
-    -- (`Q(3)` for the `Q` of `Q(\nu)`: a number, not a function of `\nu`)
-    if let .app h _ := m then
-      if let some k := symKey h then
-        if als.any (·.1 == k) then
-          fail E.finding (k ++ w!" is a number chosen for each value of the variables its name lists, not a function of them: write it with the same variables, or define the function")
+        match namedNumber (← get).aliases h args, args with
+        | some (.value v), _ => pure v
+        | some .factor, [a] => return ← term f sc pf (.mul h a)
+        -- (`Q(3)` for the `Q` of `Q(\nu)`: a number, not a function of `\nu`)
+        | some _, _ =>
+          fail E.finding ((symKey h).getD [] ++ w!" is a number chosen for each value of the variables its name lists, not a function of them: write it with the same variables, or define the function")
+        | none, _ => pure m0
+      | _ => pure m0
     -- `R` for `R(C)`, after `a copula $C$ with maximal correlation $R=R(C)$`: the letter
     -- alone is the value, and before parentheses other than its own arguments a factor
     let stA ← get
@@ -6501,11 +6534,18 @@ def term : Nat → Scope → PF → MT → M (Tm × Ty)
       -- (`n(n+1)!^2` is `n\cdot((n+1)!)^2`)
       let factor ← match h, a with
         | .id n, .app g [b] => do
-          if n == w!"@factorial" && (← productHead sc 8 g) then pure (some (n, g, b)) else pure none
+          if n == w!"@factorial" && (← isProduct sc g b) then pure (some (n, g, b)) else pure none
         | _, _ => pure none
       if let some (n, g, b) := factor then term f sc pf (.mul g (.sup (.app (.id n) [Math.asFactor b]) e)) else
+      -- (`C(n)^2` with a number `C`: of `n`, or of the number `C(n)`)
+      let named : Option Codes ← match h with
+        | .id n => match lookupLocal sc n with
+          | some (_, t) => pure (if isSingle a && (namedNumber (← get).aliases h [a]).isNone && (← numTy t) then some n else none)
+          | none => pure none
+        | _ => pure none
+      if let some n := named then fail E.finding (numberBefore n)
       -- (the bracket is one factor: `x(y(z+1))^2` is `x\cdot(y(z+1))^2`)
-      if ← productHead sc 8 h then term f sc pf (.mul h (.sup (Math.asFactor a) e)) else
+      if ← isProduct sc h a then term f sc pf (.mul h (.sup (Math.asFactor a) e)) else
       -- (and an element of a type of the vocabulary or of the article: `x(y+1)^2` in a ring,
       -- `a(ba)^{-1}` in a group, `c(v+w)^2` for a scalar `c`)
       match ← elementHead sc 8 h with
@@ -6708,7 +6748,7 @@ def term : Nat → Scope → PF → MT → M (Tm × Ty)
       -- `n(n+1)!`: the factorial is the bracket's where `n(n+1)` is a product, as an exponent is
       let factor ← match a with
         | .app h [b] => do
-          if n == w!"@factorial" && (← productHead sc 8 h) then pure (some (h, b)) else pure none
+          if n == w!"@factorial" && (← isProduct sc h b) then pure (some (h, b)) else pure none
         | _ => pure none
       if let some (h, b) := factor then term f sc pf (.mul h (.app (.id n) [Math.asFactor b])) else
       if n == w!"@card" then do
@@ -6727,10 +6767,9 @@ def term : Nat → Scope → PF → MT → M (Tm × Ty)
       match lookupLocal sc n with
       | some (_, t) =>
         -- `Q(\nu)` with `Q` a number is a product or a name that says what it depends on
-        let single := match a with | .id _ | .sub (.id _) _ | .num _ => true | _ => false
         let isNum ← numTy t
-        if isNum && single then
-          fail E.finding (n ++ w!"(…) is a product or a name that states what it depends on: write the product without parentheses, or introduce the name as `there is $" ++ n ++ w!"=" ++ n ++ w!"(…)$`")
+        if isNum && isSingle a then
+          fail E.finding (numberBefore n)
         else if isNum then term f sc pf (.mul (.id n) a)
         -- an element of a vocabulary's type applied to a number (`\sigma(i)` for a
         -- permutation): the type's method for it

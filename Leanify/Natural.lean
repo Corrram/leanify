@@ -1466,14 +1466,27 @@ def newLetters (c : Ctx) (r : Items) : List Codes :=
   | ts :: _ => introduces c ts
   | [] => []
 
+/-- Whether the parenthesis that is open at the depth `d` closes with the last of the tokens. -/
+def closesAtEnd : Nat → List PTok → Bool
+  | _, [] => false
+  | d, t :: r =>
+    if t.tok == .msym 40 then closesAtEnd (d + 1) r
+    else if t.tok == .msym 41 then (if d ≤ 1 then r.isEmpty else closesAtEnd (d - 1) r)
+    else closesAtEnd d r
+
+/-- `c` of `c(x,y)`, a number named with the letters on which it depends: they are no letters that the phrase introduces. -/
+def headName (ts : List PTok) : List PTok :=
+  let name := ts.takeWhile (·.tok != .msym 40)
+  if !(lettersIn [fm 0 name]).isEmpty && closesAtEnd 0 (ts.drop name.length) then name else ts
+
 /-- The letters before the first relation sign of a formula that introduces objects: `n` of `n>2` and of `n<m`, `x` and `y` of `x,y\in A`, `i` of
-`1\le i\le n`. -/
+`1\le i\le n`, `c` of `c(x,y)>0`. -/
 def headLetters (ts : List PTok) : List Codes :=
   let ls := introduces { avoid := [] } ts
   if isSignature ts then ls else
   let rec first : Nat → List PTok → List Codes
     | f + 1, t :: ts =>
-      let here := (lettersIn [fm 0 ((t :: ts).takeWhile (!isRelTok ·.tok))]).filter ls.contains
+      let here := (lettersIn [fm 0 (headName ((t :: ts).takeWhile (!isRelTok ·.tok)))]).filter ls.contains
       if here.isEmpty then first f (((t :: ts).dropWhile (!isRelTok ·.tok)).drop 1) else here
     | _, _ => []
   first (ts.length + 1) (bodyOf ts)
