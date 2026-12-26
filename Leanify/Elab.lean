@@ -221,6 +221,9 @@ structure Template where
   owes : List BindInfo := []
   /-- The text had a letter with the name of the notation (`d` of `d(n)`) when it was declared: the letter does not hide the notation. -/
   over : Bool := false
+  /-- A sentence has shown that the letters of `owes` are those that hold where the notation is used: `For every $a>0$, we have $s(1)>1$.` would say
+  nothing of its `a` otherwise (`Natural.onlyIntroduced`). -/
+  settled : Bool := false
   /-- The arguments that are functions (`f` of `We write $\mathcal{L}f$ for the Laplace transform of $f$.`): `\mathcal{L}f(s)` is a value of
   `\mathcal{L}f`, while `\lg f(x)` is the notation for `f(x)`. -/
   maps : List Nat := []
@@ -242,6 +245,8 @@ structure SymMacro where
   on : Option Nat := none
   /-- `Template.owes`. -/
   owes : List BindInfo := []
+  /-- `Template.settled`. -/
+  settled : Bool := false
   deriving Repr, Lean.ToExpr, Inhabited
 
 /-- A hypothesis of a result or a proof: `Assume that …`, or the heading of a case. -/
@@ -280,7 +285,7 @@ structure Opened where
   deriving Repr, Inhabited, Lean.ToExpr
 
 /-- A condition of a claim about letters bound before it (`If $x>0$, …` after `Let $x$ be a real number.`): the sentence, the letters that it
-is about, its sort (`Compile.formulaSort`), and the condition. -/
+is about, its sort (`Compile.conditionSort`), and the condition. -/
 structure Said where
   env : Nat
   sent : Nat
