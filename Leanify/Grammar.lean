@@ -818,9 +818,39 @@ def objectAt (ws : List Chunk) : Option Nat := do
   let i := if word (i - 1) == w!"not" then i - 1 else i
   if i == 0 then none else some i
 
-/-- A new variable for a noun phrase: before its relative clause (`integer $x$ that is not
-prime`), or at its end. -/
-def withVarAt (np : List Chunk) (v : Codes) : List Chunk :=
+/-- Words that begin a noun phrase inside another one. -/
+def innerArticles : List Codes := [w!"a", w!"an", w!"the", w!"some", w!"any", w!"every", w!"each", w!"its", w!"their", w!"both", w!"two", w!"three"]
+
+/-- Whether the place `i` of a noun phrase is inside another noun phrase that begins there: `$n$` in `divisor of an integer $n$` is the letter of the
+integer, and the divisor has none. -/
+def insideArticle (np : List Chunk) (i : Nat) : Bool := ((np.take i).drop 1).any fun c => match c with
+  | .w w => innerArticles.contains w
+  | _ => false
+
+/-- The place of the letter of a noun phrase with another one inside it, behind its own words: `divisor | of an integer $n$ greater than $1$`, `set |
+that has a smallest element`, `integer | not divisible by a prime`. `none`: there is no other one, or a formula stands before it. -/
+def beforeInner (np : List Chunk) : Option Nat := do
+  let j ← (List.range np.length).find? fun j => j > 1 && insideArticle np (j + 1)
+  let front := np.take j
+  let word (i : Nat) : Codes := match (front[i]? : Option Chunk) with | some (.w w) => w | _ => []
+  -- (the formula of an adjective is among the words, `$p$-subgroup`)
+  if (List.range j).any fun i => match (front[i]? : Option Chunk) with
+    | some (.w _) | some (.p 45) => false
+    | some (.m _) => !(match (front[i + 1]? : Option Chunk) with | some (.p 45) => true | _ => false)
+    | _ => true then none
+  let ends : List Codes := [w!"of", w!"in", w!"on", w!"over", w!"to", w!"from", w!"with", w!"at", w!"by", w!"for", w!"containing", w!"modulo",
+    w!"dividing", w!"divisible", w!"through", w!"between", w!"without", w!"such", w!"whose", w!"satisfying", w!"that", w!"which", w!"greater", w!"less",
+    w!"larger", w!"smaller"]
+  let last := word (j - 1)
+  let i ← (List.range j).find? fun i => i > 0 && (ends.contains (word i) ||
+    (i + 1 == j && last.length > 4 && last.drop (last.length - 3) == w!"ing"))
+  match objectAt front with
+  | some k => some (min i k)
+  | none => some i
+
+/-- A new variable for a noun phrase without another one inside it: before its relative clause
+(`integer $x$ that is not prime`), or at its end. -/
+def withVarIn (np : List Chunk) (v : Codes) : List Chunk :=
   -- (`integer $x$ greater than $1$ that is …`: before a comparison)
   let cmpAt := (List.range np.length).find? fun i => match (np[i]? : Option Chunk), (np[i + 1]? : Option Chunk) with
     | some (.w c), some (.w t) => t == w!"than" && [w!"greater", w!"less", w!"larger", w!"smaller"].contains c
@@ -854,6 +884,12 @@ def withVarAt (np : List Chunk) (v : Codes) : List Chunk :=
         np.take k ++ [.m [.id v]] ++ np.drop k
       else np ++ [.m [.id v]]
     | none => np ++ [.m [.id v]]
+
+/-- A new variable for a noun phrase: behind its own words, and before the objects inside it (`divisor $x$ of an integer $n$ greater than $1$`). -/
+def withVarAt (np : List Chunk) (v : Codes) : List Chunk :=
+  match beforeInner np with
+  | some i => np.take i ++ [.m [.id v]] ++ np.drop i
+  | none => withVarIn np v
 
 /-- Citations: `Lemma~\ref{l}`, `Theorem~\ref{l}`, `Claim~\ref{l}`, `\eqref{l}`, `\cref{l}`. -/
 def cite : List Chunk → Option (Codes × List Chunk)
@@ -2710,12 +2746,13 @@ def ingNouns : List Codes := [w!"subring", w!"semiring", w!"subsemiring", w!"str
 def objectWord (w : Codes) : Bool :=
   takesObject w || w == w!"form" || (w.length > 4 && w.drop (w.length - 3) == w!"ing" && !ingNouns.contains w)
 
-/-- The first formula of a noun phrase that is not a part of an adjective (`$p$-group`), and whether it is the object of the word before it. -/
+/-- The first formula of a noun phrase that is not a part of an adjective (`$p$-group`), and whether it is the object of the word before it or the letter
+of another noun phrase inside this one (`divisor of an integer $n$`). -/
 def npFormula (np : List Chunk) : Option (List MTok × Bool) := do
   let i ← (List.range np.length).find? fun i => (match (np[i]? : Option Chunk) with | some (.m _) => true | _ => false) &&
     !(match (np[i + 1]? : Option Chunk) with | some (.p 45) => true | _ => false)
   let .m ts := (← np[i]?) | none
-  some (ts, i > 0 && (match (np[i - 1]? : Option Chunk) with | some (.w w) => objectWord w | _ => false))
+  some (ts, insideArticle np i || i > 0 && (match (np[i - 1]? : Option Chunk) with | some (.w w) => objectWord w | _ => false))
 
 /-- The letters that a noun phrase gives its object: `$x$` in `element $x$ of $S$` and `integer $x>0$`, `$x$` and `$y$` in `pair $(x,y)$`, none in
 `divisor of $a$`. -/
@@ -5057,6 +5094,9 @@ def everyIsSent (cs : List Chunk) : Option (List Chunk) := do
     | _ => false
   let adjFormula : Bool := (List.range np.length).any fun i =>
     (match np[i]? with | some (.m _) => true | _ => false) && !formulaAt i
+  -- (`every divisor of an integer $n$ is …`: the letter is that of the integer, and what is said is said of the divisor)
+  if wordHead && firstFormula.any (insideArticle np) then
+    return [.w w!"for", .w w!"every"] ++ withVarAt np w!"ve" ++ [.p 44, .m [.id w!"ve"]] ++ r1
   if firstAfterPrep && wordHead then
     let v : Codes := w!"ve"
     -- (with a formula after the complement, `every subgroup of $G$ of order $p$`, the variable
@@ -5318,14 +5358,21 @@ def suchThatClauses (sub : List Chunk → Option (Clause × List Chunk)) (cs : L
   | _ =>
     -- `$ea=a$ and $ae=a$ for every $a\in R$`: the binder after the last clause is the binder
     -- of the clauses before it that are about its letter
+    -- (not of one with a range of its own: `$x>0$ for some $x\in A$ and $x<1$ for all $x\in A$` are two statements)
+    let ranged (vs : List Codes) (span : List Chunk) : Bool := (List.range span.length).any fun i => (match (span[i]? : Option Chunk) with
+      | some (.w w) => [w!"for", w!"every", w!"each", w!"all", w!"some", w!"any", w!"there"].contains w
+      | _ => false) && (match (span.drop (i + 1)).find? fun ch => match ch with | .m _ => true | _ => false with
+        | some (.m (t :: _)) => about vs [.m [t]]
+        | _ => false)
     let all : List (Clause × List Chunk) := (c, cs.take (cs.length - r.length)) :: rest
     match all.getLast? with
     | some (.scoped _ vs (some dom) _, _) =>
       let before := all.dropLast
-      if vs.isEmpty || before.isEmpty || !before.any (fun x => about vs x.2) then
+      let under (x : Clause × List Chunk) : Bool := about vs x.2 && !ranged vs x.2
+      if vs.isEmpty || before.isEmpty || !before.any under then
         some (if rest.isEmpty then c else .both (c :: rest.map (·.1)), r')
       else
-        let wrapped : List Clause := before.map fun x => if about vs x.2 then Clause.under (.every vs dom) x.1 else x.1
+        let wrapped : List Clause := before.map fun x => if under x then Clause.under (.every vs dom) x.1 else x.1
         some (.both (wrapped ++ (all.drop before.length).map (·.1)), r')
     | _ => some (if rest.isEmpty then c else .both (c :: rest.map (·.1)), r')
 
@@ -9222,7 +9269,10 @@ def everyHasSent (cs : List Chunk) : Option (List Chunk) := do
   let objectTaker : Bool := match np.reverse with
     | .m _ :: .w p :: _ => objectWord p
     | _ => false
-  if objectTaker then
+  -- (`every subgroup of a group $G$ has …`: the letter is that of the group)
+  let inner : Bool := ((List.range np.length).find? fun i => (match (np[i]? : Option Chunk) with | some (.m _) => true | _ => false) &&
+    !(match (np[i + 1]? : Option Chunk) with | some (.p 45) => true | _ => false)).any (insideArticle np)
+  if objectTaker || inner then
     let v : Codes := w!"ve"
     return [.w w!"for", .w w!"every"] ++ withVarAt np v ++ [.p 44, .m [.id v]] ++ r1
   match np.getLast? with
@@ -10727,8 +10777,11 @@ def nestedIndef (avoid : List Codes) (generic : Bool) (cs : List Chunk) : Option
       -- (the object of the noun phrase, with a letter: `For every cyclic group $X$ and every
       -- subgroup $Y$ of $X$, $Y$ is cyclic.`)
       let y := fresh 1
+      -- (what stands between the noun phrases and the verb is a part of the first one: `every subgroup of a group $G$ of index $2$ is …`)
+      let verbs : List Codes := statementVerbs ++ [w!"admits", w!"attains", w!"converges", w!"diverges", w!"vanishes", w!"equals", w!"exceeds"]
+      let (more, after) := (chunksUntilV verbs after []).getD ([], after)
       some ([.w w!"for", .w w!"every"] ++ np ++ [.m [.id x]] ++ chain ++ [.w w!"and", .w w!"every"] ++ front ++
-        [.m [.id y], .w prep, .m [.id x], .p 44, .m [.id y]] ++ after)
+        [.m [.id y], .w prep, .m [.id x]] ++ more ++ [.p 44, .m [.id y]] ++ after)
   -- `the continuous image of a NP is …`
   let image : Option (List Chunk) := do
     let r ← kw [w!"the", w!"continuous", w!"image", w!"of"] cs
@@ -11699,6 +11752,7 @@ def nestedAlts (avoid : List Codes) (s : Sentence) (verbs : List (List Codes) :=
       | some (.m ts) => sigName ts
       | _ => none
     if vi == 0 || !((rest.take vi).all fun c => match c with | .w _ | .p 45 => true | _ => false) then none
+    if insideArticle rest vi then none
     -- (a letter after a preposition is the object of a complement, `every subset of $X$`, and
     -- not the letter of the noun phrase: the claim is about the subsets, not about `X`)
     if (match rest[vi - 1]? with
