@@ -483,10 +483,10 @@ def table1 : List (Ty × Codes × Codes × List Ty) := [
   (SP ⟶ .real, w!"\\dim", w!"Leanify.Types.dimOf", [cls 10 Q, cls 24, clsOver 35 Q]),                            -- 63
   -- (of two types, `par 0` and `par 1`: a statement about the types themselves)
   (.prop, w!"\\operatorname{Isomorphic}", w!"Leanify.Types.GroupIso", [cls 4, cls 4 Q]),                           -- 64
-  (.prop, w!"\\operatorname{Isomorphic}", w!"Leanify.Types.RingIso", [cls 10, cls 10 Q]),                          -- 65
+  (.prop, w!"\\operatorname{RingIsomorphic}", w!"Leanify.Types.RingIso", [cls 10, cls 10 Q]),                          -- 65
   (.prop, w!"\\operatorname{Homeomorphic}", w!"Leanify.Types.Homeomorphic", [cls 13, cls 13 Q]),                   -- 66
   (.prop, w!"\\operatorname{Isometric}", w!"Leanify.Types.Isometric", [cls 15, cls 15 Q]),                         -- 67
-  (.prop, w!"\\operatorname{Isomorphic}", w!"Leanify.Types.LinearIso",
+  (.prop, w!"\\operatorname{LinearlyIsomorphic}", w!"Leanify.Types.LinearIso",
     [cls 10 (.par 2), cls 24, clsOver 35 (.par 2), cls 24 Q, clsOver 35 (.par 2) Q]),                              -- 68
   -- (of the sequences of elements of a type)
   (SEQ ⟶ P ⟶ .prop, w!"#1\\to #2", w!"Leanify.Types.SeqTendsto", [cls 13]),                                       -- 69
@@ -497,7 +497,7 @@ def table1 : List (Ty × Codes × Codes × List Ty) := [
   (PQ ⟶ .prop, w!"\\operatorname{AlgHom}", w!"Leanify.Types.IsAlgHom",
     [cls 11 (.par 2), cls 10, clsOver 37 (.par 2), cls 10 Q, clsOver 37 (.par 2) Q]),                               -- 72
   (SP ⟶ .prop, w!"\\operatorname{Subalgebra}", w!"Leanify.Types.IsSubalgebra", [cls 11 Q, cls 10, clsOver 37 Q]), -- 73
-  (.prop, w!"\\operatorname{Isomorphic}", w!"Leanify.Types.AlgIso",
+  (.prop, w!"\\operatorname{AlgebraIsomorphic}", w!"Leanify.Types.AlgIso",
     [cls 11 (.par 2), cls 10, clsOver 37 (.par 2), cls 10 Q, clsOver 37 (.par 2) Q]),                              -- 74
   -- (the inner product of an inner product space over the scalars `par 1`, with values there)
   (P ⟶ P ⟶ Q, w!"\\langle #1,#2\\rangle", w!"Leanify.Types.innerOver", [cls 38 Q, cls 26, clsOver 41 Q]),      -- 75
@@ -517,7 +517,7 @@ def table1 : List (Ty × Codes × Codes × List Ty) := [
   (P ⟶ .real, w!"\\operatorname{ord}", w!"Leanify.Types.orderOfElt", [cls 3]),                                     -- 86
   (SP ⟶ SP ⟶ .real, w!"[#1:#2]", w!"Leanify.Types.indexIn", [cls 4]),                                              -- 87
   (SP ⟶ SP, w!"\\langle #\\rangle", w!"Leanify.Types.generatedBy", [cls 4]),                                       -- 88
-  (P ⟶ P ⟶ P, w!"[#1,#2]", w!"Leanify.Types.commutatorOf", [cls 4]),                                               -- 89
+  (P ⟶ P ⟶ P, w!"#1\\,#2\\,#1^{-1}\\,#2^{-1}", w!"Leanify.Types.commutatorOf", [cls 4]),                                               -- 89
   -- (of the subsets of a ring, and of its elements)
   (SP ⟶ SP ⟶ .prop, w!"\\operatorname{Ideal}_{#1}(#2)", w!"Leanify.Types.IsIdealOf", [cls 10]),                   -- 90
   (SP ⟶ SP ⟶ .prop, w!"\\operatorname{PrimeIdeal}_{#1}(#2)", w!"Leanify.Types.IsPrimeIdealOf", [cls 11]),         -- 91
@@ -613,7 +613,7 @@ def table1 : List (Ty × Codes × Codes × List Ty) := [
   (SP ⟶ SP, w!"#^{\\perp}", w!"Leanify.Types.orthComplementOf", [cls 26, clsR 28]),                     -- 163
   (P ⟶ P ⟶ SP, w!"[#1, #2]", w!"Set.Icc", [cls 32]),                                                     -- 164
   (P ⟶ P ⟶ SP, w!"(#1, #2)", w!"Set.Ioo", [cls 32]),                                                    -- 165
-  (P ⟶ P ⟶ .prop, w!"\\sim", w!"Associated", [cls 3]),                                                  -- 166
+  (P ⟶ P ⟶ .prop, w!"#1\\sim #2", w!"Associated", [cls 3]),                                                  -- 166
   (SP ⟶ .prop, w!"\\operatorname{Subsingleton}", w!"Set.Subsingleton", []),                                -- 167
   (SP ⟶ SP ⟶ SP, w!"#1 \\triangle #2", w!"Leanify.Types.symmDiffOf", []),                                  -- 168
   (SP ⟶ SP ⟶ .prop, w!"\\operatorname{IsCompl}", w!"Leanify.Types.IsComplOf", []),                                      -- 169
@@ -648,7 +648,7 @@ def table2 : List (Ty × Codes × Codes × List Ty) := [
   (POL ⟶ P, w!"\\operatorname{lc}", w!"Leanify.Types.leadCoeffOf", [cls 10]),                            -- 193
   (POL ⟶ .real, w!"\\deg", w!"Leanify.Types.natDegreeOf", [cls 10]),                                   -- 194
   (POL ⟶ P ⟶ P, w!"\\operatorname{ev}", w!"Leanify.Types.evalPoly", [cls 11]),                           -- 195
-  (POL ⟶ POL ⟶ POL, w!"\\circ", w!"Leanify.Types.compPoly", [cls 10]),                                  -- 196
+  (POL ⟶ POL ⟶ POL, w!"#1\\circ #2", w!"Leanify.Types.compPoly", [cls 10]),                                  -- 196
   (POL ⟶ .prop, w!"\\operatorname{Separable}", w!"Leanify.Types.IsSeparablePoly", [cls 11]),            -- 197
   (POL ⟶ .prop, w!"\\operatorname{Squarefree}", w!"Leanify.Types.IsSquarefreePoly", [cls 11]),          -- 198
   (POL ⟶ .prop, w!"\\operatorname{Irreducible}", w!"Leanify.Types.IsIrreduciblePoly", [cls 10]),        -- 199
@@ -661,7 +661,7 @@ def table2 : List (Ty × Codes × Codes × List Ty) := [
   (POL ⟶ .real, w!"\\operatorname{tdeg}", w!"Leanify.Types.natTrailingDegreeOf", [cls 10]),               -- 206
   (POL ⟶ POL, w!"\\operatorname{rev}", w!"Leanify.Types.reversePoly", [cls 10]),                         -- 207
   (POL ⟶ POL, w!"\\operatorname{mirror}", w!"Leanify.Types.mirrorPoly", [cls 10]),                       -- 208
-  (POL ⟶ POL ⟶ POL, w!"\\bmod", w!"Leanify.Types.modByMonicOf", [cls 10]),                               -- 209
+  (POL ⟶ POL ⟶ POL, w!"#1\\bmod #2", w!"Leanify.Types.modByMonicOf", [cls 10]),                               -- 209
   (POL ⟶ POL ⟶ POL, w!"\\operatorname{div}", w!"Leanify.Types.divByMonicOf", [cls 10]),                 -- 210
   (POL ⟶ .prop, w!"\\operatorname{Primitive}", w!"Leanify.Types.IsPrimitivePoly", [cls 11]),            -- 211
   (POL ⟶ P, w!"\\operatorname{nextCoeff}", w!"Leanify.Types.nextCoeffOf", [cls 10]),                     -- 212
@@ -670,7 +670,7 @@ def table2 : List (Ty × Codes × Codes × List Ty) := [
   (.real ⟶ POL, w!"\\Phi", w!"Leanify.Types.cyclotomicOf", [cls 10]),                                     -- 215
   (.real ⟶ POL, w!"x^{\\overline{#}}", w!"Leanify.Types.ascPochhammerOf", [cls 10]),                      -- 216
   (.real ⟶ POL, w!"x^{\\underline{#}}", w!"Leanify.Types.descPochhammerOf", [cls 10]),                    -- 217
-  (P ⟶ cls 180 Q, w!"\\mu", w!"Leanify.Types.minpolyOf", [cls 11 Q, cls 10, clsOver 37 Q]),           -- 218
+  (P ⟶ cls 180 Q, w!"\\operatorname{minpoly}", w!"Leanify.Types.minpolyOf", [cls 11 Q, cls 10, clsOver 37 Q]),           -- 218
   (POL ⟶ P ⟶ .prop, w!"\\operatorname{IsRoot}", w!"Leanify.Types.IsRootPoly", [cls 11]),                -- 219
   (POL ⟶ POL, w!"#'", w!"Leanify.Types.derivPoly", [cls 10]),                                               -- 220
   (.real ⟶ POL ⟶ P, w!"\\operatorname{coeff}", w!"Leanify.Types.coeffOf", [cls 10]),                    -- 221
@@ -684,7 +684,7 @@ def table2 : List (Ty × Codes × Codes × List Ty) := [
   (GR, w!"K", w!"Leanify.Types.completeGraphOf", []),                                                       -- 228
   (GR ⟶ P ⟶ P ⟶ SP, w!"\\operatorname{CN}", w!"Leanify.Types.commonNeighborsOf", []),                  -- 229
   (GR ⟶ P ⟶ SP, w!"N", w!"Leanify.Types.neighborSetOf", []),                                              -- 230
-  (GR ⟶ GR ⟶ .prop, w!"\\sqsubseteq", w!"Leanify.Types.IsContainedIn", []),                      -- 231
+  (GR ⟶ GR ⟶ .prop, w!"#1\\sqsubseteq #2", w!"Leanify.Types.IsContainedIn", []),                      -- 231
   (GR ⟶ GR ⟶ .prop, w!"\\operatorname{Free}", w!"Leanify.Types.FreeOf", []),                     -- 232
   (GR ⟶ .prop, w!"\\operatorname{CMP}", w!"Leanify.Types.IsCompleteMultipartiteOf", []),                -- 233
   (GR ⟶ SP ⟶ SP ⟶ .prop, w!"\\operatorname{Bip}", w!"Leanify.Types.IsBipartiteWithOf", []),             -- 234
@@ -700,7 +700,7 @@ def table2 : List (Ty × Codes × Codes × List Ty) := [
   (MAT ⟶ Q ⟶ Q ⟶ P, w!"{#1}_{#2#3}", w!"Leanify.Types.entryOf", []),                                            -- 243
   (MAT ⟶ .prop, w!"\\operatorname{Symm}", w!"Leanify.Types.IsSymmMat", []),                             -- 244
   (MAT ⟶ Q ⟶ P, w!"\\operatorname{diag}", w!"Leanify.Types.diagOf", []),                                 -- 245
-  (MAT ⟶ MAT ⟶ MAT, w!"\\odot", w!"Leanify.Types.hadamardOf", [cls 10]),                                 -- 246
+  (MAT ⟶ MAT ⟶ MAT, w!"#1\\odot #2", w!"Leanify.Types.hadamardOf", [cls 10]),                                 -- 246
   (MAT ⟶ MAT, w!"#^{*}", w!"Leanify.Types.conjTransposeOf", [cls 10, cls 93]),                             -- 247
   (MAT ⟶ .prop, w!"\\operatorname{Herm}", w!"Leanify.Types.IsHermitianMat", [cls 10, cls 93]),           -- 248
   (MAT ⟶ .prop, w!"\\operatorname{Diag}", w!"Leanify.Types.IsDiagMat", [cls 10]),                        -- 249
@@ -1681,7 +1681,7 @@ def table : List (Ty × Codes × Codes × List Ty) := [
   (.real, w!"\\operatorname{nilpotencyClass}", w!"Leanify.Types.nilpotencyClassOf", [cls 4]),                                  -- C0 + 10
   (.real, w!"\\operatorname{addNilpotencyClass}", w!"Leanify.Types.addNilpotencyClassOf", [cls 168]),                          -- C0 + 11
   (.real, w!"\\exp", w!"Leanify.Types.exponentOf", [cls 3]),                                                                   -- C0 + 12
-  (.real, w!"\\exp", w!"Leanify.Types.addExponentOf", [cls 167]),                                                              -- C0 + 13
+  (.real, w!"\\operatorname{addexp}", w!"Leanify.Types.addExponentOf", [cls 167]),                                                              -- C0 + 13
   (P ⟶ .real, w!"\\operatorname{addOrder}", w!"Leanify.Types.addOrderOfElem", [cls 167]),                                      -- C0 + 14
   (P ⟶ .prop, w!"\\operatorname{FiniteAddOrder}", w!"Leanify.Types.IsOfFinAddOrderElem", [cls 167]),                           -- C0 + 15
   (P ⟶ P ⟶ .real, w!"\\operatorname{multiplicity}", w!"Leanify.Types.multiplicityOf", [cls 3]),                                -- C0 + 16
@@ -2096,10 +2096,10 @@ def table : List (Ty × Codes × Codes × List Ty) := [
   (P ⟶ P, w!"#^{+}", w!"Leanify.Types.posPartOf", [cls 81, cls 168]),                                        -- C0 + 21
   (P ⟶ P, w!"#^{-}", w!"Leanify.Types.negPartOf", [cls 81, cls 168]),                                        -- C0 + 22
   (P ⟶ .real, w!"\\operatorname{round}", w!"Leanify.Types.roundOf", [cls 10, cls 34, cls 225]),              -- C0 + 23
-  (P ⟶ .real, w!"\\lfloor #\\rfloor", w!"Leanify.Types.natFloorOf", [cls 142, cls 33, cls 226]),            -- C0 + 24
-  (P ⟶ .real, w!"\\lceil #\\rceil", w!"Leanify.Types.natCeilOf", [cls 142, cls 33, cls 226]),               -- C0 + 25
-  (P ⟶ P ⟶ P, w!"\\gcd", w!"Leanify.Types.euclGcdOf", [cls 59]),                                            -- C0 + 26
-  (P ⟶ P ⟶ P, w!"\\operatorname{lcm}", w!"Leanify.Types.euclLcmOf", [cls 59]),                              -- C0 + 27
+  (P ⟶ .real, w!"\\lfloor #\\rfloor_{+}", w!"Leanify.Types.natFloorOf", [cls 142, cls 33, cls 226]),            -- C0 + 24
+  (P ⟶ .real, w!"\\lceil #\\rceil_{+}", w!"Leanify.Types.natCeilOf", [cls 142, cls 33, cls 226]),               -- C0 + 25
+  (P ⟶ P ⟶ P, w!"\\operatorname{euclgcd}", w!"Leanify.Types.euclGcdOf", [cls 59]),                                            -- C0 + 26
+  (P ⟶ P ⟶ P, w!"\\operatorname{eucllcm}", w!"Leanify.Types.euclLcmOf", [cls 59]),                              -- C0 + 27
   (P ⟶ P ⟶ P, w!"#1 / #2", w!"Leanify.Types.euclQuotOf", [cls 59]),                                          -- C0 + 28
   (P ⟶ P ⟶ P, w!"#1 \\bmod #2", w!"Leanify.Types.euclRemOf", [cls 59]),                                     -- C0 + 29
   (P ⟶ P, w!"\\operatorname{normalize}", w!"Leanify.Types.normalizeOf", [cls 185, cls (K0 + 3)]),            -- C0 + 30
@@ -2487,7 +2487,7 @@ def table : List (Ty × Codes × Codes × List Ty) := [
   (P ⟶ .prop, w!"\\operatorname{AlmostIntegral}", w!"Leanify.Types.IsAlmostIntegralOver", [cls 11 Q, cls 11, clsOver 37 Q]), -- C0 + 2
   (P ⟶ .prop, w!"\\operatorname{Primitive}", w!"Leanify.Types.IsPrimitiveElemOver", [cls 11 Q, cls 10, clsOver 236 Q]), -- C0 + 3
   (P ⟶ P, w!"\\operatorname{logDeriv}", w!"Leanify.Types.logDerivOf", [cls 12, cls (K0 + 0)]), -- C0 + 4
-  (.real ⟶ .prop, w!"\\operatorname{KrullDimLE}", w!"Leanify.Types.RingKrullDimLEOf", [cls 11]), -- C0 + 5
+  (.real ⟶ .prop, w!"\\operatorname{RingKrullDimLE}", w!"Leanify.Types.RingKrullDimLEOf", [cls 11]), -- C0 + 5
   (.real, w!"\\operatorname{disc}", w!"Leanify.Types.nfDiscrOf", [cls 12]), -- C0 + 6
   (.real, w!"\\operatorname{unitRank}", w!"Leanify.Types.nfUnitRankOf", [cls 12]), -- C0 + 7
   (.real, w!"r_1", w!"Leanify.Types.nfRealPlacesOf", [cls 12]), -- C0 + 8
@@ -2499,7 +2499,7 @@ def table : List (Ty × Codes × Codes × List Ty) := [
   (P ⟶ .real, w!"\\operatorname{nilpotencyIndex}", w!"Leanify.Types.nilpotencyIndexOf", [cls 3, cls 7]), -- C0 + 14
   (P ⟶ .prop, w!"\\operatorname{RadicalElement}", w!"Leanify.Types.IsRadicalElem", [cls 3]), -- C0 + 15
   (SP ⟶ SP ⟶ .prop, w!"\\operatorname{Complement}", w!"Leanify.Types.IsComplementOf", [cls 4]), -- C0 + 16
-  (SP ⟶ SP ⟶ .prop, w!"\\operatorname{Complement}", w!"Leanify.Types.IsAddComplementOf", [cls 168]), -- C0 + 17
+  (SP ⟶ SP ⟶ .prop, w!"\\operatorname{AddComplement}", w!"Leanify.Types.IsAddComplementOf", [cls 168]), -- C0 + 17
   (P ⟶ SP ⟶ SP ⟶ SP, w!"\\operatorname{doubleCoset}", w!"Leanify.Types.doubleCosetOf", [cls 0]), -- C0 + 18
   (SP ⟶ P ⟶ P ⟶ .prop, w!"\\operatorname{LeftCosetEquivalent}", w!"Leanify.Types.LeftCosetEquivalenceOf", [cls 0]), -- C0 + 19
   (SP ⟶ P ⟶ P ⟶ .prop, w!"\\operatorname{RightCosetEquivalent}", w!"Leanify.Types.RightCosetEquivalenceOf", [cls 0]), -- C0 + 20
@@ -2509,9 +2509,9 @@ def table : List (Ty × Codes × Codes × List Ty) := [
   (SP ⟶ .prop, w!"\\operatorname{TrivialBlock}", w!"Leanify.Types.IsTrivialBlockOf", []), -- C0 + 24
   (SP ⟶ .prop, w!"\\operatorname{FixedBlock}", w!"Leanify.Types.IsFixedBlockOf", [cls 4 Q, clsOver 178 Q]), -- C0 + 25
   (SP ⟶ .prop, w!"\\operatorname{InvariantBlock}", w!"Leanify.Types.IsInvariantBlockOf", [cls 4 Q, clsOver 178 Q]), -- C0 + 26
-  (SP, w!"\\operatorname{Fix}", w!"Leanify.Types.addFixedPointsOf", [cls 167 Q, clsOver (SegB1.K0 + 54) Q]), -- C0 + 27
-  (SP ⟶ .prop, w!"\\operatorname{FixedBlock}", w!"Leanify.Types.IsAddFixedBlockOf", [cls 167 Q, clsOver (SegB1.K0 + 54) Q]), -- C0 + 28
-  (SP ⟶ .prop, w!"\\operatorname{InvariantBlock}", w!"Leanify.Types.IsAddInvariantBlockOf", [cls 167 Q, clsOver (SegB1.K0 + 54) Q]), -- C0 + 29
+  (SP, w!"\\operatorname{AddFix}", w!"Leanify.Types.addFixedPointsOf", [cls 167 Q, clsOver (SegB1.K0 + 54) Q]), -- C0 + 27
+  (SP ⟶ .prop, w!"\\operatorname{AddFixedBlock}", w!"Leanify.Types.IsAddFixedBlockOf", [cls 167 Q, clsOver (SegB1.K0 + 54) Q]), -- C0 + 28
+  (SP ⟶ .prop, w!"\\operatorname{AddInvariantBlock}", w!"Leanify.Types.IsAddInvariantBlockOf", [cls 167 Q, clsOver (SegB1.K0 + 54) Q]), -- C0 + 29
   (.prop, w!"\\operatorname{IntegrallyClosedIn}", w!"Leanify.Types.IsIntegrallyClosedInOf", [cls 11, cls 11 Q, clsOver 37 P Q]) -- C0 + 30
 ]
 -- «SegD2: nouns of types»
@@ -3470,7 +3470,7 @@ def table : List (Ty × Codes × Codes × List Ty) := [
   (P ⟶ P ⟶ .prop, w!"#1=_v #2", w!"Leanify.Types.VEqOf", [cls 11, cls (K0 + 0)]), -- C0 + 2
   (SP ⟶ P ⟶ P ⟶ .prop, w!"\\operatorname{LeftAddCosetEquivalent}", w!"Leanify.Types.LeftAddCosetEquivalenceOf", [cls 6]), -- C0 + 3
   (SP ⟶ P ⟶ P ⟶ .prop, w!"\\operatorname{RightAddCosetEquivalent}", w!"Leanify.Types.RightAddCosetEquivalenceOf", [cls 6]), -- C0 + 4
-  (.real, w!"\\operatorname{freeRank}", w!"Leanify.Types.addFreeRankOf", [cls 24]), -- C0 + 5
+  (.real, w!"\\operatorname{addfreeRank}", w!"Leanify.Types.addFreeRankOf", [cls 24]), -- C0 + 5
   (SP ⟶ .prop, w!"\\operatorname{Linear}", w!"Leanify.Types.IsLinearSetOf", [cls 169]), -- C0 + 6
   (SP ⟶ .prop, w!"\\operatorname{ProperLinear}", w!"Leanify.Types.IsProperLinearSetOf", [cls 169]), -- C0 + 7
   (SP ⟶ .prop, w!"\\operatorname{ProperSemilinear}", w!"Leanify.Types.IsProperSemilinearSetOf", [cls 169]), -- C0 + 8
@@ -3630,7 +3630,7 @@ def table : List (Ty × Codes × Codes × List Ty) := [
   (GR ⟶ SP ⟶ .prop, w!"\\operatorname{TutteViolator}", w!"Leanify.Types.IsTutteViolatorOf", []),             -- C0 + 5
   (GR ⟶ GR ⟶ .prop, w!"\\operatorname{Alternating}", w!"Leanify.Types.IsAlternatingOf", []),                 -- C0 + 6
   (GR ⟶ .real ⟶ .prop, w!"\\operatorname{Partitionable}", w!"Leanify.Types.PartitionableOf", []),           -- C0 + 7
-  (GR ⟶ GR ⟶ .prop, w!"\\trianglelefteq", w!"Leanify.Types.IsIndContainedIn", []),                           -- C0 + 8
+  (GR ⟶ GR ⟶ .prop, w!"#1\\trianglelefteq #2", w!"Leanify.Types.IsIndContainedIn", []),                           -- C0 + 8
   (GR ⟶ GR ⟶ GR, w!"\\operatorname{killCopies}", w!"Leanify.Types.killCopiesOf", []),                -- C0 + 9
   (GR ⟶ GR ⟶ .real, w!"\\operatorname{copyCount}", w!"Leanify.Types.copyCountOf", [cls 182]),       -- C0 + 10
   (GR ⟶ GR ⟶ .real, w!"\\operatorname{labelledCopyCount}", w!"Leanify.Types.labelledCopyCountOf", [cls 182]), -- C0 + 11
@@ -3862,7 +3862,7 @@ def table : List (Ty × Codes × Codes × List Ty) := [
   (SP ⟶ SP, w!"\\operatorname{intrinsicFrontier}", w!"Leanify.Types.intrinsicFrontierOf", [cls 26, clsR 27]),  -- C0 + 14
   (SP ⟶ SP, w!"\\operatorname{exposed}", w!"Leanify.Types.exposedPointsOf", [cls 26, clsR 27]),                -- C0 + 15
   (SP ⟶ SP ⟶ .prop, w!"\\operatorname{IsExtreme}", w!"Leanify.Types.IsExtremeIn", [cls 26, clsR 27]),         -- C0 + 16
-  (P ⟶ P, w!"\\operatorname{normalize}", w!"Leanify.Types.normalizeVecOf", [cls 26, clsR 27]),                 -- C0 + 17
+  (P ⟶ P, w!"\\operatorname{normalizeVec}", w!"Leanify.Types.normalizeVecOf", [cls 26, clsR 27]),                 -- C0 + 17
   (SP ⟶ P ⟶ SP, w!"\\operatorname{tangentCone}", w!"Leanify.Types.tangentConeAtOf", [cls 26, clsR 27]),       -- C0 + 18
   (SP ⟶ P ⟶ SP, w!"\\operatorname{posTangentCone}", w!"Leanify.Types.posTangentConeAtOf", [cls 26, clsR 27]), -- C0 + 19
   (P ⟶ P ⟶ SP, w!"\\operatorname{affineSegment}", w!"Leanify.Types.affineSegmentOf", [cls 26, clsR 27]),      -- C0 + 20

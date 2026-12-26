@@ -13,7 +13,7 @@ for all truth values of the statements, as in the test `connectives`."""
 
 import itertools
 
-from .connectives import ATOMS, CTX, iff, imp, judge, place
+from .connectives import ATOMS, iff, imp, judged, place
 
 # the words between two statements: how they are written, what they say, whether a comma stands before them
 JOINTS = [
@@ -164,7 +164,7 @@ def expected(pos, xs, js, either):
 
 
 def sentences():
-    """(the place of the sentence, its pattern, the theorem, its meanings; none: it has to be refused)"""
+    """(its pattern, the theorem, its meanings; none: it has to be refused; `None`: the test does not know them)"""
     seen = set()
     for n in (3, 4):
         names = "ABCD"[:n]
@@ -180,7 +180,7 @@ def sentences():
                     except Open:
                         ms = []
                     except Unsure:
-                        continue
+                        ms = None
                     for style in ((0,) * n, (1,) * n, (0, 1, 0, 1)[:n], (1, 0, 0, 1)[:n]) if n == 3 else ((0,) * n, (0, 1, 1, 0)):
                         s = pat
                         for name, k in zip(names, style):
@@ -188,10 +188,8 @@ def sentences():
                         text = place(pos, s)
                         if text not in seen:
                             seen.add(text)
-                            yield pos, pat, text, ms
+                            yield pat, text, ms
 
 
-def test(read, every=1):
-    cases = list(sentences())[::every]
-    for (pos, pat, text, ms), r in zip(cases, read([c[2] for c in cases])):
-        yield (judge(pat, ms, r["claims"]) if r["read"] else "unread"), text[len(CTX) :], r["claims"]
+def test(read, part=slice(None)):
+    yield from judged(read, list(sentences())[part])

@@ -51,14 +51,15 @@ open Leanify
 
 def usage : String :=
   "usage: leanify check ARTICLE.tex [--vocab FIELD,FIELD,…] [--notions NOUN,NOUN,…] [--quantities WORD,…] [--prose] [--claims] [--definitions] [--defined] [--json]\n" ++
-  "       leanify fields ARTICLE.tex [--vocab FIELD,FIELD,…] (the fields of the vocabulary that read more of it)\n" ++
+  "       leanify check-batch [--vocab FIELD,FIELD,…] [the other options of check] (one path per line of the input; a JSON record for each)\n" ++
+  "       leanify fields ARTICLE.tex [--vocab FIELD,FIELD,…] [--notions NOUN,NOUN,…] [--quantities WORD,…] (the fields of the vocabulary that read more of it)\n" ++
   "       leanify certify ARTICLE.tex [--vocab FIELD,FIELD,…] [--name NAME] [--leanify REV|PATH]\n" ++
-  "       leanify tex ARTICLE.tex [--vocab FIELD,FIELD,…] [--certify] [--status] [--no-project] (for leanify.sty)\n" ++
+  "       leanify tex ARTICLE.tex [--vocab FIELD,FIELD,…] [--certify] [--status] [--no-check] [--no-project] [--lean COMPILED.lean] [--module MODULE] (for leanify.sty)\n" ++
   "       leanify flatten ARTICLE.tex [OUT.tex]\n" ++
   "       leanify --version\n" ++
   "       leanify init ARTICLE.tex [--name NAME] [--vocab FIELD,FIELD,…] [--leanify REV|PATH]\n" ++
   "       leanify prepare ARTICLE.tex --lean COMPILED.lean\n" ++
-  "       leanify audit ARTICLE.tex\n" ++
+  "       leanify audit ARTICLE.tex [--lean COMPILED.lean] [--module MODULE]\n" ++
   "       leanify reader ARTICLE.tex [--original FILE.tex [--changes-only] [--reasons FILE.json] [--vocab FIELDS]] [--out DIR] [--home URL] [--title TITLE] [--no-proofs] [--no-guide] (the web pages; needs Node.js)\n" ++
   "without --vocab an article is read with the fields that its preamble names, and if it names none with every field (--vocab general; --vocab math, where [0,1] is a type of its own, for an article about copulas or the unit square); --vocab core is the core vocabulary alone"
 
@@ -83,11 +84,6 @@ def vocabOf (fs : List String) : Except String Vocab :=
   | bad => .error s!"unknown vocabulary field {String.intercalate ", " bad}; the fields are \
       {String.intercalate ", " Fields.names}; the bundles of fields are \
       {String.intercalate ", " Fields.bundleNames}"
-
-def fnvHex (s : String) : String :=
-  let h := s.toUTF8.foldl (fun (h : UInt64) b => (h ^^^ b.toUInt64) * 0x100000001b3) 0xcbf29ce484222325
-  let hex := String.ofList (Nat.toDigits 16 h.toNat)
-  String.ofList (List.replicate (16 - hex.length) '0') ++ hex
 
 /-- Replace the pin of the `#leanify_article` command in a Lean file. -/
 def updatePin (file : System.FilePath) (pin : String) : IO Bool := do
@@ -217,11 +213,7 @@ def findCompiled (path : System.FilePath) (given : Option String) : IO (Option S
 author who names no field has the whole vocabulary). -/
 def fieldsOfPreamble (path : System.FilePath) : IO (List String) := do
   let lines : List Codes ← try (fun (s : String) => (s.splitOn "\n").map fun l => l.toList.map Char.toNat) <$> IO.FS.readFile path catch _ => pure []
-  let k := (lines.findIdx? isBeginDocument).getD lines.length
-  let names := (lines.take k).any fun l =>
-    let t := Codes.toString l
-    (t.splitOn "{leanify}").length > 1 && (t.splitOn "vocab=").length > 1
-  if names then return preambleFields lines
+  if !(preambleVocab lines).isEmpty then return preambleFields lines
   return defaultFields (← try (·.lines.toList) <$> readSource path catch _ => pure lines)
 
 /-- The fields an article is read with: those of `--vocab`; without the option, those of
@@ -407,14 +399,16 @@ def initArticle (path : System.FilePath) (opts : List String) : IO UInt32 := do
   let some { vocab := V, doc := d, .. } := readArticle V lines
     | IO.eprintln s!"{path}: error: the article could not be read (no \\begin\{document}, or unbalanced math)"; pure 1
   let pin := sourcePin contents
-  let cs := V.constNames.map Codes.toString
-  let gs := d.globNames
+  let cs := V.printNames
+  let gs := d.printNames
+  let symbols := d.globNames
   let nsParts := ns.splitOn "."
   let fieldList := String.intercalate ", " (fs.map fun f => s!"\"{f}\"")
   let vocabImport := if selected then "import Leanify.Library.Fields\n"
     else if unitSquare then "import Leanify.Library.UnitSquare\n" else ""
   let vocabDef := if selected then
-      (if fs == ["math"] || fs == ["general"] then s!"\n/-- The vocabulary of the article: every field (`{String.join fs}`). -/\n"
+      (if fs == ["math"] then "\n/-- The vocabulary of the article: every field (`math`). -/\n"
+        else if fs == ["general"] then "\n/-- The vocabulary of the article: every field but those with `[0,1]` as a type of its own (`general`). -/\n"
         else s!"\n/-- The vocabulary of the article: the core and the fields {String.intercalate ", " fs}. -/\n") ++
       s!"def {ns}.vocabulary : Leanify.Vocab := Leanify.Fields.select [{fieldList}]\n"
     else ""
@@ -455,7 +449,7 @@ set_option maxHeartbeats 0
 #leanify_semantics {ns} \"{relArticle}\"{modelWith}
 "
   let defStubs := (List.range d.values.length).map fun i =>
-    let sym := gs.getD i ""
+    let sym := symbols.getD i ""
     let what := if sym == defName d i || sym.isEmpty then s!"`{defName d i}`" else s!"`{defName d i}` (`{sym}`)"
     s!"/-- Definition {i}: {what} is well defined. -/
 theorem defined{i} : wellDefined{i} := by
@@ -977,7 +971,8 @@ private def checkWith (vocab : Vocab) (path : String) (opts : List String) : IO 
     pure (if failed == 0 then 0 else 1)
 
 /-- Reuse only the immutable vocabularies, one for each list of fields. Each source goes through the
-ordinary checker with fresh per-article definitions, declarations and diagnostics. -/
+ordinary checker with fresh per-article definitions, declarations and diagnostics. An article that cannot be checked (it names
+a field which is none, or the file is not there) gets a record with the status 2. -/
 private def checkBatch (opts : List String) : IO UInt32 := do
   if opts.contains "--vocab" then
     if let .error e := vocabOf (fieldsOf opts) then
@@ -990,18 +985,23 @@ private def checkBatch (opts : List String) : IO UInt32 := do
     if line.isEmpty then break
     let path := line.trimAsciiEnd.toString
     if path.isEmpty then continue
-    let fs ← fieldsFor path opts
-    if (vocabs.lookup fs).isNone then
-      match vocabOf fs with
-      | .ok V => vocabs := (fs, V) :: vocabs
-      | .error e =>
-        IO.eprintln s!"leanify check-batch: {path}: {e}"
-        return 2
-    let some vocab := vocabs.lookup fs | continue
-    let (out, status) ← IO.FS.withIsolatedStreams (checkWith vocab path opts)
-    IO.println (Lean.Json.mkObj [("file", Lean.toJson path), ("status", Lean.toJson status.toNat),
-      ("output", Lean.toJson out)]).compress
-    (← IO.getStdout).flush
+    let record (status : Nat) (out : String) : IO Unit := do
+      IO.println (Lean.Json.mkObj [("file", Lean.toJson path), ("status", Lean.toJson status),
+        ("output", Lean.toJson out)]).compress
+      (← IO.getStdout).flush
+    unless ← System.FilePath.pathExists path do
+      record 1 s!"{path}: error: no such file\n"
+      continue
+    try
+      let fs ← fieldsFor path opts
+      let vocab ← match vocabs.lookup fs with
+        | some V => pure V
+        | none => match vocabOf fs with
+          | .ok V => vocabs := (fs, V) :: vocabs; pure V
+          | .error e => throw (IO.userError e)
+      let (out, status) ← IO.FS.withIsolatedStreams (checkWith vocab path opts)
+      record status.toNat out
+    catch e => record 2 s!"{path}: {e}"
   return 0
 
 def main (args : List String) : IO UInt32 := do

@@ -202,10 +202,12 @@ def extended(text):
                     yield "".join(parts[:-1]).rstrip() + " Suppose that " + hypothesis + ". " + last.strip()
 
 
-def test(read, every=1):
+def test(read, part=slice(None)):
     some = random.Random(7).sample([t for t, _ in phrases.sentences()], 6000)
-    texts = list(dict.fromkeys([*pairs.statements(), *(t for t, _ in quantifiers.sentences() if t), *placed(), *some]))[::every]
-    cases = [(t, x) for t, r in zip(texts, read(texts)) if r["read"] and r["claims"] for x in extended(t)]
-    for (_, x), r in zip(cases, read([x for _, x in cases])):
+    texts = list(dict.fromkeys([*pairs.statements(), *(t for t, _ in quantifiers.sentences() if t), *placed(), *some]))[part]
+    alone, others = pairs.alone(read, texts)
+    yield from others
+    cases = [x for t, r in alone if r["claims"] for x in extended(t)]
+    for x, r in zip(cases, read(cases)):
         shown = any("17" in c for c in r["claims"])
         yield "unread" if not r["read"] else "right" if shown else "lost", x, r["claims"]

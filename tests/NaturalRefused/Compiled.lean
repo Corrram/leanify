@@ -19,4 +19,4 @@ set_option maxHeartbeats 0
 def NaturalRefused.vocabulary : Leanify.Vocab :=
   Leanify.Fields.select ["numbers", "series", "realsets", "realfunctions", "polynomials", "calculus"]
 
-#leanify_article NaturalRefused "article.tex" "fnv1a64:dba42aafdef71f49" with NaturalRefused.vocabulary
+#leanify_article NaturalRefused "article.tex" "fnv1a64:13b6379db22ed3b1" with NaturalRefused.vocabulary

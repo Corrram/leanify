@@ -174,9 +174,10 @@ def statements():
     return list(dict.fromkeys([*pairs.statements(), *cases]))
 
 
-def test(read, every=1):
-    texts = statements()[::every]
-    res = {t: r for t, r in zip(texts, read(texts)) if r["read"]}
+def test(read, part=slice(None)):
+    alone, others = pairs.alone(read, statements()[part])
+    yield from others
+    res = dict(alone)
     cases = [(t, i, part, new) for t in res for i, part, new in changed(t)]
     meaning = lambda r: (r["claims"], r["definitions"])
     kept = []
