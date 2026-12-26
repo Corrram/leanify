@@ -26899,7 +26899,7 @@ def compileKnown (useFixed : Bool) (envs : List (Codes × Nat)) (c : CState) (s 
   let noted (renew : List (Codes × Bool)) (r : CState) : CState :=
     let two : List (Nat × Codes × Nat) := (renew.filter fun (x : Codes × Bool) => !x.2 && assumed x.1).map fun (x : Codes × Bool) => (s.ctx.env, x.1, c.idx)
     match r.outcomesRev.head? with
-    | some (.compiled _ _) => if two.isEmpty then r else { r with st := { r.st with twofold := two ++ r.st.twofold } }
+    | some (.compiled _ _) => if two.isEmpty then r else { r with st := { r.st with ambiguous := two ++ r.st.ambiguous } }
     | _ => r
   let rec go : Nat → List (Codes × Bool) → CState
     | 0, renew =>
@@ -28042,7 +28042,7 @@ def compileOne (envs : List (Codes × Nat)) (c : CState) (s : Sentence) : CState
   -- (what the items of a list before it have said holds in these items alone)
   let c := { c with st := c.st.leaveItems (c.st.proofEnv == s.ctx.env) s.ctx.items }
   -- (`Suppose that $x>1$. For every real number $x$ we have $x>0$. Then $x^2>1$.`: which `x`? Only a sentence that says what `x` is)
-  let two : List Codes := ((c.st.twofold.filter fun (e : Nat × Codes × Nat) => e.1 == s.ctx.env).map fun (e : Nat × Codes × Nat) => e.2.1).eraseDups.filter (Compile.writes s.toks)
+  let two : List Codes := ((c.st.ambiguous.filter fun (e : Nat × Codes × Nat) => e.1 == s.ctx.env).map fun (e : Nat × Codes × Nat) => e.2.1).eraseDups.filter (Compile.writes s.toks)
   let c := if two.isEmpty then c else { c with st := c.st.forget s.ctx.env two }
   match numberSetsOf envs c s with
   | .inr r => r
@@ -28203,7 +28203,7 @@ def compileOne (envs : List (Codes × Nat)) (c : CState) (s : Sentence) : CState
         st := if isRead then { c.st with unreadIn := s.ctx.env :: c.st.unreadIn } else r.st
         outcomesRev := .failed ⟨E.finding, w!"an earlier sentence introduces " ++ q ++ w!" anew, and something is assumed of the " ++ q ++
           w!" before it, so that " ++ q ++ w!" may be either here: say in this sentence what " ++ q ++ w!" is, or use another letter for one of them"⟩ :: r.outcomesRev.drop 1 }
-    | none => { r with st := { r.st with twofold := r.st.twofold.filter fun (e : Nat × Codes × Nat) =>
+    | none => { r with st := { r.st with ambiguous := r.st.ambiguous.filter fun (e : Nat × Codes × Nat) =>
         !(e.1 == s.ctx.env && r.st.opened.any fun (o : Opened) => here e.2.1 o && o.how == Introduced.byLet) } }
   -- (an assumption of the running text that is not read as one of this result)
   let r := match r.outcomesRev with

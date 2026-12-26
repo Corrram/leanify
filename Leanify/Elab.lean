@@ -724,7 +724,7 @@ adjective of maps that is meant on a domain (`homomorphism`, `injective`) is abo
   itemEnds : List ItemState := []
   /-- The letters that a phrase in front of a claim has introduced anew (`For every real number $x$ we have …`) where something is assumed of the older one:
   the result, the letter and the sentence. A later sentence that writes the letter does not say which of the two it means. -/
-  twofold : List (Nat × Codes × Nat) := []
+  ambiguous : List (Nat × Codes × Nat) := []
   /-- The letters that nothing introduces and that a reading took for real numbers, with their environment (`loneNumbers`). -/
   numbersMade : List (Nat × Codes) := []
   /-- The letters that only an assumption of a result names, in an argument of a function (`x` in `Suppose that $f(x)>0$.`), with the environment and
