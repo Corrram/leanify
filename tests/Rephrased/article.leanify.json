@@ -626,6 +626,7 @@
    "claims": []},
   {"stop": 4050,
    "start": 4023,
+   "standing": true,
    "outcome": "compiled",
    "line": 161,
    "label": "",
@@ -652,6 +653,7 @@
    "claims": [36]},
   {"stop": 4050,
    "start": 4023,
+   "standing": true,
    "outcome": "compiled",
    "line": 161,
    "label": "",
@@ -665,6 +667,7 @@
    "claims": []},
   {"stop": 4107,
    "start": 4101,
+   "standing": true,
    "outcome": "compiled",
    "line": 165,
    "label": "",
@@ -691,7 +694,7 @@
    "claims": [37]}],
  "notDefined": [],
  "namespace": "Rephrased",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "Rephrased.Proofs",
  "definitions":
  [{"wellDefined":
