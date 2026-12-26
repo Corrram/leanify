@@ -982,7 +982,8 @@ def diagnostics (V : Vocab) (rel : String) (lines : List (List Nat)) (d : Doc)
     let (rel, l) := origin l
     let o := O[s]?.getD .prose
     -- (a hypothesis about objects that no claim of the result uses: it is in no claim)
-    for (_, _, h, ns) in unused.filter (fun (e, _, h, ns) => e == ctx.env &&
+    -- (not one of the running text, which is about all of its results)
+    for (_, _, h, ns) in unused.filter (fun (e, _, h, ns) => e == ctx.env && !ctx.standing &&
         (match h with
           | some t => t == s
           | none => (List.range (s + 1)).find? (fun t => (S[t]!).1.env == e && namesLetter t ns) == some s)) do
@@ -996,6 +997,9 @@ def diagnostics (V : Vocab) (rel : String) (lines : List (List Nat)) (d : Doc)
     -- (a sentence of the standing context that is read is counted once, in the text)
     if !(ctx.standing && (match o with | .compiled _ _ => true | _ => false)) then
       cov := cov.add (resultKind ctx.kind) o
+    -- (and what stops one is said once, not in every result that has it)
+    if ctx.standing && (match o with | .failed _ => true | _ => false) &&
+        (List.range s).any (fun t => (S[t]!).1.standing && (S[t]!).2.1 == a && O[t]? == some o) then continue
     match o with
     | .failed e =>
       if e.code == E.noun && !e.detail.isEmpty then cov := { cov with nouns := Codes.toString e.detail :: cov.nouns }
