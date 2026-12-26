@@ -2855,7 +2855,17 @@ def signSets : Nat → List MTok → List MTok
       let elements := parts.flatMap fun p => if p.any isSign then [value true p, value false p] else [p]
       .setl :: ((elements.intersperse [.sym 44]).flatten ++ .setr :: signSets f rest)
 
+/-- The mark at the start of a formula that is a condition of its own and no object of the range before it: `$n>5$` in `$n=k^2$ for some integer $k$
+and $n>5$` about a number `n` in force (`Compile.conditionsBehindRange`). No binder reads a formula with this mark. -/
+def alsoMark : Codes := w!"@also"
+
+def hasAlso (ts : List MTok) : Bool := ts.head? == some (.cmd alsoMark)
+
+/-- A formula without the mark. -/
+def dropAlso (ts : List MTok) : List MTok := if hasAlso ts then ts.drop 1 else ts
+
 def parseFormula (ts : List MTok) : Option MT :=
+  let ts := dropAlso ts
   if numeralSide ts then some labelSide else
   let ts := if ts.any isSign then signSets (ts.length + 1) ts else ts
   match signsOf ts with

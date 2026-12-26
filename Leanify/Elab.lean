@@ -5328,6 +5328,20 @@ def productTerm (T : Scope → PF → MT → M (Tm × Ty)) (sc : Scope) (pf : PF
       fail E.finding w!"the exponent $-1$ of a function name is read as the inverse function by some and as the reciprocal by others: write $\\arcsin(x)$ or $\\frac{1}{\\sin(x)}$"
     if h == w!"@opchain" then
       fail E.finding w!"an operation symbol next to another one, or in a sum, does not say which is applied first: write parentheses, $(x\\star y)\\star z$ or $x\\star(y\\star z)$"
+  | .sup (.app (.id h) [a]) e =>
+    -- (`\mathbb{E}(X-Y)^2`: the square of the expectation, or the expectation of the square. With one letter in the parentheses it is the first)
+    let one : Bool := isSingle a || (match a with | .hat _ => true | _ => false)
+    if !one && [w!"E", w!"\\mathbb{E}", w!"\\operatorname{E}", w!"\\mathrm{E}", w!"Var", w!"var", w!"\\mathbb{V}", w!"\\operatorname{Var}", w!"\\mathrm{Var}"].contains h then
+      if (lookupLocal sc h).isNone && (← lookupGlob h).isNone && (← get).vocab.methods.any (·.op == .fn w!"@at") then
+        let digits (n : Nat) : Codes := (Nat.toDigits 10 n).map Char.toNat
+        let p : Codes := match e with
+          | .num n => if n < 10 then digits n else w!"{" ++ digits n ++ w!"}"
+          | .neg (.num n) => w!"{-" ++ digits n ++ w!"}"
+          | .id [43] => w!"+"
+          | .id [45] => w!"-"
+          | _ => w!"p"
+        fail E.finding (w!"the exponent behind $" ++ h ++ w!"(…)$ can belong to the value or to the term in the parentheses: write $" ++ h ++ w!"[(…)^" ++ p ++
+          w!"]$ or $(" ++ h ++ w!"[…])^" ++ p ++ w!"$")
   | .app (.id h) [_, _] =>
     if h.head? == some 92 && Math.opSyms.contains (h.drop 1) then
       if (lookupLocal sc h).isNone && (← lookupGlob h).isNone then
