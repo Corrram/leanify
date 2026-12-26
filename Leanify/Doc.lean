@@ -1435,13 +1435,26 @@ def varTok : List MTok → Option Tok
   | [.id n] => if Math.isMarked n || (n.head? == some 92 && Math.isMarked (n.drop 1)) then Math.keyTok n else none
   | _ => none
 
+/-- `so that` as `such that`: `a real number $x$ so that $x>1$`. Not after a comma, where it draws a consequence: `Let $x>1$, so that $x^2>1$.`
+(`Grammar.consequenceSplit`). The first argument: the tokens before, the last one first. -/
+def soThat : List Tok → List PTok → List PTok
+  | before, a :: b :: rest =>
+    let comma : Bool := match before with
+      | .punct 44 :: _ => true
+      | .mclose :: c :: _ | .finish _ :: c :: _ => c == .punct 44 || c == .msym 44
+      | _ => false
+    let isW (t : PTok) (w : Codes) : Bool := !t.math && (match t.tok with | .word x => Grammar.lower x == w | _ => false)
+    if isW a w!"so" && isW b w!"that" && !comma then
+      ⟨.word w!"such", a.pos, false⟩ :: ⟨.word w!"that", b.pos, false⟩ :: soThat (.word w!"that" :: .word w!"such" :: before) rest
+    else a :: soThat (a.tok :: before) (b :: rest)
+  | _, ts => ts
+
 /-- Other wordings of what the grammar reads, as authors write them: each is replaced by
 the wording of `docs/writing.md` before the sentence is read (`for any` is `for every`,
-`so that` is `such that`, `one has` is `we have`). -/
+`one has` is `we have`; `so that`: `soThat`). -/
 def standardWords : List (List Codes × List Tok) :=
   let w (s : List Codes) : List Tok := s.map Tok.word
-  [([w!"so", w!"that"], w [w!"such", w!"that"]),
-   ([w!"iff"], w [w!"if", w!"and", w!"only", w!"if"]),
+  [([w!"iff"], w [w!"if", w!"and", w!"only", w!"if"]),
    ([w!"it", w!"holds", w!"that"], w [w!"we", w!"have"]),
    ([w!"we", w!"have", w!"that"], w [w!"we", w!"have"]),
    ([w!"one", w!"has"], w [w!"we", w!"have"]),
@@ -4572,7 +4585,7 @@ def condsOf (fresh : Codes → Bool := fun _ => false) : Nat → List Chunk → 
                 | _ => false
               -- (and the terms with the letter say where it lies)
               let dflt : MT := if idx then .id w!"\\mathbb{N}" else if Math.isIndexLetter v then Math.alone Math.unstatedReals
-                else .id w!"\\mathbb{R}"
+                else Math.alone (.id w!"\\mathbb{R}")
               (.quant true [v] (Math.valueDom dflt [v] m0) m0, r1)
             | none => (m0, r0)
         | _ => (m0, r0)
@@ -6399,6 +6412,7 @@ def nounPhrase1Core (np : List Chunk) (outer : Scope := []) : M BindInfo := do
                 | _ => false
               if index && !ts.contains (.cmd w!"in") then
                 fail E.finding w!"adjectives without a noun before an index name: say what it ranges over (every positive integer $n$)"
+              if let some x := varName ts then Elab.noteLetter x
               return ((.real, [], some ts, r), nms)
             let sg ← liftO (Math.parseSig ts) E.noun (((wordsOf np).intersperse [32]).flatten)
             match sg with
@@ -7377,6 +7391,108 @@ def ensureEnds (sc : Scope) (x y : Codes) : M Unit := do
   let (some a, some b) := (← sort x, ← sort y) | return
   Elab.ensureMaps (.fn a b)
 
+/-! ### Letters with words and no noun
+
+`Let $n$ be odd.`, `Let $f$ be continuous.`, `every positive $x$`: the words, or the letter, say what kind of object it is, where one kind alone comes
+into question. Otherwise nothing says it (`Let $X$ be normal.`, `Let $P$ be irreducible.`), and the sentence is refused. -/
+
+/-- A letter without its marks, its index and its accent: `x` for `x'`, `x_1` and `\hat{x}`. -/
+def letterBase (v : Codes) : Codes :=
+  let b := Math.markBase v
+  let inner := (b.dropWhile (· != 123)).drop 1
+  if inner.isEmpty then b else inner.filter (· != 125)
+
+/-- The letters that authors give to functions. -/
+def functionLetter (v : Codes) : Bool :=
+  match letterBase v with
+  | [c] => ([102, 103, 104, 117, 118, 119, 70, 71, 72] : List Nat).contains c
+  | 92 :: g => [w!"phi", w!"varphi", w!"psi", w!"Phi", w!"Psi"].contains g
+  | _ => false
+
+/-- Whether a letter `v` with the words `ws`, which fit a number, is one without doubt: `x`, `K` and `\varepsilon` are, `f`, `T` and `\mu` are not
+(`Let $f$ be odd.`), unless the words themselves are of numbers alone (`for all sufficiently large $T$`). -/
+def numberLetter (ws : List Codes) (v : Codes) : Bool :=
+  let says (l : List Codes) : Bool := ws.any l.contains
+  let ofIntegers : Bool := says [w!"prime", w!"composite", w!"squarefree", w!"coprime", w!"divisible"]
+  says [w!"irrational", w!"sufficiently", w!"small", w!"large"] || (ws.contains w!"real" && !functionLetter v) ||
+  match letterBase v with
+  | [c] =>
+    if 97 ≤ c && c ≤ 122 then !functionLetter v || (ofIntegers && 117 ≤ c)
+    else ([75, 77, 78] : List Nat).contains c || (c == 67 && !ofIntegers && !says [w!"even", w!"odd"])
+  | 92 :: g => g == w!"ell" || (!ofIntegers && !says [w!"even", w!"odd"] &&
+      [w!"alpha", w!"beta", w!"gamma", w!"delta", w!"epsilon", w!"varepsilon", w!"zeta", w!"eta", w!"theta", w!"vartheta", w!"kappa",
+        w!"lambda", w!"xi", w!"rho", w!"varrho", w!"sigma", w!"tau"].contains g)
+  | _ => false
+
+/-- Whether a letter with the words `ws` is an object of the kind `noun`, the only kind that the words fit, without doubt: a function by its letter or
+by a place (`continuous on $[a,b]$`), a sequence by its terms or by `convergent`, a random variable by its distribution, a set by the space that it lies
+in (`dense in $\mathbb{R}$`). -/
+def kindTaken (noun ws : List Codes) (v : List MTok) : Bool :=
+  let x := (varName v).getD []
+  let says (l : List Codes) : Bool := ws.any l.contains
+  if noun == [w!"real", w!"number"] || noun == [w!"complex", w!"number"] then numberLetter ws x
+  else if noun == [w!"function"] then functionLetter x || says [w!"on", w!"at", w!"in", w!"over", w!"from"]
+  else if noun == [w!"sequence"] then Grammar.seqParenName v || says [w!"convergent", w!"cauchy", w!"summable"]
+  else if noun == [w!"random", w!"variable"] then says [w!"distributed", w!"mean", w!"variance", w!"parameter", w!"parameters", w!"rate", w!"standard"]
+  else noun == [w!"set"] && ws.contains w!"in"
+
+/-- The finding about a letter `x` whose words do not say what kind of object it is. `nouns`: the kinds that the words fit. -/
+def unsaidText (x : Codes) (nouns : List (List Codes)) : Codes :=
+  let kind := w!"say what kind of object $" ++ x ++ w!"$ is, with a noun (Let $f$ be a continuous function on $[a,b]$.)"
+  -- (each noun once: `a real number or a function`)
+  let named := ((nouns.map fun b => w!" ".intercalate b).eraseDups).map fun n =>
+    (if [97, 101, 105, 111, 117].contains (n.headD 0) then w!"an " else w!"a ") ++ n
+  match named.reverse with
+  | last :: more@(_ :: _) =>
+    w!"the words fit several kinds of objects (" ++ w!", ".intercalate more.reverse ++ w!" or " ++ last ++ w!"): " ++ kind
+  | _ => kind
+
+/-- In the second reading of a sentence (`openLetters`), a letter with words and no noun as an element of the type of the article: `nonzero $x$` as
+`nonzero element $x$ of $R$`, and a sign as a condition, `positive $x$` as `element $x$ of $K$ with $x>0$`. The words before the letter, the letter, and
+the words after it. -/
+def elementNP (before : List Chunk) (v : List MTok) (rest : List Chunk) : M (Option (List Chunk)) := do
+  let st ← get
+  let some (k, ls) := st.asElements | return none
+  let some x := varName v | return none
+  if !ls.contains x || Math.isIndexLetter x || st.letters.contains x || Grammar.seqParenName v then return none
+  let nm := (← Elab.tyName (.tvar k)).filter (· != 36)
+  let ty : MTok := match nm with | 92 :: g => .cmd g | n => .id n
+  let sign (w : Codes) : Option MTok :=
+    if w == w!"positive" then some (.sym 62) else if w == w!"negative" then some (.sym 60)
+    else if w == w!"nonnegative" then some (.cmd w!"ge") else if w == w!"nonpositive" then some (.cmd w!"le") else none
+  let signs := before.filterMap fun c => match c with | .w w => sign w | _ => none
+  let words := before.filter fun c => match c with | .w w => (sign w).isNone | _ => true
+  let conds : List Chunk := signs.map fun s => Chunk.m (v ++ [s, MTok.digit 0])
+  let said : List Chunk := match conds with
+    | [] => rest
+    | c :: cs => [Chunk.w w!"with", c] ++ cs.flatMap (fun c => [Chunk.w w!"and", c]) ++ (match rest with
+        | .w w :: r => if w == w!"with" then Chunk.w w!"and" :: r else rest
+        | r => r)
+  set { st with elementsMade := x :: st.elementsMade }
+  return some (words ++ [Chunk.w w!"element", Chunk.m v, Chunk.w w!"of", Chunk.m [ty]] ++ said)
+
+/-- What a sentence says with `is` and `are` of letters alone (`$S$ and $T$ are independent`): the letters, and the words behind the verb. `ls`: the
+letters just before. -/
+def saidOfLetters : Natural.Items → List Codes → List (List Codes × List Codes)
+  | [], _ => []
+  | .mt ts :: rest, ls => saidOfLetters rest (match Natural.singles ts with | some vs => ls ++ vs | none => [])
+  | .wd w _ :: rest, ls =>
+    if [w!"is", w!"are", w!"be"].contains w then
+      (if ls.isEmpty then [] else [(ls, (rest.takeWhile fun i => match i with | .wd .. => true | _ => false).map (·.key))]) ++ saidOfLetters rest []
+    else saidOfLetters rest (if [w!"and", w!"or", w!"both"].contains w then ls else [])
+  | .ot p :: rest, ls => saidOfLetters rest (if p.tok == .punct 44 then ls else [])
+
+/-- A letter that a sentence takes for a number (`made`) although its words do not say that it is one: `Suppose that $S$ and $T$ are independent.`,
+`If $f$ is positive, …`. -/
+def noNumberByWords (is : Natural.Items) (made : List Codes) : Option Codes :=
+  (saidOfLetters is []).findSome? fun (ls, ws) =>
+    let says (l : List Codes) : Bool := ws.any l.contains
+    if ws.head?.any [w!"a", w!"an", w!"the"].contains || says [w!"real", w!"integer", w!"integers", w!"number", w!"numbers"] then none else
+    let kinds : Bool := says [w!"independent", w!"identically", w!"iid"]
+    let numbers : Bool := says [w!"positive", w!"negative", w!"nonnegative", w!"nonpositive", w!"nonzero", w!"rational", w!"even", w!"odd", w!"prime",
+      w!"composite", w!"squarefree", w!"coprime", w!"distinct", w!"divisible"]
+    ls.find? fun v => made.contains v && (kinds || (numbers && !numberLetter ws v))
+
 /-- `nounPhrase0`, and `a sequence of dense open subsets of $X$ $(U_n)$`: a function of the
 natural numbers whose terms `U_n` are each as the noun phrase says (its values elsewhere are not
 used). -/
@@ -7756,7 +7872,8 @@ def nounPhraseWith (np : List Chunk) (outer : Scope := []) : M BindInfo := do
   let st00 ← get
   let np := objNounWords st00.objNouns np
   -- `continuous $f$` (`Let $f,g$ be continuous.`): words before a letter, without a noun, are of
-  -- a number (`every positive $x$`); where they do not fit a number, as `@some` below
+  -- a number (`every positive $x$`); where they do not fit a number, or the letter is not one that numbers
+  -- have (`every positive $T$`), as `@some` below
   -- (`differentiable $f$ at $x_0$`, `continuous $f$ on $[a,b]$`: the words of a preposition after
   -- the letter, `Let $f,g$ be continuous on $[a,b]$.`)
   let mut np := np
@@ -7774,13 +7891,20 @@ def nounPhraseWith (np : List Chunk) (outer : Scope := []) : M BindInfo := do
       | [] => true
       | .w p :: _ => [w!"on", w!"at", w!"in", w!"over", w!"from", w!"to"].contains p
       | _ => false
+    let condOk := match post with
+      | .w p :: _ => [w!"with", w!"such", w!"satisfying"].contains p
+      | _ => false
+    if isVar && !ws.isEmpty && (postOk || condOk) && ws.all noNoun && post.all noNoun then
+      if let some np' ← elementNP ws v post then return ← nounPhrase0 np' outer
     if isVar && !ws.isEmpty && postOk && ws.all noNoun && post.all noNoun then
-      let r ← tryCatch (do discard <| nounPhrase0 np outer; pure none) (fun e => pure (some e))
+      let r : Option Err × Option Ty ← tryCatch (do let b ← nounPhrase0 np outer; pure (none, some b.ty)) (fun e => pure (some e, none))
       set st00
-      if (r.map (·.code)) == some E.type then np := [.w w!"@some", .m v] ++ ws ++ post
+      let x := (varName v).getD []
+      if (r.1.map (·.code)) == some E.type || (r.2 == some .real && !st00.letters.contains x && !numberLetter (wordsOf (ws ++ post)) x) then
+        np := [.w w!"@some", .m v] ++ ws ++ post
   -- `@some $f$ continuous on $[a,b]$` (`Let $f$ be continuous on $[a,b]$.`, words without a
-  -- noun): the one kind of object of the vocabulary that the words fit, with its noun (a number
-  -- where they fit one)
+  -- noun): the one kind of object of the vocabulary that the words fit, with its noun, where the words or
+  -- the letter leave no doubt about it (`kindTaken`; a number, where the letter is one that numbers have)
   if let .w sm :: .m v :: post := np then
     if sm == w!"@some" then
       let V := (← get).vocab
@@ -7806,6 +7930,7 @@ def nounPhraseWith (np : List Chunk) (outer : Scope := []) : M BindInfo := do
         | .p 45 => true
         | _ => false
       let rest := post.drop pre.length
+      if let some np' ← elementNP pre v rest then return ← nounPhrase0 np' outer
       -- (`Let $f$ be functions on $A$.`: a noun in the plural is no property of one object)
       if pre.any fun c => match c with
           | .w w => [w!"numbers", w!"functions", w!"sequences", w!"sets", w!"matrices", w!"vectors", w!"graphs", w!"permutations", w!"variables",
@@ -7842,10 +7967,18 @@ def nounPhraseWith (np : List Chunk) (outer : Scope := []) : M BindInfo := do
         set st00
       let kinds := fits.foldl (fun acc (b, c, bi) =>
         if acc.any (fun (_, _, b') => b'.ty == bi.ty && b'.pred == bi.pred) then acc else acc ++ [(b, c, bi)]) []
-      -- (a number where the words fit one, as `every positive $x$`)
-      let kinds := match kinds.find? (fun (b, _, _) => b == [w!"real", w!"number"]) with
-        | some k => [k]
-        | none => kinds
+      -- (a number where the words fit one and the letter does, as `every positive $x$`; not `z`, where complex numbers are among the kinds)
+      let x := (varName v).getD []
+      let said := wordsOf post
+      let isNumber (b : List Codes) : Bool := b == [w!"real", w!"number"]
+      let number := kinds.find? fun (b, _, _) => isNumber b
+      if let some (b, c, _) := number then
+        let complex : Bool := letterBase x == w!"z" && kinds.any fun (b', _, _) => b' == [w!"complex", w!"number"]
+        if st00.letters.contains x || (kindTaken b said v && !complex) then
+          let bi ← nounPhrase0 c outer
+          Elab.noteLetter x
+          return bi
+      let kinds := kinds.filter fun (b, _, _) => !isNumber b
       -- (of one type, the general kind: a function, not a sequence or a polynomial, which are
       -- functions of their own kind)
       -- (the kinds of the field of the words, where it has any: `convergent` of the field `series`
@@ -7859,21 +7992,13 @@ def nounPhraseWith (np : List Chunk) (outer : Scope := []) : M BindInfo := do
         (match n.pred with | .lam _ _ .tt => true | _ => false)
       let kinds : List (List Codes × List Chunk × BindInfo) := kinds.filter fun (b, _, bi) =>
         general b || !(kinds.any fun (b', _, bi') => bi'.ty == bi.ty && general b')
-      match kinds with
-      | [(_, c, _)] => return ← nounPhrase0 c outer
-      | [] =>
-        if let some e := undef then throw e
-        fail E.finding (w!"say what kind of object " ++ (varName v |>.getD []) ++ w!" is, with a noun (Let $f$ be a continuous function on $[a,b]$.)")
-      | _ =>
-        -- (the kinds by their nouns, each once: `a real number or a function`)
-        let names := (kinds.map fun (b, _, _) => w!" ".intercalate b).eraseDups
-        let art (n : Codes) : Codes := (if [97, 101, 105, 111, 117].contains (n.headD 0) then w!"an " else w!"a ") ++ n
-        let arts := names.map art
-        let listed := match arts.reverse with
-          | last :: more@(_ :: _) => w!", ".intercalate more.reverse ++ w!" or " ++ last
-          | _ => w!", ".intercalate arts
-        fail E.finding (w!"the words fit several kinds of objects (" ++ listed ++
-          w!"): say what kind of object " ++ (varName v |>.getD []) ++ w!" is, with a noun (Let $f$ be a continuous function on $[a,b]$.)")
+      match number, kinds with
+      | none, [(b, c, _)] =>
+        if kindTaken b said v then return ← nounPhrase0 c outer
+        fail E.finding (unsaidText x [])
+      | _, _ =>
+        if let (none, [], some e) := (number, kinds, undef) then throw e
+        fail E.finding (unsaidText x ((number.toList ++ kinds).map (·.1)))
   -- `Let $f\in K[x]$ be a nonzero polynomial of degree $n$`: a polynomial over the ring of the
   -- coefficients of its domain (not over its domain), read first
   let polyOver : Option (List Chunk) := do
@@ -18985,16 +19110,6 @@ def lettersSaid (cl : CClause) : List Codes :=
   ((boundAround 16 cl.clause).flatMap (fun (vs, m) => freeIds 64 (vs ++ own) m) ++
     (cl.binds.flatMap bindFormulas).flatMap (freeIds 64 own)).eraseDups
 
-/-- A letter that a claim names (`said`) and that one of the binders `bs` introduces with a condition, where neither the claim `p` nor the condition of
-a later binder is about it: the reading has lost the condition. -/
-def lostLetter (said : List Codes) (bs : List BindInfo) (p : Tm) : Option Codes :=
-  let n := bs.length
-  let conditioned (b : BindInfo) : Bool := match b.ty, b.pred with
-    | .kind _, _ | _, none | _, some (.lam _ .tt .tt) => false
-    | _, _ => true
-  (bs.zipIdx.find? fun (b, i) => said.contains b.name && conditioned b && !usesLoc (n - 1 - i) p &&
-    !(bs.zipIdx.any fun (b', j) => i < j && b'.pred.any (usesLoc (j - i)))).map (·.1.name)
-
 /-- The finding about a letter whose condition a reading does not have. -/
 def lostText (v : Codes) : Codes :=
   let q := w!"$" ++ v ++ w!"$"
@@ -19374,8 +19489,6 @@ def claimSentenceCore (c : SentCtx) (topic : Topic) (binds : List Bind) (cls : L
         let made := (← get).numbersMade
         if let some (_, v) := (made.take (made.length - stNow.numbersMade.length)).find? fun (e : Nat × Codes) => inForce.any (·.name == e.2) then
           fail E.finding (lostText v)
-        if gens.isEmpty then
-          if let some v := lostLetter said (outer ++ cbs ++ ownBs) p then fail E.finding (w!"LOST " ++ lostText v)
         -- an inequality about the bound variables is the referent of a later
         -- `equality holds exactly when …`
         match k with
@@ -23639,6 +23752,7 @@ def compileAttempt (useFixed : Bool) (envs : List (Codes × Nat)) (c : CState) (
     | _ => none
   let standard (ts : List PTok) : List PTok :=
     let ts := Notation.sequenceNames (ts.length + 1) avoidVars false ts
+    let ts := Notation.soThat [] ts
     let ts := Notation.rewriteWords Notation.standardWords (ts.length + 1) none ts
     let ts := Notation.familyVars ts
     let ts := Notation.andOver (ts.length + 1) ts
@@ -23839,7 +23953,8 @@ def compileAttempt (useFixed : Bool) (envs : List (Codes × Nat)) (c : CState) (
     | rs => rs
   let context : Natural.Ctx :=
     { avoid := avoidVars, unread, prev := if c.prevEnv == s.ctx.env then c.prev else [], inResult, inProof := s.ctx.kind == .proof,
-      defining := match s.ctx.kind with | .text => true | .result n => n == w!"definition" | .proof => false }
+      defining := match s.ctx.kind with | .text => true | .result n => n == w!"definition" | .proof => false,
+      types := (st0.envBinders ++ st0.fixed.map (·.2)).any fun (b : BindInfo) => match b.ty with | .kind _ => true | _ => false }
   let naturalAlt (every : Bool) : List (List (Sentence × Grammar.Sent) × List PTok) := if made then [] else
     (Natural.readings regrouped every 40 context asWritten).map (·, [])
   -- (a sentence whose words have to be grouped, with its verbs as words of the vocabulary, and grouped again: `The sieve generated by $f$
@@ -23954,6 +24069,9 @@ def compileAttempt (useFixed : Bool) (envs : List (Codes × Nat)) (c : CState) (
         let after ← get
         if let some (_, v) := (after.numbersMade.take (after.numbersMade.length - before.numbersMade.length)).find? fun (e : Nat × Codes) => phrased.contains e.2 then
           fail E.undefined v
+        -- (`Suppose that $S$ and $T$ are independent.`: words that do not say that the letters are numbers)
+        let numbers := (after.numbersMade.take (after.numbersMade.length - before.numbersMade.length)).map (·.2)
+        if let some v := Compile.noNumberByWords (Natural.items part.toks) numbers then fail E.finding (Compile.unsaidText v [])
         -- (letters that nothing introduces, in a text about the elements of a type: `Let $R$ be a commutative ring. If $xy=0$, then …`)
         Compile.openLetters s.ctx.sec before cs (discard (Compile.sentence sc used))
         -- a definition made under hypotheses takes those about its variables

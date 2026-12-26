@@ -451,6 +451,8 @@ structure Ctx where
   inProof : Bool := false
   /-- Whether it may define something: a sentence of the running text or of a definition. -/
   defining : Bool := false
+  /-- Whether a type of the article is in force there, `Let $K$ be an ordered field.`: a letter that nothing introduces may be an element of it. -/
+  types : Bool := false
   /-- The letters of each statement that the steps have split off behind it: a `let` in the place of this sentence would hold for them too. -/
   later : List (List Codes) := []
   /-- The letters that the sentences in front of it introduce which the steps have split off: `x` for the second one of `Let $x\in A$. If $x$ is an
@@ -5138,11 +5140,11 @@ def unequalPair (c : Ctx) (is : Items) : Step :=
   (go [] is).toList.map ([·])
 
 /-- `Let $a<b<c$.`, `Let $0<a\le b\le c$.`, a chain with three or more new letters: `Let $a$, $b$ and $c$ be real numbers with $a<b<c$.` Of index
-letters (`Let $i<j<k$.`) the text has to say what they are. -/
+letters (`Let $i<j<k$.`) the text has to say what they are, and beside a type of the article of the others too. -/
 def orderStep (c : Ctx) (is : Items) : Step := (do
   let [.wd l _, .mt ts] := is | none
   let rs := relsOf ts
-  if l != w!"let" || rs.length < 2 || !rs.all isBound then none
+  if c.types || l != w!"let" || rs.length < 2 || !rs.all isBound then none
   let news := (chainTerms (rs.length + 1) (bodyOf ts)).filterMap fun x => (single (formulaOf 0 x)).bind fun v =>
     if c.avoid.contains v then none else some (x, v)
   let vs := news.map (·.2)

@@ -2627,7 +2627,8 @@ def namedLetters (vs : List Codes) : Codes :=
 /-- How the text can introduce the letters `vs` as elements of the type with the name `ty`. -/
 def introduceText (vs : List Codes) (ty : Codes) : Codes :=
   let xs := (vs.intersperse w!",").flatten ++ w!"\\in " ++ ty.filter (· != 36)
-  w!"(Let $" ++ xs ++ w!"$.; If $" ++ xs ++ w!"$ and …; for all $" ++ xs ++ w!"$)"
+  w!"(Let $" ++ xs ++ w!"$.; If $" ++ xs ++ w!"$ and …; for all $" ++ xs ++ w!"$" ++
+    (if vs.length == 1 then w!"; $\\{" ++ xs ++ w!" : …\\}$" else []) ++ w!")"
 
 /-- A number as an element of the `k`-th type that the article binds: a numeral, where a
 class of the type has it. -/
@@ -3621,6 +3622,11 @@ def elementType (vs : List Codes) : M (Option Nat) := do
   | none => pure ()
   set { st with lettersMade := vs.reverse ++ st.lettersMade }
   return none
+
+/-- Note a letter that words without a noun introduce (`for every nonzero $x$`) and that is read as a real number (`elementType`). -/
+def noteLetter (v : Codes) : M Unit := do
+  let st ← get
+  if st.asElements.isNone && !Math.isIndexLetter v && !st.letters.contains v then set { st with lettersMade := v :: st.lettersMade }
 
 /-- Where the terms of a symbol that have a letter in a subscript or as an argument exist. -/
 inductive ValueRange where
@@ -8215,7 +8221,10 @@ def term : Nat → Scope → PF → MT → M (Tm × Ty)
               | _ => none
             match from_ with
             | some d => pure (match ← elems d with | some a => if a.bound then a else .real | none => .real)
-            | none => pure Ty.real
+            -- (nothing says what the set ranges over: real numbers, or the elements of a type of the article)
+            | none => do
+              let k ← elementType [v]
+              pure ((k.map Ty.tvar).getD Ty.real)
       let fv := fresh.zip ftys
       let sc' := fv.reverse ++ sc
       let cs ← conds.mapM fun c => do

@@ -931,10 +931,33 @@ def abbrevHint (ts : List PTok) : String :=
   | some (a, ws) => s!"; {a} is not read (write \"{ws}\")"
   | none => ""
 
+/-- `Let $xy\in H$.`, `for all $ab\in\mathbb{Z}$`: the letters stand for a product, and no binder introduces a product. -/
+def boundProduct (ts : List PTok) : Option (List Codes) :=
+  (List.range ts.length).findSome? fun k => do
+    let t ← ts[k]?
+    let w ← if t.math then none else match t.tok with | .word w => some (Grammar.lower w) | _ => none
+    if ![w!"let", w!"all", w!"every", w!"each", w!"any", w!"fix"].contains w then none
+    let body := (ts.drop (k + 2)).takeWhile (·.tok != .mclose)
+    let head := body.takeWhile (·.tok != .cmd w!"in")
+    if (ts[k + 1]?.map (·.tok)) != some .mopen || head.length == body.length then none
+    let letters ← (head.filter fun t => match t.tok with | .csym _ => false | _ => true).mapM fun t => match t.tok with
+      | .mvar c => some [c]
+      | .cmd c => if Math.greekNames.contains c then some (92 :: c) else none
+      | _ => none
+    if letters.length < 2 then none
+    some letters
+
+/-- What to write instead. -/
+def productReason (ts : List PTok) : Option String := (boundProduct ts).map fun ls =>
+  let names := ls.map Codes.toString
+  s!"${"".intercalate names}$ is a product, which introduces no letters: write ${",".intercalate names}\\in …$ for {if ls.length == 2 then "two" else "several"} elements, \
+    or make it a condition on letters that are introduced before it (Suppose that ${"".intercalate names}\\in …$.)"
+
 /-- Why a sentence is prose, in plain words: where its reading stops, and its words that
 have no reading (`leanify check --prose --json`). -/
 def proseReason (known : Std.HashSet String) (ctx : Context) (ts : List PTok) : String :=
   let q (ws : List String) : String := "\"" ++ " ".intercalate ws ++ "\""
+  if let some r := productReason ts then r else
   let stop := match proseStop ctx ts with
     | .form => "its form is read, and what it says is not"
     | .upTo b a => s!"a form reads it up to {q b}, and none reads it with {q a} after that"
@@ -1191,6 +1214,7 @@ def diagnostics (V : Vocab) (rel : String) (lines : List (List Nat)) (d : Doc)
           let stopHint : String := match unread.head? with
             | none => ""
             | some t =>
+              if let some r := productReason (toks[t]?.getD []) then s!"; {r}" else
               match proseStop (S[t]!).1 (toks[t]?.getD []) with
               | .form | .empty => "; docs/writing.md lists the forms it reads"
               | .upTo before after =>

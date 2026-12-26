@@ -65,6 +65,8 @@ most general; all of them are printed.
    meanings that the steps above do not separate, the sentence is not checked and
    Leanify says so: `"bijection" has several meanings (in realfunctions and structures);
    say which is meant in the text (By a … we mean …)`. It never picks one silently.
+   The same holds for the kind of an object: after `Let $X$ be normal.`, where no noun
+   says what `X` is, the finding asks for one.
 
 Words Leanify does not know are prose: the sentence is reported as not read, and
 nothing about it is certified.
