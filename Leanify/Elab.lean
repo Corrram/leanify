@@ -3446,6 +3446,21 @@ def standsAsValue (v : Codes) : Nat → MT → Bool
     | .app (.id _) as => as.any (standsAsValue v f)
     | m => (MT.children m).any (standsAsValue v f)
 
+/-- Whether a condition puts the letter `v`, or its absolute value, between two bounds: `a\le v\le b`, `|v|\le b`. -/
+def betweenBounds (v : Codes) : MT → Bool
+  | .chain x rs =>
+    let up : Bool := rs.all fun r => r.1 == .le || r.1 == .lt
+    let down : Bool := rs.all fun r => r.1 == .ge || r.1 == .gt
+    let isLetter (m : MT) : Bool := match m with | .id w => w == v | _ => false
+    let isSize (m : MT) : Bool := match m with | .abs m => isLetter m | _ => false
+    (up || down) && ((rs.dropLast.any fun r => isLetter r.2) || (if up then (x :: rs.map (·.2)).dropLast else rs.map (·.2)).any isSize)
+  | _ => false
+
+/-- Whether a power of the letter `v` stands in a formula, `e^{-x}`. -/
+def hasPowerOf (v : Codes) : Nat → MT → Bool
+  | 0, _ => false
+  | f + 1, m => (match m with | .sup (.id w) _ => w == v | _ => false) || (MT.children m).any (hasPowerOf v f)
+
 /-- `f,g\in\mathcal F` and `\lambda,\mu\ge0` among the conditions of a set: each of the variables before a
 membership is in the same set, and each before a bound has it. -/
 def expandMem : List MT → List MT
@@ -7661,7 +7676,11 @@ def term : Nat → Scope → PF → MT → M (Tm × Ty)
         -- (the text has bound the letter, and what is read here does not have it)
         if st.envBinders.any (·.name == v) || st.textLetters.contains v then
           fail E.finding (w!"$" ++ v ++ w!"$ is a letter of the text, and this set would bind it again: name what the set ranges over ($x\\in A$), or give its letters other names")
-        if v == [101] || (builtinConst v).isSome || st.vocab.symbols.any (·.sym == v) then
+        -- (`\{(e,x^2) : -x\le e\le x\}`: a component of the elements that a condition puts between two bounds is a variable, and not Euler's number. Where the
+        -- set also writes a power of `e`, it could be either)
+        let ranges : Bool := v == [101] && (match pat with | .tuple xs => xs.any fun x => (match x with | .id w => w == v | _ => false) | _ => false) &&
+          conds.any (betweenBounds v) && !(pat :: conds).any (hasPowerOf v 32)
+        if !ranges && (v == [101] || (builtinConst v).isSome || st.vocab.symbols.any (·.sym == v)) then
           fail E.finding (w!"$" ++ v ++ w!"$ is a constant, and this set could also range over it: write $" ++ v ++ w!"\\in\\mathbb{R}$ among its conditions if it does, and name the set without $" ++
             v ++ w!"$ in its conditions if it does not")
       let vs := (openNames 32 [] pat).eraseDups

@@ -1923,6 +1923,9 @@ def domainName (a : Codes) : Codes := w!"@S" ++ a
 a domain: no label of an article (a label has no character `0`). -/
 def domainKey (a : Codes) : Codes := 0 :: a
 
+/-- The key under which the same table has a name that a sentence defines by a pair, `$I\coloneqq(a,b)$`, and that the article uses as a set (`pairSets`). -/
+def pairKey (a : Codes) : Codes := 1 :: a
+
 /-- The name at the head of the tokens of a formula, as a binder has it, with the number of
 its tokens: a letter, a Greek letter, a letter in a font (`\mathcal{A}`). -/
 def nameAt : List PTok → Option (Codes × Nat)
@@ -14911,9 +14914,18 @@ def clauseTm (c : SentCtx) (sc : Scope) (onVar : Option BindInfo) (lastRhs : Opt
     let (st, sty) ← subjectTm sc s
     -- with a variable, the conditions are about it; otherwise about the subject
     let sc' := (var.getD w!"", sty) :: sc
+    -- (`$C$ is the only copula with $\alpha(C)=0$`: the condition speaks of the object by the letter of the subject)
+    let self : Option Codes := match s with | .math (.id v) => some v | _ => none
     let ay ← conds.mapM fun c => match var with
       | some _ => prop sc' none c
-      | none => prop sc' (some (.loc 0, sty)) c
+      | none => do
+        let p ← prop sc' (some (.loc 0, sty)) c
+        if occursLoc 0 p then pure p else
+        let q ← match self with
+          | some v => prop ((v, sty) :: sc) none c
+          | none => pure p
+        if occursLoc 0 q then pure q else
+        fail E.finding w!"the condition behind `with` does not speak of the object that is the only one: give this object a letter ($C$ is the only copula $D$ with $\\alpha(D)=0$)"
     let atS ← conds.mapM fun c => match var with
       | some _ => do pure (Tm.app (.lam sty .tt (← prop sc' none c)) st)
       | none => prop sc (some (st, sty)) c
@@ -16048,19 +16060,25 @@ A sentence with a condition of its own on the letter:
 * introduces it anew if it says what the letter is (`If $n$ is an even integer, …`, `For every $x\in A$, …`);
 * adds its condition after `Let`, after a range where it begins with `if` (`For every $x>0$, …. If $x<1$, …`), where the sentences before state
   none, and where it says so (`If, in addition, $x<1$, …`);
-* puts its condition in the place of one of the same sort: two formulas, two properties, two sets.
+* puts its condition in the place of one of the same sort: two formulas, two properties, two sets;
+* puts a value in the place of any condition on the letter alone, and any condition in the place of a value (`For every $x\in[0,1]$, …. For $x=1$, ….
+  If $x>1$, …`): beside a value, another condition on the letter says nothing, or excludes it.
 
 Any other sentence is refused: its words do not say whether the older condition still holds. -/
 
-/-- The sort of a condition that is a formula: `2`, an object in a set; `0`, another formula. Of the conditions in words, `1` is a property (`odd`),
-`3` the word for a formula (`positive`), `4` another statement; `5`, one that is not understood, has no counterpart. -/
+/-- The sort of a condition that is a formula: `2`, an object in a set; `0`, another formula; `6`, one that gives a letter a value (`conditionSort`). Of the
+conditions in words, `1` is a property (`odd`), `3` the word for a formula (`positive`), `4` another statement; `5`, one that is not understood, has no
+counterpart. -/
 def formulaSort : MT → Nat
   -- (`$x\in\{1,2\}$`: `x=1` or `x=2`)
   | .chain _ [(.mem, .finset _)] => 0
   | .chain _ ((r, _) :: _) => if [Rel.mem, .nmem, .subset, .supset, .psubset, .psupset].contains r then 2 else 0
   | _ => 0
 
-def sameSort (a b : Nat) : Bool := (a == b && a < 5) || (a == 3 && b < 2) || (b == 3 && a < 2)
+def sameSort (a b : Nat) : Bool :=
+  let formula (n : Nat) : Nat := if n == 6 then 0 else n
+  let (a, b) := (formula a, formula b)
+  (a == b && a < 5) || (a == 3 && b < 2) || (b == 3 && a < 2)
 
 def signWords : List Codes := [w!"positive", w!"negative", w!"nonnegative", w!"nonpositive", w!"nonzero", w!"zero", w!"strictly"]
 
@@ -16096,6 +16114,13 @@ def conditionLetters (st : St) (m : MT) : List Codes :=
   let ids := (dropBoundIndices st m (freeIds 64 [] m)).filter fun n => (known.contains n || !defined n) && !constName n && !vocabName st m n
   (seqFree st [] m ids ++ subBaseVars st [] m).eraseDups
 
+/-- The sort of a formula that is a condition (`formulaSort`), with `6` for one that gives a letter one value without variables: `n=-1`. -/
+def conditionSort (st : St) (m : MT) : Nat :=
+  let closed (x e : MT) : Bool := (Elab.symKey x).isSome && (conditionLetters st e).isEmpty
+  match m with
+  | .chain x [(.eq, e)] | .chain x [(.mem, .finset [e])] => if closed x e then 6 else 0
+  | m => formulaSort m
+
 /-- The conditions that a hypothesis states, one by one: the letters, the sort, the condition. -/
 def conditionsOf (st : St) : Nat → Clause → List (List Codes × Nat × Clause)
   | 0, _ => []
@@ -16103,7 +16128,7 @@ def conditionsOf (st : St) : Nat → Clause → List (List Codes × Nat × Claus
     match h with
     | .both cs => cs.flatMap (conditionsOf st f)
     | .fact φ | .holds φ | .scoped φ [] none none =>
-      (conditionParts 8 φ).map fun m => (conditionLetters st m, formulaSort m, .fact m)
+      (conditionParts 8 φ).map fun m => (conditionLetters st m, conditionSort st m, .fact m)
     | .adjectives s adjs => [(conditionLetters st s, if adjs.all fun a => a.1.any signWords.contains then 3 else 1, h)]
     | .notions s _ _ => [(conditionLetters st s, 1, h)]
     | .isA s np _ => [(conditionLetters st s, (adjectiveSort st np).getD 4, h)]
@@ -16120,13 +16145,21 @@ def isNumberSet : Nat → MT → Bool
 /-- A range that lists its values, `$x\in\{1,2\}$` or `$x=1$`: a condition, and not what the letter is. -/
 def fewValues (d : MT) : Bool := match d with | .finset _ => true | _ => false
 
+/-- The letters that a condition gives values without variables, `$n=-1$`, `$x\in\{0,1\}$`. Whatever a range has said of such a letter alone holds for the
+value, and then says nothing more, or it does not, and then the two exclude each other: the value takes the place of the range. -/
+def valuedBy (st : St) : MT → List Codes
+  | .chain x [(r, e)] => if (r == .eq || (r == .mem && fewValues e)) && (conditionLetters st e).isEmpty then (Elab.symKey x).toList else []
+  | _ => []
+
 /-- The conditions that a binder writes as formulas. -/
 def rangeConditions (st : St) : Bind → List (List Codes × Nat)
-  | .ifCond φ => (conditionParts 8 φ).map fun m => (conditionLetters st m, formulaSort m)
+  | .ifCond φ => (conditionParts 8 φ).map fun m => (conditionLetters st m, conditionSort st m)
   -- (adjectives alone, `singleBinds`)
   | .many [.noun np] => ((adjectiveSort st (wordsBefore np)).toList.flatMap fun s => (npOwn np).map fun v => ([v], s))
   | .every vs d =>
-    if Math.boundAlone d || fewValues d then vs.map fun v => ((v :: conditionLetters st (condOfDomain v d)).eraseDups, 0)
+    if Math.boundAlone d || fewValues d then vs.map fun v => ((v :: conditionLetters st (condOfDomain v d)).eraseDups, match d with
+      | .finset [e] => if (conditionLetters st e).isEmpty then 6 else 0
+      | _ => 0)
     else if (Math.aloneOf d).2 || isNumberSet 4 d then [] else vs.map fun v => ([v], 2)
   | _ => []
 
@@ -16173,7 +16206,7 @@ def nounParts (np : List Chunk) (v : Codes) (before : List BindInfo) : M (List C
     let fs := (mathsOf after).filterMap Math.parseFormula
     if fs.isEmpty || fs.length != (mathsOf after).length || !((wordsOf after).all [w!"with", w!"such", w!"that", w!"satisfying", w!"and"].contains) then
       [([v], 4)] else
-    (fs.flatMap (conditionParts 8)).map fun m => (conditionLetters st0 m, formulaSort m)
+    (fs.flatMap (conditionParts 8)).map fun m => (conditionLetters st0 m, conditionSort st0 m)
   let isMap := (Math.parseSig ts).isSome
   let (bare, ranged) : Chunk × List (List Codes × Nat) :=
     if (varName ts).isSome || isMap then (.m ts, []) else
@@ -16211,7 +16244,7 @@ def nounParts (np : List Chunk) (v : Codes) (before : List BindInfo) : M (List C
 def introConditions (o : Opened) : M (List (List Codes × Nat) × Bool) := do
   let st ← get
   let some j := st.envBinders.findIdx? (·.name == o.name) | return ([], false)
-  let more := ((o.more.flatMap (conditionParts 8)).map fun m => (conditionLetters st m, formulaSort m)).filter (·.1.contains o.name)
+  let more := ((o.more.flatMap (conditionParts 8)).map fun m => (conditionLetters st m, conditionSort st m)).filter (·.1.contains o.name)
   match o.bind with
   | .noun np => do
     let (_, cs) ← nounParts np o.name (st.envBinders.take j)
@@ -16427,8 +16460,9 @@ def boundNotDefined (known : List BindInfo) (globs : Nat) : M Unit := do
 
 /-- A sentence that defines a symbol by a formula which can say two things: a pair, which is also an open interval (`Natural.loosePairs`), and a value
 without the argument of the function, `Let $f(x)=0$.`, where the text has written `f` before in a sentence that is not read (`Natural.constantValues`): it
-can say where `f` has this value. `globs`: the number of the definitions before the sentence. -/
-def valueNotLoose (toks : List PTok) (globs : Nat) : M Unit := do
+can say where `f` has this value. `globs`: the number of the definitions before the sentence; `sets`: the names of the pairs that the article uses as sets
+(`pairSets`), which are the open intervals. -/
+def valueNotLoose (toks : List PTok) (globs : Nat) (sets : List Codes) : M Unit := do
   let st ← get
   let new := (st.globs.drop globs).map (·.key)
   -- (`\mathcal{P}`, with and without its braces)
@@ -16436,7 +16470,7 @@ def valueNotLoose (toks : List PTok) (globs : Nat) : M Unit := do
   let made (k : Codes) : Bool := new.any fun n => bare n == bare k || bare (n.takeWhile (· != 95)) == bare k
   if new.isEmpty then return
   if let some msg := Natural.wrongInterval toks then fail E.finding msg
-  if let some (_, msg) := (Natural.loosePairs toks).find? fun (k, _) => made k then fail E.finding msg
+  if let some p := (Natural.loosePairs toks).find? fun p => made p.key && !sets.contains p.name then fail E.finding p.msg
   -- (`Let $f(x)=\{x\}$.`: values that are sets of numbers)
   let rec ofSets : Ty → Bool
     | .fn .real .prop => true
@@ -16525,7 +16559,7 @@ def renewals (c : SentCtx) (range : Bool) (binds : List Bind) (front : List Clau
     | .chain y [(.mem, _)] => if (conditionLetters st y).all known.contains then (x.1.filter known.contains, x.2) else x
     | _ => x
   let own : List (List Codes × Nat) := (singles.flatMap (fun (x : Bind × Bool) => match x.1 with
-      | .ifCond φ => (conditionParts 8 φ).map fun m => member m (conditionLetters st m, formulaSort m)
+      | .ifCond φ => (conditionParts 8 φ).map fun m => member m (conditionLetters st m, conditionSort st m)
       | b => rangeConditions st b) ++
     (front.flatMap (conditionsOf st 8)).map fun (x : List Codes × Nat × Clause) => match x.2.2 with
       | .fact m => member m (x.1, x.2.1)
@@ -16534,6 +16568,10 @@ def renewals (c : SentCtx) (range : Bool) (binds : List Bind) (front : List Clau
   let names := loose.map (·.name)
   let here (l : List Codes) : List Codes := l.filter names.contains
   let meets (old new : List Codes × Nat) : Bool := sameSort old.2 new.2 && (here old.1).all new.1.contains && (here new.1).all old.1.contains
+  let valued : List Codes := (singles.flatMap fun x => match x.1 with
+      | .ifCond φ => (conditionParts 8 φ).flatMap (valuedBy st)
+      | .every vs d => if fewValues d && (conditionLetters st d).isEmpty then vs else []
+      | _ => []) ++ (front.flatMap (conditionsOf st 8)).flatMap fun x => match x.2.2 with | .fact m => valuedBy st m | _ => []
   let quoted (v : Codes) : Codes := w!"$" ++ v ++ w!"$"
   -- (what the letter is, in words)
   let kindOf (v : Codes) : Codes := match st.envBinders.find? (·.name == v) with
@@ -16544,15 +16582,20 @@ def renewals (c : SentCtx) (range : Bool) (binds : List Bind) (front : List Clau
   let mut ended : List Codes := []
   for o in loose do
     let v := o.name
-    if inRange.contains v || (afterIf.contains v && o.how == .byIf) then
+    let mine := own.filter (·.1.contains v)
+    if !inRange.contains v && !afterIf.contains v && mine.isEmpty then continue
+    let (conds, isKept) ← introConditions o
+    -- (`For $n=2$, …`)
+    let value : List Codes × Nat := ([v], 6)
+    let fixed := conds.contains value
+    if inRange.contains v || (afterIf.contains v && (o.how == .byIf || fixed)) then
       out := out ++ [(v, false)]
       continue
-    let mine := own.filter (·.1.contains v)
     if mine.isEmpty then continue
-    let (intro, keeps) ← if o.how == .byFor && !range then pure ([], true) else introConditions o
+    let (intro, keeps) := if o.how != .byFor || range then (conds, isKept) else if fixed then ([value], isKept) else ([], true)
     let said := (st.said.filter fun s => s.env == st.curEnv && s.sent != c.idx && s.letters.contains v).map fun s => (s.letters, s.sort)
     if intro.isEmpty && said.isEmpty then continue
-    if (intro ++ said).all fun old => mine.any (meets old) then
+    if (intro ++ said).all fun old => old == value || old.1.all valued.contains || mine.any (meets old) then
       if intro.isEmpty then ended := ended ++ [v] else out := out ++ [(v, keeps)]
     else fail E.stop (w!"an earlier sentence states a condition on " ++ quoted v ++ w!", and the words do not say whether this one is added to it or takes its place: say again what " ++
       quoted v ++ w!" is" ++ kindOf v ++ w!", or that the condition is added (If, in addition, …)")
@@ -18733,6 +18776,37 @@ def formalPart : List PTok → List PTok
       if a.tok == .punct 44 && b.tok == .word w!"that" && c.tok == .word w!"is" && d.tok == .punct 44 then rest' else t :: rest
     | ts => ts
 
+/-- Whether a sentence gives the symbol `key` a meaning of its own: `Let $I$ be a set.`, `for every interval $I$`. -/
+def renames (key : Codes) (toks : List PTok) : Bool :=
+  Marks.givesMeaning toks key || (Marks.introducedLetters toks).contains key || (Natural.phraseLetters (Natural.items toks)).contains key
+
+/-- Whether the symbol `p`, which the sentence `s0` defines, is a set in one of the later sentences `ss` where it means the same: in the article after a definition
+of the running text, in the result and its proof after a definition in a result, in the proof after one there. `off`: the results, by their numbers and their
+keys, that give the symbol a meaning of their own. -/
+def isSetLater (p : Natural.LoosePair) (s0 : Sentence) : List (Nat × Codes) → List Sentence → Bool
+  | _, [] => false
+  | off, s :: ss =>
+    let wide : Bool := match s0.ctx.kind with | .text => true | .result k => k == w!"definition" | .proof => false
+    let ofResult (k : Codes) : Bool := s.ctx.kind == .proof && s.ctx.proves == k
+    let same : Bool := s.ctx.env == s0.ctx.env || (s0.ctx.kind != .text && ofResult s0.ctx.key)
+    if !(wide || same) || off.any (fun x => s.ctx.env == x.1 || ofResult x.2) then isSetLater p s0 off ss
+    else if renames p.key s.toks then (if same || s.ctx.kind == .text then false else isSetLater p s0 ((s.ctx.env, s.ctx.key) :: off) ss)
+    else p.isSetIn s.toks || isSetLater p s0 off ss
+
+/-- The names that a sentence defines by a pair, `$I\coloneqq(a,b)$`, and that the article uses as sets, each with the number of the sentence: `$x\in(a,b)$` is
+said of the open interval, and so is `$x\in I$`. Not in an article that speaks of ideals: `(4,6)` is the ideal of these numbers too. -/
+def pairSets (ss : List Sentence) : List (Codes × Nat) :=
+  let ideals (_ : Unit) : Bool := ss.any fun s => s.toks.any fun t => match t.tok with
+    | .word w => [w!"ideal", w!"ideals"].contains (Grammar.lower w)
+    | _ => false
+  let rec go : Nat → List Sentence → List (Codes × Nat)
+    | _, [] => []
+    | i, s :: rest =>
+      (if !Natural.writesPair s.toks then [] else
+        ((Natural.loosePairs s.toks).filter fun p => (p.isSetIn s.toks || isSetLater p s [] rest) && !ideals ()).map fun p => (Notation.pairKey p.name, i)) ++
+      go (i + 1) rest
+  go 0 ss
+
 /-- Environment index of each result, by label (for proofs that name their result). -/
 def envTable (ss : List Sentence) : List (Codes × Nat) :=
   (ss.filterMap fun s => match s.ctx.kind with
@@ -18744,7 +18818,9 @@ def envTable (ss : List Sentence) : List (Codes × Nat) :=
   -- no label)
   (ss.flatMap fun s => match s.ctx.kind with
     | .result _ => (Notation.domainLetters s.toks).map fun g => (Notation.domainKey g, s.ctx.env)
-    | _ => [])
+    | _ => []) ++
+  -- (the names of open intervals that a sentence writes as pairs, each with the number of the sentence)
+  pairSets ss
 
 /-! ## Verbs of the vocabulary
 
@@ -20856,7 +20932,7 @@ def compileAttempt (useFixed : Bool) (envs : List (Codes × Nat)) (c : CState) (
       let r ← labelled
       Compile.endBehind st0 c.idx behind
       Compile.boundNotDefined (st0.envBinders ++ if s.ctx.kind == .text then st0.fixedAt s.ctx.sec else []) st0.globs.length
-      Compile.valueNotLoose asWritten st0.globs.length
+      Compile.valueNotLoose asWritten st0.globs.length (envs.filterMap fun (k, i) => match k with | 1 :: a => if i == c.idx then some a else none | _ => none)
       Compile.markGuard st0.envBinders
       pure r : M (List Nat × List Nat)).run.run st0
     match r with

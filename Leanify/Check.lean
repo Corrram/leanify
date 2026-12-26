@@ -463,6 +463,34 @@ def textBesideBegin (l : List Nat) : Bool := Id.run do
       if c.isAlpha || c == '$' then return true
   return false
 
+/-- The text of a sentence without the examples that it quotes: `A careful author writes \emph{let $n$ be a positive integer}.` says nothing of `n`. An
+example is a formula with words around it in `\emph{…}`, `\textit{…}`, `\enquote{…}` or between quotation marks. A sentence that stands there as a whole
+quotes nothing. -/
+def unquoted (t : List Char) : List Char := Id.run do
+  let mut out : List Char := []
+  let mut r := t
+  for _ in [0:t.length] do
+    match r with
+    | [] => break
+    | c :: rest =>
+      let after : Option (List Char) := match ["\\emph{", "\\textit{", "\\enquote{"].find? fun p => r.take p.length == p.toList with
+        | some p => skipGroup '{' '}' 10000 0 (r.drop p.length)
+        | none =>
+          if r.take 2 != ['`', '`'] then none else
+          match (String.ofList (r.drop 2)).splitOn "''" with
+          | quoted :: _ :: _ => some (r.drop (quoted.length + 4))
+          | _ => none
+      match after with
+      | some r' =>
+        let inside := String.ofList (r.take (r.length - r'.length))
+        if inside.contains "let $" || inside.contains "Let $" then r := r' else
+          out := c :: out
+          r := rest
+      | none =>
+        out := c :: out
+        r := rest
+  return if out.any Char.isAlpha then out.reverse else t
+
 /-- For every sentence that fails on an undefined symbol defined by an earlier
 sentence that was not read: that sentence. -/
 def rootsOf (d : Doc) (texts : Array (List Char)) : List (Nat × Nat) := Id.run do
@@ -482,7 +510,8 @@ def rootsOf (d : Doc) (texts : Array (List Char)) : List (Nat × Nat) := Id.run 
           let t := t.dropWhile Char.isWhitespace
           (t.take 4 == "Let ".toList || t.take 4 == "Fix ".toList ||
             (String.ofList t).contains "let $") && bindsSym t m
-        let defining := (List.range s).filter fun r => unread r && (definesSym texts[r]! m || binding texts[r]!)
+        let gives (t : List Char) : Bool := definesSym t m || binding t
+        let defining := (List.range s).filter fun r => unread r && gives texts[r]! && gives (unquoted texts[r]!)
         let statement := if ctx.kind == .proof && !ctx.proves.isEmpty then
             (List.range s).filter fun r =>
               let (rc, _, _) := S[r]!

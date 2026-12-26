@@ -957,6 +957,27 @@ If $a>0$, then $a^3>0$. If $x>a$, then $x+a>2a$.
 Let $x>0$. Then $x^3>0$. Let $x<0$. Then $x^3<0$.
 = Let $x$ be a real number. If $x>0$, then $x^3>0$. If $x<0$, then $x^3<0$.
 
+For every $x\in[-1,1]$ we have $x^2\le1$. For $x=-1$, we have $x^2=1$.
+= Let $x$ be a real number. If $x\in[-1,1]$, then $x^2\le1$. If $x=-1$, then $x^2=1$.
+
+If $x\in(0,1)$, then $x^2<x$. If $x=1$, then $x^2=x$. If $x\in(1,2)$, then $x^2>x$.
+= Let $x$ be a real number. If $x\in(0,1)$, then $x^2<x$. If $x=1$, then $x^2=x$. If $x\in(1,2)$, then $x^2>x$.
+
+For $x=1$, we have $x^2=x$. If $x>1$, then $x^2>x$.
+= Let $x$ be a real number. If $x=1$, then $x^2=x$. If $x>1$, then $x^2>x$.
+
+For $x\in[0,1]$, we have $x^2\le x$. For $x\in\{0,1\}$, we have $x^2=x$.
+= Let $x$ be a real number. If $x\in[0,1]$, then $x^2\le x$. If $x\in\{0,1\}$, then $x^2=x$.
+
+For $n=2$, we have $n^2=4$. If $n$ is an odd integer, then $n^2$ is odd.
+= For $m=2$, we have $m^2=4$. If $n$ is an odd integer, then $n^2$ is odd.
+
+For $x=1$, we have $x^2=x$. Moreover, $x^3=x$.
+= Let $x$ be a real number. If $x=1$, then $x^2=x$. If $x=1$, then $x^3=x$.
+
+If $x\in(0,y)$, then $x<y$. If $x=1$, then $x^2=x$.
+! an earlier sentence states a condition on $x$, and the words do not say whether this one is added to it or takes its place
+
 If $x\in[0,1]$, then $x^2\le1$. If $x$ is irrational, then $x\ne\frac12$.
 ! an earlier sentence states a condition on $x$, and the words do not say whether this one is added to it or takes its place
 
@@ -1693,6 +1714,62 @@ For $r>0$, let $D_r=(1,r)$. Then $D_2=D_2$.
 
 We have $(1)\ge(2)$.
 ! a numeral alone in parentheses
+
+# Pairs that the text uses as sets
+
+Let $I=(1,2)$. Then every $x\in I$ is positive.
+= Let $I$ be the open interval $(1,2)$. Then every $x\in I$ is positive.
+
+For $x\in\mathbb{R}$, let $I_x=(x,x+1)$. Then $1\notin I_1$.
+= For $x\in\mathbb{R}$, let $I_x$ be the open interval $(x,x+1)$. Then $1\notin I_1$.
+
+Let $a>0$ and set $I=(-a,a)$. Then $x^2<a^2$ for every $x\in I$.
+= Let $a>0$. Let $I$ be the open interval $(-a,a)$. Then $x^2<a^2$ for every $x\in I$.
+
+Let $I=(1,2)$. Then $x\mapsto x^2$ is strictly increasing on $I$.
+= Let $I$ be the open interval $(1,2)$. Then $x\mapsto x^2$ is strictly increasing on $I$.
+
+Let $I=(0,2)$ and let $J=(1,3)$. Then $I\cap J=(1,2)$.
+= Let $I$ be the open interval $(0,2)$ and let $J$ be the open interval $(1,3)$. Then $I\cap J=(1,2)$.
+
+Let $a>0$ and set $P=(-a,a)$. Then $a^2>0$.
+! can be a pair or the open interval
+
+\begin{definition}Set $I\coloneqq(1,2)$.\end{definition}
+\begin{theorem}Every $x\in I$ is positive.\end{theorem}
+= \begin{definition}Let $I$ be the open interval $(1,2)$.\end{definition}
+\begin{theorem}Every $x\in I$ is positive.\end{theorem}
+
+\begin{definition}Set $I\coloneqq(1,2)$.\end{definition}
+\begin{theorem}Let $I$ be a finite set of real numbers and let $x\in I$. Then $x^2\ge0$.\end{theorem}
+! can be a pair or the open interval
+
+\begin{definition}Set $I\coloneqq(4,6)$. An ideal of the integers has one generator.\end{definition}
+\begin{theorem}Every $x\in I$ is positive.\end{theorem}
+! can be a pair or the open interval
+
+# The only object with a property
+
+Let $m$ be a positive integer with $m^2=4$. Then $m$ is the only positive integer with $m^2=4$.
+= Let $m$ be a positive integer with $m^2=4$. Then $m$ is a positive integer with $m^2=4$, and every positive integer $n$ with $n^2=4$ is equal to $m$.
+
+Let $x$ be a real number with $x^3=8$. Then $x$ is the only real number with $x^3=8$.
+= Let $x$ be a real number with $x^3=8$. Then $x^3=8$, and every real number $y$ with $y^3=8$ is equal to $x$.
+
+# Sets of pairs whose elements have the letter $e$
+
+\begin{definition}Set $S\coloneqq\{(e,q^2):0\le q\le1,\ -q\le e\le q\}$.\end{definition}
+\begin{theorem}We have $(0,1)\in S$.\end{theorem}
+= \begin{definition}Set $S\coloneqq\{(t,q^2):0\le q\le1,\ -q\le t\le q\}$.\end{definition}
+\begin{theorem}We have $(0,1)\in S$.\end{theorem}
+
+\begin{definition}Set $S\coloneqq\{(e,q^2):0\le q\le1,\ e\le q\}$.\end{definition}
+\begin{theorem}We have $(0,1)\in S$.\end{theorem}
+! is a constant, and this set could also range over it
+
+\begin{definition}Set $S\coloneqq\{(e,e^{-q}):0\le q\le1,\ -q\le e\le q\}$.\end{definition}
+\begin{theorem}We have $(0,1)\in S$.\end{theorem}
+! is a constant, and this set could also range over it
 
 # Sentences after one that is not read
 
