@@ -12739,6 +12739,26 @@ def restricts (pre cond : List PTok) : Bool := match lastIntroduced false pre no
        own.isEmpty || !own.all given.contains)
   | _ => false
 
+/-- The letters that the last description of a sentence has for its objects, `x` of `the set of all real numbers $x$ with $x>1$`. Nothing outside of the
+description names them. -/
+def describedLetters (pre : List PTok) : List Codes :=
+  let rec go : Nat → Option Codes → List PTok → List Codes
+    | 0, _, _ | _, _, [] => []
+    | n + 1, last, t :: ts =>
+      if [some w!"such", some w!"with", some w!"satisfying", some w!"for"].contains (textWord t) then [] else
+      if t.tok != .mopen then go n (textWord t) ts else
+      let body := ts.takeWhile (·.tok != .mclose)
+      if last.any complementWords.contains then go n none (ts.drop (body.length + 1)) else
+        (body.takeWhile fun u => u.tok != .cmd w!"in" && !saysOf [u]).filterMap fun u => match u.tok with
+          | .mvar c => some [c]
+          | .cmd c => if Math.greekNames.contains c then some (92 :: c) else none
+          | _ => none
+  match lastIntroduced false pre none with
+  | some (d :: np) =>
+    let front := np.takeWhile fun t => (textWord t).any (· != w!"of")
+    if textWord d == some w!"the" && (front.any (fun t => (textWord t).any superlatives.contains) || ofMany np) then go np.length (some w!"the") np else []
+  | _ => []
+
 /-- The sentences that a sentence of several parts is made of, if each of them is read
 (see above). -/
 def partsOfAt : Nat → Sentence → Option (List Sentence)
@@ -13087,6 +13107,12 @@ def partsOfAt : Nat → Sentence → Option (List Sentence)
       | none => seg
       else seg
     if i == 0 then (if parses seg then some seg else none) else
+    -- (`Let $S$ be the set of all real numbers $x$ with $x>1$ or $x<0$, and $x\ne2$.`: the condition of the description goes on)
+    let own := (segs.take i).flatMap describedLetters
+    if !own.isEmpty && seg.head?.any opensMath && (seg.takeWhile (·.tok != .mclose)).any fun t => match t.tok with
+      | .mvar c => own.contains [c]
+      | .cmd c => own.contains (92 :: c)
+      | _ => false then none
     let cands : List (List PTok) :=
       if seg.head?.any opensMath then
         (if verb.isEmpty then [] else (if binder.isEmpty then [] else [binder ++ verb ++ seg]) ++ [verb ++ seg])

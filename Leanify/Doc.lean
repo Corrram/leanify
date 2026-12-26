@@ -13521,6 +13521,22 @@ def rangeNames (ts : List PTok) : List Codes :=
     | l :: _ :: _ => (partsAt (· == .msym 44) l).filterMap fun p => ((Math.simplify (p.length + 1) p).bind Math.parseDisplay).bind Elab.symKey
     | _ => []
 
+/-- A formula without the parentheses around the whole of it, `$x>0$` for `$(x>0)$`. -/
+def withoutParens (ts : List PTok) : List PTok :=
+  let rec go : Nat → List PTok → List PTok
+    | 0, b => b
+    | f + 1, b => match b with
+      | o :: r => match r.getLast? with
+        | some c =>
+          let inner := r.dropLast
+          let closes : Option Nat := inner.foldl (fun d t => d.bind fun d => if t.tok == .msym 40 then some (d + 1) else if t.tok == .msym 41 then (if d == 0 then none else some (d - 1)) else some d) (some 0)
+          if o.tok == .msym 40 && c.tok == .msym 41 && closes == some 0 then go f inner else b
+        | none => b
+      | [] => []
+  let b := Natural.bodyOf ts
+  let b' := go 4 b
+  if b'.length == b.length then ts else Flex.formulaOf (Natural.posOf [.mt ts]) b'
+
 /-- A formula with the mark of a condition of its own. -/
 def alsoMarked (ts : List PTok) : List PTok := match ts with
   | o :: r => o :: ⟨.cmd Math.alsoMark, o.pos, true⟩ :: r
@@ -13560,7 +13576,8 @@ def walkRanges (definition lets : Bool) (inForce : Codes → List PTok → Bool)
     let old (v : Codes) : Bool := !w.own.contains v && (term v || w.said.contains v || inForce v w.stated)
     let go (w : RangeWalk) : Natural.Items := walkRanges definition lets inForce term w (i :: prev) rest
     match i with
-    | .mt ts =>
+    | .mt ts0 =>
+      let ts := withoutParens ts0
       let states := Natural.isStatement ts
       let names := namesOf ts
       let joined := last [w!"and", w!"or"]
@@ -13575,9 +13592,9 @@ def walkRanges (definition lets : Bool) (inForce : Codes → List PTok → Bool)
             | _ => none
           let apart := names.all fun v => w.said.contains v || subject == some v || !(Natural.lettersIn [.mt w.stated]).contains (v.takeWhile (· != 95))
           let clear := if w.every then object && !w.limited else object || apart
-          (if clear then .mt (alsoMarked ts) else i) :: go w.leave
+          (if clear then .mt (alsoMarked ts0) else i) :: go w.leave
         else i :: go (if names.isEmpty then w.leave else { w with own := w.own ++ names })
-      else if states && !w.inRange && names.any term && ((lets && joinedLet && !member) || (w.front && joined)) then .mt (alsoMarked ts) :: go w
+      else if states && !w.inRange && names.any term && ((lets && joinedLet && !member) || (w.front && joined)) then .mt (alsoMarked ts0) :: go w
       else if w.inRange then i :: go (if states && w.limited then w else { w with own := w.own ++ names })
       else i :: go { w with said := if states && !w.opens then w.said else w.said ++ names, stated := ts }
     | _ =>
@@ -13607,6 +13624,22 @@ def walkRanges (definition lets : Bool) (inForce : Codes → List PTok → Bool)
       else if w.inRange then i :: go (if [w!"is", w!"are"].contains k && !w.limited then w.leave else w)
       else i :: go { w with opens := true }
 
+/-- `Let $(a_n)$ be a sequence of real numbers, and let $a_0\ge1$.`: the marked formula says something of what stands before it, `… such that $a_0\ge1$`, or goes
+on with the condition there, `… with $a_n\ge0$ for all $n$ and $a_0\ge1$`. -/
+def termsAfterLet (is : Natural.Items) : Natural.Items :=
+  let marked (i : Natural.Item) : Bool := match i with | .mt ts => Natural.isAlso ts | _ => false
+  let rec go : Nat → Natural.Items → Natural.Items → Natural.Items
+    | 0, acc, r => acc.reverse ++ r
+    | _ + 1, acc, [] => acc.reverse
+    | f + 1, acc, i :: r =>
+      let r' := if r.head?.any (·.key == w!"let") then r.drop 1 else r
+      if i.key == w!"and" && r'.head?.any marked then
+        let acc := acc.dropWhile (·.key == [44])
+        let limited := Natural.has [w!"such", w!"with", w!"satisfying", w!"where", w!"which", w!"that"] (acc.takeWhile (·.key != w!"let"))
+        go f ((Natural.say i.pos (if limited then [w!"and"] else [w!"such", w!"that"])).reverse ++ acc) r'
+      else go f (i :: acc) r
+  go is.length [] is
+
 /-- The sentence with its conditions behind ranges marked (see above). `Let $a_0\ge1$ and $a_1\ge1$.` about terms of a sequence that the result has introduced: `Suppose
 that …`. `fresh`: the letters that only the running text has introduced. -/
 def conditionsBehindRange (definition : Bool) (sc : Scope) (fresh : List Codes) (written : List (Codes × Codes × Option Nat)) (toks : List PTok) : M (List PTok) := do
@@ -13633,6 +13666,7 @@ def conditionsBehindRange (definition : Bool) (sc : Scope) (fresh : List Codes) 
       else is
     | [] => is
   let out := walkRanges (definition && !supposes) lets inForce term {} [] (is.zip (standings definition is))
+  let out := if lets && Natural.has [w!"let"] (out.take 1) then termsAfterLet out else out
   pure (Natural.flat out ++ toks.drop body.length)
 
 /-- Signs `\pm` in several formulas of a sentence, or of the sentences of a result, where one of them says one of two things: the text does not say whether
@@ -22585,7 +22619,7 @@ def compileAttempt (useFixed : Bool) (envs : List (Codes × Nat)) (c : CState) (
     | .ok (.error msg) => (asWritten, { st0 with pendingFinding := some msg })
     | .error _ => (asWritten, st0)
   -- (`Let $m$ be the smallest positive integer with $m^2>10$.`)
-  let asWritten := if made then asWritten else Natural.described asWritten
+  let asWritten := if made then asWritten else Natural.joinedConditions (Natural.described asWritten)
   -- (`A and B hold if C`: the condition first, as one of both)
   let asWritten := if made then asWritten else Natural.jointly asWritten
   -- (`Suppose that $x$ is large, that is, $x>5$`: what the restatement says)
@@ -22618,6 +22652,8 @@ def compileAttempt (useFixed : Bool) (envs : List (Codes × Nat)) (c : CState) (
   -- (`Let $a=2b$.` about a variable `a`)
   let asWritten := if made || !(asWritten.any fun t => t.tok == .msym 61) then asWritten else
     Compile.conditionOnBound (st0.envBinders ++ if s.ctx.kind == .text then st0.fixedAt s.ctx.sec else []) asWritten
+  -- (`There is no real number $x$ with $x^2=a$ for $a<0$.` about a number `a`)
+  let asWritten := if made || !(asWritten.any fun t => t.tok == .word w!"for") then asWritten else Natural.conditionOutside avoidVars asWritten
   -- (`$f(x)=2$ for $x=1$`, `$a+b>2$ for $a>1$ and $b>1$`)
   let (asWritten, st0) := if made || st0.pendingFinding.isSome ||
       !(asWritten.any fun t => t.tok == .word w!"for" || t.tok == .word w!"For") then (asWritten, st0) else
@@ -22676,6 +22712,9 @@ def compileAttempt (useFixed : Bool) (envs : List (Codes × Nat)) (c : CState) (
   let nots : List Codes := [w!"not", w!"cannot", w!"never", w!"neither", w!"none"]
   let st0 := if made || st0.pendingFinding.isSome || !(asWritten.any fun t => (Grammar.textWord t).any nots.contains) then st0 else
     { st0 with pendingFinding := Natural.negatedRange asWritten }
+  -- (`There is no prime $p$ with $n<p\le2n$ for $n\ge1$.`, `Every $x\in A$ satisfies $x=2k$, where $k$ is an integer.`)
+  let st0 := if made || st0.pendingFinding.isSome then st0 else
+    { st0 with pendingFinding := (Natural.existenceIssue avoidVars asWritten).orElse fun _ => Natural.whereBelow avoidVars asWritten }
   -- (`Then for continuous functions, $f$ is bounded.` in a result)
   let st0 := if made || st0.pendingFinding.isSome || !(s.ctx.kind matches .result _) || !Natural.restrictingFront asWritten then st0 else
     { st0 with pendingFinding := some w!"the words before the comma may say where this claim holds, and they are not read: say it of a letter (Let $f$ be a continuous function., If $f$ is continuous, then …), or leave them out" }
@@ -22752,14 +22791,16 @@ def compileAttempt (useFixed : Bool) (envs : List (Codes × Nat)) (c : CState) (
     { c with st := st0u, idx := c.idx + 1, outcomesRev := .failed ⟨E.finding, msg⟩ :: c.outcomesRev, proofs := incomplete ps }
   else
   -- (a sentence made of several statements, `Leanify/Compose.lean`: with `true`, its words are not to be read in another grouping)
-  let composeOf (ts : List PTok) (again : Bool := false) (given : List Codes := []) : Option (Except (Codes × Bool) Compose.Reading) :=
-    let vars := st0.envBinders.map (·.name) ++ st0.fixed.map (·.2.name)
+  let varsHere : List Codes := st0.envBinders.map (·.name) ++ st0.fixed.map (·.2.name)
+  let namesIn (ts : List PTok) : List Codes :=
     -- (the letter of a family `\gamma_C`, without a subscript here, is a letter like others)
     let bare (n : Codes) : Bool := (ts.zip (ts.drop 1)).any fun (a, b) => Flex.symKey a == n && b.tok != .msym 95
     let globs := (st0.globs.zipIdx.filter fun (g, i) => Elab.visibleIn st0 i && !(g.family && bare g.key)).map (·.1.key)
-    match Compose.read (fun ts => Grammar.parseSentence { s with toks := finish (standard ts) }) vars
-      (globs ++ familyHeads ++ (Natural.lettersIn (Natural.items ts)).filter fun n => Compile.constName n || st0.vocab.symbols.any (·.sym == n))
-      (if st0.together.isEmpty then ts else Flex.joinedInline ts) again st0.together
+    globs ++ familyHeads ++ (Natural.lettersIn (Natural.items ts)).filter fun n => Compile.constName n || st0.vocab.symbols.any (·.sym == n)
+  let parseWritten (ts : List PTok) : Option Grammar.Sent := Grammar.parseSentence { s with toks := finish (standard ts) }
+  let inLine (ts : List PTok) : List PTok := if st0.together.isEmpty then ts else Flex.joinedInline ts
+  let composeOf (ts : List PTok) (again : Bool := false) (given : List Codes := []) : Option (Except (Codes × Bool) Compose.Reading) :=
+    match Compose.read parseWritten varsHere (namesIn ts) (inLine ts) again st0.together
       ((st0.envBinders ++ if s.ctx.kind == .text then st0.fixedAt s.ctx.sec else []).map fun (b : BindInfo) => b.name) given
       (st0.loose.filter fun v => (st0.opened.find? fun (o : Opened) => o.env == s.ctx.env && o.name == v).any fun (o : Opened) => o.how == Introduced.byIf) with
     -- (the condition of a definition is about every object: `… is open if for any $x\in A$ …`)
@@ -22781,28 +22822,63 @@ def compileAttempt (useFixed : Bool) (envs : List (Codes × Nat)) (c : CState) (
     let msg : Codes := w!"$" ++ v ++ w!"$ is a variable here, and the where-clause would introduce it again: a where-clause introduces a new letter. For a condition on $" ++ v ++ w!"$, write it as a hypothesis (Suppose that …)"
     { c with st := st0u, idx := c.idx + 1, outcomesRev := .failed ⟨E.finding, msg⟩ :: c.outcomesRev, proofs := incomplete ps }
   else
-  -- (a sentence of several parts: the sentences it is made of, if it has no other reading,
-  -- or if its reading as a whole does not compile)
-  let partsOf : Unit → Option (List (Sentence × Grammar.Sent)) := fun _ =>
-    (Grammar.partsOf s).bind fun ps => ps.mapM fun p => (Grammar.parseSentence p).map (p, ·)
   -- (in a result, a sentence with nested indefinites, `The continuous image of a compact space
   -- is compact.`, that has no other reading: its reading with more variables, if it compiles)
   let inResult := match s.ctx.kind with | .result _ => true | _ => false
+  -- (`A real number $x$ is called good if A and B, or C.`: the statements of the condition are grouped as those of a sentence are, `Leanify/Compose.lean`,
+  -- and the forms of the grammar join what stands between two `and`. `none`: they group them in the same way. `some (.ok none)`: they do not, and this
+  -- wording has no other reading. `asIs`: the forms of the grammar alone)
+  let asIs (ts : List PTok) : Option (List (Sentence × Grammar.Sent)) :=
+    let p := { s with toks := ts }
+    ((Grammar.parseSentence p).map fun sn => [(p, sn)]) <|>
+    ((Grammar.partsOf p).bind fun ps => ps.mapM fun q => (Grammar.parseSentence q).map (q, ·)) <|>
+    (if inResult then (Grammar.nestedAlts avoidVars p (st0.verbs.map (·.1))).head?.map fun sn => [(p, sn)] else none)
+  let notionAs (ts : List PTok) : Option (Except (Codes × Bool) (Option (List (Sentence × Grammar.Sent)))) :=
+    if !ts.any (fun t => Grammar.textWord t == some w!"or") then none else do
+    let (before, cond) ← Compose.notionCut (Natural.items (Flex.sentenceBody (inLine ts)))
+    let p := Natural.posOf cond
+    let frame ← asIs (finish (standard (Natural.flat (before ++ [Compose.markItem p]) ++ [Flex.period p])))
+    if (frame.filter fun x => (Compose.plugNotion .absurd x.2).isSome).length != 1 then none
+    let e := Compose.envOf parseWritten varsHere (namesIn ts) p true st0.together [] (Natural.lettersIn before)
+    let read (e : Compose.Env) : Compose.R Compose.Got := Compose.condition e cond
+    match read { e with skeleton := true } with
+    | .error (.unclear msg) => if msg != Compose.unclearMix then none else
+        some (.error (msg, match read { e with lenient := true } with | .ok _ => true | .error _ => false))
+    | .error .unread => none
+    | .ok g => if Compose.flatGroups 40 g.clause then none else match read e with
+      | .ok g =>
+        let whole := finish (standard ts)
+        let cut := finish (standard (Natural.flat cond))
+        some (.ok (some (frame.map fun (q, sn) => match Compose.plugNotion g.clause sn with
+          | some sn => ({ q with toks := if frame.length == 1 then whole else Compose.unmark cut (q.toks.length + 1) q.toks }, sn)
+          | none => (q, sn))))
+      | .error (.unclear msg) => some (.error (msg, true))
+      | .error .unread => some (.ok none)
+  let readAs (p : Sentence) : Option (List (Sentence × Grammar.Sent)) := match notionAs p.toks with
+    | some (.ok r) => r
+    | some (.error _) => none
+    | none => (Grammar.parseSentence p).map fun sn => [(p, sn)]
+  -- (a sentence of several parts: the sentences it is made of, if it has no other reading,
+  -- or if its reading as a whole does not compile)
+  let partsOf : Unit → Option (List (Sentence × Grammar.Sent)) := fun _ =>
+    (Grammar.partsOf s).bind fun ps => (ps.mapM readAs).map (·.flatten)
   let parsed : Option (List (Sentence × Grammar.Sent)) :=
     match (Grammar.parseSentence s).orElse fun _ => undefinedAlt with
     | some sent => some [(s, sent)]
     | none => partsOf ()
   -- (each sentence of another wording: its reading, or those of its parts)
-  let reworded (ts : List PTok) : Option (List (Sentence × Grammar.Sent)) :=
-    let p := { s with toks := ts }
-    ((Grammar.parseSentence p).map fun sn => [(p, sn)]) <|>
-    ((Grammar.partsOf p).bind fun ps => ps.mapM fun q => (Grammar.parseSentence q).map (q, ·)) <|>
-    (if inResult then (Grammar.nestedAlts avoidVars p (st0.verbs.map (·.1))).head?.map fun sn => [(p, sn)] else none)
+  let reworded (ts : List PTok) : Option (List (Sentence × Grammar.Sent)) := match notionAs ts with
+    | some (.ok r) => r
+    | some (.error _) => none
+    | none => asIs ts
+  let notion := if made then none else notionAs asWritten
   -- (a sentence without a reading, or whose reading does not compile: the sentences of a
   -- freer wording that it is read through)
+  let definitions (read : List PTok → Option (List (Sentence × Grammar.Sent))) : List (List (Sentence × Grammar.Sent) × List PTok) :=
+    (Flex.definitionForms avoidVars s.toks ++ (Flex.definitionForms avoidVars asWritten).map (·.map finish)).eraseDups.filterMap fun v =>
+      (v.mapM read).map fun ps => (ps.flatten, [])
   let flex : Unit → List (List (Sentence × Grammar.Sent) × List PTok) := fun _ => if made then [] else
-    (Flex.definitionForms avoidVars s.toks ++ (Flex.definitionForms avoidVars asWritten).map (·.map finish)).eraseDups.filterMap (fun v =>
-      (v.mapM reworded).map fun ps => (ps.flatten, [])) ++
+    definitions reworded ++
     let ops : List (List Codes × Codes) := st0.ops.filterMap fun (nm, i) => (st0.globs[i]?).map fun g => (nm, g.key)
     let inUse := st0.forPrefixes.filter fun p => p.2.any (Elab.visibleIn st0)
     let about := inUse.filter fun p => p.2.any fun i => Elab.visibleIn st0 i && match st0.globs[i]? with
@@ -22811,7 +22887,7 @@ def compileAttempt (useFixed : Bool) (envs : List (Codes × Nat)) (c : CState) (
       | none => false
     (Flex.variants (st0.globs.map (·.key)) ops (inUse.map (·.1)) (about.map (·.1)) st0.lastAttained s).filterMap fun (v, x) =>
       if Flex.coversDefinition (st0.globs.map (·.key)) s v then
-        (v.mapM fun p => (Grammar.parseSentence p).map (p, ·)).map (·, x)
+        (v.mapM readAs).map (·.flatten, x)
       else none
   -- (and the sentence with its verbs as words of modifiers of the vocabulary, `$f$ vanishes at
   -- $x$` as `$f$ is vanishing at $x$`: the last reading that is tried, `VerbForms`)
@@ -22826,9 +22902,9 @@ def compileAttempt (useFixed : Bool) (envs : List (Codes × Nat)) (c : CState) (
   let verbAlt : Unit → List (List (Sentence × Grammar.Sent) × List PTok) := fun _ => if made then [] else
     (verbToks stdToks).flatMap fun ts =>
       let sv := { s with toks := finish ts }
-      let whole : Option (List (Sentence × Grammar.Sent)) := (Grammar.parseSentence sv).map fun sn => [(sv, sn)]
+      let whole : Option (List (Sentence × Grammar.Sent)) := readAs sv
       let parts : Option (List (Sentence × Grammar.Sent)) :=
-        (Grammar.partsOf sv).bind fun ps => ps.mapM fun p => (Grammar.parseSentence p).map (p, ·)
+        (Grammar.partsOf sv).bind fun ps => (ps.mapM readAs).map (·.flatten)
       (whole.toList ++ parts.toList).map (·, [])
   -- (the other wordings of a statement, `Leanify/Wording.lean`: as it is, and in the standard forms
   -- of what an author writes. They come after every older alternative, so that a sentence that
@@ -22870,6 +22946,11 @@ def compileAttempt (useFixed : Bool) (envs : List (Codes × Nat)) (c : CState) (
   -- (a finding about the grouping of the words: the grouping stops the sentence only where its statements are read)
   let stops (u : Natural.Unclear) : Bool := u.parts.all fun ts => !(regrouped [] ts).isEmpty || !(Natural.readings regrouped false 40 context ts).isEmpty
   let ownForm : Unit → Bool := fun _ => (Grammar.parseSentence s).isSome || (partsOf ()).isSome
+  -- (`Let $x$ be a real number such that A and B or C.`: a condition inside the sentence with two groupings)
+  let inside : Option Codes := if made then none else
+    let ts := inLine asWritten
+    let links := Compose.conditionLinks ++ if composed.isSome then [] else Natural.iffWords ++ Natural.conditionWords
+    Compose.mixedInside links (Compose.envOf parseWritten varsHere (namesIn ts) (Natural.posOf (Natural.items ts)) true st0.together) (Natural.items (Flex.sentenceBody ts))
   -- (`A and B if C`: of `B` alone or of both; `A and B or C`, `A or B if and only if C`: two groupings. No reading is tried)
   let asked (u : Natural.Unclear) : Codes × Bool := (u.msg, ownForm () || stops u)
   let grouping : Option (Codes × Bool) := if made then none else
@@ -22877,7 +22958,11 @@ def compileAttempt (useFixed : Bool) (envs : List (Codes × Nat)) (c : CState) (
     -- (`$A$ is not empty and bounded`)
     match (Natural.unclearNegation (st0.verbs.map (·.1.headD [])) asWritten).orElse fun _ => Natural.unclearConsequence avoidVars asWritten with
     | some u => some (asked u)
-    | none => match composed with
+    | none =>
+    if let some (.error (msg, known)) := notion then some (msg, known || ownForm ()) else
+    if let some msg := inside then
+      some (msg, ownForm () || (asIs s.toks).isSome || !(definitions asIs).isEmpty || !(statementAlt ()).isEmpty || !(naturalAlt false).isEmpty) else
+    match composed with
       | some (.ok _) => none
       | some (.error (msg, known)) => some (msg, known || ownForm ())
       -- (`if $A$ or $B$, that is, $C$`)
@@ -22891,10 +22976,13 @@ def compileAttempt (useFixed : Bool) (envs : List (Codes × Nat)) (c : CState) (
     Natural.has [w!"suppose", w!"assume"] (is.take 4) && ((Natural.lettersIn is).any fun n => !avoidVars.contains n && !Compile.constName n) &&
       (match composed with | some (.ok r) => r.free | _ => true)
   let nestedPre : Unit → List Grammar.Sent := fun _ => if inResult && !made then Grammar.nestedAlts avoidVars s (st0.verbs.map (·.1)) else []
-  let (grouped, composedAlt) : Bool × List (List (Sentence × Grammar.Sent) × List PTok) := match composed with
-    | some (.ok r) => (r.hard, [([(s, r.sent)], [])])
-    | _ => (false, [])
-  let parsed := if grouped then composedAlt.head?.map (·.1) else match parsed with
+  let (grouped, composedAlt) : Bool × List (List (Sentence × Grammar.Sent) × List PTok) := match notion, composed with
+    | some (.ok r), _ => (true, r.toList.map (·, []))
+    | _, some (.ok r) => (r.hard, [([(s, r.sent)], [])])
+    | _, _ => (false, [])
+  let parsed := if grouped then (match composedAlt.head? with
+      | some x => some x.1
+      | none => if (definitions reworded).isEmpty && (naturalAlt false).isEmpty then none else some []) else match parsed with
     | some p => some p
     | none => if composedAlt.isEmpty && (flex ()).isEmpty && (nestedPre ()).isEmpty && (verbAlt ()).isEmpty && (statementAlt ()).isEmpty &&
         (naturalAlt false).isEmpty then none else some []
@@ -23082,7 +23170,7 @@ def compileAttempt (useFixed : Bool) (envs : List (Codes × Nat)) (c : CState) (
       | [] => tryFlex e
     let labelled : M (List Nat × List Nat) :=
       match parts with
-      | [] => tryNested ⟨E.prose, []⟩
+      | [] => if grouped then do last (← get) (definitions reworded ++ naturalAlt true) ⟨E.prose, []⟩ else tryNested ⟨E.prose, []⟩
       | [(_, sn)] =>
         -- (where the words have to be grouped so: this reading, or that of another wording with the same grouping)
         if grouped then do
