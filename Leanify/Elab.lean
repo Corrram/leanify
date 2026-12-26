@@ -620,6 +620,12 @@ adjective of maps that is meant on a domain (`homomorphism`, `injective`) is abo
   /-- The letters of a result that stay bound as the index of a family which it defines (`n` after `For $n\ge1$ let $a_n=\frac1n$.`, `Compile.keepIndex`), with the
   environment and the definition: they mean every index of the family. -/
   ofDefs : List (Nat × Codes × Nat) := []
+  /-- The letters of a result for which its sentences give two ranges, that of a definition and another one (`Let $n\ge0$ be an integer. Let $a_n=\frac1n$ for
+  $n\ge5$.`, `Compile.keepIndex`, `Compile.fitIndices`), with the environment and the claim that did it (`noSentence`: a definition did): a later claim about such a
+  letter alone says itself which one it means. -/
+  twofold : List (Nat × Codes × Nat) := []
+  /-- The letters that the phrases of the sentence introduce, `n` of `for all $n\ge m$` (`Natural.phraseLetters`). -/
+  phrased : List Codes := []
   deriving Inhabited, Lean.ToExpr
 
 /-- The number of the first term of the sequence `x`: `1` after `Let $(x_n)_{n\ge1}$ be a sequence`, `0` where the text does not say it. -/
