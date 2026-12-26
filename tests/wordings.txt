@@ -2213,3 +2213,66 @@ Let $C$ be a category. Let $X\in C$. Let $Y\in C$. Let $f\colon Y\to X$ be a mor
 
 Let $G=(V,E)$ be a graph with $|V|=3$. Then $|V|>2$.
 = Let $G=(V,E)$ be a graph. Suppose that $|V|=3$. Then $|V|>2$.
+
+# Objects that a description determines
+
+#vocab types,numbers
+
+Let $x$ be an integer. If $x$ is the integer with $2x=4$, then $x>1$.
+= Let $x$ be an integer. If $x$ is an integer with $2x=4$ and $y=x$ for all integers $y$ with $2y=4$, then $x>1$.
+
+Let $x$ be an integer. If $x$ is the integer with $2x=4$, then $x>1$.
+~ Let $x$ be an integer. If $x$ is an integer with $2x=4$, then $x>1$.
+
+Let $G$ be a group, and let $H$ be a subgroup of $G$. If $H$ is the subgroup of $G$ of order $2$, then $H$ is normal in $G$.
+= Let $G$ be a group, and let $H$ be a subgroup of $G$. If $H$ is the only subgroup of $G$ of order $2$, then $H$ is normal in $G$.
+
+Let $G$ be a group, and let $H$ be a subgroup of $G$. If $H$ is the center of $G$, then $H$ is normal in $G$.
+= Let $G$ be a group, and let $H$ be a subgroup of $G$. If $H=Z(G)$, then $H$ is normal in $G$.
+
+$2$ and $3$ are the prime numbers less than $5$.
+= $2$ is a prime number less than $5$. $3$ is a prime number less than $5$. If $p$ is a prime number less than $5$, then $p=2$ or $p=3$.
+
+Let $R$ be an integral domain. Then $0$ and $1$ are the idempotent elements of $R$.
+= Let $R$ be an integral domain. Then $0$ is an idempotent element of $R$. Then $1$ is an idempotent element of $R$. If $x$ is an idempotent element of $R$, then $x=0$ or $x=1$.
+
+Let $S$ be a set of integers. If $S$ is the set of positive integers, then $1\in S$.
+= Let $S$ be a set of integers. If $S=\{n\in\mathbb{Z}:n>0\}$, then $1\in S$.
+
+Let $S$ be a set of integers. If $S$ is a set of positive integers, then $0\notin S$.
+~ Let $S$ be a set of integers. If $S$ is the set of positive integers, then $0\notin S$.
+
+Let $x$ be a real number with $x<-1$. Set $y\coloneqq x+1$, which is negative. Then $y^2>0$.
+= Let $x$ be a real number with $x<-1$. Set $y\coloneqq x+1$. Then $y$ is negative. Then $y^2>0$.
+
+#vocab types,numbers,realsets
+
+Let $S$ be the set of all integers $n$ with $n>1$, which is infinite. Then $2\in S$.
+= Let $S$ be the set of all integers $n$ with $n>1$. Then $S$ is infinite. Then $2\in S$.
+
+Let $n$ be an integer, which is even. Then $n^2$ is even.
+= Let $n$ be an even integer. Then $n^2$ is even.
+
+Let $G$ be a group and let $Z$ be the center of $G$, which is trivial. Then $xy=yx$ for all $x,y\in Z$.
+! give it a sentence of its own
+
+Let $n$ be an integer. Then $n$ is the integer.
+! the only
+
+Let $R$ be a commutative ring and let $I$ and $J$ be ideals of $R$. Then $IJ\subseteq I\cap J$.
+~ Let $R$ be a commutative ring and let $I$ and $J$ be subsets of $R$. Then $IJ\subseteq I\cap J$.
+
+Let $R$ be a commutative ring and let $I$ and $J$ be ideals of $R$. Then $IJ$ is an ideal of $R$.
+= Let $R$ be a commutative ring and let $I$ and $J$ be ideals of $R$. Then the product of the ideals $I$ and $J$ is an ideal of $R$.
+
+Let $K$ be a finite field with $1+1=0$. Then the order of $K$ is even.
+= Let $K$ be a finite field with $1_K+1_K=0_K$. Then the order of $K$ is even.
+
+Let $R$ be a ring. If $1=0$, then $x=y$ for all $x,y\in R$.
+= Let $R$ be a ring. If $1_R=0_R$, then $x=y$ for all $x,y\in R$.
+
+Let $K$ be a field. Then $1\ne0$.
+= Let $K$ be a field. Then $1_K\ne0_K$.
+
+Let $R$ and $S$ be rings. Then $1\ne0$.
+! write of which they are elements
