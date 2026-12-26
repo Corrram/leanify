@@ -160,9 +160,9 @@ def vocab : Vocab where
     .real ⟶ .real, .real ⟶ .real, .real ⟶ .real, .real ⟶ .real ⟶ .real, .real ⟶ .real ⟶ .real,
     .real ⟶ .real ⟶ .real, .real ⟶ .real, .real ⟶ .real ⟶ .real, .real ⟶ .real ⟶ .real,
     .real ⟶ .real ⟶ .real, .real ⟶ .real ⟶ .real, .real ⟶ .real ⟶ .real, .real ⟶ .real, .real ⟶ .real ⟶ .real, .real ⟶ .real ⟶ .real, .real ⟶ .real ⟶ .real, .real ⟶ .real ⟶ .real, .real ⟶ .real, .real ⟶ .real, .real ⟶ .real ⟶ .prop, .real ⟶ .real ⟶ .real, .real ⟶ .real ⟶ .real, .real ⟶ .real, .real ⟶ .real ⟶ .prop]
-  constNames := [w!"\\varphi", w!"\\mu", w!"\\tau", w!"\\sigma_{#1}(#2)", w!"\\pi", w!"\\operatorname{p}",
+  constNames := [w!"\\varphi", w!"\\mu", w!"\\tau", w!"\\sigma_{#1}(#2)", w!"\\pi", w!"p_{#}",
     w!"\\omega", w!"\\Omega", w!"\\nu_{#1}(#2)", w!"\\operatorname{ord}_{#2}(#1)", w!"\\operatorname{s}_{#1}(#2)",
-    w!"\\operatorname{primorial}(#)", w!"\\left(\\frac{#1}{#2}\\right)", w!"\\operatorname{A}(#1,#2)",
+    w!"\\operatorname{primorial}(#)", w!"\\left(\\frac{#1}{#2}\\right)_{\\mathrm{J}}", w!"\\operatorname{A}(#1,#2)",
     w!"\\operatorname{log}_{#1}(#2)", w!"\\operatorname{clog}_{#1}(#2)", w!"\\pi'", w!"\\operatorname{aliquot}",
     w!"\\operatorname{properDivisors}", w!"\\operatorname{P}^{+}", w!"\\operatorname{lcmUpto}", w!"\\operatorname{root}_{#1}(#2)",
     w!"\\operatorname{gcdA}(#1,#2)", w!"\\operatorname{gcdB}(#1,#2)", w!"\\operatorname{abundancy}",

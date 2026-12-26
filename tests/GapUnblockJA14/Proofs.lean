@@ -23,6 +23,6 @@ theorem proof4 : obligation4 := ⟨True.intro, by
 theorem proof5 : obligation5 := ⟨True.intro, by
   unfold claim5; rintro X R _ f x y p q ⟨rfl, rfl⟩; simp⟩
 theorem proof6 : obligation6 := ⟨True.intro, by
-  unfold claim6; rintro X A _ x a p ⟨h, rfl⟩; exact FreeCommRing.isSupported_of.2 h⟩
+  unfold claim6; rintro X x a p ⟨h, rfl⟩; exact FreeCommRing.isSupported_of.2 h⟩
 
 end GapUnblockJA14.Proofs

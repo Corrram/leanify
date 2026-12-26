@@ -341,7 +341,7 @@
    "claims": [6]}],
  "notDefined": [],
  "namespace": "GapUnblockJA1",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapUnblockJA1.Proofs",
  "definitions": [],
  "claims":
@@ -485,20 +485,20 @@
    "status": "companion",
    "sentence": 25,
    "satisfiable":
-   "∃ S inst R inst_1 A inst_2 inst_3 G inst_4 t, IsRingHom t ∧ ∃ a, IsMonoidHom a ∧ ∃ b p, p = (MonoidAlgebra.of R G) b",
+   "∃ R inst A inst_1 inst_2 G inst_3 s, IsMonoidHom s ∧ ∃ t a, a = (MonoidAlgebra.of R G) t",
    "role": "statement",
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{CommRing}(Y)\\Rightarrow \\forall Z\\in \\mathrm{Type},\\ \\operatorname{Ring}(Z)\\land \\operatorname{Algebra}(Y)(Z)\\Rightarrow \\forall S\\in \\mathrm{Type},\\ \\operatorname{Group}(S)\\Rightarrow \\forall t\\in Y\\to X\\text{ with }\\operatorname{RingHom}(t),\\ \\forall a\\in S\\to Z\\text{ with }\\operatorname{MonoidHom}(a),\\ \\forall b\\in S,\\ \\forall p\\in \\operatorname{JAMonAlg}(S)(Y)\\text{ with }p=\\operatorname{JAMonAlgOf}(b),\\ \\operatorname{JAMonAlgLift}(p)(a)=a(b)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{Ring}(Y)\\land \\operatorname{Algebra}(X)(Y)\\Rightarrow \\forall Z\\in \\mathrm{Type},\\ \\operatorname{Group}(Z)\\Rightarrow \\forall s\\in Z\\to Y\\text{ with }\\operatorname{MonoidHom}(s),\\ \\forall t\\in Z,\\ \\forall a\\in \\operatorname{JAMonAlg}(Z)(X)\\text{ with }a=\\operatorname{JAMonAlgOf}(t),\\ \\operatorname{JAMonAlgLift}(a)(s)=s(t)",
    "rank": 0,
    "premises": [],
    "note": "",
    "module": "GapUnblockJA1.Proofs",
    "meaningful":
-   "∀ (S : Type) [inst : CommRing S] (R : Type) [inst_1 : CommRing R] (A : Type) [inst_2 : Ring A] [Algebra R A] (G : Type)\n  [inst_4 : Group G] (t : R → S),\n  IsRingHom t → ∀ (a : G → A), IsMonoidHom a → ∀ (b : G) (p : JAMonAlg G R), p = (MonoidAlgebra.of R G) b → ∃ φ, ⇑φ = a",
+   "∀ (R : Type) [inst : CommRing R] (A : Type) [inst_1 : Ring A] [Algebra R A] (G : Type) [inst_3 : Group G] (s : G → A),\n  IsMonoidHom s → ∀ (t : G) (a : JAMonAlg G R), a = (MonoidAlgebra.of R G) t → ∃ φ, ⇑φ = s",
    "lean":
-   "∀ (S : Type) [inst : CommRing S] (R : Type) [inst_1 : CommRing R] (A : Type) [inst_2 : Ring A] [inst_3 : Algebra R A]\n  (G : Type) [inst_4 : Group G] (f : R → S),\n  IsRingHom f →\n    ∀ (p : G → A),\n      IsMonoidHom p →\n        ∀ (g : G) (x : JAMonAlg G R),\n          x = (MonoidAlgebra.of R G) g → (if h : ∃ φ, ⇑φ = p then ((MonoidAlgebra.lift R A G) h.choose) x else 0) = p g",
+   "∀ (R : Type) [inst : CommRing R] (A : Type) [inst_1 : Ring A] [inst_2 : Algebra R A] (G : Type) [inst_3 : Group G]\n  (f : G → A),\n  IsMonoidHom f →\n    ∀ (g : G) (x : JAMonAlg G R),\n      x = (MonoidAlgebra.of R G) g → (if h : ∃ φ, ⇑φ = f then ((MonoidAlgebra.lift R A G) h.choose) x else 0) = f g",
    "justification": "GapUnblockJA1.Proofs.proof6",
    "index": 6,
    "hypothesesOf": 6,

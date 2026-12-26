@@ -9,6 +9,8 @@ The tests are modules of scripts/wordings:
     connectives   statements made of statements: the readings are evaluated in small models
     groupings     three and four statements with every joining word, `either`, and commas: which of them belong together
     phrases       noun phrases as subjects: the readings are evaluated in small models
+    descriptions  an object given by a description with a condition (`the smallest positive integer with …`): the value of the definition and
+                  the claims are evaluated in small models
     quantifiers   quantifier phrases, against their plain forms
     orders        two quantifiers in one statement hold in the order of its words
     seconds       a second statement that does not name the object of the first one is not about it (`…, and $B$ is empty`)
@@ -26,6 +28,8 @@ The tests are modules of scripts/wordings:
     displays      three and four statements, some of them in one display with the words between them: the layout does not change what they say
     again         a letter in force that a range or a subject introduces again: a comma parts the statements, `such that` and `satisfies` govern
                   theirs, and every other sentence with a statement beside the phrase that names the letter is refused
+    ranges        a letter without a domain ranges over the values at which its terms exist, wherever they stand (`If $f(x)=f(y)$, then $x=y$.`);
+                  a letter that a phrase introduces is its own (`If there is an integer $k>m$, then $k>0$.` is refused)
 
 A sentence is `right` or `unread` (Leanify does not read it, and says so; a sentence with two meanings has to be unread). Anything
 else is an error, which is printed with the reading: `wrong` (read with another meaning), `guess` (read although it has two
@@ -49,6 +53,7 @@ TESTS = [
     "connectives",
     "groupings",
     "phrases",
+    "descriptions",
     "quantifiers",
     "orders",
     "seconds",
@@ -64,6 +69,7 @@ TESTS = [
     "layout",
     "displays",
     "again",
+    "ranges",
 ]
 COUNTS = os.path.join(ROOT, "tests", "wordings-counts.json")
 SHOWN = 20  # errors printed for each test

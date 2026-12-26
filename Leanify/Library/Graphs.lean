@@ -149,7 +149,7 @@ def vocab : Vocab where
     w!"\\operatorname{Hamiltonian}", w!"K_{#}", w!"C_{#}", w!"P_{#}", w!"\\overline{K_{#}}", w!"K_{#1,#2}",
     w!"\\overline{#}", w!"\\operatorname{Reachable}", w!"\\operatorname{Colorable}", w!"\\operatorname{Eulerian}",
     w!"\\operatorname{EulerTrail}", w!"\\operatorname{HamiltonianPath}", w!"\\operatorname{OddCycle}",
-    w!"\\lvert V_{\\mathrm{odd}}(#)\\rvert", w!"\\lvert\\{v:\\deg(v)=#1\\}\\rvert",
+    w!"\\lvert V_{\\mathrm{odd}}(#)\\rvert", w!"\\lvert\\{v\\in V(#2):\\deg(v)=#1\\}\\rvert",
     w!"\\operatorname{SpanningSub}", w!"\\sum_{v\\in V(#)}\\deg(v)",
     w!"\\chi_{\\mathrm{lin}}(#)", w!"\\chi_{\\mathrm{cen}}(#)"]
   constLean := [w!"Leanify.Graphs.IsVertex", w!"Leanify.Graphs.numVertices", w!"Leanify.Graphs.numEdges",

@@ -2606,7 +2606,7 @@
    "endLine": 362,
    "endColumn": 279,
    "column": 1}],
- "notDefined": ["semi - cutting simplex"],
+ "notDefined": [],
  "namespace": "SemiCutting",
  "leanify": "0.16.0",
  "justifications": "SemiCutting.Proofs",
