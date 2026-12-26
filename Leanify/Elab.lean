@@ -3287,6 +3287,11 @@ structure ValueDomain where
   base : ValueBase
   conds : List MT := []
 
+/-- Dots as a term of a list, `\max\{x_1,\dots,x_n\}`. -/
+def dotsTerm : MT → Bool
+  | .id n => [w!"\\dots", w!"\\ldots", w!"\\cdots", w!"\\dotsc", w!"\\dotsb", w!"\\dotso"].contains n
+  | _ => false
+
 /-- The exponent mentions an index. -/
 def indexExp (e : MT) : Bool := (mtIds 32 e).any Math.isIndexName
 
@@ -5286,12 +5291,14 @@ def productTerm (T : Scope → PF → MT → M (Tm × Ty)) (sc : Scope) (pf : PF
             fail E.finding (w!"$" ++ k ++ w!"$ is a sequence: write the relation of its terms ($" ++ k ++ w!"_n>0$ for all $n$)")
   | _ => pure ()
   match m with
-  | .app (.id h) [_] =>
+  | .app (.id h) [a] =>
     if h == w!"@twosigns" then
       fail E.finding w!"the signs $\\pm$ do not say here whether one of the two statements holds or both do: write them out ($x=1$ or $x=-1$)"
     if h == w!"@labelside" then
       fail E.finding w!"a numeral alone in parentheses can be a number, the label of a statement or the ideal that the number generates: write the number without parentheses, a statement by its reference ($\\eqref{…}$), an ideal in words"
     if h == w!"@slashmul" then
+      -- (`\mathbb{Z}/p\mathbb{Z}`)
+      if let .div (.id z) _ := a then if z == w!"\\mathbb{Z}" then fail E.finding finiteField
       fail E.finding w!"a product after a slash does not say what is below it: write $x/(2y)$ or $\\frac{x}{2y}$, or $\\frac{x}{2}y$"
     if h == w!"@openarg" then
       fail E.finding w!"a function name before a product does not say what it applies to: write $\\log(xy)$ or $(\\log x)y$"
@@ -6501,8 +6508,13 @@ def term : Nat → Scope → PF → MT → M (Tm × Ty)
       let a ← asReal (← term f sc pf x); let b ← asReal (← term f sc pf y)
       pure (.app (.app (.prim .max) a) b, .real)
     -- `\min\{a,b,c\}` is `\min\{\min\{a,b\},c\}`
-    | .minm (x :: y :: z :: rest) => term f sc pf (.minm (.minm [x, y] :: z :: rest))
-    | .maxm (x :: y :: z :: rest) => term f sc pf (.maxm (.maxm [x, y] :: z :: rest))
+    -- (`\max\{x_1,\dots,x_n\}`: the terms between the dots are written with their index)
+    | .minm (x :: y :: z :: rest) => do
+      if (y :: z :: rest).any dotsTerm then fail E.undefined w!"\\min\\dots"
+      term f sc pf (.minm (.minm [x, y] :: z :: rest))
+    | .maxm (x :: y :: z :: rest) => do
+      if (y :: z :: rest).any dotsTerm then fail E.undefined w!"\\max\\dots"
+      term f sc pf (.maxm (.maxm [x, y] :: z :: rest))
     -- `v(s-v)^2`: a number before parentheses is a factor, and the exponent is the factor's
     -- (`(v(s-v))^2`: the exponent is of what the parentheses hold, `Math.bracketed`)
     | .sup (.app (.id [64, 112, 97, 114, 101, 110]) [x]) e => supTerm f sc pf x e
@@ -8176,6 +8188,12 @@ where
             set st1
             pure none
           if let some res := r then return res
+      -- a family of the article with a numeral above its letter (`T^0_q`, that is, `T_q^0`)
+      if let (.sub (.id k) i, .num n) := (b, e) then
+        if let some (h, g) := ← lookupGlob (k ++ w!"^" ++ (Nat.toDigits 10 n).map Char.toNat) then
+          if g.family then
+            let (h0, ty0, doms0) ← withImplicit sc h g
+            return ← applyAll h0 ty0 doms0 [← term f sc none i]
       -- a family written with a superscript (`\gamma^T`)
       let fam ← match b, e with
         | .id k, .id d => if d == w!"\\top" || d == w!"\\perp" then pure none else lookupGlob (k ++ w!"^")
@@ -8223,6 +8241,9 @@ where
           let x ← term f sc pf b
           applyAll (.glob h) g.ty g.doms [x]
         else do
+          -- (`x^+`, `x^*` that nothing defines: a name of its own)
+          if [[42], [43], [45]].contains d then
+            fail E.undefined (((symKey b).map (· ++ w!"^" ++ d)).getD d)
           let a ← asReal (← term f sc pf b)
           let p ← asReal (← term f sc pf e)
           powTm a p (!quotientExp e && (indexExp e || (mtIds 32 e).any (← get).letters.contains))
@@ -8365,7 +8386,8 @@ where
         | some (h, gl) =>
           if !gl.family then fail E.unsupported k
           let a ← term g sc none i
-          applyAllD (.glob h) gl.ty gl.doms [a]
+          let (h0, ty0, doms0) ← withImplicit sc h gl
+          applyAllD h0 ty0 doms0 [a]
         | none =>
           -- (`q_n'(x)` of a family that the article defines without a `q'` of its own: the
           -- derivative of its member, a function)

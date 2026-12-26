@@ -396,6 +396,10 @@ def go : Nat → List PTok → St → St
       else if !t.math && !s.tfae && endsAfter ts && !abbrevBefore s.cur && !followingIntro s.cur then
         go f ts (flush { s with cur := t :: s.cur })
       else go f ts { s with cur := t :: s.cur }
+    -- (a question ends as a sentence does. No form reads one: it claims nothing)
+    | .punct 63 =>
+      if !t.math && !s.tfae && endsAfter ts then go f ts (flush { s with cur := t :: s.cur })
+      else go f ts { s with cur := t :: s.cur }
     | _ => go f ts { s with cur := t :: s.cur }
 
 end Segment

@@ -407,8 +407,9 @@ def initArticle (path : System.FilePath) (opts : List String) : IO UInt32 := do
   let some { vocab := V, doc := d, .. } := readArticle V lines
     | IO.eprintln s!"{path}: error: the article could not be read (no \\begin\{document}, or unbalanced math)"; pure 1
   let pin := sourcePin contents
-  let cs := V.constNames.map Codes.toString
-  let gs := d.globNames
+  let cs := V.printNames
+  let gs := d.printNames
+  let symbols := d.globNames
   let nsParts := ns.splitOn "."
   let fieldList := String.intercalate ", " (fs.map fun f => s!"\"{f}\"")
   let vocabImport := if selected then "import Leanify.Library.Fields\n"
@@ -455,7 +456,7 @@ set_option maxHeartbeats 0
 #leanify_semantics {ns} \"{relArticle}\"{modelWith}
 "
   let defStubs := (List.range d.values.length).map fun i =>
-    let sym := gs.getD i ""
+    let sym := symbols.getD i ""
     let what := if sym == defName d i || sym.isEmpty then s!"`{defName d i}`" else s!"`{defName d i}` (`{sym}`)"
     s!"/-- Definition {i}: {what} is well defined. -/
 theorem defined{i} : wellDefined{i} := by
