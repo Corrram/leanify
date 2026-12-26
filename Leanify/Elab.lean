@@ -2928,39 +2928,62 @@ def onlyNumerals : Nat → MT → Bool
     | .app (.id p) [x] => p == w!"@paren" && onlyNumerals f x
     | _ => false
 
-/-- A formula that consists of numerals (`1+1`, `(-1)^2`, `\frac12`), with each of them as an element of the `k`-th type of the article; an exponent stays
-a number. -/
-def numeralsAt (k : Nat) : Nat → MT → Option MT
+/-- A formula that consists of numerals (`1+1`, `(-1)^2`, `\frac12`), with `mk n` for the numeral `n`; an exponent stays a number. -/
+def numeralsAs (mk : Nat → MT) : Nat → MT → Option MT
   | 0, _ => none
   | f + 1, m => match m with
-    | .num n => some (.app (.id numeralMark) [.num n, .num k])
-    | .add x y => do some (.add (← numeralsAt k f x) (← numeralsAt k f y))
-    | .minus x y => do some (.minus (← numeralsAt k f x) (← numeralsAt k f y))
-    | .mul x y => do some (.mul (← numeralsAt k f x) (← numeralsAt k f y))
-    | .div x y => do some (.div (← numeralsAt k f x) (← numeralsAt k f y))
-    | .frac x y => do some (.frac (← numeralsAt k f x) (← numeralsAt k f y))
-    | .neg x => (numeralsAt k f x).map .neg
-    | .sup x e => if onlyNumerals f e then (numeralsAt k f x).map fun x => .sup x e else none
-    | .app (.id p) [x] => if p == w!"@paren" then (numeralsAt k f x).map fun x => .app (.id p) [x] else none
+    | .num n => some (mk n)
+    | .add x y => do some (.add (← numeralsAs mk f x) (← numeralsAs mk f y))
+    | .minus x y => do some (.minus (← numeralsAs mk f x) (← numeralsAs mk f y))
+    | .mul x y => do some (.mul (← numeralsAs mk f x) (← numeralsAs mk f y))
+    | .div x y => do some (.div (← numeralsAs mk f x) (← numeralsAs mk f y))
+    | .frac x y => do some (.frac (← numeralsAs mk f x) (← numeralsAs mk f y))
+    | .neg x => (numeralsAs mk f x).map .neg
+    | .sup x e => if onlyNumerals f e then (numeralsAs mk f x).map fun x => .sup x e else none
+    | .app (.id p) [x] => if p == w!"@paren" then (numeralsAs mk f x).map fun x => .app (.id p) [x] else none
     | _ => none
 
-/-- A formula about numbers that consists of numerals, some of them between the bars of a norm (`\|1\|`, `2\|1+1\|`), with those between the bars as elements
-of the `k`-th type of the article. -/
-def normsAt (k : Nat) : Nat → MT → Option MT
+/-- A numeral as an element of the `k`-th type of the article. -/
+def numeralAs (k n : Nat) : MT := .app (.id numeralMark) [.num n, .num k]
+
+/-- A formula about numbers that consists of numerals, some of them between the bars of a norm (`\|1\|`, `2\|1+1\|`), with `mk n` for a numeral `n` between
+the bars. -/
+def normsAs (mk : Nat → MT) : Nat → MT → Option MT
   | 0, _ => none
   | f + 1, m => match m with
     | .num n => some (.num n)
-    | .add x y => do some (.add (← normsAt k f x) (← normsAt k f y))
-    | .minus x y => do some (.minus (← normsAt k f x) (← normsAt k f y))
-    | .mul x y => do some (.mul (← normsAt k f x) (← normsAt k f y))
-    | .div x y => do some (.div (← normsAt k f x) (← normsAt k f y))
-    | .frac x y => do some (.frac (← normsAt k f x) (← normsAt k f y))
-    | .neg x => (normsAt k f x).map .neg
-    | .sup x e => if onlyNumerals f e then (normsAt k f x).map fun x => .sup x e else none
+    | .add x y => do some (.add (← normsAs mk f x) (← normsAs mk f y))
+    | .minus x y => do some (.minus (← normsAs mk f x) (← normsAs mk f y))
+    | .mul x y => do some (.mul (← normsAs mk f x) (← normsAs mk f y))
+    | .div x y => do some (.div (← normsAs mk f x) (← normsAs mk f y))
+    | .frac x y => do some (.frac (← normsAs mk f x) (← normsAs mk f y))
+    | .neg x => (normsAs mk f x).map .neg
+    | .sup x e => if onlyNumerals f e then (normsAs mk f x).map fun x => .sup x e else none
     | .app (.id p) [x] =>
-      if p == w!"@norm" then (numeralsAt k f x).map fun x => .app (.id p) [x]
-      else if p == w!"@paren" then (normsAt k f x).map fun x => .app (.id p) [x] else none
+      if p == w!"@norm" then (numeralsAs mk f x).map fun x => .app (.id p) [x]
+      else if p == w!"@paren" then (normsAs mk f x).map fun x => .app (.id p) [x] else none
     | _ => none
+
+/-- Whether a formula has a quotient. -/
+def hasQuotient : Nat → MT → Bool
+  | 0, _ => false
+  | f + 1, m => (match m with | .div _ _ | .frac _ _ => true | _ => false) || (MT.children m).any (hasQuotient f)
+
+/-- The type that the subscript of a numeral names, `K` in `1_K`. -/
+def subscriptType (sc : Scope) : Nat → MT → Option Nat
+  | 0, _ => none
+  | f + 1, m => match m with
+    | .sub (.num _) (.id r) => (match lookupLocal sc r with | some (_, .kind k) => some k | _ => none)
+    | m => (MT.children m).findSome? (subscriptType sc f)
+
+/-- The names of a formula outside exponents and the subscripts of numerals. -/
+def baseNames : Nat → MT → List Codes
+  | 0, _ => []
+  | f + 1, m => match m with
+    | .id n => [n]
+    | .sub (.num _) (.id _) => []
+    | .sup x _ => baseNames f x
+    | m => (MT.children m).flatMap (baseNames f)
 
 /-- Whether a formula has the bars of a norm. -/
 def hasNorm : Nat → MT → Bool
@@ -2996,6 +3019,31 @@ def isRingType (k : Nat) : M Bool := do
   set st
   pure ok
 
+/-- A relation between formulas that consist of numerals, with `mk n` for a numeral `n`; where there are the bars of a norm, for one between them. -/
+def relationAs (mk : Nat → MT) (x : MT) (rest : List (Rel × MT)) : Option MT := do
+  let sides := x :: rest.map (·.2)
+  match ← sides.mapM (if sides.any (hasNorm 16) then normsAs mk 32 else numeralsAs mk 32) with
+  | y :: ys => some (.chain y ((rest.map (·.1)).zip ys))
+  | [] => none
+
+/-- The types among `types` in which such a relation has a meaning. -/
+def fittingTypes (tm : MT → M (Tm × Ty)) (types : List Nat) (x : MT) (rest : List (Rel × MT)) : M (List Nat) := do
+  let st0 ← get
+  types.filterM fun k => do
+    let some m := relationAs (numeralAs k) x rest | pure false
+    let ok ← tryCatch (do discard <| tm m; pure true) fun _ => pure false
+    set st0
+    pure ok
+
+/-- The finding about `0` and `1` in a lattice. -/
+def boundsFinding (k : Nat) : M Codes := do
+  pure (w!"$0$ and $1$ can be the least and the greatest element of " ++ (← tyName (.tvar k)) ++ w!", and in this formula they are numbers: write the two elements with letters that a sentence introduces (Let $a$ be the least element of $L$.)")
+
+/-- The numeral `n` as an element of the `k`-th type, `1_K`. -/
+def numeralIn (n k : Nat) : M Tm := tryCatch (numeralAt (.num n) k) fun (e : Err) => do
+  if n ≤ 1 && (← method (.tvar k) .le).isSome then fail E.finding (← boundsFinding k)
+  throw e
+
 /-- A relation between formulas that consist of numerals (`1+1=0`, `1\ne0`, `\|1\|=1`) where the text has bound types: a statement about the elements of the
 one type in which it has a meaning, and in a condition behind the noun phrase of a type (`a field with $1+1=0$`, `St.numeralsOf`) about those of that type.
 `none`: a statement about numbers. -/
@@ -3005,20 +3053,12 @@ def typedNumerals (tm : MT → M (Tm × Ty)) (sc : Scope) (x : MT) (rest : List 
   if !(rest.all fun (r, _) => [Rel.eq, .ne, .le, .lt, .ge, .gt].contains r) then return none
   let sides := x :: rest.map (·.2)
   let bars := sides.any (hasNorm 16)
-  let at_ (k : Nat) : Option MT := do
-    match ← sides.mapM (if bars then normsAt k 32 else numeralsAt k 32) with
-    | y :: ys => some (.chain y ((rest.map (·.1)).zip ys))
-    | [] => none
+  let at_ (k : Nat) : Option MT := relationAs (numeralAs k) x rest
   if (at_ 0).isNone then return none
   let types ← match st0.numeralsOf with
     | some k => pure [k]
     | none => typesOfText sc
-  let fits ← types.filterM fun k => do
-    let some m := at_ k | pure false
-    let ok ← tryCatch (do discard <| tm m; pure true) fun _ => pure false
-    set st0
-    pure ok
-  match fits with
+  match ← fittingTypes tm types x rest with
   | [k] => do
     -- (the letter of the type is one that the formula is about: a claim is read with the variables that it names)
     if !(sc.any fun ((_, t) : Local) => t == .kind k) then
@@ -3031,7 +3071,15 @@ def typedNumerals (tm : MT → M (Tm × Ty)) (sc : Scope) (x : MT) (rest : List 
     if bounds then
       for k in types do
         if (← method (.tvar k) .le).isSome && !(← isRingType k) then
-          fail E.finding (w!"$0$ and $1$ can be the least and the greatest element of " ++ (← tyName (.tvar k)) ++ w!", and in this formula they are numbers: write the two elements with letters that a sentence introduces (Let $a$ be the least element of $L$.)")
+          fail E.finding (← boundsFinding k)
+    -- (`Let $K$ be a field. Then $\frac10=0$.`, `… Then $\|1\|=1$.`: what has no meaning in `K` is meant there all the same)
+    if bars || (sides.any (hasQuotient 16) && rest.all fun (r, _) => r == .eq || r == .ne) then
+      for k in types do
+        if ← isRingType k then
+          let r ← tyName (.tvar k)
+          if bars then
+            fail E.finding (w!"these bars would be the absolute value of a number, and they can be a norm of " ++ r ++ w!", which the text does not have here: say in words what is meant")
+          fail E.finding (w!"these numerals can be elements of " ++ r ++ w!", and the quotient has no meaning there: state it without a quotient, or, if it is about numbers, before " ++ r ++ w!" is introduced")
     match st0.numeralsOf with
     | some k => fail E.finding (w!"this condition on " ++ (← tyName (.tvar k)) ++ w!" consists of numerals that are no elements of " ++ (← tyName (.tvar k)) ++ w!", so it says nothing of it: leave it out, or say what is meant in words")
     | none => return none
@@ -3041,15 +3089,38 @@ def typedNumerals (tm : MT → M (Tm × Ty)) (sc : Scope) (x : MT) (rest : List 
     let r := (((st0.tyVars[a]?).map (·.1)).getD [])
     fail E.finding (w!"these numerals can be elements of " ++ na ++ w!" and of " ++ nb ++ w!": write of which they are elements as a subscript of one of them ($1_{" ++ r ++ w!"}\\ne0$)")
 
+/-- A formula in which the relations between numerals say whose elements these are, `1_K+1_K=0_K` for `1+1=0`, where that is one type of the text now. The text may
+introduce another type with such elements behind it. -/
+def withSubscripts (tm : MT → M (Tm × Ty)) (sc : Scope) : Nat → MT → M MT
+  | 0, m => pure m
+  | f + 1, m => do
+    match m with
+    | .chain x rest =>
+      let st0 ← get
+      if st0.tyVars.isEmpty || (relationAs (numeralAs 0) x rest).isNone then return m
+      match ← fittingTypes tm (← typesOfText sc) x rest with
+      | [k] => match st0.tyVars[k]? with
+        | some (r, _) => pure ((relationAs (fun n => .sub (.num n) (.id r)) x rest).getD m)
+        | none => pure m
+      | _ => pure m
+    | .land a b => return .land (← withSubscripts tm sc f a) (← withSubscripts tm sc f b)
+    | .lor a b => return .lor (← withSubscripts tm sc f a) (← withSubscripts tm sc f b)
+    | .limp a b => return .limp (← withSubscripts tm sc f a) (← withSubscripts tm sc f b)
+    | .liff a b => return .liff (← withSubscripts tm sc f a) (← withSubscripts tm sc f b)
+    | .lnot a => return .lnot (← withSubscripts tm sc f a)
+    | m => pure m
+
 /-- An equation about numbers alone that can be meant in a ring: `n\cdot1=0`, with a ring in force, and any one behind the noun phrase of a ring
-(`a field with $p=0$`). -/
+(`a field with $p=0$`) or with a numeral that says so (`p=0_K`). -/
 def numbersInRing (sc : Scope) (x : MT) (rest : List (Rel × MT)) : M Unit := do
   let st0 ← get
   if st0.tyVars.isEmpty || !(rest.all fun (r, _) => r == .eq || r == .ne) then return
   let sides := x :: rest.map (·.2)
   let times := sides.any (timesOne 16)
-  if !times && st0.numeralsOf.isNone then return
-  let names := ((sides.flatMap (MT.names 32)).filter fun n => n.head? != some 64).eraseDups
+  let marked := sides.findSome? (subscriptType sc 16)
+  if !times && st0.numeralsOf.isNone && marked.isNone then return
+  let names := ((sides.flatMap (if marked.isSome then baseNames 32 else MT.names 32)).filter fun n => n.head? != some 64).eraseDups
+  if names.isEmpty then return
   let mut numbers := true
   for n in names do
     let isNumber ← match lookupLocal sc n with
@@ -3057,7 +3128,7 @@ def numbersInRing (sc : Scope) (x : MT) (rest : List (Rel × MT)) : M Unit := do
       | none => pure ((← lookupGlob n).any fun (_, g) => g.ty == .real)
     if !isNumber then numbers := false
   if !numbers then return
-  let types ← match st0.numeralsOf with
+  let types ← match marked.orElse fun _ => st0.numeralsOf with
     | some k => pure [k]
     | none => typesOfText sc
   for k in types do
@@ -6575,7 +6646,7 @@ def term : Nat → Scope → PF → MT → M (Tm × Ty)
         return (.guard finite (.app (.app (.prim p) s) lam), .real)
     -- (a numeral as an element of a type: `1_R`, and in a formula of numerals, `typedNumerals`)
     if let .sub (.num n) (.id r) := m then
-      if let some (_, .kind k) := lookupLocal sc r then return (← numeralAt (.num n) k, .tvar k)
+      if let some (_, .kind k) := lookupLocal sc r then return (← numeralIn n k, .tvar k)
     if let .app (.id p) [.num n, .num k] := m then
       if p == numeralMark then return (← numeralAt (.num n) k, .tvar k)
     match m with

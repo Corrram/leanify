@@ -12539,27 +12539,44 @@ def weSay (subj : List Chunk) (phrase : List Codes) (o : List Chunk) (cond : MT)
 
 /-- `let $S$ denote the class of Ns, that is, NP`: `S` is the class described by
 the noun phrase `NP`, and `N` (singular) names it. -/
-def defClass (sym : MT) (plural : List Codes) (np : List Chunk) : M (List Nat × List Nat) := do
+def defClass (c : SentCtx) (sym : MT) (plural : List Codes) (np : List Chunk) : M (List Nat × List Nat) := do
   let key ← match sym with | .id k => pure k | _ => fail E.unsupported
   -- without `that is, NP`, the class is a noun of the vocabulary
   modify fun st => { st with strongConds := plural.isEmpty }
   let st0 ← get
-  -- (a gloss that is not read, `that is, distribution functions on $[0,1]^2$ with uniform
-  -- marginals, and we refer to …`, when the class itself is a noun of the vocabulary: the
-  -- noun is the definition)
-  let b ← tryCatch (nounPhrase (if np.isEmpty then plural.map Chunk.w else np)) fun e => do
-    if np.isEmpty || plural.isEmpty then throw e
-    set { st0 with strongConds := false }
-    tryCatch (nounPhrase (plural.map Chunk.w)) fun _ => throw e
+  -- (behind the gloss, `…, and we refer to the literature for background`)
+  let ends := (List.range np.length).find? fun i => (punct 44 (np.drop i) >>= kw [w!"and", w!"we", w!"refer"]).isSome && !(np.drop i).any fun ch => match ch with | .m _ | .d _ _ => true | _ => false
+  let np := match ends with | some i => np.take i | none => np
+  let read (cs : List Chunk) : M (Except Err (BindInfo × St)) := do
+    set { st0 with strongConds := plural.isEmpty }
+    tryCatch (do let b ← nounPhrase cs; pure (.ok (b, ← get))) fun e => pure (.error e)
+  -- (`that is, NP` says what the words before it say, which may be a noun of the vocabulary: `the class of copulas, that is, distribution functions on $[0,1]^2$ with
+  -- uniform marginals`. A gloss that says anything else is a statement about the class, and one that is not read stops the sentence)
+  let conjuncts (b : BindInfo) : List Tm := match b.pred with
+    | some (.lam _ _ p) => ((Tm.conjuncts (Notation.headBeta 64 p)).flatMap fun q => Tm.conjuncts (Notation.headBeta 64 q)).filter (· != .tt)
+    | some p => [p]
+    | none => []
+  let (b, claim) : BindInfo × Option Tm ← if np.isEmpty || plural.isEmpty then do
+      let b ← nounPhrase (if np.isEmpty then plural.map Chunk.w else np)
+      pure (b, none)
+    else match ← read (plural.map Chunk.w), ← read np with
+      | .error _, .error e => throw e
+      | .error _, .ok (g, stG) => do set stG; pure (g, none)
+      | .ok (n, stN), .error e => do
+        if !n.name.isEmpty then throw e
+        set stN
+        fail E.final w!"the words after `that is` are not read, and they say what the class is: leave them out, or define the class by them alone"
+      | .ok (n, stN), .ok (g, stG) => do
+        if n.ty != g.ty then
+          fail E.final w!"the words after `that is` describe other objects than the words before them: leave out one of the two descriptions"
+        let (p, q) := (conjuncts n, conjuncts g)
+        let same := p.all q.contains && q.all p.contains
+        let whole : Tm := .all n.ty (.iff (holdsAt (n.pred.map (shift 1 0)) (.loc 0)) (holdsAt (g.pred.map (shift 1 0)) (.loc 0)))
+        -- (a gloss with a variable: the noun is the definition)
+        if g.name.isEmpty then do set stG; pure (g, if same then none else some whole) else do set stN; pure (n, if same then none else some whole)
   modify fun st => { st with strongConds := false }
   -- (a noun phrase with a variable describes the members: `the class of functions
-  -- $f:[0,1]\to\mathbb{R}$ with $φ$`; the class then has its symbol only)
-  -- (`the set of couplings, that is, probability measures $\gamma$ on $[0,1]^2$ with …`: a
-  -- gloss with a variable, for a class that is a noun of the vocabulary)
-  let b ← if !b.name.isEmpty && !plural.isEmpty then
-      tryCatch (do set st0; nounPhrase (plural.map Chunk.w)) fun _ => fail E.unsupported b.name
-    else pure b
-  if !b.name.isEmpty && !plural.isEmpty then fail E.unsupported b.name
+  -- $f:[0,1]\to\mathbb{R}$ with $φ$`)
   let p := b.pred.getD (.lam b.ty .tt .tt)
   let i ← addGlob ⟨key, .fn b.ty .prop, [none], false, 1⟩ p
   if plural.isEmpty then return ([i], [])
@@ -12573,7 +12590,9 @@ def defClass (sym : MT) (plural : List Codes) (np : List Chunk) : M (List Nat ×
   set st1
   let names := if last == sing || said.getD (!np.isEmpty) then [sing, last].eraseDups else [sing]
   modify fun st => { st with nouns := st.nouns ++ names.map (·, i), classes := st.classes ++ [(plural, i)] }
-  pure ([i], [])
+  match claim with
+  | some q => do pure ([i], [← emit c q []])
+  | none => pure ([i], [])
 
 /-! ## Inline definitions and notions -/
 
@@ -15991,22 +16010,64 @@ def saysWhich (p : Tm) : Bool :=
       | _ => false
   under 64 0 (betaDeep 64 p)
 
-/-- The conditions after a noun, `with $φ$ and $ψ$` (`such that`, `satisfying`), where they are formulas up to the end, and the words before them. -/
-def nounAndConditions (cs : List Chunk) : List Chunk × List MT :=
+/-- The conditions after a noun, `with $φ$ and $ψ$` (`such that`, `satisfying`), where they are formulas up to the end or up to a range (`for all $x\in G$`), with the
+words before them and the range. -/
+def nounAndConditions (cs : List Chunk) : List Chunk × List MT × List Chunk :=
   let states (m : MT) : Bool := match m with
     | .chain _ (_ :: _) | .lor _ _ | .land _ _ | .lnot _ | .limp _ _ | .liff _ _ | .quant _ _ _ _ => true
     | _ => false
-  let rec formulas : List Chunk → Option (List MT)
-    | [.m ts] => (Math.parseFormula ts).bind fun m => if states m then some [m] else none
-    | .m ts :: .w a :: r => if a != w!"and" then none else do
+  let rec formulas : List Chunk → Option (List MT × List Chunk)
+    | [.m ts] => (Math.parseFormula ts).bind fun m => if states m then some ([m], []) else none
+    | .m ts :: .w a :: r => do
       let m ← Math.parseFormula ts
-      let ms ← formulas r
-      if states m then some (m :: ms) else none
+      if !states m then none
+      if a == w!"for" then some ([m], .w a :: r) else
+      if a != w!"and" then none
+      let (ms, range) ← formulas r
+      some (m :: ms, range)
     | _ => none
   match (List.range cs.length).findSome? fun i =>
       ((kw [w!"with"] (cs.drop i) <|> kw [w!"satisfying"] (cs.drop i) <|> kw [w!"such", w!"that"] (cs.drop i)).bind formulas).map (i, ·) with
-  | some (i, ms) => (cs.take i, ms)
-  | none => (cs, [])
+  | some (i, ms, range) => (cs.take i, ms, range)
+  | none => (cs, [], [])
+
+/-- A formula, or several, under ranges, `$ex=x$ for all $x\in G$`. -/
+def rangedFact : Nat → Scope → Clause → M Tm
+  | 0, _, _ => fail E.unsupported
+  | f + 1, sc, cl => do
+    let before : List BindInfo := sc.reverse.map fun (n, t) => ⟨n, t, none⟩
+    match cl with
+    | .fact m => prop sc none m
+    | .both cs => do pure (Elab.conjAll (← cs.mapM (rangedFact f sc)))
+    | .forEveryNP cl np => do
+      let b ← nounPhrase np sc
+      if b.name.isEmpty then fail E.unsupported
+      let p ← rangedFact f (scopeOf [b] ++ sc) cl
+      pure (wrap [b] p)
+    | .under b cl => do
+      let bs ← binderInfos b before
+      let p ← rangedFact f (scopeOf bs ++ sc) cl
+      if bs.isEmpty || bs.any (·.name.head? == some 64) then fail E.unsupported
+      pure (bs.foldr (fun b acc => Tm.all b.ty (match b.pred with
+        | some q => .imp (.app q (.loc 0)) acc
+        | none => acc)) p)
+    | .thereIs b cl => do
+      let bs ← binderInfos b before
+      let p ← rangedFact f (scopeOf bs ++ sc) cl
+      if bs.isEmpty || bs.any (·.name.head? == some 64) then fail E.unsupported
+      pure (bs.foldr (fun b acc => Tm.ex b.ty (match b.pred with
+        | some q => .and (.app q (.loc 0)) acc
+        | none => acc)) p)
+    | _ => fail E.unsupported
+
+/-- Whether the words name one object by themselves, `the identity`, `the trivial subgroup of $G$`, `the zero map`, `the empty set`: the article then says no more than
+that it is this object. -/
+def oneOfItsKind (cs : List Chunk) : Bool :=
+  let ws := wordsOf (cs.takeWhile fun c => match c with
+    | .w w => ![w!"of", w!"in", w!"on", w!"with", w!"such", w!"from", w!"to", w!"for"].contains w
+    | _ => false)
+  ws.contains w!"identity" || ws.contains w!"trivial" || (ws.dropLast.any [w!"zero", w!"empty", w!"neutral", w!"whole", w!"discrete", w!"indiscrete"].contains &&
+    ws.getLast? != some w!"divisor")
 
 /-- `$x$ is the NOUN …`, said of the object `x`, which the text writes as `s`: it is one of the objects that the words describe, and every one of them is `x`.
 `$S$ is the set of NOUNS`: its elements are exactly these objects. `none`: the words name their object by themselves, a notion of the vocabulary (`the
@@ -16017,9 +16078,11 @@ def theNoun (defining neg : Bool) (sc : Scope) (x : Tm × Ty) (s : MT) (np : Lis
   if let (.lam (.tvar _) .tt .tt, .fn (.tvar _) .prop) := x then return none
   let st0 ← get
   let V := st0.vocab
-  -- (`the set of integers` is a name of the vocabulary, and `set of integers` a noun)
-  let alsoNoun := V.nouns.any fun n => (matchPhrase n.sing rest).any fun (_, r) => r.isEmpty
-  if !alsoNoun && V.notions.any fun n => (Notation.matchSlots n.name rest []).isSome then return none
+  -- (`the center of $G$` is a name of the vocabulary; so is `the set of integers`, and `set of integers` a noun)
+  if V.notions.any fun n => (Notation.matchSlots n.name rest []).isSome then
+    let noun ← tryCatch (do let b ← nounPhrase rest sc; pure (b.name.isEmpty && b.ty == x.2)) fun _ => pure false
+    set st0
+    if !noun then return none
   let reads (cs : List Chunk) : M Bool := do
     let r ← tryCatch (do discard <| vocabPredicate sc x cs (some s); pure true) fun _ => pure false
     set st0
@@ -16041,7 +16104,24 @@ def theNoun (defining neg : Bool) (sc : Scope) (x : Tm × Ty) (s : MT) (np : Lis
     if ← reads rest then
       fail E.finding w!"`is the set of …` says that the set has all of these elements, and here this is not read: write $S=\\{x : …\\}$; if it has only such elements, write `is a set of …`"
     return none
-  let (words, conds) := nounAndConditions rest
+  let (words, conds, range) := nounAndConditions rest
+  -- (`$A$ is the boundary of a cell of $K$`: of one of them, and there may be more)
+  if Grammar.leavesOpen words then return none
+  -- (the conditions, those with a letter of the range behind the last one under it)
+  let vs : List Codes := (List.range range.length).flatMap fun i => match (range[i]? : Option Chunk) with
+    | some (.w q) => if [w!"for", w!"all", w!"every", w!"each", w!"any", w!"some"].contains q then
+        Grammar.trailingVars (if q == w!"for" then range.drop i else .w w!"for" :: range.drop i) else []
+    | _ => []
+  let (ranged, plain) := conds.partition fun m => vs.any fun v => MT.mentions v 64 m
+  let under? : Option Clause := match Grammar.rangeAfter (match ranged with | [m] => .fact m | ms => .both (ms.map .fact)) (range ++ [.p 46]) with
+    | (cl, [.p 46]) => some cl
+    | _ => none
+  let facts (sc : Scope) : M (List Tm) := do
+    let ps ← plain.mapM (prop sc none ·)
+    if range.isEmpty then return ps
+    match under? with
+    | some cl => if ranged.isEmpty then fail E.unsupported else return ps ++ [← rangedFact 8 sc cl]
+    | none => fail E.unsupported
   let name : Codes := match x.1, s with
     | .loc i, _ => ((sc[i]?).map (·.1)).getD w!"@obj"
     | _, .id v => v
@@ -16066,8 +16146,12 @@ def theNoun (defining neg : Bool) (sc : Scope) (x : Tm × Ty) (s : MT) (np : Lis
     if conds.isEmpty then return none
     fail E.finding w!"the condition after `with` is one on an object that the words before it name already: write it as a sentence of its own"
   -- (`$f$ is the function with $f(x)=x^2$ for all $x$`: the condition says which one it is)
-  let given ← tryCatch (do pure ((← conds.mapM (prop sc' none ·)).any saysWhich)) fun _ => pure false
-  if given then return some (Elab.conjAll (px :: (← conds.mapM (prop sc none ·))))
+  let given ← tryCatch (do pure ((← facts sc').any saysWhich)) fun _ => pure false
+  if given then return some (Elab.conjAll (px :: (← facts sc)))
+  if oneOfItsKind words then
+    set st0
+    if range.isEmpty then return none
+    return some (Elab.conjAll (px :: (← facts sc)))
   -- (`$x$ is the integer`: a noun alone picks up an object that the text has named before, or says of a class that it has one object only)
   if conds.isEmpty && V.nouns.any (fun n => (matchPhrase n.sing words).any fun (_, r) => r.isEmpty) then
     fail E.finding w!"`is the …` with a noun alone names an object that the text has introduced before: write its letter; if there is only one such object, write `is the only …`; and `is a …` if it is one of them"
@@ -16079,8 +16163,9 @@ def theNoun (defining neg : Bool) (sc : Scope) (x : Tm × Ty) (s : MT) (np : Lis
     fail E.finding w!"`is the …` says that there is only one, and of functions and measures the words do not say where two of them have to agree: write `is a …`, and state in a sentence of its own that every other one is equal to it"
   if conds.any fun m => !MT.mentions name 64 m then
     fail E.finding w!"the condition after `with` does not name the object that it describes: write it with the letter of the object ($x$ is the integer with $2x=4$)"
-  let qx ← conds.mapM (prop sc none ·)
-  let qy ← conds.mapM (prop sc' none ·)
+  let qx ← facts sc
+  let qy ← facts sc'
+
   let same ← Elab.relTm .eq (.loc 0, x.2) (shift 1 0 x.1, x.2)
   return some (.and (Elab.conjAll (px :: qx)) (.all x.2 (.imp (Elab.conjAll (py :: qy)) same)))
 
@@ -19709,6 +19794,15 @@ def otherCase (c : SentCtx) (hyps : List Clause) : M Unit := do
     out := out ++ (if rest.length == parts.length then [h] else rest.map fun k => { h with clause := k })
   modify fun st => { st with envHyps := out }
 
+/-- A hypothesis with formulas of numerals alone, `Suppose that $1+1=0$.`: they say of which type of the text these are elements (`Elab.withSubscripts`). -/
+def ofItsType (sc : Scope) : Nat → Clause → M Clause
+  | 0, h => pure h
+  | f + 1, h => match h with
+    | .fact φ => return .fact (← Elab.withSubscripts (term F sc none) sc 16 φ)
+    | .scoped φ [] none none => return .scoped (← Elab.withSubscripts (term F sc none) sc 16 φ) [] none none
+    | .both cs => return .both (← cs.mapM (ofItsType sc f))
+    | h => pure h
+
 /-- `Assume that …`, `Suppose …`: hypotheses of the following sentences of the result or
 proof, or of the list item the sentence is in. They last until the proof or the item
 ends, until a contradiction refutes them, or until another case takes their place:
@@ -19812,7 +19906,8 @@ def supposeIn (c : SentCtx) (hyps : List Clause) (additive caseLike contra : Boo
       if contra then fail E.finding w!"a hypothesis for contradiction about a variable it introduces: say that there is one (Suppose, for contradiction, that there is $c>0$ such that …)"
       discard <| assumeIn c [b] []
     | none =>
-      let h ← expandStmt c h
+      -- (`Suppose that $1+1=0$.`: about the ring that the text has now)
+      let h ← ofItsType (scopeOf stN.envBinders ++ textual) 8 (← expandStmt c h)
       -- (in a result, a letter that nothing defines in a hypothesis, `Let
       -- $f\colon\mathbb{R}\to\mathbb{R}$ be differentiable at $x_0$.`: a number, a variable of the
       -- result, bound before the hypothesis)
@@ -20245,7 +20340,7 @@ def notionLetters (c : SentCtx) (objects : List (List Chunk)) (cond : NotionCond
 /-- Compile one sentence: definitions and claims, or a reason it has none. -/
 def sentence (c : SentCtx) (s : Sent) : M (List Nat × List Nat) := do
   match s with
-  | .defClass sym plural np => defClass sym plural np
+  | .defClass sym plural np => defClass c sym plural np
   | .defIs b items => do
     let bs ← binderInfos b
     let [bi] := bs | fail E.unsupported
@@ -23302,7 +23397,7 @@ def compileAttempt (useFixed : Bool) (envs : List (Codes × Nat)) (c : CState) (
   let grouping : Option (Codes × Bool) := if made then none else
     -- (`$A$ is not empty and bounded`; `$A$ if and only if $B$, which means that $C$`; `$A$ if $C$, and hence $B$`)
     match (Natural.unclearNegation (st0.verbs.map (·.1.headD [])) asWritten).orElse fun _ => explainedIssue.orElse fun _ =>
-        Natural.unclearConsequence avoidVars asWritten with
+        (Natural.unclearConsequence avoidVars asWritten).orElse fun _ => Natural.unclearRelative asWritten with
     | some u => some (asked u)
     | none =>
     if let some (.error (msg, known)) := notion then some (msg, known || ownForm ()) else
@@ -23484,9 +23579,12 @@ def compileAttempt (useFixed : Bool) (envs : List (Codes × Nat)) (c : CState) (
           let says (e' : Err) : Bool := e'.isFinding ||
             (s.ctx.kind != .text && (e'.code == E.ambiguous || (e'.code == E.undefined && !(Marks.introducedLetters asWritten).contains
               ((if e'.detail.head? == some 92 then e'.detail.drop 1 else e'.detail).takeWhile (· != 95)))))
-          -- (and a finding says more than that a construction is unsupported)
+          -- (and a finding says more than that a construction is unsupported, or that the noun of `a field with $p=0$` is unknown)
+          let known : Bool := e.code == E.noun && (let ws := (e.detail.splitOn 32).filter (!·.isEmpty)
+            let own := ws.takeWhile fun w => ![w!"with", w!"such", w!"satisfying", w!"where"].contains w
+            own.length < ws.length && own.getLast?.any Natural.structureNouns.contains)
           tryCatch (runOwn v) fun e' => if e'.code == E.stop then do set st; throw e' else
-            following rest (if (e.code == E.prose && says e') || (e.code == E.unsupported && e.detail.isEmpty && e'.isFinding) then e' else e)
+            following rest (if (e.code == E.prose && says e') || (e'.isFinding && ((e.code == E.unsupported && e.detail.isEmpty) || known)) then e' else e)
       following
     let tryFlex (e : Err) : M (List Nat × List Nat) := do
       let st ← get
