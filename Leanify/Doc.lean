@@ -7938,28 +7938,6 @@ def elementNP (before : List Chunk) (v : List MTok) (rest : List Chunk) : M (Opt
   set { st with elementsMade := x :: st.elementsMade }
   return some (words ++ [Chunk.w w!"element", Chunk.m v, Chunk.w w!"of", Chunk.m [ty]] ++ said)
 
-/-- What a sentence says with `is` and `are` of letters alone (`$S$ and $T$ are independent`): the letters, and the words behind the verb. `ls`: the
-letters just before. -/
-def saidOfLetters : Natural.Items → List Codes → List (List Codes × List Codes)
-  | [], _ => []
-  | .mt ts :: rest, ls => saidOfLetters rest (match Natural.singles ts with | some vs => ls ++ vs | none => [])
-  | .wd w _ :: rest, ls =>
-    if [w!"is", w!"are", w!"be"].contains w then
-      (if ls.isEmpty then [] else [(ls, (rest.takeWhile fun i => match i with | .wd .. => true | _ => false).map (·.key))]) ++ saidOfLetters rest []
-    else saidOfLetters rest (if [w!"and", w!"or", w!"both"].contains w then ls else [])
-  | .ot p :: rest, ls => saidOfLetters rest (if p.tok == .punct 44 then ls else [])
-
-/-- A letter that a sentence takes for a number (`made`) although its words do not say that it is one: `Suppose that $S$ and $T$ are independent.`,
-`If $f$ is positive, …`. -/
-def noNumberByWords (is : Natural.Items) (made : List Codes) : Option Codes :=
-  (saidOfLetters is []).findSome? fun (ls, ws) =>
-    let says (l : List Codes) : Bool := ws.any l.contains
-    if ws.head?.any [w!"a", w!"an", w!"the"].contains || says [w!"real", w!"integer", w!"integers", w!"number", w!"numbers"] then none else
-    let kinds : Bool := says [w!"independent", w!"identically", w!"iid"]
-    let numbers : Bool := says [w!"positive", w!"negative", w!"nonnegative", w!"nonpositive", w!"nonzero", w!"rational", w!"even", w!"odd", w!"prime",
-      w!"composite", w!"squarefree", w!"coprime", w!"distinct", w!"divisible"]
-    ls.find? fun v => made.contains v && (kinds || (numbers && !numberLetter ws v))
-
 /-- `nounPhrase0`, and `a sequence of dense open subsets of $X$ $(U_n)$`: a function of the
 natural numbers whose terms `U_n` are each as the noun phrase says (its values elsewhere are not
 used). -/
@@ -8416,9 +8394,9 @@ def nounPhraseWith (np : List Chunk) (outer : Scope := []) : M BindInfo := do
       let preWs := pre.filterMap fun c => match c with | .w w => some w | _ => none
       if !preWs.isEmpty && preWs.length == pre.length &&
           V.nouns.any (fun n => n.sing == preWs.map PItem.w && n.arg.isNone) then
-        -- (`Let $f$ be real.`: a number, or a function with real values)
+        -- (`Let $f$ be real.`: a number, or a function with real values; `Let $I$ be prime.`: a number, or an ideal)
         let x := (varName v).getD []
-        if preWs == [w!"real"] && !st00.letters.contains x && !numberLetter preWs x then fail E.finding (unsaidText x [])
+        if (preWs == [w!"real"] || preWs == [w!"prime"]) && !st00.letters.contains x && !numberLetter preWs x then fail E.finding (unsaidText x [])
         match ← tryCatch (some <$> nounPhrase0 (pre ++ [.m v] ++ rest) outer) (fun _ => pure none) with
         | some bi => return bi
         | none => set st00
@@ -10583,8 +10561,20 @@ def setsOf (v : Codes) : Nat → MT → List MT
         (if more.isEmpty then [] else setsOf v f (.chain d more))
     | _ => []
 
+/-- Whether a condition on a function may say that its values are integers (`$f\colon\mathbb{Z}\to\mathbb{Z}$`, values in `\{0,1\}`). -/
+def valuesInt : Nat → Tm → Bool
+  | 0, _ => true
+  | f + 1, t => match t with
+    | .app (.prim .isInt) (.app _ _) | .app (.prim .isNat) (.app _ _) | .or _ _ => true
+    | .app (.lam _ _ p) (.app _ _) => saysInt f 0 p || valuesInt f p
+    | .and p q | .guard p q => valuesInt f p || valuesInt f q
+    | .imp _ q => valuesInt f q
+    | .all _ p | .ex _ p | .lam _ _ p => valuesInt f p
+    | _ => false
+
 /-- Whether a formula made of numbers and letters with the operations of numbers has a letter of the binders `bs` that is a real number (`some true`),
-or integers only (`some false`); `none`: another formula. -/
+or integers only (`some false`); `none`: another formula. The value of a real function, the term of a real sequence and the root of a real number are
+real numbers. -/
 def realValue (bs : List BindInfo) : Nat → MT → Option Bool
   | 0, _ => none
   | f + 1, m =>
@@ -10594,7 +10584,12 @@ def realValue (bs : List BindInfo) : Nat → MT → Option Bool
     | .id v => (bs.find? (·.name == v)).bind fun b => if b.ty == .real then some !(b.pred.any (saysInt 32 0)) else none
     | .add x y | .minus x y | .mul x y | .div x y | .frac x y => all [x, y]
     | .neg x | .abs x | .sup x (.num _) => realValue bs f x
+    | .sup x (.frac (.num _) (.num _)) => if realValue bs f x == some true then some true else none
     | .minm xs | .maxm xs => all xs
+    | .app (.id g) xs => match bs.find? (·.name == g) with
+      | some b => if b.ty == .fn .real .real && !b.pred.any (valuesInt 64) then some true else none
+      | none => if [w!"\\log", w!"\\ln", w!"\\exp", w!"\\sin", w!"\\cos", w!"\\tan", w!"\\arctan"].contains g && all xs == some true then some true else none
+    | .sub (.id g) _ => (bs.find? (·.name == g)).bind fun b => if b.ty == .fn .real .real && !b.pred.any (valuesInt 64) then some true else none
     | _ => none
 
 /-- Whether the elements of a set are real numbers of which nothing says that they are integers: an interval, a set of real numbers. -/
@@ -10668,6 +10663,46 @@ def hypothesisClauses : Nat → Clause → List Clause
     | .ifThen φ k | .under (.ifCond φ) k => .fact φ :: hypothesisClauses f k
     | .both ks => ks.flatMap (hypothesisClauses f)
     | _ => []
+
+/-- The numerals that a formula sets as bounds of the letter `v`: whether it is a lower one, whether `v` differs from it, the numeral. -/
+def numeralBounds (v : Codes) : Nat → MT → List (Bool × Bool × MT)
+  | 0, _ => []
+  | f + 1, m => match m with
+    | .conj xs => xs.flatMap (numeralBounds v f)
+    | .land x y => numeralBounds v f x ++ numeralBounds v f y
+    | .chain x ((r, y) :: more) =>
+      let up : Bool := r == .lt || r == .le
+      let strict : Bool := r == .lt || r == .gt
+      (if !(up || r == .gt || r == .ge) then [] else if isTheLetter v y && (Math.numeralOf x).isSome then [(up, strict, x)]
+        else if isTheLetter v x && (Math.numeralOf y).isSome then [(!up, strict, y)] else []) ++ (if more.isEmpty then [] else numeralBounds v f (.chain y more))
+    | _ => []
+
+/-- The numerals that a hypothesis sets as bounds of the letter `v` (`numeralBounds`). -/
+def boundsIn (v : Codes) : Nat → Clause → List (Bool × Bool × MT)
+  | 0, _ => []
+  | f + 1, c => match c with
+    | .adjectives s adjs => if !isTheLetter v s then [] else adjs.flatMap fun (a, _) =>
+        if a == [w!"positive"] then [(true, true, .num 0)] else if a == [w!"nonnegative"] then [(true, false, .num 0)] else []
+    | .fact φ | .holds φ | .scoped φ [] _ _ => numeralBounds v 16 φ
+    | .forCond φ ψ => numeralBounds v 16 φ ++ numeralBounds v 16 ψ
+    | .compare l r rr => numeralBounds v 16 (.chain l [(r, rr)])
+    | .both cs => cs.flatMap (boundsIn v f)
+    | _ => []
+
+/-- A finding where the hypotheses put the index letter `v` between two numerals with no integer between them (`If $0<k<1$, then …`, `Suppose that $k\ge0$
+and $k<1$.`): `v` is hardly an integer, and the text has to say what it is. -/
+def betweenIntegers (hs : List Clause) (v : Codes) : M Unit := do
+  let bs := hs.flatMap (boundsIn v 16)
+  let less (x y : MT) : Bool := match Math.numeralOf x, Math.numeralOf y with
+    | some (a, b), some (a', b') => a * (b' : Int) < a' * (b : Int)
+    | _, _ => false
+  let best (low : Bool) : Option (Bool × MT) := (bs.filter (·.1 == low)).foldl (fun acc (_, strict, m) => match acc with
+    | none => some (strict, m)
+    | some (s, m') => if (if low then less m' m else less m m') then some (strict, m) else if less m m' || less m' m then acc else some (s || strict, m')) none
+  if let some (s, a) := best true then
+    if let some (t, b) := best false then
+      if Math.fewIntegers (.ival a b s t) then
+        if let some why := Math.aloneIssue [v] (.ival a b s t) then fail E.final why
 
 /-- Whether the hypotheses `hs` make the index letter `v` a real number. -/
 def realByPlace (sc : Scope) (bs : List BindInfo) (hs : List Clause) (v : Codes) : M Bool := do
@@ -10788,6 +10823,7 @@ def condInfos (φ : MT) (before : List BindInfo) : M (List BindInfo) := do
     if let some v := positive then
       if (free.zip tys).any fun (w, t) => w == v && isInt v t then
         if let some why := Math.aloneIssue [v] (.ival (.num 0) (.id w!"\\infty") true true) then fail E.final why
+  for (v, t) in free.zip tys do if isInt v t then betweenIntegers [.fact φ] v
   match free.reverse with
   | [] => fail E.unsupported
   | last :: _ =>
@@ -16213,7 +16249,9 @@ def numberIn (sc : Scope) (hs : List Clause) (v : Codes) : M (List BindInfo) := 
   if ← realByPlace sc (st.envBinders ++ st.fixed.map (·.2)) hs v then do
     modify (·.makeNumber v)
     pure [⟨v, .real, none⟩]
-  else numberInfo v
+  else
+    if Math.isIndexLetter v && !st.letters.contains v then betweenIntegers hs v
+    numberInfo v
 
 /-- The condition of a definition: the text has to introduce each number of it. -/
 def definedLetters (sc : Scope) (cl : Clause) : M Clause := do
@@ -21731,8 +21769,11 @@ def claimSentenceCore (c : SentCtx) (topic : Topic) (binds : List Bind) (cls : L
         let some order := placeGenerics gbs (outer ++ cbs ++ ownBs) fixedNames
           | fail E.unsupported
         let p ← clauseTm c (scopeOf (order.map (·.1))) onVar last k
+        -- (not the letter of a phrase of its own, `$x+1>0$ but every $x\in A$ satisfies $x>1$`)
         let made := (← get).numbersMade
-        if let some (_, v) := (made.take (made.length - stNow.numbersMade.length)).find? fun (e : Nat × Codes) => inForce.any (·.name == e.2) then
+        let bound := (boundAround 16 cl.clause).flatMap (·.1)
+        if let some (_, v) := (made.take (made.length - stNow.numbersMade.length)).find? fun (e : Nat × Codes) =>
+            said.contains e.2 && !bound.contains e.2 && inForce.any (·.name == e.2) then
           fail E.finding (lostText v)
         -- (a hypothesis stands before the variable of a later sentence that needs it)
         let stH ← get
@@ -23219,6 +23260,36 @@ def firstValuesFirst {α : Type} (parts : List (α × Sent)) : List (α × Sent)
       | .constDefs _ ds _ => ds.flatMap definedBy
       | _ => []
     if ms.isEmpty || keys.length != ms.length || behind.isEmpty || (ms.flatMap symbolsOf).any made.contains then out ++ [p] else before ++ [p] ++ behind) []
+/-- The letters that a formula bounds, the sides of its order relations that are a letter alone: `T` in `0<T\le1`, not the `f` of `f^2>0`. -/
+def lettersBounded (ts : List PTok) : List Codes :=
+  if (Natural.relsOf ts).any Natural.isBound then
+    (partsAt Flex.isRelTok (Natural.bodyOf ts)).flatMap fun s => (Natural.single (Flex.formulaOf 0 s)).toList
+  else []
+
+/-- What a sentence says with `is` and `are` of letters alone (`$S$ and $T$ are independent`): the letters, and the words behind the verb. `ls`: the
+letters just before. `bs`: those that have a bound before, which are numbers (`for every $T>0$ such that $T$ is rational`). -/
+def saidOfLetters : Natural.Items → List Codes → List Codes → List (List Codes × List Codes)
+  | [], _, _ => []
+  | .mt ts :: rest, ls, bs => match Natural.singles ts with
+    | some vs => saidOfLetters rest (ls ++ vs) bs
+    | none => saidOfLetters rest [] (lettersBounded ts ++ bs)
+  | .wd w _ :: rest, ls, bs =>
+    if [w!"is", w!"are", w!"be"].contains w then
+      let own := ls.filter fun v => !bs.contains v
+      (if own.isEmpty then [] else [(own, (rest.takeWhile fun i => match i with | .wd .. => true | _ => false).map (·.key))]) ++ saidOfLetters rest [] bs
+    else saidOfLetters rest (if [w!"and", w!"or", w!"both"].contains w then ls else []) bs
+  | .ot p :: rest, ls, bs => saidOfLetters rest (if p.tok == .punct 44 then ls else []) bs
+
+/-- A letter that a sentence takes for a number (`made`) although its words do not say that it is one: `Suppose that $S$ and $T$ are independent.`,
+`If $f$ is positive, …`. -/
+def noNumberByWords (is : Natural.Items) (made : List Codes) : Option Codes :=
+  (saidOfLetters is [] []).findSome? fun (ls, ws) =>
+    let says (l : List Codes) : Bool := ws.any l.contains
+    if ws.head?.any [w!"a", w!"an", w!"the"].contains || says [w!"real", w!"integer", w!"integers", w!"number", w!"numbers"] then none else
+    let kinds : Bool := says [w!"independent", w!"identically", w!"iid"]
+    let numbers : Bool := says [w!"positive", w!"negative", w!"nonnegative", w!"nonpositive", w!"nonzero", w!"rational", w!"even", w!"odd", w!"prime",
+      w!"composite", w!"squarefree", w!"coprime", w!"distinct", w!"divisible"]
+    ls.find? fun v => made.contains v && (kinds || (numbers && !Flex.numberLetter ws v))
 
 /-- The choices of some of the letters, without the empty one, the larger ones first. -/
 def someOf (vs : List Codes) : List (List Codes) :=
@@ -23228,8 +23299,9 @@ def someOf (vs : List Codes) : List (List Codes) :=
 /-- `Let $R$ be a commutative ring. If $xy=0$, then $x=0$ or $y=0$.`: the letters of a sentence that nothing introduces are real numbers
 (`Elab.elementType`), unless the sentence is one about elements of a type of the article as well. It is read again, by `again` in the state
 `before`, with some of them as elements of a type in force or of one that its `claims` name. If that is a statement too, nothing says which of
-the two is meant. (In `If $t>0$, …` beside a group, in `$|G|=n$` and in `$x^n=1$` the letter can only be a number.) -/
-def openLetters (sec : Nat) (before : St) (claims : List Nat) (again : M Unit) : M Unit := do
+the two is meant. (In `If $t>0$, …` beside a group, in `$|G|=n$` and in `$x^n=1$` the letter can only be a number.) No other wording of the sentence
+says it either (`E.stop`). `said`: the letters of the sentence in the order of the text, for the message. -/
+def openLetters (sec : Nat) (before : St) (claims : List Nat) (said : Unit → List Codes) (again : M Unit) : M Unit := do
   let after ← get
   let vs := after.lettersMade.eraseDups.reverse
   if vs.isEmpty || after.asElements.isSome then return
@@ -23245,7 +23317,9 @@ def openLetters (sec : Nat) (before : St) (claims : List Nat) (again : M Unit) :
         set after
         let ty ← Elab.tyName (.tvar k)
         let one := ws.length == 1
-        fail E.finding (w!"nothing says what " ++ Elab.namedLetters ws ++ (if one then w!" is, a real number or an element of " else w!" are, real numbers or elements of ") ++
+        let order := said ()
+        let ws := order.filter ws.contains ++ ws.filter fun v => !order.contains v
+        fail E.stop (w!"nothing says what " ++ Elab.namedLetters ws ++ (if one then w!" is, a real number or an element of " else w!" are, real numbers or elements of ") ++
           ty ++ w!": introduce " ++ (if one then w!"it" else w!"them") ++ w!" first " ++ Elab.introduceText ws ty)
   set after
 
@@ -26698,11 +26772,11 @@ def compileAttempt (useFixed : Bool) (envs : List (Codes × Nat)) (c : CState) (
         let after ← get
         if let some (_, v) := (after.numbersMade.take (after.numbersMade.length - before.numbersMade.length)).find? fun (e : Nat × Codes) => phrased.contains e.2 then
           fail E.undefined v
-        -- (`Suppose that $S$ and $T$ are independent.`: words that do not say that the letters are numbers)
-        let numbers := (after.numbersMade.take (after.numbersMade.length - before.numbersMade.length)).map (·.2)
+        -- (`Suppose that $S$ and $T$ are independent.`, `If $f$ is odd, …`: words that do not say that the letters are numbers)
+        let numbers := (after.numbersMade.take (after.numbersMade.length - before.numbersMade.length)).map (·.2) ++ after.lettersMade
         if let some v := Compile.noNumberByWords (Natural.items part.toks) numbers then fail E.finding (Compile.unsaidText v [])
         -- (letters that nothing introduces, in a text about the elements of a type: `Let $R$ be a commutative ring. If $xy=0$, then …`)
-        Compile.openLetters s.ctx.sec before cs (discard (Compile.sentence sc used))
+        Compile.openLetters s.ctx.sec before cs (fun _ => Natural.lettersIn (Natural.items asWritten)) (discard (Compile.sentence sc used))
         -- a definition made under hypotheses takes those about its variables
         Compile.defsUnderHyps sc ds
         -- the introduction of a definition (`For a copula $C$, …`), for later definitions

@@ -11203,7 +11203,7 @@ Further forms that the fields use (they are read for any vocabulary):
 | `Let $F$ be a field with at least four elements.`, `with at most $n$ elements`, `a commutative ring with $1$` (`with identity`, `with unity`) | infinite or of order at least `n`; finite of order at most `n`; every ring of the vocabulary has an identity |
 | `Let $X$ be a random variable with values in $\{0,1\}$.` | `X\in\{0,1\}` almost surely |
 | `Let $f\colon\mathbb{R}\to\mathbb{R}$ be continuous at $0$.` | the map, then the hypothesis `Suppose that $f$ is continuous at $0$.` |
-| `Let $f$ be continuous on $[a,b]$.`, `Let $n$ be odd.`, `Let $f$ be continuous on $[a,b]$ and differentiable on $(a,b)$.` | words without a noun: read where the words or the letter leave one kind of object. A number, where the words fit one and authors use the letter for numbers (`x`, `n`, `K`, `\varepsilon`; not `f`, `T`, `\mu`). A function, for a letter such as `f`, `g`, `u`, `F` or `\varphi` or with a place (`continuous on $[a,b]$`), where the words fit no number. A sequence, for `convergent` or a letter such as `$(a_n)$`. Of several kinds that are no numbers, the one of the field of the words where it has one, else the most general of one type (`twice differentiable` of the field `calculus`: a function, not a sequence or a polynomial). `Let $f$ and $g$ be differentiable at $x_0$.`, `Let $f,g$ be continuous.`: each of them; after `and`, the hypothesis `Suppose that $f$ is differentiable on $(a,b)$.` Everything else is refused, also after `Suppose that` and `If`: `Let $f$ be odd.`, `Let $X$ be normal.`, `Let $P$ be irreducible.`, `Suppose that $S$ and $T$ are independent.` The text has to say what the letter is, with a noun (`Let $f$ be an odd function.`). Words that are a noun themselves are that noun: `Let $x$ be real with $x\le D$.` binds a real number, not a `real function` |
+| `Let $f$ be continuous on $[a,b]$.`, `Let $n$ be odd.`, `Let $f$ be continuous on $[a,b]$ and differentiable on $(a,b)$.` | words without a noun: read where the words or the letter leave one kind of object. A number, where the words fit one and authors use the letter for numbers (`x`, `n`, `K`, `\varepsilon`; not `f`, `T`, `\mu`), or where a bound introduces the letter (`If $T>0$ and $T$ is rational, …`). A function, for a letter such as `f`, `g`, `u`, `F` or `\varphi` or with a place (`continuous on $[a,b]$`), where the words fit no number. A sequence, for `convergent` or a letter such as `$(a_n)$`. Of several kinds that are no numbers, the one of the field of the words where it has one, else the most general of one type (`twice differentiable` of the field `calculus`: a function, not a sequence or a polynomial). `Let $f$ and $g$ be differentiable at $x_0$.`, `Let $f,g$ be continuous.`: each of them; after `and`, the hypothesis `Suppose that $f$ is differentiable on $(a,b)$.` Everything else is refused, also after `Suppose that` and `If`: `Let $f$ be odd.`, `Let $X$ be normal.`, `Let $P$ be irreducible.`, `Suppose that $S$ and $T$ are independent.` The text has to say what the letter is, with a noun (`Let $f$ be an odd function.`). Words that are a noun themselves are that noun: `Let $x$ be real with $x\le D$.` binds a real number, not a `real function` |
 | `$\operatorname{Var}(X_1+\dots+X_n)$`, `$\frac{x_1+\cdots+x_n}{n}$` | a sum (product) with an ellipsis inside brackets as well |
 | `Let $S$ be a finite set with $n$ elements.`, `Let $G$ be a group with $6$ elements.`, `every nonzero element of $K$ is invertible` | a finite set with `n` elements; a finite structure of order `n`; elements `a\ne0`, and with an inverse |
 | `Let $U$ be a nonempty open set. Then there is $x\in U$ such that …`, `$\sigma(S)\in S$`, `… for every $x\in U$` | membership in a set that the result binds |
@@ -11569,8 +11569,9 @@ or be an assumption of its own. The letter of the description decides:
 | written | read as |
 | --- | --- |
 | `Suppose that $m$ is the smallest positive integer $k$ with $k>3$ and $k^2\ne16$.`, `… the smallest positive integer for which $m>3$ and $m^2\ne16$` | both statements are about the numbers described, and `m` is `5` |
-| `Suppose that $m$ is the smallest positive integer $k$ with $k>3$ and $m$ is even.`, `… and $n>4$.` | the second statement does not name `k`. It is an assumption of its own |
+| `Suppose that $m$ is the smallest positive integer $k$ with $k>3$ and $m$ is even.`, `… $k$ such that $k>3$ and $n>4$.` | the second statement does not name `k`. It is an assumption of its own |
 | `Suppose that $m$ is the smallest positive integer $k$ with $k>3$ and $r$ is the largest integer $k$ with $k<5$.` | two descriptions, each with its own `k` |
+| `Suppose that $N$ is the number of primes $p$ such that $p<n$ and $n>4$.` for an `n` from the text | behind `such that`, both statements say what is counted. `N` is `0` where `$n\le4$`. Behind `with`, `$n>4$` is an assumption |
 
 These are refused. The first three findings are quoted:
 
@@ -12550,11 +12551,12 @@ numbers:
 | --- | --- |
 | `Suppose that $m>1$.`, `Suppose that $m\in\{1,2,3\}$ and $m>1$.`, `Suppose that $m=2a$.` for an integer `a` | `n`, `m`, `k`, `j`, `i` and `N` are integers, also with an index (`n_0`). Every other letter is a real number |
 | `Suppose that $m$ is an element of $[1,9]$.`, `Suppose that $m>1$ and $m\in A$.`, `If $m\notin A$, then …` for a set `A` of real numbers | `m` is a real number |
-| `Suppose that $m$ is the supremum of $A$.` (`the maximum of $f$`, `a zero of $f$`, `the square root of $2$`), `Suppose that $m=\max\{a,b\}$.` for real numbers `a` and `b`, `Suppose that $m$ is irrational.`, `… is not an integer.` | `m` is a real number |
+| `Suppose that $m$ is the supremum of $A$.` (`the maximum of $f$`, `a zero of $f$`, `the square root of $2$`), `Suppose that $m=\max\{a,b\}$.` for real numbers `a` and `b`, `Suppose that $m=f(0)$.` for a real function `f`, `Suppose that $m$ is irrational.`, `… is not an integer.` | `m` is a real number |
+| `If $0<k<1$, then …`, `Suppose that $0\le k<1$.`, `Suppose that $k\ge0$ and $k<1$.` | refused: no integer lies between the two numbers, or none but the end, so `k` is hardly an integer. Write `Let $k$ be a real number with $0\le k<1$.` |
 
 The first sentence with the letter decides. After `Suppose that $m>1$.`, `m` is an integer, and a
-later `Suppose that $m\in A$.` does not change that. Introduce the letter to be sure: `Let $m$ be a
-real number.`
+later `Suppose that $m\in A$.` does not change that. To be sure, introduce the letter:
+`Let $m$ be a real number.`
 
 Such a letter is a number. As a side of an equation with a vector, a matrix or a set (`$AB=I$`),
 it is not defined. In `If $x\in\mathbb{R}^n$, then …`, `n` is the dimension. A value for `n` comes

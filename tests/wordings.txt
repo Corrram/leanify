@@ -2489,6 +2489,12 @@ Suppose that $N$ is the number of primes $p$ with $p<10$, and $p>3$. Then $N=2$.
 Suppose that $m$ is the smallest positive integer $k$ with $k>3$ and $m$ is even. Then $m=4$.
 = Let $m$ be the smallest positive integer $k$ with $k>3$. Suppose that $m$ is even. Then $m=4$.
 
+Suppose that $m$ is the smallest positive integer $k$ such that $k>3$ and $m$ is even. Then $m=4$.
+= Let $m$ be the smallest positive integer $k$ with $k>3$. Suppose that $m$ is even. Then $m=4$.
+
+Let $n$ be a positive integer. Suppose that $m$ is the largest integer $k$ such that $k<n$ and $n>4$. Then $m=n-1$.
+= Let $n$ be a positive integer. Let $m$ be the largest integer $k$ with $k<n$. Suppose that $n>4$. Then $m=n-1$.
+
 Let $n$ be an integer. If $m$ is the smallest positive integer $k$ with $k>3$, and $n>4$, then $n>m$.
 = Let $n$ be an integer. Let $m$ be the smallest positive integer $k$ with $k>3$. If $n>4$, then $n>m$.
 
@@ -2559,6 +2565,12 @@ Suppose that $n$ is irrational. Then $n^2>0$.
 
 Let $a$ and $b$ be real numbers. Suppose that $m=\max\{a,b\}$. Then $m\ge a$.
 = Let $a$ and $b$ be real numbers. Let $x$ be a real number. Suppose that $x=\max\{a,b\}$. Then $x\ge a$.
+
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a continuous function. Suppose that $m=f(0)$. Then $m^2=f(0)^2$.
+= Let $f\colon\mathbb{R}\to\mathbb{R}$ be a continuous function. Let $x$ be a real number. Suppose that $x=f(0)$. Then $x^2=f(0)^2$.
+
+Let $a$ and $b$ be positive real numbers. Suppose that $m=\sqrt{ab}$. Then $m^2=ab$.
+= Let $a$ and $b$ be positive real numbers. Let $x$ be a real number. Suppose that $x=\sqrt{ab}$. Then $x^2=ab$.
 
 Suppose that $n_1$ and $n_2$ are elements of $[0,1]$. Then $n_1+n_2\le2$.
 = Let $x$ and $y$ be real numbers. Suppose that $x$ and $y$ are elements of $[0,1]$. Then $x+y\le2$.
@@ -2816,6 +2828,15 @@ Let $f$ be odd. Then $f\ne0$.
 If $f$ is odd, then $f\ne0$.
 ! say what kind of object $f$ is
 
+Then $f^2>0$ if $f$ is positive.
+! say what kind of object $f$ is
+
+If $T>0$ and $T$ is rational, then $T^2$ is rational.
+= Let $T$ be a real number. If $T>0$ and $T$ is rational, then $T^2$ is rational.
+
+Let $I$ be prime. Then $I>1$.
+! say what kind of object $I$ is
+
 Let $f$ and $g$ be even. Then $f+g$ is even.
 ! say what kind of object $f$ is
 
@@ -2915,6 +2936,9 @@ Let $K$ be an ordered field. Let $x$ be positive. Then $x^2>0$.
 
 Let $K$ be an ordered field. If $x$ is positive, then $x^2>0$.
 ! a real number or an element of $K$
+
+Let $K$ be an ordered field. Suppose that $x$ and $y$ are positive. Then $xy>0$.
+! real numbers or elements of $K$
 
 Let $G$ be a group with $x^2=1$ for all $x$. Then $x=1$ for all $x$.
 ! a real number or an element of $G$
