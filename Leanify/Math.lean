@@ -307,8 +307,15 @@ def wOr : List Codes := [w!"lor", w!"vee"]
 def wAnd : List Codes := [w!"land", w!"wedge"]
 def wConnectives : List Codes := wIff ++ wImp ++ wOr ++ wAnd ++ [w!"neg", w!"lnot", w!"forall", w!"exists"]
 
-def wFonts : List Codes := [w!"mathcal", w!"mathbb", w!"mathbf", w!"mathrm", w!"operatorname", w!"mathit",
-  w!"mathsf", w!"mathfrak", w!"mathscr", w!"mathtt", w!"boldsymbol", w!"bm"]
+/-- The fonts in which a letter is a name of its own: `\mathbf{x}`, `\mathcal{F}`. In the other ones a word is a name (`\mathrm{Var}`), and a letter names
+a set, a measure or an operator (`\mathbb{R}`). -/
+def letterFonts : List Codes := [w!"mathcal", w!"mathbf", w!"mathit", w!"mathsf", w!"mathfrak", w!"mathscr", w!"mathtt", w!"boldsymbol", w!"bm"]
+
+/-- The commands for fonts. -/
+def wFonts : List Codes := letterFonts ++ [w!"mathbb", w!"mathrm", w!"operatorname"]
+
+/-- The commands for dots; the lexer writes the others as one of them (`\dotsc`, `Lex.mathAlias`). -/
+def wDots : List Codes := [w!"dots", w!"ldots", w!"cdots"]
 
 /-- Accents that make a new symbol (`\overline{\rho}` is not `\rho`). -/
 def decorations : List Codes := [w!"overline", w!"bar", w!"tilde", w!"underline", w!"check",
@@ -336,13 +343,26 @@ def markBase (n : Codes) : Codes := n.takeWhile fun c => c != 39 && c != 94 && c
 `x_0`, `@:\bar{x}` for `\bar x`, and `@;\gamma` for the letter of a family in front of its index, `\gamma_T`. -/
 def isOwnName (n : Codes) : Bool := n.take 2 == [64, 58] || n.take 2 == [64, 59]
 
+/-- Whether a token stands for a letter in a font, `mathbf{x}` for `\mathbf{x}` (`keyTok` of such a name). -/
+def isFontName (n : Codes) : Bool := match n.reverse with
+  | 125 :: _ :: 123 :: font => letterFonts.contains font.reverse
+  | _ => false
+
 /-- The name that a token stands for which the reading makes and no command of LaTeX is: a letter with a
 mark that the text introduces as a name (`x'`, `\lambda^*`, `Leanify/Marks.lean`), a name of the article with an index or an accent
-(`isOwnName`), and the words of a value (`@the length of $`, `Natural.valueInWords`). -/
+(`isOwnName`), a letter in a font (`isFontName`), and the words of a value (`@the length of $`, `Natural.valueInWords`). -/
 def fusedName (n : Codes) : Option Codes :=
   if isMarked n then some (if (markBase n).length == 1 then n else 92 :: n)
   else if n.take 5 == w!"@the " then some n
-  else if isOwnName n then some (n.drop 2) else none
+  else if isOwnName n then some (n.drop 2)
+  else if isFontName n then some (92 :: n) else none
+
+/-- The letter in a font at the head of the tokens, with braces or without (`\mathbf{x}`, `\bm x`): its name, and what follows it. -/
+def fontLetter : List PTok → Option (Codes × List PTok)
+  | ⟨.cmd n, _, _⟩ :: ⟨.lbrace, _, _⟩ :: ⟨.mvar c, _, _⟩ :: ⟨.rbrace, _, _⟩ :: r =>
+    if letterFonts.contains n then some (92 :: n ++ [123, c, 125], r) else none
+  | ⟨.cmd n, _, _⟩ :: ⟨.mvar c, _, _⟩ :: r => if letterFonts.contains n then some (92 :: n ++ [123, c, 125], r) else none
+  | _ => none
 
 /-- The formula of such a name: `x_0` is the letter `x` with the index `0`. -/
 def ownTerm (n : Codes) : MT :=
@@ -467,7 +487,13 @@ def simplify : Nat → List PTok → Option (List MTok)
           | none => (MTok.cmd n :: ·) <$> simplify f ts
         -- `\bar x`: a single letter without braces
         | ⟨.mvar c, _, _⟩ :: rest => (MTok.id ([92] ++ n ++ [123, c, 125]) :: ·) <$> simplify f rest
-        | _ => (MTok.cmd n :: ·) <$> simplify f ts
+        -- `\bar{\mathbf{x}}`: a letter in a font, also without the outer braces (`Notation.unbraceFont`)
+        | ⟨.lbrace, _, _⟩ :: r => (match fontLetter r with
+          | some (k, ⟨.rbrace, _, _⟩ :: rest) => (MTok.id ([92] ++ n ++ [123] ++ k ++ [125]) :: ·) <$> simplify f rest
+          | _ => (MTok.cmd n :: ·) <$> simplify f ts)
+        | _ => (match fontLetter ts with
+          | some (k, rest) => (MTok.id ([92] ++ n ++ [123] ++ k ++ [125]) :: ·) <$> simplify f rest
+          | none => (MTok.cmd n :: ·) <$> simplify f ts)
       else (MTok.cmd n :: ·) <$> simplify f ts
     | _ => none
 
@@ -1053,8 +1079,6 @@ structure Val where
   v : Nat
   z : Option Int
 
-def ofInt (z : Int) : Nat := (z % (P : Int)).toNat
-
 def val (v : Nat) (z : Option Int) : Val := ⟨v % P, z.filter fun z => z.natAbs < 2 ^ 200⟩
 
 def code (c : Codes) : Nat := c.foldl (fun h x => (h * 8191 + x + 1) % P) 17
@@ -1126,7 +1150,7 @@ def indexOnly (v : Codes) : Nat → MT → Bool
 end Sample
 
 /-- Is `t` an ellipsis (`\cdots`, `\dots`, `\ldots`)? -/
-def isDots (t : MTok) : Bool := t == .cmd w!"cdots" || t == .cmd w!"dots" || t == .cmd w!"ldots"
+def isDots (t : MTok) : Bool := match t with | .cmd n => wDots.contains n | _ => false
 
 /-- The items of a formula: single tokens, and braced groups (a group of one token is
 that token). -/
@@ -1576,7 +1600,7 @@ def run : Nat → Mode → List MTok → R
         -- `\{x_1,\dots,x_n\}`, `\{2,4,\dots,2n\}`: the values of the general term (`pattern`)
         let (inner, r1) ← untilSetr (rest.length + 1) 0 [] rest
         let parts := topCommas (inner.length + 1) 0 [] inner []
-        let dots (t : List MTok) : Bool := match t with | [d] => isDots d || d == .cmd w!"dotsc" || d == .cmd w!"dotso" | _ => false
+        let dots (t : List MTok) : Bool := match t with | [d] => isDots d | _ => false
         if parts.length < 3 || !(parts[parts.length - 2]?).any dots then none
         let parse (ts : List MTok) : Option MT := match run f (.additive false) ts with
           | some (m, []) => some m

@@ -977,7 +977,8 @@ private def checkWith (vocab : Vocab) (path : String) (opts : List String) : IO 
     pure (if failed == 0 then 0 else 1)
 
 /-- Reuse only the immutable vocabularies, one for each list of fields. Each source goes through the
-ordinary checker with fresh per-article definitions, declarations and diagnostics. -/
+ordinary checker with fresh per-article definitions, declarations and diagnostics. An article that cannot be checked (it names
+a field which is none, or the file is not there) gets a record with the status 2. -/
 private def checkBatch (opts : List String) : IO UInt32 := do
   if opts.contains "--vocab" then
     if let .error e := vocabOf (fieldsOf opts) then
@@ -990,18 +991,20 @@ private def checkBatch (opts : List String) : IO UInt32 := do
     if line.isEmpty then break
     let path := line.trimAsciiEnd.toString
     if path.isEmpty then continue
-    let fs ← fieldsFor path opts
-    if (vocabs.lookup fs).isNone then
-      match vocabOf fs with
-      | .ok V => vocabs := (fs, V) :: vocabs
-      | .error e =>
-        IO.eprintln s!"leanify check-batch: {path}: {e}"
-        return 2
-    let some vocab := vocabs.lookup fs | continue
-    let (out, status) ← IO.FS.withIsolatedStreams (checkWith vocab path opts)
-    IO.println (Lean.Json.mkObj [("file", Lean.toJson path), ("status", Lean.toJson status.toNat),
-      ("output", Lean.toJson out)]).compress
-    (← IO.getStdout).flush
+    let record (status : Nat) (out : String) : IO Unit := do
+      IO.println (Lean.Json.mkObj [("file", Lean.toJson path), ("status", Lean.toJson status),
+        ("output", Lean.toJson out)]).compress
+      (← IO.getStdout).flush
+    try
+      let fs ← fieldsFor path opts
+      let vocab ← match vocabs.lookup fs with
+        | some V => pure V
+        | none => match vocabOf fs with
+          | .ok V => vocabs := (fs, V) :: vocabs; pure V
+          | .error e => throw (IO.userError e)
+      let (out, status) ← IO.FS.withIsolatedStreams (checkWith vocab path opts)
+      record status.toNat out
+    catch e => record 2 s!"{path}: {e}"
   return 0
 
 def main (args : List String) : IO UInt32 := do

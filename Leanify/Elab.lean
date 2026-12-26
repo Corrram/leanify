@@ -609,6 +609,9 @@ adjective of maps that is meant on a domain (`homomorphism`, `injective`) is abo
   /-- The letters that a range at the end of the sentence introduces and that stand before it (`a` and `b` of `Every function $f$ on $[a,b]$ is bounded for
   all $a<b$.`, `Compile.usedTwice`): the words before the range do not introduce them. -/
   ranged : List Codes := []
+  /-- The letters that a phrase of the sentence introduces and that are a constant elsewhere (`e`, `i`, `\pi`, a symbol of the vocabulary): in
+  `Every element $\pi$ of $A$ is positive, and hence $\pi>-1$.` the second `\pi` is no number. -/
+  anew : List Codes := []
   /-- The letters that nothing introduces and that a reading took for real numbers, with their environment (`loneNumbers`). -/
   numbersMade : List (Nat × Codes) := []
   /-- The letters that only an assumption of a result names, in an argument of a function (`x` in `Suppose that $f(x)>0$.`), with the environment and
@@ -2658,7 +2661,13 @@ def coerce (t : Tm) (src dst : Ty) (scalar : Bool := false) : M Tm := do
     let V := (← get).vocab
     if let some m := V.methods.find? fun m => m.ty == dst && m.op == .fn w!"@of" && (V.const? m.const).getD .prop == .fn src dst then
       return .app (.const m.const) t
-  if src != .real then kindMismatch src dst
+  if src != .real then
+    -- (`Let $i<j<k$.`, where nothing says what `i` is)
+    if let .const k := t then
+      if (← get).vocab.symbols.any fun s => s.sym == w!"\\mathrm{i}" && s.const == some k then
+        fail E.type ((← kindName src) ++ w!", the imaginary unit $\\mathrm{i}$, where " ++ (← kindName dst) ++
+          w!" is expected. For a letter $i$, say first what it is (Let $i$ be an integer.)")
+    kindMismatch src dst
   match ← intervalOf dst with
   -- a number as an element of an interval type: defined for the numbers of the interval
   | some iv =>
@@ -3945,7 +3954,10 @@ def fnEquation (mem : Scope → Tm × Ty → MT → M Tm) (sc : Scope) (r : Rel)
     -- (`$f=f(x)$`, `$f=x^2$` name the function by its value: no equation with a number)
     if r != .equiv && shift 1 0 q.1 != q.1 then return none
     if r == .ne then
-      fail E.final w!"a function that is not $0$ can be one that is not zero everywhere, or one that is zero nowhere: write $f\\not\\equiv0$, or $f(x)\\ne0$ for all $x$"
+      let zero : Bool := match y with | .num 0 => true | _ => false
+      fail E.final (if zero then
+          w!"a function that is not $0$ can be one that is not zero everywhere, or one that is zero nowhere: write $f\\not\\equiv0$, or $f(x)\\ne0$ for all $x$"
+        else w!"a function that is not a number $c$ can be one that is not $c$ everywhere, or one that is $c$ nowhere: write $f\\not\\equiv c$, or $f(x)\\ne c$ for all $x$")
   let st0 ← get
   let sc' : Scope := (w!"@t", a) :: sc
   let ds ← fnDomains mem sc' a 64 [x] []
@@ -4072,7 +4084,8 @@ def valueDomain (sc : Scope) (vs : List Codes) (v : Codes) (uses : List MT) (bou
   let later := (vs.dropWhile (· != v)).drop 1
   let ranged := found.filter (·.range.says)
   let own := (ranged.filter fun t => t.beside.isNone && !later.any fun w => MT.mentions w 32 t.at_).map fun t => (t.name, t.at_, t.range)
-  let give : Codes := w!": say what $" ++ v ++ w!"$ ranges over (for all $1\\le " ++ v ++ w!"\\le n$, for all $" ++ v ++ w!"\\in A$)"
+  let last : Codes := if v == w!"n" then w!"m" else w!"n"
+  let give : Codes := w!": say what $" ++ v ++ w!"$ ranges over (for all $1\\le " ++ v ++ w!"\\le " ++ last ++ w!"$, for all $" ++ v ++ w!"\\in A$)"
   let int : MT := .id w!"\\mathbb{Z}"
   let at_ (k : Int) : MT := if k == 0 then .id v else if k < 0 then .minus (.id v) (.num (-k).toNat) else .add (.id v) (.num k.toNat)
   if let some t := ranged.find? (·.beside == some false) then
@@ -6214,6 +6227,7 @@ def term : Nat → Scope → PF → MT → M (Tm × Ty)
             if a == sty then applyAll t ty doms [(s, sty)] else pure (t, ty)
           | _, _ => pure (t, ty)
         | none =>
+          if (← get).anew.contains n then fail E.undefined n else
           -- a symbol of the vocabulary: a constant (`\mathrm{i}`), or all the elements
           -- of a type (`\mathbb{C}`)
           match (← get).vocab.symbols.find? (·.sym == n) with
@@ -8076,7 +8090,7 @@ where
       let isE ← match b with
         | .id [101] => do
           pure ((lookupLocal sc [101]).isNone && ((← lookupGlob [101]).all fun (_, g) => g.family) &&
-            !(← get).unreadIds.contains [101])
+            !(← get).unreadIds.contains [101] && !(← get).anew.contains [101])
         | _ => pure false
       if isE then do
         let a ← term f sc pf e
@@ -8277,7 +8291,8 @@ where
           -- a function of the vocabulary (`\sinh` of the field `hyperbolic`): a symbol
           -- whose constant is a function
           let gl? ← lookupGlob n
-          let symbols := (← get).vocab.symbols
+          let anew := (← get).anew
+          let symbols := (← get).vocab.symbols.filter fun s => !anew.contains s.sym
           let sym : Option (Nat × Symbol) := match gl? with
             | some _ => none
             | none => (symbols.find? (·.sym == n)).bind fun s => match s.const, s.ty with
