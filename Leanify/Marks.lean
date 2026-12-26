@@ -1146,6 +1146,9 @@ def Telling.keys (t : Telling) : List Codes :=
     | some (l, e, _) => (numberSymbol l).isSome || (l.filter fun t => t.tok != .lbrace && t.tok != .rbrace).length == 1 ||
         isDefSign e || (e.tok == .msym 61 && t.lasting)
   let ks := if alone then headKeys t.formula t.what else []
+  -- (`For $0\le e\le1/2$, …`: the letter between two numbers)
+  let ks := if !ks.isEmpty || t.how == .told then ks else
+    t.names.filterMap fun (x, sub, applied) => if sub.isNone && !applied && hasUsual x then some x else none
   -- (`$\pi(x)$ denotes the number of primes up to $x$`: nothing about the number `\pi`)
   if ks.contains w!"\\pi(" && t.what.any (·.isIn [w!"prime", w!"primes"]) then [w!"\\pi("] else ks
 
@@ -1178,8 +1181,11 @@ structure WordTelling where
   names : Bool := false
   /-- It says what the objects need not have (`Here, rings need not have an identity.`). -/
   loosens : Bool := false
-  /-- It explains the word by the same word with another one before it (`… is called increasing if it is strictly increasing`). -/
+  /-- It explains the word by the same word with another one before it (`… is called increasing if it is strictly increasing`, `By a graph we mean a finite
+  graph.`). -/
   narrows : Bool := false
+  /-- The words that explain it, where there are only words: `strictly increasing function`. -/
+  means : List Codes := []
   /-- It recalls what the word means (`As usual, …`, `Recall that …`). -/
   recalled : Bool := false
   deriving Inhabited
@@ -1226,6 +1232,18 @@ def nameWords (is : Items) : List Codes :=
     w!"there", w!"two", w!"three", w!"other", w!"also"]
   if (ws.filter (· != [45])).length > 5 || ws.head?.any (fun w => bad.contains w || w == [45]) then [] else ws
 
+/-- Whether a sentence says that the natural numbers begin with `1`: `Throughout, natural numbers start at $1$.`, `Natural numbers are positive.` -/
+def naturalsFromOne (ts : List PTok) : Bool :=
+  let all := items (sentenceBody ts)
+  let (is, _) := withoutPlaces (all.length + 1) all
+  let is := (after [ph!"here", ph!"we assume that", ph!"we use the convention that", ph!"we adopt the convention that", ph!"by convention", ph!"for us"] is).getD is
+  let is := is.dropWhile (·.isIn [[44], w!"all", w!"our", w!"the", w!"a", w!"every", w!"by", w!"set", w!"of"])
+  match after [ph!"natural numbers", ph!"natural number"] is with
+  | some r => (after [ph!"start", ph!"starts", ph!"begin", ph!"begins", ph!"are positive", ph!"is positive", ph!"are always positive", ph!"are assumed to be positive", ph!"are nonzero",
+      ph!"are the positive", ph!"is a positive", ph!"we mean a positive", ph!"we mean the positive", ph!"we mean positive", ph!"do not include", ph!"do not contain",
+      ph!"does not include", ph!"does not contain", ph!"exclude", ph!"excludes"] r).isSome
+  | none => false
+
 /-- The words that a sentence defines, or whose objects it makes more general, with what it says of them (`WordTelling`): `An integer is called even if …`,
 `We say that …`, `By a graph we mean …`, `In this article, a composite number is …`, `Here, rings need not have an identity.` `isDef`: the sentence is in a
 definition, where `A set is closed if …` and `A field is a ring …` define. A sentence that recalls a word (`As usual, …`) is not one for the article. -/
@@ -1257,8 +1275,16 @@ def wordTellings (isDef : Bool) (ts : List PTok) : List WordTelling :=
     let ks := behind.map (·.key)
     (List.range ks.length).any fun j => j > 0 && (ks.drop j).take name.length == name &&
       (ks[j - 1]?).any fun k => k == [45] || (k.length > 4 && k.drop (k.length - 2) == w!"ly")
+  -- (`a finite simple graph` behind `graph`)
+  let another (name : List Codes) (behind : Items) : Bool :=
+    let ws := nameWords (dropDet behind)
+    ws.length > name.length && ws.drop (ws.length - name.length) == name
+  let words (behind : Items) : List Codes :=
+    let r := dropDet behind
+    if r.all fun i => i.key == [45] || (match i with | .wd .. => true | _ => false) then r.map (·.key) else []
   let make (name ofNoun : List Codes) (behind : Items) (names : Bool) : List WordTelling :=
-    if name.isEmpty || !(names || lasting || isDef) then [] else [{ name, ofNoun, lasting, names, narrows := narrows name behind, recalled }]
+    if name.isEmpty || !(names || lasting || isDef) then [] else
+      [{ name, ofNoun, lasting, names, narrows := narrows name behind || another name behind, means := words behind, recalled }]
   -- `Here, rings need not have …`
   let loose : Option (Items × List Codes × Items) := cut [ph!"need not", ph!"do not need to", ph!"does not need to", ph!"do not necessarily", ph!"does not necessarily",
     ph!"are not necessarily", ph!"is not necessarily", ph!"are allowed to", ph!"is allowed to", ph!"may"] b
@@ -1275,6 +1301,11 @@ def wordTellings (isDef : Bool) (ts : List PTok) : List WordTelling :=
   match (if placed || isHere then loose else none) with
   | some (before, _, _) => general (whole before)
   | none =>
+  -- (`Rings need not have an identity.`: a convention or a fact, so that the word is only to be compared)
+  let bare : List Codes := match loose with
+    | some (before, _, _) => if before.head?.any isDet then [] else whole before
+    | none => []
+  if bare.length == 1 || (bare.length == 2 && bare.getLast? == some w!"spaces") then [{ name := bare, recalled }] else
   -- `By a graph we mean …`
   match (after [ph!"by"] b).bind (cut [ph!"we mean", ph!"we shall mean", ph!"we will mean", ph!"we understand", ph!"we shall understand", ph!"we will understand",
       ph!"one means", ph!"is meant", ph!"we refer to"]) with

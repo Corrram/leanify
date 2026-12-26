@@ -198,9 +198,10 @@ for the rest of the article (`tests/Vocabulary/article.tex` uses each form):
 | `We denote by $a\oplus b$ the greatest common divisor of $a$ and $b$.` | an operator between two terms, for a notion of the vocabulary. A sentence such as `We denote by $\lvert A\rvert$ the cardinality of $A$.` or `… by $A^c$ the complement of $A$` is not read: bars and exponents have a meaning of their own, and a notation would take it away from the whole article |
 | `We write $C_n$ for the $n$th Catalan number.`, `We write $\deg_G(v)$ for the degree of $v$ in $G$.`, `We write $M_n$ for the set of $n\times n$ matrices.` | the same, for the notions of the fields of other branches (`docs/vocabulary.md`); `$n$-th` is `$n$th`, and a letter that stands for several arguments (`n` of `$n\times n$`) is one argument of the notation |
 | `We write $\mathcal P$ for the set of probability distributions on $\mathbb{N}_0$.` | a symbol for the class of a vocabulary noun |
-| `By a distribution we mean a probability distribution on $\mathbb{N}_0$.` | a noun of the article (`Let $\nu$ be a distribution.`) |
+| `By a distribution we mean a probability distribution on $\mathbb{N}_0$.`, `By an increasing function we mean a strictly increasing function.` | a noun of the article (`Let $\nu$ be a distribution.`), also where the vocabulary has these words with another meaning. The adjective alone (`$f$ is increasing`) is then refused |
 | `A dynamical system is a pair $(X,T)$ where $X$ is a compact metric space and $T\colon X\to X$ is a continuous map.`, `A pair $(X,\rho)$ is called a pointed space if $X$ is a metric space and $\rho\in X$.`, `A flow $(G,X,\varphi)$ consists of a topological group $G$, a topological space $X$ and a continuous map $\varphi\colon X\to X$.`, `A weighted Lie ring is a pair $(\mathfrak{g},B)$ consisting of a Lie ring $\mathfrak{g}$ and a map $B\colon\mathfrak{g}\to\mathbb{R}$.` | **a noun of the article for a tuple** (`pair`, `triple`, `tuple`, `quadruple`): the definition says what each component is, one after the other, as `$X$ is a NP`, `$T\colon X\to X$ is a NP`, `$\rho\in X$`, `$\delta\colon X\to\mathbb{R}$ satisfies …`, or as `a NP $X$`, each with one condition after `with` (`such that`, `satisfying`) at most. The noun names that list of binders. `Let $(Y,S)$ be a dynamical system.`, `For every dynamical system $(X,T)$, …` (`each`, `any`), `For all flows $(H,Y,\psi)$, …` bind the components one by one, with the names of the tuple in place of those of the definition: `Let $Y$ be a compact metric space and let $S\colon Y\to Y$ be a continuous map.` The definition is read only if that sentence is read with its own names; otherwise it says which noun phrase is not. Said of a tuple (`$(X,T)$ is a dynamical system`), after `there is`, or with one letter for the tuple (`Let $D$ be a dynamical system`), the noun is not read yet, and the sentence says so. `tests/TupleNouns` has the forms |
 | `Throughout, increasing means non-decreasing.`, `In this paper, …` | the words stand for the others in the following sentences (`strictly increasing` is unchanged) |
+| `Throughout, $\mathbb{N}$ denotes the set of positive integers.`, `Here $\mathbb{N}=\{1,2,\dots\}$.`, `In this paper, $\mathbb{N}$ does not contain $0$.`, `We write $\mathbb{R}_+$ for the set of positive real numbers.` | the symbol stands for this set from there on. Without such a sentence, `\mathbb{N}` contains `0`, and `\mathbb{R}_+` is the set of nonnegative real numbers. A sentence with the usual meaning (`As usual, $\mathbb{Z}$ denotes the integers.`) changes nothing |
 | `Throughout, $p$ and $q$ denote integers.`, `In this paper, the letters $s,t$ always denote integers.`, `Here and below, $d$ is an integer.` | from here on, each of the letters is an integer wherever it is bound: `For every $p\ge2$`, `If $q>2$`, `Let $p\in[1,3]$`, `\{1\le p\le5 : φ\}`, `\max_{1\le p\le3}`, `\forall p\in A`; `\lim_{q\to\infty}` is the limit of a sequence, and an exponent built from them is an integer power. Without the convention, a letter other than `n`, `m`, `k`, `j`, `i`, `N`, `M`, `K` bounded by inequalities alone is a real number |
 | In the running text: `Let $G$ be a group.`, `Fix $b\in(0,1)$.`, `We fix a commutative ring $R$.`, `We consider a topological space $Y$ and a continuous map $f\colon Y\to Y$.`, `Throughout this section, let $a>0$ be a real number.`, `In this section, $X$ is a metric space.`; `Throughout, $K$ denotes a field.`, `In this paper, let $V$ be a vector space over $K$.`, `From now on, $G$ and $H$ are groups.` | **a letter that the running text binds** holds to the end of its section; after `Throughout`, `In this paper` (`article`, `note`), `From now on`, `In the sequel`, `In what follows`, `Henceforth`, `For the rest of this paper`, to the end of the article. Every result after it that uses the letter and does not bind it has the binder as its first hypothesis, with the types that the binder is about: after `Let $G$ be a group.`, the lemma `For all $x\in G$, $xx^{-1}=1$.` is `∀ (G : Type) [Group G] (x : G), x * x⁻¹ = 1`, and its proof has the same `G`. A result that uses none of the letters has none of the binders. A result that binds the letter itself (`Let $G$ be an abelian group.`, `For every $b\in(2,3)$`, `There is a real number $b$ …`, `Consider a real number $b$.`, `If a real number $b$ is positive, then …`) has its own; `If $b>\frac12$, then …` is a hypothesis about the `b` of the text ([Where a letter holds](#where-a-letter-holds)). The convention says what the letters are with `denotes`, `denote`, `is`, `are`, `will denote`, `will be`, `stands for`, or with `let … be`, `fix`, `we fix`. `Throughout this subsection` is not read (a letter would hold longer than the sentence says); bind the letter in the section, or in the results. `tests/RunningText` has the forms |
 | In the running text: `Let $V$ be a finite set. Let $P$ be the set of all subsets of $V$. Let $K$ be a subset of $P$. Let $v\in V$.`, `Throughout, let $f\colon W\to W$ be a map.` | **a standing context**: sentences of the running text that begin with `Let` or `Fix` (after `Throughout,`, `In this paper,`, `From now on,` … to the end of the article; otherwise to the end of their section) where one is about a letter of another. Every result of their scope that uses one of these letters begins with all of them, in their order, as if it stated them itself (`Let $V$ be …. Let $P$ be …. Let $K$ be ….` before its first sentence), and its proof has them. So a notion that a definition makes with `K` takes the `K` of every later result. A result that binds one of the letters itself (`Let $K$ be a subset of $P$ with …`) has its own and not that sentence; a result that uses none of the letters has none of the sentences. A finding about a sentence of the context names its place in the text. `tests/StandingContext` has the forms |
@@ -12110,6 +12111,7 @@ These are refused:
 | --- | --- | --- |
 | `Let $P=(a,b)$.`, `For $r>0$, let $D_r=(C,r)$.` | the open interval, or the pair of its two parts? | `Let $I$ be the open interval $(a,b)$.` A pair as a value is not read. `$[a,b]$`, `$(a,b]$` and `$(0,\infty)$` need no words |
 | `Let $I$ denote the open interval $[0,1]$.` | the words and the formula do not say the same | the one that is meant |
+| `Let $f(\pi)=1$.`, `Set $h(\infty)=1$.`, `Set $f(a)=1$.` for an `a` that the text has introduced | what stands in the parentheses is fixed, and no name of a variable | `Suppose that $f(\pi)=1$.`, or the definition for every `x`: `Let $f(x)=1$ for all $x$.` |
 | `Let $f(x)=0$.`, where an earlier sentence, which is not read, writes `f(…)` or `f_…` | the definition of a constant function, or a condition on `x`? | `Define $f(x)=0$ for all $x$.`, `Suppose that $f(x)=0$.` |
 | `$(1)\ge(2)$`, `$\lambda=(5)$` | a number, the statement with this label, or an ideal? | the number without parentheses, or the reference of the statement (`\eqref{…}`) |
 
@@ -12339,6 +12341,10 @@ Such a letter is a number. As a side of an equation with a vector, a matrix or a
 it is not defined. In `If $x\in\mathbb{R}^n$, then …`, `n` is the dimension. A value for `n` comes
 first: `Let $x\in\mathbb{R}^n$ and let $n=2$.` is refused.
 
+A name that stands only in front of parentheses is a function, which the text has to introduce: `If
+$f(2x)=1$, then $f(4x)=2$.` is refused. A letter that is a number elsewhere in the sentence is a
+factor (`$a(b+c)=ab+ac$`). `Let $M$ be an $R$-module.` needs `Let $R$ be a ring.` before it.
+
 A letter is bound once. Where two phrases of a statement introduce one letter, one inside the
 other, the sentence is refused (`For every real number $x$, $f(x)>0$ for all $x\in A$.`). It is
 refused too where it introduces a letter anew with which another letter of the sentence is
@@ -12379,6 +12385,27 @@ refused if only such a sentence says what `m` is. The letter is new where a late
 sentence introduces it itself: after `let`, `fix` or a word like these (`Let $M\ne0$.`), with a
 signature (`If $f\colon A\to B$ is injective, …`), or as the letter of a range (`x` of `for all
 $x>0$`).
+
+Such a sentence can also give a meaning to a symbol or a word that has one already. From there on
+the usual meaning, or the one of an earlier definition, is not used. A later sentence with the
+symbol or the word is refused, and the finding quotes the sentence that is not read:
+
+| not read | refused after it |
+| --- | --- |
+| `Let $\pi$ be the wibble of $G$.`, `There is an element $e$ with $ee=e$.`, `The wibble of $G$ is denoted by $\Gamma$.` | `$\pi>3$`, `$e>2$`, `$\Gamma(3)=2$` |
+| `Here $\pi(x)$ denotes the number of primes up to $x$.`, `We write $\lVert x\rVert$ for the distance from $x$ to the next integer.` | `$\pi(x)$`, but not `$\pi$`; `$\lVert x\rVert$` |
+| `Let $q$ be the nice exponent of $G$.`, where `q` is defined before | `$q>4$` |
+| `Throughout, an integer is called \emph{even} if it is twice a wibble.` | `$n$ is even` |
+| `In this article, rings need not have an identity.` | `Let $R$ be a ring.`, but not `Let $R$ be a ring with identity.` |
+| `All graphs in this article are finite, simple, and undirected.` | `Let $G$ be a graph.`, but not `Let $G$ be a finite graph.` |
+
+A sentence that says the usual meaning (`Here $\pi$ is the circle number.`), one that recalls what a
+symbol is (`Recall that $q$ is …`) and one that only uses it (`The area is $\pi r^2$.`) change
+nothing. What a result or its proof says counts there.
+
+A convention about all objects of a kind is never applied to the results. `All groups are finite.`
+in the running text is refused also where it can be read as a statement: say it in each result
+(`Let $G$ be a finite group.`).
 
 ### Where a letter holds
 
@@ -12621,7 +12648,10 @@ constant.
 
 A word that such a sentence names and that the vocabulary has is read with the meaning of the
 vocabulary. The check lists these words as well (`readFromVocabulary` in its JSON). Compare the
-two meanings, or write the definition in words that are read.
+two meanings, or write the definition in words that are read. Where the sentence says that the
+word has a meaning of its own in the article (`Throughout, an integer is called \emph{even} if …`,
+`A function is called \emph{increasing} if it is strictly increasing and …`), the later sentences
+with the word are refused ([Letters that nothing introduces](#letters-that-nothing-introduces)).
 
 ### Notions that the article does not define
 

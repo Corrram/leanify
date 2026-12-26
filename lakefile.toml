@@ -918,6 +918,12 @@ srcDir = "tests"
 globs = ["NaturalRefused.+"]
 
 [[lean_lib]]
+# What a sentence that is not read says of a symbol, a letter or a word counts for the sentences after it.
+name = "NaturalUnread"
+srcDir = "tests"
+globs = ["NaturalUnread.+"]
+
+[[lean_lib]]
 # Where a binder, a hypothesis and a domain end; lists and trailing phrases after an equivalence.
 name = "Scopes"
 srcDir = "tests"

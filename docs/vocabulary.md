@@ -85,7 +85,9 @@ alone, whatever the fields:
   non-decreasing.`);
 * *natural number*: say *non-negative integer* or *positive integer*, or state
   the convention (`By a natural number we mean a non-negative integer.`). The
-  symbol $\mathbb{N}$ includes 0, as in Mathlib; $\mathbb{N}_0$ says so explicitly.
+  symbol $\mathbb{N}$ includes 0, as in Mathlib, unless the article says otherwise
+  (`Throughout, $\mathbb{N}$ denotes the set of positive integers.`); $\mathbb{N}_0$ says so
+  explicitly.
 
 ## The core vocabulary
 
