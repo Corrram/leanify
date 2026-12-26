@@ -301,10 +301,12 @@ structure St where
   /-- The same, of the sentences of results and proofs, with their environment: they are
   symbols of that result (and of its proof) only. -/
   unreadLocal : List (Nat × Codes) := []
+  /-- The symbols that the sentences which are not read write with an argument or an index (`Natural.appliedSymbols`). -/
+  usedUnread : List Codes := []
   /-- The letters that the sentence itself introduces (`$h$` in `Let $h\ne0$.`): they are new, whatever an unread sentence has called so. -/
   introduced : List Codes := []
-  /-- The introductions of the definitions read so far (`For a copula $C$,`), latest first. -/
-  forPrefixes : List (List PTok) := []
+  /-- The introductions of the definitions read so far (`For a copula $C$,`), latest first, each with its definitions. -/
+  forPrefixes : List (List PTok × List Nat) := []
   /-- The object that the latest sentence says a value is attained by. -/
   lastAttained : List PTok := []
   globs : List Glob := []
@@ -349,6 +351,16 @@ structure St where
   extrema : List (Nat × Extremum) := []
   /-- Citations accumulated in the current proof, and its earlier steps. -/
   proofEnv : Nat := 0
+  /-- The number of claims before the result or proof `proofEnv`. -/
+  claimsBefore : Nat := 0
+  /-- The letters that the result or proof had before the sentence that is read, and those of the running text between which the sentence states a
+  relation (`Let $a<b$.`): not the other letters that it takes from the text. -/
+  standing : List Codes := []
+  /-- The letters in force that words without a noun do not introduce anew (`Compile.keptLetters`). -/
+  kept : List Codes := []
+  /-- The letters of the running text that a sentence of a result or proof has bound itself (`There is a real number $x$ with …`), with the environment:
+  in the sentences after it, they are not those of the text. And those that a sentence of the text introduces anew which is not read (`textEnv`). -/
+  boundIn : List (Nat × Codes) := []
   proofCites : List Nat := []
   proofSteps : List Nat := []
   /-- The most recent subject (for `its`). -/
@@ -363,6 +375,11 @@ structure St where
   a later sentence has them only where it names their variable, not because their condition
   is about a variable that it names. -/
   openBinders : List BindInfo := []
+  /-- The letters that a reading has made up for objects without one (`Let $H$ be a subgroup of a cyclic group.`), with their environment (`textEnv`
+  in the running text): a later sentence that writes such a letter means another object (`St.unwrite`). -/
+  madeUp : List (Nat × Codes) := []
+  /-- The displays of the sentence at hand whose words join statements (`Flex.joinedDisplays`), by their first and last places. -/
+  together : List (Nat × Nat) := []
   /-- The hypotheses of the current result or proof, in order: every later claim of
   their scope is made under them. -/
   envHyps : List Hyp := []
@@ -589,6 +606,9 @@ adjective of maps that is meant on a domain (`homomorphism`, `injective`) is abo
   assumedTerms : List (Nat × Codes) := []
   /-- The results and proofs with a formula that says one of two things (`$x=\pm1$`). -/
   signedIn : List Nat := []
+  /-- The letters that a range at the end of the sentence introduces and that stand before it (`a` and `b` of `Every function $f$ on $[a,b]$ is bounded for
+  all $a<b$.`, `Compile.usedTwice`): the words before the range do not introduce them. -/
+  ranged : List Codes := []
   /-- The letters that nothing introduces and that a reading took for real numbers, with their environment (`loneNumbers`). -/
   numbersMade : List (Nat × Codes) := []
   /-- The letters that only an assumption of a result names, in an argument of a function (`x` in `Suppose that $f(x)>0$.`), with the environment and
@@ -707,6 +727,13 @@ def visibleIn (st : St) (i : Nat) : Bool :=
   | some e => e == st.curEnv || st.curProved == some e || st.sentEnv == some e ||
     st.imports.contains (st.curEnv, e)
   | none => true
+
+/-- Whether a visible definition names `key`. -/
+def _root_.Leanify.St.defines (st : St) (key : Codes) : Bool := st.globs.zipIdx.any fun (g, i) => g.key == key && visibleIn st i
+
+/-- The type of the visible definition named `key`. -/
+def _root_.Leanify.St.definedType (st : St) (key : Codes) : Option Ty :=
+  (st.globs.zipIdx.find? fun (g, i) => g.key == key && visibleIn st i).map (·.1.ty)
 
 /-- The visible definition named `key`. A symbol may name a constant and, written with a
 subscript, a family (`M`, and `M_r` for `r\in[0,1]`): the printed use says which one is
@@ -3165,6 +3192,19 @@ def onlyStarts (v : Codes) : Nat → MT → Bool
     | .conj xs => xs.all (onlyStarts v f)
     | _ => false
 
+/-- The letter of `vs` that the words bind without saying over what it ranges (`for all $x\in A$ and $B$`), where the text has introduced it as an
+object that is no number (`Let $B$ be a set of real numbers.`). A number may have the letter of the terms of a sequence or of a list: `$a$` beside
+`$(a_n)$`, `$x$` beside `$x_1,\dots,x_n$`. -/
+def otherObject (st : St) (vs : List Codes) : Option Codes :=
+  let terms (n : Codes) : Bool := st.infSeqs.any (·.2 == n) || st.seqs.any (·.1 == n) || st.families.any (·.2.1 == n)
+  vs.find? fun v => !terms v && ((st.envBinders.any fun b => b.name == v && b.ty != .real) ||
+    (st.textLetters.contains v && st.fixed.any fun (_, b) => b.name == v && b.ty != .real))
+
+/-- The finding about such a letter. -/
+def otherObjectText (v : Codes) : Codes :=
+  w!"the text has introduced $" ++ v ++ w!"$ as an object that is no number, and here the words bind $" ++ v ++
+    w!"$ again without saying what it is: say what $" ++ v ++ w!"$ is here, or use another letter"
+
 /-- The domain of the quantified variables `vs` without the mark of a bound alone (`for all
 $n\ge1$`, `Math.alone`), and whether they are integers: index letters are, others are real
 numbers. A bound that does not say it is a finding (`Math.aloneIssue`); a letter that the
@@ -3172,6 +3212,8 @@ article declares has its kind from there (`declaredInt`). -/
 def aloneDom (vs : List Codes) (dom : MT) : M (MT × Bool) := do
   let (d, isAlone) := Math.aloneOf dom
   if !isAlone then return (dom, false)
+  if Math.isBareDomain d || (Math.sharedWith d).isSome then
+    if let some v := otherObject (← get) vs then fail E.finding (otherObjectText v)
   let declared := (← get).letters
   if vs.all declared.contains then return (if (Math.sharedWith d).isSome then Math.unstatedReals else d, false)
   -- (`p'` beside `Throughout, $p$ denotes an integer.`: the convention is about `p` alone)
@@ -4209,7 +4251,7 @@ def ValueDomain.beyond (d : ValueDomain) (v : Codes) (cs : List MT) : List MT ×
 
 /-- Whether the scope, the result, the running text or a definition says what the letter `j` is. -/
 def explained (sc : Scope) (st : St) (j : Codes) : Bool :=
-  (lookupLocal sc j).isSome || st.globs.any (·.key == j) || st.envBinders.any (·.name == j) || st.fixed.any (·.2.name == j)
+  (lookupLocal sc j).isSome || st.defines j || st.envBinders.any (·.name == j) || st.fixed.any (·.2.name == j)
 
 /-- The letters of a formula, a letter with a number below it as one name (`x_1`). -/
 def letterNames : Nat → MT → List Codes
@@ -5177,18 +5219,40 @@ def productTerm (T : Scope → PF → MT → M (Tm × Ty)) (sc : Scope) (pf : PF
     let estimate (m : MT) : Bool := match m with | .app (.id [79]) _ | .app (.id [111]) _ => true | _ => false
     if rs.all fun r => aboutTerms r.1 && !estimate r.2 then
       if let some (a, n) ← openTerm sc (x :: rs.map (·.2)) then fail E.finding (openTermText a n)
+    -- (`\{a\}=\{b\}`: two sets with one element, or two fractional parts)
+    let single (m : MT) : Option MT := match m with | .finset [.tuple _] => none | .finset [e] => some e | _ => none
+    let sides := x :: rs.map (·.2)
+    if sides.any (fun m => (single m).isSome) && rs.all fun r => r.1 == .eq || r.1 == .ne then
+      let st0 ← get
+      let isNumber (m : MT) : M Bool := do
+        let ty ← tryCatch (do pure (some (← T sc none m).2)) fun _ => pure none
+        set st0
+        pure (ty == some .real)
+      let kinds : List Nat ← sides.mapM fun m => match single m with
+        | some a => do pure (if ← isNumber a then 1 else 0)
+        | none => do pure (if ← isNumber m then 2 else 0)
+      if kinds.contains 1 && !kinds.contains 0 then
+        -- (`\{2x\}=2x-\lfloor 2x\rfloor`)
+        if kinds.contains 2 then
+          fail E.finding w!"braces around one number are the set with this element ($\\{a\\}$), and here they are compared with a number: write parentheses where they only group the term, and a name of its own for the fractional part ($\\operatorname{frac}(a)$)"
+        else
+          fail E.finding w!"an equation between braces around one number ($\\{a\\}=\\{b\\}$) can be one of sets with one element or one of fractional parts: write $a=b$ for the sets, and a name of its own for the fractional part ($\\operatorname{frac}(a)$)"
     -- (`$(a_n)<(b_n)$`, `$a>0$` of a sequence `(a_n)`: a sequence is no function on the line)
     if rs.any fun r => [Rel.lt, .le, .gt, .ge].contains r.1 then
       let st ← get
       for s in x :: rs.map (·.2) do
         if let .id k := s then
-          if (st.infSeqs.any fun (e, a) => a == k && (e == st.curEnv || st.curProved == some e)) && (match lookupLocal sc k with | some (_, .fn _ _) => true | _ => false) then
+          -- (not where a number has the same letter, `$x_n\to x$`: the letter alone is the number)
+          if (st.infSeqs.any fun (e, a) => a == k && (e == st.curEnv || st.curProved == some e)) && (lookupLocalTy (· == .real) sc k).isNone &&
+              !(← definedBeside sc k) && (match lookupLocal sc k with | some (_, .fn _ _) => true | _ => false) then
             fail E.finding (w!"$" ++ k ++ w!"$ is a sequence: write the relation of its terms ($" ++ k ++ w!"_n>0$ for all $n$)")
   | _ => pure ()
   match m with
   | .app (.id h) [_] =>
     if h == w!"@twosigns" then
       fail E.finding w!"the signs $\\pm$ do not say here whether one of the two statements holds or both do: write them out ($x=1$ or $x=-1$)"
+    if h == w!"@labelside" then
+      fail E.finding w!"a numeral alone in parentheses can be a number, the label of a statement or the ideal that the number generates: write the number without parentheses, a statement by its reference ($\\eqref{…}$), an ideal in words"
     if h == w!"@slashmul" then
       fail E.finding w!"a product after a slash does not say what is below it: write $x/(2y)$ or $\\frac{x}{2y}$, or $\\frac{x}{2}y$"
     if h == w!"@openarg" then
@@ -7910,9 +7974,13 @@ where
           if let some n := rn then
             if let .fn .real st := n.ty then
               let st0 ← get
-              match ← tryCatch (some <$> term f sc none e) (fun _ => pure none) with
-              | some (et, .real) => return (.app n.value et, st)
-              | _ => set st0
+              match ← tryCatch (Sum.inl <$> term f sc none e) (fun x => pure (Sum.inr x)) with
+              | .inl (et, .real) => return (.app n.value et, st)
+              | .inl _ => set st0
+              -- (`a compact subset of $\mathbb{R}^n$` with a letter that nothing introduces: the dimension, which the phrase binds)
+              | .inr x =>
+                set st0
+                if (match e with | .id _ => true | _ => false) && (x.code == E.undefined || x.code == E.free) then throw x
       -- `C^{\mathrm{op}}`, `X^{\mathrm{op}}`, `f^{\mathrm{op}}`, `F^{\mathrm{op}}`: the opposite
       -- category, and its objects, morphisms and functors (`oppositeTerm`)
       if isOpSup e then
@@ -8501,11 +8569,6 @@ where
       match ts, rels with
       | [a, b], [.eq] =>
         if isPredTy a.2 && a.2 == b.2 then pure (setEq a.2 a.1 b.1, .prop)
-        -- `A=\{1\}`: a set of numbers and the set of one number
-        else if a.2 == .fn .real .prop && b.2 == .real then
-          pure (setEq a.2 a.1 (.lam .real .tt (.eq (.loc 0) (shift 1 0 b.1))), .prop)
-        else if b.2 == .fn .real .prop && a.2 == .real then
-          pure (setEq b.2 (.lam .real .tt (.eq (.loc 0) (shift 1 0 a.1))) b.1, .prop)
         -- `K=\{1\}` of a set of elements of a type that the article binds: the numerals as
         -- elements of the type
         else if numeralsFor b a then pure (setEq a.2 a.1 (← coerce b.1 b.2 a.2), .prop)

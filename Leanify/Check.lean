@@ -1166,11 +1166,25 @@ def undefinedDefs (V : Vocab) (d : Doc) : List Nat :=
     | some (.const j) => V.consts.length ≤ j
     | _ => false
 
+/-- The constants of the vocabulary in a term. -/
+def constsIn : Tm → List Nat
+  | .const i => [i]
+  | .app g x => constsIn g ++ constsIn x
+  | .lam _ a b => constsIn a ++ constsIn b
+  | .add x y | .sub x y | .mul x y | .div x y | .eq x y | .lt x y | .le x y
+  | .and x y | .or x y | .imp x y | .iff x y | .guard x y => constsIn x ++ constsIn y
+  | .neg x | .abs x | .powNat x _ | .not x => constsIn x
+  | .cases p v r => constsIn p ++ constsIn v ++ constsIn r
+  | .all _ b | .ex _ b | .the _ b => constsIn b
+  | _ => []
+
 /-- What an article uses without defining it: the nouns and adjectives its preamble
 declares, and the symbols it introduces for quantities that it does not define, each
-with its name. -/
+with its name. A property that no definition and no claim uses is none of them. -/
 def notDefinedHere (V : Vocab) (d : Doc) (tex : Bool := false) : List String :=
-  V.declaredPhrases.map Codes.toString ++ (undefinedDefs V d).map fun i =>
+  let used := ((d.values ++ d.claims.map (·.body)).flatMap constsIn).eraseDups
+  let idle := V.declaredProperties.filter fun p => !p.2.any used.contains
+  ((V.declaredPhrases.filter fun p => !idle.any (·.1 == p)).map fun p => (Codes.toString p).replace " - " "-") ++ (undefinedDefs V d).map fun i =>
     let sym := d.globNames.getD i s!"g{i}"
     let sym := if tex then s!"${sym}$" else sym
     match d.names.find? (·.2 == i) with
@@ -1300,7 +1314,7 @@ def checkArticle (V : Vocab) (path : System.FilePath) (prose claims : Bool := fa
   let (own, readAs) := (read.map fun r => (r.own, r.known)).getD ([], [])
   let V := (read.map (·.vocab)).getD V
   -- (named apart from the notions that the article does not define at all)
-  let ownNames := (V.declaredPhrases.map Codes.toString).filter (!before.contains ·)
+  let ownNames := ((V.declaredPhrases.map Codes.toString).filter (!before.contains ·)).map (·.replace " - " "-")
   let k := (lines.findIdx? isBeginDocument).getD lines.length
   let bad := (Declared.ofPreamble (lines.take k)).2
   unless bad.isEmpty || json do

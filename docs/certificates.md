@@ -66,6 +66,13 @@ as *verified as read*. The result itself is not affected where its mark is
 already cautious: a statement with an unread sentence is *partly checked*, and a
 result is *derived* only from a proof that is read completely.
 
+The list does not have the unread sentences of the running text. Where such a sentence
+introduces a letter (`Let $M$ be the wibble of $G$.`), a result that uses `M` is refused, and
+not read about a new `M` ([Letters that nothing
+introduces](writing.md#letters-that-nothing-introduces)). Any other condition that only an
+unread sentence of the running text states (`All groups are finite.`) is not in the claims:
+they are then about every group.
+
 **The hypotheses can hold.** A statement `for every x with P(x), Q(x)` is true
 if no `x` has `P`: a mistyped hypothesis (`$0<x<0$`) makes every conclusion
 provable. The same holds for a step of a proof: under an assumption or a case

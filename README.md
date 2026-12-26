@@ -158,7 +158,11 @@ The examples are short papers in the usual style, each certified by CI:
   contradictions and inductions, each step closed by the standard tactic;
 * [`tests/TailDependence`](tests/TailDependence), two notions of positive
   dependence of copulas, with the field `unitsquare`; the independence copula shows
-  that the hypotheses of its proofs can be met.
+  that the hypotheses of its proofs can be met;
+* [`examples/SemiCutting`](examples/SemiCutting), an arXiv article on graph theory by
+  other authors (CC BY 4.0), with the 17 edits that let Leanify read its definitions and
+  results, and a reason for each. Its results have Lean proofs of their own, so they are
+  marked *checked*.
 
 `bash scripts/ci.sh` runs every check of the repository, as CI does.
 
@@ -182,6 +186,7 @@ The examples are short papers in the usual style, each certified by CI:
 | --- | --- |
 | `Leanify/Lex.lean`, `Segment.lean`, `Math.lean` | Lexing (macros, blocks), sentence segmentation, formulas |
 | `Leanify/Grammar.lean`, `Elab.lean`, `Doc.lean` | Sentence constructions and their readings, compilation of an article (`compileArticle`) |
+| `Leanify/Wording.lean`, `Natural.lean`, `Compose.lean`, `Marks.lean` | Other wordings of a sentence, turned into sentences that the grammar reads |
 | `Leanify/Syntax.lean`, `Denote.lean` | The core language and its Lean denotation |
 | `Leanify/Vocab.lean`, `Library/` | Vocabularies, `phrase!`, and the fields: each is data (phrases, types and the names of their Lean meanings) |
 | `Leanify/Meta.lean`, `Readable.lean`, `Certify.lean` | The commands `#leanify_article`, `#leanify_semantics`, `#leanify_certify` |
@@ -190,6 +195,7 @@ The examples are short papers in the usual style, each certified by CI:
 | `reader/` | The web reader: the article rendered from its source with the status of every sentence, its Lean version, and the guide to checking the certificate |
 | `tex/leanify.sty` | The check on every compile (with shell escape), the certificate with `certify`, and margin marks with `status` |
 | `docs/`, `mkdocs.yml` | The documentation site, https://corrram.github.io/leanify/ |
+| `scripts/check_wordings.py`, `scripts/wordings/` | Generated sentences with a known meaning, the test of the grammar |
 | `scripts/leanify_diagnostics.py` | Findings from the certificate report, for editors and CI |
 | `scripts/leanify_suggest.py`, `scripts/leanify_prove.py` | A hook proposes rewrites of unread sentences, or proofs of open obligations; the checker and Lean decide. `leanify_prove.py` also finds values at which an open claim fails |
 | `scripts/leanify_auto.py`, `scripts/leanify_hook.py`, `scripts/leanify_status.py` | From the article to its certificate in one command, with a model behind a ready hook; and where the article stands, in the words of its author |

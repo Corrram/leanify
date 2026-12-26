@@ -190,4 +190,5 @@ def test(read, every=1):
         elif A["read"] and pairs.same(A, B):
             yield "right", t, []
         else:
-            yield "wrong", t, [*B["claims"], "the first wording, " + first + ":", *(w for _, w in A["why"]), *A["claims"]]
+            info = [*B["claims"], "the first wording, " + first + ":", *(w for _, w in A["why"]), *A["claims"]]
+            yield "wrong" if A["read"] else "alone", t, info

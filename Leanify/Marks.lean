@@ -164,6 +164,76 @@ def markOf (n : Codes) : Codes := match n.drop (Math.markBase n).length with | [
 
 def isPrimed (n : Codes) : Bool := n.getLast? == some 39
 
+/-! ### Names with an index or an accent
+
+`every $x\in A$ satisfies $x<x_0$, and $x_0>0$`: where the article has given `x_0` a meaning, it is another letter than the `x` of the phrase, and the
+second statement says nothing of `x`. The name becomes one token (`Math.isOwnName`), which the formula parser reads as before. -/
+
+/-- The key of a name that `atom` has found (`x`, `\gamma`, `\bar{x}`), and its letter. -/
+def atomKeys (own : List PTok) (nm : Codes) : Codes × Codes :=
+  (if nm.length == 1 then nm else 92 :: nm,
+    (own.findSome? fun t => match t.tok with | .mvar c => some [c] | .cmd n => if Math.greekNames.contains n then some (92 :: n) else none | _ => none).getD [])
+
+/-- The index of a name as its key has it: a number or one letter. -/
+def indexKey (g : List PTok) : Option Codes :=
+  let digits := g.filterMap fun t => match t.tok with | .mnum d => some (48 + d) | _ => none
+  if !g.isEmpty && digits.length == g.length then some digits else match g with
+    | [t] => (match t.tok with
+      | .mvar c => some [c]
+      | .cmd n => if Math.greekNames.contains n then some (92 :: n) else none
+      | _ => none)
+    | _ => none
+
+/-- The names at the head of the tokens: a letter, and after it an index. The tokens of the letter, its key, the letter itself, the key with the index, and
+what follows the letter and the index. -/
+def named (ts : List PTok) : Option (List PTok × Codes × Codes × Option Codes × List PTok × List PTok) := do
+  let (own, nm, rest) ← atom ts
+  let (k, letter) := atomKeys own nm
+  match rest with
+  | u :: r1 =>
+    if u.tok != .msym 95 then some (own, k, letter, none, rest, rest) else
+    let (g, r2) := script r1
+    some (own, k, letter, (indexKey g).map (k ++ [95] ++ ·), rest, r2)
+  | [] => some (own, k, letter, none, rest, rest)
+
+/-- The names with an index or an accent that a formula introduces, each with its letter: `x_0` of `x_0\in A`, `x_1` and `x_2` of `x_1,x_2>0`. -/
+def introducedNames : Nat → List PTok → List (Codes × Codes)
+  | 0, _ => []
+  | f + 1, ts => match named ts with
+    | some (own, k, letter, key, rest, r) =>
+      let (nm?, r) := match key with | some i => (some (i, letter), r) | none => (if own.length > 1 then some (k, letter) else none, rest)
+      (match r with
+      | [] => nm?.toList
+      | t :: r' => if isRelTok t.tok then nm?.toList else if t.tok == .msym 44 then nm?.toList ++ introducedNames f r' else [])
+    | none => []
+
+/-- The tokens of a sentence with each name of the article that has an index or an accent (`names`) as one token, also with those that a phrase of the
+sentence introduces beside the letter alone (`there is $x_0\in A$ such that every $x\in A$ …`), and so with the letter of each family in front of its index
+(`heads`) where the sentence has the same letter alone. -/
+def ownNames (names heads : List Codes) (ts : List PTok) : List PTok :=
+  -- (the letters that stand alone: `x`, not the `x` of `x_0` or of `\bar x`)
+  let rec alone : Nat → List PTok → List Codes
+    | 0, _ | _, [] => []
+    | f + 1, t :: r => match atom (t :: r) with
+      | some (own, nm, rest) => (if own.length == 1 && !rest.head?.any (·.tok == .msym 95) then [(atomKeys own nm).1] else []) ++ alone f rest
+      | none => alone f r
+  let bare := (alone (ts.length + 1) ts).eraseDups
+  let names := names ++ if bare.isEmpty then [] else
+    (phraseFormulas (items ts)).flatMap fun q => ((introducedNames q.1.length (bodyOf q.1)).filter (bare.contains ·.2)).map (·.1)
+  let rec go : Nat → List PTok → List PTok
+    | 0, ts => ts
+    | _, [] => []
+    | f + 1, t :: r =>
+      -- (`f^x_0`: the index belongs to `f`)
+      if t.tok == .msym 94 || t.tok == .msym 95 then (match r with | x :: r' => if x.tok == .lbrace then t :: go f r else t :: x :: go f r' | [] => [t]) else
+      match named (t :: r) with
+      | some (own, k, letter, key, rest, r') =>
+        if key.any names.contains then { t with tok := .cmd ([64, 58] ++ key.getD []) } :: go f r' else
+        if own.length > 1 && names.contains k then { t with tok := .cmd ([64, 58] ++ k) } :: go f rest else
+        if bare.contains letter && heads.contains k && rest.head?.any (·.tok == .msym 95) then { t with tok := .cmd ([64, 59] ++ k) } :: go f rest else own ++ go f rest
+      | none => t :: go f r
+  go (ts.length + 1) ts
+
 /-- Whether a sentence has a mark in a formula. -/
 def hasMark : List PTok → Bool
   | [] => false

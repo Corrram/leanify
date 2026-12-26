@@ -332,12 +332,28 @@ def isMarked (n : Codes) : Bool :=
 /-- Such a name without its mark (a hat stays: `\hat{x}` is no letter with something after it). -/
 def markBase (n : Codes) : Codes := n.takeWhile fun c => c != 39 && c != 94 && c != 95
 
+/-- Whether a token stands for a name with an index or an accent that the article has given a meaning (`Marks.ownNames`): `@:x_0` for the symbol
+`x_0`, `@:\bar{x}` for `\bar x`, and `@;\gamma` for the letter of a family in front of its index, `\gamma_T`. -/
+def isOwnName (n : Codes) : Bool := n.take 2 == [64, 58] || n.take 2 == [64, 59]
+
 /-- The name that a token stands for which the reading makes and no command of LaTeX is: a letter with a
-mark that the text introduces as a name (`x'`, `\lambda^*`, `Leanify/Marks.lean`), and the words of a
-value (`@the length of $`, `Natural.valueInWords`). -/
+mark that the text introduces as a name (`x'`, `\lambda^*`, `Leanify/Marks.lean`), a name of the article with an index or an accent
+(`isOwnName`), and the words of a value (`@the length of $`, `Natural.valueInWords`). -/
 def fusedName (n : Codes) : Option Codes :=
   if isMarked n then some (if (markBase n).length == 1 then n else 92 :: n)
-  else if n.take 5 == w!"@the " then some n else none
+  else if n.take 5 == w!"@the " then some n
+  else if isOwnName n then some (n.drop 2) else none
+
+/-- The formula of such a name: `x_0` is the letter `x` with the index `0`. -/
+def ownTerm (n : Codes) : MT :=
+  if n.take 2 == [64, 59] then .id (n.drop 2) else
+  let b := n.takeWhile (· != 95)
+  let i := n.drop (b.length + 1)
+  if b.isEmpty || i.isEmpty || n.head? == some 64 then .id n
+  else if i.all fun c => 48 ≤ c && c ≤ 57 then .sub (.id b) (.num (i.foldl (fun k c => 10 * k + (c - 48)) 0))
+  else if (if i.head? == some 92 then i.drop 1 else i.drop 1 ++ i.take 1).all (fun c => 97 ≤ c && c ≤ 122 || 65 ≤ c && c ≤ 90) && (i.length == 1 || i.head? == some 92) then
+    .sub (.id b) (.id i)
+  else .id n
 
 /-- Whether a command names a variable: a Greek letter, or a name with a mark. -/
 def isNameCmd (n : Codes) : Bool := greekNames.contains n || isMarked n
@@ -391,6 +407,7 @@ def simplify : Nat → List PTok → Option (List MTok)
     | .ref _ _ => simplify f ts
     | .cmd n =>
       if let some s := usualSign n then (s :: ·) <$> simplify f ts
+      else if n.take 2 == [64, 59] then (MTok.id n :: ·) <$> simplify f ts
       else if (fusedName n).isSome then (MTok.id (cmdKey n) :: ·) <$> simplify f ts
       else if n == w!"longmapsto" then (MTok.cmd w!"mapsto" :: ·) <$> simplify f ts
       else if n == w!"text" then
@@ -762,6 +779,11 @@ def sameTerm : Nat → MT → MT → Bool
 def isUnstatedReals : MT → Bool
   | .ival (.neg (.id a)) (.id b) true true => a == w!"\\infty" && b == w!"\\infty"
   | _ => false
+
+/-- Whether a domain, below the mark of `alone`, is the one of a letter that the words bind without a domain and without a bound
+(`Grammar.bareDomain`). -/
+def isBareDomain (d : MT) : Bool :=
+  isUnstatedReals d || (match d with | .id n => n == w!"\\mathbb{R}" | _ => false)
 
 /-- The two variables of `\max_{(u,v)\in A^2} e` and `\sup_{u,v\in A} e`, each with its
 set: the extremum is over the values of `e` at all pairs. -/
@@ -1492,7 +1514,7 @@ def run : Nat → Mode → List MTok → R
         | _ => none
       match sample <|> bracketE with
       | some r => some r
-      | none => some (.id n, rest)
+      | none => some (ownTerm n, rest)
     | .sym 40 :: rest =>
       (do
         let (m, rest') ← run f (.list 41 []) rest
@@ -1577,13 +1599,16 @@ def run : Nat → Mode → List MTok → R
         | .conj xs => if xs.length ≥ 2 then some (.finset xs, r1) else none
         | _ => none) <|>
       (do
-        -- braces as parentheses: `4\int_0^1\{C(u,u)+C(u,1-u)\}\de u`
+        -- one term in braces
         let (x, r1) ← run f .top rest
         let r2 ← expect .setr r1
-        -- (braces around a pair are a set: `\{(0,0)\}`)
         match x with
+        -- (braces around a pair are a set: `\{(0,0)\}`)
         | .tuple [a, b] => some (.finset [.tuple [a, b]], r2)
-        | _ => some (bracketed x r2, r2))
+        -- (a condition in braces: the event, `P(\{X>0\})`)
+        | .chain .. | .land .. | .lor .. | .lnot .. | .limp .. | .liff .. | .quant .. => some (bracketed x r2, r2)
+        -- the set with this element, `\{a+1\}`; where braces are parentheses, the tokens have parentheses (`braceToks`)
+        | _ => some (.finset [x], r2))
     | .cmd n :: rest =>
       if n == w!"frac" then do
         let (a, r1) ← run f .group rest
@@ -2007,7 +2032,7 @@ def run : Nat → Mode → List MTok → R
         | .conj xs => some (.tuple xs, r1)
         | _ => none)
     | .digit d :: rest => some (.num d, rest)
-    | .id n :: rest => some (.id n, rest)
+    | .id n :: rest => some (ownTerm n, rest)
     | .cmd n :: rest => some (.id ([92] ++ n), rest)
     -- `g_*`, `R^-`, `R^+`
     | .sym 42 :: rest => some (.id [42], rest)
@@ -2363,9 +2388,96 @@ def quantVarKey : List MTok → Option Codes
       some (k ++ [95, 123] ++ (ns.intersperse [44]).flatten ++ [125])
   | _ => none
 
+/-! ### Braces around one term
+
+`\{a+1\}` is the set with this element, and in some articles the fractional part of a number. Braces are parentheses where the formula needs
+parentheses: around a sum that is a factor, that is subtracted or to which an operator applies (`n\{1-x\}`, `\int_0^1\{f(x)+g(x)\}\de x`), around the
+base of a power (`\{f(x)\}^2`), after a slash, and around the argument of a named function (`\exp\{-x^2\}`). -/
+
+/-- The tokens of a group outside of its inner brackets. -/
+def topToks (ts : List MTok) : List MTok := ((ts.zip (depths ts)).filter (·.2 == 0)).map (·.1)
+
+/-- Whether the tokens in braces are one term: no list, no condition, no dots. -/
+def oneTerm (inner : List MTok) : Bool :=
+  let top := topToks inner
+  let apart (t : MTok) : Bool := match t with
+    | .sym c => c == 44 || c == 58 || c == 59
+    | .row | .text _ | .begin _ => true
+    | .cmd n => wConnectives.contains n || [w!"mid", w!"colon", w!"not", w!"quad", w!"qquad", w!"to", w!"mapsto"].contains n
+    | t => isDots t
+  !inner.isEmpty && !top.any (fun t => apart t || (relOf t).isSome) && (top.filter (· == .sym 124)).length % 2 == 0
+
+/-- Whether the tokens are subscripts, exponents and primes, `_{n+1}^2`. -/
+def onlyScripts : Nat → List MTok → Bool
+  | _, [] => true
+  | 0, _ => false
+  | f + 1, t :: r =>
+    if t == .sym 39 then onlyScripts f r else
+    if t != .sym 94 && t != .sym 95 then false else
+    match r with
+    | .lb :: r' => match untilClose (r'.length + 1) 0 [] r' with
+      | some (_, r'') => onlyScripts f r''
+      | none => false
+    | _ :: r' => onlyScripts f r'
+    | [] => false
+
+/-- Whether the term `inner` in braces, after the token `before` and before the tokens `rest`, needs parentheses there. -/
+def needsParens (before : Option MTok) (inner rest : List MTok) : Bool :=
+  let top := topToks inner
+  let sum := top.any fun t => t == .sym 43 || t == .sym 45 || t == .cmd w!"pm" || t == .cmd w!"mp"
+  let symbol := inner.all isDigitTok || (match inner with | .id _ :: r => onlyScripts (r.length + 1) r | _ => false)
+  let operators : List Codes := [w!"sum", w!"prod", w!"int", w!"iint", w!"iiint", w!"oint", w!"lim"]
+  let ends (t : MTok) : Bool := match t with
+    | .id _ | .digit _ | .rb | .setr => true
+    | .sym c => c == 41 || c == 93 || c == 39 || c == 33 || c == 45 || c == 47 || c == 42
+    | .cmd n => n == w!"cdot" || operators.contains n
+    | _ => false
+  let begins (t : MTok) : Bool := startsFactor t || t == .diff || t == .sym 47 || t == .sym 42 || t == .sym 33 || t == .sym 39 || t == .cmd w!"cdot"
+  let next := rest.head?
+  let function : Bool := match before with
+    | some (.cmd n) => wFunctions.contains n && !measures.contains n
+    | some (.id n) => !symbol && (n.take 13 == w!"\\operatorname" || n == w!"\\mathbb{E}" || n == w!"\\mathbf{E}" || n == w!"\\mathrm{E}")
+    | _ => false
+  function || (sum && (before.any ends || next.any begins)) || (!symbol && (next == some (.sym 94) || before == some (.sym 47))) ||
+    (top.any (isCmdIn operators) && next.any begins)
+
+/-- The tokens of a formula with parentheses for the braces that are parentheses. -/
+def braceToks : Nat → Option MTok → List MTok → List MTok
+  | 0, _, ts => ts
+  | _ + 1, _, [] => []
+  | f + 1, before, t :: ts =>
+    if t != .setl then t :: braceToks f (some t) ts else
+    match untilSetr (ts.length + 1) 0 [] ts with
+    | none => t :: braceToks f (some t) ts
+    | some (inner, rest) =>
+      let body := braceToks f none inner
+      if oneTerm inner && needsParens before inner rest then .sym 40 :: (body ++ .sym 41 :: braceToks f (some (.sym 41)) rest)
+      else .setl :: (body ++ .setr :: braceToks f (some .setr) rest)
+
+/-- Whether braces of a formula are parentheses. -/
+def bracesAsParens (ts : List MTok) : Bool := ts.contains .setl && braceToks (ts.length + 1) none ts != ts
+
+/-- The terms of a formula in braces that can be a set with one element or a fractional part: braces around one term which are no parentheses, and which
+are not beside a set operation (`x\in\{a\}`, `A\cup\{a\}`). -/
+def looseBraces (ts : List MTok) : List (List MTok) :=
+  let ts := braceToks (ts.length + 1) none ts
+  let ofSets (more : List Codes) (t : MTok) : Bool := match t with
+    | .cmd n => more.contains n || [w!"cup", w!"cap", w!"setminus", w!"subset", w!"subseteq", w!"subsetneq", w!"supset", w!"supseteq", w!"supsetneq",
+        w!"times", w!"sqcup", w!"uplus", w!"triangle", w!"bigtriangleup"].contains n
+    | _ => false
+  (List.range ts.length).filterMap fun k => match ts.drop k with
+    | .setl :: r => (match untilSetr (r.length + 1) 0 [] r with
+      | some (inner, rest) => if oneTerm inner && !(k > 0 && (ts[k - 1]?).any (ofSets [w!"in", w!"notin"])) && !rest.head?.any (ofSets [w!"ni"]) then some inner else none
+      | none => none)
+    | _ => none
+
+/-- `run` for all tokens of a formula. -/
+def runAll (m : Mode) (ts : List MTok) : R :=
+  run (8 * ts.length + 64) m (if ts.contains .setl then braceToks (ts.length + 1) none ts else ts)
+
 /-- The whole token list as one chain (or term). -/
 def wholeTop (ts : List MTok) : Option MT :=
-  match run (8 * ts.length + 64) .top ts with
+  match runAll .top ts with
   | some (x, []) => some x
   | _ => none
 
@@ -2391,10 +2503,10 @@ def bareQuant (isAll : Bool) (body : MT) : List Codes → MT
   | [] => body
   | v :: vs =>
     let says (w : Codes) : Bool := isIndexLetter w || !(MT.valueTerms w 64 body).isEmpty
-    let reals : MT := .id w!"\\mathbb{R}"
+    let reals : MT := alone (.id w!"\\mathbb{R}")
     if !(v :: vs).any says then .quant isAll (v :: vs) reals body else
     if (v :: vs).all isIndexLetter then .quant isAll (v :: vs) (withUses (v :: vs) [body] (alone unstatedReals)) body else
-    .quant isAll [v] (if says v then withUses [v] [body] (alone (if isIndexLetter v then unstatedReals else reals)) vs else reals) (bareQuant isAll body vs)
+    .quant isAll [v] (if says v then withUses [v] [body] (if isIndexLetter v then alone unstatedReals else reals) vs else reals) (bareQuant isAll body vs)
 
 /-- A formula with connectives and quantifiers: `\forall x\in A: φ`, `φ\Rightarrow ψ`,
 `φ\iff ψ`, `φ\lor ψ`, `φ\land ψ`, `\neg φ`; its atoms are chains. A quantifier's
@@ -2413,7 +2525,7 @@ def logic : Nat → List MTok → Option MT
             let bts := match r.drop dts.length with
               | t :: _ => if isQ t then t :: bts else bts
               | [] => bts
-            let dom ← match run (8 * dts.length + 64) (.additive false) dts with
+            let dom ← match runAll (.additive false) dts with
               | some (x, []) => some x
               | _ => none
             let body ← logic f bts
@@ -2715,6 +2827,16 @@ def oneSign (ts : List MTok) : List MTok := pmAs true ts ++ [.cmd w!"lor"] ++ pm
 /-- The mark of a formula whose signs do not say what is meant (a finding of `Elab.term`). -/
 def twoSigns : MT := .app (.id w!"@twosigns") [.num 0]
 
+/-- `(1)\ge(2)`, `\lambda=(5)`: a side of a relation that is a numeral in parentheses. -/
+def numeralSide (ts : List MTok) : Bool :=
+  let alone (s : List MTok) : Bool := match s with
+    | .sym 40 :: r => r.getLast? == some (.sym 41) && r.length ≥ 2 && r.dropLast.all isDigitTok
+    | _ => false
+  ts.contains (.sym 40) && (match sidesOf false ts with | sides@(_ :: _ :: _) => sides.any fun s => alone s.2 | _ => false)
+
+/-- The mark of such a formula (a finding of `Elab.term`). -/
+def labelSide : MT := .app (.id w!"@labelside") [.num 0]
+
 /-- `\{\pm1\}`, `\{0,\pm a\}`: a set with the elements for both signs. -/
 def signSets : Nat → List MTok → List MTok
   | 0, ts => ts
@@ -2734,6 +2856,7 @@ def signSets : Nat → List MTok → List MTok
       .setl :: ((elements.intersperse [.sym 44]).flatten ++ .setr :: signSets f rest)
 
 def parseFormula (ts : List MTok) : Option MT :=
+  if numeralSide ts then some labelSide else
   let ts := if ts.any isSign then signSets (ts.length + 1) ts else ts
   match signsOf ts with
   | .unclear => some twoSigns
@@ -2748,9 +2871,9 @@ def parseFormula (ts : List MTok) : Option MT :=
   let ts := modToks (ts.length + 1) [] (divergenceToks ts)
   -- (a formula without dots has none of them)
   let ts := if !ts.any isDots then ts else
-    sumEllipses (fun ts => match run (8 * ts.length + 64) .top ts with | some (m, []) => some m | _ => none) 8 ts
+    sumEllipses (fun ts => match runAll .top ts with | some (m, []) => some m | _ => none) 8 ts
   let plain (ts : List MTok) : Option MT :=
-    match run (8 * ts.length + 64) .top ts with
+    match runAll .top ts with
     -- the left side of a definition, `\Phi^2(C)\coloneqq e`: a symbol with a numeral as
     -- superscript and its arguments, not a product
     | some (.chain (.mul (.sup (.id k) (.num n)) y) ((.defeq, rhs) :: more), []) =>

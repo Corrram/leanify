@@ -1,6 +1,8 @@
 """Readings of `leanify check --claims` as trees, up to the names of bound letters, the order of conjuncts, and the ways to write a range
 (`\\forall z\\in\\mathbb{N}`, `\\forall z\\in\\mathbb{Z}\\text{ with }0\\le z`, `z\\in\\mathbb{N}\\Rightarrow`)."""
 
+import functools
+import hashlib
 import itertools
 import re
 
@@ -147,8 +149,14 @@ def ren(s, env):
     return letters(s, lambda c: env.get(c, c))
 
 
+# the letter of a limit, a sum, a supremum
+OPERATOR = re.compile(r"_\{([a-z])(?=\\to|=|\\in )")
+
+
 def atom(s, env):
-    """An atom with its bound letters numbered; the letter of a map `z\\mapsto …` is `d`."""
+    """An atom with its bound letters numbered; the letter of a map `z\\mapsto …` is `d`, those of limits and sums are `big0`, `big1`, …"""
+    own = [c for c in dict.fromkeys(OPERATOR.findall(s)) if c not in env]
+    s = letters(s, lambda c: f"big{own.index(c)}" if c in own else c)
     while True:
         m = re.search(r"(?<![A-Za-z\\])([a-ce-z])\\mapsto ", s)
         if not m:
@@ -185,12 +193,20 @@ def mk(cs):
     return ("top",) if not cs else next(iter(cs)) if len(cs) == 1 else ("and", cs)
 
 
+# (with numbers as its ends: a letter there would have to be renamed)
+INTERVAL = re.compile(r"([\[(])(-?\d+|-\\infty),(-?\d+|\\infty)([\])])")
+
+
 def kind(T, v):
     """A range as conditions on real numbers."""
     if T == "\\mathbb{N}":
         return [("a", v + "\\in \\mathbb{Z}"), ("a", "0\\le " + v)]
     if T == "\\mathbb{Z}":
         return [("a", v + "\\in \\mathbb{Z}")]
+    if m := INTERVAL.fullmatch(T):
+        low = [] if m[2] == "-\\infty" else [("a", m[2] + ("\\le " if m[1] == "[" else "<") + v)]
+        high = [] if m[3] == "\\infty" else [("a", v + ("\\le " if m[4] == "]" else "<") + m[3])]
+        return low + high
     return []
 
 
@@ -212,7 +228,7 @@ def tree(s, env=None, k=0):
         e = {**env, m.group(3): v}
         cs = mk([mk(kind(T, v))] + ([tree(c, e, k + 1)] if c else []))
         b = tree(body, e, k + 1)
-        T = "\\mathbb{R}" if T in ("\\mathbb{N}", "\\mathbb{Z}") else T
+        T = "\\mathbb{R}" if T in ("\\mathbb{N}", "\\mathbb{Z}") or INTERVAL.fullmatch(T) else ren(T, env)
         if m.group(2):
             return ("ae", T, imp(conj(cs), b))
         if m.group(1) == "forall":
@@ -242,6 +258,10 @@ def tree(s, env=None, k=0):
     if m:
         t = ren(strip(m.group(1)), env)
         return mk([("a", t + "\\in \\mathbb{Z}"), ("a", "0\\le " + t)])
+    # `\#\{y : C\}=\infty`: there are infinitely many
+    m = re.fullmatch(r"\\#\\\{(\w) : (.*)\\\}=\\infty", s)
+    if m:
+        return ("many", tree(m.group(2), {**env, m.group(1): f"v{k}"}, k + 1))
     # an integral over a set: `\operatorname{Int}(x)(y\mapsto C)`
     m = re.match(r"\\operatorname\{(\w+)\}(.*)$", s)
     if m and "\\mapsto" in s:
@@ -282,19 +302,38 @@ def front_of(s):
         s = body
 
 
+def gathered(s):
+    """The variables in front of a reading with their ranges, and the rest with all conditions on them in front of it. A hypothesis between
+    two variables (`∀x, H ⇒ ∀y, A`) is one of the conditions."""
+    kinds, conditions = [], []
+    while True:
+        front, s = front_of(s)
+        for v, text in front:
+            T, c, _ = head(text[Q.match(text).end() :])
+            kinds.append(f"\\forall {v}\\in {T},\\ ")
+            conditions += [c] if c else []
+        two = len(split(s, "\\Leftrightarrow ")) > 1
+        parts = [s] if two else split(s, "\\Rightarrow ")
+        m = Q.match(strip(parts[-1]))
+        if len(parts) == 1 or not m or m.group(1) != "forall":
+            return kinds, "".join(f"({c})\\Rightarrow " for c in conditions) + (f"({s})" if two else s)
+        conditions += parts[:-1]
+        s = parts[-1]
+
+
 def orders(s):
     """A reading with the variables in front of it in every order, and the conditions on them after these."""
-    front, body = front_of(s)
+    kinds, rest = gathered(s)
     yield s
-    if len(front) > 4:
-        return
-    kinds, conditions = [], ""
-    for v, text in front:
-        T, c, _ = head(text[Q.match(text).end() :])
-        kinds.append(f"\\forall {v}\\in {T},\\ ")
-        conditions += f"({c})\\Rightarrow " if c else ""
-    for order in itertools.permutations(kinds):
-        yield "".join(order) + conditions + body
+    for order in itertools.permutations(kinds) if len(kinds) <= 4 else [kinds]:
+        yield "".join(order) + rest
+
+
+def equal(c, d):
+    """Whether two readings say the same, up to the names of bound letters, the order of the variables in front and that of conditions."""
+    kinds, rest = gathered(d)
+    forms = (plain(d), plain("".join(kinds) + rest))
+    return any(plain(o) in forms for o in orders(c))
 
 
 def needed(s):
@@ -377,6 +416,8 @@ def show(t):
         return "(" + " & ".join(sorted(map(show, t[1]))) + ")"
     if t[0] == "imp":
         return "[" + " & ".join(sorted(map(show, t[1]))) + " => " + show(t[2]) + "]"
+    if t[0] == "many":
+        return "many " + show(t[1])
     if t[0] in ("all", "ex", "ae"):
         return t[0] + "(" + t[1].replace("\\mathbb", "") + ") " + show(t[2])
     if t[0] == "on":
@@ -386,3 +427,98 @@ def show(t):
     if t[0] == "or":
         return "(" + " | ".join(sorted(map(show, t[1]))) + ")"
     return str(t)
+
+
+def text(t):
+    """A tree as a text that does not depend on the order of its sets."""
+    if isinstance(t, frozenset):
+        return "{" + " ".join(sorted(map(text, t))) + "}"
+    return "(" + " ".join(map(text, t)) + ")" if isinstance(t, tuple) else str(t)
+
+
+LETTER = re.compile(r"v\d+")
+VALUES, MODELS = ("1", "2", "3"), 200
+ALL = (1 << MODELS) - 1
+
+
+@functools.lru_cache(1 << 18)
+def chance(form, fact):
+    """The models in which a fact holds. How often the facts of one form (`v0<v1`) hold is by chance as well, so that a statement for all letters
+    is true in some models and a statement about one letter false in some."""
+    number = lambda model, s: hashlib.blake2b(f"{model} {s}".encode(), digest_size=1).digest()[0]
+    return sum(1 << m for m in range(MODELS) if number(m, fact) < (12, 70, 128, 186, 244)[number(m, "form " + form) % 5])
+
+
+@functools.lru_cache(1 << 16)
+def words(t):
+    """A fact as a text, its form, and the letters in it."""
+    s = text(t)
+    return s, LETTER.sub("", s), frozenset(LETTER.findall(s))
+
+
+def holds(t, env, k=0):
+    """The models in which a tree holds, as the bits of a number: a letter stands for one of the `VALUES` of its type, and each fact about them is
+    true or false by chance. `k` is the number of the next bound letter, as in `tree`."""
+    if t[0] == "top":
+        return ALL
+    if t[0] in ("and", "or"):
+        every = t[0] == "and"
+        found = ALL if every else 0
+        for u in t[1]:
+            found = found & holds(u, env, k) if every else found | holds(u, env, k)
+        return found
+    if t[0] == "not":
+        return ALL & ~holds(t[1], env, k)
+    if t[0] == "imp":
+        found = ALL
+        for u in t[1]:
+            found &= holds(u, env, k)
+        return ALL & ~found | holds(t[2], env, k)
+    if t[0] == "iff":
+        sides = [holds(u, env, k) for u in t[1:]]
+        both = none = ALL
+        for side in sides:
+            both, none = both & side, none & ~side
+        return both | none
+    if t[0] in ("all", "ex", "ae", "many"):
+        kind, body = ("", t[1]) if t[0] == "many" else t[1:]
+        v = f"v{k}"
+        every, some, two = ALL, 0, 0
+        for x in VALUES if v in words(body)[2] else VALUES[:1]:
+            found = holds(body, {**env, v: f"{kind}{x}"}, k + 1)
+            every, two, some = every & found, two | some & found, some | found
+        return some if t[0] == "ex" else two if t[0] == "many" else every
+    fact, form, _ = words(t)
+    return chance(form, LETTER.sub(lambda m: env.get(m.group(), m.group()), fact))
+
+
+def spread(t, k=0):
+    """A tree with each of several statements for all large `n` by itself: `∃N ∀n≥N (A ∧ B)` says the same as `∃N ∀n≥N A` and `∃N ∀n≥N B`,
+    but not in every model of `holds`, which does not know the order of the numbers. `k` as in `tree`."""
+    if t[0] in ("all", "ex", "ae"):
+        t = (t[0], t[1], spread(t[2], k + 1))
+    elif t[0] == "many":
+        t = ("many", spread(t[1], k + 1))
+    elif t[0] == "and":
+        t = mk([spread(u, k) for u in t[1]])
+    elif t[0] == "or":
+        t = ("or", frozenset(spread(u, k) for u in t[1]))
+    elif t[0] == "imp":
+        t = imp(conj(mk([spread(u, k) for u in t[1]])), spread(t[2], k))
+    elif t[0] in ("not", "iff"):
+        t = (t[0],) + tuple(spread(u, k) for u in t[1:])
+    if t[0] == "ex" and t[2][0] == "all" and t[2][2][0] == "imp":
+        T, (_, U, (_, conditions, b)) = t[1:]
+        if ("a", f"v{k}\\le v{k + 1}") in conditions and f"v{k}" not in LETTER.findall(text(b)):
+            return mk([("ex", T, ("all", U, imp(conditions, part))) for part in conj(b)])
+    return t
+
+
+def agree(cs, ds):
+    """Whether two lists of claims (as printed, or as trees) say the same by logic alone (`∀x ∀y` and `∀y ∀x`; two claims and one claim with
+    `and`): they hold in the same models."""
+    if len(cs) == len(ds) and all(isinstance(c, str) for c in cs + ds) and all(map(equal, cs, ds)):
+        return True
+    trees = [[tree(c) if isinstance(c, str) else c for c in claims] for claims in (cs, ds)]
+    models = [functools.reduce(lambda found, t: found & holds(spread(t), {}), ts, ALL) for ts in trees]
+    return models[0] == models[1]

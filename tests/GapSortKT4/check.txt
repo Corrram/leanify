@@ -1,5 +1,5 @@
 tests/GapSortKT4/article.tex:15:31: info: claim 0: \forall x\in [-\infty,\infty],\ \forall y\in [-\infty,\infty]\text{ with }\le(x)(y)\land \le(y)(x),\ x=y
-tests/GapSortKT4/article.tex:19:31: info: claim 1: \forall x\in [-\infty,\infty],\ --x=x
+tests/GapSortKT4/article.tex:19:31: info: claim 1: \forall x\in [-\infty,\infty],\ -(-x)=x
 tests/GapSortKT4/article.tex:23:31: info: claim 2: \forall x\in [-\infty,\infty],\ \forall y\in [-\infty,\infty]\text{ with }(\neg (x=\infty)\land \neg (x=-\infty))\land \neg (y=\infty)\land \neg (y=-\infty),\ x+y=y+x
 tests/GapSortKT4/article.tex:23:31: info: claim 2 is meaningful if: \forall x\in [-\infty,\infty],\ \forall y\in [-\infty,\infty]\text{ with }(\neg (x=\infty)\land \neg (x=-\infty))\land \neg (y=\infty)\land \neg (y=-\infty),\ x(y)\land y(x)
 tests/GapSortKT4/article.tex:27:31: info: claim 3: \forall x\in [-\infty,\infty]\text{ with }\neg (x=\infty)\land \neg (x=-\infty),\ x-x=0

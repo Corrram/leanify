@@ -1,0 +1,16 @@
+{
+  "1": {
+    "connectives": 20114,
+    "context": 6830,
+    "hypotheses": 17422,
+    "introductions": 5013,
+    "links": 4939,
+    "nested": 3306,
+    "pairs": 529,
+    "phrases": 24135,
+    "properties": 12246,
+    "quantifiers": 5428,
+    "sequence": 14792,
+    "words": 16923
+  }
+}

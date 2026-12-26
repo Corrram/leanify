@@ -544,6 +544,10 @@ proofs() {
   # (the hypotheses of the copula example are met by the independence copula)
   $PYTHON scripts/leanify_diagnostics.py tests/TailDependence/article.leanify.json --satisfiable > "$TMP/tail.txt"
   if grep -q "not shown to hold together" "$TMP/tail.txt"; then cat "$TMP/tail.txt"; fail "tests/TailDependence: hypotheses"; fi
+  # (the printed proofs of the arXiv example are read only in part; its claims are all verified, under hypotheses that hold together)
+  $PYTHON scripts/leanify_diagnostics.py examples/SemiCutting/article.leanify.json --verified --satisfiable > "$TMP/semi.txt" ||
+    { cat "$TMP/semi.txt"; fail "examples/SemiCutting: a claim is not verified"; }
+  if grep -q "not shown to hold together" "$TMP/semi.txt"; then cat "$TMP/semi.txt"; fail "examples/SemiCutting: hypotheses"; fi
   # (a step that needs more than the standard tactic is reported as such)
   $PYTHON scripts/leanify_diagnostics.py examples/Means/article.leanify.json --standard > "$TMP/means.txt"
   grep -q "proof step (claim 1) is derived in the text, but the standard tactic does not close it" "$TMP/means.txt" ||

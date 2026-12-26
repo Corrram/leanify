@@ -24,9 +24,17 @@ tests/NaturalObjects/article.tex:111:12: info: claim 20: \forall x\in \mathbb{R}
 tests/NaturalObjects/article.tex:115:1: info: claim 21: \forall x\in \mathbb{R}\text{ with }1<x,\ {x}^{2}-1=(x-1)\,(x+1)\land 0<(x-1)\,(x+1)
 tests/NaturalObjects/article.tex:119:1: info: claim 22: \forall x\in \mathbb{R}\text{ with }1<x,\ 1<{x}^{2}
 tests/NaturalObjects/article.tex:119:33: info: claim 23: \forall x\in \mathbb{R}\text{ with }1<x,\ {x}^{3}=x\,{x}^{2}\land 1<x\,{x}^{2}
-tests/NaturalObjects/article.tex: 1 definitions, 24 claims
-  text: 1 compiled, 0 failed, 7 prose (of 8)
-  results: 34 compiled, 0 failed, 0 prose (of 34)
+tests/NaturalObjects/article.tex:128:53: info: claim 24: \forall x\in \mathbb{R}\to \mathbb{R},\ \exists y\in \mathbb{R},\ \forall z\in \mathbb{R},\ x(z)<y
+tests/NaturalObjects/article.tex:132:42: info: claim 25: \forall x\in \mathbb{R}\to \mathrm{Prop},\ \forall y\in \mathbb{R}\to \mathrm{Prop},\ \forall z\in \mathbb{R}\text{ with }x(z),\ \exists s\in \mathbb{R},\ y(s)\land z<s
+tests/NaturalObjects/article.tex:136:42: info: claim 26: \forall x\in \mathbb{R}\to \mathrm{Prop},\ \forall y\in \mathbb{R}\to \mathrm{Prop},\ \neg (\exists z\in \mathbb{R},\ x(z)\land (\forall s\in \mathbb{R}\text{ with }y(s),\ z<s))\Leftrightarrow x(1)
+tests/NaturalObjects/article.tex:140:34: info: claim 27: \forall x\in \mathbb{R},\ \forall y\in \mathbb{R},\ \exists z\in \mathbb{R},\ x<z\land y<z
+tests/NaturalObjects/article.tex:144:42: info: claim 28: \forall x\in \mathbb{R}\to \mathrm{Prop},\ \forall y\in \mathbb{R}\to \mathrm{Prop},\ (\exists z\in \mathbb{R},\ x(z)\land 0<z)\lor y(1)
+tests/NaturalObjects/article.tex:148:42: info: claim 29: \forall x\in \mathbb{R}\to \mathrm{Prop},\ \forall y\in \mathbb{R}\text{ with }x(y),\ 0<y
+tests/NaturalObjects/article.tex:148:42: info: claim 30: \forall x\in \mathbb{R}\to \mathrm{Prop},\ x(1)
+tests/NaturalObjects/article.tex:152:64: info: claim 31: \forall x\in \mathbb{R}\to \mathrm{Prop},\ \forall y\in \mathbb{R},\ (\forall z\in \mathbb{R}\text{ with }x(z),\ 0<z)\Leftrightarrow 3<y
+tests/NaturalObjects/article.tex: 1 definitions, 32 claims
+  text: 1 compiled, 0 failed, 9 prose (of 10)
+  results: 48 compiled, 0 failed, 0 prose (of 48)
   proofs: 3 compiled, 0 failed, 0 prose (of 3)
-  all: 38 compiled, 0 failed, 7 prose (of 45)
+  all: 52 compiled, 0 failed, 9 prose (of 61)
   complete proofs: 2 of 2 (a result is derived from a proof that is read completely)

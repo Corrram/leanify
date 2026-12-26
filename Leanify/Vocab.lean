@@ -1809,7 +1809,7 @@ def declareOne (V : Vocab) (d : Declared) : Vocab :=
       constLean := pad V.constLean ++ [[64] ++ Declared.ident (adj ++ nounName)]
       mods := V.mods ++ [{
         phrase := ph adj, prenominal := true, ty := n.ty, pred := Tm.const c,
-        field := articleField, doc := "not defined in the article" }] }
+        field := articleField, doc := s!"{Codes.toString ((d.words.intersperse [32]).flatten)}, not defined in the article" }] }
   | none =>
     let k := V.types.length
     let name := Declared.ident d.words
@@ -1880,12 +1880,21 @@ def forArticle (V : Vocab) (src : List Codes) : Vocab :=
 /-- The nouns and adjectives that the article declares (`graph`, `finite graph`). -/
 def declaredPhrases (V : Vocab) : List Codes :=
   let text (p : Phrase) : Codes := ((p.filterMap fun i => match i with | .w w => some w | _ => none).intersperse [32]).flatten
-  -- (the noun of a declared kind of object; of a type of the vocabulary, its first noun)
-  let nounOfTy (t : Ty) : Codes := ((V.nouns.find? fun n => n.ty == t && n.field != articleField).map (text ·.sing)).getD
-    (((V.nouns.find? fun n => n.ty == t).map (text ·.sing)).getD [])
   (V.nouns.filter (·.field == articleField)).map (fun n =>
       text n.sing ++ (if n.ty == .real then w!" (a number)" else [])) ++
-    (V.mods.filter (·.field == articleField)).map fun m => text m.phrase ++ [32] ++ nounOfTy m.ty
+    (V.mods.filter (·.field == articleField)).map fun m => Codes.ofString ((m.doc.splitOn ",").headD "")
+
+/-- The declared nouns and adjectives with an opaque property, as `declaredPhrases` names them, each with the constants of the property. -/
+def declaredProperties (V : Vocab) : List (Codes × List Nat) :=
+  let rec opaqueOf : Tm → List Nat
+    | .const c => if isDeclaredName (V.constLean.getD c []) then [c] else []
+    | .lam _ _ b => opaqueOf b
+    | .and p q => opaqueOf p ++ opaqueOf q
+    | .app f _ => opaqueOf f
+    | _ => []
+  let text (p : Phrase) : Codes := ((p.filterMap fun i => match i with | .w w => some w | _ => none).intersperse [32]).flatten
+  ((V.nouns.filter (·.field == articleField)).map (fun n => (text n.sing, opaqueOf n.pred)) ++
+    (V.mods.filter (·.field == articleField)).map fun m => (Codes.ofString ((m.doc.splitOn ",").headD ""), opaqueOf m.pred)).filter (!·.2.isEmpty)
 
 end Vocab
 

@@ -5,7 +5,7 @@ Each sentence is compared with its plain form (`for every …, …`, `there is �
 import itertools
 
 CTX = "Let $A$ be a set of real numbers. "
-# (singular noun phrase, plural noun phrase, article, statement about the letter)
+# (singular noun phrase, plural noun phrase, article, statement about the letter, the phrase of the plain form where it is another)
 NP = [
     ("integer $n$", "integers $n$", "an", "$n^2\\neq 7$"),
     ("integer $n>3$", "integers $n>3$", "an", "$n^2\\neq 7$"),
@@ -22,6 +22,9 @@ NP = [
     ("$x>3$", "$x>3$", "", "$x^2\\neq 7$"),
     ("$x\\in\\mathbb{R}$", "$x\\in\\mathbb{R}$", "", "$x^2\\neq 7$"),
     ("integer $n$ divisible by $3$", "integers $n$ divisible by $3$", "an", "$n^2\\neq 7$"),
+    ("$x$ in $A$", "$x$ in $A$", "", "$x^2\\neq 7$", "$x\\in A$"),
+    ("integer $n$ in the interval $[1,10]$", "integers $n$ in the interval $[1,10]$", "an", "$n^2\\neq 7$", "integer $n\\in[1,10]$"),
+    ("real number $x$ in the open interval $(3,9)$", "real numbers $x$ in the open interval $(3,9)$", "a", "$x^2\\neq 7$", "real number $x\\in(3,9)$"),
 ]
 ALL = [
     ("For every", "s"),
@@ -44,11 +47,23 @@ EX = [
     ("For one", "s"),
     ("For some", "p"),
 ]
+# (`For $x=-1$ we have …`: the values of the letter, and the places of the equation)
+VALUES = ["3", "-1", "\\frac12", "\\sqrt2", "2c", "c+1", "-c"]
+AT = [
+    "For $x={v}$ we have {s}.",
+    "For $x={v}$, {s}.",
+    "When $x={v}$, we have {s}.",
+    "Then {s} for $x={v}$.",
+    "Then {s} when $x={v}$.",
+    "Then {s} whenever $x={v}$.",
+    "Then {s} if $x={v}$.",
+    "Then {s} for every $x\\in\\{{{v}\\}}$.",
+]
 JOIN = [", ", " we have ", ", we have ", ", it holds that ", ", one has ", ", we have that "]
 
 
 def phrase(np, k):
-    s, p, art, _ = np
+    s, p, art = np[:3]
     if k == "s":
         return s
     if k == "p":
@@ -68,7 +83,8 @@ def low(s):
 
 
 def plain(q, np, place):
-    s, p, art, st = np
+    s, p, art, st = np[:4]
+    s = np[4] if len(np) > 4 else s
     body = ("for every " + s + ", " + st) if q == "all" else ("there is " + (art + " " if art else "") + s + " such that " + st)
     return put(place, body)
 
@@ -98,6 +114,9 @@ def sentences():
                 for j in JOIN:
                     yield put(where, (low(d) if where != "claim" else d) + " " + ph + j + np[3]), pl
                 yield put(where, np[3] + " " + low(d) + " " + ph), pl
+    for v, at in itertools.product(VALUES, AT):
+        front = "Let $c$ and $x$ be real numbers. "
+        yield front + at.format(v=v, s="$x^2\\neq 7$"), front + "If $x=" + v + "$, then $x^2\\neq 7$."
 
 
 def test(read, every=1):

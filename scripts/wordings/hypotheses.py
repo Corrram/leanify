@@ -178,8 +178,15 @@ def names(letter, sentence):
     return re.search(re.escape(letter) + r"(?!'|\^\*|\^\+)", re.sub(r"\\[a-zA-Z]+", " ", formulas)) is not None
 
 
+def bound(letter, sentence):
+    """Whether the sentence introduces the letter itself: an earlier hypothesis is not about this one. In a range, `$x^2\\neq7$ for every
+    $x\\in\\{3\\}$`, or in `there is $x\\in A$ such that $f(x)>1$ and $f(x)<4$`, where no comma parts a statement about the earlier letter."""
+    phrase = r"\$" + re.escape(letter) + r"\\in\b"
+    return re.search(r"\bfor (?:every|all|each|any) " + phrase + r"|\bthere (?:is|are|exists?) (?:no )?" + phrase + "[^,]*$", sentence) is not None
+
+
 def extended(text):
-    """The statement with a further hypothesis, for each letter that its last sentence names."""
+    """The statement with a further hypothesis, for each letter that its last sentence names and does not introduce."""
     parts = sentences(text)
     if "\\begin{" in text or len(parts) < 2:
         return
@@ -190,7 +197,7 @@ def extended(text):
     for sentence in parts[:-1]:
         if re.match(r"\s*(?:%vocab \S+\n)?(?:Let|Fix)\b", sentence):
             for letter, hypothesis in introduced(sentence.split("\n")[-1]):
-                if letter not in seen and names(letter, last):
+                if letter not in seen and names(letter, last) and not bound(letter, last):
                     seen.add(letter)
                     yield "".join(parts[:-1]).rstrip() + " Suppose that " + hypothesis + ". " + last.strip()
 

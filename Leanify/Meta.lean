@@ -105,10 +105,10 @@ def articleVocab (ns : Name) : CoreM Vocab := do
 /-- The literal of a compiler state, with the vocabulary given by a constant
 (so that the vocabulary is not repeated in every literal). -/
 def cstateExpr (vocab : Expr) (c : CState) : Expr :=
-  let stE := toExpr { c.st with vocab := {} }
-  let stE := match stE.getAppFn, stE.getAppArgs with
-    | f, args => if h : 0 < args.size then mkAppN f (args.set 0 vocab) else stE
-  mkApp5 (Lean.mkConst ``CState.mk) stE (toExpr c.idx) (toExpr c.outcomesRev) (toExpr c.proofs) (toExpr c.logConflict)
+  let withFirst (e first : Expr) : Expr := match e.getAppFn, e.getAppArgs with
+    | f, args => if h : 0 < args.size then mkAppN f (args.set 0 first) else e
+  -- (`toExpr` of the whole state: a new field of `CState` or of `St` is in it without a change here)
+  withFirst (toExpr { c with st := {} }) (withFirst (toExpr { c.st with vocab := {} }) vocab)
 
 def defineExpr (n : Name) (ty val : Expr) : CommandElabM Unit :=
   liftCoreM <| addDecl <| Declaration.defnDecl
@@ -661,6 +661,8 @@ def kernelSelected (L : IO.Ref Literals) (base : Name) (sel : Expr) (V₀ : Voca
   kernelFields L n₃ (app ``Vocab.withParts (Lean.mkConst n₂)) (← share L (toExpr V₀)) step
   let some (.defnInfo d) := (← getEnv).find? n₃ | throwError "no literal"
   defineExpr base (Lean.mkConst ``Vocab) d.value
+  -- (what an article adds to it is counted by Lean's evaluator, which runs `sel` in its place)
+  L.modify fun l => { l with values := l.values.insert base sel }
   let pf ← liftTermElabM do
     let c (f : Name) (h : Expr) : MetaM Expr := mkCongrArg (Lean.mkConst f) h
     let h₀ := Lean.mkConst (n₀ ++ `eq)

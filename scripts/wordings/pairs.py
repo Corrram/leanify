@@ -10,7 +10,7 @@ import os
 import re
 
 from .checker import ROOT
-from .readings import orders, plain
+from .readings import equal
 
 FILE = os.path.join(ROOT, "tests", "wordings.txt")
 
@@ -45,7 +45,7 @@ def same(a, b):
         return True
     if a["definitions"] != b["definitions"] or len(a["claims"]) != len(b["claims"]):
         return False
-    return all(plain(d) in map(plain, orders(c)) for c, d in zip(a["claims"], b["claims"]))
+    return all(equal(c, d) for c, d in zip(a["claims"], b["claims"]))
 
 
 def statements():

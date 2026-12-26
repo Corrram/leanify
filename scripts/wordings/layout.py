@@ -1,0 +1,143 @@
+"""The layout of a text does not change its reading.
+
+Each statement is written in other layouts: a formula as a display in every environment, with its punctuation inside or behind it, the words at
+the end of a sentence in the display with their formulas, other line breaks and paragraphs, comments, ties, spaces in formulas, other
+commands for the same signs. The reading has to stay the same, or the sentence is not read. The test `displays` has the sentences with some of
+their statements in one display."""
+
+import re
+
+from . import pairs
+from .readings import needed
+
+RELATION = r"=|\\le|\\ge|<|>|\\in|\\mid|\\ne"
+FORMULA = r"(?<!\\)\$([^$]+)\$"
+# the words before a statement, and those before or behind a formula that is no statement of its own
+BEFORE = r"(Then|have|holds that|that|if|If|whenever|when|then|satisfies|satisfy|Hence|So|Thus|get|and|with|iff|only if|because|since|as|obtain|gives|,)\s*$"
+RANGE = r"(all|every|each|any|for|some|no|let|Let|Fix)\s*$"
+BEHIND = r"\s*(is|are|be|has|have|in|of|on|holds|hold)\b"
+
+
+def parts(text):
+    """(is it a formula, the part) for the parts of a text."""
+    out, i = [], 0
+    for m in re.finditer(r"(?<!\\)\$[^$]+\$|\\\[.*?\\\]|\\begin\{(equation|align)\*?\}.*?\\end\{\1\*?\}", text, re.S):
+        out += [(False, text[i : m.start()]), (True, m.group(0))]
+        i = m.end()
+    return [*out, (False, text[i:])]
+
+
+def words(f):
+    """The layout that changes the words between the formulas."""
+    return lambda text: ["".join(x if formula else f(x) for formula, x in parts(text))]
+
+
+def formulas(f):
+    """The layout that changes the formulas in the line."""
+    return lambda text: ["".join(f(x) if formula and x.startswith("$") else x for formula, x in parts(text))]
+
+
+def display(start, end, inside=True):
+    """Each statement that is a formula as a display."""
+
+    def go(text):
+        for m in re.finditer(FORMULA + r"([,.;])?", text):
+            body, point, before, behind = m.group(1), m.group(2) or "", text[: m.start()], text[m.end() :]
+            if not re.search(RELATION, body) or not re.search(BEFORE, before) or re.search(RANGE, before):
+                continue
+            if point or not re.match(BEHIND, behind):
+                yield before + start + body + (point if inside else "") + end + ("" if inside else point) + behind
+
+    return go
+
+
+def tail(start, end, style):
+    """The last statement of a sentence in one display with the words and formulas behind it."""
+
+    def go(text):
+        for m in re.finditer(FORMULA, text):
+            before, behind = text[: m.start()], text[m.end() :]
+            stop = re.search(r"\.(\s|$)", behind)
+            if not stop or not re.search(RELATION, m.group(1)) or not re.search(BEFORE, before) or re.search(RANGE, before) or re.match(BEHIND, behind):
+                continue
+            rest, behind = behind[: stop.start()], behind[stop.start() + 1 :]
+            if "$" not in rest or "\\" in re.sub(r"\$[^$]+\$", "", rest):
+                continue
+            body = m.group(1) + ("," if rest.startswith(",") else "")
+            rest = rest.lstrip(",")
+            if style == "one text":
+                body += r" \quad\text{" + rest.strip() + "}"
+            else:
+                for k, x in enumerate(re.split(FORMULA, rest)):
+                    if k % 2:
+                        body += x
+                    elif x.strip():
+                        body += r"\quad\text{" + x.lstrip() + "}" if k == 0 and style == "quad" else r"\text{" + x + "}"
+            if style == "columns":
+                body = re.sub(r"(=|<|>|\\le(?![a-z])|\\ge(?![a-z]))", r"&\1", body, count=1).replace(r"\text", r"&& \text", 1)
+            yield before + start + body + "." + end + behind
+
+    return go
+
+
+def commands(*pairs):
+    """The layout with other commands for the same signs."""
+
+    def go(x):
+        for a, b in pairs:
+            x = re.sub(re.escape(a) + r"(?![a-zA-Z])", lambda _, b=b: b, x)
+        return x
+
+    return formulas(go)
+
+
+SIGN = r"(=|<|>|\\le(?![a-z])|\\ge(?![a-z]))"
+LAYOUTS = {
+    r"\[ \]": display(r"\[ ", r" \]"),
+    r"\[ \] and the point behind it": display(r"\[ ", r" \]", False),
+    "$$ $$": display("$$", "$$"),
+    "equation": display("\\begin{equation}\\label{eq:q}\n", "\n\\end{equation}"),
+    "equation*": display("\\begin{equation*}\n", "\n\\end{equation*}"),
+    "align*": display("\\begin{align*}\n", "\n\\end{align*}"),
+    "gather*": display("\\begin{gather*}\n", "\n\\end{gather*}"),
+    "words in a display": tail(r"\[ ", r" \]", "words"),
+    "words behind a quad": tail(r"\[ ", r" \]", "quad"),
+    "words with their formulas": tail(r"\[ ", r" \]", "one text"),
+    "words in align*": tail("\\begin{align*}\n", "\n\\end{align*}", "columns"),
+    "a line for each word": words(lambda x: x.replace(" ", "\n")),
+    "a comment": words(lambda x: x.replace(" ", " % a comment $x$\n", 1)),
+    "ties": words(lambda x: re.sub(r" $", "~", x)),
+    "two spaces": words(lambda x: x.replace(" ", "  ")),
+    "a paragraph": lambda t: [t.replace(". Then", ".\n\nThen")],
+    r"\( \)": formulas(lambda x: r"\(" + x[1:-1] + r"\)"),
+    "the point in the formula": lambda t: [re.sub(r"\$([,.])(?=\s|$)", r"\1$", t)],
+    "thin spaces": formulas(lambda x: re.sub(SIGN, r"\\,\1\\,", x)),
+    r"\leq": commands((r"\le", r"\leq"), (r"\ge", r"\geq"), (r"\ne", r"\neq")),
+    r"\leqslant": commands((r"\le", r"\leqslant"), (r"\ge", r"\geqslant")),
+    r"\left \right": formulas(lambda x: x if re.search(r"\\left|\\big|\\Big|\\\{|\[|\]", x) else x.replace("(", r"\left(").replace(")", r"\right)")),
+}
+
+
+def theorem(text, new):
+    """The new layout as a body of its own, where its display would be taken for an environment of the article."""
+    return new if "\\begin{" in text or "\\begin{" not in new else "\\begin{theorem}\n" + new + "\n\\end{theorem}"
+
+
+def same(a, b):
+    """Whether two reports say the same. A claim may have a variable in front of it in one layout that it does not name."""
+    less = [dict(r, claims=[needed(c) for c in r["claims"]]) for r in (a, b)]
+    return pairs.same(a, b) or pairs.same(*less)
+
+
+def test(read, every=1):
+    texts = pairs.statements()[::every]
+    alone = [(t, r) for t, r in zip(texts, read(texts)) if r["read"]]
+    # (a first line `%vocab FIELDS` stays the first line)
+    cases = [(t, r, name, v) for t, r in alone if not t.startswith("%") for name, f in LAYOUTS.items() for v in map(lambda v, t=t: theorem(t, v), f(t)) if v != t]
+    for (_, r, name, v), s in zip(cases, read([c[3] for c in cases])):
+        if not s["read"]:
+            yield "unread", v, []
+        elif same(r, s):
+            yield "right", v, []
+        else:
+            yield "wrong", v, [f"in the layout `{name}`:", *s["claims"], "before:", *r["claims"]]

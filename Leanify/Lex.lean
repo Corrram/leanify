@@ -94,6 +94,24 @@ def group : Nat → Nat → Codes → Codes → Option (Codes × Codes × Nat)
       if depth == 0 then some (acc.reverse, cs, acc.length + 1) else group f (depth - 1) cs (c :: acc)
     else group f depth cs (c :: acc)
 
+/-- The words and the formulas of `\text{for all $x\in A$ and $y\in B$}` in a formula: `\text{for all }x\in A\text{ and }y\in B`. -/
+def textGroups : Nat → List PTok → Option (List PTok)
+  | 0, _ => none
+  | _ + 1, [] => some []
+  | f + 1, t :: ts =>
+    let isText (p : PTok) : Bool := match p.tok with | .word _ | .punct _ => true | _ => false
+    if t.tok == .mopen then
+      let body := ts.takeWhile (·.tok != .mclose)
+      match ts.drop body.length with
+      | _ :: rest => (textGroups f rest).map (body ++ ·)
+      | [] => none
+    else if isText t then
+      let ws := t :: ts.takeWhile isText
+      let last := (ws.getLast?.map (·.pos)).getD t.pos
+      (textGroups f (ts.drop (ws.length - 1))).map fun r =>
+        ⟨.cmd w!"text", t.pos, true⟩ :: ⟨.lbrace, t.pos, true⟩ :: ws.map (fun p => { p with math := true }) ++ ⟨.rbrace, last, true⟩ :: r
+    else none
+
 /-- Skip whitespace, returning the number of skipped code points. -/
 def spaces : Codes → Codes × Nat
   | c :: cs => if isSpace c then let (r, n) := spaces cs; (r, n + 1) else (c :: cs, 0)
@@ -751,20 +769,24 @@ def lexAux (macros : Macros) : Nat → Codes → Nat → List Bool → List PTok
             else lexAux macros f rest (pos + n) st out
           else if math && wDropMath.contains name then lexAux macros f rest (pos + n) st out
           else if math && (name == w!"text" || name == w!"textup" || name == w!"textrm" ||
-              name == w!"mbox" || name == w!"textnormal") then
-            -- `\text{for every integer }`: words, as in the running text (anything but words
-            -- and punctuation keeps the letters, as before)
+              name == w!"mbox" || name == w!"hbox" || name == w!"textnormal") then
+            -- `\text{for every integer }`: words, as in the running text; `\text{for all $x\in A$}`: its words
+            -- and its formulas (anything else keeps the letters, as before)
             match rest with
             | 123 :: r =>
               match group 100000 0 r [] with
               | some (inner, r', k) =>
                 match lexAux macros f inner (pos + n + 1) [] [] with
                 | some (ts, []) =>
-                  if !ts.isEmpty && ts.all (fun p => match p.tok with | .word _ | .punct _ => true | _ => false) then
+                  -- (`\text{ }`: a space)
+                  if ts.isEmpty then lexAux macros f r' (pos + n + 1 + k) st out else
+                  if ts.all (fun p => match p.tok with | .word _ | .punct _ => true | _ => false) then
                     lexAux macros f r' (pos + n + 1 + k) st
                       (⟨.rbrace, pos + n + k, true⟩ :: (ts.reverse.map fun p => { p with math := true }) ++
                         ⟨.lbrace, pos + n, true⟩ :: ⟨.cmd w!"text", pos, true⟩ :: out)
-                  else emit (.cmd name) rest n st
+                  else (match (if ts.any (·.tok == .mopen) then textGroups (ts.length + 1) ts else none) with
+                    | some gs => lexAux macros f r' (pos + n + 1 + k) st (gs.reverse ++ out)
+                    | none => emit (.cmd name) rest n st)
                 | _ => emit (.cmd name) rest n st
               | none => emit (.cmd name) rest n st
             | _ => emit (.cmd name) rest n st

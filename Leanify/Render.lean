@@ -339,28 +339,28 @@ partial def Tm.texCore (cs gs : List String) (ls : List String) : Tm → String
     "\\sum_{" ++ v ++ "=" ++ a.texCore cs gs ls ++ "}^{\\infty}" ++ (let s := body.texCore cs gs (v :: ls); if body.prec < 7 then "(" ++ s ++ ")" else s) ++ "\\text{ converges}"
   | .app (.app (.app (.prim .limAt) a) _) (.lam _ _ body) =>
     let v := varNames.getD ls.length "x"
-    "\\lim_{" ++ v ++ "\\to " ++ a.texCore cs gs ls ++ "}" ++ body.texCore cs gs (v :: ls)
+    "\\lim_{" ++ v ++ "\\to " ++ a.texCore cs gs ls ++ "}" ++ (let s := body.texCore cs gs (v :: ls); if body.prec < 7 then "(" ++ s ++ ")" else s)
   | .app (.app (.app (.prim .limAtConv) a) _) (.lam _ _ body) =>
     let v := varNames.getD ls.length "x"
-    "\\lim_{" ++ v ++ "\\to " ++ a.texCore cs gs ls ++ "}" ++ body.texCore cs gs (v :: ls) ++ "\\text{ exists}"
+    "\\lim_{" ++ v ++ "\\to " ++ a.texCore cs gs ls ++ "}" ++ (let s := body.texCore cs gs (v :: ls); if body.prec < 7 then "(" ++ s ++ ")" else s) ++ "\\text{ exists}"
   | .app (.app (.prim .limTop) D) (.lam _ _ body) =>
     let v := varNames.getD ls.length "x"
-    "\\lim_{" ++ v ++ "\\to\\infty" ++ seqDom D v ++ "}" ++ body.texCore cs gs (v :: ls)
+    "\\lim_{" ++ v ++ "\\to\\infty" ++ seqDom D v ++ "}" ++ (let s := body.texCore cs gs (v :: ls); if body.prec < 7 then "(" ++ s ++ ")" else s)
   | .app (.app (.prim .limTopConv) D) (.lam _ _ body) =>
     let v := varNames.getD ls.length "x"
-    "\\lim_{" ++ v ++ "\\to\\infty" ++ seqDom D v ++ "}" ++ body.texCore cs gs (v :: ls) ++ "\\text{ exists}"
+    "\\lim_{" ++ v ++ "\\to\\infty" ++ seqDom D v ++ "}" ++ (let s := body.texCore cs gs (v :: ls); if body.prec < 7 then "(" ++ s ++ ")" else s) ++ "\\text{ exists}"
   -- for almost every real number
   | .app (.prim .ae) (.lam t _ b) => let v := varNames.getD ls.length "v"
     "\\text{for almost every }" ++ v ++ "\\in " ++ t.tex ++ ",\\ " ++ b.texCore cs gs (v :: ls)
-  | .app (.prim .factorial) x => wrap 9 x ++ "!"
+  | .app (.prim .factorial) x => (match unguard x with | .app (.prim .factorial) _ => "(" ++ x.texCore cs gs ls ++ ")" | _ => base x) ++ "!"
   | .app (.app (.prim .binom) x) y => "\\binom{" ++ x.texCore cs gs ls ++ "}{" ++ y.texCore cs gs ls ++ "}"
   | .app (.guard _ (.app (.prim .binom) x)) y => "\\binom{" ++ x.texCore cs gs ls ++ "}{" ++ y.texCore cs gs ls ++ "}"
-  | .app (.app (.prim .zpow) x) y => "{" ++ wrap 9 x ++ "}^{" ++ y.texCore cs gs ls ++ "}"
+  | .app (.app (.prim .zpow) x) y => "{" ++ base x ++ "}^{" ++ y.texCore cs gs ls ++ "}"
   | .app (.prim .isInt) x => x.texCore cs gs ls ++ "\\in \\mathbb{Z}"
   | .app (.prim .isNat) x => x.texCore cs gs ls ++ "\\in \\mathbb{N}"
   | .app (.prim .floor) x => "\\lfloor " ++ x.texCore cs gs ls ++ "\\rfloor"
   | .app (.prim .ceil) x => "\\lceil " ++ x.texCore cs gs ls ++ "\\rceil"
-  | .app (.app (.prim .rpow) x) y => "{" ++ wrap 9 x ++ "}^{" ++ y.texCore cs gs ls ++ "}"
+  | .app (.app (.prim .rpow) x) y => "{" ++ base x ++ "}^{" ++ y.texCore cs gs ls ++ "}"
   | .app (.app (.prim .min) x) y => "\\min\\{" ++ x.texCore cs gs ls ++ "," ++ y.texCore cs gs ls ++ "\\}"
   | .app (.app (.prim .max) x) y => "\\max\\{" ++ x.texCore cs gs ls ++ "," ++ y.texCore cs gs ls ++ "\\}"
   | .app (.app (.app (.app (.prim .hasDerivWithin) f) s) x) d =>
@@ -409,7 +409,7 @@ partial def Tm.texCore (cs gs : List String) (ls : List String) : Tm → String
     match n with
     | "+" => cwrap 6 x ls ++ "+" ++ cwrap 7 y ls
     | "-" => cwrap 6 x ls ++ "-" ++ cwrap 7 y ls
-    | "\\cdot" => cwrap 7 x ls ++ "\\," ++ cwrap 8 y ls
+    | "\\cdot" => (if openEnd x then "(" ++ x.texCore cs gs ls ++ ")" else cwrap 7 x ls) ++ "\\," ++ cwrap 8 y ls
     | "/" => "\\frac{" ++ x.texCore cs gs ls ++ "}{" ++ y.texCore cs gs ls ++ "}"
     | "^" =>
       -- (a base that is an operation of the vocabulary, `(gh)^{-1}`, in parentheses)
@@ -425,7 +425,7 @@ partial def Tm.texCore (cs gs : List String) (ls : List String) : Tm → String
         | .app (.const j) _ => (cs.getD j "").startsWith "#^"
         | _ => false
       if infixBase || supBase then "(" ++ t ++ ")^{" ++ y.texCore cs gs ls ++ "}"
-      else "{" ++ cwrap 9 x ls ++ "}^{" ++ y.texCore cs gs ls ++ "}"
+      else "{" ++ (if cprec x < 9 then "(" ++ t ++ ")" else base x) ++ "}^{" ++ y.texCore cs gs ls ++ "}"
     | _ =>
       -- an integral of the vocabulary against a distribution function
       -- (`\int_{[0,1]^2}`), of a function of two points: over its variables
@@ -484,7 +484,11 @@ partial def Tm.texCore (cs gs : List String) (ls : List String) : Tm → String
     else if n.isEmpty then x.texCore cs gs ls
     -- (a numeral as an element of a type is written alone)
     else if n.startsWith "\\langle #\\rangle" && x.isNumeral then x.texCore cs gs ls
-    else if n == "-" then "-" ++ cwrap 8 x ls
+    else if n == "-" then
+      let twice := match unguard x with
+        | .app (.const j) _ => cs.getD j "" == "-"
+        | _ => false
+      "-" ++ (if twice then "(" ++ x.texCore cs gs ls ++ ")" else cwrap 8 x ls)
     -- (a superscript after the argument, `#^{-1}`: an argument with a superscript or an operation
     -- of its own in parentheses, `(A^{\top})^{-1}`)
     else if n.startsWith "#^" || n.startsWith "#_" then
@@ -499,10 +503,15 @@ partial def Tm.texCore (cs gs : List String) (ls : List String) : Tm → String
   | .app (.app (.lam _ _ (.lam _ _ b)) x) y => b.texCore cs gs (y.texCore cs gs ls :: x.texCore cs gs ls :: ls)
   | .app (.lam _ _ b) x =>
     -- (a sum or a difference stands where the variable does: in parentheses where the body
-    -- has the variable in a product, so that `x\,x` of `1-e` is not printed `1-e\,1-e`)
+    -- has the variable in a product or behind a minus sign, so that `x\,x` of `1-e` is not printed `1-e\,1-e`;
+    -- a term that is no atom in parentheses where the variable is the base of a power or has a factorial)
     let probe := b.texCore cs gs ("\u0001" :: ls)
-    let inProduct : Bool := (probe.splitOn "\u0001\\,").length > 1 || (probe.splitOn "\\,\u0001").length > 1
-    b.texCore cs gs ((if inProduct then cwrap 7 x ls else x.texCore cs gs ls) :: ls)
+    let has (s : String) : Bool := (probe.splitOn s).length > 1
+    let t := x.texCore cs gs ls
+    let t := if has "{\u0001}^" || has "\u0001!" then (if cprec x < 9 then "(" ++ t ++ ")" else base x)
+      else if has "\u0001\\," && openEnd x then "(" ++ t ++ ")"
+      else if has "\u0001\\," || has "\\,\u0001" || has "-\u0001" then cwrap 7 x ls else t
+    b.texCore cs gs (t :: ls)
   -- a family applied index by index, the first inside its domain: `B_{r,a}`
   | .app (.guard _ (.app f x)) y => (Tm.app (.app f x) y).texCore cs gs ls
   -- a function of several variables: `f(x,y)` (definedness guards are not shown)
@@ -574,7 +583,7 @@ partial def Tm.texCore (cs gs : List String) (ls : List String) : Tm → String
     | none => (Tm.app f x).texCore cs gs ls ++ "(" ++ arg y ++ ")"
   | .app (.glob i) x =>
     let n := gs.getD i s!"g_{i}"
-    if n.startsWith "^" then "{" ++ wrap 9 x ++ "}" ++ n
+    if n.startsWith "^" then "{" ++ base x ++ "}" ++ n
     else if n == "\\widehat" then "\\widehat{" ++ x.texCore cs gs ls ++ "}"
     else if n.endsWith familyMark then (n.dropEnd familyMark.length).toString ++ "_{" ++ x.texCore cs gs ls ++ "}"
     else if (familyOf n).isSome then n ++ "(" ++ x.texCore cs gs ls ++ ")"
@@ -596,9 +605,9 @@ partial def Tm.texCore (cs gs : List String) (ls : List String) : Tm → String
   | .num n => toString n
   | .add x y => wrap 6 x ++ "+" ++ wrapR 7 y
   | .sub x y => wrap 6 x ++ "-" ++ wrapR 7 y
-  | .mul x y => wrap 7 x ++ "\\," ++ wrapR 8 y
+  | .mul x y => (if openEnd x then "(" ++ x.texCore cs gs ls ++ ")" else wrap 7 x) ++ "\\," ++ wrapR 8 y
   | .div x y => "\\frac{" ++ x.texCore cs gs ls ++ "}{" ++ y.texCore cs gs ls ++ "}"
-  | .neg x => "-" ++ wrap 8 x
+  | .neg x => "-" ++ (match unguard x with | .neg _ => "(" ++ x.texCore cs gs ls ++ ")" | _ => wrap 8 x)
   | .abs x => "\\lvert " ++ x.texCore cs gs ls ++ "\\rvert"
   | .powNat x n =>
     -- (a base that is an operation or has a superscript of its own, of a vocabulary's type:
@@ -607,7 +616,7 @@ partial def Tm.texCore (cs gs : List String) (ls : List String) : Tm → String
       | .app (.const j) _ => (cs.getD j "").startsWith "#^"
       | _ => cprec x < 9 && x.prec == 9
     if own then "(" ++ x.texCore cs gs ls ++ ")^{" ++ toString n ++ "}"
-    else "{" ++ wrap 9 x ++ "}^{" ++ toString n ++ "}"
+    else "{" ++ base x ++ "}^{" ++ toString n ++ "}"
   | .cases c v r => "\\begin{cases}" ++ v.texCore cs gs ls ++ "&" ++ c.texCore cs gs ls ++ "\\\\" ++
       (cases r) ++ "\\end{cases}"
   | .undef _ => "\\bot"
@@ -722,6 +731,36 @@ where
   wrap (p : Nat) (t : Tm) : String :=
     let s := t.texCore cs gs ls
     if t.texPrec cs gs < p then "(" ++ s ++ ")" else s
+  /-- The body of a sum, a product or a limit goes on to the right: it takes in a factor that is written behind it. So
+  `(\sum_{k=1}^{n}k)\,n` has parentheses, and `n\,\sum_{k=1}^{n}k` needs none. -/
+  openEnd : Tm → Bool
+    | .app (.app (.app (.prim .finSum) _) _) (.lam ..) | .app (.app (.app (.prim .finProd) _) _) (.lam ..)
+    | .app (.app (.prim .sumOn) _) (.lam ..) | .app (.app (.prim .prodOn) _) (.lam ..) | .app (.app (.prim .series) _) (.lam ..)
+    | .app (.app (.app (.prim .limAt) _) _) (.lam ..) | .app (.app (.prim .limTop) _) (.lam ..) => true
+    | .app (.app (.app (.const i) _) _) (.lam ..) => ["\\sum", "\\prod"].contains (cs.getD i "")
+    | .app (.app (.const i) _) y => match cs.getD i "", y with
+      | "\\cdot", _ => openEnd y
+      | "\\sum_{#1}#2", .lam .. | "\\prod_{#1}#2", .lam .. => true
+      | _, _ => false
+    | .app (.lam _ _ b) _ => openEnd b
+    | .mul _ y => openEnd y
+    | .neg x => openEnd x
+    | .guard _ e => openEnd e
+    | _ => false
+  /-- A power, or an integral, whose `dx` would take the exponent. -/
+  powerOrIntegral : Tm → Bool
+    | .powNat .. | .app (.app (.prim .rpow) _) _ | .app (.app (.prim .zpow) _) _
+    | .app (.app (.prim .integralOn) _) (.lam ..) | .app (.app (.app (.prim .intervalIntegral) _) _) (.lam ..) => true
+    | .app (.app (.const i) _) y => let n := cs.getD i ""; n == "^" || (n.startsWith "\\int" && y matches .lam ..)
+    | .app (.const i) x => let n := cs.getD i ""; n.startsWith "#^" || (n.startsWith "\\int" && x matches .lam ..)
+    | .app (.glob i) _ => (gs.getD i "").startsWith "^"
+    | .app (.lam _ _ b) _ => powerOrIntegral b
+    | .guard _ e => powerOrIntegral e
+    | _ => false
+  /-- `t` as the base of a power, and in front of `!`: `(\sum_{k=1}^{n}k)^{2}` is not `\sum_{k=1}^{n}k^{2}`, and `(x^{2})^{3}` is not
+  `x^{23}`. -/
+  base (t : Tm) : String :=
+    if openEnd t || powerOrIntegral t then "(" ++ t.texCore cs gs ls ++ ")" else wrap 9 t
   /-- The right operand of a sum, a difference or a product: a negative term is put in
   parentheses, so that `x\,(-y)` is not printed as `x\,-y`, which reads as a difference. -/
   wrapR (p : Nat) (t : Tm) : String :=

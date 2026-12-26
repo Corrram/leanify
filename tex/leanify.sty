@@ -54,7 +54,7 @@
 %% Optionally, \leanifyreport prints a one-line summary where it appears, and
 %% \leanifyreadings the readings (in an appendix, say).
 \NeedsTeXFormat{LaTeX2e}[2022/06/01]
-\ProvidesPackage{leanify}[2026/12/24 v0.16.0 Leanify checks, status marks and readings]
+\ProvidesPackage{leanify}[2026/12/25 v0.16.0 Leanify checks, status marks and readings]
 \RequirePackage{mathtools}
 \RequirePackage{amssymb}
 
@@ -173,7 +173,7 @@
 \newcommand\leanifyreadings{%
   \par\begingroup\small\raggedright
   \noindent\textsf{Leanify}\leanify@version\ read the definitions and statements
-  of this article as follows, with the vocabulary \leanify@vocab. In a limit, a
+  of this article as follows (vocabulary: \leanify@vocab). In a limit, a
   sum, a set or a threshold whose variable has no stated domain, the letters
   \(n\), \(m\), \(k\), \(j\), \(i\), \(N\), \(M\), \(K\) stand for
   integers and every other letter for a real number; \(\mathbb{N}\) contains

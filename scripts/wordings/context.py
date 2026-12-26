@@ -4,8 +4,10 @@ Each statement stands after a sentence that Leanify does not read and that names
 its own letter then too, and the reading is the same. A letter that it uses without introducing it may be what the unread sentence
 says, and the sentence that uses it is refused (`unread`).
 
-Each statement also stands after a theorem that defines every letter of it (`EARLIER`). These definitions belong to that theorem: the
-statement is read as if it stood alone."""
+Each statement also stands after a theorem that defines every letter of it (`EARLIER`), and after a theorem or a section that introduces
+every letter of it (`SAYS`). What a theorem says of its letters belongs to that theorem, and what a section says to that section: the
+statement is read as if it stood alone. And it stands after definitions of the article whose names are its letters with an index (`NAMED`): `x_0` has a
+value then, and `every $x\\in A$` still introduces an `x`."""
 
 import re
 
@@ -24,6 +26,17 @@ EARLIER = {
     "a sequence": (r"Define $X_t=t+1$ for $t\ge1$.", 1, "t"),
     "a recursion": (r"Define $(X_n)$ by $X_1=1$ and $X_{n+1}=2X_n$ for $n\ge1$.", 2, "n"),
 }
+
+# what the text says of the letter X, and the letter of which it cannot say it
+SAYS = {
+    "a number": ("Let $X$ be a real number with $X>2$.", ""),
+    "an integer": ("Let $X$ be an integer.", ""),
+    "a set": ("Let $X$ be a set of real numbers.", ""),
+    "a function": (r"Let $X\colon\mathbb{R}\to\mathbb{R}$ be a function.", ""),
+    "a sequence": ("Let $(X_n)$ be a sequence of real numbers.", "n"),
+}
+# a definition of the article with the letter X in its name
+NAMED = "Set $X_0\\coloneqq5$."
 
 
 def after(text, before):
@@ -49,6 +62,19 @@ def theorem(text, says, never):
     return "\\begin{theorem}\n" + " ".join(says.replace("X", x) for x in known) + "\n\\end{theorem}", len(known)
 
 
+def section(text, says, never):
+    """A section that introduces the letters of the text, the head of the next section, and the number of the letters."""
+    known = [x for x in letters(text) if x != never]
+    said = " ".join(says.replace("X", x) for x in known)
+    return "\\section{First}\n\n" + said + "\n\n\\section{Second}", len(known)
+
+
+def definitions(text, says, never):
+    """Definitions of the article with the letters of the text in their names, and their number. Not of a letter that has an index in the text."""
+    known = [x for x in letters(text) if x + "_" not in text]
+    return "\\begin{definition}\n" + " ".join(says.replace("X", x) for x in known) + "\n\\end{definition}", len(known)
+
+
 def without(report, k):
     """A report without its first `k` definitions, and without the names and numbers of the others."""
     named = [{key: v for key, v in d.items() if key not in ("name", "index")} for d in report["definitions"][k:]]
@@ -65,12 +91,16 @@ def test(read, every=1):
             yield "right", t, []
         else:
             yield "wrong", t, ["after the unread sentence:", *s["claims"], "alone:", *r["claims"]]
-    for what, (says, count, never) in EARLIER.items():
-        before = [theorem(t, says, never) for t, _ in alone]
+    earlier = [("theorem", theorem, what, *e) for what, e in EARLIER.items()]
+    earlier += [(name, part, what, says, 0, never) for what, (says, never) in SAYS.items() for name, part in (("theorem", theorem), ("section", section))]
+    earlier.append(("definition", definitions, "names with an index", NAMED, 1, ""))
+    for name, part, what, says, count, never in earlier:
+        before = [part(t, says, never) for t, _ in alone]
         cases = [(t, r, b, k) for (t, r), (b, k) in zip(alone, before) if k]
         for (t, r, _, k), s in zip(cases, read([after(t, b) for t, _, b, _ in cases])):
             if s["read"] and pairs.same(without(r, 0), without(s, k * count)):
                 yield "right", t, []
             else:
                 said = [w for _, w in s["why"]]
-                yield "wrong", t, [f"after a theorem in which its letters are {what}:", *said, *s["claims"], "alone:", *r["claims"]]
+                info = [f"after a {name} in which its letters are {what}:", *said, *s["claims"], "alone:", *r["claims"]]
+                yield "wrong" if s["read"] else "not here", t, info

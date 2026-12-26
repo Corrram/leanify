@@ -106,7 +106,23 @@ FREE = [
     (rf"\bdenote the ([a-z]+ )*{FORMULA} of ({FORMULA} and )?$", FORMULA, r""),
     (r"\bwe (call|refer to)\b[^.;]*$", r".*", r""),
     # a formula with `:=` in a sentence of prose defines its left side
-    (r"\. $", r"We", r"^ set \\\[m:="),
+    (r"\. $", r"We", r"^ set (\\\[m:=|\$m\\coloneqq)"),
+    # a letter that a condition introduces too, `Let $x$ and $y$ be real numbers. If $x$ and $y$ belong to $A$, …`, or that nothing else names
+    (rf"\blet ({FORMULA} and )?$", FORMULA, r"^ be (a real number|real numbers)\. If "),
+    (rf"\. If {FORMULA} (belongs to {FORMULA} )?and $", FORMULA, r"^ belongs? to "),
+    (r"\bto the same limit $", FORMULA, r""),
+    # a letter in force that a phrase names beside a new one and says nothing new of, `Let $x\in[8,9]$. Suppose that $x$ and $y$ are real numbers.`
+    (r"\bLet \$x\\in\[8,9\]\$\. Suppose that $", r"\$x\$", r"^ and \$y\$ are real numbers\."),
+    # what is restated (`Suppose that $x$ is very large, that is, $x>100$.`), a reason in words, the heading of a proof
+    (r"", r".*", r"^[^.]*(, that is,|, i\.e\.,|; that is,|\(that is,)"),
+    (r"\bbecause [^.$]*$", r"[a-z]+", r"^[^$]*\.$"),
+    (r"\\(begin\{proof\}\[|subsection\{)[^\]}]*$", r"[A-Za-z]+", r""),
+    # the formula of an interval says which of its ends belong to it, `the half-closed interval $(0,1]$`, and its ends say $a<b$
+    (r"", r"half", r"^-(closed|open) interval \$"),
+    (r"\bhalf-$", r"closed|open", r"^ interval \$"),
+    (r"\bfor all real numbers $|\bFor all real numbers $", r"\$a<b\$", r"\$\[a,b\]\$"),
+    # `both $A$ and $B$, or $C$`, `either $A$ and $B$, or $C$`
+    (r"", r"both|either", r"^ [^,.]* and [^,.]*, or "),
     # `at least one of $a$ or $b$`, `at least one of $a$ and $b$`
     (rf"\bat least one of {FORMULA} $", r"and|or", r""),
 ]

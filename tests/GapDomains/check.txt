@@ -3,7 +3,7 @@ tests/GapDomains/article.tex:20:49: info: claim 1: \forall X\in \mathrm{Type},\ 
 tests/GapDomains/article.tex:24:63: info: claim 2: \forall X\in \mathrm{Type},\ \operatorname{EuclideanDomain}(X)\Rightarrow \forall y\in X\text{ with }\neg (y=0),\ y / y=1
 tests/GapDomains/article.tex:28:49: info: claim 3: \forall X\in \mathrm{Type},\ \operatorname{EuclideanDomain}(X)\Rightarrow \forall y\in X,\ y \bmod y=0
 tests/GapDomains/article.tex:32:53: info: claim 4: \forall X\in \mathrm{Type},\ \operatorname{MonoidWithZero}(X)\land \operatorname{NormalizationMonoid}(X)\Rightarrow \forall y\in X,\ \operatorname{normalize}(\operatorname{normalize}(y))=\operatorname{normalize}(y)
-tests/GapDomains/article.tex:36:64: info: claim 5: \forall X\in \mathrm{Type},\ \operatorname{InvolutiveNeg}(X)\Rightarrow \forall y\in X,\ --y=y
+tests/GapDomains/article.tex:36:64: info: claim 5: \forall X\in \mathrm{Type},\ \operatorname{InvolutiveNeg}(X)\Rightarrow \forall y\in X,\ -(-y)=y
 tests/GapDomains/article.tex:40:65: info: claim 6: \forall X\in \mathrm{Type},\ \operatorname{InvolutiveInv}(X)\Rightarrow \forall y\in X,\ (y^{-1})^{-1}=y
 tests/GapDomains/article.tex:44:68: info: claim 7: \forall X\in \mathrm{Type},\ \operatorname{Monoid}(X)\land \operatorname{HasDistribNeg}(X)\Rightarrow \forall y\in X,\ \forall z\in X,\ -y\,z=-(y\,z)
 tests/GapDomains/article.tex:48:56: info: claim 8: \forall X\in \mathrm{Type},\ \operatorname{CommMonoidWithZero}(X)\land \operatorname{NormalizedGCDMonoid}(X)\Rightarrow \forall y\in X,\ \forall z\in X,\ \gcd(y)(z)=\gcd(z)(y)
