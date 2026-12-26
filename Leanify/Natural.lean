@@ -1815,6 +1815,117 @@ def phraseParts (is : Items) : List (Codes × Bool) :=
 the statement. -/
 def phraseLetters (is : Items) : List Codes := ((phraseParts is).map (·.1)).eraseDups
 
+/-- `For every $a>2$ we have $A$, and for every $a>1$ we have $B$`: what stands in front of the first statement says nothing of the second one, and
+`Compose.runs` reads the sentence so. Where it has no reading of such a sentence, no other form may put the first phrase in front of the second
+statement (`unclearFront`). -/
+def reachText : Codes :=
+  w!"a later statement of the sentence has a range or a condition of its own, and the words do not say whether what stands in front of the first statement still holds for it: write two sentences, or state all of its conditions there"
+
+/-- The formulas of a phrase that name its objects: `$P$` of `for every path $P$ in $G$ from $u$ to $w$`, `$m$` and `$n$` of `for all integers $m$ and
+$n$`, `$x$` and `$y$` of `for all points $x$ in $A$ and $y$ in $B$`. The others describe these objects, or belong to a word (`every $n$-element set $S$`). -/
+def objectFormulas (q : Items) : List (List PTok) :=
+  let places : List Codes := [w!"in", w!"of", w!"on", w!"from", w!"to", w!"between", w!"through", w!"at", w!"by", w!"over", w!"than", w!"containing",
+    w!"joining", w!"connecting"]
+  let plural : Bool := (q[1]?).any (·.key == w!"all")
+  -- (`ready`: the next formula names an object; `named`: the last one has, and nothing but a comma or `and` stands behind it; `place`: the word before)
+  let rec go : (ready named place : Bool) → Items → List (List PTok)
+    | _, _, _, [] => []
+    | ready, named, place, i :: rest => match i with
+      | .mt ts =>
+        let size : Bool := (bodyOf ts).any (·.tok == .cmd w!"times") || rest.head?.any (·.isIn [[45]])
+        if ready && !size && !place then ts :: go false true false rest else go ready false false rest
+      | _ =>
+        if i.isIn [w!"every", w!"each", w!"all", w!"any", w!"some", w!"a", w!"an"] then go true false false rest
+        else if i.isIn [w!"and", w!"or", [44]] then go (ready || named || (plural && (rest.drop 1).head?.any (·.isIn places))) named false rest
+        else go ready false (i.isIn places) rest
+  go true false false q
+
+/-- Whether the words of a condition add it to one before it: `if moreover $a<3$`, `if $a<3$ as well`. -/
+def addsCondition (h : Items) : Bool :=
+  has [w!"moreover", w!"addition", w!"additionally", w!"furthermore", w!"further", w!"also", w!"besides", w!"too"] h ||
+    (h.zip (h.drop 1)).any fun (a, b) => a.key == w!"as" && b.key == w!"well"
+
+/-- What stands in front of the statement `r`: `for every $a>1$`, `if $a>1$`. -/
+def ownFront (r : Items) : Items :=
+  let ifs : List Codes := [w!"if", w!"whenever", w!"when", w!"unless"]
+  if !r.head?.any (·.isIn (w!"for" :: ifs)) then [] else
+  let stop (k : Nat) : Bool := (r[k]?).any (·.isIn [w!"we", w!"there", w!"it", w!"one", w!"then"]) || ((r[k]?).any (·.key == [44]) && startsClause (r.drop (k + 1)))
+  -- (`if for every $b>1$ we have $f(b)>0$, then …`: up to `then`)
+  let whole : Option Nat := if r.head?.any (·.key == w!"for") then none else
+    (r.findIdx? (·.key == w!"then")).bind fun k => if has ifs ((r.take k).drop 1) then none else some k
+  match whole.orElse fun _ => (List.range r.length).find? fun k => k > 1 && stop k with
+  | some k => r.take k
+  | none => []
+
+/-- What the words of such a phrase say of the letters that they are about: whether they say what the letter is (a noun, a set), and whether they say more
+(`$x>1$`, `with …`). -/
+def sayings (q : Items) : List (Codes × Bool × Bool) :=
+  let quiet : List Codes := [w!"for", w!"all", w!"every", w!"each", w!"any", w!"some", w!"given", w!"other", w!"if", w!"whenever", w!"when", w!"unless", w!"then",
+    w!"or", w!"we", w!"have", w!"also", w!"moreover", w!"in", w!"addition", w!"further", w!"with", w!"such", w!"that", w!"satisfying", w!"where", w!"is", w!"are"]
+  let range : Bool := q.head?.any (·.key == w!"for")
+  let named : List (List PTok) := if range then objectFormulas (q.takeWhile (!·.isIn [w!"such", w!"with", w!"satisfying", w!"where", w!"which"])) else []
+  -- (`if for every $b>1$ we have $f(b)>0$`: a letter of the condition itself)
+  let inner : List Codes := if range then [] else phraseLetters (q.drop 1)
+  -- (`first`: no formula stands before since the last `and`, so that `if $b$ is a divisor of $a$` is about `b`)
+  let rec go : (noun first : Bool) → Items → List (Codes × Bool × Bool)
+    | _, _, [] => []
+    | noun, first, i :: rest => match i with
+      | .mt ts =>
+        let sides := splitTop isRelTok (bodyOf ts)
+        let placed : Bool := isSignature ts || match sides with
+          | some (_, r, _) => [w!"in", w!"subset", w!"subseteq", w!"supset", w!"supseteq"].any (r.tok == .cmd ·)
+          | none => false
+        let heads := match headLetters ts, sides with
+          | [], some (l, _, _) => let ls := lettersIn [fm 0 l]; if ls.isEmpty then letters ts else ls
+          | [], none => letters ts
+          | ls, _ => ls
+        let verb : Bool := rest.head?.any (·.isIn [w!"is", w!"are"])
+        let kind : Bool := noun || placed || (verb && (rest.drop 1).head?.any (·.isIn [w!"a", w!"an", w!"integers", w!"real", w!"reals", w!"positive", w!"natural"]))
+        let more : Bool := (isStatement ts && !placed) || rest.head?.any (·.isIn [w!"with", w!"such", w!"satisfying", w!"where"]) || (verb && !kind)
+        let about : Bool := if range then named.contains ts else first
+        (if about then (heads.filter (!inner.contains ·)).map (·, kind, more) else []) ++ go noun false rest
+      | _ => go (if i.key == [44] || i.key == w!"and" then noun else !i.isIn quiet) (first || i.isIn [[44], w!"and", w!"or"]) rest
+  go false true q
+
+/-- The finding about a sentence where a phrase or a condition in front of a later statement is about a letter of which what stands in front of the first
+one speaks, `$a$` of `If $a>2$, then $A$, and for every $a>1$ we have $B$`. Not where the first one says what the letter is and no more, and the later one is a
+bound alone: one more condition (`For every prime $p$ we have $A$, and for $p>2$ we have $B$`), nor where the words add the condition to the first one (`and if
+moreover $a<3$`). A semicolon, and `, while if`, begin another sentence. `avoid`: the letters in force; `read`: whether `Compose.read` reads the sentence.
+
+* The first condition introduces the letter (`If $a>2$, …` without an `a` in force): the later one cannot be read, since `a` has no words of its own that
+  say what it is.
+* It is a condition on a letter in force: `Compose.read` says what the later one means, and no other form may.
+* A phrase introduces it (`For every $a>2$ …`): so for a later phrase, and a later `if $a>3$` is one more condition. With a letter in force the sentence is read
+  again without this letter. -/
+def unclearFront (avoid : List Codes) (read : Bool) (toks : List PTok) : Option Unclear := do
+  let is := items (sentenceBody toks)
+  let is := (after assumptionWords is).getD is
+  let rec split : Items → Items → List Items
+    | cur, [] => [cur]
+    | cur, i :: rest =>
+      if i.key == [59] then cur :: split [] rest
+      else if i.isIn [w!"while", w!"but", w!"whereas"] && rest.head?.any (·.key == w!"if") then cur :: split [] rest
+      else split (cur ++ [i]) rest
+  (split [] is).findSome? fun p => do
+    let p := (afterOpening p).getD p
+    let pre := ownFront p
+    let said := sayings pre
+    if said.isEmpty then none
+    let ifs (q : Items) : Bool := !q.head?.any (·.key == w!"for")
+    let every : Bool := (pre[1]?).any (·.isIn [w!"every", w!"all", w!"each", w!"any"])
+    let b := p.drop pre.length
+    (List.range b.length).findSome? fun i => do
+      if i == 0 || !(b[i - 1]?).any (·.isIn [[44], w!"and", w!"so", w!"hence", w!"thus", w!"therefore", w!"but", w!"while", w!"whereas", w!"moreover"]) then none
+      let r := b.drop i
+      let own := ownFront r
+      if addsCondition own then none
+      let _ ← (sayings own).find? fun (v, kind, more) => (said.any fun (w, kind', more') => v == w && !(kind' && !more' && !kind && more)) &&
+        (if avoid.contains v then !read && !every else ifs pre || (!read && !ifs own))
+      let first := p.take (pre.length + i)
+      let first := (first.reverse.dropWhile fun x => !(x.isM || (match x with | .wd .. => true | _ => false)) || x.isIn [w!"and", w!"so", w!"hence", w!"thus", w!"therefore",
+        w!"but", w!"while", w!"whereas", w!"moreover"]).reverse
+      some ⟨reachText, [first, r].map fun is => flat is ++ [period (posOf is)]⟩
+
 /-- What the words of a statement up to its verb say of the objects that it speaks about: something of each of them (`every integer $n$ satisfies …`),
 that there is one (`some integer $n$ satisfies …`, `there is an integer $n$ with …`), that there is none, or how many there are (`no integer $n$
 satisfies …`, `not every …`, `at most one …`), or nothing of the kind (`$x$ is positive`). -/

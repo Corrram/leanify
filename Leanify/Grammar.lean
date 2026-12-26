@@ -9489,8 +9489,21 @@ def joinsStatements (a : List Chunk) : Bool :=
             w!"moreover", w!"also", w!"in", w!"then", w!"exactly", w!"at"].contains w && r'.any saysSomething
         | _ => false))
 
+/-- Whether `a` ends with statements that stand beside each other, with nothing but a comma between them: `$x^2\ge0$, $x^2>0$`, `we have $a>1$, $b>2$`. A
+condition behind them is one of the last statement alone (`Compose.combine`). Not behind a phrase, `for $x>0$, $x+1>1$`. -/
+def besideEachOther (a : List Chunk) : Bool :=
+  let a : List Chunk := a.map fun c => match c with | .d ts _ => .m ts | c => c
+  let a := (a.reverse.takeWhile fun c => match c with | .w w => w != w!"then" | _ => true).reverse
+  let a := a.dropWhile fun c => match c with
+    | .w w => [w!"we", w!"have", w!"also", w!"moreover", w!"hence", w!"thus", w!"therefore", w!"so", w!"it", w!"holds", w!"that"].contains w
+    | .p _ => true
+    | _ => false
+  (match a with | c@(.m _) :: _ => saysSomething c | _ => false) &&
+    (List.range a.length).any fun j => j > 0 && (match (a[j]? : Option Chunk) with | some (Chunk.p 44) => true | _ => false) &&
+      (match a.drop (j + 1) with | r@(.m _ :: _) => ownStatement r | _ => false)
+
 /-- `[Then] CLAUSE if CLAUSE'.` as `If CLAUSE', then CLAUSE.`: a condition after the claim
-(not `if and only if`, `only if`, `even if`; not after joined statements without a comma before it, `joinsStatements`). -/
+(not `if and only if`, `only if`, `even if`; not after joined statements without a comma before it, `joinsStatements`, `besideEachOther`). -/
 def postIfSent (cs : List Chunk) : Option (List Chunk) := do
   let (cs, stop) : List Chunk × List Chunk := match cs.getLast? with
     | some (.p 46) => (cs.dropLast, [.p 46])
@@ -9507,7 +9520,7 @@ def postIfSent (cs : List Chunk) : Option (List Chunk) := do
     | _ => false
   let a := (body.take i).reverse.dropWhile (fun c => match c with | .p 44 => true | _ => false) |>.reverse
   let b := body.drop (i + 1)
-  if a.isEmpty || b.isEmpty || (a.length == i && joinsStatements a) then none
+  if a.isEmpty || b.isEmpty || (a.length == i && (joinsStatements a || besideEachOther a)) then none
   -- (one condition: no second `if`)
   if b.any (fun c => match c with | .w w => w == w!"if" | _ => false) then none
   -- (not a claim that binds variables of its own, which the condition may be about)
@@ -9530,7 +9543,7 @@ def postCondSent (cs : List Chunk) : Option (List Chunk) := do
     if isW w!"only" body[i]? then (0, body.drop (i + 2))
     else if isW w!"unless" body[i]? then (1, body.drop (i + 1))
     else (2, (kw [w!"that"] (body.drop (i + 1))).getD (body.drop (i + 1)))
-  if a.isEmpty || b.isEmpty || ((kind == 0 || a.length == i) && joinsStatements a) then none
+  if a.isEmpty || b.isEmpty || ((kind == 0 || a.length == i) && (joinsStatements a || besideEachOther a)) then none
   -- (`A only if B, and C`: `C` is a statement of its own)
   if kind == 0 && joinsStatements b then none
   -- (one condition, and no claim that binds variables of its own)
