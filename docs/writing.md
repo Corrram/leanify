@@ -11950,13 +11950,27 @@ These rules keep the meaning certain:
 * `leanify check --claims` shows the reading of such a sentence as of every other one, and
   `leanify audit` has the kernel evaluate the steps with the rest of the compiler.
 
-`Leanify/Natural.lean` has the steps, each with a comment that says what it replaces. The
-articles `tests/NaturalWordings`, `tests/NaturalDefinitions`, `tests/NaturalObjects` and
-`tests/NaturalDescriptions` have examples of the rows below, `tests/NaturalRefused` has
-wordings that are refused,
-`tests/NaturalScope` has both for the reach of `not`, `and`, `or`, ranges and conditions,
-`tests/NaturalLetters` has sentences whose letters the text does not introduce, or not
-fully, and `tests/wordings.txt` has pairs of wordings that must get the same reading.
+`Leanify/Natural.lean` has the steps, each with a comment that says what it replaces.
+`tests/wordings.txt` has pairs of wordings that must get the same reading, and wordings that
+must be refused. These test articles have examples of the rows below, each with the reading of
+every sentence in its `check.txt`:
+
+| article | examples of |
+| --- | --- |
+| `tests/NaturalWordings`, `tests/NaturalDefinitions`, `tests/NaturalObjects` | other wordings of statements, definitions and objects |
+| `tests/NaturalRefused` | wordings that are refused |
+| `tests/NaturalStatements` | what stands in front of a sentence, several statements in one sentence, displays |
+| `tests/NaturalScope` | how far `not`, `and`, `or`, ranges and conditions reach |
+| `tests/NaturalContext` | letters and assumptions that several sentences share |
+| `tests/NaturalLetters` | letters that the text does not introduce, or not fully |
+| `tests/NaturalUnread` | symbols and letters to which a sentence that is not read gives a meaning |
+| `tests/NaturalNotations` | notations, signs between two terms, notions, references and chains |
+| `tests/NaturalDescriptions`, `tests/NaturalDescribed` | an object by a description (`the smallest integer $k$ with …`, `the set of all …`), and the clauses behind it |
+| `tests/NaturalNouns`, `tests/NaturalLists` | noun phrases and lists of several objects |
+| `tests/NaturalSequences` | sequences by their first values and a step |
+| `tests/NaturalDomains` | functions on a part of the line, ranges of the argument, multiples |
+| `tests/NaturalRanges`, `tests/NaturalIntervals` | ranges of letters, and intervals |
+| `tests/NaturalProofs` | assumptions, cases and contradictions in proofs |
 
 Statements and their links:
 
