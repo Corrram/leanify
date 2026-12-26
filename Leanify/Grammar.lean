@@ -10163,7 +10163,7 @@ def neitherNorSent (cs : List Chunk) : Option Sent := do
   if !isEnd e1 || !isEnd e2 then none
   some (.claims topic [] [{ cites := [], clause := .both [c1, c2] }])
 
-/-- `We denote by $Z$ the WORDS.`, `Let $Z$ denote the WORDS.`, `The WORDS is denoted by $Z$.`:
+/-- `We denote by $Z$ the WORDS.`, `Let $Z$ denote the WORDS.`, `The WORDS is denoted by $Z$.`, and `Define $Z$ to be the set of WORDS.`:
 as `Let $Z$ be the WORDS.` (a symbol for an object that the words name). -/
 def denoteAsLet (cs : List Chunk) : Option (List Chunk) :=
   (do
@@ -10177,6 +10177,11 @@ def denoteAsLet (cs : List Chunk) : Option (List Chunk) :=
     let (ts, r1) ← mathChunk r
     let r2 ← kw [w!"denote", w!"the"] r1
     some ([.w w!"let", .m ts, .w w!"be", .w w!"the"] ++ r2)) <|>
+  (do
+    let r ← kw [w!"we", w!"define"] cs <|> kw [w!"define"] cs
+    let (ts, r1) ← mathChunk r
+    let r2 ← kw [w!"to", w!"be", w!"the", w!"set", w!"of"] r1 <|> kw [w!"as", w!"the", w!"set", w!"of"] r1
+    some ([.w w!"let", .m ts, .w w!"be", .w w!"the", .w w!"set", .w w!"of"] ++ r2)) <|>
   -- `We denote the spectrum of $M$ by $\sigma(M)$.`
   (do
     let r ← kw [w!"we", w!"denote", w!"the"] cs <|> kw [w!"denote", w!"the"] cs <|> kw [w!"we", w!"will", w!"denote", w!"the"] cs
@@ -10527,6 +10532,18 @@ def denoteAlt (s : Sentence) : Option Sent := do
   let cs ← chunks (s.toks.length + 1) s.toks []
   let cs' ← denoteAsLet cs
   sentence0 cs' <|> (letTheSent cs' >>= sentence0)
+
+/-- `Let $y$ be the unique member of $A$.`, `Let $M$ be the unique maximal ideal of $R$.`: the object that a notion of the vocabulary names with
+these words, for a sentence that does not compile as the description of a number. `the only` says the same, and `element of $A$` is `member of $A$`. -/
+def uniqueAlt (s : Sentence) : Option Sent := do
+  if s.ctx.kind == .proof then none
+  let cs ← chunks (s.toks.length + 1) s.toks []
+  let .w l :: .m v :: .w b :: .w t :: .w u :: rest := (denoteAsLet cs).getD cs | none
+  if !(l == w!"let" && (b == w!"be" || b == w!"denote") && t == w!"the" && [w!"unique", w!"only"].contains u) then none
+  let rest := match rest with
+    | .w e :: .w o :: r => if e == w!"element" && o == w!"of" then .w w!"member" :: .w o :: r else rest
+    | _ => rest
+  letTheSent (.w l :: .m v :: .w w!"be" :: .w t :: .w w!"unique" :: rest) >>= sentence0
 
 /-- The words at which the noun phrase after the `a` of a nested indefinite ends (`every
 subgroup of a cyclic group is …`). -/
@@ -12611,10 +12628,60 @@ def complementLetters : Option Codes → Option Bool → List PTok → List Code
           complementLetters last inside ts
       | none => complementLetters (textWord t) none ts
 
+/-- Whether the words end inside the condition of a description: behind `$m$ is the smallest integer $k$ for which there is a prime $p$`, a
+condition goes on, and what follows belongs to it. The state: 0 outside a description, 1 behind `the smallest …`, `the only …`, `the number of …`,
+`the set of …`, 2 in its condition, which ends at a comma of the text. -/
+def conditionOpen : Nat → Bool → List PTok → Bool
+  | s, _, [] => s == 2
+  | s, opens, t :: ts =>
+    let w := textWord t
+    let next := ts.head? >>= textWord
+    let phrase : Bool := opens && w == some w!"the" && (next.any superlatives.contains ||
+      (next.any [w!"number", w!"set"].contains && (ts[1]? >>= textWord) == some w!"of"))
+    let link : Bool := w.any [w!"with", w!"satisfying", w!"such", w!"so", w!"which", w!"that", w!"whose"].contains
+    let s := if w == some w!"let" || isTextComma t then 0 else if s != 2 && phrase then 1 else if s == 1 && link then 2 else s
+    conditionOpen s (t.tok == .mclose || w.any [w!"be", w!"denote", w!"denotes", w!"is", w!"are", w!"as", w!"for"].contains) ts
+
+/-- The letter that the last description of the words gives its objects, `k` of `$m$ is the smallest integer $k$ with $k>3$`. Not a letter that belongs
+to a word, `n` of `the smallest divisor of $n$`. `look`: in the noun phrase of a description; `inside`: in a formula; `last`: the word before (`[]` for a
+formula); `k`: the letter so far. -/
+def describedLetter (look inside : Bool) (last k : Option Codes) : List PTok → Option Codes
+  | [] => k
+  | t :: ts =>
+    if inside then describedLetter look (t.tok != .mclose) last k ts
+    else if t.tok == .mopen then
+      if look && !last.any complementWords.contains then
+        describedLetter false true (some []) (match ts with
+          | u :: _ => (match u.tok with
+            | .mvar c => some [c]
+            | .cmd c => if Math.greekNames.contains c then some (92 :: c) else none
+            | _ => none)
+          | [] => none) ts
+      else describedLetter look true (some []) k ts
+    else match textWord t with
+      | none => describedLetter look false none k ts
+      | some w =>
+        let next := ts.head? >>= textWord
+        let phrase : Bool := w == w!"the" && last.any [[], w!"be", w!"denote", w!"denotes", w!"is", w!"are", w!"as", w!"for"].contains &&
+          (next.any superlatives.contains || next.any [w!"number", w!"set"].contains)
+        if w == w!"let" then describedLetter false false (some w) none ts
+        else if phrase then describedLetter true false (some w) none ts
+        else describedLetter (look && ![w!"with", w!"satisfying", w!"such", w!"so", w!"for", w!"which", w!"that", w!"whose", w!"where"].contains w) false
+          (if w == w!"of" && last.any [w!"number", w!"set"].contains then none else some w) k ts
+
+/-- Whether a part that begins with a formula says something of the letter of the description before it: `, and $k^2\ne25$` behind `the smallest integer
+$k$ with $k>3$`. Then it is no part of its own: no other words know this letter. -/
+def ofDescribed (before part : List PTok) : Bool :=
+  part.head?.any opensMath && (describedLetter false false none none before).any fun k =>
+    (part.takeWhile (·.tok != .mclose)).any fun t => match t.tok with
+      | .mvar c => k == [c]
+      | .cmd c => k == 92 :: c
+      | _ => false
+
 /-- Whether the condition `cond` behind the words `pre` says which objects the last phrase of `pre` ranges over: behind `the smallest positive integer`,
 `the number of primes $p$`, `the set of integers`. It belongs to the phrase, and is no assumption of its own; a condition about the letters that the phrase
 takes from elsewhere is one (`the smallest divisor of $n$ with $n>1$`). -/
-def restricts (pre cond : List PTok) : Bool := match lastIntroduced false pre none with
+def restricts (pre cond : List PTok) : Bool := conditionOpen 0 false pre || match lastIntroduced false pre none with
   | some (d :: np) =>
     let front := np.takeWhile fun t => (textWord t).any (· != w!"of")
     textWord d == some w!"the" && (front.any (fun t => (textWord t).any superlatives.contains) || ofMany np) &&
@@ -12974,6 +13041,7 @@ def partsOfAt : Nat → Sentence → Option (List Sentence)
       | none => seg
       else seg
     if i == 0 then (if parses seg then some seg else none) else
+    if ofDescribed (segs.take i).flatten seg then none else
     let cands : List (List PTok) :=
       if seg.head?.any opensMath then
         (if verb.isEmpty then [] else (if binder.isEmpty then [] else [binder ++ verb ++ seg]) ++ [verb ++ seg])

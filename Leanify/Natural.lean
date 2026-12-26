@@ -357,9 +357,43 @@ def oneSubject (seen : List Codes) (cur r : Items) : Bool := match cur.getLast?,
     (r'.head?.any (·.isIn pluralVerbs) && (splitTop (· == .msym 44) (bodyOf ts)).isNone) || (opens && subjectGoesOn 6 r' && !again)
   | _, _ => false
 
+/-- The letter that a noun phrase gives its objects: `k` of `smallest integer $k$ with`, none in `smallest divisor of $n$ with`. -/
+def ownLetter : Bool → Items → Option Codes
+  | _, [] => none
+  | names, .mt ts :: r => if names then (letters ts).head? else ownLetter false r
+  | _, i :: r => if i.isIn [w!"with", w!"satisfying", w!"such", w!"so", w!"for", w!"which", w!"that", w!"whose", w!"where"] then none else
+      ownLetter (match i with | .wd w _ => !Grammar.complementWords.contains w || Grammar.superlatives.contains w | _ => false) r
+
+/-- The letter for the number that a description describes, where the pieces end in the condition of the description: `k` in `$m$ is the smallest
+integer $k$ with $k>3$`, and its own letter (`true`); `m` in `$m$ is the smallest integer with $m>3$`. -/
+def describedIn (cur : Items) : Option (Codes × Bool) := do
+  if !Grammar.conditionOpen 0 false (flat cur) then none
+  let (a, _, np) ← cutLast [ph!"is the", ph!"are the", ph!"be the", ph!"denote the", ph!"denotes the"] cur
+  match ownLetter false np <|> ((after [ph!"number of", ph!"set of"] np).bind (ownLetter true)) with
+  | some k => some (k, true)
+  | none => match a.getLast? with
+    | some (.mt ts) => (letters ts).head?.map (·, false)
+    | _ => none
+
+/-- Whether a statement speaks of the letter `k` of the text before it, and does not introduce one of its own (`$r$ is the largest integer $k$ with
+$k<5$`). -/
+def speaksOf (k : Codes) (r : Items) : Bool :=
+  let rec go : Items → Items → Bool
+    | _, [] => false
+    | before, i :: rest => match i with
+      | .mt ts => if !(letters ts).contains k then go [] rest else
+          let ws := before.map (·.key)
+          let noun : Bool := ws.head?.any fun w => !(Grammar.complementWords ++ goesOn).contains w
+          !(noun && ws.any fun w => w != w!"the" && (binderWords ++ Grammar.superlatives ++ [w!"a", w!"an", w!"of"]).contains w)
+      | .wd w _ => go (if verbWords.contains w then [] else i :: before) rest
+      | _ => go [] rest
+  go [] r
+
 /-- The clauses of `A, B, and C`: a comma or an `and` separates two of them where the part before it
 is a clause and one starts after it. In a part with a word that binds, `and` may go on with what is
-bound, so nothing is split there. `seen`: the letters that the clauses before introduce. -/
+bound, so nothing is split there. Nor in the condition of a description, `$m$ is the smallest integer $k$ with $k>3$ and $k^2\ne25$`: it goes on with
+what is said of the letter of the description, up to a comma, and its own letter `k` stands nowhere else. `seen`: the letters that the clauses before
+introduce. -/
 def clauses : Nat → List Codes → Items → Items → List Items
   | 0, _, cur, is => [cur ++ is]
   | _, _, cur, [] => [cur]
@@ -375,7 +409,8 @@ def clauses : Nat → List Codes → Items → Items → List Items
     | some r =>
       -- (a signature alone is a clause of a condition, `$f\colon A\to B$ and $f$ is …`)
       let whole : Bool := startsClause cur || (match cur with | [.mt s] => isSignature s | _ => false)
-      if whole && startsClause r && !has binderWords cur then
+      let within : Bool := (describedIn cur).any fun (k, own) => (own || i.key != [44]) && speaksOf k r
+      if whole && startsClause r && !has binderWords cur && !within then
         cur :: clauses f (seen ++ cur.flatMap fun x => match x with | .mt ts => introNames ts | _ => []) [] r
       else clauses f seen (cur ++ [i]) rest
     | none => clauses f seen (cur ++ [i]) rest
@@ -2163,6 +2198,10 @@ def onlyStep (pre b : Items) : Step := (do
   match s with
   | [.mt x] =>
     if isStatement x || np.isEmpty || has (verbWords ++ [w!"and", w!"or", w!"if", w!"when", w!"up"]) np || has [[44]] np then none
+    -- (`$m$ is the only multiple of $3$ such that $m^2>10$`: there `m` stands for each multiple, and not for the only one)
+    let (noun, _, cond) := (cut [ph!"such that", ph!"so that", ph!"for which", ph!"with", ph!"satisfying", ph!"where", ph!"that", ph!"which"] np).getD (np, [], [])
+    let name := single x <|> (match bodyOf x with | _ :: u :: _ => if u.tok == .msym 95 then (letters x).head? else none | _ => none)
+    if name.any (fun m => (lettersIn cond).contains m) && (ownLetter false noun).isNone then none
     let p := posOf np
     let h := (np.head?.map (·.key)).getD []
     let art : Codes := match h with | c :: _ => if [97, 101, 105, 111, 117].contains c && !(h.take 3 == w!"uni") then w!"an" else w!"a" | [] => w!"a"
@@ -2984,11 +3023,33 @@ def boundedObjects (c : Ctx) (o : Items) : Option (List Items) := do
   let p := posOf o
   some (ms.map fun ts => say p ph!"let" ++ [.mt ts] ++ say p ph!"be" ++ np1)
 
+/-- `Given an integer $n\ge1$, let $m_n$ be the smallest …`: the name `m_n` says that there is one for each `n`, `For an integer $n\ge1$, let $m_n$ be …`. -/
+def givenFamily (toks : List PTok) : List PTok := match items toks with
+  | .wd g t :: r => if g != w!"given" then toks else match cut [ph!", let"] r with
+    | some (np, _, .mt x :: .wd b _ :: .wd a _ :: d) =>
+      let below : Option PTok := match bodyOf x with
+        | [_, u, i] | [_, u, _, i, _] => if u.tok == .msym 95 then some i else none
+        | _ => none
+      let described : Bool := b == w!"be" && a == w!"the" && (d.head?.any (·.isIn Grammar.superlatives) || starts ph!"number of" d)
+      if described && below.any (fun i => lettersIn np == lettersGo 2 [i]) then { t with tok := .word w!"For" } :: toks.drop 1 else toks
+    | _ => toks
+  | _ => toks
+
+/-- `the smallest integer $k$ with $k>3$, and $k^2\ne25$`: without the comma, where the last condition speaks of the letter `k` of the description. -/
+def conditionCommas : Items → Items → Items
+  | before, [] => before
+  | before, i :: r =>
+    let goesOn : Bool := i.key == [44] && (match r with
+      | .wd w _ :: r' => w == w!"and" && (describedIn before).any fun (k, own) => own && speaksOf k r'
+      | _ => false)
+    conditionCommas (if goesOn then before else before ++ [i]) r
+
 /-- `Let $m$ be the smallest positive integer with $m^2>10$.`: the letter `m` that the sentence introduces stands for the integers in the condition that they
 are chosen by. In one form, `the smallest positive integer such that $m^2>10$` (for `with $φ$`, `satisfying $φ$`, `that satisfies $φ$` and `whose square is …`),
 which the definition reads (`Compile.descDef`). A phrase with a letter of its own, `the smallest positive integer $n$ with $n^2>10$`, stays as it is, but for
 `that satisfies $φ$`, `whose square is …` and a formula in place of a noun (`the smallest $t\in[1,2]$ with $t^2\ge2$`). -/
 def described (toks : List PTok) : List PTok :=
+  let toks := givenFamily toks
   let rec go : Nat → Option Item → Option Item → Items → Items
     | 0, _, _, is => is
     | _ + 1, _, _, [] => []
@@ -3017,8 +3078,9 @@ def described (toks : List PTok) : List PTok :=
         else i :: np ++ say p w ++ rest
   let body := sentenceBody toks
   let is := items body
-  if !has Grammar.superlatives is then toks else
-  let is' := go (is.length + 1) none none is
+  let is0 := if has [w!"and"] is then conditionCommas [] is else is
+  if !has Grammar.superlatives is && is0 == is then toks else
+  let is' := go (is0.length + 1) none none is0
   if is' == is then toks else flat is' ++ toks.drop body.length
 
 /-- An object with a clause about it: `Let $X$ be NP. Suppose that …`. -/
@@ -5454,8 +5516,31 @@ def allOneStep (is : Items) : Step :=
       | _, _ => go (i :: acc) r
   ((go [] is).toList).map ([·])
 
+/-- `the number of all primes`: `the number of primes`. `the number of integers $k$ that satisfy $0<k<5$`: `… with $0<k<5$`. -/
+def numberOfStep (is : Items) : Step := (do
+  let (a, w, r) ← cut [ph!"the number of"] is
+  let r' := (after [ph!"all"] r).getD r
+  let np := r'.takeWhile fun i => !i.isIn ([[44], [59]] ++ goesOn ++ verbWords)
+  let cond := r'.drop np.length
+  let cond := match after [ph!"that satisfy"] cond with
+    | some (.mt φ :: more) => if isStatement φ && np.getLast?.any (·.isM) then say (posOf cond) ph!"with" ++ .mt φ :: more else cond
+    | _ => cond
+  some [a ++ say (posOf r) w ++ np ++ cond] : Option (List Items)).toList
+
+/-- `A, where $m$ denotes the smallest integer $k$ with $k>3$.`, `A, where $S$ is the set of …`: `Let $m$ be the smallest integer …`, and then `A`.
+The letter is new. -/
+def whereObject (c : Ctx) (is : Items) : Step := (do
+  if !(c.inResult || c.inProof) then none
+  let (a, _, r) ← cutLast [ph!", where"] is
+  let .mt x :: .wd v _ :: .wd t the :: np := r | none
+  let m ← single x
+  let object : Bool := np.head?.any (·.isIn Grammar.superlatives) || starts ph!"number of" np || starts ph!"set of" np
+  if ![w!"is", w!"denotes"].contains v || t != w!"the" || !object || has [[44], [59], w!"where"] np || c.avoid.contains m || !(lettersIn a).contains m then none
+  let p := posOf r
+  some [say p ph!"let" ++ [.mt x] ++ say p ph!"be" ++ .wd t the :: np, a] : Option (List Items)).toList
+
 /-- The steps for a phrase that may stand in every sentence. -/
-def phraseSteps (c : Ctx) (is : Items) : Step := letterList is ++ allOneStep is ++ arbitraryStep is ++ nonzeroStep is ++ hypothesisWith is ++ suchFormulaStep is ++ signatureStep is ++ ((signatureValue c.avoid is).toList.map ([·])) ++ thenWeHaveStep is ++ determinerStep c is ++ monotoneStep is ++ shorterStep c is ++ eachVerbStep is ++ sameSubjectStep is ++ objectButNot is ++ limitStep is ++ limitName c is ++ butNotStep is ++ strictStep is ++ vanishStep is ++ vanishAtStep is ++ equivStep is ++ numberPredicate is ++ onStep c is ++ setOffStep is ++ distinctStep is ++ distinctCondition is ++ countStep is ++ jointStep is ++ differentStep is ++ disjointStep is ++ unequalPair c is ++ indexStep c is ++ termsStep c is ++ togetherStep c is ++
+def phraseSteps (c : Ctx) (is : Items) : Step := whereObject c is ++ numberOfStep is ++ letterList is ++ allOneStep is ++ arbitraryStep is ++ nonzeroStep is ++ hypothesisWith is ++ suchFormulaStep is ++ signatureStep is ++ ((signatureValue c.avoid is).toList.map ([·])) ++ thenWeHaveStep is ++ determinerStep c is ++ monotoneStep is ++ shorterStep c is ++ eachVerbStep is ++ sameSubjectStep is ++ objectButNot is ++ limitStep is ++ limitName c is ++ butNotStep is ++ strictStep is ++ vanishStep is ++ vanishAtStep is ++ equivStep is ++ numberPredicate is ++ onStep c is ++ setOffStep is ++ distinctStep is ++ distinctCondition is ++ countStep is ++ jointStep is ++ differentStep is ++ disjointStep is ++ unequalPair c is ++ indexStep c is ++ termsStep c is ++ togetherStep c is ++
   betweenStep is ++ graphStep is ++ setInWords c is ++ valueBehind is ++ nounBefore is ++ nounsBeforeList is ++ memberStep is ++ numberStep is ++ subsetStep is ++ containsStep c is ++ innerComma is
 
 /-- `there is an $i$ with $x_i>0$`: `there is $i$ with …`. -/

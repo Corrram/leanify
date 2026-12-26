@@ -2182,6 +2182,115 @@ Let $x\in[8,9]$. Suppose that $x$ and $y$ are real numbers. Then $x+y>y+7$.
 If $n>2$ is an integer, then $n^2>4$. If $m$ and $n$ are integers and $n<9$, then $m+n<m+9$.
 = If $n>2$ is an integer, then $n^2>4$. For all integers $m$ and $n$ with $n<9$ we have $m+n<m+9$.
 
+# Conditions of a description
+
+Suppose that $m$ is the smallest positive integer $k$ with $k>3$ and $k^2\ne16$. Then $m=5$.
+= Let $m$ be the smallest positive integer $k$ with $k>3$ and $k^2\ne16$. Then $m=5$.
+
+If $m$ is the smallest positive integer for which $m>3$ and $m^2\ne16$, then $m=5$.
+= Let $m$ be the smallest positive integer $k$ with $k>3$ and $k^2\ne16$. Then $m=5$.
+
+Then $m=5$ if $m$ is the smallest positive integer $k$ with $k>3$ and $k^2\ne16$.
+= Let $m$ be the smallest positive integer $k$ with $k>3$ and $k^2\ne16$. Then $m=5$.
+
+Let $m$ be the smallest positive integer $k$ with $k>3$, and $k^2\ne16$. Then $m=5$.
+= Let $m$ be the smallest positive integer $k$ with $k>3$ and $k^2\ne16$. Then $m=5$.
+
+Suppose that $N$ is the number of primes $p$ with $p<10$, and $p>3$. Then $N=2$.
+= Let $N$ be the number of primes $p$ with $p<10$ and $p>3$. Then $N=2$.
+
+Suppose that $m$ is the smallest positive integer $k$ with $k>3$ and $m$ is even. Then $m=4$.
+= Let $m$ be the smallest positive integer $k$ with $k>3$. Suppose that $m$ is even. Then $m=4$.
+
+Let $n$ be an integer. If $m$ is the smallest positive integer $k$ with $k>3$, and $n>4$, then $n>m$.
+= Let $n$ be an integer. Let $m$ be the smallest positive integer $k$ with $k>3$. If $n>4$, then $n>m$.
+
+Let $b$ be an integer, and let $r$ be the smallest positive integer $k$ for which there is a prime $p$ with $5<p<k$. Then $r=8$.
+= Let $b$ be an integer. Let $r$ be the smallest positive integer $k$ for which there is a prime $p$ with $5<p<k$. Then $r=8$.
+
+Suppose that $m$ is the only multiple of $3$ such that $10<m<13$. Then $m=12$.
+= Let $m$ be the only multiple of $3$ such that $10<m<13$. Then $m=12$.
+
+Suppose that $k_0$ is the only element of $[1,9]$ such that $k_0^2=4$. Then $k_0=2$.
+= Let $k_0$ be the only element $x$ of $[1,9]$ such that $x^2=4$. Then $k_0=2$.
+
+Let $n$ be a positive integer. Let $d$ be the smallest positive divisor $k$ of $n$ with $n>1$. Then $d=1$.
+= Let $n$ be a positive integer. Let $d$ be the smallest positive divisor $k$ of $n$. Suppose that $n>1$. Then $d=1$.
+
+Let $n$ be a positive integer. Let $d$ be the smallest positive divisor $k$ of $n$ satisfying $n^2>10$. Then $d=1$.
+= Let $n$ be a positive integer. Let $d$ be the smallest positive divisor $k$ of $n$. Suppose that $n^2>10$. Then $d=1$.
+
+Let $n$ be an integer. Let $m$ be the smallest positive integer $k$ such that $n>4$. Then $m\le n$.
+! the condition says nothing of the number $k$ that is described
+
+Let $n$ be an integer. Suppose that $m$ is the smallest prime $k$ with $n^2>10$. Then $m\le n$.
+! the condition says nothing of the number $k$ that is described
+
+Let $n$ be an integer. Let $N$ be the number of primes $p$ with $n>4$. Then $N\ge0$.
+! the condition says nothing of the objects $p$ that are counted
+
+Let $A$ be a set of real numbers. Let $y$ be the smallest member of $A$. Then $y\in A$.
+= Let $A$ be a set of real numbers. Let $y$ be the smallest element of $A$. Then $y\in A$.
+
+Define $S$ to be the set of all integers $k$ with $k^2>10$. Then $4\in S$.
+= Let $S$ be the set of all integers $k$ with $k^2>10$. Then $4\in S$.
+
+We define $S$ as the set of all integers $k$ with $k^2>10$. Then $4\in S$.
+= Let $S$ be the set of all integers $k$ with $k^2>10$. Then $4\in S$.
+
+Then $4\in S$, where $S$ is the set of all integers $k$ with $k^2>10$.
+= Let $S$ be the set of all integers $k$ with $k^2>10$. Then $4\in S$.
+
+Then $m=4$, where $m$ denotes the smallest positive integer $k$ with $k^2>10$.
+= Let $m$ be the smallest positive integer $k$ with $k^2>10$. Then $m=4$.
+
+Let $N$ be the number of all primes $p$ with $p<10$. Then $N=4$.
+= Let $N$ be the number of primes $p$ with $p<10$. Then $N=4$.
+
+Let $N$ be the number of integers $k$ that satisfy $0<k<5$. Then $N=4$.
+= Let $N$ be the number of integers $k$ with $0<k<5$. Then $N=4$.
+
+Given an integer $n\ge1$, let $m_n$ be the smallest positive integer $k$ with $k>n$. Then $m_1=2$.
+= For an integer $n\ge1$, let $m_n$ be the smallest positive integer $k$ with $k>n$. Then $m_1=2$.
+
+# The kind of a letter
+
+Suppose that $m$ is an element of $[1,9]$. Then $m^2\ge1$.
+= Let $x$ be a real number in $[1,9]$. Then $x^2\ge1$.
+
+Let $A$ be a set of real numbers. Suppose that $m>1$ and $m\in A$. Then $m^2>1$.
+= Let $A$ be a set of real numbers. Let $x$ be a real number. Suppose that $x>1$ and $x\in A$. Then $x^2>1$.
+
+Let $A$ be a set of real numbers. If $m$ is not an element of $A$, then $m^2\ge0$.
+= Let $A$ be a set of real numbers. Let $x$ be a real number. If $x\notin A$, then $x^2\ge0$.
+
+Suppose that $n_0$ is an element of $[0,1]$. Then $n_0\le1$.
+= Let $x$ be a real number in $[0,1]$. Then $x\le1$.
+
+Suppose that $n$ is irrational. Then $n^2>0$.
+= Let $x$ be a real number. Suppose that $x$ is irrational. Then $x^2>0$.
+
+Let $a$ and $b$ be real numbers. Suppose that $m=\max\{a,b\}$. Then $m\ge a$.
+= Let $a$ and $b$ be real numbers. Let $x$ be a real number. Suppose that $x=\max\{a,b\}$. Then $x\ge a$.
+
+Suppose that $n_1$ and $n_2$ are elements of $[0,1]$. Then $n_1+n_2\le2$.
+= Let $x$ and $y$ be real numbers. Suppose that $x$ and $y$ are elements of $[0,1]$. Then $x+y\le2$.
+
+Suppose that $n$ is an element of $\mathbb{Q}$ and $n>1$. Then $n^2\ne2$.
+= Let $x$ be a real number. Suppose that $x$ is an element of $\mathbb{Q}$ and $x>1$. Then $x^2\ne2$.
+
+Suppose that $n$ is not an integer. Then $n\ne0$.
+= Let $x$ be a real number. Suppose that $x$ is not an integer. Then $x\ne0$.
+
+Suppose that $n\notin\mathbb{Z}$. Then $n\ne0$.
+= Let $x$ be a real number. Suppose that $x\notin\mathbb{Z}$. Then $x\ne0$.
+
+Let $A\subseteq\mathbb{Z}$. Suppose that $m\notin A$. Then $m^2\ge0$.
+= Let $A\subseteq\mathbb{Z}$. Let $m$ be an integer. Suppose that $m\notin A$. Then $m^2\ge0$.
+
+Suppose that $m\in\{1,2,3\}$ and $m>1$. Then $m\ge2$.
+= Let $m$ be an integer. Suppose that $m\in\{1,2,3\}$ and $m>1$. Then $m\ge2$.
+
 # Objects without a letter
 
 If an integer is even, then its square is even. Moreover, $n^2\ge0$.
@@ -2208,6 +2317,15 @@ Let $C$ be a category. Let $X\in C$. Let $Y\in C$. Let $f\colon Y\to X$ be a mor
 
 Let $C$ be a category. Let $X\in C$. Let $Y\in C$. Let $f\colon Y\to X$ be a morphism. Let $Z\in C$. Let $g\colon Z\to X$ be a morphism. Let $S$ be a sieve on $X$. The sieve generated by $f$ and $g$ is contained in $S$ if and only if $f$ belongs to $S$ and $g$ belongs to $S$.
 = Let $C$ be a category. Let $X\in C$. Let $Y\in C$. Let $f\colon Y\to X$ be a morphism. Let $Z\in C$. Let $g\colon Z\to X$ be a morphism. Let $S$ be a sieve on $X$. The sieve generated by $f$ and $g$ is contained in $S$ if and only if $f$ is belonging to $S$ and $g$ is belonging to $S$.
+
+Let $X$ be a finite nonempty set and let $A\subseteq X$. Let $y$ be the unique member of $A$. Then $y=y$.
+= Let $X$ be a finite nonempty set and let $A\subseteq X$, and let $y$ be the unique member of $A$. Then $y=y$.
+
+Let $X$ be a finite nonempty set and let $A\subseteq X$. Let $y$ be the only element of $A$. Then $y=y$.
+= Let $X$ be a finite nonempty set and let $A\subseteq X$, and let $y$ be the unique member of $A$. Then $y=y$.
+
+Let $R$ be a local commutative ring. Let $M$ be the unique maximal ideal of $R$. Then $M$ is prime.
+= Let $R$ be a local commutative ring, and let $M$ be the unique maximal ideal of $R$. Then $M$ is prime.
 
 #vocab graphs
 

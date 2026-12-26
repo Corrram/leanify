@@ -11515,23 +11515,31 @@ description, and it is no assumption of the result.
 | `Let $m$ be the smallest positive integer $k$ such that $k^2>10$.` (`with`, `satisfying`, `that satisfies`, `for which`, `so that`; `whose square is greater than $10$`) | the least of the positive integers `k` with `$k^2>10$`: `m` is `4`. The letter `k` holds in the description alone |
 | `Let $m$ be the smallest positive integer with $m^2>10$.` | the same. In a description without a letter of its own, the letter that is being defined stands for the number |
 | `For an integer $n\ge1$, let $m_n$ be the smallest positive integer with $m_n>n$.`, `… let $m(n)$ be …` | the same for each `n` |
-| `Let $m$ be the smallest positive integer $k$ such that $k>3$ and $k$ is even.`, `… $k$ such that there is a prime $p$ with $5<p<k$.`, `… $k$ such that $j^2>50$ for every integer $j>k$.` | the whole condition belongs to the description, up to the next comma |
+| `Let $m$ be the smallest positive integer $k$ such that $k>3$ and $k$ is even.`, `… $k$ such that there is a prime $p$ with $5<p<k$.`, `… $k$ such that $j^2>50$ for every integer $j>k$.` | the whole condition belongs to the description, up to the next comma. Behind a comma, a formula with the letter of the description still belongs to it: `$k$ with $k>3$, and $k^2\ne16$` |
 | `Let $x$ be the unique positive real number with $x^2=2$.` (`the only`) | the number with this property |
 | `Let $n$ be a positive integer, and let $k$ be the number of primes $p$ such that $p<n$.` | the primes below `n` are counted. What is counted has a letter of its own |
 | `Let $d$ be the smallest divisor of $n$ with $d>1$.` | the least of the divisors that are greater than `1` |
-| `Let $d$ be the smallest positive divisor of $n$ with $n>1$.` | here the condition is about `n` alone, and `n` comes from the text. It is an assumption, `Suppose that $n>1$.`, and `d` is `1` |
+| `Let $d$ be the smallest positive divisor of $n$ with $n>1$.` (also `divisor $k$ of $n$`) | here the condition is about `n` alone, and `n` comes from the text. It is an assumption, `Suppose that $n>1$.`, and `d` is `1` |
 
 `Suppose that $m$ is the smallest …` and `If $m$ is the smallest …, then …` define `m` in the same
-way, where nothing has introduced `m`.
+way, where nothing has introduced `m`. A second statement behind `and` may go on with the condition,
+or be an assumption of its own. The letter of the description decides:
 
-These are refused. The first two findings are quoted:
+| written | read as |
+| --- | --- |
+| `Suppose that $m$ is the smallest positive integer $k$ with $k>3$ and $k^2\ne16$.`, `… the smallest positive integer for which $m>3$ and $m^2\ne16$` | both statements are about the numbers described, and `m` is `5` |
+| `Suppose that $m$ is the smallest positive integer $k$ with $k>3$ and $m$ is even.`, `… and $n>4$.` | the second statement does not name `k`. It is an assumption of its own |
+| `Suppose that $m$ is the smallest positive integer $k$ with $k>3$ and $r$ is the largest integer $k$ with $k<5$.` | two descriptions, each with its own `k` |
+
+These are refused. The first three findings are quoted:
 
 | written | why | write |
 | --- | --- | --- |
 | `Let $m$ be the smallest positive integer with $n>3$.` | "the condition does not name the number that the words before it describe" | a condition on the number (`with $m>n$`), or a sentence of its own (`Suppose that $n>3$.`) |
+| `Let $m$ be the smallest positive integer $k$ such that $n>4$.`, `Let $N$ be the number of primes $p$ with $n>4$.` | "the condition says nothing of the number $k$ that is described", "… of the objects $p$ that are counted" | a condition on them (`with $k>n$`), or a sentence of its own (`Suppose that $n>4$.`) |
 | `Let $k$ be the number of positive integers such that $n>3$.` | "the condition does not name the objects that are counted" | a letter for them (`the number of positive integers $j$ such that $j<n$`) |
 | `Let $A$ be the set of all integers with $n>3$.` | the condition does not name the elements of the set | a letter for them (`the set of all integers $j$ with $j>n$`) |
-| `Let $f$ be the unique function with $f(0)=1$.` | `the unique` and `the only` are read of numbers only | `Let $f$ be a function with $f(0)=1$.` |
+| `Let $f$ be the unique function with $f(0)=1$.` | `the unique` and `the only` are read of numbers, and of what the vocabulary names with these words (`the unique member of $A$`, `the unique maximal ideal of $R$`) | `Let $f$ be a function with $f(0)=1$.` |
 | `Let $d>1$ be the smallest divisor of $n$.` | does `$d>1$` select the divisor, or is it a remark about the least one? | `the smallest divisor of $n$ with $d>1$` |
 | `Let $m$ be the smallest positive integer, with $m^2>10$.` | behind the comma, the condition may be a remark too | the sentence without the comma |
 
@@ -11576,7 +11584,7 @@ abbreviation after a `where`. Leanify reads these where they stand.
 | a function, however the sentence is built | `For $a>0$, define $f_a\colon\mathbb{R}\to\mathbb{R}$ by $f_a(x)=ax^2$.`, `Consider the function $h(x)=x^4+1$.`, `Let $k$ be the function on $[0,1]$ given by $k(x)=x^2$.`, `The function $h\colon\mathbb{R}\to\mathbb{R}$ is defined by $h(x)=x^4+1$.`, `Let $T$ be the map $x\mapsto x^3$ on $\mathbb{R}$.`, `We denote $x^2+x$ by $w(x)$.`, `Put $S_n=\sum_{j=1}^nj$ for each integer $n\ge1$.` Each is read as `For RANGES, define $f(x)\coloneqq e$.` The ranges may stand before or after the formula. Up to four words after `the` name the function and are not read (`the energy $E(x)=x^2$`). With any other word left over the sentence is not read: `Let $f(x)=x^2$ for sufficiently large $x$.` |
 | a family with two subscripts and an argument | `For every integer $n\ge1$ and every real number $\gamma>0$, let $Q_{n,\gamma}(x)=\gamma x^n+1$.` The subscripts are the first variables of the ranges, in their order. An argument without a range has its natural domain |
 | a sequence by its first values and a step | `Let $(b_n)_{n\ge1}$ be the sequence defined by $b_1=1$ and $b_{n+1}=2b_n$ for $n\ge1$.` is read as `Set $b_1\coloneqq1$.` and `For every integer $n\ge2$, define $b_n\coloneqq2b_{n-1}$.` (also `$a_{n+2}=a_{n+1}+a_n$` with two first values) |
-| a set in words | `Let $A$ denote the set of all integers $m$ such that $m^2<5$.`, `Write $A$ for the set of all $x\in D$ with $x^2<2$.` is read as `Define $A\coloneqq\{m\in\mathbb{Z}:m^2<5\}$.` The condition is one formula |
+| a set in words | `Let $A$ denote the set of all integers $m$ such that $m^2<5$.`, `Define $A$ to be the set of all integers $m$ with $m^2<5$.` (`as`), `Write $A$ for the set of all $x\in D$ with $x^2<2$.` is read as `Define $A\coloneqq\{m\in\mathbb{Z}:m^2<5\}$.` The condition is one formula |
 | a number by its name | `Throughout the paper, $c$ denotes the number $1+\sqrt2$.` |
 
 A notion is a property of the objects of a class, and its definition is its
@@ -11895,9 +11903,9 @@ These rules keep the meaning certain:
   `leanify audit` has the kernel evaluate the steps with the rest of the compiler.
 
 `Leanify/Natural.lean` has the steps, each with a comment that says what it replaces. The
-articles `tests/NaturalWordings`, `tests/NaturalDefinitions` and `tests/NaturalObjects` have
-examples of the rows below, `tests/NaturalRefused` has wordings that are refused, and
-`tests/wordings.txt` has pairs of wordings that must get the same reading.
+articles `tests/NaturalWordings`, `tests/NaturalDefinitions`, `tests/NaturalObjects` and
+`tests/NaturalDescriptions` have examples of the rows below, `tests/NaturalRefused` has wordings
+that are refused, and `tests/wordings.txt` has pairs of wordings that must get the same reading.
 
 Statements and their links:
 
@@ -12133,6 +12141,9 @@ Definitions:
 | `For $v\in V$, we write $N(v)$ for the neighborhood of $v$ in $G$.`, `Let $d(u)$ denote the …`, `We denote the … by $d(u)$.`, `Define $d(u)$ to be the …`, `The … is denoted by $d(u)$.` | `For $v\in V$, define $N(v)\coloneqq\dots$`, where the words name a value of the vocabulary with its arguments |
 | `We write $\ell(P)$ for the length of a walk $P$ in $G$.`, `For a walk $P$ in $G$, we write …` | `Let $P$ be a walk in $G$.`, and the definition. The letter holds in this sentence alone |
 | `Let $H_n$ denote the $n$-th harmonic number, i.e., $H_n=\sum_{k=1}^n\frac1k$.`, `The height of $n$ is $h(n)=2n$.` | the formula defines the symbol. The words are its name |
+| `Then $m\ge4$, where $m$ denotes the smallest positive integer $k$ with $k^2>10$.`, `Then $4\in S$, where $S$ is the set of all integers $k$ with $k^2>10$.` in the statement of a result or in a proof | the definition first: `Let $m$ be the smallest positive integer $k$ with $k^2>10$.` The letter is new |
+| `the number of all primes $p$ with $p<10$`, `the number of integers $k$ that satisfy $0<k<5$` | `the number of primes $p$ with $p<10$`, `the number of integers $k$ with $0<k<5$` |
+| `Given an integer $n\ge1$, let $m_n$ be the smallest …` | `For an integer $n\ge1$, let $m_n$ be the smallest …`, a number for each `n` |
 | `Let $f\colon A\to B$ be a sub-additive function.` for a word that the article defines | `Let $f\colon A\to B$ be a function.`, and `$f$ is a sub-additive function` |
 
 These are refused:
@@ -12369,6 +12380,19 @@ bound: one number `M`, or every `M`. The place where the sentence writes the let
 | `Suppose that $f(x)>M$ for all $x>M$.` | refused: nothing says whether `M` is one number or varies with `x`. Introduce it before (`Let $M$ be a real number.`), or name both in the range (`for all real numbers $x$ and $M$ with …`) |
 | `If $f(x)=0$ or $f(x)=1$, then $f(x)\ge0$.` | for every `x`: the statement takes up the letter of the condition |
 | `Suppose that $f(-x)=f(x)$.`, `If $f(x)=x^2$, then $f$ is convex.`, `Suppose that $f(-x)=0$ or $f(x)=1$.` | refused: nothing says whether the condition is meant for every `x` or for one. Write `for every $x$`, or introduce `x` before |
+
+The kind of the number comes from the letter, unless the sentence puts the letter in a set of real
+numbers:
+
+| written | read as |
+| --- | --- |
+| `Suppose that $m>1$.`, `Suppose that $m\in\{1,2,3\}$ and $m>1$.`, `Suppose that $m=2a$.` for an integer `a` | `n`, `m`, `k`, `j`, `i` and `N` are integers, also with an index (`n_0`). Every other letter is a real number |
+| `Suppose that $m$ is an element of $[1,9]$.`, `Suppose that $m>1$ and $m\in A$.`, `If $m\notin A$, then …` for a set `A` of real numbers | `m` is a real number |
+| `Suppose that $m$ is the supremum of $A$.` (`the maximum of $f$`, `a zero of $f$`, `the square root of $2$`), `Suppose that $m=\max\{a,b\}$.` for real numbers `a` and `b`, `Suppose that $m$ is irrational.`, `… is not an integer.` | `m` is a real number |
+
+The first sentence with the letter decides. After `Suppose that $m>1$.`, `m` is an integer, and a
+later `Suppose that $m\in A$.` does not change that. Introduce the letter to be sure: `Let $m$ be a
+real number.`
 
 Such a letter is a number. As a side of an equation with a vector, a matrix or a set (`$AB=I$`),
 it is not defined. In `If $x\in\mathbb{R}^n$, then …`, `n` is the dimension. A value for `n` comes
