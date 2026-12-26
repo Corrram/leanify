@@ -142,7 +142,7 @@ otherwise. A result with an argument among its steps is *argued*, not
 out more than routine steps. A claim that follows a sentence of its result or
 proof which is not read is verified *as read*: its reading has the hypotheses of
 the sentences that are read, and the reports name it and count it apart
-([What a verified claim does not say](reference.md#what-a-verified-claim-does-not-say)).
+([What a verified claim does not say](certificates.md#what-a-verified-claim-does-not-say)).
 Claims without a
 compiled proof (cited theorems, displayed formulas) may use any Lean proof:
 typically a companion development, connected by proved bridge theorems. The

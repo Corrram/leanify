@@ -157,7 +157,7 @@ definitions, not the line numbers). One hypothesis `$A$ and $B$` is not two hypo
 `$A$`, `$B$` for the proofs, even though it says the same.
 
 `leanify_suggest.py` can propose rewrites with a model and keeps only those that read
-([reference](reference.md#leanify_suggestpy)). Check each one against rule 2.
+([reference](reports.md#leanify_suggestpy)). Check each one against rule 2.
 
 Then fix the vocabulary, so that the reading stays the same as Leanify grows:
 
@@ -246,7 +246,7 @@ stopped. To prove by hand, edit `Proofs.lean`:
 * A claim that fails at some values: `leanify_counter v₁ v₂ …` proves `refuteK`. Then
   rule 3.
 
-[Tactics](reference.md#tactics) lists them all.
+[Tactics](certificates.md#tactics) lists them all.
 
 A result whose proof is not read has no steps to be proved from: its `proofK` proves the
 statement on its own, by any Lean proof. The report then says *proved in Lean, as read
