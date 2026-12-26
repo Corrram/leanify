@@ -52280,6 +52280,7 @@ example : (ℝ → (ℝ → ℝ)) := Leanify.Words.deBruijn
 example : Leanify.RandomVariables.RV := Leanify.RandomVariables.RV.zero
 example : ((Leanify.RandomVariables.RV) → (ℝ → ℝ)) := Leanify.RandomVariables.eval
 example : ((Leanify.RandomVariables.RV) → Prop) := Leanify.RandomVariables.IsRV
+example : ((ℝ → Prop) → Prop) := Leanify.RandomVariables.IsEvent
 
 /-! ## `randomvectors` -/
 

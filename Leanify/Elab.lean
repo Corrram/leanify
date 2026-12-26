@@ -371,6 +371,8 @@ structure St where
   lastMaps : List (Codes × MT) := []
   /-- Binders of the current result that later sentences of the result inherit. -/
   envBinders : List BindInfo := []
+  /-- The binders of the present sentence before the noun phrase that is read. -/
+  newBinders : List BindInfo := []
   /-- The binders of `envBinders` that a claim opened (`For every $y\ge0$ with $h(y)=1$, …`):
   a later sentence has them only where it names their variable, not because their condition
   is about a variable that it names. -/
@@ -472,6 +474,12 @@ adjective of maps that is meant on a domain (`homomorphism`, `injective`) is abo
   /-- The letters that a noun phrase introduces as polynomials, with their environment: `nonzero` and `nonconstant` are said of them as of
   polynomials. -/
   polys : List (Nat × Codes) := []
+  /-- The letters for real functions that the text gives on the natural numbers (`a probability distribution $p$ on $\mathbb{N}_0$`, `the Poisson
+  distribution`), with their environment: words about them are sums over `ℕ₀`, and the words about densities, which are integrals, are not said of them. -/
+  laws : List (Nat × Codes) := []
+  /-- The definitions of functions whose formula does not say simply for which arguments it is meant (`F(x)=\int_0^xf(t)\,dt` with `f` on a smaller
+  set than the line, and no range for `x`). -/
+  openDoms : List Nat := []
   /-- A noun of sequences was read in the current noun phrase. -/
   pendingSeq : Bool := false
   /-- The objects bound by a noun with a complement (`Let $H$ be a subgroup of $G$`): the
@@ -498,8 +506,9 @@ adjective of maps that is meant on a domain (`homomorphism`, `injective`) is abo
   among its variables: the claim is read again with them. -/
   needed : List Codes := []
   /-- The notations of the article for words of the vocabulary about a function on the whole line (`$\\|f\\|$ for the supremum norm of
-  $f$`), with the words: a function that is defined on a smaller set only is no argument of them (`wholeLineArgs`). -/
-  wholeNotions : List (Codes × List Codes) := []
+  $f$`), with the field and the words: a function that is defined on a smaller set only is no argument of them (`wholeLineArgs`), and words about
+  distributions have theirs (`rightKind`). -/
+  wholeNotions : List (Codes × Codes × Phrase) := []
   /-- The environment of the current sentence, and the result its proof proves. -/
   curEnv : Nat := 0
   curProved : Option Nat := none
@@ -843,11 +852,96 @@ def wellFormed (V : Vocab) (gs : List Ty) : List Ty → Tm → Option Ty
   | _, .constAt i tys => (V.const? i).map (Ty.instPars tys)
   | _, .globAt i σ => (gs[i]?).map (Ty.substTvars σ)
 
+/-- `t` with `(λ x, b) a` as `b` at `a`, wherever it stands, for λs without a domain (`n` bounds the
+reductions one inside the other). -/
+def betaDeep : Nat → Tm → Tm
+  | 0, t => t
+  | n + 1, .app f x => match betaDeep n f with
+    | .lam _ .tt b => betaDeep n (Tm.subst x 0 b)
+    | f' => .app f' (betaDeep n x)
+  | n + 1, .lam t d b => .lam t (betaDeep n d) (betaDeep n b)
+  | n + 1, .all t b => .all t (betaDeep n b)
+  | n + 1, .ex t b => .ex t (betaDeep n b)
+  | n + 1, .the t b => .the t (betaDeep n b)
+  | n + 1, .and p q => .and (betaDeep n p) (betaDeep n q)
+  | n + 1, .or p q => .or (betaDeep n p) (betaDeep n q)
+  | n + 1, .imp p q => .imp (betaDeep n p) (betaDeep n q)
+  | n + 1, .iff p q => .iff (betaDeep n p) (betaDeep n q)
+  | n + 1, .not p => .not (betaDeep n p)
+  | n + 1, .guard p e => .guard (betaDeep n p) (betaDeep n e)
+  | n + 1, .eq x y => .eq (betaDeep n x) (betaDeep n y)
+  | n + 1, .lt x y => .lt (betaDeep n x) (betaDeep n y)
+  | n + 1, .le x y => .le (betaDeep n x) (betaDeep n y)
+  | n + 1, .add x y => .add (betaDeep n x) (betaDeep n y)
+  | n + 1, .sub x y => .sub (betaDeep n x) (betaDeep n y)
+  | n + 1, .mul x y => .mul (betaDeep n x) (betaDeep n y)
+  | n + 1, .div x y => .div (betaDeep n x) (betaDeep n y)
+  | n + 1, .neg x => .neg (betaDeep n x)
+  | n + 1, .abs x => .abs (betaDeep n x)
+  | n + 1, .powNat x m => .powNat (betaDeep n x) m
+  | n + 1, .cases p v r => .cases (betaDeep n p) (betaDeep n v) (betaDeep n r)
+  | _ + 1, t => t
+
+/-- A number in figures, as a fraction. -/
+def figure : Tm → Option (Int × Nat)
+  | .num n => some (n, 1)
+  | .neg t => (figure t).map fun (a, b) => (-a, b)
+  | .div s t => match figure s, figure t with
+    | some (a, b), some (.ofNat (c + 1), d) => some (a * d, b * (c + 1))
+    | _, _ => none
+  | _ => none
+
+/-- Whether a number is visibly irrational: `\pi`, `e^q`, the root of a numeral that is no square, and their products, quotients and sums with fractions. -/
+def visiblyIrrational : Tm → Bool
+  | .prim .pi => true
+  | .app (.prim (.realFn .exp)) q => (figure q).any (·.1 != 0)
+  | .app (.app (.prim .rpow) (.num n)) q => (figure q).any (fun (a, b) => a * 2 == b) && !((List.range (n + 1)).any fun k => k * k == n)
+  | .neg t | .guard _ t => visiblyIrrational t
+  | .mul s t | .div s t =>
+    (visiblyIrrational s && (figure t).any (·.1 != 0)) || ((figure s).any (·.1 != 0) && visiblyIrrational t)
+  | .add s t | .sub s t => (visiblyIrrational s && (figure t).isSome) || ((figure s).isSome && visiblyIrrational t)
+  | _ => false
+
+/-- Whether a number is visibly no integer: irrational, or a fraction that is none. -/
+def visiblyNoInteger (t : Tm) : Bool :=
+  visiblyIrrational t || (figure t).any fun (a, b) => a % b != 0
+
+/-- Whether a term says of several numbers together that they are integers, one of which is visibly none: the condition of `a multiple of $2\pi$`, of
+`$x\equiv y\pmod{2\pi}$` and of `$\frac12$ divides $x$`, which no number fulfils. -/
+def dividesByNoInteger : Tm → Bool
+  | .and p q =>
+    let ints := (Tm.conjuncts p ++ Tm.conjuncts q).filterMap fun c => match c with | .app (.prim .isInt) t => some t | _ => none
+    (ints.length ≥ 2 && ints.any visiblyNoInteger) || dividesByNoInteger p || dividesByNoInteger q
+  | .app f x | .or f x | .imp f x | .iff f x | .guard f x | .add f x | .sub f x | .mul f x | .div f x | .eq f x | .lt f x | .le f x =>
+    dividesByNoInteger f || dividesByNoInteger x
+  | .lam _ d b => dividesByNoInteger d || dividesByNoInteger b
+  | .cases c v r => dividesByNoInteger c || dividesByNoInteger v || dividesByNoInteger r
+  | .neg x | .abs x | .powNat x _ | .not x | .all _ x | .ex _ x | .the _ x => dividesByNoInteger x
+  | _ => false
+
+/-- Whether a term says of anything that it is an integer. -/
+def saysInt : Tm → Bool
+  | .prim .isInt => true
+  | .app f x | .and f x | .or f x | .imp f x | .iff f x | .guard f x | .add f x | .sub f x | .mul f x | .div f x | .eq f x | .lt f x | .le f x =>
+    saysInt f || saysInt x
+  | .lam _ d b => saysInt d || saysInt b
+  | .cases c v r => saysInt c || saysInt v || saysInt r
+  | .neg x | .abs x | .powNat x _ | .not x | .all _ x | .ex _ x | .the _ x => saysInt x
+  | _ => false
+
+/-- The same for a term as it is made, with the phrases of the vocabulary still applied to their arguments. -/
+def speaksOfNoInteger (t : Tm) : Bool := saysInt t && dividesByNoInteger (betaDeep 64 t)
+
+def noIntegerText : Codes :=
+  w!"multiples, divisors and congruences are about integers here, and a number with $\\pi$, $e$, a root or a fraction is none: " ++
+    w!"write the equation ($x=2k\\pi$ for some integer $k$)"
+
 def addGlob (g : Glob) (v : Tm) : M Nat := do
   let V := (← get).vocab
   -- (a quantity that the article does not define is a constant after those of the vocabulary)
   let named : Bool := match v with | .const j => V.consts.length ≤ j | _ => false
   if !named && wellFormed V ((← get).globs.map (·.ty)) [] v != some g.ty then fail E.type
+  if speaksOfNoInteger v then fail E.stop noIntegerText
   -- (a type that the article binds is no parameter of a definition)
   let rec kindArg : Ty → Bool
     | .fn (.kind _) _ => true
@@ -1051,6 +1145,7 @@ def bindsTapp : Tm → Bool
 def addClaim (c : Claim) : M Nat := do
   let st ← get
   if wellFormed st.vocab (st.globs.map (·.ty)) [] c.body != some .prop then fail E.type
+  if speaksOfNoInteger c.body then fail E.stop noIntegerText
   -- (an equation or a composite of morphisms whose ends do not fit: refused, not given to Lean,
   -- where a morphism has its ends in its type, `endsClash`)
   if bindsTapp c.body then
@@ -1612,7 +1707,8 @@ def _root_.Leanify.St.sayAlso (st : St) (e e' : Nat) (names : List Codes) : St :
     families := alsoIn e e' names st.families
     seqIndex := alsoIn e e' names st.seqIndex
     infSeqs := (alsoIn e e' names (st.infSeqs.map fun x => (x.1, x.2, ()))).map fun x => (x.1, x.2.1)
-    polys := (alsoIn e e' names (st.polys.map fun x => (x.1, x.2, ()))).map fun x => (x.1, x.2.1) }
+    polys := (alsoIn e e' names (st.polys.map fun x => (x.1, x.2, ()))).map fun x => (x.1, x.2.1)
+    laws := (alsoIn e e' names (st.laws.map fun x => (x.1, x.2, ()))).map fun x => (x.1, x.2.1) }
 
 /-- Nothing is said of any letter in the environment `e`. -/
 def _root_.Leanify.St.sayNothing (st : St) (e : Nat) : St :=
@@ -1625,7 +1721,8 @@ def _root_.Leanify.St.sayNothing (st : St) (e : Nat) : St :=
     families := st.families.filter (·.1 != e)
     seqIndex := st.seqIndex.filter (·.1 != e)
     infSeqs := st.infSeqs.filter (·.1 != e)
-    polys := st.polys.filter (·.1 != e) }
+    polys := st.polys.filter (·.1 != e)
+    laws := st.laws.filter (·.1 != e) }
 
 /-- The section in which the running text has bound the letter `n` that is in force in the section `sec`. -/
 def _root_.Leanify.St.sectionOf (st : St) (sec : Nat) (n : Codes) : Option Nat :=
@@ -1652,6 +1749,7 @@ def _root_.Leanify.St.saysOf (st : St) (sec : Nat) (n : Codes) : Bool := match s
       st.complements.any (fun x => x.1 == e && x.2.1 == n) || st.objSigs.any (fun x => x.1 == e && x.2.1 == n) ||
       st.objParts.any (fun x => x.1 == e && x.2.1 == n) || st.families.any (fun x => x.1 == e && x.2.1 == n) ||
       st.infSeqs.any (fun x => x.1 == e && x.2 == n) || st.polys.any (fun x => x.1 == e && x.2 == n) ||
+      st.laws.any (fun x => x.1 == e && x.2 == n) ||
       st.textSeqs.any (fun x => x.1 == e && x.2.1 == n)
 
 /-- The classes of a type that the article binds. -/
@@ -3788,12 +3886,76 @@ def withImplicit (sc : Scope) (i : Nat) (g : Glob) : M (Tm × Ty × List (Option
   | [] => pure (.glob i, g.ty, g.doms)
   | as => applyAllD (.glob i) g.ty g.doms as
 
+/-- A definition whose formula does not say simply for which arguments it is meant (`St.openDoms`), at words that need it. -/
+def openDomainText (g : Codes) : Codes :=
+  w!"the text does not say where $" ++ g ++ w!"$ is defined: its formula has a function with a smaller domain than the line inside an integral, a sum or a set, " ++
+    w!"whose range depends on the argument. Give the range in the definition ($F(x)=\\int_0^x f(t)\\,dt$ for $x\\in[0,1]$)"
+
+/-- What the definitions of the article say of the next arguments of `t`, a definition at some of its first arguments (`f` at the letters of the
+result that it depends on, `f_n`): the type of `t`, and the domains, each written where the argument itself is `loc 0` (`domsAfter`). -/
+def restDoms (st : St) : Nat → Tm → Option (Ty × List (Option Tm))
+  | 0, _ => none
+  | f + 1, t => match t with
+    | .glob i => (st.globs[i]?).map fun g => (g.ty, g.doms)
+    | .guard _ e => restDoms st f e
+    | .app g a => match restDoms st f g with
+      | some (.fn _ ty, ds) => some (ty, domsAfter a (ds.drop 1))
+      | _ => none
+    | _ => none
+
+/-- A subscript that is a letter, a numeral, or a sum of such, as a number. -/
+def plainIndex (sc : Scope) : Nat → MT → Option Tm
+  | 0, _ => none
+  | f + 1, m => match m with
+    | .num n => some (.num n)
+    | .id v => match lookupLocal sc v with
+      | some (i, .real) => some (.loc i)
+      | _ => none
+    | .add a b => match plainIndex sc f a, plainIndex sc f b with
+      | some a, some b => some (.add a b)
+      | _, _ => none
+    | .minus a b => match plainIndex sc f a, plainIndex sc f b with
+      | some a, some b => some (.sub a b)
+      | _, _ => none
+    | _ => none
+
+/-- Where the member `f_n` of the family `f` is defined, by the definition of the family: what it says of the point `loc 0`, of type `a`, with which
+the scope `sc` begins. -/
+def memberDomain (sc : Scope) (a : Ty) (f : Codes) (ix : MT) : M (List Tm) := do
+  let some (i, gl) ← lookupGlob f | return []
+  if !gl.family then return []
+  let st ← get
+  let own := sc.drop 1
+  let (_, ty, doms) ← withImplicit own i gl
+  let ixs := match ix with | .tuple xs => xs | x => [x]
+  let rec after : List MT → Ty → List (Option Tm) → Option (Ty × List (Option Tm) × Bool)
+    | [], ty, ds => some (ty, ds, true)
+    | x :: xs, .fn _ ty, ds => match plainIndex own 8 x with
+      | some y => after xs ty (domsAfter y (ds.drop 1))
+      | none => match after xs ty (domsAfter (.num 0) (ds.drop 1)) with
+        | some (ty, ds, _) => some (ty, ds, false)
+        | none => none
+    | _ :: _, _, _ => none
+  match after ixs ty doms with
+  | some (.fn a' _, ds, known) =>
+    if a' != a then return [] else
+    match ds with
+    | some p :: _ => do
+      if st.openDoms.contains i then fail E.stop (openDomainText f)
+      -- (a subscript of another form: the domain may depend on it)
+      if !known then fail E.unsupported
+      pure [.app p (.loc 0)]
+    | _ => do
+      if st.openDoms.contains i then fail E.stop (openDomainText f)
+      pure [.tt]
+  | _ => pure []
+
 /-- Where the functions are defined that the expressions `ms` are written with (`f`, `f+g`, `f'`, `2f`; of `g\circ f`, the function `f`): what
 the signature or the definition of each says of the point `loc 0`, of type `a`, with which the scope `sc` begins. A function that is applied,
 `f(1)`, is a number. `mem` reads the membership in a set that the article writes. -/
 def fnDomains (mem : Scope → Tm × Ty → MT → M Tm) (sc : Scope) (a : Ty) : Nat → List MT → List Tm → M (List Tm)
-  | 0, _, acc => pure acc
-  | _ + 1, [], acc => pure acc
+  | _, [], acc => pure acc
+  | 0, _ :: _, _ => fail E.unsupported
   | f + 1, m :: rest, acc =>
     let name : Option Codes := match m with
       | .id _ | .sub _ _ | .hat _ => symKey m
@@ -3818,12 +3980,16 @@ def fnDomains (mem : Scope → Tm × Ty → MT → M Tm) (sc : Scope) (a : Ty) :
         | none =>
           match ← lookupGlob g with
           | some (i, gl) => do
-            let (_, ty, doms) ← withImplicit sc i gl
+            if st.openDoms.contains i then fail E.stop (openDomainText g)
+            -- (the letters that the definition depends on are those of the scope around the point: `domsAfter`)
+            let (_, ty, doms) ← withImplicit (sc.drop 1) i gl
             pure (match ty, doms.head? with
               | .fn a' _, some (some p) => if a' == a then [.app p (.loc 0)] else []
               | .fn a' _, _ => if a' == a then [.tt] else []
               | _, _ => [])
-          | none => pure []
+          | none => match m with
+            | .sub (.id h) ix => memberDomain sc a h ix
+            | _ => pure []
       fnDomains mem sc a f rest (acc ++ own)
     | none, .app (.id c) [_, h] => fnDomains mem sc a f (if c == w!"\\circ" then h :: rest else rest) acc
     | none, .app _ _ => fnDomains mem sc a f rest acc
@@ -3874,9 +4040,47 @@ def phraseWords (p : Phrase) : List Codes := p.filterMap fun i => match i with
   | .w w => some w
   | _ => none
 
+/-- Whether a letter is a real number by the text: the condition with which its result, or the sentence itself, introduces it says at most how large
+it is. -/
+def realByText (st : St) (n : Codes) : Bool :=
+  match (st.newBinders.reverse.find? (·.name == n)).orElse fun _ => st.envBinders.find? (·.name == n) with
+  | some b => b.ty == .real && (match b.pred with
+    | none => true
+    | some (.lam _ _ p) => (Tm.conjuncts p).all fun c => match c with
+      | .tt | .lt _ _ | .le _ _ | .not (.eq _ _) => true
+      | _ => false
+    | some _ => false)
+  | none => false
+
+/-- `a multiple of $a$`, `divisible by $a$`, `congruent to $x$ modulo $a$` for a letter `a` that the text introduces as a real number: the words are read
+of integers, and nothing says that `a` is one. -/
+def integerArgs (p : Phrase) (args : List MT) : M Unit := do
+  if !((phraseWords p).any [w!"multiple", w!"multiples", w!"divisible", w!"modulo"].contains) then return
+  let st ← get
+  for m in args do
+    if let .id v := m then
+      if realByText st v then
+        fail E.stop (w!"$" ++ v ++ w!"$ is introduced as a real number, and multiples, divisors and congruences are read of integers: say that $" ++ v ++
+          w!"$ is an integer, or write the equation ($x=k" ++ v ++ w!"$ for some integer $k$)")
+
 /-- The words of a phrase say where they are meant: `on $[a,b]$`, `at $c$`, `from $a$ to infinity`, `of the first $n$ terms`. -/
 def saysWhere (p : Phrase) : Bool :=
   (phraseWords p).any [w!"on", w!"at", w!"from", w!"near", w!"to", w!"first", w!"term", w!"terms"].contains
+
+/-- Whether a condition on the point `loc 0` consists of strict bounds (`x>0`, `0<x<1`, `x\ne0`): with a point it holds for all points near it. -/
+def isOpenCond (p : Tm) : Bool :=
+  let free (t : Tm) : Bool := Tm.subst (.num 0) 0 t == Tm.subst (.num 1) 0 t
+  (Tm.conjuncts p).all fun c => match c with
+    | .lt a b | .not (.eq a b) => (a == .loc 0 && free b) || (b == .loc 0 && free a)
+    | _ => false
+
+/-- Words of the vocabulary about a function at a point (`the elasticity of $f$ at $x$`) that need the values near the point alone: they are read of a
+function on an open set. Other words with `at` (`the difference quotient of $f$ at $x$ with step $h$`) use the values elsewhere too. -/
+def nearPoint (p : Phrase) : Bool :=
+  let ws := phraseWords p
+  let first := [w!"elasticity", w!"price", w!"marginal", w!"average", w!"condition", w!"Taylor", w!"taylor", w!"curvature", w!"radius", w!"Wronskian",
+    w!"wronskian", w!"descent"]
+  (ws.head?.any first.contains) && ws.contains w!"at" && !ws.contains w!"on" && !ws.contains w!"from"
 
 /-- Where the real functions among the arguments `args` of a phrase of the vocabulary are defined, if that is less than the line: what the
 domains say of their point `loc 0`. -/
@@ -3884,21 +4088,154 @@ def smallerArgs (mem : Scope → Tm × Ty → MT → M Tm) (sc : Scope) (args : 
   let st0 ← get
   let mut ds : List Tm := []
   for (m, ty) in args do
-    if ty == .fn .real .real then ds := ds ++ (← fnDomains mem ((w!"@t", .real) :: sc) .real 64 [m] [])
+    if ty == .fn .real .real then ds := ds ++ (← fnDomains mem ((w!"@t", .real) :: sc) .real 4096 [m] [])
   set st0
   pure (ds.filter isSmaller).eraseDups
+
+/-- Whether a term says of its local `k` that it is an integer or a natural number. -/
+def saysInteger : Nat → Tm → Bool
+  | k, .app (.prim .isNat) x | k, .app (.prim .isInt) x => x == .loc k || saysInteger k x
+  | k, .app f x | k, .and f x | k, .or f x | k, .imp f x | k, .iff f x | k, .guard f x | k, .add f x | k, .sub f x | k, .mul f x | k, .div f x
+  | k, .eq f x | k, .lt f x | k, .le f x => saysInteger k f || saysInteger k x
+  | k, .lam _ d b => saysInteger (k + 1) d || saysInteger (k + 1) b
+  | k, .cases c v r => saysInteger k c || saysInteger k v || saysInteger k r
+  | k, .neg x | k, .abs x | k, .powNat x _ | k, .not x => saysInteger k x
+  | k, .all _ x | k, .ex _ x | k, .the _ x => saysInteger (k + 1) x
+  | _, _ => false
+
+/-- The functions whose values at its local `k` a term has: `f` of `f(k)/2`. -/
+def functionsAt : Nat → Tm → List Tm
+  | k, .app f x => (if x == .loc k then [f] else functionsAt k x) ++ functionsAt k f
+  | k, .guard f x | k, .add f x | k, .sub f x | k, .mul f x | k, .div f x => functionsAt k f ++ functionsAt k x
+  | k, .cases c v r => functionsAt k c ++ functionsAt k v ++ functionsAt k r
+  | k, .neg x | k, .abs x | k, .powNat x _ => functionsAt k x
+  | _, _ => []
+
+/-- The value of `t`, a definition of the article at some of its first arguments (`f_n`, `\mathrm{Geo}(p)`), by the definition. -/
+def valueAt (st : St) : Nat → Tm → Tm
+  | 0, t => t
+  | f + 1, t => match t with
+    | .glob i => (st.values[i]?).getD t
+    | .guard _ e => valueAt st f e
+    | .app g a => match valueAt st f g with
+      | .lam _ _ b => Tm.subst a 0 b
+      | g => .app g a
+    | _ => t
+
+/-- Whether a term applies its local `f` to its local `k`. -/
+def appliesAt : Nat → Nat → Tm → Bool
+  | f, k, .app g x => (g == .loc f && x == .loc k) || appliesAt f k g || appliesAt f k x
+  | f, k, .and a b | f, k, .or a b | f, k, .imp a b | f, k, .iff a b | f, k, .guard a b | f, k, .add a b | f, k, .sub a b | f, k, .mul a b
+  | f, k, .div a b | f, k, .eq a b | f, k, .lt a b | f, k, .le a b => appliesAt f k a || appliesAt f k b
+  | f, k, .lam _ d b => appliesAt (f + 1) (k + 1) d || appliesAt (f + 1) (k + 1) b
+  | f, k, .cases c v r => appliesAt f k c || appliesAt f k v || appliesAt f k r
+  | f, k, .neg x | f, k, .abs x | f, k, .powNat x _ | f, k, .not x => appliesAt f k x
+  | f, k, .all _ x | f, k, .ex _ x | f, k, .the _ x => appliesAt (f + 1) (k + 1) x
+  | _, _, _ => false
+
+/-- Whether a statement about its local `f`, a function, says that the arguments of the function are integers (`k\in\mathbb{N}\Rightarrow0\le f(k)`),
+itself or by a notion of the article. -/
+def onIntegers (st : St) : Nat → Nat → Tm → Bool
+  | 0, _, _ => false
+  | n + 1, f, t => match t with
+    | .all _ b | .ex _ b | .the _ b => (appliesAt (f + 1) 0 b && saysInteger 0 b) || onIntegers st n (f + 1) b
+    | .lam _ d b => ((appliesAt (f + 1) 0 d || appliesAt (f + 1) 0 b) && (saysInteger 0 d || saysInteger 0 b)) || onIntegers st n (f + 1) d ||
+      onIntegers st n (f + 1) b
+    | .app g x => (x == .loc f && (match valueAt st 64 g with | .lam _ _ b => onIntegers st n 0 b | _ => false)) || onIntegers st n f g ||
+      onIntegers st n f x
+    | .and a b | .or a b | .imp a b | .iff a b | .guard a b | .add a b | .sub a b | .mul a b | .div a b | .eq a b | .lt a b | .le a b =>
+      onIntegers st n f a || onIntegers st n f b
+    | .cases c v r => onIntegers st n f c || onIntegers st n f v || onIntegers st n f r
+    | .neg x | .abs x | .powNat x _ | .not x => onIntegers st n f x
+    | _ => false
+
+/-- The same for a predicate of functions. -/
+def lawOnNaturals (st : St) : Tm → Bool
+  | .lam _ _ b => onIntegers st 4096 0 b
+  | _ => false
+
+/-- Whether the text gives the real function `t` on the natural numbers: a letter of which its noun phrase says so (`St.laws`) or that it introduces
+as a sequence, a function whose domain or whose value says of its argument that it is an integer, or a function written with the values of such. -/
+def givenOnNaturals (mem : Scope → Tm × Ty → MT → M Tm) (sc : Scope) : Nat → Tm → M Bool
+  | 0, _ => pure false
+  | f + 1, t => do
+    let st ← get
+    let rec head : Tm → Tm
+      | .app f _ => head f
+      | .guard _ e => head e
+      | t => t
+    match head t with
+    | .loc i =>
+      let some (n, _) := sc[i]? | return false
+      if n.isEmpty then return false
+      if (st.laws ++ st.infSeqs).any fun (e, k) => k == n && (e == st.curEnv || st.curProved == some e) then return true
+      let ds ← tryCatch (fnDomains mem ((w!"@t", .real) :: sc) .real 4096 [.id n] []) fun _ => pure []
+      set st
+      pure (ds.any (saysInteger 0))
+    | _ =>
+      let domain : List (Option Tm) := match restDoms st 64 t with | some (_, ds) => ds.take 1 | none => []
+      if domain.any (·.any fun p => match p with | .lam _ _ b => saysInteger 0 b | p => saysInteger 0 p) then return true
+      match valueAt st 64 t with
+      | .lam _ d b =>
+        if saysInteger 0 d || saysInteger 0 b then return true
+        (functionsAt 0 b).eraseDups.anyM fun g => givenOnNaturals mem sc f (Tm.subst (.num 0) 0 g)
+      | _ => pure false
+
+/-- Words that say themselves which kind of function they are about, or that are said of both. -/
+def ofEither (words : List Codes) : Bool := match words with
+  | w :: _ => [w!"symmetric", w!"supported", w!"probability", w!"causal", w!"of"].contains w
+  | [] => false
+
+/-- A phrase of the vocabulary as a finding prints it, with `…` for a formula between its words. -/
+def shownPhrase (p : Phrase) : Codes :=
+  let ws := p.map fun i => match i with | .w w => w | _ => w!"…"
+  shownWords (ws.reverse.dropWhile (· == w!"…")).reverse
+
+/-- `the mean of $f$`, `the entropy of $f$`: words about a probability distribution on `ℕ₀`, of a function of which the text does not say that it is one. -/
+def ofLawsText (p : Phrase) : Codes :=
+  w!"`" ++ shownPhrase p ++ w!"` is a sum over the natural numbers here, for a probability distribution on $\\mathbb{N}_0$, and the text does not say that this function is one. " ++
+    w!"For a density write `the mean of the density $f$` or `the differential entropy of $f$`, or state it in a formula"
+
+/-- `with mean $\mu$`, `the variance of $p$`: words about a density, of a probability distribution on the natural numbers. -/
+def ofDensitiesText (p : Phrase) : Codes :=
+  w!"`" ++ shownPhrase p ++ w!"` is an integral here, for a density, and this function is given on the natural numbers. " ++
+    w!"Write `the mean of the distribution $p$` or `the variance of the distribution $p$`, or state it in a formula"
+
+/-- Words of the vocabulary about distributions, with the functions `fs` of which they are said: sums over `ℕ₀` of a function that the text gives there,
+integrals of any other. The other combinations are findings. -/
+def rightKind (mem : Scope → Tm × Ty → MT → M Tm) (sc : Scope) (field : Codes) (p : Phrase) (fs : List (Tm × Ty)) : M Unit := do
+  let sums : Bool := [w!"distributions", w!"information"].contains field
+  let integrals : Bool := [w!"densities", w!"risk", w!"stochasticorders", w!"transforms"].contains field
+  if !(sums || integrals) || ofEither (phraseWords p) then return
+  for (t, ty) in fs do
+    if ty == .fn .real .real then
+      let onN ← givenOnNaturals mem sc 16 t
+      if sums && !onN then fail E.stop (ofLawsText p)
+      if integrals && onN then fail E.stop (ofDensitiesText p)
 
 /-- Words of the vocabulary about a function on the whole line (`a minimizer of $f$`, `the supremum norm of $f$`), at a function that the text
 defines on a smaller set only: a finding. -/
 def wholeLineArgs (mem : Scope → Tm × Ty → MT → M Tm) (sc : Scope) (p : Phrase) (args : List (MT × Ty)) : M Unit := do
-  if saysWhere p then return
-  if !(← smallerArgs mem sc args).isEmpty then fail E.stop (wholeLineText (phraseWords p))
+  let ws := phraseWords p
+  -- (`at $x$`: a word about the point, of a function on an open set)
+  let atPoint : Bool := ws.contains w!"at" && !(ws.any [w!"on", w!"from", w!"near", w!"to", w!"first", w!"term", w!"terms"].contains)
+  if saysWhere p && !atPoint then return
+  let ds ← smallerArgs mem sc args
+  if ds.isEmpty || (atPoint && nearPoint p && ds.all isOpenCond) then return
+  fail E.stop (wholeLineText ws)
 
 /-- The value that words of the vocabulary give a function that the text defines on a smaller set than the line: the image, the zeros and the fixed
 points of the function are those on its set, and other words are refused (`wholeLineArgs`). `none`: the function is one on the line. -/
-def valueOnDomain (mem : Scope → Tm × Ty → MT → M Tm) (sc : Scope) (p : Phrase) (args : List (MT × Tm × Ty)) : M (Option (Tm × Ty)) := do
-  if saysWhere p then return none
+def valueOnDomain (mem : Scope → Tm × Ty → MT → M Tm) (sc : Scope) (n : Notion) (args : List (MT × Tm × Ty)) : M (Option (Tm × Ty)) := do
+  let p := n.name
+  rightKind mem sc n.field p (args.map (·.2))
+  if saysWhere p then
+    wholeLineArgs mem sc p (args.map fun (m, _, t) => (m, t))
+    return none
   let ds ← smallerArgs mem sc (args.map fun (m, _, t) => (m, t))
+  -- (a sum over `ℕ₀` of a function that the text defines there)
+  let low (d : Tm) : Tm := match d with | .app (.lam _ .tt b) (.loc 0) => Tm.subst (.loc 0) 0 b | d => d
+  let ds := if [w!"distributions", w!"information"].contains n.field then ds.filter fun d => low d != .app (.prim .isNat) (.loc 0) else ds
   if ds.isEmpty then return none
   let d := conjAll ds
   let words := (phraseWords p).map fun w => w
@@ -3913,16 +4250,18 @@ def valueOnDomain (mem : Scope → Tm × Ty → MT → M Tm) (sc : Scope) (p : P
   | _ => fail E.stop (wholeLineText words)
 
 /-- A notation of the article for such words, at the same functions. -/
-def wholeNotation (mem : Scope → Tm × Ty → MT → M Tm) (typeOf : MT → M Ty) (sc : Scope) (n : Codes) (args : List MT) : M Unit := do
-  let some ws := (← get).wholeNotions.lookup n | return
+def wholeNotation (mem : Scope → Tm × Ty → MT → M Tm) (valueOf : MT → M (Tm × Ty)) (sc : Scope) (n : Codes) (args : List MT) : M Unit := do
+  let some (field, p) := (← get).wholeNotions.lookup n | return
   let xs := match args with
     | [.tuple xs] => xs
     | [.interval a b] => [a, b]
     | xs => xs
   let st0 ← get
-  let ts ← xs.mapM fun x => tryCatch (typeOf x) fun _ => pure .real
+  let ts ← xs.mapM fun x => tryCatch (valueOf x) fun _ => pure (Tm.tt, Ty.real)
   set st0
-  if !(← smallerArgs mem sc (xs.zip ts)).isEmpty then fail E.stop (wholeLineText ws)
+  rightKind mem sc field p ts
+  if saysWhere p then return
+  if !(← smallerArgs mem sc (xs.zip (ts.map (·.2)))).isEmpty then fail E.stop (wholeLineText (phraseWords p))
 
 /-- An equation `f=g` of two functions (`r` is `=`, `\ne` or `\equiv`): their values are equal at every point of the set on which the text
 defines them, with a signature (`f,g\colon D\to\mathbb{R}`) or by a definition. With a number, `f=0`, `f\equiv c`: every value is the number.
@@ -3948,8 +4287,8 @@ def fnEquation (mem : Scope → Tm × Ty → MT → M Tm) (sc : Scope) (r : Rel)
       fail E.final w!"a function that is not $0$ can be one that is not zero everywhere, or one that is zero nowhere: write $f\\not\\equiv0$, or $f(x)\\ne0$ for all $x$"
   let st0 ← get
   let sc' : Scope := (w!"@t", a) :: sc
-  let ds ← fnDomains mem sc' a 64 [x] []
-  let es ← if number then pure [] else fnDomains mem sc' a 64 [y] []
+  let ds ← fnDomains mem sc' a 4096 [x] []
+  let es ← if number then pure [] else fnDomains mem sc' a 4096 [y] []
   let part (l : List Tm) : List Tm := (l.filter (· != .tt)).eraseDups
   let same (u v : List Tm) : Bool := u.all v.contains && v.all u.contains
   if !ds.isEmpty && !es.isEmpty && !same (part ds) (part es) then
@@ -4019,6 +4358,7 @@ def argumentRange (sc : Scope) (g : Codes) (k n : Nat) (family : Bool) : M (Opti
     let found ← if family then lookupFam g else lookupGlob g
     let some (i, gl) := found | return none
     if gl.family != family then return none
+    if st.openDoms.contains i then fail E.finding (openDomainText g)
     let k := if family then gl.indices + k else k
     let (_, ty, doms) ← withImplicit sc i gl
     let some a := argTy k ty | return none
@@ -5795,7 +6135,7 @@ def wordValue (mem : Scope → Tm × Ty → MT → M Tm) (T : Scope → PF → M
     if ok && !fits.any fun n' => n'.ty == n.ty && n'.value == n.value then fits := fits ++ [n]
   match fits, cands with
   | [n], _ =>
-    match ← valueOnDomain mem sc n.name (args.zip ts) with
+    match ← valueOnDomain mem sc n (args.zip ts) with
     | some v => pure (some v)
     | none => some <$> applyAll n.value n.ty n.doms ts
   | [], [] => fail E.noun (s.drop 5)
@@ -6735,7 +7075,7 @@ def term : Nat → Scope → PF → MT → M (Tm × Ty)
       | _ => fail E.type fn
     -- `xz(x+z)`: a number before parentheses is a factor, not a function
     | .app (.id n) [a] => do
-      wholeNotation (member f) (fun m => (·.2) <$> term f sc none m) sc n [a]
+      wholeNotation (member f) (fun m => term f sc none m) sc n [a]
       if n == w!"@norm" then normTm f sc pf a none else
       -- `\pi(1-\cos t)`: the number `π` before parentheses is a factor (no function is
       -- named `\pi`)
@@ -6841,7 +7181,7 @@ def term : Nat → Scope → PF → MT → M (Tm × Ty)
         let xs ← args.mapM (term f sc pf)
         applyAll h hty doms xs
     | .app hd args => do
-      if let .id n := hd then wholeNotation (member f) (fun m => (·.2) <$> term f sc none m) sc n args
+      if let .id n := hd then wholeNotation (member f) (fun m => term f sc none m) sc n args
       -- `K[x]`: the vocabulary's ring of polynomials over `K` (the letter names no object)
       if let (.id op, [k, .id _]) := (hd, args) then
         if op == w!"@polyring" then
@@ -6959,7 +7299,7 @@ def term : Nat → Scope → PF → MT → M (Tm × Ty)
             pure (if kept.isEmpty then fits else kept)
           let words := (pat.filterMap id).intersperse [32]
           let valueOf (n : Notion) : M (Tm × Ty) := do
-            match ← valueOnDomain (member f) sc n.name (actual.zip ts) with
+            match ← valueOnDomain (member f) sc n (actual.zip ts) with
             | some v => pure v
             | none => applyAll n.value n.ty n.doms ts
           match fits with
@@ -7164,7 +7504,29 @@ def term : Nat → Scope → PF → MT → M (Tm × Ty)
             pure r)) then do
           let (a', _) ← term f sc pf x
           let (b', _) ← term f sc pf y
-          pure (.lam .real .tt (.app (shift 1 0 a') (.app (shift 1 0 b') (.loc 0))), .fn .real .real)
+          let inner := Tm.app (shift 1 0 b') (.loc 0)
+          let body := Tm.app (shift 1 0 a') inner
+          -- (the composition is a function on the points `t` of the domain of `g`, and `g(t)` is to lie in the domain of `f`: what the signature or the
+          -- definition of `f` says of its points, and what its value asks, `0<t` of `\ln`)
+          let v : Codes := w!"@t"
+          let sc' : Scope := (v, .real) :: sc
+          let st ← get
+          let own := ((← fnDomains (member f) sc' .real 4096 [y] []).filter isSmaller).eraseDups
+          let signed ← (do
+            let here (e : Nat) : Bool := e == st.curEnv || st.curProved == some e
+            let sigOf (m : MT) : Option (MT × MT) := match m with
+              | .id g => if (lookupLocal sc g).isNone then none else (st.sigDoms.find? fun (e, h, _, _) => h == g && here e).map (·.2.2)
+              | _ => none
+            -- (`$g\colon\mathbb{R}\to(0,\infty)$` and `$f\colon(0,\infty)\to\mathbb{R}$`: the text says it)
+            if (match sigOf x, sigOf y with | some (d, _), some (_, c) => Math.sameTerm 64 d c | _, _ => false) then return []
+            pure ((← fnDomains (member f) sc' .real 4096 [x] []).filter isSmaller))
+          let (val, _) ← term f sc' none (.app x [.id v])
+          set st
+          let asks := ((signed ++ Tm.conjuncts (Tm.defined val)).eraseDups).map fun p => Tm.subst inner 0 (shift 1 1 p)
+          let known := own.flatMap Tm.conjuncts
+          let asks := asks.filter fun p => !(known.contains p)
+          if asks.isEmpty then pure (.lam .real .tt body, .fn .real .real) else
+          pure (.lam .real (conjAll own) (.guard (conjAll asks) body), .fn .real .real)
         else do
           let (h, hty, doms) ← head f sc hd
           let xs ← args.mapM (term f sc pf)
@@ -7591,6 +7953,9 @@ def term : Nat → Scope → PF → MT → M (Tm × Ty)
         -- (a congruence is between integers)
         let a ← asReal (← term f sc pf x)
         let b ← asReal (← term f sc pf y)
+        if m matches .num 1 then
+          fail E.stop w!"a congruence modulo $1$ is about real numbers, and congruences are read of integers: write that the difference is an integer ($x-y\\in\\mathbb{Z}$)"
+        integerArgs [.w w!"modulo"] [m]
         let (d, _) ← term f sc pf (.chain m [(.dvd, .minus x y)])
         pure (.and (.app (.prim .isInt) a) (.and (.app (.prim .isInt) b) d), .prop)
       else chainRest f sc pf x [(.equiv, .app (.id md) [y, m])]
@@ -7627,7 +7992,7 @@ def term : Nat → Scope → PF → MT → M (Tm × Ty)
         match sides with
         | some ts =>
           if ts.any (isF ·.2) && ts.all fun t => isF t.2 || t.2 == .real then do
-            let ds ← fnDomains (member f) ((w!"@t", .real) :: sc) .real 64 (x :: rest.map (·.2)) []
+            let ds ← fnDomains (member f) ((w!"@t", .real) :: sc) .real 4096 (x :: rest.map (·.2)) []
             let inDom := conjAll ((ds.filter (· != .tt)).eraseDups)
             let body ← fnChain ts (rest.map (·.1))
             pure (.all .real (if inDom == .tt then body else .imp inDom body), .prop)

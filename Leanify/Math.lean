@@ -220,6 +220,25 @@ def valueTerms (v : Codes) : Nat → MT → List MT
     | .mapsto p b => if mentions v 32 p then [] else (go [b]).map (besideOne false (names 16 p))
     | _ => go (children m)
 
+/-- The sums, integrals, limits, maps and sets in a formula: the letters that one binds, what says their range, what it binds them in, and
+whether it is an integral between two bounds. -/
+def boundParts : Nat → MT → List (List Codes × List MT × List MT × Bool)
+  | 0, _ => []
+  | f + 1, m =>
+    (match m with
+    | .bigop _ w lo hi b => [([w], [lo, hi], [b], false)]
+    | .int lo hi b w => [([w], [lo, hi], [b], true)]
+    | .image e w d => [([w], [d], [e], false)]
+    | .limit w t b => [([w], [t], [b], false)]
+    | .quant _ vs d b => [(vs, [d], [b], false)]
+    | .setOf p d cs => [(names 16 p, d :: cs, p :: cs, false)]
+    | .setCond p cs => [(names 16 p, cs, p :: cs, false)]
+    | .mapsto p b => [(names 16 p, [], [b], false)]
+    | .app _ args => args.filterMap fun a => match a with
+      | .mapsto p b => some (names 16 p, args.filter (fun a => match a with | .mapsto _ _ => false | _ => true), [b], false)
+      | _ => none
+    | _ => []) ++ (children m).flatMap (boundParts f)
+
 end MT
 
 namespace Math

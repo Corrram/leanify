@@ -912,6 +912,13 @@ srcDir = "tests"
 globs = ["NaturalObjects.+"]
 
 [[lean_lib]]
+# Functions on a part of the line: points of the domain, functions made of functions, ranges of
+# the argument, functions on the natural numbers, multiples.
+name = "NaturalDomains"
+srcDir = "tests"
+globs = ["NaturalDomains.+"]
+
+[[lean_lib]]
 # Wordings that readers take in two ways: each has a finding that names the edit.
 name = "NaturalRefused"
 srcDir = "tests"
