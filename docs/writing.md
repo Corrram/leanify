@@ -11101,6 +11101,7 @@ Further forms that the fields use (they are read for any vocabulary):
 | `$P(|X-\mathbb{E}X|\ge t)\le\frac{\operatorname{Var}X}{t^2}$`, `\operatorname{Var}(X+Y)=\operatorname{Var}X+\operatorname{Var}Y` (field `randomvariables`) | an expectation or a variance inside a probability is a number, not a function of the outcome; `\operatorname{Var}X` is `\operatorname{Var}(X)` |
 | `$\mathbb{E}[XY]=\mathbb{E}X\,\mathbb{E}Y$` | in a product, an expectation without parentheses is of the factor right after it |
 | `E[X]`, `\mathrm{E}[X^2]` (field `randomvariables`) | the expectation, as `\mathbb{E}[X]` (the brackets are no application, whatever `E` names) |
+| `$\mathbb{E}[X-Y]^2$`, `$\mathbb{E}(X)^2$`, `$\mathbb{E}(X\mid Y)^2$` | the square of the expectation. `$\mathbb{E}(X-Y)^2$` is **refused**: a longer term in round parentheses may have the exponent itself. Write `$\mathbb{E}[(X-Y)^2]$` or `$(\mathbb{E}[X-Y])^2$`. The same holds for `\operatorname{Var}` and for the exponents `+` and `-1` |
 | `Let $A$ be an $n\times n$ matrix with $n$ distinct eigenvalues.`, `the row rank of $A$`, `the column rank of $A$` (field `matrices`) | a square matrix with exactly `n` real eigenvalues; the ranks of `Aᵀ` and of `A` |
 | `Let $K\subseteq L\subseteq M$ be fields.`, `Let $A\subseteq B$ be finite sets.` | new variables, each an object of the plural noun, with the chain of inclusions as a condition (`$A\subseteq X$ be finite`, of a bound `X`, is a subset of it) |
 | `Let $K\subseteq L$ be fields with $[L:K]=2$.` | the condition after `with` comes after the inclusions (which it may need) |
@@ -11133,7 +11134,7 @@ Further forms that the fields use (they are read for any vocabulary):
 | `Let $(a_n)$ be a sequence with $a_n\to s$ and $(b_n)$ a sequence with $b_n\to t$.`, `Then $a_n+b_n\to s+t$.` | two binders (`be` left out in the second); a limit of a term with a subscript, along its index |
 | `Every integer $n>1$ has a prime divisor.` | for every such `n` |
 | `$f$ has at most $n$ real roots`, `exactly`, `at least` (field `polynomials`) | the set of real roots is finite with at most `n` elements (the zero polynomial has infinitely many) |
-| `Then $n^2>n$ if $n$ is odd.`, `Then $\sqrt{n}$ is irrational if $n$ is not a perfect square.`, `Then $p$ divides $k^p-k$ for $k>0$.` | as `If $n$ is odd, then $n^2>n$.` (not `if and only if`, `only if`, `even if`; and not after a clause that binds variables of its own, `there exists $\delta>0$ such that …`, where a condition that names them is part of that clause) |
+| `Then $n^2>n$ if $n$ is odd.`, `Then $\sqrt{n}$ is irrational if $n$ is not a perfect square.`, `Then $p$ divides $k^p-k$ for $k>0$.` | as `If $n$ is odd, then $n^2>n$.` (not `if and only if`, `only if`, `even if`). After a clause that binds variables of its own (`there exists $\delta>0$ such that …`, `no integer $n$ …`), see [What a range or a condition is about](#what-a-range-or-a-condition-is-about) |
 | `there exists $\delta>0$ such that $|x^2-1|<\varepsilon$ whenever $|x-1|<\delta$` | `whenever $ψ$` is `for $ψ$`: for every value of the new variables of `ψ`, inside the clause. Of several statements after `whenever` (`whenever $x>0$ and $f(x)\neq0$`), all are the condition. More forms are in [Conditions at the end](#conditions-at-the-end) |
 | `Let $(X,d)$ be a metric space.`, `Then $(X,d)$ is complete.` | the space `X`, with the vocabulary's distance `d` (`$(X,d)$ is …` is about `X`) |
 | `Let $f\in C([0,1])$.`, `Let $f\in C^1([a,b])$.` | a real function continuous (continuously differentiable) on the set, which is its domain, as for `f\colon[0,1]\to\mathbb{R}`: its adjectives are said there. Where `[0,1]` is a type of a field (`unitsquare`), `C([0,1])` is the continuous functions on that type (`C^1([0,1])` is not read) |
@@ -11163,7 +11164,7 @@ Further forms that the fields use (they are read for any vocabulary):
 | `Let $(a_n)$ be a sequence of real numbers that is either non-decreasing or non-increasing.`, `a sequence that is bounded above or bounded below` | an object with the one property or the other, after `that is` (`either` is left out; of a sequence, the properties of its terms, as before the noun). Each side is a modifier without `and` or a comma: with them the text does not say how far `or` reaches, and the noun phrase is not read |
 | `$x<0$, $x=0$ or $x>0$`, `$x<0$ or $x=0$ or $x>0$`, `$x$ is positive, $x$ is negative or $x=0$`, `$x$ is positive, negative or zero` | one of them: a list whose last word is `or` is read as one, or not at all (a list with `and`, `$x^2\ge0$, $x^4\ge0$ and $x^6\ge0$`, is several claims) |
 | `$a^2\equiv0$ or $a^2\equiv1\pmod4$`, `$n^3\equiv0$ or $n^3\equiv1$ or $n^3\equiv8\pmod9$` | the modulus of the last congruence is that of those before it |
-| `$x$ is neither positive nor negative`, `The number $1$ is neither prime nor composite.` | `$x$ is not positive and $x$ is not negative` |
+| `$x$ is neither positive nor negative`, `The number $1$ is neither prime nor composite.`, `Let $n$ be an integer that is neither even nor prime.` | `$x$ is not positive and $x$ is not negative`. More on `not` in front of several words is in [Negated lists](#negated-lists) |
 | `$f$ is continuous but not differentiable at $0$`, `$f$ is continuous and not differentiable at $0$` | `$f$ is continuous and $f$ is not differentiable at $0$` (`but not` as `and not`) |
 | `The function $f(x)=x^2$ is differentiable at $0$.`, `The function $x\mapsto|x|$ is not differentiable at $0$.` | what the words say of the real function of `x` on the line (its values defined where the claim uses them) |
 | `$\lim a_n$`, `$\lim(a_n+b_n)$`, `$\lim_n a_n$` | the limit of the sequence as its index (`n`, `m`, `k`, …: the one letter of the subscripts) tends to infinity, `\lim_{n\to\infty}` |
@@ -11195,7 +11196,7 @@ Further forms that the fields use (they are read for any vocabulary):
 | `the M\"obius function` | TeX accents in words are read as the letters they print (`Möbius`) |
 | `\newif\ifmarked`, `\newcommand{\rev}[1]{\ifmarked{\color{magenta}#1}\else#1\fi}`, `\marginpar{…}` | the marks of a revision: a conditional of the preamble (`\newif`, `\…true`, `\…false`, `\ifdefined`) selects its branch, and colour and margin notes are layout. The sentences are read as in the clean version |
 | `\footnote{…}`, `\textcolor{white}{…}` | A footnote is not read. In a result, `leanify check` warns about it, since it may state a condition: state a condition in the text. Text in white is not seen by a reader of the page, so a sentence that contains it is not read (`tests/Ambiguous`). |
-| `$x$ is neither positive nor negative.`, `$x$ is not positive or $x$ is not negative.` | what they say. `$x$ is not positive or negative` is **not read**: write one of these (`tests/Ambiguous`) |
+| `$x$ is neither positive nor negative.`, `$x$ is not positive or $x$ is not negative.` | what they say. `$x$ is not positive or negative` is **refused**: write one of these ([Negated lists](#negated-lists), `tests/Ambiguous`) |
 | `Let $\mathcal C$ denote the class of bivariate copulas, that is, distribution functions on $[0,1]^2$ with uniform marginals, and we refer to … for background.` | a class that is a noun of the vocabulary: when the gloss after `that is,` is not read, the noun is the definition. Only a reference may follow the gloss: a sentence with more behind it (`…, that is, GLOSS, and suppose that $φ$.`) is not read |
 | `The copulas $M(u,v)\coloneqq\min\{u,v\}$, $W(u,v)\coloneqq…$, and $\Pi(u,v)\coloneqq uv$ describe comonotonicity, countermonotonicity, and independence, respectively.` | as `Let DEFS denote the comonotonicity, countermonotonicity, and independence copulas.` (`describe`, `represent`, `model`, `correspond to`) |
 | `For a copula $C$, Spearman's rho is \begin{equation}\rho(C)=12\int_0^1\!\int_0^1C(u,v)\,du\,dv-3,\end{equation} as given in \cite{…}, a classical measure of concordance.` | `For a NOUN $x$, the NAME is DISPLAY` defines the symbol also with `=`, when the symbol is new; words without a formula after the display (`, as given in \cite{…}, …`, `, which emphasizes …`) assert nothing |
@@ -11684,7 +11685,7 @@ citations.
 | words between a binder and its claim | `For every NOUN $C$ and all $u,v\in[0,1]$, we have $C(u,v)\le M(u,v)$.` (`we have`, `one has`, `it holds that` after the binders say nothing) |
 | a consequence in the same sentence | `Then $x^2\ge0$; in particular, $x^2+1>0$.`, `Then $x^2>0$, hence $x^3>0$.`, `Then $2$ divides $n^2-n$, so that $2$ divides $n^2-n+2$.`, `Then $x^2\ge x$ and hence $x^2\ge1$.`, in a proof `We have $x^2\ge0$; hence $x^2+2\ge2$.` (`;` or `,` and then `in particular`, `hence`, `thus`, `consequently`, `therefore`, `so that` or `so`, also with `and`; or `and hence`, `and thus` without a comma): read as two sentences, `Then $x^2\ge0$. In particular, $x^2+1>0$.`, so the consequence is a claim of its own, and in a proof a step that may use the first. A binder that opens the sentence (`For $x\in A$,`) opens both. The same after an introduction: `Let $x>1$, so that $x^2>1$.` is `Let $x>1$. Hence, $x^2>1$.`, and `$x^2>1$` is a claim, no assumption. Without the comma, `so that` is `such that` (`Let $x$ be a real number so that $x>1$.`). Only where the sentence has no reading as a whole, and only if both parts are read |
 | a definition after `where` | `Then $y\ge0$, where $y=x^2$.`, `Then $m$ is even, where $m=n^2+n$.`, `Then \[u+v>0,\] where $u=x^2$ and $v=1$.` (`=` as `\coloneqq`: a symbol, or a function `$f(x)=…$`, defined for this sentence, before its claims). The symbol is new: `…, where $x=1$` of a variable `x` is refused, since it would name the variable again; a condition on a variable is a hypothesis (`Suppose that $x=1$.`) |
-| a binder after `where` | `Then $f(x)^2\ge0$, where $f\colon\mathbb{R}\to\mathbb{R}$ is a continuous function.`, `Then $p\ge2$, where $p$ is a prime number.`, `Then $m^2+n^2\ge2mn$, where $m$ and $n$ are integers.` (in a result: the where-clause first, `Let $f\colon\mathbb{R}\to\mathbb{R}$ be a continuous function.`, then the rest of the sentence; the letters are new, and a letter that is bound before is refused. `, where $N$ is the NAME` is a notation (Definitions: a notation in a `where`)) |
+| a binder after `where` | `Then $f(x)^2\ge0$, where $f\colon\mathbb{R}\to\mathbb{R}$ is a continuous function.`, `Then $p\ge2$, where $p$ is a prime number.`, `Then $m^2+n^2\ge2mn$, where $m$ and $n$ are integers.` (in a result: the where-clause first, `Let $f\colon\mathbb{R}\to\mathbb{R}$ be a continuous function.`, then the rest of the sentence; the letters are new, and a letter that is bound before is refused. `, where $N$ is the NAME` is a notation (Definitions: a notation in a `where`)). Below a quantifier or a condition of the same sentence the clause is refused: in `Every $x\in A$ satisfies $x=2k$, where $k$ is an integer.` it does not say whether one `k` is meant for all `x`. Write `for some integer $k$`. `can be written as $n=2k$, where $k$ is an integer` and `is of the form $2k$, where …` say that there is such a `k` |
 | extremum | `The maximum $\frac{27}{128}$ of $\beta-\alpha$ is attained only by $A_{3/4}$, at which $(\alpha,\beta)=(-\frac{5}{32},\frac{7}{128})$, and the minimum $-\frac{27}{128}$ only by $A_{3/4}^\top$.` |
 | monotone bijection | `$c\mapsto\alpha(D_c)$ increases bijectively from $[0,1]$ onto $[-1,1]$` |
 | monotone maps, ranges | `The parameter maps $w\mapsto\alpha(A_w)$ and $w\mapsto\alpha(B_w)$ are strictly increasing. For $w\in[\frac12,1]$, the first ranges over $[-\frac34,1]$, …` (one letter for both maps) |
@@ -11914,7 +11915,8 @@ These rules keep the meaning certain:
 
 `Leanify/Natural.lean` has the steps, each with a comment that says what it replaces. The
 articles `tests/NaturalWordings`, `tests/NaturalDefinitions` and `tests/NaturalObjects` have
-examples of the rows below, `tests/NaturalRefused` has wordings that are refused, and
+examples of the rows below, `tests/NaturalRefused` has wordings that are refused,
+`tests/NaturalScope` has both for the reach of `not`, `and`, `or`, ranges and conditions, and
 `tests/wordings.txt` has pairs of wordings that must get the same reading.
 
 Statements and their links:
@@ -12203,6 +12205,75 @@ These are refused:
 | `Then $x^2\le4$ for $x=1$ or $x=2$.` | in both cases, or in one of them? | `whenever $x=1$ or $x=2$` |
 | `Then $x^2>0$ for $n>1$ and $y>0$.` | is `$y>0$` one more condition, or a second statement? | `If $n>1$ and $y>0$, then …`, or a comma before `and` |
 | `Then $f(x)\le1$ for all $x<0$ and all $x>1$.` | two phrases introduce one letter | `whenever $x<0$ or $x>1$` |
+| `Suppose that $f(x)=0$ for $x<0$ and $x>1$.` (also in a definition and after `such that`) | no number satisfies both conditions, and the sentence would say nothing | `whenever $x<0$ or $x>1$` |
+
+### What a range or a condition is about
+
+**Behind a range.** After `for some integer $k$ and`, a formula is a statement of its own if its
+first letter has been introduced before, by the text or by the sentence. A formula with a new
+letter goes on with the range. A term of a sequence is never an object of a range.
+
+| written | read as |
+| --- | --- |
+| `An integer $n$ is called tame if $n=k^2$ for some integer $k$ and $n>5$.` (`We say that …`, `By a tame number we mean …`, `Let $n$ be an integer such that …`, `For every integer $n$ such that …`) | two conditions on `n`, as with a comma before `and` |
+| `Let $\varepsilon>0$ and let $x$ be a real number such that $\lvert x-n\rvert<\varepsilon$ for some integer $n$ and $\varepsilon<1$.` | two conditions |
+| `Let $(a_n)$ be a sequence of real numbers such that $a_n>0$ for all $n$ and $a_m<1$ for some $m$.` | two conditions |
+| `We have $x+y>0$ for all $x>0$ and $y>0$.` | one range for both letters |
+
+**Behind an existence.** A range or a condition behind `there is …`, `there is no …`,
+`No integer $n$ satisfies …`, `at most one …` or `exactly two …` belongs to the statement about the
+object if it names the object, and to the whole sentence if it names a letter that is known.
+
+| written | read as |
+| --- | --- |
+| `There is a real number $N$ such that $\frac1n<1$ for $n\ge N$.` | the range is a part of the statement about `N` |
+| `Let $a$ be a real number. There is no real number $x$ with $x^2=a$ for $a<0$.` (`if`, `whenever`) | `If $a<0$, then there is no real number $x$ with $x^2=a$.` |
+
+These are refused:
+
+| written | why | write |
+| --- | --- | --- |
+| `There is no real number $x$ with $x^2=a$ for $a<0$.`, where nothing introduces `a` | is there no `x` for any such `a`, or no `x` that does it for all of them? | the range in front (`For every $a<0$ there is no …`), or `for every $a<0$` at the end if one `x` is meant for all of them |
+| `There is no integer $n$ such that $n^2=2m^2+1$ for any integer $m$.` | `any` can mean `some` or `every` | one of these |
+| `No real number $x$ satisfies $x^2=4$ unless $x=2$.` (`if`, `whenever`) | the condition names the object, which `no real number` has closed | `If $x^2=4$, then $x=2$.` |
+| `There is a function $f$ such that $f(x)=0$ if $x<0$.` | nothing introduces `x` | `for every $x<0$` |
+
+**Behind several adjectives.** A range behind several words that are joined by `and`, `both … and`,
+`either … or`, `neither … nor` or `but not` belongs to each of them.
+
+| written | read as |
+| --- | --- |
+| `$f$ is positive and decreasing on $(0,\infty)$`, `$f$ is neither increasing nor decreasing on $[-1,1]$`, `$f$ is continuous and differentiable at $0$` | each of the two on this set, or at this point |
+| `Let $f\colon\mathbb{R}\to\mathbb{R}$ be positive, continuous and decreasing on $[1,\infty)$.`, `a function that is continuous and positive on $[0,1]$` | the same |
+| `$f$ is positive on $[0,1]$ and decreasing on $[1,2]$`, `$f$ is even and increasing on $[0,\infty)$` | each word with its own range. Words about the function as a whole (`even`, `odd`, `periodic`) have none |
+
+These are refused:
+
+| written | why | write |
+| --- | --- | --- |
+| `Let $f\colon[0,1]\to\mathbb{R}$ be continuous and differentiable on $(0,1)$.` | the function has a domain of its own: on which set is it continuous? | `continuous on $[0,1]$ and differentiable on $(0,1)$` |
+| `$f$ is continuous on $[0,1]$ but not uniformly continuous.` | is the set meant for both? | `continuous on $[0,1]$ but not uniformly continuous on $[0,1]$` |
+| `$f$ is continuous and zero on $[1,2]$.` | is `f` continuous on `[1,2]`, or everywhere? | the set behind each word |
+
+### Negated lists
+
+`not` is about the word right behind it. Where a second word follows, the sentence has to say
+whether `not` is about it too:
+
+| written | read as |
+| --- | --- |
+| `$A$ is not empty and not bounded.`, `$A$ is not empty and is not bounded.`, `$A$ is neither empty nor bounded.` | neither of the two |
+| `$A$ is not empty and is bounded above.` | `not` is about the first word alone |
+| `$n$ is not both even and prime.` | not both of them |
+| `$n$ is not prime or not even.` | at least one of the two does not hold |
+
+These are refused, in a statement as in a noun phrase (`a set that is not empty and bounded`) and
+after `are not` and `need not be`:
+
+| written | why | write |
+| --- | --- | --- |
+| `$A$ is not empty and bounded above.` | is the set bounded above, or is it denied that it is both? | `is not empty and is bounded above`, or `is not both empty and bounded above` |
+| `$n$ is not even or prime.` | neither of the two, or not one of them? | `is neither even nor prime`, or `is not even or not prime` |
 
 ### Displays in a sentence
 
@@ -12336,12 +12407,18 @@ it. With `A`, `B`, `C`, `D` for statements:
 | `A and B if and only if C.` | `A`, and `B if and only if C`: as a claim, an assumption, and after `if`. After `such that` it is refused |
 | `For $x<y$ and $x>0$, A.`, `A for all $x<y$ and $x>0$.` | both formulas are about the same `x` |
 
+The same order holds for a condition inside another sentence: in a definition (`An integer $n$ is
+called good if A and B, or C.`, `We say that …`, `By a good number we mean a real number $x$ such
+that A, or B and C.`, also after `provided that` and `if and only if`), after `such that`, `with` and
+`satisfying`, and in an assumption. `A and B, or C` is `(A and B) or C`, and `A, or B and C` is
+`A or (B and C)`.
+
 These are refused:
 
 | written | what it may mean | write |
 | --- | --- | --- |
 | `A and B if C.` (`only if`, `unless`) | is `C` a condition of `A` too? | `A, and B if C.` or `Both A and B if C.` |
-| `A and B or C.` | which two belong together? | a comma before the outer word: `A, and B or C.` |
+| `A and B or C.` (also in a definition and after `such that`) | which two belong together? | a comma before the outer word: `A, and B or C.` |
 | `A if B but C.` | is `C` a condition, or a second claim? | `A if B, but C.` or `A if B and C.` |
 | `A if B, or C.` (`if and only if`) | is `C` one more case of the condition, or an alternative to the whole statement? | `A if B or C.`, or `C, or A if B.` |
 | `A, if B, and C.` (`or`) | does the condition go on after the comma? | `If B and C, then A.`, or `A if B, and C.` |

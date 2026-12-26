@@ -11480,6 +11480,22 @@ def noNumberLeft : Nat → Nat → List (Nat × Bool × (Int × Nat) × Bool) �
     | none => noNumberLeft f n bs b
   | _, _, _, _ => none
 
+/-- Whether a range inside of a term leaves no number, `for $x<0$ and $x>1$` in a definition or in a condition of a claim. `front`: the quantifiers and conditions in front of a claim are left
+out, of which `emit` takes care. -/
+def emptyRange : Nat → Bool → Tm → Bool
+  | 0, _, _ => false
+  | f + 1, front, t =>
+    let inside := emptyRange f false
+    match t with
+    | .all ty b => (!front && (noNumberLeft 64 0 [] (.all ty b)).isSome) || emptyRange f front b
+    | .imp h b => inside h || emptyRange f front b
+    | .lam ty d b => (noNumberLeft 64 0 [] (.all ty (.imp d .tt))).isSome || inside d || inside b
+    | .app x y | .add x y | .sub x y | .mul x y | .div x y | .eq x y | .lt x y | .le x y | .and x y | .or x y | .iff x y | .guard x y => inside x || inside y
+    | .neg x | .abs x | .powNat x _ | .not x => inside x
+    | .cases c v r => inside c || inside v || inside r
+    | .ex _ b | .the _ b => inside b
+    | _ => false
+
 /-- Record a claim of the current sentence (with premises for proof steps). A sentence
 that says only that an object of a noun exists which the article does not define
 (`There is a graph $G$.`, `For every graph $G$ there is a tree $T$.`) is not a claim:
@@ -15610,6 +15626,56 @@ def writtenSet (sc : Scope) (k : Codes) (d : MT) : M (Option Tm) := do
     | [] => match Elab.lookupLocal sc k with
       | some (_, .fn .real _) => throw e
       | _ => pure none
+
+/-- Whether the functions that a range is said of have a domain of their own: `none`, the whole line (or nothing is known); `some true`, the range itself; `some false`, another set. -/
+def ownRange (sc : Scope) (r : Natural.SharedRange) : M (Option Bool) := do
+  let st ← get
+  let math (ts : List PTok) : Option MT := (Math.simplify (ts.length + 1) ts).bind fun ms => Math.parseFormula (Grammar.hoist ms).1
+  let some d := math r.range | return none
+  -- (a space as a whole, `\mathbb{R}`, `\mathbb{R}^n`, `\mathbb{C}`)
+  let whole (m : MT) : Bool := match m with
+    | .id s | .sup (.id s) _ => [w!"\\mathbb{R}", w!"\\mathbb{C}"].contains s
+    | _ => false
+  let judge (m : MT) : Option Bool := if whole m then none else some (Math.sameTerm 32 m d)
+  let written : List (Option Bool) := r.domains.filterMap fun ts => (math ts).map judge
+  let here (e : Nat) : Bool := e == st.curEnv || st.curProved == some e
+  let ofName (f : Codes) : M (Option Bool) := do
+    if (Elab.lookupLocal sc f).isSome then
+      match (st.sigDoms.find? fun (e, g, _, _) => g == f && here e).map (·.2.2.1) <|> (st.argDoms.find? fun (e, g, _) => g == f && here e).map (·.2.2) with
+      | some m => pure (judge m)
+      | none => pure none
+    else match ← lookupGlob f with
+      | some (_, g) => match (g.doms.head?).join with
+        | some p => do
+          if p matches .lam _ .tt .tt then return none
+          let s ← tryCatch (writtenSet sc f d) fun _ => pure none
+          set st
+          pure (some (s.any fun q => betaDeep 64 q == betaDeep 64 p))
+        | none => pure none
+      | none => pure none
+  let ofNames ← if written.isEmpty then r.names.mapM ofName else pure []
+  let all := written ++ ofNames
+  -- (nothing changes where the range is the whole line)
+  if all.all (·.isNone) then return if whole d then some true else none
+  return some (all.all fun x => x == some true || x.isNone && whole d)
+
+/-- `$f$ is positive and decreasing on $(0,\infty)$`: the range behind each of the words (`Natural.sharedRange`). Where the function has another domain of its own, the words without a range may
+be said of that one, and the finding asks for the range of each. -/
+def shareRanges (sc : Scope) (toks : List PTok) : M (Except Codes (List PTok)) := do
+  if let some r := Natural.sharedRange true toks then
+    if (← ownRange sc r) != some true then return .error r.msg
+  let rec go : Nat → List PTok → M (Except Codes (List PTok))
+    | 0, ts => pure (.ok ts)
+    | f + 1, ts => match Natural.sharedRange false ts with
+      | none => pure (.ok ts)
+      | some r => do
+        match ← ownRange sc r with
+        | some true => pure (.ok ts)
+        | some false => pure (.error w!"the range at the end may be one of every word before it or of the last one alone, since the function has another domain of its own: say it with each of them (`continuous on $[0,1]$ and differentiable on $(0,1)$`)")
+        | none => match r.out with
+          | some ts' => go f ts'
+          | none => pure (.error r.msg)
+  go 4 toks
 
 /-- The domain of a map bound by a signature in this result or its proof
 (`$\\varphi\\colon G\\to H$`), as a predicate in the scope `sc`. -/
@@ -23615,7 +23681,7 @@ def compileAttempt (useFixed : Bool) (envs : List (Codes × Nat)) (c : CState) (
     | .ok (.error msg) => (asWritten, { st0 with pendingFinding := some msg })
     | .error _ => (asWritten, st0)
   -- (`Let $m$ be the smallest positive integer with $m^2>10$.`)
-  let asWritten := if made then asWritten else Natural.joinedConditions (Natural.described asWritten)
+  let asWritten := if made then asWritten else Natural.joinedConditions (Natural.described (Compose.introduced avoidVars asWritten))
   -- (`A and B hold if C`: the condition first, as one of both)
   let asWritten := if made then asWritten else Natural.jointly asWritten
   -- (`Suppose that $x$ is large, that is, $x>5$`: what the restatement says)
@@ -23690,6 +23756,12 @@ def compileAttempt (useFixed : Bool) (envs : List (Codes × Nat)) (c : CState) (
       | some cs => cs.filterMap fun (ch : Chunk) => match ch with | .m ts => Math.parseFormula ts <|> Math.parseDisplay ts | _ => none
       | none => []
     { st0 with pendingFinding := (formulas.findSome? (Compile.hiddenUse made 64)).map Compile.hiddenSaid }
+  -- (`$f$ is positive and decreasing on $(0,\infty)$`)
+  let (asWritten, st0) := if made || st0.pendingFinding.isSome || !(asWritten.any fun t => t.tok == .word w!"on" || t.tok == .word w!"at") then (asWritten, st0) else
+    match ((Compile.shareRanges scText asWritten).run.run st0).1 with
+    | .ok (.ok ts) => (ts, st0)
+    | .ok (.error msg) => (asWritten, { st0 with pendingFinding := some msg })
+    | .error _ => (asWritten, st0)
   -- (`If $x=\pm1$, then $f(x)=\pm2$.`)
   let st0 := match ((Compile.signIssue asWritten).run.run st0).1 with
     | .ok (either, issue) =>
@@ -23852,8 +23924,18 @@ def compileAttempt (useFixed : Bool) (envs : List (Codes × Nat)) (c : CState) (
     ((Grammar.parseSentence p).map fun sn => [(p, sn)]) <|>
     ((Grammar.partsOf p).bind fun ps => ps.mapM fun q => (Grammar.parseSentence q).map (q, ·)) <|>
     (if inResult then (Grammar.nestedAlts avoidVars p (st0.verbs.map (·.1))).head?.map fun sn => [(p, sn)] else none)
-  let notionAs (ts : List PTok) : Option (Except (Codes × Bool) (Option (List (Sentence × Grammar.Sent)))) :=
-    if !ts.any (fun t => Grammar.textWord t == some w!"or") then none else do
+  -- (`By a \emph{good number} we mean a real number $x$ such that A and B, or C.`: `A real number $x$ is called a good number if A and B, or C.`, `Natural.meanStep`)
+  let nounAs (ts : List PTok) : Option (Except (Codes × Bool) (Option (List (Sentence × Grammar.Sent)))) :=
+    match Grammar.parseSentence { s with toks := finish (standard ts) } with
+    | some (.defNotion ..) => do
+      let (before, cond) ← Compose.nounCut (Natural.items (Flex.sentenceBody (inLine ts)))
+      let e := Compose.envOf parseWritten varsHere (namesIn ts) (Natural.posOf cond) true st0.together [] (Natural.lettersIn before)
+      match Compose.condition { e with skeleton := true } cond with
+      | .ok g => if Compose.flatGroups 40 g.clause then none else some (.ok none)
+      | .error (.unclear msg) => if msg == Compose.unclearMix then some (.error (msg, true)) else none
+      | .error .unread => none
+    | _ => none
+  let verbNotion (ts : List PTok) : Option (Except (Codes × Bool) (Option (List (Sentence × Grammar.Sent)))) := do
     let (before, cond) ← Compose.notionCut (Natural.items (Flex.sentenceBody (inLine ts)))
     let p := Natural.posOf cond
     let frame ← asIs (finish (standard (Natural.flat (before ++ [Compose.markItem p]) ++ [Flex.period p])))
@@ -23873,6 +23955,8 @@ def compileAttempt (useFixed : Bool) (envs : List (Codes × Nat)) (c : CState) (
           | none => (q, sn))))
       | .error (.unclear msg) => some (.error (msg, true))
       | .error .unread => some (.ok none)
+  let notionAs (ts : List PTok) : Option (Except (Codes × Bool) (Option (List (Sentence × Grammar.Sent)))) :=
+    if !ts.any (fun t => Grammar.textWord t == some w!"or") then none else (verbNotion ts).orElse fun _ => nounAs ts
   let readAs (p : Sentence) : Option (List (Sentence × Grammar.Sent)) := match notionAs p.toks with
     | some (.ok r) => r
     | some (.error _) => none
@@ -25413,6 +25497,14 @@ def compileOne (envs : List (Codes × Nat)) (c : CState) (s : Sentence) : CState
       if new.isEmpty || !(named.all fun (v : Codes) => new.contains v || kept.any fun (e : Nat × BindInfo) => e.2.name == v) then r else
       let r' := without new
       if isRead r' then r' else r
+  -- (`$f(x)=0$ for $x<0$ and $x>1$` in a definition or a condition: `and` joins two conditions on one number)
+  let r := match r.outcomesRev.head? with
+    | some (.compiled ds cs) =>
+      if (ds.any fun i => i ≥ c.st.values.length && (r.st.values[i]?).any (Compile.emptyRange 200 false)) ||
+          (cs.any fun i => i ≥ c.st.claims.length && (r.st.claims[i]?).any fun (k : Claim) => !k.refuted && Compile.emptyRange 200 (!(k.role matches .text)) k.body) then
+        { r with st := c.st, outcomesRev := .failed ⟨E.finding, w!"no number satisfies all conditions of a range of this sentence, or of a hypothesis before it (`$f(x)=0$ for $x<0$ and $x>1$`), so that it says nothing: `and` joins conditions on one number. Write `whenever $x<0$ or $x>1$`, or say it for each of the two"⟩ :: c.outcomesRev }
+      else r
+    | _ => r
   -- (`$0\le\{2x\}<1$`: a set where a number must stand)
   let r := match r.outcomesRev with
     | .failed e :: more =>

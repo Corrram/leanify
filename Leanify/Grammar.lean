@@ -11368,7 +11368,11 @@ def nestedIndef (avoid : List Codes) (generic : Bool) (cs : List Chunk) : Option
     let y : List Chunk := match x.reverse, y with
       | .m _ :: ws, [.m b] => if ws.isEmpty then y else ws.reverse ++ [.m b]
       | _, _ => y
-    some (pre ++ subj ++ [verb, .w w!"not"] ++ x ++ [.w w!"and"] ++ subj ++ [verb, .w w!"not"] ++ y ++ [.p 46])
+    -- (`Let $n$ be an integer that is neither even nor prime.`: `that is not even and not prime`)
+    let again : List Chunk := match subj.getLast? with
+      | some (.w w) => if w == w!"that" || w == w!"which" then [] else subj ++ [verb]
+      | _ => subj ++ [verb]
+    some (pre ++ subj ++ [verb, .w w!"not"] ++ x ++ [.w w!"and"] ++ again ++ [.w w!"not"] ++ y ++ [.p 46])
   -- `The number $\sqrt2$ is irrational.`, `The polynomial $x^2-2$ is …`: what the noun says of the
   -- formula, and the claim (`$\sqrt2$ is a number and $\sqrt2$ is irrational`)
   let appositive : Option (List Chunk) := do

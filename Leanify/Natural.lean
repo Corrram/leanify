@@ -3767,14 +3767,17 @@ def otherwiseStep (is : Items) : Step := (do
   if !rest.isEmpty || !words nm || !words nm1 then none
   some [dropCommaEnd a, s ++ say p v ++ nm ++ say p ph!"if" ++ [x] ++ say p ph!"is not" ++ nm1] : Option (List Items)).toList
 
-/-- `By a NAME we mean a NP $x$ such that A.`, `A NAME is a NP $x$ such that A.`: `A NP $x$ is called a NAME if A.` Also of an
+/-- `By a NAME we mean a NP $x$ such that A.`, `We define a NAME to be a NP $x$ such that A.`, `A NAME is a NP $x$ such that A.`: `A NP $x$ is called a NAME if A.` Also of an
 object, `A fixed point of $f$ is a real number $y$ with $f(y)=y$.` -/
 def meanStep (is : Items) : Step := (do
-  let (nm, r) ← match after [ph!"by a", ph!"by an"] is with
-    | some r => do
+  let (nm, r) ← match after [ph!"by a", ph!"by an"] is, after [ph!"we define a", ph!"we define an"] is with
+    | some r, _ => do
       let (nm, _, _) ← cut [ph!"we mean a", ph!"we mean an", ph!"we understand a", ph!"we understand an"] r
       some (is.take 2 |>.drop 1 |> (· ++ nm), (is.drop (2 + nm.length + 2)))
-    | none => do
+    | none, some r => do
+      let (nm, p, _) ← cut [ph!"to be a", ph!"to be an", ph!"as a", ph!"as an"] r
+      some ((is.take 3).drop 2 ++ nm, is.drop (3 + nm.length + p.length - 1))
+    | none, none => do
       let (nm, _, _) ← cut [ph!"is a", ph!"is an"] is
       let ns := nm.takeWhile (!·.isM)
       let objs := nm.drop ns.length
@@ -3786,7 +3789,7 @@ def meanStep (is : Items) : Step := (do
         | _, _ => false
       if !(nm.head?.any (·.isIn [w!"a", w!"an"])) || !(objs.isEmpty || (letters nm.length objs && ns.length ≥ 3 && ns.getLast?.any (·.isIn [w!"of", w!"for", w!"in", w!"on"]))) then none
       some (nm, is.drop (nm.length + 1))
-  let (np, _, cond) ← cut [ph!"such that", ph!"satisfying", ph!"with"] r
+  let (np, _, cond) ← cut [ph!"such that", ph!"satisfying", ph!"with", ph!"for which", ph!"so that", ph!"that satisfies", ph!"which satisfies"] r
   let _ ← named np
   let p := posOf r
   some [np ++ say p ph!"is called" ++ nm ++ say p ph!"if" ++ cond] : Option (List Items)).toList
@@ -4882,6 +4885,145 @@ def whereBelow (known : List Codes) (toks : List PTok) : Option Codes := do
     | none => false
   if !(below || ranged || sides) then none
   some w!"the letters of `where $k$ is …` come first, for the whole sentence, and here they may depend on what stands before them (`every $x\\in A$ satisfies $x=2k$, where $k$ is an integer`): write `for some integer $k$`, or introduce the letter in a sentence of its own (Let $k$ be an integer.)"
+
+/-! ### A range behind several adjectives
+
+`$f$ is positive and decreasing on $(0,\infty)$`: on this set, `f` is positive and decreasing. The grammar reads each adjective with the range that stands behind it, so the range is
+written behind each of them. -/
+
+/-- Words that say of a function how it is on a set: a range behind several of them is one of each. -/
+def localWords : List (List Codes) :=
+  [ph!"continuous", ph!"differentiable", ph!"continuously differentiable", ph!"twice differentiable", ph!"twice continuously differentiable", ph!"infinitely differentiable",
+   ph!"infinitely often differentiable", ph!"smooth", ph!"analytic", ph!"real analytic", ph!"holomorphic", ph!"harmonic", ph!"subharmonic", ph!"superharmonic",
+   ph!"uniformly continuous", ph!"absolutely continuous", ph!"lipschitz continuous", ph!"lipschitz", ph!"left continuous", ph!"right continuous", ph!"piecewise continuous",
+   ph!"lower semicontinuous", ph!"lower semi continuous", ph!"upper semicontinuous", ph!"upper semi continuous", ph!"measurable", ph!"integrable", ph!"riemann integrable",
+   ph!"lebesgue integrable", ph!"square integrable", ph!"locally integrable", ph!"locally bounded", ph!"bounded", ph!"unbounded", ph!"bounded above", ph!"bounded below", ph!"finite",
+   ph!"increasing", ph!"decreasing", ph!"strictly increasing", ph!"strictly decreasing", ph!"weakly increasing", ph!"weakly decreasing", ph!"nondecreasing", ph!"non decreasing",
+   ph!"nonincreasing", ph!"non increasing", ph!"monotone", ph!"monotonic", ph!"strictly monotone", ph!"strictly monotonic", ph!"convex", ph!"concave", ph!"strictly convex",
+   ph!"strictly concave", ph!"affine", ph!"injective", ph!"one to one", ph!"constant", ph!"positive", ph!"negative", ph!"strictly positive", ph!"strictly negative", ph!"nonnegative",
+   ph!"non negative", ph!"nonpositive", ph!"non positive", ph!"nonzero", ph!"non zero", ph!"nowhere zero", ph!"zero", ph!"nonvanishing", ph!"nonconstant"]
+
+/-- Words that say something of a function as a whole: `$f$ is even and increasing on $[0,\infty)$` says nothing of evenness on a half line. -/
+def globalWords : List (List Codes) := [ph!"even", ph!"odd", ph!"periodic", ph!"additive", ph!"surjective", ph!"onto", ph!"bijective", ph!"real valued", ph!"entire"]
+
+/-- Words that say something of a function at a point. -/
+def pointWords : List (List Codes) := [ph!"continuous", ph!"differentiable", ph!"continuously differentiable", ph!"twice differentiable", ph!"infinitely differentiable", ph!"smooth",
+  ph!"analytic", ph!"holomorphic", ph!"left continuous", ph!"right continuous", ph!"lower semicontinuous", ph!"lower semi continuous", ph!"upper semicontinuous", ph!"upper semi continuous"]
+
+/-- Words about the value at a point. -/
+def valueWords : List (List Codes) := [ph!"positive", ph!"negative", ph!"nonnegative", ph!"non negative", ph!"nonpositive", ph!"non positive", ph!"strictly positive", ph!"strictly negative",
+  ph!"zero", ph!"nonzero", ph!"non zero", ph!"finite", ph!"infinite"]
+
+/-- A range behind the last of several words that are said of functions. -/
+structure SharedRange where
+  /-- The letters of the subject. -/
+  names : List Codes
+  /-- The domains that the sentence itself gives, `[0,1]` of `$f\colon[0,1]\to\mathbb{R}$` and of `a function on $[0,1]$ that is …`. -/
+  domains : List (List PTok)
+  range : List PTok
+  /-- The sentence with the range behind each of the words; `none`: it is not clear to which of them it belongs. -/
+  out : Option (List PTok)
+  msg : Codes
+
+/-- The words of a predicate without its hyphens and without `not`. -/
+def plainWords (m : Items) : List Codes := (m.map (·.key)).filter fun w => ![[45], w!"not", w!"also", w!"moreover", w!"everywhere"].contains w
+
+/-- The first range of a sentence that stands behind several words, `is A and B on $S$`, or behind the first of two (`later`), `is A on $S$ but not B`. -/
+def sharedRange (later : Bool) (toks : List PTok) : Option SharedRange :=
+  let body := sentenceBody toks
+  let is := items body
+  let ending := toks.drop body.length
+  let stops : List Codes := [w!"on", w!"at", w!"and", w!"or", w!"nor", w!"but", w!"in", w!"of", w!"with", w!"without", w!"for", w!"to", w!"from", w!"by", w!"than", w!"if", w!"iff", w!"then", w!"when",
+    w!"whenever", w!"unless", w!"a", w!"an", w!"the", w!"that", w!"which", w!"such", w!"as", w!"called", w!"said", w!"equal", w!"both", w!"either", w!"neither", w!"near", w!"over", w!"around",
+    w!"every", w!"each", w!"all", w!"any", w!"some", w!"no", w!"there", w!"we", w!"it"] ++ verbWords
+  let word (i : Item) : Bool := match i with | .wd w _ => !stops.contains w | .ot t => t.tok == .punct 45 | _ => false
+  let quantifiers : List Codes := [w!"every", w!"each", w!"all", w!"any", w!"some"]
+  let places : List Codes := [w!"the", w!"interval", w!"set", w!"point", w!"points", w!"closed", w!"open", w!"half", w!"of", w!"whole", w!"real", w!"line"] ++ quantifiers
+  let denied (m : Items) : Bool := m.any (·.key == w!"not")
+  -- the words up to the first of them with a range, each with what joins it to the next one
+  let rec members : Nat → Items → Option (List (Items × Items) × Items × Items)
+    | 0, _ => none
+    | f + 1, r => do
+      let m := r.takeWhile word
+      if m.isEmpty then none
+      let r' := r.drop m.length
+      if r'.head?.any (·.isIn [w!"on", w!"at"]) then some ([], m, r') else
+      let join := r'.takeWhile (·.isIn [[44], w!"and", w!"or", w!"nor", w!"but"])
+      if join.isEmpty || join.length > 2 then none
+      let (ms, last, rest) ← members f (r'.drop join.length)
+      some ((m, join) :: ms, last, rest)
+  let at' (v : Nat) : Option SharedRange := do
+    let verb ← is[v]?
+    if v == 0 || !verb.isIn [w!"is", w!"are", w!"be", w!"remains", w!"remain"] then none
+    let r := is.drop (v + 1)
+    let lead : Codes := match r with | i :: _ => if i.isIn [w!"both", w!"either", w!"neither"] then i.key else [] | [] => []
+    let r := if lead.isEmpty then r else r.drop 1
+    let (ms, last, rest) ← members 6 r
+    let point := rest.head?.any (·.key == w!"at")
+    let phrase := (rest.drop 1).takeWhile (·.isIn places)
+    let .mt d ← rest[phrase.length + 1]? | none
+    let range := rest.take (phrase.length + 2)
+    let after' := rest.drop (phrase.length + 2)
+    -- the subject, and the domains that the sentence gives
+    let before := is.take v
+    let domainOf (t : List PTok) : Option (List Codes × List PTok) := do
+      let f ← mapName t
+      let (_, _, sig) ← splitTop (fun t => t == .msym 58 || t == .cmd w!"colon") (bodyOf t)
+      let (d, _, _) ← splitTop (fun t => [Tok.cmd w!"to", .cmd w!"rightarrow", .cmd w!"longrightarrow"].contains t) sig
+      some (letters f, d)
+    let maths := before.filterMap fun x => match x with | .mt t => some t | _ => none
+    let subject : List (List PTok) := if before.getLast?.any (·.isM) then (listBefore before.reverse).1 else
+      (maths.reverse.find? fun t => (mapName t).isSome || (single t).isSome).toList
+    let names := (subject.flatMap fun t => match mapName t with | some f => letters f | none => letters t).eraseDups
+    let signed := maths.filterMap domainOf
+    let nounOn : List (List PTok) := match before.reverse with
+      | t :: .mt e :: o :: _ => if t.isIn [w!"that", w!"which"] && o.key == w!"on" then [bodyOf e] else []
+      | _ => []
+    let domains := (signed.filter fun (fs, _) => names.isEmpty || fs.any names.contains).map (·.2) ++ nounOn
+    if later then do
+      -- (`is continuous on $[0,1]$ but not uniformly continuous`)
+      if point || !ms.isEmpty then none
+      let r ← after [ph!"but not", ph!", but not"] after'
+      let m := r.takeWhile word
+      if !(localWords.contains (plainWords last) && localWords.contains (plainWords m)) || (r.drop m.length).head?.any (·.isIn [w!"on", w!"at", w!"in", w!"near", w!"for", w!"of"]) then none
+      some { names, domains, range := bodyOf d, out := none,
+             msg := w!"the words behind `but not` have no range, and may be meant on the set before them or everywhere: write the set once more (`continuous on $[0,1]$ but not uniformly continuous on $[0,1]$`)" }
+    else
+    let (_, join) ← ms.getLast?
+    -- (`is convex, nondecreasing on $[0,\infty)$ and Lipschitz on $[0,1]$`: a list, each with its own; `is continuous, and positive on $S$`)
+    if join.length == 1 && join.all (·.key == [44]) || (ms.length == 1 && join.head?.any (·.key == [44]) && lead.isEmpty) then none
+    let lw := plainWords last
+    if (point && (denied last || !(pointWords ++ valueWords).contains lw)) || (!point && !localWords.contains lw) then none
+    -- (`Let $f$ be continuous and differentiable on $(0,1)$.`: one phrase about a new letter)
+    if lead.isEmpty && verb.key == w!"be" && v == 2 && is.head?.any (·.key == w!"let") && maths.all (fun t => (single t).isSome) && !denied last && !ms.any (denied ·.1) then none
+    -- (0: the word is said of the whole function; 1: with the range; 2: not clear)
+    let kind (m : Items) : Nat :=
+      let w := plainWords m
+      if point then (if pointWords.contains w then 1 else if valueWords.contains w then 2 else if localWords.contains w || globalWords.contains w then 0 else 2)
+      else if globalWords.contains w then 0
+      else if localWords.contains w && ![ph!"zero", ph!"constant"].contains lw then 1 else 2
+    let kinds := ms.map fun (m, _) => kind m
+    if kinds.all (· == 0) then none
+    let joins := ms.flatMap (·.2)
+    let either := lead == w!"either" || joins.any (·.key == w!"or")
+    if either && joins.any (·.isIn [w!"and", w!"but"]) then none
+    if (lead == w!"neither") != joins.any (·.key == w!"nor") then none
+    -- (`on $[0,1]$ and $[2,3]$`)
+    let more : Bool := match after' with
+      | j :: .mt t :: _ => j.isIn [w!"and", w!"or", [44]] && !isStatement t && !(after'[2]?).any (·.isIn verbWords)
+      | _ => false
+    let withRange (m : Items) : Items := if kind m == 0 then m else m ++ range
+    let out : Option Items :=
+      if kinds.contains 2 || more || phrase.any (·.isIn quantifiers) then none
+      else if either then match before.getLast? with
+        | some (.mt t) => if verb.key != w!"is" || isStatement t || !subjectStarts true before.dropLast then none else
+          let one (m : Items) : Items := [.mt t, verb] ++ withRange m
+          some (before.dropLast ++ ms.flatMap (fun (m, j) => one m ++ j) ++ one last ++ after')
+        | _ => none
+      else some (before ++ [verb] ++ (if lead == w!"neither" then say verb.pos [lead] else []) ++ ms.flatMap (fun (m, j) => withRange m ++ j) ++ last ++ range ++ after')
+    some { names, domains, range := bodyOf d, out := out.map fun o => flat o ++ ending,
+           msg := w!"the range at the end may belong to every word before it or to the last one alone: say it with each of them (`continuous on $S$ and positive on $S$`), or give each word a sentence of its own" }
+  (List.range is.length).findSome? at'
 
 /-- Whether a sentence begins with words that the grammar leaves out although they may say where the claim after them holds: `For continuous functions, …`,
 `For almost all points, …`, `With high probability, …`, `With $f$ continuous and bounded, …`. Not the name of something, `For Gini's gamma, …`, `For the
