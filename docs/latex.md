@@ -83,13 +83,13 @@ compiler; the first check also builds the checker, which takes a few minutes onc
 
 **Speed.** After the first build the check runs the checker directly, not through
 `lake exe` (which first checks that every module of the project, mathlib's
-included, is built): a compile then costs the check itself, a fraction of a
-second. The executable is used when it is current (newer than the project's
+included, is built): a compile then costs the check itself, seconds for a short
+article. The executable is used when it is current (newer than the project's
 `lake-manifest.json`, or in the Leanify repository newer than the compiler's
 sources); otherwise lake rebuilds and runs it. The check writes the same
 records for the same article, so the later passes of `latexmk` change nothing
-and it stops. With `certify`, the article is compiled to Lean again in about a
-second after an edit, then its proofs are checked, and nothing is rebuilt while
+and it stops. With `certify`, the article is compiled to Lean again after
+an edit, then its proofs are checked, and nothing is rebuilt while
 the status file is newer than the article and its Lean files.
 
 The status file records which version of the article it is of (the MD5 sum of the
@@ -107,6 +107,6 @@ article (the folder `lean` with its lakefile) itself. An article whose project i
 is built is checked by the checker of that project, the version it requires. Load the
 package with `check=false` where the article need not be checked (a submission): no
 warning then. Without `status` the typeset article is unchanged, which is what you
-submit. Once `leanify.sty` is on CTAN, arXiv and journals have
-it; until then, upload it with the article, or leave it out: Leanify reads the
-article without it.
+submit. `leanify.sty` has been on CTAN since 21 December 2026, so arXiv and a journal
+have it only if their TeX distribution is newer. Otherwise upload it with the article, or
+leave it out: Leanify reads the article without it.

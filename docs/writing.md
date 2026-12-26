@@ -78,7 +78,7 @@ a type are read alike: in a ring `x(y+1)^2` is `x\cdot(y+1)^2`, in a group `a(ba
 | `\sup_{x\in A} e`, `\sup\{e : x\in A\}`, `\sup S` (and `\inf`) | the least upper (greatest lower) bound: defined only when it exists, so a claim about an unbounded or empty set is not meaningful |
 | `\sum_{j=1}^{4} e`, `\prod_{k=0}^{2} e` | with numeral bounds: the terms written out |
 | `\sum_{j=a}^{b} e`, `\prod_{j=a}^{b} e` | over the integers from `a` to `b`, which must be integers (`b<a`: the empty sum `0`, product `1`) |
-| `x_1+\cdots+x_n`, `\frac1{1}+\dots+\frac1{N}`, `x_0\cdot\cdots\cdot x_{N-1}` | the sum (product) over the integers `i` from the index of the first term to that of the last, of the term both are instances of; the terms may differ in one place only, the index (`1+2+\cdots+n` is `1+\sum_{i=2}^{n} i`) |
+| `x_1+\cdots+x_n`, `\frac1{1}+\dots+\frac1{N}`, `x_0\cdot\cdots\cdot x_{N-1}` | the sum (product) over the integers `i` from the index of the first term to that of the last, of the term both are instances of; the terms may differ in one place only, the index (`1+2+\cdots+n` is `\sum_{i=1}^{n} i`) |
 | `a_1<\cdots<a_m`, `2\le n_1<\dots<n_k` | each term is in the relation to the next, for every integer index from the first to the last but one (and the rest of the chain as written) |
 | `\sum_{k=a}^{\infty} e` | the limit of the partial sums, defined only when it exists (so conditionally convergent series such as `\sum_{k=1}^{\infty}\frac{(-1)^{k+1}}{k}` are read) |
 | `\sum a_n`, `\sum_n a_n` | without bounds: only the series of the terms of an infinite sequence `(a_n)` that converges, diverges or converges absolutely (`$\sum a_n$ converges`; from the index `0`, which does not matter there); elsewhere a sum needs its bounds |
@@ -102,17 +102,17 @@ a type are read alike: in a ring `x(y+1)^2` is `x\cdot(y+1)^2`, in a group `a(ba
 | `Let $f\colon[a,b]\to\mathbb{R}$ be twice differentiable.`, `… be smooth.` | not read: a word of a field that is said of functions on the whole line (`twice differentiable`, `twice continuously differentiable`, `smooth`) would say of a function on a smaller domain more than the text, that it has the property on all of `ℝ`. The warning says so. The words that Leanify reads on a domain (`continuous`, `differentiable`, `continuously differentiable`, `convex`, `bounded`, `Lipschitz`, `strictly increasing`, …) are read there; a sequence's words are about its terms (`Cauchy`). `tests/Scopes` has the forms |
 | `\lim_{x\to a} e=\infty`, `\lim_{n\to\infty} a_n=-\infty`, `$a_n\to\infty$ as $n\to\infty$`, `$1/a_n\to\infty$`, `with $a_n\to-\infty$` | the points where `e` is defined accumulate at `a` (are unbounded), and for every `M` there is `δ>0` such that `e>M` (`e<M`) at every such point with `0<|x-a|<δ` (there is `N` such that … at every such point `x\ge N`); an index runs through the natural numbers |
 | `\lim_{n\to\infty} a_n` | for an index `n`, `m`, `k`, `j`, `i` (or `N`, `M`, `K`): the limit of the sequence through the natural numbers |
-| `The sequence $(1/n)_{n\ge1}$ converges to $0$.`, `$(\frac{1}{2^k})_{k\ge0}$ is decreasing`, `$(e)_{n>0}$`, `$(e)_{k\in\mathbb{N}}$` | a sequence written by its terms with the range of its index (an index letter, from a natural number `c` on): its term at the natural number `j` is the formula at `n=j+c` (`1, 1/2, 1/3, …`), and `0` at the numbers that are no natural numbers, as the article's sequences. Not with the terms of a sequence of the article in it (`(a_n^2)_{n\ge1}`): the index is then the index of `a`, as in `(a_n)_{n\ge1}`, which is the sequence `(a_n)`, and so is `\{q_k\}_{k\in\mathbb{N}}` |
+| `The sequence $(1/n)_{n\ge1}$ converges to $0$.`, `$(\frac{1}{2^k})_{k\ge0}$ is decreasing`, `$(e)_{n>0}$`, `$(e)_{k\in\mathbb{N}}$` | a sequence written by its terms with the range of its index (an index letter, from a natural number `c` on): its term at the natural number `j` is the formula at `n=j+c` (`1, 1/2, 1/3, …`), and `0` at the numbers that are no natural numbers, as the article's sequences. With the terms of a sequence of the article in it, write it without the range: `(a_n^2)`, from the first index of `a` on. `(a_n)_{n\ge1}` is the sequence `(a_n)` where the article has introduced it with this range. `(a_n)_{n\ge0}` and `\{a_n\}_{n\in\mathbb{N}}` are the sequence `(a_n)` where it was introduced from `0` on, or without a range. With another range the sentence gets a finding |
 | `(-1)^k`, `2^{n+1}` | an exponent built from indices is an integer power, for any base. An exponent written as a quotient (`x^{1/k}`, `x^{\frac{1}{2k}}`) is a root: a real power of a nonnegative base, whatever its letters |
 | `n!`, `\binom{n}{k}` | for natural numbers `n`, `k` |
-| `\exp(x)`, `\exp x`, `e^{x}`, `\frac{1}{e}` | the exponential function, and `e` alone Euler's number `\exp(1)` (unless the article names something `e`, or a sentence binds it: `For every $e>0$`) |
+| `\exp(x)`, `\exp x`, `e^{x}`, `\frac{1}{e}` | the exponential function, and `e` alone Euler's number `\exp(1)` (unless the article names something `e`, a sentence binds it (`For every $e>0$`), or it is a component of the elements of a set and lies between two bounds there: `\{(e,x) : 0\le e\le x\}`) |
 | `\log x`, `\ln x` | the natural logarithm, applied only to positive numbers (the claim asks that the argument be positive) |
 | `\sin x`, `\cos x`, `\tan x`, `\sin^2 x` | the trigonometric functions (`\tan` only where `\cos` is not zero); `\sin^2 x` is the square of `\sin x` |
 | `\pi` | the number π, unless the article defines `\pi` |
 | `\operatorname{sgn}(x)` | the sign of `x`: 1, −1 or 0 |
 | `\max(a,b)`, `\min(a,b)` | as `\max\{a,b\}` |
 | `\max_{x\in A} e`, `\max_{1\le k\le n} e`, `\sup_{\substack{n\ge1\\ \omega(n)\le k}} e`, `\min_{n\ge1,\ φ} e` | over the variable of the first condition, with all the conditions; a variable bounded by inequalities alone ranges over the real numbers, an index (`n`, `m`, `k`, `j`, `i`, `N`, `M`, `K`) over the integers. `e` must be defined at every such point |
-| `\#\{x\in A : φ\}`, `\#A`, `|\{x : φ\}|`, `|A|` for a set `A` | the number of elements, defined only when the set is finite. `\#\{1\le t\le N : φ\}` for a letter `t` that is not an index and has no convention is refused: it would count real numbers. Write `t\in\mathbb{Z}`, or state the convention (`Throughout, $t$ denotes an integer.`) |
+| `\#\{x\in A : φ\}`, `\#A`, `|\{x : φ\}|`, `|A|` for a set `A` | the number of elements, defined only when the set is finite. `\#\{1\le t\le N : φ\}` for a letter `t` that is not an index and has no convention is refused: it would count real numbers. Write `\#\{t\in\mathbb{Z} : 1\le t\le N\}`, or state the convention (`Throughout, $t$ denotes an integer.`) |
 | `\sqrt[3]{x}` | `x^{1/3}`, for `x\ge0` |
 | `2\times3` | the product of two numbers (between sets, `\times` is the product of the sets) |
 | `A\cap B`, `A\setminus B`, `\{a,b\}`, `\emptyset` | intersection, difference, finite sets and the empty set of real numbers; `(a,b)` as a set is the open interval |
@@ -157,7 +157,7 @@ a type are read alike: in a ring `x(y+1)^2` is `x\cdot(y+1)^2`, in a group `a(ba
 | `x/2`, `x/(2y)`, `(x/2)y`, `x/2\cdot y`, `1/n\sum_{i=1}^n x_i` | a slash divides by the one factor after it, and `\cdot` and `/` are read from left to right (`x/2\cdot y` is `(x/2)y`). In `x/2y` and `e^{-x^2/2\sigma^2}` the text does not say whether the last factor is below the slash. Such a formula is **not read**: write `x/(2y)` or `\frac{x}{2}y`. A sum, a product, an integral or a named function after the slash is a factor of its own (`tests/Ambiguous`) |
 | `\mathbb{N}`, `\mathbb{N}_0`, `\mathbb{Z}` | the natural numbers (with 0, as in mathlib; write `n\ge1` for the positive ones) and the integers, as real numbers |
 | `\lfloor x\rfloor`, `\lceil x\rceil` | the largest integer at most `x`, the smallest at least `x` |
-| `\mathbf 1\{x\le v\}`, `\mathbf{1}_{\{φ,\ ψ\}}`, `\mathbb{1}\{φ\}`, `\mathbf 1_A(x)`, `\mathbf{1}_{[0,1]}(x)` | the indicator: `1` where the condition holds (where all the conditions hold) and `0` elsewhere; of a set `A` at `x`, the indicator of `x\in A`, for a set that is read after `\in` (for a half-open interval, write the condition: `\mathbf 1\{1<x\le2\}`) |
+| `\mathbf 1\{x\le v\}`, `\mathbf{1}_{\{φ,\ ψ\}}`, `\mathbb{1}\{φ\}`, `\mathbf 1_A(x)`, `\mathbf{1}_{[0,1]}(x)`, `\mathbf{1}_{(1,2]}(x)` | the indicator: `1` where the condition holds (where all the conditions hold) and `0` elsewhere; of a set `A` at `x`, the indicator of `x\in A`, for a set that is read after `\in` |
 | `x^{-1}`, `x^{-2}` | `\frac1x`, `\frac1{x^2}`: defined for `x\ne0`, of either sign |
 | `(x-1)^+`, `f(x)^-` | the positive part `\max\{x-1,0\}` and the negative part `\max\{-f(x),0\}` of a value that is not a name: `x^+` and `R^+` are names of their own (`We write $x^+$ for …` gives `x^+` a meaning) |
 | `$$…$$` | a display, like `\[…\]` |
@@ -178,8 +178,10 @@ a type are read alike: in a ring `x(y+1)^2` is `x\cdot(y+1)^2`, in a group `a(ba
 | `\tilde x`, `\bar x`, `\dot x`, `\ddot x`, `\vec x`, `\breve x`, `\check x`, … | names of their own |
 | `x'`, `x''`, `x^*`, `x^+`, where the text introduces the name: `Let $x$ and $x'$ be real numbers.`, `Let $G'$ be a subgroup of $G$.`, `for all $x,x'\in A$` | names of their own. Where the mark has a meaning for the letter, `f'` of a function `f` and `x^+` of a number after `We write $x^+$ for …`, the sentence that introduces the name is not read |
 
-The period of an abbreviation (i.e., e.g., cf., resp., Thm., Eq., Fig., …)
-does not end a sentence.
+The period of an abbreviation (i.e., e.g., cf., resp., s.t., w.r.t., Thm., Eq., Fig., …)
+does not end a sentence, and before a formula neither does that of a.e., a.s., w.l.o.g. or
+i.i.d. (`Suppose w.l.o.g. $x>0$.` is one sentence). These short forms of words are not read:
+write *such that*, *with respect to*, *without loss of generality*.
 
 ### The article's own notation and conventions
 
@@ -191,7 +193,7 @@ for the rest of the article (`tests/Vocabulary/article.tex` uses each form):
 | `We write $\langle a,b\rangle$ for $\frac{a+b}{2}$.` | later formulas `\langle x,y\rangle` are read as `\frac{x+y}{2}`; the letters and commands of the pattern that occur on the right are its arguments (`Let us write …` too) |
 | `We write $a\sim b$ if $|a-b|\le1$.` | a relation, read the same way |
 | `We write $r_k$ for $R(C^{\ast k})$.`, `We write $x^+$ for $\max\{x,0\}$.` | an argument in a subscript or a superscript is one symbol or one group, as in TeX: `r_k^{1/k}` is `r_k` to the power `1/k`, and `r_{k+1}` has the argument `k+1`. Braces around one symbol make no difference: `r_{k}` is `r_k`. An argument before a script is the symbol or group before it, with the scripts the notation does not use: `x_1^+` is `\max\{x_1,0\}`. A letter on the right that is not an argument (`C`) is the one of the sentence that uses the notation |
-| `We write $h_a$ for $a^2+1$.`, then in a result `For $x\in\mathbb R$, let $h_y(x)\coloneqq x+y$.` | a symbol that a result or its proof defines hides a notation of the article written with the same letter: in the sentence that defines it and after it, in the result and its proof, `h_y` is that symbol; elsewhere `h_2` is the notation |
+| `We write $h_a$ for $a^2+1$.`, then in a result `Let $y$ be a real number. For $x\in\mathbb R$, let $h_y(x)\coloneqq x+y$.` | a symbol that a result or its proof defines hides a notation of the article written with the same letter: in the sentence that defines it and after it, in the result and its proof, `h_y` is that symbol; elsewhere `h_2` is the notation |
 | `We write $\ell_A(x)$ for $\min\{R(C) : C\in\mathcal C,\ A(C)=x\}$.` | a notation may bind a variable (the `C` of the set, the variable of an integral, a sum or a limit). Where it is written with a formula that uses the same letter, `\ell_\beta(\beta(C))`, the bound variable is another one: the minimum is over the copulas whose `\beta` is `\beta(C)` |
 | `We write $(A,B)\preceq(C,D)$ if $A\subseteq C$ and $D\subseteq B$.` | a relation between pairs, or with any other brackets in its pattern: the letters of the pattern that occur on the right are its arguments. Several conditions joined by `and` all hold (`A\subseteq C\land D\subseteq B`) |
 | `We write $A\subset B$ if $A\subseteq B$.` | one relation symbol for another: every later `\subset` is `\subseteq`, whatever stands on either side (Leanify refuses `\subset` without such a sentence, since it also means strict inclusion) |
@@ -202,14 +204,16 @@ for the rest of the article (`tests/Vocabulary/article.tex` uses each form):
 | `By a distribution we mean a probability distribution on $\mathbb{N}_0$.` | a noun of the article (`Let $\nu$ be a distribution.`) |
 | `A dynamical system is a pair $(X,T)$ where $X$ is a compact metric space and $T\colon X\to X$ is a continuous map.`, `A pair $(X,\rho)$ is called a pointed space if $X$ is a metric space and $\rho\in X$.`, `A flow $(G,X,\varphi)$ consists of a topological group $G$, a topological space $X$ and a continuous map $\varphi\colon X\to X$.`, `A weighted Lie ring is a pair $(\mathfrak{g},B)$ consisting of a Lie ring $\mathfrak{g}$ and a map $B\colon\mathfrak{g}\to\mathbb{R}$.` | **a noun of the article for a tuple** (`pair`, `triple`, `tuple`, `quadruple`): the definition says what each component is, one after the other, as `$X$ is a NP`, `$T\colon X\to X$ is a NP`, `$\rho\in X$`, `$\delta\colon X\to\mathbb{R}$ satisfies …`, or as `a NP $X$`, each with one condition after `with` (`such that`, `satisfying`) at most. The noun names that list of binders. `Let $(Y,S)$ be a dynamical system.`, `For every dynamical system $(X,T)$, …` (`each`, `any`), `For all flows $(H,Y,\psi)$, …` bind the components one by one, with the names of the tuple in place of those of the definition: `Let $Y$ be a compact metric space and let $S\colon Y\to Y$ be a continuous map.` The definition is read only if that sentence is read with its own names; otherwise it says which noun phrase is not. Said of a tuple (`$(X,T)$ is a dynamical system`), after `there is`, or with one letter for the tuple (`Let $D$ be a dynamical system`), the noun is not read yet, and the sentence says so. `tests/TupleNouns` has the forms |
 | `Throughout, increasing means non-decreasing.`, `In this paper, …` | the words stand for the others in the following sentences (`strictly increasing` is unchanged) |
-| `Throughout, $p$ and $q$ denote integers.`, `In this paper, the letters $s,t$ always denote integers.`, `Here and below, $d$ is an integer.` | from here on, each of the letters is an integer wherever it is bound: `For every $p\ge2$`, `If $q>2$`, `Let $p\in[1,3]$`, `\{1\le p\le5 : φ\}`, `\max_{1\le p\le3}`, `\forall p\in A`; `\lim_{q\to\infty}` is the limit of a sequence, and an exponent built from them is an integer power. Without the convention, a letter other than `n`, `m`, `k`, `j`, `i`, `N`, `M`, `K` bounded by inequalities alone is a real number |
+| `Throughout, $p$ and $q$ denote integers.`, `In this paper, the letters $s,t$ always denote integers.`, `Here and below, $d$ is an integer.` | from here on, each of the letters is an integer wherever it is bound: `For every $p\ge2$`, `If $q>2$`, `Let $p\in[1,3]$`, `\{1\le p\le5 : φ\}`, `\max_{1\le p\le3}`, `\forall p\in A`; `\lim_{q\to\infty}` is the limit of a sequence, and an exponent built from them is an integer power. Without the convention, a letter that is bounded by inequalities alone is an integer if it is `n`, `m`, `k`, `j`, `i` or `N`, and a real number otherwise. In a set, an extremum or a limit (`\{1\le K\le5 : φ\}`, `\max_{1\le K\le3}`, `\lim_{K\to\infty}`) and after `for all sufficiently large`, `M` and `K` are integers too |
 | In the running text: `Let $G$ be a group.`, `Fix $b\in(0,1)$.`, `We fix a commutative ring $R$.`, `We consider a topological space $Y$ and a continuous map $f\colon Y\to Y$.`, `Throughout this section, let $a>0$ be a real number.`, `In this section, $X$ is a metric space.`; `Throughout, $K$ denotes a field.`, `In this paper, let $V$ be a vector space over $K$.`, `From now on, $G$ and $H$ are groups.` | **a letter that the running text binds** holds to the end of its section; after `Throughout`, `In this paper` (`article`, `note`), `From now on`, `In the sequel`, `In what follows`, `Henceforth`, `For the rest of this paper`, to the end of the article. Every result after it that uses the letter and does not bind it has the binder as its first hypothesis, with the types that the binder is about: after `Let $G$ be a group.`, the lemma `For all $x\in G$, $xx^{-1}=1$.` is `∀ (G : Type) [Group G] (x : G), x * x⁻¹ = 1`, and its proof has the same `G`. A result that uses none of the letters has none of the binders. A result that binds the letter itself (`Let $G$ be an abelian group.`, `For every $b\in(2,3)$`, `There is a real number $b$ …`, `Consider a real number $b$.`, `If a real number $b$ is positive, then …`) has its own; `If $b>\frac12$, then …` is a hypothesis about the `b` of the text ([Where a letter holds](#where-a-letter-holds)). The convention says what the letters are with `denotes`, `denote`, `is`, `are`, `will denote`, `will be`, `stands for`, or with `let … be`, `fix`, `we fix`. `Throughout this subsection` is not read (a letter would hold longer than the sentence says); bind the letter in the section, or in the results. `tests/RunningText` has the forms |
 | In the running text: `Let $V$ be a finite set. Let $P$ be the set of all subsets of $V$. Let $K$ be a subset of $P$. Let $v\in V$.`, `Throughout, let $f\colon W\to W$ be a map.` | **a standing context**: sentences of the running text that begin with `Let` or `Fix` (after `Throughout,`, `In this paper,`, `From now on,` … to the end of the article; otherwise to the end of their section) where one is about a letter of another. Every result of their scope that uses one of these letters begins with all of them, in their order, as if it stated them itself (`Let $V$ be …. Let $P$ be …. Let $K$ be ….` before its first sentence), and its proof has them. So a notion that a definition makes with `K` takes the `K` of every later result. A result that binds one of the letters itself (`Let $K$ be a subset of $P$ with …`) has its own and not that sentence; a result that uses none of the letters has none of the sentences. A finding about a sentence of the context names its place in the text. `tests/StandingContext` has the forms |
 
 ### Objects of the fields, and modifiers with numbers
 
 A field may have objects of a type of its own (graphs, permutations, matrices), which an
-article binds as it binds numbers, and modifiers that take numbers:
+article binds as it binds numbers, and modifiers that take numbers. A row shows a sentence or
+a phrase alone. Introduce its letters before it, with the structure that its words need
+(`Let $X$ be a topological space.`):
 
 | Sentence | Reading |
 | --- | --- |
@@ -219,7 +223,7 @@ article binds as it binds numbers, and modifiers that take numbers:
 | `$AB$`, `$2A$`, `$A+B$`, `$A^{-1}$`, `$A^\top$` (or `$A^T$`), `$\det A$`, `$\operatorname{tr}(A)$` | the algebra of matrices: `AB` asks that the columns of `A` are as many as the rows of `B`, `A^{-1}` that `A` is invertible; a claim that uses them is meaningful only then |
 | `$\deg p$`, `$\deg(pq)=\deg p+\deg q$` | `\deg` and `\det` apply to what follows them, as `\sin` does; the product of two real functions, or of a number and a real function, is taken value by value |
 | `$\overline{G}$` | the complement of a graph (a decoration of the field's type) |
-| `Let $G=(V,E)$ be a graph.`, `Let $T=(V,E)$ be a tree with $n$ vertices.` | an object named with its parts: `G`, as `Let $G$ be a graph.`, then each letter as the part that the field names for the objects of this kind, in their order (`V` is the vertex set of `G` and `E` its edge set, the pairs of adjacent vertices; `$(u,v)\in E$`). A kind of object for which the field names no parts is not introduced so, and the finding says which parts there are |
+| `Let $G=(V,E)$ be a graph.`, `Let $T=(V,E)$ be a tree with $n$ vertices.` | an object named with its parts: `G`, as `Let $G$ be a graph.`, then each letter as the part that the field names for the objects of this kind, in their order (`V` is the vertex set of `G` and `E` its edge set, the pairs of adjacent vertices; an edge is written `$(u,v)\in E$`, not `$uv\in E$`). A kind of object for which the field names no parts is not introduced so, and the finding says which parts there are |
 | `Let $G$ be a graph with vertex set $V$.`, `every graph $G$ with vertex set $V$ and edge set $E$`, `a square matrix $A$ with determinant $d$ and trace $t$`, `a group $G$ with center $Z$` | a new letter after the name of a notion of the object (`NAME of $v$` in the vocabulary), at the end of the noun phrase: the letter is that notion of the object, as `let $V$ be the vertex set of $G$` binds it. Read where the phrase has no other reading (`a random variable with mean $\mu$` is the field's modifier) |
 
 Types with structure (the field `types`). A sentence binds a *type* with the classes of
@@ -392,83 +396,83 @@ of `vocab=math`: an article names it, `\usepackage[vocab=types]{leanify}`.
 | `cartesian product membership sample` | Membership in a Cartesian product is the conjunction of the two coordinate conditions. See `tests/GapProductSetRepresentations`. |
 | `inhabited set presentation` | Truncating the chosen inhabitant of a set retains the set as the support of a semiquotient. See `tests/GapTruncatedSetSupports`. |
 | `singleton list coding sample` | Lists and natural numbers have well founded tree presentations. A single list entry points to the empty list and the nullary natural number node represents zero. See `tests/GapWellFoundedListCodes`. |
-| `Let $D$ be a reduced word pair from distinct boundary factors.` | Concatenating nonempty reduced words in a monoid coproduct preserves their lists of tagged letters when the two factors at the join differ. See `tests/GapImagesOfSpectralFiltrationAssembly`. |
-| `Let $D$ be a reduced word pair from distinct boundary factors.` | Concatenating nonempty reduced words in a monoid coproduct preserves their lists of tagged letters when the two factors at the join differ. See `tests/GapImagesOfQuotientFamilyAssembly`. |
-| `Let $D$ be a reduced word pair from distinct boundary factors.` | Concatenating nonempty reduced words in a monoid coproduct preserves their lists of tagged letters when the two factors at the join differ. See `tests/GapImagesOfPointedProductAssembly`. |
-| `Let $D$ be a reduced word pair from distinct boundary factors.` | Concatenating nonempty reduced words in a monoid coproduct preserves their lists of tagged letters when the two factors at the join differ. See `tests/GapImagesOfHeterogeneousTranslationAssembly`. |
-| `Let $D$ be a reduced word pair from distinct boundary factors.` | Concatenating nonempty reduced words in a monoid coproduct preserves their lists of tagged letters when the two factors at the join differ. See `tests/GapImagesOfGradedScalarProductAssembly`. |
-| `Let $D$ be a reduced word pair from distinct boundary factors.` | Concatenating nonempty reduced words in a monoid coproduct preserves their lists of tagged letters when the two factors at the join differ. See `tests/GapImagesOfGradedModuleAssembly`. |
-| `Let $D$ be a reduced word pair from distinct boundary factors.` | Concatenating nonempty reduced words in a monoid coproduct preserves their lists of tagged letters when the two factors at the join differ. See `tests/GapImagesOfGradedUnitAssembly`. |
-| `Let $D$ be a reduced word pair from distinct boundary factors.` | Concatenating nonempty reduced words in a monoid coproduct preserves their lists of tagged letters when the two factors at the join differ. See `tests/GapImagesOfSheafScalarAssembly`. |
-| `Let $D$ be a reduced word pair from distinct boundary factors.` | Concatenating nonempty reduced words in a monoid coproduct preserves their lists of tagged letters when the two factors at the join differ. See `tests/GapImagesOfTautologicalRelationAssembly`. |
-| `Let $D$ be a reduced word pair from distinct boundary factors.` | Concatenating nonempty reduced words in a monoid coproduct preserves their lists of tagged letters when the two factors at the join differ. See `tests/GapImagesOfExteriorRelationAssembly`. |
-| `Let $D$ be a reduced word pair from distinct boundary factors.` | Concatenating nonempty reduced words in a monoid coproduct preserves their lists of tagged letters when the two factors at the join differ. See `tests/GapImagesOfGradedScalarAssembly`. |
-| `Let $D$ be a reduced word pair from distinct boundary factors.` | Concatenating nonempty reduced words in a monoid coproduct preserves their lists of tagged letters when the two factors at the join differ. See `tests/GapImagesOfGradedIntegerAssembly`. |
-| `Let $D$ be a reduced word pair from distinct boundary factors.` | Concatenating nonempty reduced words in a monoid coproduct preserves their lists of tagged letters when the two factors at the join differ. See `tests/GapImagesOfGradedNaturalAssembly`. |
-| `Let $D$ be a reduced word pair from distinct boundary factors.` | Concatenating nonempty reduced words in a monoid coproduct preserves their lists of tagged letters when the two factors at the join differ. See `tests/GapImagesOfGradedCommutativeAssembly`. |
+| `Let $D$ be a spectral filtration index diagram.` | The four compatible filtration indices defining spectral sequence data yield a cohomological degree function increasing by one along every differential. See `tests/GapImagesOfSpectralFiltrationAssembly`. |
+| `Let $D$ be an indexed quotient family diagram.` | A family of quotient types with surjective quotient maps gives an indexed quotient operation in which every point of the selected quotient has a representative. See `tests/GapImagesOfQuotientFamilyAssembly`. |
+| `Let $D$ be a pointed multiplication diagram.` | A multiplication with a distinguished element satisfying both identity laws gives a pointed multiplication fixing the chosen element on either side. See `tests/GapImagesOfPointedProductAssembly`. |
+| `Let $D$ be a heterogeneous translation diagram.` | A translation taking values in a third space that is injective for a fixed displacement reflects equality of the original points. See `tests/GapImagesOfHeterogeneousTranslationAssembly`. |
+| `Let $D$ be a graded scalar product diagram.` | A graded scalar operation injective at the chosen homogeneous scalar permits cancellation between vectors of the same degree. See `tests/GapImagesOfGradedScalarProductAssembly`. |
+| `Let $D$ be a homogeneous module action diagram.` | An associative unital graded action preserving addition and zero in each argument gives a graded module action additive in scalars of the same degree. See `tests/GapImagesOfGradedModuleAssembly`. |
+| `Let $D$ be a homogeneous identity diagram.` | A degree zero element acting as a left identity defines a graded unit whose action fixes the given homogeneous element. See `tests/GapImagesOfGradedUnitAssembly`. |
+| `Let $D$ be a local scalar lifting diagram.` | A candidate scalar product of sheaf sections compatible with every local lift restricts to the product of the selected lifts under the comparison map. See `tests/GapImagesOfSheafScalarAssembly`. |
+| `Let $D$ be a tautological module relation diagram.` | A solution of the tautological presentation of a module kills the relations identifying the generators of sums and scalar multiples. See `tests/GapImagesOfTautologicalRelationAssembly`. |
+| `Let $D$ be an exterior presentation relation diagram.` | A solution of the standard exterior power presentation kills the additive and scalar relations in any slot and the alternating relation at distinct equal entries. See `tests/GapImagesOfExteriorRelationAssembly`. |
+| `Let $D$ be a graded algebra scalar diagram.` | A central multiplicative map into degree zero inducing the scalar action defines a graded algebra whose scalar multiplication is multiplication by a homogeneous element. See `tests/GapImagesOfGradedScalarAssembly`. |
+| `Let $D$ be a graded integer scalar diagram.` | Integer casts in degree zero agreeing with natural casts and their negatives define a commutative graded ring with the specified negative integer values. See `tests/GapImagesOfGradedIntegerAssembly`. |
+| `Let $D$ be a graded natural scalar diagram.` | Compatible natural casts for a commutative graded semiring increase by the homogeneous unit of degree zero. See `tests/GapImagesOfGradedNaturalAssembly`. |
+| `Let $D$ be a graded monoid power diagram.` | Associative commutative graded products with unit and compatible powers define a graded commutative monoid whose successive powers satisfy the multiplication recurrence. See `tests/GapImagesOfGradedCommutativeAssembly`. |
 | `commutator evaluation point` | The commutator bracket of ring elements subtracts the reversed product. Its diagonal vanishes even without commutativity. See `tests/GapCommutatorBrackets`. |
 | `binary function evaluation sample` | Uncurrying evaluates a function of two arguments on their ordered pair in the same order. See `tests/GapPairedFunctionInputs`. |
 | `polynomial tree root label` | A depth one approximation records a root shape and truncates its children. A coherent system specifies a tree at every finite depth. See `tests/GapFiniteTreeApproximationRoots`. |
-| `Let $D$ be a reduced word pair from distinct boundary factors.` | Concatenating nonempty reduced words in a monoid coproduct preserves their lists of tagged letters when the two factors at the join differ. See `tests/GapImagesOfGradedProductAssembly`. |
-| `Let $D$ be a reduced word pair from distinct boundary factors.` | Concatenating nonempty reduced words in a monoid coproduct preserves their lists of tagged letters when the two factors at the join differ. See `tests/GapImagesOfChevalleyAssembly`. |
-| `Let $D$ be a reduced word pair from distinct boundary factors.` | Concatenating nonempty reduced words in a monoid coproduct preserves their lists of tagged letters when the two factors at the join differ. See `tests/GapImagesOfFreeGroupoidAssembly`. |
-| `Let $D$ be a reduced word pair from distinct boundary factors.` | Concatenating nonempty reduced words in a monoid coproduct preserves their lists of tagged letters when the two factors at the join differ. See `tests/GapImagesOfBialgebraCounitAssembly`. |
-| `Let $D$ be a reduced word pair from distinct boundary factors.` | Concatenating nonempty reduced words in a monoid coproduct preserves their lists of tagged letters when the two factors at the join differ. See `tests/GapImagesOfFormalGroupAssembly`. |
-| `Let $D$ be a reduced word pair from distinct boundary factors.` | Concatenating nonempty reduced words in a monoid coproduct preserves their lists of tagged letters when the two factors at the join differ. See `tests/GapImagesOfMultiplicativePartsAssembly`. |
-| `Let $D$ be a reduced word pair from distinct boundary factors.` | Concatenating nonempty reduced words in a monoid coproduct preserves their lists of tagged letters when the two factors at the join differ. See `tests/GapImagesOfAdditivePartsAssembly`. |
-| `Let $D$ be a reduced word pair from distinct boundary factors.` | Concatenating nonempty reduced words in a monoid coproduct preserves their lists of tagged letters when the two factors at the join differ. See `tests/GapImagesOfOrderedInverseAssembly`. |
-| `Let $D$ be a reduced word pair from distinct boundary factors.` | Concatenating nonempty reduced words in a monoid coproduct preserves their lists of tagged letters when the two factors at the join differ. See `tests/GapImagesOfGradedLieAssembly`. |
-| `Let $D$ be a reduced word pair from distinct boundary factors.` | Concatenating nonempty reduced words in a monoid coproduct preserves their lists of tagged letters when the two factors at the join differ. See `tests/GapImagesOfHahnSeedAssembly`. |
-| `Let $D$ be a reduced word pair from distinct boundary factors.` | Concatenating nonempty reduced words in a monoid coproduct preserves their lists of tagged letters when the two factors at the join differ. See `tests/GapImagesOfFractionalPairAssembly`. |
-| `Let $D$ be a reduced word pair from distinct boundary factors.` | Concatenating nonempty reduced words in a monoid coproduct preserves their lists of tagged letters when the two factors at the join differ. See `tests/GapImagesOfPolynomialLawAssembly`. |
-| `Let $D$ be a reduced word pair from distinct boundary factors.` | Concatenating nonempty reduced words in a monoid coproduct preserves their lists of tagged letters when the two factors at the join differ. See `tests/GapImagesOfPresentationUniversalAssembly`. |
-| `Let $D$ be a reduced word pair from distinct boundary factors.` | Concatenating nonempty reduced words in a monoid coproduct preserves their lists of tagged letters when the two factors at the join differ. See `tests/GapImagesOfCokernelLiftAssembly`. |
-| `Let $D$ be a reduced word pair from distinct boundary factors.` | Concatenating nonempty reduced words in a monoid coproduct preserves their lists of tagged letters when the two factors at the join differ. See `tests/GapImagesOfPresheafUniversalAssembly`. |
-| `Let $D$ be a reduced word pair from distinct boundary factors.` | Concatenating nonempty reduced words in a monoid coproduct preserves their lists of tagged letters when the two factors at the join differ. See `tests/GapImagesOfPresheafDerivAssembly`. |
-| `Let $D$ be a reduced word pair from distinct boundary factors.` | Concatenating nonempty reduced words in a monoid coproduct preserves their lists of tagged letters when the two factors at the join differ. See `tests/GapImagesOfModuleQuasicoherenceAssembly`. |
-| `Let $D$ be a reduced word pair from distinct boundary factors.` | Concatenating nonempty reduced words in a monoid coproduct preserves their lists of tagged letters when the two factors at the join differ. See `tests/GapImagesOfModuleLocalAssembly`. |
-| `Let $D$ be a reduced word pair from distinct boundary factors.` | Concatenating nonempty reduced words in a monoid coproduct preserves their lists of tagged letters when the two factors at the join differ. See `tests/GapImagesOfSheafGenerationAssembly`. |
-| `Let $D$ be a reduced word pair from distinct boundary factors.` | Concatenating nonempty reduced words in a monoid coproduct preserves their lists of tagged letters when the two factors at the join differ. See `tests/GapImagesOfTotalSwapAssembly`. |
-| `Let $D$ be a reduced word pair from distinct boundary factors.` | Concatenating nonempty reduced words in a monoid coproduct preserves their lists of tagged letters when the two factors at the join differ. See `tests/GapImagesOfTotalSignsAssembly`. |
-| `Let $D$ be a reduced word pair from distinct boundary factors.` | Concatenating nonempty reduced words in a monoid coproduct preserves their lists of tagged letters when the two factors at the join differ. See `tests/GapImagesOfShortHomotopyAssembly`. |
-| `Let $D$ be a reduced word pair from distinct boundary factors.` | Concatenating nonempty reduced words in a monoid coproduct preserves their lists of tagged letters when the two factors at the join differ. See `tests/GapImagesOfSpectralMapAssembly`. |
-| `Let $D$ be a reduced word pair from distinct boundary factors.` | Concatenating nonempty reduced words in a monoid coproduct preserves their lists of tagged letters when the two factors at the join differ. See `tests/GapImagesOfSpectralAssembly`. |
-| `Let $D$ be a reduced word pair from distinct boundary factors.` | Concatenating nonempty reduced words in a monoid coproduct preserves their lists of tagged letters when the two factors at the join differ. See `tests/GapImagesOfSpectralObjectMapAssembly`. |
-| `Let $D$ be a reduced word pair from distinct boundary factors.` | Concatenating nonempty reduced words in a monoid coproduct preserves their lists of tagged letters when the two factors at the join differ. See `tests/GapImagesOfDegreeShiftAssembly`. |
-| `Let $D$ be a reduced word pair from distinct boundary factors.` | Concatenating nonempty reduced words in a monoid coproduct preserves their lists of tagged letters when the two factors at the join differ. See `tests/GapImagesOfCochainLinkAssembly`. |
-| `Let $D$ be a reduced word pair from distinct boundary factors.` | Concatenating nonempty reduced words in a monoid coproduct preserves their lists of tagged letters when the two factors at the join differ. See `tests/GapImagesOfSnakeTransformationAssembly`. |
-| `Let $D$ be a reduced word pair from distinct boundary factors.` | Concatenating nonempty reduced words in a monoid coproduct preserves their lists of tagged letters when the two factors at the join differ. See `tests/GapImagesOfSnakeInputAssembly`. |
-| `Let $D$ be a reduced word pair from distinct boundary factors.` | Concatenating nonempty reduced words in a monoid coproduct preserves their lists of tagged letters when the two factors at the join differ. See `tests/GapImagesOfTopOrderedGroupAssembly`. |
-| `Let $D$ be a reduced word pair from distinct boundary factors.` | Concatenating nonempty reduced words in a monoid coproduct preserves their lists of tagged letters when the two factors at the join differ. See `tests/GapImagesOfTopOrderedMonoidAssembly`. |
-| `Let $D$ be a reduced word pair from distinct boundary factors.` | Concatenating nonempty reduced words in a monoid coproduct preserves their lists of tagged letters when the two factors at the join differ. See `tests/GapImagesOfNeighborOrderAssembly`. |
-| `Let $D$ be a reduced word pair from distinct boundary factors.` | Concatenating nonempty reduced words in a monoid coproduct preserves their lists of tagged letters when the two factors at the join differ. See `tests/GapImagesOfAntidiagonalAssembly`. |
-| `Let $D$ be a reduced word pair from distinct boundary factors.` | Concatenating nonempty reduced words in a monoid coproduct preserves their lists of tagged letters when the two factors at the join differ. See `tests/GapImagesOfRingFromSemiringAssembly`. |
-| `Let $D$ be a reduced word pair from distinct boundary factors.` | Concatenating nonempty reduced words in a monoid coproduct preserves their lists of tagged letters when the two factors at the join differ. See `tests/GapImagesOfSemiringNonassociativeAssembly`. |
-| `Let $D$ be a reduced word pair from distinct boundary factors.` | Concatenating nonempty reduced words in a monoid coproduct preserves their lists of tagged letters when the two factors at the join differ. See `tests/GapImagesOfRingNonassociativeAssembly`. |
-| `Let $D$ be a reduced word pair from distinct boundary factors.` | Concatenating nonempty reduced words in a monoid coproduct preserves their lists of tagged letters when the two factors at the join differ. See `tests/GapImagesOfDivisionRingInverseAssembly`. |
-| `Let $D$ be a reduced word pair from distinct boundary factors.` | Concatenating nonempty reduced words in a monoid coproduct preserves their lists of tagged letters when the two factors at the join differ. See `tests/GapImagesOfSemifieldInverseAssembly`. |
-| `Let $D$ be a reduced word pair from distinct boundary factors.` | Concatenating nonempty reduced words in a monoid coproduct preserves their lists of tagged letters when the two factors at the join differ. See `tests/GapImagesOfDivisionSemiringInverseAssembly`. |
-| `Let $D$ be a reduced word pair from distinct boundary factors.` | Concatenating nonempty reduced words in a monoid coproduct preserves their lists of tagged letters when the two factors at the join differ. See `tests/GapImagesOfCommGroupWithZeroInverseAssembly`. |
-| `Let $D$ be a reduced word pair from distinct boundary factors.` | Concatenating nonempty reduced words in a monoid coproduct preserves their lists of tagged letters when the two factors at the join differ. See `tests/GapImagesOfGroupWithZeroInverseAssembly`. |
-| `Let $D$ be a reduced word pair from distinct boundary factors.` | Concatenating nonempty reduced words in a monoid coproduct preserves their lists of tagged letters when the two factors at the join differ. See `tests/GapImagesOfStrongGcdAssembly`. |
-| `Let $D$ be a reduced word pair from distinct boundary factors.` | Concatenating nonempty reduced words in a monoid coproduct preserves their lists of tagged letters when the two factors at the join differ. See `tests/GapImagesOfScalarRoundAssembly`. |
-| `Let $D$ be a reduced word pair from distinct boundary factors.` | Concatenating nonempty reduced words in a monoid coproduct preserves their lists of tagged letters when the two factors at the join differ. See `tests/GapImagesOfNaturalRoundAssembly`. |
-| `Let $D$ be a reduced word pair from distinct boundary factors.` | Concatenating nonempty reduced words in a monoid coproduct preserves their lists of tagged letters when the two factors at the join differ. See `tests/GapImagesOfOrderedRoundAssembly`. |
-| `Let $D$ be a reduced word pair from distinct boundary factors.` | Concatenating nonempty reduced words in a monoid coproduct preserves their lists of tagged letters when the two factors at the join differ. See `tests/GapImagesOfEuclideanAssembly`. |
-| `Let $D$ be a reduced word pair from distinct boundary factors.` | Concatenating nonempty reduced words in a monoid coproduct preserves their lists of tagged letters when the two factors at the join differ. See `tests/GapImagesOfValuativeAdditionAssembly`. |
+| `Let $D$ be a graded bilinear product diagram.` | Bilinear products of homogeneous terms with additive degrees define a graded nonunital nonassociative semiring distributing over each homogeneous sum. See `tests/GapImagesOfGradedProductAssembly`. |
+| `Let $D$ be a Lie basis generator diagram.` | Generating triples satisfying the Lie basis axioms give a basis whose Cartan generators act diagonally on the raising generators. See `tests/GapImagesOfChevalleyAssembly`. |
+| `Let $D$ be a free groupoid generator diagram.` | A generating quiver whose group labellings extend uniquely defines a free groupoid in which the chosen labelling determines a unique functor. See `tests/GapImagesOfFreeGroupoidAssembly`. |
+| `Let $D$ be a bialgebra compatibility diagram.` | An algebra with compatible coalgebra maps preserving units and multiplication gives a bialgebra whose counit carries the chosen product to a product. See `tests/GapImagesOfBialgebraCounitAssembly`. |
+| `Let $D$ be a formal group power series diagram.` | An associative two variable power series with vanishing constant term and both linear coefficients equal to one gives a normalized formal group law. See `tests/GapImagesOfFormalGroupAssembly`. |
+| `Let $D$ be a multiplicative lattice parts diagram.` | The multiplicative positive and negative part operations defined by joining an element and its inverse separately with the identity give two parts bounded below by the identity. See `tests/GapImagesOfMultiplicativePartsAssembly`. |
+| `Let $D$ be an additive lattice parts diagram.` | The additive positive and negative part operations defined by joining an element and its inverse separately with the identity give two parts bounded below by the identity. See `tests/GapImagesOfAdditivePartsAssembly`. |
+| `Let $D$ be an ordered inversion diagram.` | A compatible linear order with zero least and inversion on the nonzero part of a commutative monoid gives inverse cancellation at every positive value. See `tests/GapImagesOfOrderedInverseAssembly`. |
+| `Let $D$ be a Lie grading reconstruction diagram.` | A decomposition into submodules compatible with the Lie bracket defines a graded Lie algebra whose component sum recovers each element. See `tests/GapImagesOfGradedLieAssembly`. |
+| `Let $D$ be a Hahn coefficient selection diagram.` | Complements of the open Archimedean balls inside the closed balls together with strictly increasing coefficient maps give Hahn embedding data preserving strict order on each stratum. See `tests/GapImagesOfHahnSeedAssembly`. |
+| `Let $D$ be a continued fraction remainder diagram.` | An integer and a remainder in the half open unit interval give the integer and fractional parts used in continued fractions and recover the original element of an ordered field. See `tests/GapImagesOfFractionalPairAssembly`. |
+| `Let $D$ be a polynomial law base change diagram.` | A family of operations on scalar extensions compatible with every change of algebra defines a polynomial law commuting with the selected base change. See `tests/GapImagesOfPolynomialLawAssembly`. |
+| `Let $D$ be a module solution factorization diagram.` | A solution of module relations with a unique factorization rule defines presentation data through which every chosen solution factors. See `tests/GapImagesOfPresentationUniversalAssembly`. |
+| `Let $D$ be a module presentation lift diagram.` | Lifts of the images of a family through a module presentation give cokernel presentation data projecting to the prescribed images. See `tests/GapImagesOfCokernelLiftAssembly`. |
+| `Let $D$ be an universal presheaf derivation diagram.` | A unique factorization rule for presheaf derivations gives a universal derivation whose postcomposition by the induced map recovers the chosen derivation. See `tests/GapImagesOfPresheafUniversalAssembly`. |
+| `Let $D$ be a relative presheaf derivation diagram.` | Additive maps of sections compatible with restriction and vanishing on base sections define a relative derivation when they satisfy the product rule. See `tests/GapImagesOfPresheafDerivAssembly`. |
+| `Let $D$ be a local sheaf presentation diagram.` | Presentations on a covering family give quasicoherence data whose local presentation domains cover the site. See `tests/GapImagesOfModuleQuasicoherenceAssembly`. |
+| `Let $D$ be a local sheaf generation diagram.` | A covering family with generators on each patch defines local generating data whose chosen free sheaf map is epic. See `tests/GapImagesOfModuleLocalAssembly`. |
+| `Let $D$ be a sheaf generating family diagram.` | A family of global sections whose free sheaf map is epic defines generating sections presenting the sheaf as a quotient. See `tests/GapImagesOfSheafGenerationAssembly`. |
+| `Let $D$ be a total complex interchange diagram.` | Matching total degrees and compatible interchange signs yield a total complex symmetry transporting the horizontal sign to the vertical sign after swapping coordinates. See `tests/GapImagesOfTotalSwapAssembly`. |
+| `Let $D$ be a total complex sign diagram.` | A map of bidegrees respecting the two differentials with anticommuting signs gives a total complex shape whose two paths around a square have opposite signs. See `tests/GapImagesOfTotalSignsAssembly`. |
+| `Let $D$ be a short complex homotopy component diagram.` | Four components satisfying the homotopy equations for two maps of short complexes give a homotopy expressing their middle difference through the adjacent arrows. See `tests/GapImagesOfShortHomotopyAssembly`. |
+| `Let $D$ be a spectral page transformation diagram.` | Chain maps on every page compatible with homology transitions define a spectral sequence morphism inducing the chosen map on the next page. See `tests/GapImagesOfSpectralMapAssembly`. |
+| `Let $D$ be a successive spectral page diagram.` | Pages of complexes with isomorphisms from homology to the following page give a spectral sequence whose chosen transition followed by its inverse acts as the identity. See `tests/GapImagesOfSpectralAssembly`. |
+| `Let $D$ be a spectral object transformation diagram.` | Natural transformations in every degree respecting the connecting arrows define a morphism of spectral objects intertwining the boundary of the chosen composable pair. See `tests/GapImagesOfSpectralObjectMapAssembly`. |
+| `Let $D$ be a cochain degree shift diagram.` | A source degree and a target degree related by an integer shift define an index for the cochain Hom complex whose degree is their difference. See `tests/GapImagesOfDegreeShiftAssembly`. |
+| `Let $D$ be a chain to cochain connection diagram.` | A degree zero map between a chain and a cochain complex annihilating the adjacent differentials gives connection data with zero composites on both sides. See `tests/GapImagesOfCochainLinkAssembly`. |
+| `Let $D$ be a snake lemma transformation diagram.` | Maps of the four rows respecting all vertical arrows give a morphism of snake lemma diagrams commuting across the middle square. See `tests/GapImagesOfSnakeTransformationAssembly`. |
+| `Let $D$ be a snake lemma row diagram.` | Two exact middle rows with the required endpoint maps together with their kernel and cokernel rows form a snake lemma diagram in which consecutive vertical maps compose to zero. See `tests/GapImagesOfSnakeInputAssembly`. |
+| `Let $D$ be a finite value cancellation diagram.` | A compatible negation and subtraction on a linearly ordered additive monoid with absorbing top give additive cancellation at each finite value. See `tests/GapImagesOfTopOrderedGroupAssembly`. |
+| `Let $D$ be an absorbing top addition diagram.` | A linearly ordered commutative additive monoid cancellative away from an absorbing top gives addition in which top absorbs the chosen element. See `tests/GapImagesOfTopOrderedMonoidAssembly`. |
+| `Let $D$ be an arithmetic neighbor diagram.` | Successor and predecessor given by adding and subtracting one define arithmetic neighbor operations in the preorder. See `tests/GapImagesOfNeighborOrderAssembly`. |
+| `Let $D$ be a finite decomposition table.` | Finite tables of ordered decompositions into sums and products give the two antidiagonals containing each pair over its sum and over its product. See `tests/GapImagesOfAntidiagonalAssembly`. |
+| `Let $D$ be a semiring additive inverse diagram.` | A semiring equipped with additive inverses and compatible subtraction, integer scalar action and integer casts becomes a ring in which the chosen element cancels its additive inverse. See `tests/GapImagesOfRingFromSemiringAssembly`. |
+| `Let $D$ be a commutative nonassociative semiring diagram.` | A unit and compatible casts on a nonunital nonassociative semiring with commutative multiplication give a unital structure in which interchanging the factors preserves the product. See `tests/GapImagesOfSemiringNonassociativeAssembly`. |
+| `Let $D$ be a commutative nonassociative ring diagram.` | A unit and compatible casts on a nonunital nonassociative ring with commutative multiplication give a unital structure in which interchanging the factors preserves the product. See `tests/GapImagesOfRingNonassociativeAssembly`. |
+| `Let $D$ be a division ring inversion diagram.` | The division ring inversion data with compatible division and integer powers give a structure in which rational scaling agrees with left multiplication by the scalar. See `tests/GapImagesOfDivisionRingInverseAssembly`. |
+| `Let $D$ be a semifield inversion diagram.` | The semifield inversion data with compatible division and integer powers give a structure in which the inverse of each positive power gives the corresponding negative power. See `tests/GapImagesOfSemifieldInverseAssembly`. |
+| `Let $D$ be a division semiring inversion diagram.` | The division semiring inversion data with compatible division and integer powers give a structure in which nonnegative rational scaling agrees with multiplication by the corresponding scalar. See `tests/GapImagesOfDivisionSemiringInverseAssembly`. |
+| `Let $D$ be a commutative absorbing zero inversion diagram.` | The commutative group inversion with zero data with compatible division and integer powers give a structure in which division by a nonzero element agrees with multiplication by its inverse. See `tests/GapImagesOfCommGroupWithZeroInverseAssembly`. |
+| `Let $D$ be an absorbing zero inversion diagram.` | The group inversion with zero data with compatible division and integer powers give a multiplicative inverse at the selected nonzero element. See `tests/GapImagesOfGroupWithZeroInverseAssembly`. |
+| `Let $D$ be a strongly normalized multiple diagram.` | A strong normalization compatible with greatest common divisors and least common multiples fixes the least common multiple of the selected elements. See `tests/GapImagesOfStrongGcdAssembly`. |
+| `Let $D$ be a rounded scalar division diagram.` | Rounded division operations satisfying the scalar adjunctions give floor and ceiling division by a positive scalar. See `tests/GapImagesOfScalarRoundAssembly`. |
+| `Let $D$ be a natural rounding operation diagram.` | Natural floor and ceiling operations with the usual adjunctions give the corresponding bounds on each nonnegative element. See `tests/GapImagesOfNaturalRoundAssembly`. |
+| `Let $D$ be an integer rounding operation diagram.` | Left and right adjoints to the integer embedding give ceiling and floor characterized by their respective bounds. See `tests/GapImagesOfOrderedRoundAssembly`. |
+| `Let $D$ be a Euclidean division data diagram.` | A quotient and remainder satisfying the Euclidean axioms reconstruct the dividend and give a strictly smaller remainder for every nonzero divisor. See `tests/GapImagesOfEuclideanAssembly`. |
+| `Let $D$ be a valuative comparison diagram.` | A semiring comparison satisfying the valuative axioms gives a valuative relation in which the sum of two elements below a common bound remains below it. See `tests/GapImagesOfValuativeAdditionAssembly`. |
 | `semistandard filling presentation` | A semistandard filling increases strictly between consecutive cells down each column. The grid outside the diagram is extended by zero. See `tests/GapTableauColumnGrowth`. |
 | `maximal expanded theory presentation` | A maximal theory in the expanded language containing the image of the original theory defines a complete type in the named constants. See `tests/GapMaximalTheoryExtensions`. |
 | `sectioned fiber system` | The fibers of a map with a section form an indexed partition. The section provides a representative for every index. See `tests/GapFiberPartitionIndices`. |
-| `Let $D$ be a reduced word pair from distinct boundary factors.` | Concatenating nonempty reduced words in a monoid coproduct preserves their lists of tagged letters when the two factors at the join differ. See `tests/GapImagesOfPivotAssembly`. |
-| `Let $D$ be a reduced word pair from distinct boundary factors.` | Concatenating nonempty reduced words in a monoid coproduct preserves their lists of tagged letters when the two factors at the join differ. See `tests/GapImagesOfAmalgamTailAssembly`. |
-| `Let $D$ be a reduced word pair from distinct boundary factors.` | Concatenating nonempty reduced words in a monoid coproduct preserves their lists of tagged letters when the two factors at the join differ. See `tests/GapImagesOfAmalgamTransversalAssembly`. |
-| `Let $D$ be a reduced word pair from distinct boundary factors.` | Concatenating nonempty reduced words in a monoid coproduct preserves their lists of tagged letters when the two factors at the join differ. See `tests/GapImagesOfHNNNormalFormAssembly`. |
-| `Let $D$ be a reduced word pair from distinct boundary factors.` | Concatenating nonempty reduced words in a monoid coproduct preserves their lists of tagged letters when the two factors at the join differ. See `tests/GapImagesOfEmbeddedRootsAssembly`. |
-| `Let $D$ be a reduced word pair from distinct boundary factors.` | Concatenating nonempty reduced words in a monoid coproduct preserves their lists of tagged letters when the two factors at the join differ. See `tests/GapImagesOfRootPositiveAssembly`. |
-| `Let $D$ be a reduced word pair from distinct boundary factors.` | Concatenating nonempty reduced words in a monoid coproduct preserves their lists of tagged letters when the two factors at the join differ. See `tests/GapImagesOfRootFormAssembly`. |
-| `Let $D$ be a reduced word pair from distinct boundary factors.` | Concatenating nonempty reduced words in a monoid coproduct preserves their lists of tagged letters when the two factors at the join differ. See `tests/GapImagesOfRootBaseAssembly`. |
-| `Let $D$ be a reduced word pair from distinct boundary factors.` | Concatenating nonempty reduced words in a monoid coproduct preserves their lists of tagged letters when the two factors at the join differ. See `tests/GapImagesOfRootPairingCategory`. |
-| `Let $D$ be a reduced word pair from distinct boundary factors.` | Concatenating nonempty reduced words in a monoid coproduct preserves their lists of tagged letters when the two factors at the join differ. See `tests/GapImagesOfCartanRealization`. |
+| `Let $D$ be an echelon factorization diagram.` | A row permutation and a lower triangular factor with nonzero diagonal giving the prescribed pivots yield an echelon decomposition with nonzero selected diagonal entry. See `tests/GapImagesOfPivotAssembly`. |
+| `Let $D$ be an amalgamated word tail diagram.` | A distinguished group element followed by a normalized alternating tail with a different initial index gives a normal word pair for the amalgamated free product. See `tests/GapImagesOfAmalgamTailAssembly`. |
+| `Let $D$ be an amalgamated word diagram.` | Alternating nonidentity letters drawn from transversals of the amalgamated subgroups give a normal word with every letter in the designated transversal. See `tests/GapImagesOfAmalgamTransversalAssembly`. |
+| `Let $D$ be a stable letter transversal diagram.` | A reduced stable letter word with coefficients in the prescribed transversals gives a normal form for an HNN extension in which the chosen coefficient belongs to its signed transversal. See `tests/GapImagesOfHNNNormalFormAssembly`. |
+| `Let $D$ be an embedded exceptional root pair diagram.` | In a reduced integral root pairing a long and a short root with pairing minus three define an embedded subsystem of type G₂. See `tests/GapImagesOfEmbeddedRootsAssembly`. |
+| `Let $D$ be a positive root form diagram.` | An integral symmetric invariant form with positive integral values on root squares gives a root positive form taking a positive integer value on the selected root square. See `tests/GapImagesOfRootPositiveAssembly`. |
+| `Let $D$ be an invariant root form diagram.` | A symmetric bilinear form nonzero on each root square and preserved by root reflections defines an invariant form with unchanged values after simultaneous reflection. See `tests/GapImagesOfRootFormAssembly`. |
+| `Let $D$ be a simple root support diagram.` | Independent simple roots and coroots spanning up to sign define a base whose positive additive span contains every chosen root or its negative. See `tests/GapImagesOfRootBaseAssembly`. |
+| `Let $D$ be a root reflection permutation diagram.` | Roots and coroots in perfect duality with diagonal pairing two and compatible reflection permutations define an object in the category of root pairings whose chosen reflection permutes the roots. See `tests/GapImagesOfRootPairingCategory`. |
+| `Let $D$ be a Cartan realization diagram.` | A perfect pairing of simple roots with simple coroots realizing a finite Cartan matrix recovers the matrix entry at the chosen indices. See `tests/GapImagesOfCartanRealization`. |
 | `context free rule system` | A context free grammar uses the specified nonterminal as its start symbol, even when there are no rewrite rules. See `tests/GapGrammarStartSymbols`. |
 | `natural number enumeration bijection` | A bijection with the natural numbers yields an enumeration whose decoding succeeds at every index. See `tests/GapEnumerationFromBijections`. |
 | `reversible word encoding presentation` | The existence of a decoder on encoded words forces the encoding to be injective. The decoder may fail on other words. See `tests/GapWordEncodingUniqueness`. |
@@ -481,69 +485,69 @@ of `vocab=math`: an article names it, `\usepackage[vocab=types]{leanify}`.
 | `marked frame element` | The residual formulas give the corresponding pseudocomplements in frames and coframes. See `tests/GapCompleteResidualNegations`. |
 | `marked biheyting algebra` | In a biheyting algebra the two negations are recovered separately, without assuming that they coincide. See `tests/GapDoubleResidualNegations`. |
 | `marked Heyting algebra` | A residual operation determines negation by implication into bottom, or dually by subtraction from top. See `tests/GapResidualNegations`. |
-| `Let $D$ be a reduced word pair from distinct boundary factors.` | Concatenating nonempty reduced words in a monoid coproduct preserves their lists of tagged letters when the two factors at the join differ. See `tests/GapImagesOfHomogeneousModuleAssembly`. |
-| `Let $D$ be a reduced word pair from distinct boundary factors.` | Concatenating nonempty reduced words in a monoid coproduct preserves their lists of tagged letters when the two factors at the join differ. See `tests/GapImagesOfHomogeneousSubsemiringAssembly`. |
-| `Let $D$ be a reduced word pair from distinct boundary factors.` | Concatenating nonempty reduced words in a monoid coproduct preserves their lists of tagged letters when the two factors at the join differ. See `tests/GapImagesOfGradedRingAssembly`. |
-| `Let $D$ be a reduced word pair from distinct boundary factors.` | Concatenating nonempty reduced words in a monoid coproduct preserves their lists of tagged letters when the two factors at the join differ. See `tests/GapImagesOfNormalizedGcdAssembly`. |
-| `Let $D$ be a reduced word pair from distinct boundary factors.` | Concatenating nonempty reduced words in a monoid coproduct preserves their lists of tagged letters when the two factors at the join differ. See `tests/GapImagesOfStrongNormalizationAssembly`. |
-| `Let $D$ be a reduced word pair from distinct boundary factors.` | Concatenating nonempty reduced words in a monoid coproduct preserves their lists of tagged letters when the two factors at the join differ. See `tests/GapImagesOfKleeneAssembly`. |
-| `Let $D$ be a reduced word pair from distinct boundary factors.` | Concatenating nonempty reduced words in a monoid coproduct preserves their lists of tagged letters when the two factors at the join differ. See `tests/GapImagesOfAdditiveOreAssembly`. |
-| `Let $D$ be a reduced word pair from distinct boundary factors.` | Concatenating nonempty reduced words in a monoid coproduct preserves their lists of tagged letters when the two factors at the join differ. See `tests/GapImagesOfOreAssembly`. |
-| `Let $D$ be a reduced word pair from distinct boundary factors.` | Concatenating nonempty reduced words in a monoid coproduct preserves their lists of tagged letters when the two factors at the join differ. See `tests/GapImagesOfDpowAssembly`. |
-| `Let $D$ be a reduced word pair from distinct boundary factors.` | Concatenating nonempty reduced words in a monoid coproduct preserves their lists of tagged letters when the two factors at the join differ. See `tests/GapImagesOfEquidecompositionAssembly`. |
-| `Let $D$ be a reduced word pair from distinct boundary factors.` | Concatenating nonempty reduced words in a monoid coproduct preserves their lists of tagged letters when the two factors at the join differ. See `tests/GapImagesOfBinomialAssembly`. |
-| `Let $D$ be a reduced word pair from distinct boundary factors.` | Concatenating nonempty reduced words in a monoid coproduct preserves their lists of tagged letters when the two factors at the join differ. See `tests/GapImagesOfBaerAssembly`. |
-| `Let $D$ be a reduced word pair from distinct boundary factors.` | Concatenating nonempty reduced words in a monoid coproduct preserves their lists of tagged letters when the two factors at the join differ. See `tests/GapImagesOfIwasawaAssembly`. |
-| `Let $D$ be a reduced word pair from distinct boundary factors.` | Concatenating nonempty reduced words in a monoid coproduct preserves their lists of tagged letters when the two factors at the join differ. See `tests/GapImagesOfRootMapAssembly`. |
-| `Let $D$ be a reduced word pair from distinct boundary factors.` | Concatenating nonempty reduced words in a monoid coproduct preserves their lists of tagged letters when the two factors at the join differ. See `tests/GapImagesOfSheafSubmoduleAssembly`. |
-| `Let $D$ be a reduced word pair from distinct boundary factors.` | Concatenating nonempty reduced words in a monoid coproduct preserves their lists of tagged letters when the two factors at the join differ. See `tests/GapImagesOfSheafMapAssembly`. |
-| `Let $D$ be a reduced word pair from distinct boundary factors.` | Concatenating nonempty reduced words in a monoid coproduct preserves their lists of tagged letters when the two factors at the join differ. See `tests/GapImagesOfSheafLinearAssembly`. |
-| `Let $D$ be a reduced word pair from distinct boundary factors.` | Concatenating nonempty reduced words in a monoid coproduct preserves their lists of tagged letters when the two factors at the join differ. See `tests/GapImagesOfChainHomotopyAssembly`. |
-| `Let $D$ be a reduced word pair from distinct boundary factors.` | Concatenating nonempty reduced words in a monoid coproduct preserves their lists of tagged letters when the two factors at the join differ. See `tests/GapImagesOfLeftResolutionAssembly`. |
-| `Let $D$ be a reduced word pair from distinct boundary factors.` | Concatenating nonempty reduced words in a monoid coproduct preserves their lists of tagged letters when the two factors at the join differ. See `tests/GapImagesOfHomologyMapAssembly`. |
-| `Let $D$ be a reduced word pair from distinct boundary factors.` | Concatenating nonempty reduced words in a monoid coproduct preserves their lists of tagged letters when the two factors at the join differ. See `tests/GapImagesOfMoritaAssembly`. |
-| `Let $D$ be a reduced word pair from distinct boundary factors.` | Concatenating nonempty reduced words in a monoid coproduct preserves their lists of tagged letters when the two factors at the join differ. See `tests/GapImagesOfHomogeneousFractionAssembly`. |
-| `Let $D$ be a reduced word pair from distinct boundary factors.` | Concatenating nonempty reduced words in a monoid coproduct preserves their lists of tagged letters when the two factors at the join differ. See `tests/GapImagesOfCliffordEvenAssembly`. |
-| `Let $D$ be a reduced word pair from distinct boundary factors.` | Concatenating nonempty reduced words in a monoid coproduct preserves their lists of tagged letters when the two factors at the join differ. See `tests/GapImagesOfIdealFilteredAssembly`. |
-| `Let $D$ be a reduced word pair from distinct boundary factors.` | Concatenating nonempty reduced words in a monoid coproduct preserves their lists of tagged letters when the two factors at the join differ. See `tests/GapImagesOfPermCycleAssembly`. |
-| `Let $D$ be a reduced word pair from distinct boundary factors.` | Concatenating nonempty reduced words in a monoid coproduct preserves their lists of tagged letters when the two factors at the join differ. See `tests/GapImagesOfHahnAssembly`. |
-| `Let $D$ be a reduced word pair from distinct boundary factors.` | Concatenating nonempty reduced words in a monoid coproduct preserves their lists of tagged letters when the two factors at the join differ. See `tests/GapImagesOfDivisibleByAssembly`. |
-| `Let $D$ be a reduced word pair from distinct boundary factors.` | Concatenating nonempty reduced words in a monoid coproduct preserves their lists of tagged letters when the two factors at the join differ. See `tests/GapImagesOfRootableByAssembly`. |
-| `Let $D$ be a reduced word pair from distinct boundary factors.` | Concatenating nonempty reduced words in a monoid coproduct preserves their lists of tagged letters when the two factors at the join differ. See `tests/GapImagesOfGrassmannianAssembly`. |
-| `Let $D$ be a reduced word pair from distinct boundary factors.` | Concatenating nonempty reduced words in a monoid coproduct preserves their lists of tagged letters when the two factors at the join differ. See `tests/GapImagesOfValuativeRelationAssembly`. |
-| `Let $D$ be a reduced word pair from distinct boundary factors.` | Concatenating nonempty reduced words in a monoid coproduct preserves their lists of tagged letters when the two factors at the join differ. See `tests/GapImagesOfValuationRankAssembly`. |
-| `Let $D$ be a reduced word pair from distinct boundary factors.` | Concatenating nonempty reduced words in a monoid coproduct preserves their lists of tagged letters when the two factors at the join differ. See `tests/GapImagesOfDiscreteUniformizer`. |
-| `Let $D$ be a reduced word pair from distinct boundary factors.` | Concatenating nonempty reduced words in a monoid coproduct preserves their lists of tagged letters when the two factors at the join differ. See `tests/GapImagesOfDividedPowerMorphism`. |
-| `Let $D$ be a reduced word pair from distinct boundary factors.` | Concatenating nonempty reduced words in a monoid coproduct preserves their lists of tagged letters when the two factors at the join differ. See `tests/GapImagesOfSubDividedPowerConstruction`. |
-| `Let $D$ be a reduced word pair from distinct boundary factors.` | Concatenating nonempty reduced words in a monoid coproduct preserves their lists of tagged letters when the two factors at the join differ. See `tests/GapImagesOfDifferentialConstruction`. |
-| `Let $D$ be a reduced word pair from distinct boundary factors.` | Concatenating nonempty reduced words in a monoid coproduct preserves their lists of tagged letters when the two factors at the join differ. See `tests/GapImagesOfEtaleConstruction`. |
-| `Let $D$ be a reduced word pair from distinct boundary factors.` | Concatenating nonempty reduced words in a monoid coproduct preserves their lists of tagged letters when the two factors at the join differ. See `tests/GapImagesOfQuaternionConstruction`. |
-| `Let $D$ be a reduced word pair from distinct boundary factors.` | Concatenating nonempty reduced words in a monoid coproduct preserves their lists of tagged letters when the two factors at the join differ. See `tests/GapImagesOfWreathConstruction`. |
-| `Let $D$ be a reduced word pair from distinct boundary factors.` | Concatenating nonempty reduced words in a monoid coproduct preserves their lists of tagged letters when the two factors at the join differ. See `tests/GapImagesOfIteratedActionConstruction`. |
-| `Let $D$ be a reduced word pair from distinct boundary factors.` | Concatenating nonempty reduced words in a monoid coproduct preserves their lists of tagged letters when the two factors at the join differ. See `tests/GapImagesOfQuotientRepresentatives`. |
-| `Let $D$ be a reduced word pair from distinct boundary factors.` | Concatenating nonempty reduced words in a monoid coproduct preserves their lists of tagged letters when the two factors at the join differ. See `tests/GapImagesOfShortHomotopyEquivalence`. |
-| `Let $D$ be a reduced word pair from distinct boundary factors.` | Concatenating nonempty reduced words in a monoid coproduct preserves their lists of tagged letters when the two factors at the join differ. See `tests/GapImagesOfTopologicalModuleAssembly`. |
-| `Let $D$ be a reduced word pair from distinct boundary factors.` | Concatenating nonempty reduced words in a monoid coproduct preserves their lists of tagged letters when the two factors at the join differ. See `tests/GapImagesOfTensorSignsAssembly`. |
-| `Let $D$ be a reduced word pair from distinct boundary factors.` | Concatenating nonempty reduced words in a monoid coproduct preserves their lists of tagged letters when the two factors at the join differ. See `tests/GapImagesOfHomologyDataAssembly`. |
-| `Let $D$ be a reduced word pair from distinct boundary factors.` | Concatenating nonempty reduced words in a monoid coproduct preserves their lists of tagged letters when the two factors at the join differ. See `tests/GapImagesOfShortSplittingAssembly`. |
-| `Let $D$ be a reduced word pair from distinct boundary factors.` | Concatenating nonempty reduced words in a monoid coproduct preserves their lists of tagged letters when the two factors at the join differ. See `tests/GapImagesOfQuadraticCategoryAssembly`. |
-| `Let $D$ be a reduced word pair from distinct boundary factors.` | Concatenating nonempty reduced words in a monoid coproduct preserves their lists of tagged letters when the two factors at the join differ. See `tests/GapImagesOfWittIsocrystalAssembly`. |
-| `Let $D$ be a reduced word pair from distinct boundary factors.` | Concatenating nonempty reduced words in a monoid coproduct preserves their lists of tagged letters when the two factors at the join differ. See `tests/GapImagesOfWittIsocrystalEquivalence`. |
-| `Let $D$ be a reduced word pair from distinct boundary factors.` | Concatenating nonempty reduced words in a monoid coproduct preserves their lists of tagged letters when the two factors at the join differ. See `tests/GapImagesOfSylowAssembly`. |
-| `Let $D$ be a reduced word pair from distinct boundary factors.` | Concatenating nonempty reduced words in a monoid coproduct preserves their lists of tagged letters when the two factors at the join differ. See `tests/GapImagesOfLocalSubringAssembly`. |
-| `Let $D$ be a reduced word pair from distinct boundary factors.` | Concatenating nonempty reduced words in a monoid coproduct preserves their lists of tagged letters when the two factors at the join differ. See `tests/GapImagesOfWittCoefficientAssembly`. |
-| `Let $D$ be a reduced word pair from distinct boundary factors.` | Concatenating nonempty reduced words in a monoid coproduct preserves their lists of tagged letters when the two factors at the join differ. See `tests/GapImagesOfBasicConstructibleAssembly`. |
-| `Let $D$ be a reduced word pair from distinct boundary factors.` | Concatenating nonempty reduced words in a monoid coproduct preserves their lists of tagged letters when the two factors at the join differ. See `tests/GapImagesOfExtensionComparison`. |
-| `Let $D$ be a reduced word pair from distinct boundary factors.` | Concatenating nonempty reduced words in a monoid coproduct preserves their lists of tagged letters when the two factors at the join differ. See `tests/GapImagesOfAlgebraGeneratorAssembly`. |
-| `Let $D$ be a reduced word pair from distinct boundary factors.` | Concatenating nonempty reduced words in a monoid coproduct preserves their lists of tagged letters when the two factors at the join differ. See `tests/GapImagesOfSubmersiveAssembly`. |
-| `Let $D$ be a reduced word pair from distinct boundary factors.` | Concatenating nonempty reduced words in a monoid coproduct preserves their lists of tagged letters when the two factors at the join differ. See `tests/GapImagesOfSmithCoordinates`. |
-| `Let $D$ be a reduced word pair from distinct boundary factors.` | Concatenating nonempty reduced words in a monoid coproduct preserves their lists of tagged letters when the two factors at the join differ. See `tests/GapImagesOfLieRinehartMorphism`. |
-| `Let $D$ be a reduced word pair from distinct boundary factors.` | Concatenating nonempty reduced words in a monoid coproduct preserves their lists of tagged letters when the two factors at the join differ. See `tests/GapImagesOfLieExtensionAssembly`. |
-| `Let $D$ be a reduced word pair from distinct boundary factors.` | Concatenating nonempty reduced words in a monoid coproduct preserves their lists of tagged letters when the two factors at the join differ. See `tests/GapImagesOfGrouplikeAssembly`. |
-| `Let $D$ be a reduced word pair from distinct boundary factors.` | Concatenating nonempty reduced words in a monoid coproduct preserves their lists of tagged letters when the two factors at the join differ. See `tests/GapImagesOfHopfAssembly`. |
-| `Let $D$ be a reduced word pair from distinct boundary factors.` | Concatenating nonempty reduced words in a monoid coproduct preserves their lists of tagged letters when the two factors at the join differ. See `tests/GapImagesOfCoalgebraDecomposition`. |
-| `Let $D$ be a reduced word pair from distinct boundary factors.` | Concatenating nonempty reduced words in a monoid coproduct preserves their lists of tagged letters when the two factors at the join differ. See `tests/GapImagesOfCoalgebraAssembly`. |
-| `Let $D$ be a reduced word pair from distinct boundary factors.` | Concatenating nonempty reduced words in a monoid coproduct preserves their lists of tagged letters when the two factors at the join differ. See `tests/GapImagesOfShortChainAssembly`. |
+| `Let $D$ be a graded submodule diagram.` | A submodule closed under degree projections defines a homogeneous submodule containing the selected component of each of its vectors. See `tests/GapImagesOfHomogeneousModuleAssembly`. |
+| `Let $D$ be a graded subsemiring diagram.` | A subsemiring closed under homogeneous projections defines a homogeneous subsemiring containing every degree component of each of its elements. See `tests/GapImagesOfHomogeneousSubsemiringAssembly`. |
+| `Let $D$ be a graded ring decomposition diagram.` | A multiplicative grading with a two sided inverse to the component sum makes a graded ring in which summing the components recovers the element. See `tests/GapImagesOfGradedRingAssembly`. |
+| `Let $D$ be a normalized common divisor diagram.` | Normalized choices of greatest common divisor and least common multiple satisfying the divisibility and product laws determine a normalized gcd monoid in which the chosen divisor is fixed by normalization. See `tests/GapImagesOfNormalizedGcdAssembly`. |
+| `Let $D$ be a multiplicative unit normalization diagram.` | A multiplicative normalizing unit rule satisfying the strong normalization axioms transforms by the inverse unit when a nonzero input is multiplied by a unit. See `tests/GapImagesOfStrongNormalizationAssembly`. |
+| `Let $D$ be a Kleene closure diagram.` | A closure operator on an idempotent semiring satisfying the Kleene axioms preserves an upper bound stable under left multiplication. See `tests/GapImagesOfKleeneAssembly`. |
+| `Let $D$ be an additive Ore denominator diagram.` | A system of additive Ore denominators with the cancellation property and chosen common sums gives a localization rule satisfying the Ore equation at each chosen pair. See `tests/GapImagesOfAdditiveOreAssembly`. |
+| `Let $D$ be a Ore denominator diagram.` | A system of multiplicative Ore denominators with the cancellation property and chosen common multiples gives a localization rule satisfying the Ore equation at each chosen pair. See `tests/GapImagesOfOreAssembly`. |
+| `Let $D$ be an ideal divided power operation diagram.` | Operations satisfying the divided power axioms on an ideal recover ordinary powers after multiplication by the factorial. See `tests/GapImagesOfDpowAssembly`. |
+| `Let $D$ be a piecewise action equivalence diagram.` | A partial equivalence acting piecewise by the given action defines an equidecomposition whose inverse recovers every chosen point in its source. See `tests/GapImagesOfEquidecompositionAssembly`. |
+| `Let $D$ be a multichoose operation diagram.` | On an additive torsion free monoid with natural powers the multichoose operation of a binomial ring recovers the rising factorial after factorial scaling. See `tests/GapImagesOfBinomialAssembly`. |
+| `Let $D$ be a partial linear extension diagram.` | A partial linear map whose domain contains the given image and which agrees there with the original map gives a Baer extension recovering the original value. See `tests/GapImagesOfBaerAssembly`. |
+| `Let $D$ be an Iwasawa subgroup diagram.` | A generating family of commutative subgroups transported by conjugation gives an Iwasawa structure in which translation of the index conjugates its subgroup. See `tests/GapImagesOfIwasawaAssembly`. |
+| `Let $D$ be a root pairing automorphism diagram.` | Mutually transposed bijections on weights and coweights compatible with a permutation of the roots define a root pairing automorphism carrying each root to the permuted root. See `tests/GapImagesOfRootMapAssembly`. |
+| `Let $D$ be a subsheaf restriction diagram.` | A collection of submodules closed under restriction and satisfying local membership gives a subsheaf containing the restriction of every chosen section in the collection. See `tests/GapImagesOfSheafSubmoduleAssembly`. |
+| `Let $D$ be a module sheaf transformation diagram.` | A family of linear maps compatible with restrictions defines a morphism of sheaves of modules commuting with restriction on the chosen arrow. See `tests/GapImagesOfSheafMapAssembly`. |
+| `Let $D$ be a module sheaf restriction diagram.` | Functorial module restrictions satisfying the sheaf condition give a sheaf of modules whose restrictions transport scalars by the ring restriction. See `tests/GapImagesOfSheafLinearAssembly`. |
+| `Let $D$ be a chain equivalence diagram.` | A pair of chain maps with homotopies to the two identities gives a homotopy equivalence whose homotopy components vanish away from adjacent degrees. See `tests/GapImagesOfChainHomotopyAssembly`. |
+| `Let $D$ be a functorial covering diagram.` | A functorial choice of objects with natural epimorphisms onto the original objects defines a left resolution. See `tests/GapImagesOfLeftResolutionAssembly`. |
+| `Let $D$ be a paired homology morphism diagram.` | Left and right homology maps specified by the cycle and quotient squares intertwine the comparison isomorphisms of short complexes. See `tests/GapImagesOfHomologyMapAssembly`. |
+| `Let $D$ be a linear module equivalence diagram.` | A linear equivalence of module categories gives a Morita equivalence whose forward functor preserves identity morphisms. See `tests/GapImagesOfMoritaAssembly`. |
+| `Let $D$ be a graded denominator diagram.` | A numerator and denominator of the same degree give a homogeneous fraction when the denominator belongs to the multiplicative set. See `tests/GapImagesOfHomogeneousFractionAssembly`. |
+| `Let $D$ be an even Clifford contraction diagram.` | The bilinear map defining an even Clifford homomorphism contracts adjacent occurrences of a vector to its quadratic value. See `tests/GapImagesOfCliffordEvenAssembly`. |
+| `Let $D$ be an ideal filtration diagram.` | An ideal filtration is specified by a descending sequence of submodules in which multiplication by the ideal takes each stage into the next. See `tests/GapImagesOfIdealFilteredAssembly`. |
+| `Let $D$ be a cycle representative diagram.` | A choice of representatives from the supports of the cycle factors of a finite permutation gives a basis whose selected point belongs to its cycle. See `tests/GapImagesOfPermCycleAssembly`. |
+| `Let $D$ be a summable Hahn family diagram.` | A family of Hahn series with partially well ordered union of supports and finite coefficient supports contributes only finitely many terms at a given exponent. See `tests/GapImagesOfHahnAssembly`. |
+| `Let $D$ be a scalar division selection diagram.` | A choice of scalar quotients with the prescribed value at zero recovers each dividend by scaling for nonzero scalars. See `tests/GapImagesOfDivisibleByAssembly`. |
+| `Let $D$ be a power root selection diagram.` | A choice of roots with the prescribed value at zero recovers each base by exponentiation for nonzero exponents. See `tests/GapImagesOfRootableByAssembly`. |
+| `Let $D$ be a constant quotient rank diagram.` | A submodule with finite projective quotient of constant rank determines a Grassmannian point whose quotient has that rank at every prime. See `tests/GapImagesOfGrassmannianAssembly`. |
+| `Let $D$ be a valuative relation embedding diagram.` | A strictly increasing homomorphism to the nonnegative reals exhibits rank at most one for a valuative relation and reflects comparisons on its value group. See `tests/GapImagesOfValuativeRelationAssembly`. |
+| `Let $D$ be a rank one valuation embedding diagram.` | A strictly increasing multiplicative embedding of the value group with zero into the nonnegative reals gives rank at most one, and nontriviality promotes this to rank one. See `tests/GapImagesOfValuationRankAssembly`. |
+| `Let $D$ be a discrete valuation uniformizer diagram.` | An element of the valuation ring whose value is the generator of a discrete rank one valuation gives a uniformizer with value strictly below one. See `tests/GapImagesOfDiscreteUniformizer`. |
+| `Let $D$ be a divided power comparison diagram.` | A ring map taking the source ideal into the target ideal and preserving divided powers gives a morphism commuting with each specified divided power. See `tests/GapImagesOfDividedPowerMorphism`. |
+| `Let $D$ be a divided power subideal diagram.` | A subideal closed under nonzero divided powers defines a divided power subideal containing all positive divided powers of its elements. See `tests/GapImagesOfSubDividedPowerConstruction`. |
+| `Let $D$ be a differential ring square diagram.` | An integer linear derivation defines a differential ring whose derivative of a square is twice the product of the element with its derivative. See `tests/GapImagesOfDifferentialConstruction`. |
+| `Let $D$ be a standard etale lifting diagram.` | A standard étale pair with a root making the localizing polynomial invertible and inducing a bijective lift presents the algebra by that root. See `tests/GapImagesOfEtaleConstruction`. |
+| `Let $D$ be a quaternion multiplication table diagram.` | The defining quaternion basis products determine the anticommutator of the first two generators as the given scalar multiple of the second. See `tests/GapImagesOfQuaternionConstruction`. |
+| `Let $D$ be a regular wreath product diagram.` | Multiplying two regular wreath product elements shifts the second function by the inverse of the first acting element and multiplies the acting components. See `tests/GapImagesOfWreathConstruction`. |
+| `Let $D$ be an iterated action diagram.` | An endomorphism of a set induces equivalent additive and multiplicative actions by iteration, and adding iteration counts composes the iterates. See `tests/GapImagesOfIteratedActionConstruction`. |
+| `Let $D$ be a ring quotient representative diagram.` | Representatives for the quotient of a ring by a relation multiply and add by taking the classes of their products and sums. See `tests/GapImagesOfQuotientRepresentatives`. |
+| `Let $D$ be a short complex homotopy comparison diagram.` | Two maps of short complexes inverse up to homotopy induce a homotopy equivalence whose composite with the inverse acts identically on homology. See `tests/GapImagesOfShortHomotopyEquivalence`. |
+| `Let $D$ be a topological module forgetful diagram.` | A topological additive group with continuous module action gives a topological module object whose image under the forgetful functor is the original module object. See `tests/GapImagesOfTopologicalModuleAssembly`. |
+| `Let $D$ be a tensor differential parity diagram.` | A multiplicative sign assignment on an additive complex shape compatible with translations gives tensor signs that reverse along translated arrows. See `tests/GapImagesOfTensorSignsAssembly`. |
+| `Let $D$ be a paired homology presentation diagram.` | Compatible left and right homology data and their comparison isomorphism yield homology data whose canonical composite agrees with the map through the middle object. See `tests/GapImagesOfHomologyDataAssembly`. |
+| `Let $D$ be a short complex splitting diagram.` | A splitting of a short complex by a retraction and a section makes the induced projection onto the first summand idempotent. See `tests/GapImagesOfShortSplittingAssembly`. |
+| `Let $D$ be a quadratic module comparison diagram.` | Two modules with quadratic forms yield quadratic module objects, and a linear isometry induces a morphism preserving the value of the form. See `tests/GapImagesOfQuadraticCategoryAssembly`. |
+| `Let $D$ be a semilinear Frobenius diagram.` | An invertible Frobenius semilinear map on a vector space over the fraction field of Witt vectors defines an isocrystal, whose inverse Frobenius recovers each vector from its image. See `tests/GapImagesOfWittIsocrystalAssembly`. |
+| `Let $D$ be an isocrystal equivariance diagram.` | A linear equivalence commuting with Frobenius defines an isocrystal equivalence whose underlying morphism is Frobenius equivariant. See `tests/GapImagesOfWittIsocrystalEquivalence`. |
+| `Let $D$ be a maximal prime power subgroup diagram.` | In a finite group a subgroup maximal among those of order a power of the chosen prime gives a Sylow subgroup, and containment in a larger subgroup of this kind forces equality. See `tests/GapImagesOfSylowAssembly`. |
+| `Let $D$ be a local subring diagram.` | In the local subring obtained from a subring with a local ring structure, each element or its complement to one is a unit. See `tests/GapImagesOfLocalSubringAssembly`. |
+| `Let $D$ be a Witt coefficient comparison diagram.` | Two Witt vectors built from coefficient sequences are equal exactly when their coefficients agree at every index. See `tests/GapImagesOfWittCoefficientAssembly`. |
+| `Let $D$ be a constructible prime locus diagram.` | A finite family and an excluded element describe the basic constructible locus of prime ideals containing every member of the family but omitting the excluded element. See `tests/GapImagesOfBasicConstructibleAssembly`. |
+| `Let $D$ be an algebra extension comparison diagram.` | A ring map between two extensions over the same base and quotient, compatible with the structure maps, defines a morphism commuting with projection to the quotient. See `tests/GapImagesOfExtensionComparison`. |
+| `Let $D$ be a polynomial generator lifting diagram.` | A family of algebra elements with polynomial lifts for every element and the matching algebra structure gives a generating system whose lift evaluates back to the original element. See `tests/GapImagesOfAlgebraGeneratorAssembly`. |
+| `Let $D$ be a submersive algebra presentation diagram.` | An injection of relation indices into generator indices with invertible Jacobian gives a submersive presentation in which equal selected variables determine equal relation indices. See `tests/GapImagesOfSubmersiveAssembly`. |
+| `Let $D$ be a Smith basis comparison diagram.` | When submodule basis vectors are scalar multiples of distinct ambient basis vectors, their Smith normal form reads each diagonal factor as the corresponding ambient coordinate. See `tests/GapImagesOfSmithCoordinates`. |
+| `Let $D$ be an anchor compatible Lie map diagram.` | A Lie map that intertwines scalar multiplication and the anchor action over a map of algebras gives a Lie–Rinehart morphism with the expected anchor action. See `tests/GapImagesOfLieRinehartMorphism`. |
+| `Let $D$ be a Lie algebra exact sequence diagram.` | A short exact sequence of Lie algebras gives an extension for which the quotient projection kills the image of the inclusion. See `tests/GapImagesOfLieExtensionAssembly`. |
+| `Let $D$ be a group like coalgebra element diagram.` | An element with counit one and comultiplication its tensor square gives a group-like element satisfying both identities. See `tests/GapImagesOfGrouplikeAssembly`. |
+| `Let $D$ be an antipode convolution diagram.` | A linear antipode satisfying both convolution identities endows a bialgebra with a Hopf structure whose two contractions agree on every element. See `tests/GapImagesOfHopfAssembly`. |
+| `Let $D$ be a finite comultiplication expansion.` | A finite sum of pure tensors equal to a comultiplication gives a representation of it, whose index set and tensor factors reconstruct the comultiplication. See `tests/GapImagesOfCoalgebraDecomposition`. |
+| `Let $D$ be a coassociative comultiplication diagram.` | A coassociative linear comultiplication with a counit satisfying both contractions defines a coalgebra, and contraction on the left gives the tensor of the unit and the chosen vector. See `tests/GapImagesOfCoalgebraAssembly`. |
+| `Let $D$ be a short complex comparison diagram.` | Three component maps with two commuting squares define a morphism of short complexes, and the composite through its middle map is zero. See `tests/GapImagesOfShortChainAssembly`. |
 | `multivariate position profile` | A multivariate polynomial functor is specified by shapes and positions of each input sort. See `tests/GapPolynomialFunctorPositions`. |
 | `marked power set basis` | With all subsets as a basis, intersection refines any two basic neighborhoods. The index of a basic set is the set itself. See `tests/GapPowersetTopologyBases`. |
 | `single filter generator` | A single subset gives a filter base with just one index. Its distinguished basic set is the original generator. See `tests/GapPrincipalFilterBases`. |
@@ -552,41 +556,41 @@ of `vocab=math`: an article names it, `\usepackage[vocab=types]{leanify}`.
 | `indexed prototile system` | An indexed protoset records the given prototile at each index. It does not assert that these tiles cover the space. See `tests/GapTileFamilyIndexing`. |
 | `triangular incidence kernel` | Integer kernels vanishing off the order relation give incidence functions without changing any entry. See `tests/GapIncidenceKernelEntries`. |
 | `ordered pair of distinct marked points` | Two distinguished points must be distinct and their order matters. See `tests/GapDistinguishedPairCoordinates`. |
-| `Let $D$ be a reduced word pair from distinct boundary factors.` | Concatenating nonempty reduced words in a monoid coproduct preserves their lists of tagged letters when the two factors at the join differ. See `tests/GapImagesOfChainMapAssembly`. |
-| `Let $D$ be a reduced word pair from distinct boundary factors.` | Concatenating nonempty reduced words in a monoid coproduct preserves their lists of tagged letters when the two factors at the join differ. See `tests/GapImagesOfChainSignsAssembly`. |
-| `Let $D$ be a reduced word pair from distinct boundary factors.` | Concatenating nonempty reduced words in a monoid coproduct preserves their lists of tagged letters when the two factors at the join differ. See `tests/GapImagesOfChainShapeAssembly`. |
-| `Let $D$ be a reduced word pair from distinct boundary factors.` | Concatenating nonempty reduced words in a monoid coproduct preserves their lists of tagged letters when the two factors at the join differ. See `tests/GapImagesOfLieAdmissibleScalarAssembly`. |
-| `Let $D$ be a reduced word pair from distinct boundary factors.` | Concatenating nonempty reduced words in a monoid coproduct preserves their lists of tagged letters when the two factors at the join differ. See `tests/GapImagesOfRightPreLieScalarAssembly`. |
-| `Let $D$ be a reduced word pair from distinct boundary factors.` | Concatenating nonempty reduced words in a monoid coproduct preserves their lists of tagged letters when the two factors at the join differ. See `tests/GapImagesOfLeftPreLieScalarAssembly`. |
-| `Let $D$ be a reduced word pair from distinct boundary factors.` | Concatenating nonempty reduced words in a monoid coproduct preserves their lists of tagged letters when the two factors at the join differ. See `tests/GapImagesOfCommIdempotentAssembly`. |
-| `Let $D$ be a reduced word pair from distinct boundary factors.` | Concatenating nonempty reduced words in a monoid coproduct preserves their lists of tagged letters when the two factors at the join differ. See `tests/GapImagesOfIdempotentAssembly`. |
-| `Let $D$ be a reduced word pair from distinct boundary factors.` | Concatenating nonempty reduced words in a monoid coproduct preserves their lists of tagged letters when the two factors at the join differ. See `tests/GapImagesOfCommutativeSubtractionAssembly`. |
-| `Let $D$ be a reduced word pair from distinct boundary factors.` | Concatenating nonempty reduced words in a monoid coproduct preserves their lists of tagged letters when the two factors at the join differ. See `tests/GapImagesOfCommutativeDivisionAssembly`. |
-| `Let $D$ be a reduced word pair from distinct boundary factors.` | Concatenating nonempty reduced words in a monoid coproduct preserves their lists of tagged letters when the two factors at the join differ. See `tests/GapImagesOfIntegralMultipleAssembly`. |
-| `Let $D$ be a reduced word pair from distinct boundary factors.` | Concatenating nonempty reduced words in a monoid coproduct preserves their lists of tagged letters when the two factors at the join differ. See `tests/GapImagesOfIntegralPowerAssembly`. |
-| `Let $D$ be a reduced word pair from distinct boundary factors.` | Concatenating nonempty reduced words in a monoid coproduct preserves their lists of tagged letters when the two factors at the join differ. See `tests/GapImagesOfAbsorbingSemigroupConstruction`. |
-| `Let $D$ be a reduced word pair from distinct boundary factors.` | Concatenating nonempty reduced words in a monoid coproduct preserves their lists of tagged letters when the two factors at the join differ. See `tests/GapImagesOfZeroNegationConstruction`. |
-| `Let $D$ be a reduced word pair from distinct boundary factors.` | Concatenating nonempty reduced words in a monoid coproduct preserves their lists of tagged letters when the two factors at the join differ. See `tests/GapImagesOfClosedInverseConstruction`. |
-| `Let $D$ be a reduced word pair from distinct boundary factors.` | Concatenating nonempty reduced words in a monoid coproduct preserves their lists of tagged letters when the two factors at the join differ. See `tests/GapImagesOfDoubleNegationConstruction`. |
-| `Let $D$ be a reduced word pair from distinct boundary factors.` | Concatenating nonempty reduced words in a monoid coproduct preserves their lists of tagged letters when the two factors at the join differ. See `tests/GapImagesOfAddCancelCommutativeConstruction`. |
-| `Let $D$ be a reduced word pair from distinct boundary factors.` | Concatenating nonempty reduced words in a monoid coproduct preserves their lists of tagged letters when the two factors at the join differ. See `tests/GapImagesOfCancelCommutativeConstruction`. |
-| `Let $D$ be a reduced word pair from distinct boundary factors.` | Concatenating nonempty reduced words in a monoid coproduct preserves their lists of tagged letters when the two factors at the join differ. See `tests/GapImagesOfAddCancelMonoidConstruction`. |
-| `Let $D$ be a reduced word pair from distinct boundary factors.` | Concatenating nonempty reduced words in a monoid coproduct preserves their lists of tagged letters when the two factors at the join differ. See `tests/GapImagesOfCancelMonoidConstruction`. |
+| `Let $D$ be a chain differential comparison diagram.` | A collection of component maps commuting with differentials defines a chain map whose square at the indicated arrow commutes. See `tests/GapImagesOfChainMapAssembly`. |
+| `Let $D$ be a chain parity diagram.` | A sign assignment reversing along differentials defines Euler characteristic signs, and the sign returns to its original value after two arrows. See `tests/GapImagesOfChainSignsAssembly`. |
+| `Let $D$ be a chain shape embedding diagram.` | A relation with unique incoming and outgoing neighbors defines a complex shape, and an injective map preserving its arrows induces an embedding preserving each specified arrow. See `tests/GapImagesOfChainShapeAssembly`. |
+| `Let $D$ be a Lie admissible scalar diagram.` | The Lie admissible associator identity and compatible scalar multiplication give a commutator bracket satisfying Jacobi and compatible with scaling. See `tests/GapImagesOfLieAdmissibleScalarAssembly`. |
+| `Let $D$ be a right pre Lie scalar diagram.` | The right pre-Lie associator identity and compatible scalar multiplication give a commutator bracket satisfying Jacobi and compatible with scaling. See `tests/GapImagesOfRightPreLieScalarAssembly`. |
+| `Let $D$ be a left pre Lie scalar diagram.` | The left pre-Lie associator identity and compatible scalar multiplication give a commutator bracket satisfying Jacobi and compatible with scaling. See `tests/GapImagesOfLeftPreLieScalarAssembly`. |
+| `Let $D$ be an idempotent commutative semiring diagram.` | A commutative semiring whose addition is the join of a semilattice with bottom gives an idempotent commutative semiring in which a repeated summand can be deleted. See `tests/GapImagesOfCommIdempotentAssembly`. |
+| `Let $D$ be an idempotent semiring diagram.` | A semiring whose addition is the join of a semilattice with bottom gives an idempotent semiring in which a repeated summand can be deleted. See `tests/GapImagesOfIdempotentAssembly`. |
+| `Let $D$ be a commutative subtraction law diagram.` | An involutive negation reversing sums and recovering right negatives defines a subtraction monoid, and commutativity makes negation additive. See `tests/GapImagesOfCommutativeSubtractionAssembly`. |
+| `Let $D$ be a commutative division law diagram.` | A monoid with total division whose involutive inverse reverses products and recovers right inverses defines a division monoid, and commutativity makes inversion multiplicative. See `tests/GapImagesOfCommutativeDivisionAssembly`. |
+| `Let $D$ be a zero preserving subtraction monoid diagram.` | An additive monoid with subtraction defined by negation, recursive integer multiples and negation fixing zero preserves each element upon subtracting its zeroth multiple. See `tests/GapImagesOfIntegralMultipleAssembly`. |
+| `Let $D$ be an unit preserving division monoid diagram.` | A monoid with total division defined by its inverse operation, recursive integer powers and inversion fixing the unit preserves each element upon division by its zeroth power. See `tests/GapImagesOfIntegralPowerAssembly`. |
+| `Let $D$ be an absorbing semigroup diagram.` | A semigroup with an absorbing zero has the property that an element annihilating another also annihilates each right multiple of that element. See `tests/GapImagesOfAbsorbingSemigroupConstruction`. |
+| `Let $D$ be a zero preserving involution diagram.` | An everywhere defined involution fixing the distinguished zero takes an element to zero precisely when that element is zero. See `tests/GapImagesOfZeroNegationConstruction`. |
+| `Let $D$ be an unit preserving involution diagram.` | An everywhere defined involution fixing the distinguished unit takes an element to unit precisely when that element is unit. See `tests/GapImagesOfClosedInverseConstruction`. |
+| `Let $D$ be a sign distribution diagram.` | An involutive negation distributing across either factor of a product gives the same product after changing both signs. See `tests/GapImagesOfDoubleNegationConstruction`. |
+| `Let $D$ be an additive commutative cancellation diagram.` | In a commutative additive monoid left cancellation suffices to obtain a cancellative structure and right cancellation. See `tests/GapImagesOfAddCancelCommutativeConstruction`. |
+| `Let $D$ be a multiplicative commutative cancellation diagram.` | In a commutative multiplicative monoid left cancellation suffices to obtain a cancellative structure and right cancellation. See `tests/GapImagesOfCancelCommutativeConstruction`. |
+| `Let $D$ be an additive monoid cancellation diagram.` | A additive monoid with both cancellation laws gives a cancellative monoid, and cancelling common outer terms is valid even when grouped differently. See `tests/GapImagesOfAddCancelMonoidConstruction`. |
+| `Let $D$ be a multiplicative monoid cancellation diagram.` | A multiplicative monoid with both cancellation laws gives a cancellative monoid, and cancelling common outer terms is valid even when grouped differently. See `tests/GapImagesOfCancelMonoidConstruction`. |
 | `marked unit distance drawing` | A unit distance drawing is injective and realizes each edge by a pair at distance one. Nonedges are unrestricted. See `tests/GapMarkedUnitDistanceDrawings`. |
 | `independent vertex partition presentation` | Partitioning vertices into independent sets gives a graph partition with the specified parts. See `tests/GapIndependentPartFamilies`. |
 | `bounded transition run` | Iteration of a partial transition acts on optional states. Once the state is absent it remains absent. A time budget bounds the iteration count. See `tests/GapExactTransitionBudgets`. |
-| `Let $D$ be a reduced word pair from distinct boundary factors.` | Concatenating nonempty reduced words in a monoid coproduct preserves their lists of tagged letters when the two factors at the join differ. See `tests/GapImagesOfAddCancelSemigroupConstruction`. |
-| `Let $D$ be a reduced word pair from distinct boundary factors.` | Concatenating nonempty reduced words in a monoid coproduct preserves their lists of tagged letters when the two factors at the join differ. See `tests/GapImagesOfCancelSemigroupConstruction`. |
-| `Let $D$ be a reduced word pair from distinct boundary factors.` | Concatenating nonempty reduced words in a monoid coproduct preserves their lists of tagged letters when the two factors at the join differ. See `tests/GapImagesOfAlgebraPresentationAssembly`. |
-| `Let $D$ be a reduced word pair from distinct boundary factors.` | Concatenating nonempty reduced words in a monoid coproduct preserves their lists of tagged letters when the two factors at the join differ. See `tests/GapImagesOfGeneratorComparison`. |
-| `Let $D$ be a reduced word pair from distinct boundary factors.` | Concatenating nonempty reduced words in a monoid coproduct preserves their lists of tagged letters when the two factors at the join differ. See `tests/GapImagesOfAlgebraExtensionAssembly`. |
-| `Let $D$ be a reduced word pair from distinct boundary factors.` | Concatenating nonempty reduced words in a monoid coproduct preserves their lists of tagged letters when the two factors at the join differ. See `tests/GapImagesOfLieRinehartSubobject`. |
-| `Let $D$ be a reduced word pair from distinct boundary factors.` | Concatenating nonempty reduced words in a monoid coproduct preserves their lists of tagged letters when the two factors at the join differ. See `tests/GapImagesOfContinuousIntertwiner`. |
-| `Let $D$ be a reduced word pair from distinct boundary factors.` | Concatenating nonempty reduced words in a monoid coproduct preserves their lists of tagged letters when the two factors at the join differ. See `tests/GapImagesOfRepresentationAssembly`. |
-| `Let $D$ be a reduced word pair from distinct boundary factors.` | Concatenating nonempty reduced words in a monoid coproduct preserves their lists of tagged letters when the two factors at the join differ. See `tests/GapImagesOfAddLocalizationAssembly`. |
-| `Let $D$ be a reduced word pair from distinct boundary factors.` | Concatenating nonempty reduced words in a monoid coproduct preserves their lists of tagged letters when the two factors at the join differ. See `tests/GapImagesOfLocalizationAssembly`. |
-| `Let $D$ be a reduced word pair from distinct boundary factors.` | Concatenating nonempty reduced words in a monoid coproduct preserves their lists of tagged letters when the two factors at the join differ. See `tests/GapImagesOfFieldLiftAssembly`. |
-| `Let $D$ be a reduced word pair from distinct boundary factors.` | Concatenating nonempty reduced words in a monoid coproduct preserves their lists of tagged letters when the two factors at the join differ. See `tests/GapImagesOfGaloisAssembly`. |
+| `Let $D$ be an additive semigroup cancellation diagram.` | Combining left and right cancellation in a additive semigroup makes equality between two expressions with the same outer terms equivalent to equality of their middle terms. See `tests/GapImagesOfAddCancelSemigroupConstruction`. |
+| `Let $D$ be a multiplicative semigroup cancellation diagram.` | Combining left and right cancellation in a multiplicative semigroup makes equality between two expressions with the same outer terms equivalent to equality of their middle terms. See `tests/GapImagesOfCancelSemigroupConstruction`. |
+| `Let $D$ be an algebra relations diagram.` | A generating system with relations generating the evaluation kernel gives an algebra presentation whose relations all belong to that kernel. See `tests/GapImagesOfAlgebraPresentationAssembly`. |
+| `Let $D$ be an algebra generator comparison diagram.` | Choosing a polynomial in the second generating system for every element of the first gives a map of generating systems compatible with evaluation. See `tests/GapImagesOfGeneratorComparison`. |
+| `Let $D$ be a split algebra extension diagram.` | A tower of commutative algebras with a set theoretic section of the upper map gives an algebra extension in which the product of chosen lifts projects to the product. See `tests/GapImagesOfAlgebraExtensionAssembly`. |
+| `Let $D$ be a bracket stable module diagram.` | A bracket stable submodule determines a Lie–Rinehart subalgebra in the sense of a submodule closed under the bracket, and contains scalar multiples of brackets. See `tests/GapImagesOfLieRinehartSubobject`. |
+| `Let $D$ be a continuous representation equivalence diagram.` | An intertwining continuous linear equivalence gives an equivalence of representations, whose inverse recovers an acted upon vector after applying the corresponding intertwiner. See `tests/GapImagesOfContinuousIntertwiner`. |
+| `Let $D$ be a continuous representation action diagram.` | A monoid homomorphism to continuous linear endomorphisms gives a representation whose action on a product is successive application. See `tests/GapImagesOfRepresentationAssembly`. |
+| `Let $D$ be an additive localization diagram.` | A additive map satisfying the localization axioms induces a localization map respecting the sum of a given element and a denominator. See `tests/GapImagesOfAddLocalizationAssembly`. |
+| `Let $D$ be a multiplicative localization diagram.` | A multiplicative map satisfying the localization axioms induces a localization map respecting the product of a given element and a denominator. See `tests/GapImagesOfLocalizationAssembly`. |
+| `Let $D$ be an intermediate field embedding diagram.` | An embedding of an intermediate field into a target algebra over the base field gives a partial extension of the base map that respects multiplication on its domain. See `tests/GapImagesOfFieldLiftAssembly`. |
+| `Let $D$ be a finite Galois intermediate field diagram.` | A finite dimensional Galois intermediate field defines a point of the finite Galois lattice whose underlying field contains the product of two elements minus the first. See `tests/GapImagesOfGaloisAssembly`. |
 | `ascending complete lattice sequence` | For an ascending sequence the chain supremum induced by a complete lattice is the indexed join. See `tests/GapLatticeChainSuprema`. |
 | `bounded join sample in a complete lattice` | A complete lattice gives the same bounds when used as a conditionally complete lattice on nonempty bounded families. See `tests/GapLatticeConditionalBounds`. |
 | `directed complete lattice sample` | Every directed family in a complete lattice keeps its supremum when only directed completeness is used. See `tests/GapLatticeDirectedSuprema`. |
@@ -603,109 +607,109 @@ of `vocab=math`: an article names it, `\usepackage[vocab=types]{leanify}`.
 | `finite bounded distributive lattice object presentation` | Forgetting a finite enumeration recovers the original bounded distributive lattice, Boolean algebra or partial order. The corresponding projection also forgets the nonemptiness proof on a finite linear order. See `tests/GapForgettingOrderEnumerations`. |
 | `bounded lattice object presentation` | A bounded lattice, bounded distributive lattice or bounded partial order built from an object and its bounds returns that object when the bounds are forgotten. See `tests/GapForgettingBundledBounds`. |
 | `lattice carrier presentation` | Bundling a lattice, distributive lattice or Heyting algebra as a category object preserves the underlying type. See `tests/GapCategoricalOrderCarriers`. |
-| `Let $D$ be a reduced word pair from distinct boundary factors.` | Concatenating nonempty reduced words in a monoid coproduct preserves their lists of tagged letters when the two factors at the join differ. See `tests/GapImagesOfProjectiveAssembly`. |
-| `Let $D$ be a reduced word pair from distinct boundary factors.` | Concatenating nonempty reduced words in a monoid coproduct preserves their lists of tagged letters when the two factors at the join differ. See `tests/GapImagesOfRingInvolutionAssembly`. |
-| `Let $D$ be a reduced word pair from distinct boundary factors.` | Concatenating nonempty reduced words in a monoid coproduct preserves their lists of tagged letters when the two factors at the join differ. See `tests/GapImagesOfValuationRingAssembly`. |
-| `Let $D$ be a reduced word pair from distinct boundary factors.` | Concatenating nonempty reduced words in a monoid coproduct preserves their lists of tagged letters when the two factors at the join differ. See `tests/GapImagesOfStarSemigroupAssembly`. |
-| `Let $D$ be a reduced word pair from distinct boundary factors.` | Concatenating nonempty reduced words in a monoid coproduct preserves their lists of tagged letters when the two factors at the join differ. See `tests/GapImagesOfAddSaturationAssembly`. |
-| `Let $D$ be a reduced word pair from distinct boundary factors.` | Concatenating nonempty reduced words in a monoid coproduct preserves their lists of tagged letters when the two factors at the join differ. See `tests/GapImagesOfSaturationAssembly`. |
-| `Let $D$ be a reduced word pair from distinct boundary factors.` | Concatenating nonempty reduced words in a monoid coproduct preserves their lists of tagged letters when the two factors at the join differ. See `tests/GapImagesOfTranslationStableSet`. |
-| `Let $D$ be a reduced word pair from distinct boundary factors.` | Concatenating nonempty reduced words in a monoid coproduct preserves their lists of tagged letters when the two factors at the join differ. See `tests/GapImagesOfTranslationRelationAssembly`. |
-| `Let $D$ be a reduced word pair from distinct boundary factors.` | Concatenating nonempty reduced words in a monoid coproduct preserves their lists of tagged letters when the two factors at the join differ. See `tests/GapImagesOfScalarRelationAssembly`. |
-| `Let $D$ be a reduced word pair from distinct boundary factors.` | Concatenating nonempty reduced words in a monoid coproduct preserves their lists of tagged letters when the two factors at the join differ. See `tests/GapImagesOfShelfAssemblyMap`. |
-| `Let $D$ be a reduced word pair from distinct boundary factors.` | Concatenating nonempty reduced words in a monoid coproduct preserves their lists of tagged letters when the two factors at the join differ. See `tests/GapImagesOfPartialLinearConstruction`. |
-| `Let $D$ be a reduced word pair from distinct boundary factors.` | Concatenating nonempty reduced words in a monoid coproduct preserves their lists of tagged letters when the two factors at the join differ. See `tests/GapImagesOfInvariantRepresentation`. |
-| `Let $D$ be a reduced word pair from distinct boundary factors.` | Concatenating nonempty reduced words in a monoid coproduct preserves their lists of tagged letters when the two factors at the join differ. See `tests/GapImagesOfTwoSidedInverse`. |
-| `Let $D$ be a reduced word pair from distinct boundary factors.` | Concatenating nonempty reduced words in a monoid coproduct preserves their lists of tagged letters when the two factors at the join differ. See `tests/GapImagesOfCommutativeZeroConstruction`. |
-| `Let $D$ be a reduced word pair from distinct boundary factors.` | Concatenating nonempty reduced words in a monoid coproduct preserves their lists of tagged letters when the two factors at the join differ. See `tests/GapImagesOfAdditiveDistribution`. |
-| `Let $D$ be a reduced word pair from distinct boundary factors.` | Concatenating nonempty reduced words in a monoid coproduct preserves their lists of tagged letters when the two factors at the join differ. See `tests/GapImagesOfBooleanConstruction`. |
-| `Let $D$ be a reduced word pair from distinct boundary factors.` | Concatenating nonempty reduced words in a monoid coproduct preserves their lists of tagged letters when the two factors at the join differ. See `tests/GapImagesOfSemiringConstruction`. |
-| `Let $D$ be a reduced word pair from distinct boundary factors.` | Concatenating nonempty reduced words in a monoid coproduct preserves their lists of tagged letters when the two factors at the join differ. See `tests/GapImagesOfMultiplicativeTorsorConstruction`. |
-| `Let $D$ be a reduced word pair from distinct boundary factors.` | Concatenating nonempty reduced words in a monoid coproduct preserves their lists of tagged letters when the two factors at the join differ. See `tests/GapImagesOfAdditiveTorsorConstruction`. |
-| `Let $D$ be a reduced word pair from distinct boundary factors.` | Concatenating nonempty reduced words in a monoid coproduct preserves their lists of tagged letters when the two factors at the join differ. See `tests/GapImagesOfCommutativeSumConstruction`. |
-| `Let $D$ be a reduced word pair from distinct boundary factors.` | Concatenating nonempty reduced words in a monoid coproduct preserves their lists of tagged letters when the two factors at the join differ. See `tests/GapImagesOfCommutativeProductConstruction`. |
-| `Let $D$ be a reduced word pair from distinct boundary factors.` | Concatenating nonempty reduced words in a monoid coproduct preserves their lists of tagged letters when the two factors at the join differ. See `tests/GapImagesOfMultipleConstruction`. |
-| `Let $D$ be a reduced word pair from distinct boundary factors.` | Concatenating nonempty reduced words in a monoid coproduct preserves their lists of tagged letters when the two factors at the join differ. See `tests/GapImagesOfPowerConstruction`. |
-| `Let $D$ be a reduced word pair from distinct boundary factors.` | Concatenating nonempty reduced words in a monoid coproduct preserves their lists of tagged letters when the two factors at the join differ. See `tests/GapImagesOfAlgebraActionConstruction`. |
-| `Let $D$ be a reduced word pair from distinct boundary factors.` | Concatenating nonempty reduced words in a monoid coproduct preserves their lists of tagged letters when the two factors at the join differ. See `tests/GapImagesOfModuleActionConstruction`. |
-| `Let $D$ be a reduced word pair from distinct boundary factors.` | Concatenating nonempty reduced words in a monoid coproduct preserves their lists of tagged letters when the two factors at the join differ. See `tests/GapImagesOfModulePresentation`. |
-| `Let $D$ be a reduced word pair from distinct boundary factors.` | Concatenating nonempty reduced words in a monoid coproduct preserves their lists of tagged letters when the two factors at the join differ. See `tests/GapImagesOfGroupPresentation`. |
-| `Let $D$ be a reduced word pair from distinct boundary factors.` | Concatenating nonempty reduced words in a monoid coproduct preserves their lists of tagged letters when the two factors at the join differ. See `tests/GapImagesOfFiniteAlgebraPresentation`. |
-| `Let $D$ be a reduced word pair from distinct boundary factors.` | Concatenating nonempty reduced words in a monoid coproduct preserves their lists of tagged letters when the two factors at the join differ. See `tests/GapImagesOfCommHopfComposition`. |
-| `Let $D$ be a reduced word pair from distinct boundary factors.` | Concatenating nonempty reduced words in a monoid coproduct preserves their lists of tagged letters when the two factors at the join differ. See `tests/GapImagesOfHopfComposition`. |
-| `Let $D$ be a reduced word pair from distinct boundary factors.` | Concatenating nonempty reduced words in a monoid coproduct preserves their lists of tagged letters when the two factors at the join differ. See `tests/GapImagesOfFiniteModulePresentation`. |
-| `Let $D$ be a reduced word pair from distinct boundary factors.` | Concatenating nonempty reduced words in a monoid coproduct preserves their lists of tagged letters when the two factors at the join differ. See `tests/GapImagesOfCoxeterAssembly`. |
-| `Let $D$ be a reduced word pair from distinct boundary factors.` | Concatenating nonempty reduced words in a monoid coproduct preserves their lists of tagged letters when the two factors at the join differ. See `tests/GapImagesOfPolynomialSequenceAssembly`. |
-| `Let $D$ be a reduced word pair from distinct boundary factors.` | Concatenating nonempty reduced words in a monoid coproduct preserves their lists of tagged letters when the two factors at the join differ. See `tests/GapImagesOfPositiveAssembly`. |
-| `Let $D$ be a reduced word pair from distinct boundary factors.` | Concatenating nonempty reduced words in a monoid coproduct preserves their lists of tagged letters when the two factors at the join differ. See `tests/GapImagesOfCentroidAssembly`. |
-| `Let $D$ be a reduced word pair from distinct boundary factors.` | Concatenating nonempty reduced words in a monoid coproduct preserves their lists of tagged letters when the two factors at the join differ. See `tests/GapImagesOfGradedAssembly`. |
-| `Let $D$ be a reduced word pair from distinct boundary factors.` | Concatenating nonempty reduced words in a monoid coproduct preserves their lists of tagged letters when the two factors at the join differ. See `tests/GapImagesOfAffineSpanAssembly`. |
-| `Let $D$ be a reduced word pair from distinct boundary factors.` | Concatenating nonempty reduced words in a monoid coproduct preserves their lists of tagged letters when the two factors at the join differ. See `tests/GapImagesOfElementaryRowOperation`. |
-| `Let $D$ be a reduced word pair from distinct boundary factors.` | Concatenating nonempty reduced words in a monoid coproduct preserves their lists of tagged letters when the two factors at the join differ. See `tests/GapImagesOfUnitalShelfAssembly`. |
-| `Let $D$ be a reduced word pair from distinct boundary factors.` | Concatenating nonempty reduced words in a monoid coproduct preserves their lists of tagged letters when the two factors at the join differ. See `tests/GapImagesOfQuandleAssembly`. |
-| `Let $D$ be a reduced word pair from distinct boundary factors.` | Concatenating nonempty reduced words in a monoid coproduct preserves their lists of tagged letters when the two factors at the join differ. See `tests/GapImagesOfPowerBasisAssembly`. |
-| `Let $D$ be a reduced word pair from distinct boundary factors.` | Concatenating nonempty reduced words in a monoid coproduct preserves their lists of tagged letters when the two factors at the join differ. See `tests/GapImagesOfMonicRootAssembly`. |
-| `Let $D$ be a reduced word pair from distinct boundary factors.` | Concatenating nonempty reduced words in a monoid coproduct preserves their lists of tagged letters when the two factors at the join differ. See `tests/GapImagesOfLieModuleAssembly`. |
-| `Let $D$ be a reduced word pair from distinct boundary factors.` | Concatenating nonempty reduced words in a monoid coproduct preserves their lists of tagged letters when the two factors at the join differ. See `tests/GapImagesOfLieBracketAssembly`. |
-| `Let $D$ be a reduced word pair from distinct boundary factors.` | Concatenating nonempty reduced words in a monoid coproduct preserves their lists of tagged letters when the two factors at the join differ. See `tests/GapImagesOfAddExtensionEquivalence`. |
-| `Let $D$ be a reduced word pair from distinct boundary factors.` | Concatenating nonempty reduced words in a monoid coproduct preserves their lists of tagged letters when the two factors at the join differ. See `tests/GapImagesOfExtensionEquivalence`. |
-| `Let $D$ be a reduced word pair from distinct boundary factors.` | Concatenating nonempty reduced words in a monoid coproduct preserves their lists of tagged letters when the two factors at the join differ. See `tests/GapImagesOfAddSplitSequence`. |
-| `Let $D$ be a reduced word pair from distinct boundary factors.` | Concatenating nonempty reduced words in a monoid coproduct preserves their lists of tagged letters when the two factors at the join differ. See `tests/GapImagesOfSplitSequence`. |
-| `Let $D$ be a reduced word pair from distinct boundary factors.` | Concatenating nonempty reduced words in a monoid coproduct preserves their lists of tagged letters when the two factors at the join differ. See `tests/GapImagesOfNormalFiniteIndexAdd`. |
-| `Let $D$ be a reduced word pair from distinct boundary factors.` | Concatenating nonempty reduced words in a monoid coproduct preserves their lists of tagged letters when the two factors at the join differ. See `tests/GapImagesOfNormalFiniteIndex`. |
-| `Let $D$ be a reduced word pair from distinct boundary factors.` | Concatenating nonempty reduced words in a monoid coproduct preserves their lists of tagged letters when the two factors at the join differ. See `tests/GapImagesOfWordConcatenation`. |
-| `Let $D$ be a reduced word pair from distinct boundary factors.` | Concatenating nonempty reduced words in a monoid coproduct preserves their lists of tagged letters when the two factors at the join differ. See `tests/GapImagesOfSemimoduleComposition`. |
-| `Let $D$ be a reduced word pair from distinct boundary factors.` | Concatenating nonempty reduced words in a monoid coproduct preserves their lists of tagged letters when the two factors at the join differ. See `tests/GapImagesOfBialgebraForgetting`. |
-| `Let $D$ be a reduced word pair from distinct boundary factors.` | Concatenating nonempty reduced words in a monoid coproduct preserves their lists of tagged letters when the two factors at the join differ. See `tests/GapImagesOfSemigroupForgetting`. |
-| `Let $D$ be a reduced word pair from distinct boundary factors.` | Concatenating nonempty reduced words in a monoid coproduct preserves their lists of tagged letters when the two factors at the join differ. See `tests/GapImagesOfAddAbelianForgetful`. |
-| `Let $D$ be a reduced word pair from distinct boundary factors.` | Concatenating nonempty reduced words in a monoid coproduct preserves their lists of tagged letters when the two factors at the join differ. See `tests/GapImagesOfAbelianForgetful`. |
-| `Let $D$ be a reduced word pair from distinct boundary factors.` | Concatenating nonempty reduced words in a monoid coproduct preserves their lists of tagged letters when the two factors at the join differ. See `tests/GapImagesOfPrimeSpectrumConversion`. |
-| `Let $D$ be a reduced word pair from distinct boundary factors.` | Concatenating nonempty reduced words in a monoid coproduct preserves their lists of tagged letters when the two factors at the join differ. See `tests/GapImagesOfPointedMonoid`. |
-| `Let $D$ be a reduced word pair from distinct boundary factors.` | Concatenating nonempty reduced words in a monoid coproduct preserves their lists of tagged letters when the two factors at the join differ. See `tests/GapImagesOfPositiveConeAssembly`. |
-| `Let $D$ be a reduced word pair from distinct boundary factors.` | Concatenating nonempty reduced words in a monoid coproduct preserves their lists of tagged letters when the two factors at the join differ. See `tests/GapImagesOfValuationConstruction`. |
-| `Let $D$ be a reduced word pair from distinct boundary factors.` | Concatenating nonempty reduced words in a monoid coproduct preserves their lists of tagged letters when the two factors at the join differ. See `tests/GapImagesOfAbsoluteValueConstruction`. |
+| `Let $D$ be a projective subspace closure diagram.` | A projective set closed under nonzero sums of representatives defines a projective subspace containing the point represented by the given nonzero sum. See `tests/GapImagesOfProjectiveAssembly`. |
+| `Let $D$ be an involutive opposite ring diagram.` | An equivalence with the opposite ring squaring to the identity defines an involution that reverses multiplication. See `tests/GapImagesOfRingInvolutionAssembly`. |
+| `Let $D$ be a valuation subring comparison diagram.` | A subring of a field containing each nonzero element or its reciprocal determines a valuation subring containing at least one of the opposite quotients of any two nonzero elements. See `tests/GapImagesOfValuationRingAssembly`. |
+| `Let $D$ be a star stable semigroup diagram.` | A subsemigroup stable under the star operation determines a star subsemigroup that contains the adjoint of each product of its elements. See `tests/GapImagesOfStarSemigroupAssembly`. |
+| `Let $D$ be a saturated additive submonoid diagram.` | Saturation gives a saturated additive submonoid in which membership of a sum is equivalent to membership of both summands. See `tests/GapImagesOfAddSaturationAssembly`. |
+| `Let $D$ be a saturated submonoid diagram.` | Saturation gives a saturated submonoid in which membership of a product is equivalent to membership of both factors. See `tests/GapImagesOfSaturationAssembly`. |
+| `Let $D$ be a translation stable set diagram.` | A set stable under translation by every element of an additive group defines a subaction, and membership is equivalent before and after each translation. See `tests/GapImagesOfTranslationStableSet`. |
+| `Let $D$ be a translation invariant equivalence diagram.` | An equivalence invariant under an additive group action gives a translation congruence, and translation both preserves and reflects equivalence. See `tests/GapImagesOfTranslationRelationAssembly`. |
+| `Let $D$ be a scalar invariant equivalence diagram.` | An equivalence invariant under the action of a group gives an action congruence, and applying any group element both preserves and reflects equivalence. See `tests/GapImagesOfScalarRelationAssembly`. |
+| `Let $D$ be a shelf homomorphism diagram.` | A function preserving the self distributive operation induces a shelf homomorphism preserving a nested pair of operations. See `tests/GapImagesOfShelfAssemblyMap`. |
+| `Let $D$ be a partial linear map diagram.` | A submodule with a linear map on it determines a partial linear map, and evaluation at a sum in its domain is additive. See `tests/GapImagesOfPartialLinearConstruction`. |
+| `Let $D$ be an invariant representation submodule diagram.` | A submodule invariant under each representation operator defines a subrepresentation stable under any two consecutive operators. See `tests/GapImagesOfInvariantRepresentation`. |
+| `Let $D$ be a two sided multiplicative inverse diagram.` | Supplying a two sided inverse makes the chosen monoid element invertible, and its inverse cancels it on the left of any product. See `tests/GapImagesOfTwoSidedInverse`. |
+| `Let $D$ be a commutative absorbing product diagram.` | A commutative monoid with absorbing zero gives a commutative monoid with zero, and multiplying a nilpotent element by another factor preserves vanishing at the given exponent. See `tests/GapImagesOfCommutativeZeroConstruction`. |
+| `Let $D$ be an additive action extension diagram.` | An additive action respecting zero and sums gives a distributive action and acts on a sum with zero by the sum of the two translated terms. See `tests/GapImagesOfAdditiveDistribution`. |
+| `Let $D$ be an idempotent ring diagram.` | A ring in which every element is multiplicatively idempotent is Boolean and therefore commutative. See `tests/GapImagesOfBooleanConstruction`. |
+| `Let $D$ be a commutative semiring extension diagram.` | Compatible commutative additive and multiplicative structures with absorbing zero, distributivity and natural casts define a commutative semiring satisfying the square of a sum formula. See `tests/GapImagesOfSemiringConstruction`. |
+| `Let $D$ be a multiplicative displacement diagram.` | An action with a displacement operation inverse to translation determines a torsor in which consecutive displacements multiply. See `tests/GapImagesOfMultiplicativeTorsorConstruction`. |
+| `Let $D$ be an additive displacement diagram.` | An additive action with a displacement operation inverse to translation determines an additive torsor in which consecutive displacements add. See `tests/GapImagesOfAdditiveTorsorConstruction`. |
+| `Let $D$ be a commutative additive identity diagram.` | Commutative addition with a two sided zero allows outer zeros to be deleted and the two terms exchanged without assuming associativity. See `tests/GapImagesOfCommutativeSumConstruction`. |
+| `Let $D$ be a commutative product diagram.` | A commutative multiplication allows reversal of products with mirrored parentheses, and associativity additionally gives exchange of adjacent factors. See `tests/GapImagesOfCommutativeProductConstruction`. |
+| `Let $D$ be a commutative monoid multiple diagram.` | An associative commutative addition with zero and recursively specified natural multiples makes a commutative additive monoid in which multiples distribute over sums. See `tests/GapImagesOfMultipleConstruction`. |
+| `Let $D$ be a commutative monoid power diagram.` | An associative commutative multiplication with unit and recursively specified powers makes a commutative monoid in which powers distribute over products. See `tests/GapImagesOfPowerConstruction`. |
+| `Let $D$ be a central scalar map diagram.` | A central ring map acting by left multiplication determines an algebra whose scalar action can move across a product. See `tests/GapImagesOfAlgebraActionConstruction`. |
+| `Let $D$ be a distributive module action diagram.` | A multiplicative action preserving zero and addition in both arguments determines a module in which a scalar sum acting on a vector sum expands into four terms. See `tests/GapImagesOfModuleActionConstruction`. |
+| `Let $D$ be a module presentation diagram.` | A system of generators and relations with a solution presenting a module yields a presentation whose structure map kills every listed relation. See `tests/GapImagesOfModulePresentation`. |
+| `Let $D$ be a group generators and relations diagram.` | When the kernel of the free group map is the normal closure of a set of relations, the induced group presentation sends each defining relation to the identity. See `tests/GapImagesOfGroupPresentation`. |
+| `Let $D$ be a finite type algebra quotient diagram.` | A polynomial ideal in finitely many variables presents an algebra of finite type, and its residue map kills precisely the elements of the defining ideal. See `tests/GapImagesOfFiniteAlgebraPresentation`. |
+| `Let $D$ be a commutative Hopf algebra composition diagram.` | In the category of commutative Hopf algebras, composing the morphisms induced by two bialgebra maps gives their successive application. See `tests/GapImagesOfCommHopfComposition`. |
+| `Let $D$ be a Hopf algebra composition diagram.` | In the category of Hopf algebras, composing the morphisms induced by two bialgebra maps gives their successive application. See `tests/GapImagesOfHopfComposition`. |
+| `Let $D$ be a finite free module quotient diagram.` | A submodule of a finite free module presents a finitely generated module, and a vector vanishes in that presentation exactly when it belongs to the defining submodule. See `tests/GapImagesOfFiniteModulePresentation`. |
+| `Let $D$ be a Coxeter matrix realization diagram.` | A symmetric matrix with diagonal one and off diagonal entries distinct from one defines a Coxeter matrix, and realizing its group by an isomorphism gives simple generators squaring to the identity. See `tests/GapImagesOfCoxeterAssembly`. |
+| `Let $D$ be a degree indexed polynomial diagram.` | Polynomials of successive exact degrees form a polynomial sequence with no zero entry. See `tests/GapImagesOfPolynomialSequenceAssembly`. |
+| `Let $D$ be an order preserving linear map diagram.` | A monotone linear map defines a positive linear map and therefore takes each nonnegative vector to a nonnegative vector. See `tests/GapImagesOfPositiveAssembly`. |
+| `Let $D$ be a centroid multiplier diagram.` | An additive map respecting left and right multiplication defines a centroid element that can move between the two factors of a product. See `tests/GapImagesOfCentroidAssembly`. |
+| `Let $D$ be a grading preserving algebra map diagram.` | An algebra map preserving each homogeneous part defines a graded algebra map agreeing with the graded ring map on every homogeneous element. See `tests/GapImagesOfGradedAssembly`. |
+| `Let $D$ be an affine spanning set diagram.` | An affine independent spanning parametrization defines an affine basis, and any set closed under affine combinations and containing all those basis points contains every point. See `tests/GapImagesOfAffineSpanAssembly`. |
+| `Let $D$ be an elementary row addition diagram.` | Distinct row indices and a scalar specify an elementary transvection, whose matrix has determinant one. See `tests/GapImagesOfElementaryRowOperation`. |
+| `Let $D$ be an unital shelf diagram.` | A self distributive operation with a two sided unit defines a unital shelf and hence is idempotent on the diagonal. See `tests/GapImagesOfUnitalShelfAssembly`. |
+| `Let $D$ be an invertible idempotent shelf diagram.` | An idempotent self distributive operation with invertible left translations defines a quandle whose inverse action also fixes each element on the diagonal. See `tests/GapImagesOfQuandleAssembly`. |
+| `Let $D$ be a power basis construction diagram.` | When basis vectors are successive powers of a generator, the resulting power basis gives coordinate one at the index of the corresponding power. See `tests/GapImagesOfPowerBasisAssembly`. |
+| `Let $D$ be a monic polynomial quotient diagram.` | A surjective polynomial algebra map whose kernel is generated by a monic polynomial presents the algebra by adjoining a root and kills the defining polynomial. See `tests/GapImagesOfMonicRootAssembly`. |
+| `Let $D$ be a Lie module identity diagram.` | A biadditive action satisfying the Lie module identity represents a bracket by the commutator of its two actions. See `tests/GapImagesOfLieModuleAssembly`. |
+| `Let $D$ be a bilinear Lie bracket diagram.` | An alternating biadditive bracket satisfying Jacobi and compatible with scaling in the second argument defines a Lie algebra with scaling also in the first argument. See `tests/GapImagesOfLieBracketAssembly`. |
+| `Let $D$ be an additive extension equivalence diagram.` | An isomorphism of middle groups commuting with both end maps yields an equivalence of additive group extensions that preserves the projection of each embedded element. See `tests/GapImagesOfAddExtensionEquivalence`. |
+| `Let $D$ be a multiplicative extension equivalence diagram.` | An isomorphism of middle groups commuting with both end maps yields an equivalence of multiplicative group extensions that preserves the projection of each embedded element. See `tests/GapImagesOfExtensionEquivalence`. |
+| `Let $D$ be an additive split extension diagram.` | A short exact sequence of groups written additively and a homomorphic section yield a group extension and splitting compatible with the group operation, and projecting the section recovers each element. See `tests/GapImagesOfAddSplitSequence`. |
+| `Let $D$ be a multiplicative split extension diagram.` | A short exact sequence of groups written multiplicatively and a homomorphic section yield a group extension and splitting compatible with the group operation, and projecting the section recovers each element. See `tests/GapImagesOfSplitSequence`. |
+| `Let $D$ be a finite index normal additive subgroup diagram.` | An additive normal subgroup of finite index is closed under additive conjugation when viewed as a finite index normal subgroup. See `tests/GapImagesOfNormalFiniteIndexAdd`. |
+| `Let $D$ be a finite index normal subgroup diagram.` | A normal subgroup of finite index is closed under conjugation when viewed as a finite index normal subgroup. See `tests/GapImagesOfNormalFiniteIndex`. |
+| `Let $D$ be a nonempty word concatenation diagram.` | Writing each nonempty word as its first letter followed by a list, multiplication or addition in the corresponding free semigroup concatenates the words. See `tests/GapImagesOfWordConcatenation`. |
+| `Let $D$ be a semimodule morphism composition diagram.` | Composition of semimodule morphisms built from two linear maps acts by successive application of the maps. See `tests/GapImagesOfSemimoduleComposition`. |
+| `Let $D$ be a bialgebra forgetful diagram.` | Forgetting multiplication in the category of bialgebras gives the underlying coalgebra object and on morphisms agrees with the underlying coalgebra homomorphism. See `tests/GapImagesOfBialgebraForgetting`. |
+| `Let $D$ be a semigroup forgetful diagram.` | For multiplicative and additive semigroups the forgetful functors return the magma objects built from the given operations. See `tests/GapImagesOfSemigroupForgetting`. |
+| `Let $D$ be an additive forgetful functor diagram.` | For a finite abelian group written additively, forgetting commutativity or finiteness and then inverses gives the same monoid object as directly bundling the underlying monoid. See `tests/GapImagesOfAddAbelianForgetful`. |
+| `Let $D$ be a multiplicative forgetful functor diagram.` | For a finite abelian group written multiplicatively, forgetting commutativity or finiteness and then inverses gives the same monoid object as directly bundling the underlying monoid. See `tests/GapImagesOfAbelianForgetful`. |
+| `Let $D$ be a nonzero maximal ideal diagram.` | A nonzero maximal ideal also supplies a nonzero prime ideal, so membership of a product at the maximal spectrum point forces membership of a factor at the corresponding nonzero prime. See `tests/GapImagesOfPrimeSpectrumConversion`. |
+| `Let $D$ be a pointed submonoid diagram.` | A submonoid of a commutative group meeting its inverse only at the identity defines a cone whose quotient comparison is antisymmetric. See `tests/GapImagesOfPointedMonoid`. |
+| `Let $D$ be a pointed ring preordering diagram.` | A pointed subsemiring containing every square but excluding negative one gives a preordering and compatible ring and additive cones whose opposite elements must vanish. See `tests/GapImagesOfPositiveConeAssembly`. |
+| `Let $D$ be an ultrametric valuation diagram.` | A multiplicative map with zero satisfying the ultrametric inequality defines a valuation whose value on a doubled product is bounded by the product of the values. See `tests/GapImagesOfValuationConstruction`. |
+| `Let $D$ be an absolute value construction diagram.` | A nonnegative multiplicative map satisfying definiteness and the triangle inequality gives an absolute value bounded on the double of a product by twice the product of the values. See `tests/GapImagesOfAbsoluteValueConstruction`. |
 | `slash invariant function presentation` | A function invariant under the weight action gives a slash invariant form with unchanged values. A bounding sieve and a real level at least one specify a Selberg sieve. See `tests/GapInvariantFunctionsAndSieveLevels`. |
 | `slash action coefficient monoid` | The trivial slash action fixes all coefficients. For a slash invariant form, holomorphy and boundedness at the cusps give a modular form with the original values. Vanishing at the cusps gives a cusp form. See `tests/GapModularFormCriteria`. |
 | `character defining homomorphism` | A monoid homomorphism vanishing on nonunits gives a multiplicative character. Recording the cyclotomic index and primitivity of an additive character preserves each value. See `tests/GapCharacterPresentations`. |
-| `Let $D$ be a reduced word pair from distinct boundary factors.` | Concatenating nonempty reduced words in a monoid coproduct preserves their lists of tagged letters when the two factors at the join differ. See `tests/GapImagesOfCharacterAssembly`. |
-| `Let $D$ be a reduced word pair from distinct boundary factors.` | Concatenating nonempty reduced words in a monoid coproduct preserves their lists of tagged letters when the two factors at the join differ. See `tests/GapImagesOfTranslationAssembly`. |
-| `Let $D$ be a reduced word pair from distinct boundary factors.` | Concatenating nonempty reduced words in a monoid coproduct preserves their lists of tagged letters when the two factors at the join differ. See `tests/GapImagesOfSemiringActions`. |
-| `Let $D$ be a reduced word pair from distinct boundary factors.` | Concatenating nonempty reduced words in a monoid coproduct preserves their lists of tagged letters when the two factors at the join differ. See `tests/GapImagesOfActionDistribution`. |
-| `Let $D$ be a reduced word pair from distinct boundary factors.` | Concatenating nonempty reduced words in a monoid coproduct preserves their lists of tagged letters when the two factors at the join differ. See `tests/GapImagesOfActionWithAbsorption`. |
-| `Let $D$ be a reduced word pair from distinct boundary factors.` | Concatenating nonempty reduced words in a monoid coproduct preserves their lists of tagged letters when the two factors at the join differ. See `tests/GapImagesOfDistributiveExpansion`. |
-| `Let $D$ be a reduced word pair from distinct boundary factors.` | Concatenating nonempty reduced words in a monoid coproduct preserves their lists of tagged letters when the two factors at the join differ. See `tests/GapImagesOfAdditiveRearrangement`. |
-| `Let $D$ be a reduced word pair from distinct boundary factors.` | Concatenating nonempty reduced words in a monoid coproduct preserves their lists of tagged letters when the two factors at the join differ. See `tests/GapImagesOfMonoidAbsorption`. |
-| `Let $D$ be a reduced word pair from distinct boundary factors.` | Concatenating nonempty reduced words in a monoid coproduct preserves their lists of tagged letters when the two factors at the join differ. See `tests/GapImagesOfAbsorbingMultiplication`. |
-| `Let $D$ be a reduced word pair from distinct boundary factors.` | Concatenating nonempty reduced words in a monoid coproduct preserves their lists of tagged letters when the two factors at the join differ. See `tests/GapImagesOfCommutativeAdditiveGroups`. |
-| `Let $D$ be a reduced word pair from distinct boundary factors.` | Concatenating nonempty reduced words in a monoid coproduct preserves their lists of tagged letters when the two factors at the join differ. See `tests/GapImagesOfCommutativeGroups`. |
-| `Let $D$ be a reduced word pair from distinct boundary factors.` | Concatenating nonempty reduced words in a monoid coproduct preserves their lists of tagged letters when the two factors at the join differ. See `tests/GapImagesOfStarConstruction`. |
-| `Let $D$ be a reduced word pair from distinct boundary factors.` | Concatenating nonempty reduced words in a monoid coproduct preserves their lists of tagged letters when the two factors at the join differ. See `tests/GapImagesOfCommutativeAssociationGroup`. |
-| `Let $D$ be a reduced word pair from distinct boundary factors.` | Concatenating nonempty reduced words in a monoid coproduct preserves their lists of tagged letters when the two factors at the join differ. See `tests/GapImagesOfCommutativeAssociationMonoid`. |
-| `Let $D$ be a reduced word pair from distinct boundary factors.` | Concatenating nonempty reduced words in a monoid coproduct preserves their lists of tagged letters when the two factors at the join differ. See `tests/GapImagesOfCommutativeDistributionGroup`. |
-| `Let $D$ be a reduced word pair from distinct boundary factors.` | Concatenating nonempty reduced words in a monoid coproduct preserves their lists of tagged letters when the two factors at the join differ. See `tests/GapImagesOfCommutativeDistributionMonoid`. |
-| `Let $D$ be a reduced word pair from distinct boundary factors.` | Concatenating nonempty reduced words in a monoid coproduct preserves their lists of tagged letters when the two factors at the join differ. See `tests/GapImagesOfAlternatingAssembly`. |
-| `Let $D$ be a reduced word pair from distinct boundary factors.` | Concatenating nonempty reduced words in a monoid coproduct preserves their lists of tagged letters when the two factors at the join differ. See `tests/GapImagesOfQuadraticAssembly`. |
-| `Let $D$ be a reduced word pair from distinct boundary factors.` | Concatenating nonempty reduced words in a monoid coproduct preserves their lists of tagged letters when the two factors at the join differ. See `tests/GapImagesOfBialgebraAssembly`. |
-| `Let $D$ be a reduced word pair from distinct boundary factors.` | Concatenating nonempty reduced words in a monoid coproduct preserves their lists of tagged letters when the two factors at the join differ. See `tests/GapImagesOfQuadraticIsometry`. |
-| `Let $D$ be a reduced word pair from distinct boundary factors.` | Concatenating nonempty reduced words in a monoid coproduct preserves their lists of tagged letters when the two factors at the join differ. See `tests/GapImagesOfBilinearIsometry`. |
-| `Let $D$ be a reduced word pair from distinct boundary factors.` | Concatenating nonempty reduced words in a monoid coproduct preserves their lists of tagged letters when the two factors at the join differ. See `tests/GapImagesOfCongruenceAssembly`. |
-| `Let $D$ be a reduced word pair from distinct boundary factors.` | Concatenating nonempty reduced words in a monoid coproduct preserves their lists of tagged letters when the two factors at the join differ. See `tests/GapImagesOfSquareDerivative`. |
-| `Let $D$ be a reduced word pair from distinct boundary factors.` | Concatenating nonempty reduced words in a monoid coproduct preserves their lists of tagged letters when the two factors at the join differ. See `tests/GapImagesOfLieLeibniz`. |
-| `Let $D$ be a reduced word pair from distinct boundary factors.` | Concatenating nonempty reduced words in a monoid coproduct preserves their lists of tagged letters when the two factors at the join differ. See `tests/GapImagesOfLieInverse`. |
-| `Let $D$ be a reduced word pair from distinct boundary factors.` | Concatenating nonempty reduced words in a monoid coproduct preserves their lists of tagged letters when the two factors at the join differ. See `tests/GapImagesOfAdjointModuleEquivalence`. |
-| `Let $D$ be a reduced word pair from distinct boundary factors.` | Concatenating nonempty reduced words in a monoid coproduct preserves their lists of tagged letters when the two factors at the join differ. See `tests/GapImagesOfStarWithoutUnit`. |
-| `Let $D$ be a reduced word pair from distinct boundary factors.` | Concatenating nonempty reduced words in a monoid coproduct preserves their lists of tagged letters when the two factors at the join differ. See `tests/GapImagesOfStarMorphism`. |
-| `Let $D$ be a reduced word pair from distinct boundary factors.` | Concatenating nonempty reduced words in a monoid coproduct preserves their lists of tagged letters when the two factors at the join differ. See `tests/GapImagesOfStarEquivalence`. |
-| `Let $D$ be a reduced word pair from distinct boundary factors.` | Concatenating nonempty reduced words in a monoid coproduct preserves their lists of tagged letters when the two factors at the join differ. See `tests/GapImagesOfAssembledIntertwiner`. |
-| `Let $D$ be a reduced word pair from distinct boundary factors.` | Concatenating nonempty reduced words in a monoid coproduct preserves their lists of tagged letters when the two factors at the join differ. See `tests/GapImagesOfAdjointStability`. |
-| `Let $D$ be a reduced word pair from distinct boundary factors.` | Concatenating nonempty reduced words in a monoid coproduct preserves their lists of tagged letters when the two factors at the join differ. See `tests/GapImagesOfClosedStarCarrier`. |
-| `Let $D$ be a reduced word pair from distinct boundary factors.` | Concatenating nonempty reduced words in a monoid coproduct preserves their lists of tagged letters when the two factors at the join differ. See `tests/GapImagesOfClosedNonunitalCarrier`. |
-| `Let $D$ be a reduced word pair from distinct boundary factors.` | Concatenating nonempty reduced words in a monoid coproduct preserves their lists of tagged letters when the two factors at the join differ. See `tests/GapImagesOfStableAdditiveCarrier`. |
-| `Let $D$ be a reduced word pair from distinct boundary factors.` | Concatenating nonempty reduced words in a monoid coproduct preserves their lists of tagged letters when the two factors at the join differ. See `tests/GapImagesOfEquivariantSemiring`. |
-| `Let $D$ be a reduced word pair from distinct boundary factors.` | Concatenating nonempty reduced words in a monoid coproduct preserves their lists of tagged letters when the two factors at the join differ. See `tests/GapImagesOfAffineAssembly`. |
-| `Let $D$ be a reduced word pair from distinct boundary factors.` | Concatenating nonempty reduced words in a monoid coproduct preserves their lists of tagged letters when the two factors at the join differ. See `tests/GapImagesOfOrderedZeroProduct`. |
-| `Let $D$ be a reduced word pair from distinct boundary factors.` | Concatenating nonempty reduced words in a monoid coproduct preserves their lists of tagged letters when the two factors at the join differ. See `tests/GapImagesOfOrderedRingMorphism`. |
-| `Let $D$ be a reduced word pair from distinct boundary factors.` | Concatenating nonempty reduced words in a monoid coproduct preserves their lists of tagged letters when the two factors at the join differ. See `tests/GapImagesOfOrderedRingIsomorphism`. |
+| `Let $D$ be an additive character construction.` | An exponential map from an additive monoid taking zero to one gives an additive character whose value on a doubled argument is the square of the value. See `tests/GapImagesOfCharacterAssembly`. |
+| `Let $D$ be a translation intertwining diagram.` | A bijection intertwining two translations gives a translation map and equivalence whose inverse carries the translated image to the translated input. See `tests/GapImagesOfTranslationAssembly`. |
+| `Let $D$ be a semiring action extension diagram.` | A distributive monoid action preserving the unit and multiplication acts both multiplicatively and by semiring endomorphisms on products and sums. See `tests/GapImagesOfSemiringActions`. |
+| `Let $D$ be a scalar distribution diagram.` | Scalar multiplication preserving zero and addition gives a distributive scalar action and distributes over sums with a zero term. See `tests/GapImagesOfActionDistribution`. |
+| `Let $D$ be an absorbing monoid action diagram.` | A multiplicatively compatible scalar action with identity and two absorbing zero laws produces an action with zero whose iterates vanish at a zero scalar. See `tests/GapImagesOfActionWithAbsorption`. |
+| `Let $D$ be a distributive multiplication diagram.` | Two sided distributivity expands a product of sums without assuming associativity or commutativity of addition. See `tests/GapImagesOfDistributiveExpansion`. |
+| `Let $D$ be a commutative addition diagram.` | An associative commutative addition makes a commutative semigroup in which adjacent summands can be exchanged. See `tests/GapImagesOfAdditiveRearrangement`. |
+| `Let $D$ be a monoid absorption diagram.` | A monoid with a specified absorbing zero gives a monoid with zero in which positive powers of products with zero vanish. See `tests/GapImagesOfMonoidAbsorption`. |
+| `Let $D$ be an unital absorbing multiplication diagram.` | A two sided unit and absorbing element for a multiplication induce the structures with unit and zero, so that products containing zero vanish even without associativity. See `tests/GapImagesOfAbsorbingMultiplication`. |
+| `Let $D$ be a commutative negative law diagram.` | A subtraction monoid structure with additive left inverses and commutative addition yields an abelian group in which an element cancels its negative across another summand. See `tests/GapImagesOfCommutativeAdditiveGroups`. |
+| `Let $D$ be a commutative inverse law diagram.` | A division monoid structure with the left inverse law and commutative multiplication yields an abelian group with trivial conjugation. See `tests/GapImagesOfCommutativeGroups`. |
+| `Let $D$ be an involutive antiautomorphism diagram.` | An additive involution reversing multiplication defines a star ring, with cancellation of a double adjoint and reversal of products over sums. See `tests/GapImagesOfStarConstruction`. |
+| `Let $D$ be an associative commutative nonunital ring diagram.` | Adding associativity and commutativity to a nonunital nonassociative ring allows the outer factors of a triple product to be exchanged. See `tests/GapImagesOfCommutativeAssociationGroup`. |
+| `Let $D$ be an associative commutative nonunital semiring diagram.` | Adding associativity and commutativity to a nonunital nonassociative semiring allows the outer factors of a triple product to be exchanged. See `tests/GapImagesOfCommutativeAssociationMonoid`. |
+| `Let $D$ be a commutative distributive additive group diagram.` | A commutative multiplication distributing on both sides and absorbing zero on a commutative additive group induces a nonunital nonassociative ring in which the right product of a sum expands with reversed factors. See `tests/GapImagesOfCommutativeDistributionGroup`. |
+| `Let $D$ be a commutative distributive additive monoid diagram.` | A commutative multiplication distributing on both sides and absorbing zero on a commutative additive monoid induces a nonunital nonassociative semiring in which the right product of a sum expands with reversed factors. See `tests/GapImagesOfCommutativeDistributionMonoid`. |
+| `Let $D$ be an alternating multilinear data diagram.` | An alternating map assembled from coordinatewise linearity and vanishing on repeated arguments vanishes on a constant tuple when two indices are distinct. See `tests/GapImagesOfAlternatingAssembly`. |
+| `Let $D$ be a quadratic companion diagram.` | A homogeneous quadratic function with a bilinear companion gives a quadratic map taking the sum of a vector with itself to four times its value. See `tests/GapImagesOfQuadraticAssembly`. |
+| `Let $D$ be an invertible bialgebra map diagram.` | An invertible linear map preserving counit, comultiplication, unit and multiplication induces a coalgebra map, bialgebra map and corresponding equivalences whose inverse recovers a product from the product of its images. See `tests/GapImagesOfBialgebraAssembly`. |
+| `Let $D$ be a quadratic isometry diagram.` | A linear equivalence preserving the given quadratic forms induces an isometry and an isometry equivalence whose inverse recovers the original vector. See `tests/GapImagesOfQuadraticIsometry`. |
+| `Let $D$ be a bilinear isometry diagram.` | A linear equivalence preserving the given bilinear forms induces an isometry and an isometry equivalence whose inverse recovers the original vector. See `tests/GapImagesOfBilinearIsometry`. |
+| `Let $D$ be a ring congruence compatibility diagram.` | An equivalence compatible with addition and multiplication induces a ring congruence preserving affine combinations and a module congruence for the regular action. See `tests/GapImagesOfCongruenceAssembly`. |
+| `Let $D$ be a Leibniz square diagram.` | A linear map annihilating the unit and satisfying the product rule determines a derivation sending a square to twice the element times its derivative. See `tests/GapImagesOfSquareDerivative`. |
+| `Let $D$ be a Lie Leibniz diagram.` | A linear map satisfying the Lie Leibniz law induces a Lie derivation whose value on a bracket plus the second action term equals the first action term. See `tests/GapImagesOfLieLeibniz`. |
+| `Let $D$ be an invertible Lie algebra map diagram.` | The inverse Lie algebra equivalence built from a Lie homomorphism and a two sided inverse recovers the bracket from the bracket of the images. See `tests/GapImagesOfLieInverse`. |
+| `Let $D$ be an invertible Lie module map diagram.` | An invertible linear map commuting with the adjoint action gives a Lie module equivalence whose inverse also commutes with the action. See `tests/GapImagesOfAdjointModuleEquivalence`. |
+| `Let $D$ be a nonunital star map construction.` | An additive equivariant map preserving multiplication and adjoints gives a nonunital star algebra map acting on the adjoint of a product by taking the adjoint of the product of the images. See `tests/GapImagesOfStarWithoutUnit`. |
+| `Let $D$ be a star compatible algebra map diagram.` | An algebra map respecting adjoints gives a star algebra map, a star monoid map and a star ring map without a unit requirement that all agree under taking adjoints. See `tests/GapImagesOfStarMorphism`. |
+| `Let $D$ be a star compatible ring equivalence diagram.` | A ring equivalence preserving scalars and adjoints yields compatible star algebra and multiplicative equivalences, whose inverse takes the adjoint of an image to the adjoint of its preimage. See `tests/GapImagesOfStarEquivalence`. |
+| `Let $D$ be an invertible intertwiner diagram.` | An invertible linear intertwiner gives an equivariant map and the inverse representation equivalence recovers the original vector. See `tests/GapImagesOfAssembledIntertwiner`. |
+| `Let $D$ be an adjoint invariant submodule diagram.` | Stability under the full adjoint action makes a submodule both a Lie submodule and a Lie subalgebra. See `tests/GapImagesOfAdjointStability`. |
+| `Let $D$ be a star stable subalgebra diagram.` | A subalgebra stable under the star operation determines a star subalgebra containing scaled adjoints and its corresponding star subsemiring. See `tests/GapImagesOfClosedStarCarrier`. |
+| `Let $D$ be a nonunital star subalgebra closure diagram.` | Multiplication, negation, scalar and star closure of an additive submonoid give a nonunital subring, star subsemiring and star subalgebra containing the indicated products and adjoints. See `tests/GapImagesOfClosedNonunitalCarrier`. |
+| `Let $D$ be a scalar stable additive submonoid diagram.` | An additive submonoid closed under scalar multiplication determines a submodule closed under linear combinations and the same underlying set for the scalar action. See `tests/GapImagesOfStableAdditiveCarrier`. |
+| `Let $D$ be an equivariant semiring map diagram.` | An equivariant semiring homomorphism induces compatible maps for the multiplicative and additive actions on products and sums. See `tests/GapImagesOfEquivariantSemiring`. |
+| `Let $D$ be an invertible affine data diagram.` | A bijection with a prescribed invertible linear part respecting translations yields an affine equivalence inverse to the associated affine map and equivariant under translations. See `tests/GapImagesOfAffineAssembly`. |
+| `Let $D$ be an order preserving multiplicative extension diagram.` | A monotone zero preserving map respecting the unit and multiplication induces an ordered monoid map with zero that multiplies the given pair of values. See `tests/GapImagesOfOrderedZeroProduct`. |
+| `Let $D$ be an order preserving ring homomorphism diagram.` | A monotone ring homomorphism evaluates on sums and products using its induced ordered additive and multiplicative maps. See `tests/GapImagesOfOrderedRingMorphism`. |
+| `Let $D$ be an ordered ring isomorphism diagram.` | For a ring isomorphism preserving and reflecting order, its inverse as an order preserving ring map agrees with both inverses built from the additive and multiplicative structures. See `tests/GapImagesOfOrderedRingIsomorphism`. |
 | `composition boundary set` | A set of boundary positions containing both endpoints determines a composition by cuts. A balanced path whose prefixes have nonnegative height determines a Dyck word with the same steps. See `tests/GapBoundaryAndPathPresentations`. |
 | `edgeless graph presentation` | An empty incidence relation gives the edgeless graph on the specified vertex set. An injective simple graph homomorphism gives a graph copy with the same vertex map. See `tests/GapEdgelessAndEmbeddedGraphs`. |
 | `combinatorial line pattern` | A variable slot of a combinatorial line receives the supplied letter. In a combinatorial subspace it receives the corresponding parameter. A constant coloring gives an almost monochromatic line of that color. See `tests/GapCombinatorialWordPatterns`. |
@@ -721,35 +725,35 @@ of `vocab=math`: an article names it, `\usepackage[vocab=types]{leanify}`.
 | `pointed alphabet map` | Changing the alphabet by a blank preserving map relabels symbols in write instructions while preserving directions in move instructions. See `tests/GapTapeAlphabetChanges`. |
 | `stack push instruction` | A push prepends the computed symbol. Inspection and removal pass the optional head to the register and differ in whether the stack is shortened. A branch uses the register and a jump following a load uses its updated value. See `tests/GapStackInstructionEffects`. |
 | `tape symbol replacement instruction` | A write precedes a subsequent move. Loading the register preserves the tape. A branch tests the original scanned symbol and register. See `tests/GapTapeInstructionEffects`. |
-| `Let $D$ be a reduced word pair from distinct boundary factors.` | Concatenating nonempty reduced words in a monoid coproduct preserves their lists of tagged letters when the two factors at the join differ. See `tests/GapImagesOfNormalizationShear`. |
-| `Let $D$ be a reduced word pair from distinct boundary factors.` | Concatenating nonempty reduced words in a monoid coproduct preserves their lists of tagged letters when the two factors at the join differ. See `tests/GapImagesOfMatrixPencil`. |
-| `Let $D$ be a reduced word pair from distinct boundary factors.` | Concatenating nonempty reduced words in a monoid coproduct preserves their lists of tagged letters when the two factors at the join differ. See `tests/GapImagesOfFiniteDifferences`. |
-| `Let $D$ be a reduced word pair from distinct boundary factors.` | Concatenating nonempty reduced words in a monoid coproduct preserves their lists of tagged letters when the two factors at the join differ. See `tests/GapImagesOfWittCoordinates`. |
-| `Let $D$ be a reduced word pair from distinct boundary factors.` | Concatenating nonempty reduced words in a monoid coproduct preserves their lists of tagged letters when the two factors at the join differ. See `tests/GapImagesOfGeneratorInverses`. |
-| `Let $D$ be a reduced word pair from distinct boundary factors.` | Concatenating nonempty reduced words in a monoid coproduct preserves their lists of tagged letters when the two factors at the join differ. See `tests/GapImagesOfQuotientVariables`. |
-| `Let $D$ be a reduced word pair from distinct boundary factors.` | Concatenating nonempty reduced words in a monoid coproduct preserves their lists of tagged letters when the two factors at the join differ. See `tests/GapImagesOfWeightedDegrees`. |
-| `Let $D$ be a reduced word pair from distinct boundary factors.` | Concatenating nonempty reduced words in a monoid coproduct preserves their lists of tagged letters when the two factors at the join differ. See `tests/GapImagesOfLeibnizConstruction`. |
-| `Let $D$ be a reduced word pair from distinct boundary factors.` | Concatenating nonempty reduced words in a monoid coproduct preserves their lists of tagged letters when the two factors at the join differ. See `tests/GapImagesOfAffineReconstruction`. |
-| `Let $D$ be a reduced word pair from distinct boundary factors.` | Concatenating nonempty reduced words in a monoid coproduct preserves their lists of tagged letters when the two factors at the join differ. See `tests/GapImagesOfRingTriangle`. |
-| `Let $D$ be a reduced word pair from distinct boundary factors.` | Concatenating nonempty reduced words in a monoid coproduct preserves their lists of tagged letters when the two factors at the join differ. See `tests/GapImagesOfNonunitalInverse`. |
-| `Let $D$ be a reduced word pair from distinct boundary factors.` | Concatenating nonempty reduced words in a monoid coproduct preserves their lists of tagged letters when the two factors at the join differ. See `tests/GapImagesOfNonunitalScalarExtension`. |
-| `Let $D$ be a reduced word pair from distinct boundary factors.` | Concatenating nonempty reduced words in a monoid coproduct preserves their lists of tagged letters when the two factors at the join differ. See `tests/GapImagesOfSumExtensions`. |
-| `Let $D$ be a reduced word pair from distinct boundary factors.` | Concatenating nonempty reduced words in a monoid coproduct preserves their lists of tagged letters when the two factors at the join differ. See `tests/GapImagesOfSingleVariable`. |
-| `Let $D$ be a reduced word pair from distinct boundary factors.` | Concatenating nonempty reduced words in a monoid coproduct preserves their lists of tagged letters when the two factors at the join differ. See `tests/GapImagesOfSupportedMonomials`. |
-| `Let $D$ be a reduced word pair from distinct boundary factors.` | Concatenating nonempty reduced words in a monoid coproduct preserves their lists of tagged letters when the two factors at the join differ. See `tests/GapImagesOfIdealDegree`. |
-| `Let $D$ be a reduced word pair from distinct boundary factors.` | Concatenating nonempty reduced words in a monoid coproduct preserves their lists of tagged letters when the two factors at the join differ. See `tests/GapImagesOfSupportedVariables`. |
-| `Let $D$ be a reduced word pair from distinct boundary factors.` | Concatenating nonempty reduced words in a monoid coproduct preserves their lists of tagged letters when the two factors at the join differ. See `tests/GapImagesOfSymmetricRenaming`. |
-| `Let $D$ be a reduced word pair from distinct boundary factors.` | Concatenating nonempty reduced words in a monoid coproduct preserves their lists of tagged letters when the two factors at the join differ. See `tests/GapImagesOfCounit`. |
-| `Let $D$ be a reduced word pair from distinct boundary factors.` | Concatenating nonempty reduced words in a monoid coproduct preserves their lists of tagged letters when the two factors at the join differ. See `tests/GapImagesOfStarProjection`. |
-| `Let $D$ be a reduced word pair from distinct boundary factors.` | Concatenating nonempty reduced words in a monoid coproduct preserves their lists of tagged letters when the two factors at the join differ. See `tests/GapImagesOfPolynomialVariables`. |
-| `Let $D$ be a reduced word pair from distinct boundary factors.` | Concatenating nonempty reduced words in a monoid coproduct preserves their lists of tagged letters when the two factors at the join differ. See `tests/GapImagesOfSuccessorVariables`. |
-| `Let $D$ be a reduced word pair from distinct boundary factors.` | Concatenating nonempty reduced words in a monoid coproduct preserves their lists of tagged letters when the two factors at the join differ. See `tests/GapImagesOfPolynomialDegrees`. |
-| `Let $D$ be a reduced word pair from distinct boundary factors.` | Concatenating nonempty reduced words in a monoid coproduct preserves their lists of tagged letters when the two factors at the join differ. See `tests/GapImagesOfFiniteSupportSplit`. |
-| `Let $D$ be a reduced word pair from distinct boundary factors.` | Concatenating nonempty reduced words in a monoid coproduct preserves their lists of tagged letters when the two factors at the join differ. See `tests/GapImagesOfAffineRestriction`. |
-| `Let $D$ be a reduced word pair from distinct boundary factors.` | Concatenating nonempty reduced words in a monoid coproduct preserves their lists of tagged letters when the two factors at the join differ. See `tests/GapImagesOfCommutingImages`. |
-| `Let $D$ be a reduced word pair from distinct boundary factors.` | Concatenating nonempty reduced words in a monoid coproduct preserves their lists of tagged letters when the two factors at the join differ. See `tests/GapImagesOfLieIdealImage`. |
-| `Let $D$ be a reduced word pair from distinct boundary factors.` | Concatenating nonempty reduced words in a monoid coproduct preserves their lists of tagged letters when the two factors at the join differ. See `tests/GapImagesOfFiniteHom`. |
-| `Let $D$ be a reduced word pair from distinct boundary factors.` | Concatenating nonempty reduced words in a monoid coproduct preserves their lists of tagged letters when the two factors at the join differ. See `tests/GapImagesOfRingPullback`. |
+| `Let $D$ be a Noether normalization shear.` | The polynomial coordinate shear used in Noether normalization leaves the initial variable fixed. See `tests/GapImagesOfNormalizationShear`. |
+| `Let $D$ be a linear matrix pencil evaluation diagram.` | Specializing the characteristic polynomial of a linear family of matrices at the coordinates of a parameter gives the characteristic polynomial of the corresponding matrix. See `tests/GapImagesOfMatrixPencil`. |
+| `Let $D$ be a finite subtraction pair.` | Extending subtraction to a type with a new top element preserves subtraction on pairs of original elements. See `tests/GapImagesOfFiniteDifferences`. |
+| `Let $D$ be a Witt polynomial coordinate.` | For a prime and a coordinate index, the two Witt product remainders for the next coordinate involve only indices up to the chosen one, and the Frobenius polynomial is a prime power plus a multiple of the prime. See `tests/GapImagesOfWittCoordinates`. |
+| `Let $D$ be a polynomial inverse generator diagram.` | Polynomial ring maps inverse on constants and variables induce an equivalence with inverse on all polynomials. See `tests/GapImagesOfGeneratorInverses`. |
+| `Let $D$ be a polynomial quotient variable diagram.` | The polynomial equivalence for a quotient of the coefficient ring sends a variable to the residue class of the same variable. See `tests/GapImagesOfQuotientVariables`. |
+| `Let $D$ be a weighted polynomial component diagram.` | The extended weighted degree is bottom exactly for zero, and each summand of the weighted decomposition is the corresponding weighted homogeneous component. See `tests/GapImagesOfWeightedDegrees`. |
+| `Let $D$ be a Leibniz derivation diagram.` | The derivation induced by a linear map satisfying the Leibniz rule vanishes at one. See `tests/GapImagesOfLeibnizConstruction`. |
+| `Let $D$ be an affine reconstruction diagram.` | A map specified by its linear part and its value at a base point gives the affine map with those data. See `tests/GapImagesOfAffineReconstruction`. |
+| `Let $D$ be a ring comparison triangle.` | A triangle of ring maps commutes precisely when the triangle of underlying monoid maps commutes, and surjectivity of the direct edge means every target has a preimage. See `tests/GapImagesOfRingTriangle`. |
+| `Let $D$ be a nonunital algebra inverse diagram.` | The inverse of a nonunital algebra map with a specified two sided inverse recovers every element from its image. See `tests/GapImagesOfNonunitalInverse`. |
+| `Let $D$ be a nonunital star scalar restriction diagram.` | Restriction of scalars of a nonunital star algebra map agrees on each element with restriction after forgetting the star. See `tests/GapImagesOfNonunitalScalarExtension`. |
+| `Let $D$ be a pair of complementary zero extensions.` | Zero extensions of two functions from complementary summands add to the function defined by cases on their disjoint sum. See `tests/GapImagesOfSumExtensions`. |
+| `Let $D$ be a singleton polynomial variable diagram.` | Identifying a polynomial ring on a single variable with the ordinary polynomial ring sends that variable to the indeterminate. See `tests/GapImagesOfSingleVariable`. |
+| `Let $D$ be a restricted monomial coordinate diagram.` | A polynomial supported on a chosen set of exponents has coordinates in the restricted monomial basis equal to the corresponding coefficients. See `tests/GapImagesOfSupportedMonomials`. |
+| `Let $D$ be a polynomial ideal degree test.` | The degree filtration of a polynomial ideal contains precisely the ideal elements of degree at most the given bound. See `tests/GapImagesOfIdealDegree`. |
+| `Let $D$ be a supported polynomial variable diagram.` | A variable indexed by a member of a subset gives the corresponding variable of the ambient polynomial algebra under the supported polynomial equivalence. See `tests/GapImagesOfSupportedVariables`. |
+| `Let $D$ be a symmetric polynomial renaming diagram.` | Renaming a symmetric polynomial along a bijection agrees with renaming the underlying polynomial. See `tests/GapImagesOfSymmetricRenaming`. |
+| `Let $D$ be an algebra generator evaluation pair.` | Evaluating a formal variable indexed by an element of an algebra under the polynomial counit recovers that element. See `tests/GapImagesOfCounit`. |
+| `Let $D$ be a star algebra product evaluation diagram.` | Evaluation of a product of nonunital star algebras at a coordinate returns the corresponding component. See `tests/GapImagesOfStarProjection`. |
+| `Let $D$ be an integer polynomial assignment diagram.` | The assignment of variables corresponding to a ring homomorphism from an integer polynomial ring sends each variable to its image. See `tests/GapImagesOfPolynomialVariables`. |
+| `Let $D$ be a polynomial variable separation diagram.` | Separating the first variable makes it the polynomial variable and sends every successor variable to the corresponding constant coefficient. See `tests/GapImagesOfSuccessorVariables`. |
+| `Let $D$ be a polynomial degree product diagram.` | The polynomial degree homomorphism sends multiplication to addition of degrees including the zero polynomial over an integral domain. See `tests/GapImagesOfPolynomialDegrees`. |
+| `Let $D$ be a split finitely supported tuple.` | Splitting a finitely supported function on a disjoint sum into a pair preserves the value on each summand. See `tests/GapImagesOfFiniteSupportSplit`. |
+| `Let $D$ be an affine restriction evaluation diagram.` | Restricting an affine map to nonempty affine subspaces with the first mapped into the second preserves evaluation. See `tests/GapImagesOfAffineRestriction`. |
+| `Let $D$ be a commuting monoid image diagram.` | For two monoid maps with commuting images, the map on their product can be evaluated by multiplying the second value before the first. See `tests/GapImagesOfCommutingImages`. |
+| `Let $D$ be a Lie ideal image diagram.` | The ideal generated by the range of a Lie algebra homomorphism contains the image of every element. See `tests/GapImagesOfLieIdealImage`. |
+| `Let $D$ be a commutative algebra finiteness diagram.` | Finiteness of a map of commutative algebras is finiteness of the underlying ring homomorphism. See `tests/GapImagesOfFiniteHom`. |
+| `Let $D$ be a ring pullback test pair.` | A pair belongs to the pullback subring of two ring homomorphisms precisely when their images agree. See `tests/GapImagesOfRingPullback`. |
 | `binary adjacency relation` | A relation defines a directed graph. All subsets of a vertex set are the edges of its power set hypergraph. The subgraph with all vertices and all original adjacencies is the greatest subgraph. See `tests/GapGraphRelationPresentations`. |
 | `positive block list` | A list or multiset of positive integers gives respectively a composition or partition of its sum. A finite lower set of grid points specifies the cells of a Young diagram. See `tests/GapBlockAndCellPresentations`. |
 | `partial value specification` | A partial value specification provides its value only with a proof of the domain condition. A polynomial functor presentation consists of shapes and positions. Its objects pair a shape with a labeling. See `tests/GapPartialValuesAndShapes`. |
@@ -767,56 +771,56 @@ of `vocab=math`: an article names it, `\usepackage[vocab=types]{leanify}`.
 | `multiplicative character on a commutative monoid` | The unit homomorphism preserves character values on units. For a nontrivial source with zero the homomorphism preserving zero agrees everywhere. Restriction to a submonoid uses its units and the corresponding restriction homomorphism. See `tests/GapCharacterRestrictionValues`. |
 | `pair of finite set valued binary operations` | In the independent lift mixed inputs give the empty set. In the lexicographic lift left then right gives the disjoint sum of the cross terms. A finite set in a disjoint sum is recovered from its two projections. See `tests/GapFiniteSetSumOperations`. |
 | `lexicographic summand pair` | Left elements precede right elements in the lexicographic sum. Permutations act independently on the two blocks. Applying two maps at once agrees with their successive actions on the summands. See `tests/GapActionsOnSummands`. |
-| `Let $D$ be a reduced word pair from distinct boundary factors.` | Concatenating nonempty reduced words in a monoid coproduct preserves their lists of tagged letters when the two factors at the join differ. See `tests/GapImagesOfDerivationComposition`. |
-| `Let $D$ be a reduced word pair from distinct boundary factors.` | Concatenating nonempty reduced words in a monoid coproduct preserves their lists of tagged letters when the two factors at the join differ. See `tests/GapImagesOfStarSubimage`. |
-| `Let $D$ be a reduced word pair from distinct boundary factors.` | Concatenating nonempty reduced words in a monoid coproduct preserves their lists of tagged letters when the two factors at the join differ. See `tests/GapImagesOfStarRange`. |
-| `Let $D$ be a reduced word pair from distinct boundary factors.` | Concatenating nonempty reduced words in a monoid coproduct preserves their lists of tagged letters when the two factors at the join differ. See `tests/GapImagesOfScalarRestriction`. |
-| `Let $D$ be a reduced word pair from distinct boundary factors.` | Concatenating nonempty reduced words in a monoid coproduct preserves their lists of tagged letters when the two factors at the join differ. See `tests/GapImagesOfPowerCoordinate`. |
-| `Let $D$ be a reduced word pair from distinct boundary factors.` | Concatenating nonempty reduced words in a monoid coproduct preserves their lists of tagged letters when the two factors at the join differ. See `tests/GapImagesOfAddUnitLift`. |
-| `Let $D$ be a reduced word pair from distinct boundary factors.` | Concatenating nonempty reduced words in a monoid coproduct preserves their lists of tagged letters when the two factors at the join differ. See `tests/GapImagesOfUnitLift`. |
-| `Let $D$ be a reduced word pair from distinct boundary factors.` | Concatenating nonempty reduced words in a monoid coproduct preserves their lists of tagged letters when the two factors at the join differ. See `tests/GapImagesOfAdditiveScales`. |
-| `Let $D$ be a reduced word pair from distinct boundary factors.` | Concatenating nonempty reduced words in a monoid coproduct preserves their lists of tagged letters when the two factors at the join differ. See `tests/GapImagesOfBilinearImage`. |
-| `Let $D$ be a reduced word pair from distinct boundary factors.` | Concatenating nonempty reduced words in a monoid coproduct preserves their lists of tagged letters when the two factors at the join differ. See `tests/GapImagesOfLinearCombination`. |
-| `Let $D$ be a reduced word pair from distinct boundary factors.` | Concatenating nonempty reduced words in a monoid coproduct preserves their lists of tagged letters when the two factors at the join differ. See `tests/GapImagesOfRingProductProjection`. |
-| `Let $D$ be a reduced word pair from distinct boundary factors.` | Concatenating nonempty reduced words in a monoid coproduct preserves their lists of tagged letters when the two factors at the join differ. See `tests/GapImagesOfAlgebraInclusions`. |
-| `Let $D$ be a reduced word pair from distinct boundary factors.` | Concatenating nonempty reduced words in a monoid coproduct preserves their lists of tagged letters when the two factors at the join differ. See `tests/GapImagesOfAlternatingFamilies`. |
-| `Let $D$ be a reduced word pair from distinct boundary factors.` | Concatenating nonempty reduced words in a monoid coproduct preserves their lists of tagged letters when the two factors at the join differ. See `tests/GapImagesOfNonunitalAdjunction`. |
-| `Let $D$ be a reduced word pair from distinct boundary factors.` | Concatenating nonempty reduced words in a monoid coproduct preserves their lists of tagged letters when the two factors at the join differ. See `tests/GapImagesOfShear`. |
-| `Let $D$ be a reduced word pair from distinct boundary factors.` | Concatenating nonempty reduced words in a monoid coproduct preserves their lists of tagged letters when the two factors at the join differ. See `tests/GapImagesOfPointwiseDual`. |
-| `Let $D$ be a reduced word pair from distinct boundary factors.` | Concatenating nonempty reduced words in a monoid coproduct preserves their lists of tagged letters when the two factors at the join differ. See `tests/GapImagesOfSplitFamily`. |
-| `Let $D$ be a reduced word pair from distinct boundary factors.` | Concatenating nonempty reduced words in a monoid coproduct preserves their lists of tagged letters when the two factors at the join differ. See `tests/GapImagesOfPolynomialPermutation`. |
-| `Let $D$ be a reduced word pair from distinct boundary factors.` | Concatenating nonempty reduced words in a monoid coproduct preserves their lists of tagged letters when the two factors at the join differ. See `tests/GapImagesOfMonomialEvaluation`. |
-| `Let $D$ be a reduced word pair from distinct boundary factors.` | Concatenating nonempty reduced words in a monoid coproduct preserves their lists of tagged letters when the two factors at the join differ. See `tests/GapImagesOfPolynomialPointEvaluation`. |
-| `Let $D$ be a reduced word pair from distinct boundary factors.` | Concatenating nonempty reduced words in a monoid coproduct preserves their lists of tagged letters when the two factors at the join differ. See `tests/GapImagesOfPolynomialMapPairing`. |
-| `Let $D$ be a reduced word pair from distinct boundary factors.` | Concatenating nonempty reduced words in a monoid coproduct preserves their lists of tagged letters when the two factors at the join differ. See `tests/GapImagesOfPolynomialSubstitution`. |
-| `Let $D$ be a reduced word pair from distinct boundary factors.` | Concatenating nonempty reduced words in a monoid coproduct preserves their lists of tagged letters when the two factors at the join differ. See `tests/GapImagesOfPolynomialConstants`. |
-| `Let $D$ be a reduced word pair from distinct boundary factors.` | Concatenating nonempty reduced words in a monoid coproduct preserves their lists of tagged letters when the two factors at the join differ. See `tests/GapImagesOfVariableSplittings`. |
-| `Let $D$ be a reduced word pair from distinct boundary factors.` | Concatenating nonempty reduced words in a monoid coproduct preserves their lists of tagged letters when the two factors at the join differ. See `tests/GapImagesOfCoefficientEvaluations`. |
-| `Let $D$ be a reduced word pair from distinct boundary factors.` | Concatenating nonempty reduced words in a monoid coproduct preserves their lists of tagged letters when the two factors at the join differ. See `tests/GapImagesOfEndomorphismComposites`. |
-| `Let $D$ be a reduced word pair from distinct boundary factors.` | Concatenating nonempty reduced words in a monoid coproduct preserves their lists of tagged letters when the two factors at the join differ. See `tests/GapImagesOfSemiringExtensionMaps`. |
-| `Let $D$ be a reduced word pair from distinct boundary factors.` | Concatenating nonempty reduced words in a monoid coproduct preserves their lists of tagged letters when the two factors at the join differ. See `tests/GapImagesOfAbsoluteValueForgetting`. |
-| `Let $D$ be a reduced word pair from distinct boundary factors.` | Concatenating nonempty reduced words in a monoid coproduct preserves their lists of tagged letters when the two factors at the join differ. See `tests/GapImagesOfAffineIndexedProjection`. |
-| `Let $D$ be a reduced word pair from distinct boundary factors.` | Concatenating nonempty reduced words in a monoid coproduct preserves their lists of tagged letters when the two factors at the join differ. See `tests/GapImagesOfAffinePairProjection`. |
-| `Let $D$ be a reduced word pair from distinct boundary factors.` | Concatenating nonempty reduced words in a monoid coproduct preserves their lists of tagged letters when the two factors at the join differ. See `tests/GapImagesOfAdditiveExtensions`. |
-| `Let $D$ be a reduced word pair from distinct boundary factors.` | Concatenating nonempty reduced words in a monoid coproduct preserves their lists of tagged letters when the two factors at the join differ. See `tests/GapImagesOfStarImageMaps`. |
-| `Let $D$ be a reduced word pair from distinct boundary factors.` | Concatenating nonempty reduced words in a monoid coproduct preserves their lists of tagged letters when the two factors at the join differ. See `tests/GapImagesOfNonunitalImages`. |
-| `Let $D$ be a reduced word pair from distinct boundary factors.` | Concatenating nonempty reduced words in a monoid coproduct preserves their lists of tagged letters when the two factors at the join differ. See `tests/GapImagesOfNonunitalRingImages`. |
-| `Let $D$ be a reduced word pair from distinct boundary factors.` | Concatenating nonempty reduced words in a monoid coproduct preserves their lists of tagged letters when the two factors at the join differ. See `tests/GapImagesOfZeroHomInfinityMaps`. |
-| `Let $D$ be a reduced word pair from distinct boundary factors.` | Concatenating nonempty reduced words in a monoid coproduct preserves their lists of tagged letters when the two factors at the join differ. See `tests/GapImagesOfOneHomInfinityMaps`. |
-| `Let $D$ be a reduced word pair from distinct boundary factors.` | Concatenating nonempty reduced words in a monoid coproduct preserves their lists of tagged letters when the two factors at the join differ. See `tests/GapImagesOfNonUnitalStarAlgHomSplitting`. |
-| `Let $D$ be a reduced word pair from distinct boundary factors.` | Concatenating nonempty reduced words in a monoid coproduct preserves their lists of tagged letters when the two factors at the join differ. See `tests/GapImagesOfNonUnitalAlgHomSplitting`. |
-| `Let $D$ be a reduced word pair from distinct boundary factors.` | Concatenating nonempty reduced words in a monoid coproduct preserves their lists of tagged letters when the two factors at the join differ. See `tests/GapImagesOfAddHomEvaluation`. |
-| `Let $D$ be a reduced word pair from distinct boundary factors.` | Concatenating nonempty reduced words in a monoid coproduct preserves their lists of tagged letters when the two factors at the join differ. See `tests/GapImagesOfMulHomEvaluation`. |
-| `Let $D$ be a reduced word pair from distinct boundary factors.` | Concatenating nonempty reduced words in a monoid coproduct preserves their lists of tagged letters when the two factors at the join differ. See `tests/GapImagesOfReindexedComposition`. |
-| `Let $D$ be a reduced word pair from distinct boundary factors.` | Concatenating nonempty reduced words in a monoid coproduct preserves their lists of tagged letters when the two factors at the join differ. See `tests/GapImagesOfBilinearComposition`. |
-| `Let $D$ be a reduced word pair from distinct boundary factors.` | Concatenating nonempty reduced words in a monoid coproduct preserves their lists of tagged letters when the two factors at the join differ. See `tests/GapImagesOfFixedGraph`. |
-| `Let $D$ be a reduced word pair from distinct boundary factors.` | Concatenating nonempty reduced words in a monoid coproduct preserves their lists of tagged letters when the two factors at the join differ. See `tests/GapImagesOfAddMonoidHomRestrictions`. |
-| `Let $D$ be a reduced word pair from distinct boundary factors.` | Concatenating nonempty reduced words in a monoid coproduct preserves their lists of tagged letters when the two factors at the join differ. See `tests/GapImagesOfMonoidHomRestrictions`. |
-| `Let $D$ be a reduced word pair from distinct boundary factors.` | Concatenating nonempty reduced words in a monoid coproduct preserves their lists of tagged letters when the two factors at the join differ. See `tests/GapImagesOfLieIdealAdjoints`. |
-| `Let $D$ be a reduced word pair from distinct boundary factors.` | Concatenating nonempty reduced words in a monoid coproduct preserves their lists of tagged letters when the two factors at the join differ. See `tests/GapImagesOfAffineFlagInclusion`. |
-| `Let $D$ be a reduced word pair from distinct boundary factors.` | Concatenating nonempty reduced words in a monoid coproduct preserves their lists of tagged letters when the two factors at the join differ. See `tests/GapImagesOfFieldMapImages`. |
-| `Let $D$ be a reduced word pair from distinct boundary factors.` | Concatenating nonempty reduced words in a monoid coproduct preserves their lists of tagged letters when the two factors at the join differ. See `tests/GapImagesOfIntermediateFieldTowers`. |
-| `Let $D$ be a reduced word pair from distinct boundary factors.` | Concatenating nonempty reduced words in a monoid coproduct preserves their lists of tagged letters when the two factors at the join differ. See `tests/GapImagesOfScalarInclusions`. |
+| `Let $D$ be a derivation postcomposition diagram.` | Linear postcomposition applies the map to the value of the derivation, and restricting the derivation to the integers preserves that value. See `tests/GapImagesOfDerivationComposition`. |
+| `Let $D$ be a star subalgebra image diagram.` | A star algebra homomorphism evaluated at a member of a star subalgebra takes its value in the image star subalgebra. See `tests/GapImagesOfStarSubimage`. |
+| `Let $D$ be a nonunital star algebra evaluation diagram.` | Restriction of a nonunital star algebra homomorphism to its range followed by the canonical inclusion recovers its value. See `tests/GapImagesOfStarRange`. |
+| `Let $D$ be an algebra tower evaluation diagram.` | Restricting the domain of an algebra endomorphism to an intermediate algebra evaluates by the intermediate structure map. See `tests/GapImagesOfScalarRestriction`. |
+| `Let $D$ be a single coordinate power diagram.` | Embedding a commutative group into a single coordinate of its power commutes with the integer power homomorphism. See `tests/GapImagesOfPowerCoordinate`. |
+| `Let $D$ be an additive unit lifting diagram.` | Lifting an additive homomorphism with additively invertible values agrees on additively invertible arguments with the induced map of additive units. See `tests/GapImagesOfAddUnitLift`. |
+| `Let $D$ be a multiplicative unit lifting diagram.` | Lifting a homomorphism with invertible values to the group of units agrees on invertible arguments with the induced map of units. See `tests/GapImagesOfUnitLift`. |
+| `Let $D$ be a pair of integer and natural multiples.` | On an abelian group, the natural and integer multiple homomorphisms evaluate as the corresponding integer linear scalar maps. See `tests/GapImagesOfAdditiveScales`. |
+| `Let $D$ be a bilinear submodule image diagram.` | A bilinear map applied to members of two submodules takes its value in their bilinear image. See `tests/GapImagesOfBilinearImage`. |
+| `Let $D$ be a finite linear combination diagram.` | A linear combination of a finite family is the sum of its weighted vectors, and linear postcomposition evaluates by applying the chosen linear map to this sum. See `tests/GapImagesOfLinearCombination`. |
+| `Let $D$ be a ring product evaluation diagram.` | Projection of the induced ring homomorphism to a product recovers the corresponding component on every test element. See `tests/GapImagesOfRingProductProjection`. |
+| `Let $D$ be a nested nonunital subalgebra diagram.` | For nested nonunital subalgebras, inclusion into the ambient algebra agrees with inclusion through the intermediate subalgebra. See `tests/GapImagesOfAlgebraInclusions`. |
+| `Let $D$ be a alternating evaluation diagram.` | For two alternating maps, evaluation commutes with pairing and forming the indexed product, and restricting the first target to a submodule containing its image leaves its value unchanged. See `tests/GapImagesOfAlternatingFamilies`. |
+| `Let $D$ be a nonunital ring image diagram.` | Image inclusion is equivalent to containment in the inverse image for nonunital subrings and their underlying nonunital subsemirings. See `tests/GapImagesOfNonunitalAdjunction`. |
+| `Let $D$ be a rank one perturbation of the identity.` | The linear map sends a test vector to itself plus the given direction scaled by the linear functional on the test vector. See `tests/GapImagesOfShear`. |
+| `Let $D$ be a tuple of dual pairings.` | A family of linear forms paired with a family of vectors evaluates at each index by pairing the two components at that index. See `tests/GapImagesOfPointwiseDual`. |
+| `Let $D$ be a split algebra tuple.` | For a family of algebra elements indexed by a disjoint sum, the algebra, ring, linear and dependent linear equivalences all give the same pair of restrictions. See `tests/GapImagesOfSplitFamily`. |
+| `Let $D$ be a renamed polynomial point.` | Renaming polynomial variables by a bijection induces a reversible change of coordinates on evaluation points. See `tests/GapImagesOfPolynomialPermutation`. |
+| `Let $D$ be a monic multivariate monomial.` | The multiplicative map from exponent vectors sends each vector to its coefficient one monomial. See `tests/GapImagesOfMonomialEvaluation`. |
+| `Let $D$ be a marked polynomial evaluation.` | Linear evaluation at an assignment agrees with algebra evaluation using the identity coefficient map. See `tests/GapImagesOfPolynomialPointEvaluation`. |
+| `Let $D$ be a polynomial coefficient automorphism.` | Mapping polynomial coefficients by an algebra automorphism agrees with applying the underlying ring equivalence or algebra map. See `tests/GapImagesOfPolynomialMapPairing`. |
+| `Let $D$ be a univariate substitution diagram.` | Evaluating a polynomial after extension of coefficients agrees with evaluation through the tower of algebras. See `tests/GapImagesOfPolynomialSubstitution`. |
+| `Let $D$ be a variable free polynomial presentation.` | With an empty set of variables the canonical ring and algebra identifications both give the constant value. See `tests/GapImagesOfPolynomialConstants`. |
+| `Let $D$ be a bipartite polynomial.` | A polynomial in two disjoint families of variables is a polynomial in the first family with coefficients in the second, and swapping the families is reversible. See `tests/GapImagesOfVariableSplittings`. |
+| `Let $D$ be a marked polynomial coefficient.` | For a polynomial and an exponent vector, additive and linear coefficient extraction agree with the corresponding coordinate in the monomial basis. See `tests/GapImagesOfCoefficientEvaluations`. |
+| `Let $D$ be a marked monoid endomorphism pair.` | Composition of two homomorphisms of a monoid with zero is evaluated by applying the inner map first. See `tests/GapImagesOfEndomorphismComposites`. |
+| `Let $D$ be a semiring extension evaluation pair.` | For a canonically ordered semiring, extensions of an injective homomorphism by a top or bottom agree with the multiplicative extensions on finite arguments. See `tests/GapImagesOfSemiringExtensionMaps`. |
+| `Let $D$ be a marked absolute value.` | Both multiplicative maps underlying an absolute value agree on the marked argument. See `tests/GapImagesOfAbsoluteValueForgetting`. |
+| `Let $D$ be a pointed affine map family.` | Evaluating a family of affine self maps and projecting gives the value at the chosen index. See `tests/GapImagesOfAffineIndexedProjection`. |
+| `Let $D$ be a marked affine endomorphism pair.` | Pairing two affine self maps agrees with evaluating their product on a diagonal point and gives both values by projection. See `tests/GapImagesOfAffinePairProjection`. |
+| `Let $D$ be a marked additive equivalence.` | The maps on finite elements agree for an additive equivalence, its monoid homomorphism and its underlying additive map. See `tests/GapImagesOfAdditiveExtensions`. |
+| `Let $D$ be a star algebra evaluation pair.` | Identity precomposition preserves a star algebra endomorphism and every value lies in its star subalgebra image. See `tests/GapImagesOfStarImageMaps`. |
+| `Let $D$ be a nonunital algebra evaluation pair.` | An endomorphism of a nonunital algebra factors through its range and is recovered by projecting its diagonal pairing. See `tests/GapImagesOfNonunitalImages`. |
+| `Let $D$ be a marked nonunital ring homomorphism.` | The value of a nonunital ring homomorphism belongs to its image both as a subring and as a subsemiring. See `tests/GapImagesOfNonunitalRingImages`. |
+| `Let $D$ be a composable zero preserving pair.` | Extension by a top or bottom element commutes with composition at the marked finite argument. See `tests/GapImagesOfZeroHomInfinityMaps`. |
+| `Let $D$ be a composable one preserving pair.` | Extension by a top or bottom element commutes with composition at the marked finite argument. See `tests/GapImagesOfOneHomInfinityMaps`. |
+| `Let $D$ be a marked nonunital star algebra product.` | Each inclusion into the square of a nonunital star algebra splits by the corresponding projection. See `tests/GapImagesOfNonUnitalStarAlgHomSplitting`. |
+| `Let $D$ be a marked nonunital algebra product.` | Each inclusion into the square of a nonunital algebra splits by the corresponding projection. See `tests/GapImagesOfNonUnitalAlgHomSplitting`. |
+| `Let $D$ be a marked additive magma homomorphism.` | An additive map has its value in its image and identity precomposition preserves it. See `tests/GapImagesOfAddHomEvaluation`. |
+| `Let $D$ be a marked multiplicative magma homomorphism.` | An multiplicative map has its value in its image and identity precomposition preserves it. See `tests/GapImagesOfMulHomEvaluation`. |
+| `Let $D$ be a linear reindexing diagram.` | Reindexing functions commutes with applying the same linear map at each coordinate. See `tests/GapImagesOfReindexedComposition`. |
+| `Let $D$ be a bilinear composition diagram.` | Precomposing the second variable of a bilinear map commutes with postcomposing its output. See `tests/GapImagesOfBilinearComposition`. |
+| `Let $D$ be a linear graph evaluation pair.` | The marked vector is fixed exactly when its diagonal pair lies in the graph, and restriction to the range preserves evaluation. See `tests/GapImagesOfFixedGraph`. |
+| `Let $D$ be a marked additive group map restriction.` | Restricting a additive group homomorphism to a submonoid agrees with evaluation after inclusion and gives a point of its graph. See `tests/GapImagesOfAddMonoidHomRestrictions`. |
+| `Let $D$ be a marked group map restriction.` | Restricting a group homomorphism to a submonoid agrees with evaluation after inclusion and gives a point of its graph. See `tests/GapImagesOfMonoidHomRestrictions`. |
+| `Let $D$ be a marked Lie ideal element.` | The adjoint action of an included ideal element is its bracket with the argument. See `tests/GapImagesOfLieIdealAdjoints`. |
+| `Let $D$ be a pointed affine flag.` | An inclusion of affine subspaces preserves the underlying point of the smaller subspace. See `tests/GapImagesOfAffineFlagInclusion`. |
+| `Let $D$ be a marked field algebra homomorphism.` | For an algebra homomorphism between fields and an argument, restriction to its image leaves the value unchanged. See `tests/GapImagesOfFieldMapImages`. |
+| `Let $D$ be a marked intermediate field tower.` | A marked element of the smaller intermediate field has the same value after either inclusion. See `tests/GapImagesOfIntermediateFieldTowers`. |
+| `Let $D$ be a subalgebra scalar inclusion sample.` | Mapping a scalar into a subalgebra and then into the ambient algebra gives the original scalar action. See `tests/GapImagesOfScalarInclusions`. |
 | `lattice map between Heyting algebras` | A lattice homomorphism preserving bottom and implication becomes a Heyting homomorphism with the same values. Dually a map preserving top and difference gives a coheyting homomorphism. See `tests/GapHeytingMapValues`. |
 | `lattice subset` | A meet and join closed set gives a sublattice with the same carrier. A sublattice containing bottom and closed under complements gives a Boolean subalgebra. An ordered pair of endpoints specifies a nonempty interval. See `tests/GapClosedLatticeCarriers`. |
 | `left biased predicate split` | A split tests the first predicate before the second. For disjoint predicates this gives the canonical bijection from their union to the disjoint sum. See `tests/GapPredicateUnionTagging`. |
@@ -824,42 +828,42 @@ of `vocab=math`: an article names it, `\usepackage[vocab=types]{leanify}`.
 | `weak lexicographic sum comparison` | Strict and weak comparison after the canonical tagging are equivalent to the corresponding lexicographic relations before tagging. See `tests/GapLexicographicSumComparisons`. |
 | `pair of order isomorphisms` | For either the disjoint or the lexicographic sum order the induced isomorphism sends each summand into the corresponding summand by its given map. See `tests/GapOrderedSumActions`. |
 | `finitely supported sum function` | The ordinary and additive splittings of a finitely supported function on a disjoint union give its restrictions to the two summands. See `tests/GapSumSupportDecompositions`. |
-| `Let $D$ be a reduced word pair from distinct boundary factors.` | Concatenating nonempty reduced words in a monoid coproduct preserves their lists of tagged letters when the two factors at the join differ. See `tests/GapImagesOfIndexedMapEvaluation`. |
-| `Let $D$ be a reduced word pair from distinct boundary factors.` | Concatenating nonempty reduced words in a monoid coproduct preserves their lists of tagged letters when the two factors at the join differ. See `tests/GapImagesOfSingleCoordinateRetraction`. |
-| `Let $D$ be a reduced word pair from distinct boundary factors.` | Concatenating nonempty reduced words in a monoid coproduct preserves their lists of tagged letters when the two factors at the join differ. See `tests/GapImagesOfSplitLinearSums`. |
-| `Let $D$ be a reduced word pair from distinct boundary factors.` | Concatenating nonempty reduced words in a monoid coproduct preserves their lists of tagged letters when the two factors at the join differ. See `tests/GapImagesOfRestrictedLinearIdentity`. |
-| `Let $D$ be a reduced word pair from distinct boundary factors.` | Concatenating nonempty reduced words in a monoid coproduct preserves their lists of tagged letters when the two factors at the join differ. See `tests/GapImagesOfRankOneEvaluation`. |
-| `Let $D$ be a reduced word pair from distinct boundary factors.` | Concatenating nonempty reduced words in a monoid coproduct preserves their lists of tagged letters when the two factors at the join differ. See `tests/GapImagesOfTwoSidedMultiplication`. |
-| `Let $D$ be a reduced word pair from distinct boundary factors.` | Concatenating nonempty reduced words in a monoid coproduct preserves their lists of tagged letters when the two factors at the join differ. See `tests/GapLinearMapCompositionAssembly`. |
-| `Let $D$ be a reduced word pair from distinct boundary factors.` | Concatenating nonempty reduced words in a monoid coproduct preserves their lists of tagged letters when the two factors at the join differ. See `tests/GapAlgHomCompositionAssembly`. |
-| `Let $D$ be a reduced word pair from distinct boundary factors.` | Concatenating nonempty reduced words in a monoid coproduct preserves their lists of tagged letters when the two factors at the join differ. See `tests/GapAlgEquivCompositionAssembly`. |
-| `Let $D$ be a reduced word pair from distinct boundary factors.` | Concatenating nonempty reduced words in a monoid coproduct preserves their lists of tagged letters when the two factors at the join differ. See `tests/GapRingEquivCompositionAssembly`. |
-| `Let $D$ be a reduced word pair from distinct boundary factors.` | Concatenating nonempty reduced words in a monoid coproduct preserves their lists of tagged letters when the two factors at the join differ. See `tests/GapAddEquivCompositionAssembly`. |
-| `Let $D$ be a reduced word pair from distinct boundary factors.` | Concatenating nonempty reduced words in a monoid coproduct preserves their lists of tagged letters when the two factors at the join differ. See `tests/GapMulEquivCompositionAssembly`. |
-| `Let $D$ be a reduced word pair from distinct boundary factors.` | Concatenating nonempty reduced words in a monoid coproduct preserves their lists of tagged letters when the two factors at the join differ. See `tests/GapRingHomCompositionAssembly`. |
-| `Let $D$ be a reduced word pair from distinct boundary factors.` | Concatenating nonempty reduced words in a monoid coproduct preserves their lists of tagged letters when the two factors at the join differ. See `tests/GapNonUnitalRingHomCompositionAssembly`. |
-| `Let $D$ be a reduced word pair from distinct boundary factors.` | Concatenating nonempty reduced words in a monoid coproduct preserves their lists of tagged letters when the two factors at the join differ. See `tests/GapAddMonoidHomCompositionAssembly`. |
-| `Let $D$ be a reduced word pair from distinct boundary factors.` | Concatenating nonempty reduced words in a monoid coproduct preserves their lists of tagged letters when the two factors at the join differ. See `tests/GapMonoidHomCompositionAssembly`. |
-| `Let $D$ be a reduced word pair from distinct boundary factors.` | Concatenating nonempty reduced words in a monoid coproduct preserves their lists of tagged letters when the two factors at the join differ. See `tests/GapAddHomCompositionAssembly`. |
-| `Let $D$ be a reduced word pair from distinct boundary factors.` | Concatenating nonempty reduced words in a monoid coproduct preserves their lists of tagged letters when the two factors at the join differ. See `tests/GapMulHomCompositionAssembly`. |
-| `Let $D$ be a reduced word pair from distinct boundary factors.` | Concatenating nonempty reduced words in a monoid coproduct preserves their lists of tagged letters when the two factors at the join differ. See `tests/GapIntermediateFieldIntersectionAssembly`. |
-| `Let $D$ be a reduced word pair from distinct boundary factors.` | Concatenating nonempty reduced words in a monoid coproduct preserves their lists of tagged letters when the two factors at the join differ. See `tests/GapSubalgebraIntersectionAssembly`. |
-| `Let $D$ be a reduced word pair from distinct boundary factors.` | Concatenating nonempty reduced words in a monoid coproduct preserves their lists of tagged letters when the two factors at the join differ. See `tests/GapSubfieldIntersectionAssembly`. |
-| `Let $D$ be a reduced word pair from distinct boundary factors.` | Concatenating nonempty reduced words in a monoid coproduct preserves their lists of tagged letters when the two factors at the join differ. See `tests/GapSubringIntersectionAssembly`. |
-| `Let $D$ be a reduced word pair from distinct boundary factors.` | Concatenating nonempty reduced words in a monoid coproduct preserves their lists of tagged letters when the two factors at the join differ. See `tests/GapAddSubgroupIntersectionAssembly`. |
-| `Let $D$ be a reduced word pair from distinct boundary factors.` | Concatenating nonempty reduced words in a monoid coproduct preserves their lists of tagged letters when the two factors at the join differ. See `tests/GapSubgroupIntersectionAssembly`. |
-| `Let $D$ be a reduced word pair from distinct boundary factors.` | Concatenating nonempty reduced words in a monoid coproduct preserves their lists of tagged letters when the two factors at the join differ. See `tests/GapImagesOfAddSubmonoidObjects`. |
-| `Let $D$ be a reduced word pair from distinct boundary factors.` | Concatenating nonempty reduced words in a monoid coproduct preserves their lists of tagged letters when the two factors at the join differ. See `tests/GapImagesOfSubmonoidObjects`. |
-| `Let $D$ be a reduced word pair from distinct boundary factors.` | Concatenating nonempty reduced words in a monoid coproduct preserves their lists of tagged letters when the two factors at the join differ. See `tests/GapImagesOfNonUnitalSubalgebraObjects`. |
-| `Let $D$ be a reduced word pair from distinct boundary factors.` | Concatenating nonempty reduced words in a monoid coproduct preserves their lists of tagged letters when the two factors at the join differ. See `tests/GapImagesOfLieSubalgebraObjects`. |
-| `Let $D$ be a reduced word pair from distinct boundary factors.` | Concatenating nonempty reduced words in a monoid coproduct preserves their lists of tagged letters when the two factors at the join differ. See `tests/GapImagesOfLieIdealObjects`. |
-| `Let $D$ be a reduced word pair from distinct boundary factors.` | Concatenating nonempty reduced words in a monoid coproduct preserves their lists of tagged letters when the two factors at the join differ. See `tests/GapImagesOfIntermediateFieldObjects`. |
-| `Let $D$ be a reduced word pair from distinct boundary factors.` | Concatenating nonempty reduced words in a monoid coproduct preserves their lists of tagged letters when the two factors at the join differ. See `tests/GapImagesOfSubalgebraObjects`. |
-| `Let $D$ be a reduced word pair from distinct boundary factors.` | Concatenating nonempty reduced words in a monoid coproduct preserves their lists of tagged letters when the two factors at the join differ. See `tests/GapImagesOfSubfieldObjects`. |
-| `Let $D$ be a reduced word pair from distinct boundary factors.` | Concatenating nonempty reduced words in a monoid coproduct preserves their lists of tagged letters when the two factors at the join differ. See `tests/GapImagesOfSubsemiringObjects`. |
-| `Let $D$ be a reduced word pair from distinct boundary factors.` | Concatenating nonempty reduced words in a monoid coproduct preserves their lists of tagged letters when the two factors at the join differ. See `tests/GapImagesOfSubringObjects`. |
-| `Let $D$ be a reduced word pair from distinct boundary factors.` | Concatenating nonempty reduced words in a monoid coproduct preserves their lists of tagged letters when the two factors at the join differ. See `tests/GapImagesOfAddSubgroupObjects`. |
-| `Let $D$ be a reduced word pair from distinct boundary factors.` | Concatenating nonempty reduced words in a monoid coproduct preserves their lists of tagged letters when the two factors at the join differ. See `tests/GapImagesOfSubgroupObjects`. |
+| `Let $D$ be a coordinatewise linear map sample.` | Projection after evaluating a family of linear maps gives evaluation of the corresponding member. See `tests/GapImagesOfIndexedMapEvaluation`. |
+| `Let $D$ be a single coordinate retraction sample.` | Projection to a coordinate recovers an element placed in that coordinate alone. See `tests/GapImagesOfSingleCoordinateRetraction`. |
+| `Let $D$ be a linear sum evaluation sample.` | Evaluating a linear coproduct at a diagonal pair gives the value of the sum. See `tests/GapImagesOfSplitLinearSums`. |
+| `Let $D$ be a submodule identity restriction sample.` | Restricting the identity to a submodule in both domain and codomain gives its own identity. See `tests/GapImagesOfRestrictedLinearIdentity`. |
+| `Let $D$ be a rank one operator evaluation sample.` | The operator formed from a functional and a vector factors through the scalar module by the span map. See `tests/GapImagesOfRankOneEvaluation`. |
+| `Let $D$ be a two sided algebra multiplication sample.` | Left multiplication by one element commutes with right multiplication by another in an associative algebra. See `tests/GapImagesOfTwoSidedMultiplication`. |
+| `Let $D$ be a composable module map pair.` | Two composable module maps. See `tests/GapLinearMapCompositionAssembly`. |
+| `Let $D$ be a composable algebra morphism pair.` | Two composable algebra morphisms. See `tests/GapAlgHomCompositionAssembly`. |
+| `Let $D$ be a composable algebra equivalence pair.` | Two composable algebra equivalences. See `tests/GapAlgEquivCompositionAssembly`. |
+| `Let $D$ be a composable ring equivalence pair.` | Two composable ring equivalences. See `tests/GapRingEquivCompositionAssembly`. |
+| `Let $D$ be a composable additive equivalence pair.` | Two composable additive equivalences. See `tests/GapAddEquivCompositionAssembly`. |
+| `Let $D$ be a composable multiplicative equivalence pair.` | Two composable multiplicative equivalences. See `tests/GapMulEquivCompositionAssembly`. |
+| `Let $D$ be a composable ring map pair.` | Two composable ring maps. See `tests/GapRingHomCompositionAssembly`. |
+| `Let $D$ be a composable nonunital ring map pair.` | Two composable nonunital ring maps. See `tests/GapNonUnitalRingHomCompositionAssembly`. |
+| `Let $D$ be a composable additive monoid map pair.` | Two composable additive monoid maps. See `tests/GapAddMonoidHomCompositionAssembly`. |
+| `Let $D$ be a composable monoid map pair.` | Two composable monoid maps. See `tests/GapMonoidHomCompositionAssembly`. |
+| `Let $D$ be a composable additive magma map pair.` | Two composable additive magma maps. See `tests/GapAddHomCompositionAssembly`. |
+| `Let $D$ be a composable magma map pair.` | Two composable magma maps. See `tests/GapMulHomCompositionAssembly`. |
+| `Let $D$ be a pair of intermediate fields.` | Two intermediate fields of a common ambient object. See `tests/GapIntermediateFieldIntersectionAssembly`. |
+| `Let $D$ be a pair of subalgebras.` | Two subalgebras of a common ambient object. See `tests/GapSubalgebraIntersectionAssembly`. |
+| `Let $D$ be a pair of subfields.` | Two subfields of a common ambient object. See `tests/GapSubfieldIntersectionAssembly`. |
+| `Let $D$ be a pair of subrings.` | Two subrings of a common ambient object. See `tests/GapSubringIntersectionAssembly`. |
+| `Let $D$ be an additive subgroup intersection pair.` | Two additive subgroups of a common ambient object. See `tests/GapAddSubgroupIntersectionAssembly`. |
+| `Let $D$ be a subgroup intersection pair.` | Two subgroups of a common ambient object. See `tests/GapSubgroupIntersectionAssembly`. |
+| `Let $D$ be an additive submonoid image comparison.` | A homomorphism, an additive submonoid in the source and an additive submonoid in the target. See `tests/GapImagesOfAddSubmonoidObjects`. |
+| `Let $D$ be a submonoid image comparison.` | A homomorphism, a submonoid in the source and a submonoid in the target. See `tests/GapImagesOfSubmonoidObjects`. |
+| `Let $D$ be a nonunital subalgebra image comparison.` | A homomorphism, a nonunital subalgebra in the source and a nonunital subalgebra in the target. See `tests/GapImagesOfNonUnitalSubalgebraObjects`. |
+| `Let $D$ be a Lie subalgebra image comparison.` | A homomorphism, a Lie subalgebra in the source and a Lie subalgebra in the target. See `tests/GapImagesOfLieSubalgebraObjects`. |
+| `Let $D$ be a Lie ideal image comparison.` | A homomorphism, a Lie ideal in the source and a Lie ideal in the target. See `tests/GapImagesOfLieIdealObjects`. |
+| `Let $D$ be an intermediate field image comparison.` | A homomorphism, an intermediate field in the source and an intermediate field in the target. See `tests/GapImagesOfIntermediateFieldObjects`. |
+| `Let $D$ be a subalgebra image comparison.` | A homomorphism, a subalgebra in the source and a subalgebra in the target. See `tests/GapImagesOfSubalgebraObjects`. |
+| `Let $D$ be a subfield image comparison.` | A homomorphism, a subfield in the source and a subfield in the target. See `tests/GapImagesOfSubfieldObjects`. |
+| `Let $D$ be a subsemiring image comparison.` | A homomorphism, a subsemiring in the source and a subsemiring in the target. See `tests/GapImagesOfSubsemiringObjects`. |
+| `Let $D$ be a subring image comparison.` | A homomorphism, a subring in the source and a subring in the target. See `tests/GapImagesOfSubringObjects`. |
+| `Let $D$ be an additive subgroup image comparison.` | A homomorphism, an additive subgroup in the source and a additive subgroup in the target. See `tests/GapImagesOfAddSubgroupObjects`. |
+| `Let $D$ be a subgroup image comparison.` | A homomorphism, a subgroup in the source and a subgroup in the target. See `tests/GapImagesOfSubgroupObjects`. |
 | `a two sided additive inverse pair` | Both sums of the given additive monoid elements must be zero. Reversing them constructs the inverse unit. See `tests/GapAdditiveUnitInverseAssembly`. |
 | `a two sided inverse pair` | Both products of the given monoid elements must be one. Reversing them constructs the inverse unit. See `tests/GapUnitInverseAssembly`. |
 | `a quadratic algebra coordinate pair` | With $u^2=a+bu$, multiply $c+du$ and $e+fu$ by distributing and reducing the square. See `tests/GapQuadraticCoordinateElements`. |
@@ -11040,7 +11044,7 @@ Further forms that the fields use (they are read for any vocabulary):
 | `Every cyclic group $G$ is abelian.`, `Every point $P$ lying on $\Gamma$ is distinct from $O$.`, `Every even prime is equal to $2$.` | `Every NP $x$ is …` is `For every NP $x$, $x$ is …`: adjectives, nouns and comparisons (`equal to`, `at most`, `less than`) of the vocabulary about each object of the noun phrase; without a variable (`Every subgroup of $G$ of order $2$ is cyclic.`) the object has one of its own, after the noun's words |
 | `Every $\tau$-open subset of $X$ is $\sigma$-closed.`, `All $\tau$-open sets are open in $\sigma$.`, `Suppose that every $\sigma$-open set is $\tau$-open.`, `If every subset of $X$ that is open in $\sigma$ is open in $\tau$, then …` | a formula before a hyphen is part of an adjective (`$\tau$-open`), not the variable of the noun phrase, and the phrase may begin with it; and `every NP is …` is read as a hypothesis too (after `Suppose that`, `Assume that`, `If`), as the sentence `Every NP is ….` is |
 | `All primes greater than $2$ are odd.`, `All subgroups of an abelian group are normal.` | `All NOUNS … are …` is `Every NOUN … is …`: each of them (not with words said of them together, `All primes greater than $2$ are distinct.`; `equal to $1$`, `coprime to $n$` are of each) |
-| `Every ideal $M$ of $R$ is maximal if and only if $R/M$ is a field.`, in a result `An ideal $M$ of $R$ is prime if and only if $R/M$ is an integral domain.` | `For every ideal $M$ of $R$, $M$ is maximal if and only if $R/M$ is a field.`: the letter is bound for the whole sentence. The same with every other phrase whose letter a later statement names, `every $x\in A$ is positive if $2x$ is positive` ([Statements made of statements](#statements-made-of-statements)) |
+| (field `structures`) `Every ideal $M$ of $R$ is maximal if and only if $R/M$ is a field.`, in a result `An ideal $M$ of $R$ is prime if and only if $R/M$ is an integral domain.` | `For every ideal $M$ of $R$, $M$ is maximal if and only if $R/M$ is a field.`: the letter is bound for the whole sentence. The same with every other phrase whose letter a later statement names, `every $x\in A$ is positive if $2x$ is positive` ([Statements made of statements](#statements-made-of-statements)) |
 | `Every integer greater than $1$ has a prime divisor.`, `Let $n$ be an integer greater than or equal to $2$.`, `a real number less than $0$` | a number with a bound after the noun: `greater than`, `larger than`, `less than`, `smaller than`, `greater than or equal to`, `less than or equal to` (core vocabulary) |
 | `Every increasing sequence that is bounded above converges.`, in a result `A nonempty set of integers that is bounded above has a greatest element.` | `that is` (`which is`, `that are`) before words about the noun: the words as adjectives of the noun, `Every bounded above increasing sequence converges.` (the clause ends before the last verb) |
 | `$S$ is compact if and only if $S$ is closed and bounded.`, `$G$ is cyclic or $G$ is isomorphic to $V$.`, `$n_3(G)=1$ or $n_3(G)=4$.` | two clauses joined by `if and only if` or by `or`, each a clause of its own (a formula, adjectives, a noun) |
@@ -11097,13 +11101,14 @@ Further forms that the fields use (they are read for any vocabulary):
 | `$P(|X-\mathbb{E}X|\ge t)\le\frac{\operatorname{Var}X}{t^2}$`, `\operatorname{Var}(X+Y)=\operatorname{Var}X+\operatorname{Var}Y` (field `randomvariables`) | an expectation or a variance inside a probability is a number, not a function of the outcome; `\operatorname{Var}X` is `\operatorname{Var}(X)` |
 | `$\mathbb{E}[XY]=\mathbb{E}X\,\mathbb{E}Y$` | in a product, an expectation without parentheses is of the factor right after it |
 | `E[X]`, `\mathrm{E}[X^2]` (field `randomvariables`) | the expectation, as `\mathbb{E}[X]` (the brackets are no application, whatever `E` names) |
+| `$\mathbb{E}[X-Y]^2$`, `$\mathbb{E}(X)^2$`, `$\mathbb{E}(X\mid Y)^2$` | the square of the expectation. `$\mathbb{E}(X-Y)^2$` is **refused**: a longer term in round parentheses may have the exponent itself. Write `$\mathbb{E}[(X-Y)^2]$` or `$(\mathbb{E}[X-Y])^2$`. The same holds for `\operatorname{Var}` and for the exponents `+` and `-1` |
 | `Let $A$ be an $n\times n$ matrix with $n$ distinct eigenvalues.`, `the row rank of $A$`, `the column rank of $A$` (field `matrices`) | a square matrix with exactly `n` real eigenvalues; the ranks of `Aᵀ` and of `A` |
 | `Let $K\subseteq L\subseteq M$ be fields.`, `Let $A\subseteq B$ be finite sets.` | new variables, each an object of the plural noun, with the chain of inclusions as a condition (`$A\subseteq X$ be finite`, of a bound `X`, is a subset of it) |
 | `Let $K\subseteq L$ be fields with $[L:K]=2$.` | the condition after `with` comes after the inclusions (which it may need) |
 | `every closed and bounded subset of $X$` | adjectives joined by `and`, one of them relative to the complement (`closed in $X$`) |
 | `Let $T\colon V\to W$ be a linear map between finite-dimensional vector spaces.` | both letters of the signature are objects of the noun after `between` (in the singular), then the map |
 | `$U\cap W$ and $U+W$ are subspaces of $V$`, `$a^2$ and $b^2$ are nonnegative` | each of the two formulas is as the words say (a plural noun in the singular); not for a relation of the two (`isomorphic`, `distinct`, …) |
-| `every subspace of $V$ has dimension at most $3$`, `has order at most $6$` (`at least`) | finite-dimensional of dimension `\le 3`; finite with at most `6` elements (at least: or infinite) |
+| (field `structures`) `every subspace of $V$ has dimension at most $3$`, `has order at most $6$` (`at least`) | finite-dimensional of dimension `\le 3`; finite with at most `6` elements (at least: or infinite) |
 | `Let $G$ be a group of order $p^n$, where $p$ is a prime and $n\ge1$.`, `Let $H$ be a subgroup of $G$, where $G$ is a finite group and $|G|=6$.` | the letters after `where` first, each as its part says (`$v$ is a NP`, a condition `$n\ge1$`; a condition on the letter of the part before is said `with` it), then the object |
 | `$[M:K]=[M:L][L:K]$` | a degree or an index after another is a factor |
 | `$N$ contains $H$`, `$N$ contains the commutator subgroup of $G$`, `$A$ contains $x$` | `H\subseteq N` of a set, `x\in A` of an element |
@@ -11129,7 +11134,7 @@ Further forms that the fields use (they are read for any vocabulary):
 | `Let $(a_n)$ be a sequence with $a_n\to s$ and $(b_n)$ a sequence with $b_n\to t$.`, `Then $a_n+b_n\to s+t$.` | two binders (`be` left out in the second); a limit of a term with a subscript, along its index |
 | `Every integer $n>1$ has a prime divisor.` | for every such `n` |
 | `$f$ has at most $n$ real roots`, `exactly`, `at least` (field `polynomials`) | the set of real roots is finite with at most `n` elements (the zero polynomial has infinitely many) |
-| `Then $n^2>n$ if $n$ is odd.`, `Then $\sqrt{n}$ is irrational if $n$ is not a perfect square.`, `Then $p$ divides $k^p-k$ for $k>0$.` | as `If $n$ is odd, then $n^2>n$.` (not `if and only if`, `only if`, `even if`; and not after a clause that binds variables of its own, `there exists $\delta>0$ such that …`, where a condition that names them is part of that clause) |
+| `Then $n^2>n$ if $n$ is odd.`, `Then $\sqrt{n}$ is irrational if $n$ is not a perfect square.`, `Then $p$ divides $k^p-k$ for $k>0$.` | as `If $n$ is odd, then $n^2>n$.` (not `if and only if`, `only if`, `even if`). After a clause that binds variables of its own (`there exists $\delta>0$ such that …`, `no integer $n$ …`), see [What a range or a condition is about](#what-a-range-or-a-condition-is-about) |
 | `there exists $\delta>0$ such that $|x^2-1|<\varepsilon$ whenever $|x-1|<\delta$` | `whenever $ψ$` is `for $ψ$`: for every value of the new variables of `ψ`, inside the clause. Of several statements after `whenever` (`whenever $x>0$ and $f(x)\neq0$`), all are the condition. More forms are in [Conditions at the end](#conditions-at-the-end) |
 | `Let $(X,d)$ be a metric space.`, `Then $(X,d)$ is complete.` | the space `X`, with the vocabulary's distance `d` (`$(X,d)$ is …` is about `X`) |
 | `Let $f\in C([0,1])$.`, `Let $f\in C^1([a,b])$.` | a real function continuous (continuously differentiable) on the set, which is its domain, as for `f\colon[0,1]\to\mathbb{R}`: its adjectives are said there. Where `[0,1]` is a type of a field (`unitsquare`), `C([0,1])` is the continuous functions on that type (`C^1([0,1])` is not read) |
@@ -11159,7 +11164,7 @@ Further forms that the fields use (they are read for any vocabulary):
 | `Let $(a_n)$ be a sequence of real numbers that is either non-decreasing or non-increasing.`, `a sequence that is bounded above or bounded below` | an object with the one property or the other, after `that is` (`either` is left out; of a sequence, the properties of its terms, as before the noun). Each side is a modifier without `and` or a comma: with them the text does not say how far `or` reaches, and the noun phrase is not read |
 | `$x<0$, $x=0$ or $x>0$`, `$x<0$ or $x=0$ or $x>0$`, `$x$ is positive, $x$ is negative or $x=0$`, `$x$ is positive, negative or zero` | one of them: a list whose last word is `or` is read as one, or not at all (a list with `and`, `$x^2\ge0$, $x^4\ge0$ and $x^6\ge0$`, is several claims) |
 | `$a^2\equiv0$ or $a^2\equiv1\pmod4$`, `$n^3\equiv0$ or $n^3\equiv1$ or $n^3\equiv8\pmod9$` | the modulus of the last congruence is that of those before it |
-| `$x$ is neither positive nor negative`, `The number $1$ is neither prime nor composite.` | `$x$ is not positive and $x$ is not negative` |
+| `$x$ is neither positive nor negative`, `The number $1$ is neither prime nor composite.`, `Let $n$ be an integer that is neither even nor prime.` | `$x$ is not positive and $x$ is not negative`. More on `not` in front of several words is in [Negated lists](#negated-lists) |
 | `$f$ is continuous but not differentiable at $0$`, `$f$ is continuous and not differentiable at $0$` | `$f$ is continuous and $f$ is not differentiable at $0$` (`but not` as `and not`) |
 | `The function $f(x)=x^2$ is differentiable at $0$.`, `The function $x\mapsto|x|$ is not differentiable at $0$.` | what the words say of the real function of `x` on the line (its values defined where the claim uses them) |
 | `$\lim a_n$`, `$\lim(a_n+b_n)$`, `$\lim_n a_n$` | the limit of the sequence as its index (`n`, `m`, `k`, …: the one letter of the subscripts) tends to infinity, `\lim_{n\to\infty}` |
@@ -11180,7 +11185,7 @@ Further forms that the fields use (they are read for any vocabulary):
 | `Let $F$ be a field with at least four elements.`, `with at most $n$ elements`, `a commutative ring with $1$` (`with identity`, `with unity`) | infinite or of order at least `n`; finite of order at most `n`; every ring of the vocabulary has an identity |
 | `Let $X$ be a random variable with values in $\{0,1\}$.` | `X\in\{0,1\}` almost surely |
 | `Let $f\colon\mathbb{R}\to\mathbb{R}$ be continuous at $0$.` | the map, then the hypothesis `Suppose that $f$ is continuous at $0$.` |
-| `Let $f$ be continuous on $[a,b]$.`, `Let $n$ be odd.`, `Let $f$ be continuous on $[a,b]$ and differentiable on $(a,b)$.` | words without a noun: a real number where the words fit one (as `every positive $x$`), otherwise the one kind of object (function, sequence, set, matrix, …) that the words fit, of the field of the words where it has one (`continuous on $[a,b]$` of the field `realfunctions` fits functions, `convergent` of the field `series` sequences), else the most general of one type (`twice differentiable` of the field `calculus`: a function, not a sequence or a polynomial); `Let $f$ and $g$ be differentiable at $x_0$.`, `Let $f,g$ be continuous.`: each of them; after `and`, the hypothesis `Suppose that $f$ is differentiable on $(a,b)$.` Where the words fit several kinds other than numbers, the article says which, with a noun. Words that are a noun themselves are that noun: `Let $x$ be real with $x\le D$.` binds a real number, not a `real function` |
+| `Let $f$ be continuous on $[a,b]$.`, `Let $n$ be odd.`, `Let $f$ be continuous on $[a,b]$ and differentiable on $(a,b)$.` | words without a noun: read where the words or the letter leave one kind of object. A number, where the words fit one and authors use the letter for numbers (`x`, `n`, `K`, `\varepsilon`; not `f`, `T`, `\mu`). A function, for a letter such as `f`, `g`, `u`, `F` or `\varphi` or with a place (`continuous on $[a,b]$`), where the words fit no number. A sequence, for `convergent` or a letter such as `$(a_n)$`. Of several kinds that are no numbers, the one of the field of the words where it has one, else the most general of one type (`twice differentiable` of the field `calculus`: a function, not a sequence or a polynomial). `Let $f$ and $g$ be differentiable at $x_0$.`, `Let $f,g$ be continuous.`: each of them; after `and`, the hypothesis `Suppose that $f$ is differentiable on $(a,b)$.` Everything else is refused, also after `Suppose that` and `If`: `Let $f$ be odd.`, `Let $X$ be normal.`, `Let $P$ be irreducible.`, `Suppose that $S$ and $T$ are independent.` The text has to say what the letter is, with a noun (`Let $f$ be an odd function.`). Words that are a noun themselves are that noun: `Let $x$ be real with $x\le D$.` binds a real number, not a `real function` |
 | `$\operatorname{Var}(X_1+\dots+X_n)$`, `$\frac{x_1+\cdots+x_n}{n}$` | a sum (product) with an ellipsis inside brackets as well |
 | `Let $S$ be a finite set with $n$ elements.`, `Let $G$ be a group with $6$ elements.`, `every nonzero element of $K$ is invertible` | a finite set with `n` elements; a finite structure of order `n`; elements `a\ne0`, and with an inverse |
 | `Let $U$ be a nonempty open set. Then there is $x\in U$ such that …`, `$\sigma(S)\in S$`, `… for every $x\in U$` | membership in a set that the result binds |
@@ -11191,8 +11196,8 @@ Further forms that the fields use (they are read for any vocabulary):
 | `the M\"obius function` | TeX accents in words are read as the letters they print (`Möbius`) |
 | `\newif\ifmarked`, `\newcommand{\rev}[1]{\ifmarked{\color{magenta}#1}\else#1\fi}`, `\marginpar{…}` | the marks of a revision: a conditional of the preamble (`\newif`, `\…true`, `\…false`, `\ifdefined`) selects its branch, and colour and margin notes are layout. The sentences are read as in the clean version |
 | `\footnote{…}`, `\textcolor{white}{…}` | A footnote is not read. In a result, `leanify check` warns about it, since it may state a condition: state a condition in the text. Text in white is not seen by a reader of the page, so a sentence that contains it is not read (`tests/Ambiguous`). |
-| `$x$ is neither positive nor negative.`, `$x$ is not positive or $x$ is not negative.` | what they say. `$x$ is not positive or negative` is **not read**: write one of these (`tests/Ambiguous`) |
-| `Let $\mathcal C$ denote the class of bivariate copulas, that is, distribution functions on $[0,1]^2$ with uniform marginals, and we refer to … for background.` | a class that is a noun of the vocabulary: when the gloss after `that is,` is not read, the noun is the definition |
+| `$x$ is neither positive nor negative.`, `$x$ is not positive or $x$ is not negative.` | what they say. `$x$ is not positive or negative` is **refused**: write one of these ([Negated lists](#negated-lists), `tests/Ambiguous`) |
+| `Let $\mathcal C$ denote the class of bivariate copulas, that is, distribution functions on $[0,1]^2$ with uniform marginals, and we refer to … for background.` | a class that is a noun of the vocabulary: when the gloss after `that is,` is not read, the noun is the definition. Only a reference may follow the gloss: a sentence with more behind it (`…, that is, GLOSS, and suppose that $φ$.`) is not read |
 | `The copulas $M(u,v)\coloneqq\min\{u,v\}$, $W(u,v)\coloneqq…$, and $\Pi(u,v)\coloneqq uv$ describe comonotonicity, countermonotonicity, and independence, respectively.` | as `Let DEFS denote the comonotonicity, countermonotonicity, and independence copulas.` (`describe`, `represent`, `model`, `correspond to`) |
 | `For a copula $C$, Spearman's rho is \begin{equation}\rho(C)=12\int_0^1\!\int_0^1C(u,v)\,du\,dv-3,\end{equation} as given in \cite{…}, a classical measure of concordance.` | `For a NOUN $x$, the NAME is DISPLAY` defines the symbol also with `=`, when the symbol is new; words without a formula after the display (`, as given in \cite{…}, …`, `, which emphasizes …`) assert nothing |
 | `For a copula $C$, we write $C^\top(u,v)\coloneqq C(v,u)$ for the transpose of $C$.` | a definition with its name: `its transpose` is then read |
@@ -11236,7 +11241,7 @@ each form):
 | `$f$ is smaller than $g$ in the hazard rate order` | a stochastic order (field `stochasticorders`), not a comparison of numbers |
 | `Let $f$ be a $3$ times differentiable function.`, `an $n$ times continuously differentiable function` | a number of times before the noun, the argument of a modifier (field `calculus`) |
 | `Let $f$ and $g$ be probability densities with finite mean.` | a modifier after a plural noun, said of each variable |
-| `We write $\operatorname{ord}(\sigma)$ for the order of a permutation $\sigma$.` | a noun before a letter of a definition gives its type; with fields in which `the order of` has a meaning for groups and for permutations, it says which ([Libraries](libraries.md#words-with-a-meaning-in-several-fields)) |
+| `We write $\operatorname{ord}(\sigma)$ for the order of a permutation $\sigma$.` | a noun before a letter of a definition gives its type; with fields in which `the order of` has a meaning for groups and for permutations, it says which ([Libraries](library-guide.md#words-with-a-meaning-in-several-fields)) |
 | `If $K\subseteq\{(x,z)\in[0,1]^2:z=T(x)\}\cup(N_1\times[0,1])\cup([0,1]\times N_2)$, then every $\gamma\in\Gamma$ with $\gamma(K)=1$ satisfies $\gamma=\gamma_T$, and $T$ is Lebesgue measure preserving.` | sets of pairs of points: unions, products with a *finite subset of `[0,1]`*, inclusion; two couplings are equal when they agree on every measurable set |
 | `Let $Y$ be an integrable random variable with continuous distribution function $F$, and let $Z$ be uniformly distributed on $[0,1]$ and defined on the same probability space. Then $\mathbb{E}[YZ]\le\mathbb{E}[Y\,F(Y)]$, with equality if and only if $Z=F(Y)$ almost surely.` | the two random variables of a result are a random pair: the result is about every joint law of such a pair, a probability measure on `ℝ × [0,1]` whose second coordinate is uniform. `\mathbb{E}[…]` is the expectation for that law, `F` is the distribution function of `Y`, and `almost surely` is for that law. A statement about a pair on any probability space depends only on the joint law, so this is the same statement |
 | `Let $X$ be a random variable. Then $P(|X|\ge a)\le E[|X|]/a$ for every $a>0$.` (field `randomvariables`) | a random variable of the field (with `let $Z$ be uniformly distributed on $[0,1]$` after it, the first of a random pair, as above) |
@@ -11357,7 +11362,9 @@ a warning.
 
 A period can close an inline formula and its sentence together.
 For example, `Then $x^2\ge0.$ Hence $x^2+1>0$.` gives two sentences.
-Decimal points inside a formula stay inside it. A preamble command whose
+Decimal points inside a formula stay inside it. A decimal number is read only as the value
+after `\approx` (`$g\coloneqq\frac{173}{363}\approx0.4766$`): elsewhere write a fraction,
+`\frac12` for `0.5`. A preamble command whose
 entire expansion is a literal display environment name works in both
 delimiters, including a label in the display.
 
@@ -11398,8 +11405,8 @@ unavailable as a delimiter.
    …", "define $\Phi:[-1,1]\to[-1,1]$ by …". A parametrized piece states its
    parameter range on the same line: `e_b\coloneqq…,\qquad b\in(0,\tfrac12]`.
    An argument whose domain the article does not state has its natural domain:
-   `$T_w(x)\coloneqq\begin{cases}…\end{cases}$` is defined at the `x` where one of its
-   cases applies, and `$\Delta(x,z)\coloneqq\varphi(x)+\psi(z)-c(x,z)$` at the points
+   `\[T_w(x)\coloneqq\begin{cases}…\end{cases}\]` is defined at the `x` where one of its
+   cases applies (write `cases` in a display: between dollar signs it is not read), and `$\Delta(x,z)\coloneqq\varphi(x)+\psi(z)-c(x,z)$` at the points
    where the functions on its right side are. A use of the symbol outside this domain is
    a definedness condition that fails, so a formula `$e_b\coloneqq…$` with a range
    `$b\in(0,\tfrac12)$` cannot be used at `$b=\tfrac12$`: state the range the article
@@ -11409,14 +11416,16 @@ unavailable as a delimiter.
    stays bound in the result's later sentences that use it. What a sentence with a
    condition of its own on this variable keeps is in
    [Letters that several sentences share](#letters-that-several-sentences-share).
-7. **Cite what a step uses.** "By Lemma~\ref{…}, …", "By \cref{…}, …", "…, by
-   \eqref{…}", "\eqref{…} gives …", and with several results "By \eqref{…} and
+7. **Cite what a step uses.** In a proof: "By Lemma~\ref{…}, …", "By \cref{…}, …", "…, by
+   \eqref{…}", at the beginning of a paragraph "\eqref{…} gives …" (after a period, begin the
+   sentence with a word), and with several results "By \eqref{…} and
    Lemma~\ref{…}, we have …". A proof sentence may use the earlier sentences of its
    proof and the results it cites, and nothing else. The citation audit rejects
    a Lean justification that uses anything more.
 8. **Split a statement into its claims.** "Both constants are sharp. The
    maximum $\frac{27}{128}$ of $\beta-\alpha$ is attained only by $A_{3/4}$, …"
-   is two sentences: a remark and a claim.
+   is two sentences, and each is a claim. The first is about the claims with a constant
+   before it (*sharpness* in the table of the [claims](#claims)); without one it is not read.
 9. **Decimal values are approximations.** Write `g_*\coloneqq\frac{173-16\sqrt3}{363}\approx0.4002`,
    not `=0.4002\ldots`: an `\approx` value is an illustration and asserts
    nothing.
@@ -11431,11 +11440,13 @@ unavailable as a delimiter.
     ([what a later condition on `w` changes](#letters-that-several-sentences-share)). A symbol defined
     under a binder whose name does not show the variable (`z_-(x)` under "For
     $b\in(0,\frac12]$") depends on it implicitly: each use takes the `b` of its
-    context.
+    context. So a statement about `z_-(1)` binds `b` as well ("For every
+    $b\in(0,\frac12)$ we have $z_-(1)<1$").
 13. **Overloading needs disjoint domains.** A family defined again on a further
     parameter domain (`\kappa_w` for `w\in[\frac12,1)`, later `\kappa_b` for
     `b\in(0,\frac12)`) is one family on the union. Its well-definedness asks
-    that the domains do not overlap, which is the paper's "no confusion can arise".
+    that the two definitions agree where the domains overlap, which is the paper's "no
+    confusion can arise".
 
 ## Definitions
 
@@ -11446,7 +11457,7 @@ unavailable as a delimiter.
 | several quantities | `For a NOUN $F$, the transpose of $F$ is $F^\top(u,v)\coloneqq F(v,u)$, and the NAME of $F$ is …` |
 | map on a ray | `Define $f:(0,\infty)\to\mathbb{R}$ by $f(x)\coloneqq x+\frac1x$.` (an interval may have an infinite end: `(0,\infty)`, `[1,\infty)`, `(-\infty,0]`. Its domain makes `\frac1x` well defined) |
 | map with signature | `define $\Phi:[-1,1]\to[-1,1]$ by \[…\]` (a `cases` display is a piecewise definition; a piece may follow as `on $(-1,-\frac34)$, parametrically by \[…\]`) |
-| definition with an observation | `… and observe that $2r-\Phi(r)=-\Phi(-r)$ for every $r\in[-1,1]$.` (the observation is a claim) |
+| definition with an observation | `Define $\Phi:[-1,1]\to[-1,1]$ by \[\Phi(r)\coloneqq r^3\] and observe that $\Phi(-r)=-\Phi(r)$ for every $r\in[-1,1]$.` (the observation is a claim. After a map with its signature and a display) |
 | family | `For $c\in[0,1]$, let $D_c$ denote the NOUN associated with $\gamma_{\zeta_c}$ from Section~\ref{sec:preliminaries}.` |
 | family with a local map | `For $w\in[0,1]$, let $A_w$ be the NOUN associated with $\gamma_{T_w}$, where $T_w:[0,1]\to[0,1]$ is given by \begin{equation}…\end{equation}` |
 | auxiliary symbol | `For $b\in(0,\frac12]$, set $z_b\coloneqq\frac{b}{2(1-b)}$ and let $B_b$ be …` |
@@ -11455,7 +11466,7 @@ unavailable as a delimiter.
 | a family of functions | `For $s\in[0,1]$ and $u,v\in[0,1]$, set $S_s(u,v)\coloneqq\min\{u,v,1-s\}+\max\{u+v+s-2,0\}$.` (indexed by the first variable, a function of the others) |
 | a family written with `=` | `For every positive integer $r$ and every real number $x>0$ let $F_r(x)=\frac{\log^r(x)}{x}$.` (with `=` as with `\coloneqq`, after `let`, `set`: the family `F_r`, indexed by the subscript, a function of the arguments. `$F_1(1)$` is its member at `1`, `$F_2'(x)$` the derivative of the member, where the article defines no `F'` of its own) |
 | a name with a numeral | `For $x\in(-1,1)$ let $\mathrm{Li}_2(x)=\sum_{n=1}^{\infty}\frac{x^n}{n^2}$.` (`\mathrm{Li}_2`, `L_2`: a numeral in a subscript is part of the name) |
-| binders of a definition | `For $n\in\mathbb{Z}$ with $n\ge1$ and $x\in\mathbb{R}$ with $x>0$ let $G(n,x)=x^n+1$.`, `For $x\in A$ and $y\in B$ with $x<y$ let …`, `For a positive integer $n$ let $b_n=n+1$.` (each formula binder with its condition, or a condition after them all; the comma before `let`, `set`, `define`, `put`, `write`, `we`, `there` may be left out after a letter) |
+| binders of a definition | `For $n\in\mathbb{Z}$ with $n\ge1$ and $x\in\mathbb{R}$ with $x>0$ let $G(n,x)=x^n+1$.`, `For $x\in A$ and $y\in B$ with $x<y$ let …`, `For a positive integer $n$ let $b_n=n+1$.` (each formula binder with its condition, or a condition after them all; `A` and `B` are sets that the article defines, `Let $A\coloneqq(0,\infty)$.`; the comma before `let`, `set`, `define`, `put`, `write`, `we`, `there` may be left out after a letter) |
 | a piecewise function | `For $a\in(0,1]$ and $u,v\in[0,1]$, let \[A_a(u,v)\coloneqq\begin{cases}\min\{u,v\}&\text{if }\min\{u,v\}\le a,\\ a+\frac{(u-a)(v-a)}{1-a}&\text{otherwise.}\end{cases}\]` (a display; each row is a value and its condition, `v & φ` or `v & \text{if } φ`, and the first row whose condition holds gives the value. A last row `\text{otherwise}` is for the points where no row before it applies; without it the function is defined only where a row applies. A value has to be meaningful only where its row applies: `1-a` is not zero in the second row) |
 | combinations of functions on the square | `For $r\in[0,1]$, set $M_r\coloneqq(1-r)\Pi+rM$.`, `$\frac{M+W}2$`, `$-C$` (functions on the unit square are added, subtracted, and multiplied or divided by a number, value by value: `(1-r)\Pi+rM` is the function `(u,v)\mapsto(1-r)\Pi(u,v)+rM(u,v)`; an order between two of them, `$W\le C\le M$`, is the order of their values at every point) |
 | a letter for a function and for a family | `$M$` and `$M_r$` (a letter may name a constant or function and, written with a subscript, a family: the two are different symbols, and the readings show the family as `M_{r}`) |
@@ -11466,7 +11477,7 @@ unavailable as a delimiter.
 | named map | `For $c\in[0,1]$, the corresponding rank map $\zeta_c:[0,1]\to[0,1]$ reads \[…\]` |
 | notion of the vocabulary | `Lebesgue measure on $[0,1]$ is denoted by $\mathrm{Leb}$.` |
 | relation | `We say that a NOUN $F$ is \emph{supported on the graph} of a Borel measurable $f:[0,1]\to[0,1]$ if $F(u,v)=…$ for all $u,v\in[0,1]$.` |
-| a class described by its members | `Let $\mathcal F$ denote the class of Borel measurable functions $f:[0,1]\to\mathbb{R}$ with $\int_0^1 f(x)\,dx=0$ and $\int_0^1 f(x)^2\,dx=1$.` (the objects for which the conditions are meaningful and hold: the functions that are integrable with integral zero; it is not asked that every function be integrable) |
+| a class described by its members | `Let $\mathcal F$ denote the class of Borel measurable functions $f:[0,1]\to\mathbb{R}$ with $\int_0^1 f(x)\,dx=0$ and $\int_0^1 f(x)^2\,dx=1$.` (the objects for which the conditions are meaningful and hold: the functions that are integrable with integral zero; it is not asked that every function be integrable. The words `Borel measurable` need `vocab=math`) |
 | a function on a class, and a family indexed by it | `For a function $A:\mathcal C\to\mathbb{R}$, let $\mathcal R_A\coloneqq\{(A(C),R(C)) : C\in\mathcal C\}$.`, then `$\mathcal R_\beta=\mathcal R_\rho=\{(m,r) : |m|\le r\le1\}$`, `$\mathcal R_{\tau^*}$` (the domain of the signature is a class of the article, `Let $\mathcal C$ denote the set of NOUNS.`; the value of the variable is asked for at members of the class only) |
 | a family with two subscripts | `For $r\in[0,1]$ and $g\in[-r,r]$, set $C_{r,g}\coloneqq(1-r)\Pi+\frac{r+g}2M+\frac{r-g}2W$.` (the subscripts are the binder's variables, all of them and in its order; then `C_{r,r}`, `C_{r,-r}`) |
 | a set for every value of a parameter | `For a positive integer $d$, let $\mathcal{S}_d$ denote the set of positive definite $d\times d$ matrices.` (the objects that the plural noun phrase describes, for each `d`; then `Let $A\in\mathcal{S}_d$.`, `$A^{-1}\in\mathcal{S}_d$`) |
@@ -11487,7 +11498,7 @@ unavailable as a delimiter.
 | a class of families | the same with a quantity of a parameter (`\lambda=2^j` set for every positive integer `j`) and a constant `uniform in $j$`: the members are families `j ↦ f_j`, `f` in the condition is the member at `j`, and `j` is bound after the constants, so the bound is uniform in `j` |
 | a fixed variable | `To describe the supporting lines of the region, fix $\kappa>0$ and define \[d_\kappa(x,z)\coloneqq x^2z-\kappa\,xz^2.\]`, `For the second regime, fix $b\in(0,\frac12)$ and put $\kappa_b\coloneqq\frac{2(1-b)}{b}$.` |
 | an implicit parameter | `For $b\in(0,\frac12]$, set \begin{equation}z_-(x)\coloneqq\frac{x+b-1}{2(1-b)},\qquad z_+(x)\coloneqq\frac{1-b-(1-2b)x}{2(1-b)}.\end{equation}` |
-| value and derivative | `define continuous functions $\varphi_w,\psi_w:[0,1]\to\R$ by $\varphi_w(1-w)=0$, $\psi_w(0)=0$, and DISPLAY` with `\varphi_w'(x)=\begin{cases}…\end{cases}` in the display, or `Let $\varphi_b,\psi_b:[0,1]\to\R$ be continuous, normalized by $\varphi_b(1-b)=0$ and $\psi_b(0)=0$, with derivatives DISPLAY` (read as `φ(x) = φ(a) + ∫_a^x φ'`; the derivative may be given on open pieces) |
+| value and derivative | `For $w\in[0,1]$, set $a_w\coloneqq w$, and define continuous functions $\varphi_w,\psi_w:[0,1]\to\R$ by $\varphi_w(1-w)=0$, $\psi_w(0)=0$, and DISPLAY` with `\varphi_w'(x)=\begin{cases}x,&0<x<\frac12,\\1,&\frac12<x<1\end{cases}` in the display (after a binder and a definition `set …`), or `Let $\varphi,\psi:[0,1]\to\R$ be continuous, normalized by $\varphi(0)=0$ and $\psi(0)=0$, with derivatives DISPLAY` (read as `φ(x) = φ(a) + ∫_a^x φ'`; the derivative may be given on open pieces) |
 | a set of pairs | `For $w\in[\frac12,1)$, the support of $\gamma_{T_w}$ is \[S_w\coloneqq\{(x,1-x):0\le x\le1-w\}\cup\{(x,x+w-1):1-w\le x\le1\}.\]` (unions `\cup`, products `[a,b]\times\{c\}`) |
 | the variable of a result or a proof | `Let $w\in[\frac12,1)$.` (in a proof, `Let $x\in(0,\infty)$. Then $\frac{(x-1)^2}{x}\ge0$.` binds `x` in the later steps of the proof); a condition binds its variables as well: `Let $c>0$.`, `Let $c>0$ and $z\in(0,1)$.` |
 | a bound as the domain | `For every $c>0$, …`, `For $c\ge1$, set …`, `For $0<t\le1$, …` (`c>0` is `c\in(0,\infty)`, `0<t\le1` is `t\in(0,1]`) |
@@ -11496,13 +11507,49 @@ unavailable as a delimiter.
 | a symbol with a variable as its subscript | `Let $c>0$, and let $n\ge2$ be an integer. Set $\delta_n\coloneqq\frac cn$. Then $\delta_n>0$.` (the name of the symbol is `\delta_n`, and it takes `c` and `n` as implicit parameters: each use is the symbol at the `n` of its context. Outside the result the name is not defined; a family for every `n` is defined under a binder, `For $n\ge2$, set …`) |
 | a function with parameters, said to be continuous or differentiable | `Let $k\colon\mathbb{R}\to\mathbb{R}$ be a differentiable function. For $t\in\mathbb{R}$, let $h(t)\coloneqq k(t)+t$. Then $h$ is differentiable.` (`h` takes `k` as a parameter; `h` is the function of `t` at the `k` of the result, `h(k)`, and the word is said on the domain of `t`, not on that of the parameter `k`) (`tests/HeldOut`) |
 | a domain that uses an earlier variable | `Let $x\in(0,1]$ and $e\in[0,x]$.` (the claims that use `e` are also about `x`) |
-| upper and lower signs | `For $c\in(0,\infty)$, set $x_\pm(c)\coloneqq c\pm1$.` defines `x_+` and `x_-`; a claim with `\pm` or `\mp` is the two claims, one for each sign. The other places of a sign are in the table of the formulas |
+| upper and lower signs | `For $c\in(0,\infty)$, set $x_\pm(c)\coloneqq c\pm1$.` defines `x_+` and `x_-`; a claim with `\pm` or `\mp` on both sides of an equation, or in an inequality, is the two claims, one for each sign. The other places of a sign are in the table of the formulas |
 | the variable after the definition | `Write $g(t)\coloneqq\min\{\max\{t,0\},1\}$ for $t\in\mathbb{R}$.`, `Define the weight \[a(x,z)\coloneqq x(x+2z),\qquad (x,z)\in[0,1]^2.\]` |
-| the least or the greatest | `For a positive integer $n$, let $j(n)$ be the least positive integer $m$ such that $m^2\ge n$.` (also `smallest`, `minimal`, `largest`, `greatest`, `maximal`; `for which DISPLAY`; `Define $L$ to be|as …`, `We write $L$ for …`, `Denote by $L$ …`): a definite description, well defined where such a least number exists |
+| the least or the greatest | `For a positive integer $n$, let $j(n)$ be the least positive integer $m$ such that $m^2\ge n$.` (also `smallest`, `minimal`, `largest`, `greatest`, `maximal`; `for which DISPLAY`; `Define $L$ to be|as …`, `We write $L$ for …`, `Denote by $L$ …`): a definite description, well defined where such a least number exists. [Descriptions with a condition](#descriptions-with-a-condition) has its other forms |
+| the only number | `Let $x$ be the unique real number with $x^3=8$.` (`the only`): well defined where exactly one number is described |
 | how many | `Let $N$ be the number of primes $p\le 10$.`, `Write $\omega(n)$ for the number of primes $p$ such that $p\mid n$.` (well defined where finitely many numbers are described) |
 | how many, as a value | `Let $n$ be a positive integer and let $N$ be the number of primes less than $n$.`, `Then the number of positive divisors of $n$ is at most $n$.` (the objects of the noun phrase, real numbers, counted where no notion of the vocabulary has the words; defined where they are finitely many) |
 | a symbol after `let` | `Let $c\coloneqq2$.`, `For $k\ge1$, let \[h(k)=\sup_{\substack{n\ge1\\ n\le k}} j(n).\]` (as after `set`) |
 | law of a construction | `For a Borel measurable $T:[0,1]\to[0,1]$, let $\gamma_T$ denote the law of $(X,T(X))$ for $X$ uniformly distributed on $[0,1]$.` |
+
+### Descriptions with a condition
+
+`the smallest NOUN`, `the largest NOUN`, `the unique NOUN` and `the number of NOUNS` may have a
+condition behind them. It says which numbers are compared or counted. So it belongs to the
+description, and it is no assumption of the result.
+
+| written | read as |
+| --- | --- |
+| `Let $m$ be the smallest positive integer $k$ such that $k^2>10$.` (`with`, `satisfying`, `that satisfies`, `for which`, `so that`; `whose square is greater than $10$`) | the least of the positive integers `k` with `$k^2>10$`: `m` is `4`. The letter `k` holds in the description alone |
+| `Let $m$ be the smallest positive integer with $m^2>10$.` | the same. In a description without a letter of its own, the letter that is being defined stands for the number |
+| `For an integer $n\ge1$, let $m_n$ be the smallest positive integer with $m_n>n$.`, `… let $m(n)$ be …` | the same for each `n` |
+| `Let $m$ be the smallest positive integer $k$ such that $k>3$ and $k$ is even.`, `… $k$ such that there is a prime $p$ with $5<p<k$.`, `… $k$ such that $j^2>50$ for every integer $j>k$.` | the whole condition belongs to the description, up to the next comma |
+| `Let $x$ be the unique positive real number with $x^2=2$.` (`the only`) | the number with this property |
+| `Let $n$ be a positive integer, and let $k$ be the number of primes $p$ such that $p<n$.` | the primes below `n` are counted. What is counted has a letter of its own |
+| `Let $d$ be the smallest divisor of $n$ with $d>1$.` | the least of the divisors that are greater than `1` |
+| `Let $d$ be the smallest positive divisor of $n$ with $n>1$.` | here the condition is about `n` alone, and `n` comes from the text. It is an assumption, `Suppose that $n>1$.`, and `d` is `1` |
+
+`Suppose that $m$ is the smallest …` and `If $m$ is the smallest …, then …` define `m` in the same
+way, where nothing has introduced `m`.
+
+These are refused. The first two findings are quoted:
+
+| written | why | write |
+| --- | --- | --- |
+| `Let $m$ be the smallest positive integer with $n>3$.` | "the condition does not name the number that the words before it describe" | a condition on the number (`with $m>n$`), or a sentence of its own (`Suppose that $n>3$.`) |
+| `Let $k$ be the number of positive integers such that $n>3$.` | "the condition does not name the objects that are counted" | a letter for them (`the number of positive integers $j$ such that $j<n$`) |
+| `Let $A$ be the set of all integers with $n>3$.` | the condition does not name the elements of the set | a letter for them (`the set of all integers $j$ with $j>n$`) |
+| `Let $f$ be the unique function with $f(0)=1$.` | `the unique` and `the only` are read of numbers only | `Let $f$ be a function with $f(0)=1$.` |
+| `Let $d>1$ be the smallest divisor of $n$.` | does `$d>1$` select the divisor, or is it a remark about the least one? | `the smallest divisor of $n$ with $d>1$` |
+| `Let $m$ be the smallest positive integer, with $m^2>10$.` | behind the comma, the condition may be a remark too | the sentence without the comma |
+
+A claim that a number is the smallest one with a property (`Then $4$ is the smallest positive integer
+$k$ such that $k^2>10$.`) is not read. State the two facts: `Then $4^2>10$, and every positive integer
+$k$ with $k^2>10$ satisfies $k\ge4$.`
 
 ## Definitions in the running text
 
@@ -11527,8 +11574,8 @@ abbreviation after a `where`. Leanify reads these where they stand.
 | the forms of such a definition | The same notion, however the sentence is built: `A group $G$ is called \emph{agreeable} when $G$ is abelian.` (`when`, `whenever`, `provided [that]`, `if and only if`, `iff`, `in case`); `We say that a group $G$ is \emph{good} provided that …` (`we call`, `is said to be`, `is termed`, `is known as`, `will be called`, with `then`, `also`, `often` inside the verb); `If a group $G$ is abelian, then we say that $G$ is \emph{fine}.` (the condition first); `A group $G$ such that $G$ is abelian is called a \emph{calm group}.` (`such that`, `satisfying`, `with`, `for which`); `A \emph{quiet group} is a group $G$ such that …`, `By a \emph{tiny number} we mean a real number $x$ such that $x<0$.` (the name first: a kind of object, `let $G$ be a quiet group`, `every quiet group`); `A group is said to be \emph{mild} if it is abelian.` (the subject without a variable: `it`, and `its NOUN` for `the NOUN of` it); `Let $G$ be a group and let $H$ be a subgroup of $G$. Then $H$ is called \emph{wide} if $[G:H]=2$.` (a notion of a variable of the result: an object is wide if it is, for some values of the other variables). Words that only lead to it are skipped (`Recall that`, `Here,`, `Following \cite{a},`), and so are its citations (`(cf. \cite{b})`) and `\index{…}`. Without a verb that names (`A group $G$ is \emph{nice} if …`, `A \emph{NAME} is a NP …`) the sentence is a definition only in a definition |
 | the subject of a notion | a noun phrase with its letter last (`a group $G$`, `an element $g\in G$`), with the complement of its noun after the letter (`A subset $A$ of $X$ is called …`, `a point $x$ in $X$`, `A relation $\sim$ on $X$ is called …`, `A set $S$ of real numbers is called …`), or with a signature (`A map $f\colon X\to Y$ is called …`); or a letter that the result binds (`Let $f\colon X\to Y$ be a map. We say that $f$ is …`) |
 | the same subject again | `Similarly, $F$ is called \emph{NAME} (\emph{ABBR}) if …` (`$F$` is the NOUN of the previous notion) |
-| a word that the vocabulary has too | `A real number $x$ is called \emph{positive} if $x>5$.`: from here on the word is the article's notion for objects of that kind, wherever it is said (`$3$ is positive` says `3>5`, `a positive real number`); of an object of another kind (a function) it is as the vocabulary has it |
-| the negation of a notion | `$x$ is not NAME`, `If $h$ is not central, then …`; `nonNAME` and `non-NAME` where the article defines `NAME` and no notion of that name |
+| a word that the vocabulary has too | `A real number $x$ is called \emph{positive} if $x>5$.`: from here on the word is the article's notion for objects of that kind, wherever it is said (`$3$ is positive` says `3>5`, `a positive real number`); of an object of another kind it is as the vocabulary has it (`Let $f(x)\coloneqq x^2+1$. Then $f$ is positive.`) |
+| the negation of a notion | `$x$ is not NAME`, `If $h$ is not central, then …`; after `is`, `nonNAME` and `non-NAME` where the article defines `NAME` and no notion of that name. Before a noun, write the condition after it: `a real number that is not NAME` |
 | using a notion | `Every RM NOUN is DOM.`, `Let $F$ be an RM NOUN, and let $u,v\in[0,1]$.`, `For every RM NOUN $F$, …`, `If $F$ is an RM NOUN, then …`, `Every RM NOUN $F$ satisfies $F(u,v)\ge uv$ for all $u,v\in[0,1]$.`, `$F$ is RM`, `both RM and DOM` |
 | symbols inside a result | `Let $a,b\in(0,\infty)$, and let $A\coloneqq\frac{a+b}{2}$, $G\coloneqq\sqrt{ab}$ and $H\coloneqq\frac{2ab}{a+b}$. Then $H\le G\le A$.` (the symbols belong to the result and its proof, and depend on `a` and `b`) |
 | the same letter in a later result | `Let $x=1$.` in one theorem, `For $x>0$ we have $x^3>0$.` in the next: the second is about every `x`. A result is read as if the symbols of the other results did not exist. It has such a symbol only where a letter means nothing else: `Then $S$ is finite.` after a theorem with `Let $S=\{1,2\}$.` A sentence that gives the letter a meaning of its own ends that (`Let $S=\{3\}$.`, `Let $(a_n)$ be a sequence of real numbers.` for `a_1`, `a_2`, …) |
@@ -11536,7 +11583,7 @@ abbreviation after a `where`. Leanify reads these where they stand.
 | in apposition | `For $a,b\in(0,\infty)$, the quadratic mean $Q\coloneqq\sqrt{\frac{a^2+b^2}{2}}$ is at least the arithmetic mean $\frac{a+b}{2}$.` |
 | a definition after its claim | `Let $a$ and $b$ be positive real numbers. Then $g\le m$. Here $m\coloneqq\frac{a+b}{2}$ and $g\coloneqq\sqrt{ab}$.`, `Then $2T=n(n+1)$. Here $T$ denotes $\sum_{k=1}^{n}k$.`, `Here, $S$ denotes the set of …` (in the statement of a result: the definition holds for the whole statement, and is read before the first sentence of the statement that uses a letter it defines, as `Set $m\coloneqq…$` or `Let $T$ denote …`. It stays where it is if that sentence binds a letter the definition uses. After `denotes` comes `the`, a formula or a name with a capital letter: `Here $C$ denotes a positive constant` is no definition. `Here $m=…$` is not read: `=` may be a claim) |
 | `let … denote` a value | `Let $a,b>0$ and let $m$ denote $\frac{a+b}{2}$.` (as `let $m\coloneqq\frac{a+b}{2}$`), `Let $h$ denote the harmonic mean $\frac{2ab}{a+b}$ of $a$ and $b$.` (as `Let $h\coloneqq\frac{2ab}{a+b}$`: up to four words after `the`, a noun in apposition to the formula, name the value and are not read, and so is `of` with formulas after it. Not with a preposition or a word that selects among values in the words: `the set of subgroups of $G$`, `the least element $k$ of $A$` are read as descriptions, or not at all), `Let $x$ denote a real number.` (as `Let $x$ be a real number.`). In the statement of a result, where the sentence has no other reading |
-| a definition in a participle | `Let $x>0$. Setting $y\coloneqq x+\frac{1}{x}$, we have $y\ge2$.` (also `Putting`, `Defining`: the definition `Set $y\coloneqq…$`, then the rest of the sentence. In the statement of a result) |
+| a definition in a participle | `Let $x>0$. Setting $y\coloneqq x+\frac{1}{x}$, we have $y\ge2$.` (also `Putting`, `Defining`, with `\coloneqq`: the definition `Set $y\coloneqq…$`, then the rest of the sentence. In the statement of a result) |
 | a name given to an object | `Then there is an integer $c$, which we call a \emph{ceiling bound} of $x$, such that $x<c$.`, `let $y\coloneqq x^2+1$, which we call the \emph{lift} of $x$.`, `…; we refer to $y$ as the \emph{balance} of $x$.`, `We call $y$ the \emph{lift} of $x$.` (also `that we call`, `which we [will] refer to as`, `that we refer to as`, `which is called`, `, called`, and in parentheses. In the statement of a result, the name is not read: it names the object and says nothing about it, so the sentence is read without it, and a sentence that only names states nothing. A later use of the name is not read. The name is a few words and formulas, without `if`, `such`, `that`, `with` or a verb: `…, which we call \emph{good} if …` defines a notion and is not read here: write `We call … \emph{good} if …`) |
 | a function, however the sentence is built | `For $a>0$, define $f_a\colon\mathbb{R}\to\mathbb{R}$ by $f_a(x)=ax^2$.`, `Consider the function $h(x)=x^4+1$.`, `Let $k$ be the function on $[0,1]$ given by $k(x)=x^2$.`, `The function $h\colon\mathbb{R}\to\mathbb{R}$ is defined by $h(x)=x^4+1$.`, `Let $T$ be the map $x\mapsto x^3$ on $\mathbb{R}$.`, `We denote $x^2+x$ by $w(x)$.`, `Put $S_n=\sum_{j=1}^nj$ for each integer $n\ge1$.` Each is read as `For RANGES, define $f(x)\coloneqq e$.` The ranges may stand before or after the formula. Up to four words after `the` name the function and are not read (`the energy $E(x)=x^2$`). With any other word left over the sentence is not read: `Let $f(x)=x^2$ for sufficiently large $x$.` |
 | a family with two subscripts and an argument | `For every integer $n\ge1$ and every real number $\gamma>0$, let $Q_{n,\gamma}(x)=\gamma x^n+1$.` The subscripts are the first variables of the ranges, in their order. An argument without a range has its natural domain |
@@ -11548,11 +11595,14 @@ A notion is a property of the objects of a class, and its definition is its
 only meaning: `RM(F)` unfolds to the condition after "if". A monotone map is
 `non-increasing`, `non-decreasing`, `strictly increasing` or `strictly
 decreasing` on the domain written after it (`u\in(0,1]`). A bare `increasing`
-is not read, because papers use it in both senses. A symbol defined inside a
-result (`A`, `G`, `H`) is not visible after the result and its proof, so the
-next theorem may define its own `A`. A notion whose condition needs words the
-vocabulary does not have yet (a Markov kernel, say) stays prose, and so do the
-sentences that use it. Its subject still counts: after `We call a NOUN $F$
+means `non-decreasing` with the default vocabulary and is not read without the
+field `realfunctions` (see [ambiguous
+words](vocabulary.md#words-that-are-ambiguous-in-every-field)). A symbol defined
+inside a result (`A`, `G`, `H`) is not visible after the result and its proof, so
+the next theorem may define its own `A`. A notion whose condition needs words the
+vocabulary does not have yet (a Markov kernel, say) stays prose. The sentences that use
+the notion are read, and [take it as given](#notions-that-the-article-defines-in-words-that-are-not-read).
+Its subject still counts: after `We call a NOUN $F$
 \emph{NAME} if its Markov kernel can be chosen such that …`, the sentence `$F$
 is \emph{RM} if …` defines RM for NOUNS.
 
@@ -11595,7 +11645,9 @@ it is not read, the definitions after it would lack it, and it is reported.
 does not load the package declares it with `\newenvironment{leanifynotions}{}{}`. The block
 cannot use a notion that the article defines outside it: that notion is not known yet
 where the block is read, and the sentence is reported as not read. Findings and readings
-name the places of the file as it is written. There is one such block in an article.
+name the places of the file as it is written. Write one such block in an article. A second
+one is read where it stands, so the text before it does not know its notions, and the check
+says so.
 
 ## Claims
 
@@ -11615,15 +11667,15 @@ hypotheses carried into the clause. Look up their file and line in
 
 A claim sentence is an optional discourse marker ("Hence", "In particular",
 "Consequently", …), optional binders ("For every $x\in A$,", "For a NOUN
-$x$,", "On $I$,"), and clauses joined by ", and" or ", so", each with its
+$x$,", "On $I$," before a formula in $x$), and clauses joined by ", and" or ", so", each with its
 citations.
 
 | Form | Example |
 | --- | --- |
 | formula, chain, equivalence | `$\lvert\alpha(x)-\beta(x)\rvert\le\frac14$`, `$0\le\Upsilon(e)\le\frac{27}{128}$ for every $e\in[-1,1]$` |
-| joint range | `It holds that \[\bigl\{(\alpha(x),\beta(x)):x\in\mathcal{X}\bigr\}=\bigl\{(s,t)\in[-1,1]^2:2s-\Phi(s)\le t\le\Phi(s)\bigr\}.\]` |
-| unique attainment | `exactly one NOUN $x$ with $\alpha(x)=s$ satisfies $\beta(x)=\Phi(s)$` |
-| the only one | `its transpose is the only NOUN with $\alpha=s$ and $\beta=2s-\Phi(s)$`, `$S_{3/4}$ is the only NOUN $C$ with $\eta(C)-\rho(C)=\frac{27}{128}$` |
+| joint range | `It holds that \[\bigl\{(\alpha(x),\beta(x)):x\in\mathcal{X}\bigr\}=\bigl\{(s,t)\in[-1,1]^2:2s-\Phi(s)\le t\le\Phi(s)\bigr\}.\]` (with `unitsquare`, `[0,1]^2` is the unit square with its own points: write `\{(s,t)\in\mathbb{R}^2:0\le s\le1,\ …\}`) |
+| unique attainment | `exactly one NOUN $x$ with $\alpha(x)=s$ satisfies $\beta(x)=\Phi(s)$` (here and in the next two rows with `only` or `exactly one`, a sentence before introduces the class of the NOUNS, `Let $\mathcal{X}$ denote the class of NOUNS.`) |
+| the only one | `its transpose is the only NOUN with $\alpha=s$ and $\beta=2s-\Phi(s)$`, `$S_{3/4}$ is the only NOUN $C$ with $\eta(C)-\rho(C)=\frac{27}{128}$`, `$C$ is the only NOUN with $\alpha(C)=0$` |
 | a condition on the variable | `Every NOUN $C$ with $\rho(C)=0$ satisfies $|\eta(C)|\le1-2^{-1/3}$.` |
 | a condition after the variable of a binder | `For every NOUN $C$ with $C^\top=C$ and every integer $k\ge1$, we have …` |
 | a noun with conditions, said of an object | `For every $t\in[0,1]$, $Q_t$ is a NOUN with $D(Q_t)=0$ and $R(Q_t)=\sqrt t$.` (what follows `with` is said of the same object: three claims; a statement only: after `$x$ is aligned with $y$`, `$g$ is cancelling with $h$`, `$f$ is composing trivially with $g$`, the formula is the object of the phrase) |
@@ -11631,13 +11683,13 @@ citations.
 | a sentence through a list | `Every NOUN $C$ satisfies \begin{enumerate}[(i)] \item $φ$, $ψ$, \item $χ$. \end{enumerate}`, `Then \begin{enumerate} … \end{enumerate}`, `Then the following hold: \begin{enumerate} … \end{enumerate}` (a sentence that stops at `satisfies`, `Then`, `we have`, `that`, or announces its list with `the following hold:`, continues through the list: the items are its statements, one after the other, each a claim). The announcement may also be `the following statements hold`, `the following assertions are true`, `the following properties hold`, `we have the following`, and end with a period right before the list: `The following statements hold. \begin{enumerate} … \end{enumerate}` is the same sentence (`tests/HeldOut`). The list may be written in the running text after the colon, with the labels `(i)`, `(ii)`, … or `(a)`, `(b)`, … in their order: `Then the following hold: (i) $x^2>1$; (ii) $x^3>x$.` is the same list in an `enumerate`; a label that is not the next one is text |
 | the value of a function, named by its letter | `Every NOUN $C$ with maximal correlation $R=R(C)$ satisfies $|\tau(C)|\le\frac13R(2+R)$.`, `Let $C$ be a NOUN with $R=R(C)$.` (in the result and its proof, `R` alone is `R(C)`, and `R(2+R)` is a product; words before the formula are the name under which the article introduced the function, `We write $R(C)$ for the maximal correlation of a NOUN $C$.`) |
 | words between a binder and its claim | `For every NOUN $C$ and all $u,v\in[0,1]$, we have $C(u,v)\le M(u,v)$.` (`we have`, `one has`, `it holds that` after the binders say nothing) |
-| a consequence in the same sentence | `Then $x^2\ge0$; in particular, $x^2+1>0$.`, `Then $x^2>0$, hence $x^3>0$.`, `Then $2$ divides $n^2-n$, so that $2$ divides $n^2-n+2$.`, `Then $x^2\ge x$ and hence $x^2\ge1$.`, in a proof `We have $x^2\ge0$; hence $x^2+2\ge2$.` (`;` or `,` and then `in particular`, `hence`, `thus`, `consequently`, `therefore`, `so that` or `so`, also with `and`; or `and hence`, `and thus` without a comma): read as two sentences, `Then $x^2\ge0$. In particular, $x^2+1>0$.`, so the consequence is a claim of its own, and in a proof a step that may use the first. A binder that opens the sentence (`For $x\in A$,`) opens both. Only where the sentence has no reading as a whole, and only if both parts are read |
+| a consequence in the same sentence | `Then $x^2\ge0$; in particular, $x^2+1>0$.`, `Then $x^2>0$, hence $x^3>0$.`, `Then $2$ divides $n^2-n$, so that $2$ divides $n^2-n+2$.`, `Then $x^2\ge x$ and hence $x^2\ge1$.`, in a proof `We have $x^2\ge0$; hence $x^2+2\ge2$.` (`;` or `,` and then `in particular`, `hence`, `thus`, `consequently`, `therefore`, `so that` or `so`, also with `and`; or `and hence`, `and thus` without a comma): read as two sentences, `Then $x^2\ge0$. In particular, $x^2+1>0$.`, so the consequence is a claim of its own, and in a proof a step that may use the first. A binder that opens the sentence (`For $x\in A$,`) opens both. The same after an introduction: `Let $x>1$, so that $x^2>1$.` is `Let $x>1$. Hence, $x^2>1$.`, and `$x^2>1$` is a claim, no assumption. Without the comma, `so that` is `such that` (`Let $x$ be a real number so that $x>1$.`). Only where the sentence has no reading as a whole, and only if both parts are read |
 | a definition after `where` | `Then $y\ge0$, where $y=x^2$.`, `Then $m$ is even, where $m=n^2+n$.`, `Then \[u+v>0,\] where $u=x^2$ and $v=1$.` (`=` as `\coloneqq`: a symbol, or a function `$f(x)=…$`, defined for this sentence, before its claims). The symbol is new: `…, where $x=1$` of a variable `x` is refused, since it would name the variable again; a condition on a variable is a hypothesis (`Suppose that $x=1$.`) |
-| a binder after `where` | `Then $f(x)^2\ge0$, where $f\colon\mathbb{R}\to\mathbb{R}$ is a continuous function.`, `Then $p\ge2$, where $p$ is a prime number.`, `Then $m^2+n^2\ge2mn$, where $m$ and $n$ are integers.` (in a result: the where-clause first, `Let $f\colon\mathbb{R}\to\mathbb{R}$ be a continuous function.`, then the rest of the sentence; the letters are new, and a letter that is bound before is refused. `, where $N$ is the NAME` is a notation (Definitions: a notation in a `where`)) |
+| a binder after `where` | `Then $f(x)^2\ge0$, where $f\colon\mathbb{R}\to\mathbb{R}$ is a continuous function.`, `Then $p\ge2$, where $p$ is a prime number.`, `Then $m^2+n^2\ge2mn$, where $m$ and $n$ are integers.` (in a result: the where-clause first, `Let $f\colon\mathbb{R}\to\mathbb{R}$ be a continuous function.`, then the rest of the sentence; the letters are new, and a letter that is bound before is refused. `, where $N$ is the NAME` is a notation (Definitions: a notation in a `where`)). Below a quantifier or a condition of the same sentence the clause is refused: in `Every $x\in A$ satisfies $x=2k$, where $k$ is an integer.` it does not say whether one `k` is meant for all `x`. Write `for some integer $k$`. `can be written as $n=2k$, where $k$ is an integer` and `is of the form $2k$, where …` say that there is such a `k` |
 | extremum | `The maximum $\frac{27}{128}$ of $\beta-\alpha$ is attained only by $A_{3/4}$, at which $(\alpha,\beta)=(-\frac{5}{32},\frac{7}{128})$, and the minimum $-\frac{27}{128}$ only by $A_{3/4}^\top$.` |
 | monotone bijection | `$c\mapsto\alpha(D_c)$ increases bijectively from $[0,1]$ onto $[-1,1]$` |
-| monotone maps, ranges | `Both parameter maps $w\mapsto\alpha(A_w)$ and $b\mapsto\alpha(B_b)$ are strictly increasing. For $w\in[\frac12,1]$, the first ranges over $[-\frac34,1]$, …` |
-| derivative | `whose derivative $1-(1+r)^{1/3}$ is positive for $r<0$` |
+| monotone maps, ranges | `The parameter maps $w\mapsto\alpha(A_w)$ and $w\mapsto\alpha(B_w)$ are strictly increasing. For $w\in[\frac12,1]$, the first ranges over $[-\frac34,1]$, …` (one letter for both maps) |
+| derivative | `On $[-1,0]$, $\Phi(r)=r-r^2$, and its derivative $1-2r$ is positive for $r<0$.` |
 | relation | `$D_{1/2}$ is supported on the graph of the tent map $u\mapsto\min\{2u,2-2u\}$` |
 | transformation | `the map $F\mapsto\widehat F$ sends $\beta-\alpha$ to $\alpha-\beta$ by \eqref{eq:reflection}` |
 | condition | `If $-1\le t\le t_*$, then \begin{equation}u(t)=\frac{144+420t+(9+65t)\sqrt{6-10t}}{500}.\end{equation}`, `If $x>0$ and $y>x$, then $y^2>x^2$.` (several conditions joined by `and`) |
@@ -11691,14 +11743,14 @@ citations.
 | chains of variables, counts in words | `Let $n\ge k\ge0$ be integers.`, `For all integers $n\ge k\ge0$, …` (each variable of the chain, and the chain; after a plural noun); `at least two vertices` (`at least $2$`, also `at most`, `exactly`, up to ten); `with more than $n-1$ edges` (as `with at least $\lfloor n-1\rfloor+1$ edges`; `fewer than $k$`: `at most $\lceil k\rceil-1$`), `with exactly $n-1$ edges` (as `with $n-1$ edges`); `$T$ has at least $2$ leaves` (the modifier `with at least $2$ leaves`); otherwise, with a number up to six, the number of such objects of the subject: `$x$ has no square root` (none), `$K$ has exactly two ideals.` (two distinct ideals of `K`, and every ideal of `K` is one of them), `$G$ has at least two elements of order $2$`, `$R$ has at most one maximal ideal` (among any two of them, two are the same) |
 | random variables (field `randomvariables`) | `Let $X$ and $Y$ be independent random variables with finite variance.`, `Let $X_1,\ldots,X_n$ be independent and identically distributed random variables with mean $\mu$.`, `Let $X\sim\mathrm{Bin}(n,p)$.`, `Let $X$ follow a Poisson distribution with parameter $\lambda>0$.`, `If $X$ and $Y$ are independent, then …`; `$\mathbb{E}[X^2]<\infty$`, `$P(|X-\mu|\ge k\sigma)\le1/k^2$`, `$P(X>s+t\mid X>s)=P(X>t)$`, `$\operatorname{Var}(X+Y)$` (expectations and probabilities of expressions in the random variables) |
 | `not both zero`, pairs | `Let $a$ and $b$ be integers, not both zero.` (`a\neq0` or `b\neq0`); `$(a,b)\neq(0,0)$` (pairs, not intervals) |
-| a function on a set | `Let $f$ be a continuous function on $[0,1]$.` (as `Let $f\colon[0,1]\to\mathbb{R}$ be a continuous function.`; also `defined on`) |
+| a function on a set | `Let $f$ be a continuous function on $[0,1]$.` (as `Let $f\colon[0,1]\to\mathbb{R}$ be a continuous function.`) |
 | a binder with `whose`, a binder without `be`, `satisfies` | `Let $G$ be a finite group whose order is divisible by $p$.` (as `Suppose that the order of $G$ is divisible by $p$.` after the binder); `Let $R$ be a ring and $I$ an ideal of $R$.`, `Let $R$ be a ring and $I,J$ ideals of $R$.`, `Let $V$ be a finite-dimensional vector space and $T\colon V\to V$ a linear map.`, `Let $K$ be a field and $a\in K$ nonzero.` (`be` left out after the first binder, also before a map with its signature and before the adjectives of an element); `If $a,b\in R$ satisfy $ab=0$, then …` (as `If $a,b\in R$ and $ab=0$`; `If $x$ satisfies $φ$` as `If $φ$`) |
 | several variables of a noun | `Let $a,b$ be positive integers with $a<b$.`, `If $a$ and $b$ are positive integers, then …`, `For all $n\times n$ matrices $A$ and $B$, …`, `There are integers $c,d$ with $c+d=1$.` (each variable is of the noun; the condition after `with` is about all of them, and without `such that` it is what `there are` asserts); `there are integers $p$ and $q\ne0$`, `for all integers $m$ and $n\ge1$` (the condition of the last name is of it alone, as `integers $p$ and $q$ with $q\ne0$`; `$p,q\ne0$` is of both; `for all integers $m\ge0$ and $n\ge0$`: both names are of the noun, each with its condition, as `integers $m$ and $n$ with $m\ge0$ and $n\ge0$`; after a condition, a membership is not of the noun: in `for all integers $n\ge1$ and $x\in\mathbb{R}$` the set says what `x` is) |
 | several letters with one signature | `Let $p,q\colon R\to X$ be morphisms.`, `let $\varphi,\psi\colon G\to H$ be homomorphisms`, `let $f,g\colon X\to Y$ be continuous` (each letter with the signature, as `let $p\colon R\to X$ and $q\colon R\to X$ be morphisms`: where the words end with a plural noun of the vocabulary, that noun is said of each; other words are adjectives of maps) |
 | a sequence of variables | `For all $x_1,\ldots,x_n\in[0,1]$, …`, `for all $a_1,\ldots,a_n>0$`, `Let $a_1,\dots,a_k$ be positive integers.`, `If $b_1,\ldots,b_k$ are real numbers with $b_1\ge1$, then …`, `there are $\varepsilon_1,\ldots,\varepsilon_N\in\{-1,1\}$ such that …` (a sequence `x`, a real function, each of whose terms `x_i`, for the integers `i` from the first index to the last, is as the noun or the domain says; the terms written before the dots are the first ones, `x_1,x_2,\ldots,x_n`. A term `x_i` is defined only for those `i`: a claim about `x_{n+1}` is not meaningful) |
 | an infinite sequence | with the field `series`: `Let $(a_n)$ be a sequence of real numbers.`, `Let $(a_n)_{n\ge1}$ be a sequence of positive real numbers.`, `Let $(a_n)$ and $(b_n)$ be sequences of real numbers converging to $0$.`, `Let $a$ be a real sequence with $a_n\ge0$ for all $n$.`, `… such that $a_n\le a_{n+1}$ for all $n$`, `Let $a\colon\mathbb{N}\to\mathbb{R}$ be a function.` (a real function whose values at the natural numbers, `0` included, are its terms, `0` elsewhere: Mathlib `ℕ → ℝ`. `a_n` is its term at `n`, and `for all $n$` after a condition on terms ranges over the natural numbers. For `$(a_n)_{n\ge1}$` it ranges over the numbers from `1` on. `$(a_n)$ converges to $l$`, `$(a_n)$ converges`, `diverges`; `increasing`, `strictly increasing`, `decreasing`, `monotone`, `bounded`, `positive`, `nonnegative`, `negative` are said of its terms. A sequence written by its terms, `$(a_n^2)$`, `the sequence $(a_n+b_n)$`, has these terms at the natural numbers and `0` elsewhere) |
 | a sequence of objects of a noun | `Let $(U_n)$ be a sequence of dense open subsets of $X$.`, `Let $(A_n)$ be a sequence of countable sets of real numbers.`, `… sets of real numbers with $A_{n+1}\subseteq A_n$ for all $n$` (a function of the natural numbers, `0` included, whose terms `U_n` are each as the noun phrase says; its values elsewhere are not used) |
-| `$\bigcap_n U_n$`, `$\bigcup_{n=1}^{\infty}A_n$`, `$\bigcap_{n=0}^{3}B_n$` | the elements in every (some) term of a sequence of sets, at the integers from the lower to the upper bound (`\bigcap_n`: at all indices of the sequence, from `1` on for `$(U_n)_{n\ge1}$`); a set of the terms' kind (Mathlib `Set.iInter`, `Set.iUnion`) |
+| `$\bigcap_n U_n$`, `$\bigcup_{n=1}^{\infty}A_n$`, `$\bigcap_{n=0}^{3}B_n$` | the elements in every (some) term of a sequence of sets, at the integers from the lower to the upper bound (`\bigcap_n`: at all indices of the sequence, from `1` on for `$(U_n)_{n\ge1}$`; also `\bigcap_{n\in\mathbb{N}}`; an index with an inequality, `\bigcap_{n\ge1}`, is not read: write the bounds); a set of the terms' kind (Mathlib `Set.iInter`, `Set.iUnion`) |
 | variables together | `Let $p,q$ be distinct primes.`, `there are distinct positive integers $a,b,c$ with …`, `pairwise coprime integers $a,b,c$`, `$r$ and $s$ are relatively prime`, `$x_1,\ldots,x_n$ are distinct`, `Let $a$, $b$ and $c$ be consecutive integers.`, `The product of two consecutive integers is even.`, `$n$ and $n+1$ are coprime`, `Any two distinct primes are coprime.`, `Two consecutive integers are coprime.` (in a result: any two) (`distinct`: any two are different; `relatively prime`, `coprime`: their greatest common divisor is 1, for exactly two of them; of more, `pairwise` says that any two are; for a sequence, any two terms with different indices; `consecutive`: each is the one before plus one, in their order) |
 | families of vectors (field `structures`) | `Let $v_1,\ldots,v_n$ be linearly independent vectors in $V$.`, `Let $v,w\in V$ be linearly independent.`, `$u$ and $v$ are linearly dependent`, `Let $V$ and $W$ be vector spaces over a field $K$.` (one field for both) | `linearly independent` of several vectors, or of a sequence of them, is of the family: its terms are distinct and their set is linearly independent (as Mathlib `LinearIndependent` of a family); `linearly dependent`: not so. `vectors in $V$` are elements of the vector space `V` |
 | a family that spans (field `structures`) | `$v_1,\ldots,v_n$ span $V$`, `$u$ and $w$ span $V$` (their set is a spanning set of `V`, Mathlib `Submodule.span`); `Let $V$ be a vector space of dimension $n$ over a field $K$.` (the field, then the space: a phrase with a formula before the nested indefinite) |
@@ -11706,7 +11758,7 @@ citations.
 | a triangle (field `geometry`) | `Let $ABC$ be a triangle.`, `Let $ABC$ be a triangle with $|AB|=|AC|$.` (the points `A`, `B`, `C`, not collinear); then `\angle A` is the angle of the triangle at `A` (`\angle BAC`): `\angle A+\angle B+\angle C=\pi` |
 | several subjects | `$a$ and $b$ are positive`, `$a,b$ are odd integers`, `$x_1,\ldots,x_n$ are positive`, `$f$ and $g$ are continuous on $[a,b]$`, `… differentiable at $x_0$` (each of them is as the words say, with their phrase) |
 | a statement as a hypothesis | `If $n$ is even, then …`, `For all integers $a,b$, if $a$ and $b$ are odd, then …`, `Let $k\ge1$ be an integer. If $k$ is an even integer, then …` (a statement about variables bound before, by the result or by the sentence's binders, as a hypothesis; `If $n$ is an even integer` about an `n` not bound yet binds it, as `For every even integer $n$`; `If $K\subseteq X$ is compact, then …`, `If $x\in A$ is positive, then …` likewise, as `For every compact subset $K$ of $X$`, `for every positive element $x$ of $A$`; `If $p$ is a prime with $p>3$, then …` as `For every prime $p$ with $p>3$`) |
-| adjectives without a noun | `for every positive $a\in J$`, `for every nonzero $x$`, `a rational $s\in(0,1)$`, `for all sufficiently small positive $\varepsilon$` (a real number with the adjectives, in the domain if one is written; before an index name, `n`, `m`, `k`, `j`, `i`, `N`, `M`, `K`, without a domain, refused with a finding: say `every positive integer $n$`) |
+| adjectives without a noun | `for every positive $a\in J$`, `for every nonzero $x$`, `a rational $s\in(0,1)$`, `for all sufficiently small positive $\varepsilon$` (a real number with the adjectives, in the domain if one is written; without a domain only where authors use the letter for numbers, not in `for every positive $f$`; before an index name, `n`, `m`, `k`, `j`, `i`, `N`, `M`, `K`, without a domain, refused with a finding: say `every positive integer $n$`) |
 | equivalent statements | `Then the following are equivalent: \begin{enumerate}\item $x^2=1$; \item $\lvert x\rvert=1$; \item $(x-1)(x+1)=0$. \end{enumerate}` (each item a formula, or a statement: `\item[(i)] $G$ is abelian;`; each is equivalent to the next). The list may also follow `the following statements are equivalent:` (`conditions`, `assertions`, `properties`); its items are then parts of the claim, not claims of their own. Also in the running text: `The following are equivalent: (i) $x\ge0$; (ii) $\lvert x\rvert=x$.`, with the labels in their order after the colon |
 | the words before such a list | `The following [three] [statements] are [all] equivalent`, with a colon or a period before the list. The list belongs to the sentence: its items are the sides of the equivalence, not claims. `Then:` and `Then we have:` before a list are `Then` and `Then we have` (`tests/Rephrased`) |
 | `if and only if` and an existence | `There is a real number $x$ such that $x^2=a$ if and only if $a\ge0$.` says $(\exists x,\,x^2=a)\Leftrightarrow a\ge0$: the existence is one side of the equivalence. So do `There is no …`, `There is exactly one …` and `There are infinitely many …`. If the words after `if and only if` name `x`, or if `for every` stands in the sentence, the equivalence is a condition on `x`: `There is a real number $M$ such that for every real number $x$, $x>M$ if and only if $x>a$.` On the other side: `$n$ is even if and only if there exists an integer $k$ such that $n=2k$.`, `$R$ is a field if and only if every nonzero element of $R$ is a unit.` (`tests/Rephrased`) |
@@ -11727,7 +11779,7 @@ mean. With a preposition, the words and formulas are a notion of the vocabulary 
 arguments, the subject of the claim as a formula would be: `The kernel of $\varphi$ is a
 normal subgroup of $G$.`, `The order of $G$ is $6$.`, `The distance between $P$ and $Q$ is
 at least $0$.`, `the standard character modulo $n$ at $j$ equals $z$`, `$z$ is equal to the
-standard character modulo $n$ at $j$` (`modulo` is a preposition too). As the object of a comparison (or of `lies in`), a notion ends before an `and` that begins a clause (`and`, a formula and a verb): `If $W$ is equal to the tensor product of the objects $X$ and $Y$ and $V$ is equal to the tensor product of the objects $Y$ and $X$, then …`, `If $s$ equals the sum of $a$ and $b$ and $t$ equals the product of $a$ and $b$, then …`, `If $r$ lies in the spectrum of $a$ over $R$ and $s$ lies in the spectrum of $b$ over $R$, then …` (two hypotheses). After `is the`, a notion is the value that the subject equals, of every type: `$m$ is the order of $g$` (a number), `$H$ is the center of $G$` (a set: the same elements), `$F$ is the identity functor of $C$` (a functor), as `is equal to`. A notion may be the argument of another, after `the`: `the rank of the
+standard character modulo $n$ at $j$` (`modulo` is a preposition too). As the object of a comparison (or of `lies in`), a notion ends before an `and` that begins a clause (`and`, a formula and a verb): `If $W$ is equal to the tensor product of the objects $X$ and $Y$ and $V$ is equal to the tensor product of the objects $Y$ and $X$, then …`, `If $r$ lies in the spectrum of $a$ over $R$ and $s$ lies in the spectrum of $b$ over $R$, then …` (two hypotheses). After `is the`, a notion is the value that the subject equals, of every type: `$m$ is the order of $g$` (a number), `$H$ is the center of $G$` (a set: the same elements), `$F$ is the identity functor of $C$` (a functor), as `is equal to`. A notion may be the argument of another, after `the`: `the rank of the
 transpose of $A$`, `the order of the center of $G$`, `$\det(A^{-1})$ is the reciprocal of the
 determinant of $A$` (where no notion has all these words); and two notions may be added,
 subtracted or multiplied: `the dimension of the kernel of $T$ plus the dimension of the image
@@ -11742,7 +11794,7 @@ form they stand for before the sentence is read, so they are read as that form:
 | written | read as |
 | --- | --- |
 | `For any $x$, …`, `Any NOUN $x$ satisfies …` | `For every $x$, …`, `Every NOUN $x$ satisfies …`. In a condition the sentence gets a finding: `If $f(x)=0$ for any $x$, then …` may ask for one `x` only. So it does after `whenever`, `unless`, `only if` and `if and only if`. Write `for every` or `for some` there |
-| `Given a real number $a>0$, we have …` | `For every real number $a>0$, we have …` |
+| `Given a real number $a>0$, we have …`, `Given $x>0$, we have …` | `For every real number $a>0$, we have …`, `For $x>0$, we have …` |
 | `Fix an integer $n\ge1$ and a real $\gamma\in(0,1)$.`, `Let $\gamma>0$ be real and let $n\ge1$ be an integer.` (in the statement of a result) | `Let $n\ge1$ be an integer.` and `Let $\gamma\in(0,1)$ be a real number.` |
 | `$n^2$ is even if $n$ is even, and odd if $n$ is odd.` (`when`, `whenever`, `if and only if`; `and is odd if …`) | two claims: `If $n$ is even, then $n^2$ is even.` and `If $n$ is odd, then $n^2$ is odd.` With `otherwise` it is not read |
 | `$n$ is even if and only if $n+2$ is.` | `$n$ is even if and only if $n+2$ is even.` |
@@ -11752,11 +11804,9 @@ form they stand for before the sentence is read, so they are read as that form:
 | `The sequence $d_n=1/n$ converges to $0$ as $n\to\infty$.` | `We have $\lim_{n\to\infty}(1/n)=0$.` |
 | `There exist irrational numbers $a$ and $b$ such that …` | `There exist an irrational number $a$ and an irrational number $b$ such that …` |
 | `The equation $x^2=a$ has a real solution if and only if $a\ge0$.` (`if $a\ge0$`, `If $a\ge0$, then the equation …`) | `There is a real number $x$ such that $x^2=a$ if and only if $a\ge0$.` A condition that names the unknown is not read |
-| `$P$ has no real zeros when $n$ is even and exactly one real zero when $n$ is odd.` | one claim for each condition, as for `is` |
+| `$f$ has no real zeros when $n>0$ and a real zero when $n\le0$.` | one claim for each condition, as for `is` |
 | `$x^2\ge0$, with strict inequality if $x\ne0$.` (`if and only if`; `and the inequality is strict if …`) | `We have $x^2\ge0$.` and `If $x\ne0$, then $x^2>0$.` The formula has one relation, `\le` or `\ge` |
-| `If $a>1$, then $a^2>a$; if $a<0$, then $a^2>a$.` (`, while if`, `, whereas if`, `, but if`) | two sentences |
-| `… exactly when …`, `… precisely when …`, `… precisely if …` | `… if and only if …` |
-| `Equality holds if and only if $x=y$.` (after an inequality), `…, where equality holds if and only if $x=y$.` | `Equality holds exactly when $x=y$.`, `…, with equality if and only if $x=y$.` |
+| `Let $a$ be a real number. If $a>1$, then $a^2>a$; if $a<0$, then $a^2>a$.` (`, while if`, `, whereas if`, `, but if`) | two sentences. A sentence before them introduces the letter |
 | `There exists a real number $m$ satisfying $a<m<b$.` | `There exists a real number $m$ such that $a<m<b$.` |
 | `Any two real numbers $x$ and $y$ satisfy $2xy\le x^2+y^2$.`, `For any two integers $m$ and $n$, …` | `For all real numbers $x$ and $y$, we have …` |
 | `Let $v$ be a continuous real-valued function on $[0,1]$ [with $v(0)=1$].` (`complex-valued`), also in the running text | `Let $v\colon[0,1]\to\mathbb{R}$ be a continuous function [with …].` |
@@ -11764,9 +11814,7 @@ form they stand for before the sentence is read, so they are read as that form:
 | `For a real number $y$, the following are equivalent: …`, `The following are equivalent for every real number $y$: …` | `Let $y$ be a real number.` and `The following are equivalent: …` |
 | `Then we also have …`, `Then necessarily …`, `Then clearly …` | `Then …` |
 | `In fact, …`, `Clearly, …`, `Obviously, …`, `Of course, …`, `On the other hand, …`, `As a consequence, …`, `As a result, …`, `It is [well] known that …`, `It is clear that …`, `It is easy to see that …`, `Note that …`, `We show that …`, `We prove that …` | the rest of the sentence. The words say nothing about it: it needs a proof like any other claim ([more openings](#natural-wordings)) |
-| `Given $x>0$, we have …` | `For $x>0$, we have …` |
-| `… so that $φ$` | `… such that $φ$` (after a comma and a claim: a consequence, see the table above) |
-| `$φ$ iff $ψ$` | `$φ$ if and only if $ψ$` |
+| `there is $y$ so that $φ$`, `Let $x$ be a real number so that $φ$.` | the same with `such that`. After a claim and a comma, `so that` begins a consequence ([Natural wordings](#natural-wordings)) |
 | `one has`, `one gets`, `one obtains`, `it holds that`, `we have that`, and `we get`, `we obtain`, `we find` before a formula | `we have` |
 | `$φ$ holds`, `the inequality $φ$` (also `identity`, `equality`, `estimate`, `bound`, `formula`, `relation`) | `$φ$` |
 | `If $φ$ then $ψ$`, `For all $x$ we have $φ$` | the same with the comma (`If $φ$, then $ψ$`) |
@@ -11777,13 +11825,13 @@ form they stand for before the sentence is read, so they are read as that form:
 | `We denote by $Z$ the center of $G$.`, `We denote the center of $G$ by $Z$.`, `Let $Z$ denote the center of $G$.`, `The center of $G$ is denoted by $Z$.` | `Let $Z$ be the center of $G$.` (where the words name a value of the vocabulary; `NAME is denoted by $S$` for a named constant comes first) |
 | `Let $\mathcal{S}$ denote the set of subgroups of $G$.`, `Let $S$ be the set of all open subsets of $X$.`, `… the class of …` | the set of the objects that the noun phrase describes: `H\in\mathcal{S}` exactly when `H` is a subgroup of `G` (the noun phrase may name variables of the result) |
 | `Let $\mathcal{G}$ be the set of all graphs on $V$.` (a noun of the article), `the set of all symmetric relations on $V$`, `the set of all injective maps $f\colon V\to V$`, `the set of all maps $f\colon V\to\mathbb{R}$ with $f(v)\ge0$ for all $v\in V$`, `the set of all subsets of $V$` | **a set of relations, of maps, of subsets** of the types of the result (Lean `Set (V → V → Prop)`, `Set (V → V)`). It is a set as a set of elements is: `$\mathcal{G}$ is finite`, `$\lvert\mathcal{G}\rvert$`, `a subset $\mathcal{H}$ of $\mathcal{G}$`, `for all $R\in\mathcal{G}$`, `Let $g\colon\mathcal{G}\to\mathbb{R}$ be a map.` with `$\sum_{R\in\mathcal{G}}g(R)$`. A variable of the members is named with its signature only |
-| `Let $\mathcal{H}$ be the set of all $R\in\mathcal{G}$ such that $R(x,x)$ for some $x\in V$.` (`with`, `satisfying`; `… for all $x\in V$`), `Let $\mathcal{B}$ be the set of all $R\in\mathcal{G}$ such that there is an eigenvalue $\lambda$ of $R$ with $\lambda\neq d$.` (`for which`) | **the elements of a set with a condition**: a formula with at most one binder after it, as `\{R\in\mathcal{G}:φ\}`; or a condition in words, read as a subset `\mathcal{B}` of `\mathcal{G}` with the hypothesis that an element of `\mathcal{G}` is in it exactly if the clause holds |
+| `Let $\mathcal{H}$ be the set of all $R\in\mathcal{G}$ such that $R(x,x)$ for some $x\in V$.` (`with`, `satisfying`; `… for all $x\in V$`), `Let $\mathcal{B}$ be the set of all $n\in\mathcal{G}$ such that there is a divisor $k$ of $n$ with $k>5$.` (`for which`; the words are in the vocabulary) | **the elements of a set with a condition**: a formula with at most one binder after it, as `\{R\in\mathcal{G}:φ\}`; or a condition in words, read as a subset `\mathcal{B}` of `\mathcal{G}` with the hypothesis that an element of `\mathcal{G}` is in it exactly if the clause holds |
 | `Neither $a$ nor $b$ is negative.` | `$a$ is not negative and $b$ is not negative.` |
 | `In particular, the metric space $X$ is a topological space.` | `$X$ is a metric space and $X$ is a topological space`: what `the NOUN` says of the symbol is a part of the claim |
 | `Let $x$ be real.`, `for all real $x$` | `Let $x$ be a real number.`, `for all real numbers $x$` |
 | `for every $1\neq g\in G$`, `Let $0<x\in\mathbb{R}$.` | an element of the set with the relation: `g\in G` and `1\neq g`, `x\in\mathbb{R}` and `0<x` |
 | `Let $g$ be an arbitrary element of $G$.`, `a given group`, `a fixed integer` | `Let $g$ be an element of $G$.`: the words say how the object is chosen, not what it is |
-| `a one-to-one map` | `an injective map` (not `one-to-one correspondence`, a bijection) |
+| `a one-to-one map`, `a one-to-one correspondence` | `an injective map`, `a bijection` |
 | `Assume $x\ge1$, then $x^2\ge1$.`, `Suppose that $φ$, then $ψ$.` (one sentence) | `If $x\ge1$, then $x^2\ge1$.` |
 | `Assume $a,b\in A$ and $a\ge1$.`, `Suppose that $a\in A$ and that $φ$.` | `Let $a,b\in A$ and assume $a\ge1$.` where the letters are not bound. Where they are, the sentence is a hypothesis about them, as before |
 | `If $φ$, $ψ$, then $χ$.`, `If $φ$, $ψ$ and $ω$, then $χ$.` | `If $φ$ and $ψ$, then $χ$.` |
@@ -11806,8 +11854,6 @@ form they stand for before the sentence is read, so they are read as that form:
 | `such that for every $x\in A$, we have $φ$`, `such that, for every $x\in A$, we have $φ$` | `such that for every $x\in A$, $φ$` |
 | `such that for every $a\in R$, $ea=a$ and $ae=a$` | the binder that leads the clauses is the binder of each later clause about its letter: `∃ e, ∀ a, e a = a ∧ a e = a`. A later clause that does not name the letter is outside it, as before |
 | `such that $ea=a$ and $ae=a$ for every $a\in R$` | the binder after the last clause is also the binder of the earlier clauses about its letter: `∃ e, (∀ a, e a = a) ∧ (∀ a, a e = a)` |
-| `…, with equality if and only if $x=0$ or $y=0$` | the two formulas as one: equality exactly when `x=0 ∨ y=0` |
-| `…, and equality holds if and only if $φ$` (`occurs`), `… and equality holds if $φ$` | `…, with equality if and only if $φ$`, `…, with equality if $φ$` (after `$a\le b$`: `φ ⇒ a = b`) |
 | `[Then] $x$ satisfies $φ$.`, `$x$ satisfies DISPLAY` of a letter or a list of letters | `[Then] $φ$.` |
 | `Then the following holds: there is …` | `Then there is …`: the words after the colon are the claim |
 | `[Then] the following holds: DISPLAY`, `The following is true: $φ$.`, `The following estimates hold [for any $x\ge1$]: DISPLAY` (`inequalities`, `identities`, `bounds`, `equalities`, `relations`, each also in the singular) | `[For any $x\ge1$,] we have DISPLAY` |
@@ -11825,7 +11871,7 @@ the wordings of this table from `Assume $φ$, then` on.
 
 In formulas, `\rightarrow` and `\longrightarrow` are `\to`, `\coloneq` and `\defeq` are
 `\coloneqq`, `\backslash` and `\smallsetminus` are `\setminus`, `\thicksim` is `\sim`,
-`\not\in` is `\notin` and `\not=` is `\neq`; the sizes `\bigg`, `\Bigg`, `\middle`, `\large`,
+`\not\in` is `\notin` and `\not=` is `\neq`; the sizes `\bigg`, `\Bigg`, `\large`,
 `\small`, the struts and the spaces `\mkern-2mu`, `\kern1pt` are skipped, as are the old font
 switches `\rm`, `\sf`; `\smash{x}`, `\ensuremath{x}` and `\raisebox{…}{x}` are `x`, `\phantom{x}` is
 nothing. `\mathsf`, `\mathfrak`, `\mathscr`, `\mathtt`, `\boldsymbol`, `\bm`, `\EuScript`,
@@ -11842,6 +11888,9 @@ relation; `\overset{\text{def}}{=}` (`def`, `\triangle` or `:` above `=`) is `\c
 distribution, of two random variables (field `randomvariables`) or two random vectors (field
 `randomvectors`). Any other note may change what the relation says (`\stackrel{\text{a.s.}}{=}`,
 `\stackrel{n\to\infty}{\to}`, `\stackrel{!}{\le}`): the formula is then not read.
+In a set, a single bar `|` or `\vert` separates as `:` and `\mid` do (`\{x\in A\,|\,x>0\}`).
+`\middle|` is always such a bar. With more bars between the braces, as in
+`\{x\in A : |x|<1\}`, write `:` or `\mid` for the one that separates.
 
 `A\subsetneq B` (`\subsetneqq`, `\varsubsetneq`) is `A\subseteq B` and `A\neq B`, and `A\supsetneq
 B` the same the other way; `Let $A\subsetneq X$.` binds a subset of `X` other than `X`. `\subset`
@@ -11866,7 +11915,8 @@ These rules keep the meaning certain:
 
 `Leanify/Natural.lean` has the steps, each with a comment that says what it replaces. The
 articles `tests/NaturalWordings`, `tests/NaturalDefinitions` and `tests/NaturalObjects` have
-examples of the rows below, `tests/NaturalRefused` has wordings that are refused, and
+examples of the rows below, `tests/NaturalRefused` has wordings that are refused,
+`tests/NaturalScope` has both for the reach of `not`, `and`, `or`, ranges and conditions, and
 `tests/wordings.txt` has pairs of wordings that must get the same reading.
 
 Statements and their links:
@@ -11881,7 +11931,7 @@ Statements and their links:
 | `$f$ is bounded and attains its maximum.`, `$n^2$ is positive and exceeds $25$.` | the subject is named again before the second verb: `$f$ is bounded and $f$ attains its maximum.` The subject has to be a formula. `Exactly one of $a$ and $b$ is even and divides $c$.` is not read |
 | `$x$ and $y$ belong to $A$.`, `both $a$ and $b$ divide $c$`, `$A$ and $B$ both contain $0$`, `$a$ and $b$ do not divide $c$` (`lie`, `exceed`, `converge`, `diverge`, `vanish`, `exist`, `attain`) | a statement for each object. With `and` or `or` after the verb too (`belong to $A$ and $B$`) the sentence may pair the objects, and it is not read |
 | `$n^2$ is also even`, `$p$ is itself a prime`, `… as well`, `… too` | the same without the word. After `not` the word stays, and the sentence is not read |
-| `$A$ is open exactly when $X\setminus A$ is closed` (`iff`, `precisely when`, `exactly if`, `just when`) | `$A$ is open if and only if …`. If a form reads it only with its sides exchanged, or as its two directions, it is read so |
+| `$A$ is open exactly when $X\setminus A$ is closed` (`iff`, `precisely when`, `precisely if`, `exactly if`, `just when`) | `$A$ is open if and only if …`. If a form reads it only with its sides exchanged, or as its two directions, it is read so |
 | `Both $a$ and $b$ are even.`, `$a$ and $b$ are both even.` | `$a$ and $b$ are even.` |
 | `$a+b$ and $ab$ are even`, `both $2a$ and $2b$ are even and nonnegative` | a statement for each term. Words that say something of the terms together (`coprime`, `distinct`, `equal`, `disjoint`) have no such step |
 | `$a$ and $b$ are not both zero.`, `Let $a$ and $b$ be real numbers, not both zero.` | `$a\ne0$ or $b\ne0$` |
@@ -11901,7 +11951,7 @@ Statements and their links:
 | `The sum of the series $\sum_{n\ge1}a_n$ is $1$.`, `The value of the integral $\int_0^1x\,dx$ equals $\frac12$.` | `$\sum_{n\ge1}a_n=1$`, `$\int_0^1x\,dx=\frac12$` |
 | `$x$ is even, and it is positive.` | `it` and `its` stand for the only formula before them. With two formulas before it, the sentence is not read |
 | `$x$ and $y$ satisfy $x+y=1$` | `$x+y=1$`. The word `and` between objects is never the operation `\wedge` |
-| `$a\le b$, with equality only if $a=0$.`, `…, and equality holds at $x=0$.`, `Equality holds if and only if $a=0$.` after the sentence of the inequality | the inequality, and when its sides are equal: `$a=b$ if and only if …`, `If …, then $a=b$.`, or, after `only`, `If $a=b$, then …` |
+| `$a\le b$, with equality if and only if $a=0$ or $b=0$.` (`exactly when`, `if`, `only if`), `…, and equality holds if and only if $a=0$.` (`occurs`; `, where equality holds`), `…, and equality holds at $x=0$.`, `Equality holds if and only if $a=0$.` after the sentence of the inequality | the inequality, and when its sides are equal: `$a=b$ if and only if …`, `If …, then $a=b$.`, or, after `only if` alone, `If $a=b$, then …` |
 | `The converse holds.` after `If A, then B.`; `In this case, B.` after `A if and only if C.` | `If B, then A.`; `If A, then B.` |
 | `The following are equivalent: $φ$; $ψ$; $χ$.` in one sentence | each statement is equivalent to the next |
 
@@ -11911,7 +11961,7 @@ Openings of sentences, reasons and consequences:
 | --- | --- |
 | `Moreover, $A$.`, `Hence $A$.`, `In particular, …`, `Similarly, …`, `Clearly, …`, `But …`, `So …`, `By definition, …`, `As before, …` | `$A$.` The word places the sentence in the text. `we have` may follow it |
 | `This shows that $A$.` (`implies`, `means`, `proves`, `gives`), `It follows that $A$.`, `We see that $A$.`, `One easily checks that $A$.`, `It is easy to see that $A$.`, `Note, however, that $A$.`, `This is because $A$.` | `$A$.` The words assert nothing: `$A$` needs a proof like any other claim |
-| `Moreover, suppose that $y>0$.` (`furthermore`, `in addition`, `also`, `hence`, `thus`), `We further assume that $y>0$.` | `Suppose further that $y>0$.` After `similarly`, `but`, `however` or `on the other hand`, an assumption may begin another case, and the sentence is not read. Write `Suppose further that …` or `Suppose now that …` |
+| `Moreover, suppose that $y>0$.` (`furthermore`, `in addition`, `also`, `hence`, `thus`), `We further assume that $y>0$.` | `Suppose further that $y>0$.` After `similarly`, `but` or `however`, an assumption may begin another case, and the sentence is not read. Write `Suppose further that …` or `Suppose now that …` |
 | `More generally, for every $x\in A$ …` | the rest of the sentence. Without `for every`, `every`, … after them, the words may give up a condition, and the sentence is not read |
 | `$x^2>1$, so that $x^2-1>0$.` (`so`, `hence`, `and thus`, `which implies that`, `which shows that`, `which gives`, `implying that`, `and this shows that`), `$A$, whereas $B$.` (`while`) | two claims, each behind the front of the sentence (`If $x>1$, then …`). Without the comma, `so that` is not read: it may be a condition (`such that`) |
 | `Since $x^2>1$, we have $x^2-1>0$.` (`as`, `because`, `in view of`), `$x^2-1>0$, because $x^2>1$.` (`since`, `as`), `From $x^2>1$ we get $x^2-1>0$.`, `It follows from $x^2>1$ that $x^2-1>0$.` | two claims, first the reason. A reason in words (`because squaring keeps the order`) asserts nothing. `As $n\to\infty$, …` and `as $x$ increases` give no reason, and are not read as one |
@@ -11920,12 +11970,13 @@ Openings of sentences, reasons and consequences:
 | `The conditions $A$ and $B$ are equivalent.`, `$A$ is equivalent to $B$.`, for formulas | `$A$ if and only if $B$.` |
 | `$A$, or equivalently, $B$.` | both are claimed |
 
-`In this case,`, `In general,`, `Otherwise,` and `Instead,` say under which conditions a sentence
-holds. Leanify does not guess them: write the condition (`If $x>0$, then …`). Other words in front
-of the claim of a result may restrict it too: `For continuous functions, $f$ is bounded.`, `With high
-probability, $a<b$.` Such a sentence gets a finding. Say it of a letter (`If $f$ is continuous, then
-…`), or leave the words out. The name of an object that has no formula (`For Gini's gamma, we
-have …`) and words about the text (`With the notation above, …`) restrict nothing.
+`In general,`, `Otherwise,`, `Instead,` and, except after an equivalence, `In this case,` say under
+which conditions a sentence holds. Leanify does not guess them: write the condition (`If $x>0$, then
+…`). Other words in front of the claim of a result may restrict it too: `For continuous functions,
+$f$ is bounded.`, `With high probability, $a<b$.` Such a sentence gets a finding. Say it of a letter
+(`If $f$ is continuous, then …`), or leave the words out. The name of an object that has no formula
+(`For Gini's gamma, we have …`) and words about the text (`With the notation above, …`) restrict
+nothing.
 
 In a result, words before `, so` are a statement like any other: `Then the number $c$ is the wibble
 of $b$, so $b>0$.` is read only if its first part is. In a proof, such words are a reason and assert
@@ -11948,10 +11999,8 @@ Quantifiers:
 | `for all $x$ in $A$`, `every $x$ in $A$ satisfies …`, `there is an $x$ in $A$ with …`, `no $x$ in $A$ …`, `for all $x$ and $y$ in $A$`, `for $x$ in $A$` | `$x\in A$`, `$x,y\in A$`. After other words, `in` keeps its own meaning (`a path from $u$ to $v$ in $G$`) |
 | `All $x\in A$ are positive.`, `If all $x$ in $A$ are positive, then …` | `Every $x\in A$ is positive.` |
 | `for all $x\ne0$`, `for every $x\ne0,1$`, `there is $x\ne c$ with …`, `whenever $x\ne y$` | `for all real numbers $x$ with $x\ne0$`, and so on. With `n`, `i`, `j` or `N` the numbers are integers. `k` and `m` are used for both, so the sentence has to say which: `for all integers $k\ne0$` |
-| `There is no $x$ such that $x^2=-1$.`, `There is a unique $x$ with $x^3=2$.` | a real number `x`. For an index letter the sentence has to say what it is: `There is no integer $n$ such that …` |
+| `There is no $x$ such that $x^2=-1$.`, `There is a unique $x$ with $x^3=2$.` | a real number `x`. For an index letter the sentence has to say what it is: `There is no integer $n$ such that …` Beside a group, a ring or another type of the article, see [Letters that nothing introduces](#letters-that-nothing-introduces) |
 | `For every $x\in\mathbb{R}$, $x\ne0$, we have …`, `… for all $x,y\in A$, $x\ne y$.` | `for every $x\in\mathbb{R}$ with $x\ne0$`. A formula between commas is a condition if it names a letter of the phrase before it |
-| `every $x\in A$ is positive and $n$ is even`, `$A$ is open and every $y\in B$ is negative`, `$A$ is open and there is $x\in A$ with $x>0$` | two statements |
-| `for every $x\in A$ we have $x<0$ and $n>3$` | the phrase in front is about both statements, in a claim, in an assumption and after `if`. On the second side of `if and only if` the sentence gets a finding if the second statement does not name `x` |
 | `no $x\in A$ is negative`, `there is no $x\in A$ that is negative`, `none of the integers $a$ and $b$ is even` | `there is no $x\in A$ such that $x$ is negative`; `$a$ is not even and $b$ is not even` |
 | `every $x\in S$ with $x>1$ satisfies $x^2>1$` | `for every $x\in S$ with $x>1$ we have $x^2>1$` |
 | `Then for every $x\in A$ the number $x+1$ is positive.`, `… if and only if for every $x\in A$ every $y\in B$ satisfies $φ$` | the same with the comma after the phrase |
@@ -11960,7 +12009,7 @@ Quantifiers:
 | `for any two distinct points $x,y\in X$`, `for all distinct $x,y\in X$`, `whenever $x,y\in X$ are distinct` | `for all $x,y\in X$ with $x\neq y$`. Three distinct objects are different in pairs |
 | `If $f(x)\ge0$ for every $x\in A$, then $n$ is even.` | the phrase belongs to the condition alone, so the conclusion may not name its letter |
 | `For all $x$, we have $φ$.` | `$φ$ for all $x$`, where the text has said what `x` is |
-| `Whenever $n>3$, …`, `… if $n>3$`, after `Let $n$ be an integer.` | a condition on the integer `n` of the text. Inside a sentence, `for all $n>3$` binds the letter again |
+| `Whenever $n>3$, …`, `… if $n>3$`, after `Let $n$ be an integer.` | a condition on the integer `n` of the text. So is `for all $n>3$` in a claim. In an assumption and in a condition (`Suppose that $n^2>9$ for all $n>3$.`), these words bind the letter again |
 
 The order of the words is the order of the quantifiers, also behind a comma, in a condition and on
 a side of `if and only if`:
@@ -11980,11 +12029,12 @@ A second statement that does not name the object of the first one says what it s
 | written | read as |
 | --- | --- |
 | `Every $x\in A$ satisfies $x>0$, and $B$ is not empty.`, `Every element of $A$ is positive, but $B$ is not empty.` (`so`, `hence`, a semicolon) | two statements: `B` is not empty, also where `A` is empty |
+| `every $x\in A$ is positive and $n$ is even`, `$A$ is open and every $y\in B$ is negative`, `$A$ is open and there is $x\in A$ with $x>0$` | two statements, also without a comma |
 | `Every $x\in A$ is positive if $x>3$, and $B$ is empty.`, `Then all $x\in A$ satisfy $x>0$, and $B$ is empty.` | the phrase holds up to the last statement that names `x`, so the condition has it, and what is said of `B` does not |
 | `There is no $x\in A$ with $x>0$, and $B$ is empty.`, `There is $x\in A$ with $x>0$, or $B$ is empty.`, `No $x\in A$ satisfies $x>0$ or $B$ is empty.` | the second statement is no condition on `x`. A formula stays with its word: `satisfies $x>0$ and $n>3$` has two objects |
 | `There is $x\in A$ such that $x>0$ if and only if $n>3$.`, `Every $x\in A$ satisfies $x>0$ if and only if $n>3$.` | the first statement is one side, and `n>3` the other |
 | `There is $x\in A$ such that $x>0$ and $B$ is not empty.` | after `such that` the conditions go on up to a comma: two conditions on `x` |
-| `For every $x\in A$ we have $x>0$, and $B$ is not empty.`, `For every $x\in A$ there is $y\in A$ with $y>x$, and $B$ is not empty.` | what a phrase in front says, it says of the whole sentence |
+| `For every $x\in A$ we have $x>0$, and $B$ is not empty.`, `For every $x\in A$ there is $y\in A$ with $y>x$, and $B$ is not empty.`, `for every $x\in A$ we have $x<0$ and $n>3$` | a phrase in front is about the whole sentence, in a claim, in an assumption and after `if`. On the second side of `if and only if`, the sentence gets a finding if its last statement does not name `x` |
 | `For every $x\in A$ we have $x>0$. Moreover, every $x\in B$ is negative.` | the second sentence binds `x` itself, and is not about the first `x` |
 | `Every $x\in A$ satisfies $x>0$, and $x_0>0$.`, `There is $x\in A$ with $x>0$, or $\bar x>0$.`, where `x_0` and `\bar x` have been introduced | the second statement is about another object: a name with an index or an accent that the article has introduced is a letter of its own. `x_2` of a vector or a sequence `x` is about `x` |
 
@@ -12001,7 +12051,7 @@ Conditions and the objects of `Let`:
 | `Every $n\times n$ matrix $A$ with $\det A=1$ satisfies $A\ne0$.`, `Suppose that $A$ and $B$ are $n\times n$ matrices with …` (field `matrices`) | `Let $A$ be an $n\times n$ matrix with $\det A=1$. Then $A\ne0$.`, and so on |
 | `Let $G=(V,E)$ be a graph with $\lvert V\rvert=3$.` | `Let $G=(V,E)$ be a graph.`, and `Suppose that $\lvert V\rvert=3$.`: the condition is about a part of `G` |
 | `If $x=0$ or $y=0$, we have $xy=0$.` | `If $x=0$ or $y=0$, then $xy=0$.` |
-| `Let $a<b<c$.`, `Let $x\neq y$ be real numbers.` | `Let $a$, $b$ and $c$ be real numbers with $a<b<c$.`, and so on |
+| `Let $a<b<c$.`, `Let $x\neq y$ be real numbers.` | `Let $a$, $b$ and $c$ be real numbers with $a<b<c$.`, and so on. Beside a type of the article (`Let $K$ be an ordered field.`) the first has to say what the letters are |
 | `Let $a$ and $b$ be real.`, `Let $m$ and $n$ be odd.` | `Let $a$ and $b$ be real numbers.`, `Let $m$ and $n$ be odd integers.` |
 | `If $x$ is a real number and $x>1$, then …`, `If $f\colon X\to Y$ is injective, then …`, `If $n$ is odd, then …`, where nothing has introduced the letter | `Let $x$ be a real number.`, and the rest of the condition. `Let $n$ be odd.` is about an odd integer |
 | `If a real number $x$ is positive, then …`, `If two integers $a$ and $b$ are odd, then …`, `Suppose that a real number $x$ satisfies $x>1$.` | the object first (`Let $x$ be a real number.`), and what is said of it. The statement is about every such object |
@@ -12018,9 +12068,10 @@ Conditions and the objects of `Let`:
 | `Let $1\le k\le n$ be integers.`, `Let $a\ge1$ and $b\ge1$ be integers.` | `Let $k,n$ be integers with $1\le k\le n$.`, a sentence for each |
 | `Let $G$ be a group in which $x^2=1$ for every element $x$.` | `Let $G$ be a group.`, and the clause with `element` as an element of `G` |
 | `Let $H$ be a subgroup of a finite group $G$.` | `Let $G$ be a finite group. Let $H$ be a subgroup of $G$.` |
-| `Let $f\colon A\to B$ be continuous on $A$ and …` | `Let $f\colon A\to B$ be a function.`, and what is said of `f` |
+| `Let $f\colon A\to B$ be continuous on $A$ and strictly increasing on $A$.` (each property with its set) | `Let $f\colon A\to B$ be a function.`, and what is said of `f` |
 | `Let $S$ be the set $\{1,2,3\}$.` (`the number`) | `Let $S=\{1,2,3\}$.` |
 | `Let $I$ be the open interval $(0,1)$.`, `Let $I=(0,1)$ be an open interval.`, `For $x\in\mathbb{R}$, let $I_x$ be the open interval $(x,x+1)$.` | the interval is the value of `I`. The words before `interval` (`open`, `closed`, `half-open`, `compact`, `bounded`, `finite`, `unit`, `real`) have to agree with the formula |
+| `Let $I=(a,b)$.`, `For $t>0$, set $I_t\coloneqq(-t,t)$.`, where another sentence uses the symbol as a set: `$x\in I$`, `$I\cap J$`, `$\int_{I_t}f(x)\,dx$`, `$\mathbf{1}_I(x)$`, `$f\colon I\to\mathbb{R}$`, `continuous on $I$`, `on the interval $I$` | the open interval. The use may stand anywhere behind a definition of the running text, also in a sentence that is not read. For a symbol of a result it stands in the result or its proof, for a symbol of a proof in this proof |
 | `a function on the closed interval $[0,1]$`, `a map from the interval $[0,1]$ to …`, `If $x$ is in the open interval $(0,1)$, …` | the same without the words: `a function on $[0,1]$` |
 | `Let $x$ be in $A$.`, `Let $x$ be a number in $A$.` (`a point`, `a value`, `a parameter`, …), `Every number in $A$ is positive.` | `Let $x\in A$.`, `Every element of $A$ is positive.` |
 | `for every open set $U\subseteq X$`, `there is a finite set $A\subseteq X$ with …` | `for every open subset $U$ of $X$`, `there is a finite subset $A$ of $X$ with …` |
@@ -12056,7 +12107,7 @@ Functions on a set:
 | written | read as |
 | --- | --- |
 | `$f(x)>0$ on $D$`, `$f>0$ on $D$`, `$0\le f\le1$ on $D$` | `$f(x)>0$ for every $x\in D$`, and so on |
-| `$f=g$ on $D$`, `$f\le g$ on $D$` | `$f(x)=g(x)$ for every $x\in D$`. Without `on $D$`, at every point of the domain that the signatures give; functions with different domains get a finding |
+| `$f=g$ on $D$`, `$f\le g$ on $D$` | `$f(x)=g(x)$ for every $x\in D$`. Without `on $D$`, at every point of the domain that the signatures give. `$f=g$` for functions with different domains gets a finding, and `$f\le g$` is about the points where both are defined |
 | `$f=0$`, `$f\equiv c$` | the value is `0`, is `c`, at every point of the domain. `$f=x^2$` is not read: write `$f(x)=x^2$ for all $x$` |
 | `$f$ vanishes on $D$`, `$f$ is zero on $D$`, `$f$ is identically zero on $D$`, `$f$ is identically equal to $c$ on $D$` | `$f(x)=0$ for every $x\in D$`, `$f(x)=c$ for every $x\in D$` |
 | `$f$ vanishes identically`, `$f$ does not vanish identically` | `$f$ is identically zero`, `$f$ is not identically zero` |
@@ -12100,16 +12151,16 @@ Definitions:
 | `We say that $(x_n)$ dominates $(y_n)$ if …`, after `Let $(x_n)$ and $(y_n)$ be sequences of real numbers.` | a relation between two sequences |
 | `… is called tame if $φ$ for every $u\in A$` | `… if for every $u\in A$, $φ$` |
 | `… if $-x\in A$ whenever $x\in A$`, with a letter that nothing introduces | `for every $x\in A$` |
-| `For $v\in V$, we write $N(v)$ for the neighborhood of $v$ in $G$.`, `Let $d(u)$ denote the …`, `We denote the … by $d(u)$.`, `Define $d(u)$ to be the …`, `The … is denoted by $d(u)$.` | `For $v\in V$, define $N(v)\coloneqq\dots$`, where the words name a value of the vocabulary with its arguments |
+| `For a positive integer $n$, we write $d(n)$ for the number of divisors of $n$.`, with `vocab=types` after `Let $G=(V,E)$ be a finite simple graph.` also `For $u\in V$, the neighborhood of $u$ in $G$ is denoted by $N(u)$.` | `For a positive integer $n$, define $d(n)\coloneqq\dots$`, where the words name a value of the vocabulary with its arguments |
 | `We write $\ell(P)$ for the length of a walk $P$ in $G$.`, `For a walk $P$ in $G$, we write …` | `Let $P$ be a walk in $G$.`, and the definition. The letter holds in this sentence alone |
-| `Let $H_n$ denote the $n$-th harmonic number, i.e., $H_n=\sum_{k=1}^n\frac1k$.`, `The height of $n$ is $h(n)=2n$.` | the formula defines the symbol. The words are its name |
+| `Let $H_n$ denote the $n$-th harmonic number, i.e., $H_n=\sum_{k=1}^n\frac1k$.`, `Let $n$ be a positive integer. The height of $n$ is $h(n)=2n$.` | the formula defines the symbol. The words are its name |
 | `Let $f\colon A\to B$ be a sub-additive function.` for a word that the article defines | `Let $f\colon A\to B$ be a function.`, and `$f$ is a sub-additive function` |
 
 These are refused:
 
 | written | why | write |
 | --- | --- | --- |
-| `Let $P=(a,b)$.`, `For $r>0$, let $D_r=(C,r)$.` | the open interval, or the pair of its two parts? | `Let $I$ be the open interval $(a,b)$.` A pair as a value is not read. `$[a,b]$`, `$(a,b]$` and `$(0,\infty)$` need no words |
+| `Let $P=(a,b)$.`, `For $r>0$, let $D_r=(C,r)$.`, where no sentence uses the symbol as a set | the open interval, or the pair of its two parts? | `Let $I$ be the open interval $(a,b)$.` A pair as a value is not read. `$[a,b]$`, `$(a,b]$` and `$(0,\infty)$` need no words |
 | `Let $I$ denote the open interval $[0,1]$.` | the words and the formula do not say the same | the one that is meant |
 | `Let $f(x)=0$.`, where an earlier sentence, which is not read, writes `f(…)` or `f_…` | the definition of a constant function, or a condition on `x`? | `Define $f(x)=0$ for all $x$.`, `Suppose that $f(x)=0$.` |
 | `$(1)\ge(2)$`, `$\lambda=(5)$` | a number, the statement with this label, or an ideal? | the number without parentheses, or the reference of the statement (`\eqref{…}`) |
@@ -12118,9 +12169,9 @@ Graphs, with the field `types`:
 
 | written | read as |
 | --- | --- |
-| `Let $G=(V,E)$ be a finite simple graph.` (`connected`, `undirected`; also after `Throughout,`; `Fix`, `Consider`; `Throughout, $G=(V,E)$ denotes a finite simple graph.`) | `Let $V$ be a finite set, let $G$ be a simple graph on $V$, and let $E$ be the edge set of $G$.` |
+| `Let $G=(V,E)$ be a finite simple graph.` (`connected`, `undirected`, always with the word `simple`; also after `Throughout,`; `Fix`, `Consider`; `Throughout, $G=(V,E)$ denotes a finite simple graph.`) | `Let $V$ be a finite set, let $G$ be a simple graph on $V$, and let $E$ be the edge set of $G$.` |
 | `a $u$--$w$ path in $G$`, `a $u$-$w$ walk in $G$` | `a path in $G$ from $u$ to $w$` |
-| `Every shortest path in $G$ from $u$ to $w$ contains an edge of $M$.` | `For every shortest path $P$ in $G$ from $u$ to $w$ there is an edge $e$ of $P$ with $e\in M$.` |
+| `Every path in $G$ from $u$ to $w$ contains an edge of $M$.` | `For every path $P$ in $G$ from $u$ to $w$ there is an edge $e$ of $P$ with $e\in M$.` |
 | `$P$ contains a vertex of $S$` | `there is a vertex $v$ of $P$ with $v\in S$` |
 
 ### Conditions at the end
@@ -12154,6 +12205,75 @@ These are refused:
 | `Then $x^2\le4$ for $x=1$ or $x=2$.` | in both cases, or in one of them? | `whenever $x=1$ or $x=2$` |
 | `Then $x^2>0$ for $n>1$ and $y>0$.` | is `$y>0$` one more condition, or a second statement? | `If $n>1$ and $y>0$, then …`, or a comma before `and` |
 | `Then $f(x)\le1$ for all $x<0$ and all $x>1$.` | two phrases introduce one letter | `whenever $x<0$ or $x>1$` |
+| `Suppose that $f(x)=0$ for $x<0$ and $x>1$.` (also in a definition and after `such that`) | no number satisfies both conditions, and the sentence would say nothing | `whenever $x<0$ or $x>1$` |
+
+### What a range or a condition is about
+
+**Behind a range.** After `for some integer $k$ and`, a formula is a statement of its own if its
+first letter has been introduced before, by the text or by the sentence. A formula with a new
+letter goes on with the range. A term of a sequence is never an object of a range.
+
+| written | read as |
+| --- | --- |
+| `An integer $n$ is called tame if $n=k^2$ for some integer $k$ and $n>5$.` (`We say that …`, `By a tame number we mean …`, `Let $n$ be an integer such that …`, `For every integer $n$ such that …`) | two conditions on `n`, as with a comma before `and` |
+| `Let $\varepsilon>0$ and let $x$ be a real number such that $\lvert x-n\rvert<\varepsilon$ for some integer $n$ and $\varepsilon<1$.` | two conditions |
+| `Let $(a_n)$ be a sequence of real numbers such that $a_n>0$ for all $n$ and $a_m<1$ for some $m$.` | two conditions |
+| `We have $x+y>0$ for all $x>0$ and $y>0$.` | one range for both letters |
+
+**Behind an existence.** A range or a condition behind `there is …`, `there is no …`,
+`No integer $n$ satisfies …`, `at most one …` or `exactly two …` belongs to the statement about the
+object if it names the object, and to the whole sentence if it names a letter that is known.
+
+| written | read as |
+| --- | --- |
+| `There is a real number $N$ such that $\frac1n<1$ for $n\ge N$.` | the range is a part of the statement about `N` |
+| `Let $a$ be a real number. There is no real number $x$ with $x^2=a$ for $a<0$.` (`if`, `whenever`) | `If $a<0$, then there is no real number $x$ with $x^2=a$.` |
+
+These are refused:
+
+| written | why | write |
+| --- | --- | --- |
+| `There is no real number $x$ with $x^2=a$ for $a<0$.`, where nothing introduces `a` | is there no `x` for any such `a`, or no `x` that does it for all of them? | the range in front (`For every $a<0$ there is no …`), or `for every $a<0$` at the end if one `x` is meant for all of them |
+| `There is no integer $n$ such that $n^2=2m^2+1$ for any integer $m$.` | `any` can mean `some` or `every` | one of these |
+| `No real number $x$ satisfies $x^2=4$ unless $x=2$.` (`if`, `whenever`) | the condition names the object, which `no real number` has closed | `If $x^2=4$, then $x=2$.` |
+| `There is a function $f$ such that $f(x)=0$ if $x<0$.` | nothing introduces `x` | `for every $x<0$` |
+
+**Behind several adjectives.** A range behind several words that are joined by `and`, `both … and`,
+`either … or`, `neither … nor` or `but not` belongs to each of them.
+
+| written | read as |
+| --- | --- |
+| `$f$ is positive and decreasing on $(0,\infty)$`, `$f$ is neither increasing nor decreasing on $[-1,1]$`, `$f$ is continuous and differentiable at $0$` | each of the two on this set, or at this point |
+| `Let $f\colon\mathbb{R}\to\mathbb{R}$ be positive, continuous and decreasing on $[1,\infty)$.`, `a function that is continuous and positive on $[0,1]$` | the same |
+| `$f$ is positive on $[0,1]$ and decreasing on $[1,2]$`, `$f$ is even and increasing on $[0,\infty)$` | each word with its own range. Words about the function as a whole (`even`, `odd`, `periodic`) have none |
+
+These are refused:
+
+| written | why | write |
+| --- | --- | --- |
+| `Let $f\colon[0,1]\to\mathbb{R}$ be continuous and differentiable on $(0,1)$.` | the function has a domain of its own: on which set is it continuous? | `continuous on $[0,1]$ and differentiable on $(0,1)$` |
+| `$f$ is continuous on $[0,1]$ but not uniformly continuous.` | is the set meant for both? | `continuous on $[0,1]$ but not uniformly continuous on $[0,1]$` |
+| `$f$ is continuous and zero on $[1,2]$.` | is `f` continuous on `[1,2]`, or everywhere? | the set behind each word |
+
+### Negated lists
+
+`not` is about the word right behind it. Where a second word follows, the sentence has to say
+whether `not` is about it too:
+
+| written | read as |
+| --- | --- |
+| `$A$ is not empty and not bounded.`, `$A$ is not empty and is not bounded.`, `$A$ is neither empty nor bounded.` | neither of the two |
+| `$A$ is not empty and is bounded above.` | `not` is about the first word alone |
+| `$n$ is not both even and prime.` | not both of them |
+| `$n$ is not prime or not even.` | at least one of the two does not hold |
+
+These are refused, in a statement as in a noun phrase (`a set that is not empty and bounded`) and
+after `are not` and `need not be`:
+
+| written | why | write |
+| --- | --- | --- |
+| `$A$ is not empty and bounded above.` | is the set bounded above, or is it denied that it is both? | `is not empty and is bounded above`, or `is not both empty and bounded above` |
+| `$n$ is not even or prime.` | neither of the two, or not one of them? | `is neither even nor prime`, or `is not even or not prime` |
 
 ### Displays in a sentence
 
@@ -12201,7 +12321,7 @@ After `Let $(a_n)$ be a sequence of real numbers.`, `a_n` is the general term. A
 | `Let $(a_n)$ be a sequence with $a_n>0$.`, `Suppose that $a_n\le a_{n+1}$.`, `Then $a_n^2\ge0$.` | the same with `for all $n$` |
 | `Let $(a_n)_{n\ge1}$ be a sequence with $a_n>0$.` | for all `$n\ge1$`: a sequence begins at the index that it is introduced with, and at `0` without one |
 | `If $a_n>1$, then $a_n^2>1$.` | for every index `n`, the condition and the claim |
-| `$(a_n)$ is bounded`, `$a_n\to0$`, `$a_n=O(1)$` | said of the sequence |
+| `$(a_n)$ is bounded`, `$a_n\to0$`, in a claim `$a_n=O(1)$` (after `Implied constants are absolute.`) | said of the sequence |
 | `Let $(x_n)$ be a sequence of real numbers that converges to $x$. Then $x_n\le x$ for all $n$.` | the limit may have the letter of the sequence: `$x$` alone is the number |
 
 A condition on the sequence has to be written with its own index letter. In a claim, any one
@@ -12252,6 +12372,11 @@ The words that join statements bind in a fixed order, the tightest first:
 4. `if`, `whenever`, `if and only if` after a comma, and `so`, `hence`, `and hence` after a comma.
    Each of them is about all that stands before it.
 
+In front of a word of the second group, `and` and `or` without a comma leave the grouping open. The
+tables below say which of these sentences are read. A condition or a phrase in front of a sentence
+(`If A, then …`, `For every $x\in X$, …`) is about all of it. Only a new `if … then …` ends such a
+condition.
+
 What stands between `either` and its `or` is one alternative. A condition or an equivalence after
 `either A or B` or after `both A and B` is about both statements.
 
@@ -12265,7 +12390,7 @@ it. With `A`, `B`, `C`, `D` for statements:
 | `A, and B if C.` | `A`, and `If C, then B.` Also in an assumption and after `such that` |
 | `A if and only if B and C.`, `A if and only if B, C, and D.` | the second side is all of them |
 | `If A, then B and C.`, `If A, then B, and C.` | `B` and `C` both have the hypothesis `A` |
-| `If A, then B, and if C, then D.`, `A if B and C if D.` | two statements |
+| `If A, then B, and if C, then D.`, `A if B and C if D.` | two statements. In the first one, a letter that `A` introduces may not stand in `C`: introduce it before the sentence |
 | `Suppose that if A, then B and that C.` | two assumptions: `that` begins the second one |
 | `A if and only if B implies C.` | the second side is `B implies C` |
 | `A implies B if C.` | `If A and C, then B.` |
@@ -12282,12 +12407,18 @@ it. With `A`, `B`, `C`, `D` for statements:
 | `A and B if and only if C.` | `A`, and `B if and only if C`: as a claim, an assumption, and after `if`. After `such that` it is refused |
 | `For $x<y$ and $x>0$, A.`, `A for all $x<y$ and $x>0$.` | both formulas are about the same `x` |
 
+The same order holds for a condition inside another sentence: in a definition (`An integer $n$ is
+called good if A and B, or C.`, `We say that …`, `By a good number we mean a real number $x$ such
+that A, or B and C.`, also after `provided that` and `if and only if`), after `such that`, `with` and
+`satisfying`, and in an assumption. `A and B, or C` is `(A and B) or C`, and `A, or B and C` is
+`A or (B and C)`.
+
 These are refused:
 
 | written | what it may mean | write |
 | --- | --- | --- |
 | `A and B if C.` (`only if`, `unless`) | is `C` a condition of `A` too? | `A, and B if C.` or `Both A and B if C.` |
-| `A and B or C.` | which two belong together? | a comma before the outer word: `A, and B or C.` |
+| `A and B or C.` (also in a definition and after `such that`) | which two belong together? | a comma before the outer word: `A, and B or C.` |
 | `A if B but C.` | is `C` a condition, or a second claim? | `A if B, but C.` or `A if B and C.` |
 | `A if B, or C.` (`if and only if`) | is `C` one more case of the condition, or an alternative to the whole statement? | `A if B or C.`, or `C, or A if B.` |
 | `A, if B, and C.` (`or`) | does the condition go on after the comma? | `If B and C, then A.`, or `A if B, and C.` |
@@ -12305,11 +12436,10 @@ letter for this statement only:
 | --- | --- |
 | `Every divisor of $a$ is even if and only if $n>0$.` | the first side is the whole statement about all divisors. Not: each divisor is even exactly if `n>0` |
 | `$a$ and $b$ are positive if and only if $n>0$.` | the first side is that both are positive |
-| `Every ideal $M$ of $R$ is maximal if and only if $R/M$ is a field.`, `Suppose that every $x\in A$ is positive if and only if $2x$ is positive.` | the second side names the letter, so the phrase is about both sides: `For every ideal $M$ of $R$, …`. The same with `if`, `only if` and `and` |
+| `Every ideal $M$ of $R$ is maximal if and only if $R/M$ is a field.` (field `structures`), `Suppose that every $x\in A$ is positive if and only if $2x$ is positive.` | the second side names the letter, so the phrase is about both sides: `For every ideal $M$ of $R$, …`. The same with `if`, `only if` and `and` |
 | `An integer $n$ is even if and only if $n+2$ is even.` | the same with `a` |
 | `$φ$ if and only if $ψ$ for every $x\in A$.` | the phrase at the end belongs to the second side. If the first side names `x` too, it is about both |
 | `$n+a>c$ and every integer $n>a$ is even`, where nothing has introduced `n` | refused: the sentence uses `n` for two things |
-| `If $f(x)=0$ for any $x$, then …` | refused: in a condition `any` can mean `some`. The same after `whenever`, `unless`, `only if` and `if and only if`. Write `for every` or `for some`. In a claim, `any` is `every` |
 
 `there is … such that A and B` keeps both statements inside. A condition after them that does
 not name the object, as in `There is $x\in A$ such that $x>0$ if $n>1$.`, is a condition of the
@@ -12340,6 +12470,25 @@ Such a letter is a number. As a side of an equation with a vector, a matrix or a
 it is not defined. In `If $x\in\mathbb{R}^n$, then …`, `n` is the dimension. A value for `n` comes
 first: `Let $x\in\mathbb{R}^n$ and let $n=2$.` is refused.
 
+**Beside a group, a ring or another type of the article**, such a letter may also be one of its
+elements. If the sentence is a statement about numbers and one about elements as well, it is
+refused, and the finding says how to introduce the letters:
+
+| written | read as |
+| --- | --- |
+| `Let $R$ be a commutative ring. If $xy=0$, then $x=0$ or $y=0$.` | refused: real numbers or elements of `R`? Write `If $x,y\in R$ and $xy=0$, then …` |
+| `Let $G$ be a group. Then $xy=yx$ for all $x,y$.`, `… there is a unique $x$ with $x^2=x$.`, `… $S=\{x : x^2=x\}$ …` | refused, for the same reason: `for all $x,y\in G$` |
+| `Let $K$ be an ordered field. Then $x^2>0$ for every positive $x$.` | refused: `for every positive real number $x$`, or `for every $x\in K$ with $x>0$` |
+| `Let $G$ be a group. If $t>0$, then $t^2>0$.` | a real number: a group has no order. A letter that is an exponent, an index or the number of elements is a number too |
+
+Juxtaposed letters are a product, and a product introduces no letters. `Let $xy\in\mathbb{Z}$.` is not
+read: write `Let $x,y\in\mathbb{Z}$.` for two integers, or `Suppose that $xy\in\mathbb{Z}$.` for the
+condition.
+
+A letter that the claim names again is the letter of the condition: in `If $n=4$, then every group
+$G$ of order $n$ is abelian.`, the order is the `n` with `$n=4$`. Where the claim binds the letter
+anew, so that it would lose the condition, the sentence is refused.
+
 A letter is bound once. Where two phrases of a statement introduce one letter, one inside the
 other, the sentence is refused (`For every real number $x$, $f(x)>0$ for all $x\in A$.`). It is
 refused too where it introduces a letter anew with which another letter of the sentence is
@@ -12362,9 +12511,6 @@ refused:
 
 A phrase in front of the sentence introduces a letter in the same way: `For every real number $x$,
 $f(x)>0$ if $f(x)>1$ for all $x\in A$.` is refused.
-
-An object without a letter has none: after `If an integer is even, then its square is even.`, no
-letter stands for the integer, and `$x>0$` is refused with `x is not defined`.
 
 A number that only a hypothesis of the claim names (`If $a_n>c$ for all $n\ge N$, then …`) is
 bound in front of the whole claim. The index of a sequence is a natural number in every range. A
@@ -12412,8 +12558,8 @@ group of order $n$ is finite.` speak about the `G` and the `n` of the text, with
 says of them. `Every subgroup of a finite group $G$ is finite.` introduces `G`.
 
 An object without a letter stays without one. After `Let $H$ be a subgroup of a cyclic group.`, no
-letter means the cyclic group, and a sentence that names it by a letter is refused, because the letter
-is not defined. A later sentence can introduce any other letter for a new object.
+letter means the cyclic group, and a sentence that names it by a letter is refused (`G is not
+defined`). A later sentence can introduce any letter for a new object.
 
 Once a sentence of the result has introduced a letter itself, the sentences after it do not go back
 to the letter of the text. After `There is a real number $x$ with $x^2=2$.`, the sentence `Moreover,
@@ -12446,7 +12592,8 @@ first. These rules decide it:
 * **What a letter is** holds for all later sentences of the result: its noun (`If $n$ is an odd
   integer, …`), its signature, its set of numbers.
 * **A condition on a letter** (`$x>0$`, `is odd`) holds for a later sentence that names the letter
-  and has no condition of its own on it.
+  and has no condition of its own on it. The condition stands in a `Let` or a `Suppose`, or in the
+  sentence that introduces the letter.
 * **A sentence that has a condition of its own on the letter** adds it to the earlier one, or puts
   it in the place of the earlier one:
 
@@ -12461,6 +12608,8 @@ first. These rules decide it:
 | `Let $n$ be a prime.`, `Let $A$ be a finite set.` | `If $m$ and $n$ are integers, …`, `If $A$ and $B$ are sets, …` | `n` is still a prime and `A` is finite. `m` and `B` are new |
 | `For every $x\in[0,1]$ we have …`, `For every integer $n>2$ we have …` | `If $x>\frac12$, then …`, `If $n$ is an even integer, then …` | both conditions hold: a range at the front of a statement holds for the `if` of a later sentence, as a `Let` does |
 | `For every prime $p$ we have …` | `For every $p\ge3$ we have …` | `p` is still a prime |
+| `For every $n\in[-1,1]$ we have …`, `If $n\in(0,1)$, then …` | `For $n=1$, …` | the value takes the place of the condition: beside a value, another condition on `n` alone says nothing, or excludes it |
+| `For $n=1$, …`, `If $n=1$, then …` | `For $n\in(0,1)$, …`, `If $n>1$, then …` | the condition takes the place of the value |
 | `If $a>0$, then …` | `If $x>a$, then …` | `x` is new, and `a` is the number from before, with its condition |
 
 The table is about letters that the condition itself introduces. **If an earlier sentence has
@@ -12490,7 +12639,8 @@ statement ends what a bound alone says of the letter:
 | `Let $x$ be an integer. Then …. Let $x\in[0,1]$. Then …` | the second `Let` introduces `x` anew. So does a noun (`Let $x$ be a real number.`) |
 
 Where a noun of the second sentence cannot be a condition on the letter, and no statement stands
-between the two, the sentence is refused: say in one sentence what the letter is.
+between the two, the sentence is refused: say in one sentence what the letter is. (After
+`Let $x$ be a real number.`, which says nothing more of `x`, the second sentence counts.)
 
 **A letter that is defined again.** After `Let $a$ and $b$ be real numbers.`, the sentence `Let
 $a=2b$.` (`set`, `put`, `take`) is the condition `Suppose that $a=2b$.` For an object that is no
@@ -12530,7 +12680,8 @@ $y>\frac1x$.`, the condition on `y` divides by `x`, so `$x>0$` comes first.
 An object that a noun phrase names with `a` inside `every`, `let` or `the` is one more
 variable, bound as widely as the phrase around it: in a statement, such an indefinite is
 universal. These sentences are read as the sentences on the right, with a letter for the
-object that is not in use:
+object that is not in use. The table is for the default vocabulary. With `vocab=types` some
+of these sentences are not read:
 
 | written | read as |
 | --- | --- |
@@ -12572,7 +12723,7 @@ object that is not in use:
 | `In a principal ideal domain, every irreducible element is prime.` | `For every principal ideal domain $X$, every irreducible element of $X$ is prime.` |
 | `The characteristic of $R$ is either $0$ or a prime.` | `The characteristic of $R$ is $0$ or the characteristic of $R$ is a prime.` |
 | `The set of nilpotent elements of $R$ is an ideal of $R$.` | the set, bound as `Let $X$ be the set of nilpotent elements of $R$.` binds it, and `$X$ is an ideal of $R$` |
-| `The number $\sqrt2$ is irrational.`, `The polynomial $x^2-2$ is …` | `$\sqrt2$ is irrational.`; `$x^2-2$ is a polynomial and $x^2-2$ is …` (what the noun says of a formula is a part of the claim; `number`, `real number` and `integer` say nothing more) |
+| `The number $\sqrt2$ is irrational.`, `The polynomial $x^2-2$ has a real zero.` | `$\sqrt2$ is irrational.`; `$x^2-2$ is a polynomial and $x^2-2$ has a real zero.` (what the noun says of a formula is a part of the claim; `number`, `real number` and `integer` say nothing more) |
 | `Let $f\colon[a,b]\to\mathbb{R}$ be continuous on $[a,b]$ and differentiable on $(a,b)$ with $f(a)=f(b)$.` | the map, `Suppose that $f$ is continuous on $[a,b]$ and differentiable on $(a,b)$.` and `Suppose that $f(a)=f(b)$.` |
 
 A noun whose meaning is in its complement (`prime ideal of $R$`, `normal subgroup of $G$`,
@@ -12604,13 +12755,15 @@ running text, an emphasized phrase counts only with a verb that names, or as `�
 | Write | Reading |
 | --- | --- |
 | `A metric space is \emph{homogeneous} if its isometry group acts transitively on points.`, `A subgroup $H$ of a group $G$ is called \textbf{malnormal} if …` | an adjective of the noun of the subject (`a homogeneous metric space`, `$X$ is homogeneous`, `a malnormal subgroup of $G$`), a property of which nothing is known |
-| `A group $G$ is called a \emph{Tarski monster} if …`, `Such a group is called a \emph{monster}.`, `A \emph{code} is a subset of …` | after `a`/`an`: a noun, of the objects of the noun of the subject (a Tarski monster is a group with a property of which nothing is known) |
+| `A group $G$ is called a \emph{Tarski monster} if …`, `Such a group is called a \emph{monster}.`, `A \emph{code} is a set of …` | after `a`/`an`: a noun, of the objects of the noun of the subject (a Tarski monster is a group with a property of which nothing is known) |
 | `A \emph{Kripke frame} is an ordered pair $(W,R)$ where …` | with no noun of the vocabulary in the sentence: a kind of object of its own (`\mathrm{KripkeFrame}`) |
 | `A loop $L$ is said to be \emph{Moufang} if …, and a Moufang loop $L$ is called a \emph{code loop} if …`, `… then the cone is said to be \emph{simplicial}.`, `Finite-dimensional algebras $A$ with this property are called \emph{weakly Gorenstein} algebras.` | a subject whose noun no field knows: its last word is a kind of object of its own (`loop`, `cone`, `algebra`), the words before it an adjective of it (`finite-dimensional algebra`), and the name an adjective of it or a noun of its objects (`Moufang loop`, `code loop`, `simplicial cone`, `weakly Gorenstein algebra`). Not for words that name what a sentence speaks of (`theorem`, `case`, `property`, …), nor for a noun of a field that takes a complement (`subset of $A$`) |
 
 A subject with a noun of the field `types` (`A subset $A$ of $X$ is called …`, `A
 topological space $X$ is called …`) keeps that noun where its definition is not read: the
-noun is the vocabulary's, and the other sentences that use it are read as before.
+noun is the vocabulary's, and the other sentences that use it are read as before. The name
+is not introduced then, and a sentence that uses it is not read. Write such a definition in
+words that are read.
 
 The check lists them as *defined here in sentences that are not read, and taken as given*
 (`takenAsGiven` in its JSON). A definition that is read defines its notion with its
@@ -12629,10 +12782,13 @@ two meanings, or write the definition in words that are read.
 An article on graphs does not define *graph*. If the vocabulary has no field for its
 subject, the article can still be read: it names the nouns it uses without a
 definition in its preamble, and Leanify treats each as a kind of object of which nothing
-is known. Nothing is printed for this, and the text stays as it is.
+is known. Nothing is printed for this, and the text stays as it is. A noun that the vocabulary
+has keeps its meaning there, and the check says that its entry has no effect. The default
+vocabulary has *graph*, so the example reads the article with the core alone:
 
 ```latex
-\usepackage[notions={graph, finite graph, connected graph, vertex (vertices)},
+\usepackage[vocab=core,
+            notions={graph, finite graph, connected graph, vertex (vertices)},
             quantities={degree, distance}]{leanify}
 ```
 
@@ -12673,7 +12829,7 @@ What this gives, and what it does not:
   is correct *if* the results it quotes are, which is what a referee assumes as well.
 
 `leanify check` ends with the nouns that stopped the reading (`nouns without a reading:
-polynomial, …`): the candidates for the list. `--notions "graph, finite graph"` tries
+quiver, …`): the candidates for the list. `--notions "quiver, finite quiver"` tries
 entries without editing the article.
 
 ### Standard notions
@@ -12744,12 +12900,12 @@ place. `tests/Arguments/article.tex` uses each form.
 
 | Sentence | Reading |
 | --- | --- |
-| `Assume that $x>1$.`, `Suppose $0<x$ and $x<y$.`, `We assume that $n$ is even.`, `Let us assume …` | hypotheses of the following sentences of the result or proof (inside an item of a list: of the item). In the statement of a result they are hypotheses of the result, and its proof starts with them; a claim of the result that uses none of the variables of a hypothesis (nor of the hypotheses that it is made under) is made without it, as it is made without the conditions of the binders that it does not use (`Let $f\colon\mathbb{R}\to\mathbb{R}$ be differentiable at $x_0$. Then … . Every function $g$ differentiable at $x_1$ is continuous at $x_1$.`). A binder with a condition whose objects are of types that the claim is about stays, since it says something about these types: `Let $\varphi\colon G\to H$ be an isomorphism. Then $G$ is isomorphic to $H$.`, `Let $g\in G$ with $g\ne1$. Then $G$ is infinite.` |
+| `Assume that $x>1$.`, `Suppose $0<x$ and $x<y$.`, `We assume that $n$ is even.`, `Let us assume …` | hypotheses of the following sentences of the result or proof (inside an item of a list: of the item). In the statement of a result they are hypotheses of the result, and its proof starts with them; a claim of the result that uses none of the variables of a hypothesis (nor of the hypotheses that it is made under) is made without it, as it is made without the conditions of the binders that it does not use (`Let $f\colon\mathbb{R}\to\mathbb{R}$ be differentiable at $x_0$. Then … . Every function $g$ differentiable at $x_1$ is continuous at $x_1$.`). A binder with a condition whose objects are of types that the claim is about stays, since it says something about these types: `Let $G$ and $H$ be groups. Let $\varphi\colon G\to H$ be an isomorphism. Then $G$ is isomorphic to $H$.`, `Let $g\in G$ with $g\ne1$. Then $G$ is infinite.` |
 | `Assume $c>0$.`, `Suppose $x\in A$.` about a variable that is not bound yet | the variable, as `Let $c>0$.` |
 | `Let $G$ and $H$ be groups, with $H$ abelian.`, `…, with $n\ge3$.` | the variables, then the hypothesis `Suppose that $H$ is abelian.` |
 | `Assume that $a>0$ and let $n$ be an integer such that $n>a$.` | the hypothesis, then the variable (each part read as a sentence of its own, and split again where it needs to be) |
 | `For a group $G$, let $H$ be a subgroup of $G$.`, `Given $x\in A$, let …` (in a result or a proof) | `Let $G$ be a group.`, then the rest |
-| `Let $Q\in\mathbb{R}^{n\times m}$ have orthonormal columns.` (`satisfy`, `contain`, `admit`, `lie`, `belong`) | the variable, then `Suppose that $Q$ has orthonormal columns.` |
+| `Let $A\subseteq\mathbb{R}$ contain $0$.`, `Let $x\in\mathbb{R}$ lie in $[0,1]$.` (`have`, `admit`, `belong`) | the variable, then `Suppose that $A$ contains $0$.` |
 | `Let $G$, $n$ and $H$ be as in Theorem~\ref{t}.` | the variables of the result `t`, with its hypotheses: the letters name all of its variables, and they are the first of this result |
 | `Under Assumption~\ref{a}, …`, `Suppose that Assumptions~\ref{a} and~\ref{b} hold.`, `Assume Assumption~\ref{a} and that $m<1$.`, `… under Assumption~\ref{a}.` | the sentences of `\begin{assumption}\label{a} … \end{assumption}` are hypotheses of this result, each as it stands there (`Let …`, `Suppose that …`) or after `Suppose that`. The assumption comes before the result. If one of its sentences is not read, the claims after it are reported as made after an unread sentence |
 | `Fix $a>0$, $b\in A$ and $c$.` | each of them fixed, as `Fix $a>0$.` |
@@ -12777,7 +12933,7 @@ guards against this, whatever the cause. For every set of hypotheses under which
 a claim is made it states that they can hold together (`satisfiableK`: here
 `∃ x, 0 ≤ x ∧ x < 0`, which nobody can prove), and a result with a claim under
 hypotheses that are not shown to hold together is not marked *derived*
-([What a verified claim does not say](reference.md#what-a-verified-claim-does-not-say)).
+([What a verified claim does not say](certificates.md#what-a-verified-claim-does-not-say)).
 The steps of a proof by contradiction are exempt: their hypotheses are refuted,
 and that is their point. Write the second case as `Assume now that $x<0$.`, or
 both as the items of a list.
@@ -12789,7 +12945,7 @@ hypothesis, and if a sentence that makes a hypothesis is not read, the claims
 after it lack it. `leanify check --claims` names every claim that follows an
 unread sentence of its result or proof, and the reports count such a claim apart
 when it is verified
-([What a verified claim does not say](reference.md#what-a-verified-claim-does-not-say)).
+([What a verified claim does not say](certificates.md#what-a-verified-claim-does-not-say)).
 The remedy is to write the sentence in a form that is read: `This is a
 contradiction.`, `Assume now that $x<0$.`.
 
@@ -12858,7 +13014,7 @@ elementary analysis, `tests/Operators/article.tex` with operators on `L^2`.
 | `Every square of a real number is nonnegative, that is, for every real number $x$, we have $x^2\ge0$.` | `INFORMAL, that is, FORMAL`: only the formal restatement after the first `, that is,` is read; the words before it may state the same informally, with formulas. Also when the words before it would be read on their own and their reading fails. Where both are read, both are claims. Of an assumption, a condition or a definition, see [Restatements](#restatements-with-that-is) |
 | `Since the hypothesis applies to $\varepsilon$, which is positive, $a\le\varepsilon$.`, `Since $c$ is positive, $b^2<b$.` | a reason in words before the claim (at least two words, with formulas that state nothing); a relative clause after a comma (`, whose maximal correlation is $1$,`, `, which is positive,`) belongs to it |
 | `Hence $(x-y)^2\ge0$ by Section~\ref{sec:squares}, and since the square is the expansion above, $x^2+y^2-2xy\ge0$.` | a second claim of the sentence with its own reason in words. A section (`Section~\ref{s}`, also an item `Section~\ref{s}~(d)`) is cited as a reason: it names no result, and the step may use no claim through it |
-| `The number $c$ is the distance from $b$ to $1$, so $b^2=b(1-c)$.`, `…, so that, by Lemma~\ref{l}, …` | a description in words before `, so`: a reason; the clauses after `so` are claims |
+| `The number $c$ is the distance from $b$ to $1$, so $b^2=b(1-c)$.`, `…, so, by Lemma~\ref{l}, …` | a description in words before `, so`: a reason; the clauses after `so` are claims |
 | `With the Markov operator $\frac{r+g}2\id+\frac{r-g}2J$ of $C_{r,g}$, this gives DISPLAY` | the words after `With` are a reason, the display is the claim (also `this yields`) |
 | `Let $c>0$ be such that $b+c=1$.`, `Let $n$ be such that $T$ is a function of the first $n$ observations.` | a variable of the rest of the proof, and the condition it is chosen with: a hypothesis of the steps after it, which has to be shown to hold together with the others (`satisfiableK`) |
 | `By the Archimedean property of the real numbers, we can find a positive integer $n$ such that $n>\frac1\varepsilon$.`, `…, we may choose $c>0$ such that …`, `Taking the integer part of $x$, we obtain an integer $k$ such that $k\le x<k+1$.` | as `Let`: the object of the noun phrase, and the condition it is chosen with. The words before it are a description and assert nothing; the step after it is checked under the condition |
@@ -12952,7 +13108,7 @@ flat.tex` writes the article with its inputs as one file.
 For the sentences without a reading, `scripts/leanify_suggest.py` asks a command
 of yours (a model, usually) for the sentence in one of the forms above, and
 keeps a suggestion only if the check then reads it
-([`leanify_suggest.py`](reference.md#leanify_suggestpy)). The grammar still
+([`leanify_suggest.py`](reports.md#leanify_suggestpy)). The grammar still
 fixes what the rewritten sentence means; you decide whether it still says what
 you meant.
 
@@ -12963,9 +13119,9 @@ or a name that states what it depends on` for `$Q(x)$` with `Q` a number, `the l
 side of a definition is a symbol or a function of variables` for `$A_{ij}=…$`
 without a binder, or that a norm, a set or a subscript is not one Leanify knows.
 
-The check takes about a second and certifies nothing. `lake build` of the
+The check takes seconds for a short article, and it certifies nothing. `lake build` of the
 certifying module checks everything in the kernel. `editors/vscode/tasks.json`
 shows both as problems in the `.tex` file. With `\usepackage{leanify}`, an
 article compiled with shell escape is checked on every compile, and the
 findings are LaTeX warnings at their lines
-([`leanify.sty`](reference.md#the-pdf-leanifysty)).
+([`leanify.sty`](latex.md#the-pdf-leanifysty)).

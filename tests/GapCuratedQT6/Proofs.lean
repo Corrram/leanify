@@ -28,11 +28,11 @@ theorem proof6 : obligation6 := ⟨by
 theorem proof7 : obligation7 := ⟨True.intro, by
   unfold claim7; intros; rename_i h; exact h.2.1⟩
 theorem proof8 : obligation8 := ⟨by
-  unfold meaningful8; intros; rename_i h _ hμ _ hf; have := hμ; exact ⟨⟨1, by simp⟩, h, inferInstance, fun n => by rw [show _ = fun _ => (0 : ℝ) from funext (hf n (Nat.cast_nonneg n))]; exact MeasureTheory.integrable_zero _ _ _⟩, by
+  unfold meaningful8; intros; rename_i h _ hμ _ hf; have := hμ; exact ⟨⟨1, by simp⟩, h, inferInstance, fun n => by rw [show _ = fun _ => (0 : ℝ) from funext (hf n ⟨⟨n, by simp⟩, Nat.cast_nonneg n⟩)]; exact MeasureTheory.integrable_zero _ _ _⟩, by
   unfold claim8; intros; unfold MeasureTheory.predictablePart; exact MeasureTheory.integrable_finsetSum' _ fun _ _ => MeasureTheory.integrable_condExp⟩
 theorem proof9 : obligation9 := ⟨by
-  unfold meaningful9; intros; rename_i h _ hμ _ hf; have := hμ; exact ⟨⟨1, by simp⟩, h, inferInstance, fun n => by rw [show _ = fun _ => (0 : ℝ) from funext (hf n (Nat.cast_nonneg n))]; exact MeasureTheory.integrable_zero _ _ _⟩, by
-  unfold claim9; intros; rename_i hf; exact MeasureTheory.integrable_martingalePart (fun n => by rw [show _ = fun _ => (0 : ℝ) from funext (hf n (Nat.cast_nonneg n))]; exact MeasureTheory.integrable_zero _ _ _) _⟩
+  unfold meaningful9; intros; rename_i h _ hμ _ hf; have := hμ; exact ⟨⟨1, by simp⟩, h, inferInstance, fun n => by rw [show _ = fun _ => (0 : ℝ) from funext (hf n ⟨⟨n, by simp⟩, Nat.cast_nonneg n⟩)]; exact MeasureTheory.integrable_zero _ _ _⟩, by
+  unfold claim9; intros; rename_i hf; exact MeasureTheory.integrable_martingalePart (fun n => by rw [show _ = fun _ => (0 : ℝ) from funext (hf n ⟨⟨n, by simp⟩, Nat.cast_nonneg n⟩)]; exact MeasureTheory.integrable_zero _ _ _) _⟩
 theorem proof10 : obligation10 := ⟨True.intro, by
   unfold claim10; intros; rename_i h; exact h.1.unique h.2⟩
 theorem proof11 : obligation11 := ⟨True.intro, by

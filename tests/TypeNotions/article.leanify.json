@@ -1376,7 +1376,7 @@
    "claims": [33]}],
  "notDefined": [],
  "namespace": "TypeNotions",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "TypeNotions.Proofs",
  "definitions":
  [{"wellDefined": "True",
@@ -1637,7 +1637,7 @@
    "note": "",
    "module": "TypeNotions.Proofs",
    "meaningful": "True",
-   "lean": "∀ (V : Type) (f : V → V), flip f → Function.Injective f",
+   "lean": "∀ (V : Type) (z : V → V), flip z → Function.Injective z",
    "justification": "TypeNotions.Proofs.proof5",
    "index": 5,
    "hypothesesOf": 5,
