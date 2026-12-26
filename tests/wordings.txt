@@ -626,7 +626,10 @@ Let $a$, $b$, $c$ and $d$ be real numbers. Then $a>1$ and $b>2$, if $c>3$.
 = Let $a$, $b$, $c$ and $d$ be real numbers. If $c>3$, then $a>1$. If $c>3$, then $b>2$.
 
 Let $a$, $b$, $c$ and $d$ be real numbers. Then $a>1$ and $b>2$ if and only if $c>3$.
-= Let $a$, $b$, $c$ and $d$ be real numbers. Then $a>1$. Then $b>2$ if and only if $c>3$.
+! the last statement alone or about both
+
+Let $a$, $b$, $c$ and $d$ be real numbers. Then $a>1$ and $b>2$ hold if and only if $c>3$.
+= Let $a$, $b$, $c$ and $d$ be real numbers. Then $c>3$ if and only if $a>1$ and $b>2$ hold.
 
 Let $A$ be a set of real numbers and let $y$ be an element of $A$. If no $x\in A$ is negative, then $y\ge0$.
 = Let $A$ be a set of real numbers and let $y$ be an element of $A$. If there is no $x\in A$ such that $x$ is negative, then $y\ge0$.
