@@ -85,6 +85,21 @@ inductive Kind where
   | all | some | cond | exist
   deriving DecidableEq
 
+/-- What a phrase says of a letter that it introduces: whether it says what the letter is, by a noun or a set (`kind`), and whether it says something
+besides, a bound or a condition (`more`). -/
+structure Given where
+  letter : Codes
+  kind : Bool := false
+  more : Bool := false
+  deriving Inhabited
+
+/-- One condition on letters in force: the letters that it is about (`a` of `$a>b$`), all of its letters, and its sort (`sortOf`). -/
+structure Cond where
+  heads : List Codes
+  letters : List Codes
+  sort : Nat
+  deriving Inhabited
+
 /-- What is said of a statement in front of it or after it: a quantifier, a condition, `there is … such that`.
 `own`: the letters it introduces; `names`: the other ones it names; `uses`: those with which it describes the ones it introduces, also where nothing
 has introduced them so far (`n` of `for all integers $k>n$`); `large`: it holds from some place on (`for all sufficiently large $n$`). -/
@@ -103,6 +118,12 @@ structure Scope where
   words : Items := []
   /-- The words of the subject of a statement (`every $x\in A$ is positive`), which say nothing of a further statement that does not name the object. -/
   subject : Bool := false
+  /-- What it says of the letters that it introduces. -/
+  given : List Given := []
+  /-- The conditions on letters in force that it states, `If $a>1$ and $n$ is odd, …`, `for $a>1$`. -/
+  conds : List Cond := []
+  /-- A condition with `if`, `whenever` or `unless`. -/
+  byIf : Bool := false
   hard : Bool := false
 
 instance : Inhabited Scope := ⟨{}⟩
@@ -143,6 +164,9 @@ structure Run where
   thatIn : Bool := false
   /-- It stands in one display with the statement before it and with the word that joins them. -/
   inside : Bool := false
+  /-- The letters that it introduces again, where a phrase in front of an earlier statement of the sentence has introduced them: `x` of the second
+  statement of `For every $x\in A$ we have $P$, and for every $x\in B$ we have $Q$`. -/
+  again : List Codes := []
   deriving Inhabited
 
 /-- `parse` reads a sentence, given without its period. `known`: the letters in force, the constants and the names of the article; `vars`: the
@@ -150,7 +174,8 @@ variables among them. `reworded`: the sentence is one that the steps of `Natural
 them is taken. The reading is then used for one thing alone: to know whether each statement of the sentence is read. `together`: the displays whose words
 join statements, by their first and last places. `skeleton`: a statement without parts is its place alone, `sameGrouping`. `ofResult`: the letters that
 the result has introduced before this sentence, `loose`: those of them that the condition of an earlier sentence has introduced (`if $x>0$, …`).
-`own`: those that this sentence has introduced before the words that are read. -/
+`own`: those that this sentence has introduced before the words that are read. `led`: what the phrases in front of the statement that is read, and in
+front of the statements before it, say of the letters that they introduce; `earlier`: those of the statements before it alone. -/
 structure Env where
   parse : Items → Option Sent
   known : List Codes
@@ -162,8 +187,17 @@ structure Env where
   lenient : Bool := false
   together : List (Nat × Nat) := []
   skeleton : Bool := false
+  led : List Given := []
+  earlier : List Given := []
 
 def Env.with (e : Env) (ls : List Codes) : Env := { e with known := ls ++ e.known, vars := ls ++ e.vars, own := ls ++ e.own }
+
+/-- What is in force behind the phrase or the condition `s` in front of a statement. -/
+def Env.under (e : Env) (s : Scope) : Env :=
+  { (e.with s.own) with led := s.given ++ e.led.filter fun g => !s.own.contains g.letter }
+
+/-- What is in force for the statements inside a condition: the letters, and nothing of how the statements around it introduce theirs. -/
+def Env.inside (e : Env) : Env := { e with led := [], earlier := [] }
 
 /-- Whether the end of `before` and the start of `rest` stand in one display. -/
 def Env.inOne (e : Env) (before rest : Items) : Bool := match before.getLast?, rest.head? with
@@ -214,6 +248,41 @@ def newIn (e : Env) (rs : List Run) : List Codes :=
   (rs.flatMap fun r => r.names e ++ (r.tail.map (·.names)).getD []).eraseDups.filter fun n => !e.known.contains n && !own.contains n
 
 def meet (xs ys : List Codes) : Bool := xs.any ys.contains
+
+/-- Whether a formula says in which set, or between which sets, its letters lie: `$x\in A$`, `$U\subseteq X$`, `$f\colon A\to B$`. Not
+`$x\in\{1,2\}$`, which lists the values. -/
+def placed (ts : List PTok) : Bool :=
+  isSignature ts || match Flex.splitTop isRelTok (bodyOf ts) with
+    | some (_, r, d) => [w!"in", w!"notin", w!"subset", w!"subseteq", w!"supset", w!"supseteq"].any (r.tok == .cmd ·) &&
+        !(d.head?.any (·.tok == .csym 123) && !(d.any fun t => [Tok.msym 58, .msym 124, .cmd w!"mid", .cmd w!"colon"].contains t.tok))
+    | none => false
+
+/-- The letters that a formula is about: those of `Natural.headLetters`, else those in front of its first relation sign (`$x\ne0$`), else all. -/
+def headsOf (ts : List PTok) : List Codes := match Natural.headLetters ts with
+  | [] => match Flex.splitTop isRelTok (bodyOf ts) with
+    | some (l, _, _) => if (lettersIn [fm 0 l]).isEmpty then Natural.letters ts else lettersIn [fm 0 l]
+    | none => Natural.letters ts
+  | ls => ls
+
+/-- The sort of a statement as a condition: `0` a formula, `2` an object in a set, `3` the word for a formula (`positive`), `4` other words. -/
+def sortOf (is : Items) : Nat :=
+  let signs : List Codes := [w!"positive", w!"negative", w!"nonnegative", w!"nonpositive", w!"nonzero", w!"zero"]
+  match is with
+  | [.mt ts] => if placed ts then 2 else 0
+  | _ => if is.any (·.isIn signs) && is.all (fun i => i.isM || i.isIn (signs ++ [w!"is", w!"are", w!"and", w!"both", w!"strictly"])) then 3 else 4
+
+/-- Whether a condition takes the place of another one on the same letter: two formulas, two sets. -/
+def sameSort (a b : Nat) : Bool := (a == b && a < 4) || (a == 3 && b == 0) || (a == 0 && b == 3)
+
+/-- What the words `q` of a phrase say of the letters `own` that they introduce. -/
+def givenBy (q : Items) (own : List Codes) : List Given :=
+  let noun : Bool := (q.takeWhile (!·.isM)).any fun i => !i.isIn [w!"for", w!"all", w!"every", w!"each", w!"any", w!"some", w!"given", w!"other",
+    w!"there", w!"is", w!"are", w!"exists", w!"exist", w!"a", w!"an"]
+  let more := has [w!"with", w!"such", w!"satisfying", w!"where"] q
+  let formulas := q.filterMap fun i => match i with | .mt ts => some ts | _ => none
+  own.map fun v => match formulas.find? fun ts => (Natural.headLetters ts).contains v with
+    | some ts => { letter := v, kind := noun || placed ts || has [w!"in", w!"of", w!"on"] q, more := more || (hasTopRel (bodyOf ts) && !placed ts) }
+    | none => { letter := v, kind := noun, more := true }
 
 /-- The letters of a quantifier phrase that are not in front of the first relation of one of its formulas: `n` of `for all integers $k>n$ and all
 integers $m>k$`. -/
@@ -420,7 +489,8 @@ def manyPhrase (e : Env) (q : Items) : Option Scope := do
   let _ ← plug .absurd 8 c
   let own := e.introduced r
   if own.isEmpty then none
-  some { kind := .some, many := true, own, names := (lettersIn r).filter (!own.contains ·), uses := usesOf r, wrap := fun x => (plug x 8 c).getD .absurd }
+  some { kind := .some, many := true, own, names := (lettersIn r).filter (!own.contains ·), uses := usesOf r, wrap := fun x => (plug x 8 c).getD .absurd,
+         given := own.map fun v => { letter := v, kind := true, more := true } }
 
 /-- The quantifier phrase `q` (`for all $x\in X$ with $x>0$`) as what it says of a statement, as the grammar reads it. A condition on letters in
 force, `for $x\ne0$`, is one of the statement; `for all $x\ne0$` would bind the letter again, and is left to the forms of the grammar. -/
@@ -444,12 +514,14 @@ def phraseAlone (e : Env) (q : Items) : Option Scope :=
     if own.isEmpty then
       match some_, q.filter (·.isM), e.parse (q.filter (·.isM)) with
       | false, [.mt ts], some (.claims .none [] [cl]) =>
-        if isStatement ts && plain cl && q.all (fun i => i.isM || i.isIn [w!"for"]) then some { kind := .cond, wrap := .ifClause cl.clause, names, hard := true }
+        if isStatement ts && plain cl && q.all (fun i => i.isM || i.isIn [w!"for"]) then
+          some { kind := .cond, wrap := .ifClause cl.clause, names, conds := [⟨headsOf ts, names, sortOf [.mt ts]⟩], hard := true }
         else none
       | _, _, _ => none
     else if some_ then
-      some { kind := .some, own, names, uses, large, wrap := fun c => bs.foldr Clause.thereIs (if hs.isEmpty then c else .both (hs ++ [c])) }
-    else some { own, names, uses, large, wrap := fun c => bs.foldr Clause.under (hs.foldr Clause.ifClause c) }
+      some { kind := .some, own, names, uses, large, given := givenBy q own,
+             wrap := fun c => bs.foldr Clause.thereIs (if hs.isEmpty then c else .both (hs ++ [c])) }
+    else some { own, names, uses, large, given := givenBy q own, wrap := fun c => bs.foldr Clause.under (hs.foldr Clause.ifClause c) }
 
 /-- A quantifier phrase, also `for some $M>0$ and all $x\in X$`. -/
 def phrase (e : Env) (q : Items) : Option Scope :=
@@ -461,7 +533,8 @@ def phrase (e : Env) (q : Items) : Option Scope :=
     if s.own.isEmpty || t.own.isEmpty || t.kind != .all || meet s.own t.own then none
     let names := (s.names ++ t.names.filter (!s.own.contains ·)).eraseDups
     let uses := s.uses ++ t.uses.filter (!s.own.contains ·)
-    some { kind := .some, own := s.own ++ t.own, names, uses, large := t.large, wrap := fun c => s.wrap (t.wrap c), hard := s.hard || t.hard }
+    some { kind := .some, own := s.own ++ t.own, names, uses, large := t.large, given := s.given ++ t.given, wrap := fun c => s.wrap (t.wrap c),
+           hard := s.hard || t.hard }
 
 /-- The words between the object of a phrase and its condition. -/
 def conditionLinks : List (List Codes) := [ph!"such that", ph!"with", ph!"satisfying", ph!"for which"]
@@ -479,6 +552,7 @@ def quantifier (cond : Env → Items → Option Got) (e : Env) (q : Items) : Opt
     let g ← cond (e.with s.own) r
     some { s with
       names := (s.names ++ g.names.filter (!s.own.contains ·)).eraseDups
+      given := s.given.map fun v => { v with more := true }
       wrap := fun c => s.wrap (match s.kind with | .some => .both [g.clause, c] | _ => .ifClause g.clause c)
       hard := s.hard || g.hard }
 
@@ -549,7 +623,8 @@ def existFront (e : Env) (is : Items) : Option (Scope × Items) := do
   let _ ← plug .absurd 8 c
   let own := e.introduced a
   if own.isEmpty then none
-  some ({ kind := .exist, own, names := (lettersIn a).filter (!own.contains ·), wrap := fun x => (plug x 8 c).getD .absurd, object := w == ph!"with" }, r')
+  some ({ kind := .exist, own, names := (lettersIn a).filter (!own.contains ·), wrap := fun x => (plug x 8 c).getD .absurd, object := w == ph!"with",
+          given := own.map fun v => { letter := v, kind := true, more := true } }, r')
 
 /-- `every NP $x$ satisfies φ`, `every NP $x$ is …`: the phrase `for every NP $x$`, what the words after it say of its object, and the letter. -/
 def everyParts (e : Env) (is : Items) : Option (Items × Items × Codes) := do
@@ -759,6 +834,12 @@ def unclearImplies : Codes :=
 def unclearChain : Codes :=
   w!"a chain of equivalences may say that all the statements are equivalent, or that the first one is equivalent to the equivalence of the others: write that they are equivalent (The following are equivalent: …), or join two equivalences with `and`"
 
+def unclearBoth : Codes :=
+  w!"the implication may be about the last statement alone or about both: write it with `if` (If $A$ and $B$, then $C$), or give it a sentence of its own"
+
+def unclearReach : Codes :=
+  w!"a later statement of the sentence has a range or a condition of its own, and the words do not say whether what stands in front of the first statement still holds for it: write two sentences, or state all of its conditions there"
+
 def unclearBut : Codes :=
   w!"what stands after `but` may go on with the condition or with the statement before it: write `and` in the condition ($A$ if $B$ and $C$), or put a comma before `but`"
 
@@ -806,8 +887,54 @@ def unclearAgain : Codes × Bool → Codes
 
 /-- What is in force without the letters `vs`. -/
 def Env.without (e : Env) (vs : List Codes) : Env :=
+  if vs.isEmpty then e else
   let cut (ls : List Codes) : List Codes := ls.filter (!vs.contains ·)
-  { e with known := cut e.known, vars := cut e.vars, ofResult := cut e.ofResult, own := cut e.own }
+  let others (gs : List Given) : List Given := gs.filter (!vs.contains ·.letter)
+  { e with known := cut e.known, vars := cut e.vars, ofResult := cut e.ofResult, own := cut e.own, led := others e.led, earlier := others e.earlier }
+
+/-- The letters that the words `q` of a phrase introduce again, where a phrase in front of an earlier statement of the sentence has introduced them.
+`for every $x\in B$`, `for all integers $n>1$` and `there is $x\in B$` say what the letter is: it is another one. A bound alone, `for $x>1$`,
+introduces the letter again where the phrase before gave a bound alone too (`For $x>2$ we have $P$, and for $x>1$ we have $Q$`), and is one more
+condition where that phrase says what the letter is and no more (`For every prime $p$ we have $P$, and for $p>2$ we have $Q$`). Behind `For every integer
+$n>2$ …` the words `for every $n>1$` do not say again that `n` is an integer: such a sentence is read part by part. -/
+def Env.renewed (e : Env) (exist : Bool) (q : Items) : R (List Codes) :=
+  let old := e.earlier.map (·.letter)
+  let formulas := (q.takeWhile fun i => !i.isIn [w!"such", w!"with", w!"satisfying", w!"where", w!"which"]).filterMap fun i => match i with
+    | .mt ts => some ts
+    | _ => none
+  -- (`for all integers $m<n$`: both letters)
+  let plural := (q[1]?).any (·.key == w!"all")
+  let heads := formulas.flatMap fun ts =>
+    let ls := Natural.introduces { avoid := [] } ts
+    if plural && ls.all old.contains then ls else Natural.headLetters ts
+  let vs := (heads.filter old.contains).eraseDups
+  if vs.isEmpty || exist then .ok vs else
+  let now := givenBy q vs
+  let before := e.earlier.filter fun g => vs.contains g.letter
+  if now.all (·.kind) || before.all (!·.kind) then .ok vs
+  else if now.all (!·.kind) && before.all (fun g => g.kind && !g.more) then .ok []
+  else unread
+
+/-- The letters that the phrase in front of the statement `is` introduces again (`Env.renewed`). -/
+def Env.anew (cond : Env → Items → Option Got) (e : Env) (is : Items) : R (List Codes) :=
+  if e.earlier.isEmpty then .ok [] else
+  let e' := e.without (e.earlier.map (·.letter))
+  if is.head?.any (·.key == w!"for") then
+    match quantFront cond e' is with
+    | some (_, t) => e.renewed false (dropCommaEnd (is.take (is.length - t.length)))
+    | none => .ok []
+  else if is.head?.any (·.key == w!"there") then
+    match existFront e' is with
+    | some _ => e.renewed true (is.takeWhile (·.key != [44]))
+    | none => .ok []
+  else .ok []
+
+/-- The letters that the range `is` behind a statement introduces again. -/
+def Env.anewBehind (cond : Env → Items → Option Got) (e : Env) (is : Items) : R (List Codes) :=
+  if e.earlier.isEmpty then .ok [] else
+  match rangeAt cond (e.without (e.earlier.map (·.letter))) is with
+  | .ok (some (s, _)) => e.renewed false s.words
+  | _ => .ok []
 
 /-- `there is $x\in A$ such that $P$ or $Q$`, `every $x\in A$ satisfies $P$ and $Q$` where another `x` is in force: the words `such that` and
 `satisfies` say that both statements are about the new one. The words of this statement, and what is in force without the older `x`. -/
@@ -911,6 +1038,95 @@ introduces its letter again, `Suppose that $f(x)>0$, and $f(x)>1$ for all $x\in 
 the range). -/
 def grouped (e : Env) (rs : List Run) : Bool := !listed rs || (takenAgain e rs true).isSome
 
+/-! ### What stands in front of the first statement, and the later ones
+
+`If $a>1$, then $a^2>a$, and for every integer $n\ge1$ we have $a^n\ge a$.`: the condition is one of every statement behind it. The same holds for a
+range, `For $a>1$ we have …, and …`. It ends
+
+* before a new `if … then …`, unless the statement follows from the ones before it (`, so if $b>a$, then …`). A range on a letter ends there only where
+  the new condition is about this letter;
+* before a statement whose own range or condition is about the same letter: `For every $x\in A$ we have …, and for every $x\in B$ we have …`, `If
+  $a>2$, then …, and for $a<0$ we have …`. -/
+
+/-- Whether what stands in front of a statement is about a later one: it is (`under`), it is not (`ends`), it does not matter, since the statement names
+nothing of it (`free`), or the words do not say it (`unsaid`). -/
+inductive Reach where
+  | under | ends | free | unsaid
+  deriving DecidableEq
+
+def Scope.reach (e : Env) (s : Scope) (u : Run) : Reach :=
+  let names := u.names e
+  let about := s.own ++ s.conds.flatMap (·.letters)
+  let t := u.fronts.head?.getD {}
+  let new := t.conds
+  -- (`…, so if $b>a$, then …` follows from what stands before it)
+  let newIf := s.byIf && t.byIf && u.op == .and && !u.drawn
+  -- (the conditions of `s` on a letter that the new ones are about)
+  let old := s.conds.filter fun c => new.any fun d => meet c.letters d.heads
+  let replaced (c : Cond) : Bool := new.any fun d => meet c.letters d.heads && sameSort c.sort d.sort
+  let kept := (s.conds.filter fun c => !replaced c).flatMap (·.letters) ++
+    ((s.conds.filter replaced).flatMap (·.letters)).filter fun v => !new.any (·.letters.contains v)
+  if meet u.again about then
+    let others := s.own ++ (s.conds.filter fun c => !meet c.letters u.again).flatMap (·.letters)
+    if meet names (others.filter (!u.again.contains ·)) then .unsaid else .ends
+  else if meet names s.own then .under
+  else if s.conds.isEmpty then
+    if s.own.isEmpty && newIf then .ends
+    else if !s.own.isEmpty && u.comma && u.op == .and && u.fronts.any (·.kind != .exist) then .free else .under
+  else if newIf then .ends
+  else if !old.isEmpty then
+    if old.all replaced && !meet (names.filter fun v => !new.any (·.heads.contains v)) kept then .ends else .unsaid
+  else if t.byIf && !u.drawn && !meet names about then .free
+  else .under
+
+/-- How many of the statements `rest` behind its own what stands in front is about, and how many it can be about. -/
+def Scope.count (e : Env) (s : Scope) (rest : List Run) : R (Nat × Nat) :=
+  let ks := rest.map (s.reach e)
+  let far := (ks.findIdx? (· == .ends)).getD rest.length
+  let named (u : Run) : Bool := meet (u.names e) s.own
+  -- (a statement behind the end that names another letter of the phrase, `y` of `For all $x\in A$ and $y\in B$ …, and for every $x\in C$ …`)
+  let late := ((List.range rest.length).drop far).any fun j => (rest[j]?).any fun u =>
+    meet ((u.names e).filter fun v => !((rest.take (j + 1)).drop far).any (·.again.contains v)) s.own
+  if !e.lenient && ((ks.take far).contains .unsaid || late) then unclear unclearReach else
+  let n := ((List.range far).find? fun k => ks[k]? == some .free && !((rest.take far).drop (k + 1)).any named).getD far
+  .ok (n, far)
+
+/-- Whether what stands in front cannot be about the first `n` of the later statements. -/
+def Scope.endsBefore (e : Env) (rest : List Run) (n : Nat) (s : Scope) : Bool := match s.count e rest with
+  | .ok (_, most) => most < n
+  | .error _ => true
+
+/-- The innermost ones of what stands in front of a statement (`fronts`, the innermost first) that are about the same later statements: how many they
+are, and the number of these statements. -/
+def groupOf (e : Env) (rest : List Run) (fronts : List Scope) : R (Nat × Nat) :=
+  let rec go : Nat → Nat → Nat → List Scope → R (Nat × Nat)
+    | k, n, _, [] => .ok (k, n)
+    | k, n, far, t :: outer => do
+      let (m, most) ← t.count e rest
+      if most < n then unclear unclearReach
+      else if m ≤ n then go (k + 1) n (min far most) outer
+      -- (`If $n>3$, then for every $x\in A$ we have $P$, and for every $y\in B$ we have $Q$`: the condition is about both, the phrase about `P`)
+      else if t.own.isEmpty || far < m then (if outer.any (·.endsBefore e rest n) then unclear unclearReach else return (k, n))
+      else go (k + 1) m (min far most) outer
+  match fronts with
+  | [] => .ok (0, rest.length)
+  | s :: outer => do
+    let (n, far) ← s.count e rest
+    go 1 n far outer
+
+/-- `$L\ge R$ and $L=R$`: an inequality, and the same two sides equal. -/
+def equalityPair (a b : Run) : Bool :=
+  let bare (r : Run) : Bool := r.fronts.isEmpty && r.group.isEmpty && r.tail.isNone && r.done.isNone
+  let same (x y : List PTok) : Bool := x.map (·.tok) == y.map (·.tok)
+  bare a && bare b && match a.body, b.body with
+    | [.mt s], [.mt t] => (match Flex.splitTop isRelTok (bodyOf s), Flex.splitTop isRelTok (bodyOf t) with
+      | some (l, r, x), some (l', r', x') => (isLe r.tok || isGe r.tok) && r'.tok == .msym 61 && same l l' && same x x'
+      | _, _ => false)
+    | _, _ => false
+
+/-- The letters that some of the statements introduce again. -/
+def againOf (rs : List Run) : List Codes := (rs.flatMap (·.again)).eraseDups
+
 /-- Whether the claims of a sentence, or statements inside a statement. -/
 inductive Place where
   | claim | hyp | inner
@@ -922,15 +1138,18 @@ mutual
 def runs : Nat → Env → Op → Bool → Items → R (List Run)
   | 0, _, _, _, _ => unread
   | f + 1, e, op, comma, is => do
-    let cond (e : Env) (is : Items) : Option Got := match (do eval f e .inner (← settle e (← runs f e .and false is)) : R Got) with | .ok g => some g | .error _ => none
+    let cond (e : Env) (is : Items) : Option Got := match (do eval f e .inner (← settle e (← runs f e.inside .and false is)) : R Got) with | .ok g => some g | .error _ => none
     let that := thatAhead is
     let is := opening (opening is)
+    -- (`…, and for every $x\in B$ we have …` behind `For every $x\in A$ we have …`: another `x`)
+    let vs ← e.anew cond is
+    let e := e.without vs
     let front (s : Scope) (rs : List Run) : List Run := match rs with
-      | r :: rest => { r with fronts := s :: r.fronts, that, thatIn := r.that || r.thatIn } :: rest
+      | r :: rest => { r with fronts := s :: r.fronts, again := vs ++ r.again, that, thatIn := r.that || r.thatIn } :: rest
       | [] => []
     -- (`if $f(x)>1$ for all $x\in A$ if and only if $f(x)>0$, then …` is left to the forms of the grammar, but not where a letter is introduced again)
     if let some h := linkedCondition is then
-      match runs f e .and false h with
+      match runs f e.inside .and false h with
       | .ok rs =>
         if let some x := takenAgain e rs then
           if !e.lenient then unclear (unclearAgain x)
@@ -941,17 +1160,17 @@ def runs : Nat → Env → Op → Bool → Items → R (List Run)
       let s := if s.own.isEmpty && is.head?.any (·.isIn [w!"whenever", w!"when"]) && (bound [] h).any e.vars.contains then { s with hard := true } else s
       if neg && !s.own.isEmpty then unread
       let s : Scope := if neg then { s with wrap := fun c => match s.wrap c with | .ifClause h c => .ifClause (.noneExist h) c | c => c } else s
-      return front s (← runs f (e.with s.own) op comma t)
+      return front { s with byIf := true } (← runs f (e.under s) op comma t)
     let every := everyFront e is
     let is := every.getD is
     if is.head?.any (·.key == w!"for") then
       let some (s, t) := quantFront cond e is | unread
-      let rest ← runs f (e.with s.own) op comma t
+      let rest ← runs f (e.under s) op comma t
       -- (`every integer $x\ge5$ satisfies … if $x$ and $y$ are even integers`: what the condition says of `x` is no introduction)
       let held := every.isSome && rest.any fun r => r.tail.any fun u => u.kind == .cond && !u.own.isEmpty && meet u.names s.own
       return front { s with subject := every.isSome, hard := s.hard || held } rest
     if let some (s, t) := existFront e is then
-      return front s (← runs f (e.with s.own) op comma t)
+      return front s (← runs f (e.under s) op comma t)
     if is.head?.any (·.isIn [w!"both", w!"either"]) && startsClause (is.drop 1) then
       match ← runs f e op comma (is.drop 1) with
       | r :: rest =>
@@ -961,7 +1180,7 @@ def runs : Nat → Env → Op → Bool → Items → R (List Run)
       | [] => unread
     let again : Option (Run × Option (Op × Bool × Items)) ← match newAgain e is with
       | none => pure none
-      | some (here, e') => match (do eval f e' .inner (← settle e' (← runs f e' .and false here)) : R Got) with
+      | some (here, e') => match (do eval f e' .inner (← settle e' (← runs f e'.inside .and false here)) : R Got) with
         | .error .unread => pure none
         | .error (.unclear msg) => unclear msg
         | .ok g =>
@@ -974,7 +1193,9 @@ def runs : Nat → Env → Op → Bool → Items → R (List Run)
       | some x => pure x
       | none => do
         let (body, tail, next) ← scan f e [] is
-        pure (({ op, comma, body, tail, that } : Run), next)
+        pure (({ op, comma, body, tail, that, again := match tail with
+          | some t => t.own.filter fun v => e.earlier.any (·.letter == v)
+          | none => [] } : Run), next)
     match next with
     | none => return [r]
     | some (op', comma', rest) =>
@@ -982,7 +1203,7 @@ def runs : Nat → Env → Op → Bool → Items → R (List Run)
       let before := if (before.getLast?).any (·.key == [44]) then before.dropLast else before
       let drawn := (before.getLast?).any (·.isIn [w!"hence", w!"thus", w!"therefore", w!"consequently", w!"so"])
       let inside := e.inOne before rest
-      match ← runs f e op' comma' rest with
+      match ← runs f { e with earlier := e.led } op' comma' rest with
       | s :: rs => return r :: { s with drawn, inside } :: rs
       | [] => return [r]
 
@@ -992,13 +1213,13 @@ def scan : Nat → Env → Items → Items → R (Items × Option Scope × Optio
   | _ + 1, _, cur, [] => return (cur, none, none)
   | f + 1, e, cur, i :: rest => do
     let is := i :: rest
-    let cond (e : Env) (is : Items) : Option Got := match (do eval f e .inner (← settle e (← runs f e .and false is)) : R Got) with | .ok g => some g | .error _ => none
+    let cond (e : Env) (is : Items) : Option Got := match (do eval f e .inner (← settle e (← runs f e.inside .and false is)) : R Got) with | .ok g => some g | .error _ => none
     if !i.isIn enders || !startsClause cur then scan f e (cur ++ [i]) rest else
     let next (r : Items) : R (Option (Op × Bool × Items)) :=
       if r.isEmpty then .ok none else match connective e true cur r with
         | some x => .ok (some x)
         | none => unread
-    if let some (s, r) ← rangeAt cond e (dropComma is) then
+    if let some (s, r) ← rangeAt cond (e.without (← e.anewBehind cond (dropComma is))) (dropComma is) then
       return (cur, some s, ← next r)
     match connective e false cur is with
     | some (.cond, comma, r) =>
@@ -1007,7 +1228,7 @@ def scan : Nat → Env → Items → Items → R (Items × Option Scope × Optio
         w!"precisely", w!"exactly"]
       if !e.lenient then checkAny h
       if !e.lenient then checkDrawn h
-      let rs ← settle e (← runs f e .and false h)
+      let rs ← settle e (← runs f e.inside .and false h)
       let new := newIn e rs
       if new.isEmpty then return (cur, none, some (.cond, comma, r))
       let s ← hypoNew f e h rs new
@@ -1025,12 +1246,24 @@ def hypo : Nat → Env → Items → R Scope
   | f + 1, e, h => do
     if !e.lenient then checkAny h
     if !e.lenient then checkDrawn h
-    let rs ← settle e (← runs f e .and false h)
+    let rs ← settle e (← runs f e.inside .and false h)
     let new := newIn e rs
+    -- (the conditions one by one: what each is about)
+    let cond (r : Run) : Cond :=
+      let letters := (r.names e).filter e.vars.contains
+      let whole := r.fronts.isEmpty && r.tail.isNone && r.done.isNone
+      { letters, sort := if whole then sortOf r.body else 4, heads := (if whole then (match r.body with
+          | [.mt ts] => headsOf ts
+          | is => lettersIn (is.takeWhile fun i => !i.isIn verbWords)) else letters).filter letters.contains }
     if new.isEmpty then
       let g ← eval f e .inner rs
-      return { kind := .cond, wrap := .ifClause g.clause, names := g.names, hard := g.hard || grouped e rs }
-    hypoNew f e h rs new
+      return { kind := .cond, wrap := .ifClause g.clause, names := g.names, conds := rs.map cond, hard := g.hard || grouped e rs }
+    let given := new.map fun v =>
+      let about := rs.filter fun r => (r.names e).contains v
+      -- (`$n$ is an even integer`, `$x$ and $y$ are integers`; not `$x$ is positive`)
+      let kind (r : Run) : Bool := match r.body with | [.mt ts] => placed ts | is => has [w!"a", w!"an", w!"are"] is
+      ({ letter := v, kind := about.any kind, more := about.any (!kind ·) } : Given)
+    return { ← hypoNew f e h rs new with given, conds := (rs.filter fun r => !meet (r.names e) new).map cond }
 
 /-- A condition that introduces the letters `new`: its statements one after the other, each about the letters before it. `if $x$ and $y$ are integers`
 about an `x` in force says of `x` that it is one, and introduces `y`. Where only the condition of an earlier sentence has introduced `x` (`loose`), these
@@ -1084,7 +1317,7 @@ def one : Nat → Env → Place → Run → R Got
       let r' := { r with tail := none }
       if r.introduces t then
         -- (`every $x\in A$ satisfies $x<y+z$ for all $y>x$ and all $z>y$`: the range is read again, with the letter of the phrase in force)
-        let cond (e : Env) (is : Items) : Option Got := match (do eval f e .inner (← settle e (← runs f e .and false is)) : R Got) with | .ok g => some g | .error _ => none
+        let cond (e : Env) (is : Items) : Option Got := match (do eval f e .inner (← settle e (← runs f e.inside .and false is)) : R Got) with | .ok g => some g | .error _ => none
         let e' := e.with (r.fronts.flatMap (·.own))
         let is := r.group ++ r.body
         let parts (is : Items) : Option (Scope × Items) := match everyParts e' is with
@@ -1130,8 +1363,11 @@ def spans : Nat → Env → Place → List Run → R (List Run)
     -- (`$f(x)>0$ for all $x\in X$, and moreover $f(x)<1$`: nothing else binds the letter of the second statement)
     let more := (rs.drop (i + 1)).takeWhile fun s => (s.op == .and || s.op == .list) && s.fronts.isEmpty && s.tail.isNone && meet (s.names e) t.own
     if !more.isEmpty && (rs[i + 1 + more.length]?).any (·.op.isLink) then unread
+    -- (`For every $x\in A$ we have $f(x)>0$, and $f(x)<1$ for every $x\in B$, and $f(x)\ne2$`: which `x`?)
+    if !more.isEmpty && meet r.again t.own && !e.lenient then unclear unclearReach
     let n := more.length
     let grp := (rs.drop k).take (i + 1 - k + n)
+    if k < i && meet r.again t.own && !e.lenient then unclear unclearReach
     -- (`every $x\in A$ satisfies $x<k$ for some integer $k$`: the range stands under the words of its own statement, `one`)
     let alone := k == i && n == 0 && (r.above t || r.introduces t)
     if !alone && grp.any fun s => s.introduces t || (s.above t && meet (s.names e) t.own) then unread
@@ -1148,7 +1384,8 @@ def spans : Nat → Env → Place → List Run → R (List Run)
     let whole := k == 0 && i + 1 == rs.length && n == 0
     let easy := pl == .claim && rs.length == 2 && k == 1 && t.kind != .cond && !r.comma && !r.op.isLink
     let g := { g with hard := g.hard || !(whole || easy) || (t.kind == .some && grp.length > 1 && pl != .claim) || r0.fronts.any (·.ordered t) }
-    let r' : Run := { op := r0.op, comma := r0.comma, drawn := r0.drawn, fronts := if inFront then [] else r0.fronts, closed := true, done := some g }
+    let r' : Run := { op := r0.op, comma := r0.comma, drawn := r0.drawn, fronts := if inFront then [] else r0.fronts, closed := true, done := some g,
+                      again := againOf grp }
     spans f e pl (rs.take k ++ [r'] ++ rs.drop (i + 1 + n))
 
 /-- The statements with those of the first display as one statement. -/
@@ -1164,7 +1401,7 @@ def shown : Nat → Env → List Run → R (List Run)
     let g ← eval f (e.with (r.fronts.flatMap (·.own))) .inner
       ({ r with op := .and, comma := false, drawn := false, fronts := [], that := false, thatIn := false } :: more.map fun s => { s with inside := false })
     return rs.take i ++ [{ op := r.op, comma := r.comma, drawn := r.drawn, fronts := r.fronts, that := r.that, thatIn := r.thatIn,
-                           done := some { g with hard := true } }] ++ rs.drop (i + 1 + more.length)
+                           done := some { g with hard := true }, again := againOf (r :: more) }] ++ rs.drop (i + 1 + more.length)
 
 /-- The clause of several statements. -/
 def eval : Nat → Env → Place → List Run → R Got
@@ -1214,7 +1451,8 @@ def eval : Nat → Env → Place → List Run → R Got
       if want == .or && !commas.isEmpty && commas.all (fun s => s.op == .or || s.op == .list) && (commas.getLast?).any (·.op == .or) &&
           (behind[first.length]?).any (·.comma) then
         let g ← eval f e .inner (r0 :: behind)
-        return ← eval f e pl (rs.take i ++ [{ op := r.op, comma := r.comma, drawn := r.drawn, fronts := r.fronts, done := some { g with hard := true } }])
+        return ← eval f e pl (rs.take i ++ [{ op := r.op, comma := r.comma, drawn := r.drawn, fronts := r.fronts, done := some { g with hard := true },
+                                              again := againOf (r :: behind) }])
       if want == .or then
         if let some j := behind.findIdx? (·.op == .or) then
           let o := (behind[j]?).getD default
@@ -1228,7 +1466,8 @@ def eval : Nat → Env → Place → List Run → R Got
             if more.any fun u => u.op == .or || u.op == .list then unread
             let g ← eval f e .inner (r0 :: behind.take j)
             let g' ← eval f e .inner ({ o with op := .and, comma := false } :: y)
-            return ← eval f e pl (rs.take i ++ [{ op := r.op, comma := r.comma, drawn := r.drawn, fronts := r.fronts, done := some { joinAll .or [g, g'] with hard := true } }] ++ more)
+            return ← eval f e pl (rs.take i ++ [{ op := r.op, comma := r.comma, drawn := r.drawn, fronts := r.fronts,
+                                                  done := some { joinAll .or [g, g'] with hard := true }, again := againOf (r :: behind) }] ++ more)
       match rs[i + 1]? with
       | some s =>
         if s.op != want || s.comma || r.tail.isSome || !s.fronts.isEmpty then unread
@@ -1237,7 +1476,8 @@ def eval : Nat → Env → Place → List Run → R Got
         -- (`either A or B and C`)
         if !e.lenient && (rs[i + 2 + more.length]?).any fun u => u.weight == 1 && u.op != want then unclear unclearMix
         let g ← eval f e .inner ({ r with group := [], fronts := [], op := .and, comma := false } :: s :: more)
-        return ← eval f e pl (put i (2 + more.length) { op := r.op, comma := r.comma, drawn := r.drawn, fronts := r.fronts, done := some { g with hard := true } })
+        return ← eval f e pl (put i (2 + more.length) { op := r.op, comma := r.comma, drawn := r.drawn, fronts := r.fronts, done := some { g with hard := true },
+                                                        again := againOf (r :: s :: more) })
       | none => return ← eval f e pl (put i 1 { r with group := [], body := r.group ++ r.body })
     -- `A and B hold`: one statement
     if let some i := rs.findIdx? (holdOf · |>.isSome) then
@@ -1254,14 +1494,15 @@ def eval : Nat → Env → Place → List Run → R Got
       let grp := { r0 with fronts := [] } :: ((rs.drop (k + 1)).take (i - k - 1)) ++ [{ r with tail := none }]
       if (grp.any fun s => !s.fronts.isEmpty || s.tail.isSome) then unread
       let g := joinAll .and (← grp.mapM fun s => one f e .inner s)
-      return ← eval f e pl (put k (i + 1 - k) { op := r0.op, comma := r0.comma, drawn := r0.drawn, fronts := r0.fronts, tail := r.tail, done := some { g with hard := true } })
+      return ← eval f e pl (put k (i + 1 - k) { op := r0.op, comma := r0.comma, drawn := r0.drawn, fronts := r0.fronts, tail := r.tail, done := some { g with hard := true },
+                                                again := againOf (r0 :: grp) })
     -- a range after a statement: of the statements from the first that names one of its letters
     if rs.any (·.tail.isSome) then return ← eval f e pl (← spans f e pl rs)
     -- what stands in front of a statement: of it and of those after it
     if let some i := rs.findIdx? (!·.fronts.isEmpty) then
       let r := (rs[i]?).getD default
       let own := r.fronts.flatMap (·.own)
-      let rest := rs.drop (i + 1)
+      let all := rs.drop (i + 1)
       let last := (r.fronts.getLast?.map (·.kind)).getD .all
       -- (what stands in front of `there is …`, and the letters from there on: `for every $x\in A$ there is no $y\in B$ with $y>x$ or $x$ is negative`)
       -- (and the words of a subject: `for every integer $n$, every $x\in A$ is positive if $x>n$, and $n<3$`)
@@ -1270,7 +1511,15 @@ def eval : Nat → Env → Place → List Run → R Got
       let subject := (r.fronts.getLast?).any (·.subject)
       let mine := if thereIs || subject then (r.fronts.drop outer.length).flatMap (·.own) else own
       let ownIn (ss : List Run) : Bool := ss.any fun s => meet (s.names e) mine
-      let n ← if subject then do
+      -- (behind a comma, a statement with a condition or a quantifier phrase of its own that names none of the letters)
+      let parted (s : Run) : Bool := s.comma && !ownIn [s] && s.op == .and && s.fronts.any (·.kind != .exist)
+      -- (up to a statement that introduces the object again: `There is $x\in A$ with $x>0$, and there is $x\in B$ with $x<0$`. What stands in front of
+      -- the second statement of `$A$ if $n>3$` ends at the comma, `Scope.reach` for the others)
+      let most := if thereIs || subject then all.findIdx? fun s => meet s.again mine else if i > 0 && r.op.isLink then all.findIdx? parted else none
+      let rest := all.take (most.getD all.length)
+      if (thereIs || subject) && !e.lenient && (all.drop rest.length).any (fun s => meet ((s.names e).filter fun v => !(againOf (all.drop rest.length)).contains v) mine) then
+        unclear unclearReach
+      let n : Nat ← if !(thereIs || subject) then pure 0 else if subject then do
           -- (`every $x\in A$ is positive if $x>3$, and $B$ is empty`: up to the last statement that names the object, and on to the next word that joins
           -- the statements more loosely than those before it. `satisfies $x>0$ and $x<3$ and $b>1$`: three objects of the verb)
           let named := rest.length - ((rest.reverse.findIdx? fun s => ownIn [s]).getD rest.length)
@@ -1285,9 +1534,9 @@ def eval : Nat → Env → Place → List Run → R Got
         else if last != .exist then do
           -- (up to a statement behind a comma with a condition or a quantifier of its own; and `there is $M$ such that for all $x\in A$ we have $x<M$, or
           -- $B$ is empty`: after a comma, what names none of the objects)
-          let n := (rest.findIdx? fun s => s.comma && !ownIn [s] &&
+          let n := (rest.findIdx? fun s => parted s ||
             -- (`there is $M$ such that if A, then B, and C`: `C` stands under the condition)
-            (s.op == .and && s.fronts.any (·.kind != .exist) || thereIs && last != .cond && (s.op == .and || s.op == .or))).getD rest.length
+            s.comma && !ownIn [s] && last != .cond && (s.op == .and || s.op == .or)).getD rest.length
           if (rest.take n).any fun s => s.comma && s.op == .and && s.fronts.any fun u => u.kind == .cond && meet u.names own then unread
           pure n
         else
@@ -1309,7 +1558,12 @@ def eval : Nat → Env → Place → List Run → R Got
               else if at' == 1 then go (n + 1) 3 ss
               else if ownIn [s] then go (n + 1) 2 ss else n
           pure (go 0 0 rest)
+      let (kept, n) : Nat × Nat ← if thereIs || subject then pure (r.fronts.length - outer.length, n) else groupOf e rest r.fronts.reverse
+      if !(thereIs || subject) && (rest.take n).any fun s => s.comma && s.op == .and && s.fronts.any fun u => u.kind == .cond && meet u.names own then unread
+      -- (what stands in front of the existence, and a statement that it cannot be about)
+      if (thereIs || subject) && outer.any (·.endsBefore e all n) then unclear unclearReach
       let under := rest.take n
+      let rest := all
       -- (`there is $x$ such that A and B if C`: a condition of `B`, or of the existence. `A or B if C`: of both)
       if last == .exist && !e.lenient && !under.isEmpty && (rest[n]?).any (fun s => s.op.isLink && !s.comma) then
         let op := ((rest[n]?).map (·.op)).getD .cond
@@ -1318,14 +1572,20 @@ def eval : Nat → Env → Place → List Run → R Got
       -- (`A if and only if for every $x\in S$ we have B and C`, where `C` does not name `x`)
       if last == .all && i > 0 && !e.lenient && under.any (fun s => s.weight == 1 && s.op == .and && !ownIn [s] && s.fronts.isEmpty) then unclear unclearPhrase
       -- (`If $b>7$, then there is an integer $x$ such that $x>0$, and $B$ is not empty.`: what stands in front of the existence is about both)
-      if (thereIs || subject) && n < rest.length && !outer.isEmpty then
+      -- (`If $n>3$, then for every $x\in A$ we have $P$, and for every $y\in B$ we have $Q$`: the condition is about both statements)
+      let outer := r.fronts.take (r.fronts.length - kept)
+      if n < rest.length && !outer.isEmpty then
         let g ← eval f (e.with own) .inner ({ r with fronts := [], op := .and, comma := false } :: under)
         let g := (r.fronts.drop outer.length).foldr Scope.on g
-        let hard := g.hard || subject || !under.isEmpty || (rest[n]?).any (·.op.isLink)
+        let hard := g.hard || subject || !thereIs || !under.isEmpty || (rest[n]?).any (·.op.isLink)
         return ← eval f e pl (put i (n + 1) { op := r.op, comma := r.comma, drawn := r.drawn, fronts := outer, done := some { g with hard } })
       let whole := i == 0 && n == rest.length
       let g ← eval f (e.with own) (if whole && last != .exist then pl else .inner) ({ r with fronts := [], op := .and, comma := false } :: under)
       let g := r.fronts.foldr Scope.on g
+      -- (the forms of the grammar put the phrase before the second statement too, and leave out the condition)
+      let next : Option Run := rest[n]?
+      let anew : Bool := next.any (fun s => !s.again.isEmpty) || (!(thereIs || subject) && (under.any parted || next.any fun s => !s.comma && !s.op.isLink))
+      let g : Got := { g with hard := g.hard || anew }
       let kinds := r.fronts.map (·.kind)
       -- (`Suppose that for every $x\in A$ we have B and C`, where `C` does not name `x`: the phrase in front is about both, as in a claim)
       let g := { g with hard := g.hard || (last == .all && pl != .claim && under.any fun s => !ownIn [s]) || (last == .exist && ((rest[n]?).any (·.op.isLink) || under.any (·.op.isLink))) || (i > 0 && r.comma && last != .exist) ||
@@ -1442,14 +1702,14 @@ def combine : Nat → Env → Place → List Run → R Got
       let g ← if l.length == 1 then do pure (link op (← inner l) (← inner r))
         else match op, js with
           | .cond, [.or] | .unless, [.or] => do pure (link op (← inner l) (← inner r))
-          | .iff, [.and] =>
-            -- (`A and B if and only if C`: two claims)
-            if pl != .inner && r.length == 1 && !e.reworded then do
-              pure (joinAll .and ((← l.dropLast.mapM fun s => inner [s]) ++ [link op (← inner (l.drop (l.length - 1))) (← inner r)]))
+          | .iff, _ =>
+            -- (`$|x|\ge0$ and $|x|=0$ if and only if $x=0$`: an inequality and its case of equality, two claims. Of other statements the words do not
+            -- say whether the equivalence is about both)
+            if pl != .inner && l.length == 2 && r.length == 1 && js == [.and] && !e.reworded && equalityPair (at' 0) (at' 1) then do
+              pure (joinAll .and [← inner (l.take 1), link op (← inner (l.drop 1)) (← inner r)])
             else unclear unclearIff
-          | .iff, _ => unclear unclearIff
           | .only, _ => unclear unclearOnly
-          | .implies, _ => unread
+          | .implies, _ => unclear unclearBoth
           | _, _ => unclear unclearCond
       -- (`$a$ divides $b$ and $c$ if and only if …`: the whole statement is the first side)
       return { g with hard := g.hard || rs.length > 2 || (op != .cond && rs.any (·.joinsWords)) }
