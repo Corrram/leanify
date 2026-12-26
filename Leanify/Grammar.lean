@@ -2780,7 +2780,7 @@ def Clause.endsInCondition : Nat → Clause → Bool
 
 /-- `CLAUSE for every|all|each NP`: a trailing noun-phrase binder (a binder written as
 a formula, `for every $x\in A$`, belongs to the clause itself). -/
-def everyNPAfter (c : Clause) (r : List Chunk) : Clause × List Chunk :=
+def rangeAfter (c : Clause) (r : List Chunk) : Clause × List Chunk :=
   if c.endsInCondition 4 then (c, r) else
   -- (`every integer $n$ satisfies $k<n+1$ for every integer $k<n$`: the range is about the object of the clause, and does not stand in front of it)
   if rangeNames c.objectLetters (match r with | .p 44 :: r' => r' | _ => r) then (c, r) else
@@ -2962,6 +2962,66 @@ def trailingVars (r : List Chunk) : List Codes :=
     | some (.m ts) => introduced ts
     | _ => []
   | _ => []
+
+/-- Whether the words behind `the` describe an object by one that they leave open, `boundary of a cell of $K$`, `square of an integer`, `sum of two squares`: there may
+be several objects that they fit. The words of a condition do not count, `integer with a square root`. -/
+def leavesOpen (cs : List Chunk) : Bool :=
+  let own := cs.takeWhile fun c => match c with
+    | .w w => ![w!"with", w!"such", w!"satisfying", w!"that", w!"which", w!"whose", w!"where", w!"for"].contains w
+    | _ => true
+  (List.range own.length).any fun i => match (own[i]? : Option Chunk) with
+    | some (.w w) => [w!"a", w!"an", w!"some", w!"any"].contains w ||
+        ([w!"two", w!"three", w!"four", w!"several", w!"finitely", w!"infinitely", w!"many"].contains w && i > 0 && match (own[i - 1]? : Option Chunk) with
+          | some (.w p) => [w!"of", w!"in", w!"on"].contains p
+          | _ => false)
+    | _ => false
+
+/-- The phrases that a clause says of objects, each with its object, `$x$` and `the integer with $2x=4$` in `$x$ is the integer with $2x=4$`, also in the
+parts of the clause. -/
+def Clause.saidPhrases : Nat → Clause → List (MT × List Chunk)
+  | 0, _ => []
+  | f + 1, c => match c with
+    | .isA s np _ => [(s, np)]
+    | .both cs => cs.flatMap (Clause.saidPhrases f)
+    | .orC a b | .iffC a b | .xorC a b | .ifClause a b | .firstOf a b => Clause.saidPhrases f a ++ Clause.saidPhrases f b
+    | .ifThen _ c | .under _ c | .forEveryNP c _ | .noneExist c | .thereIs _ c | .aliased _ c => Clause.saidPhrases f c
+    | _ => []
+
+/-- Whether the formula `c` names the letter `v`. -/
+def chunkNames (v : Codes) (c : Chunk) : Bool := match c with
+  | .m ts | .d ts _ => ts.contains (.id v) || (match v with | 92 :: n => ts.contains (.cmd n) | _ => false)
+  | _ => false
+
+/-- Whether the phrase `the NOUN with $φ$` (`such that`, `satisfying`, `whose`) names one of the letters `vs` in its condition. -/
+def conditionNames (vs : List Codes) (np : List Chunk) : Bool :=
+  let opens (c : Chunk) : Bool := match c with
+    | .w w => [w!"with", w!"such", w!"satisfying", w!"satisfies", w!"that", w!"which", w!"whose", w!"where"].contains w
+    | _ => false
+  (kw [w!"the"] np).isSome && (np.dropWhile (!opens ·)).any fun c => vs.any (chunkNames · c)
+
+/-- `CLAUSE for every|all|each NP`, `rangeAfter`. In `$e$ is the element of $G$ with $ex=x$ for all $x\in G$` the range belongs to the condition that says which
+element it is, and not in front of the statement: it becomes a part of the phrase, which `Compile.theNoun` reads. Deeper in a clause it is not read. -/
+def everyNPAfter (c : Clause) (r : List Chunk) : Clause × List Chunk :=
+  if !(c.saidPhrases 8).any (fun (_, np) => (kw [w!"the"] np).isSome) then rangeAfter c r else
+  let res := rangeAfter c r
+  let span := r.take (r.length - res.2.length)
+  let vs := trailingVars r ++ (List.range span.length).flatMap fun i => match (span[i]? : Option Chunk) with
+    | some (.w q) => if [w!"all", w!"every", w!"each", w!"any", w!"some"].contains q then trailingVars (.w w!"for" :: span.drop i) else []
+    | _ => []
+  let names (m : MT) : Bool := vs.any fun v => MT.mentions v 64 m
+  let own (s : MT) (np : List Chunk) : Bool := conditionNames vs np && !names s
+  if span.isEmpty || !(c.saidPhrases 8).any (fun (s, np) => own s np) then res else
+  match c with
+  | .isA s np neg => (.isA s (np ++ span) neg, res.2)
+  | .both cs => match cs.getLast? with
+    | some (.isA s np neg) =>
+      let others := cs.dropLast.all fun c => match c with
+        | .fact m => !names m
+        | .isA s np _ => !names s && !np.any fun ch => vs.any (chunkNames · ch)
+        | _ => false
+      if own s np && others then (.both (cs.dropLast ++ [.isA s (np ++ span) neg]), res.2) else (c, r)
+    | _ => (c, r)
+  | _ => (c, r)
 
 /-- Whether the range `r` after the equivalence at the start of `cs` is one of its second side alone, since the first side does not name its letter:
 `$a>0$ if and only if there is $x\in A$ satisfying $x<y$ for all $y\in B$`. -/
@@ -6383,17 +6443,38 @@ def defItem (cs : List Chunk) : Option (DefItem × List Chunk) := do
     let (m, r2) ← formula r1
     some (⟨name, m, []⟩, r2)
 
+/-- The words with which a relative clause speaks of the name of an object, of its use or of its history: `, which will be used below`, `, which emphasizes the
+leading ranks`. Any other relative clause says something of the object, and is no remark (`, which is negative`). -/
+def remarkOpenings : List (List Codes) :=
+  let is_ : List (List Codes) := [[w!"called"], [w!"known", w!"as"], [w!"denoted"], [w!"used"], [w!"needed"], [w!"useful"], [w!"convenient"], [w!"standard"], [w!"classical"],
+    [w!"well", w!"known"], [w!"due", w!"to"], [w!"of", w!"interest"], [w!"of", w!"independent", w!"interest"], [w!"important"]]
+  let how : List (List Codes) := [[], [w!"also"], [w!"often"], [w!"usually"], [w!"sometimes"], [w!"commonly"]]
+  let past : List (List Codes) := [[w!"introduced"], [w!"studied"], [w!"used"], [w!"considered"], [w!"first", w!"introduced"], [w!"first", w!"studied"], [w!"first", w!"used"]]
+  [w!"emphasizes", w!"emphasises", w!"stresses", w!"highlights", w!"underlines", w!"underscores", w!"illustrates", w!"motivates", w!"explains", w!"clarifies"].map ([·]) ++
+  [[w!"simplifies", w!"the", w!"notation"], [w!"simplifies", w!"notation"], [w!"shortens", w!"the", w!"notation"], [w!"shortens", w!"notation"],
+   [w!"goes", w!"back", w!"to"], [w!"dates", w!"back", w!"to"], [w!"plays"], [w!"will", w!"play"]] ++
+  (how.flatMap fun h => is_.map fun p => w!"is" :: h ++ p) ++ past.map ([w!"was"] ++ ·) ++ past.map ([w!"has", w!"been"] ++ ·) ++
+  [w!"used", w!"needed", w!"useful", w!"convenient", w!"important", w!"studied", w!"considered"].map (fun p => [w!"will", w!"be", p]) ++
+  ([[w!"we"], [w!"we", w!"will"], [w!"we", w!"shall"], [w!"we", w!"also"]].flatMap fun h => [w!"use", w!"need", w!"study", w!"consider", w!"call"].map fun p => h ++ [p])
+
+/-- Whether the words behind `which` are a remark (`remarkOpenings`). -/
+def isRemark (r : List Chunk) : Bool := remarkOpenings.any fun p => (kw p r).isSome
+
 /-- Trailing bibliographic remarks without mathematical content. -/
 def trailer (cs : List Chunk) : List Chunk :=
   let cs' := optPunct 44 cs
-  -- words without a formula to the end of the sentence: a remark that asserts nothing
-  -- (`, which emphasizes the leading ranks of both variables.`)
+  -- words without a formula to the end of the sentence, where they are a remark that asserts nothing
+  -- (`, which emphasizes the leading ranks of both variables.`). Not `, which is negative.`
   let wordsOnly (r : List Chunk) : Bool :=
     !r.isEmpty && (r.getLast? matches some (.p 46)) && r.dropLast.all fun c => match c with
       | .w _ | .p 44 | .p 45 | .r .cite _ => true
       | _ => false
+  -- (behind a reference: `, and we refer to the literature for background`, `, for instance`)
+  let saysNothing (r : List Chunk) : Bool := match kw [w!"which"] r with
+    | some r' => isRemark r'
+    | none => (kw [w!"and", w!"we", w!"refer"] r).isSome || !r.any fun c => match c with | .w w => statementVerbs.contains w | _ => false
   let tail (r : List Chunk) : List Chunk := match r with
-    | .p 44 :: r' => if wordsOnly r' then [.p 46] else r
+    | .p 44 :: r' => if wordsOnly r' && saysNothing r' then [.p 46] else r
     | _ => r
   match kw [w!"as", w!"given", w!"in"] cs' <|> kw [w!"see"] cs' with
   | some (.r .cite _ :: r) => tail r
@@ -6402,7 +6483,7 @@ def trailer (cs : List Chunk) : List Chunk :=
     | some (_, r) => r
     | none =>
       match punct 44 cs >>= kw [w!"which"] with
-      | some r => if wordsOnly r then [.p 46] else cs
+      | some r => if wordsOnly r && isRemark r then [.p 46] else cs
       | none => cs
 
 /-- A piece of a definition `define $f:A\to B$ by PIECES`: a defining formula
@@ -11625,7 +11706,7 @@ def nestedAlts (avoid : List Codes) (s : Sentence) (verbs : List (List Codes) :=
       let pred := match rest.getLast? with | some (.p 46) => rest.dropLast | _ => rest
       let (definite, pred) : Bool × List Chunk := match kw [w!"the"] pred with | some r => (true, r) | none => (false, pred)
       -- (`are not the primes less than $5$`: which part of it is denied, the words do not say)
-      if (kw [w!"not", w!"the"] pred).isSome then [] else
+      if (kw [w!"not", w!"the"] pred).isSome || (definite && leavesOpen pred) then [] else
       let relational := [w!"isomorphic", w!"homeomorphic", w!"conjugate", w!"similar", w!"congruent", w!"equivalent",
         w!"parallel", w!"perpendicular", w!"adjacent", w!"comparable", w!"equinumerous", w!"related", w!"orthogonal",
         w!"distinct", w!"equal", w!"disjoint", w!"coprime", w!"independent", w!"pairwise", w!"mutually", w!"both",
@@ -11640,7 +11721,7 @@ def nestedAlts (avoid : List Codes) (s : Sentence) (verbs : List (List Codes) :=
       let mk (p : List Chunk) : List Chunk := [.m x, .w w!"is"] ++ p ++ [.w w!"and", .m y, .w w!"is"] ++ p ++ [.p 46]
       -- (a plural noun: its head word in the singular, after an article)
       let head := (pred.findIdx? fun c => match c with | .w w => w == w!"of" || w == w!"in" || w == w!"with" | .m _ => true | _ => false).getD pred.length
-      let nouns : List (List Chunk) := match (pred[head - 1]? : Option Chunk) with
+      let singularAt (i : Nat) : List (List Chunk) := match (pred[i]? : Option Chunk) with
         | some (Chunk.w w) =>
           let ends (e : Codes) : Bool := w.length > e.length && w.drop (w.length - e.length) == e
           let stem (k : Nat) : Codes := w.take (w.length - k)
@@ -11651,21 +11732,29 @@ def nestedAlts (avoid : List Codes) (s : Sentence) (verbs : List (List Codes) :=
             (if ends w!"es" then [stem 2] else []) ++
             (if ends w!"s" then [stem 1] else [])
           cands.map fun sg =>
-            let p := pred.take (head - 1) ++ [Chunk.w sg] ++ pred.drop head
+            let p := pred.take i ++ [Chunk.w sg] ++ pred.drop (i + 1)
             let art := match p.head? with
               | some (.w f) => if (f.head?.map fun ch => [97, 101, 105, 111, 117].contains ch).getD false then w!"an" else w!"a"
               | _ => w!"a"
             Chunk.w art :: p
         | _ => []
       -- (`$2$ and $3$ are the primes less than $5$`: each of them is one, and every one is one of them)
-      if definite then nouns.filterMap fun p => do
+      if definite then
+        -- (the last plural before the phrases of the noun, `numbers` in `the prime numbers less than $5$`)
+        let at_ := (List.range head).reverse.find? fun i => match (pred[i]? : Option Chunk) with
+          | some (.w w) => w.length > 2 && w.getLast? == some 115 && ![w!"ss", w!"us", w!"is"].contains (w.drop (w.length - 2))
+          | _ => false
+        (at_.toList.flatMap fun i => (singularAt i).map fun p => (i, p)).filterMap fun (i, p) => do
         let .claims tp bs cls ← sentence (lead ++ mk p) | none
-        let (np, z) ← npWithLetter w!"\\oneofthem" (p.drop 1)
+        -- (the letter behind the noun: its own, `the primes $p$ with $p<5$`, or a new one)
+        let (np, z) : List Chunk × Codes := match p.drop (i + 2) with
+          | .m [.id y] :: _ => (p.drop 1, y)
+          | rest => ((p.drop 1).take (i + 1) ++ [.m [.id w!"\\oneofthem"]] ++ rest, w!"\\oneofthem")
         let a ← Math.parseFormula x
         let b ← Math.parseFormula y
         some (.claims tp bs (cls ++ [{ cites := [], clause := .forEveryNP (.fact (.lor (.chain (.id z) [(.eq, a)]) (.chain (.id z) [(.eq, b)]))) np }]))
       else
-      (pred :: nouns).filterMap fun p => sentence (lead ++ mk p)
+      (pred :: singularAt (head - 1)).filterMap fun p => sentence (lead ++ mk p)
     | _ => []
   -- (also after the binder of an indefinite object, `Any two bases of a finite-dimensional vector
   -- space …`: `for every finite-dimensional vector space $X$, any two bases of $X$ …`)
@@ -12653,6 +12742,23 @@ def restricts (pre cond : List PTok) : Bool := match lastIntroduced false pre no
        own.isEmpty || !own.all given.contains)
   | _ => false
 
+/-- Whether the phrase `np` speaks of an object without a letter that it leaves open, `a cell` in `the boundary of a cell of $K$`; not `the center of a group $G$`. -/
+def unnamedInside (np : List PTok) : Bool :=
+  let is (ws : List Codes) (t : PTok) : Bool := (textWord t).any ws.contains
+  let own := np.takeWhile fun t => !is [w!"with", w!"such", w!"satisfying", w!"that", w!"which", w!"whose", w!"where", w!"for"] t
+  let sets : Bool := ((own.drop 1).head?).any (is [w!"set", w!"class", w!"family", w!"collection"])
+  !sets && (List.range own.length).any fun i => (own[i]?).any (is [w!"a", w!"an", w!"some", w!"any"]) &&
+    match (own.drop (i + 1)).dropWhile fun t => (textWord t).any fun w => !complementWords.contains w with
+    | t :: _ => t.tok != .mopen
+    | [] => true
+
+/-- Whether the words behind the last `be` or `denote` of `pre` say which object it is that they introduce: `let $H$ be the center of $G$`, `let $n$ be its order`.
+A clause behind the comma after them is a remark about the object, and no condition on it. -/
+def determinedLast (pre : List PTok) : Bool :=
+  let opens (t : PTok) : Bool := [some w!"be", some w!"denote", some w!"denotes"].contains (textWord t)
+  let np := (pre.reverse.takeWhile (!opens ·)).reverse
+  np.length < pre.length && (np.head? >>= textWord).any [w!"the", w!"its", w!"their"].contains && !unnamedInside np
+
 /-- The sentences that a sentence of several parts is made of, if each of them is read
 (see above). -/
 def partsOfAt : Nat → Sentence → Option (List Sentence)
@@ -12813,8 +12919,10 @@ def partsOfAt : Nat → Sentence → Option (List Sentence)
     if j == 0 then none
     let pre : List PTok := ((toks.take k).reverse.dropWhile isTextComma).reverse
     let p1 : List PTok := pre ++ [⟨.punct 46, pos, false⟩]
-    let p2 : List PTok := [⟨.word w!"suppose", pos, false⟩, ⟨.word w!"that", pos, false⟩, ⟨.word w!"the", pos, false⟩] ++
-      after.take j ++ [⟨.word w!"of", pos, false⟩] ++ v ++ after.drop j
+    let w (c : Codes) : PTok := ⟨.word c, pos, false⟩
+    -- (`Let $H$ be the center of $G$, whose order is $4$.`: a remark about `H`)
+    let link : List PTok := if pre.length < k && determinedLast pre then [w w!"hence", ⟨.punct 44, pos, false⟩, w w!"the"] else [w w!"suppose", w w!"that", w w!"the"]
+    let p2 : List PTok := link ++ after.take j ++ [⟨.word w!"of", pos, false⟩] ++ v ++ after.drop j
     if !restricts pre (v ++ after) && parses p1 && parses p2 then some [p1, p2] else none
   if let some ps := whose then return ps.map fun ts => { s with toks := ts }
   -- `Let $G$ be a connected graph in which every vertex has even degree.`: the binder,
@@ -12857,7 +12965,9 @@ def partsOfAt : Nat → Sentence → Option (List Sentence)
     let clause : List PTok := after.take (1 + nounLen) ++ [⟨.word w!"of", pos, false⟩] ++ v ++ tail
     let pre : List PTok := ((toks.take k).reverse.dropWhile isTextComma).reverse
     let p1 : List PTok := pre ++ [⟨.punct 46, pos, false⟩]
-    let p2 : List PTok := [⟨.word w!"suppose", pos, false⟩, ⟨.word w!"that", pos, false⟩] ++ clause
+    let link : List PTok := if pre.length < k && determinedLast pre then [⟨.word w!"hence", pos, false⟩, ⟨.punct 44, pos, false⟩] else
+      [⟨.word w!"suppose", pos, false⟩, ⟨.word w!"that", pos, false⟩]
+    let p2 : List PTok := link ++ clause
     if !restricts pre clause && parses p1 && parses p2 then some [p1, p2] else none
   if let some ps := inWhich then return ps.map fun ts => { s with toks := ts }
   -- `Let $G$ and $H$ be groups, with $H$ abelian.`: the binders, then `Suppose that $H$ is

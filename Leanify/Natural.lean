@@ -3021,6 +3021,178 @@ def described (toks : List PTok) : List PTok :=
   let is' := go (is.length + 1) none none is
   if is' == is then toks else flat is' ++ toks.drop body.length
 
+/-! ### Relative clauses behind a definition
+
+`Set $y\coloneqq x+1$, which is negative.` says of `y` what `so $y$ is negative` says: the clause is a statement about the object that the sentence defines.
+So it is behind words that say which object they introduce, `Let $y$ be the square of $x$, which is negative.`: no condition can change which one it is. -/
+
+/-- Whether the words behind `be` say which object it is: `the square of $x$`, `its derivative`, `a function given by $f(x)=x^2$`, `$x^2$`. Not `the boundary of a
+cell of $K$`. -/
+def determinedBy (np : Items) : Bool :=
+  let np := dropCommaEnd np
+  (np.head?.any (·.isIn [w!"the", w!"its", w!"their"]) && !Grammar.unnamedInside (flat np)) || (match np with | [.mt _] => true | _ => false) ||
+    (match cutLast [ph!"given by", ph!"defined by", ph!"equal to"] np with
+    | some (_, _, .mt _ :: _) => true
+    | _ => false)
+
+/-- The object that the last phrase of `a` introduces, and the words that say what it is: `$S$` and `the set of …` in `let $S$ be the set of …`, `let $S$
+denote the set of …` and `denote by $S$ the set of …`. -/
+def describedAtEnd (a : Items) : Option (Item × Items) := do
+  let (pre, v, np) ← cutLast [ph!"be", ph!"denote", ph!"denotes"] a
+  let (x, np) ← match np with
+    | .wd b _ :: .mt ts :: np' => if b == w!"by" && v == ph!"denote" then some (Item.mt ts, np') else (pre.getLast?).map (·, np)
+    | _ => (pre.getLast?).map (·, np)
+  let .mt ts := x | none
+  let x ← match mapName ts with
+    | some f => some (fm x.pos f)
+    | none => if isStatement ts || (bodyOf ts).isEmpty then none else some (Item.mt ts)
+  if np.isEmpty then none else some (x, np)
+
+/-- The object that a formula defines, `$y$` in `$y\coloneqq x+1$` and `$f$` in `$f(x)\coloneqq x^2$`; of the terms of a sequence `$a_n$`, and then `$(a_n)$`.
+With `eq` also in a definition with `=`. -/
+def namesDefined (eq : Bool) (ts : List PTok) : List (List PTok) :=
+  let b := bodyOf ts
+  let p := (ts.head?.map (·.pos)).getD 0
+  if (splitTop (· == .msym 44) b).isSome then [] else
+  match splitTop isRelTok b with
+  | some (l, s, _) =>
+    if !(isDefSign s || (eq && s.tok == .msym 61)) then [] else
+    match defHead l with
+    | some h => if h.args.isEmpty && h.sub.any fun t => !(symKey t).isEmpty then [h.name, [⟨.msym 40, p, true⟩] ++ h.name ++ [⟨.msym 41, p, true⟩]] else [h.name]
+    | none => []
+  | none => []
+
+/-- The objects that the definitions at the end of `a` introduce, in the order of the text (`set $y\coloneqq x+1$ and $z\coloneqq x+2$`); a range may stand behind the
+last one (`for all $x\in A$`). Where that is a term of a sequence, the second list has the sequence, `$(a_n)$`. -/
+def definedAtEnd (a : Items) : List (List Item) :=
+  let a : Items := match cutLast [ph!"for"] a with
+    | some (b, _, range) => if b.getLast?.any (·.isM) && range.any (·.isM) then b else a
+    | none => a
+  let run : Items := (a.reverse.takeWhile fun i => i.isM || i.isIn [w!"and", [44]]).reverse
+  let eq := (a.take (a.length - run.length)).getLast?.any (·.isIn [w!"let", w!"set", w!"put", w!"define", w!"by"])
+  if !run.getLast?.any (·.isM) then [] else
+  let names := run.filterMap fun i => match i with | .mt ts => some (namesDefined eq ts) | _ => none
+  match names.reverse.takeWhile (!·.isEmpty) with
+  | last :: others => last.map fun n => ((others.reverse.filterMap (·.head?)) ++ [n]).map (fm (posOf a))
+  | [] => []
+
+/-- What `which r` says of the objects `xs`, of the last of them with a verb in the singular: `hence, $y$ is negative`; `suppose that $y$ is negative` for `which
+we assume to be negative`. `none`: the clause is no statement, `which is called …`. -/
+def relativeSentence (xs : List Item) (r : Items) : Option Items := do
+  let p := posOf r
+  let x ← xs.getLast?
+  let all : Items := match xs.reverse with
+    | last :: y :: more => ((more.reverse.map fun z => [z]).map (· ++ say p [[44]])).flatten ++ [y] ++ say p ph!"and" ++ [last]
+    | _ => xs
+  match after [ph!"we assume to be", ph!"we suppose to be", ph!"is assumed to be", ph!"is supposed to be"] r with
+  | some np => if np.isEmpty then none else some (say p ph!"suppose that" ++ [x] ++ say p ph!"is" ++ np)
+  | none =>
+    let verbs := pluralVerbs ++ singularVerbs
+    -- (`which, by Lemma 1, is negative`, `which clearly is negative`)
+    let (lead, c) : Items × Items := match r with
+      | i :: r' => if i.key == [44] then (let l := r'.takeWhile (·.key != [44]); (l, r'.drop (l.length + 1))) else
+          (let l := r.takeWhile (!·.isIn verbs); (l, r.drop l.length))
+      | [] => ([], [])
+    let v ← c.head?
+    if !v.isIn verbs || c.length < 2 && !v.isIn (verbForms.flatMap fun (s, q) => [s, q]) then none
+    if (c.drop 1).head?.any (·.isIn [w!"called", w!"denoted", w!"said", w!"known", w!"named"]) then none
+    let subj ← if v.isIn pluralVerbs then (if xs.length < 2 then none else some all) else some [x]
+    some (say p [w!"hence", [44]] ++ (if lead.isEmpty then [] else lead ++ say p [[44]]) ++ subj ++ c)
+
+/-- The pieces before the comma at their end, which may stand in a display. -/
+def beforeComma (a : Items) : Option Items := match a.getLast? with
+  | some i => if i.key == [44] then some a.dropLast else match i with
+    | .mt ts => if (bodyOf ts).length > 0 && (match (ts.dropLast.filter fun t => t.tok matches .msym _ | .mvar _ | .mnum _ | .cmd _).getLast? with | some t => t.tok == .msym 44 | none => false)
+        then some (a.dropLast ++ [tidy i]) else none
+    | _ => none
+  | none => none
+
+/-- `Set $y\coloneqq x+1$, which is negative.`, `Let $S$ be the set of all primes $p$ with $p<9$, which is finite.`: the sentence without the clause, and what the
+clause says. A definition behind the clause (`, and $z\coloneqq x+2$`) is a sentence of its own. -/
+def relativeStep (is : Items) : Step :=
+  let at_ (cut? : Option (Items × List Codes × Items)) : Step := match cut? with
+    | none => []
+    | some (a0, _, r) =>
+      let a := (beforeComma a0).getD a0
+      let described : List (List Item) := match (if (beforeComma a0).isSome then describedAtEnd a else none) with
+        | some (x, np) => if determinedBy np then [[x]] else []
+        | none => []
+      let names := if described.isEmpty then definedAtEnd a else described
+      let verb := a.takeWhile (!·.isM)
+      let next (i : Nat) : Option Items := match after [ph!", and", ph!"and", ph!","] (r.drop i) with
+        | some r' => (match r' with
+          | .mt ts :: _ => if hasDef ts && !verb.isEmpty then some r' else none
+          | _ => none)
+        | none => none
+      let (r, more) : Items × List Items := match (List.range r.length).findSome? fun i => (next i).map (i, ·) with
+        | some (i, r') => (r.take i, [verb ++ r'])
+        | none => (r, [])
+      names.filterMap fun xs => (relativeSentence xs r).map fun s => [a, s] ++ more
+  let first := cut [ph!"which"] is
+  let last := cutLast [ph!"which"] is
+  if !(is.head?.any fun i => i.isIn [w!"let", w!"set", w!"put", w!"define", w!"write", w!"denote", w!"we", w!"for", w!"consider", w!"now", w!"then", w!"finally", w!"next"]) then [] else
+  at_ first ++ (if (first.map (·.1.length)) == (last.map (·.1.length)) then [] else at_ last)
+
+/-- The finding about `Let $H$ be the center of $G$, which is trivial.`: the clause may be about `H` or about the `G` right before it. -/
+def unclearRelative (toks : List PTok) : Option Unclear := do
+  let is := items (sentenceBody toks)
+  let (a0, w, r) ← cutLast [ph!"which", ph!"whose"] is
+  let a ← beforeComma a0
+  let (x, np) ← describedAtEnd a
+  if !determinedBy np then none
+  let .mt ts :: .wd c _ :: _ := np.reverse | none
+  let ls := letters ts
+  if !Grammar.complementWords.contains c || isStatement ts || ls.isEmpty || (lettersIn r).any ls.contains then none
+  let says : List Items ← if w == ph!"whose" then some [] else (relativeSentence [x] r).map ([·])
+  some ⟨w!"the clause behind the comma may be about the object that the sentence introduces, or about the last one in its description: give it a sentence of its own, with the letter ($H$ is …)",
+    (a :: says).map fun is => flat is ++ [period (posOf is)]⟩
+
+/-- The nouns of a type of which `0` or `1` may be an element. -/
+def structureNouns : List Codes := [w!"field", w!"ring", w!"domain", w!"semiring", w!"semifield", w!"algebra", w!"lattice", w!"group", w!"monoid", w!"semigroup"]
+
+/-- The condition behind the noun phrase of a type `k`, `a field $K$ with $1+1=0$`: the numerals of a formula that has numerals and letters for numbers alone are elements
+of the type, and they say so, `$1_K+1_K=0_K$`. The text goes on, and what it introduces later may have such elements too. Not of a formula about elements (`$x^2=1$ for all
+$x\in K$`): beside them a numeral is one. -/
+def numeralsOfType (a cond : Items) : Items := Id.run do
+  let .mt ts :: .wd b _ :: .wd art _ :: np := a | return cond
+  let some k := single ts | return cond
+  let head := (np.takeWhile fun i => match i with | .wd w _ => !goesOn.contains w | .ot t => t.tok == .punct 45 | _ => false).getLast?
+  if b != w!"be" || !(art == w!"a" || art == w!"an") || !head.any (·.isIn structureNouns) then return cond
+  let front := cond.takeWhile fun i => !i.isIn [w!"for", w!"where", w!"such", w!"with", w!"which", w!"if", w!"whenever"]
+  let rest := cond.drop front.length
+  let about : Bool := has [w!"element", w!"elements"] rest || rest.any fun i => match i with | .mt x => (bodyOf x).any (·.tok == .cmd w!"in") | _ => false
+  let ranged : Bool := rest.isEmpty || has [w!"integer", w!"integers", w!"number", w!"numbers", w!"prime", w!"primes"] rest || rest.any fun i => match i with
+    | .mt x => (relsOf x).any isBound
+    | _ => false
+  let sub : List PTok := ⟨.msym 95, posOf cond, true⟩ :: bodyOf ts
+  let rec go : Nat → List PTok → List PTok
+    | 0, ts => ts
+    | _, [] => []
+    | f + 1, t :: r => match t.tok with
+      | .msym 94 => (match takeGroup r with
+        | some (g, r') => t :: g ++ go f r'
+        | none => t :: r)
+      | .mnum _ => t :: sub ++ go f r
+      | _ => t :: go f r
+  let one (i : Item) : Item := match i with
+    | .mt x => Id.run do
+      let some (o, body, c) := openFormula x | return i
+      let ls := letters x
+      let inner : List PTok := body
+      let toks : List Tok := inner.map (·.tok)
+      let plain : Bool := (List.range toks.length).all fun j => match toks[j]? with
+        | some (.mnum _) | some (.mvar _) | some .lbrace | some .rbrace => true
+        | some (.msym s) => [43, 45, 40, 41, 61, 47, 94, 60, 62].contains s
+        | some (.cmd n) => [w!"cdot", w!"times", w!"ne", w!"neq", w!"le", w!"leq", w!"ge", w!"geq"].contains n ||
+            (n == w!"frac" && toks[j + 1]? == some .lbrace) || greek.contains n
+        | _ => false
+      let equation : Bool := (relsOf x).all fun r => [Tok.msym 61, .cmd w!"ne", .cmd w!"neq"].contains r
+      if !isStatement x || !plain || ls.contains k then return i
+      if !ls.isEmpty && (about || !ranged || !equation) then return i
+      return .mt (o ++ go (body.length + 1) body ++ c.filter fun t => t.tok != .msym 46 || (o.head?.any fun t => t.tok matches .begin _))
+    | _ => i
+  return front.map one ++ rest
+
 /-- An object with a clause about it: `Let $X$ be NP. Suppose that …`. -/
 def objectCondition (o : Items) : Option (List Items) := do
   let (a, w, r) ← cut [ph!", such that", ph!"such that", ph!", satisfying", ph!"satisfying", ph!", with", ph!"with", ph!", for which", ph!"for which", ph!", which", ph!"which", ph!"that", ph!", where", ph!"where"] o
@@ -3028,6 +3200,8 @@ def objectCondition (o : Items) : Option (List Items) := do
   let last := (w.getLast?).getD []
   -- (the condition of `the smallest positive integer with …` belongs to the description. Not `, which is …` and `, where …`)
   if !(w.head? == some [44] && [w!"which", w!"where"].contains last && w.length == 2) && Grammar.restricts (flat a) (flat r) then none
+  -- (what a relative clause says of an object that its description determines is no condition: `relativeStep`)
+  if (w == ph!", which" || w == ph!"which") && (match cut [ph!"be"] a with | some (_, _, np) => determinedBy np | none => false) then none
   let p := posOf r
   -- (`such that, for every $u\in X$, …`)
   let r := match r with | i :: r' => if last == w!"that" && i.key == [44] then r' else r | [] => r
@@ -3045,12 +3219,13 @@ def objectCondition (o : Items) : Option (List Items) := do
   let a ← match a with
     | [.mt ts, .wd b _] => if b != w!"be" then some a else if isStatement ts || (mapName ts).isSome then some [.mt ts] else none
     | _ => if a.getLast?.any (·.key == w!"be") then none else some a
-  some [say (posOf o) ph!"let" ++ a, say p ph!"suppose that" ++ cond]
+  some [say (posOf o) ph!"let" ++ a, say p ph!"suppose that" ++ numeralsOfType a cond]
 
 /-- `Let $G$ be a group in which $x^2=1$ for every element $x$.`: `Let $G$ be a group.`, and the clause with
 `element` as an element of `G`. -/
 def inWhich (o : Items) : Option (List Items) := do
-  let (a, _, r) ← cut [ph!", in which", ph!"in which"] o
+  let (a, w, r) ← cut [ph!", in which", ph!"in which"] o
+  let remark : Bool := w.head? == some [44] && (match cut [ph!"be"] a with | some (_, _, np) => determinedBy np | none => false)
   let subj ← match a with | .mt ts :: .wd b _ :: _ => if b == w!"be" && (singles ts).any (·.length == 1) then some (Item.mt ts) else none | _ => none
   let p := posOf r
   let rec go : Items → Items × Nat
@@ -3068,7 +3243,7 @@ def inWhich (o : Items) : Option (List Items) := do
   let (r', n) := go r
   -- (the clause speaks of the object: by the element, or by its letter)
   if (n == 0 && !(lettersIn r).any (lettersIn [subj]).contains) || !startsClause r' then none
-  some [say p ph!"let" ++ a, say p ph!"suppose that" ++ r']
+  some [say p ph!"let" ++ a, say p (if remark then [w!"hence", [44]] else ph!"suppose that") ++ r']
 
 /-- `Let $H$ be a subgroup of a finite group $G$.`: the inner object first. -/
 def innerObject (c : Ctx) (o : Items) : Option (List Items) := do
@@ -5524,7 +5699,7 @@ def steps (c : Ctx) (toks : List PTok) : List (List (List PTok)) :=
       if !hyp.isEmpty || starts ph!"suppose" is || starts ph!"assume" is then cleanStep is ++ hyp else
       claim is
     | _ => if c.inResult || c.inProof then claim is else []
-  let known := phraseSteps c is ++ apposedCondition c is ++ conditionList is ++ letterArticle is ++ (if defines is then [] else bareFront is) ++ known ++ subjectStep is
+  let known := phraseSteps c is ++ relativeStep is ++ apposedCondition c is ++ conditionList is ++ letterArticle is ++ (if defines is then [] else bareFront is) ++ known ++ subjectStep is
   let known := match thatIsStep is with
     | [] => if (unclearRestatement (c.defining || !(c.inResult || c.inProof)) toks).isSome then [] else restatedStep c is ++ known
     | v => v
