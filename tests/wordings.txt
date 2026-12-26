@@ -2227,8 +2227,8 @@ Let $x$ be an integer. If $x$ is the integer with $2x=4$, then $x>1$.
 Let $G$ be a group, and let $H$ be a subgroup of $G$. If $H$ is the subgroup of $G$ of order $2$, then $H$ is normal in $G$.
 = Let $G$ be a group, and let $H$ be a subgroup of $G$. If $H$ is the only subgroup of $G$ of order $2$, then $H$ is normal in $G$.
 
-Let $G$ be a group, and let $H$ be a subgroup of $G$. If $H$ is the center of $G$, then $H$ is normal in $G$.
-= Let $G$ be a group, and let $H$ be a subgroup of $G$. If $H=Z(G)$, then $H$ is normal in $G$.
+Let $m$ and $n$ be integers. If $m$ is the square of $n$, then $m\ge0$.
+= Let $m$ and $n$ be integers. If $m=n\cdot n$, then $m\ge0$.
 
 $2$ and $3$ are the prime numbers less than $5$.
 = $2$ is a prime number less than $5$. $3$ is a prime number less than $5$. If $p$ is a prime number less than $5$, then $p=2$ or $p=3$.
