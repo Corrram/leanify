@@ -172,11 +172,13 @@ def cases():
                 yield kind, c, kind, d
 
 
-def test(read, every=1):
-    some = list(dict.fromkeys(cases()))[::every]
+def test(read, part=slice(None)):
+    some = list(dict.fromkeys(cases()))[part]
     parts = list(dict.fromkeys(x for let, a, holds, b in some for x in (let + a, holds + b)))
     alone = dict(zip(parts, read(parts)))
-    some = [c for c in some if alone[c[0] + c[1]]["read"] and alone[c[2] + c[3]]["read"]]
+    both_read = {c: alone[c[0] + c[1]]["read"] and alone[c[2] + c[3]]["read"] for c in some}
+    yield from (("skipped", let + a + " " + b, []) for (let, a, _, b), is_read in both_read.items() if not is_read)
+    some = [c for c in some if both_read[c]]
     for (let, a, holds, b), r in zip(some, read([let + a + " " + b for let, a, _, b in some])):
         first, second = alone[let + a], alone[holds + b]
         both = {k: first[k] + second[k] for k in ("claims", "definitions")}

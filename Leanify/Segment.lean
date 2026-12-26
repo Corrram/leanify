@@ -37,6 +37,17 @@ structure Context where
   (`\begin{leanifynotions}`): the paragraph is read as a definition, and a sentence of it
   that defines nothing is commentary, as in the running text. -/
   notions : Bool := false
+  /-- The labels of the items that the sentence is in (`\item\label{i} If $x>1$, …`): they name its claims. -/
+  itemLabels : List Codes := []
+  /-- The labels in a list that is the statement of the sentence (`Then: \begin{enumerate} \item\label{i} …`), item by item: `[]` for an item without one. -/
+  partLabels : List Codes := []
+  /-- What a sentence of the standing context is in the text: `1`: `Let …`; `3`: an assumption; `2`: an assumption of which the words do not say whether it
+  holds in the results; `0` for every other sentence. -/
+  ofText : Nat := 0
+  /-- The letters that such a sentence introduces anew, after a result or in another section: what the text has said of them before does not hold any more. -/
+  anew : List Codes := []
+  /-- The letters of which the running text assumes something that this result does not state (`Standing.expand`): it cannot take them from the text. -/
+  assumed : List Codes := []
   deriving DecidableEq, Repr, Lean.ToExpr, Inhabited
 
 /-- The name by which a proof finds the result that it proves: the label of the result; of
@@ -95,8 +106,27 @@ def abbrevBefore : List PTok → Bool
       (match w, rest with
         | [101], ⟨.punct 46, _, false⟩ :: ⟨.word [105], _, false⟩ :: _ => true
         | [103], ⟨.punct 46, _, false⟩ :: ⟨.word [101], _, false⟩ :: _ => true
+        -- (`s.t.` and `w.r.t.`, which need their object)
+        | [116], ⟨.punct 46, _, false⟩ :: ⟨.word [115], _, false⟩ :: _ => true
+        | [116], ⟨.punct 46, _, false⟩ :: ⟨.word [114], _, false⟩ :: _ => true
         | _, _ => false)
   | _ => false
+
+/-- Is the period after these tokens (latest first) that of an abbreviation of single letters (`a.e.`, `a.s.`, `w.l.o.g.`, `i.i.d.`), or of `wlog.`, and
+is a formula or a display next? The period may end a sentence too (`Let $X$ and $Y$ be i.i.d. Then …`), but the formula after it belongs to the abbreviation
+(`for a.e. $x$`, `Suppose w.l.o.g. $x>0$`): cut there, a condition would become a claim. -/
+def abbrevAndFormula (cur ts : List PTok) : Bool :=
+  (match ts with
+    | ⟨.mopen, _, _⟩ :: _ => true
+    | ⟨.begin e, _, _⟩ :: _ => Lex.wDisplayEnvs.contains e
+    | _ => false) &&
+  (match cur with
+    | ⟨.word w, _, false⟩ :: rest =>
+      [w!"wlog", w!"Wlog", w!"WLOG", w!"wrt", w!"st"].contains w ||
+        (w.length == 1 && (match rest with
+          | ⟨.punct 46, _, false⟩ :: ⟨.word v, _, false⟩ :: _ => v.length == 1
+          | _ => false))
+    | _ => false)
 
 /-- The words (the latest first) `the following [three] [statements] are [all] equivalent`. -/
 def equivWords (ts : List PTok) : Bool :=
@@ -214,6 +244,10 @@ structure St where
   secTarget : Codes := []
   /-- The last result has its proof, or stands before the section. -/
   proved : Bool := false
+  /-- The labels in the open items so far, with the number of the item. -/
+  labels : List (Nat × Codes) := []
+  /-- The list of the sentence is its statement (`Then: \begin{enumerate} …`): the labels of its items. -/
+  parts : Option (List Codes) := none
   deriving Inhabited, Lean.ToExpr
 
 /-- The label of a proof that is a section (`\subsection{Proof of Theorem~\ref{l}}`):
@@ -254,7 +288,9 @@ def flush (s : St) : St :=
     let start := (toks.headD default).pos
     let stop := (c.headD default).pos + 1
     let keep (toks : List PTok) : St :=
-      { s with out := ⟨{ s.ctx with items := s.items.filter (· != 0) }, toks, start, stop⟩ :: s.out, cur := [] }
+      let c : Context := { s.ctx with items := s.items.filter (· != 0), itemLabels := (s.labels.filter fun l => s.items.contains l.1).map (·.2),
+                                      partLabels := s.parts.getD [] }
+      { s with out := ⟨c, toks, start, stop⟩ :: s.out, cur := [], parts := none }
     match wordHeading toks, toks with
     | true, t :: r =>
       -- (the heading of a paragraph, without the label of its item)
@@ -262,6 +298,17 @@ def flush (s : St) : St :=
       else keep ({ t with tok := .cmd w!"@paraheading" } :: r.filter fun p => match p.tok with
         | .ref .label _ => false | _ => true)
     | _, _ => keep toks
+
+def isLabel (t : PTok) : Bool := match t.tok with | .ref .label _ => true | _ => false
+
+/-- The label `l` in an item: it names the item, also the sentences of it that stand before the label (`\item $x^2\ge0$. \label{i}`). -/
+def St.label (s : St) (l : Codes) : St :=
+  match s.items.head? with
+  | none | some 0 => s
+  | some i =>
+    { s with
+      labels := s.labels ++ [(i, l)]
+      out := s.out.map fun t => if t.ctx.items.contains i then { t with ctx := { t.ctx with itemLabels := t.ctx.itemLabels ++ [l] } } else t }
 
 def labelOf : List PTok → Codes × List PTok
   | t :: ts =>
@@ -350,7 +397,7 @@ def go : Nat → List PTok → St → St
           if ends && !s.tfae then go f rest (flush s) else go f rest s
         | none => go f ts { s with cur := t :: s.cur }
       else if Lex.wListEnvs.contains e && (tfaeIntro s.cur || listIntro (dropColon s.cur)) then
-        go f ts { s with cur := t :: dropColon s.cur, tfae := true }
+        go f ts { s with cur := t :: dropColon s.cur, tfae := true, parts := if tfaeIntro s.cur then none else some [] }
       -- a list: its items are numbered, for the cases of a proof
       else if Lex.wListEnvs.contains e then go f ts { flush s with items := 0 :: s.items }
       else go f ts (flush s)
@@ -372,7 +419,7 @@ def go : Nat → List PTok → St → St
       else if s.secProof && (n == w!"subsection" || n == w!"subsubsection" || n == w!"paragraph" || n == w!"appendix") then
         let c : Context := { sec := s.sec }
         go f ts { flush s with ctx := c }
-      else if s.tfae && n == w!"item" then go f ts { s with cur := t :: s.cur }
+      else if s.tfae && n == w!"item" then go f ts { s with cur := t :: s.cur, parts := s.parts.map (· ++ [[]]) }
       else if n == w!"item" then
         let s := flush s
         -- (an item of a list the segmenter knows: only its end is seen)
@@ -384,7 +431,7 @@ def go : Nat → List PTok → St → St
     | .mclose =>
       match s.cur with
       | dot :: rest =>
-        if dot.tok == .msym 46 && !s.tfae && endsAfter ts &&
+        if dot.tok == .msym 46 && !s.tfae && endsAfter (if s.items.isEmpty then ts else ts.dropWhile isLabel) &&
             !(rest.head?.any fun p => p.tok == .msym 46) then
           let period := { t with tok := Tok.punct 46, math := false }
           go f ts (flush { s with cur := period :: t :: rest })
@@ -393,9 +440,23 @@ def go : Nat → List PTok → St → St
     | .punct 46 =>
       if !t.math && !s.tfae && listIntroPeriod s.cur ts then
         go f ts { s with cur := { t with tok := .punct 58 } :: s.cur }
-      else if !t.math && !s.tfae && endsAfter ts && !abbrevBefore s.cur && !followingIntro s.cur then
+      else if !t.math && !s.tfae && endsAfter (if s.items.isEmpty then ts else ts.dropWhile isLabel) && !abbrevBefore s.cur &&
+          !abbrevAndFormula s.cur ts && !followingIntro s.cur then
         go f ts (flush { s with cur := t :: s.cur })
       else go f ts { s with cur := t :: s.cur }
+    -- (a question ends as a sentence does. No form reads one: it claims nothing)
+    | .punct 63 =>
+      if !t.math && !s.tfae && endsAfter ts then go f ts (flush { s with cur := t :: s.cur })
+      else go f ts { s with cur := t :: s.cur }
+    | .ref .label l =>
+      -- (a label in an item names the item, and is no part of the sentence)
+      if t.math then go f ts { s with cur := t :: s.cur } else
+      if s.tfae then
+        match s.parts with
+        | some ls => go f ts { s with parts := some (match ls.reverse with | [] :: r => (l :: r).reverse | _ => ls) }
+        | none => go f ts { s with cur := t :: s.cur }
+      else if s.items.isEmpty || s.items.head? == some 0 then go f ts { s with cur := t :: s.cur }
+      else go f ts (s.label l)
     | _ => go f ts { s with cur := t :: s.cur }
 
 end Segment

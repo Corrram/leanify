@@ -204,6 +204,9 @@ def mathAlias (n : Codes) : Option Tok :=
   else if n == w!"mathds" || n == w!"mathbbm" || n == w!"mathbbb" then some (.cmd w!"mathbb")
   else if n == w!"pmb" then some (.cmd w!"mathbf")
   else if n == w!"thicksim" then some (.cmd w!"sim")
+  -- (the dots of `amsmath` for a list, and those between the signs of a sum or a product)
+  else if n == w!"dotsc" || n == w!"dotso" then some (.cmd w!"ldots")
+  else if n == w!"dotsb" || n == w!"dotsm" || n == w!"dotsi" then some (.cmd w!"cdots")
   else if n == w!"lbrace" then some (.csym 123)
   else if n == w!"rbrace" then some (.csym 125)
   else none
@@ -557,6 +560,14 @@ def drawingArg (tikz : Bool) (rest : Codes) : Option (Codes × Nat) :=
     braced (r0.drop pre.length) pre.length
   else none
 
+/-- `\middle|`, `\middle\vert`: the text after the bar, and the length of what is before it. -/
+def middleBar (rest : Codes) : Option (Codes × Nat) :=
+  let (rest, k) := spaces rest
+  match rest with
+  | 124 :: r => some (r, k + 1)
+  | 92 :: 118 :: 101 :: 114 :: 116 :: r => if r.head?.any isLetter then none else some (r, k + 5)
+  | _ => none
+
 /-- Lexer state: the remaining input, its offset and the mode stack (`true` entries
 are math modes opened by `$`, `false` by other delimiters). -/
 def lexAux (macros : Macros) : Nat → Codes → Nat → List Bool → List PTok →
@@ -767,11 +778,15 @@ def lexAux (macros : Macros) : Nat → Codes → Nat → List Bool → List PTok
                 paraHeading rest then
               emit (.cmd w!"@paraheading") rest n st
             else lexAux macros f rest (pos + n) st out
-          else if math && wDropMath.contains name then lexAux macros f rest (pos + n) st out
+          else if math && wDropMath.contains name then
+            -- (`\left\{x\in A\,\middle|\,x>0\right\}`: the bar between the parts, `\mid`)
+            match (if name == w!"middle" then middleBar rest else none) with
+            | some (r, k) => emit (.cmd w!"mid") r (n + k) st
+            | none => lexAux macros f rest (pos + n) st out
           else if math && (name == w!"text" || name == w!"textup" || name == w!"textrm" ||
               name == w!"mbox" || name == w!"hbox" || name == w!"textnormal") then
             -- `\text{for every integer }`: words, as in the running text; `\text{for all $x\in A$}`: its words
-            -- and its formulas (anything else keeps the letters, as before)
+            -- and its formulas (anything else keeps the letters)
             match rest with
             | 123 :: r =>
               match group 100000 0 r [] with

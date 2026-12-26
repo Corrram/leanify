@@ -15,7 +15,7 @@ argument still needs work.
 
 | Stage | Command | What it gives |
 | --- | --- | --- |
-| compile | `#leanify_article Foo "article.tex" "fnv1a64:…" with V` | `Foo.source` and `Foo.doc`: the article and its compilation by `compileArticle V`, run by Lean's evaluator in about a second. The audit has the kernel evaluate the compiler too. |
+| compile | `#leanify_article Foo "article.tex" "fnv1a64:…" with V` | `Foo.source` and `Foo.doc`: the article and its compilation by `compileArticle V`, run by Lean's evaluator in seconds. The audit has the kernel evaluate the compiler too. |
 | state | `#leanify_semantics Foo "article.tex"` | Every definition as a Lean constant (`Foo.nu`, `Foo.D`, …), every claim as a proposition (`Foo.claimK`) with its definedness condition (`Foo.meaningfulK`), each tied to the compiled document by an `rfl` theorem that the kernel checks (`Foo.env`, `Foo.holdsK`, `Foo.welldefI`). It also states the proof obligations `Foo.obligationK`, and `Foo.satisfiableK` for the hypotheses of the claims. |
 | justify | your Lean proofs `J.proofK : Foo.obligationK`, `J.definedI : Foo.wellDefinedI`, `J.satisfiedK : Foo.satisfiableK` | Ordinary Lean proofs. |
 | certify | `#leanify_certify Foo "article.tex" using J` | `Foo.certificate`, checked by the kernel: every justified claim holds, premises are verified and acyclic, every definition is well defined, and claims derived in the text pass the citation audit. Exports `Foo.verifiedK : Foo.meaningfulK ∧ Foo.claimK` and writes the reports. |
@@ -60,7 +60,7 @@ holds, and whether its reading is what its source proves, is for the reader to c
 
 That `Foo.doc` is the compilation of the article is, by default, the result of
 running the compiler: `#leanify_article` evaluates `compileArticle` like any
-program. This is what makes a compile take a second. It trusts Lean's evaluator
+program. This is what makes a compile take only seconds. It trusts Lean's evaluator
 for that one computation, and it trusts the grammar, as every reading does: the
 grammar is what says what a sentence means, and the readings it gives are
 printed for you to read (`--claims`, `\leanifyreadings`, the reports).
@@ -142,12 +142,15 @@ otherwise. A result with an argument among its steps is *argued*, not
 out more than routine steps. A claim that follows a sentence of its result or
 proof which is not read is verified *as read*: its reading has the hypotheses of
 the sentences that are read, and the reports name it and count it apart
-([What a verified claim does not say](reference.md#what-a-verified-claim-does-not-say)).
+([What a verified claim does not say](certificates.md#what-a-verified-claim-does-not-say)).
 Claims without a
 compiled proof (cited theorems, displayed formulas) may use any Lean proof:
 typically a companion development, connected by proved bridge theorems. The
 certificate permits only the axioms `propext`, `Classical.choice` and
-`Quot.sound`.
+`Quot.sound`, one axiom `Foo.Quoted.claimK` for each result that the article quotes from
+the literature, and one axiom `Foo.Assumed.wellDefinedI` for each definition without a proof
+that it is well defined ([Definitions that are assumed to be well
+defined](certificates.md#definitions-that-are-assumed-to-be-well-defined)).
 
 Not every claim needs a justification. A claim without one, or whose proof
 still uses `sorry`, is *unverified*, and so is every claim that rests on an
@@ -170,7 +173,7 @@ for the certificate, and it is reported for every statement.
 
 * `article.leanify.json`: every sentence (position, environment, outcome),
   definition and claim (formal reading, Lean statement, premises, status
-  `text`, `companion`, `unverified` or `refuted`, justification, why an
+  `text`, `companion`, `quoted`, `unverified` or `refuted`, justification, why an
   unverified claim is not verified, whether a derived claim is a standard step,
   and whether the hypotheses of a statement are shown to hold together). Read by the web reader and by
   `scripts/leanify_diagnostics.py`.

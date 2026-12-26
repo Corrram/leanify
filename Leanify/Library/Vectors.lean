@@ -42,7 +42,7 @@ def table : List (Ty × Codes × Codes) := [
   (V ⟶ .real, w!"\\lVert #\\rVert", w!"Leanify.Vectors.norm"),                       -- 8
   (V ⟶ V ⟶ .real, w!"\\langle #1,#2\\rangle", w!"Leanify.Vectors.inner"),            -- 9
   (.real ⟶ V ⟶ .real, w!"#2_{#1}", w!"Leanify.Vectors.coord"),                       -- 10
-  (V ⟶ V ⟶ V, w!"\\times", w!"Leanify.Vectors.cross"),                               -- 11
+  (V ⟶ V ⟶ V, w!"#1\\times #2", w!"Leanify.Vectors.cross"),                               -- 11
   (.real ⟶ V, w!"0_{#}", w!"Leanify.Vectors.zero"),                                  -- 12
   (.real ⟶ .real ⟶ V, w!"e_{#1}^{(#2)}", w!"Leanify.Vectors.basis"),                 -- 13
   (V ⟶ V ⟶ .real, w!"\\angle(#1,#2)", w!"Leanify.Vectors.angle"),                    -- 14

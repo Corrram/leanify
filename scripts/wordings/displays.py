@@ -7,7 +7,7 @@ another way (`$A$ if and only if \\[B\\quad\\text{if }C.\\]`), the reader has tw
 
 import itertools
 
-from .connectives import ATOMS, CTX, judge, place
+from .connectives import ATOMS, judged, place
 from .groupings import JOINTS, Open, Unsure, expected, meaning, sentence
 
 
@@ -63,7 +63,7 @@ def meanings(pos, names, js, i, j):
 
 
 def sentences():
-    """(the pattern of the sentence, the theorem, its meanings; none: it has to be refused)"""
+    """(the pattern of the sentence, the theorem, its meanings; none: it has to be refused; `None`: the test does not know them)"""
     seen = set()
     for n in (3, 4):
         names = list("ABCD"[:n])
@@ -75,14 +75,12 @@ def sentences():
                     try:
                         ms = meanings(pos, names, js, i, j)
                     except Unsure:
-                        continue
+                        ms = None
                     text = inside(place(pos, displayed(names, js, i, j)))
                     if text not in seen:
                         seen.add(text)
                         yield sentence(names, js, None), text, ms
 
 
-def test(read, every=1):
-    cases = list(sentences())[::every]
-    for (pat, text, ms), r in zip(cases, read([c[1] for c in cases])):
-        yield (judge(pat, ms, r["claims"]) if r["read"] else "unread"), text[len(CTX) :], r["claims"]
+def test(read, part=slice(None)):
+    yield from judged(read, list(sentences())[part])

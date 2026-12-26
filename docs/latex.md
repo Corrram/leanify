@@ -34,7 +34,16 @@ to prove):
   several variables at once: `(z,s)\mapsto z\,s`. The arguments of a definition keep
   their types;
 * a conclusion that is a long conjunction of equations has one equation to a line,
-  after the binders and hypotheses (`\begin{array}{l}`).
+  after the binders and hypotheses (`\begin{array}{l}`);
+* `A\Rightarrow (B\Rightarrow C)` is written `A\land B\Rightarrow C`, since a row of arrows
+  can also mean that `A` implies `B` and `B` implies `C`. Parentheses say how the rest is
+  grouped: `A\lor (B\land C)`, `A\Leftrightarrow (B\Rightarrow C)`, `(\sum_{k=1}^{n}k)+1`;
+* a notion of a type that its arguments do not show has the type as a subscript:
+  `\dim_{K}(V)`, the dimension over the field `K`. A definition says after its value which
+  structures it asks of its types: `(x\in G\mapsto …)\text{ with }\operatorname{Group}(G)`;
+* one symbol stands for one thing: a notion of the vocabulary whose name is a symbol of
+  the article has its Lean name, `\operatorname{Real.exp}`, and a bound variable has a letter
+  that stands in no name of the statement.
 
 | Option | Effect |
 | --- | --- |
@@ -74,13 +83,13 @@ compiler; the first check also builds the checker, which takes a few minutes onc
 
 **Speed.** After the first build the check runs the checker directly, not through
 `lake exe` (which first checks that every module of the project, mathlib's
-included, is built): a compile then costs the check itself, a fraction of a
-second. The executable is used when it is current (newer than the project's
+included, is built): a compile then costs the check itself, seconds for a short
+article. The executable is used when it is current (newer than the project's
 `lake-manifest.json`, or in the Leanify repository newer than the compiler's
 sources); otherwise lake rebuilds and runs it. The check writes the same
 records for the same article, so the later passes of `latexmk` change nothing
-and it stops. With `certify`, the article is compiled to Lean again in about a
-second after an edit, then its proofs are checked, and nothing is rebuilt while
+and it stops. With `certify`, the article is compiled to Lean again after
+an edit, then its proofs are checked, and nothing is rebuilt while
 the status file is newer than the article and its Lean files.
 
 The status file records which version of the article it is of (the MD5 sum of the
