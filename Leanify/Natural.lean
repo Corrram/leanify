@@ -1324,6 +1324,112 @@ def quantifiedSubject (b : Items) : Option (Items × Items) := do
   let v ← (b.drop j).findIdx? (·.isIn verbWords)
   if has [w!"that", w!"which", w!"such", w!"whose", [44]] (b.take (j + v)) then none else some (b.take (j + v), b.drop (j + v))
 
+/-! ### What stands behind two joined statements
+
+`$A$ is equivalent to $B$, which is equivalent to $C$` is a chain like `$A\iff B\iff C$`: every two neighbours are equivalent. `$A$ implies $B$, which is
+equivalent to $C$` states that `$B$` and `$C$` are equivalent. Of the other explanations behind two joined statements (`$A$ implies $B$, that is, $C$`,
+`$A$ if and only if $B$, which means that $C$`), nothing says whether they speak of the last statement or of all that stands before them. -/
+
+/-- `or equivalently`, between two statements that say the same. -/
+def equivalentLinks : List (List Codes) := [ph!", or equivalently ,", ph!", or , equivalently ,", ph!", or equivalently", ph!"or , equivalently ,",
+  ph!"or equivalently ,", ph!"or equivalently", ph!", equivalently ,", ph!"; equivalently ,", ph!", equivalently"]
+
+/-- What an explanation says of the statement before it: another one that says the same (`inserted`: with `or equivalently`), the same statement again,
+or a consequence. -/
+inductive Explains where
+  | same (inserted : Bool)
+  | again
+  | drawn
+
+/-- An explanation of the statement before it, `, which is equivalent to $C$`, `, that is, $C$`, `, which means that $C$`, and what it says. -/
+def explanation (x : Items) : Option (Explains × Items) :=
+  let nouns (r : Items) : Items := (after (statementNouns ++ [ph!"saying that", ph!"the fact that"]) r).getD r
+  let behind (v : List Codes) (y : Items) : Option (Explains × Items) := (afterWords v y).bind fun r => if r.any (·.isM) then some (.same false, nouns r) else none
+  (after equivalentLinks x).map (fun r => (Explains.same true, nouns r)) <|>
+  (after [ph!", that is ,"] x).map (fun r => (Explains.again, r)) <|>
+  (after [ph!", which", ph!", and this", ph!"and this", ph!"; this", ph!", and the latter", ph!"and the latter", ph!", the latter"] x).bind (fun y =>
+    let y := (after insideAdverbs y).getD y
+    behind ph!"is equivalent to" y <|> behind ph!"are equivalent to" y <|>
+      (impliesWords.findSome? fun v => afterVerb [v] y).map (fun r => (Explains.drawn, r))) <|>
+  (after [ph!","] x).bind fun y => ([w!"implying", w!"showing", w!"proving", w!"giving", w!"yielding", w!"establishing", w!"meaning"].findSome? fun v =>
+    afterVerb [v] y).map (fun r => (Explains.drawn, r))
+
+/-- The signs `\iff` and `\implies`, in every spelling: whether the sign is one of equivalence. -/
+def linkSign (t : Tok) : Option Bool :=
+  if [w!"iff", w!"Leftrightarrow", w!"Longleftrightarrow"].any (t == .cmd ·) then some true
+  else if [w!"implies", w!"Rightarrow", w!"Longrightarrow", w!"impliedby", w!"Leftarrow", w!"Longleftarrow"].any (t == .cmd ·) then some false
+  else none
+
+/-- Two joined statements: the first, the second, whether they are equivalent, and whether the words are those of the standard form. -/
+structure Joined where
+  first : Items
+  last : Items
+  same : Bool
+  standard : Bool
+
+/-- `$A$ if and only if $B$`, `$A$ is equivalent to $B$`, `$A$ implies $B$`, `$A\iff B$`, at the last of the links. -/
+def lastJoined (b : Items) : Option Joined :=
+  let nouns (r : Items) : Items := (after statementNouns r).getD r
+  let states (x : Items) : Bool := match nouns x with
+    | [.mt ts] => isStatement ts
+    | x => x.length > 1 && startsClause x && x.any (·.isIn verbWords)
+  match cutLast (iffWords ++ [ph!"is equivalent to", ph!"implies that", ph!"implies"]) b with
+  | some (x, w, y) =>
+    let x := dropCommaEnd x
+    if iffWords.contains w then some ⟨x, nouns y, true, true⟩
+    else if !states x then none
+    else some ⟨nouns x, nouns y, w == ph!"is equivalent to", w != ph!"is equivalent to"⟩
+  | none => match b.getLast? with
+    | some (.mt ts) =>
+      let ts := bodyOf ts
+      let sign (i : Nat) : Option Bool := ((ts[i]?).bind fun t => linkSign t.tok).bind fun e =>
+        if (splitTop (fun t => (linkSign t).isSome) ((ts.drop i))).any (fun x => x.1.isEmpty) && (splitTop (fun t => (linkSign t).isSome) (ts.take (i + 1))).isSome then some e else none
+      ((List.range ts.length).reverse.find? fun i => (sign i).isSome).bind fun i => (sign i).map fun e =>
+        ⟨b.dropLast ++ [fm (posOf b) (ts.take i)], [fm (posOf b) (ts.drop (i + 1))], e, true⟩
+    | _ => none
+
+/-- Whether a condition in words stands at a statement: `$A$ if $B$`, `$A$ whenever $B$`, `$A$ only if $B$`, `$A$ unless $B$`. -/
+def hasCondition (b : Items) : Bool :=
+  let words := conditionWords ++ [ph!"unless", ph!"only if"]
+  match cut iffWords b with
+  | some (x, _, y) => (cut words x).isSome || (cut words y).isSome
+  | none => (cut words b).isSome
+
+def unclearExplained : Codes :=
+  w!"the words behind two joined statements ($A$ if and only if $B$, $A$ implies $B$, $A$ if $B$) that explain or restate (`which is equivalent to`, `that is`, `which means that`) may speak of the last one or of all that stands before them: write a sentence of its own that names what it speaks of ($B$ if and only if $C$)"
+
+def unclearInserted : Codes :=
+  w!"`or equivalently` stands inside a statement here, and the words do not say where that statement goes on: write two sentences ($A$ if and only if $C$. Moreover, $A$ if and only if $B$)"
+
+/-- A statement with `$A$ is equivalent to $B$, which is equivalent to $C$` as `$A$ if and only if $B$, and $B$ if and only if $C$`. An error: an
+explanation behind two joined statements whose words do not say what it speaks of, with the words before it and what it says. -/
+def chained : Nat → Items → Except (Codes × Items × Items) Items
+  | 0, b => .ok b
+  | f + 1, b =>
+    match (List.range b.length).findSome? fun i => if i > 0 && startsClause (b.take i) then (explanation (b.drop i)).map ((b.take i, ·)) else none with
+    | none => .ok b
+    | some (a, how, r) =>
+      let p := posOf r
+      -- (what the explanation says, up to the next one)
+      let r1 := match (List.range r.length).find? fun j => j > 0 && (explanation (r.drop j)).isSome with | some j => r.take j | none => r
+      let linked := (lastJoined r1).isSome
+      let said := a.any fun i => match i with | .mt ts => isStatement ts | _ => false
+      -- (`$A$, which is equivalent to $B$, if and only if $C$`)
+      let broken := (cut ((iffWords ++ [ph!"implies"]).map ([44] :: ·)) r1).isSome
+      match how, lastJoined a with
+      | .same _, some j =>
+        if hasCondition a || linked || !startsClause j.last || !startsClause r1 || has [w!"or", w!"and"] j.first || has [w!"or", w!"and"] j.last then
+          .error (unclearExplained, a, r)
+        else (chained f (j.last ++ say p ph!"if and only if" ++ r)).map fun rest =>
+          (if j.standard then a else j.first ++ say p ph!"if and only if" ++ j.last) ++ say p ph!", and" ++ rest
+      | .same inserted, none =>
+        if hasCondition a || (has [w!"equivalent"] a && said) then .error (unclearExplained, a, r)
+        else if linked && (inserted || broken) then .error (unclearInserted, a, r) else .ok b
+      | .again, some _ => if (cut (iffWords ++ conditionWords) a).isSome || linked then .ok b else .error (unclearExplained, a, r)
+      | .again, none => if has [w!"equivalent"] a && said && !linked then .error (unclearExplained, a, r) else .ok b
+      | .drawn, some _ => .error (unclearExplained, a, r)
+      | .drawn, none => if hasCondition a || (has [w!"equivalent"] a && said) then .error (unclearExplained, a, r) else .ok b
+
 /-- The sentence with the restatement in the place of what it restates, or a restated statement as two claims. Not where the restatement speaks of an object
 that only the words before it introduce. -/
 def restatedStep (c : Ctx) (is : Items) : Step :=
@@ -1512,6 +1618,32 @@ def namedAlone (ts : List PTok) : List (Codes × Bool) :=
     let alone : List Codes := if isSignature ts || (mapName ts).isSome then ls else (parts (b.length + 1) b).flatMap fun p => (listedIn p).getD []
     (ls.filter alone.contains).map fun v => (v, indexed v)
 
+/-- The letters in the subscripts of a formula. -/
+def subscriptLetters (ts : List PTok) : List Codes :=
+  let rec go : Nat → List PTok → List Codes
+    | f + 1, t :: r =>
+      if t.tok != .msym 95 then go f r else
+      match r with
+      | u :: r' => if u.tok == .lbrace then lettersIn [fm 0 (r'.takeWhile (·.tok != .rbrace))] ++ go f r' else (if (symKey u).isEmpty then [] else [symKey u]) ++ go f r'
+      | [] => []
+    | _, _ => []
+  go (ts.length + 1) (bodyOf ts)
+
+/-- Whether a list of letters goes on behind the letters `new` that a phrase introduces (`for all $x$, $y$ and $z$, $A$`): not where the next formula is
+the statement of the sentence or its subject (`for all $x$, $y\ge0$.`, `for all $n\ge3$, $C_n$ is connected`), or has one of the letters as its index. -/
+def listGoesOn (new : List Codes) (r : Items) : Bool :=
+  let sep (i : Item) : Bool := i.isIn [[44], w!"and", w!"or"]
+  let rec run : Nat → Items → List (List PTok) × Items
+    | f + 1, s :: .mt ts :: r =>
+      if sep s && !(namedAlone ts).isEmpty then (match run f r with | (l, rest) => (ts :: l, rest)) else ([], s :: .mt ts :: r)
+    | f + 1, s :: s' :: .mt ts :: r =>
+      if sep s && sep s' && !(namedAlone ts).isEmpty then (match run f r with | (l, rest) => (ts :: l, rest)) else ([], s :: s' :: .mt ts :: r)
+    | _, r => ([], r)
+  let (l, rest) := run (r.length + 1) r
+  let verb : Bool := rest.head?.any (·.isIn verbWords)
+  let l := if verb then l.dropLast else l
+  !l.isEmpty && !(l.head?.any fun ts => (subscriptLetters ts).any new.contains) && (verb || rest.any fun i => match i with | .mt _ => true | _ => false)
+
 /-- The letters that a piece of a sentence introduces (`namedAlone`): its number, whether they hold in the whole sentence (`$s(s+1)\ge0$ for every
 $s>0$`) or from there on, and whether a condition introduces them (`If $s>0$, …`), which may be about a letter in force. -/
 structure New where
@@ -1548,7 +1680,11 @@ def introducedIn (is : Items) : List New :=
         | some (some ws) => ws.getLast?.any plural
         | none => false
       let new := (if binds then namedAlone ts else []) ++ params sign ts
-      let more : Bool := !new.isEmpty && r.head?.any (·.isIn [[44], w!"and", w!"or"])
+      -- (`every integer $n$, $C_n\le4^n$`: one letter, and then the claim)
+      let one : Bool := ((is.take k).reverse.takeWhile fun i => match i with | .mt _ => false | _ => true).any (·.isIn [w!"every", w!"each", w!"a", w!"an"])
+      let more : Bool := !new.isEmpty && match r.head? with
+        | some i => if i.isIn [[44]] then sign || (!one && listGoesOn (new.map (·.1)) r) else i.isIn [w!"and", w!"or"]
+        | none => false
       (if new.isEmpty then [] else [{ place := k, whole, cond, letters := new }]) ++ go (k + 1) none whole cond (sign && more) more false r
     | k, q, whole, cond, sign, list, there, i :: r =>
       let w := i.key
@@ -6010,6 +6146,16 @@ def defines (is : Items) : Bool := has [w!"called", w!"call", w!"say", w!"said",
 /-- Whether the tokens of a sentence define something, in words or with `\coloneqq`. -/
 def definesSomething (toks : List PTok) : Bool := toks.any isDefSign || defines (items toks)
 
+/-- A claim with `chained` at its statement, or the finding about the words that explain it. -/
+def explained (toks : List PTok) : Except Unclear (List PTok) :=
+  let body := sentenceBody toks
+  let is := items body
+  if defines is || is.head?.any (·.isIn [w!"let", w!"suppose", w!"assume", w!"fix", w!"define", w!"set"]) then .ok toks else
+  let (pre, b) := front 4 is
+  match chained 8 b with
+  | .ok b' => .ok (if b' == b then toks else flat (pre ++ b') ++ toks.drop body.length)
+  | .error (msg, a, r) => .error ⟨msg, [flat (pre ++ a) ++ [period (posOf b)], flat (pre ++ r) ++ [period (posOf b)]]⟩
+
 /-- Whether an `or` stands behind the last `either` of a sentence. A step that parts the two loses what `either` joins (`either A if B or C`). -/
 def eitherWhole (is : Items) : Bool := match is.reverse.findIdx? (·.isIn [w!"either"]) with
   | some i => has [w!"or"] (is.drop (is.length - i))
@@ -6018,6 +6164,12 @@ def eitherWhole (is : Items) : Bool := match is.reverse.findIdx? (·.isIn [w!"ei
 /-- The sentences that one step gives, for each step that a sentence has. The steps that only leave
 out words come first. -/
 def steps (c : Ctx) (toks : List PTok) : List (List (List PTok)) :=
+  -- (`$A$ if and only if $B$, which is equivalent to $C$`)
+  let whole : Except Unclear (List PTok) := if c.defining || !(c.inResult || c.inProof) then .ok toks else explained toks
+  match whole with
+  | .error _ => []
+  | .ok linked =>
+  if linked != toks then [[linked]] else
   let body := sentenceBody toks
   let is := items body
   let pos := posOf is
