@@ -1143,7 +1143,7 @@ def diagnostics (V : Vocab) (rel : String) (lines : List (List Nat)) (d : Doc)
           -- (`--definitions`: what the definition says)
           if definitions && !named then
             match d.values[i]? with
-            | some v => out := out ++ [s!"{rel}:{l}:{c}: info: definition of {symbols.getD i s!"g{i}"}: {V.texTypes (v.tex cs gs [])}"]
+            | some v => out := out ++ [s!"{rel}:{l}:{c}: info: definition of {symbols.getD i s!"g{i}"}: {V.definitionTex cs gs i v}"]
             | none => pure ()
           -- (`--defined`: what the definition needs in order to be well defined)
           if defined then
@@ -1330,7 +1330,7 @@ def checkJson (V : Vocab) (path : String) (src : SourceFiles) (d : Doc) (out : L
       ("cites", toJson (c.cites.map Codes.toString)), ("after", toJson (d.unreadBefore c.sent))]
   let defs : List Json := (List.range d.values.length).map fun i =>
     Json.mkObj [("index", toJson i), ("name", toJson (defName d i)), ("symbol", toJson (symbols.getD i "")),
-      ("reading", toJson (V.texTypes (d.values[i]!.tex cs gs [])))]
+      ("reading", toJson (V.definitionTex cs gs i d.values[i]!))]
   let proofs : List Json := d.proofs.map fun p =>
     Json.mkObj [("env", toJson p.env), ("proves", toJson (Codes.toString (provesLabel p.proves))),
       ("complete", toJson (p.complete && !p.steps.isEmpty)), ("steps", toJson p.steps)]

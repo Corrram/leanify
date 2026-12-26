@@ -890,12 +890,14 @@ partial def Tm.texCore (cs gs : PrintNames) (ls : List String) (t : Tm) : String
   | .guard _ e => text e
   -- the least upper (greatest lower) bound of a set, as `\sup` and `\inf` compile
   | .the .real (.and (.all .real (.imp p (.le (.loc 0) (.loc 1))))
-      (.all .real (.imp (.all .real (.imp _ (.le (.loc 0) (.loc 1)))) (.le (.loc 1) (.loc 0))))) =>
+      (.all .real (.imp (.all .real (.imp q (.le (.loc 0) (.loc 1)))) (.le (.loc 1) (.loc 0))))) =>
     let v := gs.var ls.length
+    if !sameSet p q then described t else
     "\\sup\\{" ++ v ++ "\\in \\mathbb{R} : " ++ p.texCore cs gs (v :: "\\_" :: ls) ++ "\\}"
   | .the .real (.and (.all .real (.imp p (.le (.loc 1) (.loc 0))))
-      (.all .real (.imp (.all .real (.imp _ (.le (.loc 1) (.loc 0)))) (.le (.loc 0) (.loc 1))))) =>
+      (.all .real (.imp (.all .real (.imp q (.le (.loc 1) (.loc 0)))) (.le (.loc 0) (.loc 1))))) =>
     let v := gs.var ls.length
+    if !sameSet p q then described t else
     "\\inf\\{" ++ v ++ "\\in \\mathbb{R} : " ++ p.texCore cs gs (v :: "\\_" :: ls) ++ "\\}"
   -- a (partial) derivative: `\frac{d}{ds} f(s,y)|_{s=x}`
   | .the .real (.app (.app (.app (.app (.prim .hasDerivWithin) (.lam _ _ body)) (.lam _ _ .tt)) x) (.loc 0)) =>
@@ -928,9 +930,15 @@ partial def Tm.texCore (cs gs : PrintNames) (ls : List String) (t : Tm) : String
     let v := gs.var (ls.length + 1)
     "\\tfrac{\\mathrm{d}}{\\mathrm{d}" ++ v ++ "}" ++ derived body (v :: z :: ls) ++
       "\\big|_{" ++ v ++ "=" ++ x.texCore cs gs (z :: ls) ++ "}^{" ++ (Tm.app dom (.loc 0)).texCore cs gs (v :: z :: ls) ++ "}"
-  | .the t b => let v := gs.var ls.length
-    "\\iota " ++ v ++ "\\in " ++ t.tex ++ ".\\ " ++ b.texCore cs gs (v :: ls)
+  | .the .. => described t
 where
+  /-- `the x with P(x)`, `\iota x\in T.\ P(x)`. -/
+  described (t : Tm) : String :=
+    match t with
+    | .the ty b => let v := gs.var ls.length; "\\iota " ++ v ++ "\\in " ++ ty.tex ++ ".\\ " ++ b.texCore cs gs (v :: ls)
+    | _ => t.texCore cs gs ls
+  /-- Whether the two conditions of a least upper bound name one set: `p` under the bound, `q` under a second one. -/
+  sameSet (p q : Tm) : Bool := !Compile.occursLoc 1 p && q == Tm.shift 1 1 p
   /-- Whether the article defines a symbol that is printed as the notation `n` of the language. -/
   shadowed (n : String) : Bool := gs.keys.contains (nameKey n)
   primTex (p : Prim) : String :=
@@ -1183,6 +1191,37 @@ def Tm.bindsType : Tm → Bool
   | .all _ b | .ex _ b | .the _ b => bindsType b
   | _ => false
 
+/-- The term without what says nothing: the condition `\top` beside another one or in front of a statement, and the exponent 1. -/
+def Tm.plain : Tm → Tm
+  | .and p q => match p.plain, q.plain with
+    | .tt, q => q
+    | p, .tt => p
+    | p, q => .and p q
+  | .imp p q => match p.plain with
+    | .tt => q.plain
+    | p => .imp p q.plain
+  | .powNat x n => if n == 1 then x.plain else .powNat x.plain n
+  | .app f x => .app f.plain x.plain
+  | .lam t d b => .lam t d.plain b.plain
+  | .add x y => .add x.plain y.plain
+  | .sub x y => .sub x.plain y.plain
+  | .mul x y => .mul x.plain y.plain
+  | .div x y => .div x.plain y.plain
+  | .neg x => .neg x.plain
+  | .abs x => .abs x.plain
+  | .cases c v r => .cases c.plain v.plain r.plain
+  | .eq x y => .eq x.plain y.plain
+  | .lt x y => .lt x.plain y.plain
+  | .le x y => .le x.plain y.plain
+  | .not p => .not p.plain
+  | .or p q => .or p.plain q.plain
+  | .iff p q => .iff p.plain q.plain
+  | .all t b => .all t b.plain
+  | .ex t b => .ex t b.plain
+  | .the t b => .the t b.plain
+  | .guard c e => .guard c e.plain
+  | t => t
+
 /-- The constants of the vocabulary in a term, with their types. -/
 def Tm.constUses : Tm → List (Nat × List Ty)
   | .const i => [(i, [])]
@@ -1205,6 +1244,7 @@ def leanTex (n : String) : String :=
 so that a letter stands for one thing. Two notions do not share a name: a constant of the vocabulary with the name of a definition of the
 article, and the second of two definitions with one name, has its Lean name. (A notion that the article declares has none.) -/
 def Tm.tex (cs gs : PrintNames) (ls : List String) (t : Tm) : String :=
+  let t := t.plain
   let globs := t.globs.eraseDups
   let uses := t.constUses.eraseDups
   let consts := (uses.map (·.1)).eraseDups
@@ -1215,8 +1255,9 @@ def Tm.tex (cs gs : PrintNames) (ls : List String) (t : Tm) : String :=
     if is.isEmpty then N else { N with name := fun i => if is.contains i then leanTex (N.lean i) else N.name i }
   let several := consts.filter fun i => (uses.filter (·.1 == i)).length > 1
   let cs := { rename cs taken with several }
-  let letters := ((globs.map gs.name ++ consts.map cs.name).flatMap fun n => nameLetters (nameParts n)).eraseDups
   let types := t.bindsType
+  let letters := (((globs.map gs.name ++ consts.map cs.name).flatMap fun n => nameLetters (nameParts n)) ++
+    (if types then [] else gs.letters)).eraseDups
   let free (v : String) : Bool := !letters.contains v && !(types && letters.contains (typeName v))
   let gs := { rename gs twice with
     vars := varNames.filter free, more := (["v", "u", "r", "h"].find? (!letters.contains ·)).getD "v" }
@@ -1236,6 +1277,13 @@ def Vocab.printNames (V : Vocab) : PrintNames :=
   { name := fun i => names.getD i s!"c_{i}", type := fun i => types.getD i .prop, needs := V.needs
     lean := fun i => Codes.toString (leans.getD i [])
     made := V.tycons.zipIdx.filterMap fun (c, k) => if madeTypes.contains (Codes.toString c.lean) then some k else none }
+
+/-- The reading of definition `i` of the article, with the classes that it asks of the types of the text:
+`(x\in G\mapsto …)\text{ with }\operatorname{Group}(G)`. -/
+def Vocab.definitionTex (V : Vocab) (cs gs : PrintNames) (i : Nat) (v : Tm) : String :=
+  let needs := (V.globNeeds.lookup i).getD []
+  V.texTypes (v.tex cs gs [] ++ if needs.isEmpty then "" else
+    "\\text{ with }" ++ "\\land ".intercalate (needs.map fun c => (Tm.inst c).tex cs gs []))
 
 /-- A phrase as text: words separated by spaces, hyphens joined (`left-tail`). -/
 def phraseText (ws : List Codes) : String :=
@@ -1374,11 +1422,30 @@ def defName (d : Doc) (i : Nat) : String :=
   -- a symbol whose name the commands use for themselves (`G`) gets a suffix
   if isReservedName n then n ++ "Def" else n
 
+/-- A type of the text by its key: its letter, or the formula that has made it: `A` for the elements of a subset `A` (`\@SA`), `X\times Y` for the
+product (`\@PX\times Y`), `G/N` for the quotient (`\@QGN`). -/
+def typeKeyTex (key : Codes) : String :=
+  match key with
+  | 92 :: 64 :: kind :: r =>
+    let s := match kind, r.reverse with
+      -- (a quotient: by a letter, or by a relation, whose key ends with `~`)
+      | 81, 126 :: n :: g => Codes.toString g.reverse ++ "/" ++ by_ n
+      | 81, n :: g => Codes.toString g.reverse ++ "/" ++ by_ n
+      | 79, _ => Codes.toString r ++ "^{\\mathrm{op}}"
+      | 85, _ => "\\bigsqcup " ++ Codes.toString r
+      | _, _ => Codes.toString r
+    ["\\@S", "\\@P", "\\@T", "\\@V", "\\@W", "\\@B", "\\@I"].foldl (fun s m => s.replace m "") s
+  | _ => Codes.toString key
+where
+  by_ (n : Nat) : String := match Notation.symOfCode n with
+    | some c => "{\\" ++ Codes.toString c ++ "}"
+    | none => String.singleton (Char.ofNat n)
+
 /-- The definitions of the article as the readings print them. -/
 def Doc.printNames (d : Doc) : PrintNames :=
   let names := d.placedNames.toArray
   let types := (d.globs.map (·.ty)).toArray
   { name := fun i => names.getD i s!"g_\{{i}}", type := fun i => types.getD i .prop, lean := defName d
-    keys := names.toList.map nameKey, letters := d.tyVars.map fun e => Codes.toString e.1 }
+    keys := names.toList.map nameKey, letters := d.tyVars.map fun e => typeKeyTex e.1 }
 
 end Leanify
