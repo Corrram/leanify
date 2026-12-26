@@ -898,6 +898,13 @@ srcDir = "tests"
 globs = ["NaturalWordings.+"]
 
 [[lean_lib]]
+# Sequences by first values and a step or a formula, their index in later sentences, and ranges behind
+# several definitions.
+name = "NaturalSequences"
+srcDir = "tests"
+globs = ["NaturalSequences.+"]
+
+[[lean_lib]]
 # The same for definitions, with properties of sequences and words that the article defines in
 # sentences that are not read.
 name = "NaturalDefinitions"
