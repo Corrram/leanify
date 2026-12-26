@@ -1020,17 +1020,27 @@ def visiblyNoInteger (t : Tm) : Bool :=
   visiblyIrrational t || (figure t).any fun (a, b) => a % b != 0
 
 /-- Whether a term says of several numbers together that they are integers, one of which is visibly none: the condition of `a multiple of $2\pi$`, of
-`$x\equiv y\pmod{2\pi}$` and of `$\frac12$ divides $x$`, which no number fulfils. -/
-def dividesByNoInteger : Tm → Bool
-  | .and p q =>
-    let ints := (Tm.conjuncts p ++ Tm.conjuncts q).filterMap fun c => match c with | .app (.prim .isInt) t => some t | _ => none
-    (ints.length ≥ 2 && ints.any visiblyNoInteger) || dividesByNoInteger p || dividesByNoInteger q
-  | .app f x | .or f x | .imp f x | .iff f x | .guard f x | .add f x | .sub f x | .mul f x | .div f x | .eq f x | .lt f x | .le f x =>
-    dividesByNoInteger f || dividesByNoInteger x
-  | .lam _ d b => dividesByNoInteger d || dividesByNoInteger b
-  | .cases c v r => dividesByNoInteger c || dividesByNoInteger v || dividesByNoInteger r
-  | .neg x | .abs x | .powNat x _ | .not x | .all _ x | .ex _ x | .the _ x => dividesByNoInteger x
-  | _ => false
+`$x\equiv y\pmod{2\pi}$` and of `$\frac12$ divides $x$`, which no number fulfils. The numbers are those that the text gives, the arguments of the phrases:
+`env` has the values of the bound letters where the term gives them, `args` the arguments that the term is applied to. (A phrase whose own words ask whether
+`$\frac y4$ is an integer`, of a leap year `y`, says nothing wrong at `y=2026`.) -/
+def dividesByNoInteger : List (Option Tm) → List (Option Tm) → Tm → Bool
+  | env, _, .and p q =>
+    let ints : List (Option Tm) := (Tm.conjuncts p ++ Tm.conjuncts q).filterMap fun c => match c with
+      | .app (.prim .isInt) (.loc k) => some ((env[k]?).getD none)
+      | .app (.prim .isInt) t => some (some t)
+      | _ => none
+    (ints.length ≥ 2 && ints.any fun t => t.any visiblyNoInteger) || dividesByNoInteger env [] p || dividesByNoInteger env [] q
+  | env, args, .app f x =>
+    let v : Option Tm := match x with | .loc k => (env[k]?).getD none | x => some x
+    dividesByNoInteger env (v :: args) f || dividesByNoInteger env [] x
+  | env, args, .lam _ d b => dividesByNoInteger ((args.head?).getD none :: env) [] d || dividesByNoInteger ((args.head?).getD none :: env) (args.drop 1) b
+  | env, args, .guard f x => dividesByNoInteger env [] f || dividesByNoInteger env args x
+  | env, args, .cases c v r => dividesByNoInteger env [] c || dividesByNoInteger env args v || dividesByNoInteger env args r
+  | env, _, .or f x | env, _, .imp f x | env, _, .iff f x | env, _, .add f x | env, _, .sub f x | env, _, .mul f x | env, _, .div f x | env, _, .eq f x
+  | env, _, .lt f x | env, _, .le f x => dividesByNoInteger env [] f || dividesByNoInteger env [] x
+  | env, _, .neg x | env, _, .abs x | env, _, .powNat x _ | env, _, .not x => dividesByNoInteger env [] x
+  | env, _, .all _ x | env, _, .ex _ x | env, _, .the _ x => dividesByNoInteger (none :: env) [] x
+  | _, _, _ => false
 
 /-- Whether a term says of anything that it is an integer. -/
 def saysInt : Tm → Bool
@@ -1043,7 +1053,7 @@ def saysInt : Tm → Bool
   | _ => false
 
 /-- The same for a term as it is made, with the phrases of the vocabulary still applied to their arguments. -/
-def speaksOfNoInteger (t : Tm) : Bool := saysInt t && dividesByNoInteger (betaDeep 64 t)
+def speaksOfNoInteger (t : Tm) : Bool := saysInt t && dividesByNoInteger [] [] t
 
 def noIntegerText : Codes :=
   w!"multiples, divisors and congruences are about integers here, and a number with $\\pi$, $e$, a root or a fraction is none: " ++

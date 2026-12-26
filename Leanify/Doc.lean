@@ -14572,7 +14572,12 @@ def signIssue (toks : List PTok) : M (Bool × Option Codes) := do
 /-- The letters that a binder names, as a scope: an object of a noun phrase may be a map. -/
 def scopeOfBind (b : Bind) : Scope :=
   let one (b : Bind) : Scope := match b with
-    | .noun np => (npOwn np).map (·, Ty.fn .real .real)
+    -- (`real numbers $a$ and $b$`; else a function, or an object of the vocabulary)
+    | .noun np =>
+      let ws := wordsOf np
+      let isNumber : Bool := ws.any Natural.numberNouns.contains && !ws.any [w!"function", w!"functions", w!"map", w!"maps", w!"sequence", w!"sequences", w!"set",
+        w!"sets"].contains
+      (npOwn np).map (·, if isNumber then Ty.real else Ty.fn .real .real)
     | .ifCond φ => (freeIds 64 [] φ).map (·, Ty.real)
     | b => (lettersOfBind b).map (·, Ty.real)
   match b with
@@ -22204,7 +22209,7 @@ def fixedSignOf (ts : List PTok) : Option (Codes × List Tok) :=
 
 /-- Whether the right side `r` gives the sign `sign` of the letters `args` its usual meaning: `|x|` as `\max\{x,-x\}`, as `\sqrt{x^2}`, as `x` for
 `x\ge0` and `-x` for `x<0`; `\max(a,b)` as `\frac{a+b+|a-b|}2`. -/
-def usualMeaning (sign : Codes) (args : List Tok) (r : List PTok) : Bool :=
+def asUsual (sign : Codes) (args : List Tok) (r : List PTok) : Bool :=
   let r := (r.map (·.tok)).filter fun t => ![Tok.lbrace, .rbrace, .cmd w!"left", .cmd w!"right", .cmd w!",", .cmd w!"bigl", .cmd w!"bigr"].contains t
   let flat (ts : List Tok) : List Tok := ts.map fun t => if t == .csym 123 then .msym 40 else if t == .csym 125 then .msym 41 else
     if [Tok.cmd w!"leq", .cmd w!"leqslant"].contains t then .cmd w!"le" else if [Tok.cmd w!"geq", .cmd w!"geqslant"].contains t then .cmd w!"ge" else
@@ -22262,7 +22267,7 @@ def ownSigns (ts : List PTok) : List Codes :=
       let said : Bool := (is.take k).getLast?.any (·.isIn [w!"let", w!"set", w!"put", w!"define", w!"write", w!"denote"])
       (match Flex.splitTop isDef (Natural.bodyOf f) with
         | some (l, e, r) => (fixedSignOf l).bind fun (sign, args) =>
-          if (said || e.tok == .cmd w!"coloneqq" || l.getLast?.any (·.tok == .msym 58)) && args.all numbers.contains && !usualMeaning sign args r then some sign else none
+          if (said || e.tok == .cmd w!"coloneqq" || l.getLast?.any (·.tok == .msym 58)) && args.all numbers.contains && !asUsual sign args r then some sign else none
         | none => (fixedSignOf (Natural.bodyOf f)).bind fun (sign, args) =>
           -- (`write $a\mid b$ if $a<b$`: a condition about the two letters alone)
           let cond : Bool := (is[k + 1]?).any (·.isIn [w!"if", w!"when", w!"whenever"]) && match is[k + 2]? with
