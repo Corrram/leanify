@@ -9,6 +9,8 @@ The tests are modules of scripts/wordings:
     connectives   statements made of statements: the readings are evaluated in small models
     groupings     three and four statements with every joining word, `either`, and commas: which of them belong together
     phrases       noun phrases as subjects: the readings are evaluated in small models
+    descriptions  an object given by a description with a condition (`the smallest positive integer with …`): the value of the definition and
+                  the claims are evaluated in small models
     quantifiers   quantifier phrases, against their plain forms
     orders        two quantifiers in one statement hold in the order of its words
     seconds       a second statement that does not name the object of the first one is not about it (`…, and $B$ is empty`)
@@ -49,6 +51,7 @@ TESTS = [
     "connectives",
     "groupings",
     "phrases",
+    "descriptions",
     "quantifiers",
     "orders",
     "seconds",
