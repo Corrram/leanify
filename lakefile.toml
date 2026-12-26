@@ -953,6 +953,13 @@ srcDir = "tests"
 globs = ["NaturalRefused.+"]
 
 [[lean_lib]]
+# How far a word reaches inside one sentence: `not`, `and`, `or`, a range, a condition, an exponent;
+# what is read, and what gets a finding because it has two meanings.
+name = "NaturalScope"
+srcDir = "tests"
+globs = ["NaturalScope.+"]
+
+[[lean_lib]]
 # The object of a kind, clauses behind a new object, classes with two descriptions, products of ideals, numerals of a ring.
 name = "NaturalDescribed"
 srcDir = "tests"

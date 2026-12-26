@@ -10619,9 +10619,22 @@ def dropBothAfterIs : Nat → List Chunk → List Chunk
     | c :: rest => c :: dropBothAfterIs f rest
     | [] => []
 
+/-- Whether `or` or `if and only if` stands in the same clause as the place `k`: up to the next comma without such a word behind it, `then`, `that` or `if` on both sides. -/
+def otherLinkNear (cs : List Chunk) (k : Nat) : Bool :=
+  let word (i : Nat) : Codes := match (cs[i]? : Option Chunk) with | some (.w w) => w | _ => []
+  let equiv (i : Nat) : Bool := word i == w!"iff" || (word i == w!"if" && word (i + 1) == w!"and" && word (i + 2) == w!"only") ||
+    (word i == w!"if" && word (i - 1) == w!"only")
+  let links (i : Nat) : Bool := word i == w!"or" || equiv i
+  let next (i : Nat) : Bool := links (i + 1) || ([w!"if", w!"only", w!"exactly", w!"precisely"].contains (word (i + 1)) && links (i + 2))
+  let stops (i : Nat) : Bool := (match (cs[i]? : Option Chunk) with | some (.p p) => p != 45 && !(p == 44 && next i) | _ => false) ||
+    [w!"then", w!"that", w!"whenever", w!"unless", w!"when", w!"where"].contains (word i) || (word i == w!"if" && !equiv i)
+  let after := ((List.range (cs.length - k)).map (k + ·)).takeWhile fun i => !stops i
+  let before := (List.range k).reverse.takeWhile fun i => !stops i
+  (after ++ before).any links
+
 /-- `$f$ is continuous and not differentiable at $0$` as `$f$ is continuous and $f$ is not
 differentiable at $0$`: the subject again before the negated part (one subject, one verb before
-`and not`). -/
+`and not`). Not next to `or` and `if and only if`, which would join one of the two alone (`$n>7$ or $n$ is even and not prime`). -/
 def andNotSubj (cs : List Chunk) : List Chunk := Id.run do
   let isW (c : Option Chunk) (w : Codes) : Bool := match c with | some (.w v) => v == w | _ => false
   let some i := (List.range cs.length).find? (fun i => (match cs[i]? with | some (.m _) => true | _ => false) && isW cs[i + 1]? w!"is")
@@ -10638,7 +10651,7 @@ def andNotSubj (cs : List Chunk) : List Chunk := Id.run do
   if before.isEmpty || before.any (fun c => match c with
       | .w w => [w!"is", w!"are", w!"if", w!"then", w!"and", w!"or", w!"not", w!"for", w!"such"].contains w
       | .p 44 => true
-      | _ => false) then return cs
+      | _ => false) || otherLinkNear cs (i + 2 + j) then return cs
   return cs.take (i + 2) ++ before ++ [.w w!"and"] ++ subjWords ++ [subjC, .w w!"is"] ++ rest.drop (j + 1)
 
 /-- `continuous but not differentiable at $0$` as `continuous and not differentiable at $0$`,
@@ -10941,6 +10954,29 @@ def twoOp (op : Codes) (x y : Codes) : Option (List MTok) :=
   else if op == w!"difference" then some [.id x, .sym 45, .id y]
   else if op == w!"composition" then some [.id x, .cmd w!"circ", .id y]
   else none
+
+/-- The words before `is`, cut in front of its subject: `Then $n>3$, and` and `$n$` for `Then $n>3$ and $n$ is even or odd`. What a conjunction joins to a statement, and what
+stands behind `then`, `if` or `since`, is a statement of its own; `the sum of $a$ and $b$` is one subject. -/
+def lastSubject (cs : List Chunk) : List Chunk × List Chunk :=
+  let isWord (ws : List Codes) (ch : Chunk) : Bool := match ch with | .w w => ws.contains w | _ => false
+  let states (a : List Chunk) : Bool :=
+    let verb := a.any (isWord [w!"are", w!"has", w!"have", w!"holds", w!"hold", w!"exists", w!"exist", w!"converges", w!"diverges", w!"divides", w!"satisfies", w!"contains",
+      w!"vanishes", w!"equals", w!"admits", w!"belongs", w!"lies"])
+    let a := a.dropWhile (isWord [w!"hence", w!"thus", w!"so", w!"moreover", w!"therefore", w!"also"])
+    -- (`every integer $n>3$ and …`: a noun phrase)
+    verb || (!a.head?.any (isWord [w!"every", w!"each", w!"any", w!"all", w!"the", w!"a", w!"an", w!"some", w!"no", w!"both"]) && a.any fun ch => match ch with
+      | .m ts => (match Math.parseFormula ts with | some (.chain ..) => true | _ => false)
+      | _ => false)
+  let start := (List.range cs.length).foldl (fun s k => match cs[k]? with
+    | some ch =>
+      if isWord [w!"then", w!"if", w!"iff", w!"whenever", w!"when", w!"unless", w!"provided", w!"because", w!"since", w!"implies"] ch then k + 1
+      else if (isWord [w!"and", w!"or", w!"but"] ch || (match ch with | .p 44 => true | _ => false)) && ((s == k && s > 0) || states ((cs.take k).drop s)) then k + 1 else s
+    | none => s) 0
+  let front := cs.take start
+  let front := match front.reverse with
+    | .w w :: r => if w == w!"and" && !(r.head?.any fun ch => match ch with | .p 44 => true | _ => false) then r.reverse ++ [.p 44, .w w] else front
+    | _ => front
+  (front, cs.drop start)
 
 /-- One step of reading nested indefinites and the idioms around them, as sentences with
 more variables. An indefinite inside `every`, `let` or `the` is universal: its object is one
@@ -11382,7 +11418,8 @@ def nestedIndef (avoid : List Codes) (generic : Bool) (cs : List Chunk) : Option
         | none => ([], cs)
       | _ => ([], cs)
     let i ← cs.findIdx? fun ch => match ch with | .w w => w == w!"is" | _ => false
-    let subj := cs.take i
+    let (front, subj) := lastSubject (cs.take i)
+    let pre := pre ++ front
     if subj.isEmpty then none
     let r := cs.drop (i + 1)
     let r := (kw [w!"either"] r).getD r
@@ -11423,7 +11460,10 @@ def nestedIndef (avoid : List Codes) (generic : Bool) (cs : List Chunk) : Option
         | none => ([], cs)
       | _ => ([], cs)
     let i ← cs.findIdx? fun ch => match ch with | .w w => w == w!"is" || w == w!"are" | _ => false
-    let subj := cs.take i
+    let (front, subj) := lastSubject (cs.take i)
+    -- (`$n>3$ or $n$ is neither even nor prime`: `and` would join the first two)
+    if front.any fun ch => match ch with | .w w => w == w!"or" | _ => false then none
+    let pre := pre ++ front
     let verb := cs[i]?.getD (.w w!"is")
     if subj.isEmpty then none
     let r ← kw [w!"neither"] (cs.drop (i + 1))

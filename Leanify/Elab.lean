@@ -329,6 +329,10 @@ structure ItemState where
   renewed : List (Nat × Codes × Option BindInfo) := []
   boundIn : List (Nat × Codes) := []
   ofText : List Codes := []
+  /-- In front of the item: the letters with two ranges, those that stay bound as the index of a definition, and the arguments that only an assumption names (`St`). -/
+  twofold : List (Nat × Codes × Nat) := []
+  ofDefs : List (Nat × Codes × Nat) := []
+  openArguments : List (Nat × Codes × List Codes) := []
   /-- In front of the item: the letters in force there, and the number of the definitions so far. -/
   names : List Codes := []
   globs : Nat := 0
@@ -4726,9 +4730,10 @@ def aroundOf (st : St) (t : Ty) : Nat → Origin → Option Around
         let signed (l : List Codes) : Bool := said (rest.take 1) l && said rest [w!"real", w!"reals", w!"numbers"] && !said rest [w!"rational", w!"irrational"] && !whole
         -- (`the set of even integers` is this set itself, and lies in the integers)
         if named then (if whole then some { text := w!"$\\mathbb{Z}$", formula := some w!"\\mathbb{Z}", closed := true, scattered := true } else none) else
+        -- (`a set of positive real numbers` is one of real numbers: `open` and `closed` are meant in the line)
+        let sign := signed [w!"positive", w!"negative", w!"nonnegative", w!"nonpositive"]
         some { text := w!"the set of " ++ (rest.intersperse [32]).flatten
-               closed := whole || signed [w!"nonnegative", w!"nonpositive"], opened := signed [w!"positive", w!"negative"]
-               interval := signed [w!"positive", w!"negative", w!"nonnegative", w!"nonpositive"], scattered := whole || said rest [w!"rational", w!"rationals"]
+               closed := whole || sign, opened := sign, interval := sign, scattered := whole || said rest [w!"rational", w!"rationals"]
                dense := [w!"rational", w!"rationals", w!"irrational"].contains (rest.headD []) && rest.length ≤ 2 }
 
 /-- The numbers of which a set of the article consists by its definition: `\mathbb{N}` for `$A=\{n\in\mathbb{N}:…\}$`. -/
@@ -4757,7 +4762,8 @@ def sameTopology (a : Around) (s : Codes) : Option Bool :=
   else if [w!"closed", w!"perfect", w!"closure of", w!"set of limit points of", w!"set of accumulation points of", w!"derived set of"].contains s then some a.closed
   else if s == w!"nowhere dense" then some (a.opened || a.interval)
   else if s == w!"dense" then some a.dense
-  else if [w!"boundary of", w!"frontier of", w!"complement of", w!"meagre", w!"meager", w!"clopen", w!"locally closed"].contains s then some false
+  else if [w!"boundary of", w!"frontier of", w!"clopen", w!"locally closed", w!"meagre", w!"meager"].contains s then some (a.opened && a.closed)
+  else if s == w!"complement of" then some false
   else none
 
 /-- What is said of a set by its number of elements alone. -/
@@ -4817,7 +4823,8 @@ def setLetters : Nat → MT → List Codes
 def wholeName (t : Ty) : M Codes := do
   if t == .real then return w!"\\mathbb{R}"
   let n ← tyName t
-  pure (if n.head? == some 36 && n.getLast? == some 36 then (n.drop 1).dropLast else w!"X")
+  let n := if n.head? == some 36 && n.getLast? == some 36 then (n.drop 1).dropLast else w!"X"
+  pure (if n == w!"\\mathrm{Vec}" then w!"\\mathbb{R}^n" else n)
 
 /-- Notions of the subsets of a structure that are taken in the structure, of a set in a part of it. -/
 def structureNotions : List Codes := [w!"normalizer of", w!"centralizer of", w!"additive centralizer of", w!"commutant of", w!"commensurator of", w!"normal closure of", w!"normal core of", w!"annihilator of"]
@@ -4826,11 +4833,35 @@ def structureNotions : List Codes := [w!"normalizer of", w!"centralizer of", w!"
 def ofVertexText (v s : Codes) : Codes :=
   w!"$" ++ v ++ w!"$ is a vertex of a graph, and the words `the " ++ s ++ w!"` without the graph are read of numbers: say it with the graph (the degree of $v$ in $G$)"
 
+/-- The type of the argument `i` of a notion of the type `t`. -/
+def argType : Nat → Ty → Option Ty
+  | 0, .fn a _ => some a
+  | i + 1, .fn _ b => argType i b
+  | _, _ => none
+
+/-- Whether the value of a notion does not look at its argument `i`: `the exponent of $G$` is that of the group whose elements are those of `G`. Not for
+a numeral: `the identity element of $H$` is that of the group around `H`. -/
+def ignoresArg : Nat → Tm → Bool
+  | 0, .lam _ d b => d == .tt && !(match b with | .num _ | .numAt _ _ => true | _ => false) && Tm.subst (.num 0) 0 b == Tm.subst (.num 1) 0 b
+  | i + 1, .lam _ _ b => ignoresArg i b
+  | _, _ => false
+
+/-- The finding about words that the vocabulary has for a whole structure only, said of a part `x` of one. -/
+def wholeOnlyText (words x : Codes) : Codes :=
+  w!"`" ++ words ++ w!"` is read of a whole structure only, and " ++ x ++ w!" is a part of one: introduce " ++ x ++ w!" as a structure of its own, or state the property in formulas"
+
 /-- A notion of the vocabulary (`the closure of $A$`, `the complement of $A$`) at a set that the text has put into another one, where the notion is not the same there
-and in the whole line or structure; and `the degree of $v$` of a vertex, or of a number: a finding. -/
+and in the whole line or structure; a notion of a whole structure (`the least element of $P$`) at a part of it; and `the degree of $v$` of a vertex, or of a number: a finding. -/
 def insideArgs (p : Phrase) (args : List (MT × Tm × Ty)) : M Unit := do
   let st ← get
   let s := saidWords p
+  for ((m, a, ty), i) in args.zip (List.range args.length) do
+    let part : Bool := match a, ty with
+      | .lam _ .tt .tt, _ => false
+      | _, .fn t .prop => t.bound
+      | _, _ => false
+    if part && st.vocab.notions.any (fun n => n.name == p && argType i n.ty == some ty && ignoresArg i n.value) then
+      fail E.stop (wholeOnlyText (if s.drop (s.length - 3) == w!" of" then s.take (s.length - 3) else s) (match shortText 16 m with | some x => [36] ++ x ++ [36] | none => w!"the set behind it"))
   let inGraph : Bool := [w!"degree of", w!"order of"].contains s || st.vocab.notions.any (·.name == p ++ [.w w!"in", .v])
   for (m, _, ty) in args do
     match m, ty with
