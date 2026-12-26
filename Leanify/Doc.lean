@@ -4093,6 +4093,15 @@ def binderDomain (vs : List Codes) (d : MT) (sc : Scope := []) : M (Ty × Option
   -- (`for all $x\in A$ and $B$` after `Let $B$ be a set of real numbers.`)
   if isAlone && Math.isBareDomain d then
     if let some v := Elab.otherObject (← get) vs then fail E.finding (Elab.otherObjectText v)
+  -- (in the second reading of a sentence, the letters are elements of a type of the article, `Elab.elementType`)
+  if isAlone then
+    if let some k ← Elab.elementType vs then
+      let v := vs.headD []
+      let p : Option Tm ← if Math.isBareDomain d then pure none else do
+        let (q, _) ← Elab.term 100000 ((v, .tvar k) :: sc) none (Elab.boundsOf v d)
+        pure (some (.lam (.tvar k) .tt q))
+      modify fun st => { st with seqs := st.seqs.filter fun e => !vs.contains e.1 }
+      return (.tvar k, p)
   match d with
   | .app (.id s) [lo, hi, d'] =>
     if s != w!"@seq" then domainOf false d sc else do
@@ -8857,6 +8866,8 @@ def nounBindersImplicitN (np : List Chunk) : Nat → Scope → M (List BindInfo)
       let conds := (match list with
         | some lo => (match lengthPred (some lo) with | .lam _ _ p => [p] | _ => [])
         | none => []) ++ conds.eraseDups
+      if let some k ← Elab.elementType [v] then
+        return (⟨v, .tvar k, none⟩ : BindInfo) :: (← nounBindersImplicitN np f ((v, .tvar k) :: outer))
       Elab.newNumber v
       let bs ← nounBindersImplicitN np f ((v, .real) :: outer)
       -- (`a function $f$ with $f(-x)=f(x)$`: the words do not say for which `x`. With a range, `$f(x+h)=f(x)$ for every $x$`, `h` is one number)
@@ -9871,7 +9882,7 @@ def condInfos (φ : MT) (before : List BindInfo) : M (List BindInfo) := do
         set st0
         pure Ty.real
       pure (if Elab.isBase t || Elab.isPredTy t then t else .real)
-    | none => pure .real
+    | none => pure (((← Elab.elementType [v]).map Ty.tvar).getD .real)
   let typed ← free.foldlM (fun (acc : Scope) v => do
     let t ← tyOf (acc ++ outer) v
     pure ((v, t) :: acc)) []
@@ -10123,8 +10134,9 @@ where
         | .sup _ (.app _ [.id a, .id b]) => if a == b then none else some (if h == a then b else a)
         | _ => none
       tryCatch (do
-          let (t, q) ← binderDomain vs d ((h, .real) :: sc)
-          pure (t, q, [(⟨h, .real, kind⟩ : BindInfo)])) fun e2 => do
+          let hty : Ty := ((← Elab.elementType [h]).map Ty.tvar).getD .real
+          let (t, q) ← binderDomain vs d ((h, hty) :: sc)
+          pure (t, q, [(⟨h, hty, if hty == .real then kind else none⟩ : BindInfo)])) fun e2 => do
         let some h2 := other | throw e2
         if !(e2.code == E.undefined || e2.code == E.free) || e2.detail != h2 || sc.any (·.1 == h2) then throw e2
         set st0
@@ -13803,6 +13815,7 @@ def settleLetters : Nat → LetterPlace → Scope → Clause → M (List Codes �
 
 /-- The number that a hypothesis of a result uses and nothing introduces: an integer if its letter is that of an index. -/
 def numberInfo (v : Codes) : M (List BindInfo) := do
+  if let some k ← Elab.elementType [v] then return [⟨v, .tvar k, none⟩]
   Elab.newNumber v
   let st ← get
   let int : Option Tm := if Math.isIndexLetter v && !st.letters.contains v then some (.lam .real .tt (.app (.prim .isInt) (.loc 0))) else none
@@ -16544,7 +16557,7 @@ def clauseTm (c : SentCtx) (sc : Scope) (onVar : Option BindInfo) (lastRhs : Opt
   | .everyIs np names disj => do
     -- (the noun's complement may be a variable of the scope: `every subgroup of $G$`; a noun
     -- of types without a letter, `every boolean ring`: every type with its classes)
-    let b ← match ← kindPhrase? np true with
+    let b ← match ← kindPhrase? np true sc with
       | some b => pure b
       | none => nounPhrase np sc
     -- (`every subgroup of $G$`: the object has no name, but the scope needs one)
@@ -17847,6 +17860,28 @@ def oldAndNew (c : SentCtx) (b : Bind) (before : List Bind := []) : M (Option (L
   let again := old.filter fun b => !(lettersOfBind b).any mine && (lettersOfBind b).any fun v => others.contains v || ofIf v
   pure (if again.length == old.length then none else some ([], again ++ new))
 
+/-- The letters that the text of a claim names and that the claim does not bind itself: those of its formulas and its phrases, and of what its own
+binders say. -/
+def lettersSaid (cl : CClause) : List Codes :=
+  let own := cl.binds.flatMap lettersOfBind
+  ((boundAround 16 cl.clause).flatMap (fun (vs, m) => freeIds 64 (vs ++ own) m) ++
+    (cl.binds.flatMap bindFormulas).flatMap (freeIds 64 own)).eraseDups
+
+/-- A letter that a claim names (`said`) and that one of the binders `bs` introduces with a condition, where neither the claim `p` nor the condition of
+a later binder is about it: the reading has lost the condition. -/
+def lostLetter (said : List Codes) (bs : List BindInfo) (p : Tm) : Option Codes :=
+  let n := bs.length
+  let conditioned (b : BindInfo) : Bool := match b.ty, b.pred with
+    | .kind _, _ | _, none | _, some (.lam _ .tt .tt) => false
+    | _, _ => true
+  (bs.zipIdx.find? fun (b, i) => said.contains b.name && conditioned b && !usesLoc (n - 1 - i) p &&
+    !(bs.zipIdx.any fun (b', j) => i < j && b'.pred.any (usesLoc (j - i)))).map (·.1.name)
+
+/-- The finding about a letter whose condition a reading does not have. -/
+def lostText (v : Codes) : Codes :=
+  let q := w!"$" ++ v ++ w!"$"
+  w!"the claim names " ++ q ++ w!", and it is not read as the " ++ q ++ w!" that the text introduces before it: say in the claim itself what " ++ q ++ w!" is"
+
 /-- The claims of one sentence. `exactly one` takes the following clauses into its scope. -/
 def claimSentenceCore (c : SentCtx) (topic : Topic) (binds : List Bind) (cls : List CClause)
     (builtKept : List Codes := []) : M (List Nat) := do
@@ -18144,10 +18179,16 @@ def claimSentenceCore (c : SentCtx) (topic : Topic) (binds : List Bind) (cls : L
         -- a domain of the clause's binders may use a variable of the result (`for every $v\in[0,s]$`)
         let domFree := (cbDoms.flatMap fun d => freeIds 64 [] d ++ subKeys 64 d).filter fun n => !(stNow.globs.zipIdx.any fun (g, i) => g.key == n && Elab.visibleIn stNow i)
         let inh := usedBinders inherited (free ++ domFree ++ builtKept) (hasElement stNow) (opened := stNow.openBinders)
-        let hasOwn := !cl.binds.isEmpty
+        -- (but it is where it is the only claim, and where it names one of their letters: `If $n\le3$, then every ring with $n$ elements is
+        -- commutative, and every group $G$ of order $n$ is abelian.`)
+        let said := lettersSaid cl
+        let hasOwn := !cl.binds.isEmpty && cls.length > 1 && !bs.any (said.contains ·.name)
         -- (the sentence's binders may depend on any inherited binder)
         let outer := if hasOwn then inh else (if domEnv.isEmpty then inh else inherited) ++ bs ++ onVar.toList
         let cbs := (← bindersInfos cl.binds outer)
+        -- (a letter that the sentence or the result introduces is never another one in the claim, without its condition)
+        let inForce := bs ++ stNow.envBinders
+        if let some v := said.find? fun v => inForce.any (·.name == v) && !outer.any (·.name == v) then fail E.finding (lostText v)
         -- definitions inside the clause (`the mean $G\coloneqq\sqrt{ab}$`) and after it
         -- (`…, where $d\coloneqq …$`), in the scope of its binders
         let k ← inlineClause c (outer ++ cbs) cl.defs k
@@ -18196,6 +18237,11 @@ def claimSentenceCore (c : SentCtx) (topic : Topic) (binds : List Bind) (cls : L
         let some order := placeGenerics gbs (outer ++ cbs ++ ownBs) fixedNames
           | fail E.unsupported
         let p ← clauseTm c (scopeOf (order.map (·.1))) onVar last k
+        let made := (← get).numbersMade
+        if let some (_, v) := (made.take (made.length - stNow.numbersMade.length)).find? fun (e : Nat × Codes) => inForce.any (·.name == e.2) then
+          fail E.finding (lostText v)
+        if gens.isEmpty then
+          if let some v := lostLetter said (outer ++ cbs ++ ownBs) p then fail E.finding (w!"LOST " ++ lostText v)
         -- an inequality about the bound variables is the referent of a later
         -- `equality holds exactly when …`
         match k with
@@ -19381,6 +19427,35 @@ def firstValuesFirst {α : Type} (parts : List (α × Sent)) : List (α × Sent)
       | .constDefs _ ds _ => ds.flatMap definedBy
       | _ => []
     if ms.isEmpty || keys.length != ms.length || behind.isEmpty || (ms.flatMap symbolsOf).any made.contains then out ++ [p] else before ++ [p] ++ behind) []
+
+/-- The choices of some of the letters, without the empty one, the larger ones first. -/
+def someOf (vs : List Codes) : List (List Codes) :=
+  let all : List (List Codes) := vs.foldr (fun v ps => ps.map (v :: ·) ++ ps) [[]]
+  (List.range vs.length).reverse.flatMap fun k => all.filter (·.length == k + 1)
+
+/-- `Let $R$ be a commutative ring. If $xy=0$, then $x=0$ or $y=0$.`: the letters of a sentence that nothing introduces are real numbers
+(`Elab.elementType`), unless the sentence is one about elements of a type of the article as well. It is read again, by `again` in the state
+`before`, with some of them as elements of a type in force or of one that its `claims` name. If that is a statement too, nothing says which of
+the two is meant. (In `If $t>0$, …` beside a group, in `$|G|=n$` and in `$x^n=1$` the letter can only be a number.) -/
+def openLetters (sec : Nat) (before : St) (claims : List Nat) (again : M Unit) : M Unit := do
+  let after ← get
+  let vs := after.lettersMade.eraseDups.reverse
+  if vs.isEmpty || after.asElements.isSome then return
+  let used : List Nat := (claims.filterMap fun i => after.claims[i]?).flatMap fun c => tvarsIn c.body
+  let kinds : List Nat := ((after.envBinders ++ after.fixedAt sec).filterMap fun b => match b.ty with | .kind k => some k | _ => none) ++ used
+  -- (not the types that the reading builds itself, a product or the domain of a map)
+  let own (k : Nat) : Bool := match (after.tyVars[k]?).map (·.1) with | some (92 :: 64 :: _) => false | t => t.isSome
+  for k in (kinds.eraseDups.filter own).take 4 do
+    for ws in (if vs.length ≤ 4 then someOf vs else vs :: vs.map ([·])) do
+      set { before with asElements := some (k, ws) }
+      let reads ← tryCatch (do again; pure true) fun _ => pure false
+      if reads && ws.all (← get).elementsMade.contains then
+        set after
+        let ty ← Elab.tyName (.tvar k)
+        let one := ws.length == 1
+        fail E.finding (w!"nothing says what " ++ Elab.namedLetters ws ++ (if one then w!" is, a real number or an element of " else w!" are, real numbers or elements of ") ++
+          ty ++ w!": introduce " ++ (if one then w!"it" else w!"them") ++ w!" first " ++ Elab.introduceText ws ty)
+  set after
 
 /-- Compile one sentence: definitions and claims, or a reason it has none. -/
 def sentence (c : SentCtx) (s : Sent) : M (List Nat × List Nat) := do
@@ -22230,6 +22305,7 @@ def compileAttempt (useFixed : Bool) (envs : List (Codes × Nat)) (c : CState) (
       Natural.phraseLetters ((Natural.items (Flex.sentenceBody asWritten)).filter (!·.isIn [w!"let", w!"fix"]))
     let one (part : Sentence) (sent : Grammar.Sent) (ptoks0 : List PTok) (alts : List Grammar.Sent) :
         M (List Nat × List Nat) := do
+        modify fun st => { st with lettersMade := [] }
         -- (a finding about the sentence that was found before its reading)
         if let some msg := (← get).pendingFinding then fail E.finding msg
         -- (the products of types of the result that the sentence writes: bound before it)
@@ -22255,22 +22331,24 @@ def compileAttempt (useFixed : Bool) (envs : List (Codes × Nat)) (c : CState) (
           | _ => Compile.sentence sc sent
         -- (if no reading of the sentence compiles: its other readings in turn, the quantity it
         -- names, undefined, first)
-        let (ds, cs) ← tryCatch primary fun e =>
+        let ((ds, cs), used) ← tryCatch (do pure (← primary, sent)) fun e =>
           match sent with
           | .undefined .. => throw e
           | _ => if e.code == E.stop then throw e else
-            let rec others : List Grammar.Sent → M (List Nat × List Nat)
+            let rec others : List Grammar.Sent → M ((List Nat × List Nat) × Grammar.Sent)
               | [] => throw e
               | alt :: rest => do
                 set before
                 -- (a finding about the quantity says more than the reading that failed)
-                tryCatch (Compile.sentence sc alt) fun e' =>
+                tryCatch (do pure (← Compile.sentence sc alt, alt)) fun e' =>
                   if e'.code == E.stop || (e'.isFinding && rest.isEmpty) then throw e' else others rest
             others alts
         -- (a letter that a phrase of the sentence introduces is no number that nothing introduces: `Every integer $n$ satisfies … for every $k<n$.`)
         let after ← get
         if let some (_, v) := (after.numbersMade.take (after.numbersMade.length - before.numbersMade.length)).find? fun (e : Nat × Codes) => phrased.contains e.2 then
           fail E.undefined v
+        -- (letters that nothing introduces, in a text about the elements of a type: `Let $R$ be a commutative ring. If $xy=0$, then …`)
+        Compile.openLetters s.ctx.sec before cs (discard (Compile.sentence sc used))
         -- a definition made under hypotheses takes those about its variables
         Compile.defsUnderHyps sc ds
         -- the introduction of a definition (`For a copula $C$, …`), for later definitions

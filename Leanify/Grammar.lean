@@ -403,25 +403,26 @@ def binderIn (ts : List MTok) : Option (List Codes × MT) := do
     | _ => (pre, false)
   -- the names: letters, Greek letters, and `\hat x` (a command that is not a name, such
   -- as an accent, never is one)
-  let rec names0 : Nat → List MTok → Option (List Codes)
-    | _, [] => some []
-    | 0, _ => none
-    | f + 1, .sym 44 :: r => names0 f r
+  let name0 : List MTok → Option (Codes × List MTok) := fun ts => match ts with
     -- `x_0`, `x_{k}`: a name with a subscript
-    | f + 1, .id n :: .sym 95 :: r =>
+    | .id n :: .sym 95 :: r =>
       let sub := match r with
         | .lb :: r' => .lb :: r'.takeWhile (· != .rb) ++ [.rb]
         | t :: _ => [t]
         | [] => []
-      match subNameOf (.id n :: .sym 95 :: sub) with
-      | some v => (v :: ·) <$> names0 f (r.drop sub.length)
-      | none => none
-    | f + 1, .id n :: r => (n :: ·) <$> names0 f r
-    | f + 1, .cmd n :: r =>
-      match hatName (.cmd n :: r) with
-      | some (v, r') => (v :: ·) <$> names0 f r'
-      | none => if Math.greekNames.contains n then (([92] ++ n) :: ·) <$> names0 f r else none
-    | _, _ => none
+      (subNameOf (.id n :: .sym 95 :: sub)).map (·, r.drop sub.length)
+    | .id n :: r => some (n, r)
+    | .cmd n :: r => match hatName (.cmd n :: r) with
+      | some x => some x
+      | none => if Math.greekNames.contains n then some ([92] ++ n, r) else none
+    | _ => none
+  -- (with a comma between two of them: `$xy\in A$` is about the product, and introduces no letter)
+  let rec names0 : Nat → List MTok → Option (List Codes)
+    | 0, _ => none
+    | f + 1, ts => match name0 ts with
+      | some (v, []) => some [v]
+      | some (v, .sym 44 :: r) => (v :: ·) <$> names0 f r
+      | _ => none
   -- `0\neq v\in V`, `0<x\in A`: an element of the domain with the relation
   if !square then
     if let some (.chain c [(r, .id v)]) := Math.parseFormula pre then
