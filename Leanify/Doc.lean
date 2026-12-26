@@ -15759,7 +15759,7 @@ inductive RangeSet where
   | words
 
 /-- The range `b` of a statement, where all its letters are new here: the letters, and what it says of them. -/
-def ownRange (sc : Scope) (b : Bind) : M (Option (List Codes × RangeSet)) := do
+def rangeSetOf (sc : Scope) (b : Bind) : M (Option (List Codes × RangeSet)) := do
   let ofDomain (v : Codes) (d : MT) : List Codes × RangeSet :=
     let (d, _) := Math.aloneOf d
     if Math.isUnstatedReals d then ([v], .all) else
@@ -15879,7 +15879,7 @@ def statedOn (sc : Scope) (vs : List Codes) (S : RangeSet) : Nat → Clause → 
 
 /-- Words about a function with a range behind them, `constant for $x>0$`, `increasing and convex for all $x\in A$`, `increasing for $x>0$ and
 decreasing for $x<0$`: the words of each part, and its range. -/
-def rangesBehind : Nat → List Chunk → Option (List (List Chunk × Bind))
+def rangesOfPhrase : Nat → List Chunk → Option (List (List Chunk × Bind))
   | 0, _ => none
   | f + 1, np => do
     let is (w : Codes) (c : Chunk) : Bool := match c with | .w u => u == w | _ => false
@@ -15898,15 +15898,15 @@ def rangesBehind : Nat → List Chunk → Option (List (List Chunk × Bind))
           | none => (Math.parseFormula ts).map Bind.ifCond
       match rest with
       | [] => some [(front, b)]
-      | .p 44 :: c :: r => if is w!"and" c then ((front, b) :: ·) <$> rangesBehind f r else none
-      | c :: r => if is w!"and" c then ((front, b) :: ·) <$> rangesBehind f r else none
+      | .p 44 :: c :: r => if is w!"and" c then ((front, b) :: ·) <$> rangesOfPhrase f r else none
+      | c :: r => if is w!"and" c then ((front, b) :: ·) <$> rangesOfPhrase f r else none
     | [] => none
     | r => some [(front, .noun r)]
 
 /-- A clause whose range is about the argument of the functions that it speaks of, said on the set of the range. -/
 def onItsRange (sc : Scope) (c : Clause) : M Clause := do
   let go (b : Bind) (k : Clause) : M Clause := do
-    let some (vs, S) ← ownRange sc b | return c
+    let some (vs, S) ← rangeSetOf sc b | return c
     pure ((← statedOn sc vs S 8 k).getD c)
   match c with
   | .under b k => go b k
@@ -15914,12 +15914,12 @@ def onItsRange (sc : Scope) (c : Clause) : M Clause := do
   | .every [v] d m => go (.every [v] d) (.fact m)
   | .forCond m φ => go (.ifCond φ) (.fact m)
   | .ifThen φ k | .ifClause (.fact φ) k => go (.ifCond φ) k
-  | .isA s np neg => match rangesBehind 8 np with
+  | .isA s np neg => match rangesOfPhrase 8 np with
     | some [(front, b)] => go b (.isA s front neg)
     | some parts => do
       let ks ← parts.mapM fun (front, b) => do
         let k : Clause := .isA s front neg
-        pure (k, (← ownRange sc b).isSome, ← go b k)
+        pure (k, (← rangeSetOf sc b).isSome, ← go b k)
       -- (only where each part has its own range)
       if neg || ks.any fun (_, own, _) => !own then return c
       pure (.both (ks.map fun (_, _, k) => k))
@@ -15934,7 +15934,7 @@ def onItsRange (sc : Scope) (c : Clause) : M Clause := do
     for (k, next) in ks.zip (ks.drop 1) do
       if let some (b, k') := rangeOf next then
         if (rangeOf k).isNone then
-          if let some (vs, S) ← ownRange sc b then
+          if let some (vs, S) ← rangeSetOf sc b then
             if (← statedOn sc vs S 8 k').isSome then
               if (← tryCatch ((·.isSome) <$> statedOn sc vs S 8 k) fun _ => pure true) then fail E.stop (idleRangeText (vs.headD []))
     pure c
@@ -15951,7 +15951,7 @@ def claimsOnRanges (sc : Scope) (binds : List Bind) (cls : List CClause) : M (Li
     let mut more := match b with | .many bs => bs | b => [b]
     for p in more do
       more := more.drop 1
-      match ← ownRange ((front ++ keep).flatMap scopeOfBind ++ sc) p with
+      match ← rangeSetOf ((front ++ keep).flatMap scopeOfBind ++ sc) p with
       | none => keep := keep ++ [p]
       | some (vs, S) => do
         let st ← get
