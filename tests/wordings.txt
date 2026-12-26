@@ -892,6 +892,23 @@ Let $A$ and $B$ be finite sets of real numbers. Then the sets $A$ and $B$ are bo
 = \begin{definition}For every real number $x$ and every positive integer $n$, let $a_n(x)\coloneqq nx$.\end{definition}
 \begin{theorem}Let $x$ be a real number. Then $a_{2}(x)=2x$.\end{theorem}
 
+# Nouns of operations before a formula
+
+Let $a$ and $b$ be integers. Then the sum $a+b$ is even.
+= Let $a$ and $b$ be integers. Then $a+b$ is even.
+
+Let $a$ and $b$ be integers. Then the product $ab$ is even.
+= Let $a$ and $b$ be integers. Then $ab$ is even.
+
+Let $a$ and $b$ be integers. If the sum $ab$ is even, then $a^2\ge0$.
+! no form reads
+
+Let $a$ and $b$ be integers. If the product $a+b$ is even, then $a^2\ge0$.
+! no form reads
+
+Let $n$ be an integer and let $S=n+1$. If the sum $S$ is even, then $n$ is odd.
+= Let $n$ be an integer and let $S=n+1$. If $S$ is even, then $n$ is odd.
+
 # Several statements about one letter
 
 If $x>0$, then $x^3>0$. If $x<0$, then $x^3<0$.
@@ -1779,6 +1796,17 @@ Let $m$ be the wibble of the grok. Let $(a_n)$ be a sequence of real numbers. Su
 Let $h(x)$ be the wibble of $x$. Let $h(x)=0$. Then $h(1)=0$.
 ! an earlier sentence, which is not read, writes $h$
 
+# Abbreviations before a formula
+
+Let $x$ be a real number. Suppose w.l.o.g. $x>0$. Then $x^3>0$.
+! w.l.o.g. is not read
+
+Let $x$ and $y$ be real numbers with $x<y$. Then there is a real number $z$ s.t. $x<z$ and $z<y$.
+! s.t. is not read
+
+Let $x$ be a real number. Suppose WLOG $x>0$. Then $x^3>0$.
+= Let $x$ be a real number. Suppose $x>0$. Then $x^3>0$.
+
 # Two objects with one letter
 
 Let $(x_n)$ be a sequence of real numbers that converges to $x$. Then $x_n\le x$ for all $n$.
@@ -1907,6 +1935,26 @@ Let $A$ be a set of positive real numbers with $|A|=3$. Then $0\notin A$.
 
 Let $A$ be a set of real numbers with $A\ge1$. Then $0\notin A$.
 ! a set of numbers where a number is expected
+
+# Bars in sets
+
+Let $A=\{y\in\mathbb{R} | y>1\}$. Then $2\in A$.
+= Let $A=\{y\in\mathbb{R} : y>1\}$. Then $2\in A$.
+
+Let $A=\{y\in\mathbb{R}\,|\,y>1\}$. Then $2\in A$.
+= Let $A=\{y\in\mathbb{R} : y>1\}$. Then $2\in A$.
+
+Let $A=\{y\in\mathbb{R}\vert y>1\}$. Then $2\in A$.
+= Let $A=\{y\in\mathbb{R} : y>1\}$. Then $2\in A$.
+
+Let $A=\left\{y\in\mathbb{R}\,\middle|\,|y|>1\right\}$. Then $2\in A$.
+= Let $A=\{y\in\mathbb{R} : |y|>1\}$. Then $2\in A$.
+
+Let $x$ be a real number. Then $x\in\{|x|,-|x|\}$.
+~ Let $x$ be a real number. Then $x\in\{|x|\}$.
+
+Let $A=\{y\in\mathbb{R} | |y|>1\}$. Then $2\in A$.
+! a set with several bars
 
 # The order of quantifiers
 

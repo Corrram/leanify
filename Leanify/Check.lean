@@ -235,10 +235,16 @@ def failedMessage (e : Err) : String :=
     -- (`x^+`: a letter with a sign above it)
     else if d.endsWith "^+" || d.endsWith "^-" || d.endsWith "^*" then
       s!"{d} is not defined: a letter with a sign above it is a name of its own. Say first what it is (We write $x^+$ for $\\max\\\{x,0\\}$.)"
+    -- (a set of numbers that the grammar has, in a formula where it does not read one)
+    else if ["\\mathbb{R}", "\\mathbb{N}", "\\mathbb{Z}", "\\mathbb{Q}"].contains d then
+      s!"{d} is not read at this place of the formula"
+    else if d == "\\mathbb{C}" then
+      s!"{d} is not read at this place of the formula: the field complex of the vocabulary has it (\\usepackage[vocab=complex]\{leanify})"
     else if isNotation d then
       -- (a field of the vocabulary that reads the symbol is named)
       match Fields.all.find? (fun (_, V) => V.symbols.any (·.sym == e.detail)) with
-      | some (f, _) => s!"unknown notation {d}: the field {f} of the vocabulary reads it (\\usepackage[vocab={f}]\{leanify})"
+      | some (f, _) => s!"unknown notation {d}: the field {f} of the vocabulary reads it (\\usepackage[vocab={f}]\{leanify})" ++
+          (if d == "\\deg" then "; the degree of a vertex is written in words (the degree of $v$ in $G$)" else "")
       | none => s!"unknown notation {d}"
     else s!"{d} is not defined"
   else if e.code == E.noun && !d.isEmpty then
@@ -252,7 +258,18 @@ def failedMessage (e : Err) : String :=
     | some (f, h, false) =>
       let noun := String.intercalate " " (h.map Codes.toString)
       s!"unknown noun: {d}: the field {f} of the vocabulary has the noun \"{noun}\" (\\usepackage[vocab={f}]\{leanify})"
-    | none => errMessage e
+    | none =>
+      -- (an adjective of a field before a noun of the core vocabulary, `even integer`)
+      let ph (xs : List Codes) : Phrase := xs.map PItem.w
+      let field : Option String := match ws with
+        | w :: rest@(_ :: _) => (Vocab.core.nouns.find? fun n => n.sing == ph rest || n.plural == ph rest).bind fun n =>
+          (Fields.all.find? fun (_, V) => V.mods.any fun m => m.prenominal && m.phrase == ph [w] && m.ty == n.ty).map (·.1)
+        | _ => none
+      match field with
+      | some f => s!"unknown noun: {d}: the field {f} of the vocabulary has it (\\usepackage[vocab={f}]\{leanify})"
+      | none => errMessage e
+  else if e.code == E.referent && d.isEmpty then
+    "no referent: the sentence is about something that a sentence before it says (a bound, a maximum, a constant), and none that is read says it"
   else if e.code == E.type && d.startsWith "\"" && (d.splitOn "\" with the complement $").length == 2 then
     -- (a noun with a complement of another kind, `a subset of $\mathbb{R}$` where the noun
     -- is one of the subsets of a type that a sentence binds: a field of the vocabulary that
@@ -877,6 +894,43 @@ def proseStop (ctx : Context) (ts : List PTok) : Stop :=
     let first := (shown ts).take 5
     if first.isEmpty then .empty else .start first
 
+/-- What stops a formula that no other hint names: a decimal number (`0.5`), an index with an
+inequality (`\bigcup_{n\ge1}A_n`), or a set whose bars can be its separator or an absolute value
+(`\{x\,|\,|x|<1\}`). -/
+def formulaHint (ts : List PTok) : String :=
+  let isNum (t : PTok) : Bool := match t.tok with | .mnum _ => true | _ => false
+  let decimal := (ts.zip ((ts.drop 1).zip (ts.drop 2))).any fun (a, b, c) =>
+    a.math && isNum a && b.tok == .msym 46 && isNum c && c.pos == b.pos + 1
+  let bars := (List.range ts.length).any fun k => match ts.drop k with
+    | ⟨.csym 123, _, true⟩ :: r =>
+      let inner := r.takeWhile (·.tok != .csym 125)
+      (inner.filter (·.tok == .msym 124)).length ≥ 3 && !(inner.any fun p => p.tok == .msym 58 || p.tok == .cmd w!"mid")
+    | _ => false
+  let index := (List.range ts.length).any fun k => match ts.drop k with
+    | ⟨.cmd c, _, true⟩ :: r => (c == w!"bigcup" || c == w!"bigcap") &&
+        (r.take 4).any fun p => [w!"ge", w!"geq", w!"le", w!"leq"].any fun s => p.tok == .cmd s
+    | _ => false
+  if decimal then "; a decimal number is not read (write \\frac12 for 0.5)"
+  else if index then "; the index of a union or intersection is read with its bounds (write \\bigcup_\{n=1}^\\infty A_n for \\bigcup_\{n\\ge1} A_n)"
+  else if bars then "; a set with several bars in its braces is not read (write : or \\mid for the bar that separates)"
+  else ""
+
+/-- An abbreviation that is not read, and the words to write for it (`s.t.`: `such that`). -/
+def abbrevHint (ts : List PTok) : String :=
+  let letter (t : PTok) : Option Nat := match t.tok with
+    | .word [c] => some (if 65 ≤ c && c ≤ 90 then c + 32 else c)
+    | _ => none
+  let begins (ls : List Nat) (r : List PTok) : Bool :=
+    (List.range ls.length).all fun i => (r[2 * i]?.bind letter) == ls[i]? &&
+      (i + 1 == ls.length || (r[2 * i + 1]?).any (·.tok == .punct 46))
+  let table : List (String × String) := [("w.l.o.g.", "without loss of generality"), ("w.r.t.", "with respect to"),
+    ("i.i.d.", "independent and identically distributed"), ("s.t.", "such that")]
+  match table.find? fun (a, _) =>
+      let ls := (Codes.ofString a).filter (· != 46)
+      (List.range ts.length).any fun k => begins ls (ts.drop k) with
+  | some (a, ws) => s!"; {a} is not read (write \"{ws}\")"
+  | none => ""
+
 /-- Why a sentence is prose, in plain words: where its reading stops, and its words that
 have no reading (`leanify check --prose --json`). -/
 def proseReason (known : Std.HashSet String) (ctx : Context) (ts : List PTok) : String :=
@@ -888,6 +942,7 @@ def proseReason (known : Std.HashSet String) (ctx : Context) (ts : List PTok) : 
     | .period => "it ends without a period, and a form reads it with one"
     | .question => "it is a question, which claims nothing"
     | .empty => "it has no words that a form reads"
+  let stop := stop ++ formulaHint ts ++ abbrevHint ts
   let stop := match wordsWithoutReading known ts with
     | [] => stop
     | ws => s!"{stop}; no reading for {fewOf 4 (ws.map fun w => s!"\"{w}\"")}"
@@ -1024,6 +1079,10 @@ def diagnostics (V : Vocab) (rel : String) (lines : List (List Nat)) (d : Doc)
     if textBesideBegin (lines.getD k []) then
       let (file, l) := origin (k + 1)
       out := out ++ [s!"{file}:{l}:17: warning: the text after \\begin\{document} on this line is not read: begin it on the next line"]
+  -- (only the first `leanifynotions` block is read before the text)
+  for (_, k) in (lines.zipIdx.filter fun e => isNotionsBegin e.1).drop 1 do
+    let (file, l) := origin (k + 1)
+    out := out ++ [s!"{file}:{l}:1: warning: an article has one leanifynotions block: this one is read where it stands, so the text before it does not know its notions. Put its lines into the first block"]
   for s in [0:d.sentences.length] do
     if repeated[s]! then continue
     let (pctx, pa, _) := S[s]!
@@ -1120,7 +1179,8 @@ def diagnostics (V : Vocab) (rel : String) (lines : List (List Nat)) (d : Doc)
                 | some (p, f) => s!" (the field {f} of the vocabulary has \"{p}\": \\usepackage[vocab={f}]\{leanify})"
                 | none => ""
               s!"; not read as a noun: {fewOf 2 (ps.map fun p => s!"\"{p}\"")}{field}"
-          let hint := unknownIn unread ++ phraseHint
+          let hint := unknownIn unread ++ phraseHint ++
+            ((unread.map fun t => formulaHint (toks[t]?.getD [])).find? (!·.isEmpty)).getD ""
           -- (the words that have no reading: what stopped the statement, where no notation
           -- and no noun did)
           let wordHint := match unknownWords unread with
@@ -1385,6 +1445,12 @@ def checkArticle (V : Vocab) (path : System.FilePath) (prose claims : Bool := fa
   let lines := src.lines.toList
   -- the notions that the article declares in its preamble (and those of `--notions`)
   let before := ((V.forArticle lines).declare extra).declaredPhrases.map Codes.toString
+  -- (an entry of `notions` that the vocabulary has keeps the meaning of the vocabulary)
+  let entries := (Declared.ofPreamble (lines.take ((lines.findIdx? isBeginDocument).getD lines.length))).1 ++ extra
+  let had := (entries.foldl (fun (acc : Vocab × List Declared) e =>
+    let W := acc.1.declareOne e
+    if W.nouns.length == acc.1.nouns.length && W.mods.length == acc.1.mods.length then (acc.1, acc.2 ++ [e])
+    else (W, acc.2)) (V, [])).2
   -- (and those that it defines in sentences that are not read: taken as given)
   let read := readArticle V lines extra
   let (own, readAs) := (read.map fun r => (r.own, r.known)).getD ([], [])
@@ -1393,8 +1459,13 @@ def checkArticle (V : Vocab) (path : System.FilePath) (prose claims : Bool := fa
   let ownNames := ((V.declaredPhrases.map Codes.toString).filter (!before.contains ·)).map (·.replace " - " "-")
   let k := (lines.findIdx? isBeginDocument).getD lines.length
   let bad := (Declared.ofPreamble (lines.take k)).2
+  let notionsLine := ((lines.take k).findIdx? fun l => (Codes.toString l).contains "notions" || (Codes.toString l).contains "quantities").getD 0
+  unless had.isEmpty || json do
+    let (file, l) := src.origin[notionsLine]?.getD (path.toString, notionsLine + 1)
+    let ws := had.map fun e => s!"\"{Codes.toString ((e.words.intersperse [32]).flatten)}\""
+    IO.println s!"{file}:{l}:1: warning: notions: the vocabulary has {String.intercalate ", " ws} already: its meaning is used, and naming it here has no effect"
   unless bad.isEmpty || json do
-    let l := ((lines.take k).findIdx? fun l => (Codes.toString l).contains "notions" || (Codes.toString l).contains "quantities").getD 0
+    let l := notionsLine
     let (file, l) := src.origin[l]?.getD (path.toString, l + 1)
     IO.println s!"{file}:{l}:1: warning: notions: {String.intercalate ", " (bad.map fun e => s!"\"{Codes.toString e}\"")} not read: an entry is a noun in words of letters, with its plural in parentheses if it is irregular (notions=\{graph, finite graph, vertex (vertices)}, quantities=\{degree})"
   match read.map (·.doc) with
@@ -1452,22 +1523,16 @@ def readWith (V : Vocab) (lines : List (List Nat)) (extra : List Declared) : Opt
   (readArticle V lines extra).map fun r =>
     (r.doc.outcomes.zipIdx.filter fun (o, _) => match o with | .compiled _ _ => true | _ => false).map (·.2)
 
-/-- The fields named by the option `vocab` of `\usepackage[…]{leanify}` in the preamble. -/
-def preambleFields (lines : List (List Nat)) : List String := Id.run do
+/-- What the option `vocab` of `\usepackage[…]{leanify}` in the preamble says, also where the
+options stand on several lines. Nothing: the preamble names no field. -/
+def preambleVocab (lines : List (List Nat)) : List String :=
   let k := (lines.findIdx? isBeginDocument).getD lines.length
-  for l in lines.take k do
-    let t := Codes.toString l
-    if (t.splitOn "{leanify}").length > 1 then
-      match t.splitOn "vocab=" with
-      | _ :: rest :: _ =>
-        let rest := rest.toList
-        let value := match rest with
-          | '{' :: more => more.takeWhile (· != '}')
-          | _ => rest.takeWhile fun c => c != ',' && c != ']'
-        return ((String.ofList value).splitOn ",").map (fun n => String.ofList (n.toList.filter (· != ' ')))
-          |>.filter fun n => n != "" && n != "core"
-      | _ => pure ()
-  return []
+  (Declared.entriesOf (lines.take k) w!"vocab").map fun n =>
+    String.ofList ((Codes.toString n).toList.filter (· != ' '))
+
+/-- The fields named by the option `vocab` of `\usepackage[…]{leanify}` in the preamble. -/
+def preambleFields (lines : List (List Nat)) : List String :=
+  (preambleVocab lines).filter (· != "core")
 
 /-- The fields of an article that names none (`Fields.default`), from its text without comments. -/
 def defaultFields (lines : List (List Nat)) : List String :=

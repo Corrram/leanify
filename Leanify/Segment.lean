@@ -106,8 +106,27 @@ def abbrevBefore : List PTok → Bool
       (match w, rest with
         | [101], ⟨.punct 46, _, false⟩ :: ⟨.word [105], _, false⟩ :: _ => true
         | [103], ⟨.punct 46, _, false⟩ :: ⟨.word [101], _, false⟩ :: _ => true
+        -- (`s.t.` and `w.r.t.`, which need their object)
+        | [116], ⟨.punct 46, _, false⟩ :: ⟨.word [115], _, false⟩ :: _ => true
+        | [116], ⟨.punct 46, _, false⟩ :: ⟨.word [114], _, false⟩ :: _ => true
         | _, _ => false)
   | _ => false
+
+/-- Is the period after these tokens (latest first) that of an abbreviation of single letters (`a.e.`, `a.s.`, `w.l.o.g.`, `i.i.d.`), or of `wlog.`, and
+is a formula or a display next? The period may end a sentence too (`Let $X$ and $Y$ be i.i.d. Then …`), but the formula after it belongs to the abbreviation
+(`for a.e. $x$`, `Suppose w.l.o.g. $x>0$`): cut there, a condition would become a claim. -/
+def abbrevAndFormula (cur ts : List PTok) : Bool :=
+  (match ts with
+    | ⟨.mopen, _, _⟩ :: _ => true
+    | ⟨.begin e, _, _⟩ :: _ => Lex.wDisplayEnvs.contains e
+    | _ => false) &&
+  (match cur with
+    | ⟨.word w, _, false⟩ :: rest =>
+      [w!"wlog", w!"Wlog", w!"WLOG", w!"wrt", w!"st"].contains w ||
+        (w.length == 1 && (match rest with
+          | ⟨.punct 46, _, false⟩ :: ⟨.word v, _, false⟩ :: _ => v.length == 1
+          | _ => false))
+    | _ => false)
 
 /-- The words (the latest first) `the following [three] [statements] are [all] equivalent`. -/
 def equivWords (ts : List PTok) : Bool :=
@@ -421,7 +440,8 @@ def go : Nat → List PTok → St → St
     | .punct 46 =>
       if !t.math && !s.tfae && listIntroPeriod s.cur ts then
         go f ts { s with cur := { t with tok := .punct 58 } :: s.cur }
-      else if !t.math && !s.tfae && endsAfter (if s.items.isEmpty then ts else ts.dropWhile isLabel) && !abbrevBefore s.cur && !followingIntro s.cur then
+      else if !t.math && !s.tfae && endsAfter (if s.items.isEmpty then ts else ts.dropWhile isLabel) && !abbrevBefore s.cur &&
+          !abbrevAndFormula s.cur ts && !followingIntro s.cur then
         go f ts (flush { s with cur := t :: s.cur })
       else go f ts { s with cur := t :: s.cur }
     -- (a question ends as a sentence does. No form reads one: it claims nothing)
