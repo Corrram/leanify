@@ -634,6 +634,9 @@ def textWords : List MTok → List Codes × List MTok
   | .text w :: ts => let (ws, r) := textWords ts; (lower w :: ws, r)
   | ts => ([], ts)
 
+/-- The last word of the noun phrase of `$A$ contains a unit`, which is read as `unit of $A$` where that says the same (`Compile.withinNP`). -/
+def withinMark : Codes := w!"@within"
+
 /-- The parts of `(p\in\mathbb Z,\ q\ge Q)` after a display formula, around its formula
 `body`: a part binds its variables (`p\in A`, `q\ge Q`), unless one of them is already
 bound in the parentheses; then it is a condition (`q\ge Q(\nu)` after `q\in\mathbb Z`). -/
@@ -4054,6 +4057,7 @@ def clause1 (cs : List Chunk) (strictAdj : Bool := false) : Option (Clause × Li
       let (ts, r) ← mathChunk cs
       let s ← Math.parseFormula ts
       let r1 ← kw [w!"has", w!"no"] r <|> kw [w!"contains", w!"no"] r <|> kw [w!"have", w!"no"] r <|> kw [w!"contain", w!"no"] r
+      let within : List Chunk := if (kw [w!"contains"] r <|> kw [w!"contain"] r).isSome then [.w withinMark] else []
       let ws := r1.takeWhile fun (c : Chunk) => match c with
         | .w w => ![w!"and", w!"if", w!"for", w!"where", w!"since", w!"which", w!"such", w!"then", w!"whenever", w!"of", w!"in", w!"with"].contains w
         | .p 45 => true
@@ -4079,7 +4083,7 @@ def clause1 (cs : List Chunk) (strictAdj : Bool := false) : Option (Clause × Li
         | .p 45 => true
         | _ => false
       let none' := if head.isEmpty then isA else
-        Clause.countNP (head ++ [Chunk.w w!"of", Chunk.m ts] ++ ws.drop head.length) 2 0 (some isA)
+        Clause.countNP (head ++ [Chunk.w w!"of", Chunk.m ts] ++ ws.drop head.length ++ within) 2 0 (some isA)
       some (none', r1.drop ws.length) : Option (Clause × List Chunk)) with
   | some res => some res
   | none =>
@@ -4132,7 +4136,7 @@ def clause1 (cs : List Chunk) (strictAdj : Bool := false) : Option (Clause × Li
         | .w o :: .m _ :: _ => o == w!"of"
         | _ => false
       if own then some (inIt, rest) else
-      some (Clause.firstOf (Clause.existsNP (head ++ [Chunk.w w!"of", Chunk.m ts] ++ tail) false none) inIt, rest) :
+      some (Clause.firstOf (Clause.existsNP (head ++ [Chunk.w w!"of", Chunk.m ts] ++ tail ++ [.w withinMark]) false none) inIt, rest) :
       Option (Clause × List Chunk)) with
   | some res => some res
   | none =>

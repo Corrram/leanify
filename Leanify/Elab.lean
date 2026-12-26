@@ -302,6 +302,14 @@ structure TupleNoun where
   parts : List (List PTok × List PTok × List PTok)
   deriving Inhabited, Repr, Lean.ToExpr
 
+/-- Where the text puts a letter: the words of its noun phrase (`set of positive integers`, `subgroup`), whether the letter is a set, and the set that the phrase or its
+formula names, `S` of `a subset of $S$`, `$A\subseteq S$` and `$x\in S$`, if that is not the whole line or type. -/
+structure Origin where
+  words : List Codes := []
+  isSet : Bool := false
+  inside : Option MT := none
+  deriving Inhabited, Lean.ToExpr
+
 /-- What holds in a result or a proof in front of an item of a list: it holds again for the next item and behind the list. And what holds at the end of
 the item, with the letters that it has introduced and its definitions. -/
 structure ItemState where
@@ -550,6 +558,13 @@ adjective of maps that is meant on a domain (`homomorphism`, `injective`) is abo
   vocabulary has relative to a structure (`normal in $G$`) is said relative to it (`$H$ is
   normal`). -/
   complements : List (Nat × Codes × List MTok) := []
+  /-- Where the text puts its sets and elements, by the environment and the letter: words that are meant in a part of a structure (`the complement of $A$`
+  after `Let $A\subseteq\mathbb{N}$.`) are not read of the whole. -/
+  origins : List (Nat × Codes × Origin) := []
+  /-- The same for the sets that the article defines (`Let $A=\{x\in D:…\}$.`), by the index of the definition. -/
+  setOrigins : List (Nat × Origin) := []
+  /-- Where the text has put the subject of which a noun phrase is said, while that noun phrase is read. -/
+  subjPart : Option Origin := none
   /-- The subsets that a noun introduces as an ideal or as another part of a ring that its operations keep (`an ideal $I$ of $R$`): the environment, the letter
   and the noun. Their product is no set of products (`Elab.idealProduct`). -/
   ringParts : List (Nat × Codes × Codes) := []
@@ -1842,6 +1857,7 @@ def _root_.Leanify.St.sayAlso (st : St) (e e' : Nat) (names : List Codes) : St :
     sigDoms := alsoIn e e' names st.sigDoms
     argDoms := alsoIn e e' names st.argDoms
     complements := alsoIn e e' names st.complements
+    origins := alsoIn e e' names st.origins
     ringParts := alsoIn e e' names st.ringParts
     objSigs := alsoIn e e' names st.objSigs
     objParts := alsoIn e e' names st.objParts
@@ -1857,6 +1873,7 @@ def _root_.Leanify.St.sayNothing (st : St) (e : Nat) : St :=
     sigDoms := st.sigDoms.filter (·.1 != e)
     argDoms := st.argDoms.filter (·.1 != e)
     complements := st.complements.filter (·.1 != e)
+    origins := st.origins.filter (·.1 != e)
     ringParts := st.ringParts.filter (·.1 != e)
     objSigs := st.objSigs.filter (·.1 != e)
     objParts := st.objParts.filter (·.1 != e)
@@ -4585,6 +4602,262 @@ def integerArgs (p : Phrase) (args : List MT) : M Unit := do
         fail E.stop (w!"$" ++ v ++ w!"$ is introduced as a real number, and multiples, divisors and congruences are read of integers: say that $" ++ v ++
           w!"$ is an integer, or write the equation ($x=k" ++ v ++ w!"$ for some integer $k$)")
 
+/-! ### Words about a set inside another one
+
+`Let $A\subseteq\mathbb{N}$.`, `Let $K$ be a subgroup of $H$.` with a subgroup `H` of `G`: some words about `A` and `K` say one thing in the set that the text names
+(`\mathbb{N}`, `H`) and another in everything around it (the real line, `G`). The vocabulary has the second meaning. Where the two differ, the sentence is not read, and
+the finding names a wording for each. -/
+
+/-- The words of a phrase of the vocabulary as text, without hyphens and variables: `of order at most`. -/
+def saidWords (p : Phrase) : Codes := (((phraseWords p).filter (· != [45])).intersperse [32]).flatten
+
+/-- Where the text puts the letter `k` of the statement that is read (`St.origins`), or a set of the article by its definition. -/
+def originOf (st : St) (k : Codes) : Option Origin :=
+  ((st.origins.find? fun ((e, n, _) : Nat × Codes × Origin) => n == k && (e == st.curEnv || st.curProved == some e)).map fun (x : Nat × Codes × Origin) => x.2.2).orElse fun _ =>
+    if st.setOrigins.isEmpty then none else
+    ((List.range st.globs.length).find? fun i => (st.globs[i]?).any (·.key == k) && visibleIn st i).bind (st.setOrigins.lookup ·)
+
+/-- Notes where the text puts the letters `vs`; `none`: it does not say so. -/
+def noteOrigin (vs : List Codes) (o : Option Origin) : M Unit := modify fun st =>
+  { st with origins := (match o with | some o => vs.map fun v => (st.curEnv, v, o) | none => []) ++ (st.origins.filter fun e => !(e.1 == st.curEnv && vs.contains e.2.1)) }
+
+/-- Where a set lies that the article defines by the formula, and what it is: in `[0,1]` for `\{x\in[0,1]:…\}`; a closed interval for `[0,1]`. -/
+def originOfSet : MT → Option Origin
+  | .setOf _ d _ => some { isSet := true, inside := some d }
+  | .interval _ _ => some { words := [w!"closed", w!"interval"], isSet := true }
+  | .ival lo hi l r => some { isSet := true, words := (if (!l || isInfty false lo) && (!r || isInfty true hi) then [w!"closed"] else []) ++
+      (if (l || isInfty false lo) && (r || isInfty true hi) then [w!"open"] else []) ++ [w!"interval"] }
+  | _ => none
+
+/-- `a` or `an` before the text `t` of a phrase: `an open set`, `a unit`. -/
+def withArticle (t : Codes) : Codes :=
+  (if t.head?.any [97, 101, 105, 111, 117].contains && t.take 3 != w!"uni" && t.take 2 != w!"eu" then w!"an " else w!"a ") ++ t
+
+/-- The letter `x` of an object as a finding can write it: none for an object that has only a letter of the grammar (`every open subset of $A$`). -/
+def shownLetter (x : Codes) : Codes := if x == w!"ve" || x == w!"\\everyobj" || x.contains 64 then [] else x
+
+/-- The first of the letters `ls` that none of the texts `used` has. -/
+def freeLetter (ls used : List Codes) : Codes :=
+  (ls.find? fun l => !used.any fun (t : Codes) => t.contains (l.headD 0)).getD (ls.headD [])
+
+/-- A formula for a finding, where it is a short one: letters, numbers, indices, powers, intervals, unions, intersections and differences. -/
+def shortText : Nat → MT → Option Codes
+  | 0, _ => none
+  | f + 1, m =>
+    let pair (l : Codes) (a : MT) (op : Codes) (b : MT) (r : Codes) : Option Codes := do some (l ++ (← shortText f a) ++ op ++ (← shortText f b) ++ r)
+    match m with
+    | .id n => if n.head? == some 64 then none else some n
+    | .num k => some ((Nat.toDigits 10 k).map Char.toNat)
+    | .sub a b => pair [] a w!"_{" b w!"}"
+    | .sup a b => pair [] a w!"^{" b w!"}"
+    | .neg a => (shortText f a).map ([45] ++ ·)
+    | .add a b => pair [] a [43] b []
+    | .minus a b => pair [] a [45] b []
+    | .interval a b => pair [91] a [44] b [93]
+    | .ival a b l r => pair (if l then [40] else [91]) a [44] b (if r then [41] else [93])
+    | .tuple [a, b] => pair [40] a [44] b [41]
+    | .app (.id op) [a, b] => if [w!"\\cup", w!"\\cap", w!"\\setminus"].contains op then pair [] a (op ++ [32]) b [] else none
+    | .app (.id g) [a] => if g.head? == some 64 then none else (shortText f a).map fun x => g ++ [40] ++ x ++ [41]
+    | _ => none
+
+/-- What the text has put an object into, other than the whole line or the whole structure. -/
+structure Around where
+  /-- the set, for a finding: `$\mathbb{N}$`, `the set of positive integers` -/
+  text : Codes
+  /-- its formula, if a finding can write it -/
+  formula : Option Codes := none
+  /-- its elements are the vertices of a graph -/
+  vertices : Bool := false
+  /-- it is closed -/
+  closed : Bool := false
+  /-- it is open -/
+  opened : Bool := false
+  /-- it is an interval -/
+  interval : Bool := false
+  /-- it consists of integers or of rational numbers -/
+  scattered : Bool := false
+  /-- it is dense in the line -/
+  dense : Bool := false
+  /-- it is a structure of its own, as a subgroup is -/
+  own : Bool := false
+  deriving Inhabited
+
+/-- The words of the nouns for the vertices of a graph. -/
+def vertexWords : List Codes := [w!"vertex", w!"vertices", w!"leaf", w!"leaves", w!"neighbour", w!"neighbours", w!"neighbor", w!"neighbors"]
+
+/-- What `Origin` says about the set around an object of the type `t`. `none`: nothing but the line or the structure. -/
+def aroundOf (st : St) (t : Ty) : Nat → Origin → Option Around
+  | 0, _ => none
+  | f + 1, o =>
+    let said (ws l : List Codes) : Bool := ws.any l.contains
+    match o.inside with
+    | some m =>
+      let formula := shortText 16 m
+      let a : Around := { text := match formula with | some x => [36] ++ x ++ [36] | none => w!"the set that the text names", formula := formula }
+      match m with
+      | .id n =>
+        if n == w!"\\mathbb{R}" then none
+        else if (w!"\\mathbb{N}").isPrefixOf n || (w!"\\mathbb{Z}").isPrefixOf n then some { a with closed := true, scattered := true }
+        else if (w!"\\mathbb{Q}").isPrefixOf n then some { a with scattered := true, dense := n == w!"\\mathbb{Q}" }
+        else if [w!"\\mathbb{R}_{>0}", w!"\\mathbb{R}_{++}"].contains n then some { a with opened := true, interval := true }
+        else if [w!"\\mathbb{R}_{\\ge0}", w!"\\mathbb{R}_{\\geq0}", w!"\\mathbb{R}_{\\geqslant0}"].contains n then some { a with closed := true, interval := true }
+        else match originOf st n with
+          | none => some { a with own := t.bound }
+          | some o' =>
+            let up := aroundOf st t f o'
+            let ws := o'.words
+            some { a with
+              vertices := (t == .real && said ws vertexWords) || up.any (·.vertices)
+              closed := said ws [w!"closed"] || (t == .real && said ws [w!"compact"]) || up.any fun u => u.scattered && u.closed
+              opened := said ws [w!"open"]
+              interval := said ws [w!"interval"]
+              scattered := up.any (·.scattered)
+              own := t.bound && ws.any fun w => (w!"sub").isPrefixOf w && w != w!"subset" && w != w!"subsets" }
+      | .interval _ _ => some { a with closed := true, interval := true }
+      | .ival lo hi l r => some { a with
+          closed := (!l || isInfty false lo) && (!r || isInfty true hi), opened := (l || isInfty false lo) && (r || isInfty true hi), interval := true }
+      | .tuple [_, _] => some { a with opened := true, interval := true }
+      -- (points of `\mathbb{R}^n`: all of them)
+      | .sup (.id r) _ => if t != .real && (r == w!"\\mathbb{R}" || r == w!"\\mathbb{C}") then none else
+          some { a with own := t.bound, closed := (w!"\\mathbb{Z}").isPrefixOf r || (w!"\\mathbb{N}").isPrefixOf r }
+      | _ => some { a with own := t.bound }
+    | none =>
+      let vertices := t == .real && said o.words vertexWords
+      let named := o.words.head? == some w!"@the"
+      let rest := ((o.words.dropWhile fun w => w != w!"set" && w != w!"sets").drop 1)
+      let rest := match rest with
+        | w :: r => if w == w!"of" then (if r.head? == some w!"all" || r.head? == some w!"distinct" then r.drop 1 else r) else []
+        | [] => []
+      if vertices then some { text := w!"the vertex set of the graph", vertices := true }
+      else if t != .real || rest.isEmpty || said (rest.take 1) [w!"real", w!"reals", w!"numbers", w!"points", w!"elements"] then none
+      else
+        let whole := said rest [w!"integer", w!"integers", w!"natural", w!"naturals", w!"prime", w!"primes", w!"even", w!"odd", w!"composite"]
+        let signed (l : List Codes) : Bool := said (rest.take 1) l && said rest [w!"real", w!"reals", w!"numbers"] && !said rest [w!"rational", w!"irrational"] && !whole
+        -- (`the set of even integers` is this set itself, and lies in the integers)
+        if named then (if whole then some { text := w!"$\\mathbb{Z}$", formula := some w!"\\mathbb{Z}", closed := true, scattered := true } else none) else
+        some { text := w!"the set of " ++ (rest.intersperse [32]).flatten
+               closed := whole || signed [w!"nonnegative", w!"nonpositive"], opened := signed [w!"positive", w!"negative"]
+               interval := signed [w!"positive", w!"negative", w!"nonnegative", w!"nonpositive"], scattered := whole || said rest [w!"rational", w!"rationals"]
+               dense := [w!"rational", w!"rationals", w!"irrational"].contains (rest.headD []) && rest.length ≤ 2 }
+
+/-- The numbers of which a set of the article consists by its definition: `\mathbb{N}` for `$A=\{n\in\mathbb{N}:…\}$`. -/
+def numbersOf : Tm → Option Codes
+  | .lam .real _ b => go b
+  | _ => none
+where
+  go : Tm → Option Codes
+    | .and p q => (go p).orElse fun _ => go q
+    | .app (.prim .isNat) (.loc 0) => some w!"\\mathbb{N}"
+    | .app (.prim .isInt) (.loc 0) => some w!"\\mathbb{Z}"
+    | _ => none
+
+/-- What the text has put the set `k` of objects of the type `t` into (`aroundOf`): a letter of the statement that is read, or a set that the article defines. -/
+def aroundLetter (st : St) (t : Ty) (k : Codes) : Option Around :=
+  match originOf st k with
+  | some o => if o.isSet then aroundOf st t 8 o else none
+  | none => if t != .real then none else do
+      let i ← (List.range st.globs.length).find? fun i => (st.globs[i]?).any (fun g => g.key == k && g.ty == .fn .real .prop) && visibleIn st i
+      let n ← numbersOf (← st.values[i]?)
+      some { text := [36] ++ n ++ [36], formula := some n, closed := true, scattered := true }
+
+/-- Words that depend on the open sets of the space around a set: whether they say the same in the set `a` as in the space around it. `none`: other words. -/
+def sameTopology (a : Around) (s : Codes) : Option Bool :=
+  if [w!"open", w!"interior of"].contains s then some a.opened
+  else if [w!"closed", w!"perfect", w!"closure of", w!"set of limit points of", w!"set of accumulation points of", w!"derived set of"].contains s then some a.closed
+  else if s == w!"nowhere dense" then some (a.opened || a.interval)
+  else if s == w!"dense" then some a.dense
+  else if [w!"boundary of", w!"frontier of", w!"complement of", w!"meagre", w!"meager", w!"clopen", w!"locally closed"].contains s then some false
+  else none
+
+/-- What is said of a set by its number of elements alone. -/
+def countWords : List Codes := [w!"finite", w!"infinite", w!"nonempty", w!"empty", w!"countable", w!"uncountable", w!"with elements", w!"number of elements of", w!"cardinality of",
+  w!"nontrivial", w!"trivial", w!"subsingleton"]
+
+/-- Whether words about a set of real numbers say the same in the set `a` that the text has put it into as in the real line. -/
+def sameOnLine (a : Around) (s : Codes) : Bool :=
+  if a.vertices then countWords.contains s
+  else if s == w!"convex" then !a.scattered
+  else (sameTopology a s).getD true
+
+/-- The finding about such words `s` said of `x`: a wording for the meaning in the set `a`, and one for the meaning in the line or in the structure `whole` (a formula). -/
+def aroundText (real : Bool) (whole x : Codes) (a : Around) (s : Codes) : Codes :=
+  let m (t : Codes) : Codes := [36] ++ t ++ [36]
+  let x := shownLetter x
+  let compound : Bool := x.contains 32 || x.contains 94
+  -- (a letter for the set around, where the text gives it in words, and one for the set itself)
+  let base : Codes := a.formula.getD (if a.vertices then w!"V" else freeLetter [w!"B", w!"S", w!"T", w!"E"] [x])
+  let given : Codes := if a.formula.isSome then [] else w!" (Let " ++ m base ++ w!" be " ++ (if a.vertices then w!"the vertex set of $G$" else a.text) ++ w!".)"
+  let letter : Codes := if x.isEmpty || compound then freeLetter [w!"A", w!"U", w!"K", w!"D"] [base] else x
+  let minus (y : Codes) : Codes := m (y ++ w!"\\setminus" ++ (if compound then w!"(" ++ x ++ w!")" else [32] ++ x))
+  let places : Codes := a.text ++ w!" or in " ++ (if real then w!"the real line" else m whole)
+  if s == w!"complement of" then
+    if a.vertices then w!"the complement of " ++ m x ++ w!" would be the one in the real line, and the elements are vertices of a graph: write " ++ minus base ++ given
+    else w!"the complement of " ++ m x ++ w!" can be taken in " ++ a.text ++ w!" or in " ++ m whole ++ w!": write " ++ minus base ++ w!" or " ++ minus whole ++ given
+  else if a.vertices then
+    w!"`" ++ s ++ w!"` is said of sets of real numbers here, and the elements of " ++ (if x.isEmpty then w!"the set" else m x) ++
+      w!" are vertices of a graph: state the property with the edges of the graph, or define the word"
+  else if s == w!"dense" && real then
+    w!"`dense` can be meant in " ++ places ++ w!": write `dense in " ++ m base ++ w!"` or `dense in $\\mathbb{R}$`" ++ given
+  else
+    let sort (l : Codes) : Codes := if real then w!"set " ++ m l ++ w!" of real numbers" else w!"subset " ++ m l ++ w!" of " ++ m whole
+    let inside : Codes := w!" with " ++ m (letter ++ w!"\\subseteq " ++ base)
+    if s.drop (s.length - 3) == w!" of" then
+      w!"the " ++ s ++ [32] ++ m x ++ w!" can be taken in " ++ places ++ w!", and the two differ: for the second, introduce " ++ withArticle (sort letter) ++ inside ++
+        w!"; for the first, write the set in a formula" ++ given
+    else
+      -- (`open` in `S`: `U=S\cap V` with an open set `V`)
+      let trace : Codes := if s == w!"open" || s == w!"closed" then
+          let v := freeLetter (if s == w!"open" then [w!"V", w!"W", w!"O"] else [w!"C", w!"F", w!"E"]) [letter, base]
+          w!" for the second, and " ++ withArticle (sort letter) ++ w!" with " ++ m (letter ++ [61] ++ (if base.contains 32 then w!"(" ++ base ++ w!")" else base) ++ w!"\\cap " ++ v) ++
+            w!" for some " ++ s ++ (if real then w!" set " ++ m v else w!" subset " ++ m v ++ w!" of " ++ m whole) ++ w!" for the first"
+        else w!" for the second; for the first, state the property in a formula"
+      w!"`" ++ s ++ w!"` can be meant in " ++ places ++ w!", and the two differ: write " ++ withArticle (s ++ [32] ++ sort letter) ++ inside ++ trace ++ given
+
+/-- The letters of a set that is made of sets by unions, intersections, differences and complements. -/
+def setLetters : Nat → MT → List Codes
+  | 0, _ => []
+  | f + 1, m => match m with
+    | .id n => [n]
+    | .sup b (.id _) | .sub b _ => setLetters f b
+    | .app (.id op) [a, b] => if [w!"\\cup", w!"\\cap", w!"\\setminus"].contains op then setLetters f a ++ setLetters f b else []
+    | _ => []
+
+/-- The name of a type in a formula: `\mathbb{R}`, `G`. -/
+def wholeName (t : Ty) : M Codes := do
+  if t == .real then return w!"\\mathbb{R}"
+  let n ← tyName t
+  pure (if n.head? == some 36 && n.getLast? == some 36 then (n.drop 1).dropLast else w!"X")
+
+/-- Notions of the subsets of a structure that are taken in the structure, of a set in a part of it. -/
+def structureNotions : List Codes := [w!"normalizer of", w!"centralizer of", w!"additive centralizer of", w!"commutant of", w!"commensurator of", w!"normal closure of", w!"normal core of", w!"annihilator of"]
+
+/-- The finding about a notion of numbers, `the degree of $v$` of a polynomial or `the distance between $v$ and $w$`, at a vertex `v` of a graph. -/
+def ofVertexText (v s : Codes) : Codes :=
+  w!"$" ++ v ++ w!"$ is a vertex of a graph, and the words `the " ++ s ++ w!"` without the graph are read of numbers: say it with the graph (the degree of $v$ in $G$)"
+
+/-- A notion of the vocabulary (`the closure of $A$`, `the complement of $A$`) at a set that the text has put into another one, where the notion is not the same there
+and in the whole line or structure; and `the degree of $v$` of a vertex, or of a number: a finding. -/
+def insideArgs (p : Phrase) (args : List (MT × Tm × Ty)) : M Unit := do
+  let st ← get
+  let s := saidWords p
+  let inGraph : Bool := [w!"degree of", w!"order of"].contains s || st.vocab.notions.any (·.name == p ++ [.w w!"in", .v])
+  for (m, _, ty) in args do
+    match m, ty with
+    | .id v, .real =>
+      if inGraph && args.all (·.2.2 == .real) then
+        if (originOf st v).any (fun o => !o.isSet && o.words.any vertexWords.contains) then fail E.stop (ofVertexText v s)
+        if s == w!"degree of" then
+          fail E.stop (w!"$" ++ v ++ w!"$ is a number, and a number has no degree: name the graph of a vertex (the degree of $v$ in $G$), or introduce the letter (Let $p$ be a polynomial.)")
+    | _, .fn t .prop =>
+      -- (every letter of the set is a set in a part, `$A\cup B$` with `$A,B\subseteq\mathbb{N}$`)
+      let parts := (setLetters 16 m).map (aroundLetter st t)
+      let some a := (if parts.any (·.isNone) then none else parts.head?.bind fun x => x) | continue
+      -- (`the neighbourhood of $S$ in $G$`: words about the graph)
+      if a.vertices && args.any (fun x => x.2.2 != .real && x.2.2 != .fn .real .prop) then continue
+      let same : Bool := if t == .real then sameOnLine a s else (sameTopology a s).getD (!(a.own && structureNotions.contains s))
+      if !same then fail E.stop (aroundText (t == .real) (← wholeName t) ((shortText 16 m).getD w!"A") a s)
+    | _, _ => pure ()
+
 /-- The words of a phrase say where they are meant: `on $[a,b]$`, `at $c$`, `from $a$ to infinity`, `of the first $n$ terms`. -/
 def saysWhere (p : Phrase) : Bool :=
   (phraseWords p).any [w!"on", w!"at", w!"from", w!"near", w!"to", w!"first", w!"term", w!"terms"].contains
@@ -4750,6 +5023,7 @@ def wholeLineArgs (mem : Scope → Tm × Ty → MT → M Tm) (sc : Scope) (p : P
 points of the function are those on its set, and other words are refused (`wholeLineArgs`). `none`: the function is one on the line. -/
 def valueOnDomain (mem : Scope → Tm × Ty → MT → M Tm) (sc : Scope) (n : Notion) (args : List (MT × Tm × Ty)) : M (Option (Tm × Ty)) := do
   let p := n.name
+  insideArgs p args
   rightKind mem sc n.field p (args.map (·.2))
   if saysWhere p then
     wholeLineArgs mem sc p (args.map fun (m, _, t) => (m, t))
@@ -9197,7 +9471,7 @@ where
         let compl : Option (Tm × Ty) ← if d == w!"\\complement" || d == [99] then do
           let st0 ← get
           let r ← tryCatch (some <$> term f sc pf (.app (.id w!"@the")
-            [.text w!"complement", .text w!"of", b])) fun _ => pure none
+            [.text w!"complement", .text w!"of", b])) fun (e : Err) => if e.code == E.stop then throw e else pure none
           if r.isNone then set st0
           pure r
         else pure none
