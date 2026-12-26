@@ -931,6 +931,13 @@ srcDir = "tests"
 globs = ["NaturalDescribed.+"]
 
 [[lean_lib]]
+# What a letter stands for: the condition of a letter that a claim takes up, products of letters,
+# numbers or elements of a type, words without a noun.
+name = "NaturalLetters"
+srcDir = "tests"
+globs = ["NaturalLetters.+"]
+
+[[lean_lib]]
 # Where a binder, a hypothesis and a domain end; lists and trailing phrases after an equivalence.
 name = "Scopes"
 srcDir = "tests"

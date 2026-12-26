@@ -2328,9 +2328,6 @@ Let $x$ be a real number so that $x>1$. Then $x^3>1$.
 
 # Letters with words and no noun
 
-Let $n$ be odd. Then $n^2$ is odd.
-= Let $n$ be an odd integer. Then $n^2$ is odd.
-
 Let $x$ be positive. Then $x^2>0$.
 = Let $x$ be a positive real number. Then $x^2>0$.
 
@@ -2339,6 +2336,15 @@ Let $T$ be positive. Then $T^2>0$.
 
 For every positive $T$ we have $T^2>0$.
 ! say what kind of object $T$ is
+
+Let $f$ be odd. Then $f\ne0$.
+! say what kind of object $f$ is
+
+If $f$ is odd, then $f\ne0$.
+! say what kind of object $f$ is
+
+Let $f$ and $g$ be even. Then $f+g$ is even.
+! say what kind of object $f$ is
 
 Suppose that $S$ and $T$ are independent. Then $S=T$.
 ! say what kind of object $S$ is
@@ -2385,8 +2391,8 @@ Let $G=(V,E)$ be a graph with $|V|=3$. Then $|V|>2$.
 
 #vocab types,numbers
 
-If $n=4$, then every group $G$ of order $n$ is abelian.
-= Let $n=4$. Then every group $G$ of order $n$ is abelian.
+If $n\le3$, then every group $G$ of order $n$ is abelian.
+= Assume that $n\le3$. Every group $G$ of order $n$ is abelian.
 
 If $n=4$, then every group $G$ of order $n$ is abelian.
 ~ Let $n$ be an integer. Then every group $G$ of order $n$ is abelian.
@@ -2421,6 +2427,15 @@ Let $G$ be a group. Then there is a unique $x$ with $x^2=x$.
 
 Let $R$ be a commutative ring. Then $x^2\ne0$ for every nonzero $x$.
 ! a real number or an element of $R$
+
+Let $K$ be an ordered field. Let $x$ be positive. Then $x^2>0$.
+! a real number or an element of $K$
+
+Let $K$ be an ordered field. If $x$ is positive, then $x^2>0$.
+! a real number or an element of $K$
+
+Let $G$ be a group with $x^2=1$ for all $x$. Then $x=1$ for all $x$.
+! a real number or an element of $G$
 
 Let $G$ be a group. If $t>0$, then $t^2>0$.
 = Let $G$ be a group. Let $t$ be a real number. If $t>0$, then $t^2>0$.

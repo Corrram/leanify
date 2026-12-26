@@ -2681,9 +2681,11 @@ def solutionsStep (c : Ctx) (pre b : Items) : Step := (do
 
 /-! ### Objects that a sentence introduces -/
 
-/-- What an adjective alone says of a letter: `Let $n$ be odd` is about an odd integer. `positive`
-is said of integers and of real numbers, so it is not here. -/
-def adjectiveNoun (w : Codes) : Option (List Codes) :=
+/-- What an adjective alone says of the letters `vs`: `Let $n$ be odd` is about an odd integer. `positive`
+is said of integers and of real numbers, so it is not here. (Not of a letter that numbers do not have, `numberLetter`: `Let $f$ be odd.` may be about a
+function, `Let $I$ be prime.` about an ideal.) -/
+def adjectiveNoun (vs : List Codes) (w : Codes) : Option (List Codes) :=
+  if !vs.all (numberLetter [w]) then none else
   if w == w!"odd" then some ph!"an odd integer" else if w == w!"even" then some ph!"an even integer"
   else if w == w!"prime" then some ph!"a prime" else if w == w!"irrational" then some ph!"an irrational number"
   else if w == w!"rational" then some ph!"a rational number" else if w == w!"real" then some ph!"a real number"
@@ -2785,7 +2787,7 @@ def introduction (c : Ctx) (is : Items) : Option (List Items) :=
         -- (an adjective alone)
         if xs.all (fun x => (mapName x).isSome || isSignature x) then
           (if eachAdjective r then some (xs.map fun x => say p ph!"let" ++ [.mt x] ++ say p ph!"be" ++ r) else none)
-        else match adjectiveNoun a with
+        else match adjectiveNoun ls.flatten a with
           | some np =>
             if xs.all fun x => (relsOf x).all isBound then
               some (xs.map fun x => say p ph!"let" ++ [.mt x] ++ say p ph!"be" ++ say p np)
@@ -3163,7 +3165,8 @@ def adjectiveObjects (c : Ctx) (o : Items) : Option Items := do
   let (s, _, [.wd a _]) ← cut [ph!"be"] o | none
   let run := s.filterMap fun x => match x with | .mt ts => some ts | _ => none
   let names ← run.mapM singles
-  if !s.all (fun x => x.isM || x.isIn [[44], w!"and"]) || names.flatten.length < 2 || run.any (fun ts => (introduces c ts).isEmpty) then none
+  if !s.all (fun x => x.isM || x.isIn [[44], w!"and"]) || names.flatten.length < 2 || run.any (fun ts => (introduces c ts).isEmpty) ||
+    !names.flatten.all (numberLetter [a]) then none
   let np ← [(w!"real", ph!"real numbers"), (w!"odd", ph!"odd integers"), (w!"even", ph!"even integers")].lookup a
   some (s ++ say (posOf o) (w!"be" :: np))
 
@@ -3177,7 +3180,7 @@ def objectSentences (c : Ctx) (o : Items) : List Items :=
     if x.isIn [w!"a", w!"an", w!"the"] then [l ++ [.mt ts] ++ say p ph!"be" ++ o.drop 1]
     else if x.key == w!"be" then
       match o.drop 2 with
-      | [.wd a _] => (match adjectiveNoun a with
+      | [.wd a _] => (match adjectiveNoun (introduces c ts) a with
         | some np => if (introduces c ts).isEmpty then [l ++ o] else [l ++ o.take 2 ++ say p np]
         | none => [l ++ o])
       | _ => [l ++ o]

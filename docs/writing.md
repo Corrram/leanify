@@ -11943,8 +11943,9 @@ These rules keep the meaning certain:
 `Leanify/Natural.lean` has the steps, each with a comment that says what it replaces. The
 articles `tests/NaturalWordings`, `tests/NaturalDefinitions` and `tests/NaturalObjects` have
 examples of the rows below, `tests/NaturalRefused` has wordings that are refused,
-`tests/NaturalScope` has both for the reach of `not`, `and`, `or`, ranges and conditions, and
-`tests/wordings.txt` has pairs of wordings that must get the same reading.
+`tests/NaturalScope` has both for the reach of `not`, `and`, `or`, ranges and conditions,
+`tests/NaturalLetters` has sentences whose letters the text does not introduce, or not
+fully, and `tests/wordings.txt` has pairs of wordings that must get the same reading.
 
 Statements and their links:
 

@@ -7536,33 +7536,7 @@ def ensureEnds (sc : Scope) (x y : Codes) : M Unit := do
 `Let $n$ be odd.`, `Let $f$ be continuous.`, `every positive $x$`: the words, or the letter, say what kind of object it is, where one kind alone comes
 into question. Otherwise nothing says it (`Let $X$ be normal.`, `Let $P$ be irreducible.`), and the sentence is refused. -/
 
-/-- A letter without its marks, its index and its accent: `x` for `x'`, `x_1` and `\hat{x}`. -/
-def letterBase (v : Codes) : Codes :=
-  let b := Math.markBase v
-  let inner := (b.dropWhile (· != 123)).drop 1
-  if inner.isEmpty then b else inner.filter (· != 125)
-
-/-- The letters that authors give to functions. -/
-def functionLetter (v : Codes) : Bool :=
-  match letterBase v with
-  | [c] => ([102, 103, 104, 117, 118, 119, 70, 71, 72] : List Nat).contains c
-  | 92 :: g => [w!"phi", w!"varphi", w!"psi", w!"Phi", w!"Psi"].contains g
-  | _ => false
-
-/-- Whether a letter `v` with the words `ws`, which fit a number, is one without doubt: `x`, `K` and `\varepsilon` are, `f`, `T` and `\mu` are not
-(`Let $f$ be odd.`), unless the words themselves are of numbers alone (`for all sufficiently large $T$`). -/
-def numberLetter (ws : List Codes) (v : Codes) : Bool :=
-  let says (l : List Codes) : Bool := ws.any l.contains
-  let ofIntegers : Bool := says [w!"prime", w!"composite", w!"squarefree", w!"coprime", w!"divisible"]
-  says [w!"irrational", w!"sufficiently", w!"small", w!"large"] || (ws.contains w!"real" && !functionLetter v) ||
-  match letterBase v with
-  | [c] =>
-    if 97 ≤ c && c ≤ 122 then !functionLetter v || (ofIntegers && 117 ≤ c)
-    else ([75, 77, 78] : List Nat).contains c || (c == 67 && !ofIntegers && !says [w!"even", w!"odd"])
-  | 92 :: g => g == w!"ell" || (!ofIntegers && !says [w!"even", w!"odd"] &&
-      [w!"alpha", w!"beta", w!"gamma", w!"delta", w!"epsilon", w!"varepsilon", w!"zeta", w!"eta", w!"theta", w!"vartheta", w!"kappa",
-        w!"lambda", w!"xi", w!"rho", w!"varrho", w!"sigma", w!"tau"].contains g)
-  | _ => false
+open Flex (letterBase functionLetter numberLetter)
 
 /-- Whether a letter with the words `ws` is an object of the kind `noun`, the only kind that the words fit, without doubt: a function by its letter or
 by a place (`continuous on $[a,b]$`), a sequence by its terms or by `convergent`, a random variable by its distribution, a set by the space that it lies
@@ -7586,6 +7560,34 @@ def unsaidText (x : Codes) (nouns : List (List Codes)) : Codes :=
   | last :: more@(_ :: _) =>
     w!"the words fit several kinds of objects (" ++ w!", ".intercalate more.reverse ++ w!" or " ++ last ++ w!"): " ++ kind
   | _ => kind
+
+/-- What a word about numbers says of a letter `x`, as a relation to `0`: `x>0` for `positive`. -/
+def signRel (w : Codes) : Option Rel :=
+  if w == w!"positive" then some .gt else if w == w!"negative" then some .lt else if w == w!"nonnegative" then some .ge
+  else if w == w!"nonpositive" then some .le else if w == w!"nonzero" then some .ne else none
+
+/-- In the second reading of a sentence (`openLetters`), the letter of `every positive $x$` and `every nonzero $x$ with $x^2=x$` as an element of the type of
+the article, where `x>0`, `x\ne0` and the conditions behind `with` can be said of its elements. (That reading only asks whether the sentence is a
+statement, so that the conditions are read and not kept.) -/
+def elementInfo (before : List Chunk) (v : List MTok) (rest : List Chunk) (outer : Scope) : M (Option BindInfo) := do
+  let st ← get
+  let some (k, ls) := st.asElements | return none
+  let some x := varName v | return none
+  if !ls.contains x || Math.isIndexLetter x || st.letters.contains x || Grammar.seqParenName v then return none
+  let words := before.filterMap fun c => match c with | .w w => if w == w!"and" then none else some w | _ => none
+  let rels := words.filterMap signRel
+  if rels.isEmpty || rels.length != words.length || before.any (fun c => match c with | .w _ => false | _ => true) then return none
+  -- (`with $x^2=x$ and $x<1$`, `such that $x^2=x$`)
+  let behind := rest.dropWhile fun c => match c with | .w w => [w!"with", w!"such", w!"that", w!"satisfying"].contains w | _ => false
+  let conds : Option (List MT) := if !rest.isEmpty && behind.length == rest.length then none else
+    (behind.filter fun c => match c with | .w w => w != w!"and" | _ => true).mapM fun c => match c with | .m ts => Math.parseFormula ts | _ => none
+  let some conds := conds | return none
+  let sc : Scope := (x, .tvar k) :: outer
+  for m in rels.map (fun r => MT.chain (.id x) [(r, .num 0)]) ++ conds do
+    let (_, t) ← Elab.term 100000 sc none m
+    if t != .prop then fail E.type
+  modify fun st => { st with elementsMade := x :: st.elementsMade }
+  return some ⟨x, .tvar k, none⟩
 
 /-- In the second reading of a sentence (`openLetters`), a letter with words and no noun as an element of the type of the article: `nonzero $x$` as
 `nonzero element $x$ of $R$`, and a sign as a condition, `positive $x$` as `element $x$ of $K$ with $x>0$`. The words before the letter, the letter, and
@@ -8034,7 +8036,9 @@ def nounPhraseWith (np : List Chunk) (outer : Scope := []) : M BindInfo := do
     let condOk := match post with
       | .w p :: _ => [w!"with", w!"such", w!"satisfying"].contains p
       | _ => false
-    if isVar && !ws.isEmpty && (postOk || condOk) && ws.all noNoun && post.all noNoun then
+    let bareWords : Bool := isVar && !ws.isEmpty && (postOk || condOk) && ws.all noNoun && post.all noNoun
+    if bareWords then
+      if let some b ← elementInfo ws v post outer then return b
       if let some np' ← elementNP ws v post then return ← nounPhrase0 np' outer
     if isVar && !ws.isEmpty && postOk && ws.all noNoun && post.all noNoun then
       let r : Option Err × Option Ty ← tryCatch (do let b ← nounPhrase0 np outer; pure (none, some b.ty)) (fun e => pure (some e, none))
@@ -8042,6 +8046,9 @@ def nounPhraseWith (np : List Chunk) (outer : Scope := []) : M BindInfo := do
       let x := (varName v).getD []
       if (r.1.map (·.code)) == some E.type || (r.2 == some .real && !st00.letters.contains x && !numberLetter (wordsOf (ws ++ post)) x) then
         np := [.w w!"@some", .m v] ++ ws ++ post
+    -- (`every nonzero $x$` beside a ring: `openLetters` asks whether it may be an element)
+    if bareWords && (wordsOf ws).any (fun w => (signRel w).isSome) then
+      if let some x := varName v then Elab.noteLetter x
   -- `@some $f$ continuous on $[a,b]$` (`Let $f$ be continuous on $[a,b]$.`, words without a
   -- noun): the one kind of object of the vocabulary that the words fit, with its noun, where the words or
   -- the letter leave no doubt about it (`kindTaken`; a number, where the letter is one that numbers have)
@@ -8070,6 +8077,7 @@ def nounPhraseWith (np : List Chunk) (outer : Scope := []) : M BindInfo := do
         | .p 45 => true
         | _ => false
       let rest := post.drop pre.length
+      if let some b ← elementInfo pre v rest outer then return b
       if let some np' ← elementNP pre v rest then return ← nounPhrase0 np' outer
       -- (`Let $f$ be functions on $A$.`: a noun in the plural is no property of one object)
       if pre.any fun c => match c with
@@ -8083,6 +8091,9 @@ def nounPhraseWith (np : List Chunk) (outer : Scope := []) : M BindInfo := do
       let preWs := pre.filterMap fun c => match c with | .w w => some w | _ => none
       if !preWs.isEmpty && preWs.length == pre.length &&
           V.nouns.any (fun n => n.sing == preWs.map PItem.w && n.arg.isNone) then
+        -- (`Let $f$ be real.`: a number, or a function with real values)
+        let x := (varName v).getD []
+        if preWs == [w!"real"] && !st00.letters.contains x && !numberLetter preWs x then fail E.finding (unsaidText x [])
         match ← tryCatch (some <$> nounPhrase0 (pre ++ [.m v] ++ rest) outer) (fun _ => pure none) with
         | some bi => return bi
         | none => set st00
@@ -16701,7 +16712,17 @@ functions on the unit square (on the class of its definition, or on `A`), or of 
 class of such functions. -/
 def adjectiveTmCore (sc : Scope) (t : Tm) (ty : Ty) (defDom : Option Tm) (a : List Codes)
     (on : Option MT) (defCod : Option Tm := none) : M Tm := do
-  if ty == .real then
+  -- (`$x$ is positive` as `$x>0$` of an element of a type, in the second reading of a sentence, `openLetters`)
+  let ofElement : Option Rel := match (← get).asElements, ty, a with
+    | some _, .tvar _, [w] => signRel w
+    | _, _, _ => none
+  if let some r := ofElement then
+    if on.isSome then fail E.unsupported
+    let x := w!"@element"
+    let (p, pt) ← Elab.term 100000 ((x, ty) :: sc) none (.chain (.id x) [(r, .num 0)])
+    if pt != .prop then fail E.type
+    pure (.app (.lam ty .tt p) t)
+  else if ty == .real then
     if on.isSome then fail E.unsupported
     if a == [w!"positive"] || a == [w!"strictly", w!"positive"] then pure (.lt (.num 0) t)
     else if a == [w!"negative"] || a == [w!"strictly", w!"negative"] then pure (.lt t (.num 0))
