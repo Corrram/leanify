@@ -294,6 +294,9 @@ structure PastCase where
   refuted : Bool
   deriving Inhabited, Repr, Lean.ToExpr
 
+/-- The list item of a hypothesis about an object that a part of a proof has chosen, where this part has ended (`Compile.St.heading`): no sentence is in it. -/
+def endedItem : Nat := 1999999999
+
 /-- An assumption of a result or a proof, or the heading of one of its cases or parts, with what was in force before it: this is in force again where it
 ends (`St.leave`). So the letters and the conditions that are introduced under an assumption end with it. -/
 structure Frame where

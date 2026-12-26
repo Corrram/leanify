@@ -251,9 +251,11 @@ def flush (s : St) : St :=
   | [] => s
   | c =>
     let toks := c.reverse
-    -- (formulas that begin a paragraph as a heading does, `\emph{$x\ge0$.}`: only a proof has cases)
+    -- (formulas that begin a paragraph as a heading does, `\emph{$x\ge0$.}`: only a proof has cases. `\paragraph{Uniqueness.}` in a proof is such a heading)
     let toks := match toks with
-      | ⟨.cmd h, _, _⟩ :: r => if h == w!"@paraheading" && s.ctx.kind != .proof && r.any (·.math) then r else toks
+      | ⟨.cmd h, p, m⟩ :: r =>
+        if h == w!"@paraheading" && s.ctx.kind != .proof && r.any (·.math) then r
+        else if (h == w!"paragraph" || h == w!"subparagraph") && s.ctx.kind == .proof then ⟨.cmd w!"@paraheading", p, m⟩ :: r else toks
       | _ => toks
     let start := (toks.headD default).pos
     let stop := (c.headD default).pos + 1

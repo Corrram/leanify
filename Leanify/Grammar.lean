@@ -1261,6 +1261,10 @@ structure Turn where
   /-- `Without loss of generality, assume that …`, `We may assume that …`: not the assumption that a contradiction refutes, nor one that another
   case replaces. -/
   costless : Bool := false
+  /-- `Now let $x\le1$.`, `Then let …`: the sentence goes on to something else. -/
+  next : Bool := false
+  /-- `On the other hand, let $x\le1$.`: the opposite of the case before it. -/
+  opposite : Bool := false
   /-- The sentence has a word such as `suppose`. A condition that it states without one belongs to the object that it introduces (`Let $c>0$ be such
   that …`): no assumption either. -/
   assumes : Bool := false

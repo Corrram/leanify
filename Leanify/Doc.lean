@@ -16469,11 +16469,17 @@ def plainDomain (b : BindInfo) : MT := match b.pred with
       else if (Tm.conjuncts t).any fun t => t == .app (.prim .isInt) (.loc 0) then w!"\\mathbb{Z}" else w!"\\mathbb{R}")
   | _ => .id w!"\\mathbb{R}"
 
+/-- An assumption that holds for a case: not one for contradiction, nor one that costs nothing. -/
+def openCase (fr : Frame) : Bool := !fr.closed && match fr.kind with
+  | .plain | .unread | .headed => true
+  | _ => false
+
 /-- The state in which the heading of a part begins (`Natural.headOf`): the last part of the same sort in the same place ends, `Case 1` with `Case 2`, `(a)` with
 `(b)`. With a case, all ends that has been introduced since its heading. With another part, the assumptions made since then; an object that the proof has introduced
 there outside of them (`Let $t>0$.`) stays. A step (`whole` is false) can make an assumption for the rest of the proof: one for contradiction, or without loss of
 generality. The first heading of its sort ends nothing. -/
 def _root_.Leanify.St.heading (st : St) (isResult : Bool) (kind : Opening) (whole : Bool) (label : List Codes) (item sent : Nat) : St :=
+  let e := st.curEnv
   let here := st.frames.takeWhile (·.item == item)
   -- (`(i)` after `(h)`)
   let label := match label with
@@ -16487,6 +16493,10 @@ def _root_.Leanify.St.heading (st : St) (isResult : Bool) (kind : Opening) (whol
     let below := st.frames.drop (k + 1)
     if kind == .headed then (st.leave isResult old below).enter kind item sent false (pastCase st old :: old.before) label else
     let since := here.take k
+    -- (what the part has assumed, as a case of the proof: `In both cases, …`)
+    let past : PastCase := match (since.filter openCase).getLast? with
+      | some fr => pastCase st fr
+      | none => { conds := some [], letters := [], refuted := false }
     let reach := if whole then since else since.takeWhile fun fr => fr.kind != .contra || fr.closed
     let ends (fr : Frame) : Bool := match fr.kind with
       | .plain | .unread | .headed => true
@@ -16497,11 +16507,16 @@ def _root_.Leanify.St.heading (st : St) (isResult : Bool) (kind : Opening) (whol
       | none => st
     -- (the headings since then belonged to the last part)
     let kept := (st.frames.take (st.frames.length - (below.length + 1))).filter fun fr => !fr.kind.isHeading
-    { st with frames := kept ++ below }.enter kind item sent false [] label
+    -- (an object that the part has chosen, `Let $t\ge0$ be such that $x=1+t$.`: its condition is one of the claims about it alone)
+    let chosen (hs : List Hyp) : List Hyp := if !whole then hs else
+      hs.map fun (h : Hyp) => if h.env == e && h.sent ≥ old.sent && !h.contra then { h with item := endedItem } else h
+    { st with frames := (kept.map fun (fr : Frame) => { fr with hyps := chosen fr.hyps }) ++ below, envHyps := chosen st.envHyps }.enter kind item sent false
+      (past :: old.before) label
 
 /-- The state for a sentence that speaks of all the cases before it (`In both cases, $B$.`: `n` of them, `0` if the words do not say how many), and what is
 wrong with these words. Such a sentence is said without the condition of the last case, and without what the case has introduced. The cases of a list have ended with it, and after
-`If …, then …. If …, then ….`, or where the sentence before names the cases (`named`: a statement with `or`), there is nothing to end. -/
+`If …, then …. If …, then ….`, or where the sentence before names the cases (`named`: a statement with `or`), there is nothing to end. The parts of a proof
+(`(a) Suppose that $x>0$. … (b) Suppose that $x\le0$. …`) are its cases if each of them makes an assumption. -/
 def _root_.Leanify.St.endCases (st : St) (isResult : Bool) (env item sent n : Nat) (named : Bool) : St × Option Codes :=
   let conditional (k : Nat) : Bool := st.said.any fun s => s.env == env && s.sent + k == sent
   if named || (conditional 1 && conditional 2) then (st, none) else
@@ -16509,16 +16524,23 @@ def _root_.Leanify.St.endCases (st : St) (isResult : Bool) (env item sent n : Na
   match (here.zipIdx.find? fun (fr, _) => !fr.before.isEmpty) with
   | some (fr, k) =>
     let count := fr.before.length + 1
+    let part : Bool := fr.kind.isHeading && fr.kind != .headed
+    let assumed : Option (Frame × Nat) := if part then ((here.take k).zipIdx.filter fun (fr, _) => openCase fr).getLast? else some (fr, k)
+    match assumed with
+    | none => (st, none)
+    | some (fr', k') =>
+    if part && fr.before.any fun (p : PastCase) => p.conds.any (·.isEmpty) then
+      (st, some w!"these words speak of cases, and not every part of the proof before this sentence makes an assumption: say which cases are meant") else
     if n != 0 && n != count then
       (st, some (w!"these words speak of " ++ ([w!"no", w!"one", w!"two", w!"three", w!"four", w!"five", w!"six"][n]?.getD w!"several") ++ w!" cases, and there are " ++
         ([w!"no", w!"one", w!"two", w!"three", w!"four", w!"five", w!"six"][count]?.getD w!"more") ++ w!" of them before this sentence: say which cases are meant")) else
     -- (a letter that every case has introduced, `Suppose first that $x>0$.`: a number)
-    let cases : List PastCase := (pastCase st fr :: fr.before).filter fun (p : PastCase) => !p.refuted
+    let cases : List PastCase := (pastCase st fr' :: fr.before).filter fun (p : PastCase) => !p.refuted
     let common : List BindInfo := match cases with
       | p :: ps => p.letters.filter fun (b : BindInfo) => ps.all fun (q : PastCase) => q.letters.any fun (o : BindInfo) =>
           o.name == b.name && o.ty == b.ty && o.pred == b.pred
       | [] => []
-    let st := st.leave isResult fr (st.frames.drop (k + 1))
+    let st := st.leave isResult fr' (st.frames.drop (k' + 1))
     -- (in a result, the letters of an ended case stay for its proof)
     let st := if !isResult || common.isEmpty then st else
       { st.forget env (common.map (·.name)) with ended := st.ended.filter fun v => !common.any (·.name == v) }
@@ -17045,7 +17067,10 @@ def claimSentenceCore (c : SentCtx) (topic : Topic) (binds : List Bind) (cls : L
       -- … Let $h$ be differentiable at $x_0$. Then $h$ is continuous at $x_0$.`)
       let envNames := st0.envBinders.map (·.name)
       let about (h : Hyp) : List Codes := hypAbout envNames h
+      let chosen (h : Hyp) : List Codes := if !over h then [] else (st0.opened.filter fun o => o.env == h.env && o.sent == h.sent).map (·.name)
       let touches (used : List Codes) (h : Hyp) : Bool :=
+        let own := chosen h
+        if !own.isEmpty then own.any used.contains else
         (!isResult && !over h) || h.heading || h.contra || (about h).isEmpty || (about h).any used.contains
       let rec close : Nat → List Codes → List Codes
         | 0, u => u
@@ -18148,6 +18173,27 @@ def supposeIn (c : SentCtx) (hyps : List Clause) (additive caseLike contra : Boo
   endAssumption stated (st.envBinders.map (·.name))
   pure r
 
+/-- Whether the conditions on letters in force that a `Let` states begin another case, as `Suppose now that $x\le1$.` does: `Now let $x\le1$.` after `Suppose first
+that $x>1$.`, where both are about the same letters, and `On the other hand, let $x\le1$.` after any assumption. A condition on other letters is added to the
+assumption. In the cases between these, the words do not say what is meant. -/
+def letBeginsCase (c : SentCtx) (hyps : List Clause) : M Bool := do
+  let st ← get
+  if c.ctx.kind == .text || !(st.turn.next || st.turn.opposite) then return false
+  let item := c.ctx.items.headD 0
+  let around := st.frames.takeWhile fun fr => fr.item == item && !fr.kind.isHeading && fr.kind != .contra
+  let some fr := around.find? fun fr => fr.kind == .plain || fr.kind == .unread | return false
+  if fr.closed || st.turn.opposite || fr.kind == .unread then return true
+  let names := st.envBinders.map (·.name)
+  let about (ks : List Clause) : List Codes :=
+    ((ks.flatMap fun h => clauseFree st [] { cites := [], clause := h }).filter names.contains).eraseDups
+  let new := about hyps
+  let old : List Codes := match fr.conds with
+    | some ks => (fr.letters ++ about ks).eraseDups
+    | none => names
+  if !new.any old.contains then return false
+  if (fr.first || !fr.before.isEmpty) && new.all old.contains && old.all new.contains then return true
+  fail E.final w!"the words do not say whether this condition begins another case or is added to the assumption before it: write `Suppose now that …` for another case, and `Suppose further that …` for a condition that is added"
+
 /-- `Let $p\ge3$ and let $x>0$.`, `Fix $x>0$.`: the new letters, the conditions on the others (`letParts`), and definitions. -/
 def letIn (c : SentCtx) (binds : List Bind) (defs : List MT) : M (List Nat × List Nat) := do
   renewals c true binds [] []
@@ -18155,13 +18201,15 @@ def letIn (c : SentCtx) (binds : List Bind) (defs : List MT) : M (List Nat × Li
   let (rest, hyps) ← letParts c binds
   if hyps.isEmpty then assumeIn c binds defs else
   let both (r r' : List Nat × List Nat) : List Nat × List Nat := (r.1 ++ r'.1, r.2 ++ r'.2)
+  let another ← letBeginsCase c hyps
   -- (`Let $z>0$ and let $p<z$.`: after the binder of `z`)
   let new := bindNames (← get) [] rest
   if (hyps.flatMap statedFacts).any fun m => (freeIds 64 [] m).any new.contains then do
+    if another then fail E.final w!"this sentence begins another case, and it introduces a letter too: write two sentences (Suppose now that …. Let …)"
     let r ← assumeIn c rest defs
     pure (both r (← supposeIn c hyps false false false none))
   else do
-    let r ← supposeIn c hyps false false false none
+    let r ← supposeIn c hyps false another false none
     if rest.isEmpty && defs.isEmpty then pure r else pure (both r (← assumeIn c rest defs))
 
 /-- The heading of a case, `\item \emph{$x\ge0$.}`: a hypothesis of the sentences of its
@@ -22339,7 +22387,7 @@ def placeOf (c : CState) (s : Sentence) : Placed :=
       if !h.cond.isEmpty then (if h.rest.isEmpty then { s := suppose h.cond, place, condition := true } else { s, place })
       else if h.rest.isEmpty then { s := alone, place }
       else if states h.rest then { s := suppose h.rest, place, condition := true }
-      else { s := words h.rest, place }
+      else { s := words h.rest, place, doubtful := Natural.conditionFront (sort == w!"induction") h.rest }
     else if h.rest.isEmpty || (marked && !is.any (·.isM)) then { s := alone, place }
     else if h.isMark && Natural.conditionAlone h.rest then { s := words h.rest, place := { place with unclear := some open1 } }
     else { s := words h.rest, place }
@@ -22352,7 +22400,7 @@ def placeOf (c : CState) (s : Sentence) : Placed :=
       let induction := open?.any fun fr => fr.label.head? == some w!"induction"
       if Natural.conditionAlone is && (!induction || Natural.boundsLetter is) then
         (if open?.isSome then { s := suppose is, condition := true } else asCase [] is)
-      else { s, doubtful := Natural.mayBeCondition is && !induction }
+      else { s, doubtful := (Natural.mayBeCondition is && !induction) || Natural.conditionFront induction is }
     else match Natural.inAllCases is with
       | some (n, r) =>
         let named : Bool := c.prevEnv == s.ctx.env &&
@@ -22369,7 +22417,11 @@ def compileEach (envs : List (Codes × Nat)) (c : CState) (s : Sentence) (ts : L
     | t :: ts, c', ds, cs =>
       let r := compileOneScoped envs c' { s with toks := t }
       match r.outcomesRev.head? with
-      | some (.compiled d k) => go ts { r with idx := c.idx, outcomesRev := c.outcomesRev } (ds ++ d) (cs ++ k)
+      | some (.compiled d k) =>
+        -- (a letter that a condition introduces is one of its case alone)
+        let own : List Codes := (r.st.opened.filter fun (o : Opened) => o.env == s.ctx.env && o.sent == c.idx && o.how != Introduced.byLet).map fun (o : Opened) => o.name
+        let st := if own.isEmpty then r.st else ({ r.st with curEnv := s.ctx.env } : St).forget s.ctx.env own
+        go ts { r with idx := c.idx, outcomesRev := c.outcomesRev, st } (ds ++ d) (cs ++ k)
       | some o => { c with idx := c.idx + 1, outcomesRev := o :: c.outcomesRev, proofs := r.proofs }
       | none => r
   go ts c [] []
@@ -22536,11 +22588,15 @@ def compileOne (envs : List (Codes × Nat)) (c : CState) (s : Sentence) : CState
   let r := if placed.condition && r.outcomesRev.head? == some .prose then
       { r with st := { r.st with frames := match r.st.frames with | (fr : Frame) :: below => (if fr.kind == .headed then { fr with conds := none } else fr) :: below | [] => [] } }
     else if placed.doubtful && read r && r.st.claims.length > c.st.claims.length then
-      refuse w!"this sentence stands where a case has its condition, and the words do not say whether it is that or a claim: begin the case with its condition (Suppose that …)"
+      -- (the case begins all the same)
+      let pos := (s.toks.head?.map fun (p : PTok) => p.pos).getD 0
+      let r := compileOneScoped envs c { s with toks := [⟨.cmd w!"@paraheading", pos, false⟩, Flex.W pos w!"part", Flex.period pos] }
+      { r with outcomesRev := .failed ⟨E.finding, w!"this sentence stands where a case has its condition, and the words do not say whether it is that or a claim: begin the case with its condition (Suppose that …)"⟩ ::
+          r.outcomesRev.drop 1 }
     else r
   -- (`Equality holds if and only if $a=b$.` after a statement without an inequality)
   let r := if !isResult || read r || !Natural.saysEquality asWritten || (match r.outcomesRev.head? with | some (.failed e) => e.isFinding | _ => false) then r else
-    refuse w!"the statement before this sentence has no inequality of its own that the words can mean: write the statement out (We have $a=b$ if and only if …)"
+    refuse w!"the words do not say which inequality they mean, and under which conditions: write the statement out (We have $a=b$ if and only if …)"
   -- (a sentence without a formula stands between a statement and what is said of its inequality)
   let r := if r.st.ineqs.1 + 1 == c.idx && r.st.claims.length == c.st.claims.length && !s.toks.any (·.math) then
     { r with st := { r.st with ineqs := (c.idx, r.st.ineqs.2) } } else r

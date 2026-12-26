@@ -646,6 +646,9 @@ def turnOf (is : Items) : Grammar.Turn :=
     first := has [w!"first", w!"firstly"] front && has assuming front
     costless := (cut [ph!"without loss of generality", ph!"without any loss of generality", ph!"without restriction", ph!"wlog"] front).isSome ||
       (has [w!"may", w!"can"] front && has assuming front)
+    next := has [w!"now", w!"next", w!"then", w!"secondly", w!"second", w!"third", w!"finally", w!"lastly"] front
+    opposite := has [w!"conversely", w!"instead", w!"otherwise"] front ||
+      (cut [ph!"on the other hand", ph!"in the other case", ph!"in the second case", ph!"in the remaining case"] front).isSome
     assumes := has (assuming ++ [w!"case", w!"cases"]) is }
 
 /-- The names of the maps that a sentence writes with their signature, `$f\colon A\to B$`. -/
@@ -4346,6 +4349,17 @@ def boundsLetter (is : Items) : Bool := match dropPeriod is with
 def mayBeCondition (is : Items) : Bool :=
   is.head?.any (fun i => i.isM || i.isIn [w!"the", w!"both", w!"neither", w!"either", w!"all", w!"no", w!"every", w!"each", w!"at", w!"exactly", w!"none"]) &&
     !has [w!"since", w!"because", w!"hence", w!"thus", w!"therefore", w!"so", w!"then", w!"by"] is
+
+/-- Whether a sentence begins with a formula that is a statement and goes on with what follows from it, `$x\ge0$, so $x^3\ge0$.`: behind the heading of a case, this
+formula is its condition. `induction`: behind `Base case.`, where a claim about numbers can stand there too (`$1^2=1$, so …`). -/
+def conditionFront (induction : Bool) (is : Items) : Bool := match is with
+  | .mt ts :: r =>
+    let drop (ws : List Codes) (r : Items) : Items := match r with | i :: r' => if i.isIn ws then r' else r | [] => r
+    let r := drop [w!"and"] (drop [[44], [59]] r)
+    isStatement ts && (!induction || boundsLetter [.mt ts]) &&
+      r.head?.any (·.isIn [w!"so", w!"hence", w!"thus", w!"therefore", w!"then", w!"whence", w!"consequently", w!"which", w!"that", w!"where", w!"thereby", w!"since",
+        w!"because", w!"we"])
+  | _ => false
 
 /-- Whether a sentence announces the cases that follow it, `We distinguish two cases:`, `There are three possibilities.` -/
 def announcesCases (is : Items) : Bool :=
