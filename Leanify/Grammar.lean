@@ -5750,7 +5750,7 @@ def existenceWith (sub : List Chunk → Option (Clause × List Chunk)) (cs : Lis
         -- (a letter alone, `there is a unique $x$ with …`: a real number, not an index letter)
         let ts : List MTok ← match binderMath ts, bareBinder ts with
           | some ([_], _), _ => some ts
-          | none, some ([v], _) => if Math.isIndexLetter v then none else some (ts ++ [MTok.cmd w!"in", MTok.id w!"\\mathbb{R}"])
+          | none, some ([v], _) => if Math.isIndexLetter v then none else some ts
           | _, _ => none
         match followingProperty r1 <|> kw [w!"such", w!"that"] r1 <|> kw [w!"with"] r1 with
         | some r2 => do
