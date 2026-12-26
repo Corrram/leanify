@@ -506,6 +506,10 @@ checks() {
   grep -q "the bundle probability has distributions, information" "$TMP/fields.txt" || fail "tests/Information: the bundle is not named"
   endgroup
 
+  group "The readings write each notion by a name of its own, with all of its arguments"
+  "$GLOSSARY" --names || fail "glossary --names failed (see output above)"
+  endgroup
+
   group "The glossary of the vocabulary is up to date"
   "$GLOSSARY" > "$TMP/glossary.md"
   if [ "${UPDATE:-}" = 1 ]; then cp "$TMP/glossary.md" docs/glossary.md; echo "wrote docs/glossary.md"

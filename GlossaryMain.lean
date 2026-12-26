@@ -1,9 +1,10 @@
 import Leanify.Library.Fields
+import Leanify.Render
 
 /-! `lake exe glossary > docs/glossary.md` writes the glossary of the vocabulary:
 every phrase of every field, with its type and meaning. -/
 
-open Leanify
+open Leanify hiding phraseText
 
 def mtokText : MTok → String
   | .id n => Codes.toString n
@@ -365,8 +366,160 @@ def modelsFile : List String :=
    "set_option linter.overlappingInstances false"] ++
   checks.1 ++ ["", "end"]
 
+/-! ## The printed names -/
+
+/-- The sign that stands for argument `k` of a constant in the check of the names. No name
+of a vocabulary has it. -/
+def argSign (k : Nat) : String := "\\arg" ++ String.singleton (Char.ofNat (65 + k))
+
+/-- The parts of a reading without the braces and spaces that do not show in print. -/
+partial def shownParts (ps : List NamePart) : List NamePart :=
+  ps.flatMap fun p => match p with
+    | .group b => shownParts b
+    | .sign " " => []
+    | .script m _ b => [.script m true (shownParts b)]
+    | .command c as => [.command (if c == "\\mathrm" then "\\operatorname" else c) (as.map shownParts)]
+    | p => [p]
+
+/-- The parts of a reading as a text. -/
+partial def partsText (ps : List NamePart) : String := String.join <| ps.map fun p => match p with
+  | .place k => s!"#{k + 1}"
+  | .sign s => s
+  | .script m _ b => String.singleton m ++ "{" ++ partsText b ++ "}"
+  | .group b => partsText b
+  | .command c as => c ++ String.join (as.map fun a => "{" ++ partsText a ++ "}")
+
+/-- Whether a sign beside the sum `s+t` takes one of its terms away: `s+t\cdot u`. -/
+partial def takenApart (s t : String) (ps : List NamePart) : Bool :=
+  here none ps || ps.any fun p => match p with
+    | .script _ _ b => takenApart s t b
+    | .command _ as => as.any (takenApart s t)
+    | _ => false
+where
+  here (before : Option NamePart) : List NamePart → Bool
+    | .sign a :: .sign "+" :: .sign b :: r =>
+      if a == s && b == t then !(before.all left && r.head?.all right)
+      else here (some (.sign a)) (.sign "+" :: .sign b :: r)
+    -- (the script of a sign is part of the sign: `\le_v`)
+    | .script m f b :: r => here (if before.any between then before else some (.script m f b)) r
+    | p :: r => here (some p) r
+    | [] => false
+  between : NamePart → Bool
+    | .sign x => relationSigns.contains x || [",", ";", ":", "|", "\\|", "\\colon", "+", "\\bigm", "\\mid"].contains x
+    | .command c _ => relationCommand c
+    | _ => false
+  left (p : NamePart) : Bool :=
+    between p || match p with | .sign x => openingSigns.contains x || ["\\bigl", "\\Bigl"].contains x | _ => false
+  right (p : NamePart) : Bool :=
+    between p || match p with | .sign x => closingSigns.contains x || ["-", "\\bigr", "\\Bigr"].contains x | _ => false
+
+/-- The parameters of a type in the order in which they occur. -/
+def parOrder (acc : List Nat) : Ty → List Nat
+  | .par j => if acc.contains j then acc else acc ++ [j]
+  | .fn a b | .tapp a b => parOrder (parOrder acc a) b
+  | _ => acc
+
+/-- A type with its parameters numbered in the order `o`. -/
+def renamePars (o : List Nat) : Ty → Ty
+  | .par j => .par (o.idxOf j)
+  | .fn a b => .fn (renamePars o a) (renamePars o b)
+  | .tapp a b => .tapp (renamePars o a) (renamePars o b)
+  | t => t
+
+/-- Constants of several vocabularies that are one notion, and share a printed name (their
+Lean names, without `Leanify.` and `Types.`). -/
+def oneNotion : List (List String) :=
+  [["quotKerZero", "quotKer", "kerZero", "kerOf"],
+   ["QNAddSubsemigroupEvenOf", "QNAddSubgroupEvenOf", "QNAddSubmonoidEvenOf"],
+   ["QNSubsemigroupSquareOf", "QNSubgroupSquareOf", "QNSubmonoidSquareOf"],
+   ["VZpowOf", "VNatPowOf", "npow"], ["FunCommute2Of", "FunCommuteOf"],
+   ["IsCompleteIn", "IsCompleteSet"], ["JCWholeSetOf", "QCWholeSetOf"],
+   ["KNFiniteSupportOf", "HasFiniteSupportMap"], ["KSMvPSConstantCoeffFOf", "KSMvPSConstantCoeffOf"],
+   ["MNdfEraseOf", "MNfsEraseOf"], ["MNdfFilterOf", "MNfsFilterOf"],
+   ["MNdfNeLocusOf", "MNfsNeLocusOf"], ["MNdfSupportOf", "MNfsSupportOf"],
+   ["MapFactorsThroughOf", "FactorsThroughOf"],
+   ["OZPreservesCofilteredLimitsOf", "ZPreservesCofilteredLimitsOf"],
+   ["QNAddSubmonoidSumSqOf", "QNSubsemiringSumSqOf"],
+   ["QNSubalgebraAlgebraicClosureOf", "ZAlgebraicClosureOf"],
+   ["VDComposesToZeroOf", "VZComposesToZeroOf"],
+   ["VZPreservesPullbacksOfInclusionsOf", "ZPreservesPullbacksOfInclusionsOf"],
+   ["VZsmulOf", "VNsmulOf"], ["WNFLogHeight1Of", "WPFLogHeight1Of"],
+   ["WNFLogHeightOf", "WPFLogHeightOf"], ["WNFMulHeight1Of", "WPFMulHeight1Of"],
+   ["WNFMulHeightOf", "WPFMulHeightOf"], ["XIsUniversalColimitPointOf", "OZUniversalColimitPointOf"],
+   ["XIsVanKampenColimitPointOf", "OZVanKampenColimitPointOf"], ["ZSelfAdjointOf", "IsSelfAdjointOf"],
+   ["actOf", "smulOf"], ["finInf1Of", "finInfOf"], ["idealSumOf", "setAdd"]]
+
+/-- `glossary --names`: the author compares the reading with the text, and a constant is in
+it by its printed name. So every constant is printed here with signs as arguments. The exit
+status is 1 if the reading leaves out an argument, or a type that no argument shows; if a
+sign beside an argument takes a sum apart; or if two notions with arguments of the same
+types have the same reading. -/
+def checkNames : IO UInt32 := do
+  let gs : PrintNames := { name := fun _ => "?" }
+  -- (a reading with the types of its arguments, and the constants with it: their field and Lean name)
+  let mut seen : Std.HashMap String (List (String × String)) := {}
+  let mut done : Std.HashSet String := {}
+  let mut bad := 0
+  for (f, V) in ("core", Vocab.core) :: Fields.all do
+    let mut needs : Std.HashMap Nat (List Ty) := {}
+    for (i, ns) in V.constNeeds do needs := needs.insert i ns
+    let cs := { V.printNames with needs := fun i => (needs.get? i).getD [] }
+    for i in List.range V.consts.length do
+      let t := cs.type i
+      let ts := t.argTypes
+      let n := ts.length
+      let np := ((cs.needs i).map parCount).foldl max (parCount t)
+      let tys := (List.range np).map Ty.tvar
+      let shown := ts.foldl parOrder []
+      let types := " → ".intercalate ((ts ++ (if n == 0 then [t] else [])).map fun a => leanTy V (renamePars shown a))
+      let id := s!"{cs.lean i}|{cs.name i}|{types}"
+      if done.contains id then continue
+      done := done.insert id
+      let read (tys : List Ty) (as : List Tm) : String :=
+        (as.foldl Tm.app (if np == 0 then .const i else .constAt i tys)).texCore { cs with several := [i] } gs
+          ((List.range (n + 1)).map argSign)
+      let as := (List.range n).map Tm.loc
+      let r := read tys as
+      let mut faults : List String := []
+      if ((r.replace "\\#" "").replace "\\@" "").any fun c => c == '#' || c == '@' then
+        faults := faults ++ ["has a sign of the vocabulary"]
+      for k in List.range n do
+        if (r.splitOn (argSign k)).length < 2 then faults := faults ++ [s!"leaves out argument {k + 1}"]
+        let sum := read tys (as.set k (.add (.loc k) (.loc n)))
+        if takenApart (argSign k) (argSign n) (shownParts (nameParts sum)) then
+          faults := faults ++ [s!"takes a sum as argument {k + 1} apart, {sum}"]
+      for j in List.range np do
+        if !shown.contains j && read (tys.set j (.tvar np)) as == r then
+          faults := faults ++ [s!"leaves out the type {leanTy V (.par j)}"]
+      if (cs.name i).isEmpty && (match t with | .fn _ .prop => true | _ => false) then
+        faults := faults ++ ["has no word for the statement"]
+      for w in faults do
+        IO.println s!"{f}: the reading {r} of {cs.lean i} {w}"
+        bad := bad + 1
+      unless (cs.name i).isEmpty do
+        let key := partsText (shownParts (nameParts r)) ++ "\t" ++ types
+        seen := seen.insert key ((f, cs.lean i) :: (seen.get? key).getD [])
+  -- the operations and functions that every article has
+  let one := [Tm.app (.prim .floor) (.loc 0), .app (.prim .ceil) (.loc 0), .app (.prim .factorial) (.loc 0), .abs (.loc 0), .neg (.loc 0)] ++
+    [RealFn.exp, .log, .sin, .cos, .tan].map fun f => .app (.prim (.realFn f)) (.loc 0)
+  let two := [Prim.min, .max, .zpow, .rpow, .binom].map (fun p => Tm.app (.app (.prim p) (.loc 0)) (.loc 1)) ++
+    [.add (.loc 0) (.loc 1), .sub (.loc 0) (.loc 1), .mul (.loc 0) (.loc 1), .div (.loc 0) (.loc 1)]
+  for (t, types) in one.map (·, "ℝ") ++ two.map (·, "ℝ → ℝ") do
+    let r := t.texCore Vocab.core.printNames gs ((List.range 3).map argSign)
+    let key := partsText (shownParts (nameParts r)) ++ "\t" ++ types
+    seen := seen.insert key (("every article", r) :: (seen.get? key).getD [])
+  let short (l : String) : String := (l.replace "Leanify." "").replace "Types." ""
+  for (key, xs) in seen.toList do
+    let ls := (xs.map fun (_, l) => short l).eraseDups
+    if ls.length > 1 && !(oneNotion.any fun g => ls.all g.contains) then
+      IO.println s!"{key.replace "\t" " of "}: one reading for {", ".intercalate (xs.map fun (f, l) => s!"{l} ({f})")}"
+      bad := bad + 1
+  if bad == 0 then IO.println s!"{done.size} constants: each reading shows all arguments, and is the reading of one notion"
+  pure (if bad == 0 then 0 else 1)
+
 def main (args : List String) : IO UInt32 := do
   if args == ["--bundles"] then return ← checkBundles
+  if args == ["--names"] then return ← checkNames
   if args == ["--models"] then
     IO.println ("\n".intercalate modelsFile)
     return 0

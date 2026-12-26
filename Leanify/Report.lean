@@ -160,8 +160,9 @@ def statusTex (V : Vocab) (rel : String) (lines : List (List Nat)) (d : Doc) (cl
         out := out ++ s!"\\leanifystatus\{{Codes.toString ctx.label}}\{{resultStatus d claims ctx.env}}\n"
     | _ => pure ()
   -- the readings: what Lean is asked to prove, for a reader of the PDF to compare
-  let cs := V.constNames.map Codes.toString
-  let gs := d.globNames
+  let cs := V.printNames
+  let gs := d.printNames
+  let symbols := d.globNames
   let lineOf (s : Nat) : Nat := (lineCol lines ((d.sentences[s]?.map (·.2.1)).getD 0)).1
   for i in [0:d.values.length] do
     -- (a quantity that the article does not define has no reading: it is listed below)
@@ -171,7 +172,7 @@ def statusTex (V : Vocab) (rel : String) (lines : List (List Nat)) (d : Doc) (cl
       | .compiled ds _ => ds.contains i
       | _ => false
     let line := (sent.map lineOf).getD 0
-    out := out ++ s!"\\leanifydefinition\{{line}}\{{gs.getD i ""}}\{{V.texTypes ((d.values[i]!).tex cs gs [])}}\n"
+    out := out ++ s!"\\leanifydefinition\{{line}}\{{symbols.getD i ""}}\{{V.definitionTex cs gs i d.values[i]!}}\n"
   for k in [0:d.claims.length] do
     let c := d.claims[k]!
     let (ctx, _, _) := d.sentences[c.sent]?.getD default
@@ -337,9 +338,10 @@ def writeReport (ns jn : Name) (rel : String) (d : Doc) (claims : Array ClaimInf
   let lines ← readLines path
   let nm (s : String) : Name := Name.mkSimple s
   let names := (List.range d.values.length).map (defName d)
-  let gTex := d.globNames
+  let symbols := d.globNames
+  let gTex := d.printNames
   let V ← liftCoreM <| articleVocab ns
-  let cTex := V.constNames.map Codes.toString
+  let cTex := V.printNames
   let short (str : String) : String :=
     ((str.replace (toString ns ++ ".") "").replace "Leanify.Prelude." "").replace "↑unitInterval" "I"
   -- (the namespaces of the fields' meanings are open: `couplingExpectation`, not
@@ -384,7 +386,7 @@ def writeReport (ns jn : Name) (rel : String) (d : Doc) (claims : Array ClaimInf
       | _ => false
     let (just, mod) := defs.getD i ("", "")
     defsJ := defsJ.push <| Json.mkObj [
-      ("index", toJson i), ("name", toJson names[i]!), ("symbol", toJson gTex[i]!),
+      ("index", toJson i), ("name", toJson names[i]!), ("symbol", toJson symbols[i]!),
       ("key", toJson (Codes.toString g.key)), ("sentence", (sent.map toJson).getD Json.null),
       ("lean", toJson (← ppConst (ns ++ nm names[i]!))),
       ("wellDefined", toJson (← ppConst (ns ++ nm s!"wellDefined{i}"))),
