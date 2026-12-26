@@ -6960,15 +6960,19 @@ def scalarLetter (np : List Chunk) : Option (Codes × Codes) :=
         pure (← Math.parseFormula x >>= Grammar.nameKey, ← (List.range i).findSome? fun j => kindOf np[j]? np[j + 1]?)
     | _, _ => none
 
-/-- `a $G$-module` for a letter that `binds`, or an earlier sentence, introduce as a group: a module is over a ring. -/
-def scalarsOfGroup (binds : List Bind) (np : List Chunk) : M Unit := do
+/-- `a $G$-module` for a letter that `binds`, or an earlier sentence of the result, introduce as a group: a module is over a ring. `outer`: the letters
+bound before the phrase, which this sentence may call a ring or a field itself (`a vector space over a field $K$`). -/
+def scalarsOfGroup (binds : List Bind) (np : List Chunk) (outer : List Codes) : M Unit := do
   let some (v, kind) := scalarLetter np | return
   let st ← get
   let nounOf (b : Bind) : Option (List Chunk) := match b with | .noun np' => if (npOwn np').contains v then some np' else none | _ => none
-  let some said := (binds.findSome? nounOf).orElse fun _ => (st.opened.find? (·.name == v)).bind fun o => nounOf o.bind | return
+  let ofRing (w : Codes) : Bool := (w!"ring").isSuffixOf w || (w!"field").isSuffixOf w || w == w!"domain" || w == w!"algebra"
+  let earlier : Option Opened := if outer.contains v && st.sentWords.any ofRing then none else
+    st.opened.find? fun o => o.name == v && (o.env == st.curEnv || st.curProved == some o.env)
+  let some said := (binds.findSome? nounOf).orElse fun _ => earlier.bind fun o => nounOf o.bind | return
   let words := wordsOf said
   let groups : List Codes := [w!"group", w!"groups", w!"subgroup", w!"subgroups", w!"monoid", w!"monoids", w!"semigroup", w!"semigroups"]
-  if words.any groups.contains && !words.any fun w => (w!"ring").isSuffixOf w || (w!"field").isSuffixOf w || w == w!"domain" || w == w!"algebra" then
+  if words.any groups.contains && !words.any ofRing then
     fail E.finding (w!"a " ++ (if kind == w!"field" then w!"vector space" else w!"module") ++ w!" is over a " ++ kind ++ w!", and the text introduces $" ++ v ++
       w!"$ as a group: name the " ++ kind ++ w!" (… over $K$, after `Let $K$ be a " ++ kind ++ w!"`)")
 
@@ -6992,7 +6996,7 @@ def nounPhrase1 (np : List Chunk) (outer : Scope := []) : M BindInfo := do
         some (.w n :: .m ([.id v, .cmd (if e == w!"element" then w!"in" else w!"subseteq")] ++ x) :: rest)
       else none
     | _ => none
-  scalarsOfGroup [] np
+  scalarsOfGroup [] np (outer.map (·.1))
   tryCatch (nounPhraseAt np outer) fun e => do
     -- (`an $R$-module`, `a module over $R$` with an `R` that nothing introduces)
     if let some (v, _) := scalarLetter np then
@@ -10470,7 +10474,7 @@ def bindersInfos (binds : List Bind) (before : List BindInfo := []) : M (List Bi
         out ← attachCond before out (match cs with | [c] => c | _ => .conj cs)
       else out := out ++ (← binderInfosRaw.everyAfter (before ++ out) vs d)
     | .noun np => do
-      scalarsOfGroup binds np
+      scalarsOfGroup binds np ((before ++ out).map (·.name))
       let new ← nounBindersImplicit np ((before ++ out).map fun b => (b.name, b.ty)).reverse
       onceBound out new
       out := out ++ new
