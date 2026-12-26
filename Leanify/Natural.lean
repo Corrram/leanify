@@ -387,6 +387,13 @@ def speaksOf (k : Codes) (r : Items) : Bool :=
       | _ => go [] rest
   go [] r
 
+/-- Whether a word of the pieces binds. Not the `such that` of the one number whose condition they end in, `$m$ is the smallest integer $k$ such that
+$k>3$`: behind `and`, the letter `k` says what goes on with the condition (`speaksOf`), as behind `with`. -/
+def binds (cur : Items) : Bool := has binderWords cur && match cut [ph!"such that"] cur with
+  | some (a, _, r) => has binderWords (a ++ r) || (describedIn cur).isNone ||
+      !((cutLast [ph!"is the", ph!"be the", ph!"denote the", ph!"denotes the"] a).any fun (_, _, np) => np.head?.any (·.isIn (w!"only" :: w!"unique" :: Grammar.superlatives)))
+  | none => true
+
 /-- The clauses of `A, B, and C`: a comma or an `and` separates two of them where the part before it
 is a clause and one starts after it. In a part with a word that binds, `and` may go on with what is
 bound, so nothing is split there. Nor in the condition of a description, `$m$ is the smallest integer $k$ with $k>3$ and $k^2\ne25$`: it goes on with
@@ -408,7 +415,7 @@ def clauses : Nat → List Codes → Items → Items → List Items
       -- (a signature alone is a clause of a condition, `$f\colon A\to B$ and $f$ is …`)
       let whole : Bool := startsClause cur || (match cur with | [.mt s] => isSignature s | _ => false)
       let within : Bool := (describedIn cur).any fun (k, own) => (own || i.key != [44]) && speaksOf k r
-      if whole && startsClause r && !has binderWords cur && !within then
+      if whole && startsClause r && !binds cur && !within then
         cur :: clauses f (seen ++ cur.flatMap fun x => match x with | .mt ts => introNames ts | _ => []) [] r
       else clauses f seen (cur ++ [i]) rest
     | none => clauses f seen (cur ++ [i]) rest

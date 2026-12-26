@@ -2451,6 +2451,12 @@ Suppose that $N$ is the number of primes $p$ with $p<10$, and $p>3$. Then $N=2$.
 Suppose that $m$ is the smallest positive integer $k$ with $k>3$ and $m$ is even. Then $m=4$.
 = Let $m$ be the smallest positive integer $k$ with $k>3$. Suppose that $m$ is even. Then $m=4$.
 
+Suppose that $m$ is the smallest positive integer $k$ such that $k>3$ and $m$ is even. Then $m=4$.
+= Let $m$ be the smallest positive integer $k$ with $k>3$. Suppose that $m$ is even. Then $m=4$.
+
+Let $n$ be a positive integer. Suppose that $m$ is the largest integer $k$ such that $k<n$ and $n>4$. Then $m=n-1$.
+= Let $n$ be a positive integer. Let $m$ be the largest integer $k$ with $k<n$. Suppose that $n>4$. Then $m=n-1$.
+
 Let $n$ be an integer. If $m$ is the smallest positive integer $k$ with $k>3$, and $n>4$, then $n>m$.
 = Let $n$ be an integer. Let $m$ be the smallest positive integer $k$ with $k>3$. If $n>4$, then $n>m$.
 
@@ -2521,6 +2527,12 @@ Suppose that $n$ is irrational. Then $n^2>0$.
 
 Let $a$ and $b$ be real numbers. Suppose that $m=\max\{a,b\}$. Then $m\ge a$.
 = Let $a$ and $b$ be real numbers. Let $x$ be a real number. Suppose that $x=\max\{a,b\}$. Then $x\ge a$.
+
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a continuous function. Suppose that $m=f(0)$. Then $m^2=f(0)^2$.
+= Let $f\colon\mathbb{R}\to\mathbb{R}$ be a continuous function. Let $x$ be a real number. Suppose that $x=f(0)$. Then $x^2=f(0)^2$.
+
+Let $a$ and $b$ be positive real numbers. Suppose that $m=\sqrt{ab}$. Then $m^2=ab$.
+= Let $a$ and $b$ be positive real numbers. Let $x$ be a real number. Suppose that $x=\sqrt{ab}$. Then $x^2=ab$.
 
 Suppose that $n_1$ and $n_2$ are elements of $[0,1]$. Then $n_1+n_2\le2$.
 = Let $x$ and $y$ be real numbers. Suppose that $x$ and $y$ are elements of $[0,1]$. Then $x+y\le2$.

@@ -10602,8 +10602,20 @@ def setsOf (v : Codes) : Nat → MT → List MT
         (if more.isEmpty then [] else setsOf v f (.chain d more))
     | _ => []
 
+/-- Whether a condition on a function may say that its values are integers (`$f\colon\mathbb{Z}\to\mathbb{Z}$`, values in `\{0,1\}`). -/
+def valuesInt : Nat → Tm → Bool
+  | 0, _ => true
+  | f + 1, t => match t with
+    | .app (.prim .isInt) (.app _ _) | .app (.prim .isNat) (.app _ _) | .or _ _ => true
+    | .app (.lam _ _ p) (.app _ _) => saysInt f 0 p || valuesInt f p
+    | .and p q | .guard p q => valuesInt f p || valuesInt f q
+    | .imp _ q => valuesInt f q
+    | .all _ p | .ex _ p | .lam _ _ p => valuesInt f p
+    | _ => false
+
 /-- Whether a formula made of numbers and letters with the operations of numbers has a letter of the binders `bs` that is a real number (`some true`),
-or integers only (`some false`); `none`: another formula. -/
+or integers only (`some false`); `none`: another formula. The value of a real function, the term of a real sequence and the root of a real number are
+real numbers. -/
 def realValue (bs : List BindInfo) : Nat → MT → Option Bool
   | 0, _ => none
   | f + 1, m =>
@@ -10613,7 +10625,12 @@ def realValue (bs : List BindInfo) : Nat → MT → Option Bool
     | .id v => (bs.find? (·.name == v)).bind fun b => if b.ty == .real then some !(b.pred.any (saysInt 32 0)) else none
     | .add x y | .minus x y | .mul x y | .div x y | .frac x y => all [x, y]
     | .neg x | .abs x | .sup x (.num _) => realValue bs f x
+    | .sup x (.frac (.num _) (.num _)) => if realValue bs f x == some true then some true else none
     | .minm xs | .maxm xs => all xs
+    | .app (.id g) xs => match bs.find? (·.name == g) with
+      | some b => if b.ty == .fn .real .real && !b.pred.any (valuesInt 64) then some true else none
+      | none => if [w!"\\log", w!"\\ln", w!"\\exp", w!"\\sin", w!"\\cos", w!"\\tan", w!"\\arctan"].contains g && all xs == some true then some true else none
+    | .sub (.id g) _ => (bs.find? (·.name == g)).bind fun b => if b.ty == .fn .real .real && !b.pred.any (valuesInt 64) then some true else none
     | _ => none
 
 /-- Whether the elements of a set are real numbers of which nothing says that they are integers: an interval, a set of real numbers. -/
@@ -10687,6 +10704,46 @@ def hypothesisClauses : Nat → Clause → List Clause
     | .ifThen φ k | .under (.ifCond φ) k => .fact φ :: hypothesisClauses f k
     | .both ks => ks.flatMap (hypothesisClauses f)
     | _ => []
+
+/-- The numerals that a formula sets as bounds of the letter `v`: whether it is a lower one, whether `v` differs from it, the numeral. -/
+def numeralBounds (v : Codes) : Nat → MT → List (Bool × Bool × MT)
+  | 0, _ => []
+  | f + 1, m => match m with
+    | .conj xs => xs.flatMap (numeralBounds v f)
+    | .land x y => numeralBounds v f x ++ numeralBounds v f y
+    | .chain x ((r, y) :: more) =>
+      let up : Bool := r == .lt || r == .le
+      let strict : Bool := r == .lt || r == .gt
+      (if !(up || r == .gt || r == .ge) then [] else if isTheLetter v y && (Math.numeralOf x).isSome then [(up, strict, x)]
+        else if isTheLetter v x && (Math.numeralOf y).isSome then [(!up, strict, y)] else []) ++ (if more.isEmpty then [] else numeralBounds v f (.chain y more))
+    | _ => []
+
+/-- The numerals that a hypothesis sets as bounds of the letter `v` (`numeralBounds`). -/
+def boundsIn (v : Codes) : Nat → Clause → List (Bool × Bool × MT)
+  | 0, _ => []
+  | f + 1, c => match c with
+    | .adjectives s adjs => if !isTheLetter v s then [] else adjs.flatMap fun (a, _) =>
+        if a == [w!"positive"] then [(true, true, .num 0)] else if a == [w!"nonnegative"] then [(true, false, .num 0)] else []
+    | .fact φ | .holds φ | .scoped φ [] _ _ => numeralBounds v 16 φ
+    | .forCond φ ψ => numeralBounds v 16 φ ++ numeralBounds v 16 ψ
+    | .compare l r rr => numeralBounds v 16 (.chain l [(r, rr)])
+    | .both cs => cs.flatMap (boundsIn v f)
+    | _ => []
+
+/-- A finding where the hypotheses put the index letter `v` between two numerals with no integer between them (`If $0<k<1$, then …`, `Suppose that $k\ge0$
+and $k<1$.`): `v` is hardly an integer, and the text has to say what it is. -/
+def betweenIntegers (hs : List Clause) (v : Codes) : M Unit := do
+  let bs := hs.flatMap (boundsIn v 16)
+  let less (x y : MT) : Bool := match Math.numeralOf x, Math.numeralOf y with
+    | some (a, b), some (a', b') => a * (b' : Int) < a' * (b : Int)
+    | _, _ => false
+  let best (low : Bool) : Option (Bool × MT) := (bs.filter (·.1 == low)).foldl (fun acc (_, strict, m) => match acc with
+    | none => some (strict, m)
+    | some (s, m') => if (if low then less m' m else less m m') then some (strict, m) else if less m m' || less m' m then acc else some (s || strict, m')) none
+  if let some (s, a) := best true then
+    if let some (t, b) := best false then
+      if Math.fewIntegers (.ival a b s t) then
+        if let some why := Math.aloneIssue [v] (.ival a b s t) then fail E.final why
 
 /-- Whether the hypotheses `hs` make the index letter `v` a real number. -/
 def realByPlace (sc : Scope) (bs : List BindInfo) (hs : List Clause) (v : Codes) : M Bool := do
@@ -10807,6 +10864,7 @@ def condInfos (φ : MT) (before : List BindInfo) : M (List BindInfo) := do
     if let some v := positive then
       if (free.zip tys).any fun (w, t) => w == v && isInt v t then
         if let some why := Math.aloneIssue [v] (.ival (.num 0) (.id w!"\\infty") true true) then fail E.final why
+  for (v, t) in free.zip tys do if isInt v t then betweenIntegers [.fact φ] v
   match free.reverse with
   | [] => fail E.unsupported
   | last :: _ =>
@@ -16199,7 +16257,9 @@ def numberIn (sc : Scope) (hs : List Clause) (v : Codes) : M (List BindInfo) := 
   if ← realByPlace sc (st.envBinders ++ st.fixed.map (·.2)) hs v then do
     modify (·.makeNumber v)
     pure [⟨v, .real, none⟩]
-  else numberInfo v
+  else
+    if Math.isIndexLetter v && !st.letters.contains v then betweenIntegers hs v
+    numberInfo v
 
 /-- The condition of a definition: the text has to introduce each number of it. -/
 def definedLetters (sc : Scope) (cl : Clause) : M Clause := do
