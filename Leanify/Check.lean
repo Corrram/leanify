@@ -911,7 +911,7 @@ def formulaHint (ts : List PTok) : String :=
         (r.take 4).any fun p => [w!"ge", w!"geq", w!"le", w!"leq"].any fun s => p.tok == .cmd s
     | _ => false
   if decimal then "; a decimal number is not read (write \\frac12 for 0.5)"
-  else if index then "; the index of a union or intersection is read with its bounds (write \\bigcup_\{n=1}^\\infty A_n for \\bigcup_\{n\\ge1} A_n)"
+  else if index then "; the index of a union or intersection is read with its bounds (write \\bigcup_{n=1}^\\infty A_n for \\bigcup_{n\\ge1} A_n)"
   else if bars then "; a set with several bars in its braces is not read (write : or \\mid for the bar that separates)"
   else ""
 

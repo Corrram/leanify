@@ -1,4 +1,4 @@
-examples/SemiCutting/article.tex:64:1: warning: no referent: sentence not checked
+examples/SemiCutting/article.tex:64:1: warning: no referent: the sentence is about something that a sentence before it says (a bound, a maximum, a constant), and none that is read says it: sentence not checked
 examples/SemiCutting/article.tex:67:451: warning: definition not read; x is then undefined at line 121
 examples/SemiCutting/article.tex:96:1: info: defines \@n0 (n0)
 examples/SemiCutting/article.tex:96:1: info: definition of \@n0: \operatorname{edist}(\mathsf{V}_{0})
