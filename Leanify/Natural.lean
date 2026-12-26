@@ -3673,6 +3673,31 @@ def setInWords (c : Ctx) (is : Items) : Step := (do
   let set := [t (.csym 123)] ++ elem ++ [t (.msym 58)] ++ extra ++ front ++ bodyOf φ ++ [t (.csym 125)]
   some [a ++ say p ph!"the set" ++ [fm p set] ++ r4] : Option (List Items)).toList
 
+/-- Whether a formula is a name (`$S$`, `$S_n$`, `$I(a)$`): outside its brackets and its indices it is one letter, which does not show how its
+value is made. -/
+def isValueName (ts : List PTok) : Bool :=
+  let letter (t : Tok) : Bool := match t with
+    | .mvar _ => true
+    | .cmd n => isLetterCmd n || fonts.contains n
+    | _ => false
+  let rec marks : List Tok → Bool
+    | [] => true
+    | .msym 39 :: r => marks r
+    | [s] => s == .msym 95 || s == .msym 94
+    | s :: _ :: r => (s == .msym 95 || s == .msym 94) && marks r
+  match ((withTop 0 (bodyOf ts)).filter (·.2)).map (·.1.tok) with
+  | t :: r => letter t && marks r
+  | [] => false
+
+/-- Whether a formula may stand behind a noun for the value of an operation: `the sum $a+b$`, `the sum $S_n$`, not `the sum $ab$`. A noun that
+names no operation says nothing of the formula. -/
+def fitsNoun (n : Codes) (ts : List PTok) : Bool :=
+  let ops : List Codes := [w!"sum", w!"product", w!"quotient", w!"ratio", w!"difference", w!"integral", w!"limit", w!"union", w!"intersection"]
+  let more : List Codes := [w!"oplus", w!"bigoplus", w!"dotplus", w!"uplus", w!"biguplus", w!"sqcup", w!"bigsqcup", w!"setminus", w!"smallsetminus",
+    w!"triangle", w!"bigtriangleup", w!"iint", w!"iiint", w!"oint", w!"varinjlim", w!"varprojlim", w!"limsup", w!"liminf"]
+  !ops.contains n || hasShape n ts || isValueName ts || (n == w!"sum" && hasShape w!"difference" ts) ||
+    (withTop 0 (bodyOf ts)).any fun (t, top) => top && (match t.tok with | .cmd c => more.contains c | _ => false)
+
 /-- `If the set $A$ is finite, then …`, `and the function $f$ is injective`: the noun before the formula that a clause is about says what
 kind of object it is, and the clause is about the object (as the grammar reads `the function $f$ is continuous`). -/
 def nounBefore (is : Items) : Step := (do
@@ -3683,6 +3708,8 @@ def nounBefore (is : Items) : Step := (do
     (is[k + 3]?).any (·.isIn [w!"is", w!"has", w!"contains", w!"satisfies", w!"divides", w!"equals", w!"converges", w!"diverges"]) &&
     (k == 0 || (is[k - 1]?).any (·.isIn ([[44], w!"if", w!"then", w!"that", w!"and", w!"or", w!"when", w!"whenever", w!"iff", w!"only", w!"hence", w!"thus",
       w!"moreover", w!"since", w!"because", w!"therefore"])))
+  -- (`the sum $ab$`: the noun says another thing than the formula)
+  if !(match is[k + 1]?, is[k + 2]? with | some (.wd n _), some (.mt ts) => fitsNoun n ts | _, _ => true) then none
   some [is.take k ++ is.drop (k + 2)] : Option (List Items)).toList
 
 /-- The letters of `$x$`, `$x,y$`, `$x$ and $y$`, `$x$, $y$ and $z$` at the front, with commas between them, and what follows. -/
@@ -3962,6 +3989,8 @@ def nounsBeforeList (is : Items) : Step := (do
   let list := r.takeWhile fun x => x.isM || x.key == [44] || x.key == w!"and"
   if !ended || l.length < 2 || (list.filter (·.isM)).length != l.length then none
   if !(r[list.length]?).any (·.isIn [w!"are", w!"have", w!"satisfy", w!"coincide", w!"intersect"]) then none
+  let one : Codes := if (is[k + 1]?).any (·.key == w!"sums") then w!"sum" else if (is[k + 1]?).any (·.key == w!"products") then w!"product" else []
+  if list.any fun x => match x with | .mt ts => !fitsNoun one ts | _ => false then none
   some [is.take k ++ r] : Option (List Items)).toList
 
 /-- The formulas of the list `$a$, $b$ and $c$` that ends before a verb (`before`: the pieces before the verb, the last one first), and what stands

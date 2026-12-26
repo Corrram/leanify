@@ -2603,6 +2603,30 @@ def modToks : Nat → List Bool → List MTok → List MTok
       else .cmd pm :: modToks f sets ts
     | _, _ => t :: modToks f sets ts
 
+/-- `\{x\in A\,|\,x>0\}`: a colon for the bar of a set, where it is the only bar of the braces outside their inner
+brackets, and no `:` or `\mid` is there. With more bars (`\{x\,|\,|x|<1\}`) nothing says which one separates, and
+the set stays as it is; so do braces behind a letter, which are its argument (`P\{A\,|\,B\}`). -/
+def setBars : Nat → Option MTok → List MTok → List MTok
+  | 0, _, ts => ts
+  | _ + 1, _, [] => []
+  | f + 1, before, t :: ts =>
+    let argument : Bool := match before with
+      | some (.id _) | some .rb | some (.sym 41) => true
+      | _ => false
+    if t != .setl || argument then t :: setBars f (some t) ts else
+    match untilSetr (ts.length + 1) 0 [] ts with
+    | none => t :: setBars f (some t) ts
+    | some (inner, rest) =>
+      let ds := inner.zip (depths inner)
+      let top := (ds.filter (·.2 == 0)).map (·.1)
+      let one := (top.filter (· == .sym 124)).length == 1 && !(top.any fun u => u == .sym 58 || u == .cmd w!"mid")
+      let inner := if one then ds.map fun p => if p.2 == 0 && p.1 == .sym 124 then .sym 58 else p.1 else inner
+      .setl :: (setBars f none inner ++ .setr :: setBars f (some .setr) rest)
+
+/-- `setBars` for all tokens of a formula. -/
+def barsOfSets (ts : List MTok) : List MTok :=
+  if ts.contains .setl && ts.contains (.sym 124) then setBars (ts.length + 1) none ts else ts
+
 /-- `\nabla\cdot` is the divergence (`\operatorname{div}`): without the `\cdot`,
 `\nabla u` would be the gradient. -/
 def divergenceToks : List MTok → List MTok
@@ -2868,7 +2892,7 @@ def parseFormula (ts : List MTok) : Option MT :=
     | [.cmd n] => if nameSyms.contains n then some (.id ([92] ++ n)) else none
     | _ => none
   if lone.isSome then lone else
-  let ts := modToks (ts.length + 1) [] (divergenceToks ts)
+  let ts := modToks (ts.length + 1) [] (barsOfSets (divergenceToks ts))
   -- (a formula without dots has none of them)
   let ts := if !ts.any isDots then ts else
     sumEllipses (fun ts => match runAll .top ts with | some (m, []) => some m | _ => none) 8 ts
@@ -2931,7 +2955,7 @@ def joinRows : List MT → Option (List MT)
 /-- Parse the content of a display or inline formula. A formula with `\pm` or `\mp` stands for two formulas,
 the upper and the lower signs: `x_\pm(c)\coloneqq c\pm1` defines `x_+` and `x_-`; `x=\pm1` says one of the two (`signsOf`). -/
 def parseDisplay (ts : List MTok) : Option MT := do
-  let ts := modToks (ts.length + 1) [] (stripEnv ts)
+  let ts := modToks (ts.length + 1) [] (barsOfSets (stripEnv ts))
   let ts := if ts.any isSign then signSets (ts.length + 1) ts else ts
   -- the punctuation that ends a display (`u(\cdot,0)=0,\tag{1.1}`)
   let ts := match ts.reverse with

@@ -887,6 +887,8 @@ def annotatedRel : Nat → List PTok → List PTok
           let isRef := above.any fun u => match u.tok with
             | .cmd c => [w!"ref", w!"eqref", w!"cref", w!"Cref", w!"cite", w!"ast", w!"star", w!"dagger"].contains c
             | .msym 40 | .msym 41 | .msym 42 | .punct 40 | .punct 41 | .punct 42 => true
+            -- (`\overset{\eqref{eq:1}}{=}`)
+            | .ref k _ => k != .label
             | _ => false
           -- (a reason in words: not the abbreviations that say how the relation holds)
           let isWords := !above.isEmpty && !above.any (fun u => match u.tok with | .mvar _ => true | _ => false) &&
@@ -900,7 +902,7 @@ def annotatedRel : Nat → List PTok → List PTok
       | _ => keep
     | [] => keep
 
-/-- `one-to-one` as `injective` (not in `one-to-one correspondence`, a bijection). -/
+/-- `one-to-one` as `injective`, and `one-to-one correspondence` as `bijection`. -/
 def oneToOne : Nat → List PTok → List PTok
   | 0, ts => ts
   | _ + 1, [] => []
@@ -908,8 +910,13 @@ def oneToOne : Nat → List PTok → List PTok
     match Grammar.textWord t, ts with
     | some o1, h1 :: t2 :: h2 :: o2 :: rest =>
       if o1 == w!"one" && h1.tok == .punct 45 && Grammar.textWord t2 == some w!"to" && h2.tok == .punct 45 &&
-          Grammar.textWord o2 == some w!"one" && !(rest.head?.any fun u => Grammar.textWord u == some w!"correspondence") then
-        ⟨.word w!"injective", t.pos, false⟩ :: oneToOne f rest
+          Grammar.textWord o2 == some w!"one" then
+        match rest with
+        | c :: more =>
+          if Grammar.textWord c == some w!"correspondence" then ⟨.word w!"bijection", t.pos, false⟩ :: oneToOne f more
+          else if Grammar.textWord c == some w!"correspondences" then ⟨.word w!"bijections", t.pos, false⟩ :: oneToOne f more
+          else ⟨.word w!"injective", t.pos, false⟩ :: oneToOne f (c :: more)
+        | [] => [⟨.word w!"injective", t.pos, false⟩]
       else t :: oneToOne f ts
     | _, _ => t :: oneToOne f ts
 
@@ -3278,7 +3285,9 @@ the noun is not what stopped the sentence: the finding says which words were rea
 which were not. -/
 def nounFinding (V : Vocab) (own : List (List Codes × Nat)) (e : Err) : Err :=
   let ws := (e.detail.splitOn 32).filter (!·.isEmpty)
-  let (head, noun, rest) := knownHead V own ws
+  -- (the names of the types of the vocabulary are nouns too: `group`, `topological spaces`)
+  let types : List (List Codes × Nat) := V.tycons.flatMap fun c => [(c.name.splitOn 32, 0), ((c.name ++ [115]).splitOn 32, 0)]
+  let (head, noun, rest) := knownHead V (own ++ types) ws
   if head.isEmpty then e
   else if noun && rest.isEmpty then
     ⟨E.nounWords, quoted head ++ w!" is a noun of the vocabulary, but this use of it is not read"⟩
@@ -4265,7 +4274,12 @@ def lacksClass (cs : List Chunk) (subj : Option Ty) (tys : List Nat) : M Unit :=
   for (ty, pred, phrase) in entries do
     -- (a word about maps between two types, where no signature says between which)
     if subj.isNone && ty.hasParAt 1 then
-      fail E.finding w!"a map between sets or structures of the article is bound with its signature: write $f\\colon X\\to Y$, or `a map $f$ from $X$ to $Y$`"
+      let ws := phrase.filterMap fun i => match i with | .w w => some w | _ => none
+      -- (a noun of such maps, or an adjective, which may be said of other objects too)
+      let noun : Bool := (nounsAt V.generic cs).any fun (n : Noun) => n.sing == phrase || n.plural == phrase
+      fail E.finding ((if noun then w!"a map between sets or structures of the article is bound with its signature" else
+        w!"no noun is read here that begins with " ++ quoted ws ++ w!". If it is said of a map between sets or structures, the map is bound with its signature") ++
+        w!", after a sentence that says what $X$ and $Y$ are: write $f\\colon X\\to Y$, or `a map $f$ from $X$ to $Y$`")
     -- (the types at which the entry would be read)
     let insts : List (List Ty) := match subj with
       | some t => match Ty.parsAt ty t [] with
@@ -5229,9 +5243,14 @@ def nounPhrase1Core (np : List Chunk) (outer : Scope := []) : M BindInfo := do
     fail E.finding w!"a variable without a noun or a domain: say what it ranges over (every integer $n$, every $x\\in A$)"
   -- `every such $\gamma$`: the conditions are in an earlier sentence
   if (wordsOf np).head? == some w!"such" then
+    -- (`the set of all $R\in\mathcal{G}$ such that there is an eigenvalue of $R$`)
+    if (wordsOf np)[1]? == some w!"that" then
+      fail E.finding w!"the condition after `such that` is not read: a word in it has no meaning here, or its form is not read"
     fail E.finding w!"`such` refers to conditions stated earlier: state them here (every $x$ with …)"
-  -- `a small $\zeta>0$`: how small is not said
-  if (wordsOf np).head? == some w!"small" || (wordsOf np).head? == some w!"large" then
+  -- `a small $\zeta>0$`: how small is not said (where the article does not define the word)
+  if ((wordsOf np).head? == some w!"small" || (wordsOf np).head? == some w!"large") &&
+      !(((← get).named ++ (← get).preds ++ (← get).nouns ++ (← get).notions).any fun e => e.1.head? == (wordsOf np).head?) &&
+      !((← get).vocab.mods.any fun m => (matchPhrase m.phrase np).isSome) then
     fail E.finding w!"`small` and `large` alone are not read: say `sufficiently small` (`large`), or give a bound"
   -- (`a subset $F$ of $E$` for a set `E` of the edges of a graph: the words about sets of such objects)
   for c in np do
@@ -5553,7 +5572,7 @@ def nounPhrase1Core (np : List Chunk) (outer : Scope := []) : M BindInfo := do
                 | some (preps, _, _) => r.any fun ch => match ch with | .w w => preps.contains w | _ => false
                 | none => false
               if c != .prop && !Elab.isPredTy n.ty && !named then
-                fail E.finding w!"a map between sets or structures of the article is bound with its signature: write $f\\colon X\\to Y$, or `a map $f$ from $X$ to $Y$`"
+                fail E.finding w!"a map between sets or structures of the article is bound with its signature: write $f\\colon X\\to Y$, or `a map $f$ from $X$ to $Y$`, after a sentence that says what $X$ and $Y$ are"
             | none, _ => pure ()
           -- (a variable with a domain, `an element $g\in G$`: the domain's type is the noun's)
           if sigTs.isNone then
@@ -10517,7 +10536,7 @@ def emit (c : SentCtx) (body : Tm) (cites : List Codes) (vars? : Option (List Co
   if (match c.ctx.kind with | .result _ => !(st.envHyps.any (·.contra)) | _ => false) then
     if let some k := noNumberLeft 64 0 [] body then
       fail E.final (w!"the conditions on " ++ (match vars[k]? with | some v => w!"$" ++ v ++ w!"$" | none => w!"a number of this statement") ++
-        w!" exclude each other, with those of the sentences before it (`Let $x>0$. … If $x<0$, …`): the statement would say nothing")
+        w!" exclude each other, with those that hold from the sentences or the `if` before it (`Let $x>0$. … If $x<0$, …`): the statement would say nothing")
   match c.ctx.kind with
   | .proof => do
     let cited ← cites.mapM citeClaims
@@ -14440,8 +14459,8 @@ def checkDependence (sc : Scope) (cl : Clause) : M Unit := do
         if !outer.contains d then fail E.undefined d
       let name := (Elab.symKey nm).getD []
       match outer.find? (!deps.contains ·) with
-      | some v => fail E.finding (name ++ w!" is chosen after " ++ v ++ w!", but the sentence says that it depends only on " ++
-          ((deps.intersperse w!", ").flatten) ++ w!": list every variable it may depend on, or move the binder of " ++ v ++
+      | some v => fail E.finding (name ++ w!" is chosen after " ++ v ++ w!", but the sentence names only " ++
+          ((deps.intersperse w!", ").flatten) ++ w!" as what it depends on: list every variable it may depend on, or move the binder of " ++ v ++
           w!" after the constant")
       | none => pure ()
 
@@ -22459,7 +22478,7 @@ def declaredBy (V : Vocab) (before name after : Codes) (sure : Bool := true) : O
   let ph (xs : List Codes) : Phrase := xs.map PItem.w
   if ends [w!"a"] || ends [w!"an"] then
     -- a noun
-    if V.nouns.any (fun n => n.sing == ph ws) then none else
+    if V.nouns.any (fun n => n.sing == ph ws) then some { words := ws, had := true } else
     -- (`… is called a NAME`: the objects of the noun before; `A NAME is a|an … NOUN`: after)
     let called := bw.contains w!"called" || bw.contains w!"call"
     let base : Option Noun := if called then firstNoun V bw else
@@ -22485,7 +22504,7 @@ def declaredBy (V : Vocab) (before name after : Codes) (sure : Bool := true) : O
     -- an adjective, of the first noun of the sentence
     let n ← firstNoun V bw
     let words := ws ++ singWords n
-    if V.mods.any (fun m => m.phrase == ph ws && m.ty == n.ty) then none else some { words }
+    if V.mods.any (fun m => m.phrase == ph ws && m.ty == n.ty) then some { words, had := true } else some { words }
   else none
 
 end DefinedTerms
@@ -22546,7 +22565,7 @@ def declaredByForm (V : Vocab) (named : Bool) (f : Grammar.DefForm) : Option Dec
   let sw := f.subj.filterMap fun c => match c with | Chunk.w w => some w | _ => none
   let genus := headNoun V sw
   if f.noun then
-    if V.nouns.any (fun k => k.sing == ph name) then none else
+    if V.nouns.any (fun k => k.sing == ph name) then some { words := name, had := true } else
     let endsNoun := (List.range name.length).drop 1 |>.any fun p => V.nouns.any fun k => k.sing == ph (name.drop p)
     if endsNoun then some { words := name }
     else match genus with
@@ -22555,8 +22574,8 @@ def declaredByForm (V : Vocab) (named : Bool) (f : Grammar.DefForm) : Option Dec
   else
     let g ← genus
     let name := withoutNoun name (singWords g)
-    if name.isEmpty || V.mods.any (fun m => m.phrase == ph name && m.ty == g.ty) then none
-    else some { words := name ++ singWords g }
+    if name.isEmpty then none
+    else some { words := name ++ singWords g, had := V.mods.any fun m => m.phrase == ph name && m.ty == g.ty }
 
 /-- What a sentence that names a notion declares (`Grammar.DefForm.Shape`): the notion, as
 an adjective of the noun of its subject or as a noun; and, where the subject introduces an
@@ -22572,12 +22591,12 @@ def declaredByShape (V : Vocab) (sh : Grammar.DefForm.Shape) : List Declared :=
   match known with
   | some g =>
     if sh.noun then
-      if isNoun sh.name then [] else
+      if isNoun sh.name then [{ words := sh.name, had := true }] else
       if endsNoun sh.name then [{ words := sh.name }] else [{ words := sh.name, base := singWords g }]
     else
       let name := withoutNoun sh.name (singWords g)
-      if name.isEmpty || V.mods.any (fun m => m.phrase == ph name && m.ty == g.ty) then []
-      else [{ words := name ++ singWords g }]
+      if name.isEmpty then []
+      else [{ words := name ++ singWords g, had := V.mods.any fun m => m.phrase == ph name && m.ty == g.ty }]
   | none =>
     -- a kind of object of the article's own: only where the sentence introduces one, in
     -- plain words
@@ -22625,6 +22644,8 @@ def definedTermsIn (V : Vocab) (src : Source) (ss : List Sentence) (d : Doc) : L
         | .proof => false)
     -- (declared one after another: a later name may end with an earlier noun)
     let add (acc : Vocab × List Declared × List Declared) (dcl : Declared) : Vocab × List Declared × List Declared :=
+      -- (a word that the vocabulary has already: it keeps that meaning, and the check says so)
+      if dcl.had then (acc.1, acc.2.1, acc.2.2 ++ [dcl]) else
       let W := acc.1.declareOne dcl
       if W == acc.1 then (acc.1, acc.2.1, acc.2.2 ++ [dcl]) else (W, acc.2.1 ++ [dcl], acc.2.2)
     let (_, ds, known) := unread.foldl (fun (acc : Vocab × List Declared × List Declared) (s, _) =>
@@ -22636,7 +22657,8 @@ def definedTermsIn (V : Vocab) (src : Source) (ss : List Sentence) (d : Doc) : L
       let named : Bool := s.toks.any fun p => !p.math && (match p.tok with
         | .word w => [w!"called", w!"call", w!"say", w!"said", w!"termed", w!"mean", w!"define"].contains (Grammar.lower w)
         | _ => false)
-      let acc1 := match forms.findSome? (fun f => DefinedTerms.declaredByForm acc.1 named f) with
+      let byForm := forms.filterMap fun f => DefinedTerms.declaredByForm acc.1 named f
+      let acc1 := match byForm.find? (!·.had) <|> byForm.head? with
         | some dcl => add acc dcl
         | none => acc
       (
