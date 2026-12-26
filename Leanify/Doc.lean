@@ -20790,29 +20790,29 @@ def compileAttempt (useFixed : Bool) (envs : List (Codes × Nat)) (c : CState) (
     ((Grammar.parseSentence p).map fun sn => [(p, sn)]) <|>
     ((Grammar.partsOf p).bind fun ps => ps.mapM fun q => (Grammar.parseSentence q).map (q, ·)) <|>
     (if inResult then (Grammar.nestedAlts avoidVars p (st0.verbs.map (·.1))).head?.map fun sn => [(p, sn)] else none)
-  -- (`By a \emph{good number} we mean a real number $x$ such that A and B, or C.`: `A real number $x$ is called a good number if A and B, or C.`, `Natural.meanStep`)
-  let nounAs (ts : List PTok) : Option (Except (Codes × Bool) (Option (List (Sentence × Grammar.Sent)))) :=
-    match Grammar.parseSentence { s with toks := finish (standard ts) } with
-    | some (.defNotion ..) => do
-      let (before, cond) ← Compose.nounCut (Natural.items (Flex.sentenceBody (inLine ts)))
-      let e := Compose.envOf parseWritten varsHere (namesIn ts) (Natural.posOf cond) true st0.together [] (Natural.lettersIn before)
-      match Compose.condition { e with skeleton := true } cond with
-      | .ok g => if Compose.flatGroups 40 g.clause then none else some (.ok none)
-      | .error (.unclear msg) => if msg == Compose.unclearMix then some (.error (msg, true)) else none
-      | .error .unread => none
-    | _ => none
-  let verbNotion (ts : List PTok) : Option (Except (Codes × Bool) (Option (List (Sentence × Grammar.Sent)))) := do
-    let (before, cond) ← Compose.notionCut (Natural.items (Flex.sentenceBody (inLine ts)))
+  -- (the sentence with a mark in place of its condition: as the forms read it, `Then $x$ is called good if …`, `By a \emph{good number} we mean a real number
+  -- $x$ such that …` and `If …, then a real number $x$ is called good.` by `Grammar.defAlt`)
+  let framed (c : Natural.Items × Natural.Items × Natural.Items) : Option ((Natural.Items × Natural.Items × Natural.Items) × List (Sentence × Grammar.Sent)) :=
+    let p := Natural.posOf c.2.1
+    let marked := finish (standard (Natural.flat (c.1 ++ [Compose.markItem p] ++ c.2.2) ++ [Flex.period p]))
+    let fits (frame : List (Sentence × Grammar.Sent)) : Bool := (frame.filter fun x => (Compose.plugNotion .absurd x.2).isSome).length == 1
+    let q : Sentence := { s with toks := marked }
+    (((asIs marked).filter fits) <|> (((Grammar.defAlt q).map fun sn => [(q, sn)]).filter fits)).map fun frame => (c, frame)
+  let notionAs (ts : List PTok) : Option (Except (Codes × Bool) (Option (List (Sentence × Grammar.Sent)))) := do
+    if !ts.any (fun t => Grammar.textWord t == some w!"or") then none
+    let ((before, cond, rest), frame) ← (Compose.notionCuts (Natural.items (Flex.sentenceBody (inLine ts)))).findSome? framed
     let p := Natural.posOf cond
-    let frame ← asIs (finish (standard (Natural.flat (before ++ [Compose.markItem p]) ++ [Flex.period p])))
-    if (frame.filter fun x => (Compose.plugNotion .absurd x.2).isSome).length != 1 then none
-    let e := Compose.envOf parseWritten varsHere (namesIn ts) p true st0.together [] (Natural.lettersIn before)
+    -- (`If an integer $n$ satisfies A, then $n$ is called good.`: the condition introduces the letter)
+    let named := rest.takeWhile fun i => !i.isM
+    let introduces : Bool := !rest.isEmpty && !named.any (·.isIn [w!"a", w!"an", w!"any", w!"every", w!"each", w!"the"]) &&
+      (Natural.lettersIn ((rest.drop named.length).take 1)).any fun l => !varsHere.contains l
+    let e := Compose.envOf parseWritten varsHere (namesIn ts) p true st0.together [] (Natural.lettersIn (before ++ rest))
     let read (e : Compose.Env) : Compose.R Compose.Got := Compose.condition e cond
     match read { e with skeleton := true } with
     | .error (.unclear msg) => if msg != Compose.unclearMix then none else
         some (.error (msg, match read { e with lenient := true } with | .ok _ => true | .error _ => false))
     | .error .unread => none
-    | .ok g => if Compose.flatGroups 40 g.clause then none else match read e with
+    | .ok g => if Compose.flatGroups 40 g.clause then none else if introduces then some (.ok none) else match read e with
       | .ok g =>
         let whole := finish (standard ts)
         let cut := finish (standard (Natural.flat cond))
@@ -20821,8 +20821,6 @@ def compileAttempt (useFixed : Bool) (envs : List (Codes × Nat)) (c : CState) (
           | none => (q, sn))))
       | .error (.unclear msg) => some (.error (msg, true))
       | .error .unread => some (.ok none)
-  let notionAs (ts : List PTok) : Option (Except (Codes × Bool) (Option (List (Sentence × Grammar.Sent)))) :=
-    if !ts.any (fun t => Grammar.textWord t == some w!"or") then none else (verbNotion ts).orElse fun _ => nounAs ts
   let readAs (p : Sentence) : Option (List (Sentence × Grammar.Sent)) := match notionAs p.toks with
     | some (.ok r) => r
     | some (.error _) => none
@@ -20925,7 +20923,8 @@ def compileAttempt (useFixed : Bool) (envs : List (Codes × Nat)) (c : CState) (
   let grouping : Option (Codes × Bool) := if made then none else
     -- (`$A$ if $C$, and hence $B$`)
     -- (`$A$ is not empty and bounded`)
-    match (Natural.unclearNegation (st0.verbs.map (·.1.headD [])) asWritten).orElse fun _ => Natural.unclearConsequence avoidVars asWritten with
+    match ((Natural.unclearNegation (st0.verbs.map (·.1.headD [])) asWritten).orElse fun _ => Natural.mixedPredicates asWritten).orElse fun _ =>
+      Natural.unclearConsequence avoidVars asWritten with
     | some u => some (asked u)
     | none =>
     if let some (.error (msg, known)) := notion then some (msg, known || ownForm ()) else

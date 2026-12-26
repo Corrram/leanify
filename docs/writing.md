@@ -11096,7 +11096,7 @@ Further forms that the fields use (they are read for any vocabulary):
 | `$P(|X-\mathbb{E}X|\ge t)\le\frac{\operatorname{Var}X}{t^2}$`, `\operatorname{Var}(X+Y)=\operatorname{Var}X+\operatorname{Var}Y` (field `randomvariables`) | an expectation or a variance inside a probability is a number, not a function of the outcome; `\operatorname{Var}X` is `\operatorname{Var}(X)` |
 | `$\mathbb{E}[XY]=\mathbb{E}X\,\mathbb{E}Y$` | in a product, an expectation without parentheses is of the factor right after it |
 | `E[X]`, `\mathrm{E}[X^2]` (field `randomvariables`) | the expectation, as `\mathbb{E}[X]` (the brackets are no application, whatever `E` names) |
-| `$\mathbb{E}[X-Y]^2$`, `$\mathbb{E}(X)^2$`, `$\mathbb{E}(X\mid Y)^2$` | the square of the expectation. `$\mathbb{E}(X-Y)^2$` is **refused**: a longer term in round parentheses may have the exponent itself. Write `$\mathbb{E}[(X-Y)^2]$` or `$(\mathbb{E}[X-Y])^2$`. The same holds for `\operatorname{Var}` and for the exponents `+` and `-1` |
+| `$\mathbb{E}[X-Y]^2$`, `$\mathbb{E}(X)^2$` | the square of the expectation. `$\mathbb{E}(X-Y)^2$` is **refused**: a longer term in round parentheses may have the exponent itself. Write `$\mathbb{E}[(X-Y)^2]$` or `$(\mathbb{E}[X-Y])^2$`. The same holds for `\operatorname{Var}` and for the exponents `+` and `-1` |
 | `Let $A$ be an $n\times n$ matrix with $n$ distinct eigenvalues.`, `the row rank of $A$`, `the column rank of $A$` (field `matrices`) | a square matrix with exactly `n` real eigenvalues; the ranks of `Aᵀ` and of `A` |
 | `Let $K\subseteq L\subseteq M$ be fields.`, `Let $A\subseteq B$ be finite sets.` | new variables, each an object of the plural noun, with the chain of inclusions as a condition (`$A\subseteq X$ be finite`, of a bound `X`, is a subset of it) |
 | `Let $K\subseteq L$ be fields with $[L:K]=2$.` | the condition after `with` comes after the inclusions (which it may need) |
@@ -11156,7 +11156,7 @@ Further forms that the fields use (they are read for any vocabulary):
 | `Let $M$ be a finitely generated $R$-module.`, `a finite-dimensional $K$-vector space` | `a … module over $R$`: a formula and a hyphen before a noun that has a complement after `over` |
 | `Let $X$ be a complete and separable metric space.` | adjectives before a noun joined by `and` |
 | `Then either $n$ is even or $n$ is odd.`, `Then $n$ has a prime factor $p\le\sqrt{n}$ or $n$ is prime.` | one of the clauses (`either` is left out; the noun phrase after `has a` ends before `or`) |
-| `Let $(a_n)$ be a sequence of real numbers that is either non-decreasing or non-increasing.`, `a sequence that is bounded above or bounded below` | an object with the one property or the other, after `that is` (`either` is left out; of a sequence, the properties of its terms, as before the noun). Each side is a modifier without `and` or a comma: with them the text does not say how far `or` reaches, and the noun phrase is not read |
+| `Let $(a_n)$ be a sequence of real numbers that is either non-decreasing or non-increasing.`, `a sequence that is bounded above or bounded below` | an object with the one property or the other, after `that is` (`either` is left out; of a sequence, the properties of its terms, as before the noun). Each side is a modifier without `and` or a comma: with them the text does not say how far `or` reaches. Behind `and`, `either` shows it (`a sequence that is bounded and either increasing or decreasing`); without `either` the sentence is refused |
 | `$x<0$, $x=0$ or $x>0$`, `$x<0$ or $x=0$ or $x>0$`, `$x$ is positive, $x$ is negative or $x=0$`, `$x$ is positive, negative or zero` | one of them: a list whose last word is `or` is read as one, or not at all (a list with `and`, `$x^2\ge0$, $x^4\ge0$ and $x^6\ge0$`, is several claims) |
 | `$a^2\equiv0$ or $a^2\equiv1\pmod4$`, `$n^3\equiv0$ or $n^3\equiv1$ or $n^3\equiv8\pmod9$` | the modulus of the last congruence is that of those before it |
 | `$x$ is neither positive nor negative`, `The number $1$ is neither prime nor composite.`, `Let $n$ be an integer that is neither even nor prime.` | `$x$ is not positive and $x$ is not negative`. More on `not` in front of several words is in [Negated lists](#negated-lists) |
@@ -12195,7 +12195,7 @@ These are refused:
 | --- | --- |
 | `$f$ is positive and decreasing on $(0,\infty)$`, `$f$ is neither increasing nor decreasing on $[-1,1]$`, `$f$ is continuous and differentiable at $0$` | each of the two on this set, or at this point |
 | `Let $f\colon\mathbb{R}\to\mathbb{R}$ be positive, continuous and decreasing on $[1,\infty)$.`, `a function that is continuous and positive on $[0,1]$` | the same |
-| `$f$ is positive on $[0,1]$ and decreasing on $[1,2]$`, `$f$ is even and increasing on $[0,\infty)$` | each word with its own range. Words about the function as a whole (`even`, `odd`, `periodic`) have none |
+| `$f$ is positive on $[0,1]$ and decreasing on $[1,2]$` | each word with its own range |
 
 These are refused:
 
@@ -12218,12 +12218,14 @@ whether `not` is about it too:
 | `$n$ is not prime or not even.` | at least one of the two does not hold |
 
 These are refused, in a statement as in a noun phrase (`a set that is not empty and bounded`) and
-after `are not` and `need not be`:
+after `are not`:
 
 | written | why | write |
 | --- | --- | --- |
 | `$A$ is not empty and bounded above.` | is the set bounded above, or is it denied that it is both? | `is not empty and is bounded above`, or `is not both empty and bounded above` |
 | `$n$ is not even or prime.` | neither of the two, or not one of them? | `is neither even nor prime`, or `is not even or not prime` |
+
+`tests/NaturalScope` has examples of these rules and refusals, and of the ranges and conditions above.
 
 ### Displays in a sentence
 
@@ -12325,6 +12327,12 @@ The words that join statements bind in a fixed order, the tightest first:
 What stands between `either` and its `or` is one alternative. A condition or an equivalence after
 `either A or B` or after `both A and B` is about both statements.
 
+Words with one subject and one verb are one statement, whatever stands around them:
+`$x^2>0$ and $x$ is positive or negative` is `A`, and `B or C`; `$n>7$ or $n$ is even but not prime`
+is `A`, or `B and not C`; and in `$n$ is even but not prime if and only if $n>7$` the first side is
+`B and not C`. If such words share a range (`$f$ is increasing or decreasing on $[0,1]$`), the
+statement next to them needs a comma: `$n>7$, and $f$ is increasing or decreasing on $[0,1]$`.
+
 A sentence that this order leaves open is refused, and the finding names the words that settle
 it. With `A`, `B`, `C`, `D` for statements:
 
@@ -12362,8 +12370,9 @@ These are refused:
 
 | written | what it may mean | write |
 | --- | --- | --- |
-| `A and B if C.` (`only if`, `unless`) | is `C` a condition of `A` too? | `A, and B if C.` or `Both A and B if C.` |
+| `A and B if C.` (`only if`, `unless`, and a range of known letters, `for $c>0$`; the range also in a definition and after `such that`) | is `C` a condition of `A` too? | `A, and B if C.` or `Both A and B if C.` |
 | `A and B or C.` (also in a definition and after `such that`) | which two belong together? | a comma before the outer word: `A, and B or C.` |
+| `$n$ is even and prime or odd.`, `an integer that is even and prime or odd` | the same | `is even and either prime or odd` in a noun phrase, `$n$ is even and prime, or $n$ is odd` |
 | `A if B but C.` | is `C` a condition, or a second claim? | `A if B, but C.` or `A if B and C.` |
 | `A if B, or C.` (`if and only if`) | is `C` one more case of the condition, or an alternative to the whole statement? | `A if B or C.`, or `C, or A if B.` |
 | `A, if B, and C.` (`or`) | does the condition go on after the comma? | `If B and C, then A.`, or `A if B, and C.` |
