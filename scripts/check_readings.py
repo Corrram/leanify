@@ -14,7 +14,7 @@ import sys
 # What no reading has: the author compares it with the text.
 NEVER = [("the place of an argument (#)", re.compile(r"(?<!\\)#")),
          ("a key of the compiler (@)", re.compile("@")),
-         ("the elements of a type without its name", re.compile(r"\\mapsto \\top(?!\\land)"))]
+         ("the elements of a type without its name", re.compile(r"\\mapsto \\top"))]
 
 
 def cases(paths):
