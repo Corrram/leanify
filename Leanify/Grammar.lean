@@ -147,6 +147,7 @@ def formula (cs : List Chunk) : Option (MT × List Chunk) := do
   match Math.parseDisplay ts with
   | some m => some (m, rest)
   | none =>
+    let ts := Math.dropAlso ts
     -- (`$a_n\to0$`, without `as $n\to\infty$`)
     if (kw [w!"as"] rest).isNone then
       if let some m := seqLimitMT ts then return (m, rest)
@@ -389,6 +390,7 @@ def subName (ts : List MTok) : Bool := (subNameOf ts).isSome
 `(x,z)\in K` for a set `K` of pairs (`@tuplein K`: the pair is in `K`);
 `x_1,\ldots,x_n\in A` binds the sequence `x` (`@seq lo hi A`). -/
 def binderIn (ts : List MTok) : Option (List Codes × MT) := do
+  if Math.hasAlso ts then none
   let i ← ts.findIdx? (· == .cmd w!"in")
   let pre := ts.take i
   if let some (x, _, lo, hi) := seqVars pre then
@@ -441,6 +443,7 @@ def binderIn (ts : List MTok) : Option (List Codes × MT) := do
 `x\ge a` is `x\in[a,\infty)`, `x<b` is `x\in(-\infty,b)`, and `a<x\le b` is
 `x\in(a,b]`; `x\ne0` and `x\ne0,1` leave out values (`Math.otherThan`). -/
 def boundBinder (ts : List MTok) : Option (List Codes × MT) := do
+  if Math.hasAlso ts then none
   let inf : MT := .id w!"\\infty"
   let named : MT → Option Codes := fun m => match m with
     | .id x => some x
@@ -495,6 +498,7 @@ def boundBinder (ts : List MTok) : Option (List Codes × MT) := do
 /-- The same bound on several variables: `a,b>0`, `c_1,c_2\ge1`; on each term of a
 sequence: `a_1,\ldots,a_n>0`. Several values that a variable does not have: `x\ne0,1`. -/
 def boundBinders (ts : List MTok) : Option (List Codes × MT) := do
+  if Math.hasAlso ts then none
   if let some (list, bound) := seqBound ts then
     let (x, _, lo, hi) ← seqVars list
     let (_, d) ← boundBinder (.id w!"x" :: bound)
@@ -520,6 +524,7 @@ def boundBinders (ts : List MTok) : Option (List Codes × MT) := do
 
 /-- `S\subseteq A`: a variable that ranges over the subsets of `A`. -/
 def binderSubset (ts : List MTok) : Option (List Codes × MT) := do
+  if Math.hasAlso ts then none
   let isProper (c : Codes) : Bool :=
     c == w!"subsetneq" || c == w!"subsetneqq" || c == w!"varsubsetneq" || c == w!"varsubsetneqq"
   let isSub (t : MTok) : Bool := match t with
@@ -1131,6 +1136,7 @@ def namedBy (b : Bind) : List Codes :=
 /-- A formula that says where letters of `known` lie, `$x>0$`, `$0<x<y$`, `$x\ne a$`, `$x\in B$`: a condition on them, not a new variable with
 the same name. -/
 def rangeOn (known : List Codes) (ts : List MTok) : Option MT := do
+  if Math.hasAlso ts then none
   let (φ, _) ← formula [.m ts]
   let own : Bool := match binderMath ts, φ with
     | some (vs, _), _ => !vs.isEmpty && vs.all known.contains
@@ -1238,6 +1244,7 @@ threshold such that the claim holds for every value below it). `a\ll b` is `a<c\
 `C^{-1}\ll b` is `C>1/(c\,b)`. The rightmost term bounds the last variable and may use
 the variables bound before. -/
 def smallBinder (ts : List MTok) : Option Bind := do
+  if Math.hasAlso ts then none
   let inf : MT := .id w!"\\infty"
   let m ← Math.parseFormula ts
   let (elems, rels) ← match m with
@@ -2563,6 +2570,21 @@ def isNP (f : MT) (np : List Chunk) (neg : Bool) : Clause :=
       | some (d, []) => if a == [w!"zero"] then plain else .firstOf plain (.noneExist (.adjectives f [(a, some d)]))
       | _ => plain
     | none => plain
+
+/-- The predicates of `is not prime and not even`, `is not prime or not even`, each with a `not` of its own (`np`: the words after the first `not`), and
+whether `and` joins them. In a relative clause the second `not` may be one of its verb (`is not a number that is prime and not even`). -/
+def notMembers (np : List Chunk) : Option (Bool × List (List Chunk)) :=
+  let word (cs : List Chunk) (i : Nat) : Codes := match (cs[i]? : Option Chunk) with | some (.w w) => w | _ => []
+  let splits (cs : List Chunk) (i : Nat) : Bool := (word cs i == w!"and" || word cs i == w!"or") && word cs (i + 1) == w!"not"
+  if np.any fun c => match c with | .w w => [w!"that", w!"which", w!"such", w!"where", w!"whose"].contains w | _ => false then none else
+  let rec parts : Nat → List Chunk → List (List Chunk)
+    | 0, cs => [cs]
+    | f + 1, cs => match (List.range cs.length).find? (splits cs) with
+      | some i => cs.take i :: parts f (cs.drop (i + 2))
+      | none => [cs]
+  let joins := ((List.range np.length).filter (splits np)).map (word np)
+  let ms := parts np.length np
+  if joins.isEmpty || !joins.all (· == joins.headD []) || ms.any (·.isEmpty) then none else some (joins.headD [] == w!"and", ms)
 
 /-- The end of a clause: the period, a comma, or a trailing citation. -/
 def clauseEnd (cs : List Chunk) : Bool :=
@@ -4301,6 +4323,8 @@ def clause1 (cs : List Chunk) (strictAdj : Bool := false) : Option (Clause × Li
           -- (`… with right-hand side $f$`: the object stopped at a hyphen; `… with coefficients
           -- $1$ and $1$`: the last argument of the phrase follows)
           if listContinues r4 then none
+          -- (`is not a divisor of $m$ and not even`: each predicate has its own `not`, below)
+          if (kw [w!"not"] r1).isSome && (kw [w!"and", w!"not"] r4 <|> kw [w!"or", w!"not"] r4).isSome then none
           if (match r4 with
               | .p 45 :: _ => true
               | .w a :: .m _ :: rest =>
@@ -4330,6 +4354,10 @@ def clause1 (cs : List Chunk) (strictAdj : Bool := false) : Option (Clause × Li
           -- (`is not both even and odd`: not a noun phrase, the negation of both of them)
           if (kw [w!"both"] r2).isSome then none
           let (np, r3) ← untilClauseEnd 32 r2 []
+          -- (`is not prime and not even`: neither of them)
+          if let some (both, ms) := (if neg then notMembers np else none) then
+            let cs := ms.map fun m => isNP f m true
+            return (if both then .both cs else (cs.drop 1).foldl Clause.orC (cs.headD (isNP f np true)), r3)
           -- `$v$ is a solution of … and a solution of …`: two noun phrases of the same object
           let andA := (List.range np.length).find? fun i => i > 0 && match (np[i]? : Option Chunk), (np[i+1]? : Option Chunk) with
             | some (Chunk.w a), some (Chunk.w b) => a == w!"and" && (b == w!"a" || b == w!"an")
@@ -10154,7 +10182,7 @@ def neitherNorSent (cs : List Chunk) : Option Sent := do
   let b := r1.take j
   if a.isEmpty || b.isEmpty then none
   let rest := r1.drop (j + 1)
-  if (kw [w!"not"] rest).isSome || hasLink rest then none
+  if rest.any (fun c => match c with | .w w => w == w!"not" | _ => false) || hasLink rest then none
   -- (`neither $a$ nor $b$ is even and divides $c$`: `not` would be of the first verb alone)
   let verb (w : Codes) : Bool := (takesObject w && !joinWords.contains w) || (match w.reverse with | 115 :: c :: _ => c != 117 && c != 115 | _ => false)
   if (rest.zip (rest.drop 1)).any fun (a, b) => match a, b with | .w j, .w v => joinWords.contains j && verb v | _, _ => false then none

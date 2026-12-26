@@ -1443,8 +1443,12 @@ def sequenceLetter (ts : List PTok) : Option Codes := match bodyOf ts with
     | _ => none
   | _ => none
 
+/-- Whether a formula is a condition of its own and introduces nothing (`Math.alsoMark`). -/
+def isAlso (ts : List PTok) : Bool := (bodyOf ts).head?.any (·.tok == .cmd Math.alsoMark)
+
 /-- The letters that a formula introduces: `$x$`, `$x,y$`, `$x>1$`, `$1\le k<n$`, `$x\in A$`, `$U\subseteq X$`, `$f,g\colon A\to B$`, `$(x_n)$`. -/
 def introduces (c : Ctx) (ts : List PTok) : List Codes :=
+  if isAlso ts then [] else
   if let some x := sequenceLetter ts then (if c.avoid.contains x then [] else [x]) else
   match mapName ts with
   | some f => (letters f).filter (!c.avoid.contains ·)
@@ -4055,6 +4059,93 @@ def negatedRange (toks : List PTok) : Option Codes :=
       else go (no && !i.isIn starts' && !(i.isIn [w!"and", w!"or", w!"but"] && startsClause r)) false r
   go false false (items (sentenceBody toks))
 
+/-- The words of a sentence as text, where they are words alone. -/
+def asText (is : Items) : Option Codes := is.foldl (fun acc i => acc.bind fun a => match i with
+  | .wd w t => let w := (match t.tok with | .word v => v | _ => w)
+    some (if a.isEmpty || a.getLast? == some 45 then a ++ w else a ++ [32] ++ w)
+  | .ot t => if t.tok == .punct 45 then some (a ++ [45]) else none
+  | .mt _ => none) (some [])
+
+/-- Words that end a list of predicates (`is not prime and not even if …`). -/
+def predicateEnds : List Codes := [[59], [58], w!"then", w!"if", w!"iff", w!"when", w!"whenever", w!"unless", w!"provided", w!"such", w!"that", w!"which", w!"where",
+  w!"whose", w!"while", w!"whereas", w!"but", w!"because", w!"since", w!"so", w!"hence", w!"thus", w!"therefore", w!"implies", w!"imply", w!"for"]
+
+/-- Words with which no further predicate begins, but a statement or a predicate with a verb of its own. -/
+def newStatement : List Codes := [w!"not", w!"neither", w!"either", w!"both", w!"nor", w!"it", w!"its", w!"their", w!"they", w!"we", w!"there", w!"every", w!"each",
+  w!"all", w!"any", w!"some", w!"no", w!"none", w!"the", w!"this", w!"these", w!"one", w!"if", w!"then", w!"for", w!"hence", w!"thus", w!"therefore", w!"so",
+  w!"also", w!"moreover", w!"consequently", w!"that", w!"which", w!"such", w!"let", w!"exactly", w!"with"]
+
+/-- The finding about `is not A and B`, `is not A or B`, where nothing shows whether `not` denies the first predicate alone or both of them. A predicate with a `not` or a
+verb of its own is clear (`is not A and not B`, `is not A and is B`), and so are `is not both A and B` and `is neither A nor B`. `verbs`: those of the
+article. -/
+def unclearNegation (verbs : List Codes) (toks : List PTok) : Option Unclear :=
+  let is := items (sentenceBody toks)
+  if !has [w!"not", w!"cannot", w!"never"] is || !has [w!"and", w!"or"] is then none else
+  let ends (i : Item) : Bool := i.isIn ([44] :: w!"and" :: w!"or" :: predicateEnds) || (match i with | .ot t => t.tok != .punct 45 | _ => false)
+  let isJoin (i : Item) : Bool := i.isIn [w!"and", w!"or"]
+  let at' (k : Nat) : Option Unclear := do
+    let prev ← is[k - 1]?
+    if k == 0 then none
+    -- the place behind the negation, the verb, and whether it stands in a relative clause (`a set that is not empty and bounded has …`)
+    let copula (i : Item) : Bool := i.isIn [w!"is", w!"are", w!"be"]
+    let start ← match (is[k]?).map (·.key) with
+      | some w =>
+        if w == w!"not" && copula prev then some (k + 1)
+        else if w == w!"not" && prev.isIn [w!"and", w!"or", w!"but", [44]] then some (k + 1)
+        else if w == w!"never" && copula prev then some (k + 1)
+        else if w == w!"cannot" && (is[k + 1]?).any (·.key == w!"be") then some (k + 2)
+        else if w == w!"not" && (is[k + 1]?).any (·.key == w!"be") then some (k + 2) else none
+      | none => none
+    let v ← (List.range (k + 2)).reverse.find? fun j => (is[j]?).any copula
+    let plural := (is[v]?).any (·.key == w!"are")
+    let relative := v ≥ 1 && (is[v - 1]?).any (·.isIn [w!"that", w!"which", w!"who"])
+    let isVerb (first : Bool) (w : Codes) : Bool := verbWords.contains w || verbs.contains w || (first && !plural && w.getLast? == some 115 &&
+      ![w!"ss", w!"us", w!"is"].contains (w.drop (w.length - 2)))
+    if (is[start]?).any (·.isIn [w!"both", w!"either", w!"neither", w!"all", w!"every", w!"each", w!"any", w!"only", w!"necessarily", w!"exactly", w!"just", w!"always",
+      w!"true", w!"possible", w!"clear"]) then none
+    -- the predicate that starts at a place, if it has no verb: its words, up to the next `and`, `or` or the end of the list
+    let plain (j : Nat) : Option Items := do
+      let .wd w _ ← is[j]? | none
+      if newStatement.contains w || isVerb true w then none
+      let m := (is.drop j).takeWhile fun i => !ends i && !(relative && i.isIn verbWords)
+      if !relative && m.any (·.isIn verbWords) then none
+      -- (`of order $n$ and size $m$`: one more object of the predicate before)
+      let ws := m.takeWhile (!·.isM)
+      if ws.length < m.length && !ws.any (·.isIn [w!"than", w!"to", w!"by", w!"at", w!"on", w!"in", w!"of", w!"with", w!"from", w!"over", w!"under", w!"modulo", w!"into"]) then none
+      some m
+    let first := (is.drop start).takeWhile (!ends ·)
+    if first.isEmpty || first.any (·.isM) && has [w!"with"] first then none
+    -- the first `and` or `or` that a plain predicate follows; a formula behind it can be one more object (`divisible by $2$ and $3$`)
+    let rec scan : Nat → Nat → Option (Nat × Items)
+      | 0, _ => none
+      | f + 1, j => match is[j]? with
+        | some i =>
+          if isJoin i then
+            match plain (j + 1), is[j + 1]? with
+            | some m, _ => some (j, m)
+            | none, some (.mt ts) => if isStatement ts || (is[j + 2]?).any (fun x => !ends x) then none else scan f (j + 2)
+            | none, _ => none
+          -- (`is not empty, bounded and closed`)
+          else if i.key == [44] then do
+            let m ← plain (j + 1)
+            let j' := j + 1 + m.length
+            let j' := if (is[j']?).any (·.key == [44]) then j' + 1 else j'
+            if (is[j']?).any isJoin then (plain (j' + 1)).map fun m' => (j', m') else none
+          else none
+        | none => none
+    let (j, m) ← scan 4 (start + first.length)
+    let disj := (is[j]?).any (·.key == w!"or")
+    let verb : Codes := if plural then w!"are" else if (is[v]?).any (·.key == w!"be") then w!"be" else w!"is"
+    let one := (asText first).getD w!"A"
+    let two := (asText m).getD w!"B"
+    let (one, two) := if (asText first).isNone || (asText m).isNone then (w!"A", w!"B") else (one, two)
+    let msg := w!"`not` may deny both words behind it or the first one alone: write " ++ (if disj then
+        w!"`" ++ verb ++ w!" neither " ++ one ++ w!" nor " ++ two ++ w!"`, or `not` with each of them (`" ++ verb ++ w!" not " ++ one ++ w!" or not " ++ two ++ w!"`)"
+      else w!"`" ++ verb ++ w!" not both " ++ one ++ w!" and " ++ two ++ w!"`, or a verb with each of them (`" ++ verb ++ w!" not " ++ one ++ w!" and " ++ verb ++ w!" " ++ two ++ w!"`)")
+    let sentence (s : Items) : List PTok := flat s ++ [period (posOf is)]
+    some ⟨msg, [sentence (is.take j ++ is.drop (j + 1 + m.length)), sentence (is.take (v + 1) ++ is.drop (j + 1))]⟩
+  (List.range is.length).findSome? at'
+
 /-- Whether a sentence begins with words that the grammar leaves out although they may say where the claim after them holds: `For continuous functions, …`,
 `For almost all points, …`, `With high probability, …`, `With $f$ continuous and bounded, …`. Not the name of something, `For Gini's gamma, …`, `For the
 footrule, …`, nor words about the text, `With the notation above, …`. -/
@@ -5171,8 +5262,11 @@ def butNotStep (is : Items) : Step :=
         let .mt s := i | none
         let .wd v tv :: r := rest | none
         if isStatement s || !subjectStarts true acc.reverse then none
-        let (a, _, r') ← cut [ph!", but not", ph!"but not", ph!"and not"] r
+        let (a, w, r') ← cut [ph!", but not", ph!"but not", ph!"and not"] r
         if a.isEmpty || has (links ++ [[44], [59], w!"and", w!"but", w!"that", w!"which"]) a then none
+        -- (`is not divisible by $2$ and not by $3$`: `not` stands before both. Not `is not even but not zero`)
+        let denied := a.head?.any (·.key == w!"not")
+        if denied && has [w!"but"] (say 0 w) then none
         let p := tv.pos
         let k := (r'.findIdx? fun x => x.isIn [[44], [59], w!"then", w!"and", w!"but"]).getD r'.length
         let (b, more) := (r'.take k, r'.drop k)
@@ -5185,8 +5279,8 @@ def butNotStep (is : Items) : Step :=
         | _, _ =>
           if v != w!"is" then none
           -- (`divisible by $2$ but not by $4$`: the words before the preposition once more)
-          let pre := a.takeWhile (!·.isM)
-          match b, a.drop pre.length, pre.getLast? with
+          let pre := (if denied then a.drop 1 else a).takeWhile (!·.isM)
+          match b, a.drop (if denied then pre.length + 1 else pre.length), pre.getLast? with
           | [.wd o _, .mt _], [.mt _], some o' => if o'.key == o then some (out (i :: say p ph!"is not" ++ pre.dropLast ++ b)) else none
           | _, _, _ => if b.head?.any (·.isM) || pre.length != a.length && b.length < 2 || b.head?.any (·.isIn goesOn) then none else some (out (say p ph!"not" ++ b))
       match here with
@@ -5454,8 +5548,61 @@ def allOneStep (is : Items) : Step :=
       | _, _ => go (i :: acc) r
   ((go [] is).toList).map ([·])
 
+/-- `Let $(a_n)$ be a sequence of real numbers, and let $a_0\ge1$.`, `… and $a_0\ge1$.`: the formula is a condition on a term of the sequence (marked by
+`Compile.conditionsBehindRange`), `Let $(a_n)$ be a sequence of real numbers. Suppose that $a_0\ge1$.` -/
+def termCondition (is : Items) : Step := (do
+  if !starts ph!"let" is then none
+  let marked (i : Item) : Bool := match i with | .mt ts => isAlso ts | _ => false
+  let k ← (List.range is.length).find? fun k => k > 1 && (is[k]?).any (·.key == w!"and") &&
+    ((is[k + 1]?).any marked || ((is[k + 1]?).any (·.key == w!"let") && (is[k + 2]?).any marked))
+  let r := is.drop (k + 1)
+  let r := if r.head?.any (·.key == w!"let") then r.drop 1 else r
+  if has [w!"let"] r then none
+  some [dropCommaEnd (is.take k), say (posOf r) ph!"suppose that" ++ r] : Option (List Items)).toList
+
+/-- `$n$ is neither prime nor even`, `a number that is neither prime nor even`: `is not prime and not even`. Of several objects (`$a$ and $b$ are neither
+prime nor even`) with the subject once more, `$a$ and $b$ are not prime and $a$ and $b$ are not even`. So `are not prime and not even`, and `is not prime or not even`. -/
+def deniedEachStep (is : Items) : Step := (do
+  let ends (i : Item) : Bool := i.isIn ([44] :: w!"and" :: w!"or" :: predicateEnds) || (match i with | .ot t => t.tok != .punct 45 | _ => false)
+  let copula (i : Item) : Bool := i.isIn [w!"is", w!"are"]
+  let k ← (List.range is.length).find? fun k => k > 0 && (is[k]?).any copula && (is[k + 1]?).any (·.isIn [w!"neither", w!"not"])
+  let verb ← is[k]?
+  let neither := (is[k + 1]?).any (·.key == w!"neither")
+  let r := is.drop (k + 2)
+  let p := verb.pos
+  let first := r.takeWhile fun i => !ends i && !(neither && i.key == w!"nor")
+  let r1 := r.drop first.length
+  -- the further predicates, each behind `nor`, or behind `and not` or `or not`
+  let rec more : Nat → Items → List Items × Bool × Items
+    | 0, r => ([], false, r)
+    | f + 1, r =>
+      let next : Option (Bool × Items) := if neither then (after [ph!"nor", ph!", nor"] r).map (false, ·) else
+        ((after [ph!"and not"] r).map (false, ·)).orElse fun _ => (after [ph!"or not"] r).map (true, ·)
+      match next with
+      | some (disj, r') =>
+        let m := r'.takeWhile fun i => !ends i && !(neither && i.key == w!"nor")
+        if m.isEmpty then ([], false, r) else
+        let (ms, d, rest) := more f (r'.drop m.length)
+        (m :: ms, disj || d, rest)
+      | none => ([], false, r)
+  let (ms, disj, rest) := more 4 r1
+  if first.isEmpty || ms.isEmpty || (rest.head?).any (·.isIn [w!"or"]) then none
+  let members := first :: ms
+  let join : Items := say p (if disj then ph!"or" else ph!"and")
+  let relative := (is[k - 1]?).any (·.isIn [w!"that", w!"which"])
+  let same : Option Items := if !neither && !disj then none else
+    some (is.take (k + 1) ++ ((members.map fun m => say p ph!"not" ++ m).intersperse join).flatten ++ rest)
+  -- the subject: a formula, or several of them
+  let object (i : Item) : Bool := match i with | .mt ts => !isStatement ts | _ => false
+  let subj := if verb.key == w!"is" then ((is.take k).getLast?.toList.filter object) else
+    ((is.take k).reverse.takeWhile fun i => object i || i.isIn [[44], w!"and"]).reverse.dropWhile fun i => !i.isM
+  let again : Option Items := if relative || subj.isEmpty || !subjectStarts (subj.length == 1) (is.take (k - subj.length)) then none else
+    some (is.take (k - subj.length) ++ ((members.map fun m => subj ++ [verb] ++ say p ph!"not" ++ m).intersperse join).flatten ++ rest)
+  let out := same.toList ++ again.toList
+  if out.isEmpty then none else some (out.map ([·])) : Option Step).getD []
+
 /-- The steps for a phrase that may stand in every sentence. -/
-def phraseSteps (c : Ctx) (is : Items) : Step := letterList is ++ allOneStep is ++ arbitraryStep is ++ nonzeroStep is ++ hypothesisWith is ++ suchFormulaStep is ++ signatureStep is ++ ((signatureValue c.avoid is).toList.map ([·])) ++ thenWeHaveStep is ++ determinerStep c is ++ monotoneStep is ++ shorterStep c is ++ eachVerbStep is ++ sameSubjectStep is ++ objectButNot is ++ limitStep is ++ limitName c is ++ butNotStep is ++ strictStep is ++ vanishStep is ++ vanishAtStep is ++ equivStep is ++ numberPredicate is ++ onStep c is ++ setOffStep is ++ distinctStep is ++ distinctCondition is ++ countStep is ++ jointStep is ++ differentStep is ++ disjointStep is ++ unequalPair c is ++ indexStep c is ++ termsStep c is ++ togetherStep c is ++
+def phraseSteps (c : Ctx) (is : Items) : Step := letterList is ++ allOneStep is ++ arbitraryStep is ++ nonzeroStep is ++ hypothesisWith is ++ suchFormulaStep is ++ signatureStep is ++ ((signatureValue c.avoid is).toList.map ([·])) ++ thenWeHaveStep is ++ determinerStep c is ++ monotoneStep is ++ shorterStep c is ++ eachVerbStep is ++ sameSubjectStep is ++ objectButNot is ++ limitStep is ++ limitName c is ++ termCondition is ++ deniedEachStep is ++ butNotStep is ++ strictStep is ++ vanishStep is ++ vanishAtStep is ++ equivStep is ++ numberPredicate is ++ onStep c is ++ setOffStep is ++ distinctStep is ++ distinctCondition is ++ countStep is ++ jointStep is ++ differentStep is ++ disjointStep is ++ unequalPair c is ++ indexStep c is ++ termsStep c is ++ togetherStep c is ++
   betweenStep is ++ graphStep is ++ setInWords c is ++ valueBehind is ++ nounBefore is ++ nounsBeforeList is ++ memberStep is ++ numberStep is ++ subsetStep is ++ containsStep c is ++ innerComma is
 
 /-- `there is an $i$ with $x_i>0$`: `there is $i$ with …`. -/
