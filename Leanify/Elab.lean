@@ -215,6 +215,12 @@ structure Template where
   right side may name the variables of the result): the notation is read there and in the
   proof of the result. `none`: a notation of the article. -/
   env : Option Nat := none
+  /-- The letters that `repl` takes from the text where the notation is declared (`a` of `We write $s(x)$ for $x+a$.`), with what the text says of
+  them; of a definition, a constant or another notation, without a kind (`prop`). Where such a letter means another object, the notation is not
+  read (`Compile.withNotations`). -/
+  owes : List BindInfo := []
+  /-- The text had a letter with the name of the notation (`d` of `d(n)`) when it was declared: the letter does not hide the notation. -/
+  over : Bool := false
   deriving DecidableEq, Repr, Lean.ToExpr, Inhabited
 
 /-- A notation for a symbol between two terms (`We write $x\star y$ for $m(x,y)$.`, `We
@@ -231,6 +237,8 @@ structure SymMacro where
   /-- The type whose notation the symbol is (`Let $(G,\star)$ be a group.`: of `G`), where it
   is that of one type: between two of its elements, or of a subset of it as a domain. -/
   on : Option Nat := none
+  /-- `Template.owes`. -/
+  owes : List BindInfo := []
   deriving Repr, Lean.ToExpr, Inhabited
 
 /-- A hypothesis of a result or a proof: `Assume that …`, or the heading of a case. -/
@@ -400,6 +408,8 @@ structure St where
   letters : List Codes := []
   /-- The hypotheses of each result at its end (its proof starts with them). -/
   resultHyps : List (Nat × List Hyp) := []
+  /-- The results and proofs in which an assumption has taken the place of another one (`Suppose first that … Suppose now that …`). -/
+  manyCases : List Nat := []
   /-- The statement of each result (by environment), for `the statement holds for $E$`
   in its proof: the clauses of its claims, or `none` if they are not claims about the
   variables of the result alone (a clause with binders of its own, a topic). -/
@@ -444,6 +454,11 @@ structure St where
   notions : List (List Codes × Nat) := []
   /-- The subject of the latest notion definition (for `Similarly, $C$ is called …`). -/
   notionSubject : Option BindInfo := none
+  /-- The latest notion of one object that a sentence has defined: the environment, the sentence, the letter of the object, the name, and whether it is a
+  noun (for `If, in addition, $x>0$, then $x$ is called …`). -/
+  lastNotion : Option (Nat × Nat × Codes × List Codes × Bool) := none
+  /-- The sentence that is read has such words, and is neither of a result nor of a proof. -/
+  addsNotion : Bool := false
   /-- Definitions local to an environment (made inside a result or a proof): the
   definition and the environment. They are visible there and in its proof. -/
   locals : List (Nat × Nat) := []
@@ -2307,7 +2322,7 @@ def latticeMT : Nat → MT → Option MT
   | 0, _ => none
   | f + 1, m =>
     let side (m : MT) : Option (MT × List (Rel × MT)) :=
-      match m with
+      match (match m with | .app (.id h) [x] => if h == w!"@besidesum" then x else m | _ => m) with
       | .lor _ _ | .land _ _ => (latticeMT f m).map fun r => match r with
         | .chain h rs => (h, rs)
         | t => (t, [])
@@ -2325,6 +2340,26 @@ def latticeMT : Nat → MT → Option MT
     | .lor a b => both w!"\\sqcup" a b
     | .land a b => both w!"\\sqcap" a b
     | _ => none
+
+/-- Whether a sum without parentheses stands beside `\wedge` or `\vee` in the formula (`Math.besideSums`). -/
+def sumBeside : Nat → MT → Bool
+  | 0, _ => false
+  | f + 1, m => match m with
+    | .land a b | .lor a b => sumBeside f a || sumBeside f b
+    | .app (.id h) [_] => h == w!"@besidesum"
+    | _ => false
+
+def sumBesideText : Codes :=
+  w!"$x\\wedge y$ or $x\\vee y$ beside a sum does not say which is applied first: write parentheses, $(x\\wedge y)+z$ or $x\\wedge(y+z)$"
+
+/-- The formula `m`, `a\wedge b` or `a\vee b`, that is no statement for the reason `e`: read with the two as operations (`latticeMT`). -/
+def latticeTerm (T : MT → M (Tm × Ty)) (m : MT) (st0 : St) (e : Err) : M (Tm × Ty) := do
+  if e.code == E.final && e.detail == sumBesideText then throw e
+  set st0
+  let some m' := latticeMT 16 m | throw e
+  let r ← tryCatch (T m') fun _ => do set st0; throw e
+  if sumBeside 16 m then fail E.final sumBesideText
+  pure r
 
 /-- A set of objects that are built from the types of the article (a set of relations on a
 type, of maps between two types, of subsets) is a set as a set of elements of a type is: it
@@ -5833,7 +5868,7 @@ def pickAlt (T : Scope → PF → MT → M (Tm × Ty)) (sc : Scope) (own : List 
     match ← try_ m with
     | none => fits := fits ++ [m]
     | some e =>
-      if e.code == E.free || e.code == E.undefined then throw e
+      if e.code == E.free || e.code == E.undefined || e.code == E.final then throw e
       if first.isNone then first := some e
   match fits, std with
   | [m], _ => pure m
@@ -5852,6 +5887,18 @@ def term : Nat → Scope → PF → MT → M (Tm × Ty)
   | f + 1, sc, pf, m0 => do
     -- (a notation of the article with several meanings)
     if let some (own, std) := altsOf m0 then return ← term f sc pf (← pickAlt (term f) sc own std)
+    -- (a notation of the article for a sign, where the formula does not say which operation comes first, `Notation.rewriteSign`: only of
+    -- arguments that the notation is for)
+    if let .app (.id h) [m] := m0 then
+      if h == w!"\\@order" then
+        let _ ← term f sc none m
+        fail E.final w!"an operation sign of the article stands beside another operation here, and the formula does not say which is applied first: write parentheses, $(x+y)\\oplus z$ or $x+(y\\oplus z)$"
+      -- (marks of the formula parser: `Math.besideSums`, and `Math.linked` where the chain is no statement of its own)
+      if h == w!"@besidesum" then return ← term f sc pf m
+      if h == w!"@more" then
+        fail E.final w!"a chain of the signs $\\iff$ or $\\implies$ ($A\\iff B\\iff C$) is read where it is a statement of its own. In a condition, write its parts: $A\\iff B$ and $B\\iff C$"
+      if h == w!"@mixedsigns" then
+        fail E.final w!"the signs $\\iff$ and $\\implies$ stand in one formula, which does not say what they join: write parentheses, $(A\\implies B)\\iff C$, or two statements"
     -- (a value in words, `the length of $P$`)
     if let some r ← wordValue (member f) (term f) sc m0 then return r
     -- (a product of two types of the article, a pair, a component)
@@ -7300,18 +7347,10 @@ def term : Nat → Scope → PF → MT → M (Tm × Ty)
     -- meet and the join: `a\vee b=c`, which the formula is then read as, `(a\vee b)=c`)
     | .land x y => do
       let st0 ← get
-      tryCatch (do pure (.and (← propOf f sc pf x) (← propOf f sc pf y), .prop)) fun e => do
-        set st0
-        match latticeMT 16 (.land x y) with
-        | some m => tryCatch (term f sc pf m) fun _ => do set st0; throw e
-        | none => throw e
+      tryCatch (do pure (.and (← propOf f sc pf x) (← propOf f sc pf y), .prop)) (latticeTerm (term f sc pf) (.land x y) st0)
     | .lor x y => do
       let st0 ← get
-      tryCatch (do pure (.or (← propOf f sc pf x) (← propOf f sc pf y), .prop)) fun e => do
-        set st0
-        match latticeMT 16 (.lor x y) with
-        | some m => tryCatch (term f sc pf m) fun _ => do set st0; throw e
-        | none => throw e
+      tryCatch (do pure (.or (← propOf f sc pf x) (← propOf f sc pf y), .prop)) (latticeTerm (term f sc pf) (.lor x y) st0)
     | .limp x y => do pure (.imp (← propOf f sc pf x) (← propOf f sc pf y), .prop)
     | .liff x y => do pure (.iff (← propOf f sc pf x) (← propOf f sc pf y), .prop)
     -- `\forall I\in\mathbb{N}_0^n`: a multi-index, its components `I_1`, …, `I_n`

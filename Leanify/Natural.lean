@@ -1491,6 +1491,77 @@ def headLetters (ts : List PTok) : List Codes :=
     | _, _ => []
   first (ts.length + 1) (bodyOf ts)
 
+/-- The letters that a formula introduces as they stand, each with whether it has an index: `s` of `$s>0$` and `$s,t$`, `a` of `$(a_n)$`,
+`$a_1,\dots,a_n$` and `$a_0>0$`, `f` of `$f\colon A\to B$`. Not the `c` of `$c(n)>0$`. -/
+def namedAlone (ts : List PTok) : List (Codes × Bool) :=
+  match sequenceLetter ts with
+  | some x => [(x, true)]
+  | none =>
+    let b := bodyOf ts
+    let indexed (v : Codes) : Bool := (b.zip (b.drop 1)).any fun (x, y) => symKey x == v && y.tok == .msym 95
+    let ls := headLetters ts
+    let rec parts : Nat → List PTok → List (List PTok)
+      | 0, p => [p]
+      | f + 1, p => match splitTop isRelTok p with
+        | some (l, _, r) => l :: parts f r
+        | none => [p]
+    let alone : List Codes := if isSignature ts || (mapName ts).isSome then ls else (parts (b.length + 1) b).flatMap fun p => (listedIn p).getD []
+    (ls.filter alone.contains).map fun v => (v, indexed v)
+
+/-- The letters that a piece of a sentence introduces (`namedAlone`): its number, whether they hold in the whole sentence (`$s(s+1)\ge0$ for every
+$s>0$`) or from there on, and whether a condition introduces them (`If $s>0$, …`), which may be about a letter in force. -/
+structure New where
+  place : Nat
+  whole : Bool
+  cond : Bool
+  letters : List (Codes × Bool)
+
+/-- The letters that a sentence introduces: after `let` and words like it, as the variable of a phrase (`every real number $s$`,
+`there is a number $s$`), as the subject of a condition, and as the argument of a function that the sentence defines (`$g(s)\coloneqq s+1$`). -/
+def introducedIn (is : Items) : List New :=
+  let verbs : List Codes := [w!"let", w!"define", w!"set", w!"put", w!"where"]
+  let phrases : List Codes := [w!"every", w!"each", w!"all", w!"any", w!"some", w!"no", w!"a", w!"an", w!"two", w!"three", w!"given", w!"fix",
+    w!"consider", w!"choose", w!"take", w!"pick"]
+  let conds : List Codes := [w!"if", w!"when", w!"whenever", w!"suppose", w!"assume", w!"provided"]
+  -- (a formula behind such a word is none that the phrase introduces, `every subgroup of $G$`; but `every pair of real numbers $s$ and $t$`)
+  let ends : List Codes := [w!"of", w!"in", w!"on", w!"over", w!"from", w!"to", w!"with", w!"by", w!"at", w!"between", w!"than", w!"into", w!"onto",
+    w!"through", w!"modulo", w!"under", w!"containing", w!"dividing", w!"within", w!"inside", w!"above", w!"below", w!"near", w!"around", w!"about",
+    w!"is", w!"are", w!"has", w!"have", w!"be", w!"the", w!"its", w!"contains", w!"contain", w!"equals", w!"equal", w!"satisfies", w!"satisfy",
+    w!"divides", w!"divide", w!"lies", w!"lie", w!"belongs", w!"belong", w!"such", w!"which", w!"denote", w!"then"]
+  let plural (w : Codes) : Bool := w.getLast? == some 115 && ![w!"ss", w!"us", w!"is"].contains (w.drop (w.length - 2))
+  let params (sign : Bool) (ts : List PTok) : List (Codes × Bool) :=
+    match splitTop (fun t => t == .cmd w!"coloneqq" || (sign && t == .msym 61)) (bodyOf ts) with
+    | some (l, _, _) => (match defHead l with
+      | some h => h.args.map fun t => (symKey ⟨t, 0, true⟩, false)
+      | none => [])
+    | none => []
+  -- (`q`: the words behind an ending word, where a phrase has begun; `list`: directly behind a letter that the sentence introduces)
+  let rec go : Nat → (q : Option (Option (List Codes))) → (whole cond sign list there : Bool) → Items → List New
+    | _, _, _, _, _, _, _, [] => []
+    | k, q, whole, cond, sign, list, _, .mt ts :: r =>
+      let binds : Bool := list || match q with
+        | some none => true
+        | some (some ws) => ws.getLast?.any plural
+        | none => false
+      let new := (if binds then namedAlone ts else []) ++ params sign ts
+      let more : Bool := !new.isEmpty && r.head?.any (·.isIn [[44], w!"and", w!"or"])
+      (if new.isEmpty then [] else [{ place := k, whole, cond, letters := new }]) ++ go (k + 1) none whole cond (sign && more) more false r
+    | k, q, whole, cond, sign, list, there, i :: r =>
+      let w := i.key
+      let begun : Bool := q == some none
+      if list && i.isIn [[44], w!"and", w!"or"] then go (k + 1) none whole cond sign true false r
+      else if w == w!"there" then go (k + 1) none false false false false true r
+      else if there && [w!"is", w!"are", w!"exists", w!"exist", w!"also"].contains w then go (k + 1) (some none) false false false false true r
+      else if verbs.contains w then go (k + 1) (some none) false false true false false r
+      else if phrases.contains w then go (k + 1) (some none) (begun && whole) false (begun && sign) false false r
+      else if w == w!"for" then go (k + 1) (some none) true false false false false r
+      else if conds.contains w then go (k + 1) (some none) true true false false false r
+      else if ends.contains w then go (k + 1) (if q.isSome && w == w!"of" then some (some []) else none) whole cond false false false r
+      else match i with
+        | .wd .. => go (k + 1) (q.map fun ws => ws.map (· ++ [w])) whole cond sign false false r
+        | _ => go (k + 1) (if i.isIn [[45]] then q else none) whole cond false false false r
+  go 0 none false false false false false is
+
 /-- The tokens up to the `\}` that closes a set. -/
 def untilClosed : Nat → List PTok → List PTok
   | _, [] => []
