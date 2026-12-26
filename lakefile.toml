@@ -912,6 +912,13 @@ srcDir = "tests"
 globs = ["NaturalObjects.+"]
 
 [[lean_lib]]
+# The lists of words and names that several readings share: verbs of a second statement, letters in
+# fonts and with accents, dots, long lists, the index of a name.
+name = "NaturalLists"
+srcDir = "tests"
+globs = ["NaturalLists.+"]
+
+[[lean_lib]]
 # Wordings that readers take in two ways: each has a finding that names the edit.
 name = "NaturalRefused"
 srcDir = "tests"
