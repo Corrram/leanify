@@ -912,6 +912,13 @@ srcDir = "tests"
 globs = ["NaturalObjects.+"]
 
 [[lean_lib]]
+# Proofs: which words claim something, how far an assumption, a case and a chosen object reach,
+# headings of cases, contradictions, converses, `In both cases` and `Equality holds`.
+name = "NaturalProofs"
+srcDir = "tests"
+globs = ["NaturalProofs.+"]
+
+[[lean_lib]]
 # Wordings that readers take in two ways: each has a finding that names the edit.
 name = "NaturalRefused"
 srcDir = "tests"

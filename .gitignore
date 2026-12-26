@@ -169,6 +169,7 @@ article-reader/
 /tests/NaturalWordings/article.leanify.*
 /tests/NaturalDefinitions/article.leanify.*
 /tests/NaturalObjects/article.leanify.*
+/tests/NaturalProofs/article.leanify.*
 # the sources of the corpus (python scripts/corpus.py --fetch); its list is committed
 /corpus/*/
 /.audit-cache/
