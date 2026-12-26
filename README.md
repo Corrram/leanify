@@ -30,7 +30,7 @@ The work is three steps, and the first two need no knowledge of Lean
 3. **Have the statements proved**, by you or by a model. The certificate comes with a
    report that says, result by result, what is verified and what is assumed.
 
-The compilation of an article takes a second, and `leanify audit` has the kernel check
+The compilation of an article takes seconds, and `leanify audit` has the kernel check
 the compiler's work on it too.
 
 ```latex
@@ -120,7 +120,7 @@ if Lean accepts it. The check reads an article with the files it inputs
 (`\input`, `\include`, the article's own `.sty` files). Articles about probability on the
 unit square use `--vocab unitsquare` ([Vocabularies and models](docs/vocabularies.md)); other
 subjects have fields of their own, grouped into a tree of bundles ([Libraries](docs/libraries.md)):
-`vocab=math` loads every field, and seven realms load a branch of mathematics,
+`vocab=math` loads every field except `types`, and seven realms load a branch of mathematics,
 `analysis`, `algebra`, `topology`, `numerics`, `stochastic`, `discrete` and `numbertheory`.
 An article that names no field is read with all of them (`vocab=core` is the core alone). An
 article about copulas, couplings or the unit square gets `vocab=math`, where `[0,1]` is a type of
@@ -192,7 +192,7 @@ The examples are short papers in the usual style, each certified by CI:
 | `Leanify/Syntax.lean`, `Denote.lean` | The core language and its Lean denotation |
 | `Leanify/Vocab.lean`, `Library/` | Vocabularies, `phrase!`, and the fields: each is data (phrases, types and the names of their Lean meanings) |
 | `Leanify/Meta.lean`, `Readable.lean`, `Certify.lean` | The commands `#leanify_article`, `#leanify_semantics`, `#leanify_certify` |
-| `Leanify/Check.lean`, `LeanifyCli.lean` | The command line `lake exe leanify`: `check` (the native checker, with the files the article inputs), `certify` (from an article to its certificate), `audit` (the kernel evaluates the compiler), `init` (the Lean files of an article, and its project), `prepare` (the pin), `flatten` (the article and its inputs as one file), `tex` (what `leanify.sty` runs) |
+| `Leanify/Check.lean`, `LeanifyCli.lean` | The command line `lake exe leanify`: `check` (the native checker, with the files the article inputs), `check-batch` (many articles in one process), `fields` (the fields of the vocabulary that an article needs), `certify` (from an article to its certificate), `audit` (the kernel evaluates the compiler), `init` (the Lean files of an article, and its project), `prepare` (the pin), `flatten` (the article and its inputs as one file), `tex` (what `leanify.sty` runs), `reader` (the web reader) |
 | `examples/`, `tests/` | The example articles of the documentation, and the test articles (a refuted theorem, notions in the running text), certified in CI |
 | `reader/` | The web reader: the article rendered from its source with the status of every sentence, its Lean version, and the guide to checking the certificate |
 | `tex/leanify.sty` | The check on every compile (with shell escape), the certificate with `certify`, and margin marks with `status` |

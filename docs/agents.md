@@ -132,10 +132,7 @@ read, with examples. Prefer, in this order:
 Before you accept an edit of a result, read the result aloud. Then try, in this order:
 
 * **The author's sentence, unchanged.** Leanify may read it as it is. Check the reading
-  (`--claims`): a hypothesis of the sentence before can stay in force, so that
-  `If $C$ is increasing, then … . Similarly, if $C$ is decreasing, then …` is read with
-  both hypotheses in the second claim. Then the fix is a subject of its own
-  (`Similarly, every decreasing $C$ satisfies …`), not a new theorem.
+  (`--claims`).
 * **Connectives, not repetition.** A second and third hypothesis read as
   `Suppose further that …`, `Suppose moreover that …`, `Suppose in addition that …`
   ([Hypotheses](writing.md#hypotheses-assumptions-cases-contradictions)). Several values in one sentence stay separate claims
@@ -144,12 +141,12 @@ Before you accept an edit of a result, read the result aloud. Then try, in this 
   use it for one more hypothesis.
 * **The natural statement first, then the form that is read.** `…, that is, …` keeps the
   author's words and adds the precise ones after them:
-  `Let $X\sim F$ and $Z\sim G$ be independent, that is, let $H$ be a distribution function
-  with $H(x,z)=F(x)G(z)$ for all $x,z$.` The same holds for a displayed formula followed
+  `Let $f$ be a contraction, that is, let $f\colon\mathbb{R}\to\mathbb{R}$ be a function
+  with $|f(x)-f(y)|\le\frac12|x-y|$ for all $x,y\in\mathbb{R}$.` The same holds for a displayed formula followed
   by `that is,` and the display that is read. Compare the reading before and after: it
   must be that of the formal part alone.
 * **Only then a rewrite**, and the shortest one. Keep the notation of the article
-  (`for a.e. $u$`, `$g_+$`, `$X\sim F$`) wherever a sentence around it is still read.
+  wherever a sentence around it is still read.
 
 After a wording edit of an article that is already proved, the readings must not change:
 compare `leanify check ARTICLE.tex --json` before and after (the readings, premises and

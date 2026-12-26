@@ -63,7 +63,7 @@ most general; all of them are printed.
 
 5. **Otherwise Leanify refuses.** If the article's fields give a phrase two
    meanings that the steps above do not separate, the sentence is not checked and
-   Leanify says so: `"normal" has several meanings (in algebra and probability);
+   Leanify says so: `"bijection" has several meanings (in realfunctions and structures);
    say which is meant in the text (By a … we mean …)`. It never picks one silently.
 
 Words Leanify does not know are prose: the sentence is reported as not read, and
@@ -97,13 +97,13 @@ Every article is read with the core vocabulary, whatever fields it names: *real
 number*, *integer*, *positive*, *negative* and *nonnegative integer*, *rational* and
 *irrational number*, and the adjectives *positive*, *negative*, *nonnegative*,
 *nonpositive*, *nonzero*, *rational*, *irrational* of a real number, and after the noun
-*greater than*, *less than* (*larger*, *smaller*; *or equal to*) a bound; *the square root of $x$*
+*greater than*, *less than* (*larger*, *smaller*; *greater* and *less than or equal to*) a bound; *the square root of $x$*
 (of `x ≥ 0`), *the absolute value*, *the square*, *the cube* and *the reciprocal of $x$* (of
 `x ≠ 0`), *a square root of $x$* (any `y` with `y² = x`), and *in $S$* after the noun, of a set
 of real numbers (`a real number in $(0,1)$`). So
 `Let $x$ and $y$ be positive real numbers.` needs no field. The words of number
-theory (*prime*, *even*, *squarefree*, the greatest common divisor) are the field
-`numbers`. A symbol or noun that a field would read is reported with the field's
+theory (*prime*, *even*, *squarefree*, the phrase *greatest common divisor*) are the field
+`numbers`. (The symbol `\gcd` needs no field.) A symbol or noun that a field would read is reported with the field's
 name: `unknown notation \cosh: the field hyperbolic of the vocabulary reads it`.
 
 [How the fields supply their meanings](field-meanings.md)
