@@ -251,8 +251,9 @@ A change is finished when `bash scripts/ci.sh` passes. It is what CI runs
 (`.github/workflows/lean.yml`). The checker builds once. The certificate jobs share the
 Mathlib build. `bash scripts/ci.sh build-plan` chooses the number of jobs from the selected
 libraries, aiming for at most 256 per job (`BUILD_SHARD=K/N`, up to eight jobs at once).
-Six jobs compare the saved readings and bundles (`READING_SHARD=K/6`),
-and one checks the glossary and author workflow. The kernel checks the shared vocabulary
+Six jobs compare the saved readings and bundles (`READING_SHARD=K/6`), each with another
+sample of the generated sentences (`check_wordings.py --sample K/25`), and one job
+checks the glossary and author workflow. The kernel checks the shared vocabulary
 in a separate job (`bash scripts/ci.sh audit-prepare`). Nine audit jobs reuse it after
 Lake checks its dependencies (`SHARD=K/9 bash scripts/ci.sh audit`). They need only
 the native compiler and the compiled articles. Pull requests sample the ledger

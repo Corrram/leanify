@@ -171,9 +171,9 @@ def results(report):
     return dict(report, read=not why, why=why)
 
 
-def one_letter(read, every):
-    texts = [t for t in words.statements()[::every] if "\\begin{" not in t]
-    alone = [(t, r) for t, r in zip(texts, read(texts)) if r["read"]]
+def one_letter(read, part):
+    alone, others = pairs.alone(read, [t for t in words.statements()[part] if "\\begin{" not in t])
+    yield from others
     for what, (says, never) in context.SAYS.items():
         # (the order of the variables of a symbol with two of them is that in which they are bound)
         cases = [
@@ -241,9 +241,9 @@ def written(text):
     return set("".join(re.sub(r"\\[A-Za-z]+", " ", f) for f in re.findall(r"\$[^$]*\$|\\\[.*?\\\]", text, re.S)))
 
 
-def unwritten(read, every):
-    texts = [t for t in [*DESCRIBED, *words.statements()][::every] if "\\begin{" not in t]
-    alone = [(t, r) for t, r in zip(texts, read(texts)) if r["read"]]
+def unwritten(read, part):
+    alone, others = pairs.alone(read, [t for t in [*DESCRIBED, *words.statements()][part] if "\\begin{" not in t])
+    yield from others
     also = lambda x: f" Moreover, ${x}={x}$."
     # (`e`, `i`: letters with a meaning of their own)
     known = {x for x, r in zip(string.ascii_letters, read(["$1=1$." + also(x) for x in string.ascii_letters])) if r["read"]}
@@ -269,17 +269,17 @@ def unwritten(read, every):
             yield "wrong", new, [f"with ${x}$ introduced before the last sentence:", *a["claims"], "alone:", *r["claims"]]
 
 
-def test(read, every=1):
-    yield from one_letter(read, every)
-    yield from unwritten(read, every)
+def test(read, part=slice(None)):
+    yield from one_letter(read, part)
+    yield from unwritten(read, part)
     uses = [(after(says, t), inside(says, t), "with the sentence in the theorem:") for says, ts in USES.items() for t in ts]
-    yield from compared(read, uses[::every])
+    yield from compared(read, uses[part])
     lets = []
     for says, name, ws, claim in OBJECTS:
         verb = "are" if " and " in name else "is"
         for w in ws:
             new, plain = f"Let {name} be {w}. Then {claim}.", f"Suppose that {name} {verb} {w}. Then {claim}."
             lets += [(place(says, new), place(says, plain), "with `Suppose that`:") for place in (after, inside)]
-    yield from compared(read, lets[::every])
+    yield from compared(read, lets[part])
     twice = [(after(says, f"{a} {b}"), f"{a} {b}", "without the text:") for says, first, second in TWICE for a in first for b in second]
-    yield from compared(read, twice[::every])
+    yield from compared(read, twice[part])

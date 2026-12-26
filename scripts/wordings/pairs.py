@@ -53,8 +53,14 @@ def statements():
     return list(dict.fromkeys(t for _, a, sign, b in blocks() if sign != "!" for t in (a, b)))
 
 
-def test(read, every=1):
-    cases = list(blocks())[::every]
+def alone(read, texts):
+    """The statements that are read, each with its report, and the others as results of a test, which has nothing to compare for them."""
+    reports = list(zip(texts, read(texts)))
+    return [(t, r) for t, r in reports if r["read"]], [("skipped", t, []) for t, r in reports if not r["read"]]
+
+
+def test(read, part=slice(None)):
+    cases = list(blocks())[part]
     texts = list(dict.fromkeys(t for _, a, sign, b in cases for t in ((a,) if sign == "!" else (a, b))))
     res = dict(zip(texts, read(texts)))
     for line, a, sign, b in cases:

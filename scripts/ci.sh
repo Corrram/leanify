@@ -413,10 +413,17 @@ comparisons() {
   tail -1 "$TMP/bundles.txt"
   endgroup
 
-  # (every sentence with WORDING_SAMPLE=1: about ten minutes with 28 checkers side by side)
+  # Every 25th sentence, and in each of the six jobs of CI (`READING_SHARD=K/6`) from another one on. WORDING_SAMPLE=1 takes
+  # all of them, in about ten minutes with 28 checkers side by side. `update` records the numbers of all six samples.
   group "Generated sentences are read as their words say"
-  "$PYTHON" scripts/check_wordings.py --checker "$LEANIFY" --jobs "$jobs" --sample "${WORDING_SAMPLE:-25}" ||
-    fail "a generated sentence is misread, or fewer of them are read than before (scripts/check_wordings.py)"
+  local every="${WORDING_SAMPLE:-25}" parts="${READING_SHARD:-1/1}" part
+  parts="${parts%/*}"
+  if [ "${UPDATE:-}" = 1 ]; then parts="1 2 3 4 5 6"; fi
+  if [ "$every" = 1 ]; then parts=1; fi
+  for part in $parts; do
+    "$PYTHON" scripts/check_wordings.py --checker "$LEANIFY" --jobs "$jobs" --sample "$part/$every" "${flags[@]}" ||
+      fail "a generated sentence is misread, or fewer of them are read than before (scripts/check_wordings.py)"
+  done
   endgroup
 }
 
@@ -525,6 +532,11 @@ checks() {
     --leanify $LEANIFY > "$TMP/suggest.txt"
   grep -q "kept 1 of 1 suggestions" "$TMP/suggest.txt" || fail "the suggestion was not kept"
   grep -q "reads as: " "$TMP/suggest.txt" || fail "the suggestion has no reading"
+  endgroup
+
+  # (a measured number is written as `{TIMES}` until it is known; `\emph{NAME}` is LaTeX)
+  group "No placeholder is left in the documentation"
+  if grep -nE '(^|[^A-Za-z])\{[A-Z]{4,}\}' AGENTS.md README.md docs/*.md; then fail "write the text in the place of these placeholders"; fi
   endgroup
 }
 
