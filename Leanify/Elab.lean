@@ -221,6 +221,9 @@ structure Template where
   owes : List BindInfo := []
   /-- The text had a letter with the name of the notation (`d` of `d(n)`) when it was declared: the letter does not hide the notation. -/
   over : Bool := false
+  /-- The arguments that are functions (`f` of `We write $\mathcal{L}f$ for the Laplace transform of $f$.`): `\mathcal{L}f(s)` is a value of
+  `\mathcal{L}f`, while `\lg f(x)` is the notation for `f(x)`. -/
+  maps : List Nat := []
   deriving DecidableEq, Repr, Lean.ToExpr, Inhabited
 
 /-- A notation for a symbol between two terms (`We write $x\star y$ for $m(x,y)$.`, `We
@@ -5879,6 +5882,26 @@ def pickAlt (T : Scope → PF → MT → M (Tm × Ty)) (sc : Scope) (own : List 
   | [], none => throw (first.getD ⟨E.type, []⟩)
   | _, _ => fail E.finding w!"two conventions give this notation different meanings for these arguments. Use different symbols or remove one convention"
 
+/-- `$\|x\|$` where the article defines this sign itself (`For $x\in\mathbb{R}$, let $\|x\|=x+1$.`): its definition at `x`, if `x` is an object of the
+kind that the definition is about. -/
+def ownNorm (T : Scope → PF → MT → M (Tm × Ty)) (sc : Scope) (pf : PF) (x : MT) : M (Option (Tm × Ty)) := do
+  if !(← get).globs.any (·.key == w!"@norm") then return none
+  let some (i, g) ← lookupGlob w!"@norm" | return none
+  let st0 ← get
+  let r ← tryCatch (some <$> T sc pf x) fun _ => do set st0; pure none
+  let some (t, ty) := r | return none
+  let (hd, hty, doms) ← withImplicit sc i g
+  match hty with
+  | .fn a _ =>
+    if a != ty then
+      set st0
+      return none
+    let (v, vty, _) ← applyAllD hd hty doms [(t, ty)]
+    pure (some (v, vty))
+  | _ => do
+    set st0
+    pure none
+
 -- (the compiler needs more than its default budget for a definition of this size)
 set_option maxHeartbeats 800000 in
 /-- Elaborate a formula. Fuel bounds the recursion (kernel-reducible). -/
@@ -5887,6 +5910,9 @@ def term : Nat → Scope → PF → MT → M (Tm × Ty)
   | f + 1, sc, pf, m0 => do
     -- (a notation of the article with several meanings)
     if let some (own, std) := altsOf m0 then return ← term f sc pf (← pickAlt (term f) sc own std)
+    -- (a norm that the article defines)
+    if let .app (.id n) [x] := m0 then
+      if n == w!"@norm" then if let some r ← ownNorm (term f) sc pf x then return r
     -- (a notation of the article for a sign, where the formula does not say which operation comes first, `Notation.rewriteSign`: only of
     -- arguments that the notation is for)
     if let .app (.id h) [m] := m0 then
