@@ -919,6 +919,13 @@ srcDir = "tests"
 globs = ["NaturalDomains.+"]
 
 [[lean_lib]]
+# Descriptions with a condition: how far the condition reaches, the letter of the description, and
+# the kind of a letter that nothing introduces.
+name = "NaturalDescriptions"
+srcDir = "tests"
+globs = ["NaturalDescriptions.+"]
+
+[[lean_lib]]
 # Wordings that readers take in two ways: each has a finding that names the edit.
 name = "NaturalRefused"
 srcDir = "tests"

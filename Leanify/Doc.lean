@@ -10214,6 +10214,146 @@ def onceInClause (c : Clause) (around : List Codes := []) : M Unit := do
     fail E.final (w!"two phrases introduce " ++ q ++ w!", and the statement would be about the second one alone: write one phrase with both conditions (for all " ++ q ++
       w!" with … or …), or one statement for each")
 
+/-! The kind of a letter that nothing introduces. By the letter alone, `n`, `m`, `k` is an integer (`Math.isIndexLetter`). Where the hypotheses put it
+in a set of real numbers, or give it as a value of real numbers, it is a real number: `Suppose that $m$ is an element of $[1,9]$.` -/
+
+/-- Whether a condition on numbers, or a set of numbers, says that the number itself (`.loc d`) is an integer. In `$x$ is rational` the numerator is one,
+and `x` is not. -/
+def saysInt : Nat → Nat → Tm → Bool
+  | 0, _, _ => false
+  | f + 1, d, t => match t with
+    | .app (.prim .isInt) (.loc i) | .app (.prim .isNat) (.loc i) => i == d
+    | .app (.lam _ _ p) (.loc i) => i == d && saysInt f 0 p
+    | .and p q | .guard p q => saysInt f d p || saysInt f d q
+    | .or p q => saysInt f d p && saysInt f d q
+    | .all _ p | .ex _ p => saysInt f (d + 1) p
+    | .lam _ _ p => saysInt f 0 p
+    | _ => false
+
+/-- Whether a condition on a set of numbers says that its elements are integers (`Let $A$ be a set of integers.`). -/
+def elementsInt : Nat → Tm → Bool
+  | 0, _ => false
+  | f + 1, t => match t with
+    | .lam _ _ p => elementsInt f p
+    | .and p q | .guard p q => elementsInt f p || elementsInt f q
+    | .all _ (.imp (.app _ (.loc 0)) q) => saysInt f 0 q
+    | _ => false
+
+/-- Whether a formula is the letter `v`, also one with a subscript (`n_0`, `k_j`). -/
+def isTheLetter (v : Codes) (x : MT) : Bool := match x with
+  | .id w => w == v
+  | .sub (.id _) _ => (freeIds 64 [] x ++ subKeys 64 x).contains v
+  | _ => false
+
+/-- The sets that a formula puts the letter `v` in or keeps it out of (`$v\in D$`, `$v\notin D$`), and the value that it gives it, `e` of `$v=e$`,
+as the set `\{e\}`. Of `$v\notin\mathbb{Z}$` the real numbers: `v` is no integer. -/
+def setsOf (v : Codes) : Nat → MT → List MT
+  | 0, _ => []
+  | f + 1, m =>
+    let isV := isTheLetter v
+    match m with
+    | .conj xs => xs.flatMap (setsOf v f)
+    | .land x y | .lor x y => setsOf v f x ++ setsOf v f y
+    | .lnot x => setsOf v f x
+    | .chain x ((r, d) :: more) =>
+      let here : Bool := isV x || (match x with | .tuple xs => xs.any isV | _ => false)
+      (if here && r == .nmem && (match d with | .id c => c == w!"\\mathbb{Z}" | _ => false) then [.id w!"\\mathbb{R}"] else if here && (r == .mem || r == .nmem) then [d] else if r == .eq then (if isV x then [.finset [d]] else if isV d then [.finset [x]] else []) else []) ++
+        (if more.isEmpty then [] else setsOf v f (.chain d more))
+    | _ => []
+
+/-- Whether a formula made of numbers and letters with the operations of numbers has a letter of the binders `bs` that is a real number (`some true`),
+or integers only (`some false`); `none`: another formula. -/
+def realValue (bs : List BindInfo) : Nat → MT → Option Bool
+  | 0, _ => none
+  | f + 1, m =>
+    let all (xs : List MT) : Option Bool := (xs.mapM (realValue bs f)).map (·.any id)
+    match m with
+    | .num _ => some false
+    | .id v => (bs.find? (·.name == v)).bind fun b => if b.ty == .real then some !(b.pred.any (saysInt 32 0)) else none
+    | .add x y | .minus x y | .mul x y | .div x y | .frac x y => all [x, y]
+    | .neg x | .abs x | .sup x (.num _) => realValue bs f x
+    | .minm xs | .maxm xs => all xs
+    | _ => none
+
+/-- Whether the elements of a set are real numbers of which nothing says that they are integers: an interval, a set of real numbers. -/
+def realSet (sc : Scope) (bs : List BindInfo) (d : MT) : M Bool := do
+  if let .finset xs := d then return (xs.mapM (realValue bs 16)).any (·.any id)
+  let st ← get
+  let r ← tryCatch (some <$> domainOf false d sc) fun _ => pure none
+  set st
+  let some (.real, p) := r | return false
+  if p.any (saysInt 64 0) then return false
+  -- (`Let $A$ be a set of integers.`, `Let $S$ be the set of all integers $k$ with …`)
+  for w in (freeIds 64 [] d).eraseDups do
+    if let some b := bs.find? (·.name == w) then
+      if b.ty == .fn .real .prop && b.pred.any (elementsInt 64) then return false
+    else if let some (i, _) ← Elab.lookupGlob w then
+      if (st.values[i]?).any (saysInt 64 0) then return false
+  pure true
+
+/-- The nouns of the numbers that a set or a function gives: `element of $A$`, `supremum of $A$`, `zero of $f$`. -/
+def placeNouns : List Codes := [w!"element", w!"member", w!"point", w!"supremum", w!"infimum", w!"maximum", w!"minimum", w!"bound", w!"zero", w!"root",
+  w!"value", w!"limit"]
+
+/-- Whether the words behind `$v$ is` say that `v` is a real number, no integer by itself: an element of a set of real numbers (`in $(0,1)$`), the
+supremum of one, a value of a real function, an irrational number. -/
+def realPhrase (sc : Scope) (bs : List BindInfo) (np : List Chunk) : M Bool := do
+  let front := np.takeWhile fun c => match c with
+    | .w w => ![w!"of", w!"in", w!"from", w!"on", w!"to", w!"with", w!"such", w!"that", w!"which", w!"than"].contains w
+    | .p 45 => true
+    | _ => false
+  let ws := wordsOf front
+  let rest := np.drop front.length
+  if ws.any [w!"integer", w!"integers"].contains then return false
+  if ws.any [w!"irrational", w!"rational", w!"transcendental", w!"algebraic"].contains then return true
+  let within : Bool := (match rest with | .w p :: _ => p == w!"in" | _ => false) && (ws.isEmpty || ws.getLast? == some w!"number")
+  -- (also `elements of $A$`)
+  if !(within || ws.any fun w => placeNouns.contains w || (w.getLast? == some 115 && placeNouns.contains w.dropLast)) then return false
+  let objs : List (List MTok) := match rest.dropWhile fun c => match c with | .m _ => false | _ => true with
+    | .m a :: .w w :: .m b :: _ => if w == w!"and" then [a, b] else [a]
+    | .m a :: _ => [a]
+    | _ => []
+  for ts in objs do
+    let some m := ((seqVarName ts).map MT.id) <|> Math.parseFormula ts | return false
+    if ← realSet sc bs m then return true
+    if realValue bs 16 m == some true || (ws.contains w!"root" && realValue bs 16 m == some false) then return true
+    if let .id f := m then if sc.any fun (w, t) => w == f && t == .fn .real .real then return true
+  pure false
+
+/-- What a hypothesis says of the place of the letter `v`: the words behind `$v$ is`, the sets of `setsOf`. -/
+def placesOf (v : Codes) : Nat → Clause → List (List Chunk ⊕ MT)
+  | 0, _ => []
+  | f + 1, c =>
+    let sets (m : MT) : List (List Chunk ⊕ MT) := (setsOf v 16 m).map Sum.inr
+    let isV := isTheLetter v
+    match c with
+    | .isA s np neg => if isV s then [if neg && (wordsOf np).contains w!"integer" then .inr (.id w!"\\mathbb{R}") else .inl np] else []
+    | .adjectives s adjs => if isV s then adjs.map fun a => .inl (a.1.map Chunk.w) else []
+    | .notions s names _ => if isV s then names.map fun n => .inl (n.map Chunk.w) else []
+    | .fact φ | .holds φ | .scoped φ [] _ _ => sets φ
+    | .forCond φ ψ => sets φ ++ sets ψ
+    | .compare l r rr => sets (.chain l [(r, rr)])
+    | .both cs => cs.flatMap (placesOf v f)
+    | .orC p q | .xorC p q | .firstOf p q => placesOf v f p ++ placesOf v f q
+    | .aliased _ c | .noneExist c => placesOf v f c
+    | _ => []
+
+/-- The hypotheses of a claim. -/
+def hypothesisClauses : Nat → Clause → List Clause
+  | 0, _ => []
+  | f + 1, k => match k with
+    | .ifClause h k => h :: hypothesisClauses f k
+    | .ifThen φ k | .under (.ifCond φ) k => .fact φ :: hypothesisClauses f k
+    | .both ks => ks.flatMap (hypothesisClauses f)
+    | _ => []
+
+/-- Whether the hypotheses `hs` make the index letter `v` a real number. -/
+def realByPlace (sc : Scope) (bs : List BindInfo) (hs : List Clause) (v : Codes) : M Bool := do
+  if !Math.isIndexLetter v then return false
+  for p in hs.flatMap (placesOf v 16) do
+    if ← (match p with | .inl np => realPhrase sc bs np | .inr d => realSet sc bs d) then return true
+  pure false
+
 /-- The binders of a condition alone, `If $φ$, …`: the free letters of `φ` that nothing binds `before`, real numbers (integers for index letters)
 or elements of the set that `φ` puts them in, the last of them with `φ` as its condition. -/
 def condInfos (φ : MT) (before : List BindInfo) : M (List BindInfo) := do
@@ -10298,8 +10438,9 @@ def condInfos (φ : MT) (before : List BindInfo) : M (List BindInfo) := do
   let stC ← get
   -- (the `n` of `If $x\in\mathbb{R}^n$, …` is the number of the components of `x`, as after `Let $x\in\mathbb{R}^n$.`)
   let dims : List Codes := mems.flatMap fun (_, d) => match d with | .sup (.id _) e => freeIds 64 [] e | _ => []
+  let reals ← (free.filter fun v => !mems.any (·.1 == v)).filterM (realByPlace outer (before ++ st.envBinders ++ st.fixed.map (·.2)) [.fact φ])
   let isInt (v : Codes) (t : Ty) : Bool :=
-    t == .real && Math.isIndexLetter v && !mems.any (·.1 == v) && !sims.contains v && !stC.letters.contains v && !dims.contains v
+    t == .real && Math.isIndexLetter v && !mems.any (·.1 == v) && !sims.contains v && !stC.letters.contains v && !dims.contains v && !reals.contains v
   -- (of the index of a sequence, `If $a_n\ge0$, then …`, the natural numbers)
   let kindOf (v : Codes) : Tm :=
     let bases := basesIndexedBy v 24 φ
@@ -15152,6 +15293,15 @@ def numberInfo (v : Codes) : M (List BindInfo) := do
   let st ← get
   let int : Option Tm := if Math.isIndexLetter v && !st.letters.contains v then some (.lam .real .tt (.app (.prim .isInt) (.loc 0))) else none
   declaredInts [⟨v, .real, int⟩]
+
+/-- The number that the hypotheses `hs` of a sentence use and nothing introduces: a real number where they put it in a set of real numbers
+(`$m>1$ and $m\in A$`), and what its letter says otherwise. -/
+def numberIn (sc : Scope) (hs : List Clause) (v : Codes) : M (List BindInfo) := do
+  let st ← get
+  if ← realByPlace sc (st.envBinders ++ st.fixed.map (·.2)) hs v then do
+    modify (·.makeNumber v)
+    pure [⟨v, .real, none⟩]
+  else numberInfo v
 
 /-- The condition of a definition: the text has to introduce each number of it. -/
 def definedLetters (sc : Scope) (cl : Clause) : M Clause := do
@@ -20219,7 +20369,8 @@ def claimOfNumbers (c : SentCtx) (topic : Topic) (binds : List Bind) (cls : List
   | f + 1, e => do
     if e.code != E.undefined then throw e
     let some name ← missingNumber maths e.detail | throw e
-    let front ← numberInfo name
+    let st ← get
+    let front ← numberIn (scopeOf st.envBinders ++ scopeOf (st.fixedAt c.ctx.sec)) (cls.flatMap (hypothesisClauses 16 ·.clause)) name
     noteLetters c (openedBy (← get) binds) [.every [name] (Grammar.bareDomain name)] front
     modify fun st => { st with envBinders := front ++ st.envBinders, openBinders := front ++ st.openBinders }
     let st ← get
@@ -20418,7 +20569,7 @@ def claimSentenceHere (c : SentCtx) (topic : Topic) (binds : List Bind) (cls : L
   let (out, cls') ← settle .claim sc cls
   if let some v := out.head? then
     if !(c.ctx.kind matches .result _) then fail E.undefined v
-    let front := (← out.mapM numberInfo).flatten
+    let front := (← out.mapM (numberIn sc (cls'.flatMap (hypothesisClauses 16 ·.clause)))).flatten
     noteLetters c (openedBy st0 binds) (out.map fun v => .every [v] (Grammar.bareDomain v)) front
     modify fun st => { st with envBinders := front ++ st.envBinders, openBinders := front ++ st.openBinders }
   let st1 ← get
@@ -20537,6 +20688,27 @@ def undefinedDef (c : SentCtx) (lhs : MT) (words : List Codes) (args : List (Lis
   modify fun st => { st with named := st.named ++ [(words, i)] }
   pure ([i], [])
 
+/-- The conditions inside a noun phrase, the statements behind `with` and `satisfying`: `$n^2>10$` of `divisor $k$ of $n$ satisfying $n^2>10$`. -/
+def conditionsIn : List Chunk → List MT
+  | [] => []
+  | .w w :: r =>
+    (match r with
+      | .m ts :: _ => if w == w!"with" || w == w!"satisfying" || w == w!"and" then
+          (match Math.parseFormula ts with
+            | some (.chain x rels) => [.chain x rels]
+            | some (.conj xs) => [.conj xs]
+            | _ => []) else []
+      | _ => []) ++ conditionsIn r
+  | _ :: r => conditionsIn r
+
+/-- `member of $A$` as `element of $A$`. -/
+def membersAsElements : List Chunk → List Chunk
+  | [] => []
+  | .w w :: r =>
+    let of_ : Bool := match r with | .w o :: _ | .m _ :: .w o :: _ => o == w!"of" || o == w!"in" | _ => false
+    .w (if !of_ then w else if w == w!"member" then w!"element" else if w == w!"members" then w!"elements" else w) :: membersAsElements r
+  | c :: r => c :: membersAsElements r
+
 /-- The definition of `L` (`j(n)`) by a description: the least (greatest) number that the
 noun phrase and the clause describe, or the only one, defined only when there is one; or how
 many numbers they describe, defined only when finitely many. The variables of `L` range as the
@@ -20556,6 +20728,7 @@ def descDef (c : SentCtx) (bs : List BindInfo) (lhs : MT) (kind : DescKind) (np 
   let st ← get
   -- the variables the description uses, apart from its own (not the values of its modifiers,
   -- `$n$` in `primes less than $n$`)
+  let np := membersAsElements np
   let own := npVars (withoutSlotArgs st.vocab np)
   let maths := (mathsOf np).filterMap Math.parseFormula ++ (cond.map clauseMaths).getD []
   let written := maths.flatMap fun m => freeIds 64 [] m ++ subKeys 64 m
@@ -20567,6 +20740,15 @@ def descDef (c : SentCtx) (bs : List BindInfo) (lhs : MT) (kind : DescKind) (np 
   let cond := if unnamed && !family && !args.isEmpty then cond.map (Clause.aliased [(lhs, .id key)]) else cond
   if unnamed && !written.contains called then
     fail E.finding w!"the condition does not name the number that the words before it describe: give that number a letter (Let $m$ be the smallest positive integer $n$ such that $n^2>10$.)"
+  -- (a condition on other letters alone, `the smallest positive integer $k$ such that $n>4$`: every number has it or none)
+  let front := np.takeWhile fun ch => match ch with | .w w => ![w!"with", w!"satisfying", w!"such"].contains w | _ => true
+  let letter := npVars (withoutSlotArgs st.vocab front)
+  let idle (ms : List MT) : Bool :=
+    let named := ms.flatMap fun m => freeIds 64 [] m ++ subKeys 64 m
+    !named.isEmpty && !letter.any named.contains
+  if let k :: _ := letter then if idle (conditionsIn (np.drop front.length)) || idle ((cond.map clauseMaths).getD []) then
+    fail E.finding (if kind == .count then w!"the condition says nothing of the objects $" ++ k ++ w!"$ that are counted: write a condition on them (Let $m$ be the number of primes $p$ such that $p<n$.), or give it a sentence of its own (Suppose that $n>4$.)"
+      else w!"the condition says nothing of the number $" ++ k ++ w!"$ that is described: write a condition on it (Let $m$ be the smallest positive integer $k$ such that $k>n$.), or give it a sentence of its own (Suppose that $n>4$.)")
   let own := if unnamed then [called, key] else own
   noCapture c (argNames ++ idx ++ own) maths
   if let some cl := cond then noHiddenIn c cl
@@ -21042,7 +21224,7 @@ def supposeIn (c : SentCtx) (hyps : List Clause) (additive caseLike contra : Boo
     let (out, h') ← settleLetters 32 .hyp (scopeOf stH.envBinders ++ textual) h
     if let some v := out.head? then
       if !isResult || contra then fail E.undefined v
-      let front := (← out.eraseDups.mapM numberInfo).flatten
+      let front := (← out.eraseDups.mapM (numberIn before hyps)).flatten
       modify fun st => { st with envBinders := front ++ st.envBinders }
     let h := h'
     let stN ← get
@@ -21078,7 +21260,7 @@ def supposeIn (c : SentCtx) (hyps : List Clause) (additive caseLike contra : Boo
             set st1
             throw e
           names := names ++ [name]
-          let front ← numberInfo name
+          let front ← numberIn before hyps name
           modify fun st => { st with envBinders := front ++ st.envBinders }
       checkHyp c h
       modify fun st => { st with
@@ -24960,7 +25142,7 @@ def compileAttempt (useFixed : Bool) (envs : List (Codes × Nat)) (c : CState) (
             set st
             one s sn toks0 []
         | _ =>
-        let alts : List Grammar.Sent := [((undefinedAlt.orElse fun _ => Grammar.thatIsSentence s).orElse
+        let alts : List Grammar.Sent := [Grammar.uniqueAlt s, ((undefinedAlt.orElse fun _ => Grammar.thatIsSentence s).orElse
           fun _ => Grammar.defAlt s).orElse fun _ => Grammar.denoteAlt s].filterMap id ++ Grammar.nestedAlts avoidVars s (st0.verbs.map (·.1))
         tryCatch (one s sn toks0 alts) fun e => if e.code == E.stop then do set st; throw e else
           match partsOf () with

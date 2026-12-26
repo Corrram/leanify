@@ -740,7 +740,7 @@ def defForm (avoid : List Codes) (toks : List PTok) : Option (List PTok) := do
   denotes <|> denoteBy <|> direct <|> named
 
 /-- `the set of all real numbers $x$ with $x^2<2$` after a symbol that it defines (`Let $A$ denote
-…`, `Write $A$ for …`, `Denote by $A$ …`), as `Define $A\coloneqq\{x\in\mathbb{R}:x^2<2\}$.` -/
+…`, `Write $A$ for …`, `Denote by $A$ …`, `Define $A$ to be …`), as `Define $A\coloneqq\{x\in\mathbb{R}:x^2<2\}$.` -/
 def setForm (avoid : List Codes) (toks : List PTok) : Option (List PTok) := do
   let pos := (toks.head?.map (·.pos)).getD 0
   let body := match toks.getLast? with | some l => if isP l 46 then dropLast toks else toks | none => toks
@@ -752,6 +752,7 @@ def setForm (avoid : List Codes) (toks : List PTok) : Option (List PTok) := do
   let set ← if [[w!"let"], [w!"we", w!"let"]].contains lead then afterAny [[w!"denote"], [w!"be"]] mid
     else if [[w!"write"], [w!"we", w!"write"]].contains lead then afterAny [[w!"for"]] mid
     else if [[w!"denote", w!"by"], [w!"we", w!"denote", w!"by"]].contains lead then some mid
+    else if [[w!"define"], [w!"we", w!"define"]].contains lead then afterAny [[w!"to", w!"be"], [w!"as"]] mid
     else none
   let np ← afterAny [[w!"the", w!"set", w!"of", w!"all"], [w!"the", w!"set", w!"of", w!"those"], [w!"the", w!"set", w!"of"]] set
   let cond ← plainOf cond
