@@ -12,7 +12,7 @@
 lake exe leanify check ARTICLE.tex [--vocab FIELDS] [--notions NOUNS] [--quantities WORDS] [--claims] [--definitions] [--defined] [--prose] [--json]
 ```
 
-Compiles the article natively, in about a second, and prints findings in the
+Compiles the article natively, in seconds, and prints findings in the
 `file:line:column: severity: message` format of editors. It certifies nothing.
 The article is read with the `.tex` files it inputs (`\input`, `\include`,
 `\subfile`) and with its own packages (a `.sty` file next to the article that it
@@ -47,9 +47,9 @@ come, if there are any: what the article uses without defining it (`not defined
 here: graph, finite graph, \chi (chromatic number)`), the results it quotes from
 the literature without a proof (`quoted from the literature and not proved here
 (assumed): lemma clique`), and the nouns that stopped the reading and that the
-article could declare (`nouns without a reading: polynomial, …`;
+article could declare (`nouns without a reading: quiver, …`;
 [Writing for Leanify](writing.md#notions-that-the-article-does-not-define)).
-`--notions "graph, finite graph"` and `--quantities "degree"` read the article as
+`--notions "quiver, finite quiver"` and `--quantities "degree"` read the article as
 if its preamble declared these, to try a list. Then
 come the files the article inputs, and the inputs that were not read (a drawing,
 a missing file). The exit status is 1 if a sentence failed to compile.
@@ -74,6 +74,8 @@ lake exe leanify check-batch [--vocab FIELDS] [OPTIONS]
 Checks many articles in one process: one path in each line of the standard input. The options are
 those of `check`. For each article it prints one line, a JSON object with the path (`file`), the exit status
 (`status`) and what `check` prints (`output`). Without `--vocab` each article is read with its own fields.
+For a path without a file the line has the status 1 and the error, and the run goes on. The exit status
+of the command is 0, and 2 if it knows no field of a given name.
 
 ### `leanify fields`
 
@@ -88,13 +90,15 @@ one that adds the most to it, up to four.
 
 ```
 note.tex: 1 of 19 sentences are read as mathematics with the core vocabulary alone
+(the article names no field, so it is read with every field, vocab=general; naming the fields below instead keeps its reading the same when the vocabulary grows)
   graphs: 18 more sentences
 note.tex: 19 of 19 with \usepackage[vocab={graphs}]{leanify}
+(a field changes how words are read: compare the readings with `leanify check note.tex --vocab graphs --claims`; docs/libraries.md lists the fields)
 ```
 
 It starts from the fields that the article names in its preamble (or from
 `--vocab`; `--vocab core` starts from none). When the fields it finds belong to one
-[bundle](libraries.md#the-tree-of-libraries), it names the bundle too (`vocab={probability}` for
+[bundle](library-guide.md#the-tree-of-libraries), it names the bundle too (`vocab={probability}` for
 `distributions` and `information`). A field changes how words are read,
 so compare the readings before you keep it: `leanify check ARTICLE.tex --vocab
 FIELDS --claims`. If no field reads more, what is not read is a wording or a

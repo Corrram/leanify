@@ -220,6 +220,25 @@ def valueTerms (v : Codes) : Nat → MT → List MT
     | .mapsto p b => if mentions v 32 p then [] else (go [b]).map (besideOne false (names 16 p))
     | _ => go (children m)
 
+/-- The sums, integrals, limits, maps and sets in a formula: the letters that one binds, what says their range, what it binds them in, and
+whether it is an integral between two bounds. -/
+def boundParts : Nat → MT → List (List Codes × List MT × List MT × Bool)
+  | 0, _ => []
+  | f + 1, m =>
+    (match m with
+    | .bigop _ w lo hi b => [([w], [lo, hi], [b], false)]
+    | .int lo hi b w => [([w], [lo, hi], [b], true)]
+    | .image e w d => [([w], [d], [e], false)]
+    | .limit w t b => [([w], [t], [b], false)]
+    | .quant _ vs d b => [(vs, [d], [b], false)]
+    | .setOf p d cs => [(names 16 p, d :: cs, p :: cs, false)]
+    | .setCond p cs => [(names 16 p, cs, p :: cs, false)]
+    | .mapsto p b => [(names 16 p, [], [b], false)]
+    | .app _ args => args.filterMap fun a => match a with
+      | .mapsto p b => some (names 16 p, args.filter (fun a => match a with | .mapsto _ _ => false | _ => true), [b], false)
+      | _ => none
+    | _ => []) ++ (children m).flatMap (boundParts f)
+
 end MT
 
 namespace Math
@@ -252,9 +271,9 @@ def natsSub : List MTok → Option (Codes × List MTok)
   | .lb :: .digit 0 :: .rb :: rest => some (w!"\\mathbb{N}_0", rest)
   | _ => none
 
-/-- The subscript of a ray of real numbers: `\mathbb{R}_+`, `_{>0}`, `_{\ge0}`. -/
+/-- The subscript of a ray of real numbers: `\mathbb{R}_+` (also `_{+}`), `_{>0}`, `_{\ge0}`. -/
 def realsSub : List MTok → Option (Codes × List MTok)
-  | .sym 43 :: rest => some (w!"\\mathbb{R}_{\\ge0}", rest)
+  | .sym 43 :: rest | .lb :: .sym 43 :: .rb :: rest => some (w!"\\mathbb{R}_{\\ge0}", rest)
   | .lb :: .sym 62 :: .digit 0 :: .rb :: rest => some (w!"\\mathbb{R}_{>0}", rest)
   | .lb :: .cmd c :: .digit 0 :: .rb :: rest =>
     if c == w!"ge" || c == w!"geq" then some (w!"\\mathbb{R}_{\\ge0}", rest) else none
@@ -869,11 +888,21 @@ def parenClosed (ts : List MTok) : Bool :=
       if d' == 0 then rest.isEmpty else go rest d'
   ts.head? == some (.sym 40) && go ts 0
 
+/-- The meet `a\sqcap b` of two elements of a lattice. -/
+def meetApp (m : MT) : Bool := match m with
+  | .app (.id s) [_, _] => s == w!"\\sqcap"
+  | _ => false
+
 /-- A term `x\star y` that was read from tokens without parentheses around it, where it is
 an operand of a sum or of another operation symbol: marked (`@opchain`), and not read, since
-the printed text does not say which is applied first. -/
-def markOp (m : MT) (consumed : List MTok) : MT :=
-  if opApp m && !parenClosed consumed then .app (.id w!"@opchain") [m] else m
+the printed text does not say which is applied first. `sum`: beside `+` or `-`, where this holds
+of a meet `x\sqcap y` too. -/
+def markOp (m : MT) (consumed : List MTok) (sum : Bool := false) : MT :=
+  if (opApp m || (sum && meetApp m)) && !parenClosed consumed then .app (.id w!"@opchain") [m] else m
+
+/-- The term `m` before the tokens `ts`, marked as in `markOp` if one of the signs `signs` is next. -/
+def markBefore (signs : List MTok) (ts : List MTok) (m : MT) : MT :=
+  if ts.head?.any signs.contains then .app (.id w!"@opchain") [m] else m
 
 /-- Tokens that may begin an implicit product factor. -/
 def startsFactor : MTok → Bool
@@ -1207,6 +1236,46 @@ def depths (ts : List MTok) : List Int :=
       | _ => d
     (d :: acc.1, d')) ([], 0)).1.reverse
 
+/-- Whether the operand `m` of an operation symbol, read from the tokens `ts` without parentheses, leaves open where it ends: a quotient with a slash, a
+composition or an intersection; on the left of the symbol also a function name without parentheses and a big operator (`\sin x\star y`,
+`\sum_ix_i\star y`). -/
+def openOperand (left : Bool) (m : MT) (ts : List MTok) : Bool :=
+  let tops := (ts.zip (depths ts)).filterMap fun (t, d) => if d == 0 then some t else none
+  let rec signs : Nat → MT → Bool
+    | 0, _ => false
+    | f + 1, m => match m with
+      | .div _ _ => tops.contains (.sym 47)
+      | .mul a b => signs f a || signs f b
+      | .app (.id s) [_, _] => (s == w!"\\cap" && tops.contains (.cmd w!"cap")) || (s == w!"\\circ" && tops.contains (.cmd w!"circ"))
+      | _ => false
+  -- (what stands behind the scripts of a name)
+  let rec behind : Nat → List MTok → List MTok
+    | 0, ts => ts
+    | f + 1, ts => match ts with
+      | .sym 94 :: r | .sym 95 :: r => match r with
+        | .lb :: r' => behind f (r'.drop (((r'.zip (depths r')).takeWhile fun (t, d) => !(t == .rb && d == 0)).length + 1))
+        | _ :: r' => behind f r'
+        | [] => []
+      | _ => ts
+  let bigs : List Codes := [w!"sum", w!"prod", w!"lim", w!"limsup", w!"liminf", w!"bigcup", w!"bigcap", w!"bigsqcup", w!"bigoplus", w!"bigotimes"]
+  let ranges : List Codes := [w!"max", w!"min", w!"sup", w!"inf"]
+  let rec named : Nat → List MTok → Bool
+    | 0, _ => false
+    | f + 1, ts => match ts with
+      | .cmd n :: r =>
+        if bigs.contains n then true
+        else if wFunctions.contains n || ranges.contains n then
+          let r := behind (r.length + 1) r
+          if r.head? == some (.sym 40) || (ranges.contains n && r.head? == some .setl) then named f r else true
+        else named f r
+      | t :: r =>
+        -- (past a group in brackets)
+        if t == .lb || t == .setl || t == .sym 40 || t == .sym 91 then
+          named f (r.drop (((r.zip (depths r)).takeWhile fun (_, d) => d ≥ 0).length))
+        else named f r
+      | [] => false
+  signs (ts.length + 1) m || (left && named (ts.length + 1) ts)
+
 /-- The general term and the bounds of `a ⋯ b`, with a fresh index: the place where the two differ. -/
 def instances (all a b : List MTok) : Option (Codes × List MTok × List MTok × List MTok) := do
   let ids := all.filterMap fun t => match t with | .id c => some c | _ => none
@@ -1403,19 +1472,24 @@ def run : Nat → Mode → List MTok → R
   | f + 1, .additive bar, ts => do
     let (x, rest) ← run f (.product bar) ts
     let r ← addRest f bar x rest
-    -- (`x\star y+z`: the first operand of a sum, an operation symbol without parentheses)
-    if r.2.length < rest.length && opApp x then addRest f bar (markOp x (ts.take (ts.length - rest.length))) rest
+    -- (`x\star y+z`: the first operand of a sum, an operation symbol without parentheses. `-x\sqcup y`: the sign of `x` or of the whole)
+    let sum : Bool := rest.head? == some (.sym 43) || rest.head? == some (.sym 45)
+    let minus : Bool := ts.head? == some (.sym 45) && rest.head? == some (.cmd w!"sqcup")
+    if minus then addRest f bar (.app (.id w!"@opchain") [x]) rest
+    else if r.2.length < rest.length && (opApp x || (sum && meetApp x)) then addRest f bar (markOp x (ts.take (ts.length - rest.length)) sum) rest
     else some r
   | f + 1, .product bar, ts => do
     let (x, rest) ← run f (.factor bar) ts
     let (x, rest) ← mulRest f bar x rest
     -- `x\star y`: an operation symbol of the article between two products
-    opRest f bar x rest
+    let own : Bool := match rest with | .cmd n :: _ => opSyms.contains n | _ => false
+    opRest f bar (if own && openOperand true x (ts.take (ts.length - rest.length)) then .app (.id w!"@opchain") [x] else x) rest
   | f + 1, .factor bar, ts =>
     match ts with
     | .sym 45 :: rest => do
       let (x, rest') ← run f (.product bar) rest
-      some (.neg x, rest')
+      -- (`-x\star y`: the sign of `x` or of the whole)
+      some (.neg (markOp x (rest.take (rest.length - rest'.length)) true), rest')
     -- a unary plus, as in the upper sign of `\pm1`
     | .sym 43 :: rest => run f (.product bar) rest
     | _ => do
@@ -2167,12 +2241,12 @@ where
       match ts with
       | .sym 43 :: rest => do
         let (y, rest') ← run g (.product bar) rest
-        let y := markOp y (rest.take (rest.length - rest'.length))
-        addRest g bar (.add x y) rest'
+        let y := markOp y (rest.take (rest.length - rest'.length)) true
+        addRest g bar (markBefore [.cmd w!"sqcup"] rest' (.add x y)) rest'
       | .sym 45 :: rest => do
         let (y, rest') ← run g (.product bar) rest
-        let y := markOp y (rest.take (rest.length - rest'.length))
-        addRest g bar (.minus x y) rest'
+        let y := markOp y (rest.take (rest.length - rest'.length)) true
+        addRest g bar (markBefore [.cmd w!"sqcup"] rest' (.minus x y)) rest'
       -- `A\cup B`
       | .cmd [99, 117, 112] :: rest => do
         let (y, rest') ← run g (.product bar) rest
@@ -2187,7 +2261,7 @@ where
       | .cmd [115, 113, 99, 117, 112] :: rest => do
         let (y, rest') ← run g (.product bar) rest
         let y := markOp y (rest.take (rest.length - rest'.length))
-        addRest g bar (.app (.id w!"\\sqcup") [x, y]) rest'
+        addRest g bar (markBefore [.sym 43, .sym 45] rest' (.app (.id w!"\\sqcup") [x, y])) rest'
       -- `A\setminus B`
       | .cmd [115, 101, 116, 109, 105, 110, 117, 115] :: rest => do
         let (y, rest') ← run g (.product bar) rest
@@ -2199,13 +2273,19 @@ where
     | g + 1, bar, x, ts =>
       match ts with
       | .cmd n :: rest =>
-        if !opSyms.contains n then some (x, ts) else do
+        -- (`a\sqcap b`: the meet of two elements of a lattice, whose operands are products too)
+        let meet : Bool := n == w!"sqcap"
+        if !meet && !opSyms.contains n then some (x, ts) else do
         let (y0, r1) ← run g (.factor bar) rest
         let (y, r2) ← mulRest g bar y0 r1
+        let y := if !meet && openOperand false y (rest.take (rest.length - r2.length)) then MT.app (.id w!"@opchain") [y] else y
         let node := MT.app (.id ([92] ++ n)) [x, y]
         -- (another operation symbol after it: two in a row)
         match r2 with
-        | .cmd m :: _ => if opSyms.contains m then opRest g bar (.app (.id w!"@opchain") [node]) r2 else some (node, r2)
+        | .cmd m :: _ =>
+          if meet && m == w!"sqcap" then opRest g bar node r2
+          else if m == w!"sqcap" || opSyms.contains m then opRest g bar (.app (.id w!"@opchain") [node]) r2
+          else some (node, r2)
         | _ => some (node, r2)
       | _ => some (x, ts)
   mulRest : Nat → Bool → MT → List MTok → R
@@ -2241,10 +2321,6 @@ where
       | .cmd [99, 97, 112] :: rest => do
         let (y, rest') ← run g (.factor bar) rest
         mulRest g bar (.app (.id w!"\\cap") [x, y]) rest'
-      -- `a\sqcap b`: the meet of two elements of a lattice
-      | .cmd [115, 113, 99, 97, 112] :: rest => do
-        let (y, rest') ← run g (.factor bar) rest
-        mulRest g bar (.app (.id w!"\\sqcap") [x, y]) rest'
       -- `f\circ g`
       | .cmd [99, 105, 114, 99] :: rest => do
         let (y, rest') ← run g (.factor bar) rest
@@ -2520,6 +2596,62 @@ def enclosed (ts : List MTok) : Option (List MTok) :=
   | o :: rest => if opens o then go 0 rest [] else none
   | [] => none
 
+/-- The formula without braces around the whole of it, which are not printed. -/
+def unbraced : Nat → List MTok → List MTok
+  | 0, ts => ts
+  | f + 1, ts => match ts with
+    | .lb :: _ => match enclosed ts with
+      | some inner => unbraced f inner
+      | none => ts
+    | _ => ts
+
+/-- `x\iff y` (`iff`) or `x\implies y`, read from the tokens `a` and `b`. If the second part has the same sign outside parentheses, the formula is a chain,
+`A\iff B\iff C`, which states every two neighbours, and this part is marked (`@more`, `Elab.chainLinks`). A part with the other sign is marked too
+(`@mixedsigns`): `A\implies B\iff C` does not say what the signs join. -/
+def linked (iff : Bool) (a b : List MTok) (x y : MT) : MT :=
+  let shown (m : MT) (ts : List MTok) : Bool :=
+    let has (signs : List Codes) : Bool := (splitTop1 (isCmdIn signs) (ts.length + 1) 0 [] (unbraced 8 ts)).isSome
+    match m with
+    | .liff _ _ => has wIff
+    | .limp _ _ => has wImp
+    | _ => false
+  let same : Bool := match y with
+    | .liff _ _ => iff
+    | .limp _ _ => !iff
+    | _ => false
+  let x := if shown x a then MT.app (.id w!"@mixedsigns") [x] else x
+  let y := if shown y b then MT.app (.id (if same then w!"@more" else w!"@mixedsigns")) [y] else y
+  if iff then .liff x y else .limp x y
+
+/-- The parts `x` and `y` of `x\wedge y` or `x\vee y`, read from the tokens `a` and `b`. Where one of them is no statement, the sign may be the
+operation on numbers, the smaller or the larger of two: a part whose term beside the sign is a sum without parentheses is marked then
+(`@besidesum`), since `x\wedge y+z` does not say which is applied first. -/
+def besideSums (a b : List MTok) (x y : MT) : MT × MT :=
+  let rec stated : Nat → MT → Bool
+    | 0, _ => false
+    | f + 1, m => match m with
+      | .chain _ (_ :: _) | .quant .. | .lnot _ | .liff _ _ | .limp _ _ => true
+      | .land p q | .lor p q => stated f p && stated f q
+      | _ => false
+  if stated 16 x && stated 16 y then (x, y) else
+  let mark (left : Bool) (m : MT) (ts : List MTok) : MT :=
+    let ds := depths ts
+    let rels := ((ts.zip ds).zipIdx.filter fun ((t, d), _) => d == 0 && ((relOf t).isSome || t == .cmd w!"not" ||
+      (match t with | .cmd n => (negRel n).isSome | _ => false))).map (·.2)
+    let (t, u) : MT × List MTok := match m with
+      | .chain h rs =>
+        if left then ((rs.getLast?.map (·.2)).getD h, ts.drop ((rels.getLast?.map (· + 1)).getD 0))
+        else (h, ts.take (rels.head?.getD ts.length))
+      | m => (m, ts)
+    let sum : Bool := match t with
+      | .add _ _ | .minus _ _ => true
+      | .neg _ => left
+      | _ => false
+    -- (a group in brackets `[…]`)
+    let square : Bool := u.head? == some (.sym 91) && ((u.zip (depths u)).drop 1).dropLast.all (·.2 ≥ 1)
+    if sum && !parenClosed u && !square then .app (.id w!"@besidesum") [m] else m
+  (mark true x a, mark false y b)
+
 /-- A quantifier of a formula that gives its letters no domain, `\forall n\colon a_n>0`. As after the words `for all $n$`, the terms that have
 a letter in a subscript or as an argument say what it ranges over (`withUses`); an index letter that no term has is a finding (`aloneIssue`), and
 another letter is a real number. -/
@@ -2569,16 +2701,20 @@ def logic : Nat → List MTok → Option MT
     | none =>
     let split (ops : List Codes) := splitTop1 (isCmdIn ops) (ts.length + 1) 0 [] ts
     match split wIff with
-    | some (a, b) => do some (.liff (← logic f a) (← logic f b))
+    | some (a, b) => do some (linked true a b (← logic f a) (← logic f b))
     | none =>
     match split wImp with
-    | some (a, b) => do some (.limp (← logic f a) (← logic f b))
+    | some (a, b) => do some (linked false a b (← logic f a) (← logic f b))
     | none =>
     match split wOr with
-    | some (a, b) => do some (.lor (← logic f a) (← logic f b))
+    | some (a, b) => do
+      let (x, y) := besideSums a b (← logic f a) (← logic f b)
+      some (.lor x y)
     | none =>
     match split wAnd with
-    | some (a, b) => do some (.land (← logic f a) (← logic f b))
+    | some (a, b) => do
+      let (x, y) := besideSums a b (← logic f a) (← logic f b)
+      some (.land x y)
     | none =>
     -- (a formula in parentheses or braces with connectives inside: `(φ\land ψ)\Rightarrow χ`)
     let grouped : Option MT := (enclosed ts).bind fun inner =>
@@ -2590,7 +2726,7 @@ def logic : Nat → List MTok → Option MT
         wholeTop (ts.map fun t => if t == .cmd w!"vee" then .cmd w!"sqcup" else if t == .cmd w!"wedge" then .cmd w!"sqcap" else t)
       else none
     match ts with
-    | .cmd n :: rest => if n == w!"neg" || n == w!"lnot" then (logic f rest).map .lnot else wholeTop ts
+    | .cmd n :: rest => if n == w!"neg" || n == w!"lnot" then (logic f rest).map .lnot else wholeTop ts <|> asLattice
     | _ => wholeTop ts <|> grouped <|> asLattice
 
 /-- Spellings of number theory: `\mid` separates a set-builder (`\{n\mid n>0\}`) and is
@@ -2626,6 +2762,30 @@ def modToks : Nat → List Bool → List MTok → List MTok
         | [] => [.cmd pm]
       else .cmd pm :: modToks f sets ts
     | _, _ => t :: modToks f sets ts
+
+/-- `\{x\in A\,|\,x>0\}`: a colon for the bar of a set, where it is the only bar of the braces outside their inner
+brackets, and no `:` or `\mid` is there. With more bars (`\{x\,|\,|x|<1\}`) nothing says which one separates, and
+the set stays as it is; so do braces behind a letter, which are its argument (`P\{A\,|\,B\}`). -/
+def setBars : Nat → Option MTok → List MTok → List MTok
+  | 0, _, ts => ts
+  | _ + 1, _, [] => []
+  | f + 1, before, t :: ts =>
+    let argument : Bool := match before with
+      | some (.id _) | some .rb | some (.sym 41) => true
+      | _ => false
+    if t != .setl || argument then t :: setBars f (some t) ts else
+    match untilSetr (ts.length + 1) 0 [] ts with
+    | none => t :: setBars f (some t) ts
+    | some (inner, rest) =>
+      let ds := inner.zip (depths inner)
+      let top := (ds.filter (·.2 == 0)).map (·.1)
+      let one := (top.filter (· == .sym 124)).length == 1 && !(top.any fun u => u == .sym 58 || u == .cmd w!"mid")
+      let inner := if one then ds.map fun p => if p.2 == 0 && p.1 == .sym 124 then .sym 58 else p.1 else inner
+      .setl :: (setBars f none inner ++ .setr :: setBars f (some .setr) rest)
+
+/-- `setBars` for all tokens of a formula. -/
+def barsOfSets (ts : List MTok) : List MTok :=
+  if ts.contains .setl && ts.contains (.sym 124) then setBars (ts.length + 1) none ts else ts
 
 /-- `\nabla\cdot` is the divergence (`\operatorname{div}`): without the `\cdot`,
 `\nabla u` would be the gradient. -/
@@ -2879,7 +3039,17 @@ def signSets : Nat → List MTok → List MTok
       let elements := parts.flatMap fun p => if p.any isSign then [value true p, value false p] else [p]
       .setl :: ((elements.intersperse [.sym 44]).flatten ++ .setr :: signSets f rest)
 
+/-- The mark at the start of a formula that is a condition of its own and no object of the range before it: `$n>5$` in `$n=k^2$ for some integer $k$
+and $n>5$` about a number `n` in force (`Compile.conditionsBehindRange`). No binder reads a formula with this mark. -/
+def alsoMark : Codes := w!"@also"
+
+def hasAlso (ts : List MTok) : Bool := ts.head? == some (.cmd alsoMark)
+
+/-- A formula without the mark. -/
+def dropAlso (ts : List MTok) : List MTok := if hasAlso ts then ts.drop 1 else ts
+
 def parseFormula (ts : List MTok) : Option MT :=
+  let ts := dropAlso ts
   if numeralSide ts then some labelSide else
   let ts := if ts.any isSign then signSets (ts.length + 1) ts else ts
   match signsOf ts with
@@ -2892,7 +3062,7 @@ def parseFormula (ts : List MTok) : Option MT :=
     | [.cmd n] => if nameSyms.contains n then some (.id ([92] ++ n)) else none
     | _ => none
   if lone.isSome then lone else
-  let ts := modToks (ts.length + 1) [] (divergenceToks ts)
+  let ts := modToks (ts.length + 1) [] (barsOfSets (divergenceToks ts))
   -- (a formula without dots has none of them)
   let ts := if !ts.any isDots then ts else
     sumEllipses (fun ts => match runAll .top ts with | some (m, []) => some m | _ => none) 8 ts
@@ -2955,7 +3125,7 @@ def joinRows : List MT → Option (List MT)
 /-- Parse the content of a display or inline formula. A formula with `\pm` or `\mp` stands for two formulas,
 the upper and the lower signs: `x_\pm(c)\coloneqq c\pm1` defines `x_+` and `x_-`; `x=\pm1` says one of the two (`signsOf`). -/
 def parseDisplay (ts : List MTok) : Option MT := do
-  let ts := modToks (ts.length + 1) [] (stripEnv ts)
+  let ts := modToks (ts.length + 1) [] (barsOfSets (stripEnv ts))
   let ts := if ts.any isSign then signSets (ts.length + 1) ts else ts
   -- the punctuation that ends a display (`u(\cdot,0)=0,\tag{1.1}`)
   let ts := match ts.reverse with

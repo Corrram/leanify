@@ -25,4 +25,7 @@ def eval (X : RV) (ω : ℝ) : ℝ := X ω
 /-- `X` is a random variable: a (Borel) measurable function of the outcome. -/
 def IsRV (X : RV) : Prop := Measurable (fun ω : ℝ => X ω)
 
+/-- `A` is an event: a (Borel) measurable set of outcomes. -/
+def IsEvent (A : ℝ → Prop) : Prop := MeasurableSet {ω : ℝ | A ω}
+
 end Leanify.RandomVariables
