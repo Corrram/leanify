@@ -12474,7 +12474,7 @@ it. With `A`, `B`, `C`, `D` for statements:
 | `Either A and B, or C.`, `If either A and B or C, then D.` | the first alternative is `A and B` |
 | `Either A or B if and only if C.` | the first side is `A or B` |
 | `Either A or B or C.`, `Both A and B and C.` | one of the three, all of the three |
-| `A and B if and only if C.` | `A`, and `B if and only if C`: as a claim, an assumption, and after `if`. After `such that` it is refused |
+| `$|x|\ge0$ and $|x|=0$ if and only if $x=0$.` | an inequality and its case of equality: two claims |
 | `For $x<y$ and $x>0$, A.`, `A for all $x<y$ and $x>0$.` | both formulas are about the same `x` |
 
 The same order holds for a condition inside another sentence: in a definition (`An integer $n$ is
@@ -12492,6 +12492,7 @@ These are refused:
 | `A if B but C.` | is `C` a condition, or a second claim? | `A if B, but C.` or `A if B and C.` |
 | `A if B, or C.` (`if and only if`) | is `C` one more case of the condition, or an alternative to the whole statement? | `A if B or C.`, or `C, or A if B.` |
 | `A, if B, and C.` (`or`) | does the condition go on after the comma? | `If B and C, then A.`, or `A if B, and C.` |
+| `A and B if and only if C.` | is the first side `B`, or `A and B`? | `A and B hold if and only if C.`, or `A, and B if and only if C.` |
 | `A, or B if and only if C.` | is the first side `B`, or `A or B`? | `Either A or B if and only if C.` |
 | `If A and hence B, then C.`, `Suppose that A if B, so C.` | the consequence would be assumed together with the condition | a sentence of its own for the consequence, or `and` alone if it is one more condition |
 | `A if B and C if and only if D.` | is `C` a condition of `A`, or a side of the equivalence? | `A if B, and C if and only if D.` |
