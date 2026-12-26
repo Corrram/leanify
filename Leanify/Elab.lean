@@ -3135,6 +3135,30 @@ def builtinFn (n : Codes) : Option (Tm × Ty × List (Option Tm)) :=
 /-- The number of elements of the set `p` of real numbers: defined only when it is finite. -/
 def cardTm (p : Tm) : Tm := .the .real (.app (.app (.prim .cardIs) (shift 1 0 p)) (.loc 0))
 
+/-! The marks of the signs `|x|` of a number, `|A|` of a set and `\|x\|`, for a sentence that is not read and gives the sign a meaning of its own (`let $|A|$
+denote the measure of $A$`). They are in `St.usedUnread` for the whole article and in `St.unreadLocal` for a result and its proof. -/
+
+def markAbs : Codes := w!"@own|x|"
+def markCard : Codes := w!"@own|A|"
+def markNorm : Codes := w!"@own\\|x\\|"
+
+/-- A finding where an earlier sentence, which is not read, gives the sign of the mark `k` another meaning than `usual`. -/
+def usualSign (k usual : Codes) : M Unit := do
+  let st ← get
+  if st.usedUnread.contains k || st.unreadLocal.any fun (e, m) => m == k && (e == st.curEnv || st.curProved == some e) then
+    fail E.final (w!"an earlier sentence, which is not read, says what $" ++ k.drop 4 ++ w!"$ means, and here the sign would be " ++ usual ++
+      w!": take a name or a sign of your own for it, there and here")
+
+/-- `|A|` of a set, its number of elements, and `|x|` of a number. -/
+def barsTm (a : Tm) (ty : Ty) : M (Tm × Ty) := do
+  if ty == .fn .real .prop then
+    usualSign markCard w!"the number of elements of a set"
+    pure (cardTm a, .real)
+  else
+    let x ← asReal (a, ty)
+    usualSign markAbs w!"the absolute value"
+    pure (.abs x, .real)
+
 /-- `x ∣ y` for integers: `y = x·k` for an integer `k`. -/
 def dvdTm (x y : Tm) : Tm :=
   let isInt (t : Tm) : Tm := .app (.prim .isInt) t
@@ -4859,7 +4883,15 @@ def opTerm (T : Scope → PF → MT → M (Tm × Ty)) : Nat → Scope → PF →
         if let some r ← own? [x] w!"@expect" then return some r
     match m with
     | .app (.id n) [x] =>
-      if n == w!"@norm" then if let some r ← own? [x] w!"@norm" then return some r
+      if n == w!"@norm" then
+        if let some r ← own? [x] w!"@norm" then
+          -- (the norm of `\mathbb{R}^n`, not that of a normed space of the article)
+          let V := (← get).vocab
+          let fixed : Bool := match r.1 with
+            | .app (.const c) _ => V.methods.any fun md => md.const == c && (match md.ty with | .base _ => true | _ => false)
+            | _ => false
+          if fixed then usualSign markNorm w!"the Euclidean norm"
+          return some r
       -- `\mathbb{E}[X]`, `\operatorname{Cov}(X)` of an element of a type that has them as methods
       -- (a random vector: its mean vector and its covariance matrix)
       if (lookupLocal sc n).isNone && (← lookupGlob n).isNone then
@@ -6555,18 +6587,14 @@ def term : Nat → Scope → PF → MT → M (Tm × Ty)
         else do
           let (a, aty) ← term f sc pf x
           -- (`|A\cup B|`: the number of elements of a set)
-          if aty == .fn .real .prop then pure (cardTm a, .real)
-          else if (← ownTy aty) || (← method aty .abs).isSome then callMethod aty .abs [a]
-          else do let a ← asReal (a, aty); pure (.abs a, .real)
+          if aty != .fn .real .prop && ((← ownTy aty) || (← method aty .abs).isSome) then callMethod aty .abs [a] else barsTm a aty
       | _ => do
         -- `|A|` of a set: its number of elements
         unstatedCount x
         let (a, aty) ← term f sc pf x
-        if aty == .fn .real .prop then pure (cardTm a, .real)
         -- (of an element of a vocabulary's type: its method, the modulus of a
         -- complex number)
-        else if (← ownTy aty) || (← method aty .abs).isSome then callMethod aty .abs [a]
-        else do let a ← asReal (a, aty); pure (.abs a, .real)
+        if aty != .fn .real .prop && ((← ownTy aty) || (← method aty .abs).isSome) then callMethod aty .abs [a] else barsTm a aty
     | .minm [x, y] => do
       let a ← asReal (← term f sc pf x); let b ← asReal (← term f sc pf y)
       pure (.app (.app (.prim .min) a) b, .real)
@@ -8885,6 +8913,7 @@ where
     | 0, _, _, _, _ => fail E.unsupported
     | f + 1, sc, _, x, none => do
       let vals ← fieldAt f sc [] x
+      usualSign markNorm w!"the Euclidean norm"
       pure (.app (.app (.prim .rpow) (sumAll (vals.map fun v => Tm.mul v v))) (.div (.num 1) (.num 2)), .real)
     | f + 1, sc, pf, x, some space => do
       let st ← get
