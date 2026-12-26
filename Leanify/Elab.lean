@@ -305,6 +305,9 @@ structure St where
   usedUnread : List Codes := []
   /-- The letters that the sentence itself introduces (`$h$` in `Let $h\ne0$.`): they are new, whatever an unread sentence has called so. -/
   introduced : List Codes := []
+  /-- The names that the sentence which is read writes only in front of parentheses (`Natural.onlyApplied`): functions, which the text has to introduce
+  (`newNumber`). -/
+  headOnly : List Codes := []
   /-- The introductions of the definitions read so far (`For a copula $C$,`), latest first, each with its definitions. -/
   forPrefixes : List (List PTok × List Nat) := []
   /-- The object that the latest sentence says a value is attained by. -/
@@ -633,14 +636,19 @@ def St.unreadHere (st : St) (n : Codes) : Bool :=
   !st.introduced.contains n &&
     (st.unreadIds.contains n || st.unreadLocal.any fun (e, m) => m == n && (e == st.curEnv || st.curProved == some e))
 
-/-- The same for the sentences of this result or proof alone: a range of the result does not introduce such a letter either (`for all $n>N$` after
-`Let $N$ be the wibble of $G$.`). -/
-def St.unreadInResult (st : St) (n : Codes) : Bool :=
-  !st.introduced.contains n && st.unreadLocal.any fun (e, m) => m == n && (e == st.curEnv || st.curProved == some e)
+/-- Whether a sentence that is not read has introduced the symbol `n`, which has a standard meaning (`\pi`, `\Gamma`, Euler's `e`): that meaning is
+not used then, whatever this sentence introduces. -/
+def St.unreadMeaning (st : St) (n : Codes) : Bool :=
+  st.unreadIds.contains n || st.unreadLocal.any fun (e, m) => m == n && (e == st.curEnv || st.curProved == some e)
 
 abbrev M := ExceptT Err (StateM St)
 
 def fail {α : Type} (code : Nat) (detail : Codes := []) : M α := throw ⟨code, detail⟩
+
+/-- A symbol of the vocabulary has its standard meaning (`\pi`, `\Gamma`, `\sin`, `\mathbb{N}`, Euler's `e`) where nothing in the article says what it is:
+not after a sentence that introduces it and is not read (`Let $\pi$ be the canonical projection.`). -/
+def standardMeaning (n : Codes) : M Unit := do
+  if (← get).unreadMeaning n then fail E.undefined n
 
 def liftO {α : Type} (o : Option α) (code : Nat) (detail : Codes := []) : M α :=
   match o with | some a => pure a | none => fail code detail
@@ -4300,6 +4308,19 @@ def isSingle : MT → Bool
 def numberBefore (n : Codes) : Codes :=
   n ++ w!"(…) is a product or a name that states what it depends on: write the product without parentheses, or introduce the name as `there is $" ++ n ++ w!"=" ++ n ++ w!"(…)$`"
 
+/-- A name of several letters, `\operatorname{ord}`, `\operatorname{ord}_p`. -/
+def isWordName (n : Codes) : Bool :=
+  let b := n.takeWhile (· != 95)
+  1 < b.length && b.all fun c => (97 ≤ c && c ≤ 122) || (65 ≤ c && c ≤ 90)
+
+/-- A letter that a condition uses and nothing introduces is a number (`St.makeNumber`). Not a name of several letters, and not a letter that the sentence
+writes only in front of parentheses, `f` in `If $f(2x)=1$, then $f(4x)=2$.`: these are functions, which the text has to introduce. -/
+def newNumber (v : Codes) : M Unit := do
+  let base := v.takeWhile fun c => c != 95 && c != 39 && c != 94
+  if (← get).headOnly.contains base then fail E.finding (numberBefore v)
+  if isWordName v then fail E.undefined v
+  modify (·.makeNumber v)
+
 /-- Whether a formula has the letter `v` as an argument (`f(v)`, `f(v+1)`) or as an index (`x_v`), where no quantifier of the formula
 binds it. -/
 def isArgument (v : Codes) : Nat → MT → Bool
@@ -6214,6 +6235,7 @@ def term : Nat → Scope → PF → MT → M (Tm × Ty)
             if a == sty then applyAll t ty doms [(s, sty)] else pure (t, ty)
           | _, _ => pure (t, ty)
         | none =>
+          standardMeaning n
           -- a symbol of the vocabulary: a constant (`\mathrm{i}`), or all the elements
           -- of a type (`\mathbb{C}`)
           match (← get).vocab.symbols.find? (·.sym == n) with
@@ -6244,7 +6266,7 @@ def term : Nat → Scope → PF → MT → M (Tm × Ty)
               if (← ownTy t) then callMethod t (.decor p) [.loc i] else fail E.undefined n
             | none =>
               -- `e` alone, where nothing names it (as `e^x`): Euler's number `\exp(1)`
-              if n == [101] && !(← get).unreadIds.contains [101] then
+              if n == [101] then
                 -- (among the elements of a group or a ring the letter is no number: the neutral element has to be named)
                 let V := (← get).vocab
                 if sc.any fun (_, t) => ofElements V t then
@@ -6252,7 +6274,7 @@ def term : Nat → Scope → PF → MT → M (Tm × Ty)
                 pure (.app (.prim (.realFn .exp)) (.num 1), .real)
               -- `i` alone, where nothing names it and the vocabulary has the imaginary unit
               -- `\mathrm{i}`: that unit (`e^{i\theta}`)
-              else if n == [105] && !(← get).unreadIds.contains [105] then
+              else if n == [105] then
                 match (← get).vocab.symbols.find? (·.sym == w!"\\mathrm{i}") with
                 | some { const := some i, ty, .. } => pure (.const i, ty)
                 | _ => fail E.undefined n
@@ -8076,7 +8098,7 @@ where
       let isE ← match b with
         | .id [101] => do
           pure ((lookupLocal sc [101]).isNone && ((← lookupGlob [101]).all fun (_, g) => g.family) &&
-            !(← get).unreadIds.contains [101])
+            !(← get).unreadMeaning [101])
         | _ => pure false
       if isE then do
         let a ← term f sc pf e
@@ -8271,6 +8293,7 @@ where
               else none
             | _, _ => none
           if let some h := dfHead then return h
+          if (← lookupGlob n).isNone then standardMeaning n
           match ← lookupGlob n, builtinFn n with
           | none, some b => pure b
           | _, _ =>
@@ -9115,7 +9138,7 @@ where
           let _ ← memberOf (.lam (.tvar k) .tt .tt) x (.tvar k)
           return .tt
         match ← lookupGlob n, builtinConst n with
-        | none, some (p, .fn a .prop) => do let x' ← coerce x.1 x.2 a; pure (.app p x')
+        | none, some (p, .fn a .prop) => do standardMeaning n; let x' ← coerce x.1 x.2 a; pure (.app p x')
         | _, _ =>
         let (i, gl) ← liftO (← lookupGlob n) E.undefined n
         -- (a set defined among the variables of a result, `Let $A=\{a,b\}$`: the set of the
@@ -9188,6 +9211,7 @@ where
           let b' ← constEnd true true b
           pure (.real, some (rayTm a' b' true true (.loc 0)))
         | .id n =>
+          standardMeaning n
           if n == w!"\\mathbb{R}" then pure (.real, none)
           else match builtinConst n with
             | some (.lam .real .tt p, .fn .real .prop) => pure (.real, some p)

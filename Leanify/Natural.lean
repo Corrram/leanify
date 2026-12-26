@@ -3251,7 +3251,9 @@ def supposeStep (c : Ctx) (is : Items) : Step :=
       | some l => ({ c with avoid := c.avoid ++ lettersIn cl }, out ++ l)
       | none => match (if cl.any (·.isM) then objectClause c is cl else none) with
         | some (l, r) => ({ c with avoid := c.avoid ++ lettersIn l }, out ++ [l, say p ph!"suppose that" ++ r])
-        | none => (c, out ++ [(if out.isEmpty then lead else say p ph!"suppose that") ++ cl])
+        -- (its letters are known in the conditions after it: `Assume that $x\in(0,1)$ is irrational.` is no `Let $x$ be an irrational number.`,
+        -- which would introduce `x` again and drop the interval)
+        | none => ({ c with avoid := c.avoid ++ lettersIn cl }, out ++ [(if out.isEmpty then lead else say p ph!"suppose that") ++ cl])
     let out := ((clausesOf r).foldl step (c, [])).2
     let lost : Bool := has [w!"now"] own && !out.head?.any (starts (lead.map (·.key)))
     (if lost || out == [is] || (out.length == 1 && (out.head?.map (·.map (·.key))) == some (is.map (·.key))) then [] else [out]) ++
@@ -5693,11 +5695,17 @@ def braceValues (toks : List PTok) : List Codes :=
     | .setl :: _ => if small h.key && (Math.looseBraces ts).any (fun inner => inner.length + 2 == ts.length) then some h.key else none
     | _ => none
 
-/-- The symbols of the functions and sequences that a sentence gives a value which does not name their argument (`Let $f(x)=0$.`), where nothing in the sentence
-says that it is meant for every argument. -/
-def constantValues (toks : List PTok) : List Codes :=
+/-- The symbols of the functions and sequences that a sentence gives a value which does not name their argument (`Let $f(x)=0$.`), each with the letters of
+the argument, where nothing in the sentence says that it is meant for every argument. A letter that the sentence introduces with `let` says nothing of the
+kind, `Let $x>0$ and let $f(x)=0$.` -/
+def constantValues (toks : List PTok) : List (Codes × List Codes) :=
   let is := items (sentenceBody toks)
-  let named (k : Nat) (vs : List Codes) : Bool := (is.zipIdx).any fun (i, j) => j != k && match i with | .mt ts => (letters ts).any vs.contains | _ => false
+  let ranges : List Codes := [w!"for", w!"all", w!"every", w!"each", w!"any", w!"whenever", w!"if", w!"when", w!"where", w!"given"]
+  let verbs : List Codes := [w!"let", w!"set", w!"put", w!"define", w!"write", w!"suppose", w!"assume", w!"consider", w!"fix", w!"take", w!"choose"]
+  let ofVerb (j : Nat) : Bool := ((is.take j).reverse.find? fun i => i.isIn ranges || i.isIn verbs).any (·.isIn verbs)
+  let named (k : Nat) (vs : List Codes) : Bool := (is.zipIdx).any fun (i, j) => j != k && match i with
+    | .mt ts => (letters ts).any vs.contains && !ofVerb j
+    | _ => false
   -- (`let` is the verb of the formula)
   let verb (k : Nat) : Bool := (((is.take k).reverse.find? fun i => i.isIn [w!"let", w!"set", w!"put", w!"define", w!"write", w!"suppose", w!"assume", w!"consider"]).map (·.key)) == some w!"let"
   (is.zipIdx).filterMap fun (i, k) => match i with
@@ -5706,8 +5714,43 @@ def constantValues (toks : List PTok) : List Codes :=
       let h ← defHead l
       let vs := letters (formulaOf 0 (h.args.map fun t => ⟨t, 0, true⟩)) ++ letters (formulaOf 0 h.sub)
       if e.tok != .msym 61 || vs.isEmpty || (letters (formulaOf 0 r)).any vs.contains || named k vs || !verb k then none
-      some h.key
+      some (h.key, vs)
     | _ => none
+
+/-- What stands behind a name after its index, its marks and the exponent `-1` (`f_2'^{-1}(x)`: the parenthesis). -/
+def behindName : Nat → List PTok → List PTok
+  | 0, ts => ts
+  | _, [] => []
+  | f + 1, t :: rest =>
+    if t.tok == .msym 95 then (match takeGroup rest with | some (_, r) => behindName f r | none => rest)
+    else if t.tok == .msym 94 then (match takeGroup rest with
+      | some (g, r) => if (unbrace g).map (·.tok) == [.msym 45, .mnum 1] || (unbrace g).all (fun u => u.tok == .cmd w!"prime") then behindName f r else t :: rest
+      | none => t :: rest)
+    else if t.tok == .msym 39 || [w!"left", w!"bigl", w!"Bigl", w!"biggl", w!"Biggl", w!"big", w!"Big"].any (t.tok == .cmd ·) then behindName f rest
+    else t :: rest
+
+/-- The names that a sentence writes only directly in front of parentheses, `f` in `If $f(2x)=1$, then $f(4x)=2$.`, without their indices and marks. -/
+def onlyApplied (toks : List PTok) : List Codes :=
+  let base (k : Codes) : Codes := k.takeWhile fun c => c != 95 && c != 39 && c != 94
+  let here (k : Codes) (r : List PTok) : Codes × Bool := (base k, (behindName 4 r).head?.any (·.tok == .msym 40))
+  let rec go : Nat → List PTok → List (Codes × Bool)
+    | 0, _ => []
+    | _, [] => []
+    | f + 1, t :: rest => match t.tok with
+      | .mvar c => here [c] rest :: go f rest
+      | .msym c => if c != 95 && c != 94 then go f rest else match takeGroup rest with
+        | some (g, r) => go f (unbrace g) ++ go f r
+        | none => go f rest
+      | .cmd n =>
+        if fonts.contains n then (match takeGroup rest with
+          | some (g, r) =>
+            let w := ((unbrace g).map symKey).flatten
+            here (if [w!"mathrm", w!"operatorname", w!"text"].contains n then w else 92 :: n ++ [123] ++ w ++ [125]) r :: go f r
+          | none => go f rest)
+        else if isLetterCmd n then here (Math.cmdKey n) rest :: go f rest else go f rest
+      | _ => go f rest
+  let all := go (toks.length + 1) toks
+  ((all.filter (·.2)).map (·.1)).eraseDups.filter fun k => !all.any fun (k', h) => k' == k && !h
 
 /-- The symbols that a sentence writes with an argument or an index: `f` of `$f(x)$`, `E` of `$E_2(\rho)$`. -/
 def appliedSymbols (toks : List PTok) : List Codes :=
