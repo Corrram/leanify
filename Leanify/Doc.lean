@@ -27765,7 +27765,7 @@ def narrowedNouns (V : Vocab) (s : Sentence) : List (List Codes × List Tok) × 
 /-- Whether the words are a noun, in the singular or the plural, for the objects that a convention can be about. -/
 def isConventionNoun (V : Vocab) (noun : List Codes) : Bool :=
   let words (p : Phrase) : List Codes := p.filterMap fun (i : PItem) => match i with | .w w => some (Grammar.lower w) | _ => none
-  let known : List Codes := [w!"function", w!"map", w!"set", w!"sequence", w!"matrix", w!"relation", w!"vector", w!"operator", w!"measure", w!"space", w!"variable", w!"module",
+  let known : List Codes := [w!"function", w!"map", w!"set", w!"sequence", w!"matrix", w!"relation", w!"vector", w!"operator", w!"measure", w!"space", w!"module",
     w!"algebra", w!"graph", w!"group", w!"ring", w!"field", w!"manifold"]
   noun.any Natural.numberNouns.contains || (match noun with | [w] => known.any (sameWord w) | _ => false) ||
     (V.nouns ++ V.generic.kinds ++ V.generic.nouns).any fun (n : Noun) => n.arg.isNone && (words n.sing == noun || words n.plural == noun)
@@ -27866,7 +27866,7 @@ def conventionNoun (V : Vocab) (isRead : Bool) (ts : List PTok) : Option (List C
   some (noun, needed noun (said.map fun (j : Natural.Item) => j.key))
 
 /-- The letter of the running text that an assumption of the running text is about: `x` of `Assume $x<5$.` after `Let $x$ be a real number with $x>1$.` -/
-def assumedOf (is : Natural.Items) (inForce : List Codes) : Option Codes :=
+def assumedLetter (is : Natural.Items) (inForce : List Codes) : Option Codes :=
   let lead := is.takeWhile fun i => !i.isM && !i.isIn [w!"assume", w!"suppose"]
   if !(is.drop lead.length).head?.any (·.isIn [w!"assume", w!"suppose"]) ||
       !lead.all (fun i => i.isIn (Marks.placeWords ++ [[44], w!"shall", w!"will", w!"further", w!"furthermore", w!"addition", w!"additionally", w!"finally", w!"tacitly", w!"therefore",
@@ -28372,7 +28372,7 @@ def compileOne (envs : List (Codes × Nat)) (c : CState) (s : Sentence) : CState
   let r := if !ofLetters then r else refuse (w!"the article says this of all of its letters, and no result is read with it: say it where a result introduces a letter (as in `Let $x$ be a positive real number.`)")
   -- (`Assume $x<5$.` about a letter that the running text has introduced)
   let r := match r.outcomesRev with
-    | .prose :: _ => match (if s.ctx.kind == .text then assumedOf is ((c.st.fixedAt s.ctx.sec).map fun (b : BindInfo) => b.name) else none) with
+    | .prose :: _ => match (if s.ctx.kind == .text then assumedLetter is ((c.st.fixedAt s.ctx.sec).map fun (b : BindInfo) => b.name) else none) with
       | some v => { r with outcomesRev := .failed ⟨E.finding, w!"the text has introduced $" ++ v ++ w!"$ before, and this assumption about it is not read, so that the results after it are read without it: say it where the letter is introduced (as in `Let $x$ be a real number with $1<x<5$.`), or in each result (`Suppose that $x<5$.`)"⟩ :: r.outcomesRev.drop 1 }
       | none => r
     | _ => r

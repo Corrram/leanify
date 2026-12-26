@@ -12632,9 +12632,12 @@ A sentence that says the usual meaning (`Here $\pi$ is the circle number.`), one
 symbol is (`Recall that $q$ is …`) and one that only uses it (`The area is $\pi r^2$.`) change
 nothing. What a result or its proof says counts there.
 
-A convention about all objects of a kind is never applied to the results. `All groups are finite.`
-in the running text is refused also where it can be read as a statement: say it in each result
-(`Let $G$ be a finite group.`).
+A convention about all objects of a kind is never applied to the results. After `Throughout, all
+groups are finite.`, `Unless otherwise stated, groups are finite.` or `We only consider finite
+groups.`, a claim that introduces a group and does not say `finite` is refused: write `Let $G$ be a
+finite group.` `All groups are finite.` can also be read as a statement, and in the running text it is
+refused itself. So is a sentence about all letters (`All variables are positive.`): say it where a
+result introduces a letter (`Let $x$ be a positive real number.`).
 
 ### Where a letter holds
 
@@ -12705,7 +12708,7 @@ assume that $X$ is compact.`).
 | `We may assume that $n\ge3$.`, `For simplicity, let us assume …`, `In this example we assume …`, `Suppose that $n\ge3$. Then …` | refused: the words do not say whether the condition holds in the result |
 | a second assumption about the letter behind a result (`Suppose that $n\ge3$.`, a theorem, `Suppose now that $n$ is even.`) | refused, unless a word says that it is added (`Suppose, in addition, that …`): the first one may have ended |
 | `We assume that $n$ is large.`, which is not read | refused: the condition would be lost |
-| `We assume that all groups are finite.`, `Throughout this paper, all groups are finite.` | the sentence is refused. A claim is only about the objects that it names, so write the condition where each of them is introduced |
+| `We assume that all groups are finite.`, `Throughout this paper, all groups are finite.` | no condition: a result that introduces a group and does not say `finite` is refused. Write `Let $G$ be a finite group.` |
 
 The words that say how far an assumption or a `Let` holds may also stand at its end: `Let $G$ be a
 finite group throughout this section.`, `… from now on.`, `… in what follows.`

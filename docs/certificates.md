@@ -72,8 +72,9 @@ introduces a letter (`Let $M$ be the wibble of $G$.`), a result that uses `M` is
 not read about a new `M` ([Letters that nothing
 introduces](writing.md#letters-that-nothing-introduces)). Any other condition that only an
 unread sentence of the running text states is not in the claims. The common ones are findings: a
-convention about all objects of a kind (`All groups are finite.`), and an assumption about a letter
-that the text has introduced (`Assume that $c$ is a wibble.`). State them in each result.
+convention about all objects of a kind (`Throughout, all groups are finite.`), at each result that
+introduces such an object without the words, and an assumption about a letter that the text has
+introduced (`Assume that $c$ is a wibble.`). State them in each result.
 
 **The hypotheses can hold.** A statement `for every x with P(x), Q(x)` is true
 if no `x` has `P`: a mistyped hypothesis (`$0<x<0$`) makes every conclusion
