@@ -299,6 +299,21 @@ structure TupleNoun where
   parts : List (List PTok × List PTok × List PTok)
   deriving Inhabited, Repr, Lean.ToExpr
 
+/-- What holds in a result or a proof at one place: the state before an item of a list, which holds again behind it, and that at its end. -/
+structure ItemState where
+  /-- The number of the item. -/
+  item : Nat
+  binders : List BindInfo := []
+  loose : List BindInfo := []
+  hyps : List Hyp := []
+  seqs : List (Codes × MT × MT) := []
+  opened : List Opened := []
+  said : List Said := []
+  conds : List (Nat × List Nat) := []
+  renewed : List (Nat × Codes × Option BindInfo) := []
+  ofText : List Codes := []
+  deriving Inhabited, Repr, Lean.ToExpr
+
 structure St where
   /-- The vocabulary of the article. -/
   vocab : Vocab := {}
@@ -632,6 +647,24 @@ adjective of maps that is meant on a domain (`homomorphism`, `injective`) is abo
   /-- The letters that a range at the end of the sentence introduces and that stand before it (`a` and `b` of `Every function $f$ on $[a,b]$ is bounded for
   all $a<b$.`, `Compile.usedTwice`): the words before the range do not introduce them. -/
   ranged : List Codes := []
+  /-- The letters that the sentence binds directly behind `all`, `every`, `each` or `any` with a bound alone (`for all $n\ge1$`). -/
+  quantified : List Codes := []
+  /-- The sentence begins with `now` or `next` and a `Let` (`Now let $x<0$.`): another case (`Compile.otherCase`). -/
+  another : Bool := false
+  /-- The assumptions about letters that a later sentence has introduced anew, each as it has been read, with its letters and their types
+  (`Clause.known`). -/
+  readBefore : List (List (Codes × Ty) × Tm) := []
+  /-- The letters in force in the current result that only the running text has introduced, and that no sentence of the result itself names. -/
+  ofText : List Codes := []
+  /-- The letters that ended with another one, with which they were described, and which a later sentence introduces anew: the environment, the letter and the
+  other one. -/
+  dropped : List (Nat × Codes × Codes) := []
+  /-- The letters of which the running text assumes something in a sentence that is not read, with the environment of the text. -/
+  assumedOf : List (Nat × Codes) := []
+  /-- The items of lists that the current sentence is in, the innermost first, each with what held before it. -/
+  itemStates : List ItemState := []
+  /-- The items that have ended, each with its environment and what held at its end. -/
+  itemEnds : List (Nat × ItemState) := []
   /-- The letters that nothing introduces and that a reading took for real numbers, with their environment (`loneNumbers`). -/
   numbersMade : List (Nat × Codes) := []
   /-- The letters that only an assumption of a result names, in an argument of a function (`x` in `Suppose that $f(x)>0$.`), with the environment and

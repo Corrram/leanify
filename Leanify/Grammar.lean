@@ -2337,6 +2337,9 @@ inductive Clause where
   statement, under the hypotheses `hyps` of the result that speak about its variable
   `v`, with `v` replaced by `e`. The grammar does not produce it. -/
   | inst (v : Codes) (e : MT) (hyps stmt : List Clause)
+  /-- A condition on `letters` that has been read already, the `k`-th of `St.readBefore`: an assumption about a letter that a later sentence introduces
+  anew (`Compile.forgetOlder`). The grammar does not produce it. -/
+  | known (k : Nat) (letters : List Codes)
   deriving Repr, Inhabited, Lean.ToExpr
 
 /-- `$x_1,\ldots,x_n$ are ADJ`: each term `x_i` of the sequence, for the integers `i` of
