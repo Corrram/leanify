@@ -172,7 +172,7 @@ structure Run where
   deriving Inhabited
 
 /-- `parse` reads a sentence, given without its period. `known`: the letters in force, the constants and the names of the article; `vars`: the
-variables among them. `reworded`: the sentence is one that the steps of `Natural` made. `lenient`: where the words can be grouped in two ways, one of
+variables among them; `constants`: the letters among them that are numbers. `reworded`: the sentence is one that the steps of `Natural` made. `lenient`: where the words can be grouped in two ways, one of
 them is taken. The reading is then used for one thing alone: to know whether each statement of the sentence is read. `together`: the displays whose words
 join statements, by their first and last places. `skeleton`: a statement without parts is its place alone, `sameGrouping`. `ofResult`: the letters that
 the result has introduced before this sentence, `loose`: those of them that the condition of an earlier sentence has introduced (`if $x>0$, …`).
@@ -183,6 +183,7 @@ structure Env where
   parse : Items → Option Sent
   known : List Codes
   vars : List Codes
+  constants : List Codes := []
   ofResult : List Codes := []
   loose : List Codes := []
   own : List Codes := []
@@ -196,6 +197,9 @@ structure Env where
   heldEarlier : List Codes := []
 
 def Env.with (e : Env) (ls : List Codes) : Env := { e with known := ls ++ e.known, vars := ls ++ e.vars, own := ls ++ e.own }
+
+/-- The letters that no phrase of the sentence binds: those in force, and the constants (`\pi` in `whenever $0<x<\pi$`). -/
+def Env.settled (e : Env) : List Codes := e.vars ++ e.constants
 
 /-- What is in force behind the phrase or the condition `s` in front of a statement. -/
 def Env.under (e : Env) (s : Scope) : Env :=
@@ -241,12 +245,12 @@ def quantified (vars : List Codes) : Items → List Codes
 /-- The letters that a phrase introduces: those that nothing has named so far, and those that it binds, also if the article has given them a
 meaning (`for every $\gamma\in\Gamma$` beside a map `\gamma_C`). -/
 def Env.introduced (e : Env) (q : Items) : List Codes :=
-  let bs := bound e.vars q
+  let bs := bound e.settled q
   (lettersIn q).filter fun n => !e.known.contains n || bs.contains n
 
 /-- The letters that a statement names and does not bind, also not in a set (`$A\subseteq\{x\in\mathbb{R}:x>0\}$`). -/
 def freeIn (e : Env) (is : Items) : List Codes :=
-  let q := quantified e.vars is
+  let q := quantified e.settled is
   let ls := is.flatMap fun i => match i with
     | .mt ts => let own := Natural.setLetters ts; (Natural.letters ts).filter (!own.contains ·)
     | _ => []
@@ -431,7 +435,7 @@ def enders : List Codes := [[44], w!"for", w!"if", w!"iff", w!"and", w!"or", w!"
 statement about what the words of `cur` bind (`every $x\in S$ satisfies $x>0$ and $x<1$`: two objects of the verb; `$B$ is empty` is none). -/
 def joins (e : Env) (cur r : Items) : Bool :=
   let here := r.takeWhile fun i => i.key != [44]
-  !oneSubject [] cur r && !meet (quantified e.vars cur) (freeIn e here) &&
+  !oneSubject [] cur r && !meet (quantified e.settled cur) (freeIn e here) &&
     !(cur.head?.any (·.isIn [w!"every", w!"each", w!"no", w!"all", w!"some", w!"any"]) && (cur.getLast?).any (·.isM) &&
       (cur.dropLast.getLast?).any (·.isIn [w!"satisfies", w!"satisfy"]) && r.head?.any fun i => match i with | .mt ts => isStatement ts | _ => false)
 
@@ -824,8 +828,6 @@ def unclearMix : Codes :=
   w!"`and` and `or` without a comma between them can be grouped in two ways: put a comma where the outer one joins ($A$, or $B$ and $C$), or write `either … or` or `both … and`"
 def unclearSuch : Codes :=
   w!"the condition with `or` behind the noun is not read here: introduce the object in a sentence of its own (Let $x$ be a real number such that …)"
-def unclearCond : Codes :=
-  w!"the condition at the end may be one of the last statement alone or of both: put it first (If $C$, then $A$ and $B$), or put a comma before `and` ($A$, and $B$ if $C$)"
 def unclearElse : Codes :=
   w!"what stands after `, or` may go on with the condition before it, or be an alternative of the whole statement: drop the comma ($A$ if $B$ or $C$), or put the alternative first ($C$, or $A$ if $B$)"
 def unclearBehind : Codes :=
@@ -834,10 +836,6 @@ def unclearEnd : Codes :=
   w!"the link at the end may be about the last statement alone or about the whole alternative: write `either` if it is about all of it (either $A$ or $B$ if and only if $C$)"
 def unclearMany : Codes :=
   w!"several links of statements can be grouped in more than one way: put the last condition first (If $D$, then …), or write two sentences"
-def unclearOnly : Codes :=
-  w!"`only if` at the end may be about the last statement alone or about both: put the statements first (If $A$ and $B$, then $C$), or put a comma before `and` ($A$, and $B$ only if $C$)"
-def unclearIff : Codes :=
-  w!"the equivalence may be about the last statement alone or about both: write that both hold ($A$ and $B$ hold if and only if $C$), or put a comma before `and` ($A$, and $B$ if and only if $C$)"
 def unclearList : Codes :=
   w!"what stands after a list of statements may be about the last one alone or about all of them: put it first (If $D$, then $A$, $B$, and $C$), or put a comma before it"
 def unclearPhrase : Codes :=
@@ -1806,7 +1804,7 @@ def combine : Nat → Env → Place → List Run → R Got
       let r := rs.drop i
       let op := (at' i).op
       -- (`every ideal $M$ of $R$ is maximal if and only if $R/M$ is a field`: the second side speaks of the object of the phrase, which is about both)
-      if meet (l.flatMap fun s => if s.done.isSome then [] else quantified e.vars s.body) (r.flatMap (·.names e)) then unread
+      if meet (l.flatMap fun s => if s.done.isSome then [] else quantified e.settled s.body) (r.flatMap (·.names e)) then unread
       let js := joints l
       if js.length > 1 then unclear unclearMix
       if op == .imply then
@@ -1935,9 +1933,10 @@ def unmark (cond : List PTok) : Nat → List PTok → List PTok
 /-! ### The sentence -/
 
 /-- What is in force where a sentence is read (see `read`). -/
-def envOf (parse : List PTok → Option Sent) (vars names : List Codes) (pos : Nat) (reworded : Bool := false) (together : List (Nat × Nat) := [])
+def envOf (parse : List PTok → Option Sent) (vars names constants : List Codes) (pos : Nat) (reworded : Bool := false) (together : List (Nat × Nat) := [])
     (ofResult given loose : List Codes := []) : Env :=
-  { parse := fun is => parse (flat is ++ [period pos]), known := given ++ vars ++ names, vars := given ++ vars, reworded, together, ofResult, loose, own := given }
+  { parse := fun is => parse (flat is ++ [period pos]), known := given ++ vars ++ names ++ constants, vars := given ++ vars, constants, reworded, together,
+    ofResult, loose, own := given }
 
 /-- `Suppose that S`, `We assume further that S`: what the words before `S` say of the assumptions, and `S`. -/
 def assumption (e : Env) (is : Items) : Option ((List Clause → Sent) × Items) := do
@@ -1971,7 +1970,7 @@ def claimsOf (c : Clause) : Sent :=
     | [] => []
   .claims .none bs (cs.map fun c => ⟨[], c, [], [], []⟩)
 
-/-- The reading of a sentence made of several statements. `hard`: the older forms of the grammar may read its words in another grouping. `free`: it
+/-- The reading of a sentence made of several statements. `hard`: `Grammar.parseSentence` may group its words in another way. `free`: it
 names a letter that nothing has introduced and that the sentence does not bind. -/
 structure Reading where
   hard : Bool
@@ -1979,18 +1978,18 @@ structure Reading where
   sent : Sent
 
 /-- The reading of a sentence made of several statements (`none`: it is not one, or it is not read here). `vars`: the letters in force; `names`: the
-constants and the names of the article. `reworded`: the sentence is not the author's but one that small steps made of it, and `A and B if and only if C`
-gets no reading (the author's sentence may say it of one statement, `$a$ divides both $b$ and $c$ if and only if $C$`). An error is the finding about
-its grouping, with whether each of its statements is read. `together`: the displays whose words join statements, which stand in the line here.
-`ofResult`: the letters that the result has introduced before; `given`: those that a part of the author's sentence in front of this one has introduced;
-`loose`: `Env.loose`. -/
-def read (parse : List PTok → Option Sent) (vars names : List Codes) (toks : List PTok) (reworded : Bool := false) (together : List (Nat × Nat) := [])
+names of the article; `constants`: the letters among them that are numbers, `\pi`. `reworded`: the sentence is not the author's but one that small steps made of it, and
+`A and B if and only if C` gets no reading (the author's sentence may say it of one statement, `$a$ divides both $b$ and $c$ if and only if $C$`). An
+error is the finding about its grouping, with whether each of its statements is read. `together`: the displays whose words join statements, which stand
+in the line here. `ofResult`: the letters that the result has introduced before; `given`: those that a part of the author's sentence in front of this
+one has introduced; `loose`: `Env.loose`. -/
+def read (parse : List PTok → Option Sent) (vars names constants : List Codes) (toks : List PTok) (reworded : Bool := false) (together : List (Nat × Nat) := [])
     (ofResult given loose : List Codes := []) :
     Option (Except (Codes × Bool) Reading) :=
   let is := items (sentenceBody (punctuationOut toks))
   let is := match is.getLast? with | some i => if i.key == [44] then is.dropLast else is | none => is
   let pos := posOf is
-  let e := envOf parse vars names pos reworded together ofResult given loose
+  let e := envOf parse vars names constants pos reworded together ofResult given loose
   let joined := has (w!"such" :: enders.filter fun w => ![w!"as", w!"so", w!"given", w!"in", w!"just"].contains w) is
   if is.length > 200 || !(joined || has [w!"suppose", w!"assume"] (is.take 4)) ||
       is.head?.any (·.isIn [w!"let", w!"define", w!"denote", w!"write", w!"set", w!"put", w!"fix", w!"call"]) ||

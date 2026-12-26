@@ -449,8 +449,6 @@ structure St where
   /-- The hypotheses of the current result or proof, in order: every later claim of
   their scope is made under them. -/
   envHyps : List Hyp := []
-  /-- A claim was made since the latest hypothesis. -/
-  hypUsed : Bool := false
   /-- The types that `addClaim` bound in front of a claim: those that the claim's reading
   reached without their binder among the variables it was read with. -/
   closedKinds : List Nat := []
@@ -701,6 +699,9 @@ adjective of maps that is meant on a domain (`homomorphism`, `injective`) is abo
   /-- The letters that a range at the end of the sentence introduces and that stand before it (`a` and `b` of `Every function $f$ on $[a,b]$ is bounded for
   all $a<b$.`, `Compile.usedTwice`): the words before the range do not introduce them. -/
   ranged : List Codes := []
+  /-- The letters that a phrase of the sentence introduces and that are a constant elsewhere (`e`, `i`, `\pi`, a symbol of the vocabulary): in
+  `Every element $\pi$ of $A$ is positive, and hence $\pi>-1$.` the second `\pi` is no number. -/
+  anew : List Codes := []
   /-- The letters that the sentence binds directly behind `all`, `every`, `each` or `any` with a bound alone (`for all $n\ge1$`). -/
   quantified : List Codes := []
   /-- The sentence begins with `now` or `next` and a `Let` (`Now let $x<0$.`): another case (`Compile.otherCase`). -/
@@ -795,17 +796,17 @@ def usualMeaning (key : Codes) : M Unit := do
   if let some o := (← get).ownMeaning? key then fail E.finding o.message
 
 /-- A symbol of the vocabulary has its standard meaning (`\pi`, `\Gamma`, `\sin`, `\mathbb{N}`, Euler's `e`) where nothing in the article says what it is:
-not after a sentence that introduces it and is not read (`Let $\pi$ be the canonical projection.`). -/
+not after a sentence that introduces it and is not read (`Let $\pi$ be the canonical projection.`), and not in a sentence with a phrase that
+introduces it (`every element $\pi$ of $A$`). -/
 def standardMeaning (n : Codes) : M Unit := do
   usualMeaning n
-  if (← get).unreadMeaning n then fail E.undefined n
+  if (← get).unreadMeaning n || (← get).anew.contains n then fail E.undefined n
 
 def liftO {α : Type} (o : Option α) (code : Nat) (detail : Codes := []) : M α :=
   match o with | some a => pure a | none => fail code detail
 
 namespace Elab
 
-def tTrue : Tm := .tt
 def interval (lo hi : Tm) (x : Tm) : Tm := .and (.le lo x) (.le x hi)
 
 /-- Membership in an interval with open or closed ends. -/
@@ -1351,12 +1352,6 @@ def addClaim (c : Claim) : M Nat := do
   set { st with claims := st.claims ++ [c], closedKinds := st.closedKinds ++ closed }
   pure st.claims.length
 
-def globTy (i : Nat) : M Ty := do
-  let st ← get
-  match st.globs[i]? with
-  | some g => pure g.ty
-  | none => fail E.undefined
-
 /-- Whether a type is one of the elements of a structure (`\mathrm{El}` of the vocabulary, the elements of a type
 that the article binds), or of sets, maps or relations of such elements. -/
 def ofElements (V : Vocab) : Ty → Bool
@@ -1834,6 +1829,9 @@ def ensureOverTwo (t s w : Ty) : M Unit := do
 /-- The section of a convention of the running text that holds to the end of the article
 (`Throughout, $K$ denotes a field.`): every section. -/
 def everySection : Nat := 1000000000
+
+/-- The number of an environment that is never the current one: what is moved into it is out of sight. -/
+def noEnv : Nat := 1999999999
 
 /-- The variables that the running text has fixed and that are in force in the section
 `sec`: those of the section, and those of a convention of the whole article. The latest
@@ -2967,7 +2965,13 @@ def coerce (t : Tm) (src dst : Ty) (scalar : Bool := false) : M Tm := do
     let V := (← get).vocab
     if let some m := V.methods.find? fun m => m.ty == dst && m.op == .fn w!"@of" && (V.const? m.const).getD .prop == .fn src dst then
       return .app (.const m.const) t
-  if src != .real then kindMismatch src dst
+  if src != .real then
+    -- (`Let $i<j<k$.`, where nothing says what `i` is)
+    if let .const k := t then
+      if (← get).vocab.symbols.any fun s => s.sym == w!"\\mathrm{i}" && s.const == some k then
+        fail E.type ((← kindName src) ++ w!", the imaginary unit $\\mathrm{i}$, where " ++ (← kindName dst) ++
+          w!" is expected. For a letter $i$, say first what it is (Let $i$ be an integer.)")
+    kindMismatch src dst
   match ← intervalOf dst with
   -- a number as an element of an interval type: defined for the numbers of the interval
   | some iv =>
@@ -3742,9 +3746,6 @@ def builtinConst (n : Codes) : Option (Tm × Ty) :=
   else if n == w!"\\mathbb{R}_{\\ge0}" then some (.lam .real .tt (.le (.num 0) (.loc 0)), .fn .real .prop)
   else none
 
-/-- Names of indices (`n`, `k`, …): integers, in exponents and limits. -/
-def indexNames : List Codes := Math.indexNames
-
 /-- An index: one of the index names, or a letter the article declares to be an integer. -/
 def isIndex (st : St) (v : Codes) : Bool := Math.isIndexName v || st.letters.contains v
 
@@ -4012,22 +4013,6 @@ def predArgs : Ty → Option (List Ty)
 def argTys : Ty → List Ty × Ty
   | .fn a b => let (as, r) := argTys b; (a :: as, r)
   | t => ([], t)
-
-/-- The identifiers of the pattern of a set `\{e : conds\}`, without those that the
-pattern binds itself (the variable of an integral, the variables of an integral against a
-distribution function). -/
-def patIds : Nat → MT → List Codes
-  | 0, _ => []
-  | f + 1, m =>
-    match m with
-    | .mapsto p b => (patIds f b).filter (!(mtIds 32 p).contains ·)
-    | .int lo hi b v => patIds f lo ++ patIds f hi ++ (patIds f b).filter (· != v)
-    | .app h as => patIds f h ++ as.flatMap (patIds f)
-    | .add x y | .minus x y | .mul x y | .div x y | .frac x y => patIds f x ++ patIds f y
-    | .neg x | .abs x => patIds f x
-    | .sup b e => patIds f b ++ patIds f e
-    | .tuple xs | .conj xs | .minm xs | .maxm xs | .finset xs => xs.flatMap (patIds f)
-    | m => mtIds (f + 1) m
 
 /-- The names of a formula that none of its sums, integrals, limits, maps, quantifiers and sets binds. A letter with a
 number as subscript is one name (`x_1`), as in `mtIds`. -/
@@ -5086,7 +5071,10 @@ def fnEquation (mem : Scope → Tm × Ty → MT → M Tm) (sc : Scope) (r : Rel)
     -- (`$f=f(x)$`, `$f=x^2$` name the function by its value: no equation with a number)
     if r != .equiv && shift 1 0 q.1 != q.1 then return none
     if r == .ne then
-      fail E.final w!"a function that is not $0$ can be one that is not zero everywhere, or one that is zero nowhere: write $f\\not\\equiv0$, or $f(x)\\ne0$ for all $x$"
+      let zero : Bool := match y with | .num 0 => true | _ => false
+      fail E.final (if zero then
+          w!"a function that is not $0$ can be one that is not zero everywhere, or one that is zero nowhere: write $f\\not\\equiv0$, or $f(x)\\ne0$ for all $x$"
+        else w!"a function that is not a number $c$ can be one that is not $c$ everywhere, or one that is $c$ nowhere: write $f\\not\\equiv c$, or $f(x)\\ne c$ for all $x$")
   let st0 ← get
   let sc' : Scope := (w!"@t", a) :: sc
   let ds ← fnDomains mem sc' a 4096 [x] []
@@ -5214,7 +5202,8 @@ def valueDomain (sc : Scope) (vs : List Codes) (v : Codes) (uses : List MT) (bou
   let later := (vs.dropWhile (· != v)).drop 1
   let ranged := found.filter (·.range.says)
   let own := (ranged.filter fun t => t.beside.isNone && !later.any fun w => MT.mentions w 32 t.at_).map fun t => (t.name, t.at_, t.range)
-  let give : Codes := w!": say what $" ++ v ++ w!"$ ranges over (for all $1\\le " ++ v ++ w!"\\le n$, for all $" ++ v ++ w!"\\in A$)"
+  let last : Codes := if v == w!"n" then w!"m" else w!"n"
+  let give : Codes := w!": say what $" ++ v ++ w!"$ ranges over (for all $1\\le " ++ v ++ w!"\\le " ++ last ++ w!"$, for all $" ++ v ++ w!"\\in A$)"
   let int : MT := .id w!"\\mathbb{Z}"
   let at_ (k : Int) : MT := if k == 0 then .id v else if k < 0 then .minus (.id v) (.num (-k).toNat) else .add (.id v) (.num k.toNat)
   if let some t := ranged.find? (·.beside == some false) then
@@ -5654,19 +5643,18 @@ def sumAll : List Tm → Tm
 domain and is not an index is not read: it would count real numbers, and an article
 that counts such `t` means integers. -/
 def unstatedCount (set : MT) : M Unit := do
+  let unstated (v how : Codes) : M Unit :=
+    fail E.finding (w!"the number of elements of a set that does not say what $" ++ v ++ w!"$ ranges over: write " ++ how ++
+      w!", or state the convention (Throughout, $" ++ v ++ w!"$ denotes an integer.)")
   match set with
   | .setOf (.id v) d _ =>
     if Math.isUnstatedReals d && !(← get).letters.contains v then
-      fail E.finding (w!"the number of elements of a set that does not say what $" ++ v ++
-        w!"$ ranges over: write $\\{" ++ v ++ w!"\\in\\mathbb{Z} : …\\}$, or state the convention (Throughout, $" ++
-        v ++ w!"$ denotes an integer.)")
+      unstated v (w!"$\\{" ++ v ++ w!"\\in\\mathbb{Z} : …\\}$")
   | .setCond pat conds =>
     let members := (expandMem conds).flatMap memberLetters
     let st ← get
     if let some v := (patLetters pat conds).1.find? fun v => !members.contains v && !isIndex st v then
-      fail E.finding (w!"the number of elements of a set that does not say what $" ++ v ++
-        w!"$ ranges over: write $" ++ v ++ w!"\\in\\mathbb{Z}$ among its conditions, or state the convention (Throughout, $" ++
-        v ++ w!"$ denotes an integer.)")
+      unstated v (w!"$" ++ v ++ w!"\\in\\mathbb{Z}$ among its conditions")
   | _ => pure ()
 
 /-- `a op b` for functions of points, value by value: `(1-r)\Pi+rM` is the function
@@ -7320,7 +7308,7 @@ def term : Nat → Scope → PF → MT → M (Tm × Ty)
         return (if n.pred == .lam n.ty .tt .tt then r else .and (.app n.pred set) r, .prop)
     -- `a_n\sim b_n`, where no relation `\sim` is in force and the index `n` is not bound:
     -- `a_n\sim b_n` as `n\to\infty`, the limit of `a_n/b_n` is `1` (where this is not read,
-    -- `\sim` is read as before: a relation, or a distribution)
+    -- `\sim` is a relation, or gives a distribution)
     if let .chain x [(.sim, y)] := m then
       if let some v := Grammar.seqLimitMT.seqIndex 12 x then
         if (lookupLocal sc v).isNone && (lookupLocal sc w!"\\sim").isNone && (← lookupGlob w!"\\sim").isNone then
@@ -9342,7 +9330,7 @@ where
       let isE ← match b with
         | .id [101] => do
           pure ((lookupLocal sc [101]).isNone && ((← lookupGlob [101]).all fun (_, g) => g.family) &&
-            !(← get).unreadMeaning [101])
+            !(← get).unreadMeaning [101] && !(← get).anew.contains [101])
         | _ => pure false
       if isE then do
         let a ← term f sc pf e
@@ -9553,7 +9541,8 @@ where
           -- a function of the vocabulary (`\sinh` of the field `hyperbolic`): a symbol
           -- whose constant is a function
           let gl? ← lookupGlob n
-          let symbols := (← get).vocab.symbols
+          let anew := (← get).anew
+          let symbols := (← get).vocab.symbols.filter fun s => !anew.contains s.sym
           let sym : Option (Nat × Symbol) := match gl? with
             | some _ => none
             | none => (symbols.find? (·.sym == n)).bind fun s => match s.const, s.ty with
@@ -10312,13 +10301,13 @@ where
         -- (`\sup a_n` of a sequence)
         if let (.bound isSup (.id a), .id n) := (b, i) then
           fail E.finding (w!"write the index below the sign: $\\" ++ (if isSup then w!"sup" else w!"inf") ++ w!"_{" ++ n ++ w!"\\ge1}" ++ a ++ w!"_" ++ n ++ w!"$")
-        let some (v, c) := range
-          | fail E.finding w!"a subscript on a formula, such as $(B_k)_L$: name the quantity (Set $C_k\\coloneqq …$) and subscript the name"
+        let unnamed := w!"a subscript on a formula, such as $(B_k)_L$: name the quantity (Set $C_k\\coloneqq …$) and subscript the name"
+        let some (v, c) := range | fail E.finding unnamed
         let st ← get
         let isSeq (k : Codes) : Bool := (lookupLocal sc k).isSome &&
           st.infSeqs.any fun (e, n) => n == k && (e == st.curEnv || st.curProved == some e)
         if !Math.isIndexName v || seqTermIndex isSeq 40 b != some none then
-          fail E.finding w!"a subscript on a formula, such as $(B_k)_L$: name the quantity (Set $C_k\\coloneqq …$) and subscript the name"
+          fail E.finding unnamed
         if (lookupLocal sc v).isSome then fail E.shadow v
         let bt ← asReal (← term f ((v, .real) :: sc) none b)
         let at_ : Tm := if c == 0 then bt else .app (.lam .real .tt (shift 1 1 bt)) (.add (.loc 0) (.num c))

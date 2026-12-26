@@ -184,11 +184,7 @@ def errMessage (e : Err) : String :=
   if d.isEmpty then what else s!"{what}: {d}"
 
 /-- Greek letters: names of variables, not notation. -/
-def greekNames : List String :=
-  ["alpha", "beta", "gamma", "delta", "epsilon", "varepsilon", "zeta", "eta", "theta", "vartheta",
-   "iota", "kappa", "lambda", "mu", "nu", "xi", "pi", "varpi", "rho", "varrho", "sigma", "varsigma",
-   "tau", "upsilon", "phi", "varphi", "chi", "psi", "omega", "Gamma", "Delta", "Theta", "Lambda",
-   "Xi", "Pi", "Sigma", "Upsilon", "Phi", "Psi", "Omega", "ell"]
+def greekNames : List String := Math.greekNames.map Codes.toString
 
 /-- Commands of formulas that the grammar reads itself (relations, operations,
 fonts, accents, spacing). Any other command is a symbol: defined in the article
@@ -226,7 +222,7 @@ def failedMessage (e : Err) : String :=
     if d == "\\subset" || d == "\\supset" then
       s!"{d} is ambiguous (inclusion or strict inclusion): write \\subseteq or \\subsetneq, or state the convention (We write $A\\subset B$ if $A\\subseteq B$.)"
     -- (dots that `Math.pattern` does not read)
-    else if ["\\dots", "\\ldots", "\\cdots", "\\dotsc", "\\dotsb", "\\dotso"].contains d then
+    else if (Math.wDots.map fun n => "\\" ++ Codes.toString n).contains d then
       s!"{d}: the terms beside the dots do not show which terms are left out. They are read where the terms before the dots are the first values of one general term, up to the last term ($x_1+x_2+\\cdots+x_n$, $1+4+9+\\cdots+n^2$, $\\\{x_1,\\dots,x_n\\}$): write the term with its index ($\\sum_\{i=1}^\{n} a_i$, $\\\{a_i : 1\\le i\\le n\\}$)"
     -- (dots between the terms of a maximum)
     else if d == "\\max\\dots" || d == "\\min\\dots" then
@@ -702,12 +698,13 @@ def fieldOfNoun (p : String) : Option String :=
     let (h, noun, rest) := Compile.knownHead V [] ws
     if noun && rest.isEmpty && !h.isEmpty then some f else none
 
-/-- The words that the reader names in its rules: every word in a `w!"…"` of its sources
-(the grammar, the document, the terms, the lexer). A word of a sentence that is not among
+/-- The words that the reader names in its rules: every word in a `w!"…"` of the modules that read a
+sentence. A word of a sentence that is not among
 them, in no phrase of the vocabulary and no name of the article has no reading. -/
 def grammarWords : Std.HashSet String :=
   let srcs : List String := [include_str "Grammar.lean", include_str "Doc.lean", include_str "Elab.lean",
-    include_str "Lex.lean", include_str "Math.lean", include_str "Natural.lean"]
+    include_str "Lex.lean", include_str "Math.lean", include_str "Segment.lean", include_str "Wording.lean",
+    include_str "Natural.lean", include_str "Compose.lean", include_str "Marks.lean"]
   srcs.foldl (fun acc src =>
     -- (`ph!"…"`: a phrase of `Natural`)
     (((src.replace "ph!\"" "w!\"").splitOn "w!\"").drop 1).foldl (fun acc part =>
@@ -879,15 +876,25 @@ def proseStop (ctx : Context) (ts : List PTok) : Stop :=
   let cuts := (List.range ts.length).filter fun k => k > 0 && (match ts[k]? with
     | some p => !p.math && (match p.tok with | .word _ => true | _ => false)
     | none => false)
+  -- (in the standard forms of its words, `whenever` for `as soon as`)
+  let standard (ts : List PTok) : List PTok :=
+    let n := 2 * ts.length + 20
+    let ts := Notation.satisfiesForm n (Notation.seqRanges n (Notation.andOver n (Notation.familyVars (Notation.rewriteWords Notation.standardWords n none ts))))
+    Notation.unbraceFont n (Notation.oneToOne n (Notation.dropCounts (Notation.dropUnconstraining n (Notation.standardForms n false false none ts))))
+  let parsed (ts : List PTok) : Bool := (Grammar.parseSentence { ctx, toks := standard ts, start := 0, stop := 0 }).isSome
+  -- (also by a small step, `Since $x>3$, we have $x>2$.`)
+  let read (ts : List PTok) : Bool := parsed ts ||
+    !(Natural.readings (fun _ ts => if parsed ts then [[()]] else []) false 40 { avoid := [], inResult := ctx.kind matches .result _, inProof := ctx.kind == .proof } ts).isEmpty
   let reads (k : Nat) : Bool :=
     let pre := ts.take k
     let pre := (pre.reverse.dropWhile fun p => p.tok == .punct 44).reverse
-    (Grammar.parseSentence { ctx, toks := pre ++ [⟨.punct 46, 0, false⟩], start := 0, stop := 0 }).isSome
+    read (pre ++ [⟨.punct 46, 0, false⟩])
   -- (a sentence whose form is read, and not what it says: no place to name)
   if (Grammar.parseSentence { ctx, toks := ts, start := 0, stop := 0 }).isSome then .form else
   match endStop ctx ts with
   | some e => e
   | none =>
+  if read ts then .form else
   match cuts.reverse.find? reads with
   | some k => .upTo ((shown (ts.take k)).reverse.take 4 |>.reverse) ((shown (ts.drop k)).take 4)
   | none =>
@@ -1614,7 +1621,7 @@ def suggestFields (path : System.FilePath) (given : Option (List String)) (extra
       | none => break
     -- (an article that names no field is read with all of them)
     if given.isNone && named.isEmpty then
-      IO.println s!"(the article names no field, so it is read with every field, vocab={String.intercalate "," (defaultFields lines)}; \
+      IO.println s!"(the article names no field, so it is read with the bundle {String.intercalate "," (defaultFields lines)}; \
         naming the fields below instead keeps its reading the same when the vocabulary grows)"
     if added.isEmpty then
       IO.println s!"{path}: no other field of the vocabulary reads more of it. What is not read is a wording \

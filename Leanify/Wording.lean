@@ -532,10 +532,9 @@ structure DefHead where
 
 def defHead (ts : List PTok) : Option DefHead := do
   let t ← ts.head?
-  let fonts : List Codes := [w!"mathcal", w!"mathfrak", w!"mathbf", w!"mathsf", w!"mathrm", w!"mathscr", w!"mathbb",
-    w!"boldsymbol", w!"hat", w!"tilde", w!"bar", w!"widehat", w!"widetilde", w!"overline", w!"operatorname"]
+  let accents : List Codes := [w!"hat", w!"tilde", w!"bar", w!"widehat", w!"widetilde", w!"overline"]
   let symOf : Option (List PTok × List PTok) := match t.tok with
-    | .cmd n => if fonts.contains n then (takeGroup (ts.drop 1)).map (fun (g, r) => (t :: g, r))
+    | .cmd n => if Math.wFonts.contains n || accents.contains n then (takeGroup (ts.drop 1)).map (fun (g, r) => (t :: g, r))
         else if isRelTok t.tok then none else some ([t], ts.drop 1)
     | .mvar _ => some ([t], ts.drop 1)
     | _ => none

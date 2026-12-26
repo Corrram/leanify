@@ -973,9 +973,6 @@ def shiftTy (k : Nat) (kc : Nat := 0) : Ty → Ty
   | .tapp f a => .tapp (shiftTy k kc f) (shiftTy k kc a)
   | t => t
 
-/-- The same shifts inside terms (binder annotations, the types of a constant). -/
-def shiftTm (k : Nat) (kc : Nat := 0) (t : Tm) : Tm := t.mapTy (shiftTy k kc)
-
 /-- The base-type indices of a type renumbered by `ft`, and the indices of its classes
 shifted by `kc`. -/
 def remapTy (ft : Nat → Nat) (kc : Nat := 0) : Ty → Ty

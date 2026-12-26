@@ -204,6 +204,9 @@ def mathAlias (n : Codes) : Option Tok :=
   else if n == w!"mathds" || n == w!"mathbbm" || n == w!"mathbbb" then some (.cmd w!"mathbb")
   else if n == w!"pmb" then some (.cmd w!"mathbf")
   else if n == w!"thicksim" then some (.cmd w!"sim")
+  -- (the dots of `amsmath` for a list, and those between the signs of a sum or a product)
+  else if n == w!"dotsc" || n == w!"dotso" then some (.cmd w!"ldots")
+  else if n == w!"dotsb" || n == w!"dotsm" || n == w!"dotsi" then some (.cmd w!"cdots")
   else if n == w!"lbrace" then some (.csym 123)
   else if n == w!"rbrace" then some (.csym 125)
   else none
@@ -783,7 +786,7 @@ def lexAux (macros : Macros) : Nat → Codes → Nat → List Bool → List PTok
           else if math && (name == w!"text" || name == w!"textup" || name == w!"textrm" ||
               name == w!"mbox" || name == w!"hbox" || name == w!"textnormal") then
             -- `\text{for every integer }`: words, as in the running text; `\text{for all $x\in A$}`: its words
-            -- and its formulas (anything else keeps the letters, as before)
+            -- and its formulas (anything else keeps the letters)
             match rest with
             | 123 :: r =>
               match group 100000 0 r [] with

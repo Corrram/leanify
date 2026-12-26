@@ -221,6 +221,7 @@ jobs:
           python -B -m unittest discover -s tests -p test_mathlib_cache.py
           python -B -m unittest discover -s tests -p test_ci_performance.py
           python -B -m unittest discover -s tests -p test_check_readings.py
+          python -B -m unittest discover -s tests -p test_check_wordings.py
           python -B -m unittest discover -s tests -p test_certificate_cache.py
           python -B -m unittest discover -s tests -p test_certify_packs.py
       - name: Build the checker and the glossary
@@ -244,7 +245,7 @@ jobs:
       - *lean_setup
       - *restore_checker
       - *ensure_checker
-      - name: Compare saved readings and vocabulary bundles
+      - name: Compare saved readings, vocabulary bundles and generated sentences
         run: READING_SHARD=${{ matrix.part }}/${{ strategy.job-total }} bash scripts/ci.sh comparisons
 
   # Compiled articles import the native compiler and vocabulary. The

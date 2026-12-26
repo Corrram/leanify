@@ -141,63 +141,62 @@ POS = {
     "whenever": (lambda s: "Whenever %s, we have %s." % (s, r), lambda p: imp(p, rm)),
     "iffand": (lambda s: "Then %s if and only if %s and $c>7$." % (r, s), lambda p: iff("c>7 and (%s)" % p, rm)),
 }
-if True:
-    SO = [
-        ("every divisor $d$ of $a$", "div(d,a)", "d"),
-        ("every positive divisor $d$ of $a$", "d>0 and div(d,a)", "d"),
-        ("every $x\\in A$", "d in A", "x"),
-        ("each $x\\in A$", "d in A", "x"),
-        ("every element $x$ of $A$", "d in A", "x"),
-        ("every integer $n>a$", "d>a", "n"),
-        ("every $x\\in A$ with $x<4$", "d in A and d<4", "x"),
-        ("every integer $n$", "True", "n"),
-        ("every positive integer $n$", "d>0", "n"),
-        ("each divisor $d$ of $a$", "div(d,a)", "d"),
-    ]
-    allo = lambda f: lambda c, p, o: "all(%s for d in D if %s)" % (f(p, o), c)
-    OWN = {
-        "iff": (lambda s, o: "Then %s if and only if %s." % (s, o), allo(iff)),
-        "only": (lambda s, o: "Then %s only if %s." % (s, o), allo(imp)),
-        "post": (lambda s, o: "Then %s if %s." % (s, o), allo(lambda p, o: imp(o, p))),
-        "whenever": (lambda s, o: "Then %s whenever %s." % (s, o), allo(lambda p, o: imp(o, p))),
-        "unless": (lambda s, o: "Then %s unless %s." % (s, o), allo(lambda p, o: "(%s) or (%s)" % (p, o))),
-        "and": (lambda s, o: "Then %s and %s." % (s, o), allo(lambda p, o: "(%s) and (%s)" % (p, o))),
-        "or": (lambda s, o: "Then %s or %s." % (s, o), allo(lambda p, o: "(%s) or (%s)" % (p, o))),
-        "comma": (lambda s, o: "Then %s, and %s." % (s, o), allo(lambda p, o: "(%s) and (%s)" % (p, o))),
-        "siff": (
-            lambda s, o: "Suppose that %s if and only if %s. Then %s." % (s, o, r),
-            lambda c, p, o: imp(allo(iff)(c, p, o), rm),
-        ),
-        "sonly": (
-            lambda s, o: "Suppose that %s only if %s. Then %s." % (s, o, r),
-            lambda c, p, o: imp(allo(imp)(c, p, o), rm),
-        ),
-        "spost": (
-            lambda s, o: "Suppose that %s if %s. Then %s." % (s, o, r),
-            lambda c, p, o: imp(allo(lambda p, o: imp(o, p))(c, p, o), rm),
-        ),
-        "sand": (
-            lambda s, o: "Suppose that %s and %s. Then %s." % (s, o, r),
-            lambda c, p, o: imp(allo(lambda p, o: "(%s) and (%s)" % (p, o))(c, p, o), rm),
-        ),
-        "ifand": (
-            lambda s, o: "If %s and %s, then %s." % (s, o, r),
-            lambda c, p, o: imp(allo(lambda p, o: "(%s) and (%s)" % (p, o))(c, p, o), rm),
-        ),
-        "such": (
-            lambda s, o: "Then there is an integer $t>b$ such that %s if and only if %s." % (s, o),
-            lambda c, p, o: "any(t>b for t in D) and " + allo(iff)(c, p, o),
-        ),
-        # (what has no meaning: the letter outside of its phrase)
-        "xif": (lambda s, o: "If %s, then %s." % (s, o), None),
-        "xiff": (lambda s, o: "Then %s if and only if %s." % (o, s), None),
-        "xpost": (lambda s, o: "Then %s if %s." % (o, s), None),
-        "xsiff": (lambda s, o: "Suppose that %s if and only if %s. Then %s." % (o, s, r), None),
-        "xsif": (lambda s, o: "Suppose that if %s, then %s. Then %s." % (s, o, r), None),
-        "xsand": (lambda s, o: "Suppose that %s and %s. Then %s." % (o, s, r), None),
-        "xand": (lambda s, o: "Then %s and %s." % (o, s), None),
-        "xifand": (lambda s, o: "If %s and %s, then %s." % (o, s, r), None),
-    }
+SO = [
+    ("every divisor $d$ of $a$", "div(d,a)", "d"),
+    ("every positive divisor $d$ of $a$", "d>0 and div(d,a)", "d"),
+    ("every $x\\in A$", "d in A", "x"),
+    ("each $x\\in A$", "d in A", "x"),
+    ("every element $x$ of $A$", "d in A", "x"),
+    ("every integer $n>a$", "d>a", "n"),
+    ("every $x\\in A$ with $x<4$", "d in A and d<4", "x"),
+    ("every integer $n$", "True", "n"),
+    ("every positive integer $n$", "d>0", "n"),
+    ("each divisor $d$ of $a$", "div(d,a)", "d"),
+]
+allo = lambda f: lambda c, p, o: "all(%s for d in D if %s)" % (f(p, o), c)
+OWN = {
+    "iff": (lambda s, o: "Then %s if and only if %s." % (s, o), allo(iff)),
+    "only": (lambda s, o: "Then %s only if %s." % (s, o), allo(imp)),
+    "post": (lambda s, o: "Then %s if %s." % (s, o), allo(lambda p, o: imp(o, p))),
+    "whenever": (lambda s, o: "Then %s whenever %s." % (s, o), allo(lambda p, o: imp(o, p))),
+    "unless": (lambda s, o: "Then %s unless %s." % (s, o), allo(lambda p, o: "(%s) or (%s)" % (p, o))),
+    "and": (lambda s, o: "Then %s and %s." % (s, o), allo(lambda p, o: "(%s) and (%s)" % (p, o))),
+    "or": (lambda s, o: "Then %s or %s." % (s, o), allo(lambda p, o: "(%s) or (%s)" % (p, o))),
+    "comma": (lambda s, o: "Then %s, and %s." % (s, o), allo(lambda p, o: "(%s) and (%s)" % (p, o))),
+    "siff": (
+        lambda s, o: "Suppose that %s if and only if %s. Then %s." % (s, o, r),
+        lambda c, p, o: imp(allo(iff)(c, p, o), rm),
+    ),
+    "sonly": (
+        lambda s, o: "Suppose that %s only if %s. Then %s." % (s, o, r),
+        lambda c, p, o: imp(allo(imp)(c, p, o), rm),
+    ),
+    "spost": (
+        lambda s, o: "Suppose that %s if %s. Then %s." % (s, o, r),
+        lambda c, p, o: imp(allo(lambda p, o: imp(o, p))(c, p, o), rm),
+    ),
+    "sand": (
+        lambda s, o: "Suppose that %s and %s. Then %s." % (s, o, r),
+        lambda c, p, o: imp(allo(lambda p, o: "(%s) and (%s)" % (p, o))(c, p, o), rm),
+    ),
+    "ifand": (
+        lambda s, o: "If %s and %s, then %s." % (s, o, r),
+        lambda c, p, o: imp(allo(lambda p, o: "(%s) and (%s)" % (p, o))(c, p, o), rm),
+    ),
+    "such": (
+        lambda s, o: "Then there is an integer $t>b$ such that %s if and only if %s." % (s, o),
+        lambda c, p, o: "any(t>b for t in D) and " + allo(iff)(c, p, o),
+    ),
+    # (what has no meaning: the letter outside of its phrase)
+    "xif": (lambda s, o: "If %s, then %s." % (s, o), None),
+    "xiff": (lambda s, o: "Then %s if and only if %s." % (o, s), None),
+    "xpost": (lambda s, o: "Then %s if %s." % (o, s), None),
+    "xsiff": (lambda s, o: "Suppose that %s if and only if %s. Then %s." % (o, s, r), None),
+    "xsif": (lambda s, o: "Suppose that if %s, then %s. Then %s." % (s, o, r), None),
+    "xsand": (lambda s, o: "Suppose that %s and %s. Then %s." % (o, s, r), None),
+    "xand": (lambda s, o: "Then %s and %s." % (o, s), None),
+    "xifand": (lambda s, o: "If %s and %s, then %s." % (o, s, r), None),
+}
 
 
 # ---- the value of a reading in a model
@@ -393,7 +392,7 @@ def judge(meaning, claims):
         return "odd"
 
 
-def test(read, every=1):
-    cases = list(sentences())[::every]
+def test(read, part=slice(None)):
+    cases = list(sentences())[part]
     for (text, me), r in zip(cases, read([c[0] for c in cases])):
         yield (judge(me, r["claims"]) if r["read"] else "unread"), text[len(CTX) :], r["claims"]

@@ -278,8 +278,8 @@ def cases():
         yield text, None
 
 
-def test(read, every=1):
-    chosen = [*cases()][::every]
+def test(read, part=slice(None)):
+    chosen = [*cases()][part]
     texts = sorted({t for text, meaning in chosen for t in (text, meaning) if isinstance(t, str)})
     res = dict(zip(texts, read(texts)))
     for text, meaning in chosen:
