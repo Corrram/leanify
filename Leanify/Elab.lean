@@ -614,6 +614,12 @@ adjective of maps that is meant on a domain (`homomorphism`, `injective`) is abo
   /-- The letters that only an assumption of a result names, in an argument of a function (`x` in `Suppose that $f(x)>0$.`), with the environment and
   the other letters of the assumption (`Compile.openArgument`). -/
   openArguments : List (Nat × Codes × List Codes) := []
+  /-- The letters of the sentence that is read that nothing introduces and that its reading takes for real numbers (`Elab.elementType`). -/
+  lettersMade : List Codes := []
+  /-- In the second reading of a sentence with such letters (`Compile.openLetters`): a type of the article, and the letters that are its elements. -/
+  asElements : Option (Nat × List Codes) := none
+  /-- The letters that this second reading has taken for elements. -/
+  elementsMade : List Codes := []
   deriving Inhabited, Lean.ToExpr
 
 /-- The number of the first term of the sequence `x`: `1` after `Let $(x_n)_{n\ge1}$ be a sequence`, `0` where the text does not say it. -/
@@ -2519,6 +2525,18 @@ def numeralSet : Tm → Option (List Nat)
     | _, _ => none
   | _ => none
 
+/-- The letters as formulas, for a message: `$x$, $y$ and $z$`. -/
+def namedLetters (vs : List Codes) : Codes :=
+  match (vs.map fun v => w!"$" ++ v ++ w!"$").reverse with
+  | [] => []
+  | [q] => q
+  | q :: rest => (rest.reverse.intersperse w!", ").flatten ++ w!" and " ++ q
+
+/-- How the text can introduce the letters `vs` as elements of the type with the name `ty`. -/
+def introduceText (vs : List Codes) (ty : Codes) : Codes :=
+  let xs := (vs.intersperse w!",").flatten ++ w!"\\in " ++ ty.filter (· != 36)
+  w!"(Let $" ++ xs ++ w!"$.; If $" ++ xs ++ w!"$ and …; for all $" ++ xs ++ w!"$)"
+
 /-- A number as an element of the `k`-th type that the article binds: a numeral, where a
 class of the type has it. -/
 def numeralAt (t : Tm) (k : Nat) : M Tm := do
@@ -2529,6 +2547,13 @@ def numeralAt (t : Tm) (k : Nat) : M Tm := do
     let lit := if n ≥ 2 then 2 else n
     let ok := V.numeralClasses.any fun (ns, i) => ns.contains lit && V.givesClass have_ (.tapp (.tcon i) dst)
     if ok then return .numAt n dst
+  -- (a formula with letters that nothing introduces, the product of `If $xy\in H$, …`)
+  let made := (← get).lettersMade.eraseDups.reverse
+  if !made.isEmpty && shift 1 0 t != t then
+    let name ← tyName dst
+    fail E.finding (w!"nothing says what " ++ namedLetters made ++ (if made.length == 1 then w!" is" else w!" are") ++
+      w!", and a number is not an element of " ++ name ++ w!": introduce " ++ (if made.length == 1 then w!"it" else w!"them") ++ w!" first " ++
+      introduceText made name)
   fail E.finding (w!"this number is not an element of " ++ (← tyName dst) ++ w!": a numeral is an element of a type whose class has it ($1$ in a group; $0$, $1$, $2$, … in a ring)")
 
 /-- Whether `s` is a set of numerals where the other side `o` is a set of elements of a type
@@ -3223,6 +3248,21 @@ def aloneDom (vs : List Codes) (dom : MT) : M (MT × Bool) := do
   -- (a letter that nothing explains may be explained by another wording, whose quantifier stands before it)
   if let some why := Math.aloneIssue vs d then fail (if Math.isUnstatedReals d then E.finding else E.final) why
   pure (d, vs.all Math.isIndexLetter)
+
+/-- What letters are that nothing introduces (`x` in `for all $x$`, `for all $x>0$` and `If $x^2=0$, …`): real numbers, `none`; in the second
+reading of a sentence with such letters (`St.asElements`), the elements of a type of the article. Index letters and the letters that the article
+declares have their kind from there. -/
+def elementType (vs : List Codes) : M (Option Nat) := do
+  let st ← get
+  if vs.isEmpty || vs.any (fun v => Math.isIndexLetter v || st.letters.contains v) then return none
+  match st.asElements with
+  | some (k, ws) =>
+    if vs.all ws.contains then
+      set { st with elementsMade := vs ++ st.elementsMade }
+      return some k
+  | none => pure ()
+  set { st with lettersMade := vs.reverse ++ st.lettersMade }
+  return none
 
 /-- Where the terms of a symbol that have a letter in a subscript or as an argument exist. -/
 inductive ValueRange where
@@ -7360,6 +7400,13 @@ def term : Nat → Scope → PF → MT → M (Tm × Ty)
         let st0 ← get
         if let some m := bindLoose (explained sc st0) isAll vs marked body then return ← term f sc pf m
         let (dom, ints) ← aloneDom vs marked
+        -- (in the second reading of a sentence, `for all $x$` is about the elements of a type of the article)
+        if (Math.aloneOf marked).2 && (Math.sharedWith dom).isNone then
+          if let some k ← elementType [v] then
+            let sc' : Scope := (v, .tvar k) :: sc
+            let m ← if Math.isBareDomain dom then pure Tm.tt else (·.1) <$> term f sc' none (boundsOf v dom)
+            let b ← propOf f sc' pf' (.quant isAll rest marked body)
+            return (if isAll then .all (.tvar k) (if m == .tt then b else .imp m b) else .ex (.tvar k) (if m == .tt then b else .and m b), .prop)
         -- (a set of elements of a vocabulary's type, `for all $g\in G$` of a group: the
         -- variable is one of them, not a number)
         -- (`for all $z\in\mathbb{C}$`: the type that the vocabulary's symbol names, every object
