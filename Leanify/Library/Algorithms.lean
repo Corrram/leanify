@@ -51,7 +51,7 @@ def sizeF (name : Phrase) (dom : B → B) (body : B → B) (doc : String) : Noti
 
 def vocab : Vocab where
   consts := List.replicate 9 (.real ⟶ .real)
-  constNames := [w!"B_{#}", w!"I_{#}", w!"M_{#}", w!"\\mathbb{E}Q_{#}", w!"\\max_{#}", w!"\\operatorname{maxmin}_{#}", w!"H_{#}",
+  constNames := [w!"C^{\\mathrm{bin}}_{#}", w!"C^{\\mathrm{ins}}_{#}", w!"M_{#}", w!"\\mathbb{E}Q_{#}", w!"\\max_{#}", w!"\\operatorname{maxmin}_{#}", w!"H_{#}",
     w!"\\#T_{#}", w!"h_{#}"]
   constLean := [w!"Leanify.Algorithms.binarySearchWorst", w!"Leanify.Algorithms.insertionWorst", w!"Leanify.Algorithms.mergeWorst",
     w!"Leanify.Algorithms.quickExpected", w!"Leanify.Algorithms.maxWorst", w!"Leanify.Algorithms.maxMinWorst",

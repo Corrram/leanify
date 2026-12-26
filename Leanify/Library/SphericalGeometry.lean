@@ -51,7 +51,7 @@ def vocab : Vocab where
   consts := [.real ⟶ .real ⟶ .real ⟶ .real ⟶ .real, .real ⟶ .real ⟶ .real, .real ⟶ .real ⟶ .real ⟶ .real ⟶ .real,
     .real ⟶ .real ⟶ .real, .real ⟶ .real ⟶ .real, .real ⟶ .real, .real ⟶ .real ⟶ .real ⟶ .prop]
   constNames := [w!"\\operatorname{ang}", w!"\\operatorname{chord}_{#2}(#1)", w!"\\operatorname{area}_{\\triangle}",
-    w!"\\operatorname{area}(\\mathrm{Cap}_{#1,#2})", w!"\\operatorname{vol}(\\mathrm{Cap}_{#1,#2})", w!"\\Omega",
+    w!"\\operatorname{area}(\\mathrm{Cap}_{#1,#2})", w!"\\operatorname{vol}(\\mathrm{Cap}_{#1,#2})", w!"\\Omega_{\\mathrm{cone}}",
     w!"\\exists\\triangle_{#1,#2,#3}"]
   constLean := [w!"Leanify.SphericalGeometry.centralAngle", w!"Leanify.SphericalGeometry.chord",
     w!"Leanify.SphericalGeometry.triangleArea", w!"Leanify.SphericalGeometry.capArea",
