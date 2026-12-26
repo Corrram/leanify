@@ -614,6 +614,12 @@ adjective of maps that is meant on a domain (`homomorphism`, `injective`) is abo
   /-- The letters that only an assumption of a result names, in an argument of a function (`x` in `Suppose that $f(x)>0$.`), with the environment and
   the other letters of the assumption (`Compile.openArgument`). -/
   openArguments : List (Nat × Codes × List Codes) := []
+  /-- The sequences with first values (`Let $a_0=1$ and $a_n=2a_{n-1}$ for $n\ge1$.`): the definition, the indices of its first values, and the range of
+  the index in its step or its formula (`Compile.recDef`). -/
+  sequences : List (Nat × List Nat × Option Tm) := []
+  /-- The letters of a result that stay bound as the index of a family which it defines (`n` after `For $n\ge1$ let $a_n=\frac1n$.`, `Compile.keepIndex`), with the
+  environment and the definition: they mean every index of the family. -/
+  ofDefs : List (Nat × Codes × Nat) := []
   deriving Inhabited, Lean.ToExpr
 
 /-- The number of the first term of the sequence `x`: `1` after `Let $(x_n)_{n\ge1}$ be a sequence`, `0` where the text does not say it. -/

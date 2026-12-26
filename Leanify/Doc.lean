@@ -10819,6 +10819,202 @@ def localDef (c : SentCtx) : Bool := match c.ctx.kind with
   | .result n => n != w!"definition"
   | _ => true
 
+/-- `t` with `(λ x, b) a` as `b` at `a`, wherever it stands, for λs without a domain (`n` bounds the
+reductions one inside the other). -/
+def betaDeep : Nat → Tm → Tm
+  | 0, t => t
+  | n + 1, .app f x => match betaDeep n f with
+    | .lam _ .tt b => betaDeep n (Tm.subst x 0 b)
+    | f' => .app f' (betaDeep n x)
+  | n + 1, .lam t d b => .lam t (betaDeep n d) (betaDeep n b)
+  | n + 1, .all t b => .all t (betaDeep n b)
+  | n + 1, .ex t b => .ex t (betaDeep n b)
+  | n + 1, .the t b => .the t (betaDeep n b)
+  | n + 1, .and p q => .and (betaDeep n p) (betaDeep n q)
+  | n + 1, .or p q => .or (betaDeep n p) (betaDeep n q)
+  | n + 1, .imp p q => .imp (betaDeep n p) (betaDeep n q)
+  | n + 1, .iff p q => .iff (betaDeep n p) (betaDeep n q)
+  | n + 1, .not p => .not (betaDeep n p)
+  | n + 1, .guard p e => .guard (betaDeep n p) (betaDeep n e)
+  | n + 1, .eq x y => .eq (betaDeep n x) (betaDeep n y)
+  | n + 1, .lt x y => .lt (betaDeep n x) (betaDeep n y)
+  | n + 1, .le x y => .le (betaDeep n x) (betaDeep n y)
+  | n + 1, .add x y => .add (betaDeep n x) (betaDeep n y)
+  | n + 1, .sub x y => .sub (betaDeep n x) (betaDeep n y)
+  | n + 1, .mul x y => .mul (betaDeep n x) (betaDeep n y)
+  | n + 1, .div x y => .div (betaDeep n x) (betaDeep n y)
+  | n + 1, .neg x => .neg (betaDeep n x)
+  | n + 1, .abs x => .abs (betaDeep n x)
+  | n + 1, .powNat x m => .powNat (betaDeep n x) m
+  | n + 1, .cases p v r => .cases (betaDeep n p) (betaDeep n v) (betaDeep n r)
+  | _ + 1, t => t
+
+/-! ### Sequences by first values and a step or a formula
+
+`Let $a_0=1$ and $a_n=2a_{n-1}$ for $n\ge1$.` defines one sequence: its first values, and the others by the step. The first values are symbols of their
+own (`a_0`), which `recDef` joins to the sequence. A step that asks for a value which neither its range nor a first value gives is a finding. -/
+
+/-- The value of an index at numbers for its letters (`n-1` at `n=2`). `none`: the formula has no such value. -/
+def indexAt (vs : List (Codes × Int)) : Nat → MT → Option Int
+  | 0, _ => none
+  | f + 1, m => match m with
+    | .id n => vs.lookup n
+    | .num k => some (Int.ofNat k)
+    | .neg x => (indexAt vs f x).map fun a => -a
+    | .add x y => match indexAt vs f x, indexAt vs f y with
+      | some a, some b => some (a + b)
+      | _, _ => none
+    | .minus x y => match indexAt vs f x, indexAt vs f y with
+      | some a, some b => some (a - b)
+      | _, _ => none
+    | .mul x y => match indexAt vs f x, indexAt vs f y with
+      | some a, some b => some (a * b)
+      | _, _ => none
+    | _ => none
+
+/-- The indices at which the formula `m` uses values of `key` (`a_{n-1}`, `T_{n-1}(x)`; with `family` false the arguments of a function, `f(n-1)`), at the
+numbers `vs` for the letters: of a sum or a product between numbers those of each of its terms, of a definition by cases and of a set none, since these
+have conditions of their own. -/
+def indicesAsked (key : Codes) (family : Bool) : Nat → List (Codes × Int) → MT → List (List (Option Int))
+  | 0, _, _ => []
+  | f + 1, vs, m =>
+    let mine (is : List MT) : List (List (Option Int)) := [is.map (indexAt vs 32)]
+    let inside (vs : List (Codes × Int)) (ms : List MT) : List (List (Option Int)) := ms.flatMap (indicesAsked key family f vs)
+    match m with
+    | .cases _ | .setOf _ _ _ | .setCond _ _ | .image _ _ _ | .mapsto _ _ | .quant _ _ _ _ | .limit _ _ _ => []
+    | .sub (.id k) (.tuple is) => (if family && k == key then mine is else []) ++ inside vs is
+    | .sub (.id k) i => (if family && k == key then mine [i] else []) ++ inside vs [i]
+    | .app (.id k) is => (if !family && k == key then mine is else []) ++ inside vs is
+    | .bigop _ v lo hi b =>
+      let terms : List (List (Option Int)) := match indexAt vs 32 lo, indexAt vs 32 hi with
+        | some a, some c => (List.range (min 24 (c + 1 - a).toNat)).flatMap fun (j : Nat) => inside ((v, a + Int.ofNat j) :: vs) [b]
+        | _, _ => []
+      inside vs [lo, hi] ++ terms
+    | .int lo hi b v => inside vs [lo, hi] ++ inside (vs.filter fun (x : Codes × Int) => x.1 != v) [b]
+    | m => inside vs m.children
+
+/-- The conditions of the range of a letter, one by one. -/
+def rangeParts (p : Option Tm) : List Tm := match p with
+  | some p => (betaDeep 16 (Elab.atLetter p)).conjuncts
+  | none => []
+
+/-- The first number of a range, if it is one of integers that begins with a number (`n\ge2`, `1\le n\le N`). -/
+def firstOfRange (p : Option Tm) : Option Int :=
+  let cs := rangeParts p
+  let int : Bool := cs.any fun c => c == .app (.prim .isInt) (.loc 0) || c == .app (.prim .isNat) (.loc 0)
+  let low (c : Tm) : Option Int := match c with
+    | .le (.num k) (.loc 0) => some (Int.ofNat k)
+    | .lt (.num k) (.loc 0) => some (Int.ofNat k + 1)
+    | .le (.neg (.num k)) (.loc 0) => some (-(Int.ofNat k))
+    | .lt (.neg (.num k)) (.loc 0) => some (1 - Int.ofNat k)
+    | .app (.prim .isNat) (.loc 0) => some 0
+    | _ => none
+  -- (an end above)
+  let other (c : Tm) : Bool := match c with
+    | .app (.prim .isInt) (.loc 0) | .le (.loc 0) _ | .lt (.loc 0) _ => true
+    | _ => false
+  match cs.filterMap low with
+  | [] => none
+  | k :: ks => if int && cs.all fun c => (low c).isSome || other c then some (ks.foldl max k) else none
+
+/-- The index `0` of the name `a_0` of a value of the sequence `a`. -/
+def indexIn (key name : Codes) : Option Nat :=
+  let ds := name.drop (key.length + 1)
+  if !key.isEmpty && name.take (key.length + 1) == key ++ [95] && !ds.isEmpty && ds.all (fun c => 48 ≤ c && c ≤ 57) then
+    some (ds.foldl (fun a c => a * 10 + (c - 48)) 0)
+  else none
+
+/-- The first values that the text has given of the sequence `key` (`a_0`, `T_1(x)`): the index and the symbol of each. -/
+def firstValues (st : St) (key : Codes) : List (Nat × Nat) :=
+  st.globs.zipIdx.filterMap fun (o, j) => if Elab.visibleIn st j && !o.family then (indexIn key o.key).map (·, j) else none
+
+/-- Whether the value at `k` belongs to a sequence with the index range `p` that a formula defines: for a range of integers. Of a family `x_t` with a real
+parameter `$t\in(0,1)$` the values at the ends that the range leaves out do, `x_0` and `x_1`; another `x_2` is a symbol of its own. -/
+def belongs (p : Option Tm) (k : Nat) : Bool := (rangeParts p).any fun c => match c with
+  | .app (.prim .isInt) (.loc 0) | .app (.prim .isNat) (.loc 0) => true
+  | .lt (.num j) (.loc 0) | .lt (.loc 0) (.num j) => j == k
+  | _ => false
+
+/-- An integer as the text writes it. -/
+def intText (k : Int) : Codes := match k with
+  | .ofNat n => (Nat.toDigits 10 n).map Char.toNat
+  | .negSucc n => 45 :: (Nat.toDigits 10 (n + 1)).map Char.toNat
+
+/-- The recursion `rhs` for `key` asks for a value that neither the range of its index nor a first value gives (`Let $a_0=1$. For $n\ge2$ let
+$a_n=2a_{n-1}$.`: `a_1`): the finding about the first such value. `idx`: the letters of the index with their ranges, `firsts`: the indices of the first
+values. -/
+def missingValue (key : Codes) (family : Bool) (idx : List BindInfo) (firsts : List Nat) (rhs : MT) : Option Codes :=
+  let lows : List (Option Int) := idx.map fun b => firstOfRange b.pred
+  let known : List (Codes × Int) := (idx.zip lows).filterMap fun (b, k) => k.map (b.name, ·)
+  let least (k : Int) : Int := firsts.foldl (fun a i => min a (Int.ofNat i)) k
+  let more : Nat := match idx, known with
+    | [_], [(_, k)] => min 12 (k - least k).toNat
+    | _, _ => 0
+  let cases (v : Codes) : Codes := w!"\\begin{cases}…&\\text{if }" ++ v ++ w!"=…,\\\\ …&\\text{otherwise}\\end{cases}"
+  if known.isEmpty then none else
+  (List.range (more + 1)).findSome? fun (t : Nat) =>
+    let vs : List (Codes × Int) := known.map fun (v, k) => (v, k + Int.ofNat t)
+    (indicesAsked key family 64 vs rhs).findSome? fun is =>
+      if is.length != idx.length then none else
+      ((is.zip lows).zip idx).findSome? fun ((i, low), b) => match i, low with
+        | some i, some k =>
+          if !(i < k) || (idx.length == 1 && firsts.any fun j => Int.ofNat j == i) then none else
+          let n := b.name
+          let at_ := w!" at $" ++ n ++ w!"=" ++ intText (k + Int.ofNat t) ++ w!"$"
+          some (if family && idx.length == 1 then
+              w!"the recursion for $" ++ key ++ w!"_" ++ n ++ w!"$ asks" ++ at_ ++ w!" for $" ++ key ++ w!"_{" ++ intText i ++
+                w!"}$, and nothing before it gives this value: give it with the step (Let $" ++ key ++ w!"_{" ++ intText i ++ w!"}=…$ and $" ++ key ++ w!"_" ++ n ++
+                w!"=…$ for $" ++ n ++ w!"\\ge" ++ intText k ++ w!"$.), or begin the range where the values before it are given"
+            else
+              w!"the recursion for $" ++ key ++ w!"$ asks" ++ at_ ++ w!" for a value of $" ++ key ++ w!"$ at $" ++ intText i ++
+                w!"$, which is not in the range of $" ++ n ++ w!"$: let the range begin at the first value, and define $" ++ key ++ w!"$ by cases ($" ++ cases n ++ w!"$)")
+        | _, _ => none
+
+/-- The first values of the sequence `key` with the index letter `index` in the scope `sc`, at the arguments `args` (`T_0(x)`): the index, the value and
+its type. Also those that are variables of the scope (`Let $x_0\in\mathbb{R}$. For $n\ge1$ let $x_n=\frac{x_{n-1}}2$.`). -/
+def firstTerms (sc : Scope) (key index : Codes) (args : List Codes) : M (List (Nat × Tm × Ty)) := do
+  let st ← get
+  let rec arity : Ty → Nat
+    | .fn _ b => arity b + 1
+    | _ => 0
+  -- (a number `T_0` is no first value of functions `T_n`)
+  let given := (firstValues st key).filter fun (_, j) =>
+    ((st.globs[j]?).map fun (g : Glob) => arity g.ty).getD 0 ≥ ((st.implicits.lookup j).getD []).length + args.length
+  let variables : List (Nat × Tm × Ty) := if !args.isEmpty then [] else sc.zipIdx.filterMap fun ((n, t), j) =>
+    if t == .real then (indexIn key n).map fun k => (k, Tm.loc j, t) else none
+  let given := given.filter fun (k, _) => !variables.any (·.1 == k)
+  if let some (k, _) := given.find? fun (_, j) => ((st.implicits.lookup j).getD []).contains index then
+    fail E.finding (w!"the value $" ++ key ++ w!"_" ++ (Nat.toDigits 10 k).map Char.toNat ++ w!"$ is defined here for every $" ++ index ++
+      w!"$: a first value of a sequence stands without the letter of its index (Let $a_0=1$ and $a_n=2a_{n-1}$ for $n\\ge1$.)")
+  let terms ← given.mapM fun (k, j) => do
+    if args.isEmpty && (st.implicits.lookup j).isNone then pure (k, .glob j, ((st.globs[j]?).map fun (g : Glob) => g.ty).getD .real) else
+    let at_ : MT := .sub (.id key) (.num k)
+    let (v, ty) ← term F sc none (if args.isEmpty then at_ else .app at_ (args.map .id))
+    pure (k, v, ty)
+  pure (terms ++ variables)
+
+/-- The range `p` of the index of a sequence together with the indices of its first values. -/
+def withFirsts (firsts : List Nat) (p : Option Tm) : Option Tm :=
+  if firsts.isEmpty then p else p.map fun p =>
+    .lam .real .tt (firsts.foldr (fun k t => Tm.or (.eq (.loc 0) (.num k)) t) (.app (Tm.shift 1 0 p) (.loc 0)))
+
+/-- The finding about a first value `T_0(x)` that is defined on another set than `T_n(x)`. -/
+def functionValuesText (key : Codes) (args : List Codes) : Codes :=
+  let xs := (args.intersperse [44]).flatten
+  if xs.isEmpty then w!"the first values of $" ++ key ++ w!"$ and the formula for the others are not defined in the same way: define them in one sentence (Let $a_0=1$ and $a_n=2a_{n-1}$ for $n\\ge1$.)" else
+  w!"a first value of $" ++ key ++ w!"_n(" ++ xs ++ w!")$ and the formula for the others are not defined for the same $" ++ xs ++
+    w!"$: say in the sentence for which $" ++ xs ++ w!"$ all of them are meant (for $n\\ge1$ and $x\\in D$)"
+
+/-- The first value of a sequence, or of a sequence of functions, that an equation gives (`a_0=1`, `T_1(x)=x`): the letter of the sequence. -/
+def firstEquation : MT → Option Codes
+  | .chain (.sub (.id k) (.num _)) [(.defeq, _)] | .chain (.app (.sub (.id k) (.num _)) _) [(.defeq, _)] => some k
+  | _ => none
+
+/-- The sequence that an equation defines at its index (`a_n=2a_{n-1}`, `T_n(x)=2xT_{n-1}(x)`): its letter, the letter of the index, the right side. -/
+def stepEquation : MT → Option (Codes × Codes × MT)
+  | .chain (.sub (.id k) (.id p)) ((.defeq, rhs) :: _) | .chain (.app (.sub (.id k) (.id p)) _) ((.defeq, rhs) :: _) => some (k, p, rhs)
+  | _ => none
+
 /-- The definition `g` with the arguments `all` and the right-hand side `rhs`, which may
 use the symbol that it defines: `a_n\coloneqq 2a_{n-1}+1`. Such a recursive definition
 describes its function: the one function `F` with `F(x) = e(F, x)` at every point `x`
@@ -10826,16 +11022,48 @@ of the domain (and, so that there is one, `0` elsewhere, where the symbol is nev
 read). That exactly one such function exists is the definedness of the definition; its
 right-hand side is read as it stands, so `a_{n-1}` asks that `n-1` lies in the domain.
 
-The values that a sequence was given before (`Let $a_0\coloneqq 1$`) belong to it: its
-domain is then the stated one together with these indices. -/
-def recDef (g : Glob) (all : List BindInfo) (rhs : MT) : M (Nat × Ty) := do
+The first `front` arguments are variables of the result that the definition uses, its implicit parameters. The values that a sequence was given before
+(`Let $a_0\coloneqq 1$`) belong to it: its domain is then the stated one together with these indices (`firstTerms`). -/
+def recDef (g : Glob) (all : List BindInfo) (rhs : MT) (front : Nat := 0) : M (Nat × Ty) := do
   let sc : Scope := (all.map fun b => (b.name, b.ty)).reverse
   let lams := fun (bs : List BindInfo) (v : Tm) =>
     bs.foldr (fun b t => Tm.lam b.ty (holdsAt b.pred (.loc 0)) t) v
+  let params := (Elab.dropKinds (all.take front)).map fun (b : BindInfo) => b.name
   let st ← get
+  -- (`addGlob` joins two families on their first argument, which is no index here)
+  let older ← Elab.lookupFam g.key
+  if !params.isEmpty && g.family && older.any fun (o : Nat × Glob) => o.2.family then fail E.redefined g.key
+  let n := all.length
+  -- the index of a sequence among the locals, and its first values
+  let ix := n - 1 - front
+  let index : Option BindInfo := if g.family && g.indices == 1 then (all[front]?).filter fun b => b.ty == .real && b.pred.isSome else none
+  let given ← match index with
+    | some b => firstTerms sc g.key b.name ((all.drop (front + 1)).map fun b => b.name)
+    | none => pure []
+  let extended (firsts : List Nat) : List BindInfo :=
+    all.zipIdx.map fun (b, i) => if i == front then { b with pred := withFirsts firsts b.pred } else b
+  let made (i : Nat) (firsts : List Nat) : M Unit := do
+    if !params.isEmpty then modify fun st => { st with implicits := st.implicits ++ [(i, params)] }
+    if !firsts.isEmpty then modify fun st => { st with sequences := (i, firsts, index.bind (·.pred)) :: st.sequences }
   match ← tryCatch (Sum.inl <$> term F sc none rhs) (fun e => pure (Sum.inr e)) with
   | .inl (v, vty) =>
-    let i ← addGlob { g with ty := all.foldr (fun b t => Ty.fn b.ty t) vty, doms := all.map (·.pred) } (lams all v)
+    -- (the values of `a` that a formula for `a_n` names are those of an earlier definition of `a_n` at other indices)
+    if let (some b, some (_, o)) := (index, older) then
+      if o.family then
+        if let some k := firstOfRange b.pred then
+          if (List.range 4).any fun (t : Nat) => (indicesAsked g.key true 64 [(b.name, k + Int.ofNat t)] rhs).any fun is => match is with
+              | [some i] => k ≤ i
+              | _ => false then
+            fail E.finding (w!"the recursion for $" ++ g.key ++ w!"_" ++ b.name ++ w!"$ uses its own values, and an earlier sentence defines $" ++ g.key ++ w!"_" ++ b.name ++
+              w!"$ at other indices: give the first values one by one with the step (Let $" ++ g.key ++ w!"_0=…$ and $" ++ g.key ++ w!"_" ++ b.name ++ w!"=…$ for …), or define $" ++
+              g.key ++ w!"_" ++ b.name ++ w!"$ by cases in one sentence")
+    let firsts := given.filter fun (k, _, ty) => ty == vty && belongs (index.bind (·.pred)) k
+    let all' := extended (firsts.map (·.1))
+    let v := if firsts.isEmpty then v else
+      let dom := Tm.shift ix 0 (holdsAt (index.bind (·.pred)) (.loc 0))
+      firsts.foldr (fun (k, a, _) t => Tm.cases (.eq (.loc ix) (.num k)) a t) (.cases dom v (.undef vty))
+    let i ← addGlob { g with ty := all.foldr (fun b t => Ty.fn b.ty t) vty, doms := all'.map (·.pred) } (lams all' v)
+    made i (firsts.map (·.1))
     pure (i, vty)
   | .inr e =>
     let own := e.code == E.undefined && (e.detail == g.key || e.detail.takeWhile (· != 95) == g.key) && !g.key.isEmpty
@@ -10843,25 +11071,14 @@ def recDef (g : Glob) (all : List BindInfo) (rhs : MT) : M (Nat × Ty) := do
     if all.any (·.ty != .real) then
       fail E.finding (w!"the definition of " ++ g.key ++ w!" uses " ++ g.key ++ w!" itself: a recursive definition has numbers as its arguments")
     set st
-    let n := all.length
-    -- the values given before: `a_0`, `a_1`
-    let bases : List (Nat × Nat) :=
-      if n != 1 || !g.family then [] else
-      st.globs.zipIdx.filterMap fun (o, j) =>
-        let ds := o.key.drop (g.key.length + 1)
-        if visibleIn st j && !o.family && o.ty == .real && (st.implicits.lookup j).isNone &&
-            o.key.take (g.key.length + 1) == g.key ++ [95] && !ds.isEmpty && ds.all (fun c => 48 ≤ c && c ≤ 57) then
-          some (ds.foldl (fun a c => a * 10 + (c - 48)) 0, j)
-        else none
-    let all' : List BindInfo := match all, bases with
-      | [b], _ :: _ =>
-        match b.pred with
-        | some p => [{ b with pred := some (.lam .real .tt
-            (bases.foldr (fun (k, _) t => Tm.or (.eq (.loc 0) (.num k)) t) (.app (Tm.shift 1 0 p) (.loc 0)))) }]
-        | none => all
-      | _, _ => all
+    -- the values given before: `a_0`, `a_1`, `T_0(x)`
+    let bases := given.filter fun (_, _, ty) => ty == Ty.real
+    if let some text := missingValue g.key g.family ((all.drop front).take (if g.family then max g.indices 1 else n)) (bases.map (·.1)) rhs then
+      fail E.finding text
+    let all' := extended (bases.map (·.1))
     let ty := all.foldr (fun b t => Ty.fn b.ty t) Ty.real
     let i ← addGlob { g with ty, doms := all'.map (·.pred) } (lams all' (.undef .real))
+    made i (bases.map (·.1))
     let (v, vty) ← tryCatch (term F sc none rhs) fun e' => do set st; throw e'
     if vty != .real then
       fail E.finding (w!"the definition of " ++ g.key ++ w!" uses " ++ g.key ++ w!" itself: a recursive definition has numbers as its values")
@@ -10871,7 +11088,10 @@ def recDef (g : Glob) (all : List BindInfo) (rhs : MT) : M (Nat × Ty) := do
     let d := dom all
     let d' := dom all'
     let step := if d == .tt then Tm.eq fapp (Tm.abstractGlob i n v) else Tm.imp d (.eq fapp (Tm.abstractGlob i n v))
-    let parts := bases.map (fun (k, j) => Tm.imp (.eq (.loc 0) (.num k)) (.eq fapp (.glob j))) ++ [step] ++
+    -- (the other arguments of a first value `T_0(x)` in their ranges)
+    let others := (all.zipIdx.filter fun (_, k) => k != front).foldr
+      (fun (b, k) t => Tm.mkAnd (Tm.shift (n - 1 - k) 0 (holdsAt b.pred (.loc 0))) t) Tm.tt
+    let parts := bases.map (fun (k, a, _) => Tm.imp (Tm.mkAnd (.eq (.loc ix) (.num k)) others) (.eq fapp a)) ++ [step] ++
       (if d' == .tt then [] else [Tm.imp (.not d') (.eq fapp (.num 0))])
     let inner := parts.foldr Tm.mkAnd Tm.tt
     let body := all.foldr (fun b t => Tm.all b.ty t) inner
@@ -10944,8 +11164,21 @@ where setDefMain (m : MT) : M (List Nat × List Nat) := do
     let sc : Scope := (names.zip ats).reverse ++ [(b.name, b.ty)]
     let (v, vty) ← term F sc none rhs
     let argDoms := naturalPreds (ats.map (·, none)) v
-    let value := Tm.lam b.ty (holdsAt b.pred (.loc 0)) (lamWrapD argDoms v)
-    let i ← addGlob ⟨key, .fn b.ty (tyWrap ats vty), b.pred :: argDoms.map (·.2), family, 1⟩ value
+    -- (`Let $T_0(x)=1$ and $T_n(x)=nx$ for $n\ge1$.`)
+    let given ← if family && !names.isEmpty && b.ty == .real && b.pred.isSome then firstTerms sc key b.name names else pure []
+    let firsts := given.filter fun (k, _, ty) => ty == vty && belongs b.pred k
+    if !firsts.isEmpty then
+      let st ← get
+      let ranged : Bool := (firstValues st key).any fun (_, j) => (st.globs[j]?).any fun (g : Glob) =>
+        (g.doms.drop ((st.implicits.lookup j).getD []).length).any (·.isSome)
+      if ranged || argDoms.any (·.2.isSome) then fail E.finding (functionValuesText key names)
+    let v := if firsts.isEmpty then v else
+      firsts.foldr (fun (k, a, _) t => Tm.cases (.eq (.loc names.length) (.num k)) a t)
+        (.cases (Tm.shift names.length 0 (holdsAt b.pred (.loc 0))) v (.undef vty))
+    let range := withFirsts (firsts.map (·.1)) b.pred
+    let value := Tm.lam b.ty (holdsAt range (.loc 0)) (lamWrapD argDoms v)
+    let i ← addGlob ⟨key, .fn b.ty (tyWrap ats vty), range :: argDoms.map (·.2), family, 1⟩ value
+    if !firsts.isEmpty then modify fun st => { st with sequences := (i, firsts.map (·.1), b.pred) :: st.sequences }
     if !family then modify fun st => { st with implicits := st.implicits ++ [(i, [b.name])] }
     let x : Tm × Ty := (.guard (holdsAt b.pred (.loc 0)) (.app (.glob i) (.loc 0)), vty)
     let sc1 : Scope := [(b.name, b.ty)]
@@ -11125,9 +11358,12 @@ def multiDefs (bs0 : List BindInfo) (defs : List MT) (labels : List Codes) (imp 
       let names ← idx.mapM fun a => match a with | .id n => pure n | _ => fail E.unsupported
       if names != bs.map (·.name) then
         fail E.finding (w!"the subscripts of the family " ++ k ++ w!" are the variables of the binder before it, all of them and in its order (For $r\\in[0,1]$ and $g\\in[-r,r]$, set $C_{r,g}\\coloneqq …$)")
-      let all := imp ++ bs
-      let (i, _) ← recDef { key := k, ty := .real, doms := [], family := true, indices := names.length } all rhs
-      if !(Elab.dropKinds imp).isEmpty then modify fun st => { st with implicits := st.implicits ++ [(i, (Elab.dropKinds imp).map (·.name))] }
+      let (i, _) ← recDef { key := k, ty := .real, doms := [], family := true, indices := names.length } (imp ++ bs) rhs imp.length
+      ds := ds ++ [i]
+    -- `Let $c>0$. For every integer $n\ge1$, set $a_n\coloneqq cn$.`: a sequence that uses variables of the result
+    | .chain (.sub (.id k) (.id p)) [(.defeq, rhs)] =>
+      if bs.map (·.name) != [p] then fail E.unsupported
+      let (i, _) ← recDef ⟨k, .real, [], true, 1⟩ (imp ++ bs) rhs imp.length
       ds := ds ++ [i]
     -- `For every integer $n\ge1$ and every real number $c>0$, set $P_{n,c}(x)\coloneqq e$`: a
     -- family with the first variables of the binder as its subscripts, of functions of the
@@ -11146,11 +11382,12 @@ def multiDefs (bs0 : List BindInfo) (defs : List MT) (labels : List Codes) (imp 
           let (v, vty) ← term F ((argNames.zip ats).reverse ++ scopeOf front) none rhs
           let argDoms := naturalPreds (ats.map (·, none)) v
           let value := front.foldr (fun b t => Tm.lam b.ty (holdsAt b.pred (.loc 0)) t) (lamWrapD argDoms v)
-          addGlob ⟨k, front.foldr (fun b t => Ty.fn b.ty t) (tyWrap ats vty), front.map (·.pred) ++ argDoms.map (·.2), true, names.length⟩ value
+          let i ← addGlob ⟨k, front.foldr (fun b t => Ty.fn b.ty t) (tyWrap ats vty), front.map (·.pred) ++ argDoms.map (·.2), true, names.length⟩ value
+          if !(Elab.dropKinds imp).isEmpty then modify fun st => { st with implicits := st.implicits ++ [(i, (Elab.dropKinds imp).map (·.name))] }
+          pure i
         else do
           if argNames != rest.map (·.name) then fail E.unsupported
-          pure (← recDef { key := k, ty := .real, doms := [], family := true, indices := names.length } (imp ++ bs) rhs).1
-      if !(Elab.dropKinds imp).isEmpty then modify fun st => { st with implicits := st.implicits ++ [(i, (Elab.dropKinds imp).map (·.name))] }
+          pure (← recDef { key := k, ty := .real, doms := [], family := true, indices := names.length } (imp ++ bs) rhs imp.length).1
       ds := ds ++ [i]
     -- `For $s\in[0,1]$ and $u,v\in[0,1]$, set $S_s(u,v)\coloneqq e$`: a family, indexed by
     -- the first variable, of functions of the others. Inside a result or a proof, the
@@ -11160,17 +11397,13 @@ def multiDefs (bs0 : List BindInfo) (defs : List MT) (labels : List Codes) (imp 
         if bs.head?.map (·.name) == some p then
           let names ← args.mapM fun a => match a with | .id n => pure n | _ => fail E.unsupported
           if names != (bs.drop 1).map (·.name) then fail E.unsupported
-          let all := imp ++ bs
-          let (i, _) ← recDef ⟨k, .real, [], true, 1⟩ all rhs
-          if !(Elab.dropKinds imp).isEmpty then modify fun st => { st with implicits := st.implicits ++ [(i, (Elab.dropKinds imp).map (·.name))] }
+          let (i, _) ← recDef ⟨k, .real, [], true, 1⟩ (imp ++ bs) rhs imp.length
           ds := ds ++ [i]
           continue
       let names ← args.mapM fun a => match a with | .id n => pure n | _ => fail E.unsupported
       if names != bs.map (·.name) then fail E.unsupported
       let some key := Elab.symKey h | fail E.unsupported
-      let all := imp ++ bs
-      let (i, _) ← recDef ⟨key, .real, [], false, 1⟩ all rhs
-      if !(Elab.dropKinds imp).isEmpty then modify fun st => { st with implicits := st.implicits ++ [(i, (Elab.dropKinds imp).map (·.name))] }
+      let (i, _) ← recDef ⟨key, .real, [], false, 1⟩ (imp ++ bs) rhs imp.length
       modify fun st => { st with params := st.params ++ [(i, names)] }
       ds := ds ++ [i]
     | _ => fail E.unsupported
@@ -13115,36 +13348,6 @@ def givenValue (b : BindInfo) : Option Tm := do
     some (.lam a .tt (.lam a2 .tt (← free 2 r)))
   | _ => none
   free 0 v
-
-/-- `t` with `(λ x, b) a` as `b` at `a`, wherever it stands, for λs without a domain (`n` bounds the
-reductions one inside the other). -/
-def betaDeep : Nat → Tm → Tm
-  | 0, t => t
-  | n + 1, .app f x => match betaDeep n f with
-    | .lam _ .tt b => betaDeep n (Tm.subst x 0 b)
-    | f' => .app f' (betaDeep n x)
-  | n + 1, .lam t d b => .lam t (betaDeep n d) (betaDeep n b)
-  | n + 1, .all t b => .all t (betaDeep n b)
-  | n + 1, .ex t b => .ex t (betaDeep n b)
-  | n + 1, .the t b => .the t (betaDeep n b)
-  | n + 1, .and p q => .and (betaDeep n p) (betaDeep n q)
-  | n + 1, .or p q => .or (betaDeep n p) (betaDeep n q)
-  | n + 1, .imp p q => .imp (betaDeep n p) (betaDeep n q)
-  | n + 1, .iff p q => .iff (betaDeep n p) (betaDeep n q)
-  | n + 1, .not p => .not (betaDeep n p)
-  | n + 1, .guard p e => .guard (betaDeep n p) (betaDeep n e)
-  | n + 1, .eq x y => .eq (betaDeep n x) (betaDeep n y)
-  | n + 1, .lt x y => .lt (betaDeep n x) (betaDeep n y)
-  | n + 1, .le x y => .le (betaDeep n x) (betaDeep n y)
-  | n + 1, .add x y => .add (betaDeep n x) (betaDeep n y)
-  | n + 1, .sub x y => .sub (betaDeep n x) (betaDeep n y)
-  | n + 1, .mul x y => .mul (betaDeep n x) (betaDeep n y)
-  | n + 1, .div x y => .div (betaDeep n x) (betaDeep n y)
-  | n + 1, .neg x => .neg (betaDeep n x)
-  | n + 1, .abs x => .abs (betaDeep n x)
-  | n + 1, .powNat x m => .powNat (betaDeep n x) m
-  | n + 1, .cases p v r => .cases (betaDeep n p) (betaDeep n v) (betaDeep n r)
-  | _ + 1, t => t
 
 /-- `A NP $x$ is called [a] NAME of [a NP] $y$ if COND.`: a notion of two objects, the
 subject `x` and the object `y` after the preposition (a noun phrase with its letter, or a
@@ -17934,6 +18137,275 @@ def conditionClause : NotionCond → NotionCond
   | .formula (.liff a b) [] => .clause (.scoped (.liff a b) [] none none)
   | cond => cond
 
+/-- The letter of the index of the family that an equation defines (`n` in `$a_n\coloneqq …$`, `$T_n(x)\coloneqq …$`, `$a_n^+\coloneqq …$`). -/
+def indexLetter (m : MT) : Option Codes := match m with
+  | .chain (.app h _) _ | .chain h _ => (familyKey h).map (·.2)
+  | _ => none
+
+/-- The range of the index of the family `i`, behind its implicit parameters. -/
+def indexRange (st : St) (i : Nat) : Option Tm :=
+  ((st.globs[i]?).bind fun (g : Glob) => (g.doms.drop ((st.implicits.lookup i).getD []).length).head?).join
+
+/-- In the statement of a result, the index of a family that it defines stays bound in its later sentences and in its proof (`For $t\in[0,1]$, let
+$Q_t(u,v)\coloneqq …$. Then $Q_t$ is a copula.`), with the whole range of the definition, the indices of the first values of a sequence included.
+`bis`: the letters of the sentence, `made`: the definitions that its equations `defs` made. -/
+def keepIndex (c : SentCtx) (bis : List BindInfo) (defs : List MT) (made : List Nat) : M Unit := do
+  if !(c.ctx.kind matches .result _) then return
+  let st ← get
+  let of : List (Codes × Nat) := if made.length != defs.length then [] else (defs.zip made).filterMap fun (m, i) => (indexLetter m).map (·, i)
+  let keep := (bis.filter fun b => defs.any fun m => indexLetter m == some b.name).map fun b =>
+    match ((of.filter (·.1 == b.name)).getLast?).bind fun (_, i) => indexRange st i with
+    | some p => if Tm.shift 1 0 p == p then { b with pred := some p } else b
+    | none => b
+  let vs := keep.map (·.name)
+  unless keep.isEmpty do
+    modify fun (st : St) => { st with
+      envBinders := keep ++ st.envBinders.filter (fun (x : BindInfo) => !vs.contains x.name)
+      ofDefs := (of.filter fun (v, _) => vs.contains v).reverse.map (fun (v, i) => (st.curEnv, v, i)) ++
+        st.ofDefs.filter fun (e, v, _) => !(e == st.curEnv && vs.contains v) }
+
+/-- The first values of a sequence belong to it (`recDef`, `setDefMain`). `some`: the finding about a definition `i` by the equation `m` for which they
+do not, since the sequence is defined in another way than they are. -/
+def loseFirst (st : St) (m : MT) (i : Nat) : Option Codes :=
+  let args : List Codes := match m with
+    | .chain (.app _ as) _ => as.filterMap fun a => match a with | .id x => some x | _ => none
+    | _ => []
+  let rec behind : Nat → Ty → Ty
+    | n + 1, .fn _ b => behind n b
+    | _, t => t
+  match stepEquation m, st.globs[i]? with
+  | some (k, _, _), some g =>
+    let front := ((st.implicits.lookup i).getD []).length
+    let number : Bool := match behind front g.ty with | .fn .real _ => true | _ => false
+    if !g.family || !number || (indexRange st i).isNone || (st.sequences.lookup i).isSome then none else
+    if (firstValues st k).any fun (n, j) => belongs (indexRange st i) n && (st.globs[j]?).any fun (o : Glob) =>
+        behind (((st.implicits.lookup j).getD []).length + args.length) o.ty == behind (front + 1 + args.length) g.ty then
+      some (functionValuesText k args)
+    else none
+  | _, _ => none
+
+/-- Definitions with a range (`For $v\in[0,s]$ and $w\in[0,1-s]$, set $g_v(w)\coloneqq…$`). Inside a result or a proof, the variables of the result that
+they use (`s`) are implicit parameters. -/
+def rangedDefs (c : SentCtx) (bd : Bind) (defs : List MT) (labels : List Codes) : M (List Nat × List Nat) := do
+  let st ← get
+  let env := st.envBinders
+  let maths := defs ++ (match bd with
+    | .every _ d => [d]
+    | .many bs => bs.filterMap fun b => match b with | .every _ d => some d | _ => none
+    | _ => [])
+  -- a variable of the result (it shadows a definition of the same name)
+  let used := (maths.flatMap fun m => freeIds 64 [] m ++ subKeys 64 m).eraseDups.filter fun n => env.any (·.name == n)
+  let used := used ++ lawIds st maths (maths.flatMap fun m => freeIds 64 [] m)
+  let around (used : List Codes) : M (List BindInfo × List BindInfo) := do
+    let imp := if c.ctx.kind == .text then [] else usedBinders env used (fun _ => true) (standing := true)
+    let bis ← match bd with
+      | .many bs => bindersInfos (bs.map id) imp
+      | .every vs d => bindersInfos [.every vs d] imp
+      | bd => binderInfos bd
+    let binderNames := bis.map (·.name)
+    pure (bis, imp.filter fun b => !binderNames.contains b.name)
+  let (bis, imp) ← around used
+  -- (`Let $c>0$. Let $a_0=c$ and $a_n=2a_{n-1}$ for $n\ge1$.`, `Let $x_0\in\mathbb{R}$. For $n\ge1$ let $x_n=\frac{x_{n-1}}2$.`: the variables of the
+  -- first values of a sequence are its parameters)
+  let first := (defs.filterMap stepEquation).flatMap fun (k, p, rhs) =>
+    let range := (bis.find? (·.name == p)).bind (·.pred)
+    let mine (n : Nat) : Bool := (subBases 64 rhs).contains k || belongs range n
+    (((firstValues st k).filter fun (n, _) => mine n).flatMap fun (_, j) => (st.implicits.lookup j).getD []) ++
+      (env.filter fun b => b.ty == .real && (indexIn k b.name).any mine).map (·.name)
+  let more := (first.filter fun v => env.any (·.name == v) && !imp.any (·.name == v)).eraseDups
+  let (bis, imp) ← if more.isEmpty || c.ctx.kind == .text then pure (bis, imp) else do
+    set st
+    around (used ++ more)
+  -- `For $b\in(0,\frac12)$ and $x\in(1-b,1]$, set $z_-(x)\coloneqq…$`: the first variables
+  -- of the binder that no defined symbol shows are implicit parameters of the
+  -- definitions, supplied from the scope where the symbols are used
+  let shown := (defs.flatMap fun m => match m with
+    | .chain l _ => freeIds 64 [] l ++ subKeys 64 l
+    | _ => []).eraseDups
+  let hidden := bis.takeWhile fun b => !shown.contains b.name
+  let (bis, imp) :=
+    if !hidden.isEmpty && hidden.length < bis.length &&
+        (bis.drop hidden.length).all (fun b => shown.contains b.name)
+    then (bis.drop hidden.length, imp ++ hidden) else (bis, imp)
+  let res ← match bis with
+    | [bi] => if imp.isEmpty then constDefs c (some bi) defs labels else multiDefs bis defs labels imp
+    | _ :: _ :: _ => multiDefs bis defs labels imp
+    | [] => fail E.finding w!"`On $D$, put …`: a definition under `On $D$` is a function of a variable of $D$; name it (For $x\\in D$, set $f(x)\\coloneqq …$)"
+  let st ← get
+  if res.1.length == defs.length then
+    if let some text := (defs.zip res.1).findSome? fun (m, i) => loseFirst st m i then fail E.finding text
+  -- a function or a family defined inside a result or a proof is local to it, like a
+  -- constant defined there (`localDef`: not in a definition environment)
+  if localDef c then
+    modify fun st => { st with locals := st.locals ++
+      (res.1.filter fun i => (st.locals.lookup i).isNone).map fun i => (i, c.ctx.env) }
+  keepIndex c bis defs res.1
+  pure res
+
+/-- The family `h` (`old`, with the letter `k` and indices of the type `t`) with the value `v` at one further index `e`, which is the term `et`: `addGlob`
+joins it to the family on its domain. `doms`: the domains of the other arguments. The index that the definition of the family has left bound gets the
+new range. -/
+def extendFamily (k : Codes) (h : Nat) (old : Glob) (t : Ty) (e : MT) (et : Tm) (doms : List (Option Tm)) (v : Tm) : M Nat := do
+  let p := Tm.lam t .tt (.eq (.loc 0) (shift 1 0 et))
+  let i ← addGlob ⟨k, old.ty, some p :: doms, true, 1⟩ (Tm.lam t (.app (shift 1 0 p) (.loc 0)) (shift 1 0 v))
+  if old.family then
+    modify fun st =>
+      let before := (st.sequences.lookup h).getD ([], indexRange st h)
+      let own := (st.ofDefs.filter fun (e, _, d) => d == h && (e == st.curEnv || st.curProved == some e)).map (·.2.1)
+      { st with
+        sequences := match e with
+          | .num j => if t == .real then (i, j :: before.1, before.2) :: st.sequences else st.sequences
+          | _ => st.sequences
+        locals := match st.locals.lookup h with
+          | some l => st.locals ++ [(i, l)]
+          | none => st.locals
+        envBinders := st.envBinders.map fun b => if own.contains b.name && b.pred == indexRange st h then { b with pred := indexRange st i } else b
+        ofDefs := st.ofDefs.map fun (e, v, d) => (e, v, if d == h then i else d) }
+  pure i
+
+/-- The finding about a value `$a_0=c$` that stands behind the definition of the others, where one of them uses a letter that is bound before it. -/
+def valueBehindText (k : Codes) : Codes :=
+  w!"this value of $" ++ k ++ w!"$ stands behind the definition of the others, and one of them uses a letter that is bound before it: give it in the same sentence, before the others (Let $" ++
+    k ++ w!"_0=c$ and $" ++ k ++ w!"_n=…$ for $n\\ge1$.)"
+
+/-- One definition without a range at an index of a family that the article has defined (`We set $B_{1/2}\coloneqq A_{1/2}$.`, `Let $a_0=5$.` after `For
+$n\ge1$ let $a_n=\frac1n$.`, `Let $T_0(x)=1$.`): the family at one further index. `alone`: the sentence defines nothing else. `none`: no family has it. -/
+def atIndex (c : SentCtx) (alone : Bool) (m : MT) : M (Option Nat) := do
+  let some (k, e, args, rhs) := (match m with
+      | .chain (.sub (.id k) e) [(.defeq, rhs)] => some (k, e, ([] : List MT), rhs)
+      | .chain (.app (.sub (.id k) (.num j)) args) [(.defeq, rhs)] => some (k, .num j, args, rhs)
+      | _ => none : Option (Codes × MT × List MT × MT)) | return none
+  if !(freeIds 64 [] e).isEmpty then return none
+  let some (h, old) ← Elab.lookupFam k | return none
+  let .fn t cod := old.ty | return none
+  let st ← get
+  let names := args.filterMap fun a => match a with | .id n => some n | _ => none
+  -- (one of several constants, `Let $x_1=0$ and $x_2=2$.` beside `x_t` for `t\in(0,1)`, and a function `T_0(x)`: only where it belongs to the family)
+  let mine : Bool := old.family && t == .real && (match e with | .num j => belongs (indexRange st h) j | _ => false)
+  if !(alone && args.isEmpty || mine) then return none
+  if !args.isEmpty && (names.length != args.length || !(cod matches .fn _ _)) then return none
+  let scope : List BindInfo := match c.ctx.kind with
+    | .text => st.fixedAt c.ctx.sec
+    | _ => st.envBinders
+  let ids := (freeIds 64 [] rhs ++ seqBases scope rhs ++ subKeys 64 rhs).filter (!names.contains ·)
+  if old.family && (!((st.implicits.lookup h).getD []).isEmpty || (ids ++ implicitVars st ids).any fun n => scope.any (·.name == n)) then
+    fail E.finding (valueBehindText k)
+  let (et, ety) ← term F [] none e
+  let et ← Elab.coerce et ety t
+  let ats := names.map fun _ => Ty.real
+  let (rt, rty) ← term F (names.zip ats).reverse none rhs
+  if args.isEmpty then return some (← extendFamily k h old t e et (old.doms.drop 1) (← Elab.coerce rt rty cod))
+  let doms := naturalPreds (ats.map (·, none)) rt
+  if tyWrap ats rty != cod then return none
+  if (doms.map (·.2) ++ old.doms.drop 1).any (·.isSome) then fail E.finding (functionValuesText k names)
+  pure (some (← extendFamily k h old t e et (old.doms.drop 1) (lamWrapD doms rt)))
+
+/-- The first value that the equation `m` has defined under a range of its argument (`For $x\in\mathbb{R}$ let $T_0(x)=1$.`: the definition `i`), of a family of functions
+that the article has defined before: the family with it. -/
+def joinFirst (m : MT) (i : Nat) : M (List Nat) := do
+  let some k := firstEquation m | return []
+  let some j := (match m with | .chain (.app (.sub _ (.num j)) _) _ => some j | _ => none : Option Nat) | return []
+  let some (h, old) ← Elab.lookupFam k | return []
+  let st ← get
+  let some g := st.globs[i]? | return []
+  if !(old.family && old.ty == .fn .real g.ty && belongs (indexRange st h) j) then return []
+  if !((st.implicits.lookup h).getD []).isEmpty || !((st.implicits.lookup i).getD []).isEmpty then fail E.finding (valueBehindText k)
+  if g.doms != old.doms.drop 1 then fail E.finding (functionValuesText k (match m with
+    | .chain (.app _ as) _ => as.filterMap fun a => match a with | .id x => some x | _ => none
+    | _ => []))
+  pure [← extendFamily k h old .real (.num j) (.num j) g.doms (.glob i)]
+
+/-- Definitions without a range (`Let $a_0=1$.`). `more`: the sentence has other definitions. -/
+def plainDefs (c : SentCtx) (defs : List MT) (labels : List Codes) (more : Bool := false) : M (List Nat × List Nat) := do
+  let mut ds : List Nat := []
+  let mut cs : List Nat := []
+  for m in defs do
+    let (d, k) ← match ← atIndex c (!more && defs.length == 1) m with
+      | some i => pure ([i], [])
+      | none => constDefs c none [m] []
+    ds := ds ++ d
+    cs := cs ++ k
+  addLabels labels cs true
+  pure (ds, cs)
+
+/-- A binder with only those of its letters that are in `vs`. -/
+def onlyLetters (vs : List Codes) : Bind → Bind
+  | .every us d => .every (us.filter vs.contains) d
+  | .many bs => .many (bs.filterMap fun b => match b with
+    | .every us d => if us.any vs.contains then some (.every (us.filter vs.contains) d) else none
+    | b => if (lettersOfBind b).any vs.contains then some b else none)
+  | b => b
+
+/-- The symbols that the right side of a definition names. -/
+def symbolsOf (m : MT) : List Codes := match m with
+  | .chain _ rs => rs.flatMap fun (_, r) => freeIds 64 [] r ++ subBases 64 r ++ subKeys 64 r
+  | _ => []
+
+/-- The symbols that an equation defines: its whole name, and the letter of a family. -/
+def definedBy (m : MT) : List Codes := match m with
+  | .chain (.app h _) _ | .chain h _ => ((familyKey h).map (·.1)).toList ++ (symKey h).toList
+  | _ => []
+
+/-- Definitions with a range behind them or before them. The range belongs to the equations that have its letters. Where one of the others is the first
+value of a sequence (`Let $a_0=1$ and $a_n=2a_{n-1}$ for $n\ge1$.`, `$T_0(x)=1$`), the others are made first and without the letter of the index, so that
+the first values belong to the sequence (`recDef`). -/
+def sequenceDefs (c : SentCtx) (bd : Bind) (defs : List MT) (labels : List Codes) : M (List Nat × List Nat) := do
+  let st ← get
+  let letters := bindNames st (st.envBinders.map (·.name)) [bd]
+  let steps := (defs.filterMap stepEquation).filter fun (_, p, _) => letters.contains p
+  let family (k : Codes) : Bool := st.globs.zipIdx.any fun (g, i) => g.family && g.key == k && Elab.visibleIn st i
+  let firstOf (m : MT) : Option Codes := (firstEquation m).filter fun k => steps.any (·.1 == k) || family k
+  let named (m : MT) : List Codes := letters.filter (freeIds 64 [] m).contains
+  if letters.isEmpty || !(defs.any fun m => (firstOf m).isSome) then return ← rangedDefs c bd defs labels
+  if defs.all fun m => (named m).isEmpty then
+    fail E.finding (w!"no equation of this sentence has a letter of its range: say the range of the letter that they name, or leave it out")
+  let index := (steps.map (·.2.1)).eraseDups
+  if let some (k, p) := defs.findSome? fun m => (firstOf m).bind fun k => ((named m).find? index.contains).map (k, ·) then
+    fail E.finding (w!"a first value of the sequence $" ++ k ++ w!"_" ++ p ++ w!"$ names $" ++ p ++ w!"$, the letter of the range: give it without this letter (Let $a_0=1$ and $a_n=2a_{n-1}$ for $n\\ge1$.)")
+  -- the equations without the letter of the index, before the others unless they use what one of these defines
+  let (early, late) : List MT × List MT := defs.foldl (fun (r : List MT × List MT) (m : MT) =>
+    let own : Bool := (named m).isEmpty || ((firstOf m).isSome && !(named m).any index.contains)
+    if own && !((symbolsOf m).any fun n => r.2.any fun m' => (definedBy m').contains n) then (r.1 ++ [m], r.2) else (r.1, r.2 ++ [m])) ([], [])
+  let mut ds : List Nat := []
+  let mut cs : List Nat := []
+  for m in early do
+    let (d, k) ← if (named m).isEmpty then plainDefs c [m] [] (more := true) else rangedDefs c (onlyLetters (named m) bd) [m] []
+    let joined ← if (named m).isEmpty || steps.any (fun x => firstOf m == some x.1) then pure [] else
+      match d with | [i] => joinFirst m i | _ => pure []
+    ds := ds ++ d ++ joined
+    cs := cs ++ k
+  let groups : List (Bool × List MT) := late.foldl (fun (gs : List (Bool × List MT)) (m : MT) =>
+    let plain := (named m).isEmpty
+    match gs.getLast? with
+    | some (p, ms) => if p == plain then gs.dropLast ++ [(p, ms ++ [m])] else gs ++ [(plain, [m])]
+    | none => [(plain, [m])]) []
+  for (plain, ms) in groups do
+    let (d, k) ← if plain then plainDefs c ms [] (more := true) else rangedDefs c bd ms []
+    ds := ds ++ d
+    cs := cs ++ k
+  addLabels labels cs true
+  pure (ds, cs)
+
+/-- The parts of a sentence, with the first values of a recursion before its step (`Let $a_n=2a_{n-1}$ for $n\ge1$ and let $a_0=1$.`), unless they use what
+the parts between define: the step is about them (`recDef`). -/
+def firstValuesFirst {α : Type} (parts : List (α × Sent)) : List (α × Sent) :=
+  parts.foldl (fun (out : List (α × Sent)) (p : α × Sent) =>
+    let ms : List MT := match p.2 with
+      | .constDefs none ms _ => ms
+      | _ => []
+    let keys := ms.filterMap firstEquation
+    let stepOf (q : α × Sent) : Bool := match q.2 with
+      | .constDefs (some _) ds _ => ds.any fun m => match stepEquation m with
+        | some (k, _, rhs) => keys.contains k && (subBases 64 rhs).contains k
+        | none => false
+      | _ => false
+    let before := out.takeWhile fun q => !stepOf q
+    let behind := out.drop before.length
+    let made : List Codes := behind.flatMap fun q => match q.2 with
+      | .constDefs _ ds _ => ds.flatMap definedBy
+      | _ => []
+    if ms.isEmpty || keys.length != ms.length || behind.isEmpty || (ms.flatMap symbolsOf).any made.contains then out ++ [p] else before ++ [p] ++ behind) []
+
 /-- Compile one sentence: definitions and claims, or a reason it has none. -/
 def sentence (c : SentCtx) (s : Sent) : M (List Nat × List Nat) := do
   match s with
@@ -17952,79 +18424,8 @@ def sentence (c : SentCtx) (s : Sent) : M (List Nat × List Nat) := do
     pure (rs.flatMap (·.1), rs.flatMap (·.2))
   | .constDefs b defs labels => do
     match b with
-    | some bd => do
-      -- inside a result or a proof (`For $v\in[0,s]$ and $w\in[0,1-s]$, set $g_v(w)\coloneqq…$`
-      -- with `s` bound by the result), the variables it uses are implicit parameters
-      let env := (← get).envBinders
-      let maths := defs ++ (match bd with
-        | .every _ d => [d]
-        | .many bs => bs.filterMap fun b => match b with | .every _ d => some d | _ => none
-        | _ => [])
-      -- a variable of the result (it shadows a definition of the same name)
-      let used := (maths.flatMap fun m => freeIds 64 [] m ++ subKeys 64 m).eraseDups.filter fun n => env.any (·.name == n)
-      let used := used ++ lawIds (← get) maths (maths.flatMap fun m => freeIds 64 [] m)
-      let imp := if c.ctx.kind == .text then [] else usedBinders env used (fun _ => true) (standing := true)
-      let bis ← match bd with
-        | .many bs => bindersInfos (bs.map id) imp
-        | .every vs d => bindersInfos [.every vs d] imp
-        | bd => binderInfos bd
-      let binderNames := bis.map (·.name)
-      let imp := imp.filter fun b => !binderNames.contains b.name
-      -- `For $b\in(0,\frac12)$ and $x\in(1-b,1]$, set $z_-(x)\coloneqq…$`: the first variables
-      -- of the binder that no defined symbol shows are implicit parameters of the
-      -- definitions, supplied from the scope where the symbols are used
-      let shown := (defs.flatMap fun m => match m with
-        | .chain l _ => freeIds 64 [] l ++ subKeys 64 l
-        | _ => []).eraseDups
-      let hidden := bis.takeWhile fun b => !shown.contains b.name
-      let (bis, imp) :=
-        if !hidden.isEmpty && hidden.length < bis.length &&
-            (bis.drop hidden.length).all (fun b => shown.contains b.name)
-        then (bis.drop hidden.length, imp ++ hidden) else (bis, imp)
-      let res ← match bis with
-        | [bi] => if imp.isEmpty then constDefs c (some bi) defs labels else multiDefs bis defs labels imp
-        | _ :: _ :: _ => multiDefs bis defs labels imp
-        | [] => fail E.finding w!"`On $D$, put …`: a definition under `On $D$` is a function of a variable of $D$; name it (For $x\\in D$, set $f(x)\\coloneqq …$)"
-      -- a function or a family defined inside a result or a proof is local to it, like a
-      -- constant defined there (`localDef`: not in a definition environment)
-      if localDef c then
-        modify fun st => { st with locals := st.locals ++
-          (res.1.filter fun i => (st.locals.lookup i).isNone).map fun i => (i, c.ctx.env) }
-      -- in the statement of a result, the parameter of a family it defines stays bound in
-      -- its later sentences and its proof (`For $t\in[0,1]$, let $Q_t(u,v)\coloneqq …$.
-      -- Then $Q_t$ is a copula.`)
-      if c.ctx.kind matches .result _ then
-        let idx := defs.filterMap fun m => match m with
-          | .chain (.app h _) _ | .chain h _ => match h with
-            | .sub (.id _) (.id p) => some p
-            | _ => (familyKey h).map (·.2)
-          | _ => none
-        let keep := bis.filter fun b => idx.contains b.name
-        unless keep.isEmpty do
-          modify fun st => { st with envBinders := keep ++ st.envBinders.filter fun x => !(keep.any (·.name == x.name)) }
-      pure res
-    | none =>
-      -- `We set $B_{1/2}\coloneqq A_{1/2}$.` for a family `B` of the article: the family at
-      -- one further parameter (`addGlob` joins it to the family on its domain)
-      let atPoint : Option (Codes × MT × MT) := match defs with
-        | [.chain (.sub (.id k) e) [(.defeq, rhs)]] => if (freeIds 64 [] e).isEmpty then some (k, e, rhs) else none
-        | _ => none
-      match atPoint with
-      | some (k, e, rhs) =>
-        match ← Elab.lookupFam k with
-        | some (_, old) =>
-          match old.ty with
-          | .fn t cod => do
-            let (et, ety) ← term F [] none e
-            let et ← Elab.coerce et ety t
-            let (rt, rty) ← term F [] none rhs
-            let rt ← Elab.coerce rt rty cod
-            let p := Tm.lam t .tt (.eq (.loc 0) (shift 1 0 et))
-            let i ← addGlob ⟨k, old.ty, some p :: old.doms.drop 1, true, 1⟩ (Tm.lam t (.app (shift 1 0 p) (.loc 0)) (shift 1 0 rt))
-            pure ([i], [])
-          | _ => constDefs c none defs labels
-        | none => constDefs c none defs labels
-      | none => constDefs c none defs labels
+    | some bd => sequenceDefs c bd defs labels
+    | none => plainDefs c defs labels
   | .defByFamily b sg pieces labels => do
     let [bi] ← binderInfos b | fail E.unsupported
     defByFamily c bi sg pieces labels
@@ -20727,7 +21128,7 @@ def compileAttempt (useFixed : Bool) (envs : List (Codes × Nat)) (c : CState) (
       let n0 := st0.templates.length
       let mut ds : List Nat := []
       let mut cs : List Nat := []
-      for (p, sn) in parts do
+      for (p, sn) in Compile.firstValuesFirst parts do
         let newT := (← get).templates.drop n0
         let (p, sn) := if newT.isEmpty || Notation.declares p.toks then (p, sn) else
           let names := (st0.envBinders ++ st0.fixed.map (·.2)).map fun (b : BindInfo) => b.name
