@@ -329,6 +329,10 @@ structure ItemState where
   renewed : List (Nat × Codes × Option BindInfo) := []
   boundIn : List (Nat × Codes) := []
   ofText : List Codes := []
+  /-- In front of the item: the letters with two ranges, those that stay bound as the index of a definition, and the arguments that only an assumption names (`St`). -/
+  twofold : List (Nat × Codes × Nat) := []
+  ofDefs : List (Nat × Codes × Nat) := []
+  openArguments : List (Nat × Codes × List Codes) := []
   /-- In front of the item: the letters in force there, and the number of the definitions so far. -/
   names : List Codes := []
   globs : Nat := 0

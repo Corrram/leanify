@@ -21001,7 +21001,8 @@ def _root_.Leanify.St.beginItem (st : St) (e sent i : Nat) : St :=
   let now : ItemState := { item := i, env := e, sent, binders := st.envBinders, loose := st.openBinders, hyps := st.envHyps, seqs := st.seqs,
                            opened := st.opened.filter (·.env == e), said := st.said.filter (·.env == e), conds := st.lastConds.filter (·.1 == e),
                            renewed := st.renewed.filter (·.1 == e), boundIn := st.boundIn.filter (·.1 == e), ofText := st.ofText,
-                           names, globs := st.globs.length }
+                           twofold := st.twofold.filter (·.1 == e), ofDefs := st.ofDefs.filter (·.1 == e),
+                           openArguments := st.openArguments.filter (·.1 == e), names, globs := st.globs.length }
   { (st.sayAlso e (itemEnv i false) names) with itemStates := now :: st.itemStates }
 
 /-- The item that began at `now` has ended. -/
@@ -21027,7 +21028,10 @@ def _root_.Leanify.St.endItem (st : St) (now : ItemState) : St :=
     lastConds := now.conds ++ st.lastConds.filter (·.1 != e)
     renewed := now.renewed ++ st.renewed.filter (·.1 != e)
     boundIn := now.boundIn ++ st.boundIn.filter (·.1 != e)
-    twofold := st.twofold.filter fun t => !(t.1 == e && now.sent ≤ t.2.2)
+    ambiguous := st.ambiguous.filter fun t => !(t.1 == e && now.sent ≤ t.2.2)
+    twofold := now.twofold ++ st.twofold.filter (·.1 != e)
+    ofDefs := now.ofDefs ++ st.ofDefs.filter (·.1 != e)
+    openArguments := now.openArguments ++ st.openArguments.filter (·.1 != e)
     ofText := now.ofText
     -- (a place where no sentence stands)
     locals := defs.map (·, 1000000000) ++ st.locals
