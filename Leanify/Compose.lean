@@ -922,6 +922,25 @@ def beSuch (is : Items) : Option (Items × Items) := do
   if ((is.take i).drop v).any (·.isIn [[44], [59], w!"and", w!"or", w!"but", w!"if", w!"iff", w!"when", w!"whenever", w!"unless", w!"for"]) || !has [w!"or"] r then none
   some (is.take i, r)
 
+/-- `Suppose that $x$ is a real number such that $x>1$ or $x<0$.` about a new letter: `Let $x$ be a real number such that $x>1$ or $x<0$.` `known`: the letters in force, about
+which it is an assumption. -/
+def introduced (known : List Codes) (toks : List PTok) : List PTok :=
+  let body := sentenceBody toks
+  let is := items body
+  let head := is.takeWhile (·.isIn [w!"suppose", w!"assume", w!"we", w!"now", w!"that", w!"further", w!"furthermore", w!"also", w!"moreover", w!"next", [44]])
+  if !has [w!"suppose", w!"assume"] head then toks else
+  let r := is.drop head.length
+  match beSuch r with
+  | none => toks
+  | some (a, _) =>
+    let subj := a.takeWhile fun i => !i.isIn [w!"is", w!"are"]
+    let np := a.drop (subj.length + 1)
+    let plural : Bool := (a[subj.length]?).any (·.isIn [w!"are"])
+    let ms := subj.filterMap fun i => match i with | .mt ts => some ts | _ => none
+    let new (ts : List PTok) : Bool := match singles ts with | some vs => !vs.any known.contains | none => false
+    if ms.isEmpty || !ms.all new || !(plural || np.head?.any (·.isIn [w!"a", w!"an"])) then toks else
+    flat (say (posOf is) ph!"let" ++ subj ++ say (posOf r) ph!"be" ++ np ++ r.drop a.length) ++ toks.drop body.length
+
 /-- The alternatives that `or` joins. -/
 def disjuncts : Nat → Clause → List Clause
   | 0, c => [c]
@@ -1584,6 +1603,15 @@ def notionCut (is : Items) : Option (Items × Items) := do
   let links := Natural.iffWords ++ Natural.conditionWords
   let i ← (List.range is.length).find? fun i => i ≥ start && (after links (is.drop i)).any startsStatement
   let r ← after links (is.drop i)
+  some (is.take (is.length - r.length), r)
+
+/-- The words between the object of `By a NAME we mean a NP $x$ such that A.` and its condition (`Grammar.rels`). -/
+def nounLinks : List (List Codes) := conditionLinks ++ [ph!"so that", ph!"having", ph!"that satisfies", ph!"which satisfies", ph!"where"]
+
+/-- A definition of a noun, cut behind the word before its condition: `By a good number we mean a real number $x$ such that`, and `$x>0$ and $x<1$, or $x=-2$`. -/
+def nounCut (is : Items) : Option (Items × Items) := do
+  let i ← (List.range is.length).find? fun i => i > 0 && (after nounLinks (is.drop i)).any startsStatement
+  let r ← after nounLinks (is.drop i)
   some (is.take (is.length - r.length), r)
 
 /-- The definition of a notion with the clause `c` in place of the mark (`markItem`) that stands for its condition. -/

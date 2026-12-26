@@ -5303,7 +5303,8 @@ def productTerm (T : Scope → PF → MT → M (Tm × Ty)) (sc : Scope) (pf : PF
       fail E.finding w!"an operation symbol next to another one, or in a sum, does not say which is applied first: write parentheses, $(x\\star y)\\star z$ or $x\\star(y\\star z)$"
   | .sup (.app (.id h) [a]) e =>
     -- (`\mathbb{E}(X-Y)^2`: the square of the expectation, or the expectation of the square. With one letter in the parentheses it is the first)
-    let one : Bool := isSingle a || (match a with | .hat _ => true | _ => false)
+    -- (`\mathbb{E}(X\mid Y)^2`: what stands in the parentheses is no term that has a square)
+    let one : Bool := isSingle a || (match a with | .hat _ => true | .chain _ ((.dvd, _) :: _) => true | _ => false)
     if !one && [w!"E", w!"\\mathbb{E}", w!"\\operatorname{E}", w!"\\mathrm{E}", w!"Var", w!"var", w!"\\mathbb{V}", w!"\\operatorname{Var}", w!"\\mathrm{Var}"].contains h then
       if (lookupLocal sc h).isNone && (← lookupGlob h).isNone && (← get).vocab.methods.any (·.op == .fn w!"@at") then
         let digits (n : Nat) : Codes := (Nat.toDigits 10 n).map Char.toNat
@@ -5313,6 +5314,10 @@ def productTerm (T : Scope → PF → MT → M (Tm × Ty)) (sc : Scope) (pf : PF
           | .id [43] => w!"+"
           | .id [45] => w!"-"
           | _ => w!"p"
+        if [w!"Var", w!"var", w!"\\mathbb{V}", w!"\\operatorname{Var}", w!"\\mathrm{Var}"].contains h then
+          let h := if h.head? == some 92 then h else w!"\\operatorname{" ++ h ++ w!"}"
+          fail E.finding (w!"the exponent behind $" ++ h ++ w!"(…)$ can belong to the value or to the term in the parentheses: write $" ++ h ++ w!"((…)^" ++ p ++
+            w!")$ or $(" ++ h ++ w!"(…))^" ++ p ++ w!"$")
         fail E.finding (w!"the exponent behind $" ++ h ++ w!"(…)$ can belong to the value or to the term in the parentheses: write $" ++ h ++ w!"[(…)^" ++ p ++
           w!"]$ or $(" ++ h ++ w!"[…])^" ++ p ++ w!"$")
   | .app (.id h) [_, _] =>
