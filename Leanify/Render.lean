@@ -842,7 +842,7 @@ partial def Tm.texCore (cs gs : PrintNames) (ls : List String) (t : Tm) : String
   | .app (.app (.prim .min) x) y => "\\min\\{" ++ text x ++ "," ++ text y ++ "\\}"
   | .app (.app (.prim .max) x) y => "\\max\\{" ++ text x ++ "," ++ text y ++ "\\}"
   | .app (.app (.app (.app (.prim .hasDerivWithin) f) s) x) d =>
-      "(" ++ arg f ++ ")'(" ++ text x ++ ")=" ++ text d ++ "\\text{ within }" ++ text s
+      "(" ++ arg f ++ ")'(" ++ text x ++ ")=" ++ wrap 1 d ++ "\\text{ within }" ++ text s
   -- a property of a function on a domain: `continuous(f) on {x : …}`
   | .app (.app (.prim .continuousOn) f) (.lam ty d body) => onDomain .continuousOn f (.lam ty d body)
   | .app (.app (.prim .concaveOn) f) (.lam ty d body) => onDomain .concaveOn f (.lam ty d body)
@@ -853,8 +853,8 @@ partial def Tm.texCore (cs gs : PrintNames) (ls : List String) (t : Tm) : String
       let v := gs.var ls.length
       let ends : Option (String × String) := match s with
         | .lam _ _ .tt => some ("-\\infty", "\\infty")
-        | .lam _ _ (.le (.loc 0) c) => some ("-\\infty", c.texCore cs gs (v :: ls))
-        | .lam _ _ (.le a (.loc 0)) => some (a.texCore cs gs (v :: ls), "\\infty")
+        | .lam _ _ (.le (.loc 0) c) => if Compile.occursLoc 0 c then none else some ("-\\infty", c.texCore cs gs (v :: ls))
+        | .lam _ _ (.le a (.loc 0)) => if Compile.occursLoc 0 a then none else some (a.texCore cs gs (v :: ls), "\\infty")
         | _ => none
       (match ends, s with
         | some (a, b), _ => "\\int_{" ++ a ++ "}^{" ++ b ++ "}"
@@ -873,6 +873,7 @@ partial def Tm.texCore (cs gs : PrintNames) (ls : List String) (t : Tm) : String
     | (.loc i, args) => ls.getD i "?" ++ inParens args
     -- a partial derivative of multi-index order at a point: `\partial^{(i,j)}f(x,y)`
     | (.the _ (.app (.app (.prim (.partialMulti n)) F) (.loc 0)), args) =>
+      if Compile.occursLoc 0 F then applied f x else
       let v := gs.var ls.length
       let g := F.texCore cs gs (v :: ls)
       if n < args.length then "\\partial^{(" ++ ",".intercalate ((args.take n).map text) ++ ")}" ++ g ++ inParens (args.drop n)
@@ -880,8 +881,7 @@ partial def Tm.texCore (cs gs : PrintNames) (ls : List String) (t : Tm) : String
     | (h, args) =>
       -- (a guard inside: the application without it)
       let t' := args.foldl Tm.app h
-      if t' != t then text t' else
-      (if f.strength cs gs < 10 || f.openEnd cs gs then "(" ++ text f ++ ")" else text f) ++ "(" ++ arg x ++ ")"
+      if t' != t then text t' else applied f x
   -- a function on the whole of its type, of one or several variables: `(z,s)\mapsto zs` (`Tm.lamVars`)
   | .lam ty .tt b =>
     match t.wholeTypes with
@@ -922,11 +922,13 @@ partial def Tm.texCore (cs gs : PrintNames) (ls : List String) (t : Tm) : String
   | .tt => "\\top"
   -- a finite set: it has a number of elements (the condition of a sum over its elements)
   | .ex .real (.app (.app (.prim .cardIs) s) (.loc 0)) =>
+    if Compile.occursLoc 0 s then thereIs .real (.app (.app (.prim .cardIs) s) (.loc 0)) else
     (match s with
       | .lam _ _ b => let u := gs.var (ls.length + 1); "\\#\\{" ++ u ++ " : " ++ b.texCore cs gs (u :: "" :: ls) ++ "\\}"
       | _ => "\\#" ++ (let x := s.texCore cs gs ("" :: ls); if s.strength cs gs < 10 then "(" ++ x ++ ")" else x)) ++ "<\\infty"
   -- an infinite set: it has no number of elements
-  | .not (.ex .real (.app (.app (.prim .cardIs) (.lam _ _ b)) (.loc 0))) =>
+  | .not (.ex .real (.app (.app (.prim .cardIs) (.lam t d b)) (.loc 0))) =>
+    if Compile.occursLoc 1 b then "\\neg (" ++ thereIs .real (.app (.app (.prim .cardIs) (.lam t d b)) (.loc 0)) ++ ")" else
     let v := gs.var (ls.length + 1)
     "\\#\\{" ++ v ++ " : " ++ b.texCore cs gs (v :: "" :: ls) ++ "\\}=\\infty"
   | .not .tt => "\\bot"
@@ -953,8 +955,7 @@ partial def Tm.texCore (cs gs : PrintNames) (ls : List String) (t : Tm) : String
       let v := gs.var ls.length
       let (h, body) := binderHead cs gs ls (fun ls' u => u.texCore cs gs ls') ty b
       h ++ body.texCore cs gs (v :: ls)
-  | .ex t b => let v := gs.var ls.length
-    "\\exists " ++ v ++ "\\in " ++ t.tex ++ ",\\ " ++ b.texCore cs gs (v :: ls)
+  | .ex t b => thereIs t b
   | .numAt n _ => toString n
   -- a structure of a class on a type: `\operatorname{Group}(G)`
   | .inst c => c.tex
@@ -972,16 +973,19 @@ partial def Tm.texCore (cs gs : PrintNames) (ls : List String) (t : Tm) : String
     "\\inf\\{" ++ v ++ "\\in \\mathbb{R} : " ++ p.texCore cs gs (v :: "\\_" :: ls) ++ "\\}"
   -- a (partial) derivative: `\frac{d}{ds} f(s,y)|_{s=x}`
   | .the .real (.app (.app (.app (.app (.prim .hasDerivWithin) (.lam _ _ body)) (.lam _ _ .tt)) x) (.loc 0)) =>
+    if Compile.occursLoc 1 body || Compile.occursLoc 0 x then described t else
     let z := gs.var ls.length
     let v := gs.var (ls.length + 1)
     "\\tfrac{\\mathrm{d}}{\\mathrm{d}" ++ v ++ "}" ++ derived body (v :: z :: ls) ++
       "\\big|_{" ++ v ++ "=" ++ x.texCore cs gs (z :: ls) ++ "}"
   -- the partial derivatives of every order of `f`
   | .the _ (.app (.app (.prim (.partialMulti _)) f) (.loc 0)) =>
+    if Compile.occursLoc 0 f then described t else
     let v := gs.var ls.length
     "\\partial^{\\bullet}" ++ f.texCore cs gs (v :: ls)
   -- a norm or an integral over `ℝⁿ`
   | .the .real (.app (.app (.prim p) f) (.loc 0)) =>
+    if Compile.occursLoc 0 f then described t else
     let v := gs.var ls.length
     let fs := f.texCore cs gs (v :: ls)
     match p with
@@ -997,13 +1001,22 @@ partial def Tm.texCore (cs gs : PrintNames) (ls : List String) (t : Tm) : String
     | _ => "\\iota " ++ v ++ "\\in \\mathbb{R}.\\ " ++ (Tm.app (.app (.prim p) f) (.loc 0)).texCore cs gs (v :: ls)
   -- a derivative within a domain (one-sided at an end point)
   | .the .real (.app (.app (.app (.app (.prim .hasDerivWithin) (.lam _ _ body)) dom) x) (.loc 0)) =>
+    if Compile.occursLoc 1 body || Compile.occursLoc 0 dom || Compile.occursLoc 0 x then described t else
     let z := gs.var ls.length
     let v := gs.var (ls.length + 1)
     "\\tfrac{\\mathrm{d}}{\\mathrm{d}" ++ v ++ "}" ++ derived body (v :: z :: ls) ++
       "\\big|_{" ++ v ++ "=" ++ x.texCore cs gs (z :: ls) ++ "}^{" ++ (Tm.app (Tm.shift 1 0 dom) (.loc 0)).texCore cs gs (v :: z :: ls) ++ "}"
   | .the .. => described t
 where
-  /-- `the x with P(x)`, `\iota x\in T.\ P(x)`. -/
+  /-- `f` applied to `x`, for a term `f` that is no name. -/
+  applied (f x : Tm) : String :=
+    let s := f.texCore cs gs ls
+    (if f.strength cs gs < 10 || f.openEnd cs gs then "(" ++ s ++ ")" else s) ++ "(" ++ arg x ++ ")"
+  /-- There is an `x` in `T` with `P(x)`, `\exists x\in T,\ P(x)`. -/
+  thereIs (t : Ty) (b : Tm) : String :=
+    let v := gs.var ls.length; "\\exists " ++ v ++ "\\in " ++ t.tex ++ ",\\ " ++ b.texCore cs gs (v :: ls)
+  /-- `the x with P(x)`, `\iota x\in T.\ P(x)`: a description that has no notation of its own, and one in which a part of the notation (the
+  function of the derivative, the set whose elements are counted) mentions `x` itself. -/
   described (t : Tm) : String :=
     match t with
     | .the ty b => let v := gs.var ls.length; "\\iota " ++ v ++ "\\in " ++ ty.tex ++ ".\\ " ++ b.texCore cs gs (v :: ls)
