@@ -39139,8 +39139,17 @@ def compileOneLine (envs : List (Codes × Nat)) (c : CState) (s : Sentence) : CS
         { r with outcomesRev := .failed ⟨E.finding, w!"the text has introduced $" ++ v ++ w!"$ before, and this assumption about it is not read: say it where the letter is introduced (as in `Let $x$ be a real number with $1<x<5$.`), or in each result (`Suppose that $x<5$.`)"⟩ :: r.outcomesRev.drop 1 }
       | none => r
     | _ => r
+  -- (`$\mathbb{N}$ is the set of positive integers, and $1>0$.`, `Let $f$ be a function on $\mathbb{R}_+$, where $\mathbb{R}_+=(0,\infty)$.`: read as a statement about the set that the
+  -- symbol stands for elsewhere, and the sentences behind it would keep that set)
+  let r := if !read r then r else
+    let st : St := { r.st with curEnv := s.ctx.env }
+    match (Marks.otherSets s.toks).find? fun (k, _) => !(st.defines k || st.envBinders.any (·.name == k) || st.fixed.any (·.2.name == k)) with
+    | none => r
+    | some (k, usual) => refuse (w!"this sentence says what $" ++ k ++ w!"$ is, and it is read as a statement about the set that the sign usually stands for (" ++ usual.words ++
+        w!"), not as a definition: say what the sign means in a sentence of its own in the running text (" ++
+        (if k == w!"\\mathbb{R}_+" then w!"Throughout, $\\mathbb{R}_+$ denotes the set of positive real numbers.)" else w!"Throughout, $\\mathbb{N}$ denotes the set of positive integers.)"))
   -- (what a sentence that is not read says of its symbols)
-  let tells : List Marks.Telling := if read r then [] else Marks.withoutZero s.toks ++ if s.toks.any (·.math) then Marks.tellings s.toks else []
+  let tells : List Marks.Telling := if read r then [] else Marks.withoutZero s.toks ++ Marks.setsInPassing s.toks ++ if s.toks.any (·.math) then Marks.tellings s.toks else []
   let r := if tells.isEmpty then r else { r with st := noteUnread s tells (c.standsBehind s) r.st }
   let r := if read r || !s.toks.any (·.math) then r else
     let kind (v : Codes) : Option Ty := match saidSet is v with

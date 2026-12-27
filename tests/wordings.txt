@@ -3834,6 +3834,74 @@ We write $\mathbb{R}_+$ for $(0,\infty)$. \begin{theorem} Let $x\in\mathbb{R}_{\
 \begin{theorem} Let $x\in\mathbb{R}_+^n$. Then $x\ge0$. \end{theorem}
 = \begin{theorem} Let $x\in\mathbb{R}_{\ge0}^n$. Then $x\ge0$. \end{theorem}
 
+# What a symbol for a set of numbers is, said beside another symbol or in passing
+
+$\mathbb{N}$ is the set of positive integers, and $\mathbb{N}_0=\mathbb{N}\cup\{0\}$. \begin{theorem} There is $n\in\mathbb{N}$ with $2n=n$. \end{theorem}
+= We write $\mathbb{N}$ for the set of positive integers. \begin{theorem} There is $n\in\mathbb{N}$ with $2n=n$. \end{theorem}
+
+Here $\mathbb{N}$ is the set of positive integers, and $\mathbb{N}_0=\mathbb{N}\cup\{0\}$. \begin{theorem} There is $n\in\mathbb{N}$ with $2n=n$. \end{theorem}
+= We write $\mathbb{N}$ for the set of positive integers. \begin{theorem} There is $n\in\mathbb{N}$ with $2n=n$. \end{theorem}
+
+Throughout, $\mathbb{N}$ is the set of positive integers, and $\mathbb{N}_0=\mathbb{N}\cup\{0\}$. \begin{theorem} There is $n\in\mathbb{N}_0$ with $2n=n$. \end{theorem}
+= We write $\mathbb{N}$ for the set of positive integers. \begin{theorem} There is $n\in\mathbb{N}_0$ with $2n=n$. \end{theorem}
+
+In this paper, $\mathbb{N}$ is the set of positive integers, and $\mathbb{N}_0=\mathbb{N}\cup\{0\}$. \begin{theorem} There is $n\in\mathbb{N}$ with $2n=n$. \end{theorem}
+= We write $\mathbb{N}$ for the set of positive integers. \begin{theorem} There is $n\in\mathbb{N}$ with $2n=n$. \end{theorem}
+
+$\mathbb{N}_0=\mathbb{N}\cup\{0\}$, and $\mathbb{N}$ is the set of positive integers. \begin{theorem} There is $n\in\mathbb{N}$ with $2n=n$. \end{theorem}
+= We write $\mathbb{N}$ for the set of positive integers. \begin{theorem} There is $n\in\mathbb{N}$ with $2n=n$. \end{theorem}
+
+$\mathbb{N}_0=\mathbb{N}\cup\{0\}$, where $\mathbb{N}$ is the set of positive integers. \begin{theorem} There is $n\in\mathbb{N}$ with $2n=n$. \end{theorem}
+= We write $\mathbb{N}$ for the set of positive integers. \begin{theorem} There is $n\in\mathbb{N}$ with $2n=n$. \end{theorem}
+
+Let $\mathbb{N}=\{1,2,\dots\}$ and $\mathbb{N}_0=\mathbb{N}\cup\{0\}$. \begin{theorem} There is $n\in\mathbb{N}$ with $2n=n$. \end{theorem}
+= We write $\mathbb{N}$ for the set of positive integers. \begin{theorem} There is $n\in\mathbb{N}$ with $2n=n$. \end{theorem}
+
+$\mathbb{N}=\mathbb{Z}_{>0}$. \begin{theorem} There is $n\in\mathbb{N}$ with $2n=n$. \end{theorem}
+= We write $\mathbb{N}$ for the set of positive integers. \begin{theorem} There is $n\in\mathbb{N}$ with $2n=n$. \end{theorem}
+
+$\mathbb{N}=\{n\in\mathbb{Z}:n\ge1\}$. \begin{theorem} There is $n\in\mathbb{N}$ with $2n=n$. \end{theorem}
+= We write $\mathbb{N}$ for the set of positive integers. \begin{theorem} There is $n\in\mathbb{N}$ with $2n=n$. \end{theorem}
+
+Recall that $\mathbb{N}$ is the set of positive integers. \begin{theorem} There is $n\in\mathbb{N}$ with $2n=n$. \end{theorem}
+= We write $\mathbb{N}$ for the set of positive integers. \begin{theorem} There is $n\in\mathbb{N}$ with $2n=n$. \end{theorem}
+
+$\mathbb{R}_+=(0,\infty)$. \begin{theorem} There is $x\in\mathbb{R}_+$ with $2x=x$. \end{theorem}
+= We write $\mathbb{R}_+$ for $(0,\infty)$. \begin{theorem} There is $x\in\mathbb{R}_+$ with $2x=x$. \end{theorem}
+
+$\mathbb{N}$ is the set of positive integers, and $1>0$. \begin{theorem} There is $n\in\mathbb{N}$ with $2n=n$. \end{theorem}
+! read as a statement about the set that the sign usually stands for
+
+$\mathbb{N}$ is the set of positive integers, and $1>0$. \begin{theorem} There is $n\in\mathbb{N}$ with $2n=n$. \end{theorem}
+! a sentence that is not read says what $\mathbb{N}$ means
+
+$\mathbb{N}=\{n\in\mathbb{Z}:n\ge2\}$. \begin{theorem} There is $n\in\mathbb{N}$ with $2n=n$. \end{theorem}
+! read as a statement about the set that the sign usually stands for
+
+$\mathbb{N}$ is the set of positive integers. There is $n\in\mathbb{N}$ with $2n=n$.
+! read as a statement about the set that the sign usually stands for
+
+Let $f\colon\mathbb{R}_+\to\mathbb{R}$ be a function, where $\mathbb{R}_+=(0,\infty)$. Then there is $x\in\mathbb{R}_+$ with $f(x)=x$.
+! read as a statement about the set that the sign usually stands for
+
+Let $x\in\mathbb{R}_+=(0,\infty)$. Then there is $y\in\mathbb{R}_+$ with $2y=y$.
+! a sentence that is not read says what $\mathbb{R}_+$ means
+
+Suppose that $\mathbb{R}_+=(0,\infty)$. Then there is $x\in\mathbb{R}_+$ with $2x=x$.
+! read as a statement about the set that the sign usually stands for
+
+There is $x\in\mathbb{R}_+$ with $2x=x$, where $\mathbb{R}_+=(0,\infty)$.
+~ There is $x\in\mathbb{R}_+$ with $2x=x$.
+
+$\mathbb{N}_0=\mathbb{N}\cup\{0\}$. \begin{theorem} There is $n\in\mathbb{N}$ with $2n=n$. \end{theorem}
+= We have $\mathbb{N}_0=\mathbb{N}\cup\{0\}$. \begin{theorem} There is $n\in\mathbb{N}$ with $2n=n$. \end{theorem}
+
+Let $A,B\subseteq\mathbb{N}$ with $\mathbb{N}=A\cup B$. Then $\mathbb{N}=B\cup A$.
+= Let $A,B\subseteq\mathbb{N}$ with $\mathbb{N}=A\cup B$. Then we have $\mathbb{N}=B\cup A$.
+
+$\mathbb{R}=\mathbb{Q}\cup(\mathbb{R}\setminus\mathbb{Q})$. \begin{theorem} There is $x\in\mathbb{R}$ with $2x=x$. \end{theorem}
+= We have $\mathbb{R}=\mathbb{Q}\cup(\mathbb{R}\setminus\mathbb{Q})$. \begin{theorem} There is $x\in\mathbb{R}$ with $2x=x$. \end{theorem}
+
 # Definitions inside a claim
 
 Let $f(t)=t^2$. The derivative of $f$ is $g(t)\coloneqq2t$.
