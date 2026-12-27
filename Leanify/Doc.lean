@@ -12161,7 +12161,8 @@ def clausePhrases : Nat → Clause → List (List Chunk)
   | 0, _ => []
   | f + 1, c =>
     let ofBind (b : Bind) : List (List Chunk) :=
-      (match b with | .many bs | .hyp (.many bs) => bs | .hyp b => [b] | b => [b]).filterMap fun b => match b with | .noun np => some np | _ => none
+      let bs : List Bind := match b with | .many bs | .hyp (.many bs) => bs | .hyp b => [b] | b => [b]
+      bs.filterMap fun (b : Bind) => match b with | .noun np => some np | _ => none
     match c with
     | .under b c | .thereIs b c => ofBind b ++ clausePhrases f c
     | .everyNP np _ bs => np :: bs.flatMap ofBind
