@@ -216,6 +216,18 @@ inductive TItem where
   | slot (k : Nat)
   deriving DecidableEq, Repr, Lean.ToExpr, Inhabited
 
+/-- A sentence that is not read and that gives a notation another meaning (`Let $s(n)=n^2$ for every wibble $n$.`, `Compile.endNotations`). -/
+structure Ended where
+  /-- The result or proof where it says so (`none`: from there on). -/
+  env : Option Nat
+  /-- The finding for a sentence that uses the notation there. -/
+  message : Codes
+  /-- What it says of the letters in the places of the arguments: the type of the `k`-th one, and the set of which it is an element or (`true`) a
+  subset (`e=\{x,y\}\in E`). The notation keeps its meaning for an argument of another kind (`F` of `Let $F\subseteq E$.`). -/
+  kinds : List (Nat × Ty) := []
+  sets : List (Nat × Bool × List Tok) := []
+  deriving DecidableEq, Repr, Lean.ToExpr, Inhabited
+
 /-- A notation of the article (`We write $\mathbf E[X]$ for …`): formulas matching
 `pat` are read as `repl`, with the arguments put in. -/
 structure Template where
@@ -249,9 +261,8 @@ structure Template where
   /-- The right side is a statement (`if $a<b$`, `for $a-b\in\mathbb{Z}$`, `Compile.statedBy`): a sign between two terms with this meaning is a
   relation. With a number or a set as its meaning it is an operation, also where the sign is an arrow (`We write $a\to b$ for $\max\{b-a,0\}$.`). -/
   states : Bool := false
-  /-- The sentences that are not read and that give the notation another meaning (`Let $s(n)=n^2$ for every wibble $n$.`): the result or proof where they
-  say it (`none`: from there on), and the finding for a sentence that uses the notation there (`Compile.endNotations`). -/
-  ended : List (Option Nat × Codes) := []
+  /-- The sentences that are not read and that give the notation another meaning. -/
+  ended : List Ended := []
   deriving DecidableEq, Repr, Lean.ToExpr, Inhabited
 
 /-- A notation for a symbol between two terms (`We write $x\star y$ for $m(x,y)$.`, `We
@@ -275,7 +286,7 @@ structure SymMacro where
   /-- `Template.settled`. -/
   settled : Bool := false
   /-- `Template.ended`. -/
-  ended : List (Option Nat × Codes) := []
+  ended : List Ended := []
   deriving Repr, Lean.ToExpr, Inhabited
 
 /-- A hypothesis of a result or a proof: `Assume that …`, or the heading of a case. -/
