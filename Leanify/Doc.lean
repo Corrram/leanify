@@ -12207,13 +12207,22 @@ def saysOr : Nat → Tm → Bool
     | .not p | .all _ p | .ex _ p | .lam _ _ p | .guard _ p => saysOr f p
     | _ => false
 
+/-- Whether a formula is a number written with figures alone, `1`, `\frac{-1}2`, `2^{10}-1`. (`\int_0^1F_{\{1,2\}}(s)\,ds` has no letter that varies, and it is none.) -/
+def inFigures : Nat → MT → Bool
+  | 0, _ => false
+  | f + 1, m => match m with
+    | .num _ => true
+    | .neg x => inFigures f x
+    | .add x y | .minus x y | .mul x y | .div x y | .frac x y | .sup x y => inFigures f x && inFigures f y
+    | _ => false
+
 /-- The bounds in figures that a formula writes, `$x<0$`, `$0\le x\le\frac12$`, `$x\in[0,1]$`, as `figureBounds` has them (`none`: a number that is
 written in another way). -/
 def writtenBounds : Nat → MT → List (Bool × Option (Int × Nat) × Bool)
   | 0, _ => []
   | f + 1, m =>
     let bound (below : Bool) (x : MT) (strict : Bool) : List (Bool × Option (Int × Nat) × Bool) :=
-      if (freeIds 64 [] x).isEmpty then [(below, Math.numeralOf x, strict)] else []
+      if inFigures 16 x then [(below, Math.numeralOf x, strict)] else []
     let own := match m with
       | .chain x rest => ((x :: rest.map (·.2)).zip rest).flatMap fun (a, rel, b) => match rel with
         | .lt => bound false b true ++ bound true a true
@@ -12243,7 +12252,7 @@ def writtenIn (cs : List Chunk) : List (Bool × Option (Int × Nat) × Bool) :=
     | .w w, .m ts =>
       if !([w!"than", w!"least", w!"most", w!"above", w!"below", w!"between", w!"and", w!"exceeding"] : List Codes).contains w then [] else
       match Math.parseFormula ts with
-      | some x => if (freeIds 64 [] x).isEmpty then any (Math.numeralOf x) else []
+      | some x => if inFigures 16 x then any (Math.numeralOf x) else []
       | none => []
     | _, _ => []
 
@@ -14294,6 +14303,13 @@ def transposed : Nat → MT → List Codes
     | .sup b (.id [84]) => ((freeIds 64 [] b).head?).toList
     | _ => []) ++ (mtChildren m).flatMap (transposed f)
 
+/-- The names `t` of the coordinates of the derivatives `\partial_tu` in a formula, with repetitions. -/
+def coordinates : Nat → MT → List Codes
+  | 0, _ => []
+  | f + 1, m => (match m with
+    | .sub (.id d) (.id t) => if d == w!"\\partial" then [t] else []
+    | _ => []) ++ (mtChildren m).flatMap (coordinates f)
+
 /-- The letters of a formula that nothing introduces: not the scope `sc`, the running text, the article nor the vocabulary. A sentence that is
 not read may have introduced one of them (`St.unreadHere`). -/
 def newLetters (sc : Scope) (φ : MT) : M (List Codes) := do
@@ -14306,8 +14322,11 @@ def newLetters (sc : Scope) (φ : MT) : M (List Codes) := do
     let b := n.takeWhile (· != 95)
     (b != n && ((match Elab.lookupLocal sc b with | some (_, t) => t != .real | none => false) ||
       st.seqs.any (·.1 == b) || st.infSeqs.any fun (e, k) => k == b && here e)) || st.genericConsts.any fun g => g.base == b
-  let new := (dropBoundIndices st φ (freeIds 64 [] φ)).eraseDups.filter fun n => isLetterName n && !known n && !term n && !constName n &&
-    !vocabName st φ n
+  -- (`\partial_tu=\Delta u`: this `t` is the name of a coordinate, which no phrase introduces)
+  let coords := coordinates 64 φ
+  let ids := freeIds 64 [] φ
+  let new := (dropBoundIndices st φ ids).eraseDups.filter fun n => isLetterName n && !known n && !term n && !constName n &&
+    !vocabName st φ n && (!coords.contains n || coords.count n < ids.count n)
   -- (`Q^T` of a matrix `Q` is its transpose: this `T` is no letter)
   if !new.contains [84] then return new
   let tyOf (k : Codes) : Option Ty := ((Elab.lookupLocal sc k).map (·.2)).orElse fun _ =>
