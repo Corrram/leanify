@@ -18755,7 +18755,7 @@ def notTheOnly (V : Vocab) (ty : Ty) (words : List Chunk) : Option Codes :=
 set of integers less than $n$ for all $n\in A$`. `own`: the letters of a range that belongs to a condition among the words. -/
 def rangeBehind (sc : Scope) (own : List Codes) (said : MT) (np : List Chunk) : M Bool := do
   let st ← get
-  pure (st.rangesBehind.any fun (v, bare) => !own.contains v && !(bare && inForce st v) && !MT.mentions v 64 said &&
+  pure (st.rangesBehind.any fun (v, _) => !own.contains v && !MT.mentions v 64 said &&
     np.any (Grammar.chunkNames v) && sc.any (·.1 == v))
 
 def unclearRange : Codes :=
@@ -18864,6 +18864,9 @@ def partAlone (words : List Chunk) : Bool :=
       | _ => false)
   | _ => false
 
+def notOnlyMemberText : Codes :=
+  w!"`is not the unique member of $A$` can say that another object is the only member of $A$, or that $A$ has other members, or none: write $x\\notin A$, or $A\\ne\\{x\\}$"
+
 /-- `$x$ is the NOUN …`, said of the object `x`, which the text writes as `s`: it is one of the objects that the words describe, and every one of them is `x`.
 `$S$ is the set of NOUNS`: its elements are exactly these objects. `none`: the words name their object by themselves, a notion of the vocabulary (`the
 center of $G$`) or words that only one object can meet, and the sentence says no more than that `x` is it. -/
@@ -18871,6 +18874,7 @@ def theNoun (defining neg : Bool) (sc : Scope) (x : Tm × Ty) (s : MT) (np : Lis
   let some rest := kw [w!"the"] np | return none
   -- (a type is said to have the structure, `$G$ is the trivial group`)
   if let (.lam (.tvar _) .tt .tt, .fn (.tvar _) .prop) := x then return none
+  if neg && wordsOf (rest.take 2) == [w!"unique", w!"member"] then fail E.stop notOnlyMemberText
   let st0 ← get
   let V := st0.vocab
   -- (`the center of $G$` is a name of the vocabulary; so is `the set of integers`, and `set of integers` a noun)
@@ -19578,6 +19582,7 @@ def clauseTm (c : SentCtx) (sc : Scope) (onVar : Option BindInfo) (lastRhs : Opt
       if let w :: rest@(_ :: _) := ph then
         if w == w!"not" then
           set st0
+          if rest.map Grammar.lower == [w!"the", w!"unique", w!"member"] then fail E.stop notOnlyMemberText
           return .not (← clauseTm c sc onVar lastRhs (.pred s rest o))
       -- (`… is the reciprocal of $x$`, `… is the reciprocal of the determinant of $A$`: the value
       -- of a notion, also of a notion's value)
@@ -19592,7 +19597,7 @@ def clauseTm (c : SentCtx) (sc : Scope) (onVar : Option BindInfo) (lastRhs : Opt
       let r ← tryCatch (some <$> term F sc none outer) fun _ => pure none
       let some (v, vty) := r | do set st0; throw e
       if vty != st.2 || !(vty == .real || Elab.isBase vty) then do set st0; throw e
-      pure (Tm.eq st.1 v)
+      pure ((Elab.isOnlyMember st (v, vty)).getD (Tm.eq st.1 v))
   | .onlyWith s noun conds var => do
     let some ni := lookupWords (← get).nouns noun | fail E.noun ((noun.intersperse [32]).flatten)
     let (st, sty) ← subjectTm sc s
@@ -28005,6 +28010,8 @@ def compileAttempt (useFixed : Bool) (envs : List (Codes × Nat)) (c : CState) (
         { st0 with resultEnvs := (s.ctx.label, s.ctx.env) :: st0.resultEnvs } else st0
     | _ => st0
   let st0 := { st0 with varDoms := st0.varDoms.filter (·.1 != 0) }
+  -- (`… for $n>2$`: a condition, if `n` is known before the sentence)
+  let st0 := { st0 with rangesBehind := st0.rangesBehind.filter fun (v, bare) => !(bare && Compile.inForce st0 v) }
   let ps := match s.ctx.kind with
     | .proof => if c.proofs.any (·.env == s.ctx.env) then c.proofs
       else c.proofs ++ [({ env := s.ctx.env, proves := s.ctx.proves, steps := [], cites := [], complete := true } : ProofInfo)]

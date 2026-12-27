@@ -5375,21 +5375,22 @@ def wholeLineArgs (mem : Scope → Tm × Ty → MT → M Tm) (sc : Scope) (p : P
   if ds.isEmpty || (atPoint && nearPoint p && ds.all isOpenCond) || (limitFar p).any (fun below => ds.all fun d => holdsFar below (betaDeep 64 d)) then return
   fail E.stop (wholeLineText [shownPhrase p])
 
-/-- Whether a condition on the function `loc k` says that its values are integers: `$f\colon\mathbb{N}\to\mathbb{Z}$`, `a sequence of integers`. -/
-def integerValues : Nat → Tm → Bool
-  | k, .and p q => integerValues k p || integerValues k q
-  | k, .all _ p => integerValues (k + 1) p
-  | k, .imp _ p => integerValues k p
-  | k, .app (.prim .isInt) (.app (.loc i) _) | k, .app (.prim .isNat) (.app (.loc i) _) => i == k
+/-- Whether a condition on the function `loc k` says in which set its values lie, other than an interval: `$f\colon\mathbb{N}\to\mathbb{Z}$`, `a sequence of integers`,
+`$f\colon\mathbb{N}\to\{0,1\}$`. -/
+def valuesInSet : Nat → Tm → Bool
+  | k, .and p q => valuesInSet k p || valuesInSet k q
+  | k, .all _ p => valuesInSet (k + 1) p
+  | k, .imp _ p => valuesInSet k p
+  | k, .app _ (.app (.loc i) _) | k, .or (.eq (.app (.loc i) _) _) _ => i == k
   | _, _ => false
 
 /-- Whether the text gives the number `t` as a real one, of which nothing says that it is an integer: a letter that it introduces as a real number
-(`realByText`), a value of a function whose values it does not call integers, a fraction, `\pi`, and a sum, a difference or a product with such a number. -/
+(`realByText`), a value of a function of whose values it says no more than bounds, a fraction, `\pi`, and a sum, a difference or a product with such a number. -/
 def realTerm (st : St) (sc : Scope) : Tm → Bool
   | .loc i => (sc[i]?).any fun (n, t) => t == .real && realByText st n
   | .app (.loc i) _ => (sc[i]?).any fun (n, t) => t == .fn .real .real &&
       ((st.newBinders.reverse.find? (·.name == n)).orElse fun _ => st.envBinders.find? (·.name == n)).any fun b => match b.pred with
-        | some (.lam _ _ p) => !integerValues 0 p
+        | some (.lam _ _ p) => !valuesInSet 0 (betaDeep 64 p)
         | _ => true
   | .div _ _ => true
   | .add a b | .sub a b | .mul a b => realTerm st sc a || realTerm st sc b
