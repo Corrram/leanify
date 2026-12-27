@@ -3870,6 +3870,7 @@ Let $a$ be a real number and let $A$ and $S$ be sets of real numbers. For every 
 ! what stands in front of the first statement still holds for it
 
 Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. For $0<v<1$ we have $f(v)\ge0$, and $f$ is nonincreasing on $(0,1)$, with $f(v)=1$ for $v\le\frac12$.
+= Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. For $0<v<1$ we have $f(v)\ge0$. For $0<v<1$, $f$ is nonincreasing on $(0,1)$. For $0<v<1$, if $v\le\frac12$, then $f(v)=1$.
 ~ Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. For $0<v<1$ we have $f(v)\ge0$. For $v\le\frac12$, $f$ is nonincreasing on $(0,1)$ and $f(v)=1$.
 
 Let $x>0$. Then $x^3>0$, with $x^3\ge1$ if $x\ge1$.
@@ -4869,3 +4870,99 @@ Let $n\ge5$ be an integer. Let $(a_n)$ be a sequence of real numbers. Suppose th
 
 Let $x$ be a real number and let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Suppose that $f(x+1)=f(x)$ for $x\ge5$. Then $f(8)=f(7)$.
 ! is one number here
+
+
+# An implication behind a list, a range behind the second of two statements, and `with` between two statements
+
+Let $x$ and $y$ be real numbers. Then $x>0$, $y>0$ implies $xy>0$.
+! the implication may be about the last statement alone or about both
+
+Let $x$ and $y$ be real numbers. Then $x>0$, $x<9$, $y>0$ implies $xy>0$.
+! the implication may be about the last statement alone or about both
+
+Let $x$ and $y$ be real numbers. Then $x>0$, $y>0\implies xy>0$.
+! the implication may be about the last statement alone or about both
+
+Let $x$ and $y$ be real numbers. Then \[ x>0,\qquad y>0\quad\text{implies}\quad xy>0. \]
+! the implication may be about the last statement alone or about both
+
+Let $x$ and $y$ be real numbers. Then \[ x>0,\qquad y>0\implies xy>0. \]
+! the implication may be about the last statement alone or about both
+
+A real number $x$ is called good if $x>0$, $x<9$ implies $x<1$.
+! the implication may be about the last statement alone or about both
+
+Let $x$ and $y$ be real numbers such that $x>0$, $y>0$ implies $xy>0$. Then $x>-1$.
+! the implication may be about the last statement alone or about both
+
+Let $x$ and $y$ be real numbers. Then $x>0$, $y>0$ implies $xy>0$, and $y^2\ge0$.
+! the implication may be about the last statement alone or about both
+
+Let $x$ and $y$ be real numbers. Then \[ x^2\ge0;\qquad y>0\quad\text{implies}\quad y^2>0. \]
+= Let $x$ and $y$ be real numbers. Then $x^2\ge0$. If $y>0$, then $y^2>0$.
+
+Let $x$ and $y$ be real numbers. Then $x^2\ge0$, and $y>0$ implies $y^2>0$.
+= Let $x$ and $y$ be real numbers. Then $x^2\ge0$. If $y>0$, then $y^2>0$.
+
+Let $x$ and $y$ be real numbers. Then $x>0\implies x^2>0$, $y>0\implies y^2>0$.
+= Let $x$ and $y$ be real numbers. If $x>0$, then $x^2>0$. If $y>0$, then $y^2>0$.
+
+Let $x$ be a real number. Then $x^2\ge0$, $x^2=0$ if and only if $x=0$.
+= Let $x$ be a real number. Then $x^2\ge0$. Then $x^2=0$ if and only if $x=0$.
+
+Not every divisor of $n$, where $n$ is a prime, is even.
+! come first, for the whole sentence
+
+Not all divisors of $n$, where $n$ is a prime, are even.
+! come first, for the whole sentence
+
+No divisor of $n$, where $n$ is an odd integer, is even.
+= For every odd integer $n$, no divisor of $n$ is even.
+
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Then $f$ is increasing or $f$ is decreasing on $[0,1]$.
+! the set at the end may belong to both statements or to the last one alone
+
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Then $f$ is increasing and is convex on $[0,1]$.
+! the set at the end may belong to both statements or to the last one alone
+
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Then $f$ is bounded and attains its maximum on $[0,1]$.
+! the set at the end may belong to both statements or to the last one alone
+
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Then $f$ is even and $f$ is increasing on $[0,1]$.
+= Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Then $f$ is even. Then $f$ is increasing on $[0,1]$.
+
+Let $f\colon[0,1]\to\mathbb{R}$ be a function. Then $f$ is increasing or $f$ is decreasing on $[0,1]$.
+= Let $f\colon[0,1]\to\mathbb{R}$ be a function. Then $f$ is increasing on $[0,1]$ or $f$ is decreasing on $[0,1]$.
+
+Let $m$ and $n$ be integers that are divisible by $6$. Then $m+n$ is even.
+= Let $m$ and $n$ be integers. Suppose that $m$ is divisible by $6$ and $n$ is divisible by $6$. Then $m+n$ is even.
+
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. For $0<v<1$ we have $f(v)\ge0$, with $f(v)=0$ for $v\ge\frac12$.
+= Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. For $0<v<1$ we have $f(v)\ge0$. For $0<v<1$, if $v\ge\frac12$, then $f(v)=0$.
+
+Let $x$ be a real number. Then $x^2\ge0$, with $x^2>0$ if $x\ne0$.
+= Let $x$ be a real number. Then $x^2\ge0$. If $x\ne0$, then $x^2>0$.
+
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Then $f(v)\ge0$ for $0<v<1$, with $f(v)=0$ if and only if $v\ge\frac12$.
+= Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. For $0<v<1$ we have $f(v)\ge0$. For $0<v<1$, $f(v)=0$ if and only if $v\ge\frac12$.
+
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Then $f(v)\ge0$ for $0<v<1$, with $f(v)=0$ for $v\ge\frac12$.
+! the words do not say which range or condition the statement before `, with` has
+
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Then $f(x)\ge0$, with $f(x)=0$ for $x\ge1$.
+! the words do not say which range or condition the statement before `, with` has
+
+Let $n$ be an integer. Then $n^2>9$ if $n>3$, with $n^2>16$ for $n>4$.
+! the words do not say which range or condition the statement before `, with` has
+
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. If $0<v<1$, then $f(v)\ge0$, with $f(v)=0$ for $v\ge\frac12$.
+! the words do not say which range or condition the statement before `, with` has
+
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Then $f(x)>0$ for $x>0$, with $x<3$.
+! what stands behind `, with` is a condition on $x$
+
+Let $n$ be an integer. Then $n$ is even if $n=2k$, with $k\in\mathbb{Z}$.
+! what stands behind `, with` is a condition on $k$
+
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Then $f(x)>0$ if $x>0$, with $f(x)>1$ if and only if $x>1$.
+= Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. If $x>0$, then $f(x)>0$. For $x>0$, $f(x)>1$ if and only if $x>1$.

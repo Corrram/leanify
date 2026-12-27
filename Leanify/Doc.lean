@@ -15621,6 +15621,8 @@ def rangeOverCondition (sc : Scope) (toks : List PTok) : M (Except Codes (List P
   -- (`If $a>2$, then $A$, and $B$ for every $a>1$`: the condition introduces the letter itself, and the range is one of the last statement. Behind a semicolon
   -- it stands in a sentence of its own)
   if (Natural.unclearFront [] true toks).isSome || (Natural.has [[59]] a && Natural.namesItself cond v) then return .ok toks
+  -- (`If $0<v<1$, then $A$, with $B$ for $v\ge\frac12$`: the range is not one of `A`, `Compose.withBehindIf`)
+  if (Natural.cutLast [[[44], w!"with"]] a).isSome then return .ok toks
   -- (`If $a>2$, then …, and for every $a>1$ we have …`: the range of another statement, which stands behind it)
   if (List.range q.length).any fun i => i > 0 && (((q[i]?).any (·.isIn [w!"we", w!"there", w!"it", w!"one"]) && Natural.startsClause (q.drop i)) ||
       ((q[i]?).any (·.key == [44]) && Natural.startsClause (q.drop (i + 1)))) then return .ok toks
