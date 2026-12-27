@@ -1045,6 +1045,24 @@ Let $x$ be a real number. Then the blob $x$ is at least $0$.
 Let $x$ be a real number. Then the function $x$ is at least $0$.
 ! is not such an object
 
+Let $a$ and $b$ be positive real numbers. Then the geometric mean $\sqrt{ab}$ is at most the arithmetic mean $\frac{a+b}2$.
+= Let $a$ and $b$ be positive real numbers. Then $\sqrt{ab}\le\frac{a+b}2$.
+
+Let $a$ and $b$ be positive real numbers. Then the geometric mean $\frac{a+b}2$ is at least $0$.
+! is not written as the value that the vocabulary gives this notion
+
+Let $a$ and $b$ be positive integers. Then the greatest common divisor $\gcd(a,b)$ is at least $1$.
+= Let $a$ and $b$ be positive integers. Then $\gcd(a,b)\ge1$.
+
+Let $n\ge1$ be an integer and let $A$ be a real $n\times n$ matrix. If the determinant $\det A$ is positive, then $A$ is invertible.
+= Let $n\ge1$ be an integer and let $A$ be a real $n\times n$ matrix. If $\det A>0$, then $A$ is invertible.
+
+Let $x$ be a real number. If the denominator $x^2-1$ is nonzero, then $x\ne1$.
+= Let $x$ be a real number. If $x^2-1\ne0$, then $x\ne1$.
+
+Let $a$ be a real number. Then the weight $a$ is at least $0$.
+! the vocabulary does not know these words
+
 # Notations with and without braces
 
 \begin{definition}For every real number $x$ and every positive integer $n$, let $a_{n}(x)\coloneqq nx$.\end{definition}
