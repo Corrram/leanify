@@ -7710,3 +7710,102 @@ The \emph{weight} of an integer $n\ge3$ is defined as $w(n)=(n-1)^2$. The \emph{
 
 \begin{theorem} Let $x$ be a real number. \begin{enumerate} \item \emph{Every positive integer is nonnegative.} \item \emph{$x^2\ge0$.} \item \textbf{Either} $x\ge0$ or $x<0$. \end{enumerate} \end{theorem}
 = \begin{theorem} Let $x$ be a real number. \begin{enumerate} \item Every positive integer is nonnegative. \item $x^2\ge0$. \item Either $x\ge0$ or $x<0$. \end{enumerate} \end{theorem}
+
+# The codomain of a function that the text defines
+
+Define $f\colon\mathbb{N}\to\mathbb{N}$ by $f(n)=n$. Then $f$ is surjective.
+= Define $f\colon\mathbb{N}\to\mathbb{N}$ by $f(n)=n$. Then for every $x\in\mathbb{N}$ there is $y\in\mathbb{N}$ with $f(y)=x$.
+
+Define $f\colon\mathbb{N}\to\mathbb{N}$ by $f(n)=n$. Then $f$ is surjective.
+~ Define $f\colon\mathbb{N}\to\mathbb{N}$ by $f(n)=n$. Then for every $x\in\mathbb{R}$ there is $y\in\mathbb{N}$ with $f(y)=x$.
+
+Define $f\colon\mathbb{N}\to\mathbb{N}$ by $f(n)=n$. If $f$ is surjective, then $f(0)=0$.
+= Define $f\colon\mathbb{N}\to\mathbb{N}$ by $f(n)=n$. If for every $x\in\mathbb{N}$ there is $y\in\mathbb{N}$ with $f(y)=x$, then $f(0)=0$.
+
+Let $f\colon[0,1]\to[0,1]$ be given by $f(x)=x^2$. Then $f$ is bijective.
+~ Let $f\colon[0,1]\to[0,1]$ be given by $f(x)=x^2$. Then $f$ is injective, and for every $x\in\mathbb{R}$ there is $y\in[0,1]$ with $f(y)=x$.
+
+Let $f\colon[0,1]\to[0,1]$ be given by $f(x)=x^2$. Then $f$ is a bijection.
+= Let $f\colon[0,1]\to[0,1]$ be given by $f(x)=x^2$. Then $f$ is bijective.
+
+Let $f\colon[0,1]\to[0,1]$ be given by $f(x)=x^2$. Then $f$ is a surjective function.
+= Let $f\colon[0,1]\to[0,1]$ be given by $f(x)=x^2$. Then $f$ is surjective.
+
+Let $f\colon\mathbb{R}\to[0,\infty)$ be given by $f(x)=x^2$. Then $f$ is surjective.
+= Let $f\colon\mathbb{R}\to[0,\infty)$ be given by $f(x)=x^2$. Then for every $x\ge0$ there is $y\in\mathbb{R}$ with $f(y)=x$.
+
+Let $f\colon[0,1]\to[0,1]$ be given by $f(x)=x^2$. Then $f\circ f$ is surjective.
+= Let $f\colon[0,1]\to[0,1]$ be given by $f(x)=x^2$. Then for every $x\in[0,1]$ there is $y\in[0,1]$ with $f(f(y))=x$.
+
+\begin{definition}Define $f\colon\mathbb{N}\to\mathbb{N}$ by $f(n)=n+1$.\end{definition}\begin{theorem}The function $f$ is surjective.\end{theorem}
+= \begin{definition}Define $f\colon\mathbb{N}\to\mathbb{N}$ by $f(n)=n+1$.\end{definition}\begin{theorem}For every $x\in\mathbb{N}$ there is $y\in\mathbb{N}$ with $f(y)=x$.\end{theorem}
+
+Define $f(x)=x^2$ for $x\in[0,1]$. Then $f$ is surjective.
+= Define $f\colon[0,1]\to\mathbb{R}$ by $f(x)=x^2$. Then $f$ is surjective.
+
+Define $f\colon\mathbb{R}\to(0,\infty)$ by $f(x)=e^x$. Then $f$ is invertible.
+! has a smaller codomain
+
+Let $f\colon\mathbb{R}\to(0,\infty)$ be a function. Then $f$ is not invertible.
+! has a smaller codomain
+
+Let $f\colon\mathbb{R}\to(0,\infty)$ be a bijection. Then the inverse of $f$ is increasing.
+! has a smaller codomain
+
+# More about the objects of a definition
+
+\begin{definition}The \emph{weight} of the integer $n\ge3$ is $w(n)=(n-1)^2$.\end{definition}
+= \begin{definition}For an integer $n\ge3$, the \emph{weight} of $n$ is $w(n)=(n-1)^2$.\end{definition}
+
+\begin{definition}The \emph{weight} of the integer $n$ is $w(n)=(n-1)^2$.\end{definition}
+= \begin{definition}For an integer $n$, the \emph{weight} of $n$ is $w(n)=(n-1)^2$.\end{definition}
+
+The \emph{weight} of the integer $n>1$ is $w(n)\coloneqq n^2$. \begin{theorem}$w(3)=9$.\end{theorem}
+= For an integer $n>1$, the \emph{weight} of $n$ is $w(n)\coloneqq n^2$. \begin{theorem}$w(3)=9$.\end{theorem}
+
+The \emph{weight} of a real number $x\ne0$ is $w(x)\coloneqq x^2$. \begin{theorem}$w(3)=9$.\end{theorem}
+= For a real number $x\ne0$, the \emph{weight} of $x$ is $w(x)\coloneqq x^2$. \begin{theorem}$w(3)=9$.\end{theorem}
+
+\begin{definition}The \emph{weight} of $x$ in $[0,1]$ is $w(x)=x^2$.\end{definition}
+= \begin{definition}For $x\in[0,1]$, the \emph{weight} of $x$ is $w(x)=x^2$.\end{definition}
+
+\begin{definition}The \emph{weight} of positive $x$ is $w(x)=x^2$.\end{definition}
+= \begin{definition}For $x>0$, the \emph{weight} of $x$ is $w(x)=x^2$.\end{definition}
+
+\begin{definition}The \emph{weight} of real $x>1$ is $w(x)=x^2$.\end{definition}
+= \begin{definition}For $x>1$, the \emph{weight} of $x$ is $w(x)=x^2$.\end{definition}
+
+\begin{definition}Moreover, the \emph{weight} of a real number $x$ with $x>1$ is $w(x)=x^2$.\end{definition}
+= \begin{definition}For a real number $x$ with $x>1$, the \emph{weight} of $x$ is $w(x)=x^2$.\end{definition}
+
+\begin{definition}The \emph{weight} of a real number $x$ is $w(x)=x$ provided that $x>1$.\end{definition}
+= \begin{definition}For a real number $x$ with $x>1$, the \emph{weight} of $x$ is $w(x)=x$.\end{definition}
+
+\begin{definition}The \emph{weight} of an integer $n$ is $w(n)=n^2$, provided that $n>1$.\end{definition}
+= \begin{definition}For an integer $n$ with $n>1$, the \emph{weight} of $n$ is $w(n)=n^2$.\end{definition}
+
+\begin{definition}The \emph{area} of a circle with radius $r>0$ is $A(r)=\pi r^2$.\end{definition}
+= \begin{definition}For $r>0$, the \emph{area} of a circle with radius $r$ is $A(r)=\pi r^2$.\end{definition}
+
+\begin{definition}The \emph{effect} of a parameter $r$ is $E(r)=r^2$.\end{definition}
+= \begin{definition}For a real number $r$, the \emph{effect} of $r$ is $E(r)=r^2$.\end{definition}
+
+\begin{definition}The \emph{mean} of the integers $m$ and $n$ is $M(m,n)=\frac{m+n}2$.\end{definition}
+= \begin{definition}For integers $m$ and $n$, define $M(m,n)=\frac{m+n}2$.\end{definition}
+
+\begin{definition}The \emph{weight} of a real number $x$ from $[0,1]$ is $w(x)=x^2$.\end{definition}
+! but not the words after it ("from")
+
+\begin{definition}The \emph{weight} of a positive integer is $w(n)=n^2$.\end{definition}
+! write it in front
+
+The \emph{effect} of a parameter $r$ is $E(r)\coloneqq r^2$. \begin{theorem}$E(3)=9$.\end{theorem}
+= For a real number $r$, the \emph{effect} of $r$ is $E(r)\coloneqq r^2$. \begin{theorem}$E(3)=9$.\end{theorem}
+
+\begin{definition}For a copula $C$, let $\rho(C)=12\int_0^1\int_0^1 C(u,v)\,\mathrm{d}u\,\mathrm{d}v-3$.\end{definition}
+= \begin{definition}For every copula $C$, let $\rho(C)=12\int_0^1\int_0^1 C(u,v)\,\mathrm{d}u\,\mathrm{d}v-3$.\end{definition}
+
+#vocab realsets
+
+\begin{definition}The \emph{number} of elements $x$ of a finite set $A$ of real numbers with $x>1$ is $w(A)=|\{x\in A : x>1\}|$.\end{definition}
+= \begin{definition}For a finite set $A\subseteq\mathbb{R}$, define $w(A)=|\{x\in A : x>1\}|$.\end{definition}
