@@ -24,6 +24,11 @@ argument still needs work.
 the readable statements depend on nothing but the text (and the vocabulary, see
 [vocabularies](vocabularies.md)).
 
+A sentence is read as a whole or not at all. Some of its words may state nothing that a claim can
+say, such as a reason in words. Where such words can stand, the compiler reads the sentence once
+more without them. If this gives the same claims, `Foo.doc` keeps the place of the words, and every
+report lists them ([Words that no claim says](writing.md#words-that-no-claim-says)).
+
 The pin `"fnv1a64:…"` is the hash of the article. Lake does not track the
 `.tex` file, so an edited article must change the Lean file to be recompiled.
 `lake exe leanify prepare article.tex --lean Compiled.lean` updates the pin
@@ -120,7 +125,8 @@ once: a guard about an argument already asks that the argument is defined.
 
 `obligationK` is `P_{j₁} → … → P_{jₙ} → meaningfulK ∧ claimK`, where the `jᵢ`
 are the premises the text gives claim `K`: the citations of its sentence, and
-for a proof sentence the earlier sentences of the proof. Two tactics help:
+for a proof sentence the earlier sentences of the proof and the results that they
+cite. Two tactics help:
 
 * `intro_premises` introduces each premise `J` as `mJ`/`cJ`;
 * `definedness [facts]` proves definedness conditions.
@@ -131,8 +137,8 @@ justification. Every constant it uses must come from Lean or mathlib, from
 Leanify, from the compiled article, or from helper declarations in the
 justification modules, which are audited recursively. It may not be the
 justification of another claim (`J.proofN`, `J.refuteN`) that is not among the
-claim's premises. A proof sentence therefore cannot be justified by a result it
-does not cite. The audit does not bound the length of the Lean argument
+claim's premises. A proof sentence therefore cannot be justified by a result that
+neither it nor an earlier sentence of its proof cites. The audit does not bound the length of the Lean argument
 for a step: a step that the text makes in one line may need a long Lean proof,
 with helper lemmas of its own. So the certificate measures it: it tries one
 fixed tactic, `leanify_step`, on every claim derived in the text, and reports
@@ -220,6 +226,6 @@ compilation. Outside the proof are: the fixed readings of the grammar's
 constructions (documented in `Leanify/Grammar.lean` and `Leanify/Doc.lean`; they
 are the readings of a version of Leanify, which the reports and
 `\leanifyreadings` name),
-the vocabulary and its model (large: review the entries that the article uses, which its
-report names), and the presentation
+the vocabulary and its model (large: review the entries that the article uses, which
+`leanify check --entries` lists with their Lean names), and the presentation
 (the PDF, KaTeX typesetting of formal readings and the HTML reader).
