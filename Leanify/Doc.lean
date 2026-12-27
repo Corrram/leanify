@@ -23422,7 +23422,11 @@ def noteLetters (c : SentCtx) (how : Introduced) (binds : List Bind) (bs : List 
   if how == .byLet then
     if let some b := old.find? fun b => !b.name.contains 64 &&
         st.opened.any fun o => o.env == st.curEnv && o.sent == c.idx && o.how == .byLet && o.name == b.name then fail E.finding (twiceText b.name)
+  -- (`Let $b>a$. … For every real number $a$ we have …. Moreover, $b>1$.`: the letter `b` goes with the older `a`)
+  let gone : List (Nat × Codes × Codes) := (st.envBinders.filter fun b => !names.contains b.name && !kept.any (·.name == b.name)).filterMap fun b =>
+    (old.head?).map fun a => (st.curEnv, b.name, a.name)
   modify fun st => { st with
+    dropped := gone ++ st.dropped
     opened := new ++ st.opened.filter fun o => !(o.env == st.curEnv && names.contains o.name)
     said := st.said.filter fun s => !(s.env == st.curEnv && s.letters.any fun n => old.any (·.name == n))
     renewed := old.map (fun b => (st.curEnv, b.name, plainNumber b)) ++ st.renewed }
@@ -24520,7 +24524,7 @@ def rangeAnew (c : SentCtx) (outside : List Codes) (vs : List Codes) (d : MT) (t
       | .inst .. | .known .. => []
       | k => (conditionsOf st 8 k).filter fun (x : List Codes × Nat × Clause) => x.1.contains v
     if own.any (· != 1) || (!assumed.isEmpty && outside.contains v) then
-      if own.any (![0, 3, 6].contains ·) || assumed.any (fun x => ![0, 3].contains x.2.1) then fail E.stop (rangeOfWhat v)
+      if own.any (![0, 3, 6].contains ·) || assumed.any (fun x => ![0, 3, 6].contains x.2.1) then fail E.stop (rangeOfWhat v)
       ends := true
     match words with
     | some (.noun np) =>
@@ -24632,7 +24636,7 @@ def rangesAnew (c : SentCtx) (binds : List Bind) (cls : List CClause) : M (Optio
   for v in again do
     for h in assumed v do
       let conds := match h.clause with | .inst .. | .known .. => [] | k => (conditionsOf st 8 k).filter fun (x : List Codes × Nat × Clause) => x.1.contains v
-      if conds.any fun x => !([0, 3, 6].contains x.2.1) then fail E.stop (rangeOfWhat v)
+      if conds.any fun x => ![0, 3, 6].contains x.2.1 then fail E.stop (rangeOfWhat v)
   -- (an assumption that is not about a letter of the claim, by way of other assumptions)
   if !last.isEmpty then
     let rec close : Nat → List Codes → List Codes
@@ -32621,6 +32625,20 @@ def compileOneNamed (envs : List (Codes × Nat)) (c : CState) (s : Sentence) : C
       if e.code == E.type && (Notation.mathSegs s.toks [] false []).any (fun f => (Math.simplify (f.length + 1) f).any fun ts => !(Math.looseBraces ts).isEmpty) then
         { r with outcomesRev := .failed ⟨E.finding, w!"braces around one term are the set with this element ($\\{a+1\\}$), and the sentence does not make sense with this set: write parentheses where they only group the term, and a name of its own for the fractional part ($\\operatorname{frac}(x)$)"⟩ :: more }
       else r
+    | _ => r
+  -- (`The boundary of $A$ belongs to $B$ for $\eta\in(0,1)$ instead. We have $\eta(C^*)=1$.`, where `\eta` has a definition and the first sentence is not read: the
+  -- finding names the letter without which the sentence is not read, and not the symbol that fails first)
+  let r := match r.outcomesRev with
+    | .failed e :: more =>
+      if bound.isEmpty || e.isFinding || (e.code == E.undefined && bound.contains e.detail) then r else
+      let back (v : Codes) : CState := { c with st := { c.st with
+        fixed := if ofText.any (fun (t : Nat × BindInfo) => t.2.name == v) then Compile.lettersWithout (bound.filter (· != v)) (ofText.filter inForce) else c.st.fixed
+        boundIn := c.st.boundIn.filter (·.2 != v)
+        unreadLocal := c.st.unreadLocal.filter (·.2 != v)
+        hiddenIn := c.st.hiddenIn.filter fun (h : Nat × Option Nat) => !((c.st.globs[h.1]?).any fun (g : Glob) => g.key == v) } }
+      match (bound.eraseDups.filter (Compile.writes s.toks)).find? fun v => isRead (compileOneScoped envs (back v) s) with
+      | some v => { r with outcomesRev := .failed ⟨E.undefined, v⟩ :: more }
+      | none => r
     | _ => r
   -- (a letter of the text that an earlier sentence of the result has bound)
   let r := match r.outcomesRev with

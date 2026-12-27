@@ -3488,7 +3488,10 @@ Let $p$ be a prime number. Suppose that $p=2$. Then $p$ is even. If $p$ is odd, 
 ! gives $p$ a value and still holds here
 
 Let $n$ be a positive integer. Let $n=1$. Then $2^n=2$. For every $n\ge1$ we have $2^n\ge2$.
-= Let $n$ be a positive integer. Let $n=1$. Then $2^n=2$. Suppose now that $n\ge1$. Then $2^n\ge2$.
+= Let $n$ be a positive integer. Let $n=1$. Then $2^n=2$. For every integer $n\ge1$ we have $2^n\ge2$.
+
+Let $x$ be a real number. Suppose that $x=1$. Then $x^2=1$. For every $x>0$ we have $x^3>0$.
+= Let $x$ be a real number. If $x=1$, then $x^2=1$. For every real number $x$ with $x>0$ we have $x^3>0$.
 
 Let $x$ and $y$ be real numbers. Suppose that $x=0$. Then $xy=0$. Suppose that $y>0$. Then $x+y>0$.
 = Let $x$ and $y$ be real numbers. If $x=0$, then $xy=0$. If $x=0$ and $y>0$, then $x+y>0$.
