@@ -13174,9 +13174,16 @@ between the two, the sentence is refused: say in one sentence what the letter is
 item, and the sentences behind the list, begin with what holds in front of the list. So `\item Let
 $x>0$. …` and `\item Let $x<0$. …` are two cases, and two items may define the same symbol. A letter
 that only an item introduces is refused in a later item and behind the list: introduce it in front
-of the list. The proof of the result knows the letters of the items that a single item introduces, and
+of the list. So is `\item Let $d>c$.` after `\item Let $c>0$. …`: it does not say what `c` is. An
+item may introduce the letter again (`\item Let $c<0$. …`, `\item Let $c$ and $d$ be real numbers with
+$d>c$. …`). The proof of the result knows the letters of the items that a single item introduces, and
 not one that another item defines (`\item Let $b<a$. …`, `\item Set $b=a+1$. …`): there the proof says
 itself what `b` is.
+
+The same holds in a sentence that announces the list (`Then the following hold: \begin{enumerate} …`).
+The words in front of the list belong to every item, and the range or the condition of an item to
+this item alone. After `\item If $n$ is even, then $n\ne1$ and $n\ne3$.`, the item `\item $n+1>n$.` is
+about every `n`, and `n` is even in both statements of the first one.
 
 If the sentence in front of the list is not read, its items state nothing, because they may be
 conditions (`Suppose that one of the following conditions is satisfied:`) or parts of a definition
