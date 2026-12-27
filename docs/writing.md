@@ -11475,13 +11475,13 @@ fields of the vocabulary and what happens when a word has several meanings.
 Leanify reads an article from the line after `\begin{document}`. Text on the same line gets
 a warning.
 
-A period can close an inline formula and its sentence together.
-For example, `Then $x^2\ge0.$ Hence $x^2+1>0$.` gives two sentences.
-Decimal points inside a formula stay inside it. A decimal number is read only as the value
-after `\approx` (`$g\coloneqq\frac{173}{363}\approx0.4766$`): elsewhere write a fraction,
-`\frac12` for `0.5`. A preamble command whose
-entire expansion is a literal display environment name works in both
-delimiters, including a label in the display.
+A period can close an inline formula and its sentence together:
+`Then $x^2\ge0.$ Hence $x^2+1>0$.` gives two sentences. A period between digits is a decimal
+point. A decimal number is read only as the value after `\approx`
+(`$g\coloneqq\frac{173}{363}\approx0.4766$`): elsewhere write a fraction, `\frac12` for `0.5`.
+
+A macro that stands for the name of a display environment works in `\begin` and in `\end`, also
+with a label in the display:
 
 ```latex
 \newcommand{\formula}{equation}
@@ -11492,9 +11492,8 @@ Then
 \end{\formula}.
 ```
 
-Use the literal environment name when the command takes arguments or has
-conflicting definitions. Redefining a math delimiter such as `\(` makes it
-unavailable as a delimiter.
+Use the name itself if the macro takes arguments or has conflicting definitions. A math delimiter
+that the article redefines, such as `\(`, is no delimiter for Leanify.
 
 1. **Define before use.** The defining sentence of a symbol comes before its
    first use. Its definition is its only meaning, so defining a symbol twice is
@@ -11519,17 +11518,17 @@ unavailable as a delimiter.
 5. **Give every map its signature.** "where $T_w:[0,1]\to[0,1]$ is given by
    …", "define $\Phi:[-1,1]\to[-1,1]$ by …". A parametrized piece states its
    parameter range on the same line: `e_b\coloneqq…,\qquad b\in(0,\tfrac12]`.
-   An argument whose domain the article does not state has its natural domain:
-   `\[T_w(x)\coloneqq\begin{cases}…\end{cases}\]` is defined at the `x` where one of its
-   cases applies (write `cases` in a display: between dollar signs it is not read), and `$\Delta(x,z)\coloneqq\varphi(x)+\psi(z)-c(x,z)$` at the points
-   where the functions on its right side are, whether formulas or signatures (`$\varphi\colon[0,1]\to\mathbb{R}$`) give their domains. A use of the symbol outside this domain is
-   a definedness condition that fails, so a formula `$e_b\coloneqq…$` with a range
-   `$b\in(0,\tfrac12)$` cannot be used at `$b=\tfrac12$`: state the range the article
-   uses.
-   An argument that the text or the result has introduced before keeps what it says of it:
-   after `Let $a>0$, let $x\in[0,1]$ and let $A$ be a finite set of real numbers.`,
-   `$f_a(x)\coloneqq ax$` is defined on `[0,1]`, and `$K_a(A)\coloneqq a\,|A|$` for finite
-   sets `A`.
+   An argument whose domain the article does not state has its natural domain.
+   `\[T_w(x)\coloneqq\begin{cases}…\end{cases}\]` is defined at the `x` where one of its cases
+   applies (write `cases` in a display: between dollar signs it is not read).
+   `$\Delta(x,z)\coloneqq\varphi(x)+\psi(z)-c(x,z)$` is defined at the points where the functions on
+   its right side are, whether formulas or signatures (`$\varphi\colon[0,1]\to\mathbb{R}$`) give
+   their domains. Outside this domain the symbol has no value, and a claim that uses it there is
+   not meaningful: a formula `$e_b\coloneqq…$` with a range `$b\in(0,\tfrac12)$` cannot be used at
+   `$b=\tfrac12$`. State the range that the article uses.
+   An argument that the text or the result has introduced before keeps what it says of it: after
+   `Let $a>0$, let $x\in[0,1]$ and let $A$ be a finite set of real numbers.`,
+   `$f_a(x)\coloneqq ax$` is defined on `[0,1]`, and `$K_a(A)\coloneqq a\,|A|$` for finite sets `A`.
 6. **Make every quantifier explicit.** "for every $r\in[-1,1]$" instead of a
    free $r$. A variable bound at the start of a result ("For $w\in[0,1]$, …")
    stays bound in the result's later sentences that use it. What a sentence with a
@@ -11577,75 +11576,95 @@ unavailable as a delimiter.
 
 ## Definitions
 
+Symbols, constants and sets:
+
 | Form | Example |
 | --- | --- |
-| class | `let $\mathcal{X}$ denote the class of NOUNS, that is, NOUNS with PROPERTY.` (the description after "that is" is in the vocabulary's words) |
-| quantity of an object | `For a NOUN $x$, the NAME of $x$ is \begin{equation}\alpha(x)\coloneqq…\end{equation}` |
-| several quantities | `For a NOUN $F$, the transpose of $F$ is $F^\top(u,v)\coloneqq F(v,u)$, and the NAME of $F$ is …` |
-| map on a ray | `Define $f:(0,\infty)\to\mathbb{R}$ by $f(x)\coloneqq x+\frac1x$.` (an interval may have an infinite end: `(0,\infty)`, `[1,\infty)`, `(-\infty,0]`. Its domain makes `\frac1x` well defined) |
-| map with signature | `define $\Phi:[-1,1]\to[-1,1]$ by \[…\]` (a `cases` display is a piecewise definition; a piece may follow as `on $(-1,-\frac34)$, parametrically by \[…\]`) |
+| constants | `Set $r_0\coloneqq\frac{144+9\sqrt6}{500}\approx0.33209$.`, `Define \begin{equation}d_0\coloneqq…,\qquad\Delta_0\coloneqq….\end{equation}` |
+| a symbol after `let` | `Let $c\coloneqq2$.`, `For $k\ge1$, let \[h(k)=\sup_{\substack{n\ge1\\ n\le k}} j(n).\]` (as after `set`) |
+| `we write` a definition | `We write $s(t)\coloneqq t^3-t$.`, `For a copula $C$, we write $C^\top(u,v)\coloneqq C(v,u)$.` (as `set`) |
+| a named set | `The joint range of $\alpha$ and $\beta$ is \begin{equation}\Omega\coloneqq\{(\alpha(x),\beta(x)):x\in\mathcal{X}\}.\end{equation}` |
+| a set of pairs | `For $w\in[\frac12,1)$, the support of $\gamma_{T_w}$ is \[S_w\coloneqq\{(x,1-x):0\le x\le1-w\}\cup\{(x,x+w-1):1-w\le x\le1\}.\]` (unions `\cup`, products `[a,b]\times\{c\}`) |
+| upper and lower signs | `For $c\in(0,\infty)$, set $x_\pm(c)\coloneqq c\pm1$.` defines `x_+` and `x_-`; a claim with `\pm` or `\mp` on both sides of an equation, or in an inequality, is the two claims, one for each sign. The other places of a sign are in the table of the formulas |
+| the variable after the definition | `Write $g(t)\coloneqq\min\{\max\{t,0\},1\}$ for $t\in\mathbb{R}$.`, `Define the weight \[a(x,z)\coloneqq x(x+2z),\qquad (x,z)\in[0,1]^2.\]` |
+| notion of the vocabulary | `Lebesgue measure on $[0,1]$ is denoted by $\mathrm{Leb}$.` |
+| a notation in a `where` | `Set $z\coloneqq\mathrm{NB}(1,\frac12)(0)$, where $\mathrm{NB}(r,p)$ is the negative binomial distribution with parameters $r$ and $p$.`, `…, where $\Phi_{\mathrm N}^{-1}$ is the standard normal quantile function.` (as `We write $\mathrm{NB}(r,p)$ for the …`, before the rest of the sentence) |
+| definitions named by a noun | `Let \[M(u,v)\coloneqq\min\{u,v\},\qquad W(u,v)\coloneqq\max\{u+v-1,0\}\] denote the comonotonicity and countermonotonicity copulas.` (with the field `unitsquare`), `let \[e(k)\coloneqq…,\qquad c(k)\coloneqq…\] denote the trivial and the fair-coin distributions.` (each definition has one of the names, in their order, and the names are not read. The variables of a definition range over the arguments of the noun's objects, the points of `[0,1]` for a copula, and that each defined function is such an object is a claim) |
+| definitions announced | `We consider five signed coefficients of a copula $C$, DISPLAY`, `We further consider two weights of a distribution $\nu$, DISPLAY` (as `For a copula $C$, set DISPLAY`: the words before `of` name what the display defines) |
+| several definitions in one sentence | `Let $\mathcal C$ denote the set of bivariate copulas, and let DISPLAY denote …`, `For $x\in\mathbb R$, set $\phi(x)\coloneqq x^2+1$, and let $\psi(x)\coloneqq2\phi(x)$.`, `For a copula $C$, we write $C^\top(u,v)\coloneqq C(v,u)$, and $h_C$ for the conditional distribution function of $C$.` (the sentences it is made of, one after the other, joined by `, and` before `let`, `set`, `put`, `define`, `we`, `write`, `denote` or `fix`. A formula after `, and` continues the verb before it (`we write`), and a binder at the start of the sentence is the binder of each part. Read so only if every part is read, and if the sentence as a whole has no reading that compiles) |
+
+Functions and families:
+
+| Form | Example |
+| --- | --- |
+| quantities of an object | `For a NOUN $x$, the NAME of $x$ is \begin{equation}\alpha(x)\coloneqq…\end{equation}`, `For a NOUN $F$, the transpose of $F$ is $F^\top(u,v)\coloneqq F(v,u)$, and the NAME of $F$ is …`, `For a NOUN $x$, the NAME and the NAME of $x$ are \begin{equation}\alpha(x)\coloneqq…,\qquad\beta(x)\coloneqq….\end{equation}` |
+| a map with its signature | `Define $f:(0,\infty)\to\mathbb{R}$ by $f(x)\coloneqq x+\frac1x$.` (an interval may have an infinite end: `(0,\infty)`, `[1,\infty)`, `(-\infty,0]`. Its domain makes `\frac1x` well defined), `define $\Phi:[-1,1]\to[-1,1]$ by \[…\]` (a `cases` display is a piecewise definition; a piece may follow as `on $(-1,-\frac34)$, parametrically by \[…\]`) |
 | definition with an observation | `Define $\Phi:[-1,1]\to[-1,1]$ by \[\Phi(r)\coloneqq r^3\] and observe that $\Phi(-r)=-\Phi(r)$ for every $r\in[-1,1]$.` (the observation is a claim. After a map with its signature and a display) |
-| family | `For $c\in[0,1]$, let $D_c$ denote the NOUN associated with $\gamma_{\zeta_c}$ from Section~\ref{sec:preliminaries}.` |
-| family with a local map | `For $w\in[0,1]$, let $A_w$ be the NOUN associated with $\gamma_{T_w}$, where $T_w:[0,1]\to[0,1]$ is given by \begin{equation}…\end{equation}` |
-| auxiliary symbol | `For $b\in(0,\frac12]$, set $z_b\coloneqq\frac{b}{2(1-b)}$ and let $B_b$ be …` |
 | functions of several variables | `For $u,v\in[0,1]$, set $M(u,v)\coloneqq\min\{u,v\}$, $W(u,v)\coloneqq\max\{u+v-1,0\}$ and $\Pi(u,v)\coloneqq uv$.` (the arguments are the binder's variables, in its order; on $[0,1]$ the result is a function on the unit square) |
 | part of the binder's variables | `For $t\in[0,1]$ and $u,v\in[0,1]$, let $f_t(v)\coloneqq\frac{1-t}2v+t\min\{v,\frac12\}$ and \[Q_t(u,v)\coloneqq\max\{uv,\ f_t(v)-(\tfrac12-u)^+\}.\] Then $Q_t$ is a copula.` (each definition takes the variables of the binder that it names, in the binder's order. In the statement of a result, the parameter of a family it defines stays bound in its later sentences and in its proof: `Then $Q_t$ is a copula` is about every `t\in[0,1]`) |
-| a family of functions | `For $s\in[0,1]$ and $u,v\in[0,1]$, set $S_s(u,v)\coloneqq\min\{u,v,1-s\}+\max\{u+v+s-2,0\}$.` (indexed by the first variable, a function of the others) |
-| a family written with `=` | `For every positive integer $r$ and every real number $x>0$ let $F_r(x)=\frac{\log^r(x)}{x}$.` (with `=` as with `\coloneqq`, after `let`, `set`: the family `F_r`, indexed by the subscript, a function of the arguments. `$F_1(1)$` is its member at `1`, `$F_2'(x)$` the derivative of the member, where the article defines no `F'` of its own) |
-| a name with a numeral | `For $x\in(-1,1)$ let $\mathrm{Li}_2(x)=\sum_{n=1}^{\infty}\frac{x^n}{n^2}$.` (`\mathrm{Li}_2`, `L_2`: a numeral in a subscript is part of the name) |
-| binders of a definition | `For $n\in\mathbb{Z}$ with $n\ge1$ and $x\in\mathbb{R}$ with $x>0$ let $G(n,x)=x^n+1$.`, `For $x\in A$ and $y\in B$ with $x<y$ let …`, `For a positive integer $n$ let $b_n=n+1$.` (each formula binder with its condition, or a condition after them all; `A` and `B` are sets that the article defines, `Let $A\coloneqq(0,\infty)$.`; the comma before `let`, `set`, `define`, `put`, `write`, `we`, `there` may be left out after a letter) |
 | a piecewise function | `For $a\in(0,1]$ and $u,v\in[0,1]$, let \[A_a(u,v)\coloneqq\begin{cases}\min\{u,v\}&\text{if }\min\{u,v\}\le a,\\ a+\frac{(u-a)(v-a)}{1-a}&\text{otherwise.}\end{cases}\]` (a display; each row is a value and its condition, `v & φ` or `v & \text{if } φ`, and the first row whose condition holds gives the value. A last row `\text{otherwise}` is for the points where no row before it applies; without it the function is defined only where a row applies. A value has to be meaningful only where its row applies: `1-a` is not zero in the second row) |
 | combinations of functions on the square | `For $r\in[0,1]$, set $M_r\coloneqq(1-r)\Pi+rM$.`, `$\frac{M+W}2$`, `$-C$` (functions on the unit square are added, subtracted, and multiplied or divided by a number, value by value: `(1-r)\Pi+rM` is the function `(u,v)\mapsto(1-r)\Pi(u,v)+rM(u,v)`; an order between two of them, `$W\le C\le M$`, is the order of their values at every point) |
-| a letter for a function and for a family | `$M$` and `$M_r$` (a letter may name a constant or function and, written with a subscript, a family: the two are different symbols, and the readings show the family as `M_{r}`) |
-| a family of maps | `For $s\in(0,1]$, define $\varphi_s:[0,1]\to\R$ by \[\varphi_s(t)\coloneqq\begin{cases}…\end{cases}\]` (also `T^0_q`, `R_b^-`; the map takes values in its codomain, a claim) |
-| a definition in a proof | `For $v\in[0,s]$ and $w\in[0,1-s]$, set $g_v(w)\coloneqq(v+w)^2(2s-3v+3w)$.` inside the proof of a result about $s$, or `Fix $t\in[0,1]$. For $v\in(0,1)$, let $a(v)\coloneqq\frac{t}{1-v}$.` (the variables of the result or the proof that it uses are implicit arguments: `g_v(0)` is `g` at `s`, `v`, `0`, and `a(v)` is `a` at `t`, `v`. A function or a family defined in a result or a proof is local to it: it is visible there and in the proof of the result, and its letter is free again afterwards. One defined in a `definition` environment is a symbol of the article, as one defined in the running text. A number or a set that a result defines, `Let $c=a+b$.`, keeps its meaning after the result until a later sentence gives its letter a new one: two theorems may define the same letter) |
-| a definition with a binder | `For every $r\in(-1,1)$ and $s\coloneqq(\frac{1-r}{2})^{1/3}$, $S_s$ is …` (a function of the binder's variables, local to the result) |
-| decorated names | `For $b\in[-1,1]$, set \begin{equation}r_-(b)\coloneqq-1+\tfrac{3}{16}(1+b)^3,\qquad r_+(b)\coloneqq1-\tfrac{3}{16}(1-b)^3.\end{equation}` |
+| a function with parameters, said to be continuous or differentiable | `Let $k\colon\mathbb{R}\to\mathbb{R}$ be a differentiable function. For $t\in\mathbb{R}$, let $h(t)\coloneqq k(t)+t$. Then $h$ is differentiable.` (`h` takes `k` as a parameter; `h` is the function of `t` at the `k` of the result, `h(k)`, and the word is said on the domain of `t`, not on that of the parameter `k`) (`tests/HeldOut`) |
+| value and derivative | `For $w\in[0,1]$, set $a_w\coloneqq w$, and define continuous functions $\varphi_w,\psi_w:[0,1]\to\R$ by $\varphi_w(1-w)=0$, $\psi_w(0)=0$, and DISPLAY` with `\varphi_w'(x)=\begin{cases}x,&0<x<\frac12,\\1,&\frac12<x<1\end{cases}` in the display (after a binder and a definition `set …`), or `Let $\varphi,\psi:[0,1]\to\R$ be continuous, normalized by $\varphi(0)=0$ and $\psi(0)=0$, with derivatives DISPLAY` (read as `φ(x) = φ(a) + ∫_a^x φ'`; the derivative may be given on open pieces) |
 | named map | `For $c\in[0,1]$, the corresponding rank map $\zeta_c:[0,1]\to[0,1]$ reads \[…\]` |
-| notion of the vocabulary | `Lebesgue measure on $[0,1]$ is denoted by $\mathrm{Leb}$.` |
-| relation | `We say that a NOUN $F$ is \emph{supported on the graph} of a Borel measurable $f:[0,1]\to[0,1]$ if $F(u,v)=…$ for all $u,v\in[0,1]$.` |
-| a class described by its members | `Let $\mathcal F$ denote the class of Borel measurable functions $f:[0,1]\to\mathbb{R}$ with $\int_0^1 f(x)\,dx=0$ and $\int_0^1 f(x)^2\,dx=1$.` (the objects for which the conditions are meaningful and hold: the functions that are integrable with integral zero; it is not asked that every function be integrable. The words `Borel measurable` need `vocab=math`) |
-| a function on a class, and a family indexed by it | `For a function $A:\mathcal C\to\mathbb{R}$, let $\mathcal R_A\coloneqq\{(A(C),R(C)) : C\in\mathcal C\}$.`, then `$\mathcal R_\beta=\mathcal R_\rho=\{(m,r) : |m|\le r\le1\}$`, `$\mathcal R_{\tau^*}$` (the domain of the signature is a class of the article, `Let $\mathcal C$ denote the set of NOUNS.`; the value of the variable is asked for at members of the class only) |
+| family | `For $c\in[0,1]$, let $D_c$ denote the NOUN associated with $\gamma_{\zeta_c}$ from Section~\ref{sec:preliminaries}.`, `For $w\in[0,1]$, let $A_w$ be the NOUN associated with $\gamma_{T_w}$, where $T_w:[0,1]\to[0,1]$ is given by \begin{equation}…\end{equation}` (with a local map) |
+| a family of functions | `For $s\in[0,1]$ and $u,v\in[0,1]$, set $S_s(u,v)\coloneqq\min\{u,v,1-s\}+\max\{u+v+s-2,0\}$.` (indexed by the first variable, a function of the others) |
+| a family written with `=` | `For every positive integer $r$ and every real number $x>0$ let $F_r(x)=\frac{\log^r(x)}{x}$.` (with `=` as with `\coloneqq`, after `let`, `set`: the family `F_r`, indexed by the subscript, a function of the arguments. `$F_1(1)$` is its member at `1`, `$F_2'(x)$` the derivative of the member, where the article defines no `F'` of its own) |
 | a family with two subscripts | `For $r\in[0,1]$ and $g\in[-r,r]$, set $C_{r,g}\coloneqq(1-r)\Pi+\frac{r+g}2M+\frac{r-g}2W$.` (the subscripts are the binder's variables, all of them and in its order; then `C_{r,r}`, `C_{r,-r}`) |
+| a family of maps | `For $s\in(0,1]$, define $\varphi_s:[0,1]\to\R$ by \[\varphi_s(t)\coloneqq\begin{cases}…\end{cases}\]` (also `T^0_q`, `R_b^-`; the map takes values in its codomain, a claim) |
 | a set for every value of a parameter | `For a positive integer $d$, let $\mathcal{S}_d$ denote the set of positive definite $d\times d$ matrices.` (the objects that the plural noun phrase describes, for each `d`; then `Let $A\in\mathcal{S}_d$.`, `$A^{-1}\in\mathcal{S}_d$`) |
-| a recursive definition | `For $n\in\mathbb{N}$, set \[b_n\coloneqq\begin{cases}1&\text{if }n=0,\\ n\,b_{n-1}&\text{otherwise.}\end{cases}\]`, also of a function (`f(n)\coloneqq\begin{cases}…f(n-1)…\end{cases}`) and of a family with several subscripts (`w_{n,p}\coloneqq\begin{cases}1&\text{if }n=0,\\ p^n+\sum_{j=1}^{n-1}\binom{n}{j}p^{n-j}(1-p)^j\max_{j\le m\le n-1}w_{m,p}&\text{otherwise}\end{cases}`) (the right-hand side may use the symbol that it defines. The symbol is then the one function that satisfies the equation at every point of its domain; that exactly one such function exists is the definedness of the definition, to be proved as the recursion theorem is. The right-hand side is read as it stands: `b_{n-1}` asks that `n-1` lies in the domain wherever its case applies. The arguments and the values of a recursive definition are numbers) |
+| a function on a class, and a family indexed by it | `For a function $A:\mathcal C\to\mathbb{R}$, let $\mathcal R_A\coloneqq\{(A(C),R(C)) : C\in\mathcal C\}$.`, then `$\mathcal R_\beta=\mathcal R_\rho=\{(m,r) : |m|\le r\le1\}$`, `$\mathcal R_{\tau^*}$` (the domain of the signature is a class of the article, `Let $\mathcal C$ denote the set of NOUNS.`; the value of the variable is asked for at members of the class only) |
+| a name with a numeral | `For $x\in(-1,1)$ let $\mathrm{Li}_2(x)=\sum_{n=1}^{\infty}\frac{x^n}{n^2}$.` (`\mathrm{Li}_2`, `L_2`: a numeral in a subscript is part of the name) |
+| a letter for a function and for a family | `$M$` and `$M_r$` (a letter may name a constant or function and, written with a subscript, a family: the two are different symbols, and the readings show the family as `M_{r}`) |
+| auxiliary symbol | `For $b\in(0,\frac12]$, set $z_b\coloneqq\frac{b}{2(1-b)}$ and let $B_b$ be …` |
+| quantities of a parameter | `For a positive integer $\ell$, we set $Q=2^{-\ell}$ and $\varepsilon=Q^{1/2}$.` (`=` after `we set`, `we put`, `let us set` or `set` defines the left side, as `\coloneqq`; `\ell` is an implicit argument of `Q` and `\varepsilon`) |
+| an implicit parameter | `For $b\in(0,\frac12]$, set \begin{equation}z_-(x)\coloneqq\frac{x+b-1}{2(1-b)},\qquad z_+(x)\coloneqq\frac{1-b-(1-2b)x}{2(1-b)}.\end{equation}` |
+| decorated names | `For $b\in[-1,1]$, set \begin{equation}r_-(b)\coloneqq-1+\tfrac{3}{16}(1+b)^3,\qquad r_+(b)\coloneqq1-\tfrac{3}{16}(1-b)^3.\end{equation}` |
+| binders of a definition | `For $n\in\mathbb{Z}$ with $n\ge1$ and $x\in\mathbb{R}$ with $x>0$ let $G(n,x)=x^n+1$.`, `For $x\in A$ and $y\in B$ with $x<y$ let …`, `For a positive integer $n$ let $b_n=n+1$.` (each formula binder with its condition, or a condition after them all; `A` and `B` are sets that the article defines, `Let $A\coloneqq(0,\infty)$.`; the comma before `let`, `set`, `define`, `put`, `write`, `we`, `there` may be left out after a letter) |
+| a definition with a binder | `For every $r\in(-1,1)$ and $s\coloneqq(\frac{1-r}{2})^{1/3}$, $S_s$ is …` (a function of the binder's variables, local to the result) |
+
+Sequences:
+
+| Form | Example |
+| --- | --- |
 | a sequence with first values and a step | `Let $a_0\coloneqq 1$. For every integer $n\ge1$, set $a_n\coloneqq 2a_{n-1}+1$.`, `Let $a_0=1$ and $a_n=2a_{n-1}$ for $n\ge1$.`, `For $k\ge1$ we put $a_k=2a_{k-1}$, and $a_0=5$.` (the values given under the sequence's letter with a numeral, `a_0`, `a_1`, belong to the sequence when its step uses the sequence itself: its domain is the stated one together with these indices, so `a_{n-1}` at `n=1` is `a_0`. In one sentence they belong to it also beside a formula, `Let $a_0=5$ and $a_n=\frac1n$ for $n\ge1$.` A value of an earlier sentence at an index at which the formula gives one too is a finding, as `Let $a_1=5$.` is before this sentence. An index that has a first value and also lies in the domain of the step must get the same value from both. A step that asks for a value that nothing gives, as `Let $a_0=1$. For $n\ge2$ let $a_n=2a_{n-1}$.` does for `a_1`, is a finding that names it) |
+| a recursive definition | `For $n\in\mathbb{N}$, set \[b_n\coloneqq\begin{cases}1&\text{if }n=0,\\ n\,b_{n-1}&\text{otherwise.}\end{cases}\]`, also of a function (`f(n)\coloneqq\begin{cases}…f(n-1)…\end{cases}`) and of a family with several subscripts (`w_{n,p}\coloneqq\begin{cases}1&\text{if }n=0,\\ p^n+\sum_{j=1}^{n-1}\binom{n}{j}p^{n-j}(1-p)^j\max_{j\le m\le n-1}w_{m,p}&\text{otherwise}\end{cases}`) (the right-hand side may use the symbol that it defines. The symbol is then the one function that satisfies the equation at every point of its domain; that exactly one such function exists is the definedness of the definition, to be proved as the recursion theorem is. The right-hand side is read as it stands: `b_{n-1}` asks that `n-1` lies in the domain wherever its case applies. The arguments and the values of a recursive definition are numbers) |
 | the index of a sequence in later claims | `Let $a_n=\frac1n$ for $n\ge1$. Then $a_n<2$. Moreover, $n^2\ge0$ for all $n\ge0$.` (the range belongs to the definition. A claim about the terms is for every index at which they exist, the first values included: `$a_n=2a_{n-1}$` is for the indices from 1 on if the first value is `a_0`. A range of the claim itself counts as it is written. If two definitions give the letter different ranges, a claim that names neither sequence says which numbers it means. An assumption that says what its index ranges over is about all of these numbers: `Let $c_n=n$ for $n\ge0$. Let $(a_n)$ be a sequence of real numbers. Suppose that $a_{n+1}=2a_n$ for $n\ge0$.`) |
 | a term of a sequence in an assumption | `For $n\ge1$ let $a_n=\frac1n$. Suppose that $a_n>\frac12$.`, `Let $a_2\ge\frac12$.` (a condition on the term, never a new letter `a_n`) |
 | a range behind several definitions | `Let $a_n=n$ and $b_n=2^n$ for $n\ge5$.` (the range of both, which need it), `Let $a(v)=\frac1{1-v}$ and $b(v)=\frac1v$ for $0<v<1$.` (of both: the first formula has no value for some numbers, so it needs a range too), `Let $w(s)=s+1$, and $g(s)=s^2$ for $s\ge5$.`, `Let $w(s)=s+1$, $g(s)=s^2$ for $s\ge5$, and $m(v)=v+2$.` (of `g` alone, behind which it stands). `Let $w(s)=s+1$ and $g(s)=s^2$ for $s\ge5$.` has two meanings: write `For $s\ge5$ let $w(s)=s+1$ and $g(s)=s^2$.` for both, or `Let $w(s)=s+1$ and let $g(s)=s^2$ for $s\ge5$.` for `g` alone |
-| class of the vocabulary | `Let $\mathcal{X}$ denote the class of NOUNS.`, `We denote by $\mathcal{X}$ the set of NOUNS.` |
-| definitions named by a noun | `Let \[M(u,v)\coloneqq\min\{u,v\},\qquad W(u,v)\coloneqq\max\{u+v-1,0\}\] denote the comonotonicity and countermonotonicity copulas.` (with the field `unitsquare`), `let \[e(k)\coloneqq…,\qquad c(k)\coloneqq…\] denote the trivial and the fair-coin distributions.` (each definition has one of the names, in their order, and the names are not read. The variables of a definition range over the arguments of the noun's objects, the points of `[0,1]` for a copula, and that each defined function is such an object is a claim) |
-| definitions announced | `We consider five signed coefficients of a copula $C$, DISPLAY`, `We further consider two weights of a distribution $\nu$, DISPLAY` (as `For a copula $C$, set DISPLAY`: the words before `of` name what the display defines) |
-| a notation in a `where` | `Set $z\coloneqq\mathrm{NB}(1,\frac12)(0)$, where $\mathrm{NB}(r,p)$ is the negative binomial distribution with parameters $r$ and $p$.`, `…, where $\Phi_{\mathrm N}^{-1}$ is the standard normal quantile function.` (as `We write $\mathrm{NB}(r,p)$ for the …`, before the rest of the sentence) |
-| several definitions in one sentence | `Let $\mathcal C$ denote the set of bivariate copulas, and let DISPLAY denote …`, `For $x\in\mathbb R$, set $\phi(x)\coloneqq x^2+1$, and let $\psi(x)\coloneqq2\phi(x)$.`, `For a copula $C$, we write $C^\top(u,v)\coloneqq C(v,u)$, and $h_C$ for the conditional distribution function of $C$.` (the sentences it is made of, one after the other, joined by `, and` before `let`, `set`, `put`, `define`, `we`, `write`, `denote` or `fix`. A formula after `, and` continues the verb before it (`we write`), and a binder at the start of the sentence is the binder of each part. Read so only if every part is read, and if the sentence as a whole has no reading that compiles) |
-| `we write` a definition | `We write $s(t)\coloneqq t^3-t$.`, `For a copula $C$, we write $C^\top(u,v)\coloneqq C(v,u)$.` (as `set`) |
-| two quantities at once | `For a NOUN $x$, the NAME and the NAME of $x$ are \begin{equation}\alpha(x)\coloneqq…,\qquad\beta(x)\coloneqq….\end{equation}` |
-| constants | `Set $r_0\coloneqq\frac{144+9\sqrt6}{500}\approx0.33209$.`, `Define \begin{equation}d_0\coloneqq…,\qquad\Delta_0\coloneqq….\end{equation}` |
-| a named set | `The joint range of $\alpha$ and $\beta$ is \begin{equation}\Omega\coloneqq\{(\alpha(x),\beta(x)):x\in\mathcal{X}\}.\end{equation}` |
-| a maximum | `For $t\in[-1,1]$, set \begin{align}u(t)\coloneqq\max\{\alpha(x):x\in\mathcal{X},\ \beta(x)=t\}.\end{align}` (a definite description: well defined when the maximum exists) |
-| quantities of a parameter | `For a positive integer $\ell$, we set $Q=2^{-\ell}$ and $\varepsilon=Q^{1/2}$.` (`=` after `we set`, `we put`, `let us set` or `set` defines the left side, as `\coloneqq`; `\ell` is an implicit argument of `Q` and `\varepsilon`) |
+
+Classes and relations:
+
+| Form | Example |
+| --- | --- |
+| a class of the vocabulary | `Let $\mathcal{X}$ denote the class of NOUNS.`, `We denote by $\mathcal{X}$ the set of NOUNS.`, `let $\mathcal{X}$ denote the class of NOUNS, that is, NOUNS with PROPERTY.` (the description after `that is` is in the vocabulary's words) |
+| a class described by its members | `Let $\mathcal F$ denote the class of Borel measurable functions $f:[0,1]\to\mathbb{R}$ with $\int_0^1 f(x)\,dx=0$ and $\int_0^1 f(x)^2\,dx=1$.` (the objects for which the conditions are meaningful and hold: the functions that are integrable with integral zero; it is not asked that every function be integrable. The words `Borel measurable` need `vocab=math`) |
+| relation | `We say that a NOUN $F$ is \emph{supported on the graph} of a Borel measurable $f:[0,1]\to[0,1]$ if $F(u,v)=…$ for all $u,v\in[0,1]$.` |
 | a class of functions | `A map $a:\mathbb R^2\to\mathbb R$ belongs to $\mathcal S_m$ if $|\partial^Ia(x,\xi)|\le B_I(1+|\xi|)^{m-I_2}$ for every $I\in\mathbb N_0^2$ and every $x,\xi\in\mathbb R$.` (also `is in`, `lies in`; the subscript is a parameter of the class, `f\in\mathcal S_m` its use; the constants are placed by their conventions, `B_I` after `I`) |
 | a class of families | the same with a quantity of a parameter (`\lambda=2^j` set for every positive integer `j`) and a constant `uniform in $j$`: the members are families `j ↦ f_j`, `f` in the condition is the member at `j`, and `j` is bound after the constants, so the bound is uniform in `j` |
-| a fixed variable | `To describe the supporting lines of the region, fix $\kappa>0$ and define \[d_\kappa(x,z)\coloneqq x^2z-\kappa\,xz^2.\]`, `For the second regime, fix $b\in(0,\frac12)$ and put $\kappa_b\coloneqq\frac{2(1-b)}{b}$.` |
-| an implicit parameter | `For $b\in(0,\frac12]$, set \begin{equation}z_-(x)\coloneqq\frac{x+b-1}{2(1-b)},\qquad z_+(x)\coloneqq\frac{1-b-(1-2b)x}{2(1-b)}.\end{equation}` |
-| value and derivative | `For $w\in[0,1]$, set $a_w\coloneqq w$, and define continuous functions $\varphi_w,\psi_w:[0,1]\to\R$ by $\varphi_w(1-w)=0$, $\psi_w(0)=0$, and DISPLAY` with `\varphi_w'(x)=\begin{cases}x,&0<x<\frac12,\\1,&\frac12<x<1\end{cases}` in the display (after a binder and a definition `set …`), or `Let $\varphi,\psi:[0,1]\to\R$ be continuous, normalized by $\varphi(0)=0$ and $\psi(0)=0$, with derivatives DISPLAY` (read as `φ(x) = φ(a) + ∫_a^x φ'`; the derivative may be given on open pieces) |
-| a set of pairs | `For $w\in[\frac12,1)$, the support of $\gamma_{T_w}$ is \[S_w\coloneqq\{(x,1-x):0\le x\le1-w\}\cup\{(x,x+w-1):1-w\le x\le1\}.\]` (unions `\cup`, products `[a,b]\times\{c\}`) |
+| law of a construction | `For a Borel measurable $T:[0,1]\to[0,1]$, let $\gamma_T$ denote the law of $(X,T(X))$ for $X$ uniformly distributed on $[0,1]$.` |
+
+Letters of a result or a proof:
+
+| Form | Example |
+| --- | --- |
 | the variable of a result or a proof | `Let $w\in[\frac12,1)$.` (in a proof, `Let $x\in(0,\infty)$. Then $\frac{(x-1)^2}{x}\ge0$.` binds `x` in the later steps of the proof); a condition binds its variables as well: `Let $c>0$.`, `Let $c>0$ and $z\in(0,1)$.` |
-| a bound on a term | `Let $x$ be a real number. Let $x^2<4$.`, and after `Let $n$ be an integer.` also `Let $x>0$, and let $2n+1>5$.`: where all letters of the bound are known, these words introduce nothing and state a condition, as `Suppose that $x^2<4$.` The same holds for a notation: after `We write $\Delta$ for $b^2-4ac$.`, `Let $\Delta>0$.` is the condition `b^2-4ac>0` on the letters `a`, `b` and `c` of the text. And it holds for a symbol that the result itself defines: `Let $k$ be an integer. Set $M\coloneqq2k+1$. Let $M>5$.` About a symbol that the running text defines, write `Suppose that $M>5$.`: `Let $M>5$.` introduces a new `M` there |
 | a bound as the domain | `For every $c>0$, …`, `For $c\ge1$, set …`, `For $0<t\le1$, …` (`c>0` is `c\in(0,\infty)`, `0<t\le1` is `t\in(0,1]`) |
-| a fixed variable of a result | `Fix $x>0$.`, `Fix an integer $k\ge3$.`, `Fix an integer $k\ge3$ and $\lambda>0$.`, `Fix a sufficiently large $R$.`, `Let $c>0$ be fixed.`, `Let $m\ge1$ be a fixed integer.`, `Let $\gamma$ be fixed.` (in a result or a proof, as `Let …`; in the running text, the variable is fixed for the section). About a letter in force, `Fix $x$.` and `Let $x$ be fixed.` say nothing new, and in a proof they do not say what another letter is ([Where a letter holds](#where-a-letter-holds)). `Fix a small $\zeta>0$` does not say how small, and is refused with a finding |
+| a domain that uses an earlier variable | `Let $x\in(0,1]$ and $e\in[0,x]$.` (the claims that use `e` are also about `x`) |
+| a fixed variable | `Fix $x>0$.`, `Fix an integer $k\ge3$.`, `Fix an integer $k\ge3$ and $\lambda>0$.`, `Fix a sufficiently large $R$.`, `Let $c>0$ be fixed.`, `Let $m\ge1$ be a fixed integer.`, `Let $\gamma$ be fixed.` (in a result or a proof, as `Let …`). In the running text, the variable is fixed for the section: `To describe the supporting lines of the region, fix $\kappa>0$ and define \[d_\kappa(x,z)\coloneqq x^2z-\kappa\,xz^2.\]`, `For the second regime, fix $b\in(0,\frac12)$ and put $\kappa_b\coloneqq\frac{2(1-b)}{b}$.` About a letter in force, `Fix $x$.` and `Let $x$ be fixed.` say nothing new, and in a proof they do not say what another letter is ([Where a letter holds](#where-a-letter-holds)). `Fix a small $\zeta>0$` does not say how small, and is refused with a finding |
+| a bound on a term | `Let $x$ be a real number. Let $x^2<4$.`, and after `Let $n$ be an integer.` also `Let $x>0$, and let $2n+1>5$.`: where all letters of the bound are known, these words introduce nothing and state a condition, as `Suppose that $x^2<4$.` The same holds for a notation: after `We write $\Delta$ for $b^2-4ac$.`, `Let $\Delta>0$.` is the condition `b^2-4ac>0` on the letters `a`, `b` and `c` of the text. And it holds for a symbol that the result itself defines: `Let $k$ be an integer. Set $M\coloneqq2k+1$. Let $M>5$.` About a symbol that the running text defines, write `Suppose that $M>5$.`: `Let $M>5$.` introduces a new `M` there |
 | a symbol of a result | `Let $x>0$. Set $y\coloneqq x^2$. Then $y>0$.` (a definition that uses the variables of the result or proof, or the fixed variables of the section, takes them as implicit parameters); a set too: `Let $a$ and $b$ be real numbers. Let $A=\{a,b\}$. Then $a\in A$.` |
 | a symbol with a variable as its subscript | `Let $c>0$, and let $n\ge2$ be an integer. Set $\delta_n\coloneqq\frac cn$. Then $\delta_n>0$.` (the name of the symbol is `\delta_n`, and it takes `c` and `n` as implicit parameters: each use is the symbol at the `n` of its context. Outside the result the name is not defined; a family for every `n` is defined under a binder, `For $n\ge2$, set …`) |
-| a function with parameters, said to be continuous or differentiable | `Let $k\colon\mathbb{R}\to\mathbb{R}$ be a differentiable function. For $t\in\mathbb{R}$, let $h(t)\coloneqq k(t)+t$. Then $h$ is differentiable.` (`h` takes `k` as a parameter; `h` is the function of `t` at the `k` of the result, `h(k)`, and the word is said on the domain of `t`, not on that of the parameter `k`) (`tests/HeldOut`) |
-| a domain that uses an earlier variable | `Let $x\in(0,1]$ and $e\in[0,x]$.` (the claims that use `e` are also about `x`) |
-| upper and lower signs | `For $c\in(0,\infty)$, set $x_\pm(c)\coloneqq c\pm1$.` defines `x_+` and `x_-`; a claim with `\pm` or `\mp` on both sides of an equation, or in an inequality, is the two claims, one for each sign. The other places of a sign are in the table of the formulas |
-| the variable after the definition | `Write $g(t)\coloneqq\min\{\max\{t,0\},1\}$ for $t\in\mathbb{R}$.`, `Define the weight \[a(x,z)\coloneqq x(x+2z),\qquad (x,z)\in[0,1]^2.\]` |
+| a definition in a proof | `For $v\in[0,s]$ and $w\in[0,1-s]$, set $g_v(w)\coloneqq(v+w)^2(2s-3v+3w)$.` inside the proof of a result about $s$, or `Fix $t\in[0,1]$. For $v\in(0,1)$, let $a(v)\coloneqq\frac{t}{1-v}$.` (the variables of the result or the proof that it uses are implicit arguments: `g_v(0)` is `g` at `s`, `v`, `0`, and `a(v)` is `a` at `t`, `v`. A function or a family defined in a result or a proof is local to it: it is visible there and in the proof of the result, and its letter is free again afterwards. One defined in a `definition` environment is a symbol of the article, as one defined in the running text. A number or a set that a result defines, `Let $c=a+b$.`, keeps its meaning after the result until a later sentence gives its letter a new one: two theorems may define the same letter) |
+
+Numbers given by a description:
+
+| Form | Example |
+| --- | --- |
 | the least or the greatest | `For a positive integer $n$, let $j(n)$ be the least positive integer $m$ such that $m^2\ge n$.` (also `smallest`, `minimal`, `largest`, `greatest`, `maximal`; `for which DISPLAY`; `Define $L$ to be|as …`, `We write $L$ for …`, `Denote by $L$ …`): a definite description, well defined where such a least number exists. [Descriptions with a condition](#descriptions-with-a-condition) has its other forms |
 | the only number | `Let $x$ be the unique real number with $x^3=8$.` (`the only`): well defined where exactly one number is described |
-| how many | `Let $N$ be the number of primes $p\le 10$.`, `Write $\omega(n)$ for the number of primes $p$ such that $p\mid n$.` (well defined where finitely many numbers are described) |
-| how many, as a value | `Let $n$ be a positive integer and let $N$ be the number of primes less than $n$.`, `Then the number of positive divisors of $n$ is at most $n$.` (the objects of the noun phrase, real numbers, counted where no notion of the vocabulary has the words; defined where they are finitely many) |
-| a symbol after `let` | `Let $c\coloneqq2$.`, `For $k\ge1$, let \[h(k)=\sup_{\substack{n\ge1\\ n\le k}} j(n).\]` (as after `set`) |
-| law of a construction | `For a Borel measurable $T:[0,1]\to[0,1]$, let $\gamma_T$ denote the law of $(X,T(X))$ for $X$ uniformly distributed on $[0,1]$.` |
+| how many | `Let $N$ be the number of primes $p\le 10$.`, `Write $\omega(n)$ for the number of primes $p$ such that $p\mid n$.`, `Let $n$ be a positive integer and let $N$ be the number of primes less than $n$.`, `Then the number of positive divisors of $n$ is at most $n$.` (the objects of the noun phrase, real numbers, are counted where no notion of the vocabulary has the words. The number is well defined where they are finitely many) |
+| a maximum | `For $t\in[-1,1]$, set \begin{align}u(t)\coloneqq\max\{\alpha(x):x\in\mathcal{X},\ \beta(x)=t\}.\end{align}` (a definite description: well defined when the maximum exists) |
 
 ### Descriptions with a condition
 
