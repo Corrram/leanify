@@ -22774,9 +22774,11 @@ def oneMeaning (ds : List Nat) : M Unit := do
     match st.values[d]? with
     | some (.lam _ _ (.cases (.app p (.loc 0)) (.app (.glob i) (.loc 0)) (.cases (.app q (.loc 0)) b _))) =>
       if g.family && (st.globs[i]?).any fun (o : Glob) => o.family && o.key == g.key then
-        -- (the same formula again says nothing else)
-        let same : Bool := match st.values[i]? with | some (.lam _ _ a) => a == b | _ => false
-        if !same && !apart (.app p (.loc 0)) (.app q (.loc 0)) then fail E.redefined g.key
+        -- (the same formula again says nothing else, also beside a family that already has several ranges)
+        let clash : Bool := match rangesOf st 16 i with
+          | some rs => rs.any fun (r, a) => a != b && !apart r (.app q (.loc 0))
+          | none => !apart (.app p (.loc 0)) (.app q (.loc 0))
+        if clash then fail E.redefined g.key
         modify fun st => { st with hiddenIn := (i, st.locals.lookup d) :: st.hiddenIn }
     | _ => pure ()
 
