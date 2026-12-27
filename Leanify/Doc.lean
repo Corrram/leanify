@@ -1830,10 +1830,10 @@ def parenScript : Nat → List PTok → Option Codes
         if (Math.wFonts.contains n || Math.decorations.contains n) && l.tok == .lbrace && letter x.tok && r.tok == .rbrace then some ([t, l, x, r], rest)
         else if letter t.tok then some ([t], ts) else none
       | k, _ => if letter k || k == .msym 41 then some ([t], ts) else none
-    let found : Option Codes := match base with
-      | some (b, u :: l :: o :: r) =>
+    let test (b rest : List PTok) : Option Codes := match rest with
+      | u :: l :: o :: r =>
         if !t.math || !(u.tok == .msym 95 || u.tok == .msym 94) || l.tok != .lbrace || o.tok != .msym 40 then none
-        else if u.tok == .msym 95 && t.tok == .msym 41 || u.tok == .msym 94 && t.tok == .mvar 101 then none
+        else if u.tok == .msym 95 && t.tok == .msym 41 || u.tok == .msym 94 && t.tok == .mvar 101 && b.length == 1 then none
         else match groupBody (r.length + 2) 0 (o :: r) [] with
           | none => none
           | some (inner, _) =>
@@ -1848,6 +1848,14 @@ def parenScript : Nat → List PTok → Option Codes
               else w!"an exponent in parentheses, $" ++ shown ++ w!"$, usually names a derivative or one of several objects, and no power: define the notation first (We write $" ++
                 shown ++ w!"$ for …), or leave the parentheses out")
       | _ => none
+    -- (behind an index of the base: `$x_1^{(2)}$`)
+    let further (b rest : List PTok) : Option (List PTok × List PTok) := match rest with
+      | u :: l :: r =>
+        if !(u.tok == .msym 95 || u.tok == .msym 94) then none
+        else if l.tok == .lbrace then (groupBody (r.length + 2) 0 r []).map fun (inner, after) => (b ++ (u :: l :: inner) ++ [{ l with tok := .rbrace }], after)
+        else some (b ++ [u, l], r)
+      | _ => none
+    let found : Option Codes := base.bind fun (b, rest) => (test b rest).orElse fun _ => (further b rest).bind fun (b, rest) => test b rest
     found.orElse fun _ => parenScript f ts
 
 /-- `\stackrel{(a)}{\le}`, `\overset{\text{def}}{=}`, `\stackrel{d}{=}`: a relation with an
@@ -26159,6 +26167,11 @@ def claimSentenceHere (c : SentCtx) (topic : Topic) (binds : List Bind) (cls : L
     let closed : M (List Nat) := match again with
       | some (_, ks) => do
         set st1
+        -- (letters that only the words of a condition introduce, `If $a$ is a multiple of $b$, …`: `Elab.realByText`)
+        let named (cl : CClause) : List Codes := (boundAround 16 cl.clause).flatMap (·.1)
+        let said := (binds ++ cls'.flatMap (·.binds)).flatMap lettersOfBind ++ cls'.flatMap named
+        let words := (ks.flatMap named).eraseDups.filter (!said.contains ·)
+        modify fun st => { st with wordNumbers := words.map (st.curEnv, ·) ++ st.wordNumbers }
         let (front, ks) := if c.ctx.kind matches .result _ then lift ks else ([], ks)
         -- (`$x^2>0$ if $x$ is positive.`: the letter is that of a condition)
         if !front.isEmpty then modify fun st => { st with lead := if st.lead == .other then .cond else st.lead }

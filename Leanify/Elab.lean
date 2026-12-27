@@ -897,6 +897,8 @@ adjective of maps that is meant on a domain (`homomorphism`, `injective`) is abo
   ambiguous : List (Nat × Codes × Nat) := []
   /-- The letters that nothing introduces and that a reading took for real numbers, with their environment (`loneNumbers`). -/
   numbersMade : List (Nat × Codes) := []
+  /-- The letters that only the words of a condition introduce (`If $a$ is a multiple of $b$, …`), with their environment (`realByText`). -/
+  wordNumbers : List (Nat × Codes) := []
   /-- The letters that only an assumption of a result names, in an argument of a function (`x` in `Suppose that $f(x)>0$.`), with the environment and
   the other letters of the assumption (`Compile.openArgument`). -/
   openArguments : List (Nat × Codes × List Codes) := []
@@ -5204,9 +5206,12 @@ def phraseWords (p : Phrase) : List Codes := p.filterMap fun i => match i with
 /-- Whether the term names the variable `loc j`. -/
 def namesLoc (j : Nat) (t : Tm) : Bool := Tm.subst (.num 0) j t != Tm.subst (.num 1) j t
 
-/-- The parts of a condition (`$p>1$ and $a$ is an integer`). -/
+/-- The parts of a condition (`$p>1$ and $a$ is an integer`), and its forms where the grammar has several. -/
 def clauseParts : Nat → Clause → List Clause
   | f + 1, .both cs => cs.flatMap (clauseParts f)
+  | f + 1, .firstOf p q | f + 1, .orC p q | f + 1, .xorC p q => clauseParts f p ++ clauseParts f q
+  | f + 1, .aliased _ c => clauseParts f c
+  | _, .scoped m [] none none | _, .holds m => [.fact m]
   | _, c => [c]
 
 /-- Whether a condition of one part names the letter `n`, as far as its form shows it. -/
@@ -5218,6 +5223,9 @@ def partNames (n : Codes) : Clause → Bool
   | .adjectives s as => mentionsLetter n 64 s || as.any fun a => a.2.any (mentionsLetter n 64)
   | .notions s _ _ => mentionsLetter n 64 s
   | .compare a _ b => mentionsLetter n 64 a || mentionsLetter n 64 b
+  | .scoped m _ d _ => mentionsLetter n 64 m || d.any (mentionsLetter n 64)
+  | .pred s _ o => (match s with | .math m => mentionsLetter n 64 m | _ => true) ||
+      (match o with | .math m | .named _ (some m) => mentionsLetter n 64 m | _ => false)
   | _ => true
 
 /-- Whether a condition names the letter `n`. -/
@@ -5250,7 +5258,7 @@ def realByText (st : St) (n : Codes) : Bool :=
   match bs.findIdx? (·.name == n) with
   | none => false
   | some k =>
-    !(st.numbersMade.contains (st.curEnv, n) && (bs[k]?).all (·.pred.isNone) && !(st.under ++ st.envHyps.map (·.clause)).any (clauseNames n)) &&
+    !((st.numbersMade ++ st.wordNumbers).contains (st.curEnv, n) && (bs[k]?).all (·.pred.isNone) && !(st.under ++ st.envHyps.map (·.clause)).any (clauseNames n)) &&
     ((bs[k]?).any fun (b : BindInfo) => b.ty == .real) && !st.envHyps.any (saysMore n ·.clause) && !st.under.any (saysMore n) &&
       (List.range (k + 1)).all fun (j : Nat) => match (bs[j]?).bind (·.pred) with
         | none => true
@@ -5267,8 +5275,9 @@ def integerArgs (p : Phrase) (args : List MT) : M Unit := do
   for m in args do
     if let .id v := m then
       if realByText st v then
+        let x : Codes := if v == w!"x" then w!"y" else w!"x"
         fail E.stop (w!"$" ++ v ++ w!"$ is introduced as a real number, and multiples, divisors and congruences are read of integers: say that $" ++ v ++
-          w!"$ is an integer, or write the equation ($x=k" ++ v ++ w!"$ for some integer $k$)")
+          w!"$ is an integer, or write the equation ($" ++ x ++ w!"=k" ++ v ++ w!"$ for some integer $k$)")
 
 /-! ### Words about a set inside another one
 
