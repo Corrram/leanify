@@ -10228,7 +10228,7 @@ the other is one number: both ends, and the one in the argument. (In `$f(x)<f(y)
 def looseEnds (known : Codes → Bool) : Nat → MT → Option (Codes × Codes × Codes)
   | 0, _ => none
   | f + 1, m => match m with
-    | .quant _ [v] d b =>
+    | .quant true [v] d b =>
       let ends : Option (MT × MT) := match Math.aloneOf d with
         | (.ival a z _ _, true) | (.interval a z, true) => some (a, z)
         | _ => none
@@ -17249,8 +17249,8 @@ def scopeOfBind (b : Bind) : Scope :=
 
 /-- The letters of a range `r` of the statements `s` that nothing introduces, without its own `own` (`x` in `for all $x>M$`): those that vary with it,
 and those that are one number each (the rule above). With `sides`, `r` and `s` are the two sides of an equivalence, which hold for every value of a
-letter that both name. A claim (`claim`) holds for every value of its letters whatever they are. -/
-def lettersOfRange (sc : Scope) (own : List Codes) (r s : List MT) (sides : Bool := false) (claim : Bool := false) :
+letter that both name. A claim (`claim`) holds for every value of its letters whatever they are. `exist`: the range says that there is such a value. -/
+def lettersOfRange (sc : Scope) (own : List Codes) (r s : List MT) (sides : Bool := false) (claim : Bool := false) (exist : Bool := false) :
     M (List Codes × List Codes) := do
   let mut inR : List Codes := []
   for m in r do inR := inR ++ (← newLetters sc m)
@@ -17287,8 +17287,9 @@ def lettersOfRange (sc : Scope) (own : List Codes) (r s : List MT) (sides : Bool
   let varies (v : Codes) : Bool := !isNumber v && (!sides || both v) && ms.any fun m => alone 8 v m || asArgument fn v 64 m
   let vary := new.filter varies
   let rest := new.filter fun v => !isNumber v && !varies v && both v
-  -- (`If $f(x)>f(a)$ for all $a<x<b$, then $b<8$.`: every number `a`, and one number `b`? In `for all $x<y<M$`, `x` varies as `y` does)
-  if !claim && !sides then
+  -- (`If $f(x)>f(a)$ for all $a<x<b$, then $b<8$.`: every number `a`, and one number `b`? In `for all $x<y<M$`, `x` varies as `y` does. In `for some
+  -- $a<x<b$`, it makes no difference)
+  if !claim && !sides && !exist then
     let ends (v : Codes) : List (Bool × Codes) := (Elab.relationsOf v r).flatMap fun (x, rs) =>
       let ms := x :: rs.map (·.2)
       let one (below : Bool) (m : MT) : List (Bool × Codes) := match m with | .id w => if new.contains w then [(below, w)] else [] | _ => []
@@ -17934,15 +17935,15 @@ def settleLetters (f : Nat) (pl : LetterPlace) (sc : Scope) (c : Clause) (outer 
       | b => .many (bare vs ++ [b])
     let around (vs : List Codes) (c : Clause) : Clause := if vs.isEmpty then c else .under (.many (bare vs)) c
     -- (the letters of a range that nothing introduces, `lettersOfRange`; those of a claim are left to the text around it)
-    let split (own : List Codes) (r s : List MT) (sides : Bool := false) : M (List Codes × List Codes) :=
-      if pl == .claim then pure ([], []) else lettersOfRange sc own r s sides isClaim
+    let split (own : List Codes) (r s : List MT) (sides : Bool := false) (exist : Bool := false) : M (List Codes × List Codes) :=
+      if pl == .claim then pure ([], []) else lettersOfRange sc own r s sides isClaim exist
     let c ← onItsRange sc c outer
     let (more, c) ← pluralClause (!isClaim) sc c
     let sc := numbers more ++ sc
     -- (the objects of a phrase that says that they exist, with what is said of each)
     let object (np : List Chunk) (k : Clause) : M (List Codes × Clause) := do
       let (own, r) := rangeOfBind (.noun np)
-      let (_, out) ← split own r (statedIn 16 k)
+      let (_, out) ← split own r (statedIn 16 k) false true
       let (o, k') ← settleLetters f pl (scopeOfBind (.noun np) ++ sc) k (bindMaths [.noun np] ++ outer)
       pure (out ++ o, k')
     -- (`if $x>M$ is a real number, …` introduces a letter that is not in force: it says no more than `if $x>M$`)
@@ -17984,7 +17985,7 @@ def settleLetters (f : Nat) (pl : LetterPlace) (sc : Scope) (c : Clause) (outer 
       pure (out ++ o, .under (match b with | .ifCond _ => b | b => front vary b) k')
     | .thereIs b k => do
       let (own, r) := rangeOfBind b
-      let (vary, out) ← split own r (statedIn 16 k)
+      let (vary, out) ← split own r (statedIn 16 k) false true
       let (o, k') ← settleLetters f pl (scopeOfBind b ++ numbers vary ++ sc) k (bindMaths [b] ++ outer)
       pure (out ++ o, .thereIs (match b with | .ifCond _ => b | b => front vary b) k')
     | .ifThen φ k => do
@@ -18039,7 +18040,7 @@ def settleLetters (f : Nat) (pl : LetterPlace) (sc : Scope) (c : Clause) (outer 
     | .existsNPs nps ks => do
       let b := Bind.many (nps.map .noun)
       let (own, r) := rangeOfBind b
-      let (_, out) ← split own r (ks.flatMap (statedIn 16))
+      let (_, out) ← split own r (ks.flatMap (statedIn 16)) false true
       let mut out := out
       let mut ks' : List Clause := []
       for k in ks do
