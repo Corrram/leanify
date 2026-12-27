@@ -255,7 +255,7 @@ where
     -- (indices side by side, `a_{ij}`)
     let needL := if script && isPlace l then 0 else needLeft l
     let (needR, mark) := if script && isPlace r then (0, none) else needRight r
-    let loose := a.strength < max needL needR || (a.text.startsWith "-" && (needL ≥ 6 || needR ≥ 7)) || (a.openEnd && needR ≥ 7) ||
+    let loose := a.strength < max needL needR || (a.text.startsWith "-" && (needL ≥ 6 || needR ≥ 7)) || (a.openEnd && needR ≥ 6) ||
       match mark with
       | some '_' => !(endScripts a.text).isEmpty
       | some '!' => (endScripts a.text).contains '^' || a.text.endsWith "!"
@@ -314,21 +314,32 @@ where
     | [] => ([], d)
     | .group b :: r => let (xs, d) := go d b; let (ys, d) := go d r; (xs ++ ys, d)
     | .sign " " :: r => go d r
+    -- (`\left]a,b\right[`: the sign after `\left` opens)
+    | .sign "\\left" :: .sign _ :: r => let (ys, e) := go (d + 1) r; (if d == 0 then .sign "(" :: ys else ys, e)
+    | .sign "\\right" :: .sign _ :: r => let (ys, e) := go (d - 1) r; (if d == 1 then .sign ")" :: ys else ys, e)
     | .sign s :: r =>
       let d' := if openingSigns.contains s then d + 1 else if closingSigns.contains s then d - 1 else d
       let (ys, e) := go d' r
       (if d' == 0 || d == 0 then .sign s :: ys else ys, e)
     | p :: r => let (ys, e) := go d r; (if d == 0 then p :: ys else ys, e)
 
+/-- The signs of a name outside of its brackets, without scripts and without `!`. -/
+def outerSigns (ps : List NamePart) : List NamePart :=
+  (topParts ps).filter fun p => match p with
+    | .sign s => !(openingSigns ++ closingSigns ++ ["!", "'", "\\bigl", "\\bigr", "\\Bigl", "\\Bigr"]).contains s
+    | .script .. => false
+    | _ => true
+
 /-- How a name binds with its arguments in place. A name with a relation says something, `x\mid y`, and binds as a statement about its two
-sides does. -/
+sides does. Two signs side by side bind as `-x` does: `(\mathbb{E}T_{n})^{2}` is not `\mathbb{E}T_{n}^{2}` (for `\deg #`: `nameEnd`). -/
 def nameStrength (ps : List NamePart) : Nat :=
   let top := topParts ps
-  if top.any fun p => match p with | .sign s => relationSigns.contains s | .command c _ => relationCommand c | _ => false then 10 else
+  if top.any fun p => match p with | .sign s => s == "\\exists" || relationSigns.contains s | .command c _ => relationCommand c | _ => false then 10 else
   let signs := (top.drop 1).filterMap fun p => match p with | .sign s => operatorStrength s | _ => none
-  signs.foldl min (match top with | .sign "-" :: _ => 9 | _ => 10)
+  let two := (outerSigns ps).length > 1 && !(top.getLast? matches some (.place _))
+  signs.foldl min (if two || top.head? matches some (.sign "-") then 9 else 10)
 
-/-- The end of a name: whether it goes on to the right (`\deg #`), and the place that it ends with. -/
+/-- The end of a name: whether it goes on to the right (`\deg #`, `\sum_{v\in V(#)}\deg(v)`), and the place that it ends with. -/
 def nameEnd (ps : List NamePart) : Bool × Option Nat :=
   let top := topParts ps
   match top.getLast? with
@@ -338,7 +349,7 @@ def nameEnd (ps : List NamePart) : Bool × Option Nat :=
       | .command c _ => relationCommand c
       | _ => false
     (top.length > 1 && !joins, some k)
-  | _ => (false, none)
+  | _ => (top.head? matches some (.sign "\\sum") | some (.sign "\\prod"), none)
 
 /-- The Latin letters that stand in a name as symbols: `x` in `x^{\overline{#}}`, `T` in `T_x`. The letters of a word
 (`\operatorname{max}`) and of an accent are none. -/
@@ -590,6 +601,8 @@ def typesStrength (ts : List Ty) : Nat := match ts with | [.fn ..] => 5 | [_] =>
 lattices and sets (5), sums (6), operations as `\otimes` and `\circ` (7), products and fractions (8), signs (9), and everything else (10). Quantifiers and
 descriptions go on to the right (0). -/
 partial def Tm.strength (cs gs : PrintNames) (t : Tm) : Nat :=
+  -- (a name without places, `\dim_H C`, `-\infty`, also with arguments behind it)
+  let named (N : PrintNames) (i n : Nat) : Nat := if n == N.own i || N.own i == 0 then nameStrength (nameParts (N.name i)) else 10
   match t with
   | .iff .. => 1 | .imp .. => 2 | .or .. => 3 | .and .. => 4
   -- (an equality of functions, `Tm.pointwiseEq`, is an equation)
@@ -613,9 +626,11 @@ partial def Tm.strength (cs gs : PrintNames) (t : Tm) : Nat :=
       | "+", [_, _] => 6
       | "\\cdot", [_, _] | "/", [_, _] => 8
       | "-", _ => if args.length != cs.own i then 10 else if args.length == 1 then 9 else 6
-      | _, _ => if args.length == cs.own i then nameStrength (nameParts n) else 10
-    | (.glob i, args) | (.globAt i _, args) => if args.length == gs.own i then nameStrength (nameParts (gs.name i)) else 10
+      | _, _ => named cs i args.length
+    | (.glob i, args) | (.globAt i _, args) => named gs i args.length
     | _ => 10
+  | .const i | .constAt i _ => named cs i 0
+  | .glob i | .globAt i _ => named gs i 0
   | _ => 10
 
 /-- The body of a sum, a product or a limit goes on to the right: it takes in a factor that is written behind it. So
@@ -657,9 +672,9 @@ partial def Tm.endsInSum (cs : PrintNames) (t : Tm) : Bool :=
   | .app .. => match t.spine with
     | (.lam .., _) => t.betaSpine.1.endsInSum cs
     | (.const i, args) | (.constAt i _, args) => match cs.name i, args with
-      | "\\sum", [_, _, _] | "\\prod", [_, _, _] | "\\sum_{#1}#2", [_, _] | "\\prod_{#1}#2", [_, _] => true
+      | "\\sum", [_, _, _] | "\\prod", [_, _, _] => true
       | "+", [_, y] | "-", [_, y] | "\\cdot", [_, y] | "-", [y] | "", [y] => y.endsInSum cs
-      | _, _ => false
+      | n, _ => (n.startsWith "\\sum_" || n.startsWith "\\prod_") && args.length == cs.own i
     | _ => false
   | _ => false
 
