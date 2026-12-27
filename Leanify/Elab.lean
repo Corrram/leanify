@@ -221,6 +221,8 @@ structure Template where
   owes : List BindInfo := []
   /-- The text had a letter with the name of the notation (`d` of `d(n)`) when it was declared: the letter does not hide the notation. -/
   over : Bool := false
+  /-- There is no letter in `repl` but the arguments (`2n+1` of `a_n`): a relation about the notation says nothing about a letter of the text. -/
+  closed : Bool := false
   /-- The arguments that are functions (`f` of `We write $\mathcal{L}f$ for the Laplace transform of $f$.`): `\mathcal{L}f(s)` is a value of
   `\mathcal{L}f`, while `\lg f(x)` is the notation for `f(x)`. -/
   maps : List Nat := []
@@ -3147,7 +3149,7 @@ def usualSign (k usual : Codes) : M Unit := do
   let st ← get
   if st.usedUnread.contains k || st.unreadLocal.any fun (e, m) => m == k && (e == st.curEnv || st.curProved == some e) then
     fail E.final (w!"an earlier sentence, which is not read, says what $" ++ k.drop 4 ++ w!"$ means, and here the sign would be " ++ usual ++
-      w!": take a name or a sign of your own for it, there and here")
+      w!": take another name or sign for it, there and here")
 
 /-- `|A|` of a set, its number of elements, and `|x|` of a number. -/
 def barsTm (a : Tm) (ty : Ty) : M (Tm × Ty) := do
@@ -4890,7 +4892,7 @@ def opTerm (T : Scope → PF → MT → M (Tm × Ty)) : Nat → Scope → PF →
           let fixed : Bool := match r.1 with
             | .app (.const c) _ => V.methods.any fun md => md.const == c && (match md.ty with | .base _ => true | _ => false)
             | _ => false
-          if fixed then usualSign markNorm w!"the Euclidean norm"
+          if fixed then usualSign markNorm w!"the usual norm of vectors"
           return some r
       -- `\mathbb{E}[X]`, `\operatorname{Cov}(X)` of an element of a type that has them as methods
       -- (a random vector: its mean vector and its covariance matrix)
@@ -8913,7 +8915,7 @@ where
     | 0, _, _, _, _ => fail E.unsupported
     | f + 1, sc, _, x, none => do
       let vals ← fieldAt f sc [] x
-      usualSign markNorm w!"the Euclidean norm"
+      usualSign markNorm w!"the usual norm of vectors"
       pure (.app (.app (.prim .rpow) (sumAll (vals.map fun v => Tm.mul v v))) (.div (.num 1) (.num 2)), .real)
     | f + 1, sc, pf, x, some space => do
       let st ← get
