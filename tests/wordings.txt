@@ -7357,6 +7357,31 @@ Let $a>0$. Let $f(x)=x^2$ for $x>a$. Then $f(a)=a^2$.
 \begin{theorem}Let $x$ be a real number with $x>1$. Then $x^2>1$.\end{theorem} {\bf Proof.} We have $x^2>x$. From now on, let $y$ be a real number with $y>3$. \begin{theorem}We have $x+1>1$ for every real number $x>0$.\end{theorem}
 ! nothing says whether it is over
 
+# A phrase with `a` in front of a statement: each such object in a claim, and refused in a condition
+For a real number $c$ we have $c^2\ge0$.
+= For every real number $c$ we have $c^2\ge0$.
+
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Suppose that for a real number $c$ we have $f(c)=0$. Then $f(0)=0$.
+! can mean one such object or each of them
+
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Suppose that, for a real number $c>1$, $f(c)=0$. Then $f(0)=0$.
+! can mean one such object or each of them
+
+There is no integer $n$ such that for an integer $k$ we have $n=2k$.
+! can mean one such object or each of them
+
+Let $n$ be an integer. Then $n$ is even if and only if for an integer $k$ we have $n=2k$.
+! can mean one such object or each of them
+
+Let $n$ be an integer. If for an integer $k$ we have $n=2k$, then $n=5$.
+! can mean one such object or each of them
+
+A function $f\colon\mathbb{R}\to\mathbb{R}$ is called \emph{tame} if for a constant $C$ we have $|f(x)|\le C$ for all $x\in\mathbb{R}$. \begin{theorem} Let $f$ be tame. Then $f(0)\ge0$. \end{theorem}
+! can mean one such object or each of them
+
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Suppose that for a certain real number $c$ we have $f(c)=0$. Then $f(0)=0$.
+= Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Suppose that for some real number $c$ we have $f(c)=0$. Then $f(0)=0$.
+
 # An implication behind a list, a range behind the second of two statements, and `with` between two statements
 
 Let $x$ and $y$ be real numbers. Then $x>0$, $y>0$ implies $xy>0$.

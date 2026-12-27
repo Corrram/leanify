@@ -25191,7 +25191,8 @@ def existsAt (sc : Scope) (r : Elab.ValueRange) (m : MT) (e : Tm) : M (List Tm) 
   | .list lo hi => do pure (.app (.prim .isInt) e :: (← parts (.chain lo [(.le, m), (.le, hi)])))
   | .set d => parts (.chain m [(.mem, d)])
   | .family .real n cs => do pure (← cs.mapM fun φ => parts (MT.substId n m 32 φ)).flatten
-  | .defined .real p => pure (betaDeep 64 (.app p e)).conjuncts
+  -- (the domain of a definition stands inside its own binder)
+  | .defined .real p => pure (betaDeep 64 (Tm.subst e 0 (.app p (.loc 0)))).conjuncts
   | _ => pure []
 
 /-- A number, a letter, an interval or a condition as the article writes it, for findings (`none`: another formula). -/
@@ -33707,7 +33708,8 @@ def compileAttempt (useFixed : Bool) (envs : List (Codes × Nat)) (c : CState) (
     if inResult && st0.pendingFinding == some Compile.displayOrText then some (Compile.displayOrText, true) else
     -- (`$A$ is not empty and bounded`; `$A$ if and only if $B$, which means that $C$`; `$A$ if $C$, and hence $B$`)
     match ((Natural.unclearNegation (st0.verbs.map (·.1.headD [])) asWritten).orElse fun _ => (Natural.mixedPredicates asWritten).orElse fun _ => explainedIssue.orElse fun _ =>
-        (Natural.unclearConsequence settled asWritten).orElse fun _ => (Natural.unclearRelative asWritten).orElse fun _ => Natural.unclearConstant asWritten).orElse fun _ =>
+        (Natural.unclearConsequence settled asWritten).orElse fun _ => (Natural.unclearRelative asWritten).orElse fun _ =>
+          (Natural.unclearConstant asWritten).orElse fun _ => Natural.unclearIndefinite asWritten).orElse fun _ =>
         if isResult then Natural.unclearImplied asWritten else none with
     | some u => some (asked u)
     | none =>

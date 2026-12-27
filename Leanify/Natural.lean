@@ -9197,6 +9197,42 @@ def unclearConstant (toks : List PTok) : Option Unclear := do
   some ⟨w!"behind a range, `for some constant " ++ c ++ w!"` can mean one constant for all of its values or a number for each: write `there is a constant " ++ c ++
       w!" such that … for all $n$`, or `for every $n$ there is a real number " ++ c ++ w!" such that …`", []⟩
 
+/-- The finding about `Suppose that for a real number $c$ we have $f(c)=0$.`: in a condition, a phrase with `a` in front of a statement can mean one such object or
+each of them. In front of a claim (`For a real number $c$ we have $c^2\ge0$.`) it means each. Not `for an arbitrary …`, which means each, nor `for a certain …`,
+which means one. -/
+def unclearIndefinite (toks : List PTok) : Option Unclear := do
+  let is := items (sentenceBody toks)
+  let known : List Codes := [w!"arbitrary", w!"arbitrarily", w!"certain", w!"suitable", w!"particular", w!"unique", w!"single"]
+  let supposed : List Codes := [w!"suppose", w!"assume", w!"supposing", w!"assuming"]
+  let conditions : List Codes := [w!"if", w!"whenever", w!"when", w!"provided"]
+  let claims : List Codes := [w!"then", w!"so", w!"hence", w!"thus", w!"therefore"]
+  let comma (i : Item) : Bool := i.key == [44]
+  -- (whether a statement that begins at the piece `k` belongs to a condition)
+  let conditional (k : Nat) : Bool :=
+    let left := (is.take k).reverse
+    let parted := left.head?.any comma
+    match if parted then left.drop 1 else left with
+    | [] => false
+    | i :: l =>
+      i.isIn (supposed ++ conditions) || (i.isIn [w!"that"] && l.head?.any (·.isIn (supposed ++ [w!"such", w!"provided", w!"property"]))) ||
+      -- (`Suppose that $f$ is continuous, and that for a real number $c$ …`)
+      ((parted || i.isIn [w!"and", w!"or", w!"but", w!"that"]) &&
+        let between := left.takeWhile fun j => !j.isIn (supposed ++ conditions ++ claims ++ [w!"such"])
+        match (left.drop between.length).head? with
+        | some o => o.isIn supposed || (!o.isIn claims && (!between.any comma || (o.isIn conditions && has [w!"then"] (is.drop k))))
+        | none => false)
+  let k ← (List.range is.length).find? fun k =>
+    let r := is.drop k
+    (starts ph!"for a" r || starts ph!"for an" r) && conditional k && !(r.drop 2).head?.any (·.isIn known) &&
+      match (r.drop 2).dropWhile fun i => i matches .wd .. with
+      | .mt ts :: _ :: _ => !(letters ts).isEmpty
+      | _ => false
+  let r := is.drop k
+  let q := (((r.drop 2).takeWhile fun i => i matches .wd ..).map (·.key)).foldl (fun s w => s ++ w ++ w!" ") []
+  let said : Codes := w!"for " ++ ((r.drop 1).head?.map (·.key)).getD w!"a" ++ if q.isEmpty then [] else w!" " ++ q.dropLast
+  some ⟨w!"in a condition, `" ++ said ++ w!" …` can mean one such object or each of them: write `for some …` or `for every …`",
+    [flat (is.take (k + 1) ++ say (posOf r) [w!"every"] ++ r.drop 2) ++ [period (posOf is)]]⟩
+
 /-- The steps for a phrase that may stand in every sentence. -/
 def phraseSteps (c : Ctx) (is : Items) : Step := constantStep c is ++ whereObject c is ++ numberOfStep is ++ letterList is ++ allOneStep is ++ arbitraryStep is ++ nonzeroStep is ++ hypothesisWith is ++ suchFormulaStep is ++ signatureStep is ++ ((signatureValue c.avoid is).toList.map ([·])) ++ thenWeHaveStep is ++ determinerStep c is ++ monotoneStep is ++ shorterStep c is ++ eachVerbStep is ++ sameSubjectStep is ++ objectButNot is ++ limitStep is ++ limitName c is ++ numberSetStep is ++ deniedEachStep is ++ butNotStep is ++ strictStep is ++ vanishStep is ++ vanishAtStep is ++ equivStep is ++ numberPredicate is ++ onStep c is ++ setOffStep is ++ distinctStep is ++ distinctCondition is ++ countStep is ++ jointStep is ++ differentStep is ++ disjointStep is ++ unequalPair c is ++ indexStep c is ++ termsStep c is ++ togetherStep c is ++
   betweenStep is ++ graphStep is ++ setInWords c is ++ valueBehind is ++ nounBefore is ++ nounsBeforeList is ++ memberStep is ++ numberStep is ++ subsetStep is ++ containsStep c is ++ innerComma is
