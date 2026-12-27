@@ -12886,13 +12886,14 @@ for every positive integer $n$.` at the end of an induction is a claim about eve
 | a later sentence, `Then $x>0$.`, after a phrase in front of such a claim | refused: `x` may be either. Say what `x` is in this sentence, or use another letter |
 
 A bound after `every` ends the bounds that the introduction of the letter states, and the letter
-keeps its kind. After `Let $x>1$.`, `Let $x\in(1,2)$.` or `Let $x$ be a real number with $x^3>1$.`,
-the sentence `For every $x>0$ we have $x^2>0$.` is about every real number `$x>0$`, and after
-`Let $n$ be a positive integer.`, `For every $n\ge0$ we have $n+1>0$.` is about every integer
-`$n\ge0$`. A bound behind the statement has the same meaning: `We have $x^2>0$ for all $x>0$.` If the
-introduction says more than bounds (`Let $x\in A$.`, `Let $n>3$ be an odd integer.`), the words do not
-say whether this still holds, and the sentence is refused: write `For every real number $x>0$ …`. So
-it is with a letter of the running text. Without `every`, `For $x>2$ we have …` adds a condition.
+keeps its kind. After `Let $x>1$.`, `Let $x\in(1,2)$.`, `Let $x$ be a real number in $(1,2)$.` or
+`Let $x$ be a real number with $x^3>1$.`, the sentence `For every $x>0$ we have $x^2>0$.` is about
+every real number `$x>0$`, and after `Let $n$ be a positive integer.`, `For every $n\ge0$ we have
+$n+1>0$.` is about every integer `$n\ge0$`. A bound behind the statement has the same meaning: `We have
+$x^2>0$ for all $x>0$.` If the introduction says more than bounds (`Let $x\in A$.`,
+`Let $n\in\{1,2,3\}$.`, `Let $n>3$ be an odd integer.`), the words do not say whether this still holds,
+and the sentence is refused: write `For every real number $x>0$ …`. So it is with a letter of the
+running text. Without `every`, `For $x>2$ we have …` adds a condition.
 
 A bound after `every` is a condition too where another letter of the sentence is described with the
 letter. After `Let $a>0$. Let $b>a$.`, the sentence `For every $a>1$ we have $b>1$.` means `If $a>1$,

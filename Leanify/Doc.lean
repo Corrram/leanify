@@ -21721,7 +21721,10 @@ def nounParts (np : List Chunk) (v : Codes) (before : List BindInfo) : M (List C
 /-- The conditions that the words with which a letter was introduced state of it, and whether these words say what the letter is besides. -/
 def introConditions (o : Opened) : M (List (List Codes × Nat) × Bool) := do
   let st ← get
-  let some j := st.envBinders.findIdx? (·.name == o.name) | return ([], false)
+  -- (a number `x` and a sequence `(x_n)` beside it have one letter)
+  let isSeq : Bool := match o.bind with | .noun np => (mathsOf np).any fun ts => seqVarName ts == some o.name | _ => false
+  let named := st.envBinders.zipIdx.filter fun (b, _) => b.name == o.name
+  let some (_, j) := (named.find? fun (b, _) => (b.ty != .real) == isSeq) <|> named.head? | return ([], false)
   let more := ((o.more.flatMap (conditionParts 8)).map fun m => (conditionLetters st m, conditionSort st m)).filter (·.1.contains o.name)
   match o.bind with
   | .noun np => do
@@ -24650,11 +24653,38 @@ def rangeOfWhat (v : Codes) : Codes :=
   w!"something is assumed of " ++ q ++ w!" before, and the words do not say whether it holds for the values of this range too: say again what " ++
     q ++ w!" is (for every integer " ++ q ++ w!" with …), or write the range as a condition (If $" ++ v ++ w!">…$, then …)"
 
-/-- Whether a condition (`conditionsOf`) says no more of a letter than bounds: a formula, a word for one (`positive`), a value, or an interval: `$x\in[0,1]$` says
-the same as `$0\le x\le1$`. -/
-def saysBounds (x : List Codes × Nat × Clause) : Bool := [0, 3, 6].contains x.2.1 || match x.2.2 with
-  | .fact (.chain _ [(.mem, d)]) => (match d with | .interval .. | .ival .. | .tuple [_, _] => true | _ => false)
-  | _ => false
+/-- `$[0,1]$`, `$(0,\infty)$`: a range that says no more than `$0\le x\le1$` does. -/
+def isInterval (d : MT) : Bool := match d with | .interval .. | .ival .. | .tuple [_, _] => true | _ => false
+
+/-- Whether a condition (`conditionsOf`) says no more of a letter than bounds: a formula, a word for one (`positive`), a value, or an interval. A list of values,
+`$x\in\{1,2,3\}$`, says more. -/
+def saysBounds (x : List Codes × Nat × Clause) : Bool := match x.2.2 with
+  | .fact (.chain _ [(.mem, .finset [_])]) => true
+  | .fact (.chain _ [(.mem, d)]) => isInterval d
+  | _ => [0, 3, 6].contains x.2.1
+
+/-- The words `np` that introduce a number, without the interval in which it lies (`a real number $x$ in $[0,1]$`, `a point $x$ of the interval $(0,1)$`), if they
+name one: it states bounds, as `$x\in[0,1]$` does, and the rest of the words says what the number is. -/
+def withoutInterval (np : List Chunk) : Option (List Chunk) :=
+  let says (ws : List Codes) (c : Chunk) : Bool := match c with | .w w => ws.contains w | _ => false
+  let own := np.takeWhile (!says [w!"with", w!"such", w!"satisfying"] ·)
+  let rec go : List Chunk → List Chunk → Option (List Chunk)
+    | _, [] => none
+    | front, c :: rest => match says [w!"in", w!"of"] c, rest.dropWhile (says [w!"the", w!"closed", w!"open", w!"unit", w!"interval"]) with
+      | true, .m ts :: behind => if (Math.parseFormula ts).any isInterval then some (front.reverse ++ behind) else go (c :: front) rest
+      | _, _ => go (c :: front) rest
+  -- (`a point of $[0,1]$`, `a number in $[0,1]$`: a real number)
+  let plain (np : List Chunk) : List Chunk := match np with
+    | .w w :: r => if [w!"number", w!"numbers"].contains w then .w w!"real" :: np else .w w :: r
+    | np => np
+  let number (c : Chunk) : List Chunk := if says [w!"point", w!"element"] c then [.w w!"real", .w w!"number"] else
+    if says [w!"points", w!"elements"] c then [.w w!"real", .w w!"numbers"] else [c]
+  (go [] own).map fun np' => plain (np'.flatMap number) ++ np.drop own.length
+
+/-- The formulas in the words `b` that introduce a letter. -/
+def formulasOf (b : Bind) : List MT := (match b with
+  | .every vs d => vs.map fun v => MT.chain (.id v) [(.mem, (Math.aloneOf d).1)]
+  | b => bindMaths [b]).flatMap (conditionParts 8)
 
 /-- The sorts (`conditionSort`) of what the binder of a number says beside its kind: `0` for a bound, `1` for a property. For a letter of the running text, whose words are
 not kept. -/
@@ -24682,7 +24712,7 @@ def withFormula (np : List Chunk) (v : Codes) (ts : List MTok) : List Chunk :=
 /-- The range `d` of the letters `vs` behind `every` or `all`, `every $x>0$`, as a range of its own where the words that have introduced a letter state a bound (`Let
 $x>1$.`, `a positive integer $n$`): the claim is about all values of the range, and not about those alone that the older bound leaves. The letter is what it was: `every
 real number $x>0$`, `every integer $n\ge0$`. So it is where something is assumed of the letter and the rest of the sentence names it (`outside`), `We have $x>0$, and
-$x^3>0$ for every $x>0$.` An interval (`Let $x\in[0,1]$.`) is a bound too. Where the older words say more (`$x\in A$`, `an odd integer $n>3$`), it is open whether
+$x^3>0$ for every $x>0$.` An interval (`$x\in[0,1]$`, `a real number $x$ in $[0,1]$`) is a bound too. Where the older words say more (`$x\in A$`, `an odd integer $n>3$`), it is open whether
 that holds for the values of the range. So it is with a letter of the running text that the result has used (`binderSorts`). Where another letter of the sentence is described with the
 letter (`Let $a>0$. Let $b>a$. For every $a>1$ we have $b>1$.`), the range is a condition on it. `ts`: the formula of the range, `named`: the letters of the sentence.
 `none`: the range as it is. -/
@@ -24690,21 +24720,32 @@ def rangeAnew (c : SentCtx) (outside named : List Codes) (vs : List Codes) (d : 
   let st ← get
   let names := st.envBinders.map (·.name)
   let mine := (st.opened.filter fun o => o.env == st.curEnv && (o.sent == c.idx || o.how != .byLet)).map (·.name)
-  if vs.isEmpty || !vs.all (fun v => names.contains v && !mine.contains v && !isSequence st v) then return none
-  if vs.any fun v => named.any (isDescribedBy st v) then return none
+  -- (a number `a` beside a sequence `(a_n)` is an object of its own)
+  let place (v : Codes) : Option Nat := st.envBinders.findIdx? fun (b : BindInfo) => b.name == v && b.ty == .real
+  if vs.isEmpty || !vs.all (fun v => (place v).isSome && !mine.contains v) then return none
+  let describes (v : Codes) : Bool := isSequence st v && !((notHidden st.envBinders (sameVariable st v)).any fun (x : Nat × BindInfo) => x.2.name == v)
+  if vs.any fun v => describes v || named.any (isDescribedBy st v) then return none
   let mut ends : Bool := false
   let mut kinds : List Bind := []
   for v in vs do
-    let some j := st.envBinders.findIdx? (·.name == v) | return none
+    let some j := place v | return none
     let some b := st.envBinders[j]? | return none
-    if b.ty != .real then return none
-    let (own, words) : List Nat × Option Bind ← match st.opened.find? (fun o => o.name == v && (o.env == st.curEnv || st.curProved == some o.env)) with
-      | some o => do pure ((← introConditions o).1.map (·.2), some o.bind)
+    let opened := st.opened.find? fun o => o.name == v && asIntroduced st o.bind v == v && (o.env == st.curEnv || st.curProved == some o.env)
+    let (own, words) : List Nat × Option Bind ← match opened with
+      | some o => do
+        -- (`a real number in $[0,1]$`: a real number, and a bound)
+        let inside : Option (List Chunk) := match o.bind with | .noun np => withoutInterval np | _ => none
+        let o' : Opened := match inside with | some np => { o with bind := .noun np } | none => o
+        let sorts := (← introConditions o').1.map (·.2)
+        -- (`$x\in[0,1]$` is a bound, and `$x\in\{1,2,3\}$` says more than bounds)
+        let said := formulasOf o'.bind ++ o'.more.flatMap (conditionParts 8)
+        let sorts := if said.all fun m => formulaSort m != 2 || (match m with | .chain _ [(.mem, d)] => isInterval d | _ => false)
+          then sorts.map fun s => if s == 2 then 0 else s else sorts
+        let listed := said.any fun m => match m with | .chain _ [(.mem, .finset (_ :: _ :: _))] => true | _ => false
+        pure (sorts ++ (if inside.isSome then [0] else []) ++ (if listed then [2] else []), some o'.bind)
       | none => pure (binderSorts b, none)
-    -- (`$x\in[0,1]$`, of which the binder says that `$0\le x\le1$`)
-    let own := if (binderSorts b).contains 1 then own else own.map fun s => if s == 2 then 0 else s
     if words.isNone && !(st.fixedAt c.ctx.sec).any (fun o => o.name == v && o.ty == b.ty) then return none
-    let assumed : List (List Codes × Nat × Clause) := (st.envHyps.filter fun h => (hypLetters st names h).contains v).flatMap fun h => match h.clause with
+    let assumed : List (List Codes × Nat × Clause) := (← (st.envHyps.filter fun h => (hypLetters st names h).contains v).filterM (speaksOf c j)).flatMap fun h => match h.clause with
       | .inst .. | .known .. => []
       | k => (conditionsOf st 8 k).filter fun (x : List Codes × Nat × Clause) => x.1.contains v
     if own.any (· != 1) || (!assumed.isEmpty && outside.contains v) then
@@ -24713,7 +24754,8 @@ def rangeAnew (c : SentCtx) (outside named : List Codes) (vs : List Codes) (d : 
     match words with
     | some (.noun np) =>
       let (kind, _) ← nounParts np v (st.envBinders.take j)
-      kinds := kinds ++ [.noun kind]
+      -- (`Let $x$ and $y$ be positive real numbers. For all $x,y>0$ …`)
+      if vs.length == 1 || ![[w!"real", w!"number"], [w!"real", w!"numbers"]].contains (wordsOf kind) then kinds := kinds ++ [.noun kind]
     | some (.every _ d') => if !(Math.aloneOf d').2 && isNumberSet 4 d' then kinds := kinds ++ [.every [v] d']
     | some _ => pure ()
     | none => match (plainNumber b).bind (·.pred) with
