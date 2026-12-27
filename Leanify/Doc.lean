@@ -1623,9 +1623,8 @@ def hasWith (withs : List (List Codes)) : Nat → List PTok → List PTok
     let word (u : PTok) : Option Codes := if u.math then none else match u.tok with | .word w => some (Grammar.lower w) | _ => none
     match ts with
     | h :: rest =>
-      let ws := rest.map word
       if t.tok == .mclose && (word h == some w!"has" || word h == some w!"have") &&
-          withs.any (fun p => !p.isEmpty && ws.take p.length == p.map some) then
+          withs.any (fun p => !p.isEmpty && (rest.take p.length).map word == p.map some) then
         t :: ⟨.word w!"is", h.pos, false⟩ :: ⟨.word w!"with", ((rest.head?.map (·.pos)).getD h.pos), false⟩ :: hasWith withs f rest
       else t :: hasWith withs f ts
     | _ => t :: hasWith withs f ts
@@ -1634,7 +1633,9 @@ def hasWith (withs : List (List Codes)) : Nat → List PTok → List PTok
 indexed by $I$`, which `nounPhrase` reads as a map of the elements of `I` (a family of the
 objects of the noun). -/
 def familyVars (ts : List PTok) : List PTok :=
+  -- (only where a formula begins: the tokens behind every other place are not looked at)
   let famSeg : List PTok → Option (PTok × Tok × Tok × List PTok) := fun us =>
+    if (us.head?.map (·.tok)) != some .mopen then none else
     match (us.map (·.tok) : List Tok) with
     | .mopen :: .msym 40 :: a :: .msym 95 :: rest =>
       let (i, r) := match rest with
@@ -1671,6 +1672,7 @@ def familyVars (ts : List PTok) : List PTok :=
       else .mvar y :: atIndex i f (.msym 95 :: j :: r)
     | f + 1, t :: r => t :: atIndex i f r
   let famSig : List PTok → Option (PTok × Tok × Tok × Tok × List Tok × List Tok × List PTok) := fun us =>
+    if (us.head?.map (·.tok)) != some .mopen then none else
     match (us.map (·.tok) : List Tok) with
     | .mopen :: .msym 40 :: a :: .msym 95 :: rest =>
       let (i, r, n0) : Option Tok × List Tok × Nat := match rest with

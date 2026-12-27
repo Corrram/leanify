@@ -882,9 +882,9 @@ def proseStop (ctx : Context) (ts : List PTok) : Stop :=
     let ts := Notation.satisfiesForm n (Notation.seqRanges n (Notation.andOver n (Notation.familyVars (Notation.rewriteWords Notation.standardWords n none ts))))
     Notation.unbraceFont n (Notation.oneToOne n (Notation.dropCounts (Notation.dropUnconstraining n (Notation.standardForms n false false none ts))))
   let parsed (ts : List PTok) : Bool := (Grammar.parseSentence { ctx, toks := standard ts, start := 0, stop := 0 }).isSome
-  -- (also by a small step, `Since $x>3$, we have $x>2$.`)
-  let read (ts : List PTok) : Bool := parsed ts ||
-    !(Natural.readings (fun _ ts => if parsed ts then [[()]] else []) false 40 { avoid := [], inResult := ctx.kind matches .result _, inProof := ctx.kind == .proof } ts).isEmpty
+  -- (also by a small step, `Since $x>3$, we have $x>2$.`: not words without a formula, nor the beginnings of a very long sentence, which would take seconds)
+  let read (ts : List PTok) : Bool := parsed ts || (ts.any (·.math) && ts.length ≤ 200 &&
+    !(Natural.readings (fun _ ts => if parsed ts then [[()]] else []) false 40 { avoid := [], inResult := ctx.kind matches .result _, inProof := ctx.kind == .proof } ts).isEmpty)
   let reads (k : Nat) : Bool :=
     let pre := ts.take k
     let pre := (pre.reverse.dropWhile fun p => p.tok == .punct 44).reverse
