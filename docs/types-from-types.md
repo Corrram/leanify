@@ -443,7 +443,8 @@ The symbols that the vocabulary reads (`\circ`, `\oplus`, `\otimes`, `\wedge`, `
 operation symbol is read only in parentheses: the parser sees from the tokens whether it
 had them, and marks the term where it had none. The reading does not use associativity
 that the article states, so `$x\star y\star z$` takes parentheses also for an associative
-operation.
+operation. For a notation (`We write $x\star y$ for …`) a product beside the symbol takes
+parentheses too: nothing says how strongly a new sign binds.
 
 *Said of an operation.* `associative`, `commutative`, `idempotent` and `a neutral element
 of $\star$` are written out as their statements about the operation, as `reflexive` is for
