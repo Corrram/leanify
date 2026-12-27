@@ -1006,6 +1006,9 @@ def linkedCondition (is : Items) : Option Items := do
   let h := dropCommaEnd (r.take i)
   if has [w!"if", w!"when", w!"whenever", w!"unless"] h then some h else none
 
+/-- The findings about the grouping of statements around a link. -/
+def linkFindings : List Codes := [unclearIff, unclearOnly, unclearBoth]
+
 /-- The statements with `but` as `and`. `A if B but C`: a part of the condition, or a further statement. -/
 def settle (e : Env) (rs : List Run) : R (List Run) :=
   let rec go : Bool → List Run → R (List Run)
@@ -1239,6 +1242,11 @@ def runs : Nat → Env → Op → Bool → Items → R (List Run)
       | .ok rs =>
         if let some x := takenAgain e rs then
           if !e.lenient then unclear (unclearAgain x)
+        -- (`If $a>1$ and $b>2$ if and only if $c>3$, then …`)
+        if !e.lenient then
+          match (do eval f { e.inside with skeleton := true } .inner (← settle e rs) : R Got) with
+          | .error (.unclear msg) => if linkFindings.contains msg then unclear msg
+          | _ => pure ()
       | .error _ => pure ()
     if let some (neg, h, t) ← condFront is then
       let s ← hypo f e (Natural.withoutAsWell h)

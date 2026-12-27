@@ -5,12 +5,14 @@ $x$ with $f(x)=0$` are about the elements of the domain, and `$i<j$` about the n
 condition, in a bound of another letter or in the phrase of a counted object. Each wording (`ONE`, `TWO`, …) is compared with the meaning that this
 script writes down, as a claim, as a hypothesis and as a condition; the first wording of each list has the range in its words. Of a function on `ℝ` a
 letter ranges over all real numbers. A letter that only a hypothesis names (`LEAST`: `Suppose that $f(y)\\ge f(x)$ for all $y$.`) lies in the domain too.
+The same holds for letters with a subscript (`renamed`: `$f(x_1)<f(x_2)$ for all $x_1<x_2$`).
 
 A phrase binds its letter for itself alone. Sentences that name the letter elsewhere (`INSIDE`: `If there is an integer $k>m$, then $k>0$.`, `AFTER`:
 `Suppose that there is an integer $k>m$. Suppose that $k>0$.`) or that introduce it twice (`AGAIN`: `For every integer $k>3$ there is an integer $k>5$.`)
 have to be refused."""
 
 import itertools
+import re
 
 from . import readings
 
@@ -251,10 +253,18 @@ def deep(t):
     return t
 
 
+def normal(s):
+    n, t = readings.plain(s)
+    return n, deep(t)
+
+
 def same(c, d):
-    """Whether two readings say the same."""
-    (n, t), (m, u) = readings.plain(c), readings.plain(d)
-    return n == m and deep(t) == deep(u)
+    """Whether two readings say the same, up to the order of the letters in front of them."""
+    if normal(c) == normal(d):
+        return True
+    kinds, rest = readings.gathered(d)
+    forms = normal(d), normal("".join(kinds) + rest)
+    return any(normal(o) in forms for o in readings.orders(c))
 
 
 def statements(letters, term, read, phrase, range_):
@@ -318,6 +328,27 @@ def compared(letters, term, phrase):
             yield front + w.format(s.format(t=t)), f"for all ${phrase % x}$, " + w.format(SAID[0].format(t=t))
 
 
+def renamed(text):
+    """The text with `x_1`, `x_2` and `x_3` in the place of `x`, `y` and `z`."""
+    names = {"x": "x_1", "y": "x_2", "z": "x_3"}
+    parts = text.split("$")
+    return "$".join(re.sub(r"(?<![a-z\\\\])[xyz](?![a-z])", lambda m: names[m[0]], p) if i % 2 else p for i, p in enumerate(parts))
+
+
+def about(thing):
+    """(a theorem about one of the `OBJECTS`, what its reading may be, or the theorem that says the same)"""
+    intro, front, letters, term, read, phrase, range_ = thing
+    claim = (term % 1 + "=7", read % 1 + "=7")
+    for wordings, meaning, own in statements(letters, term, read, phrase, range_):
+        for w in wordings:
+            yield from places(intro, front, w, meaning, claim)
+        for text in own:
+            yield f"{intro} {text}", [front + m for m in meaning]
+    for wording, plain in compared(letters, term, phrase):
+        for (text, _), (other, _) in zip(places(intro, front, wording, [], claim), places(intro, front, plain, [], claim)):
+            yield text, other
+
+
 def refused():
     intro = "Let $m$ be an integer. "
     for p, s, place in itertools.product(PHRASES, ABOUT, INSIDE + AFTER):
@@ -337,16 +368,10 @@ def refused():
 
 def cases():
     """(the theorem, what its reading may be; `None`: it is refused; or the theorem that says the same)"""
-    for intro, front, letters, term, read, phrase, range_ in OBJECTS:
-        claim = (term % 1 + "=7", read % 1 + "=7")
-        for wordings, meaning, own in statements(letters, term, read, phrase, range_):
-            for w in wordings:
-                yield from places(intro, front, w, meaning, claim)
-            for text in own:
-                yield f"{intro} {text}", [front + m for m in meaning]
-        for wording, plain in compared(letters, term, phrase):
-            for (text, _), (other, _) in zip(places(intro, front, wording, [], claim), places(intro, front, plain, [], claim)):
-                yield text, other
+    for thing in OBJECTS:
+        yield from about(thing)
+    for text, other in about(OBJECTS[0]):
+        yield renamed(text), other
     for text in refused():
         yield text, None
 
