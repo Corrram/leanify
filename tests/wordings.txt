@@ -7088,6 +7088,20 @@ Let $D(\mathcal{A},\mathcal{B})=(\mathcal{B},\mathcal{A})$. Then $1=1$.
 For $r>0$, let $D_r(\mathcal{C},\eta)=(\mathcal{C},r\eta)$. Then $1=1$.
 ! can be a pair or the open interval
 
+# Two factorial signs are the double factorial
+
+We have $3!!=720$.
+! two factorial signs
+
+For every integer $n\ge1$ we have $(2n)!!=2^nn!$.
+! two factorial signs
+
+We have $(3!)!=720$.
+= We have $\bigl(3!\bigr)!=720$.
+
+We write $n!!$ for the double factorial of $n$. \begin{theorem} We have $5!!=15$. \end{theorem}
+= \begin{theorem} The double factorial of $5$ is $15$. \end{theorem}
+
 # An implication behind a list, a range behind the second of two statements, and `with` between two statements
 
 Let $x$ and $y$ be real numbers. Then $x>0$, $y>0$ implies $xy>0$.

@@ -1860,6 +1860,13 @@ def parenScript : Nat → List PTok → Option Codes
     let found : Option Codes := base.bind fun (b, rest) => (test b rest).orElse fun _ => (further b rest).bind fun (b, rest) => test b rest
     found.orElse fun _ => parenScript f ts
 
+/-- The finding for two factorial signs, `$5!!$`: the reader takes them for the double factorial `$5\cdot3\cdot1$`, and not for the factorial of a factorial. -/
+def twoFactorials : List PTok → Option Codes
+  | t :: u :: r => if t.math && t.tok == .msym 33 && u.tok == .msym 33 then
+      some w!"two factorial signs, $n!!$, are the double factorial and not the factorial of $n!$: write the words (the double factorial of $n$), or parentheses, $(n!)!$"
+    else twoFactorials (u :: r)
+  | _ => none
+
 /-- `\stackrel{(a)}{\le}`, `\overset{\text{def}}{=}`, `\stackrel{d}{=}`: a relation with an
 annotation above it. `def`, `\triangle` or `:` above `=` make it `\coloneqq`; `d`, `D`,
 `\mathcal{D}`, `\mathcal{L}`, `law` or `dist` above `=` make it equality in distribution. An
@@ -36525,13 +36532,18 @@ def parenNotation (st : St) (s : Sentence) : Bool :=
   Notation.declares s.toks || st.templates.any fun t => (t.pat.zip ((t.pat.drop 1).zip (t.pat.drop 2))).any fun (a, b, c) =>
     (a == .fixed (.msym 95) || a == .fixed (.msym 94)) && b == .fixed .lbrace && c == .fixed (.msym 40)
 
+/-- Whether a notation of the article has two factorial signs, `$n!!$`, or the sentence introduces one. -/
+def factorialNotation (st : St) (s : Sentence) : Bool :=
+  Notation.declares s.toks || st.templates.any fun t => (t.pat.zip (t.pat.drop 1)).any fun (a, b) => a == .fixed (.msym 33) && b == .fixed (.msym 33)
+
 /-- `compileOneSaid`, of a sentence as its print shows it (`Notation.shownBraces`), in an article that gives words and signs of the core a meaning of its own. -/
 def compileOneOwn (envs : List (Codes × Nat)) (c : CState) (s0 : Sentence) : CState :=
   let shown := Notation.shownBraces s0.toks
   let s : Sentence := match shown with | .ok toks => { s0 with toks } | .error _ => s0
   let unseen : Option Codes := match shown with
     | .error msg => some msg
-    | .ok toks => if parenNotation c.st s0 then none else Notation.parenScript (toks.length + 1) toks
+    | .ok toks => (if parenNotation c.st s0 then none else Notation.parenScript (toks.length + 1) toks).orElse fun _ =>
+        if factorialNotation c.st s0 then none else Notation.twoFactorials toks
   let r := match unseen.orElse fun _ => otherLog c s with
     | some msg => compileRefused envs c s msg
     | none =>
