@@ -18,7 +18,8 @@ Leanify closes that gap.
   condition that is missing: each is a LaTeX warning at its line, and nothing is asserted
   about that sentence.
 * **Lean decides.** A proof is accepted by the kernel or it is not, a step may use only
-  the results it cites, and a theorem that is false as stated is refuted.
+  the steps before it and the results that its proof has cited so far, and a theorem that
+  is false as stated is refuted.
 
 The work is three steps, and the first two need no knowledge of Lean
 ([quick start](https://corrram.github.io/leanify/quickstart/)).

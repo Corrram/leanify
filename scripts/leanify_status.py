@@ -118,6 +118,9 @@ def certified(article, report, source, a):
     print(f"  {plural(len(defs), 'definition')}, {plural(len(claims), 'claim')} "
           f"({plural(roles('statement'), 'statement')} of results, {plural(roles('proof step'), 'step')} of proofs"
           + (f", {roles('text')} in the text" if roles("text") else "") + ")")
+    over = sum(bool(s.get("passedOver") or s.get("passedOverHeadings")) for s in sentences)
+    if over:
+        print(f"  {plural(over, 'sentence')} with words that no claim says (`leanify check` names them)")
     print()
     print("Where the claims stand")
     text = [c for c in claims if c["status"] == "text"]
@@ -131,7 +134,10 @@ def certified(article, report, source, a):
         if count(st) or st in ("refuted", "unverified"):
             print(f"  {count(st):>4} {what}")
     bad_defs = [d for d in defs if not d.get("justification") and not d.get("undefined")]
-    print(f"  {len(defs) - len(bad_defs):>4} of {plural(len(defs), 'definition')} shown to be well defined")
+    assumed = [d for d in defs if ".Assumed.wellDefined" in (d.get("justification") or "")]
+    print(f"  {len(defs) - len(bad_defs) - len(assumed):>4} of {plural(len(defs), 'definition')} shown to be well defined")
+    if assumed:
+        print(f"  {len(assumed):>4} of them assumed to be")
     print()
 
     items = Items(source, a.width)

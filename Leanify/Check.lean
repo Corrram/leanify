@@ -172,7 +172,7 @@ def errMessage (e : Err) : String :=
     else if e.code == E.type then "type mismatch"
     else if e.code == E.unsupported then "unsupported construction"
     else if e.code == E.noun then "unknown noun"
-    else if e.code == E.label then "unknown label"
+    else if e.code == E.label then "no statement with this label is read before this sentence"
     else if e.code == E.free then "unbound variable"
     else if e.code == E.redefined then "symbol defined twice"
     else if e.code == E.referent then "no referent"
@@ -581,7 +581,7 @@ def andList : List String → String
 /-- The tokens of the sentences of an article, as the compiler segments them. -/
 def sentenceToks (src : Source) : Array (List PTok) := Id.run do
   let some k := src.findIdx? isBeginDocument | return #[]
-  let some ms := macrosOf (joinLines (src.take k)) | return #[]
+  let some ms := BodyMacros.macros src k | return #[]
   let bs := bodyBlocks (src.drop (k + 1)) (linesOffset (src.take (k + 1)))
   match lexSeg ms bs [] {} with
   | some (ss, _, st) => return ((Standing.expand (ss ++ segFinish st)).map (·.toks)).toArray
@@ -605,7 +605,10 @@ def unknownNotation (d : Doc) (toks : List PTok) : List String :=
       (prev.any fun q => q.tok == .msym 95 || q.tok == .msym 94)
   ((toks.zip ((none :: toks.map some).take toks.length)).filterMap fun (p, prev) => match p.tok with
     -- (a letter with a mark, `V'`, is a name)
-    | .cmd n => if p.math && !Math.isMarked n && !known (Codes.toString n) && !decor prev (Codes.toString n) then some ("\\" ++ Codes.toString n) else none
+    -- (a command that the body of the article defines, by its name there)
+    | .cmd n =>
+      let n' := if BodyMacros.sign.isPrefixOf n then n.drop BodyMacros.sign.length else n
+      if p.math && !Math.isMarked n && !known (Codes.toString n) && !decor prev (Codes.toString n) then some ("\\" ++ Codes.toString n') else none
     | _ => none).eraseDups
 
 /-- The noun phrases with which a sentence introduces objects: the words after `be a`,
@@ -994,6 +997,82 @@ def proseReason (known : Std.HashSet String) (ctx : Context) (ts : List PTok) : 
     | ws => s!"{stop}; no reading for {fewOf 4 (ws.map fun w => s!"\"{w}\"")}"
   if (endStop ctx ts).isNone && !(shownWords ts).isEmpty && noPeriod ts then stop ++ "; it ends without a period" else stop
 
+/-! ## Words that no claim says
+
+The claims of a sentence can leave out some of its words: a reason in words, the words before `that is`, the digits after `\approx` (`Doc.passed`), a condition
+in a tag or in a marginal note. A heading can say for what its result or its item holds (`Context.headings`). The reading passes over such words, and every report
+lists them. -/
+
+/-- The source from `a` to `b` on one line, without comments. -/
+def printedPart (all : Array Nat) (a b : Nat) : String :=
+  let ls := (all.extract a b).toList.splitOn 10
+  " ".intercalate ((ls.flatMap fun l => (Codes.toString (BodyMacros.printed l)).splitOn " ").filter (!·.isEmpty))
+
+/-- Whether a tag or a note says when something holds. The number or the name of a formula does not. -/
+def saysWhen (t : Codes) : Bool :=
+  let letters := t.map fun c => if Lex.isLetter c then Lex.lower c else 32
+  let words := letters.splitOn 32
+  t.any [60, 61, 62].contains || words.any [w!"if", w!"when", w!"whenever", w!"unless", w!"provided", w!"assuming", w!"for", w!"only", w!"except",
+    w!"le", w!"leq", w!"ge", w!"geq", w!"ne", w!"neq", w!"in"].contains
+
+/-- The conditions in the tags and the marginal notes of a part of the source, `\tag{if $x\ge7$}` and `\marginpar{for $x>1$ only}`: layout for the lexer. -/
+def notedConditions : Nat → Codes → List String
+  | 0, _ => []
+  | _ + 1, [] => []
+  | f + 1, c :: cs =>
+    if c != 92 then notedConditions f cs else
+    let name := (Lex.takeWhile Lex.isLetter cs).1
+    let r := match cs.drop name.length with | 42 :: r => r | r => r
+    match (if [w!"tag", w!"marginpar", w!"marginnote"].contains name then r else []) with
+    | 123 :: r => match Lex.group 100000 0 r [] with
+      | some (t, r', _) => (if saysWhen t && (name == w!"tag" || t.contains 36) then [Codes.toString t] else []) ++ notedConditions f r'
+      | none => notedConditions f r
+    | _ => notedConditions f cs
+
+/-- Words that no claim says. -/
+structure PassedOver where
+  sentence : Nat
+  /-- The heading of the result, the proof or the item of the sentence. -/
+  heading : Bool
+  text : String
+
+/-- The words of the article that no claim says, in their order. A heading stands at the first sentence behind it that is read. -/
+def Doc.passedOver (d : Doc) (all : Array Nat) : List PassedOver := Id.run do
+  let S := d.listed
+  let repeated := d.repeated
+  let O := d.outcomes.toArray
+  let mut out : List PassedOver := []
+  let mut headings : List Nat := []
+  for s in [0:S.size] do
+    let (ctx, a, b) := S[s]!
+    let read := match O[s]? with | some (.compiled _ _) => true | _ => false
+    if repeated[s]! || ctx.standing || !read then continue
+    for (x, y) in ctx.headings do
+      unless headings.contains x do
+        headings := x :: headings
+        out := ⟨s, true, printedPart all x y⟩ :: out
+    for (x, y) in (d.passed.lookup s).getD [] do
+      out := ⟨s, false, printedPart all x y⟩ :: out
+    -- (also a note behind the sentence, before the next one and before the end of the result)
+    let next := match S[s + 1]? with | some (_, a', _) => max b a' | none => all.size
+    let behind := (((Codes.toString (all.extract b next).toList).splitOn "\\end{").headD "").splitOn "\\begin{" |>.headD ""
+    let text := (Codes.toString (all.extract a b).toList ++ behind).splitOn "\n" |>.map fun l => BodyMacros.printed (Codes.ofString l)
+    for t in text.flatMap fun l => notedConditions (l.length + 1) l do
+      out := ⟨s, false, t⟩ :: out
+  return out.reverse
+
+/-- The number of sentences and headings that have such words. -/
+def passedCount (over : List PassedOver) : Nat := (over.map fun p => (p.sentence, p.heading)).eraseDups.length
+
+/-- `Theorem t1`, or the beginning of the statement of a result without a label: the name of the environment of sentence `s`. -/
+def Doc.envName (d : Doc) (all : Array Nat) (s : Nat) : String :=
+  let S := d.listed
+  let (ctx, _, _) := S[s]!
+  if !ctx.label.isEmpty then s!"{capitalize (kindString ctx.kind)} {Codes.toString ctx.label}" else
+  let first := ((List.range S.size).find? fun t => (S[t]!).1.env == ctx.env && !(S[t]!).1.standing).getD s
+  let (_, a, b) := S[first]!
+  s!"{capitalize (kindString ctx.kind)} \"{printedPart all a (a + min 32 (b - a))}{if b - a > 32 then "…" else ""}\""
+
 /-- Diagnostics for a compiled document. A result (theorem, lemma, …) whose
 sentences have no reading is reported once, at its first such sentence, with the
 notation in them that nothing defines. A sentence that failed is reported with
@@ -1020,6 +1099,7 @@ def diagnostics (V : Vocab) (rel : String) (lines : List (List Nat)) (d : Doc)
   let S := d.listed
   let repeated := d.repeated
   let O := d.outcomes.toArray
+  let over := d.passedOver all
   let texts : Array (List Char) := S.map fun (_, a, b) =>
     (Codes.toString (all.extract a b).toList).toList
   let toks := sentenceToks lines
@@ -1309,6 +1389,12 @@ def diagnostics (V : Vocab) (rel : String) (lines : List (List Nat)) (d : Doc)
             if defined && cl.body.defined != .tt then
               out := out ++ [s!"{rel}:{l}:{c}: info: claim {k} is meaningful if: {V.texTypes (cl.body.defined.tex cs gs [])}"]
           | none => pure ()
+      -- (the words that the reading of the sentence passes over)
+      match over.filter (·.sentence == s) with
+      | [] => pure ()
+      | ps =>
+        let shown := ps.map fun p => s!"{if p.heading then "the heading " else ""}\"{p.text}\""
+        out := out ++ [s!"{rel}:{l}:{c}: info: passed over, no claim says {if ps.length == 1 then "it" else "them"}: {"; ".intercalate shown}"]
   return (out, cov)
 
 /-- The end of a sentence in the text: its span ends one code point into its last
@@ -1377,6 +1463,32 @@ def notDefinedHere (V : Vocab) (d : Doc) (tex : Bool := false) : List String :=
     | some (ws, _) => s!"{sym} ({String.intercalate " " (ws.map Codes.toString)})"
     | none => sym
 
+/-- The types in a term: those of its variables, those at which its constants stand, and the classes of the structures that it asks for. -/
+def typeUses : Tm → List Ty
+  | .constAt _ tys => tys
+  | .inst t | .numAt _ t => [t]
+  | .lam t a b => t :: typeUses a ++ typeUses b
+  | .all t b | .ex t b | .the t b => t :: typeUses b
+  | .app x y | .add x y | .sub x y | .mul x y | .div x y | .eq x y | .lt x y | .le x y
+  | .and x y | .or x y | .imp x y | .iff x y | .guard x y => typeUses x ++ typeUses y
+  | .neg x | .abs x | .powNat x _ | .not x => typeUses x
+  | .cases p v r => typeUses p ++ typeUses v ++ typeUses r
+  | _ => []
+
+/-- The entries of the vocabulary that the definitions and the claims of an article use, each with its name in the readings (`#` stands for an argument)
+and its Lean name. What the article does not define is no entry (`notDefinedHere`). -/
+def usedEntries (V : Vocab) (d : Doc) : List (String × String) :=
+  let ts := d.values ++ d.claims.map (·.body)
+  let rec parts : Ty → List Ty
+    | .fn a b | .tapp a b => parts a ++ parts b
+    | t => [t]
+  let types := ((ts.flatMap typeUses).eraseDups.flatMap parts).eraseDups.filterMap fun t => match t with
+    | .base k => (V.typeLean[k]?).map fun l => (V.types.getD k [], l.1)
+    | .tcon c => (V.tycons[c]?).map fun c => (c.name, c.lean)
+    | _ => none
+  let consts := ((ts.flatMap (·.constUses)).map (·.1)).eraseDups.filterMap fun i => (V.constLean[i]?).map fun l => (V.constNames.getD i [], l)
+  ((types ++ consts).filter fun e => !e.2.isEmpty && !Vocab.isDeclaredName e.2).map fun e => (Codes.toString e.1, Codes.toString e.2)
+
 /-- The results that the article quotes from the literature and does not prove (their
 heading cites a source, and no proof of the article proves them), by label or by line:
 the article assumes them. -/
@@ -1421,6 +1533,13 @@ def nounCandidates (V : Vocab) (cov : Coverage) (k : Nat := 12) : List String :=
   ((counted.toArray.qsort fun a b => a.2 > b.2 || (a.2 == b.2 && a.1 < b.1)).toList.take k).map (·.1)
 
 open Lean (Json toJson) in
+/-- The words of sentence `s` that no claim says, and the headings before it, for a record of the sentence. Nothing where there are none. -/
+def passedJson (over : List PassedOver) (s : Nat) : List (String × Json) :=
+  let here := over.filter (·.sentence == s)
+  (match here.filter (!·.heading) with | [] => [] | ps => [("passedOver", toJson (ps.map (·.text)))]) ++
+    (match here.filter (·.heading) with | [] => [] | ps => [("passedOverHeadings", toJson (ps.map (·.text)))])
+
+open Lean (Json toJson) in
 /-- The check as JSON, for tools: the findings, every sentence with its place, its
 text and its outcome, the definitions and the claims with their readings, and the proofs. With
 `prose`, a sentence without a reading has its `reason` (`proseReason`). -/
@@ -1437,6 +1556,7 @@ def checkJson (V : Vocab) (path : String) (src : SourceFiles) (d : Doc) (out : L
   let symbols := d.globNames
   let toks := if prose then sentenceToks lines else #[]
   let known : Std.HashSet String := if prose then knownWords V d else {}
+  let over := d.passedOver all
   let mut sents : Array Json := #[]
   for s in [0:d.sentences.length] do
     let (ctx, a, b) := S[s]!
@@ -1459,7 +1579,7 @@ def checkJson (V : Vocab) (path : String) (src : SourceFiles) (d : Doc) (out : L
       ("text", toJson (Codes.toString (all.extract a b).toList))] ++
       -- (a sentence of the running text that is stated here again)
       (if ctx.standing then [("standing", toJson true)] else [])
-    sents := sents.push (Json.mkObj (base ++ o))
+    sents := sents.push (Json.mkObj (base ++ o ++ passedJson over s))
   let roleOf (r : Role) : String := match r with
     | .definition => "definition" | .statement _ => "statement" | .step _ => "proof step" | .text => "text"
   let claims : List Json := (List.range d.claims.length).map fun k =>
@@ -1486,12 +1606,16 @@ def checkJson (V : Vocab) (path : String) (src : SourceFiles) (d : Doc) (out : L
     ("readFromVocabulary", toJson readAs),
     ("nounCandidates", toJson (nounCandidates V cov 1000))]
 
+/-- The names of notions, as an author writes them. -/
+def declaredNames (ds : List Declared) : List String :=
+  (ds.map fun d => (Codes.toString ((d.words.intersperse [32]).flatten)).replace " - " "-").eraseDups
+
 /-- Compile the article at `path` natively, with the files it inputs, and print its
 diagnostics (as JSON with `json`). Returns the number of sentences that failed to
 compile. -/
 def checkArticle (V : Vocab) (path : System.FilePath) (prose claims : Bool := false)
     (json : Bool := false) (defined : Bool := false) (extra : List Declared := [])
-    (definitions : Bool := false) : IO Nat := do
+    (definitions : Bool := false) (listEntries : Bool := false) : IO Nat := do
   let src ← readSource path
   let lines := src.lines.toList
   -- the notions that the article declares in its preamble (and those of `--notions`)
@@ -1527,7 +1651,7 @@ def checkArticle (V : Vocab) (path : System.FilePath) (prose claims : Bool := fa
     let origin (l : Nat) : String × Nat := src.origin[l - 1]?.getD (path.toString, l)
     let (out, cov) := diagnostics V path.toString lines d prose (claims || defined || definitions) origin defined definitions
     let name (d : Declared) : String := Codes.toString ((d.words.intersperse [32]).flatten) |>.replace " - " "-"
-    let readAs := (readAs.map name).eraseDups
+    let readAs := declaredNames readAs
     if json then
       IO.println (checkJson V path.toString src d out cov (own.map name) readAs prose).compress
     else
@@ -1538,6 +1662,9 @@ def checkArticle (V : Vocab) (path : System.FilePath) (prose claims : Bool := fa
       | 0 => pure ()
       | 1 => IO.println s!"{path}: 1 of the {d.claims.length} claims follows a sentence of its result or proof that is not read: its reading may lack a hypothesis, or keep one that has ended (--claims names it)"
       | n => IO.println s!"{path}: {n} of the {d.claims.length} claims follow a sentence of their result or proof that is not read: their readings may lack a hypothesis, or keep one that has ended (--claims names them)"
+      match passedCount (d.passedOver (joinLines lines).toArray) with
+      | 0 => pure ()
+      | n => IO.println s!"{path}: {n} {if n == 1 then "sentence has" else "sentences have"} words that no claim says (named above)"
       -- the notions of definitions that are not read
       unless own.isEmpty do
         IO.println s!"{path}: defined here in sentences that are not read, and taken as given (what is stated about them is read, and holds whatever they mean): {String.intercalate ", " (own.map name)}"
@@ -1552,6 +1679,10 @@ def checkArticle (V : Vocab) (path : System.FilePath) (prose claims : Bool := fa
       match (quotedResults d) with
       | [] => pure ()
       | ls => IO.println s!"{path}: quoted from the literature and not proved here (assumed): {String.intercalate ", " ls}"
+      -- (`--entries`: what to review of the vocabulary)
+      if listEntries then
+        for (name, lean) in usedEntries V d do
+          IO.println s!"{path}: from the vocabulary: {lean}{if name.isEmpty then "" else s!" ({name})"}"
       match nounCandidates V cov with
       | [] => pure ()
       | ns => IO.println s!"{path}: nouns without a reading: {String.intercalate ", " ns} (to use a noun without defining it: \\usepackage[notions=\{…}]\{leanify}, docs/writing.md)"
