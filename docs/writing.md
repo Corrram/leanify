@@ -12720,7 +12720,7 @@ These are refused:
 | `Then $x^2\le4$ for $x=1$ or $x=2$.` | in both cases, or in one of them? | `whenever $x=1$ or $x=2$` |
 | `Then $x^2>0$ for $n>1$ and $y>0$.` | is `$y>0$` one more condition, or a second statement? | `If $n>1$ and $y>0$, then …`, or a comma before `and` |
 | `Suppose that $f(x)>0$ for $x>0$ and $x^2<1$.` (`and $f(x)<1$`), where the range alone introduces `x` | is `$x^2<1$` one more condition, or a second statement? (`and $x_0>0$` about an `x_0` of the text is a second assumption: `x_0`, `x'` and `\tilde x` are other letters than `x`) | `for all $x$ with $x>0$ and $x^2<1$`, or the range in front of both statements (`For all $x>0$, …`) |
-| `Suppose that $ab>c$ for every real number $a>1$ and $b>1$.` after `Let $a$, $b$ and $c$ be real numbers.`; `for all $a>1$ or $b>1$` | is the last formula a part of the range, or a statement of its own? | `for all $a>1$ and $b>1$`, a comma before `and`; `whenever $a>1$ or $b>1$` |
+| `Suppose that $ab>c$ for every real number $a>1$ and $b>1$.` after `Let $a$, $b$ and $c$ be real numbers.`; `for all $a>1$ or $b>1$` | is the last formula a part of the range, or a statement of its own? | `for all real numbers $a>1$ and $b>1$`, a comma before `and`; `whenever $a>1$ or $b>1$` |
 | `Suppose that $ab>1$ for all $a>1$ and $b>1$.` after `Let $b$ be a real number.` (`every`, `some`, `for $a>1$ and $b>1$`; `A real number $b$ is called large if …`), where the range introduces `a` | is `$b>1$` a condition on this `b`, or a part of the range? | another letter in the range (`for all $a>1$ and $c>1$`); a comma before `and`, or the condition on `b` first |
 | `Then $f(x)\le1$ for all $x<0$ and all $x>1$.` | two phrases introduce one letter | `whenever $x<0$ or $x>1$` |
 | `Suppose that $f(x)=0$ for $x<0$ and $x>1$.` (also in a definition and after `such that`; `Suppose that $f$ vanishes for $x<0$ and $x>1$.`) | no number satisfies both conditions, and the sentence would say nothing | `whenever $x<0$ or $x>1$` |
@@ -12732,7 +12732,8 @@ These are refused:
 first letter has been introduced before, by the text or by the sentence. A formula with a new
 letter goes on with the range, and so does one about a letter of the statement if the range is about
 letters that the text has introduced too. A term of a sequence is never an object of a range.
-A bound on a letter of the statement behind another bound is refused (`for all $a>1$ and $b>1$` about the `b` of the text, see above).
+A bound on a letter of the statement behind another bound is refused (`for all $a>1$ and $b>1$`
+about the `b` of the text, see above).
 
 | written | read as |
 | --- | --- |
@@ -12740,7 +12741,7 @@ A bound on a letter of the statement behind another bound is refused (`for all $
 | `Let $\varepsilon>0$ and let $x$ be a real number such that $\lvert x-n\rvert<\varepsilon$ for some integer $n$ and $\varepsilon<1$.` | two conditions |
 | `Let $(a_n)$ be a sequence of real numbers such that $a_n>0$ for all $n$ and $a_m<1$ for some $m$.` | two conditions |
 | `Let $a$ and $b$ be real numbers. If $a\le b+\varepsilon$ for all $\varepsilon>0$ and $b\le a$, then $a=b$.` (`Suppose that`) | two conditions |
-| `We have $x+y>0$ for all $x>0$ and $y>0$.`, `Let $a$, $b$ and $c$ be real numbers. Suppose that $ab>c$ for all $a>1$ and $b>1$.` | one range for both letters |
+| `We have $x+y>0$ for all $x>0$ and $y>0$.`, `Let $c$ be a real number. Suppose that $ab>c$ for all $a>1$ and $b>1$.` | one range for both letters. After `Let $a$ and $b$ be real numbers.` write it with the noun: `for all real numbers $a>1$ and $b>1$` |
 
 **Behind an existence.** A range or a condition behind `there is …` (also with `at most one` or
 `exactly two`), `there is no …` or `No integer $n$ satisfies …` belongs to the statement about the
