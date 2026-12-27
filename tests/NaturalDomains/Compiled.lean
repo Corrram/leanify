@@ -20,4 +20,4 @@ def NaturalDomains.vocabulary : Leanify.Vocab :=
   Leanify.Fields.select ["numbers", "series", "realsets", "realfunctions", "calculus", "optimization", "distributions", "densities", "information",
     "stochasticorders", "randomvariables"]
 
-#leanify_article NaturalDomains "article.tex" "fnv1a64:cf6c432055e7f8d0" with NaturalDomains.vocabulary
+#leanify_article NaturalDomains "article.tex" "fnv1a64:2ca64e229be99321" with NaturalDomains.vocabulary

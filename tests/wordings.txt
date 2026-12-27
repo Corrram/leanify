@@ -8073,6 +8073,43 @@ Let $f(x)=x$ and $g(x)=x$. For all $x>0$, if $f$ is positive, then $g$ is positi
 Let $f(x)=x$ and $g(x)=x$. If $f$ is positive for $x>0$, then $g$ is positive for $x>0$.
 = Let $f(x)=x$ and $g(x)=x$. If $f$ is positive on $(0,\infty)$, then $g$ is positive on $(0,\infty)$.
 
+Let $f$ and $g$ be functions from $\mathbb{R}$ to $\mathbb{R}$. For all $x>0$, $f\ge0$ implies $g\ge0$.
+! the range is about $x$, and the statement under it does not name $x$
+
+Let $f$ and $g$ be functions from $\mathbb{R}$ to $\mathbb{R}$. Then $f\ge0$ if and only if $g\ge0$ for all $x>0$.
+! the range is about $x$, and the statement under it does not name $x$
+
+\begin{definition}Let $f$ and $g$ be functions from $\mathbb{R}$ to $\mathbb{R}$. We say that $f$ is \emph{tied to} $g$ if $f\ge0$ implies $g\ge0$ for all $x>0$.\end{definition}
+! the range is about $x$, and the statement under it does not name $x$
+
+Let $f$ and $g$ be functions from $\mathbb{R}$ to $\mathbb{R}$. If $f\ge0$, then $g\ge0$ for all $x>0$.
+= Let $f$ and $g$ be functions from $\mathbb{R}$ to $\mathbb{R}$. If $f(x)\ge0$ for all real numbers $x$, then $g(x)\ge0$ for all $x>0$.
+
+# A bound on the letters of the range at the end of a list of formulas in the line
+
+For every real number $x$ we have $|x|=x$, $x\ge0$.
+! the last formula is about $x$, over which the words in front of the formulas range
+
+\begin{definition}A function $f\colon\mathbb{R}\to\mathbb{R}$ is called \emph{mild} if for all real numbers $x$ and $y$ we have $f(x)<f(y)$, $x<y$.\end{definition}
+! the last formula is about $x$, over which the words in front of the formulas range
+
+For every real number $x$ we have $|x|\ge x$, $|x|\ge-x$.
+= For every real number $x$ we have $|x|\ge x$ and $|x|\ge-x$.
+
+# A bound on a letter in force behind a range
+
+Let $b$ be a real number. Suppose that $ab>1$ for all $a>1$ and $b>1$. Then $b>0$.
+! $b$ has been introduced before, and the bound on it behind `and` may be a condition on this $b$
+
+\begin{definition}A real number $b$ is called \emph{large} if $ab>1$ for all $a>1$ and $b>1$.\end{definition}
+! $b$ has been introduced before, and the bound on it behind `and` may be a condition on this $b$
+
+Let $b$ be a real number. Suppose that $ab>1$ for all $a>1$, and $b>1$. Then $b>0$.
+= Let $b$ be a real number. Suppose that $ab>1$ for all $a>1$. Suppose that $b>1$. Then $b>0$.
+
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Suppose that $f(x)>0$ for all $x>0$ and $f(0)=0$. Then $f(1)>0$.
+= Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Suppose that $f(x)>0$ for all $x>0$, and that $f(0)=0$. Then $f(1)>0$.
+
 # A range in front, and a second range about the same letter behind a comma
 
 For $x>0$ we have $x+1>1$, and $x^2<1$ for $x<1$.
