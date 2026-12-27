@@ -367,12 +367,10 @@ def apart : List String := ["types"]
 /-- The fields of an article that names none, from its text: every field, `math`, where it is about copulas, couplings or the unit square, for whose
 fields `[0,1]` is a type of its own; every other field, `general`, elsewhere: there `[0,1]` is an interval like `[a,b]`. -/
 def default (text : String) : List String :=
-  let t := (text.toLower).replace " " ""
+  -- (without the spaces, line breaks and ties of the source)
+  let t := String.ofList (text.toLower.toList.filter fun c => !c.isWhitespace && c != '~')
   let names (w : String) : Bool := (t.splitOn w).length > 1
   if ["copula", "coupling", "unitsquare", "[0,1]^2", "[0,1]^{2}", "[0,1]\\times[0,1]"].any names then ["math"] else ["general"]
-
-/-- The realms: the bundles that `math` names, each a branch of mathematics. -/
-def realms : List String := (bundles.lookup "math").getD []
 
 /-- The names of the bundles. -/
 def bundleNames : List String := bundles.map (·.1)

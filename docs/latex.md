@@ -34,7 +34,16 @@ to prove):
   several variables at once: `(z,s)\mapsto z\,s`. The arguments of a definition keep
   their types;
 * a conclusion that is a long conjunction of equations has one equation to a line,
-  after the binders and hypotheses (`\begin{array}{l}`).
+  after the binders and hypotheses (`\begin{array}{l}`);
+* `A\Rightarrow (B\Rightarrow C)` is written `A\land B\Rightarrow C`, since a row of arrows
+  can also mean that `A` implies `B` and `B` implies `C`. Parentheses say how the rest is
+  grouped: `A\lor (B\land C)`, `A\Leftrightarrow (B\Rightarrow C)`, `(\sum_{k=1}^{n}k)+1`;
+* a notion of a type that its arguments do not show has the type as a subscript:
+  `\dim_{K}(V)`, the dimension over the field `K`. A definition says after its value which
+  structures it asks of its types: `(x\in G\mapsto …)\text{ with }\operatorname{Group}(G)`;
+* one symbol stands for one thing: a notion of the vocabulary whose name is a symbol of
+  the article has its Lean name, `\operatorname{Real.exp}`, and a bound variable has a letter
+  that stands in no name of the statement.
 
 | Option | Effect |
 | --- | --- |

@@ -122,25 +122,28 @@ def bodyOf (ts : List PTok) : List PTok := match openFormula ts with
   | some (_, b, _) => b
   | none => []
 
-def fonts : List Codes := [w!"mathbb", w!"mathrm", w!"mathcal", w!"mathfrak", w!"mathbf", w!"mathsf", w!"mathscr",
-  w!"operatorname", w!"text", w!"boldsymbol", w!"mathit"]
+/-- Whether a command is a letter: a Greek one, or a name with a mark (`x'`, `x^*`), with an index (`x_0`, `Math.isOwnName`) or in a font
+(`Math.isFontName`). -/
+def isLetterCmd (n : Codes) : Bool := Math.greekNames.contains n || Math.isMarked n || Math.isOwnName n || Math.isFontName n
 
-def greek : List Codes := [w!"alpha", w!"beta", w!"gamma", w!"delta", w!"epsilon", w!"varepsilon", w!"zeta", w!"eta",
-  w!"theta", w!"vartheta", w!"iota", w!"kappa", w!"lambda", w!"mu", w!"nu", w!"xi", w!"rho", w!"varrho", w!"sigma", w!"tau",
-  w!"upsilon", w!"phi", w!"varphi", w!"chi", w!"psi", w!"omega", w!"Gamma", w!"Delta", w!"Theta", w!"Lambda", w!"Xi",
-  w!"Sigma", w!"Phi", w!"Psi", w!"Omega"]
+/-- The letter at the head of the tokens, also one in a font (`\mathbf{x}`): its name, and what follows it. -/
+def letterAt (ts : List PTok) : Option (Codes × List PTok) := match ts with
+  | [] => none
+  | t :: r => match t.tok with
+    | .mvar c => some ([c], r)
+    | .cmd n => if isLetterCmd n then some (Math.cmdKey n, r) else Math.fontLetter ts
+    | _ => none
 
-/-- Whether a command is a letter: a Greek one, or a name with a mark (`x'`, `x^*`) or with an index (`x_0`, `Math.isOwnName`). -/
-def isLetterCmd (n : Codes) : Bool := greek.contains n || Math.isMarked n || Math.isOwnName n
-
-/-- The letters of a formula. A letter in a font of its own (`\mathbb{R}`) is none of them. -/
+/-- The letters of a formula. `\mathbb{R}` and `\mathrm{Var}` are none of them. -/
 def lettersGo : Nat → List PTok → List Codes
   | 0, _ => []
   | _, [] => []
   | f + 1, t :: rest => match t.tok with
     | .mvar c => [c] :: lettersGo f rest
     | .cmd n =>
-      if fonts.contains n then (match takeGroup rest with | some (_, r) => lettersGo f r | none => [])
+      if Math.wFonts.contains n || n == w!"text" then (match Math.fontLetter (t :: rest) with
+        | some (k, r) => k :: lettersGo f r
+        | none => match takeGroup rest with | some (_, r) => lettersGo f r | none => [])
       -- (the letter of a family in `\gamma_T` is not the `\gamma` of `every $\gamma\in\Gamma$`)
       else if isLetterCmd n then (if n.take 2 == [64, 59] then n else Math.cmdKey n) :: lettersGo f rest else lettersGo f rest
     | _ => lettersGo f rest
@@ -150,27 +153,21 @@ def letters (ts : List PTok) : List Codes := (lettersGo (ts.length + 1) (inner t
 def lettersIn (is : Items) : List Codes := (is.flatMap fun i => match i with | .mt ts => letters ts | _ => []).eraseDups
 
 /-- The letter that a formula consists of. -/
-def single (ts : List PTok) : Option Codes := match bodyOf ts with
-  | [t] => match t.tok with
-    | .mvar c => some [c]
-    | .cmd n => if isLetterCmd n then some (Math.cmdKey n) else none
-    | _ => none
+def single (ts : List PTok) : Option Codes := match letterAt (bodyOf ts) with
+  | some (k, []) => some k
   | _ => none
 
 /-- The letters of `$a,b,c$`. -/
 def singles (ts : List PTok) : Option (List Codes) :=
   let b := bodyOf ts
-  let rec go : List PTok → Option (List Codes)
-    | [] => none
-    | t :: rest => do
-      let k ← match t.tok with
-        | .mvar c => some [c]
-        | .cmd n => if isLetterCmd n then some (Math.cmdKey n) else none
-        | _ => none
+  let rec go : Nat → List PTok → Option (List Codes)
+    | 0, _ => none
+    | f + 1, b => do
+      let (k, rest) ← letterAt b
       match rest with
       | [] => some [k]
-      | c :: rest' => if c.tok == .msym 44 then (go rest').map (k :: ·) else none
-  go b
+      | c :: rest' => if c.tok == .msym 44 then (go f rest').map (k :: ·) else none
+  go (b.length + 1) b
 
 /-- `f\colon A\to B`: the name of the map. -/
 def mapName (ts : List PTok) : Option (List PTok) := do
@@ -203,10 +200,16 @@ def namedAnew (is : Items) : List Codes :=
     | name, written, .mt ts :: r =>
       (if name || (written && r.head?.any (·.isIn [w!"for"])) || r.head?.any (·.isIn [w!"denotes", w!"denote"]) then subjects ts else []) ++ go false false r
     | name, _, i :: r => go (i.isIn [w!"denote", w!"denoted"] || (name && i.isIn [w!"by"])) (i.isIn [w!"write"]) r
-  letLetters is ++ go false false is
+  -- (`We take a real number $x$.`: `1` behind the verb, `2` behind the article too)
+  let rec chosen : Nat → Items → List Codes
+    | _, [] => []
+    | n, .mt ts :: r => (if n == 2 then (match mapName ts with | some f => letters f | none => subjects ts) else []) ++ chosen 0 r
+    | n, i :: r => chosen (if i.isIn [w!"let", w!"fix", w!"consider", w!"choose", w!"take", w!"pick"] then 1
+        else if n == 1 && i.isIn [w!"a", w!"an", w!"any", w!"some", w!"arbitrary", w!"two", w!"three", w!"real", w!"integers"] then 2
+        else if n == 2 && !i.isIn [[44], w!"of", w!"in", w!"on", w!"with", w!"for", w!"to", w!"from", w!"such", w!"whose", w!"that", w!"over", w!"by"] then 2 else 0) r
+  letLetters is ++ go false false is ++ chosen 0 is
 
-def isDots (ts : List PTok) : Bool := !ts.isEmpty && ts.all fun t =>
-  [Tok.cmd w!"dots", .cmd w!"ldots", .cmd w!"cdots", .cmd w!"dotsc"].contains t.tok
+def isDots (ts : List PTok) : Bool := !ts.isEmpty && ts.all fun t => match t.tok with | .cmd n => Math.wDots.contains n | _ => false
 
 /-- Whether a name has a mark: `x'`, `\\lambda^*`. -/
 def isFusedKey (k : Codes) : Bool := Math.isMarked (if k.head? == some 92 then k.drop 1 else k)
@@ -220,7 +223,9 @@ def listedIn (ts : List PTok) : Option (List Codes) :=
         | some (x, _, r) => (x, some r)
         | none => (b, none)
       let own : Option (List Codes) := if isDots x then some [] else match x, defHead x with
-        | t :: _, some h => if h.args.isEmpty && !(symKey t).isEmpty && (greek.contains ((symKey t).drop 1) || isFusedKey (symKey t) || (symKey t).length == 1) then some [symKey t] else none
+        | t :: _, some h => if !h.args.isEmpty then none else match Math.fontLetter x with
+          | some (k, _) => some [k]
+          | none => if !(symKey t).isEmpty && (Math.greekNames.contains ((symKey t).drop 1) || isFusedKey (symKey t) || (symKey t).length == 1) then some [symKey t] else none
         | _, _ => none
       match own, r with
       | some k, none => some k
@@ -276,24 +281,17 @@ def tidy (i : Item) : Item := match i with
 
 /-! ### Clauses -/
 
-def verbWords : List Codes := [w!"is", w!"are", w!"has", w!"have", w!"does", w!"do", w!"can", w!"cannot", w!"holds", w!"hold",
-  w!"exists", w!"exist", w!"converges", w!"converge", w!"diverges", w!"diverge", w!"divides", w!"divide", w!"contains",
-  w!"contain", w!"satisfies", w!"satisfy", w!"equals", w!"equal", w!"belongs", w!"belong", w!"lies", w!"lie", w!"admits",
-  w!"admit", w!"attains", w!"attain", w!"vanishes", w!"vanish", w!"commutes", w!"commute", w!"tends", w!"tend",
-  w!"generates", w!"generate", w!"maps", w!"intersects", w!"intersect", w!"splits", w!"acts", w!"assumes", w!"takes"]
+/-- The verbs of a statement: those of `Grammar.statementVerbForms`, and a few that have one form here. -/
+def verbWords : List Codes := Grammar.statementVerbs ++ [w!"can", w!"cannot", w!"maps", w!"splits", w!"acts", w!"assumes", w!"takes"]
 
 /-- Verbs of a subject of several objects. -/
-def pluralVerbs : List Codes := [w!"are", w!"have", w!"do", w!"commute", w!"converge", w!"diverge", w!"divide", w!"contain",
-  w!"satisfy", w!"exist", w!"hold", w!"lie", w!"belong", w!"admit", w!"generate", w!"intersect", w!"tend", w!"vanish", w!"attain"]
+def pluralVerbs : List Codes := Grammar.statementVerbForms.map (·.2)
 
 /-- Verbs of a subject of one object. -/
-def singularVerbs : List Codes := [w!"exceeds", w!"can", w!"cannot"] ++ verbWords.filter (·.getLast? == some 115)
+def singularVerbs : List Codes := [w!"can", w!"cannot"] ++ verbWords.filter (·.getLast? == some 115)
 
-/-- Verbs of one object, each with its form for several. -/
-def verbForms : List (Codes × Codes) := [(w!"converges", w!"converge"), (w!"diverges", w!"diverge"), (w!"exists", w!"exist"), (w!"vanishes", w!"vanish"),
-  (w!"has", w!"have"), (w!"divides", w!"divide"), (w!"contains", w!"contain"), (w!"satisfies", w!"satisfy"), (w!"belongs", w!"belong"), (w!"lies", w!"lie"),
-  (w!"attains", w!"attain"), (w!"admits", w!"admit"), (w!"commutes", w!"commute"), (w!"tends", w!"tend"), (w!"holds", w!"hold"), (w!"generates", w!"generate"),
-  (w!"intersects", w!"intersect"), (w!"exceeds", w!"exceed"), (w!"equals", w!"equal")]
+/-- Verbs of one object, each with its form for several, without `is` and `does`. -/
+def verbForms : List (Codes × Codes) := Grammar.statementVerbForms.filter fun f => ![w!"is", w!"does"].contains f.1
 
 /-- Whether the subject `$x$, $y$ and $z$` goes on here after its first formula, up to its verb. -/
 def subjectGoesOn : Nat → Items → Bool
@@ -322,8 +320,8 @@ def verbAhead (is : Items) : Bool := (is.takeWhile fun i => !(i.isIn [[44], [59]
 /-- Whether a clause starts here. -/
 def startsClause (is : Items) : Bool := match is with
   | .mt ts :: rest => (match rest with
-    | .wd w _ :: _ => !goesOn.contains w || (isStatement ts && ![w!"be", w!"a", w!"an", w!"the"].contains w) || subjectGoesOn 6 rest
-    | _ => isStatement ts || subjectGoesOn 6 rest)
+    | .wd w _ :: _ => !goesOn.contains w || (isStatement ts && ![w!"be", w!"a", w!"an", w!"the"].contains w) || subjectGoesOn (rest.length + 1) rest
+    | _ => isStatement ts || subjectGoesOn (rest.length + 1) rest)
   | .wd w _ :: rest =>
     if [w!"we", w!"there", w!"every", w!"each", w!"no", w!"both", w!"either", w!"neither", w!"it", w!"its", w!"one", w!"exactly",
         w!"all", w!"any", w!"if", w!"none", w!"the", w!"a", w!"an", w!"some", w!"at", w!"so", w!"they", w!"their", w!"for"].contains w then verbAhead rest
@@ -354,12 +352,46 @@ def oneSubject (seen : List Codes) (cur r : Items) : Bool := match cur.getLast?,
     let plain := objs.filter fun t => !isStatement t && !isSignature t
     let again : Bool := !plain.isEmpty && plain.all fun t => (letters t).all introduced.contains
     let opens : Bool := isStatement ts || isSignature ts || (introOf s).any (·.2.1 != 3)
-    (r'.head?.any (·.isIn pluralVerbs) && (splitTop (· == .msym 44) (bodyOf ts)).isNone) || (opens && subjectGoesOn 6 r' && !again)
+    (r'.head?.any (·.isIn pluralVerbs) && (splitTop (· == .msym 44) (bodyOf ts)).isNone) || (opens && subjectGoesOn (r'.length + 1) r' && !again)
   | _, _ => false
+
+/-- The letter that a noun phrase gives its objects: `k` of `smallest integer $k$ with`, none in `smallest divisor of $n$ with`. -/
+def ownLetter : Bool → Items → Option Codes
+  | _, [] => none
+  | names, .mt ts :: r => if names then (letters ts).head? else ownLetter false r
+  | _, i :: r => if i.isIn [w!"with", w!"satisfying", w!"such", w!"so", w!"for", w!"which", w!"that", w!"whose", w!"where"] then none else
+      ownLetter (match i with | .wd w _ => !Grammar.complementWords.contains w || Grammar.superlatives.contains w | _ => false) r
+
+/-- The letter for the number that a description describes, where the pieces end in the condition of the description: `k` in `$m$ is the smallest
+integer $k$ with $k>3$`, and its own letter (`true`); `m` in `$m$ is the smallest integer with $m>3$`. -/
+def describedIn (cur : Items) : Option (Codes × Bool) := do
+  if !Grammar.conditionOpen 0 false (flat cur) then none
+  let (a, _, np) ← cutLast [ph!"is the", ph!"are the", ph!"be the", ph!"denote the", ph!"denotes the"] cur
+  match ownLetter false np <|> ((after [ph!"number of", ph!"set of"] np).bind (ownLetter true)) with
+  | some k => some (k, true)
+  | none => match a.getLast? with
+    | some (.mt ts) => (letters ts).head?.map (·, false)
+    | _ => none
+
+/-- Whether a statement speaks of the letter `k` of the text before it, and does not introduce one of its own (`$r$ is the largest integer $k$ with
+$k<5$`). -/
+def speaksOf (k : Codes) (r : Items) : Bool :=
+  let rec go : Items → Items → Bool
+    | _, [] => false
+    | before, i :: rest => match i with
+      | .mt ts => if !(letters ts).contains k then go [] rest else
+          let ws := before.map (·.key)
+          let noun : Bool := ws.head?.any fun w => !(Grammar.complementWords ++ goesOn).contains w
+          !(noun && ws.any fun w => w != w!"the" && (binderWords ++ Grammar.superlatives ++ [w!"a", w!"an", w!"of"]).contains w)
+      | .wd w _ => go (if verbWords.contains w then [] else i :: before) rest
+      | _ => go [] rest
+  go [] r
 
 /-- The clauses of `A, B, and C`: a comma or an `and` separates two of them where the part before it
 is a clause and one starts after it. In a part with a word that binds, `and` may go on with what is
-bound, so nothing is split there. `seen`: the letters that the clauses before introduce. -/
+bound, so nothing is split there. Nor in the condition of a description, `$m$ is the smallest integer $k$ with $k>3$ and $k^2\ne25$`: it goes on with
+what is said of the letter of the description, up to a comma, and its own letter `k` stands nowhere else. `seen`: the letters that the clauses before
+introduce. -/
 def clauses : Nat → List Codes → Items → Items → List Items
   | 0, _, cur, is => [cur ++ is]
   | _, _, cur, [] => [cur]
@@ -375,7 +407,8 @@ def clauses : Nat → List Codes → Items → Items → List Items
     | some r =>
       -- (a signature alone is a clause of a condition, `$f\colon A\to B$ and $f$ is …`)
       let whole : Bool := startsClause cur || (match cur with | [.mt s] => isSignature s | _ => false)
-      if whole && startsClause r && !has binderWords cur then
+      let within : Bool := (describedIn cur).any fun (k, own) => (own || i.key != [44]) && speaksOf k r
+      if whole && startsClause r && !has binderWords cur && !within then
         cur :: clauses f (seen ++ cur.flatMap fun x => match x with | .mt ts => introNames ts | _ => []) [] r
       else clauses f seen (cur ++ [i]) rest
     | none => clauses f seen (cur ++ [i]) rest
@@ -860,6 +893,16 @@ def opensStatement (a r : Items) : Bool :=
     w!"since", [59]]) ||
   r.any (·.isIn [w!"we", w!"there", w!"it", w!"one"])
 
+/-- The links that a statement can have inside (`A if B`, `A or B`): what follows it may then be about a part of it. -/
+def sideLinks : List Codes := [w!"iff", w!"or", w!"if", w!"when", w!"whenever", w!"provided", w!"unless", w!"where"]
+
+/-- What does not stand in a single statement: a comma, a semicolon, a link to another one. -/
+def beyondOne : List Codes := [[44], [59], w!"if", w!"iff", w!"when", w!"whenever", w!"unless", w!"provided", w!"then", w!"but", w!"implies", w!"imply"]
+
+/-- What a clause can stand behind: a comma, or a word that joins it to the text before it. -/
+def beforeClause : List Codes := [[44], w!"if", w!"then", w!"that", w!"and", w!"or", w!"when", w!"whenever", w!"iff", w!"only", w!"hence", w!"thus",
+  w!"moreover", w!"since", w!"because", w!"therefore"]
+
 /-- A statement with a binder at its end, `A for all $x\in X$`: the statement, and the binder with a comma. -/
 def binderAtEnd (is : Items) : Option (Items × Items) := do
   let (x, _, y) ← cutLast [ph!"for all", ph!"for every", ph!"for each", ph!"for any"] is
@@ -900,11 +943,10 @@ def consequenceStep (c : Ctx) (pre b : Items) : Step := (do
     | none => false
   -- (`A, and B, if and only if C`: the equivalence is about both; `A and hence B if and only if C if D`)
   if (match cut iffWords r with | some (x, _, y) => commaEnd x || conditional x || conditional y | none => conditional r) then none
-  let others : List Codes := [w!"iff", w!"or", w!"if", w!"when", w!"whenever", w!"provided", w!"unless", w!"where"]
   -- (`A if B, and C`: `C` may be a part of the condition; `A if and only if B, so C`: `C` follows from the equivalence)
   let unclear : Bool := match cut iffWords a with
-    | some (x, _, y) => if [ph!", so", ph!", hence", ph!", thus", ph!", therefore", ph!"; hence", ph!"; thus", ph!"; therefore"].contains link then has others (x ++ y) else true
-    | none => has others a
+    | some (x, _, y) => if [ph!", so", ph!", hence", ph!", thus", ph!", therefore", ph!"; hence", ph!"; thus", ph!"; therefore"].contains link then has sideLinks (x ++ y) else true
+    | none => has sideLinks a
   eachBehind c pre a r unclear false : Option (List Items)).toList
 
 /-! ### Reasons and consequences
@@ -960,7 +1002,7 @@ def reasonStep (c : Ctx) (pre b : Items) : Step := (do
     if factual r then
       if !startsClause r || !(onlyFormulas r || !has [[44], [59]] r) ||
         has [w!"if", w!"iff", w!"when", w!"whenever", w!"unless", w!"provided", w!"since", w!"because", w!"so", w!"hence", w!"thus", w!"therefore", w!"then"] r then none
-      (← eachBehind c pre a r (has [w!"iff", w!"or", w!"if", w!"when", w!"whenever", w!"provided", w!"unless", w!"where"] a) true).reverse
+      (← eachBehind c pre a r (has sideLinks a) true).reverse
     else if r.length ≥ 2 && !has [[44], [59], w!"so", w!"hence", w!"thus", w!"therefore", w!"then", w!"since", w!"because"] r then some [pre ++ a]
     else none : Option (List Items)).toList
 
@@ -1054,7 +1096,7 @@ def equivalentTo (c : Ctx) (pre b : Items) : Step := (do
   let (a, _, r) ← cut [ph!", or equivalently ,", ph!", or , equivalently ,", ph!", or equivalently", ph!"or , equivalently ,", ph!"or equivalently ,",
     ph!", equivalently ,", ph!"; equivalently ,"] b
   if !startsClause a || !startsClause r then none
-  eachBehind c pre a r (has [w!"iff", w!"or", w!"if", w!"when", w!"whenever", w!"provided", w!"unless", w!"where"] a) false : Option (List Items)).toList
+  eachBehind c pre a r (has sideLinks a) false : Option (List Items)).toList
 
 /-- `A and every $y\in B$ is negative`, `A and for every $x\in X$ we have B`, `A and there is $x\in X$ with B`, `every $x\in A$ is positive
 and $n$ is even`, without a comma before the `and`: two statements, each behind the front, as in `consequenceStep`. Not if the second
@@ -1168,6 +1210,15 @@ def apart (pre a b : Items) : List (List PTok) := match cutLast [ph!"and"] a wit
   | some (p, _, _) => [pre ++ p, pre ++ b.drop (p.length + 1)].map fun is => flat is ++ [period (posOf is)]
   | none => []
 
+/-! The findings about a link behind two statements, here and in `Leanify/Compose.lean`. -/
+
+def unclearCond : Codes :=
+  w!"the condition at the end may be one of the last statement alone or of both: put it first (If $C$, then $A$ and $B$), or put a comma before `and` ($A$, and $B$ if $C$)"
+def unclearOnly : Codes :=
+  w!"`only if` at the end may be about the last statement alone or about both: put the statements first (If $A$ and $B$, then $C$), or put a comma before `and` ($A$, and $B$ only if $C$)"
+def unclearIff : Codes :=
+  w!"the equivalence may be about the last statement alone or about both: write that both hold ($A$ and $B$ hold if and only if $C$), or put a comma before `and` ($A$, and $B$ if and only if $C$)"
+
 /-- The finding about `A and B if C`, where nothing shows whether `C` is a condition of `B` alone or of both; so for `unless`, `only if` and a
 range of letters that are bound already (`A and B for $x\ne0$`; a new letter, `for $k\ge1$`, is one of every statement about it; `A for $x>0$ and B for
 $x<0$` has a range for each). `avoid`: the bound letters. -/
@@ -1178,7 +1229,7 @@ def unclearCondition (avoid : List Codes) (toks : List PTok) : Option Unclear :=
   match cut [ph!"only if"] b with
   | some (a, _, r) =>
     if joinedByAnd a && startsClause r then
-      some ⟨w!"`only if` at the end may be about the last statement alone or about both: put the statements first (If $A$ and $B$, then $C$), or put a comma before `and` ($A$, and $B$ only if $C$)", apart pre a b⟩
+      some ⟨unclearOnly, apart pre a b⟩
     else none
   | none =>
   let a ← match cut (conditionWords ++ [ph!"unless"]) b with
@@ -1195,7 +1246,7 @@ def unclearCondition (avoid : List Codes) (toks : List PTok) : Option Unclear :=
       some ⟨w!"the equality may be that of the last inequality alone or of both: say it in a sentence for each of them", apart pre a' b⟩
     else none
   else if joinedByAnd a then
-    some ⟨w!"the condition at the end may be one of the last statement alone or of both: put it first (If $C$, then $A$ and $B$), or put a comma before `and` ($A$, and $B$ if $C$)", apart pre a b⟩
+    some ⟨unclearCond, apart pre a b⟩
   else none
 
 /-- The finding about `A if C, and hence B`, `A for $x>1$, so B`: the consequence may be drawn under the condition or without it. Where `B` has a
@@ -1220,7 +1271,7 @@ def unclearEquivalence (toks : List PTok) : Option Unclear := do
   let (pre, b, _) := leadOf (items (sentenceBody toks))
   let (a, _, r) ← cut iffWords b
   if joinedByAnd a && startsClause r then
-    some ⟨w!"the equivalence may be about the last statement alone or about both: write that both hold ($A$ and $B$ hold if and only if $C$), or put a comma before `and` ($A$, and $B$ if and only if $C$)", apart pre a b⟩
+    some ⟨unclearIff, apart pre a b⟩
   else none
 
 /-! ### Restatements
@@ -1478,37 +1529,11 @@ def hasCondition (b : Items) : Bool :=
 def unclearExplained : Codes :=
   w!"the words behind two joined statements ($A$ if and only if $B$, $A$ implies $B$, $A$ if $B$) that explain or restate (`which is equivalent to`, `that is`, `which means that`) may speak of the last one or of all that stands before them: write a sentence of its own that names what it speaks of ($B$ if and only if $C$)"
 
+def unclearThatIs : Codes :=
+  w!"`that is` after a condition may restate the condition or the whole statement: repeat the word of the condition ($A$ if $B$, that is, if $C$), or give the restatement a sentence of its own ($A$ if $B$. That is, $C$)"
+
 def unclearInserted : Codes :=
   w!"`or equivalently` stands inside a statement here, and the words do not say where that statement goes on: write two sentences ($A$ if and only if $C$. Moreover, $A$ if and only if $B$)"
-
-/-- A statement with `$A$ is equivalent to $B$, which is equivalent to $C$` as `$A$ if and only if $B$, and $B$ if and only if $C$`. An error: an
-explanation behind two joined statements whose words do not say what it speaks of, with the words before it and what it says. -/
-def chained : Nat → Items → Except (Codes × Items × Items) Items
-  | 0, b => .ok b
-  | f + 1, b =>
-    match (List.range b.length).findSome? fun i => if i > 0 && startsClause (b.take i) then (explanation (b.drop i)).map ((b.take i, ·)) else none with
-    | none => .ok b
-    | some (a, how, r) =>
-      let p := posOf r
-      -- (what the explanation says, up to the next one)
-      let r1 := match (List.range r.length).find? fun j => j > 0 && (explanation (r.drop j)).isSome with | some j => r.take j | none => r
-      let linked := (lastJoined r1).isSome
-      let said := a.any fun i => match i with | .mt ts => isStatement ts | _ => false
-      -- (`$A$, which is equivalent to $B$, if and only if $C$`)
-      let broken := (cut ((iffWords ++ [ph!"implies"]).map ([44] :: ·)) r1).isSome
-      match how, lastJoined a with
-      | .same _, some j =>
-        if hasCondition a || linked || !startsClause j.last || !startsClause r1 || has [w!"or", w!"and"] j.first || has [w!"or", w!"and"] j.last then
-          .error (unclearExplained, a, r)
-        else (chained f (j.last ++ say p ph!"if and only if" ++ r)).map fun rest =>
-          (if j.standard then a else j.first ++ say p ph!"if and only if" ++ j.last) ++ say p ph!", and" ++ rest
-      | .same inserted, none =>
-        if hasCondition a || (has [w!"equivalent"] a && said) then .error (unclearExplained, a, r)
-        else if linked && (inserted || broken) then .error (unclearInserted, a, r) else .ok b
-      | .again, some _ => if (cut (iffWords ++ conditionWords) a).isSome || linked then .ok b else .error (unclearExplained, a, r)
-      | .again, none => if has [w!"equivalent"] a && said && !linked then .error (unclearExplained, a, r) else .ok b
-      | .drawn, some _ => .error (unclearExplained, a, r)
-      | .drawn, none => if hasCondition a || (has [w!"equivalent"] a && said) then .error (unclearExplained, a, r) else .ok b
 
 /-- The sentence with the restatement in the place of what it restates, or a restated statement as two claims. Not where the restatement speaks of an object
 that only the words before it introduce. -/
@@ -1595,7 +1620,7 @@ def unclearRestatement (definition : Bool) (toks : List PTok) : Option Unclear :
   | none =>
     if ownForce r || definition || has [w!"if", w!"iff", w!"whenever", w!"when", w!"unless", w!"provided"] r then none
     let _ ← conditionAtEnd (front 4 a).2
-    some ⟨w!"`that is` after a condition may restate the condition or the whole statement: repeat the word of the condition ($A$ if $B$, that is, if $C$), or give the restatement a sentence of its own ($A$ if $B$. That is, $C$)", [sentence a, sentence r]⟩
+    some ⟨unclearThatIs, [sentence a, sentence r]⟩
 
 /-- `If A, B` where the front does not find the comma, and `Assuming that A, B`, `Whenever A, B`,
 `Provided that A, B`: `If A, then B`. -/
@@ -1745,6 +1770,11 @@ def introducedIn (is : Items) : List New :=
     w!"is", w!"are", w!"has", w!"have", w!"be", w!"the", w!"its", w!"contains", w!"contain", w!"equals", w!"equal", w!"satisfies", w!"satisfy",
     w!"divides", w!"divide", w!"lies", w!"lie", w!"belongs", w!"belong", w!"such", w!"which", w!"denote", w!"then"]
   let plural (w : Codes) : Bool := w.getLast? == some 115 && ![w!"ss", w!"us", w!"is"].contains (w.drop (w.length - 2))
+  -- (`if $s$ is a positive real number`, `if $s$ and $t$ are integers`: the condition says what the letter is, as `let` does)
+  let noun (r : Items) : Bool :=
+    let r := r.dropWhile fun i => match i with | .mt _ => true | i => i.isIn [[44], w!"and"]
+    (starts ph!"is" r && (r[1]?).any (·.isIn [w!"a", w!"an"])) || (starts ph!"are" r &&
+      ((r.drop 1).takeWhile fun i => match i with | .wd .. => !ends.contains i.key | _ => false).getLast?.any fun i => plural i.key)
   let params (sign : Bool) (ts : List PTok) : List (Codes × Bool) :=
     match splitTop (fun t => t == .cmd w!"coloneqq" || (sign && t == .msym 61)) (bodyOf ts) with
     | some (l, _, _) => (match defHead l with
@@ -1765,7 +1795,7 @@ def introducedIn (is : Items) : List New :=
       let more : Bool := !new.isEmpty && match r.head? with
         | some i => if i.isIn [[44]] then sign || (!one && listGoesOn (new.map (·.1)) r) else i.isIn [w!"and", w!"or"]
         | none => false
-      (if new.isEmpty then [] else [{ place := k, whole, cond, letters := new }]) ++ go (k + 1) none whole cond (sign && more) more false r
+      (if new.isEmpty then [] else [{ place := k, whole, cond := cond && !noun r, letters := new }]) ++ go (k + 1) none whole cond (sign && more) more false r
     | k, q, whole, cond, sign, list, there, i :: r =>
       let w := i.key
       let begun : Bool := q == some none
@@ -1878,6 +1908,152 @@ def phraseParts (is : Items) : List (Codes × Bool) :=
 /-- The letters of `phraseParts`. A range after the statement that names one of them (`for all $x\in A$`) stands under the phrase, and not in front of
 the statement. -/
 def phraseLetters (is : Items) : List Codes := ((phraseParts is).map (·.1)).eraseDups
+
+/-- `phraseParts`, with the letters of a list behind the first formula: `d` and `e` in `for all divisors $d$ and $e$ of $n$`. A comma alone does not
+go on with the phrase (`for every real number $x$, $y$ is …`). -/
+def phraseNames (is : Items) : List (Codes × Bool) :=
+  let first := phraseParts is
+  let rec go : Option Bool → Items → List (Codes × Bool)
+    | _, [] => []
+    | on, .mt ts :: r =>
+      let ls := (singles ts).getD []
+      let on := if ls.isEmpty then none else on <|> ls.findSome? fun l => (first.find? (·.1 == l)).map (·.2)
+      (match on with | some b => ls.map (·, b) | none => []) ++ go on r
+    | on, i :: r =>
+      let more : Bool := i.isIn [w!"and"] || (i.key == [44] && (r.dropWhile fun x => x.isM || x.key == [44]).head?.any (·.isIn [w!"and"]))
+      go (if more then on else none) r
+  (first ++ go none is).eraseDups
+
+/-- A bound read from its other side: `<` for `>`, `\le` for `\ge`. -/
+def turnedBound (t : Tok) : Option Tok :=
+  if t == .msym 60 then some (.msym 62) else if t == .msym 62 then some (.msym 60)
+  else if isLe t then some (.cmd w!"ge") else if isGe t then some (.cmd w!"le") else none
+
+/-- `Let $\pi<x$.`: a phrase with a constant in front of a bound and new letters behind it is about these letters, `Let $x>\pi$.` `isConst`: the letters
+that are constants; `known`: the letters in force. -/
+def constantsBehind (isConst : Codes → Bool) (known : List Codes) (toks : List PTok) : List PTok :=
+  let is := items toks
+  if !(lettersIn is).any (fun n => isConst n && !known.contains n) then toks else
+  let turned (ts : List PTok) : Option (List PTok) := do
+    let (l, r, e) ← splitTop isRelTok (bodyOf ts)
+    let r' ← turnedBound r.tok
+    let (c, []) ← letterAt l | none
+    let vs ← singles (formulaOf 0 e)
+    if !isConst c || known.contains c || vs.any (fun v => isConst v || known.contains v) then none
+    some (formulaOf (((ts.head?).map (·.pos)).getD 0) (e ++ { r with tok := r' } :: l))
+  let fs := (phraseFormulas (items (sentenceBody toks))).map (·.1)
+  flat (is.map fun i => match i with | .mt ts => if fs.contains ts then ((turned ts).map Item.mt).getD i else i | i => i)
+
+/-- `For every $a>2$ we have $A$, and for every $a>1$ we have $B$`: what stands in front of the first statement says nothing of the second one, and
+`Compose.runs` reads the sentence so. Where it has no reading of such a sentence, no other form may put the first phrase in front of the second
+statement (`unclearFront`). -/
+def reachText : Codes :=
+  w!"a later statement of the sentence has a range or a condition of its own, and the words do not say whether what stands in front of the first statement still holds for it: write two sentences, or state all of its conditions there"
+
+/-- The formulas of a phrase that name its objects: `$P$` of `for every path $P$ in $G$ from $u$ to $w$`, `$m$` and `$n$` of `for all integers $m$ and
+$n$`, `$x$` and `$y$` of `for all points $x$ in $A$ and $y$ in $B$`. The others describe these objects, or belong to a word (`every $n$-element set $S$`). -/
+def objectFormulas (q : Items) : List (List PTok) :=
+  let places : List Codes := [w!"in", w!"of", w!"on", w!"from", w!"to", w!"between", w!"through", w!"at", w!"by", w!"over", w!"than", w!"containing",
+    w!"joining", w!"connecting"]
+  let plural : Bool := (q[1]?).any (·.key == w!"all")
+  -- (`ready`: the next formula names an object; `named`: the last one has, and nothing but a comma or `and` stands behind it; `place`: the word before)
+  let rec go : (ready named place : Bool) → Items → List (List PTok)
+    | _, _, _, [] => []
+    | ready, named, place, i :: rest => match i with
+      | .mt ts =>
+        let size : Bool := (bodyOf ts).any (·.tok == .cmd w!"times") || rest.head?.any (·.isIn [[45]])
+        if ready && !size && !place then ts :: go false true false rest else go ready false false rest
+      | _ =>
+        if i.isIn [w!"every", w!"each", w!"all", w!"any", w!"some", w!"a", w!"an"] then go true false false rest
+        else if i.isIn [w!"and", w!"or", [44]] then go (ready || named || (plural && (rest.drop 1).head?.any (·.isIn places))) named false rest
+        else go ready false (i.isIn places) rest
+  go true false false q
+
+/-- Whether the words of a condition add it to one before it: `if moreover $a<3$`, `if $a<3$ as well`. -/
+def addsCondition (h : Items) : Bool :=
+  has [w!"moreover", w!"addition", w!"additionally", w!"furthermore", w!"further", w!"also", w!"besides", w!"too"] h ||
+    (h.zip (h.drop 1)).any fun (a, b) => a.key == w!"as" && b.key == w!"well"
+
+/-- What stands in front of the statement `r`: `for every $a>1$`, `if $a>1$`. -/
+def ownFront (r : Items) : Items :=
+  let ifs : List Codes := [w!"if", w!"whenever", w!"when", w!"unless"]
+  if !r.head?.any (·.isIn (w!"for" :: ifs)) then [] else
+  let stop (k : Nat) : Bool := (r[k]?).any (·.isIn [w!"we", w!"there", w!"it", w!"one", w!"then"]) || ((r[k]?).any (·.key == [44]) && startsClause (r.drop (k + 1)))
+  -- (`if for every $b>1$ we have $f(b)>0$, then …`: up to `then`)
+  let whole : Option Nat := if r.head?.any (·.key == w!"for") then none else
+    (r.findIdx? (·.key == w!"then")).bind fun k => if has ifs ((r.take k).drop 1) then none else some k
+  match whole.orElse fun _ => (List.range r.length).find? fun k => k > 1 && stop k with
+  | some k => r.take k
+  | none => []
+
+/-- What the words of such a phrase say of the letters that they are about: whether they say what the letter is (a noun, a set), and whether they say more
+(`$x>1$`, `with …`). -/
+def sayings (q : Items) : List (Codes × Bool × Bool) :=
+  let quiet : List Codes := [w!"for", w!"all", w!"every", w!"each", w!"any", w!"some", w!"given", w!"other", w!"if", w!"whenever", w!"when", w!"unless", w!"then",
+    w!"or", w!"we", w!"have", w!"also", w!"moreover", w!"in", w!"addition", w!"further", w!"with", w!"such", w!"that", w!"satisfying", w!"where", w!"is", w!"are"]
+  let range : Bool := q.head?.any (·.key == w!"for")
+  let named : List (List PTok) := if range then objectFormulas (q.takeWhile (!·.isIn [w!"such", w!"with", w!"satisfying", w!"where", w!"which"])) else []
+  -- (`if for every $b>1$ we have $f(b)>0$`: a letter of the condition itself)
+  let inner : List Codes := if range then [] else phraseLetters (q.drop 1)
+  -- (`first`: no formula stands before since the last `and`, so that `if $b$ is a divisor of $a$` is about `b`)
+  let rec go : (noun first : Bool) → Items → List (Codes × Bool × Bool)
+    | _, _, [] => []
+    | noun, first, i :: rest => match i with
+      | .mt ts =>
+        let sides := splitTop isRelTok (bodyOf ts)
+        let placed : Bool := isSignature ts || match sides with
+          | some (_, r, _) => [w!"in", w!"subset", w!"subseteq", w!"supset", w!"supseteq"].any (r.tok == .cmd ·)
+          | none => false
+        let heads := match headLetters ts, sides with
+          | [], some (l, _, _) => let ls := lettersIn [fm 0 l]; if ls.isEmpty then letters ts else ls
+          | [], none => letters ts
+          | ls, _ => ls
+        let verb : Bool := rest.head?.any (·.isIn [w!"is", w!"are"])
+        let kind : Bool := noun || placed || (verb && (rest.drop 1).head?.any (·.isIn [w!"a", w!"an", w!"integers", w!"real", w!"reals", w!"positive", w!"natural"]))
+        let more : Bool := (isStatement ts && !placed) || rest.head?.any (·.isIn [w!"with", w!"such", w!"satisfying", w!"where"]) || (verb && !kind)
+        let about : Bool := if range then named.contains ts else first
+        (if about then (heads.filter (!inner.contains ·)).map (·, kind, more) else []) ++ go noun false rest
+      | _ => go (if i.key == [44] || i.key == w!"and" then noun else !i.isIn quiet) (first || i.isIn [[44], w!"and", w!"or"]) rest
+  go false true q
+
+/-- The finding about a sentence where a phrase or a condition in front of a later statement is about a letter of which what stands in front of the first
+one speaks, `$a$` of `If $a>2$, then $A$, and for every $a>1$ we have $B$`. Not where the first one says what the letter is and no more, and the later one is a
+bound alone: one more condition (`For every prime $p$ we have $A$, and for $p>2$ we have $B$`), nor where the words add the condition to the first one (`and if
+moreover $a<3$`). A semicolon, and `, while if`, begin another sentence. `avoid`: the letters in force; `read`: whether `Compose.read` reads the sentence.
+
+* The first condition introduces the letter (`If $a>2$, …` without an `a` in force): the later one cannot be read, since `a` has no words of its own that
+  say what it is.
+* It is a condition on a letter in force: `Compose.read` says what the later one means, and no other form may.
+* A phrase introduces it (`For every $a>2$ …`): so for a later phrase, and a later `if $a>3$` is one more condition. With a letter in force the sentence is read
+  again without this letter. -/
+def unclearFront (avoid : List Codes) (read : Bool) (toks : List PTok) : Option Unclear := do
+  let is := items (sentenceBody toks)
+  let is := (after assumptionWords is).getD is
+  let rec split : Items → Items → List Items
+    | cur, [] => [cur]
+    | cur, i :: rest =>
+      if i.key == [59] then cur :: split [] rest
+      else if i.isIn [w!"while", w!"but", w!"whereas"] && rest.head?.any (·.key == w!"if") then cur :: split [] rest
+      else split (cur ++ [i]) rest
+  (split [] is).findSome? fun p => do
+    let p := (afterOpening p).getD p
+    let pre := ownFront p
+    let said := sayings pre
+    if said.isEmpty then none
+    let ifs (q : Items) : Bool := !q.head?.any (·.key == w!"for")
+    let every : Bool := (pre[1]?).any (·.isIn [w!"every", w!"all", w!"each", w!"any"])
+    let b := p.drop pre.length
+    (List.range b.length).findSome? fun i => do
+      if i == 0 || !(b[i - 1]?).any (·.isIn [[44], w!"and", w!"so", w!"hence", w!"thus", w!"therefore", w!"but", w!"while", w!"whereas", w!"moreover"]) then none
+      let r := b.drop i
+      let own := ownFront r
+      if addsCondition own then none
+      let _ ← (sayings own).find? fun (v, kind, more) => (said.any fun (w, kind', more') => v == w && !(kind' && !more' && !kind && more)) &&
+        (if avoid.contains v then !read && !every else ifs pre || (!read && !ifs own))
+      let first := p.take (pre.length + i)
+      let first := (first.reverse.dropWhile fun x => !(x.isM || (match x with | .wd .. => true | _ => false)) || x.isIn [w!"and", w!"so", w!"hence", w!"thus", w!"therefore",
+        w!"but", w!"while", w!"whereas", w!"moreover"]).reverse
+      some ⟨reachText, [first, r].map fun is => flat is ++ [period (posOf is)]⟩
 
 /-- What the words of a statement up to its verb say of the objects that it speaks about: something of each of them (`every integer $n$ satisfies …`),
 that there is one (`some integer $n$ satisfies …`, `there is an integer $n$ with …`), that there is none, or how many there are (`no integer $n$
@@ -2387,7 +2563,7 @@ def dividesStep (is : Items) : Step :=
           if v == w!"divides" && (j == w!"and" || j == w!"or") && !isStatement d && !isStatement a && !isStatement b && subjectStarts true acc.reverse &&
               (more.isEmpty || more.head?.any (·.isIn [[44], [59], w!"if", w!"iff", w!"only", w!"unless", w!"then", w!"for", w!"when", w!"whenever",
                 w!"but", w!"provided", w!"implies"]) || (more.head?.any (·.isIn [w!"and", w!"or"]) && startsClause (more.drop 1))) &&
-              !(more.head?.any (·.key == [44]) && subjectGoesOn 6 more) then
+              !(more.head?.any (·.key == [44]) && subjectGoesOn (more.length + 1) more) then
             -- (one statement, where another one stands beside it: `both $d$ divides $a$ and $d$ divides $b$ if and only if …`)
             let alone : Bool := !has [w!"and", w!"or", w!"if", w!"iff", w!"only", w!"unless", w!"when", w!"whenever", w!"implies", w!"provided"]
               (more ++ acc.takeWhile fun x => !x.isIn [w!"then", w!"that", [44]])
@@ -2480,6 +2656,10 @@ def onlyStep (c : Ctx) (pre b : Items) : Step := (do
   match s with
   | [.mt x] =>
     if isStatement x || np.isEmpty || has (verbWords ++ [w!"and", w!"or", w!"if", w!"when", w!"up"]) np || has [[44]] np then none
+    -- (`$m$ is the only multiple of $3$ such that $m^2>10$`: there `m` stands for each multiple, and not for the only one)
+    let (noun, _, cond) := (cut [ph!"such that", ph!"so that", ph!"for which", ph!"with", ph!"satisfying", ph!"where", ph!"that", ph!"which"] np).getD (np, [], [])
+    let name := single x <|> (match bodyOf x with | _ :: u :: _ => if u.tok == .msym 95 then (letters x).head? else none | _ => none)
+    if name.any (fun m => (lettersIn cond).contains m) && (ownLetter false noun).isNone then none
     let p := posOf np
     let h := (np.head?.map (·.key)).getD []
     let art : Codes := match h with | c :: _ => if [97, 101, 105, 111, 117].contains c && !(h.take 3 == w!"uni") then w!"an" else w!"a" | [] => w!"a"
@@ -2493,11 +2673,7 @@ def onlyStep (c : Ctx) (pre b : Items) : Step := (do
     some [pre ++ such, pre ++ say p ph!"every" ++ all ++ say p ph!"is equal to" ++ [.mt x]]
   | _ => none : Option (List Items)).toList
 
-/-- The labels of a list of statements in the text. -/
-def labels : List (List Codes) := [[w!"a", w!"b", w!"c", w!"d", w!"e", w!"f", w!"g", w!"h"],
-  [w!"i", w!"ii", w!"iii", w!"iv", w!"v", w!"vi", w!"vii", w!"viii"], [w!"1", w!"2", w!"3", w!"4", w!"5", w!"6", w!"7", w!"8"]]
-
-/-- `(a) A; (b) B; and (c) C`: a statement for each label, behind the same front. The labels count from the first
+/-- `(a) A; (b) B; and (c) C`: a statement for each label (`Grammar.inlineLabels`), behind the same front. The labels count from the first
 one, and each begins after a comma, a semicolon or an `and`. -/
 def enumStep (pre b : Items) : Step := (do
   let b := (after [ph!"the following hold :", ph!"the following holds :", ph!"the following statements hold :", ph!"the following assertions hold :",
@@ -2506,8 +2682,8 @@ def enumStep (pre b : Items) : Step := (do
   let label (l : Codes) (is : Items) : Option Items := match is with
     | o :: .wd w _ :: c :: r => if o.key == [40] && w == l && c.key == [41] then some r else none
     | _ => none
-  let any (is : Items) : Bool := labels.any fun ls => ls.any fun l => (label l is).isSome
-  let ls ← labels.find? fun ls => ls.head?.any fun l => (label l b).isSome
+  let any (is : Items) : Bool := Grammar.inlineLabels.any fun ls => ls.any fun l => (label l is).isSome
+  let ls ← Grammar.inlineLabels.find? fun ls => ls.head?.any fun l => (label l b).isSome
   let trim (is : Items) : Items := dropCommaEnd (match is.reverse with
     | .wd w _ :: r => if w == w!"and" then r.reverse else is
     | _ => is)
@@ -2753,7 +2929,7 @@ def solutionsStep (c : Ctx) (pre b : Items) : Step := (do
   let quant := if (after [ph!"exactly", ph!"precisely"] r).isSome then r.take 1 else r.take 2
   if !([ph!"exactly", ph!"precisely", ph!"at most", ph!"at least"].contains (quant.map (·.key))) then none
   let k ← (r.drop quant.length).head?
-  if !k.isIn [w!"one", w!"two", w!"three", w!"four", w!"five", w!"six"] then none
+  if !k.isIn Grammar.smallNumbers then none
   let r := r.drop (quant.length + 1)
   let kind := r.takeWhile fun x => !x.isIn [w!"solution", w!"solutions"]
   let s ← (r.drop kind.length).head?
@@ -2780,9 +2956,11 @@ def solutionsStep (c : Ctx) (pre b : Items) : Step := (do
 
 /-! ### Objects that a sentence introduces -/
 
-/-- What an adjective alone says of a letter: `Let $n$ be odd` is about an odd integer. `positive`
-is said of integers and of real numbers, so it is not here. -/
-def adjectiveNoun (w : Codes) : Option (List Codes) :=
+/-- What an adjective alone says of the letters `vs`: `Let $n$ be odd` is about an odd integer. `positive`
+is said of integers and of real numbers, so it is not here. (Not of a letter that numbers do not have, `numberLetter`: `Let $f$ be odd.` may be about a
+function, `Let $I$ be prime.` about an ideal.) -/
+def adjectiveNoun (vs : List Codes) (w : Codes) : Option (List Codes) :=
+  if !vs.all (numberLetter [w]) then none else
   if w == w!"odd" then some ph!"an odd integer" else if w == w!"even" then some ph!"an even integer"
   else if w == w!"prime" then some ph!"a prime" else if w == w!"irrational" then some ph!"an irrational number"
   else if w == w!"rational" then some ph!"a rational number" else if w == w!"real" then some ph!"a real number"
@@ -2884,7 +3062,7 @@ def introduction (c : Ctx) (is : Items) : Option (List Items) :=
         -- (an adjective alone)
         if xs.all (fun x => (mapName x).isSome || isSignature x) then
           (if eachAdjective r then some (xs.map fun x => say p ph!"let" ++ [.mt x] ++ say p ph!"be" ++ r) else none)
-        else match adjectiveNoun a with
+        else match adjectiveNoun ls.flatten a with
           | some np =>
             if xs.all fun x => (relsOf x).all isBound then
               some (xs.map fun x => say p ph!"let" ++ [.mt x] ++ say p ph!"be" ++ say p np)
@@ -2968,7 +3146,7 @@ def letOf (c : Ctx) (p : Nat) (plural : Bool) (np : Items) : Option Items := do
   if has [w!"a", w!"an"] ns then some (l ++ say p ph!"be" ++ ns ++ conds) else
   if many && !plural then none
   -- (`for all functions $f$ on $A$`: `$f$` is a function. A list `$x_1,\ldots,x_n$` stands for several objects)
-  let one := (ms.flatMap (introduces c)).length == 1 && !(ms.any (·.any fun t => [Tok.cmd w!"dots", .cmd w!"ldots", .cmd w!"cdots", .cmd w!"dotsc"].contains t.tok))
+  let one := (ms.flatMap (introduces c)).length == 1 && !(ms.any (·.any fun t => isDots [t]))
   let ns' := if many then (if one then (singularNP ns).getD ns else ns) else
     say p [if (ns.head?.any fun x => match x.key with | k :: _ => [97, 101, 105, 111].contains k | [] => false) then w!"an" else w!"a"] ++ ns
   some (l ++ say p ph!"be" ++ ns' ++ conds)
@@ -3110,7 +3288,7 @@ def everyStep (c : Ctx) (pre b : Items) : Step := (do
   let sized := np.head?.any fun x => match x with | .mt ts => isSize ts | _ => false
   if !(sized || has [w!"with", w!"satisfying"] np) || vp.length < 2 || !(vp.head?.any fun i => !i.isIn pluralVerbs) then none
   if has [[44], [59], w!"that", w!"which", w!"such", w!"where", w!"whose", w!"if"] np then none
-  if has [[44], [59], w!"if", w!"iff", w!"when", w!"whenever", w!"unless", w!"provided", w!"then", w!"but", w!"implies", w!"imply"] vp then none
+  if has beyondOne vp then none
   let [l] := subjectLetters c pre (if sized then np.drop 1 else np) | none
   if (afterJoins vp).any fun y => startsClause y && !(lettersIn y).contains l then none
   let k ← Math.keyTok l
@@ -3127,7 +3305,7 @@ def allStep (c : Ctx) (pre b : Items) : Step := (do
   let vp := r.drop (v + 1)
   if !vp.head?.any (·.isM) || np.head?.any (·.key == w!"of") then none
   if has [[44], [59], w!"that", w!"which", w!"such", w!"where", w!"whose", w!"if", w!"but", w!"except"] np then none
-  if has [[44], [59], w!"if", w!"iff", w!"when", w!"whenever", w!"unless", w!"provided", w!"then", w!"but", w!"implies", w!"imply"] vp then none
+  if has beyondOne vp then none
   let sized := np.head?.any fun x => match x with | .mt ts => isSize ts | _ => false
   let ls := subjectLetters c pre (if sized then np.drop 1 else np)
   if ls.isEmpty || (afterJoins vp).any (fun y => startsClause y && !(lettersIn y).any ls.contains) then none
@@ -3262,7 +3440,8 @@ def adjectiveObjects (c : Ctx) (o : Items) : Option Items := do
   let (s, _, [.wd a _]) ← cut [ph!"be"] o | none
   let run := s.filterMap fun x => match x with | .mt ts => some ts | _ => none
   let names ← run.mapM singles
-  if !s.all (fun x => x.isM || x.isIn [[44], w!"and"]) || names.flatten.length < 2 || run.any (fun ts => (introduces c ts).isEmpty) then none
+  if !s.all (fun x => x.isM || x.isIn [[44], w!"and"]) || names.flatten.length < 2 || run.any (fun ts => (introduces c ts).isEmpty) ||
+    !names.flatten.all (numberLetter [a]) then none
   let np ← [(w!"real", ph!"real numbers"), (w!"odd", ph!"odd integers"), (w!"even", ph!"even integers")].lookup a
   some (s ++ say (posOf o) (w!"be" :: np))
 
@@ -3276,7 +3455,7 @@ def objectSentences (c : Ctx) (o : Items) : List Items :=
     if x.isIn [w!"a", w!"an", w!"the"] then [l ++ [.mt ts] ++ say p ph!"be" ++ o.drop 1]
     else if x.key == w!"be" then
       match o.drop 2 with
-      | [.wd a _] => (match adjectiveNoun a with
+      | [.wd a _] => (match adjectiveNoun (introduces c ts) a with
         | some np => if (introduces c ts).isEmpty then [l ++ o] else [l ++ o.take 2 ++ say p np]
         | none => [l ++ o])
       | _ => [l ++ o]
@@ -3308,12 +3487,34 @@ def boundedObjects (c : Ctx) (o : Items) : Option (List Items) := do
   let p := posOf o
   some (ms.map fun ts => say p ph!"let" ++ [.mt ts] ++ say p ph!"be" ++ np1)
 
+/-- `Given an integer $n\ge1$, let $m_n$ be the smallest …`: the name `m_n` says that there is one for each `n`, `For an integer $n\ge1$, let $m_n$ be …`. -/
+def givenFamily (toks : List PTok) : List PTok := match items toks with
+  | .wd g t :: r => if g != w!"given" then toks else match cut [ph!", let"] r with
+    | some (np, _, .mt x :: .wd b _ :: .wd a _ :: d) =>
+      let below : Option PTok := match bodyOf x with
+        | [_, u, i] | [_, u, _, i, _] => if u.tok == .msym 95 then some i else none
+        | _ => none
+      let described : Bool := b == w!"be" && a == w!"the" && (d.head?.any (·.isIn Grammar.superlatives) || starts ph!"number of" d)
+      if described && below.any (fun i => lettersIn np == lettersGo 2 [i]) then { t with tok := .word w!"For" } :: toks.drop 1 else toks
+    | _ => toks
+  | _ => toks
+
+/-- `the smallest integer $k$ with $k>3$, and $k^2\ne25$`: without the comma, where the last condition speaks of the letter `k` of the description. -/
+def conditionCommas : Items → Items → Items
+  | before, [] => before
+  | before, i :: r =>
+    let goesOn : Bool := i.key == [44] && (match r with
+      | .wd w _ :: r' => w == w!"and" && (describedIn before).any fun (k, own) => own && speaksOf k r'
+      | _ => false)
+    conditionCommas (if goesOn then before else before ++ [i]) r
+
 /-- `Let $m$ be the smallest positive integer with $m^2>10$.`: the letter `m` that the sentence introduces stands for the integers in the condition that they
 are chosen by. In one form, `the smallest positive integer such that $m^2>10$` (for `with $φ$`, `satisfying $φ$`, `that satisfies $φ$` and `whose square is …`),
 which the definition reads (`Compile.descDef`). A phrase with a letter of its own, `the smallest positive integer $n$ with $n^2>10$`, stays as it is, but for
 `that satisfies $φ$`, `whose square is …` and a formula in place of a noun (`the smallest $t\in[1,2]$ with $t^2\ge2$`). So does `$x$ is the only real number
 with $x^3=2$`, which defines nothing, other than behind `where`. -/
 def described (toks : List PTok) : List PTok :=
+  let toks := givenFamily toks
   -- `defines`: behind `where`
   let rec go : Nat → Bool → Option Item → Option Item → Items → Items
     | 0, _, _, _, is => is
@@ -3345,8 +3546,9 @@ def described (toks : List PTok) : List PTok :=
         else i :: np ++ say p w ++ rest
   let body := sentenceBody toks
   let is := items body
-  if !has Grammar.superlatives is then toks else
-  let is' := go (is.length + 1) false none none is
+  let is0 := if has [w!"and"] is then conditionCommas [] is else is
+  if !has Grammar.superlatives is && is0 == is then toks else
+  let is' := go (is0.length + 1) false none none is0
   if is' == is then toks else flat is' ++ toks.drop body.length
 
 /-- `Let $m$ be the smallest integer $x$ such that $x>1$, and $x$ is even.`: the statement behind the comma names the letter of the description, which nothing
@@ -3546,7 +3748,7 @@ def numeralsOfType (a cond : Items) : Items := Id.run do
         | some (.mnum _) | some (.mvar _) | some .lbrace | some .rbrace => true
         | some (.msym s) => [43, 45, 40, 41, 61, 47, 94, 60, 62].contains s
         | some (.cmd n) => [w!"cdot", w!"times", w!"ne", w!"neq", w!"le", w!"leq", w!"ge", w!"geq"].contains n ||
-            (n == w!"frac" && toks[j + 1]? == some .lbrace) || greek.contains n
+            (n == w!"frac" && toks[j + 1]? == some .lbrace) || Math.greekNames.contains n
         | _ => false
       let equation : Bool := (relsOf x).all fun r => [Tok.msym 61, .cmd w!"ne", .cmd w!"neq"].contains r
       if !isStatement x || !plain || ls.contains k then return i
@@ -4220,7 +4422,7 @@ value is made. -/
 def isValueName (ts : List PTok) : Bool :=
   let letter (t : Tok) : Bool := match t with
     | .mvar _ => true
-    | .cmd n => isLetterCmd n || fonts.contains n
+    | .cmd n => isLetterCmd n || Math.wFonts.contains n || n == w!"text"
     | _ => false
   let rec marks : List Tok → Bool
     | [] => true
@@ -4248,8 +4450,7 @@ def nounBefore (is : Items) : Step := (do
       w!"length", w!"sum", w!"product", w!"quotient", w!"ratio", w!"difference", w!"integral", w!"limit", w!"norm", w!"quantity", w!"expression", w!"degree",
       w!"size", w!"cardinality", w!"maximum", w!"minimum", w!"supremum", w!"infimum", w!"union", w!"intersection"]) && (is[k + 2]?).any (·.isM) &&
     (is[k + 3]?).any (·.isIn [w!"is", w!"has", w!"contains", w!"satisfies", w!"divides", w!"equals", w!"converges", w!"diverges"]) &&
-    (k == 0 || (is[k - 1]?).any (·.isIn ([[44], w!"if", w!"then", w!"that", w!"and", w!"or", w!"when", w!"whenever", w!"iff", w!"only", w!"hence", w!"thus",
-      w!"moreover", w!"since", w!"because", w!"therefore"])))
+    (k == 0 || (is[k - 1]?).any (·.isIn beforeClause))
   -- (`the sum $ab$`: the noun says another thing than the formula)
   if !(match is[k + 1]?, is[k + 2]? with | some (.wd n _), some (.mt ts) => fitsNoun n ts | _, _ => true) then none
   some [is.take k ++ is.drop (k + 2)] : Option (List Items)).toList
@@ -4311,7 +4512,7 @@ def memberStep (is : Items) : Step :=
                 if !isElement && [w!"of", w!"in", w!"from"].contains p && ((singles ts).isSome || (listed ts).isSome) && !hasTopRel set then
                   some (formulaOf tok.pos (bodyOf ts ++ [inSet tok.pos] ++ bodyOf set), r'') else none
               -- (`numbers $x$ and $y$ in $S$`)
-              | _ => match letterFront 8 r with
+              | _ => match letterFront (r.length + 1) r with
                 | some (xs, .wd p _ :: .mt set :: r'') =>
                   if !isElement && many && p == w!"in" && !hasTopRel set then some (formulaOf tok.pos (xs ++ [inSet tok.pos] ++ bodyOf set), r'') else none
                 | _ => none)
@@ -4524,8 +4725,7 @@ def nounsBeforeList (is : Items) : Step := (do
   let k ← (List.range is.length).find? fun k =>
     (is[k]?).any (·.key == w!"the") && (is[k + 1]?).any (·.isIn [w!"sets", w!"functions", w!"maps", w!"intervals", w!"numbers", w!"values",
       w!"quantities", w!"expressions", w!"sums", w!"products", w!"norms"]) && (is[k + 2]?).any (·.isM) &&
-    (k == 0 || (is[k - 1]?).any (·.isIn ([[44], w!"if", w!"then", w!"that", w!"and", w!"or", w!"when", w!"whenever", w!"iff", w!"only", w!"hence", w!"thus",
-      w!"moreover", w!"since", w!"because", w!"therefore"])))
+    (k == 0 || (is[k - 1]?).any (·.isIn beforeClause))
   let r := is.drop (k + 2)
   let (l, ended) := formulaList (r.length + 1) r
   let list := r.takeWhile fun x => x.isM || x.key == [44] || x.key == w!"and"
@@ -4720,6 +4920,42 @@ def unclearNegation (verbs : List Codes) (toks : List PTok) : Option Unclear :=
     let sentence (s : Items) : List PTok := flat s ++ [period (posOf is)]
     some ⟨msg, [sentence (is.take j ++ is.drop (j + 1 + m.length)), sentence (is.take (v + 1) ++ is.drop (j + 1))]⟩
   (List.range is.length).findSome? at'
+
+/-- The finding about `is A and B or C` and `is A or B and C`, where nothing shows which of the two words joins first. `either` and `both` show it, and `or` can stand inside one
+predicate (`greater than or equal to`, `bounded above or below`). -/
+def mixedPredicates (toks : List PTok) : Option Unclear :=
+  let is := items (sentenceBody toks)
+  if !has [w!"and"] is || !has [w!"or"] is then none else
+  let sentence (s : Items) : List PTok := flat s ++ [period (posOf is)]
+  let sides : List Codes := [w!"above", w!"below", w!"left", w!"right", w!"addition", w!"multiplication", w!"sums", w!"products", w!"unions", w!"intersections"]
+  (List.range is.length).findSome? fun k => do
+    let v ← is[k]?
+    if !v.isIn [w!"is", w!"are", w!"be"] then none
+    let list := (is.drop (k + 1)).takeWhile fun i => !i.isIn ([44] :: verbWords ++ predicateEnds) && (match i with
+      | .ot t => t.tok == .punct 45
+      | .mt ts => !isStatement ts
+      | _ => true)
+    if has [w!"either", w!"both", w!"neither", w!"nor", w!"not", w!"never"] list then none
+    -- the places of `and` and `or` that a predicate follows
+    let begins (i : Item) : Bool := match i with | .wd w _ => !newStatement.contains w && !verbWords.contains w && w != w!"equal" | _ => false
+    let joins := (List.range list.length).filter fun j => (list[j]?).any (·.isIn [w!"and", w!"or"]) && (list[j + 1]?).any begins &&
+      !(j > 0 && (list[j - 1]?).any (·.isIn sides) && (list[j + 1]?).any (·.isIn sides))
+    if !list.head?.any begins then none
+    let (a, b) ← (joins.zip (joins.drop 1)).find? fun (a, b) => (list[a]?).map (·.key) != (list[b]?).map (·.key)
+    let from' := ((joins.filter (· < a)).getLast?.map (· + 1)).getD 0
+    let till := ((joins.find? (· > b))).getD list.length
+    let text (i j : Nat) (d : Codes) : Codes := (asText ((list.take j).drop i)).getD d
+    let one := text from' a w!"A"
+    let two := text (a + 1) b w!"B"
+    let three := text (b + 1) till w!"C"
+    let verb := if v.key == w!"be" then w!"is" else v.key
+    let first := (list[a]?).any (·.key == w!"and")
+    let msg := w!"`and` and `or` without a comma between them can be grouped in two ways: " ++ (if first then
+        w!"write `" ++ verb ++ w!" " ++ one ++ w!" and either " ++ two ++ w!" or " ++ three ++ w!"`, or repeat the subject after a comma (`$x$ " ++ verb ++ w!" " ++ one ++
+          w!" and " ++ two ++ w!", or $x$ " ++ verb ++ w!" " ++ three ++ w!"`)"
+      else w!"repeat the subject after a comma where the outer one joins (`$x$ " ++ verb ++ w!" " ++ one ++ w!", or $x$ " ++ verb ++ w!" " ++ two ++ w!" and " ++ three ++
+        w!"`, `$x$ " ++ verb ++ w!" " ++ one ++ w!" or " ++ two ++ w!", and $x$ " ++ verb ++ w!" " ++ three ++ w!"`)")
+    some ⟨msg, [sentence (is.take (k + 1 + b) ++ is.drop (k + 1 + till)), sentence (is.take (k + 1 + from') ++ is.drop (k + 1 + a + 1))]⟩
 
 /-! ### Ranges and conditions behind an existence
 
@@ -6225,7 +6461,8 @@ def joinedFormulas : Items → Bool
 
 /-- Verbs that a subject of several objects has of each of them: `$x$ and $y$ belong to $A$`. (Not `$x$ and $y$ commute`, `$x$ and $y$ generate $G$`,
 `$f$ and $g$ have a zero`.) -/
-def eachVerbs : List Codes := [w!"belong", w!"lie", w!"contain", w!"divide", w!"exceed", w!"converge", w!"diverge", w!"vanish", w!"exist", w!"attain"]
+def eachVerbs : List Codes := [w!"belong", w!"lie", w!"contain", w!"divide", w!"equal", w!"exceed", w!"converge", w!"diverge", w!"vanish", w!"exist",
+  w!"attain"]
 
 /-- `$x$ and $y$ belong to $A$`, `both $a$ and $b$ divide $c$`, `$(a_n)$ and $(b_n)$ do not converge`: a statement about each of them,
 `$x$ belongs to $A$ and $y$ belongs to $A$`. -/
@@ -6905,8 +7142,31 @@ def deniedEachStep (is : Items) : Step := (do
   let out := same.toList ++ again.toList
   if out.isEmpty then none else some (out.map ([·])) : Option Step).getD []
 
+/-- `the number of all primes`: `the number of primes`. `the number of integers $k$ that satisfy $0<k<5$`: `… with $0<k<5$`. -/
+def numberOfStep (is : Items) : Step := (do
+  let (a, w, r) ← cut [ph!"the number of"] is
+  let r' := (after [ph!"all"] r).getD r
+  let np := r'.takeWhile fun i => !i.isIn ([[44], [59]] ++ goesOn ++ verbWords)
+  let cond := r'.drop np.length
+  let cond := match after [ph!"that satisfy"] cond with
+    | some (.mt φ :: more) => if isStatement φ && np.getLast?.any (·.isM) then say (posOf cond) ph!"with" ++ .mt φ :: more else cond
+    | _ => cond
+  some [a ++ say (posOf r) w ++ np ++ cond] : Option (List Items)).toList
+
+/-- `A, where $m$ denotes the smallest integer $k$ with $k>3$.`, `A, where $S$ is the set of …`: `Let $m$ be the smallest integer …`, and then `A`.
+The letter is new. -/
+def whereObject (c : Ctx) (is : Items) : Step := (do
+  if !(c.inResult || c.inProof) then none
+  let (a, _, r) ← cutLast [ph!", where"] is
+  let .mt x :: .wd v _ :: .wd t the :: np := r | none
+  let m ← single x
+  let object : Bool := np.head?.any (·.isIn Grammar.superlatives) || starts ph!"number of" np || starts ph!"set of" np
+  if ![w!"is", w!"denotes"].contains v || t != w!"the" || !object || has [[44], [59], w!"where"] np || c.avoid.contains m || !(lettersIn a).contains m then none
+  let p := posOf r
+  some [say p ph!"let" ++ [.mt x] ++ say p ph!"be" ++ .wd t the :: np, a] : Option (List Items)).toList
+
 /-- The steps for a phrase that may stand in every sentence. -/
-def phraseSteps (c : Ctx) (is : Items) : Step := letterList is ++ allOneStep is ++ arbitraryStep is ++ nonzeroStep is ++ hypothesisWith is ++ suchFormulaStep is ++ signatureStep is ++ ((signatureValue c.avoid is).toList.map ([·])) ++ thenWeHaveStep is ++ determinerStep c is ++ monotoneStep is ++ shorterStep c is ++ eachVerbStep is ++ sameSubjectStep is ++ objectButNot is ++ limitStep is ++ limitName c is ++ numberSetStep is ++ deniedEachStep is ++ butNotStep is ++ strictStep is ++ vanishStep is ++ vanishAtStep is ++ equivStep is ++ numberPredicate is ++ onStep c is ++ setOffStep is ++ distinctStep is ++ distinctCondition is ++ countStep is ++ jointStep is ++ differentStep is ++ disjointStep is ++ unequalPair c is ++ indexStep c is ++ termsStep c is ++ togetherStep c is ++
+def phraseSteps (c : Ctx) (is : Items) : Step := whereObject c is ++ numberOfStep is ++ letterList is ++ allOneStep is ++ arbitraryStep is ++ nonzeroStep is ++ hypothesisWith is ++ suchFormulaStep is ++ signatureStep is ++ ((signatureValue c.avoid is).toList.map ([·])) ++ thenWeHaveStep is ++ determinerStep c is ++ monotoneStep is ++ shorterStep c is ++ eachVerbStep is ++ sameSubjectStep is ++ objectButNot is ++ limitStep is ++ limitName c is ++ numberSetStep is ++ deniedEachStep is ++ butNotStep is ++ strictStep is ++ vanishStep is ++ vanishAtStep is ++ equivStep is ++ numberPredicate is ++ onStep c is ++ setOffStep is ++ distinctStep is ++ distinctCondition is ++ countStep is ++ jointStep is ++ differentStep is ++ disjointStep is ++ unequalPair c is ++ indexStep c is ++ termsStep c is ++ togetherStep c is ++
   betweenStep is ++ graphStep is ++ setInWords c is ++ valueBehind is ++ nounBefore is ++ nounsBeforeList is ++ memberStep is ++ numberStep is ++ subsetStep is ++ containsStep c is ++ innerComma is
 
 /-- `there is an $i$ with $x_i>0$`: `there is $i$ with …`. -/
@@ -6948,13 +7208,69 @@ def defines (is : Items) : Bool := has [w!"called", w!"call", w!"say", w!"said",
 /-- Whether the tokens of a sentence define something, in words or with `\coloneqq`. -/
 def definesSomething (toks : List PTok) : Bool := toks.any isDefSign || defines (items toks)
 
+/-- `for all $x>1$` in front of `that is, $B$`, where the range takes a letter of the text again and `$B$` names it: `$B$` holds for this range too
+(`$x^2>1$ for all $x>1$, that is, $x^2-1>0$`). -/
+def rangeTaken (avoid : List Codes) (a r : Items) : Option Items := do
+  let (_, _, y) ← cutLast [ph!"for"] (front 4 a).2
+  let .mt ts ← y.getLast? | none
+  if y.length > 6 || y.dropLast.any (·.isM) || has [w!"some"] y || has [w!"for"] r || !startsClause r || (y.length == 1 && !isStatement ts) then none
+  if !((headLetters ts).any fun v => avoid.contains v && (lettersIn r).contains v) then none
+  some (say (posOf y) ph!"for" ++ y)
+
+/-- A statement with `$A$ is equivalent to $B$, which is equivalent to $C$` as `$A$ if and only if $B$, and $B$ if and only if $C$`. An error: an
+explanation behind two joined statements whose words do not say what it speaks of, with the words before it and what it says. `avoid`: the letters in
+force. -/
+def chained (avoid : List Codes) : Nat → Items → Except (Codes × Items × Items) Items
+  | 0, b => .ok b
+  | f + 1, b =>
+    match (List.range b.length).findSome? fun i => if i > 0 && startsClause (b.take i) then (explanation (b.drop i)).map ((b.take i, ·)) else none with
+    | none => .ok b
+    | some (a, how, r) =>
+      let p := posOf r
+      -- (what the explanation says, up to the next one)
+      let r1 := match (List.range r.length).find? fun j => j > 0 && (explanation (r.drop j)).isSome with | some j => r.take j | none => r
+      let linked := (lastJoined r1).isSome
+      let said := a.any fun i => match i with | .mt ts => isStatement ts | _ => false
+      -- (`$A$, which is equivalent to $B$, if and only if $C$`)
+      let broken := (cut ((iffWords ++ [ph!"implies"]).map ([44] :: ·)) r1).isSome
+      let ranged : Items := if r1 != r || linked then b else match rangeTaken avoid a r with
+        | some q => dropCommaEnd a ++ say p ph!", and" ++ r ++ q
+        | none => b
+      match how, lastJoined a with
+      | .same _, some j =>
+        if hasCondition a || linked || !startsClause j.last || !startsClause r1 || has [w!"or", w!"and"] j.first || has [w!"or", w!"and"] j.last then
+          .error (unclearExplained, a, r)
+        else (chained avoid f (j.last ++ say p ph!"if and only if" ++ r)).map fun rest =>
+          (if j.standard then a else j.first ++ say p ph!"if and only if" ++ j.last) ++ say p ph!", and" ++ rest
+      | .same inserted, none =>
+        if hasCondition a || (has [w!"equivalent"] a && said) then .error (unclearExplained, a, r)
+        else if linked && (inserted || broken) then .error (unclearInserted, a, r) else .ok ranged
+      | .again, joined =>
+        -- (`$A$ whenever $B$, that is, $C$`)
+        if !ownForce r && (conditionAtEnd (front 4 a).2).isSome && !has [w!"if", w!"iff", w!"whenever", w!"when", w!"unless", w!"provided"] r then
+          .error (unclearThatIs, a, r)
+        else if joined.isSome then (if (cut (iffWords ++ conditionWords) a).isSome || linked then .ok b else .error (unclearExplained, a, r))
+        else if has [w!"equivalent"] a && said && !linked then .error (unclearExplained, a, r) else .ok ranged
+      | .drawn, some _ => .error (unclearExplained, a, r)
+      | .drawn, none => if hasCondition a || (has [w!"equivalent"] a && said) then .error (unclearExplained, a, r) else .ok ranged
+
+/-- The finding about `$A$ implies $B$, hence $C$`: `$C$` may be drawn under the condition `$A$` or from the implication itself. -/
+def unclearImplied (toks : List PTok) : Option Unclear := do
+  let (pre, b, _) := leadOf (items (sentenceBody toks))
+  let (a, _, r) ← cut drawnLinks b
+  if (cut (conditionWords ++ iffWords ++ [ph!"unless", ph!"for"]) r).isSome || !startsClause r || hasCondition a then none
+  let j ← lastJoined a
+  if j.same || !(lettersIn j.first).any (lettersIn r).contains then none
+  some ⟨w!"the condition of the implication may be one of its consequence too: put it first (If $A$, then $B$, and hence $C$), or give the consequence a sentence of its own ($A$ implies $B$. Hence $C$)",
+    [pre ++ a, pre ++ r].map fun is => flat is ++ [period (posOf is)]⟩
+
 /-- A claim with `chained` at its statement, or the finding about the words that explain it. -/
-def explained (toks : List PTok) : Except Unclear (List PTok) :=
+def explained (avoid : List Codes) (toks : List PTok) : Except Unclear (List PTok) :=
   let body := sentenceBody toks
   let is := items body
   if defines is || is.head?.any (·.isIn [w!"let", w!"suppose", w!"assume", w!"fix", w!"define", w!"set"]) then .ok toks else
   let (pre, b) := front 4 is
-  match chained 8 b with
+  match chained avoid 8 b with
   | .ok b' => .ok (if b' == b then toks else flat (pre ++ b') ++ toks.drop body.length)
   | .error (msg, a, r) => .error ⟨msg, [flat (pre ++ a) ++ [period (posOf b)], flat (pre ++ r) ++ [period (posOf b)]]⟩
 
@@ -6967,7 +7283,7 @@ def eitherWhole (is : Items) : Bool := match is.reverse.findIdx? (·.isIn [w!"ei
 out words come first. -/
 def steps (c : Ctx) (toks : List PTok) : List (List (List PTok)) :=
   -- (`$A$ if and only if $B$, which is equivalent to $C$`)
-  let whole : Except Unclear (List PTok) := if c.defining || !(c.inResult || c.inProof) then .ok toks else explained toks
+  let whole : Except Unclear (List PTok) := if c.defining || !(c.inResult || c.inProof) then .ok toks else explained c.avoid toks
   match whole with
   | .error _ => []
   | .ok linked =>
@@ -7082,7 +7398,7 @@ Words that say what a formula writes, in the place of which the formula stands. 
 
 /-- `$x$ in $S$` at the front as `$x\in S$`, with what follows; with `be`, `$x$ be in $S$`. -/
 def memberFront (be : Bool) (is : Items) : Option (Item × Items) := do
-  let (xs, r) ← letterFront 8 is
+  let (xs, r) ← letterFront (is.length + 1) is
   let r ← if be then after [ph!"be"] r else some r
   let .mt s :: r' ← after [ph!"in"] r | none
   let b := bodyOf s
@@ -7117,7 +7433,7 @@ def inFormulas (toks : List PTok) : List PTok :=
       let ranges : Bool := i.isIn memberWords || article || (more && i.isIn [w!"and"]) ||
         (i.isIn [w!"for"] && match acc.head? with
           | none => true
-          | some (.mt ts) => isStatement ts && (match letterFront 8 r with | some (xs, _) => (letters (formulaOf 0 xs)).all (letters ts).contains | none => false)
+          | some (.mt ts) => isStatement ts && (match letterFront (r.length + 1) r with | some (xs, _) => (letters (formulaOf 0 xs)).all (letters ts).contains | none => false)
           | _ => false)
       let found := if ranges then memberFront false r else if i.isIn [w!"let"] then memberFront true r else none
       match found with
@@ -7216,7 +7532,7 @@ def loosePairs (toks : List PTok) : List LoosePair :=
 /-- The symbols in small letters whose value a sentence writes as braces around one term: `f` of `$f(x)=\{x\}$`, `y` of `$y=\{2x\}$`. -/
 def braceValues (toks : List PTok) : List Codes :=
   let small (k : Codes) : Bool := match k with
-    | 92 :: w => greek.contains w && w.head?.any fun c => 97 ≤ c && c ≤ 122
+    | 92 :: w => Math.greekNames.contains w && w.head?.any fun c => 97 ≤ c && c ≤ 122
     | c :: _ => 97 ≤ c && c ≤ 122
     | [] => false
   let parts : List (List PTok) := (items (sentenceBody toks)).flatMap fun i => match i with | .mt ts => (commaParts (bodyOf ts)) | _ => []
@@ -7275,7 +7591,7 @@ def onlyApplied (toks : List PTok) : List Codes :=
         | some (g, r) => go f (unbrace g) ++ go f r
         | none => go f rest
       | .cmd n =>
-        if fonts.contains n then (match takeGroup rest with
+        if Math.wFonts.contains n || n == w!"text" then (match takeGroup rest with
           | some (g, r) =>
             let w := ((unbrace g).map symKey).flatten
             here (if [w!"mathrm", w!"operatorname", w!"text"].contains n then w else 92 :: n ++ [123] ++ w ++ [125]) r :: go f r

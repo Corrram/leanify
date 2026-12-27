@@ -261,8 +261,8 @@ def sentences():
     yield from assumptions()
 
 
-def test(read, every=1):
-    cases = [c for c in dict.fromkeys(sentences()) if c[0] != c[1]][::every]
+def test(read, part=slice(None)):
+    cases = [c for c in dict.fromkeys(sentences()) if c[0] != c[1]][part]
     texts = list(dict.fromkeys(t for c in cases for t in c))
     res = dict(zip(texts, read(texts)))
     for text, plain in cases:

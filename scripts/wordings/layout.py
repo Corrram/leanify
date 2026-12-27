@@ -129,12 +129,20 @@ def same(a, b):
     return pairs.same(a, b) or pairs.same(*less)
 
 
-def test(read, every=1):
-    texts = pairs.statements()[::every]
-    alone = [(t, r) for t, r in zip(texts, read(texts)) if r["read"]]
-    # (a first line `%vocab FIELDS` stays the first line)
-    cases = [(t, r, name, v) for t, r in alone if not t.startswith("%") for name, f in LAYOUTS.items() for v in map(lambda v, t=t: theorem(t, v), f(t)) if v != t]
-    for (_, r, name, v), s in zip(cases, read([c[3] for c in cases])):
+def layouts(text):
+    """(the name of a layout, the statement in it). A first line `%vocab FIELDS` stays the first line."""
+    fields, body = re.match(r"(%vocab \S+\n)?(.*)", text, re.S).groups("")
+    for name, layout in LAYOUTS.items():
+        for new in layout(body):
+            if new != body:
+                yield name, fields + theorem(body, new)
+
+
+def test(read, part=slice(None)):
+    alone, others = pairs.alone(read, pairs.statements()[part])
+    yield from others
+    cases = [(r, name, v) for t, r in alone for name, v in layouts(t)]
+    for (r, name, v), s in zip(cases, read([c[2] for c in cases])):
         if not s["read"]:
             yield "unread", v, []
         elif same(r, s):

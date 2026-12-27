@@ -808,7 +808,7 @@ def in_front(claims, symbol):
         f = put(f)
         for q in reversed(before):
             f = (*q[:4], f)
-        rest.append(f)
+        rest.append(shared(f))
     return definition, rest
 
 
@@ -844,6 +844,28 @@ def depends(quantifiers):
     return tuple((q[1], q[2] if "Prop" in q[2] else "\\mathbb{R}", ranged(q)) for q in quantifiers)
 
 
+def headed(s):
+    """The parameters of a definition as printed, `(x\\in T\\mapsto …)`, and its text behind them"""
+    at, names = 0, []
+    while m := re.compile(r"\((\w)\\in .*?\\mapsto ").match(s, at):
+        at = m.end()
+        names.append(m[1])
+    return names, s[at:]
+
+
+def second(case, texts, on):
+    """What is wrong with the definition `b=2`, or with `b=m+1`: one more than `m` at the letters that it depends on, with what the text says of them"""
+    if "$b=2$" in case.text:
+        return "" if texts["b"] == "2" else "b is not 2"
+    [thing], (names, value) = case.objects, headed(texts["b"])
+    x = thing.symbol
+    if value != x + (f"({','.join(names)})" if names else "") + "+1" + ")" * len(names):
+        return f"b is not {x}+1"
+    # (the parameters: those of a definition of `m` with them)
+    order, error = differs(case, thing, *shared(parsed(texts["b"][: -len(value)] + headed(texts[x])[1], True)))
+    return "b: " + error if error else "" if order == on[x] else "b takes its letters in another order"
+
+
 def judge(case, report):
     """The kind of a report that reads the theorem, and what is wrong with it"""
     if any("reading" not in d for d in report["definitions"]):
@@ -851,10 +873,11 @@ def judge(case, report):
     try:
         claims = [without_idle(parsed(plain(c))) for c in report["claims"]]
         objects, on = {o.symbol: o for o in case.objects}, {}
-        definitions = {plain(d["symbol"])[:1]: d["reading"] for d in report["definitions"]}
-        if len(definitions) < len(report["definitions"]) or set(definitions) - {*objects, "b"}:
+        texts = {plain(d["symbol"])[:1]: plain(d["reading"]) for d in report["definitions"]}
+        beside = {"b"} if "$b=" in case.text else set()
+        if len(texts) < len(report["definitions"]) or set(texts) - set(objects) != beside:
             return "wrong", "it defines " + ", ".join(d["symbol"] for d in report["definitions"])
-        definitions = {x: parsed(plain(definitions[x]), True) for x in objects if x in definitions}
+        definitions = {x: parsed(texts[x], True) for x in objects if x in texts}
         for x, thing in objects.items():
             if x not in definitions:
                 definitions[x], claims = in_front(claims, x)
@@ -863,6 +886,8 @@ def judge(case, report):
             on[x], error = differs(case, thing, *shared(definitions[x]))
             if error:
                 return "wrong", error
+        if beside and (error := second(case, texts, on)):
+            return "wrong", error
         if len(claims) != len(case.claims):
             return "wrong", f"{len(claims)} claims, not {len(case.claims)}"
         for f, (names, meaning) in zip(claims, case.claims):
@@ -873,8 +898,8 @@ def judge(case, report):
         return "odd", str(error)
 
 
-def test(read, every=1):
-    cases = list({c.text: c for c in sentences()}.values())[::every]
+def test(read, part=slice(None)):
+    cases = list({c.text: c for c in sentences()}.values())[part]
     for case, r in zip(cases, read([c.text for c in cases])):
         shown = [f"{d['name']} := {d.get('reading', '?')}" for d in r["definitions"]] + r["claims"]
         if not r["read"]:
