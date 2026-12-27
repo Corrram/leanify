@@ -84,7 +84,7 @@ Functions:
 | `(f\circ g)(x)`, `f\circ g` | `f(g(x))`, with `g(x)` in the domain of `f`; of real functions `f`, `g`, the function `x\mapsto f(g(x))` |
 | `$\sin$`, `$\exp$`, `\exp\circ f` (`\log`, `\cos`, `\tan`) | the standard function itself, a real function: `The function $\sin$ is $2\pi$-periodic.` |
 | `\exp(x)`, `\exp x`, `e^{x}`, `\frac{1}{e}` | the exponential function, and `e` alone Euler's number `\exp(1)` (unless the article names something `e`, a sentence binds it (`For every $e>0$`; for conditions see [Letters that nothing introduces](#letters-that-nothing-introduces)), or it is a component of the elements of a set and lies between two bounds there: `\{(e,x) : 0\le e\le x\}`) |
-| `\log x`, `\ln x` | the natural logarithm, applied only to positive numbers (the claim asks that the argument be positive). An article that defines one of the two signs (`For $x>0$ let $\log x=\frac{\ln x}{\ln 2}$.`) has its own function under this sign, and a later sentence with the other sign gets a finding: the two are one function for Leanify. Give the function of the article a name of its own (`L(x)`) |
+| `\log x`, `\ln x` | the natural logarithm, applied only to positive numbers (the claim asks that the argument be positive). An article that defines one of the two signs (`For $x>0$ let $\log x=\frac{\ln x}{\ln 2}$.`) has its own function under this sign, and a later sentence with the other sign gets a finding: the two are one function for Leanify. Give the function of the article a name of its own (`L(x)`). After `Throughout, logarithms are decimal.` or `All logarithms are binary.`, `\log` is refused: write `$\ln(x)/\ln(10)$` or `$\ln(x)/\ln(2)$` |
 | `\sin x`, `\cos x`, `\tan x`, `\sin^2 x` | the trigonometric functions (`\tan` only where `\cos` is not zero); `\sin^2 x` is the square of `\sin x` |
 | `\cosh x`, `\sin^2 x`, `\arctan x` | a named function (LaTeX's operator names) applies to what follows it, with or without parentheses. What the name means is said by the core (`\exp`, `\log`, `\sin`, `\cos`, `\tan`) or by a field (`\cosh` in `hyperbolic`, `\arcsin` with its domain `[-1,1]` in `trigonometry`); a name without a meaning is reported, with the field that reads it |
 | `\log(xy)`, `y\log x`, `\sin x\cos y` | a function name without parentheses takes one letter, number, fraction or root. Before a further factor, as in `\log xy` or `\sin 2x`, the text does not say how far the function reaches. Such a formula is **not read**: write `\log(xy)` or `(\log x)y`. The same holds for a function name that the article introduces itself: after `We write $\lg x$ for $\frac{\log x}{\log 2}$.`, `\lg(2x)`, `2\lg x` and `\lg f(x)` are read, `\lg 2x`, `\lg x/2` and `\lg n!` are not |
@@ -12171,6 +12171,8 @@ Reasons and consequences:
 | `Since $x^2>1$, we have $x^2-1>0$.` (`as`, `because`, `in view of`), `$x^2-1>0$, because $x^2>1$.` (`since`, `as`), `From $x^2>1$ we get $x^2-1>0$.`, `It follows from $x^2>1$ that $x^2-1>0$.` | two claims, first the reason. A reason in words (`because squaring keeps the order`) asserts nothing. `As $n\to\infty$, …` and `as $x$ increases` give no reason, and are not read as one |
 | `For every $x>1$, because $x^2>1$, we have $x^2-1>0$.` | the same, each claim for every `$x>1$` |
 | `The inequality $x>1$ implies that $x^2>1$.` | `If $x>1$, then $x^2>1$.` |
+| `Then $x^2+1>0$ \cite[Thm.~2]{Smith}.`, `Then $P$ has a real zero (see \cite{Algebra, Roots}).`, `Then $x^2\ge0$, see \citep{Squares}.` | the statement. The citation credits its source, and the checker, the report and the web reader show the keys. The claim still needs a proof. A parenthesis that also has a mathematical condition has to be read |
+| `Then $x^2+1>0$ by Lemma~\ref{positive}.` | the statement and its reason: the label is one of an earlier result. The claim still needs a proof |
 | `The conditions $A$ and $B$ are equivalent.`, `$A$ is equivalent to $B$.`, for formulas | `$A$ if and only if $B$.` |
 | `$A$, or equivalently, $B$.` | both are claimed |
 | `$A$ if and only if $B$, which is equivalent to $C$.` (also after `is equivalent to` and `implies`; `which in turn is equivalent to`, `and this is equivalent to`, `or equivalently,`) | a chain: the first statement, and `$B$ if and only if $C$`. After a condition (`$A$ if $B$, which is equivalent to $C$`, `$A$ whenever $B$, that is, $C$`), and where `that is` or `which means that` stands behind two joined statements (`$A$ implies $B$, that is, $C$`), the words do not say what they explain, and the sentence is not read: write a sentence of its own |
@@ -13253,11 +13255,13 @@ $y>\frac1x$.`, the condition on `y` divides by `x`, so `$x>0$` comes first.
 
 ### Indefinites inside other noun phrases
 
-An object that a noun phrase names with `a` inside `every`, `let` or `the` is one more
-variable, bound as widely as the phrase around it: in a statement, such an indefinite is
-universal. These sentences are read as the sentences on the right, with a letter for the
-object that is not in use. The table is for the default vocabulary. With `vocab=types` some
-of these sentences are not read:
+An object that a noun phrase names with `a` inside `every`, `let` or `the` is one more variable,
+bound as widely as the phrase around it: in a statement, such an indefinite is universal. The
+sentences on the left are read as those on the right, with a letter for the object that is not in
+use. The tables are for the default vocabulary. With `vocab=types` some of these sentences are not
+read.
+
+An object behind `every`, `the` or `for all`:
 
 | written | read as |
 | --- | --- |
@@ -13265,56 +13269,67 @@ of these sentences are not read:
 | `Every continuous map from a compact metric space to a metric space is uniformly continuous.` | `For every compact metric space $X$ and every metric space $Y$, every continuous map $f\colon X\to Y$ is uniformly continuous.` |
 | `The center of a group $G$ is a normal subgroup of $G$.` | `For every group $G$, the center of $G$ is a normal subgroup of $G$.` |
 | `For every closed subset $F$ of a compact space, …` | `For every compact space $X$ and every closed subset $F$ of $X$, …` |
+| `For all vectors $x$ and $y$ in an inner product space, …` | `For every inner product space $X$ and every vector $x$ in $X$ and every vector $y$ in $X$, …` |
+| `Every subgroup of index $2$ is normal.` | `For every group $X$ and every subgroup $Y$ of $X$ of index $2$ in $X$, $Y$ is normal.` |
+| `Every group of order $p$, where $p$ is a prime, is cyclic.` | `For every prime $p$, every group of order $p$ is cyclic.` |
+| `In a principal ideal domain, every irreducible element is prime.` | `For every principal ideal domain $X$, every irreducible element of $X$ is prime.` |
+| `Every subsequence of a convergent sequence of real numbers converges.`, `Every Cauchy sequence in a complete metric space converges.` | `For every convergent sequence of real numbers $X$ and every subsequence $Y$ of $X$, $Y$ converges.` (`of real numbers`, `of integers` stay with the noun) |
+| `The intersection of two normal subgroups of $G$ is a normal subgroup of $G$.` (`union`, `product`; `The union of two bounded sets of real numbers is bounded.`, the noun before its complement in the singular; `The sum of two odd integers is even.`, `difference`; `The composition of two continuous functions is continuous.`, `$X\circ Y$`; the product of two functions, `$X\cdot Y$`) | `For every normal subgroup $X$ of $G$ and every normal subgroup $Y$ of $G$, $X\cap Y$ is a normal subgroup of $G$.` |
+| `The continuous image of a compact space is compact.` | `For every compact space $X$, every topological space $Y$ and every continuous map $f\colon X\to Y$, the image of $f$ is compact.` |
+| `The square of an odd integer is odd.`, `The cube of a negative real number is negative.` | `For every odd integer $X$, $X^2$ is odd.` |
+| `Every continuous function $f\colon[a,b]\to\mathbb{R}$ attains its maximum and its minimum.`, `$f$ attains its maximum on $[a,b]$` | `For every continuous function $f\colon[a,b]\to\mathbb{R}$, there is $c\in[a,b]$ such that $f(x)\le f(c)$ for all $x\in[a,b]$, and there is …` (the domain is the signature's, or written after `on` or `in`) |
+| `Every continuous function on $[a,b]$ is bounded.`, `Every monotone function $f\colon[a,b]\to\mathbb{R}$ is Riemann integrable.`, `Every continuous function on $[a,b]$ attains its maximum.`, in a result `A continuous function on a compact interval attains its maximum.` | `Every continuous function $f\colon[a,b]\to\mathbb{R}$ is …`; the maximum on the domain of the function (`For every compact interval $X$ and every continuous function $Y$ on $X$, there is $c\in X$ such that …`). An interval may be empty, and then nothing is attained on it |
+| `Every graph with $n$ vertices and at least $n$ edges contains a cycle.` | `For every graph $X$ with $n$ vertices and at least $n$ edges, $X$ contains a cycle.` |
+| `There is no rational number whose square is $2$.` (`there is a`) | `There is no rational number $X$ such that the square of $X$ is $2$.` |
+| `Every integer is of the form $2k$ or $2k+1$.`, `Every real number is at most $0$ or positive.` | `For every integer $n$, $n$ is of the form $2k$ or $n$ is of the form $2k+1$.` (`every` stands once, before both) |
+| `The characteristic of $R$ is either $0$ or a prime.` | `The characteristic of $R$ is $0$ or the characteristic of $R$ is a prime.` |
+| `If $ab=0$ for $a,b\in R$, then $a=0$ or $b=0$.` | `For all $a,b\in R$, if $ab=0$, then $a=0$ or $b=0$.` |
+| `The set of nilpotent elements of $R$ is an ideal of $R$.` | the set, bound as `Let $X$ be the set of nilpotent elements of $R$.` binds it, and `$X$ is an ideal of $R$` |
+| `The number $\sqrt2$ is irrational.`, `The polynomial $x^2-2$ has a real zero.` | `$\sqrt2$ is irrational.`; `$x^2-2$ is a polynomial and $x^2-2$ has a real zero.` (what the noun says of a formula is a part of the claim; `number`, `real number` and `integer` say nothing more) |
+
+An object behind `Let`:
+
+| written | read as |
+| --- | --- |
 | `Let $H$ be a subgroup of a cyclic group.` | `Let $X$ be a cyclic group and let $H$ be a subgroup of $X$.` |
 | `Let $f\colon X\to Y$ be a continuous bijection from a compact space to a Hausdorff space.` | `Let $X$ be a compact space, let $Y$ be a Hausdorff space and let $f\colon X\to Y$ be a continuous bijection.` |
 | `Let $T\colon V\to V$ be a linear operator on a finite-dimensional vector space.` | `Let $V$ be a finite-dimensional vector space and let $T\colon V\to V$ be a linear operator.` |
+| `Let $T$ be a linear operator between normed spaces.` | `Let $X$ be a normed space, let $Y$ be a normed space and let $T\colon X\to Y$ be a linear operator.` |
 | `Let $\varphi\colon G\to H$ be a group homomorphism.`, with new letters `G`, `H` (also in a later `let`: `Let $V$ be a vector space and let $T\colon V\to W$ be a linear map.`) | `Let $G$ be a group, let $H$ be a group and let $\varphi\colon G\to H$ be a group homomorphism.` (the noun of the map says what its domain and codomain are: groups, rings, vector spaces, topological or metric spaces, partially ordered sets) |
-| `The intersection of two normal subgroups of $G$ is a normal subgroup of $G$.` (`union`, `product`; `The union of two bounded sets of real numbers is bounded.`, the noun before its complement in the singular; `The sum of two odd integers is even.`, `difference`; `The composition of two continuous functions is continuous.`, `$X\circ Y$`; the product of two functions, `$X\cdot Y$`) | `For every normal subgroup $X$ of $G$ and every normal subgroup $Y$ of $G$, $X\cap Y$ is a normal subgroup of $G$.` |
-| `The continuous image of a compact space is compact.` | `For every compact space $X$, every topological space $Y$ and every continuous map $f\colon X\to Y$, the image of $f$ is compact.` |
-| in a result, `A continuous image of a connected space is connected.` | the same, as `The continuous image of a connected space is connected.` |
-| `The square of an odd integer is odd.`, `The cube of a negative real number is negative.` | `For every odd integer $X$, $X^2$ is odd.` |
-| in a result, `A metric space is compact if and only if it is sequentially compact.` | `For every metric space $X$, $X$ is compact if and only if $X$ is sequentially compact.` |
-| in a result, `A subset of $\mathbb{R}$ is compact if and only if it is closed and bounded.`, `Every subset of $\mathbb{R}$ is …` with `it` | `For every subset $X$ of $\mathbb{R}$, $X$ is compact if and only if $X$ is closed and bounded.` |
-| in a result, `A finite abelian group is cyclic if its order is squarefree.`, `Then $n^2$ is even if $n$ is even.` | `If $n$ is even, then $n^2$ is even.`: a condition after the claim (not `only if`, `if and only if`, `, even if`) |
-| in a result, `There is no largest prime.` (`greatest`; `smallest`, `least`) | `For every prime $X$ there is a prime $Y$ with $Y>X$.` |
-| in a result, `The rank of a matrix equals the rank of its transpose.` | `For every matrix $X$, the rank of $X$ equals the rank of the transpose of $X$.` (`its` after the nested indefinite is its object's) |
-| in a result, `Between any two real numbers there is a rational number.` (`any two distinct`) | `For all real numbers $X,Y$ with $X\neq Y$, there is a rational number $Z$ with $\min(X,Y)<Z<\max(X,Y)$.` (two numbers are distinct) |
-| in a result, `A compact subset of a Hausdorff space is closed.`, `A finite integral domain is a field.`, `An integer is even or odd.` | `Every compact subset of a Hausdorff space is closed.` (an indefinite subject of a result is generic), then the indefinites inside it as above |
+| `Let $f\colon[a,b]\to\mathbb{R}$ be continuous on $[a,b]$ and differentiable on $(a,b)$ with $f(a)=f(b)$.` | the map, `Suppose that $f$ is continuous on $[a,b]$ and differentiable on $(a,b)$.` and `Suppose that $f(a)=f(b)$.` |
 | `Let $G$ be a group of order $p^2$, where $p$ is a prime.` | `Let $p$ be a prime and let $G$ be a group of order $p^2$.` |
 | `Let $p$ be a prime dividing $n$.` | `Let $p$ be a prime with $p\mid n$.` |
-| `Let $T$ be a linear operator between normed spaces.` | `Let $X$ be a normed space, let $Y$ be a normed space and let $T\colon X\to Y$ be a linear operator.` |
-| `For all vectors $x$ and $y$ in an inner product space, …` | `For every inner product space $X$ and every vector $x$ in $X$ and every vector $y$ in $X$, …` |
-| `Every subgroup of index $2$ is normal.` | `For every group $X$ and every subgroup $Y$ of $X$ of index $2$ in $X$, $Y$ is normal.` |
-| `Every subsequence of a convergent sequence of real numbers converges.`, `Every Cauchy sequence in a complete metric space converges.` | `For every convergent sequence of real numbers $X$ and every subsequence $Y$ of $X$, $Y$ converges.` (`of real numbers`, `of integers` stay with the noun) |
-| `Every group of order $p$, where $p$ is a prime, is cyclic.` | `For every prime $p$, every group of order $p$ is cyclic.` |
-| in a result, `A differentiable function whose derivative is zero everywhere is constant.`, `An integer whose square is even is even.` | `For every differentiable function $X$, if the derivative of $X$ is zero everywhere, then $X$ is constant.` (the clause ends before the last verb) |
-| `There is no rational number whose square is $2$.` (`there is a`) | `There is no rational number $X$ such that the square of $X$ is $2$.` |
-| in a result, `The order of every element of $G$ divides the order of $G$.` (`each`) | `For every element $X$ of $G$, the order of $X$ divides the order of $G$.` |
-| `If $ab=0$ for $a,b\in R$, then $a=0$ or $b=0$.` | `For all $a,b\in R$, if $ab=0$, then $a=0$ or $b=0$.` |
-| in a result, `A group in which every element has order at most $2$ is abelian.` | `For every group $X$, if every element of $X$ has order at most $2$, then $X$ is abelian.` (the clause ends before the last verb) |
-| `Every graph with $n$ vertices and at least $n$ edges contains a cycle.` | `For every graph $X$ with $n$ vertices and at least $n$ edges, $X$ contains a cycle.` |
 | `Let $G$ be a finite $p$-group.`, with a new letter `p` | `Let $p$ be a prime and let $G$ be a finite $p$-group.` (the letter of a `$p$-group` is a prime, not any number) |
-| `Every continuous function $f\colon[a,b]\to\mathbb{R}$ attains its maximum and its minimum.`, `$f$ attains its maximum on $[a,b]$` | `For every continuous function $f\colon[a,b]\to\mathbb{R}$, there is $c\in[a,b]$ such that $f(x)\le f(c)$ for all $x\in[a,b]$, and there is …` (the domain is the signature's, or written after `on` or `in`) |
-| `Every continuous function on $[a,b]$ is bounded.`, `Every monotone function $f\colon[a,b]\to\mathbb{R}$ is Riemann integrable.`, `Every continuous function on $[a,b]$ attains its maximum.`, in a result `A continuous function on a compact interval attains its maximum.` | `Every continuous function $f\colon[a,b]\to\mathbb{R}$ is …`; the maximum on the domain of the function (`For every compact interval $X$ and every continuous function $Y$ on $X$, there is $c\in X$ such that …`). An interval may be empty, and then nothing is attained on it |
-| `In a principal ideal domain, every irreducible element is prime.` | `For every principal ideal domain $X$, every irreducible element of $X$ is prime.` |
-| `The characteristic of $R$ is either $0$ or a prime.` | `The characteristic of $R$ is $0$ or the characteristic of $R$ is a prime.` |
-| `Every integer is of the form $2k$ or $2k+1$.`, `Every real number is at most $0$ or positive.` | `For every integer $n$, $n$ is of the form $2k$ or $n$ is of the form $2k+1$.` (`every` stands once, before both) |
-| `The set of nilpotent elements of $R$ is an ideal of $R$.` | the set, bound as `Let $X$ be the set of nilpotent elements of $R$.` binds it, and `$X$ is an ideal of $R$` |
-| `The number $\sqrt2$ is irrational.`, `The polynomial $x^2-2$ has a real zero.` | `$\sqrt2$ is irrational.`; `$x^2-2$ is a polynomial and $x^2-2$ has a real zero.` (what the noun says of a formula is a part of the claim; `number`, `real number` and `integer` say nothing more) |
-| `Let $f\colon[a,b]\to\mathbb{R}$ be continuous on $[a,b]$ and differentiable on $(a,b)$ with $f(a)=f(b)$.` | the map, `Suppose that $f$ is continuous on $[a,b]$ and differentiable on $(a,b)$.` and `Suppose that $f(a)=f(b)$.` |
 
-A noun whose meaning is in its complement (`prime ideal of $R$`, `normal subgroup of $G$`,
-`element of $G$`) is read with its complement, written or implied: alone, it would say less
-than the noun means, and the sentence is not read (`"ideal" is read with its complement`).
-The complement is implied by the variable's domain (`a subgroup $H\le G$`, `an element
-$g\in G$`) and, after `is`, by the complement the subject was introduced with: of an ideal `I`
-of `R`, `$I$ is a prime ideal` and `$I$ is prime` say that `I` is a prime ideal of `R`; of a
-subgroup `H` of `G`, `$H$ is a normal subgroup` that `H` is normal in `G`. `vector space` and
-`module` without `over $K$` are over their scalars, some field (some ring). An adjective that
-the vocabulary has only relative to a structure is relative to the noun's complement: `a
-closed subspace of $X$` is a subspace of `X` closed in `X` (`dense`, `normal`, `prime`, …).
-`orthogonal` (`pairwise`, `mutually`) of several vectors (`Let $x$ and $y$ be orthogonal
-vectors in $H$`) says that any two of them are orthogonal; of matrices, each is orthogonal.
+In a result, an indefinite subject means every such object:
+
+| written in a result | read as |
+| --- | --- |
+| `A compact subset of a Hausdorff space is closed.`, `A finite integral domain is a field.`, `An integer is even or odd.` | `Every compact subset of a Hausdorff space is closed.`, and then the indefinites inside it as above |
+| `A continuous image of a connected space is connected.` | as `The continuous image of a connected space is connected.` |
+| `A metric space is compact if and only if it is sequentially compact.` | `For every metric space $X$, $X$ is compact if and only if $X$ is sequentially compact.` |
+| `A subset of $\mathbb{R}$ is compact if and only if it is closed and bounded.`, `Every subset of $\mathbb{R}$ is …` with `it` | `For every subset $X$ of $\mathbb{R}$, $X$ is compact if and only if $X$ is closed and bounded.` |
+| `A finite abelian group is cyclic if its order is squarefree.`, `Then $n^2$ is even if $n$ is even.` | `If $n$ is even, then $n^2$ is even.`: a condition after the claim introduces the letter. With `if and only if`, a sentence before it has to introduce `n`. `, even if` is not read |
+| `A differentiable function whose derivative is zero everywhere is constant.`, `An integer whose square is even is even.` | `For every differentiable function $X$, if the derivative of $X$ is zero everywhere, then $X$ is constant.` (the clause ends before the last verb) |
+| `A group in which every element has order at most $2$ is abelian.` | `For every group $X$, if every element of $X$ has order at most $2$, then $X$ is abelian.` (the clause ends before the last verb) |
+| `The rank of a matrix equals the rank of its transpose.` | `For every matrix $X$, the rank of $X$ equals the rank of the transpose of $X$.` (`its` belongs to the last indefinite before it) |
+| `The order of every element of $G$ divides the order of $G$.` (`each`) | `For every element $X$ of $G$, the order of $X$ divides the order of $G$.` |
+| `There is no largest prime.` (`greatest`; `smallest`, `least`) | `For every prime $X$ there is a prime $Y$ with $Y>X$.` |
+| `Between any two real numbers there is a rational number.` (`any two distinct`) | `For all real numbers $X,Y$ with $X\neq Y$, there is a rational number $Z$ with $\min(X,Y)<Z<\max(X,Y)$.` (two numbers are distinct) |
+
+**A noun and its complement.** A noun whose meaning is in its complement (`prime ideal of $R$`,
+`normal subgroup of $G$`, `element of $G$`) is read with its complement, written or implied: alone,
+it would say less than the noun means, and the sentence is not read
+(`"ideal" is read with its complement`). The complement is implied by the variable's domain
+(`a subgroup $H\le G$`, `an element $g\in G$`) and, after `is`, by the complement the subject was
+introduced with: of an ideal `I` of `R`, `$I$ is a prime ideal` and `$I$ is prime` say that `I` is a
+prime ideal of `R`; of a subgroup `H` of `G`, `$H$ is a normal subgroup` that `H` is normal in `G`.
+`vector space` and `module` without `over $K$` are over their scalars, some field (some ring). An
+adjective that the vocabulary has only relative to a structure is relative to the noun's complement:
+`a closed subspace of $X$` is a subspace of `X` closed in `X` (`dense`, `normal`, `prime`, …).
+`orthogonal` (`pairwise`, `mutually`) of several vectors
+(`Let $x$ and $y$ be orthogonal vectors in $H$`) says that any two of them are orthogonal; of
+matrices, each is orthogonal.
 
 **The subject.** What a sentence says is said of the first noun of its subject, whatever stands
 behind it. Words behind the second noun can belong to either noun. If only one of the two can have
@@ -13330,10 +13345,10 @@ each meaning:
 | `Every divisor of an integer $n$ greater than $1$ is positive.` | refused: write `a divisor $d$ of an integer $n>1$`, or `a divisor $d>1$ of an integer $n$` |
 | `Every divisor of an integer $n$ coprime to $6$ is odd.` (`that is coprime to $6$`), `Every spanning subgraph of a graph $G$ with $5$ edges is connected.` | refused in the same way |
 
-**A part of a structure.** A subgroup `H` of `G`, a subring `S` of `R` and a subset `A` of an ordered
-set are parts of a structure, and a set of integers is a part of the real line. Words about an object
-of such a part (`a maximal element of $A$`) are meant in the part. They are read there, or refused.
-Words that say the same in the part and in the whole structure are read as before:
+**A part of a structure.** A subgroup `H` of `G`, a subring `S` of `R` and a subset `A` of an
+ordered set are parts of a structure, and a set of integers is a part of the real line. Words about
+an object of such a part (`a maximal element of $A$`) are meant in the part. They are read there, or
+refused. Words that say the same in the part and in the whole structure are read as before:
 
 | written | read as |
 | --- | --- |
@@ -13357,16 +13372,18 @@ Words that say the same in the part and in the whole structure are read as befor
 
 ### Notions that the article defines in words that are not read
 
-A definition whose condition Leanify does not read still introduces its notion. A sentence
-of a definition, or of the text, that is not read and names a notion makes it a notion of
-the article, as if the preamble had declared it (below), and the statements about it are
-read. What it names is found from the sentence itself: one of the forms of a definition
-above; or a verb that names with a subject before it and a name after it (`… SUBJECT is
-called [a] NAME …`, the subject after the last comma: `[a|the|such a|any] WORDS [$x$] [of
-…]`), once for each such verb of the sentence; or else an emphasized name (`\emph`,
-`\textit`, `\textbf`, `\term`, `{\em …}`) after `is`, `is called` or `a`/`an`. In the
-running text, an emphasized phrase counts only with a verb that names, or as `… is
-\emph{NAME} if …` and `A \emph{NAME} is …`.
+A definition whose condition Leanify does not read still introduces its notion, and so does a
+sentence of the text that is not read and names a notion. It is then a notion of the article, as if
+the preamble had declared it ([Notions that the article does not
+define](#notions-that-the-article-does-not-define)), and the statements about it are read. The name
+is found
+
+* in one of the forms of a definition above;
+* behind each verb that names with a subject before it: `… SUBJECT is called [a] NAME …`. The
+  subject stands after the last comma: `[a|the|such a|any] WORDS [$x$] [of …]`;
+* else in an emphasized name (`\emph`, `\textit`, `\textbf`, `\term`, `{\em …}`) after `is`,
+  `is called` or `a`/`an`. In the running text, an emphasized phrase counts only with a verb that
+  names, or as `… is \emph{NAME} if …` and `A \emph{NAME} is …`.
 
 | Write | Reading |
 | --- | --- |
@@ -13375,11 +13392,10 @@ running text, an emphasized phrase counts only with a verb that names, or as `�
 | `A \emph{Kripke frame} is an ordered pair $(W,R)$ where …` | with no noun of the vocabulary in the sentence: a kind of object of its own (`\mathrm{KripkeFrame}`) |
 | `A loop $L$ is said to be \emph{Moufang} if …, and a Moufang loop $L$ is called a \emph{code loop} if …`, `… then the cone is said to be \emph{simplicial}.`, `Finite-dimensional algebras $A$ with this property are called \emph{weakly Gorenstein} algebras.` | a subject whose noun no field knows: its last word is a kind of object of its own (`loop`, `cone`, `algebra`), the words before it an adjective of it (`finite-dimensional algebra`), and the name an adjective of it or a noun of its objects (`Moufang loop`, `code loop`, `simplicial cone`, `weakly Gorenstein algebra`). Not for words that name what a sentence speaks of (`theorem`, `case`, `property`, …), nor for a noun of a field that takes a complement (`subset of $A$`) |
 
-A subject with a noun of the field `types` (`A subset $A$ of $X$ is called …`, `A
-topological space $X$ is called …`) keeps that noun where its definition is not read: the
-noun is the vocabulary's, and the other sentences that use it are read as before. The name
-is not introduced then, and a sentence that uses it is not read. Write such a definition in
-words that are read.
+A subject with a noun of the field `types` (`A subset $A$ of $X$ is called …`,
+`A topological space $X$ is called …`) keeps that noun where its definition is not read. The name is
+not introduced then, and a sentence that uses it is not read. Write such a definition in words that
+are read.
 
 The check lists them as *defined here in sentences that are not read, and taken as given*
 (`takenAsGiven` in its JSON). A definition that is read defines its notion with its
@@ -13422,9 +13438,6 @@ vocabulary has *graph*, so the example reads the article with the core alone:
 | `notions={finite graph}` | an entry that ends with a noun is an adjective of that noun: a property of graphs of which nothing is known (`\operatorname{finite}(G)`). It also applies to a noun of the vocabulary (`admissible integer`) |
 | `quantities={degree}` | a word that names a real number, for the names of quantities below |
 | `Let $\chi(G)$ denote the chromatic number of a graph $G$.`, `We write $\Delta(G)$ for the maximum degree of a graph $G$.`, `We denote by $d(G,H)$ the edit distance of graphs $G$ and $H$.`, `Let $L(G)$ denote the line graph of a graph $G$.`, `Let $\kappa$ denote the Catalan constant.` | a symbol for a quantity that the article does not define (in the running text, and only if the sentence has no other reading). Its arguments are the variables of the noun phrases. Its name says the kind of its values: a `number`, `constant`, `value` or `quantity` is a real number, a name that ends with a word of `quantities` is one too, and a name that ends with a noun (`line graph`) is an object of that noun. No property of the values is assumed. A name that does not say the kind (`the independence ratio`) is not read |
-| `Then $x^2+1>0$ \cite[Thm.~2]{Smith}.` | A bibliography citation at the end of a statement credits its source. The claim still needs a proof. The checker, report and web reader show the keys. |
-| `Then $P$ has a real zero (see \cite{Algebra, Roots}).`, `Then $x^2\ge0$, see \citep{Squares}.` | A parenthesis containing only a citation, optionally introduced by `see`, or a final `, see` citation works too. A mathematical condition in the parenthesis must still be read. |
-| `Then $x^2+1>0$ by Lemma~\ref{positive}.` | A local reference must name an earlier label. It cannot turn the new statement into a proved claim. |
 | `\begin{lemma}[{\cite[Theorem~5.2.4]{diestel}}]`, `\begin{theorem}[Brooks, \cite{brooks}]` | a result whose heading cites its source and that the article does not prove is *quoted from the literature*: the article assumes it. A result with a proof in the article is proved there, whatever its heading |
 
 What this gives, and what it does not:
@@ -13440,13 +13453,12 @@ What this gives, and what it does not:
   the heading. The certificate then holds *given the quoted results*: each is an axiom
   `Foo.Quoted.claimK`, the axioms of the certificate are these and the standard three,
   and every verified claim records which quoted results it rests on.
-* A kind of object is assumed to have an element, as every type of the core language
-  has. A sentence that says only that such an object exists (`There is a graph $G$.`,
-  `For every graph $G$ there is a vertex $v$.`) would be verified by this assumption, so it is not read as a claim, and the finding
-  says so. With a condition (`There is a graph $G$ such that …`) it is a claim like any
-  other, and a proof of it may use the assumed element (`Foo.Notion.Graph.2`). So do not
-  declare a noun whose existence is what the article shows (*counterexample*,
-  *solution*).
+* A kind of object is assumed to have an element, as every type of the core language has. A sentence
+  that says only that such an object exists (`There is a graph $G$.`,
+  `For every graph $G$ there is a vertex $v$.`) would be verified by this assumption, so it is not
+  read as a claim, and the finding says so. With a condition (`There is a graph $G$ such that …`) it
+  is a claim like any other, and a proof of it may use the assumed element (`Foo.Notion.Graph.2`).
+  So do not declare a noun whose existence is what the article shows (*counterexample*, *solution*).
 * That the hypotheses of a statement about undefined notions can hold together is
   not shown, and the result is marked *argued*.
 * A quoted result is not checked. A false one makes everything provable. The article
@@ -13482,6 +13494,11 @@ for the strict and for the weak property: write *strictly increasing* or
 for `x\le y`). A hyphen may join the words (`non-decreasing`, `lower
 semi-continuous`). `Continuous` for a quantity of NOUNS needs its topology:
 *continuous with respect to uniform convergence*.
+
+In `graphs`, the linear chromatic number is the least number of colors needed so that on each simple
+path some color occurs exactly once. The centered chromatic number requires this on every connected
+subgraph. A palette with one color per vertex always suffices, and the empty graph needs zero colors.
+The article chooses the symbol: `We write $l(G)$ for the linear chromatic number of a graph $G$.`
 
 The readings are fixed and documented next to each construction in
 `Leanify/Grammar.lean` (parsing) and `Leanify/Doc.lean` (meaning). Run
@@ -13527,93 +13544,109 @@ A hypothesis lasts until its proof ends (inside an item of a list: until the
 item ends), until a contradiction refutes it, or until another case takes its
 place. `tests/Arguments/article.tex` uses each form.
 
+Assumptions:
+
 | Sentence | Reading |
 | --- | --- |
-| `Assume that $x>1$.`, `Suppose $0<x$ and $x<y$.`, `We assume that $n$ is even.`, `Let us assume …` | hypotheses of the following sentences of the result or proof (inside an item of a list: of the item). In the statement of a result they are hypotheses of the result, and its proof starts with them; a claim of the result that uses none of the variables of a hypothesis (nor of the hypotheses that it is made under) is made without it, as it is made without the conditions of the binders that it does not use (`Let $f\colon\mathbb{R}\to\mathbb{R}$ be differentiable at $x_0$. Then … . Every function $g$ differentiable at $x_1$ is continuous at $x_1$.`). A binder with a condition whose objects are of types that the claim is about stays, since it says something about these types: `Let $G$ and $H$ be groups. Let $\varphi\colon G\to H$ be an isomorphism. Then $G$ is isomorphic to $H$.`, `Let $g\in G$ with $g\ne1$. Then $G$ is infinite.` |
+| `Assume that $x>1$.`, `Suppose $0<x$ and $x<y$.`, `We assume that $n$ is even.`, `Let us assume …` | hypotheses of the following sentences of the result or proof (inside an item of a list: of the item) |
+| an assumption in the statement of a result | a hypothesis of the result, and its proof starts with it. A claim of the result that uses none of the variables of a hypothesis (nor of the hypotheses that it is made under) is made without it, as it is made without the conditions of the binders that it does not use (`Let $f\colon\mathbb{R}\to\mathbb{R}$ be differentiable at $x_0$. Then … . Every function $g$ differentiable at $x_1$ is continuous at $x_1$.`). A binder with a condition whose objects are of types that the claim is about stays, since it says something about these types: `Let $G$ and $H$ be groups. Let $\varphi\colon G\to H$ be an isomorphism. Then $G$ is isomorphic to $H$.`, `Let $g\in G$ with $g\ne1$. Then $G$ is infinite.` |
 | `Assume $c>0$.`, `Suppose $x\in A$.` about a variable that is not bound yet | the variable, as `Let $c>0$.` In a proof it is an assumption too: what ends an assumption ends this one with its variable, and the next assumption (`Conversely, suppose that $x\in B$.`) introduces the letter again |
+| `Let $x$ and $y$ be positive real numbers.`, `Let $a$, $b$ and $c$ be integers.`, `Let $m$ and $n$ be integers that are divisible by $6$.`, `Suppose that $a$ and $b$ are positive real numbers.`, `Suppose that $n$ is a positive integer.` | several variables of one kind; an assumption about variables that are not bound yet introduces them, as `Let` does |
+| `Suppose that $f\colon\mathbb{R}\to\mathbb{R}$ is a continuous function with $f(0)=1$.`, `Suppose that $f\colon\mathbb{R}\to\mathbb{R}$ is a function with $f(x)\ge x^2$ for all $x\in\mathbb{R}$.` | `Let $f\colon\mathbb{R}\to\mathbb{R}$ be a continuous function with $f(0)=1$.`: a map with its signature is a new variable. A letter without a signature (`Suppose that $g$ is a NOUN with …`) is read so where nothing else reads the sentence and the letter is not bound; of a letter that is bound, the sentence is not read |
 | `Let $G$ and $H$ be groups, with $H$ abelian.`, `…, with $n\ge3$.` | the variables, then the hypothesis `Suppose that $H$ is abelian.` |
+| `Let $A\subseteq\mathbb{R}$ contain $0$.`, `Let $x\in\mathbb{R}$ lie in $[0,1]$.` (`have`, `admit`, `belong`) | the variable, then `Suppose that $A$ contains $0$.` |
 | `Assume that $a>0$ and let $n$ be an integer such that $n>a$.` | the hypothesis, then the variable (each part read as a sentence of its own, and split again where it needs to be) |
 | `For a group $G$, let $H$ be a subgroup of $G$.`, `Given $x\in A$, let …` (in a result or a proof) | `Let $G$ be a group.`, then the rest |
-| `Let $A\subseteq\mathbb{R}$ contain $0$.`, `Let $x\in\mathbb{R}$ lie in $[0,1]$.` (`have`, `admit`, `belong`) | the variable, then `Suppose that $A$ contains $0$.` |
+| `Fix $a>0$, $b\in A$ and $c$.` | each of them fixed, as `Fix $a>0$.` |
+| `Let $n=1$.`, `Let $a=2b$.` about letters that are there | an assumption, as `Suppose that $n=1$.` The next case ends it: `Let $n=1$. …. Let $n>1$. …`, `Let $n=1$. …. Suppose now that $n>1$. …` |
+| a second `Assume that $y>x$.` | one more hypothesis: assumptions add up. Each can end on its own. A second assumption that excludes the first one begins another case (below) |
+| `Assume further that $y>0$.` (`moreover`, `furthermore`, `in addition`, `also`) | one more hypothesis, which belongs to the assumption before it: the two end together |
+| `Without loss of generality, assume that $y\le x$.`, `We may assume that …`, `We can assume …` | an assumption like any other. That it costs nothing is not a sentence of the proof: the result has to follow, in Lean, from the steps made under it |
 | `Let $G$, $n$ and $H$ be as in Theorem~\ref{t}.` | the variables of the result `t`, with its hypotheses: the letters name all of its variables, and they are the first of this result |
 | `Under Assumption~\ref{a}, …`, `Suppose that Assumptions~\ref{a} and~\ref{b} hold.`, `Assume Assumption~\ref{a} and that $m<1$.`, `… under Assumption~\ref{a}.` | the sentences of `\begin{assumption}\label{a} … \end{assumption}` are hypotheses of this result, each as it stands there (`Let …`, `Suppose that …`) or after `Suppose that`. The assumption comes before the result. If one of its sentences is not read, the claims after it are reported as made after an unread sentence |
-| `Fix $a>0$, $b\in A$ and $c$.` | each of them fixed, as `Fix $a>0$.` |
-| a second `Assume that $y>x$.` | one more hypothesis: assumptions add up. Each can end on its own. A second assumption that excludes the first one begins another case (below) |
-| `Let $x<0$.` about an `x` that is there, after `Suppose that $x\ge0$. …` | another case, if the condition stands in the place of the one before it: a bound in the place of a bound, a set in the place of a set, and any condition after `now`, `next` or `on the other hand`. A statement has to stand between the two: without one, the condition is added to the one before it, and after `on the other hand` the sentence gets a finding (below). After an assumption of another sort (`Suppose that $n$ is even. …. Let $n>2$.`) the words do not say whether it still holds: write `Suppose, in addition, that $n>2$.` or `Suppose now that $n>2$.` A condition on other letters is added |
-| `Let $n=1$.`, `Let $a=2b$.` about letters that are there | an assumption, as `Suppose that $n=1$.` The next case ends it: `Let $n=1$. …. Let $n>1$. …`, `Let $n=1$. …. Suppose now that $n>1$. …` |
-| `Assume further that $y>0$.` (`moreover`, `furthermore`, `in addition`, `also`) | one more hypothesis, which belongs to the assumption before it: the two end together |
+
+Cases:
+
+| Sentence | Reading |
+| --- | --- |
 | `Assume now that $x<0$.` (`next`, `instead`, `conversely`, `otherwise`, `secondly`, `finally`, `on the other hand`) | another case: the hypothesis takes the place of the latest assumption (with what `further` added to it). `Assume first that …` is an assumption like any other, which the next case replaces |
 | `Suppose that $x>0$. On the other hand, suppose that $y>0$. Then …`, `Suppose first that $x>0$. Now suppose that $y>0$. Then …` | a finding: no statement stands between the two assumptions, and the words may mean both. Write `Suppose further that $y>0$.` if the first one still holds, and `Suppose instead that $y>0$.` for another case. After `instead`, `conversely` and `otherwise`, and where the second assumption excludes the first (`Suppose that $x>0$. Suppose now that $x\le0$.`), it is another case also without a statement between them |
+| `Let $x<0$.` about an `x` that is there, after `Suppose that $x\ge0$. …` | another case, if the condition stands in the place of the one before it: a bound in the place of a bound, a set in the place of a set, and any condition after `now`, `next` or `on the other hand`. A statement has to stand between the two: without one, the condition is added to the one before it, and after `on the other hand` the sentence gets a finding (below). After an assumption of another sort (`Suppose that $n$ is even. …. Let $n>2$.`) the words do not say whether it still holds: write `Suppose, in addition, that $n>2$.` or `Suppose now that $n>2$.` A condition on other letters is added |
 | `Let $x$ be a real number with $x>y$.` under a case, about an `x` that stood before the case | the new `x` ends with the case. After it, in `Suppose now that $y>0$. Then $x>0$.`, the words do not say which `x` they mean: the sentence gets a finding, and has to say what `x` is. After a contradiction, and under the next heading (`Case 2.`), the older `x` holds again |
-| `Without loss of generality, assume that $y\le x$.`, `We may assume that …`, `We can assume …` | an assumption like any other. That it costs nothing is not a sentence of the proof: the result has to follow, in Lean, from the steps made under it |
 | `\item \emph{$x\ge0$.} …`, `\item \emph{Case 2: $x<0$ and $y>0$.} …`, `\item \textbf{Case (b): $n$ is even.} …`, `\item[\emph{Case $x\ge0$.}] …` | the heading of a case: a hypothesis of the sentences of its item of an `enumerate`, `itemize` or `description`. It ends with the item, so the sentence after the list (`In both cases, …`) is made without it |
 | `\textbf{Case 1.} Suppose that $x\ge0$. …`, `\emph{Case 2: $x<0$.} …`, `Case 3. …`, `(b) …`, `\textbf{Part (b).} …`, `\textbf{Step 2.} …`, `$(\Leftarrow)$ …` at the start of a paragraph | the heading of a part of the proof. It ends the assumptions made since the heading of the same kind before it, as the next `\item` does. `In both cases, …` in a paragraph after the last case ends the cases |
 | `\textbf{Case 1.} $x\ge0$. Then …`, `\emph{Base case.} $n=1$. Then …`; `We distinguish two cases:` before a list with `\item $x\ge0$. Then …` | a condition alone behind the heading of a case is the condition of the case. Behind a heading that names no case (`(i) $x\ge0$. Then …`), where it may as well be a claim, the sentence gets a finding: write `(i) Suppose that $x\ge0$.` or `(i) We have $x\ge0$.` |
 | `Suppose first that $x\ge0$. … Suppose now that $x<0$. … In both cases, $A$.` (`in either case`, `in each case`, `in any case`) | the sentence after the cases is made without their conditions, as after a list. After one assumption alone the sentence gets a finding, unless a statement under the assumption names the cases (`Then $x>0$ or $x<0$. In both cases, …`) |
+| `We distinguish two cases:`, `There are three cases.`, `We argue by contradiction.`, `The proof is by contradiction.` | a sentence that says how the proof is organized: it asserts nothing, and does not leave the proof incomplete |
+
+Contradictions:
+
+| Sentence | Reading |
+| --- | --- |
 | `Suppose, for contradiction, that $x\ge1$.` (`for a contradiction`, `by contradiction`, `to the contrary`) | a hypothesis made to be refuted |
 | `This is a contradiction.`, `We obtain a contradiction.`, `This is absurd.`, `This contradicts Lemma~\ref{l}.`, `Then $0\le x^2<0$, a contradiction.` (`, which is impossible.`) | the false statement under the hypotheses made (`∀ x, x² < 1 → 1 ≤ x → ⊥`), after the claims of the sentence. It ends the latest hypothesis made for contradiction, with the hypotheses made after it and the objects chosen under it; if none was, the latest assumption or case. All of the assumption is refuted: after `Suppose, for contradiction, that $x\ge1$ and $y\ge1$.`, both conditions end. The assumptions before it remain. In the statement of a result too, the false statement stands under all hypotheses of the result |
 | `This is a contradiction, so $x<1$.` (`this is absurd`, `this is impossible`), `This contradiction shows that $x<1$.` | the contradiction as above, then the claim, without the refuted hypothesis |
 | `If $x>1$, then $x^2>x$, a contradiction.`, `For $x>1$ we get $x^2>x$, which is impossible.` | the condition of the sentence is refuted: `1 < x → ⊥`. The hypotheses around it remain until the cases are complete (next rows). `This is a contradiction.` as a sentence of its own behind it gets a finding |
+| `If $x>1$, then $x^2>1$, a contradiction, so $x\le1$.` (`, and hence`, `; therefore`) | as `If $x>1$, then $x^2>1$, a contradiction. Hence $x\le1$.`: the condition is refuted, and what stands behind the contradiction is not said under it |
 | `Suppose, for contradiction, that $x>1$ and $y>0$. If $y>1$, then …, a contradiction. If $y\le1$, then …, a contradiction. Hence $x\le1$ or $y\le0$.` | the cases are complete, and the hypothesis ends with the last of them. Leanify sees this in the form of the conditions: a condition and its opposite, comparisons of the same two numbers (`$y<x$`, `$y=x$`, `$y>x$`), `even` and `odd` |
 | `If $y>1$, then …, a contradiction. Hence $y\le1$.`; `If $n=1$, then …, a contradiction. If $n\ge2$, then …, a contradiction. Hence $n^2\ge n$.` after `Suppose, for contradiction, that $n^2<n$.` | where the form of the conditions does not show that the cases are complete, the conclusion decides. The opposite of such a condition is claimed under the hypothesis. The opposite of the hypothesis is claimed without it, and so is, after `for contradiction`, what the result says. Another conclusion (`Hence $n+1>2$.`, `Therefore …`, `It follows that …`) gets a finding, because the words do not say whether the hypothesis still holds: write the opposite of the condition first |
-| `If $x>1$, then $x^2>1$, a contradiction, so $x\le1$.` (`, and hence`, `; therefore`) | as `If $x>1$, then $x^2>1$, a contradiction. Hence $x\le1$.`: the condition is refuted, and what stands behind the contradiction is not said under it |
 | `If $x>2$, then $x^2>4$. If $x\le2$, then $x^2>1$. In both cases, we have a contradiction.` | the false statement under the hypotheses around the cases, which end as with `This is a contradiction.` |
 | `Suppose, for contradiction, that $x\ne0$. Suppose first that $x>0$. …, a contradiction. Suppose now that $x<0$. …, a contradiction. Hence $x=0$.` | when each case is refuted, the hypothesis that the cases divide is refuted with them |
-| `We distinguish two cases:`, `There are three cases.`, `We argue by contradiction.`, `The proof is by contradiction.` | a sentence that says how the proof is organized: it asserts nothing, and does not leave the proof incomplete |
+
+Induction:
+
+| Sentence | Reading |
+| --- | --- |
 | `We argue by induction on $n$.` | organizes the proof, and names the variable of the induction: a variable of the result (`Let $n$ be a positive integer.`, `For every positive integer $n$, …`) |
 | `\item \emph{Base case: $n=1$.} …`, `\item \emph{Induction step: $n\ge2$.} …`, `\item \emph{Induction step.} …` | the cases of an induction: cases like any other; the heading `Induction step.` makes no hypothesis |
 | `the statement holds for $n$` (`the claim`, `the assertion`, `the formula`, …; `is true for`), as a hypothesis (`Assume that the statement holds for $n$.`) or as a claim (`Hence the statement holds for $n+1$.`) | the statement of the result that is being proved, about the given value of the variable of the induction: for `$n-1$`, `(n - 1 ∈ ℤ ∧ 0 < n - 1) → …`, with the domain of the variable and the hypotheses of the result about it |
 | `the statement holds for all $m<n$` (`every`, `each`), in a strong induction | the statement about every such `m`: `∀ m, m < n → (m ∈ ℤ ∧ 0 < m → …)` |
 | `the statement holds for all smaller values` (`for every smaller integer`, `for all smaller values of $n$`, `for all positive integers less than $n$`) | the same, in words: the statement about every value of the variable of the induction below it |
-| `Let $x$ and $y$ be positive real numbers.`, `Let $a$, $b$ and $c$ be integers.`, `Let $m$ and $n$ be integers that are divisible by $6$.`, `Suppose that $a$ and $b$ are positive real numbers.`, `Suppose that $n$ is a positive integer.` | several variables of one kind; an assumption about variables that are not bound yet introduces them, as `Let` does |
-| `Suppose that $f\colon\mathbb{R}\to\mathbb{R}$ is a continuous function with $f(0)=1$.`, `Suppose that $f\colon\mathbb{R}\to\mathbb{R}$ is a function with $f(x)\ge x^2$ for all $x\in\mathbb{R}$.` | `Let $f\colon\mathbb{R}\to\mathbb{R}$ be a continuous function with $f(0)=1$.`: a map with its signature is a new variable. A letter without a signature (`Suppose that $g$ is a NOUN with …`) is read so where nothing else reads the sentence and the letter is not bound; of a letter that is bound, the sentence is not read |
 
 **Conditions that exclude each other.** In `Assume that $x\ge0$. … Assume that $x<0$. …` the second
 assumption excludes the first one. So it begins the next case, also without `now`. Leanify sees this
 in the form of the two conditions: bounds in figures that leave no number (`$x\ge0$` and `$x<0$`), a
-condition and its denial (`$x\in A$` and `$x\notin A$`), an order and its contrary (`$x<y$` and `$y\le
-x$`), `even` and `odd`. If the words leave open what ends, the sentence gets a finding: where the
-assumption excludes another one than the assumption directly before it, and where the condition of a
-statement excludes an assumption (`Suppose that $x>1$. …. If $x\le1$, then ….`). Write `Suppose now
-that $x\le1$. Then ….`, or the statement before the assumption.
+condition and its denial (`$x\in A$` and `$x\notin A$`), an order and its contrary (`$x<y$` and
+`$y\le x$`), `even` and `odd`. If the words leave open what ends, the sentence gets a finding: where
+the assumption excludes another one than the assumption directly before it, and where the condition
+of a statement excludes an assumption (`Suppose that $x>1$. …. If $x\le1$, then ….`). Write
+`Suppose now that $x\le1$. Then ….`, or the statement before the assumption.
 
-So it is with an assumption that gives a letter a value. After `Let $n=1$. Then ….` a condition about
-`$n$` alone would say nothing, or exclude the value. `Suppose that $n$ is even.` begins the next case,
-also without `now`. In `For every $n\ge1$ we have …` the range takes the place of the value. `If $n$ is
-even, then ….` gets a finding.
+So it is with an assumption that gives a letter a value. After `Let $n=1$. Then ….` a condition
+about `$n$` alone would say nothing, or exclude the value. `Suppose that $n$ is even.` begins the
+next case, also without `now`. In `For every $n\ge1$ we have …` the range takes the place of the
+value. `If $n$ is even, then ….` gets a finding.
 
 The step of an induction begins the next case too, after a first case such as `Let $n=1$.`, `Suppose
 that $n\le2$.` or `Suppose that $n\in\{0,1\}$.` and its statement. `Suppose that the claim holds for
 $n$.`, `… for all smaller values.` and the hypothesis written out (`Suppose that $2^n>n$.`) are read
 without the condition of the first case. `If the claim holds for $n$, then ….` gets a finding there.
 
-**Statements that repeat an assumption.** In `Suppose that $A$. Then $B$. Suppose that $B$. Then $A$.` the
-writer means the converse, and no word says that the first assumption ends. The last statement would
-be made under `$A$`, and say nothing. It gets a finding: write `Conversely, suppose that $B$. Then $A$.`
-So it is with `If $B$, then $A$.` after `Suppose that $A$. Then $B$.`, and with a condition of `Let`. A
-sentence that recalls a condition (`Since $x>1$, …`, `By assumption, $x>1$.`) may repeat it.
+**Statements that repeat an assumption.** In `Suppose that $A$. Then $B$. Suppose that $B$. Then
+$A$.` the writer means the converse, and no word says that the first assumption ends. The last
+statement would be made under `$A$`, and say nothing. It gets a finding: write
+`Conversely, suppose that $B$. Then $A$.` So it is with `If $B$, then $A$.` after
+`Suppose that $A$. Then $B$.`, and with a condition of `Let`. A sentence that recalls a condition
+(`Since $x>1$, …`, `By assumption, $x>1$.`) may repeat it.
 
-Other conditions can exclude each other too. `Assume that $x>y$. … Assume that $x+1<y$. …` is read as
-one assumption added to the other. Every step after the second one is then made under `y < x` and `x +
-1 < y`: it is true whatever it says, and would pass unchecked. Leanify guards against this, whatever
-the cause. For every set of hypotheses under which a claim is made it states that they can hold
-together (`satisfiableK`: here `∃ x y, y < x ∧ x + 1 < y`, which nobody can prove), and a result with
-a claim under hypotheses that are not shown to hold together is not marked *derived*
-([What a verified claim does not say](certificates.md#what-a-verified-claim-does-not-say)).
-The steps of a proof by contradiction are exempt: their hypotheses are refuted,
-and that is their point. They are so only where the text states the contradiction: under `Suppose, for
-contradiction, that …` without one, the hypotheses have to be shown to hold together as elsewhere.
+Other conditions can exclude each other too. `Assume that $x>y$. … Assume that $x+1<y$. …` is read
+as one assumption added to the other. Every step after the second one is then made under `y < x` and
+`x + 1 < y`: it is true whatever it says, and would pass unchecked. Leanify guards against this,
+whatever the cause. For every set of hypotheses under which a claim is made it states that they can
+hold together (`satisfiableK`: here `∃ x y, y < x ∧ x + 1 < y`, which nobody can prove), and a
+result with a claim under hypotheses that are not shown to hold together is not marked *derived*
+([What a verified claim does not say](certificates.md#what-a-verified-claim-does-not-say)). The
+steps of a proof by contradiction are exempt: their hypotheses are refuted, and that is their point.
+They are so only where the text states the contradiction: under `Suppose, for contradiction, that …`
+without one, the hypotheses have to be shown to hold together as elsewhere.
 
-**A sentence that is not read may have said something.** A hypothesis lasts
-until a sentence that Leanify reads ends it. If the sentence that ends a case or
-states the contradiction is not read, the steps after it are still read under the
-hypothesis, and if a sentence that makes a hypothesis is not read, the claims
-after it lack it. `leanify check --claims` names every claim that follows an
-unread sentence of its result or proof, and the reports count such a claim apart
-when it is verified
-([What a verified claim does not say](certificates.md#what-a-verified-claim-does-not-say)).
-The remedy is to write the sentence in a form that is read: `This is a
-contradiction.`, `Assume now that $x<0$.`.
+**A sentence that is not read may have said something.** A hypothesis lasts until a sentence that
+Leanify reads ends it. If the sentence that ends a case or states the contradiction is not read, the
+steps after it are still read under the hypothesis, and if a sentence that makes a hypothesis is not
+read, the claims after it lack it. `leanify check --claims` names every claim that follows an unread
+sentence of its result or proof, and the reports count such a claim apart when it is verified ([What
+a verified claim does not say](certificates.md#what-a-verified-claim-does-not-say)). The remedy is
+to write the sentence in a form that is read: `This is a contradiction.`, `Assume now that $x<0$.`.
 
 **Induction.** A proof by induction names its variable and states its hypothesis
 as a sentence:
@@ -13635,18 +13668,17 @@ Hence the statement holds for $n+1$.
 \end{proof}
 ```
 
-The base case is read as `∀ n, … → n = 1 → n² = 1`, the last sentence as
-`∀ n, … → n ≤ n² → (n + 1 ∈ ℤ ∧ 0 < n + 1 → n + 1 ≤ (n + 1)²)`: every positive
-integer `n` for which the statement holds gives it for `n+1`. The lemma rests on
-these steps. That it follows from them is the induction principle, which is a
-Lean argument and not a step of the text; the standard tactic does not apply it,
-so a result that it cannot prove otherwise is *argued*. The statement for another
-value is not read when no sentence names the variable of the induction (the finding
-says so; `for all smaller values of $n$` names it itself). When another variable of
-the result depends on the variable of the induction (`Let $n$ be a positive integer and let $x$ be a real
-number with $x<n$.`), the words do not say which `x` they are about, and the sentence gets a finding: write the
-hypothesis out (`Assume that $(n-1)^2\ge n-1$.`). `We argue by strong induction on $n$.` (`complete`) is read as
-`We argue by induction on $n$.`
+The base case is read as `∀ n, … → n = 1 → n² = 1`, the last sentence as `∀ n, … → n ≤ n² → (n + 1 ∈
+ℤ ∧ 0 < n + 1 → n + 1 ≤ (n + 1)²)`: every positive integer `n` for which the statement holds gives
+it for `n+1`. The lemma rests on these steps. That it follows from them is the induction principle,
+which is a Lean argument and not a step of the text; the standard tactic does not apply it, so a
+result that it cannot prove otherwise is *argued*. The statement for another value is not read when
+no sentence names the variable of the induction (the finding says so;
+`for all smaller values of $n$` names it itself). When another variable of the result depends on the
+variable of the induction (`Let $n$ be a positive integer and let $x$ be a real number with
+$x<n$.`), the words do not say which `x` they are about, and the sentence gets a finding: write the
+hypothesis out (`Assume that $(n-1)^2\ge n-1$.`). `We argue by strong induction on $n$.`
+(`complete`) is read as `We argue by induction on $n$.`
 
 **A definition under a hypothesis.** A definition made among the variables of a
 result or proof is a function of the variables it uses: after `Let $x$ be a real
@@ -13657,109 +13689,65 @@ Its domain is what the text says about those variables:
 * the hypotheses in force that speak only about them: after `Assume that
   $x\ne0$.`, the definition is well defined if `∀ x, x ≠ 0 → x ≠ 0`, and each use
   of `y` asks that `x ≠ 0` (`leanify check --defined` prints both);
-* what a hypothesis that also speaks about other variables says about them: after
-  `Let $x$ and $z$ be real numbers. Assume that $xz\ne0$.`, `Set
-  $w\coloneqq\frac1x$.` defines `w(x)` for the `x` for which there is such a `z`.
-  It is well defined if `∀ x, (∃ z, x z ≠ 0) → x ≠ 0`, and a use of `w` asks that
-  there is a `z` with `x z ≠ 0`, which the hypothesis gives. The other variable
-  comes with its own domain and with the hypotheses about it alone;
+* what a hypothesis that also speaks about other variables says about them: after `Let $x$ and $z$
+  be real numbers. Assume that $xz\ne0$.`, `Set $w\coloneqq\frac1x$.` defines `w(x)` for the `x` for
+  which there is such a `z`. It is well defined if `∀ x, (∃ z, x z ≠ 0) → x ≠ 0`, and a use of `w`
+  asks that there is a `z` with `x z ≠ 0`, which the hypothesis gives. The other variable comes with
+  its own domain and with the hypotheses about it alone;
 * a variable whose domain uses the variables before it brings them along: after
   `Let $n\ge1$ and $x\in[0,n]$.`, `Set $r\coloneqq\frac1{x+1}$.` defines `r(n,x)`
   for `x ∈ [0,n]`, although its formula does not mention `n`.
 
 ### Reasons, restatements and objects chosen in a proof
 
-A proof says why a step holds and which objects it works with, often in words. A
-reason in words asserts nothing: the claim it supports is checked, and the step may
-use what the sentence cites, nothing else. A reason given by a formula is a claim of its
-own. The words that introduce a reason or a consequence are in
-[Natural wordings](#natural-wordings). A restatement replaces an informal sentence
-by one that Leanify reads. `tests/Steps/article.tex` uses these forms with examples from
+A proof says why a step holds and which objects it works with, often in words. A reason in words
+asserts nothing: the claim it supports is checked, and the step may use what the sentence cites,
+nothing else. A reason given by a formula is a claim of its own. The words that introduce a reason
+or a consequence are in [Natural wordings](#natural-wordings). A restatement replaces an informal
+sentence by one that Leanify reads. `tests/Steps/article.tex` uses these forms with examples from
 elementary analysis, `tests/Operators/article.tex` with operators on `L^2`.
+
+Reasons and restatements:
 
 | Sentence | Reading |
 | --- | --- |
-| `Every square of a real number is nonnegative, that is, for every real number $x$, we have $x^2\ge0$.` | `INFORMAL, that is, FORMAL`: only the formal restatement after the first `, that is,` is read; the words before it may state the same informally, with formulas. Also when the words before it would be read on their own and their reading fails. Where both are read, both are claims. Of an assumption, a condition or a definition, see [Restatements](#restatements-with-that-is) |
 | `Since the hypothesis applies to $\varepsilon$, which is positive, $a\le\varepsilon$.`, `Since $c$ is positive, $b^2<b$.` | a reason in words before the claim (at least two words, with formulas that state nothing); a relative clause after a comma (`, whose maximal correlation is $1$,`, `, which is positive,`) belongs to it |
 | `Hence $(x-y)^2\ge0$ by Section~\ref{sec:squares}, and since the square is the expansion above, $x^2+y^2-2xy\ge0$.` | a second claim of the sentence with its own reason in words. A section (`Section~\ref{s}`, also an item `Section~\ref{s}~(d)`) is cited as a reason: it names no result, and the step may use no claim through it |
-| `The number $c$ is the distance from $b$ to $1$, so $b^2=b(1-c)$.`, `…, so, by Lemma~\ref{l}, …` | a description in words before `, so`, which Leanify does not read: a reason; the clauses after `so` are claims |
-| `The number $x$ is not positive, so $x\le0$.`, `The set $A\cap B$ is empty, so that $x\notin B$.` | words before `, so` that are read as a sentence are a claim of their own: `The number $x$ is not positive. So $x\le0$.` |
+| `The number $c$ is the distance from $b$ to $1$, so $b^2=b(1-c)$.`, `…, so, by Lemma~\ref{l}, …` | words before `, so` that Leanify does not read, or that name a noun the article does not know, are a reason. The clauses after `so` are claims |
+| `The number $x$ is not positive, so $x\le0$.`, `The set $A\cap B$ is empty, so that $x\notin B$.` | words before `, so` that are read as a sentence are a claim of their own: `The number $x$ is not positive. So $x\le0$.` If the first of these sentences gets a finding or names a letter that is not defined, the whole is not read |
 | `With the Markov operator $\frac{r+g}2\id+\frac{r-g}2J$ of $C_{r,g}$, this gives DISPLAY` | the words after `With` are a reason, the display is the claim (also `this yields`) |
+| `Every square of a real number is nonnegative, that is, for every real number $x$, we have $x^2\ge0$.` | `INFORMAL, that is, FORMAL`: only the formal restatement after the first `, that is,` is read; the words before it may state the same informally, with formulas. Also when the words before it would be read on their own and their reading fails. Where both are read, both are claims. Of an assumption, a condition or a definition, see [Restatements](#restatements-with-that-is) |
+| `$\varphi,\qquad\text{hence}\qquad\psi$` in a display (`so`, `thus`, `and`) | both formulas are claims |
+
+Objects chosen in a proof:
+
+| Sentence | Reading |
+| --- | --- |
 | `Let $c>0$ be such that $b+c=1$.`, `Let $n$ be such that $T$ is a function of the first $n$ observations.` | a variable of the rest of the proof (inside a case, an item or under a hypothesis that is refuted later: of that part), and the condition it is chosen with: a hypothesis of the steps after it, which has to be shown to hold together with the others (`satisfiableK`) |
+| `By the Archimedean property of the real numbers, we can find a positive integer $n$ such that $n>\frac1\varepsilon$.`, `…, we may choose a real number $c>0$ such that …`, `Taking the integer part of $x$, we obtain an integer $k$ such that $k\le x<k+1$.` | as `Let`: the object of the noun phrase, and the condition it is chosen with. Behind words like these the object needs its noun. The words assert nothing; the step after it is checked under the condition |
 | `Let $x\in A$. Then $x\in B$. Let $y\in B$. Then $y\in A$. Hence $A=B$.` | a step is claimed for every value of the letters that the proof has introduced before it, also where it does not name them: `Hence $A$ is not empty.` after `Let $x\in A$.` says `∀ x ∈ A, A ≠ ∅`. Only a conclusion (`Hence`, `Thus`, `Therefore`, `This shows that`) that names none of these letters and says what the result says is claimed without them: `A = B` |
-| `By the Archimedean property of the real numbers, we can find a positive integer $n$ such that $n>\frac1\varepsilon$.`, `…, we may choose $c>0$ such that …`, `Taking the integer part of $x$, we obtain an integer $k$ such that $k\le x<k+1$.` | as `Let`: the object of the noun phrase, and the condition it is chosen with. The words before it are a description and assert nothing; the step after it is checked under the condition |
+| `We have $x^3=x$ for each of the three numbers $x\in\{-1,0,1\}$.` | `for each of the WORDS $x\in S$`: the words describe the members of `S`, and the claim is for every `x ∈ S` |
+
+Reminders and sentences that organize the proof:
+
+| Sentence | Reading |
+| --- | --- |
 | `For Kendall's tau, we use the kernel $F=F_{\{1\}}+F_{\{2\}}+F_{\{1,2\}}$ from the proof of Theorem~\ref{t}.` | the definitions of another proof, available in this one; `$Q_{r^2}$ from Lemma~\ref{l} has $R=r$ and $D=0$` states the formulas about an object a result defines |
 | `Here $A_a$ is the ordinal sum of Section~\ref{sec:prelim}.` | a reminder of a definition the article made: it organizes the proof and asserts nothing |
 | `\emph{Expanding the square.}` at the start of a paragraph | the heading of a paragraph of the proof: it organizes the proof and asserts nothing |
 | `Letting $\varepsilon\to0$ gives the claim.` (`the assertion`) | the end of an argument by a limit: it organizes the proof. The result has to follow, in Lean, from the steps before it |
-| `We have $x^3=x$ for each of the three numbers $x\in\{-1,0,1\}$.` | `for each of the WORDS $x\in S$`: the words describe the members of `S`, and the claim is for every `x ∈ S` |
-| `$\varphi,\qquad\text{hence}\qquad\psi$` in a display (`so`, `thus`, `and`) | both formulas are claims |
+
+Functions, statistics and operators:
+
+| Sentence | Reading |
+| --- | --- |
 | `$a$ and $b$ are nonincreasing on $(0,1)$`, `the map $\theta\mapsto\Psi(C_\theta)$ is continuous on $[0,1]$` | functions of one variable that are monotone, or continuous, on a domain |
 | `$T$ is a function of the first $n$ observations` (field `unitsquare`) | a statistic that depends only on the observations `(U_i,V_i)` with `i < n`, for a natural number `n` |
+| `for every Borel measurable function $g:[0,1]^2\to[0,1]$` (field `unitsquare`) | a map of the square to `[0,1]`, measurable as a function of the pair; `\int g(u,v)\,\mathrm{d}C(u,v)` is its integral against the copula `C` |
 | `$T_C$ fixes the constants and maps $L^2_0$ into itself with norm at most $1$`, `$T$ is $r$ times the identity on $A$` (field `hilbert`) | the phrases of an operator: `T` maps every constant function to itself (up to a null set); maps the functions of `L^2_0` into `L^2_0`, with `\lVert T|_{L^2_0}\rVert\le1`; and `\lVert Tg-rg\rVert=0` for the `g` of `A` |
 | `\lVert T_C^{k+1}f\rVert\le\lVert T_C^kf\rVert` (field `hilbert`) | the powers of an operator, for a natural number `k` (`T^0` is the identity) |
-| `for every Borel measurable function $g:[0,1]^2\to[0,1]$` (field `unitsquare`) | a map of the square to `[0,1]`, measurable as a function of the pair; `\int g(u,v)\,\mathrm{d}C(u,v)` is its integral against the copula `C` |
-
-### Coloring numbers and logarithms
-
-In `graphs`, the linear chromatic number is the least number of colors
-needed so that on each simple path some color occurs exactly once. The
-centered chromatic number requires this on every connected subgraph.
-A palette with one color per vertex always suffices. The empty graph
-needs zero colors. For example, `We write $l(G)$ for the linear chromatic
-number of a graph $G$.` The article chooses the symbol.
-
-The usual `\log` reading is natural logarithm. A declaration such as
-`Throughout, logarithms are decimal.` or `All logarithms are binary.`
-blocks that default for subsequent `\log` expressions. Use
-`$\ln(x)/\ln(10)$` or `$\ln(x)/\ln(2)$` to give the base explicitly.
 
 ## Checking while writing
-
-In `leanify check --json`, the `hypothesisSources` of a claim list the indices of the sentences whose
-hypotheses it has; `sentences` gives their file and line. The conditions of its binders are in the
-printed reading.
-
-### Trying one local step
-
-`python scripts/leanify_scratch.py plan.json` shows exactly what a
-local check would assume. Each entry selects an inclusive range of
-one-based lines in a UTF-8 source file relative to the plan. List each
-assumption with its own ranges. For example, suppose line 7 says that
-$x$ is real and line 18 concludes that its square is nonnegative.
-
-```json
-[{
-  "source": "paper.tex",
-  "lines": [18, 18],
-  "assumptions": [{"text": "Let $x$ be real.", "lines": [[7, 7]]}],
-  "claim": "Then $x^2\\ge0$."
-}]
-```
-
-Optional `conditions` use the same structure as `assumptions` and supply
-the clauses of `If … and …, then …`. In that case write the conclusion
-without `Then`. Use self-contained core language. The tool accepts one
-claim per step and refuses citations, definitions and unread sentences.
-
-Compare the displayed excerpts, dependencies, reading and definedness
-conditions. Confirm with `--confirm DIGEST --out NEW_DIRECTORY` on the
-same command. Leanify checks the preview again before writing the local
-article and review. A change to a source invalidates the digest. The
-author is responsible for matching each proposed assumption to its
-source. A local certificate proves only the stated implication. It
-establishes neither its premises in the paper nor the parent result.
-
-### Trying an edit
-
-Run `python scripts/leanify_first.py article.tex` to see the first warning,
-its source span, and the results linked to it by the checker. Add `--json`
-for all groups. `--try 'OLD' 'NEW'` tests one complete unread sentence in a
-temporary copy, for example `--try 'Let $x$ be real-valued number.' 'Let $x$ be a real number.'`.
-Use shell quoting that preserves the dollar signs. The tool checks the
-ordered formulas and common qualifiers, the previous readings, and the
-warning count. Review the meaning of the edit yourself. The tool never
-applies a change or proves that two sentences mean the same thing.
 
 ```sh
 lake exe leanify check article.tex            # undefined symbols, failed sentences, unread statements
@@ -13767,10 +13755,9 @@ lake exe leanify check article.tex --claims   # and the reading of every claim
 lake exe leanify check article.tex --prose    # and the prose inside proofs
 ```
 
-Add `--vocab unitsquare` for articles about probability on the unit square
-([Vocabularies and models](vocabularies.md)). A sentence of a theorem, lemma or
-corollary that the grammar does not read is a warning: that part of the
-statement would not be checked.
+Add `--vocab unitsquare` for articles about probability on the unit square ([Vocabularies and
+models](vocabularies.md)). A sentence of a theorem, lemma or corollary that the grammar does not
+read is a warning: that part of the statement would not be checked.
 
 An article in several files is checked as a whole: the check reads the `.tex`
 files it inputs (`\input{sections/intro}`, `\include{…}`, `\subfile{…}`) and
@@ -13779,12 +13766,10 @@ article) where they are input, and reports each finding at its own file and
 line. A certificate pins one file: `lake exe leanify flatten article.tex
 flat.tex` writes the article with its inputs as one file.
 
-For the sentences without a reading, `scripts/leanify_suggest.py` asks a command
-of yours (a model, usually) for the sentence in one of the forms above, and
-keeps a suggestion only if the check then reads it
-([`leanify_suggest.py`](reports.md#leanify_suggestpy)). The grammar still
-fixes what the rewritten sentence means; you decide whether it still says what
-you meant.
+For the sentences without a reading, `scripts/leanify_suggest.py` asks a command of yours (a model,
+usually) for the sentence in one of the forms above, and keeps a suggestion only if the check then
+reads it ([`leanify_suggest.py`](reports.md#leanify_suggestpy)). The grammar still fixes what the
+rewritten sentence means; you decide whether it still says what you meant.
 
 A sentence that is read but cannot be given a meaning says why and how to write
 it: `a variable without a noun or a domain: say what it ranges over (every
@@ -13795,8 +13780,48 @@ side of a definition is a symbol or a function of variables` for `$A_{ij}=…$`
 without a binder, or that a norm, a set or a subscript is not one Leanify knows.
 
 The check takes seconds for a short article, and it certifies nothing. `lake build` of the
-certifying module checks everything in the kernel. `editors/vscode/tasks.json`
-shows both as problems in the `.tex` file. With `\usepackage{leanify}`, an
-article compiled with shell escape is checked on every compile, and the
-findings are LaTeX warnings at their lines
+certifying module checks everything in the kernel. `editors/vscode/tasks.json` shows both as
+problems in the `.tex` file. With `\usepackage{leanify}`, an article compiled with shell escape is
+checked on every compile, and the findings are LaTeX warnings at their lines
 ([`leanify.sty`](latex.md#the-pdf-leanifysty)).
+
+In `leanify check --json`, the `hypothesisSources` of a claim list the indices of the sentences
+whose hypotheses it has; `sentences` gives their file and line. The conditions of its binders are in
+the printed reading.
+
+### Trying one local step
+
+`python scripts/leanify_scratch.py plan.json` shows exactly what a local check would assume. Each
+entry selects an inclusive range of one-based lines in a UTF-8 source file relative to the plan.
+List each assumption with its own ranges. For example, suppose line 7 says that $x$ is real and line
+18 concludes that its square is nonnegative.
+
+```json
+[{
+  "source": "paper.tex",
+  "lines": [18, 18],
+  "assumptions": [{"text": "Let $x$ be real.", "lines": [[7, 7]]}],
+  "claim": "Then $x^2\\ge0$."
+}]
+```
+
+Optional `conditions` use the same structure as `assumptions` and supply the clauses of
+`If … and …, then …`. In that case write the conclusion without `Then`. Use self-contained core
+language. The tool accepts one claim per step and refuses citations, definitions and unread
+sentences.
+
+Compare the displayed excerpts, dependencies, reading and definedness conditions. Confirm with
+`--confirm DIGEST --out NEW_DIRECTORY` on the same command. Leanify checks the preview again before
+writing the local article and review. A change to a source invalidates the digest. The author is
+responsible for matching each proposed assumption to its source. A local certificate proves only the
+stated implication. It establishes neither its premises in the paper nor the parent result.
+
+### Trying an edit
+
+Run `python scripts/leanify_first.py article.tex` to see the first warning, its source span, and the
+results linked to it by the checker. Add `--json` for all groups. `--try 'OLD' 'NEW'` tests one
+complete unread sentence in a temporary copy, for example `--try 'Let $x$ be real-valued number.'
+'Let $x$ be a real number.'`. Use shell quoting that preserves the dollar signs. The tool checks the
+ordered formulas and common qualifiers, the previous readings, and the warning count. Review the
+meaning of the edit yourself. The tool never applies a change or proves that two sentences mean the
+same thing.
