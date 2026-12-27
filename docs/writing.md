@@ -12053,7 +12053,7 @@ Statements and their links:
 | `The sum of the series $\sum_{n\ge1}a_n$ is $1$.`, `The value of the integral $\int_0^1x\,dx$ equals $\frac12$.` | `$\sum_{n\ge1}a_n=1$`, `$\int_0^1x\,dx=\frac12$` |
 | `$x$ is even, and it is positive.` | `it` and `its` stand for the only formula before them. With two formulas before it, the sentence is not read |
 | `$x$ and $y$ satisfy $x+y=1$` | `$x+y=1$`. The word `and` between objects is never the operation `\wedge` |
-| `$a\le b$, with equality if and only if $a=0$ or $b=0$.` (`exactly when`, `if`, `only if`), `…, and equality holds if and only if $a=0$.` (`occurs`; `, where equality holds`), `…, and equality holds at $x=0$.`, `Equality holds if and only if $a=0$.` after the sentence of the inequality | the inequality, and when its sides are equal: `$a=b$ if and only if …`, `If …, then $a=b$.`, or, after `only if` alone, `If $a=b$, then …`. `Equality holds …` is about the last statement and keeps its conditions: after `If $a>0$ and $b>0$, then $\sqrt{ab}\le\frac{a+b}2$.` it is claimed for these `a` and `b`. If that statement has no inequality, or several (`$a\le|a|$ and $b\le|b|$`), the sentence gets a finding: write the equation out |
+| `$a\le b$, with equality if and only if $a=0$ or $b=0$.` (`exactly when`, `if`, `only if`), `…, and equality holds if and only if $a=0$.` (`occurs`; `, where equality holds`), `…, and equality holds at $x=0$.`, `Equality holds if and only if $a=0$.` after the sentence of the inequality | the inequality, and when its sides are equal: `$a=b$ if and only if …`, `If …, then $a=b$.`, or, after `only if` alone, `If $a=b$, then …`. `Equality holds …` is about the last statement and keeps its conditions: after `If $a>0$ and $b>0$, then $\sqrt{ab}\le\frac{a+b}2$.` it is claimed for these `a` and `b`. If that statement has no inequality, several (`$a\le|a|$ and $b\le|b|$`), or a strict one (`$a^2+1>0$`, which has no case of equality), the sentence gets a finding: write the equation out |
 | `The converse holds.` after `If A, then B.`; `In this case, B.` after `A if and only if C.` | `If B, then A.`; `If A, then B.` |
 | `The following are equivalent: $φ$; $ψ$; $χ$.` in one sentence | each statement is equivalent to the next |
 
@@ -12415,6 +12415,13 @@ With a comma, `$f$ is convex, and $f$ is increasing on $[0,1]$`, the set belongs
 alone. So it does where the words of the first are about the whole function (`$f$ is even and $f$ is
 increasing on $[0,1]$`), and where the set is the domain of the function, nothing is open.
 
+The comma before `and` (`but`, `or`) also ends what stands before it where the words share the verb: in
+`$f$ is differentiable, and positive and increasing on $(0,\infty)$`, the set is one of the two words behind
+the comma, and `$f$` is differentiable everywhere. The last comma of a list ends nothing: `$f$ is bounded,
+positive, and increasing on $[0,1]$` says each of the three on the set. Where both can be meant (`bounded,
+positive, and continuous and increasing on $[0,1]$`), the sentence is refused. Behind another set, the words
+share the next one: `$f$ is increasing on $[0,1]$, and positive and decreasing on $[1,2]$`.
+
 ### Negated lists
 
 `not` is about the word right behind it. Where a second word follows, the sentence has to say
@@ -12454,6 +12461,7 @@ Words in a display are words of the sentence:
 | `\[ x^2>1 \quad\text{and}\quad x>0. \]` (`if and only if`, `or`, `if`) | the statements with this word between them |
 | `Suppose that \[ f(x)<f(y) \quad\text{whenever }x<y. \]` after `Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function.` | for all `x` and `y`, as `$f(x)<f(y)$ whenever $x<y$` |
 | `\[ x^2\ge0, \qquad x^2>0 \quad\text{if }x\ne0. \]` (`if and only if`, `only if`, `unless`; `for all`; also in two rows) | `$x^2\ge0$, $x^2>0$ if $x\ne0$.`: the words are about the formula before them, and the first formula is a statement without them. With three formulas, and with `or` in the place of `if`, the display is refused: give a statement without the condition a display of its own |
+| `A real number $x$ is called \emph{tame} if \[ x>0, \qquad x^2>4 \quad\text{if }x>2. \]` (`when`, `whenever`; also in several rows) | `… is called \emph{tame} if $x>0$, and $x^2>4$ whenever $x>2$.`: in a definition, too, the condition is about the formula before it alone, and `$-1$` is not tame. With more words behind it (`\text{if }x>2\text{ and }x<9`) the display is refused. A range is about the formulas that name its letter, also where it can be empty: `A set $A$ of real numbers is called \emph{closed} if \[ 0\in A, \qquad x+1\in A \quad\text{for all }x\in A. \]` says of every such set that `$0\in A$` |
 | `Let $x$ be a real number with \[ x>y. \]`, `Suppose that \begin{align*} x&>0,\\ y&>x. \end{align*}` | `Let $x$ be a real number with $x>y$.`, `Suppose that $x>0$ and $y>x$.` |
 | `There is a real number $s$ such that \[ s\ge0, \qquad x\le s \quad\text{for all }x\in A. \]` (`with`, `satisfying`; `if`) | `There is a real number $s\ge0$ such that $x\le s$ for all $x\in A$.`: `such that` is about both formulas, and the range about the one that names its letter |
 | `\[ x>0 \iff x^3>0\text{ and }x^5>0. \]` (`\implies`, `\Rightarrow`; `\text{ or }`) | as with words, `$x>0$ if and only if $x^3>0$ and $x^5>0$.` With a wide space around the word, `\quad\text{and}\quad`, a new statement begins, and `A\text{ and }B\iff C` is refused as `A and B if and only if C` is. So is `A,\qquad B\implies C`, as `A, B implies C` is |

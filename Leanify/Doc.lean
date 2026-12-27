@@ -23242,7 +23242,8 @@ def displayNotionText : Codes :=
   w!"the display has several formulas, and the condition behind the last one is one of this formula alone: write the statements in the line (`… is called good if $A$, and $B$ whenever $C$`)"
 
 /-- A definition by a display of several formulas with a condition behind the last one, `A real number $x$ is called tame if \[x>0,\qquad x^2>4\quad\text{if }x>2.\]`, in the line:
-the condition is one of the last formula, `if $x>0$, and $x^2>4$ whenever $x>2$`. The forms of a definition read a display as one statement, with the condition in front of all of it. -/
+the condition is one of the last formula, `if $x>0$, and $x^2>4$ whenever $x>2$`. The forms of a definition read a display as one statement, with the condition in front of all of it.
+So with a range that is empty for some objects, `A set $A$ is called tame if \[0\in A,\qquad x+1\in A\quad\text{for all }x\in A.\]`, where no other formula names its letters. -/
 def notionDisplays (ss : List (Bool × List PTok)) : Except Codes (List PTok) := do
   let wordsOf (ts : List PTok) : List Codes := ts.filterMap Grammar.textWord
   if !(ss.any fun s => !s.1 && (wordsOf s.2).any [w!"called", w!"call", w!"say", w!"said", w!"mean"].contains) then return Flex.unsegs ss
@@ -23250,16 +23251,29 @@ def notionDisplays (ss : List (Bool × List PTok)) : Except Codes (List PTok) :=
     if !isFormula || !(wordsOf (Flex.unsegs (ss.take i))).getLast?.any [w!"if", w!"when", w!"whenever", w!"that", w!"satisfying", w!"with", w!"and"].contains then return ts
     let rows := match Flex.displayRows ts with | [] => [ts] | rows => rows
     let (some ends, some row) := (rows.mapM Flex.rowEnd, rows.getLast?) | return ts
-    let some (.link, sides) := ends.getLast? | return ts
-    let some (_, .words ps) := Flex.displaySides row | return ts
-    if (ends.map (·.2.length)).sum < 2 || ends.dropLast.any (·.1 != .nothing) then return ts
-    let link := match ps with | (true, ws) :: _ => wordsOf ws | _ => []
-    if ![[w!"if"], [w!"when"], [w!"whenever"]].contains link then return ts
+    let (some (stop, sides), some (_, last)) := (ends.getLast?, Flex.displaySides row) | return ts
+    let formulas := ends.flatMap (·.2)
+    if formulas.length < 2 || ends.dropLast.any (·.1 != .nothing) then return ts
     let behind := (wordsOf (Flex.unsegs (ss.drop (i + 1)))).head?
-    if ps.length != 2 || behind.any fun w => w != w!"then" then throw displayNotionText
-    let some lines := rows.mapM fun r => Flex.displayAsText r (some false) | throw displayNotionText
+    match stop, last with
+    | .link, .words ps =>
+      let link := match ps with | (true, ws) :: _ => wordsOf ws | _ => []
+      if ![[w!"if"], [w!"when"], [w!"whenever"]].contains link then return ts
+      if ps.length != 2 || behind.any fun w => w != w!"then" then throw displayNotionText
+    | .range _ false, _ =>
+      let over : List (List PTok) := match last with | .words ps => (ps.filter (!·.1)).map (·.2) | .ranges _ rs => rs | .none => []
+      let over := over.map fun (ts : List PTok) => (ts.reverse.dropWhile fun p => Flex.isWide p || [Tok.msym 44, .msym 46, .msym 59].contains p.tok).reverse
+      let vs := (over.flatMap Flex.rangeParts).flatMap fun p => (Flex.rangeOf p).1
+      if vs.isEmpty || !(over.flatMap Natural.letters).any (!vs.contains ·) || (formulas.dropLast.flatMap Natural.letters).any vs.contains ||
+        behind.any fun w => w != w!"then" then return ts
+    | _, _ => return ts
+    let some lines := rows.mapM fun r => Flex.displayAsText r (some false) true | throw displayNotionText
+    -- (`for $x\in A$`, `for all $x\in A$`)
+    let rec everyOf : List PTok → List PTok
+      | p :: q :: r => if Grammar.textWord p == some w!"for" && q.tok == .mopen then p :: Flex.W p.pos w!"all" :: q :: everyOf r else p :: everyOf (q :: r)
+      | ts => ts
     let ended (l : List PTok) : List PTok := (l.reverse.dropWhile fun p => Flex.isP p 44 || Flex.isP p 59).reverse
-    let last := ((lines.getLast?.map (andBeforeLast sides.length true)).getD []).map fun p =>
+    let last := (everyOf ((lines.getLast?.map (andBeforeLast sides.length true)).getD [])).map fun p =>
       if (Grammar.textWord p).any [w!"if", w!"when"].contains then { p with tok := .word w!"whenever" } else p
     let at_ := (last.head?.map (·.pos)).getD 0
     let front := (lines.dropLast.map ended).flatMap fun l => l ++ [Flex.comma at_]
