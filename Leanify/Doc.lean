@@ -13279,7 +13279,8 @@ def theInequality (sent : Nat) (r : LastClaim) : M MT := do
   if st.ineqs.2.foldl (fun n f => n + inequalityCount f) 0 > 1 then
     fail E.finding w!"the last statement has several inequalities, and the words do not say in which of them equality holds: write the statement out (We have $a=b$ if and only if …)"
   if !(st.ineqs.2.any (Math.sameTerm 64 · f)) then fail E.referent
-  if (match f with | .chain _ rs => rs.any fun r => r.1 == .lt || r.1 == .gt | _ => false) then
+  let strict : Bool := match f with | .chain _ rs => rs.any fun r => r.1 == .lt || r.1 == .gt | _ => false
+  if strict then
     fail E.finding w!"the last inequality is strict, and has no case of equality: write out which equality is meant (We have $a=b$ if and only if …)"
   pure f
 
