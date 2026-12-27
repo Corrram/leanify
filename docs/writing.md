@@ -13090,10 +13090,20 @@ that only an item introduces is refused in a later item and behind the list: int
 of the list. The proof of the result knows the letters of the items that a single item introduces.
 
 **Terms of a sequence.** After `Let $(a_n)$ be a sequence of real numbers.`, the words `Let
-$a_0\le1$.` and `…, and let $a_0=1$.` state a condition on the sequence: `Suppose that $a_0\le1$.`
-So it is with the terms of a list (`Let $x_n\in[0,1]$.` after `Let $x_1,\ldots,x_n$ be real numbers.`), and
-with `$a_k$` where `k` is in force. `Let $a_0$ be a real number.` is refused there: a term is no new letter.
-A name that is no term introduces a letter, as `$a_0$` beside `$(a_n)_{n\ge1}$`.
+$a_0\le1$.`, `…, and let $a_0=1$.` and `…, and let $a_0\in[0,1]$.` state a condition on the sequence:
+`Suppose that $a_0\le1$.` So it is with the terms of a list (`Let $x_n\in[0,1]$.` after `Let $x_1,\ldots,x_n$ be
+real numbers.`), and with `$a_k$` where `k` is in force. `Let $a_0$ be a real number.` is refused there: a term is
+no new letter. A name that is no term introduces a letter, as `$a_0$` beside `$(a_n)_{n\ge1}$`.
+
+In the other order, `Let $x_0\in[0,1]$ and let $(x_n)$ be a sequence of real numbers with $x_{n+1}=x_n^2$ for all
+$n$.`, the sentence introduces a number and a sequence whose first term has the same name, and is refused; so it is
+in two sentences, and where a claim binds the sequence (`For every sequence $(x_n)$ …`). Write the sequence first
+(`Let $(x_n)$ be a sequence of real numbers with $x_{n+1}=x_n^2$ for all $n$, and let $x_0\in[0,1]$.`), or
+`$(x_n)_{n\ge1}$` for a sequence that begins with `$x_1$`: beside it `$x_0$` is a number of its own.
+
+The limit of a sequence is a number of its own where the sentence with the sequence names it: `Let $x_0$ be a real
+number. Let $(x_n)$ be a sequence of real numbers with $x_n\to x_0$.` (`converging to $x_0$`, `with
+$\lim_{n\to\infty}x_n=x_0$`). Without the first sentence, `$x_n\to x_0$` would be about the first term, and is refused.
 
 **A number and a sequence with one letter.** In `Let $x>0$. Let $(x_n)$ be a sequence of real numbers
 with $x_n\to x$.`, the number `x` and the sequence `(x_n)` are two objects. The second sentence
