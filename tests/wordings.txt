@@ -2472,6 +2472,15 @@ Let $A=\emptyset$ be the empty set. Then $A\subseteq\mathbb{R}$.
 Let $c=5$ be the critical constant. Then $c>4$.
 = Let $c=5$. Then $c>4$.
 
+\begin{definition}For a real number $a$, let $r_a\coloneqq-a$ denote the reflection of $a$.\end{definition} \begin{theorem}For every real number $a$, we have $a+r_a=0$.\end{theorem}
+= \begin{definition}For a real number $a$, let $r_a\coloneqq-a$.\end{definition} \begin{theorem}For every real number $a$, we have $a+r_a=0$.\end{theorem}
+
+\begin{definition}For a real number $a$, let $r_a\coloneqq a^2$ denote the square of $a$.\end{definition} \begin{theorem}For every real number $a$, we have $r_a\ge0$.\end{theorem}
+! say what the value is
+
+\begin{definition}For a real number $a$, let $r_a\coloneqq8$ denote the level of $a$.\end{definition} \begin{theorem}For every real number $a$, we have $r_a>4$.\end{theorem}
+! say what the value is
+
 # Definitions inside a claim
 
 Let $f(t)=t^2$. The derivative of $f$ is $g(t)\coloneqq2t$.

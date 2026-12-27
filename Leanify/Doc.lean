@@ -23279,6 +23279,19 @@ def boundNotDefined (known : List BindInfo) (globs : Nat) : M Unit := do
       fail E.finding (w!"this sentence introduces " ++ q ++ w!" as a variable and defines it, and the text after it can mean only one of the two: define it alone (Let " ++ q ++
         w!" be the function …, Set $" ++ g.key ++ w!"\\coloneqq …$), or write a condition (with …)")
 
+/-- Whether `the N of $x$`, `ws` the words `N`, says something that the language knows (`the square of $a$`, `the zero of $f$`). Other words, `the reflection of
+$a$`, are a name. -/
+def knownOf (ws : List Codes) (x : Codes) : M Bool := do
+  let last := ws.getLast?
+  if (operationNoun ws).isSome || last.any (valueNouns ++ plainNouns).contains || last.any [w!"zero", w!"root", w!"solution", w!"minimizer", w!"maximizer",
+      w!"minimiser", w!"maximiser", w!"bound", w!"divisor", w!"factor", w!"multiple", w!"subset", w!"eigenvalue", w!"eigenvector"].contains then return true
+  let st ← get
+  let known ← tryCatch (do
+      discard <| nounPhrase ([.w w!"@the"] ++ ws.map (fun w => if w == [45] then Chunk.p 45 else Chunk.w w) ++ [.w w!"of", .m [.id x], .m [.id w!"\\everyobj"]])
+      pure true) fun e => pure (e.code != E.noun)
+  set st
+  pure known
+
 /-- A sentence that defines a symbol by a formula which can say two things: a pair, which is also an open interval (`Natural.loosePairs`), and a value
 without the argument of the function, `Let $f(x)=0$.`, where the text has written `f` before in a sentence that is not read (`Natural.constantValues`): it
 can say where `f` has this value. `globs`: the number of the definitions before the sentence; `sets`: the names of the pairs that the article uses as sets
@@ -23293,13 +23306,14 @@ def valueNotLoose (toks : List PTok) (globs : Nat) (sets : List Codes) : M Unit 
   if let some msg := Natural.wrongInterval toks then fail E.finding msg
   let behind := Natural.wordsBehind toks
   -- (`Let $D=(0,1)$ be the rescaled surface.`: the words behind a pair call it no interval)
-  let other : Bool := behind.any fun (ws, _) => !(ws.getLast?).any (·.isIn Natural.setNouns)
+  let other : Bool := behind.any fun (ws, _, _) => !(ws.getLast?).any (·.isIn Natural.setNouns)
   if let some p := (Natural.loosePairs toks).find? fun p => made p.key && (other || !sets.contains p.name) then fail E.finding p.msg
   -- (words behind the value are its name, `$K=\{…\}$ be their contact set`, and a name is not read: none of them says something of the value)
-  for (ws, v) in behind do
+  for (ws, v, own) in behind do
     let words : List Codes := ws.map (·.key)
-    let named := w!"the words \"" ++ Natural.wordsText ws ++ w!"\" behind the formula say "
-    if words.any fun w => (Flex.apposStops ++ Flex.notInName ++ Grammar.superlatives).contains w then
+    let named := w!"the words \"" ++ Natural.wordsText ws ++ (if own.isSome then w!" of" else []) ++ w!"\" behind the formula say "
+    let known : Bool ← match own with | some x => knownOf words x | none => pure false
+    if known || words.any fun w => (Flex.apposStops ++ Flex.notInName ++ Grammar.superlatives).contains w then
       fail E.finding (named ++ w!"what the value is, and they are not read with it: leave them out, or define the symbol by them alone")
     let isInterval : Bool := (ws.getLast?).any (·.isIn [w!"interval"]) && Natural.fitsInterval ws.dropLast v
     let isEmptySet : Bool := words == [w!"empty", w!"set"] && (match Natural.bodyOf v with | [t] => t.tok == .cmd w!"emptyset" || t.tok == .cmd w!"varnothing" | _ => false)
