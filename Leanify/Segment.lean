@@ -185,8 +185,21 @@ def listIntro : List PTok → Bool
     ((ws.head?.any fun w => [w!"hold", w!"holds", w!"true"].contains w) &&
       (ws.contains w!"following" || ws.contains w!"Following")) ||
     -- (`We have the following:`)
-    ws.take 3 == [w!"following", w!"the", w!"have"]
+    ws.take 3 == [w!"following", w!"the", w!"have"] ||
+    -- (`The following three statements are all true:`)
+    (let back := (rest.take 8).map fun p => match p.tok with | .word w => if p.math then [] else w | _ => []
+     let what := back.dropWhile [w!"hold", w!"holds", w!"true", w!"are", w!"is", w!"all", w!"both"].contains
+     let opt (ls ws : List Codes) : List Codes := match ws with | w :: r => if ls.contains w then r else ws | [] => []
+     (back.head?.any [w!"hold", w!"holds", w!"true"].contains) &&
+       (opt [w!"two", w!"three", w!"four", w!"five", w!"six", w!"seven", w!"eight", w!"nine", w!"ten"]
+         (opt [w!"statements", w!"statement", w!"assertions", w!"assertion", w!"claims", w!"claim", w!"properties", w!"property", w!"facts", w!"relations",
+           w!"inequalities", w!"identities", w!"equalities", w!"equations", w!"estimates", w!"bounds"] what)).head?.any [w!"following", w!"Following"].contains)
   | _ => false
+
+/-- What stands behind `\item` in a proof, without the label `[If]`: it says which direction of an equivalence is proved there. -/
+def dropIfLabel : List PTok → List PTok
+  | ts@(⟨.punct 91, _, false⟩ :: ⟨.word w, _, false⟩ :: ⟨.punct 93, _, false⟩ :: r) => if w.map Lex.lower == w!"if" then r else ts
+  | ts => ts
 
 /-- `The following statements hold.` (latest token first), and a list right after it: the
 period announces the list as a colon would (`The following statements hold:`). -/
@@ -690,6 +703,7 @@ def go : Nat → List PTok → St → St
         go f ts { flush s with ctx := c }
       else if s.tfae && n == w!"item" then go f ts { s with cur := t :: s.cur, parts := s.parts.map (· ++ [[]]) }
       else if n == w!"item" then
+        let ts := if s.ctx.kind == .proof then dropIfLabel ts else ts
         let s := (flush s).settle
         -- (an item of a list the segmenter knows: only its end is seen)
         if s.items.isEmpty then go f ts s

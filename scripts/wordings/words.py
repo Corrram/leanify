@@ -121,6 +121,15 @@ FREE = [
     (r"", r"half", r"^-(closed|open) interval \$"),
     (r"\bhalf-$", r"closed|open", r"^ interval \$"),
     (r"\bfor all real numbers $|\bFor all real numbers $", r"\$a<b\$", r"\$\[a,b\]\$"),
+    # the words of a name that a formula defines: `The \emph{weight} of a real number $x$ with $x>1$ is $w(x)=e$.` defines `$w(x)$` for these numbers
+    (r"\\emph\{[a-z ]+\} $", r"of", r""),
+    (r"\\emph\{[a-z ]+\} of $", r"an?|any", r""),
+    (r"\\begin\{definition\}For [^.]*, $", r"the", r"^ \\emph\{"),
+    (r"\\begin\{definition\}For [^.]*, the \\emph\{[a-z ]+\} of $", FORMULA, r"^ is \$"),
+    # a reason in words in front of a statement, `By the argument in the first case, $x\le7$.`
+    (r"\. By [a-z ]*$", r"[a-z]+", r"^[a-z ]*, \$"),
+    # `Let $d$ be the square root of $a$.` introduces a new `$a$`
+    (rf"\bLet {FORMULA} be the [a-z ]+ of $", FORMULA, r""),
     # `both $A$ and $B$, or $C$`, `either $A$ and $B$, or $C$`
     (r"", r"both|either", r"^ [^,.]* and [^,.]*, or "),
     # `at least one of $a$ or $b$`, `at least one of $a$ and $b$`

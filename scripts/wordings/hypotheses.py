@@ -182,7 +182,13 @@ def bound(letter, sentence):
     """Whether the sentence introduces the letter itself: an earlier hypothesis is not about this one. In a range, `$x^2\\neq7$ for every
     $x\\in\\{3\\}$`, or in `there is $x\\in A$ such that $f(x)>1$ and $f(x)<4$`, where no comma parts a statement about the earlier letter."""
     phrase = r"\$" + re.escape(letter) + r"\\in\b"
-    return re.search(r"\bfor (?:every|all|each|any) " + phrase + r"|\bthere (?:is|are|exists?) (?:no )?" + phrase + "[^,]*$", sentence) is not None
+    if re.search(r"\bfor (?:every|all|each|any) " + phrase + r"|\bthere (?:is|are|exists?) (?:no )?" + phrase + "[^,]*$", sentence):
+        return True
+    # `there is a real number $s$ such that …`, `No real number $s$ satisfies …`, `for all $a>1$ and $b>1$`
+    alone, start = r"\$" + re.escape(letter) + r"\$", r"\$" + re.escape(letter) + r"\s*(?:[<>]|\\(?:ge|le|geq|leq|ne|neq)\b)[^$]*\$"
+    kind = r"(?:an? |no |two )?(?:[a-z]+ )+"
+    ranges = rf"\bfor (?:every|all|each|any|some) (?:\$[^$]*\$(?:, | and ))*{start}"
+    return re.search(rf"\b[Tt]here (?:is|are|exists?) {kind}{alone}|\b(?:No|Every|Each|Some|Any) (?:[a-z]+ )+{alone}|{ranges}", sentence) is not None
 
 
 def extended(text):
