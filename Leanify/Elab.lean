@@ -5500,9 +5500,10 @@ def realByText (st : St) (n : Codes) : Bool :=
 /-- The finding about a letter `v` that the text introduces as a real number, in words that are read of integers, or in a congruence (`cong`). -/
 def ofIntegersText (v : Codes) (cong : Bool := false) : Codes :=
   let x : Codes := if v == w!"x" then w!"y" else w!"x"
+  let k : Codes := if v == w!"k" then w!"m" else w!"k"
   w!"$" ++ v ++ w!"$ is introduced as a real number, and multiples, divisors and congruences are read of integers: say that $" ++ v ++
     w!"$ is an integer, or write the equation (" ++
-    if cong then w!"$x-y=kt$ for some integer $k$, not $x\\equiv y\\pmod t$)" else w!"$" ++ x ++ w!"=k" ++ v ++ w!"$ for some integer $k$)"
+    if cong then w!"$x-y=kt$ for some integer $k$, not $x\\equiv y\\pmod t$)" else w!"$" ++ x ++ w!"=" ++ k ++ v ++ w!"$ for some integer $" ++ k ++ w!"$)"
 
 /-- `a multiple of $a$`, `divisible by $a$`, `congruent to $x$ modulo $a$` for a letter `a` that the text introduces as a real number: the words are read
 of integers, and nothing says that `a` is one. -/

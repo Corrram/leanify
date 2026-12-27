@@ -8066,6 +8066,17 @@ Let $x$ and $y$ be real numbers. Suppose that $x>1$. Then $x^2>1$. Moreover, if 
 \begin{definition} Let $p$ be a polynomial of degree $n$. We call $p$ \emph{tame} if $p(n)=0$. \end{definition} \begin{theorem} Let $q$ be a polynomial of degree $2$ with $q(2)=0$. Then $q$ is tame. \end{theorem}
 ~ \begin{definition} Let $p$ be a polynomial of degree $n$. We call $p$ \emph{tame} if $p(n)=1$. \end{definition} \begin{theorem} Let $q$ be a polynomial of degree $2$ with $q(2)=0$. Then $q$ is tame. \end{theorem}
 
+# Formulas of random variables, and divisors in words
+
+Suppose that $X^2$ and $Y^2$ are independent. Then $X\le Y$ or $Y\le X$.
+! say what kind of object $X$ is
+
+Suppose that $X+Y$ and $X-Y$ are independent. Then $X\le Y$ or $Y\le X$.
+! say what kind of object $X$ is
+
+Let $a$ and $b$ be real numbers. Suppose that $a$ is a divisor of $b$. Then $a$ is an integer.
+! $a$ is introduced as a real number
+
 # An implication behind a list, a range behind the second of two statements, and `with` between two statements
 
 Let $x$ and $y$ be real numbers. Then $x>0$, $y>0$ implies $xy>0$.

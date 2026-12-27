@@ -30023,6 +30023,24 @@ def saidOfLetters : Natural.Items → List Codes → List Codes → List (List C
     else saidOfLetters rest (if [w!"and", w!"or", w!"both"].contains w then ls else []) bs
   | .ot p :: rest, ls, bs => saidOfLetters rest (if p.tok == .punct 44 then ls else []) bs
 
+/-- The letters of the formulas of which a sentence says something with `is` and `are` (`$X+Y$ and $X-Y$ are independent`), and the words behind the verb. `ls`:
+the letters of the formulas just before. -/
+def saidOfFormulas : Natural.Items → List Codes → List (List Codes × List Codes)
+  | [], _ => []
+  | .mt ts :: rest, ls => saidOfFormulas rest (ls ++ (Natural.namesOf ts).map Natural.nameKey)
+  | .wd w _ :: rest, ls =>
+    if [w!"is", w!"are", w!"be"].contains w then
+      (ls, (rest.takeWhile fun i => match i with | .wd .. => true | _ => false).map (·.key)) :: saidOfFormulas rest []
+    else saidOfFormulas rest (if [w!"and", w!"or", w!"both"].contains w then ls else [])
+  | .ot p :: rest, ls => saidOfFormulas rest (if p.tok == .punct 44 then ls else [])
+
+/-- A letter that a sentence takes for a number (`made`) although it says of formulas with it what is said of random variables: `Suppose that $X^2$ and $Y^2$ are
+independent.` -/
+def noNumberInFormulas (is : Natural.Items) (made : List Codes) : Option Codes :=
+  (saidOfFormulas is []).findSome? fun (ls, ws) =>
+    if !ws.any [w!"independent", w!"identically", w!"iid", w!"distributed", w!"uncorrelated", w!"exchangeable", w!"comonotone", w!"comonotonic", w!"countermonotone",
+      w!"countermonotonic"].contains then none else ls.find? fun v => made.any (bareName · == bareName v)
+
 /-- A letter that a sentence takes for a number (`made`) although its words do not say that it is one: `Suppose that $S$ and $T$ are independent.`,
 `If $f$ is positive, …`. -/
 def noNumberByWords (is : Natural.Items) (made : List Codes) : Option Codes :=
@@ -30110,7 +30128,10 @@ def divisorsIn (own : Bool) (is : Natural.Items) : List (Bool × List Codes) :=
     | some j =>
       let m := ((Flex.takeGroup (b.drop (j + 1))).map (·.1)).getD []
       let sides := partsAt (· == .cmd w!"equiv") ((b.take j).reverse.dropWhile (fun t => t.tok == .msym 40 || t.tok == .lbrace || match t.tok with | .csym _ => true | _ => false)).reverse
-      ds ++ (Natural.letters (Flex.formulaOf 0 m)).map (fun v => (true, [v])) ++ (match sides.map one with | [[x], [y]] => [(true, [x, y])] | _ => [])
+      ds ++ (Natural.letters (Flex.formulaOf 0 m)).map (fun v => (true, [v])) ++ (match sides.map one with
+        -- (a modulus such as `2\pi` has a finding of its own)
+        | [[x], [y]] => if m.any fun t => [Tok.cmd w!"pi", .cmd w!"frac", .cmd w!"tfrac", .cmd w!"dfrac", .cmd w!"sqrt"].contains t.tok then [] else [(true, [x, y])]
+        | _ => [])
   (List.range is.length).flatMap fun k => match (is[k]? : Option Natural.Item) with
     | some (.mt ts) =>
       let front := (is.take k).reverse
@@ -30119,7 +30140,12 @@ def divisorsIn (own : Bool) (is : Natural.Items) : List (Bool × List Codes) :=
         (word [w!"by"] front && word [w!"divisible"] (front.drop 1)))
       ofFormula ts (word [w!"modulo", w!"mod"] (is.drop (k + 1))) ++ if behind then [(false, (namesListed ts).getD [])] else []
     | some i =>
-      if !i.isIn [w!"divides", w!"divide"] then [] else
+      let word (l : List Codes) (r : Natural.Items) : Bool := r.head?.any (·.isIn l)
+      -- (`$a$ is a divisor of $b$` says of `a` what `$a$ divides $b$` says)
+      let noun := (is.take k).reverse.dropWhile fun j => j.isIn [w!"a", w!"an", w!"the", w!"positive", w!"proper", w!"common", w!"nontrivial", w!"not", w!"also", w!"both"]
+      if !own && i.isIn [w!"divisor", w!"divisors", w!"factor", w!"factors"] && word [w!"of"] (is.drop (k + 1)) && word [w!"is", w!"are", w!"be"] noun then
+        (((noun.drop 1).takeWhile fun j => j.isM || j.isIn [[44], w!"and", w!"or"]).flatMap fun j => match j with | .mt ts => (namesListed ts).getD [] | _ => []).map fun v => (false, [v])
+      else if !i.isIn [w!"divides", w!"divide"] then [] else
       let front := ((is.take k).reverse.dropWhile fun j => j.isIn [w!"does", w!"do", w!"not", w!"both", w!"also"])
       ((front.takeWhile fun j => j.isM || j.isIn [[44], w!"and", w!"or"]).flatMap fun j => match j with | .mt ts => (namesListed ts).getD [] | _ => []).map fun v => (false, [v])
     | none => []
@@ -35177,10 +35203,11 @@ def compileAttempt (useFixed : Bool) (envs : List (Codes × Nat)) (c : CState) (
         let numbers := (after.numbersMade.take (after.numbersMade.length - before.numbersMade.length)).map (·.2) ++ after.lettersMade
         let ownName (v : Codes) : Bool := after.globs.any (fun (g : Glob) => Compile.bareName g.key == v) ||
           (after.newBinders ++ after.envBinders).any fun (b : BindInfo) => Compile.bareName b.name == v
-        if let some v := (Compile.noNumberByWords (Natural.items part.toks) numbers).orElse fun _ => Compile.noNumberByMean ownName (Natural.items part.toks) numbers then
+        if let some v := ((Compile.noNumberByWords (Natural.items part.toks) numbers).orElse fun _ => Compile.noNumberInFormulas (Natural.items part.toks) numbers).orElse fun _ =>
+            Compile.noNumberByMean ownName (Natural.items part.toks) numbers then
           fail E.finding (Compile.unsaidText v [])
         -- (`Let $a$ and $b$ be real numbers. Suppose that $a$ divides $b$.`: divisors are read of integers)
-        if let some (cong, v) := Compile.realDivisor (Elab.realByText before) (before.nouns.any fun (ws, _) => ws.contains w!"multiple") (Natural.items part.toks) then
+        if let some (cong, v) := Compile.realDivisor (Elab.realByText before) (before.nouns.any fun (ws, _) => ws.any [w!"multiple", w!"divisor", w!"factor"].contains) (Natural.items part.toks) then
           fail E.stop (Elab.ofIntegersText v cong)
         -- (letters that nothing introduces, in a text about the elements of a type: `Let $R$ be a commutative ring. If $xy=0$, then …`)
         Compile.openLetters s.ctx.sec before cs part.toks (fun _ => Natural.lettersIn (Natural.items asWritten)) (discard (Compile.sentence sc used))
