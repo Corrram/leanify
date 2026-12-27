@@ -2007,11 +2007,19 @@ def numbered (ts : List PTok) : List Codes :=
 def writtenNames (is : Items) : List Codes :=
   (is.flatMap fun i => match i with | .mt ts => letters ts ++ numbered ts | _ => []).eraseDups
 
-/-- The names of the letters `vs` in the formula that introduces them (`New.letters`): `x`, and `K_1` for a `K` with the index `1`. -/
+/-- The names of the letters `vs` in the formula that introduces them (`New.letters`): `x`, and `K_1` for a `K` with the index `1`. Where the letter stands in
+front of the first relation, these are its names there: `n` of `$n\ge n_0$`. -/
 def newNames (ts : List PTok) (vs : List (Codes × Bool)) : List Codes :=
-  vs.flatMap fun (v, sub) => match if sub then (numbered ts).filter fun n => (v ++ [95]).isPrefixOf n else [] with
-    | [] => [v]
-    | ns => ns
+  let front : List PTok := match splitTop isRelTok (bodyOf ts) with | some (l, _, _) => formulaOf 0 l | none => ts
+  let b := bodyOf front
+  vs.flatMap fun (v, sub) =>
+    let named (ts : List PTok) : List Codes := (numbered ts).filter fun n => (v ++ [95]).isPrefixOf n
+    let bare : Bool := (b.zip (b.drop 1 ++ [⟨.msym 46, 0, true⟩])).any fun (x, y) => symKey x == v && y.tok != .msym 95
+    if !sub then [v] else match (if bare then [v] else []) ++ named front with
+      | [] => match named ts with
+        | [] => [v]
+        | ns => ns
+      | ns => ns
 
 /-- The letters behind the signs `signs` (`\forall`, `\exists`) of a formula. -/
 def quantifiedIn (signs : List Codes) (ts : List PTok) : List Codes :=
@@ -2056,11 +2064,24 @@ def madeNew (is : Items) : List Codes :=
       let words := (rest.drop 1).takeWhile (·.isIn adjectives)
       !words.isEmpty && ((rest.drop (words.length + 1)).head?).all fun i => ends i || i.isIn [w!"with", w!"such", w!"satisfying", w!"where"]
     else (relsOf (formula k)).all relation && (is[k + 1]?).all ends
+  -- (`for $k=1,\ldots,n$`, `for $k\in\{1,\ldots,n\}$`, `for $k\in\mathbb{N}$`, `for $1\le k\le n$`: the values that the letter takes)
+  let values (x : New) : Bool :=
+    let ts := bodyOf (formula x.place)
+    let dots : Bool := ts.any fun t => [Tok.cmd w!"dots", .cmd w!"ldots", .cmd w!"cdots", .cmd w!"dotsc"].contains t.tok
+    match relsOf (formula x.place) with
+    | [r] => (dots && (r == .msym 61 || r == .cmd w!"in")) ||
+        (r == .cmd w!"in" && ((ts.dropWhile (·.tok != .cmd w!"in")).drop 1).head?.any (·.tok == .cmd w!"mathbb"))
+    | [r, s] => isBound r && isBound s && x.letters.all fun v => Math.isIndexLetter v.1
+    | _ => false
   let new (x : New) : Bool :=
     let l := lead x.place
     if choices.contains l then !alone x.place || (x.noun && !(behind x.place).head?.any (·.isIn [w!"be"])) else
-      x.noun || (!x.cond && (x.again || l == w!"given" || (l == w!"where" && !(relsOf (formula x.place)).all relation)))
-  let named : List Codes := (introducedIn is).flatMap fun x => if new x then x.letters.map (·.1) ++ newNames (formula x.place) x.letters else []
+      x.noun || (!x.cond && (x.again || l == w!"given" || (l == w!"for" && values x) || (l == w!"where" && !(relsOf (formula x.place)).all relation)))
+  let phrases := introducedIn is
+  let named : List Codes := phrases.flatMap fun x => if new x then x.letters.map (·.1) ++ newNames (formula x.place) x.letters else []
+  -- (`For $k\ge1$, let $b_k$ be the largest divisor of $k$.`)
+  let indices : List Codes := phrases.flatMap fun x => if x.cond || lead x.place != w!"for" then [] else x.letters.map (·.1)
+  let ofFamilies : List Codes := phrases.flatMap fun x => if choices.contains (lead x.place) && new x then (subscriptLetters (formula x.place)).filter indices.contains else []
   -- (`let $x=2$`, `for $n\ge1$ let $a_n=\frac1n$`, `$f(x)\coloneqq x+1$`)
   let defined : List Codes := (List.range is.length).flatMap fun k =>
     let ts := formula k
@@ -2070,10 +2091,15 @@ def madeNew (is : Items) : List Codes :=
         | some h => (letterAt l).elim [] (fun x => [x.1]) ++ numbered (formulaOf 0 l) ++ lettersIn [fm 0 h.sub] ++ h.args.map fun t => symKey ⟨t, 0, true⟩
         | none => [])
       | none => []
+  -- (`for $k=1,\ldots,n$`, `for $k=1,2,3$`)
+  let listed : List Codes := (List.range is.length).flatMap fun k => if lead k != w!"for" then [] else
+    match splitTop (· == .msym 61) (bodyOf (formula k)) with
+    | some (l, _, r) => if (partsTop (·.tok == .msym 44) 0 [] r).length > 1 then (partsTop (·.tok == .msym 44) 0 [] l).filterMap fun p => (letterAt p).map (·.1) else []
+    | none => []
   let inFormulas : List Codes := is.flatMap fun i => match i with
     | .mt ts => quantifiedIn [w!"forall", w!"exists"] ts ++ (if (sequenceLetter ts).isSome then subscriptLetters ts else [])
     | _ => []
-  (named ++ defined ++ inFormulas ++ signatureLetters is).eraseDups
+  (named ++ ofFamilies ++ defined ++ listed ++ inFormulas ++ signatureLetters is).eraseDups
 
 /-- The letters of the objects that a sentence says there are, by its words: `c` of `there is a constant $c>0$ such that …`, `n_0` of `… for some $n_0$`. -/
 def existingNames (is : Items) : List Codes :=
