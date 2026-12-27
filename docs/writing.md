@@ -11892,9 +11892,8 @@ Claim sentences:
 | a sentence through a list | `Every NOUN $C$ satisfies \begin{enumerate}[(i)] \item $φ$, $ψ$, \item $χ$. \end{enumerate}`, `Then \begin{enumerate} … \end{enumerate}`, `Then the following hold: \begin{enumerate} … \end{enumerate}` (a sentence that stops at `satisfies`, `Then`, `we have`, `that`, or announces its list with `the following hold:`, continues through the list: the items are its statements, one after the other, each a claim). The announcement may also be `the following statements hold`, `the following assertions are true`, `the following properties hold`, `we have the following`, and end with a period right before the list: `The following statements hold. \begin{enumerate} … \end{enumerate}` is the same sentence (`tests/HeldOut`). The list may be written in the running text after the colon, with the labels `(i)`, `(ii)`, … or `(a)`, `(b)`, … in their order: `Then the following hold: (i) $x^2>1$; (ii) $x^3>x$.` is the same list in an `enumerate`; a label that is not the next one is text |
 | equivalent statements | `Then the following are equivalent: \begin{enumerate}\item $x^2=1$; \item $\lvert x\rvert=1$; \item $(x-1)(x+1)=0$. \end{enumerate}` (each item a formula, or a statement: `\item[(i)] $G$ is abelian;`; each is equivalent to the next). The list may also follow `the following statements are equivalent:` (`conditions`, `assertions`, `properties`); its items are then parts of the claim, not claims of their own. Also in the running text: `The following are equivalent: (i) $x\ge0$; (ii) $\lvert x\rvert=x$.`, with the labels in their order after the colon, and without labels, `The following are equivalent: $φ$; $ψ$; $χ$.` A binder may stand in the sentence: `For a real number $y$, the following are equivalent: …`, `The following are equivalent for every real number $y$: …` |
 | the words before such a list | `The following [three] [statements] are [all] equivalent`, with a colon or a period before the list. The list belongs to the sentence: its items are the sides of the equivalence, not claims. `Then:` and `Then we have:` before a list are `Then` and `Then we have` (`tests/Rephrased`) |
-| a consequence in the same sentence | `Then $x^2\ge0$; in particular, $x^2+1>0$.`, `Then $x^2>0$, hence $x^3>0$.`, `Then $2$ divides $n^2-n$, so that $2$ divides $n^2-n+2$.`, `Then $x^2\ge x$ and hence $x^2\ge1$.`, in a proof `We have $x^2\ge0$; hence $x^2+2\ge2$.` (`;` or `,` and then `in particular`, `hence`, `thus`, `consequently`, `therefore`, `so that` or `so`, also with `and`; or `and hence`, `and thus` without a comma): read as two sentences, `Then $x^2\ge0$. In particular, $x^2+1>0$.`, so the consequence is a claim of its own, and in a proof a step that may use the first. A binder that opens the sentence (`For $x\in A$,`) opens both. The same after an introduction: `Let $x>1$, so that $x^2>1$.` is `Let $x>1$. Hence, $x^2>1$.`, and `$x^2>1$` is a claim, no assumption. Only where the sentence has no reading as a whole, and only if both parts are read |
+| a consequence in the same sentence | `Then $x^2\ge0$; in particular, $x^2+1>0$.`, `Then $x^2>0$, hence $x^3>0$.`, `Then $2$ divides $n^2-n$, so that $2$ divides $n^2-n+2$.`, `Then $x^2\ge x$ and hence $x^2\ge1$.`, in a proof `We have $x^2\ge0$; hence $x^2+2\ge2$.` (read as two sentences, `Then $x^2\ge0$. In particular, $x^2+1>0$.`, so the consequence is a claim of its own, and in a proof a step that may use the first. The words of this kind are in [Natural wordings](#natural-wordings)). The same after an introduction: `Let $x>1$, so that $x^2>1$.` is `Let $x>1$. Hence, $x^2>1$.`, and `$x^2>1$` is a claim, no assumption |
 | facts used by a step | `Since $G\le A$ and $G>0$, it follows that $H=G\cdot\frac{G}{A}\le G$.` (the facts after "Since" are premises of the step, so the step may use them) |
-| a reason in words | `Moreover, $\sqrt a=\sqrt b$ if and only if $a=b$, since the square root is injective.` (the reason is prose, the claim before it is checked) |
 | a definition after `where` | `Then $y\ge0$, where $y=x^2$.`, `Then $m$ is even, where $m=n^2+n$.`, `Then \[u+v>0,\] where $u=x^2$ and $v=1$.` (`=` as `\coloneqq`: a symbol, or a function `$f(x)=…$`, defined for this sentence, before its claims). The symbol is new: `…, where $x=1$` of a variable `x` is refused, since it would name the variable again; a condition on a variable is a hypothesis (`Suppose that $x=1$.`) |
 | a binder after `where` | `Then $f(x)^2\ge0$, where $f\colon\mathbb{R}\to\mathbb{R}$ is a continuous function.`, `Then $p\ge2$, where $p$ is a prime number.`, `Then $m^2+n^2\ge2mn$, where $m$ and $n$ are integers.` (in a result: the where-clause first, `Let $f\colon\mathbb{R}\to\mathbb{R}$ be a continuous function.`, then the rest of the sentence; the letters are new, and a letter that is bound before is refused. `, where $N$ is the NAME` is a notation (Definitions: a notation in a `where`)). Below a quantifier or a condition of the same sentence the clause is refused: in `Every $x\in A$ satisfies $x=2k$, where $k$ is an integer.` it does not say whether one `k` is meant for all `x`. Write `for some integer $k$`. The same behind `some`, `there is` and `not every`: `Not every divisor of $n$, where $n$ is a prime, is even.` may be meant of each prime or of one. `can be written as $n=2k$, where $k$ is an integer` and `is of the form $2k$, where …` say that there is such a `k` |
 | comparison in words | `$Q$ is at least the arithmetic mean $\frac{a+b}{2}$`, `is at most`, `is less than`, `is greater than`, `is equal to`, `does not exceed` |
@@ -12088,8 +12087,6 @@ Statements and their links:
 
 | written | read as |
 | --- | --- |
-| `$n^2$ is odd, and hence $n^2+1$ is even.` (`and therefore`, `and thus`, `and so`, `and consequently`, `and moreover`, `and furthermore`, `and in particular`, also after a semicolon) | two claims, each behind the front of the sentence (`If $n$ is odd, then …`, `For every $x\in A$, …`). The second one may not name an object that the first one introduces |
-| `$x^2\ge0$, and $x^2>0$ if $x\ne0$.` (`, and hence`) | two claims: a condition at the end belongs to the second one alone. Behind a comma it belongs to both: `$x^2\ge0$, and hence $x^2+1>0$, if $x\ne0$.` Without a comma (`$x^2\ge0$ and hence $x^2>0$ if $x\ne0$.`) the sentence is not read |
 | `$x^2>0$ whenever $x\ne0$` (`when`, `provided that`, `as long as`, `assuming that`, `given that`, `in case`) | `If $x\ne0$, then $x^2>0$.` |
 | `If $x=0$ or $y=0$, we have $xy=0$.` | `If $x=0$ or $y=0$, then $xy=0$.` |
 | `Assume $x\ge1$, then $x^2\ge1$.`, `Suppose that $φ$, then $ψ$.` (one sentence) | `If $x\ge1$, then $x^2\ge1$.` |
@@ -12167,8 +12164,8 @@ Reasons and consequences:
 
 | written | read as |
 | --- | --- |
-| `$x^2>1$, so that $x^2-1>0$.` (`so`, `hence`, `and thus`, `which implies that`, `which shows that`, `which gives`, `implying that`, `and this shows that`), `$A$, whereas $B$.` (`while`) | two claims, each behind the front of the sentence (`If $x>1$, then …`). Without the comma, `so that` is not read: it may be a condition (`such that`) |
-| `Since $x^2>1$, we have $x^2-1>0$.` (`as`, `because`, `in view of`), `$x^2-1>0$, because $x^2>1$.` (`since`, `as`), `From $x^2>1$ we get $x^2-1>0$.`, `It follows from $x^2>1$ that $x^2-1>0$.` | two claims, first the reason. A reason in words (`because squaring keeps the order`) asserts nothing. `As $n\to\infty$, …` and `as $x$ increases` give no reason, and are not read as one |
+| `$x^2>1$, so that $x^2-1>0$.`, `$n^2$ is odd, and hence $n^2+1$ is even.` (`so`, `hence`, `thus`, `therefore`, `consequently`, `in particular`, each also with `and` and after a semicolon; `and moreover`, `and furthermore`; `which implies that`, `which shows that`, `which gives`, `implying that`, `and this shows that`), `$A$, whereas $B$.` (`while`) | two claims, each behind the front of the sentence (`If $x>1$, then …`, `For every $x\in A$, …`). The second one may not name an object that the first one introduces. `and hence` and `and thus` need no comma. Without one, `so that` is not read: it may be a condition (`such that`) |
+| `Since $x^2>1$, we have $x^2-1>0$.` (`as`, `because`, `in view of`), `$x^2-1>0$, because $x^2>1$.` (`since`, `as`), `From $x^2>1$ we get $x^2-1>0$.`, `It follows from $x^2>1$ that $x^2-1>0$.` | two claims, first the reason. A reason in words (`because squaring keeps the order`, `$\sqrt a=\sqrt b$ if and only if $a=b$, since the square root is injective`) asserts nothing. `As $n\to\infty$, …` and `as $x$ increases` give no reason, and are not read as one |
 | `For every $x>1$, because $x^2>1$, we have $x^2-1>0$.` | the same, each claim for every `$x>1$` |
 | `The inequality $x>1$ implies that $x^2>1$.` | `If $x>1$, then $x^2>1$.` |
 | `Then $x^2+1>0$ \cite[Thm.~2]{Smith}.`, `Then $P$ has a real zero (see \cite{Algebra, Roots}).`, `Then $x^2\ge0$, see \citep{Squares}.` | the statement. The citation credits its source, and the checker, the report and the web reader show the keys. The claim still needs a proof. A parenthesis that also has a mathematical condition has to be read |
@@ -12215,7 +12212,6 @@ Quantifiers:
 | `$A$ is open if and only if, for every $u\in A$, …`, `Suppose that, for every $x\in A$, …`, `If, for every $x\in A$, $φ$, then …`, `Suppose that, if $x\in A$, then $-x\in A$.` (`whenever`, `when`) | the same without the comma after the connective. `given $\varepsilon>0$` there is `for every $\varepsilon>0$` |
 | `If $f(x)\ge0$ for every $x\in A$, then $n$ is even.` | the phrase belongs to the condition alone, so the conclusion may not name its letter |
 | `For all $x$, we have $φ$.` | `$φ$ for all $x$`, where the text has said what `x` is |
-| `Whenever $n>3$, …`, `… if $n>3$`, after `Let $n$ be an integer.` | a condition on the integer `n` of the text. So is `for all $n>3$` in a claim. In an assumption and in a condition (`Suppose that $n^2>9$ for all $n>3$.`), these words bind the letter again |
 
 The order of the words is the order of the quantifiers, also behind a comma, in a condition and on
 a side of `if and only if`:
@@ -12229,21 +12225,6 @@ a side of `if and only if`:
 | `$\lvert f(x)\rvert\le M$ for some $M>0$ and all $x\in\mathbb{R}$.` | one `M` for all `x`. `… for all $x\in\mathbb{R}$ and some $M>0$` is not read |
 | `$a$ and $b$ are less than $k$ for some integer $k$.` | one `k` for both. `Each of $a$ and $b$ is less than $k$ for some integer $k$.` is not read: it can also mean one `k` for `a` and another for `b` |
 | `$x$ is not zero for every $x\in A$.`, `$x$ is not zero for some $x\in A$.` | refused: `not` can be about the statement or about all of it. Put the phrase in front (`For every $x\in A$, $x$ is not zero.`), or write `for any` (`$x$ is not zero for any $x\in A$.`), which is always about every `x` |
-
-A second statement that does not name the object of the first one says what it says alone:
-
-| written | read as |
-| --- | --- |
-| `Every $x\in A$ satisfies $x>0$, and $B$ is not empty.`, `Every element of $A$ is positive, but $B$ is not empty.` (`so`, `hence`, a semicolon) | two statements: `B` is not empty, also where `A` is empty |
-| `every $x\in A$ is positive and $n$ is even`, `$A$ is open and every $y\in B$ is negative`, `$A$ is open and there is $x\in A$ with $x>0$` | two statements, also without a comma |
-| `Every $x\in A$ is positive if $x>3$, and $B$ is empty.`, `Then all $x\in A$ satisfy $x>0$, and $B$ is empty.` | the phrase holds up to the last statement that names `x`, so the condition has it, and what is said of `B` does not |
-| `There is no $x\in A$ with $x>0$, and $B$ is empty.`, `There is $x\in A$ with $x>0$, or $B$ is empty.`, `No $x\in A$ satisfies $x>0$ or $B$ is empty.` | the second statement is no condition on `x`. A formula stays with its word: `satisfies $x>0$ and $n>3$` has two objects |
-| `There is no $x\in A$ such that $x>0$, $x<5$ and $x\ne1$, and $n>3$.` | after several conditions, too, the last statement is no condition on `x` if it does not name `x` |
-| `There is $x\in A$ such that $x>0$ if and only if $n>3$.`, `Every $x\in A$ satisfies $x>0$ if and only if $n>3$.` | the first statement is one side, and `n>3` the other |
-| `There is $x\in A$ such that $x>0$ and $B$ is not empty.` | after `such that` the conditions go on up to a comma: two conditions on `x` |
-| `For every $x\in A$ we have $x>0$, and $B$ is not empty.`, `For every $x\in A$ there is $y\in A$ with $y>x$, and $B$ is not empty.`, `for every $x\in A$ we have $x<0$ and $n>3$` | a phrase in front is about the whole sentence, in a claim, in an assumption and after `if`. On the second side of `if and only if`, the sentence gets a finding if its last statement does not name `x` |
-| `For every $x\in A$ we have $x>0$. Moreover, every $x\in B$ is negative.` | the second sentence binds `x` itself, and is not about the first `x` |
-| `Every $x\in A$ satisfies $x>0$, and $x_0>0$.`, `There is $x\in A$ with $x>0$, or $\bar x>0$.`, where `x_0` and `\bar x` have been introduced | the second statement is about another object: a name with an index or an accent that the article has introduced is a letter of its own. `x_2` of a vector or a sequence `x` is about `x` |
 
 Conditions after `such that` and `with`:
 
@@ -12518,7 +12499,7 @@ object if it names the object, and to the whole sentence if it names a letter th
 | written | read as |
 | --- | --- |
 | `There is a real number $N$ such that $\frac1n<1$ for $n\ge N$.` | the range is a part of the statement about `N` |
-| `Let $a$ be a real number. There is no real number $x$ with $x^2=a$ for $a<0$.` (`if`, `whenever`; also after `Let $a<1$.`) | `If $a<0$, then there is no real number $x$ with $x^2=a$.` |
+| `Let $a$ be a real number. There is no real number $x$ with $x^2=a$ for $a<0$.` (`if`, `whenever`; also after `Let $a<1$.`), `There is $x\in A$ such that $x>0$ if $n>1$.` | `If $a<0$, then there is no real number $x$ with $x^2=a$.`, `If $n>1$, then there is $x\in A$ such that $x>0$.` |
 | `No integer $n$ satisfies $n=2k+1$ and $n=2k$ for some integer $k$.` (`there is no integer $n$ such that …`) | the range introduces `k` for both formulas: `There is no integer $n$ such that for some integer $k$ we have $n=2k+1$ and $n=2k$.` |
 | `There is a real number $x$ such that $x>0$ if and only if $x<5$.` (`exactly when`; `with`, `satisfying`) | the equivalence is what is said of `x`: its second side names `x`, which only the existence introduces |
 
@@ -12718,11 +12699,11 @@ end:
 | --- | --- |
 | `A if B and C.`, `A whenever B, C, and D.` | all of them are conditions of `A` |
 | `A if B, and C.`, `A only if B, and C.`, `A if and only if B, and C.` | two statements. The second one is `C`: a new statement begins after a comma. So it does behind a range, `$f$ is positive for $x>0$ if $b>2$, and $f(0)=0$.`, and with `, but C`, `, while C` and `, whereas C`. In a definition, all of it is the condition: `$x$ is called good if B, and C.` |
-| `A, and B if C.` | `A`, and `If C, then B.` Also in an assumption and after `such that` |
+| `A, and B if C.` (`$x^2\ge0$, and $x^2>0$ if $x\ne0$.`), `A, and hence B if C.` | `A`, and `If C, then B.` Also in an assumption and after `such that`. Without the comma, `A and hence B if C.` is not read |
 | `A, B if C.`, `A, B if and only if C.` (`only if`, `unless`, `whenever`) | the same without the `and`: what stands behind `B` is about `B` |
 | `A, or B if C.` | both groupings say the same |
 | `Both A and B if C.`, `A and B hold if C.` | `both` and `hold` join `A` and `B`, so the condition is of both |
-| `A and B, if C.`, `A, and B, if C.`, `A, so B, if C.` | the comma does the same |
+| `A and B, if C.`, `A, and B, if C.`, `A, so B, if C.`, `A, and hence B, if C.` | the comma does the same |
 | `A or B, if and only if C.` | the first side is `A or B` |
 | `A if and only if B and C.`, `A if and only if B, C, and D.` | the second side is all of them |
 | `A if and only if B but C.` | the second side is `B and C` |
@@ -12793,9 +12774,20 @@ letter for this statement only:
 | `$φ$ if and only if $ψ$ for every $x\in A$.` | the phrase at the end belongs to the second side. If the first side names `x` too, it is about both |
 | `$n+a>c$ and every integer $n>a$ is even`, where nothing has introduced `n` | refused: the sentence uses `n` for two things |
 
-`there is … such that A and B` keeps both statements inside. A condition after them that does
-not name the object, as in `There is $x\in A$ such that $x>0$ if $n>1$.`, is a condition of the
-whole statement.
+A second statement that does not name the object of the first one says what it says alone:
+
+| written | read as |
+| --- | --- |
+| `Every $x\in A$ satisfies $x>0$, and $B$ is not empty.`, `Every element of $A$ is positive, but $B$ is not empty.` (`so`, `hence`, a semicolon) | two statements: `B` is not empty, also where `A` is empty |
+| `every $x\in A$ is positive and $n$ is even`, `$A$ is open and every $y\in B$ is negative`, `$A$ is open and there is $x\in A$ with $x>0$` | two statements, also without a comma |
+| `Every $x\in A$ is positive if $x>3$, and $B$ is empty.`, `Then all $x\in A$ satisfy $x>0$, and $B$ is empty.` | the phrase holds up to the last statement that names `x`, so the condition has it, and what is said of `B` does not |
+| `There is no $x\in A$ with $x>0$, and $B$ is empty.`, `There is $x\in A$ with $x>0$, or $B$ is empty.`, `No $x\in A$ satisfies $x>0$ or $B$ is empty.` | the second statement is no condition on `x`. A formula stays with its word: `satisfies $x>0$ and $n>3$` has two objects |
+| `There is no $x\in A$ such that $x>0$, $x<5$ and $x\ne1$, and $n>3$.` | after several conditions, too, the last statement is no condition on `x` if it does not name `x` |
+| `There is $x\in A$ such that $x>0$ if and only if $n>3$.`, `Every $x\in A$ satisfies $x>0$ if and only if $n>3$.` | the first statement is one side, and `n>3` the other |
+| `There is $x\in A$ such that $x>0$ and $B$ is not empty.` | after `such that` the conditions go on up to a comma: two conditions on `x` |
+| `For every $x\in A$ we have $x>0$, and $B$ is not empty.`, `For every $x\in A$ there is $y\in A$ with $y>x$, and $B$ is not empty.`, `for every $x\in A$ we have $x<0$ and $n>3$` | a phrase in front is about the whole sentence, in a claim, in an assumption and after `if`. On the second side of `if and only if`, the sentence gets a finding if its last statement does not name `x` |
+| `For every $x\in A$ we have $x>0$. Moreover, every $x\in B$ is negative.` | the second sentence binds `x` itself, and is not about the first `x` |
+| `Every $x\in A$ satisfies $x>0$, and $x_0>0$.`, `There is $x\in A$ with $x>0$, or $\bar x>0$.`, where `x_0` and `\bar x` have been introduced | the second statement is about another object: a name with an index or an accent that the article has introduced is a letter of its own. `x_2` of a vector or a sequence `x` is about `x` |
 
 `tests/NaturalWordings` has an example of each reading, `tests/NaturalStatements` of what stands in
 front of several statements and of several formulas in one display, `tests/NaturalRefused` of each
@@ -13112,6 +13104,7 @@ introduction says more than bounds, the words do not say whether this still hold
 | --- | --- | --- |
 | `Let $x>1$.`, `Let $x\in(1,2)$.`, `Let $x$ be a real number in $(1,2)$.`, `Let $x$ be a real number with $x^3>1$.` | `For every $x>0$ we have $x^2>0$.`, `We have $x^2>0$ for all $x>0$.` | for every real number `$x>0$` |
 | `Let $n$ be a positive integer.` | `For every $n\ge0$ we have $n+1>0$.` | for every integer `$n\ge0$` |
+| `Let $n$ be an integer.` | `Suppose that $n^2>9$ for all $n>3$.` | for every integer `$n>3$`: in an assumption and in a condition, too, the range binds the letter again |
 | `Let $x\in A$.`, `Let $n\in\{1,2,3\}$.`, `Let $n>3$ be an odd integer.` | `For every $x>0$ …`, `For every $n>0$ …` | refused: write `For every real number $x>0$ …`, `For every integer $n>0$ …` |
 | `Let $x>1$.` | `For $x>2$ we have …` | without `every`, one more condition |
 | `Let $a>0$. Let $b>a$.`, `Let $a>0$. Let $b$ be a real number. Suppose that $b>a$.` | `For every $a>1$ we have $b>1$.` | `If $a>1$, then $b>1$.`: another letter of the sentence is described with `a`, so `b` is still greater than this `a` |
@@ -13564,7 +13557,7 @@ Cases:
 | --- | --- |
 | `Assume now that $x<0$.` (`next`, `instead`, `conversely`, `otherwise`, `secondly`, `finally`, `on the other hand`) | another case: the hypothesis takes the place of the latest assumption (with what `further` added to it). `Assume first that …` is an assumption like any other, which the next case replaces |
 | `Suppose that $x>0$. On the other hand, suppose that $y>0$. Then …`, `Suppose first that $x>0$. Now suppose that $y>0$. Then …` | a finding: no statement stands between the two assumptions, and the words may mean both. Write `Suppose further that $y>0$.` if the first one still holds, and `Suppose instead that $y>0$.` for another case. After `instead`, `conversely` and `otherwise`, and where the second assumption excludes the first (`Suppose that $x>0$. Suppose now that $x\le0$.`), it is another case also without a statement between them |
-| `Let $x<0$.` about an `x` that is there, after `Suppose that $x\ge0$. …` | another case, if the condition stands in the place of the one before it: a bound in the place of a bound, a set in the place of a set, and any condition after `now`, `next` or `on the other hand`. A statement has to stand between the two: without one, the condition is added to the one before it, and after `on the other hand` the sentence gets a finding (below). After an assumption of another sort (`Suppose that $n$ is even. …. Let $n>2$.`) the words do not say whether it still holds: write `Suppose, in addition, that $n>2$.` or `Suppose now that $n>2$.` A condition on other letters is added |
+| `Let $x<0$.` about an `x` that is there, after `Suppose that $x\ge0$. …` | another case, if the condition stands in the place of the one before it: a bound in the place of a bound, a set in the place of a set, and any condition after `now`, `next` or `on the other hand`. A statement has to stand between the two: without one, the condition is added to the one before it, and after `on the other hand` the sentence gets a finding (the row above). After an assumption of another sort (`Suppose that $n$ is even. …. Let $n>2$.`) the words do not say whether it still holds: write `Suppose, in addition, that $n>2$.` or `Suppose now that $n>2$.` A condition on other letters is added |
 | `Let $x$ be a real number with $x>y$.` under a case, about an `x` that stood before the case | the new `x` ends with the case. After it, in `Suppose now that $y>0$. Then $x>0$.`, the words do not say which `x` they mean: the sentence gets a finding, and has to say what `x` is. After a contradiction, and under the next heading (`Case 2.`), the older `x` holds again |
 | `\item \emph{$x\ge0$.} …`, `\item \emph{Case 2: $x<0$ and $y>0$.} …`, `\item \textbf{Case (b): $n$ is even.} …`, `\item[\emph{Case $x\ge0$.}] …` | the heading of a case: a hypothesis of the sentences of its item of an `enumerate`, `itemize` or `description`. It ends with the item, so the sentence after the list (`In both cases, …`) is made without it |
 | `\textbf{Case 1.} Suppose that $x\ge0$. …`, `\emph{Case 2: $x<0$.} …`, `Case 3. …`, `(b) …`, `\textbf{Part (b).} …`, `\textbf{Step 2.} …`, `$(\Leftarrow)$ …` at the start of a paragraph | the heading of a part of the proof. It ends the assumptions made since the heading of the same kind before it, as the next `\item` does. `In both cases, …` in a paragraph after the last case ends the cases |
