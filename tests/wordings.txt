@@ -9476,19 +9476,19 @@ Let $F(x)=x^2$ for $x\in[0,1]$ and let $f(x)=2x$. Then $F$ is not a primitive of
 ~ Let $F(x)=x^2$ and let $f(x)=2x$. Then $F$ is not a primitive of $f$.
 
 Let $a>0$. The optimal constant is given by $c\coloneqq a+1$.
-! states what its value is the value of
+! no form reads its beginning
 
 Let $a>0$. The optimal constant is given by $c=a+1$.
-! states what its value is the value of
+! no form reads its beginning
 
 Let $a>0$. The optimal constant $c$ is given by the formula $c\coloneqq a+1$.
-! states what its value is the value of
+! says what $c$ is and something of it at once
 
 Let $a>0$. The constant, which is optimal, is given by \[c\coloneqq a+1.\]
 ! no form reads
 
 Let $a>0$. An upper bound is given by $c=a+1$.
-! states what its value is the value of
+! and none reads it with
 
 Let $a>0$. The function $f$ is given by $f(x)\coloneqq ax$. Then $f(1)=a$.
 = Let $a>0$. Define $f(x)\coloneqq ax$. Then $f(1)=a$.
