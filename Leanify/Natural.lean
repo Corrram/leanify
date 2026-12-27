@@ -4710,6 +4710,9 @@ def chainObject (c : Ctx) (o : Items) : Option Items := match o with
     let toks := ((bodyOf ts).filter fun t => ls.contains (symKey t)).foldl (fun (acc : List PTok) t => if acc.any (·.tok == t.tok) then acc else acc ++ [t]) []
     if toks.length != ls.length then none else
     let list := (toks.map fun t => [t]).intersperse [⟨.msym 44, p, true⟩]
+    -- (`Let $n>2$ be an integer that satisfies $k<n$ for all $k<n$.`: behind this range the bound would be a condition of the range, `objectCondition`)
+    if has [w!"if", w!"iff", w!"whenever", w!"when", w!"unless", w!"provided", w!"where", w!"or"] np || (List.range np.length).any fun i =>
+      [ph!"for all", ph!"for every", ph!"for each", ph!"for any", ph!"for some", ph!"for infinitely many"].any fun w => starts w (np.drop i) then none else
     some (say p ph!"let" ++ [fm p list.flatten] ++ say p ph!"be" ++ np ++ say p ph!"with" ++ [.mt ts])
   | _ => none
 
@@ -5272,7 +5275,11 @@ def objectCondition (o : Items) : Option (List Items) := do
   let p := posOf r
   -- (`such that, for every $u\in X$, …`)
   let r := match r with | i :: r' => if last == w!"that" && i.key == [44] then r' else r | [] => r
-  let subj? : Option Item := match a with | .mt ts :: .wd b _ :: _ => if b == w!"be" then some (match mapName ts with | some f => fm p f | none => .mt ts) else none | _ => none
+  -- (`Let $n>2$ be an integer that divides $m$ for all $m\in A$.`: the clause is about `$n$`)
+  let bare (ts : List PTok) : Item := match if isStatement ts then headLetters ts else [] with
+    | [v] => (match (bodyOf ts).find? fun t => symKey t == v with | some t => fm p [t] | none => .mt ts)
+    | _ => .mt ts
+  let subj? : Option Item := match a with | .mt ts :: .wd b _ :: _ => if b == w!"be" then some (match mapName ts with | some f => fm p f | none => bare ts) else none | _ => none
   let cond ← if w == ph!"such that" || w == ph!", such that" || w == ph!"for which" || w == ph!", for which" || last == w!"where" then some r
     else if last == w!"which" || last == w!"that" then
       (if r.head?.any (·.isIn verbWords) then subj?.map (· :: r) else none)
@@ -6662,6 +6669,9 @@ comma, `for any`, and the range of another statement (`$x$ is not zero and $y<k$
 def negatedRange (toks : List PTok) : Option Codes :=
   let starts' : List Codes := [[44], [59], [58], w!"if", w!"iff", w!"then", w!"that", w!"such", w!"where", w!"whenever", w!"when", w!"unless", w!"provided",
     w!"implies", w!"imply", w!"we", w!"there", w!"since", w!"because", w!"while", w!"whereas", w!"so", w!"hence"]
+  let is := items (sentenceBody toks)
+  -- (`Not every integer $n$ satisfies $n\le m$ for every integer $m$.`)
+  let ofSome : Bool := (List.range is.length).any fun k => [ph!"not every", ph!"not all"].any fun w => starts w (is.drop k)
   -- `no`: the statement has a `not`; `names`: it is `neither` or `none`, and the subject goes on
   let rec go : Bool → Bool → Items → Option Codes
     | _, _, [] => none
@@ -6670,13 +6680,17 @@ def negatedRange (toks : List PTok) : Option Codes :=
       else if i.isIn [w!"not", w!"cannot", w!"never"] then go (no || !r.head?.any (·.isIn [w!"exceed", w!"for"])) names r
       else if names && !i.isIn verbWords then go no names r
       else if i.key == w!"for" && no then
-        if r.head?.any (·.isIn [w!"every", w!"all", w!"each", w!"infinitely"]) then
+        if r.head?.any (·.isIn [w!"infinitely"]) then
+          some w!"`not` with `for infinitely many` after it can mean that this fails for infinitely many of them, or that it holds for finitely many alone: for the first, put the range in front (For infinitely many integers $k$, …)"
+        else if ofSome && r.head?.any (·.isIn [w!"every", w!"all", w!"each"]) then
+          some w!"`not every` with a range after the statement can mean that one object fails for all of the range, or that one object fails for some of it: write it with `there is` (There is an integer $n$ such that $n>m$ for some integer $m$, … for every integer $m$)"
+        else if r.head?.any (·.isIn [w!"every", w!"all", w!"each"]) then
           some w!"`not` with a range after it (`is not zero for every $x$`) can mean that this fails for each $x$, or that it does not hold for all of them: put the range first (For every $x$, …), or write `for any`"
         else if r.head?.any (·.isIn [w!"some"]) then
           some w!"`not` with `for some` after it (`is not zero for some $x$`) can mean that there is one $x$ for which this fails, or that there is none for which it holds: write `there is … $x$ such that …` or `there is no … $x$ such that …`"
         else go no false r
       else go (no && !i.isIn starts' && !(i.isIn [w!"and", w!"or", w!"but"] && startsClause r)) false r
-  go false false (items (sentenceBody toks))
+  go false false is
 
 /-- The words of a sentence as text, where they are words alone. -/
 def asText (is : Items) : Option Codes := is.foldl (fun acc i => acc.bind fun a => match i with
@@ -6768,12 +6782,25 @@ def unclearNegation (verbs : List Codes) (toks : List PTok) : Option Unclear :=
     let sides : Bool := (first.getLast?).any (·.isIn [w!"above", w!"below"]) && m.length == 1 && m.all (·.isIn [w!"above", w!"below"])
     let two := (asText (if sides then first.dropLast ++ m else m)).getD w!"B"
     let (one, two) := if (asText first).isNone || (asText m).isNone then (w!"A", w!"B") else (one, two)
-    let msg := w!"`not` may deny both words behind it or the first one alone: write " ++ (if disj then
-        w!"`" ++ verb ++ w!" neither " ++ one ++ w!" nor " ++ two ++ w!"`, or `not` with each of them (`" ++ verb ++ w!" not " ++ one ++ w!" or not " ++ two ++ w!"`)"
+    -- (`not empty, closed and bounded`: the words between the first and the last one)
+    let between := (asText (((is.take j).drop (start + first.length)).filter (·.key != [44]))).getD []
+    -- (`Every integer that is not even and positive …`)
+    let ofEvery : Bool := relative && has [w!"every", w!"each", w!"all", w!"any", w!"no"] (is.take v)
+    let msg := (if between.isEmpty then w!"`not` may deny both words behind it or the first one alone: " else w!"`not` may deny all the words behind it or the first one alone: ") ++
+      (if disj && plural && !relative then
+        w!"write a statement for each object, with `is neither " ++ one ++ w!" nor " ++ two ++ w!"` or with `is " ++ two ++ w!" or not " ++ one ++ w!"`"
+      else if disj then
+        w!"write `" ++ verb ++ w!" neither " ++ one ++ (if between.isEmpty then [] else w!" nor " ++ between) ++ w!" nor " ++ two ++ w!"`, or put the word that is denied last (`" ++
+          verb ++ [32] ++ (if between.isEmpty then [] else between ++ w!" or ") ++ two ++ w!" or not " ++ one ++ w!"`)"
+      else if !between.isEmpty then
+        w!"put the words that are not denied first (`" ++ between ++ w!", not " ++ one ++ w!" and " ++ two ++ w!"`), or write a sentence for each"
+      else if ofEvery then
+        w!"put the word that is not denied first (`that " ++ verb ++ [32] ++ two ++ w!" and not " ++ one ++ w!"`), or say it with `if` (If an integer $n$ is not both " ++ one ++
+          w!" and " ++ two ++ w!", then …)"
       -- (`$a$ and $b$ are not both zero and coprime` says something else)
-      else if plural then w!"a verb with each of them (`" ++ verb ++ w!" not " ++ one ++ w!" and " ++ verb ++ w!" " ++ two ++ w!"`, `" ++ verb ++ w!" not " ++ one ++ w!" and " ++ verb ++
+      else if plural then w!"write a verb with each of them (`" ++ verb ++ w!" not " ++ one ++ w!" and " ++ verb ++ [32] ++ two ++ w!"`, `" ++ verb ++ w!" not " ++ one ++ w!" and " ++ verb ++
         w!" not " ++ two ++ w!"`)"
-      else w!"`" ++ verb ++ w!" not both " ++ one ++ w!" and " ++ two ++ w!"`, or a verb with each of them (`" ++ verb ++ w!" not " ++ one ++ w!" and " ++ verb ++ w!" " ++ two ++ w!"`)")
+      else w!"write `" ++ verb ++ w!" not both " ++ one ++ w!" and " ++ two ++ w!"`, or a verb with each of them (`" ++ verb ++ w!" not " ++ one ++ w!" and " ++ verb ++ [32] ++ two ++ w!"`)")
     let sentence (s : Items) : List PTok := flat s ++ [period (posOf is)]
     some ⟨msg, [sentence (is.take j ++ is.drop (j + 1 + m.length)), sentence (is.take (v + 1) ++ is.drop (j + 1))]⟩
   (List.range is.length).findSome? at'
@@ -8443,9 +8470,19 @@ def allNamed (bound unread : List Codes) (is : Items) : Option Items := do
       else [fm p ((xs.intersperse [⟨.msym 44, p, true⟩]).flatten)]
   some (say p (if there then ph!"there are" else ph!"for some") ++ (if ints then say p ph!"integers" else []) ++ names ++ say p ph!"with" ++ [.mt ts] ++ more)
 
+/-- The letters of which the clause `is` says what they are before a condition on them: `x` of `every real number $x$ satisfies $y<x+1$`, `Let $x$ be a real number that satisfies …` and
+`$x$ is a real number that satisfies …`. A range behind the condition does not introduce them, `for all $y<x$`. -/
+def describedBefore (is : Items) : List Codes :=
+  let subject := is.takeWhile fun i => !i.isIn [w!"is", w!"are"]
+  let rest := is.drop subject.length
+  phraseLetters is ++ if rest.any (·.isIn [w!"that", w!"which", w!"satisfying", w!"with", w!"such"]) then
+    subject.flatMap fun i => match i with | .mt ts => (singles ts).getD [] | _ => [] else []
+
 /-- `for $i=1,\dots,n$`, `for every $i=1,\dots,n$`: `for all $i\in\{1,\dots,n\}$`. `$x_i\neq x_j$ for all $i\neq j$`: `for all $i$ and $j$ with
 $i\neq j$`, where the words introduce both letters. `for at least one $i$`: `for some $i$`. -/
 def indexStep (c : Ctx) (is : Items) : Step :=
+  -- (the letters that the sentence binds before its last clause, and those that this clause describes)
+  let before (is : Items) : List Codes := let cs := clausesOf is; lettersIn cs.dropLast.flatten ++ describedBefore (cs.getLast?.getD [])
   let rec go : Items → Items → Option Items
     | _, [] => none
     | acc, i :: rest =>
@@ -8458,9 +8495,7 @@ def indexStep (c : Ctx) (is : Items) : Step :=
           match rangeFormula ts with
           | some x => some (acc.reverse ++ say p out ++ [x] ++ more)
           | none =>
-            -- (the letters that the sentence binds before its last clause)
-            let before := (clausesOf acc.reverse).dropLast.flatten
-            match pairFormula (c.avoid ++ lettersIn before) ts with
+            match pairFormula (c.avoid ++ before acc.reverse) ts with
             | some (a, b, ends) =>
               -- (a letter that a sentence introduced which is not read is not one of this range, `$x<M$`)
               if !ends && (c.unread.contains (symKey a) || c.unread.contains (symKey b)) then none
@@ -8471,7 +8506,7 @@ def indexStep (c : Ctx) (is : Items) : Step :=
         | _ => if q == ph!"for at least one" then some (acc.reverse ++ say p out ++ r) else none
       -- (`there are $i<j$ with $x_i\ge x_j$`, `… for some $x_1<x_2$`)
       let named (_ : Unit) : Option Items := if !i.isIn [w!"there", w!"for"] then none else
-        (allNamed (c.avoid ++ lettersIn (clausesOf acc.reverse).dropLast.flatten) c.unread (i :: rest)).map (acc.reverse ++ ·)
+        (allNamed (c.avoid ++ before acc.reverse) c.unread (i :: rest)).map (acc.reverse ++ ·)
       match here.orElse named with
       | some r => some r
       | none => go (i :: acc) rest
@@ -8480,8 +8515,7 @@ def indexStep (c : Ctx) (is : Items) : Step :=
     let (a, _, r) ← cutLast [ph!", whenever", ph!"whenever"] is
     match r with
     | [.mt ts] =>
-      let before := (clausesOf a).dropLast.flatten
-      let _ ← pairFormula (c.avoid ++ lettersIn before) ts
+      let _ ← pairFormula (c.avoid ++ before a) ts
       some [a ++ say (posOf r) ph!"for all" ++ [.mt ts]]
     | _ => none : Option (List Items)).toList
   -- (`$x_i\ge0$, $i=1,\dots,n$.`)

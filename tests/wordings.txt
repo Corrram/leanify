@@ -4448,7 +4448,7 @@ Let $s>2$. For every real number $s$ we have $s\ge0$ or $s\le-1$ and $s\le-2$.
 ! `and` and `or` without a comma
 
 Let $s>2$. For every real number $s$ we have $s\ge0$ or $s\le1$ if and only if $s\ge2$ or $s\le3$.
-! the equivalence may be about
+! may be about the last statement alone or about the whole alternative
 
 Let $s>2$. For every real number $s$ there is a real number $t$ such that $t>s$, and $t>0$.
 = Let $s>2$. For every real number $r$ there is a real number $t$ such that $t>r$ and $t>0$.
@@ -6649,7 +6649,7 @@ Let $A$ be a set of real numbers. Suppose that $A$ is not empty and bounded abov
 ! write `is not both empty and bounded above`, or a verb with each of them
 
 Let $n$ be an integer. If $n$ is not even or positive, then $n\ne2$.
-! write `is neither even nor positive`, or `not` with each of them
+! write `is neither even nor positive`, or put the word that is denied last (`is positive or not even`)
 
 Let $n$ be an integer that is not even and positive. Then $n\ne2$.
 ! `not` may deny both words behind it or the first one alone
@@ -10601,3 +10601,178 @@ Let $X$ be a topological space. Then a subset of $X$ is open if and only if it i
 \begin{theorem}Then (a) $x^2\ge0$ for all $x$; (b) if $x>1$, then $x^2>1$.\end{theorem}
 = \begin{theorem}For all $x$ we have $x^2\ge0$. If $x>1$, then $x^2>1$.\end{theorem}
 
+# A letter of the sentence again behind `for all`, conditions beside each other, and ranges over all numbers
+
+Every integer $n>2$ satisfies $k+2\le2n$ for all $k<n$.
+= For every integer $n>2$ we have $k+2\le2n$ for every integer $k<n$.
+
+Every real number $x>0$ satisfies $y<x+1$ for all $y<x$.
+= For every real number $x>0$ we have $y<x+1$ for every real number $y<x$.
+
+Every real number $x$ satisfies $x+y>0$ for all $y>x$.
+= For every real number $x$ we have $x+y>0$ for every real number $y>x$.
+
+Every real number $x>0$ satisfies $x<y$ for all $y>x$ and $x<2z$ for all $z>x$.
+= For every real number $x>0$ we have $x<y$ for all $y>x$. For every real number $x>0$ we have $x<2z$ for all $z>x$.
+
+Every real number $x>0$ satisfies $x<y$ for all $y>x$, and $x<2z$ for all $z>x$.
+= For every real number $x>0$ we have $x<y$ for all $y>x$. For every real number $x>0$ we have $x<2z$ for all $z>x$.
+
+Every real number $x>0$ satisfies $x<y$ for all $y>x$ and $x<2$.
+! names no letter of the range before it
+
+Let $x$ be a real number that satisfies $y<x+1$ for all $y<x$. Then $x>0$.
+= Let $x$ be a real number such that $y<x+1$ for every real number $y<x$. Then $x>0$.
+
+Let $x>0$ be a real number that satisfies $y<x+1$ for all $y<x$. Then $x<5$.
+= Let $x$ be a real number with $x>0$. Suppose that $y<x+1$ for every real number $y<x$. Then $x<5$.
+
+Let $x>0$ be a real number for which $x<y$ for every $y\in\{3,4\}$. Then $x<5$.
+= Let $x>0$ be a real number. Suppose that $x<y$ for every $y\in\{3,4\}$. Then $x<5$.
+
+Let $x>0$ be a real number that is smaller than $y$ for every $y\in\{3,4\}$. Then $x<5$.
+= Let $x>0$ be a real number. Suppose that $x<y$ for every $y\in\{3,4\}$. Then $x<5$.
+
+If $x>0$ is a real number that satisfies $x<y$ for every $y\in\{3,4\}$, then $x<5$.
+= Let $x>0$ be a real number. If $x<y$ for every $y\in\{3,4\}$, then $x<5$.
+
+For every real number $x>0$ that satisfies $x<y$ for every $y\in\{3,4\}$ we have $x<5$.
+= Let $x>0$ be a real number. Suppose that $x<y$ for every $y\in\{3,4\}$. Then $x<5$.
+
+For every real number $x>0$ satisfying $x<y$ for every $y\in\{3,4\}$, we have $x<5$.
+= Let $x>0$ be a real number. Suppose that $x<y$ for every $y\in\{3,4\}$. Then $x<5$.
+
+Let $x>0$ be a real number for which $x<3$ if $x>1$. Then $x<5$.
+= Let $x>0$ be a real number. Suppose that $x<3$ if $x>1$. Then $x<5$.
+
+Let $n>2$ be an integer that divides $m$ for all $m\in\{12,24\}$. Then $n<20$.
+= Let $n>2$ be an integer. Suppose that $n$ divides $m$ for all $m\in\{12,24\}$. Then $n<20$.
+
+Let $n$ be an integer. Then there is an integer $k$ such that $k>0$ and $n=2k$ if and only if $n$ is even and positive.
+= Let $n$ be an integer. Then there is an integer $k$ such that $k>0$ and $n=2k$, if and only if $n$ is even and positive.
+
+Let $n$ be an integer. Then there is an integer $k$ with $k>0$ and $n=2k$ if and only if $n>0$.
+= Let $n$ be an integer. Then there is an integer $k$ with $k>0$ and $n=2k$, if and only if $n>0$.
+
+Let $a$ and $b$ be real numbers. Then there is a real number $x$ satisfying $x>a$ and $x<b$ only if $a<b$.
+= Let $a$ and $b$ be real numbers. If there is a real number $x$ such that $x>a$ and $x<b$, then $a<b$.
+
+Let $a$ and $b$ be real numbers. Then there is a real number $x$ such that $x>a$ and $b>0$ if and only if $b>0$.
+! the equivalence may be about the last statement alone or about both
+
+Let $a$ be a real number. If there is a real number $x$ such that $x^2=a$ and $x>0$ if and only if $a>0$, then $a\ge0$.
+! write an assumption of its own, with the existence at its end
+
+Let $a$ be a real number. If there is a real number $x$ such that $x^2=a$ if and only if $a\ge0$, then $a\ge0$.
+! write an assumption of its own, with the existence at its end
+
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Suppose that $f(x)=1$ whenever $x\ge0$ and $f(x)=0$ whenever $x<0$. Then $f(1)=1$.
+= Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Suppose that $f(x)=1$ whenever $x\ge0$. Suppose that $f(x)=0$ whenever $x<0$. Then $f(1)=1$.
+
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Suppose that $f(x)=1$ if $x\ge0$ and $f(x)=0$ if $x<0$. Then $f(1)=1$.
+= Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Suppose that $f(x)=1$ whenever $x\ge0$. Suppose that $f(x)=0$ whenever $x<0$. Then $f(1)=1$.
+
+Then $|x|=x$ if $x\ge0$ and $|x|=-x$ if $x\le0$.
+= For every real number $x\ge0$ we have $|x|=x$. For every real number $x\le0$ we have $|x|=-x$.
+
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function and let $a$ be a real number. Suppose that $f(x)=1$ whenever $x\ge0$ and $f(x)=0$ if and only if $a>0$. Then $f(1)=1$.
+! what stands after `and` may go on with the condition before it or be a statement of its own
+
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Suppose that $f(x)=1$ whenever $x\ge0$ and $f(x)=0$ for all $x<0$. Then $f(1)=1$.
+! what stands after `and` may go on with the condition before it or be a statement of its own
+
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Suppose that $f(x)=1$ whenever $x\ge0$ and $f(y)=0$ for all $y<0$. Then $f(1)=1$.
+! what stands after `and` may go on with the condition before it or be a statement of its own
+
+A set $A$ of real numbers is called \emph{tame} if $x>1$ for some $x\in A$ and $A$ is bounded. Then $[0,2]$ is tame.
+= A set $A$ of real numbers is called \emph{tame} if $x>1$ for some $x\in A$, and $A$ is bounded. Then $[0,2]$ is tame.
+
+Let $A$ be a set of real numbers. We say that $A$ is \emph{tame} if $x>0$ for all $x\in A$ and $A$ is finite. Then $\{1,2\}$ is tame.
+= Let $A$ be a set of real numbers. We say that $A$ is \emph{tame} if $x>0$ for all $x\in A$, and $A$ is finite. Then $\{1,2\}$ is tame.
+
+Let $f(x)=e^x$. For every real number $x$ we have $f(x)>0$, and $f$ is continuous.
+= Let $f(x)=e^x$. If $x$ is a real number, then $f(x)>0$ and $f$ is continuous.
+
+Let $f(x)=e^x$. For all $x\in\mathbb{R}$ we have $f(x)>0$ and $f$ is increasing.
+= Let $f(x)=e^x$. If $x$ is a real number, then $f(x)>0$ and $f$ is increasing.
+
+Let $f(x)=x^3$. For all real numbers $x$ and $y$ with $x<y$ we have $f(x)<f(y)$, and $f$ is continuous.
+= Let $f(x)=x^3$. If $x$ and $y$ are real numbers with $x<y$, then $f(x)<f(y)$ and $f$ is continuous.
+
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Suppose that for every real number $x$ we have $f(x)>0$ and $f$ is continuous. Then $f(1)>0$.
+~ Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Suppose that $f(x)>0$ for every real number $x$. Then $f(1)>0$.
+
+Let $f(x)=x^3$. For every real number $x>0$ we have $f(x)>0$, and $f$ is increasing.
+! one of the statements under it does not name $x$
+
+Let $n$ be a positive integer and let $N=2n$. Then $N>0$ for every positive integer $n$.
+= Let $n$ be a positive integer and let $N=2n$. For every positive integer $n$ we have $N>0$.
+
+Let $x$ be a real number and let $y=x^2$. Then $y\ge0$ for all real numbers $x$.
+= Let $x$ be a real number and let $y=x^2$. For all real numbers $x$ we have $y\ge0$.
+
+Let $x$ be a real number and let $y=x+1$. Then $y>x$ for all real numbers $x$.
+! binds $x$ again
+
+Let $n>5$ be an integer and let $N=2n$. Then $N>10$ for every positive integer $n$.
+! binds $n$ again
+
+Let $n$ be a positive integer, let $m>n$ be an integer and let $N=2n$. Then $N>m$ for every positive integer $n$.
+! binds $n$ again
+
+Let $n$ be a positive integer and let $N=2n$. If $N>4$, then $N>3$ for every positive integer $n$.
+! binds $n$ again
+
+Let $p>0$. Then \[ x^p\le1 \qquad(0\le x\le1,\ p\ge1). \]
+= Let $p>0$. If $p\ge1$, then $x^p\le1$ for all $x\in[0,1]$.
+
+Let $p>0$. Then \[ x^p\le1 \qquad(0\le x\le1,\ p\ge1) \] and $p>0$.
+! names no letter of the range before it
+
+Let $a>0$. Then \[ a^x>0 \qquad(x\in\mathbb{R},\ a\ne1). \]
+= Let $a>0$. If $a\ne1$, then $a^x>0$ for every real number $x$.
+
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Suppose that \[ f(x)<f(y),\qquad x<y. \] Then $f(0)<f(1)$.
+= Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Suppose that $f(x)<f(y)$ for all $x<y$. Then $f(0)<f(1)$.
+
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Suppose that \[ f(x)=1,\quad f(-x)=2,\qquad x\ge0. \] Then $f(1)=1$.
+= Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Suppose that $f(x)=1$ and $f(-x)=2$ for all $x\ge0$. Then $f(1)=1$.
+
+Let $f$ and $g$ be functions. If \[ f(x)\ge0,\quad g(x)\ge0,\qquad x\ge0, \] then $f(1)\ge0$.
+= Let $f$ and $g$ be functions. If $f(x)\ge0$ and $g(x)\ge0$ for all $x\ge0$, then $f(1)\ge0$.
+
+If \[ x+y=1,\quad xy=0,\qquad x\ge0, \] then $x\le1$.
+= If \[ x+y=1,\quad xy=0,\quad x\ge0, \] then $x\le1$.
+
+Let $a$ be a real number. If \[ ax=1,\quad a+x=2,\qquad x\ge0, \] then $a>0$.
+= Let $a$ be a real number. If \[ ax=1,\quad a+x=2,\quad x\ge0, \] then $a>0$.
+
+Then \[ |x|\ge0,\quad x^2\ge0,\qquad x\ge0. \]
+= Then $|x|\ge0$ and $x^2\ge0$ for all $x\ge0$.
+
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Suppose that $f(x)\ge0$ for $x<0$ or $x>1$. Then $f(2)\ge0$.
+! write `whenever` for every case
+
+Let $x$ and $y$ be real numbers. Then $x=0$ or $y=0$ only if $xy=0$.
+! write `either` if it is about both
+
+Let $x$ and $y$ be real numbers. Then either $x=0$ or $y=0$ only if $xy=0$.
+= Let $x$ and $y$ be real numbers. If $x=0$ or $y=0$, then $xy=0$.
+
+Let $x$ be a real number. Suppose that either $x=-2$ or $x>0$ and $x<1$. Then $x<2$.
+! or write `both` before the two that belong together
+
+Every integer that is not even and positive is at least $1$.
+! `that is positive and not even`
+
+Every integer that is positive and not even is at least $1$.
+= Let $n$ be a positive integer that is not even. Then $n\ge1$.
+
+Let $A$ be a set of real numbers that is not empty, closed and bounded. Then $A$ is closed.
+! put the words that are not denied first (`closed, not empty and bounded`)
+
+Not every integer $n$ satisfies $n\le m$ for every integer $m$.
+! write it with `there is`
+
+Let $n$ be a positive integer. Then $n$ does not divide $k$ for infinitely many integers $k$.
+! put the range in front (For infinitely many integers $k$, …)

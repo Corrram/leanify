@@ -787,7 +787,8 @@ all of them, `for every $x\in A$, $x$ is positive if and only if $2x$ is positiv
 def everyFront (e : Env) (is : Items) : Option Items := do
   let (front, body, l) ← everyParts e is
   let later := (is.dropWhile fun i => !i.isIn verbWords) |>.drop 1 |>.dropWhile fun i => !i.isIn (enders.filter (· != [44]))
-  if !(freeIn e later).contains l then none
+  -- (in `for all $y>x$` the letter is that of the phrase)
+  if !(freeIn (e.with [l]) later).contains l then none
   let states : Bool := match body with | .mt ts :: _ => isStatement ts | _ => false
   some (front ++ say (posOf is) (if states then ph!"we have" else ph!",") ++ body)
 
@@ -948,7 +949,7 @@ def unclearDisplay : Codes :=
   w!"the display puts statements together that the words of the sentence group in another way: put the condition first (If $C$, then $A$ if and only if $B$), or write two sentences"
 
 def unclearMix : Codes :=
-  w!"`and` and `or` without a comma between them can be grouped in two ways: put a comma where the outer one joins ($A$, or $B$ and $C$), or write `either … or` or `both … and`"
+  w!"`and` and `or` without a comma between them can be grouped in two ways: put a comma where the outer one joins ($A$, or $B$ and $C$; either $A$ or $B$, and $C$), or write `both` before the two that belong together ($A$ or both $B$ and $C$)"
 /-- `A, B and C, or D`. -/
 def unclearInner : Codes :=
   w!"a list beside another word can be grouped in more than one way: in `$A$, $B$ and $C$, or $D$`, the list `$A$, $B$ and $C$` is one part, or `$A$`, `$B$ and $C$` and `$D$` are three. " ++
@@ -964,6 +965,13 @@ def unclearElse : Codes :=
   w!"what stands after `, or` may go on with the condition before it, or be an alternative of the whole statement: drop the comma ($A$ if $B$ or $C$), or put the alternative first ($C$, or $A$ if $B$)"
 def unclearBehind : Codes :=
   w!"what stands behind a condition between commas may go on with the condition, or be a statement of its own: put the condition first (If $B$ and $C$, then $A$), or drop the comma before it ($A$ if $B$, and $C$)"
+/-- `If there is an integer $k$ such that $n=2k$ if and only if $n>3$, then …`. -/
+def unclearExistence : Codes :=
+  w!"the equivalence may be a part of what `there is` says of the object, or have the whole existence as one side: write an assumption of its own, with the existence at its end (Suppose that $C$ if and only if there is …)"
+
+/-- `A or B only if C`, `A or B if and only if C`. -/
+def unclearOrLink : Codes :=
+  w!"the link at the end may be about the last statement alone or about the whole alternative: write `either` if it is about both (either $A$ or $B$ only if $C$, either $A$ or $B$ if and only if $C$), or write two sentences"
 def unclearEnd : Codes :=
   w!"the link at the end may be about the last statement alone or about the whole alternative: write `either` if it is about all of it (either $A$ or $B$ if and only if $C$)"
 def unclearMany : Codes :=
@@ -1229,7 +1237,7 @@ def linkedCondition (is : Items) : Option Items := do
   if has [w!"if", w!"when", w!"whenever", w!"unless"] h then some h else none
 
 /-- The findings about the grouping of statements around a link. -/
-def linkFindings : List Codes := [unclearIff, unclearOnly, unclearBoth]
+def linkFindings : List Codes := [unclearIff, unclearOnly, unclearBoth, unclearOrLink]
 
 /-- Whether a statement behind `, with` follows a condition, `$A$ if $C$, with $B$ if $D$`. `inside`: what stands before `rs` is a part of a condition. -/
 def withBehind : Bool → List Run → Bool
@@ -1659,7 +1667,8 @@ def runs : Nat → Env → Op → Bool → Items → R (List Run)
         if !e.lenient then
           match (do eval f { e.inside with skeleton := true } .inner (← settle e rs) : R Got) with
           | .error (.unclear msg) => if linkFindings.contains msg then unclear msg
-          | _ => pure ()
+          -- (`If there is an integer $k$ such that $n=2k$ if and only if $n>3$, then …`: the forms put the equivalence under `such that`)
+          | _ => if (rs.head?.map (·.fronts)).any (·.any (·.kind == .exist)) && (rs.drop 1).any (·.op == .iff) then unclear unclearExistence
       | .error _ => pure ()
     if let some (neg, h, t) ← condFront is then
       let s ← hypo f e (Natural.withoutAsWell h)
@@ -1790,7 +1799,25 @@ def scan : Nat → Env → Items → Items → R (Items × Option Scope × Optio
       if !e.lenient then checkDrawn h
       let rs ← settle e (← runs f e.inside .and false h)
       let new := newIn e rs
+      -- (`$f(x)=1$ whenever $x\ge0$ and $f(x)=0$ for all $x<0$`, `… and $f(y)=0$ for all $y<0$`: the last statement with its range may stand beside the first one, or be a
+      -- part of the condition)
+      if let [b, c] := rs then
+        let own := newIn e [b]
+        if !e.lenient && !c.comma && c.tail.any (fun t => t.kind == .all && (meet t.own (b.names e) || (!own.isEmpty && !meet own (c.names e)))) then unclear unclearLinks
       if new.isEmpty then return (cur, none, some (.cond, comma, r))
+      let behind := r.drop h.length
+      let iffBehind := (after iffWords behind).isSome
+      -- (`$f(x)=1$ whenever $x\ge0$ and $f(x)=0$ if and only if $a>0$`, as with letters in force)
+      if !e.lenient && rs.length > 1 && (iffBehind || (after [ph!"only if", ph!"only when"] behind).isSome) then unclear unclearLinks
+      -- (`$f(x)=1$ whenever $x\ge0$ and $f(x)=0$ whenever $x<0$`: two statements, as with letters in force, `combine`)
+      let (h, rs, new) : Items × List Run × List Codes := match rs with
+        | [b, c] =>
+          let own := newIn e [b]
+          if !own.isEmpty && b.fronts.isEmpty && b.tail.isNone && b.done.isNone && b.group.isEmpty && c.op == .and && !c.drawn &&
+              (h[b.body.length]?).any (·.key == w!"and") && !iffBehind && (after conditionWords behind).isSome then
+            (h.take b.body.length, [b], own)
+          else (h, rs, new)
+        | _ => (h, rs, new)
       let s ← hypoNew f e h rs new
       return (cur, some s, ← next (r.drop h.length))
     | some (op, comma, r) =>
@@ -1944,6 +1971,8 @@ def spans : Nat → Env → Place → List Run → R (List Run)
     let t := r.tail.getD default
     let start := match (List.range i).reverse.find? fun j => (rs[j]?).any (·.closed) with | some j => j + 1 | none => 0
     if t.own.isEmpty && i > start && r.weight == 1 && !e.lenient then unclear unclearCond
+    -- (`Every real number $x>0$ satisfies $x<y$ for all $y>x$ and $x<2z$ for all $z>x$.`: the `x` of the second range is the one of the subject before it)
+    if !e.lenient && (rs.take i).any fun s => meet s.again (t.uses.filter t.own.contains) then unclear unclearReach
     let first (p : Run → Bool) : Option Nat := (List.range (i + 1)).find? fun j => j ≥ start && (t.own.isEmpty && j == i || (rs[j]?).any p)
     -- (`$f(0)=1$, $\int_0^1f(x)\,dx=1$, and $f(x)\ge0$ for all $x\ge0$`: the second one has an `x` of its own)
     let some k := (first fun s => t.own.any (s.leaves e)) <|> (first fun s => meet (s.names e) t.own) | unread
@@ -2179,7 +2208,9 @@ def eval : Nat → Env → Place → List Run → R Got
       -- (`there is $x$ such that A and B if C`: a condition of `B`, or of the existence. `A or B if C`: of both)
       if last == .exist && !e.lenient && !under.isEmpty && (rest[n]?).any (fun s => s.op.isLink && !s.comma) then
         let op := ((rest[n]?).map (·.op)).getD .cond
-        if !((op == .cond || op == .unless) && under.all fun s => s.op == .or || (s.op == .list && s.lastOp != some .and)) then
+        -- (`there is $k$ such that $k>0$ and $n=2k$ if and only if $n$ is even and positive`: the second side does not name the object, and all that stands before it is about the object)
+        let side := (op == .iff || op == .only) && under.all fun s => ownIn [s]
+        if !(side || (op == .cond || op == .unless) && under.all fun s => s.op == .or || (s.op == .list && s.lastOp != some .and)) then
           unclear (if op == .iff then unclearIff else if op == .only then unclearOnly else if under.any (·.op == .list) then unclearList else unclearCond)
       -- (`A if and only if for every $x\in S$ we have B and C`, where `C` does not name `x`)
       if last == .all && i > 0 && !e.lenient && under.any (fun s => s.weight == 1 && s.op == .and && !ownIn [s] && s.fronts.isEmpty) then unclear unclearPhrase
@@ -2351,7 +2382,8 @@ def combine : Nat → Env → Place → List Run → R Got
             -- say whether the equivalence is about both)
             if pl != .inner && l.length == 2 && r.length == 1 && js == [.and] && !e.reworded && equalityPair (at' 0) (at' 1) then do
               pure (joinAll .and [← inner (l.take 1), link op (← inner (l.drop 1)) (← inner r)])
-            else unclear unclearIff
+            else unclear (if js == [.or] then unclearOrLink else unclearIff)
+          | .only, [.or] => unclear unclearOrLink
           | .only, _ => unclear unclearOnly
           | .implies, _ => unclear unclearBoth
           | _, _ => unclear unclearCond
