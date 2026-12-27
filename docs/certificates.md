@@ -42,13 +42,13 @@ So a definition without a proof `J.definedI` (or with `sorry` in it) does not st
 certificate: the axiom `NS.Assumed.wellDefinedI` stands for the proof, as
 `NS.Quoted.claimK` stands for a quoted result. The certificate then holds *given* that
 these definitions are well defined. The build names them (`3 definitions are assumed to
-be well defined: 6 (R), …`), the summary counts them apart (`33 definitions well
+be well defined: 6 (R), …`), the summary and the reports count them apart (`33 definitions well
 defined, 3 assumed to be`), and in `article.leanify.json` their `justification` is the
 axiom. An article is fully certified when no definition is assumed.
 
 ### What a verified claim does not say
 
-Three things are reported next to the status of a claim, because a proof without
+Four things are reported next to the status of a claim, because a proof without
 `sorry` does not show them.
 
 **The claim is the claim of the text.** A claim is read with the variables and
@@ -75,6 +75,11 @@ unread sentence of the running text states is not in the claims. The common ones
 convention about all objects of a kind (`Throughout, all groups are finite.`), at each result that
 introduces such an object without the words, and an assumption about a letter that the text has
 introduced (`Assume that $c$ is a wibble.`). State them in each result.
+
+**No words are passed over.** A claim is made without the words that state nothing a claim can say, such
+as a reason in words or an informal statement before `that is`. The report lists them at the
+result, and the summary has their number
+([Words that no claim says](writing.md#words-that-no-claim-says)).
 
 **The hypotheses can hold.** A statement `for every x with P(x), Q(x)` is true
 if no `x` has `P`: a mistyped hypothesis (`$0<x<0$`) makes every conclusion

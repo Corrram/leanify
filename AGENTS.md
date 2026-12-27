@@ -21,7 +21,7 @@ mathematical English, and compiles every definition and claim into a Lean
 statement over Mathlib. The statements are the compilation of exactly that source,
 by one fixed Lean function, and the source is pinned by its hash. A printed proof
 is compiled sentence by sentence: each step is a claim that may use only the
-results it cites.
+steps before it and the results that its proof has cited so far.
 
 For an author, Leanify is three steps:
 
@@ -52,9 +52,10 @@ a change may not weaken one of them:
   grammar and the vocabulary, it is printed (`\leanifyreadings`, the reports), and
   it is the reading of the pinned source. The compiler is run by Lean's evaluator;
   `leanify audit` has the kernel evaluate it too.
-* **The proofs are the paper's.** A step may use only what its sentence cites, and
-  the report says whether one fixed tactic closes it (`leanify_step`) or a longer
-  Lean argument was needed that the paper does not print.
+* **The proofs are the paper's.** A step may use only the steps before it and the
+  results that its proof has cited so far, and the report says whether one fixed
+  tactic closes it (`leanify_step`) or a longer Lean argument was needed that the
+  paper does not print.
 * **Nothing is true for an empty reason.** The hypotheses of every claim are asked
   to hold together (`satisfiableK`), except those a proof makes in order to refute
   them. A result is marked *derived* only if all of this holds for it.
