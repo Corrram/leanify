@@ -208,7 +208,8 @@ The author compares the readings with the text, so two constants whose types hav
 common case (`α → α → Prop` and `α → β → Prop`) have different names, unless they are one
 notion. `lake exe glossary --names` checks it: it prints every constant with signs as
 arguments, and also finds an argument that the reading leaves out, or that a sign beside
-it takes apart.
+it takes apart (`#1\,#1^{-1}` at a product without its parentheses), and a constant whose
+power reads as another term (`\mathbb{E}T_{n}^{2}`).
 
 ## An interval as a type
 

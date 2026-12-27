@@ -395,6 +395,8 @@ structure Origin where
   words : List Codes := []
   isSet : Bool := false
   inside : Option MT := none
+  /-- What the text says of the letter: the words of its noun phrase with the conditions, and those of later sentences. -/
+  said : List Codes := []
   deriving Inhabited, Lean.ToExpr
 
 /-- What holds in a result or a proof in front of an item of a list: it holds again for the next item and behind the list. And what holds at the end of
@@ -484,7 +486,7 @@ structure St where
   these are variables that the sentence uses. -/
   sentWords : List Codes := []
   /-- The letters of ranges of this sentence that stand behind words that name them and say which object a statement is about (`Compose.rangesBehind`). -/
-  rangesBehind : List Codes := []
+  rangesBehind : List (Codes × Bool) := []
   /-- The types built from the types of the article (the relations on a type, the maps between
   two, the subsets) at which the entries of the vocabulary for every type are read
   (`Elab.ensureSetOf`). -/
@@ -4884,6 +4886,32 @@ def originOf (st : St) (k : Codes) : Option Origin :=
 def noteOrigin (vs : List Codes) (o : Option Origin) : M Unit := modify fun st =>
   { st with origins := (match o with | some o => vs.map fun v => (st.curEnv, v, o) | none => []) ++ (st.origins.filter fun e => !(e.1 == st.curEnv && vs.contains e.2.1)) }
 
+/-- Notes that the text says the words `s` of the letter `k`. -/
+def noteSaid (k s : Codes) : M Unit := modify fun st =>
+  if k.isEmpty || s.isEmpty then st else
+  { st with origins := st.origins.map fun (e, n, o) =>
+      if n == k && (e == st.curEnv || st.curProved == some e) && !o.said.contains s then (e, n, { o with said := s :: o.said }) else (e, n, o) }
+
+/-- Whether the words `s` stand in the text `t`, and not behind an adverb that belongs to them (`dense` in `nowhere dense`, `closed` in `locally closed`). -/
+def hasWords (t s : Codes) : Bool :=
+  let t := 32 :: t ++ [32]
+  let s := 32 :: s ++ [32]
+  (List.range t.length).any fun i => s.isPrefixOf (t.drop i) && ![w!"ly", w!"where", w!" non"].any (·.isSuffixOf (t.take i))
+
+/-- Whether the text says the words `s` also of the set into which it has put an object. Then they are meant in the structure around that set:
+`If $A$ is bounded above and $B\subseteq A$, then $B$ is bounded above.` -/
+def saidAround (st : St) (o : Origin) (s : Codes) : Bool :=
+  match o.inside with
+  | some (.id n) => !s.isEmpty && (originOf st n).any fun o' => o'.said.any (hasWords · s)
+  | _ => false
+
+/-- Whether a compact set of objects of the type `t` is closed: of numbers, and of points of `\mathbb{R}^n`. -/
+def compactIsClosed (st : St) (t : Ty) : Bool :=
+  match t with
+  | .real => true
+  | .base k => (st.vocab.types[k]?).any [w!"\\mathrm{Vec}", w!"\\mathbb{C}"].contains
+  | _ => false
+
 /-- Where a set lies that the article defines by the formula, and what it is: in `[0,1]` for `\{x\in[0,1]:…\}`; a closed interval for `[0,1]`. -/
 def originOfSet : MT → Option Origin
   | .setOf _ d _ => some { isSet := true, inside := some d }
@@ -4939,6 +4967,8 @@ structure Around where
   interval : Bool := false
   /-- it consists of integers or of rational numbers -/
   scattered : Bool := false
+  /-- the words `compact`, `closed` and `open` that the text says of it, but not where it introduces it: `Suppose that $K$ is compact.` -/
+  later : List Codes := []
   /-- it is dense in the line -/
   dense : Bool := false
   /-- it is a structure of its own, as a subgroup is -/
@@ -4975,8 +5005,9 @@ def aroundOf (st : St) (t : Ty) : Nat → Origin → Option Around
             let ws := o'.words
             some { a with
               vertices := (t == .real && said ws vertexWords) || up.any (·.vertices)
-              closed := said ws [w!"closed"] || (t == .real && said ws [w!"compact"]) || up.any fun u => u.scattered && u.closed
+              closed := said ws [w!"closed"] || (compactIsClosed st t && said ws [w!"compact"]) || up.any fun u => u.scattered && u.closed
               opened := said ws [w!"open"]
+              later := [w!"compact", w!"closed", w!"open"].filter fun w => (w != w!"compact" || compactIsClosed st t) && !ws.contains w && o'.said.any (hasWords · w)
               interval := said ws [w!"interval"]
               scattered := up.any (·.scattered)
               own := t.bound && ws.any fun w => (w!"sub").isPrefixOf w && w != w!"subset" && w != w!"subsets" }
@@ -5072,9 +5103,15 @@ def aroundText (real : Bool) (whole x : Codes) (a : Around) (s : Codes) : Codes 
   else
     let sort (l : Codes) : Codes := if real then w!"set " ++ m l ++ w!" of real numbers" else w!"subset " ++ m l ++ w!" of " ++ m whole
     let inside : Codes := w!" with " ++ m (letter ++ w!"\\subseteq " ++ base)
+    -- (`closed` says the same in a closed set as around it, but the text says that it is one in another place than its introduction)
+    let same (l : Codes) : Bool := sameTopology { a with closed := a.closed || l != w!"open", opened := a.opened || l == w!"open" } s == some true
+    let differ : Codes := w!", and the two can differ: " ++ (match a.formula, a.later.find? same with
+      | some y, some l => w!"introduce " ++ m y ++ w!" as " ++ withArticle (l ++ (if real then w!" set of real numbers" else w!" subset of " ++ m whole)) ++
+          w!", where they are the same, or "
+      | _, _ => [])
     if s.drop (s.length - 3) == w!" of" then
-      w!"the " ++ s ++ [32] ++ m x ++ w!" can be taken in " ++ places ++ w!", and the two differ: for the second, introduce " ++ withArticle (sort letter) ++ inside ++
-        w!"; for the first, write the set in a formula" ++ given
+      w!"the " ++ s ++ [32] ++ m x ++ w!" can be taken in " ++ places ++ differ ++ w!"introduce " ++ withArticle (sort letter) ++ inside ++
+        w!" for the second; for the first, write the set in a formula" ++ given
     else
       -- (`open` in `S`: `U=S\cap V` with an open set `V`)
       let trace : Codes := if s == w!"open" || s == w!"closed" then
@@ -5082,7 +5119,7 @@ def aroundText (real : Bool) (whole x : Codes) (a : Around) (s : Codes) : Codes 
           w!" for the second, and " ++ withArticle (sort letter) ++ w!" with " ++ m (letter ++ [61] ++ (if base.contains 32 then w!"(" ++ base ++ w!")" else base) ++ w!"\\cap " ++ v) ++
             w!" for some " ++ s ++ (if real then w!" set " ++ m v else w!" subset " ++ m v ++ w!" of " ++ m whole) ++ w!" for the first"
         else w!" for the second; for the first, state the property in a formula"
-      w!"`" ++ s ++ w!"` can be meant in " ++ places ++ w!", and the two differ: write " ++ withArticle (s ++ [32] ++ sort letter) ++ inside ++ trace ++ given
+      w!"`" ++ s ++ w!"` can be meant in " ++ places ++ differ ++ w!"write " ++ withArticle (s ++ [32] ++ sort letter) ++ inside ++ trace ++ given
 
 /-- The letters of a set that is made of sets by unions, intersections, differences and complements. -/
 def setLetters : Nat → MT → List Codes
@@ -5588,6 +5625,53 @@ def valueDomain (sc : Scope) (vs : List Codes) (v : Codes) (uses : List MT) (bou
       | .defined ty p => return some { base := .type ty (some p), conds }
       | .total ty => return some { base := .type ty none, conds }
       | _ => return none
+
+/-! ### Limits and derivatives at the end of a domain
+
+`$\lim_{x\to0}f(x)$` of a function `$f\colon[0,1]\to\mathbb{R}$` is the limit within `[0,1]`: the text says nothing of `f` at negative numbers. So is what else
+the text says of `f` near a point (`\lim_{x\to0}f(x)=\infty`, `$f(x)=O(x)$ as $x\to0$`), and the derivative `f'(0)` is one-sided. A definition with a domain has it
+in its value; a function that a sentence binds is a function on the line with the set that the text names (`St.sigDoms`). -/
+
+/-- The arguments with the letter `v` that functions with a domain of their own have in `body`, each with the domain as written: `x` and `[0,1]` for `f(x)`,
+`a+h` and `[0,1]` for `f(a+h)`. An argument with a letter that the formula binds inside stays without one. -/
+def signedPoints (sc : Scope) (v : Codes) (body : MT) : M (List (MT × MT)) := do
+  let mut out : List (MT × MT) := []
+  for u in MT.valueTerms v 64 body do
+    let (u, ws, _) := MT.besideParts u
+    let g : Option (Codes × List MT) := match u with
+      | .app (.id g) args => some (g, args)
+      | .app (.sup (.id g) (.id p)) args => if p.all (· == 39) then some (g, args) else none
+      | _ => none
+    if let some (g, args) := g then
+      if (lookupLocal sc g).isSome then
+        for (a, k) in args.zipIdx do
+          if MT.mentions v 32 a && !(ws.any fun w => MT.mentions w 32 a) then
+            if let some (.set d) ← argumentRange sc g k args.length false then
+              if !(out.any fun (b, e) => Math.sameTerm 32 a b && Math.sameTerm 32 d e) then out := out ++ [(a, d)]
+  pure out
+
+/-- What `x` reads needs the letters `ns` of a domain (`a` and `b` of `f\colon[a,b]\to\mathbb{R}`). One that the result has bound and the claim has not among its
+variables is undefined here, and the claim is read again with it (`St.needed`). -/
+def withLetters (sc : Scope) (ns : List Codes) (x : M (List Tm)) : M (List Tm) := do
+  let st ← get
+  let lacking := (ns.filter fun n => (lookupLocal sc n).isNone && st.envBinders.any fun b => b.name == n && (match b.ty with | .kind _ => false | _ => true)).eraseDups
+  match lacking with
+  | [] => x
+  | n :: _ => do
+    modify fun st => { st with needed := st.needed ++ lacking }
+    fail E.undefined n
+
+/-- Whether the condition `c` on `loc 0` holds at all points near the number `a` but `a` itself: a bound by another numeral, `0<x` near `1`. -/
+def nearHolds (a c : Tm) : Bool :=
+  let num (t : Tm) : Option Int := match t with
+    | .num n => some n
+    | .neg (.num n) => some (-(n : Int))
+    | _ => none
+  match num a, c with
+  | some a, .lt x (.loc 0) | some a, .le x (.loc 0) => (num x).any (· < a)
+  | some a, .lt (.loc 0) y | some a, .le (.loc 0) y => (num y).any (a < ·)
+  | _, .not (.eq (.loc 0) y) | _, .not (.eq y (.loc 0)) => y == a || (num y).isSome && (num a).isSome
+  | _, _ => false
 
 /-- The domain as one set of the article, for the binder that the text could have written (`for all $1\le i\le n$`), or the
 type with the domain of a definition. -/
@@ -7542,7 +7626,7 @@ def term : Nat → Scope → PF → MT → M (Tm × Ty)
           else if down then pure (Tm.le (.loc 0) (.loc 1))
           else do
             let a' ← asReal (← term f sc3 pf3 c)
-            pure (Tm.and (.lt (.num 0) (.abs (.sub (.loc 0) a'))) (.lt (.abs (.sub (.loc 0) a')) (.loc 1)))
+            pure (conjAll ((← nearDomain f sc3 v a' (.tuple [body, g])) ++ [Tm.lt (.num 0) (.abs (.sub (.loc 0) a')), Tm.lt (.abs (.sub (.loc 0) a')) (.loc 1)]))
         let eventually := Tm.all .real (.imp near (definedAnd a (definedAnd b (.le (.abs a) (.mul (.loc 2) (.abs b))))))
         let body := if up || down then eventually else Tm.and (.lt (.num 0) (.loc 0)) eventually
         return (.ex .real (.ex .real body), .prop)
@@ -9105,10 +9189,10 @@ def term : Nat → Scope → PF → MT → M (Tm × Ty)
       let near := if op == w!"@limsup-" then Tm.and (.lt (.sub a' (.loc 1)) (.loc 0)) (.lt (.loc 0) a')
         else if op == w!"@limsup+" then Tm.and (.lt a' (.loc 0)) (.lt (.loc 0) (.add a' (.loc 1)))
         else Tm.and (.lt (.num 0) (.abs (.sub (.loc 0) a'))) (.lt (.abs (.sub (.loc 0) a')) (.loc 1))
-      -- the time domain of a field of `e`
+      -- the time domain of a field of `e`, and the domain of a function of the text
       let tdom : Option Tm := (st.fields.findSome? fun (n, i) =>
         if i.time && (mtIds 64 body).contains n then i.doms.getLast? else none).bind id
-      let inDom := match tdom with | some d => Tm.app d (.loc 0) | none => .tt
+      let inDom := conjAll ((tdom.toList.map fun d => Tm.app d (.loc 0)) ++ (← nearDomain f sc' v a' body))
       pure (.all .real (.all .real (.imp (.lt (.num 0) (.loc 0))
         (.ex .real (conjAll [near, inDom, definedAnd e (.lt (.loc 2) e)])))), .prop)
     -- `\lim_{v\to a} e=\infty` (`-\infty`): beyond every bound near `a` (beyond every bound of
@@ -9138,8 +9222,9 @@ def term : Nat → Scope → PF → MT → M (Tm × Ty)
       let pf' := pf.map fun (s, t) => (shift 3 0 s, t)
       let e ← asReal (← term f sc' pf' body)
       let a' ← if toInf then pure (Tm.num 0) else asReal (← term f sc' pf' target)
+      let own ← if toInf then pure [] else nearDomain f sc' v a' body
       let inDom := if isIndex (← get) v && toInf then Tm.and (.app (.prim .isNat) (.loc 0)) (Tm.defined e)
-        else Tm.defined e
+        else if own.isEmpty then Tm.defined e else conjAll (own ++ (if Tm.defined e == .tt then [] else [Tm.defined e]))
       let near := if toInf then Tm.le (.loc 1) (.loc 0)
         else Tm.and (.lt (.num 0) (.abs (.sub (.loc 0) a'))) (.lt (.abs (.sub (.loc 0) a')) (.loc 1))
       let big := if up then Tm.lt (.loc 2) e else Tm.lt e (.loc 2)
@@ -9521,14 +9606,18 @@ def term : Nat → Scope → PF → MT → M (Tm × Ty)
       let sc' : Scope := (v, Ty.real) :: sc
       let b ← asReal (← term f sc' (pf.map fun (s, t) => (shift 1 0 s, t)) body)
       let seq := isIndex (← get) v
-      let dom := if seq && isInfty true target then
-          Tm.and (.app (.prim .isNat) (.loc 0)) (Tm.defined b) else Tm.defined b
-      let D := Tm.lam .real .tt dom
-      let F := Tm.lam .real dom b
       if isInfty true target then
+        let dom := if seq then Tm.and (.app (.prim .isNat) (.loc 0)) (Tm.defined b) else Tm.defined b
+        let D := Tm.lam .real .tt dom
+        let F := Tm.lam .real dom b
         pure (.guard (.app (.app (.prim .limTopConv) D) F) (.app (.app (.prim .limTop) D) F), .real)
       else do
         let a ← asReal (← term f sc none target)
+        -- (within the domains of the functions, one-sided at an end point)
+        let own ← nearDomain f sc' v (shift 1 0 a) body
+        let dom := if own.isEmpty then Tm.defined b else conjAll (own ++ (if Tm.defined b == .tt then [] else [Tm.defined b]))
+        let D := Tm.lam .real .tt dom
+        let F := Tm.lam .real dom b
         pure (.guard (.app (.app (.app (.prim .limAtConv) a) D) F)
           (.app (.app (.app (.prim .limAt) a) D) F), .real)
     | .bound isSup st => do
@@ -9631,7 +9720,7 @@ where
       -- its derivative, defined where `f` is differentiable
       if let (.id n, .id [39]) := (b, e) then
         if let some (i, .fn .real .real) := lookupLocal sc n then
-          return (partialFn 1 0 (.loc i), Ty.rfun)
+          return (partialFn 1 0 (.loc i) (← derivDomain f sc b), Ty.rfun)
       -- `f''`, `(fg)'`, `(f+g)'`: the derivative of a real function written as an expression
       -- (of the derivative, of a sum or product of functions), defined where it exists
       -- (also of a function that the article defines, `F(x)=\int_a^x f(t)\,dt`, where it defines
@@ -9647,7 +9736,7 @@ where
         let st0 ← get
         let r ← tryCatch (some <$> term f sc pf b) fun _ => pure none
         match r with
-        | some (d, dty) => if dty == Ty.rfun then return (partialFn 1 0 d, Ty.rfun) else set st0
+        | some (d, dty) => if dty == Ty.rfun then return (partialFn 1 0 d (← derivDomain f sc b), Ty.rfun) else set st0
         | none => set st0
       -- `e^x` is `\exp(x)`, unless the article names something `e` (a family `e_t`, which
       -- is written with its subscript, does not name the letter alone)
@@ -10641,6 +10730,34 @@ where
     | g + 1, sc, pf, x => do
       let (p, t) ← term g sc pf x
       if t == .prop then pure p else fail E.type
+  /-- What the domains of the functions of the text say of the letter `v`, `loc 0`, near the number `a`: `0\le x\land x\le1` for `f(x)`, and `0\le c+h\land c+h\le1` for
+  `f(c+h)`, with `f\colon[0,1]\to\mathbb{R}` (`signedPoints`), as far as they do not hold anyhow. -/
+  nearDomain : Nat → Scope → Codes → Tm → MT → M (List Tm)
+    | 0, _, _, _, _ => pure []
+    | g + 1, sc, v, a, body => do
+      let ps ← signedPoints sc v body
+      let cs ← withLetters sc (ps.flatMap fun (_, d) => openNames 64 [] d) do
+        ps.mapM fun (x, d) => do
+          let t ← term g sc none x
+          member g sc t d
+      pure (((cs.flatMap Tm.conjuncts).filter fun c => c != .tt && !nearHolds a c).eraseDups)
+  /-- The set within which the derivative of the function `b` is taken, where the text gives `b` on a set with an end point: one-sided there. On an open set it is the
+  derivative on the line. -/
+  derivDomain : Nat → Scope → MT → M (Option Tm)
+    | 0, _, _ => pure none
+    | g + 1, sc, b => do
+      let st ← get
+      let isOpen (d : MT) : Bool := match d with
+        | .ival _ _ lopen ropen => lopen && ropen
+        | .tuple [_, _] => true
+        | _ => false
+      let doms := st.sigDoms.filter fun (e, h, d, _) => (e == st.curEnv || st.curProved == some e) && (openNames 64 [] b).contains h && (lookupLocal sc h).isSome && !isOpen d
+      let ds ← withLetters sc (doms.flatMap fun (_, _, d, _) => openNames 64 [] d) do
+        tryCatch (fnDomains (member g) ((w!"@t", .real) :: sc) .real 4096 [b] []) fun _ => do
+          set st
+          pure []
+      let ds := (ds.filter isSmaller).eraseDups
+      pure (if ds.isEmpty || ds.all isOpenCond then none else some (.lam .real .tt (conjAll ds)))
   member : Nat → Scope → Tm × Ty → MT → M Tm
     | 0, _, _, _ => fail E.unsupported
     | g + 1, sc, x, dom => do

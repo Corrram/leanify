@@ -566,10 +566,19 @@ Let $f\colon[0,1]\to\mathbb{R}$ be a function. There is an $x>0$ such that $f(x)
 = Let $f\colon[0,1]\to\mathbb{R}$ be a function. There is $x\in(0,1]$ such that $f(x)=0$.
 
 Let $x_1,\dots,x_n$ be real numbers. If $x_i=x_j$, then $i=j$.
-= Let $x_1,\dots,x_n$ be real numbers. For all $1\le i,j\le n$ with $x_i=x_j$, we have $i=j$.
+= Let $x_1,\dots,x_n$ be real numbers. For all $i,j\in\{1,\dots,n\}$ with $x_i=x_j$, we have $i=j$.
 
 Let $f\colon[0,1]\to\mathbb{R}$ and $g\colon[0,2]\to\mathbb{R}$ be functions. If $f(x)>0$, then $g(x)>0$.
 ! do not exist for the same values
+
+Let $f\colon[0,1]\to\mathbb{R}$ be a function. Suppose that $f(x_1)<f(x_2)$ for all $x_1<x_2$. Then $f(0)<f(1)$.
+= Let $f\colon[0,1]\to\mathbb{R}$ be a function. Suppose that, for all $y\in[0,1]$ and all $x<y$ with $0\le x\le 1$, $f(x)<f(y)$. Then $f(0)<f(1)$.
+
+Let $f\colon[0,1]\to\mathbb{R}$ be a function. Let $x<1$ be such that $f(x)=0$. Then $x>0$.
+= Let $f\colon[0,1]\to\mathbb{R}$ be a function. Let $x\in[0,1]$ be such that $x<1$ and $f(x)=0$. Then $x>0$.
+
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. If $f(y)>f(x)$ for all $y\ne x$, then $x=0$.
+! nothing says whether the condition is meant for every $x$
 
 # Every word counts
 
@@ -925,6 +934,164 @@ Let $a$, $b$ and $c$ be integers. Suppose that $a$, $b$ and $c$ are coprime. The
 
 Let $A$ and $B$ be finite sets of real numbers. Then the sets $A$ and $B$ are bounded.
 = Let $A$ and $B$ be finite sets of real numbers. Then $A$ and $B$ are bounded.
+
+# Nouns that say more than the text
+
+Let $x$ be a real number. Then the integer $x$ is positive.
+= Let $x$ be a real number. Then $x$ is a positive integer.
+
+Let $x$ be a real number. Then the integer $x$ is positive.
+~ Let $x$ be a real number. Then $x$ is positive.
+
+Let $x$ be a real number. Then the integer $x$ is at least $5$.
+= Let $x$ be a real number. Then $(x\in\mathbb{Z})\land(x\ge5)$.
+
+Let $x$ be a real number. Then the integer $x$ is at least $5$.
+~ Let $x$ be a real number. Then $x\ge5$.
+
+Let $x$ be a real number. Then the integer $x$ equals $5$.
+= Let $x$ be a real number. Then $(x\in\mathbb{Z})\land(x=5)$.
+
+Let $x$ be a real number. Then the integer $x$ is equal to $5$.
+= Let $x$ be a real number. Then $(x\in\mathbb{Z})\land(x=5)$.
+
+Let $x$ be a real number. Then the integer $x$ exceeds $5$.
+= Let $x$ be a real number. Then $(x\in\mathbb{Z})\land(x>5)$.
+
+Let $x$ be a real number. Then the integer $x$ lies in $[0,1]$.
+= Let $x$ be a real number. Then $(x\in\mathbb{Z})\land(0\le x\le1)$.
+
+Let $x$ be a real number. Then the integer $x$ belongs to $[0,1]$.
+= Let $x$ be a real number. Then $(x\in\mathbb{Z})\land(0\le x\le1)$.
+
+Let $x$ be a real number. Then the integer $x$ divides $6$.
+= Let $x$ be a real number. Then $x$ divides $6$.
+
+Let $x$ be a real number. Then the even number $x$ divides $6$.
+~ Let $x$ be a real number. Then $x$ divides $6$.
+
+Let $x$ be a real number. Then $x-1$ is less than the integer $x$.
+= Let $x$ be a real number. Then $(x\in\mathbb{Z})\land(x-1<x)$.
+
+Let $x$ be a real number. Then $x-1$ is less than the integer $x$.
+~ Let $x$ be a real number. Then $x-1<x$.
+
+Let $x$ be a real number. Then the negative number $x^2$ is at least $0$.
+= Let $x$ be a real number. Then $(x^2<0)\land(x^2\ge0)$.
+
+Let $x$ be a real number. Then the negative number $x^2$ is at least $0$.
+~ Let $x$ be a real number. Then $x^2\ge0$.
+
+Let $x$ be a real number. If the integer $x$ is positive, then $x\ge1$.
+= Let $x$ be a real number. If $x$ is an integer and $x$ is positive, then $x\ge1$.
+
+Let $x$ be a real number. If the integer $x$ is positive, then $x\ge1$.
+~ Let $x$ be a real number. If $x$ is positive, then $x\ge1$.
+
+Let $x$ be a real number. Suppose that the integer $x$ is at least $1$. Then $x^2\ge1$.
+= Let $x$ be a real number. Suppose that $x$ is an integer and $x\ge1$. Then $x^2\ge1$.
+
+There is a prime $p$ such that the even number $p$ is greater than $1$.
+= There is a prime $p$ such that $p$ is even and $p>1$.
+
+Let $n\ge1$ be an integer and set $p\coloneqq n^2+n+41$. Then the prime $p$ is at least $43$.
+~ Let $n\ge1$ be an integer and set $p\coloneqq n^2+n+41$. Then $p\ge43$.
+
+Let $f$ be a function on $\mathbb{R}$. If the convex function $f$ is equal to $f$, then $f(0)\le1$.
+= Let $f$ be a function on $\mathbb{R}$. If $f$ is convex and $f=f$, then $f(0)\le1$.
+
+Let $f$ be a function on $\mathbb{R}$. If the convex function $f$ is equal to $f$, then $f(0)\le1$.
+~ Let $f$ be a function on $\mathbb{R}$. If $f=f$, then $f(0)\le1$.
+
+Let $x$ be a real number. Then the integer $x$ is positive or $x=0$.
+= Let $x$ be a real number. Then $(x\in\mathbb{Z})\land(x>0\lor x=0)$.
+
+Let $n$ be an integer. Then the integer $n$ is at least $5$.
+= Let $n$ be an integer. Then $n\ge5$.
+
+Let $n$ be an even integer. Then the even integer $n$ is at least $5$.
+= Let $n$ be an even integer. Then $n\ge5$.
+
+Let $x$ be a real number. If the integer $x$ is positive, then the positive number $x$ is at least $1$.
+= Let $x$ be a real number. If $x$ is an integer and $x$ is positive, then $x\ge1$.
+
+Let $x$ be a real number. Then the number $x$ is at least $5$.
+= Let $x$ be a real number. Then $x\ge5$.
+
+Let $x$ be a real number. Then the value $x^2$ is at least $0$.
+= Let $x$ be a real number. Then $x^2\ge0$.
+
+Let $a$ and $b$ be real numbers. Then the length $a+b$ is at least $0$.
+= Let $a$ and $b$ be real numbers. Then $a+b\ge0$.
+
+Let $n\in\mathbb{N}$. Then the natural number $n$ is at least $0$.
+= Let $n\in\mathbb{N}$. Then $n\ge0$.
+
+Let $n\ge2$ be an integer. Then the index $n$ is at least $2$.
+= Let $n\ge2$ be an integer. Then $n\ge2$.
+
+Let $V$ be a vector space over $\mathbb{R}$ and let $v\in V$. Then the vector $v$ is equal to $v$.
+= Let $V$ be a vector space over $\mathbb{R}$ and let $v\in V$. Then $v=v$.
+
+Let $x$ be a real number and set $y\coloneqq x^2$. Then the square $y$ is at least $0$.
+= Let $x$ be a real number and set $y\coloneqq x^2$. Then $y\ge0$.
+
+Let $a$ and $b$ be positive integers and set $d\coloneqq\gcd(a,b)$. Then the greatest common divisor $d$ is at least $1$.
+= Let $a$ and $b$ be positive integers and set $d\coloneqq\gcd(a,b)$. Then $d\ge1$.
+
+Let $a$ and $b$ be real numbers. Then the greatest common divisor $a+b$ is at least $1$.
+! is not written as the value that the vocabulary gives this notion
+
+Let $x$ be a real number. Then the power $x^2$ is at least $0$.
+= Let $x$ be a real number. Then $x^2\ge0$.
+
+Let $a$ and $b$ be real numbers. Then the power $ab$ is at least $0$.
+! is written with another operation
+
+Let $x$ be a real number. Then the blob $x$ is at least $0$.
+! the vocabulary does not know these words
+
+Let $x$ be a real number. Then the function $x$ is at least $0$.
+! is not such an object
+
+Let $a$ and $b$ be positive real numbers. Then the geometric mean $\sqrt{ab}$ is at most the arithmetic mean $\frac{a+b}2$.
+= Let $a$ and $b$ be positive real numbers. Then $\sqrt{ab}\le\frac{a+b}2$.
+
+Let $a$ and $b$ be positive real numbers. Then the geometric mean $\frac{a+b}2$ is at least $0$.
+! is not written as the value that the vocabulary gives this notion
+
+Let $a$ and $b$ be positive integers. Then the greatest common divisor $\gcd(a,b)$ is at least $1$.
+= Let $a$ and $b$ be positive integers. Then $\gcd(a,b)\ge1$.
+
+Let $n\ge1$ be an integer and let $A$ be a real $n\times n$ matrix. If the determinant $\det A$ is positive, then $A$ is invertible.
+= Let $n\ge1$ be an integer and let $A$ be a real $n\times n$ matrix. If $\det A>0$, then $A$ is invertible.
+
+Let $x$ be a real number. If the denominator $x^2-1$ is nonzero, then $x\ne1$.
+= Let $x$ be a real number. If $x^2-1\ne0$, then $x\ne1$.
+
+Let $a$ be a real number. Then the weight $a$ is at least $0$.
+! the vocabulary does not know these words
+
+Let $a$ and $b$ be positive real numbers and set $g\coloneqq\sqrt{ab}$. Then the geometric mean $g$ is at least $0$.
+= Let $a$ and $b$ be positive real numbers and set $g\coloneqq\sqrt{ab}$. Then $g\ge0$.
+
+Let $n\ge1$ be an integer, let $A$ be a real $n\times n$ matrix and set $\delta\coloneqq\det A$. Then the determinant $\delta$ is at most $1$.
+= Let $n\ge1$ be an integer, let $A$ be a real $n\times n$ matrix and set $\delta\coloneqq\det A$. Then $\delta\le1$.
+
+Let $a$ and $b$ be positive integers. We denote $\gcd(a,b)$ by $d$. Then the greatest common divisor $d$ is at least $1$.
+= Let $a$ and $b$ be positive integers. We denote $\gcd(a,b)$ by $d$. Then $d\ge1$.
+
+Let $a$ and $b$ be positive integers and set $d\coloneqq a+b$. Then the greatest common divisor $d$ is at least $1$.
+! is not written as the value that the vocabulary gives this notion
+
+The polynomial $x^2+a$ has no real root for $a>0$.
+= For $a>0$, the polynomial $x^2+a$ has no real root.
+
+The polynomial $x^2-a$ has a real root for every $a>0$.
+= Let $a>0$ be a real number. The equation $x^2-a=0$ has a real solution.
+
+The polynomial $x^2+x+1$ is at least $\frac34$ for every real number $x$.
+= For every real number $x$, $x^2+x+1\ge\frac34$.
 
 # Notations with and without braces
 
@@ -1604,7 +1771,7 @@ Let $a$ be a real number. We write $s(x)$ for $x+a$.
 
 \begin{definition}For $b\in(0,1)$, set $z_b\coloneqq\frac b2$. Set $f(z)\coloneqq z^2$.\end{definition}
 \begin{theorem}We have $f(1)=1$.\end{theorem}
-= \begin{definition}Set $f(x)\coloneqq x^2$.\end{definition}
+= \begin{definition}For $b\in(0,1)$, set $z_b\coloneqq\frac b2$. Set $f(x)\coloneqq x^2$.\end{definition}
 \begin{theorem}We have $f(1)=1$.\end{theorem}
 
 \begin{definition}Set $z\coloneqq\frac12$. Set $f(z)\coloneqq z^2$.\end{definition}
@@ -1785,6 +1952,70 @@ Suppose that $A$ and $B$ are $n\times n$ matrices with $\det A=\det B$. Then $\d
 
 Let $n$ be a positive integer and let $A$ be an $n\times n$ matrix satisfying $\det A=1$. Then $\det A\ne0$.
 = Let $n$ be a positive integer and let $A$ be an $n\times n$ matrix with $\det A=1$. Then $\det A\ne0$.
+
+# Sharp constants of the last claim
+
+Every real number $x$ satisfies $x^2\ge0$. The constant is sharp.
+= Every real number $x$ satisfies $x^2\ge0$. For every $\varepsilon>0$ there is a real number $y$ with $y^2-0<\varepsilon$.
+
+Every real number $x$ satisfies $-1\le\sin x\le1$. Both bounds are sharp.
+= Every real number $x$ satisfies $-1\le\sin x\le1$. The bounds are sharp.
+
+Every real number $x$ satisfies $x^2\ge0$. Every real number $x$ satisfies $x^2+1>0$. The constant is sharp.
+= Every real number $x$ satisfies $x^2\ge0$. Every real number $x$ satisfies $x^2+1>0$. For every $\varepsilon>0$ there is a real number $y$ with $y^2+1-0<\varepsilon$.
+
+Every real number $x$ satisfies $x^2\ge0$. Moreover, $2>1$. The constant is sharp.
+! no referent
+
+Every real number $x$ satisfies $x^2\ge0$. Both constants are sharp.
+! no referent
+
+Every real number $x$ satisfies $-1\le\sin x\le1$. The constant is sharp.
+! no referent
+
+Let $x$ be a real number. Then $x^2\ge-5$. The constant is sharp.
+! no referent
+
+Every real number $x$ satisfies $x^2\ge-3$ and $x^2\ge-5$. Both bounds are sharp.
+! no referent
+
+Suppose that every $x\in[0,1]$ satisfies $x\le5$. Then $2>1$. The constant is sharp.
+! no referent
+
+Let $m>0$ be a real number. Every $x\in[0,m]$ satisfies $x\le m$. The bound is sharp.
+= Let $m>0$ be a real number. Every $x\in[0,m]$ satisfies $x\le m$. For every $\varepsilon>0$ there is $y\in[0,m]$ with $m-y<\varepsilon$.
+
+Let $a$ be a real number. Suppose that $a>0$. Every $x\in[0,a]$ satisfies $x\le a$. The bound is sharp.
+= Let $a$ be a real number. Suppose that $a>0$. Every $x\in[0,a]$ satisfies $x\le a$. For every $\varepsilon>0$ there is $y\in[0,a]$ with $a-y<\varepsilon$.
+
+Let $a$ be a real number. Suppose that $a>0$. Every $x\in[0,a]$ satisfies $x\le a$. Equality holds if and only if $x=a$.
+= Let $a$ be a real number. Suppose that $a>0$. Every $x\in[0,a]$ satisfies $x\le a$. For every $x\in[0,a]$, we have $x=a$ if and only if $x=a$.
+
+\begin{theorem}Every real number $x$ satisfies $x^2\ge0$.\end{theorem}
+\begin{theorem}Let $x$ be a real number. Then $x^2\ge-5$. The constant is sharp.\end{theorem}
+! no referent
+
+\begin{theorem}Every real number $x$ satisfies $x^2\ge0$.\end{theorem}
+\begin{theorem}Every real number $x$ satisfies $-1\le\sin x\le1$. Both constants are sharp.\end{theorem}
+~ \begin{theorem}Every real number $x$ satisfies $x^2\ge0$.\end{theorem}
+\begin{theorem}Every real number $x$ satisfies $-1\le\sin x\le1$. For every $\varepsilon>0$ there is a real number $y$ with $y^2-0<\varepsilon$.\end{theorem}
+
+\begin{theorem}Every real number $x$ satisfies $x^2\ge0$.\end{theorem}
+\begin{theorem}The constant is sharp.\end{theorem}
+! no referent
+
+\begin{theorem}Every real number $x$ satisfies $x^2\ge0$.\end{theorem}
+\begin{remark}The constant is sharp.\end{remark}
+= \begin{theorem}Every real number $x$ satisfies $x^2\ge0$.\end{theorem}
+\begin{theorem}For every $\varepsilon>0$ there is a real number $y$ with $y^2-0<\varepsilon$.\end{theorem}
+
+\begin{theorem}Let $m>0$ be a real number. Every $x\in[0,m]$ satisfies $x\le m$.\end{theorem}
+\begin{remark}The bound is sharp.\end{remark}
+= \begin{theorem}Let $m>0$ be a real number. Every $x\in[0,m]$ satisfies $x\le m$.\end{theorem}
+\begin{theorem}Let $m>0$ be a real number. For every $\varepsilon>0$ there is $y\in[0,m]$ with $m-y<\varepsilon$.\end{theorem}
+
+For every real number $x$, we have $x^2(x-1)^2\ge0$. Equality holds if and only if $x=0$ or $x=1$.
+= For every real number $x$, we have $x^2(x-1)^2\ge0$. For every real number $x$, we have $x^2(x-1)^2=0$ if and only if $x=0$ or $x=1$.
 
 # Restatements of the last clause
 
@@ -2652,7 +2883,7 @@ Let $b$ be an integer, and let $r$ be the smallest positive integer $k$ for whic
 = Let $b$ be an integer. Let $r$ be the smallest positive integer $k$ for which there is a prime $p$ with $5<p<k$. Then $r=8$.
 
 Suppose that $m$ is the only multiple of $3$ such that $10<m<13$. Then $m=12$.
-= Let $m$ be the only multiple of $3$ such that $10<m<13$. Then $m=12$.
+= Suppose that $m$ is the only multiple of $3$ with $10<m<13$. Then $m=12$.
 
 Suppose that $k_0$ is the only element of $[1,9]$ such that $k_0^2=4$. Then $k_0=2$.
 = Let $k_0$ be the only element $x$ of $[1,9]$ such that $x^2=4$. Then $k_0=2$.
@@ -2682,7 +2913,7 @@ We define $S$ as the set of all integers $k$ with $k^2>10$. Then $4\in S$.
 = Let $S$ be the set of all integers $k$ with $k^2>10$. Then $4\in S$.
 
 Then $4\in S$, where $S$ is the set of all integers $k$ with $k^2>10$.
-= Let $S$ be the set of all integers $k$ with $k^2>10$. Then $4\in S$.
+= If $S$ is the set of all integers $k$ with $k^2>10$, then $4\in S$.
 
 Then $m=4$, where $m$ denotes the smallest positive integer $k$ with $k^2>10$.
 = Let $m$ be the smallest positive integer $k$ with $k^2>10$. Then $m=4$.
@@ -2751,6 +2982,38 @@ Let $x$ and $y$ be real numbers. Suppose that $x<y$. Then $x<y+1$. For every rea
 Let $x$ be a real number. Suppose that $x>1$. Then $x>0$. For every real number $x$ we have $x^2\ge0$. Then $x>-1$.
 ! so that $x$ may be either here
 
+\begin{theorem} Let $x$ and $y$ be real numbers. Then $x+y=y+x$. \end{theorem}
+\begin{proof} Suppose that $x<y$. Then $x<y+1$. Let $x$ be a real number with $x>y$. Then $x>y-1$. Suppose now that $y>0$. Then $x>0$. \end{proof}
+! so that $x$ may be either here
+
+\begin{theorem} Let $n$ be an integer. Then $n^2\ge n$. \end{theorem}
+\begin{proof} Let $k$ be an integer with $n=2k$. Then $n$ is even. Suppose that $k>0$. Then $n>0$. Let $k$ be an integer with $n=3k$. Then $n^2\ge0$. Suppose now that $k<0$. Then $n<0$. \end{proof}
+! and $k$ was introduced there: say again what $k$ is
+
+Let $x$ and $y$ be real numbers with $x<y$. Suppose that $x>0$. Then $y>0$. Let $x$ be a real number with $x>y$. Then $x>y$. Suppose now that $y<0$. Then $y<1$.
+= \begin{theorem} Let $x$ and $y$ be real numbers with $x<y$. Suppose that $x>0$. Then $y>0$. \end{theorem}
+\begin{theorem} Let $z$ and $y$ be real numbers with $z<y$. Suppose that $z>0$. Let $x$ be a real number with $x>y$. Then $x>y$. \end{theorem}
+\begin{theorem} Let $z$ and $y$ be real numbers with $z<y$. Suppose that $y<0$. Then $y<1$. \end{theorem}
+
+Let $x$ and $y$ be positive real numbers with $x<y$. Then $y>0$. Let $x$ be a real number with $x>y$. Then $x>0$.
+= \begin{theorem} Let $x$ and $y$ be positive real numbers with $x<y$. Then $y>0$. \end{theorem}
+\begin{theorem} Let $z$ and $y$ be positive real numbers with $z<y$. Let $x$ be a real number with $x>y$. Then $x>0$. \end{theorem}
+
+Let $x>0$. Let $y>x$. Then $y>0$. Let $x>y$. Then $x>0$.
+= \begin{theorem} Let $x>0$. Let $y>x$. Then $y>0$. \end{theorem}
+\begin{theorem} Let $z>0$. Let $y>z$. Let $x>y$. Then $x>0$. \end{theorem}
+
+Let $m$ be a positive integer. Let $n$ be a multiple of $m$. Then $n^2\ge0$. Let $m$ be a divisor of $n$. Then $m$ divides $n^2$.
+= \begin{theorem} Let $m$ be a positive integer. Let $n$ be a multiple of $m$. Then $n^2\ge0$. \end{theorem}
+\begin{theorem} Let $k$ be a positive integer. Let $n$ be a multiple of $k$. Let $m$ be a divisor of $n$. Then $m$ divides $n^2$. \end{theorem}
+
+Let $x$ be a positive real number. Let $y$ be a real number with $y>x$. \begin{theorem} Then $y>0$. \end{theorem} Let $x$ be a real number with $x>y$. \begin{theorem} Then $x>0$. \end{theorem}
+= \begin{theorem} Let $x$ be a positive real number. Let $y$ be a real number with $y>x$. Then $y>0$. \end{theorem}
+\begin{theorem} Let $z$ be a positive real number. Let $y$ be a real number with $y>z$. Let $x$ be a real number with $x>y$. Then $x>0$. \end{theorem}
+
+Let $x$ be a positive real number. Let $y$ be a real number with $y>x$. Then $y>0$. Let $x>y$. Then $x>0$.
+! two conditions of this statement exclude each other
+
 Let $n$ be an integer. Let $k$ be an integer with $n=2k$. Then $n$ is even. Let $k$ be an integer with $n=3k$. Then $n$ is divisible by $3$.
 = \begin{theorem} Let $n$ be an integer. Let $k$ be an integer with $n=2k$. Then $n$ is even. \end{theorem}
 \begin{theorem} Let $n$ be an integer. Let $k$ be an integer with $n=3k$. Then $n$ is divisible by $3$. \end{theorem}
@@ -2792,6 +3055,16 @@ Let $(x_n)$ be a sequence of real numbers. Suppose that $x_n>0$ for all $n$. The
 
 Let $x_1,\ldots,x_n$ be real numbers. Suppose that $x_i>0$ for all $i$. Then $x_1>0$. We have $x_1^2\ge0$ for all real numbers $x_1,\ldots,x_n$.
 = Let $x_1,\ldots,x_n$ be real numbers. Suppose that $x_i>0$ for all $i$. Then $x_1>0$. For all real numbers $y_1,\ldots,y_n$ we have $y_1^2\ge0$.
+
+Let $x_1,\ldots,x_n$ be real numbers. Suppose that $x_i>0$ for all $i$. Then $x_1>0$. For all real numbers $x_1,\ldots,x_n$ we have $x_1^2\ge0$.
+= \begin{theorem} Let $x_1,\ldots,x_n$ be real numbers. Suppose that $x_i>0$ for all $i$. Then $x_1>0$. \end{theorem}
+\begin{theorem} For all real numbers $x_1,\ldots,x_n$ we have $x_1^2\ge0$. \end{theorem}
+
+Let $x_1,\ldots,x_n$ be real numbers. Suppose that $x_i>0$ for all $i$.
+\begin{theorem} Then $x_1>0$. \end{theorem}
+\begin{theorem} For all real numbers $x_1,\ldots,x_n$ we have $x_1^2\ge0$. \end{theorem}
+= \begin{theorem} Let $x_1,\ldots,x_n$ be real numbers. Suppose that $x_i>0$ for all $i$. Then $x_1>0$. \end{theorem}
+\begin{theorem} For all real numbers $x_1,\ldots,x_n$ we have $x_1^2\ge0$. \end{theorem}
 
 Let $(a_n)$ be a sequence of real numbers. Suppose that $a_n\to a$. Then $a_n^2\to a^2$. Let $a$ be a real number. Then $a_0+a=a+a_0$.
 = Let $(a_n)$ be a sequence of real numbers. Suppose that $a_n\to b$. Then $a_n^2\to b^2$. Let $c$ be a real number. Then $a_0+c=c+a_0$.
@@ -2849,6 +3122,46 @@ Let $a$ be a positive real number.
 \begin{proof} We use induction on $n$. Let $n=1$. Then $2^n>n$. Suppose now that $2^n>n$. Then $2^{n+1}>n+1$. \end{proof}
 = \begin{theorem} Let $n$ be a positive integer. Then $2^n>n$. \end{theorem}
 \begin{proof} We use induction on $n$. Suppose that $n=1$. Then $2^n>n$. Suppose now that $2^n>n$. Then $2^{n+1}>n+1$. \end{proof}
+
+\begin{theorem} Let $n$ be a positive integer. Then $2^n>n$. \end{theorem}
+\begin{proof} We use induction on $n$. Let $n=1$. Then $2^n=2$. Suppose that the claim holds for $n$. Then $2^{n+1}>n+1$. \end{proof}
+= \begin{theorem} Let $n$ be a positive integer. Then $2^n>n$. \end{theorem}
+\begin{proof} We use induction on $n$. Let $n=1$. Then $2^n=2$. Suppose now that $2^n>n$. Then $2^{n+1}>n+1$. \end{proof}
+
+\begin{theorem} Let $x$ be a real number and let $n$ be a positive integer. Then $(1+x^2)^n\ge1$. \end{theorem}
+\begin{proof} We use induction on $n$. Let $n=1$. Then $(1+x^2)^n\ge1$. Suppose that $(1+x^2)^n\ge1$. Then $(1+x^2)^{n+1}\ge1$. \end{proof}
+= \begin{theorem} Let $x$ be a real number and let $n$ be a positive integer. Then $(1+x^2)^n\ge1$. \end{theorem}
+\begin{proof} We use induction on $n$. Let $n=1$. Then $(1+x^2)^n\ge1$. Suppose now that $(1+x^2)^n\ge1$. Then $(1+x^2)^{n+1}\ge1$. \end{proof}
+
+\begin{theorem} Let $n$ be a positive integer. Then $2^n>n$. \end{theorem}
+\begin{proof} We use induction on $n$. Suppose that $n\le2$. Then $2^n\le4$. Suppose that $n\ge3$ and that the claim holds for $n-1$. Then $2^n>n$. \end{proof}
+= \begin{theorem} Let $n$ be a positive integer. Then $2^n>n$. \end{theorem}
+\begin{proof} We use induction on $n$. Suppose that $n\le2$. Then $2^n\le4$. Suppose now that $n\ge3$ and that the claim holds for $n-1$. Then $2^n>n$. \end{proof}
+
+\begin{theorem} Let $n$ be a positive integer. Then $2^n>n$. \end{theorem}
+\begin{proof} We use induction on $n$. Suppose that $n\in\{1,2\}$. Then $2^n>n$. Suppose that the claim holds for all smaller values. Then $2^n>n$. \end{proof}
+= \begin{theorem} Let $n$ be a positive integer. Then $2^n>n$. \end{theorem}
+\begin{proof} We use induction on $n$. Suppose that $n\in\{1,2\}$. Then $2^n>n$. Suppose now that the claim holds for all smaller values. Then $2^n>n$. \end{proof}
+
+\begin{theorem} Let $n$ be a positive integer. Then $2^n>n$. \end{theorem}
+\begin{proof} We use induction on $n$. Let $n=1$. Then $2^n=2$. If $2^n>n$, then $2^{n+1}>n+1$. \end{proof}
+! the step would be made for this case alone
+
+\begin{theorem} Let $x$ be a real number and let $n$ be a positive integer. Then $(1+x^2)^n\ge1$. \end{theorem}
+\begin{proof} We use induction on $n$. Let $n=1$. Then $(1+x^2)^n\ge1$. Suppose that $x>0$. Then $x^n>0$. Suppose that the claim holds for $n$. Then $(1+x^2)^{n+1}\ge1$. \end{proof}
+! the step would be made for this case alone
+
+Let $p$ be a prime number. Suppose that $p=2$. Then $p$ is even. Suppose that $p$ is odd. Then $p\ge3$.
+= Let $p$ be a prime number. Suppose that $p=2$. Then $p$ is even. Suppose now that $p$ is odd. Then $p\ge3$.
+
+Let $p$ be a prime number. Suppose that $p=2$. Then $p$ is even. If $p$ is odd, then $p\ge3$.
+! gives $p$ a value and still holds here
+
+Let $n$ be a positive integer. Let $n=1$. Then $2^n=2$. For every $n\ge1$ we have $2^n\ge2$.
+= Let $n$ be a positive integer. Let $n=1$. Then $2^n=2$. Suppose now that $n\ge1$. Then $2^n\ge2$.
+
+Let $x$ and $y$ be real numbers. Suppose that $x=0$. Then $xy=0$. Suppose that $y>0$. Then $x+y>0$.
+= Let $x$ and $y$ be real numbers. If $x=0$, then $xy=0$. If $x=0$ and $y>0$, then $x+y>0$.
 
 \begin{theorem} Let $a$ and $b$ be real numbers. Then $(a-b)^2\ge0$. \end{theorem}
 \begin{proof} Let $a=b$. Then $(a-b)^2=0$. Let $a\ne b$. Then $(a-b)^2>0$. \end{proof}
@@ -3185,6 +3498,12 @@ Let $x$ be a real number. Then \[ x^2\ge0,\qquad x\le\lvert x\rvert. \]
 For every $x>1$ we have \[ x\le x^2,\qquad x>2. \]
 ! it may be one more statement or a condition of the first one
 
+Let $a$ and $b$ be real numbers with $a>b$. Then \[ b-1<a,\qquad a\ge0. \]
+! the display ends with a formula about $a$
+
+Let $n$ be an integer and let $m\ge n$ be an integer. Then \[ m+1>n,\qquad n\ge0. \]
+! the display ends with a formula about $n$
+
 Let $x$ be a real number. Then \[ x^2\ge0,\qquad x^4\ge0,\qquad x>0. \]
 ! it may be one more statement or a condition of the first one
 
@@ -3305,6 +3624,9 @@ If $x$ is a real number such that $x\ne n$ for every integer $n$ and $x>0$, then
 
 If $(a_n)$ is a sequence of real numbers such that $a_n>0$ for all $n$ and \[a_m<1\] for some $m$, then $a_0>0$.
 = Let $(a_n)$ be a sequence of real numbers. If $a_n>0$ for all $n$, and $a_m<1$ for some $m$, then $a_0>0$.
+
+There is a real number $x$ such that $x>1$, $x>2$, $x>3$, $x>4$, $x>5$, $x>6$, $x>7$, $x>8$, $x>9$, $x>10$, $x>11$, $x>12$, $x>13$, $x>14$, $x>15$, $x>16$, $x>17$ and $x>18$.
+= There is a real number $x$ such that $x>1$ and $x>2$ and $x>3$ and $x>4$ and $x>5$ and $x>6$ and $x>7$ and $x>8$ and $x>9$ and $x>10$ and $x>11$ and $x>12$ and $x>13$ and $x>14$ and $x>15$ and $x>16$ and $x>17$ and $x>18$.
 
 \begin{definition}An integer $n$ is called \emph{tame} if $n=k^2$ for some integer $k$ and $n>5$.\end{definition}
 = \begin{definition}An integer $n$ is called \emph{tame} if $n=k^2$ for some integer $k$, and $n>5$.\end{definition}
@@ -3461,7 +3783,7 @@ Suppose that $ab\in\mathbb{Z}$. Then $a\in\mathbb{Z}$.
 For $t>0$, let $A_t$ be the set of all real numbers $x$ with $x^2<t$. Then $0\in A_1$.
 = For $t>0$, let $A_t=\{x\in\mathbb{R}:x^2<t\}$. Then $0\in A_1$.
 
-For all $t>0$, let $A_t$ denote the set of all real numbers $x$ with $x^2<t$. If $0<s<t$, then $A_s\subseteq A_t$.
+For all $t>0$, let $A_t$ be the set of all real numbers $x$ with $x^2<t$. If $0<s<t$, then $A_s\subseteq A_t$.
 = For all $t>0$, let $A_t=\{x\in\mathbb{R}:x^2<t\}$. If $0<s<t$, then $A_s\subseteq A_t$.
 
 For $n\in\mathbb{N}$, let $a_n$ be the number of primes $p$ with $p\le n$. Then $a_2=1$.
@@ -3488,17 +3810,110 @@ Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function with $|f(x)|\le C$ for all $x
 = Let $C$ be a real number. Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function with $|f(x)|\le C$ for all $x\in\mathbb{R}$. Then $f$ is bounded.
 
 Let $f$ be a constant function. Then $f$ is bounded.
-~ Let $f$ be a constant. Then $f^2\ge0$.
+= Let $f$ be a function with $f(x)=f(y)$ for all $x,y\in\mathbb{R}$. Then $f$ is bounded.
 
 # A sequence as a whole beside one of its terms
 
 Let $(a_n)$ be a sequence of real numbers. If $a_n=a_m$ for some $n\ne m$, then $(a_n)$ is not strictly increasing.
 = Let $(a_n)$ be a sequence of real numbers. If $a_i=a_m$ for some $i\ne m$, then $(a_n)$ is not strictly increasing.
 
+# The letters `e` and `i` in a condition: a constant, or a letter that the condition introduces
+
+If $x>e$, then $\log x>1$.
+= For all $x>e$ we have $\log x>1$.
+
+Let $x$ be a real number. If $x>e$, then $\log x>1$.
+= Let $x$ be a real number with $x>e$. Then $\log x>1$.
+
+Let $x$ be a real number. Then $\log x>1$ whenever $x>e$.
+= Let $x$ be a real number with $x>e$. Then $\log x>1$.
+
+If $e^x>1$, then $x>0$.
+= If $\exp(x)>1$, then $x>0$.
+
+Let $x$ and $y$ be real numbers. If $e^x=e^y$, then $x=y$.
+= Let $x$ and $y$ be real numbers. If $\exp(x)=\exp(y)$, then $x=y$.
+
+If $y=e^x$, then $y>0$.
+= If $y=\exp(x)$, then $y>0$.
+
+If $e\le x\le e^2$, then $1\le\log x\le2$.
+= If $\exp(1)\le x\le\exp(2)$, then $1\le\log x\le2$.
+
+If $x\in[1,e]$, then $\log x\ge0$.
+= If $x\in[1,\exp(1)]$, then $\log x\ge0$.
+
+If $0<e<1$, then $e^2<1$.
+= If $0<x<1$, then $x^2<1$.
+
+If $a>0$ and $e>0$, then $a+e>0$.
+= If $a>0$ and $c>0$, then $a+c>0$.
+
+If $a<b<c<d<e$, then $a<e$.
+= If $a<b<c<d<x$, then $a<x$.
+
+Let $A$ be a set of real numbers. If $e\in A$, then $A$ is nonempty.
+= Let $A$ be a set of real numbers. If $x\in A$, then $A$ is nonempty.
+
+Let $e>0$. If $x>e$, then $x>0$.
+= Let $a>0$. If $x>a$, then $x>0$.
+
+If $e=ab$, then $e\ge ab$.
+! Let $e$ be a real number.
+
+If $a<e<b$, then $a<b$.
+! Let $e$ be a real number.
+
+If $x\ne e$, then $x^2\ge0$.
+! Let $e$ be a real number.
+
+Let $a$ and $b$ be real numbers. If $a+ib=0$, then $a=0$.
+! \mathrm{i}
+
+If $n=2i+1$, then $n$ is odd.
+= If $n=2k+1$, then $n$ is odd.
+
 # Letters with an accent or an index are letters of their own
 
 Let $a>-1$. Then for any integer $k\ge0$, there exists $x_0\in(0,1)$ such that $x^{a+1}\le1$ for $0<x\le x_0$.
 = Let $a>-1$. Then for any integer $k\ge0$, there exists $y\in(0,1)$ such that $x^{a+1}\le1$ for $0<x\le y$.
+
+Let $f\colon[0,1]\to\mathbb{R}$ be a function. Then $\lim_{x\to0}f(x)=f(0)$.
+= Let $f$ be a function on $[0,1]$. Then $\lim_{x\to0}f(x)=f(0)$.
+~ Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Then $\lim_{x\to0}f(x)=f(0)$.
+
+Let $f\colon[0,1]\to\mathbb{R}$ be a function. Then $f(x)=O(x)$ as $x\to0$.
+~ Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Then $f(x)=O(x)$ as $x\to0$.
+
+Let $f(x)=x^2$ for $x\in[0,1]$. Then $f'(1)=2$.
+~ Let $f(x)=x^2$ for $x\in\mathbb{R}$. Then $f'(1)=2$.
+
+Let $(a_n)$ be a sequence of real numbers. Then for all $n\ge1$ we have $a_n\le C$ for some constant $C$.
+! one constant for all of its values or a number for each
+
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Then every real number $x$ satisfies $f(x)\le C$ for some constant $C$.
+! one constant for all of its values or a number for each
+
+Let $(a_n)$ be a sequence of real numbers. Then $a_n\le C$ for some constant $C$ and all $n\ge1$.
+= Let $(a_n)$ be a sequence of real numbers. Then there is a constant $C$ such that $a_n\le C$ for all $n\ge1$.
+
+Let $x$ be a real number. Then $x\le C$ for some constant $C$.
+= Let $x$ be a real number. Then there is a real number $C$ with $x\le C$.
+
+Let $f(\mathbf{x})=\mathbf{x}+1$. Then $f(2)=3$.
+= Let $f(x)=x+1$. Then $f(2)=3$.
+
+Set $f(\mathcal{A})=1$. Then $f(2)=1$.
+! can be the name of one object
+
+If $\mathbb{E}X>0$, then $0<1$.
+! X is not defined
+
+The number $e$ of edges is large. Then $e>2$.
+! e is not defined
+
+There is a sequence $(a_n)$ of real numbers such that $a_n>n$ for all $n$.
+= There is a sequence $(a_k)$ of real numbers such that $a_n>n$ for all $n$.
 
 #vocab structures
 
@@ -3510,6 +3925,29 @@ Let $H$ be a subgroup of a cyclic group. Let $G$ be a finite group. Then $H$ is 
 
 Let $H$ be a subgroup of a cyclic group. Let $K$ be a subgroup of a finite group. Then $H$ is cyclic and $K$ is finite.
 = Let $G$ be a cyclic group, and let $H$ be a subgroup of $G$. Let $L$ be a finite group, and let $K$ be a subgroup of $L$. Then $H$ is cyclic and $K$ is finite.
+
+Let $G$ be a group and let $H$ be a cyclic normal subgroup of $G$. Then every subgroup of $H$ is normal.
+! `normal` can be meant in $H$ or in $G$
+
+Let $G$ be a group and let $H$ be a cyclic normal subgroup of $G$. Then every subgroup of $H$ is normal in $G$.
+~ Let $G$ be a group and let $H$ be a cyclic normal subgroup of $G$. Then every subgroup of $H$ is normal in $H$.
+
+#vocab vectors
+
+Let $K\subseteq\mathbb{R}^n$ be compact. Then every closed subset of $K$ is compact.
+= Let $K\subseteq\mathbb{R}^n$ be compact. Then every closed set $A\subseteq K$ is compact.
+
+Let $K$ be a compact subset of $\mathbb{R}^n$. Then every closed subset of $K$ is compact.
+= Let $K\subseteq\mathbb{R}^n$ be compact, and let $A$ be a closed subset of $K$. Then $A$ is compact.
+
+Let $K\subseteq\mathbb{R}^n$. Suppose that $K$ is compact. Then every closed subset of $K$ is compact.
+! the two can differ: introduce $K$ as a compact subset of $\mathbb{R}^n$, where they are the same
+
+If $K\subseteq\mathbb{R}^n$ is compact, then every closed subset of $K$ is compact.
+! the two can differ: introduce $K$ as a compact subset of $\mathbb{R}^n$, where they are the same
+
+Let $K\subseteq\mathbb{R}^n$ be bounded. Then every closed subset of $K$ is compact.
+! `closed` can be meant in $K$ or in $\mathbb{R}^n$
 
 #vocab types
 
@@ -3626,7 +4064,7 @@ Let $x$ be a real number with $x<-1$. Set $y\coloneqq x+1$, which is negative. T
 #vocab types,numbers,realsets
 
 Let $S$ be the set of all integers $n$ with $n>1$, which is infinite. Then $2\in S$.
-= Let $S$ be the set of all integers $n$ with $n>1$. Then $S$ is infinite. Then $2\in S$.
+= Suppose that $S$ is the set of all integers $n$ with $n>1$. Then $S$ is infinite. Then $2\in S$.
 
 Let $n$ be an integer, which is even. Then $n^2$ is even.
 = Let $n$ be an even integer. Then $n^2$ is even.

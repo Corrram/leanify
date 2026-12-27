@@ -2529,6 +2529,26 @@ def lettersBehind (is : Items) : List Codes :=
         w!"such", w!"that", w!"where", w!"is", w!"are", w!"has", w!"have", [59]])) r
   if b.head?.any (·.isIn [w!"for", w!"every", w!"each", w!"all", w!"any", w!"no"]) then [] else go false b
 
+/-- A statement that says which object it is about, `$x$ is [not] the integer with $2x=4$`: what stands in front of `is`, and the words behind `the`. -/
+def isThe (is : Items) : Option (Items × Items) := do
+  let k ← is.findIdx? (·.isIn [w!"is", w!"are", w!"be"])
+  let r := is.drop (k + 1)
+  let r := if r.head?.any (·.key == w!"not") then r.drop 1 else r
+  if k == 0 || !r.head?.any (·.key == w!"the") then none
+  some (is.take k, r.drop 1)
+
+/-- Whether a condition among the words with which a statement says which object it is about names one of the letters `vs`, and the object does not: `$e$ is
+the element of $G$ with $ex=x$` for `x`. A range of `x` behind it belongs to the condition (`Grammar.everyNPAfter`). -/
+def describes (vs : List Codes) (is : Items) : Bool := match isThe is with
+  | some (s, np) => !(lettersIn s).any vs.contains && (lettersIn (np.dropWhile fun i =>
+      !i.isIn [w!"with", w!"such", w!"satisfying", w!"satisfies", w!"that", w!"which", w!"whose", w!"where"])).any vs.contains
+  | none => false
+
+/-- `for $x\in G$` as `for all $x\in G$`. -/
+def withAll (range : Items) : Items := match range with
+  | f :: x :: r => if f.key == w!"for" && x.isM then say (posOf range) ph!"for all" ++ x :: r else range
+  | _ => range
+
 /-- `A for every NP` as `for every NP, A`. Not if `A` says that something exists (`has a zero`, `there is`,
 a letter of its own): which of the two comes first is then the author's to say. A formula after `for` that
 bounds its letters or says where they lie (`for $x>0$`, `for $1\le i\le n$`, `for $x\in A$`) is `for all $x>0$`.
@@ -2546,6 +2566,9 @@ def binderFirst (c : Ctx) (known : Option (List Codes)) (b : Items) : Option Ite
         | [x, w, y] => if range x && w.key == w!"and" && range y then some (a, say (posOf r) ph!"for all", r) else none
         | _ => none)
       | none => none
+  -- (`$e$ is the element of $G$ with $ex=x$ for $x\in G$`: the range stays where it is)
+  if describes (match r.find? (·.isM) with | some (.mt ts) => headLetters ts | _ => []) a then
+    return ← (if (b[a.length + 1]?).any (·.isM) then some (a ++ withAll (b.drop a.length)) else none)
   -- (`every integer $n$ satisfies $k<n+1$ for every integer $k<n$`: the range is about the object of the statement)
   if (phraseLetters a).any (lettersIn r).contains then none
   -- (`no integer $n$ satisfies $n<k$ for every integer $k$`: there is none with this for all the `k`)
@@ -4724,6 +4747,11 @@ def called (is : Items) : List (Codes × List Codes) :=
     | .ot t => t.tok == .punct 45
     | _ => false
   let names (l : Items) : List Codes := l.filterMap fun x => match x with | .wd w _ => some w | _ => none
+  let operator (d : List PTok) : List (List Codes) := (((Math.simplify (4 * d.length + 16) d).bind Math.parseFormula).map Grammar.operatorNames).getD []
+  -- (`We denote $\gcd(a,b)$ by $d$.`, `Let $d$ denote $\gcd(a,b)$.`: of two formulas one is the name of the other)
+  let two : List (Nat × List PTok) := if !is.any (·.isIn [w!"denote", w!"denotes"]) then [] else
+    let all := (List.range is.length).filterMap fun j => match (is[j]? : Option Item) with | some (.mt ts) => some (j, ts) | _ => none
+    if all.length == 2 then all else []
   (List.range is.length).flatMap fun i => match (is[i]? : Option Item) with
     | some (.mt ts) => match frontLetter ts with
       | none => []
@@ -4746,8 +4774,12 @@ def called (is : Items) : List (Codes × List Codes) :=
               (singles (formulaOf 0 l)).getD []
             else []
           | none => []
+        -- (`$d=\gcd(a,b)$`, `$\sigma^2\coloneqq\operatorname{Var}(X)$`: the letter has the names of the operator)
+        let value : List (List Codes) := match splitTop (fun t => t == .msym 61 || t == .cmd w!"coloneqq") (bodyOf ts) with
+          | some (_, _, d) => operator d
+          | none => (two.filter (·.1 != i)).flatMap fun (_, d) => operator (bodyOf d)
         (if new && !(names ws).isEmpty then [(v, names ws)] else []) ++ (if (names ws').isEmpty then [] else [(v, names ws')]) ++
-          natural.map (·, [w!"natural", w!"number"])
+          natural.map (·, [w!"natural", w!"number"]) ++ value.map (v, ·)
     | _ => []
 
 /-- The letters of `$x$`, `$x,y$`, `$x$ and $y$`, `$x$, $y$ and $z$` at the front, with commas between them, and what follows. -/
@@ -5451,6 +5483,28 @@ def conditionOutside (known : List Codes) (toks : List PTok) (ownNames : List PT
 def existenceIssue (known : List Codes) (toks : List PTok) : Option Codes := match rangeBehindExistence known toks with
   | some (.issue msg) => some msg
   | _ => none
+
+/-- The finding about a set whose condition names none of its objects, `the set of positive integers $k$ with $n^2>10$`. Not where the condition has a letter that nothing has
+introduced (`matrices $M$ with $m_{ij}\ge0$`) or a word for the objects (`it`), nor where the formula belongs to a noun (`graphs $G$ with $n\ge3$ vertices`). -/
+def idleSet (known : List Codes) (toks : List PTok) : Option Codes :=
+  let is := items (sentenceBody toks)
+  (List.range is.length).findSome? fun i => do
+    let r ← after [ph!"set", ph!"class", ph!"family", ph!"collection"] (is.drop i)
+    let name := r.takeWhile (·.isM)
+    let r ← after [ph!"of"] (r.drop name.length)
+    let ends : List Codes := [[44], [59], w!"and", w!"or"] ++ verbWords
+    let j ← r.findIdx? fun x => x.isIn ([w!"with", w!"such", w!"satisfying", w!"for", w!"that"] ++ ends)
+    let cond ← after [ph!"with", ph!"such that", ph!"satisfying", ph!"for which", ph!"that satisfy"] (r.drop j)
+    let cond := cond.takeWhile fun x => !x.isIn [w!"let", w!"suppose", w!"assume", w!"then"]
+    let new (q : Items) : List Codes := (lettersIn q).filter (!known.contains ·)
+    let k ← (new (r.take j)).head?
+    let formula : Bool := match cond with
+      | .mt ts :: x => isStatement ts && (x.isEmpty || x.head?.any (·.isIn ([w!"for", w!"if", w!"iff", w!"when", w!"whenever", w!"unless", w!"where"] ++ ends)))
+      | _ => false
+    let clause : Bool := (r[j]?).any (·.isIn [w!"such", w!"for"]) && startsClause cond
+    if !(formula || clause) || (lettersIn cond).any (new (name ++ r.take j)).contains || !(outerLetters cond).all known.contains ||
+      has [w!"it", w!"its", w!"they", w!"their", w!"them", w!"these", w!"those", w!"whose", w!"which"] cond then none
+    some (w!"the condition says nothing of the objects $" ++ k ++ w!"$ of this set: write a condition on them (the set of positive integers $k$ with $k>n$), or give it a sentence of its own (Suppose that $n>4$.)")
 
 /-- The finding about a letter that a sentence introduces at its end, `where $k$ is an integer`, below words that bind: `every $x\in A$ satisfies $x=2k$, where $k$ is an integer` means
 another `k` for each `x`, and the letters of a where-clause come first, for the whole sentence. Not where the letter stands in the words that bind (`every real number $x>k$ satisfies …`),
@@ -7526,6 +7580,32 @@ def constantStep (c : Ctx) (is : Items) : Step :=
   match (List.range is.length).findSome? one with
   | some r => [[r]]
   | none => []
+
+/-- The finding about `For all $n\ge1$ we have $a_n\le C$ for some constant $C$.`: a constant can be one number for all `n`, or a number for each. Not behind a range over
+other objects (`every continuous function $f$ on $[0,1]$ satisfies $|f|\le C$ for some constant $C$`), nor where the words say what it depends on. -/
+def unclearConstant (toks : List PTok) : Option Unclear := do
+  let is := items (sentenceBody toks)
+  let idle : List Codes := [w!"positive", w!"negative", w!"nonnegative", w!"nonpositive", w!"nonzero", w!"rational", w!"irrational", w!"absolute", w!"universal", w!"numerical",
+    w!"fixed", w!"real", w!"finite", w!"arbitrary"]
+  let k ← (List.range is.length).find? fun k => starts ph!"for some" (is.drop k) &&
+    (((is.drop k).drop 2).dropWhile (·.isIn idle)).head?.any (·.isIn [w!"constant", w!"constants"])
+  let tail := is.drop k
+  let .mt cs ← tail.find? (·.isM) | none
+  if has [w!"depending", w!"depends", w!"independent", w!"dependent"] tail then none
+  -- (the clause in front of it)
+  let front := is.take k
+  let clause := (front.reverse.takeWhile fun i => !i.isIn [w!"then", [59], w!"so", w!"hence", w!"thus", w!"therefore", w!"implies", w!"such"]).reverse
+  let kinds : List Codes := [w!"number", w!"numbers", w!"integer", w!"integers", w!"prime", w!"primes", w!"index", w!"indices"]
+  let behind : List Codes := [w!"of", w!"in", w!"on", w!"with", w!"from", w!"that", w!"satisfies", w!"we"]
+  let overNumbers (j : Nat) : Bool := match clause.drop j with
+    | q :: rest => q.isIn [w!"every", w!"each", w!"all", w!"any"] && (match rest with
+      | .mt ts :: _ => ((letters ts).head?).any fun v => !functionLetter v && (match v with | [x] => 97 ≤ x | _ => true)
+      | _ => (rest.takeWhile fun i => !i.isM && !i.isIn behind).any (·.isIn kinds))
+    | [] => false
+  if !(List.range clause.length).any overNumbers then none
+  let c := w!"$" ++ ((letters cs).headD w!"C") ++ w!"$"
+  some ⟨w!"behind a range, `for some constant " ++ c ++ w!"` can mean one constant for all of its values or a number for each: write `there is a constant " ++ c ++
+      w!" such that … for all $n$`, or `for every $n$ there is a real number " ++ c ++ w!" such that …`", []⟩
 
 /-- The steps for a phrase that may stand in every sentence. -/
 def phraseSteps (c : Ctx) (is : Items) : Step := constantStep c is ++ whereObject c is ++ numberOfStep is ++ letterList is ++ allOneStep is ++ arbitraryStep is ++ nonzeroStep is ++ hypothesisWith is ++ suchFormulaStep is ++ signatureStep is ++ ((signatureValue c.avoid is).toList.map ([·])) ++ thenWeHaveStep is ++ determinerStep c is ++ monotoneStep is ++ shorterStep c is ++ eachVerbStep is ++ sameSubjectStep is ++ objectButNot is ++ limitStep is ++ limitName c is ++ numberSetStep is ++ deniedEachStep is ++ butNotStep is ++ strictStep is ++ vanishStep is ++ vanishAtStep is ++ equivStep is ++ numberPredicate is ++ onStep c is ++ setOffStep is ++ distinctStep is ++ distinctCondition is ++ countStep is ++ jointStep is ++ differentStep is ++ disjointStep is ++ unequalPair c is ++ indexStep c is ++ termsStep c is ++ togetherStep c is ++
