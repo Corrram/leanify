@@ -864,6 +864,8 @@ adjective of maps that is meant on a domain (`homomorphism`, `injective`) is abo
   twofold : List (Nat × Codes × Nat) := []
   /-- The letters that the phrases of the sentence introduce, `n` of `for all $n\ge m$` (`Natural.phraseLetters`). -/
   phrased : List Codes := []
+  /-- The letters of the forms in a result, with the environment: `n` of `a real number of the form $n^2$` is bound there alone (`Compile.notOfPhrase`). -/
+  ofForms : List (Nat × Codes) := []
   deriving Inhabited, Lean.ToExpr
 
 /-- The number of the first term of the sequence `x`: `1` after `Let $(x_n)_{n\ge1}$ be a sequence`, `0` where the text does not say it. -/
