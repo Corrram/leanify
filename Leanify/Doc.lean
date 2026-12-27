@@ -23106,18 +23106,21 @@ def givenInline (toks : List PTok) : List PTok :=
     | _ => (true, (line s.2).getD s.2))
 
 /-- The labels in the displays of a sentence, each with the formulas beside which its number stands (`Notation.labelledDisplays`): the row of an `align` or a
-`gather`, where every row has a number, and all formulas of an `equation`. Where a row ends with words or with a range, which may be about other rows too, each
-label stands for all rows. -/
+`gather`, where every row has a number, and all formulas of an `equation`. Where a row ends with a range or with words other than `and`, which may be about other
+rows too, each label stands for all rows. -/
 def labelledParts (toks : List PTok) : List (Codes × List PTok) :=
   let whole := Notation.labelledDisplays (toks.length + 1) toks []
   if whole.isEmpty then [] else
+  let isOwn (r : List PTok) : Bool := (Flex.rowEnd r).any (·.1 == .nothing) || match Flex.displaySides r with
+    | some ([_], .words ps) => ps.all fun (w, ws) => !w || ws.all fun p => Flex.isP p 44 || Flex.isW p w!"and"
+    | _ => false
   let ofRows : List (Codes × List PTok) := (Flex.segs toks).flatMap fun (s : Bool × List PTok) =>
     let rows : List (List PTok) := match s.2 with
       | o :: _ => (match o.tok with
         | .begin e => if s.1 && [w!"align", w!"gather"].contains e then Flex.displayRows s.2 else []
         | _ => [])
       | [] => []
-    if rows.length < 2 || !(rows.all fun r => (Flex.rowEnd r).any (·.1 == .nothing)) then [] else
+    if rows.length < 2 || !rows.all isOwn then [] else
     rows.flatMap fun r => Notation.labelledDisplays (r.length + 1) r []
   ofRows ++ whole.filter fun (l, _) => !ofRows.any (·.1 == l)
 
@@ -25319,6 +25322,44 @@ def renewals (c : SentCtx) (range : Bool) (binds : List Bind) (front : List Clau
     modify fun st => { st with said := st.said.filter fun s => !(s.env == st.curEnv && s.letters.any ended.contains) }
   else throw ⟨E.stop, 0 :: out.flatMap fun (v, keep) => (if keep then 1 else 2) :: v ++ [0]⟩
 
+/-- `If $x$ is a real number, then …` about a letter that an earlier sentence has introduced: the words say nothing of it. Where something more is known of the letter (`Suppose that $x>1$.`), they
+may introduce it anew, and the sentence is refused. Not where they introduce another letter beside it (`If $x$ and $y$ are real numbers, …`). `named`: the letters of the sentence. -/
+def checkSaidAgain (c : SentCtx) (binds : List Bind) (front : List Clause) (named : List Codes) : M Unit := do
+  let st ← get
+  if st.additive || c.ctx.kind == .text || c.ctx.standing then return
+  let names := st.envBinders.map (·.name)
+  let singles := binds.flatMap (singleBinds st 6 false)
+  let member (m : MT) : List (Codes × Clause) := match m with
+    | .chain x [(.mem, d)] => if isNumberSet 4 d then ((Elab.symKey x).map fun v => (v, Clause.fact m)).toList else []
+    | _ => []
+  let rec ofClause : Nat → Clause → List (Codes × Clause)
+    | 0, _ => []
+    | f + 1, h => match h with
+      | .both cs => cs.flatMap (ofClause f)
+      | .isA m np false => if h.isNoun || (adjectiveSort st np).isSome then [] else (((match m with | .chain x _ => Elab.symKey x | m => Elab.symKey m)).map fun v => (v, h)).toList
+      | .fact φ | .holds φ | .scoped φ [] none none => (conditionParts 8 φ).flatMap member
+      | _ => []
+  let says : List (Codes × Clause) := (singles.flatMap fun x => match x.1 with
+    | .noun np => if x.2 then (npOwn np).filterMap fun v => (ofKnown st (v :: names) (.noun np)).map (v, ·) else []
+    | .ifCond φ => (conditionParts 8 φ).flatMap member
+    | _ => []) ++ front.flatMap (ofClause 8)
+  if says.isEmpty || !says.all (fun x => names.contains x.1) then return
+  let sc := scopeOf st.envBinders ++ scopeOf (st.fixedAt c.ctx.sec)
+  for (v, k) in says do
+    let some j := st.envBinders.findIdx? (·.name == v) | continue
+    -- (a letter of this sentence, and one that a condition has introduced, `renewals`)
+    if st.opened.any fun o => o.env == st.curEnv && o.name == v && (o.sent == c.idx || o.how == .byIf) then continue
+    let t ← tryCatch (do pure (some (← clauseTm c sc none none (← expandStmt c k)))) fun _ => pure none
+    set st
+    let some t := t | continue
+    let new := (Tm.conjuncts (betaDeep 16 t)).filter (· != .tt)
+    let known := (binderFacts st.envBinders j).filter (· != .tt)
+    if !new.all known.contains then continue
+    if known.any (!new.contains ·) || (← st.envHyps.anyM (speaksOf c j)) || named.any (isDescribedBy st v) then
+      let q := w!"$" ++ v ++ w!"$"
+      fail E.final (w!"the condition says of " ++ q ++ w!" only what it is, and more is known of " ++ q ++ w!" from the sentences before: the words do not say whether this still holds. Write " ++
+        w!"`For every … " ++ q ++ w!" we have …` for a statement about all of them, or leave this condition out")
+
 /-- The finding about a letter that two parts of one sentence introduce: the second would drop what the first says of it. -/
 def twiceText (v : Codes) : Codes :=
   let q := w!"$" ++ v ++ w!"$"
@@ -25446,12 +25487,18 @@ def underSaid (ss : List Said) (k : Clause) : Clause := ss.foldr (fun s k => mat
   | .fact φ => .ifThen φ k
   | h => .ifClause h k) k
 
-/-- The letters `named`, with those of the conditions `earlier` on one of the letters `loose` among them. -/
-def conditionReach (earlier : List Said) (loose : List Codes) : Nat → List Codes → List Codes
+/-- Whether the condition `s` of a claim holds for the later sentences about the letter `v`: it has introduced the letter, or it stands in the sentence that did. A range
+introduces its letter as a `Let` does (`For every real number $x$ we have …. If $x>0$, then …. Moreover, …`), and so do words after `if` that state no condition (`plain`, `If $x$ is a real
+number, then …`): the condition of a later sentence belongs to its own statement. `e`: the result or proof. -/
+def holdsLater (st : St) (e : Nat) (plain : List Codes) (s : Said) (v : Codes) : Bool :=
+  st.opened.any fun o => o.env == e && o.name == v && o.how != .byLet && ((o.how == .byIf && !plain.contains v) || s.sent ≤ o.sent)
+
+/-- The letters `named`, with those of the conditions `earlier` that hold for one of them (`holdsLater`). -/
+def conditionReach (earlier : List Said) (holds : Said → Codes → Bool) : Nat → List Codes → List Codes
   | 0, u => u
   | f + 1, u =>
-    let u' := (u ++ (earlier.filter fun s => s.letters.any fun v => loose.contains v && u.contains v).flatMap (·.letters)).eraseDups
-    if u'.length == u.length then u else conditionReach earlier loose f u'
+    let u' := (u ++ (earlier.filter fun s => s.letters.any fun v => holds s v && u.contains v).flatMap (·.letters)).eraseDups
+    if u'.length == u.length then u else conditionReach earlier holds f u'
 
 /-- What another result takes over with `under the assumptions of Theorem~\ref{t}` and `as in Theorem~\ref{t}`: the hypotheses that hold in the whole
 result `e`, and the condition of its claim (`If $x>1$, then …` after `Let $x$ be a real number.`). Not where the result has cases, or claims with
@@ -25477,7 +25524,8 @@ def statementLetters (st : St) (e : Nat) (bs : List BindInfo) (hyps : List Hyp) 
   let bs := if gone.isEmpty then bs else (notHidden bs fun b => gone.contains b.name).map (·.2)
   let names := bs.map (·.name)
   let loose := ((st.opened.filter fun o => o.env == e && o.how != .byLet).map (·.name)).filter names.contains
-  let said := st.said.filter fun s => s.env == e && s.letters.any loose.contains && !s.letters.any twice.contains && s.letters.all names.contains
+  let said := st.said.filter fun s => s.env == e && s.letters.any (fun v => loose.contains v && holdsLater st e [] s v) && !s.letters.any twice.contains &&
+    s.letters.all names.contains
   (bs, hyps ++ said.map fun s => { item := 0, contra := false, heading := false, env := e, sent := s.sent, clause := s.clause },
     bs.filter fun b => loose.contains b.name)
 
@@ -25933,15 +25981,18 @@ def claimSentenceCore (c : SentCtx) (topic : Topic) (binds : List Bind) (cls : L
   -- where the sentence adds to them (`If, in addition, …`)
   let front : List Clause := ((cls.getLast?).map fun cl => (openingOf 8 cl.clause).2).getD []
   let loose := (st0.opened.filter fun o => o.env == st0.curEnv && o.how != .byLet && st0.envBinders.any (·.name == o.name)).map (·.name)
-  let earlier := if c.ctx.kind == .text then [] else st0.said.filter fun s => s.env == st0.curEnv && s.sent != c.idx
   let joined : List Nat := if st0.additive then (st0.lastConds.lookup st0.curEnv).getD [] else []
+  let plain ← (st0.opened.filter fun o => o.env == st0.curEnv && o.how == .byIf && loose.contains o.name).filterMapM fun o => do
+    pure (if (← introConditions o).1.isEmpty then some o.name else none)
+  let holds (s : Said) (v : Codes) : Bool := loose.contains v && holdsLater st0 st0.curEnv plain s v
+  let earlier := if c.ctx.kind == .text then [] else st0.said.filter fun s => s.env == st0.curEnv && s.sent != c.idx && (joined.contains s.sent || s.letters.any (holds s))
   let builtKept := builtKept ++ (st0.opened.filter fun o => o.env == st0.curEnv && o.how != .byLet && joined.contains o.sent).map (·.name)
   -- (in a result, `This is a contradiction.` stands under all its hypotheses: the false statement has no letters that show which of them are meant)
   let keptBy (k : Clause) : List Codes := if !((c.ctx.kind matches .result _) && ((conclusionOf 64 k).2 matches .absurd)) then builtKept else
     builtKept ++ (st0.envBinders.filter fun b => !st0.openBinders.contains b && b.name.head? != some 0).map (·.name)
   let holding : List (List Said) := cls.map fun cl => if earlier.isEmpty then [] else
-    let named := conditionReach earlier loose 6 ((clauseFree st0 [] cl ++ (bindMaths binds).flatMap fun m => freeIds 64 [] m ++ subKeys 64 m).eraseDups)
-    earlier.filter fun s => joined.contains s.sent || s.letters.any fun v => loose.contains v && named.contains v
+    let named := conditionReach earlier holds 6 ((clauseFree st0 [] cl ++ (bindMaths binds).flatMap fun m => freeIds 64 [] m ++ subKeys 64 m).eraseDups)
+    earlier.filter fun s => joined.contains s.sent || s.letters.any fun v => holds s v && named.contains v
   let cls : List CClause := (cls.zip holding).map fun (cl, ss) => { cl with clause := underSaid ss cl.clause }
   -- the hypotheses of the result or proof (`Assume that …`, the heading of a case): every
   -- claim is made under them, the first hypothesis outermost
@@ -26778,6 +26829,7 @@ def claimSentenceHere (c : SentCtx) (topic : Topic) (binds : List Bind) (cls : L
     | .other => (around.flatMap (singleBinds st0 6 false)).any fun (b, _) => match b with | .every .. => true | _ => false
   renewals c range around (opening.flatMap (·.2)) (cls.flatMap (clauseFree st0 []) ++ (bindMaths around).flatMap (freeIds 64 [])).eraseDups
     (binds ++ cls.flatMap (·.binds) ++ cls.flatMap fun cl => bindersAround 8 cl.clause) (outsidePhrases st0 binds cls)
+  checkSaidAgain c around (opening.flatMap (·.2)) (cls.flatMap (clauseFree st0 [])).eraseDups
   let apart (front bs : List Bind) : M (List Bind) := do
     let mut out : List Bind := []
     for b in bs do
@@ -27633,18 +27685,35 @@ def statedSince (c : SentCtx) (sent : Nat) (ks : List Clause) : M (List Tm) := d
   if ks.any fun k => (clauseFree st [] { cites := [], clause := k }).any since.contains then return []
   statedTerms c ks
 
-/-- What still holds of the assumptions made before the sentence `last`, and of the conditions with which the result or the proof has introduced its letters there, if a
-statement stands between the two. -/
-def heldBefore (c : SentCtx) (last : Nat) : M (List Tm) := do
+/-- What still holds of the assumptions made before the sentence `last` (the first list), and of the conditions with which the letters in force have been introduced (the second one),
+if a statement stands between the two. What the running text says of the letters of a result holds from the start of the result. -/
+def heldBefore (c : SentCtx) (last : Nat) : M (List Tm × List Tm) := do
   let st ← get
   let used (n : Nat) : Bool := st.claims.any fun cl => n ≤ cl.sent && cl.sent < last
-  let mut out : List Tm := []
+  let ofText : Bool := (c.ctx.kind matches .result _) && (st.claims.drop st.claimsBefore).any (·.sent < last)
+  let mut assumed : List Tm := []
   for fr in st.frames do
-    if !fr.closed && fr.kind != .contra && used fr.sent then out := out ++ (← statedTerms c (fr.conds.getD []))
+    if !fr.closed && fr.kind != .contra && used fr.sent then assumed := assumed ++ (← statedTerms c (fr.conds.getD []))
+  let mut out : List Tm := []
+  if ofText then
+    for h in st.envHyps do
+      if !h.contra && h.item == 0 && !st.frames.any (·.sent == h.sent) then out := out ++ (← statedTerms c [h.clause])
   for (b, j) in st.envBinders.zipIdx do
-    if (st.opened.find? fun o => o.env == st.curEnv && o.name == b.name).any fun o => o.how == .byLet && used o.sent then
+    if (match st.opened.find? fun o => o.env == st.curEnv && o.name == b.name with | some o => used o.sent | none => ofText) then
       out := out ++ binderFacts st.envBinders j
-  return out
+  return (assumed, out)
+
+/-- Whether the clause `$G$ is abelian` says of its letter what the noun phrase says that has introduced it before the sentence `last`, `Let $G$ be an abelian group.` -/
+def saidByNoun (st : St) (last : Nat) (k : Clause) : Bool := match k with
+  | .isA m np false =>
+    let ws := (wordsOf np).filter fun w => !idleWords.contains w
+    !ws.isEmpty && (adjectiveSort st np).isSome && (Elab.symKey m).any fun v => st.opened.any fun o => o.env == st.curEnv && o.name == v && o.sent < last &&
+      (st.claims.any fun cl => o.sent ≤ cl.sent && cl.sent < last) && match o.bind with
+        | .noun np' | .many [.noun np'] =>
+          let front := np'.takeWhile fun ch => match ch with | .m _ => false | .w w => ![w!"with", w!"of", w!"such", w!"that"].contains w | _ => true
+          ws.all (wordsOf front).contains && !(wordsOf front).any [w!"not", w!"or"].contains
+        | _ => false
+  | _ => false
 
 /-- Two signs that the writer has left an assumption, where no word says so. A statement has a condition that excludes the assumption: `Suppose that $x>1$. Then …. If
 $x\le1$, then ….` Or it repeats an assumption: `Suppose that $A$. Then $B$. Suppose that $B$. Then $A$.`, `Suppose that $A$. Then $B$. If $B$, then $A$.` Under the
@@ -27677,14 +27746,32 @@ def checkAssumptions (c : SentCtx) (binds : List Bind) (cls : List CClause) : M 
     w!"still", w!"again", w!"already"]
   if st.sentWords.any recalls.contains then return
   -- (the assumption that the statement is made under, or its own condition)
-  let some last := (if given then some c.idx else (st.frames.find? fun fr => fr.kind == .plain && !fr.closed).map (·.sent)) | return
-  let held ← heldBefore c last
-  if held.isEmpty then return
+  let converse : Bool := st.sentWords.contains w!"conversely"
+  let some last := (if given || converse then some c.idx else (st.frames.find? fun fr => fr.kind == .plain && !fr.closed).map (·.sent)) | return
+  let (assumed, known) ← heldBefore c last
+  let held := assumed ++ known
   let idle (t : Tm) : Bool := match t with | .tt | .app (.prim _) (.loc _) => true | _ => false
-  let says := (← statedTerms c (cls.map fun cl => (conclusionOf 8 cl.clause).2)).filter (!idle ·)
-  if !says.isEmpty && says.all held.contains then
+  -- (`Conversely, for every real number $x$ with $x^2>1$ we have $x>1$.`: about another `x`)
+  let anew : List Codes := ((binds ++ cls.flatMap fun cl => cl.binds ++ bindersAround 8 cl.clause ++ rangesBehind 8 cl.clause).flatMap (singleBinds st 6 false)).flatMap fun x =>
+    if x.2 then [] else saysAnew st x.1
+  let concluded := (cls.map fun cl => (conclusionOf 8 cl.clause).2).filter fun k => !(clauseFree st [] { cites := [], clause := k }).any anew.contains
+  if concluded.isEmpty then return
+  let says := (← statedTerms c concluded).filter (!idle ·)
+  -- (`Let $G$ be an abelian group. … Conversely, … then $G$ is abelian.`: the condition of a noun is written in another way)
+  let ofNoun (k : Clause) : M Bool := do
+    if saidByNoun st last k then return true
+    match k with
+    | .isA m np false =>
+      if (adjectiveSort st np).isNone then return false
+      let ts := (← statedTerms c [.isA m (np ++ [.w w!"group"]) false]).filter (!idle ·)
+      pure (!ts.isEmpty && ts.all held.contains)
+    | _ => pure false
+  let repeats : Bool ← if converse then (if says.any held.contains then pure true else concluded.anyM ofNoun)
+    else if !says.isEmpty && says.all held.contains then pure true else if known.isEmpty then pure false else concluded.allM ofNoun
+  if repeats then
     fail E.final (w!"this statement repeats a condition that still holds here, so that it says nothing: for the converse of the statements before it, write " ++
-      w!"`Conversely, suppose that …. Then …`, which ends the assumption before it")
+      if says.any assumed.contains then w!"`Conversely, suppose that …. Then …`, which ends the assumption before it"
+      else w!"what its letters are, without this condition (Conversely, let $x$ be a … with …. Then …)")
 
 /-- The finding about a statement for which only the part of an earlier condition holds that introduces the letter `v`. `part`: the other part. -/
 def splitText (v : Codes) (part : Said) : Codes :=
