@@ -1609,6 +1609,8 @@ def restatedStep (c : Ctx) (is : Items) : Step :=
   if (restatedPart definition is).isSome then (((replaced definition c.avoid is).map ([·])).orElse fun _ => besideOld definition c.avoid is).toList else (do
     let (a, _, r) ← cut [ph!", that is ,"] is
     let p := posOf r
+    -- (`It suffices to show that $x>2$, that is, $x-2>0$.` claims neither of the two)
+    if Grammar.withholdsRestated (a.filterMap fun i => match i with | .wd w _ => some (Grammar.lower w) | i => if i.key == [44] then some [44] else none) then none
     -- (not inside the phrase in front)
     if has ph!"is" (front 4 is).1 && (cut [ph!", that is ,"] (front 4 is).1).isSome then none
     if ownForce r || definition || !(c.inResult || c.inProof) then none
