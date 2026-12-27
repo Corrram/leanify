@@ -10680,6 +10680,17 @@ def hides (isSeq : Codes → Bool) (b o : BindInfo) : Bool :=
 def heldAs (bs : List BindInfo) (n : Codes) : Option BindInfo :=
   (bs.find? fun b => b.name == n && b.ty == .real) <|> bs.find? (·.name == n)
 
+/-- The arguments `names` of a definition `$h(x)\coloneqq 2x$`: a letter that the text has introduced only with an index (`$(x_n)$`, `$x_1,\dots,x_n$`) can be the
+sequence there, or every number `x`, and is a finding where it stands alone. In `$S(x)\coloneqq\sum_{i=1}^nx_i$` it is the list. -/
+def loneArguments (bs : List BindInfo) (key : Codes) (names : List Codes) (rhs : MT) : M Unit := do
+  let st ← get
+  let alone := Elab.aloneIn 32 rhs
+  let indexed (n : Codes) : Bool := (st.indexOf n).isSome || st.seqs.any (·.1 == n) || st.textSeqs.any (·.2.1 == n)
+  if let some n := names.find? fun n => alone.contains n && indexed n &&
+      (heldAs bs n).any (fun b => match b.ty with | .fn .real _ => true | _ => false) then
+    fail E.final (w!"$" ++ n ++ w!"$ is the letter of $" ++ n ++ w!"_1," ++ n ++ w!"_2,\\ldots$ in the text, and alone it can be a number here: use another letter for the argument of $" ++
+      key ++ w!"$, or say what it is (For $" ++ n ++ w!"\\in\\mathbb{R}$, set …)")
+
 /-- A letter that two phrases of one list introduce (`for all $x<0$ and all $x>1$`) is a finding: the second one would hide the first (`hides`: not `(a_n)` the
 number `a` of `for every $a>0$ and every sequence $(a_n)$ with $a_n\to a$`). -/
 def onceBound (out new : List BindInfo) : M Unit := do
@@ -13839,6 +13850,7 @@ where setDefMain (m : MT) : M (List Nat × List Nat) := do
     let stA ← get
     -- (in the order of their introduction)
     let held : List BindInfo := match c.ctx.kind with | .text => (stA.fixedAt c.ctx.sec).reverse | _ => stA.envBinders
+    loneArguments held key names rhs
     let infos : List BindInfo ← names.zipIdx.mapM fun ((n, j) : Codes × Nat) => match (heldAs held n).map fun x => (x, held.idxOf x) with
       | some (x, k) => do
         -- (`Let $a>0$ and let $x\in[0,a]$. Set $f_a(x)\coloneqq ax$.`: a condition with the letter of the index alone)
@@ -13929,6 +13941,7 @@ def inlineDef (c : SentCtx) (bs : List BindInfo) (m : MT) : M Nat := do
       | none => args
     let argNames ← args.mapM fun a => match a with | .id n => pure n | _ => fail E.unsupported
     noCapture c argNames [rhs]
+    loneArguments bs key argNames rhs
     let st ← get
     let ids := freeIds 64 argNames rhs
     let used := ids ++ seqBases bs rhs ++ subKeys 64 rhs ++ implicitVars st (ids ++ subKeys 64 rhs) ++ familyVars st [rhs] ++ lawIds st [rhs] ids

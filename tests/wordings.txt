@@ -2376,6 +2376,37 @@ Let $a(v)=\frac1{1-v}$ and $b(v)=\frac1v$ for $0<v<1$. Then $a(\frac12)=b(\frac1
 Let $w(s)=s+1$ and $g(s)=s^2$ for $s\ge5$. Then $w(6)=7$.
 ! may be that of all of them or of the last one alone
 
+# The degree of a vertex is the one in the graph that the text names with it
+
+Let $G$ be a graph. Let $v$ be a vertex of $G$. Then the degree of $v$ is at least $1$.
+= Let $G$ be a graph. Let $v$ be a vertex of $G$. Then the degree of $v$ in $G$ is at least $1$.
+
+Let $G$ be a graph. Then the degree of every vertex of $G$ is at least $1$.
+= Let $G$ be a graph. Then for every vertex $v$ of $G$, the degree of $v$ in $G$ is at least $1$.
+
+Let $G$ and $H$ be graphs. Let $v$ be a vertex of $G$. Then the degree of $v$ is at least $1$.
+! can be meant in $G$ or in another graph of the text
+
+# The letter of a number and of a sequence, alone in a definition
+
+Let $a$ be a real number. Let $(a_n)$ be a sequence of real numbers. Set $h(a)\coloneqq 2a$. Then $h(1)=2$.
+= Let $b$ be a real number. Set $h(b)\coloneqq 2b$. Then $h(1)=2$.
+
+Let $a$ be a real number. Let $(a_n)$ be a sequence of real numbers. Set $R_a(z)\coloneqq az$.
+\begin{theorem}
+We have $R_2(1)=2$.
+\end{theorem}
+= For $a\in\mathbb{R}$, set $R_a(z)\coloneqq az$.
+\begin{theorem}
+We have $R_2(1)=2$.
+\end{theorem}
+
+Let $(x_n)$ be a sequence of real numbers. Set $h(x)\coloneqq 2x$. Then $h(1)=2$.
+! alone it can be a number here
+
+Let $(x_n)$ be a sequence of real numbers. For $x\in\mathbb{R}$, set $h(x)\coloneqq 2x$. Then $h(1)=2$.
+= Set $h(t)\coloneqq 2t$. Then $h(1)=2$.
+
 #vocab unitsquare
 
 \begin{definition}For a copula $C$, let $u(C)\coloneqq C(\frac12,\frac12)$.\end{definition}
@@ -3806,19 +3837,6 @@ Let $R$ be a local commutative ring. Let $M$ be the unique maximal ideal of $R$.
 
 Let $G=(V,E)$ be a graph with $|V|=3$. Then $|V|>2$.
 = Let $G=(V,E)$ be a graph. Suppose that $|V|=3$. Then $|V|>2$.
-
-# The degree of a vertex is the one in the graph that the text names with it
-
-#vocab graphs,polynomials
-
-Let $G$ be a graph. Let $v$ be a vertex of $G$. Then the degree of $v$ is at least $1$.
-= Let $G$ be a graph. Let $v$ be a vertex of $G$. Then the degree of $v$ in $G$ is at least $1$.
-
-Let $G$ be a graph. Then the degree of every vertex of $G$ is at least $1$.
-= Let $G$ be a graph. Then for every vertex $v$ of $G$, the degree of $v$ in $G$ is at least $1$.
-
-Let $G$ and $H$ be graphs. Let $v$ be a vertex of $G$. Then the degree of $v$ is at least $1$.
-! can be meant in $G$ or in another graph of the text
 
 # The condition of a letter that the claim names
 
