@@ -594,7 +594,7 @@ Let $n$ be an even integer. There is an integer $k$ with $n=2k$. Let $d$ be a di
 ! an earlier sentence says that there is such an object
 
 Let $(a_n)$ be a sequence of real numbers. Suppose that $a_k\le0$ for some integer $k\ge1$. Then $a_{k+1}\le0$.
-! an earlier sentence says that there is such an object
+! nothing says for which $k$ the statement about $a_k$ holds
 
 Let $(a_n)$ be a sequence with limit $1$. There is an $N\in\mathbb{N}$ such that $a_n>0$ for all $n\ge N$. Let $n\ge N$. Then $a_n>0$.
 ! an earlier sentence says that there is such an object
