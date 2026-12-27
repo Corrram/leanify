@@ -20886,7 +20886,7 @@ def displayRanges (sec : Nat) (toks : List PTok) : M (Except Codes (List PTok)) 
       | some v =>
         let mut same := !inFront || !states
         for p in parts do
-          if (Flex.rangeOf p).1.any (kind · == .special) then
+          if (Flex.rangeOf p).1.any fun u => kind u == .special || through u letters then
             let r ← again p
             same := same && r
         if !same then return .error (displayRangeText v)
