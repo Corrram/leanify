@@ -22061,10 +22061,14 @@ def valueNotLoose (toks : List PTok) (globs : Nat) (sets : List Codes) : M Unit 
     if words.any fun w => (Flex.apposStops ++ Flex.notInName ++ Grammar.superlatives).contains w then
       fail E.finding (named ++ w!"what the value is, and they are not read with it: leave them out, or define the symbol by them alone")
     let isInterval : Bool := (ws.getLast?).any (·.isIn [w!"interval"]) && Natural.fitsInterval ws.dropLast v
-    let isEmptySet : Bool := words == [w!"empty", w!"set"] && (match v with | [t] => t.tok == .cmd w!"emptyset" || t.tok == .cmd w!"varnothing" | _ => false)
+    let isEmptySet : Bool := words == [w!"empty", w!"set"] && (match Natural.bodyOf v with | [t] => t.tok == .cmd w!"emptyset" || t.tok == .cmd w!"varnothing" | _ => false)
     if !isInterval && !isEmptySet then
-      let says : Bool ← tryCatch (do
-          let b ← nounPhrase (words.map fun w => if w == [45] then Chunk.p 45 else Chunk.w w)
+      -- (`negative number`, `positive constant`: a noun that says no kind of number, with the adjectives of one)
+      let anyNumber : Bool := words.length > 1 && (words.getLast?).any [w!"number", w!"constant", w!"value", w!"quantity", w!"scalar", w!"parameter"].contains
+      let ofIntegers : Bool := words.any [w!"even", w!"odd", w!"prime", w!"composite"].contains
+      let tries : List (List Codes) := words :: (if anyNumber then [words.dropLast ++ (if ofIntegers then [w!"integer"] else [w!"real", w!"number"])] else [])
+      let says : Bool ← tries.anyM fun ws' => tryCatch (do
+          let b ← nounPhrase (ws'.map fun w => if w == [45] then Chunk.p 45 else Chunk.w w)
           pure (match b.pred with | none | some (.lam _ .tt .tt) => false | _ => true)) fun _ => pure false
       set st
       if says then fail E.finding (named ++ w!"something of the value that is not read: leave them out, or say it in a sentence of its own")

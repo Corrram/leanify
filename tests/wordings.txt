@@ -2160,7 +2160,7 @@ Let $x$ be a real number and let $y=x+1$. Then $x\in\{t\in\mathbb{R}:t<y\}$.
 ! give this notion a word of its own
 
 \begin{definition}A real number $x$ is called \emph{small} if $|x|<1$.\end{definition} \begin{definition}A real number $x$ is called \emph{small} if $|x|<1$.\end{definition} \begin{theorem}Let $x$ be small. Then $x<1$.\end{theorem}
-= \begin{definition}A real number $x$ is called \emph{small} if $|x|<1$.\end{definition} \begin{theorem}Let $x$ be small. Then $x<1$.\end{theorem}
+= \begin{definition}A real number $x$ is called \emph{small} if $|x|<1$.\end{definition} \begin{definition}A real number $x$ is called \emph{small} if $|x|<1$.\end{definition} \begin{theorem}Let $x$ be a small real number. Then $x<1$.\end{theorem}
 
 \begin{theorem}We call a real number $x$ \emph{good} if $x>0$. Every good real number is nonzero.\end{theorem} \begin{theorem}We call a real number $x$ \emph{good} if $x>1$. Every good real number is positive.\end{theorem}
 ! give this notion a word of its own
@@ -2179,8 +2179,17 @@ Let $D=(0,1)$ be the rescaled surface. Then $\frac12\in D$.
 Let $c=5$ be the negative number. Then $c>4$.
 ! say something of the value
 
+Let $c=5$ be the positive constant. Then $c>4$.
+! say something of the value
+
+Let $f(x)=x^2$ denote the decreasing function. Then $f(2)=4$.
+! say something of the value
+
 Let $n=8$ be the number of vertices of the cube. Then $n>4$.
 ! say what the value is
+
+Let $A=\emptyset$ be the empty set. Then $A\subseteq\mathbb{R}$.
+= Let $A=\emptyset$. Then $A\subseteq\mathbb{R}$.
 
 Let $c=5$ be the critical constant. Then $c>4$.
 = Let $c=5$. Then $c>4$.

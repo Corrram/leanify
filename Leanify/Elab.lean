@@ -1457,7 +1457,17 @@ def withDomains (W : List (Nat × Ty × List (Option Tm))) (tvs : List (List Nat
     | .imp p q =>
       let p' := go { s with cond := true, after := conditionsAhead 64 q } false p
       .imp p' (go { s with before := s.before ++ factsOf p' } false q)
-    | .iff p q => .iff (go i false p) (go i false q)
+    | .iff p q =>
+      -- (`Let $T$ be the set of all tame integers.`: `n ∈ T` if and only if …, where the words are about the elements of `T`, as inside a set)
+      let rec isSet : Tm → Bool
+        | .loc (_ + 1) => true
+        | .app f _ => isSet f
+        | _ => false
+      let isElement : Tm → Bool
+        | .app f (.loc 0) => isSet f
+        | _ => false
+      let beside (x : Tm) : Spot := if s.cond && isElement x then { i with own := true :: i.own.drop 1 } else i
+      .iff (go (beside q) false p) (go (beside p) false q)
     | .not p => .not (go i false p)
     | .all ty b => .all ty (go (s.under false) false b)
     | .ex ty b => .ex ty (go (s.under true) false b)
