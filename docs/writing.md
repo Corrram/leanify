@@ -11688,7 +11688,8 @@ Letters of a result or a proof:
 | the variable of a result or a proof | `Let $w\in[\frac12,1)$.` (in a proof, `Let $x\in(0,\infty)$. Then $\frac{(x-1)^2}{x}\ge0$.` binds `x` in the later steps of the proof); a condition binds its variables as well: `Let $c>0$.`, `Let $c>0$ and $z\in(0,1)$.` |
 | a bound as the domain | `For every $c>0$, …`, `For $c\ge1$, set …`, `For $0<t\le1$, …` (`c>0` is `c\in(0,\infty)`, `0<t\le1` is `t\in(0,1]`) |
 | a domain that uses an earlier variable | `Let $x\in(0,1]$ and $e\in[0,x]$.` (the claims that use `e` are also about `x`) |
-| a fixed variable | `Fix $x>0$.`, `Fix an integer $k\ge3$.`, `Fix an integer $k\ge3$ and $\lambda>0$.`, `Fix a sufficiently large $R$.`, `Let $c>0$ be fixed.`, `Let $m\ge1$ be a fixed integer.`, `Let $\gamma$ be fixed.` (in a result or a proof, as `Let …`). In the running text, the variable is fixed for the section: `To describe the supporting lines of the region, fix $\kappa>0$ and define \[d_\kappa(x,z)\coloneqq x^2z-\kappa\,xz^2.\]`, `For the second regime, fix $b\in(0,\frac12)$ and put $\kappa_b\coloneqq\frac{2(1-b)}{b}$.` About a letter in force, `Fix $x$.` and `Let $x$ be fixed.` say nothing new, and in a proof they do not say what another letter is ([Where a letter holds](#where-a-letter-holds)). `Fix a small $\zeta>0$` does not say how small, and is refused with a finding |
+| a fixed variable | `Fix $x>0$.`, `Fix an integer $k\ge3$.`, `Fix an integer $k\ge3$ and $\lambda>0$.`, `Let $c>0$ be fixed.`, `Let $m\ge1$ be a fixed integer.`, `Let $\gamma$ be fixed.` (in a result or a proof, as `Let …`). In the running text, the variable is fixed for the section: `To describe the supporting lines of the region, fix $\kappa>0$ and define \[d_\kappa(x,z)\coloneqq x^2z-\kappa\,xz^2.\]`, `For the second regime, fix $b\in(0,\frac12)$ and put $\kappa_b\coloneqq\frac{2(1-b)}{b}$.` About a letter in force, `Fix $x$.` and `Let $x$ be fixed.` say nothing new, and in a proof they do not say what another letter is ([Where a letter holds](#where-a-letter-holds)). `Fix a small $\zeta>0$` does not say how small, and is refused with a finding |
+| a sufficiently large or small number | `Let $a>0$. Fix a sufficiently large $R$. Then $R>a$.`, `Let $a>0$. Fix a sufficiently small $\varepsilon>0$. Then $\varepsilon<a$.` (what follows holds for every number beyond some bound, as `for all sufficiently large $R$`. The bound may depend on the letters that are introduced before this sentence, and on no later one: `Fix a sufficiently large $R$. Let $a>0$. Then $R>a$.` claims one bound for all `a`) |
 | a bound on a term | `Let $x$ be a real number. Let $x^2<4$.`, and after `Let $n$ be an integer.` also `Let $x>0$, and let $2n+1>5$.`: where all letters of the bound are known, these words introduce nothing and state a condition, as `Suppose that $x^2<4$.` The same holds for a notation: after `We write $\Delta$ for $b^2-4ac$.`, `Let $\Delta>0$.` is the condition `b^2-4ac>0` on the letters `a`, `b` and `c` of the text. And it holds for a symbol that the result itself defines: `Let $k$ be an integer. Set $M\coloneqq2k+1$. Let $M>5$.` About a symbol that the running text defines, write `Suppose that $M>5$.`: `Let $M>5$.` introduces a new `M` there |
 | a symbol of a result | `Let $x>0$. Set $y\coloneqq x^2$. Then $y>0$.` (a definition that uses the variables of the result or proof, or the fixed variables of the section, takes them as implicit parameters); a set too: `Let $a$ and $b$ be real numbers. Let $A=\{a,b\}$. Then $a\in A$.` |
 | a symbol with a variable as its subscript | `Let $c>0$, and let $n\ge2$ be an integer. Set $\delta_n\coloneqq\frac cn$. Then $\delta_n>0$.` (the name of the symbol is `\delta_n`, and it takes `c` and `n` as implicit parameters: each use is the symbol at the `n` of its context. Outside the result the name is not defined; a family for every `n` is defined under a binder, `For $n\ge2$, set …`) |
@@ -12986,14 +12987,14 @@ The same holds for a letter that an earlier sentence of the result has introduce
 stands directly before `Let $f$ be a continuous function.`, both hold: [Letters that several
 sentences share](#letters-that-several-sentences-share).)
 
-In the running text, a later `Let` about a letter takes the place of the earlier one. What the text
-has described with the earlier letter ends with it. After `Let $a$ be a positive real number. Let
-$b$ be a real number with $b>a$.`, the sentence `Now let $a$ be a negative real number.` introduces
-a new `a`, and a later result that uses `b` is refused, because `b` was described with the earlier
-`a`. The same holds in a result that introduces the `a` of the text again: say there what `b` is, or
-use another letter. So `For every $a>1$ we have $b>1$.` is refused after the first two sentences:
-the words do not say which `a` is meant. For a condition on the `a` of the text, write
-`If $a>1$, then $b>1$.` A `Let` that introduces `a` anew and names `b` itself
+**In the running text**, a later `Let` about a letter takes the place of the earlier one. What the
+text has described with the earlier letter ends with it. After `Let $a$ be a positive real number.
+Let $b$ be a real number with $b>a$.`, the sentence `Now let $a$ be a negative real number.`
+introduces a new `a`, and a later result that uses `b` is refused, because `b` was described with
+the earlier `a`. The same holds in a result that introduces the `a` of the text again: say there
+what `b` is, or use another letter. So `For every $a>1$ we have $b>1$.` is refused after the first
+two sentences: the words do not say which `a` is meant. For a condition on the `a` of the text,
+write `If $a>1$, then $b>1$.` A `Let` that introduces `a` anew and names `b` itself
 (`Let $a$ be a real number with $a>b$.`) speaks of the `b` from before, which stays described with
 the earlier `a`. Bounds alone (`Let $a>2$.`) are a condition on an `a` with which the text has
 described another letter, if no result stands between the two sentences.
@@ -13117,8 +13118,8 @@ introduction says more than bounds, the words do not say whether this still hold
 | `Let $a>0$ and let $f$ be a continuous function on $[0,a]$.` | `Then $f$ is bounded for every $a>1$.` | `If $a>1$, then $f$ is bounded.`, for the same reason |
 | `Let $p$ be a prime number.` | `For all $p$ we have $p\ge2$.` | refused, as every `for all $x$` without a bound or a set where an earlier sentence says more of `x` than that it is a real number: is `p` still a prime number? Write `for every prime number $p$`, or leave the range out (`Then $p\ge2$.`). Where the letter is the argument of a function, as in `$f(x)=0$ for all $x$`, the domain of the function says which values are meant |
 
-Where the `Let` stands in the running text, `For every $x>0$ we have …` in a result introduces an `x`
-of its own ([Where a letter holds](#where-a-letter-holds)).
+Where the `Let` stands in the running text, `For every $x>0$ we have …` in a result introduces an
+`x` of its own ([Where a letter holds](#where-a-letter-holds)).
 
 **Two sentences with `Let` about one letter.** If no statement stands between them, both hold, with
 what a `Suppose` between them assumes. A statement ends what a bound alone says of the letter:
@@ -13180,10 +13181,10 @@ up to one that has a range or a condition of its own on the same letter:
 | `For every $x\in A$ we have $x>0$, and if $a>1$, then $x>2$, and for every $z\in B$ we have $z>0$.` | refused: the last statement would have the condition of the second one, which stands inside the first range. Write it as a sentence of its own |
 | `If $a>0$, then $a^3>0$, and $a^3<1$ if $a<1$.`, `If $n$ is even, then …, and … if $n$ is odd.` | refused: the condition at the end is of the same kind as the first one, so that it may take its place or be added to it. After `Let $a$ be a real number.` write `…, and if $a<1$, then $a^3<1$.` or `…, and if moreover $a<1$, then $a^3<1$.` |
 
-A letter that a claim names again is the letter of its condition: in `If $n=4$, then every group $G$
-of order $n$ is abelian.`, the order is the `n` with `$n=4$`. A letter that the result has
-introduced is always this object. A letter is bound once. These sentences use it for two things, and
-are refused:
+A letter stands for one object in a sentence. A letter that the result has introduced keeps its
+meaning, and one that a claim names again is the letter of its condition: in `If $n=4$, then every
+group $G$ of order $n$ is abelian.`, the order is the `n` with `$n=4$`. These sentences use a letter
+for two things, and are refused:
 
 * two phrases introduce the letter, one inside the other: `For every real number $x$, $f(x)>0$ for
   all $x\in A$.`, `For every integer $n>3$ there is an integer $n>5$.`, `For every real number $x$,
@@ -13237,8 +13238,8 @@ Let $x_1,\ldots,x_n$ be real numbers with $x_i\le c$ for all $i$.`).
 
 **In a proof**, the letters of the statement keep what the statement says of them at its end.
 `Let $x<0$.` is a condition on them. `Let $x\in[0,1]$.` and `Let $x$ be an integer.` introduce `x`
-anew. When a second assumption or a second `Let` begins another case is in
-[Hypotheses](#hypotheses-assumptions-cases-contradictions).
+anew. The section [Hypotheses](#hypotheses-assumptions-cases-contradictions) says when a second
+assumption or a second `Let` begins another case.
 
 **Order.** In the Lean statement, the hypotheses of a result stand after its variables. A
 hypothesis stands before a variable where the condition on the variable has a meaning only under
