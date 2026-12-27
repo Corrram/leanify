@@ -1843,10 +1843,32 @@ Let $p$ be a prime number. For every $p\ge3$, we have $p>2$.
 = Let $p$ be a prime number. If $p\ge3$, then $p>2$.
 
 Let $x\in(1,2)$. For every $x>0$, we have $x^2>0$.
-! something is assumed of $x$ before
+= For every real number $x>0$, we have $x^2>0$.
 
 Let $n>3$ be an odd integer. For every $n\ge0$, we have $n+1>0$.
 ! something is assumed of $n$ before
+
+Let $x\in[0,1]$. Then $x\le1$ for all $x\ge0$.
+= For every real number $x\ge0$, we have $x\le1$.
+
+Let $x>1$. Then $x^2>1$ for all $x>0$.
+= For every real number $x>0$, we have $x^2>1$.
+
+Let $x$ be a real number with $x^3>1$. Then $x^2>1$ for all $x>0$.
+= For every real number $x>0$, we have $x^2>1$.
+
+Let $A$ be a set of real numbers and let $x\in A$. For every $x>0$, we have $x^2>0$.
+! something is assumed of $x$ before
+
+Let $x$ be a real number. Suppose that $x\in[0,1]$. Then $x\le1$. We have $x+1>0$ for all $x\ge0$.
+= Let $x$ be a real number. Suppose that $x\in[0,1]$. Then $x\le1$. For every real number $y\ge0$, we have $y+1>0$.
+
+\begin{theorem} Let $(a_n)$ be a sequence of real numbers. Then $a_1^2\ge0$. \end{theorem}
+Let $a>1$.
+\begin{theorem} We have $a^2>1$. For every $a>0$, we have $a^3>0$. \end{theorem}
+= \begin{theorem} Let $(a_n)$ be a sequence of real numbers. Then $a_1^2\ge0$. \end{theorem}
+Let $a>1$.
+\begin{theorem} We have $a^2>1$. For every real number $b>0$, we have $b^3>0$. \end{theorem}
 
 Let $a>1$.
 \begin{theorem}We have $a^2>1$. For every $a>0$, we have $a^3>0$.\end{theorem}
@@ -3617,6 +3639,15 @@ Let $a>0$. Let $b$ be a real number. Suppose that $b>a$. We have $b>1$ for all $
 Let $a>0$. Let $b>a$. For every $a>1$ we have $a^2>1$.
 = Let $a>1$. Then $a^2>1$.
 
+Let $a>0$ and let $b>a$. Then $b>1$ for every $a>1$.
+= Let $a>0$ and let $b>a$. If $a>1$, then $b>1$.
+
+Let $a>0$ and let $f$ be a continuous function on $[0,a]$. Then $f$ is bounded for every $a>1$.
+= Let $a>0$ and let $f$ be a continuous function on $[0,a]$. If $a>1$, then $f$ is bounded.
+
+Let $a>0$ and let $f$ be a continuous function on $[0,a]$. For every $a>1$, the function $f$ is bounded.
+= Let $a>0$ and let $f$ be a continuous function on $[0,a]$. If $a>1$, then $f$ is bounded.
+
 \begin{theorem} Let $x>1$. Then $x>0$. \end{theorem}
 Let $a$ be a positive real number. Let $b$ be a real number with $b>a$.
 \begin{theorem} For every $b>2a$ we have $b>0$. \end{theorem}
@@ -3694,6 +3725,26 @@ Let $(x_n)$ be a sequence of real numbers. Suppose that $x_n>0$ for all $n$. The
 
 Let $x_1,\ldots,x_n$ be real numbers. Suppose that $x_i>0$ for all $i$. Then $x_1>0$. We have $x_1^2\ge0$ for all real numbers $x_1,\ldots,x_n$.
 = Let $x_1,\ldots,x_n$ be real numbers. Suppose that $x_i>0$ for all $i$. Then $x_1>0$. For all real numbers $y_1,\ldots,y_n$ we have $y_1^2\ge0$.
+
+\section{First}
+Let $(x_n)$ be a sequence of real numbers.
+\begin{theorem} Suppose that $x_n>0$ for all $n$. Then $x_1>0$. For all real numbers $x_1,\ldots,x_n$ we have $x_1^2\ge0$. \end{theorem}
+= \section{First}
+Let $(x_n)$ be a sequence of real numbers.
+\begin{theorem} Suppose that $x_n>0$ for all $n$. Then $x_1>0$. \end{theorem}
+\begin{theorem} For all real numbers $y_1,\ldots,y_n$ we have $y_1^2\ge0$. \end{theorem}
+
+\section{First}
+Let $(x_n)$ be a sequence of real numbers.
+\section{Second}
+\begin{theorem} Let $x_1,\ldots,x_n$ be real numbers. Suppose that $x_i>0$ for all $i$. Then $x_1>0$. For all real numbers $x_1,\ldots,x_n$ we have $x_1^2\ge0$. \end{theorem}
+= \begin{theorem} Let $x_1,\ldots,x_n$ be real numbers. Suppose that $x_i>0$ for all $i$. Then $x_1>0$. \end{theorem}
+\begin{theorem} For all real numbers $x_1,\ldots,x_n$ we have $x_1^2\ge0$. \end{theorem}
+
+\begin{theorem} Let $(a_n)$ be a sequence of real numbers. Then $a_1^2\ge0$. \end{theorem}
+\begin{theorem} Let $a\colon\mathbb{R}\to\mathbb{R}$ be a function with $a(1)=1$. Fix $a$. Then $a(1)>0$. \end{theorem}
+= \begin{theorem} Let $(a_n)$ be a sequence of real numbers. Then $a_1^2\ge0$. \end{theorem}
+\begin{theorem} Let $a\colon\mathbb{R}\to\mathbb{R}$ be a function with $a(1)=1$. Then $a(1)>0$. \end{theorem}
 
 Let $x_1,\ldots,x_n$ be real numbers. Suppose that $x_i>0$ for all $i$. Then $x_1>0$. For all real numbers $x_1,\ldots,x_n$ we have $x_1^2\ge0$.
 = \begin{theorem} Let $x_1,\ldots,x_n$ be real numbers. Suppose that $x_i>0$ for all $i$. Then $x_1>0$. \end{theorem}
