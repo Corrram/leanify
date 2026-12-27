@@ -8094,7 +8094,13 @@ def term : Nat → Scope → PF → MT → M (Tm × Ty)
       -- (`$f=x^2$ on $D$` names the function by its value: `$f(x)=x^2$ for all $x\in D$`)
       if rels.contains .eq && ts.any fun t => t.2 == .real && shift 1 0 t.1 != t.1 then
         fail E.finding w!"an equation of a function with a formula: write the function with its variable ($f(x)=x^2$ for all $x\\in D$)"
-      let inside ← member f ((w!"@t", a) :: sc) (.loc 0, a) d
+      -- (a range, `$f=g$ for $x>0$`, is about the points where the functions are defined: `Compile.rangeMark`)
+      let (d, ofRange) : MT × Bool := match d with
+        | .app (.id m) [s] => if m == w!"@range" then (s, true) else (d, false)
+        | _ => (d, false)
+      let sc' : Scope := (w!"@t", a) :: sc
+      let own ← if ofRange then fnDomains (member f) sc' a 4096 (x :: rest.map (·.2)) [] else pure []
+      let inside := conjAll (((own ++ [← member f sc' (.loc 0, a) d]).filter (· != .tt)).eraseDups)
       let body ← fnChain ts rels
       pure (.all a (if inside == .tt then body else .imp inside body), .prop)
     | .sup (.app h [a]) e => do

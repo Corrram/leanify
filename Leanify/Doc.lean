@@ -4011,10 +4011,19 @@ def closedBound (m : MT) (sc : Scope := []) : M Tm := do
       let (t, ty) ← Elab.term 100000 sc none m
       coerce t ty .real
 
+/-- The set of a range, `for $x>0$`, as the set of an adjective or of a relation between functions: the statement is about its points in the domain of the function
+(`adjectiveTm`, `@on`). -/
+def rangeMark (S : MT) : MT := .app (.id w!"@range") [S]
+
+/-- A set without the mark of a range, and whether it had one. -/
+def rangeMarkOf (d : MT) : MT × Bool := match d with
+  | .app (.id s) [x] => if s == w!"@range" then (x, true) else (d, false)
+  | _ => (d, false)
+
 /-- The type and predicate of a domain formula (`[0,1]`, `[-1,1]`, `\CC`). The ends
 of an interval may use the binders `sc` before it; the predicate is a term in `sc`. -/
 def domainOf (calculus : Bool) (d : MT) (sc : Scope := []) : M (Ty × Option Tm) := do
-  let d ← Elab.resolveAlt sc d
+  let d ← Elab.resolveAlt sc (rangeMarkOf d).1
   -- an interval that is a type of the article's vocabulary (`[0,1]` in `unitsquare`)
   if let some iv ← (if calculus then pure none else Elab.intervalType d) then return (iv.ty, none)
   match d with
@@ -12132,6 +12141,11 @@ def prop (sc : Scope) (pf : PF) (m : MT) : M Tm := do
   let (t, ty) ← term F sc pf m
   if ty == .prop then pure t else fail E.type
 
+/-- The first domain of a definition as a set of the scope around it. A condition on the argument, `|x|<1`, is written about the argument itself, the innermost letter. -/
+def firstDomain (g : Glob) : Option Tm := match (g.doms.head?).join, g.ty with
+  | some p, .fn a _ => some (if Tm.shift 1 0 p == p then p else .lam a .tt (betaDeep 64 (.app p (.loc 0))))
+  | p, _ => p
+
 /-- The domain (type, predicate) of a point-free function formula such as `\nu-\rho`. -/
 def pfDomain : Nat → MT → M (Option (Ty × Option Tm))
   | 0, _ => pure none
@@ -12142,7 +12156,7 @@ def pfDomain : Nat → MT → M (Option (Ty × Option Tm))
       | some (i, g) => do
         if (← get).openDoms.contains i then fail E.stop (Elab.openDomainText n)
         match g.ty with
-        | .fn a _ => pure (some (a, (g.doms.head?).join))
+        | .fn a _ => pure (some (a, firstDomain g))
         | _ => pure none
       | none => pure none
     | .minus x y | .add x y | .mul x y | .div x y => do
@@ -16355,15 +16369,73 @@ inductive RangeSet where
   | set (S : MT) (isOpen : Bool)
   | words
 
+/-- An open interval, the line, or the line without some numbers. -/
+def openSet (d : MT) : Bool := match d with
+  | .ival _ _ a b => a && b
+  | .tuple [_, _] => true
+  | .id n => n == w!"\\mathbb{R}"
+  | d => (Math.otherThanOf d).isSome
+
+/-- The conditions that a formula joins with `and`, `$x>0$ and $x<1$`. One with `or` counts as one, `$x<0$ or $x>1$`. `none`: the formula says something else. -/
+def joinedRelations : Nat → MT → Option (List MT)
+  | 0, _ => none
+  | f + 1, φ => match φ with
+    | .chain _ rs => if rs.all fun (r, _) => [Rel.eq, .ne, .lt, .le, .gt, .ge, .mem, .nmem].contains r then some [φ] else none
+    | .land a b => (joinedRelations f a).bind fun l => (joinedRelations f b).map (l ++ ·)
+    | .conj xs => (xs.mapM (joinedRelations f)).map List.flatten
+    | .lor a b => if (joinedRelations f a).isSome && (joinedRelations f b).isSome then some [φ] else none
+    | .app (.id p) [x] => if p == w!"@paren" then joinedRelations f x else none
+    | _ => none
+
+/-- Whether the numbers with a condition are an open set, as far as its form shows it, and whether they are several pieces (`$x\ne0$`, `$x<0$ or $x>1$`). -/
+def conditionShape : Nat → MT → Bool × Bool
+  | 0, _ => (false, true)
+  | f + 1, φ => match φ with
+    | .chain _ rs => (rs.all fun (r, d) => [Rel.ne, .lt, .gt].contains r || (r == .mem && openSet d),
+        rs.any fun (r, d) => r == .ne || r == .nmem || (r == .mem && (Math.otherThanOf d).isSome))
+    | .land a b => let x := conditionShape f a; let y := conditionShape f b; (x.1 && y.1, x.2 || y.2)
+    | .lor a b => ((conditionShape f a).1 && (conditionShape f b).1, true)
+    | .conj xs => let l := xs.map (conditionShape f); (l.all (·.1), l.any (·.2))
+    | .app _ [x] => conditionShape f x
+    | _ => (false, true)
+
+/-- A range of the letter `v` with one more condition on it, `for all $x>0$ with $x<1$`. -/
+def RangeSet.withCondition (v : Codes) (S : RangeSet) (φ : MT) : RangeSet :=
+  match joinedRelations 64 φ with
+  | none => .words
+  | some l =>
+    let isOpen := l.all fun ψ => (conditionShape 64 ψ).1
+    match S with
+    | .words => .words
+    | .all => .set (.setCond (.id v) l) isOpen
+    | .set (.setCond (.id u) own) o => if u == v then .set (.setCond (.id v) (own ++ l)) (o && isOpen) else .words
+    | .set A o => .set (.setCond (.id v) (.chain (.id v) [(.mem, A)] :: l)) (o && isOpen)
+
+/-- The conditions behind the letter of a noun phrase, `with $x>0$ and $x<1$`. `none`: something else stands there. -/
+def phraseConditions (cs : List Chunk) : Option (List MT) :=
+  let rec go : Nat → List Chunk → List MT → Option (List MT)
+    | 0, _, _ => none
+    | f + 1, cs, out => match cs with
+      | .m ts :: r => do
+        let φ ← Math.parseFormula ts
+        match r with
+        | [] => some (out ++ [φ])
+        | .p 44 :: .w w :: r' => if w == w!"and" then go f r' (out ++ [φ]) else none
+        | .p 44 :: r' => go f r' (out ++ [φ])
+        | .w w :: r' => if w == w!"and" then go f r' (out ++ [φ]) else none
+        | _ => none
+      | _ => none
+  match cs with
+  | [] => some []
+  | .w a :: .w b :: r => if a == w!"such" && b == w!"that" then go 16 r [] else none
+  | .w a :: r => if a == w!"with" || a == w!"satisfying" then go 16 r [] else none
+  | _ => none
+
 /-- The range `b` of a statement, where all its letters are new here: the letters, and what it says of them. -/
 def rangeSetOf (sc : Scope) (b : Bind) : M (Option (List Codes × RangeSet)) := do
   let ofDomain (v : Codes) (d : MT) : List Codes × RangeSet :=
     let (d, _) := Math.aloneOf d
-    if Math.isUnstatedReals d then ([v], .all) else
-    ([v], .set d (match d with
-      | .ival _ _ a b => a && b
-      | .id n => n == w!"\\mathbb{R}"
-      | d => (Math.otherThanOf d).isSome))
+    if Math.isUnstatedReals d then ([v], .all) else ([v], .set d (openSet d))
   match b with
   | .every vs d => do
     if vs.isEmpty || (Math.valueUses d).isSome || (← vs.anyM fun v => do pure (← newLetters sc (.id v)).isEmpty) then return none
@@ -16372,27 +16444,55 @@ def rangeSetOf (sc : Scope) (b : Bind) : M (Option (List Codes × RangeSet)) := 
     let vs := (npOwn np).eraseDups
     if vs.isEmpty || (← vs.anyM fun v => do pure (← newLetters sc (.id v)).isEmpty) then return none
     let real : List (List Codes) := [[w!"real", w!"number"], [w!"real", w!"numbers"], [w!"real"], [w!"reals"]]
-    pure (some (match vs, np.reverse with
-      | [v], .m ts :: ws =>
-        if ws.length != (wordsOf np).length || !real.contains (wordsOf np) then (vs, .words) else
-        match Grammar.binderMath ts with
-        | some (_, d) => ofDomain v d
-        | none => (vs, if (varName ts).isSome then .all else .words)
+    -- (`for every positive real number $x$`, `for all real numbers $x$ with $x>0$ and $x<1$`)
+    let front := np.takeWhile fun c => match c with | .w _ => true | _ => false
+    let signs := (wordsOf front).takeWhile fun w => (signRel w).isSome
+    let ws := (wordsOf front).drop signs.length
+    pure (some (match vs, np.drop front.length with
+      | [v], .m ts :: rest =>
+        if !(real.contains ws || (ws.isEmpty && !signs.isEmpty)) then (vs, .words) else
+        let range : Option RangeSet := match Grammar.binderMath ts with
+          | some (_, d) => some (ofDomain v d).2
+          | none => if (varName ts).isSome then some .all else none
+        match range, phraseConditions rest with
+        | some S, some φs => (vs, ((signs.filterMap fun w => (signRel w).map fun r => MT.chain (.id v) [(r, .num 0)]) ++ φs).foldl (RangeSet.withCondition v) S)
+        | _, _ => (vs, .words)
       | _, _ => (vs, .words)))
   | .ifCond φ => do
-    let .chain _ rs := φ | return none
-    if !(rs.all fun (r, _) => [Rel.eq, .ne, .lt, .le, .gt, .ge, .mem].contains r) then return none
+    if (joinedRelations 64 φ).isNone && !(match φ with | .land .. | .lor .. | .conj _ | .lnot _ => true | _ => false) then return none
     match ← newLetters sc φ with
     | [] => pure none
-    | [v] => pure (some ([v], .set (.setCond (.id v) [φ]) (rs.all fun (r, _) => [Rel.ne, .lt, .gt].contains r)))
+    | [v] => pure (some ([v], RangeSet.all.withCondition v φ))
     | vs => pure (some (vs, .words))
   | _ => pure none
 
-/-- Whether the set of a range leaves out single numbers (`for $x\ne0$`). -/
+/-- Whether the set of a range leaves out single numbers (`for $x\ne0$`), or has several pieces. -/
 def hasHole : RangeSet → Bool
-  | .set (.setCond _ [.chain _ rs]) _ => rs.any (·.1 == Rel.ne)
+  | .set (.setCond _ φs) _ => φs.any fun φ => (conditionShape 64 φ).2
   | .set d _ => (Math.otherThanOf d).isSome
   | _ => false
+
+/-- Whether conditions on the letter `v` leave no number, as far as their bounds in figures show it: `$x<0$` and `$x>1$`. -/
+def leavesNone (v : Codes) (φs : List MT) : Bool :=
+  let ends (φ : MT) : List (Bool × Bool × MT) := match φ with
+    | .chain x [(.mem, d)] => if !isTheLetter v x then [] else (match (Math.aloneOf d).1 with
+      | .ival a b s t => [(true, s, a), (false, t, b)]
+      | .interval a b => [(true, false, a), (false, false, b)]
+      | .tuple [a, b] => [(true, true, a), (false, true, b)]
+      | _ => [])
+    | .chain x [(.eq, a)] => if isTheLetter v x then [(true, false, a), (false, false, a)] else []
+    | φ => numeralBounds v 16 φ
+  let bs := φs.flatMap ends
+  bs.any fun (low, s, a) => low && bs.any fun (low', t, b) => !low' && match Math.numeralOf a, Math.numeralOf b with
+    | some (p, q), some (p', q') => p' * (q : Int) < p * (q' : Int) || (p' * (q : Int) == p * (q' : Int) && (s || t))
+    | _, _ => false
+
+def emptyRangeText : Codes :=
+  w!"no number satisfies all conditions of a range of this sentence, or of a hypothesis before it (`$f(x)=0$ for $x<0$ and $x>1$`), so that it says nothing: `and` joins conditions on one number. Write `whenever $x<0$ or $x>1$`, or say it for each of the two"
+
+/-- The same of a range about the argument of a function that the statement does not write. -/
+def emptySetText : Codes :=
+  w!"no number satisfies all conditions of this range, so that the statement says nothing: `and` joins conditions on one number. Write it for the values (`$f(x)=0$ whenever $x<0$ or $x>1$`), or say it for each of the two (`$f$ vanishes for $x<0$, and $f$ vanishes for $x>1$`)"
 
 /-- The words of a list of properties, `increasing and convex`, `continuous, positive and bounded`: each property with its words. -/
 def listedWords (np : List Chunk) : Option (List (List Codes)) :=
@@ -16421,12 +16521,14 @@ def statedOn (sc : Scope) (vs : List Codes) (S : RangeSet) : Nat → Clause → 
     let readable (ms : List MT) : M Unit := do
       if (S matches .words) || !argumentLetters.contains v || ms.any fun m => (MT.names 64 m).any (sequenceLetter st) then idle
       -- (`If $f(x)=x^2$, then $f$ is convex.`: the condition is about the function, for every argument, and not about its argument)
-      if let .set (.setCond _ [φ]) _ := S then
-        for n in (MT.names 64 φ).eraseDups do
+      if let .set (.setCond _ φs) _ := S then
+        for n in (φs.flatMap (MT.names 64)).eraseDups do
           if n != v then
             if ← aboutFunction sc 16 (.id n) then
               fail E.stop (w!"the condition on $" ++ n ++ w!"$ does not say for which $" ++ v ++ w!"$ it holds: write `for all $" ++ v ++
                 w!"$` behind it, or name the set (`on $\\{x:g(x)>0\\}$`)")
+        -- (`$f=g$ for $x<0$ and $x>1$`)
+        if leavesNone v φs then fail E.stop emptySetText
     match k with
     | .adjectives s adjs => do
       if adjs.any (·.2.isSome) || !(← aboutFunction sc 16 s) then return none
@@ -16443,7 +16545,7 @@ def statedOn (sc : Scope) (vs : List Codes) (S : RangeSet) : Nat → Clause → 
             w!"constant", w!"affine", w!"linear"] then
           fail E.stop (w!"`" ++ w ++ w!"` may be meant on the set of the range or on each of its intervals: write `on $(0,\\infty)$` or " ++
             w!"`on $(-\\infty,0)$ and on $(0,\\infty)$`")
-      pure (some (.adjectives s (adjs.map fun a => (a.1, some A))))
+      pure (some (.adjectives s (adjs.map fun a => (a.1, some (rangeMark A)))))
     | .notions s names disj => do
       if !(← aboutFunction sc 16 s) then return none
       if disj || names.any fun ws => (st.notions.lookup ws).isSome then idle
@@ -16462,7 +16564,7 @@ def statedOn (sc : Scope) (vs : List Codes) (S : RangeSet) : Nat → Clause → 
       if !(← sides.anyM (aboutFunction sc 16)) then return none
       readable sides
       pure (some (match S with
-        | .set A _ => .scoped (.app (.id w!"@on") [φ, A]) [] none none
+        | .set A _ => .scoped (.app (.id w!"@on") [φ, rangeMark A]) [] none none
         | _ => k))
     | .both ks => do
       let rs ← ks.mapM (statedOn sc vs S f)
@@ -16472,6 +16574,9 @@ def statedOn (sc : Scope) (vs : List Codes) (S : RangeSet) : Nat → Clause → 
     | .noneExist c => do
       if (← statedOn sc vs S f c).isSome then idle
       pure none
+    -- (conditions on other letters)
+    | .ifThen φ k => do pure ((← statedOn sc vs S f k).map (.ifThen φ ·))
+    | .ifClause h k => do pure ((← statedOn sc vs S f k).map (.ifClause h ·))
     | _ => pure none
 
 /-- Words about a function with a range behind them, `constant for $x>0$`, `increasing and convex for all $x\in A$`, `increasing for $x>0$ and
@@ -16493,6 +16598,20 @@ def rangesOfPhrase : Nat → List Chunk → Option (List (List Chunk × Bind))
         | none => match varName ts with
           | some v => some (.every [v] (Grammar.bareDomain v))
           | none => (Math.parseFormula ts).map Bind.ifCond
+      -- (`constant for $x>0$ and $x<1$`: conditions on the letter of the range)
+      let own : List Codes := match b with | .every vs _ => vs | .ifCond φ => MT.names 64 φ | _ => []
+      let rec conds : Nat → List Chunk → List Bind × List Chunk
+        | 0, r => ([], r)
+        | n + 1, r =>
+          let next : Option (Bind × List Chunk) := match r with
+            | .p 44 :: .w w :: .m us :: r' | .w w :: .m us :: r' =>
+              if w == w!"and" || w == w!"with" then (Grammar.rangeOn own us).map (.ifCond ·, r') else none
+            | _ => none
+          match next with
+          | some (c, r') => let (l, r'') := conds n r'; (c :: l, r'')
+          | none => ([], r)
+      let (cs, rest) := conds rest.length rest
+      let b := if cs.isEmpty then b else .many (b :: cs)
       match rest with
       | [] => some [(front, b)]
       | .p 44 :: c :: r => if is w!"and" c then ((front, b) :: ·) <$> rangesOfPhrase f r else none
@@ -16500,20 +16619,92 @@ def rangesOfPhrase : Nat → List Chunk → Option (List (List Chunk × Bind))
     | [] => none
     | r => some [(front, .noun r)]
 
+/-- `scopeOfBind` for what is said of functions on a range: a letter of a noun phrase is a function where the words say so. `For all flows $(H,Y,\psi)$ and all $h\in H$, …`: `\psi`
+is no function on the line. -/
+def scopeOfMaps (b : Bind) : Scope :=
+  let nps : List (List Chunk) := (match b with | .many bs | .hyp (.many bs) => bs | .hyp b => [b] | b => [b]).filterMap fun (b : Bind) => match b with | .noun np => some np | _ => none
+  let others : List Codes := (nps.filter fun np => !(wordsOf np).any [w!"function", w!"functions", w!"map", w!"maps"].contains).flatMap npOwn
+  (scopeOfBind b).map fun (v, t) => (v, if others.contains v then Ty.real else t)
+
+/-- The quantifiers and conditions that a binder joins. -/
+def bindParts (b : Bind) : List Bind := match b with | .many bs => bs | b => [b]
+
+/-- A condition that formulas make, `$x<0$ or $x>1$`, as one formula. -/
+def conditionFormula : Nat → Clause → Option MT
+  | 0, _ => none
+  | f + 1, c => match c with
+    | .fact φ | .scoped φ [] none none => some φ
+    | .orC p q => (conditionFormula f p).bind fun φ => (conditionFormula f q).map (MT.lor φ ·)
+    | .xorC p q => (conditionFormula f p).bind fun φ => (conditionFormula f q).map fun ψ => .land (.lor φ ψ) (.lnot (.land φ ψ))
+    | _ => none
+
+/-- The quantifiers and conditions around a statement, the outermost first, and the statement: `$f=g$ for all real numbers $x$ with $x>0$ and $x<1$`, `if $x>0$, then $f=g$`. -/
+def rangesAround : Nat → Clause → List Bind × Clause
+  | 0, c => ([], c)
+  | f + 1, c =>
+    let around (bs : List Bind) (k : Clause) : List Bind × Clause := let r := rangesAround f k; (bs ++ r.1, r.2)
+    match c with
+    | .under b k => around (bindParts b) k
+    | .forEveryNP k np => around [.noun np] k
+    | .scoped m vs (some d) none | .every vs d m => around [.every vs d] (.fact m)
+    | .forCond m φ | .fact (.limp φ m) | .scoped (.limp φ m) [] none none => around [.ifCond φ] (.fact m)
+    | .ifThen φ k => around [.ifCond φ] k
+    | .ifClause h k => match (match h with | .both hs => hs | h => [h]).mapM (conditionFormula 16) with
+      | some φs => around (φs.map .ifCond) k
+      | none => ([], c)
+    | c => ([], c)
+
+/-- A statement below quantifiers and conditions. -/
+def belowRanges (bs : List Bind) (k : Clause) : Clause := bs.foldr (fun (b : Bind) k => match b with | .ifCond φ => .ifThen φ k | b => .under b k) k
+
+/-- The parts without those at the places `gone`. -/
+def partsLeft (gone : List Nat) (parts : List Bind) : List Bind := (parts.zipIdx.filter fun (_, i) => !gone.contains i).map (·.1)
+
+/-- The scope below quantifiers and conditions. A condition binds only the letters that nothing introduces (`if $f(0)>0$`). -/
+def scopeOfParts (sc : Scope) : List Bind → M Scope
+  | [] => pure sc
+  | b :: bs => do
+    let own ← match b with
+      | .ifCond φ => do pure ((← newLetters sc φ).map (·, Ty.real))
+      | b => pure (scopeOfMaps b)
+    scopeOfParts (own ++ sc) bs
+
+/-- The statement `k` below the quantifiers and conditions `parts`, where one of them is a range of the argument of the functions that `k` speaks of: the places of this range and of the
+conditions on its letter (`for all $x>0$ with $x<1$`), and the statement on the set that they give. `own`: formulas beside the statement that may name the letter. -/
+def settleRange (sc : Scope) (parts : List Bind) (own : List MT) (k : Clause) : M (List Nat × Clause) := do
+  let places := parts.zipIdx
+  let st ← get
+  for (b, i) in places do
+    let before ← scopeOfParts sc (parts.take i)
+    if let some (vs, S) ← rangeSetOf before b then
+      let mut conds : List (MT × Nat) := []
+      for (b', j) in places.drop (i + 1) do
+        if let .ifCond φ := b' then
+          if vs.any (namesLetter st · [φ]) then
+            if (← newLetters (scopeOfBind b ++ before) φ).isEmpty then
+              -- (`with $h=g+x$`: a relation between functions is no condition on `x`)
+              let sides : List MT := match φ with | .chain l rs => l :: rs.map (·.2) | _ => []
+              if !(← sides.anyM (aboutFunction before 16)) then conds := conds ++ [(φ, j)]
+      let gone := i :: conds.map (·.2)
+      let others := partsLeft gone parts
+      if !vs.any (namesLetter st · (bindMaths others ++ own)) then
+        let S := conds.foldl (fun S (φ, _) => S.withCondition (vs.headD []) φ) S
+        -- (`If $x>0$, then $f=g$ for all $x<1$.`: one letter for two ranges)
+        let S := if (others.flatMap scopeOfBind).any (vs.contains ·.1) then .words else S
+        if let some k' ← statedOn (← scopeOfParts sc others) vs S 8 k then return (gone, k')
+  pure ([], k)
+
 /-- A clause whose range is about the argument of the functions that it speaks of, said on the set of the range. -/
 def onItsRange (sc : Scope) (c : Clause) : M Clause := do
+  let (parts, k) := rangesAround 16 c
+  let (gone, k') ← settleRange sc parts [] k
+  let c := if gone.isEmpty then c else belowRanges (partsLeft gone parts) k'
   let onRange (b : Bind) (k : Clause) : M (Option Clause) := do
-    let some (vs, S) ← rangeSetOf sc b | return none
-    statedOn sc vs S 8 k
-  let go (b : Bind) (k : Clause) : M Clause := do pure ((← onRange b k).getD c)
+    let (gone, k') ← settleRange sc (bindParts b) [] k
+    pure (if gone.length == (bindParts b).length then some k' else none)
   match c with
-  | .under b k => go b k
-  | .scoped m [v] (some d) none => go (.every [v] d) (.fact m)
-  | .every [v] d m => go (.every [v] d) (.fact m)
-  | .forCond m φ => go (.ifCond φ) (.fact m)
-  | .ifThen φ k | .ifClause (.fact φ) k => go (.ifCond φ) k
   | .isA s np neg => match rangesOfPhrase 8 np with
-    | some [(front, b)] => go b (.isA s front neg)
+    | some [(front, b)] => pure ((← onRange b (.isA s front neg)).getD c)
     | some parts => do
       if neg then return c
       -- (only where each part has its own range and is about a function: otherwise the clause stays as it is)
@@ -16523,58 +16714,44 @@ def onItsRange (sc : Scope) (c : Clause) : M Clause := do
     | none => pure c
   | .both ks => do
     -- (`$f\le g$ and $g\le f$ for $x>0$`: the range may be about both statements)
-    let rangeOf (k : Clause) : Option (Bind × Clause) := match k with
-      | .under b k => some (b, k)
-      | .scoped m [v] (some d) none | .every [v] d m => some (.every [v] d, .fact m)
-      | .forCond m φ => some (.ifCond φ, .fact m)
-      | _ => none
     for (k, next) in ks.zip (ks.drop 1) do
-      if let some (b, k') := rangeOf next then
-        if (rangeOf k).isNone then
-          if let some (vs, S) ← rangeSetOf sc b then
-            if (← statedOn sc vs S 8 k').isSome then
-              if (← tryCatch ((·.isSome) <$> statedOn sc vs S 8 k) fun _ => pure true) then fail E.stop (idleRangeText (vs.headD []))
+      let (parts, k') := rangesAround 16 next
+      if !parts.isEmpty && (rangesAround 16 k).1.isEmpty then
+        let gone := (← settleRange sc parts [] k').1
+        if !gone.isEmpty then
+          if (← tryCatch (do pure !(← settleRange sc parts [] k).1.isEmpty) fun _ => pure true) then
+            let vs := (parts[gone.headD 0]?).elim [] scopeOfBind
+            fail E.stop (idleRangeText ((vs.head?.map (·.1)).getD []))
     pure c
   | c => pure c
 
-/-- `scopeOfBind` for what is said of functions on a range: a letter of a noun phrase is a function where the words say so. `For all flows $(H,Y,\psi)$ and all $h\in H$, …`: `\psi`
-is no function on the line. -/
-def scopeOfMaps (b : Bind) : Scope :=
-  let nps : List (List Chunk) := (match b with | .many bs | .hyp (.many bs) => bs | .hyp b => [b] | b => [b]).filterMap fun (b : Bind) => match b with | .noun np => some np | _ => none
-  let others : List Codes := (nps.filter fun np => !(wordsOf np).any [w!"function", w!"functions", w!"map", w!"maps"].contains).flatMap npOwn
-  (scopeOfBind b).map fun (v, t) => (v, if others.contains v then Ty.real else t)
-
 /-- The same for the claims of a sentence and the ranges in front of them. Such a range is about all the claims, or about none. -/
 def claimsOnRanges (sc : Scope) (binds : List Bind) (cls : List CClause) : M (List Bind × List CClause) := do
-  let mut front : List Bind := []
-  let mut ks := cls
-  let mut rest := binds
-  for b in binds do
-    rest := rest.drop 1
-    let mut keep : List Bind := []
-    let mut more := match b with | .many bs => bs | b => [b]
-    for p in more do
-      more := more.drop 1
-      match ← rangeSetOf ((front ++ keep).flatMap scopeOfMaps ++ sc) p with
-      | none => keep := keep ++ [p]
-      | some (vs, S) => do
-        let st ← get
-        if vs.any (namesLetter st · (bindMaths (front ++ keep ++ more ++ rest))) then
-          keep := keep ++ [p]
-        else
-          let mut out : List CClause := []
-          for cl in ks do
-            let own := bindMaths cl.binds ++ cl.defs ++ cl.forDefs
-            if !(vs.any (namesLetter st · own)) then
-              if let some k ← statedOn ((front ++ keep ++ more ++ rest ++ cl.binds).flatMap scopeOfMaps ++ sc) vs S 8 cl.clause then
-                out := out ++ [{ cl with clause := k }]
-          if out.isEmpty then keep := keep ++ [p]
-          else if out.length != ks.length then fail E.stop (idleRangeText (vs.headD []) true)
-          else ks := out
-    if !keep.isEmpty then front := front ++ [match b with | .many _ => .many keep | b => b]
-  let said ← ks.mapM fun (cl : CClause) => do
-    pure { cl with clause := ← onItsRange ((front ++ cl.binds).flatMap scopeOfMaps ++ sc) cl.clause }
-  pure (front, said)
+  let front := binds.flatMap bindParts
+  let mut said : List (List Nat × List Nat × CClause) := []
+  for cl in cls do
+    let own := cl.binds.flatMap bindParts
+    let (inner, k) := rangesAround 16 cl.clause
+    let parts := front ++ own ++ inner
+    let (gone, k') ← settleRange sc parts (cl.defs ++ cl.forDefs) k
+    if gone.isEmpty then said := said ++ [([], [], cl)] else
+      let from_ (n m : Nat) : List Nat := gone.filterMap fun i => if n ≤ i && i < n + m then some (i - n) else none
+      let clause := belowRanges (partsLeft (from_ (front.length + own.length) inner.length) inner) k'
+      said := said ++ [(from_ 0 front.length, from_ front.length own.length, { cl with clause })]
+  -- (the parts of the binders `bs` without those at the places `gone`)
+  let without (gone : List Nat) (bs : List Bind) : List Bind :=
+    if gone.isEmpty then bs else (bs.foldl (fun (n, out) b =>
+      let ps := bindParts b
+      let left := partsLeft (gone.filterMap fun i => if n ≤ i && i < n + ps.length then some (i - n) else none) ps
+      (n + ps.length, if left.isEmpty then out else out ++ [match b with | .many _ => .many left | b => b])) (0, ([] : List Bind))).2
+  let goneFront := (said.flatMap (·.1)).eraseDups
+  if let some i := goneFront.find? fun i => said.any fun (g, _, _) => !g.contains i then
+    fail E.stop (idleRangeText (((front[i]?).elim [] fun b => (scopeOfBind b).map (·.1)).headD []) true)
+  let binds := without goneFront binds
+  let cls ← said.mapM fun (_, g, cl) => do
+    let own := without g cl.binds
+    pure { cl with binds := own, clause := ← onItsRange (← scopeOfParts sc ((binds ++ own).flatMap bindParts)) cl.clause }
+  pure (binds, cls)
 
 /-- Where a clause stands: a hypothesis or the condition of a definition; a claim, of which only the hypotheses count; a claim whose letters
 are all bound (`Then $x\in A$ if and only if $-x\in A$.`). -/
@@ -17831,7 +18008,7 @@ def ownRange (sc : Scope) (r : Natural.SharedRange) : M (Option Bool) := do
       | some m => pure (judge m)
       | none => pure none
     else match ← lookupGlob f with
-      | some (_, g) => match (g.doms.head?).join with
+      | some (_, g) => match firstDomain g with
         | some p => do
           if p matches .lam _ .tt .tt then return none
           let s ← tryCatch (writtenSet sc f d) fun _ => pure none
@@ -18390,6 +18567,13 @@ definition (the property of the function on `A` is then about its defined values
 def within (ty : Ty) (a d : Tm) : Tm :=
   .all ty (.imp (.app (shift 1 0 a) (.loc 0)) (.app (shift 1 0 d) (.loc 0)))
 
+/-- The points of the set `d` where a function with the domain `own` is defined. -/
+def pointsOf (own : Option Tm) (d : Tm) : Tm := match own with
+  | none => d
+  | some p =>
+    if p matches .lam _ .tt .tt || betaDeep 64 p == betaDeep 64 d then d else
+    .lam .real .tt (.and (betaDeep 64 (.app (shift 1 0 p) (.loc 0))) (betaDeep 64 (.app (shift 1 0 d) (.loc 0))))
+
 /-- `ADJ [on $A$]` about a term `t` of type `ty`: a property of a number, of a set of
 points of the plane, of a real function (on its domain or on `A`), of a quantity of
 functions on the unit square (on the class of its definition, or on `A`), or of a
@@ -18439,16 +18623,19 @@ def adjectiveTmCore (sc : Scope) (t : Tm) (ty : Ty) (defDom : Option Tm) (a : Li
           ([w!"lower", w!"semicontinuous"], .lowerSemicont), ([w!"upper", w!"semicontinuous"], .upperSemicont),
           ([w!"lipschitz"], .lipschitz)].lookup a).map Prim.fnProp
     -- (`monotone`: nondecreasing or nonincreasing)
+    -- the set after `on`, which lies in the domain of the function; a range is about the points of the domain (`$f$ is positive for $x>0$`)
+    let onSet (m : MT) : M (Tm × (Tm → Tm)) := do
+      let (_, d) ← domainOf true m sc
+      let d := d.getD (.lam .real .tt .tt)
+      pure (if (rangeMarkOf m).2 then (pointsOf defDom d, id) else
+        (d, fun body => match defDom with | some dd => .guard (within .real d dd) body | none => body))
     let p2 : Option (Prim × Prim) := if a == [w!"monotone"] then some (.fnProp .monotone, .fnProp .antitone)
       else if a == [w!"strictly", w!"monotone"] then some (.strictMonoOn, .fnProp .strictAnti) else none
     if let some (p, q) := p2 then
       let either (d : Tm) : Tm := .or (Tm.app (.app (.prim p) t) d) (Tm.app (.app (.prim q) t) d)
       match on with
       | none => return either (defDom.getD (.lam .real .tt .tt))
-      | some m =>
-        let (_, d) ← domainOf true m sc
-        let d := d.getD (.lam .real .tt .tt)
-        return match defDom with | some dd => .guard (within .real d dd) (either d) | none => either d
+      | some m => let (d, inside) ← onSet m; return inside (either d)
     -- (`increasing` alone is used in both senses: read where the vocabulary says which one)
     if on.isSome && (a == [w!"increasing"] || a == [w!"decreasing"]) then
       if !((← get).vocab.mods.any fun m => m.ty == ty && m.phrase == a.map PItem.w) then
@@ -18462,12 +18649,10 @@ def adjectiveTmCore (sc : Scope) (t : Tm) (ty : Ty) (defDom : Option Tm) (a : Li
     -- (the other standard words, `constant`, `uniformly continuous`, `negative`, …, and the
     -- vocabulary's adjectives meant on a domain, `Riemann integrable`: on the domain)
     if p.isNone then
-      let d ← match on with
-        | some m => do let (_, d) ← domainOf true m sc; pure (d.getD (.lam .real .tt .tt))
-        | none => pure (defDom.getD (.lam .real .tt .tt))
+      let (d, inside) ← match on with
+        | some m => onSet m
+        | none => pure (defDom.getD (.lam .real .tt .tt), id)
       if onIntegers d && ofRealVariable a then fail E.stop (Elab.realVariableText a)
-      -- (the set lies in the domain of the function)
-      let inside (body : Tm) : Tm := match on, defDom with | some _, some dd => .guard (within .real d dd) body | _, _ => body
       if let some body := fnAdjectiveOnNeg t a d then return inside body
       if let some e := (← get).vocab.adjectives.find? (fun e => e.ty == ty && e.onDomain && !e.onCodomain && e.words == a) then
         return inside (← onItsDomain e t d)
@@ -18477,11 +18662,9 @@ def adjectiveTmCore (sc : Scope) (t : Tm) (ty : Ty) (defDom : Option Tm) (a : Li
     match on with
     | none => pure (Tm.app (.app (.prim p) t) own)
     | some m => do
-      let (_, d) ← domainOf true m sc
-      let d := d.getD (.lam .real .tt .tt)
+      let (d, inside) ← onSet m
       if onIntegers d && ofRealVariable a then fail E.stop (Elab.realVariableText a)
-      let body := Tm.app (.app (.prim p) t) d
-      pure (match defDom with | some dd => .guard (within .real d dd) body | none => body)
+      pure (inside (Tm.app (.app (.prim p) t) d))
   else
     -- an adjective of the vocabulary, about objects of this type
     let st ← get
@@ -18507,7 +18690,7 @@ def adjectiveTmCore (sc : Scope) (t : Tm) (ty : Ty) (defDom : Option Tm) (a : Li
             return Tm.app (.app (.app e.pred t) d) c
           pure (Tm.app (.app e.pred t) d)
         | some m => do
-          let (d, dt) ← Elab.term 100000 sc none m
+          let (d, dt) ← Elab.term 100000 sc none (rangeMarkOf m).1
           if dt != dty then fail E.type
           let body := Tm.app (.app e.pred t) d
           pure (match defDom with | some dd => .guard (within dom d dd) body | none => body)
@@ -18522,7 +18705,7 @@ def adjectiveTm (sc : Scope) (t : Tm) (ty : Ty) (defDom : Option Tm) (a : List C
   -- (`on $[0,1]$` of a function on `[0,1]`: on its whole domain)
   let on ← match on, ty with
     | some m, .fn a _ => do
-      match ← Elab.intervalType m with
+      match ← Elab.intervalType (rangeMarkOf m).1 with
       | some iv => pure (if a != .real && iv.ty == a then none else on)
       | none => pure on
     | _, _ => pure on
@@ -20283,7 +20466,7 @@ def clauseTm (c : SentCtx) (sc : Scope) (onVar : Option BindInfo) (lastRhs : Opt
             match (rest.head?).join, peel (as.length + 1) g.ty with
             | some p, .fn aty _ => pure (some (.lam aty .tt (Elab.applyPred p (.loc 0))))
             | _, _ => pure none
-          | _ => pure (g.doms.head?).join
+          | _ => pure (firstDomain g)
         | none => match ← sigDomain sc k with
           | some d => pure (some d)
           -- (a member of a family, `$f_n$ is bounded`)
@@ -20355,8 +20538,9 @@ def clauseTm (c : SentCtx) (sc : Scope) (onVar : Option BindInfo) (lastRhs : Opt
           let ms := (← get).vocab.mods.filter fun m => !m.prenominal && m.ty == ty && m.phrase == ph
           let [m] := ms | throw e
           let some (_, st) := (Notation.slotTys 1 m.pred).head?.map (fun st => ((), st)) | throw e
+          let (o, ofRange) := rangeMarkOf o
           let arg ← slotArg (← term F sc none o) st
-          pure (Notation.betaApply m.pred [arg, t])
+          pure (Notation.betaApply m.pred [if ofRange then pointsOf defDom arg else arg, t])
         tryCatch (if on.isSome then viaOn else vocabPredicate sc (t, ty) (nameChunks a) (some s)) fun e' =>
           if e'.code == E.ambiguous || e'.isFinding then throw e' else throw e
     pure (conjAll ps)) fun e => do
@@ -24609,8 +24793,8 @@ def conditionClause : NotionCond → NotionCond
   | .formula (.limp a b) [] => .clause (.scoped (.limp a b) [] none none)
   | .formula (.liff a b) [] => .clause (.scoped (.liff a b) [] none none)
   -- (a range whose letter the formula does not name, `if $f=g$ for $x>0$`: `onItsRange`)
-  | .formula φ [b] =>
-    if (scopeOfBind b).any fun (v, _) => (MT.names 64 φ).contains v then .formula φ [b] else .clause (.under b (.fact φ))
+  | .formula φ bs =>
+    if bs.isEmpty || (bs.flatMap scopeOfBind).any fun (v, _) => (MT.names 64 φ).contains v then .formula φ bs else .clause (bs.foldr (fun b k => .under b k) (.fact φ))
   | cond => cond
 
 /-- The letter of the index of the family that an equation defines (`n` in `$a_n\coloneqq …$`, `$T_n(x)\coloneqq …$`, `$a_n^+\coloneqq …$`). -/
@@ -28263,6 +28447,13 @@ def compileAttempt (useFixed : Bool) (envs : List (Codes × Nat)) (c : CState) (
     match ((Compile.conditionsBehindRange (defining || s.ctx.kind == .text) scText fresh written asWritten).run.run st0).1 with
     | .ok ts => ts
     | .error _ => asWritten
+  -- (`$f(x)>0$ for $x>0$, $x\ne1$ and $x<2$`: conditions on one letter; `$f(x)>0$ for $x>0$ and $x^2<1$`: one more condition, or a second statement?)
+  let (asWritten, st0) := if made || st0.pendingFinding.isSome || !(asWritten.any fun t => t.tok == .word w!"for") then (asWritten, st0) else
+    let body := Flex.sentenceBody asWritten
+    let ts := match Natural.rangeWithConditions standing true (Natural.items body) with
+      | some is => Natural.flat is ++ asWritten.drop body.length
+      | none => asWritten
+    (ts, { st0 with pendingFinding := Natural.statementOrCondition standing ts })
   -- (`Let $n=1$.` about a number in force, `Let $a_0\le1$.` about a term: an assumption, as after `Suppose that`)
   let st0 := if made || st0.turn.assumes || !Natural.has [w!"suppose"] ((Natural.items asWritten).take 4) then st0 else
     { st0 with turn := { st0.turn with assumes := true } }
@@ -30573,7 +30764,7 @@ def compileOneNamed (envs : List (Codes × Nat)) (c : CState) (s : Sentence) : C
       let written : Unit → List (Bool × Option (Int × Nat) × Bool) := fun _ => ((Grammar.chunks (s.toks.length + 1) s.toks []).elim [(true, none, true), (true, none, false),
         (false, none, true), (false, none, false)] Compile.writtenIn) ++ (c.st.envHyps ++ r.st.envHyps).flatMap fun (h : Hyp) => Compile.writtenInClause h.clause
       if empty (fun _ => true) && empty (Compile.isWritten (written ())) then
-        { r with st := c.st, outcomesRev := .failed ⟨E.finding, w!"no number satisfies all conditions of a range of this sentence, or of a hypothesis before it (`$f(x)=0$ for $x<0$ and $x>1$`), so that it says nothing: `and` joins conditions on one number. Write `whenever $x<0$ or $x>1$`, or say it for each of the two"⟩ :: c.outcomesRev }
+        { r with st := c.st, outcomesRev := .failed ⟨E.finding, Compile.emptyRangeText⟩ :: c.outcomesRev }
       else r
     | _ => r
   -- (`$0\le\{2x\}<1$`: a set where a number must stand)
