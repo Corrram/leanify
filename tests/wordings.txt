@@ -2686,7 +2686,7 @@ Let $x>0$ and let $x<1$. Then $x^2<x$.
 ! are one function for the reader
 
 \begin{definition}Here $\ln$ denotes the logarithm with base $2$.\end{definition} \begin{theorem}We have $\ln2=1$.\end{theorem}
-! its usual meaning is not used here
+! two signs for one function, is not used here
 
 \begin{definition}We say that a number is \emph{positive} if it exceeds $5$.\end{definition} \begin{theorem}The number $3$ is positive.\end{theorem}
 ! its usual meaning is not used here
@@ -5634,7 +5634,8 @@ Let $K$ be a field. If $x^2=1$, then $x=1$ or $x=-1$.
 
 %vocab types
 Let $K$ be a field. If $x\in K$ and $x^2=1$, then $x=1$ or $x=-1$.
-= Let $K$ be a field. Let $x\in K$ be such that $x^2=1$. Then $x=1$ or $x=-1$.
+= %vocab types
+Let $K$ be a field. Let $x\in K$ be such that $x^2=1$. Then $x=1$ or $x=-1$.
 
 %vocab types
 A group $G$ is called \emph{tame} if $x^2=1$ for all $x$.
@@ -5738,13 +5739,13 @@ Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Then $f(v)\ge0$ for $0<v<1$,
 ! the words do not say which range or condition the statement before `, with` has
 
 Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Then $f(x)\ge0$, with $f(x)=0$ for $x\ge1$.
-! the words do not say which range or condition the statement before `, with` has
+! what stands at the end introduces a letter that the statement before `, with` names too
 
 Let $n$ be an integer. Then $n^2>9$ if $n>3$, with $n^2>16$ for $n>4$.
-! the words do not say which range or condition the statement before `, with` has
+! may stand under the condition before the comma or not
 
 Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. If $0<v<1$, then $f(v)\ge0$, with $f(v)=0$ for $v\ge\frac12$.
-! the words do not say which range or condition the statement before `, with` has
+! it would be read under the first condition
 
 Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Then $f(x)>0$ for $x>0$, with $x<3$.
 ! what stands behind `, with` is a condition on $x$
