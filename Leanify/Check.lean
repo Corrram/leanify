@@ -882,19 +882,20 @@ def proseStop (ctx : Context) (ts : List PTok) : Stop :=
     let ts := Notation.satisfiesForm n (Notation.seqRanges n (Notation.andOver n (Notation.familyVars (Notation.rewriteWords Notation.standardWords n none ts))))
     Notation.unbraceFont n (Notation.oneToOne n (Notation.dropCounts (Notation.dropUnconstraining n (Notation.standardForms n false false none ts))))
   let parsed (ts : List PTok) : Bool := (Grammar.parseSentence { ctx, toks := standard ts, start := 0, stop := 0 }).isSome
-  -- (also by a small step, `Since $x>3$, we have $x>2$.`: not words without a formula, nor the beginnings of a very long sentence, which would take seconds)
-  let read (ts : List PTok) : Bool := parsed ts || (ts.any (·.math) && ts.length ≤ 200 &&
-    !(Natural.readings (fun _ ts => if parsed ts then [[()]] else []) false 40 { avoid := [], inResult := ctx.kind matches .result _, inProof := ctx.kind == .proof } ts).isEmpty)
+  -- (also by a small step, `Since $x>3$, we have $x>2$.`: not words without a formula, nor the beginnings of a very long sentence, which would take
+  -- seconds; at most `limit` sentences are tried, fewer for the many beginnings of a sentence than for the sentence)
+  let read (limit : Nat) (ts : List PTok) : Bool := parsed ts || (ts.any (·.math) && ts.length ≤ 200 &&
+    !(Natural.readings (fun _ ts => if parsed ts then [[()]] else []) false limit { avoid := [], inResult := ctx.kind matches .result _, inProof := ctx.kind == .proof } ts).isEmpty)
   let reads (k : Nat) : Bool :=
     let pre := ts.take k
     let pre := (pre.reverse.dropWhile fun p => p.tok == .punct 44).reverse
-    read (pre ++ [⟨.punct 46, 0, false⟩])
+    read 16 (pre ++ [⟨.punct 46, 0, false⟩])
   -- (a sentence whose form is read, and not what it says: no place to name)
   if (Grammar.parseSentence { ctx, toks := ts, start := 0, stop := 0 }).isSome then .form else
   match endStop ctx ts with
   | some e => e
   | none =>
-  if read ts then .form else
+  if read 40 ts then .form else
   match cuts.reverse.find? reads with
   | some k => .upTo ((shown (ts.take k)).reverse.take 4 |>.reverse) ((shown (ts.drop k)).take 4)
   | none =>
