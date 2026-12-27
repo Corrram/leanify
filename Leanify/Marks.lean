@@ -669,6 +669,9 @@ def tellings (ts : List PTok) : List Telling :=
     | some h, some r => if article r then some (h, h == .given, r, true) else none
     | some h, none => if value.isEmpty then none else some (h, h == .given, value, false)
     | none, _ =>
+    -- (`Suppose that $\pi$ is a wibble.`)
+    let assumed : Bool := (lead.take 2).any (·.isIn [w!"suppose", w!"assume", w!"supposing", w!"assuming"])
+    if assumed && isA.any article then some (.told, false, isA.getD [], true) else
     -- `Let $p$ denote …, and $q$ the …`
     let joined := before.head?.any (·.isIn [w!"and", [44], [59], w!"while"])
     let next := match after [ph!"for", ph!"is", ph!"are", ph!"be", ph!"to be"] rest with | some r => r | none => rest

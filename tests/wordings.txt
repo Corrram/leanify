@@ -617,6 +617,15 @@ There is an integer $k$ with $k^2=4$. If $k$ is an odd integer, then $k^2$ is od
 There is a real number $c>0$ with $c^2=2$. There is a real number $c<0$ with $c^2=2$.
 = There is a real number $c>0$ with $c^2=2$. There is a real number $b<0$ with $b^2=2$.
 
+There is a real number $s$ such that $s>1$ and such that $t^2>4$ for every $t>s$.
+! s is not defined outside the phrase
+
+Not every real number $x$ satisfies $x^2>x$. If $y>x$, then $y^2>x$.
+! x is not defined
+
+No real number $x$ satisfies $x^2<0$. If $y>x$, then $y^2>x$.
+! x is not defined
+
 There is an integer $n$ with $n^2=4$. If $n>0$, then $n=2$.
 ! an earlier sentence says that there is such an object
 
@@ -707,6 +716,22 @@ Let $x$ be a positive real number, which is fixed for the rest of this note.
 Let $p$ be a prime number, which is fixed for the rest of this note.
 \begin{theorem}Assume that $p$ is odd. Then $p^2$ is odd.\end{theorem}
 ! p is not defined
+
+Let $q=5$. There is a nice exponent $q$ with $q>7$.
+\begin{theorem}We have $q>4$.\end{theorem}
+! introduces $q$ anew
+
+Let $f(x)=x^2$. By a theorem of Blob, there is a nice function $f$ with $f(2)=7$.
+\begin{theorem}We have $f(2)=4$.\end{theorem}
+! introduces $f$ anew
+
+Let $G$ be a wibble with unit element $e\in G$.
+\begin{theorem}We have $e>2$.\end{theorem}
+! its usual meaning is not used here
+
+Suppose that $\pi$ is a wibble.
+\begin{theorem}We have $\pi>3$.\end{theorem}
+! its usual meaning is not used here
 
 Let $H$ be a wibble with an edge $e\in H$.
 \begin{theorem}We have $\frac1e<1$.\end{theorem}
@@ -2775,8 +2800,26 @@ Let $x$ be a real number and let $y=x+1$. Then $x\in\{t\in\mathbb{R}:t<y\}$.
 \begin{theorem}\label{p} Let $x$ be a real number. If $x>1$, then $x^2>1$. \end{theorem} \begin{theorem} Under the assumptions of Theorem~\ref{p}, we have $x^3>1$. \end{theorem}
 = \begin{theorem} Let $x$ be a real number. If $x>1$, then $x^2>1$. \end{theorem} \begin{theorem} Let $x$ be a real number with $x>1$. Then $x^3>1$. \end{theorem}
 
+\begin{theorem}\label{p} Let $x$ be a real number. Then $x>1$ implies $x^2>1$. \end{theorem} \begin{theorem} Under the assumptions of Theorem~\ref{p}, we have $x^3>1$. \end{theorem}
+! these words do not say which are meant
+
+\begin{theorem}\label{p} Let $x$ be a real number. Then the condition $x>1$ implies that $x^2>1$. \end{theorem} \begin{theorem} Under the assumptions of Theorem~\ref{p}, we have $x^3>1$. \end{theorem}
+! these words do not say which are meant
+
 \begin{theorem} Let $x$ be a real number satisfying \begin{equation}\label{e} x^2<4. \end{equation} Then $x<2$. \end{theorem} \begin{theorem} Let $y$ be a real number satisfying \eqref{e}. Then $y<2$. \end{theorem}
 ! write the condition with $y$
+
+\begin{theorem} Let $x$ be a real number satisfying \begin{equation}\label{e} x^2<4. \end{equation} Then $x<2$. \end{theorem} \begin{theorem} Let $x$ and $y$ be real numbers satisfying \eqref{e}. Then $y<2$. \end{theorem}
+! write the condition with $y$
+
+\begin{theorem} Let $x$ be a real number satisfying \begin{equation}\label{e} x^2<4. \end{equation} Then $x<2$. \end{theorem} \begin{theorem} All real numbers $x$ and $y$ satisfying \eqref{e} satisfy $x+y<4$. \end{theorem}
+! write the condition with $y$
+
+\begin{theorem} Let $a$ and $b$ be real numbers satisfying \begin{equation}\label{e} a<b. \end{equation} Then $a<b+1$. \end{theorem} \begin{theorem} Let $a$ and $c$ be real numbers satisfying \eqref{e}. Then $a<c+1$. \end{theorem}
+! write the condition with $c$
+
+\begin{theorem} Let $a$ and $b$ be real numbers satisfying \begin{equation}\label{e} a<b. \end{equation} Then $a<b+1$. \end{theorem} \begin{theorem} Let $a$ and $b$ be real numbers satisfying \eqref{e}. Then $a<b+2$. \end{theorem}
+= \begin{theorem} Let $a$ and $b$ be real numbers with $a<b$. Then $a<b+1$. \end{theorem} \begin{theorem} Let $a$ and $b$ be real numbers with $a<b$. Then $a<b+2$. \end{theorem}
 
 \begin{definition}A positive integer $n$ is called \emph{tame} if $n<10$.\end{definition} \begin{theorem}Let $n$ be a tame integer. Then $0<n<10$.\end{theorem}
 = \begin{definition}A positive integer $n$ is called \emph{tame} if $n<10$.\end{definition} \begin{theorem}Let $n$ be a tame positive integer. Then $0<n<10$.\end{theorem}
