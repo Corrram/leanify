@@ -5087,6 +5087,35 @@ Let $I\subseteq\mathbb{R}$ be an open interval, and let $f\colon I\to\mathbb{R}$
 Let $a_n=n$ for $n\ge0$. Let $a_n=n+1$ for $n\ge0$. Then $a_1=2$.
 ! symbol defined twice
 
+# A bound behind a wide space: one more formula if the first one does not name its letter; Greek letters as Latin ones
+
+Suppose that \[ a>0,\qquad b>0. \] Then $ab>0$.
+= Suppose that $a>0$ and $b>0$. Then $ab>0$.
+
+If \[ a>0,\qquad b>0, \] then $ab>0$.
+= If $a>0$ and $b>0$, then $ab>0$.
+
+Suppose that \[ a>0,\qquad b>0,\qquad c>0. \] Then $abc>0$.
+= Suppose that $a>0$ and $b>0$ and $c>0$. Then $abc>0$.
+
+Let $a$ be a real number. Suppose that \[ a>1,\qquad b>a. \] Then $b>1$.
+= Let $a$ be a real number. Suppose that $a>1$ and $b>a$. Then $b>1$.
+
+Then \[ a^2\ge0,\qquad b>0. \]
+! is not defined
+
+Let $x$ be a real number. Suppose that \[ x\le\varepsilon,\qquad\varepsilon>0. \] Then $x\le0$.
+! nothing says whether the condition is meant for every $\varepsilon$ or for one $\varepsilon$
+
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Suppose that \[ f(\varepsilon)\le\varepsilon,\qquad\varepsilon>0. \] Then $f(1)\le1$.
+= Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Suppose that $f(\varepsilon)\le\varepsilon$ for every $\varepsilon>0$. Then $f(1)\le1$.
+
+Then \[ \varepsilon^2>0,\qquad\varepsilon>0. \]
+= Then $\varepsilon^2>0$ for every $\varepsilon>0$.
+
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a continuous function. Suppose that \[ \int_0^t f(s)\,ds\le t,\qquad t>0. \] Then $\int_0^1f(s)\,ds\le1$.
+= Let $f\colon\mathbb{R}\to\mathbb{R}$ be a continuous function. Suppose that $\int_0^t f(s)\,ds\le t$ for every $t>0$. Then $\int_0^1f(s)\,ds\le1$.
+
 # An implication behind a list, a range behind the second of two statements, and `with` between two statements
 
 Let $x$ and $y$ be real numbers. Then $x>0$, $y>0$ implies $xy>0$.

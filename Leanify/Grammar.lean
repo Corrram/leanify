@@ -722,14 +722,14 @@ def displayParts (ts : List MTok) : Option (MT × Option (List Chunk)) :=
       match textWords tail with
       | ([], _) =>
         -- `φ,\qquad\forall x\in A`: the binder of the formula
-        match tail with
-        | .cmd q :: r =>
+        match tail.head?.bind (fun t => match t with | .cmd q => if Math.isNameCmd q then none else some q | _ => none) with
+        | some q =>
           if q == w!"forall" then (do
             let body ← Math.parseDisplay head
-            let (vs, dom) ← binderMath r
+            let (vs, dom) ← binderMath (tail.drop 1)
             some (.quant true vs dom body, none)) <|> plain
           else plain
-        | _ =>
+        | none =>
           -- `φ,\qquad x\in A` (`x,y\in A`; `x\in A,\ y\in B`): the binders of the formula. A
           -- bound alone, `φ,\qquad x>0`, is its binder where `x` is not bound: where it is,
           -- the display has two formulas (`a\le b,\qquad b\le c`), as it is read first
@@ -743,7 +743,10 @@ def displayParts (ts : List MTok) : Option (MT × Option (List Chunk)) :=
             | _ => false
           let isIn (p : List MTok) : Bool := p.any (· == .cmd w!"in") && (binderMath p).isSome
           let side : Option MT := (Math.parseDisplay head).bind fun b => if statement b then sideOf tail b else none
-          if tail.isEmpty then plain
+          -- (`a>0,\qquad b>0`: the first formula does not name `b`, and the second one is not its range)
+          let vs : List Codes := ((binderMath tail).map (·.1)).getD ((parts.filterMap binderMath).flatMap (·.1))
+          let apart : Bool := !vs.isEmpty && !vs.any (·.contains 95) && (Math.parseDisplay head).any fun b => !vs.any fun v => MT.mentions v 64 b
+          if tail.isEmpty || apart then plain
           -- (a membership after the formula is its binder)
           else if (whole && tail.any (· == .cmd w!"in")) || (!whole && !parts.isEmpty && parts.all isIn) then
             match side with

@@ -15187,8 +15187,19 @@ def lettersInArguments (sc : Scope) (φ : MT) : M (List (Codes × Bool)) := do
     | (g, x) :: more => out := out ++ [(v, ((g, x) :: more).any fun (g, x) => more.any fun (h, y) => g == h && !Math.sameTerm 64 x y)]
   pure out
 
+/-- Whether the letter `v` stands in an integral, a sum, a probability or another operator of a formula, `\int_0^t f(s)\,ds\le t`. -/
+def insideOperator (v : Codes) : Nat → MT → Bool
+  | 0, _ => false
+  | f + 1, m =>
+    let has (x : MT) : Bool := (freeIds 64 [] x).contains v
+    (match m with
+      | .int .. | .bigop .. | .limit .. => has m
+      | .app (.id op) as => (op.head? == some 64 && op != w!"@either" || w!"\\mathbb{".isPrefixOf op || w!"\\operatorname{".isPrefixOf op || w!"\\mathrm{".isPrefixOf op ||
+          [w!"\\Pr", w!"P", w!"E"].contains op) && as.any has
+      | _ => false) || (mtChildren m).any (insideOperator v f)
+
 /-- The finding about a display with a bound at its end as a condition, `x\in A,\qquad x>2`: two conditions on one number `x`, or one for every `x>2`? It is one for every
-`x` where `x` is the argument of a function or an index, `f(x)>2,\qquad x>0`. -/
+`x` where `x` is the argument of a function or an index, `f(x)>2,\qquad x>0`, or stands in an operator (`insideOperator`). -/
 def boundOfCondition (sc : Scope) (φ : MT) : M Unit := do
   let st ← get
   let isMap (k : Codes) : Bool := match Elab.lookupLocal sc k with
@@ -15199,7 +15210,7 @@ def boundOfCondition (sc : Scope) (φ : MT) : M Unit := do
     | .app (.id op) [_, .quant _ vs _ body] =>
       if op == w!"@either" then
         for v in vs do
-          if (Elab.lookupLocal sc v).isNone && (← Elab.lookupGlob v).isNone && (argumentsWith isMap v 64 body).isEmpty then fail E.final (openArgumentText v)
+          if (Elab.lookupLocal sc v).isNone && (← Elab.lookupGlob v).isNone && (argumentsWith isMap v 64 body).isEmpty && !insideOperator v 64 body then fail E.final (openArgumentText v)
     | _ => pure ()
 
 /-- The finding about a condition with a letter in an argument that does not say for which values it is meant. -/
@@ -22092,6 +22103,8 @@ def displayRanges (sec : Nat) (toks : List PTok) : M (Except Codes (List PTok)) 
           if goesOn then return .error (displayRangeText v)
           out := out ++ line
         else if vs.all fun v => kind v == .new then
+          -- (`\[a>0,\qquad b>0,\qquad c>0\]`: no formula before the last one names `c`, so it is one more formula)
+          if !vs.any letters.contains then out := out ++ (Flex.lastStatement ts).getD ts; continue
           -- (`f(0)=1,\qquad f(x)>0,\qquad x>0`; `f(x)=1,\quad x\ge0,\qquad f(x)=0,\quad x<0`)
           let bare := (head.drop 1).any fun q => let rs := (Flex.rangeParts q).map Flex.rangeOf
             !rs.isEmpty && rs.all fun (r : List Codes × Bool) => r.1.any vs.contains && !ofItself q
