@@ -5905,9 +5905,36 @@ def rangesOver (vs : List Codes) (span : List Chunk) : Bool :=
       | some (.m (.cmd n :: _)) => vs.contains ([92] ++ n)
       | _ => false)
 
-/-- The clauses after `such that`: `CLAUSE [and CLAUSE]*`, each with the binders after it
+/-- The letters that a condition, written in the pieces `span`, introduces: `$t$` in `for every $t>s$ …`, `there is a real number $t>s$ …` and `if $t>s$, then …`. -/
+def introducedIn (span : List Chunk) : List Codes :=
+  let opens : List Codes := [w!"for", w!"every", w!"each", w!"all", w!"some", w!"any", w!"there", w!"no", w!"if", w!"when", w!"whenever"]
+  let joins : List Codes := [w!"of", w!"in", w!"on", w!"from", w!"to", w!"by", w!"between", w!"with", w!"that", w!"which", w!"whose"]
+  (List.range span.length).flatMap fun i => match (span[i]? : Option Chunk) with
+    | some (.w w) =>
+      if !opens.contains w then [] else
+      let r := span.drop (i + 1)
+      let words := r.takeWhile fun (ch : Chunk) => match ch with | .w _ => true | _ => false
+      if words.any fun (ch : Chunk) => match ch with | .w w => joins.contains w | _ => false then [] else
+      match (r[words.length]? : Option Chunk) with
+      | some (.m ts) | some (.d ts _) =>
+        (ts.takeWhile fun t => (Math.relOf t).isNone && ![.cmd w!"in", .cmd w!"colon", .sym 58].contains t).filterMap fun t => match t with
+          | .id v => some v
+          | .cmd n => some ([92] ++ n)
+          | _ => none
+      | _ => []
+    | _ => []
+
+/-- Whether one of the conditions `spans` names a letter that another one introduces, and has no range of its own for it: `such that $t>1$ for all $t>s$ and such
+that $t<9$`. -/
+def namesForeign (spans : List (List Chunk)) : Bool :=
+  let marked := spans.map fun b => (introducedIn b, b)
+  (List.range marked.length).any fun i => (List.range marked.length).any fun j => i != j && match marked[i]?, marked[j]? with
+    | some (vs, _), some (own, b) => vs.any fun v => !own.contains v && b.any (chunkNames v)
+    | _, _ => false
+
+/-- The clauses after one `such that`: `CLAUSE [and CLAUSE]*`, each with the binders after it
 (`for every NP`). -/
-def suchThatClauses (sub : List Chunk → Option (Clause × List Chunk)) (cs : List Chunk) :
+def suchThatPart (sub : List Chunk → Option (Clause × List Chunk)) (cs : List Chunk) :
     Option (Clause × List Chunk) := do
   let (c, r) ← underBinder sub cs <|> sub cs
   let (c, r) := everyNPAfter c r
@@ -5974,6 +6001,25 @@ def suchThatClauses (sub : List Chunk → Option (Clause × List Chunk)) (cs : L
         let wrapped : List Clause := before.map fun x => if under x then Clause.under (.every vs dom) x.1 else x.1
         some (.both (wrapped ++ (all.drop before.length).map (·.1)), r')
     | _ => some (if rest.isEmpty then c else .both (c :: rest.map (·.1)), r')
+
+/-- The clauses after `such that`, also after a repeated one: in `there is a real number $s$ such that $s>1$ and such that $t^2>4$ for every $t>s$`, both conditions
+are said of `$s$`, and the letters of one condition are none of the other (`namesForeign`). -/
+def suchThatClauses (sub : List Chunk → Option (Clause × List Chunk)) (cs : List Chunk) :
+    Option (Clause × List Chunk) := do
+  let (c, r) ← suchThatPart sub cs
+  let again (r : List Chunk) : Option (List Chunk) :=
+    ((kw [w!"and"] r) <|> (punct 44 r >>= kw [w!"and"])).bind fun r => kw [w!"such", w!"that"] ((kw [w!"also"] r).getD r)
+  let rec parts : Nat → List Chunk → List (Clause × List Chunk) → Option (List (Clause × List Chunk) × List Chunk)
+    | 0, _, _ => none
+    | f + 1, r, acc => match again r with
+      | none => some (acc.reverse, r)
+      | some r1 => do
+        let (c, r2) ← suchThatPart sub r1
+        parts f r2 ((c, r1.take (r1.length - r2.length)) :: acc)
+  let (rest, r') ← parts 6 r []
+  if rest.isEmpty then some (c, r) else
+  if namesForeign (cs.take (cs.length - r.length) :: rest.map (·.2)) then none else
+  some (.both (c :: rest.map (·.1)), r')
 
 /-- `exactly two`, `at least $2$`, `at most one`: how the number of objects is compared (0
 exactly, 1 at least, 2 at most), and with which number, up to six. -/
@@ -13360,6 +13406,11 @@ def consequenceWords : List (List Codes × List Codes) :=
    ([w!"consequently"], [w!"consequently"]), ([w!"therefore"], [w!"therefore"]), ([w!"so", w!"that"], [w!"hence"]),
    ([w!"such", w!"that"], [w!"hence"]), ([w!"so"], [w!"hence"])]
 
+/-- Whether the text says `such that`. -/
+def saysSuchThat : List PTok → Bool
+  | [] => false
+  | t :: r => (textWord t == some w!"such" && (r.head? >>= textWord) == some w!"that") || saysSuchThat r
+
 /-- `CLAIM; in particular, CLAIM'` (`, so that`, `, hence`, `; consequently,`, `, and thus`,
 `and hence`, also after a display that ends with `,` or `;`): the claim, and then the
 consequence as the next sentence, `In particular, CLAIM'.`. A binder or a condition that opens
@@ -13379,8 +13430,11 @@ def consequenceSplit (ts : List PTok) : Option (List PTok × List PTok × Bool) 
     let ws := wordsAt i
     let (skip, ws) := if ws.head? == some w!"and" then (1, ws.drop 1) else (0, ws)
     consequenceWords.findSome? fun (m, out) =>
-      if ws.take m.length == m && !(m == [w!"so"] && ws[1]? == some w!"on") then
-        some (skip + m.length, out, m == [w!"such", w!"that"])
+      let such := m == [w!"such", w!"that"]
+      -- (`such that $A$ and such that $B$`, `such that $A$ and, moreover, such that $B$`: one more condition on the object of the first, and no consequence)
+      let condition := (skip == 1 && (such || m == [w!"so", w!"that"])) || (such && saysSuchThat (ts.take i))
+      if ws.take m.length == m && !(m == [w!"so"] && ws[1]? == some w!"on") && !condition then
+        some (skip + m.length, out, such)
       else none
   -- the place: a `;` or `,` of the text (or the end of a display after one), or `and`
   -- without a comma, then a connective
