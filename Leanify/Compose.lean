@@ -1225,6 +1225,14 @@ def beSuch (is : Items) : Option (Items × Items) := do
   if ((is.take i).drop v).any (·.isIn [[44], [59], w!"and", w!"or", w!"but", w!"if", w!"iff", w!"when", w!"whenever", w!"unless", w!"for"]) || !has [w!"or"] r then none
   some (is.take i, r)
 
+/-- `$m$ is the only divisor of $n$ such that $m$ is even or $m>5$`: the alternatives `c` of `beSuch` say which object it is, and cut off from the words `a` they would be a
+statement of their own. Not where they are about a letter of another object that `a` introduces, `the square of an integer $a$ such that $a>1$ or $a<-1$`. -/
+def saysWhich (known : List Codes) (a c : Items) : Bool := (isThe a).any fun (_, np) =>
+  let own : Nat := match np.findIdx? (·.isM) with
+    | some i => if has [w!"of"] (np.take i) || (np[i]?).any fun x => (match x with | .mt ts => (single ts).isNone | _ => true) then 0 else i + 1
+    | none => 0
+  !meet ((lettersIn (np.drop own)).filter (!known.contains ·)) (lettersIn c)
+
 /-- `Suppose that $x$ is a real number such that $x>1$ or $x<0$.` about a new letter: `Let $x$ be a real number such that $x>1$ or $x<0$.` `known`: the letters in force, about
 which it is an assumption. -/
 def introduced (known : List Codes) (toks : List PTok) : List PTok :=
@@ -1412,7 +1420,7 @@ def hypo : Nat → Env → Items → R Scope
     if !e.lenient then checkDrawn h
     -- (`if $x$ is a real number such that $x>0$ and $x<1$, or $x=-2$, then …`: all of it is the condition of `x`)
     if let some (a, c) := beSuch h then
-      if (isThe a).isSome then (if e.lenient then unread else unclear unclearOr)
+      if saysWhich e.known a c then (if e.lenient then unread else unclear unclearOr)
       let both : R Scope := do
         let s ← hypo f e a
         let t ← hypo f (e.with s.own) c
@@ -2131,7 +2139,7 @@ def read (parse : List PTok → Option Sent) (vars names constants : List Codes)
   let got (pl : Place) (is : Items) (e : Env) : R Got := do
     -- (`Suppose that $x$ is a real number such that $x>0$ and $x<1$, or $x=-2$.`)
     if let some (a, c) := (if pl == .hyp then beSuch is else none) then
-      if (isThe a).isSome then (if e.lenient then unread else unclear unclearOr)
+      if saysWhich e.known a c then (if e.lenient then unread else unclear unclearOr)
       let both : R Got := do
         let g ← condition e a
         let h ← condition (e.with (g.names.filter (!e.known.contains ·))) c
