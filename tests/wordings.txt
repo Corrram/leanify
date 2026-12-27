@@ -6763,6 +6763,18 @@ Let $n$ be an integer. Then $n^2$ is nonnegative, and even if $n$ is even.
 Let $a$ be a real number and $f(x)=ax$. Then $f$ is convex, and increasing if and only if $a\ge0$.
 = Let $a$ be a real number and $f(x)=ax$. Then $f$ is convex, and $f$ is increasing if and only if $a\ge0$.
 
+Let $f(x)=x$. Then $f$ is bounded, and vanishes for $x>0$.
+= Let $f(x)=x$. Then $f$ is bounded, and $f(x)=0$ for all $x>0$.
+
+Let $a$ be a real number. Then $a^2$ is nonnegative, and exceeds $1$ if $a>1$.
+= Let $a$ be a real number. Then $a^2\ge0$, and $a^2>1$ if $a>1$.
+
+Let $a$, $b$ and $c$ be positive integers. Then $a$ divides $b$, and is even if $c>1$.
+= Let $a$, $b$ and $c$ be positive integers. Then $a$ divides $b$, and $a$ is even if $c>1$.
+
+Let $n$ be an integer. Then $n^2$ is nonnegative if $n$ is even, and positive if $n$ is odd.
+= Let $n$ be an integer. Then $n^2$ is nonnegative if $n$ is even, and $n^2$ is positive if $n$ is odd.
+
 Let $f(x)=x$. Then $f$ is bounded, positive, and increasing for $x>0$.
 = Let $f(x)=x$. Then $f$ is bounded on $(0,\infty)$, positive on $(0,\infty)$ and increasing on $(0,\infty)$.
 

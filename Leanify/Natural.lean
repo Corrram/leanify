@@ -6926,6 +6926,8 @@ def conditionOfLast (toks : List PTok) : Option (Except Codes (List PTok)) :=
   -- (words of another clause)
   let others : List Codes := verbWords ++ [w!"that", w!"which", w!"such", w!"where", w!"with", w!"then", w!"so", w!"since", w!"because", w!"both", w!"either", w!"neither", w!"nor", w!"we",
     w!"it", w!"they", w!"there", w!"only", w!"called", w!"said", w!"as", [58], [59]]
+  let linking : List Codes := [w!"in", w!"moreover", w!"furthermore", w!"further", w!"also", w!"additionally", w!"addition", w!"particular", w!"fact", w!"hence", w!"thus", w!"therefore",
+    w!"consequently", w!"accordingly", w!"finally", w!"conversely", w!"similarly", w!"likewise", w!"especially", w!"particularly", w!"again", w!"exactly", w!"precisely", w!"just"]
   -- the parts of a predicate, each with what joins it to the next one
   let rec parts : Nat → Items → List Items × List Items
     | 0, _ => ([], [])
@@ -6941,7 +6943,7 @@ def conditionOfLast (toks : List PTok) : Option (Except Codes (List PTok)) :=
     | _ => false
   (List.range is.length).findSome? fun v => do
     let verb ← is[v]?
-    if v == 0 || !verb.isIn [w!"is", w!"are", w!"remains", w!"remain"] then none
+    if v == 0 || !verb.isIn verbWords then none
     let r := is.drop (v + 1)
     let e ← r.findIdx? (·.isIn openers)
     -- (`a number for which …`; `and even if $a>0$, …`)
@@ -6949,6 +6951,9 @@ def conditionOfLast (toks : List PTok) : Option (Except Codes (List PTok)) :=
     if e > 0 && (r[e - 1]?).any (·.key == w!"even") && (r.drop e).any (·.key == [44]) then none
     let subject ← is[v - 1]?
     let before := is.take (v - 1)
+    -- (`$n^2$ is even if $n$ is even, and odd if $n$ is odd`: the verb of a condition, and the words behind the comma may be about the subject in front of it)
+    let within : List Codes := openers ++ [w!"where", w!"which", w!"whose", w!"because", w!"since", w!"as", w!"while", w!"although"]
+    if ((List.range before.length).reverse.find? fun i => (before[i]?).any (·.isIn within)).any fun i => i > 0 && !(before.drop (i + 1)).any (·.isIn [[44], w!"then"]) then none
     let named : Bool := match subject with
       | .mt t => !isStatement t && subjectStarts true before
       | i => i.isIn [w!"it", w!"they"] && opensSubject true before
@@ -6958,23 +6963,27 @@ def conditionOfLast (toks : List PTok) : Option (Except Codes (List PTok)) :=
     let plain : Bool := (r[e]?).any (·.key == w!"for") && !(next.any fun i => i.isIn quantifiers || match i with | .mt t => isStatement t | _ => false)
     let refused (msg : Codes) : Option (Except Codes (List PTok)) := if plain then none else some (.error msg)
     let predicate := r.take e
-    -- (`$a^2$ is nonnegative, and is positive if $a>0$`: the subject alone)
+    -- (`$a^2$ is nonnegative, and is positive if $a>0$`, `$f$ is bounded, and vanishes for $x>0$`: the subject alone)
     let second := predicate.findIdx? (·.isIn verbWords)
     if let some k := second then
       let front := predicate.take k
       let rest := predicate.drop (k + 1)
       let ends := (front.drop (front.length - 2)).map (·.key)
-      if !(predicate[k]?).any (·.key == verb.key) || front.length < 3 || ![[[44], w!"and"], [[44], w!"or"], [[44], w!"but"]].contains ends || rest.isEmpty ||
+      let one (i : Item) : Bool := i.isIn singularVerbs
+      if (predicate[k]?).any (fun w => w.key == w!"equal" || one w != one verb) || front.length < 3 || ![[[44], w!"and"], [[44], w!"or"], [[44], w!"but"]].contains ends ||
         (front.dropLast.dropLast ++ rest).any (fun i => i.isIn (others ++ [[44]]) || match i with | .mt t => isStatement t | _ => false) then none
       if !named then refused again else
       some (.ok (flat (is.take (v + 1 + k) ++ [subject] ++ r.drop k) ++ toks.drop body.length))
     else
+    if !verb.isIn [w!"is", w!"are", w!"remains", w!"remain"] then none
     if predicate.any (fun i => i.isIn others || match i with | .mt t => isStatement t | _ => false) then none
     let (ms, js) := parts (predicate.length + 1) predicate
     if js.any (fun j => j.length > 2 || (j.length == 2 && !j.head?.any (·.key == [44]))) || ms.any (·.isEmpty) then none
     let (n, whole) := lastList js
     if (n == 0 && whole) || js.getLast?.any (·.all (·.key == [44])) then none
     let last := ms.drop n
+    -- (`, and furthermore if $x>1$, then …`: the next statement)
+    if last.any (·.all (·.isIn linking)) then none
     if !last.all begins || (whole && (ms.take n).any (·.any (·.key == w!"not"))) then none
     if !whole then refused w!"the condition at the end may be one of all the words before it or of the last ones alone: give each word a statement of its own (`$f$ is bounded, $f$ is positive, and $f$ is increasing for $x>0$`)" else
     if !named then refused again else
