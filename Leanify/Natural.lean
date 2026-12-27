@@ -3108,7 +3108,8 @@ def standsFree (v : Codes) : Nat → MT → Bool
     | .quant _ vs d b => !vs.contains v && (go d || go b)
     | m => m.children.any go
 
-/-- Whether an operator binds the letter `v` in a formula, `\limsup_{t\to1}f(t)`, `\int_0^1f(t)\,dt`, `t\mapsto f(t)`, `\{t\in A:f(t)>0\}`: such a letter is none of the text. -/
+/-- Whether an operator binds the letter `v` in a formula, `\limsup_{t\to1}f(t)`, `\int_0^1f(t)\,dt`, `t\mapsto f(t)`, `\{t\in A:f(t)>0\}`: such a letter is none of the text.
+So is the index of a limit without `as $n\to\infty$`, `a_n\to0` (`Grammar.seqLimitMT`). -/
 def boundUnder (v : Codes) (ts : List PTok) : Bool :=
   let ops : List Codes := [w!"sum", w!"prod", w!"lim", w!"limsup", w!"liminf", w!"sup", w!"inf", w!"max", w!"min", w!"bigcup", w!"bigcap"]
   let rec go : List PTok → Bool
@@ -3117,8 +3118,10 @@ def boundUnder (v : Codes) (ts : List PTok) : Bool :=
         (match takeGroup r with | some (g, _) => (lettersGo (g.length + 1) g).contains v | none => false) || go (q :: r)
     | _ => false
   let b := bodyOf ts
-  go ts || (b.any (fun t => t.tok == .cmd w!"int" || t.tok == .cmd w!"mapsto" || t.tok == .csym 123) &&
-    ((Math.simplify (b.length + 1) b).bind Math.parseFormula).any fun m => !standsFree v 64 m)
+  -- (`\sum a_n` binds its index too, `Math.seriesTerms`)
+  go ts || (b.any (fun t => t.tok == .cmd w!"int" || t.tok == .cmd w!"sum" || t.tok == .cmd w!"mapsto" || t.tok == .csym 123) &&
+    ((Math.simplify (b.length + 1) b).bind Math.parseFormula).any fun m => !standsFree v 64 m) ||
+    (b.any (·.tok == .cmd w!"to") && ((Math.simplify (b.length + 1) b).bind Grammar.seqLimitMT).any fun m => !standsFree v 64 m)
 
 /-- A formula without its subscripts. -/
 def withoutSubscripts : Nat → List PTok → List PTok
@@ -8896,12 +8899,15 @@ def recursionAlone (c : Ctx) (is : Items) : Step := (do
       !(relsOf range).any fun t => isGe t || t == .msym 62 then none
   some [say (posOf is) ph!"let" ++ eqs ++ more] : Option (List Items)).toList
 
-/-- `Let $a_1=1$ and $a_{n+1}=2a_n$ for $n\ge1$.`: `Let $(a_n)$ be defined by $a_1=1$ and …`. The equations are about one new letter, some of them with
-its index and one with a numeral. -/
+/-- `Let $a_1=1$ and $a_{n+1}=2a_n$ for $n\ge1$.`, `Define $a_1=1$ and …`, `Let $a_1=1$ and let …`: `Let $(a_n)$ be defined by $a_1=1$ and …`. The equations are about one new
+letter, some of them with its index and one with a numeral. -/
 def recursionStep (c : Ctx) (is : Items) : Step := (do
-  let r ← after [ph!"let", ph!"set", ph!"put", ph!"define"] is
-  let eqs := r.takeWhile fun x => x.isM || x.isIn [[44], w!"and"]
-  let more := r.drop eqs.length
+  let r ← after [ph!"let", ph!"set", ph!"put", ph!"define", ph!"we set", ph!"we put", ph!"we define"] is
+  -- (`and let $a_{n+1}=2a_n$`)
+  let again (x : Item) : Bool := x.isIn [w!"let", w!"set", w!"put", w!"define"]
+  let run := r.takeWhile fun x => x.isM || x.isIn [[44], w!"and"] || again x
+  let eqs := run.filter (!again ·)
+  let more := r.drop run.length
   if !more.head?.any (·.key == w!"for") || has [w!"let", w!"suppose", w!"assume", w!"be"] more then none
   -- (the letter and the subscript of the left side)
   let term (ts : List PTok) : Option (PTok × List PTok) := do
@@ -8917,7 +8923,7 @@ def recursionStep (c : Ctx) (is : Items) : Step := (do
       ts.any (fun t => !numeral t.2 && !(letters (formulaOf 0 t.2)).all (· == symKey i)) then none
   let p := posOf is
   let t (k : Tok) : PTok := ⟨k, p, true⟩
-  some [say p ph!"let" ++ [fm p [t (.msym 40), x, t (.msym 95), i, t (.msym 41)]] ++ say p ph!"be defined by" ++ r] : Option (List Items)).toList
+  some [say p ph!"let" ++ [fm p [t (.msym 40), x, t (.msym 95), i, t (.msym 41)]] ++ say p ph!"be defined by" ++ eqs ++ more] : Option (List Items)).toList
 
 /-- The tokens up to the bracket that closes the one before them, and those after that bracket. -/
 def toClosing : Nat → List PTok → Option (List PTok × List PTok)
@@ -10014,8 +10020,9 @@ def steps (c : Ctx) (toks : List PTok) : List (List (List PTok)) :=
     | v => v
   let whole (v : List Items) : Bool := !eitherWhole is || v.all eitherWhole
   let own := ((known ++ recursionAlone c is).filter fun v => v != [is] && v.all (!·.isEmpty) && whole v).map (·.map sentence)
-  if defines is then own else
-  own ++ ((recursionStep c is).flatMap fun v => Flex.definitionForms c.avoid (v.flatMap sentence)) ++
+  let recursion := (recursionStep c is).flatMap fun v => Flex.definitionForms c.avoid (v.flatMap sentence)
+  if defines is then own ++ recursion else
+  own ++ recursion ++
     (if c.inResult then Flex.statementForms c.avoid toks else Flex.hypothesisForms body).filter fun v => whole (v.map (items ∘ sentenceBody))
 where
   -- (a sentence of a definition or of the running text says what a word means, or what the letters are: no step

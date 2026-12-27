@@ -10369,12 +10369,15 @@ def boundCond (st : St) (b : Bind) : Option MT :=
   | _ => none
 
 /-- `there is $x\ge1$ such that …` about a letter that the result has bound: the bound alone does
-not say whether that `x` is meant, or what a new one is. -/
+not say whether that `x` is meant, or what a new one is. The letter of the index of a definition (`Let $a_n=\frac1n$ for $n\ge1$.`) is
+bound there alone, and no number for which the text could stand (`St.ofDefs`), unless a sentence gives it another range (`St.twofold`). -/
 def checkNewLetters (b : Bind) : M Unit := do
   let st ← get
+  let here (e : Nat) (n v : Codes) : Bool := n == v && (e == st.curEnv || st.curProved == some e)
+  let index (v : Codes) : Bool := (st.ofDefs.any fun (e, n, _) => here e n v) && !st.twofold.any fun (e, n, _) => here e n v
   match b with
   | .every vs d =>
-    match (if Math.boundAlone d then vs.find? (letNames st).contains else none) with
+    match (if Math.boundAlone d then vs.find? fun v => (letNames st).contains v && !index v else none) with
     | some v => fail E.finding (w!"$" ++ v ++ w!"$ is bound before, and `there is` would bind it again: use another letter")
     | none => pure ()
   | _ => pure ()
@@ -10440,11 +10443,11 @@ def attachCond (before out : List BindInfo) (φ : MT) : M (List BindInfo) := do
 /-- The binder `b` of letters without a domain (`For all $x$, …`, `there is $i$ with …`, `an index $i$`), with the terms of the
 formulas `fs` that have them in a subscript or as an argument: these say what the letters range over (`Math.valueDom`). -/
 def valueBinder1 (fs : List MT) (later : List Codes := []) : Bind → Bind
-  | .every vs d => .every vs (Math.withUses vs fs d later)
+  | .every vs d => .every vs (Elab.withEnds vs fs d later)
   | .noun [.w n, .m ts] =>
     if !(n == w!"index" || n == w!"indices") then .noun [.w n, .m ts] else
     match varName ts with
-    | some v => .every [v] (Math.withUses [v] fs (Math.alone Math.unstatedReals) later)
+    | some v => .every [v] (Elab.withEnds [v] fs (Math.alone Math.unstatedReals) later)
     | none => .noun [.w n, .m ts]
   | b => b
 
@@ -12417,14 +12420,19 @@ where
     everyIn (before.map fun b => (b.name, b.ty)).reverse vs d before
   /-- The same, with the domain in the scope `sc` of the binders around it (`known`: these
   binders, where the caller has them: `sc` is their scope). A letter that the text gives without a domain
-  (`Math.valueDom`) ranges over the values at which its terms exist. -/
+  (`Math.valueDom`) ranges over the values at which its terms exist, or over the indices of a sequence (`Elab.indexDomain`). -/
   everyIn (sc : Scope) (vs : List Codes) (d : MT) (known : List BindInfo := []) : M (List BindInfo) := do
-    let some (dflt, uses, later) := Math.valueUses d | everyOf sc vs d known
+    let (dflt, uses, later) := (Math.valueUses d).getD (d, [], [])
+    let ends := Elab.endsOf uses
+    if uses.length == ends.length && !(← vs.anyM fun v => do pure (← Elab.indexDomain sc v dflt ends).isSome) then return ← everyOf sc vs dflt known
     let mut out : List BindInfo := []
     for v in vs do
       let sc' : Scope := (out.map fun b => (b.name, b.ty)).reverse ++ sc
       let kn := if known.isEmpty then [] else known ++ out
-      match ← Elab.valueDomain sc' (vs ++ later) v uses with
+      let said ← match ← Elab.valueDomain sc' (vs ++ later) v uses with
+        | some d => pure (some d)
+        | none => Elab.indexDomain sc' v dflt ends
+      match said with
       | none => out := out ++ (← everyOf sc' [v] dflt kn)
       | some d =>
         match ← d.close v with
@@ -16830,6 +16838,8 @@ def usedTwice (sc : Scope) (toks : List PTok) : M (Option Codes × List Codes) :
   let links : List Codes := [[], [44], w!"that", w!"then", w!"if", w!"and", w!"or", w!"but", w!"whenever", w!"when", w!"unless", w!"implies", w!"iff"]
   let prepositions : List Codes := [[0], w!"for", w!"at", w!"on", w!"in", w!"over", w!"of", w!"with", w!"by", w!"from", w!"to", w!"as", w!"between", w!"than"]
   let used (ts : List PTok) : M (List Codes) := do
+    -- (`If $(a_n)$ is bounded, then for all $n$ we have $a_n\le a_0+1$.`: the `n` of `$(a_n)$` is the index of the sequence)
+    if (Natural.sequenceLetter ts).isSome then return []
     let some ms := Math.simplify (ts.length + 1) (Natural.bodyOf ts) | pure []
     let some m := (Math.parseFormula ms) <|> (Math.parseSig ms) <|> ((Grammar.binderIn ms).map (·.2)) | pure []
     let new ← newLetters sc m
@@ -17094,9 +17104,11 @@ def rangeOverCondition (sc : Scope) (toks : List PTok) : M (Except Codes (List P
   -- (the letter of the range: `n` of `$n\ge N$`, `k` of `$1\le k\le n$`)
   let ls := Natural.introduces { avoid := [] } ts
   let own := ((partsAt Flex.isRelTok (Natural.bodyOf ts)).map fun p => (Natural.lettersIn [Natural.fm 0 p]).filter ls.contains).find? (!·.isEmpty) |>.getD []
+  -- (`If $(a_n)$ is bounded, then $|a_n|\le M$ for all $n$.`: the condition names the whole sequence, and no index)
   let mut used : List Codes := []
   for i in cond do
     if let .mt ts := i then
+      if (Natural.sequenceLetter ts).isSome then continue
       if let some m := (Math.simplify (ts.length + 1) (Natural.bodyOf ts)).bind Math.parseDisplay then
         used := used ++ (← newLetters sc m)
   let some v := own.find? used.contains | return .ok toks
@@ -17560,9 +17572,17 @@ def equationsFrom (sc : Scope) : Nat → Natural.Items → Natural.Items → M (
     let front := opens && (begins || clauseNext afterF)
     -- behind it: the further formulas about a letter of the statement or of the list. `$f(x)=2$ for $x=1$ and $f(0)=0$` are two statements.
     let said := (Natural.lettersIn before ++ aboutLetters ts).map (·.takeWhile (· != 95))
+    -- (a term of a sequence or of a family is no object of a range: `$a_n>0$ for all $n\ge0$ and $a_0=5$` are two statements)
+    let stI ← get
+    let term (v : Codes) : Bool :=
+      let a := v.takeWhile (· != 95)
+      a.length + 1 < v.length && (v.drop (a.length + 1)).all (fun c => 48 ≤ c && c ≤ 57) && ((Elab.lookupLocal sc a).any (fun _ => stI.infSeqs.any fun (e, k) => k == a && (e == stI.curEnv || stI.curProved == some e)) ||
+        ((Elab.lookupLocal sc a).isNone && stI.globs.zipIdx.any fun (g, i) => g.key == a && g.family && Elab.visibleIn stI i))
+    let ofTerms : Bool := (aboutLetters ts).any term
     let behind (sep : Natural.Items) (ts : List PTok) (r : Natural.Items) : Bool :=
       let ls := aboutLetters ts
-      Natural.isStatement ts && !own r && !ls.isEmpty && ls.all (fun v => said.contains (v.takeWhile (· != 95))) && !(Natural.has [w!"for"] sep && clauseNext r)
+      Natural.isStatement ts && !own r && !ls.isEmpty && ls.all (fun v => said.contains (v.takeWhile (· != 95))) && !(Natural.has [w!"for"] sep && clauseNext r) &&
+        (ofTerms || !ls.any term)
     let (more, after) := if front then (moreF, afterF) else formulaList behind (r'.length + 1) r'
     let all : List (Natural.Items × List PTok) := ([], ts) :: more
     let mut eqs : List (Option Equation) := []
@@ -22381,7 +22401,7 @@ def clauseTm (c : SentCtx) (sc : Scope) (onVar : Option BindInfo) (lastRhs : Opt
       pure (Tm.and bound (.ex ty (Elab.conjAll [.app p (.loc 0), cx, .eq fx x1, uniq])))
     pure (Elab.conjAll parts)
   | .every vs d body => do
-    let bs ← declaredInts (← binderInfosRaw.everyIn sc vs (Math.withUses vs [body] d))
+    let bs ← declaredInts (← binderInfosRaw.everyIn sc vs (Elab.withEnds vs [body] d))
     let bs ← rangedOf false sc bs [.every vs d] [body]
     let p ← prop (scopeOf bs ++ sc) none body
     recordBounds c.idx bs body
@@ -22389,7 +22409,7 @@ def clauseTm (c : SentCtx) (sc : Scope) (onVar : Option BindInfo) (lastRhs : Opt
   | .scoped f vs d eq => do
     let bs ← match d with
       | some d => do
-        declaredInts (← binderInfosRaw.everyIn sc vs (Math.withUses vs [f] d))
+        declaredInts (← binderInfosRaw.everyIn sc vs (Elab.withEnds vs [f] d))
       | none => pure []
     -- (`… for all $n\ge N$` of a letter that the formula has as the index of an infinite
     -- sequence of the scope, `$d(x_n,a)<\varepsilon$ for all $n\ge N$`: the natural numbers
@@ -22679,7 +22699,10 @@ def clauseTm (c : SentCtx) (sc : Scope) (onVar : Option BindInfo) (lastRhs : Opt
     let s : MT := match s with
       | .app (.id k) args =>
         if k != w!"@sumall" || !(names.all fun n => n == [w!"convergent"] || n == [w!"divergent"] || n == [w!"absolutely", w!"convergent"]) then s else
-        let body := args.headD (.num 0)
+        -- (with the index that the sum binds, `Math.seriesTerms`)
+        let (index, body) : Option Codes × MT := match args with
+          | [.mapsto (.id v) b] => (some v, b)
+          | _ => (none, args.headD (.num 0))
         let isSeq (a : Codes) : Bool := (Elab.lookupLocal sc a).isSome &&
           st.infSeqs.any fun (e, n) => n == a && (e == st.curEnv || st.curProved == some e)
         let rec idxs : Nat → MT → List Codes
@@ -22690,11 +22713,9 @@ def clauseTm (c : SentCtx) (sc : Scope) (onVar : Option BindInfo) (lastRhs : Opt
             | .neg x | .abs x => idxs f x
             | .app _ xs => xs.flatMap (idxs f)
             | _ => []
-        let v? : Option Codes := match args with
-          | [_, .id v] => some v
-          | _ => match (idxs 30 body).eraseDups with
-            | [v] => some v
-            | _ => none
+        let v? : Option Codes := index.orElse fun _ => match (idxs 30 body).eraseDups with
+          | [v] => some v
+          | _ => none
         match v? with
         | some v =>
           if (Elab.lookupLocal sc v).isSome || (idxs 30 body).isEmpty then s
@@ -22774,7 +22795,8 @@ def clauseTm (c : SentCtx) (sc : Scope) (onVar : Option BindInfo) (lastRhs : Opt
       | .every vs d => do
         -- (`for every $(x,y)\in K$`: the components, the last with its condition; and a letter whose terms say its domain)
         let tupleIn := match d with | .app (.id tup) [_] => tup == w!"@tuplein" | _ => false
-        if tupleIn || (Math.valueUses d).isSome then pure ((← binderInfosRaw.everyIn sc vs d).map (·, 0)) else
+        if tupleIn || (Math.valueUses d).isSome || (← vs.anyM fun v => do pure (← Elab.indexDomain sc v d []).isSome) then
+          pure ((← binderInfosRaw.everyIn sc vs d).map (·, 0)) else
         let (ty, p) ← binderDomain vs d sc
         let bs := vs.zipIdx.map fun (v, j) => (⟨v, ty, p.map (shift (j + 1) 0)⟩ : BindInfo)
         pure ((← rangedOf false sc bs [b] fs).map (·, 0))
@@ -40621,15 +40643,25 @@ def infoIn (toks : List PTok) : List Codes × List Codes :=
 
 /-- Whether a `Let` of the running text only gives symbols their values, and names no letter of which `known` holds: `Let $a=2$.`, `Let $f(x)=x^2$ for
 $x\in\mathbb{R}$.`, `Let $f$ be given by $f(x)=x^2$.`, `Let $A$ be the set of all real numbers $x$ with $x>1$.` It is a definition, as with `Set …`: it stands once in
-the text, and no result repeats it. -/
+the text, and no result repeats it. So does `Let $x_n=\frac1n$.` after `Let $n$ be a positive integer.`, which names `n` as the index of its symbol alone: it defines the family,
+of which the results can name `x_2` and `x_{n+1}`. -/
 def onlyDefines (known : Codes → Bool) (toks : List PTok) : Bool :=
   let (b, m) := info toks
-  if (b ++ m).any known then false else
   match Grammar.chunks (toks.length + 1) toks [] with
   | none => false
   | some cs =>
     let word (ws : List Codes) (c : Chunk) : Bool := match c with | .w x => ws.contains (Grammar.lower x) | _ => false
     let cs := (cs.dropWhile fun (c : Chunk) => !word [w!"let"] c).drop 1
+    let families : Bool := !cs.any (word [w!"for", w!"where", w!"whenever", w!"if", w!"when", w!"be"]) && cs.all fun (c : Chunk) => match c with
+      | .m ts | .d ts _ => match Math.parseFormula ts with
+        | some φ =>
+          let index : List Codes := match φ with
+            | .chain (.sub (.id _) (.id n)) _ | .chain (.app (.sub (.id _) (.id n)) _) _ => [n]
+            | _ => []
+          (MT.names 64 φ).all fun v => !known v || index.contains v
+        | none => false
+      | _ => true
+    if (b ++ m).any known && !families then false else
     if cs.any (word [w!"let", w!"suppose", w!"assume", w!"fix"]) then false else
     match cs.findIdx? (word [w!"be"]) with
     | some i =>

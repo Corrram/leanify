@@ -286,7 +286,7 @@ Let $(a_n)$ and $(b_n)$ be sequences of real numbers converging to $a$ and $b$, 
 = Let $(a_n)$ and $(b_n)$ be sequences of real numbers with $a_n\to a$ and $b_n\to b$. Then $a_n+b_n\to a+b$.
 
 Let $(a_n)$ and $(b_n)$ be sequences of real numbers. If $(a_n)$ and $(b_n)$ converge to $a$ and $b$, respectively, then $(a_n+b_n)$ converges to $a+b$.
-= Let $(a_n)$ and $(b_n)$ be sequences of real numbers. If $(a_n)$ converges to $a$ and $(b_n)$ converges to $b$, then $(a_n+b_n)$ converges to $a+b$.
+= Let $(a_n)$ and $(b_n)$ be sequences of real numbers. If $a_n\to a$ and $b_n\to b$, then $(a_n+b_n)$ converges to $a+b$.
 
 Let $(a_n)$ be a convergent sequence of real numbers, and let $L$ denote its limit. Then $a_n-L\to0$.
 = Let $(a_n)$ be a convergent sequence of real numbers. Let $L=\lim_{n\to\infty}a_n$. Then $a_n-L\to0$.
@@ -9394,6 +9394,260 @@ For $n\ge1$ let $c_n=\frac1n$. \begin{theorem} The sequence $(c_n)$ is decreasin
 
 Let $(c_n)_{n\ge1}$ be a sequence of real numbers with $c_n=\frac1n$ for every integer $n\ge1$. The sequence $(c_n)$ is decreasing and converges to $0$.
 ~ Let $(c_n)_{n\ge1}$ be a sequence of real numbers with $c_n=\frac1n$ for every integer $n\ge1$. The sequence $(c_n)$ is decreasing and converges to $1$.
+
+# A recursion whose values stand in a list behind `defined by`, and one that `define` or `let` states without the name of the sequence
+
+The sequence $(F_n)_{n\ge0}$ is defined by $F_0=0$, $F_1=1$ and $F_{n+2}=F_{n+1}+F_n$ for $n\ge0$. \begin{theorem} We have $F_2=1$. \end{theorem}
+= Let $(F_n)_{n\ge0}$ be the sequence defined by $F_0=0$, $F_1=1$ and $F_{n+2}=F_{n+1}+F_n$ for $n\ge0$. \begin{theorem} We have $F_2=1$. \end{theorem}
+
+The sequence $(F_n)_{n\ge0}$ is defined by $F_0=0$, $F_1=1$, and $F_{n+2}=F_{n+1}+F_n$ for all $n\ge0$. \begin{theorem} We have $F_2=1$. \end{theorem}
+= Let $(F_n)_{n\ge0}$ be the sequence defined by $F_0=0$, $F_1=1$ and $F_{n+2}=F_{n+1}+F_n$ for $n\ge0$. \begin{theorem} We have $F_2=1$. \end{theorem}
+
+The sequence $(F_n)_{n\ge0}$ is defined by $F_0=0$, $F_1=1$ and $F_n=F_{n-1}+F_{n-2}$ for $n\ge2$. \begin{theorem} We have $F_2=1$. \end{theorem}
+= Let $(F_n)_{n\ge0}$ be the sequence defined by $F_0=0$, $F_1=1$ and $F_n=F_{n-1}+F_{n-2}$ for $n\ge2$. \begin{theorem} We have $F_2=1$. \end{theorem}
+
+\begin{definition} The sequence $(F_n)_{n\ge0}$ is defined by $F_0=0$, $F_1=1$ and $F_{n+2}=F_{n+1}+F_n$ for $n\ge0$. \end{definition} \begin{theorem} We have $F_2=1$. \end{theorem}
+= \begin{definition} Let $(F_n)_{n\ge0}$ be the sequence defined by $F_0=0$, $F_1=1$ and $F_{n+2}=F_{n+1}+F_n$ for $n\ge0$. \end{definition} \begin{theorem} We have $F_2=1$. \end{theorem}
+
+The sequence $(F_n)$ is given by $F_0=0$, $F_1=1$ and $F_{n+2}=F_{n+1}+F_n$ for $n\ge0$. Then $F_2=1$.
+= Let $(F_n)$ be the sequence given by $F_0=0$, $F_1=1$ and $F_{n+2}=F_{n+1}+F_n$ for $n\ge0$. Then $F_2=1$.
+
+Define $a_0=1$ and $a_{n+1}=2a_n$ for all $n\ge0$. \begin{theorem} We have $a_1=2$. \end{theorem}
+= Let $a_0=1$ and $a_{n+1}=2a_n$ for $n\ge0$. \begin{theorem} We have $a_1=2$. \end{theorem}
+
+Define $F_0=0$, $F_1=1$ and $F_{n+2}=F_{n+1}+F_n$ for $n\ge0$. \begin{theorem} We have $F_2=1$. \end{theorem}
+= Let $F_0=0$, $F_1=1$ and $F_{n+2}=F_{n+1}+F_n$ for $n\ge0$. \begin{theorem} We have $F_2=1$. \end{theorem}
+
+Let $a_0=1$ and let $a_{n+1}=2a_n$ for $n\ge0$. \begin{theorem} We have $a_1=2$. \end{theorem}
+= Let $a_0=1$ and $a_{n+1}=2a_n$ for $n\ge0$. \begin{theorem} We have $a_1=2$. \end{theorem}
+
+# The index of a series that is written without its bounds
+
+Let $(a_n)$ be a sequence of real numbers. If $\sum a_n$ converges, then $\lim_{n\to\infty}a_n=0$.
+= Let $(a_n)$ be a sequence of real numbers. If $\sum_{n=0}^\infty a_n$ converges, then $\lim_{n\to\infty}a_n=0$.
+
+Let $(a_n)$ be a sequence of real numbers. If $\sum_na_n$ converges, then $\lim_{n\to\infty}a_n=0$.
+= Let $(a_n)$ be a sequence of real numbers. If $\sum_{n=0}^\infty a_n$ converges, then $\lim_{n\to\infty}a_n=0$.
+
+Let $(a_n)$ be a sequence of real numbers. If the series $\sum a_n$ converges, then $\lim_{n\to\infty}a_n=0$.
+= Let $(a_n)$ be a sequence of real numbers. If the series $\sum_{n=0}^\infty a_n$ converges, then $\lim_{n\to\infty}a_n=0$.
+
+Let $(a_n)$ be a sequence of real numbers. If $\sum a_n$ converges, then $a_n\to0$.
+= Let $(a_n)$ be a sequence of real numbers. If $\sum_{n=0}^\infty a_n$ converges, then $a_n\to0$.
+
+Let $(a_n)$ be a sequence of real numbers. If $\sum a_n$ converges, then $a_n\to0$ as $n\to\infty$.
+= Let $(a_n)$ be a sequence of real numbers. If $\sum_{n=0}^\infty a_n$ converges, then $a_n\to0$ as $n\to\infty$.
+
+Let $(a_n)$ be a sequence of real numbers. If $\sum a_n$ converges and $a_n\ge0$ for all $n$, then $\sum a_n^2$ converges.
+= Let $(a_n)$ be a sequence of real numbers. If $\sum_{n=0}^\infty a_n$ converges and $a_n\ge0$ for all $n$, then $\sum_{n=0}^\infty a_n^2$ converges.
+
+Let $(a_n)$ be a sequence of real numbers. If $a_n\ge0$ for all $n$ and $\sum a_n$ converges, then $\sum a_n^2$ converges.
+= Let $(a_n)$ be a sequence of real numbers. If $a_n\ge0$ for all $n$ and $\sum_{n=0}^\infty a_n$ converges, then $\sum_{n=0}^\infty a_n^2$ converges.
+
+Let $(a_n)$ be a sequence of real numbers. If $\sum a_n$ converges, then for every $\varepsilon>0$ there exists an integer $N$ such that $|a_n|<\varepsilon$ for all $n\ge N$.
+= Let $(a_n)$ be a sequence of real numbers. If $\sum_{n=0}^\infty a_n$ converges, then for every $\varepsilon>0$ there exists an integer $N$ such that $|a_n|<\varepsilon$ for all $n\ge N$.
+
+Let $(a_n)$ and $(b_n)$ be sequences of real numbers. If $\sum a_n$ and $\sum b_n$ converge, then $\sum(a_n+b_n)$ converges.
+= Let $(a_n)$ and $(b_n)$ be sequences of real numbers. If $\sum_{n=0}^\infty a_n$ and $\sum_{n=0}^\infty b_n$ converge, then $\sum_{n=0}^\infty(a_n+b_n)$ converges.
+
+Let $(a_n)$ be a sequence of real numbers. If $\sum a_n$ diverges, then $\sum|a_n|$ diverges.
+= Let $(a_n)$ be a sequence of real numbers. If $\sum_{n=0}^\infty a_n$ diverges, then $\sum_{n=0}^\infty|a_n|$ diverges.
+
+Let $(a_n)$ be a sequence of real numbers. If $\sum a_n$ converges, then $\lim_{n\to\infty}a_n=0$.
+~ Let $(a_n)$ be a sequence of real numbers. If $\sum a_n^2$ converges, then $\lim_{n\to\infty}a_n=0$.
+
+Let $(a_n)$ be a sequence of real numbers. If $a_n\ge0$, then $\sum a_n$ converges.
+! nothing says for which $n$ the statement about $a_n$ holds
+
+# A range at the end behind a condition on the whole sequence, which names no index
+
+Let $(a_n)$ be a sequence of real numbers. If $(a_n)$ is bounded, then there is a real number $M$ such that $|a_n|\le M$ for all $n\ge0$.
+= Let $(a_n)$ be a sequence of real numbers. If $(a_n)$ is bounded, then there is a real number $M$ such that $|a_m|\le M$ for all $m\ge0$.
+
+Let $(a_n)$ be a sequence of real numbers. If $(a_n)$ is bounded, then there exists $M>0$ such that $|a_n|\le M$ for all $n$.
+= Let $(a_n)$ be a sequence of real numbers. If $(a_n)$ is bounded, then there exists $M>0$ such that $|a_m|\le M$ for all $m$.
+
+Let $(a_n)$ be a sequence of real numbers. If $(a_n)$ converges to $0$, then there is an integer $N$ such that $|a_n|<1$ for all $n\ge N$.
+= Let $(a_n)$ be a sequence of real numbers. If $a_n\to0$, then there is an integer $N$ such that $|a_m|<1$ for all $m\ge N$.
+
+Let $(a_n)$ be a sequence of real numbers. If $(a_n)$ converges to $0$, then for every $\varepsilon>0$ there is an integer $N$ such that $|a_n|<\varepsilon$ for all $n\ge N$.
+= Let $(a_n)$ be a sequence of real numbers. If $a_n\to0$, then for every $\varepsilon>0$ there is an integer $N$ such that $|a_m|<\varepsilon$ for all $m\ge N$.
+
+Let $(a_n)$ be a sequence of integers. If $(a_n)$ converges, then there is an integer $N$ such that $a_n=a_N$ for all $n\ge N$.
+= Let $(a_n)$ be a sequence of integers. If $(a_n)$ converges, then there is an integer $N$ such that $a_m=a_N$ for all $m\ge N$.
+
+Let $(a_n)$ be a sequence of real numbers. If $(a_n)$ is increasing, then $a_n\ge a_0$ for all $n\ge0$.
+= Let $(a_n)$ be a sequence of real numbers. If $(a_n)$ is increasing, then $a_m\ge a_0$ for all $m\ge0$.
+
+Let $(a_n)$ be a sequence of real numbers. If $(a_n)$ is increasing, then $a_n\le a_{n+1}$ for each $n\ge0$.
+= Let $(a_n)$ be a sequence of real numbers. If $(a_n)$ is increasing, then $a_m\le a_{m+1}$ for each $m\ge0$.
+
+Let $(a_n)$ be a sequence of real numbers. If $(a_n)$ is increasing and $a_0>0$, then $a_n>0$ for all $n\ge0$.
+= Let $(a_n)$ be a sequence of real numbers. If $(a_n)$ is increasing and $a_0>0$, then $a_m>0$ for all $m\ge0$.
+
+Let $(a_n)$ be a sequence of real numbers. If $(a_n)$ is increasing, then $a_n\ge a_0$ for every integer $n\ge0$ and $(a_n)$ is bounded below.
+= Let $(a_n)$ be a sequence of real numbers. If $(a_n)$ is increasing, then $a_m\ge a_0$ for every integer $m\ge0$ and $(a_n)$ is bounded below.
+
+Let $(a_n)$ be a sequence of positive real numbers. If $(a_n)$ is decreasing, then $a_n\le a_1$ for all $n\ge1$ and $a_{n+1}\le a_n$ for all $n\ge1$.
+= Let $(a_n)$ be a sequence of positive real numbers. If $(a_n)$ is decreasing, then $a_m\le a_1$ for all $m\ge1$ and $a_{m+1}\le a_m$ for all $m\ge1$.
+
+Let $(a_n)$ be a sequence of real numbers. If $(a_n)$ is bounded, then $a_n\le1$ for some $n$.
+= Let $(a_n)$ be a sequence of real numbers. If $(a_n)$ is bounded, then $a_m\le1$ for some $m$.
+
+Let $(a_n)$ be a sequence of real numbers. If $a_n>0$, then $a_n\le1$ for some $n$.
+! put them first
+
+# The index of a sequence that a range in the same sentence introduces too: in a limit, in front of the range, in a sum, and in a definition
+
+Let $(a_n)$ be a sequence of real numbers. If $a_n\ge0$ for all $n$ and $a_n\to0$, then $(a_n)$ is bounded.
+= Let $(a_n)$ be a sequence of real numbers. If $a_m\ge0$ for all $m$ and $a_n\to0$, then $(a_n)$ is bounded.
+
+Let $(a_n)$ be a sequence of real numbers. Suppose that $a_n\ge0$ for all $n$ and $a_n\to0$. Then $(a_n)$ is bounded.
+= Let $(a_n)$ be a sequence of real numbers. Suppose that $a_m\ge0$ for all $m$ and $a_n\to0$. Then $(a_n)$ is bounded.
+
+Let $(a_n)$ and $(b_n)$ be sequences of real numbers. If $0\le a_n\le b_n$ for all $n$ and $b_n\to0$, then $a_n\to0$.
+= Let $(a_n)$ and $(b_n)$ be sequences of real numbers. If $0\le a_m\le b_m$ for all $m$ and $b_n\to0$, then $a_n\to0$.
+
+Let $(a_n)$, $(b_n)$ and $(c_n)$ be sequences of real numbers and let $L$ be a real number. Suppose that $a_n\le b_n\le c_n$ for all $n$, $a_n\to L$ and $c_n\to L$. Then $b_n\to L$.
+= Let $(a_n)$, $(b_n)$ and $(c_n)$ be sequences of real numbers and let $L$ be a real number. Suppose that $a_m\le b_m\le c_m$ for all $m$, $a_n\to L$ and $c_n\to L$. Then $b_n\to L$.
+
+Let $(a_n)$, $(b_n)$ and $(c_n)$ be sequences of real numbers. If $a_n\le b_n\le c_n$ for all $n$ and $a_n\to L$ and $c_n\to L$, then $b_n\to L$.
+= Let $(a_n)$, $(b_n)$ and $(c_n)$ be sequences of real numbers. If $a_m\le b_m\le c_m$ for all $m$ and $a_n\to L$ and $c_n\to L$, then $b_n\to L$.
+
+Let $(a_n)$ be a sequence of real numbers. Then $a_n\ge0$ for all $n$ and $a_n\to0$.
+= Let $(a_n)$ be a sequence of real numbers. Then $a_m\ge0$ for all $m$ and $a_n\to0$.
+
+Let $(a_n)$ be a sequence of real numbers. If $a_n\ge0$ for all $n$ and $\lim_{n\to\infty}a_n=0$, then $(a_n)$ is bounded.
+= Let $(a_n)$ be a sequence of real numbers. If $a_m\ge0$ for all $m$ and $\lim_{n\to\infty}a_n=0$, then $(a_n)$ is bounded.
+
+There is a sequence $(a_n)$ of real numbers such that $a_n\ge0$ for all $n$ and $a_n\to0$.
+= There is a sequence $(a_n)$ of real numbers such that $a_m\ge0$ for all $m$ and $a_n\to0$.
+
+There is a sequence $(a_n)$ of real numbers such that for all $n$ we have $a_n\ge0$ and $a_n\le1$.
+= There is a sequence $(a_n)$ of real numbers such that for all $m$ we have $a_m\ge0$ and $a_m\le1$.
+
+There is a sequence $(a_n)$ of real numbers such that $a_n\ge0$ for all $n$ and $a_n\le1$ for some $n$.
+= There is a sequence $(a_n)$ of real numbers such that $a_k\ge0$ for all $k$ and $a_m\le1$ for some $m$.
+
+There is a sequence $(a_n)$ of real numbers such that $a_n\ge0$ for all $n$ and $a_n\le1$.
+= There is a sequence $(a_n)$ of real numbers such that for all $m$ we have $a_m\ge0$ and $a_m\le1$.
+
+Let $(a_n)$ be a sequence of real numbers. If $(a_n)$ is bounded, then for all $n\ge0$ we have $a_n\le a_0+1$.
+= Let $(a_n)$ be a sequence of real numbers. If $(a_n)$ is bounded, then for all $m\ge0$ we have $a_m\le a_0+1$.
+
+Let $(a_n)$ be a sequence of real numbers. If $(a_n)$ is increasing, then for all $n$ we have $a_n\le a_{n+1}$.
+= Let $(a_n)$ be a sequence of real numbers. If $(a_n)$ is increasing, then for all $m$ we have $a_m\le a_{m+1}$.
+
+Let $(a_n)$ be a sequence of real numbers. If $(a_n)$ is bounded, then for every $n$ there is an integer $m$ with $a_m\le a_n$.
+= Let $(a_n)$ be a sequence of real numbers. If $(a_n)$ is bounded, then for every $k$ there is an integer $m$ with $a_m\le a_k$.
+
+Let $(a_n)$ be a sequence of real numbers. If $(a_n)$ is bounded, then there is $M$ such that for all $n$ we have $\lvert a_n\rvert\le M$.
+= Let $(a_n)$ be a sequence of real numbers. If $(a_n)$ is bounded, then there is $M$ such that for all $m$ we have $\lvert a_m\rvert\le M$.
+
+Let $(a_n)$ be a sequence of real numbers. If $(a_n)$ is not bounded, then for every $M$ there is an $n$ such that $\lvert a_n\rvert>M$.
+= Let $(a_n)$ be a sequence of real numbers. If $(a_n)$ is not bounded, then for every $M$ there is an $m$ such that $\lvert a_m\rvert>M$.
+
+Let $(a_n)$ be a sequence of real numbers. Then $(a_n)$ is bounded and for every $n$ we have $a_n\le a_0$.
+= Let $(a_n)$ be a sequence of real numbers. Then $(a_n)$ is bounded and for every $m$ we have $a_m\le a_0$.
+
+Let $(a_n)$ be a sequence of real numbers. If $a_n>0$, then for all $n\ge0$ we have $a_n\le a_0$.
+! the sentence uses $n$ for two things
+
+Let $(a_n)$ be a sequence of real numbers. If $a_n\ge0$ for all $n$, then $\sum_{k=0}^n a_k\ge0$ for all $n$.
+= Let $(a_n)$ be a sequence of real numbers. If $a_n\ge0$ for all $n$, then $\sum_{k=0}^n a_k\ge0$ for all $n\in\mathbb{N}$.
+
+Let $(a_n)$ be a sequence of positive real numbers. Then $\prod_{k=0}^n a_k>0$ for all $n$.
+= Let $(a_n)$ be a sequence of positive real numbers. Then $\prod_{k=0}^n a_k>0$ for all $n\in\mathbb{N}$.
+
+Let $(a_n)$ be a sequence of real numbers. For all $n$ we have $\sum_{k=0}^n a_k\ge0$.
+= Let $(a_n)$ be a sequence of real numbers. For all $n\in\mathbb{N}$ we have $\sum_{k=0}^n a_k\ge0$.
+
+Let $(a_n)$ be a sequence of real numbers. Suppose that $\sum_{k=0}^n a_k\ge0$ for every $n$. Then $a_0\ge0$.
+= Let $(a_n)$ be a sequence of real numbers. Suppose that $\sum_{k=0}^n a_k\ge0$ for every $n\in\mathbb{N}$. Then $a_0\ge0$.
+
+Let $(a_n)$ be a sequence of real numbers with $\sum_{k=0}^n a_k\ge0$ for all $n$. Then $a_0\ge0$.
+= Let $(a_n)$ be a sequence of real numbers with $\sum_{k=0}^n a_k\ge0$ for all $n\in\mathbb{N}$. Then $a_0\ge0$.
+
+Let $(a_n)$ be a sequence of real numbers. Then $\sum_{k=0}^n a_k\ge0$ for some $n$.
+= Let $(a_n)$ be a sequence of real numbers. Then $\sum_{k=0}^n a_k\ge0$ for some $n\in\mathbb{N}$.
+
+Let $(a_n)$ be a sequence of real numbers. Then there is $M>0$ such that $\sum_{k=0}^n\lvert a_k\rvert\le M$ for all $n$.
+= Let $(a_n)$ be a sequence of real numbers. Then there is $M>0$ such that $\sum_{k=0}^n\lvert a_k\rvert\le M$ for all $n\in\mathbb{N}$.
+
+Let $(a_n)_{n\ge1}$ be a sequence of real numbers. Suppose that $\sum_{k=1}^n a_k\ge0$ for all $n$. Then $a_1\ge0$.
+= Let $(a_n)_{n\ge1}$ be a sequence of real numbers. Suppose that $\sum_{k=1}^n a_k\ge0$ for all $n\in\mathbb{N}$ with $n\ge1$. Then $a_1\ge0$.
+
+Let $(a_n)$ be a sequence of real numbers. Then $\sum_{k=n}^{2n}a_k\ge0$ for all $n$.
+= Let $(a_n)$ be a sequence of real numbers. Then $\sum_{k=n}^{2n}a_k\ge0$ for all $n\in\mathbb{N}$.
+
+Let $(a_n)$ be a sequence of real numbers. Then $a_0\ge\frac{1}{n+1}$ for all $n$.
+= Let $(a_n)$ be a sequence of real numbers. Then $a_0\ge\frac{1}{n+1}$ for all $n\in\mathbb{N}$.
+
+Let $x_1,\dots,x_n$ be real numbers. Then $\sum_{i=1}^kx_i\ge0$ for all $k$.
+= Let $x_1,\dots,x_n$ be real numbers. Then $\sum_{i=1}^kx_i\ge0$ for all $k\in\{1,\dots,n\}$.
+
+Let $(a_n)$ be a sequence of real numbers. Then $2^n\ge1$ for all $n$.
+! nothing says what $n$ is
+
+Let $x$ be a real number. Then $\sum_{k=0}^nx^k\ge0$ for all $n$.
+! nothing says what $n$ is
+
+Let $n$ be a positive integer. Let $x_n=\frac1n$.
+\begin{theorem}
+Then $x_2=\frac12$.
+\end{theorem}
+= Let $n$ be a positive integer. Define $x_n=\frac1n$.
+\begin{theorem}
+Then $x_2=\frac12$.
+\end{theorem}
+
+Let $n$ be a positive integer. Let $S_n=\sum_{k=1}^nk$.
+\begin{theorem}
+Then $S_3=6$.
+\end{theorem}
+= Let $n$ be a positive integer. Define $S_n=\sum_{k=1}^nk$.
+\begin{theorem}
+Then $S_3=6$.
+\end{theorem}
+
+Let $t$ be a real number. Let $A_t=\{x\in\mathbb{R}:x<t\}$.
+\begin{theorem}
+Then $0\in A_1$.
+\end{theorem}
+= Let $t$ be a real number. Define $A_t=\{x\in\mathbb{R}:x<t\}$.
+\begin{theorem}
+Then $0\in A_1$.
+\end{theorem}
+
+Let $n$ be a positive integer. Let $x_n=\frac1n$.
+\begin{theorem}
+Then $x_{n+1}<x_n$.
+\end{theorem}
+= Let $n$ be a positive integer. Define $x_n=\frac1n$.
+\begin{theorem}
+Then $x_{n+1}<x_n$.
+\end{theorem}
+
+Let $a_n=\frac1n$ for $n\ge1$. There is $n\ge1$ with $a_n<\frac12$.
+= Let $a_n=\frac1n$ for $n\ge1$. There is an integer $n\ge1$ with $a_n<\frac12$.
+
+Let $S_n=\sum_{k=1}^nk$ for $n\ge1$. Then there is $n\ge1$ with $S_n>100$.
+= Let $S_n=\sum_{k=1}^nk$ for $n\ge1$. Then there is an integer $n\ge1$ with $S_n>100$.
+
+For $n\ge1$ let $a_n=\frac1n$. For every $\varepsilon>0$ there is $n\ge1$ with $a_n<\varepsilon$.
+= For $n\ge1$ let $a_n=\frac1n$. For every $\varepsilon>0$ there is an integer $n\ge1$ with $a_n<\varepsilon$.
+
+Let $n$ be a positive integer. There is $n\ge1$ with $n^2>5$.
+! is bound before, and `there is` would bind it again
+
+Define $(a_n)$ by $a_0=5$ and $a_n=\frac1n$ for $n\ge1$. Then $a_{n+1}\le a_n$ for all $n\ge0$ and $a_0=5$.
+= Define $(a_n)$ by $a_0=5$ and $a_n=\frac1n$ for $n\ge1$. Then $a_{n+1}\le a_n$ for all $n\ge0$, and $a_0=5$.
+
+Let $a_n=\frac1n$ for $n\ge1$. Then $0<a_n\le1$ for $n\ge1$ and $a_1=1$.
+= Let $a_n=\frac1n$ for $n\ge1$. Then $0<a_n\le1$ for $n\ge1$, and $a_1=1$.
+
+Let $(a_n)$ be a sequence of real numbers. Then $a_n\le a_m$ for some $n<m$ or $(a_n)$ is decreasing.
+= Let $(a_n)$ be a sequence of real numbers. Then $(a_n)$ is decreasing or $a_n\le a_m$ for some $n<m$.
 
 # Words in front of a definition that say something of its value
 
