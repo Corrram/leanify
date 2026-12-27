@@ -2797,10 +2797,11 @@ def onlyStep (c : Ctx) (pre b : Items) : Step := (do
   match s with
   | [.mt x] =>
     if isStatement x || np.isEmpty || has (verbWords ++ [w!"and", w!"or", w!"if", w!"when", w!"up"]) np || has [[44]] np then none
-    -- (`$m$ is the only multiple of $3$ such that $m^2>10$`: there `m` stands for each multiple, and not for the only one)
+    -- (`Suppose that $m$ is the only multiple of $3$ such that $m^2>10$.`: a description, where `m` stands for each multiple in the condition.
+    -- Of an `m` in force, the condition gets a letter of its own, `everySuch`)
     let (noun, _, cond) := (cut [ph!"such that", ph!"so that", ph!"for which", ph!"with", ph!"satisfying", ph!"where", ph!"that", ph!"which"] np).getD (np, [], [])
     let name := single x <|> (match bodyOf x with | _ :: u :: _ => if u.tok == .msym 95 then (letters x).head? else none | _ => none)
-    if name.any (fun m => (lettersIn cond).contains m) && (ownLetter false noun).isNone then none
+    if has [w!"suppose", w!"assume"] pre && name.any (fun m => (lettersIn cond).contains m) && (ownLetter false noun).isNone then none
     let p := posOf np
     let h := (np.head?.map (·.key)).getD []
     let art : Codes := match h with | c :: _ => if [97, 101, 105, 111, 117].contains c && !(h.take 3 == w!"uni") then w!"an" else w!"a" | [] => w!"a"
