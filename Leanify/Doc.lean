@@ -27546,7 +27546,11 @@ def claimSentenceCore (c : SentCtx) (topic : Topic) (binds : List Bind) (cls : L
       let free := (cls.zipIdx.flatMap (fun (cl, i) => clauseFree st (known ++ boundUpTo (i + 1)) cl)).eraseDups
       -- a variable of the result shadows a definition of the same name
       let free := free.filter fun n => envNames.contains n || !isGlob n
-      usedBinders st.envBinders (free ++ domEnv ++ builtKept ++ cls.flatMap (keptBy ·.clause)) (hasElement st) (st.openBinders ++ looseIndices st st.envBinders)
+      -- (`If $A$ is a set and $x\in A$, then $A$ is nonempty.`: what the sentence itself assumes of a letter that its claim uses is a part of the claim, also where
+      -- the claim does not name the other letters of the assumption)
+      let ownIf (b : BindInfo) : Bool := st.opened.any fun o => o.env == st.curEnv && o.sent == c.idx && o.how == .byIf && o.name == b.name
+      usedBinders st.envBinders (free ++ domEnv ++ builtKept ++ cls.flatMap (keptBy ·.clause)) (hasElement st)
+        (st.openBinders.filter (!ownIf ·) ++ looseIndices st st.envBinders)
     else []
   -- (binders whose domains use variables of the result come after all of them, but not after
   -- a binder that an earlier claim opened and that this sentence does not name: `Then for

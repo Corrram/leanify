@@ -7438,6 +7438,23 @@ If $p$ is a prime, then every group $G$ of order $p$ is cyclic.
 If $H$ is a finite group, then every group $G$ of order $|H|$ is finite.
 = Let $H$ be a finite group. Then every group $G$ of order $|H|$ is finite.
 
+# What the `If` of a sentence assumes of a letter that its claim names, also by a letter that the claim does not name
+
+If $x$ is a real number with $x>\mathcal{A}$, then $x>0$.
+= Let $x$ be a real number with $x>\mathcal{A}$. Then $x>0$.
+
+If $A$ is a set and $x$ is an element of $A$, then $A$ is nonempty.
+= Let $A$ be a set and let $x$ be an element of $A$. Then $A$ is nonempty.
+
+If $A$ is a subset of $\mathbb{R}$ and $x\in A$, then $A$ is nonempty.
+= Let $A$ be a subset of $\mathbb{R}$. If $x\in A$, then $A$ is nonempty.
+
+If $f\colon\mathbb{R}\to\mathbb{R}$ is a function and $x$ is a real number with $f(x)=0$, then $f$ has a zero.
+= Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Let $x$ be a real number with $f(x)=0$. Then $f$ has a zero.
+
+If $G$ is a group and $H$ is a finite subgroup of $G$ of index $2$, then $G$ is finite.
+= Let $G$ be a group and let $H$ be a finite subgroup of $G$ of index $2$. Then $G$ is finite.
+
 # Letters beside a group or a ring
 
 #vocab types,numbers
