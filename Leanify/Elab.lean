@@ -308,6 +308,8 @@ structure Origin where
   words : List Codes := []
   isSet : Bool := false
   inside : Option MT := none
+  /-- What the text says of the letter: the words of its noun phrase with the conditions, and those of later sentences. -/
+  said : List Codes := []
   deriving Inhabited, Lean.ToExpr
 
 /-- What holds in a result or a proof at one place: the state before an item of a list, which holds again behind it, and that at its end. -/
@@ -4375,6 +4377,32 @@ def originOf (st : St) (k : Codes) : Option Origin :=
 def noteOrigin (vs : List Codes) (o : Option Origin) : M Unit := modify fun st =>
   { st with origins := (match o with | some o => vs.map fun v => (st.curEnv, v, o) | none => []) ++ (st.origins.filter fun e => !(e.1 == st.curEnv && vs.contains e.2.1)) }
 
+/-- Notes that the text says the words `s` of the letter `k`. -/
+def noteSaid (k s : Codes) : M Unit := modify fun st =>
+  if k.isEmpty || s.isEmpty then st else
+  { st with origins := st.origins.map fun (e, n, o) =>
+      if n == k && (e == st.curEnv || st.curProved == some e) && !o.said.contains s then (e, n, { o with said := s :: o.said }) else (e, n, o) }
+
+/-- Whether the words `s` stand in the text `t`, and not behind an adverb that belongs to them (`dense` in `nowhere dense`, `closed` in `locally closed`). -/
+def hasWords (t s : Codes) : Bool :=
+  let t := 32 :: t ++ [32]
+  let s := 32 :: s ++ [32]
+  (List.range t.length).any fun i => s.isPrefixOf (t.drop i) && ![w!"ly", w!"where", w!" non"].any (·.isSuffixOf (t.take i))
+
+/-- Whether the text says the words `s` also of the set into which it has put an object. Then they are meant in the structure around that set:
+`If $A$ is bounded above and $B\subseteq A$, then $B$ is bounded above.` -/
+def saidAround (st : St) (o : Origin) (s : Codes) : Bool :=
+  match o.inside with
+  | some (.id n) => !s.isEmpty && (originOf st n).any fun o' => o'.said.any (hasWords · s)
+  | _ => false
+
+/-- Whether a compact set of objects of the type `t` is closed: of numbers, and of points of `\mathbb{R}^n`. -/
+def compactIsClosed (st : St) (t : Ty) : Bool :=
+  match t with
+  | .real => true
+  | .base k => (st.vocab.types[k]?).any [w!"\\mathrm{Vec}", w!"\\mathbb{C}"].contains
+  | _ => false
+
 /-- Where a set lies that the article defines by the formula, and what it is: in `[0,1]` for `\{x\in[0,1]:…\}`; a closed interval for `[0,1]`. -/
 def originOfSet : MT → Option Origin
   | .setOf _ d _ => some { isSet := true, inside := some d }
@@ -4466,7 +4494,7 @@ def aroundOf (st : St) (t : Ty) : Nat → Origin → Option Around
             let ws := o'.words
             some { a with
               vertices := (t == .real && said ws vertexWords) || up.any (·.vertices)
-              closed := said ws [w!"closed"] || (t == .real && said ws [w!"compact"]) || up.any fun u => u.scattered && u.closed
+              closed := said ws [w!"closed"] || (compactIsClosed st t && said ws [w!"compact"]) || up.any fun u => u.scattered && u.closed
               opened := said ws [w!"open"]
               interval := said ws [w!"interval"]
               scattered := up.any (·.scattered)
