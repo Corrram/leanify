@@ -5774,7 +5774,7 @@ Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function and let $a$ be a real number.
 = Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function and let $a$ be a real number. Then $a>0$. Then $f(x)>a$ for all $x>a$.
 
 Let $x$ and $a$ be real numbers. Then $x^2>1$ for $x>1$ and $a>0$, because $a>-1$.
-! the words do not say of which statement the reason at the end is one
+! the condition after `and` at the end names no letter of the range before it
 
 Let $x$ and $y$ be real numbers. Then $x^2+y>1$ for $x>1$ if $y>0$, because $x>0$.
 ! the words do not say of which statement the reason at the end is one
@@ -5793,12 +5793,6 @@ Let $n$ be an integer with $n>5$. Then $n=2k$ for some integer $k$, because $n>0
 Every integer that is not prime is odd or even.
 = Let $n$ be an integer that is not prime. Then $n$ is odd or even.
 
-Every integer that is not odd is even or zero.
-= Let $n$ be an integer that is not odd. Then $n$ is even or zero.
-
-Every real number that is not positive is negative or zero.
-= Let $x$ be a real number that is not positive. Then $x$ is negative or zero.
-
 Every integer that is not even or prime is odd.
 ! `not` may deny both words behind it or the first one alone
 
@@ -5807,6 +5801,74 @@ Every real number $x$ that is not positive satisfies $x<0$ or $x=0$.
 
 Every integer $n$ that is divisible by $4$ satisfies $n=0$ or $|n|\ge4$.
 = Let $n$ be an integer that is divisible by $4$. Then $n=0$ or $|n|\ge4$.
+
+# A range in front, and a second range about the same letter behind a comma
+
+For $x>0$ we have $x+1>1$, and $x^2<1$ for $x<1$.
+! do not say whether what stands in front of the first statement still holds for it
+
+For all $x>0$ we have $x+1>1$, and $x^2<1$ for $x<1$.
+! do not say whether what stands in front of the first statement still holds for it
+
+For $x>0$, $x+1>1$, and $x^2<1$ for all $x<1$.
+! do not say whether what stands in front of the first statement still holds for it
+
+For every real number $x>0$ we have $x+1>1$, and $x^2<1$ for $x<1$.
+! do not say whether what stands in front of the first statement still holds for it
+
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. For $0<v<1$ we have $f(v)\ge0$, and $f(v)=1$ for $v\le\frac12$.
+! do not say whether what stands in front of the first statement still holds for it
+
+Let $a$ be a real number. For $x>0$ we have $x+1>1$, and $x^2\ge a$ for $x>a$.
+! do not say whether what stands in front of the first statement still holds for it
+
+For $x>0$ we have $x+1>1$, and $x^2<1$ for $0<x<1$.
+= For $x>0$ we have $x+1>1$. For $0<x<1$ we have $x^2<1$.
+
+For $x>1$ we have $x^2>x$, and $x^2<x$ for $0<x<1$.
+= For $x>1$ we have $x^2>x$. For $0<x<1$ we have $x^2<x$.
+
+For every real number $x>1$ we have $x^2>x$, and $x^2<x$ for $0<x<1$.
+= For $x>1$ we have $x^2>x$. For $0<x<1$ we have $x^2<x$.
+
+For every real number $x>1$ we have $x^2>x$, $x^2<x$ for $0<x<1$, and $x^2=x$ for $x=1$.
+= For $x>1$ we have $x^2>x$. For $0<x<1$ we have $x^2<x$. For $x=1$ we have $x^2=x$.
+
+Let $x$ be a real number. For $x>1$ we have $x^2>x$, and $x^2<x$ for $0<x<1$.
+= For $x>1$ we have $x^2>x$. For $0<x<1$ we have $x^2<x$.
+
+For every integer $n\ge1$ we have $n^2\ge n$, and $n^2>n$ for $n\ge2$.
+= For every integer $n\ge1$ we have $n^2\ge n$. For every integer $n\ge2$ we have $n^2>n$.
+
+For $n\ge1$ we have $n^2\ge n$, and $n^2>n$ for all $n\ge2$.
+= For $n\ge1$ we have $n^2\ge n$. For $n\ge2$ we have $n^2>n$.
+
+Let $a$ be a real number and let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. For $x\le a$ we have $f(x)\ge0$, and $f(x)<0$ for $x>a$.
+= Let $a$ be a real number and let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. For $x\le a$ we have $f(x)\ge0$. For $x>a$ we have $f(x)<0$.
+
+Let $n$ be a positive integer and let $f\colon\mathbb{Z}\to\mathbb{R}$ be a function. For $1\le i\le n$ we have $f(i)\ge0$, and $f(i)=1$ for $i=n+1$.
+= Let $n$ be a positive integer and let $f\colon\mathbb{Z}\to\mathbb{R}$ be a function. For $1\le i\le n$ we have $f(i)\ge0$. For $i=n+1$ we have $f(i)=1$.
+
+Let $a$ and $b$ be real numbers with $a<b$ and let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. For $x\in[a,b]$ we have $f(x)>0$, and $f(x)=0$ for $x<a$.
+= Let $a$ and $b$ be real numbers with $a<b$ and let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. For $x\in[a,b]$ we have $f(x)>0$. For every real number $x$ with $x<a$ we have $f(x)=0$.
+
+Let $a$ and $b$ be real numbers with $a<b$ and let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. For $x\in(a,b)$ we have $f(x)>0$, and $f(x)=0$ for $x\in\{a,b\}$.
+= Let $a$ and $b$ be real numbers with $a<b$ and let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. For $x\in(a,b)$ we have $f(x)>0$. For $y\in\{a,b\}$ we have $f(y)=0$.
+
+Let $a$ and $b$ be real numbers with $a<b$ and let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. For $x\in[a,b]$ we have $f(x)>0$, and $f(x)=0$ for $x\notin[a,b]$.
+! exclude each other
+
+Let $A$ be a set of real numbers and let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. For $x\in A$ we have $f(x)>0$, and $f(x)=0$ for $x\notin A$.
+! exclude each other
+
+For $x\in(0,1)$ we have $x^2<x$, and $x^2<\frac14$ for $x<\frac12$.
+= For $x\in(0,1)$ we have $x^2<x$. For $x\in(0,1)$, if $x<\frac12$, then $x^2<\frac14$.
+
+For every integer $x$ we have $x^2\ge x$, and $x^2\le25$ for $x\in[1,5]$.
+= For every integer $x$ we have $x^2\ge x$. For every integer $x$ with $x\in[1,5]$ we have $x^2\le25$.
+
+For every real number $x$ we have $x^2\ge0$, and $x^2\le25$ for $x\in[1,5]$.
+= For every real number $x$ we have $x^2\ge0$. For $x\in[1,5]$ we have $x^2\le25$.
 
 #vocab asymptotics
 

@@ -13493,13 +13493,14 @@ def noNumberLeft (counts : Bool × (Int × Nat) × Bool → Bool) : Nat → Nat 
     | none => noNumberLeft counts f n bs b
   | _, _, _, _ => none
 
-/-- Whether two conditions in front of a claim deny each other (`denies`): `$x<y$` and `$y<x$`. `hs`: the conditions before those of `t`, in the scope of `t`. -/
+/-- Whether two conditions in front of a claim deny each other (`denies`): `$x<y$` and `$y<x$`, `$x\in A$` and `$x\notin A$`. `hs`: the conditions before those of `t`, in the scope
+of `t`. -/
 def deniedLeft : Nat → List Tm → Tm → Bool
   | 0, _, _ => false
   | f + 1, hs, .all _ b => deniedLeft f (hs.map (shift 1 0)) b
   | f + 1, hs, .imp h b =>
     let hs := hs ++ Tm.conjuncts (betaDeep 16 h)
-    hs.any (fun t => hs.any (denies t)) || deniedLeft f hs b
+    hs.any (fun t => hs.any (denies t) || match t with | .not p => (Tm.conjuncts p).all hs.contains | _ => false) || deniedLeft f hs b
   | _, _, _ => false
 
 /-- Whether a range inside of a term leaves no number, `for $x<0$ and $x>1$` in a definition or in a condition of a claim. `front`: the quantifiers and conditions in front of a claim are left
@@ -31995,6 +31996,8 @@ def compileAttempt (useFixed : Bool) (envs : List (Codes × Nat)) (c : CState) (
     | .ok none => (asWritten, st0)
     | .ok (some ts) => (ts, st0)
     | .error msg => (asWritten, { st0 with pendingFinding := some msg })
+  -- (`For every integer $n\ge1$ we have …, and … for $n\ge2$`: the second range, and the noun)
+  let asWritten := if made || st0.pendingFinding.isSome || !(asWritten.any fun t => t.tok == .word w!"for") then asWritten else Natural.rangeAgain asWritten
   -- (`There is no real number $x$ with $x^2=a$ for $a<0$.` about a number `a`)
   let asWritten := if made || !(asWritten.any fun t => t.tok == .word w!"for") then asWritten else
     Natural.conditionOutside (avoidVars ++ renew.map fun (x : Codes × Bool) => x.1) asWritten (Marks.ownNames avoidVars [])

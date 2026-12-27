@@ -86,11 +86,13 @@ inductive Kind where
   deriving DecidableEq
 
 /-- What a phrase says of a letter that it introduces: whether it says what the letter is, by a noun or a set (`kind`), and whether it says something
-besides, a bound or a condition (`more`). -/
+besides, a bound or a condition (`more`). `counts`: the noun says more than that it is a real number (`integer`, `prime`); `words`: those of the phrase. -/
 structure Given where
   letter : Codes
   kind : Bool := false
   more : Bool := false
+  counts : Bool := false
+  words : Items := []
   deriving Inhabited
 
 /-- One condition on letters in force: the letters that it is about (`a` of `$a>b$`), all of its letters, and its sort (`sortOf`). -/
@@ -367,10 +369,11 @@ def givenBy (q : Items) (own : List Codes) : List Given :=
   let noun : Bool := (q.takeWhile (!·.isM)).any fun i => !i.isIn [w!"for", w!"all", w!"every", w!"each", w!"any", w!"some", w!"given", w!"other",
     w!"there", w!"is", w!"are", w!"exists", w!"exist", w!"a", w!"an"]
   let more := has [w!"with", w!"such", w!"satisfying", w!"where"] q
+  let counts := noun && !has [w!"real", w!"reals"] (q.takeWhile (!·.isM))
   let formulas := q.filterMap fun i => match i with | .mt ts => some ts | _ => none
   own.map fun v => match formulas.find? fun ts => (Natural.headLetters ts).contains v with
-    | some ts => { letter := v, kind := noun || placed ts || has [w!"in", w!"of", w!"on"] q, more := more || (hasTopRel (bodyOf ts) && !placed ts) }
-    | none => { letter := v, kind := noun, more := true }
+    | some ts => { letter := v, kind := noun || placed ts || has [w!"in", w!"of", w!"on"] q, more := more || (hasTopRel (bodyOf ts) && !placed ts), counts, words := q }
+    | none => { letter := v, kind := noun, more := true, counts, words := q }
 
 /-- The letters of a quantifier phrase that are not in front of the first relation of one of its formulas: `n` of `for all integers $k>n$ and all
 integers $m>k$`. -/
@@ -665,7 +668,7 @@ def quantifier (cond : Env → Items → Option Got) (e : Env) (q : Items) : Opt
     let g ← cond (e.with s.own) r
     some { s with
       names := (s.names ++ g.names.filter (!s.own.contains ·)).eraseDups
-      given := s.given.map fun v => { v with more := true }
+      given := s.given.map fun v => { v with more := true, words := q }
       wrap := fun c => s.wrap (match s.kind with | .some => .both [g.clause, c] | _ => .ifClause g.clause c)
       hard := s.hard || g.hard }
 
@@ -1097,8 +1100,9 @@ def Env.without (e : Env) (vs : List Codes) : Env :=
 `for every $x\in B$`, `for all integers $n>1$` and `there is $x\in B$` say what the letter is: it is another one. A bound alone, `for $x>1$`,
 introduces the letter again where the phrase before gave a bound alone too (`For $x>2$ we have $P$, and for $x>1$ we have $Q$`), and is one more
 condition where that phrase says what the letter is and no more (`For every prime $p$ we have $P$, and for $p>2$ we have $Q$`). Behind `For every integer
-$n>2$ …` the words `for every $n>1$` do not say again that `n` is an integer: a finding. -/
-def Env.renewed (e : Env) (exist : Bool) (q : Items) : R (List Codes) :=
+$n>2$ …` the words `for every $n>1$` do not say again that `n` is an integer: a finding. So it is with an interval, `for $n\in[1,5]$`. A bound alone behind the later statement
+(`behind`), `For $x>0$ we have $P$, and $Q$ for $x<1$`, does not say whether the first one still holds, unless the two exclude each other or the second one lies in the first one. -/
+def Env.renewed (e : Env) (exist : Bool) (q : Items) (behind : Bool := false) : R (List Codes) :=
   let old := e.earlier.map (·.letter)
   -- (not `$u$` and `$w$` of `for every path $P$ from $u$ to $w$`)
   let formulas := Natural.objectFormulas (q.takeWhile fun i => !i.isIn [w!"such", w!"with", w!"satisfying", w!"where", w!"which"])
@@ -1111,8 +1115,13 @@ def Env.renewed (e : Env) (exist : Bool) (q : Items) : R (List Codes) :=
   if vs.isEmpty || exist then .ok vs else
   let now := givenBy q vs
   let before := e.earlier.filter fun g => vs.contains g.letter
-  if now.all (·.kind) || before.all (!·.kind) then .ok vs
-  else if now.all (!·.kind) && before.all (fun g => g.kind && !g.more) then .ok []
+  let range := Natural.rangeOf q
+  let apart : Bool := before.any fun g => (Natural.rangeOf g.words).apart range
+  let within : Bool := before.all fun g => (Natural.rangeOf g.words).within [g.letter] range
+  let lost : Bool := before.any fun g => g.counts && Natural.inInterval g.letter q && now.any fun n => n.letter == g.letter && !n.counts
+  if !e.lenient && (lost || (behind && now.all (!·.kind) && before.all (!·.kind) && !apart && !within)) then unclear Natural.reachText
+  else if now.all (·.kind) || before.all (!·.kind) then .ok vs
+  else if now.all (!·.kind) && before.all (fun g => g.kind && !g.more) then .ok (if apart then vs else [])
   else if e.lenient then .ok vs else unclear Natural.reachText
 
 /-- The letters that the phrase in front of the statement `is` introduces again (`Env.renewed`). -/
@@ -1133,7 +1142,7 @@ def Env.anew (cond : Env → Items → Option Got) (e : Env) (is : Items) : R (L
 def Env.anewBehind (cond : Env → Items → Option Got) (e : Env) (is : Items) : R (List Codes) :=
   if e.earlier.isEmpty then .ok [] else
   match rangeAt cond (e.without (e.earlier.map (·.letter))) is with
-  | .ok (some (s, _)) => e.renewed false s.words
+  | .ok (some (s, _)) => e.renewed false s.words (behind := true)
   | _ => .ok []
 
 /-- The rest `, $B$, …, and $C$` of a list of formulas `$A$, $B$, …, and $C$`. Not `, and $B$` alone. -/
