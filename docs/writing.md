@@ -12080,9 +12080,12 @@ $f$ is bounded.`, `With high probability, $a<b$.` Such a sentence gets a finding
 nothing.
 
 In a result, words before `, so` are a statement like any other: `Then the number $c$ is the wibble
-of $b$, so $b>0$.` is read only if its first part is. In a proof, such words are a reason and assert
-nothing ([Reasons, restatements and objects chosen in a
-proof](#reasons-restatements-and-objects-chosen-in-a-proof)).
+of $b$, so $b>0$.` is read only if its first part is. In a proof they are a statement where they are
+read as a sentence of their own: `The number $x$ is not positive, so $x\le0$.` makes the two claims of
+`The number $x$ is not positive. So $x\le0$.`, and it is not read where the first of these sentences
+gets a finding or names a letter that is not defined. Words in a proof that have no reading, or that name a
+noun the article does not know, are a reason and assert nothing ([Reasons, restatements and objects
+chosen in a proof](#reasons-restatements-and-objects-chosen-in-a-proof)).
 
 Quantifiers:
 
@@ -13451,7 +13454,8 @@ elementary analysis, `tests/Operators/article.tex` with operators on `L^2`.
 | `Every square of a real number is nonnegative, that is, for every real number $x$, we have $x^2\ge0$.` | `INFORMAL, that is, FORMAL`: only the formal restatement after the first `, that is,` is read; the words before it may state the same informally, with formulas. Also when the words before it would be read on their own and their reading fails. Where both are read, both are claims. Of an assumption, a condition or a definition, see [Restatements](#restatements-with-that-is) |
 | `Since the hypothesis applies to $\varepsilon$, which is positive, $a\le\varepsilon$.`, `Since $c$ is positive, $b^2<b$.` | a reason in words before the claim (at least two words, with formulas that state nothing); a relative clause after a comma (`, whose maximal correlation is $1$,`, `, which is positive,`) belongs to it |
 | `Hence $(x-y)^2\ge0$ by Section~\ref{sec:squares}, and since the square is the expansion above, $x^2+y^2-2xy\ge0$.` | a second claim of the sentence with its own reason in words. A section (`Section~\ref{s}`, also an item `Section~\ref{s}~(d)`) is cited as a reason: it names no result, and the step may use no claim through it |
-| `The number $c$ is the distance from $b$ to $1$, so $b^2=b(1-c)$.`, `…, so, by Lemma~\ref{l}, …` | a description in words before `, so`: a reason; the clauses after `so` are claims |
+| `The number $c$ is the distance from $b$ to $1$, so $b^2=b(1-c)$.`, `…, so, by Lemma~\ref{l}, …` | a description in words before `, so`, which Leanify does not read: a reason; the clauses after `so` are claims |
+| `The number $x$ is not positive, so $x\le0$.`, `The set $A\cap B$ is empty, so that $x\notin B$.` | words before `, so` that are read as a sentence are a claim of their own: `The number $x$ is not positive. So $x\le0$.` |
 | `With the Markov operator $\frac{r+g}2\id+\frac{r-g}2J$ of $C_{r,g}$, this gives DISPLAY` | the words after `With` are a reason, the display is the claim (also `this yields`) |
 | `Let $c>0$ be such that $b+c=1$.`, `Let $n$ be such that $T$ is a function of the first $n$ observations.` | a variable of the rest of the proof (inside a case, an item or under a hypothesis that is refuted later: of that part), and the condition it is chosen with: a hypothesis of the steps after it, which has to be shown to hold together with the others (`satisfiableK`) |
 | `Let $x\in A$. Then $x\in B$. Let $y\in B$. Then $y\in A$. Hence $A=B$.` | a step is claimed for every value of the letters that the proof has introduced before it, also where it does not name them: `Hence $A$ is not empty.` after `Let $x\in A$.` says `∀ x ∈ A, A ≠ ∅`. Only a conclusion (`Hence`, `Thus`, `Therefore`, `This shows that`) that names none of these letters and says what the result says is claimed without them: `A = B` |

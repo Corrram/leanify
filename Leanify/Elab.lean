@@ -624,6 +624,8 @@ structure St where
   indices. -/
   families : List (Nat × Codes × Codes × List MT) := []
   topic : Topic := .none
+  /-- The sentence whose words before `, so` its reading leaves out (`Topic.words`). -/
+  leftOut : Option Nat := none
   /-- Variables fixed in the running text (`fix $b\in B$`), by section. -/
   fixed : List (Nat × BindInfo) := []
   /-- The letters of `fixed` that are in force where the sentence stands. A set does not bind such a letter unless it says so

@@ -3742,6 +3742,42 @@ Let $x$ and $y$ be real numbers. Suppose that $x=0$. Then $xy=0$. Suppose that $
 = \begin{theorem} Let $x$ be a real number with $x^2\le1$. Then $x\le1$. \end{theorem}
 \begin{proof} Suppose that $x>1$. If $x>2$, then $x^2>4$, a contradiction. We have $x\le2$. \end{proof}
 
+# Statements before `, so` in a proof
+
+\begin{theorem} Let $x$ be a real number with $x<0$. Then $x\le0$. \end{theorem}
+\begin{proof} The number $x$ is not positive, so $x\le0$. \end{proof}
+= \begin{theorem} Let $x$ be a real number with $x<0$. Then $x\le0$. \end{theorem}
+\begin{proof} The number $x$ is not positive. So $x\le0$. \end{proof}
+
+\begin{theorem} Let $x$ be a real number with $x<0$. Then $x\le0$. \end{theorem}
+\begin{proof} Clearly $x$ is negative, so that $x\le0$. \end{proof}
+= \begin{theorem} Let $x$ be a real number with $x<0$. Then $x\le0$. \end{theorem}
+\begin{proof} The number $x$ is negative. Hence $x\le0$. \end{proof}
+
+\begin{theorem} Let $A$ and $B$ be sets of real numbers with $A\cap B=\emptyset$. Then $x\notin B$ for every $x\in A$. \end{theorem}
+\begin{proof} For every $x\in A$, the set $A\cap B$ is empty, so $x\notin B$. \end{proof}
+= \begin{theorem} Let $A$ and $B$ be sets of real numbers with $A\cap B=\emptyset$. Then $x\notin B$ for every $x\in A$. \end{theorem}
+\begin{proof} For every $x\in A$, the set $A\cap B$ is empty. For every $x\in A$, we have $x\notin B$. \end{proof}
+
+\begin{theorem} Let $A$ and $B$ be sets of real numbers with $A\cap B=\emptyset$. Then $x\notin B$ for every $x\in A$. \end{theorem}
+\begin{proof} The sets $A$ and $B$ are disjoint, so $x\notin B$ for every $x\in A$. \end{proof}
+= \begin{theorem} Let $A$ and $B$ be sets of real numbers with $A\cap B=\emptyset$. Then $x\notin B$ for every $x\in A$. \end{theorem}
+\begin{proof} The sets $A$ and $B$ are disjoint. Hence $x\notin B$ for every $x\in A$. \end{proof}
+
+\begin{theorem} Let $x$ be a real number with $x<0$. Then $x\le0$. \end{theorem}
+\begin{proof} The numbers $x$ and $x-1$ are negative, so $x\le0$. \end{proof}
+= \begin{theorem} Let $x$ be a real number with $x<0$. Then $x\le0$. \end{theorem}
+\begin{proof} The numbers $x$ and $x-1$ are negative. Hence $x\le0$. \end{proof}
+
+\begin{theorem} Let $x$ be a real number with $x<0$. Then $x\le0$. \end{theorem}
+\begin{proof} The number $x$ is on the left of the origin, so $x\le0$. \end{proof}
+= \begin{theorem} Let $x$ be a real number with $x<0$. Then $x\le0$. \end{theorem}
+\begin{proof} We have $x\le0$. \end{proof}
+
+\begin{theorem} Let $x$ be a real number with $x<0$. Then $x\le0$. \end{theorem}
+\begin{proof} The number $x$ is a real number, so $x\le0$. \end{proof}
+! says that a real number is real
+
 # Labels that stand twice
 
 \begin{lemma}\label{l} Let $x$ be a real number with $x<0$. Then $x^2>0$. \end{lemma}

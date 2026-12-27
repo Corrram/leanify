@@ -18,6 +18,11 @@ def isW (p : PTok) (w : Codes) : Bool :=
 def isWs (p : PTok) (ws : List Codes) : Bool := ws.any (isW p)
 def W (pos : Nat) (w : Codes) : PTok := ⟨.word w, pos, false⟩
 def comma (pos : Nat) : PTok := ⟨.punct 44, pos, false⟩
+/-- What stands before the first `, so` of a sentence, as a sentence of its own. The first argument: the tokens before, the last one first. -/
+def beforeSo : List PTok → List PTok → Option (List PTok)
+  | before, a :: b :: rest =>
+    if !a.math && a.tok == .punct 44 && isW b w!"so" then some (before.reverse ++ [⟨.punct 46, a.pos, false⟩]) else beforeSo (a :: before) (b :: rest)
+  | _, _ => none
 def period (pos : Nat) : PTok := ⟨.punct 46, pos, false⟩
 def isP (p : PTok) (c : Nat) : Bool := !p.math && p.tok == .punct c
 
