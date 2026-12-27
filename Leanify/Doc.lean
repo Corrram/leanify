@@ -24457,6 +24457,9 @@ structure CState where
   sentence before it, `Natural.steps`). -/
   prev : List PTok := []
   prevEnv : Nat := 0
+  /-- For each sentence that has made a definition, the newest first, how many there were after it, with the place of the sentence in the source: the
+  notions of an appendix are read first, and stand behind the text that uses them (`bodyBlocks`). -/
+  places : List (Nat × Nat) := []
   /-- The words to which sentences that are not read give a meaning of their own. -/
   ownWords : List OwnWord := []
   deriving Inhabited, Lean.ToExpr
@@ -28138,11 +28141,20 @@ def compileOneScoped (envs : List (Codes × Nat)) (c : CState) (s : Sentence) : 
     | [] => whole
   | _ => r
 
+/-- Whether the definition `i` stands behind the sentence `s` in the source: a notion of an appendix, which says formally what the text says in words. -/
+def CState.standsBehind (c : CState) (s : Sentence) (i : Nat) : Bool :=
+  (c.places.filter fun (e : Nat × Nat) => i < e.1).getLast?.any fun (e : Nat × Nat) => s.start < e.2
+
+/-- The words by which the article names the definition `i`: `charge` of `For a graph $G$, the charge of $G$ is $q(G)\coloneqq …$.` -/
+def wordsForDef (st : St) (i : Nat) : List (List Codes) :=
+  ((st.notions ++ st.nouns ++ st.classes ++ st.named ++ st.ops ++ st.preds ++ st.prefixed).filter fun (x : List Codes × Nat) => x.2 == i).map (·.1)
+
 /-- What a sentence that is not read leaves for the sentences after it, beside the letters that it introduces (`introducedSymbols`): the symbols of the
 vocabulary to which it gives a meaning of its own (`St.ownMeanings`), and the definitions and the letters that it replaces (`St.hiddenIn`, `St.boundIn`).
 What a result or its proof says holds in the result and in its proof, what the running text, a definition, a remark or an example says from there on. A
-sentence that recalls what a symbol is (`Here $q$ is the charge.`) replaces nothing. `tells`: what it says (`Marks.tellings`). -/
-def noteUnread (s : Sentence) (tells : List Marks.Telling) (st : St) : St :=
+sentence that recalls what a symbol is (`Here $q$ is the charge.`) replaces nothing, and neither does one that names a symbol of an appendix (`behind`) with
+the words of the appendix (`The charge of $G$ is denoted by $q(G)$.`). `tells`: what it says (`Marks.tellings`). -/
+def noteUnread (s : Sentence) (tells : List Marks.Telling) (behind : Nat → Bool) (st : St) : St :=
   let isDef : Bool := match s.ctx.kind with | .text => true | .result n => n == w!"definition" | .proof => false
   let isAside : Bool := match s.ctx.kind with | .result n => n == w!"remark" || n == w!"example" | _ => false
   -- (in the running text, `for every $e>0$` is about its own sentence)
@@ -28157,7 +28169,9 @@ def noteUnread (s : Sentence) (tells : List Marks.Telling) (st : St) : St :=
     -- (`For $0\le e\le\frac12$, …`: the symbol does not stand on the left)
     let shown (k : Codes) : Codes := if (Marks.headKeys t.formula t.what).contains k then Marks.quoteOf (Flex.formulaOf 0 head) else w!"$" ++ k ++ w!"$"
     ks.map fun k => { env := place t, key := k, shown := shown k, said := Marks.quoteOf s.toks }
-  let visible := st.globs.zipIdx.filter fun (_, i) => Elab.visibleIn st i
+  let keys : List Codes := (Natural.items s.toks).map fun (i : Natural.Item) => i.key
+  let says (name : List Codes) : Bool := !name.isEmpty && (List.range keys.length).any fun k => sameWords ((keys.drop k).take name.length) name
+  let visible := st.globs.zipIdx.filter fun (_, i) => Elab.visibleIn st i && !(behind i && (wordsForDef st i).any says)
   -- (in the running text only words that introduce a name again, `Let $q$ be …`, `We write $q$ for …`, end what it was before, and `V(P)`, written for the
   -- vertices of a path, is not the set `V`: a name with arguments replaces a function alone)
   let again (t : Marks.Telling) : Bool := t.how == .given || (!isDef && t.how != .told)
@@ -28189,17 +28203,18 @@ def noteUnread (s : Sentence) (tells : List Marks.Telling) (st : St) : St :=
 
 /-- The words that a sentence which is not read gives a meaning of its own (`OwnWord`): those that the article has defined before, and those of the vocabulary
 where the sentence says it for the article (`Throughout, an integer is called even if …`), explains the word by itself (`By an increasing function we mean a
-strictly increasing function.`) or asks for less (`Here, rings need not have an identity.`). `ownWordsOf` is about the words as `hasMeaning` is. -/
-def ownWordsOf (st : St) (s : Sentence) : List OwnWord :=
+strictly increasing function.`) or asks for less (`Here, rings need not have an identity.`). `ownWordsOf` is about the words as `hasMeaning` is. A word that
+an appendix defines (`behind`) keeps this meaning: the appendix says what the word means in the article. -/
+def ownWordsOf (st : St) (behind : Nat → Bool) (s : Sentence) : List OwnWord :=
   let inDef : Bool := match s.ctx.kind with | .result n => n == w!"definition" | _ => false
   let env (t : Marks.WordTelling) : Option Nat := match s.ctx.kind with
     | .text => none
     | .result n => if n == w!"definition" || (t.lasting && (n == w!"remark" || n == w!"example")) then none else some s.ctx.env
     | .proof => some s.ctx.env
   let defined (name : List Codes) : Bool :=
-    let isIt (x : List Codes × Nat) : Bool := sameWords x.1 name
+    let isIt (x : List Codes × Nat) : Bool := sameWords x.1 name && !behind x.2
     st.notions.any isIt || st.nouns.any isIt || st.classes.any isIt || st.named.any isIt || st.ops.any isIt || st.preds.any isIt || st.prefixed.any isIt ||
-      st.verbs.any fun (v : List Codes × List (List Codes) × Nat) => v.1 == name || v.2.1.contains name
+      st.verbs.any fun (v : List Codes × List (List Codes) × Nat) => (v.1 == name || v.2.1.contains name) && !behind v.2.2
   (Marks.wordTellings inDef s.toks).flatMap fun (t : Marks.WordTelling) =>
     if t.recalled then [] else
     let anew := (t.names || inDef) && defined t.name
@@ -28752,8 +28767,10 @@ def compileOne (envs : List (Codes × Nat)) (c : CState) (s : Sentence) : CState
           w!", there is " ++ q ++ w!"), so that it may be either here: say in this sentence what " ++ q ++ w!" is, or use another letter"⟩ :: more }
       else if e.code == E.undefined && (c.st.boundIn.contains (Elab.textEnv s.ctx.sec, e.detail) || c.st.boundIn.contains (Elab.textEnv Elab.everySection, e.detail)) then
         let q := w!"$" ++ e.detail ++ w!"$"
-        { r with outcomesRev := .failed ⟨E.finding, w!"a sentence of the running text that is not read introduces " ++ q ++
-          w!" anew, so that what the text has said of it before does not hold any more: change that sentence, or say here what " ++ q ++ w!" is"⟩ :: more }
+        let ofAppendix : Bool := c.st.globs.zipIdx.any fun (g, i) => g.key == e.detail && c.standsBehind s i
+        { r with outcomesRev := .failed ⟨E.finding, w!"a sentence of the running text that is not read introduces " ++ q ++ (if ofAppendix then
+            w!", and nothing says that this is the one of the notions behind it (leanifynotions): name it there with the words of that sentence (For a graph $G$, the charge of $G$ is $q(G)\\coloneqq …$.), or change that sentence"
+          else w!" anew, so that what the text has said of it before does not hold any more: change that sentence, or say here what " ++ q ++ w!" is")⟩ :: more }
       else if e.code == E.undefined && (c.st.assumedOf.contains (Elab.textEnv s.ctx.sec, e.detail) || c.st.assumedOf.contains (Elab.textEnv Elab.everySection, e.detail)) then
         let q := w!"$" ++ e.detail ++ w!"$"
         { r with outcomesRev := .failed ⟨E.finding, w!"the running text assumes something of " ++ q ++
@@ -28844,10 +28861,10 @@ def compileOne (envs : List (Codes × Nat)) (c : CState) (s : Sentence) : CState
     | _ => r
   -- (what a sentence that is not read says of its symbols)
   let tells : List Marks.Telling := if read r || !s.toks.any (·.math) then [] else Marks.tellings s.toks
-  let r := if tells.isEmpty then r else { r with st := noteUnread s tells r.st }
+  let r := if tells.isEmpty then r else { r with st := noteUnread s tells (c.standsBehind s) r.st }
   -- (and of its words; a definition that is read says it anew)
   let isOfText : Bool := match s.ctx.kind with | .text => true | .result n => n == w!"definition" | .proof => false
-  let r := if !read r then { r with ownWords := ownWordsOf c.st s ++ r.ownWords } else if !isOfText then r else
+  let r := if !read r then { r with ownWords := ownWordsOf c.st (c.standsBehind s) s ++ r.ownWords } else if !isOfText then r else
     let r := if c.ownWords.isEmpty then r else
       let defined : List (List Codes) := (Marks.wordTellings true s.toks).map fun (t : Marks.WordTelling) => t.name
       { r with ownWords := c.ownWords.filter fun (w : OwnWord) => !defined.any (sameWords w.name) }
@@ -28882,6 +28899,7 @@ def compileOne (envs : List (Codes × Nat)) (c : CState) (s : Sentence) : CState
   let boundIn := (if assumed.isEmpty then ended else []) ++ r.st.boundIn
   let assumedOf := (if assumed.isEmpty then [] else ended) ++ r.st.assumedOf
   let r := { r with prev := s.toks, prevEnv := s.ctx.env,
+                    places := if r.st.globs.length > c.st.globs.length then (r.st.globs.length, s.start) :: c.places else c.places,
                     st := withOwed c.st { r.st with fixed, boundIn, assumedOf, headOnly := [] } s.ctx.sec s.ctx.env }
   let ofResult : Bool := match s.ctx.kind with
     | .proof => true
@@ -29429,6 +29447,30 @@ def subjectLetters (toks : List PTok) : List Codes :=
       | none => []
   | [] => []
 
+/-- Whether the sentence says of its letter `n` that it is a number: `Fix $\kappa>0$.`, `Let $t\in[0,1]$.` -/
+def numberLetter (toks : List PTok) (n : Codes) : Bool := match Grammar.chunks (toks.length + 1) toks [] with
+  | some cs => cs.any fun (c : Chunk) => match c with
+    | .m ts => (Grammar.binderMath ts).any fun (vs, d) => vs.contains n && (Math.boundAlone d || match (Math.aloneOf d).1 with
+      | .ival _ _ _ _ => true
+      | .id s | .sub (.id s) _ => (w!"\\mathbb").isPrefixOf s
+      | _ => false)
+    | _ => false
+  | none => false
+
+/-- The letters that a sentence writes without an index. -/
+def withoutIndex (toks : List PTok) : List Codes :=
+  (toks.zip (toks.drop 1)).filterMap fun (t, next) => if t.math && next.tok != .msym 95 then some (Flex.symKey t) else none
+
+/-- The letters of the symbols with an index that the article defines, `$\kappa$` for `Fix $b\in(0,1)$ and put $\kappa_b\coloneqq\frac1b$.` -/
+def indexedSymbols (ss : List Sentence) : List Codes :=
+  (ss.flatMap fun (s : Sentence) => if !(s.toks.any fun t => t.tok == .msym 95) then [] else
+    let parts := Flex.segs s.toks
+    (parts.zip ((false, []) :: parts)).filterMap fun (x, before) => match x.1, Flex.inner x.2 with
+      | true, n :: u :: _ =>
+        if u.tok == .msym 95 && (Flex.hasDef x.2 || before.2.getLast?.any (Flex.isWs · [w!"set", w!"put", w!"define", w!"let", w!"write"])) then
+          some (Flex.symKey n) else none
+      | _, _ => none).eraseDups
+
 /-- The sentences with each definition of the running text that uses a letter of the standing context (`letters`: those in force
 for the sentence of this number) as a definition environment of its own, which the context is then stated in, as in a result. -/
 def ownDefinitions (letters : Nat → Sentence → List Codes) (ss : List Sentence) : List Sentence :=
@@ -29449,7 +29491,14 @@ def expand (ss0 : List Sentence) : List Sentence :=
   let names (x y : Entry) : Bool := y.idx < x.idx && x.mentions.any fun n => y.bound.contains n
   -- (a convention is in force without a copy: `Let $H$ be a subgroup of $G$.` after `Throughout, $G$ denotes a group.` begins no context)
   let dependsOn (x y : Entry) : Bool := names x y && (if x.how == 1 then y.how == 1 && !y.given else y.holds x.sec)
-  let dependent := st.filter fun x => (x.how == 1 && !x.given && st.any fun y => dependsOn x y) || !x.about.isEmpty || x.named
+  let dependentIn (st : List Entry) : List Entry := st.filter fun x => (x.how == 1 && !x.given && st.any fun y => dependsOn x y) || !x.about.isEmpty || x.named
+  if (dependentIn st).isEmpty then ss else
+  -- (`$\kappa_b$`, which the article defines, is another symbol than the number `$\kappa$` that the text fixes)
+  let others : List Codes := (indexedSymbols ss).filter fun n => let es := st.filter fun (e : Entry) => e.bound.contains n
+    !es.isEmpty && es.all fun e => numberLetter e.toks n && (withoutIndex e.toks).contains n
+  let another (toks : List PTok) (n : Codes) : Bool := others.contains n && !(withoutIndex toks).contains n
+  let st := if others.isEmpty then st else st.map fun (x : Entry) => { x with mentions := x.mentions.filter fun n => !another x.toks n }
+  let dependent := dependentIn st
   if dependent.isEmpty then ss else
   -- (with the sentences that introduce one of the letters again)
   let again (x y : Entry) : Bool := y.idx < x.idx && x.how == 1 && y.holds x.sec && x.bound.any y.bound.contains
@@ -29458,10 +29507,10 @@ def expand (ss0 : List Sentence) : List Sentence :=
       (dependsOn x y || again y x || (y.how == 1 && x.holds y.sec && names y x))).map (·.idx))
   let fam := st.foldl (fun f _ => step f) (dependent.map (·.idx))
   let famS := st.filter fun x => fam.contains x.idx
-  let ss := ownDefinitions (fun i s => (famS.filter fun x => x.idx < i && x.holds s.ctx.sec).flatMap (·.bound)) ss
+  let ss := ownDefinitions (fun i s => ((famS.filter fun x => x.idx < i && x.holds s.ctx.sec).flatMap (·.bound)).filter fun n => !another s.toks n) ss
   -- (the letters that the definitions of the text use: a result that names the symbol uses them)
   let defs : List (List Codes × List Codes) := (ss.filter fun s => 2 * ownEnv ≤ s.ctx.env || (s.ctx.kind == .text && Natural.definesSomething s.toks)).map
-    fun s => (headLetters s.toks, (info s.toks).2.filter fun n => famS.any fun x => x.bound.contains n)
+    fun s => (headLetters s.toks, (info s.toks).2.filter fun n => !another s.toks n && famS.any fun x => x.bound.contains n)
   let infos : List (List Codes × List Codes) := ss.map fun s => match s.ctx.kind with
     | .text => ([], [])
     | _ => info s.toks
@@ -29473,20 +29522,23 @@ def expand (ss0 : List Sentence) : List Sentence :=
   let withAssumptions := famS.filter fun x => !x.about.isEmpty
   let assumedOf := withAssumptions.flatMap (·.about)
   let copiesOf (i : Nat) (s0 : Sentence) : List Sentence :=
-    let mine : List (List Codes × List Codes) := (ss.zip infos).filterMap fun (s, inf) =>
+    let mine : List (Sentence × List Codes × List Codes) := (ss.zip infos).filterMap fun (s, inf) =>
       match s.ctx.kind with
-      | .result _ => if s.ctx.env == s0.ctx.env then some inf else none
-      | .proof => if s.ctx.proves == s0.ctx.key then some inf else none
+      | .result _ => if s.ctx.env == s0.ctx.env then some (s, inf) else none
+      | .proof => if s.ctx.proves == s0.ctx.key then some (s, inf) else none
       | .text => none
     -- (its own: a letter that the first sentence with it binds)
-    let own := ((mine.flatMap (·.1)).eraseDups).filter fun n => match mine.find? fun i => i.1.contains n || i.2.contains n with
-      | some i => !i.2.contains n
+    let own := ((mine.flatMap (·.2.1)).eraseDups).filter fun n => match mine.find? fun i => i.2.1.contains n || i.2.2.contains n with
+      | some i => !i.2.2.contains n
       | none => false
     -- (`Let $n$ be even.` about an `n` of which the text assumes something)
     let taken : List Codes := (ss.filter fun s => s.ctx.env == s0.ctx.env && s.ctx.kind != .text).flatMap fun s => (onlyConditions s.toks).filter assumedOf.contains
     let own := own.filter fun n => !taken.contains n
-    let uses := ((mine.flatMap (·.2) ++ taken).eraseDups).filter fun n => !own.contains n
-    let uses := [0, 1, 2].foldl (fun (u : List Codes) _ => (u ++ defs.flatMap fun d => if d.1.any u.contains then d.2 else []).eraseDups) uses
+    let uses := ((mine.flatMap (·.2.2) ++ taken).eraseDups).filter fun n => !own.contains n
+    let ofDefs (u : List Codes) : List Codes := defs.flatMap fun d => if d.1.any u.contains then d.2 else []
+    let uses := [0, 1, 2].foldl (fun (u : List Codes) _ => (u ++ ofDefs u).eraseDups) uses
+    let uses := if others.isEmpty then uses else uses.filter fun n => !others.contains n || taken.contains n || (ofDefs uses).contains n ||
+      mine.any fun i => i.2.2.contains n && !another i.1.toks n
     let inForce := famS.filter fun x => x.idx < i && x.holds s0.ctx.sec
     -- (an assumption whose letters all hold here)
     let inForce := inForce.filter fun x => x.about.all fun n => inForce.any fun y => y.idx < x.idx && y.bound.contains n
