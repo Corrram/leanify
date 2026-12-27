@@ -13279,6 +13279,8 @@ def theInequality (sent : Nat) (r : LastClaim) : M MT := do
   if st.ineqs.2.foldl (fun n f => n + inequalityCount f) 0 > 1 then
     fail E.finding w!"the last statement has several inequalities, and the words do not say in which of them equality holds: write the statement out (We have $a=b$ if and only if …)"
   if !(st.ineqs.2.any (Math.sameTerm 64 · f)) then fail E.referent
+  if (match f with | .chain _ rs => rs.any fun r => r.1 == .lt || r.1 == .gt | _ => false) then
+    fail E.finding w!"the last inequality is strict, and has no case of equality: write out which equality is meant (We have $a=b$ if and only if …)"
   pure f
 
 /-- Record the binders and inequalities of a claim about every element of a domain, in the sentence `sent`. -/
@@ -22629,7 +22631,8 @@ def addedTo (c : SentCtx) (subj : List Chunk) (single : Bool) (cond : Grammar.No
       fail E.finding w!"the words that add a condition to those before (`in addition`) refer to an earlier sentence, and a sentence before this one is not read: state all of the conditions here"
     return cond
   let since : Bool := !v.isEmpty && opened.any fun (o : Opened) => o.sent > sent
-  if since || (env != c.ctx.env && !v.isEmpty && st.envBinders.any (·.name == v)) then return cond
+  let anew : Bool := st.opened.any fun (o : Opened) => o.env == c.ctx.env && o.name == v && !(o.sent < c.idx)
+  if since || (env != c.ctx.env && !v.isEmpty && !anew && st.envBinders.any (·.name == v)) then return cond
   let own : Option Clause := match cond with
     | .formula f [] => some (.fact f)
     | .formula f bs => some (.under (.many bs) (.fact f))
@@ -23234,6 +23237,35 @@ def andBeforeLast (n : Nat) (behind : Bool) (ts : List PTok) : List PTok :=
       else p :: go (k - 1) ts
   if n < 2 then ts else go (n - 2) ts
 
+/-- The finding about a definition by a display of several formulas with a longer condition behind the last one. -/
+def displayNotionText : Codes :=
+  w!"the display has several formulas, and the condition behind the last one is one of this formula alone: write the statements in the line (`… is called good if $A$, and $B$ whenever $C$`)"
+
+/-- A definition by a display of several formulas with a condition behind the last one, `A real number $x$ is called tame if \[x>0,\qquad x^2>4\quad\text{if }x>2.\]`, in the line:
+the condition is one of the last formula, `if $x>0$, and $x^2>4$ whenever $x>2$`. The forms of a definition read a display as one statement, with the condition in front of all of it. -/
+def notionDisplays (ss : List (Bool × List PTok)) : Except Codes (List PTok) := do
+  let wordsOf (ts : List PTok) : List Codes := ts.filterMap Grammar.textWord
+  if !(ss.any fun s => !s.1 && (wordsOf s.2).any [w!"called", w!"call", w!"say", w!"said", w!"mean"].contains) then return Flex.unsegs ss
+  let out ← ss.zipIdx.mapM fun ((isFormula, ts), i) => do
+    if !isFormula || !(wordsOf (Flex.unsegs (ss.take i))).getLast?.any [w!"if", w!"when", w!"whenever", w!"that", w!"satisfying", w!"with", w!"and"].contains then return ts
+    let rows := match Flex.displayRows ts with | [] => [ts] | rows => rows
+    let (some ends, some row) := (rows.mapM Flex.rowEnd, rows.getLast?) | return ts
+    let some (.link, sides) := ends.getLast? | return ts
+    let some (_, .words ps) := Flex.displaySides row | return ts
+    if (ends.map (·.2.length)).sum < 2 || ends.dropLast.any (·.1 != .nothing) then return ts
+    let link := match ps with | (true, ws) :: _ => wordsOf ws | _ => []
+    if ![[w!"if"], [w!"when"], [w!"whenever"]].contains link then return ts
+    let behind := (wordsOf (Flex.unsegs (ss.drop (i + 1)))).head?
+    if ps.length != 2 || behind.any fun w => w != w!"then" then throw displayNotionText
+    let some lines := rows.mapM fun r => Flex.displayAsText r (some false) | throw displayNotionText
+    let ended (l : List PTok) : List PTok := (l.reverse.dropWhile fun p => Flex.isP p 44 || Flex.isP p 59).reverse
+    let last := ((lines.getLast?.map (andBeforeLast sides.length true)).getD []).map fun p =>
+      if (Grammar.textWord p).any [w!"if", w!"when"].contains then { p with tok := .word w!"whenever" } else p
+    let at_ := (last.head?.map (·.pos)).getD 0
+    let front := (lines.dropLast.map ended).flatMap fun l => l ++ [Flex.comma at_]
+    return front ++ (if sides.length < 2 then [Flex.W at_ w!"and"] else []) ++ last
+  return out.flatten
+
 /-- The displays that end with a range of a letter that is known where they stand (`Let $x$ be an integer. Then \[x^2\ge x\quad\text{for }x\ge0.\]`): the
 words say of it what they say beside a formula of the line (`$x^2\ge x$ for $x\ge0$`), a condition on this letter. So in parentheses, and after `\forall`.
 A formula alone after the statement (`\[x^2>1,\qquad x>0\]`) may be a condition or one more statement: with a letter of which the text has said more than
@@ -23243,8 +23275,9 @@ def displayRanges (sec : Nat) (toks : List PTok) : M (Except Codes (List PTok)) 
   let ss := Flex.segs toks
   -- (`\[x>0,\qquad y>0\implies xy>0\]`, `$x>0,\quad y>0\implies xy>0$`)
   if ss.any fun s => s.1 && Flex.impliedBeside s.2 then return .error Compose.unclearBoth
-  if !(ss.any fun s => s.1 && ((Flex.displayRows s.2).length > 1 || (Flex.displaySides s.2).any fun (sides, last) => !last.isNone || sides.length > 1)) ||
-    Natural.definesSomething toks then return .ok toks
+  if !(ss.any fun s => s.1 && ((Flex.displayRows s.2).length > 1 || (Flex.displaySides s.2).any fun (sides, last) => !last.isNone || sides.length > 1)) then
+    return .ok toks
+  if Natural.definesSomething toks then return notionDisplays ss
   let st ← get
   let binders := st.envBinders ++ st.fixedAt sec
   let said (v : Codes) : Bool := st.saysOf sec v || st.envHyps.any fun h => (clauseMaths h.clause).any fun m => (freeIds 64 [] m ++ subKeys 64 m).contains v
@@ -33417,10 +33450,10 @@ def compileAttempt (useFixed : Bool) (envs : List (Codes × Nat)) (c : CState) (
     | .error (.unclear msg) =>
         -- (`… is called good if $x>1$ and $x>2$ if and only if $x>3$`)
         if Compose.linkFindings.contains msg then some (.error (msg, true)) else
-        if msg != Compose.unclearMix then none else
+        if !Compose.mixFindings.contains msg then none else
         some (.error (msg, match read { e with lenient := true } with | .ok _ => true | .error _ => false))
     | .error .unread => none
-    | .ok g => if !alternatives || Compose.flatGroups 40 g.clause then none else if introduces then some (.ok none) else match read e with
+    | .ok g => if !alternatives || (Compose.flatGroups 40 g.clause && !Compose.besideList g cond) then none else if introduces then some (.ok none) else match read e with
       | .ok g =>
         let whole := finish (standard ts)
         let cut := finish (standard (Natural.flat cond))

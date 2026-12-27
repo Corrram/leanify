@@ -6899,6 +6899,21 @@ def subjectBefore (before : Items) : List Codes × List (List PTok) :=
     | _ => []
   (names, (signed.filter fun (fs, _) => names.isEmpty || fs.any names.contains).map (·.2) ++ nounOn)
 
+/-- Behind how many of the words of a predicate, joined with `joins`, its last list begins: a comma before `and`, `or` or `but` ends what stands before it, `A and B, and C`,
+`A, and B and C`, if it is not the last comma of a list, `A, B, and C`. `false`: the words do not say where it begins, `A, B, and C and D`. -/
+def lastList (joins : List Items) : Nat × Bool :=
+  let ends (j : Items) : Bool := j.length == 2 && j.head?.any (·.key == [44]) && !j.any (·.key == w!"nor")
+  match (List.range joins.length).reverse.find? fun i => (joins[i]?).any ends with
+  | none => (0, true)
+  | some i =>
+    -- (the commas alone in front of it)
+    let commas := ((joins.take i).reverse.takeWhile fun j => j.length == 1 && j.all (·.key == [44])).length
+    if commas == 0 || (joins[i]?).any (·.any (·.key == w!"but")) then (i + 1, true)
+    else if i + 1 < joins.length then (0, false)
+    else if i == commas then (0, true)
+    else if (joins[i - commas - 1]?).any ends then (i - commas, true)
+    else (0, !(joins.take i).any ends)
+
 /-- The first range of a sentence that stands behind several words, `is A and B on $S$`, or behind the first of two (`later`), `is A on $S$ but not B`. -/
 def sharedRange (later : Bool) (toks : List PTok) : Option SharedRange :=
   let body := sentenceBody toks
@@ -6949,8 +6964,13 @@ def sharedRange (later : Bool) (toks : List PTok) : Option SharedRange :=
              msg := w!"the words behind `but not` have no range, and may be meant on the set before them or everywhere: write the set once more (`continuous on $[0,1]$ but not uniformly continuous on $[0,1]$`)" }
     else
     let (_, join) ← ms.getLast?
-    -- (`is convex, nondecreasing on $[0,\infty)$ and Lipschitz on $[0,1]$`: a list, each with its own; `is continuous, and positive on $S$`)
-    if join.length == 1 && join.all (·.key == [44]) || (ms.length == 1 && join.head?.any (·.key == [44]) && lead.isEmpty) then none
+    -- (`is convex, nondecreasing on $[0,\infty)$ and Lipschitz on $[0,1]$`: a list, each with its own)
+    if join.length == 1 && join.all (·.key == [44]) then none
+    -- (`is continuous, and positive on $S$`, `is continuous, and positive and increasing on $S$`: the comma ends what stands before it)
+    let (n, whole) := if ms.length == 1 && !lead.isEmpty then (0, true) else lastList (ms.map (·.2))
+    let apart := ms.take n
+    let ms := ms.drop n
+    if ms.isEmpty then none
     let lw := plainWords last
     if (point && (denied last || !(pointWords ++ valueWords).contains lw)) || (!point && !localWords.contains lw) then none
     -- (`Let $f$ be continuous and differentiable on $(0,1)$.`: one phrase about a new letter)
@@ -6973,13 +6993,14 @@ def sharedRange (later : Bool) (toks : List PTok) : Option SharedRange :=
       | _ => false
     let withRange (m : Items) : Items := if kind m == 0 then m else m ++ range
     let out : Option Items :=
-      if kinds.contains 2 || more || phrase.any (·.isIn quantifiers) then none
+      if kinds.contains 2 || !whole || more || phrase.any (·.isIn quantifiers) then none
       else if either then match before.getLast? with
         | some (.mt t) => if verb.key != w!"is" || isStatement t || !subjectStarts true before.dropLast then none else
           let one (m : Items) : Items := [.mt t, verb] ++ withRange m
-          some (before.dropLast ++ ms.flatMap (fun (m, j) => one m ++ j) ++ one last ++ after')
+          some (before.dropLast ++ apart.flatMap (fun (m, j) => .mt t :: verb :: m ++ j) ++ ms.flatMap (fun (m, j) => one m ++ j) ++ one last ++ after')
         | _ => none
-      else some (before ++ [verb] ++ (if lead == w!"neither" then say verb.pos [lead] else []) ++ ms.flatMap (fun (m, j) => withRange m ++ j) ++ last ++ range ++ after')
+      else some (before ++ [verb] ++ (if lead == w!"neither" then say verb.pos [lead] else []) ++ apart.flatMap (fun (m, j) => m ++ j) ++
+        ms.flatMap (fun (m, j) => withRange m ++ j) ++ last ++ range ++ after')
     some { names, domains, range := bodyOf d, out := out.map fun o => flat o ++ ending,
            msg := w!"the range at the end may belong to every word before it or to the last one alone: say it with each of them (`continuous on $S$ and positive on $S$`), or give each word a sentence of its own" }
   (List.range is.length).findSome? at'
