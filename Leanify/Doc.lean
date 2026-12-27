@@ -33780,7 +33780,7 @@ def compileOneNamed (envs : List (Codes × Nat)) (c : CState) (s : Sentence) : C
     let refused (msg : Codes) : CState := { r with st := c.st, outcomesRev := .failed ⟨E.finding, msg⟩ :: c.outcomesRev }
     -- (a definition is for the whole article, where the letters of its section are in force too; a family `$c_b$` beside a number `$c$` is another symbol)
     let beside : Bool := (((if isRead r then r else r').st.globs.drop c.st.globs.length).all fun g => g.family || !made.contains g.key) &&
-      c.st.fixed.all fun (e : Nat × BindInfo) => e.2.ty == .real || !made.contains e.2.name
+      c.st.fixed.all fun (e : Nat × BindInfo) => e.2.ty == .real || c.st.vocab.intervals.any (·.ty == e.2.ty) || !made.contains e.2.name
     if !beside && (match s.ctx.kind with | .result n => n == w!"definition" | _ => false) then
       refused (w!"this definition gives " ++ q ++ w!" a meaning, and the text of the section has introduced the letter before: use another letter")
     else if isRead r' then r' else
