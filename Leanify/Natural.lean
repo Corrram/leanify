@@ -5427,7 +5427,12 @@ def behindExistence (known : List Codes) (e : Existence) : Option BehindExistenc
       let on (_ : Unit) : Option BehindExistence := match runs with
         | s :: ss => go f ((s ++ [i]) :: ss) r
         | [] => go f [[i]] r
-      if i.key == w!"for" && r.head?.any (·.isIn [w!"any"]) && e.denied then
+      -- (`such that for any $y$ we have …`: in front of its own statement it is `for every`)
+      let opens (_ : Unit) : Bool := match (e.body.takeWhile (·.pos != i.pos)).reverse with
+        | a :: b :: _ => a.key == w!"that" || (a.key == [44] && b.key == w!"that")
+        | [a] => a.key == w!"that"
+        | [] => false
+      if i.key == w!"for" && r.head?.any (·.isIn [w!"any"]) && e.denied && !opens () then
         some (.issue w!"behind `there is no …` or `no …`, `for any $y$` can mean `for some $y$` or `for every $y$`: write one of these")
       else if (i.key == w!"for" && bareRange r) || i.key == w!"whenever" then
         -- (its formulas: the first one, and those that go on with it)
@@ -5525,6 +5530,15 @@ def whereBelow (known : List Codes) (toks : List PTok) : Option Codes := do
   if constant && main.head?.any (·.isIn [w!"let", w!"suppose", w!"assume"]) then none
   if has [w!"form", w!"written", w!"write", w!"expressed", w!"represented", w!"decomposed", w!"factored", w!"described", w!"called", w!"denote", w!"denotes", w!"denoted"] main then none
   let names' (x : Item) : Bool := match x with | .mt ts => (letters ts).any ks.contains | _ => false
+  -- (`For $c>0$, define $f_c(x)\coloneqq x-c$, $x\in[0,1]$.`: the letters are the arguments of what the sentence defines)
+  let defined : List Codes := (List.range main.length).flatMap fun k => match (main[k]? : Option Item) with
+    | some (.mt ts) =>
+      let eq : Bool := k ≥ 1 && (main[k - 1]?).any (·.isIn [w!"let", w!"define", w!"set", w!"put"])
+      (match splitTop (fun t => t == .cmd w!"coloneqq" || (eq && t == .msym 61)) (bodyOf ts) with
+      | some (l, _, _) => letters (formulaOf 0 l)
+      | none => [])
+    | _ => []
+  if ks.all defined.contains then none
   let p ← main.findIdx? names'
   let before := main.take p
   let behind := main.drop (p + 1)
@@ -5535,7 +5549,9 @@ def whereBelow (known : List Codes) (toks : List PTok) : Option Codes := do
   let below : Bool := (List.range p).any fun b => (before[b]?).any fun x =>
     let since := before.drop (b + 1)
     if x.isIn universal then since.any ends
-    else if x.isIn [w!"some", w!"exists", w!"exist", w!"exactly", w!"precisely", w!"infinitely", w!"finitely"] then true
+    -- (`with exactly $n$ elements`: the letter is the number itself)
+    else if x.isIn [w!"exactly", w!"precisely"] then !since.isEmpty
+    else if x.isIn [w!"some", w!"exists", w!"exist", w!"infinitely", w!"finitely"] then true
     else if x.key == w!"there" then hypothesis || !(since.take 5).any (·.isIn [w!"no", w!"not"])
     else if x.key == w!"no" then hypothesis
     else if x.key == w!"if" then since.any (·.isIn [w!"then", [44]])

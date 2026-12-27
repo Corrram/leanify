@@ -5500,6 +5500,53 @@ def argumentRange (sc : Scope) (g : Codes) (k n : Nat) (family : Bool) : M (Opti
     let low (c : Tm) : Tm := (List.range k).foldl (fun p _ => Tm.subst c 1 p) p
     return some (if low (.num 0) == low (.num 1) then .defined a (low (.num 0)) else .tuples)
 
+/-- The relations among the conditions `cs` in which the letter `v` stands itself: `x>0` and `x<y` of `x`, not `f(x)>0`. -/
+def relationsOf (v : Codes) (cs : List MT) : List (MT × List (Rel × MT)) :=
+  let is (m : MT) : Bool := match m with | .id w => w == v | _ => false
+  ((cs.flatMap fun c => match c with
+    | .conj xs => xs | .land x y => [x, y] | c => [c]).filterMap fun c => match c with | .chain x rs => some (x, rs) | _ => none).filter
+    fun (x, rs) => is x || rs.any (is ·.2)
+
+/-- Whether the conditions `cs` give the letter `v` a bound from below, and one from above, for which `fixed` holds. -/
+def boundSides (fixed : MT → Bool) (v : Codes) (cs : List MT) : Bool × Bool :=
+  let is (m : MT) : Bool := match m with | .id w => w == v | _ => false
+  let side (after : Bool) : Bool := (relationsOf v cs).any fun (x, rs) =>
+    let up := rs.all fun r => r.1 == .le || r.1 == .lt
+    let down := rs.all fun r => r.1 == .ge || r.1 == .gt
+    let ms := x :: rs.map (·.2)
+    match ms.findIdx? is with
+    | some i => (up || down) && (if up == after then (ms.drop (i + 1)).any fixed else (ms.take i).any fixed)
+    | none => false
+  (side false, side true)
+
+/-- Whether a set of numbers as the article writes it ends below, and above: `(true, false)` for `[0,\infty)`. -/
+def setEnds (d : MT) : Bool × Bool :=
+  match d with
+  | .ival lo hi _ _ => (!isInfty false lo, !isInfty true hi)
+  | .id s => if s == w!"\\mathbb{R}" || s == w!"\\mathbb{Z}" then (false, false) else (true, s != w!"\\mathbb{N}")
+  | _ => let other := (Math.otherThanOf d).isNone; (other, other)
+
+/-- Whether the text gives the letter `v` a bound from below, and one from above. -/
+def saidSides (v : Codes) (cs : List MT) : Bool × Bool :=
+  let or (p q : Bool × Bool) : Bool × Bool := (p.1 || q.1, p.2 || q.2)
+  (relationsOf v cs).foldl (fun p (x, rs) => or p (match x, rs with
+    | .id w, [(.mem, d)] => if w == v then setEnds d else (true, true)
+    | _, [(.eq, _)] => (true, true)
+    | _, _ => (false, false))) (boundSides (fun m => !isInfty true m && !isInfty false m) v cs)
+
+/-- Whether the values at which a term exists end below, and above. -/
+def ValueRange.ends : ValueRange → Bool × Bool
+  | .nat first => (0 < first, false)
+  | .total t => (t != .real, t != .real)
+  | .set d => setEnds d
+  | .family _ n cs => saidSides n cs
+  | .defined _ p => (Tm.conjuncts (match p with | .lam _ .tt b => b | p => p)).foldl (fun (a, b) c => match c with
+      | .le x y | .lt x y => (a || y == .loc 0, b || x == .loc 0)
+      | .app (.prim .isInt) _ | .not (.eq _ _) | .tt => (a, b)
+      | .app (.prim .isNat) _ => (true, b)
+      | _ => (true, true)) (false, false)
+  | .list .. | .tuples => (true, true)
+
 /-- A term with a letter in a subscript or as an argument: its symbol, the index or the argument, where it exists, and
 whether the index or the argument has a letter that a quantifier (`some true`) or a sum, an integral or a set (`some false`)
 inside binds. -/
@@ -5539,25 +5586,39 @@ values at which the terms `uses` that have it as an index or an argument exist. 
 integers from `1` to `n` (with `x_i<x_{i+1}`, those with `1\le i` and `i+1\le n`), of a family the indices that its
 introduction or its definition says, of a map the elements of its domain. Terms that exist at different values do not say
 it, nor does a term with two of the letters `vs` that the same words bind. `none`: no term says it. With `bound`, the text gives a
-bound (`for all $x>0$`): a term of a definition at a formula of `v` (`f(2x)`) then asks for its value there, and says no more of `v`. The findings are
+bound (`for all $x>0$`): a term of a definition at a formula of `v` (`f(2x)`) then asks for its value there, and says no more of `v`. The bounds are
+those among `given`: with one of them (`for all $C>0$`) a term with another letter (`f(x+C)`) leaves nothing to ask, if this letter is one of `carry` and so
+lies where the term exists, or if the bound is on the side where the values of the term end. The findings are
 final: another wording of the sentence would lose the range. -/
-def valueDomain (sc : Scope) (vs : List Codes) (v : Codes) (uses : List MT) (bound : Bool := false) : M (Option ValueDomain) := do
+def valueDomain (sc : Scope) (vs : List Codes) (v : Codes) (uses : List MT) (bound : Bool := false) (given : List MT := []) (carry : List Codes := []) :
+    M (Option ValueDomain) := do
   let found ← valueRanges sc v uses
   let later := (vs.dropWhile (· != v)).drop 1
+  let alone (t : ValueTerm) : Bool := t.beside.isNone && !later.any fun w => MT.mentions w 32 t.at_
+  let (below, above) := saidSides v given
+  let asks (t : ValueTerm) : Bool :=
+    let (lo, hi) := t.range.ends
+    if (relationsOf v given).isEmpty then t.range.says || lo else !(carry.any fun w => MT.mentions w 32 t.at_) && ((lo && !below) || (hi && !above))
   let ranged := found.filter (·.range.says)
-  let own := (ranged.filter fun t => t.beside.isNone && !later.any fun w => MT.mentions w 32 t.at_).map fun t => (t.name, t.at_, t.range)
+  let own := (ranged.filter alone).map fun t => (t.name, t.at_, t.range)
+  -- (an interval type of the vocabulary: the letter is a number in the interval, where the text gives a bound or a term is taken at a formula of it)
+  let own ← if !bound && own.all (fun (_, e, _) => offsetOf v e == some 0) then pure own else own.mapM fun (x, e, r) => do
+    let iv ← match r with | .total ty => intervalOf ty | _ => pure none
+    pure (x, e, (iv.map fun iv => ValueRange.set (.interval (.num iv.lo) (.num iv.hi))).getD r)
   let last : Codes := if v == w!"n" then w!"m" else w!"n"
   let give : Codes := w!": say what $" ++ v ++ w!"$ ranges over (for all $1\\le " ++ v ++ w!"\\le " ++ last ++ w!"$, for all $" ++ v ++ w!"\\in A$)"
   let int : MT := .id w!"\\mathbb{Z}"
   let at_ (k : Int) : MT := if k == 0 then .id v else if k < 0 then .minus (.id v) (.num (-k).toNat) else .add (.id v) (.num k.toNat)
-  if let some t := ranged.find? (·.beside == some false) then
+  if let some t := found.find? fun t => t.beside == some false && asks t then
     fail E.final (w!"a term of $" ++ t.name ++ w!"$ has a letter beside $" ++ v ++ w!"$ that the formula binds" ++ give)
   match own with
   | [] =>
-    if let some t := ranged.head? then
+    if let some t := ranged.find? asks then
       fail E.final (w!"no term of $" ++ t.name ++ w!"$ has $" ++ v ++ w!"$ without another new letter" ++ give)
-    let nats := found.filterMap fun t => match t.range with | .nat first => some (t.at_, first) | _ => none
+    let nats := found.filter fun t => match t.range with | .nat _ => true | _ => false
     if nats.isEmpty then return none
+    -- (`a_{n+k}` for `k` in front of `n`: that the term exists is a condition on `n`)
+    let nats := (nats.filter alone).filterMap fun t => match t.range with | .nat first => some (t.at_, first) | _ => none
     -- (`a_{n-1}` of an infinite sequence: from the index on at which it exists)
     let back := nats.foldl (fun b (e, first) => match offsetOf v e with | some k => max b ((first : Int) - k).toNat | none => b) 0
     -- (`a_{n^2}` of a sequence `(a_n)_{n\ge1}`)
@@ -5709,25 +5770,30 @@ def boundsOf (v : Codes) (d : MT) : MT :=
 /-- Whether the conditions `cs` give the letter `v` a first and a last value, or a set, that do not depend on the letters `vs`
 that they introduce (`1\le i<j\le n` for `i` and for `j`; `i<j` for neither). -/
 def boundedBoth (vs : List Codes) (v : Codes) (cs : List MT) : Bool :=
-  let chains : List (MT × List (Rel × MT)) := (cs.flatMap fun c => match c with
-    | .conj xs => xs | .land x y => [x, y] | c => [c]).filterMap fun c => match c with | .chain x rs => some (x, rs) | _ => none
   -- (`g_*`, `x_0` and `\hat g` are other numbers than `g` and `x`)
   let fixed (m : MT) : Bool := !isInfty true m && !isInfty false m && match m with
     | .hat (.id _) => !(symKey m).any vs.contains
     | _ => !(openNames 32 [] m).any vs.contains
-  let is (m : MT) : Bool := match m with | .id w => w == v | _ => false
-  let side (after : Bool) : Bool := chains.any fun (x, rs) =>
-    let up := rs.all fun r => r.1 == .le || r.1 == .lt
-    let down := rs.all fun r => r.1 == .ge || r.1 == .gt
-    let ms := x :: rs.map (·.2)
-    match ms.findIdx? is with
-    | some i => (up || down) && (if up == after then (ms.drop (i + 1)).any fixed else (ms.take i).any fixed)
-    | none => false
-  let named : Bool := chains.any fun (x, rs) => is x && match rs with
+  let named : Bool := (relationsOf v cs).any fun (x, rs) => (match x with | .id w => w == v | _ => false) && match rs with
     | [(.mem, _)] => true
     | [(.eq, m)] => fixed m
     | _ => false
-  named || (side true && side false)
+  let (below, above) := boundSides fixed v cs
+  named || (below && above)
+
+/-- The letters that the quantifiers of a formula, its sums, integrals and sets bind and that take care of the terms that have one of them beside `v`:
+they lie where these terms exist (without a domain, or with a bound on one side), or the text gives them a range with `v` (`$\sum_{i=1}^{n-k}x_{i+k}$`). -/
+def rangedLetters (v : Codes) : Nat → MT → List Codes
+  | 0, _ => []
+  | f + 1, m =>
+    let here : List Codes := match m with
+      | .quant _ vs d _ =>
+        if (Math.valueUses d).isSome || MT.mentions v 32 d then vs
+        else if Math.boundAlone d then vs.filter fun w => !boundedBoth vs w [boundsOf w d] else []
+      | .bigop _ w lo hi _ | .int lo hi _ w => if MT.mentions v 32 lo || MT.mentions v 32 hi then [w] else []
+      | .setOf p d cs => if (d :: cs).any (MT.mentions v 32) then MT.names 16 p else []
+      | _ => []
+    here ++ (MT.children m).flatMap (rangedLetters v f)
 
 /-- Whether the bounds `cs` of the text on `v` (`$x\ge2$`) already say that `v` is at least `m` (`lower`) or at most `m`, or
 strictly so (`strict`): numerals are compared, other bounds are the same term. -/
@@ -9064,7 +9130,8 @@ def term : Nat → Scope → PF → MT → M (Tm × Ty)
         -- of the index of an infinite sequence: the natural numbers)
         let bound : List MT := [boundsOf v dom]
         let (isNat, more) : Bool × List Tm ← if !Math.boundAlone marked || boundedBoth vs v bound then pure (false, []) else do
-          match ← valueDomain sc vs v (MT.valueTerms v 64 body) (bound := true) with
+          match ← valueDomain sc vs v (MT.valueTerms v 64 body) (bound := true) (given := bound)
+              (carry := (vs.dropWhile (· != v)).drop 1 ++ rangedLetters v 64 body) with
           | none => pure (false, [])
           | some d =>
             let isNat : Bool := match d.base with | .set (.id s) => s == w!"\\mathbb{N}" && ints | _ => false
