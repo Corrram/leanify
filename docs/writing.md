@@ -12557,6 +12557,7 @@ bound: one number `M`, or every `M`. The place where the sentence writes the let
 | `Suppose that $f(x)>M$ for all $x>M$.` | refused: nothing says whether `M` is one number or varies with `x`. Introduce it before (`Let $M$ be a real number.`), or name both in the range (`for all real numbers $x$ and $M$ with …`) |
 | `If $f(x)=0$ or $f(x)=1$, then $f(x)\ge0$.` | for every `x`: the statement takes up the letter of the condition |
 | `Suppose that $f(-x)=f(x)$.`, `If $f(x)=x^2$, then $f$ is convex.`, `Suppose that $f(-x)=0$ or $f(x)=1$.` | refused: nothing says whether the condition is meant for every `x` or for one. Write `for every $x$`, or introduce `x` before |
+| `If $f(y)>f(x)$ for all $y\ne x$, then $x=0$.` | refused: the range introduces `x` for the condition alone, and the statement names it. Introduce it before: `Let $x$ be a real number. If …`, or `For every $x$, if …` |
 | `If $n$ has a prime divisor $p$, then $p\le n$.`, `If there is an integer $k>m$, then $k>0$.`, `If $n$ has a divisor $d$ and $d>1$, then …` | refused: a phrase that says that there is an object introduces its letter for itself alone. Write `If $p$ is a prime divisor of $n$, then $p\le n$.`, `If $n$ has a divisor $d$ with $d>1$, then …` |
 
 The kind of the number comes from the letter, unless the sentence puts the letter in a set of real
