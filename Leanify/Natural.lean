@@ -5700,7 +5700,9 @@ def rangeOfSecond (toks : List PTok) : Option SharedRange :=
   let joins : List Codes := [w!"and", w!"or", w!"but"]
   let ends : List Codes := joins ++ verbWords ++ takes ++ [[44], [59], w!"at", w!"if", w!"iff", w!"for", w!"that", w!"which", w!"then", w!"when", w!"whenever", w!"unless", w!"where", w!"with"]
   let places : List Codes := [w!"the", w!"interval", w!"set", w!"closed", w!"open", w!"half", w!"of", w!"whole", w!"real", w!"line", w!"every", w!"each", w!"all", w!"any", w!"some"]
-  let word (i : Item) : Bool := !i.isM && !i.isIn (w!"on" :: ends)
+  -- (`and it is convex`, `and the function $f$ is convex`: the next statement)
+  let subjects : List Codes := [w!"it", w!"they", w!"the", w!"this"]
+  let word (i : Item) : Bool := !i.isM && !i.isIn (w!"on" :: subjects ++ ends)
   -- the words of a statement, `increasing and strictly positive`
   let rec said : Nat → Items → List Items × Items
     | 0, r => ([], r)
