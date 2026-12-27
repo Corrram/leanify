@@ -863,6 +863,12 @@ srcDir = "tests"
 globs = ["Steps.+"]
 
 [[lean_lib]]
+# Words that the reading of a sentence passes over, compiled by the kernel.
+name = "PassedOver"
+srcDir = "tests"
+globs = ["PassedOver.+"]
+
+[[lean_lib]]
 # The trace and the determinant of a linear map, the norm and the trace of an element of an
 # algebra: defined only where the module is free and finitely generated.
 name = "TraceDomain"
@@ -984,6 +990,12 @@ globs = ["NaturalScope.+"]
 name = "NaturalUnread"
 srcDir = "tests"
 globs = ["NaturalUnread.+"]
+
+[[lean_lib]]
+# The items of a list behind a sentence that is not read: conditions, parts of a definition, cases, statements.
+name = "NaturalListFronts"
+srcDir = "tests"
+globs = ["NaturalListFronts.+"]
 
 [[lean_lib]]
 # The object of a kind, clauses behind a new object, classes with two descriptions, products of ideals, numerals of a ring.

@@ -589,7 +589,7 @@ def arrowsOut (ts : List PTok) : List PTok :=
     let ws := ((ss[i - 1]?).map (·.2.reverse)).getD []
     let ws := if ws.head?.any (isW · w!"that") then ws.drop 1 else ws
     let joined : Bool := ws.head?.any (isWs · [w!"and", w!"or"]) && !(ws.drop 1).head?.any (isP · 44) &&
-      (ws.length > 1 || (i > 1 && (ss[i - 2]?).any fun p => p.1 && hasTopRel p.2))
+      (ws.length > 1 || (i > 1 && (ss[i - 2]?).any fun p => p.1 && (hasTopRel p.2 || hasTopRel ((p.2.drop 1).dropLast))))
     if !joined then s else match s.2.head?, s.2.getLast? with
       | some o, some c => if o.tok != .mopen || c.tok != .mclose then s else match arrowsAsWords ((s.2.drop 1).dropLast) with
         | some b => (true, o :: b ++ [c])
@@ -1128,6 +1128,13 @@ def binderFront (ts : List PTok) : List PTok × List PTok :=
     else (t :: pre ++ [comma t.pos], rest.drop (pre.length + 1))
   | [] => ([], [])
 
+/-- `binderFront`, also of a range without a comma in front of `the`: `For every $x\in\mathbb{R}$ the series $E(x)=e$ converges, and …`. -/
+def rangeFront (ts : List PTok) : List PTok × List PTok :=
+  match segs (match ts with | t :: r => if isW t w!"then" then r else ts | [] => ts) with
+  | (false, q) :: (true, m) :: (false, t :: r) :: more =>
+    if q.head?.any (isW · w!"for") && isW t w!"the" then (q ++ m ++ [comma t.pos], t :: r ++ unsegs more) else binderFront ts
+  | _ => binderFront ts
+
 /-- Letters of a formula that no word or sentence before has bound: its unknown. The number `e` in
 `e^x` is none. -/
 def unknowns (avoid : List Codes) (bound : List Tok) : List PTok → List Tok
@@ -1357,17 +1364,43 @@ def letForm (body : List PTok) : Option (List (List PTok)) := do
   let out := (parts.flatMap second).map real
   if out == [body] then none else some (out.map (· ++ [period l.pos]))
 
+/-- Nouns of a value: `the series $E(x)=\sum_{n=0}^\infty\frac{x^n}{n!}$`, `the number $f(x)=x^2+1$`. What is said of them for each `x` is said of the value. -/
+def namedValues : List Codes :=
+  [w!"number", w!"value", w!"sum", w!"series", w!"product", w!"quotient", w!"ratio", w!"difference", w!"integral", w!"limit", w!"expression", w!"quantity",
+   w!"determinant", w!"supremum", w!"infimum", w!"maximum", w!"minimum", w!"norm"]
+
+/-- Whether the words behind a formula say that it converges: `converges absolutely`, `diverges`, `is not convergent`. -/
+def aboutConvergence (ts : List PTok) : Bool := match ts with
+  | v :: r => isWs v [w!"converges", w!"diverges"] || (isW v w!"is" &&
+      (r.dropWhile (isWs · [w!"not", w!"absolutely", w!"conditionally", w!"unconditionally", w!"uniformly", w!"also", w!"always"])).head?.any
+        (isWs · [w!"convergent", w!"divergent", w!"summable"]))
+  | [] => false
+
+/-- The letters to which a sentence itself gives a value in front of what it says of them, each with its noun: `S` of `The series $S=\sum_n a_n$ converges to $2$.` -/
+def valuedInFront (body : List PTok) : List (Codes × Codes) :=
+  let ss := segs body
+  (ss.zip (ss.drop 1)).filterMap fun (a, b) => do
+    if a.1 || !b.1 then none
+    let ws ← plainOf a.2
+    let noun ← ws.getLast?
+    if !(ws.reverse.take 5).contains w!"the" || noun == w!"the" then none
+    let (_, x, _) ← openFormula b.2
+    let (l, eq, _) ← splitTop isRelTok x
+    if !(eq.tok == .msym 61 || eq.tok == .cmd w!"coloneqq") then none
+    some ((← defHead l).key, noun)
+
 /-- `The function $f\colon D\to\mathbb{R}$ given by $f(x)=e$ is convex.`, `The function $f(x)=e$ is …`:
-the definition of `f`, and what the sentence says of it. -/
+the definition of `f`, and what the sentence says of it. `For every $x\in\mathbb{R}$, the series $E(x)=e$ converges.` says of the series `e` that it
+converges, for each `x`, and `E(x)` names its sum; `the number $f(x)=e$ is positive` under such a range says it of `f(x)`. -/
 def functionForm (avoid : List Codes) (body : List PTok) : Option (List (List PTok)) := do
   let pos := (body.head?.map (·.pos)).getD 0
-  let (pre, b) := binderFront body
+  let (pre, b) := rangeFront body
   let (lead, m1, rest) ← match segs b with
     | (false, l) :: (true, m) :: rest => some (l, m, rest)
     | _ => none
   let ws ← plainOf lead
   if !(ws.head? == some w!"the" && defNoun ws) then none
-  let verbs : List Codes := [w!"is", w!"has", w!"satisfies", w!"attains", w!"takes", w!"vanishes", w!"maps", w!"admits", w!"belongs", w!"converges"]
+  let verbs : List Codes := [w!"is", w!"has", w!"satisfies", w!"attains", w!"takes", w!"vanishes", w!"maps", w!"admits", w!"belongs", w!"converges", w!"diverges"]
   let isVerb (r : List (Bool × List PTok)) : Bool := match r with
     | (false, w :: _) :: _ => isWs w verbs
     | _ => false
@@ -1378,18 +1411,57 @@ def functionForm (avoid : List Codes) (body : List PTok) : Option (List (List PT
     | some (_, x, _) => (match splitTop isRelTok x with
       | some (_, e, _) => e.tok == .msym 61 || e.tok == .cmd w!"coloneqq" | none => false)
     | none => false
-  let (defn, more) ← match rest with
+  let (defn, eqn, more) ← match rest with
     | (false, g) :: (true, m2) :: more => do
       let g' ← some ((plainOf g).getD [w!"?"])
       if [[w!"given", w!"by"], [w!"defined", w!"by"], [[44], w!"given", w!"by"], [[44], w!"defined", w!"by"], [[44]]].contains g' && isEq m2 && isVerb (dropComma more) then
-        some (lead ++ m1 ++ wordsAt pos [w!"defined", w!"by"] ++ m2, dropComma more)
-      else if isEq m1 && isVerb (dropComma rest) then some (lead ++ m1, dropComma rest) else none
-    | _ => if isEq m1 && isVerb (dropComma rest) then some (lead ++ m1, dropComma rest) else none
-  let first ← defForm avoid (pre ++ [W pos w!"consider"] ++ defn ++ [period pos])
+        some (lead ++ m1 ++ wordsAt pos [w!"defined", w!"by"] ++ m2, m2, dropComma more)
+      else if isEq m1 && isVerb (dropComma rest) then some (lead ++ m1, m1, dropComma rest) else none
+    | _ => if isEq m1 && isVerb (dropComma rest) then some (lead ++ m1, m1, dropComma rest) else none
+  let noun := ws.getLast?.getD []
+  let verb : List PTok := match more with | (false, vs) :: _ => vs | _ => []
+  let (_, equation, _) ← openFormula eqn
+  let (left, _, value) ← splitTop isRelTok equation
+  let consider (range : List PTok) : Option (List PTok) := defForm avoid (pre ++ [W pos w!"consider"] ++ defn ++ range ++ [period pos])
+  if namedValues.contains noun then
+    let letters := ((defHead left).map fun h => h.args ++ (lettersOf h.sub).getD []).getD []
+    let ranged (ts : List PTok) : Bool := ts.any fun p => p.math && letters.contains p.tok
+    -- (`converges for every $x\in(-1,1)$`: a range that stands behind is the domain of the name)
+    let behind ← match segs ((unsegs more).dropWhile (!isW · w!"for")) with
+      | (false, q) :: (true, m) :: after =>
+        if !(ranged m && (aboutConvergence verb || q.any (isWs · [w!"every", w!"all", w!"each", w!"any"]))) then some [] else
+        if (match after with | [] => true | (false, c :: _) :: _ => isP c 44 | _ => false) then some (q ++ m) else none
+      | _ => some []
+    if aboutConvergence verb then
+      -- (a range in the formula, `$E(x)=e,\ x\in D$`, is about the definition alone)
+      if hasTopRel value || (splitTop (· == .msym 44) value).isSome then none
+      return [← consider behind, pre ++ lead ++ formulaOf pos value ++ unsegs more ++ [period pos]]
+    if verb.head?.any (isWs · [w!"is", w!"belongs"]) && (ranged pre || !behind.isEmpty) then
+      return [← consider behind, pre ++ formulaOf pos left ++ unsegs more ++ [period pos]]
+  let first ← consider []
   let (_, n, _) ← openFormula m1
   let isStop (t : Tok) : Bool := t == .msym 58 || t == .cmd w!"colon" || isRelTok t
   let h ← defHead (match splitTop isStop n with | some (f, _, _) => f | none => n)
   some [first, pre ++ formulaOf pos h.name ++ unsegs more ++ [period pos]]
+
+/-- `The function $h(x)=x^2$ is convex.`, `If $a>0$, then the map $h(x)=ax^2$ is convex.`: the name of the function that a statement writes with its values, the
+sentence that defines it, and whether the statement has the name once more (`…, and $h(2)=4$`). -/
+def namedInPassing (avoid : List Codes) (body : List PTok) : Option (PTok × List PTok × Bool) := do
+  let ss := segs body
+  let two (ws : List PTok) : List PTok := ws.drop (ws.length - 2)
+  let i := (ss.zip (ss.drop 1)).findIdx fun (a, m) => !a.1 && m.1 && (plainOf (two a.2)).any [[w!"the", w!"function"], [w!"the", w!"map"]].contains
+  let (_, ws) ← ss[i]?
+  let (_, m) ← ss[i + 1]?
+  let (_, x, _) ← openFormula m
+  let (l, eq, e) ← splitTop isRelTok x
+  let h ← defHead l
+  let [t] := h.name | none
+  if h.args.isEmpty || !(eq.tok == .msym 61 || eq.tok == .cmd w!"coloneqq") || hasTopRel e then none
+  -- (the range in front of the function, `For every $a>0$, the function $h(x)=ax^2$ …`, is that of its definition)
+  let (pre, b) := rangeFront body
+  let front := if (segs b).head?.any (fun s => !s.1 && s.2.length == 2) then pre else []
+  let d ← defForm avoid (front ++ [W t.pos w!"consider"] ++ two ws ++ m ++ [period t.pos])
+  some (t, d, ss.zipIdx.any fun (s, j) => s.1 && j != i + 1 && s.2.any (·.tok == t.tok))
 
 /-- `The sequence $a_n=1/n$ converges to $0$ as $n\to\infty$.` as `We have $\lim_{n\to\infty}(1/n)=0$.` -/
 def limitForm (body : List PTok) : Option (List PTok) := do

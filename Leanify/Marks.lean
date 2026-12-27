@@ -570,7 +570,10 @@ def leadOf : Nat → Nat → Items → Nat × Items
 
 /-- The names before a verb such as `denote`: a word of the sentence may stand between a formula and its verb (`$q$ always denotes …`). -/
 def pastAdverb (is : Items) : Items := match is with
-  | i :: r => if i.isIn [w!"always", w!"also", w!"now", w!"here", w!"usually", w!"often", w!"simply", w!"just", w!"again", w!"then", w!"will", w!"shall"] then r else is
+  | i :: r =>
+    let adverbs : List Codes := [w!"always", w!"also", w!"now", w!"here", w!"usually", w!"often", w!"simply", w!"just", w!"again", w!"then", w!"will", w!"shall",
+      w!"exclusively", w!"only", w!"solely", w!"throughout"]
+    if !i.isIn adverbs then is else if r.head?.any (·.isIn adverbs) then r.drop 1 else r
   | [] => []
 
 /-- Whether `set` is a verb after these pieces (the last one first): `we set`, and not `a finite set`. -/
@@ -584,6 +587,12 @@ of them (`Recall that $e<3$.`). -/
 def tellings (ts : List PTok) : List Telling :=
   let is := items (sentenceBody ts)
   let dets : List Codes := [w!"a", w!"an", w!"the"]
+  -- (`$\mathbb{N}$ is reserved for …`, `$\mathbb{N}$ is always used for …`)
+  let serves : List (List Codes) := ([ph!"is", ph!"are", ph!"be", ph!"will be", ph!"shall be", ph!"is always", ph!"are always", ph!"always be", ph!"is only", ph!"is here"].flatMap fun v =>
+    [ph!"reserved for", ph!"used for", ph!"used to denote", ph!"used as notation for", ph!"used as a notation for", ph!"used as shorthand for", ph!"understood as", ph!"understood to be",
+      ph!"understood to mean", ph!"taken to be", ph!"taken to mean", ph!"meant to be", ph!"written for", ph!"our notation for", ph!"the notation for", ph!"a notation for", ph!"notation for",
+      ph!"our symbol for", ph!"the symbol for", ph!"a symbol for"].map (v ++ ·)) ++
+    [ph!"refers to", ph!"refer to", ph!"signifies", ph!"serves as notation for", ph!"serves as a notation for"]
   let article (r : Items) : Bool := r.head?.any (·.isIn (dets ++ [w!"some", w!"any", w!"one", w!"fixed"]))
   let equation (m : List PTok) : Option (List PTok) := (splitTop (fun t => t == .msym 61 || t == .cmd w!"coloneqq") (bodyOf m)).map fun (_, _, r) => r
   -- (how, a name, what is said, and whether that stands behind the formula)
@@ -600,11 +609,16 @@ def tellings (ts : List PTok) : List Telling :=
     let one := after [ph!"denotes", ph!"denote", ph!"stands for", ph!"stand for", ph!"designates", ph!"is defined as", ph!"is defined to be", ph!"is defined by",
       ph!"is short for", ph!"is shorthand for", ph!"is an abbreviation for"] (pastAdverb rest)
     let many := after [ph!"denote", ph!"stand for", ph!"designate", ph!"are defined as", ph!"are defined to be", ph!"are defined by", ph!"mean"] (pastAdverb tail)
-    let means := (after [ph!"means"] (pastAdverb rest)).filter fun r => article r || r.head?.any (·.isM)
+    let means := (after [ph!"means", ph!"mean"] (pastAdverb rest)).filter fun r => article r || r.head?.any (·.isM)
+    let means := if means.isSome || (bodyOf m).any (saysOf ·.tok) then means else (after serves (pastAdverb rest)).orElse fun _ => after serves (pastAdverb tail)
+    -- `The function $\pi(x)$ counts the primes up to $x$.`
+    let means := if means.isSome || !before.head?.any (·.isIn [w!"function", w!"symbol", w!"quantity"]) then means else (after [ph!"counts"] (pastAdverb rest)).map fun r => (ph!"number of".map fun w => Item.wd w ⟨.word w, 0, false⟩) ++ r
     -- `Here, $\mathbb{N}$ does not contain $0$.`
     let starts0 := if m.any (·.tok == .cmd w!"mathbb") then
         after [ph!"does not contain", ph!"does not include", ph!"do not contain", ph!"do not include", ph!"excludes", ph!"starts with", ph!"starts at", ph!"starts from",
-          ph!"begins with", ph!"begins at", ph!"always starts with", ph!"always starts at"] ((after [ph!"of natural numbers", ph!"of all natural numbers"] rest).getD rest)
+          ph!"begins with", ph!"begins at", ph!"always starts with", ph!"always starts at", ph!"consists of", ph!"consist of", ph!"always consists of", ph!"comprises",
+          ph!"has the smallest element", ph!"has the least element", ph!"has the first element", ph!"has smallest element", ph!"has least element"]
+          ((after [ph!"of natural numbers", ph!"of all natural numbers", ph!"of integers", ph!"of real numbers", ph!"of numbers"] rest).getD rest)
       else none
     match one.orElse fun _ => many.orElse fun _ => means.orElse fun _ => starts0 with
     | some w => some (how, true, w, true)
@@ -623,15 +637,23 @@ def tellings (ts : List PTok) : List Telling :=
     let ofPlace : Bool := tail.head?.any (·.isIn [w!"on", w!"at", w!"for", w!"as", w!"in", w!"over", w!"under", w!"when", w!"where", w!"modulo", w!"near", w!"with"])
     -- (`the set $S$`)
     let isVerb : Bool := setsAfter (lead1.drop 1)
-    if verb [w!"fix", w!"choose", w!"pick", w!"select", w!"put", w!"define", w!"introduce"] || (verb [w!"set"] && isVerb) then
+    -- `We work with $\mathbb{N}=\{1,2,\dots\}$.`
+    if verb [w!"with"] && (lead1.drop 1).head?.any (·.isIn [w!"work", w!"works", w!"working", w!"start"]) && !value.isEmpty && m.any (·.tok == .cmd w!"mathbb") then
+      some (how, true, value, false)
+    else if verb [w!"fix", w!"choose", w!"pick", w!"select", w!"put", w!"define", w!"introduce"] || (verb [w!"set"] && isVerb) then
       some (how, verb [w!"set", w!"put", w!"define", w!"introduce"], value ++ tail, value.isEmpty)
     else if verb [w!"consider", w!"take"] then
       -- (`Consider $f$ on $[0,1]$.`: no new object)
       if ofPlace && (bodyOf m).all fun t => !saysOf t.tok then none else some (how, false, value ++ tail, value.isEmpty)
     else
-    let ranged : Bool := (after [ph!"for some", ph!"for every", ph!"for all", ph!"for each", ph!"for any"] tail).isSome || (starts ph!"for" tail && (tail.drop 1).head?.any (·.isM))
+    -- (`From now on, we write $a_n$ for $n^2$.`: what the notation stands for, and no range)
+    let writes : Bool := verb [w!"write", w!"writes", w!"writing"] && value.isEmpty && match tail with
+      | [_, .mt r] => !(bodyOf r).any fun t => saysOf t.tok
+      | _ => false
+    let ranged : Bool := (after [ph!"for some", ph!"for every", ph!"for all", ph!"for each", ph!"for any"] tail).isSome ||
+      (!writes && starts ph!"for" tail && (tail.drop 1).head?.any (·.isM))
     let naming := if ranged then none else after [ph!"for", ph!"to denote", ph!"to mean", ph!"to stand for", ph!"to refer to", ph!"instead of", ph!"in place of",
-      ph!"as shorthand for", ph!"as a shorthand for", ph!"as an abbreviation for", ph!"as short for", ph!"as notation for", ph!"as a notation for", ph!"as the symbol for", ph!"as a symbol for"] tail
+      ph!"as shorthand for", ph!"as a shorthand for", ph!"as an abbreviation for", ph!"as short for", ph!"as notation for", ph!"as a notation for", ph!"as the symbol for", ph!"as a symbol for"] (pastAdverb tail)
     let another : Bool := tail.head?.any (·.isIn [w!"with", w!"where", w!"such", w!"if", w!"when", w!"whenever", w!"as"]) || starts ph!"for some" tail
     if verb [w!"write", w!"writes", w!"writing"] then
       match naming with
@@ -655,7 +677,7 @@ def tellings (ts : List PTok) : List Telling :=
         else some (how, true, ((((back.drop (j + 1)).dropWhile (·.isIn [w!"is", w!"are", w!"be", w!"will", w!"shall", w!"can", w!"may", w!"usually", w!"often", w!"always"])).takeWhile
           (·.key != [44])).reverse), false)
     -- `…, denoted $q$, …`, `we call this number $q$`
-    else if lead.head?.any (·.isIn [w!"denoted"]) then some (how, true, ((lead.drop 1).takeWhile (·.key != [44])).reverse, false)
+    else if lead.head?.any (·.isIn [w!"denoted"]) || (lead.head?.any (·.isIn [w!"written"]) && (lead.drop 1).head?.any (·.isIn [w!"is", w!"are", w!"be"]) && value.isEmpty && tail.isEmpty) then some (how, true, ((lead.drop 1).takeWhile (·.key != [44])).reverse, false)
     else if (lead.take 5).any (·.isIn [w!"call", w!"called"]) && (lead.take 5).all (fun i => !i.isM) && tail.isEmpty then
       some (how, true, ((lead.takeWhile (!·.isIn [w!"call", w!"called"])).reverse), false)
     else
@@ -669,6 +691,9 @@ def tellings (ts : List PTok) : List Telling :=
     | some h, some r => if article r then some (h, h == .given, r, true) else none
     | some h, none => if value.isEmpty then none else some (h, h == .given, value, false)
     | none, _ =>
+    -- (`Suppose that $\pi$ is a wibble.`)
+    let assumed : Bool := (lead.take 2).any (·.isIn [w!"suppose", w!"assume", w!"supposing", w!"assuming"])
+    if assumed && isA.any article then some (.told, false, isA.getD [], true) else
     -- `Let $p$ denote …, and $q$ the …`
     let joined := before.head?.any (·.isIn [w!"and", [44], [59], w!"while"])
     let next := match after [ph!"for", ph!"is", ph!"are", ph!"be", ph!"to be"] rest with | some r => r | none => rest
@@ -699,6 +724,19 @@ def tellings (ts : List PTok) : List Telling :=
           ((words.drop 1).head?.any (·.isIn [w!"stand", w!"stands", w!"short", w!"shorthand", w!"abbreviation", w!"notation", w!"symbol"]) ||
             (words.length == 1 && (l.head?.any (·.isIn [w!"write", w!"writes", w!"writing", w!"use", w!"using", w!"reserve", w!"employ", w!"adopt"]) || valued f l)))
     if valued 8 lead then none else
+    -- (`Let $H$ be a wibble with an edge $e\in H$.`, `… with projection $\pi\colon S\to T$.`: the objects that belong to the one which the sentence introduces)
+    let begins (i : Item) : Bool := i.isIn [w!"let", w!"suppose", w!"assume", w!"fix", w!"consider", w!"take", w!"choose", w!"pick", w!"given"]
+    let having (i : Item) : Bool := i.isIn [w!"with", w!"having", w!"containing", w!"whose"]
+    let rec opened : Items → Bool
+      | [] => false
+      | i :: r => begins i || (!i.isIn [w!"every", w!"each", w!"any", w!"all", w!"no", w!"if", w!"for", w!"whenever", w!"when", w!"where", w!"there"] && opened r)
+    let says (ok : Tok → Bool) : Bool := match splitTop saysOf (bodyOf m) with
+      | some (l, r, _) => ok r.tok && (match Natural.letterAt l with
+        | some (_, more) => more.head?.all fun t => t.tok == .msym 95 || t.tok == .msym 40 || t.tok == .msym 44
+        | none => false)
+      | none => false
+    let member : Bool := says fun t => t == .cmd w!"in" || t == .cmd w!"colon" || t == .msym 58
+    if lead.head?.any (·.isIn [w!"with", w!"and", [44]]) && member && opened lead then some (how, false, tail, false) else
     -- (`a subgroup of $\Gamma$`: a use)
     if lead.head?.any (·.isIn mentions) then none else
     let rec nounWords : Items → Items
@@ -709,20 +747,39 @@ def tellings (ts : List PTok) : List Telling :=
         | _ => []
     let words := nounWords lead
     let det := lead.drop words.length
+    let own := words.takeWhile (!·.isIn [w!"and", [44]])
+    let link := lead.drop own.length
+    let link := if link.head?.any (·.isIn dets) then link.drop 1 else link
+    if !own.isEmpty && own.length ≤ 6 && says (fun _ => true) && opened link &&
+        (link.head?.any having || (link.head?.any (·.isIn [w!"and", [44]]) && (link.takeWhile (!begins ·)).any having)) then
+      some (how, false, own.reverse ++ tail, false) else
     -- (`a wibble of exponent $q$`, `an element of order $n$`: the number belongs to what the text has said before)
     let isPlural (i : Item) : Bool := i.key.getLast? == some 115
     let parameter : Bool := (words.drop 1).any (·.isIn [w!"of"]) && !words.head?.any isPlural
-    let from? : Option Naming := if parameter then none else match det with
+    -- (the words that begin a range, a condition or a number of objects: what stands before them does not say that there is this object)
+    let begins' : List Codes := [[44], w!"such", w!"that", w!"for", w!"if", w!"every", w!"each", w!"any", w!"all", w!"no", w!"whenever", w!"when", w!"where", w!"which", w!"whose",
+      w!"many", w!"few", w!"at", w!"most", w!"least", w!"more", w!"fewer", w!"than", w!"exactly", w!"precisely", w!"only"]
+    -- (`There are nice exponents $p$ and $q$ with $q>7$.`)
+    let among := lead.takeWhile fun (i : Item) => !i.isM && !i.isIn begins'
+    let thereAre : Bool := lead.head?.any (fun i => isPlural i && !i.isIn [w!"thus", w!"always", w!"plus", w!"minus", w!"times", w!"perhaps"]) &&
+      (among.zip (among.drop 1)).any fun ((a, b) : Item × Item) => a.isIn [w!"are"] && b.isIn [w!"there"]
+    let from? : Option Naming := if parameter then none else if thereAre then some .bound else match det with
       | [] => none
       | d :: more =>
         let chosen (i : Item) : Bool := i.isIn [w!"let", w!"fix", w!"choose", w!"pick", w!"take", w!"consider", w!"introduce", w!"select", w!"given"]
+        -- (`There is a nice wibble $H$ with a nice edge $e$.`)
         let exists_ : Bool := (more.take 6).any (·.isIn [w!"there", w!"exists", w!"exist", w!"has", w!"have", w!"contains", w!"contain", w!"admits", w!"find", w!"obtain",
-          w!"get"])
+          w!"get"]) || (more.takeWhile fun (i : Item) => !i.isIn begins').any (·.isIn [w!"there", w!"exists", w!"exist"])
         if words.length > 6 then none
         else if d.isIn [w!"a", w!"an"] then (if words.isEmpty then none else some (if more.head?.any chosen then how else if exists_ then .bound else .ranged))
         -- (`Consider the projection $\pi$ of $E$.`: it may be one that the text has introduced)
         else if d.isIn [w!"the"] then (if !words.isEmpty && more.head?.any (·.isIn [w!"fix", w!"consider", w!"introduce"]) then some .told else none)
         else if chosen d then (if words.isEmpty then none else some how)
+        -- (`There exist $n$ nice wibbles.`: the letter is their number)
+        else if words.isEmpty && d.isIn [w!"exist"] && (match rest.head? with
+          | some (.wd w _) => ![w!"such", w!"with", w!"in", w!"on", w!"of", w!"from", w!"for", w!"satisfying", w!"having", w!"so", w!"and", w!"or", w!"which", w!"that", w!"where",
+              w!"whose", w!"as", w!"at", w!"both", w!"between", w!"to", w!"if", w!"when", w!"then"].contains w
+          | _ => false) then none
         else if d.isIn [w!"some", w!"exists", w!"exist"] then some .bound
         else if d.isIn [w!"every", w!"all", w!"each", w!"any", w!"for", w!"distinct", w!"two", w!"no"] then some .ranged else none
     from?.map fun h => (h, false, words.reverse ++ tail, false)
@@ -751,6 +808,29 @@ def tellings (ts : List PTok) : List Telling :=
     match (if parts.length == n0 + n1 + 1 then parts[n0]? else none) with
     | some p => { t with what := p }
     | none => { t with what := own }
+
+/-- `Zero is not a natural number.`, `In this paper $0$ is not an element of $\mathbb{N}$.`, `We do not regard $0$ as a natural number.`, `We exclude $0$ from
+$\mathbb{N}$.`, `We follow the convention that $0\notin\mathbb{N}$.`: that `\mathbb{N}` does not have its usual meaning. -/
+def withoutZero (ts : List PTok) : List Telling :=
+  let is := items (sentenceBody ts)
+  let zero (i : Item) : Bool := i.isIn [w!"zero"] || (match i with | .mt m => (bodyOf m).map (·.tok) == [.mnum 0] | _ => false)
+  let nat (i : Item) : Bool := match i with | .mt m => (bodyOf m).head?.any (·.tok == .cmd w!"mathbb") && (bodyOf m).any (·.tok == .mvar 78) | _ => false
+  let k := is.findIdx zero
+  let behind := is.drop (k + 1)
+  let verb (ws : List Codes) : Bool := k > 0 && (is[k - 1]?).any (·.isIn ws)
+  let denied : Option Items := if verb [w!"exclude", w!"excluding", w!"omit", w!"remove"] then after [ph!"from"] behind
+    else if verb [w!"regard", w!"consider", w!"count", w!"view", w!"treat", w!"include", w!"see"] && k > 1 && (is[k - 2]?).any (·.isIn [w!"not", w!"never"]) then some behind
+    else after [ph!"is not", ph!"is never", ph!"is no", ph!"does not belong to", ph!"does not lie in", ph!"does not count as", ph!"is excluded from"] behind
+  let ofNaturals (w : Items) : Bool :=
+    let w := (w.take 7).takeWhile (·.key != [44])
+    ((w.zip (w.drop 1)).any fun (a, b) => a.isIn [w!"natural"] && b.isIn [w!"number", w!"numbers"]) || w.any nat
+  let notIn (i : Item) : Bool := match i with
+    | .mt m =>
+      let ks := ((bodyOf m).map (·.tok)).filter fun t => t != .lbrace && t != .rbrace
+      ks == [.mnum 0, .cmd w!"notin", .cmd w!"mathbb", .mvar 78] || ks == [.mnum 0, .cmd w!"not", .cmd w!"in", .cmd w!"mathbb", .mvar 78]
+    | _ => false
+  if denied.any ofNaturals || is.any notIn then
+    [{ formula := [⟨.cmd w!"mathbb", 0, true⟩, ⟨.lbrace, 0, true⟩, ⟨.mvar 78, 0, true⟩, ⟨.rbrace, 0, true⟩], how := .given, lasting := true, what := [] }] else []
 
 /-- The names at the head of the parts of a list, each with its subscript: a numeral (`some`), or another one (`some []`, `a_n`), and whether arguments follow
 it (`V(P)`). No name is a letter with an exponent (`x^{(n)}`) or a term (`n+1`). -/
@@ -1264,7 +1344,8 @@ def naturalsFromOne (ts : List PTok) : Bool :=
   let is := (after [ph!"here", ph!"we assume that", ph!"we use the convention that", ph!"we adopt the convention that", ph!"by convention", ph!"for us"] is).getD is
   let is := is.dropWhile (·.isIn [[44], w!"all", w!"our", w!"the", w!"a", w!"every", w!"by", w!"set", w!"of"])
   match after [ph!"natural numbers", ph!"natural number"] is with
-  | some r => (after [ph!"start", ph!"starts", ph!"begin", ph!"begins", ph!"are positive", ph!"is positive", ph!"are always positive", ph!"are assumed to be positive", ph!"are nonzero",
+  | some r => (after [ph!"start", ph!"starts", ph!"begin", ph!"begins", ph!"are positive", ph!"is positive", ph!"are always positive", ph!"are assumed to be positive", ph!"are understood to be positive", ph!"are taken to be positive",
+      ph!"are nonzero",
       ph!"are the positive", ph!"is a positive", ph!"we mean a positive", ph!"we mean the positive", ph!"we mean positive", ph!"do not include", ph!"do not contain",
       ph!"does not include", ph!"does not contain", ph!"exclude", ph!"excludes"] r).isSome
   | none => false

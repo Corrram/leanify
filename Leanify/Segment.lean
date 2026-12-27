@@ -52,9 +52,10 @@ structure Context where
   titled : Bool := false
   /-- A result whose label is that of a result before it, too: a proof behind it finds it by its number (`Context.key`). -/
   again : Bool := false
-  /-- The heading of a result or a proof, where it says for what the result holds (`\begin{theorem}[for $a\ge5$]`, `Segment.conditional`), by its place in the
-  source. No claim has it, so the reports list it. -/
-  heading : Option (Nat × Nat) := none
+  /-- The headings that say for what the sentence holds, or state something, and that no claim has, by their places in the source: that of its result or
+  proof (`\begin{theorem}[for $a\ge5$]`, `Segment.conditional`), and that of its item or paragraph (`\item \emph{Only for large numbers.}`). The reports list
+  them. -/
+  headings : List (Nat × Nat) := []
   deriving DecidableEq, Repr, Lean.ToExpr, Inhabited
 
 /-- The name by which a proof finds the result that it proves: the label of the result; of
@@ -276,13 +277,23 @@ structure St where
   labels : List (Nat × Codes) := []
   /-- The list of the sentence is its statement (`Then: \begin{enumerate} …`): the labels of its items. -/
   parts : Option (List Codes) := none
+  /-- The headings of the item or the paragraph that the next sentence has to list (`Context.headings`). -/
+  heads : List (Nat × Nat) := []
+  /-- The words of the last heading, if no sentence stands behind it so far (`St.settle`). -/
+  title : List PTok := []
   deriving Inhabited, Lean.ToExpr
 
 /-- The label of a proof that is a section (`\subsection{Proof of Theorem~\ref{l}}`):
 it ends at the next sectioning command. -/
 def secProofLabel : Codes := w!"@section"
 
-def St.secProof (s : St) : Bool := s.ctx.kind == .proof && s.ctx.label == secProofLabel
+/-- The label of a proof that the article writes without an environment (`\textbf{Proof.} … \qed`, `Lex.proofHeading`): it ends at its mark, and where a proof
+that is a section does. -/
+def handProofLabel : Codes := w!"@proof"
+
+def St.handProof (s : St) : Bool := s.ctx.kind == .proof && s.ctx.label == handProofLabel
+
+def St.secProof (s : St) : Bool := s.ctx.kind == .proof && (s.ctx.label == secProofLabel || s.ctx.label == handProofLabel)
 
 /-- The result that a proof without a title proves: the last one before it. In a section `Proof of Theorem~\ref{l}` it is that theorem,
 except after a lemma of the section that has no proof yet. -/
@@ -295,6 +306,38 @@ def wProved : List Codes := [w!"theorem", w!"lemma", w!"corollary", w!"propositi
 such a heading is read as a case. -/
 def wCaseWords : List Codes := [w!"case", w!"cases", w!"base", w!"induction", w!"inductive"]
 
+/-- The words of a heading that say what the text after it is, if it is no claim (`\emph{Assumption.} $x>0$.`): such a heading is not passed over. -/
+def wRoleWords : List Codes := [w!"assumption", w!"assumptions", w!"hypothesis", w!"hypotheses", w!"condition", w!"conditions", w!"conjecture", w!"question", w!"problem",
+  w!"counterexample", w!"counterexamples", w!"wrong", w!"false", w!"incorrect"]
+
+/-- Verbs that make a statement of the words of a heading. -/
+def wHeadingVerbs : List Codes := [w!"is", w!"are", w!"was", w!"were", w!"be", w!"does", w!"do", w!"has", w!"have", w!"had", w!"holds", w!"hold", w!"satisfies", w!"satisfy",
+  w!"contains", w!"contain", w!"lies", w!"lie", w!"belongs", w!"belong", w!"divides", w!"divide", w!"equals", w!"exceeds", w!"exceed", w!"exists", w!"exist", w!"converges",
+  w!"converge", w!"diverges", w!"diverge", w!"tends", w!"tend", w!"vanishes", w!"vanish", w!"admits", w!"admit", w!"attains", w!"attain", w!"commutes", w!"commute",
+  w!"generates", w!"generate", w!"intersects", w!"intersect", w!"implies", w!"imply", w!"follows", w!"follow", w!"fails", w!"fail", w!"depends", w!"depend", w!"determines",
+  w!"determine", w!"preserves", w!"preserve", w!"embeds", w!"embed", w!"extends", w!"extend", w!"acts", w!"act", w!"splits", w!"grows", w!"grow", w!"gives", w!"give",
+  w!"yields", w!"yield", w!"means", w!"denotes", w!"denote", w!"coincides", w!"coincide", w!"agrees", w!"agree", w!"becomes", w!"become", w!"remains", w!"remain",
+  w!"increases", w!"decreases", w!"maps", w!"takes", w!"take", w!"can", w!"cannot", w!"may", w!"must", w!"will", w!"shall", w!"we", w!"let", w!"suppose", w!"assume"]
+
+/-- Whether the words of a heading state something, `\emph{Every} integer is a real number.`: with a verb, or as a statement begins. `Growth of the sequence.`
+is a title. -/
+def statement (title : List PTok) : Bool :=
+  let ws := title.filterMap fun p => match p.tok with | .word w => if p.math then none else some (w.map Lex.lower) | _ => none
+  ws.dropLast.any wHeadingVerbs.contains || (ws.getLast?.any fun w => wHeadingVerbs.contains w && ![w!"maps", w!"means", w!"acts"].contains w) || (ws.head?.any fun w => [w!"every", w!"each", w!"any", w!"no", w!"some", w!"there", w!"it", w!"this", w!"these", w!"not", w!"either",
+    w!"neither", w!"both"].contains w)
+
+/-- Whether the words of a heading assume something, `\emph{Suppose that the number is negative.}`: what follows has the assumption, also in a proof. -/
+def assumes (title : List PTok) : Bool :=
+  title.any fun p => match p.tok with | .word w => !p.math && [w!"assume", w!"suppose", w!"let"].contains (w.map Lex.lower) | _ => false
+
+/-- Whether the emphasis ends before the period, `\emph{Every} integer …`: the closing brace leaves a gap behind a word or a formula. -/
+def endsEarly : List PTok → Bool
+  | a :: b :: r =>
+    let width : Option Nat := match a.tok with | .word w => if a.math then none else some w.length | .mclose => some 1 | _ => none
+    let gap : Nat := match b.tok with | .punct _ => 1 | _ => 2
+    (width.any fun n => a.pos + n + gap ≤ b.pos) || endsEarly (b :: r)
+  | _ => false
+
 /-- A heading of words alone (`\item[\emph{Monotonicity.}]`, `\item\label{i}\emph{Step 1.}`,
 `\emph{Notation.}` at the start of a paragraph), and not that of a case: it is not a
 sentence of the text. In a proof it organizes the proof, as the heading of a paragraph does;
@@ -304,36 +347,190 @@ def wordHeading : List PTok → Bool
     (h == w!"@heading" || h == w!"@paraheading") && !rest.isEmpty &&
         rest.all (fun p => match p.tok with | .word _ | .punct _ | .ref .label _ => true | _ => false) &&
         !(match rest.findSome? (fun p => match p.tok with | .word w => some w | _ => none) with
-          | some w => wCaseWords.contains (w.map Lex.lower)
+          | some w => wCaseWords.contains (w.map Lex.lower) || wRoleWords.contains (w.map Lex.lower)
           | none => true)
   | _ => false
+
+/-- What the emphasised words at the beginning of an item are (`\item \emph{…`, `@heading`). -/
+inductive HeadingUse where
+  /-- A heading. -/
+  | heading
+  /-- The beginning of a sentence. -/
+  | words
+  /-- A title in the list of a sentence (`Then the following hold: \begin{enumerate} \item \emph{Growth.} $n^2\ge n$.`), which is no part of it: what follows. -/
+  | title (rest : List PTok)
+  /-- A formula before an empty line, `\item \emph{$x\ge0$.}`: the condition of what follows, or a claim. It is not read. -/
+  | unclear
+
+/-- The use of the mark `t` of a heading before the tokens `ts`. `\item \emph{Every} integer is a real number.` is a sentence, and so is an item that is emphasised as a
+whole, `\item \emph{$x^2\ge0$.}`, but for the cases of a proof. `inSentence`: the item belongs to the sentence before the list. -/
+def headingUse (isProof inSentence : Bool) (t : PTok) (ts : List PTok) : HeadingUse :=
+  let ends (p : PTok) : Bool := match p.tok with | .begin _ | .finish _ | .par => !p.math | .cmd c => !p.math && c == w!"item" | _ => false
+  let title := ts.takeWhile fun p => p.tok != .punct 46 && !ends p
+  let isCase : Bool := title.findSome? (fun p => match p.tok with | .word w => some (w.map Lex.lower) | _ => none) |>.any fun w => wCaseWords.contains w || wRoleWords.contains w
+  if isCase then .heading else
+  match ts.drop title.length with
+  | dot :: rest =>
+    if dot.tok != .punct 46 then .words else
+    let inWords : Bool := wordHeading (t :: title ++ [dot])
+    let label (p : PTok) : Bool := match p.tok with | .ref .label _ => true | _ => false
+    -- (`none`: at the end of the paragraph)
+    let alone : Option Bool := (rest.dropWhile fun p => label p || p.tok == .par).head?.map ends
+    if inWords then
+      -- (`\item \emph{Strong duality.}`, and nothing behind it, is no heading)
+      if inSentence && alone == some true then .words
+      else if !statement title then (if inSentence && !conditional title then .title (title.filter label ++ rest) else .heading)
+      else if isProof && alone != some true && !endsEarly title then .heading else .words
+    else if endsEarly title || (alone == some true && !isProof) then .words
+    else if alone == none && !isProof then .unclear else .heading
+  | [] => .words
+
+/-- The sentence `toks`, from `start` to `stop` in the source, with what is known where it stands. -/
+def St.keep (s : St) (toks : List PTok) (start stop : Nat) : St :=
+  let c : Context := { s.ctx with items := s.items.filter (· != 0), itemLabels := (s.labels.filter fun l => s.items.contains l.1).map (·.2),
+                                  partLabels := s.parts.getD [], headings := s.ctx.headings ++ s.heads }
+  { s with out := ⟨c, toks, start, stop⟩ :: s.out, cur := [], parts := none, heads := [], title := [] }
+
+/-- At the end of an item, a result or a proof: a heading behind which nothing stands is a sentence, `\item \emph{Strong duality.}`. In a proof it is one if it
+states something. -/
+def St.settle (s : St) : St :=
+  match s.title, s.ctx.kind with
+  | [], _ | _, .text => { s with title := [] }
+  | t :: r, .result _ => { s with heads := s.heads.filter (·.1 < t.pos) }.keep (t :: r) t.pos (((t :: r).getLast?.getD t).pos + 1)
+  | t :: r, .proof => match s.out with
+    | x :: out => if statement (t :: r) then { s with out := { x with toks := t :: r } :: out, heads := [], title := [] } else { s with title := [] }
+    | [] => s
 
 def flush (s : St) : St :=
   match s.cur with
   | [] => s
   | c =>
     let toks := c.reverse
-    -- (formulas that begin a paragraph as a heading does, `\emph{$x\ge0$.}`: only a proof has cases. `\paragraph{Uniqueness.}` in a proof is such a heading)
+    -- (formulas that begin a paragraph as a heading does, `\emph{$x\ge0$.}`: only a proof has cases. `\paragraph{Uniqueness.}` is such a heading)
     let toks := match toks with
       | ⟨.cmd h, p, m⟩ :: r =>
         if h == w!"@paraheading" && s.ctx.kind != .proof && r.any (·.math) then r
-        else if (h == w!"paragraph" || h == w!"subparagraph") && s.ctx.kind == .proof then ⟨.cmd w!"@paraheading", p, m⟩ :: r else toks
+        else if (h == w!"paragraph" || h == w!"subparagraph") && (s.ctx.kind == .proof || (s.ctx.kind != .text && !r.any (·.math))) then ⟨.cmd w!"@paraheading", p, m⟩ :: r else toks
       | _ => toks
     let start := (toks.headD default).pos
     let stop := (c.headD default).pos + 1
-    let keep (toks : List PTok) : St :=
-      let c : Context := { s.ctx with items := s.items.filter (· != 0), itemLabels := (s.labels.filter fun l => s.items.contains l.1).map (·.2),
-                                      partLabels := s.parts.getD [] }
-      { s with out := ⟨c, toks, start, stop⟩ :: s.out, cur := [], parts := none }
+    let keep (toks : List PTok) : St := s.keep toks start stop
     match wordHeading toks, toks with
     | true, t :: r =>
-      -- (the heading of a paragraph, without the label of its item)
-      if s.ctx.kind != .proof then { s with cur := [] }
-      else keep ({ t with tok := .cmd w!"@paraheading" } :: r.filter fun p => match p.tok with
-        | .ref .label _ => false | _ => true)
+      let r := r.filter fun p => match p.tok with | .ref .label _ => false | _ => true
+      -- (what the heading says beside a title)
+      let said : List (Nat × Nat) := match r.head?, r.getLast? with
+        | some a, some b => if conditional r || statement r then [(a.pos, b.pos)] else []
+        | _, _ => []
+      if s.ctx.kind == .proof && !assumes r then { keep ({ t with tok := .cmd w!"@paraheading" } :: r) with heads := said, title := r }
+      -- (`\emph{Every square is nonnegative.}` at the beginning of a paragraph)
+      else if statement r then keep r
+      else { s with cur := [], heads := s.heads ++ said, title := r }
     | _, _ => keep toks
 
 def isLabel (t : PTok) : Bool := match t.tok with | .ref .label _ => true | _ => false
+
+/-- The marks at the end of a proof or a result, `$\Box$`, where they stand alone in a formula (`Lex.wEndMarks` for `\qed`). -/
+def wEndSymbols : List Codes := [w!"Box", w!"square", w!"blacksquare", w!"qed", w!"qedsymbol", w!"diamond", w!"Diamond", w!"triangle", w!"blacktriangle", w!"lozenge",
+  w!"blacklozenge"]
+
+def isEndMark (t : PTok) : Bool := match t.tok with | .cmd n => Lex.wEndMarks.contains n | _ => false
+
+/-- Whether the formula that opens before `ts` is a mark alone at the end of a paragraph, `$\Box$`: the text behind it. `cur`: the tokens of the sentence so far.
+Behind a word it is a symbol of the article (`the operator $\Box$`). -/
+def endSymbol (cur ts : List PTok) : Option (List PTok) :=
+  match ts with
+  | ⟨.cmd n, _, _⟩ :: ⟨.mclose, _, _⟩ :: r =>
+    if !wEndSymbols.contains n || !(cur.head?.all fun p => p.tok == .mclose || p.math) then none else
+    let r := match r with | ⟨.punct 46, _, _⟩ :: r => r | _ => r
+    if r.head?.all (fun p => match p.tok with | .par | .begin _ | .finish _ => true | _ => false) then some r else none
+  | _ => none
+
+/-- The words of a sentence in lower case, without numbers, if it has no formula: `This completes the proof of Theorem~\ref{l}.` -/
+def wordsAlone (ts : List PTok) : Option (List Codes) :=
+  if ts.any (·.math) then none else some (ts.filterMap fun p => match p.tok with | .word w => if w.all Lex.isDigit then none else some (w.map Lex.lower) | _ => none)
+
+/-- The things that a proof proves. -/
+def wProvenThings : List Codes := [w!"theorem", w!"lemma", w!"proposition", w!"corollary", w!"claim", w!"assertion", w!"statement", w!"result"]
+
+/-- `This completes the proof.`, `The proof of the theorem is complete.`: the proof is over. -/
+def endsProof (ts : List PTok) : Bool :=
+  match wordsAlone ts with
+  | none => false
+  | some ws =>
+    let ws := ws.dropWhile [w!"and", w!"now", w!"finally", w!"hence", w!"thus", w!"therefore", w!"so"].contains
+    -- (`the proof`, `the proof of the theorem`; the words behind it)
+    let proof (ws : List Codes) : Option (List Codes) := match ws with
+      | a :: b :: r => if (a == w!"the" || a == w!"our") && b == w!"proof" then
+          match r with
+          | o :: r1 => if o != w!"of" then some r else
+            match r1.dropWhile [w!"the", w!"main", w!"this"].contains with
+            | k :: r2 => if wProvenThings.contains k && k != w!"claim" then some r2 else none
+            | [] => none
+          | [] => some []
+        else none
+      | _ => none
+    match ws with
+    | a :: v :: r =>
+      if (a == w!"this" || a == w!"that" || a == w!"which") && [w!"completes", w!"finishes", w!"concludes", w!"ends"].contains v then proof r == some []
+      else match proof ws with
+        | some [i, c] => i == w!"is" && [w!"complete", w!"completed", w!"finished", w!"done", w!"over"].contains c
+        | some [i, n, c] => i == w!"is" && (n == w!"now" || n == w!"thus" || n == w!"therefore") && [w!"complete", w!"completed", w!"finished"].contains c
+        | _ => false
+    | _ => false
+
+/-- A last sentence of a proof that only says that the theorem is proved: `This completes the proof.`, `This proves the claim.`, `The theorem follows.`, `We are
+done.` The result has to follow from the steps before it. -/
+def saysProved (ts : List PTok) : Bool :=
+  endsProof ts || match wordsAlone ts with
+    | none => false
+    | some ws =>
+      let ws := ws.dropWhile [w!"and", w!"now", w!"finally", w!"hence", w!"thus", w!"therefore", w!"so"].contains
+      match ws with
+      | [a, v, d, k] => (a == w!"this" && [w!"proves", w!"shows", w!"establishes", w!"gives"].contains v && d == w!"the" && wProvenThings.contains k) ||
+          (a == w!"the" && wProvenThings.contains v && d == w!"is" && (k == w!"proved" || k == w!"proven"))
+      | [a, k, v] => (a == w!"the" && wProvenThings.contains k && v == w!"follows") || (a == w!"we" && k == w!"are" && v == w!"done") ||
+          (a == w!"q" && k == w!"e" && v == w!"d")
+      | [q] => q == w!"qed"
+      | _ => false
+
+/-- At the end of a proof: a last sentence that only says that the theorem is proved organizes the proof, as a heading does. -/
+def St.closed (s : St) : St :=
+  match s.out with
+  | x :: out => if s.ctx.kind == .proof && x.ctx.env == s.ctx.env && saysProved x.toks then
+      { s with out := { x with toks := ⟨.cmd w!"@paraheading", x.start, false⟩ :: x.toks.filter fun p => match p.tok with | .word _ | .punct _ => true | _ => false } :: out }
+    else s
+  | [] => s
+
+/-- The end of a proof that has no environment. -/
+def St.endHand (s : St) : St := { (flush s).settle.closed with ctx := { sec := s.sec }, items := [], heads := [] }
+
+/-- A sentence is complete: `This completes the proof.` ends a proof that has no environment. -/
+def St.over (s : St) : St := if s.handProof && (s.out.head?.any fun x => endsProof x.toks) then s.endHand else s
+
+/-- Whether a sentence begins with the heading of a result that has no environment, `\textbf{Theorem 2.}`, `{\bf Lemma 3 (Growth).}`: a proof behind it is not
+that of the last environment. -/
+def handResult (ts : List PTok) : Bool :=
+  match (match ts with | ⟨.cmd _, _, _⟩ :: r => r | _ => ts) with
+  | ⟨.word w, _, false⟩ :: r =>
+    [w!"Theorem", w!"Lemma", w!"Proposition", w!"Corollary", w!"Claim", w!"THEOREM", w!"LEMMA", w!"PROPOSITION", w!"COROLLARY", w!"CLAIM"].contains w &&
+    -- (`2`, `2.1`, `A`)
+    let number (p : PTok) : Bool := match p.tok with | .word n => n.all Lex.isDigit || (n.length == 1 && n.all isUpper) | _ => false
+    let behind : List PTok := match r with
+      | a :: d :: b :: r' => if number a && d.tok == Tok.punct 46 && number b then r' else if number a then d :: b :: r' else r
+      | a :: r' => if number a then r' else r
+      | [] => []
+    -- (`Lemma 3 (Growth).`, `Lemma 3 (Growth) Let …`, not `Lemma 3 (b) shows …`)
+    let stops (p : PTok) : Bool := p.tok == Tok.punct 46 || p.tok == Tok.punct 58
+    behind.head?.any fun (p : PTok) => stops p || (p.tok == Tok.punct 40 && ((behind.dropWhile fun (q : PTok) => q.tok != Tok.punct 41).drop 1).head?.any fun (q : PTok) =>
+      stops q || match q.tok with | .word (c :: _) => isUpper c | _ => false)
+  | _ => false
+
+/-- Before the heading of a result that has no environment. -/
+def St.byHand (s : St) : St := { (if s.handProof then s.endHand else s) with lastResult := [] }
+
+/-- Whether such a heading may stand here. -/
+def St.free (s : St) : Bool := s.cur.isEmpty && (s.ctx.kind == .text || s.handProof)
 
 /-- The label `l` in an item: it names the item, also the sentences of it that stand before the label (`\item $x^2\ge0$. \label{i}`). -/
 def St.label (s : St) (l : Codes) : St :=
@@ -384,7 +581,18 @@ def go : Nat → List PTok → St → St
     else
     match t.tok with
     | .begin e =>
-      if e == w!"center" && centered (s.ctx.kind == .text) ts then go f ts s
+      if e == w!"@proofhand" then
+        -- (in a result or a proof, the heading of a part of it)
+        if s.ctx.kind != .text && !s.secProof then go f ts s else
+        let s := if s.handProof then s.endHand else flush s
+        let title := ts.takeWhile (·.tok != .finish w!"@proofhand")
+        let (target, titled) := match proofTarget s.resultLabels title with
+          | [] => (s.nextProved, !s.secTarget.isEmpty && s.proved)
+          | l => (l, true)
+        let n := s.envCount + 1
+        let c : Context := { kind := .proof, env := n, label := handProofLabel, proves := target, sec := s.sec, titled, headings := (headingPlace title ts).toList }
+        go f (ts.drop (title.length + 1)) { s with ctx := c, envCount := n, proved := s.proved || target == s.lastResult, heads := [], items := [] }
+      else if e == w!"center" && centered (s.ctx.kind == .text) ts then go f ts s
       else if wSkipEnvs.contains e then go f ts { flush s with skipDepth := 1 }
       else if wResults.contains e || e == wNotion then
         let s := flush s
@@ -396,16 +604,16 @@ def go : Nat → List PTok → St → St
         let isNotion : Bool := e == wNotion
         let name : Codes := if isNotion then w!"definition" else e
         let again := !lab.isEmpty && s.resultLabels.contains lab
-        let c : Context := { kind := .result name, env := n, label := lab, sec := s.sec, quoted, notions := isNotion, again, heading := headingPlace title ts }
+        let c : Context := { kind := .result name, env := n, label := lab, sec := s.sec, quoted, notions := isNotion, again, headings := (headingPlace title ts).toList }
         -- (a proof after it proves this result, also where the result has no label)
         let labels := if lab.isEmpty then s.resultLabels else lab :: s.resultLabels
-        go f rest { s with ctx := c, envCount := n, lastResult := c.key, resultLabels := labels,
+        go f rest { s with ctx := c, envCount := n, lastResult := c.key, resultLabels := labels, heads := [],
                            proved := s.proved && !wProved.contains name }
       else if e == wAssumption && s.ctx.kind == .text then
         let s := flush s
         let (title, rest) := skipTitle ts
         let (lab, rest) := labelOf rest
-        go f rest { s with ctx := { sec := s.sec, label := lab, heading := headingPlace title ts } }
+        go f rest { s with ctx := { sec := s.sec, label := lab, headings := (headingPlace title ts).toList }, heads := [] }
       else if e == w!"@proofsec" then
         let s := flush s
         let (target, rest, titled) := match ts with
@@ -421,8 +629,8 @@ def go : Nat → List PTok → St → St
           | [] => (s.nextProved, !s.secTarget.isEmpty && s.proved)
           | l => (l, true)
         let n := s.envCount + 1
-        let c : Context := { kind := .proof, env := n, proves := target, sec := s.sec, titled, heading := headingPlace title ts }
-        go f rest { s with ctx := c, envCount := n, proved := s.proved || target == s.lastResult }
+        let c : Context := { kind := .proof, env := n, proves := target, sec := s.sec, titled, headings := (headingPlace title ts).toList }
+        go f rest { s with ctx := c, envCount := n, proved := s.proved || target == s.lastResult, heads := [] }
       else if Lex.wDisplayEnvs.contains e then
         -- the display joins the current sentence; a final period ends it
         match displayEnd e ts 0 with
@@ -430,6 +638,9 @@ def go : Nat → List PTok → St → St
           let body := ts.take i
           let closer := ts[i]?.getD default
           let rest := ts.drop (i + 1)
+          -- (`x>1.\qedhere`)
+          let marked : Bool := body.any isEndMark
+          let body := if marked then body.filter (!isEndMark ·) else body
           let last := body.reverse.find? (fun p => match p.tok with
             | .finish _ | .rbrace | .csym 92 | .ref .label _ => false | _ => true)
           -- (also the period of `\text{otherwise.}` in the last row of a `cases`)
@@ -439,6 +650,7 @@ def go : Nat → List PTok → St → St
           let drawing : Bool := body.all fun p => match p.tok with
             | .ref .label _ | .msym 46 | .msym 44 | .punct 46 | .punct 44 => true | _ => false
           let s := if drawing then s else { s with cur := closer :: (body.reverse ++ (t :: s.cur)) }
+          if marked && s.handProof then go f rest s.endHand else
           if ends && !s.tfae then go f rest (flush s) else go f rest s
         | none => go f ts { s with cur := t :: s.cur }
       else if Lex.wListEnvs.contains e && (tfaeIntro s.cur || listIntro (dropColon s.cur)) then
@@ -447,16 +659,27 @@ def go : Nat → List PTok → St → St
       else if Lex.wListEnvs.contains e then go f ts { flush s with items := 0 :: s.items }
       else go f ts (flush s)
     | .finish e =>
+      if e == w!"@proofhand" then go f ts s else
       if s.tfae && Lex.wListEnvs.contains e then
         go f ts { flush { s with cur := t :: s.cur } with tfae := false }
       else if wResults.contains e || e == w!"proof" || e == wNotion || (e == wAssumption && s.ctx.kind == .text) then
         let c : Context := { sec := s.sec }
-        go f ts { flush s with ctx := c, items := [] }
-      else if Lex.wListEnvs.contains e then go f ts { flush s with items := s.items.drop 1 }
+        go f ts { (flush s).settle.closed with ctx := c, items := [], heads := [] }
+      else if Lex.wListEnvs.contains e then go f ts { (flush s).settle with items := s.items.drop 1, heads := [] }
       else if e == w!"center" then go f ts s
       else go f ts (flush s)
     | .par => if s.tfae then go f ts s else go f ts (flush s)
+    | .mopen =>
+      match (if s.tfae then none else endSymbol s.cur ts) with
+      | some rest => go f rest (if s.handProof then s.endHand else s)
+      | none => go f ts { s with cur := t :: s.cur }
     | .cmd n =>
+      -- (`\qed`, `\qed.`)
+      if Lex.wEndMarks.contains n then
+        let rest := match ts with | ⟨.punct 46, _, _⟩ :: r => if s.cur.isEmpty then r else ts | _ => ts
+        if s.handProof && !s.tfae then go f (match rest with | ⟨.punct 46, _, _⟩ :: r => r | _ => rest) s.endHand else go f rest s
+      -- (`\hfill\rule{2mm}{2mm}`)
+      else if n == w!"rule" && s.handProof then go f (ts.dropWhile fun p => match p.tok with | .word _ | .punct _ => true | _ => false) s.endHand else
       let s := if s.secTarget.isEmpty || !([w!"section", w!"section*", w!"subsection", w!"subsubsection", w!"paragraph", w!"appendix"].contains n)
         then s else { s with secTarget := [] }
       if n == w!"section" || n == w!"section*" then
@@ -467,20 +690,30 @@ def go : Nat → List PTok → St → St
         go f ts { flush s with ctx := c }
       else if s.tfae && n == w!"item" then go f ts { s with cur := t :: s.cur, parts := s.parts.map (· ++ [[]]) }
       else if n == w!"item" then
-        let s := flush s
+        let s := (flush s).settle
         -- (an item of a list the segmenter knows: only its end is seen)
         if s.items.isEmpty then go f ts s
-        else go f ts { s with items := (s.itemCount + 1) :: s.items.drop 1, itemCount := s.itemCount + 1 }
+        else go f ts { s with items := (s.itemCount + 1) :: s.items.drop 1, itemCount := s.itemCount + 1, heads := [] }
+      -- (`\item \emph{…`)
+      else if n == w!"@heading" then
+        match headingUse (s.ctx.kind == .proof) s.tfae t ts with
+        | .heading => go f ts { s with cur := t :: s.cur }
+        | .words => go f ts s
+        | .title rest => go f rest s
+        | .unclear => go f ts { s with cur := t :: t :: s.cur }
       else if n == w!"subsection" || n == w!"subsubsection" || n == w!"appendix" then
         go f ts (flush s)
+      -- (`{\bf Theorem 2.} …`)
+      else if s.free && handResult (t :: ts) then go f ts { s.byHand with cur := [t] }
       else go f ts { s with cur := t :: s.cur }
+    | .word _ => if s.free && handResult (t :: ts) then go f ts { s.byHand with cur := [t] } else go f ts { s with cur := t :: s.cur }
     | .mclose =>
       match s.cur with
       | dot :: rest =>
         if dot.tok == .msym 46 && !s.tfae && endsAfter (if s.items.isEmpty then ts else ts.dropWhile isLabel) &&
             !(rest.head?.any fun p => p.tok == .msym 46) then
           let period := { t with tok := Tok.punct 46, math := false }
-          go f ts (flush { s with cur := period :: t :: rest })
+          go f ts (flush { s with cur := period :: t :: rest }).over
         else go f ts { s with cur := t :: s.cur }
       | [] => go f ts { s with cur := [t] }
     | .punct 46 =>
@@ -488,7 +721,7 @@ def go : Nat → List PTok → St → St
         go f ts { s with cur := { t with tok := .punct 58 } :: s.cur }
       else if !t.math && !s.tfae && endsAfter (if s.items.isEmpty then ts else ts.dropWhile isLabel) && !abbrevBefore s.cur &&
           !abbrevAndFormula s.cur ts && !followingIntro s.cur then
-        go f ts (flush { s with cur := t :: s.cur })
+        go f ts (flush { s with cur := t :: s.cur }).over
       else go f ts { s with cur := t :: s.cur }
     -- (a question ends as a sentence does. No form reads one: it claims nothing)
     | .punct 63 =>
