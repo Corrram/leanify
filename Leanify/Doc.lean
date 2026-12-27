@@ -13506,13 +13506,14 @@ def noNumberLeft (counts : Bool × (Int × Nat) × Bool → Bool) : Nat → Nat 
     | none => noNumberLeft counts f n bs b
   | _, _, _, _ => none
 
-/-- Whether two conditions in front of a claim deny each other (`denies`): `$x<y$` and `$y<x$`. `hs`: the conditions before those of `t`, in the scope of `t`. -/
+/-- Whether two conditions in front of a claim deny each other (`denies`): `$x<y$` and `$y<x$`, `$x\in A$` and `$x\notin A$`. `hs`: the conditions before those of `t`, in the scope
+of `t`. -/
 def deniedLeft : Nat → List Tm → Tm → Bool
   | 0, _, _ => false
   | f + 1, hs, .all _ b => deniedLeft f (hs.map (shift 1 0)) b
   | f + 1, hs, .imp h b =>
     let hs := hs ++ Tm.conjuncts (betaDeep 16 h)
-    hs.any (fun t => hs.any (denies t)) || deniedLeft f hs b
+    hs.any (fun t => hs.any (denies t) || match t with | .not p => (Tm.conjuncts p).all hs.contains | _ => false) || deniedLeft f hs b
   | _, _, _ => false
 
 /-- Whether a range inside of a term leaves no number, `for $x<0$ and $x>1$` in a definition or in a condition of a claim. `front`: the quantifiers and conditions in front of a claim are left
@@ -32595,6 +32596,8 @@ def compileAttempt (useFixed : Bool) (envs : List (Codes × Nat)) (c : CState) (
     | .ok none => (asWritten, st0)
     | .ok (some ts) => (ts, st0)
     | .error msg => (asWritten, { st0 with pendingFinding := some msg })
+  -- (`For every integer $n\ge1$ we have …, and … for $n\ge2$`: the second range, and the noun)
+  let asWritten := if made || st0.pendingFinding.isSome || !(asWritten.any fun t => t.tok == .word w!"for") then asWritten else Natural.rangeAgain asWritten
   -- (`There is no real number $x$ with $x^2=a$ for $a<0$.` about a number `a`)
   let asWritten := if made || !(asWritten.any fun t => t.tok == .word w!"for") then asWritten else
     Natural.conditionOutside (avoidVars ++ renew.map fun (x : Codes × Bool) => x.1) asWritten (Marks.ownNames avoidVars [])
@@ -36181,7 +36184,7 @@ end BodyMacros
 structure Added where
   claims : List (Tm × Role × Bool)
   globs : List (Ty × List (Option Tm) × Option Tm)
-  letters : List (Ty × Option Tm)
+  letters : List (Codes × Ty × Option Tm)
   hyps : List (List Tm)
   others : List Nat
   deriving DecidableEq
@@ -36192,10 +36195,17 @@ def addedBy (c r : CState) (s : Sentence) : Added :=
   let n := c.st.globs.length
   { claims := (r.st.claims.drop c.st.claims.length).map fun k => (k.body, k.role, k.refuted)
     globs := (r.st.globs.zipIdx.drop n).map fun (g, i) => (g.ty, g.doms, r.st.values[i]?)
-    letters := r.st.envBinders.map fun b => (b.ty, b.pred)
+    letters := r.st.envBinders.map fun b => (b.name, b.ty, b.pred)
     hyps := (r.st.envHyps.filter fun h => c.idx ≤ h.sent).map fun h =>
       match ((Compile.statedTerms here [h.clause]).run.run r.st).1 with | .ok ts => ts | .error _ => []
     others := [r.st.templates.length, r.st.symMacros.length, r.st.nouns.length, r.st.preds.length, r.st.notions.length, r.st.letters.length] }
+
+/-- Whether a shorter sentence, which adds `b`, adds all that the sentence adds: the same claims and definitions, its letters and its hypotheses. A phrase in
+front keeps its letter for the next sentences (`For every real number $x$, $x^2\ge0$.`), and behind `that is` it does not: so `b` can have further letters,
+but none of the letters `old` that were in force before. -/
+def Added.isIn (old : List Codes) (a b : Added) : Bool :=
+  a.claims == b.claims && a.globs == b.globs && a.letters.all b.letters.contains && a.hyps.all b.hyps.contains &&
+  (b.letters.all fun l => a.letters.contains l || !old.contains l.1) && (a.others.zip b.others).all fun x => x.1 ≤ x.2
 
 /-- Places in the source in their order, joined where they meet. -/
 def joinPlaces (ps : List (Nat × Nat)) : List (Nat × Nat) :=
@@ -36214,9 +36224,10 @@ def passedOver (envs : List (Codes × Nat)) (c r : CState) (s : Sentence) : List
   if new == addedBy c { c with idx := c.idx + 1 } s then ([], []) else
   let known := (r.st.claims.drop c.st.claims.length).flatMap (·.cites)
   let ending := s.toks.drop (Flex.sentenceBody s.toks).length
+  let old := c.st.envBinders.map (·.name)
   let same (w : List Natural.Items) : Bool :=
     let r' := w.foldl (fun c is => compileOne envs c { s with toks := Natural.flat is ++ ending }) c
-    (r'.outcomesRev.take w.length).all (fun o => match o with | .compiled _ _ => true | _ => false) && addedBy c r' s == new
+    (r'.outcomesRev.take w.length).all (fun o => match o with | .compiled _ _ => true | _ => false) && new.isIn old (addedBy c r' s)
   let found := tried.filterMap fun ps => ps.find? fun p =>
     (p.listed || p.cites.any fun l => !known.contains l) && same p.without && !p.alone.any fun w => same [w]
   (joinPlaces ((found.filter (·.listed)).map fun p => (p.start, p.stop)), (found.flatMap (·.cites)).eraseDups)
