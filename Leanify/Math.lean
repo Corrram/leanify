@@ -98,6 +98,16 @@ inductive MTok where
   | begin (e : Codes) | finish (e : Codes)
   deriving DecidableEq, Repr, Lean.ToExpr, Inhabited
 
+/-- A formula `x` as one factor. `x(y+1)` is an application or a product, which the parser does
+not know, and the exponent of `x(y+1)^2` is the bracket's where it is a product. In `(x(y+1))^2`
+and `\sqrt{x(y+1)}` it is of the whole: the marker `@paren` says so. -/
+def Math.asFactor : MT → MT
+  -- (`(n(n+1)!)^2`, beside `n(n+1)!^2`)
+  | x@(.app (.id [64, 102, 97, 99, 116, 111, 114, 105, 97, 108]) [.app _ [_]]) => .app (.id w!"@paren") [x]
+  | x@(.app (.id (64 :: _)) _) => x
+  | x@(.app _ [_]) => .app (.id w!"@paren") [x]
+  | x => x
+
 namespace MT
 
 /-- Whether a symbol with the subscript `i` is the letter `v`, one with a numeral as subscript (`x_0`). -/
@@ -107,17 +117,22 @@ def isWithNumeral (v : Codes) (b i : MT) : Bool :=
   | _, _ => false
 
 /-- Replace the variable `v` by `k` (for the terms of a sum with numeral bounds).
-Binders of `v` (an integral or image over `v`, a sum over `v`) are left alone. -/
+Binders of `v` (an integral or image over `v`, a sum over `v`) are left alone. The exponent of `v^2` and the sign of `v!` are of all of `k`. -/
 def substId (v : Codes) (k : MT) : Nat → MT → MT
   | 0, m => m
   | f + 1, m =>
     let go := substId v k f
+    let whole (x : MT) : MT := match x with
+      | .id n => if n == v then Math.asFactor k else x
+      | .sub b i => if isWithNumeral v b i then Math.asFactor k else go x
+      | _ => go x
     match m with
     | .id n => if n == v then k else .id n
     | .num n => .num n
     | .sub b i => if isWithNumeral v b i then k else .sub (go b) (go i)
-    | .sup b e => .sup (go b) (go e)
+    | .sup b e => .sup (whole b) (go e)
     | .hat x => .hat (go x)
+    | .app (.id [64, 102, 97, 99, 116, 111, 114, 105, 97, 108]) [x] => .app (.id w!"@factorial") [whole x]
     | .app g args => .app (go g) (args.map go)
     | .add x y => .add (go x) (go y)
     | .minus x y => .minus (go x) (go y)
@@ -1098,22 +1113,23 @@ def topCommas : Nat → Int → List MTok → List MTok → List (List MTok) →
 name that no article writes (a command of LaTeX has no `@`). -/
 def intervalVar : Codes := (("\\@i").toList).map Char.toNat
 
-/-- A formula `x` as one factor. `x(y+1)` is an application or a product, which the parser does
-not know, and the exponent of `x(y+1)^2` is the bracket's where it is a product. In `(x(y+1))^2`
-and `\sqrt{x(y+1)}` it is of the whole: the marker `@paren` says so. -/
-def asFactor : MT → MT
-  -- (`(n(n+1)!)^2`, beside `n(n+1)!^2`)
-  | x@(.app (.id [64, 102, 97, 99, 116, 111, 114, 105, 97, 108]) [.app _ [_]]) => .app (.id w!"@paren") [x]
-  | x@(.app (.id (64 :: _)) _) => x
-  | x@(.app _ [_]) => .app (.id w!"@paren") [x]
-  | x => x
-
 /-- A formula `x` in parentheses or braces before the tokens `rest`: one factor (`asFactor`) for
 an exponent or a factorial that follows. -/
 def bracketed (x : MT) (rest : List MTok) : MT :=
   match rest with
   | .sym 94 :: _ | .sym 33 :: _ => asFactor x
   | _ => x
+
+/-- Whether one pair of parentheses holds all of these tokens: `(x(y+1))`. -/
+def inOnePair (ts : List MTok) : Bool :=
+  let rec go : Nat → List MTok → Bool
+    | _, [] => false
+    | d, t :: rest =>
+      match t with
+      | .lb | .setl | .sym 40 | .sym 91 | .begin _ => go (d + 1) rest
+      | .rb | .setr | .sym 41 | .sym 93 | .finish _ => if d ≤ 1 then rest.isEmpty else go (d - 1) rest
+      | _ => go d rest
+  ts.head? == some (.sym 40) && go 0 ts
 
 /-! ### Terms with an ellipsis
 
@@ -1702,7 +1718,8 @@ def run : Nat → Mode → List MTok → R
     | .lb :: rest => do
       let (x, r1) ← run f .top rest
       let r2 ← expect .rb r1
-      some (x, r2)
+      -- (`{(x(y+1))}^2`: the exponent is of what the parentheses hold, as without the braces)
+      some (if inOnePair (rest.take (rest.length - r1.length)) then bracketed x r2 else x, r2)
     | .setl :: rest =>
       setBuilder f rest <|>
       (do

@@ -587,6 +587,8 @@ structure St where
   envBinders : List BindInfo := []
   /-- The binders of the present sentence before the noun phrase that is read. -/
   newBinders : List BindInfo := []
+  /-- The conditions under which the clause stands that is being read: `$p$ is a prime` for the claim of `If $p$ is a prime and $a$ is an integer, then …`. -/
+  under : List Clause := []
   /-- The binders of `envBinders` that a claim opened (`For every $y\ge0$ with $h(y)=1$, …`):
   a later sentence has them only where it names their variable, not because their condition
   is about a variable that it names. -/
@@ -5162,8 +5164,8 @@ def phraseWords (p : Phrase) : List Codes := p.filterMap fun i => match i with
 /-- Whether the term names the variable `loc j`. -/
 def namesLoc (j : Nat) (t : Tm) : Bool := Tm.subst (.num 0) j t != Tm.subst (.num 1) j t
 
-/-- Whether an assumption of the result may say of the letter more than how large it is (one in words may). -/
-def saysMore (n : Codes) (h : Hyp) : Bool := match h.clause with
+/-- Whether an assumption may say of the letter more than how large it is (one in words may). -/
+def saysMore (n : Codes) : Clause → Bool
   | .fact (.chain x rs) => !(rs.all fun (r, _) => r matches .lt | .le | .gt | .ge | .ne) && mentionsLetter n 64 (.chain x rs)
   | .fact m => mentionsLetter n 64 m
   | _ => true
@@ -5175,7 +5177,7 @@ def realByText (st : St) (n : Codes) : Bool :=
   match bs.findIdx? (·.name == n) with
   | none => false
   | some k =>
-    ((bs[k]?).any fun (b : BindInfo) => b.ty == .real) && !st.envHyps.any (saysMore n) &&
+    ((bs[k]?).any fun (b : BindInfo) => b.ty == .real) && !st.envHyps.any (saysMore n ·.clause) && !st.under.any (saysMore n) &&
       (List.range (k + 1)).all fun (j : Nat) => match (bs[j]?).bind (·.pred) with
         | none => true
         | some (.lam _ _ p) => (Tm.conjuncts p).all fun c => match c with

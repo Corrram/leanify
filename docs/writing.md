@@ -204,7 +204,7 @@ for the rest of the article (`tests/Vocabulary/article.tex` uses each form):
 | `We write $a\sim b$ if $|a-b|\le1$.` | a relation, read the same way |
 | `We write $a\to b$ for $\max\{b-a,0\}$.`, `We write $a\sim b$ for $a+2b$.` | a sign is a relation only where the article explains it by a statement, as in the row before. If it stands for a number or a set, it is an operation, also if it is an arrow or looks like a relation: `1\to3=2` is `\max\{3-1,0\}=2`, and the rules of `\star` below hold for it. The arrow of `$f\colon X\to Y$` stays the arrow of a map. Only signs that stand for a statement can be chained (`1\sim2\sim3`) |
 | `We write $r_k$ for $R(C^{\ast k})$.`, `We write $x^+$ for $\max\{x,0\}$.` | an argument in a subscript or a superscript is one symbol or one group, as in TeX: `r_k^{1/k}` is `r_k` to the power `1/k`, and `r_{k+1}` has the argument `k+1`. Braces around one symbol make no difference: `r_{k}` is `r_k`. An argument before a script is the symbol or group before it, with the scripts the notation does not use: `x_1^+` is `\max\{x_1,0\}`. A letter on the right that is not an argument (`C`) is the one of the sentence that uses the notation. If the article has introduced a `C` before the notation and a result introduces another one, the notation is about the new one if the statement names it nowhere else and says as much of it as the text says of the first one: the words of `For every copula $C$, we have $r_2\le r_1^2$.` would say nothing otherwise. The results after this one are read in the same way. In all other cases there is a finding |
-| `We write $a_n$ for $2n+1$.`, then `a_3`, `a_{n+1}` | an argument is one factor of the formula that it is put into: `2\cdot3+1`, `2(n+1)+1` |
+| `We write $a_n$ for $2n+1$.`, then `a_3`, `a_{n+1}` | an argument is one factor of the formula that it is put into: `2\cdot3+1`, `2(n+1)+1`. What the notation stands for is one factor too: after `We write $p_n$ for $n(n+1)$.` the formula `p_n^2` is `(n(n+1))^2`, and `p_n!` is `(n(n+1))!` |
 | `We write $x\star y$ for $\min\{x,y\}$.` | a sign between two terms, each of them one symbol, one group or the value of a function: `x\star y^2` is `x\star(y^2)`, and `f(x)\star y` is `(f(x))\star y`. Nothing says how strongly a new sign binds. So the formula is **not read** where a product stands beside the sign without parentheses (`2x\star y`, `2\cdot2\star3`), nor beside a sum (`x\star y+1`), a minus sign (`-x\star y`), a quotient with a slash, a function without parentheses (`\sin x\star y`), or a second sign of this kind: write `(2x)\star y` or `2(x\star y)`. A sign that binds less than a product everywhere does so with a new meaning too: `2x\oplus y` is `(2x)\oplus y`, and it is the same for `\cup`, `\cap`, `\setminus`, `\wedge`, `\vee`, `\sqcup`, `\sqcap` and `\bmod` |
 | `We write $\bar x$ for $1-x$.` | an accent belongs to the symbol or the group below it, with the index and the primes: `\bar x_1` is `1-x_1`. An exponent belongs to the whole: `\bar x^2` is `(1-x)^2`, as it is typeset |
 | `We write $d(n)$ for $n^2+n$.`, then in a result `Let $d$ be an integer. Then $d(d+1)$ is even.` | a letter that the result or the sentence introduces is this letter, and no notation: `d(d+1)` is a product. If a condition names it and does not say by a noun what it is (`If $d>0$, then $d(d+1)>0$.`), the sentence is not read: write `If $d$ is a positive integer, …`, or use another letter |
@@ -12906,13 +12906,14 @@ for every positive integer $n$.` at the end of an induction is a claim about eve
 | a later sentence, `Then $x>0$.`, after a phrase in front of such a claim | refused: `x` may be either. Say what `x` is in this sentence, or use another letter |
 
 A bound after `every` ends the bounds that the introduction of the letter states, and the letter
-keeps its kind. After `Let $x>1$.`, `Let $x\in(1,2)$.` or `Let $x$ be a real number with $x^3>1$.`,
-the sentence `For every $x>0$ we have $x^2>0$.` is about every real number `$x>0$`, and after
-`Let $n$ be a positive integer.`, `For every $n\ge0$ we have $n+1>0$.` is about every integer
-`$n\ge0$`. A bound behind the statement has the same meaning: `We have $x^2>0$ for all $x>0$.` If the
-introduction says more than bounds (`Let $x\in A$.`, `Let $n>3$ be an odd integer.`), the words do not
-say whether this still holds, and the sentence is refused: write `For every real number $x>0$ …`. So
-it is with a letter of the running text. Without `every`, `For $x>2$ we have …` adds a condition.
+keeps its kind. After `Let $x>1$.`, `Let $x\in(1,2)$.`, `Let $x$ be a real number in $(1,2)$.` or
+`Let $x$ be a real number with $x^3>1$.`, the sentence `For every $x>0$ we have $x^2>0$.` is about
+every real number `$x>0$`, and after `Let $n$ be a positive integer.`, `For every $n\ge0$ we have
+$n+1>0$.` is about every integer `$n\ge0$`. A bound behind the statement has the same meaning: `We have
+$x^2>0$ for all $x>0$.` If the introduction says more than bounds (`Let $x\in A$.`,
+`Let $n\in\{1,2,3\}$.`, `Let $n>3$ be an odd integer.`), the words do not say whether this still holds,
+and the sentence is refused: write `For every real number $x>0$ …`. So it is with a letter of the
+running text. Without `every`, `For $x>2$ we have …` adds a condition.
 
 A bound after `every` is a condition too where another letter of the sentence is described with the
 letter. After `Let $a>0$. Let $b>a$.`, the sentence `For every $a>1$ we have $b>1$.` means `If $a>1$,
@@ -13202,10 +13203,13 @@ A word that such a sentence names and that the vocabulary has is read with the m
 vocabulary. The check lists these words as well (`readFromVocabulary` in its JSON). Compare the
 two meanings, or write the definition in words that are read. Where the sentence is about numbers,
 functions, sets or sequences (`A function is called \emph{increasing} if larger arguments have
-larger values.`), or says
+larger values.`, `We say that $(a_n)$ \emph{converges} to $a$ if …`), or says
 that the word has a meaning of its own in the article (`Throughout, an integer is called \emph{even}
 if …`, `A graph is called \emph{regular} if it is strongly regular and …`), the later sentences
 with the word are refused ([Letters that nothing introduces](#letters-that-nothing-introduces)).
+Before a noun for other objects the word keeps its usual meaning: `a positive integer`, where the
+sentence says which functions are positive. A sentence that only repeats the usual meaning can
+stand in the running text and begin with `Recall that`: it then changes nothing.
 
 ### Notions that the article does not define
 
