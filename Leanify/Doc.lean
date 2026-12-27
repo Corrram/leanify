@@ -29402,7 +29402,7 @@ def compileAttempt (useFixed : Bool) (envs : List (Codes × Nat)) (c : CState) (
           let known : Bool := (e.code == E.noun && (let ws := (e.detail.splitOn 32).filter (!·.isEmpty)
             let own := ws.takeWhile fun w => ![w!"with", w!"such", w!"satisfying", w!"where"].contains w
             own.length < ws.length && own.getLast?.any Natural.structureNouns.contains)) ||
-            (e.code == E.nounWords && (Natural.definingEquations (Natural.items (Flex.sentenceBody asWritten))).isSome)
+            (e.code == E.noun && (Natural.definingEquations (Natural.items (Flex.sentenceBody asWritten))).isSome)
           tryCatch (runOwn v) fun e' => if e'.code == E.stop then do set st; throw e' else
             following rest (if (e.code == E.prose && says e') || (e'.isFinding && ((e.code == E.unsupported && e.detail.isEmpty) || known)) then e' else e)
       following

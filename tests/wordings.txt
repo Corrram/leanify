@@ -3451,6 +3451,33 @@ Let $a$ be a real number and let $A$ and $S$ be sets of real numbers. For every 
 Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. For $0<v<1$ we have $f(v)\ge0$, and $f$ is nonincreasing on $(0,1)$, with $f(v)=1$ for $v\le\frac12$.
 ~ Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. For $0<v<1$ we have $f(v)\ge0$. For $v\le\frac12$, $f$ is nonincreasing on $(0,1)$ and $f(v)=1$.
 
+Let $x>0$. Then $x^3>0$, with $x^3\ge1$ if $x\ge1$.
+= Let $x>0$. Then $x^3>0$. If $x\ge1$, then $x^3\ge1$.
+
+Let $0<v<1$. Then $v^2<1$, with $v^2\ge\frac14$ for $v\ge\frac12$.
+= Let $0<v<1$. Then $v^2<1$. If $v\ge\frac12$, then $v^2\ge\frac14$.
+
+Let $a$ be a real number. If $a>0$, then $a^3>0$, with $a^3\ge1$ if $a\ge1$.
+= Let $a$ be a real number. If $a>0$, then $a^3>0$. Suppose that $a>0$. If $a\ge1$, then $a^3\ge1$.
+
+Let $n$ be an integer. Then $n^2\ge n$, with $n^2=n$ if and only if $n=0$ or $n=1$.
+= Let $n$ be an integer. Then $n^2\ge n$. Then $n^2=n$ if and only if $n=0$ or $n=1$.
+
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Then $f(x)\to1$ as $x\to\infty$, with $f(x)\ge1$ for $x\ge1$.
+= Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Then $f(x)\to1$ as $x\to\infty$. Then $f(x)\ge1$ for all $x\ge1$.
+
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Then $\sup_{x\in\mathbb{R}}f(x)=1$, with $f(x)=1$ for some $x$.
+= Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Then $\sup_{x\in\mathbb{R}}f(x)=1$. Then $f(x)=1$ for some $x$.
+
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Then $\lim_{x\to\infty}f(x)=1$, with $f(x)\le1$ and $f(x)\ge0$ for $x\ge1$.
+= Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Then $\lim_{x\to\infty}f(x)=1$. Then for all $x\ge1$ we have $f(x)\le1$ and $f(x)\ge0$.
+
+We have $x^2\ge0$, with $x^2\ge1$ for $x\ge1$.
+! the words do not say whether it is about this statement as well
+
+Let $a$ be a real number. Then $a^3\ge1$ if $a\ge1$, with $a^3\ge8$ if $a\ge2$.
+! may stand under the condition before the comma or not
+
 Let $a$, $b$, $c$ and $d$ be real numbers. Then $a>1$ and $b$ is positive if and only if $c$ is negative.
 ! the equivalence may be about the last statement alone or about both
 
