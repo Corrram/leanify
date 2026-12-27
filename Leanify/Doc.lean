@@ -4555,8 +4555,8 @@ def knownHead (V : Vocab) (own : List (List Codes × Nat)) (ws : List Codes) :
 
 /-- The finding for a phrase that was not read as a noun phrase. If its noun is known,
 the noun is not what stopped the sentence: the finding says which words were read and
-which were not. -/
-def nounFinding (V : Vocab) (own : List (List Codes × Nat)) (e : Err) : Err :=
+which were not. `wrote`: the words of the sentence. -/
+def nounFinding (V : Vocab) (own : List (List Codes × Nat)) (wrote : List Codes) (e : Err) : Err :=
   let ws := (e.detail.splitOn 32).filter (!·.isEmpty)
   -- (the names of the types of the vocabulary are nouns too: `group`, `topological spaces`)
   let types : List (List Codes × Nat) := V.tycons.flatMap fun c => [(c.name.splitOn 32, 0), ((c.name ++ [115]).splitOn 32, 0)]
@@ -4569,17 +4569,24 @@ def nounFinding (V : Vocab) (own : List (List Codes × Nat)) (e : Err) : Err :=
   if let some h := ofTypes then
     ⟨E.nounWords, quoted h ++ w!" is said in a structure that the text introduces: say before it what the structure is, in a sentence that is read (Let $R$ be a ring.)"⟩
   else if head.isEmpty then
-    -- (`the rank of $x$` of a number: the vocabulary has the words of other objects)
-    match V.notions.filter fun n => Notation.hasSlots n.name && Elab.saidWords n.name == e.detail with
+    -- (`the rank of $x$` of a number: the vocabulary has the words of other objects. Not for `a complement of $U$ in $V$`, a noun)
+    let withThe (n : Notion) : Bool := match Elab.phraseWords n.name with
+      | w :: _ => (wrote.zip (wrote.drop 1)).any fun (a, b) => a == w!"the" && b == Grammar.lower w
+      | [] => false
+    match V.notions.filter fun n => Notation.hasSlots n.name && Elab.saidWords n.name == e.detail && withThe n with
     | n :: ns =>
+      let words := w!"`" ++ Elab.shownPhrase n.name ++ w!"` is "
+      let advice := w!": state it in a formula, or define the words for such objects"
+      if (match n.ty with | .fn _ (.fn _ _) => true | _ => false) then ⟨E.nounWords, words ++ w!"not read of objects of these kinds here" ++ advice⟩ else
       let kinds := ((n :: ns).filterMap fun n => match n.ty with
         | .fn .real _ => some w!"a number"
         | .fn (.fn .real .prop) _ => some w!"a set of numbers"
         | .fn (.fn .real .real) _ => some w!"a function"
+        | .fn (.fn _ .prop) _ => some w!"a set in a structure"
         | .fn a@(.base _) _ => (nounOfType V a false).map Elab.withArticle
         | _ => none).eraseDups
       let kinds : Codes := if kinds.isEmpty || 3 < kinds.length then w!"other objects" else (kinds.intersperse w!" or ").flatten
-      ⟨E.nounWords, w!"`" ++ Elab.shownPhrase n.name ++ w!"` is read of " ++ kinds ++ w!" here, and not of this object: state it in a formula, or define the words for such objects"⟩
+      ⟨E.nounWords, words ++ w!"read of " ++ kinds ++ w!" here, and not of this object" ++ advice⟩
     | [] =>
     -- (`$f\colon\mathbb{R}\to\mathbb{R}$ be a function such that …`: the noun is the reader's word for a function with a signature)
     match ws with
@@ -36424,7 +36431,7 @@ def compileAttempt (useFixed : Bool) (envs : List (Codes × Nat)) (c : CState) (
         else if resolved w!"supset" w!"supseteq" then ⟨E.undefined, w!"\\supset"⟩
         else e
       -- A noun that the article or its vocabulary know is not what stopped the sentence.
-      let e : Err := if e.code == E.noun then nounFinding st0.vocab st0.nouns e else e
+      let e : Err := if e.code == E.noun then nounFinding st0.vocab st0.nouns st0.wrote e else e
       let e : Err := if e.isFinal then e else match Natural.unclearTogether asWritten with | some u => ⟨E.finding, u.msg⟩ | none => e
       -- A sentence of the text that is read only through `, that is,` (its formal
       -- restatement) stays prose if that restatement does not compile.
