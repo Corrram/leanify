@@ -7809,3 +7809,115 @@ The \emph{effect} of a parameter $r$ is $E(r)\coloneqq r^2$. \begin{theorem}$E(3
 
 \begin{definition}The \emph{number} of elements $x$ of a finite set $A$ of real numbers with $x>1$ is $w(A)=|\{x\in A : x>1\}|$.\end{definition}
 = \begin{definition}For a finite set $A\subseteq\mathbb{R}$, define $w(A)=|\{x\in A : x>1\}|$.\end{definition}
+
+# Numerals of a ring in sums, products and sets
+
+#vocab types
+
+Let $K$ be a field with $\sum_{i=1}^{3}1=0$. Then $K$ is finite.
+= Let $K$ be a field with $1+1+1=0$. Then $K$ is finite.
+
+Let $K$ be a field with $2=0$. Then $\prod_{i=1}^{3}2=0$.
+= Let $K$ be a field with $2=0$. Then $2\cdot2\cdot2=0$.
+
+Let $R$ be a ring with $1+1=0$. Then $\sum_{i=1}^{4}1=0$.
+= Let $R$ be a ring with $1+1=0$. Then $1+1+1+1=0$.
+
+Let $K$ be a field with $2\in\{0\}$. Then $K$ is finite.
+= Let $K$ be a field with $2=0$. Then $K$ is finite.
+
+Let $R$ be a ring. Then $1\in\{0,1\}$.
+= Let $R$ be a ring. Then $1=0$ or $1=1$.
+
+Let $K$ be a field with $2\notin\{0,1\}$. Then $K$ is infinite.
+~ Let $K$ be a field. Then $K$ is infinite.
+
+Let $R$ be a ring with $1=0$. Then $\{0,1\}=\{0\}$.
+~ Let $R$ be a ring with $1=0$. Then $1=1$.
+
+Let $R$ be a ring and let $n$ be a positive integer. If $\sum_{i=1}^{n}1=0$, then $R$ is finite.
+! a number stands there for a sum of ones
+
+Let $K$ be a field of characteristic $p$. Then $\sum_{i=1}^{p}1=0$.
+! a number stands there for a sum of ones
+
+# Letters in a set of numerals, of a map without a domain, and beside a structure without the operation
+
+#vocab types
+
+Let $R$ be a commutative ring. If $xy\in\{0\}$, then $x=0$ or $y=0$.
+! nothing says what
+
+Let $R$ be a commutative ring. If $x^2\in\{0,1\}$, then $x\in\{0,1,-1\}$.
+! nothing says what
+
+Let $R$ be a commutative ring. If $x\in\{0,1\}$, then $x^2=x$.
+! nothing says what
+
+Let $R$ be a commutative ring. If $xy\notin\{0\}$, then $x\neq0$.
+! nothing says what
+
+Let $R$ be a ring. Then $x^2=x$ for all $x\in\{0,1\}$.
+! nothing says what
+
+Let $R$ be a ring. Every $x\in\{0,1\}$ satisfies $x^2=x$.
+! nothing says what
+
+Let $G$ be a group. If $x\in\{1\}$, then $x^2=1$.
+! nothing says what
+
+Let $K$ be a field with $2\neq0$. Then $x\mapsto2x$ is injective.
+! nothing says what
+
+Let $G$ be a group. The map $x\mapsto x^{-1}$ is injective.
+! write the map with its domain
+
+Let $G$ be a group. Let $f\colon G\to G$ be a map with $f(x)=x^{-1}$ for all $x\in G$. Then $f$ is injective.
+~ Let $G$ be a group. Let $f\colon G\to G$ be a map with $f(x)=x^2$ for all $x\in G$. Then $f$ is injective.
+
+Let $R$ be a commutative ring and let $x,y\in R$. If $xy\in\{0\}$, then $x=0$ or $y=0$.
+= Let $R$ be a commutative ring and let $x,y\in R$. If $xy=0$, then $x=0$ or $y=0$.
+
+Let $R$ be a ring. Then $x^2=x$ for all $x\in R$ with $x\in\{0,1\}$.
+= Let $R$ be a ring. Then $x^2=x$ for all $x\in R$ with $x=0$ or $x=1$.
+
+Let $G$ be a group. For every $p\in\{2,3\}$ we have $p>1$.
+= For every $p\in\{2,3\}$ we have $p>1$.
+
+Let $S$ be a semigroup. If $x^2=x$, then $x^3=x$.
+! nothing says what
+
+Let $S$ be a semigroup. If $xy=yx$, then $(xy)^2=x^2y^2$.
+! nothing says what
+
+Every group $G$ is abelian if $xy=yx$.
+! nothing says what
+
+# An antiderivative on a smaller domain, and a value that is stated with a definition
+
+Let $F(x)=x^2$ for $x\in[0,1]$ and let $f(x)=2x$. Then $F$ is an antiderivative of $f$.
+~ Let $F(x)=x^2$ and let $f(x)=2x$. Then $F$ is an antiderivative of $f$.
+
+Let $F(x)=x^2$ for $x\in[0,1]$ and let $f(x)=2x$. Then $F$ is not a primitive of $f$.
+~ Let $F(x)=x^2$ and let $f(x)=2x$. Then $F$ is not a primitive of $f$.
+
+Let $a>0$. The optimal constant is given by $c\coloneqq a+1$.
+! states what its value is the value of
+
+Let $a>0$. The optimal constant is given by $c=a+1$.
+! states what its value is the value of
+
+Let $a>0$. The optimal constant $c$ is given by the formula $c\coloneqq a+1$.
+! states what its value is the value of
+
+Let $a>0$. The constant, which is optimal, is given by \[c\coloneqq a+1.\]
+! no form reads
+
+Let $a>0$. An upper bound is given by $c=a+1$.
+! states what its value is the value of
+
+Let $a>0$. The function $f$ is given by $f(x)\coloneqq ax$. Then $f(1)=a$.
+= Let $a>0$. Define $f(x)\coloneqq ax$. Then $f(1)=a$.
+
+Let $a>0$. For $x>0$, the function $f$ is given by $f(x)=ax$. Then $f(1)=a$.
+= Let $a>0$. For $x>0$, define $f(x)=ax$. Then $f(1)=a$.
