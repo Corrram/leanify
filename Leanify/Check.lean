@@ -882,9 +882,9 @@ def proseStop (ctx : Context) (ts : List PTok) : Stop :=
     let ts := Notation.satisfiesForm n (Notation.seqRanges n (Notation.andOver n (Notation.familyVars (Notation.rewriteWords Notation.standardWords n none ts))))
     Notation.unbraceFont n (Notation.oneToOne n (Notation.dropCounts (Notation.dropUnconstraining n (Notation.standardForms n false false none ts))))
   let parsed (ts : List PTok) : Bool := (Grammar.parseSentence { ctx, toks := standard ts, start := 0, stop := 0 }).isSome
-  -- (also by a small step, `Since $x>3$, we have $x>2$.`: not words without a formula, nor the beginnings of a very long sentence, which would take
-  -- seconds; at most `limit` sentences are tried, fewer for the many beginnings of a sentence than for the sentence)
-  let read (limit : Nat) (ts : List PTok) : Bool := parsed ts || (ts.any (·.math) && ts.length ≤ 200 &&
+  -- (also by a small step, `Since $x>3$, we have $x>2$.`: not many words without a formula, nor the beginnings of a very long sentence, which would
+  -- take seconds; at most `limit` sentences are tried, fewer for the many beginnings of a sentence than for the sentence)
+  let read (limit : Nat) (ts : List PTok) : Bool := parsed ts || (ts.length ≤ (if ts.any (·.math) then 200 else 15) &&
     !(Natural.readings (fun _ ts => if parsed ts then [[()]] else []) false limit { avoid := [], inResult := ctx.kind matches .result _, inProof := ctx.kind == .proof } ts).isEmpty)
   let reads (k : Nat) : Bool :=
     let pre := ts.take k

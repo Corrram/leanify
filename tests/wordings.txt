@@ -3471,6 +3471,9 @@ If $x$ is a real number such that $x\ne n$ for every integer $n$ and $x>0$, then
 If $(a_n)$ is a sequence of real numbers such that $a_n>0$ for all $n$ and \[a_m<1\] for some $m$, then $a_0>0$.
 = Let $(a_n)$ be a sequence of real numbers. If $a_n>0$ for all $n$, and $a_m<1$ for some $m$, then $a_0>0$.
 
+There is a real number $x$ such that $x>1$, $x>2$, $x>3$, $x>4$, $x>5$, $x>6$, $x>7$, $x>8$, $x>9$, $x>10$, $x>11$, $x>12$, $x>13$, $x>14$, $x>15$, $x>16$, $x>17$ and $x>18$.
+= There is a real number $x$ such that $x>1$ and $x>2$ and $x>3$ and $x>4$ and $x>5$ and $x>6$ and $x>7$ and $x>8$ and $x>9$ and $x>10$ and $x>11$ and $x>12$ and $x>13$ and $x>14$ and $x>15$ and $x>16$ and $x>17$ and $x>18$.
+
 \begin{definition}An integer $n$ is called \emph{tame} if $n=k^2$ for some integer $k$ and $n>5$.\end{definition}
 = \begin{definition}An integer $n$ is called \emph{tame} if $n=k^2$ for some integer $k$, and $n>5$.\end{definition}
 
