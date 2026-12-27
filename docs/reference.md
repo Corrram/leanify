@@ -9,7 +9,7 @@
 ### `leanify check`
 
 ```sh
-lake exe leanify check ARTICLE.tex [--vocab FIELDS] [--notions NOUNS] [--quantities WORDS] [--claims] [--definitions] [--defined] [--prose] [--json]
+lake exe leanify check ARTICLE.tex [--vocab FIELDS] [--notions NOUNS] [--quantities WORDS] [--claims] [--definitions] [--defined] [--entries] [--prose] [--json]
 ```
 
 Compiles the article natively, in seconds, and prints findings in the
@@ -28,6 +28,7 @@ loads): a finding in such a file is reported at that file and line.
 | with `--definitions`: the formal reading of every definition, `definition of tame: x\in \mathbb{R}\mapsto x\le 1`. Compare it with the text, as the readings of the claims: a claim about a defined word shows only the word | info |
 | with `--defined`: also what each claim and definition needs in order to be meaningful (`claim 4 is meaningful if: …`, `y is well defined if: \forall x\in\mathbb{R}\text{ with }\neg(x=0),\ \neg(x=0)`): nonzero denominators, arguments inside the domains of the functions they are given to, integrable integrands. These are the statements `meaningfulK` and `wellDefinedI` of the Lean files | info |
 | what a result says of an object that none of its claims uses: `no claim of the result uses $z$: the condition on $z$ is in no claim, and the claims are made without it`. `Let $z\in\mathbb{R}$ with $z^2<0$. Then $1=1$.` is the claim `1=1`: it is stronger than the sentence, and may have no proof. Not reported: a result with sentences that are not read, and a condition that some object always meets (`an integer $n\ge2$`), unless the article defines a symbol with the same letter: after `Let $k$ be an integer. Let $M\coloneqq2k+1$.` in the running text, a result `Let $M>5$. Then $k\ge3$.` introduces a new `M`, and its claim is `k\ge3` alone (write `Suppose that $M>5$.`). The report `article.leanify.md` lists them too (`Hypotheses that are in no claim`) | warning |
+| the words of a sentence that no claim says: `passed over, no claim says it: "Since $x$ is small"`. See [Words that no claim says](writing.md#words-that-no-claim-says). In a LaTeX compile they are one warning for each result, and a number for the proofs | info |
 | with `--prose`: every sentence of a proof, a remark, an example or a conjecture without a reading, a proof sentence whose construction is not supported, and every definition of the running text without a reading | info |
 
 An undefined symbol is reported once. If the sentence that defines it was not
@@ -52,7 +53,9 @@ article could declare (`nouns without a reading: quiver, …`;
 `--notions "quiver, finite quiver"` and `--quantities "degree"` read the article as
 if its preamble declared these, to try a list. Then
 come the files the article inputs, and the inputs that were not read (a drawing,
-a missing file). The exit status is 1 if a sentence failed to compile.
+a missing file). `--entries` lists the entries of the vocabulary that the definitions and
+the claims use, with their Lean names: these are the ones to review.
+The exit status is 1 if a sentence failed to compile.
 `--vocab unitsquare` adds the vocabulary of probability on the unit
 square ([Vocabularies and models](vocabularies.md)). Without `--vocab` the article is read
 with the fields of its certificate, if it has Lean files; else with the fields that its

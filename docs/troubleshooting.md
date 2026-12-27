@@ -113,7 +113,7 @@ A term is not defined everywhere it is used. Restrict the domain, or give `defin
 
 `claim K is derived in the text from its citations, but its justification … uses …`
 
-The proof uses a result the sentence does not cite. Cite it in the text.
+The proof uses a result that neither the sentence nor an earlier one of its proof cites. Cite it in the text.
 
 ## A tactic fails
 

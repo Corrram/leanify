@@ -296,8 +296,8 @@ theorem proof4 : obligation4 := by
 ```
 
 The certificate checks that a claim the text derives is proved from its premises, mathlib
-and the article alone. A step that needs a lemma the sentence does not cite is rejected,
-so cite it in the text.
+and the article alone. A step that needs a lemma which its proof has not cited so far is
+rejected, so cite it in the text.
 
 The theorem resists:
 

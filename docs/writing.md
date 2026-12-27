@@ -2,7 +2,7 @@
 
 Leanify reads an article the way a careful referee does: every symbol has to
 be defined before it is used, every sentence has one meaning, and a proof step
-may use only what it cites. The conventions below are ordinary good style for
+may use only what its proof has cited so far. The conventions below are ordinary good style for
 mathematical writing. Following them is what lets the same `.tex` file be
 typeset for a journal and compiled to Lean.
 
@@ -11410,7 +11410,9 @@ unavailable as a delimiter.
    an error. Preamble macros (`\newcommand` and `\renewcommand`, with or
    without arguments, `\def`, `\DeclareMathOperator`, `\DeclarePairedDelimiter` of
    `mathtools` with its star and its size, `\let`) are expanded
-   first. The article's own theorem environments (`\newtheorem{thm}{Theorem}`,
+   first. Write them in the preamble: a macro that is defined, or defined again, behind
+   `\begin{document}` has no known meaning, and a sentence with it is not read.
+   The article's own theorem environments (`\newtheorem{thm}{Theorem}`,
    `\declaretheorem`) are read by their printed names: a claim, a fact or an
    observation as a lemma, a question or a problem as a conjecture.
 2. **Write definitions with a defining sign.** `f(x)\coloneqq x+\frac1x` defines
@@ -12509,6 +12511,26 @@ These are refused:
 | `If $A$ or $B$, that is, $C$, then …` | does `$C$` restate `$B$`, or both? | `If $A$ or $B$, that is, if $C$, then …`, or the restated condition first: `If $B$, that is, $C$, or $A$, then …` |
 | `$A$ if $B$, that is, $C$.` | does `$C$` restate the condition, or the whole statement? | `$A$ if $B$, that is, if $C$.`, or a sentence of its own: `$A$ if $B$. That is, $C$.` |
 
+### Words that no claim says
+
+Some words of a sentence can stand in it without a reading. The claim is made without them, and
+the check lists them at the sentence, so that you can compare:
+`passed over, no claim says it: "The Riemann hypothesis holds"`. These are:
+
+| words | example |
+| --- | --- |
+| what a restatement says again | `The Riemann hypothesis holds, that is, for every real number $x$, $x^2\ge0$.` In a condition also words with a reading: `If $x$ is negative, that is, $x>5$, then …` has the condition `$x>5$` |
+| a reason in words | `Since $x$ is small, …`, `… because squaring keeps the order`, `By continuity of $f$, …` (words about an object of the text) |
+| the digits after `\approx` | `$x=\frac23\approx0.67$` |
+| the heading of a result with a formula or a condition in it | `\begin{theorem}[for $a\ge5$]`. A name, a year and a citation are not listed |
+| a condition in a `\tag` or in a note in the margin | `x^2>25\tag{for $x>5$}` |
+
+If the words matter, write them as a sentence of their own, or as a condition: `Suppose that $x<1$.`
+What such words cite is used: `Since $a$ is nonzero by Lemma~\ref{q}, $a^2>0$.` cites the lemma.
+Words that only organize the text (`Clearly`, `as desired`, `We argue by contradiction.`, `By
+induction,`) are not listed. A LaTeX compile has one warning for each result or definition with
+such words, and one with their number for the proofs. The report of a certificate lists them too.
+
 ### Statements made of statements
 
 What a sentence can claim, it can also assume, and it can stand after `if`, on either side of
@@ -13477,7 +13499,8 @@ Its domain is what the text says about those variables:
 
 A proof says why a step holds and which objects it works with, often in words. A
 reason in words asserts nothing: the claim it supports is checked, and the step may
-use what the sentence cites, nothing else. A reason given by a formula is a claim of its
+use the steps before it and what the proof has cited so far, nothing else. The check lists the
+reason ([Words that no claim says](#words-that-no-claim-says)). A reason given by a formula is a claim of its
 own. The words that introduce a reason or a consequence are in
 [Natural wordings](#natural-wordings). A restatement replaces an informal sentence
 by one that Leanify reads. `tests/Steps/article.tex` uses these forms with examples from

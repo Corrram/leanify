@@ -45,6 +45,8 @@ structure Doc where
   /-- The definitions that a notation of the article stands for (`We write $\deg_G(v)$ for the degree of $v$ in $G$.`), with the notation as its
   readings print it (`Notation.placesText`). -/
   notations : List (Nat × Codes) := []
+  /-- The words of a sentence that its reading passes over (`compileNoted`), by their places in the source. They are in no claim, and the reports list them. -/
+  passed : List (Nat × List (Nat × Nat)) := []
   deriving DecidableEq, Repr, Lean.ToExpr, Inhabited
 
 /-! ## Notation templates
@@ -28503,6 +28505,8 @@ structure CState where
   ownLog : Option (Nat × Codes × Codes) := none
   /-- The finding for the next sentence, whatever it says. -/
   forced : Option Codes := none
+  /-- The words that the readings have passed over (`Doc.passed`). -/
+  passed : List (Nat × List (Nat × Nat)) := []
   deriving Inhabited, Lean.ToExpr
 
 /-- The sentence with `, that is,` turned into `; that is,`: no longer read through its
@@ -33762,7 +33766,8 @@ def CState.unmarked (r : CState) : CState :=
 /-- The sentence `s` is refused with the finding `msg`. -/
 def compileRefused (envs : List (Codes × Nat)) (c : CState) (s : Sentence) (msg : Codes) : CState :=
   let r := compileOneSaid envs { c with forced := some msg } s
-  if r.wasRead then { c with idx := c.idx + 1, outcomesRev := .failed ⟨E.finding, msg⟩ :: c.outcomesRev, prev := s.toks, prevEnv := s.ctx.env, prevItems := s.ctx.items } else r
+  if r.wasRead then { c with idx := c.idx + 1, outcomesRev := .failed ⟨E.finding, msg⟩ :: c.outcomesRev, prev := s.toks, prevEnv := s.ctx.env, prevItems := s.ctx.items } else
+    { r with forced := none }
 
 /-- The sentence `s` in an article that defines words with a usual meaning (`CState.ownCore`): read with the meaning of the article, or refused. -/
 def compileOwn (envs : List (Codes × Nat)) (c : CState) (s : Sentence) : CState :=
@@ -33868,9 +33873,176 @@ def compileOne (envs : List (Codes × Nat)) (c : CState) (s : Sentence) : CState
         r.st.prefixed.length ≤ c.st.notions.length + c.st.nouns.length + c.st.objNouns.length + c.st.classes.length + c.st.named.length + c.st.ops.length +
         c.st.preds.length + c.st.prefixed.length then r.st else withMarks (ownNames own) r.st }
 
+/-! ### Commands that the body defines
+
+The preamble gives the macros their meaning (`macrosOf`), for the whole article. A body that defines a command, or defines it again, prints something else
+from there on. So such a command has no meaning in the body: the lexer writes a sign of its own for it, and a sentence that has the sign is not read. -/
+
+namespace BodyMacros
+
+/-- The commands that give a command its meaning. -/
+def definers : List Codes := [w!"newcommand", w!"renewcommand", w!"providecommand", w!"def", w!"gdef", w!"edef", w!"xdef", w!"let",
+  w!"DeclareMathOperator", w!"DeclareRobustCommand", w!"DeclarePairedDelimiter", w!"NewDocumentCommand", w!"RenewDocumentCommand",
+  w!"ProvideDocumentCommand", w!"DeclareDocumentCommand"]
+
+/-- A line without its comment. -/
+def printed : Codes → Codes
+  | 92 :: c :: cs => 92 :: c :: printed cs
+  | 37 :: _ => []
+  | c :: cs => c :: printed cs
+  | [] => []
+
+/-- The text of the preamble without its comments. A line that is a comment is no line of the text. -/
+def preamble (ls : List Codes) : Codes :=
+  (ls.map fun l => let p := printed l; if blankLine p && !blankLine l then [] else p ++ [10]).flatten
+
+/-- The commands that a line defines, each with whether it keeps a meaning that it has (`\providecommand`). `next` is the line after it. The flag says that a
+backslash stands before the rest of the line. The kernel audit evaluates this on every line of the body. -/
+def definedIn (next : Codes) : Bool → Codes → List (Bool × Codes)
+  | _, [] => []
+  | true, _ :: cs => definedIn next false cs
+  | false, c :: cs =>
+    if c == 37 then [] else if c != 92 then definedIn next false cs else
+    let name := (Lex.takeWhile Lex.isLetter cs).1
+    if !definers.contains name then definedIn next true cs else
+    let r := cs.drop name.length ++ [32] ++ next
+    match Lex.csName (match r with | 42 :: r => r | r => r) with
+    | some (m, _) => (name == w!"providecommand" || name == w!"ProvideDocumentCommand", m) :: definedIn next true cs
+    | none => definedIn next true cs
+
+/-- The commands that the lines define. -/
+def definitions : List Codes → List (Bool × Codes)
+  | [] => []
+  | l :: ls => definedIn (ls.headD []) false l ++ definitions ls
+
+/-- The lines that are read: up to the end of the document, and without those inside a drawing or verbatim text, whose definitions end with it. -/
+def bodyLines : Option Codes → List Codes → List Codes
+  | _, [] => []
+  | none, l :: ls =>
+    let ms := envMarks (printed l)
+    if ms.contains (false, w!"document") then [l] else
+    match ms.find? fun m => m.1 && Lex.wSkipEnvs.contains m.2 with
+    | some (_, e) => l :: bodyLines (if ms.contains (false, e) then none else some e) ls
+    | none => l :: bodyLines none ls
+  | some e, l :: ls => if (envMarks l).contains (false, e) then l :: bodyLines none ls else bodyLines (some e) ls
+
+/-- The beginning of the sign that stands for a command of the body. -/
+def sign : Codes := w!"leanifybody"
+
+/-- The macros with which an article is read whose body begins behind its line `k`: those of the preamble, without its comments, and a sign for each command
+that the body defines. -/
+def macros (src : Source) (k : Nat) : Option Macros := do
+  let ms ← macrosOf (preamble (src.take k))
+  let body := src.drop (k + 1)
+  if (definitions body).isEmpty then some ms else
+  let names := ((definitions (bodyLines none body)).filterMap fun (keeps, m) =>
+    if (keeps && (ms.lookup m).isSome) || !m.all Lex.isLetter then none else some m).eraseDups
+  some (names.map (fun m => (m, 92 :: sign ++ m)) ++ ms.filter fun x => !names.any fun m => x.1 == m || x.1 == m ++ [35] || x.1 == 0 :: m)
+
+/-- The command of the body that the tokens use. -/
+def usedIn (toks : List PTok) : Option Codes := toks.findSome? fun t => match t.tok with
+  | .cmd n => if sign.isPrefixOf n then some (n.drop sign.length) else none
+  | _ => none
+
+/-- The finding for a sentence that uses the command `n` of the body. -/
+def message (n : Codes) : Codes :=
+  92 :: n ++ w!" is defined behind \\begin{document}, and Leanify reads the definitions of the preamble: define it there, once"
+
+end BodyMacros
+
+/-- What a sentence adds to the reading: its claims, its definitions, and the letters and the hypotheses in force after it. -/
+structure Added where
+  claims : List (Tm × Role × Bool)
+  globs : List (Ty × List (Option Tm) × Option Tm)
+  letters : List (Ty × Option Tm)
+  hyps : List (List Tm)
+  others : List Nat
+  deriving DecidableEq
+
+/-- What the sentence `s` has added in the step from `c` to `r`. -/
+def addedBy (c r : CState) (s : Sentence) : Added :=
+  let here : Compile.SentCtx := { ctx := s.ctx, target := 0, idx := c.idx }
+  let n := c.st.globs.length
+  { claims := (r.st.claims.drop c.st.claims.length).map fun k => (k.body, k.role, k.refuted)
+    globs := (r.st.globs.zipIdx.drop n).map fun (g, i) => (g.ty, g.doms, r.st.values[i]?)
+    letters := r.st.envBinders.map fun b => (b.ty, b.pred)
+    hyps := (r.st.envHyps.filter fun h => c.idx ≤ h.sent).map fun h =>
+      match ((Compile.statedTerms here [h.clause]).run.run r.st).1 with | .ok ts => ts | .error _ => []
+    others := [r.st.templates.length, r.st.symMacros.length, r.st.nouns.length, r.st.preds.length, r.st.notions.length, r.st.letters.length] }
+
+/-- Places in the source in their order, joined where they meet. -/
+def joinPlaces (ps : List (Nat × Nat)) : List (Nat × Nat) :=
+  ps.foldl (fun acc p =>
+    let (apart, meeting) := acc.partition fun q => p.2 < q.1 || q.2 < p.1
+    let p := meeting.foldl (fun p q => (min p.1 q.1, max p.2 q.2)) p
+    apart.takeWhile (·.1 < p.1) ++ [p] ++ apart.dropWhile (·.1 < p.1)) []
+
+/-- The words of `s` that its reading, the step from `c` to `r`, has passed over: their places, and the results that they cite. Words are passed over if the
+sentence without them adds the same (`Passed.parts`). Each part is looked at in the whole sentence, so their order says nothing. -/
+def passedOver (envs : List (Codes × Nat)) (c r : CState) (s : Sentence) : List (Nat × Nat) × List Codes :=
+  let defining : Bool := match s.ctx.kind with | .text => true | .result k => k == w!"definition" | .proof => false
+  let tried := Passed.parts (s.ctx.kind == .proof) defining s.stop s.toks
+  if tried.isEmpty then ([], []) else
+  let new := addedBy c r s
+  if new == addedBy c { c with idx := c.idx + 1 } s then ([], []) else
+  let known := (r.st.claims.drop c.st.claims.length).flatMap (·.cites)
+  let ending := s.toks.drop (Flex.sentenceBody s.toks).length
+  let same (w : List Natural.Items) : Bool :=
+    let r' := w.foldl (fun c is => compileOne envs c { s with toks := Natural.flat is ++ ending }) c
+    (r'.outcomesRev.take w.length).all (fun o => match o with | .compiled _ _ => true | _ => false) && addedBy c r' s == new
+  let found := tried.filterMap fun ps => ps.find? fun p =>
+    (p.listed || p.cites.any fun l => !known.contains l) && same p.without && !p.alone.any fun w => same [w]
+  (joinPlaces ((found.filter (·.listed)).map fun p => (p.start, p.stop)), (found.flatMap (·.cites)).eraseDups)
+
+/-- The state after the sentence `s`, with the results `ls` that its words cite and its reading has passed over: the claims of the sentence cite them, and in
+a proof the steps from here on may use them. -/
+def CState.withCites (c r : CState) (s : Sentence) (ls : List Codes) : CState :=
+  let n := c.st.claims.length
+  let ls := ls.filter fun l => (r.st.labels.lookup l).isSome || r.st.defLabels.contains l
+  let ks := ((ls.flatMap fun l => (r.st.labels.lookup l).getD []).filter (· < n)).eraseDups
+  let old := r.st.proofCites
+  let inProof : Bool := s.ctx.kind == .proof
+  let claims := r.st.claims.take n ++ (r.st.claims.drop n).map fun k =>
+    { k with cites := (k.cites ++ ls).eraseDups
+             premises := if inProof then (k.premises.filter old.contains ++ ks ++ k.premises.filter fun p => !old.contains p).eraseDups else k.premises }
+  let cites := (old ++ ks).eraseDups
+  if ls.isEmpty then r else
+  { r with
+    st := { r.st with claims, proofCites := if inProof then cites else old }
+    proofs := if inProof then r.proofs.map fun p => if p.env == s.ctx.env then { p with cites } else p else r.proofs }
+
+/-- The word at which a sentence breaks off, at the end of a paragraph or before a table: `Let $x$ be a real number with`. The last `and` of an item goes on with
+the next item. -/
+def brokenOff (s : Sentence) : Option Codes :=
+  let rest : List PTok := s.toks.reverse.dropWhile fun (p : PTok) => match p.tok with | .punct _ => true | _ => false
+  match (rest.head?.map fun (p : PTok) => p.tok) with
+  | some (.word w) => if w == w!"with" || w == w!"or" || (w == w!"and" && s.ctx.items.isEmpty) then some w else none
+  | _ => none
+
+/-- `compileRefused`, for a sentence that the author has to change: the finding also stands at a statement that no form reads. -/
+def compileUnread (envs : List (Codes × Nat)) (c : CState) (s : Sentence) (msg : Codes) : CState :=
+  let r := compileRefused envs c s msg
+  match s.ctx.kind, r.outcomesRev with
+  | .result k, .prose :: before =>
+    if [w!"remark", w!"example", w!"conjecture"].contains k then r else { r with outcomesRev := .failed ⟨E.finding, msg⟩ :: before }
+  | _, _ => r
+
+/-- `compileOne`, with a note of the words that the reading of the sentence passes over. A sentence in which no such words can stand is read once. A sentence
+that breaks off is not read, nor one with a command that the body of the article defines (`BodyMacros`). -/
+def compileNoted (envs : List (Codes × Nat)) (c : CState) (s : Sentence) : CState :=
+  match BodyMacros.usedIn s.toks with
+  | some n => { compileUnread envs c s (BodyMacros.message n) with passed := c.passed }
+  | none =>
+  match brokenOff s with
+  | some w => { compileUnread envs c s (w!"the sentence breaks off after \"" ++ w ++ w!"\"") with passed := c.passed }
+  | none =>
+  let r := compileOne envs c s
+  let (places, cites) := if !r.wasRead || s.ctx.standing then ([], []) else passedOver envs c r s
+  { CState.withCites c r s cites with passed := if places.isEmpty then c.passed else c.passed ++ [(c.idx, places)] }
+
 /-- Compile a list of sentences, starting from a compiler state. -/
 def compileAll (envs : List (Codes × Nat)) (c : CState) (ss : List Sentence) : CState :=
-  ss.foldl (compileOne envs) c
+  ss.foldl (compileNoted envs) c
 
 theorem compileAll_append (envs : List (Codes × Nat)) (c : CState) (a b : List Sentence) :
     compileAll envs c (a ++ b) = compileAll envs (compileAll envs c a) b := by
@@ -33927,7 +34099,7 @@ def finish (ss : List Sentence) (c : CState) : Doc :=
     -- the vocabulary's types)
     if st.tyVars.isEmpty && !typedAny then [] else Tm.defTyped st.values,
     if st.tyVars.isEmpty && !typedAny then [] else claims.map (·.body.typedVia (Tm.defTyped st.values)),
-    ss.zipIdx.filterMap fun (s, i) => (Grammar.attribution s).map fun a => (i, a.2), notationNames st⟩
+    ss.zipIdx.filterMap fun (s, i) => (Grammar.attribution s).map fun a => (i, a.2), notationNames st, c.passed⟩
 
 /-- Compile the sentences of an article into its document. -/
 def assemble (V : Vocab) (ss : List Sentence) : Doc :=
@@ -34592,11 +34764,11 @@ def expand (ss0 : List Sentence) : List Sentence :=
 end Standing
 
 /-- The complete compilation of an article from its source lines, with the
-vocabulary `V`: the preamble supplies the macros, the paragraphs after
+vocabulary `V`: the preamble supplies the macros (`BodyMacros.macros`), the paragraphs after
 `\begin{document}` the sentences. -/
 def compileArticle (V : Vocab) (src : Source) : Option Doc := do
   let k ← src.findIdx? isBeginDocument
-  let ms ← macrosOf (joinLines (src.take k))
+  let ms ← BodyMacros.macros src k
   let bs := bodyBlocks (src.drop (k + 1)) (linesOffset (src.take (k + 1)))
   let (ss, _, s) ← lexSeg ms bs [] {}
   some (assemble V (Standing.expand (ss ++ segFinish s)))
@@ -34773,7 +34945,7 @@ end DefinedTerms
 /-- The sentences of an article. -/
 def sentencesOf (src : Source) : Option (List Sentence) := do
   let k ← src.findIdx? isBeginDocument
-  let ms ← macrosOf (joinLines (src.take k))
+  let ms ← BodyMacros.macros src k
   let bs := bodyBlocks (src.drop (k + 1)) (linesOffset (src.take (k + 1)))
   let (ss, _, s) ← lexSeg ms bs [] {}
   some (Standing.expand (ss ++ segFinish s))
@@ -34989,7 +35161,7 @@ theorem compileArticle_sentencesOf (V : Vocab) (src : Source) : compileArticle V
   | none => rfl
   | some k =>
     simp only [Option.bind_eq_bind, Option.bind_some]
-    cases macrosOf (joinLines (src.take k)) with
+    cases BodyMacros.macros src k with
     | none => rfl
     | some ms =>
       simp only [Option.bind_some]
@@ -35014,7 +35186,7 @@ theorem readArticle_doc {V : Vocab} {src : Source} {extra : List Declared} {r : 
 theorem compileArticle_eq {V : Vocab} {src : Source} {k : Nat} {ms : Macros} {bs : List (Nat × List Codes)}
     {ss ss' : List Sentence} {m : List Bool} {s : Segment.St} {d : Doc}
     (h0 : src.findIdx? isBeginDocument = some k)
-    (h1 : macrosOf (joinLines (src.take k)) = some ms)
+    (h1 : BodyMacros.macros src k = some ms)
     (h2 : bodyBlocks (src.drop (k + 1)) (linesOffset (src.take (k + 1))) = bs)
     (h3 : lexSeg ms bs [] {} = some (ss, m, s)) (h4 : Standing.expand (ss ++ segFinish s) = ss') (h5 : assemble V ss' = d) :
     compileArticle V src = some d := by
