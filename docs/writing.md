@@ -2,7 +2,7 @@
 
 Leanify reads an article the way a careful referee does: every symbol has to
 be defined before it is used, every sentence has one meaning, and a proof step
-may use only what it cites. The conventions below are ordinary good style for
+may use only what its proof has cited so far. The conventions below are ordinary good style for
 mathematical writing. Following them is what lets the same `.tex` file be
 typeset for a journal and compiled to Lean.
 
@@ -11475,7 +11475,7 @@ Generic constants and existence (`tests/Fields/article.tex`,
 | `\[ k\le Ck^2\qquad\text{for every integer }k\ge1. \]` | words after a display formula bind its variables, as `for every NP` after a clause (`\text{for all }x\in A`, `\text{for all $x\in A$}`; `\text{if }x>0` is a condition). [Displays in a sentence](writing.md#displays-in-a-sentence) has the rules |
 | `\[ x^2\ge0, \qquad x\in\mathbb{R}. \]`, `\qquad x,y\in A`, `\qquad\forall x\in A`, `\quad(x,y\in A)`; `\[ \frac1x>0, \qquad x>0. \]`, `\quad\text{if }x\in A` | **a binder after a display formula**, after `\quad` or `\qquad`: a membership binds the letters of the formula (`∀ x ∈ ℝ, 0 ≤ x^2`). A bound alone (`x>0`) and a condition after `if` bind their letter where it is not bound; where it is, the display has two formulas (`\[ a\le b, \qquad b\le a \]` of two numbers bound before) or a condition, and where both are possible it is refused ([Displays in a sentence](writing.md#displays-in-a-sentence)). The same inside a condition: `Let $u$ be a function with \[ u(x)\le x, \qquad x\in\mathbb{R}. \]` is `(∀ x, u x ≤ x)`. A map with its domain, `u\mapsto e,\qquad u\in D`, is read as a map. `tests/Displays` has the forms |
 | `The inequality \[ φ \] holds.` (`identity`, `equality`, `equation`, `estimate`, `bound`, `relation`, `formula`), `Let $u$ be a function satisfying \[ φ \]` (`with \[ φ \]`, `satisfying $φ$ for all $x\in A$`) | wordings around a formula: `We have \[ φ \]`, and `a function such that \[ φ \]` |
-| `Suppose that \eqref{eq:good} holds.`, `If \eqref{eq:good} holds, then …`, `Assume \eqref{eq:good}.`, `Then \eqref{eq:two} holds.`, `a function $u$ satisfying \eqref{eq:u}` | **a display stated again by its reference**: the display with that label, of this or an earlier sentence, in place of the reference (`holds`, `is satisfied`, `is true` say no more). It is stated as it stands: its letters are those of the sentence that refers to it, which binds them or has them from the running text (`Let $h\colon\mathbb{R}\to\mathbb{R}$ be a function.` before the display). After other words (`by \eqref{l}`, `in \eqref{l}`) the reference names the display and is left as it is |
+| `Suppose that \eqref{eq:good} holds.`, `If \eqref{eq:good} holds, then …`, `Assume \eqref{eq:good}.`, `Then \eqref{eq:two} holds.`, `a function $u$ satisfying \eqref{eq:u}` | **a display stated again by its reference**: the display with that label, of this or an earlier sentence, in place of the reference (`holds`, `is satisfied`, `is true` say no more). In an `align` or a `gather`, where every row has a number, the label is that of its row; in an `equation`, that of all its formulas. It is stated as it stands: its letters are those of the sentence that refers to it, which binds them or has them from the running text (`Let $h\colon\mathbb{R}\to\mathbb{R}$ be a function.` before the display). After other words (`by \eqref{l}`, `in \eqref{l}`) the reference names the display and is left as it is |
 | `\[ \left|\pi-\frac pq\right|\ge q^{-\nu}\qquad(p\in\mathbb Z,\ q\in\mathbb Z,\ q\ge Q). \]` | the parts in parentheses after a display formula bind its variables from left to right; a part about variables bound before (`q\ge Q`) is a condition. Such a part is never read as one more claim |
 | `Let $\varphi$ be a smooth function on $\mathbb{T}^2$ of zero Haar mean with $N\varphi=F$.` | a condition may use the variables bound before it |
 
@@ -11541,9 +11541,10 @@ that the article redefines, such as `\(`, is no delimiter for Leanify.
    an error. Preamble macros (`\newcommand` and `\renewcommand`, with or
    without arguments, `\def`, `\DeclareMathOperator`, `\DeclarePairedDelimiter` of
    `mathtools` with its star and its size, `\let`) are expanded
-   first. The article's own theorem environments (`\newtheorem{thm}{Theorem}`,
-   `\declaretheorem`) are read by their printed names: a claim, a fact or an
-   observation as a lemma, a question or a problem as a conjecture.
+   first. Write them in the preamble: a macro that is defined, or defined again, behind
+   `\begin{document}` has no known meaning, and a sentence with it is not read. The article's own
+   theorem environments (`\newtheorem{thm}{Theorem}`, `\declaretheorem`) are read by their printed
+   names: a claim, a fact or an observation as a lemma, a question or a problem as a conjecture.
 2. **Write definitions with a defining sign.** `f(x)\coloneqq x+\frac1x` defines
    `f`, and so does `f(x):=x+\frac1x` (or `\triangleq`, `\vcentcolon=`).
    `f(x)=x+\frac1x` is a claim about an `f` that must already exist, except
@@ -11579,8 +11580,8 @@ that the article redefines, such as `\(`, is no delimiter for Leanify.
    \eqref{…}", at the beginning of a paragraph "\eqref{…} gives …" (after a period, begin the
    sentence with a word), and with several results "By \eqref{…} and
    Lemma~\ref{…}, we have …". A proof sentence may use the earlier sentences of its
-   proof and the results it cites, and nothing else. The citation audit rejects
-   a Lean justification that uses anything more.
+   proof and the results that the proof has cited so far, and nothing else. The citation
+   audit rejects a Lean justification that uses anything more.
 8. **Split a statement into its claims.** "Both constants are sharp. The
    maximum $\frac{27}{128}$ of $\beta-\alpha$ is attained only by $A_{3/4}$, …"
    is two sentences, and each is a claim. The first is about the last claim before it
@@ -12188,6 +12189,7 @@ Reasons and consequences:
 | `Since $x^2>1$, we have $x^2-1>0$.` (`as`, `because`, `in view of`), `$x^2-1>0$, because $x^2>1$.` (`since`, `as`), `From $x^2>1$ we get $x^2-1>0$.`, `It follows from $x^2>1$ that $x^2-1>0$.` | two claims, first the reason. A reason in words (`because squaring keeps the order`, `$\sqrt a=\sqrt b$ if and only if $a=b$, since the square root is injective`) asserts nothing. `As $n\to\infty$, …` and `as $x$ increases` give no reason, and are not read as one |
 | `$x^2>1$ if $x>1$, because $x>0$.` (`whenever`, `provided that`, `unless`; `since`, `as`, `due to`) | `If $x>1$, then $x^2>1$, because $x>0$.`: the reason is no second condition, but a claim under the condition |
 | `$x^2>1$ if and only if $x>1$, because $x>0$.`, `$x^2>1$ or $x\le1$, because $x>0$.` | `Since $x>0$, we have …`: the reason is a claim of its own. Behind `or`, it needs the comma |
+| `$x^2>1$ for $x>1$, because $x>0$.` (`for all $x>1$`), `$x+a>1$ for $x>1$ and $a>0$, because $a>-1$.` (`$x+a>1$, because $a>-1$, for $x>1$ and $a>0$.`) | `For $x>1$ we have $x^2>1$, because $x>0$.`: a reason that names a letter of the range is a claim in this range. Another one (`because $b>0$`) is a claim of its own |
 | `$x^2>1$ if $x>1$, and $y^2>1$ if $y>1$, since $x>0$.` | refused: of which statement is this the reason? Write it in a sentence of its own |
 | `For every $x>1$, because $x^2>1$, we have $x^2-1>0$.` | the same, each claim for every `$x>1$` |
 | `The inequality $x>1$ implies that $x^2>1$.` | `If $x>1$, then $x^2>1$.` |
@@ -12571,6 +12573,7 @@ whether `not` is about it too:
 | `$n$ is not both even and prime.` | not both of them |
 | `$n$ is not prime or not even.` | at least one of the two does not hold |
 | `a set of real numbers that is closed, not empty and bounded above` | a list with commas, whose last item stands behind `and`: `not` is about its own item |
+| `Every integer that is not prime is odd or even.`, `Every real number $x$ that is not positive satisfies $x<0$ or $x=0$.` | `not` is about `prime` and `positive` alone: what stands behind the second verb is said of these integers and of these real numbers |
 
 These are refused, in a statement as in a noun phrase (`a set that is not empty and bounded`) and
 after `are not`:
@@ -12593,6 +12596,7 @@ Words in a display are words of the sentence:
 | --- | --- |
 | `\[ x^2\ge0 \quad\text{for all }x\in A. \]`, `\text{for all $x\in A$}`, `\qquad\forall x\in A`, `\qquad(x\in A)`, `,\qquad x\in A` | `$x^2\ge0$ for all $x\in A$.` |
 | `\[ x^2>1 \quad\text{and}\quad x>0. \]` (`if and only if`, `or`, `if`) | the statements with this word between them |
+| `Let $x$ be a real number with \[ x>y. \]`, `Suppose that \begin{align*} x&>0,\\ y&>x. \end{align*}` | `Let $x$ be a real number with $x>y$.`, `Suppose that $x>0$ and $y>x$.` |
 | `Suppose that \[ f(x)<f(y) \quad\text{whenever }x<y. \]` after `Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function.` | for all `x` and `y`, as `$f(x)<f(y)$ whenever $x<y$` |
 | `\[ x^2\ge0, \qquad x^2>0 \quad\text{if }x\ne0. \]` (`if and only if`, `only if`, `unless`; `for all`; also in two rows) | `$x^2\ge0$, $x^2>0$ if $x\ne0$.`: the words are about the formula before them, and the first formula is a statement without them. With three formulas, and with `or` in the place of `if`, the display is refused: give a statement without the condition a display of its own |
 | `There is a real number $s$ such that \[ s\ge0, \qquad x\le s \quad\text{for all }x\in A. \]` (`with`, `satisfying`; `if`) | `There is a real number $s\ge0$ such that $x\le s$ for all $x\in A$.`: `such that` is about both formulas, and the range about the one that names its letter |
@@ -12621,6 +12625,8 @@ line:
 | `Let $x$ be a real number. Then \[ x^2>1, \qquad x>1. \]`, `For every real number $x$ we have \[ \lvert x\rvert=x, \qquad x\ge0. \]` | a condition on `x` |
 | `\begin{align*} \lvert x\rvert&=x, &&x\ge0,\\ \lvert x\rvert&=-x, &&x<0 \end{align*}`, with the `x` of the text or a new one (`\qquad(x\ge0)`, `\text{for }x\ge0`) | what stands at the end of a row is about this row: two statements, one for `$x\ge0$` and one for `$x<0$`. In one row (`\[ \lvert x\rvert=x\quad(x\ge0),\qquad \lvert x\rvert=-x\quad(x<0) \]`) this is refused |
 | `Let $x$ be a real number with $x^3>1$. Then \[ x^2>1, \qquad x>0. \]` | refused: the text has a condition on `x`, so `$x>0$` may be one more statement or one more condition. Write `\quad\text{and}\quad` or `\quad\text{if }` in front of it. A condition of a later letter counts too: after `Let $a$ and $b$ be real numbers with $a>b$.`, `$a\ge0$` at the end of a display is refused. The same after `For every $x>1$ we have`, behind several formulas that name `x` (`\[ x^2\ge0, \qquad x^4\ge0, \qquad x>0. \]`), and with a bound that names its own letter (`$x\le\lvert x\rvert$`) |
+| `Let $x$ and $y$ be real numbers. Suppose that \[ x+y=1, \qquad x>0. \]` (`with`, `such that`, `If`; also `\[ a\le b, \qquad b\le c \]`) | in an assumption, one more assumption: `Suppose that $x+y=1$ and $x>0$.` Where the letter is an argument in the formula before it, `\[ f(x)\ge0, \qquad x\ge0 \]`, this is refused: is it meant for this `x`, or for every `$x\ge0$`? Write `\quad\text{and}\quad` or `\quad\text{for every }` in front of it |
+| `Let $(a_n)$ be a sequence of real numbers. Then \[ a_0^2\ge a_0 \quad\text{if }a_0\ge1. \]` (`for`, `\qquad(a_0\ge1)`), `Suppose that \[ a_{n+1}\ge a_n, \qquad a_0>0. \]` | a term of the sequence is no new letter: a condition on `a_0`, and two assumptions on the sequence. In a claim, `\[ a_n\ge0, \qquad a_0\ge0 \]` is refused: `$a_0\ge0$` may be a condition of the first formula. After `Let $a_n=\frac1n$ for $n\ge1$.` the terms are numbers that the article defines, and `\[ a_{n+1}\le a_n, \qquad a_1\le1 \]` is two statements |
 
 **A letter that the text has not introduced** gets its range from the last formula:
 
@@ -12630,6 +12636,7 @@ line:
 | `Suppose that \[ f(x)\ge0, \qquad x>0. \]`, `If \[ \int_0^t f(s)\,ds\le t, \qquad t>0, \] then …` | for every `x>0`, for every `t>0`: the letter is the argument of a function or an index, or it stands in an integral, a sum or a probability |
 | `Suppose that \[ a>0, \qquad b>0. \]` | two assumptions, as the first formula does not name `b` |
 | `Suppose that \[ x\le\varepsilon, \qquad \varepsilon>0. \]`, `If \[ x\in A, \qquad x>2, \] then …` | refused in an assumption or a condition: is it meant for every such number or for one? Write `$x\le\varepsilon$ for every $\varepsilon>0$`, or `$x\in A$ and $x>2$` |
+| `Let $n$ be an even integer. Then \[ n=2k, \qquad k\in\mathbb{Z}. \]`, and in the line `Then $n=2k$ for $k\in\mathbb{Z}$.`, `Then $n=2k$, where $k$ is an integer.` | refused: an equation for a number that the text has introduced holds for some `k`, and the words say `for every`. Write `$n=2k$ for some integer $k$` |
 
 ### Terms of a sequence
 
@@ -12678,6 +12685,27 @@ These are refused:
 | --- | --- | --- |
 | `If $A$ or $B$, that is, $C$, then …` | does `$C$` restate `$B$`, or both? | `If $A$ or $B$, that is, if $C$, then …`, or the restated condition first: `If $B$, that is, $C$, or $A$, then …` |
 | `$A$ if $B$, that is, $C$.` | does `$C$` restate the condition, or the whole statement? | `$A$ if $B$, that is, if $C$.`, or `If $B$, then $A$, that is, $C$.` A new sentence `That is, $C$.` would not have the condition |
+
+### Words that no claim says
+
+Some words of a sentence may stand in it without a reading. The claim is made without them, and the
+check lists them at the sentence, so that you can compare:
+`passed over, no claim says it: "The Riemann hypothesis holds"`. These are:
+
+| words | example |
+| --- | --- |
+| words that a restatement says again | `The Riemann hypothesis holds, that is, for every real number $x$, $x^2\ge0$.` In a condition also words that have a reading: `If $x$ is negative, that is, $x>5$, then …` has the condition `$x>5$` |
+| a reason in words | `Since $x$ is small, …`, `… because squaring keeps the order`, `By continuity of $f$, …` (words about an object of the text) |
+| the digits after `\approx` | `$x=\frac23\approx0.67$` |
+| the heading of a result, if it has a formula or a condition | `\begin{theorem}[for $a\ge5$]`. A name, a year and a citation are not listed |
+| a condition in a `\tag` or in a note in the margin | `x^2>25\tag{for $x>5$}` |
+
+If the words matter, write them as a sentence of their own or as a condition: `Suppose that $x<1$.`
+What such words cite is used: `Since $a$ is nonzero by Lemma~\ref{q}, $a^2>0$.` cites the lemma.
+Words that only organize the text (`Clearly`, `as desired`, `We argue by contradiction.`,
+`By induction,`) are not listed. A LaTeX compile gives one warning for each result or definition
+with such words, and one with their number for the proofs. The report of a certificate lists them
+too.
 
 ### Statements made of statements
 
@@ -13466,8 +13494,8 @@ What this gives, and what it does not:
   notions as **not defined here**.
 * What is proved about them is proved for whatever they mean. In Lean each is an
   `opaque` constant (`Foo.Notion.Graph`, `Foo.Notion.chi`), of which the kernel knows the
-  type and nothing else, so a step that uses only what it cites is checked, and a step
-  that needs what a graph is cannot be proved.
+  type and nothing else, so a step that needs only what its proof has cited is checked, and
+  a step that needs what a graph is cannot be proved.
 * Such a step needs a fact from the literature. Quote it as a result with its source in
   the heading. The certificate then holds *given the quoted results*: each is an axiom
   `Foo.Quoted.claimK`, the axioms of the certificate are these and the standard three,
@@ -13718,11 +13746,13 @@ Its domain is what the text says about those variables:
 ### Reasons, restatements and objects chosen in a proof
 
 A proof says why a step holds and which objects it works with, often in words. A reason in words
-asserts nothing: the claim it supports is checked, and the step may use what the sentence cites,
-nothing else. A reason given by a formula is a claim of its own. The words that introduce a reason
-or a consequence are in [Natural wordings](writing.md#natural-wordings). A restatement replaces an informal
-sentence by one that Leanify reads. `tests/Steps/article.tex` uses these forms with examples from
-elementary analysis, `tests/Operators/article.tex` with operators on `L^2`.
+asserts nothing: the claim it supports is checked, and the step may use the steps before it and what
+the proof has cited so far, nothing else. The check lists the reason
+([Words that no claim says](writing.md#words-that-no-claim-says)). A reason given by a formula is a
+claim of its own. The words that introduce a reason or a consequence are in
+[Natural wordings](writing.md#natural-wordings). A restatement replaces an informal sentence by one
+that Leanify reads. `tests/Steps/article.tex` uses these forms with examples from elementary
+analysis, `tests/Operators/article.tex` with operators on `L^2`.
 
 Reasons and restatements:
 

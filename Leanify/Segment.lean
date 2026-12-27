@@ -52,6 +52,9 @@ structure Context where
   titled : Bool := false
   /-- A result whose label is that of a result before it, too: a proof behind it finds it by its number (`Context.key`). -/
   again : Bool := false
+  /-- The heading of a result or a proof, where it says for what the result holds (`\begin{theorem}[for $a\ge5$]`, `Segment.conditional`), by its place in the
+  source. No claim has it, so the reports list it. -/
+  heading : Option (Nat × Nat) := none
   deriving DecidableEq, Repr, Lean.ToExpr, Inhabited
 
 /-- The name by which a proof finds the result that it proves: the label of the result; of
@@ -227,6 +230,27 @@ def skipTitle : List PTok → List PTok × List PTok
     else ([], t :: ts)
   | [] => ([], [])
 
+/-- Whether a heading says for what its result holds: with a formula that states something (`[Case $a\ge5$]`), with a word such as `if` or `only`, or with
+`for` at its beginning (`[for positive numbers]`). A name, a year, a citation or `[Bounds for $x$]` does not. -/
+def conditional (title : List PTok) : Bool :=
+  let signs : List Codes := [w!"le", w!"leq", w!"leqslant", w!"ge", w!"geq", w!"geqslant", w!"ne", w!"neq", w!"ll", w!"gg", w!"in", w!"notin", w!"subset",
+    w!"subseteq", w!"subsetneq", w!"supset", w!"supseteq", w!"mid", w!"nmid", w!"equiv"]
+  let ws := title.filterMap fun p => match p.tok with | .word w => if p.math then none else some (w.map Lex.lower) | _ => none
+  title.any (fun p => p.math && match p.tok with | .msym c => [60, 61, 62].contains c | .cmd n => signs.contains n | _ => false) ||
+  ws.any [w!"if", w!"when", w!"whenever", w!"unless", w!"provided", w!"assuming", w!"assume", w!"suppose", w!"supposing", w!"only", w!"except",
+    w!"conditional", w!"conditionally"].contains ||
+  (match ws with
+    | w :: r => [w!"for", w!"under", w!"given"].contains w ||
+        ([w!"in", w!"with"].contains w && (title.any (·.math) || r.any [w!"case", w!"cases"].contains))
+    | [] => false)
+
+/-- The place of the heading `title` at the start of `ts`, if it says for what its result holds. -/
+def headingPlace (title ts : List PTok) : Option (Nat × Nat) :=
+  if !conditional title then none else
+  match title, ts[title.length + 1]? with
+  | a :: _, some b => some (a.pos, b.pos)
+  | _, _ => none
+
 structure St where
   out : List Sentence := []
   cur : List PTok := []
@@ -341,6 +365,13 @@ def proofTarget (labels : List Codes) : List PTok → Codes
     | .ref .eqref l => if labels.contains l then l else proofTarget labels ts
     | _ => proofTarget labels ts
 
+/-- Whether a centered part of the text belongs to the sentence around it, as a display does: it has a formula, or stands in a result or a proof and has a
+word. A centered table or drawing does not. -/
+def centered (inText : Bool) (ts : List PTok) : Bool :=
+  let body := ts.takeWhile fun p => p.tok != .finish w!"center"
+  (body.any fun p => p.math || (!inText && match p.tok with | .word _ => true | _ => false)) &&
+  body.all fun p => match p.tok with | .begin e => p.math || Lex.wDisplayEnvs.contains e || Lex.wListEnvs.contains e | _ => true
+
 def go : Nat → List PTok → St → St
   | 0, _, s => s
   | _ + 1, [], s => s
@@ -353,7 +384,8 @@ def go : Nat → List PTok → St → St
     else
     match t.tok with
     | .begin e =>
-      if wSkipEnvs.contains e then go f ts { flush s with skipDepth := 1 }
+      if e == w!"center" && centered (s.ctx.kind == .text) ts then go f ts s
+      else if wSkipEnvs.contains e then go f ts { flush s with skipDepth := 1 }
       else if wResults.contains e || e == wNotion then
         let s := flush s
         let (title, rest) := skipTitle ts
@@ -364,16 +396,16 @@ def go : Nat → List PTok → St → St
         let isNotion : Bool := e == wNotion
         let name : Codes := if isNotion then w!"definition" else e
         let again := !lab.isEmpty && s.resultLabels.contains lab
-        let c : Context := { kind := .result name, env := n, label := lab, sec := s.sec, quoted, notions := isNotion, again }
+        let c : Context := { kind := .result name, env := n, label := lab, sec := s.sec, quoted, notions := isNotion, again, heading := headingPlace title ts }
         -- (a proof after it proves this result, also where the result has no label)
         let labels := if lab.isEmpty then s.resultLabels else lab :: s.resultLabels
         go f rest { s with ctx := c, envCount := n, lastResult := c.key, resultLabels := labels,
                            proved := s.proved && !wProved.contains name }
       else if e == wAssumption && s.ctx.kind == .text then
         let s := flush s
-        let (_, rest) := skipTitle ts
+        let (title, rest) := skipTitle ts
         let (lab, rest) := labelOf rest
-        go f rest { s with ctx := { sec := s.sec, label := lab } }
+        go f rest { s with ctx := { sec := s.sec, label := lab, heading := headingPlace title ts } }
       else if e == w!"@proofsec" then
         let s := flush s
         let (target, rest, titled) := match ts with
@@ -389,7 +421,7 @@ def go : Nat → List PTok → St → St
           | [] => (s.nextProved, !s.secTarget.isEmpty && s.proved)
           | l => (l, true)
         let n := s.envCount + 1
-        let c : Context := { kind := .proof, env := n, proves := target, sec := s.sec, titled }
+        let c : Context := { kind := .proof, env := n, proves := target, sec := s.sec, titled, heading := headingPlace title ts }
         go f rest { s with ctx := c, envCount := n, proved := s.proved || target == s.lastResult }
       else if Lex.wDisplayEnvs.contains e then
         -- the display joins the current sentence; a final period ends it
@@ -421,6 +453,7 @@ def go : Nat → List PTok → St → St
         let c : Context := { sec := s.sec }
         go f ts { flush s with ctx := c, items := [] }
       else if Lex.wListEnvs.contains e then go f ts { flush s with items := s.items.drop 1 }
+      else if e == w!"center" then go f ts s
       else go f ts (flush s)
     | .par => if s.tfae then go f ts s else go f ts (flush s)
     | .cmd n =>
