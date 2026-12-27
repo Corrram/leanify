@@ -2310,8 +2310,68 @@ We write $d(n)$ for $n^2+n$. \begin{theorem} Let $d$ be an integer. Then $d(d+1)
 Let $b$ be a positive real number. We write $s(x)$ for $x+b$. \begin{theorem} Let $b$ and $x$ be real numbers. Then $s(x)>x$. \end{theorem}
 ! use another letter for the new one
 
+Let $b$ be a positive real number. We write $s(x)$ for $x+b$. \begin{theorem} For all real numbers $b$ and $x$, we have $s(x)>x$. \end{theorem}
+! of which the text says more
+
+Let $b$ be a real number. Suppose that $b>0$. We write $s(x)$ for $x+b$. \begin{theorem} Let $b$ be a real number. Then $s(1)>1$. \end{theorem}
+! use another letter for the new one
+
+Let $b$ be a real number. Suppose that $b>0$. We write $s(x)$ for $x+b$. \begin{theorem} Let $x$ be a real number. Then $s(x)>x$. \end{theorem}
+= \begin{theorem} Let $b$ and $x$ be real numbers with $b>0$. Then $x+b>x$. \end{theorem}
+
+Let $b$ be a positive real number. We write $s(x)$ for $x+b$. \begin{theorem} Let $b\ge1$ and let $x$ be a real number. Then $s(x)>x$. \end{theorem}
+= \begin{theorem} Let $b\ge1$ and let $x$ be a real number. Then $x+b>x$. \end{theorem}
+
+Let $b$ be a positive real number. We write $s(x)$ for $x+b$. \begin{theorem} For every positive integer $b$, we have $s(1)>1$. \end{theorem}
+= \begin{theorem} For every positive integer $b$, we have $1+b>1$. \end{theorem}
+
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be an increasing function. We write $s(x)$ for $f(x)+x$. \begin{theorem} Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function and let $x<y$. Then $s(x)<s(y)$. \end{theorem}
+! of which the text says more
+
+Let $a\coloneqq2$. We write $s(x)$ for $x+a$. \begin{theorem} Let $a$ and $x$ be real numbers. Then $s(x)>x$. \end{theorem}
+! use another letter for the new one
+
+We write $s$ for the sine function. \begin{theorem} Let $s$ be a real number with $s\ne0$. Then $s^2>0$. \end{theorem}
+= We write $s$ for the sine function. \begin{theorem} Let $t$ be a real number with $t\ne0$. Then $t^2>0$. \end{theorem}
+
+We write $s(n)$ for $n+1$. Let $s(n)=n^2$ for every wibble $n$. \begin{theorem} Then $s(2)=4$. \end{theorem}
+! a sentence that is not read says what $s(n)$ is
+
+For a set $A\subseteq\mathbb{R}$, we write $h(A)$ for $\{x+1 : x\in A\}$. For a wibble $a\in\mathbb{R}$, we write $h(a)\coloneqq a^2$. \begin{theorem} Let $x$ be a real number. Then $h(x)=x^2$. \end{theorem}
+! a sentence that is not read says what $h(a)$ is
+
 \begin{definition} For $x\ge0$, let $\sqrt{x}=x+1$. \end{definition} \begin{theorem} We have $\sqrt1=2$. \end{theorem}
 ! gives the sign $\sqrt{x}$ another meaning than the usual one
+
+# Signs that stand for a number
+
+We write $a\to b$ for $\max\{b-a,0\}$. \begin{theorem} Then $1\to3=2$. \end{theorem}
+= \begin{theorem} Then $\max\{3-1,0\}=2$. \end{theorem}
+
+We write $a\to b$ for $\max\{b-a,0\}$. \begin{theorem} Let $x$ be a real number. If $x\to3=0$, then $x\ge3$. \end{theorem}
+= \begin{theorem} Let $x$ be a real number. If $\max\{3-x,0\}=0$, then $x\ge3$. \end{theorem}
+
+We write $a\to b$ for $\max\{b-a,0\}$. \begin{theorem} Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Then $f(1)\to f(2)\ge0$. \end{theorem}
+= \begin{theorem} Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Then $\max\{f(2)-f(1),0\}\ge0$. \end{theorem}
+
+We write $a\sim b$ for $a+2b$. \begin{theorem} Then $7=1\sim3$. \end{theorem}
+= \begin{theorem} Then $7=1+2\cdot3$. \end{theorem}
+
+We write $a\sim b$ if $|a-b|\le1$. \begin{theorem} Then $1\sim2=2$. \end{theorem}
+= \begin{theorem} Then $|1-2|\le1\land2=2$. \end{theorem}
+
+# Definitions about the elements of a set
+
+Let $G$ be a group. For $g,h\in G$ we define $c(g,h)=ghg^{-1}h^{-1}$. \begin{theorem} Let $H$ be a group and let $h\in H$. Then $c(h,h)=1$. \end{theorem}
+! which nothing connects with that set
+
+Let $G$ be a group. For $g,h\in G$ we define $c(g,h)=ghg^{-1}h^{-1}$. \begin{theorem} Let $H$ be a subgroup of $G$ and let $h\in H$. Then $c(h,h)=1$. \end{theorem}
+= Let $G$ be a group. For $g,h\in G$ we define $c(g,h)=ghg^{-1}h^{-1}$. \begin{theorem} Let $H$ be a subgroup of $G$. For every $h\in H$ we have $c(h,h)=1$. \end{theorem}
+
+# Functions that nothing introduces
+
+Let $x$ be a real number. If $f(2x)=1$, then $f(4x)=2$.
+! say before what function it is
 
 # Letters with which a symbol was defined
 
