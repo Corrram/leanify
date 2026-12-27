@@ -181,7 +181,8 @@ join statements, by their first and last places. `skeleton`: a statement without
 the result has introduced before this sentence, `loose`: those of them that the condition of an earlier sentence has introduced (`if $x>0$, …`).
 `own`: those that this sentence has introduced before the words that are read. `led`: what the phrases in front of the statement that is read, and in
 front of the statements before it, say of the letters that they introduce; `earlier`: those of the statements before it alone. `held`, `heldEarlier`: so the
-letters in force that a condition there is about. `goesOn`: the statement that is read stands behind `, with` (`Run.goesOn`). -/
+letters in force that a condition there is about. `goesOn`: the statement that is read stands behind `, with` (`Run.goesOn`). `hyp`: the statement is one of a
+condition or an assumption. `objects`: the letters of the phrases `there is … such that` that it is a condition of. -/
 structure Env where
   parse : Items → Option Sent
   known : List Codes
@@ -199,6 +200,8 @@ structure Env where
   held : List Codes := []
   heldEarlier : List Codes := []
   goesOn : Bool := false
+  hyp : Bool := false
+  objects : List Codes := []
 
 def Env.with (e : Env) (ls : List Codes) : Env := { e with known := ls ++ e.known, vars := ls ++ e.vars, own := ls ++ e.own }
 
@@ -211,7 +214,7 @@ def Env.under (e : Env) (s : Scope) : Env :=
                         held := (s.conds.flatMap (·.heads) ++ e.held).filter (!s.own.contains ·) }
 
 /-- What is in force for the statements inside a condition: the letters, and nothing of how the statements around it introduce theirs. -/
-def Env.inside (e : Env) : Env := { e with led := [], earlier := [], held := [], heldEarlier := [], goesOn := false }
+def Env.inside (e : Env) : Env := { e with led := [], earlier := [], held := [], heldEarlier := [], goesOn := false, hyp := true }
 
 /-- Whether the end of `before` and the start of `rest` stand in one display. -/
 def Env.inOne (e : Env) (before rest : Items) : Bool := match before.getLast?, rest.head? with
@@ -654,6 +657,16 @@ def rangeAt (cond : Env → Items → Option Got) (e : Env) (is : Items) : R (Op
     let apart (s : Scope) (q : Items) : Bool := match cutLast [ph!"and", ph!"or", ph!"but"] q with
       | some (a, _, x) => has [w!"with", w!"satisfying"] a && !has [w!"such"] a && startsStatement x && x.any (·.isIn verbWords) && !meet s.own (freeIn e x)
       | none => false
+    -- (`if $a\le b+\varepsilon$ for all $\varepsilon>0$ and $b\le a$, then …`: a formula whose first letter has been introduced before is a condition of its own)
+    let second (j : Nat) : Option (Scope × Nat) := do
+      if j < 2 || !(here[j]?).any (·.key == w!"and") || has [w!"with", w!"satisfying", w!"such"] (here.take j) then none
+      let some (.mt ts) := here[j + 1]? | none
+      if !isStatement ts || (headsOf ts).isEmpty || !(headsOf ts).all fun v => (e.hyp && e.known.contains v) || e.objects.contains v then none
+      let s ← quantifier cond e (is.take j)
+      if s.own.isEmpty || meet s.own (lettersIn [.mt ts]) then none else some (s, j)
+    match (List.range here.length).findSome? second with
+    | some (s, j) => .ok (some ({ s with words := is.take j }, is.drop j))
+    | none =>
     match ends.findSome? fun j => (quantifier cond e (is.take j)).bind fun s => if apart s (is.take j) then none else some (s, j) with
     | none => .ok none
     | some (s, j) =>
@@ -1404,7 +1417,7 @@ def runs : Nat → Env → Op → Bool → Items → R (List Run)
       let held := every.isSome && rest.any fun r => r.tail.any fun u => u.kind == .cond && !u.own.isEmpty && meet u.names s.own
       return front { s with subject := every.isSome, hard := s.hard || held } rest
     if let some (s, t) := existFront e is then
-      return front s (← runs f (e.under s) op comma t)
+      return front s (← runs f { e.under s with objects := s.own ++ e.objects } op comma t)
     if is.head?.any (·.isIn [w!"both", w!"either"]) && startsClause (is.drop 1) then
       match ← runs f e op comma (is.drop 1) with
       | r :: rest =>
@@ -1414,7 +1427,7 @@ def runs : Nat → Env → Op → Bool → Items → R (List Run)
       | [] => unread
     let again : Option (Run × Option (Op × Bool × Items)) ← match newAgain e is with
       | none => pure none
-      | some (here, e') => match (do eval f e' .inner (← settle e' (← runs f e'.inside .and false here)) : R Got) with
+      | some (here, e') => match (do eval f e' .inner (← settle e' (← runs f { e'.inside with hyp := e.hyp } .and false here)) : R Got) with
         | .error .unread => pure none
         | .error (.unclear msg) => unclear msg
         | .ok g =>
@@ -2052,6 +2065,7 @@ end
 
 /-- The statements of the condition `is` of another sentence (`A real number $x$ is called good if A and B, or C.`), as one clause. -/
 def condition (e : Env) (is : Items) : R Got := do
+  let e := { e with hyp := true }
   let fuel := 6 * is.length + 60
   eval fuel e .inner (← settle e (← runs fuel e .and false is))
 
@@ -2225,6 +2239,7 @@ def read (parse : List PTok → Option Sent) (vars names constants : List Codes)
       return ← match both with
         | .error .unread => if e.lenient then unread else unclear unclearSuch
         | r => r
+    let e := { e with hyp := pl == .hyp }
     let rs ← settle e (← runs fuel e .and false is)
     if !compound rs && pl == .claim then unread
     if !e.lenient then if let some v := textTakenAgain e ofText rs then unclear (unclearAgain (v, true))

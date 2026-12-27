@@ -3743,13 +3743,25 @@ def complementVars (np : List Chunk) : List Codes :=
   let own := npVars (np.take (np.length - rest.length))
   (npVars (before ++ rest)).filter (!own.contains ·)
 
-/-- Whether a noun phrase has no letter of its own: its first formula belongs to a preposition, `element in $A$`, `integer greater than $N$`. -/
+/-- Words that say how large something is or of which sort. Behind `of`, `with` or `having` a letter after them belongs to them: `group of order $n$`,
+not `radius $r$`. -/
+def measureWords : List Codes := [w!"order", w!"degree", w!"dimension", w!"length", w!"size", w!"characteristic", w!"index", w!"rank", w!"level", w!"weight",
+  w!"genus", w!"cardinality", w!"radius", w!"exponent", w!"diameter", w!"height", w!"width", w!"depth", w!"norm", w!"period", w!"girth", w!"measure", w!"volume",
+  w!"area", w!"type", w!"class", w!"conductor", w!"discriminant", w!"parameter", w!"mean", w!"variance"]
+
+/-- Whether a noun phrase has no letter of its own: its first formula belongs to a preposition, `element in $A$`, `integer greater than $N$`, `graph with
+at most $n$ vertices`, or to what a preposition says of the object, `group of order $n$`. -/
 def npNameless (np : List Chunk) : Bool :=
   (variableLast np).isNone && match np.findIdx? fun c => match c with | .m _ => true | _ => false with
-    | some (i + 1) => match np[i]? with
-      | some (.w w) => [w!"of", w!"in", w!"on", w!"over", w!"to", w!"from", w!"at", w!"by", w!"containing", w!"than", w!"modulo", w!"dividing", w!"through",
-          w!"between", w!"without", w!"into", w!"onto", w!"under", w!"except", w!"within", w!"inside", w!"outside"].contains w
-      | _ => false
+    | some (i + 1) => match np[i]?, np[i + 1]? with
+      | some (.w w), some (.m ts) => [w!"of", w!"in", w!"on", w!"over", w!"to", w!"from", w!"at", w!"by", w!"containing", w!"than", w!"modulo", w!"dividing", w!"through",
+          w!"between", w!"without", w!"into", w!"onto", w!"under", w!"except", w!"within", w!"inside", w!"outside"].contains w ||
+        -- (a letter alone: `real number with $x>0$` gives the object its letter)
+        ((varName ts).isSome && ([w!"with", w!"having", w!"most", w!"least", w!"exactly", w!"precisely", w!"approximately", w!"above", w!"below", w!"near", w!"around",
+          w!"about", w!"exceeding", w!"generating"].contains w || (measureWords.contains w && (np.take i).any fun c => match c with
+            | .w p => [w!"of", w!"with", w!"having"].contains p
+            | _ => false)))
+      | _, _ => false
     | _ => false
 
 /-- The letters that a noun phrase introduces: `$d$` of `divisor $d$ of $n$`, not `$n$`; and the names of its maps, `$f$` of
@@ -14806,8 +14818,12 @@ def statedIn : Nat → Clause → List MT
     | .existsNPs nps cs => around (nps.flatMap npOwn) (nps.flatMap npSays ++ cs.flatMap (statedIn f))
     | .everyNP np _ _ | .everyIs np _ _ | .everyMod np _ => around (npOwn np) (clauseUses 4 c)
     | .npVerb _ cs => around (firstLetters cs) (clauseUses 4 c)
-    -- (`$e$ is the element of $G$ with $ex=x$ for all $x\in G$`: the letters of a range among the words are bound there)
-    | .isA s np _ => s :: around (Grammar.rangeLetters np) ((mathsOf np).filterMap Math.parseFormula)
+    -- (`$e$ is the element of $G$ with $ex=x$ for all $x\in G$`: the letters of a range among the words are bound there, and in the subject where it has
+    -- one of them, `$f(x)$ is an integer for every real number $x$`)
+    | .isA s np _ =>
+      let vs := Grammar.rangeLetters np
+      let ms := (mathsOf np).filterMap Math.parseFormula
+      if (freeIds 64 [] s).any vs.contains then around vs (s :: ms) else s :: around vs ms
     | c => clauseUses 4 c
 where
   /-- The letter of the subject, before a verb of the article. -/
@@ -14952,29 +14968,38 @@ def outsideText (v : Codes) : Codes :=
   v ++ w!" is not defined outside the phrase that introduces it: say in this phrase all that is said of " ++ q ++ w!" (there is an integer " ++ q ++
     w!" with …), or introduce " ++ q ++ w!" before (Let " ++ q ++ w!" be …, If " ++ q ++ w!" is …, then …)"
 
-/-- What a clause says of single objects, also in its parts: each object with the words. -/
-def saidWith : Nat → Clause → List (MT × List Codes)
+/-- What a clause says of single objects, also in its parts: each object with the words, those of each property. -/
+def saidWith : Nat → Clause → List (MT × List (List Codes))
   | 0, _ => []
   | f + 1, c => match c with
-    | .isA s np _ => [(s, wordsOf np)]
-    | .notions s names _ => [(s, names.flatten)]
-    | .adjectives s adjs => [(s, adjs.flatMap (·.1))]
+    | .isA s np _ => [(s, [wordsOf np])]
+    | .notions s names _ => [(s, names)]
+    | .adjectives s adjs => [(s, adjs.map (·.1))]
     | .both cs => cs.flatMap (saidWith f)
     | .orC p q | .iffC p q | .xorC p q | .ifClause p q | .firstOf p q => saidWith f p ++ saidWith f q
     | .ifThen _ c | .under _ c | .thereIs _ c | .forEveryNP c _ | .noneExist c | .aliased _ c => saidWith f c
     | _ => []
 
-/-- Whether the words are said of a sequence as a whole, as in `$(a_n)$ is increasing`: the index then belongs to its name. -/
-def ofWholeSequence (sc : Scope) (s : MT) (ws : List Codes) : Bool := match s with
-  | .sub (.id a) (.id _) => ws.any [w!"increasing", w!"decreasing", w!"nondecreasing", w!"nonincreasing", w!"monotone", w!"monotonic", w!"bounded", w!"unbounded",
-      w!"convergent", w!"divergent", w!"cauchy", w!"constant", w!"summable", w!"periodic", w!"injective"].contains &&
-    (match Elab.lookupLocal sc a with | some (_, .fn .real .real) => true | _ => false)
+/-- Whether the words are said of a sequence as a whole, as in `$(a_n)$ is increasing`: the index then belongs to its name. `known`: the sequences that
+the sentence introduces itself. -/
+def ofWholeSequence (st : St) (sc : Scope) (known : List Codes) (s : MT) (ws : List (List Codes)) : Bool := match s with
+  | .sub (.id a) (.id _) =>
+    let ofMaps (t : Ty) : Bool := match t with | .fn (.fn _ _) .prop => true | _ => false
+    (ws.any fun w => (w.any [w!"increasing", w!"decreasing", w!"nondecreasing", w!"nonincreasing", w!"monotone", w!"monotonic", w!"bounded", w!"unbounded",
+        w!"convergent", w!"divergent", w!"converges", w!"diverges", w!"cauchy", w!"constant", w!"summable", w!"periodic", w!"injective", w!"sequence",
+        w!"sequences"].contains) || ((st.notions.lookup w).bind (st.globs[·]?)).any fun g => ofMaps g.ty) &&
+    (known.contains a || match Elab.lookupLocal sc a with | some (_, .fn .real .real) => true | _ => false)
   | _ => false
 
 /-- The sequences of which the clauses say something as a whole, `(a_n)` of `$(a_n)$ is bounded`: the letter `n` belongs to the name there, also behind
-a range that has the same letter (`If $a_n=a_m$ for some $n\ne m$, then $(a_n)$ is not strictly increasing.`). -/
-def wholeSequencesIn (sc : Scope) (cs : List Clause) : List MT :=
-  ((cs.flatMap (saidWith 16)).filter fun (s, ws) => ofWholeSequence sc s ws).map (·.1)
+a range that has the same letter (`If $a_n=a_m$ for some $n\ne m$, then $(a_n)$ is not strictly increasing.`, `If $(a_n)$ is a sequence with $a_n>0$ for
+all $n$, then $(a_n)$ is bounded below.`). -/
+def wholeSequencesIn (st : St) (sc : Scope) (cs : List Clause) : List MT :=
+  let said := cs.flatMap (saidWith 16)
+  let known := said.filterMap fun (s, ws) => match s with
+    | .sub (.id a) (.id _) => if (Elab.lookupLocal sc a).isNone && ws.any (·.contains w!"sequence") then some a else none
+    | _ => none
+  (said.filter fun (s, ws) => ofWholeSequence st sc known s ws).map (·.1)
 
 /-- A phrase binds its letter for itself alone. Where another part of the clauses `cs`, or one of the formulas `others`, names the letter, and nothing
 else introduces it (`$2x>0$ if every $x\in A$ is positive`, `If there is an integer $a>m$, then $a$ is positive.`), it is not defined there. In a result
@@ -14982,7 +15007,7 @@ else introduces it (`$2x>0$ if every $x\in A$ is positive`, `If there is an inte
 def lettersInside (sc : Scope) (others : List MT) (cs : List Clause) (isResult : Bool := false) : M Unit := do
   let bound := (cs.flatMap (boundInside 16)).eraseDups
   if bound.isEmpty then return
-  let sequences := wholeSequencesIn sc cs
+  let sequences := wholeSequencesIn (← get) sc cs
   for m in others ++ cs.flatMap (statedIn 16) do
     if sequences.any (Math.sameTerm 8 m) then continue
     if (freeIds 64 [] m).any bound.contains then
@@ -15016,7 +15041,7 @@ part of the sentence names such a letter (`…, then $x=0$.`), the text does not
 number each (`settleLetters`). -/
 def rangesInside (sc : Scope) (single : List Codes) (c : Clause) : M Unit := do
   -- (`If $a_n=a_m$ for some $n\ne m$, then $(a_n)$ is not strictly increasing.`)
-  let sequences := wholeSequencesIn sc [c]
+  let sequences := wholeSequencesIn (← get) sc [c]
   for (vs, h, k) in conditionsOver 16 [] c do
     let own := ((statedIn 16 h).flatMap (quantified 64)).filter fun v => !single.contains v && !vs.contains v
     if own.isEmpty then continue
@@ -16610,11 +16635,23 @@ def rangesOfPhrase : Nat → List Chunk → Option (List (List Chunk × Bind))
     | [] => none
     | r => some [(front, .noun r)]
 
-/-- A clause whose range is about the argument of the functions that it speaks of, said on the set of the range. -/
-def onItsRange (sc : Scope) (c : Clause) : M Clause := do
+/-- A clause whose range is about the argument of the functions that it speaks of, said on the set of the range. `outer`: what the phrases in front of the
+clause say. A range on a letter of theirs is about them: `Every continuous function on $[0,a]$ is bounded for every $a>0$.` -/
+def onItsRange (sc : Scope) (c : Clause) (outer : List MT := []) : M Clause := do
   let onRange (b : Bind) (k : Clause) : M (Option Clause) := do
     let some (vs, S) ← rangeSetOf sc b | return none
+    let st ← get
+    if vs.any (namesLetter st · outer) then return none
     statedOn sc vs S 8 k
+  -- (`$a$ is an integer with $a\ge x$ for all $x\in A$`: the noun says what the object is, and the range is about the condition alone)
+  let st ← get
+  let c : Clause := match c with
+    | .under b (.both ks) =>
+      let named (k : Clause) : Bool := (lettersOfBind b).any (namesLetter st · (clauseMaths k))
+      let nouns := ks.takeWhile fun k => !named k && match k with | .isA _ (.w a :: _) _ => a == w!"a" || a == w!"an" | _ => false
+      let rest := ks.drop nouns.length
+      if nouns.isEmpty || !rest.any named || (b matches .ifCond _) then c else .both (nouns ++ [.under b (match rest with | [k] => k | _ => .both rest)])
+    | c => c
   let go (b : Bind) (k : Clause) : M Clause := do pure ((← onRange b k).getD c)
   match c with
   | .under b k => go b k
@@ -16683,7 +16720,7 @@ def claimsOnRanges (sc : Scope) (binds : List Bind) (cls : List CClause) : M (Li
           else ks := out
     if !keep.isEmpty then front := front ++ [match b with | .many _ => .many keep | b => b]
   let said ← ks.mapM fun (cl : CClause) => do
-    pure { cl with clause := ← onItsRange ((front ++ cl.binds).flatMap scopeOfMaps ++ sc) cl.clause }
+    pure { cl with clause := ← onItsRange ((front ++ cl.binds).flatMap scopeOfMaps ++ sc) cl.clause (bindMaths (front ++ cl.binds)) }
   pure (front, said)
 
 /-- Where a clause stands: a hypothesis or the condition of a definition; a claim, of which only the hypotheses count; a claim whose letters
@@ -17240,8 +17277,10 @@ def attachNew (before out : List BindInfo) (φ : MT) : M (List BindInfo) := do
 /-- The binders `bs`, with the values at which the terms of the formulas `fs`, and of what the text says of the letters (`says`), exist
 (`Elab.valueDomain`) as a condition on the letters that a bound alone (`alone`) or a condition (`named`) introduces, where these conditions `conds` do not
 give the letter a first and a last value. An index of infinite sequences is a natural number (`there is $n<5$ such that $a_n=0$`): with `nat` always if
-`fs` has a term with it, otherwise where no numeral is below it (`$n\ge1$` is then read as an integer from `1` on). -/
-def rangedBinders (nat : Bool) (sc : Scope) (bs : List BindInfo) (alone named : List Codes) (conds says fs : List MT) : M (List BindInfo) := do
+`fs` has a term with it, otherwise where no numeral is below it (`$n\ge1$` is then read as an integer from `1` on). `given` are more conditions that the text
+says of the letters, and that stay conditions of their own (`If $C>0$ and …`). -/
+def rangedBinders (nat : Bool) (sc : Scope) (bs : List BindInfo) (alone named : List Codes) (conds says fs : List MT) (given : List MT := []) :
+    M (List BindInfo) := do
   let all := bs.map (·.name)
   let names := alone ++ named
   let conds := conds.map (MT.withNames names)
@@ -17256,7 +17295,12 @@ def rangedBinders (nat : Bool) (sc : Scope) (bs : List BindInfo) (alone named : 
       if !last.isEmpty then
         let ranged := (← Elab.valueRanges sc b.name terms).filter (·.range.says)
         if !ranged.isEmpty && ranged.all (fun t => last.any fun w => MT.mentions w 32 t.at_) then continue
-      if let some d ← Elab.valueDomain sc all b.name terms (bound := true) then
+      -- (the letters after it that lie where the terms with both of them exist, or in a range that the text writes with this letter)
+      let carry := ((all.drop (j + 1)).filter fun w =>
+        if names.contains w then !Elab.boundedBoth all w conds
+        else says.any fun φ => match φ with | .chain (.tuple []) [(.mem, d)] => MT.mentions b.name 32 d | _ => false) ++
+          (fs ++ says).flatMap (Elab.rangedLetters b.name 64)
+      if let some d ← Elab.valueDomain sc all b.name terms (bound := true) (given := conds ++ given.map (MT.withNames names)) (carry := carry) then
         let isNumber : Bool := match d.base with | .type t _ => t == Ty.real | _ => true
         let isNat : Bool := match d.base with | .set (.id s) => s == w!"\\mathbb{N}" && Math.isIndexLetter b.name | _ => false
         if isNumber then
@@ -17288,7 +17332,7 @@ def newNumbers (sc : Scope) (hs : List Clause) (vs : List Codes) (fs : List MT) 
   let mut late : List BindInfo := []
   for v in vs do
     let bs ← numberIn sc hs v
-    let r ← rangedBinders true (scopeOf ((← get).envBinders ++ late)) bs [] [v] [] [] fs
+    let r ← rangedBinders true (scopeOf ((← get).envBinders ++ late)) bs [] [v] [] [] fs (given := hs.flatMap (factsIn 8))
     if r == bs then front := front ++ bs else late := late ++ r
   pure (front, late)
 
@@ -21125,7 +21169,7 @@ def plainNumber (b : BindInfo) : Option BindInfo :=
 
 /-- The finding about a display that ends with a formula alone, on a letter that the text has introduced. -/
 def displayRangeText (v : Codes) : Codes :=
-  w!"the display ends with a formula about $" ++ v ++ w!"$, which the text has introduced before with a condition: it may be one more statement or a condition of the first one. Write \\quad\\text{and}\\quad or \\quad\\text{if } in front of it"
+  w!"the display ends with a formula about $" ++ v ++ w!"$, which the text has introduced before: it may be one more statement or a condition of the first one. Write \\quad\\text{and}\\quad or \\quad\\text{if } in front of it"
 
 /-- The same about a row of a display. -/
 def displayRowText (v : Codes) : Codes :=
@@ -25391,7 +25435,8 @@ def sequenceDefs (c : SentCtx) (bd : Bind) (defs : List MT) (labels : List Codes
   set st
   if !numbers && !first then return ← rangedDefs c bd defs labels
   if users.isEmpty then
-    fail E.finding (w!"no equation of this sentence has a letter of its range: say the range of the letter that they name, or leave it out")
+    let name := match (defs.flatMap definedBy).head? with | some k => w!"the definition of $" ++ k ++ w!"$" | none => w!"a definition of this sentence"
+    fail E.finding (name ++ w!" has no letter of the range in front of it: leave this range out, say it of the letter that the definition names, or give the definition a sentence of its own")
   let index := (steps.map (·.2.1)).eraseDups
   if let some (k, p) := defs.findSome? fun m => (firstOf m).bind fun k => ((named m).find? index.contains).map (k, ·) then
     fail E.finding (w!"a first value of the sequence $" ++ k ++ w!"_" ++ p ++ w!"$ names $" ++ p ++ w!"$, the letter of the range: give it without this letter (Let $a_0=1$ and $a_n=2a_{n-1}$ for $n\\ge1$.)")
