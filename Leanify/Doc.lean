@@ -8745,9 +8745,14 @@ def nounPhrase (np : List Chunk) (outer : Scope := []) : M BindInfo := do
   -- (`Let $c_n=n$ for $n\ge0$. Let $(a_n)$ be a sequence of real numbers with $a_{n+1}=2a_n$.`: the index of the phrase is its own letter, and not the `n`
   -- that the definition has left bound)
   let st0 ← get
-  let index := (mathsOf np).filterMap seqVarIndex
-  let outer := if index.isEmpty then outer else outer.map fun x => if index.contains x.1 && (boundIndex st0 x.1).isSome then ([], x.2) else x
-  let b ← nounPhraseOf np outer
+  let left := ((mathsOf np).filterMap seqVarIndex).filter fun v => (boundIndex st0 v).isSome
+  let b ← if left.isEmpty then nounPhraseOf np outer else do
+    set { st0 with envBinders := st0.envBinders.map fun (b : BindInfo) => if left.contains b.name then { b with name := [] } else b }
+    let b ← tryCatch (nounPhraseOf np (outer.map fun x => if left.contains x.1 then ([], x.2) else x)) fun e => do
+      set st0
+      throw e
+    modify fun st => { st with envBinders := st0.envBinders ++ st.envBinders.drop st0.envBinders.length }
+    pure b
   if !b.name.isEmpty then notePhrase np outer b
   pure b
 
@@ -22108,12 +22113,35 @@ def clauseWithLetter (v w : Codes) : Nat → Clause → Option Clause
     | .both cs => (cs.mapM go).map .both
     | .iffC p q => do pure (.iffC (← go p) (← go q))
     | .orC p q => do pure (.orC (← go p) (← go q))
+    | .adjectives s ws => some (.adjectives (m s) (ws.map fun (n, a) => (n, a.map m)))
+    | .notions s ns d => some (.notions (m s) ns d)
+    | .isA s np n => (bindWithLetter v w 1 (.noun np)).map fun _ => .isA (m s) np n
     | _ => none
 
-/-- The letter that a formula gives a range: `$n\ge0$`, `$0\le n\le2$`, `$n\in\{0,1,2\}$`. -/
-def rangeSaid (φ : MT) : Option Codes := match φ with
-  | .chain (.id v) [(.mem, _)] => some v
-  | φ => (Math.boundOf φ).map (·.1)
+/-- The letter that a formula gives a range, and the range: `$n\ge0$`, `$0\le n\le2$`, `$n\in\{0,1,2\}$`. -/
+def rangeSaid (φ : MT) : Option (Codes × MT) := match φ with
+  | .chain (.id v) [(.mem, d)] => some (v, d)
+  | φ => (Math.boundOf φ).map fun (v, d) => (v, Math.alone d)
+
+/-- A clause with the letter `w`, which is not in force: under a condition that gives it a range it is about every such `w`. -/
+def overRange (w : Codes) : Nat → Clause → Clause
+  | 0, c => c
+  | f + 1, c =>
+    let go := overRange w f
+    let under (φ : MT) (k : Clause) : Option Clause :=
+      let ps := conjunctsOf 8 φ
+      (List.range ps.length).findSome? fun i => ((ps[i]?).bind rangeSaid).bind fun (v, d) => if v != w then none else
+        let rest := ps.take i ++ ps.drop (i + 1)
+        some (.under (.every [w] d) (match rest with | [] => k | [ψ] => .under (.ifCond ψ) k | _ => .under (.ifCond (.conj rest)) k))
+    match c with
+    | .forCond x φ => (under φ (.fact x)).getD c
+    | .ifThen φ k | .ifClause (.fact φ) k | .under (.ifCond φ) k => (under φ k).getD c
+    | .under b k => .under b (go k)
+    | .ifClause h k => .ifClause (go h) (go k)
+    | .iffC p q => .iffC (go p) (go q)
+    | .orC p q => .orC (go p) (go q)
+    | .both cs => .both (cs.map go)
+    | c => c
 
 /-- The letters that a formula binds itself, `n` of `\lim_{n\to\infty}a_n`. -/
 def boundInFormula : Nat → MT → List Codes
@@ -22127,7 +22155,7 @@ def boundInFormula : Nat → MT → List Codes
 def rangedIn : Nat → Clause → List Codes × List Codes
   | 0, _ => ([], [])
   | f + 1, c =>
-    let said (φ : MT) : List Codes := (conjunctsOf 8 φ).filterMap rangeSaid
+    let said (φ : MT) : List Codes := (conjunctsOf 8 φ).filterMap fun p => (rangeSaid p).map (·.1)
     let join (a b : List Codes × List Codes) : List Codes × List Codes := (a.1 ++ b.1, a.2 ++ b.2)
     let own (m : MT) : List Codes := boundInFormula 64 m
     match c with
@@ -22149,22 +22177,35 @@ def valuesAt (v : Codes) : Nat → MT → List (Codes × MT)
       | .sub (.id k) i | .app (.id k) [i] => if (freeIds 64 [] i).contains v then [(k, i)] else []
       | _ => []) ++ (mtChildren m).flatMap (valuesAt v f)
 
+/-- A clause that names the letter `w` and does not bind it, for every index `w`, as `for all $w$` behind it says. -/
+def forEachIndex (w : Codes) : Nat → Clause → Clause
+  | 0, c => c
+  | f + 1, c => match c with
+    | .both cs => .both (cs.map (forEachIndex w f))
+    | c =>
+      let ms := clauseMaths c ++ clauseRanges 16 c
+      if (rangedIn 8 c).2.contains w || !(ms.any fun m => (freeIds 64 [] m).contains w) then c else
+        .under (.every [w] (Math.valueDom (.id w!"\\mathbb{N}") [w] (.conj ms))) c
+
 /-- The assumptions `hyps` of a sentence, where an index that is in force only by a definition is a letter of their own if they say what it ranges over, or speak at this index of a sequence that
 the result has introduced. A statement that compares the values of one sequence or function at several indices, the step of a recursion, is about every index of its range also where the result has
 introduced the letter (`Let $n\ge5$ be an integer. Suppose that $a_{n+1}=2a_n$ for $n\ge0$.`). `whole`: the sentence says nothing else. With the new letters, each behind the one that the author
 writes. -/
 def ownIndices (st : St) (hyps : List Clause) (whole : Bool := true) : List Clause × List (Codes × Codes) :=
   let env := (st.envBinders.map (·.name)).eraseDups
+  -- (also a letter that the running text fixes: `Let $n\ge5$ be an integer.`)
+  let named := hyps.flatMap fun h => (clauseMaths h ++ clauseRanges 16 h).flatMap (freeIds 64 []) ++ (rangedIn 8 h).2
+  let letters := ((env ++ st.fixed.map (·.2.name)).filter named.contains).eraseDups
   let here (e : Nat) : Bool := e == st.curEnv || st.curProved == some e
   let ofResult (k : Codes) : Bool := !familyInForce st k && (isSequence st k || st.seqs.any (·.1 == k) || st.families.any fun x => x.2.1 == k && here x.1)
   let isMap (k : Codes) : Bool := (st.envBinders ++ st.fixed.map (·.2)).any (fun (b : BindInfo) => b.name == k && (match b.ty with | .fn _ _ => true | _ => false)) ||
     st.globs.zipIdx.any fun ((g, i) : Glob × Nat) => g.key == k && (match g.ty with | .fn _ _ => true | _ => false) && Elab.visibleIn st i
-  let maths := hyps.map fun h => clauseMaths h ++ clauseRanges 16 h
-  env.foldl (fun (hyps, new) v =>
+  letters.foldl (fun (hyps, new) v =>
+    let maths := hyps.map fun h => clauseMaths h ++ clauseRanges 16 h
     let left := (boundIndex st v).isSome
     let values (ms : List MT) : List (Codes × MT) := ms.flatMap (valuesAt v 64)
     let ofTerms : Bool := whole && left && (maths.any fun ms => (values ms).any (ofResult ·.1)) &&
-      !(hyps.any fun h => match h with | .fact φ => (conjunctsOf 8 φ).any fun p => rangeSaid p == some v | _ => false) &&
+      !(hyps.any fun h => match h with | .fact φ => (conjunctsOf 8 φ).any fun p => (rangeSaid p).any (·.1 == v) | _ => false) &&
       !(st.envHyps.any fun h => (hypLetters st env h).contains v)
     let several (ms : List MT) : Bool :=
       let vs := (values ms).filter (isMap ·.1)
@@ -22173,7 +22214,8 @@ def ownIndices (st : St) (hyps : List Clause) (whole : Bool := true) : List Clau
       let (given, bound) := rangedIn 8 h
       if left then given.contains v || bound.contains v else given.contains v && several ms
     let w := v ++ [39] ++ (if env.contains (v ++ [39]) then [39] else [])
-    let changed := (hyps.zip maths).map fun (h, ms) => if ofTerms || owns h ms then clauseWithLetter v w 8 h else none
+    let changed := (hyps.zip maths).map fun (h, ms) => if !(ofTerms || owns h ms) then none else
+      (clauseWithLetter v w 8 h).map fun k => let k := overRange w 8 k; if ofTerms then forEachIndex w 8 k else k
     if changed.all (·.isNone) then (hyps, new) else ((hyps.zip changed).map fun (h, k) => k.getD h, (v, w) :: new)) (hyps, [])
 
 /-- `ownIndices` for the conditions of a claim, `If $a_{n+1}=2a_n$ for $n\ge0$, then …`. -/
