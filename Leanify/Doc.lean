@@ -1183,13 +1183,15 @@ def rewriteAll (tpls : List Template) (ts : List PTok) (inForce declared : List 
     | t => t
   let hiddenItem (it : TItem) : TItem := match it with | .fixed t => .fixed (hidden t) | it => it
   let tpls := if operations.isEmpty then tpls else tpls.map fun t => { t with pat := t.pat.map hiddenItem, repl := t.repl.map hiddenItem }
-  -- (`f\colon A\to B`: the arrow of a map is no sign of the article)
-  let rec hide : Bool → List PTok → List PTok
-    | _, [] => []
-    | map, t :: r =>
+  -- (`f\colon A\to B`: the arrow of a map is no sign of the article; the colon of `\{x:x\to3=0\}` says what the elements are. `sets`: how many `\{` are open)
+  let rec hide : Nat → Bool → List PTok → List PTok
+    | _, _, [] => []
+    | sets, map, t :: r =>
       let arrow : Bool := map && (t.tok == .cmd w!"to" || t.tok == .cmd w!"rightarrow" || t.tok == .cmd w!"longrightarrow")
+      let inside : Bool := t.math && t.tok != .mopen && t.tok != .mclose
+      let sets' : Nat := if !inside then 0 else if t.tok == .csym 123 then sets + 1 else if t.tok == .csym 125 then sets - 1 else sets
       (if t.math && !arrow then { t with tok := hidden t.tok } else t) ::
-        hide (t.math && !arrow && t.tok != .cmd w!"mapsto" && (map || t.tok == .cmd w!"colon")) r
+        hide sets' (inside && !arrow && t.tok != .cmd w!"mapsto" && (map || (sets == 0 && (t.tok == .msym 58 || t.tok == .cmd w!"colon")))) r
   let shown (p : PTok) : PTok := match operations.find? fun k => hidden k == p.tok with | some k => { p with tok := k } | none => p
   let rules : List (Template × List Template) := tpls.zipIdx.filterMap fun (t, i) =>
     let same := tpls.filter fun u => u.pat == t.pat
@@ -1211,7 +1213,7 @@ def rewriteAll (tpls : List Template) (ts : List PTok) (inForce declared : List 
         if acc.any (·.tok == signHead sig) then rewriteSign inForce declared i sig j members (members.any (·.states)) (acc.length + 1) 0 acc else acc
       | none => rewriteOver inForce declared tpl.pat members (acc.length + 1) none acc) ts
   let plain := plainScripts (fun (p : PTok) => some p.tok) ts
-  let out := if operations.isEmpty then pass (pass (pass plain)) else (pass (pass (pass (hide false plain)))).map shown
+  let out := if operations.isEmpty then pass (pass (pass plain)) else (pass (pass (pass (hide 0 false plain)))).map shown
   if sameToks out plain then ts else out
 
 /-- The formulas of a sentence, in order (the tokens between `$…$`). -/
@@ -29320,10 +29322,11 @@ introduces is this letter, and no notation that begins with it (`$d(d+1)$` after
 of divisors). And a notation that takes a letter from the text is not read where this letter means another object: a finding stands in its place
 (`Notation.openIssue`). It is read with the new letter where the sentence or the result introduces the letter and names it nowhere else (`Natural.onlyIntroduced`;
 `only`: the letters of the result), for the words would say nothing otherwise, and so in every later sentence (`Template.settled`), if the claim says of the new
-letter what the text says of its own (`St.asNew`, `anewEnough`). Nor is a notation read to which a sentence that is not read has given another meaning
+letter what the text says of its own (`St.asNew`, `anewEnough`). Of the letters `assumed`, the text assumes something in a sentence of its own, which the result
+does not state: no new letter takes their place. Nor is a notation read to which a sentence that is not read has given another meaning
 (`Template.ended`). The second value: such a finding about the notation of a sign (`SymMacro`); the third one: the state with the notations that the sentence
 settles. -/
-def withNotations (st : St) (sec env : Nat) (proved : Option Nat) (only : List Codes) (tpls : List Template) (toks : List PTok) (inForce declared : List Tok) :
+def withNotations (st : St) (sec env : Nat) (proved : Option Nat) (only assumed : List Codes) (tpls : List Template) (toks : List PTok) (inForce declared : List Tok) :
     List PTok × Option Codes × St :=
   let macros := st.symMacros.filter fun (c : SymMacro) => !(c.owes.isEmpty && c.ended.isEmpty) && toks.any fun p => p.math && p.tok == .cmd (c.sym.drop 1)
   if tpls.isEmpty && macros.isEmpty then (toks, none, st) else
@@ -29351,7 +29354,8 @@ def withNotations (st : St) (sec env : Nat) (proved : Option Nat) (only : List C
   let clash (names given : List (Codes × Bool)) (b : BindInfo) : Bool :=
     ((given.any (·.1 == b.name) || (names.any (·.1 == b.name) && (held b.name).isNone)) && !b.ty.bound) || (held b.name).any fun b' => !sameKind b b'
   -- (a definition, a constant or another notation is none that a result introduces so)
-  let exempt (settled : Bool) (b : BindInfo) : Bool := b.ty != .prop && (settled || only.contains b.name)
+  let assumes (v : Codes) : Bool := assumed.contains v || st.assumedOf.any fun e => e.2 == v && (e.1 == Elab.textEnv sec || e.1 == Elab.textEnv Elab.everySection)
+  let exempt (settled : Bool) (b : BindInfo) : Bool := b.ty != .prop && !assumes b.name && (settled || only.contains b.name)
   let other (settled : Bool) (names given : List (Codes × Bool)) (bound : List Codes) (b : BindInfo) : Bool :=
     bound.contains b.name || (!exempt settled b && clash names given b)
   let late (settled : Bool) (names given : List (Codes × Bool)) (owes : List BindInfo) (says : List (Codes × List Tm)) (name : Codes) : List (Codes × Ty × List Tm × Codes) :=
@@ -29754,7 +29758,7 @@ def compileAttempt (useFixed : Bool) (envs : List (Codes × Nat)) (c : CState) (
     -- (and the letters that the notations of the article take from the text, `a` of `We write $s(x)$ for $x+a$.`)
     let owing : List Template := if Notation.declares s.toks then [] else templatesIn st0 toksX
     let toksX := if !(owing.any fun (t : Template) => t.owes.any fun b => inForce.contains b) then toksX else
-      (withNotations st0 s.ctx.sec s.ctx.env proved only owing toksX [] []).1
+      (withNotations st0 s.ctx.sec s.ctx.env proved only s.ctx.assumed owing toksX [] []).1
     let ofSigns : List Codes := (st0.symMacros.filter fun (c : SymMacro) => toksX.any fun p => p.math && p.tok == .cmd (c.sym.drop 1)).flatMap fun (c : SymMacro) =>
       (c.owes.filter inForce.contains).map (·.name)
     let ids : List Codes := match Grammar.chunks (toksX.length + 1) toksX [] with
@@ -29968,7 +29972,7 @@ def compileAttempt (useFixed : Bool) (envs : List (Codes × Nat)) (c : CState) (
     (st0.globs.zipIdx.filter fun (_, i) => Elab.visibleIn st0 i).map (·.1.key)
   let st0 := if st0.asNew.isEmpty then st0 else { st0 with asNew := [] }
   let noted : List PTok × Option Codes × St := if Notation.declares s.toks then (s.toks, none, st0) else
-    withNotations st0 s.ctx.sec s.ctx.env proved only templates s.toks (avoidVars.filterMap Math.keyTok) (st0.letters.filterMap Math.keyTok)
+    withNotations st0 s.ctx.sec s.ctx.env proved only s.ctx.assumed templates s.toks (avoidVars.filterMap Math.keyTok) (st0.letters.filterMap Math.keyTok)
   let s := { s with toks := noted.1 }
   let st0 := noted.2.2
   let st0 := if st0.pendingFinding.isSome then st0 else { st0 with pendingFinding := noted.2.1 }
@@ -33434,13 +33438,13 @@ def expand (ss0 : List Sentence) : List Sentence :=
   let copied : List Nat := (copies.flatMap fun (_, cs) => cs.map (·.start)).eraseDups
   -- (`Suppose that $x>0$.` that introduces its letter too: it is stated once)
   let gone (i : Nat) : Bool := (dependent ++ famS.filter fun x => x.how != 1).any fun x => x.idx == i && copied.contains x.start
-  -- (a result without these sentences does not take the letters from the text of which an assumption says something)
+  -- (a letter of which the text assumes something that the result does not state is not taken from the text)
   let marked (i : Nat) (s : Sentence) : Sentence :=
     if withAssumptions.isEmpty || s.ctx.kind == .text then s else
-    let stated : Bool := firsts.any fun (j, s0) => (s0.ctx.env == s.ctx.env || (s.ctx.kind == .proof && s0.ctx.key == s.ctx.proves)) &&
-      !((copies.lookup j).getD []).isEmpty
-    if stated then s else
-    { s with ctx := { s.ctx with assumed := ((withAssumptions.filter fun x => x.idx < i && x.holds s.ctx.sec).flatMap (·.about)).eraseDups } }
+    let stated : List Codes := firsts.flatMap fun (j, s0) => if s0.ctx.env == s.ctx.env || (s.ctx.kind == .proof && s0.ctx.key == s.ctx.proves) then
+      ((copies.lookup j).getD []).flatMap fun (c : Sentence) => (info c.toks).1 else []
+    let assumed : List Codes := ((withAssumptions.filter fun x => x.idx < i && x.holds s.ctx.sec).flatMap (·.about)).eraseDups.filter fun n => !stated.contains n
+    { s with ctx := { s.ctx with assumed } }
   ss.zipIdx.flatMap fun (s, i) =>
     ((copies.lookup i).getD []) ++ (if gone i then [] else [marked i s])
 
