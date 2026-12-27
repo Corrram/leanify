@@ -20408,7 +20408,12 @@ def clauseTm (c : SentCtx) (sc : Scope) (onVar : Option BindInfo) (lastRhs : Opt
     let p ← vocabPredicate ((b.name, b.ty) :: sc) (.loc 0, b.ty) md
     pure (wrap [b] p)
   | .iff p q => do pure (.iff (← prop sc none p) (← prop sc none q))
-  | .compare l r rr => do relTm r (← term F sc none l) (← term F sc none rr)
+  | .compare l r rr => do
+    let x ← term F sc none l
+    let y ← term F sc none rr
+    if r == .eq then
+      if let some p := Elab.isOnlyMember x y then return p
+    relTm r x y
   | .adjectives s adjs => do
     let s ← pointwise sc s
     -- `$h_t(u,\cdot)$`: the function of the placeholder

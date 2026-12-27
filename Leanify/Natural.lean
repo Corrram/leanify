@@ -6357,7 +6357,7 @@ def orderStep (c : Ctx) (is : Items) : Step := (do
   some [say p ph!"let" ++ subjectOf p (news.map (·.1)) ++ say p ph!"be real numbers with" ++ [.mt ts]] : Option (List Items)).toList
 
 /-- The clauses of a condition with the subject of each as letters: `$x\in A$ is P` says `$x\in A$` and `$x$ is P`, and `$x\in A$ and $y\in B$ are P`,
-`$x,y\in A$ are P` say it of both. -/
+`$x,y\in A$ are P` say it of both. `The integer $a>m$ is P` says `$a>m$` and `the integer $a$ is P`. -/
 def splitSubjects (is : Items) : Option Items :=
   let verbs : List Codes := [w!"is", w!"are"]
   let rec go : Nat → Items → Items → Bool → Items × Bool
@@ -6378,7 +6378,11 @@ def splitSubjects (is : Items) : Option Items :=
             if (v0 == w!"are") != (ns.length ≥ 2) then go f r (i :: acc) ch else
             -- (`and` between the conditions)
             let front := (objs.map fun t => [Item.mt t]).intersperse (say i.pos ph!"and")
-            go f v ((front.flatten ++ say i.pos ph!"and" ++ subjectOf i.pos ns).reverse ++ acc) true
+            -- (`the integer $a>m$ is even`: the noun goes with the letter)
+            let (noun, acc) : Items × Items := match acc with
+              | n :: t :: before => if v0 == w!"is" && n.isIn [w!"integer"] && t.isIn [w!"the"] then ([t, n], before) else ([], acc)
+              | _ => ([], acc)
+            go f v ((front.flatten ++ say i.pos ph!"and" ++ noun ++ subjectOf i.pos ns).reverse ++ acc) true
           else go f r (i :: acc) ch
         | _ => go f r (i :: acc) ch)
       | _ => go f r (i :: acc) ch
