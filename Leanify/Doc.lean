@@ -16131,9 +16131,10 @@ def rangesOfPhrase : Nat → List Chunk → Option (List (List Chunk × Bind))
 
 /-- A clause whose range is about the argument of the functions that it speaks of, said on the set of the range. -/
 def onItsRange (sc : Scope) (c : Clause) : M Clause := do
-  let go (b : Bind) (k : Clause) : M Clause := do
-    let some (vs, S) ← rangeSetOf sc b | return c
-    pure ((← statedOn sc vs S 8 k).getD c)
+  let onRange (b : Bind) (k : Clause) : M (Option Clause) := do
+    let some (vs, S) ← rangeSetOf sc b | return none
+    statedOn sc vs S 8 k
+  let go (b : Bind) (k : Clause) : M Clause := do pure ((← onRange b k).getD c)
   match c with
   | .under b k => go b k
   | .scoped m [v] (some d) none => go (.every [v] d) (.fact m)
@@ -16143,12 +16144,11 @@ def onItsRange (sc : Scope) (c : Clause) : M Clause := do
   | .isA s np neg => match rangesOfPhrase 8 np with
     | some [(front, b)] => go b (.isA s front neg)
     | some parts => do
-      let ks ← parts.mapM fun (front, b) => do
-        let k : Clause := .isA s front neg
-        pure (k, (← rangeSetOf sc b).isSome, ← go b k)
-      -- (only where each part has its own range)
-      if neg || ks.any fun (_, own, _) => !own then return c
-      pure (.both (ks.map fun (_, _, k) => k))
+      if neg then return c
+      -- (only where each part has its own range and is about a function: otherwise the clause stays as it is)
+      let ks ← parts.mapM fun (front, b) => onRange b (.isA s front neg)
+      if ks.any (·.isNone) then return c
+      pure (.both (ks.filterMap id))
     | none => pure c
   | .both ks => do
     -- (`$f\le g$ and $g\le f$ for $x>0$`: the range may be about both statements)
@@ -24768,7 +24768,7 @@ def notationDef (toks : List PTok) (kind : Nat) (rhs : List Chunk) : M (List Nat
       let call : List TItem := if slots.isEmpty then [] else
         [.fixed (.msym 40)] ++ (slots.intersperse (.fixed (.msym 44))) ++ [.fixed (.msym 41)]
       let maps : List Nat := (varTys.zipIdx.filter fun (t, _) => match t with | .fn .. => true | _ => false).map (·.2)
-      push ⟨pat', .fixed (match letter with | some c => .mvar c | none => .cmd key) :: call, [], none, [], false, false, maps⟩
+      push { pat := pat', repl := .fixed (match letter with | some c => .mvar c | none => .cmd key) :: call, maps }
       pure ([i], [])
     | none =>
       -- `the set|class of NOUNS`
@@ -24785,7 +24785,7 @@ def notationDef (toks : List PTok) (kind : Nat) (rhs : List Chunk) : M (List Nat
           | some k => if st.globs.any (·.key == [92] ++ k) then key else k
           | none => key
         let i ← addGlob ⟨[92] ++ key, .fn n.ty .prop, [], false, 1⟩ n.pred
-        push ⟨pat.map (TItem.fixed ·.tok), [.fixed (.cmd key)], [], none, [], false, false, []⟩
+        push { pat := pat.map (TItem.fixed ·.tok), repl := [.fixed (.cmd key)] }
         pure ([i], [])
       | none => fail E.noun (((wordsOf rest).intersperse [32]).flatten)
   else
