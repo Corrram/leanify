@@ -12625,9 +12625,9 @@ are about all `x` and `y` in `[0,1]`, and after `Suppose that $f(x_0)=0$.`, `x_0
 For `$x_1,\dots,x_n$`, `$i=j$ whenever $x_i=x_j$` is about the integers from `1` to `n`. The term may
 stand in the statement, in a condition or in the bound of another letter. If the terms exist for
 different values (`$f(x)$`, and `$g(x)$` for `$g\colon[0,2]\to\mathbb{R}$`), the sentence is refused:
-say what `x` ranges over. Where every term of a letter has another new letter in it, `C` in
-`$f(x+C)\ge f(x)$ for all $x\ge0$ and all $C>0$`, the bound that the text gives is its range; without a
-bound (`and all $C$`) the sentence is refused.
+say what `x` ranges over. Where every term of a letter has another letter in it that the sentence
+introduces later, `C` in `For all $C>0$, we have $f(x+C)\ge f(x)$ for all $x\ge0$.`, the bound that the
+text gives is its range; without a bound (`For all $C$, we have …`) the sentence is refused.
 
 **Beside a group, a ring or another type of the article**, such a letter may also be one of its
 elements. If the sentence is a statement about numbers and one about elements as well, it is

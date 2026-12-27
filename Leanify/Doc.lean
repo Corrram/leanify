@@ -16416,10 +16416,10 @@ def conditionAtoms : Nat → MT → List MT
 def rangeSetOf (sc : Scope) (b : Bind) : M (Option (List Codes × RangeSet)) := do
   let ofDomain (v : Codes) (d : MT) : List Codes × RangeSet :=
     let (d, _) := Math.aloneOf d
-    if Math.isUnstatedReals d then ([v], .all) else
+    -- (`$f$ is positive for all $x$` of a function on `(0,\infty)`: wherever it is defined)
+    if Math.isUnstatedReals d || (match d with | .id n => n == w!"\\mathbb{R}" | _ => false) then ([v], .all) else
     ([v], .set d (match d with
       | .ival _ _ a b => a && b
-      | .id n => n == w!"\\mathbb{R}"
       | d => (Math.otherThanOf d).isSome))
   match b with
   | .every vs d => do

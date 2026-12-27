@@ -5559,7 +5559,7 @@ def whereBelow (known : List Codes) (toks : List PTok) : Option Codes := do
   let below : Bool := (List.range p).any fun b => (before[b]?).any fun x =>
     let since := before.drop (b + 1)
     -- (`Not every group $G$ of order $n$, where $n$ is a prime, is cyclic.`)
-    if x.isIn universal then since.any ends || (b ≥ 1 && (before[b - 1]?).any (·.isIn [w!"not"]))
+    if x.isIn universal then since.any ends || (!constant && b ≥ 1 && (before[b - 1]?).any (·.isIn [w!"not"]))
     -- (`with exactly $n$ elements`: the letter is the number itself)
     else if x.isIn [w!"exactly", w!"precisely"] then !since.isEmpty
     else if x.isIn [w!"some", w!"exists", w!"exist", w!"infinitely", w!"finitely"] then true
