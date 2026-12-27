@@ -3070,6 +3070,12 @@ Let $x$ be a real number. Then \[ x^2\ge0,\qquad x\le\lvert x\rvert. \]
 For every $x>1$ we have \[ x\le x^2,\qquad x>2. \]
 ! it may be one more statement or a condition of the first one
 
+Let $a$ and $b$ be real numbers with $a>b$. Then \[ b-1<a,\qquad a\ge0. \]
+! the display ends with a formula about $a$
+
+Let $n$ be an integer and let $m\ge n$ be an integer. Then \[ m+1>n,\qquad n\ge0. \]
+! the display ends with a formula about $n$
+
 Let $x$ be a real number. Then \[ x^2\ge0,\qquad x^4\ge0,\qquad x>0. \]
 ! it may be one more statement or a condition of the first one
 
