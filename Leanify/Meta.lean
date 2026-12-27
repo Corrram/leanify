@@ -966,7 +966,7 @@ stages (`start`, `preamble`, `paragraphs`, `lex{i}`, `seg{i}`, `segFinished`,
     return
   defineExpr (ns ++ `kernelChecked) (Lean.mkConst ``Bool) (Lean.mkConst ``Bool.true)
   let some k := src.findIdx? isBeginDocument | throwError "the article has no \\begin\{document}"
-  let some ms := macrosOf (joinLines (src.take k)) | throwError "the preamble macros could not be read"
+  let some ms := BodyMacros.macros src k | throwError "the preamble macros could not be read"
   let bs := bodyBlocks (src.drop (k + 1)) (linesOffset (src.take (k + 1)))
   defineLiteral (ns ++ `bodyLine) k
   defineLiteral (ns ++ `macros) ms
@@ -983,7 +983,7 @@ stages (`start`, `preamble`, `paragraphs`, `lex{i}`, `seg{i}`, `segFinished`,
   timed "start" do
     kernelEq (ns ++ `start) (← `(List.findIdx? isBeginDocument $(id `source))) (← `(some $(id `bodyLine)))
   timed "preamble" do
-    kernelEq (ns ++ `preamble) (← `(macrosOf (joinLines (List.take $(id `bodyLine) $(id `source)))))
+    kernelEq (ns ++ `preamble) (← `(BodyMacros.macros $(id `source) $(id `bodyLine)))
       (← `(some $(id `macros)))
   -- (the notions of `Foo.vocab` are those that the preamble of the source declares)
   timed "declared notions" do
@@ -1061,9 +1061,6 @@ stages (`start`, `preamble`, `paragraphs`, `lex{i}`, `seg{i}`, `segFinished`,
       (← `($(id `sentences)))
   if stages ≤ 5 then return
   -- assembly, in chunks of sentences
-  let envs := envTable ss
-  defineLiteral (ns ++ `envs) envs
-  kernelEq (ns ++ `envsEq) (← `(envTable $(id `sentences))) (← `($(id `envs)))
   let size := max 1 (leanify.chunk.get (← getOptions))
   let m := max 1 ((ss.length + size - 1) / size)
   -- the vocabulary as a literal, which the kernel checks once (`Foo.vocabEq`): the steps
@@ -1118,6 +1115,9 @@ stages (`start`, `preamble`, `paragraphs`, `lex{i}`, `seg{i}`, `segFinished`,
   let ty ← liftTermElabM <| mkEq (Lean.mkConst (ns ++ `vocab)) (Lean.mkConst value)
   liftCoreM <| addDecl <| Declaration.thmDecl { name := eqName, levelParams := [], type := ty, value := pf }
   let vocabE := Lean.mkConst (ns ++ `vocabValue)
+  let envs := envTable V ss
+  defineLiteral (ns ++ `envs) envs
+  kernelEq (ns ++ `envsEq) (← `(envTable $(id `vocabValue) $(id `sentences))) (← `($(id `envs)))
   let cstateTy := Lean.mkConst ``CState
   let mut cs : CState := { st := { vocab := V } }
   defineExpr (ns ++ nm "cstate0") cstateTy (cstateExpr vocabE cs)
@@ -1177,7 +1177,7 @@ stages (`start`, `preamble`, `paragraphs`, `lex{i}`, `seg{i}`, `segFinished`,
     kernelEq (ns ++ `finished) (← `(finish $(id `sentences) $(id (nm s!"cstate{m}")))) (← `($(id `doc)))
   let thm ← `(command| theorem $(mkIdent (ns ++ `assembled)) :
       assemble $(id `vocab) $(id `sentences) = $(id `doc) := by
-        unfold assemble; rw [$(id `envsEq):term, $(id `vocabEq):term]
+        unfold assemble; rw [$(id `vocabEq):term, $(id `envsEq):term]
         exact (congrArg (finish $(id `sentences)) $(id `ranAll)).trans $(id `finished))
   elabCommand thm
   let fin ← `(command| theorem $(mkIdent (ns ++ `compiled)) :
