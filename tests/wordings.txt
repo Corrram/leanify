@@ -9166,9 +9166,6 @@ By an \emph{increasing function} we mean a strictly increasing function. \begin{
 The functions in this paper are continuous. \begin{theorem} Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Then $f$ is continuous. \end{theorem}
 ! the article has a convention that is not read
 
-The functions in this paper are continuous. \begin{theorem} Let $f\colon\mathbb{R}\to\mathbb{R}$ be a continuous function. Then $f$ is bounded on $[0,1]$. \end{theorem}
-= The functions in this paper are continuous. \begin{theorem} If $f\colon\mathbb{R}\to\mathbb{R}$ is a continuous function, then $f$ is bounded on $[0,1]$. \end{theorem}
-
 The integers in this paper are positive. \begin{theorem} Let $n$ be an integer. Then $n>0$. \end{theorem}
 ! the article has a convention that is not read
 
@@ -9184,8 +9181,17 @@ Compact sets are assumed to be nonempty. \begin{theorem} Let $A$ be a compact se
 Compact sets are nonempty by convention. \begin{theorem} Let $A$ be a compact set of real numbers. Then $A$ is nonempty. \end{theorem}
 ! the article has a convention that is not read
 
-Compact sets are assumed to be nonempty. \begin{theorem} Let $A$ be a set of real numbers. Then $A\subseteq A$. \end{theorem}
-= Compact sets are assumed to be nonempty. \begin{theorem} For every set $A$ of real numbers we have $A\subseteq A$. \end{theorem}
+Compact sets are assumed to be nonempty. \begin{theorem} If $A$ is a compact set of real numbers, then $A$ is nonempty. \end{theorem}
+! the article has a convention that is not read
+
+Compact sets are assumed to be nonempty. \begin{theorem} Every compact set of real numbers is nonempty. \end{theorem}
+! the article has a convention that is not read
+
+Compact sets are assumed to be nonempty. \begin{theorem} Let $A\subseteq\mathbb{R}$ be compact. Then $A$ is nonempty. \end{theorem}
+! the article has a convention that is not read
+
+The functions in this paper are continuous. \begin{theorem} For every function $f\colon\mathbb{R}\to\mathbb{R}$, $f$ is continuous. \end{theorem}
+! the article has a convention that is not read
 
 Bounded functions are functions with values in $[0,1]$. \begin{theorem} Let $f(x)=2\sin x$. Then $f$ is bounded. \end{theorem}
 ! its usual meaning is not used here
@@ -9215,12 +9221,6 @@ Let $x$ and $y$ be real numbers. We have $x<y$ throughout. \begin{theorem} Then 
 
 Let $x$ be a real number. Suppose that $x>0$. \begin{theorem} Then $x+1>1$. \end{theorem} We no longer assume that $x>0$. \begin{theorem} Then $x>0$. \end{theorem}
 ! the running text assumes this of letters of this result, and the sentence is not read
-
-Let $x$ and $y$ be real numbers. It is assumed that $x<y$. \begin{theorem} For every real number $a$ we have $a<a+1$. \end{theorem}
-= Let $x$ and $y$ be real numbers. It is assumed that $x<y$. \begin{theorem} Let $a$ be a real number. Then $a<a+1$. \end{theorem}
-
-Let $x$ and $y$ be real numbers. The case $x<y$ is treated in the next section. \begin{theorem} Then $x\le x$. \end{theorem}
-= Let $x$ and $y$ be real numbers. The case $x<y$ is treated in the next section. \begin{theorem} Then $x\le x$ holds. \end{theorem}
 
 # Words that add a condition, behind a sentence that is not read
 
@@ -9344,4 +9344,10 @@ Let $a>0$. The function $f$ is given by $f(x)\coloneqq ax$. Then $f(1)=a$.
 
 Let $a>0$. For $x>0$, the function $f$ is given by $f(x)=ax$. Then $f(1)=a$.
 = Let $a>0$. For $x>0$, define $f(x)=ax$. Then $f(1)=a$.
+
+Compact spaces are assumed to be Hausdorff. \begin{theorem} Let $X$ be a compact space and let $A$ be a compact subset of $X$. Then $A$ is closed. \end{theorem}
+! the article has a convention that is not read
+
+Ideals are assumed to be proper. \begin{theorem} Let $R$ be a commutative ring and let $I$ be an ideal of $R$. Then $1\notin I$. \end{theorem}
+! the article has a convention that is not read
 
