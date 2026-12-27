@@ -12360,6 +12360,7 @@ These are refused:
 | `Then $x^2\le4$ for $x=1$ or $x=2$.` | in both cases, or in one of them? | `whenever $x=1$ or $x=2$` |
 | `Then $x^2>0$ for $n>1$ and $y>0$.` | is `$y>0$` one more condition, or a second statement? | `If $n>1$ and $y>0$, then …`, or a comma before `and` |
 | `Suppose that $f(x)>0$ for $x>0$ and $x^2<1$.` (`and $f(x)<1$`), where the range alone introduces `x` | is `$x^2<1$` one more condition, or a second statement? (`and $x_0>0$` about an `x_0` of the text is a second assumption: `x_0`, `x'` and `\tilde x` are other letters than `x`) | `for all $x$ with $x>0$ and $x^2<1$`, or the range in front of both statements (`For all $x>0$, …`) |
+| `Suppose that $ab>c$ for every real number $a>1$ and $b>1$.` after `Let $a$, $b$ and $c$ be real numbers.`; `for all $a>1$ or $b>1$` | is the last formula a part of the range, or a statement of its own? | `for all $a>1$ and $b>1$`, a comma before `and`; `whenever $a>1$ or $b>1$` |
 | `Then $f(x)\le1$ for all $x<0$ and all $x>1$.` | two phrases introduce one letter | `whenever $x<0$ or $x>1$` |
 | `Suppose that $f(x)=0$ for $x<0$ and $x>1$.` (also in a definition and after `such that`; `Suppose that $f$ vanishes for $x<0$ and $x>1$.`) | no number satisfies both conditions, and the sentence would say nothing | `whenever $x<0$ or $x>1$` |
 
@@ -12367,7 +12368,8 @@ These are refused:
 
 **Behind a range.** After `for some integer $k$ and`, a formula is a statement of its own if its
 first letter has been introduced before, by the text or by the sentence. A formula with a new
-letter goes on with the range. A term of a sequence is never an object of a range.
+letter goes on with the range, and so does one about a letter of the statement if the range is about
+letters that the text has introduced too. A term of a sequence is never an object of a range.
 
 | written | read as |
 | --- | --- |
@@ -12375,7 +12377,7 @@ letter goes on with the range. A term of a sequence is never an object of a rang
 | `Let $\varepsilon>0$ and let $x$ be a real number such that $\lvert x-n\rvert<\varepsilon$ for some integer $n$ and $\varepsilon<1$.` | two conditions |
 | `Let $(a_n)$ be a sequence of real numbers such that $a_n>0$ for all $n$ and $a_m<1$ for some $m$.` | two conditions |
 | `Let $a$ and $b$ be real numbers. If $a\le b+\varepsilon$ for all $\varepsilon>0$ and $b\le a$, then $a=b$.` (`Suppose that`) | two conditions |
-| `We have $x+y>0$ for all $x>0$ and $y>0$.` | one range for both letters |
+| `We have $x+y>0$ for all $x>0$ and $y>0$.`, `Let $a$, $b$ and $c$ be real numbers. Suppose that $ab>c$ for all $a>1$ and $b>1$.` | one range for both letters |
 
 **Behind an existence.** A range or a condition behind `there is …`, `there is no …`,
 `No integer $n$ satisfies …`, `at most one …` or `exactly two …` belongs to the statement about the
@@ -13041,9 +13043,11 @@ or leave the range out (`Then $p\ge2$.`). Where the letter is the argument of a 
 The table above is about letters that the condition itself introduces. **If an earlier sentence has
 introduced the letter** (`Let $x$ be a real number. If $x\ge1$, then $x^2\ge1$. Moreover,
 $x^4\ge0$.`), the condition after `if`, `whenever` or `for` belongs to its own statement, and the
-next claim is about every real number `x`. A condition that holds for all that follows is written
-with `Suppose that`. In the proof of the result, a condition that all its statements about `x` have
-holds from the beginning (**The condition of the result in its proof**, below).
+next claim is about every real number `x`. So it is where the earlier sentence is a claim that says
+what the letter is: `For every real number $x$ we have $x^2\ge0$.`, `If $x$ is a real number, then
+$x^2\ge0$.` A condition that holds for all that follows is written with `Suppose that`. In the proof
+of the result, a condition that all its statements about `x` have holds from the beginning (**The
+condition of the result in its proof**, below).
 
 Where the words leave it open, the sentence is refused, and the finding names the two ways to
 write it:
@@ -13170,6 +13174,11 @@ sentence `If $a$ and $b$ are integers, then …` says nothing new of `a`, and in
 the same sentence has introduced: in `For all $a\in A$, if $a$ and $b$ are real numbers, then …`,
 `a` is an element of `A`. Where only the condition of an earlier sentence has introduced `a` (`If
 $a\ge5$, then ….`), the phrase introduces both letters.
+
+A condition that names no new letter and says only what the known ones are, `If $a$ is an integer, then
+….` or `… whenever $a$ is an integer.`, says nothing of this `a`. If more is known of `a`, here `$a\ge5$`,
+the words do not say whether it still holds, and the sentence is refused: write `For every integer $a$ we
+have ….`, or leave the condition out.
 
 **Phrases in the plural.** `For all integers $m<n$ we have …` introduces both letters, and so do
 `There are integers $m<n$ with …` and `Let $m<n$ be integers.` A letter that a `Let`, a `Suppose`
@@ -13601,8 +13610,11 @@ without the condition of the first case. `If the claim holds for $n$, then ….`
 **Statements that repeat an assumption.** In `Suppose that $A$. Then $B$. Suppose that $B$. Then $A$.` the
 writer means the converse, and no word says that the first assumption ends. The last statement would
 be made under `$A$`, and say nothing. It gets a finding: write `Conversely, suppose that $B$. Then $A$.`
-So it is with `If $B$, then $A$.` after `Suppose that $A$. Then $B$.`, and with a condition of `Let`. A
-sentence that recalls a condition (`Since $x>1$, …`, `By assumption, $x>1$.`) may repeat it.
+So it is with `If $B$, then $A$.` after `Suppose that $A$. Then $B$.`, and with a condition of `Let`, of the
+running text, of a noun (`Let $G$ be an abelian group.`) or of a range (`For every real number $x>1$ we
+have $x^2>1$.`). After such a condition, a converse needs an object of its own: write `Conversely, let $x$
+be a real number with $x^2>1$. Then $x>1$.` A sentence that recalls a condition (`Since $x>1$, …`,
+`By assumption, $x>1$.`) may repeat it.
 
 Other conditions can exclude each other too. `Assume that $x>y$. … Assume that $x+1<y$. …` is read as
 one assumption added to the other. Every step after the second one is then made under `y < x` and `x +

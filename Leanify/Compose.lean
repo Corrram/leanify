@@ -1362,6 +1362,61 @@ def furtherCondition (cur is : Items) : Option (Option Items) := do
 def unclearFurther : Codes :=
   w!"what stands behind the condition of `is the …` names the object again: it may be one more condition that says which object it is, or a statement of its own. Join conditions with `and`, as formulas ($x$ is the integer with $x^2=4$ and $x>0$), or write two sentences"
 
+/-- The letters that a formula binds as a range, `b` of `$b>1$`, `$0<b<1$` and `$b\in B$`; none of `$b^2\ge0$`. -/
+def rangeLetters (ts : List PTok) : List Codes :=
+  let ts := bodyOf ts
+  match (Math.simplify (ts.length + 1) ts).bind Grammar.binderMath with
+  | some (vs, _) => vs
+  | none => []
+
+/-- What stands behind the range of the statement `cur`, where this range binds letters in force again (`$a+b>2$ for all $a>1$` after `Let $a$ and $b$ be real numbers.`) and a formula with a
+range follows, `and $b>1$` or `, $b>1$`. If the statement names its letter, it goes on with the range (`some (some r)`: what follows it), and the grammar reads both. With `or`, and behind a claim that does
+not name the letter, it can be a part of the range or a statement of its own (`some none`). In an assumption, a formula about a letter that the statement does not name, or that compares two of its
+letters, is a condition of its own (`$a\le b+\varepsilon$ for all $\varepsilon>0$ and $b\le a$`). -/
+def furtherRange (e : Env) (cur is : Items) : Option (Option Items) := do
+  let a :: .mt ts :: r := is | none
+  if !a.isIn [[44], w!"and", w!"or"] || !(r.isEmpty || r.head?.any (·.isIn enders)) then none
+  let i ← (List.range cur.length).reverse.find? fun i => (cur[i]?).any (·.key == w!"for") && (cur[i + 1]?).any (·.isIn [w!"all", w!"every", w!"each", w!"any"])
+  let range := cur.drop (i + 2)
+  let formulas := range.filterMap fun (j : Item) => match j with | .mt ts => some ts | _ => none
+  let own := (formulas.flatMap rangeLetters).eraseDups
+  let vs := rangeLetters ts
+  if vs.isEmpty || formulas.isEmpty || formulas.any (fun ts => (rangeLetters ts).isEmpty) || !(range.getLast?).any (·.isM) || !own.all e.vars.contains || meet own vs ||
+      has [w!"with", w!"such", w!"satisfying", w!"that", w!"where", w!"which", w!"or"] range then none
+  let said := freeIn e (cur.take i)
+  let named := vs.all said.contains
+  if a.key == [44] && !named then none
+  -- (`for every real number $a>1$ and $b>1$`: the words count one number)
+  let single : Bool := (cur[i + 1]?).any (·.isIn [w!"every", w!"each"]) && range.any fun j => !j.isM && !j.isIn [[44], w!"and"]
+  if a.key == w!"or" || (single && named) then some none else
+  let others := (Natural.letters ts).filter fun v => !vs.contains v && !own.contains v
+  if !named || meet others said then (if e.hyp then none else some none) else some (some r)
+
+/-- A statement and the range behind it with `and` for its commas, where no form of the grammar reads the two together: behind a display, `\[ a+b>2 \]` (`\[ a+b>2 \] holds`) and `for all
+$a>1$ and $b>1$`, and with a noun, `for all real numbers $a>1$ and $b>1$`. -/
+def rangeApart (is : Items) : Option (Items × Items) := do
+  let i ← (List.range is.length).reverse.find? fun i => (is[i]?).any (·.key == w!"for") && (is[i + 1]?).any (·.isIn [w!"all", w!"every", w!"each", w!"any"])
+  let front := is.take i
+  let range := (is.drop i).flatMap fun j => if j.key == [44] then say j.pos ph!"and" else [j]
+  let display : Bool := match (if front.getLast?.any (·.key == w!"holds") then front.dropLast else front).getLast? with
+    | some (.mt (t :: _)) => (match t.tok with | .begin _ => true | _ => false)
+    | _ => false
+  if display || (range.drop 2).any (fun j => !j.isM && !j.isIn [w!"and"]) then some (front, range) else none
+
+/-- Whether a formula behind the range `s` of the statement `cur` may be a part of it, which the words of the range do not say: `for every real number $a>1$ and $b>1$`, `for all $a>1$ or $b>1$`
+with new letters, or with letters in force that the range introduces again. -/
+def besideRange (e : Env) (cur : Items) (s : Scope) (is : Items) : Bool := match is with
+  | a :: .mt ts :: _ =>
+    let vs := rangeLetters ts
+    let said := freeIn e cur
+    a.isIn [[44], w!"and", w!"or"] && s.kind == .all && !s.own.isEmpty && !vs.isEmpty && vs.all said.contains && !meet vs s.own &&
+      !meet ((Natural.letters ts).filter fun v => !vs.contains v && !s.own.contains v) said &&
+      (vs.all (!e.known.contains ·) || (a.key != [44] && s.own.all e.vars.contains))
+  | _ => false
+
+def unclearBeside : Codes :=
+  w!"the formula behind the range may be a part of it or a statement of its own: put the range in front (For all $a>1$ and $b>1$ we have …), or put a comma before `and`. For one of two conditions write `whenever $a>1$ or $b>1$`"
+
 def unclearDescribed : Codes :=
   w!"the range at the end may belong to the condition that says which object it is, or to the whole statement: write it directly behind this condition, with `for all` ($e$ is the element of $G$ with $ex=x$ for all $x\\in G$), or give the statement a sentence of its own"
 
@@ -1705,10 +1760,22 @@ def scan : Nat → Env → Items → Items → R (Items × Option Scope × Optio
     | some (some r) => return ← scan f e (cur ++ is.take (is.length - r.length)) r
     | some none => if !e.lenient then unclear unclearFurther
     | none => pure ()
+    match furtherRange e cur is with
+    | some (some r) =>
+      let all := cur ++ is.take (is.length - r.length)
+      -- (they introduce their letters again)
+      if !((furtherRange e all r).join).isSome then
+        if let some (a, q) := rangeApart all then
+          if let .ok (some (s, [])) := rangeAt cond (e.without (lettersIn q)) q then
+            if s.kind == .all && !s.own.isEmpty then return (a, some s, ← next r)
+      return ← scan f e all r
+    | some none => if !e.lenient then unclear unclearBeside
+    | none => pure ()
     let anew ← if Natural.endsInWith cur then pure [] else e.anewBehind cond (dropComma is)
     if let some (s, r) ← rangeAt cond (e.without anew) (dropComma is) then
       -- (`$e$ is the element of $G$ with $ex=x$ for all $x\in G$`: a part of the condition, `Grammar.everyNPAfter`)
       if describes s.own cur then return (cur ++ withAll s.words, none, ← next r)
+      if !e.lenient && besideRange e cur s r then unclear unclearBeside
       return (cur, some { s with parted := is.head?.any (·.key == [44]) }, ← next r)
     match connective e false cur is with
     | some (.cond, comma, r) =>

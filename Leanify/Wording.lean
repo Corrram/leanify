@@ -589,7 +589,7 @@ def arrowsOut (ts : List PTok) : List PTok :=
     let ws := ((ss[i - 1]?).map (·.2.reverse)).getD []
     let ws := if ws.head?.any (isW · w!"that") then ws.drop 1 else ws
     let joined : Bool := ws.head?.any (isWs · [w!"and", w!"or"]) && !(ws.drop 1).head?.any (isP · 44) &&
-      (ws.length > 1 || (i > 1 && (ss[i - 2]?).any fun p => p.1 && hasTopRel p.2))
+      (ws.length > 1 || (i > 1 && (ss[i - 2]?).any fun p => p.1 && (hasTopRel p.2 || hasTopRel ((p.2.drop 1).dropLast))))
     if !joined then s else match s.2.head?, s.2.getLast? with
       | some o, some c => if o.tok != .mopen || c.tok != .mclose then s else match arrowsAsWords ((s.2.drop 1).dropLast) with
         | some b => (true, o :: b ++ [c])
