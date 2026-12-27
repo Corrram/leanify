@@ -29423,7 +29423,9 @@ def withNotations (st : St) (sec env : Nat) (proved : Option Nat) (only assumed 
   let held (v : Codes) : Option BindInfo := (st.envBinders.find? (·.name == v)).orElse fun _ => ofText.find? (·.name == v)
   -- (`If $a>0$, then $s(1)>1$.`: a condition on the `a` in force)
   let clash (names given : List (Codes × Bool)) (b : BindInfo) : Bool :=
-    ((given.any (·.1 == b.name) || (names.any (·.1 == b.name) && (held b.name).isNone)) && !b.ty.bound) || (held b.name).any fun b' => !sameKind b b'
+    ((given.any (·.1 == b.name) || (names.any (·.1 == b.name) && (held b.name).isNone)) && !b.ty.bound) || (held b.name).any (fun b' => !sameKind b b') ||
+      -- (`Let $b$ be a real number. Suppose that $b>0$.` in the text: a letter of the result is another one, also if it is introduced with the same words)
+      (assumed.contains b.name && (names.any (·.1 == b.name) || (held b.name).any mine))
   -- (a definition, a constant or another notation is none that a result introduces so)
   let assumes (v : Codes) : Bool := assumed.contains v || st.assumedOf.any fun e => e.2 == v && (e.1 == Elab.textEnv sec || e.1 == Elab.textEnv Elab.everySection)
   let exempt (settled : Bool) (b : BindInfo) : Bool := b.ty != .prop && !assumes b.name && (settled || only.contains b.name)
