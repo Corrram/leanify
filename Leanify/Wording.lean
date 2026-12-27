@@ -544,6 +544,27 @@ def joinedInline (ts : List PTok) : List PTok :=
 def displaysInline (ts : List PTok) : List PTok :=
   (segs ts).flatMap fun s => if s.1 then (displayAsText s.2).getD s.2 else s.2
 
+/-- The displays of one formula that go on with a range, `$a+b>2$ for all $a>1$ and \[b>1\]`, as formulas of the line: nothing but the place of the formula is
+different in print, and the sentence is read, or refused, as in the line. -/
+def rangeDisplaysInline (ts : List PTok) : List PTok :=
+  let ss := segs ts
+  let shown (seg : List PTok) : Bool := seg.head?.any fun o => match o.tok with | .begin _ => true | _ => false
+  if !ss.any (fun s => s.1 && shown s.2) then ts else
+  let wordsOf (seg : List PTok) : List Codes := seg.map fun p => match p.tok with | .word w => Grammar.lower w | _ => []
+  -- (`for all`, `for every real number`)
+  let ranged (seg : List PTok) : Bool :=
+    let np := (wordsOf seg).reverse.takeWhile fun w => !w.isEmpty && w != w!"for"
+    (wordsOf seg).reverse[np.length]? == some w!"for" &&
+      !np.any [w!"which", w!"we", w!"have", w!"has", w!"holds", w!"is", w!"are", w!"that", w!"with", w!"then", w!"let", w!"and", w!"or"].contains
+  let joins (seg : List PTok) : Bool := [[w!"and"], [w!"or"]].contains (wordsOf seg)
+  let listed (seg : List PTok) : Bool := (wordsOf seg).all fun w => w.isEmpty || w == w!"and" || w == w!"or"
+  let single (seg : List PTok) : Bool := match displaySides seg with | some ([_], .none) => true | _ => false
+  unsegs (ss.zipIdx.map fun (s, i) =>
+    if !s.1 || !shown s.2 || !(ss[i - 1]?).any (fun w => !w.1 && joins w.2) || !single s.2 then s else
+    match ((ss.take (i - 1)).reverse.find? fun w => !w.1 && !listed w.2) with
+    | some (_, front) => if ranged front then (true, (displayAsText s.2).getD s.2) else s
+    | none => s)
+
 def isRelTok (t : Tok) : Bool := match t with
   | .msym c => [60, 61, 62].contains c
   | .cmd n => [w!"coloneqq", w!"in", w!"notin", w!"le", w!"ge", w!"leq", w!"geq", w!"leqslant", w!"geqslant",
