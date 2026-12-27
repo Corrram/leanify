@@ -1191,58 +1191,6 @@ def conditionStep (c : Ctx) (pre b : Items) : Step := (do
   let pre' ← addCond pre r
   some ([pre' ++ a.map tidy] ++ if more.isEmpty then [] else [pre ++ more]) : Option (List Items)).toList
 
-/-- The words of which one begins a reason. -/
-def reasonWords : List Codes := [w!"because", w!"since", w!"as", w!"due", w!"owing", w!"thanks", w!"view", w!"virtue", w!"light"]
-
-/-- `A if B, because C`: the reason is one of `A` under the condition, `A, because C, if B`, as in `If B, then A, because C`. Behind `A if and only if B` and `A, or B`, it is one of
-the whole statement, `Since C, A if and only if B`. (Where it stands, it would be read with the condition alone, `B` and `C`.) Behind several statements the words do not say
-which of them it is about. A reason in words states nothing. -/
-def reasonOutside (toks : List PTok) : Except Codes (List PTok) :=
-  let body := sentenceBody toks
-  let is := items body
-  if has [w!"suppose", w!"assume", w!"let", w!"called", w!"call", w!"say", w!"said"] is then .ok toks else
-  let (pre, b) := front 4 is
-  let reasonAt (i : Nat) : Option (Items × Items) := do
-    let (a, r) := (b.take i, b.drop i)
-    let comma := a.getLast?.any (·.key == [44])
-    let of' := (after [ph!"because of", ph!"due to", ph!"thanks to", ph!"owing to", ph!"in view of", ph!"by virtue of", ph!"in light of"] r).map fun c =>
-      (after statementNouns c).getD c
-    let c ← match of' with
-      | some c => if onlyFormulas c then some c else none
-      | none =>
-        let because := after [ph!"because", ph!"since", ph!"which holds because", ph!"which holds since", ph!"which is true because", ph!"which is true since",
-          ph!"which follows because", ph!"which follows since"] r
-        let as' := if comma then (after [ph!"as"] r).bind fun c => if asReason c then some c else none else none
-        (because <|> as').bind fun c => if startsClause c && factual c then some c else none
-    if startsClause (dropCommaEnd a) then some (a, c) else none
-  match (List.range b.length).findSome? reasonAt with
-  | none => .ok toks
-  | some (a, c) =>
-    let comma := a.getLast?.any (·.key == [44])
-    let a := dropCommaEnd a
-    let p := posOf c
-    let ends (ws : List Codes) (x : Items) : Bool := x.getLast?.any (·.isIn ws)
-    let made (is : Items) : Except Codes (List PTok) := .ok (flat is ++ toks.drop body.length)
-    let unclear : Except Codes (List PTok) := .error (w!"the words do not say of which statement the reason at the end is one: put the condition first (If $x>1$, then $x^2>1$, because $x>0$), " ++
-      w!"or give the reason in a sentence of its own")
-    -- (`…, because C, and D`)
-    let alone : Bool := match behindCondition false c with | some (_, []) => true | _ => false
-    let whole := if alone then made (pre ++ say p ph!"since" ++ c ++ say p ph!"," ++ a) else unclear
-    match cutLast (ph!"unless" :: ph!"iff" :: conditionWords) a with
-    | some (x, w, y) =>
-      let iff : Bool := w == ph!"iff" || ends [w!"exactly", w!"precisely", w!"just"] x || (ends [w!"only"] x && ends [w!"and"] x.dropLast)
-      if !iff && ends [w!"only", w!"even", w!"not", w!"except"] x then .ok toks else
-      match behindCondition false y with
-      | none => unclear
-      -- (`A if B, and D, because C`: a reason for `D`)
-      | some (_, more@(_ :: _)) => if has [w!"or"] more then unclear else .ok toks
-      | some (_, []) =>
-        if iff then whole else
-        let s := dropCommaEnd x
-        if !alone || !startsClause s || (clausesOf s).length != 1 || has (w!"then" :: w!"only" :: [59] :: sideLinks) s then unclear else
-        made (pre ++ s ++ say p ph!", because" ++ c ++ say p ph!"," ++ say p w ++ y)
-    | none => if !has [w!"or"] a then .ok toks else if comma then whole else unclear
-
 def assumptionWords : List (List Codes) := [ph!"suppose that", ph!"assume that", ph!"we suppose that", ph!"we assume that", ph!"suppose", ph!"assume"]
 
 /-- The front of a statement or of an assumption (`Suppose that`), and what is stated. -/
@@ -2816,6 +2764,115 @@ def statementOrCondition (known : List Codes) (toks : List PTok) : Option Codes 
     some (w!"the formula behind the range names $" ++ v ++ w!"$, which only this range introduces, so that it can be one more condition on $" ++ v ++
       w!"$ or a second statement: write `for all $x$ with $x>0$ and $x^2<1$`, or put the range in front of both statements (For all $x>0$, …)")
 
+/-- The words of which one begins a reason. -/
+def reasonWords : List Codes := [w!"because", w!"since", w!"as", w!"due", w!"owing", w!"thanks", w!"view", w!"virtue", w!"light"]
+
+/-- A statement and the range behind it with all of its words, `$x^2>1$` and `for all $x>1$`. Not `for some integer $k$`, and not a noun with `for` (`an upper bound for $A$`). -/
+def rangeAtEnd (a : Items) : Option (Items × Items) := do
+  let k ← (List.range a.length).find? fun k => k > 0 && (a[k]?).any (·.key == w!"for")
+  let y := a.drop (k + 1)
+  let ws := y.takeWhile (!·.isM)
+  let .mt φ ← y[ws.length]? | none
+  let others : List Codes := [w!"some", w!"which", w!"if", w!"iff", w!"when", w!"whenever", w!"unless", w!"or", w!"but", w!"then", w!"so", w!"hence", w!"thus", w!"therefore",
+    w!"while", w!"whereas", w!"where", w!"because", w!"since", w!"only", [59]]
+  if has (others ++ verbWords) y || !(has [w!"all", w!"every", w!"each", w!"any"] ws || isStatement φ) then none
+  some (a.take k, a.drop k)
+
+/-- Whether the conditions of a range are one list, `$x>1$ and $a>0$`, `$x>1$, $a>0$, and $b>0$`. In `$x>1$, and $a>0$` and in `$x>1$ and $a>0$, and $b>0$` the last one may be a
+further statement. -/
+def oneList (y : Items) : Bool := match cut [ph!", and"] y with
+  | some (u, _, v) => has [[44]] u && !has [w!"and"] u && !has [[44], w!"and"] v
+  | none => match cut [ph!"and"] y with
+    | some (_, _, v) => !has [[44]] v
+    | none => true
+
+/-- `A if B, because C`: the reason is one of `A` under the condition, `A, because C, if B`, as in `If B, then A, because C`. Behind `A if and only if B` and `A, or B`, it is one of
+the whole statement, `Since C, A if and only if B`. (Where it stands, it would be read with the condition alone, `B` and `C`.) Behind several statements the words do not say
+which of them it is about. A reason in words states nothing. A reason that names a letter of the range behind `A` holds in this range: `$x^2>1$ for $x>1$, because $x>0$` is `for
+$x>1$ we have $x^2>1$, because $x>0$`. `known`: the letters in force; the result is `none` where the reason stays in its place. -/
+def reasonOutside (known : List Codes) (toks : List PTok) : Except Codes (Option (List PTok)) :=
+  let body := sentenceBody toks
+  let is := items body
+  if has [w!"suppose", w!"assume", w!"let", w!"called", w!"call", w!"say", w!"said"] is then .ok none else
+  let (pre, b) := front 4 is
+  let conditions : List (List Codes) := ph!"unless" :: ph!"iff" :: conditionWords
+  -- (`A, because C, for $x>1$ and $a>0$`: the reason, and the range behind it)
+  let listBehind (c : Items) : Option (Items × Items) := (rangeAtEnd c).filter fun (c', y) => c'.getLast?.any (·.key == [44]) && has [[44], w!"and"] y
+  let reasonAt (i : Nat) : Option (Items × Items × Bool) := do
+    let (a, r) := (b.take i, b.drop i)
+    let comma := a.getLast?.any (·.key == [44])
+    let of' := (after [ph!"because of", ph!"due to", ph!"thanks to", ph!"owing to", ph!"in view of", ph!"by virtue of", ph!"in light of"] r).map fun c =>
+      (after statementNouns c).getD c
+    let c ← match of' with
+      | some c => if onlyFormulas c then some c else none
+      | none =>
+        let because := after [ph!"because", ph!"since", ph!"which holds because", ph!"which holds since", ph!"which is true because", ph!"which is true since",
+          ph!"which follows because", ph!"which follows since"] r
+        let as' := if comma then (after [ph!"as"] r).bind fun c => if asReason c then some c else none else none
+        (because <|> as').bind fun c => if startsClause c && factual c then some c else none
+    if !startsClause (dropCommaEnd a) then none else
+    -- (as `A for $x>1$ and $a>0$, because C`)
+    match listBehind c with
+    | some (c', y) => if comma && (cutLast conditions a).isNone then some (dropCommaEnd a ++ y ++ [a.getLast!], dropCommaEnd c', true) else some (a, c, false)
+    | none => some (a, c, false)
+  match (List.range b.length).findSome? reasonAt with
+  | none => .ok none
+  | some (a, c, moved) =>
+    let comma := a.getLast?.any (·.key == [44])
+    let a := dropCommaEnd a
+    let p := posOf c
+    let ends (ws : List Codes) (x : Items) : Bool := x.getLast?.any (·.isIn ws)
+    let made (is : Items) : Except Codes (Option (List PTok)) := .ok (some (flat is ++ toks.drop body.length))
+    let unclear : Except Codes (Option (List PTok)) := .error (w!"the words do not say of which statement the reason at the end is one: put the condition first (If $x>1$, then $x^2>1$, because $x>0$), " ++
+      w!"or give the reason in a sentence of its own")
+    -- (`…, because C, and D`)
+    let alone : Bool := (listBehind c).isNone && match behindCondition false c with | some (_, []) => true | _ => false
+    let whole := if alone then made (pre ++ say p ph!"since" ++ c ++ say p ph!"," ++ a) else unclear
+    let formulas (x : Items) : List (List PTok) := x.filterMap fun i => match i with | .mt ts => some ts | _ => none
+    -- (the names that a range is about: `x` and `y` in `$x,y\in A$`, and in `$x>a$` the new one of the two)
+    let aboutOf (y : Items) : List (Codes × List Tok) := (formulas y).flatMap fun φ =>
+      let ns := namesGo (φ.length + 1) ((bodyOf φ).takeWhile fun t => ![w!"in", w!"subset", w!"subseteq", w!"subsetneq"].any (t.tok == .cmd ·))
+      let new := ns.filter fun n => !known.contains (nameKey n)
+      if new.isEmpty then ns else new
+    -- (the range at the end of a statement, and the names that the reason shares with it; `because $x^2>1$ for all $x>1$` binds its own letters)
+    let said := if has [w!"all", w!"every", w!"each", w!"any"] c then [] else (formulas c).flatMap namesOf
+    let ranged (x : Items) : Option (Items × Items × List (Codes × List Tok)) := (rangeAtEnd (dropCommaEnd x)).map fun (s, y) =>
+      (dropCommaEnd s, y, said.filter (aboutOf y).contains)
+    let below (x : Items) : Bool := (ranged x).any fun (_, _, shared) => !shared.isEmpty
+    match cutLast conditions a with
+    | some (x, w, y) =>
+      let iff : Bool := w == ph!"iff" || ends [w!"exactly", w!"precisely", w!"just"] x || (ends [w!"only"] x && ends [w!"and"] x.dropLast)
+      if !iff && ends [w!"only", w!"even", w!"not", w!"except"] x then .ok none else
+      match behindCondition false y with
+      | none => unclear
+      -- (`A if B, and D, because C`: a reason for `D`)
+      | some (_, more@(_ :: _)) => if has [w!"or"] more then unclear else .ok none
+      | some (_, []) =>
+        if below x || below y then unclear else
+        if iff then whole else
+        let s := dropCommaEnd x
+        if !alone || !startsClause s || (clausesOf s).length != 1 || has (w!"then" :: w!"only" :: [59] :: sideLinks) s then unclear else
+        made (pre ++ s ++ say p ph!", because" ++ c ++ say p ph!"," ++ say p w ++ y)
+    | none =>
+      let either : Unit → Except Codes (Option (List PTok)) := fun _ => if !has [w!"or"] a then .ok none else if comma then whole else unclear
+      match ranged a with
+      | none => either ()
+      | some (s, y, shared) =>
+        let list := has [[44], w!"and"] y
+        if moved && !oneList y then unclear else
+        -- (`for $x>1$ and $a>0$, because $b>0$`: no further condition)
+        if shared.isEmpty then (if list && !has [w!"or"] a then whole else either ()) else
+        -- (`for all $x>1$, because $x>0$` about a new letter `x`: read where it stands)
+        if !(lettersIn s).any (fun v => shared.any (·.1 == v)) || (has [w!"all", w!"every", w!"each", w!"any"] y && !shared.any fun n => known.contains (nameKey n)) then .ok none else
+        -- (`$x+a>1$ for $x>1$, and $a<3$, because $a>-1$`: a reason for the statement behind the range)
+        if !oneList y then (if (cut [ph!", and"] y).any fun (_, _, v) => shared.all ((formulas v).flatMap namesOf).contains then .ok none else unclear) else
+        -- (each formula of a list says something of a letter of the statement)
+        let about (φ : List PTok) : Bool := ((singles φ).getD []).any (lettersIn s).contains ||
+          (isStatement φ && (sidesOf φ).any fun t => ((singles (formulaOf 0 t)).getD []).any (lettersIn s).contains)
+        if !alone || !startsClause s || (clausesOf s).length != 1 || has (w!"and" :: w!"then" :: w!"only" :: [59] :: sideLinks) s || (list && !(formulas y).all about) then unclear else
+        let we : Items := match s with | [.mt _] => say p ph!"we have" | _ => if starts ph!"we" s then [] else say p ph!","
+        made (pre ++ y ++ we ++ s ++ say p ph!", because" ++ c)
+
 /-- `A for every NP` as `for every NP, A`. Not if `A` says that something exists (`has a zero`, `there is`,
 a letter of its own): which of the two comes first is then the author's to say. A formula after `for` that
 bounds its letters or says where they lie (`for $x>0$`, `for $1\le i\le n$`, `for $x\in A$`) is `for all $x>0$`.
@@ -3819,16 +3876,21 @@ def subjectLetters (c : Ctx) (pre np : Items) : List Codes :=
   | _ => new
 
 /-- `Every $x\in S$ with $x>1$ satisfies $x^2>1$`, `every vertex $v$ with $d(v)=1$ is adjacent to $u$`: `for every $x\in S$ with $x>1$ we have $x^2>1$`.
-Also `every $n\times n$ matrix $A$ satisfies …`. -/
+Also `every $n\times n$ matrix $A$ satisfies …`, and `every real number $x$ that is not positive satisfies $x<0$ or $x=0$`. -/
 def everyStep (c : Ctx) (pre b : Items) : Step := (do
   let .wd q t :: r := b | none
   if ![w!"every", w!"each", w!"any"].contains q then none
-  let v ← r.findIdx? (·.isIn verbWords)
+  -- (the verb of the relative clause, and `satisfies` behind this clause)
+  let clause := r.findIdx fun i => i.isIn [w!"that", w!"which"]
+  let relative := (r[clause + 1]?).any (·.isIn verbWords) && !(r.take clause).any (·.isIn verbWords)
+  let first := if relative then clause + 2 else 0
+  let v := first + (← (r.drop first).findIdx? (·.isIn verbWords))
   let np := r.take v
   let vp := r.drop v
+  if relative && !(vp.head?.any (·.key == w!"satisfies") && (vp[1]?).any (·.isM) && (vp.drop 1).all fun i => i.isM || i.isIn [w!"and", w!"or"]) then none
   let sized := np.head?.any fun x => match x with | .mt ts => isSize ts | _ => false
-  if !(sized || has [w!"with", w!"satisfying"] np) || vp.length < 2 || !(vp.head?.any fun i => !i.isIn pluralVerbs) then none
-  if has [[44], [59], w!"that", w!"which", w!"such", w!"where", w!"whose", w!"if"] np then none
+  if !(sized || relative || has [w!"with", w!"satisfying"] np) || vp.length < 2 || !(vp.head?.any fun i => !i.isIn pluralVerbs) then none
+  if has [[44], [59], w!"that", w!"which", w!"such", w!"where", w!"whose", w!"if"] (if relative then np.take clause ++ np.drop (clause + 1) else np) then none
   if has beyondOne vp then none
   let [l] := subjectLetters c pre (if sized then np.drop 1 else np) | none
   if (afterJoins vp).any fun y => startsClause y && !(lettersIn y).contains l then none
@@ -5773,6 +5835,8 @@ def unclearNegation (verbs : List Codes) (toks : List PTok) : Option Unclear :=
       some m
     let first := (is.drop start).takeWhile (!ends ·)
     if first.isEmpty || first.any (·.isM) && has [w!"with"] first then none
+    -- (`every integer that is not prime is odd or even`: the `or` stands in the main clause)
+    if relative && first.any (fun i => i.isIn verbWords || i.isIn verbs) then none
     -- (`is not the sum of a square and a cube`: `and` stands between the two parts of the sum)
     if (is[start + first.length]?).any (·.key == w!"and") && has [w!"sum", w!"product", w!"difference", w!"union", w!"intersection", w!"quotient", w!"ratio", w!"between",
       w!"maximum", w!"minimum", w!"distance", w!"mean", w!"composition"] first then none

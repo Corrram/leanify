@@ -1828,7 +1828,7 @@ Let $(a_n)$ be a sequence of real numbers. Then $a_n$ is neither positive nor ne
 ! nothing says for which $n$ the statement about $a_n$ holds
 
 Let $(a_n)$ be a sequence of real numbers. Then $a_n$ is positive or negative.
-! none reads it with "or negative"
+! nothing says for which $n$ the statement about $a_n$ holds
 
 Let $(a_n)$ be a sequence of real numbers. Then $a_n$ is not both positive and negative.
 ! nothing says for which $n$ the statement about $a_n$ holds
@@ -5896,6 +5896,80 @@ Let $x$ and $y$ be real numbers. Then $x^2>1$ if and only if $x>1$, and $y^2>1$ 
 
 Let $x$ and $y$ be real numbers. Then $x^2>1$ if $x>1$, and $y^2>1$, because $y>1$.
 = Let $x$ and $y$ be real numbers. If $x>1$, then $x^2>1$. Then $y>1$. Then $y^2>1$.
+
+Let $x$ be a real number. Then \[ x^2>1\quad\text{if }x>1, \] because $x>0$.
+= Let $x$ be a real number. If $x>1$, then $x^2>1$, because $x>0$.
+
+Let $x$ be a real number. Then $x^2>1$ for $x>1$, because $x>0$.
+= Let $x$ be a real number. If $x>1$, then $x^2>1$, because $x>0$.
+
+Let $x$ be a real number. Then $x^2>1$ for all $x>1$, because $x>0$.
+= Let $x$ be a real number. If $x>1$, then $x^2>1$, because $x>0$.
+
+Let $x$ be a real number. Then \[ x^2>1\quad\text{for all }x>1, \] because $x>0$.
+= Let $x$ be a real number. If $x>1$, then $x^2>1$, because $x>0$.
+
+Let $x$ and $a$ be real numbers. Then $x+a>1$ for $x>1$ and $a>0$, because $a>-1$.
+= Let $x$ and $a$ be real numbers. If $x>1$ and $a>0$, then $x+a>1$, because $a>-1$.
+
+Let $x$ and $a$ be real numbers. Then $x+a>1$ for all $x>1$ and $a>0$, because $a>-1$.
+= Let $x$ and $a$ be real numbers. If $x>1$ and $a>0$, then $x+a>1$, because $a>-1$.
+
+Let $x$, $a$ and $b$ be real numbers. Then $x+a>1$ for $x>1$ and $a>0$, because $b>0$.
+= Let $x$, $a$ and $b$ be real numbers. Then $b>0$. If $x>1$ and $a>0$, then $x+a>1$.
+
+Let $x$ and $a$ be real numbers. Then $x+a>1$, because $a>-1$, for $x>1$ and $a>0$.
+= Let $x$ and $a$ be real numbers. If $x>1$ and $a>0$, then $x+a>1$, because $a>-1$.
+
+Let $x$, $a$ and $b$ be real numbers. Then $x+a>1$, because $b>0$, for $x>1$ and $a>0$.
+= Let $x$, $a$ and $b$ be real numbers. Then $b>0$. If $x>1$ and $a>0$, then $x+a>1$.
+
+Let $x$ and $a$ be real numbers. Then $x+a>1$ for $x>1$, and $a<3$, because $a>-1$.
+= Let $x$ and $a$ be real numbers. Then $x+a>1$ for $x>1$. Then $a>-1$. Then $a<3$.
+
+Let $x$ and $a$ be real numbers. Then $x^2>1$ for $x>1$, and $a<3$, because $x>0$.
+! the words do not say of which statement the reason at the end is one
+
+Let $x$ and $a$ be real numbers. Then $x+a>1$, because $a>-1$, for $x>1$, and $a>0$.
+! the words do not say of which statement the reason at the end is one
+
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function and let $a$ be a real number. Then $f(x)>a$ for all $x>a$, because $a>0$.
+= Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function and let $a$ be a real number. Then $a>0$. Then $f(x)>a$ for all $x>a$.
+
+Let $x$ and $a$ be real numbers. Then $x^2>1$ for $x>1$ and $a>0$, because $a>-1$.
+! the words do not say of which statement the reason at the end is one
+
+Let $x$ and $y$ be real numbers. Then $x^2+y>1$ for $x>1$ if $y>0$, because $x>0$.
+! the words do not say of which statement the reason at the end is one
+
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function and let $a$ be a real number. Then $f(x)>a$ for $x>1$, because $x>0$.
+= Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function and let $a$ be a real number. For all $x>1$ we have $f(x)>a$, because $x>0$.
+
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function and let $a$ be a real number. Then $f(x)>a$ for $x>1$, because $a>0$.
+= Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function and let $a$ be a real number. Then $a>0$. Then $f(x)>a$ for $x>1$.
+
+Let $n$ be an integer with $n>5$. Then $n=2k$ for some integer $k$, because $n>0$.
+= Let $n$ be an integer with $n>5$. Then $n>0$. Then $n=2k$ for some integer $k$.
+
+# `not` in a relative clause, and `or` in the main clause
+
+Every integer that is not prime is odd or even.
+= Let $n$ be an integer that is not prime. Then $n$ is odd or even.
+
+Every integer that is not odd is even or zero.
+= Let $n$ be an integer that is not odd. Then $n$ is even or zero.
+
+Every real number that is not positive is negative or zero.
+= Let $x$ be a real number that is not positive. Then $x$ is negative or zero.
+
+Every integer that is not even or prime is odd.
+! `not` may deny both words behind it or the first one alone
+
+Every real number $x$ that is not positive satisfies $x<0$ or $x=0$.
+= Let $x$ be a real number that is not positive. Then $x<0$ or $x=0$.
+
+Every integer $n$ that is divisible by $4$ satisfies $n=0$ or $|n|\ge4$.
+= Let $n$ be an integer that is divisible by $4$. Then $n=0$ or $|n|\ge4$.
 
 #vocab asymptotics
 

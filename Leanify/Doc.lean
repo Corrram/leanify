@@ -32002,10 +32002,11 @@ def compileAttempt (useFixed : Bool) (envs : List (Codes × Nat)) (c : CState) (
   -- (`Let $a=2b$.` about a variable `a`)
   let asWritten := if made || !(asWritten.any fun t => t.tok == .msym 61) then asWritten else
     Compile.conditionOnBound (st0.envBinders ++ if s.ctx.kind == .text then st0.fixedAt s.ctx.sec else []) asWritten
-  -- (`$x^2>1$ if $x>1$, because $x>0$`: the reason is no condition)
+  -- (`$x^2>1$ if $x>1$, because $x>0$`: the reason is no condition; also behind a display, `\[x^2>1\quad\text{if }x>1,\] because $x>0$`)
   let (asWritten, st0) := if made || st0.pendingFinding.isSome || !(asWritten.any fun t => (Grammar.textWord t).any Natural.reasonWords.contains) then (asWritten, st0) else
-    match Natural.reasonOutside asWritten with
-    | .ok ts => (ts, st0)
+    match Natural.reasonOutside standing (Flex.displaysInLine asWritten) with
+    | .ok none => (asWritten, st0)
+    | .ok (some ts) => (ts, st0)
     | .error msg => (asWritten, { st0 with pendingFinding := some msg })
   -- (`There is no real number $x$ with $x^2=a$ for $a<0$.` about a number `a`)
   let asWritten := if made || !(asWritten.any fun t => t.tok == .word w!"for") then asWritten else
@@ -32024,12 +32025,14 @@ def compileAttempt (useFixed : Bool) (envs : List (Codes × Nat)) (c : CState) (
     | .ok (.ok ts) => (ts, st0)
     | .ok (.error msg) => (asWritten, { st0 with pendingFinding := some msg })
     | .error _ => (asWritten, st0)
-  -- (`Let $(a_n)$ be a sequence with $a_n>0$.`: every term)
-  let (asWritten, st0) := if st0.pendingFinding.isSome || !(asWritten.any fun t => t.tok == .msym 95) then (asWritten, st0) else
+  -- (`Let $(a_n)$ be a sequence with $a_n>0$.`: every term; `openWords`: the finding is one about words, `Then $a_n$ is positive or negative.`)
+  let (asWritten, st0, openWords) := if st0.pendingFinding.isSome || !(asWritten.any fun t => t.tok == .msym 95) then (asWritten, st0, false) else
     match ((Compile.generalTerms defining scText written asWritten).run.run st0).1 with
-    | .ok (.ok (ts, assumed)) => (ts, if assumed.isEmpty then st0 else { st0 with assumedTerms := assumed.map (st0.curEnv, ·) ++ st0.assumedTerms })
-    | .ok (.error msg) => (asWritten, { st0 with pendingFinding := some msg })
-    | .error _ => (asWritten, st0)
+    | .ok (.ok (ts, assumed)) => (ts, if assumed.isEmpty then st0 else { st0 with assumedTerms := assumed.map (st0.curEnv, ·) ++ st0.assumedTerms }, false)
+    | .ok (.error msg) =>
+      let is := Natural.items (Flex.sentenceBody asWritten)
+      (asWritten, { st0 with pendingFinding := some msg }, (List.range is.length).any fun k => (is[k]?).any (·.isM) && (Compile.saidOfValues (is.drop (k + 1))).1)
+    | .error _ => (asWritten, st0, false)
   -- (`$n=k^2$ for some integer $k$ and $n>5$` about a letter `n` in force)
   let asWritten := if made || !(asWritten.any fun t => t.tok == .word w!"for" || t.tok == .word w!"let" || t.tok == .word w!"Let") then asWritten else
     let fresh := if s.ctx.kind == .text then [] else ((st0.fixedAt s.ctx.sec).map fun (b : BindInfo) => b.name).filter fun v => !st0.envBinders.any (·.name == v)
@@ -32665,7 +32668,11 @@ def compileAttempt (useFixed : Bool) (envs : List (Codes × Nat)) (c : CState) (
       | [] => tryFlex e
     let labelled : M (List Nat × List Nat) :=
       match parts with
-      | [] => if grouped then do last (← get) (definitions reworded ++ naturalAlt true) ⟨E.prose, []⟩ else tryNested ⟨E.prose, []⟩
+      | [] => do
+        -- (`Then $a_n$ is positive or negative.`, which only other wordings read: each of them has the finding)
+        if let some msg := (← get).pendingFinding then
+          if openWords && s.ctx.kind != .text then fail E.finding msg
+        if grouped then do last (← get) (definitions reworded ++ naturalAlt true) ⟨E.prose, []⟩ else tryNested ⟨E.prose, []⟩
       | [(_, sn)] =>
         -- (where the words have to be grouped so: this reading, or that of another wording with the same grouping)
         if grouped then do
