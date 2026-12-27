@@ -4953,6 +4953,109 @@ Let $n$ be an odd integer. Then $n^2=1\pmod8$.
 Let $x$ be a real number with $x>5$. Then $x$ is not small, that is, $x>4$.
 = Let $x$ be a real number with $x>5$. Then $x>4$.
 
+# The condition of a result in its proof
+
+\begin{theorem} Let $x$ be a real number. If $x>1$, then $x^2>x$. \end{theorem}
+\begin{proof} We have $x\cdot x>x$. Hence $x^2>x$. \end{proof}
+= \begin{theorem} Let $x$ be a real number. If $x>1$, then $x^2>x$. \end{theorem}
+\begin{proof} Suppose that $x>1$. Then $x\cdot x>x$. Hence $x^2>x$. \end{proof}
+
+\begin{theorem} Let $x$ be a real number. If $x>1$, then $x^2>x$. \end{theorem}
+\begin{proof} Since $x>1$, we have $x\cdot x>x$. \end{proof}
+= \begin{theorem} Let $x$ be a real number. If $x>1$, then $x^2>x$. \end{theorem}
+\begin{proof} Suppose that $x>1$. Since $x>1$, we have $x\cdot x>x$. \end{proof}
+
+\begin{theorem} Let $x$ be a real number. Then $x^2>x$ if $x>1$. \end{theorem}
+\begin{proof} We have $x\cdot x>x$. \end{proof}
+= \begin{theorem} Let $x$ be a real number. If $x>1$, then $x^2>x$. \end{theorem}
+\begin{proof} Suppose that $x>1$. Then $x\cdot x>x$. \end{proof}
+
+\begin{theorem} Let $n$ be an integer. If $n$ is odd, then $n^2$ is odd. \end{theorem}
+\begin{proof} Let $k$ be an integer with $n=2k+1$. Then $n^2=2(2k^2+2k)+1$. Hence $n^2$ is odd. \end{proof}
+= \begin{theorem} Let $n$ be an integer. If $n$ is odd, then $n^2$ is odd. \end{theorem}
+\begin{proof} Suppose that $n$ is odd. Let $k$ be an integer with $n=2k+1$. Then $n^2=2(2k^2+2k)+1$. Hence $n^2$ is odd. \end{proof}
+
+Let $x$ be a real number.
+\begin{theorem} If $x>1$, then $x^2>x$. \end{theorem}
+\begin{proof} We have $x\cdot x>x$. \end{proof}
+= Let $x$ be a real number.
+\begin{theorem} If $x>1$, then $x^2>x$. \end{theorem}
+\begin{proof} Suppose that $x>1$. Then $x\cdot x>x$. \end{proof}
+
+\begin{theorem} Let $x$ be a real number. If $x>1$, then $x^2>x$. If $x>1$, then $x^3>x$. \end{theorem}
+\begin{proof} We have $x^2>x$. Hence $x^3>x$. \end{proof}
+= \begin{theorem} Let $x$ be a real number. If $x>1$, then $x^2>x$. If $x>1$, then $x^3>x$. \end{theorem}
+\begin{proof} Suppose that $x>1$. Then $x^2>x$. Hence $x^3>x$. \end{proof}
+
+\begin{theorem} Let $x$ be a real number. If $x\ne0$, then $x^2>0$. \end{theorem}
+\begin{proof} Suppose first that $x>0$. Then $x^2>0$. Suppose now that $x\le0$. Then $x^2>0$. In both cases, $x^2>0$. \end{proof}
+= \begin{theorem} Let $x$ be a real number. If $x\ne0$, then $x^2>0$. \end{theorem}
+\begin{proof} Suppose that $x\ne0$. If $x>0$, then $x^2>0$. If $x\le0$, then $x^2>0$. Hence $x^2>0$. \end{proof}
+
+\begin{theorem} Let $x$ be a real number. If $x>1$, then $x^2>x$. \end{theorem}
+\begin{proof} Suppose, for contradiction, that $x^2\le x$. Then $x\le1$, a contradiction. \end{proof}
+= \begin{theorem} Let $x$ be a real number. If $x>1$, then $x^2>x$. \end{theorem}
+\begin{proof} Suppose that $x>1$. Suppose, for contradiction, that $x^2\le x$. Then $x\le1$, a contradiction. \end{proof}
+
+\begin{theorem} Let $x$ be a real number. If $x>1$, then $x^2>x$. \end{theorem}
+\begin{proof} Suppose that $x^2\le x$. Then $x\le1$. This contradicts $x>1$. \end{proof}
+= \begin{theorem} Let $x$ be a real number. If $x>1$, then $x^2>x$. \end{theorem}
+\begin{proof} Suppose that $x>1$. Suppose, for contradiction, that $x^2\le x$. Then $x\le1$. This is a contradiction. \end{proof}
+
+\begin{theorem} Let $x$ be a real number. If $x>1$, then $x^2>x$. \end{theorem}
+\begin{proof} Suppose that $x^2\le x$. Then $x(x-1)\le0$. Hence $x\le1$. \end{proof}
+= \begin{theorem} Let $x$ be a real number. If $x>1$, then $x^2>x$. \end{theorem}
+\begin{proof} We prove the contrapositive. Suppose that $x^2\le x$. Then $x(x-1)\le0$. Hence $x\le1$. \end{proof}
+~ \begin{theorem} Let $x$ be a real number. If $x>1$, then $x^2>x$. \end{theorem}
+\begin{proof} Suppose that $x>1$ and $x^2\le x$. Then $x(x-1)\le0$. Hence $x\le1$. \end{proof}
+
+\begin{theorem} Let $x$ be a real number. If $x>1$, then $x^2>1$. \end{theorem}
+\begin{proof} Suppose that $x^2<\frac12$. Then $x<\frac34$. Hence $x\le1$. \end{proof}
+! say so before the assumption (We prove the contrapositive.)
+
+\begin{theorem} Let $x$ be a real number. If $x>1$, then $x^2>1$. \end{theorem}
+\begin{proof} We argue by contraposition. Suppose that $x^2<\frac12$. Then $x<\frac34$. Hence $x\le1$. \end{proof}
+= \begin{theorem} Let $x$ be a real number. Then $x^2\ge0$. If $x>1$, then $x^2>1$. \end{theorem}
+\begin{proof} Suppose that $x^2<\frac12$. Then $x<\frac34$. Hence $x\le1$. \end{proof}
+
+\begin{theorem} Let $x$ be a real number. If $x>1$, then $x-1>0$. \end{theorem}
+\begin{proof} Suppose first that $x\le1$. Then $x-1\le0$. Suppose now that $x>1$. Then $x-1>0$. \end{proof}
+= \begin{theorem} Let $x$ be a real number. If $x>1$, then $x-1>0$. \end{theorem}
+\begin{proof} If $x\le1$, then $x-1\le0$. If $x>1$, then $x-1>0$. \end{proof}
+
+\begin{theorem} Let $x$ be a real number. If $x>1$, then $x^2>x$. \end{theorem}
+\begin{proof} We have $x\cdot x>x$. Conversely, suppose that $x>0$ and $x^2>x$. Then $x-1>0$. \end{proof}
+= \begin{theorem} Let $x$ be a real number. If $x>1$, then $x^2>x$. \end{theorem}
+\begin{proof} If $x>1$, then $x\cdot x>x$. If $x>0$ and $x^2>x$, then $x-1>0$. \end{proof}
+
+\begin{theorem} Let $x$ be a real number. If $x>0$, then $x^2>1$ if and only if $x>1$. \end{theorem}
+\begin{proof} Suppose that $x>1$. Then $x^2>1$. Conversely, suppose that $x^2>1$. Then $x>1$. \end{proof}
+= \begin{theorem} Let $x$ be a real number. If $x>0$, then $x^2>1$ if and only if $x>1$. \end{theorem}
+\begin{proof} Suppose that $x>0$. If $x>1$, then $x^2>1$. If $x^2>1$, then $x>1$. \end{proof}
+
+\begin{theorem} Let $x$ be a real number. If $x>1$, then $x^2>x$. If $x<0$, then $x^2>0$. \end{theorem}
+\begin{proof} Since $x>1$, we have $x\cdot x>x$. \end{proof}
+! write it as an assumption first (Suppose that $x>1$.)
+
+\begin{theorem} Let $x$ be a real number. If $x>1$, then $x^2>x$. If $x<0$, then $x^2>0$. \end{theorem}
+\begin{proof} We have $x^2>x$. \end{proof}
+! the result makes this statement under the condition $x>1$
+
+\begin{theorem} Let $x$ be a real number. If $x>1$, then $x^2>x$. If $x<0$, then $x^2>0$. \end{theorem}
+\begin{proof} We have $x^2-x=x(x-1)$. Suppose first that $x>1$. Then $x^2>x$. Suppose now that $x<0$. Then $x^2>0$. \end{proof}
+= \begin{theorem} Let $x$ be a real number. If $x>1$, then $x^2>x$. If $x<0$, then $x^2>0$. \end{theorem}
+\begin{proof} For every real number $x$ we have $x^2-x=x(x-1)$. If $x>1$, then $x^2>x$. If $x<0$, then $x^2>0$. \end{proof}
+
+\begin{theorem} Let $x$ and $y$ be real numbers. If $x>1$, then $x^2>x$. \end{theorem}
+\begin{proof} We have $y^2\ge0$. Hence $x\cdot x>x$. \end{proof}
+= \begin{theorem} Let $x$ and $y$ be real numbers. If $x>1$, then $x^2>x$. \end{theorem}
+\begin{proof} For every real number $y$ we have $y^2\ge0$. If $x>1$, then $x\cdot x>x$. \end{proof}
+
+\begin{theorem} Let $x$ be a real number. If $x>1$, then $x^2>x$. \end{theorem}
+\begin{proof} Put $t=x-1$. Then $t>0$. \end{proof}
+= \begin{theorem} Let $x$ be a real number. If $x>1$, then $x^2>x$. \end{theorem}
+\begin{proof} Suppose that $x>1$. Put $t=x-1$. Then $t>0$. \end{proof}
+
 # Two assumptions without a statement between them
 
 Let $x$ and $y$ be real numbers. Suppose that $x>0$. On the other hand, suppose that $y>0$. Then $x+y>0$.

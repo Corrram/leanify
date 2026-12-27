@@ -9214,7 +9214,11 @@ def organizeSent (cs : List Chunk) : Option Sent :=
   let contra : Option Sent := do
     let r ← anyKw [[w!"we", w!"argue", w!"by", w!"contradiction"], [w!"we", w!"proceed", w!"by", w!"contradiction"],
       [w!"the", w!"proof", w!"is", w!"by", w!"contradiction"],
-      [w!"we", w!"argue", w!"by", w!"way", w!"of", w!"contradiction"]] cs
+      [w!"we", w!"argue", w!"by", w!"way", w!"of", w!"contradiction"],
+      -- (the contrapositive, for which the condition of the result does not hold in its proof: `Compile.commonConditions`)
+      [w!"we", w!"argue", w!"by", w!"contraposition"], [w!"we", w!"proceed", w!"by", w!"contraposition"],
+      [w!"the", w!"proof", w!"is", w!"by", w!"contraposition"], [w!"we", w!"prove", w!"the", w!"contrapositive"],
+      [w!"we", w!"show", w!"the", w!"contrapositive"]] cs
     if done r then some .organizes else none
   -- `We argue by induction on $n$.`, `We argue by strong induction on $n$.`
   let kinds : List Codes := [w!"strong", w!"complete", w!"mathematical"]

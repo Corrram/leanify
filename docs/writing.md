@@ -13013,7 +13013,8 @@ The table above is about letters that the condition itself introduces. **If an e
 introduced the letter** (`Let $x$ be a real number. If $x\ge1$, then $x^2\ge1$. Moreover,
 $x^4\ge0$.`), the condition after `if`, `whenever` or `for` belongs to its own statement, and the
 next claim is about every real number `x`. A condition that holds for all that follows is written
-with `Suppose that`.
+with `Suppose that`. In the proof of the result, a condition that all its statements about `x` have
+holds from the beginning (**The condition of the result in its proof**, below).
 
 Where the words leave it open, the sentence is refused, and the finding names the two ways to
 write it:
@@ -13141,6 +13142,29 @@ anew. A second `Let` with a condition of the same sort begins another case, as `
 condition is of another sort (`Suppose that $n$ is even. Then …. Let $n>2$.`), the sentence is
 refused: write `Suppose, in addition, that $n>2$.` or `Suppose now that $n>2$.` The rules for
 assumptions are in [Hypotheses](#hypotheses-assumptions-cases-contradictions).
+
+**The condition of the result in its proof.** The proof of `Let $x$ be a real number. If $x>1$, then
+$x^2>x$.` is about a number `$x>1$`, as if it began with `Suppose that $x>1$.` So it is with a letter
+that the running text has introduced, and where a result makes several statements, with a condition
+that all its statements about the letter have. The condition holds for the sentences of the proof
+that are about its letters:
+
+| in the proof of this result | read as |
+| --- | --- |
+| `Since $x>1$, we have $x\cdot x>x$.`, `We have $x\cdot x>x$.`, `Put $t=x-1$. Then $t>0$.` | statements about a number `$x>1$` |
+| `Suppose first that $x\le2$. Then …. Suppose now that $x>2$. Then …. In both cases, …` | two cases, both of a number `$x>1$` |
+| `Suppose, for contradiction, that $x^2\le x$. …`, `Suppose that $x^2\le x$. Then $x\le1$. This contradicts $x>1$.` | the condition and the assumption hold together |
+| `We prove the contrapositive.`, `We argue by contraposition.` | the condition does not hold from here on |
+| `Suppose that $x^2\le x$. Then $x\le1$.`, and no sentence speaks of a contradiction | the assumption denies the statement of the result, so this is the contrapositive, and the condition does not hold |
+| `Suppose that $x^2<\frac12$. Then $x<\frac34$. Hence $x\le1$.`, and no sentence speaks of a contradiction | refused: the last statement denies the condition under which the one before it is read. Write `We prove the contrapositive.` first |
+| `Suppose first that $x\le1$. …`, `If $x\le1$, then …` | the condition of the sentence excludes the one of the result, which ends here: the proof has its own cases |
+| `Conversely, suppose that …`, where the result states neither an equivalence nor an equation nor a second statement | a converse that the result does not claim: the condition does not hold |
+
+In `Let $x$ be a real number. If $x>1$, then $x^2>x$. If $x<0$, then $x^2>0$.` the two statements have
+different conditions, and none of them holds from the beginning of the proof. The proof says which
+one it uses: `Suppose first that $x>1$. …. Suppose now that $x<0$. …` In front of any assumption, a
+sentence that recalls one of the conditions (`Since $x>1$, …`), or that says without it what the result
+says under it (`We have $x^2>x$.`), is refused.
 
 **Order.** In the Lean statement, the hypotheses of a result stand after its variables. A
 hypothesis stands before a variable where the condition on the variable has a meaning only under
@@ -13485,7 +13509,7 @@ place. `tests/Arguments/article.tex` uses each form.
 | `If $x>1$, then $x^2>1$, a contradiction, so $x\le1$.` (`, and hence`, `; therefore`) | as `If $x>1$, then $x^2>1$, a contradiction. Hence $x\le1$.`: the condition is refuted, and what stands behind the contradiction is not said under it |
 | `If $x>2$, then $x^2>4$. If $x\le2$, then $x^2>1$. In both cases, we have a contradiction.` | the false statement under the hypotheses around the cases, which end as with `This is a contradiction.` |
 | `Suppose, for contradiction, that $x\ne0$. Suppose first that $x>0$. …, a contradiction. Suppose now that $x<0$. …, a contradiction. Hence $x=0$.` | when each case is refuted, the hypothesis that the cases divide is refuted with them |
-| `We distinguish two cases:`, `There are three cases.`, `We argue by contradiction.`, `The proof is by contradiction.` | a sentence that says how the proof is organized: it asserts nothing, and does not leave the proof incomplete |
+| `We distinguish two cases:`, `There are three cases.`, `We argue by contradiction.`, `The proof is by contradiction.`, `We argue by contraposition.`, `We prove the contrapositive.` | a sentence that says how the proof is organized: it asserts nothing, and does not leave the proof incomplete |
 | `We argue by induction on $n$.` | organizes the proof, and names the variable of the induction: a variable of the result (`Let $n$ be a positive integer.`, `For every positive integer $n$, …`) |
 | `\item \emph{Base case: $n=1$.} …`, `\item \emph{Induction step: $n\ge2$.} …`, `\item \emph{Induction step.} …` | the cases of an induction: cases like any other; the heading `Induction step.` makes no hypothesis |
 | `the statement holds for $n$` (`the claim`, `the assertion`, `the formula`, …; `is true for`), as a hypothesis (`Assume that the statement holds for $n$.`) or as a claim (`Hence the statement holds for $n+1$.`) | the statement of the result that is being proved, about the given value of the variable of the induction: for `$n-1$`, `(n - 1 ∈ ℤ ∧ 0 < n - 1) → …`, with the domain of the variable and the hypotheses of the result about it |
