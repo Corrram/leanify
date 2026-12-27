@@ -296,6 +296,50 @@ def matchAt (pat : List TItem) (ts : List PTok) : Option (List (Nat × List PTok
     matchItems f rest r [(k, arg)]
   | _ => matchItems f pat ts []
 
+/-- A set between braces, `\{t\}`: its tokens and the rest. -/
+def braces : Nat → Nat → List PTok → List PTok → Option (List PTok × List PTok)
+  | 0, _, _, _ => none
+  | _ + 1, _, _, [] => none
+  | f + 1, d, acc, t :: ts =>
+    if t.tok == .csym 123 then braces f (d + 1) (t :: acc) ts
+    else if t.tok == .csym 125 then (if d ≤ 1 then some ((t :: acc).reverse, ts) else braces f (d - 1) (t :: acc) ts)
+    else braces f d (t :: acc) ts
+
+/-- Whether the tokens are a symbol and groups in parentheses behind it, `x(y+1)`, `x\{y+1\}`, `x(y+1)!`. Where `x` is a number, the exponent of `x(y+1)^2`
+belongs to the parentheses alone, and so does the sign of `x(y+1)!`. -/
+def isCall (ts : List PTok) : Bool :=
+  let rec groups : Nat → List PTok → Bool
+    | 0, _ => false
+    | _ + 1, [] => true
+    | f + 1, t :: ts =>
+      let g := if t.tok == .msym 40 then group (ts.length + 2) 0 [] (t :: ts) else if t.tok == .csym 123 then braces (ts.length + 2) 0 [] (t :: ts) else none
+      match g with
+      | some (_, r) => groups f r
+      | none => false
+  let behind : Option (List PTok × List PTok) := match inBraces ts with
+    | t :: r => if isAccent t.tok then underAccent r else atom (t :: r)
+    | [] => none
+  match behind with
+  | some (_, r) =>
+    let r := (r.reverse.dropWhile (·.tok == .msym 33)).reverse
+    !r.isEmpty && groups (r.length + 1) r
+  | none => false
+
+/-- What stands for one symbol, in braces, and in parentheses too where the token `next` behind it is an exponent or `!` that would belong to its last factor
+(`isCall`): after `We write $p_n$ for $n(n+1)$.` the formula `p_n^2` is `(n(n+1))^2`. -/
+def asOne (ts : List PTok) (pos : Nat) (next : Option Tok) : List PTok :=
+  let on (t : Tok) : PTok := ⟨t, pos, true⟩
+  if (next == some (.msym 94) || next == some (.msym 33)) && isCall ts then on .lbrace :: on (.msym 40) :: ts ++ [on (.msym 41), on .rbrace]
+  else on .lbrace :: ts ++ [on .rbrace]
+
+/-- What a notation stands for, in front of the tokens `rest` (`asOne`). -/
+def asOneBefore (rest out : List PTok) : List PTok :=
+  match out, rest.head? with
+  | o :: _, some n =>
+    if o.tok == .lbrace && n.math && (match group (out.length + 1) 0 [] out with | some (_, r) => r.isEmpty | none => false) then
+      asOne (inBraces out) o.pos (some n.tok) else out
+  | _, _ => out
+
 /-- The tokens of what a template stands for, with the arguments put in: an argument of several tokens in braces, and so a digit beside another digit
 (`$a_3$` after `We write $a_n$ for $2n+1$.` is `2{3}+1`, the product, and not `23+1`). -/
 def substitute (repl : List TItem) (args : List (Nat × List PTok)) (pos : Nat) : List PTok :=
@@ -314,7 +358,7 @@ def substitute (repl : List TItem) (args : List (Nat × List PTok)) (pos : Nat) 
           match args.lookup k with
           | some ps =>
             if ps.length == 1 && !(digit (some it) && (digit before || digit rest.head?)) then ps
-            else ⟨.lbrace, pos, true⟩ :: ps ++ [⟨.rbrace, pos, true⟩]
+            else asOne ps pos (match rest.head? with | some (.fixed t) => some t | _ => none)
           | none => []
       here ++ go (some it) rest
   go none repl
@@ -412,15 +456,6 @@ def argGroups : Nat → List PTok → List PTok → List PTok × List PTok
       | some (g, r) => argGroups f (acc ++ g) r
       | none => (acc, t :: ts)
     else (acc, t :: ts)
-
-/-- A set between braces, `\{t\}`: its tokens and the rest. -/
-def braces : Nat → Nat → List PTok → List PTok → Option (List PTok × List PTok)
-  | 0, _, _, _ => none
-  | _ + 1, _, _, [] => none
-  | f + 1, d, acc, t :: ts =>
-    if t.tok == .csym 123 then braces f (d + 1) (t :: acc) ts
-    else if t.tok == .csym 125 then (if d ≤ 1 then some ((t :: acc).reverse, ts) else braces f (d - 1) (t :: acc) ts)
-    else braces f d (t :: acc) ts
 
 /-- An atom with the arguments of a function: `N(v)`, `E(P)`, `N[t]`; or a set between braces, `\{t\}`. -/
 def applied (ts : List PTok) : Option (List PTok × List PTok) := do
@@ -1043,7 +1078,7 @@ def rewriteOver (inForce declared : List Tok) (pat : List TItem) (members : List
           if !standsAlone before (rest.head?.map (·.tok)) then none
           some (substitute [.fixed (.cmd w!"@std"), .fixed (.msym 40), .slot i, .fixed op', .slot j, .fixed (.msym 41)] args t.pos)
         let out : List PTok := match own, std with
-          | [o], none => (openMark pat maps args rest).toList.map fixed ++ o
+          | [o], none => (openMark pat maps args rest).toList.map fixed ++ asOneBefore rest o
           | _, _ =>
             let all := own.map (fun o => fixed .lbrace :: o ++ [fixed .rbrace]) ++ std.toList
             fixed (.cmd w!"@alt") :: fixed (.msym 40) :: (all.intersperse [fixed (.msym 44)]).flatten ++ [fixed (.msym 41)]
@@ -1063,13 +1098,25 @@ def rewrite (inForce declared : List Tok) (tpl : Template) : Nat → List PTok �
         -- another letter, so that it does not capture the argument's (`\ell_\beta(\beta(C))`
         -- with `\ell_A(x)` for `\min\{R(C) : …, A(C)=x\}`)
         match (boundClash inForce declared tpl args (t :: ts)).bind fun (clash, used) => renameBound clash used tpl.repl with
-        | some repl => (openMark tpl.pat tpl.maps args rest).toList.map (⟨·, t.pos, true⟩) ++ substitute repl args t.pos ++ rewrite inForce declared tpl f rest
+        | some repl => (openMark tpl.pat tpl.maps args rest).toList.map (⟨·, t.pos, true⟩) ++ asOneBefore rest (substitute repl args t.pos) ++
+            rewrite inForce declared tpl f rest
         | none =>
           match args.findSome? fun (_, ps) => ps.find? fun p => tpl.binds.contains p.tok with
           | some p => ⟨captureMark, t.pos, true⟩ :: { p with pos := t.pos } :: t :: rewrite inForce declared tpl f ts
-          | none => substitute tpl.repl args t.pos ++ rewrite inForce declared tpl f rest
+          | none => asOneBefore rest (substitute tpl.repl args t.pos) ++ rewrite inForce declared tpl f rest
       else t :: rewrite inForce declared tpl f ts
-    | none => t :: rewrite inForce declared tpl f ts
+    | none =>
+      -- (`{p_n}^2` is `p_n^2`: the braces do not print)
+      let plain : Option (List PTok) := if t.tok != .lbrace then none else
+        match matchAt tpl.pat ts with
+        | some (_, c :: p :: more) =>
+          let ts' := ts.take (ts.length - (more.length + 2)) ++ p :: more
+          if c.tok == .rbrace && (p.tok == .msym 94 || p.tok == .msym 33) && (matchAt tpl.pat ts').any fun (_, r) => r.length == more.length + 1 then
+            some ts' else none
+        | _ => none
+      match plain with
+      | some ts' => rewrite inForce declared tpl f ts'
+      | none => t :: rewrite inForce declared tpl f ts
 
 /-- The variable of a notation that an argument would capture, if `rewrite` marked one. -/
 def captured : List PTok → Option Tok

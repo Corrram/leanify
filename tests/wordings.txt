@@ -2323,6 +2323,27 @@ Let $x$ be a real number. Then $x>1$ implies $x-1>0$, hence $2x-2>0$.
 We write $a_n$ for $2n+1$. \begin{theorem} We have $a_3=7$. \end{theorem}
 = \begin{theorem} We have $2\cdot3+1=7$. \end{theorem}
 
+We write $p_n$ for $n(n+1)$. \begin{theorem} Let $n$ be a positive integer. Then $p_n^2\ge4$. \end{theorem}
+= \begin{theorem} Let $n$ be a positive integer. Then $(n(n+1))^2\ge4$. \end{theorem}
+
+We write $p_n$ for $n(n+1)$. \begin{theorem} Let $n$ be a positive integer. Then ${p_n}^2\ge4$. \end{theorem}
+= \begin{theorem} Let $n$ be a positive integer. Then $(n(n+1))^2\ge4$. \end{theorem}
+
+We write $p_n$ for $n(n+1)$. \begin{theorem} Let $n$ be a positive integer. Then $p_n!\ge2$. \end{theorem}
+= \begin{theorem} Let $n$ be a positive integer. Then $(n(n+1))!\ge2$. \end{theorem}
+
+We write $s(t)$ for $t^2$. \begin{theorem} Let $x$ and $y$ be real numbers. Then $s(x(y+1))\ge0$. \end{theorem}
+= \begin{theorem} Let $x$ and $y$ be real numbers. Then $(x(y+1))^2\ge0$. \end{theorem}
+
+We write $a\uparrow b$ for $a^b$. \begin{theorem} Let $x$ be a real number. Then $(x(x+1))\uparrow2\ge0$. \end{theorem}
+= \begin{theorem} Let $x$ be a real number. Then $(x(x+1))^2\ge0$. \end{theorem}
+
+We write $x\bullet y$ for $x^2+y$. \begin{theorem} Let $a$ and $b$ be real numbers. Then $(a(b+1))\bullet1\ge0$. \end{theorem}
+= \begin{theorem} Let $a$ and $b$ be real numbers. Then $(a(b+1))^2+1\ge0$. \end{theorem}
+
+\begin{theorem} Let $x$ and $y$ be real numbers. Then ${(x(y+1))}^2\ge0$. \end{theorem}
+= \begin{theorem} Let $x$ and $y$ be real numbers. Then $(x(y+1))^2\ge0$. \end{theorem}
+
 We write $t(m,n)$ for $mn$. \begin{theorem} We have $t(2,3)=6$. \end{theorem}
 = \begin{theorem} We have $2\cdot3=6$. \end{theorem}
 
