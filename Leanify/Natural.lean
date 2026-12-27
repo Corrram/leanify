@@ -4984,10 +4984,14 @@ def relativeStep (is : Items) : Step :=
   if !(is.head?.any fun i => i.isIn [w!"let", w!"set", w!"put", w!"define", w!"write", w!"denote", w!"we", w!"for", w!"consider", w!"now", w!"then", w!"finally", w!"next"]) then [] else
   at_ first ++ (if (first.map (·.1.length)) == (last.map (·.1.length)) then [] else at_ last)
 
-/-- The finding about `Let $H$ be the center of $G$, which is trivial.`: the clause may be about `H` or about the `G` right before it. -/
+/-- The finding about `Let $H$ be the center of $G$, which is trivial.`: the clause may be about `H` or about the `G` right before it. So may the words behind `whose` in
+`Let $H$ be a subgroup of a group $G$ whose order is $4$.` -/
 def unclearRelative (toks : List PTok) : Option Unclear := do
   let is := items (sentenceBody toks)
   let (a0, w, r) ← cutLast [ph!"which", ph!"whose"] is
+  if let some (outer, inner) := (if w != ph!"whose" || !a0.getLast?.any (·.isM) then none else Grammar.twoOwners (flat a0.dropLast) (r.head?.map (·.key))) then
+    return ⟨w!"the words behind `whose` can be about the " ++ outer ++ w!" or about the " ++ inner ++ w!": introduce the " ++ inner ++
+      w!" in a sentence of its own, with these words if they are about it, and then the " ++ outer, [flat a0 ++ [period (posOf is)]]⟩
   let a ← beforeComma a0
   let (x, np) ← describedAtEnd a
   if !determinedBy np then none
@@ -6009,6 +6013,14 @@ def consecutiveIssue (more : Codes → Bool) (is : Items) : Option Codes := (con
   if !vs.all fun v => more v || said.any (·.1.contains v) then none
   some w!"`consecutive` alone does not say here whether the next integer is meant or the next number of this kind: write the noun with it ($a$ and $b$ are consecutive integers, $a$ and $b$ are consecutive odd integers)"
 
+/-- The letters that the sentence introduces with a noun or a set, `Let $a$ and $b$ be odd integers.`: they are others than those before. -/
+def introducedWithNoun (is : Items) : List Codes :=
+  let noun : Bool := match is.dropWhile (!·.isIn [w!"be"]) with
+    | _ :: r => (r.head?).any (·.isIn [w!"a", w!"an"]) || (r.takeWhile nounWord).any fun x => (Grammar.DefForm.singular x.key).isSome
+    | [] => false
+  let set : Bool := is.any fun x => match x with | .mt ts => (introOf ts).any (·.2.1 == 1) | _ => false
+  if starts [w!"let"] is && (noun || set) then letLetters is else []
+
 /-- A condition that no consecutive numbers fulfil, in the order in which they are written: the later one is not greater (`Let $a$ and $b$ be consecutive integers
 with $a>b$.`), or both of them are odd, or even (`Suppose that $a$ and $b$ are odd.` after `Let $a$ and $b$ be consecutive integers.`). `pairs`: the numbers of
 the sentences before, with their distance. `parity`: `odd` or `even`, where these sentences say so of a letter. -/
@@ -6017,12 +6029,15 @@ def contraryStep (pairs : List (Codes × Codes × Nat)) (parity : Codes → List
     | [] => []
     | v :: vs => (vs.zipIdx.map fun (w, j) => (v, w, (j + 1) * k)) ++ all k vs
   let given := givenPart is
-  let pairs := pairs ++ (consecutivePlaces given).flatMap fun i =>
+  let anew := introducedWithNoun is
+  let pairs := (pairs.filter fun p => !anew.contains p.1 && !anew.contains p.2.1) ++ (consecutivePlaces given).flatMap fun i =>
     let np := nounFront (given.drop (i + 1))
     all (if np.isEmpty then 0 else (stepOfWords np).getD 0) (consecutiveAt given i).1
-  if pairs.isEmpty then none
+  -- (one of several conditions says nothing of the others)
+  if pairs.isEmpty || has [w!"or"] given then none
   let said := (saidOfLetters (given.length + 1) [] given).filter fun (_, ws) => !has [w!"consecutive", w!"not"] ws
-  let both := pairs.findSome? fun (a, b, k) => if k % 2 == 0 then none else [w!"odd", w!"even"].findSome? fun p =>
+  -- (`There are no consecutive integers $a$ and $b$ such that $a$ and $b$ are odd.`)
+  let both := if has [w!"no"] given then none else pairs.findSome? fun (a, b, k) => if k % 2 == 0 then none else [w!"odd", w!"even"].findSome? fun p =>
     let isSo (v : Codes) : Bool := (parity v).contains p || said.any fun (vs, ws) => vs.contains v && has [p] ws
     if isSo a && isSo b then some (a, b, k, p) else none
   if let some (a, b, k, p) := both then
