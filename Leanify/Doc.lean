@@ -4877,12 +4877,21 @@ def lowerBy : Nat → Tm → Tm
   | 0, t => t
   | l + 1, t => lowerBy l (Tm.subst (.num 0) 0 t)
 
+/-- What a telescope says of its letters: the predicate of each, in the scope of all of them. -/
+def telescopeFacts (ps : List (Option Tm)) : List Tm :=
+  ps.zipIdx.flatMap fun (p, j) => match p with
+    | some p => Elab.sureFacts [Tm.shift (ps.length - 1 - j) 0 (.app p (.loc 0))]
+    | none => []
+
 /-- The natural domains of the `n` innermost variables of the body `v` (the arguments of a
 definition, the last one innermost), for those that have none in `given`: a condition of
-`v` is a condition on the last argument that it mentions. `more`: what the functions in the formula ask beside it (`argsOf`). -/
-def naturalPreds (given : List (Ty × Option Tm)) (v : Tm) (more : List Tm := []) : List (Ty × Option Tm) :=
+`v` is a condition on the last argument that it mentions. `more`: what the functions in the formula ask beside it (`argsOf`).
+`facts`: what is known of the letters outside the arguments, and `vals`: the definitions of the article. A condition that holds for all numbers there
+(`1+x^2\ne0`, `0<1+nx^2` for `n\ge1`, that a continuous function is integrable) is none on the argument, and the definition is well defined if it does hold. -/
+def naturalPreds (given : List (Ty × Option Tm)) (v : Tm) (more : List Tm := []) (facts : List Tm := []) (vals : List Tm := []) : List (Ty × Option Tm) :=
   let n := given.length
-  let conds := naturalConds v ++ more
+  let said : List Tm := facts ++ telescopeFacts (given.map (·.2)) ++ more.flatMap fun c => Elab.sureFacts [c]
+  let conds := (naturalConds v).filter (fun c => !Elab.surely vals 24 said c) ++ more
   given.zipIdx.map fun ((ty, p), j) =>
     match p with
     | some _ => (ty, p)
@@ -15475,6 +15484,7 @@ where setDefMain (m : MT) : M (List Nat × List Nat) := do
     let (asked, isOpen) ← argsOf sc names rhs
     let made ← if names.isEmpty then ownDomain sc rhs vty else pure none
     let argDoms := naturalPreds (infos.map fun x => (x.ty, if x.ty == .real then x.pred else some (x.pred.getD (.lam x.ty .tt .tt)))) v asked
+      (telescopeFacts (b.pred :: infos.map fun _ => none)) (← get).values
     -- (`Let $T_0(x)=1$ and $T_n(x)=nx$ for $n\ge1$.`)
     if family && b.ty == .real then if let some v := givenTwice (← get) key b.pred rhs then fail E.redefined v
     let given ← if family && !names.isEmpty && b.ty == .real && b.pred.isSome then firstTerms sc key b.name names else pure []
@@ -15493,6 +15503,7 @@ where setDefMain (m : MT) : M (List Nat × List Nat) := do
     let value := Tm.lam b.ty (holdsAt range (.loc 0)) (lamWrapD argDoms (onMade made v))
     let i ← addGlob ⟨key, .fn b.ty (tyWrap ats vty), range :: argDoms.map (·.2) ++ madeDoms made, family, 1⟩ value
     if isOpen then modify fun st => { st with openDoms := i :: st.openDoms }
+    if infos.any fun x => x.ty == .real && x.pred.isNone then modify fun st => { st with formulaDoms := i :: st.formulaDoms }
     if !firsts.isEmpty then modify fun st => { st with sequences := (i, firsts.map (·.1), b.pred) :: st.sequences }
     if !family then modify fun st => { st with implicits := st.implicits ++ [(i, [b.name])] }
     let x : Tm × Ty := (.guard (holdsAt b.pred (.loc 0)) (.app (.glob i) (.loc 0)), vty)
@@ -15593,12 +15604,14 @@ def inlineDef (c : SentCtx) (bs : List BindInfo) (m : MT) : M Nat := do
     let made ← if argNames.isEmpty then ownDomain (scopeOf all) rhs vty else pure none
     let argInfo : List BindInfo :=
       let nat := naturalPreds (argInfo.map fun b => (b.ty, if (bs.any (·.name == b.name)) then some (b.pred.getD (.lam b.ty .tt .tt)) else b.pred)) v asked
+        (telescopeFacts (imp.map (·.pred) ++ argInfo.map fun _ => none)) stI.values
       (argInfo.zip nat).map fun (b, (_, p)) => if bs.any (·.name == b.name) then b else { b with pred := p }
     let all := imp ++ argInfo
     let value := all.foldr (fun b acc => Tm.lam b.ty (holdsAt b.pred (.loc 0)) acc) (onMade made v)
     let ty := all.foldr (fun b acc => Ty.fn b.ty acc) vty
     let i ← addGlob ⟨key, ty, all.map (·.pred) ++ madeDoms made, false, 1⟩ value
     if isOpen then modify fun st => { st with openDoms := i :: st.openDoms }
+    if argNames.any fun n => !bs.any (·.name == n) then modify fun st => { st with formulaDoms := i :: st.formulaDoms }
     -- (a type that the result binds is no parameter: the definition is about it, `Elab.stripKinds`)
     let imp := Elab.dropKinds imp
     let all := Elab.dropKinds all
@@ -15729,10 +15742,11 @@ def multiDefs (bs0 : List BindInfo) (defs : List MT) (labels : List Codes) (imp 
           let front := imp ++ subs
           let (v, vty) ← term F ((argNames.zip ats).reverse ++ scopeOf front) none rhs
           let (asked, isOpen) ← argsOf ((argNames.zip ats).reverse ++ scopeOf front) argNames rhs
-          let argDoms := naturalPreds (ats.map (·, none)) v asked
+          let argDoms := naturalPreds (ats.map (·, none)) v asked (telescopeFacts (front.map (·.pred) ++ ats.map fun _ => none)) (← get).values
           let value := front.foldr (fun b t => Tm.lam b.ty (holdsAt b.pred (.loc 0)) t) (lamWrapD argDoms v)
           let i ← addGlob ⟨k, front.foldr (fun b t => Ty.fn b.ty t) (tyWrap ats vty), front.map (·.pred) ++ argDoms.map (·.2), true, names.length⟩ value
           if isOpen then modify fun st => { st with openDoms := i :: st.openDoms }
+          modify fun st => { st with formulaDoms := i :: st.formulaDoms }
           if !(Elab.dropKinds imp).isEmpty then modify fun st => { st with implicits := st.implicits ++ [(i, (Elab.dropKinds imp).map (·.name))] }
           pure i
         else do
@@ -23485,6 +23499,21 @@ def defsUnderHyps (c : SentCtx) (ds : List Nat) : M Unit := do
           some (Tm.app p' self)
       pure [otherBinds.foldr (fun b acc => Tm.ex b.ty acc) (Elab.conjAll (doms ++ qs))]
     let hyp := Elab.fullWords st (Elab.conjAll (ps ++ proj)) { cond := true }
+    -- (what the formula asks of its last argument, `f` is integrable for `\int_0^xf(t)\,dt`, and what the hypothesis gives: `Suppose that $f$ is continuous.`)
+    let (all, v) := if !st.formulaDoms.contains i then (all, v) else match all.reverse with
+      | last :: before => match last.pred with
+        | some p =>
+          let known := telescopeFacts (before.reverse.map (·.pred) ++ [none]) ++ Elab.sureFacts [hyp]
+          let cs := (Elab.factsOf (.app p (.loc 0))).filter fun c => c != .tt && !Elab.surely st.values 24 known c
+          let p' : Option Tm := if cs.isEmpty then none else some (.lam last.ty .tt (shift 1 1 (Elab.conjAll cs)))
+          if cs == (Elab.factsOf (.app p (.loc 0))).filter (· != .tt) then (all, v) else
+          let rec redo : Nat → Tm → Tm
+            | 1, .lam t _ b => .lam t (holdsAt p' (.loc 0)) b
+            | k + 1, .lam t d b => .lam t d (redo k b)
+            | _, t => t
+          (before.reverse ++ [{ last with pred := p' }], redo all.length v)
+        | none => (all, v)
+      | [] => (all, v)
     -- the domain of the last parameter, in the value and among the domains of the arguments
     let rec under : Nat → Tm → Tm
       | 0, t => t
@@ -30391,7 +30420,7 @@ def atIndex (c : SentCtx) (alone : Bool) (m : MT) : M (Option Nat) := do
   let ats := names.map fun _ => Ty.real
   let (rt, rty) ← term F (names.zip ats).reverse none rhs
   if args.isEmpty then return some (← extendFamily k h old t e et (old.doms.drop 1) (← Elab.coerce rt rty cod))
-  let doms := naturalPreds (ats.map (·, none)) rt
+  let doms := naturalPreds (ats.map (·, none)) rt [] [] st.values
   if tyWrap ats rty != cod then return none
   if (doms.map (·.2) ++ old.doms.drop 1).any (·.isSome) then fail E.finding (functionValuesText k names)
   pure (some (← extendFamily k h old t e et (old.doms.drop 1) (lamWrapD doms rt)))
