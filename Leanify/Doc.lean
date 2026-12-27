@@ -26929,6 +26929,8 @@ def introduction (st : St) (toks pre : List PTok) (ds : List Nat) : List PTok :=
   | some _, _, _ => []
   | none, _, _ => pre
 
+-- (the compiler needs more than its default budget for a definition of this size)
+set_option maxHeartbeats 800000 in
 open Compile in
 /-- Compile one sentence. A failing sentence leaves no trace in the state. `renew`: the letters that it introduces anew (`Compile.renewals`). -/
 def compileAttempt (useFixed : Bool) (envs : List (Codes × Nat)) (c : CState) (s : Sentence) (made : Bool) (renew : List (Codes × Bool)) : CState :=
