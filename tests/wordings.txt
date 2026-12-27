@@ -10601,3 +10601,291 @@ Let $X$ be a topological space. Then a subset of $X$ is open if and only if it i
 \begin{theorem}Then (a) $x^2\ge0$ for all $x$; (b) if $x>1$, then $x^2>1$.\end{theorem}
 = \begin{theorem}For all $x$ we have $x^2\ge0$. If $x>1$, then $x^2>1$.\end{theorem}
 
+# Ordinary nouns: a Borel set, an integrable random variable, a finite connected graph, the distance between two numbers
+
+Let $X$ be an integrable random variable. Then $\mathbb{E}[X]\le\mathbb{E}[|X|]$.
+= Let $X$ be a random variable. If $X$ is integrable, then $\mathbb{E}[X]\le\mathbb{E}[|X|]$.
+
+Let $X$ be an integrable random variable and let $c$ be a real number. Then $\mathbb{E}[cX]=c\,\mathbb{E}[X]$.
+= Let $X$ be an integrable real random variable and let $c$ be a real number. Then $\mathbb{E}[cX]=c\,\mathbb{E}[X]$.
+
+Let $X$ be an integrable random variable. If $X$ is nonnegative, then $\mathbb{E}[X]\ge0$.
+= Let $X$ be a random variable. If $X$ is integrable and $X$ is nonnegative, then $\mathbb{E}[X]\ge0$.
+
+If $X$ is an integrable random variable, then $\mathbb{E}[X]\le\mathbb{E}[|X|]$.
+= Let $X$ be an integrable random variable. Then $\mathbb{E}[X]\le\mathbb{E}[|X|]$.
+
+Suppose that $X$ is an integrable random variable. Then $\mathbb{E}[X]\le\mathbb{E}[|X|]$.
+= Let $X$ be an integrable random variable. Then $\mathbb{E}[X]\le\mathbb{E}[|X|]$.
+
+Let $X$ be a square integrable random variable. Then $\mathbb{E}[X]\le\mathbb{E}[|X|]$.
+= Let $X$ be a square-integrable random variable. Then $\mathbb{E}[X]\le\mathbb{E}[|X|]$.
+
+Let $X$ be a random variable with distribution function $F$. Then $F(0)\ge0$.
+! Let $X$ be a random variable. Let $F(t)=P(X\le t)$ for every real number $t$.
+
+Let $X$ be a random variable. Let $F(t)=P(X\le t)$ for every real number $t$. Then $F(0)\ge0$.
+~ Let $X$ be a random variable. Let $F(t)=P(X<t)$ for every real number $t$. Then $F(0)\ge0$.
+
+Let $X$ be a continuous random variable. Then $P(X=0)=0$.
+! `continuous` is not read of a random variable
+
+Let $X$ be a random variable. If $X$ is continuous, then $P(X=0)=0$.
+! `continuous` is not read of a random variable
+
+Let $X$ be a discrete random variable. Then $P(X=0)\ge0$.
+! `discrete` is not read of a random variable
+
+Let $f\colon\mathbb{R}^n\to\mathbb{R}$ be a function. Let $f$ be continuous. Then $f(x)\le f(x)+1$ for all $x\in\mathbb{R}^n$.
+! `continuous` is not read of a real function of vectors
+
+Let $f\colon\mathbb{R}^n\to\mathbb{R}$ be a continuous function. Then $f(x)\le f(x)+1$ for all $x\in\mathbb{R}^n$.
+! `continuous` is not read of a real function of vectors
+
+Let $f\colon\mathbb{R}^n\to\mathbb{R}$ be a function. Suppose that $f$ is differentiable. Then $f(x)\le f(x)+1$ for all $x\in\mathbb{R}^n$.
+! `differentiable` is not read of a real function of vectors
+
+Let $f\colon\mathbb{R}^2\to\mathbb{R}$ be a continuous function. Then $f(x,y)\le f(x,y)+1$ for all $x,y$.
+! `continuous` is not read of a function of two numbers
+
+Let $A$ be a matrix. Then $A$ is continuous.
+! `continuous` is not read of a matrix
+
+\begin{definition}A function $f\colon\mathbb{R}^n\to\mathbb{R}$ is called \emph{continuous} if for every $x\in\mathbb{R}^n$ and every $\varepsilon>0$ there is $\delta>0$ such that $|f(y)-f(x)|<\varepsilon$ for all $y\in\mathbb{R}^n$ with $\|y-x\|<\delta$.\end{definition}
+\begin{theorem}Let $f\colon\mathbb{R}^n\to\mathbb{R}$ be a function. Let $f$ be continuous. Then $f(x)\le f(x)+1$ for all $x\in\mathbb{R}^n$.\end{theorem}
+= \begin{definition}A function $f\colon\mathbb{R}^n\to\mathbb{R}$ is called \emph{continuous} if for every $x\in\mathbb{R}^n$ and every $\varepsilon>0$ there is $\delta>0$ such that $|f(y)-f(x)|<\varepsilon$ for all $y\in\mathbb{R}^n$ with $\|y-x\|<\delta$.\end{definition}
+\begin{theorem}Let $f\colon\mathbb{R}^n\to\mathbb{R}$ be a continuous function. Then $f(x)\le f(x)+1$ for all $x\in\mathbb{R}^n$.\end{theorem}
+
+Let $G$ be a finite connected graph. Then $G$ is bipartite.
+= Let $G$ be a connected graph. Then $G$ is bipartite.
+
+Let $G$ be a connected finite graph. Then $G$ is bipartite.
+= Let $G$ be a connected graph. Then $G$ is bipartite.
+
+Let $G$ be a finite bipartite graph. Then $G$ is connected.
+= Let $G$ be a bipartite graph. Then $G$ is connected.
+
+Let $G$ be a finite tree. Then $G$ is bipartite.
+= Let $G$ be a tree. Then $G$ is bipartite.
+
+Let $G$ be a simple connected graph. Then $G$ is bipartite.
+= Let $G$ be a connected graph. Then $G$ is bipartite.
+
+Let $G$ be a finite simple connected graph. Then $G$ is bipartite.
+= Let $G$ be a connected graph. Then $G$ is bipartite.
+
+Every finite connected graph is bipartite.
+= Let $G$ be a connected graph. Then $G$ is bipartite.
+
+If $G$ is a finite connected graph, then $G$ is bipartite.
+= Let $G$ be a connected graph. Then $G$ is bipartite.
+
+Let $G$ be a finite connected graph with $n$ vertices. Then $n\ge1$.
+= Let $G$ be a connected graph with $n$ vertices. Then $n\ge1$.
+
+There is a finite connected graph that is not bipartite.
+= There is a connected graph that is not bipartite.
+
+Let $G$ be an infinite graph. Then $G$ is connected.
+! `infinite` is not read of a graph
+
+Let $G$ be a graph. Then $G$ is finite.
+! every graph of the vocabulary is finite, so that `is finite` says nothing of one
+
+Let $G$ be a graph. If $G$ is simple, then $G$ is connected.
+! every graph of the vocabulary is simple, so that `is simple` says nothing of one
+
+The distance between $1$ and $3$ is $2$.
+= We have $|1-3|=2$.
+
+Let $x$ be a real number. If the distance between $x$ and $1$ is less than $1$, then $x>0$.
+= Let $x$ be a real number. If $|x-1|<1$, then $x>0$.
+
+Let $x$ and $y$ be real numbers. Then the distance between $x$ and $y$ is at most $|x|+|y|$.
+= Let $x$ and $y$ be real numbers. Then $|x-y|\le|x|+|y|$.
+
+Let $x$ and $y$ be real numbers, and let $d$ be the distance between $x$ and $y$. Then $d\ge0$.
+= Let $x$ and $y$ be real numbers, and let $d$ be a real number with $d=|x-y|$. Then $d\ge0$.
+
+Let $x$ and $y$ be real numbers. Then the distance from $x$ to $y$ is $|x-y|$.
+= Let $x$ and $y$ be real numbers. Then $|x-y|=|x-y|$.
+
+Let $G$ be a graph and let $v$ and $w$ be vertices of $G$. Then the distance between $v$ and $w$ is at most $1$.
+= Let $G$ be a graph and let $v$ and $w$ be vertices of $G$. Then the distance between $v$ and $w$ in $G$ is at most $1$.
+
+Let $G$ be a graph and let $v$ and $w$ be vertices of $G$. Then the distance from $v$ to $w$ is at most $1$.
+= Let $G$ be a graph and let $v$ and $w$ be vertices of $G$. Then the distance between $v$ and $w$ in $G$ is at most $1$.
+
+Let $G$ be a graph. Then the distance between $1$ and $2$ is at most $3$.
+! can be meant of numbers or of vertices of $G$
+
+Let $x,y\in\mathbb{R}^n$. Then the distance between $x$ and $y$ is $\|x-y\|$.
+= Let $x,y\in\mathbb{R}^n$. Then $\|x-y\|=\|x-y\|$.
+
+Let $d$ be a metric on $\mathbb{R}$ and let $x,y\in\mathbb{R}$. Then the distance between $x$ and $y$ is at most $1$.
+! can be meant for the metric $d$
+
+Let $A$ be a finite set of integers. Let $n$ be the smallest positive integer such that $a\le n$ for all $a\in A$. Then $n\ge1$.
+= Let $A$ be a finite set of integers. Let $n$ be the smallest positive integer such that $a\le n$ for each element $a$ of $A$. Then $n\ge1$.
+
+Let $x$ be a nonzero real number. Then the rank of $x$ is $1$.
+! `rank of` is read of a matrix
+
+Let $G$ be a graph and let $v$ be a vertex of $G$. Then the order of $v$ is $0$.
+! write `the degree of $v$ in $G$` for the number of its neighbours
+
+#vocab randomvariables,unitsquare
+
+Let $X$ be a random variable and let $A$ be a Borel set. Then $P(X\in A)+P(X\notin A)=1$.
+! borel set
+
+Let $A$ be a Borel set. Then $A$ is measurable.
+! borel set
+
+Let $\lambda$ be the Lebesgue measure on $[0,1]$. For every Borel set $A$ we have $\lambda(A)\le1$.
+! borel set
+
+Let $\lambda$ be the Lebesgue measure on $[0,1]$. For every Borel set $A$ of $[0,1]$ we have $\lambda(A)\le1$.
+= Let $\lambda$ be the Lebesgue measure on $[0,1]$. Let $A$ be a Borel subset of $[0,1]$. Then $\lambda(A)\le1$.
+
+Let $\lambda$ be the Lebesgue measure on $[0,1]$. Let $A$ be a Borel set in $[0,1]$. Then $\lambda(A)\le1$.
+= Let $\lambda$ be the Lebesgue measure on $[0,1]$. Let $A$ be a Borel subset of $[0,1]$. Then $\lambda(A)\le1$.
+
+#vocab types,numbers
+
+Let $G$ be a finite group. Let $n$ be the smallest positive integer such that $x^n=1$ for all $x\in G$. Then $n\ge1$.
+= Let $G$ be a finite group. Let $n$ be the smallest positive integer such that $x^n=1$ for each element $x$ of $G$. Then $n\ge1$.
+
+Let $G$ be a finite group and let $n$ be the smallest positive integer such that $x^n=1$ for every $x\in G$. Then $n\ge1$.
+= Let $G$ be a finite group. Let $n$ be the smallest positive integer such that $x^n=1$ for each element $x$ of $G$. Then $n\ge1$.
+
+# The zero of a space of vectors, and the complement of a set in the space that contains it
+
+Let $f\colon\mathbb{R}^n\to\mathbb{R}$ be a function. Then $f(0)^2\ge0$.
+~ Let $f\colon\mathbb{R}^n\to\mathbb{R}$ be a function. Then $f(x)^2\ge0$ for all $x\in\mathbb{R}^n$.
+
+Let $f\colon\mathbb{R}^n\to\mathbb{R}$ be a function with $f(0)=1$. Then $f(0)>0$.
+= Let $f\colon\mathbb{R}^n\to\mathbb{R}$ be a function. Suppose that $f(0)=1$. Then $f(0)>0$.
+
+Let $f\colon\mathbb{R}^3\to\mathbb{R}$ be a function. Then $f(0)^2\ge0$.
+= Let $f\colon\mathbb{R}^3\to\mathbb{R}$ be a function. Then $f(0,0,0)^2\ge0$.
+
+Let $f\colon\mathbb{R}^2\to\mathbb{R}$ be a function. Then $f(0)^2\ge0$.
+= Let $f\colon\mathbb{R}^2\to\mathbb{R}$ be a function. Then $f(0,0)^2\ge0$.
+
+Let $f\colon\mathbb{R}^n\to\mathbb{R}$ be a function. Then $f(3)\ge0$.
+! a number stands where a vector or a matrix is asked
+
+Let $K$ be a subset of $\mathbb{R}^n$. Suppose that $0\in K$. Then $K$ is nonempty.
+~ Let $K$ be a subset of $\mathbb{R}^n$. Suppose that $x\in K$ for all $x\in\mathbb{R}^n$. Then $K$ is nonempty.
+
+Let $X$ be a topological space. Let $A\subseteq X$. Then $A$ is open if and only if $A^c$ is closed.
+= Let $X$ be a topological space. Let $A\subseteq X$. Then $A$ is open if and only if $X\setminus A$ is closed.
+
+Let $X$ be a topological space and let $A$ be a closed subset of $X$. Then the complement of $A$ is open.
+= Let $X$ be a topological space and let $A$ be a closed subset of $X$. Then $X\setminus A$ is open.
+
+Let $X$ be a topological space. If $A$ is an open subset of $X$, then the complement of $A$ is closed.
+= Let $X$ be a topological space. If $A$ is an open subset of $X$, then $X\setminus A$ is closed.
+
+Let $X$ be a topological space. Then the complement of every open subset of $X$ is closed.
+= Let $X$ be a topological space. Let $A$ be an open subset of $X$. Then $X\setminus A$ is closed.
+
+Let $X$ be a topological space and let $A\subseteq X$. Then $A$ is open if and only if the complement of $A$ in $X$ is closed.
+= Let $X$ be a topological space and let $A\subseteq X$. Then $A$ is open if and only if $X\setminus A$ is closed.
+
+Let $X$ be a set, let $Y\subseteq X$ and let $A\subseteq Y$. Then the complement of $A$ in $Y$ is nonempty.
+= Let $X$ be a set, let $Y\subseteq X$ and let $A\subseteq Y$. Then $Y\setminus A$ is nonempty.
+
+Let $A\subseteq\mathbb{R}$ be open. Then the complement of $A$ in $\mathbb{R}$ is closed.
+= Let $A\subseteq\mathbb{R}$ be open. Then $\mathbb{R}\setminus A$ is closed.
+
+Let $X$ be a metric space and let $A$ be a subset of $X$. If $A$ is open, then $A^c$ is closed.
+= Let $X$ be a metric space and let $A$ be a subset of $X$. If $A$ is open, then $X\setminus A$ is closed.
+
+Let $X$ be a set and let $A\subseteq X$. Then $A\cup A^c=X$.
+= Let $X$ be a set and let $A\subseteq X$. Then $A\cup(X\setminus A)=X$.
+
+Let $X$ be a set and let $A\subseteq X$. Then the complement of $A$ is nonempty.
+= Let $X$ be a set and let $A\subseteq X$. Then $X\setminus A$ is nonempty.
+
+Let $X$ be a set and let $A,B\subseteq X$. Then $(A\cup B)^c=A^c\cap B^c$.
+= Let $X$ be a set and let $A,B\subseteq X$. Then $X\setminus(A\cup B)=(X\setminus A)\cap(X\setminus B)$.
+
+Let $X$ be a set and let $\mathcal{A}$ be a set of subsets of $X$. If $A\in\mathcal{A}$, then $A^c\in\mathcal{A}$.
+= Let $X$ be a set and let $\mathcal{A}$ be a set of subsets of $X$. If $A\in\mathcal{A}$, then $X\setminus A\in\mathcal{A}$.
+
+Let $A\subseteq\mathbb{R}$. Then the complement of $A$ is nonempty.
+= Let $A\subseteq\mathbb{R}$. Then $\mathbb{R}\setminus A$ is nonempty.
+
+Let $X$ be a set, let $Y\subseteq X$ and let $A\subseteq Y$. Then the complement of $A$ is nonempty.
+! can be taken in
+
+Let $X$ be a set of real numbers and let $A\subseteq X$. Then the complement of $A$ is nonempty.
+! can be taken in
+
+Let $A\subseteq\mathbb{N}$. Then the complement of $A$ is infinite.
+! can be taken in
+
+# Relative clauses about two letters, and the finding where a condition is not read
+
+Let $f$ and $g$ be functions that are continuous and positive on $[0,1]$. Then $f(0)+g(0)>0$.
+= Let $f$ and $g$ be functions. Suppose that $f$ and $g$ are continuous and positive on $[0,1]$. Then $f(0)+g(0)>0$.
+
+Let $f$ and $g$ be functions which are continuous on $[0,1]$. Then $f+g$ is continuous on $[0,1]$.
+= Let $f$ and $g$ be functions. Suppose that $f$ and $g$ are continuous on $[0,1]$. Then $f+g$ is continuous on $[0,1]$.
+
+Let $f$ and $g$ be functions that are differentiable on $(0,1)$ and continuous on $[0,1]$. Then $f+g$ is continuous on $[0,1]$.
+= Let $f$ and $g$ be functions. Suppose that $f$ and $g$ are differentiable on $(0,1)$ and continuous on $[0,1]$. Then $f+g$ is continuous on $[0,1]$.
+
+Let $f$ and $g$ be functions continuous and positive on $[0,1]$. Then $f(0)+g(0)>0$.
+! the range at the end may belong to every word before it or to the last one alone
+
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function such that $f(x)\ge0$ for all $x$ and $f(x)\le M$ for some $M$. Then $f$ is bounded.
+! the condition after `such that` is not read here: write it in a sentence of its own
+
+Let $f$ be a function such that $f(x)\ge0$ for all $x$ and $f(x)\le M$ for some $M$. Then $f$ is bounded.
+! write the condition in a sentence of its own
+
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function such that $f(x)\ge0$ for all $x$ and $f(x)\le M$ for all $x$ for some $M$. Then $f$ is bounded.
+= Let $f\colon\mathbb{R}\to\mathbb{R}$. Suppose that $f(x)\ge0$ for all $x$. Suppose that for some $M$ we have $f(x)\le M$ for all $x$. Then $f$ is bounded.
+
+# Words about densities and distributions that name another notion
+
+Let $f$ and $g$ be probability densities. Then the Hellinger distance between $f$ and $g$ is at most $1$.
+! For densities state it in a formula
+
+Let $f$ and $g$ be probability densities. Then the total variation distance between $f$ and $g$ is at most $1$.
+! For densities write the integral ($\frac12\int_{-\infty}^\infty|f(x)-g(x)|\,dx$)
+
+Let $f$ and $g$ be probability densities. Then $\frac12\int_{-\infty}^\infty|f(x)-g(x)|\,dx\le1$.
+~ Let $f$ and $g$ be probability densities. Then $\int_{-\infty}^\infty|f(x)-g(x)|\,dx\le1$.
+
+Let $f$ be a probability density. Then the entropy of $f$ is at most $1$.
+! write `the differential entropy of $f$`
+
+Let $f(x)=e^{-x}$ for $x\ge0$. Then the mean of $f$ is $1$.
+! for one on a part of it the integral ($\int_0^\infty xf(x)\,dx$)
+
+Let $f(x)=e^{-x}$ for $x\ge0$. Then $\int_0^\infty xf(x)\,dx=1$.
+~ Let $f(x)=e^{-x}$ for $x\ge0$. Then $\int_0^\infty f(x)\,dx=1$.
+
+Let $p$ be a probability distribution on $\mathbb{N}_0$. Then $p$ has finite mean.
+! State it with the series (Suppose that $\sum_{k=0}^\infty kp(k)$ converges.)
+
+Let $p$ be a probability distribution on $\mathbb{N}_0$ with finite variance. Then $p(0)\ge0$.
+! State it with the series (Suppose that $\sum_{k=0}^\infty k^2p(k)$ converges.)
+
+Let $p$ be a probability distribution on $\mathbb{N}_0$. Suppose that $\sum_{k=0}^\infty kp(k)$ converges. Then the mean of $p$ is nonnegative.
+~ Let $p$ be a probability distribution on $\mathbb{N}_0$. Suppose that $\sum_{k=0}^\infty k^2p(k)$ converges. Then the mean of $p$ is nonnegative.
+
+#vocab types,numbers
+
+Let $K$ be a field, let $V$ be a vector space over $K$ and let $W$ be a subspace of $V$. Then every basis of $W$ is linearly independent.
+! `basis of $W$` is meant in $W$, and `basis` is read of a whole structure only
+
+Let $R$ be a commutative ring and let $S$ be a subring of $R$. Then every prime element of $S$ is a prime element of $R$.
+! `prime element of $S$` is meant in $S$, and `prime` is read of a whole structure only
+
+Let $R$ be a commutative ring, let $S$ be a subring of $R$ and let $x\in S$ be invertible. Then $xy=1$ for some $y\in S$.
+! `invertible` can be meant in $S$ or in $R$

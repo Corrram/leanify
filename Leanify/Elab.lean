@@ -3757,7 +3757,9 @@ def coerce (t : Tm) (src dst : Ty) (scalar : Bool := false) : M Tm := do
     -- a real number as an element of a type of the vocabulary (its method `ofReal`)
     if isBase dst then
       if !scalar && (← zeroLike dst).isSome then
-        fail E.finding (w!"a number stands where a vector or a matrix is asked, and nothing says of which size it is: name the object that is meant (Let $o$ be the zero vector in $\\mathbb{R}^n$.)")
+        fail E.finding (if t == .num 0 then
+            w!"a number stands where a vector or a matrix is asked, and nothing says of which size it is: name the object that is meant (Let $o$ be the zero vector in $\\mathbb{R}^n$.)"
+          else w!"a number stands where a vector or a matrix is asked, and a number is neither: name the object that is meant (Let $v$ be a vector in $\\mathbb{R}^n$.)")
       match ← method dst .ofReal with
       | some (c, _) =>
         -- (defined where the method's domain holds: a nonnegative number as an element of
@@ -3782,6 +3784,42 @@ def equalsNumber (t : Ty) (x y : Tm × Ty) : M (Option Tm) := do
   let e ← coerce c .real t true
   let same := (st.vocab.methods.find? fun m => m.ty == t && m.op == .sub).bind (·.dom)
   pure (some (match same with | some d => .guard (betaAll d [obj.1, e]) (.eq obj.1 e) | none => .eq obj.1 e))
+
+/-- The zero of the size that the set `p` says of its objects of the type `t`: for the vectors `x` with `\dim(x)=n`, `\mathbb{R}^n`, the zero vector in it. -/
+def zeroOfSize (t : Ty) (p : Tm) : M (Option Tm) := do
+  if !isBase t then return none
+  let V := (← get).vocab
+  let named (ty : Ty) (ws : List Codes) : Option Tm := (V.notions.find? fun n => n.ty == ty && n.name.take ws.length == ws.map PItem.w).map (·.value)
+  let (some size, some zero) := (named (.fn t .real) [w!"dimension", w!"of"], named (.fn .real t) [w!"zero", w!"vector"]) | return none
+  let says := Tm.conjuncts (betaDeep 64 (.app (shift 1 0 p) (.loc 0)))
+  pure (says.findSome? fun c => match c with
+    | .eq (.app d (.loc 0)) n =>
+      if d == size && Tm.subst (.num 0) 0 n == Tm.subst (.num 1) 0 n then some (.app zero (Tm.subst (.num 0) 0 n)) else none
+    | _ => none)
+
+/-- The argument `0` of a function of the type `ty` with the domain `d` in its signature: the zero vector for `f\colon\mathbb{R}^n\to\mathbb{R}`, and
+the numbers `0,0` for `f\colon\mathbb{R}^2\to\mathbb{R}`, a function of two numbers. `el` elaborates a set. -/
+def zeroIn (el : MT → M (Tm × Ty)) (d : MT) (ty : Ty) : M (Option (List (Tm × Ty))) := do
+  let rec places : Ty → Nat
+    | .fn .real b => places b + 1
+    | _ => 0
+  match d, ty with
+  | .sup (.id r) (.num k), .fn .real _ => pure (if r == w!"\\mathbb{R}" && 2 ≤ k && places ty == k then some (List.replicate k (.num 0, .real)) else none)
+  | _, .fn t _ => do
+    if (← zeroLike t).isNone then return none
+    let st ← get
+    let z ← tryCatch (do
+        let (D, u) ← el d
+        if u == .fn t .prop then zeroOfSize t D else pure none) fun _ => pure none
+    set st
+    pure (z.map fun z => [(z, t)])
+  | _, _ => pure none
+
+/-- The domain in the signature of a function that the text binds: `\mathbb{R}^n` of `f\colon\mathbb{R}^n\to\mathbb{R}`. -/
+def sigDomain (st : St) (sc : Scope) (g : Codes) : Option MT :=
+  let here (e : Nat) (h : Codes) : Bool := h == g && (e == st.curEnv || st.curProved == some e)
+  if (lookupLocal sc g).isNone then none else
+  ((st.sigDoms.find? fun (e, h, _, _) => here e h).map (·.2.2.1)).orElse fun _ => (st.argDoms.find? fun (e, h, _) => here e h).map (·.2.2)
 
 /-- The value of a set `\{e(v) : v\in D\}`: a number where it is one, and otherwise an object of its own type (a point
 of a set, an edge, a subset). -/
@@ -4425,7 +4463,13 @@ def applyArgs (head : Tm) (ty : Ty) (doms : List (Option Tm)) :
                   | none => pure (t, t')
                 | _ => pure (t, t')
               return (.guard within t, t', [])
-      let a' ← coerce a aty dom
+      -- (`N(0)` of a function that the article defines on `\mathbb{R}^n`: at the zero vector)
+      let zero ← match a, aty, doms.head? with
+        | .num 0, .real, some (some p) => if dom == .real then pure none else zeroOfSize dom (Tm.subst a 0 p)
+        | _, _, _ => pure none
+      let a' ← match zero with
+        | some z => pure z
+        | none => coerce a aty dom
       let applied := Tm.app head a'
       let guarded := match doms.head? with
         -- (the domain is about this argument: its own place in it is `a'`)
@@ -5990,6 +6034,32 @@ def setLetters : Nat → MT → List Codes
     | .app (.id op) [a, b] => if [w!"\\cup", w!"\\cap", w!"\\setminus"].contains op then setLetters f a ++ setLetters f b else []
     | _ => []
 
+/-- Whether the text introduces the letter `x` as a set and does not say what its elements are: `Let $X$ be a nonempty set.` -/
+def isBareSet (st : St) (x : Codes) : Bool := (originOf st x).any fun o =>
+  o.isSet && o.inside.isNone && o.words.getLast? == some w!"set" &&
+    o.words.dropLast.all [w!"finite", w!"infinite", w!"nonempty", w!"countable", w!"uncountable", w!"arbitrary", w!"given", w!"fixed"].contains
+
+/-- The set `X` in which the complement of the set `m` of objects of the type `t` is taken, where the text leaves no other: it puts `m`, or each set of which `m` is made, into `X`,
+and says of `X` that it is a structure of the field `structures` (a topological space), or a set and not what its elements are. The real line is not in such a text. -/
+def complementBase (st : St) (t : Ty) (m : MT) : Option MT := do
+  let ins ← match m with
+    | .setOf _ d _ => some [d]
+    | _ => (setLetters 16 m).mapM fun k => (originOf st k).bind fun o => if o.isSet then o.inside else none
+  let x ← ins.head?
+  let .id n := x | none
+  if !ins.all (Math.sameTerm 16 x) then none
+  else if t == .real then (if isBareSet st n then some x else none)
+  else if !t.bound && ofElements st.vocab t && isStructure st x then some x else none
+
+/-- `the complement of $m$` as `X\setminus m` (`complementBase`). `val` elaborates a formula. -/
+def complementValue (val : MT → M (Tm × Ty)) (m : MT) : M (Option (Tm × Ty)) := do
+  let st ← get
+  match ← tryCatch (some <$> val m) fun _ => pure none with
+  | some (_, .fn t .prop) => match complementBase st t m with
+    | some x => some <$> val (.app (.id w!"\\setminus") [x, m])
+    | none => do set st; pure none
+  | _ => do set st; pure none
+
 /-- The name of a type in a formula: `\mathbb{R}`, `G`. -/
 def wholeName (t : Ty) : M Codes := do
   if t == .real then return w!"\\mathbb{R}"
@@ -6043,7 +6113,11 @@ def insideArgs (p : Phrase) (args : List (MT × Tm × Ty)) : M Unit := do
       let unnamed : Codes := match m with
         | .id x => if isWritten st x then [] else w!" ($" ++ x ++ w!"$ stands for the set, which has no letter in the text)"
         | _ => []
-      if !same then fail E.stop (aroundText (t == .real) (a.whole.getD (← wholeName t)) ((shortText 16 m).getD w!"A") a s ++ unnamed)
+      -- (`Let $X$ be a set, let $Y\subseteq X$ and let $A\subseteq Y$.`: the complement in `Y`, or in `X`)
+      let outer : Option Codes := match (if t == .real then (outermost st 8 m).1 else []) with
+        | .id x :: rest => if rest.all (Math.sameTerm 16 (.id x)) && isBareSet st x then some x else none
+        | _ => none
+      if !same then fail E.stop (aroundText (t == .real) ((a.whole.orElse fun _ => outer).getD (← wholeName t)) ((shortText 16 m).getD w!"A") a s ++ unnamed)
     | _ => pure ()
 
 /-- The words of a phrase say where they are meant: `on $[a,b]$`, `at $c$`, `from $a$ to infinity`, `of the first $n$ terms`. -/
@@ -6197,6 +6271,10 @@ def ofVertexText (st : St) (p : Phrase) (args : List MT) (v : Codes) (g : Option
   let place := match g with
     | some (g, _) => w!" can be meant in $" ++ g ++ w!"$ or in another graph of the text: "
     | none => w!" without its graph is read of numbers: "
+  -- (`the order of $v$`: the vocabulary has no such word of a vertex)
+  if saidWords p == w!"order of" then
+    w!"`the " ++ words ++ w!"` is read of numbers and of elements of a group, and $" ++ (if written then v else w!"v") ++
+      w!"$ is a vertex of a graph: write `the degree of $" ++ (if written then v else w!"v") ++ w!"$ in $" ++ graph ++ w!"$` for the number of its neighbours" else
   if written then w!"$" ++ v ++ w!"$ is a vertex of a graph, and `the " ++ words ++ w!"`" ++ place ++ w!"name the graph (" ++ whole ++ w!")"
   else w!"`the " ++ words ++ w!"` of a vertex $v$" ++ place ++ w!"write it with a letter for the vertex and with the graph (for every vertex $v$ of $" ++ graph ++
     w!"$, " ++ whole ++ w!")"
@@ -6211,26 +6289,51 @@ def ofVertices (val : MT → M (Tm × Ty)) (sc : Scope) (p : Phrase) (args : Lis
   if !(n?.isSome || [w!"degree of", w!"order of"].contains s) || args.any (·.2.2 != .real) then return none
   let letters := args.map fun a => match a.1 with | .id v => some v | _ => none
   let vertex (v : Codes) : Option Origin := (originOf st v).bind fun o => if !o.isSet && o.words.any vertexWords.contains then some o else none
+  let inForce := sc ++ ((st.envBinders ++ (st.fixed.map (·.2)).filter fun b => st.textLetters.contains b.name).map fun b => (b.name, b.ty))
+  let ms := args.map (·.1)
   let some v := (letters.filterMap id).find? fun v => (vertex v).isSome
     | if let (v :: _, true) := (letters.filterMap id, s == w!"degree of") then
         fail E.stop (w!"$" ++ v ++ w!"$ is a number, and a number has no degree: name the graph of a vertex (the degree of $v$ in $G$), or introduce the letter (Let $p$ be a polynomial.)")
+      -- (`the distance between $1$ and $3$` in a text about a graph `G`: of the numbers, or of the vertices with these names)
+      if let some t := n?.bind fun n => argType args.length n.ty then
+        if let some (g, _) := inForce.find? fun (x, u) => u == t && isWritten st x then
+          fail E.stop (w!"`the " ++ phraseAt p ms ++ w!"` can be meant of numbers or of vertices of $" ++ g ++ w!"$: write it in a formula ($|x-y|$), or name the graph (the " ++
+            phraseAt p ms ++ w!" in $" ++ g ++ w!"$)")
       return none
-  let ms := args.map (·.1)
   if let (some n, some g :: gs) := (n?, letters.map fun x => (x.bind vertex).bind (·.graph)) then
     if let some k := symKey g then
       if gs.all fun x => x.bind symKey == some k then
         -- (a letter that nothing introduces is a number)
         let some (a, t) := (← tryCatch (some <$> val g) fun _ => pure none).filter (·.2 != .real) | do set st; fail E.stop (ofVertexText st p ms v (some (k, true)))
         if argType args.length n.ty == some t then
-          let inForce := sc ++ ((st.envBinders ++ (st.fixed.map (·.2)).filter fun b => st.textLetters.contains b.name).map fun b => (b.name, b.ty))
           if inForce.any fun (x, u) => u == t && x != k && !x.isEmpty then fail E.stop (ofVertexText st p ms v (some (k, false)))
           return some (← applyAll n.value n.ty n.doms (args.map (·.2) ++ [(a, t)]))
   fail E.stop (ofVertexText st p ms v none)
 
+/-- `the distance between $x$ and $y$` of two numbers, in a text that introduces a metric `d` on the real line: a finding. -/
+def otherMetric (p : Phrase) (args : List (MT × Tm × Ty)) : M Unit := do
+  if ![w!"distance between and", w!"distance from to"].contains (saidWords p) || args.any (·.2.2 != .real) then return
+  let st ← get
+  let some n := st.vocab.nouns.find? fun n => saidWords n.sing == w!"pseudometric" | return
+  let says (q : Tm) : List Tm := conjunctsOf 64 (betaDeep 64 (atLetter q))
+  if let some b := (st.envBinders ++ st.fixed.map (·.2)).find? fun b => b.ty == n.ty && b.pred.any fun q => (says n.pred).all (says q).contains then
+    fail E.stop (w!"`the " ++ phraseAt p (args.map (·.1)) ++ w!"` can be meant for the metric $" ++ b.name ++ w!"$ or as $|x-y|$: write it in a formula ($" ++ b.name ++ w!"(x,y)$, $|x-y|$)")
+
 /-- `the mean of $f$`, `the entropy of $f$`: words about a probability distribution on `ℕ₀`, of a function of which the text does not say that it is one. -/
 def ofLawsText (p : Phrase) : Codes :=
   w!"`" ++ shownPhrase p ++ w!"` is a sum over the natural numbers here, for a probability distribution on $\\mathbb{N}_0$, and the text does not say that this function is one. " ++
-    w!"For a density write `the mean of the density $f$` or `the differential entropy of $f$`, or state it in a formula"
+    match phraseWords p with
+    | [a, _] =>
+      if a == w!"mean" then w!"For a density on the whole line write `the mean of the density $f$`, for one on a part of it the integral ($\\int_0^\\infty xf(x)\\,dx$)"
+      else if a == w!"entropy" then entropy else formula
+    | [a, b, _] =>
+      if a == w!"shannon" && b == w!"entropy" then entropy else formula
+    | a :: b :: _ =>
+      if a == w!"total" && b == w!"variation" then w!"For densities write the integral ($\\frac12\\int_{-\\infty}^\\infty|f(x)-g(x)|\\,dx$)" else formula
+    | _ => formula
+where
+  entropy : Codes := w!"For a density on the whole line write `the differential entropy of $f$`, for one on a part of it the integral"
+  formula : Codes := w!"For densities state it in a formula"
 
 /-- `with mean $\mu$`, `the variance of $p$`, `unimodal`: words about a density, of a probability distribution on the natural numbers. -/
 def ofDensitiesText (p : Phrase) : Codes :=
@@ -6242,8 +6345,11 @@ def ofDensitiesText (p : Phrase) : Codes :=
     else if ws.contains w!"concave" then w!"` compares the values of a density at all real arguments here" ++ given ++
       w!"State it in a formula ($p(k-1)p(k+1)\\le p(k)^2$ for $k\\ge1$)"
     else w!"` is an integral here, for a density" ++ given ++
-      (if ws.contains w!"mean" || ws.contains w!"variance" then
-        w!"Write `the mean of the distribution $p$` or `the variance of the distribution $p$`, or state it in a formula" else w!"State it in a formula")
+      (if ws.contains w!"finite" && ws.contains w!"mean" then w!"State it with the series (Suppose that $\\sum_{k=0}^\\infty kp(k)$ converges.)"
+      else if ws.contains w!"finite" && ws.contains w!"variance" then w!"State it with the series (Suppose that $\\sum_{k=0}^\\infty k^2p(k)$ converges.)"
+      else if ws.contains w!"mean" then w!"Write `the mean of the distribution $p$`, or state it in a formula"
+      else if ws.contains w!"variance" then w!"Write `the variance of the distribution $p$`, or state it in a formula"
+      else w!"State it in a formula")
 
 /-- Words of the vocabulary about distributions, with the functions `fs` of which they are said: sums over `ℕ₀` of a function that the text gives there,
 integrals of any other. The other combinations are findings. -/
@@ -6353,6 +6459,9 @@ points of the function are those on its set, and other words are refused (`whole
 def valueOnDomain (mem : Scope → Tm × Ty → MT → M Tm) (val : MT → M (Tm × Ty)) (sc : Scope) (n : Notion) (args : List (MT × Tm × Ty)) : M (Option (Tm × Ty)) := do
   let p := n.name
   if let some v ← ofVertices val sc p args then return some v
+  otherMetric p args
+  if saidWords p == w!"complement of" then
+    if let [(m, _, _)] := args then if let some v ← complementValue val m then return some v
   insideArgs p args
   rightKind mem sc n.field p (args.map (·.2))
   integerQuotient sc n args
@@ -9573,6 +9682,9 @@ def term : Nat → Scope → PF → MT → M (Tm × Ty)
           callMethod t .call [.loc i, x]
         else do
           let (h, hty, doms) ← head f sc (.id n)
+          -- (`f(0)` for `f\colon\mathbb{R}^n\to\mathbb{R}`: at the zero vector)
+          if let (.num 0, some d) := (a, sigDomain (← get) sc n) then
+            if let some zs ← zeroIn (term f sc none) d hty then return ← applyAll h hty doms zs
           applyAll h hty doms [← term f sc pf a]
       | none => do
         -- a function the article does not define, of an element of a vocabulary's
@@ -9638,7 +9750,14 @@ def term : Nat → Scope → PF → MT → M (Tm × Ty)
         if op == w!"@the" then
           let V := (← get).vocab
           let pat : List (Option Codes) := args.map fun m => match m with | .text w => some w | _ => none
+          -- (`the complement of $A$` and `$A^c$` of a subset `A` of a space `X`)
+          if let ([some a, some o, none], some m) := (pat, args.getLast?) then
+            if a == w!"complement" && o == w!"of" then
+              if let some v ← complementValue (term f sc none) m then return v
           let actual := args.filter fun m => match m with | .text _ => false | _ => true
+          -- (`the complement of $A$ in $X$`: `X\setminus A`)
+          if let ([some a, some o, none, some i, none], [m, x]) := (pat, actual) then
+            if a == w!"complement" && o == w!"of" && i == w!"in" then return ← term f sc none (.app (.id w!"\\setminus") [x, m])
           let fitsPat (pat : List (Option Codes)) (n : Notion) : Bool := n.name.length == pat.length && (n.name.zip pat).all fun (it, p) =>
             match it, p with
             | .w w, some w' => Grammar.lower w == w'
@@ -12016,6 +12135,10 @@ where
         if n == w!"\\mathbb{R}" then do let _ ← asReal x; pure .tt else
         -- (a set that a sentence binds: `Let $S$ be a compact set`, then `$x\in S$`)
         if let some (i, .fn a .prop) := lookupLocal sc n then
+          -- (`0\in K` for `K\subseteq\mathbb{R}^n`: the zero vector)
+          if let (.num 0, .real, some d) := (x.1, x.2, (originOf (← get) n).bind (·.inside)) then
+            if let some (z :: _) ← zeroIn (term g sc none) d (.fn a .prop) then
+              if a != .real then return ← memberOf (.loc i) z a
           return ← memberOf (.loc i) x a
         -- (an element of an object that is no set, `v\in e` for an edge `e`)
         if let some (i, t) := lookupLocal sc n then
