@@ -24226,25 +24226,26 @@ def conditionsOfBind (c : SentCtx) (st : St) : Nat → Bind → List Clause
     | .many bs => bs.flatMap (conditionsOfBind c st f)
     | b => if takesPlace c st b then [] else ((boundCond st b).map Clause.fact).toList
 
-/-- The same for the binders `bs`, each of them; `none` if one of them introduces a letter, or says something else that is not known as a condition. -/
-def conditionsOfBinds (c : SentCtx) (st : St) : Nat → List Bind → Option (List Clause)
+/-- The same for the binders `bs`, each of them; `none` if one of them introduces a letter, or says something else that is not known as a condition. `all`: also the bound of
+a range over all values, `for every $x>1$` (`takesPlace`). -/
+def conditionsOfBinds (c : SentCtx) (st : St) (all : Bool) : Nat → List Bind → Option (List Clause)
   | 0, _ => none
   | _ + 1, [] => some []
   | f + 1, b :: bs => do
     let own ← match b with
-      | .many bs => conditionsOfBinds c st f bs
-      | .hyp b => conditionsOfBinds c st f [b]
-      | b => if takesPlace c st b then none else match conditionsOfBind c st 8 b with
+      | .many bs => conditionsOfBinds c st all f bs
+      | .hyp b => conditionsOfBinds c st all f [b]
+      | b => if takesPlace c st b then (if all then (boundCond st b).map ([.fact ·]) else none) else match conditionsOfBind c st 8 b with
         | [] => (ofKnown st (st.envBinders.map (·.name)) b).map ([·])
         | ks => some ks
-    pure (own ++ (← conditionsOfBinds c st f bs))
+    pure (own ++ (← conditionsOfBinds c st all f bs))
 
 /-- The conditions of a sentence on the letters in force, `If $y>1$, then …`; `none` if one of them is not known, or introduces a letter. -/
 def conditionsOfSentence (c : SentCtx) (st : St) (binds : List Bind) (cls : List CClause) : Option (List Clause) := do
-  let around ← conditionsOfBinds c st 32 binds
+  let around ← conditionsOfBinds c st true 32 binds
   let own ← cls.mapM fun cl => do
     let (bs, ks) := openingOf 8 cl.clause
-    pure ((← conditionsOfBinds c st 32 (cl.binds ++ bs)) ++ ks ++ match cl.clause with
+    pure ((← conditionsOfBinds c st true 32 (cl.binds ++ bs)) ++ ks ++ match cl.clause with
       | .fact (.limp φ _) | .holds (.limp φ _) | .scoped (.limp φ _) [] none none => [.fact φ]
       | _ => [])
   pure (around ++ own.flatten)
@@ -24252,7 +24253,7 @@ def conditionsOfSentence (c : SentCtx) (st : St) (binds : List Bind) (cls : List
 /-- What a sentence says about the letters in force, with its own conditions and ranges; `none` if this is not understood. -/
 def wholeStatement (c : SentCtx) (binds : List Bind) (cls : List CClause) : M (Option Tm) := do
   let st ← get
-  let around (bs : List Bind) (k : Clause) : Clause := bs.foldr (fun b k => match conditionsOfBinds c st 32 [b] with
+  let around (bs : List Bind) (k : Clause) : Clause := bs.foldr (fun b k => match conditionsOfBinds c st false 32 [b] with
     | some ks => ks.foldr Clause.ifClause k
     | none => .under b k) k
   let ts ← cls.mapM fun cl => statedTerms c [around (binds ++ cl.binds) cl.clause]

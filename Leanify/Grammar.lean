@@ -13164,8 +13164,9 @@ consequence as the next sentence, `In particular, CLAIM'.`. A binder or a condit
 the sentence (`For $x\in A$,`, `If $n$ is odd, then`) opens the consequence too. No split where
 it is not clear whether a condition is one of the consequence: after `If A, B` without `then`,
 and after a claim with its condition at the end (`A if B, and hence C`; `A if and only if B; in
-particular, C` is clear with its semicolon). The first such place splits. The flag: the words
-were `such that`. -/
+particular, C` is clear with its semicolon). A contradiction before the link refutes the condition,
+and the consequence is said without it (`If $x>1$, then $x^2>1$, a contradiction, so $x\le1$.`). The
+first such place splits. The flag: the words were `such that`. -/
 def consequenceSplit (ts : List PTok) : Option (List PTok × List PTok × Bool) := do
   let displayPunct (prev : Option PTok) (a : PTok) : Bool :=
     (match a.tok with | .finish e => Lex.wDisplayEnvs.contains e | _ => false) &&
@@ -13213,7 +13214,13 @@ def consequenceSplit (ts : List PTok) : Option (List PTok × List PTok × Bool) 
   if words.any [w!"iff", w!"when", w!"whenever", w!"provided", w!"unless"].contains ||
     !(if semicolon then ifs == 2 * words.count w!"only" else ifs == 0) then none
   let marker : List PTok := out.map (fun w => ⟨.word w, pos, false⟩) ++ [⟨.punct 44, pos, false⟩]
-  some (first, marker ++ binder ++ cond ++ rest, such)
+  let before := ts.take k
+  let refuted : Bool := contradictionEnds.any fun ws =>
+    let j := before.length - ws.length
+    ws.length + 1 < before.length && (before.drop j).map textWord == ws.map some && match before[j - 1]? with
+      | some a => isTextComma a || displayPunct before[j - 2]? a
+      | none => false
+  some (first, marker ++ (if refuted then [] else binder ++ cond) ++ rest, such)
 
 /-- `CLAIM, where $f$ is a NP.`, `…, where $f$ and $g$ are NPS.` at the end of a sentence of a
 result: the binder `Let $f$ be a NP.`, then the rest of the sentence. The letters of the
