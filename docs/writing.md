@@ -12516,7 +12516,7 @@ These are refused:
 | written | what it may mean | write |
 | --- | --- | --- |
 | `A and B if C.` (`only if`, `unless`, and a range of known letters, `for $c>0$`; the range also in a definition and after `such that`) | is `C` a condition of `A` too? | `A, and B if C.` or `Both A and B if C.` |
-| `A and B if and only if C.`, `A and B implies C.` (also with `\iff` and `\implies` in a formula, `$a>1$ and $b>2\iff c>3$`) | is `A` a part of the first side? | `A, and B if and only if C.`, or `Both A and B hold if and only if C.`, `If A and B, then C.` |
+| `A and B if and only if C.`, `A and B implies C.` (also in a condition and in a definition, and with `\iff` and `\implies` in a formula, `$a>1$ and $b>2\iff c>3$`) | is `A` a part of the first side? | `A, and B if and only if C.`, or `Both A and B hold if and only if C.`, `If A and B, then C.` |
 | `A and B or C.` (also in a definition and after `such that`) | which two belong together? | a comma before the outer word: `A, and B or C.` |
 | `$n$ is even and prime or odd.`, `an integer that is even and prime or odd` | the same | `is even and either prime or odd` in a noun phrase, `$n$ is even and prime, or $n$ is odd` |
 | `A if B but C.` | is `C` a condition, or a second claim? | `A if B, but C.` or `A if B and C.` |
