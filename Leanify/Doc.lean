@@ -26084,10 +26084,35 @@ def withoutOwnLetters (toks pre : List PTok) : List PTok :=
   | _, _ => []
 
 open Compile in
-/-- The introduction `pre` of the definitions `ds` (`For $n\ge1$,`), for a later sentence `toks` that says nothing of the letter: of a sequence with first values, from
-its first index on, or from the first one at which the sentence has no value `a_{n-1}` that does not exist. `[]`: it cannot be said so. -/
+/-- Whether the sentence `toks` has the introduction `pre` in its own words, with a comma behind it (`The first number is, for a copula $C$, …` or `… for every copula $C$, …`
+after `For a copula $C$, let …`), and introduces the letters of it nowhere else. -/
+def saysIntroduction (toks pre : List PTok) : Bool :=
+  let plain (p : PTok) : Option Tok := match p.tok with
+    | .word w =>
+      let w := Grammar.lower w
+      if [w!"a", w!"an", w!"any", w!"every", w!"each", w!"all"].contains w then none else some (.word w)
+    | t => some t
+  let phrase : List Tok := (pre.reverse.dropWhile (·.tok == .punct 44)).reverse.filterMap plain
+  let rec said : List Tok → List PTok → Option (List PTok)
+    | [], ts => some ts
+    | _ :: _, [] => none
+    | k :: ks, t :: ts => match plain t with
+      | none => said (k :: ks) ts
+      | some k' => if k == k' then said ks ts else none
+  let rec go : List PTok → List PTok → Bool
+    | _, [] => false
+    | before, t :: ts => (match said phrase (t :: ts) with
+        | some rest => rest.head?.any (·.tok == .punct 44) && withoutOwnLetters (before.reverse ++ rest) pre == pre
+        | none => false) || go (t :: before) ts
+  !phrase.isEmpty && go [] toks
+
+open Compile in
+/-- The introduction `pre` of the definitions `ds` (`For $n\ge1$,`), for a later sentence `toks` that says nothing of the letter, or the same: of a sequence with first
+values, from its first index on, or from the first one at which the sentence has no value `a_{n-1}` that does not exist. `[]`: it cannot be said so. -/
 def introduction (st : St) (toks pre : List PTok) (ds : List Nat) : List PTok :=
-  let pre := withoutOwnLetters toks pre
+  let own := withoutOwnLetters toks pre
+  if own != pre && saysIntroduction toks pre then pre else
+  let pre := own
   if pre.isEmpty then [] else
   let seq : Option (Codes × List Nat × Option Tm) := if st.sequences.isEmpty then none else ds.findSome? fun i => (st.globs[i]?).bind fun (g : Glob) =>
     if !g.family then none else
