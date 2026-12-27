@@ -2600,11 +2600,11 @@ def statementWordings (ts0 : List PTok) : List PTok :=
         if let some out := suchIf then (out.take 2) ++ go f such (out.drop 2)
         else if let some out := eqIff then out
         else if let some out := joined then (out.take 1) ++ go f such (out.drop 1)
-        -- `… as well`: words that add nothing
+        -- `… as well`: words that add nothing, but not in a condition (`if $a<2$ as well, then …`), where they add it to the one before it
         else
-        if isW t [w!"as"] && isW n [w!"well"] && (match r.head? with
-            | some p => !p.math && (p.tok == .punct 46 || p.tok == .punct 44)
-            | none => true) then go f such r
+        if isW t [w!"as"] && isW n [w!"well"] && (match r with
+            | p :: q => !p.math && (p.tok == .punct 46 || (p.tok == .punct 44 && !(q.head?.any fun t => isW t [w!"then"])))
+            | [] => true) then go f such r
         -- `and, moreover, $ψ$` (`furthermore`, `also`, `additionally`): `and $ψ$`
         else if isW t [w!"and"] && (isW n [w!"moreover", w!"furthermore", w!"also", w!"additionally"] ||
             (!n.math && n.tok == .punct 44 && (r.head?.any fun p => isW p [w!"moreover", w!"furthermore", w!"also", w!"additionally"]))) then
@@ -12137,6 +12137,9 @@ def rangeOverCondition (sc : Scope) (toks : List PTok) : M (Except Codes (List P
       if let some m := (Math.simplify (ts.length + 1) (Natural.bodyOf ts)).bind Math.parseDisplay then
         used := used ++ (← newLetters sc m)
   let some v := own.find? used.contains | return .ok toks
+  -- (`If $a>2$, then $A$, and $B$ for every $a>1$`: the condition introduces the letter itself, and the range is one of the last statement. Behind a semicolon
+  -- it stands in a sentence of its own)
+  if (Natural.unclearFront [] true toks).isSome || (Natural.has [[59]] a && Natural.namesItself cond v) then return .ok toks
   -- (`If $a>2$, then …, and for every $a>1$ we have …`: the range of another statement, which stands behind it)
   if (List.range q.length).any fun i => i > 0 && (((q[i]?).any (·.isIn [w!"we", w!"there", w!"it", w!"one"]) && Natural.startsClause (q.drop i)) ||
       ((q[i]?).any (·.key == [44]) && Natural.startsClause (q.drop (i + 1)))) then return .ok toks
@@ -16564,6 +16567,11 @@ def displayRanges (sec : Nat) (toks : List PTok) : M (Except Codes (List PTok)) 
         else out := out ++ if rs.any (·.2) && vs.any here.contains then asText else ts
   pure (.ok out)
 
+/-- What `displayRanges` says of a sentence with a display that has two readings. In the line it has none either. -/
+def refusedDisplay (sec : Nat) (st : St) (toks : List PTok) : Option Codes := match ((displayRanges sec toks).run.run st).1 with
+  | .ok (.error msg) => some msg
+  | _ => none
+
 /-- The state without the letters `vs` of the environment `e`, with nothing that was said of them: a sentence introduces them anew. -/
 def _root_.Leanify.St.forget (st : St) (e : Nat) (vs : List Codes) : St :=
   let kept := (notHidden st.envBinders fun o => vs.contains o.name).map (·.2)
@@ -17050,8 +17058,7 @@ def claimSentenceCore (c : SentCtx) (topic : Topic) (binds : List Bind) (cls : L
           | .ifClause h _ => (clauseMaths h).flatMap (freeIds 64 [])
           | _ => []
         if let some v := vs.find? later.contains then
-          fail E.final (w!"the first `If` binds $" ++ v ++ w!"$ with its condition, and a later `if` of the sentence is about $" ++ v ++
-            w!"$ too: it would be read under the first condition. Bind $" ++ v ++ w!"$ before (Let $" ++ v ++ w!"$ be …), or write two sentences")
+          fail E.final (Natural.firstIfText v)
   let cls := hypCls.foldr (fun h acc =>
     if laterIfC cls then match acc with
       | cl :: rest => { cl with clause := Clause.ifClause h cl.clause } :: rest
@@ -22014,7 +22021,7 @@ are other objects. A notation of the running text, of a definition, a remark or 
 is one of the article. -/
 def compileOne (envs : List (Codes × Nat)) (c : CState) (s : Sentence) : CState :=
   -- (the punctuation that ends a formula is that of the sentence; `for all $x$ in $S$`, `on the interval $[0,1]$`)
-  let s := { s with toks := Natural.inFormulas (Flex.punctuationOut s.toks) }
+  let s := { s with toks := Natural.inFormulas (Flex.arrowsOut (Flex.punctuationOut s.toks)) }
   -- (`Let $H$ be a subgroup of a cyclic group.`, and then a sentence with `$G$`: not the letter that the reading has made for the cyclic group)
   let proves : List Nat := if s.ctx.kind == .proof then (envs.lookup s.ctx.proves).toList else []
   let c := { c with st := c.st.unwrite (s.ctx.env :: proves) [s.ctx.sec, Elab.everySection] (Compile.writes s.toks) }
@@ -22061,7 +22068,9 @@ def compileOne (envs : List (Codes × Nat)) (c : CState) (s : Sentence) : CState
       if line == s.toks || (match o with | some (.failed e) => e.isFinding && (!Flex.hasDisplayWords s.toks || Compile.ofDisplay e.detail) | _ => false) then r else
       let r' := compileOneScoped envs c { s with toks := line }
       match r'.outcomesRev.head? with
-      | some (.compiled _ _) => r'
+      | some (.compiled _ _) => match Compile.refusedDisplay s.ctx.sec r.st s.toks with
+        | some msg => { r with outcomesRev := .failed ⟨E.finding, msg⟩ :: c.outcomesRev }
+        | none => r'
       | _ => r
   -- (the letters of the text that this sentence of a result names, and no sentence of the result before it)
   let isResult : Bool := match s.ctx.kind with | .result _ => true | _ => false
@@ -22091,7 +22100,7 @@ def compileOne (envs : List (Codes × Nat)) (c : CState) (s : Sentence) : CState
   let r := match r.outcomesRev.head? with
     | some (.compiled _ _) => r
     | o =>
-      if named.isEmpty || (match o with | some (.failed e) => e.isFinding | _ => false) then r else
+      if named.isEmpty || (match o with | some (.failed e) => e.isFinding && e.detail != Natural.reachText | _ => false) then r else
       let isNoun (w : Codes) : Bool := Natural.numberNouns.contains w ||
         c.st.vocab.nouns.any fun (n : Noun) => n.sing.getLast? == some (PItem.w w) || n.plural.getLast? == some (PItem.w w)
       let new := (Natural.announced isNoun is).filter named.contains

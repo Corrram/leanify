@@ -11044,10 +11044,10 @@ Further forms that the fields use (they are read for any vocabulary):
 | `Every increasing sequence that is bounded above converges.`, in a result `A nonempty set of integers that is bounded above has a greatest element.` | `that is` (`which is`, `that are`) before words about the noun: the words as adjectives of the noun, `Every bounded above increasing sequence converges.` (the clause ends before the last verb) |
 | `$S$ is compact if and only if $S$ is closed and bounded.`, `$G$ is cyclic or $G$ is isomorphic to $V$.`, `$n_3(G)=1$ or $n_3(G)=4$.` | two clauses joined by `if and only if` or by `or`, each a clause of its own (a formula, adjectives, a noun) |
 | `$f$ is continuous if and only if $f^{-1}(V)$ is open for every open subset $V$ of $Y$.`, `$a$ divides $b$ if and only if $b=ka$ for some integer $k$.`, `$a+x\le b+x$ if and only if $a\le b$ for every real number $x$.` | a phrase after the second side (`for every NP`, `for all`, `for each`, `for any`, `for some`) binds its object **in the second side alone** when the first side does not name it: `Continuous f ↔ ∀ V, IsOpen V → IsOpen (f ⁻¹' V)`, `a ∣ b ↔ ∃ k, b = k * a`. When the first side names the object too, it is bound over the whole equivalence (`∀ x, a + x ≤ b + x ↔ a ≤ b`). To bind it over both sides otherwise, begin the sentence with it: `For every NP, … if and only if …` |
-| `$x<y$ if and only if $x\le y$ and $x\ne y$.`, `$x^2=1$ if and only if $x=1$ or $x=-1$.`, `$f$ is bijective if and only if $f$ is injective and $f$ is surjective.` | `and` and `or` without a comma after the second side belong to it: `x < y ↔ x ≤ y ∧ x ≠ y`, `x² = 1 ↔ x = 1 ∨ x = -1`. After a comma a new claim begins (`$xy=0$ if and only if $x=0$ or $y=0$, and $x^2\ge0$.`), and so does a second equivalence (`$A$ if and only if $B$ and $C$ if and only if $D$`). Before the equivalence, `$A$ and $B$ if and only if $C$` is the claim `A` and then the equivalence, as the words stand (`$|x|\ge0$ and $|x|=0$ if and only if $x=0$`). With `and` or `or` on both sides (`$A$ and $B$ if and only if $C$ and $D$`) nothing says which is meant, and the sentence is not read: write the first side as one formula (`$A\land B$`), or the claim `A` as a sentence of its own. `tests/Equivalences` has these readings |
+| `$x<y$ if and only if $x\le y$ and $x\ne y$.`, `$x^2=1$ if and only if $x=1$ or $x=-1$.`, `$f$ is bijective if and only if $f$ is injective and $f$ is surjective.` | `and` and `or` without a comma after the second side belong to it: `x < y ↔ x ≤ y ∧ x ≠ y`, `x² = 1 ↔ x = 1 ∨ x = -1`. After a comma a new claim begins (`$xy=0$ if and only if $x=0$ or $y=0$, and $x^2\ge0$.`), and so does a second equivalence (`$A$ if and only if $B$ and $C$ if and only if $D$`). Before the equivalence, `$A$ and $B$ if and only if $C$` does not say whether it is about `B` alone or about both, and is refused: write `$A$, and $B$ if and only if $C$`, or `both $A$ and $B$ hold if and only if $C$`. An inequality and its case of equality are two claims (`$|x|\ge0$ and $|x|=0$ if and only if $x=0$`). `tests/Equivalences` has these readings |
 | `$ab>0$ if and only if $a\ne0$, $b\ne0$, and $ab\ge0$.`, `$x^2=1$ if and only if $x\le1$, $x\ge-1$, and $|x|=1$.` | a list of statements after the second side, with commas and `and` before the last, is the second side: `0 < ab ↔ a ≠ 0 ∧ b ≠ 0 ∧ 0 ≤ ab`, not one claim for each statement of the list. `tests/Scopes` has the forms |
 | `$f(1)=0$ if and only if $f(0)=2$ and $f(i)=1$ for every integer $i$ with $2\le i\le n$.`, `$x=0$ if and only if $n\ge1$ and $kx=0$ for every integer $k$ with $1\le k\le n$.` | a phrase after a second side joined by `and` binds the last statements that name its object, not a statement before them that does not: `f 1 = 0 ↔ f 0 = 2 ∧ ∀ i, … → f i = 1`, as `$f(0)=2$ and $f(i)=1$ for every …` is two claims, the second about every `i`. (Over the whole side, `f(0)=2` would not be asked for where no `i` lies between `2` and `n`) |
-| `$x^2=0$ implies $x=0$.`, `$x=y$ implies that $x^2=y^2$.`, `$xy=0$ implies $x=0$ or $y=0$ for all $x,y\in R$.` | `$φ$ implies [that] $ψ$` between two formulas: `φ → ψ`, as `If $φ$, then $ψ$.` `and` and `or` without a comma after it join statements to `ψ` (`xy = 0 → x = 0 ∨ y = 0`); a phrase after it (`for every $x\in R$`) binds its object over the whole implication. Also as the condition of a notion (`A ring $R$ is called reduced if $x^2=0$ implies $x=0$ for every $x\in R$.`) |
+| `$x^2=0$ implies $x=0$.`, `$x=y$ implies that $x^2=y^2$.`, `$xy=0$ implies $x=0$ or $y=0$ for all $x,y\in R$.` | `$φ$ implies [that] $ψ$` between two formulas: `φ → ψ`, as `If $φ$, then $ψ$.` `and` and `or` without a comma after it join statements to `ψ` (`xy = 0 → x = 0 ∨ y = 0`), and before it they are refused (`$A$ and $B$ implies $C$`: write `If $A$ and $B$, then $C$.`); a phrase after it (`for every $x\in R$`) binds its object over the whole implication. Also as the condition of a notion (`A ring $R$ is called reduced if $x^2=0$ implies $x=0$ for every $x\in R$.`) |
 | `$x=0$ for every $x\in R$ with $x^2=0$.`, `We have $x^2>1$ for all $x\in\mathbb{R}$ such that $x>1$.` | a condition after the object of a phrase that follows the formula (`with $ψ$`, `such that $ψ$`): of the objects with `ψ`, `∀ x, ψ → φ`, as `For every $x\in R$ with $x^2=0$, …` at the start of the sentence |
 | `$f^{-1}(U)$ is open in $X$ and the preimage of $U$ under $f$ is open in $X$.` | two clauses joined by `and`, the second with a subject of its own (`the …`, `every …`) and its verb |
 | `Let $M$ be the midpoint of $A$ and $B$.`, `let $H$ be the direct product of $C_2$ and $C_3$` | a variable that is the value of a notion of the vocabulary with its arguments (a number or an object of a field's type): a hypothesis `M = …` of what follows |
@@ -11865,8 +11865,9 @@ These rules keep the meaning certain:
 
 `Leanify/Natural.lean` has the steps, each with a comment that says what it replaces. The
 articles `tests/NaturalWordings`, `tests/NaturalDefinitions` and `tests/NaturalObjects` have
-examples of the rows below, `tests/NaturalRefused` has wordings that are refused, and
-`tests/wordings.txt` has pairs of wordings that must get the same reading.
+examples of the rows below, `tests/NaturalStatements` has sentences of several statements,
+`tests/NaturalRefused` has wordings that are refused, and `tests/wordings.txt` has pairs of
+wordings that must get the same reading.
 
 Statements and their links:
 
@@ -12167,6 +12168,8 @@ Words in a display are words of the sentence:
 | `\[ x^2\ge0 \quad\text{for all }x\in A. \]`, `\text{for all $x\in A$}`, `\qquad\forall x\in A`, `\qquad(x\in A)`, `,\qquad x\in A` | `$x^2\ge0$ for all $x\in A$.` |
 | `\[ x^2>1 \quad\text{and}\quad x>0. \]` (`if and only if`, `or`, `if`) | the statements with this word between them |
 | `Suppose that \[ f(x)<f(y) \quad\text{whenever }x<y. \]` after `Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function.` | for all `x` and `y`, as `$f(x)<f(y)$ whenever $x<y$` |
+| `\[ x^2\ge0, \qquad x^2>0 \quad\text{if }x\ne0. \]` (`if and only if`, `only if`, `unless`; `for all`; also in two rows) | `$x^2\ge0$, $x^2>0$ if $x\ne0$.`: the words are about the formula before them, and the first formula is a statement without them. With three formulas, and with `or` in the place of `if`, the display is refused: give a statement without the condition a display of its own |
+| `\[ x>0 \iff x^3>0\text{ and }x^5>0. \]` (`\implies`, `\Rightarrow`; `\text{ or }`) | as with words, `$x>0$ if and only if $x^3>0$ and $x^5>0$.` With a wide space around the word, `\quad\text{and}\quad`, a new statement begins, and `A\text{ and }B\iff C` is refused as `A and B if and only if C` is |
 
 The words in a display group the statements of the sentence as they do in the line
 ([Statements made of statements](#statements-made-of-statements)). A display adds one thing: where
@@ -12187,8 +12190,9 @@ line:
 | --- | --- |
 | `Let $x$ be an integer. Then \[ x^2\ge x \quad\text{for }x\ge0. \]` (`for all`, `if`, `\qquad\forall x\ge0`, `\qquad(x\ge0)`) | a condition on this `x`, which stays an integer: `If $x\ge0$, then $x^2\ge x$.` |
 | `Let $a$ and $b$ be real numbers. Then \[ a>1, \qquad b>2. \]` | two statements. The first formula does not have the letter of the second one |
-| `Let $x$ be a real number. Then \[ x^2>1, \qquad x>1. \]` | a condition on `x` |
-| `Let $x$ be a real number with $x^3>1$. Then \[ x^2>1, \qquad x>0. \]` | refused: the text has a condition on `x`, so `$x>0$` may be one more statement or one more condition. Write `\quad\text{and}\quad` or `\quad\text{if }` in front of it |
+| `Let $x$ be a real number. Then \[ x^2>1, \qquad x>1. \]`, `For every real number $x$ we have \[ \lvert x\rvert=x, \qquad x\ge0. \]` | a condition on `x` |
+| `\begin{align*} \lvert x\rvert&=x, &&x\ge0,\\ \lvert x\rvert&=-x, &&x<0 \end{align*}`, with an `x` as before or a new one (`\qquad(x\ge0)`, `\text{for }x\ge0`) | what stands at the end of a row is about this row: two statements, one for `$x\ge0$` and one for `$x<0$`. In one row (`\[ \lvert x\rvert=x\quad(x\ge0),\qquad \lvert x\rvert=-x\quad(x<0) \]`) this is refused |
+| `Let $x$ be a real number with $x^3>1$. Then \[ x^2>1, \qquad x>0. \]` | refused: the text has a condition on `x`, so `$x>0$` may be one more statement or one more condition. Write `\quad\text{and}\quad` or `\quad\text{if }` in front of it. The same after `For every $x>1$ we have`, behind several formulas that name `x` (`\[ x^2\ge0, \qquad x^4\ge0, \qquad x>0. \]`), and with a bound that names its own letter (`$x\le\lvert x\rvert$`) |
 
 ### Terms of a sequence
 
@@ -12262,9 +12266,10 @@ it. With `A`, `B`, `C`, `D` for statements:
 | `A if B and C.`, `A whenever B, C, and D.` | all of them are conditions of `A` |
 | `A if B, and C.`, `A only if B, and C.`, `A if and only if B, and C.` | two statements. The second one is `C`: a new statement begins after a comma |
 | `A, and B if C.` | `A`, and `If C, then B.` Also in an assumption and after `such that` |
+| `A, B if C.`, `A, B if and only if C.` (`only if`, `unless`, `whenever`) | the same without the `and`: what stands behind `B` is about `B` |
 | `A if and only if B and C.`, `A if and only if B, C, and D.` | the second side is all of them |
-| `If A, then B and C.`, `If A, then B, and C.` | `B` and `C` both have the hypothesis `A` |
-| `If A, then B, and if C, then D.`, `A if B and C if D.` | two statements |
+| `If A, then B and C.`, `If A, then B, and C.` | `B` and `C` both have the hypothesis `A`, also where `C` begins with a phrase of its own: `If $a>1$, then $a^2>a$, and for every integer $n\ge1$ we have $a^n\ge a$.` ([Letters that several sentences share](#letters-that-several-sentences-share)) |
+| `If A, then B, and if C, then D.`, `A if B and C if D.` | two statements. With `and if moreover C` (`in addition`, `also`, `further`), `D` has both conditions |
 | `Suppose that if A, then B and that C.` | two assumptions: `that` begins the second one |
 | `A if and only if B implies C.` | the second side is `B implies C` |
 | `A implies B if C.` | `If A and C, then B.` |
@@ -12278,7 +12283,6 @@ it. With `A`, `B`, `C`, `D` for statements:
 | `Either A and B, or C.`, `If either A and B or C, then D.` | the first alternative is `A and B` |
 | `Either A or B if and only if C.` | the first side is `A or B` |
 | `Either A or B or C.`, `Both A and B and C.` | one of the three, all of the three |
-| `A and B if and only if C.` | `A`, and `B if and only if C`: as a claim, an assumption, and after `if`. After `such that` it is refused |
 | `For $x<y$ and $x>0$, A.`, `A for all $x<y$ and $x>0$.` | both formulas are about the same `x` |
 
 These are refused:
@@ -12286,6 +12290,7 @@ These are refused:
 | written | what it may mean | write |
 | --- | --- | --- |
 | `A and B if C.` (`only if`, `unless`) | is `C` a condition of `A` too? | `A, and B if C.` or `Both A and B if C.` |
+| `A and B if and only if C.`, `A and B implies C.` (also with `\iff` and `\implies` in a formula, `$a>1$ and $b>2\iff c>3$`) | is `A` a part of the first side? | `A, and B if and only if C.`, or `Both A and B hold if and only if C.`, `If A and B, then C.` An inequality and its case of equality (`$|x|\ge0$ and $|x|=0$ if and only if $x=0$`) are read as two claims |
 | `A and B or C.` | which two belong together? | a comma before the outer word: `A, and B or C.` |
 | `A if B but C.` | is `C` a condition, or a second claim? | `A if B, but C.` or `A if B and C.` |
 | `A if B, or C.` (`if and only if`) | is `C` one more case of the condition, or an alternative to the whole statement? | `A if B or C.`, or `C, or A if B.` |
@@ -12293,7 +12298,7 @@ These are refused:
 | `A, or B if and only if C.` | is the first side `B`, or `A or B`? | `Either A or B if and only if C.` |
 | `If A and hence B, then C.`, `Suppose that A if B, so C.` | the consequence would be assumed together with the condition | a sentence of its own for the consequence, or `and` alone if it is one more condition |
 | `A if B and C if and only if D.` | is `C` a condition of `A`, or a side of the equivalence? | `A if B, and C if and only if D.` |
-| `A, B, and C if D.` | is `D` a condition of all three? | `If D, then A, B, and C.` |
+| `A, B, and C if D.`, `A, B, C if D.` | is `D` a condition of all three? | `If D, then A, B, and C.` |
 | `A implies B if and only if C.` | what is the first side? | two sentences |
 | `A if and only if B if and only if C.` | three statements that are equivalent, or one equivalence between statements? | `The following are equivalent: A; B; C.` |
 
@@ -12315,7 +12320,8 @@ not name the object, as in `There is $x\in A$ such that $x>0$ if $n>1$.`, is a c
 whole statement.
 
 `Leanify/Compose.lean` has these rules. `tests/NaturalWordings` has an example of each reading,
-and `tests/NaturalRefused` of each refusal.
+`tests/NaturalStatements` of what stands in front of several statements and of several formulas in
+one display, and `tests/NaturalRefused` of each refusal.
 
 ### Letters that nothing introduces
 
@@ -12477,6 +12483,21 @@ write it:
 | `If $x>0$ and $y>0$, then …. If $x<0$, then $xy<0$.` Does `$y>0$` still hold? | `If $x<0$ and $y>0$, then $xy<0$.` |
 | `Let $x>0$. …. If $x<0$, then …`: the two conditions exclude each other, so the statement would say nothing | `Let $x$ be a real number.`, and both conditions with `if` |
 | `If, in addition, $x<1$, …` after a sentence that is not read | all conditions in this sentence |
+
+**One letter in one sentence.** What stands in front of a sentence is about all of its statements,
+up to one that has a range or a condition of its own on the same letter:
+
+| written | read as |
+| --- | --- |
+| `For every $a>2$ we have $a^2>4$, and for every $a>1$ we have $a^2>1$.`, `For every $x\in A$ we have …, and for every $x\in B$ we have …` | two statements, each about its own letter |
+| `For every integer $n>1$ we have $n^2>n$, and for every divisor $d$ of $n$ we have $d\le n$.` | the first phrase is about both statements: the second one names `n`, and introduces `d` alone |
+| `If $a>2$, then $a^2>4$, and for $a<0$ we have $a^2>0$.`, `If $a>2$, then $a^2>4$, and $a^2>1$ for every $a>1$.` after `Let $a$ be a real number.` | two statements, each with its own condition or range |
+| `If $a>1$, then $a^2>1$, and if moreover $a<2$, then $a^2<4$.` (`in addition`, `also`, `further`, `if $a<2$ as well`), `If $n$ is even, then $n^2$ is even, and $n^2>9$ if $n>3$.` after `Let $a$ be a real number.`, `Let $n$ be an integer.` | in the second statement both conditions hold |
+| `If $a>2$, then …; if $a<0$, then …`, `For every $a>2$ we have …; for every $a>1$ we have …`, `If $a>2$, then …, while if $a<0$, then …` (`, but if`, `, whereas if`) | two sentences: what stands in front of the first one ends |
+| `For every prime $p$ we have $p\ge2$, and for $p>2$ we have $p\ge3$.` | one more condition: the first phrase says what `p` is, and nothing more |
+| `For every integer $n>2$ we have …, and for every $n>1$ we have …`, `If $a\in B$, then …, and for $a>1$ we have …` | refused: is the second `n` an integer, does `$a\in B$` still hold? Write two sentences, or say all of it again (`and for every integer $n>1$ we have …`) |
+| `If $a>2$, then …, and for every $a>1$ we have …`, `If $a>2$, then …, and … for every $a>1$` where no sentence has introduced `a` | refused: write `For every $a>2$ we have …, and for every $a>1$ we have …` |
+| `If $a>0$, then $a^3>0$, and $a^3<1$ if $a<1$.`, `If $n$ is even, then …, and … if $n$ is odd.` | refused: the condition at the end is of the same kind as the first one, so that it may take its place or be added to it. After `Let $a$ be a real number.` write `…, and if $a<1$, then $a^3<1$.` or `…, and if moreover $a<1$, then $a^3<1$.` |
 
 **Two sentences with `Let` about one letter.** If no statement stands between them, both hold. A
 statement ends what a bound alone says of the letter:

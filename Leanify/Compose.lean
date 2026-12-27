@@ -1082,7 +1082,8 @@ def Scope.reach (e : Env) (s : Scope) (u : Run) : Reach :=
   let replaced (c : Cond) : Bool := new.any fun d => meet c.letters d.heads && sameSort c.sort d.sort
   let kept := (s.conds.filter fun c => !replaced c).flatMap (·.letters) ++
     ((s.conds.filter replaced).flatMap (·.letters)).filter fun v => !new.any (·.letters.contains v)
-  if meet again about then
+  -- (`For every $x$, $A$, if and only if $B$ for all $x\in S$`: the phrase in front is about the whole equivalence)
+  if meet again about && !u.op.isLink then
     let others := s.own ++ (s.conds.filter fun c => !meet c.letters again).flatMap (·.letters)
     if meet names (others.filter (!again.contains ·)) then .unsaid else .ends
   -- (`…, and if moreover $a<3$, then …`: one more condition)
@@ -1179,7 +1180,7 @@ def runs : Nat → Env → Op → Bool → Items → R (List Run)
           if !e.lenient then unclear (unclearAgain x)
       | .error _ => pure ()
     if let some (neg, h, t) ← condFront is then
-      let s ← hypo f e h
+      let s ← hypo f e (Natural.withoutAsWell h)
       -- (`whenever $n>3$, …` with `n` in force: a condition on it, as after the statement; the grammar would bind `n` again)
       let s := if s.own.isEmpty && is.head?.any (·.isIn [w!"whenever", w!"when"]) && (bound [] h).any e.vars.contains then { s with hard := true } else s
       if neg && !s.own.isEmpty then unread
@@ -1218,8 +1219,10 @@ def runs : Nat → Env → Op → Bool → Items → R (List Run)
       | none => do
         let (body, tail, next) ← scan f e [] is
         pure (({ op, comma, body, tail, that, again := match tail with
-          | some t => t.own.filter fun v => e.earlier.any (·.letter == v)
-          | none => [] } : Run), next)
+          | some t => t.own.filter fun v => e.earlier.any (·.letter == v) || e.heldEarlier.contains v
+          -- (`If $x\in A$, then $P$, and $Q$ for every $x\in B$` with `x` in force: the range stands in the words of the statement)
+          | none => let q := Natural.ownTail body
+            if Natural.overAll q then ((Natural.sayings q).map (·.1)).filter e.heldEarlier.contains else [] } : Run), next)
     match next with
     | none => return [r]
     | some (op', comma', rest) =>
