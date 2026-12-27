@@ -1060,8 +1060,6 @@ Let $x>0$. Then $x^3>0$. If $x<0$, then $x^3<0$.
 Suppose that $x>0$. Then $x^3>0$. Suppose that $x<0$. Then $x^3<0$.
 = Let $x$ be a real number. If $x>0$, then $x^3>0$. If $x<0$, then $x^3<0$.
 
-= Suppose that $x>0$. Then $x^3>0$. Suppose now that $x<0$. Then $x^3<0$.
-
 # Phrases in the plural
 
 For all integers $m<n$ we have $m^3<n^3$.
