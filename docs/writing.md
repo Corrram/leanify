@@ -12079,7 +12079,16 @@ the words is not theirs, `in all three cases`), the sentence gets a finding that
 
 `In general,`, `Otherwise,`, `Instead,` and, except after an equivalence, `In this case,` say under
 which conditions a sentence holds. Leanify does not guess them: write the condition (`If $x>0$, then
-…`). Other words in front of the claim of a result may restrict it too: `For continuous functions,
+…`).
+
+Such words may also belong to a reason: `In this case the set is empty, so $A$.`, `Since $f$ is
+bounded in the second case, we have $A$.` The sentence is read where the case is known: `in this case`
+under an assumption or another condition in force, `in the second case` under the second of the cases.
+Everywhere else it gets a finding, in a result and in a proof, because the claim `$A$` would lose its
+condition. This is so after `If $x>0$, then ….`, for that condition ends with its sentence. Words that say
+where an argument stands (`By the argument in the first case, $A$.`) are no condition.
+
+Other words in front of the claim of a result may restrict it too: `For continuous functions,
 $f$ is bounded.`, `With high probability, $a<b$.` Such a sentence gets a finding. Say it of a letter
 (`If $f$ is continuous, then …`), or leave the words out. The name of an object that has no formula
 (`For Gini's gamma, we have …`) and words about the text (`With the notation above, …`) restrict
@@ -12869,7 +12878,7 @@ assume that $X$ is compact.`).
 | `Let $n$ be an integer. Suppose that $n\ge3$.` | a condition of the result: `$n\ge3$` |
 | the same, and the result introduces the letter again (`Let $n$ be an integer.`, `For every $n\ge1$ we have …`) | the letter of the result, without the condition |
 | `We may assume that $n\ge3$.`, `For simplicity, let us assume …`, `In this example we assume …`, `Suppose that $n\ge3$. Then …` | refused: the words do not say whether the condition holds in the result |
-| a second assumption about the letter behind a result (`Suppose that $n\ge3$.`, a theorem, `Suppose now that $n$ is even.`) | refused, unless a word says that it is added (`Suppose, in addition, that …`): the first one may have ended |
+| a second assumption about the letter behind a result (`Suppose that $n\ge3$.`, a theorem, `Suppose that $n$ is even.`), or behind a word that may begin another case (`Suppose that $n\ge3$. Suppose now that $n$ is even.`; `next`, `however`, `but`, `similarly`, `on the other hand`) | refused, unless a word says that it is added (`Suppose, in addition, that …`): the first one may have ended |
 | `We assume that $n$ is large.`, which is not read | refused: the condition would be lost |
 | `We assume that all groups are finite.`, `Throughout this paper, all groups are finite.` | no condition: a result that introduces a group and does not say `finite` is refused. Write `Let $G$ be a finite group.` |
 
@@ -13380,7 +13389,7 @@ place. `tests/Arguments/article.tex` uses each form.
 | `\item \emph{$x\ge0$.} …`, `\item \emph{Case 2: $x<0$ and $y>0$.} …`, `\item \textbf{Case (b): $n$ is even.} …`, `\item[\emph{Case $x\ge0$.}] …` | the heading of a case: a hypothesis of the sentences of its item of an `enumerate`, `itemize` or `description`. It ends with the item, so the sentence after the list (`In both cases, …`) is made without it |
 | `\textbf{Case 1.} Suppose that $x\ge0$. …`, `\emph{Case 2: $x<0$.} …`, `Case 3. …`, `(b) …`, `\textbf{Part (b).} …`, `\textbf{Step 2.} …`, `$(\Leftarrow)$ …` at the start of a paragraph | the heading of a part of the proof. It ends the assumptions made since the heading of the same kind before it, as the next `\item` does. `In both cases, …` in a paragraph after the last case ends the cases |
 | `\textbf{Case 1.} $x\ge0$. Then …`, `\emph{Base case.} $n=1$. Then …`; `We distinguish two cases:` before a list with `\item $x\ge0$. Then …` | a condition alone behind the heading of a case is the condition of the case. Behind a heading that names no case (`(i) $x\ge0$. Then …`), where it may as well be a claim, the sentence gets a finding: write `(i) Suppose that $x\ge0$.` or `(i) We have $x\ge0$.` |
-| `Suppose first that $x\ge0$. … Suppose now that $x<0$. … In both cases, $A$.` (`in either case`, `in each case`, `in any case`) | the sentence after the cases is made without their conditions, as after a list. After one assumption alone the sentence gets a finding, unless a statement under the assumption names the cases (`Then $x>0$ or $x<0$. In both cases, …`) |
+| `Suppose first that $x\ge0$. … Suppose now that $x<0$. … In both cases, $A$.` (`in either case`, `in each case`, `in any case`) | the sentence after the cases is made without their conditions, as after a list. After one assumption alone, after one condition alone (`If $x>0$, then …. In both cases, $A$.`), and where no sentence names a case, the sentence gets a finding, unless a statement before it names the cases (`Then $x>0$ or $x<0$. In both cases, …`) |
 | `Suppose, for contradiction, that $x\ge1$.` (`for a contradiction`, `by contradiction`, `to the contrary`) | a hypothesis made to be refuted |
 | `This is a contradiction.`, `We obtain a contradiction.`, `This is absurd.`, `This contradicts Lemma~\ref{l}.`, `Then $0\le x^2<0$, a contradiction.` (`, which is impossible.`) | the false statement under the hypotheses made (`∀ x, x² < 1 → 1 ≤ x → ⊥`), after the claims of the sentence. It ends the latest hypothesis made for contradiction, with the hypotheses made after it and the objects chosen under it; if none was, the latest assumption or case. All of the assumption is refuted: after `Suppose, for contradiction, that $x\ge1$ and $y\ge1$.`, both conditions end. The assumptions before it remain. In the statement of a result too, the false statement stands under all hypotheses of the result |
 | `This is a contradiction, so $x<1$.` (`this is absurd`, `this is impossible`), `This contradiction shows that $x<1$.` | the contradiction as above, then the claim, without the refuted hypothesis |

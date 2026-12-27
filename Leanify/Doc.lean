@@ -34086,7 +34086,9 @@ def assumedLetter (is : Natural.Items) (inForce : List Codes) : Option Codes :=
   let lead := is.takeWhile fun i => !i.isM && !i.isIn [w!"assume", w!"suppose"]
   if !(is.drop lead.length).head?.any (·.isIn [w!"assume", w!"suppose"]) ||
       !lead.all (fun i => i.isIn (Marks.placeWords ++ [[44], w!"shall", w!"will", w!"further", w!"furthermore", w!"addition", w!"additionally", w!"finally", w!"tacitly", w!"therefore",
-        w!"so", w!"hence", w!"us", w!"let"])) then none else
+        w!"so", w!"hence", w!"us", w!"let", w!"next", w!"instead", w!"conversely", w!"one", w!"other", w!"hand", w!"contrary", w!"by", w!"contrast", w!"turn", w!"however", w!"but", w!"yet",
+        w!"nevertheless", w!"nonetheless", w!"alternatively", w!"meanwhile", w!"first", w!"second", w!"secondly", w!"third", w!"thirdly", w!"lastly", w!"similarly", w!"likewise", w!"besides"]))
+    then none else
   let rec parts : Nat → List PTok → List (List PTok)
     | 0, _ => []
     | f + 1, ts => match Flex.splitTop Marks.saysOf ts with
@@ -34225,6 +34227,135 @@ def placeOf (c : CState) (s : Sentence) : Placed :=
         { s := if is.head?.any (·.isIn [w!"in"]) then s else words r, place := { cases := some (n, named) } }
       | none => { s }
 
+/-! ### Words that name a case -/
+
+/-- The case that words of a sentence name. -/
+inductive CaseWords where
+  /-- `in this case`, `in such a case`. -/
+  | this
+  /-- `in the second case`, `in Case 2`, `in case (b)`: its number, and its name in a heading. -/
+  | number (n : Nat) (name : Codes)
+  /-- `in the latter case`, `in the last case`. -/
+  | last
+  /-- `in the other case`, `in these cases`, `otherwise`: a case that is not in force, or several. -/
+  | other
+  /-- `in the finite case`, `in the case of equality`: the words say themselves which case it is. -/
+  | own
+  deriving DecidableEq
+
+/-- The words with which a sentence says for which case it holds, `in this case`, `in the first case`, `otherwise`: where they begin, how many they are, and the
+case. `In the finite case` counts only where a sentence or its reason begins. Not here: the words for all of the cases (`Natural.inAllCases`), words that restrict
+nothing (`In any case, …`, `In the general case, …`), and those that say where an argument stands (`As in the first case, …`, `By the argument in the first case, …`). -/
+def caseWords (is : Natural.Items) : Option (Nat × Nat × CaseWords) :=
+  let nouns : List Codes := [w!"case", w!"cases", w!"situation", w!"situations"]
+  let leads : List Codes := [[44], w!"hence", w!"thus", w!"therefore", w!"so", w!"then", w!"now", w!"and", w!"but", w!"also", w!"moreover", w!"consequently", w!"accordingly",
+    w!"since", w!"because", w!"as", w!"that", w!"clearly", w!"finally", w!"next", w!"however"]
+  let arguments : List Codes := [w!"argument", w!"arguments", w!"proof", w!"proofs", w!"reasoning", w!"computation", w!"computations", w!"calculation", w!"calculations",
+    w!"estimate", w!"estimates", w!"construction", w!"analysis", w!"discussion", w!"treatment"]
+  let ordinals : List Codes := [w!"first", w!"second", w!"third", w!"fourth", w!"fifth", w!"sixth"]
+  let others : List Codes := [w!"other", w!"others", w!"former", w!"remaining", w!"opposite", w!"contrary", w!"previous", w!"preceding", w!"next", w!"following", w!"one", w!"two", w!"three",
+    w!"four", w!"both", w!"all", w!"each", w!"every", w!"either", w!"these", w!"those", w!"some", w!"many", w!"most", w!"several", w!"few"]
+  let idle : List Codes := [w!"any", w!"no", w!"which", w!"our", w!"a", w!"an", w!"general", w!"worst", w!"best", w!"average", w!"typical", w!"base"]
+  (List.range is.length).findSome? fun k =>
+    let before := is.take k
+    let r := is.drop k
+    let front : Bool := before.all (·.isIn leads)
+    if r.head?.any (·.isIn [w!"otherwise"]) then (if front then some (k, 1, .other) else none) else
+    if !r.head?.any (·.isIn [w!"in", w!"for", w!"with", w!"under"]) || (Natural.allCasesHere r).isSome then none else
+    -- (the words between the preposition and the noun)
+    let ws := (r.drop 1).takeWhile fun i => (match i with | .wd _ _ => true | _ => false) && !i.isIn nouns
+    let n := ws.length + 2
+    let behind := r.drop n
+    if ws.length > 5 || !(r.drop (n - 1)).head?.any (·.isIn nouns) then none else
+    -- (`As in the first case, …`; not `As in this case the set is empty, …`)
+    let clause := before.reverse.takeWhile fun i => i.key != [44]
+    if clause.any (·.isIn arguments) || clause.head?.any (·.isIn [w!"like", w!"unlike", w!"than"]) ||
+      (clause.head?.any (·.isIn [w!"as"]) && (before.length > 1 || behind.head?.any (·.key == [44]))) then none else
+    let inside : Option (Nat × Nat × CaseWords) := if front && r.head?.any (·.isIn [w!"in", w!"for"]) then some (k, n, .own) else none
+    let det : List Codes := (ws.filter fun i => !i.isIn [w!"the"]).map (·.key)
+    match det with
+    | [] =>
+      -- (`in Case 2`, `in case (b)`, `in the case $x>0$`)
+      let name : Option (Codes × Nat) := match behind with
+        | o :: .wd w _ :: q :: _ => if o.key == [40] && q.key == [41] then some (w, 3) else match o with
+          | .wd v _ => if v.all (fun c => 48 ≤ c && c ≤ 57) then some (v, 1) else none
+          | _ => none
+        | .wd v _ :: _ => if v.all (fun c => 48 ≤ c && c ≤ 57) then some (v, 1) else none
+        | _ => none
+      (match name with
+      | some (v, more) => some (k, n + more, .number (match v with | [d] => d - 48 | _ => 0) v)
+      | none => if behind.head?.any (·.isIn [w!"at", w!"under"]) then some (k, n, .this) else inside)
+    | d :: ds =>
+      if r.head?.any (·.isIn [w!"with"]) && behind.head?.any (·.isIn [w!"settled", w!"done", w!"finished", w!"completed", w!"complete", w!"proved", w!"proven", w!"treated",
+          w!"handled", w!"excluded", w!"covered", w!"established", w!"out"]) then some (k, n, .other)
+      else if [w!"this", w!"that", w!"such", w!"present", w!"current", w!"same"].contains d && !det.any [w!"other", w!"former", w!"remaining"].contains then some (k, n, .this)
+      else if det.any idle.contains then none
+      else match (if ds.isEmpty then ordinals.findIdx? (· == d) else none) with
+        | some j => some (k, n, .number (j + 1) [49 + j])
+        | none =>
+          if ds.isEmpty && [w!"latter", w!"last"].contains d then some (k, n, .last)
+          else if det.any fun w => others.contains w || ordinals.contains w || w == w!"latter" || w == w!"last" then some (k, n, .other)
+          else inside
+
+open Compile in
+/-- The finding about a sentence that says for which case it holds (`caseWords`, `In both cases, …`), where the reading does not know this case: the claim would lose
+its condition. `r`: the state behind the sentence. With it the words of the sentence without those for the case; none where these are a condition of their own. -/
+def unknownCase (c : CState) (s : Sentence) (proves : List Nat) (asWritten : Natural.Items) (place : Place) (r : St) : Option (Codes × Option Natural.Items) :=
+  let env := s.ctx.env
+  let here : Bool := c.prevEnv == env
+  let st : St := if here then c.st else r
+  -- (a claim after a sentence that is not read is marked, and that sentence may name the case)
+  let unread : Bool := c.st.unreadIn.contains env
+  let frames := st.frames.filter fun (fr : Frame) => fr.env == env && fr.sent < c.idx && !fr.closed
+  let is := Natural.items s.toks
+  match caseWords is with
+  | some (k, n, w) =>
+    let lead := is.take k
+    let links : List Codes := [w!"if", w!"iff", w!"when", w!"whenever", w!"provided", w!"unless"]
+    -- (`If $x>0$, then the set is empty in this case, so $A$.`; `In this case, $A$.` after an equivalence, `Natural.previousStep`)
+    let equivalence : Bool := here && (Natural.cut Natural.iffWords (Natural.items c.prev)).isSome
+    let limits : Bool := r.said.any (fun (x : Said) => x.env == env && x.sent == c.idx) || r.opened.any fun (o : Opened) => o.env == env && o.sent == c.idx && o.how == .byIf
+    let own : Bool := limits && (w == .own || Natural.has (w!"for" :: links) lead || (equivalence && w == .this && !lead.any (·.isIn [w!"since", w!"because", w!"as"])))
+    -- (the sentence before it has a condition, `If $x>0$, then ….`)
+    let given : Bool := here && (!c.ifs.isEmpty || equivalence || Natural.has links (Natural.items c.prev)) && !frames.any fun fr => fr.sent + 1 == c.idx
+    let limited (b : BindInfo) : Bool := match plainNumber b with
+      | some p => p != b
+      | none => (match b.ty with | .tvar _ | .kind _ => true | _ => false) || match b.pred with | none | some (.lam _ .tt .tt) => false | some _ => true
+    let inForce : Bool := frames.any (fun fr => fr.kind == .headed || !fr.kind.isHeading) || st.envHyps.any (fun (h : Hyp) => h.env != env || h.sent < c.idx) || st.envBinders.any limited
+    let cases := frames.filter fun fr => fr.kind == .plain || fr.kind == .headed || (fr.kind == .part && inForce)
+    let known : Bool := own || match w with
+      | .this => !given && (inForce || unread)
+      | .number n name => if cases.isEmpty then unread else (!s.ctx.items.isEmpty && inForce) || cases.any fun fr =>
+          fr.label.drop 1 == [name] || (fr.before.length + 1 == n && (n > 1 || fr.first || fr.kind != .plain))
+      | .last => if cases.isEmpty then unread else cases.any (!·.before.isEmpty)
+      | .other => cases.isEmpty && unread
+      | .own => false
+    if known then none else
+    let behind := is.drop (k + n)
+    let comma (i : Option Natural.Item) : Bool := i.any (·.key == [44])
+    let rest : Natural.Items := if comma lead.getLast? && comma behind.head? then lead.dropLast ++ behind.drop 1
+      else lead ++ if lead.any (·.isM) then behind else Natural.dropComma behind
+    some (w!"the words `" ++ Marks.quoteOf (Natural.flat ((is.drop k).take n)) ++
+      w!"` say for which case this statement holds, and they are not read as a condition: write the condition out (If $x>0$, then …)", if w == .own then none else some rest)
+  | none => match (if s.ctx.kind == .proof then place.cases else none), Natural.inAllCases asWritten with
+    | some (_, false), some (_, rest) =>
+      -- (`In any case, …`: also without a case before it)
+      let whatever : Bool := match asWritten.findIdx? (·.isIn [w!"any"]) with | some k => k > 0 && (asWritten[k - 1]?).any (·.isIn [w!"in"]) | none => false
+      let ofCase (fr : Frame) : Bool := !fr.kind.isHeading || fr.kind == .headed || fr.before.any fun (p : PastCase) => !p.conds.any (·.isEmpty)
+      let conds : List Nat := ((st.said.filter fun (x : Said) => x.env == env && x.sent < c.idx).map (·.sent) ++
+        (st.opened.filter fun (o : Opened) => o.env == env && o.sent < c.idx && o.how == .byIf).map (·.sent)).eraseDups
+      let ofProof (cl : Claim) : Bool := match cl.role with | .step e | .statement e => e == env || proves.contains e | _ => false
+      let either : Bool := st.envHyps.any (fun (h : Hyp) => statesOr h.clause) || st.envBinders.any (fun (b : BindInfo) => b.pred.any (saysOr 64)) ||
+        st.claims.any fun (cl : Claim) => ofProof cl && saysOr 64 cl.body
+      let named : Bool := whatever || unread || either || (here && c.ifs.length ≥ 2) || conds.length ≥ 2 || c.announced.any (fun a => a.1 == env) ||
+        st.absurdIf.any (fun (a : AbsurdCase) => a.env == env) || (st.itemEnds ++ st.itemStates).any (fun (x : ItemState) => x.env == env) ||
+        st.frames.any fun (fr : Frame) => fr.env == env && fr.sent < c.idx && (fr.closed || ofCase fr)
+      if named then none else
+      some ((if conds.isEmpty then w!"these words speak of cases, and no sentence before them says which these are"
+        else w!"these words speak of cases, and the sentences before them name one condition") ++
+        w!": say under which condition this statement holds (If $x>0$ or $x<0$, then …)", some rest)
+    | _, _ => none
+
 /-- A sentence that is read as the sentences `ts`, one after the other: their claims are its claims, and it is read if each of them is. -/
 def compileEach (envs : List (Codes × Nat)) (c : CState) (s : Sentence) (ts : List (List PTok)) : CState :=
   let rec go : List (List PTok) → CState → List Nat → List Nat → CState
@@ -34251,7 +34382,7 @@ structure Lead where
   wide : Option Bool := none
   /-- It is clear that the statement holds in the results: not after `We may assume that …`, `For simplicity, …`, `In this subsection, …`. -/
   clear : Bool := true
-  /-- `now`, `next`, `instead`: the words can begin another case. -/
+  /-- `now`, `next`, `instead`, `however`, `on the other hand`: the words can begin another case. -/
   another : Bool := false
   /-- `also`, `in addition`: what was assumed before still holds. -/
   adds : Bool := false
@@ -34283,9 +34414,11 @@ def leadWords (ws : List Codes) : Option (Nat × Lead) :=
       [w!"for", w!"ease", w!"of", w!"notation"], [w!"for", w!"ease", w!"of", w!"presentation"], [w!"for", w!"ease", w!"of", w!"exposition"],
       [w!"for", w!"the", w!"sake", w!"of", w!"simplicity"], [w!"for", w!"the", w!"sake", w!"of", w!"convenience"], [w!"for", w!"the", w!"sake", w!"of", w!"definiteness"],
       [w!"for", w!"simplicity", w!"of", w!"notation"], [w!"for", w!"simplicity", w!"of", w!"exposition"], [w!"for", w!"simplicity", w!"of", w!"presentation"],
-      [w!"temporarily"], [w!"may"], [w!"can"], [w!"could"], [w!"might"], [w!"then"], [w!"usually"], [w!"often"], [w!"sometimes"], [w!"mostly"]].map (·, { clear := false })) ++
+      [w!"on", w!"the", w!"one", w!"hand"], [w!"temporarily"], [w!"may"], [w!"can"], [w!"could"], [w!"might"], [w!"then"], [w!"usually"], [w!"often"], [w!"sometimes"], [w!"mostly"]].map (·, { clear := false })) ++
     ([[w!"also"], [w!"further"], [w!"furthermore"], [w!"moreover"], [w!"additionally"], [w!"again"]].map (·, { adds := true })) ++
-    ([[w!"now"], [w!"next"], [w!"instead"], [w!"conversely"]].map (·, { another := true })) ++
+    ([[w!"now"], [w!"next"], [w!"instead"], [w!"conversely"], [w!"on", w!"the", w!"other", w!"hand"], [w!"on", w!"the", w!"contrary"], [w!"by", w!"contrast"], [w!"in", w!"contrast"],
+      [w!"in", w!"turn"], [w!"however"], [w!"but"], [w!"yet"], [w!"nevertheless"], [w!"nonetheless"], [w!"alternatively"], [w!"meanwhile"], [w!"second"], [w!"secondly"], [w!"third"],
+      [w!"thirdly"], [w!"lastly"], [w!"similarly"], [w!"likewise"], [w!"besides"]].map (·, { another := true })) ++
     ([[w!"we"], [w!"shall"], [w!"will"], [w!"let", w!"us"], [w!"and"], [w!"tacitly"], [w!"implicitly"], [w!"continue", w!"to"], [w!"as", w!"usual"], [w!"as", w!"before"],
       [w!"finally"], [w!"first"], [w!"here"]].map (·, {}))
   let words := (phrases.filter fun p => p.1.isPrefixOf ws).foldl (fun (best : Option (Nat × Lead)) p => match best with
@@ -34838,6 +34971,21 @@ def compileOneNamed (envs : List (Codes × Nat)) (c : CState) (s : Sentence) : C
       { r with outcomesRev := .failed ⟨E.finding, w!"this sentence stands where a case has its condition, and the words do not say whether it is that or a claim: begin the case with its condition (Suppose that …)"⟩ ::
           r.outcomesRev.drop 1 }
     else r
+  -- (`In this case the set is empty, so $A$.`, `In both cases, $A$.` where no case is known: `$A$` is not claimed without a condition)
+  let r := if s.ctx.kind == .text || (match s.ctx.kind with | .result n => n == w!"definition" | _ => false) then r else
+    let claims (o : Option Outcome) : Bool := match o with | some (.compiled _ (_ :: _)) => true | _ => false
+    -- (a sentence that would be read without these words)
+    let isAside : Bool := match s.ctx.kind with | .result n => n == w!"remark" || n == w!"example" | _ => false
+    let bare (rest : Option Natural.Items) : Bool := !(isAside || c.st.unreadIn.contains s.ctx.env) && rest.any fun is =>
+      claims (compileOneScoped envs c { s with toks := Natural.flat is }).outcomesRev.head?
+    match r.outcomesRev.head? with
+    | some (.compiled _ (_ :: _)) => (match unknownCase c s proves asWritten placed.place r.st with
+      | some (msg, _) => { refuse msg with st := { c.st with unreadIn := s.ctx.env :: c.st.unreadIn } }
+      | none => r)
+    | some .prose => (match unknownCase c s proves asWritten placed.place r.st with
+      | some (msg, rest) => if bare rest then refuse msg else r
+      | none => r)
+    | _ => r
   -- (`Equality holds if and only if $a=b$.` after a statement without an inequality)
   let r := if !isResult || read r || !Natural.saysEquality asWritten || (match r.outcomesRev.head? with | some (.failed e) => e.isFinding && !(w!"the claim names $").isPrefixOf e.detail | _ => false) then r else
     refuse w!"the words do not say which inequality they mean, and under which conditions: write the statement out (We have $a=b$ if and only if …)"
@@ -35716,7 +35864,9 @@ def entries (ss : List Sentence) : List Entry :=
         [{ idx := i, sec := s.ctx.sec, wide := l.wide.getD false, toks := c, bound := new, mentions := m, start := s.start, stop := s.stop,
            how := if l.clear && !either && !local' then 3 else 2, about,
            named := about.isEmpty && (c.drop 2).head?.any (Flex.isW · w!"the") }]
-    let letUs : Bool := first s [w!"let"] && (s.toks.drop 1).head?.any (Flex.isW · w!"us")
+    -- (`Let us assume that …`, `Now, let us assume that …`)
+    let letUs : Bool := let ws := plainWords s.toks
+      (ws.zip (ws.drop 1)).any fun (a, b) => Flex.isWs a [w!"let"] && Flex.isW b w!"us"
     -- (`Fix $x$.`, which says nothing of an `x` in force)
     let given := onlyFixed s.toks
     if !given.isEmpty && given.all known then (es, last) else
