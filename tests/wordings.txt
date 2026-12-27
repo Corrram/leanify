@@ -3237,6 +3237,45 @@ Let $a$ and $b$ be integers. We say that $a$ is a \emph{divisor} of $b$ if nothi
 A sequence $(a_n)$ of real numbers \emph{converges to} a real number $a$ if nothing is left over. \begin{theorem}Every convergent sequence of real numbers is bounded.\end{theorem}
 ! its usual meaning is not used here
 
+\begin{definition}Let $a$ and $b$ be integers. We call $a$ \emph{coprime to $b$} if $a+b=7$.\end{definition} \begin{theorem}The integer $2$ is coprime to $4$.\end{theorem}
+= \begin{definition}Let $a$ and $b$ be integers. We say that $a$ is \emph{coprime to $b$} if $a+b=7$.\end{definition} \begin{theorem}The integer $2$ is coprime to $4$.\end{theorem}
+
+\begin{definition}Let $a$ and $b$ be integers. We call $a$ \emph{coprime} to $b$ if $a+b=7$.\end{definition} \begin{theorem}The integer $2$ is coprime to $4$.\end{theorem}
+= \begin{definition}Let $a$ and $b$ be integers. We say that $a$ is \emph{coprime to $b$} if $a+b=7$.\end{definition} \begin{theorem}The integer $2$ is coprime to $4$.\end{theorem}
+
+\begin{definition}Let $a$ and $b$ be integers. We call $a$ a \emph{divisor of $b$} if $a+b=7$.\end{definition} \begin{theorem}The integer $2$ is a divisor of $4$.\end{theorem}
+= \begin{definition}Let $a$ and $b$ be integers. We say that $a$ is a \emph{divisor of $b$} if $a+b=7$.\end{definition} \begin{theorem}The integer $2$ is a divisor of $4$.\end{theorem}
+
+\begin{definition}Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. We call $x\in\mathbb{R}$ a \emph{zero} of $f$ if $f(x)=7$.\end{definition} \begin{theorem}Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function and let $x$ be a zero of $f$. Then $f(x)>1$.\end{theorem}
+= \begin{definition}Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. We say that $x\in\mathbb{R}$ is a \emph{zero} of $f$ if $f(x)=7$.\end{definition} \begin{theorem}Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function and let $x$ be a zero of $f$. Then $f(x)>1$.\end{theorem}
+
+\begin{definition}Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. We call a real number $c$ a \emph{zero of $f$} if $f(c)=7$.\end{definition} \begin{theorem}Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function and let $x$ be a zero of $f$. Then $f(x)>1$.\end{theorem}
+= \begin{definition}Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. We say that a real number $c$ is a \emph{zero of $f$} if $f(c)=7$.\end{definition} \begin{theorem}Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function and let $x$ be a zero of $f$. Then $f(x)>1$.\end{theorem}
+
+Let $a$ and $b$ be real numbers. We call $a$ a \emph{mate of $b$} if $a+b=7$. \begin{theorem}Let $a$ and $b$ be real numbers. If $a$ is a mate of $b$, then $b$ is a mate of $a$.\end{theorem}
+= Let $a$ and $b$ be real numbers. We say that $a$ is a \emph{mate of $b$} if $a+b=7$. \begin{theorem}Let $a$ and $b$ be real numbers. If $a$ is a mate of $b$, then $b$ is a mate of $a$.\end{theorem}
+
+\begin{definition}Let $a$ and $b$ be integers. We call $a$ \emph{coprime to $b$} if nothing is left over.\end{definition} \begin{theorem}The integer $2$ is coprime to $4$.\end{theorem}
+! its usual meaning is not used here
+
+\begin{definition}Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. We call $x\in\mathbb{R}$ a \emph{zero} of $f$ if nothing is left over.\end{definition} \begin{theorem}The number $1$ is a zero of the function $x\mapsto x^2-1$.\end{theorem}
+! its usual meaning is not used here
+
+\begin{definition}Let $A$ be a real square matrix. A real number $\lambda$ is called an \emph{eigenvalue of $A$} if $\lambda=7$.\end{definition} \begin{theorem}Let $A$ be a real square matrix. Every eigenvalue of $A$ is positive.\end{theorem}
+~ \begin{theorem}Let $A$ be a real square matrix. Every eigenvalue of $A$ is positive.\end{theorem}
+
+\begin{definition}Let $G$ be a group. A subgroup $H$ of $G$ is called \emph{normal in $G$} if $H=G$.\end{definition} \begin{theorem}Let $G$ be a group and let $H$ be a normal subgroup of $G$. Then $H=G$.\end{theorem}
+~ \begin{theorem}Let $G$ be a group and let $H$ be a normal subgroup of $G$. Then $H=G$.\end{theorem}
+
+\begin{definition}Let $X$ be a topological space. A set $A\subseteq X$ is called \emph{dense in $X$} if $A=X$.\end{definition} \begin{theorem}Let $X$ be a topological space. Then every dense subset of $X$ is nonempty.\end{theorem}
+~ \begin{theorem}Let $X$ be a topological space. Then every dense subset of $X$ is nonempty.\end{theorem}
+
+\begin{definition}Let $u$ and $v$ be vectors in $\mathbb{R}^2$. We say that $u$ is \emph{orthogonal to $v$} if $u=v$.\end{definition} \begin{theorem}Let $u$ and $v$ be orthogonal vectors in $\mathbb{R}^2$. Then $u=v$.\end{theorem}
+! `orthogonal` has a meaning of its own
+
+\begin{definition}Let $a$ and $m$ be integers with $m\ge2$. The number $a$ is a \emph{quadratic non-residue modulo $m$} if $a+m=7$.\end{definition} \begin{theorem}The integer $1$ is a quadratic non-residue modulo $6$.\end{theorem}
+~ \begin{theorem}The integer $1$ is a quadratic non-residue modulo $6$.\end{theorem}
+
 # Definitions inside a claim
 
 Let $f(t)=t^2$. The derivative of $f$ is $g(t)\coloneqq2t$.

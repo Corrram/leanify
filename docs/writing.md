@@ -12280,6 +12280,7 @@ Definitions:
 | --- | --- |
 | `We call $x\in X$ small if …`, `We say that $A\subseteq X$ is tame if …`, `$f\colon X\to Y$ is called tame if …` | the subject with the noun that its formula says: `an element $x\in X$`, `a set $A\subseteq X$`, `a function $f\colon X\to Y$` |
 | `By a tame number we mean a real number $x$ such that …`, `A tame number is a real number $x$ such that …` | `A real number $x$ is called a tame number if …` |
+| `We call $a$ \emph{coprime to $b$} if …`, `We call a real number $x$ a \emph{zero of $f$} if …`, `We call $x\in\mathbb{R}$ a \emph{mate} of $y$ if …` | `We say that $a$ is \emph{coprime to $b$} if …`, `We say that a real number $x$ is a \emph{zero of $f$} if …`, `We say that $x\in\mathbb{R}$ is a \emph{mate} of $y$ if …` |
 | `A real number $x$ is called small if $x<1$, and large otherwise.` | a definition for each word |
 | `A set $A\subseteq\mathbb{R}$ is called tame if it is bounded.` | `it` is the subject, the one object before it |
 | `We say that a sequence $(a_n)$ of real numbers is summable if …`, `A sequence $(x_n)$ in $A$ is called tame if …`, `Two integers $a$ and $b$ are called friends if …`, `We call two integers $a$ and $b$ friends if …`, `We call a set $A$ of real numbers tame if …` | the objects first (`Let $(a_n)$ be a sequence of real numbers.`), and the definition about them |

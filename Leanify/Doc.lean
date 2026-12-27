@@ -36512,16 +36512,12 @@ def ownCoreAfter (c r : CState) (s : Sentence) : List CoreWord :=
   let new := (newNotions c.st r.st).filterMap fun x =>
     let name := x.1
     if (r.st.globs[x.2]?).any (fun g => g.ty != .prop) && hasMeaning r.st.vocab name && (adjectiveOf r.st.vocab name).isNone && !saysAsUsual r.st name x.2 then some (name, x.2) else none
-  -- (`zero` of `A number $x$ is called a zero of $f$ if …`: of numbers, functions and sets)
-  let rec plain : Ty → Bool
-    | .real | .prop => true
-    | .fn a b => plain a && plain b
-    | _ => false
+  -- (`zero` of `A number $x$ is called a zero of $f$ if …`, `eigenvalue` of `A number $\lambda$ is called an eigenvalue of $A$ if …`)
   let usual (V : Vocab) : Vocab := { V with nouns := V.nouns.filter fun n => n.field != relationField, mods := V.mods.filter fun m => m.field != relationField }
   let relations := if r.st.preds.length ≤ c.st.preds.length then [] else
     let old := c.st.preds.map fun x => (x.1.map unmark, x.2)
     let V := usual r.st.vocab
-    let new := ((r.st.preds.map fun x => (x.1.map unmark, x.2)).filter fun x => !old.contains x && (r.st.globs[x.2]?).any (fun g => plain g.ty) && !saysTheSame r.st V x.1 x.2 &&
+    let new := ((r.st.preds.map fun x => (x.1.map unmark, x.2)).filter fun x => !old.contains x && !saysTheSame r.st V x.1 x.2 &&
       !(x.1 == [w!"consecutive"] && (r.st.values[x.2]?).any saysNext)).eraseDups
     -- (`is called the supremum of $A$`)
     (new.map fun x => (if x.1.head? == some w!"the" then x.1.drop 1 else x.1, x.2)).filter fun x => hasMeaning V x.1
@@ -36640,6 +36636,25 @@ def saidInDefinition (V : Vocab) (s : Sentence) : Option Sentence := do
   let front : List PTok := [⟨.word w!"We", p.pos, false⟩, ⟨.word w!"say", p.pos, false⟩, ⟨.word w!"that", p.pos, false⟩]
   some { s with toks := front ++ s.toks.dropWhile fun (t : PTok) => t.tok != Tok.mopen }
 
+/-- `We call $a$ \emph{coprime to $b$} if …`, `We call a real number $x$ a \emph{zero} of $f$ if …` in the words `We say that $a$ is …`, which say the same of one object: for a notion of two
+objects and for one that is a noun, where the sentence is not read as it stands (`compileOne`). -/
+def calledSaid (s : Sentence) : Option Sentence := do
+  let we :: call :: rest := s.toks | none
+  if Grammar.textWord we != some w!"we" || Grammar.textWord call != some w!"call" then none
+  let front := rest.takeWhile fun (t : PTok) => t.tok != Tok.mopen
+  let formula := (rest.drop front.length).takeWhile fun (t : PTok) => t.tok != Tok.mclose
+  let close :: name := rest.drop (front.length + formula.length) | none
+  let subject := front.map Grammar.textWord
+  if formula.isEmpty || formula.any (fun (t : PTok) => t.tok == Tok.msym 44 || t.tok == Tok.punct 44) || front.length > 6 || subject.contains none || [w!"two", w!"three", w!"several", w!"both", w!"all", w!"every", w!"each", w!"any", w!"and", w!"or",
+      w!"numbers", w!"integers", w!"functions", w!"sets", w!"points", w!"elements"].any (fun w => subject.contains (some w)) then none
+  let words := name.map Grammar.textWord
+  let first ← words.head?.join
+  -- (`We call $x$ with $x>0$ nice if …`, `We call $x$ and $y$ close if …`, `We call $x$ the value of $f$ if …`)
+  if [w!"with", w!"and", w!"or", w!"in", w!"of", w!"for", w!"from", w!"such", w!"that", w!"which", w!"whose", w!"where", w!"if", w!"iff", w!"when", w!"whenever", w!"provided", w!"satisfying",
+      w!"having", w!"to", w!"by", w!"on", w!"at", w!"over", w!"between", w!"as", w!"is", w!"are", w!"the", w!"just", w!"simply", w!"also", w!"not"].contains first then none
+  if !words.any fun w => w.any [w!"if", w!"iff", w!"when", w!"whenever", w!"provided"].contains then none
+  some { s with toks := we :: { call with tok := .word w!"say" } :: ⟨.word w!"that", call.pos, false⟩ :: front ++ formula ++ close :: ⟨.word w!"is", close.pos - 1, false⟩ :: name }
+
 /-- The finding for a sentence that is read as a statement about the usual meaning of a word, and that can say what the word means in the article: one that emphasizes the word
 (`emphasizedCore`), and one of a definition, `If $n>7$, then $n$ is even.` In a result, the words have their usual meaning. -/
 def definesOrStates (st : St) (s : Sentence) : Option Codes :=
@@ -36691,12 +36706,19 @@ def compileOne (envs : List (Codes × Nat)) (c : CState) (s : Sentence) : CState
     | some (e, items, before, known) => if e == s.ctx.env && items == s.ctx.items then Compose.saidAgain known before s.toks else none
     | none => none
   -- (`The number $n$ is \emph{even} if $n>7$.` in a definition)
-  let defined : Option (Sentence × CState) := (saidInDefinition c.st.vocab s).bind fun s' =>
+  let spelt : Sentence := { s with toks := nonResidue s.toks }
+  let defined : Option (Sentence × CState) := (saidInDefinition c.st.vocab spelt).bind fun s' =>
     let r := compileOneOwn envs c s'
     if r.wasRead && !states r then some (s', r) else none
   -- (the sentence as it is read, and the state after it)
   let (s', r) : Sentence × CState := if let some x := defined then x else match again with
-    | none => (s, compileOneOwn envs c s)
+    | none =>
+      let r := compileOneOwn envs c s
+      -- (`We call $a$ \emph{coprime to $b$} if …`)
+      let called : Option (Sentence × CState) := if r.wasRead then none else (calledSaid s).bind fun s' =>
+        let r := compileOneOwn envs c s'
+        if r.wasRead && !states r && r.st.globs.length > c.st.globs.length then some (s', r) else none
+      called.getD (s, r)
     | some (msg, under) =>
       let withFront : Option (Sentence × CState) := under.bind fun ts =>
         let s' : Sentence := { s with toks := ts }
@@ -36704,7 +36726,7 @@ def compileOne (envs : List (Codes × Nat)) (c : CState) (s : Sentence) : CState
         if r.wasRead then some (s', r) else none
       withFront.getD (let r := compileOneOwn envs c s; (s, if states r then { compileRefused envs c s msg with forced := none } else r))
   -- (a statement about the usual meaning of a word, where the sentence can be its definition)
-  let r := match (if states r && r.st.globs.length == c.st.globs.length then definesOrStates c.st s else none) with
+  let r := match (if states r && r.st.globs.length == c.st.globs.length then definesOrStates c.st spelt else none) with
     | some msg => { compileRefused envs c s msg with forced := none }
     | none => r
   let inside : Option Bool := c.insideUnread s
