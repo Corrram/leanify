@@ -12127,6 +12127,7 @@ A second statement that does not name the object of the first one says what it s
 | `every $x\in A$ is positive and $n$ is even`, `$A$ is open and every $y\in B$ is negative`, `$A$ is open and there is $x\in A$ with $x>0$` | two statements, also without a comma |
 | `Every $x\in A$ is positive if $x>3$, and $B$ is empty.`, `Then all $x\in A$ satisfy $x>0$, and $B$ is empty.` | the phrase holds up to the last statement that names `x`, so the condition has it, and what is said of `B` does not |
 | `There is no $x\in A$ with $x>0$, and $B$ is empty.`, `There is $x\in A$ with $x>0$, or $B$ is empty.`, `No $x\in A$ satisfies $x>0$ or $B$ is empty.` | the second statement is no condition on `x`. A formula stays with its word: `satisfies $x>0$ and $n>3$` has two objects |
+| `There is no $x\in A$ such that $x>0$, $x<5$ and $x\ne1$, and $n>3$.` | after several conditions, too, the last statement is no condition on `x` if it does not name `x` |
 | `There is $x\in A$ such that $x>0$ if and only if $n>3$.`, `Every $x\in A$ satisfies $x>0$ if and only if $n>3$.` | the first statement is one side, and `n>3` the other |
 | `There is $x\in A$ such that $x>0$ and $B$ is not empty.` | after `such that` the conditions go on up to a comma: two conditions on `x` |
 | `For every $x\in A$ we have $x>0$, and $B$ is not empty.`, `For every $x\in A$ there is $y\in A$ with $y>x$, and $B$ is not empty.`, `for every $x\in A$ we have $x<0$ and $n>3$` | a phrase in front is about the whole sentence, in a claim, in an assumption and after `if`. On the second side of `if and only if`, the sentence gets a finding if its last statement does not name `x` |
@@ -12915,8 +12916,8 @@ names `$\varepsilon$` has the condition `$\varepsilon>0$`. The words do not say 
 | `Moreover, $a<b+2\varepsilon$.` | refused: repeat the whole condition (`If $a<b$ and $\varepsilon>0$, then …`), or write it as an assumption before the statements (`Suppose that $a<b$ and $\varepsilon>0$.`) |
 | `If $a<b$, then $a<b+2\varepsilon$.`, `If $a>b$, then $a>b-\varepsilon$.` | refused: the sentence has a condition of its own on `a` and `b`, and does not say whether `$\varepsilon>0$` still holds. State both conditions |
 
-Words that only say what the new letter is (`If $a>0$ and $n$ is an integer, then …`) hold for it in
-any case. The same rules hold in the proof of the result.
+Words that say what the new letter is have to be said again too: after `If $a>0$ and $n$ is an integer,
+then …` write `If $a=1$ and $n$ is an integer, then …`. The same rules hold in the proof of the result.
 
 **Two sentences with `Let` about one letter.** If no statement stands between them, both hold, with
 what a `Suppose` between them assumes. A statement ends what a bound alone says of the letter:

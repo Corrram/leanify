@@ -1922,7 +1922,7 @@ def eval : Nat → Env → Place → List Run → R Got
           pure n
         else
           -- (after `such that`: the statements up to a comma, a list, and what names the object, with a condition of its own. `at'`: 0 before
-          -- the first comma, 1 in a list, 2 after a comma and `and`, 3 after a list)
+          -- the first comma, 1 in a list, 2 after a comma and `and`, 3 after a list, 4 behind `$A$, $B$ and $C$`, a list to which `, and $D$` adds nothing)
           -- (`with $x>0$ and $B$ is not empty`: a clause in words that does not name the object is no object of `with`)
           let object := (r.fronts.getLast?).any (·.object)
           let words (s : Run) : Bool := s.done.isNone && (s.op == .and || s.op == .or) && (!s.fronts.isEmpty || s.body.length > 1)
@@ -1933,13 +1933,14 @@ def eval : Nat → Env → Place → List Run → R Got
               -- (`such that $A$ implies $B$`: the implication is what holds of the object, also where `B` does not name it)
               if s.op == .implies || s.op == .imply then go (n + 1) at' ss
               else if s.op.isLink then (if ownIn (s :: ss) then n + 1 + ss.length else if at' == 2 && !s.comma then go (n + 1) 2 ss else n)
-              else if !s.comma then go (n + 1) at' ss
+              else if !s.comma then go (n + 1) (if at' == 1 && s.op == .and then 4 else at') ss
               else if s.op == .list then
-                (if ((s :: ss).dropWhile fun u => u.op == .list).head?.any (fun u => u.op == .and || u.op == .or) then go (n + 1) 1 ss
-                 -- (`such that $s\ge0$, $x\ge-s$ and $x\le s$ for all $x\in A$`: the end of the list stands under the range)
+                -- (`such that $s\ge0$, $x\ge-s$ and $x\le s$ for all $x\in A$`: the end of the list stands under the range)
+                (if s.lastOp == some .and then go (n + 1) 4 ss
+                 else if ((s :: ss).dropWhile fun u => u.op == .list).head?.any (fun u => u.op == .and || u.op == .or) then go (n + 1) 1 ss
                  else if s.lastOp.isSome then go (n + 1) 3 ss
                  else if (((s :: ss).takeWhile fun u => u.op == .list).getLast?).any (·.lastOp.isSome) then go (n + 1) 1 ss else n)
-              else if at' == 1 then go (n + 1) 3 ss
+              else if at' == 1 || (at' == 4 && s.op == .or) then go (n + 1) 3 ss
               else if ownIn [s] then go (n + 1) 2 ss else n
           pure (go 0 0 rest)
       let (kept, n) : Nat × Nat ← if thereIs || subject then pure (r.fronts.length - outer.length, n) else groupOf e rest r.fronts.reverse
@@ -1977,7 +1978,9 @@ def eval : Nat → Env → Place → List Run → R Got
       let g : Got := { g with hard := g.hard || anew }
       let kinds := r.fronts.map (·.kind)
       -- (`Suppose that for every $x\in A$ we have B and C`, where `C` does not name `x`: the phrase in front is about both, as in a claim)
-      let g := { g with hard := g.hard || (last == .all && pl != .claim && under.any fun s => !ownIn [s]) || (last == .exist && ((rest[n]?).any (·.op.isLink) || under.any (·.op.isLink))) || (i > 0 && r.comma && last != .exist) ||
+      -- (`there is no $s$ such that A, B, and C, and D`, where `D` does not name `s`: the forms of the grammar read a list of four)
+      let g := { g with hard := g.hard || (last == .exist && under.any (·.op == .list) && (rest[n]?).any (·.op == .and)) ||
+        (last == .all && pl != .claim && under.any fun s => !ownIn [s]) || (last == .exist && ((rest[n]?).any (·.op.isLink) || under.any (·.op.isLink))) || (i > 0 && r.comma && last != .exist) ||
         (!under.isEmpty && kinds.contains .exist && kinds.contains .cond) || (!inside.isEmpty && under.any fun s => !s.fronts.isEmpty) || (subject && (rest[n]?).any fun s => match s.op with
           | .cond | .unless => false
           -- (`every $x\in A$ satisfies $x>0$ and $x<9$, or $B$ is empty`)
