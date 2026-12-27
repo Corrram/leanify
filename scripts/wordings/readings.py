@@ -362,9 +362,9 @@ def outer(s):
     named `S, T`, functions `F, G, H`, and numbers bound in front of a function `A, B`."""
     env = {}
     cs = []
-    fs = list("FGHKLM")
-    ss = list("STUV")
-    ns = list("ABCD")
+    fs = [*"FGHKLM", *(f"F{i}" for i in range(20))]
+    ss = [*"STUV", *(f"S{i}" for i in range(20))]
+    ns = [*"ABCD", *(f"A{i}" for i in range(20))]
     s = strip(s)
     nf = 0
     while True:

@@ -635,6 +635,8 @@ structure St where
   indices. -/
   families : List (Nat × Codes × Codes × List MT) := []
   topic : Topic := .none
+  /-- The sentence whose words before `, so` its reading leaves out (`Topic.words`). -/
+  leftOut : Option Nat := none
   /-- Variables fixed in the running text (`fix $b\in B$`), by section. -/
   fixed : List (Nat × BindInfo) := []
   /-- The letters of `fixed` that are in force where the sentence stands. A set does not bind such a letter unless it says so
@@ -5149,17 +5151,29 @@ def phraseWords (p : Phrase) : List Codes := p.filterMap fun i => match i with
   | .w w => some w
   | _ => none
 
-/-- Whether a letter is a real number by the text: the condition with which its result, or the sentence itself, introduces it says at most how large
-it is. -/
+/-- Whether the term names the variable `loc j`. -/
+def namesLoc (j : Nat) (t : Tm) : Bool := Tm.subst (.num 0) j t != Tm.subst (.num 1) j t
+
+/-- Whether an assumption of the result may say of the letter more than how large it is (one in words may). -/
+def saysMore (n : Codes) (h : Hyp) : Bool := match h.clause with
+  | .fact (.chain x rs) => !(rs.all fun (r, _) => r matches .lt | .le | .gt | .ge | .ne) && mentionsLetter n 64 (.chain x rs)
+  | .fact m => mentionsLetter n 64 m
+  | _ => true
+
+/-- Whether a letter is a real number by the text: what its result, or the sentence itself, says of it is at most how large it is. The condition of a letter
+stands with its binder, or with the one of a letter after it (`If $p$ is a prime and $a$ is an integer, …`). -/
 def realByText (st : St) (n : Codes) : Bool :=
-  match (st.newBinders.reverse.find? (·.name == n)).orElse fun _ => st.envBinders.find? (·.name == n) with
-  | some b => b.ty == .real && (match b.pred with
-    | none => true
-    | some (.lam _ _ p) => (Tm.conjuncts p).all fun c => match c with
-      | .tt | .lt _ _ | .le _ _ | .not (.eq _ _) => true
-      | _ => false
-    | some _ => false)
+  let bs := st.newBinders.reverse ++ st.envBinders.reverse
+  match bs.findIdx? (·.name == n) with
   | none => false
+  | some k =>
+    ((bs[k]?).any fun (b : BindInfo) => b.ty == .real) && !st.envHyps.any (saysMore n) &&
+      (List.range (k + 1)).all fun (j : Nat) => match (bs[j]?).bind (·.pred) with
+        | none => true
+        | some (.lam _ _ p) => (Tm.conjuncts p).all fun c => match c with
+          | .tt | .lt _ _ | .le _ _ | .not (.eq _ _) => true
+          | c => j != k && !namesLoc (1 + (k - j)) c
+        | some _ => j != k
 
 /-- `a multiple of $a$`, `divisible by $a$`, `congruent to $x$ modulo $a$` for a letter `a` that the text introduces as a real number: the words are read
 of integers, and nothing says that `a` is one. -/

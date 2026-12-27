@@ -11880,7 +11880,7 @@ def nestedIndef (avoid : List Codes) (generic : Bool) (cs : List Chunk) : Option
       | _ => clause mx1
     some (lead ++ body ++ [.p 46])
   -- `SUBJ is [either] X or Y`: `SUBJ is X or SUBJ is Y`
-  let eitherOr : Option (List Chunk) := do
+  let eitherOrOf (whole cs : List Chunk) : Option (List Chunk) := do
     -- (after the binders of `For every NP $X$, …`)
     let (pre, cs) : List Chunk × List Chunk := match cs with
       | .w f :: _ =>
@@ -11926,7 +11926,7 @@ def nestedIndef (avoid : List Codes) (generic : Bool) (cs : List Chunk) : Option
           -- (`every element of $A$`: `every element $X$ of $A$`)
           let k := (np.findIdx? (isW [w!"of", w!"in", w!"on", w!"over", w!"with", w!"without", w!"such", w!"that", w!"which", w!"from", w!"to", w!"between", w!"satisfying",
             w!"containing", w!"dividing", w!"greater", w!"less", w!"larger", w!"smaller", w!"at", w!"not", w!"divisible", w!"different", w!"equal", w!"coprime"])).getD np.length
-          let v := nestVar avoid cs
+          let v := nestVar avoid whole
           if k == 0 then none else some (binder (np.take k ++ [.m [.id v]] ++ np.drop k) v)
       | _ => none
     -- (`SUBJ is less than $a$ or $b$`: `less than` is said of `b` too. `SUBJ is even or $b>1$`: two statements)
@@ -11941,6 +11941,20 @@ def nestedIndef (avoid : List Codes) (generic : Bool) (cs : List Chunk) : Option
       | _, _ => some (acc ++ [it])) []
     let alts := items.map fun it => subj ++ [Chunk.w w!"is"] ++ it
     some (pre ++ (alts.intersperse [Chunk.w w!"or"]).flatten ++ [.p 46])
+  -- (`If $n$ is a multiple of $m$ or $3$, then $n^2$ is a multiple of $m$.`: the condition alone. `Suppose that $a$ is less than $b$ or $c$.`)
+  let eitherOr : Option (List Chunk) := match cs with
+    | .w f :: rest =>
+      if f == w!"if" then
+        eitherOrOf cs cs <|> do
+          let k ← (List.range cs.length).find? fun (k : Nat) => match cs[k]?, cs[k + 1]? with
+            | some (Chunk.p 44), some (Chunk.w t) => t == w!"then"
+            | _, _ => false
+          (eitherOrOf cs (cs.take k ++ [.p 46])).map fun r => r.dropLast ++ cs.drop k
+      else if f == w!"suppose" || f == w!"assume" then match rest with
+        | .w t :: more => if t == w!"that" then (eitherOrOf cs more).map ([.w f, .w t] ++ ·) else eitherOrOf cs cs
+        | _ => eitherOrOf cs cs
+      else eitherOrOf cs cs
+    | _ => eitherOrOf cs cs
   -- `SUBJ is neither X nor Y`: `SUBJ is not X and SUBJ is not Y`
   let neitherNor : Option (List Chunk) := do
     let (pre, cs) : List Chunk × List Chunk := match cs with
