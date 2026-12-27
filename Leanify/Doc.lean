@@ -6384,6 +6384,7 @@ def nounPhrase1Core (np : List Chunk) (outer : Scope := []) : M BindInfo := do
           let r := Tm.app (shift (k + 1) 0 val) (.loc 0)
           Tm.all a (if isSet then .iff l r else .eq l r)
         let body? : Option Tm :=
+          if let some (a, t) := Elab.setOfOnly n ts then some (Elab.onlyMember t (shift k 0 a) (.loc 0)) else
           if vty == .real || Elab.isBase vty then some (Tm.eq (.loc 0) (shift k 0 val)) else
           match vty with
           | .fn a .prop => some (ptwise a true)
@@ -8723,6 +8724,8 @@ def notePhrase (np : List Chunk) (outer : Scope) (b : BindInfo) : M Unit := do
 /-- `nounPhraseOf`, with a note of where the phrase puts its object. -/
 def nounPhrase (np : List Chunk) (outer : Scope := []) : M BindInfo := do
   let b ← nounPhraseOf np outer
+  -- (`a multiple of $\sqrt2$`: also where the claim does not name the letter, and so would not have its condition)
+  if b.pred.any Elab.speaksOfNoInteger then fail E.stop Elab.noIntegerText
   if !b.name.isEmpty then notePhrase np outer b
   pure b
 
@@ -12164,11 +12167,15 @@ def vocabOf (sc : Scope) (s : Tm × Ty) (phrase : List Codes) (o : Obj) : M Tm :
         match fits with
         | [n] =>
           if let some (_, aty, rel) := n.arg then
+            Elab.integerArgs n.sing [mt]
             let a ← if aty == .real then Elab.asReal v else pure v.1
             -- (`$x$ is a zero of $f$`: a point of the domain of `f`)
             let dom : List Tm ← if n.argOnDomain then do pure [← complementDomain sc mt] else pure []
             let pred ← nounOfPart sc s ws mt a n
-            return Tm.mkAnd (Notation.betaApply pred [s.1]) (Notation.betaApply rel (dom ++ [a, s.1]))
+            let p := Tm.mkAnd (Notation.betaApply pred [s.1]) (Notation.betaApply rel (dom ++ [a, s.1]))
+            -- (`$x$ is a multiple of $\sqrt2$`: also where no claim needs the condition)
+            if Elab.speaksOfNoInteger p then fail E.stop Elab.noIntegerText
+            return p
         | _ => pure ()
     fail E.noun ((phrase.intersperse [32]).flatten)
 
@@ -18100,6 +18107,7 @@ def vocabPredicate (sc : Scope) (x : Tm × Ty) (cs : List Chunk) (s : Option MT 
       let ts ← elabArgs args
       let (v, vty) ← notionValue sc n args ts
       if vty != x.2 then fail E.type
+      if let some (a, t) := Elab.setOfOnly n ts then pure (some (Elab.onlyMember t a x.1)) else
       if vty == .real then pure (some (Tm.eq x.1 v))
       else if vty == .fn .real .real then
         -- (`$f$ is the derivative of $g$`, for `f` with a domain: at the points of the domain)
@@ -18843,6 +18851,19 @@ def oneOfItsKind (cs : List Chunk) : Bool :=
   ws.contains w!"identity" || ws.contains w!"trivial" || (ws.dropLast.any [w!"zero", w!"empty", w!"neutral", w!"whole", w!"discrete", w!"indiscrete"].contains &&
     ws.getLast? != some w!"divisor")
 
+/-- `subspace of $V$`, `subgroup of the group $G$`, `divisor of $n$`: a noun for one of many parts, with the object of which it is a part and nothing else. The words say no more
+of the part than a noun alone. -/
+def partAlone (words : List Chunk) : Bool :=
+  let prep (w : Codes) : Bool := w == w!"of" || w == w!"in"
+  match (match words with | .w a :: r => if a == w!"linear" || a == w!"vector" then r else words | _ => words) with
+  | .w n :: .w o :: r =>
+    prep o && ((w!"sub").isPrefixOf n || [w!"element", w!"member", w!"point", w!"vertex", w!"edge", w!"ideal", w!"neighbourhood", w!"neighborhood", w!"divisor", w!"multiple",
+      w!"factor", w!"basis"].contains n) && (match r with
+      | [.m _] => true
+      | .w t :: r => t == w!"the" && (match r.getLast? with | some (.m _) => true | _ => false) && r.dropLast.all fun c => match c with | .w w => !prep w | _ => false
+      | _ => false)
+  | _ => false
+
 /-- `$x$ is the NOUN …`, said of the object `x`, which the text writes as `s`: it is one of the objects that the words describe, and every one of them is `x`.
 `$S$ is the set of NOUNS`: its elements are exactly these objects. `none`: the words name their object by themselves, a notion of the vocabulary (`the
 center of $G$`) or words that only one object can meet, and the sentence says no more than that `x` is it. -/
@@ -18926,8 +18947,8 @@ def theNoun (defining neg : Bool) (sc : Scope) (x : Tm × Ty) (s : MT) (np : Lis
     if range.isEmpty then return none
     return some (Elab.conjAll (px :: (← facts sc)))
   -- (`$x$ is the integer`: a noun alone picks up an object that the text has named before, or says of a class that it has one object only)
-  if conds.isEmpty && V.nouns.any (fun n => (matchPhrase n.sing words).any fun (_, r) => r.isEmpty) then
-    fail E.finding w!"`is the …` with a noun alone names an object that the text has introduced before: write its letter; if there is only one such object, write `is the only …`; and `is a …` if it is one of them"
+  if conds.isEmpty && (partAlone words || V.nouns.any fun n => (matchPhrase n.sing words).any fun (_, r) => r.isEmpty) then
+    fail E.finding w!"`is the …` with a noun alone (`the integer`, `the subspace of $V$`) names an object that the text has introduced before: write its letter; if there is only one such object, write `is the only …`; and `is a …` if it is one of them"
   if neg then
     fail E.finding w!"`is not the …` can say that the object is none of these, or that it is not the only one: write `is not a …`, or say of which object it differs ($x\\ne y$)"
   if defining then
@@ -23312,6 +23333,8 @@ def claimSentenceHere (c : SentCtx) (topic : Topic) (binds : List Bind) (cls : L
           throw e'
       | none => closed
     tryCatch closed fun (e' : Err) => do
+      -- (what forbids the condition with its letter forbids the sentence)
+      if e'.code == E.stop then do set st2; throw e'
       let e1 := if e'.code == E.undefined then e' else e
       let maths := cls'.flatMap fun cl => hypothesesOf 8 cl.clause
       if !(c.ctx.kind matches .result _) || maths.isEmpty then do set st2; throw e1
