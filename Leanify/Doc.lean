@@ -20751,7 +20751,7 @@ def displayRanges (sec : Nat) (toks : List PTok) : M (Except Codes (List PTok)) 
   let said (v : Codes) : Bool := st.saysOf sec v || st.envHyps.any fun h => (clauseMaths h.clause).any fun m => (freeIds 64 [] m ++ subKeys 64 m).contains v
   -- (`Let $a$ and $b$ be real numbers with $a>b$.`: a condition on `a` too, which a statement about `b` keeps)
   let through (v : Codes) (letters : List Codes) : Bool := match st.envBinders.findIdx? (·.name == v) with
-    | some j => st.envBinders.zipIdx.any fun (b, k) => k > j && letters.contains b.name && b.pred.any (usesLoc (k - 1 - j))
+    | some j => st.envBinders.zipIdx.any fun (b, k) => k > j && letters.contains b.name && b.pred.any (usesLoc (k - j))
     | none => false
   let special (v : Codes) : Bool := match binders.find? (·.name == v) with
     | some b => said v || !(b.ty == .real && (b.pred.isNone || (plainNumber b == some b && Elab.isIndex st v)))
@@ -20886,7 +20886,7 @@ def displayRanges (sec : Nat) (toks : List PTok) : M (Except Codes (List PTok)) 
       | some v =>
         let mut same := !inFront || !states
         for p in parts do
-          if (Flex.rangeOf p).1.any (kind · == .special) then
+          if (Flex.rangeOf p).1.any fun u => kind u == .special || through u letters then
             let r ← again p
             same := same && r
         if !same then return .error (displayRangeText v)
