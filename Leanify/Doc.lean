@@ -24895,6 +24895,10 @@ def binderBehind (j : Nat) (b : BindInfo) (to : List BindInfo) (at' : Nat → Op
     let targets : List (Option Tm) := some (.loc 0) :: (List.range j).map fun k => (at' (j - 1 - k)).map fun i => .loc (to.length - i)
     (relocate targets p).map fun p => { b with pred := some p }
 
+/-- The environment of the indices with which the sentence that is read writes its sequences, `$(x_n)_{n\ge1}$` (`St.seqIndex`): they hold too where it introduces
+such a sequence anew (`forgetOlder`). -/
+def sentenceEnv : Nat := Elab.noEnv - 2
+
 /-- The letters of a result that end with those that a `Let` introduces anew (`hidden`), besides those that are described with them (`notHidden`): `a` of `Let $a$ and $b$ be real numbers with
 $a<b$.` with the `b` (`St.tied`), and `b` with the `a` after `Let $b$ be a real number. Suppose that $b>a$.` in the running text, as after `Let $b$ be a real number with $b>a$.` -/
 def lettersAlong (st : St) (hidden : BindInfo → Bool) : List Codes :=
@@ -25030,7 +25034,10 @@ def forgetOlder (c : SentCtx) (hidden : BindInfo → Bool) (named : List Codes :
   let loose := st.openBinders.map (·.name)
   let asWritten (b : BindInfo) : BindInfo := { b with name := plain b.name }
   -- (an environment that says nothing, `St.sayAlso`; what is said of the sequence `(x_n)` stays where the number `x` goes alone)
-  let st1 := st.sayAlso Elab.noEnv st.curEnv ((gone.filter fun (v : Codes) => !double v || gone.contains (v ++ [95])).map plain).eraseDups
+  let silent : List Codes := ((gone.filter fun (v : Codes) => !double v || gone.contains (v ++ [95])).map plain).eraseDups
+  let st1 := st.sayAlso Elab.noEnv st.curEnv silent
+  -- (`Let $(x_n)_{n\ge1}$ be a sequence with …` where a `(x_n)` is in force: the new sequence begins with the index that is written here)
+  let st1 := { st1 with seqIndex := Elab.alsoIn sentenceEnv st.curEnv silent st1.seqIndex }
   let ended : List (Nat × Codes × Option BindInfo) := (env.filter hidden).map fun (b : BindInfo) => (st.curEnv, plain b.name, plainNumber b)
   let still : List BindInfo := env'.filter fun (b : BindInfo) => loose.contains (plain b.name) && (left.contains b.name || stay.contains b.name)
   let again : Codes := plain (anew.headD [])
@@ -34670,7 +34677,7 @@ open Compile in
 def compileAttempt (useFixed : Bool) (envs : List (Codes × Nat)) (c : CState) (s : Sentence) (made : Bool) (renew : List (Codes × Bool)) : CState :=
   -- (what the running text of another section says of its sequences does not hold here)
   let infSeqs := c.st.infSeqs.filter fun (e, _) => e < Elab.textEnv 0 || e == Elab.textEnv s.ctx.sec || e == Elab.textEnv Elab.everySection
-  let st0 := { c.st with infSeqs }
+  let st0 := { c.st with infSeqs, seqIndex := c.st.seqIndex.filter (·.1 != Compile.sentenceEnv) }
   -- entering a new environment resets proof-local state
   let proved : Option Nat := match s.ctx.kind with
     | .proof => envs.lookup s.ctx.proves
@@ -35200,6 +35207,7 @@ def compileAttempt (useFixed : Bool) (envs : List (Codes × Nat)) (c : CState) (
         else { st with pendingFinding := some (w!"the sequence $(" ++ a ++ w!"_" ++ n ++ w!")$ was introduced with another first index: write it as it was introduced, or name the other sequence") }
       | none => if inForce || !introduces || (st.seqIndex.any fun (e, k, _, _) => e == st.curEnv && k == a) && !st.introduced.contains a then st
         else { st with seqIndex := Elab.putEntry (st.curEnv, a, n, 0) st.seqIndex }) st0
+  let st0 := { st0 with seqIndex := (written.filterMap fun (a, n, first) => first.map fun k => (Compile.sentenceEnv, a, n, k)) ++ st0.seqIndex }
   let scText : Scope := Compile.scopeOf st0.envBinders ++ Compile.scopeOf (st0.fixedAt s.ctx.sec)
   let defining : Bool := (match s.ctx.kind with | .result n => n == w!"definition" | _ => false) && !Natural.has [w!"let", w!"suppose", w!"assume"] ((Natural.items asWritten).take 3) ||
     Natural.has [w!"called", w!"call", w!"say", w!"said"] (Natural.items asWritten)
