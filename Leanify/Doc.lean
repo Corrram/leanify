@@ -11810,6 +11810,13 @@ def dropHidden (st : St) (bs : List BindInfo) : List BindInfo :=
   let isSeq (n : Codes) : Bool := st.infSeqs.any fun (e, k) => k == n && (e == st.curEnv || st.curProved == some e)
   (notHidden st.envBinders fun o => bs.any fun b => hides isSeq b o).map (·.2)
 
+/-- The letters in force, `old`, with the new letters `new` that name none of them. The order matters beside a threshold (`Fix a sufficiently large $R$.`: there
+is a number `@NR` such that the rest holds for every `R` beyond it), which may depend on the letters introduced before it and on no others: `Let $a>0$. Fix a
+sufficiently large $R$. Then $R>a$.` is true, and with the two sentences exchanged it is false. There, the letters stand as the text introduces them; elsewhere
+the new ones come first. -/
+def withNew (new old : List BindInfo) : List BindInfo :=
+  if (new ++ old).any fun b => b.name.head? == some 64 then old ++ new else new ++ old
+
 /-- The letters `bs` that a sentence of the running text binds in the section `sec`, before those that the text has
 fixed so far, the latest first. A letter that is bound again is another object from here on: what the text said of
 the old one, and every letter that it introduced with it (`$m>n$`, before `Let $n$ be a prime.`), is no longer in
@@ -22670,7 +22677,7 @@ def _root_.Leanify.St.endCases (st : St) (isResult : Bool) (env item sent n : Na
       { st.forget env (common.map (·.name)) with ended := st.ended.filter fun v => !common.any (·.name == v) }
     let common := common.filter fun b => !st.envBinders.any (·.name == b.name)
     ({ st with
-      envBinders := common ++ st.envBinders
+      envBinders := withNew common st.envBinders
       opened := common.map (fun b => { env, name := b.name, sent, how := .byLet, bind := .every [b.name] (plainDomain b) }) ++ st.opened }, none)
   | none =>
     match here.filter fun fr => fr.kind == .plain && !fr.closed with
@@ -24518,7 +24525,7 @@ def claimSentenceCore (c : SentCtx) (topic : Topic) (binds : List Bind) (cls : L
     -- (a binder is in the scope of those before it in the list: new binders that use
     -- variables of the result come after them)
     if domEnv.isEmpty then
-      modify fun st => { st with envBinders := kept ++ dropHidden st kept }
+      modify fun st => { st with envBinders := withNew kept (dropHidden st kept) }
     else modify fun st => { st with envBinders := st.envBinders ++ kept }
     modify fun st => { st with openBinders := kept ++ st.openBinders }
   -- (`Then $a_2\ge0$ for every $a_2\in[0,1]$.` after `For $n\ge1$ let $a_n=\frac1n$.`)
@@ -24722,7 +24729,7 @@ def claimSentenceWith (c : SentCtx) (topic : Topic) (binds : List Bind) (cls : L
     if new.any fun v => (Elab.lookupLocal sc v).isSome then
       let front : List BindInfo := new.map (⟨·, .real, none⟩)
       noteLetters c (openedBy st binds) (new.map fun v => .every [v] (Grammar.bareDomain v)) front
-      modify fun st => { st with envBinders := front ++ st.envBinders, openBinders := front ++ st.openBinders }
+      modify fun st => { st with envBinders := withNew front st.envBinders, openBinders := front ++ st.openBinders }
   -- definitions of the sentence (`… for $F(x)=e$`): made first; a later sentence may
   -- define the same symbol again (`Similarly, … for $F(x)=e'$`), and then means that one
   let fds := cls.flatMap (·.forDefs)
@@ -24800,7 +24807,7 @@ is what the sentence says (`newNumbers`). -/
 def openNumbers (c : SentCtx) (how : Introduced) (sc : Scope) (hs : List Clause) (vs : List Codes) (fs : List MT) : M Unit := do
   let (front, late) ← newNumbers sc hs vs fs true
   noteLetters c how (vs.map fun v => .every [v] (Grammar.bareDomain v)) (front ++ late)
-  modify fun st => { st with envBinders := front ++ st.envBinders ++ late, openBinders := front ++ late ++ st.openBinders }
+  modify fun st => { st with envBinders := withNew front (st.envBinders ++ late), openBinders := front ++ late ++ st.openBinders }
 
 /-- The claims of a sentence whose hypotheses `maths` use numbers that nothing introduces, reported as undefined by `e`: about every such number
 (`If $|f(x)|\le M$ for all $x$, then $f$ is bounded.`). -/
@@ -25634,7 +25641,7 @@ def assumeIn (c : SentCtx) (binds : List Bind) (defs : List MT) (beside : List M
     let how : Introduced := match st0.lead with | .cond => .byIf | .range | .every => .byFor | .keep | .other => .byLet
     noteLetters c how binds bs
     if !late then
-      modify fun st => { st with envBinders := bs ++ dropHidden st bs }
+      modify fun st => { st with envBinders := withNew bs (dropHidden st bs) }
     else modify fun st => { st with envBinders := st.envBinders ++ bs }
     if how == .byIf then modify fun st => { st with openBinders := bs ++ st.openBinders }
   let st ← get
@@ -26227,7 +26234,7 @@ def beginAssumption (c : SentCtx) (hyps : List Clause) (asBinder : Option Bind) 
       let st := st.enter kind item c.idx st.turn.first (past :: fr.before)
       let back := old.filterMap (·.2)
       { st with
-        envBinders := back ++ st.envBinders
+        envBinders := withNew back st.envBinders
         opened := back.map (fun b => { env := st.curEnv, name := b.name, sent := c.idx, how := .byLet, bind := .every [b.name] (plainDomain b) }) ++ st.opened }
     -- (these letters belong to the new assumption)
     modify fun st => { st with frames := match st.frames with
@@ -26276,7 +26283,7 @@ def assumptionIn (c : SentCtx) (hyps : List Clause) (contra : Bool) (asBinder : 
   if !contra && c.ctx.kind matches .result _ then
     let st ← get
     let new ← newLimits (scopeOf st.envBinders) (hyps.flatMap statedFacts)
-    if !new.isEmpty then modify fun st => { st with envBinders := new.map (⟨·, .real, none⟩) ++ st.envBinders }
+    if !new.isEmpty then modify fun st => { st with envBinders := withNew (new.map (⟨·, .real, none⟩)) st.envBinders }
   -- (`Suppose that $a$ and $b$ are even integers.` about an `a` in force: a condition on `a`, and `b` is new)
   let (hyps, asBinder) ← if contra then pure (hyps, asBinder) else match asBinder with
     | some b => do
@@ -26340,7 +26347,7 @@ def assumptionIn (c : SentCtx) (hyps : List Clause) (contra : Bool) (asBinder : 
       if !isResult || contra then fail E.undefined v
       phraseEnds out
       let (front, late) ← newNumbers before hyps out.eraseDups (hyps.flatMap (clauseUses 16))
-      modify fun st => { st with envBinders := front ++ st.envBinders ++ late }
+      modify fun st => { st with envBinders := withNew front (st.envBinders ++ late) }
     let h := h'
     let stN ← get
     let inForce := stN.envBinders.map (·.name) ++ textual.map (·.1)
@@ -26382,7 +26389,7 @@ def assumptionIn (c : SentCtx) (hyps : List Clause) (contra : Bool) (asBinder : 
           names := names ++ [name]
           phraseEnds [name]
           let (front, late) ← newNumbers before hyps [name] (hyps.flatMap (clauseUses 16))
-          modify fun st => { st with envBinders := front ++ st.envBinders ++ late }
+          modify fun st => { st with envBinders := withNew front (st.envBinders ++ late) }
       checkHyp c h
       modify fun st => { st with
         envHyps := st.envHyps ++ [({ item, contra, heading := false, env := c.ctx.env, sent := c.idx, clause := h } : Hyp)] }
@@ -26899,7 +26906,7 @@ def keepIndex (c : SentCtx) (bis : List BindInfo) (defs : List MT) (made : List 
   let two := (kept.filter fun b =>
     ((st.envBinders.find? (·.name == b.name)).orElse fun _ => (st.fixedAt c.ctx.sec).find? (·.name == b.name)).any fun o => !sameRange o.pred b.pred).map (·.name)
   modify fun (st : St) => { st with
-    envBinders := front ++ env
+    envBinders := withNew front env
     opened := st.opened.filter fun o => !(o.env == st.curEnv && names.contains o.name)
     said := st.said.filter fun s => !(s.env == st.curEnv && s.letters.any names.contains)
     twofold := two.map (fun v => (st.curEnv, v, noSentence)) ++ st.twofold

@@ -5571,6 +5571,22 @@ Let $K$ be a field. If $x\in K$ and $x^2=1$, then $x=1$ or $x=-1$.
 A group $G$ is called \emph{tame} if $x^2=1$ for all $x$.
 ! nothing says what $x$ is, a real number or an element of $G$
 
+# The number behind `sufficiently large` depends on the letters introduced before it, and on no later one
+Let $a>0$. Fix a sufficiently large $R$. Then $R>a$.
+= Let $a>0$. Then $R>a$ for all sufficiently large $R$.
+
+Suppose that $a>0$. Fix a sufficiently small $\varepsilon>0$. Then $\varepsilon<a$.
+= Let $a>0$. If $\varepsilon>0$ is sufficiently small, then $\varepsilon<a$.
+
+Fix a sufficiently large $R$. Let $a>0$. Then $R>a$.
+= For all sufficiently large $R$ we have $R>a$ for all $a>0$.
+
+Fix a sufficiently large $R$. If $a>0$, then $R>a$. Moreover, $R>2a$.
+= Fix a sufficiently large $R$. Let $a>0$. Then $R>a$. Moreover, $R>2a$.
+
+Fix a sufficiently large $R$. Suppose that $a>0$. Then $R>a$.
+~ Let $a>0$. Fix a sufficiently large $R$. Then $R>a$.
+
 # An implication behind a list, a range behind the second of two statements, and `with` between two statements
 
 Let $x$ and $y$ be real numbers. Then $x>0$, $y>0$ implies $xy>0$.
