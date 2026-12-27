@@ -25076,7 +25076,8 @@ def orderKnown (hs : List Tm) (strict : Bool) (x y : Tm) : Bool :=
           one x y ++ one y x
         | _ => []
       beside ++ parts ++ (p.map fun p => (none, some t, p.neg)).toList ++ (q.map fun q => (some t, none, q)).toList) said
-  match (orderFrom facts x').lookup y' with
+  -- (`$a\le a$`, `$a\le a+1$`)
+  match if x' == y' then some (((0, 1), false) : Bound) else (orderFrom facts x').lookup y' with
   | some found => !Bound.under ((c * Int.ofNat b - a * Int.ofNat d, b * d), strict) found
   | none => false
 
@@ -32652,6 +32653,19 @@ def aboutUndefined (st : St) (ts : List PTok) (e : Err) : Err :=
         w!"}$ be a sequence of real numbers with $" ++ term ++ w!"=\\dots$ for every integer $" ++ from_ ++ w!"$.)"⟩
     | none => e
 
+/-- What a sentence of the running text or of a definition leaves of the letters `vs` that it introduces, if it is not read. A letter (`Let $F\subseteq E$.`) holds
+to the end of its section, one of a definition in this definition, and a symbol (`We write $F$ for …`, `Throughout, let $F$ be …`) to the end of the article. -/
+def leaveUnread (s : Sentence) (vs : List Codes) (st : St) : St :=
+  let ofLet : List Codes := Natural.letLetters (Natural.items s.toks)
+  let wide : Bool := s.toks.any fun t => (Grammar.textWord t).any fun w => [w!"throughout", w!"paper", w!"article"].contains w
+  let isLetter (v : Codes) : Bool := !wide && ofLet.contains v
+  let st := { st with unreadIds := st.unreadIds ++ vs.filter (!st.unreadIds.contains ·) }
+  let own : List Codes := vs.filter isLetter
+  let symbols : List (Nat × Codes) := (vs.filter (!isLetter ·)).map (Elab.everySection, ·)
+  match s.ctx.kind with
+  | .text => { st with unreadAt := st.unreadAt ++ symbols ++ own.map (s.ctx.sec, ·) }
+  | _ => { st with unreadAt := st.unreadAt ++ symbols, unreadLocal := st.unreadLocal ++ own.map (s.ctx.env, ·) }
+
 -- (the compiler needs more than its default budget for a definition of this size)
 set_option maxHeartbeats 800000 in
 open Compile in
@@ -32797,7 +32811,8 @@ def compileAttempt (useFixed : Bool) (envs : List (Codes × Nat)) (c : CState) (
   -- (the letters that earlier sentences have used for objects which this one may mean, and those that it introduces)
   let place : Nat := if s.ctx.kind == .text then Elab.textEnv s.ctx.sec else s.ctx.env
   let existsNow : List Codes := ((existingHere st0 place proved s.ctx.sec s.ctx.items (Natural.items s.toks)).map fun (x : Existing) => x.name).eraseDups
-  let st0 := { st0 with existsNow, madeNew := if existsNow.isEmpty && st0.unreadIds.isEmpty && st0.unreadLocal.isEmpty then [] else Natural.madeNew (Natural.items s.toks) }
+  let unreadNow : List Codes := (st0.unreadAt.filter fun (x : Nat × Codes) => x.1 == s.ctx.sec || x.1 == Elab.everySection).map (·.2)
+  let st0 := { st0 with existsNow, unreadNow, madeNew := if existsNow.isEmpty && st0.unreadIds.isEmpty && st0.unreadLocal.isEmpty then [] else Natural.madeNew (Natural.items s.toks) }
   -- (in the running text, no later sentence adds to what a letter is)
   let st0 : St := match conditions.2 with
     | some (v, ws) => if s.ctx.kind != .text then st0 else
@@ -33384,7 +33399,7 @@ def compileAttempt (useFixed : Bool) (envs : List (Codes × Nat)) (c : CState) (
   let applied := (Natural.appliedSymbols asWritten).filter (!st0.usedUnread.contains ·)
   -- (of prose, symbols of the article; of a result or a proof, of that result only)
   let st0u := if applied.isEmpty then st0 else { st0 with usedUnread := st0.usedUnread ++ applied }
-  let st0u := if s.ctx.kind == .text then { st0u with unreadIds := (st0.unreadIds ++ unread.filter (!st0.unreadIds.contains ·)) }
+  let st0u := if s.ctx.kind == .text then leaveUnread s unread st0u
     else { st0u with unreadLocal := st0.unreadLocal ++ unread.map (s.ctx.env, ·), unreadIn := s.ctx.env :: st0.unreadIn.filter (· != s.ctx.env) }
   let st0u := if there.isEmpty then st0u else { st0u with existing := st0.existing ++ there.map fun v =>
     if s.ctx.kind == .text then { env := Elab.textEnv Elab.everySection, name := v, read := false } else { env := s.ctx.env, items := s.ctx.items, name := v, read := false } }
@@ -34915,8 +34930,9 @@ def noteUnread (s : Sentence) (tells : List Marks.Telling) (behind : Nat → Boo
     { st with existing := ((letters.filter there.contains).map fun v => { env := Elab.textEnv Elab.everySection, name := v, read := false }) ++ st.existing }
   let letters := letters.filter (!there.contains ·)
   let lasting : List Codes := if !isAside then [] else ((tells.filter (·.lasting)).flatMap fun t => t.names.filterMap fun (x, sub, _) => if sub.isNone && !Marks.hasUsual x then some x else none)
-  let st := if isDef then { st with unreadIds := st.unreadIds ++ letters.filter (!st.unreadIds.contains ·) }
-    else if !lasting.isEmpty then { st with unreadIds := st.unreadIds ++ lasting.filter (!st.unreadIds.contains ·) }
+  let st := if isDef then leaveUnread s letters st
+    else if !lasting.isEmpty then
+      { st with unreadIds := st.unreadIds ++ lasting.filter (!st.unreadIds.contains ·), unreadAt := st.unreadAt ++ lasting.map (Elab.everySection, ·) }
     else { st with unreadLocal := st.unreadLocal ++ (letters.map (s.ctx.env, ·)).filter (!st.unreadLocal.contains ·) }
   { st with
     ownMeanings := own ++ st.ownMeanings
