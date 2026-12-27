@@ -36746,8 +36746,14 @@ def compileOne (envs : List (Codes × Nat)) (c : CState) (s : Sentence) : CState
     | some msg => { compileRefused envs c s msg with forced := none }
     | none => r
   let inside : Option Bool := c.insideUnread s
-  let stated : Bool := Natural.has [w!"if", w!"whenever", w!"when", w!"for", w!"every", w!"each", w!"all", w!"any"] (Natural.items s.toks)
-  let r := if inside.any (fun cases => !(cases && stated)) && states r then { compileRefused envs c s Natural.unreadFrontText with forced := none } else r
+  -- (the case has its condition: `\item If $x>1$, then $x^2>1$.`, `\item Suppose that $x>1$. Then $x^2>1$.`)
+  let assumed : Bool := match c.unreadFront with
+    | some (_, around, _, _) => (s.ctx.items[s.ctx.items.length - around.length - 1]?).any fun i => c.st.itemStates.any fun (x : ItemState) =>
+        x.item == i && (c.st.envHyps.length > x.hyps.length || c.st.envBinders.any fun (b : BindInfo) => b.pred.isSome && !x.binders.contains b)
+    | none => false
+  let stated : Bool := assumed || Natural.has [w!"if", w!"whenever", w!"when", w!"for", w!"every", w!"each", w!"all", w!"any"] (Natural.items s.toks)
+  let r := if inside.any (fun cases => !(cases && stated)) && states r then
+      { compileRefused envs c s (if inside == some true then Natural.unreadCasesText else Natural.unreadFrontText) with forced := none } else r
   c.goOn r s (if again.isSome && !r.wasRead then c.said else some (s.ctx.env, s.ctx.items, s'.toks, c.inForce envs s))
 
 /-! ### Commands that the body defines

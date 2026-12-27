@@ -7296,8 +7296,8 @@ def listFront (toks : List PTok) : ListFront :=
     | .ref .label _ | .rbrace | .finish _ | .mclose | .punct 41 => false
     | _ => true
   let closed : Bool := last.any fun p => [Tok.punct 46, .msym 46, .punct 33, .punct 63].contains p.tok
-  if closed && !has ph!"following follows below" is then .apart
-  else if announcesCases is then .cases
+  if announcesCases is then .cases
+  else if closed && !has ph!"following follows below" is then .apart
   else if announcesStatements is then .statements
   else .part closed
 
@@ -7310,6 +7310,9 @@ def beginsApart (toks : List PTok) : Bool := match toks with
 /-- The finding for an item that states something behind such a sentence. -/
 def unreadFrontText : Codes :=
   w!"the sentence in front of this list is not read, and its words do not say that the items are statements: they may be conditions, or a part of what it says. Change that sentence (The following hold:), or end it with a full stop where it says nothing of the list"
+
+def unreadCasesText : Codes :=
+  w!"the sentence in front of this list announces cases, and the item does not say as a condition which case it is about: write the condition (Suppose that $x>1$. Then …), or repeat it in each statement (If $x>1$, then …)"
 
 /-- `in both cases`, `in each of the three cases` at the beginning: how many cases these are (`0`: the words do not say it), and what follows. -/
 def allCasesHere (is : Items) : Option (Nat × Items) := do

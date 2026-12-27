@@ -11121,6 +11121,7 @@ Further forms that the fields use (they are read for any vocabulary):
 | `Any two bases of a finite-dimensional vector space have the same number of elements.`, `Any two groups of order $3$ are isomorphic.` | for every two objects of the noun (of one object of a noun after `of a`, `of an`, bound first), the notion of the one equals that of the other; `are WORDS`: the first is WORDS to (with, from) the second |
 | `Let $f\colon X\to X$ be injective. Then $f$ is surjective.`, `a bijective function $g\colon[0,1]\to[0,1]$` | of a function with a signature: onto its codomain (every point of `X` is a value at a point of `X`); bijective is injective on the domain and onto the codomain |
 | `Then exactly one of the following two assertions holds:` and a list of two statements | one of the two holds and the other does not (also `statements`, `conditions`, `alternatives`, `cases`). An item of such a list, and of `the following are equivalent:`, may be an existence statement (`There exists $x\in A$ with $φ$ and $ψ$.`) |
+| `Assume that at least one of the following holds:` and a list of formulas (also `exactly one`, `at most one`, `none`) | each item is one of the statements that are counted, also an item of two formulas with `and` (`\item $x>1$ and $x<5$;`). An item with a comma, with `or` or with other words is not read here: write it as one formula (`$x>5\lor x<-5$`) |
 | `For all real numbers $a$, $b$ and $c$, …`, `For all sets $A$, $B$ and $C$, …` | a binder for each name, the last after `and`; `all` may be left out before a plural noun with several names (`For real numbers $x$ and $y$, …`, `For positive definite matrices $A$ and $B$, set $D(A,B)\coloneqq…$`) |
 | `Every nonempty set of natural numbers has a least element.`, `a set of integers that is bounded above` (field `realsets`) | sets of natural numbers, of integers and of positive integers; `with a least element` (`has a least element`), `with a greatest element` |
 | `$P(|X-\mathbb{E}X|\ge t)\le\frac{\operatorname{Var}X}{t^2}$`, `\operatorname{Var}(X+Y)=\operatorname{Var}X+\operatorname{Var}Y` (field `randomvariables`) | an expectation or a variance inside a probability is a number, not a function of the outcome; `\operatorname{Var}X` is `\operatorname{Var}(X)` |
@@ -12541,7 +12542,18 @@ These are refused:
 | written | what it may mean | write |
 | --- | --- | --- |
 | `If $A$ or $B$, that is, $C$, then …` | does `$C$` restate `$B$`, or both? | `If $A$ or $B$, that is, if $C$, then …`, or the restated condition first: `If $B$, that is, $C$, or $A$, then …` |
-| `$A$ if $B$, that is, $C$.` | does `$C$` restate the condition, or the whole statement? | `$A$ if $B$, that is, if $C$.`, or a sentence of its own: `$A$ if $B$. That is, $C$.` |
+| `$A$ if $B$, that is, $C$.` | does `$C$` restate the condition, or the whole statement? | `$A$ if $B$, that is, if $C$.`, or a sentence of its own: `$A$ if $B$. That is, if $B$, then $C$.` |
+
+A restatement in a sentence of its own (`That is, …`, `In other words, …`, `Equivalently, …`,
+`Put differently, …`, `This means that …`) has the condition of the sentence before it, if it speaks
+of the same letter. After `Let $x$ be a real number.`:
+
+| written | read as |
+| --- | --- |
+| `If $x>1$, then $x^2>1$. That is, $x^2-1>0$.`, `For all $x>1$ we have $x^2>1$. That is, …`, `We have $x^2>1$ if $x>1$. That is, …` | `If $x>1$, then $x^2>1$. If $x>1$, then $x^2-1>0$.` |
+| `If $x>1$, then $x^2>1$. In other words, if $x^2\le1$, then $x\le1$.` | the condition that the restatement states itself, and no other |
+| `If $x\in A$, then $x\in B$. That is, $A\subseteq B$.` | `$A\subseteq B$`: the restatement does not name `x` |
+| `If $x>1$, then $x^2>1$. That is, $x>1$ or $x\le-1$.`, `$x>1$ implies $x^2>1$. That is, …`, `$x^2>1$ for $x>1$. That is, …` | refused: repeat the condition (`That is, if $x>1$, then …`) |
 
 ### Words that no claim says
 
@@ -13037,6 +13049,7 @@ up to one that has a range or a condition of its own on the same letter:
 | `For every integer $n>1$ we have $n^2>n$, and for every divisor $d$ of $n$ we have $d\le n$.` | the first phrase is about both statements: the second one names `n`, and introduces `d` alone |
 | `If $a>2$, then $a^2>4$, and for $a<0$ we have $a^2>0$.`, `If $a>2$, then $a^2>4$, and $a^2>1$ for every $a>1$.` after `Let $a$ be a real number.` | two statements, each with its own condition or range |
 | `If $a>1$, then $a^2>1$, and if moreover $a<2$, then $a^2<4$.` (`in addition`, `also`, `further`, `if $a<2$ as well`), `If $n$ is even, then $n^2$ is even, and $n^2>9$ if $n>3$.` after `Let $a$ be a real number.`, `Let $n$ be an integer.` | in the second statement both conditions hold |
+| `$f(x)\ge0$ for all $x\in\mathbb{R}$, and $\int_0^1f(x)\,dx=1$.`, `$a_n\ge0$ for all $n\ge1$, and $\lim_{n\to\infty}a_n=0$.`, `$x^2\ge0$ for every $x\in\mathbb{R}$, and there is a real number $x$ with $x^2=2$.` | two statements, also after `if` and `suppose that`. The letter that an integral, a sum, a limit, a supremum, a set or `there is` binds is its own: the range in front says nothing of it |
 | `If $a>2$, then …; if $a<0$, then …`, `For every $a>2$ we have …; for every $a>1$ we have …`, `If $a>2$, then …, while if $a<0$, then …` (`, but if`, `, whereas if`) | two sentences: what stands in front of the first one ends |
 | `For every prime $p$ we have $p\ge2$, and for $p>2$ we have $p\ge3$.` | one more condition: the first phrase says what `p` is, and nothing more |
 | `For every integer $n>2$ we have …, and for every $n>1$ we have …`, `If $a\in B$, then …, and for $a>1$ we have …` | refused: is the second `n` an integer, does `$a\in B$` still hold? Write two sentences, or say all of it again (`and for every integer $n>1$ we have …`) |
@@ -13091,6 +13104,17 @@ item, and the sentences behind the list, begin with what holds in front of the l
 $x>0$. …` and `\item Let $x<0$. …` are two cases, and two items may define the same symbol. A letter
 that only an item introduces is refused in a later item and behind the list: introduce it in front
 of the list. The proof of the result knows the letters of the items that a single item introduces.
+
+If the sentence in front of the list is not read, its items state nothing, because they may be
+conditions (`Suppose that one of the following conditions is satisfied:`) or parts of a definition
+(`A \emph{norm} on $\mathbb{R}^n$ is a function … with the following properties:`). An item that
+would be a claim gets a finding that says so. The items are read where that sentence ends with a
+full stop and does not speak of the list, and where it only announces statements (`We prove the
+following statements:`).
+
+Behind a sentence that announces cases (`We distinguish two cases.`), an item says as a condition
+which case it is about: `\item Suppose that $x>1$. Then $x^2>1$.` or `\item If $x>1$, then $x^2>1$.`
+In `\item $x>1$. Then $x^2>1$.`, the case looks like a claim, and the item is refused.
 
 **Terms of a sequence.** After `Let $(a_n)$ be a sequence of real numbers.`, the words `Let
 $a_0\le1$.` and `…, and let $a_0=1$.` state a condition on the sequence: `Suppose that $a_0\le1$.`

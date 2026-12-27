@@ -271,11 +271,30 @@ def Env.introduced (e : Env) (q : Items) : List Codes :=
   let bs := bound e.settled q
   (lettersIn q).filter fun n => !e.known.contains n || bs.contains n
 
-/-- The letters that a statement names and does not bind, also not in a set (`$A\subseteq\{x\in\mathbb{R}:x>0\}$`). -/
+/-- The letters that the operators of a formula bind. -/
+def bindersOf : Nat → MT → List Codes
+  | 0, _ => []
+  | f + 1, m => (match m with
+    | .int _ _ _ w | .bigop _ w _ _ _ | .limit w _ _ | .image _ w _ => [w]
+    | .mapsto p _ | .setOf p _ _ | .setCond p _ => MT.names 32 p
+    | .quant _ vs _ _ => vs
+    | _ => []) ++ m.children.flatMap (bindersOf f)
+
+/-- The letters that stand in a formula only under an operator that binds them: `k` in `\sum_{k=1}^na_k`, and `t` in `\int_0^1f(t)\,dt`, with the `d` of
+the differential. The condition `if $f\ge0$ and $\int_0^1f(t)\,dt=0$` introduces neither of them. -/
+def boundOnly (ts : List PTok) : List Codes :=
+  let ops : List Codes := [w!"int", w!"sum", w!"prod", w!"lim", w!"limsup", w!"liminf", w!"sup", w!"inf", w!"max", w!"min", w!"bigcup", w!"bigcap", w!"mapsto"]
+  let b := bodyOf ts
+  if !b.any (fun t => match t.tok with | .cmd n => ops.contains n | _ => false) then [] else
+  match (Math.simplify (b.length + 1) b).bind Math.parseFormula with
+  | some m => let own := bindersOf 64 m; (Natural.letters ts).filter fun v => (v == w!"d" || own.contains v) && !standsFree v 64 m
+  | none => []
+
+/-- The letters that a statement names and does not bind, also not in a set (`$A\subseteq\{x\in\mathbb{R}:x>0\}$`), a sum or an integral. -/
 def freeIn (e : Env) (is : Items) : List Codes :=
   let q := quantified e.settled is
   let ls := is.flatMap fun i => match i with
-    | .mt ts => let own := Natural.setLetters ts; (Natural.letters ts).filter (!own.contains ·)
+    | .mt ts => let own := Natural.setLetters ts ++ boundOnly ts; (Natural.letters ts).filter (!own.contains ·)
     | _ => []
   ls.eraseDups.filter (!q.contains ·)
 
@@ -2521,7 +2540,7 @@ def saysAbout (is : Items) : About :=
   let free (i : Item) : List Codes := match i with
     | .mt ts => (match Natural.sequenceLetter ts with
       | some a => [a]
-      | none => (Natural.letters ts).filter fun v => !(Natural.setLetters ts).contains v && !boundUnder v ts)
+      | none => let bound := Natural.setLetters ts ++ boundOnly ts; (Natural.letters ts).filter (!bound.contains ·))
     | _ => []
   let heads (i : Item) : List Codes := match i with | .mt ts => headsOf ts | _ => []
   let rec go : Nat → Items → About

@@ -9977,13 +9977,24 @@ def joinList (cs : List Chunk) : Option (List Chunk) :=
     if items.isEmpty then none else
     -- (a list ends its sentence, or the sentence ends after it)
     if !(tail.isEmpty || isEnd tail) then none else
-    let pre := match pre.reverse with
+    let pre : List Chunk := match pre.reverse with
       | .p 58 :: r => r.reverse
       | _ => pre
-    let pre := match announceWords.find? (fun a => pre.length ≥ a.length &&
+    let pre : List Chunk := match announceWords.find? (fun a => pre.length ≥ a.length &&
         (kw a (pre.drop (pre.length - a.length))).any (·.isEmpty)) with
       | some a => pre.take (pre.length - a.length)
       | none => pre
+    -- (`at least one of the following holds: \item $x>1$ and $x<5$; \item $x<-1$`: an item is one of the statements that are counted, `$(x>1)\land(x<5)$`)
+    let rec one : Nat → List Chunk → Option (List MTok)
+      | 0, _ => none
+      | _ + 1, [.m ts] => some ts
+      | f + 1, .m ts :: .w a :: r =>
+        if a == w!"and" then (one f r).map fun us => [.sym 40] ++ ts ++ [.sym 41, .cmd w!"land", .sym 40] ++ us ++ [.sym 41] else none
+      | _, _ => none
+    let counted : Bool := pre.getLast?.any (fun (c : Chunk) => match c with | .w w => w == w!"of" | _ => false)
+    let whole := items.filterMap fun it => (one (it.length + 1) it).map fun ts => [Chunk.m ts]
+    if counted && whole.length != items.length then none else
+    let items := if counted then whole else items
     let joined := items.foldl (fun acc it => if acc.isEmpty then it else acc ++ [.p 44, .w w!"and"] ++ it) []
     some (pre ++ joined ++ [.p 46])
   | [] => none
