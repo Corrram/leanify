@@ -17434,15 +17434,57 @@ structure RangeWalk where
   /-- Whether a formula introduces its letters here, and whether it did before the range. -/
   opens : Bool := false
   before : Bool := false
+  /-- Whether the phrase introduces several objects by one noun (`real numbers $a$ and $b$`, `$a,b\in\mathbb{R}$`), and whether the range stands in a condition on objects. -/
+  several : Bool := false
+  object : Bool := false
+  /-- How many further ranges of the list get words of their own (`furtherRanges`), and the words. -/
+  each : Nat := 0
+  words : List Codes := []
 
 /-- The walk behind its range or its phrase. -/
 def RangeWalk.leave (w : RangeWalk) : RangeWalk :=
-  if w.inRange then { w with inRange := false, own := [], every := false, limited := false, opens := w.before } else { w with front := false }
+  if w.inRange then { w with inRange := false, own := [], every := false, limited := false, opens := w.before, object := false, each := 0 } else { w with front := false }
+
+/-- The further ranges of a list behind `for all $x>0$`, `and $y>0$` or `, $y>0$ and $z>0$`: what stands before each, their letters, and what follows the last of them.
+`new own ts`: whether `ts` says where new letters lie, none of `own`, that the statement in front of the list names. -/
+def furtherRanges (new : List Codes → List PTok → Bool) : Nat → List Codes → Natural.Items → List (Natural.Items × List Codes) × Natural.Items
+  | 0, _, r => ([], r)
+  | f + 1, own, r =>
+    let sep := r.takeWhile fun i => i.key == [44] || i.isIn [w!"and"]
+    match r.drop sep.length with
+    | .mt ts :: r' =>
+      if sep.isEmpty || !new own ts then ([], r) else
+      let (l, r'') := furtherRanges new f (own ++ rangeNames ts) r'
+      ((sep, rangeNames ts) :: l, r'')
+    | _ => ([], r)
+
+/-- The mark in front of ranges that a comma alone or `, and` joins, with a letter of the second one: `for all $x>0$, $y>0$` in a condition. -/
+def openListMark : Codes := w!"@openlist"
+
+/-- The finding for such ranges, about the letter `v`. -/
+def openListText (v : Codes) : Codes :=
+  w!"behind the comma, nothing says whether the condition is meant for every $" ++ v ++ w!"$ or for one $" ++ v ++
+    w!"$: join the ranges by `and` without the comma (for all $x>0$ and $y>0$), or introduce $" ++ v ++ w!"$ before the sentence (Let $" ++ v ++ w!"$ be …)"
+
+/-- What a further range of a list repeats of the first one, whose words stand in `prev`, the last one first: `all` in `for all $x>0$ and $y>0$`, `all integers` in
+`for all integers $x>0$, $y>0$ and $z>0$`. Nothing for words that say more than of what kind the objects are (`for all sufficiently large $n\ge1$`). -/
+def rangeWords (prev : Natural.Items) : Option (List Codes) :=
+  let words := prev.takeWhile fun i => !i.isIn [w!"all", w!"every", w!"each", w!"any"]
+  let more : List Codes := [w!"for", w!"sufficiently", w!"large", w!"small", w!"but", w!"finitely", w!"infinitely", w!"many", w!"almost", w!"distinct", w!"different", w!"two",
+    w!"pairs", w!"of", w!"in", w!"on", w!"and", w!"or", w!"with", w!"such", w!"that"]
+  if words.length == prev.length || words.any (fun i => i.isM || i.isIn more || i.key.length < 2) then none else
+  let noun := words.reverse.map (·.key)
+  let plural := noun.getLast?.all fun w => w.getLast? == some 115
+  some ((if plural then w!"all" else w!"every") :: noun)
 
 /-- The pieces of a sentence with a mark at each formula behind `and` that is a condition of its own (see above). `definition`: the first condition says what a word
 means; `lets`: the sentence begins with `let`; `inForce v stated`: `v` is a letter of the text, where the formula `stated` stands before the range; `term`:
-a term of a sequence. -/
-def walkRanges (definition lets : Bool) (inForce : Codes → List PTok → Bool) (term : Codes → Bool) :
+a term of a sequence. `supposes`: the sentence begins with `let`, `suppose` or `assume`, and claims nothing.
+
+In a condition, the ranges of a list get words of their own where a form could take one of them for a further condition, whose letter would be one number:
+`real numbers $a$ and $b$ with $ax\le b+y$ for all $x>0$ and $y>0$` is read as `… for all $x>0$ and all $y>0$`, and so is every list of three ranges. Two ranges
+with a comma between them are a finding (`openListText`). -/
+def walkRanges (definition lets supposes : Bool) (inForce : Codes → List PTok → Bool) (term : Codes → Bool) :
     RangeWalk → Natural.Items → List (Natural.Item × Stand) → Natural.Items
   | _, _, [] => []
   | w, prev, (i, s) :: rest =>
@@ -17450,7 +17492,7 @@ def walkRanges (definition lets : Bool) (inForce : Codes → List PTok → Bool)
     let last (ws : List Codes) : Bool := prev.head?.any (·.isIn ws)
     let namesOf (ts : List PTok) : List Codes := if Natural.isStatement ts then rangeNames ts else Natural.introduces { avoid := [] } ts
     let old (v : Codes) : Bool := !w.own.contains v && (term v || w.said.contains v || inForce v w.stated)
-    let go (w : RangeWalk) : Natural.Items := walkRanges definition lets inForce term w (i :: prev) rest
+    let go (w : RangeWalk) : Natural.Items := walkRanges definition lets supposes inForce term w (i :: prev) rest
     match i with
     | .mt ts0 =>
       let ts := withoutParens ts0
@@ -17459,9 +17501,10 @@ def walkRanges (definition lets : Bool) (inForce : Codes → List PTok → Bool)
       let joined := last [w!"and", w!"or"]
       let joinedLet := joined || (last [w!"let"] && (prev[1]?).any (·.key == w!"and"))
       let member := (Natural.relsOf ts).contains (.cmd w!"in")
-      if states && w.inRange && joined then
+      if w.each > 0 then Natural.say i.pos w.words ++ i :: go { w with own := w.own ++ names, each := w.each - 1 }
+      else if states && w.inRange && joined then
         if names.any old then
-          let object := s == .noun || (definition && s != .claim)
+          let object := s == .noun || w.object || (definition && s != .claim)
           -- (`$x=2k$ for some integer $k$ and $y>0$`: the statement does not name `y`, or it is about `x` first)
           let subject : Option Codes := match partsAt Flex.isRelTok (Natural.bodyOf w.stated) with
             | l :: _ :: _ => Natural.single (Flex.formulaOf 0 l)
@@ -17471,8 +17514,33 @@ def walkRanges (definition lets : Bool) (inForce : Codes → List PTok → Bool)
           (if clear then .mt (alsoMarked ts0) else i) :: go w.leave
         else i :: go (if names.isEmpty then w.leave else { w with own := w.own ++ names })
       else if states && !w.inRange && names.any term && ((lets && joinedLet && !member) || (w.front && joined)) then .mt (alsoMarked ts0) :: go w
-      else if w.inRange then i :: go (if states && w.limited then w else { w with own := w.own ++ names })
-      else i :: go { w with said := if states && !w.opens then w.said else w.said ++ names, stated := ts }
+      else if w.inRange then
+        let w' := if states && w.limited then w else { w with own := w.own ++ names }
+        if !w.every || w.limited || !w.own.isEmpty || names.isEmpty || s == .claim then i :: go w' else
+        match rangeWords prev with
+        | none => i :: go w'
+        | some words =>
+        let stated := Natural.lettersIn [.mt w.stated]
+        let new (own : List Codes) (ts : List PTok) : Bool := Natural.isStatement ts && !(rangeNames ts).isEmpty && (rangeNames ts).all fun v =>
+          !own.contains v && !term v && !w.said.contains v && !inForce v w.stated && stated.contains (v.takeWhile (· != 95))
+        let (further, after) := furtherRanges new (next.length + 1) names next
+        let commas := further.any fun x => Natural.has [[44]] x.1
+        let closed := further.length ≥ 2 && further.getLast?.any fun x => Natural.has [w!"and"] x.1
+        -- (behind a comma, `If $x\le y+z$ for all $z>0$, $x\le y$.` claims something)
+        let inside := s == .assumed || supposes || Natural.has [w!"then"] after || after.head?.any (·.isIn [w!"we"]) || (s == .noun && after.isEmpty)
+        if commas && !closed && inside && after.head?.all (fun a => a.key == [44] || a.isIn [w!"and", w!"then", w!"we"]) then
+          Natural.say i.pos [openListMark ++ ((further.head?.bind (·.2.head?)).getD [])] ++ i :: go w'
+        else
+        let object := s == .noun || Natural.has [w!"satisfy", w!"satisfies"] prev
+        -- (`for all integers $n>0$ and $m>0$`: the forms read the noun for both)
+        let each := if commas then closed && inside else (object && w.several && words.length == 1) || further.length ≥ 2
+        i :: go { w' with each := if each then further.length else 0, words }
+      else
+        -- (`$a,b$`, `$f,g\colon A\to B$`, `$a$ and $b$`)
+        let list := (partsAt (· == .msym 44) ((Natural.bodyOf ts).takeWhile fun t => !Flex.isRelTok t.tok && t.tok != .cmd w!"colon" && t.tok != .msym 58)).length ≥ 2
+        let object := !(states && !w.opens) || next.head?.any (·.isIn [w!"satisfy", w!"satisfies", w!"are"])
+        let several := object && (names.length ≥ 2 || list || (!names.isEmpty && last [w!"and", [44]] && (prev[1]?).any (·.isM)))
+        i :: go { w with said := if states && !w.opens then w.said else w.said ++ names, stated := ts, several := w.several || several }
     | _ =>
       let k := i.key
       if k == w!"for" then
@@ -17482,13 +17550,14 @@ def walkRanges (definition lets : Bool) (inForce : Codes → List PTok → Bool)
         if w.inRange then i :: go { w with every := w.every || every, limited := false } else
         let behind := !(prev.isEmpty || last [[44], [59], [58], w!"that", w!"then", w!"if", w!"iff", w!"and", w!"or", w!"but", w!"have", w!"when", w!"whenever", w!"while",
           w!"whereas", w!"so", w!"hence", w!"thus", w!"therefore", w!"also", w!"moreover", w!"suppose", w!"assume", w!"only"])
-        if behind then i :: go { w with inRange := true, own := [], every, limited := false, before := w.opens, front := false }
+        if behind then i :: go { w with inRange := true, own := [], every, limited := false, before := w.opens, front := false, object := s == .noun, each := 0 }
         else i :: go { w with front := true, opens := true }
       else if k == [44] then
         -- (`for all $x\in A$, $y\in B$ and …`)
-        let goesOn : Bool := w.inRange && match next with
+        let goesOn : Bool := w.inRange && (w.each > 0 || match next with
           | .mt ts :: r => !(namesOf ts).isEmpty && !(namesOf ts).any old && !r.head?.any (·.isIn Natural.verbWords)
-          | _ => false
+          | a :: .mt ts :: r => a.isIn [w!"all", w!"every", w!"each", w!"any"] && !(namesOf ts).isEmpty && !(namesOf ts).any old && !r.head?.any (·.isIn Natural.verbWords)
+          | _ => false)
         i :: go (if goesOn then w else w.leave)
       else if [w!"and", w!"or"].contains k then i :: go w
       else if [w!"with", w!"such", w!"satisfying", w!"where", w!"which", w!"that", w!"whose", w!"having"].contains k then
@@ -17498,7 +17567,7 @@ def walkRanges (definition lets : Bool) (inForce : Codes → List PTok → Bool)
       else if k == w!"there" then i :: go { w.leave with opens := true }
       else if Natural.verbWords.contains k && k != w!"is" && k != w!"are" then i :: go (if w.limited then w else { w.leave with opens := false })
       else if w.inRange then i :: go (if [w!"is", w!"are"].contains k && !w.limited then w.leave else w)
-      else i :: go { w with opens := true }
+      else i :: go { w with opens := true, several := w.several && !(k == w!"let") }
 
 /-- `Let $(a_n)$ be a sequence of real numbers, and let $a_0\ge1$.`: the marked formula says something of what stands before it, `… such that $a_0\ge1$`, or goes
 on with the condition there, `… with $a_n\ge0$ for all $n$ and $a_0\ge1$`. -/
@@ -17521,7 +17590,7 @@ that …`. `fresh`: the letters that only the running text has introduced. -/
 def conditionsBehindRange (definition : Bool) (sc : Scope) (fresh : List Codes) (written : List (Codes × Codes × Option Nat)) (toks : List PTok) : M (List PTok) := do
   let body := Flex.sentenceBody toks
   let is := Natural.items body
-  if !Natural.has [w!"and", w!"or", w!"let"] is then return toks
+  if !Natural.has [w!"and", w!"or", w!"let", [44]] is then return toks
   -- (`Let $(a_n)$ be defined by $a_0=1$ and $a_n=2a_{n-1}$ for $n\ge1$.`: the equations make the sequence, and none of them is a condition on it)
   if (Natural.definingEquations is).any fun (_, more) => !Natural.has [w!"and", w!"or", w!"let"] more then return toks
   let st ← get
@@ -17543,9 +17612,33 @@ def conditionsBehindRange (definition : Bool) (sc : Scope) (fresh : List Codes) 
           | j => j.isIn [[44], w!"and"]) then Natural.say i.pos [w!"suppose", w!"that"] ++ r
       else is
     | [] => is
-  let out := walkRanges (definition && !supposes) lets inForce term {} [] (is.zip (standings definition is))
+  let out := walkRanges (definition && !supposes) lets supposes inForce term {} [] (is.zip (standings definition is))
+  if let some v := out.findSome? fun i => if openListMark.isPrefixOf i.key then some (i.key.drop openListMark.length) else none then fail E.final (openListText v)
   let out := if lets && Natural.has [w!"let"] (out.take 1) then termsAfterLet out else out
   pure (Natural.flat out ++ toks.drop body.length)
+
+/-- The finding for `there is $s$ such that for every $t>s$ there is $u>t$ such that $A$ and such that $B$`, where `B` names no object that stands before the last
+`such that` in front of it (`$u$`): the text does not say of which object it is meant. -/
+def secondSuchThat (toks : List PTok) : Option Codes :=
+  let is := Natural.items (Flex.sentenceBody toks)
+  let namesOf (ts : List PTok) : List Codes := if Natural.isStatement ts then rangeNames ts else Natural.introduces { avoid := [] } ts
+  let opens : List Codes := [w!"there", w!"such", w!"that", w!"let", w!"for", w!"every", w!"all", w!"each", w!"some", w!"any", w!"if", w!"then", w!"suppose", w!"assume",
+    w!"we", w!"have"]
+  -- (`before`: what stands before the place, last piece first; `plain`: how often `such that` was said there, and the letters of the last object)
+  let rec go : Natural.Items → Natural.Items → Nat × List Codes → Option Codes
+    | _, [], _ => none
+    | before, i :: r, (n, vs) =>
+      if !(i.key == w!"such" && r.head?.any (·.key == w!"that")) then go (i :: before) r (n, vs) else
+      let before' := if before.head?.any (·.key == w!"also") then before.drop 1 else before
+      if before'.head?.any (·.key == w!"and") then
+        let said := Natural.lettersIn r
+        if n ≥ 2 && !vs.any said.contains then
+          some w!"`and such that` can be said of either object here, and the condition behind it does not name the last one: join the conditions on one object by `and`, or say the condition in a sentence of its own"
+        else go (i :: before) r (n, vs)
+      else
+        let phrase := before.takeWhile fun j => !j.isIn opens
+        go (i :: before) r (n + 1, phrase.flatMap fun j => match j with | .mt ts => namesOf (withoutParens ts) | _ => [])
+  go [] is (0, [])
 
 /-! ### Words behind `of a NOUN`
 
@@ -33689,11 +33782,12 @@ def compileAttempt (useFixed : Bool) (envs : List (Codes × Nat)) (c : CState) (
       (asWritten, { st0 with pendingFinding := some msg }, (List.range is.length).any fun k => (is[k]?).any (·.isM) && (Compile.saidOfValues (is.drop (k + 1))).1)
     | .error _ => (asWritten, st0, false)
   -- (`$n=k^2$ for some integer $k$ and $n>5$` about a letter `n` in force)
-  let asWritten := if made || !(asWritten.any fun t => t.tok == .word w!"for" || t.tok == .word w!"let" || t.tok == .word w!"Let") then asWritten else
+  let (asWritten, st0) := if made || !(asWritten.any fun t => t.tok == .word w!"for" || t.tok == .word w!"let" || t.tok == .word w!"Let") then (asWritten, st0) else
     let fresh := if s.ctx.kind == .text then [] else ((st0.fixedAt s.ctx.sec).map fun (b : BindInfo) => b.name).filter fun v => !st0.envBinders.any (·.name == v)
     match ((Compile.conditionsBehindRange (defining || s.ctx.kind == .text) scText fresh written asWritten).run.run st0).1 with
-    | .ok ts => ts
-    | .error _ => asWritten
+    | .ok ts => (ts, st0)
+    | .error (e : Err) => (asWritten, if e.code == E.final && st0.pendingFinding.isNone then { st0 with pendingFinding := some e.detail } else st0)
+  let st0 := if made || st0.pendingFinding.isSome then st0 else { st0 with pendingFinding := Compile.secondSuchThat asWritten }
   -- (`$f(x)>0$ for $x>0$, $x\ne1$ and $x<2$`: conditions on one letter; `$f(x)>0$ for $x>0$ and $x^2<1$`: one more condition, or a second statement?)
   let (asWritten, st0) := if made || st0.pendingFinding.isSome || !(asWritten.any fun t => t.tok == .word w!"for") then (asWritten, st0) else
     let body := Flex.sentenceBody asWritten
