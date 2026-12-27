@@ -12331,6 +12331,7 @@ These are refused:
 | `$f$ is positive and decreasing on $(0,\infty)$`, `$f$ is neither increasing nor decreasing on $[-1,1]$`, `$f$ is continuous and differentiable at $0$` | each of the two on this set, or at this point |
 | `Let $f\colon\mathbb{R}\to\mathbb{R}$ be positive, continuous and decreasing on $[1,\infty)$.`, `a function that is continuous and positive on $[0,1]$` | the same |
 | `$f$ is positive on $[0,1]$ and decreasing on $[1,2]$` | each word with its own range |
+| `$f$ is continuous but not differentiable at $0$` (`and not`) | the point is about the denied word alone: `$f$ is continuous, and $f$ is not differentiable at $0$.` |
 
 These are refused:
 
