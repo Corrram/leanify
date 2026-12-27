@@ -986,6 +986,12 @@ srcDir = "tests"
 globs = ["NaturalUnread.+"]
 
 [[lean_lib]]
+# The items of a list behind a sentence that is not read: conditions, parts of a definition, cases, statements.
+name = "NaturalListFronts"
+srcDir = "tests"
+globs = ["NaturalListFronts.+"]
+
+[[lean_lib]]
 # The object of a kind, clauses behind a new object, classes with two descriptions, products of ideals, numerals of a ring.
 name = "NaturalDescribed"
 srcDir = "tests"
