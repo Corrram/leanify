@@ -398,31 +398,43 @@ partial def partsText (ps : List NamePart) : String := String.join <| ps.map fun
   | .group b => partsText b
   | .command c as => c ++ String.join (as.map fun a => "{" ++ partsText a ++ "}")
 
-/-- Whether a sign beside the sum `s+t` takes one of its terms away: `s+t\cdot u`. -/
-partial def takenApart (s t : String) (ps : List NamePart) : Bool :=
+/-- Whether a sign beside the sum `s+t` or the product `s\,t` takes one of its terms away: `s+t\cdot u`, `s\,t^{-1}`. -/
+partial def takenApart (op s t : String) (ps : List NamePart) : Bool :=
   here none ps || ps.any fun p => match p with
-    | .script _ _ b => takenApart s t b
-    | .command _ as => as.any (takenApart s t)
+    -- (`C^{\ast s\,t}`: the sign says what the script is)
+    | .script _ _ (.sign x :: b) => takenApart op s t (if op == "+" || (operatorStrength x).isNone then .sign x :: b else b)
+    | .script _ _ b => takenApart op s t b
+    | .command _ as => as.any (takenApart op s t)
     | _ => false
 where
   here (before : Option NamePart) : List NamePart → Bool
     -- (the sign after `\left` opens, also in `\left]s,t\right[`)
     | .sign "\\left" :: .sign _ :: r => here (some (.sign "(")) r
-    | .sign a :: .sign "+" :: .sign b :: r =>
-      if a == s && b == t then !(before.all left && r.head?.all right)
-      else here (some (.sign a)) (.sign "+" :: .sign b :: r)
+    | .sign a :: .sign o :: .sign b :: r =>
+      if a == s && o == op && b == t then !(before.all left && r.head?.all right)
+      else here (some (.sign a)) (.sign o :: .sign b :: r)
     -- (the script of a sign is part of the sign: `\le_v`)
-    | .script m f b :: r => here (if before.any between then before else some (.script m f b)) r
+    | .script m f b :: r => here (if before.any (fun p => between p || big p) then before else some (.script m f b)) r
     | p :: r => here (some p) r
     | [] => false
+  big (p : NamePart) : Bool := p matches .sign "\\sum" | .sign "\\prod"
   between : NamePart → Bool
     | .sign x => relationSigns.contains x || [",", ";", ":", "|", "\\|", "\\colon", "+", "\\bigm", "\\mid"].contains x
     | .command c _ => relationCommand c
     | _ => false
   left (p : NamePart) : Bool :=
-    between p || match p with | .sign x => openingSigns.contains x || ["\\bigl", "\\Bigl"].contains x | _ => false
+    between p || match p with
+      | .sign x => openingSigns.contains x || ["\\bigl", "\\Bigl"].contains x || (op != "+" && (x == "-" || big p))
+      | _ => false
   right (p : NamePart) : Bool :=
-    between p || match p with | .sign x => closingSigns.contains x || ["-", "\\bigr", "\\Bigr", "\\right"].contains x | _ => false
+    between p || match p with
+      | .sign x => closingSigns.contains x || ["-", "\\bigr", "\\Bigr", "\\right"].contains x || (op != "+" && ["\\,", "\\cdot"].contains x)
+      | _ => false
+
+/-- Whether what is said with all arguments of a constant of this type is a statement. -/
+def statement : Ty → Bool
+  | .fn _ b => statement b
+  | t => t == .prop
 
 /-- The parameters of a type in the order in which they occur. -/
 def parOrder (acc : List Nat) : Ty → List Nat
@@ -522,7 +534,8 @@ def apart : List (List String) :=
 /-- `glossary --names`: the author compares the reading with the text, and a constant is in
 it by its printed name. So every constant is printed here with signs as arguments. The exit
 status is 1 if the reading leaves out an argument, or a type that no argument shows; if a
-sign beside an argument takes a sum apart; or if two notions with arguments of the same
+sign beside an argument takes a sum or a product apart; if a power of the constant, or a sum
+that begins with it, reads as something else; or if two notions with arguments of the same
 types have the same reading. -/
 def checkNames : IO UInt32 := do
   let gs : PrintNames := { name := fun _ => "?" }
@@ -547,9 +560,9 @@ def checkNames : IO UInt32 := do
       let id := s!"{cs.lean i}|{cs.name i}|{types}"
       if done.contains id then continue
       done := done.insert id
-      let read (tys : List Ty) (as : List Tm) : String :=
-        (as.foldl Tm.app (if np == 0 then .const i else .constAt i tys)).texCore { cs with several := [i] } gs
-          ((List.range (n + 1)).map argSign)
+      let term (tys : List Ty) (as : List Tm) : Tm := as.foldl Tm.app (if np == 0 then .const i else .constAt i tys)
+      let print (t : Tm) : String := t.texCore { cs with several := [i] } gs ((List.range (n + 1)).map argSign)
+      let read (tys : List Ty) (as : List Tm) : String := print (term tys as)
       let as := (List.range n).map Tm.loc
       let r := read tys as
       let mut faults : List String := []
@@ -557,9 +570,20 @@ def checkNames : IO UInt32 := do
         faults := faults ++ ["has a sign of the vocabulary"]
       for k in List.range n do
         if (r.splitOn (argSign k)).length < 2 then faults := faults ++ [s!"leaves out argument {k + 1}"]
-        let sum := read tys (as.set k (.add (.loc k) (.loc n)))
-        if takenApart (argSign k) (argSign n) (shownParts (nameParts sum)) then
-          faults := faults ++ [s!"takes a sum as argument {k + 1} apart, {sum}"]
+        for (op, w, a) in [("+", "sum", Tm.add (.loc k) (.loc n)), ("\\,", "product", .mul (.loc k) (.loc n))] do
+          let with_ := read tys (as.set k a)
+          if takenApart op (argSign k) (argSign n) (shownParts (nameParts with_)) then
+            faults := faults ++ [s!"takes a {w} as argument {k + 1} apart, {with_}"]
+      -- (a statement has no powers)
+      unless statement t do
+        let outer (t : Tm) : List NamePart := outerSigns (shownParts (nameParts (print t)))
+        let square := Tm.powNat (term tys as) 2
+        if (outer square).length > 1 then faults := faults ++ [s!"has no parentheses in a power, {print square}"]
+        let sum := Tm.add (term tys as) (.loc n)
+        let goesOn := match outer sum with
+          | .sign x :: p :: r => (x == "\\sum" || x == "\\prod") && (p :: r).any (· matches .sign "+") && !(p matches .sign "+")
+          | _ => false
+        if goesOn then faults := faults ++ [s!"has no parentheses in front of a sum, {print sum}"]
       for j in List.range np do
         if !shown.contains j && read (tys.set j (.tvar np)) as == r then
           faults := faults ++ [s!"leaves out the type {leanTy V (.par j)}"]
