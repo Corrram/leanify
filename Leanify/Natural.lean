@@ -4767,8 +4767,12 @@ def called (is : Items) : List (Codes × List Codes) :=
               (singles (formulaOf 0 l)).getD []
             else []
           | none => []
+        -- (`$d=\gcd(a,b)$`, `$\sigma^2\coloneqq\operatorname{Var}(X)$`: the letter has the names of the operator)
+        let value : List (List Codes) := match splitTop (fun t => t == .msym 61 || t == .cmd w!"coloneqq") (bodyOf ts) with
+          | some (_, _, d) => (((Math.simplify (4 * d.length + 16) d).bind Math.parseFormula).map Grammar.operatorNames).getD []
+          | none => []
         (if new && !(names ws).isEmpty then [(v, names ws)] else []) ++ (if (names ws').isEmpty then [] else [(v, names ws')]) ++
-          natural.map (·, [w!"natural", w!"number"])
+          natural.map (·, [w!"natural", w!"number"]) ++ value.map (v, ·)
     | _ => []
 
 /-- The letters of `$x$`, `$x,y$`, `$x$ and $y$`, `$x$, $y$ and $z$` at the front, with commas between them, and what follows. -/
