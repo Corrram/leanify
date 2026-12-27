@@ -2159,6 +2159,181 @@ Let $a$ be a real number. We write $s(x)$ for $x+a$.
 \begin{theorem}We have $f(1)=1$.\end{theorem}
 ! $z$ is defined before
 
+# Every range of a condition
+
+Let $a,b\in\mathbb{R}$ with $ax\le b+y$ for all $x>0$ and $y>0$. Then $a\le0$.
+= Let $a,b\in\mathbb{R}$ with $ax\le b+y$ for all $x,y>0$. Then $a\le0$.
+
+Let $a\in\mathbb{R}$ with $ax\le y$ for all $x>0$ and $y>0$. Then $a\le0$.
+= Let $a\in\mathbb{R}$ with $ax\le y$ for all $x,y>0$. Then $a\le0$.
+
+Let $A$ and $B$ be nonempty sets of real numbers with $a\le b$ for all $a\in A$ and $b\in B$. Then $\sup A\le\inf B$.
+= Let $A$ and $B$ be nonempty sets of real numbers. Suppose that $a\le b$ for all $a\in A$ and all $b\in B$. Then $\sup A\le\inf B$.
+
+If $a$ and $b$ are real numbers such that $ax\le b+y$ for all $x>0$ and $y>0$, then $a\le0$.
+= If $a$ and $b$ are real numbers such that $ax\le b+y$ for all $x,y>0$, then $a\le0$.
+
+Suppose that $a$ and $b$ are real numbers with $ax\le b+y$ for every $x>0$ and $y>0$. Then $a\le0$.
+= Suppose that $a$ and $b$ are real numbers with $ax\le b+y$ for all $x,y>0$. Then $a\le0$.
+
+Let $a,b\in\mathbb{R}$ satisfy $ax\le b+y$ for all $x>0$ and $y>0$. Then $a\le0$.
+= Let $a,b\in\mathbb{R}$ satisfy $ax\le b+y$ for all $x,y>0$. Then $a\le0$.
+
+There are real numbers $a$ and $b$ with $ax\le b+y$ for all $x>0$ and $y>0$.
+= There are real numbers $a$ and $b$ with $ax\le b+y$ for all $x,y>0$.
+
+Let $f,g\colon\mathbb{R}\to\mathbb{R}$ be functions with $|f(x)-g(x)|<\varepsilon$ for all $x\in\mathbb{R}$ and $\varepsilon>0$. Then $f=g$.
+= Let $f,g\colon\mathbb{R}\to\mathbb{R}$ be functions. Suppose that $|f(x)-g(x)|<\varepsilon$ for all $x\in\mathbb{R}$ and all $\varepsilon>0$. Then $f=g$.
+
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function with $f(x+y)=f(x)+f(y)$ and $f(cx)=cf(x)$ for all $x,y\in\mathbb{R}$ and $c>0$. Then $f(0)=0$.
+= Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Suppose that $f(x+y)=f(x)+f(y)$ and $f(cx)=cf(x)$ for all $x,y\in\mathbb{R}$ and all $c>0$. Then $f(0)=0$.
+
+Let $(a_n)$ and $(b_n)$ be sequences of real numbers with $|a_n-b_n|<\varepsilon$ for all $n\ge1$ and $\varepsilon>0$. Then $a_1=b_1$.
+= Let $(a_n)$ and $(b_n)$ be sequences of real numbers. Suppose that $|a_n-b_n|<\varepsilon$ for all $n\ge1$ and all $\varepsilon>0$. Then $a_1=b_1$.
+
+Let $K$ and $L$ be sets of real numbers, and let $\delta>0$ with $|x-y|\ge\delta$ for all $x\in K$ and $y\in L$. Then $K\cap L=\emptyset$.
+= Let $K$ and $L$ be sets of real numbers, and let $\delta>0$. Suppose that $|x-y|\ge\delta$ for all $x\in K$ and all $y\in L$. Then $K\cap L=\emptyset$.
+
+Let $a$ and $b$ be real numbers with $ax\le b+y+z$ for all $x>0$, $y>0$ and $z>0$. Then $a\le0$.
+= Let $a$ and $b$ be real numbers with $ax\le b+y+z$ for all $x>0$, all $y>0$ and all $z>0$. Then $a\le0$.
+
+Let $a$ be a real number with $ax\le y+z$ for all $x>0$ and $y>0$ and $z>0$. Then $a\le0$.
+= Let $a$ be a real number with $ax\le y+z$ for all $x,y,z>0$. Then $a\le0$.
+
+Let $a$ and $b$ be real numbers with $an\le b+m+k$ for all integers $n>0$, $m>0$ and $k>0$. Then $a\le0$.
+= Let $a$ and $b$ be real numbers with $an\le b+m+k$ for all integers $n>0$, all integers $m>0$ and all integers $k>0$. Then $a\le0$.
+
+Let $a$ and $b$ be real numbers with $ax\le b+y$ for all $x>0$ and $y>0$ and $b>0$. Then $a\le0$.
+= Let $a$ and $b$ be real numbers with $ax\le b+y$ for all $x,y>0$. Suppose that $b>0$. Then $a\le0$.
+
+Let $a$ and $b$ be real numbers with $ax\le b+y$ for all $x>0$, $y>0$. Then $a\le0$.
+! nothing says whether the condition is meant for every $y$ or for one $y$
+
+Let $(a_n)$ be a sequence of real numbers with $a_n\le M$ for all $n\ge1$, $M>0$. Then $a_1\le1$.
+! nothing says whether the condition is meant for every $M$ or for one $M$
+
+Let $(a_n)$ be a sequence of real numbers with $a_n\le M$ for all $n\ge1$, and $M>0$. Then $a_1\le1$.
+! nothing says whether the condition is meant for every $M$ or for one $M$
+
+# Two times such that
+
+There is a real number $s$ such that $s>1$ and such that $t^2>4$ for every $t>s$.
+= There is a real number $s$ such that $s>1$ and $t^2>4$ for every $t>s$.
+
+There is an integer $N$ such that $N>5$ and such that $n>0$ for all $n\ge N$.
+= There is an integer $N$ such that $N>5$ and $n>0$ for all $n\ge N$.
+
+Let $A$ be a nonempty set of real numbers that is bounded above. Then there is a unique real number $s$ such that $a\le s$ for all $a\in A$ and such that for every $t<s$ there is a $b\in A$ with $b>t$.
+= Let $A$ be a nonempty set of real numbers that is bounded above. Then there is a unique real number $s$ such that $a\le s$ for all $a\in A$ and for every $t<s$ there is a $b\in A$ with $b>t$.
+
+There is no real number $s$ such that $s>1$ and such that $s<9$.
+= There is no real number $s$ such that $s>1$ and $s<9$.
+
+There are infinitely many integers $n$ such that $n>1$ and such that $n^2>4$.
+= There are infinitely many integers $n$ such that $n>1$ and $n^2>4$.
+
+There is a real number $s$ such that $t>1$ for every $t>s$ and such that $t<9$.
+! and none reads it with "and such that $…$"
+
+There is a real number $s$ such that $t^2>4$ for every real number $t$ such that $t>s$ and such that $s<9$.
+! can be said of either object
+
+# A member of a family with a compound index
+
+For $c>0$, let $f_c(x)=cx+1$. \begin{theorem}Let $c>0$. Then $f_{2c}$ is positive.\end{theorem}
+= For $c>0$, let $f_c(x)=cx+1$. \begin{theorem}Let $c>0$. Then $f_{2c}$ is positive on $\mathbb{R}$.\end{theorem}
+
+For $c>0$, let $f_c(x)=cx+1$. \begin{theorem}Let $c>0$. Then $f_{2c}\ge f_c$.\end{theorem}
+= For $c>0$, let $f_c(x)=cx+1$. \begin{theorem}Let $c>0$. Then $f_{2c}(x)\ge f_c(x)$ for every real number $x$.\end{theorem}
+
+For $c>0$, let $f_c(x)=cx+1$. \begin{theorem}Let $c>0$. Then $f_{2c}$ has no zero.\end{theorem}
+= For $c>0$, let $f_c(x)=cx+1$. \begin{theorem}Let $c>0$. Then there is no real number $x$ with $f_{2c}(x)=0$.\end{theorem}
+
+For $c>0$, let $f_c(x)=cx+1$. \begin{theorem}Let $c>0$. Suppose that $f_{2c}\ge0$. Then $c=5$.\end{theorem}
+= For $c>0$, let $f_c(x)=cx+1$. \begin{theorem}Let $c>0$. Suppose that $f_{2c}(x)\ge0$ for every real number $x$. Then $c=5$.\end{theorem}
+
+For $n\ge1$ and $x\in[0,1]$, let $f_n(x)=x^n$. \begin{theorem}Let $n\ge1$ be an integer. Then $f_{n+1}\le f_n$.\end{theorem}
+= For $n\ge1$ and $x\in[0,1]$, let $f_n(x)=x^n$. \begin{theorem}Let $n\ge1$ be an integer. Then $f_{n+1}(x)\le f_n(x)$ for every $x\in[0,1]$.\end{theorem}
+
+For $n\ge1$ and $x\in[0,1]$, let $f_n(x)=x^n$. \begin{theorem}Let $n\ge1$ be an integer. Then $f_{n+1}$ is increasing.\end{theorem}
+= For $n\ge1$ and $x\in[0,1]$, let $f_n(x)=x^n$. \begin{theorem}Let $n\ge1$ be an integer. Then $f_{n+1}$ is increasing on $[0,1]$.\end{theorem}
+
+For $w\in(0,1)$, let $\varphi_w\colon[0,1]\to\mathbb{R}$ be given by $\varphi_w(x)=x-w$. \begin{theorem}Let $w\in(0,1)$. Then $\varphi_{1-w}$ is nonnegative.\end{theorem}
+= For $w\in(0,1)$, let $\varphi_w\colon[0,1]\to\mathbb{R}$ be given by $\varphi_w(x)=x-w$. \begin{theorem}Let $w\in(0,1)$. Then $\varphi_{1-w}$ is nonnegative on $[0,1]$.\end{theorem}
+
+Let $f_n\colon[0,1]\to\mathbb{R}$ be a function for every integer $n\ge1$. Suppose that $f_n\ge0$ for every integer $n\ge1$. Then $f_1(0)=3$.
+= Let $f_n\colon[0,1]\to\mathbb{R}$ be a function for every integer $n\ge1$. Suppose that $f_n(x)\ge0$ for every integer $n\ge1$ and every $x\in[0,1]$. Then $f_1(0)=3$.
+
+Let $f_n\colon[0,1]\to\mathbb{R}$ be a function for every integer $n\ge1$. Then $f_2\le f_1$.
+= Let $f_n\colon[0,1]\to\mathbb{R}$ be a function for every integer $n\ge1$. Then $f_2(x)\le f_1(x)$ for every $x\in[0,1]$.
+
+Let $f_n\colon[0,n]\to\mathbb{R}$ be a function for every integer $n\ge1$. Then $f_n$ is positive for every integer $n\ge1$.
+= Let $f_n\colon[0,n]\to\mathbb{R}$ be a function for every integer $n\ge1$. Then $f_n$ is positive on $[0,n]$ for every integer $n\ge1$.
+
+Let $f_n\colon[0,n]\to\mathbb{R}$ be a function for every integer $n\ge1$. Then $f_{n+1}\ge0$ for every integer $n\ge1$.
+! the domain of a member of $f$ depends on its index
+
+# The range at the end of a display about every number
+
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. If for all real numbers $x$ and $y$ we have \[ f(x)<f(y),\qquad x<y, \] then $f(1)=5$.
+= Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. If $f(x)<f(y)$ for all real numbers $x$ and $y$ with $x<y$, then $f(1)=5$.
+
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Then $f(1)=5$ if for all real numbers $x$ and $y$ we have \[ f(x)<f(y),\qquad x<y. \]
+= Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. If $f(x)<f(y)$ for all real numbers $x$ and $y$ with $x<y$, then $f(1)=5$.
+
+We say that a function $f\colon\mathbb{R}\to\mathbb{R}$ is \emph{mild} if for all real numbers $x$ and $y$ we have \[ f(x)\le f(y),\qquad x\le y. \] \begin{theorem}Let $f\colon\mathbb{R}\to\mathbb{R}$ be mild. Then $f(1)\le f(2)$.\end{theorem}
+= We say that a function $f\colon\mathbb{R}\to\mathbb{R}$ is \emph{mild} if $f(x)\le f(y)$ for all real numbers $x$ and $y$ with $x\le y$. \begin{theorem}Let $f\colon\mathbb{R}\to\mathbb{R}$ be mild. Then $f(1)\le f(2)$.\end{theorem}
+
+If for every $t\in[0,1]$ we have \[ t^2\le t,\qquad t>0, \] then $1=0$.
+! the display ends with a formula about $t$
+
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. If \[ f(x)<f(y),\qquad x<y, \] for all real numbers $x$ and $y$, then $f(1)=5$.
+! over which the words behind the display range
+
+\begin{definition}A real number $x$ is called \emph{tame} if \begin{align*} x&\ne5,\qquad x>2,\\ x&\ne-5,\qquad x<-2. \end{align*}\end{definition}
+! the display has a row that ends with a formula about $x$
+
+Let $x$ and $y$ be real numbers. Suppose that \[ x+y=1,\qquad x>0. \] Then $y<1$.
+= Let $x$ and $y$ be real numbers. Suppose that $x+y=1$ and $x>0$. Then $y<1$.
+
+# A range that leaves no number
+
+Let $a>0$. We have $x^2<0$ for $x<-a$ and $x>a$.
+! no number satisfies all conditions of a range
+
+Let $a>0$. We have $x^2<0$ for all $x<-a$ and $x>a$.
+! no number satisfies all conditions of a range
+
+Let $a<b$. We have $x^2<0$ for $x\in[a-1,a]$ and $x\in[b,b+1]$.
+! no number satisfies all conditions of a range
+
+Let $n\ge1$ be an integer. We have $x^2<0$ for $x<-n$ and $x>n$.
+! no number satisfies all conditions of a range
+
+There is a function $f\colon\mathbb{R}\to\mathbb{R}$ such that $f(x)=0$ for $x\in(-\infty,0)$ and $x\in(1,\infty)$, and $f(2)=3$.
+! no number satisfies all conditions of a range
+
+Let $a<b$ be real numbers. There is a function $f\colon\mathbb{R}\to\mathbb{R}$ such that $f(x)=0$ for $x<a$ and $x>b$, and $f(a-1)=3$.
+! no number satisfies all conditions of a range
+
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function with $f(x)=0$ for $x\in(0,1)$ and $x\in(1,2)$. Then $f(0)=0$.
+! no number satisfies all conditions of a range
+
+\begin{definition}A function $f\colon\mathbb{R}\to\mathbb{R}$ is called \emph{tame} if $f(x)=0$ for $x\in(-\infty,0)$ and $x\in(1,\infty)$.\end{definition}
+! no number satisfies all conditions of a range
+
+Let $a<b$ be real numbers. We say that a function $f\colon\mathbb{R}\to\mathbb{R}$ is \emph{tame} if $f(x)=0$ for $x<a$ and $x>b$. \begin{theorem}We have $1\le2$.\end{theorem}
+! no number satisfies all conditions of a range
+
+Let $a>0$. We say that a function $f\colon\mathbb{R}\to\mathbb{R}$ is \emph{tame} if $f(x)=a$ for $x<0$ and $x>1$. \begin{theorem}We have $1\le2$.\end{theorem}
+! no number satisfies all conditions of a range
+
+Let $a>0$. We have $x^2<a^2$ for $x>-a$ and $x<a$.
+= Let $a>0$. We have $x^2<a^2$ for all $x\in\mathbb{R}$ with $x>-a$ and $x<a$.
+
+Let $a<b$ be real numbers. We have $x^2\ge0$ for $x<b$ and $x>a$.
+= Let $a<b$ be real numbers. We have $x^2\ge0$ for all $x\in\mathbb{R}$ with $x<b$ and $x>a$.
+
 # Several ranges behind a statement
 
 Let $a$ and $b$ be real numbers. Then $a+b>2$ for $a>1$ and $b>1$.

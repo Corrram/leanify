@@ -6002,16 +6002,18 @@ def suchThatPart (sub : List Chunk → Option (Clause × List Chunk)) (cs : List
         some (.both (wrapped ++ (all.drop before.length).map (·.1)), r')
     | _ => some (if rest.isEmpty then c else .both (c :: rest.map (·.1)), r')
 
+/-- What follows a repeated `such that`, `[,] and [also] such that`. -/
+def suchThatAgain (r : List Chunk) : Option (List Chunk) :=
+  ((kw [w!"and"] r) <|> (punct 44 r >>= kw [w!"and"])).bind fun r => kw [w!"such", w!"that"] ((kw [w!"also"] r).getD r)
+
 /-- The clauses after `such that`, also after a repeated one: in `there is a real number $s$ such that $s>1$ and such that $t^2>4$ for every $t>s$`, both conditions
 are said of `$s$`, and the letters of one condition are none of the other (`namesForeign`). -/
 def suchThatClauses (sub : List Chunk → Option (Clause × List Chunk)) (cs : List Chunk) :
     Option (Clause × List Chunk) := do
   let (c, r) ← suchThatPart sub cs
-  let again (r : List Chunk) : Option (List Chunk) :=
-    ((kw [w!"and"] r) <|> (punct 44 r >>= kw [w!"and"])).bind fun r => kw [w!"such", w!"that"] ((kw [w!"also"] r).getD r)
   let rec parts : Nat → List Chunk → List (Clause × List Chunk) → Option (List (Clause × List Chunk) × List Chunk)
     | 0, _, _ => none
-    | f + 1, r, acc => match again r with
+    | f + 1, r, acc => match suchThatAgain r with
       | none => some (acc.reverse, r)
       | some r1 => do
         let (c, r2) ← suchThatPart sub r1
@@ -6219,7 +6221,11 @@ def existenceWith (sub : List Chunk → Option (Clause × List Chunk)) (cs : Lis
         | some r3 => do
           let (c, r4) ← (display r3).map (fun (m, _, r') => (Clause.fact m, r')) <|> underBinder sub r3 <|> sub r3
           let (c, r4) := everyNPAfter c r4
-          more 6 r4 [c]
+          let (cs, r5) ← more 6 r4 [c]
+          -- (`such that $A$ and such that $B$`)
+          if (suchThatAgain r5).isNone then some (cs, r5) else
+          let (c, r5) ← suchThatClauses sub r3
+          some ([c], r5)
         | none => some ([], r2)
       -- (one object with at most one condition is `there is a NP such that …` below)
       if list.length < 2 && !hasSat && !none_ && conds.isEmpty then none else

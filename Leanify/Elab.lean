@@ -5097,7 +5097,7 @@ def restDoms (st : St) : Nat → Tm → Option (Ty × List (Option Tm))
       | _ => none
     | _ => none
 
-/-- A subscript that is a letter, a numeral, or a sum of such, as a number. -/
+/-- A subscript that is a letter, a numeral, or a sum, a difference or a product of such, as a number. -/
 def plainIndex (sc : Scope) : Nat → MT → Option Tm
   | 0, _ => none
   | f + 1, m => match m with
@@ -5111,6 +5111,10 @@ def plainIndex (sc : Scope) : Nat → MT → Option Tm
     | .minus a b => match plainIndex sc f a, plainIndex sc f b with
       | some a, some b => some (.sub a b)
       | _, _ => none
+    | .mul a b => match plainIndex sc f a, plainIndex sc f b with
+      | some a, some b => some (.mul a b)
+      | _, _ => none
+    | .neg a => (plainIndex sc f a).map .neg
     | _ => none
 
 /-- Where the member `f_n` of the family `f` is defined, by the definition of the family: what it says of the point `loc 0`, of type `a`, with which
@@ -5144,6 +5148,37 @@ def memberDomain (sc : Scope) (a : Ty) (f : Codes) (ix : MT) : M (List Tm) := do
       pure [.tt]
   | _ => pure []
 
+/-- The subscripts of a member of a family: `n` of `f_n`, `m` and `n` of `f_{m,n}`. -/
+def subscripts : MT → List MT
+  | .tuple xs => xs
+  | x => [x]
+
+/-- The type of the members with `n` subscripts of a family of type `ty`. -/
+def memberType : Nat → Ty → Option Ty
+  | 0, ty => some ty
+  | n + 1, .fn _ ty => memberType n ty
+  | _, _ => none
+
+/-- What the signature of the letter `g`, `g\colon[0,1]\to\mathbb{R}`, says of the point `loc 0`, of type `a`, with which the scope `sc` begins. `ixs`
+are the subscripts of a member of the family `g`: the domain in `g_n\colon[0,n]\to\mathbb{R}` is that of the member with this letter alone. -/
+def signatureDomain (mem : Scope → Tm × Ty → MT → M Tm) (sc : Scope) (a : Ty) (g : Codes) (ixs : List MT) : M (List Tm) := do
+  let st ← get
+  match st.sigDoms.find? fun (e, h, _, _) => h == g && (e == st.curEnv || st.curProved == some e) with
+  | some (_, _, d, _) =>
+    let place (v : Codes) : Nat := (lookupLocal sc v).elim 0 (·.1)
+    -- (the letter with which the signature counts, and one that the text has introduced behind the family: that letter, or another one with its name)
+    let index : Option Codes := (st.families.find? fun (e, h, _, _) => h == g && (e == st.curEnv || st.curProved == some e)).map (·.2.2.1)
+    let counted := (openNames 64 [] d).filter fun v => index == some v || (lookupLocal sc v).isSome && place v < place g
+    if !ixs.isEmpty && counted.any fun v => !ixs.any fun x => match x with | .id w => w == v | _ => false then
+      fail E.finding (w!"the domain of a member of $" ++ g ++ w!"$ depends on its index: say for which arguments the sentence speaks of this member " ++
+        w!"(`$f_{n+1}(x)\\ge0$ for every $x\\in[0,n+1]$`)")
+    tryCatch (do pure [← mem sc (.loc 0, a) d]) fun (e : Err) => do
+      let isType : Bool := st.envBinders.any fun b => b.name == e.detail && (match b.ty with | .kind _ => true | _ => false)
+      if a == .real || (e.code == E.undefined && !isType) then throw e
+      set st
+      pure [.tt]
+  | none => pure [.tt]
+
 /-- Where the functions are defined that the expressions `ms` are written with (`f`, `f+g`, `f'`, `2f`; of `g\circ f`, the function `f`): what
 the signature or the definition of each says of the point `loc 0`, of type `a`, with which the scope `sc` begins. A function that is applied,
 `f(1)`, is a number. `mem` reads the membership in a set that the article writes. -/
@@ -5161,15 +5196,7 @@ def fnDomains (mem : Scope → Tm × Ty → MT → M Tm) (sc : Scope) (a : Ty) :
       let own : List Tm ← match lookupLocal sc g with
         | some (_, .fn a' _) =>
           if a' != a then pure [] else
-          if st.infSeqs.any fun (e, k) => k == g && here e then pure [.tt] else
-          match st.sigDoms.find? fun (e, h, _, _) => h == g && here e with
-          | some (_, _, d, _) =>
-            tryCatch (do pure [← mem sc (.loc 0, a) d]) fun (e : Err) => do
-              let isType : Bool := st.envBinders.any fun b => b.name == e.detail && (match b.ty with | .kind _ => true | _ => false)
-              if a == .real || (e.code == E.undefined && !isType) then throw e
-              set st
-              pure [.tt]
-          | none => pure [.tt]
+          if st.infSeqs.any fun (e, k) => k == g && here e then pure [.tt] else signatureDomain mem sc a g []
         | some _ => pure []
         | none =>
           match ← lookupGlob g with
@@ -5182,11 +5209,28 @@ def fnDomains (mem : Scope → Tm × Ty → MT → M Tm) (sc : Scope) (a : Ty) :
               | .fn a' _, _ => if a' == a then [.tt] else []
               | _, _ => [])
           | none => match m with
-            | .sub (.id h) ix => memberDomain sc a h ix
+            | .sub h ix => match symKey h with
+              | some h => match ((lookupLocal sc h).bind fun (_, ty) => memberType (subscripts ix).length ty : Option Ty) with
+                -- (a family that a sentence introduces: `Let $f_n\colon[0,1]\to\mathbb{R}$ be a function for every integer $n\ge1$.`)
+                | some (.fn a' _) => if a' == a then signatureDomain mem sc a h (subscripts ix) else pure []
+                | _ => memberDomain sc a h ix
+              | none => pure []
             | _ => pure []
       fnDomains mem sc a f rest (acc ++ own)
     | none, .app (.id c) [_, h] => fnDomains mem sc a f (if c == w!"\\circ" then h :: rest else rest) acc
     | none, .app _ _ => fnDomains mem sc a f rest acc
+    -- (a member with a compound index, `f_{2c}`, `f_{n+1}`: what the definition says of the index is no condition on the argument)
+    | none, .sub h ix =>
+      match symKey h with
+      | some g => do
+        let member : Option (Option Ty) := (lookupLocal sc g).map fun (_, ty) => memberType (subscripts ix).length ty
+        match member with
+        | some (some (.fn a' _)) => fnDomains mem sc a f rest (acc ++ (← if a' == a then signatureDomain mem sc a g (subscripts ix) else pure []))
+        | some _ => fnDomains mem sc a f (MT.children m ++ rest) acc
+        | none =>
+          if (← lookupFam g).any (·.2.family) then fnDomains mem sc a f rest (acc ++ (← memberDomain sc a g ix))
+          else fnDomains mem sc a f (MT.children m ++ rest) acc
+      | none => fnDomains mem sc a f (MT.children m ++ rest) acc
     | none, m => fnDomains mem sc a f (MT.children m ++ rest) acc
 
 /-- What a domain says of its point `loc 0` makes it smaller than the line. The numbers of the terms of a sequence are no such domain. -/
