@@ -18404,9 +18404,9 @@ def ownRange (sc : Scope) (r : Natural.SharedRange) : M (Option Bool) := do
   return some (all.all fun x => x == some true || x.isNone && whole d)
 
 /-- `$f$ is positive and decreasing on $(0,\infty)$`: the range behind each of the words (`Natural.sharedRange`). Where the function has another domain of its own, the words without a range may
-be said of that one, and the finding asks for the range of each. -/
+be said of that one, and the finding asks for the range of each. So does the finding about two statements (`Natural.rangeOfSecond`). -/
 def shareRanges (sc : Scope) (toks : List PTok) : M (Except Codes (List PTok)) := do
-  if let some r := Natural.sharedRange true toks then
+  if let some r := Natural.sharedRange true toks <|> Natural.rangeOfSecond toks then
     if (← ownRange sc r) != some true then return .error r.msg
   let rec go : Nat → List PTok → M (Except Codes (List PTok))
     | 0, ts => pure (.ok ts)
@@ -21749,6 +21749,8 @@ A formula alone after the statement (`\[x^2>1,\qquad x>0\]`) may be a condition 
 that it is a number, this is a finding. Where the first formula does not have its letter, it is one more statement. -/
 def displayRanges (sec : Nat) (toks : List PTok) : M (Except Codes (List PTok)) := do
   let ss := Flex.segs toks
+  -- (`\[x>0,\qquad y>0\implies xy>0\]`, `$x>0,\quad y>0\implies xy>0$`)
+  if ss.any fun s => s.1 && Flex.impliedBeside s.2 then return .error Compose.unclearBoth
   if !(ss.any fun s => s.1 && ((Flex.displayRows s.2).length > 1 || (Flex.displaySides s.2).any fun (sides, last) => !last.isNone || sides.length > 1)) ||
     Natural.definesSomething toks then return .ok toks
   let st ← get
@@ -30322,7 +30324,9 @@ def compileAttempt (useFixed : Bool) (envs : List (Codes × Nat)) (c : CState) (
   let notionAs (ts : List PTok) : Option (Except (Codes × Bool) (Option (List (Sentence × Grammar.Sent)))) := do
     let word (ws : List Codes) : Bool := ts.any fun t => (Grammar.textWord t).any ws.contains
     let alternatives := word [w!"or"]
-    if !alternatives && !(word [w!"and"] && word [w!"only", w!"iff", w!"implies"]) then none
+    -- (`A real number $x$ is called good if $x>0$, $x<9$ implies $x<1$.`)
+    let implied := word [w!"implies", w!"imply"] || ts.any fun t => Flex.arrowWords t.tok == some [w!"implies"]
+    if !alternatives && !implied && !(word [w!"and"] && word [w!"only", w!"iff"]) then none
     let ((before, cond, rest), frame) ← (Compose.notionCuts (Natural.items (Flex.sentenceBody (inLine ts)))).findSome? framed
     let p := Natural.posOf cond
     -- (`If an integer $n$ satisfies A, then $n$ is called good.`: the condition introduces the letter)

@@ -5930,7 +5930,8 @@ def whereBelow (known : List Codes) (toks : List PTok) : Option Codes := do
   -- (a word that binds, and the letter behind its phrase)
   let below : Bool := (List.range p).any fun b => (before[b]?).any fun x =>
     let since := before.drop (b + 1)
-    if x.isIn universal then since.any ends
+    -- (`Not every divisor of $n$, where $n$ is a prime, is even.`: also without a verb between them)
+    if x.isIn universal then since.any ends || (b > 0 && (before[b - 1]?).any (·.key == w!"not"))
     -- (`with exactly $n$ elements`: the letter is the number itself)
     else if x.isIn [w!"exactly", w!"precisely"] then !since.isEmpty
     else if x.isIn [w!"some", w!"exists", w!"exist", w!"infinitely", w!"finitely"] then true
@@ -5991,6 +5992,23 @@ structure SharedRange where
 /-- The words of a predicate without its hyphens and without `not`. -/
 def plainWords (m : Items) : List Codes := (m.map (·.key)).filter fun w => ![[45], w!"not", w!"also", w!"moreover", w!"everywhere"].contains w
 
+/-- The letters of the subject before a verb, and the domains that the sentence gives for them (`SharedRange`). -/
+def subjectBefore (before : Items) : List Codes × List (List PTok) :=
+  let domainOf (t : List PTok) : Option (List Codes × List PTok) := do
+    let f ← mapName t
+    let (_, _, sig) ← splitTop (fun t => t == .msym 58 || t == .cmd w!"colon") (bodyOf t)
+    let (d, _, _) ← splitTop (fun t => [Tok.cmd w!"to", .cmd w!"rightarrow", .cmd w!"longrightarrow"].contains t) sig
+    some (letters f, d)
+  let maths := before.filterMap fun x => match x with | .mt t => some t | _ => none
+  let subject : List (List PTok) := if before.getLast?.any (·.isM) then (listBefore before.reverse).1 else
+    (maths.reverse.find? fun t => (mapName t).isSome || (single t).isSome).toList
+  let names := (subject.flatMap fun t => match mapName t with | some f => letters f | none => letters t).eraseDups
+  let signed := maths.filterMap domainOf
+  let nounOn : List (List PTok) := match before.reverse with
+    | t :: .mt e :: o :: _ => if t.isIn [w!"that", w!"which"] && o.key == w!"on" then [bodyOf e] else []
+    | _ => []
+  (names, (signed.filter fun (fs, _) => names.isEmpty || fs.any names.contains).map (·.2) ++ nounOn)
+
 /-- The first range of a sentence that stands behind several words, `is A and B on $S$`, or behind the first of two (`later`), `is A on $S$ but not B`. -/
 def sharedRange (later : Bool) (toks : List PTok) : Option SharedRange :=
   let body := sentenceBody toks
@@ -6029,20 +6047,8 @@ def sharedRange (later : Bool) (toks : List PTok) : Option SharedRange :=
     let after' := rest.drop (phrase.length + 2)
     -- the subject, and the domains that the sentence gives
     let before := is.take v
-    let domainOf (t : List PTok) : Option (List Codes × List PTok) := do
-      let f ← mapName t
-      let (_, _, sig) ← splitTop (fun t => t == .msym 58 || t == .cmd w!"colon") (bodyOf t)
-      let (d, _, _) ← splitTop (fun t => [Tok.cmd w!"to", .cmd w!"rightarrow", .cmd w!"longrightarrow"].contains t) sig
-      some (letters f, d)
     let maths := before.filterMap fun x => match x with | .mt t => some t | _ => none
-    let subject : List (List PTok) := if before.getLast?.any (·.isM) then (listBefore before.reverse).1 else
-      (maths.reverse.find? fun t => (mapName t).isSome || (single t).isSome).toList
-    let names := (subject.flatMap fun t => match mapName t with | some f => letters f | none => letters t).eraseDups
-    let signed := maths.filterMap domainOf
-    let nounOn : List (List PTok) := match before.reverse with
-      | t :: .mt e :: o :: _ => if t.isIn [w!"that", w!"which"] && o.key == w!"on" then [bodyOf e] else []
-      | _ => []
-    let domains := (signed.filter fun (fs, _) => names.isEmpty || fs.any names.contains).map (·.2) ++ nounOn
+    let (names, domains) := subjectBefore before
     if later then do
       -- (`is continuous on $[0,1]$ but not uniformly continuous`)
       if point || !ms.isEmpty then none
@@ -6086,6 +6092,65 @@ def sharedRange (later : Bool) (toks : List PTok) : Option SharedRange :=
       else some (before ++ [verb] ++ (if lead == w!"neither" then say verb.pos [lead] else []) ++ ms.flatMap (fun (m, j) => withRange m ++ j) ++ last ++ range ++ after')
     some { names, domains, range := bodyOf d, out := out.map fun o => flat o ++ ending,
            msg := w!"the range at the end may belong to every word before it or to the last one alone: say it with each of them (`continuous on $S$ and positive on $S$`), or give each word a sentence of its own" }
+  (List.range is.length).findSome? at'
+
+/-- The set behind the second of two statements about one function, `$f$ is increasing or $f$ is decreasing on $[0,1]$`, where the first one has none: it may be meant for both of them.
+Not where a comma parts the two, nor where the words of the first say something of the function as a whole (`$f$ is even and $f$ is increasing on $[0,\infty)$`). -/
+def rangeOfSecond (toks : List PTok) : Option SharedRange :=
+  let is := items (sentenceBody toks)
+  let verbs : List Codes := [w!"is", w!"are", w!"be", w!"remains", w!"remain"]
+  let takes : List Codes := [w!"attains", w!"attain", w!"vanishes", w!"vanish", w!"takes", w!"take", w!"assumes", w!"assume"]
+  let joins : List Codes := [w!"and", w!"or", w!"but"]
+  let ends : List Codes := joins ++ verbWords ++ takes ++ [[44], [59], w!"at", w!"if", w!"iff", w!"for", w!"that", w!"which", w!"then", w!"when", w!"whenever", w!"unless", w!"where", w!"with"]
+  let places : List Codes := [w!"the", w!"interval", w!"set", w!"closed", w!"open", w!"half", w!"of", w!"whole", w!"real", w!"line", w!"every", w!"each", w!"all", w!"any", w!"some"]
+  -- (`and it is convex`, `and the function $f$ is convex`: the next statement)
+  let subjects : List Codes := [w!"it", w!"they", w!"the", w!"this"]
+  let word (i : Item) : Bool := !i.isM && !i.isIn (w!"on" :: subjects ++ ends)
+  -- the words of a statement, `increasing and strictly positive`
+  let rec said : Nat → Items → List Items × Items
+    | 0, r => ([], r)
+    | f + 1, r =>
+      let m := r.takeWhile word
+      if m.isEmpty then ([], r) else
+      match r.drop m.length with
+      | j :: rest => if j.isIn joins && rest.head?.any word then (let (ms, r') := said f rest; (m :: ms, r')) else ([m], j :: rest)
+      | [] => ([m], [])
+  let tokens (t : List PTok) : List Tok := ((mapName t).getD (bodyOf t)).map (·.tok)
+  let at' (v : Nat) : Option SharedRange := do
+    let verb ← is[v]?
+    if v == 0 || !verb.isIn verbs then none
+    let r := is.drop (v + 1)
+    let (ms, r) := said 6 (if r.head?.any (·.isIn [w!"both", w!"either"]) then r.drop 1 else r)
+    if !(ms.any fun m => localWords.contains (plainWords m)) || !r.head?.any (·.isIn joins) then none
+    -- the second one: about the same function, `it`, or without a subject
+    let r := r.drop 1
+    let before := is.take v
+    let (names, domains) := subjectBefore before
+    let lead := r.takeWhile fun i => i.isM || i.isIn [[44], w!"and", w!"the", w!"function", w!"functions", w!"map", w!"maps", w!"both", w!"it", w!"they"]
+    let forms := lead.filterMap fun x => match x with | .mt t => some t | _ => none
+    let r := r.drop lead.length
+    -- (`$f$ is increasing and $f(x)>0$ on $[0,1]$`)
+    let formula : Option Items := match lead with
+      | [.mt t] => if isStatement t && names.length == 1 && (letters ((bodyOf t).takeWhile (!isRelTok ·.tok))).head? == names.head? &&
+            !(bodyOf t).any (fun p => p.tok == .msym 39 || p.tok == .cmd w!"prime") then some r else none
+      | _ => none
+    let rest ← formula <|> do
+        if !(forms.isEmpty || forms.map tokens == (listBefore before.reverse).1.map tokens) then none
+        let verb ← r.head?
+        if verb.isIn takes then
+          let k ← r.findIdx? (·.key == w!"on")
+          if ((r.take k).drop 1).any (·.isIn ends) then none
+          some (r.drop k)
+        else if verb.isIn verbs then
+          let (ms, r) := said 6 (r.drop 1)
+          if !(ms.getLast?.any fun m => (localWords ++ globalWords).contains (plainWords m)) then none
+          some r
+        else none
+    if !rest.head?.any (·.key == w!"on") then none
+    let phrase := (rest.drop 1).takeWhile (·.isIn places)
+    let .mt d ← rest[phrase.length + 1]? | none
+    some { names, domains, range := bodyOf d, out := none,
+           msg := w!"the set at the end may belong to both statements or to the last one alone: write the set of each (`$f$ is increasing on $[0,1]$ or $f$ is decreasing on $[0,1]$`, `$f$ is convex on $\\mathbb{R}$ and $f$ is increasing on $[0,1]$`)" }
   (List.range is.length).findSome? at'
 
 /-- Whether a sentence begins with words that the grammar leaves out although they may say where the claim after them holds: `For continuous functions, …`,

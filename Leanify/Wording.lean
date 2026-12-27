@@ -316,6 +316,19 @@ def arrowsAsWords (ts : List PTok) : Option (List PTok) := do
     | some ws => ⟨.mclose, p.pos, true⟩ :: ws.map (W p.pos) ++ [⟨.mopen, p.pos, true⟩]
     | none => [p])
 
+/-- Whether an implication stands behind other statements, with a wide space between them: in `x>0,\qquad y>0\implies xy>0` the comma may stand for `and`.
+Not in `x>0;\qquad y>0\implies xy>0`. -/
+def arrowBehind (sides : List (List PTok)) : Bool :=
+  let implied (q : List PTok) : Bool := (withTop 0 q).any fun (p, top) => top && arrowWords p.tok == some [w!"implies"]
+  match sides.findIdx? fun q => (arrowsAsWords q).isSome with
+  | some (k + 1) => (sides[k + 1]?).any implied && !((sides[k]?).bind (·.getLast?)).any (·.tok == .msym 59)
+  | _ => false
+
+/-- The parts of a formula, a row or a display of one row between its wide spaces, up to the words in it. -/
+def wideParts (seg : List PTok) : List (List PTok) := match displaySides seg with
+  | some (sides, _) => sides
+  | none => ((partsTop isWide 0 [] (inner seg)).map trimSpaces).filter (!·.isEmpty)
+
 /-- Whether these are the words `and`, `or`, `and that`. -/
 def joinWords (ws : List PTok) : Bool :=
   [[w!"and"], [w!"or"], [w!"and", w!"that"], [w!"or", w!"that"]].contains (ws.filterMap fun p => match p.tok with | .word w => some (Grammar.lower w) | _ => none)
@@ -361,7 +374,12 @@ def displayAsText (seg : List PTok) (bare : Option Bool := none) (every : Bool :
   if bare.isNone && last.isNone && (sides.drop 1).any fun q => (rangeParts q).any fun p => !(rangeOf p).1.isEmpty then none
   let opening : List PTok := match last with | .words ((true, ws) :: _) => ws | _ => []
   let n := sides.length
-  let front := sides.zipIdx.flatMap fun (q, i) => (if i == 0 then [] else if i + 1 == n && last.isNone then [W (posOf q) w!"and"] else [comma (posOf q)]) ++ formula (i == 0) q (i + 1 == n && joins 0)
+  -- (`A;\qquad B\quad\text{implies}\quad C`: the semicolon ends the first statement)
+  let implies : Bool := match last with
+    | .words ps => ps.any fun (w, ws) => w && ws.any fun p => (Grammar.textWord p).any [w!"implies", w!"imply"].contains
+    | _ => false
+  let between (i : Nat) (pos : Nat) : PTok := if implies && ((sides[i - 1]?).bind (·.getLast?)).any (·.tok == .msym 59) then ⟨.punct 59, pos, false⟩ else comma pos
+  let front := sides.zipIdx.flatMap fun (q, i) => (if i == 0 then [] else if i + 1 == n && last.isNone then [W (posOf q) w!"and"] else [between i (posOf q)]) ++ formula (i == 0) q (i + 1 == n && joins 0)
   -- (the comma before a range in signs, `φ,\qquad(x\in A)`, parts nothing)
   let gap : List PTok := match sides.getLast?, last with
     | some q, .ranges .. => if n > 1 || bare.isSome then [] else signOf q
@@ -457,6 +475,15 @@ where
         w!"approx", w!"subset", w!"subseteq", w!"supset", w!"supseteq", w!"to", w!"mapsto", w!"iff", w!"implies", w!"Rightarrow", w!"Leftrightarrow",
         w!"mid", w!"ll", w!"gg", w!"coloneqq"].contains n
     | _ => false
+
+/-- Whether an implication stands behind other statements (`arrowBehind`) in a formula, or in a row of a display. -/
+def impliedBeside (seg : List PTok) : Bool :=
+  let rows := match displayRows seg with
+    | [] => [seg]
+    -- (`x>0,&&y>0\implies xy>0`: the signs `&` part two formulas)
+    | [r] => if (r.filter isWide).length > (seg.filter isWide).length then [r] else [seg]
+    | rows => rows
+  rows.any fun r => arrowBehind (wideParts r)
 
 /-- A display whose last formula is one more statement: `\[a>1,\qquad b>2\]` as `\[a>1\quad\text{and}\quad b>2\]`. -/
 def lastStatement (seg : List PTok) : Option (List PTok) := do
