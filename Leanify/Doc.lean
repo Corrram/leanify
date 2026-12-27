@@ -18943,6 +18943,9 @@ def statedOn (sc : Scope) (vs : List Codes) (S : RangeSet) : Nat → Clause → 
     | .orC p q | .xorC p q | .iffC p q => do
       if (← statedOn sc vs S f p).isSome || (← statedOn sc vs S f q).isSome then idle
       pure none
+    | .iff p q => do
+      if (← statedOn sc vs S f (.fact p)).isSome || (← statedOn sc vs S f (.fact q)).isSome then idle
+      pure none
     -- (conditions on other letters; one that is about the functions may be meant on the range too: `For all $x>0$, if $f$ is positive, then $g$ is positive.`)
     | .ifThen φ k => do
       if (← statedOn sc vs S f (.fact φ)).isSome then idle
@@ -18981,8 +18984,33 @@ def settleRange (sc : Scope) (parts : List Bind) (own : List MT) (k : Clause) : 
           if let some (us, _) ← rangeSetOf (← scopeOfParts sc (parts.take j)) o then
             if us.all argumentLetters.contains && !us.any (namesLetter st · (clauseMaths k ++ bindMaths (partsLeft (j :: gone) parts) ++ own)) then idle := true
         let S := if idle then .words else S
-        if let some k' ← statedOn (← scopeOfParts sc others) vs S 8 k then return (gone, k')
+        let below ← scopeOfParts sc others
+        if let some k' ← statedOn below vs S 8 k then
+          -- (`For all $x>0$, $f\ge0$ implies $g\ge0$.`, `$f\ge0$ implies $g\ge0$ for all $x>0$`: at each of these $x$, or for all of them)
+          for (o, j) in places.drop (i + 1) do
+            if let .ifCond φ := o then
+              if !gone.contains j then let _ ← statedOn below vs .words 8 (.fact φ)
+          return (gone, k')
   pure ([], k)
+
+/-- The letters of the ranges `parts` behind a statement `k` that names none of them, as arguments of functions: `$f\ge0$ if and only if $a>0$ for all $x>0$`. -/
+def unnamedIn (st : St) (parts : List Bind) (k : Clause) : List Codes :=
+  let vs := (parts.flatMap scopeOfBind).map (·.1)
+  if vs.all argumentLetters.contains && !vs.any (namesLetter st · (clauseMaths k)) then vs else []
+
+/-- A condition of the statement `k` with a range of its own that is about the argument of a function: `$f\ge0$ if $g\ge0$ for all $x>0$`, where the range may be about both statements,
+and `If $g\ge0$ for all $x>0$, then …`. As a formula, such a condition says nothing of the range. So where `k` alone is about a function, `$f\ge0$ if $a>0$ for all $x>0$`. -/
+def clearConditions (sc : Scope) (parts : List Bind) (outer : List MT) (k : Clause) : M Unit := do
+  for (b, i) in parts.zipIdx do
+    if let .ifCond φ := b then
+      let (ps, m) := rangesAround 16 (.fact φ)
+      if !ps.isEmpty then
+        let before ← scopeOfParts sc (parts.take i)
+        let (gone, _) ← settleRange before ps outer m
+        if let some j := gone.head? then
+          fail E.stop (idleRangeText ((((ps[j]?).elim [] scopeOfBind).head?.map (·.1)).getD []))
+        let vs := unnamedIn (← get) ps m
+        if !vs.isEmpty then let _ ← statedOn before vs .words 8 k
 
 /-- `$f$ is increasing for $x>0$ and $x<1$`, where the grammar reads `$x<1$` as the next statement: a condition on the letter that the range of the first
 statement introduces. -/
@@ -19026,6 +19054,7 @@ def onItsRange (sc : Scope) (c : Clause) (outer : List MT := []) : M Clause := d
       if let some (vs, _) ← rangeSetOf sc p then
         if vs.all argumentLetters.contains then let _ ← statedOn (scopeOfMaps b ++ sc) vs .words 8 k
   let (parts, k) := rangesAround 16 c
+  clearConditions sc parts outer k
   let (gone, k') ← settleRange sc parts outer k
   let c := if gone.isEmpty then c else belowRanges (partsLeft gone parts) k'
   let onRange (b : Bind) (k : Clause) : M (Option Clause) := do
@@ -19041,11 +19070,11 @@ def onItsRange (sc : Scope) (c : Clause) (outer : List MT := []) : M Clause := d
       if ks.any (·.isNone) then return c
       pure (.both (ks.filterMap id))
     | none => pure c
-  -- (`Suppose that $f$ is positive or decreasing for $x>0$.`: the range may be about both statements)
-  | .orC p q | .xorC p q => do
+  -- (`Suppose that $f$ is positive or decreasing for $x>0$.`, `$f\ge0$ if and only if $g\ge0$ for all $x>0$`: the range may be about both statements)
+  | .orC p q | .xorC p q | .iffC p q => do
     let (parts, q') := rangesOf q
     if !parts.isEmpty && (rangesOf p).1.isEmpty then
-      if !(← settleRange sc parts outer q').1.isEmpty then
+      if !(← settleRange sc parts outer q').1.isEmpty || !(unnamedIn st parts q').isEmpty then
         if (← tryCatch (do pure !(← settleRange sc parts outer p).1.isEmpty) fun _ => pure true) then
           fail E.stop (idleRangeText (((parts.flatMap scopeOfBind).head?.map (·.1)).getD []))
     pure c
@@ -19079,6 +19108,7 @@ def claimsOnRanges (sc : Scope) (binds : List Bind) (cls : List CClause) : M (Li
     let own := cl.binds.flatMap bindParts
     let (inner, k) := rangesAround 16 cl.clause
     let parts := front ++ own ++ inner
+    clearConditions sc parts (cl.defs ++ cl.forDefs) k
     let (gone, k') ← settleRange sc parts (cl.defs ++ cl.forDefs) k
     -- (`Then $f\ge0$ and $g\ge0$ for $x>0$.`: the range may be about both)
     if joined && !gone.isEmpty && gone.all (front.length ≤ ·) then
@@ -24457,6 +24487,59 @@ def valueOfRange (sec : Nat) (toks : List PTok) : M (Option Codes) := do
         | _ => none
       | _ => none
     | _ => none
+
+/-- The finding about a formula at the end of a list, on a letter over which the words in front range. -/
+def lineRangeText (v : Codes) : Codes :=
+  w!"the last formula is about $" ++ v ++ w!"$, over which the words in front of the formulas range: it may be one more statement or a condition of the formula before it. Write `and` or `if` in front of it"
+
+/-- `For every real number $x$ we have $|x|=x$, $x\ge0$.`, `if for all real numbers $x$ and $y$ we have $f(x)<f(y)$, $x<y$`: the last formula of a list without `and` is a bound on
+letters over which the words in front range, and on nothing else. In a display it is a condition or has two readings too (`displayRanges`). -/
+def boundBehindList (toks : List PTok) : Option Codes :=
+  let is := Natural.items (Flex.sentenceBody toks)
+  (List.range is.length).findSome? fun i => match is.drop i with
+    | .mt ps :: c :: .mt qs :: rest =>
+      let ends : Bool := match rest with
+        | [] => true
+        | a :: r => a.isIn [w!"then", [59]] || (a.key == [44] && r.head?.any (·.isIn [w!"then"]))
+      if c.key != [44] || !ends || !Natural.isStatement ps then none else
+      -- (the formulas of the list in front of these two)
+      let rec front : Natural.Items → Natural.Items
+        | c :: .mt us :: r => if c.key == [44] && Natural.isStatement us && !r.head?.any (·.isIn [w!"all", w!"every", w!"each", w!"any", w!"for"]) then front r else c :: .mt us :: r
+        | r => r
+      let over := quantifiedInFront (front (is.take i).reverse).reverse
+      let ls := Natural.letters qs
+      if (Flex.rangeOf (Natural.bodyOf qs)).1.isEmpty || !ls.all over.contains then none else ls.head?.map lineRangeText
+    | _ => none
+
+/-- The finding about a range with a second bound, on a letter of the text. -/
+def secondBoundText (v : Codes) : Codes :=
+  w!"$" ++ v ++ w!"$ has been introduced before, and the bound on it behind `and` may be a condition on this $" ++ v ++ w!"$ or belong to the range in front of it: use another letter in the range, or write the condition on $" ++ v ++ w!"$ first"
+
+/-- `Suppose that $ab>1$ for all $a>1$ and $b>1$.` about a letter `b` in force (`known`, or introduced by the words before): a condition on this `b`, or a range of two letters? Not where
+the bound names another letter of the statement, `$a\le b+\varepsilon$ for all $\varepsilon>0$ and $b\le a$`, not behind `integers` where `b` is none (`isInt`), and not in a claim
+(`Compose.unclearRange`). -/
+def boundBesideRange (known isInt : Codes → Bool) (toks : List PTok) : Option Codes :=
+  let is := Natural.items (Flex.sentenceBody toks)
+  let integers : List Codes := [w!"integer", w!"integers", w!"natural"]
+  let kinds : List Codes := integers ++ [w!"all", w!"every", w!"each", w!"any", w!"some", w!"real", w!"number", w!"numbers", w!"reals", w!"rational", w!"rationals", w!"positive",
+    w!"negative", w!"nonnegative", w!"nonzero"]
+  let conditions : List Codes := [w!"suppose", w!"assume", w!"let", w!"if", w!"when", w!"whenever", w!"unless", w!"provided", w!"such", w!"with", w!"where", w!"satisfying"]
+  (List.range is.length).findSome? fun i =>
+    if !(is[i]?).any (·.isIn [w!"for"]) then none else
+    let r := is.drop (i + 1)
+    let ws := r.takeWhile (!·.isM)
+    match (is.take i).reverse, r.drop ws.length with
+    | .mt ss :: before, .mt ps :: a :: .mt qs :: rest =>
+      let claim : Bool := match before.find? (·.isIn (w!"then" :: conditions)) with | some c => c.isIn [w!"then"] | none => true
+      if claim || a.key != w!"and" || !ws.all (·.isIn kinds) || rest.head?.any (·.isIn Natural.verbWords) then none else
+      let introduced (v : Codes) : Bool := known v || before.any fun j => match j with | .mt us => (Natural.headLetters us).contains v || ((Natural.singles us).getD []).contains v | _ => false
+      let said := Natural.letters ss
+      match (Flex.rangeOf (Natural.bodyOf ps)).1, (Flex.rangeOf (Natural.bodyOf qs)).1 with
+      | u :: us, [v] =>
+        if (u :: us).any introduced || !introduced v || !said.contains v || (Natural.has integers ws && !isInt v) || (Natural.letters qs).any fun w => w != v && said.contains w then none
+        else some (secondBoundText v)
+      | _, _ => none
+    | _, _ => none
 
 /-- What `displayRanges` says of a sentence with a display that has two readings. In the line it has none either. -/
 def refusedDisplay (sec : Nat) (st : St) (toks : List PTok) : Option Codes := match ((displayRanges sec toks).run.run st).1 with
@@ -35189,6 +35272,8 @@ def compileAttempt (useFixed : Bool) (envs : List (Codes × Nat)) (c : CState) (
   let asWritten := if made then asWritten else
     Natural.definedInFront avoidVars (match s.ctx.kind with | .text => true | .result n => n == w!"definition" | .proof => false)
       ((st0.fronts.filter (·.1 == frontEnv)).map (·.2)) asWritten
+  -- (`For every real number $x$ we have $|x|=x$, $x\ge0$.`)
+  let st0 := if made || st0.pendingFinding.isSome then st0 else { st0 with pendingFinding := Compile.boundBehindList asWritten }
   -- (`Let $x$ be an integer. Then \[x^2\ge x\quad\text{for }x\ge0.\]`)
   let (asWritten, st0) := if made || st0.pendingFinding.isSome || !(asWritten.any fun t => Flex.isWide t || t.tok == .cmd w!"text" || t.tok == .msym 38) then (asWritten, st0) else
     match ((Compile.displayRanges s.ctx.sec asWritten).run.run st0).1 with
@@ -35200,6 +35285,9 @@ def compileAttempt (useFixed : Bool) (envs : List (Codes × Nat)) (c : CState) (
     match ((Compile.valueOfRange s.ctx.sec asWritten).run.run st0).1 with
     | .ok (some msg) => { st0 with pendingFinding := some msg }
     | _ => st0
+  -- (`Suppose that $ab>1$ for all $a>1$ and $b>1$.` about a letter `b` in force)
+  let st0 := if made || st0.pendingFinding.isSome || !(asWritten.any fun t => t.tok == .word w!"for") then st0 else
+    { st0 with pendingFinding := Compile.boundBesideRange (fun v => (st0.envBinders ++ st0.fixedAt s.ctx.sec).any (·.name == v)) (Elab.isIndex st0) asWritten }
   -- (`Let $w(s)=s+1$, $g(s)=s^2$ for $s\ge5$, and $m(v)=v+2$.`)
   let (asWritten, st0) := if made || st0.pendingFinding.isSome || !(asWritten.any fun t => t.tok == .word w!"for") ||
       !(asWritten.any fun t => t.tok == .msym 61 || t.tok == .cmd w!"coloneqq") then (asWritten, st0) else
