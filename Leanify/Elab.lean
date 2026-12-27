@@ -821,8 +821,9 @@ adjective of maps that is meant on a domain (`homomorphism`, `injective`) is abo
   /-- The letters that a phrase of the sentence introduces and that are a constant elsewhere (`e`, `i`, `\pi`, a symbol of the vocabulary): in
   `Every element $\pi$ of $A$ is positive, and hence $\pi>-1$.` the second `\pi` is no number. -/
   anew : List Codes := []
-  /-- The letters that the sentence binds directly behind `all`, `every`, `each` or `any` with a bound alone (`for all $n\ge1$`). -/
-  quantified : List Codes := []
+  /-- The ranges that the sentence binds behind `all`, `every`, `each` or `any` with a bound alone (`for all $n\ge1$`): the letters, the range, and the
+  formula. -/
+  quantified : List (List Codes × MT × List MTok) := []
   /-- The sentence begins with `now` or `next` and a `Let` (`Now let $x<0$.`): another case (`Compile.otherCase`). -/
   another : Bool := false
   /-- The assumptions about letters that a later sentence has introduced anew, each as it has been read, with its letters and their types

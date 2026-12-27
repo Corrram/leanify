@@ -12838,6 +12838,14 @@ for every positive integer $n$.` at the end of an induction is a claim about eve
 | `For every real number $x$ we have $x+y\ge x$, and $x>1$.` | `x` is new in the whole sentence |
 | a later sentence, `Then $x>0$.`, after a phrase in front of such a claim | refused: `x` may be either. Say what `x` is in this sentence, or use another letter |
 
+A bound after `every` ends a bound that the introduction of the letter states, and the letter keeps
+its kind. After `Let $x>1$.`, the sentence `For every $x>0$ we have $x^2>0$.` is about every real
+number `$x>0$`, and after `Let $n$ be a positive integer.`, `For every $n\ge0$ we have $n+1>0$.` is
+about every integer `$n\ge0$`. If the introduction says more than a bound (`Let $x\in(1,2)$.`,
+`Let $n>3$ be an odd integer.`), the words do not say whether this still holds, and the sentence is
+refused: write `For every real number $x>0$ …`. So it is with a letter of the running text. Without
+`every`, `For $x>2$ we have …` adds a condition.
+
 The table above is about letters that the condition itself introduces. **If an earlier sentence has
 introduced the letter** (`Let $x$ be a real number. If $x\ge1$, then $x^2\ge1$. Moreover,
 $x^4\ge0$.`), the condition after `if`, `whenever` or `for` belongs to its own statement, and the

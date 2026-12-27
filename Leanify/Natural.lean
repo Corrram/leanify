@@ -1381,11 +1381,15 @@ def restatedPart (definition : Bool) (is : Items) : Option Restated := do
     else atEnd
   | _ => atEnd
 
-/-- The letters that a quantifier phrase of `b` or `there is` binds, known or not: those of the first formula after its first word. -/
+/-- The letters that a quantifier phrase of `b` or `there is` binds, known or not: those of the first formula after its first word. In `its norm there is
+$r$`, at the end, `there` is a place. -/
 def quantified (b : Items) : List Codes := match b with
   | [] => []
   | i :: rest =>
-    if i.isIn binderWords then
+    let place : Bool := i.key == w!"there" && match rest with
+      | [v, .mt ts] => v.isIn [w!"is", w!"are"] && !isStatement ts && !isSignature ts
+      | _ => false
+    if i.isIn binderWords && !place then
       (match rest.find? (·.isM) with
         | some (.mt ts) => match introNames ts with | [] => (singles ts).getD [] | ns => ns
         | _ => []) ++ quantified rest
@@ -1543,6 +1547,12 @@ def restatedStep (c : Ctx) (is : Items) : Step :=
         | _ => [])
     let (pre, b) := front 4 a
     let known := c.avoid ++ lettersIn pre
+    -- (`For fixed $u<1$, the function is small, that is, for every $u\in A$, we have $B$`: the restatement introduces the letter itself, and has nothing of the
+    -- range in front)
+    let again : Bool :=
+      let ranged := pre.flatMap fun i => match i with | .mt ts => introNames ts | _ => []
+      !ranged.isEmpty && ranged.all (quantified (front 4 r).1).contains
+    let ahead := if again then [] else pre
     match conditionAtEnd b with
     | some (x, w, _) =>
       if !iffWords.contains w then none else
@@ -1583,7 +1593,7 @@ def restatedStep (c : Ctx) (is : Items) : Step :=
         if (lettersIn r).any (quantified q).contains then some [[pre ++ q ++ x, pre ++ q ++ r], [pre ++ q ++ r]] else some [[a, pre ++ r], [pre ++ r]]
       | none =>
         let bound := (boundIn known b ++ quantified b).filter fun l => !(quantified r).contains l
-        if !(lettersIn r).any bound.contains then some [[a, pre ++ r], [pre ++ r]] else
+        if !(lettersIn r).any bound.contains then some [[a, ahead ++ r], [ahead ++ r]] else
         -- (`every element $x$ of $A$ is large, that is, B`)
         let (np, _) ← quantifiedSubject b
         let every := pre ++ say p ph!"for" ++ np ++ say p ph!", we have" ++ r
@@ -2279,6 +2289,15 @@ def unclearFront (avoid : List Codes) (read : Bool) (toks : List PTok) : Option 
       let stated := dropComma (first.drop pre.length)
       if !startsClause (dropComma ((after [ph!"then"] stated).getD stated)) then none
       some ⟨msg, [first, r].map fun is => flat is ++ [period (posOf is)]⟩
+
+/-- Whether the sentence ends with `, that is,` and a statement that introduces the letters of its first range itself: `For fixed $u<1$, the function is small, and
+for fixed $u>1$ it is large, that is, for every $u\in A$, we have $B$.` -/
+def restatesRange (toks : List PTok) : Bool := match cutLast [ph!", that is ,"] (items (sentenceBody toks)) with
+  | some (a, _, r) =>
+    let own := quantified (ownFront r)
+    let first := sayings (ownFront ((afterOpening a).getD a))
+    !first.isEmpty && first.all fun (v, _, _) => own.contains v
+  | none => false
 
 /-- `A, and hence B`: both statements, each behind the front. Not if `B` speaks of an object that `A`
 introduces (`there is a root $r$ of $f$, and hence $f(r)=0$`). A binder at the end of one of them opens
