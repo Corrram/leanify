@@ -901,6 +901,15 @@ def takenAgain (e : Env) (rs : List Run) (across : Bool := false) : Option (Code
       let beside (after : Bool) : Bool := b.zipIdx.any fun (s, j) => (if after then i < j else i != j) && named s && !(j > 0 && (led s).contains v)
       if r.ranged.contains v && beside false then some (v, true) else if subject.contains v && beside true then some (v, false) else none
 
+/-- A letter of the running text (`vs`) that the range behind a statement introduces again, while another statement or a condition, which no phrase in front binds, names it
+too: `$a>0$, and $a^3>0$ for every $a>0$` after `Let $a>1$.` With a comma, too, the words do not say whether that is the `a` of the text. -/
+def textTakenAgain (e : Env) (vs : List Codes) (rs : List Run) : Option Codes :=
+  let led (r : Run) : List Codes := r.fronts.flatMap (·.own)
+  let first := (rs.head?.map led).getD []
+  rs.findSome? fun r => (r.ranged.filter fun v => vs.contains v && !first.contains v).find? fun v => rs.any fun s => !(led s).contains v &&
+    (s.fronts.any (·.names.contains v) || (!s.ranged.contains v && !(Natural.phraseLetters s.body).contains v &&
+      (match s.done with | some g => g.names | none => freeIn e s.body).contains v))
+
 def unclearAgain : Codes × Bool → Codes
   | (v, true) => w!"the range at the end introduces $" ++ v ++ w!"$ again, and a statement beside it names the $" ++ v ++
       w!"$ from before: the words do not say whether the range is about both statements. Put the range in front (For all $" ++ v ++
@@ -2038,9 +2047,9 @@ names of the article; `constants`: the letters among them that are numbers, `\pi
 `A and B if and only if C` gets no reading (the author's sentence may say it of one statement, `$a$ divides both $b$ and $c$ if and only if $C$`). An
 error is the finding about its grouping, with whether each of its statements is read. `together`: the displays whose words join statements, which stand
 in the line here. `ofResult`: the letters that the result has introduced before; `given`: those that a part of the author's sentence in front of this
-one has introduced; `loose`: `Env.loose`. -/
+one has introduced; `loose`: `Env.loose`; `ofText`: the letters of the running text that the result has not used. -/
 def read (parse : List PTok → Option Sent) (vars names constants : List Codes) (toks : List PTok) (reworded : Bool := false) (together : List (Nat × Nat) := [])
-    (ofResult given loose : List Codes := []) :
+    (ofResult given loose ofText : List Codes := []) :
     Option (Except (Codes × Bool) Reading) :=
   let is := items (sentenceBody (punctuationOut toks))
   let is := match is.getLast? with | some i => if i.key == [44] then is.dropLast else is | none => is
@@ -2067,6 +2076,7 @@ def read (parse : List PTok → Option Sent) (vars names constants : List Codes)
         | r => r
     let rs ← settle e (← runs fuel e .and false is)
     if !compound rs && pl == .claim then unread
+    if !e.lenient then if let some v := textTakenAgain e ofText rs then unclear (unclearAgain (v, true))
     let g ← eval fuel e pl rs
     return if (takenAgain e rs true).isSome then { g with hard := true } else g
   let finding (pl : Place) (is : Items) (msg : Codes) : Option (Except (Codes × Bool) Reading) :=
