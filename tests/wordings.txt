@@ -4135,3 +4135,9 @@ Let $c_n=n$ for $n\ge0$. Let $(a_n)$ be a sequence of real numbers. Suppose that
 
 Let $c_n=n$ for $n\ge0$. Let $(a_n)$ be a sequence of real numbers with $a_{n+1}=2a_n$ for $n\ge0$. Then $a_1=2a_0$.
 = Let $c_n=n$ for $n\ge0$. Let $(a_n)$ be a sequence of real numbers with $a_{k+1}=2a_k$ for $k\ge0$. Then $a_1=2a_0$.
+
+Let $n\ge5$ be an integer. Let $(a_n)$ be a sequence of real numbers. Suppose that $a_{n+1}=2a_n$ for $n\ge0$. Then $a_3=8a_0$.
+= Let $(a_n)$ be a sequence of real numbers. Suppose that $a_{k+1}=2a_k$ for all $k\ge0$. Then $a_3=8a_0$.
+
+Let $x$ be a real number and let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Suppose that $f(x+1)=f(x)$ for $x\ge5$. Then $f(8)=f(7)$.
+! is one number here

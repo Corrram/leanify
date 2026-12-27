@@ -22134,8 +22134,8 @@ def overRange (w : Codes) : Nat → Clause → Clause
         let rest := ps.take i ++ ps.drop (i + 1)
         some (.under (.every [w] d) (match rest with | [] => k | [ψ] => .under (.ifCond ψ) k | _ => .under (.ifCond (.conj rest)) k))
     match c with
-    | .forCond x φ => (under φ (.fact x)).getD c
-    | .ifThen φ k | .ifClause (.fact φ) k | .under (.ifCond φ) k => (under φ k).getD c
+    | .forCond x φ | .fact (.limp φ x) | .scoped (.limp φ x) [] none none => (under φ (.fact x)).getD c
+    | .ifThen φ k | .ifClause (.fact φ) k | .ifClause (.scoped φ [] none none) k | .under (.ifCond φ) k => (under φ k).getD c
     | .under b k => .under b (go k)
     | .ifClause h k => .ifClause (go h) (go k)
     | .iffC p q => .iffC (go p) (go q)
@@ -22159,11 +22159,12 @@ def rangedIn : Nat → Clause → List Codes × List Codes
     let join (a b : List Codes × List Codes) : List Codes × List Codes := (a.1 ++ b.1, a.2 ++ b.2)
     let own (m : MT) : List Codes := boundInFormula 64 m
     match c with
+    | .fact (.limp φ m) | .scoped (.limp φ m) [] none none => (said φ, own m)
     | .fact m | .holds m | .exists_ m => ([], own m)
     | .scoped m vs _ _ => ([], vs ++ own m)
     | .every vs _ m => ([], vs ++ own m)
     | .forCond m φ => (said φ, own m)
-    | .ifThen φ k | .ifClause (.fact φ) k => join (said φ, []) (rangedIn f k)
+    | .ifThen φ k | .ifClause (.fact φ) k | .ifClause (.scoped φ [] none none) k => join (said φ, []) (rangedIn f k)
     | .ifClause h k | .iffC h k | .orC h k => join (rangedIn f h) (rangedIn f k)
     | .under b k => join (((boundConds [b]).2.2.flatMap said), (eachBind 8 b).flatMap fun b => match b with | .every vs _ => vs | _ => []) (rangedIn f k)
     | .both cs => (cs.map (rangedIn f)).foldl join ([], [])
@@ -22188,9 +22189,9 @@ def forEachIndex (w : Codes) : Nat → Clause → Clause
         .under (.every [w] (Math.valueDom (.id w!"\\mathbb{N}") [w] (.conj ms))) c
 
 /-- The assumptions `hyps` of a sentence, where an index that is in force only by a definition is a letter of their own if they say what it ranges over, or speak at this index of a sequence that
-the result has introduced. A statement that compares the values of one sequence or function at several indices, the step of a recursion, is about every index of its range also where the result has
+the result has introduced. A statement that compares the values of one sequence at several indices, the step of a recursion, is about every index of its range also where the result has
 introduced the letter (`Let $n\ge5$ be an integer. Suppose that $a_{n+1}=2a_n$ for $n\ge0$.`). `whole`: the sentence says nothing else. With the new letters, each behind the one that the author
-writes. -/
+writes, and an empty one for a number `x` of which nothing says whether it is meant: `Let $x$ be a real number. Suppose that $f(x+1)=f(x)$ for $x\ge5$.` -/
 def ownIndices (st : St) (hyps : List Clause) (whole : Bool := true) : List Clause × List (Codes × Codes) :=
   let env := (st.envBinders.map (·.name)).eraseDups
   -- (also a letter that the running text fixes: `Let $n\ge5$ be an integer.`)
@@ -22207,25 +22208,37 @@ def ownIndices (st : St) (hyps : List Clause) (whole : Bool := true) : List Clau
     let ofTerms : Bool := whole && left && (maths.any fun ms => (values ms).any (ofResult ·.1)) &&
       !(hyps.any fun h => match h with | .fact φ => (conjunctsOf 8 φ).any fun p => (rangeSaid p).any (·.1 == v) | _ => false) &&
       !(st.envHyps.any fun h => (hypLetters st env h).contains v)
-    let several (ms : List MT) : Bool :=
+    let several (ms : List MT) : List Codes :=
       let vs := (values ms).filter (isMap ·.1)
-      vs.any fun (k, i) => vs.any fun (l, j) => k == l && !Math.sameTerm 64 i j
+      (vs.filter fun (k, i) => vs.any fun (l, j) => k == l && !Math.sameTerm 64 i j).map (·.1)
     let owns (h : Clause) (ms : List MT) : Bool :=
       let (given, bound) := rangedIn 8 h
-      if left then given.contains v || bound.contains v else given.contains v && several ms
+      if left then given.contains v || bound.contains v else given.contains v && !(several ms).isEmpty
+    let ofNumbers (k : Codes) : Bool := !(isSequence st k || st.seqs.any (·.1 == k) || familyInForce st k || st.families.any (·.2.1 == k))
+    if !left && (hyps.zip maths).any fun (h, ms) => owns h ms && (several ms).any ofNumbers then (hyps, (v, []) :: new) else
     let w := v ++ [39] ++ (if env.contains (v ++ [39]) then [39] else [])
     let changed := (hyps.zip maths).map fun (h, ms) => if !(ofTerms || owns h ms) then none else
       (clauseWithLetter v w 8 h).map fun k => let k := overRange w 8 k; if ofTerms then forEachIndex w 8 k else k
     if changed.all (·.isNone) then (hyps, new) else ((hyps.zip changed).map fun (h, k) => k.getD h, (v, w) :: new)) (hyps, [])
 
 /-- `ownIndices` for the conditions of a claim, `If $a_{n+1}=2a_n$ for $n\ge0$, then …`. -/
-def ownIndicesIn (st : St) : Nat → Clause → Clause
-  | 0, c => c
+def ownIndicesIn (st : St) : Nat → Clause → Clause × List (Codes × Codes)
+  | 0, c => (c, [])
   | f + 1, c => match c with
-    | .ifClause h k => .ifClause ((ownIndices st [h] false).1.headD h) (ownIndicesIn st f k)
-    | .ifThen φ k => .ifThen φ (ownIndicesIn st f k)
-    | .under b k => .under b (ownIndicesIn st f k)
-    | c => c
+    | .ifClause h k =>
+      let (hs, new) := ownIndices st [h] false
+      let (k, more) := ownIndicesIn st f k
+      (.ifClause (hs.headD h) k, new ++ more)
+    | .ifThen φ k => let (k, new) := ownIndicesIn st f k; (.ifThen φ k, new)
+    | .under b k => let (k, new) := ownIndicesIn st f k; (.under b k, new)
+    | c => (c, [])
+
+/-- A number of the result to which an assumption gives a range, and nothing says whether the assumption is about this number. -/
+def oneOrEvery (new : List (Codes × Codes)) : M Unit := do
+  if let some (v, _) := new.find? fun (_, w) => w.isEmpty then
+    let q := w!"$" ++ v ++ w!"$"
+    fail E.final (q ++ w!" is one number here, and this assumption about values at several places says for which " ++ q ++ w!" it holds: write for all " ++ q ++
+      w!" with the range if it is about every such number (for all $x\\ge1$), or use another letter")
 
 /-- The text of a finding with the letters that the author writes, for those of `ownIndices`. -/
 def asTheAuthor (new : List (Codes × Codes)) : Nat → Codes → Codes
@@ -23024,7 +23037,9 @@ def claimSentenceCore (c : SentCtx) (topic : Topic) (binds : List Bind) (cls : L
   -- (`Hence the statement holds for $n+1$.`)
   let cls ← cls.mapM fun cl => do pure { cl with clause := ← expandStmt c cl.clause }
   let stI ← get
-  let cls := cls.map fun (cl : CClause) => { cl with clause := ownIndicesIn stI 8 cl.clause }
+  let own := cls.map fun (cl : CClause) => ownIndicesIn stI 8 cl.clause
+  oneOrEvery (own.flatMap (·.2))
+  let cls := (cls.zip own).map fun ((cl, k, _) : CClause × Clause × List (Codes × Codes)) => { cl with clause := k }
   let ownIfs : Bool := laterIfC cls
   -- `If CLAUSE, then A and B`: the hypothesis that the grammar read with the first clause is
   -- one of every later clause too, unless a later clause has its own (as for a hypothesis
@@ -24869,6 +24884,7 @@ def supposeIn (c : SentCtx) (hyps : List Clause) (additive caseLike contra : Boo
     M (List Nat × List Nat) := do
   if c.ctx.kind == .text then fail E.prose
   let (hyps, new) := ownIndices (← get) hyps
+  oneOrEvery new
   tryCatch (stated hyps) fun e => throw (if new.isEmpty then e else { e with detail := asTheAuthor new (e.detail.length + 1) e.detail })
 where stated (hyps : List Clause) : M (List Nat × List Nat) := do
   -- (an assumption of the running text holds in the whole result)
