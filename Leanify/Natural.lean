@@ -9504,7 +9504,9 @@ def loosePairs (toks : List PTok) : List LoosePair :=
   let parts : List (List PTok) := is.flatMap fun i => match i with | .mt ts => (commaParts (bodyOf ts)) | _ => []
   parts.filterMap fun b => do
     let (l, _, r) ← splitTop (fun t => t == .msym 61 || t == .cmd w!"coloneqq") b
-    let h ← defHead l
+    -- (`$D(\mathcal{C},\eta)=(\mathcal{C},\eta)$`: the symbol in front of its arguments, whatever these are)
+    let h ← (defHead l).orElse fun _ =>
+      if (l.getLast?.map (·.tok)) == some (.msym 41) then defHead (l.takeWhile fun t => t.tok != .msym 40) else none
     let (o, x, y, c) ← intervalOf (formulaOf 0 r)
     if o != 40 || c != 41 || endless x || endless y then none
     let sub : List Tok := h.sub.map (·.tok)
