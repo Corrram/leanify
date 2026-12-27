@@ -1060,7 +1060,7 @@ Let $x>0$. Then $x^3>0$. If $x<0$, then $x^3<0$.
 ! the conditions on $x$ exclude each other
 
 Suppose that $x>0$. Then $x^3>0$. Suppose that $x<0$. Then $x^3<0$.
-! the conditions on $x$ exclude each other
+= Let $x$ be a real number. If $x>0$, then $x^3>0$. If $x<0$, then $x^3<0$.
 
 # Phrases in the plural
 

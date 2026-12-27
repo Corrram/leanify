@@ -12213,13 +12213,22 @@ def saysOr : Nat → Tm → Bool
     | .not p | .all _ p | .ex _ p | .lam _ _ p | .guard _ p => saysOr f p
     | _ => false
 
+/-- Whether a formula is a number written with figures alone, `1`, `\frac{-1}2`, `2^{10}-1`. (`\int_0^1F_{\{1,2\}}(s)\,ds` has no letter that varies, and it is none.) -/
+def inFigures : Nat → MT → Bool
+  | 0, _ => false
+  | f + 1, m => match m with
+    | .num _ => true
+    | .neg x => inFigures f x
+    | .add x y | .minus x y | .mul x y | .div x y | .frac x y | .sup x y => inFigures f x && inFigures f y
+    | _ => false
+
 /-- The bounds in figures that a formula writes, `$x<0$`, `$0\le x\le\frac12$`, `$x\in[0,1]$`, as `figureBounds` has them (`none`: a number that is
 written in another way). -/
 def writtenBounds : Nat → MT → List (Bool × Option (Int × Nat) × Bool)
   | 0, _ => []
   | f + 1, m =>
     let bound (below : Bool) (x : MT) (strict : Bool) : List (Bool × Option (Int × Nat) × Bool) :=
-      if (freeIds 64 [] x).isEmpty then [(below, Math.numeralOf x, strict)] else []
+      if inFigures 16 x then [(below, Math.numeralOf x, strict)] else []
     let own := match m with
       | .chain x rest => ((x :: rest.map (·.2)).zip rest).flatMap fun (a, rel, b) => match rel with
         | .lt => bound false b true ++ bound true a true
@@ -12249,7 +12258,7 @@ def writtenIn (cs : List Chunk) : List (Bool × Option (Int × Nat) × Bool) :=
     | .w w, .m ts =>
       if !([w!"than", w!"least", w!"most", w!"above", w!"below", w!"between", w!"and", w!"exceeding"] : List Codes).contains w then [] else
       match Math.parseFormula ts with
-      | some x => if (freeIds 64 [] x).isEmpty then any (Math.numeralOf x) else []
+      | some x => if inFigures 16 x then any (Math.numeralOf x) else []
       | none => []
     | _, _ => []
 
