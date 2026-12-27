@@ -4481,6 +4481,21 @@ Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function with $f(x)>0$ for all $x$. Th
 Let $f,g\colon\mathbb{R}\to\mathbb{R}$ be functions. Suppose that $f=g$ for all $x>0$ and $y>0$. Then $f(2)=g(2)$.
 ! the statement under it does not name $x$
 
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function, and let $b$ be a real number. Then $f$ is positive for $x>0$ if $b>2$, and $f(0)=0$.
+= Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function, and let $b$ be a real number. If $b>2$, then $f$ is positive for $x>0$. We have $f(0)=0$.
+
+Let $f,g\colon\mathbb{R}\to\mathbb{R}$ be functions, and let $b$ be a real number. Then $f=g$ for $x>0$ whenever $b>2$ and $b<5$, and $f(0)=0$.
+= Let $f,g\colon\mathbb{R}\to\mathbb{R}$ be functions, and let $b$ be a real number. If $b>2$ and $b<5$, then $f=g$ for $x>0$. We have $f(0)=0$.
+
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function, and let $b$ and $c$ be real numbers. Then $f$ is positive for $x>0$ if $b>2$, $c>1$, and $f(0)=0$.
+= Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function, and let $b$ and $c$ be real numbers. If $b>2$, $c>1$, and $f(0)=0$, then $f$ is positive for $x>0$.
+
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function, and let $b$ be a real number. Then $f$ vanishes for $x>0$ if $b>2$, but $f(0)=1$.
+= Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function, and let $b$ be a real number. If $b>2$, then $f$ vanishes for $x>0$. We have $f(0)=1$.
+
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function, and let $b$ be a real number. Then $f$ is bounded for $x>0$ if $b>2$, while $f(0)=0$.
+= Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function, and let $b$ be a real number. If $b>2$, then $f$ is bounded for $x>0$. We have $f(0)=0$.
+
 # Consequences after an introduction
 
 Let $x>1$, so that $x^2>1$. Then $x^3>1$.

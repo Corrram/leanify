@@ -123,9 +123,16 @@ tests/NaturalScope/article.tex:392:78: info: claim 55: \forall x\in \mathbb{R}\t
 tests/NaturalScope/article.tex:396:1: info: claim 56: \exists x\in \mathbb{R},\ 0<x\Leftrightarrow x<5
 tests/NaturalScope/article.tex:400:1: warning: `not` may deny both words behind it or the first one alone: write `is not both empty and bounded`, or a verb with each of them (`is not empty and is bounded`): sentence not checked; A is then undefined at line 400
 tests/NaturalScope/article.tex:404:1: warning: the condition at the end is about the object of `no` or `there is` (`no real number $x$ satisfies $x^2=4$ unless $x=2$`), and may be read inside of the existence or not: write `every real number $x$ with $x^2=4$ satisfies …`, or put the condition into the description (`no real number $x$ with $x<3$ satisfies …`): sentence not checked
-tests/NaturalScope/article.tex: 15 definitions, 57 claims
+tests/NaturalScope/article.tex:410:39: info: claim 57: \forall x\in \mathbb{R},\ \forall y\in \mathbb{R}\text{ with }2<y,\ 1<x
+tests/NaturalScope/article.tex:410:39: info: claim 58: \forall x\in \mathbb{R},\ 3<x
+tests/NaturalScope/article.tex:414:83: info: claim 59: \forall x\in \mathbb{R}\to \mathbb{R},\ \forall y\in \mathbb{R}\text{ with }2<y,\ \operatorname{positive}(x)\text{ on }\{z:0<z\}
+tests/NaturalScope/article.tex:414:83: info: claim 60: \forall x\in \mathbb{R}\to \mathbb{R},\ x(0)=0
+tests/NaturalScope/article.tex:418:83: info: claim 61: \forall x\in \mathbb{R}\to \mathbb{R},\ \forall y\in \mathbb{R}\text{ with }2<y,\ \forall z\in \mathbb{R}\text{ with }0<z,\ x(z)=0
+tests/NaturalScope/article.tex:418:83: info: claim 62: \forall x\in \mathbb{R}\to \mathbb{R},\ x(0)=1
+tests/NaturalScope/article.tex:422:83: warning: Theorem "Let $f\colon\mathbb{R}\to\mathbb…" is only partly checked: Leanify cannot read 1 of its 2 sentences (line 422); a form reads it up to "for $…$ if $…$", and none reads it with "or $…$" after that (docs/writing.md lists the forms that are read)
+tests/NaturalScope/article.tex: 15 definitions, 63 claims
   text: 0 compiled, 0 failed, 3 prose (of 3)
-  results: 129 compiled, 39 failed, 0 prose (of 168)
-  all: 129 compiled, 39 failed, 3 prose (of 171)
-tests/NaturalScope/article.tex: 5 of the 57 claims follow a sentence of their result or proof that is not read: their readings may lack a hypothesis, or keep one that has ended (--claims names them)
+  results: 136 compiled, 39 failed, 1 prose (of 176)
+  all: 136 compiled, 39 failed, 4 prose (of 179)
+tests/NaturalScope/article.tex: 5 of the 63 claims follow a sentence of their result or proof that is not read: their readings may lack a hypothesis, or keep one that has ended (--claims names them)
 tests/NaturalScope/article.tex: defined here in sentences that are not read, and taken as given (what is stated about them is read, and holds whatever they mean): ninth real number, tenth number, fifteenth function

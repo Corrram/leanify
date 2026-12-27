@@ -12539,7 +12539,7 @@ it. With `A`, `B`, `C`, `D` for statements:
 | written | read as |
 | --- | --- |
 | `A if B and C.`, `A whenever B, C, and D.` | all of them are conditions of `A` |
-| `A if B, and C.`, `A only if B, and C.`, `A if and only if B, and C.` | two statements. The second one is `C`: a new statement begins after a comma |
+| `A if B, and C.`, `A only if B, and C.`, `A if and only if B, and C.` | two statements. The second one is `C`: a new statement begins after a comma. So it does behind a range, `$f$ is positive for $x>0$ if $b>2$, and $f(0)=0$.`, and with `, but C`, `, while C` and `, whereas C`. In a definition, all of it is the condition: `$x$ is called good if B, and C.` |
 | `A, and B if C.` | `A`, and `If C, then B.` Also in an assumption and after `such that` |
 | `A, B if C.`, `A, B if and only if C.` (`only if`, `unless`, `whenever`) | the same without the `and`: what stands behind `B` is about `B` |
 | `A if and only if B and C.`, `A if and only if B, C, and D.` | the second side is all of them |
