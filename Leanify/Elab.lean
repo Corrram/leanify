@@ -5388,6 +5388,64 @@ def shortText : Nat → MT → Option Codes
     | .app (.id g) [a] => if g.head? == some 64 then none else (shortText f a).map fun x => g ++ [40] ++ x ++ [41]
     | _ => none
 
+/-- Whether the words that introduce a set say that it is a structure of its own: `subgroup`, not `subset`. -/
+def ofSubstructure (words : List Codes) : Bool := words.any fun w => (w!"sub").isPrefixOf w && w != w!"subset" && w != w!"subsets"
+
+/-- Whether the words that introduce a set say no more than that it consists of elements of the structure around it: a subset, an ideal, a basis, or a set that a formula puts there
+(`A\subseteq R`). The centre of `G` is a structure of its own. -/
+def ofMereSet (words : List Codes) : Bool := !ofSubstructure words && (words.isEmpty ||
+  words.any [w!"subset", w!"subsets", w!"ideal", w!"ideals", w!"set", w!"sets", w!"basis", w!"bases"].contains)
+
+/-- The outermost sets into which the text has put the set `s` of elements, `R` for a subset of an ideal of `R` (several, for a set that is made of sets), and the sets on the way
+from `s` that are structures of their own, the subrings of `R`. -/
+def outermost (st : St) : Nat → MT → List MT × List MT
+  | 0, _ => ([], [])
+  | f + 1, s =>
+    let ofLetter (n : Codes) : List MT × List MT :=
+      match originOf st n with
+      | none => ([s], [])
+      | some o =>
+        let own : List MT := if ofSubstructure o.words then [s] else []
+        -- (a field extension of `K` does not lie in `K`)
+        let lies : Bool := ofSubstructure o.words || ofMereSet o.words
+        match o.inside with
+        | some m => if !lies || Math.sameTerm 16 m (.id n) then ([s], own) else
+          let (r, l) := outermost st f m
+          (r, own ++ l)
+        | none => ([s], own)
+    match s with
+    | .id n | .sub (.id n) _ => ofLetter n
+    | .app (.id op) [a, b] =>
+      if ![w!"\\cup", w!"\\cap", w!"\\setminus"].contains op then ([s], []) else
+      let (r, l) := outermost st f a
+      let (r', l') := outermost st f b
+      (r ++ r', l ++ l')
+    | .sup a (.id c) => if c == w!"c" || c == w!"\\complement" then outermost st f a else ([s], [])
+    | .setOf _ d _ => outermost st f d
+    | _ => ([s], [])
+
+/-- Notions whose value is a set in a larger space: `the closure of $A$`. -/
+def setNotions : List Codes := [w!"closure", w!"interior", w!"boundary", w!"frontier", w!"centre", w!"center", w!"kernel", w!"image", w!"ball", w!"sphere"]
+
+/-- Whether the text describes the set `m` as such a set: `Let $F$ be the closure of $A$.` -/
+def isDescribed (st : St) (m : MT) : Bool := match m with
+  | .id n => (originOf st n).any fun o => o.words.head? == some w!"@the" && !o.words.contains w!"algebraic" && o.words.any setNotions.contains
+  | _ => false
+
+/-- Whether the set `m` of elements is a whole structure in the field `structures`, where structures are sets: the text puts it into no other set. -/
+def isStructure (st : St) (m : MT) : Bool :=
+  let made : Bool := match m with
+    | .app (.id op) _ => op == w!"@bigcup" || op == w!"@bigcap" || st.objSigs.any (·.2.1 == op)
+    | .app _ _ | .finset _ | .setCond _ _ | .image _ _ _ => true
+    | m => isDescribed st m
+  !made && (outermost st 8 m).1.any (Math.sameTerm 16 m)
+
+/-- The name of the structure around the set `m` in the field `structures`, for a finding. -/
+def structureName (st : St) (m : MT) : Codes :=
+  match (outermost st 8 m).1 with
+  | r :: rs => if rs.all (Math.sameTerm 16 r) && !Math.sameTerm 16 r m then (shortText 16 r).getD w!"X" else w!"X"
+  | [] => w!"X"
+
 /-- What the text has put an object into, other than the whole line or the whole structure. -/
 structure Around where
   /-- the set, for a finding: `$\mathbb{N}$`, `the set of positive integers` -/
@@ -5410,6 +5468,8 @@ structure Around where
   dense : Bool := false
   /-- it is a structure of its own, as a subgroup is -/
   own : Bool := false
+  /-- in the field `structures`, where structures are sets: the structure around it -/
+  whole : Option Codes := none
   deriving Inhabited
 
 /-- The words of the nouns for the vertices of a graph. -/
@@ -5427,7 +5487,11 @@ def aroundOf (st : St) (t : Ty) : Nat → Origin → Option Around
     match o.inside with
     | some m =>
       let formula := shortText 16 m
-      let a : Around := { text := match formula with | some x => [36] ++ x ++ [36] | none => w!"the set that the text names", formula := formula }
+      -- (a structure of the field `structures` is a set, too: `X`, for `A\subseteq X`)
+      let ofSets : Bool := !t.bound && ofElements st.vocab t
+      if ofSets && isStructure st m then none else
+      let a : Around := { text := match formula with | some x => [36] ++ x ++ [36] | none => w!"the set that the text names", formula := formula,
+                          whole := if ofSets then some (structureName st m) else none }
       match m with
       | .id n =>
         if n == w!"\\mathbb{R}" then none
@@ -5570,6 +5634,7 @@ def setLetters : Nat → MT → List Codes
 /-- The name of a type in a formula: `\mathbb{R}`, `G`. -/
 def wholeName (t : Ty) : M Codes := do
   if t == .real then return w!"\\mathbb{R}"
+  if !t.bound && ofElements (← get).vocab t then return w!"X"
   let n ← tyName t
   let n := if n.head? == some 36 && n.getLast? == some 36 then (n.drop 1).dropLast else w!"X"
   pure (if n == w!"\\mathrm{Vec}" then w!"\\mathbb{R}^n" else n)
@@ -5619,7 +5684,7 @@ def insideArgs (p : Phrase) (args : List (MT × Tm × Ty)) : M Unit := do
       let unnamed : Codes := match m with
         | .id x => if isWritten st x then [] else w!" ($" ++ x ++ w!"$ stands for the set, which has no letter in the text)"
         | _ => []
-      if !same then fail E.stop (aroundText (t == .real) (← wholeName t) ((shortText 16 m).getD w!"A") a s ++ unnamed)
+      if !same then fail E.stop (aroundText (t == .real) (a.whole.getD (← wholeName t)) ((shortText 16 m).getD w!"A") a s ++ unnamed)
     | _ => pure ()
 
 /-- The words of a phrase say where they are meant: `on $[a,b]$`, `at $c$`, `from $a$ to infinity`, `of the first $n$ terms`. -/
@@ -7055,7 +7120,7 @@ def opTerm (T : Scope → PF → MT → M (Tm × Ty)) : Nat → Scope → PF →
         if let some r ← tryCatch (some <$> T sc pf (.chain y [(.mem, x)])) (fun _ => pure none) then
           if r.2 == .prop then return some r
         set st0
-        if let some r ← tryCatch (some <$> T sc pf (.chain y [(.subset, x)])) (fun _ => pure none) then
+        if let some r ← tryCatch (some <$> T sc pf (.chain y [(.subset, x)])) (fun e => if e.code == E.stop then throw e else pure none) then
           if r.2 == .prop then return some r
         set st0
         fail E.type
@@ -9192,9 +9257,10 @@ def term : Nat → Scope → PF → MT → M (Tm × Ty)
             if candsIn.isEmpty then return none
             let [.id k] := actual | return none
             let st ← get
-            let some (_, _, cts) := st.complements.find? (fun ((e, n, _) : Nat × Codes × List MTok) =>
-                n == k && (e == st.curEnv || st.curProved == some e)) | return none
-            let some cm := Math.parseFormula cts | return none
+            let comp := (st.complements.find? (fun ((e, n, _) : Nat × Codes × List MTok) =>
+                n == k && (e == st.curEnv || st.curProved == some e))).bind fun x => Math.parseFormula x.2.2
+            -- (or the set of its domain, `A\subseteq X`)
+            let some cm := comp.orElse fun _ => (originOf st k).bind (·.inside) | return none
             let ts2 ← (actual ++ [cm]).mapM (term f sc pf)
             for n in candsIn do
               let st1 ← get
@@ -9815,6 +9881,24 @@ def term : Nat → Scope → PF → MT → M (Tm × Ty)
       | none =>
       match supps 8 x with
       | none => do
+        -- (`Let $U$ be an open set.` beside a space `X`: a set of real numbers, which is no part of a set of points of `X`)
+        let st0 ← get
+        let setOfElements (m : MT) : M Bool := tryCatch (do
+          let (_, t) ← term f sc pf m
+          pure (match t with | .fn t .prop => t != .real && ofElements st.vocab t | _ => false)) fun _ => pure false
+        let ofNumbers (m : MT) : Option Codes := match m with
+          | .id n => if (lookupLocal sc n).any (·.2 == .fn .real .prop) then some n else none
+          | _ => none
+        let mixed : Option (Codes × MT) ← (do
+          if let some n := ofNumbers x then if ← setOfElements k then return some (n, k)
+          if let some n := ofNumbers k then if ← setOfElements x then return some (n, x)
+          pure none : M (Option (Codes × MT)))
+        set st0
+        if let some (n, m) := mixed then
+          let name (d : Codes) (x : Codes) : Codes := if x.isEmpty || x.contains 64 then d else [36] ++ x ++ [36]
+          let u : Codes := if n.isEmpty || n.contains 64 then w!"U" else n
+          fail E.stop (name w!"the object" n ++ w!" is a set of real numbers here, and " ++ name w!"the other set" ((shortText 16 m).getD []) ++
+            w!" is a set of elements of a structure: say of which structure it is a subset (`subset $" ++ u ++ w!"$ of $X$` for `set $" ++ u ++ w!"$`)")
         let sc' : Scope := (w!"@x", Ty.real) :: sc
         let a ← member f sc' (.loc 0, .real) x
         let b ← member f sc' (.loc 0, .real) k

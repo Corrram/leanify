@@ -11166,7 +11166,7 @@ Further forms that the fields use (they are read for any vocabulary):
 | `Let $X$ be a topological space and let $A\subseteq X$ be closed.`, `$A\subseteq X$` | a subset of the space (of its elements, not of numbers) |
 | `Let $A,B\subseteq X$.`, `let $U,V,W\subseteq X$` | several subsets bound by one formula, as `$x,y\in A$` binds several elements (`\subsetneq`: proper subsets) |
 | `$a\in A^c$`, `$a\in A^{\complement}$`, `If $a\in A^c$, then $a\notin A$.` | the complement of a subset (`Aᶜ`). In a condition the letter `c` is no variable where `A` is a set that the result has bound before the sentence and `c` stands nowhere else (`If $x\in A^c$ and $c>0$` binds `c`); a set that the same sentence binds (`For every $A\subseteq X$, if $a\in A^c$, …`) still gives `c` a binder of its own. The complement of a set that the text puts into a smaller one (`Let $A\subseteq\mathbb{N}$.`) is refused: write `$\mathbb{N}\setminus A$` ([Indefinites inside other noun phrases](#indefinites-inside-other-noun-phrases)) |
-| `Let $H\subseteq G$ be a normal subgroup.`, `Let $I\subseteq R$ be an ideal.`, `Let $a\in R$ be a unit.` | a noun whose complement is left out takes the set of the variable's domain (`a normal subgroup of $G$`, `a unit of $R$`) |
+| `Let $H\subseteq G$ be a normal subgroup.`, `Let $I\subseteq R$ be an ideal.`, `Let $a\in R$ be a unit.` | a noun whose complement is left out takes the set of the variable's domain (`a normal subgroup of $G$`, `a unit of $R$`); where this set is a mere subset `A` of a structure `R`, `Let $a\in A$ be a unit.` is an element of `A` that is a unit of `R` ([Indefinites inside other noun phrases](#indefinites-inside-other-noun-phrases)) |
 | `Then $(x_n)$ is a Cauchy sequence.` | the adjectives, of a sequence in a space: the noun of its own objects after them says nothing more |
 | `Every positive integer $n\ge2$ can be written as a product of primes.`, `… can be expressed as …` | `… is a product of primes` |
 | `Let $f\colon[0,1]\to\mathbb{R}$ be continuous and nonnegative with $\int_0^1f(x)\,dx=0$.` | adjectives joined by `and`, then the conditions |
@@ -12185,14 +12185,14 @@ Conditions and the objects of `Let`:
 | `For all $n\ge1$ we have $a_n\le C$ for some constant $C$.`, `Every real number $x$ satisfies $f(x)\le C$ for some constant $C$.` | a finding: behind a range over numbers, a constant can be one for all of them or a number for each. Write `there is a constant $C$ such that … for all $n$`, or `for every $n$ there is a real number $C$ such that …` |
 | `If $x$ is a real number and $x>1$, then …`, `If $f\colon X\to Y$ is injective, then …`, `If $n$ is odd, then …`, where nothing has introduced the letter | `Let $x$ be a real number.`, and the rest of the condition. `Let $n$ be odd.` is about an odd integer |
 | `If a real number $x$ is positive, then …`, `If two integers $a$ and $b$ are odd, then …`, `Suppose that a real number $x$ satisfies $x>1$.` | the object first (`Let $x$ be a real number.`), and what is said of it. The statement is about every such object |
-| `If $U\subseteq X$ is open and $V\subseteq X$ is open, then …`, `Suppose that $x,y\in G$ are central.` | the memberships, and what is said of the letters |
+| `If $U\subseteq X$ is open and $V\subseteq X$ is open, then …`, `Suppose that $x,y\in G$ are central.` (field `types`) | the memberships, and what is said of the letters |
 | `For all integers $a$ and $b$, not both zero, …`, `Given real numbers $x<y$, …` | `Let $a$ and $b$ be integers, not both zero.`, and the statement |
 | `Suppose that A, that B, and that C.` | a sentence for each condition |
 | `real numbers $x$ and $y$ with $x>0$, $y>0$ and $x+y=1$`, `integers $m$ and $n$ such that $m$ is even, $n$ is odd, and $m<n$` | every condition of the list |
 | `Let $f$ be a function such that for every real number $x$ we have $f(x)>0$.` | `Let $f$ be a function.`, and `Suppose that for every real number $x$ we have $f(x)>0$.` The same with every other condition after `such that` |
 | `Let $x$ be a real number and suppose that $x>1$.`, `Suppose that $n$ is odd, and write $m=n+1$.` | a sentence for each verb |
 | `Let $G$ be a group, $H$ a subgroup of $G$, and $x\in G$.` | a `Let` for each object |
-| `Let $x,y\in G$ be central.`, `Let $U\subseteq X$ and $V\subseteq X$ be open.`, `Let $f,g\colon A\to B$ be continuous.` | `Let $x,y\in G$. Suppose that $x$ and $y$ are central.` What stands after `be` is said of all subsets, of all maps, and of all elements of one set. For elements of different sets (`Let $x\in\mathbb{R}$ and $n\in\mathbb{N}$ be odd.`) the sentence gets a finding |
+| `Let $x,y\in G$ be central.` (field `types`), `Let $U\subseteq X$ and $V\subseteq X$ be open.`, `Let $f,g\colon A\to B$ be continuous.` | `Let $x,y\in G$. Suppose that $x$ and $y$ are central.` What stands after `be` is said of all subsets, of all maps, and of all elements of one set. For elements of different sets (`Let $x\in\mathbb{R}$ and $n\in\mathbb{N}$ be odd.`) the sentence gets a finding |
 | `Let $f,g\colon A\to B$.` | a `Let` for each map |
 | `Let $A\subseteq B\subseteq X$.`, `Let $x\in A\subseteq X$.`, where the sentence introduces the middle set too | `Let $B\subseteq X$. Let $A\subseteq B$.` |
 | `Let $1\le k\le n$ be integers.`, `Let $a\ge1$ and $b\ge1$ be integers.` | `Let $k,n$ be integers with $1\le k\le n$.`, a sentence for each |
@@ -13228,13 +13228,31 @@ Words that say the same in the part and in the whole structure are read as befor
 | `Let $U$ be an open subset of $A$.` (`closed`, `dense`) with a subset `A` of a space `X` | read if `A` is introduced as an open (closed) subset of `X`, where `open in $A$` and `open in $X$` are the same (a compact set of real numbers or of points of `\mathbb{R}^n` is closed). Otherwise refused: write `an open subset $U$ of $X$ with $U\subseteq A$`, or `$U=A\cap V$ for some open subset $V$ of $X$` |
 | `Let $K\subseteq\mathbb{R}^n$ be compact. Then every closed subset of $K$ is compact.` (`Let $K$ be a compact subset of $\mathbb{R}^n$.`, `Let $K$ be a compact set of real numbers.`) | read, as `K` is closed. The sentence that introduces `K` has to say it. After `Let $K\subseteq\mathbb{R}^n$. Suppose that $K$ is compact.`, and in `If $K$ is compact, then every closed subset of $K$ is compact.`, the phrase `closed subset of $K$` is refused, and the finding says how to introduce `K` |
 | `Let $A\subseteq P$ and let $B\subseteq A$. If $A$ is bounded above, then $B$ is bounded above.`, `Let $A$ be a nowhere dense set of real numbers and let $B\subseteq A$. Then $B$ is nowhere dense.` | words that the text says of the subset `A` too are meant in the structure around `A`. Without them, `$B$ is bounded above` is refused |
-| `$A$ contains a unit.`, `$I$ contains no prime ideal.` | a unit, a prime ideal of the ring that lies in `A`, in `I` |
-| `$H$ contains a normal subgroup.` | refused: write `a normal subgroup of $G$` or `a normal subgroup of $H$` |
+| with a subset `A` and an ideal `I` of a ring `R`: `$A$ contains a unit.`, `$I$ contains no prime ideal.`, `Every element of $A$ is a unit.`, `Let $x\in A$ be a unit.`, `a unit in $I$` | a unit, a prime ideal of `R` that lies in `A`, in `I`. A subset has no units of its own: `a unit of $A$` is refused, and the wording is `a unit of $R$ contained in $A$` |
+| `$H$ contains a normal subgroup.`, `$S$ contains a unit.` with a subring `S` (`$A$ contains a unit.` with a subset `A` of `S`) | refused: write `a normal subgroup of $G$` or `a normal subgroup of $H$` |
+| `$A$ contains a least element.` with a subset `A` of an ordered set | an element of `A` that is less than the other elements of `A`. `an upper bound` alone is refused: write `an upper bound of $A$` |
 | after `Let $A\subseteq\mathbb{N}$.` (`Let $A$ be a set of positive integers.`): `the complement of $A$`, `$A^c$`, `$A$ is dense` | refused: write `$\mathbb{N}\setminus A$` or `$\mathbb{R}\setminus A$`, `dense in $\mathbb{R}$` |
 | `a closed subset of $[0,1]$`, `Let $A$ be a set of positive real numbers. If $A$ is open, …` | the words of the real line, which say the same in this set |
 | `an open subset of $[0,1]$`, `a dense subset of $[0,1]$` | refused: write `an open set $A$ of real numbers with $A\subseteq[0,1]$`, `a subset of $[0,1]$ that is dense in $[0,1]$` |
 | after `Let $S$ be a set of vertices of $G$.`: `$S$ is connected`, `the diameter of $S$` (`closed`, `convex`, …); after `Let $v$ be a vertex of $G$.`: `$v$ is even` | refused: these are words about real numbers |
 | after `Let $v$ be a vertex of $G$.`: `the degree of $v$`; `For a vertex $v$ of $G$, let $d(v)$ denote the degree of $v$.`, `the degree of every vertex of $G$`; `The degree of a vertex $v$ of a graph $G$ is denoted by $d_G(v)$.` | the degree in `G`, the graph that the text names with the vertex. Refused if another graph is in force (`Let $H$ be a graph.`): write `the degree of $v$ in $G$` |
+
+These rows are about articles with the field `types`. In the default vocabulary a part of a structure is a
+set of elements as the whole structure is. Some words that the table refuses are read in the part there:
+`a basis of $W$`, `a prime element of $S$`, `a generating set of $H$`, `the exponent of $H$`,
+`an open subset of $Y$` with a subspace `Y`. The rows with `contains`, `every element of $A$ is a unit`,
+`Let $x\in A$ be a unit.` and `an open subset of $A$` hold in both. `maximal`, `prime` and `principal`
+are words about ideals in the default vocabulary: `a maximal subgroup` is refused, and `a proper subgroup`
+is one that is not the whole group. The word `central` is one of the field `types` alone. In the default
+vocabulary `an open set` alone is a set of real numbers, also beside a space:
+
+| written, with subsets `A` and `B` of a space `X` | read as |
+| --- | --- |
+| `$A$ is open.`, `$X\setminus A$ is closed.`, `$A\cap B$ is dense.`, `The closure of $A$ is closed.` | open, closed, dense in `X`, the space into which the text has put `A` (`Let $A\subseteq X$.`, `a subset $A$ of $X$`) |
+| `Let $U\subseteq A$ be open.`, `every closed set $U\subseteq A$`, `$U$ is dense` after `Let $U\subseteq A$.` | refused: the words can be meant in `X` or in `A`. Write `open in $X$` or `open in $A$`. After `Let $A$ be an open subset of $X$.` the word `open` is read, as the two are the same there |
+| `$A$ contains a nonempty open set.`, `$X$ contains a compact set.` | a nonempty open subset of `X` that lies in `A`, a compact subset of `X` |
+| `$A$ contains a dense set.` | refused: write `a dense subset of $X$` or `a dense subset of $A$` |
+| `Let $U$ be an open set with $U\subseteq A$.`, `$A$ is contained in an open set.` | refused: write `an open subset $U$ of $X$` |
 
 ### Notions that the article defines in words that are not read
 

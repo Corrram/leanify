@@ -6205,6 +6205,136 @@ Let $G$ be a group and let $H$ be a subgroup of $G$. Then $H$ is the subgroup of
 Let $V$ be a real vector space and let $W$ be a subspace of $V$. Then $W$ is the subspace of $V$.
 ! with a noun alone
 
+# A notion of a structure, said of an object of a part
+
+Let $R$ be a commutative ring and let $A$ be a subset of $R$. If $A$ contains a unit, then $A$ is nonempty.
+= Let $R$ be a commutative ring and let $A$ be a subset of $R$. If $A$ contains a unit of $R$, then $A$ is nonempty.
+
+Let $R$ be a commutative ring and let $A$ be a subset of $R$. Then $A$ contains no unit.
+= Let $R$ be a commutative ring and let $A$ be a subset of $R$. Then there is no unit $u$ of $R$ with $u\in A$.
+
+Let $R$ be a commutative ring and let $I$ be an ideal of $R$. Then $I$ contains a prime ideal.
+= Let $R$ be a commutative ring and let $I$ be an ideal of $R$. Then $I$ contains a prime ideal of $R$.
+
+Let $R$ be a commutative ring and let $I$ be an ideal of $R$. Let $A$ be a subset of $I$. Then $A$ contains a prime element.
+= Let $R$ be a commutative ring and let $I$ be an ideal of $R$. Let $A$ be a subset of $I$. Then $A$ contains a prime element of $R$.
+
+Let $R$ be a commutative ring and let $S$ be a subring of $R$. Then $S$ contains a unit.
+! `unit` can be meant in $R$ or in $S$
+
+Let $G$ be a group and let $A$ be a subset of $G$. Then $A$ contains a normal subgroup.
+= Let $G$ be a group and let $A$ be a subset of $G$. Then $A$ contains a normal subgroup of $G$.
+
+Let $G$ be a group and let $H$ be a subgroup of $G$. Then $H$ contains a normal subgroup.
+! `normal subgroup` can be meant in $G$ or in $H$
+
+Let $G$ be a group and let $H$ be a subgroup of $G$. Then $H$ contains a subgroup of index $2$.
+= Let $G$ be a group and let $H$ be a subgroup of $G$. Then there is a subgroup $K$ of $H$ of index $2$.
+
+Let $V$ be a vector space and let $A$ be a subset of $V$. Then $A$ contains a basis.
+= Let $V$ be a vector space and let $A$ be a subset of $V$. Then $A$ contains a basis of $V$.
+
+Let $X$ be a topological space and let $A$ be a subset of $X$. Then $A$ contains a nonempty open set.
+= Let $X$ be a topological space and let $A$ be a subset of $X$. Then $A$ contains a nonempty open subset of $X$.
+
+Let $X$ be a topological space and let $A$ be a subset of $X$. Then $A$ contains a dense set.
+! `dense subset` can be meant in $X$ or in $A$
+
+Let $X$ be a topological space. Then $X$ contains a nonempty open set.
+= Let $X$ be a topological space. Then there is a nonempty open subset $U$ of $X$.
+
+Let $X$ be a topological space and let $A$ be a subset of $X$. Let $U$ be an open set with $U\subseteq A$. Then $U$ is finite.
+! $U$ is a set of real numbers here
+
+Let $R$ be a commutative ring and let $A$ be a subset of $R$. Then every element of $A$ is a unit.
+= Let $R$ be a commutative ring and let $A$ be a subset of $R$. Then every element of $A$ is a unit of $R$.
+
+Let $R$ be a commutative ring and let $A$ be a subset of $R$. Then some element of $A$ is a unit.
+= Let $R$ be a commutative ring and let $A$ be a subset of $R$. Then some element of $A$ is a unit of $R$.
+
+Let $R$ be a commutative ring and let $A$ be a subset of $R$. Let $x\in A$ be a unit. Then $x\ne0$.
+= Let $R$ be a commutative ring and let $A$ be a subset of $R$. Let $x$ be a unit of $R$ with $x\in A$. Then $x\ne0$.
+
+Let $R$ be a commutative ring and let $I$ be an ideal of $R$. Let $x$ be a unit in $I$. Then $x\ne0$.
+= Let $R$ be a commutative ring and let $I$ be an ideal of $R$. Let $x$ be a unit of $R$ with $x\in I$. Then $x\ne0$.
+
+Let $R$ be a commutative ring and let $S$ be a subring of $R$. Let $A$ be a subset of $S$. Then $A$ contains a unit.
+! `unit` can be meant in $R$ or in $S$
+
+Let $P$ be a partially ordered set and let $A$ be a subset of $P$. Then $A$ contains a least element.
+= Let $P$ be a partially ordered set and let $A$ be a subset of $P$. Then $A$ has a least element.
+
+Let $P$ be a partially ordered set and let $A$ be a subset of $P$. Then $A$ contains an upper bound.
+! is read with the set that it belongs to
+
+Let $R$ be a commutative ring and let $A$ be a subset of $R$. Then every element of $A$ is irreducible.
+= Let $R$ be a commutative ring and let $A$ be a subset of $R$. Then every element of $A$ is irreducible in $R$.
+
+Let $G$ be a group and let $H\subseteq G$ be a subgroup. If $H$ is normal, then $H$ is finite.
+= Let $G$ be a group and let $H\subseteq G$ be a subgroup. If $H$ is normal in $G$, then $H$ is finite.
+
+Let $R$ be a commutative ring and let $I\subseteq R$ be an ideal. If $I$ is prime, then $I$ is finite.
+= Let $R$ be a commutative ring and let $I\subseteq R$ be an ideal. If $I$ is a prime ideal of $R$, then $I$ is finite.
+
+Let $G$ be a group and let $H$ be a maximal subgroup of $G$. Then $H$ is finite.
+! `maximal` is read of an ideal of a ring here
+
+Let $X$ be a topological space and let $A\subseteq X$. Then $A$ is open if and only if $X\setminus A$ is closed.
+= Let $X$ be a topological space and let $A\subseteq X$. Then $A$ is open in $X$ if and only if $X\setminus A$ is closed in $X$.
+
+Let $X$ be a topological space and let $A,B\subseteq X$ be open. Then $A\cap B$ is open.
+= Let $X$ be a topological space and let $A,B\subseteq X$. Suppose that $A$ is open in $X$ and $B$ is open in $X$. Then $A\cap B$ is open in $X$.
+
+Let $X$ be a topological space. Let $U\subseteq X$ and $V\subseteq X$ be open. Then $U\cup V$ is open.
+= Let $X$ be a topological space. Let $U,V\subseteq X$. Suppose that $U$ is open in $X$ and $V$ is open in $X$. Then $U\cup V$ is open in $X$.
+
+Let $X$ be a topological space. If $U\subseteq X$ is open and $V\subseteq X$ is open, then $U\cap V$ is open.
+= Let $X$ be a topological space. If $U\subseteq X$ is open in $X$ and $V\subseteq X$ is open in $X$, then $U\cap V$ is open in $X$.
+
+Let $X$ be a topological space and let $A\subseteq X$. Then the closure of $A$ is closed.
+= Let $X$ be a topological space and let $A$ be a subset of $X$. Then the closure of $A$ is closed in $X$.
+
+Let $X$ and $Y$ be topological spaces and let $f\colon X\to Y$ be a continuous map. Let $V$ be an open subset of $Y$. Then $f^{-1}(V)$ is open.
+= Let $X$ and $Y$ be topological spaces and let $f\colon X\to Y$ be a continuous map. Let $V$ be an open subset of $Y$. Then $f^{-1}(V)$ is open in $X$.
+
+Let $X$ be a topological space and let $A\subseteq X$. Let $U\subseteq A$ be open. Then $U$ is finite.
+! `open` can be meant in $A$ or in $X$
+
+Let $X$ be a topological space and let $A\subseteq X$. Then every open set $U\subseteq A$ is finite.
+! `open` can be meant in $A$ or in $X$
+
+Let $X$ be a topological space and let $A\subseteq X$. Let $U$ be a closed subset of $A$. Then $U$ is finite.
+! `closed` can be meant in $X$ or in $A$
+
+Let $X$ be a topological space and let $Y$ be a subspace of $X$. Let $U\subseteq Y$ be open. Then $U$ is finite.
+= Let $X$ be a topological space and let $Y$ be a subspace of $X$. Let $U$ be an open subset of $Y$. Then $U$ is finite.
+
+#vocab types
+
+Let $R$ be a commutative ring and let $A$ be a subset of $R$. Then every element of $A$ is a unit.
+= Let $R$ be a commutative ring and let $A$ be a subset of $R$. Then every element of $A$ is a unit of $R$.
+
+Let $R$ be a commutative ring and let $A$ be a subset of $R$. Then some element of $A$ is a unit.
+= Let $R$ be a commutative ring and let $A$ be a subset of $R$. Then some element of $A$ is a unit of $R$.
+
+Let $R$ be a commutative ring and let $A$ be a subset of $R$. Let $x\in A$ be a unit. Then $x\ne0$.
+= Let $R$ be a commutative ring and let $A$ be a subset of $R$. Let $x$ be a unit of $R$ with $x\in A$. Then $x\ne0$.
+
+Let $R$ be a commutative ring and let $I$ be an ideal of $R$. Let $x$ be a unit in $I$. Then $x\ne0$.
+= Let $R$ be a commutative ring and let $I$ be an ideal of $R$. Let $x$ be a unit of $R$ with $x\in I$. Then $x\ne0$.
+
+Let $R$ be a commutative ring and let $A$ be a subset of $R$. Let $x$ be a unit of $A$. Then $x\ne0$.
+! write `a unit of $R$ contained in $A$`
+
+Let $R$ be a commutative ring and let $S$ be a subring of $R$. Let $A$ be a subset of $S$. Then $A$ contains a unit.
+! `unit` can be meant in $R$ or in $S$
+
+Let $P$ be a partially ordered set and let $A$ be a subset of $P$. Then $A$ contains a least element.
+= Let $P$ be a partially ordered set and let $A$ be a subset of $P$. Then $A$ has a least element.
+
+Let $P$ be a partially ordered set and let $A$ be a subset of $P$. Then $A$ contains an upper bound.
+! is read with the set that it belongs to
+
 #vocab numbers
 
 Let $a$ and $b$ be positive real numbers. Then the quotient of $a$ by $b$ is an integer.
