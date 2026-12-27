@@ -594,7 +594,7 @@ Let $n$ be an even integer. There is an integer $k$ with $n=2k$. Let $d$ be a di
 ! an earlier sentence says that there is such an object
 
 Let $(a_n)$ be a sequence of real numbers. Suppose that $a_k\le0$ for some integer $k\ge1$. Then $a_{k+1}\le0$.
-! an earlier sentence says that there is such an object
+! nothing says for which $k$ the statement about $a_k$ holds
 
 Let $(a_n)$ be a sequence with limit $1$. There is an $N\in\mathbb{N}$ such that $a_n>0$ for all $n\ge N$. Let $n\ge N$. Then $a_n>0$.
 ! an earlier sentence says that there is such an object
@@ -6889,7 +6889,7 @@ If $d$ divides $a$ and $d$ divides $b$, then $a+b$ is a multiple of $d$.
 = If $d\mid a$ and $d\mid b$, then $a+b$ is a multiple of $d$.
 
 If $a$ is a multiple of $b$ and $b$ is a multiple of $c$, then $a$ is a multiple of $c$.
-~ If $a$ is a multiple of $b$, then $a$ is a multiple of $c$.
+~ If $a$ is a multiple of $b$ and $b$ is a multiple of $c$, then $c$ is a multiple of $a$.
 
 Let $p$ and $a$ be real numbers. Suppose that $p$ is an integer. Then $2p$ is a multiple of $p$.
 = Let $p$ and $a$ be real numbers. Suppose that $p\in\mathbb{Z}$. Then $2p$ is a multiple of $p$.
@@ -7077,6 +7077,54 @@ For all $x$, $2x$ is a multiple of $x$.
 Let $f\colon[0,\infty)\to\mathbb{R}$ be a function. Let $m(t)=f(t)+1$ for $t\ge0$. Then $m(t)\ge f(t)$ for all $t$.
 = Let $f\colon[0,\infty)\to\mathbb{R}$ be a function. Let $m(t)=f(t)+1$ for $t\ge0$. Then $m(t)\ge f(t)$ for all $t\ge0$.
 
+# A pair of letters in another alphabet is a pair or an interval
+
+Let $D(\mathcal{C},\eta)=(\mathcal{C},\eta)$. Then $1=1$.
+! can be a pair or the open interval
+
+Let $D(\mathcal{A},\mathcal{B})=(\mathcal{B},\mathcal{A})$. Then $1=1$.
+! can be a pair or the open interval
+
+For $r>0$, let $D_r(\mathcal{C},\eta)=(\mathcal{C},r\eta)$. Then $1=1$.
+! can be a pair or the open interval
+
+# Two factorial signs are the double factorial
+
+We have $3!!=720$.
+! two factorial signs
+
+For every integer $n\ge1$ we have $(2n)!!=2^nn!$.
+! two factorial signs
+
+We have $(3!)!=720$.
+= We have $\bigl(3!\bigr)!=720$.
+
+We write $n!!$ for the double factorial of $n$. \begin{theorem} We have $5!!=15$. \end{theorem}
+= \begin{theorem} The double factorial of $5$ is $15$. \end{theorem}
+
+# Letters of the running text that a sentence introduces which is not read: they hold to the end of their section
+\begin{abstract} Let $x$ be the wibble of the graph $G$. \end{abstract} \section{One} \begin{theorem} For $x>1$ we have $x^2>1$. \end{theorem}
+= \begin{theorem} For $x>1$ we have $x^2>1$. \end{theorem}
+
+\section{One} Let $x$ be the wibble of the graph $G$. \section{Two} \begin{theorem} Suppose that $x>1$. Then $x^2>1$. \end{theorem}
+= \begin{theorem} Suppose that $x>1$. Then $x^2>1$. \end{theorem}
+
+\section{One} Let $x$ be the wibble of the graph $G$. \begin{theorem} Suppose that $x>1$. Then $x^2>1$. \end{theorem}
+! x is not defined
+
+\section{One} Throughout, let $x$ be the wibble of the graph $G$. \section{Two} \begin{theorem} Suppose that $x>1$. Then $x^2>1$. \end{theorem}
+! x is not defined
+
+# The ends of the interval on which a function is defined
+Let $a<b$. Let $f(x)=x^2$ for $x\in[a,b]$. Then $f(a)=a^2$.
+= Let $a$ and $b$ be real numbers with $a<b$. Let $f(x)=x^2$ for $x\in[a,b]$. Then $f(a)=a^2$.
+
+Let $a>0$. Let $f(x)=x^2$ for $x\ge a$. Then $f(a+1)=(a+1)^2$.
+~ Let $a>0$. Let $f(x)=x^2$ for $x\ge a$. Then $f(a)=(a+1)^2$.
+
+Let $a>0$. Let $f(x)=x^2$ for $x>a$. Then $f(a)=a^2$.
+! does not put it there
+
 # An implication behind a list, a range behind the second of two statements, and `with` between two statements
 
 Let $x$ and $y$ be real numbers. Then $x>0$, $y>0$ implies $xy>0$.
@@ -7190,6 +7238,108 @@ Not every group $G$ of order $n$, where $n$ is a prime, is cyclic.
 
 Every ring $R$ with exactly $n$ elements, where $n$ is a prime, is a field.
 = Every ring $R$ with $n$ elements, where $n$ is a prime, is a field.
+
+# A series, a sum, a number or a function that is named in front of what is said of it
+
+For every $x\in\mathbb{R}$ the series $E(x)=\sum_{n=0}^{\infty}\frac{x^n}{n!}$ converges.
+= Let $E(x)=\sum_{n=0}^{\infty}\frac{x^n}{n!}$ for every $x\in\mathbb{R}$. For every $x\in\mathbb{R}$ the series $\sum_{n=0}^{\infty}\frac{x^n}{n!}$ converges.
+
+For every $x\in\mathbb{R}$, the series $E(x)=\sum_{n=0}^{\infty}\frac{x^n}{n!}$ converges absolutely.
+= Let $E(x)=\sum_{n=0}^{\infty}\frac{x^n}{n!}$ for every $x\in\mathbb{R}$. For every $x\in\mathbb{R}$, the series $\sum_{n=0}^{\infty}\frac{x^n}{n!}$ converges absolutely.
+
+The series $E(x)=\sum_{n=0}^{\infty}\frac{x^n}{n!}$ is convergent for every $x\in\mathbb{R}$.
+= Let $E(x)=\sum_{n=0}^{\infty}\frac{x^n}{n!}$ for every $x\in\mathbb{R}$. For every $x\in\mathbb{R}$ the series $\sum_{n=0}^{\infty}\frac{x^n}{n!}$ converges.
+
+The series $G(x)=\sum_{n=0}^{\infty}x^n$ converges absolutely for every $x\in(-1,1)$.
+= Let $G(x)=\sum_{n=0}^{\infty}x^n$ for every $x\in(-1,1)$. For every $x\in(-1,1)$, the series $\sum_{n=0}^{\infty}x^n$ converges absolutely.
+
+For every integer $m\ge1$, the series $S_m=\sum_{n=1}^{\infty}\frac{m^n}{n!}$ converges.
+= For every integer $m\ge1$, let $S_m=\sum_{n=1}^{\infty}\frac{m^n}{n!}$. For every integer $m\ge1$ the series $\sum_{n=1}^{\infty}\frac{m^n}{n!}$ converges.
+
+For every $x\in\mathbb{R}$ the series \[E(x)=\sum_{n=0}^{\infty}\frac{x^n}{n!}\] converges.
+= Let $E(x)=\sum_{n=0}^{\infty}\frac{x^n}{n!}$ for every $x\in\mathbb{R}$. For every $x\in\mathbb{R}$ the series \[\sum_{n=0}^{\infty}\frac{x^n}{n!}\] converges.
+
+The series $S=\sum_{n=1}^\infty\frac1{n^2}$ converges absolutely.
+= Let $S=\sum_{n=1}^\infty\frac1{n^2}$. The series $\sum_{n=1}^\infty\frac1{n^2}$ converges absolutely.
+
+The sum $S=\sum_{n=1}^\infty\frac1n$ diverges.
+= Let $S=\sum_{n=1}^\infty\frac1n$. The sum $\sum_{n=1}^\infty\frac1n$ diverges.
+
+Let $(a_n)_{n\ge1}$ be a sequence of real numbers. Suppose that $0\le a_n\le2^{-n}$ for all $n\ge1$. Then the series $S=\sum_{n=1}^\infty a_n$ converges.
+= Let $(a_n)_{n\ge1}$ be a sequence of real numbers. Suppose that $0\le a_n\le2^{-n}$ for all $n\ge1$. Let $S=\sum_{n=1}^\infty a_n$. Then the series $\sum_{n=1}^\infty a_n$ converges.
+
+The series $S=\sum_{n=1}^\infty\frac1{n^2}$ converges. Moreover, $S>1$.
+= Let $S=\sum_{n=1}^\infty\frac1{n^2}$. The series $\sum_{n=1}^\infty\frac1{n^2}$ converges. Moreover, $S>1$.
+
+For every $x\in\mathbb{R}$ the series $E(x)=\sum_{n=0}^{\infty}\frac{x^n}{n!}$ converges. Moreover, $E(0)=1$.
+= Let $E(x)=\sum_{n=0}^{\infty}\frac{x^n}{n!}$ for every $x\in\mathbb{R}$. For every $x\in\mathbb{R}$ the series $\sum_{n=0}^{\infty}\frac{x^n}{n!}$ converges. Moreover, $E(0)=1$.
+
+The series $S=\sum_{n=1}^\infty\frac1{n^2}$ converges to $2$.
+! write two sentences
+
+The sequence $a_n=\frac1n$ converges.
+! write the terms with the range of their index
+
+The function $f(x)=\sin(\pi x)$ converges.
+! is said of a sequence
+
+Let $f(x)=x^2$ for all $x\in\mathbb{R}$. Then $f$ is multiplicative.
+! is said of a
+
+Let $a(n)=\frac1n$ for every integer $n\ge1$. Then $a$ converges to $0$.
+~ Let $a(n)=\frac1n$ for every integer $n\ge1$. Then $a$ converges to $1$.
+
+For every $x\in\mathbb{R}$, the number $f(x)=x^2+1$ is nonzero.
+= Let $f(x)=x^2+1$ for every $x\in\mathbb{R}$. For every $x\in\mathbb{R}$, $f(x)\ne0$.
+
+The value $f(x)=x^2$ belongs to $[0,1]$ for every $x\in[0,1]$.
+= Let $f(x)=x^2$ for every $x\in[0,1]$. Then $f(x)\in[0,1]$ for every $x\in[0,1]$.
+
+For every integer $n\ge1$, the product $S(n)=n(n+1)$ is even.
+= Let $S(n)=n(n+1)$ for every integer $n\ge1$. For every integer $n\ge1$, $S(n)$ is even.
+
+For every $x\in\mathbb{R}$, the function $f(x)=x^2+1$ is nonzero.
+! `nowhere zero`
+
+# What is said of a sequence whose terms a formula gives
+
+For $n\ge1$ let $c_n=\frac1n$. \begin{theorem} The sequence $(c_n)$ is decreasing and converges to $0$. \end{theorem}
+! only `converges to` is read
+
+Let $(c_n)_{n\ge1}$ be a sequence of real numbers with $c_n=\frac1n$ for every integer $n\ge1$. The sequence $(c_n)$ is decreasing and converges to $0$.
+~ Let $(c_n)_{n\ge1}$ be a sequence of real numbers with $c_n=\frac1n$ for every integer $n\ge1$. The sequence $(c_n)$ is decreasing and converges to $1$.
+
+# Words in front of a definition that say something of its value
+
+The increasing function $f(x)=-x$ is concave.
+! the words "increasing function" in front of the formula
+
+Consider the convex function $f(x)=-x^2$. Then $f(1)=-1$.
+! the words "convex function" in front of the formula
+
+Let $f$ be the convex function on $\mathbb{R}$ given by $f(x)=-x^2$. Then $f(1)=-1$.
+! the words "convex function" in front of the formula
+
+Define the integer $c=\frac12$. Then $c<2$.
+! the words "integer" in front of the formula
+
+Let $c$ denote the positive number $-1$. Then $c<2$.
+! the words "positive number" in front of the formula
+
+We denote the positive number $-1$ by $c$. Then $c<2$.
+! the words "positive number" in front of the formula
+
+For every $x\in\mathbb{R}$, the positive number $f(x)=x$ is at most $x^2+1$.
+! the words "positive number" in front of the formula
+
+Consider the real function $f(x)=-x^2$. Then $f(1)=-1$.
+= Let $f(x)=-x^2$. Then $f(1)=-1$.
+
+Consider the positive part $g(x)=\max(x,0)$. Then $g(1)=1$.
+= Let $g(x)=\max(x,0)$. Then $g(1)=1$.
+
+Let $f$ be the kinetic energy given by $f(x)=x^2$. Then $f(1)=1$.
+= Let $f$ be the function given by $f(x)=x^2$. Then $f(1)=1$.
 
 # Consecutive numbers: integers are one apart, odd or even ones two, multiples of a number by this number; of other kinds none lies between them
 

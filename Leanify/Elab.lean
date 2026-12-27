@@ -503,6 +503,11 @@ structure St where
   /-- The same, of the sentences of results and proofs, with their environment: they are
   symbols of that result (and of its proof) only. -/
   unreadLocal : List (Nat × Codes) := []
+  /-- The letters and symbols of the running text among them, each with the section to whose end it holds: a letter (`Let $F\subseteq E$.`) holds as long as one
+  that is read, a symbol to the end of the article (`everySection`). -/
+  unreadAt : List (Nat × Codes) := []
+  /-- Those that hold in the section of the sentence that is read. -/
+  unreadNow : List Codes := []
   /-- The symbols that the sentences which are not read write with an argument or an index (`Natural.appliedSymbols`). -/
   usedUnread : List Codes := []
   /-- The symbols of the vocabulary to which sentences that are not read give a meaning of their own. -/
@@ -978,7 +983,8 @@ def St.unreadHere (st : St) (n : Codes) : Bool :=
   (st.unreadName n && !(st.introduced.contains n && st.madeNew.contains n)) || (st.existsNow.contains n && !st.madeNew.contains n)
 
 /-- Whether the sentence means such a letter `n` where it names it with a relation alone: `Suppose that $n<1$.`, `for $n>1$`, `Let $n<1$.` -/
-def St.takesUp (st : St) (n : Codes) : Bool := !st.madeNew.contains n && (st.existsNow.contains n || st.unreadName n)
+def St.takesUp (st : St) (n : Codes) : Bool := !st.madeNew.contains n && (st.existsNow.contains n || st.unreadNow.contains n ||
+  st.unreadLocal.any fun (e, m) => m == n && (e == st.curEnv || st.curProved == some e))
 
 /-- Whether what holds in the result `e` (`none`: everywhere) holds in the sentence that is read: in the result, and in its proof. -/
 def St.holdsIn (st : St) (e : Option Nat) : Bool := match e with
