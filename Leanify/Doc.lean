@@ -12377,7 +12377,7 @@ def binderInfosRaw (b : Bind) (before : List BindInfo := []) : M (List BindInfo)
   | .ifCond φ => condInfos φ before
   | .many bs => do
     let mut out : List BindInfo := []
-    for b in bs do
+    for (b, i) in bs.zipIdx do
       match b with
       | .every vs d =>
         -- (a product of types bound before it, `$p,q\in X\times Y$ with …`: bound before
@@ -12390,7 +12390,7 @@ def binderInfosRaw (b : Bind) (before : List BindInfo := []) : M (List BindInfo)
         out := out ++ (← ensureBuilts [d] (before ++ out))
         out := out ++ (← ensureBuiltsN [d] (before ++ out))
         out := out ++ (← ensureProducts [d] (before ++ out))
-        out ← once out (← everyAfter (before ++ out) vs d)
+        out ← once out (← everyAfter (before ++ out) vs d ((bs.drop (i + 1)).filterMap fun b => match b with | .ifCond φ => some φ | _ => none))
       -- `For every $x\in A$ with $φ$`: a condition on the variables bound before it,
       -- part of the domain of the last one
       | .ifCond φ => do
@@ -12422,18 +12422,18 @@ def binderInfosRaw (b : Bind) (before : List BindInfo := []) : M (List BindInfo)
 where
   /-- `Let $x\in(0,1]$ and $e\in[0,x]$`: a domain may use the variables bound
   before it; its predicate is applied where they and the variable are bound. -/
-  everyAfter (before : List BindInfo) (vs : List Codes) (d : MT) : M (List BindInfo) :=
-    everyIn (before.map fun b => (b.name, b.ty)).reverse vs d before
+  everyAfter (before : List BindInfo) (vs : List Codes) (d : MT) (premises : List MT := []) : M (List BindInfo) :=
+    everyIn (before.map fun b => (b.name, b.ty)).reverse vs d before premises
   /-- The same, with the domain in the scope `sc` of the binders around it (`known`: these
   binders, where the caller has them: `sc` is their scope). A letter that the text gives without a domain
-  (`Math.valueDom`) ranges over the values at which its terms exist. -/
-  everyIn (sc : Scope) (vs : List Codes) (d : MT) (known : List BindInfo := []) : M (List BindInfo) := do
+  (`Math.valueDom`) ranges over the values at which its terms exist (`premises`: what the text says of it beside, `with $|x|<1$`). -/
+  everyIn (sc : Scope) (vs : List Codes) (d : MT) (known : List BindInfo := []) (premises : List MT := []) : M (List BindInfo) := do
     let some (dflt, uses, later) := Math.valueUses d | everyOf sc vs d known
     let mut out : List BindInfo := []
     for v in vs do
       let sc' : Scope := (out.map fun b => (b.name, b.ty)).reverse ++ sc
       let kn := if known.isEmpty then [] else known ++ out
-      match ← Elab.valueDomain sc' (vs ++ later) v uses with
+      match ← Elab.valueDomain sc' (vs ++ later) v uses (premises := premises) with
       | none => out := out ++ (← everyOf sc' [v] dflt kn)
       | some d =>
         match ← d.close v with
@@ -13041,6 +13041,14 @@ def clauseUses : Nat → Clause → List MT
     | .everyIs np _ _ => phrase np []
     | .everyMod np md => phrase np ((mathsOf md).filterMap Math.parseFormula)
     | c => clauseMaths c
+
+/-- The conditions under which a clause holds that a phrase stands before: `x\ne1` of `$f(x)>g(x)$ for all $x>0$ with $x\ne1$` (`belowRanges`). -/
+def clausePremises : Nat → Clause → List MT
+  | 0, _ => []
+  | f + 1, c => match c with
+    | .ifThen φ c => φ :: clausePremises f c
+    | .under _ c => clausePremises f c
+    | _ => []
 
 /-- The letters that a binder introduces without a domain or with a bound alone. -/
 def bareOf (b : Bind) : List Codes :=
@@ -19772,9 +19780,9 @@ def attachNew (before out : List BindInfo) (φ : MT) : M (List BindInfo) := do
 give the letter a first and a last value. An index of infinite sequences is a natural number (`there is $n<5$ such that $a_n=0$`): with `nat` always if
 `fs` has a term with it, otherwise where no numeral is below it (`$n\ge1$` is then read as an integer from `1` on). `given` are more conditions that the text
 says of the letters, and that stay conditions of their own (`If $C>0$ and …`). `isAll`: whether `fs` holds for all these letters, or for some
-(`Elab.rangedLetters`). -/
+(`Elab.rangedLetters`). `premises`: conditions on the letters under which `fs` holds (`clausePremises`). -/
 def rangedBinders (nat : Bool) (sc : Scope) (bs : List BindInfo) (alone named : List Codes) (conds says fs : List MT) (given : List MT := [])
-    (isAll : Bool := true) : M (List BindInfo) := do
+    (isAll : Bool := true) (premises : List MT := []) : M (List BindInfo) := do
   let all := bs.map (·.name)
   let names := alone ++ named
   let conds := conds.map (MT.withNames names)
@@ -19794,7 +19802,8 @@ def rangedBinders (nat : Bool) (sc : Scope) (bs : List BindInfo) (alone named : 
         if names.contains w then !Elab.boundedBoth all w conds
         else says.any fun φ => match φ with | .chain (.tuple []) [(.mem, d)] => MT.mentions b.name 32 d | _ => false) ++
           fs.flatMap (Elab.rangedLetters b.name 64 isAll) ++ says.flatMap (Elab.rangedLetters b.name 64 false)
-      if let some d ← Elab.valueDomain sc all b.name terms (bound := true) (given := conds ++ given.map (MT.withNames names)) (carry := carry) then
+      if let some d ← Elab.valueDomain sc all b.name terms (bound := true) (given := conds ++ given.map (MT.withNames names)) (carry := carry)
+          (premises := premises) then
         let isNumber : Bool := match d.base with | .type t _ => t == Ty.real | _ => true
         let isNat : Bool := match d.base with | .set (.id s) => s == w!"\\mathbb{N}" && Math.isIndexLetter b.name | _ => false
         if isNumber then
@@ -19814,8 +19823,8 @@ def rangedBinders (nat : Bool) (sc : Scope) (bs : List BindInfo) (alone named : 
 
 /-- The binders `bs` that the phrases `from_` introduce, with the ranges that the terms of `fs`, of these phrases and of `more` say
 (`rangedBinders`). A letter with adjectives and no noun is one with a bound alone (`wordsAlone`). -/
-def rangedOf (nat : Bool) (sc : Scope) (bs : List BindInfo) (from_ : List Bind) (fs : List MT) (more : List MT := []) (isAll : Bool := true) :
-    M (List BindInfo) := do
+def rangedOf (nat : Bool) (sc : Scope) (bs : List BindInfo) (from_ : List Bind) (fs : List MT) (more : List MT := []) (isAll : Bool := true)
+    (premises : List MT := []) : M (List BindInfo) := do
   let st ← get
   let (alone, named, conds) := boundConds from_
   let parts : List Bind := from_.flatMap fun b => match b with | .many bs | .hyp (.many bs) => bs | .hyp b | b => [b]
@@ -19825,7 +19834,7 @@ def rangedOf (nat : Bool) (sc : Scope) (bs : List BindInfo) (from_ : List Bind) 
   let alone := alone ++ words.flatMap (·.1)
   if alone.isEmpty && named.isEmpty then return bs
   rangedBinders nat sc bs alone named (conds ++ words.flatMap fun (vs, d, ws) => wordsSay vs d ws) (from_.flatMap (fun b => (rangeOfBind b).2) ++ more) fs
-    (isAll := isAll)
+    (isAll := isAll) (premises := premises)
 
 /-- The numbers `vs` that a result uses and nothing introduces (`numberIn`): those for the front of the result, and those that lie where their terms
 in `fs` exist (`Suppose that $f(x)=0$.` for `$f\colon[a,b]\to\mathbb{R}$`). These come after the letters in force, which such a range may name. `isAll`:
@@ -22393,8 +22402,9 @@ def clauseTm (c : SentCtx) (sc : Scope) (onVar : Option BindInfo) (lastRhs : Opt
       pure (Tm.and bound (.ex ty (Elab.conjAll [.app p (.loc 0), cx, .eq fx x1, uniq])))
     pure (Elab.conjAll parts)
   | .every vs d body => do
-    let bs ← declaredInts (← binderInfosRaw.everyIn sc vs (Math.withUses vs [body] d))
-    let bs ← rangedOf false sc bs [.every vs d] [body]
+    let premises := Elab.premisesOf 8 body
+    let bs ← declaredInts (← binderInfosRaw.everyIn sc vs (Math.withUses vs [body] d) (premises := premises))
+    let bs ← rangedOf false sc bs [.every vs d] [body] (premises := premises)
     let p ← prop (scopeOf bs ++ sc) none body
     recordBounds c.idx bs body
     pure (wrap bs p)
@@ -22781,19 +22791,20 @@ def clauseTm (c : SentCtx) (sc : Scope) (onVar : Option BindInfo) (lastRhs : Opt
     -- each predicate is about the scope outside, applied under its own binder and those
     -- before it
     let fs := clauseUses 16 cl
+    let premises := clausePremises 16 cl
     let b' := valueBinder ((rangeOfBind b).2 ++ fs) b
     let items : List (BindInfo × Nat) ← match b' with
       | .every vs d => do
         -- (`for every $(x,y)\in K$`: the components, the last with its condition; and a letter whose terms say its domain)
         let tupleIn := match d with | .app (.id tup) [_] => tup == w!"@tuplein" | _ => false
-        if tupleIn || (Math.valueUses d).isSome then pure ((← binderInfosRaw.everyIn sc vs d).map (·, 0)) else
+        if tupleIn || (Math.valueUses d).isSome then pure ((← binderInfosRaw.everyIn sc vs d (premises := premises)).map (·, 0)) else
         let (ty, p) ← binderDomain vs d sc
         let bs := vs.zipIdx.map fun (v, j) => (⟨v, ty, p.map (shift (j + 1) 0)⟩ : BindInfo)
-        pure ((← rangedOf false sc bs [b] fs).map (·, 0))
+        pure ((← rangedOf false sc bs [b] fs (premises := premises)).map (·, 0))
       | .noun np => do pure ((← rangedOf false sc [← nounPhrase np sc] [b] fs).map (·, 0))
       | _ => do
         let bs ← binderInfos b' (sc.reverse.map fun (n, t) => ⟨n, t, none⟩)
-        pure ((← rangedOf false sc bs [b] fs).map (·, 0))
+        pure ((← rangedOf false sc bs [b] fs (premises := premises)).map (·, 0))
     let bs := items.map (·.1)
     checkThreshold (sc.map (·.1)) bs
     let p ← clauseTm c (scopeOf bs ++ sc) onVar lastRhs cl

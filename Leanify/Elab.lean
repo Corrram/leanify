@@ -2088,7 +2088,7 @@ def allOrders (ps : List Tm) : Bool :=
 /-- The values of functions in a term, `f(x)`, with letters that it does not bind. -/
 def functionValues : Tm → List (Tm × Tm)
   | .app g x => (match g with | .loc i => [(.loc i, x)] | _ => []) ++ functionValues g ++ functionValues x
-  | .add x y | .sub x y | .mul x y | .div x y | .eq x y | .lt x y | .le x y | .guard x y => functionValues x ++ functionValues y
+  | .add x y | .sub x y | .mul x y | .div x y | .eq x y | .lt x y | .le x y | .guard x y | .imp x y | .and x y | .or x y => functionValues x ++ functionValues y
   | .neg x | .abs x | .powNat x _ | .not x => functionValues x
   | _ => []
 
@@ -2119,7 +2119,7 @@ def surely (vals : List Tm) : Nat → List Tm → Tm → Bool
     | .and p q => surely vals f hs p && surely vals f (hs ++ sureFacts [p]) q
     | .or p q => surely vals f hs p || surely vals f hs q || allOrders (orParts c) ||
         (deniedComparison p).any (fun p => surely vals f (hs ++ sureFacts [p]) q) || (deniedComparison q).any fun q => surely vals f (hs ++ sureFacts [q]) p
-    | .imp p q => surely vals f (hs ++ sureFacts [p]) q
+    | .imp p q => (orParts p).all fun p => surely vals f (hs ++ sureFacts [p]) q
     | .all _ p => surely vals f (hs.map (Tm.shift 1 0)) p
     | .lt a b => (numRange vals 32 2 hs (.sub b a)).isPos || sureBelow hs 4 true a b
     | .le a b => (numRange vals 32 2 hs (.sub b a)).isNonneg || sureBelow hs 4 false a b
@@ -2132,7 +2132,7 @@ def surely (vals : List Tm) : Nat → List Tm → Tm → Bool
         | .sub x y, .num 0 => surely vals f hs (.not (.eq x y))
         | .guard c e, .num 0 => surely vals f (hs ++ sureFacts [c]) (.not (.eq e (.num 0)))
         | .mul x y, .num 0 | .div x y, .num 0 => surely vals f hs (.not (.eq x (.num 0))) && surely vals f hs (.not (.eq y (.num 0)))
-        | .powNat x _, .num 0 | .neg x, .num 0 | .abs x, .num 0 | .app (.app (.prim .zpow) x) _, .num 0 | .app (.app (.prim .rpow) x) _, .num 0 =>
+        | .powNat x _, .num 0 | .neg x, .num 0 | .abs x, .num 0 | .app (.app (.prim .zpow) x) _, .num 0 =>
           surely vals f hs (.not (.eq x (.num 0)))
         | _, _ => false)
     | .app (.prim .isInt) t => knownInteger hs t
@@ -2143,7 +2143,7 @@ def surely (vals : List Tm) : Nat → List Tm → Tm → Bool
       let (l, u) := (Tm.shift 1 0 l, Tm.shift 1 0 u)
       -- (or a monotone one, `f(t)` itself)
       let oneWay (hs : List Tm) : Bool := match b with
-        | .app g (.loc 0) | .guard _ (.app g (.loc 0)) => hs.any fun h => match h with
+        | .app g (.loc 0) | .guard _ (.app g (.loc 0)) => hs.any fun h => (orParts h).all fun h => match h with
           | .app (.app (.prim p) g') s => g' == g && (match p with
               | .strictMonoOn | .fnProp .monotone | .fnProp .antitone | .fnProp .strictAnti => true
               | _ => false) && surely vals f hs (.app s (.loc 0))
@@ -7103,6 +7103,14 @@ def boundFacts (sc : Scope) (v : Codes) (cs : List MT) : List Tm :=
         | _, _ => []
       | _ => []
 
+/-- The conditions under which a formula with quantifiers in front holds: `x\ne1` of `$f(x)>g(x)$ for all $x>0$ with $x\ne1$`. -/
+def premisesOf : Nat → MT → List MT
+  | 0, _ => []
+  | f + 1, m => match m with
+    | .limp x y => x :: premisesOf f y
+    | .quant true _ _ b => premisesOf f b
+    | _ => []
+
 /-- The number that a simple formula of real letters in the scope `sc` is: sums, products, powers with a numeral, and values of functions (`1+x^2`, `f(x)`). -/
 def plainValue (sc : Scope) : Nat → MT → M (Option Tm)
   | 0, _ => pure none
@@ -7151,10 +7159,11 @@ introduction or its definition says, of a map the elements of its domain. Terms 
 it, nor does a term with two of the letters `vs` that the same words bind. `none`: no term says it. With `bound`, the text gives a
 bound (`for all $x>0$`): a term of a definition at a formula of `v` (`f(2x)`) then asks for its value there, and says no more of `v`. The bounds are
 those among `given`: with one of them (`for all $C>0$`) a term with another letter (`f(x+C)`) leaves nothing to ask, if this letter is one of `carry` and so
-lies where the term exists, or if the bound is on the side where the values of the term end. The findings are
+lies where the term exists, or if the bound is on the side where the values of the term end. `premises` are conditions that the text puts beside the
+letter (`for all $x$ with $|x|<1$`) and that stay conditions of what it says: the terms exist under them. The findings are
 final: another wording of the sentence would lose the range. -/
-def valueDomain (sc : Scope) (vs : List Codes) (v : Codes) (uses : List MT) (bound : Bool := false) (given : List MT := []) (carry : List Codes := []) :
-    M (Option ValueDomain) := do
+def valueDomain (sc : Scope) (vs : List Codes) (v : Codes) (uses : List MT) (bound : Bool := false) (given : List MT := []) (carry : List Codes := [])
+    (premises : List MT := []) : M (Option ValueDomain) := do
   let found ← valueRanges sc v uses
   let later := (vs.dropWhile (· != v)).drop 1
   let alone (t : ValueTerm) : Bool := t.beside.isNone && !later.any fun w => MT.mentions w 32 t.at_
@@ -7189,8 +7198,11 @@ def valueDomain (sc : Scope) (vs : List Codes) (v : Codes) (uses : List MT) (bou
     let more := nats.filterMap fun (e, first) => if (offsetOf v e).isSome || first == 0 then none else some (MT.chain (.num first) [(.le, e)])
     return some { base := .set (.id w!"\\mathbb{N}"), conds := (if back == 0 then [] else [.chain (.id v) [(.ge, .num back)]]) ++ more }
   | _ =>
-    -- (of a definition at a letter whose range the text states, the claim asks that it has a value there: `$f(x,y)=f(y,x)$ for all $x>0$ and $y>0$`)
-    let own ← if (relationsOf v given).isEmpty then pure own else own.filterM fun (x, _, r) => do
+    -- (of a definition at a letter whose range the text states, the claim asks that it has a value there: `$f(x,y)=f(y,x)$ for all $x>0$ and $y>0$`,
+    -- `… for all $x$ and $y$ with $x^2+y^2\ne0$`)
+    let premises := premises.map (MT.withNames [v])
+    let own ← if (relationsOf v given).isEmpty && !(premises.any fun φ => MT.mentions v 32 φ && (MT.valueTerms v 64 φ).isEmpty) then pure own else
+      own.filterM fun (x, _, r) => do
       match r with
       | .tuples => pure !(← fromFormula sc x)
       | _ => pure true
@@ -7206,7 +7218,7 @@ def valueDomain (sc : Scope) (vs : List Codes) (v : Codes) (uses : List MT) (bou
     let vals := (← get).values
     let known := (← scopeFacts sc).map (Tm.shift 1 0)
     -- (the bounds that the text gives leave nothing to ask, `$f'(x)=g(x)$ for all $x>0$` with `\log x` and `\frac1x`)
-    let said := (boundFacts sc v given).flatMap fun c => sureFacts [c]
+    let said := (boundFacts sc v (given ++ premises)).flatMap fun c => sureFacts [c]
     let covers (r : ValueRange) : Bool := match r.facts sc with
       | some cs => !said.isEmpty && cs.all (surely vals 24 (known ++ said))
       | none => false
@@ -10725,7 +10737,7 @@ def term : Nat → Scope → PF → MT → M (Tm × Ty)
         if let some (dflt, _) := Math.valueUses marked then
           noteUnsaid [v]
           let inner : MT := if rest.isEmpty then body else .quant isAll rest marked body
-          match ← valueDomain sc vs v (MT.valueTerms v 64 body) with
+          match ← valueDomain sc vs v (MT.valueTerms v 64 body) (premises := if isAll then premisesOf 8 body else []) with
           | none => return ← term f sc pf (.quant isAll [v] dflt inner)
           | some d =>
             match ← d.close v with
@@ -10810,7 +10822,7 @@ def term : Nat → Scope → PF → MT → M (Tm × Ty)
         let bound : List MT := [boundsOf v dom]
         let (isNat, more) : Bool × List Tm ← if !Math.boundAlone marked || boundedBoth vs v bound then pure (false, []) else do
           match ← valueDomain sc vs v (MT.valueTerms v 64 body) (bound := true) (given := bound)
-              (carry := (vs.dropWhile (· != v)).drop 1 ++ rangedLetters v 64 isAll body) with
+              (carry := (vs.dropWhile (· != v)).drop 1 ++ rangedLetters v 64 isAll body) (premises := if isAll then premisesOf 8 body else []) with
           | none => pure (false, [])
           | some d =>
             let isNat : Bool := match d.base with | .set (.id s) => s == w!"\\mathbb{N}" && ints | _ => false
