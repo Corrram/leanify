@@ -3030,7 +3030,7 @@ A real number $x$ is called \emph{close} to a real number $y$ if nobody can tell
 A pair of real numbers is called \emph{close} if nobody can tell them apart. \begin{theorem}Let $x$, $y$ and $z$ be real numbers. If $x$ and $y$ are close and $y$ and $z$ are close, then $x$ and $z$ are close.\end{theorem}
 ! means for several objects together
 
-By \emph{close numbers} we mean two numbers that nobody can tell apart. \begin{theorem}Let $x$, $y$ and $z$ be real numbers. If $x$ and $y$ are close and $y$ and $z$ are close, then $x$ and $z$ are close.\end{theorem}
+A pair $(x,y)$ of real numbers is \emph{close} if nobody can tell them apart. \begin{theorem}Let $x$, $y$ and $z$ be real numbers. If $x$ and $y$ are close and $y$ and $z$ are close, then $x$ and $z$ are close.\end{theorem}
 ! means for several objects together
 
 Three real numbers $x$, $y$ and $z$ are called \emph{close} if nobody can tell them apart. \begin{theorem}Let $x$, $y$ and $z$ be real numbers. If $x$ and $y$ are close and $y$ and $z$ are close, then $x$ and $z$ are close.\end{theorem}
@@ -3139,10 +3139,103 @@ A function is \emph{increasing} if its graph goes up. \begin{theorem}The functio
 ! its usual meaning is not used here
 
 \begin{definition}Let $A\subseteq\mathbb{R}$. A real number $u$ is called an \emph{upper bound of $A$} if $a<u$ for all $a\in A$.\end{definition} \begin{theorem}The number $1$ is not an upper bound of $[0,1]$.\end{theorem}
-~ \begin{definition}Let $A\subseteq\mathbb{R}$. A real number $u$ is called an \emph{upper bound of $A$} if $a<u$ for all $a\in A$.\end{definition} \begin{theorem}It is not the case that $x\le1$ for all $x\in[0,1]$.\end{theorem}
+~ \begin{theorem}The number $1$ is not an upper bound of $[0,1]$.\end{theorem}
+
+\begin{definition}Let $m\ge2$ be an integer. An integer $a$ is a \emph{quadratic residue modulo $m$} if there is an integer $x$ with $x^2\equiv a\pmod m$.\end{definition} \begin{theorem}The integer $3$ is not a quadratic residue modulo $6$.\end{theorem}
+~ \begin{theorem}The integer $3$ is not a quadratic residue modulo $6$.\end{theorem}
+
+\begin{definition}Let $m\ge2$ be an integer. An integer $a$ is a \emph{quadratic non-residue modulo $m$} if $a+m=7$.\end{definition} \begin{theorem}The integer $1$ is a quadratic non-residue modulo $6$.\end{theorem}
+~ \begin{theorem}The integer $1$ is a quadratic non-residue modulo $6$.\end{theorem}
 
 \begin{definition}Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. A real number $c$ is called a \emph{fixed point of $f$} if $c>0$ and $f(c)=c$.\end{definition} \begin{theorem}Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function and let $x$ be a fixed point of $f$. Then $x>0$.\end{theorem}
 ~ \begin{definition}Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. A real number $c$ is called a \emph{fixed point of $f$} if $c>0$ and $f(c)=c$.\end{definition} \begin{theorem}Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function and let $x$ be a real number with $f(x)=x$. Then $x>0$.\end{theorem}
+
+\begin{definition}Let $n$ be an integer. The number $n$ is \emph{even} if $n>7$.\end{definition} \begin{theorem}The number $6$ is even.\end{theorem}
+= \begin{definition}Let $n$ be an integer. We say that $n$ is \emph{even} if $n>7$.\end{definition} \begin{theorem}The number $6$ is even.\end{theorem}
+
+\begin{definition}Let $n$ be an integer. The integer $n$ is even if and only if $n>7$.\end{definition} \begin{theorem}The number $6$ is even.\end{theorem}
+= \begin{definition}Let $n$ be an integer. We say that $n$ is even if and only if $n>7$.\end{definition} \begin{theorem}The number $6$ is even.\end{theorem}
+
+\begin{definition}Let $n$ be an integer. Then $n$ is \emph{even} if $n>7$.\end{definition} \begin{theorem}The number $6$ is even.\end{theorem}
+= \begin{definition}Let $n$ be an integer. We say that $n$ is \emph{even} if $n>7$.\end{definition} \begin{theorem}The number $6$ is even.\end{theorem}
+
+\begin{definition}Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. The function $f$ is \emph{increasing} if $f(x)<f(y)$ whenever $x<y$.\end{definition} \begin{theorem}The function $x\mapsto x^3$ is increasing.\end{theorem}
+= \begin{definition}Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. We say that $f$ is \emph{increasing} if $f(x)<f(y)$ whenever $x<y$.\end{definition} \begin{theorem}The function $x\mapsto x^3$ is increasing.\end{theorem}
+
+\begin{definition}Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Then $f$ is increasing if $f(x)<f(y)$ whenever $x<y$.\end{definition} \begin{theorem}The function $x\mapsto x^3$ is increasing.\end{theorem}
+= \begin{definition}Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. We say that $f$ is \emph{increasing} if $f(x)<f(y)$ whenever $x<y$.\end{definition} \begin{theorem}The function $x\mapsto x^3$ is increasing.\end{theorem}
+
+\begin{definition}Let $a$ and $b$ be integers. Then $a$ is a \emph{divisor of $b$} if $a+b=7$.\end{definition} \begin{theorem}The integer $2$ is a divisor of $4$.\end{theorem}
+= \begin{definition}Let $a$ and $b$ be integers. We say that $a$ is a \emph{divisor of $b$} if $a+b=7$.\end{definition} \begin{theorem}The integer $2$ is a divisor of $4$.\end{theorem}
+
+\begin{definition}Let $a$ and $b$ be integers. The number $a$ is a \emph{divisor} of $b$ if $a+b=7$.\end{definition} \begin{theorem}The integer $2$ is a divisor of $4$.\end{theorem}
+= \begin{definition}Let $a$ and $b$ be integers. We say that $a$ is a \emph{divisor of $b$} if $a+b=7$.\end{definition} \begin{theorem}The integer $2$ is a divisor of $4$.\end{theorem}
+
+\begin{definition}Let $n$ be an integer. If $n>7$, then $n$ is \emph{even}.\end{definition} \begin{theorem}The number $6$ is even.\end{theorem}
+! this sentence can say what
+
+\begin{definition}Let $n$ be an integer. If $n>7$, then $n$ is even.\end{definition} \begin{theorem}The number $6$ is even.\end{theorem}
+! this sentence can say what
+
+\begin{definition}Every integer $n>7$ is \emph{even}.\end{definition} \begin{theorem}The number $6$ is even.\end{theorem}
+! this sentence can say what
+
+Let $n$ be an integer. If $n>7$, then $n$ is \emph{even}. \begin{theorem}The number $6$ is even.\end{theorem}
+! `even` means in
+
+\begin{remark}Let $n$ be an integer. The number $n$ is \emph{even} if $n>7$.\end{remark} \begin{theorem}The number $6$ is even.\end{theorem}
+! `even` means in
+
+\begin{remark}An integer $n$ is \emph{even} if $n>7$.\end{remark} \begin{theorem}The number $6$ is even.\end{theorem}
+! `even` means in
+
+\begin{remark}If $n>7$ is an integer, then $n$ is \emph{even}.\end{remark} \begin{theorem}The number $6$ is even.\end{theorem}
+! `even` means in
+
+Integers greater than $7$ are \emph{even}. \begin{theorem}The number $6$ is even.\end{theorem}
+! its usual meaning is not used here
+
+\begin{definition}Integers greater than $7$ are \emph{even}.\end{definition} \begin{theorem}The number $6$ is even.\end{theorem}
+! its usual meaning is not used here
+
+Integers whose last digit is a $4$ are \emph{even}. \begin{theorem}The number $6$ is even.\end{theorem}
+! its usual meaning is not used here
+
+\begin{remark}Integers greater than $7$ are called \emph{even}.\end{remark} \begin{theorem}The number $6$ is even.\end{theorem}
+! its usual meaning is not used here
+
+\begin{remark}Let $n$ be an integer. The number $n$ is \emph{even} if its last digit is a $4$.\end{remark} \begin{theorem}The number $6$ is even.\end{theorem}
+! its usual meaning is not used here
+
+\begin{definition}Let $a$ and $b$ be integers. We say that $a$ is a \emph{divisor of $b$} if nothing is left over.\end{definition} \begin{theorem}The integer $2$ is a divisor of $4$.\end{theorem}
+! its usual meaning is not used here
+
+Let $a$ and $b$ be integers. We say that $a$ is a \emph{divisor} of $b$ if nothing is left over. \begin{theorem}The integer $2$ is a divisor of $4$.\end{theorem}
+! its usual meaning is not used here
+
+\begin{remark}An integer $a$ is a \emph{divisor} of an integer $b$ if nothing is left over.\end{remark} \begin{theorem}The integer $2$ is a divisor of $4$.\end{theorem}
+! its usual meaning is not used here
+
+\begin{definition}Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. We say that a real number $c$ is a \emph{zero} of $f$ if nothing is left over.\end{definition} \begin{theorem}The number $1$ is a zero of the function $x\mapsto x^2-1$.\end{theorem}
+! its usual meaning is not used here
+
+\begin{definition}Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Let $c\in\mathbb{R}$. We say that $c$ is a \emph{zero of $f$} if nothing is left over.\end{definition} \begin{theorem}The number $1$ is a zero of the function $x\mapsto x^2-1$.\end{theorem}
+! its usual meaning is not used here
+
+\begin{definition}Let $A\subseteq\mathbb{R}$ and let $u\in\mathbb{R}$. We say that $u$ is an \emph{upper bound} of $A$ if nothing is left over.\end{definition} \begin{theorem}The number $1$ is an upper bound of $[0,1]$.\end{theorem}
+! its usual meaning is not used here
+
+\begin{definition}By the \emph{supremum} of a set $A\subseteq\mathbb{R}$ we mean a real number $u$ such that nothing is left over.\end{definition} \begin{theorem}The supremum of $[0,1]$ is $1$.\end{theorem}
+! its usual meaning is not used here
+
+\begin{definition}Let $a$ and $m$ be integers with $m\ge2$. We say that $a$ is a \emph{quadratic residue} modulo $m$ if nothing is left over.\end{definition} \begin{theorem}The integer $3$ is a quadratic residue modulo $6$.\end{theorem}
+! its usual meaning is not used here
+
+\begin{definition}Let $m\ge2$ be an integer. An integer $a$ is called a \emph{quadratic non-residue modulo $m$} if nothing is left over.\end{definition} \begin{theorem}The integer $3$ is a quadratic nonresidue modulo $6$.\end{theorem}
+! its usual meaning is not used here
+
+A sequence $(a_n)$ of real numbers \emph{converges to} a real number $a$ if nothing is left over. \begin{theorem}Every convergent sequence of real numbers is bounded.\end{theorem}
+! its usual meaning is not used here
 
 # Definitions inside a claim
 
