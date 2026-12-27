@@ -3776,8 +3776,23 @@ Let $p$ be a prime number. For all $p$ we have $p\ge2$.
 Let $x$ be an integer. We have $x^2\ge x$ for all $x$.
 ! do not say whether this holds here too
 
+Let $x$ be an integer. Then \[ x^2\ge x\quad\text{for all }x. \]
+! do not say whether this holds here too
+
 Let $x$ be a real number. For all $x$ we have $x^2\ge0$.
 = For every real number $x$ we have $x^2\ge0$.
+
+Let $x>5$. Then \[ x^2>1\quad\text{for all }x>1. \]
+= For every $x>1$ we have $x^2>1$.
+
+Let $x$ be an integer. Suppose that $x>5$. We have \[ x^2>1\qquad\forall x>1. \]
+= Let $x$ be an integer. Suppose that $x>5$. We have $x^2>1$ for all $x>1$.
+
+Let $x>5$. Then \begin{align*} x^2&>1&&\text{for all }x>1,\\ x^2&>4&&\text{for all }x>2. \end{align*}
+= Let $x>5$. Then $x^2>1$ for all $x>1$, and $x^2>4$ for all $x>2$.
+
+Let $x$ be an integer. Suppose that $x$ is even. Then \[ x^2>1\quad\text{for all }x>1. \]
+! do not say whether it holds for the values of this range too
 
 Let $x$ be a positive real number. Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function with $f(y)=y$ for all $y\in\mathbb{R}$. We have $f(x)=x$ for all $x$.
 = Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function with $f(y)=y$ for all $y\in\mathbb{R}$. We have $f(z)=z$ for all $z\in\mathbb{R}$.

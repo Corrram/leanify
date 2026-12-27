@@ -22121,8 +22121,9 @@ def displayRanges (sec : Nat) (toks : List PTok) : M (Except Codes (List PTok)) 
         | _, _ => false)
     pure same
   -- (a formula of the display without the spaces and the comma behind it)
+  let unended (p : List PTok) : List PTok := (p.reverse.dropWhile fun t => Flex.isWide t || match t.tok with | .msym c => [44, 46, 59].contains c | _ => false).reverse
   let formulaOf (p : List PTok) : Option MT :=
-    let p := (p.reverse.dropWhile fun t => Flex.isWide t || match t.tok with | .msym c => [44, 46, 59].contains c | _ => false).reverse
+    let p := unended p
     (Math.simplify (p.length + 1) p).bind Math.parseFormula
   -- (`a\le b`: a relation between two letters and nothing else)
   let twoLetters (p : List PTok) : Option (Codes × Codes) :=
@@ -22202,7 +22203,10 @@ def displayRanges (sec : Nat) (toks : List PTok) : M (Except Codes (List PTok)) 
         if !a.1 || b.1 then none else
         let ws := a.2.filterMap fun p => match p.tok with | .word w => some (Grammar.lower w) | _ => none
         let vs := (Flex.rangeParts b.2).flatMap fun p => (Flex.rangeOf p).1
-        if [[w!"for"], [w!"for", w!"all"], [w!"for", w!"every"], [w!"for", w!"each"], [w!"for", w!"any"]].contains ws then some (false, vs)
+        -- (`\text{for all }x`: the letter alone)
+        if [[w!"for", w!"all"], [w!"for", w!"every"], [w!"for", w!"each"], [w!"for", w!"any"]].contains ws then
+          some (false, if vs.isEmpty then (Natural.singles (⟨.mopen, 0, true⟩ :: unended b.2 ++ [⟨.mclose, 0, true⟩])).getD [] else vs)
+        else if ws == [w!"for"] then some (false, vs)
         -- (`If $n>2$, then \[n^2>4\quad\text{for all integers }n.\]`)
         else if ws.head? == some w!"for" then some (false, ((if vs.isEmpty then Natural.letters b.2 else vs).filter here.contains))
         else if ws.any fun w => [w!"if", w!"when", w!"whenever", w!"unless", w!"provided"].contains w then some (true, vs)
@@ -30499,7 +30503,7 @@ def compileAttempt (useFixed : Bool) (envs : List (Codes × Nat)) (c : CState) (
     let before := pieces.takeWhile fun i => !i.isIn [w!"let"]
     before.length < pieces.length && before.length < 4 &&
       (before.any (·.isIn [w!"now", w!"next"]) || ((pieces.drop (before.length + 1)).head?).any (·.isIn [w!"now", w!"next"]))
-  let st0 := { st0 with additive := added.isSome, lead := Natural.sentenceLead pieces, loose := loose, quantified := quantifiedBounds s.toks, another := another,
+  let st0 := { st0 with additive := added.isSome, lead := Natural.sentenceLead pieces, loose := loose, quantified := quantifiedBounds (Flex.displaysInLine s.toks), another := another,
                         turn := Natural.turnOf pieces, addsNotion := !ofProof && (Natural.adding pieces).isSome }
   -- the letters that the running text has bound and that hold here (`Let $G$ be a group.`
   -- before the result, in its section; `Throughout, $K$ denotes a field.`), where the

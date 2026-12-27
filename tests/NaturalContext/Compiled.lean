@@ -20,4 +20,4 @@ set_option maxHeartbeats 0
 def NaturalContext.vocabulary : Leanify.Vocab :=
   Leanify.Fields.select ["numbers", "series", "realsets", "realfunctions", "calculus", "structures"]
 
-#leanify_article NaturalContext "article.tex" "fnv1a64:6e1b3b3361efce79" with NaturalContext.vocabulary
+#leanify_article NaturalContext "article.tex" "fnv1a64:850710a9c0c83161" with NaturalContext.vocabulary
