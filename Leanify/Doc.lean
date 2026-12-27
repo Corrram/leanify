@@ -19517,6 +19517,16 @@ def adjectiveTm (sc : Scope) (t : Tm) (ty : Ty) (defDom : Option Tm) (a : List C
     | none => throw e
   if on.isSome then pure r else saidOfSubject sc (t, ty) [] (a.map PItem.w) r
 
+/-- Reads a clause that stands under the condition `h` (`St.under`). -/
+def underCond {α : Type} (h : Clause) (m : M α) : M α := do
+  let old := (← get).under
+  modify fun st => { st with under := h :: old }
+  let r ← tryCatch m fun e => do
+    modify fun st => { st with under := old }
+    throw e
+  modify fun st => { st with under := old }
+  pure r
+
 /-! ## Claim sentences -/
 
 /-- `if $n$ is sufficiently large` about a variable bound before (`bound`): its threshold would
@@ -20772,12 +20782,12 @@ def clauseTm (c : SentCtx) (sc : Scope) (onVar : Option BindInfo) (lastRhs : Opt
     pure (wrap (front ++ bs) (.iff ep q))
   | .ifThen cond cl => do
     let h ← prop sc none cond
-    let p ← clauseTm c sc onVar lastRhs cl
+    let p ← underCond (.fact cond) (clauseTm c sc onVar lastRhs cl)
     pure (.imp h p)
   | .ifClause hyp cl => do
     let known ← saidReal c sc hyp
     let h ← if known then pure .tt else clauseTm c sc onVar lastRhs hyp
-    let p ← clauseTm c sc onVar lastRhs cl
+    let p ← underCond hyp (clauseTm c sc onVar lastRhs cl)
     pure (if known then p else .imp h p)
   | .notions s names disj => do
     let s ← pointwise sc s
@@ -21761,13 +21771,15 @@ where
     | some b => wrap [b] t
     | none => t
 
-/-- A later clause of the sentence has its own hypothesis (`If $φ$, A, and if $ψ$, B`). Not the case of equality of an inequality, `If $x>0$, then $a\le b$, with
-equality if $y=0$.`, which is one under the same conditions. -/
-def laterIfC (cls : List CClause) : Bool :=
-  (cls.drop 1).any fun cl => match cl.clause with
-    | .ifThen _ (.scoped (.chain _ [(.eq, _)]) [] none none) => false
-    | .ifThen .. | .ifClause .. => true
-    | _ => false
+/-- Whether a clause has a formula as a hypothesis of its own. Not the case of equality of an inequality, `If $x>0$, then $a\le b$, with equality if $y=0$.`, which is
+one under the same conditions. -/
+def ownIf : Clause → Bool
+  | .ifThen _ (.scoped (.chain _ [(.eq, _)]) [] none none) => false
+  | .ifThen .. => true
+  | _ => false
+
+/-- A later clause of the sentence has its own hypothesis (`If $φ$, A, and if $ψ$, B`). -/
+def laterIfC (cls : List CClause) : Bool := (cls.drop 1).any fun cl => ownIf cl.clause || cl.clause matches .ifClause ..
 
 /-- The letters of the result in the domains and codomains that the signatures of the maps `ks` name. -/
 def rangeLetters (st : St) (ks : List Codes) : List Codes :=
@@ -24411,7 +24423,7 @@ def claimSentenceCore (c : SentCtx) (topic : Topic) (binds : List Bind) (cls : L
       | cl :: rest => { cl with clause := Clause.ifClause h cl.clause } :: rest
       | [] => []
     else acc.map fun cl => { cl with clause := Clause.ifClause h cl.clause }) cls
-  let laterIf := (cls.drop 1).any fun cl => match cl.clause with | .ifThen .. => true | _ => false
+  let laterIf := (cls.drop 1).any (ownIf ·.clause)
   let cls := hyps.foldr (fun h acc => match h with
     | .ifCond φ =>
       if laterIf then match acc with

@@ -5608,6 +5608,10 @@ Fix a sufficiently large $R$. If $a>0$, then $R>a$. Moreover, $R>2a$.
 Fix a sufficiently large $R$. Suppose that $a>0$. Then $R>a$.
 ~ Let $a>0$. Fix a sufficiently large $R$. Then $R>a$.
 
+# The case of equality is claimed under the conditions in front
+Let $x$ and $y$ be real numbers. Suppose that $y\ge0$. If $x>0$, then $x\le x+y$, with equality if $y=0$.
+= Let $x$ and $y$ be real numbers. Suppose that $y\ge0$. If $x>0$, then $x\le x+y$. If $x>0$ and $y=0$, then $x=x+y$.
+
 # An implication behind a list, a range behind the second of two statements, and `with` between two statements
 
 Let $x$ and $y$ be real numbers. Then $x>0$, $y>0$ implies $xy>0$.
