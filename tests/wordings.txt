@@ -2700,6 +2700,13 @@ Let $(a_n)$ be a sequence of real numbers such that $a_{n+1}\le a_n$ for all $n\
 Let $x>0$. Let $(x_n)$ be a sequence of real numbers with $x_n\to x$. Then $x_n^2\to x^2$.
 = Let $c>0$. Let $(x_n)$ be a sequence of real numbers with $x_n\to c$. Then $x_n^2\to c^2$.
 
+Let $(x_n)$ be a sequence of real numbers. Suppose that $x_n>0$ for all $n$. Then $x_0>0$. Let $x$ be a real number with $x_n\to x$. Then $x\ge0$.
+= Let $(x_n)$ be a sequence of real numbers. Suppose that $x_n>0$ for all $n$. Then $x_0>0$. Let $c$ be a real number with $x_n\to c$. Then $c\ge0$.
+
+Let $(x_n)$ be a sequence of real numbers. Suppose that $x_n>0$ for all $n$. Then $x_0>0$. Let $(x_n)$ be a sequence of real numbers. Then $x_0^2\ge0$.
+= \begin{theorem} Let $(x_n)$ be a sequence of real numbers. Suppose that $x_n>0$ for all $n$. Then $x_0>0$. \end{theorem}
+\begin{theorem} Let $(x_n)$ be a sequence of real numbers. Then $x_0^2\ge0$. \end{theorem}
+
 Let $x$ be a positive real number. Let $x_1,\ldots,x_n$ be real numbers with $x_i\le x$ for all $i$. Then $x_1\le x$.
 ! alone is no number here
 

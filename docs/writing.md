@@ -12869,7 +12869,8 @@ name that is no term introduces a letter: `$a_0$` beside `$(a_n)_{n\ge1}$`, or `
 with $x_n\to x$.`, the number `x` and the sequence `(x_n)` are two objects. The second sentence
 introduces the sequence, and `$x>0$` still holds. In the same way, `For every real number $x$ we have …`
 introduces a new number: what was assumed of the older number ends for this sentence, and what was
-assumed of the sequence (`$x_n>0$ for all $n$`) does not.
+assumed of the sequence (`$x_n>0$ for all $n$`, `$x_0>0$`) does not. That ends when a sentence
+introduces the sequence `$(x_n)$` or the list `$x_1,\ldots,x_n$` again.
 
 A list `$x_1,\ldots,x_n$` has no number `$x$` beside it. In a comparison, `$x$` alone is refused, and so are
 `$2x\le1$` of a list and `$2a\le1$` of a sequence without a number `$a$`: write the relation of the terms
