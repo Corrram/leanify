@@ -5429,17 +5429,53 @@ def wheneverEvery (c : Ctx) (is : Items) : Step := (do
   if (lettersIn (a.take i)).any ls.contains then none
   some [a ++ say (posOf r) ph!"for every" ++ r] : Option (List Items)).toList
 
-/-- `The height of $n$ is $h(n)=e$.`: the words are the name of the quantity, as in `The energy is defined
-by $E(x)=e$.` -/
+/-! The objects of a definition: `The \emph{weight} of a real number $x$ with $x>1$ is $w(x)=(x-1)^2$.` defines the weight of these numbers alone, `For a real number
+$x$ with $x>1$, the weight of $x$ is $w(x)=(x-1)^2$.` An object goes to the front with all that is said of it (`objectInFront`). Behind the name nothing
+reads these words, and the definition would lose them (`quantityStep`, `Grammar.nameRestricts`). -/
+
+/-- The words that lead to an object in a name, `the weight of $x$`, `the energy at time $t$`. -/
+def objectLinks : List Codes := [w!"of", w!"at", w!"for", w!"in", w!"on", w!"between", w!"from", w!"to", w!"by", w!"over", w!"under", w!"with", w!"and"]
+
+/-- Where the words in front of the piece `j` begin, back to the word that leads to them. -/
+def wordsAt (s : Items) (j : Nat) : Nat := j - ((s.take j).reverse.takeWhile fun i => !i.isM && !i.isIn ([44] :: objectLinks)).length
+
+/-- Whether a noun phrase for a new object begins here, `a real number`, `any point`, `two integers`. -/
+def opensObject (is : Items) : Bool := is.head?.any (·.isIn [w!"a", w!"an", w!"any", w!"each", w!"every", w!"all", w!"both", w!"two", w!"three", w!"four"])
+
+/-- Where the phrase begins that the formula `j` of a name belongs to, `a real number $x$`, `integers $m,n$`, `a set of real numbers $A$`. Words that are no such phrase
+are the name's (`the energy at time $t$`): then it is `j`. -/
+def phraseAt (s : Items) (j : Nat) : Nat :=
+  let k := wordsAt s j
+  let k' := wordsAt s (k - 1)
+  if opensObject (s.drop k) then k
+  else if !(s.take j).getLast?.any (fun i => (Grammar.DefForm.singular i.key).isSome) then j
+  else if (s[k - 1]?).any (·.isIn [w!"of"]) && opensObject (s.drop k') then k' else k
+
+/-- Whether the words behind a letter say something of it: `with $x>1$`, `greater than $1$`, `in $[0,1]$`, `, where $x>1$,`. -/
+def saysMore (r : Items) : Bool :=
+  let r := dropComma r
+  r.head?.any (·.isIn [w!"such", w!"satisfying", w!"that", w!"which", w!"whose", w!"where", w!"having", w!"greater", w!"less", w!"larger", w!"smaller",
+    w!"strictly", w!"not", w!"other", w!"different", w!"between", w!"without", [40]]) || (starts ph!"with" r && !starts ph!"with respect" r) ||
+    (after [ph!"at least", ph!"at most", ph!"for which"] r).isSome || (match r with | .wd w _ :: .mt ts :: _ => w == w!"in" && (single ts).isNone | _ => false)
+
+/-- Whether a name says more of the letters `own` than the letters themselves: `the weight of $x>1$`, `the weight of $x$ with $x>1$`. -/
+def saidOf (own : List Codes) : Items → Bool
+  | [] => false
+  | .mt ts :: r => ((letters ts).any own.contains && (isStatement ts || (mapName ts).isSome || saysMore r)) || saidOf own r
+  | _ :: r => saidOf own r
+
+/-- `The height of $x$ is $h(x)=e$.`: the words are the name of the quantity, as in `The energy is defined
+by $E(x)=e$.` Its letters stand alone there: what else a name says of them (`the height of the integer $n$`, `the height of $x>1$`) the definition would lose. -/
 def quantityStep (is : Items) : Step := (do
   let (s, _, r) ← cut [ph!"is defined as", ph!"is defined by", ph!"is given by", ph!"is"] is
   let [.mt ts] := r | none
   let (l, e, _) ← splitTop isRelTok (bodyOf ts)
   let h ← defHead l
   if !(e.tok == .msym 61) || h.args.isEmpty || !s.head?.any (·.key == w!"the") then none
-  -- (`the height of $n$`: the letters of the quantity)
   let ls := lettersIn s
-  if ls.isEmpty || ls != (h.args.map fun a => symKey ⟨a, 0, true⟩) || has [w!"and", w!"or", w!"such", w!"with"] s then none
+  let kinds := formSigns ++ formKinds.filter (![w!"number", w!"real"].contains ·)
+  let alone (j : Nat) (i : Item) : Bool := !i.isM || (phraseAt s j == j && !has kinds ((s.take j).drop (wordsAt s j)))
+  if ls.isEmpty || ls != (h.args.map fun a => symKey ⟨a, 0, true⟩) || has [w!"and", w!"or", w!"such", w!"with"] s || saidOf ls s || !(s.zipIdx.all fun (i, j) => alone j i) then none
   some [say (posOf is) ph!"define" ++ r] : Option (List Items)).toList
 
 /-- `Let $H_n$ denote the $n$-th harmonic number, i.e., $H_n=e$.`, `For $n\ge1$ let $H_n=e$ be the $n$-th
@@ -5842,6 +5878,178 @@ def letterFront : Nat → Items → Option (List PTok × Items)
       | some (l, r') => some (bodyOf ts ++ ⟨.msym 44, posOf is, true⟩ :: l, r')
       | none => some (bodyOf ts, r)
     | _ => none
+
+/-! ### Consecutive numbers
+
+`two consecutive integers`: each is the one before plus one, in the order in which they are written. Odd or even ones are `2` apart, multiples of `$3$` are `3` apart
+(`Grammar.consecutiveStep`, with a finding for other nouns). Where no noun follows, `$a$ and $b$ are consecutive`, the letters say what is meant. -/
+
+/-- A word of a noun phrase: no verb, no word that begins another part of the sentence, none that only says how many objects there are. -/
+def nounWord (x : Item) : Bool := match x with
+  | .wd w _ => !(goesOn ++ verbWords ++ [w!"let", w!"suppose", w!"assume", w!"two", w!"three", w!"any", w!"all", w!"every", w!"some", w!"no", w!"given", w!"fixed"]).contains w
+  | .ot t => t.tok == .punct 45
+  | _ => false
+
+/-- The noun phrase at the front: `odd integers`, `multiples of $3$`. -/
+def nounFront (is : Items) : Items :=
+  let ws := is.takeWhile nounWord
+  ws ++ match is.drop ws.length with
+    | p :: .mt ts :: _ => if !ws.isEmpty && p.isIn [w!"of", w!"in"] then [p, .mt ts] else []
+    | _ => []
+
+/-- `Grammar.consecutiveStep` of the words of a noun phrase. -/
+def stepOfWords (is : Items) : Option Nat :=
+  let ts := flat is
+  (Grammar.chunks (ts.length + 1) ts []).bind fun cs => Grammar.consecutiveStep (Grammar.collectiveWords 8 cs).1
+
+/-- The sides of a chain, and its signs: `a`, `b`, `c` and `>`, `>` of `a>b>c`. -/
+def chainSides : Nat → List PTok → List (List PTok) × List Tok
+  | 0, b => ([b], [])
+  | f + 1, b => match splitTop isRelTok b with
+    | some (l, r, d) => let (ps, rs) := chainSides f d; (l :: ps, r.tok :: rs)
+    | none => ([b], [])
+
+/-- `Let $a>b$ be consecutive integers.`: `$b<a$`, for each is the one before plus one. `successive integers`: `consecutive integers`. -/
+def consecutiveWords (toks : List PTok) : List PTok :=
+  let body := sentenceBody toks
+  let is := items body
+  let about (i : Nat) : Bool := has [w!"consecutive", w!"successive"] (((is.take i).reverse).takeWhile nounWord) || match is.drop (i + 1) with
+    | v :: r => v.isIn [w!"be", w!"are"] && has [w!"consecutive", w!"successive"] (r.takeWhile fun x => nounWord x || x.isIn [w!"two", w!"three", w!"and"])
+    | [] => false
+  let flip : List (Tok × Tok) := [(.msym 62, .msym 60), (.cmd w!"ge", .cmd w!"le"), (.cmd w!"geq", .cmd w!"leq"), (.cmd w!"geqslant", .cmd w!"leqslant")]
+  let is' := (List.range is.length).flatMap fun i => match (is[i]? : Option Item) with
+    | some (.mt ts) =>
+      let (ps, rs) := chainSides (ts.length + 1) (bodyOf ts)
+      if rs.isEmpty || !(rs.all fun t => (flip.lookup t).isSome) || !(ps.all fun p => (single (formulaOf 0 p)).isSome) || !about i then [.mt ts] else
+      let p := (Item.mt ts).pos
+      let signs : List (List PTok) := rs.reverse.map fun t => [⟨(flip.lookup t).getD t, p, true⟩]
+      [fm p ((ps.reverse.zip (signs ++ [[]])).flatMap fun (a, s) => a ++ s)]
+    | some x =>
+      let np := nounFront (is.drop (i + 1))
+      if x.isIn [w!"successive"] && has [w!"integers", w!"numbers", w!"multiples"] np && (stepOfWords np).isSome then say x.pos [w!"consecutive"] else [x]
+    | none => []
+  if is' == is then toks else flat is' ++ toks.drop body.length
+
+/-- What the pieces say of their letters: each list of letters with the words before it (`odd integers $a$ and $b$`), with those behind it (`$a$ and $b$ are odd`), and
+with its set (`$a,b\in A$`). -/
+def saidOfLetters : Nat → Items → Items → List (List Codes × Items)
+  | 0, _, _ => []
+  | f + 1, back, is => if is.isEmpty then [] else
+    let (vs, rest) : List Codes × Items := match letterFront (is.length + 1) is, is with
+      | some (l, r), _ => (letters (formulaOf 0 l), r)
+      | none, .mt ts :: r => (letters ts, r)
+      | none, is => ([], is.drop 1)
+    let behind : Items := match rest with
+      | v :: r => if v.isIn [w!"be", w!"are", w!"is"] then nounFront r else []
+      | [] => []
+    let set : List (List Codes × Items) := match is.head? with
+      | some (.mt ts) => match introOf ts with
+        | some (ns, 1, d) => [(ns.flatMap letters, say 0 ph!"elements of" ++ [fm 0 d])]
+        | _ => []
+      | _ => []
+    (if vs.isEmpty then [] else [(vs, (back.takeWhile nounWord).reverse), (vs, behind)]) ++ set ++
+      saidOfLetters f ((is.take (is.length - rest.length)).reverse ++ back) rest
+
+/-- The letters that the word `consecutive` at the place `i` is about, in their order: of `$a$ and $b$ are [odd and] consecutive [integers]` and of `consecutive integers
+$a$ and $b$`. With them the sentence without the words between the verb and it, where no noun follows. -/
+def consecutiveAt (is : Items) (i : Nat) : List Codes × Option Items :=
+  let next := is.drop (i + 1)
+  let beside : List Codes := [w!"odd", w!"even", w!"positive", w!"negative", w!"nonnegative", w!"nonpositive", w!"non", w!"two", w!"three", w!"and", [44], [45]]
+  let list (is : Items) : List Codes := is.flatMap fun y => match y with | .mt ts => (singles ts).getD ((frontLetter ts).toList) | _ => []
+  let back := (is.take i).reverse.dropWhile (·.isIn beside)
+  let vs := if !(back.head?).any (·.isIn [w!"are", w!"be"]) then [] else
+    list (((back.drop 1).dropWhile (·.isIn [w!"that", w!"which"])).takeWhile fun y => y.isIn [w!"and", [44]] || (match y with | .mt ts => (singles ts).isSome || (listed ts).isSome | _ => false)).reverse
+  if vs.isEmpty then (((letterFront (is.length + 1) (next.drop (next.takeWhile nounWord).length)).map fun x => letters (formulaOf 0 x.1)).getD [], none) else
+  (vs, if (next.head?).any nounWord then none else some (back.reverse ++ is.drop i))
+
+/-- The places of the word `consecutive`. -/
+def consecutivePlaces (is : Items) : List Nat := (List.range is.length).filter fun i => (is[i]?).any (·.isIn [w!"consecutive"])
+
+/-- The sentence without what follows `then`, or the last comma where it begins with `If` or `For`: what is claimed. -/
+def givenPart (is : Items) : Items := match cut [ph!"then"] is with
+  | some (a, _, _) => a
+  | none => if has [w!"if", w!"for", w!"whenever", w!"when"] (is.take 1) then ((is.reverse.dropWhile fun x => x.key != [44]).drop 1).reverse else is
+
+/-- `Let $p$ and $q$ be consecutive primes.`: `Let $p<q$ be primes such that no prime $r$ satisfies $p<r<q$.`, and `If $a$ and $b$ are consecutive zeros of $f$, …`: `If $a$ and
+$b$ are zeros of $f$ with $a<b$ and no zero $c$ of $f$ satisfies $a<c<b$, …`. Numbers of a kind that are no fixed step apart. `used`: the letters in force. -/
+def consecutiveOfKind (used : List Codes) (toks : List PTok) : List PTok :=
+  let body := sentenceBody toks
+  let is := items body
+  let found : Option Items := do
+    let [i] := consecutivePlaces is | none
+    let np := nounFront (is.drop (i + 1))
+    let rest := is.drop (i + 1 + np.length)
+    let ws := np.takeWhile nounWord
+    let comp := np.drop ws.length
+    let last :: adjs := ws.reverse | none
+    let kind : Bool := last.isIn [w!"primes", w!"squares", w!"cubes", w!"divisors", w!"multiples", w!"zeros", w!"zeroes", w!"roots"] ||
+      (last.isIn [w!"numbers"] && (adjs.head?).any (·.isIn [w!"prime", w!"composite"])) ||
+      (last.isIn [w!"elements", w!"members"] && comp.any fun x => match x with | .mt ts => (single ts).isSome | _ => false)
+    if !kind || (stepOfWords np).isSome then none
+    let one ← if last.isIn [w!"zeroes"] then some w!"zero" else Grammar.DefForm.singular last.key
+    let v :: back := (is.take i).reverse.dropWhile (·.isIn [w!"two"]) | none
+    let alone (ts : List PTok) : Bool := (single (formulaOf 0 ts)).isSome
+    let (x, y, front) : List PTok × List PTok × Items ← match back with
+      | .mt b :: a :: .mt c :: f => if a.isIn [w!"and"] && alone (bodyOf b) && alone (bodyOf c) then some (bodyOf c, bodyOf b, f) else none
+      | .mt ts :: f => match splitTop (fun t => t == .msym 44 || t == .msym 60) (bodyOf ts) with
+        | some (a, _, b) => if alone a && alone b then some (a, b, f) else none
+        | none => none
+      | _ => none
+    -- (two letters, and no list that goes on before them)
+    if !(front.head?).any (·.isIn [w!"let", w!"that", w!"if", w!"suppose", w!"assume", w!"whenever"]) then none
+    let z ← ([w!"r", w!"s", w!"t", w!"c", w!"d", w!"u", w!"z"] : List Codes).find? (!(used ++ lettersIn is).contains ·)
+    let p := v.pos
+    let lt : PTok := ⟨.msym 60, p, true⟩
+    let zs : List PTok := z.map fun c => ⟨.mvar c, p, true⟩
+    let between := say p [w!"no"] ++ adjs.reverse ++ say p [one] ++ [fm p zs] ++ comp ++ say p [w!"satisfies"] ++ [fm p (x ++ lt :: zs ++ lt :: y)]
+    if v.isIn [w!"be"] && rest.isEmpty then some (front.reverse ++ [fm p (x ++ lt :: y), v] ++ np ++ say p ph!"such that" ++ between)
+    else if v.isIn [w!"are"] && has [w!"if", w!"suppose", w!"assume", w!"whenever"] (is.take 2) && (rest.isEmpty || starts [[44]] rest || starts ph!"then" rest) then
+      some (front.reverse ++ [fm p x] ++ say p [w!"and"] ++ [fm p y, v] ++ np ++ say p [w!"with"] ++ [fm p (x ++ lt :: y)] ++ say p [w!"and"] ++ between ++ rest)
+    else none
+  match found with
+  | some is' => flat is' ++ toks.drop body.length
+  | none => toks
+
+/-- `Suppose that $a$ and $b$ are consecutive.` where the letters are more than integers, or none: is the next integer meant, or the next one of this kind? `more v`:
+whether that is so of the letter `v` in force. -/
+def consecutiveIssue (more : Codes → Bool) (is : Items) : Option Codes := (consecutivePlaces is).findSome? fun i => do
+  let (vs, some is) := consecutiveAt is i | none
+  let is := if has [w!"consecutive"] (givenPart is) then givenPart is else is
+  let said := (saidOfLetters (is.length + 1) [] is).filter fun (_, ws) => !ws.isEmpty && !has [w!"consecutive"] ws && stepOfWords ws != some 1
+  if !vs.all fun v => more v || said.any (·.1.contains v) then none
+  some w!"`consecutive` alone does not say here whether the next integer is meant or the next number of this kind: write the noun with it ($a$ and $b$ are consecutive integers, $a$ and $b$ are consecutive odd integers)"
+
+/-- A condition that no consecutive numbers fulfil, in the order in which they are written: the later one is not greater (`Let $a$ and $b$ be consecutive integers
+with $a>b$.`), or both of them are odd, or even (`Suppose that $a$ and $b$ are odd.` after `Let $a$ and $b$ be consecutive integers.`). `pairs`: the numbers of
+the sentences before, with their distance. `parity`: `odd` or `even`, where these sentences say so of a letter. -/
+def contraryStep (pairs : List (Codes × Codes × Nat)) (parity : Codes → List Codes) (is : Items) : Option Codes := do
+  let rec all (k : Nat) : List Codes → List (Codes × Codes × Nat)
+    | [] => []
+    | v :: vs => (vs.zipIdx.map fun (w, j) => (v, w, (j + 1) * k)) ++ all k vs
+  let given := givenPart is
+  let pairs := pairs ++ (consecutivePlaces given).flatMap fun i =>
+    let np := nounFront (given.drop (i + 1))
+    all (if np.isEmpty then 0 else (stepOfWords np).getD 0) (consecutiveAt given i).1
+  if pairs.isEmpty then none
+  let said := (saidOfLetters (given.length + 1) [] given).filter fun (_, ws) => !has [w!"consecutive", w!"not"] ws
+  let both := pairs.findSome? fun (a, b, k) => if k % 2 == 0 then none else [w!"odd", w!"even"].findSome? fun p =>
+    let isSo (v : Codes) : Bool := (parity v).contains p || said.any fun (vs, ws) => vs.contains v && has [p] ws
+    if isSo a && isSo b then some (a, b, k, p) else none
+  if let some (a, b, k, p) := both then
+    some (w!"the text says that $" ++ b ++ w!"$ is $" ++ a ++ w!"+" ++ (Nat.toDigits 10 k).map Char.toNat ++ w!"$ (consecutive numbers) and that both of them are " ++ p ++ w!", and no numbers are so: write `consecutive " ++ p ++
+      w!" integers` where they are $2$ apart")
+  else
+  let (a, b) ← given.findSome? fun x => match x with
+    | .mt ts =>
+      let (ps, rs) := chainSides (ts.length + 1) (bodyOf ts)
+      (ps.zip (rs.zip (ps.drop 1))).findSome? fun (l, t, r) => do
+        let l ← single (formulaOf 0 l)
+        let r ← single (formulaOf 0 r)
+        let later (a b : Codes) : Bool := pairs.any fun p => p.1 == a && p.2.1 == b
+        if (isGe t || t == .msym 62) && later l r then some (l, r) else if (isLe t || t == .msym 60) && later r l then some (r, l) else none
+    | _ => none
+  some (w!"the text says that $" ++ b ++ w!"$ is greater than $" ++ a ++ w!"$ (consecutive numbers are read in the order in which they are written), and this condition says the contrary: write $" ++
+    b ++ w!"$ before $" ++ a ++ w!"$ (Let $" ++ b ++ w!"$ and $" ++ a ++ w!"$ be consecutive integers)")
 
 /-- Nouns that say nothing of an object beside the set that it is an element of (`a point $c\in[0,1]$`), with their plurals. -/
 def memberNouns : List (Codes × Codes) := [(w!"point", w!"points"), (w!"element", w!"elements"), (w!"member", w!"members"), (w!"value", w!"values"),
@@ -8651,6 +8859,161 @@ def valueDefined (avoid : List Codes) (toks : List PTok) : List PTok :=
   | some s => flat s ++ toks.drop body.length
   | none => toks
 
+/-- The symbol that a formula defines, `w` in `$w(x)=x^2$` and `$w_n\coloneqq n^2$`, and the letters of its argument and its index. `none`: another left side, such as
+`$C^\top(u,v)$`, with all its letters. Also of a display of several rows. -/
+def definedSymbol (ts : List PTok) : Option (Option DefHead × List Codes) := do
+  let b := match bodyOf ts with
+    | [] => (ts.drop 1).filter fun t => match t.tok with | .msym 38 => false | .ref .label _ => false | _ => true
+    | b => b
+  let (l, e, _) ← splitTop isRelTok b
+  let own := match defHead l with
+    | some h => (h.args.map fun a => symKey ⟨a, 0, true⟩) ++ lettersGo (h.sub.length + 1) h.sub
+    | none => letters (formulaOf 0 l)
+  if own.isEmpty || !(e.tok == .msym 61 || isDefSign e) then none else some (defHead l, own)
+
+/-- The first definition by a formula: its subject, the formula and what follows it, `the weight of $x$`, `$w(x)=x^2$` and `, and its height is …`. -/
+def definitionIn (is : Items) : Option (Items × List PTok × Items) := (List.range is.length).findSome? fun i => do
+  let .mt ts :: r := (← after [ph!"is defined as", ph!"is defined by", ph!"is given by", ph!"is"] (is.drop i)) | none
+  if (definedSymbol ts).isNone then none else some (is.take i, ts, r)
+
+/-- The definitions that follow about the same letters, `, and its height is $h(x)=2x$`, and the rest. -/
+def sameObjects (own : List Codes) : Nat → Items → List (Items × List PTok) × Items
+  | 0, r => ([], r)
+  | f + 1, r =>
+    let next : Option (Items × List PTok × Items) := do
+      let (n, v, r') ← definitionIn (← after [ph!", and", ph!"; and", ph!"and", [[44]], [[59]]] r)
+      let (_, ls) ← definedSymbol v
+      if !n.head?.any (·.isIn [w!"its", w!"their", w!"the"]) || has [[44], w!"is", w!"are", w!"a", w!"an"] n || !(lettersIn n ++ ls).all own.contains || saidOf own n then none
+      some (n, v, r')
+    match next with
+    | some (n, v, r') => let (more, r'') := sameObjects own f r'; ((n, v) :: more, r'')
+    | none => ([], r)
+
+/-- `$w(x)=e$`, `$h(x)=e'$ and $k(x)=e''$` for the values of definitions. -/
+def valueList (p : Nat) (vs : List (List PTok)) : Items := match vs.reverse with
+  | [] => []
+  | [v] => [.mt v]
+  | v :: ws => ((ws.reverse.map fun w => [Item.mt w]).intersperse (say p [[44]])).flatten ++ say p ph!"and" ++ [.mt v]
+
+/-- The letters of `$(u,v)$` and `$(u,v)\in[0,1]^2$`. -/
+def pairLetters (ts : List PTok) : List Codes :=
+  let b := bodyOf ts
+  match (match splitTop isRelTok b with | some (l, _, _) => l | none => b) with
+  | o :: r => if o.tok == .msym 40 && r.getLast?.any (·.tok == .msym 41) then ((lettersOf r.dropLast).getD []).map fun a => symKey ⟨a, 0, true⟩ else []
+  | [] => []
+
+/-- The letter `x` as the formula `ts` writes it that introduces it: `$x$` in `$x>1$`, `$(a_n)$` in `$(a_n)_{n\ge1}$`. -/
+def letterIn (ts : List PTok) (x : Codes) : Option (List PTok) :=
+  let b := bodyOf ts
+  match mapName ts, sequenceLetter ts with
+  | some f, _ => some f
+  | none, some _ => some (b.take (b.findIdx (fun t => t.tok == .msym 41 || t.tok == .csym 125) + 1))
+  | none, none => match b.find? (symKey · == x) with
+    | some t => some [t]
+    | none => (letterAt b).bind fun (k, r) => if k == x then some (b.take (b.length - r.length)) else none
+
+/-- What is said of an object behind a comma or in parentheses, as its condition: `, where $x>1$,` and `($x>1$)` as `with $x>1$`. -/
+def asCondition (r : Items) : Items :=
+  let r := dropComma (dropCommaEnd r)
+  let p := posOf r
+  match r with
+  | [o, .mt φ, c] => if o.key == [40] && c.key == [41] then say p ph!"with" ++ [.mt φ] else r
+  | .wd w _ :: rest => if w != w!"where" then r else (match rest with | [.mt _] => say p ph!"with" | _ => say p ph!"such that") ++ rest
+  | _ => r
+
+/-- The objects of a phrase that counts them: `two integers $m$ and $n$` as `integers $m$ and $n$`, `a pair $(x,y)$ of real numbers` as `real numbers $x,y$`. -/
+def uncounted (count : Nat) (obj : Items) : Option Items :=
+  let p := posOf obj
+  let obj := (after [ph!"any two", ph!"all two", ph!"each two", ph!"every two"] obj).elim obj fun r => say p ph!"two" ++ r
+  let counted : List (List Codes × Nat) := [(ph!"two", 2), (ph!"both", 2), (ph!"a pair of", 2), (ph!"an ordered pair of", 2), (ph!"three", 3), (ph!"a triple of", 3), (ph!"four", 4)]
+  match counted.find? fun (w, _) => starts w obj, obj with
+  | some (w, n), _ => if n == count then some (obj.drop w.length) else none
+  | none, a :: b :: .mt ts :: o :: r =>
+    if a.key == w!"a" && b.isIn [w!"pair", w!"triple"] && o.key == w!"of" && !isStatement ts && !(pairLetters ts).isEmpty then
+      let ns := r.takeWhile fun i => !i.isM && !i.isIn ([44] :: w!"such" :: w!"satisfying" :: w!"where" :: objectLinks)
+      some (ns ++ [fm p ((bodyOf ts).drop 1).dropLast] ++ r.drop ns.length)
+    else some obj
+  | none, _ => some obj
+
+/-- `The weight of a real number $x$ with $x>1$ is $w(x)=e$, and its height is $h(x)=e'$.`: `For a real number $x$ with $x>1$, the weight of $x$ is $w(x)=e$, and its
+height is $h(x)=e'$.` Two objects, `the gap of real numbers $x<y$`: `For real numbers $x<y$, define $g(x,y)=e$.` `avoid`: the letters and the symbols in use;
+`defining`: in a definition or in the running text. -/
+def objectInFront (avoid : List Codes) (defining : Bool) (is : Items) : Option Items := do
+  if !starts ph!"the" is then none
+  let (s, v, r) ← definitionIn is
+  let (h, own) ← definedSymbol v
+  if (match h with | some h => avoid.contains h.key | none => !(defining || v.any isDefSign)) then none
+  let c : Ctx := { avoid := avoid.filter (!own.contains ·) }
+  let named (i : Item) : List Codes := match i with
+    | .mt ts => let ls := (introduces c ts ++ pairLetters ts).eraseDups; if ls.all own.contains then ls else []
+    | _ => []
+  let j ← s.findIdx? fun i => !(named i).isEmpty
+  let .mt t := (← s[j]?) | none
+  let k := phraseAt s j
+  let obj := s.drop k
+  let all := (obj.flatMap named).eraseDups
+  let x ← all.head?
+  -- (a letter in force stays what it is)
+  if (k == j && (!saidOf own obj || all.any avoid.contains)) || !(s[wordsAt s j - 1]?).any (·.isIn objectLinks) then none
+  let p := posOf is
+  let (more, tail) := sameObjects own (r.length + 1) r
+  let front (o : Items) : Items := say p ph!"for" ++ o ++ say p [[44]]
+  if all.length == 1 && !h.any (·.args.isEmpty) then
+    -- (`the number of integers $n$ with …`: `n` is one of them, and no object)
+    if k < j && !opensObject obj then none
+    let rest := s.drop (j + 1)
+    -- (`the distance of a real number $x>1$ to $0$`: the name goes on, and says nothing of `x`)
+    let ends (i : Nat) : Bool := match rest.drop i with
+      | a :: b :: _ => (a.isIn [w!"to", w!"at", w!"from", w!"under", w!"by", w!"over", w!"along"] && !b.isIn [w!"least", w!"most"] && !(a.key == w!"from" && has formObjects (obj.take (j - k)))) ||
+          (a.key == w!"with" && b.key == w!"respect")
+      | _ => false
+    let whole (a : Items) : Bool := match a with
+      | [] => true
+      | [.wd w _, .mt _] => [w!"in", w!"on"].contains w
+      | .wd w _ :: ws => w == w!"of" && ws.all (!·.isM) && !has [w!"with", w!"such", w!"that", w!"which", w!"greater", w!"less"] ws
+      | _ => false
+    let i := ((List.range rest.length).find? fun i => ends i && whole (rest.take i)).getD rest.length
+    let said := asCondition (rest.take i)
+    -- (`the weight of $x$ with $x>1$`: of `$x>1$`)
+    let o : Items := match (if k == j then after [ph!"with", ph!"satisfying", ph!"such that", ph!"for which"] said else none) with
+      | some [φ] => if named φ == all then [φ] else obj.take (j - k + 1) ++ said
+      | _ => obj.take (j - k + 1) ++ said
+    some (front o ++ s.take k ++ [fm p (← letterIn t x)] ++ rest.drop i ++ say p ph!"is" ++ [.mt v] ++
+      (more.flatMap fun (n, w) => say p ph!", and" ++ n ++ say p ph!"is" ++ [.mt w]) ++ tail)
+  else
+    if !(defining || v.any isDefSign) || (k < j && !opensObject obj && all.length == 1) then none
+    let o ← uncounted all.length obj
+    -- (`from a real number $x$ to a real number $y$`: `a real number $x$ and a real number $y$`; behind the last object its condition)
+    let ms := (List.range o.length).filter fun i => (o[i]?).any fun i => !(named i).isEmpty
+    let joins (i : Nat) : Bool := (o[i]?).any (·.isIn [w!"to", w!"at"]) && ms.any fun m => i < m && wordsAt o m == i + 1
+    let last := (ms.find? fun m => all.all ((o.take (m + 1)).flatMap named).contains).getD 0
+    let objects := (o.take (last + 1)).zipIdx.flatMap fun (i, n) => if joins n then say i.pos ph!"and" else [i]
+    some (front (objects ++ asCondition (o.drop (last + 1))) ++ say p ph!"define" ++ valueList p (v :: more.map (·.2)) ++ tail)
+
+/-- `The height of $x$ is $h(x)=e$.` behind `For a real number $x>1$, the weight of $x$ is …`: about this `x`, `For a real number $x>1$, the height of $x$ is $h(x)=e$.`
+`fronts`: the introductions of the definitions before it, the latest first. -/
+def objectOfBefore (avoid : List Codes) (fronts : List (List PTok)) (is : Items) : Option Items := do
+  if !starts ph!"the" is then none
+  let (s, v, r) ← definitionIn is
+  let (h, own) ← definedSymbol v
+  let ls := lettersIn s
+  if h.any (fun h => avoid.contains h.key) || ls.isEmpty || !ls.all own.contains || ls.any avoid.contains || saidOf own s then none
+  let named (i : Item) : List Codes := match i with | .mt ts => introduces { avoid := [] } ts ++ pairLetters ts | _ => []
+  let pre ← (fronts.map items).find? fun f => ls.any (f.flatMap named).contains
+  let p := posOf is
+  let (more, tail) := sameObjects own (r.length + 1) r
+  let at_ (ts : List PTok) : List PTok := ts.map fun t => { t with pos := p }
+  let front : Items := pre.map fun i => match i with | .wd w t => .wd w { t with pos := p } | .mt ts => .mt (at_ ts) | .ot t => .ot { t with pos := p }
+  some (if ls.length == 1 && !h.any (·.args.isEmpty) then front ++ is else front ++ say p ph!"define" ++ valueList p (v :: more.map (·.2)) ++ tail)
+
+/-- A definition with its objects in front (`objectInFront`, `objectOfBefore`). -/
+def definedInFront (avoid : List Codes) (defining : Bool) (fronts : List (List PTok)) (toks : List PTok) : List PTok :=
+  let body := sentenceBody toks
+  let is := items body
+  match (objectInFront avoid defining is).orElse fun _ => objectOfBefore avoid fronts is with
+  | some is' => flat is' ++ toks.drop body.length
+  | none => toks
+
 /-- `If A or B, we have C`, `If A or B, then we have C`: `If A or B, then C`. -/
 def thenWeHaveStep (is : Items) : Step := (do
   if !is.head?.any (·.isIn [w!"if"]) then none
@@ -9180,7 +9543,9 @@ def loosePairs (toks : List PTok) : List LoosePair :=
   let parts : List (List PTok) := is.flatMap fun i => match i with | .mt ts => (commaParts (bodyOf ts)) | _ => []
   parts.filterMap fun b => do
     let (l, _, r) ← splitTop (fun t => t == .msym 61 || t == .cmd w!"coloneqq") b
-    let h ← defHead l
+    -- (`$D(\mathcal{C},\eta)=(\mathcal{C},\eta)$`: the symbol in front of its arguments, whatever these are)
+    let h ← (defHead l).orElse fun _ =>
+      if (l.getLast?.map (·.tok)) == some (.msym 41) then defHead (l.takeWhile fun t => t.tok != .msym 40) else none
     let (o, x, y, c) ← intervalOf (formulaOf 0 r)
     if o != 40 || c != 41 || endless x || endless y then none
     let sub : List Tok := h.sub.map (·.tok)
