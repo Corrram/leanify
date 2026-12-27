@@ -13203,10 +13203,13 @@ A word that such a sentence names and that the vocabulary has is read with the m
 vocabulary. The check lists these words as well (`readFromVocabulary` in its JSON). Compare the
 two meanings, or write the definition in words that are read. Where the sentence is about numbers,
 functions, sets or sequences (`A function is called \emph{increasing} if larger arguments have
-larger values.`), or says
+larger values.`, `We say that $(a_n)$ \emph{converges} to $a$ if …`), or says
 that the word has a meaning of its own in the article (`Throughout, an integer is called \emph{even}
 if …`, `A graph is called \emph{regular} if it is strongly regular and …`), the later sentences
 with the word are refused ([Letters that nothing introduces](#letters-that-nothing-introduces)).
+Before a noun for other objects the word keeps its usual meaning: `a positive integer`, where the
+sentence says which functions are positive. A sentence that only repeats the usual meaning can
+stand in the running text and begin with `Recall that`: it then changes nothing.
 
 ### Notions that the article does not define
 
