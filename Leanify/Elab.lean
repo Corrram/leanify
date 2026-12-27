@@ -523,6 +523,9 @@ structure St where
   headOnly : List Codes := []
   /-- The introductions of the definitions read so far (`For a copula $C$,`), latest first, each with its definitions. -/
   forPrefixes : List (List PTok × List Nat) := []
+  /-- The introductions of the definitions of an environment or of the text of a section, latest first, each with it: for a later definition there about the same
+  letters (`Natural.objectOfBefore`). -/
+  fronts : List (Nat × List PTok) := []
   /-- The object that the latest sentence says a value is attained by. -/
   lastAttained : List PTok := []
   globs : List Glob := []

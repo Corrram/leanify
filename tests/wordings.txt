@@ -7137,6 +7137,189 @@ Let $x$ and $y$ be consecutive real numbers. Then $x<y$.
 If $a$ and $b$ are consecutive integers and $a$ and $b$ are odd, then $a<b$.
 ! and no numbers are so
 
+# The conditions behind the object of a definition are its domain
+
+\begin{definition}The \emph{weight} of a real number $x$ with $x>1$ is $w(x)=(x-1)^2$.\end{definition}
+= \begin{definition}For a real number $x$ with $x>1$, the \emph{weight} of $x$ is $w(x)=(x-1)^2$.\end{definition}
+
+\begin{definition}The \emph{weight} of a real number $x$ with $x>1$ is $w(x)=(x-1)^2$.\end{definition}
+~ \begin{definition}For a real number $x$, the \emph{weight} of $x$ is $w(x)=(x-1)^2$.\end{definition}
+
+\begin{definition}The \emph{weight} of a real number $x$ such that $x>1$ is $w(x)=(x-1)^2$.\end{definition}
+= \begin{definition}For a real number $x$ with $x>1$, the \emph{weight} of $x$ is $w(x)=(x-1)^2$.\end{definition}
+
+\begin{definition}The \emph{weight} of a real number $x$ satisfying $x>1$ is $w(x)=(x-1)^2$.\end{definition}
+= \begin{definition}For a real number $x$ with $x>1$, the \emph{weight} of $x$ is $w(x)=(x-1)^2$.\end{definition}
+
+\begin{definition}The \emph{weight} of a real number $x$ greater than $1$ is $w(x)=(x-1)^2$.\end{definition}
+= \begin{definition}For a real number $x$ with $x>1$, the \emph{weight} of $x$ is $w(x)=(x-1)^2$.\end{definition}
+
+\begin{definition}The \emph{weight} of a real number $x$ that is greater than $1$ is $w(x)=(x-1)^2$.\end{definition}
+= \begin{definition}For a real number $x$ with $x>1$, the \emph{weight} of $x$ is $w(x)=(x-1)^2$.\end{definition}
+
+\begin{definition}The \emph{weight} of a real number $x>1$ is $w(x)=(x-1)^2$.\end{definition}
+= \begin{definition}For a real number $x$ with $x>1$, the \emph{weight} of $x$ is $w(x)=(x-1)^2$.\end{definition}
+
+\begin{definition}The \emph{weight} of any real number $x>1$ is $w(x)=(x-1)^2$.\end{definition}
+= \begin{definition}For a real number $x$ with $x>1$, the \emph{weight} of $x$ is $w(x)=(x-1)^2$.\end{definition}
+
+\begin{definition}The \emph{weight} of $x>1$ is $w(x)=(x-1)^2$.\end{definition}
+= \begin{definition}For $x>1$, the \emph{weight} of $x$ is $w(x)=(x-1)^2$.\end{definition}
+
+\begin{definition}The \emph{weight} of $x\in[0,1]$ is $w(x)=(x-1)^2$.\end{definition}
+= \begin{definition}For $x\in[0,1]$, the \emph{weight} of $x$ is $w(x)=(x-1)^2$.\end{definition}
+
+\begin{definition}The \emph{weight} of a point $x\in[0,1]$ is $w(x)=(x-1)^2$.\end{definition}
+= \begin{definition}For $x\in[0,1]$, the \emph{weight} of $x$ is $w(x)=(x-1)^2$.\end{definition}
+
+\begin{definition}The \emph{weight} of a real number $x$, where $x>1$, is $w(x)=(x-1)^2$.\end{definition}
+= \begin{definition}For a real number $x$ with $x>1$, the \emph{weight} of $x$ is $w(x)=(x-1)^2$.\end{definition}
+
+\begin{definition}The \emph{weight} of a real number $x$ ($x>1$) is $w(x)=(x-1)^2$.\end{definition}
+= \begin{definition}For a real number $x$ with $x>1$, the \emph{weight} of $x$ is $w(x)=(x-1)^2$.\end{definition}
+
+\begin{definition}The \emph{weight} of a real number $x$ with $x>1$ and $x<3$ is $w(x)=(x-1)^2$.\end{definition}
+= \begin{definition}For a real number $x$ with $1<x<3$, the \emph{weight} of $x$ is $w(x)=(x-1)^2$.\end{definition}
+
+\begin{definition}The \emph{weight} of a real number $x$ with $x<0$ or $x>1$ is $w(x)=(x-1)^2$.\end{definition}
+= \begin{definition}For a real number $x$ with $x<0$ or $x>1$, the \emph{weight} of $x$ is $w(x)=(x-1)^2$.\end{definition}
+
+\begin{definition}The \emph{weight} of a real number $x$ which is not an integer is $w(x)=(x-1)^2$.\end{definition}
+= \begin{definition}For a real number $x$ which is not an integer, the \emph{weight} of $x$ is $w(x)=(x-1)^2$.\end{definition}
+
+\begin{definition}The \emph{weight} of a real number $x$ whose square is greater than $2$ is $w(x)=(x-1)^2$.\end{definition}
+= \begin{definition}For a real number $x$ whose square is greater than $2$, the \emph{weight} of $x$ is $w(x)=(x-1)^2$.\end{definition}
+
+\begin{definition}The \emph{weight} of an integer $n$ with $n\ge3$ is $w(n)=(n-1)^2$.\end{definition}
+= \begin{definition}For an integer $n\ge3$, the \emph{weight} of $n$ is $w(n)=(n-1)^2$.\end{definition}
+
+\begin{definition}The \emph{weight} of an integer $n\ge3$ is $w(n)=(n-1)^2$.\end{definition}
+= \begin{definition}For an integer $n\ge3$, the \emph{weight} of $n$ is $w(n)=(n-1)^2$.\end{definition}
+
+\begin{definition}The \emph{weight} of an even integer $n\ge4$ is $w(n)=(n-1)^2$.\end{definition}
+= \begin{definition}For an even integer $n\ge4$, the \emph{weight} of $n$ is $w(n)=(n-1)^2$.\end{definition}
+
+\begin{definition}The \emph{weight} of a prime $p>2$ is $w(p)=(p-1)^2$.\end{definition}
+= \begin{definition}For a prime $p>2$, the \emph{weight} of $p$ is $w(p)=(p-1)^2$.\end{definition}
+
+\begin{definition}The \emph{inverse} of an integer $n\ge1$ is $r(n)=\frac1n$.\end{definition}
+= \begin{definition}For an integer $n\ge1$, the \emph{inverse} of $n$ is $r(n)=\frac1n$.\end{definition}
+
+\begin{definition}The \emph{weight} of a real number $x$ with $x>1$ is defined as $w(x)=(x-1)^2$.\end{definition}
+= \begin{definition}For a real number $x$ with $x>1$, the \emph{weight} of $x$ is $w(x)=(x-1)^2$.\end{definition}
+
+\begin{definition}The \emph{weight} of a real number $x>1$ is defined by $w(x)=(x-1)^2$.\end{definition}
+= \begin{definition}For a real number $x$ with $x>1$, the \emph{weight} of $x$ is $w(x)=(x-1)^2$.\end{definition}
+
+\begin{definition}The \emph{weight} of a real number $x>1$ is given by \[w(x)=(x-1)^2.\]\end{definition}
+= \begin{definition}For a real number $x$ with $x>1$, the \emph{weight} of $x$ is $w(x)=(x-1)^2$.\end{definition}
+
+\begin{definition}The \emph{weight} of a real number $x$ with $x>1$ is \[w(x)=(x-1)^2.\]\end{definition}
+= \begin{definition}For a real number $x$ with $x>1$, the \emph{weight} of $x$ is $w(x)=(x-1)^2$.\end{definition}
+
+\begin{definition}The \emph{weight} of a real number $x$ with $x>1$ is \begin{align*}w(x)&=(x-1)^2.\end{align*}\end{definition}
+= \begin{definition}For a real number $x$ with $x>1$, the \emph{weight} of $x$ is $w(x)=(x-1)^2$.\end{definition}
+
+\begin{definition}The \emph{weight} of a real number $x$ with $x>1$ is $w(x)\coloneqq(x-1)^2$.\end{definition}
+= \begin{definition}For a real number $x$ with $x>1$, the \emph{weight} of $x$ is $w(x)=(x-1)^2$.\end{definition}
+
+\begin{definition}The \emph{weight} of an integer $n$ is $w(n)\coloneqq(n-1)^2$.\end{definition}
+= \begin{definition}For an integer $n$, the \emph{weight} of $n$ is $w(n)=(n-1)^2$.\end{definition}
+
+\begin{definition}The \emph{energy} at time $t\ge0$ is given by $E(t)=t^2$.\end{definition}
+= \begin{definition}For $t\ge0$, define $E(t)=t^2$.\end{definition}
+
+\begin{definition}The \emph{distance} of a real number $x>1$ to $0$ is $d(x)=x$.\end{definition}
+= \begin{definition}For a real number $x>1$, define $d(x)=x$.\end{definition}
+
+\begin{definition}The \emph{weight} of an integer $n\ge3$ is $w_n=n^2$.\end{definition}
+= \begin{definition}For an integer $n\ge3$, define $w_n=n^2$.\end{definition}
+
+# Two objects
+
+\begin{definition}The \emph{gap} of real numbers $x<y$ is $g(x,y)=y-x$.\end{definition}
+= \begin{definition}For real numbers $x$ and $y$ with $x<y$, define $g(x,y)=y-x$.\end{definition}
+
+\begin{definition}The \emph{gap} of real numbers $x$ and $y$ with $x<y$ is $g(x,y)=y-x$.\end{definition}
+= \begin{definition}For real numbers $x$ and $y$ with $x<y$, define $g(x,y)=y-x$.\end{definition}
+
+\begin{definition}The \emph{gap} between two real numbers $x$ and $y$ with $x<y$ is $g(x,y)=y-x$.\end{definition}
+= \begin{definition}For real numbers $x$ and $y$ with $x<y$, define $g(x,y)=y-x$.\end{definition}
+
+\begin{definition}The \emph{gap} of integers $m,n$ is $g(m,n)=n-m$.\end{definition}
+= \begin{definition}For integers $m$ and $n$, define $g(m,n)=n-m$.\end{definition}
+
+\begin{definition}The \emph{gap} of positive real numbers $x,y$ is $g(x,y)=y-x$.\end{definition}
+= \begin{definition}For positive real numbers $x$ and $y$, define $g(x,y)=y-x$.\end{definition}
+
+\begin{definition}The \emph{gap} of a pair $(x,y)$ of real numbers with $x<y$ is $g(x,y)=y-x$.\end{definition}
+= \begin{definition}For real numbers $x$ and $y$ with $x<y$, define $g(x,y)=y-x$.\end{definition}
+
+\begin{definition}The \emph{distance} from a real number $x$ to a real number $y>1$ is $d(x,y)=|x-y|$.\end{definition}
+= \begin{definition}For a real number $x$ and a real number $y>1$, define $d(x,y)=|x-y|$.\end{definition}
+
+\begin{definition}The \emph{quotient} of a real number $x$ and an integer $n\ge2$ is $q(x,n)=\frac xn$.\end{definition}
+= \begin{definition}For a real number $x$ and an integer $n\ge2$, define $q(x,n)=\frac xn$.\end{definition}
+
+\begin{definition}The \emph{volume} of a point $(u,v)\in[0,1]^2$ is $C(u,v)=uv$.\end{definition}
+= \begin{definition}For $(u,v)\in[0,1]^2$, define $C(u,v)=uv$.\end{definition}
+
+# A second definition about the same object
+
+\begin{definition}The \emph{weight} of a real number $x$ with $x>1$ is $w(x)=(x-1)^2$, and its \emph{height} is $h(x)=2x$.\end{definition}
+= \begin{definition}For a real number $x$ with $x>1$, the \emph{weight} of $x$ is $w(x)=(x-1)^2$. For a real number $x$ with $x>1$, the \emph{height} of $x$ is $h(x)=2x$.\end{definition}
+
+\begin{definition}The \emph{weight} of a real number $x>1$ is $w(x)=(x-1)^2$ and the \emph{height} of $x$ is $h(x)=2x$.\end{definition}
+= \begin{definition}For a real number $x$ with $x>1$, the \emph{weight} of $x$ is $w(x)=(x-1)^2$. For a real number $x$ with $x>1$, the \emph{height} of $x$ is $h(x)=2x$.\end{definition}
+
+\begin{definition}The \emph{weight} of a real number $x>1$ is defined as $w(x)=(x-1)^2$, and its \emph{height} is defined as $h(x)=2x$.\end{definition}
+= \begin{definition}For a real number $x$ with $x>1$, the \emph{weight} of $x$ is $w(x)=(x-1)^2$. For a real number $x$ with $x>1$, the \emph{height} of $x$ is $h(x)=2x$.\end{definition}
+
+\begin{definition}The \emph{sum} of real numbers $x<y$ is $s(x,y)=x+y$, and their \emph{product} is $p(x,y)=xy$.\end{definition}
+= \begin{definition}For real numbers $x<y$, define $s(x,y)=x+y$ and $p(x,y)=xy$.\end{definition}
+
+\begin{definition}The \emph{weight} of a real number $x>1$ is $w(x)=(x-1)^2$. The \emph{height} of $x$ is $h(x)=2x$.\end{definition}
+= \begin{definition}For a real number $x$ with $x>1$, the \emph{weight} of $x$ is $w(x)=(x-1)^2$. For a real number $x$ with $x>1$, the \emph{height} of $x$ is $h(x)=2x$.\end{definition}
+
+\begin{definition}For a real number $x>1$, the \emph{weight} of $x$ is $w(x)=(x-1)^2$. The \emph{height} of $x$ is $h(x)=2x$.\end{definition}
+= \begin{definition}For a real number $x$ with $x>1$, the \emph{weight} of $x$ is $w(x)=(x-1)^2$. For a real number $x$ with $x>1$, the \emph{height} of $x$ is $h(x)=2x$.\end{definition}
+
+\begin{definition}The \emph{sum} of real numbers $x<y$ is $s(x,y)=x+y$. The \emph{distance} from $x$ to $y$ is $d(x,y)=y-x$.\end{definition}
+= \begin{definition}For real numbers $x<y$, define $s(x,y)=x+y$. For real numbers $x<y$, define $d(x,y)=y-x$.\end{definition}
+
+# The running text
+
+The \emph{weight} of a real number $x$ with $x>1$ is $w(x)=(x-1)^2$. \begin{theorem}$w(3)=4$.\end{theorem}
+= For a real number $x$ with $x>1$, the \emph{weight} of $x$ is $w(x)=(x-1)^2$. \begin{theorem}$w(3)=4$.\end{theorem}
+
+The \emph{weight} of an integer $n\ge3$ is defined as $w(n)=(n-1)^2$. The \emph{height} of $n$ is $h(n)=2n$. \begin{theorem}$w(3)=4$.\end{theorem}
+= For an integer $n\ge3$, define $w(n)=(n-1)^2$. For an integer $n\ge3$, define $h(n)=2n$. \begin{theorem}$w(3)=4$.\end{theorem}
+
+# Objects other than numbers
+
+#vocab randomvariables
+\begin{definition}The \emph{variance} of a random variable $X$ with $\mathbb{E}[X^2]<\infty$ is $\operatorname{Var}(X)=\mathbb{E}\bigl[(X-\mathbb{E}[X])^2\bigr]$, and its \emph{standard deviation} is $\sigma(X)=\sqrt{\operatorname{Var}(X)}$.\end{definition}
+= \begin{definition}For a random variable $X$ with $\mathbb{E}[X^2]<\infty$, the \emph{variance} of $X$ is $\operatorname{Var}(X)=\mathbb{E}\bigl[(X-\mathbb{E}[X])^2\bigr]$, and its \emph{standard deviation} is $\sigma(X)=\sqrt{\operatorname{Var}(X)}$.\end{definition}
+
+#vocab realsets,realfunctions
+\begin{definition}The \emph{size} of a finite set $A$ with $|A|>1$ is $s(A)=|A|+1$.\end{definition}
+= \begin{definition}For a finite set $A$ with $|A|>1$, the \emph{size} of $A$ is $s(A)=|A|+1$.\end{definition}
+
+\begin{definition}The \emph{size} of a finite set $A\subseteq\mathbb{R}$ with $0\in A$ is $s(A)=|A|+1$.\end{definition}
+= \begin{definition}For a finite set $A\subseteq\mathbb{R}$ with $0\in A$, the \emph{size} of $A$ is $s(A)=|A|+1$.\end{definition}
+
+\begin{definition}The \emph{double} of a set $A$ of real numbers with $0\in A$ is $D(A)=\{2x : x\in A\}$.\end{definition}
+= \begin{definition}For a set $A$ of real numbers with $0\in A$, the \emph{double} of $A$ is $D(A)=\{2x : x\in A\}$.\end{definition}
+
+\begin{definition}The \emph{mass} of a function $f\colon\mathbb{R}\to\mathbb{R}$ with $f(0)=0$ is $m(f)=f(1)$.\end{definition}
+= \begin{definition}For a function $f\colon\mathbb{R}\to\mathbb{R}$ with $f(0)=0$, the \emph{mass} of $f$ is $m(f)=f(1)$.\end{definition}
+
+\begin{definition}The \emph{mass} of a continuous function $f\colon[0,1]\to\mathbb{R}$ with $f(0)=0$ is $m(f)=\int_0^1 f(t)\,dt$.\end{definition}
+= \begin{definition}For a continuous function $f\colon[0,1]\to\mathbb{R}$ with $f(0)=0$, the \emph{mass} of $f$ is $m(f)=\int_0^1 f(t)\,dt$.\end{definition}
+
+\begin{definition}The \emph{mass} of a sequence $(a_n)$ of real numbers with $a_1=0$ is $m(a)=a_1$.\end{definition}
+= \begin{definition}For a sequence $(a_n)$ of real numbers with $a_1=0$, the \emph{mass} of $(a_n)$ is $m(a)=a_1$.\end{definition}
+
 #vocab numbers
 
 # A condition in a centered line

@@ -5390,17 +5390,53 @@ def wheneverEvery (c : Ctx) (is : Items) : Step := (do
   if (lettersIn (a.take i)).any ls.contains then none
   some [a ++ say (posOf r) ph!"for every" ++ r] : Option (List Items)).toList
 
-/-- `The height of $n$ is $h(n)=e$.`: the words are the name of the quantity, as in `The energy is defined
-by $E(x)=e$.` -/
+/-! The objects of a definition: `The \emph{weight} of a real number $x$ with $x>1$ is $w(x)=(x-1)^2$.` defines the weight of these numbers alone, `For a real number
+$x$ with $x>1$, the weight of $x$ is $w(x)=(x-1)^2$.` An object goes to the front with all that is said of it (`objectInFront`). Behind the name nothing
+reads these words, and the definition would lose them (`quantityStep`, `Grammar.nameRestricts`). -/
+
+/-- The words that lead to an object in a name, `the weight of $x$`, `the energy at time $t$`. -/
+def objectLinks : List Codes := [w!"of", w!"at", w!"for", w!"in", w!"on", w!"between", w!"from", w!"to", w!"by", w!"over", w!"under", w!"with", w!"and"]
+
+/-- Where the words in front of the piece `j` begin, back to the word that leads to them. -/
+def wordsAt (s : Items) (j : Nat) : Nat := j - ((s.take j).reverse.takeWhile fun i => !i.isM && !i.isIn ([44] :: objectLinks)).length
+
+/-- Whether a noun phrase for a new object begins here, `a real number`, `any point`, `two integers`. -/
+def opensObject (is : Items) : Bool := is.head?.any (·.isIn [w!"a", w!"an", w!"any", w!"each", w!"every", w!"all", w!"both", w!"two", w!"three", w!"four"])
+
+/-- Where the phrase begins that the formula `j` of a name belongs to, `a real number $x$`, `integers $m,n$`, `a set of real numbers $A$`. Words that are no such phrase
+are the name's (`the energy at time $t$`): then it is `j`. -/
+def phraseAt (s : Items) (j : Nat) : Nat :=
+  let k := wordsAt s j
+  let k' := wordsAt s (k - 1)
+  if opensObject (s.drop k) then k
+  else if !(s.take j).getLast?.any (fun i => (Grammar.DefForm.singular i.key).isSome) then j
+  else if (s[k - 1]?).any (·.isIn [w!"of"]) && opensObject (s.drop k') then k' else k
+
+/-- Whether the words behind a letter say something of it: `with $x>1$`, `greater than $1$`, `in $[0,1]$`, `, where $x>1$,`. -/
+def saysMore (r : Items) : Bool :=
+  let r := dropComma r
+  r.head?.any (·.isIn [w!"such", w!"satisfying", w!"that", w!"which", w!"whose", w!"where", w!"having", w!"greater", w!"less", w!"larger", w!"smaller",
+    w!"strictly", w!"not", w!"other", w!"different", w!"between", w!"without", [40]]) || (starts ph!"with" r && !starts ph!"with respect" r) ||
+    (after [ph!"at least", ph!"at most", ph!"for which"] r).isSome || (match r with | .wd w _ :: .mt ts :: _ => w == w!"in" && (single ts).isNone | _ => false)
+
+/-- Whether a name says more of the letters `own` than the letters themselves: `the weight of $x>1$`, `the weight of $x$ with $x>1$`. -/
+def saidOf (own : List Codes) : Items → Bool
+  | [] => false
+  | .mt ts :: r => ((letters ts).any own.contains && (isStatement ts || (mapName ts).isSome || saysMore r)) || saidOf own r
+  | _ :: r => saidOf own r
+
+/-- `The height of $x$ is $h(x)=e$.`: the words are the name of the quantity, as in `The energy is defined
+by $E(x)=e$.` Its letters stand alone there: what else a name says of them (`the height of the integer $n$`, `the height of $x>1$`) the definition would lose. -/
 def quantityStep (is : Items) : Step := (do
   let (s, _, r) ← cut [ph!"is defined as", ph!"is defined by", ph!"is given by", ph!"is"] is
   let [.mt ts] := r | none
   let (l, e, _) ← splitTop isRelTok (bodyOf ts)
   let h ← defHead l
   if !(e.tok == .msym 61) || h.args.isEmpty || !s.head?.any (·.key == w!"the") then none
-  -- (`the height of $n$`: the letters of the quantity)
   let ls := lettersIn s
-  if ls.isEmpty || ls != (h.args.map fun a => symKey ⟨a, 0, true⟩) || has [w!"and", w!"or", w!"such", w!"with"] s then none
+  let kinds := formSigns ++ formKinds.filter (![w!"number", w!"real"].contains ·)
+  let alone (j : Nat) (i : Item) : Bool := !i.isM || (phraseAt s j == j && !has kinds ((s.take j).drop (wordsAt s j)))
+  if ls.isEmpty || ls != (h.args.map fun a => symKey ⟨a, 0, true⟩) || has [w!"and", w!"or", w!"such", w!"with"] s || saidOf ls s || !(s.zipIdx.all fun (i, j) => alone j i) then none
   some [say (posOf is) ph!"define" ++ r] : Option (List Items)).toList
 
 /-- `Let $H_n$ denote the $n$-th harmonic number, i.e., $H_n=e$.`, `For $n\ge1$ let $H_n=e$ be the $n$-th
@@ -8782,6 +8818,161 @@ def valueDefined (avoid : List Codes) (toks : List PTok) : List PTok :=
   let body := sentenceBody toks
   match signatureValue avoid (items body) with
   | some s => flat s ++ toks.drop body.length
+  | none => toks
+
+/-- The symbol that a formula defines, `w` in `$w(x)=x^2$` and `$w_n\coloneqq n^2$`, and the letters of its argument and its index. `none`: another left side, such as
+`$C^\top(u,v)$`, with all its letters. Also of a display of several rows. -/
+def definedSymbol (ts : List PTok) : Option (Option DefHead × List Codes) := do
+  let b := match bodyOf ts with
+    | [] => (ts.drop 1).filter fun t => match t.tok with | .msym 38 => false | .ref .label _ => false | _ => true
+    | b => b
+  let (l, e, _) ← splitTop isRelTok b
+  let own := match defHead l with
+    | some h => (h.args.map fun a => symKey ⟨a, 0, true⟩) ++ lettersGo (h.sub.length + 1) h.sub
+    | none => letters (formulaOf 0 l)
+  if own.isEmpty || !(e.tok == .msym 61 || isDefSign e) then none else some (defHead l, own)
+
+/-- The first definition by a formula: its subject, the formula and what follows it, `the weight of $x$`, `$w(x)=x^2$` and `, and its height is …`. -/
+def definitionIn (is : Items) : Option (Items × List PTok × Items) := (List.range is.length).findSome? fun i => do
+  let .mt ts :: r := (← after [ph!"is defined as", ph!"is defined by", ph!"is given by", ph!"is"] (is.drop i)) | none
+  if (definedSymbol ts).isNone then none else some (is.take i, ts, r)
+
+/-- The definitions that follow about the same letters, `, and its height is $h(x)=2x$`, and the rest. -/
+def sameObjects (own : List Codes) : Nat → Items → List (Items × List PTok) × Items
+  | 0, r => ([], r)
+  | f + 1, r =>
+    let next : Option (Items × List PTok × Items) := do
+      let (n, v, r') ← definitionIn (← after [ph!", and", ph!"; and", ph!"and", [[44]], [[59]]] r)
+      let (_, ls) ← definedSymbol v
+      if !n.head?.any (·.isIn [w!"its", w!"their", w!"the"]) || has [[44], w!"is", w!"are", w!"a", w!"an"] n || !(lettersIn n ++ ls).all own.contains || saidOf own n then none
+      some (n, v, r')
+    match next with
+    | some (n, v, r') => let (more, r'') := sameObjects own f r'; ((n, v) :: more, r'')
+    | none => ([], r)
+
+/-- `$w(x)=e$`, `$h(x)=e'$ and $k(x)=e''$` for the values of definitions. -/
+def valueList (p : Nat) (vs : List (List PTok)) : Items := match vs.reverse with
+  | [] => []
+  | [v] => [.mt v]
+  | v :: ws => ((ws.reverse.map fun w => [Item.mt w]).intersperse (say p [[44]])).flatten ++ say p ph!"and" ++ [.mt v]
+
+/-- The letters of `$(u,v)$` and `$(u,v)\in[0,1]^2$`. -/
+def pairLetters (ts : List PTok) : List Codes :=
+  let b := bodyOf ts
+  match (match splitTop isRelTok b with | some (l, _, _) => l | none => b) with
+  | o :: r => if o.tok == .msym 40 && r.getLast?.any (·.tok == .msym 41) then ((lettersOf r.dropLast).getD []).map fun a => symKey ⟨a, 0, true⟩ else []
+  | [] => []
+
+/-- The letter `x` as the formula `ts` writes it that introduces it: `$x$` in `$x>1$`, `$(a_n)$` in `$(a_n)_{n\ge1}$`. -/
+def letterIn (ts : List PTok) (x : Codes) : Option (List PTok) :=
+  let b := bodyOf ts
+  match mapName ts, sequenceLetter ts with
+  | some f, _ => some f
+  | none, some _ => some (b.take (b.findIdx (fun t => t.tok == .msym 41 || t.tok == .csym 125) + 1))
+  | none, none => match b.find? (symKey · == x) with
+    | some t => some [t]
+    | none => (letterAt b).bind fun (k, r) => if k == x then some (b.take (b.length - r.length)) else none
+
+/-- What is said of an object behind a comma or in parentheses, as its condition: `, where $x>1$,` and `($x>1$)` as `with $x>1$`. -/
+def asCondition (r : Items) : Items :=
+  let r := dropComma (dropCommaEnd r)
+  let p := posOf r
+  match r with
+  | [o, .mt φ, c] => if o.key == [40] && c.key == [41] then say p ph!"with" ++ [.mt φ] else r
+  | .wd w _ :: rest => if w != w!"where" then r else (match rest with | [.mt _] => say p ph!"with" | _ => say p ph!"such that") ++ rest
+  | _ => r
+
+/-- The objects of a phrase that counts them: `two integers $m$ and $n$` as `integers $m$ and $n$`, `a pair $(x,y)$ of real numbers` as `real numbers $x,y$`. -/
+def uncounted (count : Nat) (obj : Items) : Option Items :=
+  let p := posOf obj
+  let obj := (after [ph!"any two", ph!"all two", ph!"each two", ph!"every two"] obj).elim obj fun r => say p ph!"two" ++ r
+  let counted : List (List Codes × Nat) := [(ph!"two", 2), (ph!"both", 2), (ph!"a pair of", 2), (ph!"an ordered pair of", 2), (ph!"three", 3), (ph!"a triple of", 3), (ph!"four", 4)]
+  match counted.find? fun (w, _) => starts w obj, obj with
+  | some (w, n), _ => if n == count then some (obj.drop w.length) else none
+  | none, a :: b :: .mt ts :: o :: r =>
+    if a.key == w!"a" && b.isIn [w!"pair", w!"triple"] && o.key == w!"of" && !isStatement ts && !(pairLetters ts).isEmpty then
+      let ns := r.takeWhile fun i => !i.isM && !i.isIn ([44] :: w!"such" :: w!"satisfying" :: w!"where" :: objectLinks)
+      some (ns ++ [fm p ((bodyOf ts).drop 1).dropLast] ++ r.drop ns.length)
+    else some obj
+  | none, _ => some obj
+
+/-- `The weight of a real number $x$ with $x>1$ is $w(x)=e$, and its height is $h(x)=e'$.`: `For a real number $x$ with $x>1$, the weight of $x$ is $w(x)=e$, and its
+height is $h(x)=e'$.` Two objects, `the gap of real numbers $x<y$`: `For real numbers $x<y$, define $g(x,y)=e$.` `avoid`: the letters and the symbols in use;
+`defining`: in a definition or in the running text. -/
+def objectInFront (avoid : List Codes) (defining : Bool) (is : Items) : Option Items := do
+  if !starts ph!"the" is then none
+  let (s, v, r) ← definitionIn is
+  let (h, own) ← definedSymbol v
+  if (match h with | some h => avoid.contains h.key | none => !(defining || v.any isDefSign)) then none
+  let c : Ctx := { avoid := avoid.filter (!own.contains ·) }
+  let named (i : Item) : List Codes := match i with
+    | .mt ts => let ls := (introduces c ts ++ pairLetters ts).eraseDups; if ls.all own.contains then ls else []
+    | _ => []
+  let j ← s.findIdx? fun i => !(named i).isEmpty
+  let .mt t := (← s[j]?) | none
+  let k := phraseAt s j
+  let obj := s.drop k
+  let all := (obj.flatMap named).eraseDups
+  let x ← all.head?
+  -- (a letter in force stays what it is)
+  if (k == j && (!saidOf own obj || all.any avoid.contains)) || !(s[wordsAt s j - 1]?).any (·.isIn objectLinks) then none
+  let p := posOf is
+  let (more, tail) := sameObjects own (r.length + 1) r
+  let front (o : Items) : Items := say p ph!"for" ++ o ++ say p [[44]]
+  if all.length == 1 && !h.any (·.args.isEmpty) then
+    -- (`the number of integers $n$ with …`: `n` is one of them, and no object)
+    if k < j && !opensObject obj then none
+    let rest := s.drop (j + 1)
+    -- (`the distance of a real number $x>1$ to $0$`: the name goes on, and says nothing of `x`)
+    let ends (i : Nat) : Bool := match rest.drop i with
+      | a :: b :: _ => (a.isIn [w!"to", w!"at", w!"from", w!"under", w!"by", w!"over", w!"along"] && !b.isIn [w!"least", w!"most"] && !(a.key == w!"from" && has formObjects (obj.take (j - k)))) ||
+          (a.key == w!"with" && b.key == w!"respect")
+      | _ => false
+    let whole (a : Items) : Bool := match a with
+      | [] => true
+      | [.wd w _, .mt _] => [w!"in", w!"on"].contains w
+      | .wd w _ :: ws => w == w!"of" && ws.all (!·.isM) && !has [w!"with", w!"such", w!"that", w!"which", w!"greater", w!"less"] ws
+      | _ => false
+    let i := ((List.range rest.length).find? fun i => ends i && whole (rest.take i)).getD rest.length
+    let said := asCondition (rest.take i)
+    -- (`the weight of $x$ with $x>1$`: of `$x>1$`)
+    let o : Items := match (if k == j then after [ph!"with", ph!"satisfying", ph!"such that", ph!"for which"] said else none) with
+      | some [φ] => if named φ == all then [φ] else obj.take (j - k + 1) ++ said
+      | _ => obj.take (j - k + 1) ++ said
+    some (front o ++ s.take k ++ [fm p (← letterIn t x)] ++ rest.drop i ++ say p ph!"is" ++ [.mt v] ++
+      (more.flatMap fun (n, w) => say p ph!", and" ++ n ++ say p ph!"is" ++ [.mt w]) ++ tail)
+  else
+    if !(defining || v.any isDefSign) || (k < j && !opensObject obj && all.length == 1) then none
+    let o ← uncounted all.length obj
+    -- (`from a real number $x$ to a real number $y$`: `a real number $x$ and a real number $y$`; behind the last object its condition)
+    let ms := (List.range o.length).filter fun i => (o[i]?).any fun i => !(named i).isEmpty
+    let joins (i : Nat) : Bool := (o[i]?).any (·.isIn [w!"to", w!"at"]) && ms.any fun m => i < m && wordsAt o m == i + 1
+    let last := (ms.find? fun m => all.all ((o.take (m + 1)).flatMap named).contains).getD 0
+    let objects := (o.take (last + 1)).zipIdx.flatMap fun (i, n) => if joins n then say i.pos ph!"and" else [i]
+    some (front (objects ++ asCondition (o.drop (last + 1))) ++ say p ph!"define" ++ valueList p (v :: more.map (·.2)) ++ tail)
+
+/-- `The height of $x$ is $h(x)=e$.` behind `For a real number $x>1$, the weight of $x$ is …`: about this `x`, `For a real number $x>1$, the height of $x$ is $h(x)=e$.`
+`fronts`: the introductions of the definitions before it, the latest first. -/
+def objectOfBefore (avoid : List Codes) (fronts : List (List PTok)) (is : Items) : Option Items := do
+  if !starts ph!"the" is then none
+  let (s, v, r) ← definitionIn is
+  let (h, own) ← definedSymbol v
+  let ls := lettersIn s
+  if h.any (fun h => avoid.contains h.key) || ls.isEmpty || !ls.all own.contains || ls.any avoid.contains || saidOf own s then none
+  let named (i : Item) : List Codes := match i with | .mt ts => introduces { avoid := [] } ts ++ pairLetters ts | _ => []
+  let pre ← (fronts.map items).find? fun f => ls.any (f.flatMap named).contains
+  let p := posOf is
+  let (more, tail) := sameObjects own (r.length + 1) r
+  let at_ (ts : List PTok) : List PTok := ts.map fun t => { t with pos := p }
+  let front : Items := pre.map fun i => match i with | .wd w t => .wd w { t with pos := p } | .mt ts => .mt (at_ ts) | .ot t => .ot { t with pos := p }
+  some (if ls.length == 1 && !h.any (·.args.isEmpty) then front ++ is else front ++ say p ph!"define" ++ valueList p (v :: more.map (·.2)) ++ tail)
+
+/-- A definition with its objects in front (`objectInFront`, `objectOfBefore`). -/
+def definedInFront (avoid : List Codes) (defining : Bool) (fronts : List (List PTok)) (toks : List PTok) : List PTok :=
+  let body := sentenceBody toks
+  let is := items body
+  match (objectInFront avoid defining is).orElse fun _ => objectOfBefore avoid fronts is with
+  | some is' => flat is' ++ toks.drop body.length
   | none => toks
 
 /-- `If A or B, we have C`, `If A or B, then we have C`: `If A or B, then C`. -/
