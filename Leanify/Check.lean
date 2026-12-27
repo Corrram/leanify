@@ -172,7 +172,7 @@ def errMessage (e : Err) : String :=
     else if e.code == E.type then "type mismatch"
     else if e.code == E.unsupported then "unsupported construction"
     else if e.code == E.noun then "unknown noun"
-    else if e.code == E.label then "unknown label"
+    else if e.code == E.label then "no statement with this label is read before this sentence"
     else if e.code == E.free then "unbound variable"
     else if e.code == E.redefined then "symbol defined twice"
     else if e.code == E.referent then "no referent"
@@ -1000,7 +1000,8 @@ def proseReason (known : Std.HashSet String) (ctx : Context) (ts : List PTok) : 
 /-! ## Words that no claim says
 
 The claims of a sentence can leave out some of its words: a reason in words, the words before `that is`, the digits after `\approx` (`Doc.passed`), a condition
-in a tag or in a marginal note. A heading can say for what its result holds (`Context.heading`). The reading passes over such words, and every report lists them. -/
+in a tag or in a marginal note. A heading can say for what its result or its item holds (`Context.headings`). The reading passes over such words, and every report
+lists them. -/
 
 /-- The source from `a` to `b` on one line, without comments. -/
 def printedPart (all : Array Nat) (a b : Nat) : String :=
@@ -1031,11 +1032,11 @@ def notedConditions : Nat → Codes → List String
 /-- Words that no claim says. -/
 structure PassedOver where
   sentence : Nat
-  /-- The heading of the result or the proof of the sentence. -/
+  /-- The heading of the result, the proof or the item of the sentence. -/
   heading : Bool
   text : String
 
-/-- The words of the article that no claim says, in their order. A heading stands at the first sentence of its result or proof that is read. -/
+/-- The words of the article that no claim says, in their order. A heading stands at the first sentence behind it that is read. -/
 def Doc.passedOver (d : Doc) (all : Array Nat) : List PassedOver := Id.run do
   let S := d.listed
   let repeated := d.repeated
@@ -1046,7 +1047,7 @@ def Doc.passedOver (d : Doc) (all : Array Nat) : List PassedOver := Id.run do
     let (ctx, a, b) := S[s]!
     let read := match O[s]? with | some (.compiled _ _) => true | _ => false
     if repeated[s]! || ctx.standing || !read then continue
-    if let some (x, y) := ctx.heading then
+    for (x, y) in ctx.headings do
       unless headings.contains x do
         headings := x :: headings
         out := ⟨s, true, printedPart all x y⟩ :: out
@@ -1532,11 +1533,11 @@ def nounCandidates (V : Vocab) (cov : Coverage) (k : Nat := 12) : List String :=
   ((counted.toArray.qsort fun a b => a.2 > b.2 || (a.2 == b.2 && a.1 < b.1)).toList.take k).map (·.1)
 
 open Lean (Json toJson) in
-/-- The words of sentence `s` that no claim says, and the heading of its result, for a record of the sentence. Nothing where there are none. -/
+/-- The words of sentence `s` that no claim says, and the headings before it, for a record of the sentence. Nothing where there are none. -/
 def passedJson (over : List PassedOver) (s : Nat) : List (String × Json) :=
   let here := over.filter (·.sentence == s)
   (match here.filter (!·.heading) with | [] => [] | ps => [("passedOver", toJson (ps.map (·.text)))]) ++
-    (match here.find? (·.heading) with | some p => [("passedOverHeading", toJson p.text)] | none => [])
+    (match here.filter (·.heading) with | [] => [] | ps => [("passedOverHeadings", toJson (ps.map (·.text)))])
 
 open Lean (Json toJson) in
 /-- The check as JSON, for tools: the findings, every sentence with its place, its
