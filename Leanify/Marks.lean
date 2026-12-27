@@ -669,6 +669,9 @@ def tellings (ts : List PTok) : List Telling :=
     | some h, some r => if article r then some (h, h == .given, r, true) else none
     | some h, none => if value.isEmpty then none else some (h, h == .given, value, false)
     | none, _ =>
+    -- (`Suppose that $\pi$ is a wibble.`)
+    let assumed : Bool := (lead.take 2).any (·.isIn [w!"suppose", w!"assume", w!"supposing", w!"assuming"])
+    if assumed && isA.any article then some (.told, false, isA.getD [], true) else
     -- `Let $p$ denote …, and $q$ the …`
     let joined := before.head?.any (·.isIn [w!"and", [44], [59], w!"while"])
     let next := match after [ph!"for", ph!"is", ph!"are", ph!"be", ph!"to be"] rest with | some r => r | none => rest
@@ -699,6 +702,19 @@ def tellings (ts : List PTok) : List Telling :=
           ((words.drop 1).head?.any (·.isIn [w!"stand", w!"stands", w!"short", w!"shorthand", w!"abbreviation", w!"notation", w!"symbol"]) ||
             (words.length == 1 && (l.head?.any (·.isIn [w!"write", w!"writes", w!"writing", w!"use", w!"using", w!"reserve", w!"employ", w!"adopt"]) || valued f l)))
     if valued 8 lead then none else
+    -- (`Let $H$ be a wibble with an edge $e\in H$.`, `… with projection $\pi\colon S\to T$.`: the objects that belong to the one which the sentence introduces)
+    let begins (i : Item) : Bool := i.isIn [w!"let", w!"suppose", w!"assume", w!"fix", w!"consider", w!"take", w!"choose", w!"pick", w!"given"]
+    let having (i : Item) : Bool := i.isIn [w!"with", w!"having", w!"containing", w!"whose"]
+    let rec opened : Items → Bool
+      | [] => false
+      | i :: r => begins i || (!i.isIn [w!"every", w!"each", w!"any", w!"all", w!"no", w!"if", w!"for", w!"whenever", w!"when", w!"where", w!"there"] && opened r)
+    let says (ok : Tok → Bool) : Bool := match splitTop saysOf (bodyOf m) with
+      | some (l, r, _) => ok r.tok && (match Natural.letterAt l with
+        | some (_, more) => more.head?.all fun t => t.tok == .msym 95 || t.tok == .msym 40 || t.tok == .msym 44
+        | none => false)
+      | none => false
+    let member : Bool := says fun t => t == .cmd w!"in" || t == .cmd w!"colon" || t == .msym 58
+    if lead.head?.any (·.isIn [w!"with", w!"and", [44]]) && member && opened lead then some (how, false, tail, false) else
     -- (`a subgroup of $\Gamma$`: a use)
     if lead.head?.any (·.isIn mentions) then none else
     let rec nounWords : Items → Items
@@ -709,20 +725,39 @@ def tellings (ts : List PTok) : List Telling :=
         | _ => []
     let words := nounWords lead
     let det := lead.drop words.length
+    let own := words.takeWhile (!·.isIn [w!"and", [44]])
+    let link := lead.drop own.length
+    let link := if link.head?.any (·.isIn dets) then link.drop 1 else link
+    if !own.isEmpty && own.length ≤ 6 && says (fun _ => true) && opened link &&
+        (link.head?.any having || (link.head?.any (·.isIn [w!"and", [44]]) && (link.takeWhile (!begins ·)).any having)) then
+      some (how, false, own.reverse ++ tail, false) else
     -- (`a wibble of exponent $q$`, `an element of order $n$`: the number belongs to what the text has said before)
     let isPlural (i : Item) : Bool := i.key.getLast? == some 115
     let parameter : Bool := (words.drop 1).any (·.isIn [w!"of"]) && !words.head?.any isPlural
-    let from? : Option Naming := if parameter then none else match det with
+    -- (the words that begin a range, a condition or a number of objects: what stands before them does not say that there is this object)
+    let begins' : List Codes := [[44], w!"such", w!"that", w!"for", w!"if", w!"every", w!"each", w!"any", w!"all", w!"no", w!"whenever", w!"when", w!"where", w!"which", w!"whose",
+      w!"many", w!"few", w!"at", w!"most", w!"least", w!"more", w!"fewer", w!"than", w!"exactly", w!"precisely", w!"only"]
+    -- (`There are nice exponents $p$ and $q$ with $q>7$.`)
+    let among := lead.takeWhile fun (i : Item) => !i.isM && !i.isIn begins'
+    let thereAre : Bool := lead.head?.any (fun i => isPlural i && !i.isIn [w!"thus", w!"always", w!"plus", w!"minus", w!"times", w!"perhaps"]) &&
+      (among.zip (among.drop 1)).any fun ((a, b) : Item × Item) => a.isIn [w!"are"] && b.isIn [w!"there"]
+    let from? : Option Naming := if parameter then none else if thereAre then some .bound else match det with
       | [] => none
       | d :: more =>
         let chosen (i : Item) : Bool := i.isIn [w!"let", w!"fix", w!"choose", w!"pick", w!"take", w!"consider", w!"introduce", w!"select", w!"given"]
+        -- (`There is a nice wibble $H$ with a nice edge $e$.`)
         let exists_ : Bool := (more.take 6).any (·.isIn [w!"there", w!"exists", w!"exist", w!"has", w!"have", w!"contains", w!"contain", w!"admits", w!"find", w!"obtain",
-          w!"get"])
+          w!"get"]) || (more.takeWhile fun (i : Item) => !i.isIn begins').any (·.isIn [w!"there", w!"exists", w!"exist"])
         if words.length > 6 then none
         else if d.isIn [w!"a", w!"an"] then (if words.isEmpty then none else some (if more.head?.any chosen then how else if exists_ then .bound else .ranged))
         -- (`Consider the projection $\pi$ of $E$.`: it may be one that the text has introduced)
         else if d.isIn [w!"the"] then (if !words.isEmpty && more.head?.any (·.isIn [w!"fix", w!"consider", w!"introduce"]) then some .told else none)
         else if chosen d then (if words.isEmpty then none else some how)
+        -- (`There exist $n$ nice wibbles.`: the letter is their number)
+        else if words.isEmpty && d.isIn [w!"exist"] && (match rest.head? with
+          | some (.wd w _) => ![w!"such", w!"with", w!"in", w!"on", w!"of", w!"from", w!"for", w!"satisfying", w!"having", w!"so", w!"and", w!"or", w!"which", w!"that", w!"where",
+              w!"whose", w!"as", w!"at", w!"both", w!"between", w!"to", w!"if", w!"when", w!"then"].contains w
+          | _ => false) then none
         else if d.isIn [w!"some", w!"exists", w!"exist"] then some .bound
         else if d.isIn [w!"every", w!"all", w!"each", w!"any", w!"for", w!"distinct", w!"two", w!"no"] then some .ranged else none
     from?.map fun h => (h, false, words.reverse ++ tail, false)
