@@ -1148,16 +1148,26 @@ def visiblyIrrational : Tm → Bool
 def visiblyNoInteger (t : Tm) : Bool :=
   visiblyIrrational t || (figure t).any fun (a, b) => a % b != 0
 
+/-- The numbers of which a condition says that they are integers, also through the phrases that it applies (`env`, `args`: as in `dividesByNoInteger`); `none`
+where the text does not give the number. -/
+def integersOf : List (Option Tm) → List (Option Tm) → Tm → List (Option Tm)
+  | env, _, .and p q => integersOf env [] p ++ integersOf env [] q
+  | env, args, .app f x =>
+    let v : Option Tm := match x with | .loc k => (env[k]?).getD none | x => some x
+    match f with
+    | .prim .isInt => [v]
+    | _ => integersOf env (v :: args) f
+  | env, args, .lam _ _ b => integersOf ((args.head?).getD none :: env) (args.drop 1) b
+  | env, args, .guard _ x => integersOf env args x
+  | _, _, _ => []
+
 /-- Whether a term says of several numbers together that they are integers, one of which is visibly none: the condition of `a multiple of $2\pi$`, of
 `$x\equiv y\pmod{2\pi}$` and of `$\frac12$ divides $x$`, which no number fulfils. The numbers are those that the text gives, the arguments of the phrases:
 `env` has the values of the bound letters where the term gives them, `args` the arguments that the term is applied to. (A phrase whose own words ask whether
 `$\frac y4$ is an integer`, of a leap year `y`, says nothing wrong at `y=2026`.) -/
 def dividesByNoInteger : List (Option Tm) → List (Option Tm) → Tm → Bool
   | env, _, .and p q =>
-    let ints : List (Option Tm) := (Tm.conjuncts p ++ Tm.conjuncts q).filterMap fun c => match c with
-      | .app (.prim .isInt) (.loc k) => some ((env[k]?).getD none)
-      | .app (.prim .isInt) t => some (some t)
-      | _ => none
+    let ints := integersOf env [] p ++ integersOf env [] q
     (ints.length ≥ 2 && ints.any fun t => t.any visiblyNoInteger) || dividesByNoInteger env [] p || dividesByNoInteger env [] q
   | env, args, .app f x =>
     let v : Option Tm := match x with | .loc k => (env[k]?).getD none | x => some x
