@@ -5028,6 +5028,52 @@ Let $x$ be a real number and let $f\colon\mathbb{R}\to\mathbb{R}$ be a function.
 ! is one number here
 
 
+# `is less than $b$ or $c$` in a condition: `less than` is said of both numbers
+
+Let $a$, $b$ and $c$ be real numbers. If the square of $a$ is less than $b$ or $c$, then $a^2<|b|+|c|$.
+= Let $a$, $b$ and $c$ be real numbers. If the square of $a$ is less than $b$ or the square of $a$ is less than $c$, then $a^2<|b|+|c|$.
+
+Let $a$, $b$ and $c$ be real numbers. If the square of $a$ is at most $b$ or $c$, then $a^2\le|b|+|c|$.
+= Let $a$, $b$ and $c$ be real numbers. If the square of $a$ is at most $b$ or the square of $a$ is at most $c$, then $a^2\le|b|+|c|$.
+
+Let $m$ and $n$ be integers. If $n$ is a multiple of $m$ or $3$, then $n^2$ is a multiple of $m$.
+= Let $m$ and $n$ be integers. If $n$ is a multiple of $m$ or $n$ is a multiple of $3$, then $n^2$ is a multiple of $m$.
+
+# A formula in a display as a condition: with a comma at its end as without, and with a bound after it
+
+If \[ e>2, \] then $e^2>4$.
+= If $e>2$, then $e^2>4$.
+
+If \[ i>2, \] then $i^2>4$.
+= If $i>2$, then $i^2>4$.
+
+If \[ x>e, \] then $x>2$.
+= If $x>e$, then $x>2$.
+
+Let $A$ be a set of real numbers. If \[ x\in A,\qquad x>2, \] then $A$ is nonempty.
+! nothing says whether the condition is meant for every $x$ or for one $x$
+
+Let $A$ be a set of real numbers. Suppose that \[ x\in A,\qquad x>2. \] Then $A$ is nonempty.
+! nothing says whether the condition is meant for every $x$ or for one $x$
+
+If \[ x+y>2,\qquad y<5, \] then $x>-3$.
+! nothing says whether the condition is meant for every $y$ or for one $y$
+
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. If \[ f(x)>2,\qquad x>0, \] then $f(1)>2$.
+= Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. If $f(x)>2$ for every $x>0$, then $f(1)>2$.
+
+Let $(a_n)$ be a sequence of real numbers. Suppose that \[ a_n>2,\qquad n\ge1. \] Then $a_3>2$.
+= Let $(a_n)$ be a sequence of real numbers. Suppose that $a_n>2$ for every $n\ge1$. Then $a_3>2$.
+
+# The derivative on a set that the text calls open
+
+Let $I\subseteq\mathbb{R}$ be an open interval, and let $f\colon I\to\mathbb{R}$ be a function. Suppose that $f'(x)>0$ for all $x\in I$. Then $f'(x)\ge0$ for all $x\in I$.
+~ Let $I\subseteq\mathbb{R}$ be an interval, and let $f\colon I\to\mathbb{R}$ be a function. Suppose that $f'(x)>0$ for all $x\in I$. Then $f'(x)\ge0$ for all $x\in I$.
+
+# A second definition of a sequence for the same indices
+
+Let $a_n=n$ for $n\ge0$. Let $a_n=n+1$ for $n\ge0$. Then $a_1=2$.
+! symbol defined twice
 # An implication behind a list, a range behind the second of two statements, and `with` between two statements
 
 Let $x$ and $y$ be real numbers. Then $x>0$, $y>0$ implies $xy>0$.
