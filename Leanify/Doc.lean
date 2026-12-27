@@ -4671,12 +4671,13 @@ variable bound before, and `$t\in B$` a condition on it). -/
 def condsOf (fresh : Codes → Bool := fun _ => false) : Nat → List Chunk → List MT → List MT × List Chunk
   | 0, cs, acc => (acc.reverse, cs)
   | f + 1, cs, acc =>
-    -- (`with $φ$ and $ψ$ for all $z\in A$`: both for every value)
+    -- (`with $φ$ and $ψ$ for all $z\in A$`: both for every value, where both name `z`. In `with $s>0$ and $x\le s$ for all $x\in A$` the range is about the
+    -- second condition alone, and the first one holds also for an empty set)
     let both : Option (MT × List Chunk) := match cs with
       | .m t1 :: .w a :: .m t2 :: .w fo :: .w q :: .m b :: rest =>
         if a == w!"and" && fo == w!"for" && (q == w!"all" || q == w!"every" || q == w!"each") then
           match Math.parseFormula t1, Math.parseFormula t2, Grammar.binderMath b with
-          | some m1, some m2, some (vs, d) => some (.quant true vs d (.conj [m1, m2]), rest)
+          | some m1, some m2, some (vs, d) => if vs.any fun v => MT.mentions v 64 m1 then some (.quant true vs d (.conj [m1, m2]), rest) else none
           | _, _, _ => none
         else none
       | _ => none
@@ -15152,6 +15153,21 @@ def existing (deep : Bool) : Nat → Clause → List Codes
     | .under _ c | .ifThen _ c | .forEveryNP c _ | .noneExist c => if deep then existing deep f c else []
     | _ => []
 
+/-- Whether the letter `v` stands in one of several statements of a clause, and a range behind the last one introduces it: `k` of `$n=2k+1$ and $n=2k$ for
+some integer $k$`. The range is about both of them. -/
+def rangeOfSeveral (v : Codes) : Nat → Clause → Bool
+  | 0, _ => false
+  | f + 1, c =>
+    let ended (cs : List Clause) : Bool := match cs.getLast? with
+      | some (.thereIs b _) => (lettersOfBind b).contains v && ((cs.dropLast.flatMap (statedIn 16)).flatMap (freeIds 64 [])).contains v
+      | _ => false
+    match c with
+    | .both cs | .existsNPs _ cs => ended cs || cs.any (rangeOfSeveral v f)
+    | .existsNP _ _ (some c) | .countNP _ _ _ (some c) | .infinitelyMany _ (some c) | .countSuch _ _ _ (some c) | .forEveryNP c _ | .noneExist c | .under _ c
+    | .thereIs _ c | .ifThen _ c | .aliased _ c => rangeOfSeveral v f c
+    | .ifClause p q | .iffC p q | .orC p q | .xorC p q | .firstOf p q => rangeOfSeveral v f p || rangeOfSeveral v f q
+    | _ => false
+
 /-- The finding about a letter that a phrase binds for itself alone, where another part of the sentence or a later hypothesis names it. -/
 def outsideText (v : Codes) : Codes :=
   let q := w!"$" ++ v ++ w!"$"
@@ -15193,7 +15209,8 @@ def wholeSequencesIn (st : St) (sc : Scope) (cs : List Clause) : List MT :=
 
 /-- A phrase binds its letter for itself alone. Where another part of the clauses `cs`, or one of the formulas `others`, names the letter, and nothing
 else introduces it (`$2x>0$ if every $x\in A$ is positive`, `If there is an integer $a>m$, then $a$ is positive.`), it is not defined there. In a result
-(`isResult`), no other wording of the sentence binds the letter of an object that there is as a new number. -/
+(`isResult`), no other wording of the sentence binds the letter of an object that there is as a new number. (The letter of a range behind several statements
+is no letter of the last one alone: `No integer $n$ satisfies $n=2k+1$ and $n=2k$ for some integer $k$.` is read in another wording, `Compose`.) -/
 def lettersInside (sc : Scope) (others : List MT) (cs : List Clause) (isResult : Bool := false) : M Unit := do
   let bound := (cs.flatMap (boundInside 16)).eraseDups
   if bound.isEmpty then return
@@ -15202,7 +15219,7 @@ def lettersInside (sc : Scope) (others : List MT) (cs : List Clause) (isResult :
     if sequences.any (Math.sameTerm 8 m) then continue
     if (freeIds 64 [] m).any bound.contains then
       if let some v := (← newLetters sc m).find? bound.contains then
-        if isResult && (cs.flatMap (existing true 16)).contains v then fail E.final (outsideText v)
+        if isResult && (cs.flatMap (existing true 16)).contains v && !((← get).ranged.contains v && rangeOfSeveral v 16 (.both cs)) then fail E.final (outsideText v)
         fail E.undefined v
 
 /-- The letters `vs` that nothing introduces, where a result would bind them as new numbers: none is the letter of an object that a hypothesis of the
@@ -21515,6 +21532,16 @@ def rowsAsText (kind : Codes → RangeOn) (rows : List (List PTok)) : Except Cod
   let lines := lines.map fun l => (l.reverse.dropWhile fun p => Flex.isP p 44 || Flex.isP p 59).reverse
   return some (lines.zipIdx.flatMap fun (l, i) => (if i == 0 then [] else let p := (l.head?.map (·.pos)).getD 0; [Flex.comma p, Flex.W p w!"and"]) ++ l)
 
+/-- The text `ts` of a display with `n` formulas, the last one joined with `and`: in the place of the comma before it, or (`behind`) after this comma. -/
+def andBeforeLast (n : Nat) (behind : Bool) (ts : List PTok) : List PTok :=
+  let rec go : Nat → List PTok → List PTok
+    | _, [] => []
+    | k, p :: ts =>
+      if p.math || p.tok != .punct 44 then p :: go k ts
+      else if k == 0 then (if behind then [p] else []) ++ Flex.W p.pos w!"and" :: ts
+      else p :: go (k - 1) ts
+  if n < 2 then ts else go (n - 2) ts
+
 /-- The displays that end with a range of a letter that is known where they stand (`Let $x$ be an integer. Then \[x^2\ge x\quad\text{for }x\ge0.\]`): the
 words say of it what they say beside a formula of the line (`$x^2\ge x$ for $x\ge0$`), a condition on this letter. So in parentheses, and after `\forall`.
 A formula alone after the statement (`\[x^2>1,\qquad x>0\]`) may be a condition or one more statement: with a letter of which the text has said more than
@@ -21610,7 +21637,14 @@ def displayRanges (sec : Nat) (toks : List PTok) : M (Except Codes (List PTok)) 
           | .range vs _ => vs.any fun v => kind v != .new && sides.dropLast.any fun q => names q [v]
           | _ => false
         if known || goesOn || asText == ts then return .error displayLastText
-        out := out ++ asText
+        -- (`there is a real number $s$ such that \[s\ge0,\qquad x\le s\quad\text{for all }x\in A\]`: `such that` is about both formulas. In the line, a comma
+        -- alone would end it. A range that introduces its letter is about the formulas that name it, and another condition is one of the last formula)
+        let new : Bool := match stop with | .range vs _ => vs.all fun v => kind v == .new | _ => false
+        let objects : List Codes := ((front.reverse.dropWhile (!·.isM)).takeWhile fun i => i.isM || i.isIn [[44], w!"and"]).flatMap fun i => match i with
+          | .mt ts => Natural.headLetters ts
+          | _ => []
+        out := out ++ if states then asText else if new then andBeforeLast sides.length false asText
+          else if sides.getLast?.any (names · objects) then andBeforeLast sides.length true asText else asText
         continue
     match last with
     | .words ps =>
@@ -22995,16 +23029,33 @@ def renewals (c : SentCtx) (range : Bool) (binds : List Bind) (front : List Clau
         -- (not where another letter of the sentence is about it)
         let rest := (st.forget st.curEnv [o.name]).envBinders.map (·.name)
         if named.all fun n => n == o.name || !known.contains n || rest.contains n || !(st.envBinders.any (·.name == n)) then out := out ++ [(o.name, false)]
-  if out.isEmpty && ended.isEmpty then return
+  -- (`Let $x$ be a real number. If $x>0$ and $y>0$, …. If $x<0$, then $xy<0$.`: the letters in force on which this sentence has a condition)
+  let older : List Codes := (own.flatMap (·.1)).eraseDups.filter (!names.contains ·)
+  if out.isEmpty && ended.isEmpty && older.isEmpty then return
   -- (`If $x>0$ and $y>0$, …. If $x<0$, then $xy<0$.`)
   for o in loose do
     let w := o.name
     if named.contains w && !(out.any (·.1 == w)) && !ended.contains w && !inRange.contains w && !(own.any (·.1.contains w)) then
-      if loose.any fun p => p.sent == o.sent && (out.any (·.1 == p.name) || ended.contains p.name) then
-        let (intro, _) ← introConditions o
-        if !intro.isEmpty || st.said.any (fun s => s.env == st.curEnv && s.letters.contains w) then
-          fail E.stop (w!"this sentence has a condition of its own on " ++ quoted (((out.map (·.1)) ++ ended).headD []) ++ w!", and the words do not say whether the earlier condition on " ++
-            quoted w ++ w!" still holds: state both conditions here, or say what " ++ quoted w ++ w!" is")
+      -- (`If $x>0$ and $n$ is an integer, …`, `and $n\in\mathbb{Z}$`: what `n` is, which no later sentence takes back)
+      let (intro, _) ← introConditions (match o.bind with
+        | .ifCond φ => { o with bind := .ifCond (.conj ((conditionParts 8 φ).filter fun m => !(numbers m).contains w)) }
+        | _ => o)
+      let isWhat (s : Said) : M Bool := match s.clause with
+        | .fact m => pure ((numbers m).contains w)
+        | .isA _ np false => do
+          let (_, cs) ← nounParts (np ++ [.m [if w.head? == some 92 then .cmd (w.drop 1) else .id w]]) w (st.envBinders.takeWhile (·.name != w))
+          pure cs.isEmpty
+        | _ => pure false
+      -- (the sentences that state a condition on `w`)
+      let about ← (st.said.filter fun s => s.env == st.curEnv && s.letters.contains w).filterM fun s => do pure !(← isWhat s)
+      let places : List Nat := (if intro.isEmpty then [] else [o.sent]) ++ about.map (·.sent)
+      if places.isEmpty then continue
+      let beside : Option Codes := if loose.any fun p => p.sent == o.sent && (out.any (·.1 == p.name) || ended.contains p.name) then ((out.map (·.1)) ++ ended).head?
+        else older.find? fun v => st.said.any fun s => s.env == st.curEnv && s.sent != c.idx && places.contains s.sent && s.letters.contains v
+      if let some v := beside then
+        fail E.stop (w!"this sentence has a condition of its own on " ++ quoted v ++ w!", and the words do not say whether the earlier condition on " ++
+          quoted w ++ w!" still holds: state both conditions here, or say what " ++ quoted w ++ w!" is")
+  if out.isEmpty && ended.isEmpty then return
   if out.isEmpty then
     modify fun st => { st with said := st.said.filter fun s => !(s.env == st.curEnv && s.letters.any ended.contains) }
   else throw ⟨E.stop, 0 :: out.flatMap fun (v, keep) => (if keep then 1 else 2) :: v ++ [0]⟩

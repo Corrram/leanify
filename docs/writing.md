@@ -12299,6 +12299,7 @@ introduces the letter itself, as in `We have $x^2\ge1$ if $x\ge1$.`, the letter 
 | `We have $\lvert A\rvert=2$ for $A=\{1,2\}$.`, `We have $F(2)=4$ for $F(x)=x^2$.` | the equation says what a new symbol stands for, if it is no number |
 | `If $\varepsilon>0$, then $x^2+\varepsilon>0$ for all $x\in\mathbb{R}$.` | the range is about the statement after `then` |
 | `If $n>2$, then $n^2>4$ for all integers $n$.` | `For all integers $n$, if $n>2$, then $n^2>4$.`: the condition names the letter of the range, and nothing else introduces it |
+| `Then $a\ge0$, $x\ge-a$ and $x\le a$ for all $x\in A$.` (`or`; also after `such that`, `with`, `if` and `Suppose that`) | the range introduces `x`, and it is about the statements from the first one that names `x`: `Then $a\ge0$, and for all $x\in A$ we have $x\ge-a$ and $x\le a$.` |
 | `Then $f(0)>0$ whenever $f(x)>1$ for all $x\in A$.` (`if`; `whenever $f(x)>1$ holds for all $x\in A$`) | the range belongs to the condition: `If $f(x)>1$ for all $x\in A$, then $f(0)>0$.` |
 | `Let $A$ be a set of real numbers such that $x>0$ for some $x\in A$, and $x<1$ for all $x\in A$.` (`with`, `Suppose that`; without the comma, `and that`) | two conditions, each with its own range |
 
@@ -12334,6 +12335,7 @@ object if it names the object, and to the whole sentence if it names a letter th
 | --- | --- |
 | `There is a real number $N$ such that $\frac1n<1$ for $n\ge N$.` | the range is a part of the statement about `N` |
 | `Let $a$ be a real number. There is no real number $x$ with $x^2=a$ for $a<0$.` (`if`, `whenever`; also after `Let $a<1$.`) | `If $a<0$, then there is no real number $x$ with $x^2=a$.` |
+| `No integer $n$ satisfies $n=2k+1$ and $n=2k$ for some integer $k$.` (`there is no integer $n$ such that …`) | the range introduces `k` for both formulas: `There is no integer $n$ such that for some integer $k$ we have $n=2k+1$ and $n=2k$.` |
 
 These are refused:
 
@@ -12398,6 +12400,7 @@ Words in a display are words of the sentence:
 | `\[ x^2>1 \quad\text{and}\quad x>0. \]` (`if and only if`, `or`, `if`) | the statements with this word between them |
 | `Suppose that \[ f(x)<f(y) \quad\text{whenever }x<y. \]` after `Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function.` | for all `x` and `y`, as `$f(x)<f(y)$ whenever $x<y$` |
 | `\[ x^2\ge0, \qquad x^2>0 \quad\text{if }x\ne0. \]` (`if and only if`, `only if`, `unless`; `for all`; also in two rows) | `$x^2\ge0$, $x^2>0$ if $x\ne0$.`: the words are about the formula before them, and the first formula is a statement without them. With three formulas, and with `or` in the place of `if`, the display is refused: give a statement without the condition a display of its own |
+| `There is a real number $s$ such that \[ s\ge0, \qquad x\le s \quad\text{for all }x\in A. \]` (`with`, `satisfying`; `if`) | `There is a real number $s\ge0$ such that $x\le s$ for all $x\in A$.`: `such that` is about both formulas, and the range about the one that names its letter |
 | `\[ x>0 \iff x^3>0\text{ and }x^5>0. \]` (`\implies`, `\Rightarrow`; `\text{ or }`) | as with words, `$x>0$ if and only if $x^3>0$ and $x^5>0$.` With a wide space around the word, `\quad\text{and}\quad`, a new statement begins, and `A\text{ and }B\iff C` is refused as `A and B if and only if C` is |
 
 The words in a display group the statements of the sentence as they do in the line
@@ -12870,7 +12873,7 @@ write it:
 | written | write |
 | --- | --- |
 | `If $x\in[0,1]$, then …. If $x$ is irrational, then …`: a set and a property. Does `$x\in[0,1]$` still hold? | `If, in addition, $x$ is irrational, …`, or `If $x$ is an irrational real number, …` |
-| `If $x>0$ and $y>0$, then …. If $x<0$, then $xy<0$.` Does `$y>0$` still hold? | `If $x<0$ and $y>0$, then $xy<0$.` |
+| `If $x>0$ and $y>0$, then …. If $x<0$, then $xy<0$.`, also after `Let $x$ be a real number.` Does `$y>0$` still hold? | `If $x<0$ and $y>0$, then $xy<0$.` |
 | `Let $x>0$. …. If $x<0$, then …`: the two conditions exclude each other, so the statement would say nothing | `Let $x$ be a real number.`, and both conditions with `if` |
 | `Let $x$ be a positive real number. Let $y$ be a real number with $y>x$. Then …. Let $x>y$. Then …`: `$y>x$` and `$x>y$` exclude each other | `Let $x$ be a real number with $x>y$.`, which introduces `x` anew, or another letter |
 | `If, in addition, $x<1$, …` after a sentence that is not read | all conditions in this sentence |
@@ -12902,11 +12905,13 @@ names `$\varepsilon$` has the condition `$\varepsilon>0$`. The words do not say 
 | written | read as |
 | --- | --- |
 | `Moreover, $\varepsilon^2>0$.` | the statement for every `$\varepsilon>0$`: it does not name `$a$` or `$b$` |
-| `If $a<b$, then $a<b+2\varepsilon$.`, `Suppose that $a<b$. Then $a<b+2\varepsilon$.` | the statement says the condition again |
+| `Suppose that $a<b$. Then $a<b+2\varepsilon$.` | the assumption says the condition on `a` and `b` again |
 | `If, in addition, $\varepsilon<1$, then $a<b+1$.` | the statement with all three conditions |
 | `Moreover, $a<b+2\varepsilon$.` | refused: say the condition again, or write it as an assumption before the statements (`Suppose that $a<b$ and $\varepsilon>0$.`) |
+| `If $a<b$, then $a<b+2\varepsilon$.`, `If $a>b$, then $a>b-\varepsilon$.` | refused: the sentence has a condition of its own on `a` and `b`, and does not say whether `$\varepsilon>0$` still holds. State both conditions |
 
-The same holds in the proof of the result.
+Words that only say what the new letter is (`If $a>0$ and $n$ is an integer, then …`) hold for it in
+any case. The same rules hold in the proof of the result.
 
 **Two sentences with `Let` about one letter.** If no statement stands between them, both hold, with
 what a `Suppose` between them assumes. A statement ends what a bound alone says of the letter:

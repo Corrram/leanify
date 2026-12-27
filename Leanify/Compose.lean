@@ -160,6 +160,9 @@ structure Run where
   tail : Option Scope := none
   /-- It ends with a range of its own. -/
   closed : Bool := false
+  /-- The word before the last statement of a list, where a range puts the end of the list together: `or` of `$B$ or $C$ for all $x$` in `$A$, $B$ or $C$ for
+  all $x$`, a statement that the comma alone joins to `$A$`. -/
+  lastOp : Option Op := none
   /-- `that` stands before it, and before what stands in front of it. -/
   that : Bool := false
   /-- `that` stands before it, behind what stands in front of it (`if $A$, then we have that $B$`). -/
@@ -1678,7 +1681,9 @@ def spans : Nat → Env → Place → List Run → R (List Run)
     let whole := k == 0 && i + 1 == rs.length && n == 0
     let easy := pl == .claim && rs.length == 2 && k == 1 && t.kind != .cond && !r.comma && !r.op.isLink
     let g := { g with hard := g.hard || !(whole || easy) || (t.kind == .some && grp.length > 1 && pl != .claim) || r0.fronts.any (·.ordered t) }
-    let r' : Run := { op := r0.op, comma := r0.comma, drawn := r0.drawn, fronts := if inFront then [] else r0.fronts, closed := true, done := some g,
+    -- (`$s\ge0$, $x\ge-s$ and $x\le s$ for all $x\in A$`: the last word of the list stands under the range)
+    let lastOp : Option Op := if r0.op == .list && grp.length > 1 then (grp.getLast?.map (·.op)).filter (fun o => o == .and || o == .or) else none
+    let r' : Run := { op := r0.op, comma := r0.comma, drawn := r0.drawn, fronts := if inFront then [] else r0.fronts, closed := true, lastOp, done := some g,
                       again := againOf grp }
     spans f e pl (rs.take k ++ [r'] ++ rs.drop (i + 1 + n))
 
@@ -1856,7 +1861,10 @@ def eval : Nat → Env → Place → List Run → R Got
               else if s.op.isLink then (if ownIn (s :: ss) then n + 1 + ss.length else if at' == 2 && !s.comma then go (n + 1) 2 ss else n)
               else if !s.comma then go (n + 1) at' ss
               else if s.op == .list then
-                (if ((s :: ss).dropWhile fun u => u.op == .list).head?.any (fun u => u.op == .and || u.op == .or) then go (n + 1) 1 ss else n)
+                (if ((s :: ss).dropWhile fun u => u.op == .list).head?.any (fun u => u.op == .and || u.op == .or) then go (n + 1) 1 ss
+                 -- (`such that $s\ge0$, $x\ge-s$ and $x\le s$ for all $x\in A$`: the end of the list stands under the range)
+                 else if s.lastOp.isSome then go (n + 1) 3 ss
+                 else if (((s :: ss).takeWhile fun u => u.op == .list).getLast?).any (·.lastOp.isSome) then go (n + 1) 1 ss else n)
               else if at' == 1 then go (n + 1) 3 ss
               else if ownIn [s] then go (n + 1) 2 ss else n
           pure (go 0 0 rest)
@@ -1873,7 +1881,7 @@ def eval : Nat → Env → Place → List Run → R Got
       -- (`there is $x$ such that A and B if C`: a condition of `B`, or of the existence. `A or B if C`: of both)
       if last == .exist && !e.lenient && !under.isEmpty && (rest[n]?).any (fun s => s.op.isLink && !s.comma) then
         let op := ((rest[n]?).map (·.op)).getD .cond
-        if !((op == .cond || op == .unless) && under.all fun s => s.op == .or || s.op == .list) then
+        if !((op == .cond || op == .unless) && under.all fun s => s.op == .or || (s.op == .list && s.lastOp != some .and)) then
           unclear (if op == .iff then unclearIff else if op == .only then unclearOnly else if under.any (·.op == .list) then unclearList else unclearCond)
       -- (`A if and only if for every $x\in S$ we have B and C`, where `C` does not name `x`)
       if last == .all && i > 0 && !e.lenient && under.any (fun s => s.weight == 1 && s.op == .and && !ownIn [s] && s.fronts.isEmpty) then unclear unclearPhrase
@@ -1950,6 +1958,11 @@ def combine : Nat → Env → Place → List Run → R Got
         match bs.getLast? with
         | some b => if os.all (· == .list) && b.length > 1 && !linked b then (os ++ (b.drop 1).map (·.op), bs.dropLast ++ singles b) else (os, bs)
         | none => (os, bs)
+      -- (`$s=0$, $x\ge1$ or $x\le-1$ for all $x\in A$`: a list, and its last word stands under the range)
+      let lastOp := ((bs.getLast?).bind (·.head?)).bind (·.lastOp)
+      let (os, list) : List Op × Bool := match lastOp with
+        | some o => if os.all (· == .list) && !(bs.dropLast.any fun b => b.any (·.closed)) then (os.dropLast ++ [o], true) else (os, os.contains .list)
+        | none => (os, os.contains .list)
       let kinds := (os.filter (· != .list)).eraseDups
       if kinds.length > 1 then unclear unclearMix
       -- (`A, B if C`: two statements beside each other, and the condition is one of the second. `A, B, D if C`: of the last one, or of all?)
@@ -1959,10 +1972,10 @@ def combine : Nat → Env → Place → List Run → R Got
         if rs.all (fun r => r.fronts.isEmpty && r.group.isEmpty) && last.any (·.closed) && !(bs.dropLast.any fun b => b.any (·.closed)) && bs.all (·.length == 1) then
           return { joinAll .and (← bs.mapM sub) with hard := true }
         if !linked last || bs.dropLast.any linked then unread
-        if bs.length > 2 then unclear (if last.any (·.op == .iff) then unclearIff else unclearList)
+        if bs.length > 2 || lastOp.isSome then unclear (if last.any (·.op == .iff) then unclearIff else unclearList)
         return { joinAll .and (← bs.mapM sub) with hard := true }
       let some o := isList os | unread
-      if os.contains .list then
+      if list then
         let first := bs.head?.getD []
         let last := bs.getLast?.getD []
         if ((bs.drop 1).dropLast).any linked then unread
