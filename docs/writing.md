@@ -13429,6 +13429,22 @@ command. A `proof` environment without a title in such a section proves that
 theorem too. If a lemma of the section stands before it and has no proof yet, it
 is the proof of the lemma.
 
+A proof can also stand without an environment. It begins with its heading at the
+start of a paragraph, or behind a result: `\noindent\textbf{Proof.} …`,
+`{\bf Proof of Theorem~\ref{thm:main}.} …`, `\emph{Proof}: …`,
+`\paragraph{Proof.} …`, `\subsubsection*{Proof}`, `Proof. …`. It proves the result
+that the heading names, or else the result just before it. It ends at its mark
+(`\qed`, `$\Box$`, `$\blacksquare$`, `\rule{…}{…}`), at `This completes the proof.`,
+at the next result, and at the next heading of a section or a paragraph. Its letters
+and assumptions end with it. Put a mark at the end: behind a proof without one,
+`From now on, …`, `Throughout this section, …` and similar words get a finding,
+since nothing says whether the proof is over. A result without an environment
+(`\textbf{Theorem 2.} …`) is running text and is not checked; a proof behind it
+proves no result of the article.
+
+The marks at the end of a proof or a result, `\qed`, `\qedhere` (also in a display) and
+a square alone in a formula, say nothing and are not part of the text.
+
 A proof proves the result that its title names: `\begin{proof}[Proof of
 Theorem~\ref{A}]`, `[Proof of \cref{A}]`, `[Proof of \Cref{A}]`, `[Proof of \autoref{A}]`, also
 where another result stands between them. A reference that prints the kind of what it refers
@@ -13616,6 +13632,7 @@ elementary analysis, `tests/Operators/article.tex` with operators on `L^2`.
 | `Here $A_a$ is the ordinal sum of Section~\ref{sec:prelim}.` | a reminder of a definition the article made: it organizes the proof and asserts nothing |
 | `\emph{Expanding the square.}` at the start of a paragraph | the heading of a paragraph of the proof: it organizes the proof and asserts nothing |
 | `Letting $\varepsilon\to0$ gives the claim.` (`the assertion`) | the end of an argument by a limit: it organizes the proof. The result has to follow, in Lean, from the steps before it |
+| `This completes the proof.`, `The proof is complete.`, `This proves the claim.`, `The theorem follows.`, `We are done.`, as the last sentence of a proof | the end of the proof: it organizes the proof. The result has to follow, in Lean, from the steps before it. Elsewhere in a proof such a sentence is not read |
 | `We have $x^3=x$ for each of the three numbers $x\in\{-1,0,1\}$.` | `for each of the WORDS $x\in S$`: the words describe the members of `S`, and the claim is for every `x ∈ S` |
 | `$\varphi,\qquad\text{hence}\qquad\psi$` in a display (`so`, `thus`, `and`) | both formulas are claims |
 | `$a$ and $b$ are nonincreasing on $(0,1)$`, `the map $\theta\mapsto\Psi(C_\theta)$ is continuous on $[0,1]$` | functions of one variable that are monotone, or continuous, on a domain |

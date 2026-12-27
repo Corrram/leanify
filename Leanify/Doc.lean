@@ -36770,6 +36770,18 @@ def brokenOff (s : Sentence) : Option Codes :=
   | some (.word w) => if w == w!"with" || w == w!"or" || (w == w!"and" && s.ctx.items.isEmpty) then some w else none
   | _ => none
 
+/-- Words of a convention in a proof that has no environment (`\textbf{Proof.} …`, then `From now on, let $n\ge2$.`): nothing says whether the proof is over. -/
+def afterHandProof (s : Sentence) : Option Codes :=
+  if s.ctx.kind != .proof || s.ctx.label != Segment.handProofLabel then none else
+  let ws : List Codes := (s.toks.filterMap fun (p : PTok) => if p.math then none else match p.tok with | .word w => some (w.map Lex.lower) | _ => none).take 10
+  let wide : Bool := ws.head?.any [w!"throughout", w!"henceforth", w!"hereafter"].contains ||
+    [[w!"from", w!"now", w!"on"], [w!"in", w!"the", w!"sequel"], [w!"in", w!"what", w!"follows"], [w!"in", w!"the", w!"following"], [w!"in", w!"the", w!"rest"],
+      [w!"in", w!"the", w!"remainder"], [w!"for", w!"the", w!"rest"], [w!"for", w!"the", w!"remainder"], [w!"in", w!"this", w!"section"],
+      [w!"in", w!"this", w!"paper"]].contains (ws.take 3)
+  if wide && !ws.contains w!"proof" then
+    some w!"the proof before these words has no environment and no mark at its end, so that nothing says whether it is over: end it with \\qed, or write it as an environment (\\begin{proof})"
+  else none
+
 /-- `compileRefused`, for a sentence that the author has to change: the finding also stands at a statement that no form reads. -/
 def compileUnread (envs : List (Codes × Nat)) (c : CState) (s : Sentence) (msg : Codes) : CState :=
   let r := compileRefused envs c s msg
@@ -36788,6 +36800,9 @@ def compileNoted (envs : List (Codes × Nat)) (c : CState) (s : Sentence) : CSta
   | none =>
   match brokenOff s with
   | some w => refused (w!"the sentence breaks off after \"" ++ w ++ w!"\"")
+  | none =>
+  match afterHandProof s with
+  | some msg => refused msg
   | none =>
   let r := compileOne envs c s
   let (places, cites) := if !r.wasRead || s.ctx.standing then ([], []) else passedOver envs c r s
