@@ -21082,7 +21082,7 @@ def clauseTm (c : SentCtx) (sc : Scope) (onVar : Option BindInfo) (lastRhs : Opt
       | some (v, d), _ => letterObject sc v d ((cl.map (clauseUses 16)).getD [])
       | none, some np' => if k ≤ 1 then tryCatch (read np) fun _ => do set st0; read np' else tryCatch (read np') fun _ => do set st0; read np
       | none, none => read np
-    let b := if mathVar.isSome then b else ((← objectsOf [np] sc [b] ((cl.map (clauseUses 16)).getD [])).head?).getD b
+    let b ← if mathVar.isSome then pure b else do pure (((← objectsOf [np] sc [b] ((cl.map (clauseUses 16)).getD [])).head?).getD b)
     let inner ← match cl with
       | some cl => do
         if b.name.isEmpty then fail E.unsupported
