@@ -12866,6 +12866,10 @@ about every integer `$n\ge0$`. If the introduction says more than a bound (`Let 
 refused: write `For every real number $x>0$ …`. So it is with a letter of the running text. Without
 `every`, `For $x>2$ we have …` adds a condition.
 
+A bound after `every` is a condition too where another letter of the sentence is described with the
+letter. After `Let $a>0$. Let $b>a$.`, the sentence `For every $a>1$ we have $b>1$.` means `If $a>1$,
+then $b>1$.`: `b` is still greater than this `a`.
+
 The table above is about letters that the condition itself introduces. **If an earlier sentence has
 introduced the letter** (`Let $x$ be a real number. If $x\ge1$, then $x^2\ge1$. Moreover,
 $x^4\ge0$.`), the condition after `if`, `whenever` or `for` belongs to its own statement, and the
@@ -12916,7 +12920,10 @@ names `$\varepsilon$` has the condition `$\varepsilon>0$`. The words do not say 
 | `If $a<b$, then $a<b+2\varepsilon$.`, `If $a>b$, then $a>b-\varepsilon$.` | refused: the sentence has a condition of its own on `a` and `b`, and does not say whether `$\varepsilon>0$` still holds. State both conditions |
 
 Words that only say what the new letter is (`If $a>0$ and $n$ is an integer, then …`) hold for it in
-any case. The same rules hold in the proof of the result.
+any case. A sentence also speaks of the letters with which its own letters are described: after `Let
+$G$ be a group. If $G$ is finite and $H$ is a subgroup of $G$, then …`, the sentence `Moreover, $H$ is
+finite.` is refused, because it does not say whether `G` is still finite. The same rules hold in the
+proof of the result.
 
 **Two sentences with `Let` about one letter.** If no statement stands between them, both hold, with
 what a `Suppose` between them assumes. A statement ends what a bound alone says of the letter:
