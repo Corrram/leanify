@@ -722,14 +722,14 @@ def displayParts (ts : List MTok) : Option (MT × Option (List Chunk)) :=
       match textWords tail with
       | ([], _) =>
         -- `φ,\qquad\forall x\in A`: the binder of the formula
-        match tail with
-        | .cmd q :: r =>
+        match tail.head?.bind (fun t => match t with | .cmd q => if Math.isNameCmd q then none else some q | _ => none) with
+        | some q =>
           if q == w!"forall" then (do
             let body ← Math.parseDisplay head
-            let (vs, dom) ← binderMath r
+            let (vs, dom) ← binderMath (tail.drop 1)
             some (.quant true vs dom body, none)) <|> plain
           else plain
-        | _ =>
+        | none =>
           -- `φ,\qquad x\in A` (`x,y\in A`; `x\in A,\ y\in B`): the binders of the formula. A
           -- bound alone, `φ,\qquad x>0`, is its binder where `x` is not bound: where it is,
           -- the display has two formulas (`a\le b,\qquad b\le c`), as it is read first
@@ -743,7 +743,10 @@ def displayParts (ts : List MTok) : Option (MT × Option (List Chunk)) :=
             | _ => false
           let isIn (p : List MTok) : Bool := p.any (· == .cmd w!"in") && (binderMath p).isSome
           let side : Option MT := (Math.parseDisplay head).bind fun b => if statement b then sideOf tail b else none
-          if tail.isEmpty then plain
+          -- (`a>0,\qquad b>0`: the first formula does not name `b`, and the second one is not its range)
+          let vs : List Codes := ((binderMath tail).map (·.1)).getD ((parts.filterMap binderMath).flatMap (·.1))
+          let apart : Bool := !vs.isEmpty && !vs.any (·.contains 95) && (Math.parseDisplay head).any fun b => !vs.any fun v => MT.mentions v 64 b
+          if tail.isEmpty || apart then plain
           -- (a membership after the formula is its binder)
           else if (whole && tail.any (· == .cmd w!"in")) || (!whole && !parts.isEmpty && parts.all isIn) then
             match side with
@@ -6820,7 +6823,8 @@ def clauses : Nat → List Chunk → List CClause → Option (List CClause)
       | some (.chain x [(rel, y)]), some r' =>
         if rel != .le && rel != .ge then ([], r) else
         match formula r' with
-        | some (m, r3) => if isEnd r3 then ([{ cites := [], clause := .ifThen m (.fact (.chain x [(.eq, y)])) }], r3) else ([], r)
+        -- (`Compile.laterIfC` knows it by `.scoped` and leaves it under the conditions of the inequality)
+        | some (m, r3) => if isEnd r3 then ([{ cites := [], clause := .ifThen m (.scoped (.chain x [(.eq, y)]) [] none none) }], r3) else ([], r)
         | none => ([], r)
       | _, _ => ([], r)
     let acc := extra ++ c :: acc
@@ -11876,7 +11880,7 @@ def nestedIndef (avoid : List Codes) (generic : Bool) (cs : List Chunk) : Option
       | _ => clause mx1
     some (lead ++ body ++ [.p 46])
   -- `SUBJ is [either] X or Y`: `SUBJ is X or SUBJ is Y`
-  let eitherOr : Option (List Chunk) := do
+  let eitherOrOf (whole cs : List Chunk) : Option (List Chunk) := do
     -- (after the binders of `For every NP $X$, …`)
     let (pre, cs) : List Chunk × List Chunk := match cs with
       | .w f :: _ =>
@@ -11922,7 +11926,7 @@ def nestedIndef (avoid : List Codes) (generic : Bool) (cs : List Chunk) : Option
           -- (`every element of $A$`: `every element $X$ of $A$`)
           let k := (np.findIdx? (isW [w!"of", w!"in", w!"on", w!"over", w!"with", w!"without", w!"such", w!"that", w!"which", w!"from", w!"to", w!"between", w!"satisfying",
             w!"containing", w!"dividing", w!"greater", w!"less", w!"larger", w!"smaller", w!"at", w!"not", w!"divisible", w!"different", w!"equal", w!"coprime"])).getD np.length
-          let v := nestVar avoid cs
+          let v := nestVar avoid whole
           if k == 0 then none else some (binder (np.take k ++ [.m [.id v]] ++ np.drop k) v)
       | _ => none
     -- (`SUBJ is less than $a$ or $b$`: `less than` is said of `b` too. `SUBJ is even or $b>1$`: two statements)
@@ -11937,6 +11941,20 @@ def nestedIndef (avoid : List Codes) (generic : Bool) (cs : List Chunk) : Option
       | _, _ => some (acc ++ [it])) []
     let alts := items.map fun it => subj ++ [Chunk.w w!"is"] ++ it
     some (pre ++ (alts.intersperse [Chunk.w w!"or"]).flatten ++ [.p 46])
+  -- (`If $n$ is a multiple of $m$ or $3$, then $n^2$ is a multiple of $m$.`: the condition alone. `Suppose that $a$ is less than $b$ or $c$.`)
+  let eitherOr : Option (List Chunk) := match cs with
+    | .w f :: rest =>
+      if f == w!"if" then
+        eitherOrOf cs cs <|> do
+          let k ← (List.range cs.length).find? fun (k : Nat) => match cs[k]?, cs[k + 1]? with
+            | some (Chunk.p 44), some (Chunk.w t) => t == w!"then"
+            | _, _ => false
+          (eitherOrOf cs (cs.take k ++ [.p 46])).map fun r => r.dropLast ++ cs.drop k
+      else if f == w!"suppose" || f == w!"assume" then match rest with
+        | .w t :: more => if t == w!"that" then (eitherOrOf cs more).map ([.w f, .w t] ++ ·) else eitherOrOf cs cs
+        | _ => eitherOrOf cs cs
+      else eitherOrOf cs cs
+    | _ => eitherOrOf cs cs
   -- `SUBJ is neither X nor Y`: `SUBJ is not X and SUBJ is not Y`
   let neitherNor : Option (List Chunk) := do
     let (pre, cs) : List Chunk × List Chunk := match cs with

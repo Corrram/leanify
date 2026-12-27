@@ -587,6 +587,8 @@ structure St where
   envBinders : List BindInfo := []
   /-- The binders of the present sentence before the noun phrase that is read. -/
   newBinders : List BindInfo := []
+  /-- The conditions under which the clause stands that is being read: `$p$ is a prime` for the claim of `If $p$ is a prime and $a$ is an integer, then …`. -/
+  under : List Clause := []
   /-- The binders of `envBinders` that a claim opened (`For every $y\ge0$ with $h(y)=1$, …`):
   a later sentence has them only where it names their variable, not because their condition
   is about a variable that it names. -/
@@ -635,6 +637,8 @@ structure St where
   indices. -/
   families : List (Nat × Codes × Codes × List MT) := []
   topic : Topic := .none
+  /-- The sentence whose words before `, so` its reading leaves out (`Topic.words`). -/
+  leftOut : Option Nat := none
   /-- Variables fixed in the running text (`fix $b\in B$`), by section. -/
   fixed : List (Nat × BindInfo) := []
   /-- The letters of `fixed` that are in force where the sentence stands. A set does not bind such a letter unless it says so
@@ -845,6 +849,8 @@ adjective of maps that is meant on a domain (`homomorphism`, `injective`) is abo
   lead : Lead := .other
   /-- The results and proofs with a sentence that is not read. -/
   unreadIn : List Nat := []
+  /-- The sentences of proofs that say in words how the proof goes on (`Letting $\varepsilon\to0$ gives the claim.`), and announce no cases. -/
+  organized : List Nat := []
   /-- The index letters that a set of the sentence uses as real numbers (`Elab.realLetters`). -/
   realLetters : List Codes := []
   /-- The letters that the claims of the earlier sentences of the result introduced (`For every integer $n>2$, …`): a later phrase in the plural
@@ -912,8 +918,9 @@ adjective of maps that is meant on a domain (`homomorphism`, `injective`) is abo
   ofDefs : List (Nat × Codes × Nat) := []
   /-- The letters of the sentence that is read that nothing introduces and that its reading takes for real numbers (`Elab.elementType`). -/
   lettersMade : List Codes := []
-  /-- In the second reading of a sentence with such letters (`Compile.openLetters`): a type of the article, and the letters that are its elements. -/
-  asElements : Option (Nat × List Codes) := none
+  /-- In the second reading of a sentence with such letters (`Compile.openLetters`): a type of the article or that of the elements of a structure of the
+  vocabulary, its name, and the letters that are its elements. -/
+  asElements : Option (Ty × Codes × List Codes) := none
   /-- The letters that this second reading has taken for elements. -/
   elementsMade : List Codes := []
   /-- The letters of a result for which its sentences give two ranges, that of a definition and another one (`Let $n\ge0$ be an integer. Let $a_n=\frac1n$ for
@@ -3365,6 +3372,11 @@ def numeralAt (t : Tm) (k : Nat) : M Tm := do
     let lit := if n ≥ 2 then 2 else n
     let ok := V.numeralClasses.any fun (ns, i) => ns.contains lit && V.givesClass have_ (.tapp (.tcon i) dst)
     if ok then return .numAt n dst
+  -- (`$x=1$ or $x=-1$` in a field: minus the numeral of the type)
+  if let .neg (.num n) := t then
+    let lit := if n ≥ 2 then 2 else n
+    let ok := V.numeralClasses.any fun (ns, i) => ns.contains lit && V.givesClass have_ (.tapp (.tcon i) dst)
+    if ok && (← method dst .neg).isSome then return (← callMethod dst .neg [.numAt n dst]).1
   -- (a formula with letters that nothing introduces, the product of `If $xy\in H$, …`)
   -- (not in a proof, whose sentences before this one may have chosen the letter, `Choose $t\in T$.`)
   let st ← get
@@ -4373,7 +4385,7 @@ object that is no number (`Let $B$ be a set of real numbers.`). A number may hav
 def otherObject (st : St) (vs : List Codes) : Option Codes :=
   let terms (n : Codes) : Bool := st.infSeqs.any (·.2 == n) || st.seqs.any (·.1 == n) || st.families.any (·.2.1 == n)
   -- (in the second reading of a sentence, `St.asElements`, its letters are elements of a type: `x` of a hypothesis and `x` of the claim)
-  let element (v : Codes) : Bool := st.asElements.any (·.2.contains v)
+  let element (v : Codes) : Bool := st.asElements.any (·.2.2.contains v)
   vs.find? fun v => !terms v && !element v && ((st.envBinders.any fun b => b.name == v && b.ty != .real) ||
     (st.textLetters.contains v && st.fixed.any fun (_, b) => b.name == v && b.ty != .real))
 
@@ -4404,14 +4416,14 @@ def aloneDom (vs : List Codes) (dom : MT) : M (MT × Bool) := do
 /-- What letters are that nothing introduces (`x` in `for all $x$`, `for all $x>0$` and `If $x^2=0$, …`): real numbers, `none`; in the second
 reading of a sentence with such letters (`St.asElements`), the elements of a type of the article. Index letters and the letters that the article
 declares have their kind from there. -/
-def elementType (vs : List Codes) : M (Option Nat) := do
+def elementType (vs : List Codes) : M (Option Ty) := do
   let st ← get
   if vs.isEmpty || vs.any (fun v => Math.isIndexLetter v || st.letters.contains v) then return none
   match st.asElements with
-  | some (k, ws) =>
+  | some (ty, _, ws) =>
     if vs.all ws.contains then
       set { st with elementsMade := vs ++ st.elementsMade }
-      return some k
+      return some ty
   | none => pure ()
   set { st with lettersMade := vs.reverse ++ st.lettersMade }
   return none
@@ -5149,17 +5161,29 @@ def phraseWords (p : Phrase) : List Codes := p.filterMap fun i => match i with
   | .w w => some w
   | _ => none
 
-/-- Whether a letter is a real number by the text: the condition with which its result, or the sentence itself, introduces it says at most how large
-it is. -/
+/-- Whether the term names the variable `loc j`. -/
+def namesLoc (j : Nat) (t : Tm) : Bool := Tm.subst (.num 0) j t != Tm.subst (.num 1) j t
+
+/-- Whether an assumption may say of the letter more than how large it is (one in words may). -/
+def saysMore (n : Codes) : Clause → Bool
+  | .fact (.chain x rs) => !(rs.all fun (r, _) => r matches .lt | .le | .gt | .ge | .ne) && mentionsLetter n 64 (.chain x rs)
+  | .fact m => mentionsLetter n 64 m
+  | _ => true
+
+/-- Whether a letter is a real number by the text: what its result, or the sentence itself, says of it is at most how large it is. The condition of a letter
+stands with its binder, or with the one of a letter after it (`If $p$ is a prime and $a$ is an integer, …`). -/
 def realByText (st : St) (n : Codes) : Bool :=
-  match (st.newBinders.reverse.find? (·.name == n)).orElse fun _ => st.envBinders.find? (·.name == n) with
-  | some b => b.ty == .real && (match b.pred with
-    | none => true
-    | some (.lam _ _ p) => (Tm.conjuncts p).all fun c => match c with
-      | .tt | .lt _ _ | .le _ _ | .not (.eq _ _) => true
-      | _ => false
-    | some _ => false)
+  let bs := st.newBinders.reverse ++ st.envBinders.reverse
+  match bs.findIdx? (·.name == n) with
   | none => false
+  | some k =>
+    ((bs[k]?).any fun (b : BindInfo) => b.ty == .real) && !st.envHyps.any (saysMore n ·.clause) && !st.under.any (saysMore n) &&
+      (List.range (k + 1)).all fun (j : Nat) => match (bs[j]?).bind (·.pred) with
+        | none => true
+        | some (.lam _ _ p) => (Tm.conjuncts p).all fun c => match c with
+          | .tt | .lt _ _ | .le _ _ | .not (.eq _ _) => true
+          | c => j != k && !namesLoc (1 + (k - j)) c
+        | some _ => j != k
 
 /-- `a multiple of $a$`, `divisible by $a$`, `congruent to $x$ modulo $a$` for a letter `a` that the text introduces as a real number: the words are read
 of integers, and nothing says that `a` is one. -/
@@ -7977,7 +8001,7 @@ def term : Nat → Scope → PF → MT → M (Tm × Ty)
     if let .app (.id h) [m] := m0 then
       if h == w!"\\@order" then
         let _ ← term f sc none m
-        fail E.final w!"an operation sign of the article stands beside another operation here, and the formula does not say which is applied first: write parentheses, $(x+y)\\oplus z$ or $x+(y\\oplus z)$"
+        fail E.final w!"an operation sign of the article stands beside another operation or a product here, and the formula does not say which is applied first: write parentheses, $(x+y)\\oplus z$ or $x+(y\\oplus z)$, $(2x)\\star y$ or $2(x\\star y)$"
       -- (marks of the formula parser: `Math.besideSums`, and `Math.linked` where the chain is no statement of its own)
       if h == w!"@besidesum" then return ← term f sc pf m
       if h == w!"@more" then
@@ -9528,11 +9552,11 @@ def term : Nat → Scope → PF → MT → M (Tm × Ty)
         let (dom, ints) ← aloneDom vs marked
         -- (in the second reading of a sentence, `for all $x$` is about the elements of a type of the article)
         if (Math.aloneOf marked).2 && (Math.sharedWith dom).isNone then
-          if let some k ← elementType [v] then
-            let sc' : Scope := (v, .tvar k) :: sc
+          if let some el ← elementType [v] then
+            let sc' : Scope := (v, el) :: sc
             let m ← if Math.isBareDomain dom then pure Tm.tt else (·.1) <$> term f sc' none (boundsOf v dom)
             let b ← propOf f sc' pf' (.quant isAll rest marked body)
-            return (if isAll then .all (.tvar k) (if m == .tt then b else .imp m b) else .ex (.tvar k) (if m == .tt then b else .and m b), .prop)
+            return (if isAll then .all el (if m == .tt then b else .imp m b) else .ex el (if m == .tt then b else .and m b), .prop)
         -- (a set of elements of a vocabulary's type, `for all $g\in G$` of a group: the
         -- variable is one of them, not a number)
         -- (`for all $z\in\mathbb{C}$`: the type that the vocabulary's symbol names, every object
@@ -9903,8 +9927,8 @@ def term : Nat → Scope → PF → MT → M (Tm × Ty)
             | some d => pure (match ← elems d with | some a => if a.bound then a else .real | none => .real)
             -- (nothing says what the set ranges over: real numbers, or the elements of a type of the article)
             | none => do
-              let k ← elementType [v]
-              pure ((k.map Ty.tvar).getD Ty.real)
+              let el ← elementType [v]
+              pure (el.getD Ty.real)
       let fv := fresh.zip ftys
       let sc' := fv.reverse ++ sc
       let cs ← conds.mapM fun c => do

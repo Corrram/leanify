@@ -1125,22 +1125,38 @@ def quantifiedClauseStep (c : Ctx) (pre b : Items) : Step :=
 def conditionWords : List (List Codes) := [ph!"whenever", ph!"when", ph!"provided that", ph!"provided", ph!"as long as", ph!"so long as",
   ph!"assuming that", ph!"assuming", ph!"given that", ph!"in case", ph!"once", ph!"if"]
 
-/-- `A whenever B`: `If B, then A`. Not for a letter that `A` binds, and not beside another `if`. -/
+/-- The condition `r` at the end of a statement, and what stands behind it: `A if B, and C` (`, but C`, `, while C`) states `C` as well. A list is one condition,
+`A if $B_1$, $B_2$, and $B_3$`. `none`: does the condition go on? `A if B, or C`, `A if B but C`; `comma`: `A, if B, and C`. -/
+def behindCondition (comma : Bool) (r : Items) : Option (Items × Items) :=
+  let i := r.findIdx (·.key == [44])
+  let x := r.take i
+  let next (ws : List Codes) : Option Items := match r.drop (i + 1) with
+    | w :: y => if w.isIn ws && startsClause y then some y else none
+    | [] => none
+  if (next [w!"or"]).isSome || (cut [ph!"but"] x).any fun z => startsClause z.2.2 then none else
+  match next [w!"and", w!"but", w!"while", w!"whereas"] with
+  | some y => if comma then none else some (x, y)
+  | none => some (r, [])
+
+/-- `A whenever B`: `If B, then A`. Not for a letter that `A` binds, and not beside another `if`. What stands behind the condition is a sentence of its own
+(`behindCondition`), but not in a definition: `$f$ is called good if B, and C`. -/
 def conditionStep (c : Ctx) (pre b : Items) : Step := (do
   let (a, _, r) ← cut conditionWords b
   if endsEven a || (a.getLast?).any (·.isIn [w!"only", w!"not", w!"exactly", w!"precisely", w!"and", w!"except"]) then none
   -- (`A, and hence B if C`: `C` may be a condition of `B` alone; with a comma, `A, and hence B, if C`, it is one of both)
   if (cutClause a).isSome && !(a.getLast?).any (·.key == [44]) then none
+  let comma : Bool := (a.getLast?).any (·.key == [44])
   let a := dropCommaEnd a
   if !startsClause a || !startsClause r || has [w!"if", w!"iff", w!"then", w!"only", w!"otherwise", w!"when", w!"whenever", w!"unless", [59]] r then none
   -- (`A if B, so C`: `C` is no part of the condition)
   if (cut drawnLinks r).isSome then none
   -- (`A and B if C`: `C` may be a condition of `B` alone; so may it in `A, with B if C`)
   if (clausesOf a).length != 1 || has [w!"equality", w!"or", w!"iff"] a || (cut [ph!", with"] a).isSome then none
+  let (r, more) ← if has [w!"called", w!"call", w!"say", w!"said"] (pre ++ a) then some (r, []) else behindCondition comma r
   let known := c.avoid ++ lettersIn pre
-  if (boundIn known a).any (lettersIn r).contains || (boundIn known r).any (lettersIn a).contains then none
+  if (boundIn known a).any (lettersIn (r ++ more)).contains || (boundIn known r).any (lettersIn (a ++ more)).contains then none
   let pre' ← addCond pre r
-  some [pre' ++ a.map tidy] : Option (List Items)).toList
+  some ([pre' ++ a.map tidy] ++ if more.isEmpty then [] else [pre ++ more]) : Option (List Items)).toList
 
 def assumptionWords : List (List Codes) := [ph!"suppose that", ph!"assume that", ph!"we suppose that", ph!"we assume that", ph!"suppose", ph!"assume"]
 
@@ -4591,15 +4607,25 @@ def valueBehind (is : Items) : Step := (do
   let p := posOf (is.drop (k + 1))
   some [is.take (k + 1) ++ fm p (bodyOf x ++ [⟨.msym 61, p, true⟩] ++ bodyOf v) :: rest] : Option (List Items)).toList
 
-/-- The words behind the formula of a definition, `rescaled surface` of `Let $D=(0,1)$ be the rescaled surface.` (or `denote`), each time with the value. -/
-def wordsBehind (toks : List PTok) : List (Items × List PTok) :=
+/-- The words behind the formula of a definition, `rescaled surface` of `Let $D=(0,1)$ be the rescaled surface.` (or `denote`), each time with the value. Of
+`$r_a\coloneqq-a$ denotes the reflection of $a$` the words before `of`, and the letter `a`, if the symbol and the value are written with it. -/
+def wordsBehind (toks : List PTok) : List (Items × List PTok × Option Codes) :=
   let is := items (sentenceBody toks)
+  let writes (x : Codes) (ts : List PTok) : Bool := (letters ts).any fun k => k == x || Math.markBase k == x
   (List.range is.length).filterMap fun k => do
     let .mt ts ← is[k]? | none
     if !(is[k + 1]?).any (·.isIn [w!"be", w!"denote", w!"denotes"]) || !(is[k + 2]?).any (·.isIn [w!"the", w!"a", w!"an", w!"its", w!"their"]) then none
-    let (_, _, v) ← splitTop (fun t => t == .msym 61 || t == .cmd w!"coloneqq") (bodyOf ts)
+    let (l, _, v) ← splitTop (fun t => t == .msym 61 || t == .cmd w!"coloneqq") (bodyOf ts)
     let ws := (is.drop (k + 3)).takeWhile fun i => match i with | .wd w _ => ![w!"and", w!"let"].contains w | i => i.key == [45]
-    if ws.isEmpty then none else some (ws, formulaOf 0 v)
+    if ws.isEmpty then none
+    let own : Option Codes := match is.drop (k + 3 + ws.length) with
+      | .mt x :: r =>
+        let ends : Bool := match r with
+          | [] => true
+          | a :: r' => (a.isIn [[44], [59]] && !r'.head?.any (·.isM)) || (a.isIn [w!"and"] && r'.head?.any (·.isIn [w!"let"]))
+        (single x).filter fun x => ws.length > 1 && (ws.getLast?).any (·.isIn [w!"of"]) && ends && writes x l && writes x v
+      | _ => none
+    some (if own.isSome then ws.dropLast else ws, formulaOf 0 v, own)
 
 /-- Words as a finding quotes them, `half-open interval`. -/
 def wordsText (ws : Items) : Codes :=
@@ -4610,7 +4636,7 @@ interval.` -/
 def wrongInterval (toks : List PTok) : Option Codes :=
   let is := items (sentenceBody toks)
   let kinds : List Codes := [w!"open", w!"closed", w!"compact", w!"half", w!"semi", w!"unit"]
-  let behind : Option Codes := (wordsBehind toks).findSome? fun (ws, v) =>
+  let behind : Option Codes := (wordsBehind toks).findSome? fun (ws, v, _) =>
     let kind := (ws.dropLast.reverse.takeWhile fun i => i.isIn kinds || i.key == [45]).reverse
     if !(ws.getLast?).any (·.isIn [w!"interval"]) || kind.isEmpty || (intervalOf v).isNone || fitsInterval kind v then none else
       some (w!"the words \"" ++ wordsText kind ++ w!" interval\" and the formula before them do not say the same")
