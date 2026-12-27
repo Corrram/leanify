@@ -196,6 +196,20 @@ structure BindInfo where
   pred : Option Tm
   deriving Inhabited, DecidableEq, Repr, Lean.ToExpr
 
+/-- What the last claim states for every element of a domain, for a sentence about it (`The constant is sharp.`, `Equality holds if and only if $x=0$.`). -/
+structure LastClaim where
+  /-- The environment of the claim, the assumptions and cases that it stands in (`St.frames`), and the hypotheses under which it stands (their sentences). -/
+  env : Nat
+  frames : List Nat := []
+  hyps : List Nat := []
+  /-- The letters of the result before the claim, and the claim's own binders in their scope. -/
+  front : List BindInfo
+  binders : List BindInfo
+  /-- The claim, if it is an inequality, and the inequalities of a claim about every element of a domain. -/
+  ineq : Option MT := none
+  bounds : List MT := []
+  deriving Repr, Inhabited, Lean.ToExpr
+
 /-- An item of a notation template: a fixed token, or the `k`-th argument. -/
 inductive TItem where
   | fixed (t : Tok)
@@ -469,6 +483,8 @@ structure St where
   names is said with the variables of its result that it was defined with (`implicits`), so
   these are variables that the sentence uses. -/
   sentWords : List Codes := []
+  /-- The letters of ranges of this sentence that stand behind words that name them and say which object a statement is about (`Compose.rangesBehind`). -/
+  rangesBehind : List Codes := []
   /-- The types built from the types of the article (the relations on a type, the maps between
   two, the subsets) at which the entries of the vocabulary for every type are read
   (`Elab.ensureSetOf`). -/
@@ -684,14 +700,20 @@ adjective of maps that is meant on a domain (`homomorphism`, `injective`) is abo
   sentEnv : Option Nat := none
   /-- The definitions made by `… for $F(x)=e$`: a later one of the same symbol replaces it. -/
   forGlobs : List Nat := []
-  /-- The binders and the formula of the latest inequality claimed for every point
-  of a domain (for `equality holds exactly on …`). -/
+  /-- The binders and the formula of the inequality that a clause states for every point of a domain (`recordBounds`), while its claim is read. -/
   lastIneq : Option (List BindInfo × MT) := none
   /-- The formulas with an inequality that the statements of the last sentence have, and the number of this sentence. -/
   ineqs : Nat × List MT := (0, [])
-  /-- The binders and the inequalities of the latest claim about every element of a
-  domain (for `both constants are sharp`). -/
+  /-- The same as `lastIneq` for the inequalities of a clause about every element of a domain. -/
   lastBounds : Option (List BindInfo × List MT) := none
+  /-- The last claim, for `The constant is sharp.` and `Equality holds if and only if $x=0$.`. -/
+  lastClaim : Option LastClaim := none
+  /-- The last claim of the result before this place, with its environment: its proof, a remark and the running text directly after it may speak of it
+  (`Compile.enterRecords`). -/
+  lastResult : Nat × Option LastClaim := (0, none)
+  /-- The words by which the sentences have called their letters, with the environment (`a polynomial of degree $n$`, `Natural.called`): a noun before such a letter
+  that the vocabulary does not know says nothing new (`the degree $n$`, `Compile.nounTm`). -/
+  called : List (Nat × Codes × List Codes) := []
   /-- The notations of the article, in order. -/
   templates : List Template := []
   /-- The article's conventions for words (`Throughout, increasing means
@@ -1126,6 +1148,109 @@ def betaDeep : Nat → Tm → Tm
   | n + 1, .cases p v r => .cases (betaDeep n p) (betaDeep n v) (betaDeep n r)
   | _ + 1, t => t
 
+/-! ### Nouns before a formula
+
+`the integer $x$ is positive` says that `x` is an integer and that it is positive. Where the text has said the first, the noun repeats it and adds nothing. While a claim
+is put together, the part that a noun says is marked; when the claim is complete, `withoutSaid` takes out what the conditions before it say already. -/
+
+/-- The mark behind a part of a statement that a noun before a formula says. -/
+def nounSign : Tm := .and (.and .tt .tt) .tt
+
+def nounPart (p : Tm) : Tm := .and p nounSign
+
+/-- Whether a noun says a part of the term. -/
+def hasNounPart : Tm → Bool
+  | .and p q => q == nounSign || hasNounPart p || hasNounPart q
+  | .app x y | .add x y | .sub x y | .mul x y | .div x y | .eq x y | .lt x y | .le x y | .or x y | .imp x y | .iff x y | .guard x y => hasNounPart x || hasNounPart y
+  | .lam _ d b => hasNounPart d || hasNounPart b
+  | .neg x | .abs x | .powNat x _ | .not x => hasNounPart x
+  | .cases c v r => hasNounPart c || hasNounPart v || hasNounPart r
+  | .all _ b | .ex _ b | .the _ b => hasNounPart b
+  | _ => false
+
+/-- The parts of a statement that nouns say, and the statement without them: `the integer $x$ is odd or $x=2$` is about an integer in both cases. -/
+def nounFront : Tm → List Tm × Tm
+  | .and p q =>
+    if q == nounSign then ([.and p q], .tt) else
+    let (a, p') := nounFront p
+    let (b, q') := nounFront q
+    (a ++ b, if a.isEmpty && b.isEmpty then .and p q else Tm.mkAnd p' q')
+  | t => ([], t)
+
+/-- Whether the facts `hs` say that a number is an integer: a numeral, a sum, a difference, a product or a power of integers. -/
+def knownInteger (hs : List Tm) (t : Tm) : Bool :=
+  hs.contains (.app (.prim .isInt) t) || hs.contains (.app (.prim .isNat) t) ||
+  match t with
+  | .num _ => true
+  | .add x y | .sub x y | .mul x y => knownInteger hs x && knownInteger hs y
+  | .neg x | .abs x | .powNat x _ => knownInteger hs x
+  | _ => false
+
+/-- Whether the facts `hs` say `c`: the same, or for a number a better bound. -/
+def impliedBy (hs : List Tm) (c : Tm) : Bool :=
+  let atLeast (t : Tm) (a : Nat) (strict : Bool) : Bool := (match t with | .num b => if strict then a < b else a ≤ b | _ => false) || hs.any fun h => match h with
+    | .lt (.num b) t' => t' == t && a ≤ b
+    | .le (.num b) t' => t' == t && (if strict then a < b else a ≤ b)
+    | .app (.prim .isNat) t' => t' == t && a == 0 && !strict
+    | _ => false
+  hs.contains c || match c with
+    | .tt => true
+    | .app (.prim .isInt) t => knownInteger hs t
+    | .app (.prim .isNat) t => knownInteger hs t && atLeast t 0 false
+    | .lt (.num a) t => atLeast t a true
+    | .le (.num a) t => atLeast t a false
+    | _ => false
+
+/-- What a condition says, one by one. -/
+def factsOf (p : Tm) : List Tm := (betaDeep 16 p).conjuncts
+
+/-- The term without the parts of its nouns that `hs`, or the conditions before them, say already. A term without nouns stays as it is. -/
+def withoutSaid (hs : List Tm) (t : Tm) : Tm :=
+  if !hasNounPart t then t else
+  match t with
+  | .and p q =>
+    if q == nounSign then (if (factsOf p).all (impliedBy hs) then .tt else p) else
+    let p' := withoutSaid hs p
+    let q' := withoutSaid (hs ++ factsOf p') q
+    -- (`the integer $x$ divides $6$`: the verb says of `x` what the noun says)
+    let twice : Bool := match p with
+      | .and p0 s => s == nounSign && (factsOf p0).all (impliedBy (hs ++ factsOf q'))
+      | _ => false
+    if twice then q' else Tm.mkAnd p' q'
+  | .imp p q =>
+    let p' := withoutSaid hs p
+    let q' := withoutSaid (hs ++ factsOf p') q
+    if p' == .tt then q' else .imp p' q'
+  | .guard p e =>
+    let p' := withoutSaid hs p
+    let e' := withoutSaid (hs ++ factsOf p') e
+    if p' == .tt then e' else .guard p' e'
+  | .all ty b => .all ty (withoutSaid (hs.map (Tm.shift 1 0)) b)
+  | .ex ty b => .ex ty (withoutSaid (hs.map (Tm.shift 1 0)) b)
+  | .the ty b => .the ty (withoutSaid (hs.map (Tm.shift 1 0)) b)
+  | .lam ty d b =>
+    let hs' := hs.map (Tm.shift 1 0)
+    let d' := withoutSaid hs' d
+    .lam ty d' (withoutSaid (hs' ++ factsOf d') b)
+  | .cases c v r =>
+    let c' := withoutSaid hs c
+    .cases c' (withoutSaid (hs ++ factsOf c') v) (withoutSaid hs r)
+  | .or p q => .or (withoutSaid hs p) (withoutSaid hs q)
+  | .iff p q => .iff (withoutSaid hs p) (withoutSaid hs q)
+  | .app f x => .app (withoutSaid hs f) (withoutSaid hs x)
+  | .add x y => .add (withoutSaid hs x) (withoutSaid hs y)
+  | .sub x y => .sub (withoutSaid hs x) (withoutSaid hs y)
+  | .mul x y => .mul (withoutSaid hs x) (withoutSaid hs y)
+  | .div x y => .div (withoutSaid hs x) (withoutSaid hs y)
+  | .eq x y => .eq (withoutSaid hs x) (withoutSaid hs y)
+  | .lt x y => .lt (withoutSaid hs x) (withoutSaid hs y)
+  | .le x y => .le (withoutSaid hs x) (withoutSaid hs y)
+  | .neg x => .neg (withoutSaid hs x)
+  | .abs x => .abs (withoutSaid hs x)
+  | .powNat x n => .powNat (withoutSaid hs x) n
+  | .not x => .not (withoutSaid hs x)
+  | t => t
+
 /-- A number in figures, as a fraction. -/
 def figure : Tm → Option (Int × Nat)
   | .num n => some (n, 1)
@@ -1201,6 +1326,7 @@ def noIntegerText : Codes :=
     w!"write the equation ($x=2k\\pi$ for some integer $k$)"
 
 def addGlob (g : Glob) (v : Tm) : M Nat := do
+  let (g, v) := ({ g with doms := g.doms.map (·.map (withoutSaid [])) }, withoutSaid [] v)
   let V := (← get).vocab
   -- (a quantity that the article does not define is a constant after those of the vocabulary)
   let named : Bool := match v with | .const j => V.consts.length ≤ j | _ => false
@@ -1431,7 +1557,7 @@ def addClaim (c : Claim) : M Nat := do
       Tm.all (.kind n) (Tm.mkImp asked (Tm.shift 1 0 acc))) body
   let typed := c.body.typedVia (Tm.defTyped st.values)
   -- (the types bound around the claim come before its own variables)
-  let closedBody := (closeTypes c.body).dropUniv 4096
+  let closedBody := (withoutSaid [] (closeTypes c.body)).dropUniv 4096
   let closedVars : List Codes := if c.vars.isEmpty then [] else (c.body.freeTvarsVia tvs).map (fun _ => []) ++ c.vars
   let closed := if typed then c.body.freeTvarsVia tvs else []
   -- (a constant that needs a property of a type, `IsDomain R`: a binder in force or a
@@ -1450,7 +1576,7 @@ def addClaim (c : Claim) : M Nat := do
     if transformsLarge V closedBody then
       fail E.finding (w!"the natural transformations between functors that start at a category of the vocabulary (the category of groups) " ++
         w!"are too many for a type of the vocabulary: let the functors start at a category of the article (Let $C$ be a category)")
-  let c := if typed then { c with body := closedBody, vars := closedVars } else c
+  let c := if typed then { c with body := closedBody, vars := closedVars } else { c with body := withoutSaid [] c.body }
   set { st with claims := st.claims ++ [c], closedKinds := st.closedKinds ++ closed }
   pure st.claims.length
 

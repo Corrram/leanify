@@ -11693,6 +11693,13 @@ name the places of the file as it is written. Write one such block in an article
 one is read where it stands, so the text before it does not know its notions, and the check
 says so.
 
+The running text may introduce the same notions in words that are not read. A term that the
+block defines (`facet`) has the meaning of the block in the whole article. So has a symbol, if
+the text names it with the words of the block: `The charge of $G$ is denoted by $q(G)$.` in the
+text and `For a graph $G$, the charge of $G$ is $q(G)\coloneqq …$.` in the block. If the words
+are others, nothing says that both symbols are the same. The statements with the symbol are then
+refused.
+
 ## Claims
 
 A result may bind one object and name an attribute of it in the same sentence.
@@ -11980,7 +11987,8 @@ every sentence in its `check.txt`:
 | `tests/NaturalLists` | the verbs of a second statement, letters in fonts, dots, long lists, the index of a name |
 | `tests/NaturalSequences` | sequences by their first values and a step |
 | `tests/NaturalDomains` | functions on a part of the line, ranges of the argument, multiples |
-| `tests/NaturalRanges`, `tests/NaturalIntervals` | ranges of letters, and intervals |
+| `tests/NaturalRanges` | ranges of letters |
+| `tests/NaturalIntervals` | formulas and phrases with two readings where another place of the text says which one is meant: intervals written as pairs, values of letters, notations with a letter of the text, notions of an appendix |
 | `tests/NaturalProofs` | assumptions, cases, contradictions and converses |
 
 Statements and their links:
@@ -12007,6 +12015,8 @@ Statements and their links:
 | `$f$ attains its maximum and its minimum on $[a,b]$.` | a statement for each |
 | `$2$ is the only even prime.` | `$2$ is an even prime`, and every even prime is equal to it |
 | `$x$ is the integer with $2x=4$.`, `If $H$ is the subgroup of $G$ of order $2$, …` | `$x$ is an integer with $2x=4$`, and every such integer is equal to `x`. A name of the vocabulary keeps its meaning (`the center of $G$`), and so does `the boundary of a cell of $K$`, which may mean several objects. A noun alone (`$n$ is the integer.`) and these words in a definition get a finding: write `a`, or `the only` |
+| `If $x$ is the integer with $x^2=4$ and $x>0$, …`, `If $e$ is the element of $G$ with $ex=x$ for all $x\in G$, …` | conditions that `and` joins, and a range behind them, belong to the words that say which object it is. After a comma, `or` or `but` they get a finding, as they may be statements of their own (`, and $x>0$` is one). A range that may belong to the words or to the whole statement gets a finding too: `$S$ is the set of integers less than $n$ for all $n\in A$.` |
+| `If $G$ is the cyclic group of order $n$, …`, `… the field with $4$ elements` | `a cyclic group of order $n$`: any two are isomorphic. `the simple group of order $60$` gets a finding, as every such group would have to be equal to `G`: write `a`. So does `the invertible matrix with $A^2=A$`, which gives no size |
 | `$2$ and $3$ are the prime numbers less than $5$.` | each of the two is one, and every prime number less than `5` is one of the two |
 | `$S$ is the set of positive integers.` | the two sets are equal. `$S$ is a set of positive integers.` says only that every element of `S` is a positive integer |
 | `(a) $a>0$; (b) $b>0$; and (c) $ab>0$.` | a statement for each label, behind the same front |
@@ -12132,6 +12142,7 @@ Conditions and the objects of `Let`:
 | `If $x=0$ or $y=0$, we have $xy=0$.` | `If $x=0$ or $y=0$, then $xy=0$.` |
 | `Let $a<b<c$.`, `Let $x\neq y$ be real numbers.` | `Let $a$, $b$ and $c$ be real numbers with $a<b<c$.`, and so on. Beside a type of the article (`Let $K$ be an ordered field.`) the first has to say what the letters are |
 | `Let $a$ and $b$ be real.`, `Let $m$ and $n$ be odd.` | `Let $a$ and $b$ be real numbers.`, `Let $m$ and $n$ be odd integers.` |
+| `Let $C>0$ be a constant.`, `There is an absolute constant $C$ such that …`, `for some constants $a,b>0$`, `…, where $c$ is a constant.` (also `fixed`, `universal`, `numerical`; `Let $t>0$ be a parameter.`) | a real number: `Let $C>0$ be a real number.`, and so on. `a constant function` is about functions, and so is `$f$ is constant` |
 | `If $x$ is a real number and $x>1$, then …`, `If $f\colon X\to Y$ is injective, then …`, `If $n$ is odd, then …`, where nothing has introduced the letter | `Let $x$ be a real number.`, and the rest of the condition. `Let $n$ be odd.` is about an odd integer |
 | `If a real number $x$ is positive, then …`, `If two integers $a$ and $b$ are odd, then …`, `Suppose that a real number $x$ satisfies $x>1$.` | the object first (`Let $x$ be a real number.`), and what is said of it. The statement is about every such object |
 | `If $U\subseteq X$ is open and $V\subseteq X$ is open, then …`, `Suppose that $x,y\in G$ are central.` | the memberships, and what is said of the letters |
@@ -12235,7 +12246,7 @@ Definitions:
 | `Let $H_n$ denote the $n$-th harmonic number, i.e., $H_n=\sum_{k=1}^n\frac1k$.`, `Let $n$ be a positive integer. The height of $n$ is $h(n)=2n$.` | the formula defines the symbol. The words are its name. In a result `H_n` is one object, with the `n` of the sentence that names it: `$H_n>0$ for every integer $n\ge1$` gets a finding there. Define it for every `n` in the text before the result (`We write $H_n$ for …`) |
 | `Then $m\ge4$, where $m$ denotes the smallest positive integer $k$ with $k^2>10$.`, `Then $4\in S$, where $S$ is the set of all integers $k$ with $k^2>10$.` in the statement of a result or in a proof | the definition first: `Let $m$ be the smallest positive integer $k$ with $k^2>10$.` The letter is new |
 | `the number of all primes $p$ with $p<10$`, `the number of integers $k$ that satisfy $0<k<5$` | `the number of primes $p$ with $p<10$`, `the number of integers $k$ with $0<k<5$` |
-| `Given an integer $n\ge1$, let $m_n$ be the smallest …` | `For an integer $n\ge1$, let $m_n$ be the smallest …`, a number for each `n` |
+| `Given an integer $n\ge1$, let $m_n$ be the smallest …`, `For $t>0$, let $A_t$ be the set of all …` | `For an integer $n\ge1$, let $m_n$ be the smallest …`, a number for each `n`, a set for each `t` |
 | `Let $f\colon A\to B$ be a sub-additive function.` for a word that the article defines | `Let $f\colon A\to B$ be a function.`, and `$f$ is a sub-additive function` |
 
 These are refused:
@@ -12332,6 +12343,7 @@ These are refused:
 | `$f$ is positive and decreasing on $(0,\infty)$`, `$f$ is neither increasing nor decreasing on $[-1,1]$`, `$f$ is continuous and differentiable at $0$` | each of the two on this set, or at this point |
 | `Let $f\colon\mathbb{R}\to\mathbb{R}$ be positive, continuous and decreasing on $[1,\infty)$.`, `a function that is continuous and positive on $[0,1]$` | the same |
 | `$f$ is positive on $[0,1]$ and decreasing on $[1,2]$` | each word with its own range |
+| `$f$ is continuous but not differentiable at $0$` (`and not`) | the point is about the denied word alone: `$f$ is continuous, and $f$ is not differentiable at $0$.` |
 
 These are refused:
 
@@ -12673,7 +12685,8 @@ symbol or the word is refused, and the finding quotes the sentence that is not r
 
 A sentence that says the usual meaning (`Here $\pi$ is the circle number.`), one that recalls what a
 symbol is (`Recall that $q$ is …`) and one that only uses it (`The area is $\pi r^2$.`) change
-nothing. What a result or its proof says counts there.
+nothing. What a result or its proof says counts there. The notions of an
+[appendix](#notions-in-an-appendix) keep their meaning if the sentence has the words of the appendix.
 
 A convention about all objects of a kind is never applied to the results. After `Throughout, all
 groups are finite.`, `Unless otherwise stated, groups are finite.` or `We only consider finite
@@ -12867,15 +12880,16 @@ of the list. The proof of the result knows the letters of the items that a singl
 
 **Terms of a sequence.** After `Let $(a_n)$ be a sequence of real numbers.`, the words `Let
 $a_0\le1$.` and `…, and let $a_0=1$.` state a condition on the sequence: `Suppose that $a_0\le1$.`
-So it is with the terms of a list (`$x_1$` and `$x_n$` after `Let $x_1,\ldots,x_n$ be real numbers.`), and
-with `$a_k$` where `k` is in force. `Let $x_n\in[0,1]$.` is refused: write `Suppose that $x_n\in[0,1]$.` A
-name that is no term introduces a letter: `$a_0$` beside `$(a_n)_{n\ge1}$`, or `Let $a_0$ be a real number.`
+So it is with the terms of a list (`Let $x_n\in[0,1]$.` after `Let $x_1,\ldots,x_n$ be real numbers.`), and
+with `$a_k$` where `k` is in force. `Let $a_0$ be a real number.` is refused there: a term is no new letter.
+A name that is no term introduces a letter, as `$a_0$` beside `$(a_n)_{n\ge1}$`.
 
 **A number and a sequence with one letter.** In `Let $x>0$. Let $(x_n)$ be a sequence of real numbers
 with $x_n\to x$.`, the number `x` and the sequence `(x_n)` are two objects. The second sentence
 introduces the sequence, and `$x>0$` still holds. In the same way, `For every real number $x$ we have …`
 introduces a new number: what was assumed of the older number ends for this sentence, and what was
-assumed of the sequence (`$x_n>0$ for all $n$`) does not.
+assumed of the sequence (`$x_n>0$ for all $n$`, `$x_0>0$`) does not. That ends when a sentence
+introduces the sequence `$(x_n)$` or the list `$x_1,\ldots,x_n$` again.
 
 A list `$x_1,\ldots,x_n$` has no number `$x$` beside it. In a comparison, `$x$` alone is refused, and so are
 `$2x\le1$` of a list and `$2a\le1$` of a sequence without a number `$a$`: write the relation of the terms
@@ -13190,6 +13204,7 @@ place. `tests/Arguments/article.tex` uses each form.
 | `Fix $a>0$, $b\in A$ and $c$.` | each of them fixed, as `Fix $a>0$.` |
 | a second `Assume that $y>x$.` | one more hypothesis: assumptions add up. Each can end on its own. A second assumption that excludes the first one begins another case (below) |
 | `Let $x<0$.` about an `x` that is there, after `Suppose that $x\ge0$. …` | another case, if the condition stands in the place of the one before it: a bound in the place of a bound, a set in the place of a set, and any condition after `now`, `next` or `on the other hand`. After an assumption of another sort (`Suppose that $n$ is even. …. Let $n>2$.`) the words do not say whether it still holds: write `Suppose, in addition, that $n>2$.` or `Suppose now that $n>2$.` A condition on other letters is added |
+| `Let $n=1$.`, `Let $a=2b$.` about letters that are there | an assumption, as `Suppose that $n=1$.` The next case ends it: `Let $n=1$. …. Let $n>1$. …`, `Let $n=1$. …. Suppose now that $n>1$. …` |
 | `Assume further that $y>0$.` (`moreover`, `furthermore`, `in addition`, `also`) | one more hypothesis, which belongs to the assumption before it: the two end together |
 | `Assume now that $x<0$.` (`next`, `instead`, `conversely`, `otherwise`, `secondly`, `finally`, `on the other hand`) | another case: the hypothesis takes the place of the latest assumption (with what `further` added to it). `Assume first that …` is an assumption like any other, which the next case replaces |
 | `Without loss of generality, assume that $y\le x$.`, `We may assume that …`, `We can assume …` | an assumption like any other. That it costs nothing is not a sentence of the proof: the result has to follow, in Lean, from the steps made under it |
