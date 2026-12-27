@@ -1325,6 +1325,8 @@ structure Turn where
   /-- The sentence has a word such as `suppose`. A condition that it states without one belongs to the object that it introduces (`Let $c>0$ be such
   that …`): no assumption either. -/
   assumes : Bool := false
+  /-- `Hence …`, `Therefore …`, `It follows that …`, `This shows that …`: the sentence draws a conclusion from those before it. -/
+  concludes : Bool := false
   deriving Repr, Inhabited, Lean.ToExpr
 
 /-- The letters that a binder names, as far as its formulas show them: those that it binds, and those of its bounds, domains and conditions. -/
@@ -5232,8 +5234,8 @@ def furtherVerbs : List Codes := [w!"is", w!"has", w!"contains", w!"divides", w!
   w!"satisfies", w!"equals", w!"does"]
 
 /-- `the integer $x$ is positive`: what the words before a formula and its verb say of it (`nounClause`), and the clause from the formula on. The formula is a letter
-with its indices, or any value of an integer (`the integer $2k$ is even`) or of the operator that the words name (`the determinant $\det A$`). The names of operations
-and values (`the sum $a+b$`, `the length $x$`) are left to the other wordings of the sentence. -/
+with its indices, for an integer also with a bound (`the integer $a>m$ is even`), or any value of an integer (`the integer $2k$ is even`) or of the operator that the
+words name (`the determinant $\det A$`). The names of operations and values (`the sum $a+b$`, `the length $x$`) are left to the other wordings of the sentence. -/
 def nounSubject (cs : List Chunk) : Option (List Clause × List Chunk) := do
   let stops := [w!"that", w!"which", w!"such", w!"whose", w!"than", w!"only", w!"same", w!"other", w!"following", w!"be", w!"has", w!"have", w!"contains",
     w!"satisfies", w!"lies", w!"belongs", w!"does", w!"over", w!"under", w!"into", w!"onto"]
@@ -5251,6 +5253,7 @@ def nounSubject (cs : List Chunk) : Option (List Clause × List Chunk) := do
   let integer : Bool := match ws with | [.w w] => w == w!"integer" | _ => false
   let fits : Bool := match m with
     | .id _ | .sub (.id _) _ | .sup (.id _) _ => true
+    | .chain (.id _) [_] | .chain (.sub (.id _) _) [_] => integer
     | .chain _ (_ :: _) | .conj _ => false
     | _ => integer || said.isEmpty
   if !fits then none
@@ -9701,9 +9704,17 @@ where
         some (.claims topic [] cs))
   /-- `CLAUSES`, or `WORDS, so CLAUSES`, where the reading leaves the words out (`Topic.words`). `front`: behind a binder. -/
   claimsAfter (topic : Topic) (cs : List Chunk) (front : Bool := false) : Option (Topic × List CClause) :=
-    match clauses 24 cs [] with
-    | some cls => some (topic, cls)
-    | none => if topic != .none then none else (descSo cs front >>= fun r => clauses 24 r []).map (Topic.words, ·)
+    let described : Option (Topic × List CClause) :=
+      if topic != .none then none else (descSo cs front >>= fun r => clauses 24 r []).map (Topic.words, ·)
+    -- (`The number $c$ is the distance from $b$ to $1$, so …`: a noun that says nothing, and words that no form of a clause reads)
+    let first : Bool := match nounSubject cs with
+      | some (said, _) => said.isEmpty && (clause2Core cs).isNone
+      | none => false
+    match (if first then described else none) with
+    | some res => some res
+    | none => match clauses 24 cs [] with
+      | some cls => some (topic, cls)
+      | none => described
   /-- `and $s\coloneqq e$` after a binder: definitions made with the sentence's binders. -/
   binderDefs : Nat → List Chunk → List MT → List MT × List Chunk
     | 0, cs, acc => (acc.reverse, cs)

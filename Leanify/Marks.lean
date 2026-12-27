@@ -778,7 +778,10 @@ def Telling.names (t : Telling) : List (Codes × Option Codes × Bool) :=
   let isOrder (e : PTok) : Bool := isBound e.tok
   match splitTop saysOf t.formula with
   -- (`We write $(x,y)$ for the inner product of $x$ and $y$.`)
-  | none => namesOfList (if t.lasting then t.formula else strip t.formula)
+  -- (but `Define $(a_n)$ by …`: a sequence)
+  | none =>
+    let inner := namesOfList (strip t.formula)
+    if t.lasting && !(inner.length == 1 && inner.all fun x => x.2.1.isSome) then namesOfList t.formula else inner
   | some (l, e, r) =>
     let own := namesOfList (strip l)
     if own.isEmpty && isOrder e then namesOfList (match splitTop saysOf r with | some (m, _, _) => strip m | none => strip r) else

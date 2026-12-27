@@ -531,17 +531,32 @@ def rootsOf (d : Doc) (texts : Array (List Char)) : List (Nat × Nat) := Id.run 
           (t.take 4 == "Let ".toList || t.take 4 == "Fix ".toList ||
             (String.ofList t).contains "let $") && bindsSym t m
         let gives (t : List Char) : Bool := definesSym t m || binding t
-        let defining := (List.range s).filter fun r => unread r && gives texts[r]! && gives (unquoted texts[r]!)
+        -- (what a result says of a letter holds in this result and in its proof; a definition with `\coloneqq` holds everywhere)
+        let envOf (r : Nat) : Nat := (S[r]!).1.env
+        let holds (r : Nat) : Bool :=
+          let (rc, _, _) := S[r]!
+          rc.env == ctx.env || definesSym texts[r]! m || match rc.kind with
+            | .text => true
+            | .result n => n == w!"definition" || (ctx.kind == .proof && !ctx.proves.isEmpty && rc.key == ctx.proves)
+            | .proof => false
+        let defining := (List.range s).filter fun r => unread r && holds r && gives texts[r]! && gives (unquoted texts[r]!)
         let statement := if ctx.kind == .proof && !ctx.proves.isEmpty then
             (List.range s).filter fun r =>
               let (rc, _, _) := S[r]!
               (match rc.kind with | .result _ => true | _ => false) && rc.key == ctx.proves &&
                 unread r && mentions texts[r]! m
           else []
+        -- (`Let $f$ be a real function. Let $f(\pi)=1$. Then $f(2)=1$.`: a sentence of the same result that is not read says something of a letter which the
+        -- sentences before it introduce)
+        let same (r : Nat) : Bool := match O[r]? with
+          | some (.failed e') => e'.code == E.undefined && e'.detail == e.detail
+          | _ => false
+        let beside := (List.range s).filter fun r => unread r && envOf r == ctx.env && !same r && mentions texts[r]! m &&
+          (List.range r).any fun t => !unread t && (envOf t == ctx.env || (S[t]!).1.kind == .text) && mentions texts[t]! m
         -- the latest definition, or the first sentence of the statement that names it
-        match defining.max?, statement.min? with
-        | some r, _ | none, some r => acc := acc ++ [(s, r)]
-        | none, none => pure ()
+        match defining.max?, statement.min?, beside.max? with
+        | some r, _, _ | none, some r, _ | none, none, some r => acc := acc ++ [(s, r)]
+        | none, none, none => pure ()
   return acc
 
 /-- For every undefined symbol, the sentences (in order) that fail because of it,

@@ -628,6 +628,8 @@ partial def Tm.strength (cs gs : PrintNames) (t : Tm) : Nat :=
       | "-", _ => if args.length != cs.own i then 10 else if args.length == 1 then 9 else 6
       | _, _ => named cs i args.length
     | (.glob i, args) | (.globAt i _, args) => named gs i args.length
+    -- (`(\partial^{(1,0)}f(x,y))^{2}`)
+    | (.the _ (.app (.app (.prim (.partialMulti _)) _) _), _) => 9
     | _ => 10
   | .const i | .constAt i _ => named cs i 0
   | .glob i | .globAt i _ => named gs i 0
@@ -998,7 +1000,7 @@ partial def Tm.texCore (cs gs : PrintNames) (ls : List String) (t : Tm) : String
     let z := gs.var ls.length
     let v := gs.var (ls.length + 1)
     "\\tfrac{\\mathrm{d}}{\\mathrm{d}" ++ v ++ "}" ++ derived body (v :: z :: ls) ++
-      "\\big|_{" ++ v ++ "=" ++ x.texCore cs gs (z :: ls) ++ "}^{" ++ (Tm.app dom (.loc 0)).texCore cs gs (v :: z :: ls) ++ "}"
+      "\\big|_{" ++ v ++ "=" ++ x.texCore cs gs (z :: ls) ++ "}^{" ++ (Tm.app (Tm.shift 1 0 dom) (.loc 0)).texCore cs gs (v :: z :: ls) ++ "}"
   | .the .. => described t
 where
   /-- `the x with P(x)`, `\iota x\in T.\ P(x)`. -/
