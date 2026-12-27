@@ -11474,11 +11474,14 @@ unavailable as a delimiter.
     `Let $f(b)=cb$.` get a finding. Use another letter.
 13. **Overloading needs disjoint domains.** A family defined again on a further
     parameter domain (`\kappa_w` for `w\in[\frac12,1)`, later `\kappa_b` for
-    `b\in(0,\frac12)`) is one family on the union. Its well-definedness asks
-    that the two definitions agree where the domains overlap, which is the paper's "no
-    confusion can arise". On the same domain, another formula is a second definition
-    and gets a finding (`symbol defined twice`): after `Let $a_n=n$ for $n\ge0$.`, so does
-    `Let $a_n=n+1$ for $n\ge0$.`. Use another letter. Each result may define its own `a_n`.
+    `b\in(0,\frac12)`) is one family on the union, which is the paper's "no
+    confusion can arise". The conditions have to show that the two domains have nothing in
+    common, or an end point only (`[0,\frac12]` and `[\frac12,1]`), where the well-definedness
+    asks that the two definitions agree. Otherwise the symbol is defined twice, which is a
+    finding: `Let $a_n=n$ for $n\ge1$.` and later `Let $a_n=n^2$ for $n\ge5$.` It is one too
+    where `$a_n$` is a number defined with a variable `n` (`Let $n$ be a positive integer and
+    let $a_n=n^2$.`) and also a term of a family. Use another letter. Each result may define
+    its own `a_n`.
 
 ## Definitions
 
@@ -11514,8 +11517,8 @@ unavailable as a delimiter.
 | a family with two subscripts | `For $r\in[0,1]$ and $g\in[-r,r]$, set $C_{r,g}\coloneqq(1-r)\Pi+\frac{r+g}2M+\frac{r-g}2W$.` (the subscripts are the binder's variables, all of them and in its order; then `C_{r,r}`, `C_{r,-r}`) |
 | a set for every value of a parameter | `For a positive integer $d$, let $\mathcal{S}_d$ denote the set of positive definite $d\times d$ matrices.` (the objects that the plural noun phrase describes, for each `d`; then `Let $A\in\mathcal{S}_d$.`, `$A^{-1}\in\mathcal{S}_d$`) |
 | a recursive definition | `For $n\in\mathbb{N}$, set \[b_n\coloneqq\begin{cases}1&\text{if }n=0,\\ n\,b_{n-1}&\text{otherwise.}\end{cases}\]`, also of a function (`f(n)\coloneqq\begin{cases}…f(n-1)…\end{cases}`) and of a family with several subscripts (`w_{n,p}\coloneqq\begin{cases}1&\text{if }n=0,\\ p^n+\sum_{j=1}^{n-1}\binom{n}{j}p^{n-j}(1-p)^j\max_{j\le m\le n-1}w_{m,p}&\text{otherwise}\end{cases}`) (the right-hand side may use the symbol that it defines. The symbol is then the one function that satisfies the equation at every point of its domain; that exactly one such function exists is the definedness of the definition, to be proved as the recursion theorem is. The right-hand side is read as it stands: `b_{n-1}` asks that `n-1` lies in the domain wherever its case applies. The arguments and the values of a recursive definition are numbers) |
-| a sequence with first values and a step | `Let $a_0\coloneqq 1$. For every integer $n\ge1$, set $a_n\coloneqq 2a_{n-1}+1$.`, `Let $a_0=1$ and $a_n=2a_{n-1}$ for $n\ge1$.`, `For $k\ge1$ we put $a_k=2a_{k-1}$, and $a_0=5$.` (the values given under the sequence's letter with a numeral, `a_0`, `a_1`, belong to the sequence when its step uses the sequence itself: its domain is the stated one together with these indices, so `a_{n-1}` at `n=1` is `a_0`. In one sentence they belong to it also beside a formula, `Let $a_0=5$ and $a_n=\frac1n$ for $n\ge1$.` An index that has a first value and also lies in the domain of the step must get the same value from both. A step that asks for a value that nothing gives, as `Let $a_0=1$. For $n\ge2$ let $a_n=2a_{n-1}$.` does for `a_1`, is a finding that names it) |
-| the index of a sequence in later claims | `Let $a_n=\frac1n$ for $n\ge1$. Then $a_n<2$. Moreover, $n^2\ge0$ for all $n\ge0$.` (the range belongs to the definition. A claim about the terms is for every index at which they exist, the first values included: `$a_n=2a_{n-1}$` is for the indices from 1 on if the first value is `a_0`. A range of the claim itself counts as it is written. If two definitions give the letter different ranges, a claim that names neither sequence says which numbers it means) |
+| a sequence with first values and a step | `Let $a_0\coloneqq 1$. For every integer $n\ge1$, set $a_n\coloneqq 2a_{n-1}+1$.`, `Let $a_0=1$ and $a_n=2a_{n-1}$ for $n\ge1$.`, `For $k\ge1$ we put $a_k=2a_{k-1}$, and $a_0=5$.` (the values given under the sequence's letter with a numeral, `a_0`, `a_1`, belong to the sequence when its step uses the sequence itself: its domain is the stated one together with these indices, so `a_{n-1}` at `n=1` is `a_0`. In one sentence they belong to it also beside a formula, `Let $a_0=5$ and $a_n=\frac1n$ for $n\ge1$.` A value of an earlier sentence at an index at which the formula gives one too is a finding, as `Let $a_1=5$.` is before this sentence. An index that has a first value and also lies in the domain of the step must get the same value from both. A step that asks for a value that nothing gives, as `Let $a_0=1$. For $n\ge2$ let $a_n=2a_{n-1}$.` does for `a_1`, is a finding that names it) |
+| the index of a sequence in later claims | `Let $a_n=\frac1n$ for $n\ge1$. Then $a_n<2$. Moreover, $n^2\ge0$ for all $n\ge0$.` (the range belongs to the definition. A claim about the terms is for every index at which they exist, the first values included: `$a_n=2a_{n-1}$` is for the indices from 1 on if the first value is `a_0`. A range of the claim itself counts as it is written. If two definitions give the letter different ranges, a claim that names neither sequence says which numbers it means. An assumption that says what its index ranges over is about all of these numbers: `Let $c_n=n$ for $n\ge0$. Let $(a_n)$ be a sequence of real numbers. Suppose that $a_{n+1}=2a_n$ for $n\ge0$.`) |
 | a term of a sequence in an assumption | `For $n\ge1$ let $a_n=\frac1n$. Suppose that $a_n>\frac12$.`, `Let $a_2\ge\frac12$.` (a condition on the term, never a new letter `a_n`) |
 | a range behind several definitions | `Let $a_n=n$ and $b_n=2^n$ for $n\ge5$.` (the range of both, which need it), `Let $a(v)=\frac1{1-v}$ and $b(v)=\frac1v$ for $0<v<1$.` (of both: the first formula has no value for some numbers, so it needs a range too), `Let $w(s)=s+1$, and $g(s)=s^2$ for $s\ge5$.`, `Let $w(s)=s+1$, $g(s)=s^2$ for $s\ge5$, and $m(v)=v+2$.` (of `g` alone, behind which it stands). `Let $w(s)=s+1$ and $g(s)=s^2$ for $s\ge5$.` has two meanings: write `For $s\ge5$ let $w(s)=s+1$ and $g(s)=s^2$.` for both, or `Let $w(s)=s+1$ and let $g(s)=s^2$ for $s\ge5$.` for `g` alone |
 | class of the vocabulary | `Let $\mathcal{X}$ denote the class of NOUNS.`, `We denote by $\mathcal{X}$ the set of NOUNS.` |
@@ -12933,6 +12936,8 @@ what a `Suppose` between them assumes. A statement ends what a bound alone says 
 | `Let $x$ be an integer. Then …. Let $x>5$. Then …` | `x` is still an integer: a bound does not say what a letter is |
 | `Let $x$ be an integer. Then …. Let $x\in[0,1]$. Then …` | the second `Let` introduces `x` anew. So does a noun (`Let $x$ be a real number.`) |
 | `Let $k$ be an integer with $n=2k$. Then …. Let $k$ be an integer with $n=3k$. Then …` | the second `Let` introduces `k` anew, and `$n=2k$` ends. So it is with `Let $x\in[0,a]$.` and `Let $x\in[-1,a+1]$.` |
+| `Let $a_n=n$ for $n\ge1$. Then …. Let $(a_n)$ be a sequence of real numbers. Then …` | the second `Let` introduces another sequence, and the definition ends there. An assumption in front of it is still about the defined sequence |
+| `Let $f(x)=x^2$. Suppose that $f$ is a continuous function.` | refused: with a noun these words introduce another `f`. Write `Suppose that $f$ is continuous.` |
 | `Let $x$ and $y$ be positive real numbers with $x<y$. Then …. Let $x$ be a real number with $x>y$. Then …` | `x` is new. The second `Let` names `y`, so `y` is the number from before: positive, and greater than the earlier `x` |
 
 Where a noun of the second sentence cannot be a condition on the letter, and no statement stands
