@@ -33,6 +33,10 @@ to prove):
 * a function on the whole of its type is written without the type, and one of
   several variables at once: `(z,s)\mapsto z\,s`. The arguments of a definition keep
   their types;
+* a derivative is written with its point, `\tfrac{\mathrm{d}}{\mathrm{d}t}f(t)\big|_{t=x}`. One that is taken within a set
+  has the condition of the set above the bar: `f'(0)` of a function on `[0,1]`, the derivative from the right, is
+  `\tfrac{\mathrm{d}}{\mathrm{d}t}f(t)\big|_{t=0}^{0\le t\land t\le 1}`;
+* `\iota x\in \mathbb{R}.\ P(x)` is the number `x` with `P(x)`, for a value that has no notation of its own;
 * a conclusion that is a long conjunction of equations has one equation to a line,
   after the binders and hypotheses (`\begin{array}{l}`);
 * `A\Rightarrow (B\Rightarrow C)` is written `A\land B\Rightarrow C`, since a row of arrows

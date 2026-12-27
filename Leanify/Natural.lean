@@ -897,6 +897,23 @@ def cutClause (b : Items) : Option (Items × List Codes × Items) := do
   let p ← at' i
   some (b.take i, p, dropComma (b.drop (i + p.length)))
 
+/-- `If $x>1$, then $x^2>1$, a contradiction, so $x\le1$.`: the contradiction, and what follows from it as a sentence of its own. The condition is refuted, and what
+stands behind the contradiction is not said under it. -/
+def absurdStep (is : Items) : Step :=
+  let drawn := drawnLinks ++ [ph!", that is"]
+  -- (a comma, or a display, which has its comma inside)
+  let commaAt (j : Nat) : Bool := match (is[j]? : Option Item) with
+    | some (.mt ts) => ts.head?.any fun t => match t.tok with | .begin _ => true | _ => false
+    | some i => i.key == [44]
+    | none => false
+  ((List.range is.length).findSome? fun i => do
+    if !Grammar.contradictionEnds.any (fun ws => ws.length < i && starts ws (is.drop (i - ws.length)) && commaAt (i - ws.length - 1)) then none
+    let link ← (consequences ++ drawn).find? (starts · (is.drop i))
+    let r := dropComma (is.drop (i + link.length))
+    -- (`…, a contradiction, and if $x\le1$, then …`: another case)
+    if !startsClause r || r.head?.any (·.key == w!"if") then none
+    some [is.take i, if drawn.contains link then say (posOf is) [w!"hence", [44]] ++ r else r] : Option (List Items)).toList
+
 /-- `A and for every NP, B`, `A, for every NP we have B`: the quantifier phrase opens a statement of its own (`r`: the words after
 `for every`), and is not one at the end of `A`. -/
 def opensStatement (a r : Items) : Bool :=
@@ -6340,7 +6357,7 @@ def orderStep (c : Ctx) (is : Items) : Step := (do
   some [say p ph!"let" ++ subjectOf p (news.map (·.1)) ++ say p ph!"be real numbers with" ++ [.mt ts]] : Option (List Items)).toList
 
 /-- The clauses of a condition with the subject of each as letters: `$x\in A$ is P` says `$x\in A$` and `$x$ is P`, and `$x\in A$ and $y\in B$ are P`,
-`$x,y\in A$ are P` say it of both. -/
+`$x,y\in A$ are P` say it of both. `The integer $a>m$ is P` says `$a>m$` and `the integer $a$ is P`. -/
 def splitSubjects (is : Items) : Option Items :=
   let verbs : List Codes := [w!"is", w!"are"]
   let rec go : Nat → Items → Items → Bool → Items × Bool
@@ -6361,7 +6378,11 @@ def splitSubjects (is : Items) : Option Items :=
             if (v0 == w!"are") != (ns.length ≥ 2) then go f r (i :: acc) ch else
             -- (`and` between the conditions)
             let front := (objs.map fun t => [Item.mt t]).intersperse (say i.pos ph!"and")
-            go f v ((front.flatten ++ say i.pos ph!"and" ++ subjectOf i.pos ns).reverse ++ acc) true
+            -- (`the integer $a>m$ is even`: the noun goes with the letter)
+            let (noun, acc) : Items × Items := match acc with
+              | n :: t :: before => if v0 == w!"is" && n.isIn [w!"integer"] && t.isIn [w!"the"] then ([t, n], before) else ([], acc)
+              | _ => ([], acc)
+            go f v ((front.flatten ++ say i.pos ph!"and" ++ noun ++ subjectOf i.pos ns).reverse ++ acc) true
           else go f r (i :: acc) ch
         | _ => go f r (i :: acc) ch)
       | _ => go f r (i :: acc) ch
@@ -7773,7 +7794,10 @@ def steps (c : Ctx) (toks : List PTok) : List (List (List PTok)) :=
   let is := items body
   let pos := posOf is
   let sentence (s : Items) : List PTok := flat s ++ [period pos]
-  let refuting : Step := if c.defining || !(c.inResult || c.inProof) then [] else contradictionStep c is
+  let refuted : Step := if c.defining || !(c.inResult || c.inProof) then [] else absurdStep is
+  let refuting : Step := if c.defining || !(c.inResult || c.inProof) then [] else match contradictionStep c is with
+    | [] => refuted
+    | v => v
   let known : Step :=
     if !refuting.isEmpty then refuting else
     -- (`Let $(a_n)$ be …, and let $L$ denote its limit.`: two sentences)
@@ -7791,7 +7815,7 @@ def steps (c : Ctx) (toks : List PTok) : List (List (List PTok)) :=
       claim is
     | _ => if c.inResult || c.inProof then claim is else []
   let known := if !refuting.isEmpty then known else phraseSteps c is ++ relativeStep is ++ apposedCondition c is ++ conditionList is ++ letterArticle is ++ (if defines is then [] else bareFront is) ++ known ++ subjectStep is
-  let known := match thatIsStep is with
+  let known := if !refuted.isEmpty then known else match thatIsStep is with
     | [] => if (unclearRestatement (c.defining || !(c.inResult || c.inProof)) toks).isSome then [] else restatedStep c is ++ known
     | v => v
   let whole (v : List Items) : Bool := !eitherWhole is || v.all eitherWhole

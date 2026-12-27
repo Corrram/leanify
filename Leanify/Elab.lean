@@ -233,6 +233,9 @@ structure Template where
   them; of a definition, a constant or another notation, without a kind (`prop`). Where such a letter means another object, the notation is not
   read (`Compile.withNotations`). -/
   owes : List BindInfo := []
+  /-- The conditions of the text on the letters of `owes`: the letter itself is `loc 0`, and the others are named (`Compile.aboutLetter`). A result that introduces
+  the letter anew says as much of it, or the notation is not read there (`Compile.anewEnough`). -/
+  says : List (Codes × List Tm) := []
   /-- The text had a letter with the name of the notation (`d` of `d(n)`) when it was declared: the letter does not hide the notation. -/
   over : Bool := false
   /-- A sentence has shown that the letters of `owes` are those that hold where the notation is used: `For every $a>0$, we have $s(1)>1$.` would say
@@ -243,6 +246,12 @@ structure Template where
   /-- The arguments that are functions (`f` of `We write $\mathcal{L}f$ for the Laplace transform of $f$.`): `\mathcal{L}f(s)` is a value of
   `\mathcal{L}f`, while `\lg f(x)` is the notation for `f(x)`. -/
   maps : List Nat := []
+  /-- The right side is a statement (`if $a<b$`, `for $a-b\in\mathbb{Z}$`, `Compile.statedBy`): a sign between two terms with this meaning is a
+  relation. With a number or a set as its meaning it is an operation, also where the sign is an arrow (`We write $a\to b$ for $\max\{b-a,0\}$.`). -/
+  states : Bool := false
+  /-- The sentences that are not read and that give the notation another meaning (`Let $s(n)=n^2$ for every wibble $n$.`): the result or proof where they
+  say it (`none`: from there on), and the finding for a sentence that uses the notation there (`Compile.endNotations`). -/
+  ended : List (Option Nat × Codes) := []
   deriving DecidableEq, Repr, Lean.ToExpr, Inhabited
 
 /-- A notation for a symbol between two terms (`We write $x\star y$ for $m(x,y)$.`, `We
@@ -261,8 +270,12 @@ structure SymMacro where
   on : Option Nat := none
   /-- `Template.owes`. -/
   owes : List BindInfo := []
+  /-- `Template.says`. -/
+  says : List (Codes × List Tm) := []
   /-- `Template.settled`. -/
   settled : Bool := false
+  /-- `Template.ended`. -/
+  ended : List (Option Nat × Codes) := []
   deriving Repr, Lean.ToExpr, Inhabited
 
 /-- A hypothesis of a result or a proof: `Assume that …`, or the heading of a case. -/
@@ -568,6 +581,9 @@ structure St where
   timesChained : Bool := false
   /-- The notations of the article for a symbol between two terms. -/
   symMacros : List SymMacro := []
+  /-- The letters that the sentence introduces anew and that a notation in it takes from the text (`Template.owes`): the letter, its kind, what the text says of
+  it, and the notation (`Compile.anewEnough`). -/
+  asNew : List (Codes × Ty × List Tm × Codes) := []
   /-- A finding about the sentence that is read, found before its reading began. -/
   pendingFinding : Option Codes := none
   /-- The letters the article declares to be integers (`Throughout, $p$ and $q$ denote
@@ -917,10 +933,12 @@ abbrev M := ExceptT Err (StateM St)
 
 def fail {α : Type} (code : Nat) (detail : Codes := []) : M α := throw ⟨code, detail⟩
 
-/-- The message about a symbol of the vocabulary that a sentence which is not read gives a meaning of its own. -/
+/-- The message about a symbol of the vocabulary that a sentence which is not read gives a meaning of its own. (`\ln` and `\log` are one function: a sentence
+about the one is a sentence about the other.) -/
 def OwnMeaning.message (o : OwnMeaning) : Codes :=
   w!"a sentence that is not read says what " ++ o.shown ++ w!" means in this article (`" ++ o.said ++
-    w!"`), so its usual meaning is not used here: say it in words that are read, or use another symbol"
+    (if o.key == w!"\\log" || o.key == w!"\\ln" then w!"`), so the usual meaning of $\\log$ and $\\ln$, two signs for one function, is not used here: "
+     else w!"`), so its usual meaning is not used here: ") ++ w!"say it in words that are read, or use another symbol"
 
 /-- A symbol or a notation of the vocabulary has its usual meaning where no sentence of the article gives it another one that is not read. The notations are
 named as in `Marks.headKeys`: `|x|`, `|A|` and `|v|` for bars around a number, a set and another object, `^{-1}` for the inverse of a function. -/
@@ -5402,12 +5420,22 @@ def wholeLineArgs (mem : Scope → Tm × Ty → MT → M Tm) (sc : Scope) (p : P
   if ds.isEmpty || (atPoint && nearPoint p && ds.all isOpenCond) || (limitFar p).any (fun below => ds.all fun d => holdsFar below (betaDeep 64 d)) then return
   fail E.stop (wholeLineText [shownPhrase p])
 
+/-- Whether a condition on the function `loc k` says that its values are integers: `$f\colon\mathbb{N}\to\mathbb{Z}$`, `a sequence of integers`. -/
+def integerValues : Nat → Tm → Bool
+  | k, .and p q => integerValues k p || integerValues k q
+  | k, .all _ p => integerValues (k + 1) p
+  | k, .imp _ p => integerValues k p
+  | k, .app (.prim .isInt) (.app (.loc i) _) | k, .app (.prim .isNat) (.app (.loc i) _) => i == k
+  | _, _ => false
+
 /-- Whether the text gives the number `t` as a real one, of which nothing says that it is an integer: a letter that it introduces as a real number
-(`realByText`), a value of a function of which it says no more, a fraction, `\pi`, and a sum, a difference or a product with such a number. -/
+(`realByText`), a value of a function whose values it does not call integers, a fraction, `\pi`, and a sum, a difference or a product with such a number. -/
 def realTerm (st : St) (sc : Scope) : Tm → Bool
   | .loc i => (sc[i]?).any fun (n, t) => t == .real && realByText st n
   | .app (.loc i) _ => (sc[i]?).any fun (n, t) => t == .fn .real .real &&
-      (st.envBinders.find? (·.name == n)).any (·.pred.isNone)
+      ((st.newBinders.reverse.find? (·.name == n)).orElse fun _ => st.envBinders.find? (·.name == n)).any fun b => match b.pred with
+        | some (.lam _ _ p) => !integerValues 0 p
+        | _ => true
   | .div _ _ => true
   | .add a b | .sub a b | .mul a b => realTerm st sc a || realTerm st sc b
   | .neg a | .abs a | .powNat a _ | .guard _ a => realTerm st sc a
@@ -5434,6 +5462,14 @@ def setOfOnly (n : Notion) (args : List (Tm × Ty)) : Option (Tm × Ty) :=
   if phraseWords n.name != [w!"unique", w!"member", w!"of"] then none else match args with
     | [(a, .fn t .prop)] => some (a, t)
     | _ => none
+
+/-- `$x$ is the unique member of $A$`, `the unique member of $A$ equals $x$`: an equation with the value that `valueOnDomain` gives these words says that `x` lies in `A` and
+that every member of `A` is equal to it. -/
+def isOnlyMember (x y : Tm × Ty) : Option Tm :=
+  let one (x y : Tm × Ty) : Option Tm := match y.1 with
+    | .guard (.ex t p) (.app _ a) => if x.2 == t && p == onlyMember t (shift 1 0 a) (.loc 0) then some (onlyMember t a x.1) else none
+    | _ => none
+  (one x y).orElse fun _ => one y x
 
 /-- The value that words of the vocabulary give a function that the text defines on a smaller set than the line: the image, the zeros and the fixed
 points of the function are those on its set, and other words are refused (`wholeLineArgs`). `none`: the function is one on the line. -/
@@ -5979,11 +6015,19 @@ def isWordName (n : Codes) : Bool :=
   let b := n.takeWhile (· != 95)
   1 < b.length && b.all fun c => (97 ≤ c && c ≤ 122) || (65 ≤ c && c ≤ 90)
 
+/-- The finding about a name that nothing introduces and that the sentence writes only in front of parentheses, `f` in `If $f(2x)=1$, then $f(4x)=2$.`: a
+function, or a letter with a factor behind it. -/
+def functionBefore (n : Codes) : Codes :=
+  let b := n.takeWhile (· != 95)
+  let name : Codes := if isWordName n then w!"\\operatorname{" ++ b ++ [125] ++ n.drop b.length else n
+  n ++ w!" is not defined: say before what function it is (Let $" ++ name ++ w!"\\colon\\mathbb{R}\\to\\mathbb{R}$ be a function.)" ++
+    (if n.length == 1 then w!", or, where $" ++ n ++ w!"(…)$ is a product, that $" ++ n ++ w!"$ is a number (Let $" ++ n ++ w!"$ be a real number.)" else [])
+
 /-- A letter that a condition uses and nothing introduces is a number (`St.makeNumber`). Not a name of several letters, and not a letter that the sentence
 writes only in front of parentheses, `f` in `If $f(2x)=1$, then $f(4x)=2$.`: these are functions, which the text has to introduce. -/
 def newNumber (v : Codes) : M Unit := do
   let base := v.takeWhile fun c => c != 95 && c != 39 && c != 94
-  if (← get).headOnly.contains base then fail E.finding (numberBefore v)
+  if (← get).headOnly.contains base then fail E.finding (functionBefore v)
   if isWordName v then fail E.undefined v
   modify (·.makeNumber v)
 
@@ -10903,6 +10947,10 @@ where
       let isOpen (d : MT) : Bool := match d with
         | .ival _ _ lopen ropen => lopen && ropen
         | .tuple [_, _] => true
+        -- (`Let $I$ be an open interval …`: what the text says of the letter, unless the sentence binds it again)
+        | .id s => (sc.filter (·.1 == s)).length ≤ 1 && (st.envBinders.reverse.find? (·.name == s)).any fun b => match b.pred with
+          | some (.lam _ _ p) => (Tm.conjuncts p).contains (.app (.prim (.setProp .isOpen)) (.loc 0))
+          | _ => false
         | _ => false
       let doms := st.sigDoms.filter fun (e, h, d, _) => (e == st.curEnv || st.curProved == some e) && (openNames 64 [] b).contains h && (lookupLocal sc h).isSome && !isOpen d
       let ds ← withLetters sc (doms.flatMap fun (_, _, d, _) => openNames 64 [] d) do

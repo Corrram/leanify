@@ -5234,8 +5234,8 @@ def furtherVerbs : List Codes := [w!"is", w!"has", w!"contains", w!"divides", w!
   w!"satisfies", w!"equals", w!"does"]
 
 /-- `the integer $x$ is positive`: what the words before a formula and its verb say of it (`nounClause`), and the clause from the formula on. The formula is a letter
-with its indices, for an integer also with a bound (`the integer $a>m$ is even`), or any value of an integer (`the integer $2k$ is even`) or of the operator that the
-words name (`the determinant $\det A$`). The names of operations and values (`the sum $a+b$`, `the length $x$`) are left to the other wordings of the sentence. -/
+with its indices, or any value of an integer (`the integer $2k$ is even`) or of the operator that the words name (`the determinant $\det A$`). The names of operations
+and values (`the sum $a+b$`, `the length $x$`) are left to the other wordings of the sentence. -/
 def nounSubject (cs : List Chunk) : Option (List Clause × List Chunk) := do
   let stops := [w!"that", w!"which", w!"such", w!"whose", w!"than", w!"only", w!"same", w!"other", w!"following", w!"be", w!"has", w!"have", w!"contains",
     w!"satisfies", w!"lies", w!"belongs", w!"does", w!"over", w!"under", w!"into", w!"onto"]
@@ -5253,7 +5253,6 @@ def nounSubject (cs : List Chunk) : Option (List Clause × List Chunk) := do
   let integer : Bool := match ws with | [.w w] => w == w!"integer" | _ => false
   let fits : Bool := match m with
     | .id _ | .sub (.id _) _ | .sup (.id _) _ => true
-    | .chain (.id _) [_] | .chain (.sub (.id _) _) [_] => integer
     | .chain _ (_ :: _) | .conj _ => false
     | _ => integer || said.isEmpty
   if !fits then none
@@ -8961,6 +8960,14 @@ def contradictionSent (cs : List Chunk) : Option Sent := do
       [w!"the", w!"hypothesis"]] r).getD r
     if isEnd r then some (.contradiction []) else none
 
+/-- The words at the end of a sentence, behind a comma, that say that it is a contradiction: `a contradiction`, `which is absurd`, `contradicting our assumption`. -/
+def contradictionEnds : List (List Codes) :=
+  let ofAssumption : List (List Codes) := [[w!"contradicting"], [w!"which", w!"contradicts"], [w!"a", w!"contradiction", w!"to"]].flatMap fun p =>
+    [[w!"our", w!"assumption"], [w!"the", w!"assumption"], [w!"our", w!"hypothesis"], [w!"the", w!"hypothesis"]].map (p ++ ·)
+  [[w!"a", w!"contradiction"], [w!"which", w!"is", w!"a", w!"contradiction"],
+    [w!"which", w!"is", w!"absurd"], [w!"which", w!"is", w!"impossible"], [w!"which", w!"is", w!"not", w!"possible"],
+    [w!"which", w!"cannot", w!"happen"], [w!"which", w!"cannot", w!"occur"], [w!"which", w!"cannot", w!"be"]] ++ ofAssumption
+
 /-- The sentence without a final `, a contradiction.` (`, which is a contradiction.`, `,
 which is absurd.`, `, which is impossible.`, `, which cannot happen.`, `, contradicting our assumption.`), if it ends so. -/
 def stripContradiction (cs : List Chunk) : Option (List Chunk) :=
@@ -8973,11 +8980,7 @@ def stripContradiction (cs : List Chunk) : Option (List Chunk) :=
       | some [.p 46] => some (cs.take (cs.length - n) ++ [.p 46])
       | _ => none
     | _ => none
-  let ofAssumption : List (List Codes) := [[w!"contradicting"], [w!"which", w!"contradicts"], [w!"a", w!"contradiction", w!"to"]].flatMap fun p =>
-    [[w!"our", w!"assumption"], [w!"the", w!"assumption"], [w!"our", w!"hypothesis"], [w!"the", w!"hypothesis"]].map (p ++ ·)
-  ([[w!"a", w!"contradiction"], [w!"which", w!"is", w!"a", w!"contradiction"],
-    [w!"which", w!"is", w!"absurd"], [w!"which", w!"is", w!"impossible"], [w!"which", w!"is", w!"not", w!"possible"],
-    [w!"which", w!"cannot", w!"happen"], [w!"which", w!"cannot", w!"occur"], [w!"which", w!"cannot", w!"be"]] ++ ofAssumption).findSome? strip
+  contradictionEnds.findSome? strip
 
 /-- The heading of a case, after `\item`: `\emph{$x\ge0$.}`, `\emph{Case 1: $x\ge0$ and
 $y<0$.}`, `\emph{Case (b): $n$ is even.}` -/
