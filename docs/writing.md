@@ -13061,6 +13061,7 @@ names `$\varepsilon$` has the condition `$\varepsilon>0$`. The words do not say 
 | `If, in addition, $\varepsilon<1$, then $a<b+1$.` | the statement with all three conditions |
 | `Moreover, $a<b+2\varepsilon$.` | refused: repeat the whole condition (`If $a<b$ and $\varepsilon>0$, then …`), or write it as an assumption before the statements (`Suppose that $a<b$ and $\varepsilon>0$.`) |
 | `If $a<b$, then $a<b+2\varepsilon$.`, `If $a>b$, then $a>b-\varepsilon$.` | refused: the sentence has a condition of its own on `a` and `b`, and does not say whether `$\varepsilon>0$` still holds. State both conditions |
+| `Conversely, if $a-\varepsilon<b$, then $a<b$.` | refused for the same reason: `$a-\varepsilon<b$` is no condition on `$\varepsilon$` alone. Write `Conversely, if $a-\varepsilon<b$ and $\varepsilon>0$, then …`, or `Conversely, suppose that $a-\varepsilon<b$. Then …`, where `$\varepsilon>0$` still holds |
 
 Words that say what the new letter is have to be said again too: after `If $a>0$ and $n$ is an integer,
 then …` write `If $a=1$ and $n$ is an integer, then …`. A sentence also speaks of the letters with which
@@ -13077,7 +13078,8 @@ what a `Suppose` between them assumes. A statement ends what a bound alone says 
 | `Let $x>1$. Then …. Let $x<0$. Then …` | the second `Let` introduces `x` anew |
 | `Let $x$ be an integer. Then …. Let $x>5$. Then …` | `x` is still an integer: a bound does not say what a letter is |
 | `Let $x$ be an integer. Then …. Let $x\in[0,1]$. Then …` | the second `Let` introduces `x` anew. So does a noun (`Let $x$ be a real number.`) |
-| `Let $k$ be an integer with $n=2k$. Then …. Let $k$ be an integer with $n=3k$. Then …` | the second `Let` introduces `k` anew, and `$n=2k$` ends. So it is with `Let $x\in[0,a]$.` and `Let $x\in[-1,a+1]$.` |
+| `Let $k$ be an integer with $n=2k$. Then …. Let $k$ be an integer with $n=3k$. Then …` | the second `Let` introduces `k` anew, and `$n=2k$` ends. So it is with `such that`, `so that` and `for which` in the place of `with`, and with `Let $x\in[0,a]$.` and `Let $x\in[-1,a+1]$.` |
+| `Let $n$ and $k$ be integers. Suppose that $n=2k$. Then …. Let $k$ be an integer. Then $n$ …` | refused in a result: the words do not say whether the assumption `$n=2k$` still holds of this `n`. Use another letter for the second `k` |
 | `Let $a_n=n$ for $n\ge1$. Then …. Let $(a_n)$ be a sequence of real numbers. Then …` | the second `Let` introduces another sequence, and the definition ends there. An assumption in front of it is still about the defined sequence |
 | `Let $f(x)=x^2$. Suppose that $f$ is a continuous function.` | refused: with a noun these words introduce another `f`. Write `Suppose that $f$ is continuous.` |
 | `Let $x$ and $y$ be positive real numbers with $x<y$. Then …. Let $x$ be a real number with $x>y$. Then …` | `x` is new. The second `Let` names `y`, so `y` is the number from before: positive, and greater than the earlier `x` |
@@ -13090,7 +13092,9 @@ between the two, the sentence is refused: say in one sentence what the letter is
 item, and the sentences behind the list, begin with what holds in front of the list. So `\item Let
 $x>0$. …` and `\item Let $x<0$. …` are two cases, and two items may define the same symbol. A letter
 that only an item introduces is refused in a later item and behind the list: introduce it in front
-of the list. The proof of the result knows the letters of the items that a single item introduces.
+of the list. The proof of the result knows the letters of the items that a single item introduces, and
+not one that another item defines (`\item Let $b<a$. …`, `\item Set $b=a+1$. …`): there the proof says
+itself what `b` is.
 
 **Terms of a sequence.** After `Let $(a_n)$ be a sequence of real numbers.`, the words `Let
 $a_0\le1$.` and `…, and let $a_0=1$.` state a condition on the sequence: `Suppose that $a_0\le1$.`
