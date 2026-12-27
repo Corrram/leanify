@@ -22775,7 +22775,7 @@ def oneMeaning (ds : List Nat) : M Unit := do
     | some (.lam _ _ (.cases (.app p (.loc 0)) (.app (.glob i) (.loc 0)) (.cases (.app q (.loc 0)) b _))) =>
       if g.family && (st.globs[i]?).any fun (o : Glob) => o.family && o.key == g.key then
         -- (the same formula again says nothing else, also beside a family that already has several ranges)
-        let clash : Bool := match rangesOf st 16 i with
+        let clash : Bool := match valuesOnRanges st 16 i with
           | some rs => rs.any fun (r, a) => a != b && !apart r (.app q (.loc 0))
           | none => !apart (.app p (.loc 0)) (.app q (.loc 0))
         if clash then fail E.redefined g.key
