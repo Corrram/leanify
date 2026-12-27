@@ -13209,8 +13209,8 @@ this item alone. After `\item If $n$ is even, then $n\ne1$ and $n\ne3$.`, the it
 about every `n`, and `n` is even in both statements of the first one. Words that do nothing but
 announce the items (`The following statements hold:`, `Moreover, we have the following:`, `Then:`)
 change nothing in them: an item says there what it says in a list without these words, also in
-several sentences (`\item Let $x>0$. Then $x^2>0$.`). An item ends with a full stop, a semicolon, a
-comma, `and`, or without a sign.
+several sentences (`\item Let $x>0$. Then $x^2>0$.`). In a result, an item may also end with a
+semicolon, a comma, `and`, or without a sign.
 
 Statements with labels in the running text are items too. In `Then (a) for every $x>1$ we have
 $x^2>1$, and (b) if $x<5$, then $x<6$.`, each statement has its own range or condition, and `(b)
