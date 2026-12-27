@@ -20934,37 +20934,38 @@ def integerAndMore : Nat → Tm → Bool × Bool
 def saidBefore (st : St) (v : Codes) : List (List Chunk) := st.envHyps.flatMap fun h => (Compose.conjuncts 8 h.clause).flatMap fun (c : Grammar.Clause) => match c with
   | .isA (.id x) np false => if x == v then [np.filter fun c => match c with | .w w => w != w!"a" && w != w!"an" | _ => true] else []
   | .adjectives (.id x) adjs => if x == v then adjs.map fun a => a.1.map Chunk.w else []
+  | .notions (.id x) names false => if x == v then names.map fun n => n.map Chunk.w else []
   | _ => []
 
 /-- `odd` or `even`, where the sentences before say so of the letter `v` in force. -/
 def parityWords (st : St) (v : Codes) : List Codes :=
   let words := (saidBefore st v).flatMap fun np => np.filterMap fun c => match c with | .w w => some w | _ => none
-  [w!"odd", w!"even"].filter words.contains ++ match (st.envBinders.find? (·.name == v)).bind (·.pred) with
-    | some (.lam _ _ p) => p.conjuncts.filterMap fun q => match parityOf q with
-      | some (.loc 1, even) => some (if even then w!"even" else w!"odd")
-      | _ => none
-    | _ => []
+  [w!"odd", w!"even"].filter words.contains ++ (rangeParts ((st.envBinders.find? (·.name == v)).bind (·.pred))).filterMap fun q => match parityOf q with
+    | some (.loc 1, even) => some (if even then w!"even" else w!"odd")
+    | _ => none
 
 /-- Whether the letter `v` in force is no integer, or one with a further property (`odd`, `prime`): `consecutive` alone does not say then what is meant. -/
 def moreThanInteger (st : St) (v : Codes) : Bool := match st.envBinders.find? (·.name == v) with
   | none => false
   | some b =>
     let steps := (saidBefore st v).map fun np => Grammar.consecutiveStep (Grammar.collectiveWords 8 np).1
-    let (whole, more) := (b.pred.map (integerAndMore 64)).getD (false, false)
+    let (whole, more) := (b.pred.map fun p => integerAndMore 64 (betaDeep 64 p)).getD (false, false)
     more || steps.any (· != some 1) || !(whole || steps.contains (some 1))
 
-/-- The letters in force of which the text says that the second is the first plus a number, as it does of consecutive ones, with this number. -/
+/-- The letters in force of which the text says that the second is the first plus a number, as it does of consecutive ones, with this number (`$a$` and `$c$` too,
+where `$b=a+1$` and `$c=b+1$`). -/
 def consecutivePairs (st : St) : List (Codes × Codes × Nat) :=
   let bs := st.envBinders
-  let said (b : BindInfo) : List Tm := match b.pred with | some (.lam _ _ p) => p.conjuncts | _ => []
-  (bs.zipIdx.flatMap fun ((b, j) : BindInfo × Nat) => (said b).filterMap fun p => match p with
+  let ps := (bs.zipIdx.flatMap fun ((b, j) : BindInfo × Nat) => (rangeParts b.pred).filterMap fun p => match p with
     | .eq (.loc 0) (.add (.loc k) (.num n)) => if k == 0 || k > j then none else (bs[j - k]?).map fun a => (a.name, b.name, n)
     | _ => none) ++
-  st.envHyps.flatMap fun h => (Compose.conjuncts 8 h.clause).flatMap fun (c : Grammar.Clause) => match c with
-    | .fact (.conj ms) => ms.filterMap fun m => match m with
+  st.envHyps.flatMap fun h => (Compose.conjuncts 8 h.clause).flatMap fun (c : Grammar.Clause) =>
+    let said : List MT := match c with | .fact (.conj ms) | .scoped (.conj ms) [] none none => ms | .fact m | .scoped m [] none none => [m] | _ => []
+    said.filterMap fun m => match m with
       | .chain (.id b) [(.eq, .add (.id a) (.num n))] => some (a, b, n)
       | _ => none
-    | _ => []
+  let next (l : List (Codes × Codes × Nat)) := l.flatMap fun p => (ps.filter fun q => q.1 == p.2.1).map fun q => (p.1, q.2.1, p.2.2 + q.2.2)
+  ps ++ next ps ++ next (next ps)
 
 /-- A term with the value of the name that it begins with: `x^2` for `$y$` after `Set $y\coloneqq x^2$`. The conditions on the letters of the definition say nothing
 here (`Set $g\coloneqq\sqrt{ab}$` for positive numbers). -/
@@ -32591,10 +32592,14 @@ def compileAttempt (useFixed : Bool) (envs : List (Codes × Nat)) (c : CState) (
     let named := !own && asWritten.any fun t => (Grammar.textWord t).any [w!"consecutive", w!"successive"].contains
     let asWritten := if named then Natural.consecutiveOfKind avoidVars (Natural.consecutiveWords asWritten) else asWritten
     let is := Natural.items (Flex.sentenceBody asWritten)
-    let before := if s.ctx.kind == .proof || !Natural.has [w!"suppose", w!"assume", w!"let", w!"if", w!"when", w!"whenever", w!"for"] (is.take 4) then [] else
-      Compile.consecutivePairs st0
+    -- (what was assumed before a claim may have ended with it: `Suppose first that $b=a+1$. Then …. Now suppose that $a$ and $b$ are odd.`)
+    let since := ((st0.claims.getLast?).map (·.sent + 1)).getD 0
+    let st1 := if st0.envHyps.isEmpty || Natural.has [w!"addition", w!"also", w!"further", w!"furthermore", w!"moreover", w!"additionally"] is then st0 else
+      { st0 with envHyps := st0.envHyps.filter fun h => since ≤ h.sent }
+    let before := if s.ctx.kind == .proof || !Natural.has [w!"suppose", w!"assume", w!"let", w!"if", w!"when", w!"whenever"] (is.take 4) then [] else
+      Compile.consecutivePairs st1
     if st0.pendingFinding.isSome || !(named || !before.isEmpty) then (asWritten, st0) else
-    (asWritten, { st0 with pendingFinding := (Natural.consecutiveIssue (Compile.moreThanInteger st0) is).orElse fun _ => Natural.contraryStep before (Compile.parityWords st0) is })
+    (asWritten, { st0 with pendingFinding := (Natural.consecutiveIssue (Compile.moreThanInteger st1) is).orElse fun _ => Natural.contraryStep before (Compile.parityWords st1) is })
   -- (`Let $m$ be the smallest positive integer with $m^2>10$.`)
   let asWritten := if made then asWritten else Natural.joinedConditions (Natural.described (Compose.introduced avoidVars asWritten))
   -- (`Every divisor of a positive integer $n$ less than $n$ is at most $n/2$.`)

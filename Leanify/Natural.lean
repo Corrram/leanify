@@ -5696,6 +5696,14 @@ def consecutiveIssue (more : Codes → Bool) (is : Items) : Option Codes := (con
   if !vs.all fun v => more v || said.any (·.1.contains v) then none
   some w!"`consecutive` alone does not say here whether the next integer is meant or the next number of this kind: write the noun with it ($a$ and $b$ are consecutive integers, $a$ and $b$ are consecutive odd integers)"
 
+/-- The letters that the sentence introduces with a noun or a set, `Let $a$ and $b$ be odd integers.`: they are others than those before. -/
+def introducedWithNoun (is : Items) : List Codes :=
+  let noun : Bool := match is.dropWhile (!·.isIn [w!"be"]) with
+    | _ :: r => (r.head?).any (·.isIn [w!"a", w!"an"]) || (r.takeWhile nounWord).any fun x => (Grammar.DefForm.singular x.key).isSome
+    | [] => false
+  let set : Bool := is.any fun x => match x with | .mt ts => (introOf ts).any (·.2.1 == 1) | _ => false
+  if starts [w!"let"] is && (noun || set) then letLetters is else []
+
 /-- A condition that no consecutive numbers fulfil, in the order in which they are written: the later one is not greater (`Let $a$ and $b$ be consecutive integers
 with $a>b$.`), or both of them are odd, or even (`Suppose that $a$ and $b$ are odd.` after `Let $a$ and $b$ be consecutive integers.`). `pairs`: the numbers of
 the sentences before, with their distance. `parity`: `odd` or `even`, where these sentences say so of a letter. -/
@@ -5704,12 +5712,15 @@ def contraryStep (pairs : List (Codes × Codes × Nat)) (parity : Codes → List
     | [] => []
     | v :: vs => (vs.zipIdx.map fun (w, j) => (v, w, (j + 1) * k)) ++ all k vs
   let given := givenPart is
-  let pairs := pairs ++ (consecutivePlaces given).flatMap fun i =>
+  let anew := introducedWithNoun is
+  let pairs := (pairs.filter fun p => !anew.contains p.1 && !anew.contains p.2.1) ++ (consecutivePlaces given).flatMap fun i =>
     let np := nounFront (given.drop (i + 1))
     all (if np.isEmpty then 0 else (stepOfWords np).getD 0) (consecutiveAt given i).1
-  if pairs.isEmpty then none
+  -- (one of several conditions says nothing of the others)
+  if pairs.isEmpty || has [w!"or"] given then none
   let said := (saidOfLetters (given.length + 1) [] given).filter fun (_, ws) => !has [w!"consecutive", w!"not"] ws
-  let both := pairs.findSome? fun (a, b, k) => if k % 2 == 0 then none else [w!"odd", w!"even"].findSome? fun p =>
+  -- (`There are no consecutive integers $a$ and $b$ such that $a$ and $b$ are odd.`)
+  let both := if has [w!"no"] given then none else pairs.findSome? fun (a, b, k) => if k % 2 == 0 then none else [w!"odd", w!"even"].findSome? fun p =>
     let isSo (v : Codes) : Bool := (parity v).contains p || said.any fun (vs, ws) => vs.contains v && has [p] ws
     if isSo a && isSo b then some (a, b, k, p) else none
   if let some (a, b, k, p) := both then
