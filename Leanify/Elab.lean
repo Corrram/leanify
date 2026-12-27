@@ -484,6 +484,15 @@ structure OwnMeaning where
   said : Codes
   deriving Inhabited, Repr, Lean.ToExpr
 
+/-- The letter of an object of which a sentence says that there is one, `c` of `There is a real number $c>0$ with $c^2=2$.`, with the environment and the items
+of that sentence, and whether it is read. The letter holds in that sentence alone. -/
+structure Existing where
+  env : Nat
+  items : List Nat := []
+  name : Codes
+  read : Bool := true
+  deriving Inhabited, Repr, Lean.ToExpr
+
 structure St where
   /-- The vocabulary of the article. -/
   vocab : Vocab := {}
@@ -501,8 +510,14 @@ structure St where
   /-- The definitions that a later sentence replaces which is not read (`Let $q=5$.`, and then `Let $q$ be the nice exponent of $G$.`), each with the
   result for which it does (`none`: from there on). -/
   hiddenIn : List (Nat × Option Nat) := []
-  /-- The letters that the sentence itself introduces (`$h$` in `Let $h\ne0$.`): they are new, whatever an unread sentence has called so. -/
+  /-- The letters of which the sentence says something with `let` or a word like it (`$h$` in `Let $h\ne0$.`). -/
   introduced : List Codes := []
+  /-- The letters that the sentence introduces, whatever an earlier one has called so (`Natural.madeNew`): not the `h` of `Let $h\ne0$.` -/
+  madeNew : List Codes := []
+  /-- The letters of objects of which the sentences read so far say that there are such. -/
+  existing : List Existing := []
+  /-- Those of them that the sentence which is read may mean (`Compile.existingHere`). -/
+  existsNow : List Codes := []
   /-- The names that the sentence which is read writes only in front of parentheses (`Natural.onlyApplied`): functions, which the text has to introduce
   (`newNumber`). -/
   headOnly : List Codes := []
@@ -948,11 +963,17 @@ def St.indexOf (st : St) (x : Codes) : Option Codes :=
 /-- The state in which a reading takes `v` for a real number that nothing introduces. -/
 def St.makeNumber (st : St) (v : Codes) : St := { st with numbersMade := (st.curEnv, v) :: st.numbersMade }
 
-/-- Whether a sentence that is not read may have introduced the letter `n` (`unreadIds`, `unreadLocal`): it is then no new letter here, unless
-this sentence introduces it (`introduced`). -/
+/-- Whether a sentence that is not read may have introduced the letter `n` (`unreadIds`, `unreadLocal`). -/
+def St.unreadName (st : St) (n : Codes) : Bool :=
+  st.unreadIds.contains n || st.unreadLocal.any fun (e, m) => m == n && (e == st.curEnv || st.curProved == some e)
+
+/-- Whether the letter `n` is one that a sentence which is not read may have introduced, or that of an object of which an earlier sentence says that there is
+one (`existsNow`): it is then no new letter here, unless this sentence introduces it (`madeNew`). -/
 def St.unreadHere (st : St) (n : Codes) : Bool :=
-  !st.introduced.contains n &&
-    (st.unreadIds.contains n || st.unreadLocal.any fun (e, m) => m == n && (e == st.curEnv || st.curProved == some e))
+  (st.unreadName n && !(st.introduced.contains n && st.madeNew.contains n)) || (st.existsNow.contains n && !st.madeNew.contains n)
+
+/-- Whether the sentence means such a letter `n` where it names it with a relation alone: `Suppose that $n<1$.`, `for $n>1$`, `Let $n<1$.` -/
+def St.takesUp (st : St) (n : Codes) : Bool := !st.madeNew.contains n && (st.existsNow.contains n || st.unreadName n)
 
 /-- Whether what holds in the result `e` (`none`: everywhere) holds in the sentence that is read: in the result, and in its proof. -/
 def St.holdsIn (st : St) (e : Option Nat) : Bool := match e with
