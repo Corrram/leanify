@@ -5,6 +5,7 @@
 \newtheorem{lemma}[theorem]{Lemma}
 \theoremstyle{definition}
 \newtheorem{definition}[theorem]{Definition}
+\newtheorem{assumption}[theorem]{Assumption}
 \begin{document}
 
 Letters that several sentences share: a phrase or a \texttt{Let} that introduces a letter again, the items
@@ -38,9 +39,38 @@ every positive integer $n$.
 Let $x$ be a real number. Suppose that $x>1$. Then $x>0$, and $x^2\ge0$ for every real number $x$.
 \end{theorem}
 
+A condition that introduces a letter and says something of older ones holds for a later sentence as a whole, or not at all:
+
+\begin{theorem}
+Let $a$ and $b$ be real numbers. If $a<b$ and $\varepsilon>0$, then $a<b+\varepsilon$. Moreover, $\varepsilon^2>0$. If, in addition,
+$\varepsilon<1$, then $a<b+1$. Suppose that $a<b$. Then $a<b+2\varepsilon$.
+\end{theorem}
+
+\begin{theorem}
+Let $a$ and $b$ be real numbers. If $a<b$ and $\varepsilon>0$, then $a<b+\varepsilon$. If $a<b$, then $a<b+2\varepsilon$.
+\end{theorem}
+
 \begin{theorem}
 Let $a$ and $b$ be real numbers. If $a<b$ and $\varepsilon>0$, then $a<b+\varepsilon$. Moreover, $b<b+\varepsilon$.
 \end{theorem}
+
+\begin{theorem}
+Let $n$ be an integer. If $n$ is even and $m$ is an odd integer, then $n+m$ is odd. Moreover, $n+m+1$ is even.
+\end{theorem}
+
+\begin{theorem}
+Let $a$ and $b$ be real numbers. If $c>0$ and $a<b$, then $ac<bc$.
+\end{theorem}
+\begin{proof}
+We have $b-a>0$. Hence $c(b-a)>0$.
+\end{proof}
+
+\begin{theorem}
+Let $a$ and $b$ be real numbers. If $c>0$ and $a<b$, then $ac<bc$.
+\end{theorem}
+\begin{proof}
+Suppose that $a<b$. Then $b-a>0$. Hence $c(b-a)>0$.
+\end{proof}
 
 A later sentence with the letter does not say which of the two it means:
 
@@ -58,6 +88,14 @@ Then $n$ is divisible by $3$.
 
 \begin{theorem}
 Let $a$ be a positive real number. Let $x\in[0,a]$. Then $x\ge0$. Let $x\in[-1,a+1]$. Then $x\ge-1$.
+\end{theorem}
+
+\begin{theorem}
+Let $x$ and $y$ be positive real numbers with $x<y$. Then $y>0$. Let $x$ be a real number with $x>y$. Then $x>0$.
+\end{theorem}
+
+\begin{theorem}
+Let $x$ be a positive real number. Let $y$ be a real number with $y>x$. Then $y>0$. Let $x>y$. Then $x>0$.
 \end{theorem}
 
 \begin{theorem}
@@ -102,6 +140,111 @@ Let $a$ and $b$ be real numbers. Then $(a-b)^2\ge0$.
 \begin{proof}
 Let $a=b$. Then $(a-b)^2=0$. Let $a\ne b$. Then $(a-b)^2>0$.
 \end{proof}
+
+An assumption that gives a letter a value ends with the next assumption about this letter:
+
+\begin{theorem}
+Let $n$ be a positive integer. Then $2^n>n$.
+\end{theorem}
+\begin{proof}
+We use induction on $n$. Let $n=1$. Then $2^n=2$. Suppose that the claim holds for $n$. Then $2^{n+1}>n+1$.
+\end{proof}
+
+\begin{theorem}
+Let $n$ be a positive integer. Then $2^n\ge n+1$.
+\end{theorem}
+\begin{proof}
+We use induction on $n$. Suppose that $n\le2$. Then $2^n\le4$. Suppose that $n\ge3$ and that the claim holds for
+$n-1$. Then $2^n\ge n+1$.
+\end{proof}
+
+\begin{theorem}
+Let $p$ be a prime number. Suppose that $p=2$. Then $p$ is even. Suppose that $p$ is odd. Then $p\ge3$.
+\end{theorem}
+
+\begin{theorem}
+Let $p$ be a prime number. Suppose that $p=2$. Then $p$ is even. If $p$ is odd, then $p\ge3$.
+\end{theorem}
+
+A letter that a case introduces ends with it:
+
+\begin{theorem}
+Let $n$ be an integer. Then $n^2\ge n$.
+\end{theorem}
+\begin{proof}
+Suppose first that $n>0$. Let $k$ be an integer with $k<n$. Then $k<n+1$. Suppose now that $n\le0$. Let $k$ be an
+integer with $k<n$. Then $k<0$.
+\end{proof}
+
+\begin{theorem}
+Let $x$ and $y$ be real numbers. Then $x+y=y+x$.
+\end{theorem}
+\begin{proof}
+Suppose that $x<y$. Then $x<y+1$. Let $x$ be a real number with $x>y$. Then $x>y-1$. Suppose now that $y>0$. Then
+$x>0$.
+\end{proof}
+
+\begin{theorem}
+Let $n$ be an integer. Let $k$ be an integer with $n=2k$. Suppose that $k>0$. Then $n>0$. Let $k$ be an integer
+with $n=3k$. Then $n$ is divisible by $3$. Suppose now that $k<0$. Then $n<0$.
+\end{theorem}
+
+\begin{theorem}
+Let $n$ be a positive integer. Suppose that $n>1$. Let $k$ be an integer with $k>n$. Then $k>2$. Suppose now that
+$n=1$. Then $\sum_{k=1}^nk=1$.
+\end{theorem}
+
+\begin{theorem}
+Let $n$ be a positive integer. Then $n^2\ge n$.
+\end{theorem}
+\begin{proof}
+Suppose that $n>1$. Let $k$ be an integer with $k<n$. Then $k+1\le n$. Suppose now that $n=1$. Then $k<2$.
+\end{proof}
+
+\section{Sentences that say nothing of a letter in force}
+
+\begin{theorem}
+Let $x>1$. Then $x^2>1$.
+\end{theorem}
+\begin{proof}
+Fix $x$. Then $x^2>x$.
+\end{proof}
+
+\begin{theorem}
+For every real number $x>1$ we have $x^2>1$.
+\end{theorem}
+\begin{proof}
+Let $x$ be fixed but arbitrary. Then $x^2>x$.
+\end{proof}
+
+\begin{theorem}
+We have $x^2>1$ for every real number $x>1$.
+\end{theorem}
+\begin{proof}
+Fix $x$. Then $x^2>x$.
+\end{proof}
+
+\begin{theorem}
+Let $n$ be a positive integer. Let $n$ be arbitrary. Then $n^2\ge n$.
+\end{theorem}
+\begin{proof}
+Now fix $n$. Then $n\ge1$. Hence $n^2\ge n$.
+\end{proof}
+
+A sentence of a proof that is not read and only uses the letter leaves it what it is:
+
+\begin{theorem}
+Let $n$ be an even integer. Then $n^2$ is even.
+\end{theorem}
+\begin{proof}
+Write $n=2k$, where $k$ is an integer. Then $n^2\ge0$. Hence $n^2$ is even.
+\end{proof}
+
+A definition that is refused is named:
+
+\begin{theorem}
+Let $y=5$. Then $y>4$. Let $y=6$. Then $y>4$.
+\end{theorem}
 
 \section{The items of a list}
 
@@ -242,6 +385,20 @@ Let $(a_n)$ be a sequence of real numbers. Then $2a\le1$.
 Let $c>0$. Let $x_1,\ldots,x_n$ be real numbers with $x_i\le c$ for all $i$. Then $\sum_{i=1}^nx_i\le nc$.
 \end{theorem}
 
+\section{An assumption by its name}
+
+\begin{assumption}\label{a:one}
+Let $x$ be a real number. Suppose that $x>1$.
+\end{assumption}
+
+\begin{theorem}
+Let $x<2$ be a real number. Under Assumption~\ref{a:one}, $x^2<4$.
+\end{theorem}
+
+\begin{theorem}
+Let $x$ be an integer. Under Assumption~\ref{a:one}, $x\ge2$.
+\end{theorem}
+
 \section{An assumption of the running text}
 
 Let $n$ be an integer. Suppose that $n\ge3$.
@@ -329,6 +486,20 @@ number.
 Then $a<1$.
 \end{theorem}
 
+\section{A new letter that is described with another one}
+
+Let $x$ be a positive real number. Let $y$ be a real number with $y>x$.
+
+\begin{theorem}
+Then $y>0$.
+\end{theorem}
+
+Let $x$ be a real number with $x>y$.
+
+\begin{theorem}
+Then $x>0$.
+\end{theorem}
+
 \section{Words that name a part of the text}
 
 Let $a$ be a positive real number. Let $b$ be a real number with $b>a$. In this example, let $a$ be a negative real
@@ -356,6 +527,40 @@ Then $H$ is finite.
 
 \begin{theorem}
 Let $G$ be a group. Then $H$ is finite.
+\end{theorem}
+
+\section{A phrase about a letter of the text}
+
+Let $a$ be a positive real number. Let $b$ be a real number with $b>a$.
+
+\begin{theorem}
+For $a>1$ we have $b>1$.
+\end{theorem}
+
+\begin{theorem}
+For every $a>1$ we have $b>1$.
+\end{theorem}
+
+\begin{theorem}
+For every $a>1$ we have $a^2>1$.
+\end{theorem}
+
+\section{A result with a letter of its own, and an assumption behind it}
+
+Let $n$ be a positive integer.
+
+\begin{theorem}
+Consider a positive integer $n$. Then $n^2\ge n$.
+\end{theorem}
+
+\begin{theorem}
+If a real number $n$ is positive, then $n^2>0$.
+\end{theorem}
+
+Assume that $n$ is even.
+
+\begin{theorem}
+Then $n\ge2$.
 \end{theorem}
 
 \section{Assumptions that the words do not settle}
