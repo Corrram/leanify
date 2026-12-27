@@ -3206,6 +3206,14 @@ def trailingVars (r : List Chunk) : List Codes :=
     | _ => []
   | _ => []
 
+/-- The letters of the ranges among the words `cs`, from the first `for` on: `x` and `y` of `with $xy=1$ for all $x\in G$ and some $y\in H$`. -/
+def rangeLetters (cs : List Chunk) : List Codes :=
+  let cs := cs.dropWhile fun c => match c with | .w w => w != w!"for" | _ => true
+  ((List.range cs.length).flatMap fun i => match (cs[i]? : Option Chunk) with
+    | some (.w q) => if q == w!"for" then trailingVars (cs.drop i) else
+        if [w!"all", w!"every", w!"each", w!"any", w!"some"].contains q then trailingVars (.w w!"for" :: cs.drop i) else []
+    | _ => []).eraseDups
+
 /-- Whether the words behind `the` describe an object by one that they leave open, `boundary of a cell of $K$`, `square of an integer`, `sum of two squares`: there may
 be several objects that they fit. The words of a condition do not count, `integer with a square root`. -/
 def leavesOpen (cs : List Chunk) : Bool :=
@@ -3248,9 +3256,7 @@ def everyNPAfter (c : Clause) (r : List Chunk) : Clause × List Chunk :=
   if !(c.saidPhrases 8).any (fun (_, np) => (kw [w!"the"] np).isSome) then rangeAfter c r else
   let res := rangeAfter c r
   let span := r.take (r.length - res.2.length)
-  let vs := trailingVars r ++ (List.range span.length).flatMap fun i => match (span[i]? : Option Chunk) with
-    | some (.w q) => if [w!"all", w!"every", w!"each", w!"any", w!"some"].contains q then trailingVars (.w w!"for" :: span.drop i) else []
-    | _ => []
+  let vs := rangeLetters (.w w!"for" :: span)
   let names (m : MT) : Bool := vs.any fun v => MT.mentions v 64 m
   let own (s : MT) (np : List Chunk) : Bool := conditionNames vs np && !names s
   if span.isEmpty || !(c.saidPhrases 8).any (fun (s, np) => own s np) then res else

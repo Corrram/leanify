@@ -45,7 +45,8 @@ to prove):
   the article has its Lean name, `\operatorname{Real.exp}`, and a bound variable has a letter
   that stands in no name of the statement and makes no other name of the article: where the
   article defines `x^*` and `s^2`, the conjugate `f^*` of a function is not printed with the
-  letter `x`, nor a square with `s`.
+  letter `x`, nor a square with `s`. Where it defines `q` and `q^*` and later writes `f^*` for
+  the conjugate of `f`, the conjugate of `q` is printed with the Lean name of this notation.
 
 | Option | Effect |
 | --- | --- |

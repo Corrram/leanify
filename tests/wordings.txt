@@ -1771,7 +1771,7 @@ Let $a$ be a real number. We write $s(x)$ for $x+a$.
 
 \begin{definition}For $b\in(0,1)$, set $z_b\coloneqq\frac b2$. Set $f(z)\coloneqq z^2$.\end{definition}
 \begin{theorem}We have $f(1)=1$.\end{theorem}
-= \begin{definition}Set $f(x)\coloneqq x^2$.\end{definition}
+= \begin{definition}For $b\in(0,1)$, set $z_b\coloneqq\frac b2$. Set $f(x)\coloneqq x^2$.\end{definition}
 \begin{theorem}We have $f(1)=1$.\end{theorem}
 
 \begin{definition}Set $z\coloneqq\frac12$. Set $f(z)\coloneqq z^2$.\end{definition}
@@ -2883,7 +2883,7 @@ Let $b$ be an integer, and let $r$ be the smallest positive integer $k$ for whic
 = Let $b$ be an integer. Let $r$ be the smallest positive integer $k$ for which there is a prime $p$ with $5<p<k$. Then $r=8$.
 
 Suppose that $m$ is the only multiple of $3$ such that $10<m<13$. Then $m=12$.
-= Let $m$ be the only multiple of $3$ such that $10<m<13$. Then $m=12$.
+= Suppose that $m$ is the only multiple of $3$ with $10<m<13$. Then $m=12$.
 
 Suppose that $k_0$ is the only element of $[1,9]$ such that $k_0^2=4$. Then $k_0=2$.
 = Let $k_0$ be the only element $x$ of $[1,9]$ such that $x^2=4$. Then $k_0=2$.
@@ -2913,7 +2913,7 @@ We define $S$ as the set of all integers $k$ with $k^2>10$. Then $4\in S$.
 = Let $S$ be the set of all integers $k$ with $k^2>10$. Then $4\in S$.
 
 Then $4\in S$, where $S$ is the set of all integers $k$ with $k^2>10$.
-= Let $S$ be the set of all integers $k$ with $k^2>10$. Then $4\in S$.
+= If $S$ is the set of all integers $k$ with $k^2>10$, then $4\in S$.
 
 Then $m=4$, where $m$ denotes the smallest positive integer $k$ with $k^2>10$.
 = Let $m$ be the smallest positive integer $k$ with $k^2>10$. Then $m=4$.
@@ -3389,6 +3389,12 @@ Let $x$ be a real number. Then \[ x^2\ge0,\qquad x\le\lvert x\rvert. \]
 For every $x>1$ we have \[ x\le x^2,\qquad x>2. \]
 ! it may be one more statement or a condition of the first one
 
+Let $a$ and $b$ be real numbers with $a>b$. Then \[ b-1<a,\qquad a\ge0. \]
+! the display ends with a formula about $a$
+
+Let $n$ be an integer and let $m\ge n$ be an integer. Then \[ m+1>n,\qquad n\ge0. \]
+! the display ends with a formula about $n$
+
 Let $x$ be a real number. Then \[ x^2\ge0,\qquad x^4\ge0,\qquad x>0. \]
 ! it may be one more statement or a condition of the first one
 
@@ -3509,6 +3515,9 @@ If $x$ is a real number such that $x\ne n$ for every integer $n$ and $x>0$, then
 
 If $(a_n)$ is a sequence of real numbers such that $a_n>0$ for all $n$ and \[a_m<1\] for some $m$, then $a_0>0$.
 = Let $(a_n)$ be a sequence of real numbers. If $a_n>0$ for all $n$, and $a_m<1$ for some $m$, then $a_0>0$.
+
+There is a real number $x$ such that $x>1$, $x>2$, $x>3$, $x>4$, $x>5$, $x>6$, $x>7$, $x>8$, $x>9$, $x>10$, $x>11$, $x>12$, $x>13$, $x>14$, $x>15$, $x>16$, $x>17$ and $x>18$.
+= There is a real number $x$ such that $x>1$ and $x>2$ and $x>3$ and $x>4$ and $x>5$ and $x>6$ and $x>7$ and $x>8$ and $x>9$ and $x>10$ and $x>11$ and $x>12$ and $x>13$ and $x>14$ and $x>15$ and $x>16$ and $x>17$ and $x>18$.
 
 \begin{definition}An integer $n$ is called \emph{tame} if $n=k^2$ for some integer $k$ and $n>5$.\end{definition}
 = \begin{definition}An integer $n$ is called \emph{tame} if $n=k^2$ for some integer $k$, and $n>5$.\end{definition}
@@ -3665,7 +3674,7 @@ Suppose that $ab\in\mathbb{Z}$. Then $a\in\mathbb{Z}$.
 For $t>0$, let $A_t$ be the set of all real numbers $x$ with $x^2<t$. Then $0\in A_1$.
 = For $t>0$, let $A_t=\{x\in\mathbb{R}:x^2<t\}$. Then $0\in A_1$.
 
-For all $t>0$, let $A_t$ denote the set of all real numbers $x$ with $x^2<t$. If $0<s<t$, then $A_s\subseteq A_t$.
+For all $t>0$, let $A_t$ be the set of all real numbers $x$ with $x^2<t$. If $0<s<t$, then $A_s\subseteq A_t$.
 = For all $t>0$, let $A_t=\{x\in\mathbb{R}:x^2<t\}$. If $0<s<t$, then $A_s\subseteq A_t$.
 
 For $n\in\mathbb{N}$, let $a_n$ be the number of primes $p$ with $p\le n$. Then $a_2=1$.
@@ -3692,12 +3701,68 @@ Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function with $|f(x)|\le C$ for all $x
 = Let $C$ be a real number. Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function with $|f(x)|\le C$ for all $x\in\mathbb{R}$. Then $f$ is bounded.
 
 Let $f$ be a constant function. Then $f$ is bounded.
-~ Let $f$ be a constant. Then $f^2\ge0$.
+= Let $f$ be a function with $f(x)=f(y)$ for all $x,y\in\mathbb{R}$. Then $f$ is bounded.
 
 # A sequence as a whole beside one of its terms
 
 Let $(a_n)$ be a sequence of real numbers. If $a_n=a_m$ for some $n\ne m$, then $(a_n)$ is not strictly increasing.
 = Let $(a_n)$ be a sequence of real numbers. If $a_i=a_m$ for some $i\ne m$, then $(a_n)$ is not strictly increasing.
+
+# The letters `e` and `i` in a condition: a constant, or a letter that the condition introduces
+
+If $x>e$, then $\log x>1$.
+= For all $x>e$ we have $\log x>1$.
+
+Let $x$ be a real number. If $x>e$, then $\log x>1$.
+= Let $x$ be a real number with $x>e$. Then $\log x>1$.
+
+Let $x$ be a real number. Then $\log x>1$ whenever $x>e$.
+= Let $x$ be a real number with $x>e$. Then $\log x>1$.
+
+If $e^x>1$, then $x>0$.
+= If $\exp(x)>1$, then $x>0$.
+
+Let $x$ and $y$ be real numbers. If $e^x=e^y$, then $x=y$.
+= Let $x$ and $y$ be real numbers. If $\exp(x)=\exp(y)$, then $x=y$.
+
+If $y=e^x$, then $y>0$.
+= If $y=\exp(x)$, then $y>0$.
+
+If $e\le x\le e^2$, then $1\le\log x\le2$.
+= If $\exp(1)\le x\le\exp(2)$, then $1\le\log x\le2$.
+
+If $x\in[1,e]$, then $\log x\ge0$.
+= If $x\in[1,\exp(1)]$, then $\log x\ge0$.
+
+If $0<e<1$, then $e^2<1$.
+= If $0<x<1$, then $x^2<1$.
+
+If $a>0$ and $e>0$, then $a+e>0$.
+= If $a>0$ and $c>0$, then $a+c>0$.
+
+If $a<b<c<d<e$, then $a<e$.
+= If $a<b<c<d<x$, then $a<x$.
+
+Let $A$ be a set of real numbers. If $e\in A$, then $A$ is nonempty.
+= Let $A$ be a set of real numbers. If $x\in A$, then $A$ is nonempty.
+
+Let $e>0$. If $x>e$, then $x>0$.
+= Let $a>0$. If $x>a$, then $x>0$.
+
+If $e=ab$, then $e\ge ab$.
+! Let $e$ be a real number.
+
+If $a<e<b$, then $a<b$.
+! Let $e$ be a real number.
+
+If $x\ne e$, then $x^2\ge0$.
+! Let $e$ be a real number.
+
+Let $a$ and $b$ be real numbers. If $a+ib=0$, then $a=0$.
+! \mathrm{i}
+
+If $n=2i+1$, then $n$ is odd.
+= If $n=2k+1$, then $n$ is odd.
 
 # Letters with an accent or an index are letters of their own
 
@@ -3724,7 +3789,7 @@ Let $G$ be a group and let $H$ be a cyclic normal subgroup of $G$. Then every su
 #vocab vectors
 
 Let $K\subseteq\mathbb{R}^n$ be compact. Then every closed subset of $K$ is compact.
-= Let $K\subseteq\mathbb{R}^n$ be compact. Then every closed subset $A$ of $\mathbb{R}^n$ with $A\subseteq K$ is compact.
+= Let $K\subseteq\mathbb{R}^n$ be compact. Then every closed set $A\subseteq K$ is compact.
 
 Let $K\subseteq\mathbb{R}^n$ be bounded. Then every closed subset of $K$ is compact.
 ! `closed` can be meant in $K$ or in $\mathbb{R}^n$
@@ -3844,7 +3909,7 @@ Let $x$ be a real number with $x<-1$. Set $y\coloneqq x+1$, which is negative. T
 #vocab types,numbers,realsets
 
 Let $S$ be the set of all integers $n$ with $n>1$, which is infinite. Then $2\in S$.
-= Let $S$ be the set of all integers $n$ with $n>1$. Then $S$ is infinite. Then $2\in S$.
+= Suppose that $S$ is the set of all integers $n$ with $n>1$. Then $S$ is infinite. Then $2\in S$.
 
 Let $n$ be an integer, which is even. Then $n^2$ is even.
 = Let $n$ be an even integer. Then $n^2$ is even.

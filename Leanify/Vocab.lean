@@ -1230,14 +1230,15 @@ def needAt (V : Vocab) (need : Nat) (args : List Ty) (t : Ty) (scalars : List Ty
   (V.classAt need (args.getLast?.getD t)).instPars ([.par 0] ++ s)
 
 /-- The classes that a structure of the class `c` gives on its type, itself among them:
-the classes its entry names, and those that they give. -/
+the classes its entry names, and those that they give. (Every step finds a class more, so the number of the steps, `1000`, is only a bound: the number of all
+classes, which is counted anew in every call, would take half of the time of an article about types.) -/
 def classesFrom (V : Vocab) (c : Nat) : List Nat :=
   let rec go : Nat → List Nat → List Nat
     | 0, cs => cs
     | k + 1, cs =>
       let more := (cs.flatMap fun c => ((V.tycon? c).map (·.gives)).getD []).filter (!cs.contains ·)
       if more.isEmpty then cs else go k (cs ++ more.eraseDups)
-  go V.tycons.length [c]
+  go 1000 [c]
 
 /-- `classesFrom` as a set (`Bits`). -/
 def classBits (V : Vocab) (c : Nat) : Nat := Bits.ofList (V.classesFrom c)
