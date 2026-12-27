@@ -13563,6 +13563,25 @@ def predicate (sc : Scope) (s : Tm × Ty) (phrase : List Codes) (o : Obj) : M Tm
     pure t
   | _ => fail E.type
 
+/-- The constants of the vocabulary that a term names. -/
+def constsNamed : Tm → List Nat
+  | .const k => [k]
+  | .app a b | .add a b | .sub a b | .mul a b | .div a b | .eq a b | .lt a b | .le a b | .and a b | .or a b | .imp a b | .iff a b | .guard a b =>
+    constsNamed a ++ constsNamed b
+  | .lam _ a b => constsNamed a ++ constsNamed b
+  | .neg a | .abs a | .powNat a _ | .not a | .all _ a | .ex _ a | .the _ a => constsNamed a
+  | .cases a b c => constsNamed a ++ constsNamed b ++ constsNamed c
+  | _ => []
+
+/-- Whether the structures that the terms name have operations (a group, a ring, a vector space). -/
+def operationsOf (V : Vocab) (ts : List Tm) : Bool :=
+  let names : List Codes := (ts.flatMap constsNamed).eraseDups.map fun k => V.constLean.getD k []
+  [w!"IsGroup", w!"Abelian", w!"Cyclic", w!"SimpleGroup", w!"FGGroup", w!"IsMonoid", w!"IsSemigroup", w!"IsRing", w!"CommRing'",
+    w!"Domain", w!"IsFieldS", w!"DivisionRing'", w!"PID", w!"UFD", w!"LocalRing'", w!"AlgClosed", w!"Perfect", w!"EuclideanS", w!"ModuleOver", w!"VectorSpaceOver",
+    w!"ModuleS", w!"VectorSpaceS", w!"RealVectorSpace", w!"Subspace", w!"IsNormedSpace", w!"Banach", w!"IsInnerProductSpace", w!"Hilbert",
+    -- (`Let $G$ be the symmetric group $S_3$.`)
+    w!"trivialGroup", w!"cyclicGroup", w!"symmetricGroup", w!"alternatingGroup'", w!"dihedralGroup", w!"kleinFour"].any fun n => names.contains (w!"Leanify.Structures." ++ n)
+
 /-- A map without a domain, `$x\mapsto x^2$`: a function of a real number. In the second reading of a sentence (`openLetters`) it is one of an element of a type of
 the article (`Elab.openType`). -/
 def bareMap (sc : Scope) (v : Codes) (body : MT) : M (Tm × Ty) := do
@@ -13570,6 +13589,21 @@ def bareMap (sc : Scope) (v : Codes) (body : MT) : M (Tm × Ty) := do
   | some ty => Elab.lam F sc (.id v) [ty] none body
   | none => do
     Elab.noteUnsaid [v]
+    -- (`Let $G$ be a group. Then $x\mapsto x^2$ is injective.`: the body has a meaning for the elements of `G` as well)
+    let st ← get
+    if st.asElements.isNone && !Math.isIndexLetter v && !st.letters.contains v && (MT.names 64 body).contains v then
+      let sets : List (Ty × Codes) := (st.envBinders ++ st.fixed.map (·.2)).filterMap fun (b : BindInfo) => match b.ty with
+        | .fn (.base k) .prop => if Elab.ofElements st.vocab (.base k) && operationsOf st.vocab (b.pred.toList) then some (.base k, w!"$" ++ b.name ++ w!"$") else none
+        | _ => none
+      let types ← (← Elab.typesOfText sc).mapM fun k => do pure (Ty.tvar k, ← Elab.tyName (.tvar k))
+      for (ty, name) in types ++ sets do
+        let reads ← tryCatch (do
+          set { st with asElements := some (ty, name, [v]) }
+          discard <| Elab.lam F sc (.id v) [ty] none body
+          pure true) fun _ => pure false
+        set st
+        if reads then
+          fail E.finding (w!"nothing says what $" ++ v ++ w!"$ is, a real number or an element of " ++ name ++ w!": write the map with its domain (Let $f\\colon K\\to K$ be a map with $f(x)=x^2$ for all $x\\in K$.)")
     Elab.lam F sc (.id v) [.real] (some .real) body
 
 /-- The subject of a predicate: a formula, or a sequence written by its terms (`$(a_n^2)$
@@ -30112,16 +30146,6 @@ def someOf (vs : List Codes) : List (List Codes) :=
   let all : List (List Codes) := vs.foldr (fun v ps => ps.map (v :: ·) ++ ps) [[]]
   (List.range vs.length).reverse.flatMap fun k => all.filter (·.length == k + 1)
 
-/-- The constants of the vocabulary that a term names. -/
-def constsNamed : Tm → List Nat
-  | .const k => [k]
-  | .app a b | .add a b | .sub a b | .mul a b | .div a b | .eq a b | .lt a b | .le a b | .and a b | .or a b | .imp a b | .iff a b | .guard a b =>
-    constsNamed a ++ constsNamed b
-  | .lam _ a b => constsNamed a ++ constsNamed b
-  | .neg a | .abs a | .powNat a _ | .not a | .all _ a | .ex _ a | .the _ a => constsNamed a
-  | .cases a b c => constsNamed a ++ constsNamed b ++ constsNamed c
-  | _ => []
-
 /-- The types of the letters that a term binds. -/
 def typesBound : Tm → List Ty
   | .lam t a b => t :: (typesBound a ++ typesBound b)
@@ -30144,11 +30168,7 @@ def usesOfStructure (V : Vocab) (ts : List Tm) (asks : Bool × Bool) : Bool :=
   let names : List Codes := (ts.flatMap constsNamed).eraseDups.map fun k => V.constLean.getD k []
   let named (l : List Codes) : Bool := l.any fun n => names.contains (w!"Leanify.Structures." ++ n)
   let ordered : Bool := named [w!"IsPoset", w!"TotalS", w!"LatticeS", w!"WellOrderedS", w!"CompleteLatticeS"]
-  let operations : Bool := named [w!"IsGroup", w!"Abelian", w!"Cyclic", w!"SimpleGroup", w!"FGGroup", w!"IsMonoid", w!"IsSemigroup", w!"IsRing", w!"CommRing'",
-    w!"Domain", w!"IsFieldS", w!"DivisionRing'", w!"PID", w!"UFD", w!"LocalRing'", w!"AlgClosed", w!"Perfect", w!"EuclideanS", w!"ModuleOver", w!"VectorSpaceOver",
-    w!"ModuleS", w!"VectorSpaceS", w!"RealVectorSpace", w!"Subspace", w!"IsNormedSpace", w!"Banach", w!"IsInnerProductSpace", w!"Hilbert",
-    -- (`Let $G$ be the symmetric group $S_3$.`)
-    w!"trivialGroup", w!"cyclicGroup", w!"symmetricGroup", w!"alternatingGroup'", w!"dihedralGroup", w!"kleinFour"]
+  let operations : Bool := operationsOf V ts
   (ordered || !(asks.1 || named [w!"le", w!"lt"])) &&
     (operations || !(asks.2 || named [w!"ofReal", w!"ofRealIn", w!"add", w!"sub", w!"mul", w!"div", w!"neg", w!"pow", w!"inv", w!"norm", w!"inner"]))
 
@@ -32672,6 +32692,15 @@ def statesValue (p : List PTok) : Bool :=
   -- (also with an equality sign, `… is given by $c=a+1$`)
   (List.range sp.length).any fun i => (sp[i]?).any (·.1) && givenValue (sp.take i) && !defines ((sp.take i).flatMap (·.2))
 
+/-- `statesValue` for the sentence as it is written, `The optimal constant is given by $c\coloneqq a+1$.`, of which a reading keeps the formula alone. Not of `The height
+of $x$ is given by $h(x)=x^2$.`, whose words name the function. -/
+def statesGiven (p : List PTok) : Bool :=
+  let sp := segs p
+  (List.range sp.length).any fun i => match sp[i]? with
+    | some (true, d) => !((d.takeWhile fun t => !(t.tok == .msym 61 || isDefSign t)).any fun t => t.tok == .msym 40 && (sp.take i).any (·.1)) &&
+      givenValue (sp.take i) && !((sp.take i).flatMap (·.2)).any fun w => isWs w [w!"let", w!"put", w!"define", w!"write", w!"denote", w!"where", w!"set"]
+    | _ => false
+
 def valueStated : Codes :=
   w!"this sentence of a result or a proof defines a symbol and states what its value is the value of, and the statement is not read: write the definition first and the statement in a sentence of its own (Set $c\\coloneqq …$. Then the maximum of … is $c$.)"
 
@@ -35075,7 +35104,8 @@ def compileAttempt (useFixed : Bool) (envs : List (Codes × Nat)) (c : CState) (
         -- (a finding about the sentence that was found before its reading)
         if let some msg := (← get).pendingFinding then fail (if twoNouns.isSome then E.stop else E.finding) msg
         -- (`The sum of $x$ and $y$ is $s\coloneqq x+y$.` in a result: the definition alone would lose the statement)
-        if (isResult || ofProof) && Flex.statesValue part.toks then
+        let stated : Bool := (isResult || ofProof) && (Flex.statesValue part.toks || (parts.length ≤ 1 && Flex.statesGiven asWritten))
+        if stated then
           match sent with
           | .constDefs .. | .defIs .. => fail E.finding Flex.valueStated
           | _ => pure ()
@@ -35116,7 +35146,7 @@ def compileAttempt (useFixed : Bool) (envs : List (Codes × Nat)) (c : CState) (
                   if e'.code == E.stop || (e'.isFinding && rest.isEmpty) then throw e' else others rest
             others alts
         -- (`The set of zeros of $f$ is $S\coloneqq\{0\}$.` in a result, read as the definition of `S` alone)
-        if (isResult || ofProof) && cs.isEmpty && !ds.isEmpty && Flex.statesValue part.toks then fail E.finding Flex.valueStated
+        if stated && cs.isEmpty && !ds.isEmpty then fail E.finding Flex.valueStated
         -- (a letter that a phrase of the sentence introduces is no number that nothing introduces: `Every integer $n$ satisfies … for every $k<n$.`)
         let after ← get
         let made := (after.numbersMade.take (after.numbersMade.length - before.numbersMade.length)).map (·.2)
