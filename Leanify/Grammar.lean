@@ -11527,6 +11527,8 @@ def lastSubject (cs : List Chunk) : List Chunk × List Chunk :=
     -- (`every integer $n>3$ and …`: a noun phrase)
     verb || (!a.head?.any (isWord [w!"every", w!"each", w!"any", w!"all", w!"the", w!"a", w!"an", w!"some", w!"no", w!"both"]) && a.any fun ch => match ch with
       | .m ts => (match Math.parseFormula ts with | some (.chain ..) => true | _ => false)
+      -- (a display with a relation)
+      | .d ts _ => ts.any fun t => (Math.relOf t).isSome
       | _ => false)
   let start := (List.range cs.length).foldl (fun s k => match cs[k]? with
     | some ch =>

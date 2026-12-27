@@ -25329,44 +25329,6 @@ def renewals (c : SentCtx) (range : Bool) (binds : List Bind) (front : List Clau
     modify fun st => { st with said := st.said.filter fun s => !(s.env == st.curEnv && s.letters.any ended.contains) }
   else throw ⟨E.stop, 0 :: out.flatMap fun (v, keep) => (if keep then 1 else 2) :: v ++ [0]⟩
 
-/-- `If $x$ is a real number, then …` about a letter that an earlier sentence has introduced: the words say nothing of it. Where something more is known of the letter (`Suppose that $x>1$.`), they
-may introduce it anew, and the sentence is refused. Not where they introduce another letter beside it (`If $x$ and $y$ are real numbers, …`). `named`: the letters of the sentence. -/
-def checkSaidAgain (c : SentCtx) (binds : List Bind) (front : List Clause) (named : List Codes) : M Unit := do
-  let st ← get
-  if st.additive || c.ctx.kind == .text || c.ctx.standing then return
-  let names := st.envBinders.map (·.name)
-  let singles := binds.flatMap (singleBinds st 6 false)
-  let member (m : MT) : List (Codes × Clause) := match m with
-    | .chain x [(.mem, d)] => if isNumberSet 4 d then ((Elab.symKey x).map fun v => (v, Clause.fact m)).toList else []
-    | _ => []
-  let rec ofClause : Nat → Clause → List (Codes × Clause)
-    | 0, _ => []
-    | f + 1, h => match h with
-      | .both cs => cs.flatMap (ofClause f)
-      | .isA m np false => if h.isNoun || (adjectiveSort st np).isSome then [] else (((match m with | .chain x _ => Elab.symKey x | m => Elab.symKey m)).map fun v => (v, h)).toList
-      | .fact φ | .holds φ | .scoped φ [] none none => (conditionParts 8 φ).flatMap member
-      | _ => []
-  let says : List (Codes × Clause) := (singles.flatMap fun x => match x.1 with
-    | .noun np => if x.2 then (npOwn np).filterMap fun v => (ofKnown st (v :: names) (.noun np)).map (v, ·) else []
-    | .ifCond φ => (conditionParts 8 φ).flatMap member
-    | _ => []) ++ front.flatMap (ofClause 8)
-  if says.isEmpty || !says.all (fun x => names.contains x.1) then return
-  let sc := scopeOf st.envBinders ++ scopeOf (st.fixedAt c.ctx.sec)
-  for (v, k) in says do
-    let some j := st.envBinders.findIdx? (·.name == v) | continue
-    -- (a letter of this sentence, and one that a condition has introduced, `renewals`)
-    if st.opened.any fun o => o.env == st.curEnv && o.name == v && (o.sent == c.idx || o.how == .byIf) then continue
-    let t ← tryCatch (do pure (some (← clauseTm c sc none none (← expandStmt c k)))) fun _ => pure none
-    set st
-    let some t := t | continue
-    let new := (Tm.conjuncts (betaDeep 16 t)).filter (· != .tt)
-    let known := (binderFacts st.envBinders j).filter (· != .tt)
-    if !new.all known.contains then continue
-    if known.any (!new.contains ·) || (← st.envHyps.anyM (speaksOf c j)) || named.any (isDescribedBy st v) then
-      let q := w!"$" ++ v ++ w!"$"
-      fail E.final (w!"the condition says of " ++ q ++ w!" only what it is, and more is known of " ++ q ++ w!" from the sentences before: the words do not say whether this still holds. Write " ++
-        w!"`For every … " ++ q ++ w!" we have …` for a statement about all of them, or leave this condition out")
-
 /-- The finding about a letter that two parts of one sentence introduce: the second would drop what the first says of it. -/
 def twiceText (v : Codes) : Codes :=
   let q := w!"$" ++ v ++ w!"$"
@@ -25671,6 +25633,44 @@ def ofKnown (st0 : St) (known : List Codes) (b : Bind) : Option Clause :=
     | _ => none
   | .ifCond φ => some (.fact φ)
   | _ => none
+
+/-- `If $x$ is a real number, then …` about a letter that an earlier sentence has introduced: the words say nothing of it. Where something more is known of the letter (`Suppose that $x>1$.`), they
+may introduce it anew, and the sentence is refused. Not where they introduce another letter beside it (`If $x$ and $y$ are real numbers, …`). `named`: the letters of the sentence. -/
+def checkSaidAgain (c : SentCtx) (binds : List Bind) (front : List Clause) (named : List Codes) : M Unit := do
+  let st ← get
+  if st.additive || c.ctx.kind == .text || c.ctx.standing then return
+  let names := st.envBinders.map (·.name)
+  let singles := binds.flatMap (singleBinds st 6 false)
+  let member (m : MT) : List (Codes × Clause) := match m with
+    | .chain x [(.mem, d)] => if isNumberSet 4 d then ((Elab.symKey x).map fun v => (v, Clause.fact m)).toList else []
+    | _ => []
+  let rec ofClause : Nat → Clause → List (Codes × Clause)
+    | 0, _ => []
+    | f + 1, h => match h with
+      | .both cs => cs.flatMap (ofClause f)
+      | .isA m np false => if h.isNoun || (adjectiveSort st np).isSome then [] else (((match m with | .chain x _ => Elab.symKey x | m => Elab.symKey m)).map fun v => (v, h)).toList
+      | .fact φ | .holds φ | .scoped φ [] none none => (conditionParts 8 φ).flatMap member
+      | _ => []
+  let says : List (Codes × Clause) := (singles.flatMap fun x => match x.1 with
+    | .noun np => if x.2 then (npOwn np).filterMap fun v => (ofKnown st (v :: names) (.noun np)).map (v, ·) else []
+    | .ifCond φ => (conditionParts 8 φ).flatMap member
+    | _ => []) ++ front.flatMap (ofClause 8)
+  if says.isEmpty || !says.all (fun x => names.contains x.1) then return
+  let sc := scopeOf st.envBinders ++ scopeOf (st.fixedAt c.ctx.sec)
+  for (v, k) in says do
+    let some j := st.envBinders.findIdx? (·.name == v) | continue
+    -- (a letter of this sentence, and one that a condition has introduced, `renewals`)
+    if st.opened.any fun o => o.env == st.curEnv && o.name == v && (o.sent == c.idx || o.how == .byIf) then continue
+    let t ← tryCatch (do pure (some (← clauseTm c sc none none (← expandStmt c k)))) fun _ => pure none
+    set st
+    let some t := t | continue
+    let new := (Tm.conjuncts (betaDeep 16 t)).filter (· != .tt)
+    let known := (binderFacts st.envBinders j).filter (· != .tt)
+    if !new.all known.contains then continue
+    if known.any (!new.contains ·) || (← st.envHyps.anyM (speaksOf c j)) || named.any (isDescribedBy st v) then
+      let q := w!"$" ++ v ++ w!"$"
+      fail E.final (w!"the condition says of " ++ q ++ w!" only what it is, and more is known of " ++ q ++ w!" from the sentences before: the words do not say whether this still holds. Write " ++
+        w!"`For every … " ++ q ++ w!" we have …` for a statement about all of them, or leave this condition out")
 
 /-- The conditions of a statement with the binders `binds` in front, each with the letters that a phrase in front of it introduces: `c` for `$a<b$` of `For
 every $c>0$, if $a<b$, then …`, and none in `If $c>0$ and $a<b$, then …`, where one condition says both. -/

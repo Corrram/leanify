@@ -6782,6 +6782,92 @@ Let $x>0$. Then $x^3>0$. Every $x\in[-2,-1]$ satisfies $x^3<0$.
 Let $x>0$. Then $x^3>0$. For any given $x<0$ we have $x^3<0$.
 = Let $x>0$. Then $x^3>0$. For any $x<0$ we have $x^3<0$.
 
+# A range behind a statement about letters in force, with a second formula
+
+Let $a$, $b$ and $c$ be real numbers. Suppose that $ab>c$ for all $a>1$ and $b>1$. Then $c\le1$.
+= Let $c$ be a real number. Suppose that $st>c$ for all $s>1$ and $t>1$. Then $c\le1$.
+
+Let $a$, $b$ and $c$ be real numbers. If $ab>c$ for all real numbers $a>1$ and $b>1$, then $c\le1$.
+= Let $c$ be a real number. If $st>c$ for all $s>1$ and $t>1$, then $c\le1$.
+
+Let $a$, $b$ and $c$ be real numbers. Suppose that $ab>c$ for every real number $a>1$ and $b>1$. Then $c\le1$.
+! the formula behind the range may be a part of it or a statement of its own
+
+Let $a$, $b$ and $c$ be real numbers. Suppose that $ab>c$ for all $a>1$ or $b>1$. Then $c\le1$.
+! the formula behind the range may be a part of it or a statement of its own
+
+Let $a$ and $b$ be real numbers. Then \[ a+b>2 \] for all $a>1$ and $b>1$.
+= Let $a$ and $b$ be real numbers. Then $a+b>2$ for all $a>1$ and $b>1$.
+
+Let $a$ and $b$ be real numbers. Then \[ ab>1 \] holds for all $a>1$, $b>1$.
+= Let $a$ and $b$ be real numbers. Then $ab>1$ for all $a>1$ and $b>1$.
+
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function and let $x$ and $y$ be real numbers. Then there is a real number $M$ with $f(x)+f(y)\le M$ for all $x\ge0$ and $y\ge0$.
+= Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Then there is a real number $M$ with $f(s)+f(t)\le M$ for all $s\ge0$ and $t\ge0$.
+
+Let $x$ and $y$ be real numbers. Then \[ x^2>0 \] and $x$ is positive or negative.
+~ Let $x$ and $y$ be real numbers. Then $x>0$ or $x^2>0$. Moreover, $x<0$.
+
+# A condition behind `if` on a letter that a range has introduced belongs to its own statement
+
+For every real number $x$ we have $x^2\ge0$. If $x>0$, then $x^3>0$. Moreover, $x^4\ge0$.
+= For every real number $x$ we have $x^2\ge0$. For every real number $x$ with $x>0$ we have $x^3>0$. For every real number $x$ we have $x^4\ge0$.
+
+For every integer $n>1$ we have $n^2>n$. If $n$ is even, then $n^2$ is even. Moreover, $n^3>n$.
+= For every integer $n>1$ we have $n^2>n$. If $n$ is even, then $n^2$ is even. For every integer $n>1$ we have $n^3>n$.
+
+If $x$ is a real number, then $x^2\ge0$. If $x>0$, then $x^3>0$. Moreover, $x^4\ge0$.
+= Let $x$ be a real number. Then $x^2\ge0$. If $x>0$, then $x^3>0$. Moreover, $x^4\ge0$.
+
+For every real number $x$, if $x>0$, then $x^3>0$. Moreover, $x^5>0$.
+= Let $x$ be a real number with $x>0$. Then $x^3>0$. Moreover, $x^5>0$.
+
+# A condition that says of a letter only what it is
+
+Let $x$ be a real number. Suppose that $x>1$. Then $x^2>1$. If $x$ is a real number, then $x^4\ge0$.
+! says of $x$ only what it is
+
+Let $n$ be a positive integer. Then $n^2>0$. We have $n^4\ge0$ whenever $n$ is an integer.
+! says of $n$ only what it is
+
+Let $A$ and $B$ be sets of real numbers with $A\subseteq B$. Then $A\cap B=A$. If $A$ and $B$ are sets of real numbers, then $A\cap B\subseteq B$.
+! only what it is
+
+Let $x$ be a real number. Then $x^2\ge0$. If $x$ is a real number, then $x^4\ge0$.
+= Let $x$ be a real number. Then $x^2\ge0$. Moreover, $x^4\ge0$.
+
+Let $x$ be a real number. Suppose that $x>1$. Then $x^2>1$. If $x$ is an integer, then $x\ge2$.
+= Let $x$ be a real number. Suppose that $x>1$. Then $x^2>1$. If $x\in\mathbb{Z}$, then $x\ge2$.
+
+# A converse that concludes a condition in force
+
+For every real number $x>1$ we have $x^2>1$. Conversely, if $x^2>1$, then $x>1$.
+! repeats a condition that still holds here
+
+For every real number $x>1$ we have $x^2>1$. Conversely, suppose that $x^2>1$. Then $x>1$.
+! repeats a condition that still holds here
+
+For every even integer $n$ the number $n^2$ is even. Conversely, if $n^2$ is even, then $n$ is even.
+! repeats a condition that still holds here
+
+Every finite set $A$ of real numbers is bounded. Conversely, if $A$ is bounded, then $A$ is finite.
+! repeats a condition that still holds here
+
+Let $G$ be an abelian group. Then every subgroup of $G$ is normal. Conversely, if every subgroup of $G$ is normal, then $G$ is abelian.
+! repeats a condition that still holds here
+
+Let $x$ be a real number. Suppose that $x>1$. Then $x^2>1$. Conversely, $x>1$.
+! repeats a condition that still holds here
+
+For every real number $x>1$ we have $x^2>1$. Conversely, let $x$ be a real number with $x^2>1$. Then $x>1$.
+= For every real number $x>1$ we have $x^2>1$. Let $y$ be a real number with $y^2>1$. Then $y>1$.
+
+For every real number $x>1$ we have $x^2>1$. Conversely, for every real number $x$ with $x^2>1$ we have $x>1$.
+= For every real number $x>1$ we have $x^2>1$. Let $y$ be a real number with $y^2>1$. Then $y>1$.
+
+Let $n$ be an integer. If $n$ is even, then $n^2$ is even. Conversely, if $n^2$ is even, then $n$ is even.
+= Let $n$ be an integer. If $n$ is even, then $n^2$ is even. If $n^2$ is even, then $n$ is even.
+
 # `is less than $b$ or $c$` in a condition: `less than` is said of both numbers
 
 Let $a$, $b$ and $c$ be real numbers. If the square of $a$ is less than $b$ or $c$, then $a^2<|b|+|c|$.
