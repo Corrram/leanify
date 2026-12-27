@@ -694,7 +694,10 @@ Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Suppose that $f(x)>f(a)$ for
 ! nothing introduces the ends $a$ and $b$
 
 Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. If $f(x)>f(a)$ for all $x>a$, then $f$ is injective.
-= Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. If $f(y)>f(x)$ for all real numbers $x$ and $y$ with $y>x$, then $f$ is injective.
+= Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. If $f(a)<f(x)$ for all real numbers $a$ and $x$ with $a<x$, then $f$ is injective.
+
+Let $(a_n)_{n\ge1}$ be a sequence of real numbers. Then $a_p>0$ for every prime $p$.
+= Let $(a_n)_{n\ge1}$ be a sequence of real numbers. Then $a_p>0$ for every prime number $p$.
 
 Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. If $f(x)<f(y)$ for all $x<y<M$, then $M<8$.
 = Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Let $M$ be a real number. If $f(x)<f(y)$ for all $x<y<M$, then $M<8$.
