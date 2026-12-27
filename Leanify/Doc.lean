@@ -4418,13 +4418,13 @@ def binderDomain (vs : List Codes) (d : MT) (sc : Scope := []) : M (Ty × Option
     if let some v := Elab.otherObject (← get) vs then fail E.finding (Elab.otherObjectText v)
   -- (in the second reading of a sentence, the letters are elements of a type of the article, `Elab.elementType`)
   if isAlone then
-    if let some k ← Elab.elementType vs then
+    if let some el ← Elab.elementType vs then
       let v := vs.headD []
       let p : Option Tm ← if Math.isBareDomain d then pure none else do
-        let (q, _) ← Elab.term 100000 ((v, .tvar k) :: sc) none (Elab.boundsOf v d)
-        pure (some (.lam (.tvar k) .tt q))
+        let (q, _) ← Elab.term 100000 ((v, el) :: sc) none (Elab.boundsOf v d)
+        pure (some (.lam el .tt q))
       modify fun st => { st with seqs := st.seqs.filter fun e => !vs.contains e.1 }
-      return (.tvar k, p)
+      return (el, p)
   match d with
   | .app (.id s) [lo, hi, d'] =>
     if s != w!"@seq" then domainOf false d sc else do
@@ -8358,7 +8358,7 @@ the article, where `x>0`, `x\ne0` and the conditions behind `with` can be said o
 statement, so that the conditions are read and not kept.) -/
 def elementInfo (before : List Chunk) (v : List MTok) (rest : List Chunk) (outer : Scope) : M (Option BindInfo) := do
   let st ← get
-  let some (k, ls) := st.asElements | return none
+  let some (el, _, ls) := st.asElements | return none
   let some x := varName v | return none
   if !ls.contains x || Math.isIndexLetter x || st.letters.contains x || Grammar.seqParenName v then return none
   let words := before.filterMap fun c => match c with | .w w => if w == w!"and" then none else some w | _ => none
@@ -8369,22 +8369,22 @@ def elementInfo (before : List Chunk) (v : List MTok) (rest : List Chunk) (outer
   let conds : Option (List MT) := if !rest.isEmpty && behind.length == rest.length then none else
     (behind.filter fun c => match c with | .w w => w != w!"and" | _ => true).mapM fun c => match c with | .m ts => Math.parseFormula ts | _ => none
   let some conds := conds | return none
-  let sc : Scope := (x, .tvar k) :: outer
+  let sc : Scope := (x, el) :: outer
   for m in rels.map (fun r => MT.chain (.id x) [(r, .num 0)]) ++ conds do
     let (_, t) ← Elab.term 100000 sc none m
     if t != .prop then fail E.type
   modify fun st => { st with elementsMade := x :: st.elementsMade }
-  return some ⟨x, .tvar k, none⟩
+  return some ⟨x, el, none⟩
 
 /-- In the second reading of a sentence (`openLetters`), a letter with words and no noun as an element of the type of the article: `nonzero $x$` as
 `nonzero element $x$ of $R$`, and a sign as a condition, `positive $x$` as `element $x$ of $K$ with $x>0$`. The words before the letter, the letter, and
 the words after it. -/
 def elementNP (before : List Chunk) (v : List MTok) (rest : List Chunk) : M (Option (List Chunk)) := do
   let st ← get
-  let some (k, ls) := st.asElements | return none
+  let some (_, name, ls) := st.asElements | return none
   let some x := varName v | return none
   if !ls.contains x || Math.isIndexLetter x || st.letters.contains x || Grammar.seqParenName v then return none
-  let nm := (← Elab.tyName (.tvar k)).filter (· != 36)
+  let nm := name.filter (· != 36)
   let ty : MTok := match nm with | 92 :: g => .cmd g | n => .id n
   let sign (w : Codes) : Option MTok :=
     if w == w!"positive" then some (.sym 62) else if w == w!"negative" then some (.sym 60)
@@ -10160,8 +10160,8 @@ def nounBindersImplicitN (np : List Chunk) : Nat → Scope → M (List BindInfo)
       let conds := (match list with
         | some lo => (match lengthPred (some lo) with | .lam _ _ p => [p] | _ => [])
         | none => []) ++ conds.eraseDups
-      if let some k ← Elab.elementType [v] then
-        return (⟨v, .tvar k, none⟩ : BindInfo) :: (← nounBindersImplicitN np f ((v, .tvar k) :: outer))
+      if let some el ← Elab.elementType [v] then
+        return (⟨v, el, none⟩ : BindInfo) :: (← nounBindersImplicitN np f ((v, el) :: outer))
       Elab.newNumber v
       let bs ← nounBindersImplicitN np f ((v, .real) :: outer)
       -- (`a function $f$ with $f(-x)=f(x)$`: the words do not say for which `x`. With a range, `$f(x+h)=f(x)$ for every $x$`, `h` is one number)
@@ -11466,7 +11466,7 @@ def condInfos (φ : MT) (before : List BindInfo) : M (List BindInfo) := do
         set st0
         pure Ty.real
       pure (if Elab.isBase t || Elab.isPredTy t then t else .real)
-    | none => pure (((← Elab.elementType [v]).map Ty.tvar).getD .real)
+    | none => pure ((← Elab.elementType [v]).getD .real)
   let typed ← free.foldlM (fun (acc : Scope) v => do
     let t ← tyOf (acc ++ outer) v
     pure ((v, t) :: acc)) []
@@ -11742,7 +11742,7 @@ where
         | .sup _ (.app _ [.id a, .id b]) => if a == b then none else some (if h == a then b else a)
         | _ => none
       tryCatch (do
-          let hty : Ty := ((← Elab.elementType [h]).map Ty.tvar).getD .real
+          let hty : Ty := (← Elab.elementType [h]).getD .real
           let (t, q) ← binderDomain vs d ((h, hty) :: sc)
           pure (t, q, [(⟨h, hty, if hty == .real then kind else none⟩ : BindInfo)])) fun e2 => do
         let some h2 := other | throw e2
@@ -17571,7 +17571,7 @@ def settleLetters (f : Nat) (pl : LetterPlace) (sc : Scope) (c : Clause) (outer 
 
 /-- The number that a hypothesis of a result uses and nothing introduces: an integer if its letter is that of an index. -/
 def numberInfo (v : Codes) : M (List BindInfo) := do
-  if let some k ← Elab.elementType [v] then return [⟨v, .tvar k, none⟩]
+  if let some el ← Elab.elementType [v] then return [⟨v, el, none⟩]
   Elab.newNumber v
   let st ← get
   let int : Option Tm := if Math.isIndexLetter v && !st.letters.contains v then some (.lam .real .tt (.app (.prim .isInt) (.loc 0))) else none
@@ -19318,6 +19318,7 @@ def adjectiveTmCore (sc : Scope) (t : Tm) (ty : Ty) (defDom : Option Tm) (a : Li
   -- (`$x$ is positive` as `$x>0$` of an element of a type, in the second reading of a sentence, `openLetters`)
   let ofElement : Option Rel := match (← get).asElements, ty, a with
     | some _, .tvar _, [w] => signRel w
+    | some _, .base _, [w] => signRel w
     | _, _, _ => none
   if let some r := ofElement then
     if on.isSome then fail E.unsupported
@@ -27144,26 +27145,86 @@ def someOf (vs : List Codes) : List (List Codes) :=
   let all : List (List Codes) := vs.foldr (fun v ps => ps.map (v :: ·) ++ ps) [[]]
   (List.range vs.length).reverse.flatMap fun k => all.filter (·.length == k + 1)
 
+/-- The constants of the vocabulary that a term names. -/
+def constsNamed : Tm → List Nat
+  | .const k => [k]
+  | .app a b | .add a b | .sub a b | .mul a b | .div a b | .eq a b | .lt a b | .le a b | .and a b | .or a b | .imp a b | .iff a b | .guard a b =>
+    constsNamed a ++ constsNamed b
+  | .lam _ a b => constsNamed a ++ constsNamed b
+  | .neg a | .abs a | .powNat a _ | .not a | .all _ a | .ex _ a | .the _ a => constsNamed a
+  | .cases a b c => constsNamed a ++ constsNamed b ++ constsNamed c
+  | _ => []
+
+/-- The types of the letters that a term binds. -/
+def typesBound : Tm → List Ty
+  | .lam t a b => t :: (typesBound a ++ typesBound b)
+  | .all t a | .ex t a | .the t a => t :: typesBound a
+  | .app a b | .add a b | .sub a b | .mul a b | .div a b | .eq a b | .lt a b | .le a b | .and a b | .or a b | .imp a b | .iff a b | .guard a b =>
+    typesBound a ++ typesBound b
+  | .neg a | .abs a | .powNat a _ | .not a => typesBound a
+  | .cases a b c => typesBound a ++ typesBound b ++ typesBound c
+  | _ => []
+
+/-- What a sentence of the section `sec` is about, in the state `st` after it: the conditions on the letters in force, and what the sentence has claimed or
+defined since the state `before`. -/
+def termsAround (sec : Nat) (before st : St) : List Tm :=
+  (st.envBinders ++ st.fixedAt sec).filterMap (·.pred) ++ (st.claims.drop before.claims.length).map (·.body) ++ st.values.drop before.values.length
+
+/-- Whether the structures that the terms name have what the terms use of their elements: an order (`x\le y` in a partially ordered set, not in a group), and
+operations and numerals (`xy`, `x+y`, `x=1` in a group or a ring, not in a metric space). `asks`: whether a hypothesis, which is kept in its own words, uses an
+order, and whether it uses operations. -/
+def usesOfStructure (V : Vocab) (ts : List Tm) (asks : Bool × Bool) : Bool :=
+  let names : List Codes := (ts.flatMap constsNamed).eraseDups.map fun k => V.constLean.getD k []
+  let named (l : List Codes) : Bool := l.any fun n => names.contains (w!"Leanify.Structures." ++ n)
+  let ordered : Bool := named [w!"IsPoset", w!"TotalS", w!"LatticeS", w!"WellOrderedS", w!"CompleteLatticeS"]
+  let operations : Bool := named [w!"IsGroup", w!"Abelian", w!"Cyclic", w!"SimpleGroup", w!"FGGroup", w!"IsMonoid", w!"IsSemigroup", w!"IsRing", w!"CommRing'",
+    w!"Domain", w!"IsFieldS", w!"DivisionRing'", w!"PID", w!"UFD", w!"LocalRing'", w!"AlgClosed", w!"Perfect", w!"EuclideanS", w!"ModuleOver", w!"VectorSpaceOver",
+    w!"ModuleS", w!"VectorSpaceS", w!"RealVectorSpace", w!"Subspace", w!"IsNormedSpace", w!"Banach", w!"IsInnerProductSpace", w!"Hilbert"]
+  (ordered || !(asks.1 || named [w!"le", w!"lt"])) &&
+    (operations || !(asks.2 || named [w!"ofReal", w!"ofRealIn", w!"add", w!"sub", w!"mul", w!"div", w!"neg", w!"pow", w!"inv", w!"norm", w!"inner"]))
+
 /-- `Let $R$ be a commutative ring. If $xy=0$, then $x=0$ or $y=0$.`: the letters of a sentence that nothing introduces are real numbers
 (`Elab.elementType`), unless the sentence is one about elements of a type of the article as well. It is read again, by `again` in the state
 `before`, with some of them as elements of a type in force or of one that its `claims` name. If that is a statement too, nothing says which of
 the two is meant. (In `If $t>0$, …` beside a group, in `$|G|=n$` and in `$x^n=1$` the letter can only be a number.) No other wording of the sentence
-says it either (`E.stop`). `said`: the letters of the sentence in the order of the text, for the message. -/
-def openLetters (sec : Nat) (before : St) (claims : List Nat) (said : Unit → List Codes) (again : M Unit) : M Unit := do
+says it either (`E.stop`). The same holds beside a structure whose elements have a type of the vocabulary (a group without the field `types`), if it has the order
+or the operations that the sentence uses (`usesOfStructure`), and for a type or a structure that the sentence itself introduces (`A group $G$ is called tame if
+$x^2=1$ for all $x$.`). `said`: the letters of the sentence in the order of the text, for the message. -/
+def openLetters (sec : Nat) (before : St) (claims : List Nat) (words : List PTok) (said : Unit → List Codes) (again : M Unit) : M Unit := do
   let after ← get
   let vs := after.lettersMade.eraseDups.reverse
   if vs.isEmpty || after.asElements.isSome then return
   let used : List Nat := (claims.filterMap fun i => after.claims[i]?).flatMap fun c => tvarsIn c.body
-  let kinds : List Nat := ((after.envBinders ++ after.fixedAt sec).filterMap fun b => match b.ty with | .kind k => some k | _ => none) ++ used
+  let bound := after.envBinders ++ after.fixedAt sec
+  let new : List Nat := (List.range after.tyVars.length).drop before.tyVars.length
+  let kinds : List Nat := (bound.filterMap fun b => match b.ty with | .kind k => some k | _ => none) ++ used ++ new
   -- (not the types that the reading builds itself, a product or the domain of a map)
   let own (k : Nat) : Bool := match (after.tyVars[k]?).map (·.1) with | some (92 :: 64 :: _) => false | t => t.isSome
-  for k in (kinds.eraseDups.filter own).take 4 do
+  let mut types : List (Ty × Codes) := []
+  for k in (kinds.eraseDups.filter own).take 4 do types := types ++ [(.tvar k, ← Elab.tyName (.tvar k))]
+  -- (`Let $G$ be a group.` where the vocabulary has a type for the elements of structures: `G` is a set of them)
+  let elements (t : Ty) : Option Ty := match t with
+    | .fn (.base k) .prop => if Elab.ofElements after.vocab (.base k) then some (.base k) else none
+    | _ => none
+  let sets : List (Ty × Codes) := bound.reverse.filterMap fun b => (elements b.ty).map (·, b.name)
+  let here : List Ty := ((termsAround sec before after).flatMap typesBound).filterMap elements
+  match sets.getLast?, here.head? with
+  | some (t, x), _ => types := types ++ [(t, w!"$" ++ x ++ w!"$")]
+  | none, some t =>
+    let x := (((said ()).filter fun v => !vs.contains v && !Math.isIndexLetter v).head?).getD w!"G"
+    types := types ++ [(t, w!"$" ++ x ++ w!"$")]
+  | none, none => pure ()
+  let hypothesis : Bool := after.envHyps.any fun h => !before.envHyps.any (·.sent == h.sent)
+  let asks : Bool × Bool := if !hypothesis then (false, false) else
+    (words.any fun p => Natural.isBound p.tok, words.any fun p => [Tok.msym 94, .msym 43, .msym 45].contains p.tok || (match p.tok with | .mnum _ => true | _ => false))
+  for (el, ty) in types do
     for ws in (if vs.length ≤ 4 then someOf vs else vs :: vs.map ([·])) do
-      set { before with asElements := some (k, ws) }
+      set { before with asElements := some (el, ty, ws) }
       let reads ← tryCatch (do again; pure true) fun _ => pure false
-      if reads && ws.all (← get).elementsMade.contains then
+      let then_ ← get
+      let fits : Bool := match el with | .base _ => usesOfStructure then_.vocab (termsAround sec before then_) asks | _ => true
+      if reads && fits && ws.all then_.elementsMade.contains then
         set after
-        let ty ← Elab.tyName (.tvar k)
         let one := ws.length == 1
         let order := said ()
         let ws := order.filter ws.contains ++ ws.filter fun v => !order.contains v
@@ -31426,7 +31487,7 @@ def compileAttempt (useFixed : Bool) (envs : List (Codes × Nat)) (c : CState) (
         let numbers := (after.numbersMade.take (after.numbersMade.length - before.numbersMade.length)).map (·.2) ++ after.lettersMade
         if let some v := Compile.noNumberByWords (Natural.items part.toks) numbers then fail E.finding (Compile.unsaidText v [])
         -- (letters that nothing introduces, in a text about the elements of a type: `Let $R$ be a commutative ring. If $xy=0$, then …`)
-        Compile.openLetters s.ctx.sec before cs (fun _ => Natural.lettersIn (Natural.items asWritten)) (discard (Compile.sentence sc used))
+        Compile.openLetters s.ctx.sec before cs part.toks (fun _ => Natural.lettersIn (Natural.items asWritten)) (discard (Compile.sentence sc used))
         Compile.oneMeaning ds
         -- a definition made under hypotheses takes those about its variables
         Compile.defsUnderHyps sc ds

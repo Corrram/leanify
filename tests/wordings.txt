@@ -5455,6 +5455,44 @@ Let $a$ and $b$ be real numbers with $a>b>0$. Then \[ a>0,\quad a>b. \]
 Let $a$ and $b$ be real numbers with $a>b$. Then \[ a^2\ge0,\qquad a\ge0. \]
 ! the display ends with a formula about $a$, which the text has introduced before
 
+# Letters without a domain beside a structure, a number or one of its elements
+
+Let $G$ be a group. Then $xy=yx$ for all $x,y$.
+! nothing says what $x$ and $y$ are, real numbers or elements of $G$
+
+Let $G$ be a group with $xy=yx$ for all $x$ and $y$. Then $G$ is abelian.
+! nothing says what $x$ and $y$ are, real numbers or elements of $G$
+
+Let $G$ be a group. Suppose that $xy=yx$ for all $x$ and $y$. Then $G$ is abelian.
+! nothing says what $x$ and $y$ are, real numbers or elements of $G$
+
+For every group $G$ we have $xy=yx$ for all $x$ and $y$.
+! nothing says what $x$ and $y$ are, real numbers or elements of $G$
+
+Let $P$ be a partially ordered set. If $x\le y$ and $y\le x$, then $x=y$.
+! nothing says what $x$ and $y$ are, real numbers or elements of $P$
+
+A group $G$ is called \emph{tame} if $x^2=1$ for all $x$.
+! nothing says what $x$ is, a real number or an element of $G$
+
+Let $G$ be a group. If $t>0$, then $t^2>0$.
+= Let $G$ be a group. Let $t>0$ be a real number. Then $t^2>0$.
+
+Let $P$ be a partially ordered set. Then $xy=yx$ for all $x$ and $y$.
+= Let $P$ be a partially ordered set. Then $xy=yx$ for all real numbers $x$ and $y$.
+
+%vocab types
+Let $K$ be a field. If $x^2=1$, then $x=1$ or $x=-1$.
+! nothing says what $x$ is, a real number or an element of $K$
+
+%vocab types
+Let $K$ be a field. If $x\in K$ and $x^2=1$, then $x=1$ or $x=-1$.
+= Let $K$ be a field. Let $x\in K$ be such that $x^2=1$. Then $x=1$ or $x=-1$.
+
+%vocab types
+A group $G$ is called \emph{tame} if $x^2=1$ for all $x$.
+! nothing says what $x$ is, a real number or an element of $G$
+
 # An implication behind a list, a range behind the second of two statements, and `with` between two statements
 
 Let $x$ and $y$ be real numbers. Then $x>0$, $y>0$ implies $xy>0$.
