@@ -12901,6 +12901,7 @@ integers have to be introduced (`$n$`, or `$a$` in `$a$ is even`).
 | in a result | in this result and its proof |
 | in an item of a list, in a result or a proof | in this item, and in the proof of the result where no other item introduces the letter |
 | in the running text of a section | in the rest of this section, and in its results that use the letter |
+| in the running text of a section, by a sentence that is not read | in the rest of this section: a result there that uses the letter is refused, and in the next section the letter is free again |
 | in the running text after `Throughout`, `In this paper`, `From now on` | in the rest of the article, and in its results that use the letter |
 
 A result is read as if the letters of the other results and of the other sections did not exist.
