@@ -1,0 +1,362 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab={numbers,series,realsets,realfunctions,polynomials}]{leanify}
+\newtheorem{theorem}{Theorem}
+\begin{document}
+
+What stands in front of a sentence, between its statements and behind them: how far a condition or a
+range reaches, in the line and in a display. A sentence that readers take in two ways is not read, and
+the finding says what to write.
+
+\section{A condition or a phrase in front of a sentence}
+
+\begin{theorem}
+Let $a$ be a real number. If $a>1$, then $a^2>a$, and for every integer $n\ge1$ we have $a^n\ge a$.
+\end{theorem}
+
+\begin{theorem}
+Whenever $a>1$, we have $a^2>a$, so for every integer $n\ge1$ we have $a^n\ge a$.
+\end{theorem}
+
+\begin{theorem}
+For $a>1$ we have $a^2>a$, but for every integer $n\ge1$ we have $a^{-n}<a$.
+\end{theorem}
+
+\begin{theorem}
+For every integer $n>1$ we have $n^2>n$, and for every divisor $d$ of $n$ we have $d\le n$.
+\end{theorem}
+
+\begin{theorem}
+Let $a$ be a real number. If $a>1$, then $a^2>a$, and moreover, for every real number $b>0$, $ab>b$.
+\end{theorem}
+
+\begin{theorem}
+Let $a$ be a real number. Suppose that if $a>1$, then $a^2>a$, and for every integer $n\ge1$ we have $a^n\ge a$. Then $a\le a^2+1$.
+\end{theorem}
+
+\begin{theorem}
+For every prime $p$ we have $p\ge2$, and for $p>2$ we have $p\ge3$.
+\end{theorem}
+
+\begin{theorem}
+For every $a>2$ we have $a^2>4$, and if $a>3$, then $a^2>9$.
+\end{theorem}
+
+\begin{theorem}
+Let $a$ be a real number. If $a>1$, then $a^2>1$, and if moreover $a<2$, then $a^2<4$.
+\end{theorem}
+
+\begin{theorem}
+Let $a$ be a real number. If $a>1$, then $a^2>1$, and if $a<2$ as well, then $a^2<4$.
+\end{theorem}
+
+\section{A later statement about a letter of its own}
+
+\begin{theorem}
+For every $a>2$ we have $a^2>4$, and for every $a>1$ we have $a^2>1$.
+\end{theorem}
+
+\begin{theorem}
+For all $x>0$ we have $x^3>0$, and for all $x<0$ we have $x^3<0$.
+\end{theorem}
+
+\begin{theorem}
+Let $A$ and $B$ be sets of real numbers. For every $x\in A$ we have $x\le\lvert x\rvert$, and for every $x\in B$ we have $-x\le\lvert x\rvert$.
+\end{theorem}
+
+\begin{theorem}
+Let $a$ be a real number. If $a>2$, then $a^2>4$, and for $a<0$ we have $a^2>0$.
+\end{theorem}
+
+\begin{theorem}
+Let $a$ be a real number. If $a>2$, then $a^2>4$, and for every $a>1$ we have $a^2>1$.
+\end{theorem}
+
+\begin{theorem}
+Let $a$ be a real number. If $a>2$, then $a^2>4$, and $a^2>1$ for every $a>1$.
+\end{theorem}
+
+\begin{theorem}
+If $a>2$, then $a^2>4$, and $a^2>1$ for every $a>1$.
+\end{theorem}
+
+\begin{theorem}
+Let $A$ and $B$ be sets of real numbers. If $x\in A$, then $x\le\lvert x\rvert$, while for every $x\in B$ we have $-x\le\lvert x\rvert$.
+\end{theorem}
+
+\begin{theorem}
+Let $a$ be a real number. For every integer $a>2$ we have $a^2>4$, and for every $a>1$ we have $a^2>1$.
+\end{theorem}
+
+\begin{theorem}
+For every integer $n>2$ we have $n^2>4$, and for every $n>1$ we have $n^2>1$.
+\end{theorem}
+
+\begin{theorem}
+Let $a$ and $b$ be real numbers. If $a>2$ and $b>0$, then $ab>0$, and for $a<0$ we have $ab<b$.
+\end{theorem}
+
+\begin{theorem}
+Let $n$ be an integer. If $n$ is even, then $n^2$ is even, and $n^2>9$ if $n>3$.
+\end{theorem}
+
+\begin{theorem}
+Let $a$ be a real number. If $a>0$, then $a^3>0$, and $a^3<1$ if $a<1$.
+\end{theorem}
+
+\begin{theorem}
+Let $n$ be an integer. If $n$ is even, then $n^2$ is even, and $n^2$ is odd if $n$ is odd.
+\end{theorem}
+
+\begin{theorem}
+Let $n$ be an integer. If $n>0$, then $n$ and $n+2$ are positive if $n>5$.
+\end{theorem}
+
+\section{Two sentences in one}
+
+\begin{theorem}
+Let $a$ be a real number. If $a>2$, then $a^2>4$; if $a<0$, then $a^2>0$.
+\end{theorem}
+
+\begin{theorem}
+Let $a$ be a real number. If $a>2$, then $a^2>4$, while if $a<0$, then $a^2>0$.
+\end{theorem}
+
+\begin{theorem}
+If $a>2$, then $a^2>4$; if $a<0$, then $a^2>0$.
+\end{theorem}
+
+\begin{theorem}
+If $a>2$, then $a^2>4$, but if $a<0$, then $a^2>0$.
+\end{theorem}
+
+\begin{theorem}
+For every $a>2$ we have $a^2>4$; for every $a>1$ we have $a^2>1$.
+\end{theorem}
+
+\begin{theorem}
+Let $a$ be a real number. If $a>2$, then $a^2>4$; for $a>1$ we have $a^2>1$.
+\end{theorem}
+
+\begin{theorem}
+Let $A$ and $B$ be sets of real numbers. For every $x\in A$ we have $x\le\lvert x\rvert$; for every $x\in B$ we have $-x\le\lvert x\rvert$.
+\end{theorem}
+
+\begin{theorem}
+If $a>2$, then $a^2>4$; $a^2>1$ for every $a>1$.
+\end{theorem}
+
+\begin{theorem}
+Let $a$ be a real number. If $a>2$, then $a^2>4$; $a^2>1$ if $a>1$.
+\end{theorem}
+
+\begin{theorem}
+For every integer $a>2$ we have $a^2>4$; $a^2>9$ if $a>3$.
+\end{theorem}
+
+\begin{theorem}
+For every prime $p$ we have $p\ge2$; for $p>2$ we have $p\ge3$.
+\end{theorem}
+
+\section{Behind the words such that, and behind a comma and with}
+
+\begin{theorem}
+Let $a$ and $b$ be real numbers and let $S$ be a set of real numbers. Then there is a real number $y$ such that if $a>1$, then $b>y$, and for all $x\in S$ we have $x\le\lvert x\rvert$.
+\end{theorem}
+
+\begin{theorem}
+Let $a$ and $b$ be real numbers. Then there is a real number $y$ such that if $a>1$, then $b>y$, and if $a<0$, then $b<y$.
+\end{theorem}
+
+\begin{theorem}
+Let $a$ and $b$ be real numbers. Then there is a real number $y$ such that whenever $a>1$, we have $b>y$, and whenever $a<0$, we have $b<y$.
+\end{theorem}
+
+\begin{theorem}
+Let $S$ be a set of real numbers and let $a$ be a real number. Then there is a real number $y$ such that for every $x\in S$ we have $x+y>x$, and if $a>0$, then $a+y>0$.
+\end{theorem}
+
+\begin{theorem}
+Let $a$ be a real number and let $A$ and $S$ be sets of real numbers. For every $x\in A$ we have $x^2\ge0$, and if $a>0$, then $ax\le\lvert ax\rvert$, and for every $z\in S$ we have $z^2\ge0$.
+\end{theorem}
+
+\begin{theorem}
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. For $0<v<1$ we have $f(v)\ge0$, and $f$ is nonincreasing on $(0,1)$, with $f(v)=1$ for $v\le\frac12$ and $f(v)=0$ for $v\ge\frac23$.
+\end{theorem}
+
+\section{A and B before an equivalence or an implication}
+
+\begin{theorem}
+Let $a$, $b$ and $c$ be real numbers. Then $a>1$ and $b>2$ if and only if $c>3$.
+\end{theorem}
+
+\begin{theorem}
+Let $a$, $b$ and $c$ be real numbers. Then $a>1$ and $b$ is positive if and only if $c$ is negative.
+\end{theorem}
+
+\begin{theorem}
+Let $a$, $b$ and $c$ be real numbers. Then $a>1$ and $b>2$ implies $c>3$.
+\end{theorem}
+
+\begin{theorem}
+Let $a$, $b$ and $c$ be real numbers. Then $a>1$, and $b>2$ if and only if $c>3$.
+\end{theorem}
+
+\begin{theorem}
+Let $a$, $b$ and $c$ be real numbers. Then both $a>1$ and $b>2$ hold if and only if $c>3$.
+\end{theorem}
+
+\begin{theorem}
+Let $a$ be a real number. Then $\lvert a\rvert\ge0$ and $\lvert a\rvert=0$ if and only if $a=0$.
+\end{theorem}
+
+\begin{theorem}
+Let $a$, $b$ and $c$ be real numbers. Then $a>1$ and $b>2\iff c>3$.
+\end{theorem}
+
+\begin{theorem}
+Let $a$, $b$ and $c$ be real numbers. Then
+\[ a>1\text{ and }b>2\iff c>3. \]
+\end{theorem}
+
+\begin{theorem}
+Let $a$, $b$ and $c$ be real numbers. Then
+\[ c>3\iff a>1\text{ and }b>2. \]
+\end{theorem}
+
+\begin{theorem}
+Let $a$, $b$ and $c$ be real numbers. Then
+\[ c>3\implies a>1\text{ or }b>2. \]
+\end{theorem}
+
+\begin{theorem}
+Let $a$, $b$ and $c$ be real numbers. Then
+\[ a>1\iff b>2\quad\text{and}\quad c>3. \]
+\end{theorem}
+
+\begin{theorem}
+Let $a$ be a real number. Then $\lvert a\rvert\ge0$ and $\lvert a\rvert=0\iff a=0$.
+\end{theorem}
+
+\section{Two statements beside each other}
+
+\begin{theorem}
+Let $x$ be a real number. Then $x^2\ge0$, $x^2>0$ if $x\ne0$.
+\end{theorem}
+
+\begin{theorem}
+Let $x$ be a real number. Then $x^2\ge0$, $x^2=0$ if and only if $x=0$.
+\end{theorem}
+
+\begin{theorem}
+Let $a$, $b$, $c$ and $d$ be real numbers. Then $a>1$, $b>2$, $d>4$ if $c>3$.
+\end{theorem}
+
+\begin{theorem}
+Let $x$ be a real number. Then
+\[ x^2\ge0,\qquad x^2>0\quad\text{if }x\ne0. \]
+\end{theorem}
+
+\begin{theorem}
+Let $x$ be a real number. Then
+\[ x^2\ge0,\qquad x^2=0\quad\text{if and only if}\quad x=0. \]
+\end{theorem}
+
+\begin{theorem}
+Let $x$ be a real number. Then
+\[ x^2\ge0,\qquad x=0\quad\text{only if }x^2=0. \]
+\end{theorem}
+
+\begin{theorem}
+Let $x$ be a real number. Then
+\[ x^2\ge0,\qquad x>1\quad\text{or}\quad x\le1. \]
+\end{theorem}
+
+\begin{theorem}
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function and let $A$ be a set of real numbers. Suppose that
+\[ f(0)=1,\qquad f(x)>0\quad\text{for all }x\in A. \]
+Then $f(0)>0$.
+\end{theorem}
+
+\begin{theorem}
+Let $x$ be a real number. Then
+\begin{align*}
+  x^2&\ge0,\\
+  x^2&>0\quad\text{if }x\ne0.
+\end{align*}
+\end{theorem}
+
+\section{A range behind the formulas of a display}
+
+\begin{theorem}
+For every real number $x$ we have
+\[ \lvert x\rvert=x,\qquad x\ge0. \]
+\end{theorem}
+
+\begin{theorem}
+For every real number $x$,
+\begin{align*}
+  \lvert x\rvert&=x,\qquad x\ge0,\\
+  \lvert x\rvert&=-x,\qquad x<0.
+\end{align*}
+\end{theorem}
+
+\begin{theorem}
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function such that for all real numbers $x$ and $y$,
+\[ f(x)<f(y),\qquad x<y. \]
+Then $f(0)<f(1)$.
+\end{theorem}
+
+\begin{theorem}
+Let $x$ be a real number. Then
+\begin{align*}
+  x&\le x^2,&&x>2,\\
+  x&\le x^3,&&x>3.
+\end{align*}
+\end{theorem}
+
+\begin{theorem}
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function such that
+\begin{align*}
+  f(x)&=1\qquad(x\ge0),\\
+  f(x)&=0\qquad(x<0).
+\end{align*}
+Then $f(1)=1$.
+\end{theorem}
+
+\begin{theorem}
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Then
+\[ \begin{aligned} f(x)&=1,\qquad x\ge0,\\ f(x)&=0,\qquad x<0. \end{aligned} \]
+\end{theorem}
+
+\begin{theorem}
+Let $x$ be a real number. Then
+\[ \lvert x\rvert=x\quad(x\ge0),\qquad \lvert x\rvert=-x\quad(x<0). \]
+\end{theorem}
+
+\begin{theorem}
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function and let $A$ be a set of real numbers. Then
+\[ f(0)=1,\qquad f(x)>0,\qquad x\in A. \]
+\end{theorem}
+
+\begin{theorem}
+Let $x$, $y$ and $z$ be real numbers. Then
+\[ x\le y,\qquad y\le z. \]
+\end{theorem}
+
+\begin{theorem}
+Let $x$ be a real number. Then
+\[ x^2\ge0,\qquad x\le\lvert x\rvert. \]
+\end{theorem}
+
+\begin{theorem}
+For every $x>1$ we have
+\[ x\le x^2,\qquad x>2. \]
+\end{theorem}
+
+\begin{theorem}
+Let $x$ be a real number. Then
+\[ x^2\ge0,\qquad x^4\ge0,\qquad x>0. \]
+\end{theorem}
+
+\end{document}
