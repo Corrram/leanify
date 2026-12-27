@@ -92,12 +92,16 @@ for w in ("if", "whenever", "when", "provided that"):
     t("{A} " + w + " {B} but {C}")
     t("{A} or {B}, " + w + " {C}", imp("C", "A or B"))
     t("{A}, or {B} " + w + " {C}", imp("C", "A or B"))
+    t("{A}, {B} " + w + " {C}", "A and " + imp("C", "B"))
+    t("{A}, {B}, {C} " + w + " {D}")
 t("{A} unless {B}", "A or B")
 t("{A} unless {B} and {C}", "A or (B and C)")
 t("{A} unless {B} or {C}", "A or B or C")
 t("{A} and {B} unless {C}")
 t("{A}, and {B} unless {C}", "A and (B or C)")
 t("{A} and {B}, unless {C}", "(A and B) or C")
+t("{A}, {B} unless {C}", "A and (B or C)")
+t("{A}, {B} only if {C}", "A and " + imp("B", "C"))
 t("{A} or {B} unless {C}", "A or B or C")
 t("unless {A}, {B}", "A or B")
 t("{A} only if {B}", imp("A", "B"))
@@ -149,13 +153,17 @@ t("{A} implies {B}", imp("A", "B"))
 t("{A} implies that {B}", imp("A", "B"))
 t("{A} implies {B} and {C}", imp("A", "B and C"))
 t("{A} and {B} imply {C}", imp("A and B", "C"))
+t("{A} and {B} implies {C}")
+t("{A} or {B} implies {C}")
 for w in ("if and only if", "iff", "precisely when", "exactly when"):
     t("{A} " + w + " {B}", iff("A", "B"))
     t("{A} " + w + " {B} and {C}", iff("A", "B and C"))
     t("{A} " + w + " {B} or {C}", iff("A", "B or C"))
     t("{A} " + w + " {B}, and {C}", iff("A", "B") + " and C")
-    t("{A} and {B} " + w + " {C}", "A and " + iff("B", "C"))
+    t("{A} and {B} " + w + " {C}")
     t("{A}, and {B} " + w + " {C}", "A and " + iff("B", "C"))
+    t("{A}, {B} " + w + " {C}", "A and " + iff("B", "C"))
+    t("{A}, {B}, {C} " + w + " {D}")
     t("{A} or {B} " + w + " {C}")
     t("both {A} and {B} " + w + " {C}", iff("A and B", "C"))
     t("{A} and {B} hold " + w + " {C}", iff("A and B", "C"))
@@ -190,6 +198,11 @@ for w, W in (
     t(W + ", {P} or {Q}", ALL(f"{P} or {Q}"))
     t(W + " we have {P} or {Q}", ALL(f"{P} or {Q}"))
     t(W + " we have {P}, and {A}", ALL(P) + " and A", ALL(f"{P} and A"))
+    # what stands in front of the first statement is about the later ones too, also where these begin with a phrase of their own
+    for link in (", and ", ", so ", ", and hence ", ", but ", ", and moreover "):
+        t("if {A}, then {B}" + link + W + " we have {P}", imp("A", "B and " + ALL(P)))
+        t("whenever {A}, we have {B}" + link + W + " we have {P}", imp("A", "B and " + ALL(P)))
+    t("if {A}, then {B}; " + W + " we have {P}", imp("A", "B and " + ALL(P)), imp("A", "B") + " and " + ALL(P))
     t(W + " we have {P} and {A}", ALL(f"{P} and A"), ALL(P) + " and A")
     t(W + " we have {P} if {A}", imp("A", ALL(P)))
     t(W + " we have {P} if {Q}", ALL(imp(Q, P)))
@@ -217,7 +230,7 @@ for w, W in (
     t("{P} " + w + " if and only if {A}", iff("A", ALL(P)))
     t("{A} if and only if {B} or {P} " + w, iff("A", "B or " + ALL(P)))
     t("{A} if and only if {P} or {Q} " + w, iff("A", ALL(f"{P} or {Q}")))
-    t("{A} and {P} " + w + " if and only if {B}", "A and " + iff(ALL(P), "B"))
+    t("{A} and {P} " + w + " if and only if {B}")
     t("{P} " + w + " if {A}", imp("A", ALL(P)))
     t("{P} " + w + " whenever {A}", imp("A", ALL(P)))
     t("{A} whenever {P} " + w, imp(ALL(P), "A"))
@@ -441,7 +454,6 @@ def place(pos, s):
 
 
 FRONT = re.compile(r"\b(if|iff|whenever|when|unless|provided|then|precisely|exactly)\b|;")
-COMMA = re.compile(r",(?! ?(?:\{[A-DPQ]\}, )*(?:and|or|both|either)? ?\{[A-DPQ]\}$)")
 LIST = re.compile(r"^(?:\{[A-DPQ]\}, )+(?:and |or )?\{[A-DPQ]\}")
 
 
@@ -472,7 +484,7 @@ def models(names):
 
 
 def sentences():
-    """(the place of the sentence, its pattern, the theorem, the meanings of the theorem)"""
+    """(the pattern of the sentence, the theorem, the meanings of the theorem)"""
     seen = set()
     for atoms in (ATOMS, NATURAL):
         for pat, ms, only in T:
@@ -483,7 +495,7 @@ def sentences():
                     text = place(pos, s)
                     if text not in seen:
                         seen.add(text)
-                        yield pos, pat, text, [wanted(pos, m) for m in ms]
+                        yield pat, text, [wanted(pos, m) for m in ms]
 
 
 def judge(pat, meanings, claims):
@@ -501,7 +513,13 @@ def judge(pat, meanings, claims):
     return "wrong" if meanings else "guess"
 
 
-def test(read, every=1):
-    cases = list(sentences())[::every]
-    for (pos, pat, text, ms), r in zip(cases, read([c[2] for c in cases])):
+def judged(read, cases):
+    """The kind of each sentence, given as `sentences` has them; the meanings `None`: the test does not know them."""
+    known = [c for c in cases if c[2] is not None]
+    yield from (("skipped", text[len(CTX) :], []) for _, text, ms in cases if ms is None)
+    for (pat, text, ms), r in zip(known, read([c[1] for c in known])):
         yield (judge(pat, ms, r["claims"]) if r["read"] else "unread"), text[len(CTX) :], r["claims"]
+
+
+def test(read, part=slice(None)):
+    yield from judged(read, list(sentences())[part])

@@ -140,8 +140,8 @@ def same(a, b):
     return pairs.same(a, b) or pairs.same(*[dict(r, claims=[needed(c) for c in r["claims"]]) for r in (a, b)])
 
 
-def test(read, every=1):
-    cases = [*ranges(), *subjects(), *conditions()][::every]
+def test(read, part=slice(None)):
+    cases = [*ranges(), *subjects(), *conditions()][part]
     texts = sorted({t for c in cases for t in c if t})
     res = dict(zip(texts, read(texts)))
     for text, plain in cases:

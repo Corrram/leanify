@@ -722,9 +722,6 @@ def freeTvarsVia (tvs : List (List Nat)) (t : Tm) : List Nat :=
   -- (in the order of their numbers)
   (List.range ((ns.foldl max 0) + 1)).filter ns.contains
 
-/-- The types that the article binds which the term names and does not bind itself. -/
-def freeTvars (t : Tm) : List Nat := freeTvarsVia [] t
-
 /-- The definitions of the article that the term uses. -/
 def globs : Tm → List Nat
   | .glob i | .globAt i _ => [i]

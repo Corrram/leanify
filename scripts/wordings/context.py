@@ -81,9 +81,9 @@ def without(report, k):
     return dict(report, definitions=named)
 
 
-def test(read, every=1):
-    texts = words.statements()[::every]
-    alone = [(t, r) for t, r in zip(texts, read(texts)) if r["read"]]
+def test(read, part=slice(None)):
+    alone, others = pairs.alone(read, words.statements()[part])
+    yield from others
     for (t, r), s in zip(alone, read([after(t, BEFORE) for t, _ in alone])):
         if [sentence for sentence, _ in s["why"] if "wibbles" not in sentence]:
             yield "unread", t, []
@@ -92,10 +92,10 @@ def test(read, every=1):
         else:
             yield "wrong", t, ["after the unread sentence:", *s["claims"], "alone:", *r["claims"]]
     earlier = [("theorem", theorem, what, *e) for what, e in EARLIER.items()]
-    earlier += [(name, part, what, says, 0, never) for what, (says, never) in SAYS.items() for name, part in (("theorem", theorem), ("section", section))]
+    earlier += [(name, place, what, says, 0, never) for what, (says, never) in SAYS.items() for name, place in (("theorem", theorem), ("section", section))]
     earlier.append(("definition", definitions, "names with an index", NAMED, 1, ""))
-    for name, part, what, says, count, never in earlier:
-        before = [part(t, says, never) for t, _ in alone]
+    for name, place, what, says, count, never in earlier:
+        before = [place(t, says, never) for t, _ in alone]
         cases = [(t, r, b, k) for (t, r), (b, k) in zip(alone, before) if k]
         for (t, r, _, k), s in zip(cases, read([after(t, b) for t, _, b, _ in cases])):
             if s["read"] and pairs.same(without(r, 0), without(s, k * count)):

@@ -13,7 +13,7 @@ for all truth values of the statements, as in the test `connectives`."""
 
 import itertools
 
-from .connectives import ATOMS, CTX, iff, imp, judge, place
+from .connectives import ATOMS, iff, imp, judged, place
 
 # the words between two statements: how they are written, what they say, whether a comma stands before them
 JOINTS = [
@@ -49,8 +49,8 @@ def joined(xs, ops):
     return xs[0] if not ops else (conj if kinds == {"and"} else disj)(xs)
 
 
-def block(xs, js, inner=False):
-    """The meaning of statements without a comma between them (`inner`: they are a condition, or a side of `if and only if`)."""
+def block(xs, js):
+    """The meaning of statements without a comma between them."""
     ops = [o for _, o, _ in js]
     links = [i for i, o in enumerate(ops) if o in ("if", "iff")]
     if not links:
@@ -79,10 +79,10 @@ def block(xs, js, inner=False):
         if "and" in l or "so" in l:
             raise Open
         return imp(joined(xs[i + 1 :], r), joined(xs[: i + 1], l))
-    if set(l) <= {"and", "so"} and not (l and (r or inner)):
-        # `A and B if and only if C`: two claims (docs/writing.md)
-        return conj(xs[:i] + [iff(xs[i], joined(xs[i + 1 :], r))])
-    raise Open
+    if l:
+        # `A and B if and only if C`: the equivalence may be one of `B` alone or of both
+        raise Open
+    return iff(xs[i], joined(xs[i + 1 :], r))
 
 
 def whole(xs, js):
@@ -97,7 +97,7 @@ def whole(xs, js):
         # behind a comma: about all before it. `A, so B, if and only if C`: of both, or of `B`
         if any(o == "so" for _, o, _ in js[i + 1 :]) or op == "iff" and any(o == "so" for _, o, _ in js[:i]):
             raise Open
-        r = block(xs[i + 1 :], js[i + 1 :], True)
+        r = block(xs[i + 1 :], js[i + 1 :])
         l = whole(xs[: i + 1], js[:i])
         return imp(r, l) if op == "if" else iff(l, r)
     r = block(xs[i + 1 :], js[i + 1 :])
@@ -164,7 +164,7 @@ def expected(pos, xs, js, either):
 
 
 def sentences():
-    """(the place of the sentence, its pattern, the theorem, its meanings; none: it has to be refused)"""
+    """(its pattern, the theorem, its meanings; none: it has to be refused; `None`: the test does not know them)"""
     seen = set()
     for n in (3, 4):
         names = "ABCD"[:n]
@@ -180,7 +180,7 @@ def sentences():
                     except Open:
                         ms = []
                     except Unsure:
-                        continue
+                        ms = None
                     for style in ((0,) * n, (1,) * n, (0, 1, 0, 1)[:n], (1, 0, 0, 1)[:n]) if n == 3 else ((0,) * n, (0, 1, 1, 0)):
                         s = pat
                         for name, k in zip(names, style):
@@ -188,10 +188,8 @@ def sentences():
                         text = place(pos, s)
                         if text not in seen:
                             seen.add(text)
-                            yield pos, pat, text, ms
+                            yield pat, text, ms
 
 
-def test(read, every=1):
-    cases = list(sentences())[::every]
-    for (pos, pat, text, ms), r in zip(cases, read([c[2] for c in cases])):
-        yield (judge(pat, ms, r["claims"]) if r["read"] else "unread"), text[len(CTX) :], r["claims"]
+def test(read, part=slice(None)):
+    yield from judged(read, list(sentences())[part])

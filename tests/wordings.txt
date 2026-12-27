@@ -533,6 +533,44 @@ Let $n$ be an integer. Whenever $n>3$, we have $n^2>9$.
 Let $n$ be an integer. Then $n>5$ if and only if whenever $n>3$, $n>4$.
 = Let $n$ be an integer. Then $n>5$ if and only if $n>3$ implies $n>4$.
 
+Let $n$ be a positive integer. If $n$ has a prime divisor $p$, then $p\le n$.
+! p is not defined outside the phrase
+
+Let $n$ be a positive integer. If $n$ has a divisor $d$ and $d>1$, then $n>1$.
+! d is not defined outside the phrase
+
+Let $n$ be a positive integer. Suppose that $n$ has a divisor $d$. Suppose that $d>1$. Then $n>1$.
+! d is not defined outside the phrase
+
+Let $m$ be an integer. If there are exactly two integers $k>m$, then $k$ is even.
+! k is not defined outside the phrase
+
+For every integer $n>3$ there is an integer $n>5$.
+! two phrases introduce $n$
+
+# The values at which terms exist
+
+Let $f\colon[0,1]\to\mathbb{R}$ be a function. Then $f(x)\le f(y)$ for all $x\le y$.
+= Let $f\colon[0,1]\to\mathbb{R}$ be a function. Then $f(x)\le f(y)$ for all $x,y$ with $x\le y$.
+
+Let $f\colon[0,1]\to\mathbb{R}$ be a function. If $f(x)=f(y)$, then $x=y$.
+= Let $f\colon[0,1]\to\mathbb{R}$ be a function. For all $x,y\in[0,1]$ with $f(x)=f(y)$, we have $x=y$.
+
+Let $f\colon[0,1]\to\mathbb{R}$ be a function. For all $x$ and all $y>f(x)$, we have $y>-5$.
+= Let $f\colon[0,1]\to\mathbb{R}$ be a function. For all $x\in[0,1]$ and all $y>f(x)$, we have $y>-5$.
+
+Let $f\colon[0,1]\to\mathbb{R}$ be a function. Suppose that $x=1$ for all $x$ with $f(x)=0$. Then $f(0)\ne0$.
+= Let $f\colon[0,1]\to\mathbb{R}$ be a function. Suppose that $x=1$ for all $x\in[0,1]$ with $f(x)=0$. Then $f(0)\ne0$.
+
+Let $f\colon[0,1]\to\mathbb{R}$ be a function. There is an $x>0$ such that $f(x)=0$.
+= Let $f\colon[0,1]\to\mathbb{R}$ be a function. There is $x\in(0,1]$ such that $f(x)=0$.
+
+Let $x_1,\dots,x_n$ be real numbers. If $x_i=x_j$, then $i=j$.
+= Let $x_1,\dots,x_n$ be real numbers. For all $1\le i,j\le n$ with $x_i=x_j$, we have $i=j$.
+
+Let $f\colon[0,1]\to\mathbb{R}$ and $g\colon[0,2]\to\mathbb{R}$ be functions. If $f(x)>0$, then $g(x)>0$.
+! do not exist for the same values
+
 # Every word counts
 
 Let $a$ and $b$ be integers. Then $a$ and $b$ are even and nonnegative.
@@ -626,7 +664,12 @@ Let $a$, $b$, $c$ and $d$ be real numbers. Then $a>1$ and $b>2$, if $c>3$.
 = Let $a$, $b$, $c$ and $d$ be real numbers. If $c>3$, then $a>1$. If $c>3$, then $b>2$.
 
 Let $a$, $b$, $c$ and $d$ be real numbers. Then $a>1$ and $b>2$ if and only if $c>3$.
-= Let $a$, $b$, $c$ and $d$ be real numbers. Then $a>1$. Then $b>2$ if and only if $c>3$.
+! the equivalence may be about the last statement alone or about both
+
+! the last statement alone or about both
+
+Let $a$, $b$, $c$ and $d$ be real numbers. Then $a>1$ and $b>2$ hold if and only if $c>3$.
+= Let $a$, $b$, $c$ and $d$ be real numbers. Then $c>3$ if and only if $a>1$ and $b>2$ hold.
 
 Let $A$ be a set of real numbers and let $y$ be an element of $A$. If no $x\in A$ is negative, then $y\ge0$.
 = Let $A$ be a set of real numbers and let $y$ be an element of $A$. If there is no $x\in A$ such that $x$ is negative, then $y\ge0$.
@@ -892,6 +935,23 @@ Let $A$ and $B$ be finite sets of real numbers. Then the sets $A$ and $B$ are bo
 = \begin{definition}For every real number $x$ and every positive integer $n$, let $a_n(x)\coloneqq nx$.\end{definition}
 \begin{theorem}Let $x$ be a real number. Then $a_{2}(x)=2x$.\end{theorem}
 
+# Nouns of operations before a formula
+
+Let $a$ and $b$ be integers. Then the sum $a+b$ is even.
+= Let $a$ and $b$ be integers. Then $a+b$ is even.
+
+Let $a$ and $b$ be integers. Then the product $ab$ is even.
+= Let $a$ and $b$ be integers. Then $ab$ is even.
+
+Let $a$ and $b$ be integers. If the sum $ab$ is even, then $a^2\ge0$.
+! no form reads
+
+Let $a$ and $b$ be integers. If the product $a+b$ is even, then $a^2\ge0$.
+! no form reads
+
+Let $n$ be an integer and let $S=n+1$. If the sum $S$ is even, then $n$ is odd.
+= Let $n$ be an integer and let $S=n+1$. If $S$ is even, then $n$ is odd.
+
 # Several statements about one letter
 
 If $x>0$, then $x^3>0$. If $x<0$, then $x^3<0$.
@@ -956,6 +1016,27 @@ If $a>0$, then $a^3>0$. If $x>a$, then $x+a>2a$.
 
 Let $x>0$. Then $x^3>0$. Let $x<0$. Then $x^3<0$.
 = Let $x$ be a real number. If $x>0$, then $x^3>0$. If $x<0$, then $x^3<0$.
+
+For every $x\in[-1,1]$ we have $x^2\le1$. For $x=-1$, we have $x^2=1$.
+= Let $x$ be a real number. If $x\in[-1,1]$, then $x^2\le1$. If $x=-1$, then $x^2=1$.
+
+If $x\in(0,1)$, then $x^2<x$. If $x=1$, then $x^2=x$. If $x\in(1,2)$, then $x^2>x$.
+= Let $x$ be a real number. If $x\in(0,1)$, then $x^2<x$. If $x=1$, then $x^2=x$. If $x\in(1,2)$, then $x^2>x$.
+
+For $x=1$, we have $x^2=x$. If $x>1$, then $x^2>x$.
+= Let $x$ be a real number. If $x=1$, then $x^2=x$. If $x>1$, then $x^2>x$.
+
+For $x\in[0,1]$, we have $x^2\le x$. For $x\in\{0,1\}$, we have $x^2=x$.
+= Let $x$ be a real number. If $x\in[0,1]$, then $x^2\le x$. If $x\in\{0,1\}$, then $x^2=x$.
+
+For $n=2$, we have $n^2=4$. If $n$ is an odd integer, then $n^2$ is odd.
+= For $m=2$, we have $m^2=4$. If $n$ is an odd integer, then $n^2$ is odd.
+
+For $x=1$, we have $x^2=x$. Moreover, $x^3=x$.
+= Let $x$ be a real number. If $x=1$, then $x^2=x$. If $x=1$, then $x^3=x$.
+
+If $x\in(0,y)$, then $x<y$. If $x=1$, then $x^2=x$.
+! an earlier sentence states a condition on $x$, and the words do not say whether this one is added to it or takes its place
 
 If $x\in[0,1]$, then $x^2\le1$. If $x$ is irrational, then $x\ne\frac12$.
 ! an earlier sentence states a condition on $x$, and the words do not say whether this one is added to it or takes its place
@@ -1428,6 +1509,71 @@ Let $x$ be a real number. Then $x+1=0$ for $x=-1$.
 Let $x$ be a real number. Then $2x=1$ for $x=\frac12$.
 = Let $x$ be a real number. If $x=\frac12$, then $2x=1$.
 
+# Values of a letter in force
+
+Let $n\in[-1,1]$, and let $a\coloneqq n^2$. For $n=1$, we have $a=1$.
+= Let $n\in[-1,1]$, and let $a\coloneqq n^2$. If $n=1$, then $a=1$.
+
+Let $n\in[-1,1]$, and let $b\ge n$ be a real number. For $n=1$, we have $b\ge1$.
+= Let $n\in[-1,1]$, and let $b\ge n$ be a real number. If $n=1$, then $b\ge1$.
+
+Let $x$ and $y$ be real numbers with $x<y$. For $y=1$, we have $x<1$.
+= Let $x$ and $y$ be real numbers with $x<y$. If $y=1$, then $x<1$.
+
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function and let $t>0$. Suppose that $f(x)\ge t$ for all $x$. For $t=1$, we have $f(0)\ge1$.
+= Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function and let $t>0$. Suppose that $f(x)\ge t$ for all $x$. If $t=1$, then $f(0)\ge1$.
+
+Let $n\in[-1,1]$, and let $b\ge n$ be a real number. For $n=1$, this number is not negative, that is, $b\ge0$.
+= Let $n\in[-1,1]$, and let $b\ge n$ be a real number. If $n=1$, then $b\ge0$.
+
+Let $n\in[-1,1]$. For $n=-1$, we have $-1<0$.
+= Then $-1<0$.
+
+Let $n\in[-1,1]$. Then $2>1$ for $n=1$.
+= Then $2>1$.
+
+For every $n\in[-1,1]$, we have $n^2\le1$. For $n=-1$, this number is $1$, that is, $1>0$.
+= For every $n\in[-1,1]$, we have $n^2\le1$. Moreover, $1>0$.
+
+For every $n\in[-1,1]$, we have $n^2\le1$. For $n=1$, we have $2>1$. Moreover, $n^2=1$.
+= For every $n\in[-1,1]$, we have $n^2\le1$. Moreover, $2>1$. For $n=1$, we have $n^2=1$.
+
+For all integers $m<n$, we have $m<n+1$. For $n=1$, we have $m<1$.
+! an earlier sentence states a condition on $n$
+
+# Notations with a letter of the text
+
+Let $a$ be a real number. We write $s(x)$ for $x+a$.
+\begin{theorem}For every $a>0$, we have $s(1)>1$.\end{theorem}
+= \begin{theorem}For every $a>0$, we have $1+a>1$.\end{theorem}
+
+Let $a$ be a real number. We write $s(x)$ for $x+a$.
+\begin{theorem}Let $a>0$. Then $s(1)>1$. Moreover, $s(2)>2$.\end{theorem}
+= \begin{theorem}Let $a>0$. Then $1+a>1$. Moreover, $2+a>2$.\end{theorem}
+
+Let $a$ be a real number. We write $s(x)$ for $x+a$.
+\begin{theorem}For every $a>0$, we have $s(1)>1$.\end{theorem}
+\begin{theorem}For every $a>0$, we have $s(1)>a$.\end{theorem}
+= \begin{theorem}For every $a>0$, we have $1+a>1$.\end{theorem}
+\begin{theorem}For every $a>0$, we have $1+a>a$.\end{theorem}
+
+Let $a$ be a real number. We write $s(x)$ for $x+a$.
+\begin{theorem}For every $a>0$, we have $s(1)>a$.\end{theorem}
+! $a$ is introduced anew here
+
+Let $a$ be a real number. We write $s(x)$ for $x+a$.
+\begin{theorem}Let $a>0$. Then $s(1)>1$. Moreover, $s(2)>a$.\end{theorem}
+! $a$ is introduced anew here
+
+\begin{definition}For $b\in(0,1)$, set $z_b\coloneqq\frac b2$. Set $f(z)\coloneqq z^2$.\end{definition}
+\begin{theorem}We have $f(1)=1$.\end{theorem}
+= \begin{definition}Set $f(x)\coloneqq x^2$.\end{definition}
+\begin{theorem}We have $f(1)=1$.\end{theorem}
+
+\begin{definition}Set $z\coloneqq\frac12$. Set $f(z)\coloneqq z^2$.\end{definition}
+\begin{theorem}We have $f(1)=1$.\end{theorem}
+! $z$ is defined before
+
 # Several ranges behind a statement
 
 Let $a$ and $b$ be real numbers. Then $a+b>2$ for $a>1$ and $b>1$.
@@ -1815,6 +1961,62 @@ For $r>0$, let $D_r=(1,r)$. Then $D_2=D_2$.
 We have $(1)\ge(2)$.
 ! a numeral alone in parentheses
 
+# Pairs that the text uses as sets
+
+Let $I=(1,2)$. Then every $x\in I$ is positive.
+= Let $I$ be the open interval $(1,2)$. Then every $x\in I$ is positive.
+
+For $x\in\mathbb{R}$, let $I_x=(x,x+1)$. Then $1\notin I_1$.
+= For $x\in\mathbb{R}$, let $I_x$ be the open interval $(x,x+1)$. Then $1\notin I_1$.
+
+Let $a>0$ and set $I=(-a,a)$. Then $x^2<a^2$ for every $x\in I$.
+= Let $a>0$. Let $I$ be the open interval $(-a,a)$. Then $x^2<a^2$ for every $x\in I$.
+
+Let $I=(1,2)$. Then $x\mapsto x^2$ is strictly increasing on $I$.
+= Let $I$ be the open interval $(1,2)$. Then $x\mapsto x^2$ is strictly increasing on $I$.
+
+Let $I=(0,2)$ and let $J=(1,3)$. Then $I\cap J=(1,2)$.
+= Let $I$ be the open interval $(0,2)$ and let $J$ be the open interval $(1,3)$. Then $I\cap J=(1,2)$.
+
+Let $a>0$ and set $P=(-a,a)$. Then $a^2>0$.
+! can be a pair or the open interval
+
+\begin{definition}Set $I\coloneqq(1,2)$.\end{definition}
+\begin{theorem}Every $x\in I$ is positive.\end{theorem}
+= \begin{definition}Let $I$ be the open interval $(1,2)$.\end{definition}
+\begin{theorem}Every $x\in I$ is positive.\end{theorem}
+
+\begin{definition}Set $I\coloneqq(1,2)$.\end{definition}
+\begin{theorem}Let $I$ be a finite set of real numbers and let $x\in I$. Then $x^2\ge0$.\end{theorem}
+! can be a pair or the open interval
+
+\begin{definition}Set $I\coloneqq(4,6)$. An ideal of the integers has one generator.\end{definition}
+\begin{theorem}Every $x\in I$ is positive.\end{theorem}
+! can be a pair or the open interval
+
+# The only object with a property
+
+Let $m$ be a positive integer with $m^2=4$. Then $m$ is the only positive integer with $m^2=4$.
+= Let $m$ be a positive integer with $m^2=4$. Then $m$ is a positive integer with $m^2=4$, and every positive integer $n$ with $n^2=4$ is equal to $m$.
+
+Let $x$ be a real number with $x^3=8$. Then $x$ is the only real number with $x^3=8$.
+= Let $x$ be a real number with $x^3=8$. Then $x^3=8$, and every real number $y$ with $y^3=8$ is equal to $x$.
+
+# Sets of pairs whose elements have the letter $e$
+
+\begin{definition}Set $S\coloneqq\{(e,q^2):0\le q\le1,\ -q\le e\le q\}$.\end{definition}
+\begin{theorem}We have $(0,1)\in S$.\end{theorem}
+= \begin{definition}Set $S\coloneqq\{(t,q^2):0\le q\le1,\ -q\le t\le q\}$.\end{definition}
+\begin{theorem}We have $(0,1)\in S$.\end{theorem}
+
+\begin{definition}Set $S\coloneqq\{(e,q^2):0\le q\le1,\ e\le q\}$.\end{definition}
+\begin{theorem}We have $(0,1)\in S$.\end{theorem}
+! is a constant, and this set could also range over it
+
+\begin{definition}Set $S\coloneqq\{(e,e^{-q}):0\le q\le1,\ -q\le e\le q\}$.\end{definition}
+\begin{theorem}We have $(0,1)\in S$.\end{theorem}
+! is a constant, and this set could also range over it
+
 # Sentences after one that is not read
 
 Let $m$ be the wibble of the grok. Let $(a_n)$ be a sequence of real numbers. Suppose that $a_m\ge1$. Then $a_2\ge1$.
@@ -1822,6 +2024,17 @@ Let $m$ be the wibble of the grok. Let $(a_n)$ be a sequence of real numbers. Su
 
 Let $h(x)$ be the wibble of $x$. Let $h(x)=0$. Then $h(1)=0$.
 ! an earlier sentence, which is not read, writes $h$
+
+# Abbreviations before a formula
+
+Let $x$ be a real number. Suppose w.l.o.g. $x>0$. Then $x^3>0$.
+! w.l.o.g. is not read
+
+Let $x$ and $y$ be real numbers with $x<y$. Then there is a real number $z$ s.t. $x<z$ and $z<y$.
+! s.t. is not read
+
+Let $x$ be a real number. Suppose WLOG $x>0$. Then $x^3>0$.
+= Let $x$ be a real number. Suppose $x>0$. Then $x^3>0$.
 
 # Two objects with one letter
 
@@ -1951,6 +2164,26 @@ Let $A$ be a set of positive real numbers with $|A|=3$. Then $0\notin A$.
 
 Let $A$ be a set of real numbers with $A\ge1$. Then $0\notin A$.
 ! a set of numbers where a number is expected
+
+# Bars in sets
+
+Let $A=\{y\in\mathbb{R} | y>1\}$. Then $2\in A$.
+= Let $A=\{y\in\mathbb{R} : y>1\}$. Then $2\in A$.
+
+Let $A=\{y\in\mathbb{R}\,|\,y>1\}$. Then $2\in A$.
+= Let $A=\{y\in\mathbb{R} : y>1\}$. Then $2\in A$.
+
+Let $A=\{y\in\mathbb{R}\vert y>1\}$. Then $2\in A$.
+= Let $A=\{y\in\mathbb{R} : y>1\}$. Then $2\in A$.
+
+Let $A=\left\{y\in\mathbb{R}\,\middle|\,|y|>1\right\}$. Then $2\in A$.
+= Let $A=\{y\in\mathbb{R} : |y|>1\}$. Then $2\in A$.
+
+Let $x$ be a real number. Then $x\in\{|x|,-|x|\}$.
+~ Let $x$ be a real number. Then $x\in\{|x|\}$.
+
+Let $A=\{y\in\mathbb{R} | |y|>1\}$. Then $2\in A$.
+! a set with several bars
 
 # The order of quantifiers
 
@@ -2303,10 +2536,769 @@ Let $x\in[8,9]$. Suppose that $x$ and $y$ are real numbers. Then $x+y>y+7$.
 If $n>2$ is an integer, then $n^2>4$. If $m$ and $n$ are integers and $n<9$, then $m+n<m+9$.
 = If $n>2$ is an integer, then $n^2>4$. For all integers $m$ and $n$ with $n<9$ we have $m+n<m+9$.
 
+# Conditions of a description
+
+Suppose that $m$ is the smallest positive integer $k$ with $k>3$ and $k^2\ne16$. Then $m=5$.
+= Let $m$ be the smallest positive integer $k$ with $k>3$ and $k^2\ne16$. Then $m=5$.
+
+If $m$ is the smallest positive integer for which $m>3$ and $m^2\ne16$, then $m=5$.
+= Let $m$ be the smallest positive integer $k$ with $k>3$ and $k^2\ne16$. Then $m=5$.
+
+Then $m=5$ if $m$ is the smallest positive integer $k$ with $k>3$ and $k^2\ne16$.
+= Let $m$ be the smallest positive integer $k$ with $k>3$ and $k^2\ne16$. Then $m=5$.
+
+Let $m$ be the smallest positive integer $k$ with $k>3$, and $k^2\ne16$. Then $m=5$.
+= Let $m$ be the smallest positive integer $k$ with $k>3$ and $k^2\ne16$. Then $m=5$.
+
+Suppose that $N$ is the number of primes $p$ with $p<10$, and $p>3$. Then $N=2$.
+= Let $N$ be the number of primes $p$ with $p<10$ and $p>3$. Then $N=2$.
+
+Suppose that $m$ is the smallest positive integer $k$ with $k>3$ and $m$ is even. Then $m=4$.
+= Let $m$ be the smallest positive integer $k$ with $k>3$. Suppose that $m$ is even. Then $m=4$.
+
+Suppose that $m$ is the smallest positive integer $k$ such that $k>3$ and $m$ is even. Then $m=4$.
+= Let $m$ be the smallest positive integer $k$ with $k>3$. Suppose that $m$ is even. Then $m=4$.
+
+Let $n$ be a positive integer. Suppose that $m$ is the largest integer $k$ such that $k<n$ and $n>4$. Then $m=n-1$.
+= Let $n$ be a positive integer. Let $m$ be the largest integer $k$ with $k<n$. Suppose that $n>4$. Then $m=n-1$.
+
+Let $n$ be an integer. If $m$ is the smallest positive integer $k$ with $k>3$, and $n>4$, then $n>m$.
+= Let $n$ be an integer. Let $m$ be the smallest positive integer $k$ with $k>3$. If $n>4$, then $n>m$.
+
+Let $b$ be an integer, and let $r$ be the smallest positive integer $k$ for which there is a prime $p$ with $5<p<k$. Then $r=8$.
+= Let $b$ be an integer. Let $r$ be the smallest positive integer $k$ for which there is a prime $p$ with $5<p<k$. Then $r=8$.
+
+Suppose that $m$ is the only multiple of $3$ such that $10<m<13$. Then $m=12$.
+= Let $m$ be the only multiple of $3$ such that $10<m<13$. Then $m=12$.
+
+Suppose that $k_0$ is the only element of $[1,9]$ such that $k_0^2=4$. Then $k_0=2$.
+= Let $k_0$ be the only element $x$ of $[1,9]$ such that $x^2=4$. Then $k_0=2$.
+
+Let $n$ be a positive integer. Let $d$ be the smallest positive divisor $k$ of $n$ with $n>1$. Then $d=1$.
+= Let $n$ be a positive integer. Let $d$ be the smallest positive divisor $k$ of $n$. Suppose that $n>1$. Then $d=1$.
+
+Let $n$ be a positive integer. Let $d$ be the smallest positive divisor $k$ of $n$ satisfying $n^2>10$. Then $d=1$.
+= Let $n$ be a positive integer. Let $d$ be the smallest positive divisor $k$ of $n$. Suppose that $n^2>10$. Then $d=1$.
+
+Let $n$ be an integer. Let $m$ be the smallest positive integer $k$ such that $n>4$. Then $m\le n$.
+! the condition says nothing of the number $k$ that is described
+
+Let $n$ be an integer. Suppose that $m$ is the smallest prime $k$ with $n^2>10$. Then $m\le n$.
+! the condition says nothing of the number $k$ that is described
+
+Let $n$ be an integer. Let $N$ be the number of primes $p$ with $n>4$. Then $N\ge0$.
+! the condition says nothing of the objects $p$ that are counted
+
+Let $A$ be a set of real numbers. Let $y$ be the smallest member of $A$. Then $y\in A$.
+= Let $A$ be a set of real numbers. Let $y$ be the smallest element of $A$. Then $y\in A$.
+
+Define $S$ to be the set of all integers $k$ with $k^2>10$. Then $4\in S$.
+= Let $S$ be the set of all integers $k$ with $k^2>10$. Then $4\in S$.
+
+We define $S$ as the set of all integers $k$ with $k^2>10$. Then $4\in S$.
+= Let $S$ be the set of all integers $k$ with $k^2>10$. Then $4\in S$.
+
+Then $4\in S$, where $S$ is the set of all integers $k$ with $k^2>10$.
+= Let $S$ be the set of all integers $k$ with $k^2>10$. Then $4\in S$.
+
+Then $m=4$, where $m$ denotes the smallest positive integer $k$ with $k^2>10$.
+= Let $m$ be the smallest positive integer $k$ with $k^2>10$. Then $m=4$.
+
+Let $N$ be the number of all primes $p$ with $p<10$. Then $N=4$.
+= Let $N$ be the number of primes $p$ with $p<10$. Then $N=4$.
+
+Let $N$ be the number of integers $k$ that satisfy $0<k<5$. Then $N=4$.
+= Let $N$ be the number of integers $k$ with $0<k<5$. Then $N=4$.
+
+Given an integer $n\ge1$, let $m_n$ be the smallest positive integer $k$ with $k>n$. Then $m_1=2$.
+= For an integer $n\ge1$, let $m_n$ be the smallest positive integer $k$ with $k>n$. Then $m_1=2$.
+
+# The kind of a letter
+
+Suppose that $m$ is an element of $[1,9]$. Then $m^2\ge1$.
+= Let $x$ be a real number in $[1,9]$. Then $x^2\ge1$.
+
+Let $A$ be a set of real numbers. Suppose that $m>1$ and $m\in A$. Then $m^2>1$.
+= Let $A$ be a set of real numbers. Let $x$ be a real number. Suppose that $x>1$ and $x\in A$. Then $x^2>1$.
+
+Let $A$ be a set of real numbers. If $m$ is not an element of $A$, then $m^2\ge0$.
+= Let $A$ be a set of real numbers. Let $x$ be a real number. If $x\notin A$, then $x^2\ge0$.
+
+Suppose that $n_0$ is an element of $[0,1]$. Then $n_0\le1$.
+= Let $x$ be a real number in $[0,1]$. Then $x\le1$.
+
+Suppose that $n$ is irrational. Then $n^2>0$.
+= Let $x$ be a real number. Suppose that $x$ is irrational. Then $x^2>0$.
+
+Let $a$ and $b$ be real numbers. Suppose that $m=\max\{a,b\}$. Then $m\ge a$.
+= Let $a$ and $b$ be real numbers. Let $x$ be a real number. Suppose that $x=\max\{a,b\}$. Then $x\ge a$.
+
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a continuous function. Suppose that $m=f(0)$. Then $m^2=f(0)^2$.
+= Let $f\colon\mathbb{R}\to\mathbb{R}$ be a continuous function. Let $x$ be a real number. Suppose that $x=f(0)$. Then $x^2=f(0)^2$.
+
+Let $a$ and $b$ be positive real numbers. Suppose that $m=\sqrt{ab}$. Then $m^2=ab$.
+= Let $a$ and $b$ be positive real numbers. Let $x$ be a real number. Suppose that $x=\sqrt{ab}$. Then $x^2=ab$.
+
+Suppose that $n_1$ and $n_2$ are elements of $[0,1]$. Then $n_1+n_2\le2$.
+= Let $x$ and $y$ be real numbers. Suppose that $x$ and $y$ are elements of $[0,1]$. Then $x+y\le2$.
+
+Suppose that $n$ is an element of $\mathbb{Q}$ and $n>1$. Then $n^2\ne2$.
+= Let $x$ be a real number. Suppose that $x$ is an element of $\mathbb{Q}$ and $x>1$. Then $x^2\ne2$.
+
+Suppose that $n$ is not an integer. Then $n\ne0$.
+= Let $x$ be a real number. Suppose that $x$ is not an integer. Then $x\ne0$.
+
+Suppose that $n\notin\mathbb{Z}$. Then $n\ne0$.
+= Let $x$ be a real number. Suppose that $x\notin\mathbb{Z}$. Then $x\ne0$.
+
+Let $A\subseteq\mathbb{Z}$. Suppose that $m\notin A$. Then $m^2\ge0$.
+= Let $A\subseteq\mathbb{Z}$. Let $m$ be an integer. Suppose that $m\notin A$. Then $m^2\ge0$.
+
+Suppose that $m\in\{1,2,3\}$ and $m>1$. Then $m\ge2$.
+= Let $m$ be an integer. Suppose that $m\in\{1,2,3\}$ and $m>1$. Then $m\ge2$.
+
+# Letters that several sentences share
+
+Let $x$ be a real number. Suppose that $x>1$. Then $x>0$. For every real number $x$ we have $x^2\ge0$.
+= Let $x$ be a real number. Suppose that $x>1$. Then $x>0$. For every real number $y$ we have $y^2\ge0$.
+
+Let $x$ and $y$ be real numbers. Suppose that $x<y$. Then $x<y+1$. For every real number $x$ we have $x+y=y+x$.
+= Let $x$ and $y$ be real numbers. Suppose that $x<y$. Then $x<y+1$. For every real number $z$ we have $z+y=y+z$.
+
+Let $x$ be a real number. Suppose that $x>1$. Then $x>0$. For every real number $x$ we have $x^2\ge0$. Then $x>-1$.
+! so that $x$ may be either here
+
+Let $n$ be an integer. Let $k$ be an integer with $n=2k$. Then $n$ is even. Let $k$ be an integer with $n=3k$. Then $n$ is divisible by $3$.
+= \begin{theorem} Let $n$ be an integer. Let $k$ be an integer with $n=2k$. Then $n$ is even. \end{theorem}
+\begin{theorem} Let $n$ be an integer. Let $k$ be an integer with $n=3k$. Then $n$ is divisible by $3$. \end{theorem}
+
+Let $a>0$. Let $x\in[0,a]$. Then $x\le a$. Let $x\in[-1,a+1]$. Then $x\le a+1$.
+= \begin{theorem} Let $a>0$. Let $x\in[0,a]$. Then $x\le a$. \end{theorem}
+\begin{theorem} Let $a>0$. Let $x\in[-1,a+1]$. Then $x\le a+1$. \end{theorem}
+
+\begin{theorem} Let $x$ be a real number. \begin{enumerate} \item Suppose that $x>1$. Then $x>0$. \item Suppose that $x<-1$. Then $x<0$. \end{enumerate} \end{theorem}
+= \begin{theorem} Let $x$ be a real number. If $x>1$, then $x>0$. If $x<-1$, then $x<0$. \end{theorem}
+
+\begin{theorem} Let $x$ be a real number. \begin{enumerate} \item Let $y>0$. Then $x<x+y$. \item Let $y<0$. Then $x+y<x$. \end{enumerate} \end{theorem}
+= \begin{theorem} Let $x$ be a real number. For every $y>0$ we have $x<x+y$. For every $y<0$ we have $x+y<x$. \end{theorem}
+
+\begin{theorem} Let $x$ be a real number. \begin{enumerate} \item\label{first} If $x>1$, then $x^2>1$. \item[(b)] \label{second} If $x<-1$, then $x^2>1$. \end{enumerate} \end{theorem}
+= \begin{theorem} Let $x$ be a real number. If $x>1$, then $x^2>1$. If $x<-1$, then $x^2>1$. \end{theorem}
+
+\begin{theorem} Let $x$ be a real number. \begin{enumerate} \item Let $y$ be a real number with $y>x$. Then $y+1>x$. \item Then $y>x-1$. \end{enumerate} \end{theorem}
+! what an item introduces holds in that item alone
+
+Let $a$ and $b$ be real numbers. If $a<b$ and $c>0$, then $a<b+c$. Moreover, $a+b<a+b+c$.
+= Let $a$ and $b$ be real numbers. For every $c>0$ with $a<b$ we have $a<b+c$. For every $c>0$ we have $a+b<a+b+c$.
+
+Let $(a_n)$ be a sequence of real numbers. Let $a_0\le1$. Then $a_0\le2$.
+= Let $(a_n)$ be a sequence of real numbers. Suppose that $a_0\le1$. Then $a_0\le2$.
+
+Let $(a_n)$ be a sequence of real numbers such that $a_{n+1}\le a_n$ for all $n\ge0$, and let $a_0\le1$. Then $a_1\le1$.
+= Let $(a_n)$ be a sequence of real numbers such that $a_{n+1}\le a_n$ for all $n\ge0$. Suppose that $a_0\le1$. Then $a_1\le1$.
+
+Let $x>0$. Let $(x_n)$ be a sequence of real numbers with $x_n\to x$. Then $x_n^2\to x^2$.
+= Let $c>0$. Let $(x_n)$ be a sequence of real numbers with $x_n\to c$. Then $x_n^2\to c^2$.
+
+Let $x$ be a positive real number. Let $x_1,\ldots,x_n$ be real numbers with $x_i\le x$ for all $i$. Then $x_1\le x$.
+! alone is no number here
+
+Let $(a_n)$ be a sequence of real numbers. Then $2a\le1$.
+! $a$ is a sequence: write the relation of its terms
+
+\begin{theorem} Let $x>1$. Then $x>0$. \end{theorem}
+Let $n$ be an integer. Suppose that $n\ge3$.
+\begin{theorem} Then $n\ge2$. \end{theorem}
+= \begin{theorem} Let $x>1$. Then $x>0$. \end{theorem}
+\begin{theorem} Let $n$ be an integer. Suppose that $n\ge3$. Then $n\ge2$. \end{theorem}
+
+\begin{theorem} Let $x>1$. Then $x>0$. \end{theorem}
+Let $n$ be an integer. We may assume that $n\ge3$.
+\begin{theorem} Then $n\ge2$. \end{theorem}
+! say whether it holds in this result
+
+\begin{theorem} Let $x>1$. Then $x>0$. \end{theorem}
+Let $a$ be a positive real number. Let $b$ be a real number with $b>a$.
+\begin{theorem} Then $b>0$. \end{theorem}
+Now let $a$ be a negative real number.
+\begin{theorem} Then $a<1$. \end{theorem}
+= \begin{theorem} Let $x>1$. Then $x>0$. \end{theorem}
+\begin{theorem} Let $a$ be a positive real number. Let $b$ be a real number with $b>a$. Then $b>0$. \end{theorem}
+\begin{theorem} Let $a$ be a negative real number. Then $a<1$. \end{theorem}
+
+\begin{theorem} Let $x>1$. Then $x>0$. \end{theorem}
+Let $a$ be a positive real number. Let $b$ be a real number with $b>a$.
+\begin{theorem} Then $b>0$. \end{theorem}
+Now let $a$ be a negative real number.
+\begin{theorem} Then $a+b>0$. \end{theorem}
+! was described with the
+
+\begin{theorem} Let $x>1$. Then $x>0$. \end{theorem}
+Let $a$ be a positive real number.
+\begin{theorem} For every $a>1$ we have $a^2>a$. \end{theorem}
+= \begin{theorem} Let $x>1$. Then $x>0$. \end{theorem}
+\begin{theorem} For every $c>1$ we have $c^2>c$. \end{theorem}
+
+\begin{theorem} Let $x$ be a real number. Then $x^2+1>0$. \end{theorem}
+\begin{proof} Let $x\ge0$. Then $x^2\ge0$. Let $x<0$. Then $-x>0$. \end{proof}
+= \begin{theorem} Let $x$ be a real number. Then $x^2+1>0$. \end{theorem}
+\begin{proof} Suppose that $x\ge0$. Then $x^2\ge0$. Suppose now that $x<0$. Then $-x>0$. \end{proof}
+
+# A statement after the statement of a phrase, with another verb
+
+Let $A$ be a set of real numbers and let $c$ be a real number. Then every $x\in A$ satisfies $x>0$ and $c$ exceeds $3$.
+= Let $A$ be a set of real numbers and let $c$ be a real number. Then every $x\in A$ satisfies $x>0$. Moreover, $c>3$.
+
+Let $A$ and $B$ be sets of real numbers and let $c$ be a real number. Then every $x\in A$ satisfies $x>0$ and $c$ belongs to $B$.
+= Let $A$ and $B$ be sets of real numbers and let $c$ be a real number. Then every $x\in A$ satisfies $x>0$. Moreover, $c\in B$.
+
+Let $A$ be a set of real numbers and let $c$ be a real number. Then each element $x$ of $A$ is positive and $c$ equals $3$.
+= Let $A$ be a set of real numbers and let $c$ be a real number. Then every $x\in A$ is positive. Moreover, $c=3$.
+
+Let $A$ be a set of real numbers and let $c$ be a real number. Then there is no $x\in A$ with $x>0$ and $c$ exceeds $3$.
+= Let $A$ be a set of real numbers and let $c$ be a real number. Then there is no $x\in A$ with $x>0$. Moreover, $c>3$.
+
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function and let $A$ be a set of real numbers. Then every $x\in A$ is positive and $f$ vanishes at $0$.
+= Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function and let $A$ be a set of real numbers. Then every $x\in A$ is positive. Moreover, $f(0)=0$.
+
+Let $x$ and $y$ be real numbers. Then $x$ and $y$ equal $5$.
+= Let $x$ and $y$ be real numbers. Then $x=5$ and $y=5$.
+
+Let $x$ and $y$ be real numbers. If both $x$ and $y$ equal $5$, then $x+y=10$.
+= Let $x$ and $y$ be real numbers. If $x=5$ and $y=5$, then $x+y=10$.
+
+# Names of letters
+
+There is a real number $\mathbf{x}$ with $\mathbf{x}>3$, and hence $\mathbf{x}>2$.
+= There is a real number $x$ with $x>3$, and hence $x>2$.
+
+Let $\bar{\mathbf{x}}$ be a real number. Then $\bar{\mathbf{x}}<\bar{\mathbf{x}}+1$.
+= Let $x$ be a real number. Then $x<x+1$.
+
+Let $\bm{x}'$ and $\bm{x}^*$ be real numbers. If $\bm{x}'<\bm{x}^*$, then $\bm{x}'\ne\bm{x}^*$.
+= Let $x$ and $y$ be real numbers. If $x<y$, then $x\ne y$.
+
+Let $A$ be a set of real numbers. Every element $\varsigma$ of $A$ is positive and hence $\varsigma>-1$.
+= Let $A$ be a set of real numbers. Every element $x$ of $A$ is positive and hence $x>-1$.
+
+Let $A$ be a set of real numbers. Every element $\pi$ of $A$ is positive and hence $\pi>-1$.
+= Let $A$ be a set of real numbers. Every element $x$ of $A$ is positive and hence $x>-1$.
+
+Let $A$ be a set of real numbers. Every element $e$ of $A$ is positive and hence $e>-1$.
+= Let $A$ be a set of real numbers. Every element $x$ of $A$ is positive and hence $x>-1$.
+
+Let $I$ be a set of real numbers. Every $i\in I$ is positive and hence $i\ne0$.
+= Let $I$ be a set of real numbers. Every $x\in I$ is positive and hence $x\ne0$.
+
+Let $x$ be a real number. If $0<x<\pi$, then $\sin x>0$, and hence $\sin x+\pi>3$.
+= Let $x$ be a real number. If $0<x<\pi$, then $\sin x>0$. If $0<x<\pi$, then $\sin x+\pi>3$.
+
+# Dots
+
+Let $x_1,\dotsc,x_n$ be positive real numbers. Then $x_1+\dotsb+x_n>0$ and $x_1\dotsm x_n>0$.
+= Let $x_1,\ldots,x_n$ be positive real numbers. Then $x_1+\cdots+x_n>0$ and $x_1\cdots x_n>0$.
+
+# Lists with many entries
+
+Let $a$, $b$, $c$, $d$, $e$, $r$, $s$, $t$, $u$, and $v$ be real numbers. If $a$, $b$, $c$, $d$, $e$, $r$, $s$, $t$, $u$, and $v$ are positive, then $a+v>0$.
+= Let $a,b,c,d,e,r,s,t,u,v$ be real numbers. If $a>0$, $b>0$, $c>0$, $d>0$, $e>0$, $r>0$, $s>0$, $t>0$, $u>0$, and $v>0$, then $a+v>0$.
+
+Let $x>9$. Then the following hold: (i) $x>0$; (ii) $x>1$; (iii) $x>2$; (iv) $x>3$; (v) $x>4$; (vi) $x>5$; (vii) $x>6$; (viii) $x>7$; (ix) $x>8$.
+= Let $x>9$. Then $x>0$. Moreover, $x>1$. Moreover, $x>2$. Moreover, $x>3$. Moreover, $x>4$. Moreover, $x>5$. Moreover, $x>6$. Moreover, $x>7$. Moreover, $x>8$.
+
+# The index of a name
+
+We write $p_n$ for the $n$-th prime number. \begin{theorem} Then $p_n>n$ for every integer $n\ge1$. \end{theorem}
+= We write $p_n$ for the $n$-th prime number. \begin{theorem} For every integer $n\ge1$ we have $p_n>n$. \end{theorem}
+
+Let $p_n$ be the $n$-th prime number. Then $p_n>n$ for every integer $n\ge1$.
+! $p_n$ is one object, named with the earlier $n$
+
+Let $p_n$ be the $n$-th prime number. Then $p_n>m$ for all integers $m$ and $n$ with $n>m>1$.
+! $p_n$ is one object, named with the earlier $n$
+
+Let $H_n$ denote the $n$-th harmonic number, i.e., $H_n=\sum_{k=1}^n\frac1k$. For every integer $n\ge1$, we have $H_n>0$.
+! define $H_n$ for every $n$ in the text before the result
+
+Let $p_n$ be the $n$-th prime number. If $n\ge1$, then $p_n>n$.
+~ Let $p_n$ be the $n$-th prime number. Then $p_n>n$.
+
+# Findings that name the edit
+
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. If $f\ne1$, then $f(0)\ne1$.
+! write $f\not\equiv c$, or $f(x)\ne c$ for all $x$
+
+Suppose that $X$ is compact. Then $X$ is closed.
+! nothing says what $X$ is: introduce it first (Let $X$ be …)
+
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Then $f(i)>0$.
+! say first what it is (Let $i$ be an integer.)
+
+Let $x_1,\dots,x_m$ and $y_1,\dots,y_k$ be real numbers. Then $x_n\ge y_n$ for all $n$.
+! say what $n$ ranges over (for all $1\le n\le m$, for all $n\in A$)
+
 # Objects without a letter
 
 If an integer is even, then its square is even. Moreover, $n^2\ge0$.
 ! n is not defined
+
+# What stands in front of the statements of a sentence
+
+Let $a$ be a real number. If $a>1$, then $a^2>a$, and for every integer $n\ge1$ we have $a^n\ge a$.
+= Let $a$ be a real number. If $a>1$, then $a^2>a$. For every integer $n\ge1$, if $a>1$, then $a^n\ge a$.
+
+Whenever $a>1$, we have $a^2>a$, so for every integer $n\ge1$ we have $a^n\ge a$.
+= If $a>1$, then $a^2>a$. If $a>1$, then for every integer $n\ge1$ we have $a^n\ge a$.
+
+For $a>1$ we have $a^2>a$, but for every integer $n\ge1$ we have $a^{-n}<a$.
+= For every $a>1$ we have $a^2>a$. For every $a>1$ and every integer $n\ge1$ we have $a^{-n}<a$.
+
+For every integer $n>1$ we have $n^2>n$, and for every divisor $d$ of $n$ we have $d\le n$.
+= For every integer $n>1$ we have $n^2>n$. For every integer $n>1$ and every divisor $d$ of $n$ we have $d\le n$.
+
+For every integer $n>1$ we have $n^2>n$; for every divisor $d$ of $n$ we have $d\le n$.
+= For every integer $n>1$ we have $n^2>n$. For every integer $n>1$ and every divisor $d$ of $n$ we have $d\le n$.
+
+Let $a$ be a real number. If $a>1$, then $a^2>1$, and if moreover $a<2$, then $a^2<4$.
+= Let $a$ be a real number. If $a>1$, then $a^2>1$. Suppose that $a>1$. If $a<2$, then $a^2<4$.
+
+Let $a$ be a real number. If $a>1$, then $a^2>1$, and if moreover $a<2$, then $a^2<4$.
+~ Let $a$ be a real number. If $a>1$, then $a^2>1$. If $a<2$, then $a^2<4$.
+
+Let $a$ be a real number. If $a>1$, then $a^2>1$, and if $a<2$ as well, then $a^2<4$.
+= Let $a$ be a real number. If $a>1$, then $a^2>1$. Suppose that $a>1$. If $a<2$, then $a^2<4$.
+
+Let $a$ be a real number. If $a>1$, then $a^2>1$, and if $a<2$ as well, then $a^2<4$.
+~ Let $a$ be a real number. If $a>1$, then $a^2>1$. If $a<2$, then $a^2<4$.
+
+Let $a$ be a real number. Suppose that if $a>1$, then $a^2>a$, and for every integer $n\ge1$ we have $a^n\ge a$. Then $a\le a^2+1$.
+~ Let $a$ be a real number. Suppose that if $a>1$, then $a^2>a$. Suppose that for every integer $n\ge1$ we have $a^n\ge a$. Then $a\le a^2+1$.
+
+For every prime $p$ we have $p\ge2$, and for $p>2$ we have $p\ge3$.
+= For every prime $p$ we have $p\ge2$. For every prime $p>2$ we have $p\ge3$.
+
+For every $a>2$ we have $a^2>4$, and if $a>3$, then $a^2>9$.
+= For every $a>2$ we have $a^2>4$. For every $a>2$ with $a>3$ we have $a^2>9$.
+
+For every $a>2$ we have $a^2>4$, and for every $a>1$ we have $a^2>1$.
+= For every $a>2$ we have $a^2>4$. For every $a>1$ we have $a^2>1$.
+
+For all $x>0$ we have $x^3>0$, and for all $x<0$ we have $x^3<0$.
+= For all $x>0$ we have $x^3>0$. For all $x<0$ we have $x^3<0$.
+
+Let $A$ and $B$ be sets of real numbers. For every $x\in A$ we have $x\le\lvert x\rvert$, and for every $x\in B$ we have $-x\le\lvert x\rvert$.
+= Let $A$ and $B$ be sets of real numbers. For every $x\in A$ we have $x\le\lvert x\rvert$, and for every $y\in B$ we have $-y\le\lvert y\rvert$.
+
+Let $a$ be a real number. If $a>2$, then $a^2>4$, and for $a<0$ we have $a^2>0$.
+= Let $a$ be a real number. If $a>2$, then $a^2>4$. If $a<0$, then $a^2>0$.
+
+Let $a$ be a real number. If $a>2$, then $a^2>4$, and for every $a>1$ we have $a^2>1$.
+= Let $a$ be a real number. If $a>2$, then $a^2>4$. If $a>1$, then $a^2>1$.
+
+Let $a$ and $b$ be real numbers. If $a>2$ and $b>0$, then $ab>0$, and for $a<0$ we have $ab<b$.
+! what stands in front of the first statement still holds for it
+
+For every integer $n>2$ we have $n^2>4$, and for every $n>1$ we have $n^2>1$.
+! what stands in front of the first statement still holds for it
+
+Let $A$ and $B$ be sets of real numbers. If $x\in A$, then $x\le\lvert x\rvert$, while for every $x\in B$ we have $-x\le\lvert x\rvert$.
+! what stands in front of the first statement still holds for it
+
+Let $a$ be a real number. If $a>2$, then $a^2>4$; if $a<0$, then $a^2>0$.
+= Let $a$ be a real number. If $a>2$, then $a^2>4$. If $a<0$, then $a^2>0$.
+
+Let $a$ be a real number. If $a>2$, then $a^2>4$, while if $a<0$, then $a^2>0$.
+= Let $a$ be a real number. If $a>2$, then $a^2>4$. If $a<0$, then $a^2>0$.
+
+If $a>2$, then $a^2>4$; if $a<0$, then $a^2>0$.
+= If $a>2$, then $a^2>4$. If $a<0$, then $a^2>0$.
+
+If $a>2$, then $a^2>4$, but if $a<0$, then $a^2>0$.
+= If $a>2$, then $a^2>4$. If $a<0$, then $a^2>0$.
+
+For every $a>2$ we have $a^2>4$; for every $a>1$ we have $a^2>1$.
+= For every $a>2$ we have $a^2>4$. For every $a>1$ we have $a^2>1$.
+
+For every $a>2$ we have $a^2>4$; moreover, for $a>1$ we have $a^2>1$.
+= For every $a>2$ we have $a^2>4$. For every $a>1$ we have $a^2>1$.
+
+If $a>2$, then $a^2>4$; $a^2>1$ for every $a>1$.
+= For every $a>2$ we have $a^2>4$. For every $a>1$ we have $a^2>1$.
+
+For every prime $p$ we have $p\ge2$; for $p>2$ we have $p\ge3$.
+= For every prime $p$ we have $p\ge2$, and for $p>2$ we have $p\ge3$.
+
+If $a>2$, then $a^2>4$, and $a^2>1$ for every $a>1$.
+! what stands in front of the first statement still holds for it
+
+Let $a$ be a real number. If $a>2$, then $a^2>4$, and $a^2>1$ for every $a>1$.
+= Let $a$ be a real number. If $a>2$, then $a^2>4$. For every $b>1$ we have $b^2>1$.
+
+Let $a$ be a real number. If $a>0$, then $a^3>0$, and $a^3<1$ if $a<1$.
+! what stands in front of the first statement still holds for it
+
+Let $n$ be an integer. If $n$ is even, then $n^2$ is even, and $n^2$ is odd if $n$ is odd.
+! what stands in front of the first statement still holds for it
+
+Let $n$ be an integer. If $n$ is even, then $n^2$ is even, and $n^2>9$ if $n>3$.
+= Let $n$ be an integer. If $n$ is even, then $n^2$ is even. Suppose that $n$ is even. If $n>3$, then $n^2>9$.
+
+Let $a$, $b$, $c$ and $d$ be real numbers. Then $a>1$ and $b$ is positive if and only if $c$ is negative.
+! the equivalence may be about the last statement alone or about both
+
+Let $a$, $b$, $c$ and $d$ be real numbers. Then $a>1$ and $b>2$ implies $c>3$.
+! the implication may be about the last statement alone or about both
+
+Let $a$, $b$, $c$ and $d$ be real numbers. Then $a>1$, and $b>2$ if and only if $c>3$.
+= Let $a$, $b$, $c$ and $d$ be real numbers. Then $a>1$. Then $b>2$ if and only if $c>3$.
+
+Let $a$, $b$, $c$ and $d$ be real numbers. Then both $a>1$ and $b>2$ hold if and only if $c>3$.
+= Let $a$, $b$, $c$ and $d$ be real numbers. Then $c>3$ if and only if $a>1$ and $b>2$.
+
+Let $a$ be a real number. Then $\lvert a\rvert\ge0$ and $\lvert a\rvert=0$ if and only if $a=0$.
+= Let $a$ be a real number. Then $\lvert a\rvert\ge0$. Then $\lvert a\rvert=0$ if and only if $a=0$.
+
+# Several formulas beside each other, in the line and in a display
+
+Let $x$ be a real number. Then $x^2\ge0$, $x^2>0$ if $x\ne0$.
+= Let $x$ be a real number. Then $x^2\ge0$. If $x\ne0$, then $x^2>0$.
+
+Let $x$ be a real number. Then \[ x^2\ge0,\qquad x^2>0\quad\text{if }x\ne0. \]
+= Let $x$ be a real number. Then $x^2\ge0$. If $x\ne0$, then $x^2>0$.
+
+Let $x$ be a real number. Then \[ x^2\ge0,\qquad x^2=0\quad\text{if and only if}\quad x=0. \]
+= Let $x$ be a real number. Then $x^2\ge0$. Then $x^2=0$ if and only if $x=0$.
+
+\begin{theorem}Let $x$ be a real number. Then \begin{align*} x^2&\ge0,\\ x^2&>0\quad\text{if }x\ne0. \end{align*}\end{theorem}
+= Let $x$ be a real number. Then $x^2\ge0$. If $x\ne0$, then $x^2>0$.
+
+Let $a$, $b$, $c$ and $d$ be real numbers. Then \[ a>1,\qquad b>2,\qquad d>4\quad\text{if }c>3. \]
+! what stands after a list of statements may be about the last one alone or about all of them
+
+Let $a$, $b$, $c$ and $d$ be real numbers. Then $a>1$, $b>2$, $d>4$ if $c>3$.
+! what stands after a list of statements may be about the last one alone or about all of them
+
+Let $a$, $b$, $c$ and $d$ be real numbers. Then \[ c>3\iff a>1\text{ and }b>2. \]
+= Let $a$, $b$, $c$ and $d$ be real numbers. Then $c>3$ if and only if $a>1$ and $b>2$.
+
+Let $a$, $b$, $c$ and $d$ be real numbers. Then \[ c>3\iff a>1\text{ and }b>2. \]
+~ Let $a$, $b$, $c$ and $d$ be real numbers. Then $c>3\iff a>1$. Then $b>2$.
+
+Let $a$, $b$, $c$ and $d$ be real numbers. Then \[ a>1\text{ and }b>2\iff c>3. \]
+! the equivalence may be about the last statement alone or about both
+
+Let $a$, $b$, $c$ and $d$ be real numbers. Then $a>1$ and $b>2\iff c>3$.
+! the equivalence may be about the last statement alone or about both
+
+Let $a$, $b$, $c$ and $d$ be real numbers. Then \[ a>1\text{ and }b>2\implies c>3. \]
+! the implication may be about the last statement alone or about both
+
+Let $a$, $b$, $c$ and $d$ be real numbers. Then \[ a>1\iff b>2\quad\text{and}\quad c>3. \]
+~ Let $a$, $b$, $c$ and $d$ be real numbers. Then $a>1$ if and only if $b>2$ and $c>3$.
+
+Let $x$ be a real number. Then \[ x^2\ge0,\qquad x>1\quad\text{or}\quad x\le1. \]
+! it may be one more case beside all of them
+
+Let $x$ be a real number. Then \[ \lvert x\rvert=x\quad(x\ge0),\qquad \lvert x\rvert=-x\quad(x<0). \]
+! what stands behind the last one may be about this one alone or about all of them
+
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function and let $A$ be a set of real numbers. Then $f(0)=1$, $f(x)>0$ for $x\in A$.
+= Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function and let $A$ be a set of real numbers. Then $f(0)=1$. Then $f(x)>0$ for all $x\in A$.
+
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function and let $A$ be a set of real numbers. Then \[ f(0)=1,\qquad f(x)>0,\qquad x\in A. \]
+= Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function and let $A$ be a set of real numbers. Then $f(0)=1$. Then $f(x)>0$ for all $x\in A$.
+
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function and let $A$ be a set of real numbers. Suppose that \[ f(0)=1,\qquad f(x)>0\quad\text{for all }x\in A. \] Then $f(0)>0$.
+= Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function and let $A$ be a set of real numbers. Suppose that $f(0)=1$ and that $f(x)>0$ for all $x\in A$. Then $f(0)>0$.
+
+For every real number $x$ we have \[ \lvert x\rvert=x,\qquad x\ge0. \]
+= For every real number $x\ge0$ we have $\lvert x\rvert=x$.
+
+For every real number $x$, \begin{align*} \lvert x\rvert&=x,\qquad x\ge0,\\ \lvert x\rvert&=-x,\qquad x<0. \end{align*}
+= Let $x$ be a real number. If $x\ge0$, then $\lvert x\rvert=x$. If $x<0$, then $\lvert x\rvert=-x$.
+
+\begin{theorem}Let $x$ be a real number. Then \begin{align*} x&\le x^2,&&x>2,\\ x&\le x^3,&&x>3. \end{align*}\end{theorem}
+= Let $x$ be a real number. If $x>2$, then $x\le x^2$. If $x>3$, then $x\le x^3$.
+
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function such that for all real numbers $x$ and $y$, \[ f(x)<f(y),\qquad x<y. \] Then $f(0)<f(1)$.
+= Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function such that $f(x)<f(y)$ for all real numbers $x$ and $y$ with $x<y$. Then $f(0)<f(1)$.
+
+\begin{theorem}Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function such that \begin{align*} f(x)&=1\qquad(x\ge0),\\ f(x)&=0\qquad(x<0). \end{align*} Then $f(1)=1$.\end{theorem}
+= Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function such that $f(x)=1$ for all $x\ge0$ and $f(y)=0$ for all $y<0$. Then $f(1)=1$.
+
+Let $x$ be a real number. Then \[ x^2\ge0,\qquad x\le\lvert x\rvert. \]
+! it may be one more statement or a condition of the first one
+
+For every $x>1$ we have \[ x\le x^2,\qquad x>2. \]
+! it may be one more statement or a condition of the first one
+
+Let $x$ be a real number. Then \[ x^2\ge0,\qquad x^4\ge0,\qquad x>0. \]
+! it may be one more statement or a condition of the first one
+
+Let $x$, $y$ and $z$ be real numbers. Then \[ x\le y,\qquad y\le z. \]
+! it may be one more statement or a condition of the first one
+
+\begin{theorem}Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Then \[ \begin{aligned} f(x)&=1,\qquad x\ge0,\\ f(x)&=0,\qquad x<0. \end{aligned} \]\end{theorem}
+= Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Then $f(x)=1$ for all $x\ge0$. Then $f(x)=0$ for all $x<0$.
+
+# How far a word reaches: `not`, `and`, `or`, a range, a condition, an exponent
+
+Let $A$ be a set of real numbers. Suppose that $A$ is not empty and is bounded above. Then $0\in A$.
+= Let $A$ be a set of real numbers. Suppose that $A$ is not empty. Suppose that $A$ is bounded above. Then $0\in A$.
+
+Let $n$ be an integer. If $n$ is not even and not divisible by $3$, then $n\ne0$.
+= Let $n$ be an integer. If $n$ is not even and $n$ is not divisible by $3$, then $n\ne0$.
+
+Let $n$ be an integer. If $n$ is not even and is divisible by $3$, then $n\ne0$.
+= Let $n$ be an integer. If $n$ is not even and $n$ is divisible by $3$, then $n\ne0$.
+
+Let $n$ be an integer. If $n$ is not even or not positive, then $n\ne2$.
+= Let $n$ be an integer. If $n$ is not even or $n$ is not positive, then $n\ne2$.
+
+Let $n$ be an integer. If $n$ is not both even and positive, then $n\ne2$.
+~ Let $n$ be an integer. If $n$ is not even and $n$ is not positive, then $n\ne2$.
+
+Let $n$ be an integer. If $n$ is neither even nor positive, then $n\ne2$.
+= Let $n$ be an integer. If $n$ is not even and $n$ is not positive, then $n\ne2$.
+
+Let $A$ be a set of real numbers. Suppose that $A$ is not empty and bounded above. Then $0\in A$.
+! write `is not both empty and bounded above`, or a verb with each of them
+
+Let $n$ be an integer. If $n$ is not even or positive, then $n\ne2$.
+! write `is neither even nor positive`, or `not` with each of them
+
+Let $n$ be an integer that is not even and positive. Then $n\ne2$.
+! `not` may deny both words behind it or the first one alone
+
+Every integer that is not positive or negative is zero.
+! `not` may deny both words behind it or the first one alone
+
+Let $m$ and $n$ be integers. If $m$ and $n$ are not even and positive, then $mn\ne0$.
+! `not` may deny both words behind it or the first one alone
+
+\begin{definition}A real number $x$ is called \emph{good} if $x>0$ and $x<1$, or $x=-2$.\end{definition}
+= \begin{definition}A real number $x$ is called \emph{good} if either $x>0$ and $x<1$, or $x=-2$.\end{definition}
+
+\begin{definition}A real number $x$ is called \emph{good} if $x>0$ and $x<1$, or $x=-2$.\end{definition}
+~ \begin{definition}A real number $x$ is called \emph{good} if $x>0$, and $x<1$ or $x=-2$.\end{definition}
+
+\begin{definition}A real number $x$ is called \emph{good} if $x=-2$, or $x>0$ and $x<1$.\end{definition}
+~ \begin{definition}A real number $x$ is called \emph{good} if $x=-2$ or $x>0$, and $x<1$.\end{definition}
+
+\begin{definition}By a \emph{good number} we mean a real number $x$ such that $x>0$ and $x<1$, or $x=-2$.\end{definition}
+= \begin{definition}A \emph{good number} is a real number $x$ such that $x>0$ and $x<1$, or $x=-2$.\end{definition}
+
+\begin{definition}We say that a real number $x$ \emph{beats} a real number $y$ if $x>y$ and $x<1$, or $x=y+2$.\end{definition}
+\begin{theorem}We have that $3$ beats $1$.\end{theorem}
+~ \begin{definition}We say that a real number $x$ \emph{beats} a real number $y$ if $x>y$, and $x<1$ or $x=y+2$.\end{definition}
+\begin{theorem}We have that $3$ beats $1$.\end{theorem}
+
+\begin{definition}A real number $x$ is called \emph{good} if $x>0$ and $x<1$ or $x=-2$.\end{definition}
+! can be grouped in two ways
+
+Let $x$ be a real number such that $x>0$ and $x<1$, or $x=-2$. Then $x<1$.
+= Let $x$ be a real number. If $x>0$ and $x<1$, or $x=-2$, then $x<1$.
+
+Let $x$ be a real number such that $x=-2$ or $x>0$ and $x<1$. Then $x<1$.
+! can be grouped in two ways
+
+Let $n$ be an integer that is positive and either even or prime. Then $n\ne1$.
+= Let $n$ be an integer. If $n$ is positive, and $n$ is even or $n$ is prime, then $n\ne1$.
+
+Let $n$ be an integer that is positive and even or prime. Then $n\ne1$.
+! write `is positive and either even or prime`, or repeat the subject after a comma
+
+Let $x$ be a real number. Then $x^2>0$ and $x$ is positive or negative.
+= Let $x$ be a real number. Then $x^2>0$. Moreover, $x$ is positive or $x$ is negative.
+
+Let $n$ be an integer. Then $n$ is even but not prime if and only if $n>7$.
+= Let $n$ be an integer. Then $n$ is even and $n$ is not prime, if and only if $n>7$.
+
+Let $n$ be an integer. Then $n>7$ or $n$ is even but not prime.
+= Let $n$ be an integer. Then $n>7$, or $n$ is even and $n$ is not prime.
+
+Let $n$ be an integer. Then $n>7$ and $n$ is even or prime.
+= Let $n$ be an integer. Then $n>7$. Moreover, $n$ is even or $n$ is prime.
+
+Let $n$ be an integer. If $n>7$ or $n$ is even but not prime, then $n\ne3$.
+= Let $n$ be an integer. If $n>7$, or $n$ is even and $n$ is not prime, then $n\ne3$.
+
+Let $n$ be an integer. Then $n$ is even but not prime, or $n>7$.
+= Let $n$ be an integer. Then $n$ is even and $n$ is not prime, or $n>7$.
+
+Let $n$ be an integer. Then $n$ is even but not prime, or $n>7$.
+~ Let $n$ be an integer. Then $n$ is even, and $n$ is not prime or $n>7$.
+
+Let $a$ and $b$ be real numbers. Then $a>0$ and $b>0$ for $ab>0$.
+! the condition at the end may be one of the last statement alone or of both
+
+Let $a$ and $b$ be real numbers. Then $a>0$ and $b>0$, for $ab>0$.
+! the condition at the end may be one of the last statement alone or of both
+
+Let $c$ be a real number, and let $x$ be a real number such that $x>0$ and $x<c$ for $c>0$. Then $x\ne-1$.
+! the condition at the end may be one of the last statement alone or of both
+
+Suppose that $f\colon\mathbb{R}\to\mathbb{R}$ is a function with $f(0)=0$ and $f(x)>0$ for $0<x$. Then $f(1)>0$.
+= Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Suppose that $f(0)=0$. Suppose that $f(x)>0$ for every $x>0$. Then $f(1)>0$.
+
+Let $n$ be an integer such that $n=k^2$ for some integer $k$ and $n>5$. Then $n\ge9$.
+= Let $n$ be an integer with $n>5$ such that $n=k^2$ for some integer $k$. Then $n\ge9$.
+
+For every integer $n$ such that $n=k^2$ for some integer $k$ and $n>5$, we have $n\ge9$.
+= Let $n$ be an integer. If there is an integer $k$ with $n=k^2$, and $n>5$, then $n\ge9$.
+
+If $x$ is a real number such that $x\ne n$ for every integer $n$ and $x>0$, then $x\ne1$.
+= Let $x$ be a real number. If $x\ne n$ for every integer $n$, and $x>0$, then $x\ne1$.
+
+\begin{definition}An integer $n$ is called \emph{tame} if $n=k^2$ for some integer $k$ and $n>5$.\end{definition}
+= \begin{definition}An integer $n$ is called \emph{tame} if $n=k^2$ for some integer $k$, and $n>5$.\end{definition}
+
+\begin{definition}By a \emph{tame number} we mean an integer $n$ such that $n=k^2$ for some integer $k$ and $n>5$.\end{definition}
+= \begin{definition}A \emph{tame number} is an integer $n$ such that $n=k^2$ for some integer $k$, and $n>5$.\end{definition}
+
+Let $\varepsilon>0$ and let $x$ be a real number such that $|x-n|<\varepsilon$ for some integer $n$ and $\varepsilon<1$. Then $x\ne2$.
+= Let $\varepsilon>0$ and let $x$ be a real number. Suppose that $|x-n|<\varepsilon$ for some integer $n$. Suppose that $\varepsilon<1$. Then $x\ne2$.
+
+Let $(a_n)$ be a sequence of real numbers such that $a_n>0$ for all $n$ and $a_m<1$ for some $m$. Then $a_0>0$.
+= Let $(a_n)$ be a sequence of real numbers. Suppose that $a_n>0$ for all $n$. Suppose that $a_m<1$ for some $m$. Then $a_0>0$.
+
+Let $p$ be a prime number such that $p=a^2+b^2$ for some integers $a$ and $b$ and $p>2$. Then $p$ is odd.
+= Let $p$ be a prime number. Suppose that $p=a^2+b^2$ for some integers $a$ and $b$. Suppose that $p>2$. Then $p$ is odd.
+
+We have $x+y>0$ for all $x>0$ and $y>0$.
+= For all real numbers $x>0$ and $y>0$ we have $x+y>0$.
+
+Let $x$ be a real number. Then $x\ne n$ for every integer $n$ and $x>0$.
+! names no letter of the range before it
+
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Suppose that $f$ is positive and decreasing on $[1,\infty)$. Then $f(2)\le f(1)$.
+= Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Suppose that $f$ is positive on $[1,\infty)$ and decreasing on $[1,\infty)$. Then $f(2)\le f(1)$.
+
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Suppose that $f$ is positive, continuous and decreasing on $[1,\infty)$. Then $f(2)\le f(1)$.
+= Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Suppose that $f$ is positive on $[1,\infty)$. Suppose that $f$ is continuous on $[1,\infty)$. Suppose that $f$ is decreasing on $[1,\infty)$. Then $f(2)\le f(1)$.
+
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. If $f$ is neither increasing nor decreasing on $[0,1]$, then $f(0)=0$.
+= Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. If $f$ is not increasing on $[0,1]$ and $f$ is not decreasing on $[0,1]$, then $f(0)=0$.
+
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function that is continuous and positive on $[0,1]$. Then $f(1)>0$.
+= Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function that is continuous on $[0,1]$ and positive on $[0,1]$. Then $f(1)>0$.
+
+Let $f,g\colon\mathbb{R}\to\mathbb{R}$ be functions. Suppose that $f$ and $g$ are continuous and positive on $[0,1]$. Then $f(1)g(1)>0$.
+= Let $f,g\colon\mathbb{R}\to\mathbb{R}$ be functions. Suppose that $f$ and $g$ are continuous on $[0,1]$. Suppose that $f$ and $g$ are positive on $[0,1]$. Then $f(1)g(1)>0$.
+
+Let $f\colon[0,1]\to\mathbb{R}$ be continuous and differentiable on $(0,1)$. Then $f$ is bounded on $(0,1)$.
+! the function has another domain of its own: say it with each of them
+
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Then $f$ is continuous on $[0,1]$ but not uniformly continuous.
+! the words behind `but not` have no range
+
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. If $f$ is continuous and differentiable at $0$, then $f(0)=0$.
+= Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. If $f$ is continuous at $0$ and differentiable at $0$, then $f(0)=0$.
+
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Suppose that $f$ is positive on $[0,1]$ and decreasing on $[1,2]$. Then $f(2)\le f(1)$.
+~ Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Suppose that $f$ is positive on $[1,2]$ and decreasing on $[1,2]$. Then $f(2)\le f(1)$.
+
+Let $a$ be a real number. Then there is no real number $x$ with $x^2=a$ for $a<0$.
+= Let $a$ be a real number. If $a<0$, then there is no real number $x$ with $x^2=a$.
+
+There is no real number $x$ with $x^2=a$ for $a<0$.
+! put the range first
+
+There is a real number $N$ such that $\frac1n<1$ for $n\ge N$.
+= There is a real number $N$ such that for every $n\ge N$ we have $\frac1n<1$.
+
+There is no integer $n$ such that $n^2=2m^2+1$ for any integer $m$.
+! can mean `for some $y$` or `for every $y$`: write one of these
+
+No real number $x$ satisfies $x^2=4$ unless $x=2$ or $x=-2$.
+! the condition at the end is about the object of `no` or `there is`
+
+There is a function $f\colon\mathbb{R}\to\mathbb{R}$ such that $f(x)=0$ if $x<0$.
+! write `for every $x<0$`
+
+\begin{definition}A function $f\colon\mathbb{R}\to\mathbb{R}$ is called \emph{good} if $f(x)=0$ for $x<0$ and $x>1$.\end{definition}
+! no number satisfies all conditions of a range
+
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function with $f(x)=0$ for $x<0$ and $x>1$. Then $f(2)=0$.
+! no number satisfies all conditions of a range
+
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function with $f(x)=0$ whenever $x<0$ or $x>1$. Then $f(2)=0$.
+= Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Suppose that for every real number $x$ with $x<0$ or $x>1$ we have $f(x)=0$. Then $f(2)=0$.
+
+Let $A$ be a set of real numbers. Suppose that every $x\in A$ satisfies $x=2k$, where $k$ is an integer. Then $1\notin A$.
+! write `for some integer $k$`
+
+Let $x$ be a real number. Then $\sin x=0$ if and only if $x=k\pi$, where $k$ is an integer.
+! write `for some integer $k$`
+
+Every even integer $n$ can be written as $n=2k$, where $k$ is an integer.
+= For every even integer $n$ there is an integer $k$ such that $n=2k$.
+
+Let $X$ be a random variable with finite variance. Then $\mathbb{E}(X)^2\le\mathbb{E}[X^2]$.
+= Let $X$ be a random variable with finite variance. Then $(\mathbb{E}[X])^2\le\mathbb{E}[X^2]$.
+
+Let $X$ and $Y$ be random variables with finite variance. Then $\mathbb{E}(X-Y)^2\ge0$.
+! write $\mathbb{E}[(…)^2]$ or $(\mathbb{E}[…])^2$
+
+Let $X$ and $Y$ be random variables with finite variance. Then $\operatorname{Var}(X-Y)^2\ge0$.
+! write $\operatorname{Var}((…)^2)$ or $(\operatorname{Var}(…))^2$
+
+# Consequences after an introduction
+
+Let $x>1$, so that $x^2>1$. Then $x^3>1$.
+= Let $x>1$. Hence, $x^2>1$. Then $x^3>1$.
+
+Let $x>1$, so that $x^2>1$. Then $x^3>1$.
+~ Let $x>1$ with $x^2>1$. Then $x^3>1$.
+
+Let $n$ be an even integer, so that $n^2$ is even. Then $n^3$ is even.
+= Let $n$ be an even integer. Hence, $n^2$ is even. Then $n^3$ is even.
+
+Let $x$ be a real number so that $x>1$. Then $x^3>1$.
+= Let $x$ be a real number such that $x>1$. Then $x^3>1$.
+
+# Letters with words and no noun
+
+Let $x$ be positive. Then $x^2>0$.
+= Let $x$ be a positive real number. Then $x^2>0$.
+
+Let $T$ be positive. Then $T^2>0$.
+! say what kind of object $T$ is
+
+For every positive $T$ we have $T^2>0$.
+! say what kind of object $T$ is
+
+Let $f$ be odd. Then $f\ne0$.
+! say what kind of object $f$ is
+
+If $f$ is odd, then $f\ne0$.
+! say what kind of object $f$ is
+
+Then $f^2>0$ if $f$ is positive.
+! say what kind of object $f$ is
+
+If $T>0$ and $T$ is rational, then $T^2$ is rational.
+= Let $T$ be a real number. If $T>0$ and $T$ is rational, then $T^2$ is rational.
+
+Let $I$ be prime. Then $I>1$.
+! say what kind of object $I$ is
+
+Let $f$ and $g$ be even. Then $f+g$ is even.
+! say what kind of object $f$ is
+
+Suppose that $S$ and $T$ are independent. Then $S=T$.
+! say what kind of object $S$ is
+
+Suppose that $S$ and $T$ are positive. Then $S+T>0$.
+! say what kind of object $S$ is
+
+# Products of letters
+
+Suppose that $ab\in\mathbb{Z}$. Then $a\in\mathbb{Z}$.
+= Let $a$ and $b$ be real numbers. Suppose that $ab\in\mathbb{Z}$. Then $a\in\mathbb{Z}$.
+
+Suppose that $ab\in\mathbb{Z}$. Then $a\in\mathbb{Z}$.
+~ Suppose that $a,b\in\mathbb{Z}$. Then $a\in\mathbb{Z}$.
 
 #vocab structures
 
@@ -2330,7 +3322,135 @@ Let $C$ be a category. Let $X\in C$. Let $Y\in C$. Let $f\colon Y\to X$ be a mor
 Let $C$ be a category. Let $X\in C$. Let $Y\in C$. Let $f\colon Y\to X$ be a morphism. Let $Z\in C$. Let $g\colon Z\to X$ be a morphism. Let $S$ be a sieve on $X$. The sieve generated by $f$ and $g$ is contained in $S$ if and only if $f$ belongs to $S$ and $g$ belongs to $S$.
 = Let $C$ be a category. Let $X\in C$. Let $Y\in C$. Let $f\colon Y\to X$ be a morphism. Let $Z\in C$. Let $g\colon Z\to X$ be a morphism. Let $S$ be a sieve on $X$. The sieve generated by $f$ and $g$ is contained in $S$ if and only if $f$ is belonging to $S$ and $g$ is belonging to $S$.
 
+Let $X$ be a finite nonempty set and let $A\subseteq X$. Let $y$ be the unique member of $A$. Then $y=y$.
+= Let $X$ be a finite nonempty set and let $A\subseteq X$, and let $y$ be the unique member of $A$. Then $y=y$.
+
+Let $X$ be a finite nonempty set and let $A\subseteq X$. Let $y$ be the only element of $A$. Then $y=y$.
+= Let $X$ be a finite nonempty set and let $A\subseteq X$, and let $y$ be the unique member of $A$. Then $y=y$.
+
+Let $R$ be a local commutative ring. Let $M$ be the unique maximal ideal of $R$. Then $M$ is prime.
+= Let $R$ be a local commutative ring, and let $M$ be the unique maximal ideal of $R$. Then $M$ is prime.
+
 #vocab graphs
 
 Let $G=(V,E)$ be a graph with $|V|=3$. Then $|V|>2$.
 = Let $G=(V,E)$ be a graph. Suppose that $|V|=3$. Then $|V|>2$.
+
+# The condition of a letter that the claim names
+
+#vocab types,numbers
+
+If $n\le3$, then every group $G$ of order $n$ is abelian.
+= Assume that $n\le3$. Every group $G$ of order $n$ is abelian.
+
+If $n=4$, then every group $G$ of order $n$ is abelian.
+~ Let $n$ be an integer. Then every group $G$ of order $n$ is abelian.
+
+Every group $G$ of order $p$, where $p$ is a prime, is cyclic.
+= Let $p$ be a prime. Then every group $G$ of order $p$ is cyclic.
+
+If $p$ is a prime, then every group $G$ of order $p$ is cyclic.
+= Let $p$ be a prime. Then every group $G$ of order $p$ is cyclic.
+
+If $H$ is a finite group, then every group $G$ of order $|H|$ is finite.
+= Let $H$ be a finite group. Then every group $G$ of order $|H|$ is finite.
+
+# Letters beside a group or a ring
+
+#vocab types,numbers
+
+Let $G$ be a group and let $H$ be a subgroup of $G$. If $xy\in H$, then $yx\in H$.
+! nothing says what $x$ and $y$ are
+
+Let $R$ be a commutative ring. If $xy=0$, then $x=0$ or $y=0$.
+! real numbers or elements of $R$
+
+Let $R$ be a commutative ring. If $x,y\in R$ and $xy=0$, then $x=0$ or $y=0$.
+= Let $R$ be a commutative ring and let $x,y\in R$. If $xy=0$, then $x=0$ or $y=0$.
+
+Let $G$ be a group. Then $xy=yx$ for all $x,y$.
+! real numbers or elements of $G$
+
+Let $G$ be a group. Then there is a unique $x$ with $x^2=x$.
+! a real number or an element of $G$
+
+Let $R$ be a commutative ring. Then $x^2\ne0$ for every nonzero $x$.
+! a real number or an element of $R$
+
+Let $K$ be an ordered field. Let $x$ be positive. Then $x^2>0$.
+! a real number or an element of $K$
+
+Let $K$ be an ordered field. If $x$ is positive, then $x^2>0$.
+! a real number or an element of $K$
+
+Let $K$ be an ordered field. Suppose that $x$ and $y$ are positive. Then $xy>0$.
+! real numbers or elements of $K$
+
+Let $G$ be a group with $x^2=1$ for all $x$. Then $x=1$ for all $x$.
+! a real number or an element of $G$
+
+Let $G$ be a group. If $t>0$, then $t^2>0$.
+= Let $G$ be a group. Let $t$ be a real number. If $t>0$, then $t^2>0$.
+
+# Objects that a description determines
+
+#vocab types,numbers
+
+Let $x$ be an integer. If $x$ is the integer with $2x=4$, then $x>1$.
+= Let $x$ be an integer. If $x$ is an integer with $2x=4$ and $y=x$ for all integers $y$ with $2y=4$, then $x>1$.
+
+Let $x$ be an integer. If $x$ is the integer with $2x=4$, then $x>1$.
+~ Let $x$ be an integer. If $x$ is an integer with $2x=4$, then $x>1$.
+
+Let $G$ be a group, and let $H$ be a subgroup of $G$. If $H$ is the subgroup of $G$ of order $2$, then $H$ is normal in $G$.
+= Let $G$ be a group, and let $H$ be a subgroup of $G$. If $H$ is the only subgroup of $G$ of order $2$, then $H$ is normal in $G$.
+
+Let $m$ and $n$ be integers. If $m$ is the square of $n$, then $m\ge0$.
+= Let $m$ and $n$ be integers. If $m=n\cdot n$, then $m\ge0$.
+
+$2$ and $3$ are the prime numbers less than $5$.
+= $2$ is a prime number less than $5$. $3$ is a prime number less than $5$. If $p$ is a prime number less than $5$, then $p=2$ or $p=3$.
+
+Let $R$ be an integral domain. Then $0$ and $1$ are the idempotent elements of $R$.
+= Let $R$ be an integral domain. Then $0$ is an idempotent element of $R$. Then $1$ is an idempotent element of $R$. If $x$ is an idempotent element of $R$, then $x=0$ or $x=1$.
+
+Let $S$ be a set of integers. If $S$ is the set of positive integers, then $1\in S$.
+= Let $S$ be a set of integers. If $S=\{n\in\mathbb{Z}:n>0\}$, then $1\in S$.
+
+Let $S$ be a set of integers. If $S$ is a set of positive integers, then $0\notin S$.
+~ Let $S$ be a set of integers. If $S$ is the set of positive integers, then $0\notin S$.
+
+Let $x$ be a real number with $x<-1$. Set $y\coloneqq x+1$, which is negative. Then $y^2>0$.
+= Let $x$ be a real number with $x<-1$. Set $y\coloneqq x+1$. Then $y$ is negative. Then $y^2>0$.
+
+#vocab types,numbers,realsets
+
+Let $S$ be the set of all integers $n$ with $n>1$, which is infinite. Then $2\in S$.
+= Let $S$ be the set of all integers $n$ with $n>1$. Then $S$ is infinite. Then $2\in S$.
+
+Let $n$ be an integer, which is even. Then $n^2$ is even.
+= Let $n$ be an even integer. Then $n^2$ is even.
+
+Let $G$ be a group and let $Z$ be the center of $G$, which is trivial. Then $xy=yx$ for all $x,y\in Z$.
+! give it a sentence of its own
+
+Let $n$ be an integer. Then $n$ is the integer.
+! the only
+
+Let $R$ be a commutative ring and let $I$ and $J$ be ideals of $R$. Then $IJ\subseteq I\cap J$.
+~ Let $R$ be a commutative ring and let $I$ and $J$ be subsets of $R$. Then $IJ\subseteq I\cap J$.
+
+Let $R$ be a commutative ring and let $I$ and $J$ be ideals of $R$. Then $IJ$ is an ideal of $R$.
+= Let $R$ be a commutative ring and let $I$ and $J$ be ideals of $R$. Then the product of the ideals $I$ and $J$ is an ideal of $R$.
+
+Let $K$ be a finite field with $1+1=0$. Then the order of $K$ is even.
+= Let $K$ be a finite field with $1_K+1_K=0_K$. Then the order of $K$ is even.
+
+Let $R$ be a ring. If $1=0$, then $x=y$ for all $x,y\in R$.
+= Let $R$ be a ring. If $1_R=0_R$, then $x=y$ for all $x,y\in R$.
+
+Let $K$ be a field. Then $1\ne0$.
+= Let $K$ be a field. Then $1_K\ne0_K$.
+
+Let $R$ and $S$ be rings. Then $1\ne0$.
+! write of which they are elements

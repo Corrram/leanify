@@ -1,0 +1,131 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[vocab={types,numbers,realsets}]{leanify}
+\newtheorem{theorem}{Theorem}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\begin{document}
+
+What a text says with \emph{the} object of a kind, with a clause behind a new object, with the
+words behind the name of a class, with a product of ideals and with the numerals of a ring
+(\texttt{docs/writing.md}, ``Natural wordings''). Each reading is in \texttt{check.txt}.
+
+\section{The object of a kind}
+
+\begin{theorem}
+Let $x$ be an integer with $2x=4$. Then $x$ is the integer with $2x=4$.
+\end{theorem}
+
+\begin{theorem}
+Let $G$ be a group and let $e\in G$ with $ee=e$. Then $e$ is the element of $G$ with $ex=x$ for all $x\in G$.
+\end{theorem}
+
+\begin{theorem}
+Let $G$ be a group and let $H$ and $K$ be subgroups of $G$ with $\lvert K\rvert=2$. If $H$ is the subgroup of $G$ of order $2$, then $H=K$.
+\end{theorem}
+
+\begin{theorem}
+$2$ and $3$ are the prime numbers less than $5$.
+\end{theorem}
+
+\begin{theorem}
+Let $R$ be an integral domain. Then $0$ and $1$ are the idempotent elements of $R$.
+\end{theorem}
+
+\begin{theorem}
+Let $S$ be a set of integers. If $S$ is the set of positive integers, then $1\in S$.
+\end{theorem}
+
+\begin{theorem}
+Let $S$ be a set of integers. If $S$ is a set of positive integers, then $0\notin S$.
+\end{theorem}
+
+\begin{theorem}
+Let $G$ be an abelian group and let $H$ be a subgroup of $G$. If $H$ is the center of $G$, then $H=G$.
+\end{theorem}
+
+\begin{theorem}
+Let $G$ be a group and let $f\colon G\to G$ be a map. If $f$ is the homomorphism with $f(x)=x$ for all $x\in G$, then $f$ is injective.
+\end{theorem}
+
+\section{Clauses behind a new object}
+
+\begin{theorem}
+Let $x$ be a real number with $x<-1$. Set $y\coloneqq x+1$, which is negative. Then $y^2>0$.
+\end{theorem}
+
+\begin{theorem}
+Let $S$ be the set of all integers $n$ with $n>1$, which is infinite. Then $2\in S$.
+\end{theorem}
+
+\begin{theorem}
+Let $x$ be a real number. Set $u\coloneqq x+1$, which we assume to be negative. Then $x<0$.
+\end{theorem}
+
+\begin{theorem}
+Let $n$ be an integer, which is even. Then $n^2$ is even.
+\end{theorem}
+
+\section{Classes with two descriptions}
+
+Let $\mathcal E$ denote the class of even integers, that is, integers divisible by $2$.
+Let $\mathcal T$ denote the class of tame integers, that is, integers $n$ with $n^2<5$.
+Let $\mathcal O$ denote the class of odd integers, i.e., of all integers $n$ with $2\nmid n$.
+
+\begin{theorem}
+$2\in\mathcal E$, $2\in\mathcal T$ and $3\in\mathcal O$.
+\end{theorem}
+
+\section{Products of ideals and numerals of a ring}
+
+\begin{theorem}
+Let $R$ be a commutative ring and let $I$ and $J$ be ideals of $R$. Then $IJ\subseteq I\cap J$. If $I+J=R$, then $IJ=I\cap J$.
+\end{theorem}
+
+\begin{theorem}
+Let $G$ be a group and let $H$ and $N$ be subgroups of $G$. If $N$ is normal in $G$, then $HN$ is a subgroup of $G$.
+\end{theorem}
+
+\begin{theorem}
+Let $K$ be a finite field with $1+1=0$. Then the order of $K$ is even.
+\end{theorem}
+
+\begin{theorem}
+Let $R$ be a ring. If $1=0$, then $x=y$ for all $x,y\in R$.
+\end{theorem}
+
+\begin{theorem}
+Let $K$ be a field. Then $1\ne0$.
+\end{theorem}
+
+\begin{theorem}
+Let $R$ and $S$ be rings with $1_R\ne0_R$. Then there is $x\in R$ with $x\ne0$.
+\end{theorem}
+
+\section{Wordings with two readings}
+
+\begin{definition}
+An integer $n$ is called \emph{neat} if $n$ is the integer with $2n=4$.
+\end{definition}
+
+\begin{theorem}
+Let $n$ be an integer. Then $n$ is the integer.
+\end{theorem}
+
+\begin{theorem}
+Let $G$ be a group and let $Z$ be the center of $G$, which is trivial. Then $xy=yx$ for all $x,y\in Z$.
+\end{theorem}
+
+\begin{theorem}
+Let $R$ and $S$ be rings. Then $1\ne0$.
+\end{theorem}
+
+\begin{theorem}
+Let $R$ be a commutative ring, let $I$ be an ideal of $R$ and let $A$ be a subset of $R$. Then $IA\subseteq I$.
+\end{theorem}
+
+\begin{theorem}
+Let $p$ be a prime number and let $K$ be a field with $p=0$. Then $K$ is infinite.
+\end{theorem}
+
+\end{document}

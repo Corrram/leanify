@@ -378,6 +378,73 @@ name objects or notations that neither the article's definitions nor the vocabul
 polynomial with multiplicity). The next gain is there: the definitions of an article read in
 full, and a field for polynomials and their roots.
 
+### Wave 7: natural wordings (0.16.0)
+
+`Leanify/Natural.lean` turns a sentence that no form reads, step by step, into sentences that say
+the same. It drops an opening such as `It is easy to see that`, puts a condition or a range in
+front, takes a reason or a consequence as a claim of its own, and gives an unnamed object a letter.
+`Leanify/Compose.lean` takes a sentence apart into its statements and puts the conditions, the
+quantifiers and the links around them. [Natural wordings](writing.md#natural-wordings) and the
+sections after it list the forms. The main decisions are:
+
+* **Groupings.** The words that join statements bind in a fixed order, and a word behind a comma
+  joins more than the same word without one. Where two groupings are left, as in `$a>1$ and $b>2$
+  if $c>3$.`, the sentence gets a finding that names the edit.
+* **Descriptions.** In `the smallest positive integer with $m^2>10$`, the condition belongs to the
+  number that the words describe, and the letter that is being defined may stand for this number.
+* **Letters.** A letter belongs to its result or to its section. A statement that uses a letter
+  without introducing it is read with everything that the text says of it, or not at all. Where a
+  phrase introduces a letter again, a comma parts it from the other statement. Without the comma,
+  the sentence is refused.
+* **Displays.** A display is read as the same formulas in the line, whatever its environment and
+  its punctuation are.
+* **Fields.** An article that names no field is read with all fields but those about copulas. If
+  it names a copula, a coupling or the unit square, it has these too.
+
+The tests of this wave are generated sentences whose meaning is known from the way they are made
+(`python scripts/check_wordings.py`). The readings are compared with this meaning in small models,
+or with the reading of a plain form. This found many readings of version 0.15.4 that were wrong,
+and they are corrected. Among them:
+
+* `For some integer $n$ we have $n^2=4$.` was a statement about every `n`.
+* In `If $x>0$, then … If $x<0$, then …`, the second statement had both conditions.
+* In `Let $m$ be the smallest positive integer such that $m^2>10$.`, `m` was `1`, and `$m^2>10$`
+  was an assumption about it.
+* `Let $x\in\mathbb{R}^2$. Then $x\ne0$.` compared a vector with a number, and had a proof.
+* `There is an element $e$ of $G$ satisfying $eg=g$ for every element $g$ of $G$.` said that every
+  `g` has such an `e`.
+* `There is no $x\in A$ with $x>0$, or $B$ is empty.` had the second statement under the negation.
+* The letters of a theorem or of a section reached into later ones.
+* Words that are not read were left out without a finding in front of a claim (`For continuous
+  functions, we have …`) and before `, so`.
+
+An article that has been certified with an earlier version can therefore get another statement or
+a new finding where it has one of these forms. Compare its readings before and after the update.
+
+| Measured on | Before | After |
+| --- | ---: | ---: |
+| {GENN} generated sentences: right / wrong | {GENOLD} | {GENNEW} |
+| 100 statements in the words of textbooks, written after the grammar was finished | 29 | 49 |
+| results of 48 new articles from arXiv as they are: sentences read | 68 of 4,796 | 67 of 4,650 |
+
+(The two totals differ because 0.15.4 counts a `Let` of the running text once more in each result
+that uses it.)
+
+So the new wordings help an author who writes or edits a statement. Of a research article as it
+stands, no more is read than before: its sentences name notions and notations that neither its own
+definitions nor the vocabulary give. `examples/SemiCutting` shows what this means for one article of
+other authors. With seventeen edits, ten of them in its preliminaries, all of its ten results are
+read, and all have proofs.
+
+Still not read, although the meaning is clear:
+
+* three or more objects without letters: `the product of any three consecutive integers`;
+* an addition in words to a formula: `with equality exactly when all the $x_i$ are equal`, `and
+  conversely`;
+* a series whose terms nothing introduces: `Assume that $\sum a_n$ converges.`;
+* the claim that a number is the smallest one: `$4$ is the smallest positive integer $k$ with
+  $k^2>10$.`
+
 ## Related work
 
 * **Definitions that are used at a concrete instance.** This is on the branch

@@ -178,9 +178,8 @@ def groups():
             yield kind, [head + t for t in dict.fromkeys(texts)]
 
 
-def test(read, every=1):
-    cases = [(texts[0], t) for _, texts in groups() for t in texts]
-    cases = [c for k, c in enumerate(cases) if k % every == 0]
+def test(read, part=slice(None)):
+    cases = [(texts[0], t) for _, texts in groups() for t in texts][part]
     texts = list(dict.fromkeys(t for c in cases for t in c))
     res = dict(zip(texts, read(texts)))
     for first, t in cases:

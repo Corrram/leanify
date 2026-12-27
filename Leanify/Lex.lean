@@ -204,6 +204,9 @@ def mathAlias (n : Codes) : Option Tok :=
   else if n == w!"mathds" || n == w!"mathbbm" || n == w!"mathbbb" then some (.cmd w!"mathbb")
   else if n == w!"pmb" then some (.cmd w!"mathbf")
   else if n == w!"thicksim" then some (.cmd w!"sim")
+  -- (the dots of `amsmath` for a list, and those between the signs of a sum or a product)
+  else if n == w!"dotsc" || n == w!"dotso" then some (.cmd w!"ldots")
+  else if n == w!"dotsb" || n == w!"dotsm" || n == w!"dotsi" then some (.cmd w!"cdots")
   else if n == w!"lbrace" then some (.csym 123)
   else if n == w!"rbrace" then some (.csym 125)
   else none
@@ -410,6 +413,51 @@ def paraHeading (rest : Codes) : Bool :=
     | none => false
   | _ => false
 
+/-- The title of `\paragraph{Case 1.}` where it is that of a case or a step of a proof: the text from the title on, with a period in place of the closing brace, and the
+number of code points before it. -/
+def caseTitle (rest : Codes) : Option (Codes × Nat) :=
+  let k := (rest.takeWhile fun c => c == 42 || c == 32).length
+  match rest.drop k with
+  | 123 :: r => match group 100000 0 r [] with
+    | some (inner, r', _) =>
+      let low (c : Nat) : Nat := if 65 ≤ c && c ≤ 90 then c + 32 else c
+      let word (t : Codes) : Codes × Codes :=
+        let t := t.dropWhile (· == 32)
+        ((t.takeWhile isLetter).map low, t.dropWhile isLetter)
+      let (w, t) := word inner
+      let (w2, _) := word t
+      let next := (t.dropWhile (· == 32)).head?
+      let numbered : Bool := next.any (fun c => (48 ≤ c && c ≤ 57) || c == 36 || c == 40) ||
+        [w!"one", w!"two", w!"three", w!"four", w!"i", w!"ii", w!"iii", w!"iv", w!"a", w!"b", w!"c", w!"d"].contains w2
+      let named : Bool := ([w!"case", w!"subcase", w!"step"].contains w && numbered) || ([w!"base", w!"initial"].contains w && w2 == w!"case") ||
+        ([w!"induction", w!"inductive"].contains w && [w!"step", w!"base", w!"start"].contains w2)
+      let last := (inner.reverse.dropWhile (· == 32)).head?
+      -- (a command only in a formula, `\paragraph{Case $x\ge0$}`)
+      if named && (!inner.contains 92 || inner.contains 36) then some (inner ++ (if last == some 46 || last == some 58 then 32 else 46) :: r', k + 1) else none
+    | none => none
+  | _ => none
+
+/-- A group `{$x\ge0$.}` of formulas that ends with a period, with `and`, `or` and commas between them, and with a mark in front of them (`(i)`). -/
+def formulaHeading (rest : Codes) : Bool :=
+  match rest with
+  | 123 :: r =>
+    match group 100000 0 r [] with
+    | some (inner, _, _) =>
+      let trim (t : Codes) : Codes := ((t.dropWhile (· == 32)).reverse.dropWhile (· == 32)).reverse
+      -- (the text outside the formulas)
+      let rec outside : Bool → List Codes → List Codes
+        | _, [] => []
+        | out, t :: ts => (if out then [trim t] else []) ++ outside (!out) ts
+      let parts := inner.splitOn 36
+      match outside true parts with
+      | first :: more =>
+        parts.length ≥ 3 && parts.length % 2 == 1 && more.getLast? == some [46] &&
+          (first.isEmpty || (first.head? == some 40 && first.getLast? == some 41 && first.length ≤ 6)) &&
+          more.dropLast.all [w!"and", w!"or", [44], w!", and", w!", or"].contains
+      | [] => false
+    | none => false
+  | _ => false
+
 /-- Directly after `\item` (or `\item[…]`), and after a `\label{…}` there: the emitted
 tokens, latest first. -/
 def afterItem (out : List PTok) : Bool :=
@@ -556,6 +604,14 @@ def drawingArg (tikz : Bool) (rest : Codes) : Option (Codes × Nat) :=
   else if pre.length ≤ 60 && !pre.contains 36 && !pre.contains 10 && pre.all (· != 92) then
     braced (r0.drop pre.length) pre.length
   else none
+
+/-- `\middle|`, `\middle\vert`: the text after the bar, and the length of what is before it. -/
+def middleBar (rest : Codes) : Option (Codes × Nat) :=
+  let (rest, k) := spaces rest
+  match rest with
+  | 124 :: r => some (r, k + 1)
+  | 92 :: 118 :: 101 :: 114 :: 116 :: r => if r.head?.any isLetter then none else some (r, k + 5)
+  | _ => none
 
 /-- Lexer state: the remaining input, its offset and the mode stack (`true` entries
 are math modes opened by `$`, `false` by other delimiters). -/
@@ -708,6 +764,11 @@ def lexAux (macros : Macros) : Nat → Codes → Nat → List Bool → List PTok
               emit (.ref kind arg) (r'.drop 1) (n + n1 + arg.length + 2) st
             -- (`\label` as a name in drawing code: `\foreach \x/\label in …`)
             | _ => emit (.cmd name) rest n st
+          -- `\paragraph{Case 1.}` in a proof: the heading of a case, as `\textbf{Case 1.}` at the beginning of a paragraph
+          else if !math && (name == w!"paragraph" || name == w!"subparagraph") && (caseTitle rest).isSome then
+            match caseTitle rest with
+            | some (r, k) => lexAux macros f r (pos + n + k) st (⟨.cmd w!"@paraheading", pos, math⟩ :: ⟨.par, pos, math⟩ :: out)
+            | none => none
           else if wSkipArgs.contains name then
             -- skip an optional argument and all directly following braced groups
             let rec skip : Nat → Codes → Nat → Option (Codes × Nat)
@@ -738,6 +799,10 @@ def lexAux (macros : Macros) : Nat → Codes → Nat → List Bool → List PTok
               if name == w!"tag" then lexAux macros f r (pos + n + k) st out
               else emit (.cmd name) r (n + k) st
             | none, _ => none
+          -- (the marks of a heading that are no text fonts, `\underline{Case 2.}`)
+          else if !math && (name == w!"underline" || name == w!"textsc" || name == w!"textsl" || name == w!"textsf") && afterPar out &&
+              (paraHeading rest || formulaHeading rest) then
+            emit (.cmd w!"@paraheading") rest n st
           -- a diagram of `xy` (`\xymatrix@C=2pc{A\ar[r]&B}`) and a drawing of TikZ (`\tikz[…]{…}`,
           -- `\tikz \draw …;`) are not text: skipped
           else if name == w!"xymatrix" || name == w!"tikz" then
@@ -763,15 +828,20 @@ def lexAux (macros : Macros) : Nat → Codes → Nat → List Bool → List PTok
               | _ => emit (.cmd w!"@heading") rest n st
             -- `\emph{Signed coefficients.}` at the start of a paragraph of a proof: the
             -- heading of the paragraph, words that end with a period
+            -- (and `\emph{$x\ge0$.}`)
             else if afterPar out && (name == w!"emph" || name == w!"textit" || name == w!"textbf") &&
-                paraHeading rest then
+                (paraHeading rest || formulaHeading rest) then
               emit (.cmd w!"@paraheading") rest n st
             else lexAux macros f rest (pos + n) st out
-          else if math && wDropMath.contains name then lexAux macros f rest (pos + n) st out
+          else if math && wDropMath.contains name then
+            -- (`\left\{x\in A\,\middle|\,x>0\right\}`: the bar between the parts, `\mid`)
+            match (if name == w!"middle" then middleBar rest else none) with
+            | some (r, k) => emit (.cmd w!"mid") r (n + k) st
+            | none => lexAux macros f rest (pos + n) st out
           else if math && (name == w!"text" || name == w!"textup" || name == w!"textrm" ||
               name == w!"mbox" || name == w!"hbox" || name == w!"textnormal") then
             -- `\text{for every integer }`: words, as in the running text; `\text{for all $x\in A$}`: its words
-            -- and its formulas (anything else keeps the letters, as before)
+            -- and its formulas (anything else keeps the letters)
             match rest with
             | 123 :: r =>
               match group 100000 0 r [] with

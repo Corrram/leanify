@@ -30,7 +30,8 @@ in turn. It may not use the justification (`J.proofN`, `J.refuteN`) of a claim
 that is not among its premises, directly or through a helper: its premises are
 the hypotheses of its obligation, and another result has to be cited in the
 text. The certificate and every refutation may use only the axioms
-`propext`, `Classical.choice` and `Quot.sound`.
+`propext`, `Classical.choice` and `Quot.sound`, and the axioms for what the article assumes:
+`NS.Quoted.claimK` for a result that it quotes, and `NS.Assumed.wellDefinedI` as below.
 
 ### Definitions that are assumed to be well defined
 
@@ -70,8 +71,10 @@ The list does not have the unread sentences of the running text. Where such a se
 introduces a letter (`Let $M$ be the wibble of $G$.`), a result that uses `M` is refused, and
 not read about a new `M` ([Letters that nothing
 introduces](writing.md#letters-that-nothing-introduces)). Any other condition that only an
-unread sentence of the running text states (`All groups are finite.`) is not in the claims:
-they are then about every group.
+unread sentence of the running text states is not in the claims. The common ones are findings: a
+convention about all objects of a kind (`Throughout, all groups are finite.`), at each result that
+introduces such an object without the words, and an assumption about a letter that the text has
+introduced (`Assume that $c$ is a wibble.`). State them in each result.
 
 **The hypotheses can hold.** A statement `for every x with P(x), Q(x)` is true
 if no `x` has `P`: a mistyped hypothesis (`$0<x<0$`) makes every conclusion
