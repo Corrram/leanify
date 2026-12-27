@@ -326,6 +326,17 @@ structure PastCase where
   refuted : Bool
   deriving Inhabited, Repr, Lean.ToExpr
 
+/-- A contradiction under a condition of its own sentence (`If $y>1$, then …, a contradiction.`): the result or the proof, the sentence, the sentence of the assumption
+that it refutes for this case, and the conditions; `none` where they are not known, or where the sentence introduces a letter with them. -/
+structure AbsurdCase where
+  env : Nat
+  sent : Nat
+  frame : Nat
+  conds : Option (List Clause)
+  /-- The last of the cases: the assumption has ended with it. -/
+  last : Bool := false
+  deriving Inhabited, Repr, Lean.ToExpr
+
 /-- The list item of a hypothesis about an object that a part of a proof has chosen, where this part has ended (`Compile.St.heading`): no sentence is in it. -/
 def endedItem : Nat := 1999999999
 
@@ -368,6 +379,8 @@ structure Place where
   heading : Option (Opening × Bool × List Codes) := none
   /-- It speaks of all the cases before it (`In both cases, …`): how many these are (`0`: not said), and whether the sentence before it names them. -/
   cases : Option (Nat × Bool) := none
+  /-- The same, where these words have been taken into account. -/
+  all : Bool := false
   /-- What the words leave open. -/
   unclear : Option Codes := none
   /-- The sentence before it has a condition of its own (`If $B$, then $A$.`): `Conversely, …` is about this statement. -/
@@ -844,6 +857,8 @@ adjective of maps that is meant on a domain (`homomorphism`, `injective`) is abo
   place : Place := {}
   /-- The latest sentence that states a contradiction, with its environment. -/
   refutedAt : Option (Nat × Nat) := none
+  /-- The contradictions under conditions of their own of which no later sentence has said what they show (`Compile.concludeIn`). -/
+  absurdIf : List AbsurdCase := []
   /-- The letters of the current result whose assumption has ended (`Suppose that $x\in A$. … Suppose now that $y\in B$.`). -/
   ended : List Codes := []
   /-- The sequences with first values (`Let $a_0=1$ and $a_n=2a_{n-1}$ for $n\ge1$.`): the definition, the indices of its first values, and the range of
