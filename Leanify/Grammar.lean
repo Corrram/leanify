@@ -995,6 +995,31 @@ def withholds (ws : List Codes) : Bool :=
   ws.any wWithheld.contains ||
     ((([] : Codes) :: ws).zip ws).any fun (a, b) => b == w!"few" && ![w!"a", w!"the", w!"these"].contains a
 
+/-- Whether the words `ws` in front of `, that is, $r$` (with its commas) speak of a statement that they do not claim, and `$r$` says this statement again: an aim (`It suffices to
+show that $x>2$, that is, $x-2>0$.`, `Our goal is $x>2$, that is, …`), or a denial or a doubt in front of `that` (`This does not show that $x>2$, that is, …`). Not a statement with
+`not` itself (`$x$ is not small, that is, $x>5$`), and not `It is not hard to see that …`. -/
+def withholdsRestated (ws : List Codes) : Bool :=
+  let proves : List Codes := [w!"show", w!"prove", w!"establish", w!"verify", w!"check", w!"demonstrate", w!"see", w!"find", w!"ensure", w!"exclude", w!"estimate",
+    w!"bound", w!"deduce", w!"derive", w!"conclude", w!"obtain", w!"compare", w!"consider"]
+  let pairs := ws.zip (ws.drop 1)
+  let triples := pairs.zip (ws.drop 2)
+  -- (the words behind the last comma)
+  let clause (ws : List Codes) : List Codes := (ws.reverse.takeWhile (· != [44])).reverse
+  let aims : Bool := (clause ws).contains w!"whether" || ws.any [w!"suffices", w!"suffice", w!"goal", w!"goals", w!"aim", w!"aims", w!"purpose", w!"objective", w!"want", w!"wants", w!"wish", w!"hope",
+      w!"seek", w!"intend"].contains ||
+    pairs.any (fun (a, b) => (b == w!"to" && [w!"enough", w!"sufficient", w!"remains", w!"remain", w!"left", w!"try", w!"tries", w!"plan"].contains a) ||
+      ([w!"must", w!"should", w!"could", w!"would", w!"might", w!"may"].contains a && proves.contains b)) ||
+    triples.any fun ((a, b), c) => b == w!"to" && [w!"have", w!"has", w!"had", w!"need", w!"needs", w!"ought", w!"able", w!"how"].contains a && proves.contains c
+  -- (the words of its clause before the last `that` which is not the one of `such that`)
+  let front : List Codes := match ((ws.zip (([] : Codes) :: ws)).zipIdx.filter fun ((w, before), _) => w == w!"that" && before != w!"such").getLast? with
+    | some (_, i) => clause (ws.take i)
+    | none => []
+  let said : List Codes := [w!"hard", w!"difficult", w!"surprising", w!"doubt", w!"surprise"]
+  let spoken : List Codes := [w!"if", w!"when", w!"whenever", w!"provided", w!"suppose", w!"supposing", w!"assume", w!"assuming", w!"otherwise", w!"until", w!"let", w!"unless", w!"do", w!"does",
+    w!"did", w!"must", w!"almost", w!"nearly"]
+  let denies : Bool := (front.zip (front.drop 1 ++ [[]])).any fun (a, b) => wWithheld.contains a && !spoken.contains a && !said.contains b
+  aims || denies
+
 /-- Words that state a contradiction. -/
 def wAbsurd : List Codes :=
   [w!"contradiction", w!"contradictions", w!"contradicts", w!"contradict", w!"contradicting", w!"contradictory", w!"absurd", w!"absurdity",
@@ -6790,7 +6815,7 @@ where
 
 /-- Whether `r` restates all of `a` in `a, that is, r`. An assumption, a condition and a definition are restated by words that say so again (`Let …,
 that is, let …`), and what `a` says of the letters that it binds, by a sentence that binds them again. Otherwise `r` says what a part of `a` means
-(`Suppose that $x$ is large, that is, $x>5$`; `$A$ if $B$, that is, if $C$`), and it is no statement of its own. -/
+(`Suppose that $x$ is large, that is, $x>5$`; `$A$ if $B$, that is, if $C$`), and it is no statement of its own. So it is with an aim and a denial (`withholdsRestated`). -/
 def restatesAll (a r : List Chunk) : Bool :=
   let opening (cs : List Chunk) : List Chunk := (cs.takeWhile fun c => match c with | .m _ => false | _ => true).take 5
   let assumed := [w!"let", w!"suppose", w!"assume"]
@@ -6807,7 +6832,8 @@ def restatesAll (a r : List Chunk) : Bool :=
     | _, _ => none)
   (!anyWord assumed (opening a) || anyWord assumed (opening r)) && (!openCondition a || anyWord conditionWords r) &&
   (!anyWord defining a || anyWord defining r) && (anyWord binders r || !(letters r).any bound.contains) &&
-  (anyWord (w!"for" :: conditionWords) r || !(letters r).any ranged.contains) && !statesBefore a r
+  (anyWord (w!"for" :: conditionWords) r || !(letters r).any ranged.contains) && !statesBefore a r &&
+  !withholdsRestated (a.filterMap fun c => match c with | .w w => some (lower w) | .p 44 => some [44] | _ => none)
 
 /-- `INFORMAL, that is, FORMAL`: the words before `, that is,` (which may state things
 informally, with formulas) are restated by what follows, which is read instead. The chunks

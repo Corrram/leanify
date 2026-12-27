@@ -13807,6 +13807,49 @@ def deniedLeft : Nat → List Tm → Tm → Bool
     hs.any (fun t => hs.any (denies t) || match t with | .not p => (Tm.conjuncts p).all hs.contains | _ => false) || deniedLeft f hs b
   | _, _, _ => false
 
+/-- The kind of number that a statement says a variable to be, and the variable: `1` an integer, `2` a natural number, `3` a rational number. -/
+def numberKind (t : Tm) : Option (Nat × Nat) := match t with
+  | .app (.prim .isInt) (.loc i) => some (1, i)
+  | .app (.prim .isNat) (.loc i) => some (2, i)
+  | .ex .real b => match Tm.conjuncts b with
+    | [.app (.prim .isInt) (.loc 0), .ex .real b] => match Tm.conjuncts b with
+      | [.app (.prim .isInt) (.loc 0), .not (.eq (.loc 0) (.num 0)), .eq (.loc (i + 2)) (.div (.loc 1) (.loc 0))] => some (3, i)
+      | _ => none
+    | _ => none
+  | _ => none
+
+/-- Whether a number of the kind `k` is one of the kind `k'` (`numberKind`). -/
+def isOfKind (k k' : Nat) : Bool := k == k' || k == 2 || (k == 1 && k' == 3)
+
+/-- A variable of which the conditions in front of a claim say what its kind of number excludes, with this kind: an integer `x` that is no integer or irrational, and with `values` also one
+with `x=\frac12`, `0<x<1`, `x=\sqrt2` or an integer `x+\frac12`, and a natural number `x<0`. `kinds`: the kinds that are known, `denied`: those that a condition denies, `bs`: the bounds in
+figures. -/
+def kindExcluded (values : Bool) : Nat → Nat → List (Nat × Nat) → List (Nat × Nat) → List (Nat × Bool × (Int × Nat) × Bool) → Tm → Option (Nat × Nat)
+  | 0, _, _, _, _, _ => none
+  | f + 1, n, kinds, denied, bs, .all _ b =>
+    kindExcluded values f (n + 1) (kinds.map fun (k, i) => (k, i + 1)) (denied.map fun (k, i) => (k, i + 1)) (bs.map fun (i, r) => (i + 1, r)) b
+  | f + 1, n, kinds, denied, bs, .imp h b =>
+    let hs := Tm.conjuncts (betaDeep 16 h)
+    let kinds := kinds ++ hs.filterMap numberKind
+    let denied := denied ++ hs.filterMap fun t => match t with
+      | .not p => numberKind p
+      -- (a number that is visibly irrational, and one that is visibly no integer added to an integer)
+      | .eq (.loc i) e | .eq e (.loc i) => if values && Elab.visiblyIrrational e then some (3, i) else none
+      | .app (.prim .isInt) (.add (.loc i) e) | .app (.prim .isInt) (.add e (.loc i)) | .app (.prim .isInt) (.sub (.loc i) e) =>
+        if values && Elab.visiblyNoInteger e then some (1, i) else none
+      | _ => none
+    let bs := if values then bs ++ figureBounds 64 h else []
+    -- (the least integer above the bounds from below, and the greatest one below those from above)
+    let least (v : Int × Nat) (strict : Bool) : Int := if strict then v.1 / (v.2 : Int) + 1 else -(-v.1 / (v.2 : Int))
+    let greatest (v : Int × Nat) (strict : Bool) : Int := if strict then -(-v.1 / (v.2 : Int)) - 1 else v.1 / (v.2 : Int)
+    let excluded (x : Nat × Nat) : Bool := denied.any (fun d => d.2 == x.2 && isOfKind x.1 d.1) || (x.1 != 3 &&
+      let mine := (bs.filter (·.1 == x.2)).map (·.2) ++ if x.1 == 2 then [(true, (0, 1), false)] else []
+      mine.any fun (below, v, s) => below && mine.any fun (below', w, s') => !below' && decide (greatest w s' < least v s))
+    match kinds.find? excluded with
+    | some (k, i) => if i < n then some (k, n - 1 - i) else none
+    | none => kindExcluded values f n kinds denied bs b
+  | _, _, _, _, _, _ => none
+
 /-- Whether a range inside of a term leaves no number, `for $x<0$ and $x>1$` in a definition or in a condition of a claim. `front`: the quantifiers and conditions in front of a claim are left
 out, of which `emit` takes care. The condition under which a value is defined is none that the author writes. -/
 def emptyRange (counts : Bool × (Int × Nat) × Bool → Bool) : Nat → Bool → Tm → Bool
@@ -13838,7 +13881,16 @@ def emit (c : SentCtx) (body : Tm) (cites : List Codes) (vars? : Option (List Co
   if existsOnly (fun k => st.vocab.typeLean[k]?.any fun (n, _) => Vocab.isDeclaredName n) body then
     fail E.finding w!"that such an object exists is not checked: a noun that the article does not define is assumed to have an element"
   -- (`Let $x>0$. … If $x<0$, …`: the claim would say nothing. In a proof, a contradiction may be the aim)
-  if (match c.ctx.kind with | .result _ => !(st.envHyps.any (·.contra)) | _ => false) then
+  let isResult : Bool := match c.ctx.kind with | .result _ => true | _ => false
+  let contra : Bool := st.envHyps.any (·.contra)
+  -- (`Let $x$ be an integer. … If $x$ is not an integer, …`, in a proof too. There the bounds of an integer may be what leads to a contradiction)
+  if c.ctx.kind != .text && !contra then
+    if let some (kind, i) := kindExcluded isResult 64 0 [] [] [] body then
+      let v := (vars[i]?).getD w!"x"
+      let kindText := if kind == 1 then w!"an integer" else if kind == 2 then w!"a natural number" else w!"a rational number"
+      fail E.final (w!"$" ++ v ++ w!"$ is " ++ kindText ++ w!" by what this statement and the sentences before it say, and one of the conditions excludes that (`Let $n$ be an integer. … If $n$ is not an integer, …`, " ++
+        w!"`… If $0<n<1$, …`): the statement would say nothing. Introduce $" ++ v ++ w!"$ first (Let $" ++ v ++ w!"$ be a real number.), and state each of the conditions with `if`")
+  if isResult && !contra then
     if let some k := noNumberLeft (fun _ => true) 64 0 [] body then
       fail E.final (w!"the conditions on " ++ (match vars[k]? with | some v => w!"$" ++ v ++ w!"$" | none => w!"a number of this statement") ++
         w!" exclude each other, with those that hold from the sentences or the `if` before it (`Let $x>0$. … If $x<0$, …`): the statement would say nothing")
@@ -25161,6 +25213,16 @@ def isDescribedBy (st : St) (v n : Codes) : Bool :=
     (st.seqs.any fun (x, lo, hi) => x == n && (freeIds 64 [] lo ++ freeIds 64 [] hi).contains v) ||
     (number v && number n && st.envHyps.any fun h => let ls := hypLetters st names h; ls.contains v && ls.contains n))
 
+/-- The statements that clauses make of the letters in force, one by one; none if one of them is not understood. The state stays as it is. -/
+def statedTerms (c : SentCtx) (ks : List Clause) : M (List Tm) := do
+  let st ← get
+  let sc : Scope := scopeOf st.envBinders ++ scopeOf (st.fixedAt c.ctx.sec)
+  let ts ← tryCatch (do
+    let ts ← ks.mapM fun k => do clauseTm c sc none none (← expandStmt c k)
+    pure (ts.flatMap fun t => Tm.conjuncts (betaDeep 16 t))) fun _ => pure []
+  set st
+  pure ts
+
 /-- The letters of the result that the sentence introduces anew, and the conditions that it puts in the place of older ones (the rule above).
 `binds` and `front` are its binders and its conditions, `range`: whether they are the range of a quantifier, `named`: the letters of the sentence,
 `phrases`: its binders in front of the statement, `outside`: the letters that it names outside of these (`outsidePhrases`).
@@ -25267,12 +25329,38 @@ def renewals (c : SentCtx) (range : Bool) (binds : List Bind) (front : List Clau
     | .every vs _ => vs.filter st.everyOf.contains
     | _ => []
   let ofRange : List Codes := ofEvery ++ st.everyOf ++ c.forOf
+  -- (`If $x$ is an integer, then …. If $x$ is not an integer, then …`: what the earlier sentence says that `x` is does not hold here. The second `x` is any other real
+  -- number, or what this condition says itself: `If $n$ is composite, then …` after `If $n$ is a prime number, then …`)
+  let conditions : List (List Codes × Clause) := singles.flatMap (fun (x : Bind × Bool) => match x.1 with
+      | .ifCond φ => (conditionParts 8 φ).map fun m => (conditionLetters st m, Clause.fact m)
+      | _ => []) ++ (front.flatMap (conditionsOf st 8)).map fun (x : List Codes × Nat × Clause) => (x.1, x.2.2)
+  let isOther (v : Codes) : M Bool := do
+    let some j := st.envBinders.findIdx? (·.name == v) | return false
+    let i := st.envBinders.length - 1 - j
+    let facts := binderFacts st.envBinders j
+    let kinds := (facts.filterMap numberKind).filter (·.2 == i)
+    if kinds.isEmpty then return false
+    let new ← statedTerms c ((conditions.filter (·.1.contains v)).map (·.2))
+    let denied := new.filterMap fun t => match t with | .not p => some p | _ => none
+    pure (denied.any (fun p => (numberKind p).any fun d => d.2 == i && kinds.any fun k => isOfKind k.1 d.1) ||
+      (new.any (fun t => (numberKind t).any (·.2 == i)) && denied.any fun p => (Tm.conjuncts p).all facts.contains))
   let mut out : List (Codes × Bool) := again.map (·, false)
   let mut ended : List Codes := []
   for o in loose do
     let v := o.name
     let mine := own.filter (·.1.contains v)
     if !inRange.contains v && !afterIf.contains v && mine.isEmpty then continue
+    if !mine.isEmpty && !inRange.contains v && !afterIf.contains v && (← isOther v) then
+      -- (`If $x$ is a positive integer, …. If $x$ is not an integer, …`: is it still positive?)
+      let (conds, _) ← introConditions (match o.bind with
+        | .ifCond φ => { o with bind := .ifCond (.conj ((conditionParts 8 φ).filter fun m => !(numbers m).contains v)) }
+        | _ => o)
+      let said := (st.said.filter fun s => s.env == st.curEnv && s.sent != c.idx && s.letters.contains v).map fun s => (s.letters, s.sort)
+      if (conds ++ said).all fun old => old.1.all valued.contains || mine.any (meets old) then
+        out := out ++ [(v, false)]
+        continue
+      fail E.stop (w!"this condition excludes what an earlier sentence says that " ++ quoted v ++ w!" is, and the words do not say whether the other conditions on " ++ quoted v ++
+        w!" still hold: say here what " ++ quoted v ++ w!" is (If " ++ quoted v ++ w!" is a real number with …)")
     let (conds, isKept) ← introConditions o
     -- (`For $n=2$, …`)
     let value : List Codes × Nat := ([v], 6)
@@ -27284,16 +27372,6 @@ def saysAllOf (c : SentCtx) (v : Codes) (h : Clause) : M Bool := do
 def saidOfText (v ws : Codes) : Codes :=
   w!"the text has introduced $" ++ v ++ w!"$ before, and these words do not say again what it is: say it all in one sentence (Let $" ++ v ++
     w!"$ be a … that is " ++ ws ++ w!")"
-
-/-- The statements that clauses make of the letters in force, one by one; none if one of them is not understood. The state stays as it is. -/
-def statedTerms (c : SentCtx) (ks : List Clause) : M (List Tm) := do
-  let st ← get
-  let sc : Scope := scopeOf st.envBinders ++ scopeOf (st.fixedAt c.ctx.sec)
-  let ts ← tryCatch (do
-    let ts ← ks.mapM fun k => do clauseTm c sc none none (← expandStmt c k)
-    pure (ts.flatMap fun t => Tm.conjuncts (betaDeep 16 t))) fun _ => pure []
-  set st
-  pure ts
 
 /-- A sentence of an assumption that the result makes by its name, `Under Assumption~\ref{a}, …` (`Standing.assumed`): it is about the letters in force. -/
 def isByName (c : SentCtx) : Bool := c.ctx.standing && c.ctx.ofText == 0
