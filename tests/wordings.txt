@@ -2374,7 +2374,7 @@ Let $G$ be a group and let $H$ be a cyclic normal subgroup of $G$. Then every su
 #vocab vectors
 
 Let $K\subseteq\mathbb{R}^n$ be compact. Then every closed subset of $K$ is compact.
-= Let $K\subseteq\mathbb{R}^n$ be compact. Then every closed subset $A$ of $\mathbb{R}^n$ with $A\subseteq K$ is compact.
+= Let $K\subseteq\mathbb{R}^n$ be compact. Then every closed set $A\subseteq K$ is compact.
 
 Let $K\subseteq\mathbb{R}^n$ be bounded. Then every closed subset of $K$ is compact.
 ! `closed` can be meant in $K$ or in $\mathbb{R}^n$
