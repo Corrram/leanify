@@ -6370,3 +6370,73 @@ Not every group $G$ of order $n$, where $n$ is a prime, is cyclic.
 
 Every ring $R$ with exactly $n$ elements, where $n$ is a prime, is a field.
 = Every ring $R$ with $n$ elements, where $n$ is a prime, is a field.
+
+# A series, a sum, a number or a function that is named in front of what is said of it
+
+For every $x\in\mathbb{R}$ the series $E(x)=\sum_{n=0}^{\infty}\frac{x^n}{n!}$ converges.
+= Let $E(x)=\sum_{n=0}^{\infty}\frac{x^n}{n!}$ for every $x\in\mathbb{R}$. For every $x\in\mathbb{R}$ the series $\sum_{n=0}^{\infty}\frac{x^n}{n!}$ converges.
+
+For every $x\in\mathbb{R}$, the series $E(x)=\sum_{n=0}^{\infty}\frac{x^n}{n!}$ converges absolutely.
+= Let $E(x)=\sum_{n=0}^{\infty}\frac{x^n}{n!}$ for every $x\in\mathbb{R}$. For every $x\in\mathbb{R}$, the series $\sum_{n=0}^{\infty}\frac{x^n}{n!}$ converges absolutely.
+
+The series $E(x)=\sum_{n=0}^{\infty}\frac{x^n}{n!}$ is convergent for every $x\in\mathbb{R}$.
+= Let $E(x)=\sum_{n=0}^{\infty}\frac{x^n}{n!}$ for every $x\in\mathbb{R}$. For every $x\in\mathbb{R}$ the series $\sum_{n=0}^{\infty}\frac{x^n}{n!}$ converges.
+
+The series $G(x)=\sum_{n=0}^{\infty}x^n$ converges absolutely for every $x\in(-1,1)$.
+= Let $G(x)=\sum_{n=0}^{\infty}x^n$ for every $x\in(-1,1)$. For every $x\in(-1,1)$, the series $\sum_{n=0}^{\infty}x^n$ converges absolutely.
+
+For every integer $m\ge1$, the series $S_m=\sum_{n=1}^{\infty}\frac{m^n}{n!}$ converges.
+= For every integer $m\ge1$, let $S_m=\sum_{n=1}^{\infty}\frac{m^n}{n!}$. For every integer $m\ge1$ the series $\sum_{n=1}^{\infty}\frac{m^n}{n!}$ converges.
+
+For every $x\in\mathbb{R}$ the series \[E(x)=\sum_{n=0}^{\infty}\frac{x^n}{n!}\] converges.
+= Let $E(x)=\sum_{n=0}^{\infty}\frac{x^n}{n!}$ for every $x\in\mathbb{R}$. For every $x\in\mathbb{R}$ the series \[\sum_{n=0}^{\infty}\frac{x^n}{n!}\] converges.
+
+The series $S=\sum_{n=1}^\infty\frac1{n^2}$ converges absolutely.
+= Let $S=\sum_{n=1}^\infty\frac1{n^2}$. The series $\sum_{n=1}^\infty\frac1{n^2}$ converges absolutely.
+
+The sum $S=\sum_{n=1}^\infty\frac1n$ diverges.
+= Let $S=\sum_{n=1}^\infty\frac1n$. The sum $\sum_{n=1}^\infty\frac1n$ diverges.
+
+Let $(a_n)_{n\ge1}$ be a sequence of real numbers. Suppose that $0\le a_n\le2^{-n}$ for all $n\ge1$. Then the series $S=\sum_{n=1}^\infty a_n$ converges.
+= Let $(a_n)_{n\ge1}$ be a sequence of real numbers. Suppose that $0\le a_n\le2^{-n}$ for all $n\ge1$. Let $S=\sum_{n=1}^\infty a_n$. Then the series $\sum_{n=1}^\infty a_n$ converges.
+
+The series $S=\sum_{n=1}^\infty\frac1{n^2}$ converges. Moreover, $S>1$.
+= Let $S=\sum_{n=1}^\infty\frac1{n^2}$. The series $\sum_{n=1}^\infty\frac1{n^2}$ converges. Moreover, $S>1$.
+
+For every $x\in\mathbb{R}$ the series $E(x)=\sum_{n=0}^{\infty}\frac{x^n}{n!}$ converges. Moreover, $E(0)=1$.
+= Let $E(x)=\sum_{n=0}^{\infty}\frac{x^n}{n!}$ for every $x\in\mathbb{R}$. For every $x\in\mathbb{R}$ the series $\sum_{n=0}^{\infty}\frac{x^n}{n!}$ converges. Moreover, $E(0)=1$.
+
+The series $S=\sum_{n=1}^\infty\frac1{n^2}$ converges to $2$.
+! write two sentences
+
+The sequence $a_n=\frac1n$ converges.
+! write the terms with the range of their index
+
+The function $f(x)=\sin(\pi x)$ converges.
+! is said of a sequence
+
+Let $f(x)=x^2$ for all $x\in\mathbb{R}$. Then $f$ is multiplicative.
+! is said of a
+
+Let $a(n)=\frac1n$ for every integer $n\ge1$. Then $a$ converges to $0$.
+~ Let $a(n)=\frac1n$ for every integer $n\ge1$. Then $a$ converges to $1$.
+
+For every $x\in\mathbb{R}$, the number $f(x)=x^2+1$ is nonzero.
+= Let $f(x)=x^2+1$ for every $x\in\mathbb{R}$. For every $x\in\mathbb{R}$, $f(x)\ne0$.
+
+The value $f(x)=x^2$ belongs to $[0,1]$ for every $x\in[0,1]$.
+= Let $f(x)=x^2$ for every $x\in[0,1]$. Then $f(x)\in[0,1]$ for every $x\in[0,1]$.
+
+For every integer $n\ge1$, the product $S(n)=n(n+1)$ is even.
+= Let $S(n)=n(n+1)$ for every integer $n\ge1$. For every integer $n\ge1$, $S(n)$ is even.
+
+For every $x\in\mathbb{R}$, the function $f(x)=x^2+1$ is nonzero.
+! `nowhere zero`
+
+# What is said of a sequence whose terms a formula gives
+
+For $n\ge1$ let $c_n=\frac1n$. \begin{theorem} The sequence $(c_n)$ is decreasing and converges to $0$. \end{theorem}
+! only `converges to` is read
+
+Let $(c_n)_{n\ge1}$ be a sequence of real numbers with $c_n=\frac1n$ for every integer $n\ge1$. The sequence $(c_n)$ is decreasing and converges to $0$.
+~ Let $(c_n)_{n\ge1}$ be a sequence of real numbers with $c_n=\frac1n$ for every integer $n\ge1$. The sequence $(c_n)$ is decreasing and converges to $1$.
