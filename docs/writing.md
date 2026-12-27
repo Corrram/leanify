@@ -11891,13 +11891,12 @@ Claim sentences:
 | a sentence through a list | `Every NOUN $C$ satisfies \begin{enumerate}[(i)] \item $φ$, $ψ$, \item $χ$. \end{enumerate}`, `Then \begin{enumerate} … \end{enumerate}`, `Then the following hold: \begin{enumerate} … \end{enumerate}` (a sentence that stops at `satisfies`, `Then`, `we have`, `that`, or announces its list with `the following hold:`, continues through the list: the items are its statements, one after the other, each a claim). The announcement may also be `the following statements hold`, `the following assertions are true`, `the following properties hold`, `we have the following`, and end with a period right before the list: `The following statements hold. \begin{enumerate} … \end{enumerate}` is the same sentence (`tests/HeldOut`). The list may be written in the running text after the colon, with the labels `(i)`, `(ii)`, … or `(a)`, `(b)`, … in their order: `Then the following hold: (i) $x^2>1$; (ii) $x^3>x$.` is the same list in an `enumerate`; a label that is not the next one is text |
 | equivalent statements | `Then the following are equivalent: \begin{enumerate}\item $x^2=1$; \item $\lvert x\rvert=1$; \item $(x-1)(x+1)=0$. \end{enumerate}` (each item a formula, or a statement: `\item[(i)] $G$ is abelian;`; each is equivalent to the next). The list may also follow `the following statements are equivalent:` (`conditions`, `assertions`, `properties`); its items are then parts of the claim, not claims of their own. Also in the running text: `The following are equivalent: (i) $x\ge0$; (ii) $\lvert x\rvert=x$.`, with the labels in their order after the colon, and without labels, `The following are equivalent: $φ$; $ψ$; $χ$.` A binder may stand in the sentence: `For a real number $y$, the following are equivalent: …`, `The following are equivalent for every real number $y$: …` |
 | the words before such a list | `The following [three] [statements] are [all] equivalent`, with a colon or a period before the list. The list belongs to the sentence: its items are the sides of the equivalence, not claims. `Then:` and `Then we have:` before a list are `Then` and `Then we have` (`tests/Rephrased`) |
-| a consequence in the same sentence | `Then $x^2\ge0$; in particular, $x^2+1>0$.`, `Then $x^2>0$, hence $x^3>0$.`, `Then $2$ divides $n^2-n$, so that $2$ divides $n^2-n+2$.`, `Then $x^2\ge x$ and hence $x^2\ge1$.`, in a proof `We have $x^2\ge0$; hence $x^2+2\ge2$.` (`;` or `,` and then `in particular`, `hence`, `thus`, `consequently`, `therefore`, `so that` or `so`, also with `and`; or `and hence`, `and thus` without a comma): read as two sentences, `Then $x^2\ge0$. In particular, $x^2+1>0$.`, so the consequence is a claim of its own, and in a proof a step that may use the first. A binder that opens the sentence (`For $x\in A$,`) opens both. The same after an introduction: `Let $x>1$, so that $x^2>1$.` is `Let $x>1$. Hence, $x^2>1$.`, and `$x^2>1$` is a claim, no assumption. Without the comma, `so that` is `such that` (`Let $x$ be a real number so that $x>1$.`). Only where the sentence has no reading as a whole, and only if both parts are read |
+| a consequence in the same sentence | `Then $x^2\ge0$; in particular, $x^2+1>0$.`, `Then $x^2>0$, hence $x^3>0$.`, `Then $2$ divides $n^2-n$, so that $2$ divides $n^2-n+2$.`, `Then $x^2\ge x$ and hence $x^2\ge1$.`, in a proof `We have $x^2\ge0$; hence $x^2+2\ge2$.` (`;` or `,` and then `in particular`, `hence`, `thus`, `consequently`, `therefore`, `so that` or `so`, also with `and`; or `and hence`, `and thus` without a comma): read as two sentences, `Then $x^2\ge0$. In particular, $x^2+1>0$.`, so the consequence is a claim of its own, and in a proof a step that may use the first. A binder that opens the sentence (`For $x\in A$,`) opens both. The same after an introduction: `Let $x>1$, so that $x^2>1$.` is `Let $x>1$. Hence, $x^2>1$.`, and `$x^2>1$` is a claim, no assumption. Only where the sentence has no reading as a whole, and only if both parts are read |
 | facts used by a step | `Since $G\le A$ and $G>0$, it follows that $H=G\cdot\frac{G}{A}\le G$.` (the facts after "Since" are premises of the step, so the step may use them) |
 | a reason in words | `Moreover, $\sqrt a=\sqrt b$ if and only if $a=b$, since the square root is injective.` (the reason is prose, the claim before it is checked) |
 | a definition after `where` | `Then $y\ge0$, where $y=x^2$.`, `Then $m$ is even, where $m=n^2+n$.`, `Then \[u+v>0,\] where $u=x^2$ and $v=1$.` (`=` as `\coloneqq`: a symbol, or a function `$f(x)=…$`, defined for this sentence, before its claims). The symbol is new: `…, where $x=1$` of a variable `x` is refused, since it would name the variable again; a condition on a variable is a hypothesis (`Suppose that $x=1$.`) |
 | a binder after `where` | `Then $f(x)^2\ge0$, where $f\colon\mathbb{R}\to\mathbb{R}$ is a continuous function.`, `Then $p\ge2$, where $p$ is a prime number.`, `Then $m^2+n^2\ge2mn$, where $m$ and $n$ are integers.` (in a result: the where-clause first, `Let $f\colon\mathbb{R}\to\mathbb{R}$ be a continuous function.`, then the rest of the sentence; the letters are new, and a letter that is bound before is refused. `, where $N$ is the NAME` is a notation (Definitions: a notation in a `where`)). Below a quantifier or a condition of the same sentence the clause is refused: in `Every $x\in A$ satisfies $x=2k$, where $k$ is an integer.` it does not say whether one `k` is meant for all `x`. Write `for some integer $k$`. The same behind `some`, `there is` and `not every`: `Not every divisor of $n$, where $n$ is a prime, is even.` may be meant of each prime or of one. `can be written as $n=2k$, where $k$ is an integer` and `is of the form $2k$, where …` say that there is such a `k` |
 | comparison in words | `$Q$ is at least the arithmetic mean $\frac{a+b}{2}$`, `is at most`, `is less than`, `is greater than`, `is equal to`, `does not exceed` |
-| `the number` before a formula | `For every integer $n\ge0$, the number $n^3-n$ is divisible by $6$.` (after a comma or `then`, `the number $X$` is `$X$`) |
 | one of several values, a negated noun | `$x$ is $0$ or $1$`, `$p$ is either $2$, $3$ or $5$` (equal to one of them: `x=0` or `x=1`; values, not conditions); `$0$ is not a divisor of $n$`, `$H$ is not a normal subgroup of $G$`, `$0$ is not an eigenvalue of $A$` (the negation of `is a divisor of $n$`) |
 | sharpness | `Every real number $x$ satisfies $f(x)\le1$. The constant is sharp.` (`bound`): for every `ε > 0` some real number has `1 - f(x) < ε`. `Both constants are sharp.` is about two inequalities, as in `$-1\le f(x)\le1$`. The sentence is about the last claim before it in the same result. At the beginning of a remark or of a proof, or in the text directly after a result, it is about the last claim of that result. It is not read where this claim has another form or another number of inequalities |
 | equality sets | `If $w>\frac12$, equality holds exactly on $S_w$, and if $w=\frac12$, it holds exactly on $S_{1/2}\cup([\frac12,1]\times\{\frac12\})$.`, `…, and equality holds exactly when $x=R_b(z)$.`, `For every $x\in(0,\infty)$, $f(x)\ge2$. Equality holds exactly when $x=1$.` (about the inequality of the statement before it, for every point of its domain and under its conditions) |
@@ -12122,7 +12121,7 @@ Objects named by words:
 
 | written | read as |
 | --- | --- |
-| `the integer $n$ is even`, `the number $x$ is positive` | `$n$ is even`, `$x$ is positive`, after `Let $n$ be an integer.` |
+| `the integer $n$ is even`, `the number $x$ is positive`, `For every integer $n\ge0$, the number $n^3-n$ is divisible by $6$.` | `$n$ is even`, `$x$ is positive`, after `Let $n$ be an integer.`; `… $n^3-n$ is divisible by $6$.` |
 | `the integer $x$ is positive` of a real number `x`, `the even number $p$ exceeds $2$`, `If the prime $p$ divides $x$, then …` | `$x$ is an integer and $x$ is positive`, `$p$ is even and $p>2$`, `If $p$ is a prime and $p$ divides $x$, then …`. A noun or an adjective before a formula that says more than the text is a part of the claim or of the condition, with every verb. `the function $f$` has to be a function, `the set $A$` a set. Words for the role of a number say nothing (`the number $x$`, `the value $f(x)$`, `the length $a+b$`, `the index $n$`). The same holds for the name of what the formula is written with before a comparison (`the geometric mean $\sqrt{ab}$ is at most …`, `the variance $\operatorname{Var}(X)$`, `the denominator $x^2+1$`), but `the geometric mean $\frac{a+b}{2}$` gets a finding. `the polynomial $x^2+x+1$` is its value before a comparison or a sign (`is at least $\frac34$`, `is positive`), and the polynomial itself elsewhere (`has no real root`). So do words that the vocabulary does not know, unless the text has called the letter so: `Let $d$ be a divisor of $n$.`, and then `the divisor $d$` |
 | `In particular, the metric space $X$ is a topological space.` | `$X$ is a metric space and $X$ is a topological space`: what `the NOUN` says of the symbol is a part of the claim |
 | `the product $ab$ is even`, `the sum $a+b$ is odd`, `the factorial $n!$`, `the absolute value $|x|$`, `the derivative $f'$ of $f$`, `the product $xy$ of $x$ and $y$` | `$ab$ is even`, `$a+b$ is odd`, where the formula has the shape that the noun names. Letters after `of` have to be the letters of the formula |
@@ -12180,12 +12179,8 @@ Reasons and consequences:
 | `$A$ implies $B$, hence $C$.` in a result | not read where `$C$` names a letter of `$A$`: `$C$` may be claimed under the condition `$A$` or without it. Write `If $A$, then $B$, and hence $C$.` or two sentences |
 
 In a result, words before `, so` are a statement like any other: `Then the number $c$ is the wibble
-of $b$, so $b>0$.` is read only if its first part is. In a proof they are a statement where they are
-read as a sentence of their own: `The number $x$ is not positive, so $x\le0$.` makes the two claims of
-`The number $x$ is not positive. So $x\le0$.`, and it is not read where the first of these sentences
-gets a finding or names a letter that is not defined. Words in a proof that have no reading, or that name a
-noun the article does not know, are a reason and assert nothing ([Reasons, restatements and objects
-chosen in a proof](#reasons-restatements-and-objects-chosen-in-a-proof)).
+of $b$, so $b>0$.` is read only if its first part is. In a proof they may be a reason
+([Reasons, restatements and objects chosen in a proof](#reasons-restatements-and-objects-chosen-in-a-proof)).
 
 Quantifiers:
 
@@ -12257,7 +12252,7 @@ Conditions after `such that` and `with`:
 | `such that $φ$ for all real numbers $x$ with $ψ$`, `such that for all real numbers $x$ with $ψ$ we have $φ$` | the `with` belongs to the binder after `such that`, not to the object that exists (`there is a real number $y>0$ with $y<x$` is `… such that $y<x$` only before `such that`): `∃ C>0, ∀ x, ψ ⇒ φ` |
 | `such that if $φ$, then $ψ$`, `such that, if $φ$ and $χ$, then $ψ$` | `such that $φ$ implies $ψ$` (`$φ\land χ$ implies $ψ$`) |
 | `such that for every $x\in A$, we have $φ$`, `such that, for every $x\in A$, we have $φ$` | `such that for every $x\in A$, $φ$` |
-| `such that for every $a\in R$, $ea=a$ and $ae=a$` | the binder that leads the clauses is the binder of each later clause about its letter: `∃ e, ∀ a, e a = a ∧ a e = a`. A later clause that does not name the letter is outside it, as before |
+| `such that for every $a\in R$, $ea=a$ and $ae=a$` | the binder that leads the clauses is the binder of each later clause about its letter: `∃ e, ∀ a, e a = a ∧ a e = a`. A later clause that does not name the letter is outside it |
 | `such that $ea=a$ and $ae=a$ for every $a\in R$` | the binder after the last clause is also the binder of the earlier clauses about its letter: `∃ e, (∀ a, e a = a) ∧ (∀ a, a e = a)` |
 | `Let $f$ be a function such that for every real number $x$ we have $f(x)>0$.` | `Let $f$ be a function.`, and `Suppose that for every real number $x$ we have $f(x)>0$.` The same with every other condition after `such that` |
 
@@ -12284,7 +12279,7 @@ Conditions and the objects of `Let`:
 | `for every open set $U\subseteq X$`, `there is a finite set $A\subseteq X$ with …` | `for every open subset $U$ of $X$`, `there is a finite subset $A$ of $X$ with …` |
 | `Let $x,y\in A$ be such that $φ$.`, `Let $x,y\in A$ satisfy $φ$.`, `Let $G$ be a group and let $a,b\in G$ be such that $φ$.` | `Let $x,y\in A$ such that $φ$.`, after each binder with its set in a sentence that begins with `Let` |
 | `Suppose $a,b\in G$ satisfy $φ$.` | `Let $a,b\in G$ such that $φ$.` where the letters are not bound |
-| `Assume $a,b\in A$ and $a\ge1$.`, `Suppose that $a\in A$ and that $φ$.` | `Let $a,b\in A$ and assume $a\ge1$.` where the letters are not bound. Where they are, the sentence is a hypothesis about them, as before |
+| `Assume $a,b\in A$ and $a\ge1$.`, `Suppose that $a\in A$ and that $φ$.` | `Let $a,b\in A$ and assume $a\ge1$.` where the letters are not bound. Where they are, the sentence is a hypothesis about them |
 | `Let $x$ be a real number satisfying \eqref{e}.`, `Suppose that \eqref{e} holds.` | the condition of the display, about the letters that it names. If the display is about `x`, `Let $y$ be a real number satisfying \eqref{e}.` gets a finding: write the condition with `y` |
 | `If $x$ is a real number and $x>1$, then …`, `If $f\colon X\to Y$ is injective, then …`, `If $n$ is odd, then …`, where nothing has introduced the letter | `Let $x$ be a real number.`, and the rest of the condition. `Let $n$ be odd.` is about an odd integer |
 | `If a real number $x$ is positive, then …`, `If two integers $a$ and $b$ are odd, then …`, `Suppose that a real number $x$ satisfies $x>1$.` | the object first (`Let $x$ be a real number.`), and what is said of it. The statement is about every such object |
@@ -13122,8 +13117,8 @@ introduction says more than bounds, the words do not say whether this still hold
 | `Let $a>0$ and let $f$ be a continuous function on $[0,a]$.` | `Then $f$ is bounded for every $a>1$.` | `If $a>1$, then $f$ is bounded.`, for the same reason |
 | `Let $p$ be a prime number.` | `For all $p$ we have $p\ge2$.` | refused, as every `for all $x$` without a bound or a set where an earlier sentence says more of `x` than that it is a real number: is `p` still a prime number? Write `for every prime number $p$`, or leave the range out (`Then $p\ge2$.`). Where the letter is the argument of a function, as in `$f(x)=0$ for all $x$`, the domain of the function says which values are meant |
 
-A result that binds a letter of the running text in one of these ways has a letter of its own
-([Where a letter holds](#where-a-letter-holds)).
+Where the `Let` stands in the running text, `For every $x>0$ we have …` in a result introduces an `x`
+of its own ([Where a letter holds](#where-a-letter-holds)).
 
 **Two sentences with `Let` about one letter.** If no statement stands between them, both hold, with
 what a `Suppose` between them assumes. A statement ends what a bound alone says of the letter:
@@ -13242,11 +13237,8 @@ Let $x_1,\ldots,x_n$ be real numbers with $x_i\le c$ for all $i$.`).
 
 **In a proof**, the letters of the statement keep what the statement says of them at its end.
 `Let $x<0$.` is a condition on them. `Let $x\in[0,1]$.` and `Let $x$ be an integer.` introduce `x`
-anew. A second `Let` with a condition of the same sort begins another case, as `Suppose now` does:
-in `Let $x\ge0$. Then …. Let $x<0$. Then …` the second case is made without `$x\ge0$`. If the first
-condition is of another sort (`Suppose that $n$ is even. Then …. Let $n>2$.`), the sentence is
-refused: write `Suppose, in addition, that $n>2$.` or `Suppose now that $n>2$.` The rules for
-assumptions are in [Hypotheses](#hypotheses-assumptions-cases-contradictions).
+anew. When a second assumption or a second `Let` begins another case is in
+[Hypotheses](#hypotheses-assumptions-cases-contradictions).
 
 **Order.** In the Lean statement, the hypotheses of a result stand after its variables. A
 hypothesis stands before a variable where the condition on the variable has a meaning only under
