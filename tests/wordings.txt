@@ -6889,7 +6889,7 @@ If $d$ divides $a$ and $d$ divides $b$, then $a+b$ is a multiple of $d$.
 = If $d\mid a$ and $d\mid b$, then $a+b$ is a multiple of $d$.
 
 If $a$ is a multiple of $b$ and $b$ is a multiple of $c$, then $a$ is a multiple of $c$.
-~ If $a$ is a multiple of $b$, then $a$ is a multiple of $c$.
+~ If $a$ is a multiple of $b$ and $b$ is a multiple of $c$, then $c$ is a multiple of $a$.
 
 Let $p$ and $a$ be real numbers. Suppose that $p$ is an integer. Then $2p$ is a multiple of $p$.
 = Let $p$ and $a$ be real numbers. Suppose that $p\in\mathbb{Z}$. Then $2p$ is a multiple of $p$.
@@ -7101,6 +7101,29 @@ We have $(3!)!=720$.
 
 We write $n!!$ for the double factorial of $n$. \begin{theorem} We have $5!!=15$. \end{theorem}
 = \begin{theorem} The double factorial of $5$ is $15$. \end{theorem}
+
+# Letters of the running text that a sentence introduces which is not read: they hold to the end of their section
+\begin{abstract} Let $x$ be the wibble of the graph $G$. \end{abstract} \section{One} \begin{theorem} For $x>1$ we have $x^2>1$. \end{theorem}
+= \begin{theorem} For $x>1$ we have $x^2>1$. \end{theorem}
+
+\section{One} Let $x$ be the wibble of the graph $G$. \section{Two} \begin{theorem} Suppose that $x>1$. Then $x^2>1$. \end{theorem}
+= \begin{theorem} Suppose that $x>1$. Then $x^2>1$. \end{theorem}
+
+\section{One} Let $x$ be the wibble of the graph $G$. \begin{theorem} Suppose that $x>1$. Then $x^2>1$. \end{theorem}
+! x is not defined
+
+\section{One} Throughout, let $x$ be the wibble of the graph $G$. \section{Two} \begin{theorem} Suppose that $x>1$. Then $x^2>1$. \end{theorem}
+! x is not defined
+
+# The ends of the interval on which a function is defined
+Let $a<b$. Let $f(x)=x^2$ for $x\in[a,b]$. Then $f(a)=a^2$.
+= Let $a$ and $b$ be real numbers with $a<b$. Let $f(x)=x^2$ for $x\in[a,b]$. Then $f(a)=a^2$.
+
+Let $a>0$. Let $f(x)=x^2$ for $x\ge a$. Then $f(a+1)=(a+1)^2$.
+~ Let $a>0$. Let $f(x)=x^2$ for $x\ge a$. Then $f(a)=(a+1)^2$.
+
+Let $a>0$. Let $f(x)=x^2$ for $x>a$. Then $f(a)=a^2$.
+! does not put it there
 
 # An implication behind a list, a range behind the second of two statements, and `with` between two statements
 
