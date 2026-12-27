@@ -1325,6 +1325,8 @@ structure Turn where
   /-- The sentence has a word such as `suppose`. A condition that it states without one belongs to the object that it introduces (`Let $c>0$ be such
   that …`): no assumption either. -/
   assumes : Bool := false
+  /-- `Hence …`, `Therefore …`, `It follows that …`, `This shows that …`: the sentence draws a conclusion from those before it. -/
+  concludes : Bool := false
   deriving Repr, Inhabited, Lean.ToExpr
 
 /-- The letters that a binder names, as far as its formulas show them: those that it binds, and those of its bounds, domains and conditions. -/

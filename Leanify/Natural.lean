@@ -691,7 +691,11 @@ def turnOf (is : Items) : Grammar.Turn :=
     next := has [w!"now", w!"next", w!"then", w!"secondly", w!"second", w!"third", w!"finally", w!"lastly"] front
     opposite := has [w!"conversely", w!"instead", w!"otherwise"] front ||
       (cut [ph!"on the other hand", ph!"in the other case", ph!"in the second case", ph!"in the remaining case"] front).isSome
-    assumes := has (assuming ++ [w!"case", w!"cases"]) is }
+    assumes := has (assuming ++ [w!"case", w!"cases"]) is
+    concludes := has [w!"hence", w!"thus", w!"therefore", w!"consequently", w!"accordingly", w!"conclude", w!"deduce", w!"infer", w!"conclusion", w!"altogether",
+        w!"contradiction"] front || (is.head?.any (·.isIn [w!"so"])) || (has [w!"follows"] front && !has [w!"from", w!"by"] front) ||
+      (cut [ph!"and so", ph!"as a consequence", ph!"as a result", ph!"in consequence"] front).isSome ||
+      (front.head?.any (·.isIn [w!"this", w!"these", w!"which"]) && has [w!"shows", w!"show", w!"proves", w!"prove", w!"implies", w!"imply", w!"means"] front) }
 
 /-- The names of the maps that a sentence writes with their signature, `$f\colon A\to B$`. -/
 def signatureLetters (is : Items) : List Codes := is.flatMap fun i => match i with

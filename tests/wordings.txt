@@ -3065,6 +3065,33 @@ Let $a$ be a positive real number.
 = \begin{theorem} Let $a$ and $b$ be real numbers. Then $(a-b)^2\ge0$. \end{theorem}
 \begin{proof} Suppose that $a=b$. Then $(a-b)^2=0$. Suppose now that $a\ne b$. Then $(a-b)^2>0$. \end{proof}
 
+# Conclusions after contradictions under conditions
+
+\begin{theorem} Let $x$ and $y$ be real numbers with $x+y\le1$. Then $x\le1$ or $y\le0$. \end{theorem}
+\begin{proof} Suppose, for contradiction, that $x>1$ and $y>0$. If $y>1$, then $x+y>2$, a contradiction. If $y\le1$, then $x+y>1$, a contradiction. Hence $x\le1$ or $y\le0$. \end{proof}
+= \begin{theorem} Let $x$ and $y$ be real numbers with $x+y\le1$. Then $x\le1$ or $y\le0$. \end{theorem}
+\begin{proof} If $x>1$, $y>0$ and $y>1$, then $x+y>2$, a contradiction. If $x>1$, $y>0$ and $y\le1$, then $x+y>1$, a contradiction. We have $x\le1$ or $y\le0$. \end{proof}
+
+\begin{theorem} Let $n\ge1$ be an integer. Then $n^2\ge n$. \end{theorem}
+\begin{proof} Suppose, for contradiction, that $n^2<n$. If $n=1$, then $n^2=n$, a contradiction. Hence $n+1>2$. \end{proof}
+! do not say whether the assumption around it still holds
+
+\begin{theorem} Let $x$ and $y$ be real numbers with $x+y\le1$. Then $x\le1$ or $y\le0$. \end{theorem}
+\begin{proof} Suppose, for contradiction, that $x>1$ and $y>0$. If $y>1$, then $x+y>2$, a contradiction. Hence $y\le0$. \end{proof}
+! do not say whether the assumption around it still holds
+
+# Labels that stand twice
+
+\begin{lemma}\label{l} Let $x$ be a real number with $x<0$. Then $x^2>0$. \end{lemma}
+\begin{lemma}\label{l} Let $x$ be a real number with $x>1$. Then $x^2>1$. \end{lemma}
+\begin{proof}[Proof of Lemma~\ref{l}] We have $x^2=x\cdot x>x$. \end{proof}
+! the label l stands twice
+
+\begin{lemma}\label{l} Let $x$ be a real number with $x<0$. Then $x^2>0$. \end{lemma}
+\begin{lemma}\label{l} Let $x$ be a real number with $x>1$. Then $x^2>1$. \end{lemma}
+\begin{theorem} Under the assumptions of Lemma~\ref{l}, we have $x^2>0$. \end{theorem}
+! the label l stands twice
+
 # A statement after the statement of a phrase, with another verb
 
 Let $A$ be a set of real numbers and let $c$ be a real number. Then every $x\in A$ satisfies $x>0$ and $c$ exceeds $3$.
