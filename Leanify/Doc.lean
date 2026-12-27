@@ -14565,6 +14565,31 @@ def notOfPhrase (vs : List Codes) : M Unit := do
   let held := (st.envHyps.filter fun h => h.env == st.curEnv && !h.contra).flatMap fun h => existing false 8 h.clause
   if let some v := vs.find? fun v => held.contains v && !inForce st v then fail E.final (outsideText v)
 
+/-- The conditions of a clause that are clauses of their own, each with the letters that the clause binds around it and with the statement under it. -/
+def conditionsOver : Nat → List Codes → Clause → List (List Codes × Clause × Clause)
+  | 0, _, _ => []
+  | f + 1, vs, c => match c with
+    | .ifClause h k => (vs, h, k) :: conditionsOver f vs k
+    | .under b k | .thereIs b k =>
+      conditionsOver f (vs ++ (eachBind 8 b).flatMap fun (b : Bind) => match b with | .ifCond φ => freeIds 64 [] φ | b => lettersOfBind b) k
+    | .ifThen _ k | .aliased _ k | .noneExist k => conditionsOver f vs k
+    | .existsNP np _ (some k) | .forEveryNP k np | .countNP np _ _ (some k) | .infinitelyMany np (some k) | .countSuch np _ _ (some k) =>
+      conditionsOver f (vs ++ npOwn np) k
+    | .both cs => cs.flatMap (conditionsOver f vs)
+    | .orC p q | .xorC p q | .firstOf p q | .iffC p q => conditionsOver f vs p ++ conditionsOver f vs q
+    | _ => []
+
+/-- A range in a condition introduces all its letters that vary for the condition alone, also `x` in `If $f(y)>f(x)$ for all $y\ne x$, then …`. Where another
+part of the sentence names such a letter (`…, then $x=0$.`), the text does not say which number it is. `single` are the letters of ranges that are one
+number each (`settleLetters`). -/
+def rangesInside (sc : Scope) (single : List Codes) (c : Clause) : M Unit := do
+  for (vs, h, k) in conditionsOver 16 [] c do
+    let own := ((statedIn 16 h).flatMap (quantified 64)).filter fun v => !single.contains v && !vs.contains v
+    if own.isEmpty then continue
+    for m in statedIn 16 h ++ statedIn 16 k do
+      if (freeIds 64 [] m).any own.contains then
+        if let some v := (← newLetters sc m).find? own.contains then fail E.final (openArgumentText v)
+
 /-- The finding for a phrase in the plural with a chain (`for all integers $m<n$`; `every` or `there are`) about a letter `v` that an earlier claim of
 the result introduced. -/
 def takenUp (every : Bool) (v : Codes) : Codes :=
@@ -22572,6 +22597,7 @@ def claimSentenceHere (c : SentCtx) (topic : Topic) (binds : List Bind) (cls : L
       ks := ks ++ [{ cl with clause := k }]
     pure (out.eraseDups, ks)
   let (out, cls') ← settle .claim sc cls
+  for cl in cls' do rangesInside sc out cl.clause
   if let some v := out.head? then
     if !(c.ctx.kind matches .result _) then fail E.undefined v
     phraseEnds out
