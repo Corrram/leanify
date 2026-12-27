@@ -1845,6 +1845,30 @@ Let $p$ be a prime number. For every $p\ge3$, we have $p>2$.
 Let $x\in(1,2)$. For every $x>0$, we have $x^2>0$.
 = For every real number $x>0$, we have $x^2>0$.
 
+Let $x$ be a real number in $[0,1]$. Then $x\le1$ for all $x\ge0$.
+= For every real number $x\ge0$, we have $x\le1$.
+
+Let $x$ be a point of the interval $(0,1)$. For every $x>0$, we have $x^2>0$.
+= For every real number $x>0$, we have $x^2>0$.
+
+Let $n$ be an integer in $[0,10]$. For every $n\ge0$, we have $n+1>0$.
+= For every integer $n\ge0$, we have $n+1>0$.
+
+Let $x\in[0,1]$ be irrational. For every $x>0$, we have $x^2>0$.
+! something is assumed of $x$ before
+
+Let $n$ be an odd integer in $[0,10]$. For every $n\ge0$, we have $n+1>0$.
+! something is assumed of $n$ before
+
+Let $n\in\{1,\ldots,10\}$. For every $n\ge0$, we have $n+1>0$.
+! something is assumed of $n$ before
+
+Let $n\in\{1,2,3\}$. For every $n\ge0$, we have $n+1>0$.
+! something is assumed of $n$ before
+
+Let $x$ and $y$ be positive real numbers. For all $x,y>-1$, we have $x+y>-2$.
+= For all real numbers $x,y>-1$, we have $x+y>-2$.
+
 Let $n>3$ be an odd integer. For every $n\ge0$, we have $n+1>0$.
 ! something is assumed of $n$ before
 
