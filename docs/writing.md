@@ -11098,7 +11098,7 @@ Further forms that the fields use (they are read for any vocabulary):
 | `$(f+g)(x)$`, `$(fg)(2)$`, `$(2f-1)(x)$`, `$\frac fg(1)$`, `$(f+g)(x)^2$` | the value of an expression of real functions at a letter or a number in parentheses: `f(x)+g(x)`, `f(2)g(2)`, …, each under the condition that its function is defined there. Before another argument (`$(f+g)(x+1)$`), and without its own parentheses (`$fg(2)$`), the expression may also be a factor: a finding asks for the values (`$f(x+1)+g(x+1)$`). `$(f+g)c$` is a product with the number `c` |
 | `$\gcd(a,b)\cdot\operatorname{lcm}(a,b)=ab$`, `$\dim\ker T+\dim\operatorname{im}T=\dim V$` | the least common multiple (a natural number, `0` if `a` or `b` is); an operator name after another applies to what follows (`\dim(\operatorname{im}(T))`) |
 | `Then $n^2=8k+1$ for some integer $k$.`, `$f(c)=0$ for some $c\in(a,b)$`, `$x=\frac{p}{q}$ for some integers $p$ and $q$ with $q\ne0$` | there is such an object (such objects) with the clause |
-| `Suppose that $f(x)\ge0$ for all $x$.`, `… for all $a_n$`, `For all $x$, $x^2\ge0$.`, `$f(tx+(1-t)y)\le tf(x)+(1-t)f(y)$ for all $x,y$ and $t\in[0,1]$` | a letter without a domain after `for all`: a real number (a natural number where it is the index of a subscript); before the formula as after it, and a second group after `and` |
+| `Suppose that $f(x)\ge0$ for all $x$.`, `… for all $a_n$`, `For all $x$, $x^2\ge0$.`, `$f(tx+(1-t)y)\le tf(x)+(1-t)f(y)$ for all $x,y$ and $t\in[0,1]$` | a letter without a domain after `for all`: a real number (a natural number where it is the index of a subscript), and one of the [values at which its terms exist](#letters-that-nothing-introduces); before the formula as after it, and a second group after `and` |
 | `Every bounded monotone sequence converges.`, `Every NP diverges`, `… vanishes`, `… divides $n$` | for every object of the noun phrase, the verb said of it |
 | `Let $a<b$ and let $f\colon[a,b]\to\mathbb{R}$ be continuous on $[a,b]$ and differentiable on $(a,b)$.` | the numbers `a`, `b` with `a<b` (a letter that only bounds the interval is bound with it), the map, then the hypothesis `Suppose that $f$ is continuous on $[a,b]$ and differentiable on $(a,b)$.` |
 | `The set $\mathbb{Q}$ is dense in $\mathbb{R}$.`, `a set of real numbers that is dense in $[0,1]$` (field `realsets`) | a subset of the set whose closure contains it; with the field `topologies` too, `dense in $\tau$` of a topology is that field's: the words have the meaning whose argument the formula fits |
@@ -11809,7 +11809,8 @@ citations.
 | a reason in words | `Moreover, $\sqrt a=\sqrt b$ if and only if $a=b$, since the square root is injective.` (the reason is prose, the claim before it is checked) |
 | equality sets | `If $w>\frac12$, equality holds exactly on $S_w$, and if $w=\frac12$, it holds exactly on $S_{1/2}\cup([\frac12,1]\times\{\frac12\})$.`, `…, and equality holds exactly when $x=R_b(z)$.`, `For every $x\in(0,\infty)$, $f(x)\ge2$. Equality holds exactly when $x=1$.` (about the preceding inequality, for every point of its domain) |
 
-In `If $φ$, then …` the free variables of `φ` range over the real numbers, except the
+In `If $φ$, then …` the free variables of `φ` range over the real numbers (over the
+[values at which their terms exist](#letters-that-nothing-introduces)), except the
 variables of the result (`Let $m\ge1$ be an integer. If $x\in[0,m]$, then …` binds `x`
 only); the domains of binders may use the variables of the result as well. A symbol
 that an earlier sentence introduces in words that Leanify does not read (`Let $q$
@@ -12548,6 +12549,7 @@ bound: one number `M`, or every `M`. The place where the sentence writes the let
 | `Suppose that $f(x)>M$ for all $x>M$.` | refused: nothing says whether `M` is one number or varies with `x`. Introduce it before (`Let $M$ be a real number.`), or name both in the range (`for all real numbers $x$ and $M$ with …`) |
 | `If $f(x)=0$ or $f(x)=1$, then $f(x)\ge0$.` | for every `x`: the statement takes up the letter of the condition |
 | `Suppose that $f(-x)=f(x)$.`, `If $f(x)=x^2$, then $f$ is convex.`, `Suppose that $f(-x)=0$ or $f(x)=1$.` | refused: nothing says whether the condition is meant for every `x` or for one. Write `for every $x$`, or introduce `x` before |
+| `If $n$ has a prime divisor $p$, then $p\le n$.`, `If there is an integer $k>m$, then $k>0$.`, `If $n$ has a divisor $d$ and $d>1$, then …` | refused: a phrase that says that there is an object introduces its letter for itself alone. Write `If $p$ is a prime divisor of $n$, then $p\le n$.`, `If $n$ has a divisor $d$ with $d>1$, then …` |
 
 The kind of the number comes from the letter, unless the sentence puts the letter in a set of real
 numbers:
@@ -12571,6 +12573,14 @@ A name that stands only in front of parentheses is a function, which the text ha
 $f(2x)=1$, then $f(4x)=2$.` is refused. A letter that is a number elsewhere in the sentence is a
 factor (`$a(b+c)=ab+ac$`). `Let $M$ be an $R$-module.` needs `Let $R$ be a ring.` before it.
 
+A letter without a domain ranges over the values at which its terms in the same sentence exist. For
+`$f\colon[0,1]\to\mathbb{R}$`, `$f(x)\le f(y)$ for all $x\le y$` and `If $f(x)=f(y)$, then $x=y$.`
+are about all `x` and `y` in `[0,1]`, and after `Suppose that $f(x_0)=0$.`, `x_0` lies in `[0,1]`.
+For `$x_1,\dots,x_n$`, `$i=j$ whenever $x_i=x_j$` is about the integers from `1` to `n`. The term may
+stand in the statement, in a condition or in the bound of another letter. If the terms exist for
+different values (`$f(x)$`, and `$g(x)$` for `$g\colon[0,2]\to\mathbb{R}$`), the sentence is refused:
+say what `x` ranges over.
+
 **Beside a group, a ring or another type of the article**, such a letter may also be one of its
 elements. If the sentence is a statement about numbers and one about elements as well, it is
 refused, and the finding says how to introduce the letters:
@@ -12591,7 +12601,8 @@ $G$ of order $n$ is abelian.`, the order is the `n` with `$n=4$`. Where the clai
 anew, so that it would lose the condition, the sentence is refused.
 
 A letter is bound once. Where two phrases of a statement introduce one letter, one inside the
-other, the sentence is refused (`For every real number $x$, $f(x)>0$ for all $x\in A$.`). It is
+other, the sentence is refused (`For every real number $x$, $f(x)>0$ for all $x\in A$.`, `For every
+integer $n>3$ there is an integer $n>5$.`). It is
 refused too where it introduces a letter anew with which another letter of the sentence is
 described: after `Let $a>0$ and let $f$ be a continuous function on $[0,a]$.`, `$f$ is bounded for
 every integer $a$.` uses `a` for two things.
