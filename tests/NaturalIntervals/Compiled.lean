@@ -19,4 +19,4 @@ set_option maxHeartbeats 0
 def NaturalIntervals.vocabulary : Leanify.Vocab :=
   Leanify.Fields.select ["numbers", "realsets", "realfunctions", "unitsquare"]
 
-#leanify_article NaturalIntervals "article.tex" "fnv1a64:d8773d94c388f49e" with NaturalIntervals.vocabulary
+#leanify_article NaturalIntervals "article.tex" "fnv1a64:36ae99937c6d3e37" with NaturalIntervals.vocabulary
