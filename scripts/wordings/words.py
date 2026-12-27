@@ -2,8 +2,9 @@
 
 Each word is exchanged for one that no form knows, and for known words of its kind (`KINDS`), each formula for an unknown symbol. Then
 the statement is not read, or it is read as something else. A word that can be exchanged without an effect was `ignored`, unless the
-statement has the same reading without its whole sentence (a hypothesis that no claim uses), or docs/writing.md says that the word has
-no effect there (`FREE`)."""
+statement has the same reading without its whole sentence, or without its part of `Let $b$ be an integer, and let …` (a hypothesis that
+no claim uses), or docs/writing.md says that the word has no effect there (`FREE`). A letter that the statement names once may have any
+name."""
 
 import os
 import re
@@ -168,6 +169,31 @@ def without(text, i):
     return "".join(out).strip()
 
 
+def without_let(text, i):
+    """The statement without the part of its part `i` in a sentence with several `let`, or None."""
+    at, start = len("".join(TOKEN.findall(text)[:i])), 0
+    for s in sentences(text):
+        if start <= at < start + len(s):
+            ends = [0, *(m.end() for m in re.finditer(r",? and (?=let )", s)), len(s)]
+            for a, b in zip(ends, ends[1:]) if len(ends) > 2 else ():
+                if a <= at - start < b:
+                    rest = s[b:] if b < len(s) else ""
+                    front = s[:a] if rest or not a else re.sub(r",? and $", ".", s[:a])
+                    rest = rest if front else rest[:1].upper() + rest[1:]
+                    return (text[:start] + front + rest + text[start + len(s) :]).strip()
+        start += len(s)
+    return None
+
+
+def once(text, part):
+    """Whether a formula is one letter, and the statement has no other formula with it (a statement with an environment is not looked at)."""
+    m = re.fullmatch(r"\$([A-Za-z]|\\[A-Za-z]+)\$", part)
+    if not m or "\\begin{" in text:
+        return False
+    names = [x for p in TOKEN.findall(text) if "$" in p or p.startswith("\\[") for x in re.findall(r"\\[A-Za-z]+|[A-Za-z]", p)]
+    return names.count(m[1]) == 1
+
+
 def statements():
     with open(os.path.join(ROOT, "scripts", "prose_cases.txt"), encoding="utf-8") as f:
         cases = [c for c in f.read().splitlines() if c.strip() and not c.startswith("#")]
@@ -186,6 +212,8 @@ def test(read, part=slice(None)):
             kept.append((t, i, part, new))
         else:
             yield "right", new, []
-    for (t, i, part, new), r in zip(kept, read([without(t, i) or "$1=1$." for t, i, _, _ in kept])):
-        unused = documented(t, i) or r["read"] and meaning(r) == meaning(res[t])
+    shorter = [[x or "$1=1$." for x in (without(t, i), without_let(t, i))] for t, i, _, _ in kept]
+    reports = dict(zip(sum(shorter, []), read(sum(shorter, []))))
+    for (t, i, part, new), texts in zip(kept, shorter):
+        unused = documented(t, i) or once(t, part) or any(reports[x]["read"] and meaning(reports[x]) == meaning(res[t]) for x in texts)
         yield "right" if unused else "ignored", new, [f"`{part}` is ignored", *res[t]["claims"]]
