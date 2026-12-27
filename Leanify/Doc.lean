@@ -113,6 +113,21 @@ def plainScripts {α : Type} (sign : α → Option Tok) : List α → List α
     else s :: plainScripts sign rest
   | [] => []
 
+/-- One command for the commands that print the same sign: `\le` for `\leq`, `\|` for `\Vert`. What an article says of a sign holds however it is typed. (The lexer
+does it for the signs whose other command says nothing more, `Lex.mathAlias`.) -/
+def oneSign (t : Tok) : Tok := match t with
+  | .cmd n => if n == w!"leq" then .cmd w!"le" else if n == w!"geq" then .cmd w!"ge" else if n == w!"ne" then .cmd w!"neq" else if n == w!"Vert" then .csym 124 else t
+  | _ => t
+
+/-- `oneSign` for the elements of a list, and `x^*` for `x^\ast`. `put` replaces the token of an element. -/
+def oneSigns {α : Type} (sign : α → Option Tok) (put : α → Tok → α) : List α → List α
+  | s :: x :: rest =>
+    let star : Bool := sign s == some (.msym 94) && sign x == some (.cmd w!"ast")
+    (match sign s with | some t => if oneSign t == t then s else put s (oneSign t) | none => s) ::
+      (if star then put x (.msym 42) :: oneSigns sign put rest else oneSigns sign put (x :: rest))
+  | [s] => [match sign s with | some t => if oneSign t == t then s else put s (oneSign t) | none => s]
+  | [] => []
+
 /-- The index or the exponent after `_` or `^`: one sign or a group. -/
 def scriptOf (ts : List PTok) : Option (List PTok × List PTok) :=
   match ts with
@@ -188,9 +203,11 @@ def delimited (stop : Tok) : Nat → Nat → List PTok → List PTok → Option 
   | 0, _, _, _ => none
   | _ + 1, _, _, [] => none
   | f + 1, d, acc, t :: ts =>
+    -- (`\lVert x+\lVert y\rVert\rVert`)
+    let bars : Bool := stop == .cmd w!"rVert"
     if d == 0 && t.tok == stop && !acc.isEmpty then some (acc.reverse, t :: ts)
-    else if opens t.tok then delimited stop f (d + 1) (t :: acc) ts
-    else if closes t.tok then (if d == 0 then none else delimited stop f (d - 1) (t :: acc) ts)
+    else if opens t.tok || (bars && t.tok == .cmd w!"lVert") then delimited stop f (d + 1) (t :: acc) ts
+    else if closes t.tok || (bars && t.tok == stop) then (if d == 0 then none else delimited stop f (d - 1) (t :: acc) ts)
     else delimited stop f d (t :: acc) ts
 
 def sameToks (a b : List PTok) : Bool := a.map (·.tok) == b.map (·.tok)
@@ -1222,7 +1239,44 @@ def bothOrders (tpl : Template) : List Template :=
     if (s == 94 && t == 95) || (s == 95 && t == 94) then
       [tpl, { tpl with pat := [b, .fixed (.msym t), y, .fixed (.msym s), x] }]
     else [tpl]
+  -- (`\mathbb{R}^*_+`)
+  | [f, .fixed .lbrace, b, .fixed .rbrace, .fixed (.msym s), x, .fixed (.msym t), y] =>
+    if ((s == 94 && t == 95) || (s == 95 && t == 94)) && (match f with | .fixed (.cmd n) => Math.wFonts.contains n | _ => false) then
+      [tpl, { tpl with pat := [f, .fixed .lbrace, b, .fixed .rbrace, .fixed (.msym t), y, .fixed (.msym s), x] }]
+    else [tpl]
   | _ => [tpl]
+
+/-- A template, and one with the other commands for its bars, which print the same: `\|x\|` and `\lVert x\rVert`, and `a\mid b` beside `a|b`. (A notation `a\mid b` is not
+looked for at the bars of `|x|`.) -/
+def otherBars (tpl : Template) : List Template :=
+  let norm (o c o' c' : Tok) : Option Template := match tpl.pat with
+    | .fixed t :: rest =>
+      if t != o || !rest.contains (.fixed c) then none else
+      some { tpl with pat := .fixed o' :: rest.takeWhile (· != .fixed c) ++ .fixed c' :: (rest.dropWhile (· != .fixed c)).drop 1 }
+    | _ => none
+  let bar : Tok := .csym 124
+  match norm bar bar (.cmd w!"lVert") (.cmd w!"rVert") <|> norm (.cmd w!"lVert") (.cmd w!"rVert") bar bar, tpl.pat with
+  | some t, _ => [tpl, t]
+  | none, [.fixed (.msym 124)] => [tpl, { tpl with pat := [.fixed (.cmd w!"mid")] }]
+  | none, [.slot a, .fixed (.msym 124), .slot b] => [tpl, { tpl with pat := [.slot a, .fixed (.cmd w!"mid"), .slot b] }]
+  | none, _ => [tpl]
+
+/-- The bar of `\{x\in A\mid x>1\}` under a private name, where the article has a notation with this sign: it says what the elements are, unless a colon before it
+does. `sets`: for each `\{` that is open, how many brackets are open in it, and whether its bar is still to come. -/
+def setBars : List (Nat × Bool) → List PTok → List PTok
+  | _, [] => []
+  | sets, t :: r =>
+    if t.tok == .mopen || t.tok == .mclose then t :: setBars [] r else
+    if t.tok == .csym 123 then t :: setBars ((0, true) :: sets) r else
+    if t.tok == .csym 125 then t :: setBars (sets.drop 1) r else
+    match sets with
+    | [] => t :: setBars [] r
+    | (d, open_) :: more =>
+      if opens t.tok then t :: setBars ((d + 1, open_) :: more) r else
+      if closes t.tok then t :: setBars ((d - 1, open_) :: more) r else
+      if open_ && d == 0 && [Tok.msym 58, .cmd w!"colon", .cmd w!"@suchthat"].contains t.tok then t :: setBars ((d, false) :: more) r else
+      if open_ && d == 0 && t.tok == .cmd w!"mid" then { t with tok := .cmd w!"@suchthat" } :: setBars ((d, false) :: more) r else
+      t :: setBars sets r
 
 /-- All templates, in order, three times (a notation may use an earlier one). `inForce` are the letters that the text has bound where
 the sentence stands, `declared` those whose kind it declares (`boundClash`), `numbers` those that are known to be numbers (`isOneFactor`). -/
@@ -1234,7 +1288,11 @@ def rewriteAll (tpls : List Template) (ts : List PTok) (inForce declared numbers
   -- `rewriteOver`; a statement among them is a conflict)
   -- (`$d_{G}(u,w)$` and `$d_G(u,w)$` are the same notation)
   let item (it : TItem) : Option Tok := match it with | .fixed t => some t | .slot _ => none
-  let tpls := tpls.flatMap fun t => bothOrders { t with pat := plainAccents (plainScripts item t.pat), repl := plainScripts item t.repl }
+  -- (`\mathbb{Z}_{\geq0}` and `\mathbb{Z}_{\ge0}` too)
+  let signs (is : List TItem) : List TItem := oneSigns item (fun _ t => .fixed t) (plainScripts item is)
+  let tpls := tpls.flatMap fun t => (bothOrders { t with pat := plainAccents (signs t.pat), repl := signs t.repl }).flatMap otherBars
+  let mid : TItem := .fixed (.cmd w!"mid")
+  let hasMid : Bool := (tpls.any fun t => t.pat == [mid] || (t.pat.length == 3 && t.pat[1]? == some mid)) && !tpls.any fun t => t.pat.contains mid && t.pat.contains (.fixed (.csym 123))
   let related (repl : List TItem) : Bool :=
     let toks : List PTok := repl.map fun it => ⟨(match it with | .fixed u => u | .slot _ => .mvar 120), 0, true⟩
     (Flex.withTop 0 toks).any fun (p, top) => top && Flex.isRelTok p.tok
@@ -1281,9 +1339,11 @@ def rewriteAll (tpls : List Template) (ts : List PTok) (inForce declared numbers
       | some (i, sig, j) =>
         if acc.any (·.tok == signHead sig) then rewriteSign inForce declared numbers i sig j members (members.any (·.states)) (acc.length + 1) 0 acc else acc
       | none => rewriteOver inForce declared tpl.pat members (acc.length + 1) none acc) ts
-  let plain := plainScripts (fun (p : PTok) => some p.tok) ts
-  let out := if operations.isEmpty then pass (pass (pass plain)) else (pass (pass (pass (hide 0 false plain)))).map shown
-  if sameToks out plain then ts else out
+  let plain := oneSigns (fun (p : PTok) => if p.math then some p.tok else none) (fun p t => { p with tok := t }) (plainScripts (fun (p : PTok) => some p.tok) ts)
+  let bars (ts : List PTok) : List PTok := if hasMid then setBars [] ts else ts
+  let plain := bars plain
+  let out := if operations.isEmpty then pass (bars (pass (bars (pass plain)))) else (pass (pass (pass (hide 0 false plain)))).map shown
+  if sameToks out plain then ts else if hasMid then out.map fun p => if p.tok == .cmd w!"@suchthat" then { p with tok := .cmd w!"mid" } else p else out
 
 /-- The formulas of a sentence, in order (the tokens between `$…$`). -/
 def formulas : Nat → List PTok → List (List PTok) → List (List PTok)
@@ -4700,9 +4760,11 @@ def domainOf (calculus : Bool) (d : MT) (sc : Scope := []) : M (Ty × Option Tm)
           return (mt, some (.app (Notation.headBeta 4 (.app n.value at_)) bt))
       -- `x\in\mathbb{R}_{\ge0}^n`, `\mathbb{R}_+^n`, `\mathbb{R}_{>0}^n`: the vectors of dimension
       -- `n` that are at least (or more than) `0`, in the order of the vectors
-      let orthant : Option Rel :=
-        if [w!"\\mathbb{R}_{\\ge0}", w!"\\mathbb{R}_{\\geq0}", w!"\\mathbb{R}_+", w!"\\mathbb{R}_{+}"].contains r then some .ge
-        else if [w!"\\mathbb{R}_{>0}", w!"\\mathbb{R}_{++}"].contains r then some .gt else none
+      -- (`\mathbb{R}_+` is what the article says it is)
+      let ray : Bool := (w!"\\mathbb{R}_").isPrefixOf r
+      let known ← get
+      if ray && !known.defines r then standardMeaning r
+      let orthant : Option Rel := if !ray then none else (Elab.rayNamed known r).map fun positive => if positive then .gt else .ge
       if let (some rel, some n) := (orthant, rn) then
         let .fn .real (.fn vt .prop) := n.ty | fail E.unsupported
         let (et, ety) ← Elab.term 100000 sc none e
@@ -27571,7 +27633,11 @@ def claimSentenceCore (c : SentCtx) (topic : Topic) (binds : List Bind) (cls : L
       let free := (cls.zipIdx.flatMap (fun (cl, i) => clauseFree st (known ++ boundUpTo (i + 1)) cl)).eraseDups
       -- a variable of the result shadows a definition of the same name
       let free := free.filter fun n => envNames.contains n || !isGlob n
-      usedBinders st.envBinders (free ++ domEnv ++ builtKept ++ cls.flatMap (keptBy ·.clause)) (hasElement st) (st.openBinders ++ looseIndices st st.envBinders)
+      -- (`If $A$ is a set and $x\in A$, then $A$ is nonempty.`: what the sentence itself assumes of a letter that its claim uses is a part of the claim, also where
+      -- the claim does not name the other letters of the assumption)
+      let ownIf (b : BindInfo) : Bool := st.opened.any fun o => o.env == st.curEnv && o.sent == c.idx && o.how == .byIf && o.name == b.name
+      usedBinders st.envBinders (free ++ domEnv ++ builtKept ++ cls.flatMap (keptBy ·.clause)) (hasElement st)
+        (st.openBinders.filter (!ownIf ·) ++ looseIndices st st.envBinders)
     else []
   -- (binders whose domains use variables of the result come after all of them, but not after
   -- a binder that an earlier claim opened and that this sentence does not name: `Then for
@@ -32624,7 +32690,7 @@ def otherSigns (ts : List PTok) : List Codes :=
               [shown op sign]
           | none =>
             -- (`We write $a\mid b$ if $b=ka$ for an odd integer $k$.`)
-            if op == .cmd w!"mid" && r.isEmpty && (letterName x).isSome && (letterName y).isSome && gives &&
+            if (op == .cmd w!"mid" || op == .msym 124) && r.isEmpty && (letterName x).isSome && (letterName y).isSome && gives &&
                 (behind w!"odd|even|exactly|unitary|proper|square" || !behind w!"divides|divide|divisible|divisor|divisors|multiple|factor|integer|integers|integral") then
               [w!"a\\mid b"] else
             -- (`We write $x\le y$ if $x\le y+1$.`: of numbers, as the right side shows)
@@ -39176,8 +39242,17 @@ def compileOneLine (envs : List (Codes × Nat)) (c : CState) (s : Sentence) (sho
         { r with outcomesRev := .failed ⟨E.finding, w!"the text has introduced $" ++ v ++ w!"$ before, and this assumption about it is not read: say it where the letter is introduced (as in `Let $x$ be a real number with $1<x<5$.`), or in each result (`Suppose that $x<5$.`)"⟩ :: r.outcomesRev.drop 1 }
       | none => r
     | _ => r
+  -- (`$\mathbb{N}$ is the set of positive integers, and $1>0$.`, `Let $f$ be a function on $\mathbb{R}_+$, where $\mathbb{R}_+=(0,\infty)$.`: read as a statement about the set that the
+  -- symbol stands for elsewhere, and the sentences behind it would keep that set)
+  let r := if !read r then r else
+    let st : St := { r.st with curEnv := s.ctx.env }
+    match (Marks.otherSets s.toks).find? fun (k, _) => !(st.defines k || st.envBinders.any (·.name == k) || st.fixed.any (·.2.name == k)) with
+    | none => r
+    | some (k, usual) => refuse (w!"this sentence says what $" ++ k ++ w!"$ is, and it is read as a statement about the set that the sign usually stands for (" ++ usual.words ++
+        w!"), not as a definition: say what the sign means in a sentence of its own in the running text (" ++
+        (if k == w!"\\mathbb{R}_+" then w!"Throughout, $\\mathbb{R}_+$ denotes the set of positive real numbers.)" else w!"Throughout, $\\mathbb{N}$ denotes the set of positive integers.)"))
   -- (what a sentence that is not read says of its symbols)
-  let tells : List Marks.Telling := if read r then [] else Marks.withoutZero s.toks ++ if s.toks.any (·.math) then Marks.tellings s.toks else []
+  let tells : List Marks.Telling := if read r then [] else Marks.withoutZero s.toks ++ Marks.setsInPassing s.toks ++ if s.toks.any (·.math) then Marks.tellings s.toks else []
   let r := if tells.isEmpty then r else { r with st := noteUnread s tells (c.standsBehind s) r.st }
   let r := if read r || !s.toks.any (·.math) then r else
     let kind (v : Codes) : Option Ty := match saidSet is v with
@@ -40301,6 +40376,157 @@ theorem lexSeg_cons (ms : Macros) (p : Nat) (ls : List Codes) (b : Codes) (bs : 
     lexSeg ms ((p, ls) :: bs) m s = some (ss ++ rest, m'', s'') := by
   simp [lexSeg, h0, h1, h2, h3]
 
+namespace TwoHats
+
+/-- A letter below the accent `acc` at the head of the tokens, `x` of `\widehat x` and `\widehat{x}`, and what follows. -/
+def under (acc : Codes) : List PTok → Option (Tok × List PTok)
+  | a :: o :: r =>
+    let letter (t : Tok) : Bool := match t with | .mvar _ => true | .cmd n => Math.greekNames.contains n | _ => false
+    if !a.math || a.tok != .cmd acc then none else if letter o.tok then some (o.tok, r) else
+    match r with
+    | x :: c :: r' => if o.tok == .lbrace && letter x.tok && c.tok == .rbrace then some (x.tok, r') else none
+    | _ => none
+  | _ => none
+
+/-- The letters whose name with the accent `acc` a sentence introduces: `Let $\hat x=x+1$.`, `We write $\widehat f(t)$ for …`. -/
+def introduced (acc : Codes) (s : Sentence) : List Tok :=
+  if !(s.toks.any (·.tok == .cmd acc)) || !Natural.has [w!"let", w!"write", w!"define", w!"put", w!"set", w!"denote", w!"denotes", w!"denoted", w!"where"] (Natural.items s.toks) then [] else
+  (Notation.formulas (s.toks.length + 1) s.toks []).filterMap fun f => (under acc f).bind fun (x, r) =>
+    if r.head?.all fun t => [Tok.msym 61, .cmd w!"coloneqq", .cmd w!"in", .msym 58, .msym 40, .msym 44].contains t.tok then some x else none
+
+/-- `\widehat x` as one name, for the letters `xs`. -/
+def fuse (xs : List Tok) : Nat → List PTok → List PTok
+  | 0, ts => ts
+  | _, [] => []
+  | f + 1, t :: r => match under w!"widehat" (t :: r) with
+    | some (x, r') => if !xs.contains x then t :: fuse xs f r else
+      let name : Codes := match x with | .mvar c => [c] | .cmd n => 92 :: n | _ => []
+      { t with tok := .cmd (w!"@:\\widehat{" ++ name ++ [125]) } :: fuse xs f r'
+    | none => t :: fuse xs f r
+
+/-- `\hat x` and `\widehat x` are one name, unless the article introduces both: then they are two, as in print. -/
+def apart (ss : List Sentence) : List Sentence :=
+  let wide := ss.flatMap (introduced w!"widehat")
+  if wide.isEmpty then ss else
+  let narrow := ss.flatMap (introduced w!"hat")
+  let both := wide.filter narrow.contains
+  if both.isEmpty then ss else ss.map fun s => { s with toks := fuse both (s.toks.length + 1) s.toks }
+
+end TwoHats
+
+namespace UprightE
+
+/-- An upright `e` at the head of the tokens, `\mathrm{e}` or `\mathrm e`, and what follows. -/
+def upright : List PTok → Option (List PTok)
+  | a :: b :: r =>
+    if !a.math || !(a.tok == .cmd w!"mathrm" || a.tok == .cmd w!"operatorname") then none else if b.tok == .mvar 101 then some r else
+    match r with
+    | x :: c :: r' => if b.tok == .lbrace && x.tok == .mvar 101 && c.tok == .rbrace then some r' else none
+    | _ => none
+  | _ => none
+
+/-- An upright `e` that can be Euler's number, and what follows: not `\mathrm{e}_1`, `\mathrm{e}'`, `\mathrm{e}^*`, nor the function `\mathrm{e}(x)`. -/
+def number (ts : List PTok) : Option (List PTok) := (upright ts).bind fun r =>
+  let marks : List Tok := [.msym 42, .msym 43, .msym 45, .cmd w!"ast", .cmd w!"star", .cmd w!"prime", .cmd w!"top"]
+  let behind : List Tok := [.msym 95, .msym 39, .msym 40, .msym 91, .cmd w!"left", .cmd w!"bigl", .cmd w!"Bigl", .cmd w!"biggl", .cmd w!"Biggl", .cmd w!"big", .cmd w!"Big", .cmd w!"!"]
+  match r with
+  | p :: q :: r' =>
+    if behind.contains p.tok then none else
+    if p.tok == .msym 94 && (marks.contains q.tok || (q.tok == .lbrace && match r' with | m :: c :: _ => marks.contains m.tok && c.tok == .rbrace | _ => false)) then none else some r
+  | _ => some r
+
+/-- Whether the tokens have the letter `e` in a place where it need not be Euler's number: not as the base of a power, and not in a word such as `\mathrm{sep}`. -/
+def letter : Nat → List PTok → Bool
+  | 0, _ => false
+  | _, [] => false
+  | f + 1, t :: r =>
+    let font : Bool := t.math && [w!"mathrm", w!"operatorname", w!"mathbf", w!"mathcal", w!"mathbb", w!"mathfrak", w!"mathsf", w!"mathscr", w!"mathit", w!"mathtt", w!"boldsymbol",
+      w!"bm", w!"text", w!"textrm", w!"textit", w!"textbf"].any fun n => t.tok == .cmd n
+    if font then match Flex.takeGroup r with
+      | some (_, r') => letter f r'
+      | none => false
+    else (t.math && t.tok == .mvar 101 && !r.head?.any fun n => n.tok == .msym 94 || n.tok == .msym 95) || letter f r
+
+/-- Whether a formula has the upright `e` as an object of the article: `$\mathrm{e}$`, `$\mathrm{e}\in G$`, `$\mathrm{e}(x)=…$`, `$(\mathrm{e},\mathrm{f})$`, `$f(\mathrm{e})$`. `prev`: the
+sign before the tokens. -/
+def object : Nat → Option Tok → List PTok → Bool
+  | 0, _, _ => false
+  | _, _, [] => false
+  | f + 1, prev, t :: r =>
+    ((prev.all fun p => [Tok.msym 44, .msym 40, .msym 91, .csym 123].contains p) && (upright (t :: r)).any fun r' => r'.head?.all fun n =>
+      [Tok.msym 61, .cmd w!"coloneqq", .cmd w!"in", .msym 58, .cmd w!"colon", .msym 40, .msym 41, .msym 44, .msym 93, .csym 125].contains n.tok) || object f (some t.tok) r
+
+/-- Whether a sentence says what `\exp` is, or seems to: `Let $\exp\colon\mathfrak{g}\to G$ be …`, `We write $\exp(x)$ for $2^x$.` -/
+def ownExp (s : Sentence) : Bool :=
+  if !s.toks.any (·.tok == .cmd w!"exp") then false else
+  let introduces : Bool := Natural.has [w!"let", w!"write", w!"define", w!"defines", w!"defined", w!"put", w!"set", w!"denote", w!"denotes", w!"denoted", w!"where", w!"call",
+    w!"called", w!"means", w!"stands"] (Natural.items s.toks)
+  let given (r : List PTok) : Bool := match r with
+    | [] => introduces
+    | n :: _ => [Tok.cmd w!"coloneqq", .cmd w!"in", .msym 58, .cmd w!"colon"].contains n.tok || (introduces && [Tok.msym 61, .msym 44, .msym 41].contains n.tok)
+  let argument (r : List PTok) : Option (List PTok) := match r with
+    | o :: r' => if o.tok == .cmd w!"left" then some [] else if o.tok == .msym 40 then (Notation.delimited (.msym 41) (r'.length + 1) 0 [] r').map (·.2.drop 1) else
+      (Flex.takeGroup r).map (·.2)
+    | [] => none
+  let rec go : Nat → Option Tok → List PTok → Bool
+    | 0, _, _ => false
+    | _, _, [] => false
+    | f + 1, prev, t :: r => (t.tok == .cmd w!"exp" && (prev.all fun p => [Tok.msym 44, .msym 40].contains p) && (given r || (prev.isNone && (argument r).any given))) || go f (some t.tok) r
+  (Notation.formulas (s.toks.length + 1) s.toks []).any fun f => go (f.length + 1) none f
+
+/-- Whether a sentence introduces a name with the upright `e` above it: `Let $u^{\mathrm{e}}>0$ be …`, `We write $W^{\mathrm{e}}$ for …`. -/
+def namesAbove (s : Sentence) : Bool :=
+  Natural.has [w!"let", w!"write", w!"define", w!"defines", w!"defined", w!"put", w!"set", w!"denote", w!"denotes", w!"denoted", w!"where", w!"call", w!"called", w!"fix",
+    w!"stands"] (Natural.items s.toks) && (Notation.formulas (s.toks.length + 1) s.toks []).any fun f => match f with
+    | a :: p :: r => p.tok == .msym 94 && (match a.tok with | .mvar _ => true | .cmd n => Math.greekNames.contains n | _ => false) && (Flex.takeGroup r).any fun (g, _) =>
+        (match g with | [m] => m.tok == .cmd w!"mathrm" || m.tok == .cmd w!"operatorname" | o :: g' => o.tok == .lbrace && (upright g').any (·.length == 1) | _ => false)
+    | _ => false
+
+/-- The upright `e` as `\exp(1)`, and its powers as values of `\exp`. A label stays: `T_{\mathrm{e}}`, and `u^{\mathrm{e}}` where the article introduces such a name (`above`). `own`: the article has a function of its own under the
+sign `\exp`. Then the upright `e` gets a private name, which is Euler's number too (`Elab.builtinConst`). -/
+def asExp (own above : Bool) : Nat → List PTok → List PTok
+  | 0, ts => ts
+  | _, [] => []
+  | f + 1, t :: r =>
+    let label : Option (List PTok × List PTok) := if !t.math || !(t.tok == .msym 95 || (above && t.tok == .msym 94)) then none else (Flex.takeGroup r).filter fun (g, _) =>
+      t.tok == .msym 95 || (match g with | [m] => m.tok == .cmd w!"mathrm" || m.tok == .cmd w!"operatorname" | o :: g' => o.tok == .lbrace && (upright g').any (·.length == 1) | _ => false)
+    match label with
+    | some (g, r') => t :: (g ++ asExp own above f r')
+    | none =>
+    match (if t.math && t.tok == .msym 94 then upright r else none) with
+    | some r' => t :: { t with tok := .lbrace } :: (asExp own above f (r.take (r.length - r'.length)) ++ { t with tok := .rbrace } :: asExp own above f r')
+    | none =>
+    match number (t :: r) with
+    | none => t :: asExp own above f r
+    | some r' => if own then { t with tok := .cmd w!"@:\\mathrm e" } :: asExp own above f r' else
+      let exp (x : List PTok) : List PTok := { t with tok := .cmd w!"exp" } :: { t with tok := .msym 40 } :: (x ++ [{ t with tok := .msym 41 }])
+      let alone : List PTok := exp [{ t with tok := .mnum 1 }]
+      match r' with
+      | p :: q :: r2 =>
+        if p.tok != .msym 94 then alone ++ asExp own above f r' else
+        if q.tok == .lbrace then match Flex.takeGroup (q :: r2) with
+          | some (g, r3) => exp (asExp own above f (Flex.dropLast (g.drop 1))) ++ asExp own above f r3
+          | none => t :: asExp own above f r
+        else (match q.tok with
+          | .mvar _ | .mnum _ => exp [q] ++ asExp own above f r2
+          | .cmd n => if Math.greekNames.contains n then exp [q] ++ asExp own above f r2 else t :: asExp own above f r
+          | _ => t :: asExp own above f r)
+      | _ => alone ++ asExp own above f r'
+
+/-- An article that uses the letter `e` and writes `\mathrm{e}` too means Euler's number by the second one, unless it says what `\mathrm{e}` is: a letter `e` that a sentence
+introduces does not change it. -/
+def apart (ss : List Sentence) : List Sentence :=
+  let has (ts : List PTok) : Bool := (ts.zip (ts.drop 1)).any fun (a, b) => (a.tok == .cmd w!"mathrm" || a.tok == .cmd w!"operatorname") && (b.tok == .mvar 101 || b.tok == .lbrace) && a.math
+  if !ss.any fun s => has s.toks then ss else
+  let says (s : Sentence) : Bool := has s.toks && !Natural.has [w!"euler", w!"euler's", w!"napier's", w!"logarithm", w!"logarithms"] (Natural.items s.toks) &&
+    (Notation.formulas (s.toks.length + 1) s.toks []).any fun f => object (f.length + 1) none f
+  if ss.any says || !ss.any fun s => letter (s.toks.length + 1) s.toks then ss else
+  let own : Bool := ss.any ownExp
+  let above : Bool := ss.any fun s => has s.toks && namesAbove s
+  ss.map fun s => if has s.toks then { s with toks := asExp own above (s.toks.length + 1) s.toks } else s
+
+end UprightE
+
 /-! ## The standing context of an article
 
 The running text binds letters for the results after it (`Let $G$ be a group.`, to the end
@@ -40973,9 +41199,9 @@ def ownDefinitions (letters : Nat → Sentence → List Codes) (ss : List Senten
 
 /-- The sentences of an article with its standing context stated in the results (and the
 definitions `Here …` of a statement before the sentences that use them, `hereFirst`), and with the names with marks that it
-introduces as one token each (`Marks`). -/
+introduces as one token each (`Marks`; `TwoHats`: `\hat x` and `\widehat x`, where it introduces both; `UprightE`: `\mathrm{e}` beside a letter `e`). -/
 def expand (ss0 : List Sentence) : List Sentence :=
-  let ss := (hereFirst (assumed (Marks.names ss0))).flatMap fun s => twoSentences (leadFirst s)
+  let ss := (hereFirst (assumed (UprightE.apart (Marks.names (TwoHats.apart ss0))))).flatMap fun s => twoSentences (leadFirst s)
   let st := entries ss
   if st.isEmpty then ss else
   let names (x y : Entry) : Bool := y.idx < x.idx && x.mentions.any fun n => y.bound.contains n
