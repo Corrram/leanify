@@ -8407,7 +8407,7 @@ def pairFormula (bound : List Codes) (ts : List PTok) : Option (PTok × PTok × 
   | _ => none
 
 /-- The letters of `$x<y$`, `$0<x<y$`, `$x_1\ne x_2$` and `$x<y<z$`, where nothing else binds them, and whether the formula gives their first and last value.
-`plural`: also those of `$x>y$`. -/
+`plural`: also those of `$x>y$` and `$0<x<y$`. Not those of `$1\le i\le n$` and `$1\le i<j\le n$` where nothing says what `n` is: this `n` is meant as a known number. -/
 def chainLetters (bound : List Codes) (plural : Bool) (ts : List PTok) : Option (List (List PTok) × Bool) := do
   let rs := relsOf ts
   let ne := match rs with | [r] => [Tok.cmd w!"ne", .cmd w!"neq"].contains r | _ => false
@@ -8421,7 +8421,10 @@ def chainLetters (bound : List Codes) (plural : Bool) (ts : List PTok) : Option 
   let keys := news.filterMap named
   if news.length < 2 || news.length > 4 || (news.map fun x => x.map (·.tok)).eraseDups.length != news.length || (letters ts).any (fun l => !bound.contains l && !keys.contains l) then none
   let isNew (x : List PTok) : Bool := (named x).any (!bound.contains ·)
-  some (news, !terms.head?.any isNew && !terms.getLast?.any isNew)
+  let first := terms.head?.any isNew
+  let last := terms.getLast?.any isNew
+  if !first && last && !(plural && news.length == 2 && rs.getLast? == some (.msym 60)) then none
+  some (news, !first && !last)
 
 /-- `there are $x<y$ with $φ$`, `for some $x<y<z$`: `there are $x$ and $y$ with $x<y$ such that $φ$`, `for some $x,y,z$ with $x<y<z$`. The words introduce all letters of the
 formula that nothing else binds. Not `for some $y>x$`, `there is $x<y$`: there `y` or `x` is a number from before. `unread`: letters of sentences that are not read. -/
