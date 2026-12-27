@@ -12520,7 +12520,18 @@ These are refused:
 | written | what it may mean | write |
 | --- | --- | --- |
 | `If $A$ or $B$, that is, $C$, then …` | does `$C$` restate `$B$`, or both? | `If $A$ or $B$, that is, if $C$, then …`, or the restated condition first: `If $B$, that is, $C$, or $A$, then …` |
-| `$A$ if $B$, that is, $C$.` | does `$C$` restate the condition, or the whole statement? | `$A$ if $B$, that is, if $C$.`, or a sentence of its own: `$A$ if $B$. That is, $C$.` |
+| `$A$ if $B$, that is, $C$.` | does `$C$` restate the condition, or the whole statement? | `$A$ if $B$, that is, if $C$.`, or a sentence of its own: `$A$ if $B$. That is, if $B$, then $C$.` |
+
+A restatement in a sentence of its own (`That is, …`, `In other words, …`, `Equivalently, …`,
+`Put differently, …`, `This means that …`) has the condition of the sentence before it, if it speaks
+of the same letter. After `Let $x$ be a real number.`:
+
+| written | read as |
+| --- | --- |
+| `If $x>1$, then $x^2>1$. That is, $x^2-1>0$.`, `For all $x>1$ we have $x^2>1$. That is, …`, `We have $x^2>1$ if $x>1$. That is, …` | `If $x>1$, then $x^2>1$. If $x>1$, then $x^2-1>0$.` |
+| `If $x>1$, then $x^2>1$. In other words, if $x^2\le1$, then $x\le1$.` | the condition that the restatement states itself, and no other |
+| `If $x\in A$, then $x\in B$. That is, $A\subseteq B$.` | `$A\subseteq B$`: the restatement does not name `x` |
+| `If $x>1$, then $x^2>1$. That is, $x>1$ or $x\le-1$.`, `$x>1$ implies $x^2>1$. That is, …`, `$x^2>1$ for $x>1$. That is, …` | refused: repeat the condition (`That is, if $x>1$, then …`) |
 
 ### Statements made of statements
 
@@ -12984,6 +12995,7 @@ up to one that has a range or a condition of its own on the same letter:
 | `For every integer $n>1$ we have $n^2>n$, and for every divisor $d$ of $n$ we have $d\le n$.` | the first phrase is about both statements: the second one names `n`, and introduces `d` alone |
 | `If $a>2$, then $a^2>4$, and for $a<0$ we have $a^2>0$.`, `If $a>2$, then $a^2>4$, and $a^2>1$ for every $a>1$.` after `Let $a$ be a real number.` | two statements, each with its own condition or range |
 | `If $a>1$, then $a^2>1$, and if moreover $a<2$, then $a^2<4$.` (`in addition`, `also`, `further`, `if $a<2$ as well`), `If $n$ is even, then $n^2$ is even, and $n^2>9$ if $n>3$.` after `Let $a$ be a real number.`, `Let $n$ be an integer.` | in the second statement both conditions hold |
+| `$f(x)\ge0$ for all $x\in\mathbb{R}$, and $\int_0^1f(x)\,dx=1$.`, `$a_n\ge0$ for all $n\ge1$, and $\lim_{n\to\infty}a_n=0$.`, `$x^2\ge0$ for every $x\in\mathbb{R}$, and there is a real number $x$ with $x^2=2$.` | two statements, also after `if` and `suppose that`. The letter that an integral, a sum, a limit, a supremum, a set or `there is` binds is its own: the range in front says nothing of it |
 | `If $a>2$, then …; if $a<0$, then …`, `For every $a>2$ we have …; for every $a>1$ we have …`, `If $a>2$, then …, while if $a<0$, then …` (`, but if`, `, whereas if`) | two sentences: what stands in front of the first one ends |
 | `For every prime $p$ we have $p\ge2$, and for $p>2$ we have $p\ge3$.` | one more condition: the first phrase says what `p` is, and nothing more |
 | `For every integer $n>2$ we have …, and for every $n>1$ we have …`, `If $a\in B$, then …, and for $a>1$ we have …` | refused: is the second `n` an integer, does `$a\in B$` still hold? Write two sentences, or say all of it again (`and for every integer $n>1$ we have …`) |
@@ -13034,6 +13046,13 @@ item, and the sentences behind the list, begin with what holds in front of the l
 $x>0$. …` and `\item Let $x<0$. …` are two cases, and two items may define the same symbol. A letter
 that only an item introduces is refused in a later item and behind the list: introduce it in front
 of the list. The proof of the result knows the letters of the items that a single item introduces.
+
+If the sentence in front of the list is not read, its items state nothing, because they may be
+conditions (`Suppose that one of the following conditions is satisfied:`) or parts of a definition
+(`A \emph{norm} on $\mathbb{R}^n$ is a function … with the following properties:`). An item that
+would be a claim gets a finding that says so. The items are read where that sentence ends with a
+full stop and does not speak of the list, and where it only announces statements (`We prove the
+following statements:`).
 
 **Terms of a sequence.** After `Let $(a_n)$ be a sequence of real numbers.`, the words `Let
 $a_0\le1$.` and `…, and let $a_0=1$.` state a condition on the sequence: `Suppose that $a_0\le1$.`

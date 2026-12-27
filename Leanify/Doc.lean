@@ -35285,8 +35285,14 @@ def compileOne (envs : List (Codes × Nat)) (c : CState) (s : Sentence) : CState
       else if around.length < s.ctx.items.length && around.isSuffixOf s.ctx.items then some cases
       else if shown && s.ctx.items == around && Natural.beginsApart s.toks then some false else none
     | none => none
-  let stated : Bool := Natural.has [w!"if", w!"whenever", w!"when", w!"for", w!"every", w!"each", w!"all", w!"any"] (Natural.items s.toks)
-  let r := if inside.any (fun cases => !(cases && stated)) && states r then { compileRefused envs c s Natural.unreadFrontText with forced := none } else r
+  -- (the case has its condition: `\item If $x>1$, then $x^2>1$.`, `\item Suppose that $x>1$. Then $x^2>1$.`)
+  let assumed : Bool := match c.unreadFront with
+    | some (_, around, _, _) => (s.ctx.items[s.ctx.items.length - around.length - 1]?).any fun i => c.st.itemStates.any fun (x : ItemState) =>
+        x.item == i && (c.st.envHyps.length > x.hyps.length || c.st.envBinders.any fun (b : BindInfo) => b.pred.isSome && !x.binders.contains b)
+    | none => false
+  let stated : Bool := assumed || Natural.has [w!"if", w!"whenever", w!"when", w!"for", w!"every", w!"each", w!"all", w!"any"] (Natural.items s.toks)
+  let r := if inside.any (fun cases => !(cases && stated)) && states r then
+      { compileRefused envs c s (if inside == some true then Natural.unreadCasesText else Natural.unreadFrontText) with forced := none } else r
   { r with
     said := if again.isSome && !r.wasRead then c.said else some (s.ctx.env, s.ctx.items, s'.toks, c.inForce envs s)
     unreadFront := if inside.isSome then c.unreadFront else if r.wasRead then none else match Natural.listFront s.toks with
