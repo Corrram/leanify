@@ -10676,6 +10676,10 @@ def hides (isSeq : Codes → Bool) (b o : BindInfo) : Bool :=
   let ofIndex (t : Ty) : Bool := match t with | .fn .real _ => true | _ => false
   b.name == o.name && !(isSeq b.name && ((b.ty == .real && ofIndex o.ty) || (ofIndex b.ty && o.ty == .real)))
 
+/-- The variable of `bs` that the letter `n` alone is: beside a number `a`, a sequence `(a_n)` is written with its index (`hides`). -/
+def heldAs (bs : List BindInfo) (n : Codes) : Option BindInfo :=
+  (bs.find? fun b => b.name == n && b.ty == .real) <|> bs.find? (·.name == n)
+
 /-- A letter that two phrases of one list introduce (`for all $x<0$ and all $x>1$`) is a finding: the second one would hide the first (`hides`: not `(a_n)` the
 number `a` of `for every $a>0$ and every sequence $(a_n)$ with $a_n\to a$`). -/
 def onceBound (out new : List BindInfo) : M Unit := do
@@ -13835,7 +13839,7 @@ where setDefMain (m : MT) : M (List Nat × List Nat) := do
     let stA ← get
     -- (in the order of their introduction)
     let held : List BindInfo := match c.ctx.kind with | .text => (stA.fixedAt c.ctx.sec).reverse | _ => stA.envBinders
-    let infos : List BindInfo ← names.zipIdx.mapM fun ((n, j) : Codes × Nat) => match held.zipIdx.find? fun (x : BindInfo × Nat) => x.1.name == n with
+    let infos : List BindInfo ← names.zipIdx.mapM fun ((n, j) : Codes × Nat) => match (heldAs held n).map fun x => (x, held.idxOf x) with
       | some (x, k) => do
         -- (`Let $a>0$ and let $x\in[0,a]$. Set $f_a(x)\coloneqq ax$.`: a condition with the letter of the index alone)
         let ofIndex : Bool := j == 0 && k > 0 && (held[k - 1]?).any (·.name == b.name) && x.pred.all fun p => shift 1 2 p == p
@@ -13893,7 +13897,7 @@ def fixedFor (c : SentCtx) (m : MT) : M (Option BindInfo) := do
     | .sup (.sub (.id _) (.id p)) _ => some p
     | _ => none
   match v with
-  | some p => pure (((← get).fixedAt c.ctx.sec).find? fun b => b.name == p)
+  | some p => pure (heldAs ((← get).fixedAt c.ctx.sec) p)
   | none => pure none
 
 /-- The type of a sequence of points of the vocabulary's interval (`U`, `V` of a sample). -/
@@ -13945,7 +13949,7 @@ def inlineDef (c : SentCtx) (bs : List BindInfo) (m : MT) : M Nat := do
       (used.contains b.name || argNames.contains b.name) && dependent b).map (·.2)).getLast?
     let imp := (bs.zipIdx.filter fun (b, i) =>
       !argNames.contains b.name && (used.contains b.name || lastDep.any (i < ·))).map (·.1)
-    let argInfo : List BindInfo := argNames.map fun n => match bs.find? (·.name == n) with
+    let argInfo : List BindInfo := argNames.map fun n => match heldAs bs n with
       | some b => b
       | none => match seqArg with
         | some (x, t) => if x == n then ⟨n, t, none⟩ else ⟨n, .real, none⟩
@@ -23585,7 +23589,7 @@ def descDef (c : SentCtx) (bs : List BindInfo) (lhs : MT) (kind : DescKind) (np 
   let ids := written.filter (!own.contains ·)
   let used := ids ++ implicitVars st ids ++ familyVars st maths
   let imp := bs.filter fun b => used.contains b.name && !argNames.contains b.name
-  let argInfo : List BindInfo := argNames.map fun n => match bs.find? (·.name == n) with
+  let argInfo : List BindInfo := argNames.map fun n => match heldAs bs n with
     | some b => b
     | none => ⟨n, .real, none⟩
   let all := imp ++ argInfo
