@@ -3077,7 +3077,67 @@ Let $a>0$. Let $x\in[0,a]$. Then $x\le a$. Let $x\in[-1,a+1]$. Then $x\le a+1$.
 ! what an item introduces holds in that item alone
 
 Let $a$ and $b$ be real numbers. If $a<b$ and $c>0$, then $a<b+c$. Moreover, $a+b<a+b+c$.
-= Let $a$ and $b$ be real numbers. For every $c>0$ with $a<b$ we have $a<b+c$. For every $c>0$ we have $a+b<a+b+c$.
+! with a condition that also says $a<b$
+
+Let $a$ and $b$ be real numbers. If $a<b$ and $c>0$, then $a<b+c$. Moreover, $c^2>0$.
+= Let $a$ and $b$ be real numbers. For every $c>0$ with $a<b$ we have $a<b+c$. For every $c>0$ we have $c^2>0$.
+
+Let $a$ and $b$ be real numbers. If $c>0$ and $a<b$, then $ac<bc$. If $a<b$, then $ac<bc+1$.
+= Let $a$ and $b$ be real numbers. For every $c>0$ with $a<b$ we have $ac<bc$. For every $c>0$ with $a<b$ we have $ac<bc+1$.
+
+Let $a$ and $b$ be real numbers. If $c>0$ and $a<b$, then $ac<bc$. If, in addition, $c<1$, then $ac<bc+1$.
+= Let $a$ and $b$ be real numbers. For every $c>0$ with $a<b$ we have $ac<bc$. For every $c>0$ with $a<b$ and $c<1$ we have $ac<bc+1$.
+
+Let $n$ be an integer. If $n$ is even and $m$ is an odd integer, then $n+m$ is odd. Moreover, $n+m+1$ is even.
+! with a condition that also says something of $n$
+
+\begin{theorem} Let $a$ and $b$ be real numbers. If $c>0$ and $a<b$, then $ac<bc$. \end{theorem}
+\begin{proof} We have $b-a>0$. Hence $c(b-a)>0$. \end{proof}
+! with a condition that also says $a<b$
+
+\begin{assumption}\label{a1} Let $x$ be a real number. Suppose that $x>1$. \end{assumption}
+\begin{theorem} Let $x<2$ be a real number. Under Assumption~\ref{a1}, $x^2<4$. \end{theorem}
+= \begin{theorem} Let $x<2$ be a real number. If $x>1$, then $x^2<4$. \end{theorem}
+
+\begin{theorem} Let $x>1$. Then $x>0$. \end{theorem}
+Let $a$ be a positive real number. Let $b$ be a real number with $b>a$.
+\begin{theorem} For every $a>1$ we have $b>1$. \end{theorem}
+! describes $b$ with the $a$ before it
+
+\begin{theorem} Let $x>1$. Then $x>0$. \end{theorem}
+Let $a$ be a positive real number. Let $b$ be a real number with $b>a$.
+\begin{theorem} For $a>1$ we have $b>1$. \end{theorem}
+= \begin{theorem} Let $x>1$. Then $x>0$. \end{theorem}
+\begin{theorem} Let $a$ be a positive real number. Let $b$ be a real number with $b>a$. If $a>1$, then $b>1$. \end{theorem}
+
+\begin{theorem} Let $x>1$. Then $x^2>1$. \end{theorem}
+\begin{proof} Fix $x$. Then $x^2>x$. \end{proof}
+= \begin{theorem} Let $x>1$. Then $x^2>1$. \end{theorem}
+\begin{proof} We have $x^2>x$. \end{proof}
+
+\begin{theorem} For every real number $x>1$ we have $x^2>1$. \end{theorem}
+\begin{proof} Let $x$ be fixed. Then $x^2>x$. \end{proof}
+= \begin{theorem} For every real number $x>1$ we have $x^2>1$. \end{theorem}
+\begin{proof} Let $x>1$ be a real number. Then $x^2>x$. \end{proof}
+
+\begin{theorem} Let $n$ be a positive integer. Then $n^2\ge n$. \end{theorem}
+\begin{proof} Let $n$ be fixed but arbitrary. Then $n\ge1$. Hence $n^2\ge n$. \end{proof}
+= \begin{theorem} Let $n$ be a positive integer. Then $n^2\ge n$. \end{theorem}
+\begin{proof} We have $n\ge1$. Hence $n^2\ge n$. \end{proof}
+
+\begin{theorem} We have $x^2>1$ for every real number $x>1$. \end{theorem}
+\begin{proof} Fix $x$. Then $x^2>x$. \end{proof}
+! nothing before this sentence says what $x$ is
+
+Let $n$ be a positive integer.
+\begin{theorem} Consider a positive integer $n$. Then $n^2\ge n$. \end{theorem}
+Assume that $n$ is even.
+\begin{theorem} Then $n\ge2$. \end{theorem}
+= \begin{theorem} Let $n$ be a positive integer. Then $n^2\ge n$. \end{theorem}
+\begin{theorem} Let $n$ be a positive integer. Suppose that $n$ is even. Then $n\ge2$. \end{theorem}
+
+Let $y=5$. Then $y>4$. Let $y=6$. Then $y>4$.
+! says anew what $y$ is
 
 Let $(a_n)$ be a sequence of real numbers. Let $a_0\le1$. Then $a_0\le2$.
 = Let $(a_n)$ be a sequence of real numbers. Suppose that $a_0\le1$. Then $a_0\le2$.

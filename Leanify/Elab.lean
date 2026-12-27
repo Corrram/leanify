@@ -310,13 +310,15 @@ structure Opened where
   deriving Repr, Inhabited, Lean.ToExpr
 
 /-- A condition of a claim about letters bound before it (`If $x>0$, …` after `Let $x$ be a real number.`): the sentence, the letters that it
-is about, its sort (`Compile.conditionSort`), and the condition. -/
+is about, its sort (`Compile.conditionSort`), and the condition. `along`: the letters of statements of which the same condition says something else, `c` for
+`$a<b$` of `If $c>0$ and $a<b$, …` (`Compile.wholeCondition`). -/
 structure Said where
   env : Nat
   sent : Nat
   letters : List Codes
   sort : Nat
   clause : Clause
+  along : List Codes := []
   deriving Repr, Inhabited, Lean.ToExpr
 
 /-- What begins at a place of a result or a proof: an assumption (`plain`), one made to be refuted (`contra`), one that costs nothing (`costless`,

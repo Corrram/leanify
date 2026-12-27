@@ -11538,7 +11538,7 @@ unavailable as a delimiter.
 | the variable of a result or a proof | `Let $w\in[\frac12,1)$.` (in a proof, `Let $x\in(0,\infty)$. Then $\frac{(x-1)^2}{x}\ge0$.` binds `x` in the later steps of the proof); a condition binds its variables as well: `Let $c>0$.`, `Let $c>0$ and $z\in(0,1)$.` |
 | a bound on a term | `Let $x$ be a real number. Let $x^2<4$.`, and after `Let $n$ be an integer.` also `Let $x>0$, and let $2n+1>5$.`: where all letters of the bound are known, these words introduce nothing and state a condition, as `Suppose that $x^2<4$.` The same holds for a notation: after `We write $\Delta$ for $b^2-4ac$.`, `Let $\Delta>0$.` is the condition `b^2-4ac>0` on the letters `a`, `b` and `c` of the text. And it holds for a symbol that the result itself defines: `Let $k$ be an integer. Set $M\coloneqq2k+1$. Let $M>5$.` About a symbol that the running text defines, write `Suppose that $M>5$.`: `Let $M>5$.` introduces a new `M` there |
 | a bound as the domain | `For every $c>0$, …`, `For $c\ge1$, set …`, `For $0<t\le1$, …` (`c>0` is `c\in(0,\infty)`, `0<t\le1` is `t\in(0,1]`) |
-| a fixed variable of a result | `Fix $x>0$.`, `Fix an integer $k\ge3$.`, `Fix an integer $k\ge3$ and $\lambda>0$.`, `Fix a sufficiently large $R$.`, `Let $c>0$ be fixed.`, `Let $m\ge1$ be a fixed integer.`, `Let $\gamma$ be fixed.` (in a result or a proof, as `Let …`; in the running text, the variable is fixed for the section). `Fix a small $\zeta>0$` does not say how small, and is refused with a finding |
+| a fixed variable of a result | `Fix $x>0$.`, `Fix an integer $k\ge3$.`, `Fix an integer $k\ge3$ and $\lambda>0$.`, `Fix a sufficiently large $R$.`, `Let $c>0$ be fixed.`, `Let $m\ge1$ be a fixed integer.`, `Let $\gamma$ be fixed.` (in a result or a proof, as `Let …`; in the running text, the variable is fixed for the section). About a letter in force, `Fix $x$.` and `Let $x$ be fixed.` say nothing new ([Where a letter holds](#where-a-letter-holds)). `Fix a small $\zeta>0$` does not say how small, and is refused with a finding |
 | a symbol of a result | `Let $x>0$. Set $y\coloneqq x^2$. Then $y>0$.` (a definition that uses the variables of the result or proof, or the fixed variables of the section, takes them as implicit parameters); a set too: `Let $a$ and $b$ be real numbers. Let $A=\{a,b\}$. Then $a\in A$.` |
 | a symbol with a variable as its subscript | `Let $c>0$, and let $n\ge2$ be an integer. Set $\delta_n\coloneqq\frac cn$. Then $\delta_n>0$.` (the name of the symbol is `\delta_n`, and it takes `c` and `n` as implicit parameters: each use is the symbol at the `n` of its context. Outside the result the name is not defined; a family for every `n` is defined under a binder, `For $n\ge2$, set …`) |
 | a function with parameters, said to be continuous or differentiable | `Let $k\colon\mathbb{R}\to\mathbb{R}$ be a differentiable function. For $t\in\mathbb{R}$, let $h(t)\coloneqq k(t)+t$. Then $h$ is differentiable.` (`h` takes `k` as a parameter; `h` is the function of `t` at the `k` of the result, `h(k)`, and the word is said on the domain of `t`, not on that of the parameter `k`) (`tests/HeldOut`) |
@@ -12748,6 +12748,12 @@ An object without a letter stays without one. After `Let $H$ be a subgroup of a 
 letter means the cyclic group, and a sentence that names it by a letter is refused (`G is not
 defined`). A later sentence can introduce any letter for a new object.
 
+`Fix $x$.`, `Fix $x$ and $y$.`, `Let $x$ be fixed.` and `Let $n$ be arbitrary.` say nothing about a
+letter in force, in a result, in a proof and in the running text: the letter keeps its kind and all
+of its conditions. After the theorem `Let $x>1$. Then $x^2>1$.`, the proof `Fix $x$. Then $x^2>x$.` is
+about an `x` with `$x>1$`. In a proof, such a sentence about a letter that is not in force is refused.
+Say there what the letter is, with the conditions of the statement (`Fix a real number $x>1$.`).
+
 Once a sentence of the result has introduced a letter itself, the sentences after it do not go back
 to the letter of the text. After `There is a real number $x$ with $x^2=2$.`, the sentence `Moreover,
 $x^4>0$.` is refused if the text has introduced an `x` too: it can mean either.
@@ -12767,7 +12773,9 @@ has described with the earlier letter ends with it. After `Let $a$ be a positive
 $b$ be a real number with $b>a$.`, the sentence `Now let $a$ be a negative real number.` introduces a
 new `a`, and a later result that uses `b` is refused, because `b` was described with the earlier `a`.
 The same holds in a result that introduces the `a` of the text again: say there what `b` is, or use
-another letter. A `Let` that introduces `a` anew and names `b` itself (`Let $a$ be a real number with
+another letter. So `For every $a>1$ we have $b>1$.` is refused after the first two sentences: the
+words do not say which `a` is meant. For a condition on the `a` of the text, write `If $a>1$, then
+$b>1$.` A `Let` that introduces `a` anew and names `b` itself (`Let $a$ be a real number with
 $a>b$.`) speaks of the `b` from before, which stays described with the earlier `a`. Bounds alone (`Let
 $a>2$.`) are a condition on an `a` with which the text has described another letter, if no result
 stands between the two sentences.
@@ -12884,9 +12892,19 @@ up to one that has a range or a condition of its own on the same letter:
 | `If $a>0$, then $a^3>0$, with $a^3\ge1$ if $a\ge1$.`, `For $0<v<1$ we have $v^2<1$, with $v^2\ge\frac14$ for $v\ge\frac12$.` (`whenever`, `provided that`, `unless`, `if and only if`) | what stands in front is about both statements, and what stands behind the statement after `with` is about this one alone: `$a^3>0$` for every `$a>0$`. So also where the first one binds the letter itself: `$\lim_{x\to\infty}f(x)=1$, with $f(x)\ge1$ for $x\ge1$` |
 | `We have $x^2\ge0$, with $x^2\ge1$ for $x\ge1$.` where nothing else introduces `x`, `$a^3\ge1$ if $a\ge1$, with $a^3\ge8$ if $a\ge2$` | refused: is the first statement about every `x`, and does `$a\ge1$` still hold? Write `For every real number $x$ we have $x^2\ge0$, with $x^2\ge1$ for $x\ge1$.` or `For $x\ge1$ we have …`, and `If $a\ge1$, then $a^3\ge1$, with $a^3\ge8$ if $a\ge2$.` |
 
-A condition after `if` that introduces a new letter and speaks of a letter in force (`Let $a$ and
-$b$ be real numbers. If $a<b$ and $\varepsilon>0$, then …`) introduces `$\varepsilon>0$` for the
-later sentences too. The condition `$a<b$` belongs to its own statement.
+A condition after `if` can introduce a new letter and also speak of letters in force: `Let $a$ and
+$b$ be real numbers. If $a<b$ and $\varepsilon>0$, then $a<b+\varepsilon$.` A later sentence that
+names `$\varepsilon$` has the condition `$\varepsilon>0$`. The words do not say whether it has
+`$a<b$` too. After this sentence:
+
+| written | read as |
+| --- | --- |
+| `Moreover, $\varepsilon^2>0$.` | the statement for every `$\varepsilon>0$`: it does not name `$a$` or `$b$` |
+| `If $a<b$, then $a<b+2\varepsilon$.`, `Suppose that $a<b$. Then $a<b+2\varepsilon$.` | the statement says the condition again |
+| `If, in addition, $\varepsilon<1$, then $a<b+1$.` | the statement with all three conditions |
+| `Moreover, $a<b+2\varepsilon$.` | refused: say the condition again, or write it as an assumption before the statements (`Suppose that $a<b$ and $\varepsilon>0$.`) |
+
+The same holds in the proof of the result.
 
 **Two sentences with `Let` about one letter.** If no statement stands between them, both hold, with
 what a `Suppose` between them assumes. A statement ends what a bound alone says of the letter:
