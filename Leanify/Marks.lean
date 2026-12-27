@@ -699,6 +699,19 @@ def tellings (ts : List PTok) : List Telling :=
           ((words.drop 1).head?.any (·.isIn [w!"stand", w!"stands", w!"short", w!"shorthand", w!"abbreviation", w!"notation", w!"symbol"]) ||
             (words.length == 1 && (l.head?.any (·.isIn [w!"write", w!"writes", w!"writing", w!"use", w!"using", w!"reserve", w!"employ", w!"adopt"]) || valued f l)))
     if valued 8 lead then none else
+    -- (`Let $H$ be a wibble with an edge $e\in H$.`, `… with projection $\pi\colon S\to T$.`: the objects that belong to the one which the sentence introduces)
+    let begins (i : Item) : Bool := i.isIn [w!"let", w!"suppose", w!"assume", w!"fix", w!"consider", w!"take", w!"choose", w!"pick", w!"given"]
+    let having (i : Item) : Bool := i.isIn [w!"with", w!"having", w!"containing", w!"whose"]
+    let rec opened : Items → Bool
+      | [] => false
+      | i :: r => begins i || (!i.isIn [w!"every", w!"each", w!"any", w!"all", w!"no", w!"if", w!"for", w!"whenever", w!"when", w!"where", w!"there"] && opened r)
+    let says (ok : Tok → Bool) : Bool := match splitTop saysOf (bodyOf m) with
+      | some (l, r, _) => ok r.tok && (match Natural.letterAt l with
+        | some (_, more) => more.head?.all fun t => t.tok == .msym 95 || t.tok == .msym 40 || t.tok == .msym 44
+        | none => false)
+      | none => false
+    let member : Bool := says fun t => t == .cmd w!"in" || t == .cmd w!"colon" || t == .msym 58
+    if lead.head?.any (·.isIn [w!"with", w!"and", [44]]) && member && opened lead then some (how, false, tail, false) else
     -- (`a subgroup of $\Gamma$`: a use)
     if lead.head?.any (·.isIn mentions) then none else
     let rec nounWords : Items → Items
@@ -709,6 +722,12 @@ def tellings (ts : List PTok) : List Telling :=
         | _ => []
     let words := nounWords lead
     let det := lead.drop words.length
+    let own := words.takeWhile (!·.isIn [w!"and", [44]])
+    let link := lead.drop own.length
+    let link := if link.head?.any (·.isIn dets) then link.drop 1 else link
+    if !own.isEmpty && own.length ≤ 6 && says (fun _ => true) && opened link &&
+        (link.head?.any having || (link.head?.any (·.isIn [w!"and", [44]]) && (link.takeWhile (!begins ·)).any having)) then
+      some (how, false, own.reverse ++ tail, false) else
     -- (`a wibble of exponent $q$`, `an element of order $n$`: the number belongs to what the text has said before)
     let isPlural (i : Item) : Bool := i.key.getLast? == some 115
     let parameter : Bool := (words.drop 1).any (·.isIn [w!"of"]) && !words.head?.any isPlural

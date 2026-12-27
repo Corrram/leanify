@@ -16146,10 +16146,23 @@ def thereIn : Nat → Clause → List Codes
 /-- The environment of what a sentence says: that of its result or its proof, or the running text of its section. -/
 def SentCtx.place (c : SentCtx) : Nat := if c.ctx.kind == .text then Elab.textEnv c.ctx.sec else c.ctx.env
 
-/-- The letters of the objects that the clauses of a sentence say there are, noted for the sentences after it (`St.existing`). -/
+/-- The letters of the phrases that a clause denies: `x` of `No real number $x$ satisfies $x^2<0$.` and of `Not every real number $x$ satisfies $x^2>x$.` -/
+def deniedIn : Nat → Clause → List Codes
+  | 0, _ => []
+  | f + 1, c => match c with
+    | .noneExist k => boundInside 16 k
+    | .both cs => cs.flatMap (deniedIn f)
+    | .under _ k | .ifThen _ k | .aliased _ k | .thereIs _ k | .forEveryNP k _ | .existsNP _ _ (some k) => deniedIn f k
+    | .firstOf p q | .ifClause p q | .iffC p q | .orC p q | .xorC p q => deniedIn f p ++ deniedIn f q
+    | _ => []
+
+/-- The letters of the objects that the clauses of a sentence say there are, noted for the sentences after it (`St.existing`), and those of what they deny
+(`St.denied`). -/
 def noteExisting (c : SentCtx) (ks : List Clause) : M Unit := do
   let vs := (ks.flatMap (thereIn 16)).eraseDups
   if !vs.isEmpty then modify fun st => { st with existing := vs.map (fun v => { env := c.place, items := c.ctx.items, name := v }) ++ st.existing }
+  let denied := (ks.flatMap (deniedIn 16)).eraseDups
+  if !denied.isEmpty then modify fun st => { st with denied := denied.map ((c.place, ·)) ++ st.denied }
 
 /-- The letters of the objects of which an earlier sentence says that there are such (`St.existing`), where the sentence with the pieces `is` may mean them: it stands in
 the same result or proof (`env`), in the proof of that result, or behind that sentence of the running text. A sentence of another place, or in another item of a
@@ -16234,6 +16247,84 @@ def lettersInside (sc : Scope) (others : List MT) (cs : List Clause) (isResult :
       if let some v := (← newLetters sc m).find? bound.contains then
         if isResult && (cs.flatMap (existing true 16)).contains v && !((← get).ranged.contains v && rangeOfSeveral v 16 (.both cs)) then fail E.final (outsideText v)
         fail E.undefined v
+
+/-- The letters that a condition alone is about: `x` of `$x>M$`, of `$a<x<M$` and of `$|x|<M$`. -/
+def aboutOf : Nat → MT → List Codes
+  | 0, _ => []
+  | f + 1, φ => match φ with
+    | .conj xs => xs.flatMap (aboutOf f)
+    | .land x y => aboutOf f x ++ aboutOf f y
+    | .chain _ ((_, m) :: _ :: _) => freeIds 64 [] m
+    | .chain l _ => freeIds 64 [] l
+    | m => freeIds 64 [] m
+
+/-- A bound of a range in a sentence, `$x>M$` of `for every $x>M$`: the letters that hold there, with those of the range, and whether the range says in a claim
+that there is such an object. `about`: the letter of a condition alone, `n` of `for $n>0$`, if nothing around it binds the letter. -/
+structure Within where
+  around : List Codes
+  bound : MT
+  there : Bool
+  about : List Codes := []
+
+/-- The bounds of a range under the letters `vs`, and the letters that hold behind it. -/
+def boundsOfRange (vs : List Codes) (there : Bool) (b : Bind) : List Within × List Codes :=
+  let parts : List (List Codes × List MT × List Codes × List Codes) := (eachBind 8 b).map fun b => match b with
+    | .ifCond φ => (aboutOf 8 φ, [φ], freeIds 64 [] φ, match φ with | .chain (.id v) [_] => [v] | _ => [])
+    | .noun np =>
+      -- (`integers $m<n$`)
+      let own := (npOwn np ++ npNew np ++ ((pluralChain np).elim [] fun x => x.2.1.map (·.1))).eraseDups
+      let names := (mathsOf np).flatMap fun ts => ts.filterMap fun t => match t with | .id v => some v | _ => none
+      (own, (npSays np).filter fun m => (match m with | .chain .. | .conj _ | .land .. => true | _ => false) && (freeIds 64 [] m).any own.contains, own ++ names, [])
+    | b =>
+      let (own, ms) := rangeOfBind b
+      (own, ms, own ++ ms.flatMap (freeIds 64 []), [])
+  let own := parts.flatMap (·.1)
+  let known := vs ++ (parts.filter (·.2.2.2.isEmpty)).flatMap (·.1)
+  (parts.flatMap fun (_, ms, _, about) => ms.map fun m => { around := vs ++ own, bound := m, there, about := about.filter (!known.contains ·) },
+    vs ++ parts.flatMap (·.2.2.1))
+
+/-- The bounds of the ranges in a clause under the letters `vs`. `claim`: the clause is claimed, and no condition. A letter that one part of the clause names holds in the
+others too (`If $x>0$, then there is an integer $n>x$.`). -/
+def boundsWithin : Nat → Bool → List Codes → Clause → List Within
+  | 0, _, _, _ => []
+  | f + 1, claim, vs, c =>
+    let named (k : Clause) : List Codes := (statedIn 16 k).flatMap (freeIds 64 []) ++
+      (boundsWithin f false [] k).flatMap fun w => (freeIds 64 [] w.bound).filter (!w.around.contains ·)
+    let behind (there : Bool) (b : Bind) (ks : List Clause) : List Within :=
+      let (out, vs) := boundsOfRange vs there b
+      out ++ ks.flatMap (boundsWithin f claim vs)
+    match c with
+    | .scoped _ us (some d) _ | .every us d _ => behind false (.every us d) []
+    | .everyNP np _ _ | .everyIs np _ _ | .everyMod np _ => behind false (.noun np) []
+    | .forCond _ φ => behind false (.ifCond φ) []
+    | .under b k => behind false b [k]
+    | .ifThen φ k => behind false (.ifCond φ) [k]
+    | .forEveryNP k np => behind false (.noun np) [k]
+    | .thereIs b k => behind claim b [k]
+    | .existsNP np _ k | .countNP np _ _ k | .infinitelyMany np k | .countSuch np _ _ k => behind claim (.noun np) k.toList
+    | .existsNPs nps ks => behind claim (.many (nps.map .noun)) ks
+    | .ifClause h k => boundsWithin f false vs h ++ boundsWithin f claim (vs ++ named h) k
+    | .iffC p q | .orC p q | .xorC p q => boundsWithin f claim (vs ++ named q) p ++ boundsWithin f claim (vs ++ named p) q
+    | .firstOf p q => boundsWithin f claim vs p ++ boundsWithin f claim vs q
+    | .both ks => ks.zipIdx.flatMap fun (k, i) => boundsWithin f claim (vs ++ (ks.eraseIdx i).flatMap named) k
+    | .aliased _ k => boundsWithin f claim vs k
+    | .noneExist k => boundsWithin f false vs k
+    | _ => []
+
+/-- The bounds of a sentence (`boundsWithin`) name no letter of an object that another part of its clauses `ks` says there is (`There is a real number $M$ with
+$M>5$, and every $x>M$ satisfies $x>5$.`, `If $m>2$ for some $m\in A$, then $x>1$ for every $x>m$.`), and none of a phrase that an earlier sentence denies. An object
+that a claim says to exist does not depend on a letter that nothing introduces (`There is a real number $x>M$ with $x<4$.`, `We have $f(x)\le f(y)$ for some $y>x$.`). -/
+def boundsKnown (sc : Scope) (ws : List Within) (ks : List Clause) : M Unit := do
+  if ws.isEmpty then return
+  let st ← get
+  let there := (ks.flatMap fun k => existing true 16 k ++ thereIn 16 k).eraseDups
+  let denied := (ks.flatMap (deniedIn 16)).eraseDups
+  let before (v : Codes) : Bool := st.denied.any fun (e, n) => n == v && (e == st.curEnv || st.curProved == some e)
+  for w in ws do
+    if let some v := w.about.find? fun v => there.contains v && (Elab.lookupLocal sc v).isNone && !st.boundOutside v then fail E.final (outsideText v)
+    let new ← newLetters (w.around.map (·, Ty.real) ++ sc) w.bound
+    if let some v := new.find? fun v => there.contains v || denied.contains v then fail E.final (outsideText v)
+    if let some v := new.find? fun v => w.there || before v then fail E.undefined v
 
 /-- The letters `vs` that nothing introduces, where a result would bind them as new numbers: none is the letter of an object that a hypothesis of the
 result says there is (`Suppose that $n$ has a divisor $d$. Suppose that $d>1$.`), or of a form (`Let $x$ be a real number of the form $n^2$. Suppose that
@@ -26830,6 +26921,12 @@ def claimSentenceHere (c : SentCtx) (topic : Topic) (binds : List Bind) (cls : L
     pure (out.eraseDups, ks)
   let (out, cls') ← settle .claim sc cls
   for cl in cls' do rangesInside sc out cl.clause
+  -- (`There is a real number $M$ with $M>5$, and every $x>M$ satisfies $x>5$.`)
+  let front := boundsOfRange [] false (.many binds)
+  let bounds := front.1 ++ cls'.flatMap fun (cl : CClause) =>
+    let (out, vs) := boundsOfRange (front.2 ++ (cl.defs ++ cl.forDefs).flatMap (freeIds 64 [])) false (.many cl.binds)
+    out ++ boundsWithin 16 true vs cl.clause
+  boundsKnown (scopeOf st0.envBinders ++ scopeOf (st0.fixedAt c.ctx.sec)) bounds (cls'.map (·.clause))
   if let some v := out.head? then
     if !(c.ctx.kind matches .result _) then fail E.undefined v
     if let some v := out.find? st0.unreadHere then fail E.undefined v
@@ -27912,6 +28009,7 @@ def assumptionIn (c : SentCtx) (hyps : List Clause) (contra : Bool) (asBinder : 
   noteExisting c hyps
   let stL ← get
   lettersInside (scopeOf stL.envBinders ++ scopeOf (stL.fixedAt c.ctx.sec)) [] hyps (isResult && !contra)
+  boundsKnown (scopeOf stL.envBinders ++ scopeOf (stL.fixedAt c.ctx.sec)) (hyps.flatMap (boundsWithin 16 false [])) hyps
   for h in hyps do
     -- (the numbers that the ranges of the hypothesis use and nothing introduces are bound before it, `settleLetters`)
     let stH ← get

@@ -523,6 +523,9 @@ structure St where
   existing : List Existing := []
   /-- Those of them that the sentence which is read may mean (`Compile.existingHere`). -/
   existsNow : List Codes := []
+  /-- The letters of the phrases that a sentence denies (`x` of `No real number $x$ satisfies $x^2<0$.` and of `Not every …`), with the environment of that
+  sentence: they hold in it alone. -/
+  denied : List (Nat × Codes) := []
   /-- The names that the sentence which is read writes only in front of parentheses (`Natural.onlyApplied`): functions, which the text has to introduce
   (`newNumber`). -/
   headOnly : List Codes := []
