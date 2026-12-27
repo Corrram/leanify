@@ -5390,8 +5390,9 @@ def behindExistence (known : List Codes) (e : Existence) : Option BehindExistenc
     | 0, _, _ | _, _, [] => none
     | f + 1, runs, i :: r =>
       let said : Bool := runs.any (!·.isEmpty)
-      let arguments : List Codes := runs.flatMap fun s => s.flatMap fun x => match x with | .mt ts => argumentsOf e.own ts | _ => []
-      let on : Option BehindExistence := match runs with
+      -- (functions, which are computed only where they are asked for: the rest of the sentence is looked at once, whatever words part it)
+      let arguments (_ : Unit) : List Codes := runs.flatMap fun s => s.flatMap fun x => match x with | .mt ts => argumentsOf e.own ts | _ => []
+      let on (_ : Unit) : Option BehindExistence := match runs with
         | s :: ss => go f ((s ++ [i]) :: ss) r
         | [] => go f [[i]] r
       if i.key == w!"for" && r.head?.any (·.isIn [w!"any"]) && e.denied then
@@ -5410,24 +5411,24 @@ def behindExistence (known : List Codes) (e : Existence) : Option BehindExistenc
         let ls := (ts.flatMap letters).eraseDups
         let heads := new (ts.flatMap headLetters)
         let new' := if heads.isEmpty then new ls else heads
-        if !said || ls.isEmpty then on
-        else if ofOwn ls then (if (new ls).isEmpty then some onObject else on)
-        else if (new ls).isEmpty then (if i.key == w!"for" then some (.outside i.pos) else on)
-        else if new'.all arguments.contains || e.one then on
+        if !said || ls.isEmpty then on ()
+        else if ofOwn ls then (if (new ls).isEmpty then some onObject else on ())
+        else if (new ls).isEmpty then (if i.key == w!"for" then some (.outside i.pos) else on ())
+        else if e.one || new'.all (arguments ()).contains then on ()
         else if e.denied || e.counted || runs.any (fun s => ofOwn (lettersIn s) && (lettersIn s).any new'.contains) then
           some (.issue w!"a range behind `there is` or `no` (`there is a real number $x$ with $x^2=a$ for $a>0$`) can mean one object for all values, or an object for each of them: put the range first (For $a>0$, there is …), or write `for every $a>0$` for one object")
-        else on
+        else on ()
       else if (i.isIn [w!"if", w!"when", w!"unless", w!"provided"] || starts ph!"as long as" (i :: r) || starts ph!"so long as" (i :: r)) && !starts ph!"if and only if" (i :: r) && said then
         let c := clauseFront e.own (r.length + 1) r
         let ls := lettersIn c
         let new' := (new ls).filter (!(phraseLetters c).contains ·)
         let head : List Codes := match c.find? (·.isM) with | some (.mt t) => letters (formulaOf 0 ((bodyOf t).takeWhile (!isRelTok ·.tok))) | _ => []
-        if ofOwn ls then (if new'.isEmpty || (e.denied && ofOwn head) then some onObject else on)
-        else if !new'.isEmpty && new'.all arguments.contains then
+        if ofOwn ls then (if new'.isEmpty || (e.denied && ofOwn head) then some onObject else on ())
+        else if !new'.isEmpty && new'.all (arguments ()).contains then
           some (.issue w!"the letter of the condition at the end stands for the arguments of the function that exists (`there is a function $f$ such that $f(x)=0$ if $x<0$`): write `for every $x<0$`")
-        else on
+        else on ()
       else if i.isIn [[44], w!"and", w!"or", w!"but", w!"such", w!"with", w!"satisfying", w!"that", w!"which", w!"whose", w!"where"] then go f ([] :: runs) r
-      else on
+      else on ()
   go (e.body.length + 1) [] e.body
 
 /-- What a sentence says behind the first of its existences where something is to be said of it. -/
