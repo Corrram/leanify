@@ -11736,7 +11736,7 @@ citations.
 | words between a binder and its claim | `For every NOUN $C$ and all $u,v\in[0,1]$, we have $C(u,v)\le M(u,v)$.` (`we have`, `one has`, `it holds that` after the binders say nothing) |
 | a consequence in the same sentence | `Then $x^2\ge0$; in particular, $x^2+1>0$.`, `Then $x^2>0$, hence $x^3>0$.`, `Then $2$ divides $n^2-n$, so that $2$ divides $n^2-n+2$.`, `Then $x^2\ge x$ and hence $x^2\ge1$.`, in a proof `We have $x^2\ge0$; hence $x^2+2\ge2$.` (`;` or `,` and then `in particular`, `hence`, `thus`, `consequently`, `therefore`, `so that` or `so`, also with `and`; or `and hence`, `and thus` without a comma): read as two sentences, `Then $x^2\ge0$. In particular, $x^2+1>0$.`, so the consequence is a claim of its own, and in a proof a step that may use the first. A binder that opens the sentence (`For $x\in A$,`) opens both. The same after an introduction: `Let $x>1$, so that $x^2>1$.` is `Let $x>1$. Hence, $x^2>1$.`, and `$x^2>1$` is a claim, no assumption. Without the comma, `so that` is `such that` (`Let $x$ be a real number so that $x>1$.`). Only where the sentence has no reading as a whole, and only if both parts are read |
 | a definition after `where` | `Then $y\ge0$, where $y=x^2$.`, `Then $m$ is even, where $m=n^2+n$.`, `Then \[u+v>0,\] where $u=x^2$ and $v=1$.` (`=` as `\coloneqq`: a symbol, or a function `$f(x)=…$`, defined for this sentence, before its claims). The symbol is new: `…, where $x=1$` of a variable `x` is refused, since it would name the variable again; a condition on a variable is a hypothesis (`Suppose that $x=1$.`) |
-| a binder after `where` | `Then $f(x)^2\ge0$, where $f\colon\mathbb{R}\to\mathbb{R}$ is a continuous function.`, `Then $p\ge2$, where $p$ is a prime number.`, `Then $m^2+n^2\ge2mn$, where $m$ and $n$ are integers.` (in a result: the where-clause first, `Let $f\colon\mathbb{R}\to\mathbb{R}$ be a continuous function.`, then the rest of the sentence; the letters are new, and a letter that is bound before is refused. `, where $N$ is the NAME` is a notation (Definitions: a notation in a `where`)). Below a quantifier or a condition of the same sentence the clause is refused: in `Every $x\in A$ satisfies $x=2k$, where $k$ is an integer.` it does not say whether one `k` is meant for all `x`. Write `for some integer $k$`. `can be written as $n=2k$, where $k$ is an integer` and `is of the form $2k$, where …` say that there is such a `k` |
+| a binder after `where` | `Then $f(x)^2\ge0$, where $f\colon\mathbb{R}\to\mathbb{R}$ is a continuous function.`, `Then $p\ge2$, where $p$ is a prime number.`, `Then $m^2+n^2\ge2mn$, where $m$ and $n$ are integers.` (in a result: the where-clause first, `Let $f\colon\mathbb{R}\to\mathbb{R}$ be a continuous function.`, then the rest of the sentence; the letters are new, and a letter that is bound before is refused. `, where $N$ is the NAME` is a notation (Definitions: a notation in a `where`)). Below a quantifier or a condition of the same sentence the clause is refused: in `Every $x\in A$ satisfies $x=2k$, where $k$ is an integer.` it does not say whether one `k` is meant for all `x`. Write `for some integer $k$`. The same behind `some`, `there is` and `not every`: `Not every divisor of $n$, where $n$ is a prime, is even.` may be meant of each prime or of one. `can be written as $n=2k$, where $k$ is an integer` and `is of the form $2k$, where …` say that there is such a `k` |
 | extremum | `The maximum $\frac{27}{128}$ of $\beta-\alpha$ is attained only by $A_{3/4}$, at which $(\alpha,\beta)=(-\frac{5}{32},\frac{7}{128})$, and the minimum $-\frac{27}{128}$ only by $A_{3/4}^\top$.` |
 | monotone bijection | `$c\mapsto\alpha(D_c)$ increases bijectively from $[0,1]$ onto $[-1,1]$` |
 | monotone maps, ranges | `The parameter maps $w\mapsto\alpha(A_w)$ and $w\mapsto\alpha(B_w)$ are strictly increasing. For $w\in[\frac12,1]$, the first ranges over $[-\frac34,1]$, …` (one letter for both maps) |
@@ -12353,6 +12353,11 @@ These are refused:
 | `Let $f\colon[0,1]\to\mathbb{R}$ be continuous and differentiable on $(0,1)$.` | the function has a domain of its own: on which set is it continuous? | `continuous on $[0,1]$ and differentiable on $(0,1)$` |
 | `$f$ is continuous on $[0,1]$ but not uniformly continuous.` | is the set meant for both? | `continuous on $[0,1]$ but not uniformly continuous on $[0,1]$` |
 | `$f$ is continuous and zero on $[1,2]$.` | is `f` continuous on `[1,2]`, or everywhere? | the set behind each word |
+| `$f$ is increasing or $f$ is decreasing on $[0,1]$.`, `$f$ is bounded and attains its maximum on $[0,1]$.` | is the set meant for both statements? | the set of each: `$f$ is increasing on $[0,1]$ or $f$ is decreasing on $[0,1]$` |
+
+With a comma, `$f$ is convex, and $f$ is increasing on $[0,1]$`, the set belongs to the last statement
+alone. So it does where the words of the first are about the whole function (`$f$ is even and $f$ is
+increasing on $[0,1]$`), and where the set is the domain of the function, nothing is open.
 
 ### Negated lists
 
@@ -12390,7 +12395,7 @@ Words in a display are words of the sentence:
 | `\[ x^2>1 \quad\text{and}\quad x>0. \]` (`if and only if`, `or`, `if`) | the statements with this word between them |
 | `Suppose that \[ f(x)<f(y) \quad\text{whenever }x<y. \]` after `Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function.` | for all `x` and `y`, as `$f(x)<f(y)$ whenever $x<y$` |
 | `\[ x^2\ge0, \qquad x^2>0 \quad\text{if }x\ne0. \]` (`if and only if`, `only if`, `unless`; `for all`; also in two rows) | `$x^2\ge0$, $x^2>0$ if $x\ne0$.`: the words are about the formula before them, and the first formula is a statement without them. With three formulas, and with `or` in the place of `if`, the display is refused: give a statement without the condition a display of its own |
-| `\[ x>0 \iff x^3>0\text{ and }x^5>0. \]` (`\implies`, `\Rightarrow`; `\text{ or }`) | as with words, `$x>0$ if and only if $x^3>0$ and $x^5>0$.` With a wide space around the word, `\quad\text{and}\quad`, a new statement begins, and `A\text{ and }B\iff C` is refused as `A and B if and only if C` is |
+| `\[ x>0 \iff x^3>0\text{ and }x^5>0. \]` (`\implies`, `\Rightarrow`; `\text{ or }`) | as with words, `$x>0$ if and only if $x^3>0$ and $x^5>0$.` With a wide space around the word, `\quad\text{and}\quad`, a new statement begins, and `A\text{ and }B\iff C` is refused as `A and B if and only if C` is. So is `A,\qquad B\implies C`, as `A, B implies C` is |
 
 The words in a display group the statements of the sentence as they do in the line
 ([Statements made of statements](#statements-made-of-statements)). A display adds one thing: where
@@ -12507,6 +12512,8 @@ it. With `A`, `B`, `C`, `D` for statements:
 | `Suppose that if A, then B and that C.` | two assumptions: `that` begins the second one |
 | `A if and only if B implies C.` | the second side is `B implies C` |
 | `A implies B if C.` | `If A and C, then B.` |
+| `For $0<v<1$ we have A, with B for $v\ge\frac12$.` (`if`, `whenever`, `if and only if`), `A, with B if C.` | two statements, `A` and `B`, both under what stands in front. What stands behind `B` is about `B` alone, and with a comma before it (`A, with B, if C.`) about both |
+| `A for $0<v<1$, with B if and only if C.`, where `B` names `v` | the range is one of both statements |
 | `A, or B if C.` | both groupings say the same |
 | `A if and only if B but C.` | the second side is `B and C` |
 | `Both A and B if C.`, `A and B hold if C.` | `both` and `hold` join `A` and `B`, so the condition is of both |
@@ -12532,6 +12539,7 @@ These are refused:
 | --- | --- | --- |
 | `A and B if C.` (`only if`, `unless`, and a range of known letters, `for $c>0$`; the range also in a definition and after `such that`) | is `C` a condition of `A` too? | `A, and B if C.` or `Both A and B if C.` |
 | `A and B if and only if C.`, `A and B implies C.` (also in a condition and in a definition, and with `\iff` and `\implies` in a formula, `$a>1$ and $b>2\iff c>3$`) | is `A` a part of the first side? | `A, and B if and only if C.`, or `Both A and B hold if and only if C.`, `If A and B, then C.` |
+| `A, B implies C.`, `A, B, and C implies D.` (also after `such that`, in a definition, with `\implies` in a formula, and in a display: `\[ a>1,\qquad b>2\implies c>3 \]`) | does the comma stand for `and`? | `A, and B implies C.`, or `If A and B, then C.` |
 | `A and B or C.` (also in a definition and after `such that`) | which two belong together? | a comma before the outer word: `A, and B or C.` |
 | `$n$ is even and prime or odd.`, `an integer that is even and prime or odd` | the same | `is even and either prime or odd` in a noun phrase, `$n$ is even and prime, or $n$ is odd` |
 | `A if B but C.` | is `C` a condition, or a second claim? | `A if B, but C.` or `A if B and C.` |
@@ -12540,6 +12548,9 @@ These are refused:
 | `A, or B if and only if C.` | is the first side `B`, or `A or B`? | `Either A or B if and only if C.` |
 | `If A and hence B, then C.`, `Suppose that A if B, so C.` | the consequence would be assumed together with the condition | a sentence of its own for the consequence, or `and` alone if it is one more condition |
 | `A if B and C if and only if D.` | is `C` a condition of `A`, or a side of the equivalence? | `A if B, and C if and only if D.` |
+| `A if B, with C for D.`, `A or B, with C if D.`, `A for $0<v<1$, with B for $v\ge\frac12$.`, `If $0<v<1$, then A, with B for $v\ge\frac12$.` with a new letter `v` | is `B` a condition of `C` too, and `0<v<1` a range of `B`? | what holds for both in front (`For $0<v<1$ we have A, with B for $v\ge\frac12$.`), or two sentences |
+| `$f(x)>0$ for $x>0$, with $x<3$.`, `$n$ is even if $n=2k$, with $k\in\mathbb{Z}$.` | a condition on the new letter, behind the statement that it is for | the condition where the letter is introduced: `for all $x>0$ with $x<3$`, `if $n=2k$ for some integer $k$` |
+| `$f(x)\ge0$, with $f(x)=0$ for $x\ge1$.`, where nothing introduces `x` | for which `x` does the first statement hold? | `For every real number $x$ we have $f(x)\ge0$, with $f(x)=0$ for $x\ge1$.` |
 | `A, B, and C if D.`, `A, B, C if D.` | is `D` a condition of all three? | `If D, then A, B, and C.` |
 | `A implies B if and only if C.` | what is the first side? | two sentences |
 | `A if and only if B if and only if C.` | three statements that are equivalent, or one equivalence between statements? | `The following are equivalent: A; B; C.` |
@@ -13238,7 +13249,7 @@ place. `tests/Arguments/article.tex` uses each form.
 | `the statement holds for $n$` (`the claim`, `the assertion`, `the formula`, …; `is true for`), as a hypothesis (`Assume that the statement holds for $n$.`) or as a claim (`Hence the statement holds for $n+1$.`) | the statement of the result that is being proved, about the given value of the variable of the induction: for `$n-1$`, `(n - 1 ∈ ℤ ∧ 0 < n - 1) → …`, with the domain of the variable and the hypotheses of the result about it |
 | `the statement holds for all $m<n$` (`every`, `each`), in a strong induction | the statement about every such `m`: `∀ m, m < n → (m ∈ ℤ ∧ 0 < m → …)` |
 | `the statement holds for all smaller values` (`for every smaller integer`, `for all smaller values of $n$`, `for all positive integers less than $n$`) | the same, in words: the statement about every value of the variable of the induction below it |
-| `Let $x$ and $y$ be positive real numbers.`, `Let $a$, $b$ and $c$ be integers.`, `Suppose that $a$ and $b$ are positive real numbers.`, `Suppose that $n$ is a positive integer.` | several variables of one kind; an assumption about variables that are not bound yet introduces them, as `Let` does |
+| `Let $x$ and $y$ be positive real numbers.`, `Let $a$, $b$ and $c$ be integers.`, `Let $m$ and $n$ be integers that are divisible by $6$.`, `Suppose that $a$ and $b$ are positive real numbers.`, `Suppose that $n$ is a positive integer.` | several variables of one kind; an assumption about variables that are not bound yet introduces them, as `Let` does |
 | `Suppose that $f\colon\mathbb{R}\to\mathbb{R}$ is a continuous function with $f(0)=1$.`, `Suppose that $f\colon\mathbb{R}\to\mathbb{R}$ is a function with $f(x)\ge x^2$ for all $x\in\mathbb{R}$.` | `Let $f\colon\mathbb{R}\to\mathbb{R}$ be a continuous function with $f(0)=1$.`: a map with its signature is a new variable. A letter without a signature (`Suppose that $g$ is a NOUN with …`) is read so where nothing else reads the sentence and the letter is not bound; of a letter that is bound, the sentence is not read |
 
 **Conditions that exclude each other.** In `Assume that $x\ge0$. … Assume that $x<0$. …` the second
