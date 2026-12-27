@@ -1887,6 +1887,9 @@ Let $A$ be a set of real numbers and let $x\in A$. For every $x>0$, we have $x^2
 Let $x$ be a real number. Suppose that $x\in[0,1]$. Then $x\le1$. We have $x+1>0$ for all $x\ge0$.
 = Let $x$ be a real number. Suppose that $x\in[0,1]$. Then $x\le1$. For every real number $y\ge0$, we have $y+1>0$.
 
+Let $a>1$. Let $(a_n)$ be a sequence of real numbers. For every $a>0$, we have $a^2>0$.
+= Let $a>1$. Let $(b_n)$ be a sequence of real numbers. For every $a>0$, we have $a^2>0$.
+
 \begin{theorem} Let $(a_n)$ be a sequence of real numbers. Then $a_1^2\ge0$. \end{theorem}
 Let $a>1$.
 \begin{theorem} We have $a^2>1$. For every $a>0$, we have $a^3>0$. \end{theorem}
@@ -3224,6 +3227,65 @@ Let $A$ be a set of real numbers. Let $f\colon\mathbb{R}\to\mathbb{R}$ be a func
 
 Let $A$ be a set of real numbers. Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Let $x$ be a real number. Suppose that $f(x)>1$ and hence $f(x)>0$ for all $x\in A$. Then $f(x)>2$.
 ! the range at the end introduces $x$ again
+
+Let $s>2$. There is a real number $s$ such that $s\ge0$, $s\ge1$, and $s\le3$.
+= Let $s>2$. There is a real number $t$ such that $t\ge0$, $t\ge1$, and $t\le3$.
+
+Let $s>2$. There is no real number $s$ with $s\ge0$, $s\ge1$, and $s\le-1$.
+= Let $s>2$. There is no real number $t$ with $t\ge0$, $t\ge1$, and $t\le-1$.
+
+Let $s>2$. There are at least two real numbers $s$ such that $s\ge0$, $s\ge1$, and $s\le3$, and $2>1$.
+= Let $s>2$. There are at least two real numbers $t$ such that $t\ge0$, $t\ge1$, and $t\le3$. We have $2>1$.
+
+Let $s>2$. There is a real number $s$ such that $s\ge0$ and $s\ge1$, and there is a real number $s$ such that $s\ge0$, $s\ge2$, and $s\le3$.
+= Let $s>2$. There is a real number $t$ such that $t\ge0$ and $t\ge1$. There is a real number $r$ such that $r\ge0$, $r\ge2$, and $r\le3$.
+
+Let $s>2$. There is a real number $s$ such that $s\ge0$, and $s\ge1$.
+! the words `there is` introduce $s$ again
+
+Let $s>2$. There is a real number $s$ such that $s\ge0$, if $s>3$.
+! the words `there is` introduce $s$ again
+
+Let $s>2$. If there is a real number $s$ such that $s\ge3$, then $s>1$.
+! the words `there is` introduce $s$ again
+
+Let $s>2$. Every real number $s$ satisfies $s^2\ge0$, $s^2\ge-1$, and $s^2\ge-2$.
+= Let $s>2$. For every real number $t$ we have $t^2\ge0$, $t^2\ge-1$, and $t^2\ge-2$.
+
+Let $s>2$. No real number $s$ satisfies $s\ge0$, $s\ge1$, and $s\le-1$.
+= Let $s>2$. There is no real number $t$ with $t\ge0$, $t\ge1$, and $t\le-1$.
+
+Let $s>2$. Every real number $s\ge1$ is positive, $s>0$, and $s>1$.
+! the subject of a statement introduces $s$ again
+
+Let $s>2$. We have $s^2\ge0$, $s^2\ge-1$, and $s^2\ge-2$ for every real number $s$.
+! the range at the end introduces $s$ again
+
+Let $s>2$. For every real number $s$ we have $s\ge0$ or $s\le-1$ and $s\le-2$.
+! `and` and `or` without a comma
+
+Let $s>2$. For every real number $s$ we have $s\ge0$ or $s\le1$ if and only if $s\ge2$ or $s\le3$.
+! the equivalence may be about
+
+Let $s>2$. For every real number $s$ there is a real number $t$ such that $t>s$, and $t>0$.
+= Let $s>2$. For every real number $r$ there is a real number $t$ such that $t>r$ and $t>0$.
+
+Let $s>2$. We have $s>1$, and for every real number $s$ we have $s^2\ge0$, and $s^2+1>0$.
+= Let $s>2$. We have $s>1$, and for every real number $t$ we have $t^2\ge0$ and $t^2+1>0$.
+
+Let $s$ be a real number with $s>2$.
+\begin{theorem}
+Let $a>0$. Then there is no real number $s$ such that $s\ge0$, $s\ge1$, and $s\le-1$, and $a^2>0$.
+\end{theorem}
+= \begin{theorem}
+Let $a>0$. Then there is no real number $t$ such that $t\ge0$, $t\ge1$, and $t\le-1$. We have $a^2>0$.
+\end{theorem}
+
+Let $s$ be a real number with $s>2$.
+\begin{theorem}
+Every real number $s\ge1$ is positive, and $s>1$.
+\end{theorem}
+! the subject of a statement introduces $s$ again
 
 Let $a\ge5$ be an integer. If $a$ and $b$ are integers, then $a+b\ge b+5$.
 = Let $a\ge5$ be an integer. For every integer $b$ we have $a+b\ge b+5$.

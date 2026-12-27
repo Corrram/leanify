@@ -12692,17 +12692,20 @@ every integer $a$.` uses `a` for two things.
 
 **A letter that a phrase introduces again.** The range of `$f(x)>1$ for all $x\in A$` binds an `x`
 of its own, also where the result has an `x`. A statement beside it that names `x` could be about
-either one. A comma says that it is about the `x` from before, and without a comma the sentence is
-refused:
+either one. A comma says that it is about the `x` from before. Without a comma, and in a list
+(`$A$, $B$, and $C$`), the sentence is refused. A comma does not say it either where the `x` from
+before is a letter of the running text that the result has not used.
 
 | written, after `Let $x$ be a real number.` | read as |
 | --- | --- |
 | `Then $f(x)>0$, and $f(x)>1$ for all $x\in A$.` (`, but`, `, so`, `, if`, `, if and only if`; also after `Suppose that`) | `Then $f(x)>0$, and $f(z)>1$ for all $z\in A$.` |
 | `Then $f(x)>0$ if $f(x)>1$ for all $x\in A$.` (every other word that joins statements, and `, or`) | refused: is the range about both statements? Put it in front (`Then for all $x\in A$ we have …`), or take another letter |
+| `Then $f(x)>0$, $f(x)>1$, and $f(x)>2$ for all $x\in A$.` | refused: is the range about the whole list? |
 | `Then every $x\in A$ is positive if $f(x)>0$.` | refused: is the condition about the object of `every`? |
 | `Then for every $x\in A$ we have $f(x)>0$ if $f(x)>1$.` | a phrase in front governs the whole sentence: both statements are about each `x` in `A` |
-| `Then there is $x\in A$ such that $f(x)>1$ and $f(x)<4$.` (`with`, `satisfying`, `for which`) | `such that` governs both statements: they are about the new `x` |
-| `Then every $x\in A$ satisfies $f(x)>1$ or $f(x)<0$.` (`and`, `either … or`) | `satisfies` governs both formulas: they are about the `x` of `every` |
+| `Then there is $x\in A$ such that $f(x)>1$ and $f(x)<4$.` (`with`, `satisfying`, `for which`; also a list, `$f(x)>1$, $f(x)<4$, and $x>0$`) | `such that` governs these statements: they are about the new `x` |
+| `Then there is $x\in A$ such that $f(x)>1$, and $f(x)<4$.`, `If there is $x\in A$ such that $f(x)>1$, then $f(x)>0$.` | refused: does the last statement name the new `x` or the one from before? Take another letter |
+| `Then every $x\in A$ satisfies $f(x)>1$ or $f(x)<0$.` (`and`, `either … or`, a list) | `satisfies` governs these formulas: they are about the `x` of `every` |
 
 A phrase in front of the sentence introduces a letter in the same way: `For every real number $x$,
 $f(x)>0$ if $f(x)>1$ for all $x\in A$.` is refused.

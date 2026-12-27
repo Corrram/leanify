@@ -24686,8 +24686,8 @@ def formulasOf (b : Bind) : List MT := (match b with
   | .every vs d => vs.map fun v => MT.chain (.id v) [(.mem, (Math.aloneOf d).1)]
   | b => bindMaths [b]).flatMap (conditionParts 8)
 
-/-- The sorts (`conditionSort`) of what the binder of a number says beside its kind: `0` for a bound, `1` for a property. For a letter of the running text, whose words are
-not kept. -/
+/-- The sorts (`conditionSort`) of what the binder of a number says beside its kind: `0` for a bound, `1` for a property, `2` for another formula (`$x^3>1$`, `a zero $x$
+of $f$`). For a letter of the running text, whose words are not kept. -/
 def binderSorts (b : BindInfo) : List Nat :=
   let rec sorts : Nat → Tm → List Nat
     | 0, _ => [1]
@@ -24696,7 +24696,7 @@ def binderSorts (b : BindInfo) : List Nat :=
       | .and p q => sorts f p ++ sorts f q
       -- (a property is one, whatever its definition says: `prime`)
       | .app (.lam _ _ t) (.loc 0) => let s := sorts f t; if s.contains 1 then [1] else s
-      | .lt p q | .le p q | .eq p q | .not (.eq p q) => if p == .loc 0 || q == .loc 0 then [0] else [1]
+      | .lt p q | .le p q | .eq p q | .not (.eq p q) => if p == .loc 0 || q == .loc 0 then [0] else [2]
       | _ => [1]
   match b.pred with
   | some (.lam _ _ t) => sorts 64 t
@@ -24744,7 +24744,8 @@ def rangeAnew (c : SentCtx) (outside named : List Codes) (vs : List Codes) (d : 
         let listed := said.any fun m => match m with | .chain _ [(.mem, .finset (_ :: _ :: _))] => true | _ => false
         pure (sorts ++ (if inside.isSome then [0] else []) ++ (if listed then [2] else []), some o'.bind)
       | none => pure (binderSorts b, none)
-    if words.isNone && !(st.fixedAt c.ctx.sec).any (fun o => o.name == v && o.ty == b.ty) then return none
+    -- (the words of a number `a` are not kept where a sequence `(a_n)` comes after it)
+    if words.isNone && !isSequence st v && !(st.fixedAt c.ctx.sec).any (fun o => o.name == v && o.ty == b.ty) then return none
     let assumed : List (List Codes × Nat × Clause) := (← (st.envHyps.filter fun h => (hypLetters st names h).contains v).filterM (speaksOf c j)).flatMap fun h => match h.clause with
       | .inst .. | .known .. => []
       | k => (conditionsOf st 8 k).filter fun (x : List Codes × Nat × Clause) => x.1.contains v
