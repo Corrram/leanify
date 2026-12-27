@@ -2,9 +2,8 @@
 
 Each word is exchanged for one that no form knows, and for known words of its kind (`KINDS`), each formula for an unknown symbol. Then
 the statement is not read, or it is read as something else. A word that can be exchanged without an effect was `ignored`, unless the
-statement has the same reading without its whole sentence, or without its part of `Let $b$ be an integer, and let …` (a hypothesis that
-no claim uses), or docs/writing.md says that the word has no effect there (`FREE`). A letter that the statement names once may have any
-name."""
+statement has the same reading without the sentence, or the part of it, in which the word stands (`shorter`: a hypothesis that no claim
+uses), or docs/writing.md says that the word has no effect there (`FREE`). A letter that the statement names once may have any name."""
 
 import os
 import re
@@ -158,31 +157,24 @@ def documented(text, i):
     return any(re.search(b, before) and re.fullmatch(p, parts[i]) and re.search(a, after) for b, p, a in FREE)
 
 
-def without(text, i):
-    """The statement without the sentence of its part `i`."""
-    at = len("".join(TOKEN.findall(text)[:i]))
-    out, start = [], 0
-    for s in sentences(text):
-        if not start <= at < start + len(s):
-            out.append(s)
-        start += len(s)
-    return "".join(out).strip()
-
-
-def without_let(text, i):
-    """The statement without the part of its part `i` in a sentence with several `let`, or None."""
+def shorter(text, i):
+    """The statement without the sentence of its part `i`. Then without less: its part of `Let $b$ be an integer, and let …`, or the range
+    in front of the sentence, `For $n=1$, we have …`."""
     at, start = len("".join(TOKEN.findall(text)[:i])), 0
     for s in sentences(text):
         if start <= at < start + len(s):
-            ends = [0, *(m.end() for m in re.finditer(r",? and (?=let )", s)), len(s)]
-            for a, b in zip(ends, ends[1:]) if len(ends) > 2 else ():
-                if a <= at - start < b:
-                    rest = s[b:] if b < len(s) else ""
-                    front = s[:a] if rest or not a else re.sub(r",? and $", ".", s[:a])
-                    rest = rest if front else rest[:1].upper() + rest[1:]
-                    return (text[:start] + front + rest + text[start + len(s) :]).strip()
+            break
         start += len(s)
-    return None
+    before, after, at = text[:start], text[start + len(s) :], at - start
+    yield (before + after).strip()
+    lets = [m.start() for m in re.finditer(r"(,? and|,) let ", s)]
+    if lets and at < lets[0]:
+        yield (before + " Let " + s[lets[0] :].split(" let ", 1)[1] + after).strip()
+    for a, b in zip(lets, [*lets[1:], None]):
+        if a <= at and (b is None or at < b):
+            yield before + s[:a] + ("." if b is None else s[b:]) + after
+    if (m := re.match(rf"\s*For {FORMULA}, ", s)) and at < m.end():
+        yield (before + " " + s[m.end()].upper() + s[m.end() + 1 :] + after).strip()
 
 
 def once(text, part):
@@ -212,8 +204,8 @@ def test(read, part=slice(None)):
             kept.append((t, i, part, new))
         else:
             yield "right", new, []
-    shorter = [[x or "$1=1$." for x in (without(t, i), without_let(t, i))] for t, i, _, _ in kept]
-    reports = dict(zip(sum(shorter, []), read(sum(shorter, []))))
-    for (t, i, part, new), texts in zip(kept, shorter):
+    less = [[x or "$1=1$." for x in shorter(t, i)] for t, i, _, _ in kept]
+    reports = dict(zip(sum(less, []), read(sum(less, []))))
+    for (t, i, part, new), texts in zip(kept, less):
         unused = documented(t, i) or once(t, part) or any(reports[x]["read"] and meaning(reports[x]) == meaning(res[t]) for x in texts)
         yield "right" if unused else "ignored", new, [f"`{part}` is ignored", *res[t]["claims"]]

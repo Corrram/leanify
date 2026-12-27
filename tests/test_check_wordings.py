@@ -69,10 +69,15 @@ class WordingTests(unittest.TestCase):
         text = "Let $b$ be an integer, and let $c$ be a real number. Then every element $x$ of $A$ is positive and $c$ equals $3$."
         parts = words.TOKEN.findall(text)
         self.assertEqual([p for p in parts if words.once(text, p)], ["$b$", "$x$", "$A$"])
-        first, second = parts.index("integer"), parts.index("real")
-        self.assertTrue(words.without_let(text, first).startswith("Let $c$ be a real number. Then every"))
-        self.assertTrue(words.without_let(text, second).startswith("Let $b$ be an integer. Then every"))
-        self.assertIsNone(words.without_let(text, parts.index("positive")))
+        claim = " Then every element $x$ of $A$ is positive and $c$ equals $3$."
+        shorter = lambda text, word: list(words.shorter(text, words.TOKEN.findall(text).index(word)))
+        self.assertEqual(shorter(text, "integer"), [claim.strip(), "Let $c$ be a real number." + claim])
+        self.assertEqual(shorter(text, "real"), [claim.strip(), "Let $b$ be an integer." + claim])
+        self.assertEqual(shorter(text, "positive"), ["Let $b$ be an integer, and let $c$ be a real number."])
+        three = "Let $a$ be odd, let $b$ be even and let $c$ be a prime. For $n=1$, we have $c>a$."
+        self.assertEqual(shorter(three, "prime")[1], "Let $a$ be odd, let $b$ be even. For $n=1$, we have $c>a$.")
+        self.assertEqual(shorter("Let $x>0$. " + three, "odd")[1], "Let $x>0$. Let $b$ be even and let $c$ be a prime. For $n=1$, we have $c>a$.")
+        self.assertEqual(shorter(three, "$n=1$")[1], "Let $a$ be odd, let $b$ be even and let $c$ be a prime. We have $c>a$.")
 
     def test_statements_that_are_always_true_are_skipped(self):
         less, always = r"\forall x\in \mathbb{R},\ x<1", r"\forall x\in \mathbb{R}\text{ with }0<x,\ 0<x\lor x<1"
