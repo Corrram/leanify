@@ -5198,12 +5198,17 @@ def numberProperties (words : List Chunk) : M (List (Tm × Bool)) := do
 binds, integers, or natural numbers where they stand in an exponent, unless `said` says what
 they are (`of the form $2t$ with $t\in[0,1]$`). -/
 def ofFormBody (sc : Scope) (obj : Codes) (e : MT) (said : List FormSaid := []) : M Tm := do
+  -- (`e^n` is a value of the exponential function, unless the words behind the form are about `e`)
+  let euler : Bool := !said.any fun s => match s with
+    | .says φ => MT.mentions w!"e" 64 φ
+    | .isA v _ => v == w!"e"
+  let isEuler (b : MT) : Bool := match b with | .id n => euler && n == w!"e" | _ => false
   let rec lets : Nat → Bool → MT → List (Codes × Bool)
     | 0, _, _ => []
     | k + 1, ex, m => match m with
       | .id n => [(n, ex)]
       | .add a b | .minus a b | .mul a b | .div a b | .frac a b => lets k ex a ++ lets k ex b
-      | .sup b x => lets k ex b ++ lets k true x
+      | .sup b x => (if isEuler b then [] else lets k ex b) ++ lets k true x
       | .neg a | .abs a => lets k ex a
       | .app _ as => as.flatMap (lets k ex)
       | _ => []
