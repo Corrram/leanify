@@ -3484,6 +3484,20 @@ Let $H$ be a subgroup of a cyclic group. Let $G$ be a finite group. Then $H$ is 
 Let $H$ be a subgroup of a cyclic group. Let $K$ be a subgroup of a finite group. Then $H$ is cyclic and $K$ is finite.
 = Let $G$ be a cyclic group, and let $H$ be a subgroup of $G$. Let $L$ be a finite group, and let $K$ be a subgroup of $L$. Then $H$ is cyclic and $K$ is finite.
 
+Let $G$ be a group and let $H$ be a cyclic normal subgroup of $G$. Then every subgroup of $H$ is normal.
+! `normal` can be meant in $H$ or in $G$
+
+Let $G$ be a group and let $H$ be a cyclic normal subgroup of $G$. Then every subgroup of $H$ is normal in $G$.
+~ Let $G$ be a group and let $H$ be a cyclic normal subgroup of $G$. Then every subgroup of $H$ is normal in $H$.
+
+#vocab vectors
+
+Let $K\subseteq\mathbb{R}^n$ be compact. Then every closed subset of $K$ is compact.
+= Let $K\subseteq\mathbb{R}^n$ be compact. Then every closed subset $A$ of $\mathbb{R}^n$ with $A\subseteq K$ is compact.
+
+Let $K\subseteq\mathbb{R}^n$ be bounded. Then every closed subset of $K$ is compact.
+! `closed` can be meant in $K$ or in $\mathbb{R}^n$
+
 #vocab types
 
 Let $f$ be a real Schwartz function on the line. Then $f$ is Lebesgue integrable on the line.

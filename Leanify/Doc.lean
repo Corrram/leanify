@@ -5978,6 +5978,18 @@ def elementType (ty : Ty) : Option (Ty × Bool) :=
   | .fn t .prop => if single t then some (t, true) else none
   | t => if single t then some (t, false) else none
 
+/-- Whether the formula `ts` is the whole structure or line in which the objects of the type `ty` lie: `G` of `$x$ is central in $G$`. -/
+def isWhole (sc : Scope) (ty : Ty) (ts : List MTok) : M Bool := do
+  let some (t, isSet) := elementType ty | return false
+  if !t.bound && !isSet then return false
+  let some s := Math.parseFormula ts | return false
+  let st ← get
+  let r ← tryCatch (do
+    let (a, aty) ← Elab.term 100000 sc none s
+    pure (aty == .fn t .prop && (match a with | .lam _ .tt .tt => true | _ => false))) fun _ => pure false
+  set st
+  pure r
+
 /-- Words of nouns whose object does not lie in the set that they name: `an upper bound of $A$`. -/
 def outsideWords : List Codes := [w!"bound", w!"bounds", w!"supremum", w!"infimum", w!"limit", w!"cluster", w!"accumulation", w!"complement", w!"superset", w!"supersets", w!"superchain",
   w!"neighbourhood", w!"neighborhood", w!"neighbourhoods", w!"neighborhoods", w!"boundary", w!"exterior", w!"conjugate", w!"translate", w!"@the"]
@@ -6005,29 +6017,30 @@ def phraseOrigin (np : List Chunk) (outer : Scope) (ty : Ty) (later : Bool := fa
   let comp := complementOf front
   let ofReals : Bool := t == .real && words.contains w!"of"
   let named := comp.isSome || ofReals
-  if words.any Elab.vertexWords.contains && t == .real then return (some { words, isSet }, named)
+  let origin : Origin := { words, isSet, said := [((wordsOf np).intersperse [32]).flatten] }
+  if words.any Elab.vertexWords.contains && t == .real then return (some origin, named)
   if !isSet && t == .real then return (none, named)
   -- (`the set of all $n\in S$ with …`: a part of `S`)
   let setOf : Bool := words.take 3 == [w!"@the", w!"set", w!"of"]
-  if words.any outsideWords.contains && !setOf then return (some { words, isSet }, named)
+  if words.any outsideWords.contains && !setOf then return (some origin, named)
   let ofFormula : Option MT := (if later && t == .real && !ofReals then np else front).findSome? fun c => match c with
     | .m ts => (Grammar.nounMath ts).bind fun (vs, d) => if vs.length != 1 then none else some (match d with
       | .app (.id s) [x] => if s == w!"@subsets" || s == w!"@psubsets" then x else d
       | d => d)
     | _ => none
   for s in ofFormula.toList ++ (comp.bind Math.parseFormula).toList do
-    if ← isPart outer t s then return (some { words, isSet, inside := some s }, named)
-  pure (some { words, isSet }, named)
+    if ← isPart outer t s then return (some { origin with inside := some s }, named)
+  pure (some origin, named)
 
 /-- The set into which the noun phrase `np` puts its object, if it is not the whole line or structure: its formula, and what the text says of it. A noun phrase about a subject
-that names no set of its own (`$x$ is a central element`) is about an object where the text has put the subject. -/
-def partOf (np : List Chunk) (outer : Scope) (ty : Ty) (subject : Option Origin) : M (Option (Option MT × Elab.Around)) := do
+that names no set of its own (`$x$ is a central element`) is about an object where the text has put the subject, and that is the third entry. -/
+def partOf (np : List Chunk) (outer : Scope) (ty : Ty) (subject : Option Origin) : M (Option (Option MT × Elab.Around × Option Origin)) := do
   let some (t, _) := elementType ty | return none
   let (o, named) ← phraseOrigin np outer ty
   let st ← get
   match o.bind (Elab.aroundOf st t 8) with
-  | some a => pure (some ((o.bind (·.inside)), a))
-  | none => if named then pure none else pure (subject.bind fun s => (Elab.aroundOf st t 8 s).map fun a => (s.inside, a))
+  | some a => pure (some ((o.bind (·.inside)), a, none))
+  | none => if named then pure none else pure (subject.bind fun s => (Elab.aroundOf st t 8 s).map fun a => (s.inside, a, some s))
 
 /-- The finding about words `s` that are read of the whole structure `whole` only, said of `x` in the part `a`. `noun`: the words of the noun phrase. -/
 def partText (isSet : Bool) (whole x : Codes) (a : Elab.Around) (s noun : Codes) : Codes :=
@@ -6041,6 +6054,24 @@ def partText (isSet : Bool) (whole x : Codes) (a : Elab.Around) (s noun : Codes)
     | none => []
   w!"`" ++ s ++ w!"` can be meant in " ++ a.text ++ w!" or in " ++ m whole ++ w!", and only the meaning in " ++ m whole ++ w!" is read. For that one, write where the object lies as a condition (" ++
     Elab.withArticle phrase ++ [32] ++ m x ++ w!" of " ++ m whole ++ inside ++ w!"). For the other, introduce " ++ a.text ++ w!" as a structure of its own, or state the property in formulas"
+
+/-- The finding about the word `w` of an object of a substructure that the text says of the substructure too, where it is about the structure around it:
+`Let $H$ be a cyclic normal subgroup of $G$. Then every subgroup of $H$ is normal.` is meant in `G`, or in `H`. `none`: there is no such doubt. -/
+def inBothText (el : Ty) (o : Origin) (w : Codes) : M (Option Codes) := do
+  let st ← get
+  if !ofWholeWords.contains w || w == w!"of finite index" || !Elab.saidAround st o w then return none
+  let some (.id n) := o.inside | return none
+  let some around := Elab.originOf st n | return none
+  if !(around.words.any fun s => (w!"sub").isPrefixOf s && s != w!"subset" && s != w!"subsets") then return none
+  let whole ← match around.inside with
+    | some m => pure ((Elab.shortText 16 m).getD [])
+    | none => Elab.wholeName el
+  let name (x other : Codes) : Codes := if (Elab.shownLetter x).isEmpty then other else w!"$" ++ x ++ w!"$"
+  let part := name n w!"the substructure"
+  let whole := name whole w!"the structure around it"
+  let w := if w == w!"of index" then w!"of index $n$" else w
+  pure (some (w!"`" ++ w ++ w!"` can be meant in " ++ part ++ w!" or in " ++ whole ++ w!", as the text says it of " ++ part ++ w!" too: write `" ++
+    w ++ w!" in " ++ part ++ w!"` or `" ++ w ++ w!" in " ++ whole ++ w!"`"))
 
 /-- Whether a definition of the article speaks about all objects of a type that it binds: `$xg=gx$ for all $g\in G$`, not `$xy\in A$ for all $x,y\in A$`. -/
 def speaksOfWhole : Tm → Bool
@@ -6108,9 +6139,9 @@ def lettersOfSet (st : St) (sc : Scope) (x : Tm) : List Codes :=
   | .lam _ .tt b => go b
   | x => key 0 x
 
-/-- What the words `p` say of the subject `x` of a sentence, where the text has put it into a set (`Let $K$ be a subgroup of $H$.`): `t`, if the words say the same there, or what
-they say in the part, or a finding. -/
-def saidOfSubject (sc : Scope) (x : Tm × Ty) (field : Codes) (p : Phrase) (t : Tm) : M Tm := do
+/-- What the words `p` say of the subject `x` of a sentence, where the text has put it into a set (`Let $K$ be a subgroup of $H$.`): `t`, if the words say the same there or are
+said of that set too, or what they say in the part, or a finding. -/
+def subjectInPart (sc : Scope) (x : Tm × Ty) (field : Codes) (p : Phrase) (t : Tm) : M Tm := do
   let st ← get
   let ks := lettersOfSet st sc x.1
   let some k := ks.head? | return t
@@ -6122,7 +6153,7 @@ def saidOfSubject (sc : Scope) (x : Tm × Ty) (field : Codes) (p : Phrase) (t : 
     if isSet then
       let parts := ks.map (Elab.aroundLetter st el)
       let some a := (if parts.any (·.isNone) then none else parts.head?.bind fun y => y) | return t
-      if Elab.sameOnLine a w then return t
+      if Elab.sameOnLine a w || (ks.length == 1 && !a.vertices && (Elab.originOf st k).any (Elab.saidAround st · w)) then return t
       fail E.stop (Elab.aroundText true w!"\\mathbb{R}" (if ks.length == 1 then k else []) a w)
     if ((Elab.originOf st k).any fun o => !o.isSet && o.words.any Elab.vertexWords.contains) && !(w!"graph").isPrefixOf field then
       let shown := Elab.shownLetter k
@@ -6132,8 +6163,9 @@ def saidOfSubject (sc : Scope) (x : Tm × Ty) (field : Codes) (p : Phrase) (t : 
   if ks.length != 1 then return t
   let some o := Elab.originOf st k | return t
   let some a := Elab.aroundOf st el 8 o | return t
+  if let some e := (← inBothText el o w) then fail E.stop e
   if !el.bound && !(isSet && (Elab.sameTopology a w).isSome) then return t
-  if sameInPart a isSet (Notation.hasSlots p) w then return t
+  if sameInPart a isSet (Notation.hasSlots p) w || (isSet && !a.own && Elab.saidAround st o w) then return t
   if let some s := o.inside then
     if isSet && ofWholeWords.contains w then
       let (b, _) ← Elab.term 100000 sc none s
@@ -6142,7 +6174,18 @@ def saidOfSubject (sc : Scope) (x : Tm × Ty) (field : Codes) (p : Phrase) (t : 
       if r != said then return r
   let whole ← Elab.wholeName el
   if (Elab.sameTopology a w).isSome && isSet then fail E.stop (Elab.aroundText false whole k a w)
+  -- (`$a$ is maximal`, of an element `a` of `A`)
+  if !isSet && (w == w!"maximal" || w == w!"minimal") then
+    if let some y := a.formula then
+      let phrase (s : Codes) : Codes := w!"`a " ++ w ++ w!" element of $" ++ s ++ w!"$`"
+      fail E.stop (w!"`" ++ w ++ w!"` can be meant in " ++ a.text ++ w!" or in $" ++ whole ++ w!"$: write " ++ phrase y ++ w!" or " ++ phrase whole)
   fail E.stop (partText isSet whole k a w (if isSet then w!"subset" else w!"element"))
+
+/-- `subjectInPart`, with a note for the sets that the text puts into the subject (`Elab.saidAround`). -/
+def saidOfSubject (sc : Scope) (x : Tm × Ty) (field : Codes) (p : Phrase) (t : Tm) : M Tm := do
+  let r ← subjectInPart sc x field p t
+  if let .loc i := x.1 then Elab.noteSaid (((sc[i]?).map fun (q : Codes × Ty) => q.1).getD []) (Elab.saidWords p)
+  pure r
 
 /-- The noun of an object of a whole structure (`generating set of $G$`, `metric on $X$`) says of its complement that it is everything (the condition `t` states it). Of a part of a
 structure that is never meant: the place of the part among the variables around the object, or `some none` for a part without a letter. -/
@@ -6967,9 +7010,14 @@ def nounPhrase1Core (np : List Chunk) (outer : Scope := []) : M BindInfo := do
   -- (`a closed interval $I\subseteq(0,1)$` has its ends, wherever it lies)
   let interval : Bool := (wordsOf (np.takeWhile fun ch => match ch with | .w w => w != w!"of" && w != w!"in" | _ => true)).any
     [w!"interval", w!"intervals", w!"subinterval", w!"subintervals"].contains
-  let inPart (p : Phrase) (t : Tm) : M Tm := match part with
-    | some (s, a) => if interval && [w!"open", w!"closed"].contains (Elab.saidWords p) then pure t else saidInPart ([([], ty)] ++ (if outer.isEmpty then [] else [([], ty)]) ++ outer) ty ((npOwn np).headD []) (nounText np) s a p t
-    | none => pure t
+  let inPart (p : Phrase) (t : Tm) : M Tm := do
+    let some (s, a, subj) := part | return t
+    let w := Elab.saidWords p
+    if interval && [w!"open", w!"closed"].contains w then return t
+    -- (`Then $B$ is a strong antichain.`, of a subset `B` of a strong antichain `A` in `X`)
+    let st ← get
+    if (elementType ty).any (·.2) && !a.own && !a.vertices && subj.any (Elab.saidAround st · (withoutSetNoun w)) then return t
+    saidInPart ([([], ty)] ++ (if outer.isEmpty then [] else [([], ty)]) ++ outer) ty ((npOwn np).headD []) (nounText np) s a p t
   -- (`a generating set of $H$` with a subgroup `H` of `G`: the vocabulary has the noun for the whole structure only)
   if let some i := preds.findSome? asksWhole then
     let sc : Scope := (if outer.isEmpty then [] else [([], ty)]) ++ outer
@@ -7062,7 +7110,7 @@ def nounPhrase1Core (np : List Chunk) (outer : Scope := []) : M BindInfo := do
     -- (with the variables of its result that the notion was defined with: those of the scope
     -- of the noun phrase, one binder further out than its own variable)
     let nm : List Codes := ((st.notions.find? (·.2 == i)).map (·.1)).getD []
-    if let some (_, a) := part then
+    if let some (_, a, _) := part then
       if let some (el, isSet) := elementType ty then
         if a.own && el.bound && (st.values[i]?).any speaksOfWhole then
           fail E.stop (partText isSet (← Elab.wholeName el) ((npOwn np).headD []) a ((nm.intersperse [32]).flatten) (nounText np))
@@ -8668,12 +8716,21 @@ def nounPhraseOf (np : List Chunk) (outer : Scope := []) : M BindInfo := do
       fail E.finding w!"the ends of the morphism are not objects of the category that the sentence names after `in`"
   | _ => do set st0; nounPhraseWith np outer
 
-/-- `nounPhraseOf`, with a note of where the phrase puts its object (`St.origins`). -/
+/-- Notes where the noun phrase `np` puts its object `b` (`St.origins`); of `a sequence $(A_n)$ of subsets of $[0,1]$`, where it puts each of the sets. -/
+def notePhrase (np : List Chunk) (outer : Scope) (b : BindInfo) : M Unit := do
+  Elab.noteOrigin [b.name] (← phraseOrigin np outer (match b.ty with | .fn .real (.fn t .prop) => .fn t .prop | t => t) true).1
+
+/-- `nounPhraseOf`, with a note of where the phrase puts its object. -/
 def nounPhrase (np : List Chunk) (outer : Scope := []) : M BindInfo := do
   let b ← nounPhraseOf np outer
-  if !b.name.isEmpty then
-    -- (`a sequence $(A_n)$ of subsets of $[0,1]$`: each of its sets)
-    Elab.noteOrigin [b.name] (← phraseOrigin np outer (match b.ty with | .fn .real (.fn t .prop) => .fn t .prop | t => t) true).1
+  if !b.name.isEmpty then notePhrase np outer b
+  pure b
+
+/-- The object `b` of the noun phrase `np` with a name, which the scope needs: `every subgroup of $G$` gives none. -/
+def namedObject (np : List Chunk) (outer : Scope) (b : BindInfo) : M BindInfo := do
+  if !b.name.isEmpty then return b
+  let b := { b with name := w!"\\everyobj" }
+  notePhrase np outer b
   pure b
 
 /-- The noun phrase of the object in `$A$ contains a unit`, which the grammar reads as `unit of $A$` with a mark at its end, and whether it is another one now. A notion of the
@@ -17956,6 +18013,15 @@ def vocabPredicate (sc : Scope) (x : Tm × Ty) (cs : List Chunk) (s : Option MT 
     | some o, some (t, _) => t.bound && (Elab.aroundOf stS t 8 o).isSome
     | _, _ => false
   modify fun st => { st with subjPart := subjOrigin }
+  -- (`$K$ is a normal subgroup`, of a subgroup `K` of a normal subgroup `H` of `G`)
+  if let (some o, some (t, true)) := (subjOrigin, elementType x.2) then
+    let alone : Bool := cs.all fun c => match c with
+      | .w w => ![w!"in", w!"of", w!"by", w!"with", w!"to", w!"from", w!"over", w!"that", w!"than"].contains w
+      | .p 45 => true
+      | _ => false
+    if alone then
+      if let some w := [w!"normal", w!"maximal"].find? (Elab.hasWords ((wordsOf cs).intersperse [32]).flatten) then
+        if let some e := (← inBothText t o w) then fail E.stop e
   -- (a modifier of the subject's type with exactly these words is meant, not a noun with
   -- modifiers before it: `$h$ is a subadditive sequence`)
   let exactly (p : Phrase) : Bool := match matchPhrase p cs with | some (none, []) => true | _ => false
@@ -17987,6 +18053,8 @@ def vocabPredicate (sc : Scope) (x : Tm × Ty) (cs : List Chunk) (s : Option MT 
   let np := np.map fun b => if sc.isEmpty then b else { b with pred := b.pred.map (lowerBy 1) }
   -- (a noun of another type: the words may be modifiers of the subject, below)
   let np := np.filter (·.ty == x.2)
+  if np.isSome then
+    if let .loc i := x.1 then Elab.noteSaid (((sc[i]?).map fun (q : Codes × Ty) => q.1).getD []) (((wordsOf cs).intersperse [32]).flatten)
   -- a notion with its arguments: `$X$ is the Poisson distribution with mean $\lambda$`
   let notion ← if np.isSome then pure none else do
     let cands := V.notions.filterMap fun n => (Notation.matchSlots n.name cs []).map fun a => ((n, a), [])
@@ -18153,6 +18221,10 @@ def vocabPredicate (sc : Scope) (x : Tm × Ty) (cs : List Chunk) (s : Option MT 
             else adjs f r (Notation.betaApply m.pred [d, x.1] :: acc)
           else
           let said := if Notation.hasSlots m.phrase then Notation.betaApply m.pred (ts ++ [x.1]) else Tm.app m.pred x.1
+          -- (`$x$ is central in $G$`, `$A$ is closed in $\mathbb{R}$`: the words of the whole structure, wherever `x` lies in it)
+          if let .w i :: .m g :: rest := r then
+            if i == w!"in" && !Notation.hasSlots m.phrase then
+              if ← isWhole sc x.2 g then return ← adjs f rest (said :: acc)
           adjs f r ((← saidOfSubject sc x m.field m.phrase said) :: acc)
         | none => do
           lacksClass cs (some x.2) []
@@ -19941,8 +20013,7 @@ def clauseTm (c : SentCtx) (sc : Scope) (onVar : Option BindInfo) (lastRhs : Opt
     let b ← match ← kindPhrase? np true sc with
       | some b => pure b
       | none => phraseObject np sc []
-    -- (`every subgroup of $G$`: the object has no name, but the scope needs one)
-    let b := if b.name.isEmpty then { b with name := w!"\\everyobj" } else b
+    let b ← namedObject np sc b
     if let some ts := complementOf np then
       modify fun st => { st with complements := Elab.putEntry (st.curEnv, b.name, ts) st.complements }
     let st1 ← get
@@ -19958,14 +20029,14 @@ def clauseTm (c : SentCtx) (sc : Scope) (onVar : Option BindInfo) (lastRhs : Opt
       set st1
       tryCatch (names.mapM fun nm =>
           tryCatch (vocabPredicate ((b.name, b.ty) :: sc) x (nameChunks nm)) fun e' => do
+            if e'.isFinal then throw e'
             match ← kindProperty x nm with
             | some p => pure p
             | none => throw e')
-        fun _ => throw e
+        fun e' => throw (if e'.isFinal then e' else e)
     pure (wrap [b] (if disj then disjAll ps else conjAll ps))
   | .everyMod np md => do
-    let b ← phraseObject np sc ((mathsOf md).filterMap Math.parseFormula)
-    let b := if b.name.isEmpty then { b with name := w!"\\everyobj" } else b
+    let b ← namedObject np sc (← phraseObject np sc ((mathsOf md).filterMap Math.parseFormula))
     if let some ts := complementOf np then
       modify fun st => { st with complements := Elab.putEntry (st.curEnv, b.name, ts) st.complements }
     let p ← vocabPredicate ((b.name, b.ty) :: sc) (.loc 0, b.ty) md
