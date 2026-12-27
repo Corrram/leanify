@@ -5241,6 +5241,19 @@ def probTerm (T : Scope → PF → MT → M (Tm × Ty)) : Nat → Scope → PF �
       return none
     | _ => return none
 
+/-- The letters that stand alone in the terms of sums, products and quotients: `x` in `2x+1`, not in `x_1` or `f(x)`. -/
+def aloneIn : Nat → MT → List Codes
+  | f + 1, m => match m with
+    | .id n => [n]
+    | .add x y => aloneIn f x ++ aloneIn f y
+    | .minus x y => aloneIn f x ++ aloneIn f y
+    | .mul x y => aloneIn f x ++ aloneIn f y
+    | .div x y => aloneIn f x ++ aloneIn f y
+    | .frac x y => aloneIn f x ++ aloneIn f y
+    | .neg x => aloneIn f x
+    | _ => []
+  | 0, _ => []
+
 /-- The notation of a product of two types that the scope has bound (`productIn`), read by
 `T`: `$A\times B$` of two sets, or of the types themselves, as the set of the pairs with
 the first component in `A` and the second in `B`; `$(a,b)$` as the pair; `$p_1$`, `$p_2$` of
@@ -5325,15 +5338,18 @@ def productTerm (T : Scope → PF → MT → M (Tm × Ty)) (sc : Scope) (pf : PF
           fail E.finding w!"braces around one number are the set with this element ($\\{a\\}$), and here they are compared with a number: write parentheses where they only group the term, and a name of its own for the fractional part ($\\operatorname{frac}(a)$)"
         else
           fail E.finding w!"an equation between braces around one number ($\\{a\\}=\\{b\\}$) can be one of sets with one element or one of fractional parts: write $a=b$ for the sets, and a name of its own for the fractional part ($\\operatorname{frac}(a)$)"
-    -- (`$(a_n)<(b_n)$`, `$a>0$` of a sequence `(a_n)`: a sequence is no function on the line)
+    -- (`$(a_n)<(b_n)$`, `$a>0$`, `$2a\le1$` of a sequence `(a_n)`: a sequence is no function on the line. Nor is a list `x_1,\ldots,x_n`)
     if rs.any fun r => [Rel.lt, .le, .gt, .ge].contains r.1 then
       let st ← get
       for s in x :: rs.map (·.2) do
-        if let .id k := s then
+        for k in aloneIn 32 s do
           -- (not where a number has the same letter, `$x_n\to x$`: the letter alone is the number)
           if (st.infSeqs.any fun (e, a) => a == k && (e == st.curEnv || st.curProved == some e)) && (lookupLocalTy (· == .real) sc k).isNone &&
               !(← definedBeside sc k) && (match lookupLocal sc k with | some (_, .fn _ _) => true | _ => false) then
             fail E.finding (w!"$" ++ k ++ w!"$ is a sequence: write the relation of its terms ($" ++ k ++ w!"_n>0$ for all $n$)")
+          if (st.seqs.any fun (y, _, _) => y == k) && (match lookupLocal sc k with | some (_, .fn .real .real) => true | _ => false) then
+            fail E.finding (w!"$" ++ k ++ w!"$ alone is no number here: it is the letter of the list $" ++ k ++ w!"_1," ++ k ++ w!"_2,\\ldots$. Write the relation of its terms ($" ++
+              k ++ w!"_i>0$ for all $i$), or use another letter for the number")
   | _ => pure ()
   match m with
   | .app (.id h) [_] =>

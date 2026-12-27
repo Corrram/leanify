@@ -2182,6 +2182,93 @@ Let $x\in[8,9]$. Suppose that $x$ and $y$ are real numbers. Then $x+y>y+7$.
 If $n>2$ is an integer, then $n^2>4$. If $m$ and $n$ are integers and $n<9$, then $m+n<m+9$.
 = If $n>2$ is an integer, then $n^2>4$. For all integers $m$ and $n$ with $n<9$ we have $m+n<m+9$.
 
+# Letters that several sentences share
+
+Let $x$ be a real number. Suppose that $x>1$. Then $x>0$. For every real number $x$ we have $x^2\ge0$.
+= Let $x$ be a real number. Suppose that $x>1$. Then $x>0$. For every real number $y$ we have $y^2\ge0$.
+
+Let $x$ and $y$ be real numbers. Suppose that $x<y$. Then $x<y+1$. For every real number $x$ we have $x+y=y+x$.
+= Let $x$ and $y$ be real numbers. Suppose that $x<y$. Then $x<y+1$. For every real number $z$ we have $z+y=y+z$.
+
+Let $x$ be a real number. Suppose that $x>1$. Then $x>0$. For every real number $x$ we have $x^2\ge0$. Then $x>-1$.
+! so that $x$ may be either here
+
+Let $n$ be an integer. Let $k$ be an integer with $n=2k$. Then $n$ is even. Let $k$ be an integer with $n=3k$. Then $n$ is divisible by $3$.
+= \begin{theorem} Let $n$ be an integer. Let $k$ be an integer with $n=2k$. Then $n$ is even. \end{theorem}
+\begin{theorem} Let $n$ be an integer. Let $k$ be an integer with $n=3k$. Then $n$ is divisible by $3$. \end{theorem}
+
+Let $a>0$. Let $x\in[0,a]$. Then $x\le a$. Let $x\in[-1,a+1]$. Then $x\le a+1$.
+= \begin{theorem} Let $a>0$. Let $x\in[0,a]$. Then $x\le a$. \end{theorem}
+\begin{theorem} Let $a>0$. Let $x\in[-1,a+1]$. Then $x\le a+1$. \end{theorem}
+
+\begin{theorem} Let $x$ be a real number. \begin{enumerate} \item Suppose that $x>1$. Then $x>0$. \item Suppose that $x<-1$. Then $x<0$. \end{enumerate} \end{theorem}
+= \begin{theorem} Let $x$ be a real number. If $x>1$, then $x>0$. If $x<-1$, then $x<0$. \end{theorem}
+
+\begin{theorem} Let $x$ be a real number. \begin{enumerate} \item Let $y>0$. Then $x<x+y$. \item Let $y<0$. Then $x+y<x$. \end{enumerate} \end{theorem}
+= \begin{theorem} Let $x$ be a real number. For every $y>0$ we have $x<x+y$. For every $y<0$ we have $x+y<x$. \end{theorem}
+
+\begin{theorem} Let $x$ be a real number. \begin{enumerate} \item\label{first} If $x>1$, then $x^2>1$. \item[(b)] \label{second} If $x<-1$, then $x^2>1$. \end{enumerate} \end{theorem}
+= \begin{theorem} Let $x$ be a real number. If $x>1$, then $x^2>1$. If $x<-1$, then $x^2>1$. \end{theorem}
+
+\begin{theorem} Let $x$ be a real number. \begin{enumerate} \item Let $y$ be a real number with $y>x$. Then $y+1>x$. \item Then $y>x-1$. \end{enumerate} \end{theorem}
+! what an item introduces holds in that item alone
+
+Let $a$ and $b$ be real numbers. If $a<b$ and $c>0$, then $a<b+c$. Moreover, $a+b<a+b+c$.
+= Let $a$ and $b$ be real numbers. For every $c>0$ with $a<b$ we have $a<b+c$. For every $c>0$ we have $a+b<a+b+c$.
+
+Let $(a_n)$ be a sequence of real numbers. Let $a_0\le1$. Then $a_0\le2$.
+= Let $(a_n)$ be a sequence of real numbers. Suppose that $a_0\le1$. Then $a_0\le2$.
+
+Let $(a_n)$ be a sequence of real numbers such that $a_{n+1}\le a_n$ for all $n\ge0$, and let $a_0\le1$. Then $a_1\le1$.
+= Let $(a_n)$ be a sequence of real numbers such that $a_{n+1}\le a_n$ for all $n\ge0$. Suppose that $a_0\le1$. Then $a_1\le1$.
+
+Let $x>0$. Let $(x_n)$ be a sequence of real numbers with $x_n\to x$. Then $x_n^2\to x^2$.
+= Let $c>0$. Let $(x_n)$ be a sequence of real numbers with $x_n\to c$. Then $x_n^2\to c^2$.
+
+Let $x$ be a positive real number. Let $x_1,\ldots,x_n$ be real numbers with $x_i\le x$ for all $i$. Then $x_1\le x$.
+! alone is no number here
+
+Let $(a_n)$ be a sequence of real numbers. Then $2a\le1$.
+! $a$ is a sequence: write the relation of its terms
+
+\begin{theorem} Let $x>1$. Then $x>0$. \end{theorem}
+Let $n$ be an integer. Suppose that $n\ge3$.
+\begin{theorem} Then $n\ge2$. \end{theorem}
+= \begin{theorem} Let $x>1$. Then $x>0$. \end{theorem}
+\begin{theorem} Let $n$ be an integer. Suppose that $n\ge3$. Then $n\ge2$. \end{theorem}
+
+\begin{theorem} Let $x>1$. Then $x>0$. \end{theorem}
+Let $n$ be an integer. We may assume that $n\ge3$.
+\begin{theorem} Then $n\ge2$. \end{theorem}
+! say whether it holds in this result
+
+\begin{theorem} Let $x>1$. Then $x>0$. \end{theorem}
+Let $a$ be a positive real number. Let $b$ be a real number with $b>a$.
+\begin{theorem} Then $b>0$. \end{theorem}
+Now let $a$ be a negative real number.
+\begin{theorem} Then $a<1$. \end{theorem}
+= \begin{theorem} Let $x>1$. Then $x>0$. \end{theorem}
+\begin{theorem} Let $a$ be a positive real number. Let $b$ be a real number with $b>a$. Then $b>0$. \end{theorem}
+\begin{theorem} Let $a$ be a negative real number. Then $a<1$. \end{theorem}
+
+\begin{theorem} Let $x>1$. Then $x>0$. \end{theorem}
+Let $a$ be a positive real number. Let $b$ be a real number with $b>a$.
+\begin{theorem} Then $b>0$. \end{theorem}
+Now let $a$ be a negative real number.
+\begin{theorem} Then $a+b>0$. \end{theorem}
+! was described with the
+
+\begin{theorem} Let $x>1$. Then $x>0$. \end{theorem}
+Let $a$ be a positive real number.
+\begin{theorem} For every $a>1$ we have $a^2>a$. \end{theorem}
+= \begin{theorem} Let $x>1$. Then $x>0$. \end{theorem}
+\begin{theorem} For every $c>1$ we have $c^2>c$. \end{theorem}
+
+\begin{theorem} Let $x$ be a real number. Then $x^2+1>0$. \end{theorem}
+\begin{proof} Let $x\ge0$. Then $x^2\ge0$. Let $x<0$. Then $-x>0$. \end{proof}
+= \begin{theorem} Let $x$ be a real number. Then $x^2+1>0$. \end{theorem}
+\begin{proof} Suppose that $x\ge0$. Then $x^2\ge0$. Suppose now that $x<0$. Then $-x>0$. \end{proof}
+
 # Objects without a letter
 
 If an integer is even, then its square is even. Moreover, $n^2\ge0$.

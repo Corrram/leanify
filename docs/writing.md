@@ -12433,10 +12433,14 @@ The last two rows hold in the same way for a letter that an earlier sentence of 
 
 In the running text, a later `Let` about a letter takes the place of the earlier one. What the text
 has described with the earlier letter ends with it. After `Let $a$ be a positive real number. Let
-$b$ be a real number with $b>a$.` and a result, the sentence `Now let $a$ be a negative real
-number.` introduces a new `a`, and a later result that uses `b` is refused, because `b` was
-described with the earlier `a`. The same holds in a result that introduces the `a` of the text again:
-say there what `b` is, or use another letter.
+$b$ be a real number with $b>a$.`, the sentence `Now let $a$ be a negative real number.` introduces a
+new `a`, and a later result that uses `b` is refused, because `b` was described with the earlier `a`.
+The same holds in a result that introduces the `a` of the text again: say there what `b` is, or use
+another letter. Bounds alone (`Let $a>2$.`) are a condition on an `a` with which the text has
+described another letter, if no result stands between the two sentences.
+
+`In this example, let $a$ be a real number.` (`subsection`, `remark`, `proof`, …) does not say whether
+it holds in a later result. A result that uses the `a` without introducing it is refused.
 
 A `Let` of the running text does not add to an earlier one, so `Let $X$ be compact.` is refused there.
 Say it all in one sentence (`Let $X$ be a compact topological space.`), or write an assumption (`We
@@ -12545,6 +12549,17 @@ $a_0\le1$.` and `…, and let $a_0=1$.` state a condition on the sequence: `Supp
 So it is with the terms of a list (`$x_1$` and `$x_n$` after `Let $x_1,\ldots,x_n$ be real numbers.`), and
 with `$a_k$` where `k` is in force. `Let $x_n\in[0,1]$.` is refused: write `Suppose that $x_n\in[0,1]$.` A
 name that is no term introduces a letter: `$a_0$` beside `$(a_n)_{n\ge1}$`, or `Let $a_0$ be a real number.`
+
+**A number and a sequence with one letter.** In `Let $x>0$. Let $(x_n)$ be a sequence of real numbers
+with $x_n\to x$.`, the number `x` and the sequence `(x_n)` are two objects. The second sentence
+introduces the sequence, and `$x>0$` still holds. In the same way, `For every real number $x$ we have …`
+introduces a new number: what was assumed of the older number ends for this sentence, and what was
+assumed of the sequence (`$x_n>0$ for all $n$`) does not.
+
+A list `$x_1,\ldots,x_n$` has no number `$x$` beside it. In a comparison, `$x$` alone is refused, and so are
+`$2x\le1$` of a list and `$2a\le1$` of a sequence without a number `$a$`: write the relation of the terms
+(`$x_i\ge0$ for all $i$`), or use another letter for the number (`Let $c>0$. Let $x_1,\ldots,x_n$ be real
+numbers with $x_i\le c$ for all $i$.`).
 
 **A letter that is defined again.** After `Let $a$ and $b$ be real numbers.`, the sentence `Let
 $a=2b$.` (`set`, `put`, `take`) is the condition `Suppose that $a=2b$.` For an object that is no
