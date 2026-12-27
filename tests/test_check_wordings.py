@@ -11,7 +11,7 @@ from unittest.mock import patch
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
 import check_wordings
-from wordings import checker, readings
+from wordings import checker, descriptions, readings, words
 
 
 def report(outcome="compiled"):
@@ -54,6 +54,30 @@ class WordingTests(unittest.TestCase):
         self.assertIn("stopped", digests[1]["broken"])
         invoke.side_effect = subprocess.TimeoutExpired("leanify", 1, output=record("0.tex", report()))
         self.assertEqual([bool(d["broken"]) for d in checker.run("leanify", ["a", "b"], jobs=1)], [False, True])
+
+    def test_a_set_behind_and_in_front_of_its_letters(self):
+        number, sets = r"\forall y\in \mathbb{Z}\text{ with }0<y,\ ", r"\forall x\in \mathbb{R}\to \mathrm{Prop}\text{ with }"
+        behind = number + sets + r"(\forall z\in \mathbb{R},\ x(z)\Leftrightarrow z\in \mathbb{Z}\land y<z),\ x(4)"
+        front = sets + r"(\forall z\in \mathbb{R}\text{ with }x(z),\ z\in \mathbb{Z}),\ " + number
+        front += r"(\forall z\in \mathbb{Z},\ x(z)\Leftrightarrow y<z)\Rightarrow x(4)"
+        found = [descriptions.in_front([descriptions.parsed(text)], "S") for text in (behind, front, front.replace("y<z", "y<z+1"))]
+        self.assertEqual(found[0], found[1])
+        self.assertTrue(found[0][0])
+        self.assertNotEqual(found[1], found[2])
+
+    def test_words_without_an_effect(self):
+        text = "Let $b$ be an integer, and let $c$ be a real number. Then every element $x$ of $A$ is positive and $c$ equals $3$."
+        parts = words.TOKEN.findall(text)
+        self.assertEqual([p for p in parts if words.once(text, p)], ["$b$", "$x$", "$A$"])
+        claim = " Then every element $x$ of $A$ is positive and $c$ equals $3$."
+        shorter = lambda text, word: list(words.shorter(text, words.TOKEN.findall(text).index(word)))
+        self.assertEqual(shorter(text, "integer"), [claim.strip(), "Let $c$ be a real number." + claim])
+        self.assertEqual(shorter(text, "real"), [claim.strip(), "Let $b$ be an integer." + claim])
+        self.assertEqual(shorter(text, "positive"), ["Let $b$ be an integer, and let $c$ be a real number."])
+        three = "Let $a$ be odd, let $b$ be even and let $c$ be a prime. For $n=1$, we have $c>a$."
+        self.assertEqual(shorter(three, "prime")[1], "Let $a$ be odd, let $b$ be even. For $n=1$, we have $c>a$.")
+        self.assertEqual(shorter("Let $x>0$. " + three, "odd")[1], "Let $x>0$. Let $b$ be even and let $c$ be a prime. For $n=1$, we have $c>a$.")
+        self.assertEqual(shorter(three, "$n=1$")[1], "Let $a$ be odd, let $b$ be even and let $c$ be a prime. We have $c>a$.")
 
     def test_statements_that_are_always_true_are_skipped(self):
         less, always = r"\forall x\in \mathbb{R},\ x<1", r"\forall x\in \mathbb{R}\text{ with }0<x,\ 0<x\lor x<1"
