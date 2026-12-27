@@ -5409,6 +5409,23 @@ Let $n$ be an integer. If $n$ is a multiple of $4$ or $6$, then $n^2$ is a multi
 Let $a$, $b$ and $c$ be real numbers. Suppose that $a$ is less than $b$ or $c$. Then $a<|b|+|c|$.
 = Let $a$, $b$ and $c$ be real numbers. Suppose that $a<b$ or $a<c$. Then $a<|b|+|c|$.
 
+# What the text says of an integer stands with a later letter, or in an assumption
+
+If $p$ is a prime and $a$ is an integer, then $a^p\equiv a\pmod p$.
+= If $p$ is prime and $a$ is an integer, then $a^p\equiv a\pmod p$.
+
+If $d$ divides $a$ and $d$ divides $b$, then $a+b$ is a multiple of $d$.
+= If $d\mid a$ and $d\mid b$, then $a+b$ is a multiple of $d$.
+
+If $a$ is a multiple of $b$ and $b$ is a multiple of $c$, then $a$ is a multiple of $c$.
+~ If $a$ is a multiple of $b$, then $a$ is a multiple of $c$.
+
+Let $p$ and $a$ be real numbers. Suppose that $p$ is an integer. Then $2p$ is a multiple of $p$.
+= Let $p$ and $a$ be real numbers. Suppose that $p\in\mathbb{Z}$. Then $2p$ is a multiple of $p$.
+
+If $p>1$ and $a$ is an integer, then $ap$ is a multiple of $p$.
+! $p$ is introduced as a real number
+
 # An implication behind a list, a range behind the second of two statements, and `with` between two statements
 
 Let $x$ and $y$ be real numbers. Then $x>0$, $y>0$ implies $xy>0$.
