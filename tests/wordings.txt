@@ -572,6 +572,91 @@ Let $n$ be a positive integer. If $n$ has a divisor $d$ and $d>1$, then $n>1$.
 Let $n$ be a positive integer. Suppose that $n$ has a divisor $d$. Suppose that $d>1$. Then $n>1$.
 ! d is not defined outside the phrase
 
+There is a real number $c>0$ with $c^2=2$. If $y>c$, then $y^2>2$.
+! an earlier sentence says that there is such an object
+
+There is a real number $c>0$ with $c^2=2$. We have $y^2>2$ for all $y>c$.
+! an earlier sentence says that there is such an object
+
+There is a real number $c>0$ with $c^2=2$. Suppose that $c>1$. Then $c^2>1$.
+! an earlier sentence says that there is such an object
+
+There is a real number $c>0$ with $c^2=2$. For $c>1$ we have $c^2>1$.
+! an earlier sentence says that there is such an object
+
+Let $n$ be an even integer. There is an integer $k$ with $n=2k$. If $k$ is odd, then $n^2$ is even.
+! an earlier sentence says that there is such an object
+
+Let $n$ be an even integer. There is an integer $k$ with $n=2k$. Let $m$ be an integer with $m>k$. Then $2m>n$.
+! an earlier sentence says that there is such an object
+
+Let $n$ be an even integer. There is an integer $k$ with $n=2k$. Let $d$ be a divisor of $k$. Then $d$ divides $n$.
+! an earlier sentence says that there is such an object
+
+Let $(a_n)$ be a sequence of real numbers. Suppose that $a_k\le0$ for some integer $k\ge1$. Then $a_{k+1}\le0$.
+! nothing says for which $k$ the statement about $a_k$ holds
+
+Let $(a_n)$ be a sequence with limit $1$. There is an $N\in\mathbb{N}$ such that $a_n>0$ for all $n\ge N$. Let $n\ge N$. Then $a_n>0$.
+! an earlier sentence says that there is such an object
+
+There is a real number $c>0$ with $c^2=2$. Let $c>0$ be a real number with $c^2=2$. If $y>c$, then $y^2>2$.
+= There is a real number $c>0$ with $c^2=2$. Let $b>0$ be a real number with $b^2=2$. If $y>b$, then $y^2>2$.
+
+There is a real number $c>0$ with $c^2=2$. Let $c>0$ be such that $c^2=2$. If $y>c$, then $y^2>2$.
+= There is a real number $c>0$ with $c^2=2$. Let $b>0$ be a real number with $b^2=2$. If $y>b$, then $y^2>2$.
+
+There is an integer $k$ with $k^2=4$. For all integers $k$ we have $k^2\ge0$.
+= There is an integer $k$ with $k^2=4$. For all integers $m$ we have $m^2\ge0$.
+
+There is an integer $k$ with $k^2=4$. For all $k\ge1$ we have $k^2\ge1$.
+= There is an integer $k$ with $k^2=4$. For all integers $m\ge1$ we have $m^2\ge1$.
+
+There is an integer $k$ with $k^2=4$. If $k$ is an odd integer, then $k^2$ is odd.
+= There is an integer $k$ with $k^2=4$. If $m$ is an odd integer, then $m^2$ is odd.
+
+There is a real number $c>0$ with $c^2=2$. There is a real number $c<0$ with $c^2=2$.
+= There is a real number $c>0$ with $c^2=2$. There is a real number $b<0$ with $b^2=2$.
+
+Let $A$ be the wibble of the plane.
+\begin{theorem}Suppose that $A>0$. Then $A^2>0$.\end{theorem}
+! A is not defined
+
+Let $A$ be the wibble of the plane.
+\begin{theorem}Suppose that $0<A<1$. Then $A^2<1$.\end{theorem}
+! A is not defined
+
+Let $A$ be the wibble of the plane.
+\begin{theorem}Suppose that $A\in[0,1]$. Then $A^2\le1$.\end{theorem}
+! A is not defined
+
+Let $A$ be the wibble of the plane.
+\begin{theorem}For $A>1$ we have $A^2>1$.\end{theorem}
+! A is not defined
+
+Let $A$ be the wibble of the plane.
+\begin{theorem}We have $A^2>0$ for $A>0$.\end{theorem}
+! A is not defined
+
+Let $x$ be a positive real number, which is fixed for the rest of this note.
+\begin{theorem}Let $x<1$. Then $x^2<1$.\end{theorem}
+! x is not defined
+
+Let $p$ be a prime number, which is fixed for the rest of this note.
+\begin{theorem}Assume that $p$ is odd. Then $p^2$ is odd.\end{theorem}
+! p is not defined
+
+Let $A$ and $B$ be the wibbles of the plane.
+\begin{theorem}Suppose that $A,B>0$. Then $AB=BA$.\end{theorem}
+! A is not defined
+
+Let $n$ be a positive integer. Let $K_1$ be the number of wibbles of $n$. If $K_1>1$, then $K_1\ge2$.
+! K_1 is not defined
+
+Let $(x_n)$ be a sequence of real numbers.
+\begin{theorem}Let $x>1$. Then $x^2>1$ for all $x>0$.\end{theorem}
+= Let $(x_n)$ be a sequence of real numbers.
+\begin{theorem}For all $y>0$ we have $y^2>1$.\end{theorem}
+
 Let $m$ be an integer. If there are exactly two integers $k>m$, then $k$ is even.
 ! k is not defined outside the phrase
 
@@ -6873,7 +6958,7 @@ If $d$ divides $a$ and $d$ divides $b$, then $a+b$ is a multiple of $d$.
 = If $d\mid a$ and $d\mid b$, then $a+b$ is a multiple of $d$.
 
 If $a$ is a multiple of $b$ and $b$ is a multiple of $c$, then $a$ is a multiple of $c$.
-~ If $a$ is a multiple of $b$, then $a$ is a multiple of $c$.
+~ If $a$ is a multiple of $b$ and $b$ is a multiple of $c$, then $c$ is a multiple of $a$.
 
 Let $p$ and $a$ be real numbers. Suppose that $p$ is an integer. Then $2p$ is a multiple of $p$.
 = Let $p$ and $a$ be real numbers. Suppose that $p\in\mathbb{Z}$. Then $2p$ is a multiple of $p$.
@@ -7061,6 +7146,54 @@ For all $x$, $2x$ is a multiple of $x$.
 Let $f\colon[0,\infty)\to\mathbb{R}$ be a function. Let $m(t)=f(t)+1$ for $t\ge0$. Then $m(t)\ge f(t)$ for all $t$.
 = Let $f\colon[0,\infty)\to\mathbb{R}$ be a function. Let $m(t)=f(t)+1$ for $t\ge0$. Then $m(t)\ge f(t)$ for all $t\ge0$.
 
+# A pair of letters in another alphabet is a pair or an interval
+
+Let $D(\mathcal{C},\eta)=(\mathcal{C},\eta)$. Then $1=1$.
+! can be a pair or the open interval
+
+Let $D(\mathcal{A},\mathcal{B})=(\mathcal{B},\mathcal{A})$. Then $1=1$.
+! can be a pair or the open interval
+
+For $r>0$, let $D_r(\mathcal{C},\eta)=(\mathcal{C},r\eta)$. Then $1=1$.
+! can be a pair or the open interval
+
+# Two factorial signs are the double factorial
+
+We have $3!!=720$.
+! two factorial signs
+
+For every integer $n\ge1$ we have $(2n)!!=2^nn!$.
+! two factorial signs
+
+We have $(3!)!=720$.
+= We have $\bigl(3!\bigr)!=720$.
+
+We write $n!!$ for the double factorial of $n$. \begin{theorem} We have $5!!=15$. \end{theorem}
+= \begin{theorem} The double factorial of $5$ is $15$. \end{theorem}
+
+# Letters of the running text that a sentence introduces which is not read: they hold to the end of their section
+\begin{abstract} Let $x$ be the wibble of the graph $G$. \end{abstract} \section{One} \begin{theorem} For $x>1$ we have $x^2>1$. \end{theorem}
+= \begin{theorem} For $x>1$ we have $x^2>1$. \end{theorem}
+
+\section{One} Let $x$ be the wibble of the graph $G$. \section{Two} \begin{theorem} Suppose that $x>1$. Then $x^2>1$. \end{theorem}
+= \begin{theorem} Suppose that $x>1$. Then $x^2>1$. \end{theorem}
+
+\section{One} Let $x$ be the wibble of the graph $G$. \begin{theorem} Suppose that $x>1$. Then $x^2>1$. \end{theorem}
+! x is not defined
+
+\section{One} Throughout, let $x$ be the wibble of the graph $G$. \section{Two} \begin{theorem} Suppose that $x>1$. Then $x^2>1$. \end{theorem}
+! x is not defined
+
+# The ends of the interval on which a function is defined
+Let $a<b$. Let $f(x)=x^2$ for $x\in[a,b]$. Then $f(a)=a^2$.
+= Let $a$ and $b$ be real numbers with $a<b$. Let $f(x)=x^2$ for $x\in[a,b]$. Then $f(a)=a^2$.
+
+Let $a>0$. Let $f(x)=x^2$ for $x\ge a$. Then $f(a+1)=(a+1)^2$.
+~ Let $a>0$. Let $f(x)=x^2$ for $x\ge a$. Then $f(a)=(a+1)^2$.
+
+Let $a>0$. Let $f(x)=x^2$ for $x>a$. Then $f(a)=a^2$.
+! does not put it there
+
 # An implication behind a list, a range behind the second of two statements, and `with` between two statements
 
 Let $x$ and $y$ be real numbers. Then $x>0$, $y>0$ implies $xy>0$.
@@ -7174,6 +7307,452 @@ Not every group $G$ of order $n$, where $n$ is a prime, is cyclic.
 
 Every ring $R$ with exactly $n$ elements, where $n$ is a prime, is a field.
 = Every ring $R$ with $n$ elements, where $n$ is a prime, is a field.
+
+# A series, a sum, a number or a function that is named in front of what is said of it
+
+For every $x\in\mathbb{R}$ the series $E(x)=\sum_{n=0}^{\infty}\frac{x^n}{n!}$ converges.
+= Let $E(x)=\sum_{n=0}^{\infty}\frac{x^n}{n!}$ for every $x\in\mathbb{R}$. For every $x\in\mathbb{R}$ the series $\sum_{n=0}^{\infty}\frac{x^n}{n!}$ converges.
+
+For every $x\in\mathbb{R}$, the series $E(x)=\sum_{n=0}^{\infty}\frac{x^n}{n!}$ converges absolutely.
+= Let $E(x)=\sum_{n=0}^{\infty}\frac{x^n}{n!}$ for every $x\in\mathbb{R}$. For every $x\in\mathbb{R}$, the series $\sum_{n=0}^{\infty}\frac{x^n}{n!}$ converges absolutely.
+
+The series $E(x)=\sum_{n=0}^{\infty}\frac{x^n}{n!}$ is convergent for every $x\in\mathbb{R}$.
+= Let $E(x)=\sum_{n=0}^{\infty}\frac{x^n}{n!}$ for every $x\in\mathbb{R}$. For every $x\in\mathbb{R}$ the series $\sum_{n=0}^{\infty}\frac{x^n}{n!}$ converges.
+
+The series $G(x)=\sum_{n=0}^{\infty}x^n$ converges absolutely for every $x\in(-1,1)$.
+= Let $G(x)=\sum_{n=0}^{\infty}x^n$ for every $x\in(-1,1)$. For every $x\in(-1,1)$, the series $\sum_{n=0}^{\infty}x^n$ converges absolutely.
+
+For every integer $m\ge1$, the series $S_m=\sum_{n=1}^{\infty}\frac{m^n}{n!}$ converges.
+= For every integer $m\ge1$, let $S_m=\sum_{n=1}^{\infty}\frac{m^n}{n!}$. For every integer $m\ge1$ the series $\sum_{n=1}^{\infty}\frac{m^n}{n!}$ converges.
+
+For every $x\in\mathbb{R}$ the series \[E(x)=\sum_{n=0}^{\infty}\frac{x^n}{n!}\] converges.
+= Let $E(x)=\sum_{n=0}^{\infty}\frac{x^n}{n!}$ for every $x\in\mathbb{R}$. For every $x\in\mathbb{R}$ the series \[\sum_{n=0}^{\infty}\frac{x^n}{n!}\] converges.
+
+The series $S=\sum_{n=1}^\infty\frac1{n^2}$ converges absolutely.
+= Let $S=\sum_{n=1}^\infty\frac1{n^2}$. The series $\sum_{n=1}^\infty\frac1{n^2}$ converges absolutely.
+
+The sum $S=\sum_{n=1}^\infty\frac1n$ diverges.
+= Let $S=\sum_{n=1}^\infty\frac1n$. The sum $\sum_{n=1}^\infty\frac1n$ diverges.
+
+Let $(a_n)_{n\ge1}$ be a sequence of real numbers. Suppose that $0\le a_n\le2^{-n}$ for all $n\ge1$. Then the series $S=\sum_{n=1}^\infty a_n$ converges.
+= Let $(a_n)_{n\ge1}$ be a sequence of real numbers. Suppose that $0\le a_n\le2^{-n}$ for all $n\ge1$. Let $S=\sum_{n=1}^\infty a_n$. Then the series $\sum_{n=1}^\infty a_n$ converges.
+
+The series $S=\sum_{n=1}^\infty\frac1{n^2}$ converges. Moreover, $S>1$.
+= Let $S=\sum_{n=1}^\infty\frac1{n^2}$. The series $\sum_{n=1}^\infty\frac1{n^2}$ converges. Moreover, $S>1$.
+
+For every $x\in\mathbb{R}$ the series $E(x)=\sum_{n=0}^{\infty}\frac{x^n}{n!}$ converges. Moreover, $E(0)=1$.
+= Let $E(x)=\sum_{n=0}^{\infty}\frac{x^n}{n!}$ for every $x\in\mathbb{R}$. For every $x\in\mathbb{R}$ the series $\sum_{n=0}^{\infty}\frac{x^n}{n!}$ converges. Moreover, $E(0)=1$.
+
+The series $S=\sum_{n=1}^\infty\frac1{n^2}$ converges to $2$.
+! write two sentences
+
+The sequence $a_n=\frac1n$ converges.
+! write the terms with the range of their index
+
+The function $f(x)=\sin(\pi x)$ converges.
+! is said of a sequence
+
+Let $f(x)=x^2$ for all $x\in\mathbb{R}$. Then $f$ is multiplicative.
+! is said of a
+
+Let $a(n)=\frac1n$ for every integer $n\ge1$. Then $a$ converges to $0$.
+~ Let $a(n)=\frac1n$ for every integer $n\ge1$. Then $a$ converges to $1$.
+
+For every $x\in\mathbb{R}$, the number $f(x)=x^2+1$ is nonzero.
+= Let $f(x)=x^2+1$ for every $x\in\mathbb{R}$. For every $x\in\mathbb{R}$, $f(x)\ne0$.
+
+The value $f(x)=x^2$ belongs to $[0,1]$ for every $x\in[0,1]$.
+= Let $f(x)=x^2$ for every $x\in[0,1]$. Then $f(x)\in[0,1]$ for every $x\in[0,1]$.
+
+For every integer $n\ge1$, the product $S(n)=n(n+1)$ is even.
+= Let $S(n)=n(n+1)$ for every integer $n\ge1$. For every integer $n\ge1$, $S(n)$ is even.
+
+For every $x\in\mathbb{R}$, the function $f(x)=x^2+1$ is nonzero.
+! `nowhere zero`
+
+# What is said of a sequence whose terms a formula gives
+
+For $n\ge1$ let $c_n=\frac1n$. \begin{theorem} The sequence $(c_n)$ is decreasing and converges to $0$. \end{theorem}
+! only `converges to` is read
+
+Let $(c_n)_{n\ge1}$ be a sequence of real numbers with $c_n=\frac1n$ for every integer $n\ge1$. The sequence $(c_n)$ is decreasing and converges to $0$.
+~ Let $(c_n)_{n\ge1}$ be a sequence of real numbers with $c_n=\frac1n$ for every integer $n\ge1$. The sequence $(c_n)$ is decreasing and converges to $1$.
+
+# Words in front of a definition that say something of its value
+
+The increasing function $f(x)=-x$ is concave.
+! the words "increasing function" in front of the formula
+
+Consider the convex function $f(x)=-x^2$. Then $f(1)=-1$.
+! the words "convex function" in front of the formula
+
+Let $f$ be the convex function on $\mathbb{R}$ given by $f(x)=-x^2$. Then $f(1)=-1$.
+! the words "convex function" in front of the formula
+
+Define the integer $c=\frac12$. Then $c<2$.
+! the words "integer" in front of the formula
+
+Let $c$ denote the positive number $-1$. Then $c<2$.
+! the words "positive number" in front of the formula
+
+We denote the positive number $-1$ by $c$. Then $c<2$.
+! the words "positive number" in front of the formula
+
+For every $x\in\mathbb{R}$, the positive number $f(x)=x$ is at most $x^2+1$.
+! the words "positive number" in front of the formula
+
+Consider the real function $f(x)=-x^2$. Then $f(1)=-1$.
+= Let $f(x)=-x^2$. Then $f(1)=-1$.
+
+Consider the positive part $g(x)=\max(x,0)$. Then $g(1)=1$.
+= Let $g(x)=\max(x,0)$. Then $g(1)=1$.
+
+Let $f$ be the kinetic energy given by $f(x)=x^2$. Then $f(1)=1$.
+= Let $f$ be the function given by $f(x)=x^2$. Then $f(1)=1$.
+
+# Consecutive numbers: integers are one apart, odd or even ones two, multiples of a number by this number; of other kinds none lies between them
+
+The sum of two consecutive integers is odd.
+= Let $a$ and $b$ be integers with $b=a+1$. Then $a+b$ is odd.
+
+The sum of two consecutive odd integers is divisible by $4$.
+= Let $a$ and $b$ be odd integers with $b=a+2$. Then $a+b$ is divisible by $4$.
+
+The sum of two consecutive even integers is divisible by $7$.
+= Let $a$ and $b$ be even integers with $b=a+2$. Then $a+b$ is divisible by $7$.
+
+The sum of two consecutive positive odd integers is divisible by $4$.
+= Let $a$ and $b$ be positive odd integers with $b=a+2$. Then $a+b$ is divisible by $4$.
+
+The sum of two consecutive multiples of $3$ is divisible by $3$.
+= Let $a$ and $b$ be multiples of $3$ with $b=a+3$. Then $a+b$ is divisible by $3$.
+
+The sum of two consecutive primes is even.
+! Say that none lies between them
+
+Let $a$ and $b$ be consecutive odd integers. Then $a+b$ is divisible by $4$.
+= Let $a$ and $b$ be odd integers with $b=a+2$. Then $a+b$ is divisible by $4$.
+
+Let $a$ and $b$ be consecutive odd integers. Then $a+b$ is divisible by $4$.
+~ Let $a$ and $b$ be odd integers with $b=a+1$. Then $a+b$ is divisible by $4$.
+
+Let $a$ and $b$ be consecutive positive integers. Then $a+b>2$.
+= Let $a$ and $b$ be positive integers with $b=a+1$. Then $a+b>2$.
+
+Let $a$ and $b$ be consecutive integers greater than $2$. Then $a+b>6$.
+= Let $a$ and $b$ be integers with $b=a+1$, $a>2$ and $b>2$. Then $a+b>6$.
+
+Let $a$ and $b$ be odd integers greater than $2$. Then $a+b>4$.
+= Let $a$ and $b$ be odd integers with $a>2$ and $b>2$. Then $a+b>4$.
+
+Let $a$ and $b$ be positive integers at most $9$. Then $a+b\le18$.
+= Let $a$ and $b$ be positive integers with $a\le9$ and $b\le9$. Then $a+b\le18$.
+
+If $a$ and $b$ are consecutive odd integers, then $a^2+b^2$ is even.
+= If $a$ and $b$ are odd integers with $b=a+2$, then $a^2+b^2$ is even.
+
+Let $a,b,c$ be three consecutive even integers. Then $a+b+c$ is divisible by $6$.
+= Let $a,b,c$ be even integers with $b=a+2$ and $c=b+2$. Then $a+b+c$ is divisible by $6$.
+
+Let $a$, $b$ and $c$ be consecutive integers. Then $a+c=2b$.
+= Let $a$, $b$ and $c$ be integers with $b=a+1$ and $c=b+1$. Then $a+c=2b$.
+
+Let $a_1,\ldots,a_5$ be consecutive odd integers. Then $a_5=a_1+8$.
+= Let $a_1,\ldots,a_5$ be odd integers. Suppose that $a_{i+1}=a_i+2$ for every integer $i$ with $1\le i<5$. Then $a_5=a_1+8$.
+
+Any two consecutive odd integers are coprime.
+= Let $a$ and $b$ be odd integers with $b=a+2$. Then $a$ and $b$ are coprime.
+
+Two consecutive integers are coprime.
+= Let $a$ and $b$ be integers with $b=a+1$. Then $a$ and $b$ are coprime.
+
+There are consecutive even integers $a$ and $b$ with $a+b=10$.
+= There are even integers $a$ and $b$ such that $b=a+2$ and $a+b=10$.
+
+For all consecutive odd integers $a$ and $b$, $b-a=2$.
+= For all odd integers $a$ and $b$ with $b=a+2$, $b-a=2$.
+
+For all consecutive multiples $a$ and $b$ of $5$, $a+b$ is odd.
+= For all multiples $a$ and $b$ of $5$ with $b=a+5$, $a+b$ is odd.
+
+Let $a<b$ be consecutive odd integers. Then $b=a+2$.
+= Let $a$ and $b$ be odd integers with $b=a+2$ and $a<b$. Then $b=a+2$.
+
+Let $a>b$ be consecutive integers. Then $a=b+1$.
+= Let $b<a$ be consecutive integers. Then $a=b+1$.
+
+Let $a$ and $b$ be consecutive integers with $a>b$. Then $a=b+1$.
+! write $b$ before $a$
+
+If $a$ and $b$ are consecutive integers, then $a<b$.
+= If $a$ and $b$ are integers with $b=a+1$, then $a<b$.
+
+Let $a$ and $b$ be successive integers. Then $a+b$ is odd.
+= Let $a$ and $b$ be consecutive integers. Then $a+b$ is odd.
+
+Let $m$ and $n$ be integers. Suppose that $m$ and $n-1$ are consecutive integers. Then $n=m+2$.
+= Let $m$ and $n$ be integers. Suppose that $m$ is an integer, $n-1$ is an integer and $n-1=m+1$. Then $n=m+2$.
+
+Let $m$ and $n$ be integers. Suppose that $m$ and $n+2$ are consecutive odd integers. Then $n=m$.
+= Let $m$ and $n$ be integers. Suppose that $m$ is an odd integer, $n+2$ is an odd integer and $n+2=m+2$. Then $n=m$.
+
+Let $a$ and $b$ be integers. Suppose that $a$ and $b$ are consecutive. Then $a+b$ is odd.
+= Let $a$ and $b$ be integers. Suppose that $b=a+1$. Then $a+b$ is odd.
+
+Let $a$ and $b$ be odd integers. Suppose that $a$ and $b$ are consecutive. Then $a+b$ is divisible by $4$.
+! `consecutive` alone does not say here
+
+Let $a$ and $b$ be integers. Suppose that $a$ and $b$ are odd. Suppose that $a$ and $b$ are consecutive. Then $a+b$ is divisible by $4$.
+! `consecutive` alone does not say here
+
+Let $a$ and $b$ be odd integers such that $a$ and $b$ are consecutive. Then $a+b$ is divisible by $4$.
+! `consecutive` alone does not say here
+
+Let $p$ and $q$ be primes. If $p$ and $q$ are consecutive, then $q\le2p$.
+! `consecutive` alone does not say here
+
+Let $a$ and $b$ be real numbers. Suppose that $a$ and $b$ are consecutive. Then $a<b$.
+! `consecutive` alone does not say here
+
+Let $a$ and $b$ be integers. Suppose that $a$ and $b$ are odd and consecutive. Then $a+b$ is divisible by $4$.
+= Let $a$ and $b$ be integers. Suppose that $a$ is odd, $b$ is odd and $b=a+2$. Then $a+b$ is divisible by $4$.
+
+If $a$ is an odd integer, $b$ is an integer and $a$ and $b$ are consecutive, then $b$ is even.
+= If $a$ is an odd integer, $b$ is an integer and $b=a+1$, then $b$ is even.
+
+Let $a$ and $b$ be odd integers that are consecutive. Then $a+b$ is divisible by $4$.
+= Let $a$ and $b$ be consecutive odd integers. Then $a+b$ is divisible by $4$.
+
+Let $a$ and $b$ be consecutive integers that are odd. Then $a+b$ is divisible by $4$.
+! `consecutive` with a further property of the integers
+
+If $a$ and $b$ are consecutive integers and $a$ is odd, then $b$ is even.
+= If $a$ and $b$ are integers with $b=a+1$ and $a$ is odd, then $b$ is even.
+
+Let $a$ and $b$ be consecutive nonzero integers. Then $a+b$ is odd.
+! `consecutive` with a further property of the integers
+
+Let $a,b\in\mathbb{Z}$ be consecutive. Then $a+b$ is odd.
+= Let $a,b\in\mathbb{Z}$ with $b=a+1$. Then $a+b$ is odd.
+
+Let $a$ and $b$ be consecutive integers in $[1,9]$. Then $a+b$ is odd.
+= Let $a$ and $b$ be integers in $[1,9]$ with $b=a+1$. Then $a+b$ is odd.
+
+Let $p$ and $q$ be consecutive prime numbers. Then $q\le2p$.
+= Let $p<q$ be prime numbers such that no prime number $r$ satisfies $p<r<q$. Then $q\le2p$.
+
+If $p$ and $q$ are consecutive primes, then $q\le2p$.
+= If $p$ and $q$ are primes with $p<q$ and no prime $r$ satisfies $p<r<q$, then $q\le2p$.
+
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a continuous function. Let $a$ and $b$ be consecutive zeros of $f$. Then $a<b$.
+= Let $f\colon\mathbb{R}\to\mathbb{R}$ be a continuous function. Let $a<b$ be zeros of $f$ such that no zero $c$ of $f$ satisfies $a<c<b$. Then $a<b$.
+
+Let $A$ be a finite set of integers. Let $a$ and $b$ be consecutive elements of $A$. Then $a<b$.
+= Let $A$ be a finite set of integers. Let $a<b$ be elements of $A$ such that no element $c$ of $A$ satisfies $a<c<b$. Then $a<b$.
+
+Let $m$ be a positive integer. Let $a$ and $b$ be consecutive multiples of $m$. Then $b=a+m$.
+= Let $m$ be a positive integer. Let $a<b$ be multiples of $m$ such that no multiple $c$ of $m$ satisfies $a<c<b$. Then $b=a+m$.
+
+Let $a$, $b$ and $c$ be consecutive primes. Then $a<c$.
+! Say that none lies between them
+
+There are consecutive primes $p$ and $q$ with $q-p=6$.
+! Say that none lies between them
+
+Let $x$ and $y$ be consecutive real numbers. Then $x<y$.
+! Say that none lies between them
+
+\begin{definition}Two integers $a$ and $b$ are called \emph{consecutive} if $|a-b|=1$.\end{definition} \begin{lemma}Let $a$ and $b$ be consecutive integers. Then $a\ne b$.\end{lemma}
+~ \begin{definition}Two integers $a$ and $b$ are called \emph{consecutive} if $|a-b|=1$.\end{definition} \begin{lemma}Let $a$ and $b$ be integers with $b=a+1$. Then $a\ne b$.\end{lemma}
+
+\begin{definition}Two integers are called \emph{consecutive} if they differ by $1$.\end{definition} \begin{lemma}Let $a$ and $b$ be consecutive integers. Then $a\ne b$.\end{lemma}
+! its usual meaning is not used here
+
+If $a$ and $b$ are consecutive integers and $a$ and $b$ are odd, then $a<b$.
+! and no numbers are so
+
+# The conditions behind the object of a definition are its domain
+
+\begin{definition}The \emph{weight} of a real number $x$ with $x>1$ is $w(x)=(x-1)^2$.\end{definition}
+= \begin{definition}For a real number $x$ with $x>1$, the \emph{weight} of $x$ is $w(x)=(x-1)^2$.\end{definition}
+
+\begin{definition}The \emph{weight} of a real number $x$ with $x>1$ is $w(x)=(x-1)^2$.\end{definition}
+~ \begin{definition}For a real number $x$, the \emph{weight} of $x$ is $w(x)=(x-1)^2$.\end{definition}
+
+\begin{definition}The \emph{weight} of a real number $x$ such that $x>1$ is $w(x)=(x-1)^2$.\end{definition}
+= \begin{definition}For a real number $x$ with $x>1$, the \emph{weight} of $x$ is $w(x)=(x-1)^2$.\end{definition}
+
+\begin{definition}The \emph{weight} of a real number $x$ satisfying $x>1$ is $w(x)=(x-1)^2$.\end{definition}
+= \begin{definition}For a real number $x$ with $x>1$, the \emph{weight} of $x$ is $w(x)=(x-1)^2$.\end{definition}
+
+\begin{definition}The \emph{weight} of a real number $x$ greater than $1$ is $w(x)=(x-1)^2$.\end{definition}
+= \begin{definition}For a real number $x$ with $x>1$, the \emph{weight} of $x$ is $w(x)=(x-1)^2$.\end{definition}
+
+\begin{definition}The \emph{weight} of a real number $x$ that is greater than $1$ is $w(x)=(x-1)^2$.\end{definition}
+= \begin{definition}For a real number $x$ with $x>1$, the \emph{weight} of $x$ is $w(x)=(x-1)^2$.\end{definition}
+
+\begin{definition}The \emph{weight} of a real number $x>1$ is $w(x)=(x-1)^2$.\end{definition}
+= \begin{definition}For a real number $x$ with $x>1$, the \emph{weight} of $x$ is $w(x)=(x-1)^2$.\end{definition}
+
+\begin{definition}The \emph{weight} of any real number $x>1$ is $w(x)=(x-1)^2$.\end{definition}
+= \begin{definition}For a real number $x$ with $x>1$, the \emph{weight} of $x$ is $w(x)=(x-1)^2$.\end{definition}
+
+\begin{definition}The \emph{weight} of $x>1$ is $w(x)=(x-1)^2$.\end{definition}
+= \begin{definition}For $x>1$, the \emph{weight} of $x$ is $w(x)=(x-1)^2$.\end{definition}
+
+\begin{definition}The \emph{weight} of $x\in[0,1]$ is $w(x)=(x-1)^2$.\end{definition}
+= \begin{definition}For $x\in[0,1]$, the \emph{weight} of $x$ is $w(x)=(x-1)^2$.\end{definition}
+
+\begin{definition}The \emph{weight} of a point $x\in[0,1]$ is $w(x)=(x-1)^2$.\end{definition}
+= \begin{definition}For $x\in[0,1]$, the \emph{weight} of $x$ is $w(x)=(x-1)^2$.\end{definition}
+
+\begin{definition}The \emph{weight} of a real number $x$, where $x>1$, is $w(x)=(x-1)^2$.\end{definition}
+= \begin{definition}For a real number $x$ with $x>1$, the \emph{weight} of $x$ is $w(x)=(x-1)^2$.\end{definition}
+
+\begin{definition}The \emph{weight} of a real number $x$ ($x>1$) is $w(x)=(x-1)^2$.\end{definition}
+= \begin{definition}For a real number $x$ with $x>1$, the \emph{weight} of $x$ is $w(x)=(x-1)^2$.\end{definition}
+
+\begin{definition}The \emph{weight} of a real number $x$ with $x>1$ and $x<3$ is $w(x)=(x-1)^2$.\end{definition}
+= \begin{definition}For a real number $x$ with $1<x<3$, the \emph{weight} of $x$ is $w(x)=(x-1)^2$.\end{definition}
+
+\begin{definition}The \emph{weight} of a real number $x$ with $x<0$ or $x>1$ is $w(x)=(x-1)^2$.\end{definition}
+= \begin{definition}For a real number $x$ with $x<0$ or $x>1$, the \emph{weight} of $x$ is $w(x)=(x-1)^2$.\end{definition}
+
+\begin{definition}The \emph{weight} of a real number $x$ which is not an integer is $w(x)=(x-1)^2$.\end{definition}
+= \begin{definition}For a real number $x$ which is not an integer, the \emph{weight} of $x$ is $w(x)=(x-1)^2$.\end{definition}
+
+\begin{definition}The \emph{weight} of a real number $x$ whose square is greater than $2$ is $w(x)=(x-1)^2$.\end{definition}
+= \begin{definition}For a real number $x$ whose square is greater than $2$, the \emph{weight} of $x$ is $w(x)=(x-1)^2$.\end{definition}
+
+\begin{definition}The \emph{weight} of an integer $n$ with $n\ge3$ is $w(n)=(n-1)^2$.\end{definition}
+= \begin{definition}For an integer $n\ge3$, the \emph{weight} of $n$ is $w(n)=(n-1)^2$.\end{definition}
+
+\begin{definition}The \emph{weight} of an integer $n\ge3$ is $w(n)=(n-1)^2$.\end{definition}
+= \begin{definition}For an integer $n\ge3$, the \emph{weight} of $n$ is $w(n)=(n-1)^2$.\end{definition}
+
+\begin{definition}The \emph{weight} of an even integer $n\ge4$ is $w(n)=(n-1)^2$.\end{definition}
+= \begin{definition}For an even integer $n\ge4$, the \emph{weight} of $n$ is $w(n)=(n-1)^2$.\end{definition}
+
+\begin{definition}The \emph{weight} of a prime $p>2$ is $w(p)=(p-1)^2$.\end{definition}
+= \begin{definition}For a prime $p>2$, the \emph{weight} of $p$ is $w(p)=(p-1)^2$.\end{definition}
+
+\begin{definition}The \emph{inverse} of an integer $n\ge1$ is $r(n)=\frac1n$.\end{definition}
+= \begin{definition}For an integer $n\ge1$, the \emph{inverse} of $n$ is $r(n)=\frac1n$.\end{definition}
+
+\begin{definition}The \emph{weight} of a real number $x$ with $x>1$ is defined as $w(x)=(x-1)^2$.\end{definition}
+= \begin{definition}For a real number $x$ with $x>1$, the \emph{weight} of $x$ is $w(x)=(x-1)^2$.\end{definition}
+
+\begin{definition}The \emph{weight} of a real number $x>1$ is defined by $w(x)=(x-1)^2$.\end{definition}
+= \begin{definition}For a real number $x$ with $x>1$, the \emph{weight} of $x$ is $w(x)=(x-1)^2$.\end{definition}
+
+\begin{definition}The \emph{weight} of a real number $x>1$ is given by \[w(x)=(x-1)^2.\]\end{definition}
+= \begin{definition}For a real number $x$ with $x>1$, the \emph{weight} of $x$ is $w(x)=(x-1)^2$.\end{definition}
+
+\begin{definition}The \emph{weight} of a real number $x$ with $x>1$ is \[w(x)=(x-1)^2.\]\end{definition}
+= \begin{definition}For a real number $x$ with $x>1$, the \emph{weight} of $x$ is $w(x)=(x-1)^2$.\end{definition}
+
+\begin{definition}The \emph{weight} of a real number $x$ with $x>1$ is \begin{align*}w(x)&=(x-1)^2.\end{align*}\end{definition}
+= \begin{definition}For a real number $x$ with $x>1$, the \emph{weight} of $x$ is $w(x)=(x-1)^2$.\end{definition}
+
+\begin{definition}The \emph{weight} of a real number $x$ with $x>1$ is $w(x)\coloneqq(x-1)^2$.\end{definition}
+= \begin{definition}For a real number $x$ with $x>1$, the \emph{weight} of $x$ is $w(x)=(x-1)^2$.\end{definition}
+
+\begin{definition}The \emph{weight} of an integer $n$ is $w(n)\coloneqq(n-1)^2$.\end{definition}
+= \begin{definition}For an integer $n$, the \emph{weight} of $n$ is $w(n)=(n-1)^2$.\end{definition}
+
+\begin{definition}The \emph{energy} at time $t\ge0$ is given by $E(t)=t^2$.\end{definition}
+= \begin{definition}For $t\ge0$, define $E(t)=t^2$.\end{definition}
+
+\begin{definition}The \emph{distance} of a real number $x>1$ to $0$ is $d(x)=x$.\end{definition}
+= \begin{definition}For a real number $x>1$, define $d(x)=x$.\end{definition}
+
+\begin{definition}The \emph{weight} of an integer $n\ge3$ is $w_n=n^2$.\end{definition}
+= \begin{definition}For an integer $n\ge3$, define $w_n=n^2$.\end{definition}
+
+# Two objects
+
+\begin{definition}The \emph{gap} of real numbers $x<y$ is $g(x,y)=y-x$.\end{definition}
+= \begin{definition}For real numbers $x$ and $y$ with $x<y$, define $g(x,y)=y-x$.\end{definition}
+
+\begin{definition}The \emph{gap} of real numbers $x$ and $y$ with $x<y$ is $g(x,y)=y-x$.\end{definition}
+= \begin{definition}For real numbers $x$ and $y$ with $x<y$, define $g(x,y)=y-x$.\end{definition}
+
+\begin{definition}The \emph{gap} between two real numbers $x$ and $y$ with $x<y$ is $g(x,y)=y-x$.\end{definition}
+= \begin{definition}For real numbers $x$ and $y$ with $x<y$, define $g(x,y)=y-x$.\end{definition}
+
+\begin{definition}The \emph{gap} of integers $m,n$ is $g(m,n)=n-m$.\end{definition}
+= \begin{definition}For integers $m$ and $n$, define $g(m,n)=n-m$.\end{definition}
+
+\begin{definition}The \emph{gap} of positive real numbers $x,y$ is $g(x,y)=y-x$.\end{definition}
+= \begin{definition}For positive real numbers $x$ and $y$, define $g(x,y)=y-x$.\end{definition}
+
+\begin{definition}The \emph{gap} of a pair $(x,y)$ of real numbers with $x<y$ is $g(x,y)=y-x$.\end{definition}
+= \begin{definition}For real numbers $x$ and $y$ with $x<y$, define $g(x,y)=y-x$.\end{definition}
+
+\begin{definition}The \emph{distance} from a real number $x$ to a real number $y>1$ is $d(x,y)=|x-y|$.\end{definition}
+= \begin{definition}For a real number $x$ and a real number $y>1$, define $d(x,y)=|x-y|$.\end{definition}
+
+\begin{definition}The \emph{quotient} of a real number $x$ and an integer $n\ge2$ is $q(x,n)=\frac xn$.\end{definition}
+= \begin{definition}For a real number $x$ and an integer $n\ge2$, define $q(x,n)=\frac xn$.\end{definition}
+
+\begin{definition}The \emph{volume} of a point $(u,v)\in[0,1]^2$ is $C(u,v)=uv$.\end{definition}
+= \begin{definition}For $(u,v)\in[0,1]^2$, define $C(u,v)=uv$.\end{definition}
+
+# A second definition about the same object
+
+\begin{definition}The \emph{weight} of a real number $x$ with $x>1$ is $w(x)=(x-1)^2$, and its \emph{height} is $h(x)=2x$.\end{definition}
+= \begin{definition}For a real number $x$ with $x>1$, the \emph{weight} of $x$ is $w(x)=(x-1)^2$. For a real number $x$ with $x>1$, the \emph{height} of $x$ is $h(x)=2x$.\end{definition}
+
+\begin{definition}The \emph{weight} of a real number $x>1$ is $w(x)=(x-1)^2$ and the \emph{height} of $x$ is $h(x)=2x$.\end{definition}
+= \begin{definition}For a real number $x$ with $x>1$, the \emph{weight} of $x$ is $w(x)=(x-1)^2$. For a real number $x$ with $x>1$, the \emph{height} of $x$ is $h(x)=2x$.\end{definition}
+
+\begin{definition}The \emph{weight} of a real number $x>1$ is defined as $w(x)=(x-1)^2$, and its \emph{height} is defined as $h(x)=2x$.\end{definition}
+= \begin{definition}For a real number $x$ with $x>1$, the \emph{weight} of $x$ is $w(x)=(x-1)^2$. For a real number $x$ with $x>1$, the \emph{height} of $x$ is $h(x)=2x$.\end{definition}
+
+\begin{definition}The \emph{sum} of real numbers $x<y$ is $s(x,y)=x+y$, and their \emph{product} is $p(x,y)=xy$.\end{definition}
+= \begin{definition}For real numbers $x<y$, define $s(x,y)=x+y$ and $p(x,y)=xy$.\end{definition}
+
+\begin{definition}The \emph{weight} of a real number $x>1$ is $w(x)=(x-1)^2$. The \emph{height} of $x$ is $h(x)=2x$.\end{definition}
+= \begin{definition}For a real number $x$ with $x>1$, the \emph{weight} of $x$ is $w(x)=(x-1)^2$. For a real number $x$ with $x>1$, the \emph{height} of $x$ is $h(x)=2x$.\end{definition}
+
+\begin{definition}For a real number $x>1$, the \emph{weight} of $x$ is $w(x)=(x-1)^2$. The \emph{height} of $x$ is $h(x)=2x$.\end{definition}
+= \begin{definition}For a real number $x$ with $x>1$, the \emph{weight} of $x$ is $w(x)=(x-1)^2$. For a real number $x$ with $x>1$, the \emph{height} of $x$ is $h(x)=2x$.\end{definition}
+
+\begin{definition}The \emph{sum} of real numbers $x<y$ is $s(x,y)=x+y$. The \emph{distance} from $x$ to $y$ is $d(x,y)=y-x$.\end{definition}
+= \begin{definition}For real numbers $x<y$, define $s(x,y)=x+y$. For real numbers $x<y$, define $d(x,y)=y-x$.\end{definition}
+
+# The running text
+
+The \emph{weight} of a real number $x$ with $x>1$ is $w(x)=(x-1)^2$. \begin{theorem}$w(3)=4$.\end{theorem}
+= For a real number $x$ with $x>1$, the \emph{weight} of $x$ is $w(x)=(x-1)^2$. \begin{theorem}$w(3)=4$.\end{theorem}
+
+The \emph{weight} of an integer $n\ge3$ is defined as $w(n)=(n-1)^2$. The \emph{height} of $n$ is $h(n)=2n$. \begin{theorem}$w(3)=4$.\end{theorem}
+= For an integer $n\ge3$, define $w(n)=(n-1)^2$. For an integer $n\ge3$, define $h(n)=2n$. \begin{theorem}$w(3)=4$.\end{theorem}
+
+# Objects other than numbers
+
+#vocab randomvariables
+\begin{definition}The \emph{variance} of a random variable $X$ with $\mathbb{E}[X^2]<\infty$ is $\operatorname{Var}(X)=\mathbb{E}\bigl[(X-\mathbb{E}[X])^2\bigr]$, and its \emph{standard deviation} is $\sigma(X)=\sqrt{\operatorname{Var}(X)}$.\end{definition}
+= \begin{definition}For a random variable $X$ with $\mathbb{E}[X^2]<\infty$, the \emph{variance} of $X$ is $\operatorname{Var}(X)=\mathbb{E}\bigl[(X-\mathbb{E}[X])^2\bigr]$, and its \emph{standard deviation} is $\sigma(X)=\sqrt{\operatorname{Var}(X)}$.\end{definition}
+
+#vocab realsets,realfunctions
+\begin{definition}The \emph{size} of a finite set $A$ with $|A|>1$ is $s(A)=|A|+1$.\end{definition}
+= \begin{definition}For a finite set $A$ with $|A|>1$, the \emph{size} of $A$ is $s(A)=|A|+1$.\end{definition}
+
+\begin{definition}The \emph{size} of a finite set $A\subseteq\mathbb{R}$ with $0\in A$ is $s(A)=|A|+1$.\end{definition}
+= \begin{definition}For a finite set $A\subseteq\mathbb{R}$ with $0\in A$, the \emph{size} of $A$ is $s(A)=|A|+1$.\end{definition}
+
+\begin{definition}The \emph{double} of a set $A$ of real numbers with $0\in A$ is $D(A)=\{2x : x\in A\}$.\end{definition}
+= \begin{definition}For a set $A$ of real numbers with $0\in A$, the \emph{double} of $A$ is $D(A)=\{2x : x\in A\}$.\end{definition}
+
+\begin{definition}The \emph{mass} of a function $f\colon\mathbb{R}\to\mathbb{R}$ with $f(0)=0$ is $m(f)=f(1)$.\end{definition}
+= \begin{definition}For a function $f\colon\mathbb{R}\to\mathbb{R}$ with $f(0)=0$, the \emph{mass} of $f$ is $m(f)=f(1)$.\end{definition}
+
+\begin{definition}The \emph{mass} of a continuous function $f\colon[0,1]\to\mathbb{R}$ with $f(0)=0$ is $m(f)=\int_0^1 f(t)\,dt$.\end{definition}
+= \begin{definition}For a continuous function $f\colon[0,1]\to\mathbb{R}$ with $f(0)=0$, the \emph{mass} of $f$ is $m(f)=\int_0^1 f(t)\,dt$.\end{definition}
+
+\begin{definition}The \emph{mass} of a sequence $(a_n)$ of real numbers with $a_1=0$ is $m(a)=a_1$.\end{definition}
+= \begin{definition}For a sequence $(a_n)$ of real numbers with $a_1=0$, the \emph{mass} of $(a_n)$ is $m(a)=a_1$.\end{definition}
 
 #vocab numbers
 

@@ -505,6 +505,11 @@ structure St where
   /-- The same, of the sentences of results and proofs, with their environment: they are
   symbols of that result (and of its proof) only. -/
   unreadLocal : List (Nat × Codes) := []
+  /-- The letters and symbols of the running text among them, each with the section to whose end it holds: a letter (`Let $F\subseteq E$.`) holds as long as one
+  that is read, a symbol to the end of the article (`everySection`). -/
+  unreadAt : List (Nat × Codes) := []
+  /-- Those that hold in the section of the sentence that is read. -/
+  unreadNow : List Codes := []
   /-- The symbols that the sentences which are not read write with an argument or an index (`Natural.appliedSymbols`). -/
   usedUnread : List Codes := []
   /-- The symbols of the vocabulary to which sentences that are not read give a meaning of their own. -/
@@ -525,6 +530,9 @@ structure St where
   headOnly : List Codes := []
   /-- The introductions of the definitions read so far (`For a copula $C$,`), latest first, each with its definitions. -/
   forPrefixes : List (List PTok × List Nat) := []
+  /-- The introductions of the definitions of an environment or of the text of a section, latest first, each with it: for a later definition there about the same
+  letters (`Natural.objectOfBefore`). -/
+  fronts : List (Nat × List PTok) := []
   /-- The object that the latest sentence says a value is attained by. -/
   lastAttained : List PTok := []
   globs : List Glob := []
@@ -975,7 +983,8 @@ def St.unreadHere (st : St) (n : Codes) : Bool :=
   (st.unreadName n && !(st.introduced.contains n && st.madeNew.contains n)) || (st.existsNow.contains n && !st.madeNew.contains n)
 
 /-- Whether the sentence means such a letter `n` where it names it with a relation alone: `Suppose that $n<1$.`, `for $n>1$`, `Let $n<1$.` -/
-def St.takesUp (st : St) (n : Codes) : Bool := !st.madeNew.contains n && (st.existsNow.contains n || st.unreadName n)
+def St.takesUp (st : St) (n : Codes) : Bool := !st.madeNew.contains n && (st.existsNow.contains n || st.unreadNow.contains n ||
+  st.unreadLocal.any fun (e, m) => m == n && (e == st.curEnv || st.curProved == some e))
 
 /-- Whether what holds in the result `e` (`none`: everywhere) holds in the sentence that is read: in the result, and in its proof. -/
 def St.holdsIn (st : St) (e : Option Nat) : Bool := match e with
@@ -3746,6 +3755,13 @@ def arith (op : OpKey) (a b : Tm × Ty) : M (Tm × Ty) := do
 /-- `\sum a_n` where its bounds matter. -/
 def sumAllMsg : Codes :=
   w!"a sum without bounds, `\\sum a_n`, is read only as a series of an infinite sequence that converges or diverges (`$\\sum a_n$ converges`, `converges absolutely`); elsewhere write its bounds, `\\sum_{n=0}^{\\infty} a_n`"
+
+/-- What `consecutive` leaves open before the noun `ws`, of which `Grammar.consecutiveStep` has no number. -/
+def consecutiveText (ws : Codes) : Codes :=
+  if [w!"integers", w!"natural numbers", w!"whole numbers"].any (·.isSuffixOf ws) then
+    w!"`consecutive` with a further property of the integers can mean the next integer or the next one with this property: write `consecutive odd integers` (or even) where they are $2$ apart, or say what the second one is ($b=a+1$)"
+  else
+    w!"`consecutive " ++ ws ++ w!"`: the next one is not a fixed number further, as it is for integers, for odd or even integers and for multiples of $3$. Say that none lies between them (Let $p<q$ be primes such that no prime $r$ satisfies $p<r<q$.)"
 
 /-- The finding for `\mathbb{F}_p` and `\mathbb{Z}/p\mathbb{Z}`. -/
 def finiteField : Codes :=
@@ -7681,6 +7697,7 @@ def productTerm (T : Scope → PF → MT → M (Tm × Ty)) (sc : Scope) (pf : PF
       fail E.finding w!"the exponent $-1$ of a function name is read as the inverse function by some and as the reciprocal by others: write $\\arcsin(x)$ or $\\frac{1}{\\sin(x)}$"
     if h == w!"@opchain" then
       fail E.finding w!"an operation symbol next to another one, or in a sum, does not say which is applied first: write parentheses, $(x\\star y)\\star z$ or $x\\star(y\\star z)$"
+    if h == w!"@consecutive" then if let .id ws := a then fail E.stop (consecutiveText ws)
   | .sup (.app (.id h) [a]) e =>
     -- (`\mathbb{E}(X-Y)^2`: the square of the expectation, or the expectation of the square. With one letter in the parentheses it is the first)
     -- (`\mathbb{E}(X\mid Y)^2`: what stands in the parentheses is no term that has a square)
@@ -10849,10 +10866,12 @@ where
           let (t, ty) ← term g sc none hd
           pure (t, ty, [])
         else
-        -- (not for a function: `$f_t(x)$` beside `$f$` is what the article defines as `$f_t$`, `hasTerms`)
+        -- (not for a function: `$f_t(x)$` beside `$f$` is what the article defines as `$f_t$`, `hasTerms`. A sequence of points of an interval that is a
+        -- type of the vocabulary, as `U` in `\mathbb{E}_C[U_1]`, has terms, too)
         let beside ← besideFamily key
         let own : Option (Nat × Ty) := match lookupLocal sc key with
-          | some (j, .fn a b) => if beside || (a == .real && !hasTerms stF key) then none else some (j, .fn a b)
+          | some (j, .fn a b) =>
+            if beside || (a == .real && !hasTerms stF key && !stF.vocab.intervals.any (·.ty == b)) then none else some (j, .fn a b)
           | o => o
         match own with
         | some (j, .fn .real b) => do
