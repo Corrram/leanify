@@ -152,6 +152,39 @@ def letters (ts : List PTok) : List Codes := (lettersGo (ts.length + 1) (inner t
 
 def lettersIn (is : Items) : List Codes := (is.flatMap fun i => match i with | .mt ts => letters ts | _ => []).eraseDups
 
+/-- The names in a formula: its letters, each with its accent and its subscript. `x_0` and `\tilde x` are other names than `x`; the letters in a subscript are names
+too (`n` in `a_n`). -/
+def namesGo : Nat → List PTok → List (Codes × List Tok)
+  | 0, _ | _, [] => []
+  | f + 1, t :: rest =>
+    let bare (g : List PTok) : List PTok := g.filter fun u => u.tok != .lbrace && u.tok != .rbrace
+    let named (v : Codes) (nm : List Tok) (r : List PTok) : List (Codes × List Tok) := match r with
+      | u :: r' => if u.tok != .msym 95 then (v, nm) :: namesGo f r else match takeGroup r' with
+        | some (g, r'') => (v, nm ++ (bare g).map (·.tok)) :: (namesGo f g ++ namesGo f r'')
+        | none => [(v, nm)]
+      | [] => [(v, nm)]
+    match letterAt (t :: rest), t.tok with
+    | some (v, r), _ => named v [t.tok] r
+    | none, .cmd n =>
+      let accents : List Codes := [w!"tilde", w!"widetilde", w!"hat", w!"widehat", w!"bar", w!"overline", w!"underline", w!"dot", w!"ddot", w!"check", w!"breve", w!"vec"]
+      match takeGroup rest with
+      | some (g, r) =>
+        if Math.wFonts.contains n || n == w!"text" then namesGo f r else
+        if !accents.contains n then namesGo f rest else match letterAt (bare g) with
+          | some (v, []) => named v [t.tok, .cmd v] r
+          | _ => namesGo f g ++ namesGo f r
+      | none => namesGo f rest
+    | none, _ => namesGo f rest
+
+def namesOf (ts : List PTok) : List (Codes × List Tok) := namesGo (ts.length + 1) (inner ts)
+
+/-- A name as the letters of the text are written, `x_0`; nothing for one with an accent or a longer subscript. -/
+def nameKey (n : Codes × List Tok) : Codes := match n.2.drop 1 with
+  | [] => n.1
+  | [.mnum k] => n.1 ++ [95] ++ (Nat.toDigits 10 k).map Char.toNat
+  | [.mvar c] => n.1 ++ [95, c]
+  | _ => []
+
 /-- The letter that a formula consists of. -/
 def single (ts : List PTok) : Option Codes := match letterAt (bodyOf ts) with
   | some (k, []) => some k
@@ -1158,6 +1191,58 @@ def conditionStep (c : Ctx) (pre b : Items) : Step := (do
   if (boundIn known a).any (lettersIn (r ++ more)).contains || (boundIn known r).any (lettersIn (a ++ more)).contains then none
   let pre' ← addCond pre r
   some ([pre' ++ a.map tidy] ++ if more.isEmpty then [] else [pre ++ more]) : Option (List Items)).toList
+
+/-- The words of which one begins a reason. -/
+def reasonWords : List Codes := [w!"because", w!"since", w!"as", w!"due", w!"owing", w!"thanks", w!"view", w!"virtue", w!"light"]
+
+/-- `A if B, because C`: the reason is one of `A` under the condition, `A, because C, if B`, as in `If B, then A, because C`. Behind `A if and only if B` and `A, or B`, it is one of
+the whole statement, `Since C, A if and only if B`. (Where it stands, it would be read with the condition alone, `B` and `C`.) Behind several statements the words do not say
+which of them it is about. A reason in words states nothing. -/
+def reasonOutside (toks : List PTok) : Except Codes (List PTok) :=
+  let body := sentenceBody toks
+  let is := items body
+  if has [w!"suppose", w!"assume", w!"let", w!"called", w!"call", w!"say", w!"said"] is then .ok toks else
+  let (pre, b) := front 4 is
+  let reasonAt (i : Nat) : Option (Items × Items) := do
+    let (a, r) := (b.take i, b.drop i)
+    let comma := a.getLast?.any (·.key == [44])
+    let of' := (after [ph!"because of", ph!"due to", ph!"thanks to", ph!"owing to", ph!"in view of", ph!"by virtue of", ph!"in light of"] r).map fun c =>
+      (after statementNouns c).getD c
+    let c ← match of' with
+      | some c => if onlyFormulas c then some c else none
+      | none =>
+        let because := after [ph!"because", ph!"since", ph!"which holds because", ph!"which holds since", ph!"which is true because", ph!"which is true since",
+          ph!"which follows because", ph!"which follows since"] r
+        let as' := if comma then (after [ph!"as"] r).bind fun c => if asReason c then some c else none else none
+        (because <|> as').bind fun c => if startsClause c && factual c then some c else none
+    if startsClause (dropCommaEnd a) then some (a, c) else none
+  match (List.range b.length).findSome? reasonAt with
+  | none => .ok toks
+  | some (a, c) =>
+    let comma := a.getLast?.any (·.key == [44])
+    let a := dropCommaEnd a
+    let p := posOf c
+    let ends (ws : List Codes) (x : Items) : Bool := x.getLast?.any (·.isIn ws)
+    let made (is : Items) : Except Codes (List PTok) := .ok (flat is ++ toks.drop body.length)
+    let unclear : Except Codes (List PTok) := .error (w!"the words do not say of which statement the reason at the end is one: put the condition first (If $x>1$, then $x^2>1$, because $x>0$), " ++
+      w!"or give the reason in a sentence of its own")
+    -- (`…, because C, and D`)
+    let alone : Bool := match behindCondition false c with | some (_, []) => true | _ => false
+    let whole := if alone then made (pre ++ say p ph!"since" ++ c ++ say p ph!"," ++ a) else unclear
+    match cutLast (ph!"unless" :: ph!"iff" :: conditionWords) a with
+    | some (x, w, y) =>
+      let iff : Bool := w == ph!"iff" || ends [w!"exactly", w!"precisely", w!"just"] x || (ends [w!"only"] x && ends [w!"and"] x.dropLast)
+      if !iff && ends [w!"only", w!"even", w!"not", w!"except"] x then .ok toks else
+      match behindCondition false y with
+      | none => unclear
+      -- (`A if B, and D, because C`: a reason for `D`)
+      | some (_, more@(_ :: _)) => if has [w!"or"] more then unclear else .ok toks
+      | some (_, []) =>
+        if iff then whole else
+        let s := dropCommaEnd x
+        if !alone || !startsClause s || (clausesOf s).length != 1 || has (w!"then" :: w!"only" :: [59] :: sideLinks) s then unclear else
+        made (pre ++ s ++ say p ph!", because" ++ c ++ say p ph!"," ++ say p w ++ y)
+    | none => if !has [w!"or"] a then .ok toks else if comma then whole else unclear
 
 def assumptionWords : List (List Codes) := [ph!"suppose that", ph!"assume that", ph!"we suppose that", ph!"we assume that", ph!"suppose", ph!"assume"]
 
@@ -2707,7 +2792,7 @@ def standsFree (v : Codes) : Nat → MT → Bool
     | .quant _ vs d b => !vs.contains v && (go d || go b)
     | m => m.children.any go
 
-/-- Whether an operator binds the letter `v` in a formula, `\limsup_{t\to1}f(t)`, `\int_0^1f(t)\,dt`, `t\mapsto f(t)`: such a letter is none of the text. -/
+/-- Whether an operator binds the letter `v` in a formula, `\limsup_{t\to1}f(t)`, `\int_0^1f(t)\,dt`, `t\mapsto f(t)`, `\{t\in A:f(t)>0\}`: such a letter is none of the text. -/
 def boundUnder (v : Codes) (ts : List PTok) : Bool :=
   let ops : List Codes := [w!"sum", w!"prod", w!"lim", w!"limsup", w!"liminf", w!"sup", w!"inf", w!"max", w!"min", w!"bigcup", w!"bigcap"]
   let rec go : List PTok → Bool
@@ -2716,12 +2801,22 @@ def boundUnder (v : Codes) (ts : List PTok) : Bool :=
         (match takeGroup r with | some (g, _) => (lettersGo (g.length + 1) g).contains v | none => false) || go (q :: r)
     | _ => false
   let b := bodyOf ts
-  go ts || (b.any (fun t => t.tok == .cmd w!"int" || t.tok == .cmd w!"mapsto") &&
+  go ts || (b.any (fun t => t.tok == .cmd w!"int" || t.tok == .cmd w!"mapsto" || t.tok == .csym 123) &&
     ((Math.simplify (b.length + 1) b).bind Math.parseFormula).any fun m => !standsFree v 64 m)
+
+/-- The letter that only a range behind a statement introduces (`own`) and that a formula `φ` behind it takes up, `x` of `for $x>0$ and $x^2<1$`. It has the same name in both:
+`$x_0>0$` and `$\tilde x>0$` are about other letters than `x`, and `$x_2>0$` about another one than `x_1`. -/
+def takesUp (known own : List Codes) (range φ : List PTok) : Option Codes :=
+  let new (n : Codes × List Tok) : Bool := own.contains n.1 && !known.contains (nameKey n)
+  let there := (namesOf range).filter new
+  let same (n : Codes × List Tok) : Bool :=
+    let ns := (there.filter (·.1 == n.1)).map (·.2)
+    ns.isEmpty || (if ns.any (·.length == 1) then n.2.length == 1 else ns.contains n.2)
+  ((namesOf φ).find? fun n => new n && !boundUnder n.1 φ && same n).map fun n => if (nameKey n).isEmpty then n.1 else nameKey n
 
 /-- Whether a range goes on with a formula that names its letter, `for $x>0$ and $x<a$` with an unknown `a`: this formula is no statement of its own. -/
 def rangeGoesOn (known : List Codes) (is : Items) : Bool := (rangesBehind known is).any fun r => match r.rest with
-  | i :: .mt φ :: r' => i.isIn [[44], w!"and"] && isStatement φ && (letters φ).any (fun v => r.own.contains v && !boundUnder v φ) && endsBefore r'
+  | i :: .mt φ :: r' => i.isIn [[44], w!"and"] && isStatement φ && (takesUp known r.own r.range φ).isSome && endsBefore r'
   | _ => false
 
 /-- The finding about a formula behind a range that names the letter which only this range introduces, `$f(x)>0$ for $x>0$ and $x^2<1$`: it can be one more condition on the letter, or
@@ -2731,7 +2826,7 @@ def statementOrCondition (known : List Codes) (toks : List PTok) : Option Codes 
     let (comma, r1) : Bool × Items := match r.rest with | i :: r1 => if i.key == [44] then (true, r1) else (false, r.rest) | [] => (false, [])
     let (last, r2) : Bool × Items := match r1 with | i :: r2 => if i.key == w!"and" then (true, r2) else (false, r1) | [] => (false, r1)
     let .mt φ :: r3 := r2 | none
-    let v ← (letters φ).find? fun v => r.own.contains v && !boundUnder v φ
+    let v ← takesUp known r.own r.range φ
     if !(comma || last) || !isStatement φ || isSignature φ || isAlso φ || !(introduces { avoid := known ++ r.own } φ).isEmpty then none
     -- (a range, a condition or a verb of its own: `… and $f(x)<1$ for all $x<0$`, `… and $f(x)=0$ otherwise`)
     if !endsBefore r3 then none
