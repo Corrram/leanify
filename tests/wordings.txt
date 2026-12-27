@@ -1867,9 +1867,6 @@ Let $x$ be a real number and let $y=x+1$. Then $x\in\{t\in\mathbb{R}:t<y\}$.
 \begin{definition} A real number $x$ is called \emph{low} if $x<1$. If, in addition, $x>0$, then $x$ is called \emph{fine}. \end{definition}
 = \begin{definition} A real number $x$ is called \emph{low} if $x<1$. A real number $x$ is called \emph{fine} if $x$ is low and $x>0$. \end{definition}
 
-\begin{definition} An integer $n$ is called \emph{tame} if $n=k^2$ for some integer $k$ and $n>5$. \end{definition}
-! would introduce it again
-
 \begin{theorem}\label{p} Let $x$ be a real number. If $x>1$, then $x^2>1$. \end{theorem} \begin{theorem} Under the assumptions of Theorem~\ref{p}, we have $x^3>1$. \end{theorem}
 = \begin{theorem} Let $x$ be a real number. If $x>1$, then $x^2>1$. \end{theorem} \begin{theorem} Let $x$ be a real number with $x>1$. Then $x^3>1$. \end{theorem}
 
@@ -2943,6 +2940,18 @@ Let $n$ be an integer. If $n$ is even, then $n^2$ is even, and $n^2$ is odd if $
 Let $n$ be an integer. If $n$ is even, then $n^2$ is even, and $n^2>9$ if $n>3$.
 = Let $n$ be an integer. If $n$ is even, then $n^2$ is even. Suppose that $n$ is even. If $n>3$, then $n^2>9$.
 
+Let $a$ and $b$ be real numbers and let $S$ be a set of real numbers. Then there is a real number $y$ such that if $a>1$, then $b>y$, and for all $x\in S$ we have $x>2$.
+~ Let $a$ and $b$ be real numbers and let $S$ be a set of real numbers. Then there is a real number $y$ such that if $a>1$, then $b>y$. Then for all $x\in S$ we have $x>2$.
+
+Let $a$ and $b$ be real numbers. Then there is a real number $y$ such that if $a>1$, then $b>y$, and if $a<0$, then $b<y$.
+= Let $a$ and $b$ be real numbers. Then there is a real number $y$ such that whenever $a>1$, we have $b>y$, and whenever $a<0$, we have $b<y$.
+
+Let $a$ be a real number and let $A$ and $S$ be sets of real numbers. For every $x\in A$ we have $x>0$, and if $a>1$, then $x>2$, and for every $z\in S$ we have $z>0$.
+! what stands in front of the first statement still holds for it
+
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. For $0<v<1$ we have $f(v)\ge0$, and $f$ is nonincreasing on $(0,1)$, with $f(v)=1$ for $v\le\frac12$.
+~ Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. For $0<v<1$ we have $f(v)\ge0$. For $v\le\frac12$, $f$ is nonincreasing on $(0,1)$ and $f(v)=1$.
+
 Let $a$, $b$, $c$ and $d$ be real numbers. Then $a>1$ and $b$ is positive if and only if $c$ is negative.
 ! the equivalence may be about the last statement alone or about both
 
@@ -3149,6 +3158,9 @@ For every integer $n$ such that $n=k^2$ for some integer $k$ and $n>5$, we have 
 
 If $x$ is a real number such that $x\ne n$ for every integer $n$ and $x>0$, then $x\ne1$.
 = Let $x$ be a real number. If $x\ne n$ for every integer $n$, and $x>0$, then $x\ne1$.
+
+If $(a_n)$ is a sequence of real numbers such that $a_n>0$ for all $n$ and \[a_m<1\] for some $m$, then $a_0>0$.
+= Let $(a_n)$ be a sequence of real numbers. If $a_n>0$ for all $n$, and $a_m<1$ for some $m$, then $a_0>0$.
 
 \begin{definition}An integer $n$ is called \emph{tame} if $n=k^2$ for some integer $k$ and $n>5$.\end{definition}
 = \begin{definition}An integer $n$ is called \emph{tame} if $n=k^2$ for some integer $k$, and $n>5$.\end{definition}
