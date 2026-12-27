@@ -14025,13 +14025,14 @@ def noNumberLeft (counts : Bool × (Int × Nat) × Bool → Bool) : Nat → Nat 
   | _, _, _, _ => none
 
 /-- Whether two conditions in front of a claim deny each other (`denies`): `$x<y$` and `$y<x$`, `$x\in A$` and `$x\notin A$`. `hs`: the conditions before those of `t`, in the scope
-of `t`. -/
-def deniedLeft : Nat → List Tm → Tm → Bool
+of `t`. `only`: the conditions that count. -/
+def deniedLeft (only : Tm → Bool) : Nat → List Tm → Tm → Bool
   | 0, _, _ => false
-  | f + 1, hs, .all _ b => deniedLeft f (hs.map (shift 1 0)) b
+  | f + 1, hs, .all _ b => deniedLeft only f (hs.map (shift 1 0)) b
   | f + 1, hs, .imp h b =>
-    let hs := hs ++ Tm.conjuncts (betaDeep 16 h)
-    hs.any (fun t => hs.any (denies t) || match t with | .not p => (Tm.conjuncts p).all hs.contains | _ => false) || deniedLeft f hs b
+    let hs := hs ++ (Tm.conjuncts (betaDeep 16 h)).filter only
+    -- (not `$\emptyset\subseteq A$`, `$x\in\emptyset$`: the author has written the empty set)
+    hs.any (fun t => hs.any (denies t) || match t with | .not p => p != .tt && (Tm.conjuncts p).all hs.contains | _ => false) || deniedLeft only f hs b
   | _, _, _ => false
 
 /-- The kind of number that a statement says a variable to be, and the variable: `1` an integer, `2` a natural number, `3` a rational number. -/
@@ -14222,9 +14223,15 @@ def emit (c : SentCtx) (body : Tm) (cites : List Codes) (vars? : Option (List Co
     if let some k := noNumberLeft (fun _ => true) 64 0 [] body then
       fail E.final (w!"the conditions on " ++ (match vars[k]? with | some v => w!"$" ++ v ++ w!"$" | none => w!"a number of this statement") ++
         w!" exclude each other, with those that hold from the sentences or the `if` before it (`Let $x>0$. … If $x<0$, …`): the statement would say nothing")
-    if deniedLeft 64 [] body then
+    if deniedLeft (fun _ => true) 64 [] body then
       fail E.final (w!"two conditions of this statement exclude each other, with those that hold from the sentences before it (`Let $y$ be a real number with $y>x$. … Let $x>y$.`): " ++
         w!"the statement would say nothing. Where a letter is meant to be a new one, say what it is (Let $x$ be a real number with $x>y$.), or use another letter")
+  -- (`Let $n$ be even. … Let $n$ be odd. …` in a proof: two cases, and the first condition still holds in the second one)
+  let isParity (t : Tm) : Bool := (parityOf t).isSome
+  if c.ctx.kind == .proof && !contra && st.envBinders.any (fun (b : BindInfo) => (match b.pred with | some (.lam _ _ p) => (Tm.conjuncts p).any isParity | _ => false) &&
+      st.opened.any fun (o : Opened) => o.env == st.curEnv && o.name == b.name && o.how == .byLet) && deniedLeft isParity 64 [] body then
+    fail E.final (w!"two conditions of this statement exclude each other: `Let $n$ be even.` still holds behind `Let $n$ be odd.`, and the statement would say nothing. Write the cases as " ++
+      w!"`If $n$ is even, …. If $n$ is odd, …`")
   match c.ctx.kind with
   | .proof => do
     let cited ← cites.mapM citeClaims
@@ -36070,6 +36077,8 @@ def compileAttempt (useFixed : Bool) (envs : List (Codes × Nat)) (c : CState) (
       -- (`For every $a>2$ we have …; for every $a>1$ we have …`, `If $a>2$, then …, while if $a<0$, then …`: the second part is a sentence of its own)
       let own : Nat := 1999999998
       let mut last : Nat := 0
+      -- (the letters that end with the sentence)
+      let mut ended : List Codes := []
       let given ← joinedLet (Compile.firstValuesFirst parts)
       for ((p, sn), i) in given.zipIdx do
         let start := (p.toks.head?.map (·.pos)).getD 0
@@ -36078,7 +36087,9 @@ def compileAttempt (useFixed : Bool) (envs : List (Codes × Nat)) (c : CState) (
         let kindOnly : Bool := s.ctx.kind == .proof && lead == .cond && ((given.drop (i + 1)).find? fun (q : Sentence × Grammar.Sent) =>
           (Natural.items q.1.toks).head?.any (·.key == w!"if")).any fun (q : Sentence × Grammar.Sent) =>
             Natural.isKindAlone (Natural.items (Flex.sentenceBody p.toks)) (Natural.items (Flex.sentenceBody q.1.toks))
-        if kindOnly then modify fun st => { st with lead := .other }
+        if kindOnly then
+          modify fun st => { st with lead := .other }
+          ended := ended ++ Natural.lettersIn (Natural.items p.toks)
         -- (`Then (a) for $x>1$ we have …, and (b) for $x<5$ we have …`: a label stands in front of what the part has alone)
         let labelled : Bool := inResult && last > 0 && (match sn with | .claims .. | .claimsContra .. => true | _ => false) &&
           labelBetween last ((p.toks.filter (last < ·.pos)).foldl (fun n t => min n t.pos) s.stop) asWritten
@@ -36128,6 +36139,7 @@ def compileAttempt (useFixed : Bool) (envs : List (Codes × Nat)) (c : CState) (
         ds := ds ++ d
         cs := cs ++ cl
       Compile.saidBy s.ctx.env own c.idx
+      unless ended.isEmpty do modify fun st => ({ st with curEnv := s.ctx.env } : St).forget s.ctx.env ended
       pure (ds, cs)
     -- (`For $F\subseteq E$, we write …`, a definition that is read as `Let $F\subseteq E$.` and `We write …`: its front binds its
     -- letters in this sentence alone, and for a later definition about them, `forPrefixes`)
@@ -39548,6 +39560,21 @@ def compileOneEmphasized (envs : List (Codes × Nat)) (c : CState) (s : Sentence
       let r := { compileRefused envs c s msg with forced := none }
       { r with ownWords := { name, message := ownWordMessage name said false true } :: r.ownWords }
 
+/-- The word of the vocabulary that a sentence of the running text says of objects under a condition, `An integer $n$ is even if $4$ divides $n$.`: without a verb that names
+(`is called`, `we say that`) and without emphasis, it can define the word for the article, and it can state something with its usual meaning. Not `For us, …`,
+`In this article, …`. -/
+def definesUnnamed (V : Vocab) (s : Sentence) : Option (List Codes) := do
+  if (match s.ctx.kind with | .text => false | _ => true) || !(emphasizedRuns s.toks).isEmpty then none
+  let is := Natural.items (Flex.sentenceBody s.toks)
+  if Natural.has [w!"called", w!"call", w!"calls", w!"say", w!"says", w!"said", w!"termed", w!"named", w!"known", w!"mean", w!"means", w!"meant", w!"define", w!"defined", w!"defines",
+      w!"denote", w!"denotes", w!"denoted", w!"write", w!"written", w!"let", w!"definition", w!"convention", w!"usual", w!"us", w!"throughout", w!"article", w!"paper", w!"note", w!"text",
+      w!"section", w!"follows", w!"sequel", w!"here", w!"now"] is && !(Natural.starts ph!"note that" is) then none
+  let j ← is.findIdx? (·.isIn [w!"is", w!"are"])
+  let r := is.drop (j + 1)
+  let r := if r.head?.any (·.isIn [w!"a", w!"an", w!"the"]) then r.drop 1 else r
+  let name := Marks.nameWords r
+  if name.isEmpty || !hasMeaning V name || !Natural.has [w!"if", w!"iff", w!"when", w!"whenever", w!"provided"] (r.drop name.length) then none else some name
+
 /-- Whether the sentence `s` stands in the list behind a sentence that is not read (`CState.unreadFront`), and then whether that sentence announces cases:
 `We call $f$ tame if it wobbles and \begin{enumerate} \item $f(0)=0$. …`. -/
 def CState.insideUnread (c : CState) (s : Sentence) : Option Bool := match c.unreadFront with
@@ -39628,6 +39655,14 @@ def compileOne (envs : List (Codes × Nat)) (c : CState) (s : Sentence) : CState
   -- (a statement about the usual meaning of a word, where the sentence can be its definition)
   let r := match (if states r && r.st.globs.length == c.st.globs.length then definesOrStates c.st spelt else none) with
     | some msg => { compileRefused envs c s msg with forced := none }
+    | none => r
+  -- (a definition of such a word, where the sentence can be a statement)
+  let r := match (if r.wasRead && !states r && r.st.globs.length > c.st.globs.length then definesUnnamed c.st.vocab spelt else none) with
+    | some name =>
+      let w := (name.intersperse [32]).flatten
+      let r := { compileRefused envs c s (w!"this sentence can say what `" ++ w ++ w!"` means in the article, or state something with the usual meaning of the word: write `We say that … is " ++ w ++
+        w!" if …` for a definition, and `Every … is " ++ w ++ w!" if …` for a statement") with forced := none }
+      { r with ownWords := { name, message := ownWordMessage name (Marks.quoteOf s.toks) false true } :: r.ownWords }
     | none => r
   let inside : Option Bool := c.insideUnread s
   -- (the case has its condition: `\item If $x>1$, then $x^2>1$.`, `\item Suppose that $x>1$. Then $x^2>1$.`)
