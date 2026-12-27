@@ -7440,7 +7440,7 @@ def term : Nat → Scope → PF → MT → M (Tm × Ty)
     if let .app (.id h) [m] := m0 then
       if h == w!"\\@order" then
         let _ ← term f sc none m
-        fail E.final w!"an operation sign of the article stands beside another operation here, and the formula does not say which is applied first: write parentheses, $(x+y)\\oplus z$ or $x+(y\\oplus z)$"
+        fail E.final w!"an operation sign of the article stands beside another operation or a product here, and the formula does not say which is applied first: write parentheses, $(x+y)\\oplus z$ or $x+(y\\oplus z)$, $(2x)\\star y$ or $2(x\\star y)$"
       -- (marks of the formula parser: `Math.besideSums`, and `Math.linked` where the chain is no statement of its own)
       if h == w!"@besidesum" then return ← term f sc pf m
       if h == w!"@more" then

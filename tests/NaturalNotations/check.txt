@@ -16,180 +16,182 @@ tests/NaturalNotations/article.tex:41:1: info: claim 12: 4\cdot 2+1=9
 tests/NaturalNotations/article.tex:47:29: warning: the notation $\lg x$ takes what stands directly after it, and before a further factor the formula does not say where its argument ends: write parentheses, $\lg (xy)$ or $(\lg x)y$: sentence not checked
 tests/NaturalNotations/article.tex:51:29: warning: the notation $\lg x$ takes what stands directly after it, and before a slash the formula does not say where its argument ends: write parentheses, $\lg (x/y)$ or $(\lg x)/y$: sentence not checked
 tests/NaturalNotations/article.tex:59:34: info: claim 13: \forall x\in \mathbb{R},\ \forall y\in \mathbb{R},\ \min\{2\,x,2\,y\}=2\,\min\{x,y\}
-tests/NaturalNotations/article.tex:63:1: info: claim 14: 1+2\cdot 3=7
-tests/NaturalNotations/article.tex:63:1: info: claim 15: 1+2\,(2+2\cdot 1)=9
-tests/NaturalNotations/article.tex:67:34: info: claim 16: \forall x\in \mathbb{R},\ \forall y\in \mathbb{R},\ \min\{x,y\}+\max\{x,y\}=x+y
-tests/NaturalNotations/article.tex:71:34: info: claim 17: \forall x\in \mathbb{R},\ \forall y\in \mathbb{R},\ \min\{2\,x,2\,y\}=2\,\min\{x,y\}
-tests/NaturalNotations/article.tex:75:34: warning: an operation sign of the article stands beside another operation here, and the formula does not say which is applied first: write parentheses, $(x+y)\oplus z$ or $x+(y\oplus z)$: sentence not checked
-tests/NaturalNotations/article.tex:79:34: warning: an operation sign of the article stands beside another operation here, and the formula does not say which is applied first: write parentheses, $(x+y)\oplus z$ or $x+(y\oplus z)$: sentence not checked
-tests/NaturalNotations/article.tex:83:34: warning: $x\wedge y$ or $x\vee y$ beside a sum does not say which is applied first: write parentheses, $(x\wedge y)+z$ or $x\wedge(y+z)$: sentence not checked
-tests/NaturalNotations/article.tex:87:34: warning: $x\wedge y$ or $x\vee y$ beside a sum does not say which is applied first: write parentheses, $(x\wedge y)+z$ or $x\wedge(y+z)$: sentence not checked
-tests/NaturalNotations/article.tex:95:24: info: claim 18: \forall x\in \mathbb{Z},\ \exists z\in \mathbb{R},\ z\in \mathbb{Z}\land x\,(x+1)=2\,z
-tests/NaturalNotations/article.tex:99:32: info: claim 19: \forall x\in \mathbb{Z}\text{ with }0<x,\ x<{x}^{2}+x
-tests/NaturalNotations/article.tex:103:1: warning: $d$ stands alone here, and the article writes $d(x)$ for something else: say what $d$ is (Let $d$ be a real number.), or use another letter: sentence not checked
-tests/NaturalNotations/article.tex:107:1: info: claim 20: \forall x\in \mathbb{R}\text{ with }0<x,\ 0<x\,(x+1)
-tests/NaturalNotations/article.tex:113:24: info: claim 21: \forall x\in \mathbb{R},\ \forall y\in \mathbb{Z},\ (\exists s\in \mathbb{R},\ s\in \mathbb{Z}\land y=2\,s)\land 0<x\Rightarrow 0<x\,(x+1)
-tests/NaturalNotations/article.tex:117:24: warning: $d$ stands alone here, and the article writes $d(x)$ for something else: say what $d$ is (Let $d$ be a real number.), or use another letter: sentence not checked
-tests/NaturalNotations/article.tex:121:1: info: claim 22: \forall x\in \mathbb{R},\ \forall y\in \mathbb{R},\ x\,(y+1)=x\,y+x
-tests/NaturalNotations/article.tex:127:41: info: claim 23: \forall x\in \mathbb{R}\text{ with }x\in \mathbb{Z}\land 5<2\,x+1,\ 3\le x
-tests/NaturalNotations/article.tex:131:44: info: claim 24: \forall x\in \mathbb{R}\text{ with }x\in \mathbb{Z}\land 1\le x,\ 5<2\,x+1\Rightarrow 3\le x
-tests/NaturalNotations/article.tex:135:24: info: claim 25: \forall x\in \mathbb{Z},\ 5<2\,x+1\Rightarrow 3\le x
-tests/NaturalNotations/article.tex:139:32: info: claim 26: \forall x\in \mathbb{Z}\text{ with }0<x,\ 2\,x+1\in \mathbb{Z}\land 3\in \mathbb{Z}\land (\exists y\in \mathbb{R},\ y\in \mathbb{Z}\land 2\,x+1=3\,y)\Rightarrow 1\le x
-tests/NaturalNotations/article.tex:143:1: info: claim 27: \exists y\in \mathbb{R},\ y\in \mathbb{Z}\land 2\cdot 3+1=2\,y+1
-tests/NaturalNotations/article.tex:143:1: info: claim 28: 8<2\cdot 4+1
-tests/NaturalNotations/article.tex:147:1: info: claim 29: 0<2\cdot 3+1
-tests/NaturalNotations/article.tex:147:1: info: claim 30: 0<2\cdot 4+1
-tests/NaturalNotations/article.tex:153:1: info: claim 31: \exists x\in \mathbb{R},\ {x}^{2}=2
-tests/NaturalNotations/article.tex:157:26: info: claim 32: \forall x\in \mathbb{R}\text{ with }0<x,\ \forall y\in \mathbb{R}\text{ with }0<y,\ x<x+y
-tests/NaturalNotations/article.tex:161:1: warning: $a_x$ is a notation of the article, and these words introduce a new object with this name: use another letter. For a condition on the notation write Suppose that …: sentence not checked
-tests/NaturalNotations/article.tex:161:69: warning: a sentence that is not read says what $a_n$ is (`Let $n$ be an integer, and let $a_n$ be a real number with $a_n>5$.`), so what the text has said of it before is not used here: say it in words that are read, or use another symbol: sentence not checked
-tests/NaturalNotations/article.tex:169:12: info: claim 33: \forall x\in \mathbb{Z},\ 5<2\,x+1\Rightarrow 3\le x
-tests/NaturalNotations/article.tex:173:52: info: claim 34: \forall x\in \mathbb{R},\ \forall y\in \mathbb{Z},\ 5<2\,y+1\land 2\,y+1<x\Rightarrow 5<x
-tests/NaturalNotations/article.tex:177:40: info: claim 35: \forall x\in \mathbb{R}\text{ with }{x}^{2}<4,\ x<2
-tests/NaturalNotations/article.tex:181:24: info: defines N (N)
-tests/NaturalNotations/article.tex:181:24: info: definition of N: (x\in \mathbb{R}\,[x\in \mathbb{Z}]\mapsto 2\,x+1)
-tests/NaturalNotations/article.tex:181:57: info: claim 36: \forall x\in \mathbb{Z},\ 5<N(x)\Rightarrow 3\le x
-tests/NaturalNotations/article.tex:184:24: info: defines H (H)
-tests/NaturalNotations/article.tex:184:24: info: definition of H: (x\in \mathbb{R}\,[x\in \mathbb{Z}]\mapsto 2\,x+1)
-tests/NaturalNotations/article.tex:187:21: info: claim 37: \forall x\in \mathbb{Z},\ 5<H(x)\Rightarrow 3\le x
-tests/NaturalNotations/article.tex:191:1: warning: no claim of the result uses $H$: the condition on $H$ is in no claim, and the claims are made without it. If one needs it, say it there (If …, then …); if none does, leave it out
-tests/NaturalNotations/article.tex:191:12: info: claim 38: \forall x\in \mathbb{Z},\ 3\le x
-tests/NaturalNotations/article.tex:195:1: info: claim 39: \forall x\in \mathbb{Z},\ (2\,x+1\in \mathbb{Z}\land 3\in \mathbb{Z}\land (\exists s\in \mathbb{R},\ s\in \mathbb{Z}\land 2\,x+1=3\,s))\land 0<x\Rightarrow 3\le 2\,x+1
-tests/NaturalNotations/article.tex:199:1: info: claim 40: \exists x\in \mathbb{R},\ {x}^{2}=2
-tests/NaturalNotations/article.tex:203:1: warning: $M$ is a notation of the article, and these words introduce a new object with this name: use another letter. For a condition on the notation write Suppose that …: sentence not checked
-tests/NaturalNotations/article.tex:203:31: info: claim 41: \forall x\in \mathbb{Z},\ \neg (x=0)
-tests/NaturalNotations/article.tex:203:31: info: claim 41 follows a sentence that Leanify does not read (line 203): its reading has the hypotheses of the sentences that are read, and may lack one or keep one that has ended
-tests/NaturalNotations/article.tex:209:27: info: claim 42: \forall x\in \mathbb{R}\text{ with }0<x,\ \forall y\in \mathbb{R},\ y<y+x
-tests/NaturalNotations/article.tex:213:27: info: claim 43: \forall x\in \mathbb{R}\text{ with }0<x,\ \forall y\in \mathbb{R},\ 1<x\Rightarrow y+1<y+x
-tests/NaturalNotations/article.tex:217:43: info: claim 44: \forall x\in \mathbb{R}\text{ with }1\le x,\ \forall y\in \mathbb{R},\ y<y+x
-tests/NaturalNotations/article.tex:221:1: info: claim 45: \forall x\in \mathbb{Z}\text{ with }0<x,\ 1<1+x
-tests/NaturalNotations/article.tex:225:34: warning: $b$ is introduced anew here, and the notation $s(x)$ is written with the earlier $b$, of which the text says more: say as much of the new one, write out what the notation stands for, or use another letter for the new one: sentence not checked
-tests/NaturalNotations/article.tex:229:1: warning: $b$ is introduced anew here, and the notation $s(x)$ is written with the earlier $b$, of which the text says more: say as much of the new one, write out what the notation stands for, or use another letter for the new one: sentence not checked
-tests/NaturalNotations/article.tex:233:1: info: defines m (m)
-tests/NaturalNotations/article.tex:233:1: info: definition of m: (x\in \mathbb{R}\mapsto (y\in \mathbb{R}\mapsto \max\{x,y\}))
-tests/NaturalNotations/article.tex:233:58: info: claim 46: \forall x\in \mathbb{R},\ \forall y\in \mathbb{R},\ x\le m(x,y)
-tests/NaturalNotations/article.tex:233:58: info: claim 47: \forall x\in \mathbb{R},\ \forall y\in \mathbb{R},\ \exists z\in \mathbb{R},\ m(x,y)<z
-tests/NaturalNotations/article.tex:237:1: info: defines m (m4)
-tests/NaturalNotations/article.tex:237:1: info: definition of m: (x\in \mathbb{R}\mapsto (y\in \mathbb{R}\mapsto \max\{x,y\}))
-tests/NaturalNotations/article.tex:237:58: warning: the sentence binds $a$ again, and $m$ was defined with the earlier $a$: use another letter for the new one: sentence not checked
-tests/NaturalNotations/article.tex:241:1: info: defines y (y)
-tests/NaturalNotations/article.tex:241:1: info: definition of y: (x\in \mathbb{R}\mapsto x+1)
-tests/NaturalNotations/article.tex:241:43: info: claim 48: \forall x\in \mathbb{R},\ x<y(x)
-tests/NaturalNotations/article.tex:245:1: info: defines y (y6)
-tests/NaturalNotations/article.tex:245:1: info: definition of y: (x\in \mathbb{R}\mapsto x+1)
-tests/NaturalNotations/article.tex:245:43: warning: the sentence binds $x$ again, and $y$ was defined with the earlier $x$: use another letter for the new one: sentence not checked
-tests/NaturalNotations/article.tex:249:1: info: defines c (c)
-tests/NaturalNotations/article.tex:249:1: info: definition of c: (x\in \mathbb{R}\,[0<x]\mapsto \frac{1}{x})
-tests/NaturalNotations/article.tex:249:32: warning: the sentence binds $x$ again, and $c$ was defined with the earlier $x$: use another letter for the new one: sentence not checked
-tests/NaturalNotations/article.tex:249:47: warning: f is not defined: sentence not checked
-tests/NaturalNotations/article.tex:252:28: info: defines \delta_{\cdot} (delta)
-tests/NaturalNotations/article.tex:252:28: info: definition of \delta_{\cdot}: (x\in \mathbb{R}\,[x\in \mathbb{Z}\land 1\le x]\mapsto \frac{1}{x})
-tests/NaturalNotations/article.tex:252:28: info: defines u (u)
-tests/NaturalNotations/article.tex:252:28: info: definition of u: (x\in \mathbb{R}\,[x\in \mathbb{Z}\land 1\le x]\mapsto 2\,x)
-tests/NaturalNotations/article.tex:255:1: info: claim 49: \forall x\in \mathbb{R}\text{ with }x\in \mathbb{Z}\land 5\le x,\ \delta_{x}<1
-tests/NaturalNotations/article.tex:255:1: info: claim 50: \forall x\in \mathbb{R}\text{ with }x\in \mathbb{Z}\land 5\le x,\ 10\le u(x)
-tests/NaturalNotations/article.tex:259:1: info: claim 51: \exists x\in \mathbb{R},\ (x\in \mathbb{Z}\land 1\le x)\land \delta_{x}<\frac{1}{2}
-tests/NaturalNotations/article.tex:263:1: warning: the sentence binds $k$ again, and $u$ was defined with the earlier $k$: use another letter for the new one: sentence not checked
-tests/NaturalNotations/article.tex:267:1: info: claim 52: \forall x\in \mathbb{R}\text{ with }x\in \mathbb{Z}\land 5\le x,\ 10\le u(x)
-tests/NaturalNotations/article.tex:272:79: info: defines K_{\cdot} (K)
-tests/NaturalNotations/article.tex:272:79: info: definition of K_{\cdot}: (x\in \mathbb{R}\,[0<x]\mapsto (y\in \mathbb{R}\to \mathrm{Prop}\,[\operatorname{Finite}(y)]\mapsto x\,(\#y)))
-tests/NaturalNotations/article.tex:273:18: info: defines g_{\cdot} (gFamily)
-tests/NaturalNotations/article.tex:273:18: info: definition of g_{\cdot}: (x\in \mathbb{R}\,[0<x]\mapsto (y\in \mathbb{R}\,[0\le y\land y\le 1]\mapsto x\,y))
-tests/NaturalNotations/article.tex:276:1: info: claim 53: K_{2}(x\mapsto x=1\lor x=3)=4
-tests/NaturalNotations/article.tex:280:1: info: claim 54: g_{2}(\frac{1}{2})=1
-tests/NaturalNotations/article.tex:286:1: info: defines \lVert \cdot\rVert (norm)
-tests/NaturalNotations/article.tex:286:1: info: definition of \lVert \cdot\rVert: (x\in \mathbb{R}\mapsto \lvert x\rvert+1)
-tests/NaturalNotations/article.tex:290:1: info: claim 55: \lVert 1\rVert=2
-tests/NaturalNotations/article.tex:294:1: info: claim 56: \forall x\in \mathbb{R},\ 1\le \lVert x\rVert
-tests/NaturalNotations/article.tex:298:1: warning: unsupported construction: sentence not checked
-tests/NaturalNotations/article.tex:302:1: warning: $\sqrt{x}$ has a fixed meaning, and this sentence gives it another one: take another name or sign for it (let $N(x)=x+1$): sentence not checked
-tests/NaturalNotations/article.tex:306:1: warning: a sentence that is not read says what $|x|$ means in this article (`For $x\in\mathbb{R}$, let $|x|\coloneqq\max\{x,-x\}$.`), so its usual meaning is not used here: say it in words that are read, or use another symbol: sentence not checked
-tests/NaturalNotations/article.tex:310:1: warning: an earlier sentence, which is not read, gives the sign $\sqrt{x}$ another meaning than the usual one: take another name for it, there and here: sentence not checked
-tests/NaturalNotations/article.tex:316:21: info: defines \operatorname{nice} (nice)
-tests/NaturalNotations/article.tex:316:21: info: definition of \operatorname{nice}: (x\in \mathbb{R}\mapsto 0<x\land x<1)
-tests/NaturalNotations/article.tex:320:21: info: defines \operatorname{big} (big)
-tests/NaturalNotations/article.tex:320:21: info: definition of \operatorname{big}: (x\in \mathbb{R}\mapsto (y\in \mathbb{R}\mapsto 0<y\land y<x))
-tests/NaturalNotations/article.tex:324:1: info: defines \operatorname{low} (low)
-tests/NaturalNotations/article.tex:324:1: info: definition of \operatorname{low}: (x\in \mathbb{R}\mapsto x<1)
-tests/NaturalNotations/article.tex:324:50: info: defines \operatorname{fine} (fine)
-tests/NaturalNotations/article.tex:324:50: info: definition of \operatorname{fine}: (x\in \mathbb{R}\mapsto \operatorname{low}(x)\land 0<x)
-tests/NaturalNotations/article.tex:328:1: info: defines \operatorname{tame} (tame)
-tests/NaturalNotations/article.tex:328:1: info: definition of \operatorname{tame}: (x\in \mathbb{R}\,[x\in \mathbb{Z}]\mapsto 5<x\land (\exists y\in \mathbb{R},\ y\in \mathbb{Z}\land x={y}^{2}))
-tests/NaturalNotations/article.tex:332:1: info: defines \operatorname{tiny} (tiny)
-tests/NaturalNotations/article.tex:332:1: info: definition of \operatorname{tiny}: (x\in \mathbb{R}\,[x\in \mathbb{Z}]\mapsto (\exists y\in \mathbb{R},\ y\in \mathbb{Z}\land x={y}^{2})\land 5<x)
-tests/NaturalNotations/article.tex:336:1: info: claim 57: \operatorname{nice}(\frac{1}{2})
-tests/NaturalNotations/article.tex:340:1: info: claim 58: \operatorname{big}(3,2)
-tests/NaturalNotations/article.tex:344:1: info: claim 59: \operatorname{fine}(\frac{1}{2})
-tests/NaturalNotations/article.tex:348:1: info: claim 60: \operatorname{tame}(9)
-tests/NaturalNotations/article.tex:352:1: info: claim 61: \operatorname{tiny}(4)
-tests/NaturalNotations/article.tex:362:1: info: claim 62: \forall x\in \mathbb{R}\text{ with }{x}^{2}<4,\ x<2
-tests/NaturalNotations/article.tex:366:52: info: claim 63: \forall x\in \mathbb{R}\text{ with }{x}^{2}<4,\ -2<x
-tests/NaturalNotations/article.tex:370:1: warning: \eqref{small} is a condition on $x$, and here it is said of $y$: write the condition with $y$: sentence not checked; y is then undefined at line 370
-tests/NaturalNotations/article.tex:374:27: info: claim 64: \forall x\in \mathbb{R}\text{ with }1<x,\ 1<{x}^{2}
-tests/NaturalNotations/article.tex:378:1: info: claim 65: \forall x\in \mathbb{R}\text{ with }1<x,\ 1<{x}^{3}
-tests/NaturalNotations/article.tex:382:38: info: claim 66: \forall x\in \mathbb{R}\text{ with }1<x,\ 1<{x}^{3}
-tests/NaturalNotations/article.tex:386:27: info: claim 67: \forall x\in \mathbb{R}\text{ with }x<0,\ {x}^{3}<0
-tests/NaturalNotations/article.tex:386:51: info: claim 68: \forall x\in \mathbb{R}\text{ with }0<x,\ 0<{x}^{3}
-tests/NaturalNotations/article.tex:390:1: warning: the result cases has several sets of assumptions (cases, or claims with conditions of their own), and these words do not say which are meant: state the assumptions here: sentence not checked
-tests/NaturalNotations/article.tex:396:34: info: claim 69: \forall x\in \mathbb{R},\ \forall y\in \mathbb{R},\ (x<y\Leftrightarrow x+1<y+1)\land (x+1<y+1\Leftrightarrow x+2<y+2)
-tests/NaturalNotations/article.tex:400:34: info: claim 70: \forall x\in \mathbb{R},\ \forall y\in \mathbb{R},\ (x<y\Rightarrow x<y+1)\land (x<y+1\Rightarrow x<y+2)
-tests/NaturalNotations/article.tex:404:34: warning: the signs $\iff$ and $\implies$ stand in one formula, which does not say what they join: write parentheses, $(A\implies B)\iff C$, or two statements: sentence not checked
-tests/NaturalNotations/article.tex:408:34: warning: a chain of the signs $\iff$ or $\implies$ ($A\iff B\iff C$) is read where it is a statement of its own. In a condition, write its parts: $A\iff B$ and $B\iff C$: sentence not checked
-tests/NaturalNotations/article.tex:412:27: info: claim 71: \forall x\in \mathbb{R},\ 1<x\Leftrightarrow 0<x-1
-tests/NaturalNotations/article.tex:412:27: info: claim 72: \forall x\in \mathbb{R},\ 0<x-1\Leftrightarrow 0<2\,x-2
-tests/NaturalNotations/article.tex:416:27: info: claim 73: \forall x\in \mathbb{R}\text{ with }1<x,\ 0<x-1
-tests/NaturalNotations/article.tex:416:27: info: claim 74: \forall x\in \mathbb{R},\ 0<x-1\Leftrightarrow 0<2\,x-2
-tests/NaturalNotations/article.tex:420:27: info: claim 75: \forall x\in \mathbb{R},\ 1<x\Leftrightarrow 0<x-1
-tests/NaturalNotations/article.tex:420:27: info: claim 76: \forall x\in \mathbb{R},\ 0<x-1\Leftrightarrow 0<2\,x-2
-tests/NaturalNotations/article.tex:424:27: warning: the words after two connected statements ($A$ if and only if $B$, $A$ implies $B$, $A$ if $B$) that say one of them again or say more (`which is equivalent to`, `that is`, `which means that`) may refer to the last one or to all that stands before them: write a sentence of its own that names what it refers to ($B$ if and only if $C$): sentence not checked
-tests/NaturalNotations/article.tex:428:27: warning: the words after two connected statements ($A$ if and only if $B$, $A$ implies $B$, $A$ if $B$) that say one of them again or say more (`which is equivalent to`, `that is`, `which means that`) may refer to the last one or to all that stands before them: write a sentence of its own that names what it refers to ($B$ if and only if $C$): sentence not checked
-tests/NaturalNotations/article.tex:432:27: warning: `that is` after a condition may restate the condition or the whole statement: repeat the word of the condition ($A$ if $B$, that is, if $C$), or give the restatement a sentence of its own ($A$ if $B$. That is, $C$): sentence not checked
-tests/NaturalNotations/article.tex:436:27: info: claim 77: \forall x\in \mathbb{R}\text{ with }1<x,\ 0<x-1
-tests/NaturalNotations/article.tex:436:27: info: claim 78: \forall x\in \mathbb{R}\text{ with }1<x,\ 0<2\,x-2
-tests/NaturalNotations/article.tex:440:27: warning: the condition may also be one of the consequence: put it first (If $A$, then $B$, and hence $C$), or give the consequence a sentence of its own ($A$ implies $B$. Hence $C$): sentence not checked
-tests/NaturalNotations/article.tex:446:1: info: defines f (f19)
-tests/NaturalNotations/article.tex:446:1: info: definition of f: (x\in \mathbb{R}\mapsto {x}^{2})
-tests/NaturalNotations/article.tex:446:17: info: defines g (g)
-tests/NaturalNotations/article.tex:446:17: info: definition of g: (x\in \mathbb{R}\mapsto 2\,x)
-tests/NaturalNotations/article.tex:446:17: info: claim 79: f'=g
-tests/NaturalNotations/article.tex:450:12: info: defines y (y21)
-tests/NaturalNotations/article.tex:450:12: info: definition of y: (x\in \mathbb{R}\,[0<x]\mapsto x)
-tests/NaturalNotations/article.tex:450:12: info: claim 80: \forall x\in \mathbb{R}\text{ with }0<x,\ \sup(z\mapsto z<x)=y(x)
-tests/NaturalNotations/article.tex:450:12: info: claim 81: \forall x\in \mathbb{R}\text{ with }0<x,\ 0<y(x)
-tests/NaturalNotations/article.tex:454:22: warning: this sentence of a result or a proof defines a symbol and states what its value is the value of, and the statement is not read: write the definition first and the statement in a sentence of its own (Set $c\coloneqq …$. Then the maximum of … is $c$.): sentence not checked
-tests/NaturalNotations/article.tex:458:12: warning: this sentence of a result or a proof defines a symbol and states what its value is the value of, and the statement is not read: write the definition first and the statement in a sentence of its own (Set $c\coloneqq …$. Then the maximum of … is $c$.): sentence not checked
-tests/NaturalNotations/article.tex:462:1: info: defines f (f22)
-tests/NaturalNotations/article.tex:462:1: info: definition of f: (x\in \mathbb{R}\mapsto {x}^{2})
-tests/NaturalNotations/article.tex:462:17: info: defines S (S)
-tests/NaturalNotations/article.tex:462:17: info: definition of S: (x\in \mathbb{R}\mapsto x=0)
-tests/NaturalNotations/article.tex:462:17: info: claim 82: \forall x\in \mathbb{R},\ f(x)=0\Leftrightarrow S(x)
-tests/NaturalNotations/article.tex:468:1: info: claim 83: (\#\{y : y=1\lor y=3\})=2
-tests/NaturalNotations/article.tex:471:1: warning: "capacity" does not say what kind of object it is: the name of a quantity that the article does not define ends with a word for a number (the chromatic number of a graph $G$), with a noun of the article (the line graph of a graph $G$), or with a word that the preamble declares, as a noun (\usepackage[notions={capacity}]{leanify}) or as the name of a number (\usepackage[quantities={capacity}]{leanify}): sentence not checked
-tests/NaturalNotations/article.tex:474:1: warning: a sentence that is not read says what $|A|$ means in this article (`We write $|A|$ for the capacity of a set $A$.`), so its usual meaning is not used here: say it in words that are read, or use another symbol: sentence not checked
-tests/NaturalNotations/article.tex:478:1: warning: a sentence that is not read says what $|x|$ means in this article (`For $x\in\mathbb{R}$, let $|x|\coloneqq\max\{x,-x\}$.`), so its usual meaning is not used here: say it in words that are read, or use another symbol: sentence not checked
-tests/NaturalNotations/article.tex:486:1: info: claim 84: \max\{3-1,0\}=2
-tests/NaturalNotations/article.tex:486:1: info: claim 85: 2=\max\{3-1,0\}
-tests/NaturalNotations/article.tex:490:27: info: claim 86: \forall x\in \mathbb{R}\text{ with }\max\{3-x,0\}=0,\ 3\le x
-tests/NaturalNotations/article.tex:494:53: info: claim 87: \forall x\in \mathbb{R}\to \mathbb{R},\ 0\le \max\{x(2)-x(1),0\}
-tests/NaturalNotations/article.tex:498:1: info: claim 88: {(1-2)}^{2}\le 1\land {(2-3)}^{2}\le 1
-tests/NaturalNotations/article.tex:502:1: warning: an operation sign of the article stands beside another operation here, and the formula does not say which is applied first: write parentheses, $(x+y)\oplus z$ or $x+(y\oplus z)$: sentence not checked
-tests/NaturalNotations/article.tex:507:1: info: defines z (n15)
-tests/NaturalNotations/article.tex:507:1: info: definition of z: \sin
-tests/NaturalNotations/article.tex:510:1: info: claim 89: z(0)=0
-tests/NaturalNotations/article.tex:514:40: info: claim 90: \forall x\in \mathbb{R}\text{ with }\neg (x=0),\ 0<{x}^{2}
-tests/NaturalNotations/article.tex:518:1: info: claim 91: z(\pi)=0
-tests/NaturalNotations/article.tex:526:27: info: claim 92: \forall x\in \mathbb{R},\ \forall y\in \mathbb{R}\text{ with }0<y,\ x<x+y
-tests/NaturalNotations/article.tex:530:27: warning: $p$ is introduced anew here, and the notation $l(x)$ is written with the earlier $p$: if the notation is about the new one here, write out what it stands for, and if it is not, use another letter for the new one: sentence not checked
-tests/NaturalNotations/article.tex:535:28: warning: unknown noun: if the wibble is clear: sentence not checked
-tests/NaturalNotations/article.tex:538:1: info: claim 93: 2+1=3
-tests/NaturalNotations/article.tex:542:1: info: claim 94: 3<\pi
-tests/NaturalNotations/article.tex:548:1: warning: a sentence that is not read says what $r(n)$ is (`Let $r(n)=n^2$ for every wibble $n$.`), so what the text has said of it before is not used here: say it in words that are read, or use another symbol: sentence not checked
-tests/NaturalNotations/article.tex:551:75: warning: unknown noun: wibble: sentence not checked
-tests/NaturalNotations/article.tex:554:47: warning: variable shadows a definition: \@n15: sentence not checked
-tests/NaturalNotations/article.tex:558:27: warning: a sentence that is not read says what $h(a)$ is (`For a wibble $a\in\mathbb{R}$, we write $h(a)\coloneqq a^2$.`), so what the text has said of it before is not used here: say it in words that are read, or use another symbol: sentence not checked
-tests/NaturalNotations/article.tex: 25 definitions, 95 claims
+tests/NaturalNotations/article.tex:63:34: warning: an operation sign of the article stands beside another operation or a product here, and the formula does not say which is applied first: write parentheses, $(x+y)\oplus z$ or $x+(y\oplus z)$, $(2x)\star y$ or $2(x\star y)$: sentence not checked
+tests/NaturalNotations/article.tex:67:34: warning: $\bullet$ stands beside another operation or a product here, and the formula does not say which is applied first: write parentheses, $(2x)\bullet y$ or $2(x\bullet y)$: sentence not checked
+tests/NaturalNotations/article.tex:71:1: info: claim 14: 1+2\cdot 3=7
+tests/NaturalNotations/article.tex:71:1: info: claim 15: 1+2\,(2+2\cdot 1)=9
+tests/NaturalNotations/article.tex:75:34: info: claim 16: \forall x\in \mathbb{R},\ \forall y\in \mathbb{R},\ \min\{x,y\}+\max\{x,y\}=x+y
+tests/NaturalNotations/article.tex:79:34: info: claim 17: \forall x\in \mathbb{R},\ \forall y\in \mathbb{R},\ \min\{2\,x,2\,y\}=2\,\min\{x,y\}
+tests/NaturalNotations/article.tex:83:34: warning: an operation sign of the article stands beside another operation or a product here, and the formula does not say which is applied first: write parentheses, $(x+y)\oplus z$ or $x+(y\oplus z)$, $(2x)\star y$ or $2(x\star y)$: sentence not checked
+tests/NaturalNotations/article.tex:87:34: warning: an operation sign of the article stands beside another operation or a product here, and the formula does not say which is applied first: write parentheses, $(x+y)\oplus z$ or $x+(y\oplus z)$, $(2x)\star y$ or $2(x\star y)$: sentence not checked
+tests/NaturalNotations/article.tex:91:34: warning: $x\wedge y$ or $x\vee y$ beside a sum does not say which is applied first: write parentheses, $(x\wedge y)+z$ or $x\wedge(y+z)$: sentence not checked
+tests/NaturalNotations/article.tex:95:34: warning: $x\wedge y$ or $x\vee y$ beside a sum does not say which is applied first: write parentheses, $(x\wedge y)+z$ or $x\wedge(y+z)$: sentence not checked
+tests/NaturalNotations/article.tex:103:24: info: claim 18: \forall x\in \mathbb{Z},\ \exists z\in \mathbb{R},\ z\in \mathbb{Z}\land x\,(x+1)=2\,z
+tests/NaturalNotations/article.tex:107:32: info: claim 19: \forall x\in \mathbb{Z}\text{ with }0<x,\ x<{x}^{2}+x
+tests/NaturalNotations/article.tex:111:1: warning: $d$ stands alone here, and the article writes $d(x)$ for something else: say what $d$ is (Let $d$ be a real number.), or use another letter: sentence not checked
+tests/NaturalNotations/article.tex:115:1: info: claim 20: \forall x\in \mathbb{R}\text{ with }0<x,\ 0<x\,(x+1)
+tests/NaturalNotations/article.tex:121:24: info: claim 21: \forall x\in \mathbb{R},\ \forall y\in \mathbb{Z},\ (\exists s\in \mathbb{R},\ s\in \mathbb{Z}\land y=2\,s)\land 0<x\Rightarrow 0<x\,(x+1)
+tests/NaturalNotations/article.tex:125:24: warning: $d$ stands alone here, and the article writes $d(x)$ for something else: say what $d$ is (Let $d$ be a real number.), or use another letter: sentence not checked
+tests/NaturalNotations/article.tex:129:1: info: claim 22: \forall x\in \mathbb{R},\ \forall y\in \mathbb{R},\ x\,(y+1)=x\,y+x
+tests/NaturalNotations/article.tex:135:41: info: claim 23: \forall x\in \mathbb{R}\text{ with }x\in \mathbb{Z}\land 5<2\,x+1,\ 3\le x
+tests/NaturalNotations/article.tex:139:44: info: claim 24: \forall x\in \mathbb{R}\text{ with }x\in \mathbb{Z}\land 1\le x,\ 5<2\,x+1\Rightarrow 3\le x
+tests/NaturalNotations/article.tex:143:24: info: claim 25: \forall x\in \mathbb{Z},\ 5<2\,x+1\Rightarrow 3\le x
+tests/NaturalNotations/article.tex:147:32: info: claim 26: \forall x\in \mathbb{Z}\text{ with }0<x,\ 2\,x+1\in \mathbb{Z}\land 3\in \mathbb{Z}\land (\exists y\in \mathbb{R},\ y\in \mathbb{Z}\land 2\,x+1=3\,y)\Rightarrow 1\le x
+tests/NaturalNotations/article.tex:151:1: info: claim 27: \exists y\in \mathbb{R},\ y\in \mathbb{Z}\land 2\cdot 3+1=2\,y+1
+tests/NaturalNotations/article.tex:151:1: info: claim 28: 8<2\cdot 4+1
+tests/NaturalNotations/article.tex:155:1: info: claim 29: 0<2\cdot 3+1
+tests/NaturalNotations/article.tex:155:1: info: claim 30: 0<2\cdot 4+1
+tests/NaturalNotations/article.tex:161:1: info: claim 31: \exists x\in \mathbb{R},\ {x}^{2}=2
+tests/NaturalNotations/article.tex:165:26: info: claim 32: \forall x\in \mathbb{R}\text{ with }0<x,\ \forall y\in \mathbb{R}\text{ with }0<y,\ x<x+y
+tests/NaturalNotations/article.tex:169:1: warning: $a_x$ is a notation of the article, and these words introduce a new object with this name: use another letter. For a condition on the notation write Suppose that …: sentence not checked
+tests/NaturalNotations/article.tex:169:69: warning: a sentence that is not read says what $a_n$ is (`Let $n$ be an integer, and let $a_n$ be a real number with $a_n>5$.`), so what the text has said of it before is not used here: say it in words that are read, or use another symbol: sentence not checked
+tests/NaturalNotations/article.tex:177:12: info: claim 33: \forall x\in \mathbb{Z},\ 5<2\,x+1\Rightarrow 3\le x
+tests/NaturalNotations/article.tex:181:52: info: claim 34: \forall x\in \mathbb{R},\ \forall y\in \mathbb{Z},\ 5<2\,y+1\land 2\,y+1<x\Rightarrow 5<x
+tests/NaturalNotations/article.tex:185:40: info: claim 35: \forall x\in \mathbb{R}\text{ with }{x}^{2}<4,\ x<2
+tests/NaturalNotations/article.tex:189:24: info: defines N (N)
+tests/NaturalNotations/article.tex:189:24: info: definition of N: (x\in \mathbb{R}\,[x\in \mathbb{Z}]\mapsto 2\,x+1)
+tests/NaturalNotations/article.tex:189:57: info: claim 36: \forall x\in \mathbb{Z},\ 5<N(x)\Rightarrow 3\le x
+tests/NaturalNotations/article.tex:192:24: info: defines H (H)
+tests/NaturalNotations/article.tex:192:24: info: definition of H: (x\in \mathbb{R}\,[x\in \mathbb{Z}]\mapsto 2\,x+1)
+tests/NaturalNotations/article.tex:195:21: info: claim 37: \forall x\in \mathbb{Z},\ 5<H(x)\Rightarrow 3\le x
+tests/NaturalNotations/article.tex:199:1: warning: no claim of the result uses $H$: the condition on $H$ is in no claim, and the claims are made without it. If one needs it, say it there (If …, then …); if none does, leave it out
+tests/NaturalNotations/article.tex:199:12: info: claim 38: \forall x\in \mathbb{Z},\ 3\le x
+tests/NaturalNotations/article.tex:203:1: info: claim 39: \forall x\in \mathbb{Z},\ (2\,x+1\in \mathbb{Z}\land 3\in \mathbb{Z}\land (\exists s\in \mathbb{R},\ s\in \mathbb{Z}\land 2\,x+1=3\,s))\land 0<x\Rightarrow 3\le 2\,x+1
+tests/NaturalNotations/article.tex:207:1: info: claim 40: \exists x\in \mathbb{R},\ {x}^{2}=2
+tests/NaturalNotations/article.tex:211:1: warning: $M$ is a notation of the article, and these words introduce a new object with this name: use another letter. For a condition on the notation write Suppose that …: sentence not checked
+tests/NaturalNotations/article.tex:211:31: info: claim 41: \forall x\in \mathbb{Z},\ \neg (x=0)
+tests/NaturalNotations/article.tex:211:31: info: claim 41 follows a sentence that Leanify does not read (line 211): its reading has the hypotheses of the sentences that are read, and may lack one or keep one that has ended
+tests/NaturalNotations/article.tex:217:27: info: claim 42: \forall x\in \mathbb{R}\text{ with }0<x,\ \forall y\in \mathbb{R},\ y<y+x
+tests/NaturalNotations/article.tex:221:27: info: claim 43: \forall x\in \mathbb{R}\text{ with }0<x,\ \forall y\in \mathbb{R},\ 1<x\Rightarrow y+1<y+x
+tests/NaturalNotations/article.tex:225:43: info: claim 44: \forall x\in \mathbb{R}\text{ with }1\le x,\ \forall y\in \mathbb{R},\ y<y+x
+tests/NaturalNotations/article.tex:229:1: info: claim 45: \forall x\in \mathbb{Z}\text{ with }0<x,\ 1<1+x
+tests/NaturalNotations/article.tex:233:34: warning: $b$ is introduced anew here, and the notation $s(x)$ is written with the earlier $b$, of which the text says more: say as much of the new one, write out what the notation stands for, or use another letter for the new one: sentence not checked
+tests/NaturalNotations/article.tex:237:1: warning: $b$ is introduced anew here, and the notation $s(x)$ is written with the earlier $b$, of which the text says more: say as much of the new one, write out what the notation stands for, or use another letter for the new one: sentence not checked
+tests/NaturalNotations/article.tex:241:1: info: defines m (m)
+tests/NaturalNotations/article.tex:241:1: info: definition of m: (x\in \mathbb{R}\mapsto (y\in \mathbb{R}\mapsto \max\{x,y\}))
+tests/NaturalNotations/article.tex:241:58: info: claim 46: \forall x\in \mathbb{R},\ \forall y\in \mathbb{R},\ x\le m(x,y)
+tests/NaturalNotations/article.tex:241:58: info: claim 47: \forall x\in \mathbb{R},\ \forall y\in \mathbb{R},\ \exists z\in \mathbb{R},\ m(x,y)<z
+tests/NaturalNotations/article.tex:245:1: info: defines m (m4)
+tests/NaturalNotations/article.tex:245:1: info: definition of m: (x\in \mathbb{R}\mapsto (y\in \mathbb{R}\mapsto \max\{x,y\}))
+tests/NaturalNotations/article.tex:245:58: warning: the sentence binds $a$ again, and $m$ was defined with the earlier $a$: use another letter for the new one: sentence not checked
+tests/NaturalNotations/article.tex:249:1: info: defines y (y)
+tests/NaturalNotations/article.tex:249:1: info: definition of y: (x\in \mathbb{R}\mapsto x+1)
+tests/NaturalNotations/article.tex:249:43: info: claim 48: \forall x\in \mathbb{R},\ x<y(x)
+tests/NaturalNotations/article.tex:253:1: info: defines y (y6)
+tests/NaturalNotations/article.tex:253:1: info: definition of y: (x\in \mathbb{R}\mapsto x+1)
+tests/NaturalNotations/article.tex:253:43: warning: the sentence binds $x$ again, and $y$ was defined with the earlier $x$: use another letter for the new one: sentence not checked
+tests/NaturalNotations/article.tex:257:1: info: defines c (c)
+tests/NaturalNotations/article.tex:257:1: info: definition of c: (x\in \mathbb{R}\,[0<x]\mapsto \frac{1}{x})
+tests/NaturalNotations/article.tex:257:32: warning: the sentence binds $x$ again, and $c$ was defined with the earlier $x$: use another letter for the new one: sentence not checked
+tests/NaturalNotations/article.tex:257:47: warning: f is not defined: sentence not checked
+tests/NaturalNotations/article.tex:260:28: info: defines \delta_{\cdot} (delta)
+tests/NaturalNotations/article.tex:260:28: info: definition of \delta_{\cdot}: (x\in \mathbb{R}\,[x\in \mathbb{Z}\land 1\le x]\mapsto \frac{1}{x})
+tests/NaturalNotations/article.tex:260:28: info: defines u (u)
+tests/NaturalNotations/article.tex:260:28: info: definition of u: (x\in \mathbb{R}\,[x\in \mathbb{Z}\land 1\le x]\mapsto 2\,x)
+tests/NaturalNotations/article.tex:263:1: info: claim 49: \forall x\in \mathbb{R}\text{ with }x\in \mathbb{Z}\land 5\le x,\ \delta_{x}<1
+tests/NaturalNotations/article.tex:263:1: info: claim 50: \forall x\in \mathbb{R}\text{ with }x\in \mathbb{Z}\land 5\le x,\ 10\le u(x)
+tests/NaturalNotations/article.tex:267:1: info: claim 51: \exists x\in \mathbb{R},\ (x\in \mathbb{Z}\land 1\le x)\land \delta_{x}<\frac{1}{2}
+tests/NaturalNotations/article.tex:271:1: warning: the sentence binds $k$ again, and $u$ was defined with the earlier $k$: use another letter for the new one: sentence not checked
+tests/NaturalNotations/article.tex:275:1: info: claim 52: \forall x\in \mathbb{R}\text{ with }x\in \mathbb{Z}\land 5\le x,\ 10\le u(x)
+tests/NaturalNotations/article.tex:280:79: info: defines K_{\cdot} (K)
+tests/NaturalNotations/article.tex:280:79: info: definition of K_{\cdot}: (x\in \mathbb{R}\,[0<x]\mapsto (y\in \mathbb{R}\to \mathrm{Prop}\,[\operatorname{Finite}(y)]\mapsto x\,(\#y)))
+tests/NaturalNotations/article.tex:281:18: info: defines g_{\cdot} (gFamily)
+tests/NaturalNotations/article.tex:281:18: info: definition of g_{\cdot}: (x\in \mathbb{R}\,[0<x]\mapsto (y\in \mathbb{R}\,[0\le y\land y\le 1]\mapsto x\,y))
+tests/NaturalNotations/article.tex:284:1: info: claim 53: K_{2}(x\mapsto x=1\lor x=3)=4
+tests/NaturalNotations/article.tex:288:1: info: claim 54: g_{2}(\frac{1}{2})=1
+tests/NaturalNotations/article.tex:294:1: info: defines \lVert \cdot\rVert (norm)
+tests/NaturalNotations/article.tex:294:1: info: definition of \lVert \cdot\rVert: (x\in \mathbb{R}\mapsto \lvert x\rvert+1)
+tests/NaturalNotations/article.tex:298:1: info: claim 55: \lVert 1\rVert=2
+tests/NaturalNotations/article.tex:302:1: info: claim 56: \forall x\in \mathbb{R},\ 1\le \lVert x\rVert
+tests/NaturalNotations/article.tex:306:1: warning: unsupported construction: sentence not checked
+tests/NaturalNotations/article.tex:310:1: warning: $\sqrt{x}$ has a fixed meaning, and this sentence gives it another one: take another name or sign for it (let $N(x)=x+1$): sentence not checked
+tests/NaturalNotations/article.tex:314:1: warning: a sentence that is not read says what $|x|$ means in this article (`For $x\in\mathbb{R}$, let $|x|\coloneqq\max\{x,-x\}$.`), so its usual meaning is not used here: say it in words that are read, or use another symbol: sentence not checked
+tests/NaturalNotations/article.tex:318:1: warning: an earlier sentence, which is not read, gives the sign $\sqrt{x}$ another meaning than the usual one: take another name for it, there and here: sentence not checked
+tests/NaturalNotations/article.tex:324:21: info: defines \operatorname{nice} (nice)
+tests/NaturalNotations/article.tex:324:21: info: definition of \operatorname{nice}: (x\in \mathbb{R}\mapsto 0<x\land x<1)
+tests/NaturalNotations/article.tex:328:21: info: defines \operatorname{big} (big)
+tests/NaturalNotations/article.tex:328:21: info: definition of \operatorname{big}: (x\in \mathbb{R}\mapsto (y\in \mathbb{R}\mapsto 0<y\land y<x))
+tests/NaturalNotations/article.tex:332:1: info: defines \operatorname{low} (low)
+tests/NaturalNotations/article.tex:332:1: info: definition of \operatorname{low}: (x\in \mathbb{R}\mapsto x<1)
+tests/NaturalNotations/article.tex:332:50: info: defines \operatorname{fine} (fine)
+tests/NaturalNotations/article.tex:332:50: info: definition of \operatorname{fine}: (x\in \mathbb{R}\mapsto \operatorname{low}(x)\land 0<x)
+tests/NaturalNotations/article.tex:336:1: info: defines \operatorname{tame} (tame)
+tests/NaturalNotations/article.tex:336:1: info: definition of \operatorname{tame}: (x\in \mathbb{R}\,[x\in \mathbb{Z}]\mapsto 5<x\land (\exists y\in \mathbb{R},\ y\in \mathbb{Z}\land x={y}^{2}))
+tests/NaturalNotations/article.tex:340:1: info: defines \operatorname{tiny} (tiny)
+tests/NaturalNotations/article.tex:340:1: info: definition of \operatorname{tiny}: (x\in \mathbb{R}\,[x\in \mathbb{Z}]\mapsto (\exists y\in \mathbb{R},\ y\in \mathbb{Z}\land x={y}^{2})\land 5<x)
+tests/NaturalNotations/article.tex:344:1: info: claim 57: \operatorname{nice}(\frac{1}{2})
+tests/NaturalNotations/article.tex:348:1: info: claim 58: \operatorname{big}(3,2)
+tests/NaturalNotations/article.tex:352:1: info: claim 59: \operatorname{fine}(\frac{1}{2})
+tests/NaturalNotations/article.tex:356:1: info: claim 60: \operatorname{tame}(9)
+tests/NaturalNotations/article.tex:360:1: info: claim 61: \operatorname{tiny}(4)
+tests/NaturalNotations/article.tex:370:1: info: claim 62: \forall x\in \mathbb{R}\text{ with }{x}^{2}<4,\ x<2
+tests/NaturalNotations/article.tex:374:52: info: claim 63: \forall x\in \mathbb{R}\text{ with }{x}^{2}<4,\ -2<x
+tests/NaturalNotations/article.tex:378:1: warning: \eqref{small} is a condition on $x$, and here it is said of $y$: write the condition with $y$: sentence not checked; y is then undefined at line 378
+tests/NaturalNotations/article.tex:382:27: info: claim 64: \forall x\in \mathbb{R}\text{ with }1<x,\ 1<{x}^{2}
+tests/NaturalNotations/article.tex:386:1: info: claim 65: \forall x\in \mathbb{R}\text{ with }1<x,\ 1<{x}^{3}
+tests/NaturalNotations/article.tex:390:38: info: claim 66: \forall x\in \mathbb{R}\text{ with }1<x,\ 1<{x}^{3}
+tests/NaturalNotations/article.tex:394:27: info: claim 67: \forall x\in \mathbb{R}\text{ with }x<0,\ {x}^{3}<0
+tests/NaturalNotations/article.tex:394:51: info: claim 68: \forall x\in \mathbb{R}\text{ with }0<x,\ 0<{x}^{3}
+tests/NaturalNotations/article.tex:398:1: warning: the result cases has several sets of assumptions (cases, or claims with conditions of their own), and these words do not say which are meant: state the assumptions here: sentence not checked
+tests/NaturalNotations/article.tex:404:34: info: claim 69: \forall x\in \mathbb{R},\ \forall y\in \mathbb{R},\ (x<y\Leftrightarrow x+1<y+1)\land (x+1<y+1\Leftrightarrow x+2<y+2)
+tests/NaturalNotations/article.tex:408:34: info: claim 70: \forall x\in \mathbb{R},\ \forall y\in \mathbb{R},\ (x<y\Rightarrow x<y+1)\land (x<y+1\Rightarrow x<y+2)
+tests/NaturalNotations/article.tex:412:34: warning: the signs $\iff$ and $\implies$ stand in one formula, which does not say what they join: write parentheses, $(A\implies B)\iff C$, or two statements: sentence not checked
+tests/NaturalNotations/article.tex:416:34: warning: a chain of the signs $\iff$ or $\implies$ ($A\iff B\iff C$) is read where it is a statement of its own. In a condition, write its parts: $A\iff B$ and $B\iff C$: sentence not checked
+tests/NaturalNotations/article.tex:420:27: info: claim 71: \forall x\in \mathbb{R},\ 1<x\Leftrightarrow 0<x-1
+tests/NaturalNotations/article.tex:420:27: info: claim 72: \forall x\in \mathbb{R},\ 0<x-1\Leftrightarrow 0<2\,x-2
+tests/NaturalNotations/article.tex:424:27: info: claim 73: \forall x\in \mathbb{R}\text{ with }1<x,\ 0<x-1
+tests/NaturalNotations/article.tex:424:27: info: claim 74: \forall x\in \mathbb{R},\ 0<x-1\Leftrightarrow 0<2\,x-2
+tests/NaturalNotations/article.tex:428:27: info: claim 75: \forall x\in \mathbb{R},\ 1<x\Leftrightarrow 0<x-1
+tests/NaturalNotations/article.tex:428:27: info: claim 76: \forall x\in \mathbb{R},\ 0<x-1\Leftrightarrow 0<2\,x-2
+tests/NaturalNotations/article.tex:432:27: warning: the words after two connected statements ($A$ if and only if $B$, $A$ implies $B$, $A$ if $B$) that say one of them again or say more (`which is equivalent to`, `that is`, `which means that`) may refer to the last one or to all that stands before them: write a sentence of its own that names what it refers to ($B$ if and only if $C$): sentence not checked
+tests/NaturalNotations/article.tex:436:27: warning: the words after two connected statements ($A$ if and only if $B$, $A$ implies $B$, $A$ if $B$) that say one of them again or say more (`which is equivalent to`, `that is`, `which means that`) may refer to the last one or to all that stands before them: write a sentence of its own that names what it refers to ($B$ if and only if $C$): sentence not checked
+tests/NaturalNotations/article.tex:440:27: warning: `that is` after a condition may restate the condition or the whole statement: repeat the word of the condition ($A$ if $B$, that is, if $C$), or give the restatement a sentence of its own ($A$ if $B$. That is, $C$): sentence not checked
+tests/NaturalNotations/article.tex:444:27: info: claim 77: \forall x\in \mathbb{R}\text{ with }1<x,\ 0<x-1
+tests/NaturalNotations/article.tex:444:27: info: claim 78: \forall x\in \mathbb{R}\text{ with }1<x,\ 0<2\,x-2
+tests/NaturalNotations/article.tex:448:27: warning: the condition may also be one of the consequence: put it first (If $A$, then $B$, and hence $C$), or give the consequence a sentence of its own ($A$ implies $B$. Hence $C$): sentence not checked
+tests/NaturalNotations/article.tex:454:1: info: defines f (f19)
+tests/NaturalNotations/article.tex:454:1: info: definition of f: (x\in \mathbb{R}\mapsto {x}^{2})
+tests/NaturalNotations/article.tex:454:17: info: defines g (g)
+tests/NaturalNotations/article.tex:454:17: info: definition of g: (x\in \mathbb{R}\mapsto 2\,x)
+tests/NaturalNotations/article.tex:454:17: info: claim 79: f'=g
+tests/NaturalNotations/article.tex:458:12: info: defines y (y21)
+tests/NaturalNotations/article.tex:458:12: info: definition of y: (x\in \mathbb{R}\,[0<x]\mapsto x)
+tests/NaturalNotations/article.tex:458:12: info: claim 80: \forall x\in \mathbb{R}\text{ with }0<x,\ \sup(z\mapsto z<x)=y(x)
+tests/NaturalNotations/article.tex:458:12: info: claim 81: \forall x\in \mathbb{R}\text{ with }0<x,\ 0<y(x)
+tests/NaturalNotations/article.tex:462:22: warning: this sentence of a result or a proof defines a symbol and states what its value is the value of, and the statement is not read: write the definition first and the statement in a sentence of its own (Set $c\coloneqq …$. Then the maximum of … is $c$.): sentence not checked
+tests/NaturalNotations/article.tex:466:12: warning: this sentence of a result or a proof defines a symbol and states what its value is the value of, and the statement is not read: write the definition first and the statement in a sentence of its own (Set $c\coloneqq …$. Then the maximum of … is $c$.): sentence not checked
+tests/NaturalNotations/article.tex:470:1: info: defines f (f22)
+tests/NaturalNotations/article.tex:470:1: info: definition of f: (x\in \mathbb{R}\mapsto {x}^{2})
+tests/NaturalNotations/article.tex:470:17: info: defines S (S)
+tests/NaturalNotations/article.tex:470:17: info: definition of S: (x\in \mathbb{R}\mapsto x=0)
+tests/NaturalNotations/article.tex:470:17: info: claim 82: \forall x\in \mathbb{R},\ f(x)=0\Leftrightarrow S(x)
+tests/NaturalNotations/article.tex:476:1: info: claim 83: (\#\{y : y=1\lor y=3\})=2
+tests/NaturalNotations/article.tex:479:1: warning: "capacity" does not say what kind of object it is: the name of a quantity that the article does not define ends with a word for a number (the chromatic number of a graph $G$), with a noun of the article (the line graph of a graph $G$), or with a word that the preamble declares, as a noun (\usepackage[notions={capacity}]{leanify}) or as the name of a number (\usepackage[quantities={capacity}]{leanify}): sentence not checked
+tests/NaturalNotations/article.tex:482:1: warning: a sentence that is not read says what $|A|$ means in this article (`We write $|A|$ for the capacity of a set $A$.`), so its usual meaning is not used here: say it in words that are read, or use another symbol: sentence not checked
+tests/NaturalNotations/article.tex:486:1: warning: a sentence that is not read says what $|x|$ means in this article (`For $x\in\mathbb{R}$, let $|x|\coloneqq\max\{x,-x\}$.`), so its usual meaning is not used here: say it in words that are read, or use another symbol: sentence not checked
+tests/NaturalNotations/article.tex:494:1: info: claim 84: \max\{3-1,0\}=2
+tests/NaturalNotations/article.tex:494:1: info: claim 85: 2=\max\{3-1,0\}
+tests/NaturalNotations/article.tex:498:27: info: claim 86: \forall x\in \mathbb{R}\text{ with }\max\{3-x,0\}=0,\ 3\le x
+tests/NaturalNotations/article.tex:502:53: info: claim 87: \forall x\in \mathbb{R}\to \mathbb{R},\ 0\le \max\{x(2)-x(1),0\}
+tests/NaturalNotations/article.tex:506:1: info: claim 88: {(1-2)}^{2}\le 1\land {(2-3)}^{2}\le 1
+tests/NaturalNotations/article.tex:510:1: warning: an operation sign of the article stands beside another operation or a product here, and the formula does not say which is applied first: write parentheses, $(x+y)\oplus z$ or $x+(y\oplus z)$, $(2x)\star y$ or $2(x\star y)$: sentence not checked
+tests/NaturalNotations/article.tex:515:1: info: defines z (n15)
+tests/NaturalNotations/article.tex:515:1: info: definition of z: \sin
+tests/NaturalNotations/article.tex:518:1: info: claim 89: z(0)=0
+tests/NaturalNotations/article.tex:522:40: info: claim 90: \forall x\in \mathbb{R}\text{ with }\neg (x=0),\ 0<{x}^{2}
+tests/NaturalNotations/article.tex:526:1: info: claim 91: z(\pi)=0
+tests/NaturalNotations/article.tex:534:27: info: claim 92: \forall x\in \mathbb{R},\ \forall y\in \mathbb{R}\text{ with }0<y,\ x<x+y
+tests/NaturalNotations/article.tex:538:27: warning: $p$ is introduced anew here, and the notation $l(x)$ is written with the earlier $p$: if the notation is about the new one here, write out what it stands for, and if it is not, use another letter for the new one: sentence not checked
+tests/NaturalNotations/article.tex:543:28: warning: unknown noun: if the wibble is clear: sentence not checked
+tests/NaturalNotations/article.tex:546:1: info: claim 93: 2+1=3
+tests/NaturalNotations/article.tex:550:1: info: claim 94: 3<\pi
+tests/NaturalNotations/article.tex:556:1: warning: a sentence that is not read says what $r(n)$ is (`Let $r(n)=n^2$ for every wibble $n$.`), so what the text has said of it before is not used here: say it in words that are read, or use another symbol: sentence not checked
+tests/NaturalNotations/article.tex:559:75: warning: unknown noun: wibble: sentence not checked
+tests/NaturalNotations/article.tex:562:47: info: claim 95: \forall x\in \mathbb{R}\to \mathrm{Prop},\ \forall y\in \mathbb{R}\text{ with }x(y),\ \exists s\in \mathbb{R},\ x(s)\land s+1=y+1
+tests/NaturalNotations/article.tex:566:27: warning: a sentence that is not read says what $h(a)$ is (`For a wibble $a\in\mathbb{R}$, we write $h(a)\coloneqq a^2$.`), so what the text has said of it before is not used here: say it in words that are read, or use another symbol: sentence not checked
+tests/NaturalNotations/article.tex: 25 definitions, 96 claims
   text: 30 compiled, 3 failed, 9 prose (of 42)
-  results: 153 compiled, 40 failed, 0 prose (of 193)
-  all: 183 compiled, 43 failed, 9 prose (of 235)
-tests/NaturalNotations/article.tex: 1 of the 95 claims follows a sentence of its result or proof that is not read: its reading may lack a hypothesis, or keep one that has ended (--claims names it)
+  results: 156 compiled, 41 failed, 0 prose (of 197)
+  all: 186 compiled, 44 failed, 9 prose (of 239)
+tests/NaturalNotations/article.tex: 1 of the 96 claims follows a sentence of its result or proof that is not read: its reading may lack a hypothesis, or keep one that has ended (--claims names it)
 tests/NaturalNotations/article.tex: nouns without a reading: wibble (to use a noun without defining it: \usepackage[notions={…}]{leanify}, docs/writing.md)

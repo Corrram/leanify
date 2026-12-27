@@ -452,9 +452,10 @@ def standsAlone (before after : Option Tok) : Bool :=
 
 /-! ### A sign between two terms
 
-`We write $a\oplus b$ for …` gives a sign between two terms a meaning. What the two terms are says the formula, as for every operation sign: in
-`$2x\oplus yz$` they are the products `2x` and `yz`. Beside a sum, a quotient, another operation, a minus sign or the name of a function without
-parentheses, the formula does not say which is applied first: a finding. The terms of a relation (`We write $a\sim b$ if …`) are whole sums. -/
+`We write $a\oplus b$ for …` gives a sign between two terms a meaning. What the two terms are says the formula: in `$2x\oplus yz$` they are the products
+`2x` and `yz`, as everywhere for this sign (`bindsLess`), and for a new sign nothing says how strongly it binds (`$2\cdot2\uparrow3$`, `$2x\star y$`).
+Beside a sum, a quotient, another operation, a minus sign or the name of a function without parentheses, the formula does not say which is applied first
+either: a finding. The terms of a relation (`We write $a\sim b$ if …`) are whole sums. -/
 
 /-- What a part of a formula is for an operation sign in the same term: a factor whose end shows (a letter, a number, a group, `\frac ab`, `f(x)`), a
 sign of a product, the name of a function whose argument has no parentheses, a big operator, another operation sign, or the end of the term. -/
@@ -555,6 +556,25 @@ def besideSign (op s : Tok) : Beside :=
   if (a == 1 && b ≥ 4) || (a == 2 && b == 4) then .times
   else if (a ≥ 3 && b == 1) || (a == 4 && b == 2) then .ends
   else .sign
+
+/-- An operation sign that binds less than a product wherever it is used: `2x\oplus y`, `AB\cup C`, `ab\bmod n`. -/
+def bindsLess (op : Tok) : Bool := (usual op).isSome ||
+  (match op with | .cmd n => [w!"bmod", w!"sqcup", w!"sqcap", w!"smallsetminus", w!"Cup", w!"Cap"].contains n | _ => false)
+
+/-- An operand that is no product: one factor, also with a sign before it (`-y`), the value of a function (`f(x)`, `\sin x`), or a sum to its end
+(`\sum_ix_i`). `x(y+1)` is a product where `x` is one of the letters `numbers`. -/
+def isOneFactor (numbers : List Tok) (o : Parts) : Bool :=
+  let minus (p : Beside × List PTok) : Bool := p.1 == .factor && p.2.length == 1 && p.2.all fun q => strength q.tok == 1
+  match o.dropWhile minus with
+  | [] | [_] => true
+  | (k, u) :: (k', u') :: more =>
+    let letter : Bool := match u.head?.map (fun (p : PTok) => p.tok) with
+      | some (Tok.mvar c) => !numbers.contains (Tok.mvar c)
+      -- (`\mathbb{E}[X]`, `\hat f(x)`)
+      | some (Tok.cmd n) => (Math.isNameCmd n || Math.wFonts.contains n || Math.decorations.contains n || n == w!"hat" || n == w!"widehat") &&
+          !numbers.contains (Tok.cmd n)
+      | _ => false
+    k == .big || (more.isEmpty && (k == .name || (k == .factor && k' == .factor && letter && u'.head?.any fun p => p.tok == .msym 40 || p.tok == .msym 91)))
 
 /-- The names of functions, and the operators whose subscript says what they range over. -/
 def functionNames : List Codes := Math.wFunctions ++ [w!"gcd", w!"lcm", w!"arg", w!"hom", w!"Pr", w!"sgn", w!"lg", w!"max", w!"min", w!"sup", w!"inf"]
@@ -793,13 +813,13 @@ def orderMark : Tok := .cmd w!"@order"
 /-- The meanings `members` of a notation `$a\oplus b$` for the sign `sig` between two terms (`i`, `j`: the argument on its left and on its right), in
 all formulas of `ts`. `before`: what stands before them, nothing of a term (`0`), a relation (`1`) or a term (`2`). A sign that has a usual meaning
 keeps it for the arguments that the notation is not for (`\@alt(…)`, `Elab.pickAlt`), and only for arguments of the notation the order of the
-operations matters (`\@order(…)`). -/
-def rewriteSign (inForce declared : List Tok) (i : Nat) (sig : List TItem) (j : Nat) (members : List Template) (stmt : Bool) :
+operations matters (`\@order(…)`). `numbers`: the letters that are known to be numbers. -/
+def rewriteSign (inForce declared numbers : List Tok) (i : Nat) (sig : List TItem) (j : Nat) (members : List Template) (stmt : Bool) :
     Nat → Nat → List PTok → List PTok
   | 0, _, ts => ts
   | _ + 1, _, [] => []
   | f + 1, before, t :: ts =>
-    let next := rewriteSign inForce declared i sig j members stmt f
+    let next := rewriteSign inForce declared numbers i sig j members stmt f
     let op := signHead sig
     -- (`x\sim y\wedge y\sim z`: the connective behind a statement)
     if before == 2 && t.math && t.tok != op && (t.tok == .cmd w!"wedge" || t.tok == .cmd w!"vee") then t :: next 0 ts else
@@ -852,7 +872,7 @@ def rewriteSign (inForce declared : List Tok) (i : Nat) (sig : List TItem) (j : 
       | [] => ([], [])
     let dots (o : Parts) : Bool := o.any fun p => match p.2 with | [q] => (match q.tok with | .cmd n => dotsCmds.contains n | _ => false) | _ => false
     let whole (o : Parts) : Bool := !o.isEmpty && !dots o && o.head?.all (·.1 != .times) && o.getLast?.all (·.1 != .times)
-    let clear : Bool := os.all whole && !name front &&
+    let clear : Bool := os.all whole && !name front && (a != 2 || bindsLess op || os.all (isOneFactor numbers)) &&
       (if a == 1 then ss.all (fun s => s.length == 1 && s.all fun p => strength p.tok == 1) && os.dropLast.all (!big ·)
        else ss.length == 1 && os.dropLast.all (fun o => !big o && !name o) && (front.isEmpty || !os.any big) && (a != 5 || (os.getLastD []).length == 1))
     -- the operands from the left (of an unclear term, those that are there: whether the notation is for them)
@@ -1156,8 +1176,8 @@ def bothOrders (tpl : Template) : List Template :=
   | _ => [tpl]
 
 /-- All templates, in order, three times (a notation may use an earlier one). `inForce` are the letters that the text has bound where
-the sentence stands, `declared` those whose kind it declares (`boundClash`). -/
-def rewriteAll (tpls : List Template) (ts : List PTok) (inForce declared : List Tok := []) : List PTok :=
+the sentence stands, `declared` those whose kind it declares (`boundClash`), `numbers` those that are known to be numbers (`isOneFactor`). -/
+def rewriteAll (tpls : List Template) (ts : List PTok) (inForce declared numbers : List Tok := []) : List PTok :=
   if tpls.isEmpty then ts else
   -- Check only the templates in scope. Mark a conflict where the notation is
   -- used, including inside the expansion of another notation.
@@ -1210,7 +1230,7 @@ def rewriteAll (tpls : List Template) (ts : List PTok) (inForce declared : List 
       if members.isEmpty then rewrite inForce declared tpl (acc.length + 1) acc
       else match signOf tpl.pat with
       | some (i, sig, j) =>
-        if acc.any (·.tok == signHead sig) then rewriteSign inForce declared i sig j members (members.any (·.states)) (acc.length + 1) 0 acc else acc
+        if acc.any (·.tok == signHead sig) then rewriteSign inForce declared numbers i sig j members (members.any (·.states)) (acc.length + 1) 0 acc else acc
       | none => rewriteOver inForce declared tpl.pat members (acc.length + 1) none acc) ts
   let plain := plainScripts (fun (p : PTok) => some p.tok) ts
   let out := if operations.isEmpty then pass (pass (pass plain)) else (pass (pass (pass (hide 0 false plain)))).map shown
@@ -27827,19 +27847,26 @@ def tyHead : Ty → Option Nat
   | .tapp f _ => tyHead f
   | _ => none
 
+/-- Whether the objects of a type constructor of the vocabulary are maps, or sets. -/
+def isMapType (V : Vocab) (c : Nat) : Bool :=
+  (V.methods ++ V.generic.methods).any fun (m : Method) => (m.op == .call || m.op == .sig) && tyHead m.ty == some c
+
+@[inherit_doc isMapType]
+def isSetType (V : Vocab) (c : Nat) : Bool :=
+  (V.tycons[c]?).any fun (t : TyCon) => (w!"Sub").isPrefixOf t.lean || [w!"Finset", w!"Multiset", w!"Ideal", w!"Filter"].contains t.lean
+
 /-- Whether an object of one type constructor of the vocabulary can be one of the other: two kinds of maps (a homomorphism of rings is one of groups), two
 kinds of sets, or two structures of which one has the other (a metric and its topology). An edge is no graph. -/
 def kinTypes (V : Vocab) (c d : Nat) : Bool :=
-  let isMap (c : Nat) : Bool := (V.methods ++ V.generic.methods).any fun (m : Method) => (m.op == .call || m.op == .sig) && tyHead m.ty == some c
-  let isSet (c : Nat) : Bool := (V.tycons[c]?).any fun (t : TyCon) => (w!"Sub").isPrefixOf t.lean || [w!"Finset", w!"Multiset", w!"Ideal", w!"Filter"].contains t.lean
   let gives (c d : Nat) : Bool := (V.tycons[c]?).any fun (t : TyCon) => t.gives.contains d
-  c == d || (isMap c && isMap d) || (isSet c && isSet d) || gives c d || gives d c
+  c == d || (isMapType V c && isMapType V d) || (isSetType V c && isSetType V d) || gives c d || gives d c
 
 /-- Whether an object of the type `b` is certainly none of the kind `a`: a set is no element of it, and a function or a set is no number and no point of a
 space. -/
 def apartTy (V : Vocab) : Ty → Ty → Bool
   | .fn a b, .fn c d => a == .fn c d || c == .fn a b || apartTy V a c || apartTy V b d
-  | .fn a _, t | t, .fn a _ => a == t || t == .real || t == .prop || (match t with | .tvar _ => true | _ => false)
+  | .fn a _, t | t, .fn a _ => a == t || t == .real || t == .prop || (match t with | .tvar _ => true | _ => false) ||
+      (tyHead t).any fun c => !(isMapType V c || isSetType V c)
   | .real, t | t, .real => match t with | .tvar _ | .tapp _ _ | .prop => true | _ => false
   | a, b => match tyHead a, tyHead b with | some c, some d => !kinTypes V c d | _, _ => false
 
@@ -27882,8 +27909,13 @@ does not state: no new letter takes their place. Nor is a notation read to which
 second value: such a finding about the notation of a sign (`SymMacro`); the third one: the state with the notations that the sentence settles. -/
 def withNotations (st : St) (sec env : Nat) (proved : Option Nat) (only assumed : List Codes) (tpls : List Template) (toks : List PTok) (inForce declared : List Tok) :
     List PTok × Option Codes × St :=
-  let macros := st.symMacros.filter fun (c : SymMacro) => !(c.owes.isEmpty && c.ended.isEmpty) && toks.any fun p => p.math && p.tok == .cmd (c.sym.drop 1)
-  if tpls.isEmpty && macros.isEmpty then (toks, none, st) else
+  let written (c : SymMacro) : Bool := toks.any fun p => p.math && p.tok == .cmd (c.sym.drop 1)
+  let macros := st.symMacros.filter fun (c : SymMacro) => !(c.owes.isEmpty && c.ended.isEmpty) && written c
+  -- (the operation signs that the article explains by a notation here, and by nothing else)
+  let operations : List Codes := ((st.symMacros.filter fun (c : SymMacro) => c.on.isNone && Math.opSyms.contains (c.sym.drop 1) && written c &&
+    (match c.env with | some e => e == env || proved == some e | none => !st.globs.any fun (g : Glob) => g.key == c.sym) &&
+    !(st.envBinders ++ st.fixedAt sec).any fun b => b.name == c.sym).map fun (c : SymMacro) => c.sym).eraseDups
+  if tpls.isEmpty && macros.isEmpty && operations.isEmpty then (toks, none, st) else
   -- (of the notations to which an unread sentence has given another meaning, those that a later sentence has explained anew are gone)
   let endedBy (es : List Ended) : Option Codes := (es.find? fun (e : Ended) => e.env.all fun e => e == env || proved == some e).map (·.message)
   let tpls := if tpls.all (·.ended.isEmpty) then tpls else
@@ -27919,6 +27951,27 @@ def withNotations (st : St) (sec env : Nat) (proved : Option Nat) (only assumed 
   let anew (v name : Codes) : Codes := anewText v name false
   let nameOf (pat : List TItem) : Codes := Notation.patternText pat fun k => ([w!"x", w!"y", w!"z", w!"u", w!"v"][k]?).getD w!"w"
   let force : List Tok := inForce ++ toks.filterMap fun p => if p.math then some p.tok else none
+  -- (the letters that are numbers: those in force, and those that a phrase introduces here, `for all real numbers $x$ and $y$`, `if $x$ is an integer`)
+  let numbers : List Tok :=
+    let here := (is.zipIdx.flatMap fun (i, k) => match i with
+      | .mt ts =>
+        let between (i : Natural.Item) : Bool := match i with | .mt _ => true | .wd w _ => w == w!"and" | .ot p => p.tok == .punct 44
+        let isNoun (i : Natural.Item) : Bool := i.isIn [w!"number", w!"numbers", w!"integer", w!"integers", w!"reals"]
+        let behind := (is.drop (k + 1)).dropWhile between
+        let noun := ((is.take k).reverse.dropWhile between).head?.any isNoun ||
+          (behind.head?.any (·.isIn [w!"is", w!"are", w!"be", w!"denotes", w!"denote"]) &&
+            ((behind.take 7).takeWhile fun i => match i with | .wd _ _ => true | _ => false).any isNoun)
+        let set := Flex.splitTop (· == .cmd w!"in") (Natural.bodyOf ts)
+        (match set with
+          | some (l, _, r) => if noun || r.head?.any (·.tok == .cmd w!"mathbb") then Natural.letters (Flex.formulaOf 0 l) else []
+          | none => if noun then Natural.letters ts else [])
+      | _ => [])
+    let old := (Natural.lettersIn is).filter fun v => (held v).any (·.ty == .real) && !new.any fun x => x.letters.any (·.1 == v)
+    (here ++ old).filterMap Math.keyTok
+  -- (`2x\star y`: nothing says that the sign binds less than the product, `Notation.isOneFactor`)
+  let unclear (ts : List PTok) (sym : Codes) : Bool :=
+    let sign : Template := { pat := [.slot 0, .fixed (.cmd (sym.drop 1)), .slot 1], repl := [.slot 0, .slot 1] }
+    (Notation.rewriteAll [sign] ts force declared numbers).any (·.tok == Notation.orderMark)
   -- (an unread sentence about objects of another kind than those of which the formula uses the notation)
   let spares (t : Template) (bound : List Codes) (ts : List PTok) (e : Ended) : Bool :=
     if e.kinds.isEmpty && e.sets.isEmpty then false else
@@ -27985,9 +28038,11 @@ def withNotations (st : St) (sec env : Nat) (proved : Option Nat) (only assumed 
     let lates : List (Codes × Ty × List Tm × Codes) := (tpls.flatMap fun (t : Template) => match late t.settled names again t.owes t.says (nameOf t.pat) with
       | [] => []
       | l => if used t then l else []) ++ signs.flatMap fun (c : SymMacro) => late c.settled names again c.owes c.says (nameOfSign c)
-    (Notation.rewriteAll tpls ts force declared,
-      signs.findSome? fun c => ((endedBy c.ended).filter fun _ => latest c).orElse fun _ =>
-        (c.owes.find? (other c.settled names again bound)).map fun b => anew b.name (nameOfSign c),
+    (Notation.rewriteAll tpls ts force declared numbers,
+      (signs.findSome? fun c => ((endedBy c.ended).filter fun _ => latest c).orElse fun _ =>
+        (c.owes.find? (other c.settled names again bound)).map fun b => anew b.name (nameOfSign c)).orElse fun _ =>
+        (operations.find? (unclear ts)).map fun s => w!"$" ++ s ++ w!"$ stands beside another operation or a product here, and the formula does not say which is " ++
+          w!"applied first: write parentheses, $(2x)" ++ s ++ w!" y$ or $2(x" ++ s ++ w!" y)$",
       lates)
   let out := is.zipIdx.map fun (i, k) => match i with
     | .mt ts => one k ts

@@ -2071,8 +2071,29 @@ We denote $4n+1$ by $v_n$. \begin{theorem} We have $v_2=9$. \end{theorem}
 We write $\bar x$ for $1-x$. \begin{theorem} Let $x$ be a real number. Then $\bar x^2\ge0$. \end{theorem}
 = \begin{theorem} Let $x$ be a real number. Then $(1-x)^2\ge0$. \end{theorem}
 
-We write $x\star y$ for $\min\{x,y\}$. \begin{theorem} Let $x$ and $y$ be real numbers. Then $2x\star3y\le2x$. \end{theorem}
+We write $x\star y$ for $\min\{x,y\}$. \begin{theorem} Let $x$ and $y$ be real numbers. Then $(2x)\star(3y)\le2x$. \end{theorem}
 = \begin{theorem} Let $x$ and $y$ be real numbers. Then $\min\{2x,3y\}\le2x$. \end{theorem}
+
+We write $x\star y$ for $\min\{x,y\}$. \begin{theorem} Let $x$ and $y$ be real numbers. Then $2x\star3y\le2x$. \end{theorem}
+! the formula does not say which is applied first
+
+We write $x\star y$ for $x+2y$. \begin{theorem} Let $x$ and $y$ be real numbers. Then $2x\star y=2x+2y$. \end{theorem}
+! the formula does not say which is applied first
+
+We write $a\uparrow b$ for $a^b$. \begin{theorem} We have $2\cdot2\uparrow3=16$. \end{theorem}
+! the formula does not say which is applied first
+
+We write $a\uparrow b$ for $a^b$. \begin{theorem} We have $2\uparrow3\cdot2=16$. \end{theorem}
+! the formula does not say which is applied first
+
+We write $a\uparrow b$ for $a^b$. \begin{theorem} We have $2\cdot(2\uparrow3)=16$. \end{theorem}
+= \begin{theorem} We have $2\cdot2^3=16$. \end{theorem}
+
+We write $a\uparrow b$ for $a^b$. \begin{theorem} Let $x$ be a real number. Then $x(x+1)\uparrow2\ge0$. \end{theorem}
+! the formula does not say which is applied first
+
+We write $a\oplus b$ for $a+2b$. \begin{theorem} Let $x$ and $y$ be real numbers. Then $2x\oplus y=2x+2y$. \end{theorem}
+= \begin{theorem} Let $x$ and $y$ be real numbers. Then $2x+2y=2x+2y$. \end{theorem}
 
 We write $x\star y$ for $\min\{x,y\}$. \begin{theorem} Let $x$ and $y$ be real numbers. Then $x\star y+1\le x+1$. \end{theorem}
 ! the formula does not say which is applied first
