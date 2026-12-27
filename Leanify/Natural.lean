@@ -2064,13 +2064,16 @@ def madeNew (is : Items) : List Codes :=
       let words := (rest.drop 1).takeWhile (·.isIn adjectives)
       !words.isEmpty && ((rest.drop (words.length + 1)).head?).all fun i => ends i || i.isIn [w!"with", w!"such", w!"satisfying", w!"where"]
     else (relsOf (formula k)).all relation && (is[k + 1]?).all ends
-  -- (`for $k=1,\ldots,n$`, `for $k\in\{1,\ldots,n\}$`, `for $k\in\mathbb{N}$`, `for $1\le k\le n$`: the values that the letter takes)
+  -- (`for $k=1,\ldots,n$`, `for $k\in\{1,\ldots,n\}$`, `for $x\in A$`, `for $F\subseteq E$`, `for $1\le k\le n$`: what the letter is. The few values of
+  -- `for $x\in\{0,1\}$` are a condition)
   let values (x : New) : Bool :=
     let ts := bodyOf (formula x.place)
     let dots : Bool := ts.any fun t => [Tok.cmd w!"dots", .cmd w!"ldots", .cmd w!"cdots", .cmd w!"dotsc"].contains t.tok
     match relsOf (formula x.place) with
-    | [r] => (dots && (r == .msym 61 || r == .cmd w!"in")) ||
-        (r == .cmd w!"in" && ((ts.dropWhile (·.tok != .cmd w!"in")).drop 1).head?.any (·.tok == .cmd w!"mathbb"))
+    | [r] =>
+      let set := (ts.dropWhile (·.tok != r)).drop 1
+      let few : Bool := set.head?.any (·.tok == .csym 123) && !set.any fun t => [Tok.msym 58, .msym 124, .cmd w!"mid", .cmd w!"colon"].contains t.tok
+      (dots && r == .msym 61) || ([Tok.cmd w!"in", .cmd w!"subseteq", .cmd w!"subset", .cmd w!"subsetneq"].contains r && (dots || !few))
     | [r, s] => isBound r && isBound s && x.letters.all fun v => Math.isIndexLetter v.1
     | _ => false
   let new (x : New) : Bool :=

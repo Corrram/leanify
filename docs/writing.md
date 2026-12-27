@@ -12690,6 +12690,8 @@ bound: one number `M`, or every `M`. The place where the sentence writes the let
 | `If $f(y)>f(x)$ for all $y\ne x$, then $x=0$.` | refused: the range introduces `x` for the condition alone, and the statement names it. Introduce it before: `Let $x$ be a real number. If …`, or `For every $x$, if …` |
 | `If $n$ has a prime divisor $p$, then $p\le n$.`, `If there is an integer $k>m$, then $k>0$.`, `If $n$ has a divisor $d$ and $d>1$, then …` | refused: a phrase that says that there is an object introduces its letter for itself alone. Write `If $p$ is a prime divisor of $n$, then $p\le n$.`, `If $n$ has a divisor $d$ with $d>1$, then …` |
 | `There is a real number $c>0$ with $c^2=2$. If $y>c$, then $y^2>2$.`, `Suppose that $a_k\le0$ for some integer $k\ge1$. Then $a_{k+1}\le0$.` | refused, for the same reason: the letter holds in the sentence alone that says that there is an object. Introduce it for the sentences after it: `Let $c>0$ be a real number with $c^2=2$. If $y>c$, then $y^2>2$.` |
+| `There is a real number $M$ with $M>5$, and every $x>M$ satisfies $x>5$.`, `If $m>2$ for some $m\in A$, then $x>1$ for every $x>m$.`, `Not every real number $x$ satisfies $x^2>x$. If $y>x$, then $y^2>x$.` | refused, for the same reason: the letter comes back in a bound. In `There is a real number $M$ with $M>5$, and $x>5$ for every $x>M$.` it is the same `M` |
+| `There is a real number $x>M$ with $x<4$.`, `Then $f(x)\le f(y)$ for some $y>x$.` | refused: the object that a claim says to exist does not depend on a letter that nothing introduces. Introduce it before: `Let $M$ be a real number.` |
 
 The letters `e` and `i` can also be constants:
 
@@ -12815,6 +12817,7 @@ does not say what it is: `Suppose that $M>1$.`, `If $M>1$, then …`, `Let $M\ne
 | `Let $M\in[0,1]$.`, `Let $M=2$.`, `Let $M\coloneqq2$.` | a set or a value after `let` |
 | `If $M\colon A\to B$ is injective, …` | a signature |
 | `We have $M^2>0$ for all $M>0$.`, `For every $M\in A$ we have …` | a range after `every` or `all` |
+| `For $M\in A$ we have …`, `For $M\subseteq A$, we write …`, `… for $M=1,\ldots,n$`, `… for $1\le k\le n$` with the letter of an index | the values after `for`. A list without dots, `for $M\in\{0,1\}$`, is a condition |
 
 Such a sentence can also give a meaning to a symbol or a word that has one already. From there on
 the usual meaning, or the one of an earlier definition, is not used. A later sentence with the
@@ -12823,6 +12826,7 @@ symbol or the word is refused, and the finding quotes the sentence that is not r
 | not read | refused after it |
 | --- | --- |
 | `Let $\pi$ be the wibble of $G$.`, `There is an element $e$ with $ee=e$.`, `The wibble of $G$ is denoted by $\Gamma$.` | `$\pi>3$`, `$e>2$`, `$\Gamma(3)=2$` |
+| `Let $H$ be a wibble with an edge $e\in H$.`, `Let $S$ be a wibble with projection $\pi\colon S\to T$.` | `$e>2$`, `$\pi>3$` |
 | `Here $\pi(x)$ denotes the number of primes up to $x$.`, `We write $\lVert x\rVert$ for the distance from $x$ to the next integer.` | `$\pi(x)$`, but not `$\pi$`; `$\lVert x\rVert$` |
 | `Let $q$ be the nice exponent of $G$.`, where `q` is defined before | `$q>4$` |
 | `Let $s(n)=n^2$ for every wibble $n$.`, where the article writes `$s(n)$` for something else before | `$s(2)=4$` |
