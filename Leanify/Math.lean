@@ -100,6 +100,12 @@ inductive MTok where
 
 namespace MT
 
+/-- Whether a symbol with the subscript `i` is the letter `v`, one with a numeral as subscript (`x_0`). -/
+def isWithNumeral (v : Codes) (b i : MT) : Bool :=
+  match b, i with
+  | .id x, .num n => v == x ++ [95] ++ (Nat.toDigits 10 n).map Char.toNat
+  | _, _ => false
+
 /-- Replace the variable `v` by `k` (for the terms of a sum with numeral bounds).
 Binders of `v` (an integral or image over `v`, a sum over `v`) are left alone. -/
 def substId (v : Codes) (k : MT) : Nat → MT → MT
@@ -109,7 +115,7 @@ def substId (v : Codes) (k : MT) : Nat → MT → MT
     match m with
     | .id n => if n == v then k else .id n
     | .num n => .num n
-    | .sub b i => .sub (go b) (go i)
+    | .sub b i => if isWithNumeral v b i then k else .sub (go b) (go i)
     | .sup b e => .sup (go b) (go e)
     | .hat x => .hat (go x)
     | .app g args => .app (go g) (args.map go)
@@ -179,7 +185,10 @@ def names : Nat → MT → List Codes
 /-- Whether the letter `v` occurs in a formula. -/
 def mentions (v : Codes) : Nat → MT → Bool
   | 0, _ => false
-  | f + 1, m => (match m with | .id w => w == v | _ => false) || (children m).any (mentions v f)
+  | f + 1, m => (match m with | .id w => w == v | .sub b i => isWithNumeral v b i | _ => false) || (children m).any (mentions v f)
+
+/-- A formula in which the letters `vs` that have a numeral as subscript (`x_0`) are names, as the letters without one. -/
+def withNames (vs : List Codes) (m : MT) : MT := vs.foldl (fun m v => if v.contains 95 then substId v (.id v) 64 m else m) m
 
 /-- A term `t` that a sum, an integral, a limit or a set around it gives a letter of its own, one of `ws`, or (`quant`) a quantifier. -/
 def besideOne (quant : Bool) (ws : List Codes) (t : MT) : MT :=
@@ -194,13 +203,11 @@ def besideParts (m : MT) : MT × List Codes × Bool :=
     if s == w!"@with" then (t, ws.filterMap (fun w => match w with | .id x => some x | _ => none), q == 1) else (m, [], false)
   | _ => (m, [], false)
 
-/-- The terms with the letter `v` in their subscript or among their arguments (`x_v`, `x_{v+1}`, `f(v)`, `f'(v-1)`), where no sum,
-integral, limit, map or quantifier of the formula binds `v`. A term that also has a letter which one of these binds is marked
-(`besideOne`). -/
-def valueTerms (v : Codes) : Nat → MT → List MT
+/-- `valueTerms` of a formula in which the letter `v` is a name. -/
+def valueTermsOf (v : Codes) : Nat → MT → List MT
   | 0, _ => []
   | f + 1, m =>
-    let go (xs : List MT) : List MT := xs.flatMap (valueTerms v f)
+    let go (xs : List MT) : List MT := xs.flatMap (valueTermsOf v f)
     match m with
     | .sub b i => (if mentions v 32 i then [m] else []) ++ go [b, i]
     | .app g args =>
@@ -219,6 +226,11 @@ def valueTerms (v : Codes) : Nat → MT → List MT
     | .setCond p cs => if mentions v 32 p then [] else (go (p :: cs)).map (besideOne false (names 16 p))
     | .mapsto p b => if mentions v 32 p then [] else (go [b]).map (besideOne false (names 16 p))
     | _ => go (children m)
+
+/-- The terms with the letter `v` in their subscript or among their arguments (`x_v`, `x_{v+1}`, `f(v)`, `f'(v-1)`), where no sum,
+integral, limit, map or quantifier of the formula binds `v`. A term that also has a letter which one of these binds is marked
+(`besideOne`). In the terms, a letter `x_0` is a name (`withNames`). -/
+def valueTerms (v : Codes) (f : Nat) (m : MT) : List MT := valueTermsOf v f (withNames [v] m)
 
 /-- The sums, integrals, limits, maps and sets in a formula: the letters that one binds, what says their range, what it binds them in, and
 whether it is an integral between two bounds. -/
@@ -836,6 +848,18 @@ def sameTerm : Nat → MT → MT → Bool
 def isUnstatedReals : MT → Bool
   | .ival (.neg (.id a)) (.id b) true true => a == w!"\\infty" && b == w!"\\infty"
   | _ => false
+
+/-- A bound on one letter (`$j<5$`, `$1\le j<5$`): the letter, and the bound as the domain of a binder. -/
+def boundOf (φ : MT) : Option (Codes × MT) :=
+  let inf : MT := .id w!"\\infty"
+  match φ with
+  | .chain (.id v) [(.ge, a)] => some (v, .ival a inf false true)
+  | .chain (.id v) [(.gt, a)] => some (v, .ival a inf true true)
+  | .chain (.id v) [(.le, b)] => some (v, .ival (.neg inf) b true false)
+  | .chain (.id v) [(.lt, b)] => some (v, .ival (.neg inf) b true true)
+  | .chain a [(r, .id v), (s, b)] =>
+    if (r == .lt || r == .le) && (s == .lt || s == .le) then some (v, .ival a b (r == .lt) (s == .lt)) else none
+  | _ => none
 
 /-- Whether a domain, below the mark of `alone`, is the one of a letter that the words bind without a domain and without a bound
 (`Grammar.bareDomain`). -/
