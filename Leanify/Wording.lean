@@ -283,7 +283,8 @@ def displaySides (seg : List PTok) : Option (List (List PTok) × DisplayEnd) := 
     | q :: more@(_ :: _) =>
       if q.head?.any (·.tok == .cmd w!"forall") then
         some (more.reverse, .ranges true (((partsTop (·.tok == .cmd w!"forall") 0 [] q).map stripped).filter (!·.isEmpty)))
-      else match insideParens q with
+      -- (`(x\ge0),` at the end of a row)
+      else match insideParens (stripped q) with
         | some inner => if hasTopRelation inner then some (more.reverse, .ranges false (rangeParts inner)) else none
         | none => some (sides, .none)
     | [] => none
