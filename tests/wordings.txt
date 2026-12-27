@@ -2194,6 +2194,137 @@ Let $A=\emptyset$ be the empty set. Then $A\subseteq\mathbb{R}$.
 Let $c=5$ be the critical constant. Then $c>4$.
 = Let $c=5$. Then $c>4$.
 
+# Words and signs with a usual meaning that the article defines
+
+\begin{definition}A function $f\colon\mathbb{R}\to\mathbb{R}$ is called \emph{increasing} if $f(x)<f(y)$ whenever $x<y$.\end{definition} \begin{theorem}Let $f$ be an increasing function. Then $f(0)<f(1)$.\end{theorem}
+= \begin{definition}A function $f\colon\mathbb{R}\to\mathbb{R}$ is called \emph{increasing} if $f(x)<f(y)$ whenever $x<y$.\end{definition} \begin{theorem}Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Suppose that $f$ is increasing. Then $f(0)<f(1)$.\end{theorem}
+
+\begin{definition}A function $f\colon\mathbb{R}\to\mathbb{R}$ is called \emph{increasing} if $f(x)<f(y)$ whenever $x<y$.\end{definition} \begin{theorem}Let $f\colon\mathbb{R}\to\mathbb{R}$ be increasing. Then $f(0)<f(1)$.\end{theorem}
+= \begin{definition}A function $f\colon\mathbb{R}\to\mathbb{R}$ is called \emph{increasing} if $f(x)<f(y)$ whenever $x<y$.\end{definition} \begin{theorem}Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Suppose that $f$ is increasing. Then $f(0)<f(1)$.\end{theorem}
+
+\begin{definition}A function $f\colon\mathbb{R}\to\mathbb{R}$ is called \emph{increasing} if $f(x)<f(y)$ whenever $x<y$.\end{definition} \begin{theorem}Every increasing function $f\colon\mathbb{R}\to\mathbb{R}$ satisfies $f(0)<f(1)$.\end{theorem}
+= \begin{definition}A function $f\colon\mathbb{R}\to\mathbb{R}$ is called \emph{increasing} if $f(x)<f(y)$ whenever $x<y$.\end{definition} \begin{theorem}Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Suppose that $f$ is increasing. Then $f(0)<f(1)$.\end{theorem}
+
+\begin{definition}A function $f\colon\mathbb{R}\to\mathbb{R}$ is called \emph{increasing} if $f(x)<f(y)$ whenever $x<y$.\end{definition} \begin{theorem}If $f$ is an increasing function, then $f(0)<f(1)$.\end{theorem}
+= \begin{definition}A function $f\colon\mathbb{R}\to\mathbb{R}$ is called \emph{increasing} if $f(x)<f(y)$ whenever $x<y$.\end{definition} \begin{theorem}Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Suppose that $f$ is increasing. Then $f(0)<f(1)$.\end{theorem}
+
+\begin{definition}A function $f\colon\mathbb{R}\to\mathbb{R}$ is called \emph{increasing} if $f(x)<f(y)$ whenever $x<y$.\end{definition} \begin{theorem}Let $f$ be an increasing bounded function. Then $f(0)<f(1)$.\end{theorem}
+= \begin{definition}A function $f\colon\mathbb{R}\to\mathbb{R}$ is called \emph{increasing} if $f(x)<f(y)$ whenever $x<y$.\end{definition} \begin{theorem}Let $f\colon\mathbb{R}\to\mathbb{R}$ be a bounded function. Suppose that $f$ is increasing. Then $f(0)<f(1)$.\end{theorem}
+
+\begin{definition}A function $f\colon\mathbb{R}\to\mathbb{R}$ is called \emph{increasing} if $f(x)<f(y)$ whenever $x<y$.\end{definition} \begin{theorem}Let $f$ be an increasing continuous function. Then $f(0)<f(1)$.\end{theorem}
+= \begin{definition}A function $f\colon\mathbb{R}\to\mathbb{R}$ is called \emph{increasing} if $f(x)<f(y)$ whenever $x<y$.\end{definition} \begin{theorem}Let $f\colon\mathbb{R}\to\mathbb{R}$ be a continuous function. Suppose that $f$ is increasing. Then $f(0)<f(1)$.\end{theorem}
+
+\begin{definition}A function $f\colon\mathbb{R}\to\mathbb{R}$ is called \emph{increasing} if $f(x)<f(y)$ whenever $x<y$.\end{definition} \begin{theorem}Let $f\colon\mathbb{R}\to\mathbb{R}$ be increasing and bounded. Then $f(0)<f(1)$.\end{theorem}
+= \begin{definition}A function $f\colon\mathbb{R}\to\mathbb{R}$ is called \emph{increasing} if $f(x)<f(y)$ whenever $x<y$.\end{definition} \begin{theorem}Let $f\colon\mathbb{R}\to\mathbb{R}$ be a bounded function. Suppose that $f$ is increasing. Then $f(0)<f(1)$.\end{theorem}
+
+\begin{definition}A function $f\colon\mathbb{R}\to\mathbb{R}$ is called \emph{increasing} if $f(x)<f(y)$ whenever $x<y$.\end{definition} \begin{theorem}The function $x\mapsto x^3$ is increasing.\end{theorem}
+= \begin{definition}A function $f\colon\mathbb{R}\to\mathbb{R}$ is called \emph{increasing} if $f(x)<f(y)$ whenever $x<y$.\end{definition} \begin{theorem}The map $x\mapsto x^3$ is increasing.\end{theorem}
+
+\begin{definition}A function $f\colon\mathbb{R}\to\mathbb{R}$ is called \emph{increasing} if $f(x)<f(y)$ whenever $x<y$.\end{definition} \begin{theorem}Let $f\colon\mathbb{R}\to\mathbb{R}$ be increasing on $[0,1]$. Then $f(0)<f(1)$.\end{theorem}
+! has a meaning of its own in this article
+
+\begin{definition}A function $f\colon\mathbb{R}\to\mathbb{R}$ is called \emph{increasing} if $f(x)<f(y)$ whenever $x<y$.\end{definition} \begin{theorem}Let $f$ be a strictly increasing function. Then $f(0)<f(1)$.\end{theorem}
+! has a meaning of its own in this article
+
+\begin{definition}A function $f\colon\mathbb{R}\to\mathbb{R}$ is called \emph{increasing} if $f(x)<f(y)$ whenever $x<y$.\end{definition} \begin{theorem}Let $f$ be a decreasing function. Then $f(0)\ge f(1)$.\end{theorem}
+! has none, so its usual meaning is not used here
+
+\begin{definition}A function $f\colon\mathbb{R}\to\mathbb{R}$ is called \emph{increasing} if $f(x)<f(y)$ whenever $x<y$.\end{definition} \begin{theorem}Let $f\colon\mathbb{R}\to\mathbb{R}$ be monotone. Then $f(0)\le f(1)$.\end{theorem}
+! has none, so its usual meaning is not used here
+
+\begin{definition}A function $f\colon\mathbb{R}\to\mathbb{R}$ is called \emph{increasing} if $f(x)<f(y)$ whenever $x<y$.\end{definition} \begin{theorem}Let $f\colon[0,1]\to\mathbb{R}$ be increasing. Then $f(0)<f(1)$.\end{theorem}
+! is defined for functions on $\mathbb{R}$, and here it is said of a function on another set
+
+\begin{definition}A function $f\colon\mathbb{R}\to\mathbb{R}$ is called \emph{increasing} if $f(x)<f(y)$ whenever $x<y$.\end{definition} \begin{theorem}Let $(a_n)$ be an increasing sequence of real numbers. Then $a_1<a_2$.\end{theorem}
+! and here it is said of a sequence
+
+\begin{definition}A function $f\colon\mathbb{R}\to\mathbb{R}$ is called \emph{increasing} if $f(x)<f(y)$ whenever $x<y$.\end{definition} \begin{theorem}Let $f$ be a nondecreasing function. Then $f(0)\le f(1)$.\end{theorem}
+= \begin{definition}A function $f\colon\mathbb{R}\to\mathbb{R}$ is called \emph{increasing} if $f(x)<f(y)$ whenever $x<y$.\end{definition} \begin{theorem}Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Suppose that $f$ is nondecreasing. Then $f(0)\le f(1)$.\end{theorem}
+
+\begin{definition}An \emph{increasing function} is a function $f\colon\mathbb{R}\to\mathbb{R}$ such that $f(x)<f(y)$ whenever $x<y$.\end{definition} \begin{theorem}Let $f$ be an increasing function. Then $f(0)<f(1)$.\end{theorem}
+= \begin{definition}An \emph{increasing function} is a function $f\colon\mathbb{R}\to\mathbb{R}$ such that $f(x)<f(y)$ whenever $x<y$.\end{definition} \begin{theorem}Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Suppose that $f$ is increasing. Then $f(0)<f(1)$.\end{theorem}
+
+\begin{definition}An \emph{increasing function} is a function $f\colon\mathbb{R}\to\mathbb{R}$ such that $f(x)<f(y)$ whenever $x<y$.\end{definition} \begin{theorem}Let $f\colon\mathbb{R}\to\mathbb{R}$ be increasing. Then $f(0)<f(1)$.\end{theorem}
+= \begin{definition}An \emph{increasing function} is a function $f\colon\mathbb{R}\to\mathbb{R}$ such that $f(x)<f(y)$ whenever $x<y$.\end{definition} \begin{theorem}Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Suppose that $f$ is increasing. Then $f(0)<f(1)$.\end{theorem}
+
+\begin{definition}An \emph{increasing function} is a function $f\colon\mathbb{R}\to\mathbb{R}$ such that $f(x)<f(y)$ whenever $x<y$.\end{definition} \begin{theorem}Let $f$ be a strictly increasing function. Then $f(0)<f(1)$.\end{theorem}
+! has a meaning of its own in this article
+
+\begin{definition}A sequence $(a_n)$ of real numbers is called \emph{increasing} if $a_n<a_{n+1}$ for all $n$.\end{definition} \begin{theorem}Let $f\colon\mathbb{R}\to\mathbb{R}$ be increasing. Then $f(0)\le f(1)$.\end{theorem}
+! is defined for sequences, and here it is said of a function on
+
+\begin{definition}A function $f\colon\mathbb{R}\to\mathbb{R}$ is called \emph{continuous} if $f(0)=0$.\end{definition} \begin{theorem}The function $x\mapsto x+1$ is continuous.\end{theorem}
+= \begin{definition}A function $f\colon\mathbb{R}\to\mathbb{R}$ is called \emph{continuous} if $f(0)=0$.\end{definition} \begin{theorem}The map $x\mapsto x+1$ is continuous.\end{theorem}
+
+\begin{definition}A function $f\colon\mathbb{R}\to\mathbb{R}$ is called \emph{continuous} if $f(0)=0$.\end{definition} \begin{theorem}Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Suppose that $f$ is continuous at $1$. Then $f(1)=0$.\end{theorem}
+! has a meaning of its own in this article
+
+\begin{definition}A real number $x$ is called \emph{prime} if $x<1$.\end{definition} \begin{theorem}Let $x$ be a prime real number. Then $x<1$.\end{theorem}
+= \begin{definition}A real number $x$ is called \emph{prime} if $x<1$.\end{definition} \begin{theorem}Let $x$ be a real number. Suppose that $x$ is prime. Then $x<1$.\end{theorem}
+
+\begin{definition}A real number $x$ is called \emph{prime} if $x<1$.\end{definition} \begin{theorem}Let $p$ be a prime number. Then $p<1$.\end{theorem}
+= \begin{definition}A real number $x$ is called \emph{prime} if $x<1$.\end{definition} \begin{theorem}Let $p$ be a real number. Suppose that $p$ is prime. Then $p<1$.\end{theorem}
+
+\begin{definition}A real number $x$ is called \emph{prime} if $x<1$.\end{definition} \begin{theorem}Let $n$ be a prime integer. Then $n<1$.\end{theorem}
+= \begin{definition}A real number $x$ is called \emph{prime} if $x<1$.\end{definition} \begin{theorem}Let $n$ be an integer. Suppose that $n$ is prime. Then $n<1$.\end{theorem}
+
+\begin{definition}A function $f\colon\mathbb{R}\to\mathbb{R}$ is called \emph{positive} if $f(x)>1$ for all $x\in\mathbb{R}$.\end{definition} \begin{theorem}Let $n$ be a positive integer. Then $n\ge1$.\end{theorem}
+= \begin{definition}A function $f\colon\mathbb{R}\to\mathbb{R}$ is called \emph{positive} if $f(x)>1$ for all $x\in\mathbb{R}$.\end{definition} \begin{theorem}Let $n$ be an integer. Suppose that $n>0$. Then $n\ge1$.\end{theorem}
+
+\begin{definition}A function $f\colon\mathbb{R}\to\mathbb{R}$ is called \emph{positive} if $f(x)>1$ for all $x\in\mathbb{R}$.\end{definition} \begin{theorem}Let $x$ be a positive real number. Then $x>0$.\end{theorem}
+= \begin{definition}A function $f\colon\mathbb{R}\to\mathbb{R}$ is called \emph{positive} if $f(x)>1$ for all $x\in\mathbb{R}$.\end{definition} \begin{theorem}Let $x$ be a real number with $x>0$. Then $x>0$.\end{theorem}
+
+\begin{definition}A function $f\colon\mathbb{R}\to\mathbb{R}$ is called \emph{positive} if $f(x)>1$ for all $x\in\mathbb{R}$.\end{definition} \begin{theorem}Every positive integer is at least $1$.\end{theorem}
+= \begin{definition}A function $f\colon\mathbb{R}\to\mathbb{R}$ is called \emph{positive} if $f(x)>1$ for all $x\in\mathbb{R}$.\end{definition} \begin{theorem}Every integer $n>0$ is at least $1$.\end{theorem}
+
+\begin{definition}A function $f\colon\mathbb{R}\to\mathbb{R}$ is called \emph{positive} if $f(x)>1$ for all $x\in\mathbb{R}$.\end{definition} \begin{theorem}Let $f$ be a positive function. Then $f(0)$ is positive.\end{theorem}
+= \begin{definition}A function $f\colon\mathbb{R}\to\mathbb{R}$ is called \emph{positive} if $f(x)>1$ for all $x\in\mathbb{R}$.\end{definition} \begin{theorem}Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Suppose that $f$ is positive. Then $f(0)>0$.\end{theorem}
+
+\begin{definition}A set $A$ of real numbers is called \emph{closed} if $0\in A$.\end{definition} \begin{theorem}Let $A\subseteq\mathbb{R}$ be closed and bounded. Then $0\in A$.\end{theorem}
+= \begin{definition}A set $A$ of real numbers is called \emph{closed} if $0\in A$.\end{definition} \begin{theorem}Let $A\subseteq\mathbb{R}$. Suppose that $A$ is closed and that $A$ is bounded. Then $0\in A$.\end{theorem}
+
+\begin{definition}A function $f\colon\mathbb{R}\to\mathbb{R}$ is called \emph{fine} if $f(0)=0$.\end{definition} \begin{theorem}Let $f$ be a fine bounded function. Then $f(0)=0$.\end{theorem}
+= \begin{definition}A function $f\colon\mathbb{R}\to\mathbb{R}$ is called \emph{fine} if $f(0)=0$.\end{definition} \begin{theorem}Let $f$ be a bounded fine function. Then $f(0)=0$.\end{theorem}
+
+\begin{definition}A function $f\colon\mathbb{R}\to\mathbb{R}$ is called \emph{fine} if $f(0)=0$.\end{definition} \begin{theorem}Let $f\colon\mathbb{R}\to\mathbb{R}$ be fine and bounded. Then $f(0)=0$.\end{theorem}
+= \begin{definition}A function $f\colon\mathbb{R}\to\mathbb{R}$ is called \emph{fine} if $f(0)=0$.\end{definition} \begin{theorem}Let $f\colon\mathbb{R}\to\mathbb{R}$ be a bounded function. Suppose that $f$ is fine. Then $f(0)=0$.\end{theorem}
+
+Let $x>0$ and let $x$ be an integer. Then $x\ge1$.
+! two phrases introduce $x$
+
+Let $x$ be an odd integer and let $x$ be a prime number. Then $x\ge3$.
+! two phrases introduce $x$
+
+Let $x>0$ and let $x<1$. Then $x^2<x$.
+= Let $x$ be a real number with $x>0$ and $x<1$. Then $x^2<x$.
+
+\begin{definition}For $x>0$ let $\log x=\frac{\ln x}{\ln 2}$.\end{definition} \begin{theorem}We have $\ln2<1$.\end{theorem}
+! are one function for the reader
+
+\begin{definition}For $x>0$ let $\log x=\frac{\ln x}{\ln 2}$.\end{definition} \begin{theorem}For all $x>0$ we have $\ln x\le x$.\end{theorem}
+! are one function for the reader
+
+\begin{definition}For $x>0$ let $\ln x=\frac{\log x}{\log 2}$.\end{definition} \begin{theorem}For all $x>0$ we have $\log x\le x$.\end{theorem}
+! are one function for the reader
+
+\begin{definition}Here $\ln$ denotes the logarithm with base $2$.\end{definition} \begin{theorem}We have $\ln2=1$.\end{theorem}
+! its usual meaning is not used here
+
+\begin{definition}We say that a number is \emph{positive} if it exceeds $5$.\end{definition} \begin{theorem}The number $3$ is positive.\end{theorem}
+! its usual meaning is not used here
+
+\begin{definition}A function is called \emph{increasing} if larger arguments have larger values.\end{definition} \begin{theorem}The function $x\mapsto x^3$ is increasing.\end{theorem}
+! its usual meaning is not used here
+
+\begin{definition}For $x>0$ let $\log x=\frac{\ln x}{\ln 2}$.\end{definition} \begin{theorem}We have $\log2=1$.\end{theorem}
+~ \begin{definition}For $x>0$ let $\log x=\frac{\ln x}{\ln 2}$.\end{definition} \begin{theorem}We have $\log3=1$.\end{theorem}
+
+\begin{definition}Let $\mathbb{R}$ be the set of positive real numbers.\end{definition} \begin{theorem}Let $x\in\mathbb{R}$. Then $x^2\ge0$.\end{theorem}
+! is the set of all real numbers wherever it is written
+
+\begin{definition}Let $\mathbb{R}$ be the set of real numbers.\end{definition} \begin{theorem}Let $x\in\mathbb{R}$. Then $x^2\ge0$.\end{theorem}
+= \begin{theorem}Let $x$ be a real number. Then $x^2\ge0$.\end{theorem}
+
 # Definitions inside a claim
 
 Let $f(t)=t^2$. The derivative of $f$ is $g(t)\coloneqq2t$.
