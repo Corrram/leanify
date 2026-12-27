@@ -26814,7 +26814,9 @@ def compileAttempt (useFixed : Bool) (envs : List (Codes × Nat)) (c : CState) (
     let q : Sentence := { s with toks := marked }
     (((asIs marked).filter fits) <|> (((Grammar.defAlt q).map fun sn => [(q, sn)]).filter fits)).map fun frame => (c, frame)
   let notionAs (ts : List PTok) : Option (Except (Codes × Bool) (Option (List (Sentence × Grammar.Sent)))) := do
-    if !ts.any (fun t => Grammar.textWord t == some w!"or") then none
+    let word (ws : List Codes) : Bool := ts.any fun t => (Grammar.textWord t).any ws.contains
+    let alternatives := word [w!"or"]
+    if !alternatives && !(word [w!"and"] && word [w!"only", w!"iff", w!"implies"]) then none
     let ((before, cond, rest), frame) ← (Compose.notionCuts (Natural.items (Flex.sentenceBody (inLine ts)))).findSome? framed
     let p := Natural.posOf cond
     -- (`If an integer $n$ satisfies A, then $n$ is called good.`: the condition introduces the letter)
@@ -26824,10 +26826,13 @@ def compileAttempt (useFixed : Bool) (envs : List (Codes × Nat)) (c : CState) (
     let e := Compose.envOf parseWritten varsHere (namesIn ts) constants p true st0.together [] (Natural.lettersIn (before ++ rest))
     let read (e : Compose.Env) : Compose.R Compose.Got := Compose.condition e cond
     match read { e with skeleton := true } with
-    | .error (.unclear msg) => if msg != Compose.unclearMix then none else
+    | .error (.unclear msg) =>
+        -- (`… is called good if $x>1$ and $x>2$ if and only if $x>3$`)
+        if Compose.linkFindings.contains msg then some (.error (msg, true)) else
+        if msg != Compose.unclearMix then none else
         some (.error (msg, match read { e with lenient := true } with | .ok _ => true | .error _ => false))
     | .error .unread => none
-    | .ok g => if Compose.flatGroups 40 g.clause then none else if introduces then some (.ok none) else match read e with
+    | .ok g => if !alternatives || Compose.flatGroups 40 g.clause then none else if introduces then some (.ok none) else match read e with
       | .ok g =>
         let whole := finish (standard ts)
         let cut := finish (standard (Natural.flat cond))
