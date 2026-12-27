@@ -271,11 +271,30 @@ def Env.introduced (e : Env) (q : Items) : List Codes :=
   let bs := bound e.settled q
   (lettersIn q).filter fun n => !e.known.contains n || bs.contains n
 
-/-- The letters that a statement names and does not bind, also not in a set (`$A\subseteq\{x\in\mathbb{R}:x>0\}$`). -/
+/-- The letters that the operators of a formula bind. -/
+def bindersOf : Nat → MT → List Codes
+  | 0, _ => []
+  | f + 1, m => (match m with
+    | .int _ _ _ w | .bigop _ w _ _ _ | .limit w _ _ | .image _ w _ => [w]
+    | .mapsto p _ | .setOf p _ _ | .setCond p _ => MT.names 32 p
+    | .quant _ vs _ _ => vs
+    | _ => []) ++ m.children.flatMap (bindersOf f)
+
+/-- The letters that stand in a formula only under an operator that binds them: `k` in `\sum_{k=1}^na_k`, and `t` in `\int_0^1f(t)\,dt`, with the `d` of
+the differential. The condition `if $f\ge0$ and $\int_0^1f(t)\,dt=0$` introduces neither of them. -/
+def boundOnly (ts : List PTok) : List Codes :=
+  let ops : List Codes := [w!"int", w!"sum", w!"prod", w!"lim", w!"limsup", w!"liminf", w!"sup", w!"inf", w!"max", w!"min", w!"bigcup", w!"bigcap", w!"mapsto"]
+  let b := bodyOf ts
+  if !b.any (fun t => match t.tok with | .cmd n => ops.contains n | _ => false) then [] else
+  match (Math.simplify (b.length + 1) b).bind Math.parseFormula with
+  | some m => let own := bindersOf 64 m; (Natural.letters ts).filter fun v => (v == w!"d" || own.contains v) && !standsFree v 64 m
+  | none => []
+
+/-- The letters that a statement names and does not bind, also not in a set (`$A\subseteq\{x\in\mathbb{R}:x>0\}$`), a sum or an integral. -/
 def freeIn (e : Env) (is : Items) : List Codes :=
   let q := quantified e.settled is
   let ls := is.flatMap fun i => match i with
-    | .mt ts => let own := Natural.setLetters ts; (Natural.letters ts).filter (!own.contains ·)
+    | .mt ts => let own := Natural.setLetters ts ++ boundOnly ts; (Natural.letters ts).filter (!own.contains ·)
     | _ => []
   ls.eraseDups.filter (!q.contains ·)
 
@@ -349,10 +368,10 @@ def sameSort (a b : Nat) : Bool := (a == b && a < 4) || (a == 3 && b == 0) || (a
 
 /-- What the words `q` of a phrase say of the letters `own` that they introduce. -/
 def givenBy (q : Items) (own : List Codes) : List Given :=
-  let noun : Bool := (q.takeWhile (!·.isM)).any fun i => !i.isIn [w!"for", w!"all", w!"every", w!"each", w!"any", w!"some", w!"given", w!"other",
-    w!"there", w!"is", w!"are", w!"exists", w!"exist", w!"a", w!"an"]
+  let plain : List Codes := [w!"for", w!"all", w!"every", w!"each", w!"any", w!"some", w!"given", w!"other", w!"there", w!"is", w!"are", w!"exists", w!"exist", w!"a", w!"an"]
+  let noun : Bool := (q.takeWhile (!·.isM)).any fun i => !i.isIn plain
   let more := has [w!"with", w!"such", w!"satisfying", w!"where"] q
-  let counts := noun && !has [w!"real", w!"reals"] (q.takeWhile (!·.isM))
+  let counts : Bool := (q.takeWhile (!·.isM)).any fun i => !i.isIn (plain ++ [w!"real", w!"reals", w!"number", w!"numbers", w!"value", w!"values", w!"point", w!"points", w!"fixed", w!"arbitrary"])
   let formulas := q.filterMap fun i => match i with | .mt ts => some ts | _ => none
   own.map fun v => match formulas.find? fun ts => (Natural.headLetters ts).contains v with
     | some ts => { letter := v, kind := noun || placed ts || has [w!"in", w!"of", w!"on"] q, more := more || (hasTopRel (bodyOf ts) && !placed ts), counts, words := q }
@@ -926,6 +945,13 @@ def unclearDisplay : Codes :=
 
 def unclearMix : Codes :=
   w!"`and` and `or` without a comma between them can be grouped in two ways: put a comma where the outer one joins ($A$, or $B$ and $C$), or write `either … or` or `both … and`"
+/-- `A, B and C, or D`. -/
+def unclearInner : Codes :=
+  w!"a list beside another word can be grouped in more than one way: in `$A$, $B$ and $C$, or $D$`, the list `$A$, $B$ and $C$` is one part, or `$A$`, `$B$ and $C$` and `$D$` are three. " ++
+    w!"Write the word of the list in the place of its commas if it is one part ($A$ and $B$ and $C$, or $D$), and the outer word if it is not ($A$, or $B$ and $C$, or $D$)"
+/-- `A or B, C or D`. -/
+def unclearComma : Codes :=
+  w!"a comma without a word between two statements with `or` ($A$ or $B$, $C$ or $D$) says neither that both hold nor that one of them does: write `and` or `or` behind it ($A$ or $B$, and $C$ or $D$)"
 def unclearSuch : Codes :=
   w!"the condition with `or` behind the noun is not read here: introduce the object in a sentence of its own (Let $x$ be a real number such that …)"
 def unclearOr : Codes :=
@@ -985,6 +1011,13 @@ def blocks (cuts : Run → Bool) : List Run → List (List Run)
 /-- The letters of the range behind a statement, `x` of `$f(x)>1$ for all $x\in A$`. (With a letter in force the range is still a part of the words.) -/
 def Run.ranged (r : Run) : List Codes :=
   (r.tail.map (·.own)).getD [] ++ Natural.phraseLetters (((r.body.drop 1).dropWhile (!·.isIn [w!"for"])).drop 1)
+
+/-- A list whose last word stands without a comma, beside a statement that the other word `o` joins: `A, B and C, or D`, `A, B or C, and D`. The words do not say
+whether `A`, `B` and `C` are one part of it, or `A` a part of its own. (Not in `A and B, C, or D`, `A and B, C and D, or E` and `A, or B and C, or D`.) The list may
+begin behind a link: `E if A, B or C, and D`. -/
+def listInside (o : Op) (bs : List (List Run)) : Bool :=
+  (bs.zip (bs.drop 1)).any fun (a, b) => (a.length == 1 || a.getLast?.any (·.op.isLink)) && b.head?.any (·.op == .list) && !(b.drop 1).any (·.op.isLink) &&
+    (b.drop 1).any fun r => (r.op == .and || r.op == .or) && r.op != o
 
 /-- A letter in force that one statement introduces again, while a statement beside it names the letter too. The range behind a statement: `$f(x)>0$ if
 $f(x)>1$ for all $x\in A$` after `Let $x$ be a real number.` or `For every real number $x$,`. Its subject, for the statements behind it: `every $x\in A$
@@ -1329,6 +1362,61 @@ def furtherCondition (cur is : Items) : Option (Option Items) := do
 def unclearFurther : Codes :=
   w!"what stands behind the condition of `is the …` names the object again: it may be one more condition that says which object it is, or a statement of its own. Join conditions with `and`, as formulas ($x$ is the integer with $x^2=4$ and $x>0$), or write two sentences"
 
+/-- The letters that a formula binds as a range, `b` of `$b>1$`, `$0<b<1$` and `$b\in B$`; none of `$b^2\ge0$`. -/
+def rangeLetters (ts : List PTok) : List Codes :=
+  let ts := bodyOf ts
+  match (Math.simplify (ts.length + 1) ts).bind Grammar.binderMath with
+  | some (vs, _) => vs
+  | none => []
+
+/-- What stands behind the range of the statement `cur`, where this range binds letters in force again (`$a+b>2$ for all $a>1$` after `Let $a$ and $b$ be real numbers.`) and a formula with a
+range follows, `and $b>1$` or `, $b>1$`. If the statement names its letter, it goes on with the range (`some (some r)`: what follows it), and the grammar reads both. With `or`, and behind a claim that does
+not name the letter, it can be a part of the range or a statement of its own (`some none`). In an assumption, a formula about a letter that the statement does not name, or that compares two of its
+letters, is a condition of its own (`$a\le b+\varepsilon$ for all $\varepsilon>0$ and $b\le a$`). -/
+def furtherRange (e : Env) (cur is : Items) : Option (Option Items) := do
+  let a :: .mt ts :: r := is | none
+  if !a.isIn [[44], w!"and", w!"or"] || !(r.isEmpty || r.head?.any (·.isIn enders)) then none
+  let i ← (List.range cur.length).reverse.find? fun i => (cur[i]?).any (·.key == w!"for") && (cur[i + 1]?).any (·.isIn [w!"all", w!"every", w!"each", w!"any"])
+  let range := cur.drop (i + 2)
+  let formulas := range.filterMap fun (j : Item) => match j with | .mt ts => some ts | _ => none
+  let own := (formulas.flatMap rangeLetters).eraseDups
+  let vs := rangeLetters ts
+  if vs.isEmpty || formulas.isEmpty || formulas.any (fun ts => (rangeLetters ts).isEmpty) || !(range.getLast?).any (·.isM) || !own.all e.vars.contains || meet own vs ||
+      has [w!"with", w!"such", w!"satisfying", w!"that", w!"where", w!"which", w!"or"] range then none
+  let said := freeIn e (cur.take i)
+  let named := vs.all said.contains
+  if a.key == [44] && !named then none
+  -- (`for every real number $a>1$ and $b>1$`: the words count one number)
+  let single : Bool := (cur[i + 1]?).any (·.isIn [w!"every", w!"each"]) && range.any fun j => !j.isM && !j.isIn [[44], w!"and"]
+  if a.key == w!"or" || (single && named) then some none else
+  let others := (Natural.letters ts).filter fun v => !vs.contains v && !own.contains v
+  if !named || meet others said then (if e.hyp then none else some none) else some (some r)
+
+/-- A statement and the range behind it with `and` for its commas, where no form of the grammar reads the two together: behind a display, `\[ a+b>2 \]` (`\[ a+b>2 \] holds`) and `for all
+$a>1$ and $b>1$`, and with a noun, `for all real numbers $a>1$ and $b>1$`. -/
+def rangeApart (is : Items) : Option (Items × Items) := do
+  let i ← (List.range is.length).reverse.find? fun i => (is[i]?).any (·.key == w!"for") && (is[i + 1]?).any (·.isIn [w!"all", w!"every", w!"each", w!"any"])
+  let front := is.take i
+  let range := (is.drop i).flatMap fun j => if j.key == [44] then say j.pos ph!"and" else [j]
+  let display : Bool := match (if front.getLast?.any (·.key == w!"holds") then front.dropLast else front).getLast? with
+    | some (.mt (t :: _)) => (match t.tok with | .begin _ => true | _ => false)
+    | _ => false
+  if display || (range.drop 2).any (fun j => !j.isM && !j.isIn [w!"and"]) then some (front, range) else none
+
+/-- Whether a formula behind the range `s` of the statement `cur` may be a part of it, which the words of the range do not say: `for every real number $a>1$ and $b>1$`, `for all $a>1$ or $b>1$`
+with new letters, or with letters in force that the range introduces again. -/
+def besideRange (e : Env) (cur : Items) (s : Scope) (is : Items) : Bool := match is with
+  | a :: .mt ts :: _ =>
+    let vs := rangeLetters ts
+    let said := freeIn e cur
+    a.isIn [[44], w!"and", w!"or"] && s.kind == .all && !s.own.isEmpty && !vs.isEmpty && vs.all said.contains && !meet vs s.own &&
+      !meet ((Natural.letters ts).filter fun v => !vs.contains v && !s.own.contains v) said &&
+      (vs.all (!e.known.contains ·) || (a.key != [44] && s.own.all e.vars.contains))
+  | _ => false
+
+def unclearBeside : Codes :=
+  w!"the formula behind the range may be a part of it or a statement of its own: put the range in front (For all $a>1$ and $b>1$ we have …), or put a comma before `and`. For one of two conditions write `whenever $a>1$ or $b>1$`"
+
 def unclearDescribed : Codes :=
   w!"the range at the end may belong to the condition that says which object it is, or to the whole statement: write it directly behind this condition, with `for all` ($e$ is the element of $G$ with $ex=x$ for all $x\\in G$), or give the statement a sentence of its own"
 
@@ -1672,10 +1760,22 @@ def scan : Nat → Env → Items → Items → R (Items × Option Scope × Optio
     | some (some r) => return ← scan f e (cur ++ is.take (is.length - r.length)) r
     | some none => if !e.lenient then unclear unclearFurther
     | none => pure ()
+    match furtherRange e cur is with
+    | some (some r) =>
+      let all := cur ++ is.take (is.length - r.length)
+      -- (they introduce their letters again)
+      if !((furtherRange e all r).join).isSome then
+        if let some (a, q) := rangeApart all then
+          if let .ok (some (s, [])) := rangeAt cond (e.without (lettersIn q)) q then
+            if s.kind == .all && !s.own.isEmpty then return (a, some s, ← next r)
+      return ← scan f e all r
+    | some none => if !e.lenient then unclear unclearBeside
+    | none => pure ()
     let anew ← if Natural.endsInWith cur then pure [] else e.anewBehind cond (dropComma is)
     if let some (s, r) ← rangeAt cond (e.without anew) (dropComma is) then
       -- (`$e$ is the element of $G$ with $ex=x$ for all $x\in G$`: a part of the condition, `Grammar.everyNPAfter`)
       if describes s.own cur then return (cur ++ withAll s.words, none, ← next r)
+      if !e.lenient && besideRange e cur s r then unclear unclearBeside
       return (cur, some { s with parted := is.head?.any (·.key == [44]) }, ← next r)
     match connective e false cur is with
     | some (.cond, comma, r) =>
@@ -1951,6 +2051,18 @@ def eval : Nat → Env → Place → List Run → R Got
         let g ← eval f e .inner (r0 :: behind)
         return ← eval f e pl (rs.take i ++ [{ op := r.op, comma := r.comma, drawn := r.drawn, fronts := r.fronts, done := some { g with hard := true },
                                               again := againOf (r :: behind) }])
+      -- (`either A, B or C, and D`: a list up to its `or`. `either A, B or C and D`, `either A, B and C or D`: open)
+      let items := if want == .or then behind.takeWhile (·.op == .list) else []
+      if !items.isEmpty then
+        let some o := behind[items.length]? | unread
+        let y := (behind.drop (items.length + 1)).takeWhile fun s => !s.comma && (o.comma || s.op == .or)
+        let more := behind.drop (items.length + 1 + y.length)
+        if o.op != .or || more.any fun u => u.weight == 1 || u.op == .or || u.op == .list then
+          if e.lenient then return ← eval f e pl (put i 1 { r with group := [] })
+          unclear unclearInner
+        let g ← eval f e .inner (r0 :: items ++ o :: y)
+        return ← eval f e pl (rs.take i ++ [{ op := r.op, comma := r.comma, drawn := r.drawn, fronts := r.fronts, done := some { g with hard := true },
+                                              again := againOf (r :: items ++ o :: y) }] ++ more)
       if want == .or then
         if let some j := behind.findIdx? (·.op == .or) then
           let o := (behind[j]?).getD default
@@ -1961,7 +2073,10 @@ def eval : Nat → Env → Place → List Run → R Got
             let y := if o.comma then y else (behind.drop (j + 1)).takeWhile fun s => !s.comma && s.op == .or
             let more := behind.drop (j + 1 + y.length)
             if !e.lenient && !o.comma && more.head?.any (fun u => u.weight == 1 && u.op != .or) then unclear unclearMix
-            if more.any fun u => u.op == .or || u.op == .list then unread
+            -- (`either A, or B, C and D`)
+            if more.any fun u => u.op == .or || u.op == .list then
+              if e.lenient then return ← eval f e pl (put i 1 { r with group := [] })
+              unclear unclearInner
             let g ← eval f e .inner (r0 :: behind.take j)
             let g' ← eval f e .inner ({ o with op := .and, comma := false } :: y)
             return ← eval f e pl (rs.take i ++ [{ op := r.op, comma := r.comma, drawn := r.drawn, fronts := r.fronts,
@@ -2134,10 +2249,19 @@ def combine : Nat → Env → Place → List Run → R Got
       let os := (bs.drop 1).map fun b => (b.head?.map (·.op)).getD .and
       let linked (b : List Run) : Bool := (b.drop 1).any (·.op.isLink)
       let singles (b : List Run) : List (List Run) := b.map ([·])
-      -- (`A, B and C`: the last comma is missing)
+      let alternatives (b : List Run) : Bool := b.length > 1 && !linked b && (b.drop 1).all (·.op == .or)
+      let closed (b : List Run) : Bool := match b with | [r] => (match r.done with | some g => (match g.clause with | .orC .. => true | _ => false) | none => false) | _ => false
+      -- (`A or B, C or D`, `either A or B, C or D`)
+      if os.all (· == .list) && bs.dropLast.any (fun b => alternatives b || closed b) && (bs.getLast?).any alternatives then unclear unclearComma
+      -- (`A, B or C, D`, and `A and B or C, D`, which the forms of the grammar read)
+      if os.all (· == .list) then
+        if listInside .and bs.dropLast then unclear unclearInner
+        if bs.any fun b => !linked b && (b.drop 1).any (·.op == .and) && (b.drop 1).any (·.op == .or) then unclear unclearMix
+      -- (`A, B and C`: the last comma is missing. `A, or B, C or D`)
       let (os, bs) : List Op × List (List Run) :=
         match bs.getLast? with
-        | some b => if os.all (· == .list) && b.length > 1 && !linked b then (os ++ (b.drop 1).map (·.op), bs.dropLast ++ singles b) else (os, bs)
+        | some b => if b.length > 1 && !linked b && (os.all (· == .list) || (os.getLast? == some .list && (os ++ (b.drop 1).map (·.op)).all fun o => o == .list || o == .or)) then
+            (os ++ (b.drop 1).map (·.op), bs.dropLast ++ singles b) else (os, bs)
         | none => (os, bs)
       -- (`$s=0$, $x\ge1$ or $x\le-1$ for all $x\in A$`: a list, and its last word stands under the range)
       let lastOp := ((bs.getLast?).bind (·.head?)).bind (·.lastOp)
@@ -2146,6 +2270,8 @@ def combine : Nat → Env → Place → List Run → R Got
         | none => (os, os.contains .list)
       let kinds := (os.filter (· != .list)).eraseDups
       if kinds.length > 1 then unclear unclearMix
+      -- (`A, B and C, or D`)
+      if kinds.any (listInside · bs) then unclear unclearInner
       -- (`A, B implies C`, `$A$, $B\implies C$`)
       if impliedBehind os bs then unclear unclearBoth
       -- (`A, B if C`: two statements beside each other, and the condition is one of the second. `A, B, D if C`: of the last one, or of all?)
@@ -2157,7 +2283,8 @@ def combine : Nat → Env → Place → List Run → R Got
         if !linked last || bs.dropLast.any linked then unread
         if bs.length > 2 || lastOp.isSome then unclear (if last.any (·.op == .iff) then unclearIff else unclearList)
         return { joinAll .and (← bs.mapM sub) with hard := true }
-      let some o := isList os | unread
+      -- (`A, or B, C`)
+      let some o := isList os | if kinds == [.or] then unclear unclearInner else unread
       if list then
         let first := bs.head?.getD []
         let last := bs.getLast?.getD []
@@ -2191,7 +2318,8 @@ def combine : Nat → Env → Place → List Run → R Got
         unread
       let gs ← bs.mapM sub
       let g := joinAll o gs
-      return { g with hard := g.hard || bs.dropLast.any linked || bs.any fun b => b.length > 1 && !linked b && (b.drop 1).any (·.op != o) }
+      -- (`Then A or B, C, or D.`: the forms of the grammar read two statements)
+      return { g with hard := g.hard || bs.dropLast.any linked || bs.any fun b => b.length > 1 && !linked b && ((list && o == .or) || (b.drop 1).any (·.op != o)) }
     let links := ix.filter fun i => (at' i).op.isLink
     if (links.find? fun i => (at' i).op != .implies && (at' i).op != .imply).any fun i => (rs.drop (i + 1)).any (·.drawn) then unclear unclearDrawn
     let joints (rs : List Run) : List Op := ((rs.drop 1).map (·.op)).eraseDups
@@ -2265,12 +2393,33 @@ def condition (e : Env) (is : Items) : R Got := do
   let fuel := 6 * is.length + 60
   eval fuel e .inner (← settle e (← runs fuel e .and false is))
 
+/-- The findings about `and`, `or` and commas between statements. -/
+def mixFindings : List Codes := [unclearMix, unclearInner, unclearComma]
+
 /-- The finding about a condition in which `and` and `or` join statements without a comma between them. -/
 def mixed (e : Env) (is : Items) : Option Codes :=
   if !has [w!"and"] is || !has [w!"or"] is then none else
   match condition { e with skeleton := true } is with
-  | .error (.unclear msg) => if msg == unclearMix then some msg else none
+  | .error (.unclear msg) => if mixFindings.contains msg then some msg else none
   | _ => none
+
+/-- The finding about a list beside another word in the condition of new letters, `Let $x$ be a real number such that $A$, $B$ or $C$, and $D$.`: the forms of the
+grammar group it in their own way. Not behind a phrase in front (`For all $x$ with $A$, $B$ or $C$, $D$ and $E$.`), where a comma may end the condition. -/
+def listedInside (e : Env) (is : Items) : Option Codes :=
+  let is := is.dropWhile (·.isIn [[44], w!"then", w!"hence", w!"thus", w!"so", w!"now", w!"and", w!"moreover", w!"also", w!"finally", w!"therefore"])
+  if !has [w!"or"] is || !has [[44]] is || is.head?.any (·.isIn [w!"for", w!"every", w!"each", w!"all", w!"any", w!"if", w!"when", w!"whenever", w!"given", w!"no", w!"there",
+      w!"some", w!"unless"]) then none else
+  (List.range is.length).findSome? fun i => do
+    let r ← after conditionLinks (is.drop i)
+    let here := (opening r).takeWhile fun x => !x.isIn [[59], [58], w!"then", w!"we", w!"let", w!"such"]
+    let here := (here.reverse.dropWhile (·.isIn [[44], w!"and"])).reverse
+    if !startsStatement here then none else
+    match condition { e.with (lettersIn (is.take i)) with skeleton := true } here with
+    | .error (.unclear msg) => if msg == unclearInner || msg == unclearComma then some msg else none
+    | _ => none
+
+/-- Whether the forms of the grammar take a comma of the condition `is` of a notion for `and` where it is none: `A or B, C, or D`, `either A, B or C, and D`. (`g`: its reading.) -/
+def besideList (g : Got) (is : Items) : Bool := g.hard && has [[44]] is && (has [w!"either"] is || match g.clause with | .orC .. => true | _ => false)
 
 /-- The finding about a condition at the end of the condition of another sentence, `$a>0$ and $a<c$ for $c>0$` about a `c` in force: one of the last
 statement alone, or of both. -/
@@ -2294,9 +2443,9 @@ def impliedInside (e : Env) (is : Items) : Option Codes :=
     | .error (.unclear msg) => if msg == unclearBoth then some msg else none
     | _ => none
 
-/-- The finding about a condition inside a sentence (`mixed`, `ended`, `impliedInside`): what stands behind one of the `links`, up to the next comma or link. -/
+/-- The finding about a condition inside a sentence (`mixed`, `ended`, `impliedInside`, `listedInside`): what stands behind one of the `links`, up to the next comma or link. -/
 def mixedInside (links : List (List Codes)) (e : Env) (is : Items) : Option Codes :=
-  (impliedInside e is).orElse fun _ =>
+  (impliedInside e is).orElse fun _ => (listedInside e is).orElse fun _ =>
   if !has [w!"and"] is || !has [w!"or", w!"for"] is then none else
   (List.range is.length).findSome? fun i => do
     let r ← after links (is.drop i)
@@ -2521,7 +2670,7 @@ def saysAbout (is : Items) : About :=
   let free (i : Item) : List Codes := match i with
     | .mt ts => (match Natural.sequenceLetter ts with
       | some a => [a]
-      | none => (Natural.letters ts).filter fun v => !(Natural.setLetters ts).contains v && !boundUnder v ts)
+      | none => let bound := Natural.setLetters ts ++ boundOnly ts; (Natural.letters ts).filter (!bound.contains ·))
     | _ => []
   let heads (i : Item) : List Codes := match i with | .mt ts => headsOf ts | _ => []
   let rec go : Nat → Items → About

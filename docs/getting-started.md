@@ -395,9 +395,9 @@ jobs:
       - run: python .lake/packages/leanify/scripts/leanify_diagnostics.py Note/article.leanify.json --verified
 ```
 
-The build fails if the article changed without `prepare`, if a definition is
-not well defined, or if a proof breaks. The last step fails if a claim is not
-verified or is refuted.
+The build fails if the article changed without `prepare`, or if a proof breaks. It names the
+definitions that are assumed to be well defined, as they have no proof of it. The last step fails if
+a claim is not verified or is refuted.
 
 ## What a certificate guarantees
 
@@ -408,8 +408,8 @@ When `lake build` accepts the certificate of an article,
   reader),
 * the Lean statements are the readings of the very text in `article.tex` (its
   contents are pinned by a hash),
-* every definition is well defined: no division by zero, no argument outside
-  its domain,
+* every definition is well defined (no division by zero, no argument outside its domain), or
+  the build names it as [assumed to be](certificates.md#definitions-that-are-assumed-to-be-well-defined),
 * every verified claim is proved in Lean, using only the standard axioms,
 * every claim the text derives (a proof step, or a result whose proof
   compiled) is proved from exactly what it rests on: the results it cites and
