@@ -1827,13 +1827,14 @@ def introducedIn (is : Items) : List New :=
     let fixed : Bool := row || (subscriptLetters ts).isEmpty
     let before : Bool := match (is.take k).getLast? with | some (.wd w _) => isNoun w | _ => false
     let behind : Bool := noun r || nounAfter (lets k) r
-    let said : Bool := (at_.list && at_.noun) || before || behind
+    let said : Bool := (at_.list && at_.noun && !at_.one) || before || behind
     ({ place := k, whole := at_.whole, letters := vs
        asked := at_.cond && !said && !(relsOf ts).contains (.cmd w!"in")
        again := !at_.cond && (said || at_.exist || !at_.soft)
        own := at_.exist && fixed
        said := behind && !at_.cond && lets k
-       closed := fixed && !at_.weak && (if at_.cond then sequence && said else said || isStatement ts) &&
+       -- (`for every number $x$ and $a_3>5$`: a second range, or a second claim)
+       closed := fixed && !at_.weak && (if at_.cond then sequence && said else said || (isStatement ts && (!at_.list || lets k))) &&
          (row || (letters ts).all fun v => vs.any (·.1 == v)) }, said)
   let params (sign : Bool) (ts : List PTok) : List (Codes × Bool) :=
     match splitTop (fun t => t == .cmd w!"coloneqq" || (sign && t == .msym 61)) (bodyOf ts) with
