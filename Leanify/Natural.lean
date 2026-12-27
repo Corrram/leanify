@@ -2261,11 +2261,13 @@ def phraseFormulas (is : Items) : List (List PTok × Bool) :=
 /-- The letters that the phrases of a statement introduce, `A` in `every finite set $A$ satisfies $x^2>0$`, whether or not a letter of this name is
 in force; each with whether the phrase says what it is, by a noun or a set (`for every integer $a>1$`, `for all $a\in A$`; not `for every $a>1$`). -/
 def phraseParts (is : Items) : List (Codes × Bool) :=
+  -- (the end of a list stands below a letter: `for all $b_1,\ldots,b_n\in\mathbb{R}$` does not say what `n` is)
+  let below (ts : List PTok) (v : Codes) : Bool := (subscriptLetters ts).contains v && !(namedAlone ts).any (·.1 == v)
   let sets (t : PTok) : Bool := match t.tok with
     | .cmd c => [w!"in", w!"subseteq", w!"subset", w!"subsetneq", w!"colon", w!"leqslant", w!"trianglelefteq"].contains c
     | .msym c => c == 58
     | _ => false
-  ((phraseFormulas is).flatMap fun (ts, noun) => (headLetters ts).map (·, noun || (bodyOf ts).any sets)).eraseDups
+  ((phraseFormulas is).flatMap fun (ts, noun) => (headLetters ts).map fun v => (v, (noun || (bodyOf ts).any sets) && !below ts v)).eraseDups
 
 /-- The letters of `phraseParts`. A range after the statement that names one of them (`for all $x\in A$`) stands under the phrase, and not in front of
 the statement. -/
@@ -4242,6 +4244,15 @@ def kindsAlone (c : Ctx) (is : Items) : Option (List Items) := do
   lets.mapM fun l => match l with
     | w :: x :: b :: _ => if x.isM && b.key == w!"be" then some (w :: x :: b :: say b.pos kind) else none
     | _ => none
+
+/-- Whether the sentence `l`, `let $n$ be an integer`, only says which kind of number an adjective alone is said of (`kindsAlone`): the sentence `q` behind it has the
+adjective as its condition, `if $n$ is even, then …` -/
+def isKindAlone (l q : Items) : Bool := match l with
+  | w :: .mt x :: b :: r =>
+    let cond := dropCommaEnd ((q.drop 1).takeWhile (·.key != w!"then"))
+    w.key == w!"let" && b.key == w!"be" && [ph!"an integer", ph!"a real number"].contains (r.map (·.key)) && q.head?.any (·.key == w!"if") &&
+      (clausesOf cond).any fun cl => ((cl.getLast?).bind fun i => adjectiveKind i.key).isSome && (letters x).all (lettersIn cl).contains
+  | _ => false
 
 /-- `If $x$ is a real number and $x>1$, then B`, `If an integer $n$ is even, then B`: the objects that the condition introduces first
 (`Let $x$ be a real number.`), then what remains of it. The objects of a statement's front are
