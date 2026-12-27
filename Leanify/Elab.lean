@@ -948,6 +948,8 @@ adjective of maps that is meant on a domain (`homomorphism`, `injective`) is abo
   ofDefs : List (Nat × Codes × Nat) := []
   /-- The letters of the sentence that is read that nothing introduces and that its reading takes for real numbers (`Elab.elementType`). -/
   lettersMade : List Codes := []
+  /-- Such letters that a set of numerals or a map without a domain gives (`If $x\in\{0,1\}$, …`, `$x\mapsto2x$ is injective`), see `openType`. -/
+  lettersOpen : List Codes := []
   /-- In the second reading of a sentence with such letters (`Compile.openLetters`): a type of the article or that of the elements of a structure of the
   vocabulary, its name, and the letters that are its elements. -/
   asElements : Option (Ty × Codes × List Codes) := none
@@ -3340,7 +3342,14 @@ def callMethodAt (t : Ty) (op : OpKey) (args : List Tm) : M (Tm × Ty) := do
   | .abs => usualMeaning w!"|v|"
   | _ => pure ()
   let some (c, cty) ← method t op
-    | fail E.finding (opName op ++ w!" has no meaning on " ++ (← tyName t) ++ w!" in the vocabulary")
+    | do
+      -- (the second reading of a sentence, `St.asElements`, only asks whether its letters can be elements: of a semigroup, whose powers the vocabulary does not
+      -- have, or of a ring without a product, a Lie ring)
+      if (← get).asElements.isSome then
+        let has (op : OpKey) : M Bool := do pure (← method t op).isSome
+        if (op == .pow && (← has .mul)) || (op == .mul && (← has .add) && !(← has (.fn w!"@smul"))) then
+          if let x :: _ := args then return (x, t)
+      fail E.finding (opName op ++ w!" has no meaning on " ++ (← tyName t) ++ w!" in the vocabulary")
   -- (a notation defined on some elements only, such as the product of two matrices of
   -- matching sizes: the claim asks that its arguments are such elements)
   let dom := ((← get).vocab.methods.find? fun m => m.ty == t && m.op == op).bind (·.dom)
@@ -3720,7 +3729,27 @@ def onlyNumerals : Nat → MT → Bool
     | .app (.id p) [x] => p == w!"@paren" && onlyNumerals f x
     | _ => false
 
-/-- A formula that consists of numerals (`1+1`, `(-1)^2`, `\frac12`), with `mk n` for the numeral `n`; an exponent stays a number. -/
+/-- The value of a formula that consists of numerals, without a quotient (`2^2\cdot3`). -/
+def wholeValue : Nat → MT → Option Int
+  | 0, _ => none
+  | f + 1, m => match m with
+    | .num n => some (Int.ofNat n)
+    | .add x y => do some ((← wholeValue f x) + (← wholeValue f y))
+    | .minus x y => do some ((← wholeValue f x) - (← wholeValue f y))
+    | .mul x y => do some ((← wholeValue f x) * (← wholeValue f y))
+    | .neg x => (wholeValue f x).map (- ·)
+    | .sup x (.num e) => if e ≤ 64 then (wholeValue f x).map (· ^ e) else none
+    | .app (.id p) [x] => if p == w!"@paren" then wholeValue f x else none
+    | _ => none
+
+/-- The terms of a sum or a product between numerals, `1`, `1` and `1` for `\sum_{i=1}^{3}1`. -/
+def termsOfNumerals (v : Codes) (lo hi body : MT) : Option (List MT) :=
+  match wholeValue 32 lo, wholeValue 32 hi with
+  | some (.ofNat a), some (.ofNat z) => if z < a || z > a + 100 then none else
+      some ((List.range (z - a + 1)).map fun k => MT.substId v (.num (a + k)) 64 body)
+  | _, _ => none
+
+/-- A formula that consists of numerals (`1+1`, `(-1)^2`, `\frac12`, `\sum_{i=1}^{3}1`, `\{0,1\}`), with `mk n` for the numeral `n`; an exponent stays a number. -/
 def numeralsAs (mk : Nat → MT) : Nat → MT → Option MT
   | 0, _ => none
   | f + 1, m => match m with
@@ -3733,7 +3762,20 @@ def numeralsAs (mk : Nat → MT) : Nat → MT → Option MT
     | .neg x => (numeralsAs mk f x).map .neg
     | .sup x e => if onlyNumerals f e then (numeralsAs mk f x).map fun x => .sup x e else none
     | .app (.id p) [x] => if p == w!"@paren" then (numeralsAs mk f x).map fun x => .app (.id p) [x] else none
+    | .bigop isSum v lo hi b => do
+      match ← (← termsOfNumerals v lo hi b).mapM (numeralsAs mk f) with
+      | t :: ts => some (ts.foldl (fun x y => if isSum then .add x y else .mul x y) t)
+      | [] => none
+    | .finset xs => (xs.mapM (numeralsAs mk f)).map .finset
     | _ => none
+
+/-- Whether a formula is a set of numerals, `\{0,1\}`. -/
+def isNumeralSet (m : MT) : Bool := match m with
+  | .finset (_ :: _) => (numeralsAs .num 32 m).isSome
+  | _ => false
+
+/-- The relations between numerals that can be meant in a type of the article: `1+1=0`, `2\in\{0,1\}`, `\{0\}\subseteq\{0,1\}`. -/
+def numeralRel (r : Rel) : Bool := [Rel.eq, .ne, .le, .lt, .ge, .gt, .mem, .nmem, .subset, .supset, .psubset, .psupset].contains r
 
 /-- A numeral as an element of the `k`-th type of the article. -/
 def numeralAs (k n : Nat) : MT := .app (.id numeralMark) [.num n, .num k]
@@ -3782,15 +3824,21 @@ def hasNorm : Nat → MT → Bool
   | 0, _ => false
   | f + 1, m => (match m with | .app (.id p) _ => p == w!"@norm" | _ => false) || (MT.children m).any (hasNorm f)
 
-/-- A number times the numeral `1` in a formula (`n\cdot1`, `p1`), which nobody writes of numbers. -/
+/-- A number times the numeral `1` in a formula (`n\cdot1`, `p1`, `\sum_{i=1}^{n}1`), which nobody writes of numbers. -/
 def timesOne : Nat → MT → Bool
   | 0, _ => false
   | f + 1, m => (match m with
     | .mul x (.num 1) | .mul (.num 1) x => !onlyNumerals f x
+    | .bigop _ _ lo hi b => onlyNumerals f b && !(onlyNumerals f lo && onlyNumerals f hi)
     | _ => false) || (match m with
     | .add x y | .minus x y | .mul x y | .div x y | .frac x y => timesOne f x || timesOne f y
-    | .neg x | .app (.id _) [x] => timesOne f x
+    | .neg x | .app (.id _) [x] | .bigop _ _ _ _ x => timesOne f x
     | _ => false)
+
+/-- The index letters of the sums and products of a formula. -/
+def indexLetters : Nat → MT → List Codes
+  | 0, _ => []
+  | f + 1, m => (match m with | .bigop _ v _ _ _ => [v] | _ => []) ++ (MT.children m).flatMap (indexLetters f)
 
 /-- The types that the scope or the text around it has bound and that no other type gives (as a subset gives its domain). -/
 def typesOfText (sc : Scope) : M (List Nat) := do
@@ -3827,19 +3875,6 @@ def fittingTypes (tm : MT → M (Tm × Ty)) (types : List Nat) (x : MT) (rest : 
     set st0
     pure ok
 
-/-- The value of a formula that consists of numerals, without a quotient (`2^2\cdot3`). -/
-def wholeValue : Nat → MT → Option Int
-  | 0, _ => none
-  | f + 1, m => match m with
-    | .num n => some (Int.ofNat n)
-    | .add x y => do some ((← wholeValue f x) + (← wholeValue f y))
-    | .minus x y => do some ((← wholeValue f x) - (← wholeValue f y))
-    | .mul x y => do some ((← wholeValue f x) * (← wholeValue f y))
-    | .neg x => (wholeValue f x).map (- ·)
-    | .sup x (.num e) => if e ≤ 64 then (wholeValue f x).map (· ^ e) else none
-    | .app (.id p) [x] => if p == w!"@paren" then wholeValue f x else none
-    | _ => none
-
 /-- The sets that the text has bound whose elements may be written as numerals: `K` of `a field $K$` with the field `structures`. -/
 def setsWithNumerals (sc : Scope) : M (List Codes) := do
   let st ← get
@@ -3853,7 +3888,7 @@ def setsWithNumerals (sc : Scope) : M (List Codes) := do
 /-- The finding about a relation between numerals (`1+1=0`, `1\ne0`) or with a number times `1` (`n\cdot1=0`) where the text has such a set: its elements are written in
 the same way. An equation that holds for the numbers (`60=2^2\cdot3\cdot5`) holds for these elements too, and stays one about numbers. -/
 def setNumerals (sc : Scope) (x : MT) (rest : List (Rel × MT)) : M Unit := do
-  if rest.isEmpty || !(rest.all fun (r, _) => [Rel.eq, .ne, .le, .lt, .ge, .gt].contains r) then return
+  if rest.isEmpty || !(rest.all fun (r, _) => numeralRel r) then return
   let sides := x :: rest.map (·.2)
   let alone := (relationAs (numeralAs 0) x rest).isSome
   let equations := rest.all fun (r, _) => r == .eq
@@ -3864,7 +3899,7 @@ def setNumerals (sc : Scope) (x : MT) (rest : List (Rel × MT)) : M Unit := do
   if alone then
     fail E.finding (w!"these numerals can be elements of " ++ set ++ w!", and here they would be numbers: give the element a letter (Let $e$ be the identity of " ++
       (if n.head? == some 64 then w!"$K$" else set) ++ w!".); a numeral beside it is an element as well ($e+e=0$)")
-  for v in ((sides.flatMap (MT.names 32)).filter fun v => v.head? != some 64).eraseDups do
+  for v in ((sides.flatMap (MT.names 32)).filter fun v => v.head? != some 64 && !sides.any fun m => (indexLetters 16 m).contains v).eraseDups do
     let isNumber ← match lookupLocal sc v with
       | some (_, t) => pure (t == .real)
       | none => pure ((← lookupGlob v).any fun (_, g) => g.ty == .real)
@@ -3886,7 +3921,7 @@ one type in which it has a meaning, and in a condition behind the noun phrase of
 def typedNumerals (tm : MT → M (Tm × Ty)) (sc : Scope) (x : MT) (rest : List (Rel × MT)) : M (Option (Tm × Ty)) := do
   let st0 ← get
   if st0.tyVars.isEmpty || rest.isEmpty then return none
-  if !(rest.all fun (r, _) => [Rel.eq, .ne, .le, .lt, .ge, .gt].contains r) then return none
+  if !(rest.all fun (r, _) => numeralRel r) then return none
   let sides := x :: rest.map (·.2)
   let bars := sides.any (hasNorm 16)
   let at_ (k : Nat) : Option MT := relationAs (numeralAs k) x rest
@@ -3903,7 +3938,8 @@ def typedNumerals (tm : MT → M (Tm × Ty)) (sc : Scope) (x : MT) (rest : List 
     some <$> tm m
   | [] => do
     -- (`a bounded lattice with $0=1$`)
-    let bounds := sides.all (fun m => match m with | .num n => n ≤ 1 | _ => false) && sides.any fun m => match m with | .num 1 => true | _ => false
+    let members := sides.flatMap fun m => match m with | .finset xs => xs | m => [m]
+    let bounds := members.all (fun m => match m with | .num n => n ≤ 1 | _ => false) && members.any fun m => match m with | .num 1 => true | _ => false
     if bounds then
       for k in types do
         if (← method (.tvar k) .le).isSome && !(← isRingType k) then
@@ -3916,6 +3952,12 @@ def typedNumerals (tm : MT → M (Tm × Ty)) (sc : Scope) (x : MT) (rest : List 
           if bars then
             fail E.finding (w!"these bars would be the absolute value of a number, and they can be a norm of " ++ r ++ w!", which the text does not have here: say in words what is meant")
           fail E.finding (w!"these numerals can be elements of " ++ r ++ w!", and the quotient has no meaning there: state it without a quotient, or, if it is about numbers, before " ++ r ++ w!" is introduced")
+    -- (`Let $K$ be a field. Then $\{0\}\subseteq\{0,1\}$.`)
+    if st0.numeralsOf.isNone && sides.any isNumeralSet then
+      for k in types do
+        if ← isRingType k then
+          let r ← tyName (.tvar k)
+          fail E.finding (w!"these numerals can be elements of " ++ r ++ w!", and this relation between them is not read there: write it with equations ($2=0$ or $2=1$)")
     match st0.numeralsOf with
     | some k => fail E.finding (w!"this condition on " ++ (← tyName (.tvar k)) ++ w!" consists of numerals that are no elements of " ++ (← tyName (.tvar k)) ++ w!", so it says nothing of it: leave it out, or say what is meant in words")
     | none => return none
@@ -3955,7 +3997,8 @@ def numbersInRing (sc : Scope) (x : MT) (rest : List (Rel × MT)) : M Unit := do
   let times := sides.any (timesOne 16)
   let marked := sides.findSome? (subscriptType sc 16)
   if !times && st0.numeralsOf.isNone && marked.isNone then return
-  let names := ((sides.flatMap (if marked.isSome then baseNames 32 else MT.names 32)).filter fun n => n.head? != some 64).eraseDups
+  let names := ((sides.flatMap (if marked.isSome then baseNames 32 else MT.names 32)).filter fun n =>
+    n.head? != some 64 && !sides.any fun m => (indexLetters 16 m).contains n).eraseDups
   if names.isEmpty then return
   let mut numbers := true
   for n in names do
@@ -3972,6 +4015,22 @@ def numbersInRing (sc : Scope) (x : MT) (rest : List (Rel × MT)) : M Unit := do
       let r ← tyName (.tvar k)
       fail E.finding (w!"this formula is one about numbers, and it can be meant in " ++ r ++ w!" (a number stands there for a sum of ones): say it with the characteristic (`of characteristic $p$`, `the characteristic of " ++ r ++
         w!" divides $n$`); a formula about numbers is a sentence of its own, before " ++ r ++ w!" is introduced")
+
+/-- `x\in\{0,1\}` for an element `x` of a type of the article or of a structure: `x=0` or `x=1`, where the numerals are its elements too. `none`: `x` is a
+number. -/
+def amongNumerals (tm : MT → M (Tm × Ty)) (x dom : MT) : M (Option MT) := do
+  if !isNumeralSet dom || (numeralsAs .num 32 x).isSome then return none
+  let .finset (e :: es) := dom | return none
+  let st0 ← get
+  let ty ← tryCatch (do pure (some (← tm x).2)) fun _ => pure none
+  set st0
+  let element : Bool := match ty with
+    | some (.tvar _) => true
+    | some (.base k) => ofElements st0.vocab (.base k)
+    | _ => false
+  if !element then return none
+  let is (e : MT) : MT := .chain x [(.eq, e)]
+  pure (some (es.foldl (fun acc e => .lor acc (is e)) (is e)))
 
 /-- What the text says of a formula for a subset of a ring: `ideal`, by the noun of its letter or as a sum, a product or an intersection of ideals, or
 the noun of another part that the operations keep. -/
@@ -4485,6 +4544,16 @@ def elementType (vs : List Codes) : M (Option Ty) := do
   | none => pure ()
   set { st with lettersMade := vs.reverse ++ st.lettersMade }
   return none
+
+/-- What the letters of a set of numerals (`for all $x\in\{0,1\}$`) and of a map without a domain (`$x\mapsto2x$`) are, as `elementType` says: a real number,
+`none`, and in the second reading of the sentence an element of a type of the article. The letters are noted in `St.lettersOpen`. -/
+def openType (vs : List Codes) : M (Option Ty) := do
+  let st ← get
+  let made := st.lettersMade
+  let ty ← elementType vs
+  modify fun st' => { st' with lettersMade := made, lettersOpen := (if ty.isSome || vs.isEmpty || vs.any (fun v => Math.isIndexLetter v || st.letters.contains v)
+    then st.lettersOpen else vs.reverse ++ st.lettersOpen) }
+  pure ty
 
 /-- Note a letter that words without a noun introduce (`for every nonzero $x$`) and that is read as a real number (`elementType`). -/
 def noteLetter (v : Codes) : M Unit := do
@@ -9797,6 +9866,13 @@ def term : Nat → Scope → PF → MT → M (Tm × Ty)
             let m ← if Math.isBareDomain dom then pure Tm.tt else (·.1) <$> term f sc' none (boundsOf v dom)
             let b ← propOf f sc' pf' (.quant isAll rest marked body)
             return (if isAll then .all el (if m == .tt then b else .imp m b) else .ex el (if m == .tt then b else .and m b), .prop)
+        -- (`for all $x\in\{0,1\}$` beside a ring)
+        if isNumeralSet dom then
+          if let some el ← openType [v] then
+            let sc' : Scope := (v, el) :: sc
+            let (m, _) ← term f sc' none (.chain (.id v) [(.mem, dom)])
+            let b ← propOf f sc' pf' (.quant isAll rest dom body)
+            return (if isAll then .all el (.imp m b) else .ex el (.and m b), .prop)
         -- (a set of elements of a vocabulary's type, `for all $g\in G$` of a group: the
         -- variable is one of them, not a number)
         -- (`for all $z\in\mathbb{C}$`: the type that the vocabulary's symbol names, every object
@@ -9880,11 +9956,18 @@ def term : Nat → Scope → PF → MT → M (Tm × Ty)
           let st0 ← get
           if let some (p, _) ← tryCatch (some <$> term f sc pf (.chain x [(.mem, dom)])) (fun _ => do set st0; pure none) then
             return (.not p, .prop)
+      if isNumeralSet dom then
+        if let some r ← typedNumerals (term f sc pf) sc x [(.nmem, dom)] then return r
+        setNumerals sc x [(.nmem, dom)]
+        if let some φ ← amongNumerals (term f sc pf) x dom then return (.not (← propOf f sc pf φ), .prop)
       let a ← term f sc pf x
       pure (.not (← member f sc a dom), .prop)
     -- `A\subseteq B`: every real number in `A` is in `B`
     -- `\supp u(\cdot,t)\cup\supp p(\cdot,t)\subseteq K`: the supports, in `K`
     | .chain x [(.subset, k)] => do
+      if isNumeralSet x && isNumeralSet k then
+        if let some r ← typedNumerals (term f sc pf) sc x [(.subset, k)] then return r
+        setNumerals sc x [(.subset, k)]
       let st ← get
       let rec supps : Nat → MT → Option (List (Codes × List MT))
         | 0, _ => none
@@ -10063,6 +10146,8 @@ def term : Nat → Scope → PF → MT → M (Tm × Ty)
       if let some r ← typedNumerals (term f sc pf) sc x rest then return r
       setNumerals sc x rest
       numbersInRing sc x rest
+      if let [(.mem, dom)] := rest then
+        if let some φ ← amongNumerals (term f sc pf) x dom then return (← propOf f sc pf φ, .prop)
       -- an equation between fields (`\partial_tu+\nabla p=f`, `\nabla\cdot u=0`,
       -- `u(\cdot,0)=0`): componentwise, at every point of the fields' domain
       let st ← get
