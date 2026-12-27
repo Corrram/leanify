@@ -204,10 +204,11 @@ argument (`\lvert #\rvert`), `#1` and `#2` for two arguments
 complex one). `\#` is the number sign. The reading puts an argument in parentheses
 where the signs beside its place ask for them: write `#1^{\ast}`, not
 `(#1)^{\ast}`. An argument without a place stands behind the name in parentheses.
-The author compares the readings with the text, so two constants with arguments of the
-same types have different names, and `lake exe glossary --names` checks it: it prints
-every constant with signs as arguments, and finds an argument that the reading leaves
-out, or that a sign beside it takes apart.
+The author compares the readings with the text, so two constants whose types have a
+common case (`α → α → Prop` and `α → β → Prop`) have different names, unless they are one
+notion. `lake exe glossary --names` checks it: it prints every constant with signs as
+arguments, and also finds an argument that the reading leaves out, or that a sign beside
+it takes apart.
 
 ## An interval as a type
 

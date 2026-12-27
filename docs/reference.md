@@ -27,7 +27,7 @@ loads): a finding in such a file is reported at that file and line.
 | with `--claims`: every definition and the formal reading of every claim, and for a claim that follows a sentence of its result or proof which is not read: `claim 4 follows a sentence that Leanify does not read (line 33): its reading has the hypotheses of the sentences that are read, and may lack one or keep one that has ended`. The summary counts these claims | info |
 | with `--definitions`: the formal reading of every definition, `definition of tame: x\in \mathbb{R}\mapsto x\le 1`. Compare it with the text, as the readings of the claims: a claim about a defined word shows only the word | info |
 | with `--defined`: also what each claim and definition needs in order to be meaningful (`claim 4 is meaningful if: …`, `y is well defined if: \forall x\in\mathbb{R}\text{ with }\neg(x=0),\ \neg(x=0)`): nonzero denominators, arguments inside the domains of the functions they are given to, integrable integrands. These are the statements `meaningfulK` and `wellDefinedI` of the Lean files | info |
-| what a result says of an object that none of its claims uses: `no claim of the result uses $z$: the condition on $z$ is in no claim, and the claims are made without it`. `Let $z\in\mathbb{R}$ with $z^2<0$. Then $1=1$.` is the claim `1=1`: it is stronger than the sentence, and may have no proof. Not reported: a condition that some object always meets (`an integer $n\ge2$`), and a result with sentences that are not read. The report `article.leanify.md` lists them too (`Hypotheses that are in no claim`) | warning |
+| what a result says of an object that none of its claims uses: `no claim of the result uses $z$: the condition on $z$ is in no claim, and the claims are made without it`. `Let $z\in\mathbb{R}$ with $z^2<0$. Then $1=1$.` is the claim `1=1`: it is stronger than the sentence, and may have no proof. Not reported: a result with sentences that are not read, and a condition that some object always meets (`an integer $n\ge2$`), unless the article defines a symbol with the same letter: after `Let $k$ be an integer. Let $M\coloneqq2k+1$.` in the running text, a result `Let $M>5$. Then $k\ge3$.` introduces a new `M`, and its claim is `k\ge3` alone (write `Suppose that $M>5$.`). The report `article.leanify.md` lists them too (`Hypotheses that are in no claim`) | warning |
 | with `--prose`: every sentence of a proof, a remark, an example or a conjecture without a reading, a proof sentence whose construction is not supported, and every definition of the running text without a reading | info |
 
 An undefined symbol is reported once. If the sentence that defines it was not
@@ -74,8 +74,9 @@ lake exe leanify check-batch [--vocab FIELDS] [OPTIONS]
 Checks many articles in one process: one path in each line of the standard input. The options are
 those of `check`. For each article it prints one line, a JSON object with the path (`file`), the exit status
 (`status`) and what `check` prints (`output`). Without `--vocab` each article is read with its own fields.
-For a path without a file the line has the status 1 and the error, and the run goes on. The exit status
-of the command is 0, and 2 if it knows no field of a given name.
+For a path without a file the line has the status 1 and the error, for an article that names an unknown
+field the status 2 and the error, and the run goes on. The exit status of the command is 0, and 2 if
+`--vocab` names an unknown field.
 
 ### `leanify fields`
 
