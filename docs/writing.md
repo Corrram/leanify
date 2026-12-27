@@ -12677,6 +12677,11 @@ say what `x` ranges over. Where every term of a letter has another letter in it 
 introduces later, `C` in `For all $C>0$, we have $f(x+C)\ge f(x)$ for all $x\ge0$.`, the bound that the
 text gives is its range; without a bound (`For all $C$, we have …`) the sentence is refused.
 
+A word in front of the letter is its domain. `$f(x)>0$ for all positive $x$` and `… for every real
+number $x$` are about every such number, also outside of `[0,1]`, and so is `$f(x)>0$` after `Let
+$x>0$.`, a sentence without a term of `f`. Write `for all $x>0$`, `for all positive $x\in[0,1]$` or
+`Let $x\in(0,1]$.`
+
 **Beside a group, a ring or another type of the article**, such a letter may also be one of its
 elements. If the sentence is a statement about numbers and one about elements as well, it is
 refused, and the finding says how to introduce the letters:
