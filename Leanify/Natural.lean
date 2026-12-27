@@ -3159,7 +3159,18 @@ of a statement with a range or a condition of its own (`If $b>0$, then $-b<0$.`)
 there (`for all $x<y$`). -/
 def borrowed (new : Codes → Bool) (old : List (Codes × Nat × Bool)) (is : Items) : Option Codes :=
   if old.isEmpty then none else
-  let pieces := introducedIn is
+  -- (`for all $x\ne0$`, `for all real numbers $x\ne y$`: a range introduces the letters at the head of its formula, whatever it says of them)
+  let others : List Codes := [w!"with", w!"such", w!"that", w!"satisfying", w!"where", w!"whose", w!"which", w!"if", w!"when", w!"whenever", w!"then", w!"we", w!"have", w!"has", w!"holds",
+    w!"hold", w!"is", w!"are", w!"of", w!"in", w!"on", w!"to", w!"and", w!"or"]
+  let known := introducedIn is
+  let ranged : List New := is.zipIdx.filterMap fun (i, k) => match i with
+    | .mt ts =>
+      let ws := (is.take k).reverse.takeWhile fun j => match j with | .wd .. => !j.isIn others | _ => false
+      let heads := (listedIn ((bodyOf ts).takeWhile fun t => !isRelTok t.tok)).getD []
+      if heads.isEmpty || !isStatement ts || known.any (·.place == k) || !ws.any (·.isIn [w!"for", w!"all", w!"every", w!"each", w!"any"]) then none else
+      some { place := k, whole := true, asked := false, again := false, own := false, said := false, closed := false, letters := heads.map (·, false) }
+    | _ => none
+  let pieces := known ++ ranged
   let news (ts : List PTok) : List Codes := (letters (withoutSubscripts (ts.length + 1) ts)).filter fun v => new v && !boundUnder v ts
   let formula (x : New) : List PTok := match is[x.place]? with | some (.mt ts) => ts | _ => []
   let heads (x : New) : List Codes := x.letters.map (·.1)
