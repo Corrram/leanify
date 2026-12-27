@@ -28,13 +28,14 @@ structure SegSt where
   env : Codes := []
 
 def segStep (s : SegSt) (t : PTok) : SegSt :=
-  let flush : List (Bool × List PTok) := if s.cur.isEmpty then s.out else (false, s.cur.reverse) :: s.out
+  -- (a function, computed where a formula begins, and not once more for every token)
+  let flush (_ : Unit) : List (Bool × List PTok) := if s.cur.isEmpty then s.out else (false, s.cur.reverse) :: s.out
   match s.mode with
   | 0 =>
     match t.tok with
-    | .mopen => { out := flush, cur := [t], mode := 1 }
+    | .mopen => { out := flush (), cur := [t], mode := 1 }
     | .begin e =>
-      if Lex.wDisplayEnvs.contains e then { out := flush, cur := [t], mode := 2, env := e }
+      if Lex.wDisplayEnvs.contains e then { out := flush (), cur := [t], mode := 2, env := e }
       else { s with cur := t :: s.cur }
     | _ => { s with cur := t :: s.cur }
   | 1 =>
@@ -182,11 +183,11 @@ def textPieces : Nat → Nat → List PTok → List PTok → List (Bool × List 
   | 0, _, acc, ts => [(false, acc.reverse ++ ts)]
   | _ + 1, _, acc, [] => [(false, acc.reverse)]
   | f + 1, d, acc, t :: ts =>
-    let on : List (Bool × List PTok) := let s := bracketStep t.tok; textPieces f (d + s.1 - s.2) (t :: acc) ts
-    if d != 0 || t.tok != .cmd w!"text" then on else
+    let on (_ : Unit) : List (Bool × List PTok) := let s := bracketStep t.tok; textPieces f (d + s.1 - s.2) (t :: acc) ts
+    if d != 0 || t.tok != .cmd w!"text" then on () else
     let ws := (ts.drop 1).takeWhile fun p => match p.tok with | .word _ | .punct _ => true | _ => false
     let after := ts.drop (ws.length + 1)
-    if ws.isEmpty || !(ts.head?.any (·.tok == .lbrace)) || !(after.head?.any (·.tok == .rbrace)) then on else
+    if ws.isEmpty || !(ts.head?.any (·.tok == .lbrace)) || !(after.head?.any (·.tok == .rbrace)) then on () else
     (false, acc.reverse) :: (true, ws.map fun p => { p with math := false }) :: textPieces f 0 [] (after.drop 1)
 
 /-- A wide space in a display, and any space. -/
