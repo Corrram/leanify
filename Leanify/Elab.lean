@@ -8104,6 +8104,22 @@ def ownNorm (T : Scope → PF → MT → M (Tm × Ty)) (sc : Scope) (pf : PF) (x
     set st0
     pure none
 
+/-- The side of a relation with a modulus behind it, `b\pmod m`: the two. -/
+def withModulus : MT → Option (MT × MT)
+  | .app (.id md) [y, m] => if md == w!"@mod" then some (y, m) else none
+  | _ => none
+
+/-- The links of a chain of several relations with a modulus, `a\equiv b\equiv c\pmod m`, `a=b\equiv c\pmod m`, one by one. A modulus is that of the congruences before it
+too, up to one that has its own. -/
+def modularLinks (x : MT) (rest : List (Rel × MT)) : Option (List MT) :=
+  if rest.length < 2 || !rest.any (fun l => (withModulus l.2).isSome) then none else
+  let links : List (Rel × MT) := (rest.foldr (fun (l : Rel × MT) (acc : List (Rel × MT) × Option MT) => match withModulus l.2, l.1, acc.2 with
+    | some (_, m), _, _ => (l :: acc.1, some m)
+    | none, .equiv, some m => ((l.1, .app (.id w!"@mod") [l.2, m]) :: acc.1, some m)
+    | _, _, m => (l :: acc.1, m)) ([], none)).1
+  let sides : List MT := x :: rest.map fun l => ((withModulus l.2).map (·.1)).getD l.2
+  some ((sides.zip links).map fun (a, l) => .chain a [l])
+
 -- (the compiler needs more than its default budget for a definition of this size)
 set_option maxHeartbeats 800000 in
 /-- Elaborate a formula. Fuel bounds the recursion (kernel-reducible). -/
@@ -9917,6 +9933,11 @@ def term : Nat → Scope → PF → MT → M (Tm × Ty)
         pure (.and (.app (.prim .isInt) a) (.and (.app (.prim .isInt) b) d), .prop)
       else chainRest f sc pf x [(.equiv, .app (.id md) [y, m])]
     | .chain x rest => do
+      -- `a\equiv b\equiv c\pmod m`, `a=b\equiv c\pmod m`: a statement for each link
+      if let some φs := modularLinks x rest then
+        return (conjAll (← φs.mapM fun φ => do pure (← term f sc pf φ).1), .prop)
+      if rest.any fun l => (withModulus l.2).isSome then
+        fail E.stop w!"a modulus belongs to a congruence: write `\\equiv` in front of it ($a\\equiv b\\pmod m$)"
       if let some r ← typedNumerals (term f sc pf) sc x rest then return r
       setNumerals sc x rest
       numbersInRing sc x rest

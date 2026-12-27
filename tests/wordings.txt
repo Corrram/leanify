@@ -4657,6 +4657,129 @@ Let $x$ and $y$ be real numbers. Suppose that $x=0$. Then $xy=0$. Suppose that $
 = \begin{theorem} Let $x$ be a real number with $x^2\le1$. Then $x\le1$. \end{theorem}
 \begin{proof} Suppose that $x>1$. If $x>2$, then $x^2>4$, a contradiction. We have $x\le2$. \end{proof}
 
+# What a contradiction is with
+
+\begin{theorem} Let $x$ be a real number with $x^2=0$. Then $x=0$. \end{theorem}
+\begin{proof} Suppose that $x\ne0$. Then $x^2>0$. This contradicts $x^2=0$. Hence $x=0$. \end{proof}
+= \begin{theorem} Let $x$ be a real number with $x^2=0$. Then $x=0$. \end{theorem}
+\begin{proof} Suppose that $x\ne0$. Then $x^2>0$. This is a contradiction. Hence $x=0$. \end{proof}
+
+\begin{theorem} Let $n$ be an even integer. Then $n^2$ is even. \end{theorem}
+\begin{proof} Suppose that $n^2$ is odd. Then $n$ is odd. This contradicts the assumption that $n$ is even. Hence $n^2$ is even. \end{proof}
+= \begin{theorem} Let $n$ be an even integer. Then $n^2$ is even. \end{theorem}
+\begin{proof} Suppose that $n^2$ is odd. Then $n$ is odd. This is a contradiction. Hence $n^2$ is even. \end{proof}
+
+\begin{theorem} Let $x$ be a real number with $x<1$. Then $x\le2$. \end{theorem}
+\begin{proof} Suppose that $x>2$. Then $x>1$. This contradicts the fact that $x\le1$. Hence $x\le2$. \end{proof}
+= \begin{theorem} Let $x$ be a real number with $x<1$. Then $x\le2$. \end{theorem}
+\begin{proof} Suppose that $x>2$. Then $x>1$. This is a contradiction. Hence $x\le2$. \end{proof}
+
+\begin{theorem} Let $x$ be a real number. Then $x^2+1>0$. \end{theorem}
+\begin{proof} We have $x^2\ge0$. Suppose that $x^2+1\le0$. Then $x^2\le-1$. This contradicts $x^2\ge0$. Hence $x^2+1>0$. \end{proof}
+= \begin{theorem} Let $x$ be a real number. Then $x^2+1>0$. \end{theorem}
+\begin{proof} We have $x^2\ge0$. Suppose that $x^2+1\le0$. Then $x^2\le-1$. This is a contradiction. Hence $x^2+1>0$. \end{proof}
+
+\begin{theorem} Let $x$ be a real number. Then $x^2+1>0$. \end{theorem}
+\begin{proof} Suppose that $x>1$. Then $x^2>1$. This contradicts $x^2\le1$. \end{proof}
+! no sentence before them says that this holds here
+
+\begin{theorem} Let $x$ be a real number. Then $x^2+1>0$. \end{theorem}
+\begin{proof} Suppose that $x>1$. Then $x^2>1$. This contradicts the fact that $x^2\le1$. \end{proof}
+! no sentence before them says that this holds here
+
+\begin{theorem} Let $x$ be a real number. Then $x^2+1>0$. \end{theorem}
+\begin{proof} Suppose that $x>1$. Then $x^2>1$. This is a contradiction to the assumption that $x^2\le1$. \end{proof}
+! no sentence before them says that this holds here
+
+\begin{theorem} Let $x$ be a real number. If $x^2=0$, then $x=0$. \end{theorem}
+\begin{proof} Suppose that $x\ne0$. Then $x^2>0$. This contradicts $x^3=0$. \end{proof}
+! no sentence before them says that this holds here
+
+\begin{theorem} Let $x$ be a real number. Then $x^2+1>0$. \end{theorem}
+\begin{proof} Suppose that $x>1$. Then $x^2>1$. This contradicts $y\le1$. \end{proof}
+! which is not read here
+
+\begin{theorem} Let $x$ be a real number. Then $x^2+1>0$. \end{theorem}
+\begin{proof} Suppose that $x^2<-1$. This contradicts the choice of $x$. \end{proof}
+= \begin{theorem} Let $x$ be a real number. Then $x^2+1>0$. \end{theorem}
+\begin{proof} Suppose that $x^2<-1$. This is a contradiction. \end{proof}
+
+# A bound behind `Let` on a number that the text has defined
+
+Let $k$ be an integer. Set $M\coloneqq2k+1$. Let $M\in(5,\infty)$. Then $k>2$.
+= Let $k$ be an integer. Set $M\coloneqq2k+1$. Suppose that $M\in(5,\infty)$. Then $k>2$.
+
+\begin{theorem} Let $k$ be an integer. Then $k^2\ge0$. \end{theorem}
+\begin{proof} Put $M=2k+1$. Let $M>5$. Then $k>2$. \end{proof}
+= \begin{theorem} Let $k$ be an integer. Then $k^2\ge0$. \end{theorem}
+\begin{proof} Put $M=2k+1$. Suppose that $M>5$. Then $k>2$. \end{proof}
+
+\begin{theorem} Let $k$ be an integer. Then $k^2\ge0$. \end{theorem}
+\begin{proof} Put $M=2k+1$. Suppose first that $M=1$. Then $k=0$. Now let $M>1$. Then $k>0$. \end{proof}
+= \begin{theorem} Let $k$ be an integer. Then $k^2\ge0$. \end{theorem}
+\begin{proof} Put $M=2k+1$. Suppose first that $M=1$. Then $k=0$. Now suppose that $M>1$. Then $k>0$. \end{proof}
+
+\begin{theorem} Let $k$ be an integer. Set $M\coloneqq2k+1$. Then $M\ne0$. \end{theorem}
+\begin{proof} Let $M>5$. Then $k>2$. \end{proof}
+= \begin{theorem} Let $k$ be an integer. Set $M\coloneqq2k+1$. Then $M\ne0$. \end{theorem}
+\begin{proof} Suppose that $M>5$. Then $k>2$. \end{proof}
+
+\begin{theorem} Let $k$ be an integer. Then $k^2\ge0$. \end{theorem}
+\begin{proof} Put $M=2k+1$. Let $t>0$ and $M>5$. Then $k+t>2$. \end{proof}
+= \begin{theorem} Let $k$ be an integer. Then $k^2\ge0$. \end{theorem}
+\begin{proof} Put $M=2k+1$. Let $t>0$. Suppose that $M>5$. Then $k+t>2$. \end{proof}
+
+We define $c\coloneqq5$.
+\begin{theorem} Let $x$ be a real number. Then $x^2\ge0$. \end{theorem}
+\begin{proof} Let $c>0$. Then $x^2+c>0$. \end{proof}
+! write `Suppose that $c>0$.` for the condition
+
+We define $c\coloneqq5$.
+\begin{theorem} Let $c>0$. Then $c^2>0$. \end{theorem}
+! write `Suppose that $c>0$.` for the condition
+
+We define $c\coloneqq5$.
+\begin{theorem} Let $x$ be a real number. Then $x^2\ge0$. \end{theorem}
+\begin{proof} Let $c$ be a real number with $c>0$. Then $x^2+c>0$. \end{proof}
+= We define $c\coloneqq5$.
+\begin{theorem} Let $x$ be a real number. Then $x^2\ge0$. \end{theorem}
+\begin{proof} Let $t$ be a real number with $t>0$. Then $x^2+t>0$. \end{proof}
+
+# Another case after `now`, and what one sentence assumes
+
+\begin{theorem} Let $a$ and $b$ be real numbers. Then $\lvert a-b\rvert\ge0$. \end{theorem}
+\begin{proof} Let $a\ge b$. Then $\lvert a-b\rvert=a-b$. Now let $a<b$. Then $\lvert a-b\rvert=b-a$. \end{proof}
+= \begin{theorem} Let $a$ and $b$ be real numbers. Then $\lvert a-b\rvert\ge0$. \end{theorem}
+\begin{proof} If $a\ge b$, then $\lvert a-b\rvert=a-b$. If $a<b$, then $\lvert a-b\rvert=b-a$. \end{proof}
+
+\begin{theorem} Let $a$ and $b$ be integers with $a\ne0$. Then $a\mid ab$. \end{theorem}
+\begin{proof} Assume now that $a\mid b$, and let $k$ be an integer such that $b=ak$. Then $2b=2ak$. \end{proof}
+= \begin{theorem} Let $a$ and $b$ be integers with $a\ne0$. Then $a\mid ab$. \end{theorem}
+\begin{proof} Suppose that $a\mid b$. Let $k$ be an integer such that $b=ak$. Then $2b=2ak$. \end{proof}
+
+# Congruences in a chain
+
+Let $a$ and $b$ be integers. If $a^2\equiv b^2\equiv1\pmod4$, then $a$ is odd.
+= Let $a$ and $b$ be integers. If $a^2\equiv b^2\pmod4$ and $b^2\equiv1\pmod4$, then $a$ is odd.
+
+Let $a$ be an integer. If $a^4=(a^2)^2\equiv1\pmod8$, then $a$ is odd.
+= Let $a$ be an integer. If $a^4=(a^2)^2$ and $(a^2)^2\equiv1\pmod8$, then $a$ is odd.
+
+Let $a$, $b$ and $c$ be integers. If $a\equiv b\equiv c\pmod5$, then $a\equiv c\pmod5$.
+= Let $a$, $b$ and $c$ be integers. If $a\equiv b\pmod5$ and $b\equiv c\pmod5$, then $a\equiv c\pmod5$.
+
+Let $n$ be an odd integer. Then $n^2=1\pmod8$.
+! a modulus belongs to a congruence
+
+# The label of a definition
+
+\begin{definition}\label{sf} An integer $n\ge1$ is \emph{squarefree} if there is no prime $p$ with $p^2\mid n$. \end{definition}
+\begin{theorem} Let $a\ge1$ be an integer that is not squarefree. Then there is a prime $p$ with $p^2\mid a$. \end{theorem}
+\begin{proof} By Definition~\ref{sf}, there is a prime $p$ with $p^2\mid a$. \end{proof}
+= \begin{definition}\label{sf} An integer $n\ge1$ is \emph{squarefree} if there is no prime $p$ with $p^2\mid n$. \end{definition}
+\begin{theorem} Let $a\ge1$ be an integer that is not squarefree. Then there is a prime $p$ with $p^2\mid a$. \end{theorem}
+\begin{proof} There is a prime $p$ with $p^2\mid a$. \end{proof}
+
 # Two assumptions without a statement between them
 
 Let $x$ and $y$ be real numbers. Suppose that $x>0$. On the other hand, suppose that $y>0$. Then $x+y>0$.
