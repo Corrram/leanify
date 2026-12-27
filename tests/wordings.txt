@@ -572,6 +572,91 @@ Let $n$ be a positive integer. If $n$ has a divisor $d$ and $d>1$, then $n>1$.
 Let $n$ be a positive integer. Suppose that $n$ has a divisor $d$. Suppose that $d>1$. Then $n>1$.
 ! d is not defined outside the phrase
 
+There is a real number $c>0$ with $c^2=2$. If $y>c$, then $y^2>2$.
+! an earlier sentence says that there is such an object
+
+There is a real number $c>0$ with $c^2=2$. We have $y^2>2$ for all $y>c$.
+! an earlier sentence says that there is such an object
+
+There is a real number $c>0$ with $c^2=2$. Suppose that $c>1$. Then $c^2>1$.
+! an earlier sentence says that there is such an object
+
+There is a real number $c>0$ with $c^2=2$. For $c>1$ we have $c^2>1$.
+! an earlier sentence says that there is such an object
+
+Let $n$ be an even integer. There is an integer $k$ with $n=2k$. If $k$ is odd, then $n^2$ is even.
+! an earlier sentence says that there is such an object
+
+Let $n$ be an even integer. There is an integer $k$ with $n=2k$. Let $m$ be an integer with $m>k$. Then $2m>n$.
+! an earlier sentence says that there is such an object
+
+Let $n$ be an even integer. There is an integer $k$ with $n=2k$. Let $d$ be a divisor of $k$. Then $d$ divides $n$.
+! an earlier sentence says that there is such an object
+
+Let $(a_n)$ be a sequence of real numbers. Suppose that $a_k\le0$ for some integer $k\ge1$. Then $a_{k+1}\le0$.
+! an earlier sentence says that there is such an object
+
+Let $(a_n)$ be a sequence with limit $1$. There is an $N\in\mathbb{N}$ such that $a_n>0$ for all $n\ge N$. Let $n\ge N$. Then $a_n>0$.
+! an earlier sentence says that there is such an object
+
+There is a real number $c>0$ with $c^2=2$. Let $c>0$ be a real number with $c^2=2$. If $y>c$, then $y^2>2$.
+= There is a real number $c>0$ with $c^2=2$. Let $b>0$ be a real number with $b^2=2$. If $y>b$, then $y^2>2$.
+
+There is a real number $c>0$ with $c^2=2$. Let $c>0$ be such that $c^2=2$. If $y>c$, then $y^2>2$.
+= There is a real number $c>0$ with $c^2=2$. Let $b>0$ be a real number with $b^2=2$. If $y>b$, then $y^2>2$.
+
+There is an integer $k$ with $k^2=4$. For all integers $k$ we have $k^2\ge0$.
+= There is an integer $k$ with $k^2=4$. For all integers $m$ we have $m^2\ge0$.
+
+There is an integer $k$ with $k^2=4$. For all $k\ge1$ we have $k^2\ge1$.
+= There is an integer $k$ with $k^2=4$. For all integers $m\ge1$ we have $m^2\ge1$.
+
+There is an integer $k$ with $k^2=4$. If $k$ is an odd integer, then $k^2$ is odd.
+= There is an integer $k$ with $k^2=4$. If $m$ is an odd integer, then $m^2$ is odd.
+
+There is a real number $c>0$ with $c^2=2$. There is a real number $c<0$ with $c^2=2$.
+= There is a real number $c>0$ with $c^2=2$. There is a real number $b<0$ with $b^2=2$.
+
+Let $A$ be the wibble of the plane.
+\begin{theorem}Suppose that $A>0$. Then $A^2>0$.\end{theorem}
+! A is not defined
+
+Let $A$ be the wibble of the plane.
+\begin{theorem}Suppose that $0<A<1$. Then $A^2<1$.\end{theorem}
+! A is not defined
+
+Let $A$ be the wibble of the plane.
+\begin{theorem}Suppose that $A\in[0,1]$. Then $A^2\le1$.\end{theorem}
+! A is not defined
+
+Let $A$ be the wibble of the plane.
+\begin{theorem}For $A>1$ we have $A^2>1$.\end{theorem}
+! A is not defined
+
+Let $A$ be the wibble of the plane.
+\begin{theorem}We have $A^2>0$ for $A>0$.\end{theorem}
+! A is not defined
+
+Let $x$ be a positive real number, which is fixed for the rest of this note.
+\begin{theorem}Let $x<1$. Then $x^2<1$.\end{theorem}
+! x is not defined
+
+Let $p$ be a prime number, which is fixed for the rest of this note.
+\begin{theorem}Assume that $p$ is odd. Then $p^2$ is odd.\end{theorem}
+! p is not defined
+
+Let $A$ and $B$ be the wibbles of the plane.
+\begin{theorem}Suppose that $A,B>0$. Then $AB=BA$.\end{theorem}
+! A is not defined
+
+Let $n$ be a positive integer. Let $K_1$ be the number of wibbles of $n$. If $K_1>1$, then $K_1\ge2$.
+! K_1 is not defined
+
+Let $(x_n)$ be a sequence of real numbers.
+\begin{theorem}Let $x>1$. Then $x^2>1$ for all $x>0$.\end{theorem}
+= Let $(x_n)$ be a sequence of real numbers.
+\begin{theorem}For all $y>0$ we have $y^2>1$.\end{theorem}
+
 Let $m$ be an integer. If there are exactly two integers $k>m$, then $k$ is even.
 ! k is not defined outside the phrase
 
