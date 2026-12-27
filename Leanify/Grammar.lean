@@ -280,7 +280,7 @@ def collectiveWords : Nat → List Chunk → List Chunk × List Codes
       -- (of sets; a noun of a vocabulary may begin with this word)
       (((kw [w!"pairwise", w!"disjoint"] ws <|> kw [w!"mutually", w!"disjoint"] ws).filter setsAhead).map (w!"pairwise disjoint", ·)) <|>
       (((kw [w!"disjoint"] ws).filter setsAhead).map (w!"disjoint", ·)) <|>
-      -- (of integers: each the one before plus one)
+      -- (of integers, `consecutiveStep`)
       ((kw [w!"consecutive"] ws).map (w!"consecutive", ·)) <|>
       -- (of random variables)
       ((kw [w!"independent", w!"and", w!"identically", w!"distributed"] ws <|> kw [w!"i.i.d."] ws <|>
@@ -302,12 +302,52 @@ def collectiveWords : Nat → List Chunk → List Chunk × List Codes
     | none, c :: rest => let (ws', ps) := collectiveWords f rest; (c :: ws', ps)
     | none, [] => ([], [])
 
+/-- How far each of `consecutive NOUNS` is from the one before, by the words `np` of the noun phrase: `1` for integers, also `positive integers` and `elements
+of $\mathbb{N}$`, `2` for odd or even ones, `3` for `multiples of $3$`. Of other objects (`primes`, `zeros of $f$`, `integers divisible by $3$`) the words
+give no such number. Without a noun, `$a$ and $b$ are consecutive`, it is `1` (what the letters are is looked at in `Natural.consecutiveIssue`). -/
+def consecutiveStep (np : List Chunk) : Option Nat :=
+  let among (l : List Codes) (c : Chunk) : Bool := match c with | .w w => l.contains w | _ => false
+  let parity := np.filter (among [w!"odd", w!"even"])
+  let said := np.filter fun c => !among [w!"odd", w!"even", w!"positive", w!"negative", w!"nonnegative", w!"nonpositive", w!"non", w!"and"] c &&
+    !(match c with | .p 45 => true | _ => false)
+  -- (a bound behind the noun, `greater than $2$`, `between $1$ and $9$`: no integer between two of them is left out)
+  let bound := said.dropWhile fun c => !among [w!"greater", w!"larger", w!"less", w!"smaller", w!"at", w!"between"] c
+  let bounded : Bool := bound.all fun c => among [w!"greater", w!"larger", w!"less", w!"smaller", w!"at", w!"between", w!"than", w!"least", w!"most", w!"or", w!"equal",
+    w!"to"] c || (match c with | .m _ => true | _ => false)
+  let whole (ts : List MTok) : Bool := match Math.parseFormula ts with
+    | some (.id n) => n == w!"\\mathbb{Z}" || n == w!"\\mathbb{N}"
+    | some (.setOf (.id v) (.id n) _) => v == Math.intervalVar && n == w!"\\mathbb{Z}"
+    | _ => false
+  let step : Nat := if parity.isEmpty then 1 else 2
+  if parity.length > 1 || !bounded then none else
+  match said.take (said.length - bound.length) with
+  | [] => some step
+  | [.w n] => if [w!"integers", w!"integer"].contains n || (!parity.isEmpty && [w!"numbers", w!"number"].contains n) then some step else none
+  | [.w a, .w n] => if [w!"natural", w!"whole"].contains a && [w!"numbers", w!"number"].contains n then some step else none
+  | [.w n, .w p, .m ts] =>
+    if n == w!"multiples" && p == w!"of" && parity.isEmpty then
+      match Math.parseFormula ts with
+      | some (.num k) => if k == 0 then none else some k
+      | _ => none
+    else if [w!"elements", w!"members"].contains n && p == w!"of" && whole ts then some step
+    else if n == w!"integers" && p == w!"in" && (whole ts || (match Math.parseFormula ts with | some (.interval ..) | some (.ival ..) => true | _ => false)) then some step
+    else none
+  | _ => none
+
+/-- The mark of `consecutive` before a noun of which `consecutiveStep` has no number, with the words of the noun (a finding of `Elab.term`). -/
+def consecutiveMark (np : List Chunk) : MT :=
+  let ws := (np.takeWhile fun c => match c with
+    | .w w => ![w!"of", w!"in", w!"on", w!"that", w!"which", w!"with"].contains w
+    | .p 45 => true
+    | _ => false).filterMap fun c => match c with | .w w => some w | _ => none
+  .app (.id w!"@consecutive") [.id (ws.intersperse [32]).flatten]
+
 /-- The condition the collective properties `ps` put on the variables `vars` (several
 variables, each possibly with a bound, or one sequence `x_1,\ldots,x_n`): any two of
 them are different (`distinct`), have greatest common divisor `1` (`pairwise
 coprime`) or no common element (`pairwise disjoint`); `coprime` and `disjoint` of exactly two
-variables: of more they are ambiguous. -/
-def collectiveCond (ps : List Codes) (vars : List (List MTok)) : Option MT := do
+variables: of more they are ambiguous. `np`: the other words of the noun phrase (for `consecutive`). -/
+def collectiveCond (ps : List Codes) (vars : List (List MTok)) (np : List Chunk) : Option MT := do
   let pairCond (p : Codes) (a b : MT) : MT :=
     if p == w!"distinct" then .chain a [(.ne, b)]
     else if p == w!"orthogonal" then .chain (.app (.id w!"@inner") [a, b]) [(.eq, .num 0)]
@@ -342,22 +382,23 @@ def collectiveCond (ps : List Codes) (vars : List (List MTok)) : Option MT := do
         let ms ← vars.mapM fun v => Math.parseFormula (name v)
         some (MT.app (.id w!"@family") (.id ([64] ++ adj) :: ms))
     some (if neg then .lnot c else c)
-  -- (consecutive numbers: each the one before plus one, in their order)
+  -- (consecutive numbers: each the one before plus one, in their order; odd or even ones plus two)
   let consecCond (p : Codes) : Option MT := do
     if p != w!"consecutive" then none
+    let some step := consecutiveStep np | some (consecutiveMark np)
     match vars with
     | [ts] => do
       let (list, _) ← seqBound ts
       let (x, _, lo, hi) ← seqVars list
       let i := w!"i@"
       some (.quant true [i] (.setOf (.id i) (.id w!"\\mathbb{Z}") [.chain lo [(.le, .id i), (.lt, hi)]])
-        (.chain (.sub (.id x) (.add (.id i) (.num 1))) [(.eq, .add (.sub (.id x) (.id i)) (.num 1))]))
+        (.chain (.sub (.id x) (.add (.id i) (.num 1))) [(.eq, .add (.sub (.id x) (.id i)) (.num step))]))
     | _ => do
       let ms ← vars.mapM fun v => Math.parseFormula (name v)
       if ms.length < 2 then none
-      some (.conj ((ms.zip (ms.drop 1)).map fun (a, b) => MT.chain b [(.eq, .add a (.num 1))]))
+      some (.conj ((ms.zip (ms.drop 1)).map fun (a, b) => MT.chain b [(.eq, .add a (.num step))]))
   let conds ← ps.mapM fun p => do
-    if let some c := consecCond p then return c
+    if p == w!"consecutive" then return ← consecCond p
     if let some c := famCond p then return c
     -- (three points on one line, or not)
     if p == w!"collinear" || p == w!"noncollinear" then
@@ -1788,7 +1829,6 @@ def everyOne (r : List Chunk) : Option (Bind × List Chunk) :=
       | [ts] => ((chainLetters ts).getD []).map fun n => [MTok.id n]
       | _ => []
     let one : Bool := vars.length < 2 && chain.isEmpty
-    let together : List Bind ← if ps.isEmpty then some [] else (collectiveCond ps (if chain.isEmpty then vars else chain)).map ([.ifCond ·])
     -- (a condition on all of them after the names, `with $a<b$`)
     let (conds, r'') : List Bind × List Chunk := if !conds.isEmpty || one then (conds, r'') else
       match withConds r'' with
@@ -1808,6 +1848,7 @@ def everyOne (r : List Chunk) : Option (Bind × List Chunk) :=
       match withConds r'' with
       | some (c, r3) => ([Bind.ifCond c], r3)
       | none => (conds, r'')
+    let together : List Bind ← if ps.isEmpty then some [] else (collectiveCond ps (if chain.isEmpty then vars else chain) (ws ++ post)).map ([.ifCond ·])
     some (Bind.many (vars.map (fun v => Bind.noun (ws ++ post ++ [.m v])) ++ together ++ conds), r'')) <|>
   (do
     -- `every sequence $x$ in $[0,1]$`, `every probability measure $\gamma$ on $[0,1]^2$`: a
@@ -2078,6 +2119,17 @@ def pluralNoun0 (ts : List MTok) (r : List Chunk) : Option (Bind × List Chunk) 
     | .p 45 => true
     | _ => false
   let r1 := r.drop ws.length
+  -- (`integers greater than $2$`: a bound of each)
+  let bounds : List (List Codes × Rel) := [([w!"greater", w!"than", w!"or", w!"equal", w!"to"], .ge), ([w!"less", w!"than", w!"or", w!"equal", w!"to"], .le),
+    ([w!"greater", w!"than"], .gt), ([w!"larger", w!"than"], .gt), ([w!"less", w!"than"], .lt), ([w!"smaller", w!"than"], .lt), ([w!"at", w!"least"], .ge), ([w!"at", w!"most"], .le)]
+  let bounded : Option (List Chunk × List Bind × List Chunk) := match r1 with
+    | .m t :: more => bounds.findSome? fun (p, rel) => do
+      if ws.length ≤ p.length || (kw p (ws.drop (ws.length - p.length))).isNone then none
+      let e ← Math.parseFormula t
+      let vs ← vars.mapM fun v => match Math.parseFormula v with | some (.id n) => some (MT.id n) | _ => none
+      some (ws.take (ws.length - p.length), vs.map fun v => .ifCond (.chain v [(rel, e)]), more)
+    | _ => none
+  let (ws, limits, r1) := bounded.getD (ws, [], r1)
   let relAt := (List.range ws.length).find? fun i => match (ws[i]? : Option Chunk), (ws[i + 1]? : Option Chunk) with
       | some (.w t), some (.w a) => (t == w!"that" || t == w!"which") && a == w!"are"
       | _, _ => false
@@ -2094,10 +2146,10 @@ def pluralNoun0 (ts : List MTok) (r : List Chunk) : Option (Bind × List Chunk) 
       let k := i + 2 + said.length
       some (ws.take i, (r.take k).drop i, r.drop k)
     | none => none
-  -- (`points that are not collinear`: as `not collinear points`)
-  let ws := match relAt with
-    | some i => if i == 0 then ws else ws.drop (i + 2) ++ ws.take i
-    | none => ws
+  -- (`points that are not collinear`: as `not collinear points`. `consecutive integers that are odd` are not said to be `consecutive odd integers`)
+  let (ws, further) : List Chunk × List Chunk := match relAt with
+    | some i => if i == 0 then (ws, []) else (ws.drop (i + 2) ++ ws.take i, if (collectiveWords 8 (ws.take i)).2.contains w!"consecutive" then [.w w!"that"] else [])
+    | none => (ws, [])
   -- (`graphs on $n$ vertices`, `polynomials of degree $n$`: a phrase with a number after
   -- the noun, which follows the variable)
   let preps := [w!"on", w!"of", w!"in", w!"over", w!"to", w!"from", w!"at"]
@@ -2113,7 +2165,7 @@ def pluralNoun0 (ts : List MTok) (r : List Chunk) : Option (Bind × List Chunk) 
   if let some (head, tailPhrase, r2) := slotted then
     let (head, ps) := collectiveWords 8 head
     let ps := psLead ++ ps
-    let together : List Bind ← if ps.isEmpty then some [] else (collectiveCond ps vars).map ([.ifCond ·])
+    let together : List Bind ← if ps.isEmpty then some [] else (collectiveCond ps vars (lead ++ head ++ tailPhrase)).map ([.ifCond ·])
     let nouns := vars.map fun v => Bind.noun (lead ++ head ++ [.m v] ++ tailPhrase)
     return (match withConds r2 with
       | some (c, r3) => (.many (nouns ++ together ++ [.ifCond c]), r3)
@@ -2121,12 +2173,11 @@ def pluralNoun0 (ts : List MTok) (r : List Chunk) : Option (Bind × List Chunk) 
   -- `distinct`, `relatively prime`: a condition on all of them
   let (ws, ps) := collectiveWords 8 ws
   let ps := psLead ++ ps
-  let together : List Bind ← if ps.isEmpty then some [] else (collectiveCond ps vars).map ([.ifCond ·])
   -- `$v,w\in A$ are distinct`: the variables of their domain, together
   if ws.isEmpty then
-    if together.isEmpty then none else
+    let c ← if ps.isEmpty then none else collectiveCond ps vars [.w w!"elements", .w w!"of", .m ((ts.dropWhile (· != .cmd w!"in")).drop 1)]
     let (vs, d) ← binderMath ts
-    return (.many (.every vs d :: together), r1)
+    return (.many [.every vs d, .ifCond c], r1)
   -- `$f$ and $g$ be probability densities with finite mean`: words after the noun (a
   -- modifier of the vocabulary), said of each of them
   -- (also with formulas, `with mean $\mu$ and variance $\sigma^2$`; not `and let`)
@@ -2145,6 +2196,7 @@ def pluralNoun0 (ts : List MTok) (r : List Chunk) : Option (Bind × List Chunk) 
       if w != w!"with" then [] else postOf (r1.length + 1) r1
     | _ => []
   let r1 := r1.drop post.length
+  let together : List Bind ← if ps.isEmpty then some limits else (collectiveCond ps vars (lead ++ ws ++ further ++ post)).map (.ifCond · :: limits)
   let nouns := vars.map fun v => Bind.noun (lead ++ ws ++ [.m v] ++ post)
   match withConds r1 with
   | some (c, r2) => some (.many (nouns ++ together ++ [.ifCond c]), r2)
@@ -4212,7 +4264,7 @@ def clause1 (cs : List Chunk) (strictAdj : Bool := false) : Option (Clause × Li
       let (ws, ps) := collectiveWords 8 ws0
       let isAnd (c : Chunk) : Bool := match c with | .w w => w == w!"and" | _ => false
       let ws := ((ws.dropWhile isAnd).reverse.dropWhile isAnd).reverse
-      let together : List Clause ← if ps.isEmpty then some [] else (collectiveCond ps vars).map ([Clause.fact ·])
+      let together : List Clause ← if ps.isEmpty then some [] else (collectiveCond ps vars ws).map ([Clause.fact ·])
       let each : List Clause ← if ws.isEmpty then some [] else
         -- (`$p$ and $q$ are the even primes`: there are no others, `bothIs`)
         if (kw [w!"the"] ws).isSome then none else
@@ -4237,9 +4289,10 @@ def clause1 (cs : List Chunk) (strictAdj : Bool := false) : Option (Clause × Li
       if !(term ma && term mb) then none
       let ws0 := r4.takeWhile fun (c : Chunk) => match c with | .w _ | .p 45 => true | _ => false
       let (ws, ps) := collectiveWords 8 ws0
-      if !ws.isEmpty || ps.isEmpty then none
-      let c ← collectiveCond ps [a, b]
-      some (Clause.fact c, r4.drop ws0.length)) with
+      -- (`$n$ and $n+1$ are consecutive integers`)
+      if ps.isEmpty || !(ws.isEmpty || ps == [w!"consecutive"]) then none
+      let c ← collectiveCond ps [a, b] ws
+      some (if ws.isEmpty then Clause.fact c else .both [.isA ma ws false, .isA mb ws false, .fact c], r4.drop ws0.length)) with
   | some res => some res
   | none =>
   -- [the WORDS] $X$ is at most [the WORDS] $Y$
@@ -4422,7 +4475,7 @@ def clause1 (cs : List Chunk) (strictAdj : Bool := false) : Option (Clause × Li
         ((kw [w!"mutually", w!"independent"] r1 <|> kw [w!"independent"] r1).map (w!"independent", ·)) <|>
         ((kw [w!"identically", w!"distributed"] r1).map (w!"identically distributed", ·))
       let vars ← ((seqBound ts).map fun _ => [ts]) <|> splitVars ts
-      let c ← collectiveCond [p] vars
+      let c ← collectiveCond [p] vars []
       some (Clause.fact c, r2) : Option (Clause × List Chunk)) with
   | some res => some res
   | none =>
@@ -6019,7 +6072,7 @@ def existenceWith (sub : List Chunk → Option (Clause × List Chunk)) (cs : Lis
       let (ws, ps) := collectiveWords 8 ws0
       if ws.isEmpty then none else
       let vars ← ((seqBound ts).map fun _ => [ts]) <|> splitVars ts
-      let together : List Bind ← if ps.isEmpty then some [] else (collectiveCond ps vars).map ([Bind.ifCond ·])
+      let together : List Bind ← if ps.isEmpty then some [] else (collectiveCond ps vars ws).map ([Bind.ifCond ·])
       let nouns : List Bind := vars.map (fun v => Bind.noun (ws ++ [Chunk.m v])) ++ together
       match withConds r1 with
       | some (φ, r2) =>
@@ -12325,6 +12378,8 @@ def nestedAlts (avoid : List Codes) (s : Sentence) (verbs : List (List Codes) :=
       let np := rest.takeWhile fun c => match c with | .w w => !stops.contains w | .p 45 => true | _ => false
       let after := rest.drop np.length
       if np.isEmpty || !(match after with | [] | [.p 46] => true | _ => false) then [] else
+      -- (`consecutive`, where the article defines it: of `$a$` and `$b$` in this order)
+      let (x, y) := if (w!"consecutive").isSuffixOf adj then (y, x) else (x, y)
       -- (the first object, then the second with the relation to it: `matrices $B$ similar to $A$`)
       [w!"to", w!"with", w!"from"].map fun prep =>
         Sent.assumeAll [.noun (np ++ [.m x]), .noun (np ++ [.m y, .w adj, .w prep, .m x])] []
@@ -12396,7 +12451,7 @@ def nestedAlts (avoid : List Codes) (s : Sentence) (verbs : List (List Codes) :=
       -- (`two distinct primes`, `two consecutive integers`: a condition on both)
       let (np, ps) := collectiveWords 8 np
       let together : List Bind := if ps.isEmpty then [] else
-        ((collectiveCond ps [[.id x], [.id y]]).map Bind.ifCond).toList
+        ((collectiveCond ps [[.id x], [.id y]] np).map Bind.ifCond).toList
       if !ps.isEmpty && together.isEmpty then [] else
       if np.isEmpty then [] else
       -- (the variable after the noun phrase, as `Let $B$ be bases of $V$` has it)

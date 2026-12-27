@@ -5804,6 +5804,178 @@ def letterFront : Nat → Items → Option (List PTok × Items)
       | none => some (bodyOf ts, r)
     | _ => none
 
+/-! ### Consecutive numbers
+
+`two consecutive integers`: each is the one before plus one, in the order in which they are written. Odd or even ones are `2` apart, multiples of `$3$` are `3` apart
+(`Grammar.consecutiveStep`, with a finding for other nouns). Where no noun follows, `$a$ and $b$ are consecutive`, the letters say what is meant. -/
+
+/-- A word of a noun phrase: no verb, no word that begins another part of the sentence, none that only says how many objects there are. -/
+def nounWord (x : Item) : Bool := match x with
+  | .wd w _ => !(goesOn ++ verbWords ++ [w!"let", w!"suppose", w!"assume", w!"two", w!"three", w!"any", w!"all", w!"every", w!"some", w!"no", w!"given", w!"fixed"]).contains w
+  | .ot t => t.tok == .punct 45
+  | _ => false
+
+/-- The noun phrase at the front: `odd integers`, `multiples of $3$`. -/
+def nounFront (is : Items) : Items :=
+  let ws := is.takeWhile nounWord
+  ws ++ match is.drop ws.length with
+    | p :: .mt ts :: _ => if !ws.isEmpty && p.isIn [w!"of", w!"in"] then [p, .mt ts] else []
+    | _ => []
+
+/-- `Grammar.consecutiveStep` of the words of a noun phrase. -/
+def stepOfWords (is : Items) : Option Nat :=
+  let ts := flat is
+  (Grammar.chunks (ts.length + 1) ts []).bind fun cs => Grammar.consecutiveStep (Grammar.collectiveWords 8 cs).1
+
+/-- The sides of a chain, and its signs: `a`, `b`, `c` and `>`, `>` of `a>b>c`. -/
+def chainSides : Nat → List PTok → List (List PTok) × List Tok
+  | 0, b => ([b], [])
+  | f + 1, b => match splitTop isRelTok b with
+    | some (l, r, d) => let (ps, rs) := chainSides f d; (l :: ps, r.tok :: rs)
+    | none => ([b], [])
+
+/-- `Let $a>b$ be consecutive integers.`: `$b<a$`, for each is the one before plus one. `successive integers`: `consecutive integers`. -/
+def consecutiveWords (toks : List PTok) : List PTok :=
+  let body := sentenceBody toks
+  let is := items body
+  let about (i : Nat) : Bool := has [w!"consecutive", w!"successive"] (((is.take i).reverse).takeWhile nounWord) || match is.drop (i + 1) with
+    | v :: r => v.isIn [w!"be", w!"are"] && has [w!"consecutive", w!"successive"] (r.takeWhile fun x => nounWord x || x.isIn [w!"two", w!"three", w!"and"])
+    | [] => false
+  let flip : List (Tok × Tok) := [(.msym 62, .msym 60), (.cmd w!"ge", .cmd w!"le"), (.cmd w!"geq", .cmd w!"leq"), (.cmd w!"geqslant", .cmd w!"leqslant")]
+  let is' := (List.range is.length).flatMap fun i => match (is[i]? : Option Item) with
+    | some (.mt ts) =>
+      let (ps, rs) := chainSides (ts.length + 1) (bodyOf ts)
+      if rs.isEmpty || !(rs.all fun t => (flip.lookup t).isSome) || !(ps.all fun p => (single (formulaOf 0 p)).isSome) || !about i then [.mt ts] else
+      let p := (Item.mt ts).pos
+      let signs : List (List PTok) := rs.reverse.map fun t => [⟨(flip.lookup t).getD t, p, true⟩]
+      [fm p ((ps.reverse.zip (signs ++ [[]])).flatMap fun (a, s) => a ++ s)]
+    | some x =>
+      let np := nounFront (is.drop (i + 1))
+      if x.isIn [w!"successive"] && has [w!"integers", w!"numbers", w!"multiples"] np && (stepOfWords np).isSome then say x.pos [w!"consecutive"] else [x]
+    | none => []
+  if is' == is then toks else flat is' ++ toks.drop body.length
+
+/-- What the pieces say of their letters: each list of letters with the words before it (`odd integers $a$ and $b$`), with those behind it (`$a$ and $b$ are odd`), and
+with its set (`$a,b\in A$`). -/
+def saidOfLetters : Nat → Items → Items → List (List Codes × Items)
+  | 0, _, _ => []
+  | f + 1, back, is => if is.isEmpty then [] else
+    let (vs, rest) : List Codes × Items := match letterFront (is.length + 1) is, is with
+      | some (l, r), _ => (letters (formulaOf 0 l), r)
+      | none, .mt ts :: r => (letters ts, r)
+      | none, is => ([], is.drop 1)
+    let behind : Items := match rest with
+      | v :: r => if v.isIn [w!"be", w!"are", w!"is"] then nounFront r else []
+      | [] => []
+    let set : List (List Codes × Items) := match is.head? with
+      | some (.mt ts) => match introOf ts with
+        | some (ns, 1, d) => [(ns.flatMap letters, say 0 ph!"elements of" ++ [fm 0 d])]
+        | _ => []
+      | _ => []
+    (if vs.isEmpty then [] else [(vs, (back.takeWhile nounWord).reverse), (vs, behind)]) ++ set ++
+      saidOfLetters f ((is.take (is.length - rest.length)).reverse ++ back) rest
+
+/-- The letters that the word `consecutive` at the place `i` is about, in their order: of `$a$ and $b$ are [odd and] consecutive [integers]` and of `consecutive integers
+$a$ and $b$`. With them the sentence without the words between the verb and it, where no noun follows. -/
+def consecutiveAt (is : Items) (i : Nat) : List Codes × Option Items :=
+  let next := is.drop (i + 1)
+  let beside : List Codes := [w!"odd", w!"even", w!"positive", w!"negative", w!"nonnegative", w!"nonpositive", w!"non", w!"two", w!"three", w!"and", [44], [45]]
+  let list (is : Items) : List Codes := is.flatMap fun y => match y with | .mt ts => (singles ts).getD ((frontLetter ts).toList) | _ => []
+  let back := (is.take i).reverse.dropWhile (·.isIn beside)
+  let vs := if !(back.head?).any (·.isIn [w!"are", w!"be"]) then [] else
+    list (((back.drop 1).dropWhile (·.isIn [w!"that", w!"which"])).takeWhile fun y => y.isIn [w!"and", [44]] || (match y with | .mt ts => (singles ts).isSome || (listed ts).isSome | _ => false)).reverse
+  if vs.isEmpty then (((letterFront (is.length + 1) (next.drop (next.takeWhile nounWord).length)).map fun x => letters (formulaOf 0 x.1)).getD [], none) else
+  (vs, if (next.head?).any nounWord then none else some (back.reverse ++ is.drop i))
+
+/-- The places of the word `consecutive`. -/
+def consecutivePlaces (is : Items) : List Nat := (List.range is.length).filter fun i => (is[i]?).any (·.isIn [w!"consecutive"])
+
+/-- The sentence without what follows `then`, or the last comma where it begins with `If` or `For`: what is claimed. -/
+def givenPart (is : Items) : Items := match cut [ph!"then"] is with
+  | some (a, _, _) => a
+  | none => if has [w!"if", w!"for", w!"whenever", w!"when"] (is.take 1) then ((is.reverse.dropWhile fun x => x.key != [44]).drop 1).reverse else is
+
+/-- `Let $p$ and $q$ be consecutive primes.`: `Let $p<q$ be primes such that no prime $r$ satisfies $p<r<q$.`, and `If $a$ and $b$ are consecutive zeros of $f$, …`: `If $a$ and
+$b$ are zeros of $f$ with $a<b$ and no zero $c$ of $f$ satisfies $a<c<b$, …`. Numbers of a kind that are no fixed step apart. `used`: the letters in force. -/
+def consecutiveOfKind (used : List Codes) (toks : List PTok) : List PTok :=
+  let body := sentenceBody toks
+  let is := items body
+  let found : Option Items := do
+    let [i] := consecutivePlaces is | none
+    let np := nounFront (is.drop (i + 1))
+    let rest := is.drop (i + 1 + np.length)
+    let ws := np.takeWhile nounWord
+    let comp := np.drop ws.length
+    let last :: adjs := ws.reverse | none
+    let kind : Bool := last.isIn [w!"primes", w!"squares", w!"cubes", w!"divisors", w!"multiples", w!"zeros", w!"zeroes", w!"roots"] ||
+      (last.isIn [w!"numbers"] && (adjs.head?).any (·.isIn [w!"prime", w!"composite"])) ||
+      (last.isIn [w!"elements", w!"members"] && comp.any fun x => match x with | .mt ts => (single ts).isSome | _ => false)
+    if !kind || (stepOfWords np).isSome then none
+    let one ← if last.isIn [w!"zeroes"] then some w!"zero" else Grammar.DefForm.singular last.key
+    let v :: back := (is.take i).reverse.dropWhile (·.isIn [w!"two"]) | none
+    let alone (ts : List PTok) : Bool := (single (formulaOf 0 ts)).isSome
+    let (x, y, front) : List PTok × List PTok × Items ← match back with
+      | .mt b :: a :: .mt c :: f => if a.isIn [w!"and"] && alone (bodyOf b) && alone (bodyOf c) then some (bodyOf c, bodyOf b, f) else none
+      | .mt ts :: f => match splitTop (fun t => t == .msym 44 || t == .msym 60) (bodyOf ts) with
+        | some (a, _, b) => if alone a && alone b then some (a, b, f) else none
+        | none => none
+      | _ => none
+    -- (two letters, and no list that goes on before them)
+    if !(front.head?).any (·.isIn [w!"let", w!"that", w!"if", w!"suppose", w!"assume", w!"whenever"]) then none
+    let z ← ([w!"r", w!"s", w!"t", w!"c", w!"d", w!"u", w!"z"] : List Codes).find? (!(used ++ lettersIn is).contains ·)
+    let p := v.pos
+    let lt : PTok := ⟨.msym 60, p, true⟩
+    let zs : List PTok := z.map fun c => ⟨.mvar c, p, true⟩
+    let between := say p [w!"no"] ++ adjs.reverse ++ say p [one] ++ [fm p zs] ++ comp ++ say p [w!"satisfies"] ++ [fm p (x ++ lt :: zs ++ lt :: y)]
+    if v.isIn [w!"be"] && rest.isEmpty then some (front.reverse ++ [fm p (x ++ lt :: y), v] ++ np ++ say p ph!"such that" ++ between)
+    else if v.isIn [w!"are"] && has [w!"if", w!"suppose", w!"assume", w!"whenever"] (is.take 2) && (rest.isEmpty || starts [[44]] rest || starts ph!"then" rest) then
+      some (front.reverse ++ [fm p x] ++ say p [w!"and"] ++ [fm p y, v] ++ np ++ say p [w!"with"] ++ [fm p (x ++ lt :: y)] ++ say p [w!"and"] ++ between ++ rest)
+    else none
+  match found with
+  | some is' => flat is' ++ toks.drop body.length
+  | none => toks
+
+/-- `Suppose that $a$ and $b$ are consecutive.` where the letters are more than integers, or none: is the next integer meant, or the next one of this kind? `more v`:
+whether that is so of the letter `v` in force. -/
+def consecutiveIssue (more : Codes → Bool) (is : Items) : Option Codes := (consecutivePlaces is).findSome? fun i => do
+  let (vs, some is) := consecutiveAt is i | none
+  let is := if has [w!"consecutive"] (givenPart is) then givenPart is else is
+  let said := (saidOfLetters (is.length + 1) [] is).filter fun (_, ws) => !ws.isEmpty && !has [w!"consecutive"] ws && stepOfWords ws != some 1
+  if !vs.all fun v => more v || said.any (·.1.contains v) then none
+  some w!"`consecutive` alone does not say here whether the next integer is meant or the next number of this kind: write the noun with it ($a$ and $b$ are consecutive integers, $a$ and $b$ are consecutive odd integers)"
+
+/-- A condition that no consecutive numbers fulfil, in the order in which they are written: the later one is not greater (`Let $a$ and $b$ be consecutive integers
+with $a>b$.`), or both of them are odd, or even (`Suppose that $a$ and $b$ are odd.` after `Let $a$ and $b$ be consecutive integers.`). `pairs`: the numbers of
+the sentences before, with their distance. `parity`: `odd` or `even`, where these sentences say so of a letter. -/
+def contraryStep (pairs : List (Codes × Codes × Nat)) (parity : Codes → List Codes) (is : Items) : Option Codes := do
+  let rec all (k : Nat) : List Codes → List (Codes × Codes × Nat)
+    | [] => []
+    | v :: vs => (vs.zipIdx.map fun (w, j) => (v, w, (j + 1) * k)) ++ all k vs
+  let given := givenPart is
+  let pairs := pairs ++ (consecutivePlaces given).flatMap fun i =>
+    let np := nounFront (given.drop (i + 1))
+    all (if np.isEmpty then 0 else (stepOfWords np).getD 0) (consecutiveAt given i).1
+  if pairs.isEmpty then none
+  let said := (saidOfLetters (given.length + 1) [] given).filter fun (_, ws) => !has [w!"consecutive", w!"not"] ws
+  let both := pairs.findSome? fun (a, b, k) => if k % 2 == 0 then none else [w!"odd", w!"even"].findSome? fun p =>
+    let isSo (v : Codes) : Bool := (parity v).contains p || said.any fun (vs, ws) => vs.contains v && has [p] ws
+    if isSo a && isSo b then some (a, b, k, p) else none
+  if let some (a, b, k, p) := both then
+    some (w!"the text says that $" ++ b ++ w!"$ is $" ++ a ++ w!"+" ++ (Nat.toDigits 10 k).map Char.toNat ++ w!"$ (consecutive numbers) and that both of them are " ++ p ++ w!", and no numbers are so: write `consecutive " ++ p ++
+      w!" integers` where they are $2$ apart")
+  else
+  let (a, b) ← given.findSome? fun x => match x with
+    | .mt ts =>
+      let (ps, rs) := chainSides (ts.length + 1) (bodyOf ts)
+      (ps.zip (rs.zip (ps.drop 1))).findSome? fun (l, t, r) => do
+        let l ← single (formulaOf 0 l)
+        let r ← single (formulaOf 0 r)
+        let later (a b : Codes) : Bool := pairs.any fun p => p.1 == a && p.2.1 == b
+        if (isGe t || t == .msym 62) && later l r then some (l, r) else if (isLe t || t == .msym 60) && later r l then some (r, l) else none
+    | _ => none
+  some (w!"the text says that $" ++ b ++ w!"$ is greater than $" ++ a ++ w!"$ (consecutive numbers are read in the order in which they are written), and this condition says the contrary: write $" ++
+    b ++ w!"$ before $" ++ a ++ w!"$ (Let $" ++ b ++ w!"$ and $" ++ a ++ w!"$ be consecutive integers)")
+
 /-- Nouns that say nothing of an object beside the set that it is an element of (`a point $c\in[0,1]$`), with their plurals. -/
 def memberNouns : List (Codes × Codes) := [(w!"point", w!"points"), (w!"element", w!"elements"), (w!"member", w!"members"), (w!"value", w!"values"),
   (w!"number", w!"numbers"), (w!"index", w!"indices"), (w!"time", w!"times"), (w!"parameter", w!"parameters"), (w!"constant", w!"constants"),

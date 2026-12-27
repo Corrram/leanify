@@ -6976,6 +6976,167 @@ Not every group $G$ of order $n$, where $n$ is a prime, is cyclic.
 Every ring $R$ with exactly $n$ elements, where $n$ is a prime, is a field.
 = Every ring $R$ with $n$ elements, where $n$ is a prime, is a field.
 
+# Consecutive numbers: integers are one apart, odd or even ones two, multiples of a number by this number; of other kinds none lies between them
+
+The sum of two consecutive integers is odd.
+= Let $a$ and $b$ be integers with $b=a+1$. Then $a+b$ is odd.
+
+The sum of two consecutive odd integers is divisible by $4$.
+= Let $a$ and $b$ be odd integers with $b=a+2$. Then $a+b$ is divisible by $4$.
+
+The sum of two consecutive even integers is divisible by $7$.
+= Let $a$ and $b$ be even integers with $b=a+2$. Then $a+b$ is divisible by $7$.
+
+The sum of two consecutive positive odd integers is divisible by $4$.
+= Let $a$ and $b$ be positive odd integers with $b=a+2$. Then $a+b$ is divisible by $4$.
+
+The sum of two consecutive multiples of $3$ is divisible by $3$.
+= Let $a$ and $b$ be multiples of $3$ with $b=a+3$. Then $a+b$ is divisible by $3$.
+
+The sum of two consecutive primes is even.
+! Say that none lies between them
+
+Let $a$ and $b$ be consecutive odd integers. Then $a+b$ is divisible by $4$.
+= Let $a$ and $b$ be odd integers with $b=a+2$. Then $a+b$ is divisible by $4$.
+
+Let $a$ and $b$ be consecutive odd integers. Then $a+b$ is divisible by $4$.
+~ Let $a$ and $b$ be odd integers with $b=a+1$. Then $a+b$ is divisible by $4$.
+
+Let $a$ and $b$ be consecutive positive integers. Then $a+b>2$.
+= Let $a$ and $b$ be positive integers with $b=a+1$. Then $a+b>2$.
+
+Let $a$ and $b$ be consecutive integers greater than $2$. Then $a+b>6$.
+= Let $a$ and $b$ be integers with $b=a+1$, $a>2$ and $b>2$. Then $a+b>6$.
+
+Let $a$ and $b$ be odd integers greater than $2$. Then $a+b>4$.
+= Let $a$ and $b$ be odd integers with $a>2$ and $b>2$. Then $a+b>4$.
+
+Let $a$ and $b$ be positive integers at most $9$. Then $a+b\le18$.
+= Let $a$ and $b$ be positive integers with $a\le9$ and $b\le9$. Then $a+b\le18$.
+
+If $a$ and $b$ are consecutive odd integers, then $a^2+b^2$ is even.
+= If $a$ and $b$ are odd integers with $b=a+2$, then $a^2+b^2$ is even.
+
+Let $a,b,c$ be three consecutive even integers. Then $a+b+c$ is divisible by $6$.
+= Let $a,b,c$ be even integers with $b=a+2$ and $c=b+2$. Then $a+b+c$ is divisible by $6$.
+
+Let $a$, $b$ and $c$ be consecutive integers. Then $a+c=2b$.
+= Let $a$, $b$ and $c$ be integers with $b=a+1$ and $c=b+1$. Then $a+c=2b$.
+
+Let $a_1,\ldots,a_5$ be consecutive odd integers. Then $a_5=a_1+8$.
+= Let $a_1,\ldots,a_5$ be odd integers. Suppose that $a_{i+1}=a_i+2$ for every integer $i$ with $1\le i<5$. Then $a_5=a_1+8$.
+
+Any two consecutive odd integers are coprime.
+= Let $a$ and $b$ be odd integers with $b=a+2$. Then $a$ and $b$ are coprime.
+
+Two consecutive integers are coprime.
+= Let $a$ and $b$ be integers with $b=a+1$. Then $a$ and $b$ are coprime.
+
+There are consecutive even integers $a$ and $b$ with $a+b=10$.
+= There are even integers $a$ and $b$ such that $b=a+2$ and $a+b=10$.
+
+For all consecutive odd integers $a$ and $b$, $b-a=2$.
+= For all odd integers $a$ and $b$ with $b=a+2$, $b-a=2$.
+
+For all consecutive multiples $a$ and $b$ of $5$, $a+b$ is odd.
+= For all multiples $a$ and $b$ of $5$ with $b=a+5$, $a+b$ is odd.
+
+Let $a<b$ be consecutive odd integers. Then $b=a+2$.
+= Let $a$ and $b$ be odd integers with $b=a+2$ and $a<b$. Then $b=a+2$.
+
+Let $a>b$ be consecutive integers. Then $a=b+1$.
+= Let $b<a$ be consecutive integers. Then $a=b+1$.
+
+Let $a$ and $b$ be consecutive integers with $a>b$. Then $a=b+1$.
+! write $b$ before $a$
+
+If $a$ and $b$ are consecutive integers, then $a<b$.
+= If $a$ and $b$ are integers with $b=a+1$, then $a<b$.
+
+Let $a$ and $b$ be successive integers. Then $a+b$ is odd.
+= Let $a$ and $b$ be consecutive integers. Then $a+b$ is odd.
+
+Let $m$ and $n$ be integers. Suppose that $m$ and $n-1$ are consecutive integers. Then $n=m+2$.
+= Let $m$ and $n$ be integers. Suppose that $m$ is an integer, $n-1$ is an integer and $n-1=m+1$. Then $n=m+2$.
+
+Let $m$ and $n$ be integers. Suppose that $m$ and $n+2$ are consecutive odd integers. Then $n=m$.
+= Let $m$ and $n$ be integers. Suppose that $m$ is an odd integer, $n+2$ is an odd integer and $n+2=m+2$. Then $n=m$.
+
+Let $a$ and $b$ be integers. Suppose that $a$ and $b$ are consecutive. Then $a+b$ is odd.
+= Let $a$ and $b$ be integers. Suppose that $b=a+1$. Then $a+b$ is odd.
+
+Let $a$ and $b$ be odd integers. Suppose that $a$ and $b$ are consecutive. Then $a+b$ is divisible by $4$.
+! `consecutive` alone does not say here
+
+Let $a$ and $b$ be integers. Suppose that $a$ and $b$ are odd. Suppose that $a$ and $b$ are consecutive. Then $a+b$ is divisible by $4$.
+! `consecutive` alone does not say here
+
+Let $a$ and $b$ be odd integers such that $a$ and $b$ are consecutive. Then $a+b$ is divisible by $4$.
+! `consecutive` alone does not say here
+
+Let $p$ and $q$ be primes. If $p$ and $q$ are consecutive, then $q\le2p$.
+! `consecutive` alone does not say here
+
+Let $a$ and $b$ be real numbers. Suppose that $a$ and $b$ are consecutive. Then $a<b$.
+! `consecutive` alone does not say here
+
+Let $a$ and $b$ be integers. Suppose that $a$ and $b$ are odd and consecutive. Then $a+b$ is divisible by $4$.
+= Let $a$ and $b$ be integers. Suppose that $a$ is odd, $b$ is odd and $b=a+2$. Then $a+b$ is divisible by $4$.
+
+If $a$ is an odd integer, $b$ is an integer and $a$ and $b$ are consecutive, then $b$ is even.
+= If $a$ is an odd integer, $b$ is an integer and $b=a+1$, then $b$ is even.
+
+Let $a$ and $b$ be odd integers that are consecutive. Then $a+b$ is divisible by $4$.
+= Let $a$ and $b$ be consecutive odd integers. Then $a+b$ is divisible by $4$.
+
+Let $a$ and $b$ be consecutive integers that are odd. Then $a+b$ is divisible by $4$.
+! `consecutive` with a further property of the integers
+
+If $a$ and $b$ are consecutive integers and $a$ is odd, then $b$ is even.
+= If $a$ and $b$ are integers with $b=a+1$ and $a$ is odd, then $b$ is even.
+
+Let $a$ and $b$ be consecutive nonzero integers. Then $a+b$ is odd.
+! `consecutive` with a further property of the integers
+
+Let $a,b\in\mathbb{Z}$ be consecutive. Then $a+b$ is odd.
+= Let $a,b\in\mathbb{Z}$ with $b=a+1$. Then $a+b$ is odd.
+
+Let $a$ and $b$ be consecutive integers in $[1,9]$. Then $a+b$ is odd.
+= Let $a$ and $b$ be integers in $[1,9]$ with $b=a+1$. Then $a+b$ is odd.
+
+Let $p$ and $q$ be consecutive prime numbers. Then $q\le2p$.
+= Let $p<q$ be prime numbers such that no prime number $r$ satisfies $p<r<q$. Then $q\le2p$.
+
+If $p$ and $q$ are consecutive primes, then $q\le2p$.
+= If $p$ and $q$ are primes with $p<q$ and no prime $r$ satisfies $p<r<q$, then $q\le2p$.
+
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a continuous function. Let $a$ and $b$ be consecutive zeros of $f$. Then $a<b$.
+= Let $f\colon\mathbb{R}\to\mathbb{R}$ be a continuous function. Let $a<b$ be zeros of $f$ such that no zero $c$ of $f$ satisfies $a<c<b$. Then $a<b$.
+
+Let $A$ be a finite set of integers. Let $a$ and $b$ be consecutive elements of $A$. Then $a<b$.
+= Let $A$ be a finite set of integers. Let $a<b$ be elements of $A$ such that no element $c$ of $A$ satisfies $a<c<b$. Then $a<b$.
+
+Let $m$ be a positive integer. Let $a$ and $b$ be consecutive multiples of $m$. Then $b=a+m$.
+= Let $m$ be a positive integer. Let $a<b$ be multiples of $m$ such that no multiple $c$ of $m$ satisfies $a<c<b$. Then $b=a+m$.
+
+Let $a$, $b$ and $c$ be consecutive primes. Then $a<c$.
+! Say that none lies between them
+
+There are consecutive primes $p$ and $q$ with $q-p=6$.
+! Say that none lies between them
+
+Let $x$ and $y$ be consecutive real numbers. Then $x<y$.
+! Say that none lies between them
+
+\begin{definition}Two integers $a$ and $b$ are called \emph{consecutive} if $|a-b|=1$.\end{definition} \begin{lemma}Let $a$ and $b$ be consecutive integers. Then $a\ne b$.\end{lemma}
+~ \begin{definition}Two integers $a$ and $b$ are called \emph{consecutive} if $|a-b|=1$.\end{definition} \begin{lemma}Let $a$ and $b$ be integers with $b=a+1$. Then $a\ne b$.\end{lemma}
+
+\begin{definition}Two integers are called \emph{consecutive} if they differ by $1$.\end{definition} \begin{lemma}Let $a$ and $b$ be consecutive integers. Then $a\ne b$.\end{lemma}
+! its usual meaning is not used here
+
+If $a$ and $b$ are consecutive integers and $a$ and $b$ are odd, then $a<b$.
+! and no numbers are so
+
 #vocab numbers
 
 # A condition in a centered line
