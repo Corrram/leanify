@@ -1228,7 +1228,8 @@ def unclearDescribed : Codes :=
   w!"the range at the end may belong to the condition that says which object it is, or to the whole statement: write it directly behind this condition, with `for all` ($e$ is the element of $G$ with $ex=x$ for all $x\\in G$), or give the statement a sentence of its own"
 
 /-- The letters of the ranges that stand behind words that name them and say which object a statement is about: `n` of `$S$ is the set of integers less
-than $n$ for all $n\in A$` (`Compile.theNoun`). `true`: of a range without `all`, `for $n>2$`, which is a condition where `n` is known. -/
+than $n$ for all $n\in A$` (`Compile.theNoun`). `true`: of a range without `all`, `for $n>2$`, which is a condition where `n` is known: not one whose letter stands
+in front of `the`. -/
 def rangesBehind (is : Items) : List (Codes × Bool) :=
   ((List.range is.length).flatMap fun k => match isThe (is.drop k) with
     | some ([_], np) =>
@@ -1237,7 +1238,8 @@ def rangesBehind (is : Items) : List (Codes × Bool) :=
         | a :: q :: r => if j == 0 || a.key != w!"for" || !(q.isM || q.isIn rangeWords) ||
               (np[j - 1]?).any (·.isIn [w!"and", w!"or", w!"but", w!"that"]) then [] else
             match (q :: r).find? (·.isM) with
-            | some (.mt ts) => ((headLetters ts).filter (lettersIn (np.take j)).contains).map (·, q.isM)
+            | some (.mt ts) =>
+              ((headLetters ts).filter fun v => (lettersIn (np.take j)).contains v && !(q.isM && (lettersIn (is.take k)).contains v)).map (·, q.isM)
             | _ => []
         | _ => []
     | _ => []).eraseDups
