@@ -2969,6 +2969,15 @@ Let $N$ be the number of integers $k$ that satisfy $0<k<5$. Then $N=4$.
 Given an integer $n\ge1$, let $m_n$ be the smallest positive integer $k$ with $k>n$. Then $m_1=2$.
 = For an integer $n\ge1$, let $m_n$ be the smallest positive integer $k$ with $k>n$. Then $m_1=2$.
 
+Let $m$ be the smallest integer $n$ such that $n=k^2$ for some integer $k$ and $n>5$. Then $m=9$.
+= Let $m$ be the smallest integer $n$ with $n=k^2$ for some integer $k$ and $n>5$. Then $m=9$.
+
+Let $m$ be the smallest integer $n$ such that $n=k^2$ for some integer $k$ and $n>5$. Then $m=9$.
+~ Let $m$ be the smallest integer $n$ such that $n=k^2$ for some integer $k$. Then $m=9$.
+
+Let $m$ be the smallest integer $n$ such that $n=k^2$ for some integer $k$ and $n>5$. Then $m=9$.
+= Let $m$ be the smallest integer such that $m=k^2$ for some integer $k$ and $m>5$. Then $m=9$.
+
 # Conditions on the letters of a form
 
 Let $x$ be a real number of the form $n^2$ with $n>2$. Then $x>4$.
@@ -3028,6 +3037,12 @@ Let $x$ be a real number of the form $2^n$ with $n\ge-3$. Then $x>0$.
 Let $x$ be a real number of the form $n^2$ with $n>2$ or $n<-4$. Then $x>4$.
 ! a condition on the letters of the form with `or` is not read
 
+Let $x$ be a real number of the form $n^2$. Suppose that $n>2$. Then $x>4$.
+! is not defined outside the phrase that introduces it
+
+Let $f$ be a function of the form $ax+b$ with $a>0$. Then $f$ is increasing.
+! a form is read of numbers alone
+
 # Adjectives joined by `and` before a noun in the plural
 
 Let $m$ and $n$ be positive and odd integers. Then $mn$ is odd.
@@ -3045,10 +3060,21 @@ Let $f$ and $g$ be continuous and increasing functions on $[0,1]$. Then $f+g$ is
 Let $x$ and $y$ be positive and distinct real numbers. Then $x\ne y$.
 = Let $x$ and $y$ be positive distinct real numbers. Then $x\ne y$.
 
+Let $m$ and $n$ be even and odd integers. Then $m+n$ is odd.
+! adjectives without a noun
+
 #vocab randomvariables
 
 Let $X$ and $Y$ be integrable and independent random variables. Then $\mathbb{E}[XY]=\mathbb{E}[X]\mathbb{E}[Y]$.
 = Let $X$ and $Y$ be independent integrable random variables. Then $\mathbb{E}[XY]=\mathbb{E}[X]\mathbb{E}[Y]$.
+
+# Conditions that name a letter in force
+
+Every divisor of a positive integer $n$ less than $n$ is at most $n/2$.
+= Every divisor $d<n$ of a positive integer $n$ is at most $n/2$.
+
+Let $a>0$. Then no real number $x$ satisfies $x^2=-a$ for $a>0$.
+= Let $a$ be a real number. Then no real number $x$ satisfies $x^2=-a$ for $a>0$.
 
 # The kind of a letter
 

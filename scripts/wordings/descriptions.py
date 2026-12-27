@@ -859,19 +859,25 @@ def given(f):
         if h and h[:3] == ("rel", "=", ("var", v)) and h[3][0] == "count":
             return (depends(before), "count", (h[3][1:],)), v, before, rest
         before, f = [*before, f], rest
-    assumed = []
-    while f[0] == "imp":
-        assumed, f = [*assumed, f[1]], f[2]
-        for q in before:
-            own = functools.reduce(lambda a, b: ("and", a, b), [h for h in assumed if q[1] in letters(h)], ranged(q))
-            if found := extreme(q[1], own):
-                others = [o for o in before if o is not q]
-                for h in assumed:
-                    if q[1] not in letters(h):  # (a condition on the last of the other letters)
-                        *others, (k, *x, c, g) = others
-                        others.append((k, *x, ("and", c, h) if c else h, g))
-                return (depends(others), *found), q[1], others, f
+    for f in (f, one_by_one(f)):  # (`∀x (P(x) ∧ ∀y (P(y) ⇒ y = x) ∧ A ⇒ B)`: `A ⇒ B` is said of the only object)
+        assumed = []
+        while f[0] == "imp":
+            assumed, f = [*assumed, f[1]], f[2]
+            for q in before:
+                own = functools.reduce(lambda a, b: ("and", a, b), [h for h in assumed if q[1] in letters(h) or not letters(h)], ranged(q))
+                if found := extreme(q[1], own):
+                    others = [o for o in before if o is not q]
+                    for h in assumed:
+                        if letters(h) and q[1] not in letters(h):  # (a condition on the last of the other letters)
+                            *others, (k, *x, c, g) = others
+                            others.append((k, *x, ("and", c, h) if c else h, g))
+                    return (depends(others), *found), q[1], others, f
     return None
+
+
+def one_by_one(f):
+    """`A ∧ B ⇒ C` as `A ⇒ B ⇒ C`"""
+    return functools.reduce(lambda b, a: ("imp", a, b), reversed(parts(f[1])), one_by_one(f[2])) if f[0] == "imp" else f
 
 
 def described(v, h, before, f):
