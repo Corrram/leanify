@@ -12,6 +12,7 @@ value then, and `every $x\\in A$` still introduces an `x`."""
 import re
 
 from . import pairs, words
+from .readings import top
 
 GREEK = "alpha beta gamma delta varepsilon eta theta kappa lambda mu nu xi rho sigma tau varphi psi omega".split()
 # (`d` and `e` have a meaning of their own in formulas)
@@ -37,6 +38,8 @@ SAYS = {
 }
 # a definition of the article with the letter X in its name
 NAMED = "Set $X_0\\coloneqq5$."
+# the name of a definition in a reading
+NAME = re.compile(r"\\operatorname\{([A-Za-z0-9]+)\}")
 
 
 def after(text, before):
@@ -75,10 +78,34 @@ def definitions(text, says, never):
     return "\\begin{definition}\n" + " ".join(says.replace("X", x) for x in known) + "\n\\end{definition}", len(known)
 
 
+def by_symbol(s, symbols):
+    """A reading in which the definitions have their symbols, also where an earlier definition has the same one and the reading gives their names:
+    `S(2)` for `\\operatorname{S1}(2)`, and `a_{2}(x)` for `\\operatorname{a}(2,x)`."""
+    out, i = "", 0
+    while m := NAME.search(s, i):
+        symbol = symbols.get(m.group(1), m.group())
+        out += s[i : m.start()]
+        i, args = m.end(), []
+        if "\\cdot" in symbol and s[i : i + 1] == "(":
+            depth, k = 0, i
+            while True:
+                depth += (s[k] in "([{") - (s[k] in ")]}")
+                k += 1
+                if not depth:
+                    break
+            args = [by_symbol(a, symbols) for a in top(s[i + 1 : k - 1], ",")]
+            i = k
+        while args and "\\cdot" in symbol:
+            symbol = symbol.replace("\\cdot", args.pop(0), 1)
+        out += symbol + ("(" + ",".join(args) + ")" if args else "")
+    return out + s[i:]
+
+
 def without(report, k):
     """A report without its first `k` definitions, and without the names and numbers of the others."""
-    named = [{key: v for key, v in d.items() if key not in ("name", "index")} for d in report["definitions"][k:]]
-    return dict(report, definitions=named)
+    symbols = {d["name"]: "\\operatorname{earlier}" if i < k else d["symbol"] for i, d in enumerate(report["definitions"])}
+    named = [{key: by_symbol(v, symbols) for key, v in d.items() if key not in ("name", "index")} for d in report["definitions"][k:]]
+    return dict(report, claims=[by_symbol(c, symbols) for c in report["claims"]], definitions=named)
 
 
 def test(read, part=slice(None)):

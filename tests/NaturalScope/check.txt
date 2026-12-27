@@ -66,7 +66,7 @@ tests/NaturalScope/article.tex:210:119: info: claim 29: \forall x\in \mathbb{R}\
 tests/NaturalScope/article.tex:214:53: info: claim 30: \forall x\in \mathbb{R}\to \mathbb{R}\text{ with }\operatorname{nondecreasing}(x)\text{ on }\{y:0\le y\land y\le 1\}\lor \operatorname{nonincreasing}(x)\text{ on }\{y:0\le y\land y\le 1\},\ \operatorname{bounded}(x)\text{ on }\{y:0\le y\land y\le 1\}
 tests/NaturalScope/article.tex:218:89: info: claim 31: \forall x\in \mathbb{R}\to \mathbb{R}\text{ with }\operatorname{continuous}(x)\text{ on }\{y:0\le y\land y\le 1\}\land \operatorname{differentiable}(x)\text{ on }\{y:0<y\land y<1\},\ \operatorname{bounded}(x)\text{ on }\{y:0\le y\land y\le 1\}
 tests/NaturalScope/article.tex:222:1: warning: the range at the end may be one of every word before it or of the last one alone, since the function has another domain of its own: say it with each of them (`continuous on $[0,1]$ and differentiable on $(0,1)$`): sentence not checked
-tests/NaturalScope/article.tex:222:78: warning: f is not defined: sentence not checked
+tests/NaturalScope/article.tex:222:78: warning: f is not defined: sentence not checked; the same at line 362
 tests/NaturalScope/article.tex:226:53: warning: the words behind `but not` have no range, and may be meant on the set before them or everywhere: write the set once more (`continuous on $[0,1]$ but not uniformly continuous on $[0,1]$`): sentence not checked
 tests/NaturalScope/article.tex:232:27: info: claim 32: \forall x\in \mathbb{R}\text{ with }x<0,\ \neg (\exists y\in \mathbb{R},\ {y}^{2}=x)
 tests/NaturalScope/article.tex:236:1: info: claim 33: \forall x\in \mathbb{R}\text{ with }x<0,\ \neg (\exists y\in \mathbb{R},\ {y}^{2}=x)
@@ -99,9 +99,40 @@ tests/NaturalScope/article.tex:324:52: info: claim 42: \forall x\in \mathrm{RV}\
 tests/NaturalScope/article.tex:328:59: info: claim 43: \forall x\in \mathrm{RV}\text{ with }\operatorname{RV}(x)\land \operatorname{Int}(z\mapsto x(z)\,x(z))(z\mapsto 0\le z\land z\le 1),\ \forall y\in \mathrm{RV}\text{ with }\operatorname{RV}(y)\land \operatorname{Int}(s\mapsto y(s)\,y(s))(s\mapsto 0\le s\land s\le 1),\ (\int_{\{z:0\le z\land z\le 1\}}x(z)-y(z)\,dz)^{2}\le \int_{\{z:0\le z\land z\le 1\}}{(x(z)-y(z))}^{2}\,dz
 tests/NaturalScope/article.tex:332:59: warning: the exponent behind $\mathbb{E}(…)$ can belong to the value or to the term in the parentheses: write $\mathbb{E}[(…)^2]$ or $(\mathbb{E}[…])^2$: sentence not checked
 tests/NaturalScope/article.tex:336:59: warning: the exponent behind $\operatorname{Var}(…)$ can belong to the value or to the term in the parentheses: write $\operatorname{Var}((…)^2)$ or $(\operatorname{Var}(…))^2$: sentence not checked
-tests/NaturalScope/article.tex: 14 definitions, 44 claims
+tests/NaturalScope/article.tex:342:90: info: claim 44: \forall x\in \mathbb{R}\to \mathbb{R}\text{ with }\operatorname{positive}(x)\text{ on }\{y:0<y\land y<3\},\ 0<x(2)
+tests/NaturalScope/article.tex:346:94: info: claim 45: \forall x\in \mathbb{R}\to \mathbb{R},\ \forall y\in \mathbb{R}\to \mathbb{R}\text{ with }(\forall z\in \mathbb{R}\text{ with }0<z\land z<3,\ x(z)=y(z)),\ x(2)=y(2)
+tests/NaturalScope/article.tex:350:129: info: claim 46: \forall x\in \mathbb{R}\to \mathbb{R}\text{ with }\operatorname{positive}(x)\text{ on }\{y:0<y\land y<3\},\ 0<x(2)
+tests/NaturalScope/article.tex:354:105: info: claim 47: \forall x\in \mathbb{R}\to \mathbb{R}\text{ with }(\forall y\in \mathbb{R}\text{ with }0<y,\ \neg (y=1)\land y<3\Rightarrow 0<x(y)),\ 0<x(2)
+tests/NaturalScope/article.tex:358:1: info: defines f (f14)
+tests/NaturalScope/article.tex:358:1: info: definition of f: (x\in \mathbb{R}\,[\lvert x\rvert<1]\mapsto {x}^{2})
+tests/NaturalScope/article.tex:358:29: info: claim 48: \operatorname{strictly\ increasing}(f)\text{ on }\{x:\lvert x\rvert<1\land 0<x\}
+tests/NaturalScope/article.tex:362:1: warning: no number satisfies all conditions of this range, so that the statement says nothing: `and` joins conditions on one number. Write it for the values (`$f(x)=0$ whenever $x<0$ or $x>1$`), or say it for each of the two (`$f$ vanishes for $x<0$, and $f$ vanishes for $x>1$`): sentence not checked
+tests/NaturalScope/article.tex:366:53: warning: the formula behind the range names $x$, which only this range introduces, so that it can be one more condition on $x$ or a second statement: write `for all $x$ with $x>0$ and $x^2<1$`, or put the range in front of both statements (For all $x>0$, …): sentence not checked
+tests/NaturalScope/article.tex:366:98: info: claim 49: \forall x\in \mathbb{R}\to \mathbb{R},\ 0<x(2)
+tests/NaturalScope/article.tex:366:98: info: claim 49 follows a sentence that Leanify does not read (line 366): its reading has the hypotheses of the sentences that are read, and may lack one or keep one that has ended
+tests/NaturalScope/article.tex:370:103: info: claim 50: \forall x\in \mathbb{R}\to \mathbb{R}\text{ with }(\forall y\in \mathbb{R},\ \forall z\in \mathbb{R}\text{ with }(0<y\land y<3)\land 0<z\land z<3,\ x(y)=x(z)),\ x(1)=x(2)
+tests/NaturalScope/article.tex:374:102: info: claim 51: \forall x\in \mathbb{R}\to \mathbb{R},\ \forall y\text{ with }x=y,\ (\forall z\in \mathbb{R}\text{ with }0<z,\ 0\le y(z))\Rightarrow 0\le x(2)
+tests/NaturalScope/article.tex:378:54: warning: the range is about $x$, and the statement under it does not name $x$: write it for the values ($f(x)>0$ for $x>0$) or on a set ($f$ is positive on $(0,\infty)$): sentence not checked
+tests/NaturalScope/article.tex:378:98: info: claim 52: \forall x\in \mathbb{R}\to \mathbb{R},\ 0\le x(2)
+tests/NaturalScope/article.tex:378:98: info: claim 52 follows a sentence that Leanify does not read (line 378): its reading has the hypotheses of the sentences that are read, and may lack one or keep one that has ended
+tests/NaturalScope/article.tex:382:54: warning: the range is about $x$, and the statement under it does not name $x$: write it for the values ($f(x)>0$ for $x>0$) or on a set ($f$ is positive on $(0,\infty)$): sentence not checked
+tests/NaturalScope/article.tex:382:89: info: claim 53: \forall x\in \mathbb{R}\to \mathbb{R},\ \forall y\in \mathbb{R}\to \mathbb{R},\ x(2)=y(2)
+tests/NaturalScope/article.tex:382:89: info: claim 53 follows a sentence that Leanify does not read (line 382): its reading has the hypotheses of the sentences that are read, and may lack one or keep one that has ended
+tests/NaturalScope/article.tex:388:79: info: claim 54: \forall x\in \mathbb{R}\to \mathrm{Prop}\text{ with }\operatorname{Closed}(x)\land \neg \neg (\exists z\in \mathbb{R},\ x(z))\land \operatorname{BddAbove}(x),\ \exists y\in \mathbb{R},\ x(y)
+tests/NaturalScope/article.tex:392:78: info: claim 55: \forall x\in \mathbb{R}\text{ with }\neg (\exists z\in \mathbb{R},\ z\in \mathbb{Z}\land (\exists s\in \mathbb{R},\ s\in \mathbb{Z}\land \neg (s=0)\land x=\frac{z}{s}))\land \neg (x<0)\land x<5,\ \neg (x=1)
+tests/NaturalScope/article.tex:396:1: info: claim 56: \exists x\in \mathbb{R},\ 0<x\Leftrightarrow x<5
+tests/NaturalScope/article.tex:400:1: warning: `not` may deny both words behind it or the first one alone: write `is not both empty and bounded`, or a verb with each of them (`is not empty and is bounded`): sentence not checked; A is then undefined at line 400
+tests/NaturalScope/article.tex:404:1: warning: the condition at the end is about the object of `no` or `there is` (`no real number $x$ satisfies $x^2=4$ unless $x=2$`), and may be read inside of the existence or not: write `every real number $x$ with $x^2=4$ satisfies …`, or put the condition into the description (`no real number $x$ with $x<3$ satisfies …`): sentence not checked
+tests/NaturalScope/article.tex:410:39: info: claim 57: \forall x\in \mathbb{R},\ \forall y\in \mathbb{R}\text{ with }2<y,\ 1<x
+tests/NaturalScope/article.tex:410:39: info: claim 58: \forall x\in \mathbb{R},\ 3<x
+tests/NaturalScope/article.tex:414:83: info: claim 59: \forall x\in \mathbb{R}\to \mathbb{R},\ \forall y\in \mathbb{R}\text{ with }2<y,\ \operatorname{positive}(x)\text{ on }\{z:0<z\}
+tests/NaturalScope/article.tex:414:83: info: claim 60: \forall x\in \mathbb{R}\to \mathbb{R},\ x(0)=0
+tests/NaturalScope/article.tex:418:83: info: claim 61: \forall x\in \mathbb{R}\to \mathbb{R},\ \forall y\in \mathbb{R}\text{ with }2<y,\ \forall z\in \mathbb{R}\text{ with }0<z,\ x(z)=0
+tests/NaturalScope/article.tex:418:83: info: claim 62: \forall x\in \mathbb{R}\to \mathbb{R},\ x(0)=1
+tests/NaturalScope/article.tex:422:83: warning: Theorem "Let $f\colon\mathbb{R}\to\mathbb…" is only partly checked: Leanify cannot read 1 of its 2 sentences (line 422); a form reads it up to "for $…$ if $…$", and none reads it with "or $…$" after that (docs/writing.md lists the forms that are read)
+tests/NaturalScope/article.tex: 15 definitions, 63 claims
   text: 0 compiled, 0 failed, 3 prose (of 3)
-  results: 99 compiled, 31 failed, 0 prose (of 130)
-  all: 99 compiled, 31 failed, 3 prose (of 133)
-tests/NaturalScope/article.tex: 2 of the 44 claims follow a sentence of their result or proof that is not read: their readings may lack a hypothesis, or keep one that has ended (--claims names them)
+  results: 136 compiled, 39 failed, 1 prose (of 176)
+  all: 136 compiled, 39 failed, 4 prose (of 179)
+tests/NaturalScope/article.tex: 5 of the 63 claims follow a sentence of their result or proof that is not read: their readings may lack a hypothesis, or keep one that has ended (--claims names them)
 tests/NaturalScope/article.tex: defined here in sentences that are not read, and taken as given (what is stated about them is read, and holds whatever they mean): ninth real number, tenth number, fifteenth function

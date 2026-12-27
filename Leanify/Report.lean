@@ -133,6 +133,11 @@ def resultStatus (d : Doc) (claims : Array ClaimInfo) (env : Nat) : String := Id
   if someVerified then return "partial"
   return "compiled"
 
+/-- A reading for the PDF: the letters of a Lean name that pdfLaTeX does not know (`homologyπ`, `eval₂`) as commands. -/
+def pdfTex (s : String) : String :=
+  [("ι", "\\iota "), ("π", "\\pi "), ("χ", "\\chi "), ("Λ", "\\Lambda "), ("ℝ", "\\mathbb{R}"), ("ö", "\\ddot{o}"), ("₀", "_0"), ("₁", "_1"),
+    ("₂", "_2"), ("₃", "_3"), ("₄", "_4"), ("₈", "_8")].foldl (fun s e => s.replace e.1 e.2) s
+
 /-- `<article>.leanify.tex`: the status of every labelled result, a summary, and the
 formal reading of every definition and of every statement, read by `leanify.sty`
 (`status` marks the results in the margin, `\leanifyreadings` prints the readings).
@@ -172,7 +177,7 @@ def statusTex (V : Vocab) (rel : String) (lines : List (List Nat)) (d : Doc) (cl
       | .compiled ds _ => ds.contains i
       | _ => false
     let line := (sent.map lineOf).getD 0
-    out := out ++ s!"\\leanifydefinition\{{line}}\{{symbols.getD i ""}}\{{V.definitionTex cs gs i d.values[i]!}}\n"
+    out := out ++ s!"\\leanifydefinition\{{line}}\{{gs.symbolOf symbols i}}\{{pdfTex (V.definitionTex cs gs i d.values[i]!)}}\n"
   for k in [0:d.claims.length] do
     let c := d.claims[k]!
     let (ctx, _, _) := d.sentences[c.sent]?.getD default
@@ -182,7 +187,7 @@ def statusTex (V : Vocab) (rel : String) (lines : List (List Nat)) (d : Doc) (cl
     if stated then
       -- (a claim of the running text is printed as a sentence)
       let kind := if ctx.kind == .text then "sentence" else kindString ctx.kind
-      out := out ++ s!"\\leanifyreading\{{Codes.toString ctx.label}}\{{kind}}\{{lineOf c.sent}}\{{V.texTypes (c.body.tex cs gs [])}}\n"
+      out := out ++ s!"\\leanifyreading\{{Codes.toString ctx.label}}\{{kind}}\{{lineOf c.sent}}\{{pdfTex (V.texTypes (c.body.tex cs gs []))}}\n"
   let count (st : String) := ((List.range d.claims.length).filter fun k => (claims.getD k {}).status == st).length
   let compiled := (d.outcomes.filter fun o => match o with | .compiled _ _ => true | _ => false).length
   -- of the claims derived in the text, those the standard tactic closes; of the
