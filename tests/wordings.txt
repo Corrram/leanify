@@ -634,6 +634,71 @@ If $(a_n)$ is a bounded sequence with $a_n>0$ for all $n$, then $(a_n)$ is bound
 Let $(a_n)$ be a sequence of real numbers. If $a_n=a_m$ for some $n\ne m$, then $(a_n)$ is not strictly increasing.
 = Let $(a_n)$ be a sequence of real numbers. If $a_i=a_j$ for some $i\ne j$, then $(a_n)$ is not strictly increasing.
 
+# Letters without a noun or a domain: where the terms of the sentence exist, and refused where they stand in a later sentence
+
+Let $f\colon[0,1]\to\mathbb{R}$ be a function. Then $f(x)>0$ for all positive $x$.
+= Let $f\colon[0,1]\to\mathbb{R}$ be a function. Then $f(x)>0$ for all $x>0$.
+
+Let $f\colon[0,1]\to\mathbb{R}$ be a function. Then $f(x)=1$ for every nonzero $x$.
+= Let $f\colon[0,1]\to\mathbb{R}$ be a function. Then $f(x)=1$ for every $x\in[0,1]$ with $x\ne0$.
+
+Let $f\colon[0,1]\to\mathbb{R}$ be a function. Then $f(x)=0$ for all rational $x$.
+= Let $f\colon[0,1]\to\mathbb{R}$ be a function. Then $f(x)=0$ for all rational $x\in[0,1]$.
+
+Let $f\colon[0,1]\to\mathbb{R}$ be a function. There is a positive $x$ with $f(x)>0$.
+= Let $f\colon[0,1]\to\mathbb{R}$ be a function. There is $x\in(0,1]$ with $f(x)>0$.
+
+Let $f\colon[0,1]\to\mathbb{R}$ be a function. If $f(x)=0$ for all rational $x$, then $f(1)=0$.
+= Let $f\colon[0,1]\to\mathbb{R}$ be a function. If $f(x)=0$ for all rational $x\in[0,1]$, then $f(1)=0$.
+
+Let $f\colon[0,1]\to\mathbb{R}$ be a function. Then $f(x)>0$ for all positive $x$.
+~ Let $f\colon[0,1]\to\mathbb{R}$ be a function. Then $f(x)>0$ for all positive real numbers $x$.
+
+Let $f\colon[0,1]\to\mathbb{R}$ and $g\colon[0,2]\to\mathbb{R}$ be functions. Then $f(x)<g(x)$ for all positive $x$.
+! do not exist for the same values
+
+Let $f\colon[0,1]\to\mathbb{R}$ be a function. Let $x>0$. Then $f(x)>0$.
+! is defined on $[0,1]$
+
+Let $f\colon[0,1]\to\mathbb{R}$ be a function. Suppose that $x<y$. Then $f(x)<f(y)$.
+! is defined on $[0,1]$
+
+Let $f\colon[0,1]\to\mathbb{R}$ be a function. Let $x>0$. Suppose that $f(x)=0$. Then $x=1$.
+! is defined on $[0,1]$
+
+Let $f\colon[0,1]\to\mathbb{R}$ be a function. Let $0<x<y<1$. Then $f(x)<f(y)$.
+= Let $f\colon[0,1]\to\mathbb{R}$ be a function. Let $x$ and $y$ be real numbers with $0<x<y<1$. Then $f(x)<f(y)$.
+
+Let $f\colon[0,1]\to\mathbb{R}$ be a function. Let $x>0$. Suppose that $x\le1$. Then $f(x)>0$.
+= Let $f\colon[0,1]\to\mathbb{R}$ be a function. Then $f(x)>0$ for all $x\in(0,1]$.
+
+Let $a>0$ and let $f\colon(0,\infty)\to\mathbb{R}$ be a function. Let $x>2a$. Then $f(x)>0$.
+= Let $a>0$ and let $f\colon(0,\infty)\to\mathbb{R}$ be a function. Let $x\in(2a,\infty)$. Then $f(x)>0$.
+
+Let $a>0$ and let $f\colon[-a,a]\to\mathbb{R}$ be a function. Then $f(a)>0$.
+= Let $a$ be a real number with $a>0$ and let $f\colon[-a,a]\to\mathbb{R}$ be a function. Then $f(a)>0$.
+
+Let $(a_n)_{n\ge1}$ be a sequence of real numbers. Let $m<n$. Then $a_m<a_n$.
+! is defined for integers $m\ge 1$
+
+Let $(a_n)_{n\ge1}$ be a sequence of real numbers. Let $1\le m<n$. Then $a_m<a_n$.
+= Let $(a_n)_{n\ge1}$ be a sequence of real numbers. Then $a_m<a_n$ for all integers $m$ and $n$ with $1\le m<n$.
+
+Let $x_1,\dots,x_n$ be real numbers. Let $i<j$. Then $x_i<x_j$.
+! is defined for integers $1\le
+
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. If $f(x)>f(a)$ for all $a<x<b$, then $b<8$.
+! nothing introduces the ends $a$ and $b$
+
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Suppose that $f(x)>f(a)$ for all $a<x<b$. Then $b<8$.
+! nothing introduces the ends $a$ and $b$
+
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. If $f(x)>f(a)$ for all $x>a$, then $f$ is injective.
+= Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. If $f(x)>f(y)$ for all real numbers $x$ and $y$ with $x>y$, then $f$ is injective.
+
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. If $f(x)<f(y)$ for all $x<y<M$, then $M<8$.
+= Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Let $M$ be a real number. If $f(x)<f(y)$ for all $x<y<M$, then $M<8$.
+
 # Every word counts
 
 Let $a$ and $b$ be integers. Then $a$ and $b$ are even and nonnegative.
