@@ -3759,7 +3759,7 @@ def onlyStep (c : Ctx) (pre b : Items) : Step := (do
 
 /-- `(a) A; (b) B; and (c) C`: a statement for each label (`Grammar.inlineLabels`), behind the same front. The labels count from the first
 one, and each begins after a comma, a semicolon or an `and`. -/
-def enumStep (pre b : Items) : Step := (do
+def enumStep (c : Ctx) (pre b : Items) : Step := (do
   let b := (after [ph!"the following hold :", ph!"the following holds :", ph!"the following statements hold :", ph!"the following assertions hold :",
     ph!"the following properties hold :", ph!"the following are true :", ph!"the following is true :", ph!"the following statements are true :",
     ph!"we have the following :", ph!"we have :", ph!"it holds :"] b).getD b
@@ -3783,6 +3783,37 @@ def enumStep (pre b : Items) : Step := (do
   let parts ← go (b.length + 1) ls [] b
   let parts := (parts.drop 1).map trim
   if parts.length < 2 || parts.any (·.isEmpty) then none
+  -- (`Then (i) for every $x>1$ we have $x^2>1$; (ii) if $x<5$, then $x>0$.`: what a part introduces holds in that part alone, and as one of several
+  -- statements of a sentence the second one would have `$x>1$` too. Not where it introduces the letter anew, or begins with the same condition)
+  -- (of each letter: whether the part introduces it anew, whether it says nothing of it, `for all $x$`, and the formula)
+  let about (is : Items) : List (Codes × Bool × Bool × List Tok) :=
+    let phrases : List (Codes × Bool × Bool × List Tok) := (introducedIn is).flatMap fun (x : New) =>
+      let ts : List PTok := match is[x.place]? with | some (.mt ts) => ts | _ => []
+      let noun : List Codes := (((is.take x.place).reverse.takeWhile fun i => !i.isIn [w!"all", w!"every", w!"each", w!"any"]).map (·.key)).reverse
+      let any : Bool := !x.cond && (single ts).isSome && [[], ph!"real number", ph!"real numbers"].contains noun &&
+        (is[x.place + 1]?).all (·.isIn [[44], w!"we"])
+      (newNames ts x.letters).map fun v => (v, !x.cond || x.noun, any, ts.map (·.tok))
+    let ranges : List (Codes × Bool × Bool × List Tok) := (is.zip (is.drop 1)).flatMap fun (a, b) => match b with
+      | .mt ts => if a.key == w!"for" then (headLetters ts).map fun v => (v, false, false, ts.map (·.tok)) else []
+      | _ => []
+    phrases ++ ranges
+  -- (`(a) if $c>0$, …, and (b) if $c<0$, …`: two cases, and the second condition takes the place of the first one)
+  let less : List Tok := [.msym 60, .cmd w!"le", .cmd w!"leq"]
+  let more : List Tok := [.msym 62, .cmd w!"ge", .cmd w!"geq"]
+  let cases (ts us : List Tok) : Bool := match (ts.zip us).filter fun (a, b) => a != b with
+    | [(a, b)] => ts.length == us.length && ((less.contains a && more.contains b) || (more.contains a && less.contains b)) &&
+        (a == .msym 60 || a == .msym 62 || b == .msym 60 || b == .msym 62)
+    | _ => false
+  let head (is : Items) : List (Codes × List Tok) := (is.takeWhile fun i => !i.isIn [[44], w!"then", w!"we"]).map fun i =>
+    (i.key, match i with | .mt ts => ts.map (·.tok) | _ => [])
+  let borrows (p q : Items) : Bool :=
+    let names := lettersIn q ++ q.flatMap fun i => match i with | .mt ts => numbered ts | _ => []
+    head p != head q && (about p).any fun (v, _, any, ts) => !any && !c.avoid.contains v && names.contains v &&
+      !(about q).any fun (w, anew, _, us) => w == v && (anew || cases ts us)
+  let rec anyBorrows : List Items → Bool
+    | [] => false
+    | p :: qs => qs.any (borrows p) || anyBorrows qs
+  if anyBorrows parts then none
   some (parts.map (pre ++ ·)) : Option (List Items)).toList
 
 /-- `The sequence $(1+\frac1n)^n$ converges to $e$`, written by its terms: `$\lim_{n\to\infty}(1+\frac1n)^n=e$`, where one
@@ -9734,7 +9765,7 @@ where
     let (pre, b) := front 4 is
     let clean := cleanStep is
     if !clean.isEmpty then clean else
-    previousStep c is ++ becauseStep pre b ++ fromStep pre b ++ whichStep pre b ++ reasonStep c pre b ++ equivalentTo c pre b ++ shapeStep is ++ enumStep pre b ++ dividesStep is ++ bothZeroStep is ++ attainsStep pre b ++ onlyStep c pre b ++ sequenceLimit c pre b ++ valueStep pre b ++ identicallyStep c pre b ++ solutionsStep c pre b ++ equalitySentence c b ++ equalityStep pre b ++ soIsStep pre b ++ soDoesStep pre b ++ noneStep pre b ++ weHave pre b ++ holdsStep pre b ++
+    previousStep c is ++ becauseStep pre b ++ fromStep pre b ++ whichStep pre b ++ reasonStep c pre b ++ equivalentTo c pre b ++ shapeStep is ++ enumStep c pre b ++ dividesStep is ++ bothZeroStep is ++ attainsStep pre b ++ onlyStep c pre b ++ sequenceLimit c pre b ++ valueStep pre b ++ identicallyStep c pre b ++ solutionsStep c pre b ++ equalitySentence c b ++ equalityStep pre b ++ soIsStep pre b ++ soDoesStep pre b ++ noneStep pre b ++ weHave pre b ++ holdsStep pre b ++
     consequenceStep c pre b ++ quantifiedClauseStep c pre b ++ equivalentStep pre b ++ bothStep pre b ++ appositionStep pre b ++ writtenStep c pre b ++ whereStep c pre b ++
     innerQuantifier c pre b ++ noStep c pre b ++ someStep c pre b ++ thatStep c pre b ++ everyStep c pre b ++ everyListStep c pre b ++ allStep c pre b ++ conditionStep c pre b ++ leadingCondition is ++ binderComma is ++ pronounStep is ++ iffBinder c pre b ++ iffStep c pre b ++ trailingBinder c pre b ++ conditionBinder c pre b ++
     introductionStep c is ++ operationStep c is ++ genericStep c is ++ frontToLet c is ++ thenFor is ++ eachTermStep pre b ++ eachStep pre b
