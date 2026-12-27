@@ -8637,6 +8637,11 @@ Suppose that $X+Y$ and $X-Y$ are independent. Then $X\le Y$ or $Y\le X$.
 Let $a$ and $b$ be real numbers. Suppose that $a$ is a divisor of $b$. Then $a$ is an integer.
 ! $a$ is introduced as a real number
 
+# The converse of a statement about an object, where the noun of the object says already what the converse concludes
+
+Let $G$ be an abelian group. Then every subgroup of $G$ is normal. Conversely, if every subgroup of $G$ is normal, then $G$ is abelian.
+! this statement repeats a condition that still holds here
+
 # An implication behind a list, a range behind the second of two statements, and `with` between two statements
 
 Let $x$ and $y$ be real numbers. Then $x>0$, $y>0$ implies $xy>0$.

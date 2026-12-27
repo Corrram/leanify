@@ -29004,9 +29004,15 @@ def heldBefore (c : SentCtx) (last : Nat) (own : List Codes := []) : M (List Tm 
   return (assumed, out ++ (st.envBinders.zipIdx.filter fun x => still x.1.name).flatMap fun x => binderFacts st.envBinders x.2)
 
 /-- Whether the clause `$G$ is abelian` says of its letter what the noun phrase says that has introduced it before the sentence `last`, `Let $G$ be an abelian group.` Not behind `if`, for a letter of `own` (`heldBefore`). -/
-def saidByNoun (st : St) (last : Nat) (own : List Codes) (k : Clause) : Bool := match k with
-  | .isA m np false =>
-    let ws := (wordsOf np).filter fun w => !idleWords.contains w
+def saidByNoun (st : St) (last : Nat) (own : List Codes) (k : Clause) : Bool :=
+  let said : Option (MT × List Codes) := match k with
+    | .isA m np false => some (m, wordsOf np)
+    | .notions m names false => some (m, names.flatten)
+    | .adjectives m adjs => if adjs.all fun (_, of) => of.isNone then some (m, adjs.flatMap fun (ws, _) => ws) else none
+    | _ => none
+  match said with
+  | some (m, all) =>
+    let ws := all.filter fun w => !idleWords.contains w
     !ws.isEmpty && (Elab.symKey m).any fun v => st.opened.any fun o => o.env == st.curEnv && o.name == v && o.sent < last && !(o.how == .byIf && own.contains v) &&
       (st.claims.any fun cl => o.sent ≤ cl.sent && cl.sent < last) && match o.bind with
         | .noun np' | .many [.noun np'] =>
