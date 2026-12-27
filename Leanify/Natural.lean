@@ -1707,7 +1707,7 @@ def introducedIn (is : Items) : List New :=
     let fixed : Bool := row || (subscriptLetters ts).isEmpty
     let before : Bool := match (is.take k).getLast? with | some (.wd w _) => isNoun w | _ => false
     let behind : Bool := noun r || nounAfter (lets k) r
-    let said : Bool := (at_.list && at_.noun) || before || behind
+    let said : Bool := (at_.list && at_.noun && !at_.one) || before || behind
     ({ place := k, whole := at_.whole, letters := vs
        asked := at_.cond && !said && !(relsOf ts).contains (.cmd w!"in")
        again := !at_.cond && (said || at_.exist || !at_.soft)
