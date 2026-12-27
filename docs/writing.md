@@ -12907,7 +12907,7 @@ names `$\varepsilon$` has the condition `$\varepsilon>0$`. The words do not say 
 | `Moreover, $\varepsilon^2>0$.` | the statement for every `$\varepsilon>0$`: it does not name `$a$` or `$b$` |
 | `Suppose that $a<b$. Then $a<b+2\varepsilon$.` | the assumption says the condition on `a` and `b` again |
 | `If, in addition, $\varepsilon<1$, then $a<b+1$.` | the statement with all three conditions |
-| `Moreover, $a<b+2\varepsilon$.` | refused: say the condition again, or write it as an assumption before the statements (`Suppose that $a<b$ and $\varepsilon>0$.`) |
+| `Moreover, $a<b+2\varepsilon$.` | refused: repeat the whole condition (`If $a<b$ and $\varepsilon>0$, then …`), or write it as an assumption before the statements (`Suppose that $a<b$ and $\varepsilon>0$.`) |
 | `If $a<b$, then $a<b+2\varepsilon$.`, `If $a>b$, then $a>b-\varepsilon$.` | refused: the sentence has a condition of its own on `a` and `b`, and does not say whether `$\varepsilon>0$` still holds. State both conditions |
 
 Words that only say what the new letter is (`If $a>0$ and $n$ is an integer, then …`) hold for it in
