@@ -2986,6 +2986,15 @@ Every complex number is of the form $re^{it}$ with $r\ge0$ and $t\in\mathbb{R}$.
 Every rational number $q$ is of the form $\frac{a}{b}$ with $a\in\mathbb{Z}$ and $b\in\mathbb{N}$.
 = For every rational number $q$ there are $a\in\mathbb{Z}$ and $b\in\mathbb{N}$ such that $q=\frac{a}{b}$.
 
+Let $x$ be a real number of the form $e^n$. Then $x>0$.
+= Let $x$ be a real number such that $x=e^n$ for some $n\in\mathbb{N}$. Then $x>0$.
+
+Let $x$ be a real number of the form $e^t$ with $t\in[0,1]$. Then $x\ge1$.
+= Let $x$ be a real number such that $x=e^t$ for some $t\in[0,1]$. Then $x\ge1$.
+
+Let $x$ be a real number of the form $e^n$, where $e$ and $n$ are positive integers. Then $x>0$.
+= Let $x$ be a real number such that $x=m^n$ for some positive integers $m$ and $n$. Then $x>0$.
+
 Let $x$ be a real number of the form $2t$ with $t>0$. Then $x>0$.
 ! do not say what kind of number $t$ is
 
@@ -3047,7 +3056,7 @@ Every real number is at most $0$ or positive.
 = For every real number $x$, $x\le0$ or $x>0$.
 
 Every element of $[0,1]$ is equal to $0$ or positive.
-= For every $x\in[0,1]$, $x=0$ or $x>0$.
+= For every element $x$ of $[0,1]$, $x=0$ or $x>0$.
 
 Let $A$ be a set of real numbers. Then every element of $A$ is at most $0$ or positive.
 = Let $A$ be a set of real numbers. Then for every $x\in A$, $x\le0$ or $x>0$.
