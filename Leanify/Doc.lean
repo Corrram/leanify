@@ -10977,6 +10977,9 @@ def condInfos (φ : MT) (before : List BindInfo) : M (List BindInfo) := do
     fail E.final w!"nothing says whether $e$ is Euler's number here or a number that the condition introduces: introduce it before (Let $e$ be a real number.), or write $\\exp(1)$ for Euler's number"
   if free.contains [105] && imaginaryIn φ == 2 then
     fail E.final w!"nothing says whether $i$ is the imaginary unit here or an integer that the condition introduces: write $\\mathrm{i}$ for the unit, or introduce the integer before (Let $i$ be an integer.)"
+  -- (`If $\mathbb{E}X>0$, …`: the sign of an expectation is no number that the condition introduces, and nor is what it is applied to)
+  if let some s := free.find? w!"\\mathbb{".isPrefixOf then
+    fail E.undefined ((if [w!"\\mathbb{E}", w!"\\mathbb{P}", w!"\\mathbb{V}"].contains s then free.find? (!w!"\\mathbb{".isPrefixOf ·) else none).getD s)
   -- (a letter that the result or the text has bound is not bound again)
   if let some v := free.find? st.boundOutside then fail E.undefined v
   -- (a term `x_1` of a sequence is not a variable of its own)
@@ -11716,7 +11719,8 @@ end
 /-- What a noun phrase says of its letters. Another letter that it names, `$n$` in `divisor $d$ of $n$`, is one object, as the end of an interval is. -/
 def npSays (np : List Chunk) : List MT :=
   let others := complementVars np
-  (mathsOf np).filterMap fun ts => (Math.parseFormula ts).map fun m => match m with
+  -- (`a sequence $(a_n)$ with $a_n>n$ for all $n$`: the index of a name in parentheses belongs to the name)
+  (mathsOf np).filterMap fun ts => (((seqVarName ts).map MT.id).orElse fun _ => Math.parseFormula ts).map fun m => match m with
     | .id n => if others.contains n then .chain (.tuple []) [(.mem, .interval m m)] else m
     | m => m
 
@@ -13610,14 +13614,17 @@ def recDef (g : Glob) (all : List BindInfo) (rhs : MT) (front : Nat := 0) : M (N
     pure (i, .real)
 
 /-- A symbol that stands for one object, and for no number of the author's choice: a constant (`\pi`, `e`), `\infty`, the empty set, a name of several
-letters (`\mathrm{id}`), and a letter in a font of its own (`\mathbb{Q}`, `\mathcal{C}`). -/
+letters (`\mathrm{id}`), and a letter in blackboard bold (`\mathbb{Q}`). -/
 def fixedSymbol (n : Codes) : Bool :=
-  constName n || n == w!"e" || n == w!"\\mathrm{i}" || Elab.isWordName n ||
-    [w!"\\mathbb{", w!"\\mathcal{", w!"\\mathbf{", w!"\\mathfrak{", w!"\\mathscr{", w!"\\mathsf{", w!"\\boldsymbol{"].any (·.isPrefixOf n)
+  constName n || n == w!"e" || n == w!"\\mathrm{i}" || Elab.isWordName n || w!"\\mathbb{".isPrefixOf n
+
+/-- A letter in another font of its own (`\mathcal{C}`, `\mathbf{x}`): the name of one object, or a letter for a parameter. -/
+def fontLetter (n : Codes) : Bool :=
+  [w!"\\mathcal{", w!"\\mathbf{", w!"\\mathfrak{", w!"\\mathscr{", w!"\\mathsf{", w!"\\boldsymbol{"].any (·.isPrefixOf n)
 
 /-- The arguments on the left side of a definition are letters for its parameters, `x` of `$f(x)\coloneqq x^2$`. A symbol that stands for one object already
-is none: `$f(\pi)=1$` says one value of `f`, and not what `f` is. `bs`: the variables that the text has introduced, whose domains are those of the
-parameters. -/
+is none: `$f(\pi)=1$` says one value of `f`, and not what `f` is. A letter in a font of its own is a parameter where the right side has it too
+(`$f(\mathbf{x})=\mathbf{x}+1$`). `bs`: the variables that the text has introduced, whose domains are those of the parameters. -/
 def paramCheck (bs : List BindInfo) (m : MT) : M Unit := do
   let .chain (.app h args) ((.defeq, rhs) :: _) := m | return
   let st ← get
@@ -13632,6 +13639,7 @@ def paramCheck (bs : List BindInfo) (m : MT) : M Unit := do
       | some b => if let .kind _ := b.ty then refuse n w!"is an object that the text has introduced"
       | none =>
         if fixedSymbol n || (st.vocab.symbols.any (·.sym == n) && !used.contains n) then refuse n w!"is a fixed symbol"
+        else if fontLetter n && !used.contains n then refuse n w!"can be the name of one object"
         -- (`z_b` for every `b` is no `z`)
         else if (← Elab.lookupGlob n).any (fun (e : Nat × Glob) => !e.2.family) then refuse n w!"is defined before"
         else if st.unreadHere n && !used.contains n then fail E.undefined n
@@ -25674,7 +25682,8 @@ def withoutIndices : Nat → Bool → List PTok → List PTok
 `set`, `put`, `define`, `write`, `denote [by]`, `choose`, `take`, `consider`, `call` or
 `where` (`Let $q$ denote the charge`, `define \[X=2U-1,\qquad Y=2V-1\]`), and a single
 symbol named by the words before it (`the idempotent $e$`). A symbol with a standard meaning (`\pi`, Euler's `e`) is one of them only in the last form, where
-the words are not those of that meaning (`the number $\pi$`): what else a sentence says of it is found by `Marks.tellings` (`noteUnread`). -/
+the words are not those of that meaning (`the number $\pi$`, but `the number $e$ of edges`): what else a sentence says of it is found by `Marks.tellings`
+(`noteUnread`). -/
 def introducedSymbols (ts : List PTok) : List Codes :=
   let standard : List Codes := [[101], w!"\\pi", w!"\\Gamma", w!"\\zeta"]
   let usual : List Codes := [w!"number", w!"constant", w!"function", w!"value", w!"base", w!"integral", w!"angle", w!"letter", w!"symbol", w!"sign", w!"limit",
@@ -25706,8 +25715,8 @@ def introducedSymbols (ts : List PTok) : List Codes :=
       else if done then lhs rest d' true acc
       else if d == 0 && isRel t.tok then lhs rest d' true acc
       else lhs rest d' false (t :: acc)
-  -- the symbols a formula introduces, given the two words before it (`cur` is reversed)
-  let chunkSyms (ws : List Codes) (cur : List PTok) : List Codes :=
+  -- the symbols a formula introduces, given the two words before it (`cur` is reversed) and the word behind it
+  let chunkSyms (ws : List Codes) (cur : List PTok) (next : Codes) : List Codes :=
     if cur.isEmpty then [] else
     let chunk := cur.reverse
     let w1 := ws.headD []
@@ -25725,7 +25734,8 @@ def introducedSymbols (ts : List PTok) : List Codes :=
       -- a single symbol named by a noun (`the idempotent $e$`)
       let inner := chunk.filter fun p => match p.tok with | .mopen | .mclose => false | _ => true
       -- (`We approximate $\pi$`, `Here $e$ is Euler's number.`: not a noun that names the symbol; what a sentence says of it is found by `Marks.tellings`)
-      let known (n : Codes) : Bool := standard.contains n && ((usual.contains w1 && w2 != w!"a" && w2 != w!"an") || Marks.placeWords.contains w1 ||
+      let known (n : Codes) : Bool := standard.contains n && ((usual.contains w1 && w2 != w!"a" && w2 != w!"an" && !(w1 == w!"number" && next == w!"of")) ||
+        Marks.placeWords.contains w1 ||
         [w!"we", w!"to", w!"this", w!"it", w!"can", w!"will", w!"may", w!"that", w!"they", w!"one", w!"not", w!"now", w!"then", w!"must"].contains w2 ||
         [w!"using", w!"involving", w!"containing", w!"including", w!"approximating", w!"computing", w!"namely", w!"times", w!"about", w!"near", w!"approximately", w!"exactly",
           w!"irrational", w!"transcendental", w!"like", w!"recall", w!"again", w!"contains", w!"involves", w!"exceeds", w!"approximates", w!"usually"].contains w1)
@@ -25736,11 +25746,11 @@ def introducedSymbols (ts : List PTok) : List Codes :=
     else []
   -- the chunks of formulas with the two words before each
   let rec go : List PTok → List Codes → List PTok → List Codes → List Codes
-    | [], ws, cur, acc => acc ++ chunkSyms ws cur
+    | [], ws, cur, acc => acc ++ chunkSyms ws cur []
     | t :: rest, ws, cur, acc =>
       if t.math then go rest ws (t :: cur) acc
       else
-        let acc := acc ++ chunkSyms ws cur
+        let acc := acc ++ chunkSyms ws cur (match t.tok with | .word w => Grammar.lower w | _ => [])
         match t.tok with
         | .word w => go rest ((Grammar.lower w :: ws).take 2) [] acc
         | _ => go rest ws [] acc
@@ -28612,7 +28622,7 @@ def compileAttempt (useFixed : Bool) (envs : List (Codes × Nat)) (c : CState) (
     if inResult && st0.pendingFinding == some Compile.displayOrText then some (Compile.displayOrText, true) else
     -- (`$A$ is not empty and bounded`; `$A$ if and only if $B$, which means that $C$`; `$A$ if $C$, and hence $B$`)
     match ((Natural.unclearNegation (st0.verbs.map (·.1.headD [])) asWritten).orElse fun _ => (Natural.mixedPredicates asWritten).orElse fun _ => explainedIssue.orElse fun _ =>
-        (Natural.unclearConsequence settled asWritten).orElse fun _ => Natural.unclearRelative asWritten).orElse fun _ =>
+        (Natural.unclearConsequence settled asWritten).orElse fun _ => (Natural.unclearRelative asWritten).orElse fun _ => Natural.unclearConstant asWritten).orElse fun _ =>
         if isResult then Natural.unclearImplied asWritten else none with
     | some u => some (asked u)
     | none =>

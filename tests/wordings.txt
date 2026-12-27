@@ -3748,6 +3748,43 @@ If $n=2i+1$, then $n$ is odd.
 Let $a>-1$. Then for any integer $k\ge0$, there exists $x_0\in(0,1)$ such that $x^{a+1}\le1$ for $0<x\le x_0$.
 = Let $a>-1$. Then for any integer $k\ge0$, there exists $y\in(0,1)$ such that $x^{a+1}\le1$ for $0<x\le y$.
 
+Let $f\colon[0,1]\to\mathbb{R}$ be a function. Then $\lim_{x\to0}f(x)=f(0)$.
+= Let $f$ be a function on $[0,1]$. Then $\lim_{x\to0}f(x)=f(0)$.
+~ Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Then $\lim_{x\to0}f(x)=f(0)$.
+
+Let $f\colon[0,1]\to\mathbb{R}$ be a function. Then $f(x)=O(x)$ as $x\to0$.
+~ Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Then $f(x)=O(x)$ as $x\to0$.
+
+Let $f(x)=x^2$ for $x\in[0,1]$. Then $f'(1)=2$.
+~ Let $f(x)=x^2$ for $x\in\mathbb{R}$. Then $f'(1)=2$.
+
+Let $(a_n)$ be a sequence of real numbers. Then for all $n\ge1$ we have $a_n\le C$ for some constant $C$.
+! one constant for all of its values or a number for each
+
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Then every real number $x$ satisfies $f(x)\le C$ for some constant $C$.
+! one constant for all of its values or a number for each
+
+Let $(a_n)$ be a sequence of real numbers. Then $a_n\le C$ for some constant $C$ and all $n\ge1$.
+= Let $(a_n)$ be a sequence of real numbers. Then there is a constant $C$ such that $a_n\le C$ for all $n\ge1$.
+
+Let $x$ be a real number. Then $x\le C$ for some constant $C$.
+= Let $x$ be a real number. Then there is a real number $C$ with $x\le C$.
+
+Let $f(\mathbf{x})=\mathbf{x}+1$. Then $f(2)=3$.
+= Let $f(x)=x+1$. Then $f(2)=3$.
+
+Set $f(\mathcal{A})=1$. Then $f(2)=1$.
+! can be the name of one object
+
+If $\mathbb{E}X>0$, then $0<1$.
+! X is not defined
+
+The number $e$ of edges is large. Then $e>2$.
+! e is not defined
+
+There is a sequence $(a_n)$ of real numbers such that $a_n>n$ for all $n$.
+= There is a sequence $(a_k)$ of real numbers such that $a_n>n$ for all $n$.
+
 #vocab structures
 
 Let $H$ be a subgroup of a cyclic group. Then $H$ is cyclic.
