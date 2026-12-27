@@ -4923,9 +4923,9 @@ Let $n$ be an odd integer. Then $n^2=1\pmod8$.
 = \begin{theorem} For every integer $n$ with $0<n<2$ we have $n=1$. For every integer $n$ with $\frac12<n<\frac32$ we have $n=1$. \end{theorem}
 
 \begin{theorem} There is no integer $n$ with $0<n<1$. \end{theorem}
-\begin{proof} Suppose that $n$ is an integer with $0<n<1$. Then $n\ge1$. This is a contradiction. \end{proof}
+\begin{proof} Suppose that $n$ is an integer with $0<n<1$. Then $n\ge1$. \end{proof}
 = \begin{theorem} There is no integer $n$ with $0<n<1$. \end{theorem}
-\begin{proof} Let $n$ be an integer. Suppose that $0<n<1$. Then $n\ge1$. This is a contradiction. \end{proof}
+\begin{proof} Let $n$ be an integer with $0<n<1$. Then $n\ge1$. \end{proof}
 
 # An aim, a denial and a doubt that a restatement says again: nothing is claimed
 

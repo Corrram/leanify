@@ -1001,11 +1001,16 @@ show that $x>2$, that is, $x-2>0$.`, `Our goal is $x>2$, that is, …`), or a de
 def withholdsRestated (ws : List Codes) : Bool :=
   let proves : List Codes := [w!"show", w!"prove", w!"establish", w!"verify", w!"check", w!"demonstrate", w!"see", w!"find", w!"ensure", w!"exclude", w!"estimate",
     w!"bound", w!"deduce", w!"derive", w!"conclude", w!"obtain", w!"compare", w!"consider"]
+  let ws := ws.filter (· != w!"only")
   let pairs := ws.zip (ws.drop 1)
   let triples := pairs.zip (ws.drop 2)
   -- (the words behind the last comma)
   let clause (ws : List Codes) : List Codes := (ws.reverse.takeWhile (· != [44])).reverse
-  let aims : Bool := (clause ws).contains w!"whether" || ws.any [w!"suffices", w!"suffice", w!"goal", w!"goals", w!"aim", w!"aims", w!"purpose", w!"objective", w!"want", w!"wants", w!"wish", w!"hope",
+  -- (`We have to show that …`, where the grammar has read `We have` already; not `To see this, note that …`)
+  let toProve : Bool := match clause ws with
+    | a :: b :: _ => a == w!"to" && proves.contains b
+    | _ => false
+  let aims : Bool := toProve || (clause ws).contains w!"whether" || ws.any [w!"suffices", w!"suffice", w!"goal", w!"goals", w!"aim", w!"aims", w!"purpose", w!"objective", w!"want", w!"wants", w!"wish", w!"hope",
       w!"seek", w!"intend"].contains ||
     pairs.any (fun (a, b) => (b == w!"to" && [w!"enough", w!"sufficient", w!"remains", w!"remain", w!"left", w!"try", w!"tries", w!"plan"].contains a) ||
       ([w!"must", w!"should", w!"could", w!"would", w!"might", w!"may"].contains a && proves.contains b)) ||
