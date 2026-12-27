@@ -6799,6 +6799,33 @@ def eachVerbStep (is : Items) : Step :=
     some (is.take i ++ mark ++ ((ms.map one).intersperse (say p ph!"and")).flatten ++ tail)
   ((List.range is.length).findSome? at').toList.map ([·])
 
+/-- The equations behind `by` in the definition of a sequence, with the commas and `and` between them, and what stands after them: `Let $(a_n)$ be defined by $a_0=1$ and
+$a_n=2a_{n-1}$ for $n\ge1$.`, `Let $(a_n)_{n\ge0}$ be the sequence given by …`. -/
+def definingEquations (is : Items) : Option (Items × Items) := do
+  let .mt s :: r ← after [ph!"let the sequence", ph!"let"] is | none
+  -- (the letter of `$(a_n)$`, `$(a_n)_{n\ge1}$`, `$a_n$`)
+  let a ← ((bodyOf s).dropWhile (·.tok == .msym 40)).head?
+  let r ← after [ph!"be the sequence", ph!"be"] r
+  let r ← after [ph!"defined by", ph!"given by", ph!"defined recursively by", ph!"given recursively by", ph!"recursively defined by"] r
+  let eqs := r.takeWhile fun x => x.isM || x.isIn [[44], w!"and"]
+  let isEquation (x : Item) : Bool := match x with
+    | .mt ts => [[Tok.msym 61], [Tok.cmd w!"coloneqq"]].contains (relsOf ts) && (bodyOf ts).head?.any (·.tok == a.tok)
+    | _ => true
+  if eqs.isEmpty || !eqs.all isEquation then none
+  some (eqs, r.drop eqs.length)
+
+/-- `Let $(a_n)$ be defined by $a_n=2a_{n-1}$ for $n\ge1$.` in the form `Let $a_n=2a_{n-1}$ for $n\ge1$.`: a recursion that asks for a value that nothing gives is not read
+(`Flex.recursionForm`), and the finding about this form names the value. A letter that is in force would be defined a second time. -/
+def recursionAlone (c : Ctx) (is : Items) : Step := (do
+  let (eqs, more) ← definingEquations is
+  let .mt ts ← (eqs.filter (·.isM)).getLast? | none
+  let (x :: u :: g, _, r) ← splitTop isRelTok (bodyOf ts) | none
+  let (_, []) ← takeGroup g | none
+  let [.mt range] := more.dropWhile (·.isIn [w!"for", w!"all", w!"every", w!"each", w!"integer", w!"integers"]) | none
+  if u.tok != .msym 95 || !r.any (·.tok == x.tok) || c.avoid.contains (symKey x) || c.unread.contains (symKey x) ||
+      !(relsOf range).any fun t => isGe t || t == .msym 62 then none
+  some [say (posOf is) ph!"let" ++ eqs ++ more] : Option (List Items)).toList
+
 /-- `Let $a_1=1$ and $a_{n+1}=2a_n$ for $n\ge1$.`: `Let $(a_n)$ be defined by $a_1=1$ and …`. The equations are about one new letter, some of them with
 its index and one with a numeral. -/
 def recursionStep (c : Ctx) (is : Items) : Step := (do
@@ -7647,7 +7674,7 @@ def steps (c : Ctx) (toks : List PTok) : List (List (List PTok)) :=
     | [] => if (unclearRestatement (c.defining || !(c.inResult || c.inProof)) toks).isSome then [] else restatedStep c is ++ known
     | v => v
   let whole (v : List Items) : Bool := !eitherWhole is || v.all eitherWhole
-  let own := (known.filter fun v => v != [is] && v.all (!·.isEmpty) && whole v).map (·.map sentence)
+  let own := ((known ++ recursionAlone c is).filter fun v => v != [is] && v.all (!·.isEmpty) && whole v).map (·.map sentence)
   if defines is then own else
   own ++ ((recursionStep c is).flatMap fun v => Flex.definitionForms c.avoid (v.flatMap sentence)) ++
     (if c.inResult then Flex.statementForms c.avoid toks else Flex.hypothesisForms body).filter fun v => whole (v.map (items ∘ sentenceBody))
