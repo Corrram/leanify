@@ -694,7 +694,7 @@ Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Suppose that $f(x)>f(a)$ for
 ! nothing introduces the ends $a$ and $b$
 
 Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. If $f(x)>f(a)$ for all $x>a$, then $f$ is injective.
-= Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. If $f(x)>f(y)$ for all real numbers $x$ and $y$ with $x>y$, then $f$ is injective.
+= Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. If $f(y)>f(x)$ for all real numbers $x$ and $y$ with $y>x$, then $f$ is injective.
 
 Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. If $f(x)<f(y)$ for all $x<y<M$, then $M<8$.
 = Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Let $M$ be a real number. If $f(x)<f(y)$ for all $x<y<M$, then $M<8$.
@@ -6246,8 +6246,8 @@ Let $n\ge1$ be an integer. Then ${n+1}!\ge n!$.
 Let $x$ and $y$ be real numbers. Then $2{x+1}=2x+2$.
 ! the braces around $x+1$ do not show in print
 
-Let $x$ and $y$ be real numbers. Then $2{xy}=2xy$.
-= Let $x$ and $y$ be real numbers. Then $2xy=2xy$.
+Let $x$ and $y$ be real numbers. Then $2{xy}\le1$.
+= Let $x$ and $y$ be real numbers. Then $2(xy)\le1$.
 
 Let $x$ be a real number. Then $1-{x-1}=2-x$.
 ! the braces around $x-1$ do not show in print
@@ -6285,6 +6285,9 @@ Let $x_1,\dots,x_n$ be real numbers. Then $x_{(1)}\le x_{(n)}$.
 ! an index in parentheses
 
 Let $x$ be a real number. Then $x^{(2)}\ge0$.
+! an exponent in parentheses
+
+Let $(x_n)$ be a sequence of real numbers. Then $x_1^{(2)}\ge0$.
 ! an exponent in parentheses
 
 Let $x>0$. Then $e^{(x)}>1$.
@@ -6327,7 +6330,7 @@ For all $x$, $2x$ is a multiple of $x$.
 
 # One range written in two ways
 
-Let $f\colon[0,\infty)\to\mathbb{R}$ be a function. Let $m(t)=f(t)+1$ for $t\ge0$. Then $m(t)\ge f(t)$.
+Let $f\colon[0,\infty)\to\mathbb{R}$ be a function. Let $m(t)=f(t)+1$ for $t\ge0$. Then $m(t)\ge f(t)$ for all $t$.
 = Let $f\colon[0,\infty)\to\mathbb{R}$ be a function. Let $m(t)=f(t)+1$ for $t\ge0$. Then $m(t)\ge f(t)$ for all $t\ge0$.
 
 # An implication behind a list, a range behind the second of two statements, and `with` between two statements
