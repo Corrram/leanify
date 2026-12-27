@@ -28770,11 +28770,37 @@ def lettersBounded (ts : List PTok) : List Codes :=
     (partsAt Flex.isRelTok (Natural.bodyOf ts)).flatMap fun s => (Natural.single (Flex.formulaOf 0 s)).toList
   else []
 
-/-- What a sentence says with `is` and `are` of letters alone (`$S$ and $T$ are independent`): the letters, and the words behind the verb. `ls`: the
-letters just before. `bs`: those that have a bound before, which are numbers (`for every $T>0$ such that $T$ is rational`). -/
+/-- The names that a formula lists, `$a,b$`, `$X_1,X_2$`, `$\tilde X$`: each is one letter, with an index or an accent or without. -/
+def namesListed (ts : List PTok) : Option (List Codes) :=
+  let shown (g : List PTok) : Codes := g.flatMap fun t => match t.tok with
+    | .mvar c => [c]
+    | .mnum k => (Nat.toDigits 10 k).map Char.toNat
+    | .cmd n => 92 :: n
+    | .msym c => [c]
+    | _ => []
+  let index (v : Codes) (r : List PTok) : Option Codes := match r with
+    | [] => some v
+    | u :: r' => match Flex.takeGroup r' with
+      | some (g, []) => if u.tok == .msym 95 then some (v ++ [95] ++ shown g) else none
+      | _ => none
+  let accents : List Codes := [w!"tilde", w!"widetilde", w!"hat", w!"widehat", w!"bar", w!"overline", w!"underline", w!"dot", w!"check", w!"vec"]
+  (partsAt (· == .msym 44) (Natural.bodyOf ts)).mapM fun p => match Natural.letterAt p, p with
+    | some (v, r), _ => index v r
+    | none, a :: r => (match a.tok, Flex.takeGroup r with
+      | .cmd n, some (g, r') => if !accents.contains n then none else match Natural.letterAt (g.filter fun t => t.tok != .lbrace && t.tok != .rbrace) with
+        | some (v, []) => index ([92] ++ n ++ [123] ++ v ++ [125]) r'
+        | _ => none
+      | _, _ => none)
+    | none, [] => none
+
+/-- A name without backslashes and braces: `X_{1}` is `X_1`. -/
+def bareName (v : Codes) : Codes := v.filter fun c => ![92, 123, 125].contains c
+
+/-- What a sentence says with `is` and `are` of names alone (`$S$ and $T$ are independent`): the names, and the words behind the verb. `ls`: the
+names just before. `bs`: those that have a bound before, which are numbers (`for every $T>0$ such that $T$ is rational`). -/
 def saidOfLetters : Natural.Items → List Codes → List Codes → List (List Codes × List Codes)
   | [], _, _ => []
-  | .mt ts :: rest, ls, bs => match Natural.singles ts with
+  | .mt ts :: rest, ls, bs => match (Natural.singles ts).orElse fun _ => namesListed ts with
     | some vs => saidOfLetters rest (ls ++ vs) bs
     | none => saidOfLetters rest [] (lettersBounded ts ++ bs)
   | .wd w _ :: rest, ls, bs =>
@@ -28790,10 +28816,117 @@ def noNumberByWords (is : Natural.Items) (made : List Codes) : Option Codes :=
   (saidOfLetters is [] []).findSome? fun (ls, ws) =>
     let says (l : List Codes) : Bool := ws.any l.contains
     if ws.head?.any [w!"a", w!"an", w!"the"].contains || says [w!"real", w!"integer", w!"integers", w!"number", w!"numbers"] then none else
-    let kinds : Bool := says [w!"independent", w!"identically", w!"iid"]
+    let kinds : Bool := says [w!"independent", w!"identically", w!"iid", w!"distributed", w!"uncorrelated", w!"exchangeable", w!"comonotone", w!"comonotonic", w!"countermonotone",
+      w!"countermonotonic", w!"integrable"]
     let numbers : Bool := says [w!"positive", w!"negative", w!"nonnegative", w!"nonpositive", w!"nonzero", w!"rational", w!"even", w!"odd", w!"prime",
       w!"composite", w!"squarefree", w!"coprime", w!"distinct", w!"divisible"]
-    ls.find? fun v => made.contains v && (kinds || (numbers && !Flex.numberLetter ws v))
+    ls.find? fun v => (made.contains v && !v.contains 95 && !v.contains 123 && numbers && !Flex.numberLetter ws v) || (kinds && made.any (bareName · == bareName v))
+
+/-- A letter that a sentence takes for a number although it stands where a random variable is expected: `Suppose that $\mathbb{E}[X]=0$.`, where nothing says what `X` is. Of
+several letters (`$\mathbb{P}(X\le x)$`) one may be a number. `own`: the names of the article, without backslashes and braces; its own function `\mathbb{E}` is no expectation. -/
+def noNumberByMean (own : Codes → Bool) (is : Natural.Items) (made : List Codes) : Option Codes :=
+  let heads : List (List Tok) := [[.mvar 69], [.mvar 80]] ++ [w!"E", w!"P", w!"Var", w!"Cov", w!"Corr", w!"Pr"].map fun w => w.map Tok.mvar
+  let rec go : Nat → List PTok → Option Codes
+    | 0, _ | _, [] => none
+    | f + 1, t :: r => match t.tok, Flex.takeGroup r with
+      | .cmd n, some (g, r') =>
+        let word := (g.filter fun u => u.tok != .lbrace && u.tok != .rbrace).map (·.tok)
+        let name : Codes := word.flatMap fun u => match u with | .mvar c => [c] | _ => []
+        if ![w!"mathbb", w!"mathrm", w!"mathsf", w!"mathbf", w!"operatorname"].contains n || !heads.contains word || own (n ++ name) || own name then go f r else
+        let r' := r'.dropWhile fun u => [Tok.cmd w!"left", .cmd w!"bigl", .cmd w!"Bigl", .cmd w!"big", .cmd w!"Big"].contains u.tok
+        if !r'.head?.any (fun u => u.tok == .msym 91 || u.tok == .msym 40) then go f r' else
+        let inside := ((Flex.withTop 0 (r'.drop 1)).foldl (fun (acc : List PTok × Nat × Bool) (p : PTok × Bool) =>
+          let s := Flex.bracketStep p.1.tok
+          if acc.2.2 || (acc.2.1 == 0 && s == (0, 1)) then (acc.1, acc.2.1, true) else (p.1 :: acc.1, acc.2.1 + s.1 - s.2, false)) ([], 0, false)).1.reverse
+        let names := (Natural.namesOf (Flex.formulaOf 0 inside)).map Natural.nameKey
+        if !names.isEmpty && names.all fun v => made.any (bareName · == bareName v) then names.head? else go f r'
+      | _, _ => go f r
+  is.findSome? fun i => match i with
+    | .mt ts => let b := Natural.bodyOf ts; go (b.length + 1) b
+    | _ => none
+
+/-- The letters that a sentence calls by a noun (`noun`: whether the word, with the one before it, is one): those behind it, `real numbers $a$ and $b$`, and those in
+front of the verb, `Let $a>0$ and $b$ be real numbers`. -/
+def calledBy (noun : Codes → Codes → Bool) (is : Natural.Items) : List Codes :=
+  let names (i : Natural.Item) : List Codes := match i with
+    | .mt ts => (namesListed ts).getD (Natural.introNames ts)
+    | _ => []
+  let lists (i : Natural.Item) : Bool := i.isM || i.isIn [[44], w!"and", w!"both"]
+  (List.range is.length).flatMap fun k => match is[k]? with
+    | none => []
+    | some i =>
+      if i.isM || !noun ((((is.take k).getLast?).map (·.key)).getD []) i.key then [] else
+      let own := match is.drop (k + 1) with
+        | .mt ts :: r => (if i.key.getLast? == some 115 then (Natural.Item.mt ts :: r).takeWhile lists else [.mt ts]).flatMap names
+        | _ => []
+      let front := (is.take k).reverse
+      let words := front.takeWhile fun j => !j.isM && !j.isIn [[44], w!"be", w!"is", w!"are"]
+      own ++ match front.drop words.length with
+        | v :: r =>
+          if !own.isEmpty || Natural.has [w!"not", w!"of", w!"in", w!"no"] words then [] else
+          if v.isIn [w!"be", w!"is", w!"are"] then
+            -- (`no multiple of $a$ is an integer` calls the multiple so)
+            if (r.dropWhile lists).head?.any (·.isIn [w!"of", w!"by", w!"to", w!"in", w!"from", w!"than", w!"modulo", w!"with"]) then [] else (r.takeWhile lists).flatMap names
+          else if v.isM && words.getLast?.any (·.isIn [w!"a", w!"an"]) then names v else []
+        | [] => []
+
+/-- The letters of the formulas `$a,b\in\mathbb{R}$` of a sentence, with a set among `sets`: `R`, `Q`, `Z`, `N`. -/
+def calledIn (sets : List Nat) (is : Natural.Items) : List Codes := is.flatMap fun i => match i with
+  | .mt ts => (match Natural.introOf ts with
+    | some (ns, 1, d) => (match (d.map fun (t : PTok) => t.tok : List Tok) with
+      | .cmd _ :: .lbrace :: .mvar c :: .rbrace :: _ => if sets.contains c then ns.flatMap fun n => (namesListed (Flex.formulaOf 0 n)).getD (Natural.letters (Flex.formulaOf 0 n)) else []
+      | _ => [])
+    | _ => [])
+  | _ => []
+
+/-- The letters that a sentence takes for divisors and moduli, `a` in `$a\mid b$`, `$a$ divides $b$`, `a multiple $x$ of $a$` and `$x\equiv y\pmod a$`, one by one, and the two sides
+of a congruence together, each with whether it is of a congruence: the sentence says that they are integers. `own`: the article says itself what a multiple is. -/
+def divisorsIn (own : Bool) (is : Natural.Items) : List (Bool × List Codes) :=
+  let one (p : List PTok) : List Codes := (namesListed (Flex.formulaOf 0 p)).getD []
+  -- (`behind`: the word `modulo` stands behind the formula)
+  let ofFormula (ts : List PTok) (behind : Bool) : List (Bool × List Codes) :=
+    let b := Natural.bodyOf ts
+    let divides (t : Tok) : Bool := t == .cmd w!"mid" || t == .cmd w!"nmid" || (t == .msym 124 && (b.filter (·.tok == .msym 124)).length == 1)
+    let modulus (t : Tok) : Bool := [Tok.cmd w!"pmod", .cmd w!"bmod", .cmd w!"mod", .cmd w!"pod"].contains t
+    let links := partsAt (fun t => t == .msym 44 || (Flex.isRelTok t && t != .cmd w!"mid")) b
+    let ds := links.flatMap fun p => match partsAt divides p with
+      | x :: _ :: _ => [(false, one x)]
+      | _ => []
+    match (b.findIdx? fun t => modulus t.tok).orElse fun _ => if behind then some b.length else none with
+    | none => ds
+    | some j =>
+      let m := ((Flex.takeGroup (b.drop (j + 1))).map (·.1)).getD []
+      let sides := partsAt (· == .cmd w!"equiv") ((b.take j).reverse.dropWhile (fun t => t.tok == .msym 40 || t.tok == .lbrace || match t.tok with | .csym _ => true | _ => false)).reverse
+      ds ++ (Natural.letters (Flex.formulaOf 0 m)).map (fun v => (true, [v])) ++ (match sides.map one with | [[x], [y]] => [(true, [x, y])] | _ => [])
+  (List.range is.length).flatMap fun k => match (is[k]? : Option Natural.Item) with
+    | some (.mt ts) =>
+      let front := (is.take k).reverse
+      let word (l : List Codes) (r : Natural.Items) : Bool := r.head?.any (·.isIn l)
+      let behind : Bool := !own && ((word [w!"of"] front && word [w!"multiple", w!"multiples"] ((front.drop 1).dropWhile (·.isM))) ||
+        (word [w!"by"] front && word [w!"divisible"] (front.drop 1)))
+      ofFormula ts (word [w!"modulo", w!"mod"] (is.drop (k + 1))) ++ if behind then [(false, (namesListed ts).getD [])] else []
+    | some i =>
+      if !i.isIn [w!"divides", w!"divide"] then [] else
+      let front := ((is.take k).reverse.dropWhile fun j => j.isIn [w!"does", w!"do", w!"not", w!"both", w!"also"])
+      ((front.takeWhile fun j => j.isM || j.isIn [[44], w!"and", w!"or"]).flatMap fun j => match j with | .mt ts => (namesListed ts).getD [] | _ => []).map fun v => (false, [v])
+    | none => []
+
+/-- A letter that the text calls a real number and a sentence takes for an integer, as a divisor or a modulus: `Let $t>0$ be a real number, and let $x,y$ be real numbers with
+$x\equiv y\pmod t$.`, `Suppose that $a$ divides $b$.` `known`: whether the sentences before call a letter so. A word for a real number is no word for an integer: the
+sentence would say more than it does. (`$x\equiv1\pmod3$` and `$3$ divides $x$` do say that a real number `x` is an integer.) The result says whether it is a congruence. -/
+def realDivisor (known : Codes → Bool) (own : Bool) (whole : Natural.Items) : Option (Bool × Codes) :=
+  -- (what a conclusion says of the letter is no condition: `if $a$ divides $b$, then $a$ is an integer`)
+  let is := whole.take 1 ++ (whole.drop 1).takeWhile fun i => !i.isIn [w!"then"]
+  let reals := calledBy (fun a w => (a == w!"real" || a == w!"rational" || a == w!"irrational") && (w == w!"number" || w == w!"numbers")) is ++ calledIn [82, 81] is
+  let ints := calledBy (fun a w => w == w!"integer" || w == w!"integers" || w == w!"prime" || w == w!"primes" ||
+    ((a == w!"natural" || a == w!"prime" || a == w!"even" || a == w!"odd") && (w == w!"number" || w == w!"numbers"))) is ++ calledIn [90, 78] is
+  -- (letters that the sentence introduces anew: `for every divisor $a$ of $n$`, `Let $a\in A$`)
+  let anew : List Codes := (is.zip (is.drop 1)).flatMap fun (a, b) => match b with
+    | .mt ts => if a.isIn [w!"let", w!"every", w!"each", w!"all", w!"any", w!"some", w!"no", w!"number", w!"numbers", w!"divisor", w!"divisors", w!"multiple", w!"multiples",
+        w!"element", w!"elements", w!"factor", w!"factors"] then (namesListed ts).getD (Natural.introNames ts) else []
+    | _ => []
+  let real (v : Codes) : Bool := !ints.contains v && (reals.contains v || (known v && !anew.contains v))
+  (divisorsIn own whole).findSome? fun (cong, g) => if !g.isEmpty && g.all real then g.head?.map ((cong, ·)) else none
 
 /-- The choices of some of the letters, without the empty one, the larger ones first. -/
 def someOf (vs : List Codes) : List (List Codes) :=
@@ -33632,7 +33765,13 @@ def compileAttempt (useFixed : Bool) (envs : List (Codes × Nat)) (c : CState) (
           fail E.undefined v
         -- (`Suppose that $S$ and $T$ are independent.`, `If $f$ is odd, …`: words that do not say that the letters are numbers)
         let numbers := (after.numbersMade.take (after.numbersMade.length - before.numbersMade.length)).map (·.2) ++ after.lettersMade
-        if let some v := Compile.noNumberByWords (Natural.items part.toks) numbers then fail E.finding (Compile.unsaidText v [])
+        let ownName (v : Codes) : Bool := after.globs.any (fun (g : Glob) => Compile.bareName g.key == v) ||
+          (after.newBinders ++ after.envBinders).any fun (b : BindInfo) => Compile.bareName b.name == v
+        if let some v := (Compile.noNumberByWords (Natural.items part.toks) numbers).orElse fun _ => Compile.noNumberByMean ownName (Natural.items part.toks) numbers then
+          fail E.finding (Compile.unsaidText v [])
+        -- (`Let $a$ and $b$ be real numbers. Suppose that $a$ divides $b$.`: divisors are read of integers)
+        if let some (cong, v) := Compile.realDivisor (Elab.realByText before) (before.nouns.any fun (ws, _) => ws.contains w!"multiple") (Natural.items part.toks) then
+          fail E.stop (Elab.ofIntegersText v cong)
         -- (letters that nothing introduces, in a text about the elements of a type: `Let $R$ be a commutative ring. If $xy=0$, then …`)
         Compile.openLetters s.ctx.sec before cs part.toks (fun _ => Natural.lettersIn (Natural.items asWritten)) (discard (Compile.sentence sc used))
         Compile.oneMeaning ds

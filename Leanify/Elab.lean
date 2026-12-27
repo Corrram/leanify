@@ -5287,7 +5287,13 @@ def partSaysMore (n : Codes) : Clause → Bool
 /-- Whether an assumption may say of the letter `n` more than that it is a real number and how large it is. -/
 def saysMore (n : Codes) (c : Clause) : Bool := (clauseParts 16 c).any (partSaysMore n)
 
-/-- Whether a letter is a real number by the text: what its result, or the sentence itself, says of it is at most how large it is. The condition of a letter
+/-- Whether a condition says of the number `loc 0` that it is a quotient of two integers, or that it is none: `a rational number`, `an irrational number`. -/
+def saysRational : Tm → Bool
+  | .not p => saysRational p
+  | .ex _ (.and _ (.ex _ (.and _ (.and _ (.eq (.loc 2) (.div (.loc 1) (.loc 0))))))) => true
+  | _ => false
+
+/-- Whether a letter is a real number by the text: what its result, or the sentence itself, says of it is at most how large it is, and whether it is rational. The condition of a letter
 stands with its binder, or with the one of a letter after it (`If $p$ is a prime and $a$ is an integer, …`). A letter that only the words themselves introduce
 (`If $a$ is a multiple of $b$, …`) is what they say. -/
 def realByText (st : St) (n : Codes) : Bool :=
@@ -5299,10 +5305,17 @@ def realByText (st : St) (n : Codes) : Bool :=
     ((bs[k]?).any fun (b : BindInfo) => b.ty == .real) && !st.envHyps.any (saysMore n ·.clause) && !st.under.any (saysMore n) &&
       (List.range (k + 1)).all fun (j : Nat) => match (bs[j]?).bind (·.pred) with
         | none => true
-        | some (.lam _ _ p) => (Tm.conjuncts p).all fun c => match c with
+        | some (.lam _ _ p) => (Tm.conjuncts (betaDeep 64 p)).all fun c => match c with
           | .tt | .lt _ _ | .le _ _ | .not (.eq _ _) => true
-          | c => j != k && !namesLoc (1 + (k - j)) c
+          | c => if j == k then saysRational c else !namesLoc (1 + (k - j)) c
         | some _ => j != k
+
+/-- The finding about a letter `v` that the text introduces as a real number, in words that are read of integers, or in a congruence (`cong`). -/
+def ofIntegersText (v : Codes) (cong : Bool := false) : Codes :=
+  let x : Codes := if v == w!"x" then w!"y" else w!"x"
+  w!"$" ++ v ++ w!"$ is introduced as a real number, and multiples, divisors and congruences are read of integers: say that $" ++ v ++
+    w!"$ is an integer, or write the equation (" ++
+    if cong then w!"$x-y=kt$ for some integer $k$, not $x\\equiv y\\pmod t$)" else w!"$" ++ x ++ w!"=k" ++ v ++ w!"$ for some integer $k$)"
 
 /-- `a multiple of $a$`, `divisible by $a$`, `congruent to $x$ modulo $a$` for a letter `a` that the text introduces as a real number: the words are read
 of integers, and nothing says that `a` is one. -/
@@ -5311,10 +5324,7 @@ def integerArgs (p : Phrase) (args : List MT) : M Unit := do
   let st ← get
   for m in args do
     if let .id v := m then
-      if realByText st v then
-        let x : Codes := if v == w!"x" then w!"y" else w!"x"
-        fail E.stop (w!"$" ++ v ++ w!"$ is introduced as a real number, and multiples, divisors and congruences are read of integers: say that $" ++ v ++
-          w!"$ is an integer, or write the equation ($" ++ x ++ w!"=k" ++ v ++ w!"$ for some integer $k$)")
+      if realByText st v then fail E.stop (ofIntegersText v)
 
 /-! ### Words about a set inside another one
 

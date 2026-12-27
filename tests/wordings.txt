@@ -1178,10 +1178,10 @@ Let $x$ be a real number. Then the integer $x$ belongs to $[0,1]$.
 = Let $x$ be a real number. Then $(x\in\mathbb{Z})\land(0\le x\le1)$.
 
 Let $x$ be a real number. Then the integer $x$ divides $6$.
-= Let $x$ be a real number. Then $x$ divides $6$.
+= Let $x$ be a real number. Then the integer $x$ is a divisor of $6$.
 
 Let $x$ be a real number. Then the even number $x$ divides $6$.
-~ Let $x$ be a real number. Then $x$ divides $6$.
+~ Let $x$ be a real number. Then the integer $x$ is a divisor of $6$.
 
 Let $x$ be a real number. Then $x-1$ is less than the integer $x$.
 = Let $x$ be a real number. Then $(x\in\mathbb{Z})\land(x-1<x)$.
@@ -7534,6 +7534,91 @@ Let $a$ and $b$ be integers with $a\ne b$. Suppose that $a$ and $b$ are consecut
 
 \begin{definition}Two integers $a$ and $b$ are called \emph{consecutive} if $|a-b|=1$.\end{definition} \begin{lemma}Let $a$ and $b$ be integers. Suppose that $a$ and $b$ are consecutive. Then $a\ne b$.\end{lemma}
 ~ \begin{definition}Two integers $a$ and $b$ are called \emph{consecutive} if $|a-b|=1$.\end{definition} \begin{lemma}Let $a$ and $b$ be integers. Suppose that $b=a+1$. Then $a\ne b$.\end{lemma}
+
+# What `whose` is about: the object of the noun, not a letter that belongs to the noun
+
+Let $n$ be a positive integer. Let $m$ be a divisor of $n$ whose square is greater than $10$. Then $m>3$.
+= Let $n$ be a positive integer. Let $m$ be a divisor of $n$. Suppose that the square of $m$ is greater than $10$. Then $m>3$.
+
+Let $n$ be a positive integer. If $m$ is a divisor of $n$ whose square is greater than $10$, then $m>3$.
+= Let $n$ be a positive integer. Let $m$ be a divisor of $n$. Suppose that the square of $m$ is greater than $10$. Then $m>3$.
+
+Let $m$ be an integer greater than $2$ whose square is even. Then $m$ is even.
+= Let $m$ be an integer greater than $2$. Suppose that the square of $m$ is even. Then $m$ is even.
+
+Let $a$ and $b$ be integers whose square is greater than $10$. Then $a^2>10$.
+! not the words after it
+
+Let $n$ be a positive integer. If $m$ is the unique divisor of $n$ whose square is greater than $10$, then $m\ge1$.
+! its form is read
+
+#vocab structures
+
+Let $G$ be a finite group. Let $H$ be a subgroup of $G$ whose order is $4$. Then $|H|=4$.
+= Let $G$ be a finite group. Let $H$ be a subgroup of $G$. Suppose that the order of $H$ is $4$. Then $|H|=4$.
+
+Let $G$ be a finite group. Suppose that $H$ is a subgroup of $G$ whose order is $4$. Then $|H|=4$.
+= Let $G$ be a finite group. Let $H$ be a subgroup of $G$. Suppose that the order of $H$ is $4$. Then $|H|=4$.
+
+Let $G$ be a finite group. Let $x$ be an element of $G$ whose order is $4$. Then $x^4=1$.
+= Let $G$ be a finite group. Let $x$ be an element of $G$. Suppose that the order of $x$ is $4$. Then $x^4=1$.
+
+Let $H$ be a subgroup of a finite group $G$ whose order is $4$. Then $|H|=4$.
+! can be about the subgroup or about the group
+
+# Divisors and moduli that the text calls real numbers
+
+Let $t>0$ be a real number, and let $x,y$ be real numbers with $x\equiv y\pmod t$. Then $x$ is an integer.
+! $t$ is introduced as a real number
+
+Let $x$ and $y$ be real numbers. Suppose that $x\equiv y\pmod3$. Then $x$ is an integer.
+! or write the equation ($x-y=kt$ for some integer $k$
+
+Let $a$ and $b$ be real numbers. Suppose that $a$ divides $b$. Then $a$ is an integer.
+! $a$ is introduced as a real number
+
+Let $a$ and $b$ be real numbers. If $a\mid b$, then $a$ is an integer.
+! $a$ is introduced as a real number
+
+For all real numbers $a$ and $b$, if $a$ divides $b$, then $a$ is an integer.
+! $a$ is introduced as a real number
+
+For every real number $a>0$ and every multiple $x$ of $a$, $x$ is an integer.
+! $a$ is introduced as a real number
+
+Let $\alpha$ be an irrational number. Suppose that $x$ is a multiple of $\alpha$. Then $x$ is an integer.
+! $\alpha$ is introduced as a real number
+
+Let $x$ be a real number. Suppose that $x\equiv1\pmod3$. Then $x$ is an integer.
+= Let $x$ be a real number. Suppose that $x$ is an integer and $x\equiv1\pmod3$. Then $x$ is an integer.
+
+Let $x$ be a real number. Suppose that $3$ divides $x$. Then $x$ is an integer.
+= Let $x$ be a real number. Suppose that $3\mid x$. Then $x$ is an integer.
+
+Let $a$ and $b$ be real numbers. Suppose that $a$ and $b$ are integers and $a$ divides $b$. Then $a\mid b^2$.
+= Let $a$ and $b$ be real numbers. Suppose that $a\in\mathbb{Z}$, $b\in\mathbb{Z}$ and $a\mid b$. Then $a\mid b^2$.
+
+# Words about random variables say of no letter that it is a number
+
+Suppose that $X_1$ and $X_2$ are independent. Then $X_1\le X_2$ or $X_2\le X_1$.
+! say what kind of object $X_1$ is
+
+Suppose that $\tilde X$ and $\tilde Y$ are independent. Then $\tilde X\le\tilde Y$ or $\tilde Y\le\tilde X$.
+! say what kind of object
+
+Suppose that $X_1,X_2$ are identically distributed. Then $X_1=X_2$.
+! say what kind of object $X_1$ is
+
+Suppose that $\mathbb{E}[X_1]=0$. Then $X_1\le1$ or $X_1>1$.
+! say what kind of object $X_1$ is
+
+Suppose that $x_1$ and $x_2$ are positive. Then $x_1+x_2>0$.
+= Suppose that $x_1>0$ and $x_2>0$. Then $x_1+x_2>0$.
+
+#vocab randomvariables
+
+Let $X$ and $Y$ be integrable random variables. Suppose that $X$ and $Y$ are independent. Then $\mathbb{E}[XY]=\mathbb{E}[X]\mathbb{E}[Y]$.
+= Let $X$ and $Y$ be independent integrable random variables. Then $\mathbb{E}[XY]=\mathbb{E}[X]\mathbb{E}[Y]$.
 
 # The conditions behind the object of a definition are its domain
 
