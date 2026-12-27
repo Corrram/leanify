@@ -7077,6 +7077,17 @@ For all $x$, $2x$ is a multiple of $x$.
 Let $f\colon[0,\infty)\to\mathbb{R}$ be a function. Let $m(t)=f(t)+1$ for $t\ge0$. Then $m(t)\ge f(t)$ for all $t$.
 = Let $f\colon[0,\infty)\to\mathbb{R}$ be a function. Let $m(t)=f(t)+1$ for $t\ge0$. Then $m(t)\ge f(t)$ for all $t\ge0$.
 
+# A pair of letters in another alphabet is a pair or an interval
+
+Let $D(\mathcal{C},\eta)=(\mathcal{C},\eta)$. Then $1=1$.
+! can be a pair or the open interval
+
+Let $D(\mathcal{A},\mathcal{B})=(\mathcal{B},\mathcal{A})$. Then $1=1$.
+! can be a pair or the open interval
+
+For $r>0$, let $D_r(\mathcal{C},\eta)=(\mathcal{C},r\eta)$. Then $1=1$.
+! can be a pair or the open interval
+
 # An implication behind a list, a range behind the second of two statements, and `with` between two statements
 
 Let $x$ and $y$ be real numbers. Then $x>0$, $y>0$ implies $xy>0$.
