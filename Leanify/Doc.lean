@@ -16649,6 +16649,7 @@ give the letter a first and a last value. An index of infinite sequences is a na
 def rangedBinders (nat : Bool) (sc : Scope) (bs : List BindInfo) (alone named : List Codes) (conds says fs : List MT) : M (List BindInfo) := do
   let all := bs.map (·.name)
   let names := alone ++ named
+  let conds := conds.map (MT.withNames names)
   let before : List BindInfo := (sc.map fun (n, t) => (⟨n, t, none⟩ : BindInfo)).reverse
   let mut out := bs
   for (b, j) in bs.zipIdx do
@@ -21370,8 +21371,13 @@ def oldAndNew (c : SentCtx) (b : Bind) (before : List Bind := []) : M (Option (L
 def chainBind (sc : Scope) (b : Bind) : M Bind := do
   let one (beside : Scope) (b : Bind) : M Bind := do
     let .every [v] d := b | pure b
-    let (.ival (.id x) (.id y) lo hi, true) := Math.aloneOf d | pure b
-    let φ : MT := .chain (.id x) [(if lo then .lt else .le, .id v), (if hi then .lt else .le, .id y)]
+    let (d, true) := Math.aloneOf d | pure b
+    let some (a, z, lo, hi) := (match d with
+      | .ival a z lo hi => some (a, z, lo, hi)
+      | .interval a z => some (a, z, false, false)
+      | _ => none) | pure b
+    let (some x, some y) := (Elab.symKey a, Elab.symKey z) | pure b
+    let φ : MT := .chain a [(if lo then .lt else .le, .id v), (if hi then .lt else .le, z)]
     let new ← newLetters (beside.filter (·.1 != v) ++ sc) φ
     pure (if x != y && new.contains x && new.contains y && new.contains v then .ifCond φ else b)
   match b with
@@ -22044,13 +22050,16 @@ every value of it, if it is an equivalence or an implication whose sides name th
 def claimSentenceHere (c : SentCtx) (topic : Topic) (binds : List Bind) (cls : List CClause) : M (List Nat) := do
   let cls := cls.map fun (cl : CClause) => { cl with clause := chainsOut 32 cl.clause }
   let st0 ← get
-  let (binds, cls) ← claimsOnRanges (scopeOf st0.envBinders ++ scopeOf (st0.fixedAt c.ctx.sec)) binds cls
+  let outer := scopeOf st0.envBinders ++ scopeOf (st0.fixedAt c.ctx.sec)
+  -- (`For all $x<y<z$, …`)
+  let binds ← binds.mapM (chainBind outer)
+  let cls ← cls.mapM fun (cl : CClause) => do pure { cl with binds := ← cl.binds.mapM (chainBind (binds.flatMap scopeOfBind ++ outer)) }
+  let (binds, cls) ← claimsOnRanges outer binds cls
   -- (the phrases in front of the claims: `for all integers $m<n$` introduces the letters that are not in force)
   let plurals (sc : Scope) (bs : List Bind) : M (List Bind) := do
     let mut out : List Bind := []
     for b in bs do out := out ++ [(← pluralIn true (out.flatMap scopeOfBind ++ sc) none b).2]
     pure out
-  let outer := scopeOf st0.envBinders ++ scopeOf (st0.fixedAt c.ctx.sec)
   let binds ← plurals outer binds
   let cls ← cls.mapM fun (cl : CClause) => do pure { cl with binds := ← plurals (binds.flatMap scopeOfBind ++ outer) cl.binds }
   -- (`Suppose that $n$ has a divisor $d$. If $d>1$, then $n>1$.`)
@@ -22076,6 +22085,9 @@ def claimSentenceHere (c : SentCtx) (topic : Topic) (binds : List Bind) (cls : L
   let binds ← apart [] binds
   let cls ← cls.mapM fun (cl : CClause) => do pure { cl with binds := ← apart binds cl.binds }
   let sc : Scope := (binds ++ cls.flatMap (·.binds)).flatMap scopeOfBind ++ scopeOf st0.envBinders ++ scopeOf (st0.fixedAt c.ctx.sec)
+  -- (the letters that another part of the sentence introduces before its first claim, `For every integer $k>3$, no integer $k>m$ …`)
+  let mine : List Codes := if st0.claims.any (·.sent == c.idx) then [] else
+    (st0.opened.filter fun o => o.env == st0.curEnv && o.sent == c.idx).map (·.name)
   for cl in cls do
     let bs := binds ++ cl.binds
     let conds := bs.flatMap fun b => match b with
@@ -22084,7 +22096,7 @@ def claimSentenceHere (c : SentCtx) (topic : Topic) (binds : List Bind) (cls : L
       | _ => []
     lettersInside (bs.flatMap (fun b => (lettersOfBind b).map (·, Ty.fn .real .real)) ++ scopeOf st0.envBinders ++ scopeOf (st0.fixedAt c.ctx.sec))
       conds [cl.clause] isResult
-    onceInClause cl.clause (bs.flatMap lettersOfBind)
+    onceInClause cl.clause (mine ++ bs.flatMap lettersOfBind)
     -- (`If $f(x)=x^2$, then $f$ is convex.`)
     let own : Scope := (bs.flatMap (eachBind 8)).flatMap fun b => match b with | .ifCond _ => [] | b => scopeOfBind b
     openArgument (own ++ scopeOf st0.envBinders ++ scopeOf (st0.fixedAt c.ctx.sec)) (([], conds, [cl.clause]) :: conditionals 16 [] cl.clause)
@@ -22815,6 +22827,10 @@ def supposeIn (c : SentCtx) (hyps : List Clause) (additive caseLike contra : Boo
     let mut cond : Option Bind := match h with
       | .fact φ => if newVars (.ifCond φ) then some (.ifCond φ) else none
       | _ => none
+    -- (`Suppose that $i<5$ and $x_i=0$.`: no real number lies beside the imaginary unit, and this `i` is an index)
+    if let (none, false, .fact φ) := (cond, contra, h) then
+      if let some (v, d) := Math.boundOf φ then
+        if v == [105] && !inForce.contains v && (← Elab.lookupGlob v).isNone then cond := some (.every [v] (Math.alone d))
     -- (`Assume $a,b\in\mathbb{R}$ and $a<b$.`: the first statement introduces the letters)
     if isResult && !contra then if let some (vs, d) := lettersInOneSet h then
       if ← vs.allM fun v => do pure (!inForce.contains v && (← Elab.lookupGlob v).isNone && (termNamed stN false v).isNone) then cond := some (.every vs d)
@@ -23560,8 +23576,25 @@ def sentence (c : SentCtx) (s : Sent) : M (List Nat × List Nat) := do
     let st ← get
     let known := c.ctx.kind != .text && st.envBinders.any (·.name == v) && st.opened.any fun o => o.env == st.curEnv && o.sent != c.idx && o.name == v &&
       o.how == .byLet && !usedSince st c.idx o
-    let (d1, c1) ← if known then pure ([], []) else assumeIn c [.every [v] dom] []
-    let (d2, c2) ← supposeIn c [hyp] false false false none
+    let uses := clauseUses 16 hyp
+    -- (`Let $j<5$ be such that $x_j=0$.`: an index letter with a bound, of which the terms say more)
+    let bounded : Option (Bind × List Clause) := match hyp with
+      | .both (.fact φ :: rest) => (match Math.boundOf φ with
+        | some (w, d) => if w == v && Math.isIndexLetter v && !rest.isEmpty && !known then some (.every [v] (Math.alone d), rest) else none
+        | none => none)
+      | _ => none
+    let more : Bool ← match bounded with
+      | some (b, _) => tryCatch (do
+          let bs ← bindersInfos [b] st.envBinders
+          let bs' ← rangedOf false (scopeOf st.envBinders) bs [b] [] uses
+          pure (bs' != bs)) fun _ => pure false
+      | none => pure false
+    set st
+    let (dom, hyps) : Bind × List Clause := match more, bounded with
+      | true, some (b, rest) => (b, rest)
+      | _, _ => (.every [v] dom, [hyp])
+    let (d1, c1) ← if known then pure ([], []) else assumeIn c [dom] [] uses
+    let (d2, c2) ← supposeIn c hyps false false false none
     let (d3, c3) ← if defs.isEmpty then pure ([], []) else assumeIn c [] defs
     pure (d1 ++ d2 ++ d3, c1 ++ c2 ++ c3)
   | .assume b => letIn c [b] []
