@@ -371,21 +371,22 @@ where
     | .group b => text b
     | .command c as => c ++ String.join (as.map fun a => "{" ++ text (flatParts a) ++ "}")
 
-/-- The letters that stand in the places of the name `n` where it looks as the name `g`: `x` for `#^{\ast}` and `x^*`, `s` for `#1^{#2}` and `s^2`. -/
-partial def lettersAt (n g : List NamePart) : Option (List String) :=
-  let letter (p : NamePart) : Option (List String) := match p with
+/-- What stands in the places of the name `n` where it looks as the name `g`: `x` for `#^{\ast}` and `x^*`, `s` and `2` for `#1^{#2}` and `s^2`,
+`\tau` for `\hat{#}` and `\hat\tau`. -/
+partial def signsAt (n g : List NamePart) : Option (List String) :=
+  let digits (p : NamePart) : String := match p with | .sign s => if s.toList.all Char.isDigit then s else "" | _ => ""
+  let sign (p : NamePart) : Option (List String) := match p with
     | .place _ => some []
-    | .sign s => if s.toList.all Char.isDigit then some [] else if s.length == 1 && s.toList.all Char.isAlpha then some [s] else none
+    | .sign s => if s.toList.getLast?.any Char.isAlphanum then some [s] else none
     | _ => none
   match flatParts n, flatParts g with
   | [], [] => some []
-  -- (a numeral has several digits)
-  | [.place _], g => if !g.isEmpty && g.all (letter · == some []) then some [] else match g with | [p] => letter p | _ => none
-  | .place _ :: n, p :: g => do some ((← letter p) ++ (← lettersAt n g))
-  | .sign s :: n, .sign t :: g => if s == t then lettersAt n g else none
-  | .script m _ a :: n, .script m' _ b :: g => if m == m' then do some ((← lettersAt a b) ++ (← lettersAt n g)) else none
+  | [.place _], p :: g => if g.isEmpty then sign p else if (p :: g).all (digits · != "") then some [String.join ((p :: g).map digits)] else none
+  | .place _ :: n, p :: g => do some ((← sign p) ++ (← signsAt n g))
+  | .sign s :: n, .sign t :: g => if s == t then signsAt n g else none
+  | .script m _ a :: n, .script m' _ b :: g => if m == m' then do some ((← signsAt a b) ++ (← signsAt n g)) else none
   | .command c as :: n, .command c' bs :: g => if c == c' && as.length == bs.length then do
-      some ((← (as.zip bs).mapM fun (a, b) => lettersAt a b).flatten ++ (← lettersAt n g)) else none
+      some ((← (as.zip bs).mapM fun (a, b) => signsAt a b).flatten ++ (← signsAt n g)) else none
   | _, _ => none
 
 /-- The types of the arguments of a function. -/
@@ -1312,25 +1313,36 @@ def leanTex (n : String) : String :=
 /-- The reading of a term. Its variables have the letters that stand in no name of a definition or constant of the term (`y` for `Let $x=1$.`),
 so that a letter stands for one thing; and none of them makes the name of a definition with a mark of the term: where the article defines `x^*`
 and `s^2`, the conjugate `#^*` is not that of an `x`, and a square not that of an `s`. Two notions do not share a name: a constant of the
-vocabulary with the name of a definition of the article, and the second of two definitions with one name, has its Lean name. (A notion that
-the article declares has none.) -/
+vocabulary with the name of a definition of the article, the second of two definitions with one name, and a notion that makes the name of a
+definition with what it stands at (`#^*` at `q`, where the article defines `q^*`) have their Lean names. (A notion that the article declares
+has none.) -/
 def Tm.tex (cs gs : PrintNames) (ls : List String) (t : Tm) : String :=
   let t := t.plain
   let globs := t.globs.eraseDups
   let uses := t.constUses.eraseDups
   let consts := (uses.map (·.1)).eraseDups
-  let twice := globs.filter fun i => globs.any fun j => j < i && gs.name j == gs.name i
-  let taken := consts.filter fun i =>
-    gs.keys.contains (nameKey (cs.name i)) && !(cs.lean i).isEmpty && !(cs.lean i).startsWith "@"
+  let made (n : String) : List (List String) :=
+    let n := nameParts n
+    if n.all fun p => match p with | .place _ => true | _ => false then [] else (gs.parts.filterMap (signsAt n)).filter (!·.isEmpty)
+  let clash (n : String) (is : Tm → Bool) : Bool := (made n).any fun l => t.anyPart fun s =>
+    let (f, as) := s.spine
+    is f && l.all fun x => as.any fun a => x == match a.spine.1 with
+      | .glob i | .globAt i _ => gs.name i
+      | .const i | .constAt i _ => cs.name i
+      | .num n | .numAt n _ => toString n
+      | _ => ""
+  let twice := globs.filter fun i => (globs.any fun j => j < i && gs.name j == gs.name i) ||
+    clash (gs.name i) fun f => match f with | .glob j | .globAt j _ => j == i | _ => false
+  let taken := consts.filter fun i => !(cs.lean i).isEmpty && !(cs.lean i).startsWith "@" && (gs.keys.contains (nameKey (cs.name i)) ||
+    clash (cs.name i) fun f => match f with | .const j | .constAt j _ => j == i | _ => false)
   let rename (N : PrintNames) (is : List Nat) : PrintNames :=
     if is.isEmpty then N else { N with name := fun i => if is.contains i then leanTex (N.lean i) else N.name i }
   let several := consts.filter fun i => (uses.filter (·.1 == i)).length > 1
   let cs := { rename cs taken with several }
   let types := t.bindsType
-  let names := (globs.map gs.name ++ consts.map cs.name).map nameParts
-  let marks := ((if t.hasPower then [nameParts "#1^{#2}"] else []) ++ names).filter (·.any fun p => match p with | .place _ => false | _ => true)
-  let formed := marks.flatMap fun n => gs.parts.flatMap fun g => (lettersAt n g).getD []
-  let letters := (names.flatMap nameLetters ++ formed ++ (if types then [] else gs.letters)).eraseDups
+  let names := globs.map gs.name ++ consts.map cs.name
+  let formed := ((if t.hasPower then ["#1^{#2}"] else []) ++ names).flatMap made |>.filter (·.all fun x => !x.startsWith "\\" || names.contains x)
+  let letters := (names.flatMap (nameLetters ∘ nameParts) ++ formed.flatten ++ (if types then [] else gs.letters)).eraseDups
   let free (v : String) : Bool := !letters.contains v && !(types && letters.contains (typeName v))
   let gs := { rename gs twice with
     vars := varNames.filter free, more := (["v", "u", "r", "h"].find? (!letters.contains ·)).getD "v" }
