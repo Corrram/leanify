@@ -486,6 +486,17 @@ structure OwnMeaning where
   said : Codes
   deriving Inhabited, Repr, Lean.ToExpr
 
+/-- The letters in force that the sentence which is read binds anew, `c` of `For all real numbers $a$ and $c$, …` after `Let $c>0$.`: those that it names beside
+the phrase that introduces them, and those that stand in this phrase alone (`For every integer $k\ge5$ we have $u\ge10$.`). `outer`: how many variables of a scope
+were in force before the sentence. They are the outermost ones. `aside`: the letters of the running text that are not in force while the sentence is read, because
+the result has introduced them itself. -/
+structure Again where
+  letters : List Codes := []
+  idle : List Codes := []
+  outer : Nat := 0
+  aside : List Codes := []
+  deriving Inhabited, Repr, Lean.ToExpr
+
 /-- The letter of an object of which a sentence says that there is one, `c` of `There is a real number $c>0$ with $c^2=2$.`, with the environment and the items
 of that sentence, and whether it is read. The letter holds in that sentence alone. -/
 structure Existing where
@@ -598,6 +609,11 @@ structure St where
   standing : List Codes := []
   /-- The number of definitions before the sentence that is read. -/
   defsBefore : Nat := 0
+  /-- The letters in force that this sentence binds anew: a definition that was made with one of them is not about the new letter (`Elab.notHidden`). -/
+  again : Again := {}
+  /-- The letters at which a result or a proof takes the definitions of the text, with its environment, although it binds them itself: they stand in the phrase
+  alone that introduces them (`Again.idle`), which would say nothing otherwise. -/
+  takenAt : List (Nat × Codes) := []
   /-- The letters in force that words without a noun do not introduce anew (`Compile.keptLetters`). -/
   kept : List Codes := []
   /-- The letters of the running text that a sentence of a result or proof has bound itself (`There is a real number $x$ with …`), with the environment:
@@ -933,6 +949,9 @@ adjective of maps that is meant on a domain (`homomorphism`, `injective`) is abo
   /-- The letters that ended with another one, with which they were described, and which a later sentence introduces anew: the environment, the letter and the
   other one. -/
   dropped : List (Nat × Codes × Codes) := []
+  /-- The letters that one phrase has introduced together, with a condition on both that is written with the second one: `a` and `b` of `Let $a$ and $b$ be real numbers with $a<b$.`, each pair with its
+  environment (that of all sections for the running text). A `Let` that introduces `b` anew leaves nothing of this condition to the `a`: they end together. -/
+  tied : List (Nat × Codes × Codes) := []
   /-- The letters of which the running text assumes something in a sentence that is not read, with the environment of the text. -/
   assumedOf : List (Nat × Codes) := []
   /-- The items of lists that the current sentence is in, the innermost first, each with what held in front of it. -/
@@ -2109,12 +2128,55 @@ def productHead (sc : Scope) : Nat → MT → M Bool
 /-- Shift free local indices `≥ c` by `k`. -/
 abbrev shift := Tm.shift
 
+/-- Whether the name `key` of a symbol shows the letter `n`, as `\delta_n` and `C_{r,n}` do. -/
+def keyShows (key n : Codes) : Bool :=
+  let behind := key.dropWhile fun c => c != 95 && c != 94
+  let isLetter (c : Nat) : Bool := (97 ≤ c && c ≤ 122) || (65 ≤ c && c ≤ 90) || c == 92
+  let rec words : List Nat → Codes → List Codes
+    | [], w => [w]
+    | c :: cs, w => if isLetter c then words cs (w ++ [c]) else w :: words cs []
+  (words behind []).contains n
+
+/-- The name of a definition of the article in a message: a word (`small`), or a symbol (`$N$`). -/
+def saidName (st : St) (i : Nat) : Codes :=
+  match ((st.notions ++ st.nouns ++ st.preds ++ st.prefixed).find? (·.2 == i)).map (·.1) with
+  | some ws => [96] ++ (ws.intersperse [32]).flatten ++ [96]
+  | none => match st.verbs.find? (·.2.2 == i) with
+    | some (ws, _) => [96] ++ (ws.intersperse [32]).flatten ++ [96]
+    | none => [36] ++ ((st.globs[i]?).map (·.key)).getD [] ++ [36]
+
+/-- The finding about the symbol or the word `name`, which was defined with a letter `n` that the sentence binds anew. -/
+def hiddenSaid (name n : Codes) : Codes :=
+  w!"the sentence binds $" ++ n ++ w!"$ again, and " ++ name ++ w!" was defined with the earlier $" ++ n ++ w!"$: use another letter for the new one"
+
+/-- Whether a finding is `hiddenSaid`. -/
+def isHiddenSaid (said : Codes) : Bool := w!"the sentence binds $".isPrefixOf said
+
+/-- The definition `i` takes its letter `n` from the place `j` of the scope: `N` of `Put $N=2n$.`, and `small` of `We call a real number $x$ \emph{small} if $x<c$.`
+It was made with the letter in force there, and is not about another one that the sentence binds (`For all positive integers $m$ and $n$ we have $mn<N$.`, `For
+all real numbers $a$ and $c$, if $a$ is small, then $a<c$.`), or that an earlier claim of the result has bound. The name of a symbol may show the letter
+(`\delta_n`), and a letter that the sentence only introduces is the one of the definition (`For every integer $n\ge5$ we have $N\ge10$.`). -/
+def notHidden (sc : Scope) (i : Nat) (n : Codes) (j : Nat) : M Unit := do
+  let st ← get
+  if st.defsBefore ≤ i || st.takenAt.any (fun (e, v) => v == n && st.holdsIn (some e)) || ((st.globs[i]?).any fun g => keyShows g.key n) then return
+  let ofResult : Bool := (st.locals.lookup i).isSome
+  let ofText : Bool := st.textLetters.contains n || st.again.aside.contains n
+  let anew : Bool := st.again.outer + j < sc.length
+  if anew && st.again.letters.contains n && (if ofResult then st.standing.contains n else ofText) then
+    fail E.final (hiddenSaid (saidName st i) n)
+  if ofResult || !ofText then return
+  if anew && st.again.idle.contains n then modify fun st => { st with takenAt := (st.curEnv, n) :: st.takenAt }
+  else if !st.again.letters.contains n && !st.again.idle.contains n && !st.ofText.contains n && st.openBinders.any (·.name == n) then
+    fail E.final (w!"an earlier sentence binds $" ++ n ++ w!"$ again, and " ++ saidName st i ++ w!" was defined with the $" ++ n ++ w!"$ of the text: use another letter for the new one")
+
 /-- The implicit parameters of definition `i`, as locals of the scope. -/
 def implicitArgs (sc : Scope) (i : Nat) : M (List (Tm × Ty)) := do
   match (← get).implicits.lookup i with
-  | some ns => ns.mapM fun n =>
+  | some ns => ns.mapM fun n => do
     match lookupLocal sc n with
-    | some (j, t) => pure (.loc j, t)
+    | some (j, t) => do
+      notHidden sc i n j
+      pure (.loc j, t)
     | none => fail E.free n
   | none => pure []
 
@@ -4135,8 +4197,29 @@ def amongNumerals (tm : MT → M (Tm × Ty)) (x dom : MT) : M (Option MT) := do
   let is (e : MT) : MT := .chain x [(.eq, e)]
   pure (some (es.foldl (fun acc e => .lor acc (is e)) (is e)))
 
-/-- What the text says of a formula for a subset of a ring: `ideal`, by the noun of its letter or as a sum, a product or an intersection of ideals, or
-the noun of another part that the operations keep. -/
+/-- What a condition in force says of the subset `n` of a ring, as `St.ringParts`: `Suppose that $A$ is an ideal of $R$.`, `If $A$ and $B$ are prime ideals, then …`. -/
+def assumedPart (st : St) (n : Codes) : Option Codes :=
+  let rec noun : List Chunk → Option Codes
+    | .w w :: r =>
+      if [w!"subring", w!"subrings", w!"subfield", w!"subfields"].contains w then some w!"subring" else
+      if w != w!"ideal" && w != w!"ideals" then (if [w!"of", w!"in", w!"with"].contains w then none else noun r) else
+      match r with
+      | [] => some w!"ideal"
+      | .w _ :: .m ts :: _ =>
+        if ((Math.parseFormula ts).bind symKey).any fun k => st.tyVars.any (·.1 == k) then some w!"ideal" else some w!"ideal of a subset"
+      | _ => some w!"ideal of a subset"
+    | _ => none
+  let rec says : Nat → Clause → Option Codes
+    | 0, _ => none
+    | f + 1, c => match c with
+      | .both cs => cs.findSome? (says f)
+      | .firstOf p q => (says f p).orElse fun _ => says f q
+      | .isA m np false => if symKey m == some n then noun np else none
+      | _ => none
+  (st.under ++ st.envHyps.map (·.clause)).findSome? (says 8)
+
+/-- What the text says of a formula for a subset of a ring: `ideal`, by the noun of its letter, by a condition on it or as a sum, a product or an
+intersection of ideals, or the noun of another part that the operations keep. -/
 def ringPart (st : St) : Nat → MT → Option Codes
   | 0, _ => none
   | f + 1, m =>
@@ -4147,13 +4230,15 @@ def ringPart (st : St) : Nat → MT → Option Codes
     | .app (.id p) [x] => if p == w!"@paren" then ringPart st f x else none
     | .add x y | .mul x y => both x y
     | .app (.id p) [x, y] => if p == w!"\\cap" then both x y else none
-    | m => (symKey m).bind fun n => (st.ringParts.find? fun (e, k, _) => k == n && (e == st.curEnv || st.curProved == some e)).map (·.2.2)
+    | m => (symKey m).bind fun n =>
+      let noted := (st.ringParts.find? fun (e, k, _) => k == n && (e == st.curEnv || st.curProved == some e)).map (·.2.2)
+      if noted == some w!"ideal" then noted else (assumedPart st n).orElse fun _ => noted
 
 /-- `IJ` of two ideals `a` and `b`, written `x` and `y`: the ideal that the products generate, in the words of the vocabulary. `none`: of two sets, the set of
 the products. -/
 def idealProduct (x y : MT) (a b : Tm × Ty) : M (Option (Tm × Ty)) := do
   let st ← get
-  if st.ringParts.isEmpty then return none
+  if st.ringParts.isEmpty && st.under.isEmpty && st.envHyps.isEmpty then return none
   let .fn e .prop := a.2 | return none
   if (← method e .add).isNone then return none
   let sets : Codes := w!"$\\{ab : a\\in I,\\ b\\in J\\}$ is the set of the products of an element of $I$ and one of $J$"
@@ -5544,9 +5629,10 @@ def realByText (st : St) (n : Codes) : Bool :=
 /-- The finding about a letter `v` that the text introduces as a real number, in words that are read of integers, or in a congruence (`cong`). -/
 def ofIntegersText (v : Codes) (cong : Bool := false) : Codes :=
   let x : Codes := if v == w!"x" then w!"y" else w!"x"
+  let k : Codes := if v == w!"k" then w!"m" else w!"k"
   w!"$" ++ v ++ w!"$ is introduced as a real number, and multiples, divisors and congruences are read of integers: say that $" ++ v ++
     w!"$ is an integer, or write the equation (" ++
-    if cong then w!"$x-y=kt$ for some integer $k$, not $x\\equiv y\\pmod t$)" else w!"$" ++ x ++ w!"=k" ++ v ++ w!"$ for some integer $k$)"
+    if cong then w!"$x-y=kt$ for some integer $k$, not $x\\equiv y\\pmod t$)" else w!"$" ++ x ++ w!"=" ++ k ++ v ++ w!"$ for some integer $" ++ k ++ w!"$)"
 
 /-- `a multiple of $a$`, `divisible by $a$`, `congruent to $x$ modulo $a$` for a letter `a` that the text introduces as a real number: the words are read
 of integers, and nothing says that `a` is one. -/
@@ -11101,7 +11187,9 @@ where
                   if n == x then
                     let (v, vt) ← term g sc none i
                     args := args ++ [(← coerce v vt t, t)]
-                  else args := args ++ [(.loc k, t)]
+                  else
+                    notHidden sc j n k
+                    args := args ++ [(.loc k, t)]
                 | none => fail E.free n
               return ← applyAllD (.glob j) gl.ty gl.doms args
         let isLetter : Bool := (lookupLocal sc key).isSome

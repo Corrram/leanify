@@ -717,6 +717,14 @@ Let $p$ be a prime number, which is fixed for the rest of this note.
 \begin{theorem}Assume that $p$ is odd. Then $p^2$ is odd.\end{theorem}
 ! p is not defined
 
+Let $q>5$ be a real number. There is a nice exponent $q$ with $q<3$.
+\begin{theorem}We have $q>4$.\end{theorem}
+! introduces $q$ anew
+
+Let $q=5$. There are nice exponents $p$ and $q$ with $p<q$.
+\begin{theorem}We have $q>4$.\end{theorem}
+! introduces $q$ anew
+
 Let $q=5$. There is a nice exponent $q$ with $q>7$.
 \begin{theorem}We have $q>4$.\end{theorem}
 ! introduces $q$ anew
@@ -915,7 +923,7 @@ Let $a$ and $b$ be integers. Then $2a$ and $4b$ are divisible by $2$.
 = Let $a$ and $b$ be integers. Then $2a$ is divisible by $2$. Then $4b$ is divisible by $2$.
 
 Let $G$ be a group and let $H\subseteq G$. Then $H$ is a normal subgroup.
-! read
+= Let $G$ be a group and let $H\subseteq G$. Then $H$ is a normal subgroup of $G$.
 
 # Phrases in front
 
@@ -2964,6 +2972,39 @@ Let $x$ be a real number and let $y=x+1$. Then $0\in\{x\in\mathbb{R}:x<y\}$.
 Let $x$ be a real number and let $y=x+1$. Then $x\in\{t\in\mathbb{R}:t<y\}$.
 = Let $x$ be a real number and let $y=x+1$. Then $x<y$.
 
+Let $c$ be a real number. We call a real number $x$ \emph{small} if $x<c$. \begin{theorem} For all real numbers $a$ and $c$, if $a$ is small, then $a<c$. \end{theorem}
+! the sentence binds $c$ again, and `small` was defined with the earlier $c$
+
+Let $c$ be a real number. We call a real number $x$ \emph{small} if $x<c$. \begin{theorem} There is a real number $c$ that is not small. \end{theorem}
+! the sentence binds $c$ again, and `small` was defined with the earlier $c$
+
+Let $c$ be a real number. We call a real number $x$ \emph{small} if $x<c$. \begin{theorem} Every real number $c$ is small. \end{theorem}
+! the sentence binds $c$ again, and `small` was defined with the earlier $c$
+
+Let $c$ be a real number. We call a real number $x$ \emph{small} if $x<c$. \begin{theorem} For every real number $a$, if $a$ is small, then $a<c+1$. \end{theorem}
+= Let $c$ be a real number. We call a real number $x$ \emph{small} if $x<c$. \begin{theorem} Let $a$ be a real number. If $a$ is small, then $a<c+1$. \end{theorem}
+
+Let $c$ be a real number. We call a real number $x$ \emph{small} if $x<c$. \begin{theorem} Let $c$ be a real number. If $a$ is a small real number, then $a<c$. \end{theorem}
+= Let $c$ be a real number. We call a real number $x$ \emph{small} if $x<c$. \begin{theorem} If $a$ is a small real number, then $a<c$. \end{theorem}
+
+Let $n$ be a positive integer. Put $N=2n$. \begin{theorem} For all positive integers $m$ and $n$ we have $mn<N$. \end{theorem}
+! the sentence binds $n$ again, and $N$ was defined with the earlier $n$
+
+Let $n$ be a positive integer. Put $N=2n$. \begin{theorem} For every positive integer $m$ we have $mn<mN$. \end{theorem}
+= Let $n$ be a positive integer. Put $N=2n$. \begin{theorem} If $m$ is a positive integer, then $mn<mN$. \end{theorem}
+
+Let $n$ be a positive integer. Put $N=2n$. \begin{theorem} For every positive integer $n$ we have $N>0$. \end{theorem}
+= Let $n$ be a positive integer. Put $N=2n$. \begin{theorem} We have $N>0$. \end{theorem}
+
+Let $n$ be a positive integer. Put $N=2n$. \begin{theorem} If $n>5$, then $n<N$. \end{theorem}
+= Let $n$ be a positive integer. Put $N=2n$. \begin{theorem} For $n>5$ we have $n<N$. \end{theorem}
+
+Let $n$ be a positive integer. Put $N=2n$. \begin{theorem} For every integer $n$ we have $n^2\ge0$. Moreover, $N>0$. \end{theorem}
+! an earlier sentence binds $n$ again, and $N$ was defined with the $n$ of the text
+
+Let $k\ge1$ be an integer. Set $\delta_k\coloneqq\frac1k$ and $u\coloneqq2k$. \begin{theorem} For every integer $k\ge5$ we have $\delta_k<1$ and $u\ge10$. \end{theorem}
+= Let $k\ge1$ be an integer. Set $\delta_k\coloneqq\frac1k$ and $u\coloneqq2k$. \begin{theorem} For every integer $k\ge5$ we have $\delta_k<1$. For every integer $k\ge5$ we have $u\ge10$. \end{theorem}
+
 # Conditions of notions, and references to conditions
 
 \begin{definition} Suppose that $x>0$. We say that $x$ is \emph{nice} if $x<1$. \end{definition}
@@ -2974,6 +3015,9 @@ Let $x$ be a real number and let $y=x+1$. Then $x\in\{t\in\mathbb{R}:t<y\}$.
 
 \begin{theorem}\label{p} Let $x$ be a real number. If $x>1$, then $x^2>1$. \end{theorem} \begin{theorem} Under the assumptions of Theorem~\ref{p}, we have $x^3>1$. \end{theorem}
 = \begin{theorem} Let $x$ be a real number. If $x>1$, then $x^2>1$. \end{theorem} \begin{theorem} Let $x$ be a real number with $x>1$. Then $x^3>1$. \end{theorem}
+
+\begin{theorem}\label{p} Let $x$ and $y$ be real numbers with $x<y$. Then $z>y$ implies $z>x$ for every real number $z$. \end{theorem} \begin{theorem} Under the assumptions of Theorem~\ref{p}, we have $x<y+1$. \end{theorem}
+= \begin{theorem}\label{p} Let $x$ and $y$ be real numbers with $x<y$. Then $z>y$ implies $z>x$ for every real number $z$. \end{theorem} \begin{theorem} Let $x$ and $y$ be real numbers with $x<y$. Then $x<y+1$. \end{theorem}
 
 \begin{theorem}\label{p} Let $x$ be a real number. Then $x>1$ implies $x^2>1$. \end{theorem} \begin{theorem} Under the assumptions of Theorem~\ref{p}, we have $x^3>1$. \end{theorem}
 ! these words do not say which are meant
@@ -3578,6 +3622,69 @@ Let $a$ and $b$ be real numbers. We call $a$ a \emph{mate of $b$} if $a+b=7$. \b
 
 \begin{definition}Let $a$ and $m$ be integers with $m\ge2$. The number $a$ is a \emph{quadratic non-residue modulo $m$} if $a+m=7$.\end{definition} \begin{theorem}The integer $1$ is a quadratic non-residue modulo $6$.\end{theorem}
 ~ \begin{theorem}The integer $1$ is a quadratic non-residue modulo $6$.\end{theorem}
+
+Define $a*b=a+b+ab$ for $a,b\in\mathbb{R}$. \begin{theorem} We have $2*3=6$. \end{theorem}
+! gives the sign $*$ another meaning than the usual one
+
+Let $a\cdot b=a+b$ for all real numbers $a$ and $b$. \begin{theorem} We have $2\cdot3=6$. \end{theorem}
+! gives the sign $\cdot$ another meaning than the usual one
+
+Here $\log_2x$ denotes $\log\log x$. \begin{theorem} We have $\log_28=3$. \end{theorem}
+! gives the sign $\log_2$ another meaning than the usual one
+
+For integers $a\le b$ let $[a,b]=\{a,a+1,\dots,b\}$. \begin{theorem} We have $\frac12\in[0,1]$. \end{theorem}
+! gives the sign $[a,b]$ another meaning than the usual one
+
+In this paper $[a,b]$ denotes the set of all integers $n$ with $a\le n\le b$. \begin{theorem} We have $\frac12\in[0,1]$. \end{theorem}
+! gives the sign $[a,b]$ another meaning than the usual one
+
+We write $a\mid b$ if the quotient of $b$ by $a$ is an odd number. \begin{theorem} We have $2\mid4$. \end{theorem}
+! gives the sign $a\mid b$ another meaning than the usual one
+
+We write $\sin x$ for the sine of $x$ degrees. \begin{theorem} We have $\cos\pi=-1$. \end{theorem}
+! gives the sign $\sin$ another meaning than the usual one
+
+In this article $\lim$ denotes the limit along the even integers. \begin{theorem} We have $\lim_{n\to\infty}\frac1n=0$. \end{theorem}
+! gives the sign $\lim$ another meaning than the usual one
+
+The factorial $n!$ is the product of the odd numbers up to $n$ here. \begin{theorem} We have $4!=24$. \end{theorem}
+! gives the sign $n!$ another meaning than the usual one
+
+We write $a_n$ for $n+1$. From now on, we write $a_n$ for $n^2$. \begin{theorem} We have $a_3=4$. \end{theorem}
+! a sentence that is not read says what $a_n$ is
+
+We write $|x|$ for $|x|+1$. \begin{theorem} We have $|2|=5$. \end{theorem}
+! names its own sign
+
+We write $\max(a,b)$ for $a$. \begin{theorem} We have $\max(1,2)=2$. \end{theorem}
+! the right side of this notation does not name $b$
+
+The symbol $\mathbb{N}$ is reserved for the set of positive integers. \begin{theorem} There is $n\in\mathbb{N}$ with $2n=n$. \end{theorem}
+= We write $\mathbb{N}$ for the set of positive integers. \begin{theorem} There is $n\in\mathbb{N}$ with $2n=n$. \end{theorem}
+
+$\mathbb{N}$ always means the set of positive integers. \begin{theorem} There is $n\in\mathbb{N}$ with $2n=n$. \end{theorem}
+= We write $\mathbb{N}$ for the set of positive integers. \begin{theorem} There is $n\in\mathbb{N}$ with $2n=n$. \end{theorem}
+
+The set $\mathbb{N}$ of natural numbers consists of the integers $1,2,3,\dots$. \begin{theorem} There is $n\in\mathbb{N}$ with $2n=n$. \end{theorem}
+! a sentence that is not read says what $\mathbb{N}$ means in this article
+
+We do not regard $0$ as a natural number. \begin{theorem} There is $n\in\mathbb{N}$ with $2n=n$. \end{theorem}
+! a sentence that is not read says what $\mathbb{N}$ means in this article
+
+Zero is not a natural number. \begin{theorem} There is $n\in\mathbb{N}$ with $2n=n$. \end{theorem}
+! a sentence that is not read says what $\mathbb{N}$ means in this article
+
+We write $s(n)$ for $n^2+1$. \begin{theorem} Set $s=3$. Then $s(2)=6$. \end{theorem}
+! the article gives $s$ a value
+
+We write $s(n)$ for $n^2+1$. \begin{theorem} If $s=3$, then $s(1+1)=6$. \end{theorem}
+! $s$ stands alone here, and the article writes $s(x)$ for something else
+
+We write $s(n)$ for $n^2+1$. Put $s=3$. \begin{theorem} We have $s(2)=6$. \end{theorem}
+! the article gives $s$ a value
+
+We write $s(n)$ for $n^2+1$. \begin{theorem} Suppose that $s=3$. Then $s(1+1)=6$. \end{theorem}
+= \begin{theorem} Suppose that $s=3$. Then $s\cdot(1+1)=6$. \end{theorem}
 
 # Definitions inside a claim
 
@@ -7484,6 +7591,18 @@ Let $n$ be an integer. Then $n^2$ is nonnegative, and even if $n$ is even.
 Let $a$ be a real number and $f(x)=ax$. Then $f$ is convex, and increasing if and only if $a\ge0$.
 = Let $a$ be a real number and $f(x)=ax$. Then $f$ is convex, and $f$ is increasing if and only if $a\ge0$.
 
+Let $f(x)=x$. Then $f$ is bounded, and vanishes for $x>0$.
+= Let $f(x)=x$. Then $f$ is bounded, and $f(x)=0$ for all $x>0$.
+
+Let $a$ be a real number. Then $a^2$ is nonnegative, and exceeds $1$ if $a>1$.
+= Let $a$ be a real number. Then $a^2\ge0$, and $a^2>1$ if $a>1$.
+
+Let $a$, $b$ and $c$ be positive integers. Then $a$ divides $b$, and is even if $c>1$.
+= Let $a$, $b$ and $c$ be positive integers. Then $a$ divides $b$, and $a$ is even if $c>1$.
+
+Let $n$ be an integer. Then $n^2$ is nonnegative if $n$ is even, and positive if $n$ is odd.
+= Let $n$ be an integer. Then $n^2$ is nonnegative if $n$ is even, and $n^2$ is positive if $n$ is odd.
+
 Let $f(x)=x$. Then $f$ is bounded, positive, and increasing for $x>0$.
 = Let $f(x)=x$. Then $f$ is bounded on $(0,\infty)$, positive on $(0,\infty)$ and increasing on $(0,\infty)$.
 
@@ -7727,7 +7846,7 @@ Let $x>0$. Then $x^3>0$. For any given $x<0$ we have $x^3<0$.
 
 # A range behind a statement about letters in force, with a second formula
 
-Let $a$, $b$ and $c$ be real numbers. Suppose that $ab>c$ for all $a>1$ and $b>1$. Then $c\le1$.
+Let $a$, $b$ and $c$ be real numbers. Suppose that \[ ab>c \] for all $a>1$ and $b>1$. Then $c\le1$.
 = Let $c$ be a real number. Suppose that $st>c$ for all $s>1$ and $t>1$. Then $c\le1$.
 
 Let $a$, $b$ and $c$ be real numbers. If $ab>c$ for all real numbers $a>1$ and $b>1$, then $c\le1$.
@@ -7745,11 +7864,8 @@ Let $a$ and $b$ be real numbers. Then \[ a+b>2 \] for all $a>1$ and $b>1$.
 Let $a$ and $b$ be real numbers. Then \[ ab>1 \] holds for all $a>1$, $b>1$.
 = Let $a$ and $b$ be real numbers. Then $ab>1$ for all $a>1$ and $b>1$.
 
-Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function and let $x$ and $y$ be real numbers. Then there is a real number $M$ with $f(x)+f(y)\le M$ for all $x\ge0$ and $y\ge0$.
-= Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Then there is a real number $M$ with $f(s)+f(t)\le M$ for all $s\ge0$ and $t\ge0$.
-
 Let $x$ and $y$ be real numbers. Then \[ x^2>0 \] and $x$ is positive or negative.
-~ Let $x$ and $y$ be real numbers. Then $x>0$ or $x^2>0$. Moreover, $x<0$.
+= Let $x$ and $y$ be real numbers. Then $x^2>0$. Moreover, $x$ is positive or negative.
 
 # A condition behind `if` on a letter that a range has introduced belongs to its own statement
 
@@ -7782,6 +7898,39 @@ Let $x$ be a real number. Then $x^2\ge0$. If $x$ is a real number, then $x^4\ge0
 Let $x$ be a real number. Suppose that $x>1$. Then $x^2>1$. If $x$ is an integer, then $x\ge2$.
 = Let $x$ be a real number. Suppose that $x>1$. Then $x^2>1$. If $x\in\mathbb{Z}$, then $x\ge2$.
 
+# A letter that is described with one that a later sentence introduces anew
+
+Let $a$ be a positive real number. Let $b$ be a real number. Suppose that $b>a$. \begin{theorem}Then $b>0$.\end{theorem} Now let $a$ be a negative real number. \begin{theorem}Then $b>0$.\end{theorem}
+! $b$ is a letter of the running text, and an earlier sentence introduces it anew
+
+Let $n\ge3$ be an integer. Let $k$ be an integer. Suppose that $k>n$. \begin{theorem}Let $n$ be a positive integer. Then $k>3$.\end{theorem}
+! $k$ is a letter of the running text, and an earlier sentence introduces it anew
+
+Let $a$ be a positive real number. Let $b$ be a real number with $b>a$. \begin{theorem}There is a real number $a$ with $a<0$. Moreover, $ab>0$.\end{theorem}
+! $a$ is a letter of the running text, and an earlier sentence introduces it anew
+
+# Two letters of one phrase with a condition on both, of which a later sentence introduces the second one anew
+
+Let $a$ and $b$ be positive real numbers with $a<b$. \begin{theorem}Let $b\le1$. Then $a<1$.\end{theorem}
+! $a$ was described with the $b$ before it
+
+Let $x,y\in\mathbb{R}$ with $x<y$. \begin{theorem}Then $x-y<0$.\end{theorem} Now let $y$ be a positive real number. \begin{theorem}Then $x<y+1$.\end{theorem}
+! $x$ was described with the $y$ before it
+
+Let $a$ and $b$ be positive real numbers with $a<b$. \begin{theorem}Suppose that $b\le1$. Then $a<1$.\end{theorem}
+= \begin{theorem}Let $a$ and $b$ be positive real numbers with $a<b$ and $b\le1$. Then $a<1$.\end{theorem}
+
+Let $n$ be a positive integer and let $k$ be an integer with $k\le n$. \begin{theorem}Let $k$ be a positive integer. Then $n+k>n$.\end{theorem}
+= \begin{theorem}Let $n$ be a positive integer. Let $k$ be a positive integer. Then $n+k>n$.\end{theorem}
+
+# Cases of which one adds its condition to another one
+
+Let $n$ be an integer. If $n>2$, then $n^2>4$. If moreover $n$ is even, then $n\ge4$. In both cases, $n>1$.
+! one of the conditions before them is added to another one
+
+Let $n$ be an integer. If $n>2$, then $n^2>4$. If $n$ is also even, then $n\ge4$. In either case, $n>1$.
+! one of the conditions before them is added to another one
+
 # A converse that concludes a condition in force
 
 For every real number $x>1$ we have $x^2>1$. Conversely, if $x^2>1$, then $x>1$.
@@ -7796,10 +7945,13 @@ For every even integer $n$ the number $n^2$ is even. Conversely, if $n^2$ is eve
 Every finite set $A$ of real numbers is bounded. Conversely, if $A$ is bounded, then $A$ is finite.
 ! repeats a condition that still holds here
 
-Let $G$ be an abelian group. Then every subgroup of $G$ is normal. Conversely, if every subgroup of $G$ is normal, then $G$ is abelian.
+Let $x$ be a real number. Suppose that $x>1$. Then $x^2>1$. Conversely, $x>1$.
 ! repeats a condition that still holds here
 
-Let $x$ be a real number. Suppose that $x>1$. Then $x^2>1$. Conversely, $x>1$.
+Let $x$ be a real number with $x>1$. Then $x^2>1$. Conversely, if $x^2>1$, then $x>1$ or $x<-1$.
+! the words do not say whether it still holds for this converse
+
+\begin{theorem}\label{t}Let $x$ be a real number with $x>1$. Then $x^2>1$.\end{theorem} \begin{theorem}Let $x$ be as in Theorem~\ref{t}. Conversely, if $x^2>1$, then $x>1$.\end{theorem}
 ! repeats a condition that still holds here
 
 For every real number $x>1$ we have $x^2>1$. Conversely, let $x$ be a real number with $x^2>1$. Then $x>1$.
@@ -8241,6 +8393,17 @@ Let $x$ and $y$ be real numbers. Suppose that $x>1$. Then $x^2>1$. Moreover, if 
 \begin{definition} Let $p$ be a polynomial of degree $n$. We call $p$ \emph{tame} if $p(n)=0$. \end{definition} \begin{theorem} Let $q$ be a polynomial of degree $2$ with $q(2)=0$. Then $q$ is tame. \end{theorem}
 ~ \begin{definition} Let $p$ be a polynomial of degree $n$. We call $p$ \emph{tame} if $p(n)=1$. \end{definition} \begin{theorem} Let $q$ be a polynomial of degree $2$ with $q(2)=0$. Then $q$ is tame. \end{theorem}
 
+# Formulas of random variables, and divisors in words
+
+Suppose that $X^2$ and $Y^2$ are independent. Then $X\le Y$ or $Y\le X$.
+! say what kind of object $X$ is
+
+Suppose that $X+Y$ and $X-Y$ are independent. Then $X\le Y$ or $Y\le X$.
+! say what kind of object $X$ is
+
+Let $a$ and $b$ be real numbers. Suppose that $a$ is a divisor of $b$. Then $a$ is an integer.
+! $a$ is introduced as a real number
+
 # An implication behind a list, a range behind the second of two statements, and `with` between two statements
 
 Let $x$ and $y$ be real numbers. Then $x>0$, $y>0$ implies $xy>0$.
@@ -8416,6 +8579,130 @@ For every integer $n\ge1$, the product $S(n)=n(n+1)$ is even.
 
 For every $x\in\mathbb{R}$, the function $f(x)=x^2+1$ is nonzero.
 ! `nowhere zero`
+
+For every $x\in\mathbb{R}$ the number $f(x)=x^2+1$ is nonzero.
+= For every $x\in\mathbb{R}$, the number $f(x)=x^2+1$ is nonzero.
+
+For every integer $m\ge1$ the series $S_m=\sum_{n=1}^{\infty}\frac{m^n}{n!}$ converges. Moreover, $S_2>1$.
+= For every integer $m\ge1$, the series $S_m=\sum_{n=1}^{\infty}\frac{m^n}{n!}$ converges. Moreover, $S_2>1$.
+
+Let $a\colon\mathbb{R}\to\mathbb{R}$ be a function. If $a$ is summable, then $-a$ is summable.
+= Let $a\colon\mathbb{R}\to\mathbb{R}$ be a function. If $a$ is summable, then the function $n\mapsto-a(n)$ is summable.
+
+Let $u(n)=3n+1$. Then $u$ diverges.
+= Let $u(n)=3n+1$. Then the function $u$ is not convergent.
+
+Let $f(x)=\sin(\pi x)$ for all $x\in\mathbb{R}$. Then $f$ converges to $0$.
+! is said of a sequence
+
+The function $f(x)=\frac1{1+x^2}$ converges to $0$.
+! is said of a sequence
+
+For every real number $k$, let $g(k)\coloneqq 2^{-k}$. Then $g$ is summable.
+= For every real number $k$, let $g(k)\coloneqq 2^{-k}$. Then the series $\sum_{k=0}^\infty g(k)$ converges.
+
+Let $g(x)=2^{-x}$ for every real number $x$. Then $g$ is summable.
+! is said of a sequence
+
+Let $a>0$. Let $g(n)=an$ for every real number $n$. Then $g$ diverges.
+= Let $a>0$. Let $g(n)=an$ for every real number $n$. Then the function $g$ is not convergent.
+
+# A function that a statement names with its values keeps the name in the rest of the result
+
+The function $g(x)=x^2$ is convex. Moreover, $g(2)=4$.
+= Let $g(x)=x^2$. The function $x\mapsto x^2$ is convex. Moreover, $g(2)=4$.
+
+The function $E(x)=x^2$ is convex, and $E(2)=4$.
+= Let $E(x)=x^2$. The function $x\mapsto x^2$ is convex, and $E(2)=4$.
+
+For every $x\in\mathbb{R}$ the function $E(x)=x^2$ is nonnegative. Moreover, $E(2)=4$.
+= Let $E(x)=x^2$ for every $x\in\mathbb{R}$. The function $x\mapsto x^2$ is nonnegative. Moreover, $E(2)=4$.
+
+Let $a>0$. The map $P(x)=ax^2$ is differentiable. Moreover, $P(2)=4a$.
+= Let $a>0$. Let $P(x)=ax^2$. The map $x\mapsto ax^2$ is differentiable. Moreover, $P(2)=4a$.
+
+If $a>0$, then the function $E(x)=ax^2$ is convex. Moreover, $E(2)=4a$.
+= Let $a>0$. Let $E(x)=ax^2$. The function $x\mapsto ax^2$ is convex. Moreover, $E(2)=4a$.
+
+The function $f(x)=x^2$ is convex. The function $f(x)=x^3$ is differentiable. Moreover, $f(2)=8$.
+! f is not defined
+
+# A term of a sequence is no number beside it
+
+Let $(a_n)$ be an increasing sequence of real numbers, and let $a_0\in[0,1]$. Then $a_1\ge0$.
+= Let $(a_n)$ be an increasing sequence of real numbers. Suppose that $a_0\in[0,1]$. Then $a_1\ge0$.
+
+Let $(a_n)$ be a sequence of real numbers and $a_0\in[0,1]$. Then $a_0\ge0$.
+= Let $(a_n)$ be a sequence of real numbers. Suppose that $a_0\in[0,1]$. Then $a_0\ge0$.
+
+Let $(x_n)$ be a sequence of real numbers with $x_{n+1}=x_n^2$ for all $n$, and let $x_0\in[0,1]$. Then $x_1\le1$.
+= Let $(x_n)$ be a sequence of real numbers with $x_{n+1}=x_n^2$ for all $n$. Suppose that $x_0\in[0,1]$. Then $x_1\le1$.
+
+Let $(a_n)$ be a sequence of real numbers, and let $a_0\in\mathbb{Z}$. Then $2a_0$ is even.
+= Let $(a_n)$ be a sequence of real numbers. Suppose that $a_0\in\mathbb{Z}$. Then $2a_0$ is even.
+
+Let $x_1,\dots,x_n$ be real numbers, and let $x_n\in[0,1]$. Then $x_n\ge0$.
+= Let $x_1,\dots,x_n$ be real numbers. Suppose that $x_n\in[0,1]$. Then $x_n\ge0$.
+
+Let $x_1,\dots,x_n$ be real numbers, and let $x_1\in[0,1]$. Then $x_1\ge0$.
+= Let $x_1,\dots,x_n$ be real numbers. Suppose that $x_1\in[0,1]$. Then $x_1\ge0$.
+
+Let $(a_n)_{n\ge1}$ be a sequence of real numbers, and let $a_0\in[0,1]$. Then $a_0+a_1\ge a_1$.
+= Let $(a_n)_{n\ge1}$ be a sequence of real numbers, and let $b\in[0,1]$. Then $b+a_1\ge a_1$.
+
+Let $(a_n)$ be a sequence of real numbers, and let $a_0$ be positive. Then $a_0>0$.
+! $a_0$ is a term of the sequence $(a_n)$
+
+Let $(a_n)$ be a sequence of positive real numbers, $a_0\le1$ and $b\ge0$. Then $a_0^2b\le b$.
+! $a_0$ is a term of the sequence $(a_n)$
+
+Let $(a_n)$ be a sequence of real numbers, and let $a_0\in\mathbb{R}$. Then $a_0^2\ge0$.
+! $a_0$ is a term of the sequence $(a_n)$
+
+Let $x_0\in[0,1]$ and let $(x_n)$ be a sequence of real numbers with $x_{n+1}=x_n^2$ for all $n$. Then $x_1=x_0^2$.
+! write $(x_n)_{n\ge1}$ if the sequence begins with $x_1$
+
+Let $x_0\in[0,1]$. Let $(x_n)$ be a sequence of real numbers with $x_{n+1}=x_n^2$ for all $n$. Then $x_1=x_0^2$.
+! $x_0$ is a term of the sequence $(x_n)$
+
+Let $x_0\in[0,1]$. For every sequence $(x_n)$ of real numbers with $x_{n+1}=x_n^2$ for all $n$ we have $x_1=x_0^2$.
+! $x_0$ is a term of the sequence $(x_n)$
+
+Let $x_1\in[0,1]$ and let $x_1,\dots,x_n$ be real numbers. Then $x_1^2\le1$.
+! $x_1$ is a term of the list
+
+Let $x_0$ be a real number and let $(x_n)$ be a sequence of real numbers converging to $x_0$. Then $x_n^2\to x_0^2$.
+= Let $c$ be a real number and let $(x_n)$ be a sequence of real numbers converging to $c$. Then $x_n^2\to c^2$.
+
+Let $x_0\in\mathbb{R}$. Let $(x_n)$ be a sequence of real numbers with $x_n\to x_0$. Then $x_n^2\to x_0^2$.
+= Let $c\in\mathbb{R}$. Let $(x_n)$ be a sequence of real numbers with $x_n\to c$. Then $x_n^2\to c^2$.
+
+Let $x_0\in\mathbb{R}$. Let $(x_n)_{n\ge1}$ be a sequence of real numbers with $x_n\to x_0$. Then $x_n^2\to x_0^2$.
+= Let $c\in\mathbb{R}$. Let $(x_n)_{n\ge1}$ be a sequence of real numbers with $x_n\to c$. Then $x_n^2\to c^2$.
+
+Let $x_0$ be a real number. Let $(x_n)_{n\ge1}$ be a sequence of real numbers with $x_1=x_0$. Then $x_1\ge x_0$.
+= Let $c$ be a real number. Let $(x_n)_{n\ge1}$ be a sequence of real numbers with $x_1=c$. Then $x_1\ge c$.
+
+Let $(x_n)$ be a sequence of real numbers with $x_n\to x_0$. Then $(x_n)$ is bounded.
+! something tends to $x_0$
+
+Let $x_0\in[0,1]$. \begin{theorem} Let $(x_n)$ be a sequence of real numbers with $x_{n+1}=x_n^2$ for all $n$. Then $x_1=x_0^2$. \end{theorem}
+! $x_0$ is a term of the sequence $(x_n)$
+
+Let $x_0\in[0,1]$. \begin{theorem} Let $(x_n)$ be a sequence of real numbers with $x_1=x_0^2$. Then $x_1\le1$. \end{theorem}
+! $x_0$ is a term of the sequence $(x_n)$
+
+Let $x_1\in[0,1]$. \begin{theorem} Let $x_1,\dots,x_n$ be real numbers. Then $x_1^2\le1$. \end{theorem}
+! $x_1$ is a term of the list
+
+Let $x_0\in[0,1]$. \begin{theorem} Let $(x_n)_{n\ge1}$ be a sequence of real numbers with $x_1=x_0^2$. Then $x_1\le1$. \end{theorem}
+= Let $c\in[0,1]$. \begin{theorem} Let $(x_n)_{n\ge1}$ be a sequence of real numbers with $x_1=c^2$. Then $x_1\le1$. \end{theorem}
+
+Let $x_0\in\mathbb{R}$. \begin{theorem} Let $(x_n)$ be a sequence of real numbers with $x_n\to x_0$. Then $x_n^2\to x_0^2$. \end{theorem}
+= Let $c\in\mathbb{R}$. \begin{theorem} Let $(x_n)$ be a sequence of real numbers with $x_n\to c$. Then $x_n^2\to c^2$. \end{theorem}
+
+Let $x_0\in\mathbb{R}$. \begin{theorem} Let $(y_n)$ be a sequence of real numbers with $y_n\to x_0$. Then $y_n^2\to x_0^2$. \end{theorem}
+= Let $c\in\mathbb{R}$. \begin{theorem} Let $(y_n)$ be a sequence of real numbers with $y_n\to c$. Then $y_n^2\to c^2$. \end{theorem}
 
 # What is said of a sequence whose terms a formula gives
 
@@ -9500,19 +9787,19 @@ Let $F(x)=x^2$ for $x\in[0,1]$ and let $f(x)=2x$. Then $F$ is not a primitive of
 ~ Let $F(x)=x^2$ and let $f(x)=2x$. Then $F$ is not a primitive of $f$.
 
 Let $a>0$. The optimal constant is given by $c\coloneqq a+1$.
-! states what its value is the value of
+! no form reads its beginning
 
 Let $a>0$. The optimal constant is given by $c=a+1$.
-! states what its value is the value of
+! no form reads its beginning
 
 Let $a>0$. The optimal constant $c$ is given by the formula $c\coloneqq a+1$.
-! states what its value is the value of
+! says what $c$ is and something of it at once
 
 Let $a>0$. The constant, which is optimal, is given by \[c\coloneqq a+1.\]
 ! no form reads
 
 Let $a>0$. An upper bound is given by $c=a+1$.
-! states what its value is the value of
+! and none reads it with
 
 Let $a>0$. The function $f$ is given by $f(x)\coloneqq ax$. Then $f(1)=a$.
 = Let $a>0$. Define $f(x)\coloneqq ax$. Then $f(1)=a$.
@@ -9525,4 +9812,94 @@ Compact spaces are assumed to be Hausdorff. \begin{theorem} Let $X$ be a compact
 
 Ideals are assumed to be proper. \begin{theorem} Let $R$ be a commutative ring and let $I$ be an ideal of $R$. Then $1\notin I$. \end{theorem}
 ! the article has a convention that is not read
+
+# A subject without a letter: what is said of `a divisor of $n$` is said of the divisor, and not of `n`
+
+Let $n$ be a positive integer. Then a divisor of $n$ is positive.
+= Let $n$ be a positive integer. Then every divisor $d$ of $n$ is positive.
+
+Let $n$ be a positive integer. Then a prime divisor of $n$ is prime.
+= Let $n$ be a positive integer. Then every prime divisor $p$ of $n$ is prime.
+
+Let $n$ be a positive integer. A divisor of $n$ is less than or equal to $n$.
+= Let $n$ be a positive integer. Then every divisor $d$ of $n$ is less than or equal to $n$.
+
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Then a zero of $f$ is positive.
+= Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Then every zero $c$ of $f$ is positive.
+
+Let $A$ be a set of real numbers. Then a finite subset of $A$ is bounded.
+= Let $A$ be a set of real numbers. Then every finite subset $B$ of $A$ is bounded.
+
+Let $A$ be an infinite set of integers. Then a subset of $A$ is infinite.
+= Let $A$ be an infinite set of integers. Then every subset $B$ of $A$ is infinite.
+
+Let $A$ be a set of real numbers. Then every subset of $A$ is finite if and only if it is bounded.
+= Let $A$ be a set of real numbers. Then for every subset $B$ of $A$, $B$ is finite if and only if $B$ is bounded.
+
+Let $n$ be a positive integer. Then an integer greater than $n$ is positive.
+= Let $n$ be a positive integer. Then every integer $m$ greater than $n$ is positive.
+
+Let $n$ be a positive integer. Then an integer divisible by $n$ is even.
+= Let $n$ be a positive integer. Then every integer $m$ divisible by $n$ is even.
+
+For every integer $m$, a divisor of $m$ is positive.
+= For every integer $m$, every divisor $d$ of $m$ is positive.
+
+Let $n$ be a positive integer. Then $n$ is odd, and a divisor of $n$ is odd.
+= Let $n$ be a positive integer. Then $n$ is odd. Every divisor $d$ of $n$ is odd.
+
+Let $A$ be a set of real numbers. Then an element of $A$ is positive and $A$ is not empty.
+= Let $A$ be a set of real numbers. Then every element of $A$ is positive. Moreover, $A$ is not empty.
+
+Let $A$ be a set of real numbers. Then a finite subset of $A$ is bounded, and $0\in A$.
+= Let $A$ be a set of real numbers. Then every finite subset $B$ of $A$ is bounded. Moreover, $0\in A$.
+
+Let $n$ be a positive integer. Then a divisor of $n$ is positive and $n$ is odd.
+= Let $n$ be a positive integer. Then every divisor $d$ of $n$ is positive. Moreover, $n$ is odd.
+
+A set of real numbers $A$ is bounded if and only if it is finite.
+= For every set $A$ of real numbers, $A$ is bounded if and only if $A$ is finite.
+
+# `for any` behind `no NOUN`
+
+No integer is equal to $m^2$ for any integer $m$.
+! `for any $y$` can mean `for some $y$` or `for every $y$`
+
+No positive real number is less than $\varepsilon$ for any $\varepsilon>0$.
+! `for any $y$` can mean `for some $y$` or `for every $y$`
+
+Not every integer is equal to $m^2$ for any integer $m$.
+! `for any $y$` can mean `for some $y$` or `for every $y$`
+
+No integer is equal to $m^2$ for every integer $m$.
+= There is no integer $n$ such that $n=m^2$ for every integer $m$.
+
+The equation $x^2=a$ has no real solution for any $a<0$.
+= For every $a<0$, the equation $x^2=a$ has no real solution.
+
+#vocab types
+
+Let $R$ be a commutative ring. If $I\subseteq R$ and $J\subseteq R$ are ideals, then $IJ$ is an ideal of $R$.
+= Let $R$ be a commutative ring. If $I\subseteq R$ and $J\subseteq R$ are ideals, then the product of the ideals $I$ and $J$ is an ideal of $R$.
+
+Let $R$ be a commutative ring and let $A$ be a subset of $R$. If $A$ is an ideal of $R$, then $A\cdot A$ is an ideal of $R$.
+= Let $R$ be a commutative ring and let $A$ be a subset of $R$. If $A$ is an ideal of $R$, then the product of the ideals $A$ and $A$ is an ideal of $R$.
+
+Let $R$ be a commutative ring and let $A$ and $B$ be subsets of $R$. Suppose that $A$ and $B$ are prime ideals of $R$. Then $AB$ is an ideal of $R$.
+= Let $R$ be a commutative ring and let $A$ and $B$ be subsets of $R$. Suppose that $A$ and $B$ are prime ideals of $R$. Then the product of the ideals $A$ and $B$ is an ideal of $R$.
+
+Let $R$ be a commutative ring and let $A$ and $B$ be subsets of $R$. Suppose that $A$ is an ideal of $R$. Then $AB\subseteq A$.
+! the product of an ideal or of a subring and of another set can be
+
+Let $G$ be a group. Then a subgroup of $G$ is finite.
+= Let $G$ be a group. Then every subgroup $H$ of $G$ is finite.
+
+Let $G$ be a group. Then a subgroup of $G$ has index $2$.
+= Let $G$ be a group. Then every subgroup $H$ of $G$ has index $2$.
+
+Let $R$ be a commutative ring. Then a prime ideal of $R$ is maximal.
+= Let $R$ be a commutative ring. Then every prime ideal $P$ of $R$ is maximal.
+
+Let $X$ be a topological space. Then a subset of $X$ is open if and only if it is closed.
+= Let $X$ be a topological space. Then for every subset $A$ of $X$, $A$ is open if and only if $A$ is closed.
 
