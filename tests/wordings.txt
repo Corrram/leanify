@@ -4325,6 +4325,11 @@ Let $n$ be an integer. If $n$ is even and $m$ is an odd integer, then $n+m$ is o
 
 \begin{theorem} Let $a$ and $b$ be real numbers. If $c>0$ and $a<b$, then $ac<bc$. \end{theorem}
 \begin{proof} We have $b-a>0$. Hence $c(b-a)>0$. \end{proof}
+= \begin{theorem} Let $a$ and $b$ be real numbers. If $c>0$ and $a<b$, then $ac<bc$. \end{theorem}
+\begin{proof} Suppose that $a<b$. Then $b-a>0$. Hence $c(b-a)>0$. \end{proof}
+
+\begin{theorem} Let $a$ and $b$ be real numbers. If $c>0$ and $a<b$, then $ac<bc$. If $a\ge b$, then $a-b\ge0$. \end{theorem}
+\begin{proof} We have $a-b=-(b-a)$. Hence $c(b-a)>0$. \end{proof}
 ! with a condition that also says $a<b$
 
 \begin{assumption}\label{a1} Let $x$ be a real number. Suppose that $x>1$. \end{assumption}
@@ -5006,17 +5011,20 @@ Let $x$ be a real number.
 \begin{proof} Suppose that $x^2\le x$. Then $x(x-1)\le0$. Hence $x\le1$. \end{proof}
 = \begin{theorem} Let $x$ be a real number. If $x>1$, then $x^2>x$. \end{theorem}
 \begin{proof} We prove the contrapositive. Suppose that $x^2\le x$. Then $x(x-1)\le0$. Hence $x\le1$. \end{proof}
+
+\begin{theorem} Let $x$ be a real number. If $x>1$, then $x^2>x$. \end{theorem}
+\begin{proof} Suppose that $x^2\le x$. Then $x(x-1)\le0$. Hence $x\le1$. \end{proof}
 ~ \begin{theorem} Let $x$ be a real number. If $x>1$, then $x^2>x$. \end{theorem}
 \begin{proof} Suppose that $x>1$ and $x^2\le x$. Then $x(x-1)\le0$. Hence $x\le1$. \end{proof}
 
 \begin{theorem} Let $x$ be a real number. If $x>1$, then $x^2>1$. \end{theorem}
-\begin{proof} Suppose that $x^2<\frac12$. Then $x<\frac34$. Hence $x\le1$. \end{proof}
+\begin{proof} Suppose that $\lvert x\rvert\le1$. Then $x\le\lvert x\rvert$. Hence $x\le1$. \end{proof}
 ! say so before the assumption (We prove the contrapositive.)
 
 \begin{theorem} Let $x$ be a real number. If $x>1$, then $x^2>1$. \end{theorem}
-\begin{proof} We argue by contraposition. Suppose that $x^2<\frac12$. Then $x<\frac34$. Hence $x\le1$. \end{proof}
-= \begin{theorem} Let $x$ be a real number. Then $x^2\ge0$. If $x>1$, then $x^2>1$. \end{theorem}
-\begin{proof} Suppose that $x^2<\frac12$. Then $x<\frac34$. Hence $x\le1$. \end{proof}
+\begin{proof} We argue by contraposition. Suppose that $\lvert x\rvert\le1$. Then $x\le\lvert x\rvert$. Hence $x\le1$. \end{proof}
+= \begin{theorem} Let $x$ be a real number. If $x>1$, then $x^2>1$. \end{theorem}
+\begin{proof} For every real number $x$ with $\lvert x\rvert\le1$ we have $x\le\lvert x\rvert$. For every real number $x$ with $\lvert x\rvert\le1$ we have $x\le1$. \end{proof}
 
 \begin{theorem} Let $x$ be a real number. If $x>1$, then $x-1>0$. \end{theorem}
 \begin{proof} Suppose first that $x\le1$. Then $x-1\le0$. Suppose now that $x>1$. Then $x-1>0$. \end{proof}
@@ -5026,7 +5034,7 @@ Let $x$ be a real number.
 \begin{theorem} Let $x$ be a real number. If $x>1$, then $x^2>x$. \end{theorem}
 \begin{proof} We have $x\cdot x>x$. Conversely, suppose that $x>0$ and $x^2>x$. Then $x-1>0$. \end{proof}
 = \begin{theorem} Let $x$ be a real number. If $x>1$, then $x^2>x$. \end{theorem}
-\begin{proof} If $x>1$, then $x\cdot x>x$. If $x>0$ and $x^2>x$, then $x-1>0$. \end{proof}
+\begin{proof} If $x>1$, then $x\cdot x>x$. For every real number $x$ with $x>0$ and $x^2>x$ we have $x-1>0$. \end{proof}
 
 \begin{theorem} Let $x$ be a real number. If $x>0$, then $x^2>1$ if and only if $x>1$. \end{theorem}
 \begin{proof} Suppose that $x>1$. Then $x^2>1$. Conversely, suppose that $x^2>1$. Then $x>1$. \end{proof}
