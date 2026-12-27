@@ -12533,6 +12533,7 @@ Numbers, lists and sequences:
 | --- | --- |
 | `for $i=1,\dots,n$`, `for every $i=1,\dots,n$` | `for all $i\in\{1,\dots,n\}$` |
 | `$x_i\neq x_j$ for all $i\neq j$`, `for $1\le i<j\le n$` | `for all $i$ and $j$ with $i\neq j$`, where the words introduce both letters |
+| `There are $x<y$ with $x+y=0$.`, `there are $i<j$ with $x_i\ge x_j$`, `$f(x_1)\le f(x_2)$ for some $x_1<x_2$` | `There are $x$ and $y$ with $x<y$ such that $x+y=0$.` Not read: `There is $x<y$ with …`, `there are $1\le i<j\le m$ with …` |
 | `each $x_i$ is positive`, `all $x_i$ are positive`, `some $x_i$ is positive`, `at least one of the numbers $x_1,\dots,x_n$ is positive` | `$x_i$ is positive for all $i$`, `… for some $i$` |
 | `$x_1,\dots,x_n$ are pairwise distinct`, `are not all zero`, `Let $x_1,\dots,x_n$ be pairwise distinct real numbers.` | `$x_i\neq x_j$ for all $i$ and $j$ with $i\neq j$`, `$x_i\neq0$ for some $i$` |
 | `Let $x$ and $y$ be two different real numbers.`, `If $x$ is different from $y$, …`, `There are two distinct elements $x$ and $y$ of $A$ with …` | the same with `$x\neq y$`. A number word counts the letters after it: `Let $a$ and $b$ be three integers.` gets a finding, and so does `There are two integers $a$ and $b$ with …`, which may say that they are different. Write `two distinct integers`, or leave `two` out |
@@ -12855,6 +12856,9 @@ the words of the line leave two groupings open, it shows which statements belong
 | --- | --- |
 | `Then $a>1$ and \[ b>2 \quad\text{if }c>3. \]` | the condition is about `$b>2$` alone. In the line, `Then $a>1$ and $b>2$ if $c>3$.` is refused |
 | `Then \[ a>1 \quad\text{if }b>2, \] and $c>3$.` | two statements, as in the line |
+| `Then $a+b>2$ for all $a>1$ and \[ b>1. \]` | the display goes on with the range, as in the line: `for all $a>1$ and $b>1$` |
+| `Let $x$ be a real number such that $x>0$ and \[ x<1\quad\text{or}\quad x=-2. \]` | `$x>0$ and either $x<1$ or $x=-2$` |
+| `Let $x$ be a real number such that $x>0$ and \[ x<1,\text{ or }x=-2. \]` (also in a definition) | refused: in the line, `, or` stands beside `$x>0$ and $x<1$`, and the display puts it with `$x<1$` alone. Put all of the condition into the display, or `\quad\text{or}\quad` between its two parts |
 | `Then $a>1$ if and only if \[ b>2 \quad\text{if }c>3. \]` | refused: in the line, the condition is about the whole equivalence, and the display puts it with `$b>2$`. Write `If $c>3$, then $a>1$ if and only if $b>2$.` |
 | `Then \[ a>1 \quad\text{if }b>2 \] and $c>3$.` | refused: in the line, `$c>3$` is one more condition. Put a comma behind the display, or write two sentences |
 | `Suppose that \[ a>1, \quad\text{and hence}\quad a>0. \]` | an assumption and a claim, as in the line |
@@ -13385,7 +13389,7 @@ hold any more, and a result that uses the letter without introducing it is refus
 | `We assume that $n$ is large.`, which is not read | refused: the condition would be lost |
 | other words for an assumption: `It is assumed that $n\ge3$.`, `Without loss of generality, $n\ge3$.`, `Here and below, $n\ge3$.`, `We only consider the case $n\ge3$.`, `We have $n\ge3$ throughout.`, and for its end: `We no longer assume that $n\ge3$.` | refused: write `Suppose that $n\ge3$.` |
 | `We assume that all groups are finite.`, `Throughout this paper, all groups are finite.`, `The groups in this paper are finite.`, `The groups that we consider are finite.`, `A group is always finite.` | no condition: a result that introduces a group and does not say `finite` is refused. Write `Let $G$ be a finite group.` |
-| `Compact spaces are assumed to be Hausdorff.`, `Compact spaces are Hausdorff by convention.`, `Ideals are assumed to be proper.` | the same for a result about a compact space that does not say `Hausdorff`, and about an ideal that does not say `proper`. Other spaces are read as before, and so is `Let $X$ be a topological space. If $X$ is compact, then …`: write `If $X$ is compact and Hausdorff, …` |
+| `Compact spaces are assumed to be Hausdorff.`, `Compact spaces are Hausdorff by convention.`, `Ideals are assumed to be proper.` | the same for a result about a compact space that does not say `Hausdorff`, and about an ideal that does not say `proper`. In `Let $X$ be a topological space. If $X$ is compact, then …` the convention is not applied either: write `If $X$ is compact and Hausdorff, …` |
 
 The words that say how far an assumption or a `Let` holds may also stand at its end: `Let $G$ be a
 finite group throughout this section.`, `… from now on.`, `… in what follows.`
@@ -13621,8 +13625,8 @@ item, and the sentences behind the list, begin with what holds in front of the l
 `\item Let $x>0$. …` and `\item Let $x<0$. …` are two cases, and two items may define the same
 symbol. A letter that only an item introduces is refused in a later item and behind the list:
 introduce it in front of the list. So is `\item Let $d>c$.` after `\item Let $c>0$. …`: it does not
-say what `c` is. An item may introduce the letter again (`\item Let $c<0$. …`, `\item Let $c$ and
-$d$ be real numbers with $d>c$. …`). The proof of the result knows the letters of the items that a
+say what `c` is. An item may introduce the letter again (`\item Let $c<0$. …`, `\item For all $c\ne0$ …`,
+`\item Let $c$ and $d$ be real numbers with $d>c$. …`). The proof of the result knows the letters of the items that a
 single item introduces, and not one that another item defines (`\item Let $b<a$. …`,
 `\item Set $b=a+1$. …`): there the proof says itself what `b` is.
 
@@ -13830,7 +13834,7 @@ each meaning:
 **A part of a structure.** A subgroup `H` of `G`, a subring `S` of `R` and a subset `A` of an
 ordered set are parts of a structure, and a set of integers is a part of the real line. Words about
 an object of such a part (`a maximal element of $A$`) are meant in the part. They are read there, or
-refused. Words that say the same in the part and in the whole structure are read as before:
+refused. Words that say the same in the part and in the whole structure are read:
 
 | written | read as |
 | --- | --- |
