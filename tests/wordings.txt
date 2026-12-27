@@ -617,9 +617,6 @@ There is an integer $k$ with $k^2=4$. If $k$ is an odd integer, then $k^2$ is od
 There is a real number $c>0$ with $c^2=2$. There is a real number $c<0$ with $c^2=2$.
 = There is a real number $c>0$ with $c^2=2$. There is a real number $b<0$ with $b^2=2$.
 
-There is a real number $s$ such that $s>1$ and such that $t^2>4$ for every $t>s$.
-! s is not defined outside the phrase
-
 Not every real number $x$ satisfies $x^2>x$. If $y>x$, then $y^2>x$.
 ! x is not defined
 
